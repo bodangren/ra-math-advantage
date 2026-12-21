@@ -1177,448 +1177,87 @@
       }
     },
     {
-      "id": "math.alignment.im3-skill-4-1-find-compositions-of-functions-to-ccss-hsf-bf-a-1",
+      "id": "math.alignment.im3-skill-4-1-find-compositions-of-functions-to-ccss-hsf-bf-a-1c",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.skill.4.1.find-compositions-of-functions",
-      "targetId": "math.standard.ccss.hsf-bf-a-1",
+      "targetId": "math.standard.ccss.hsf-bf-a-1c",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-4-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:step-by-step-solver:function-operations",
-        "family-objective:step-by-step-solver:function-compositions"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-4-lesson-1; Aligned via problem family step-by-step-solver:function-operations objective; Aligned via problem family step-by-step-solver:function-compositions objective",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-4-1-find-compositions-of-functions-to-ccss-hsf-bf-a-1a",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.4.1.find-compositions-of-functions",
-      "targetId": "math.standard.ccss.hsf-bf-a-1a",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-4-lesson-1",
-          "note": "Mapped via lesson standard"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.find-compositions-of-functions"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-4-lesson-1",
       "metadata": {
-        "isPrimary": false,
+        "isPrimary": true,
         "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-skill-4-1-find-compositions-of-functions-to-ccss-hsf-bf-b-3",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.4.1.find-compositions-of-functions",
-      "targetId": "math.standard.ccss.hsf-bf-b-3",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:function-compositions",
-        "family-objective:graphing-explorer:function-transformations"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:function-compositions objective; Aligned via problem family graphing-explorer:function-transformations objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-4-1-find-compositions-of-functions-to-ccss-hsf-bf-b-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.4.1.find-compositions-of-functions",
-      "targetId": "math.standard.ccss.hsf-bf-b-4",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:find-inverse-functions",
-        "family-objective:graphing-explorer:inverse-functions",
-        "family-objective:comprehension-quiz:inverse-radical-vocabulary"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:find-inverse-functions objective; Aligned via problem family graphing-explorer:inverse-functions objective; Aligned via problem family comprehension-quiz:inverse-radical-vocabulary objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-4-1-find-compositions-of-functions-to-ccss-hsf-if-b-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.4.1.find-compositions-of-functions",
-      "targetId": "math.standard.ccss.hsf-if-b-4",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:graphing-explorer:square-root-functions"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family graphing-explorer:square-root-functions objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-4-1-find-compositions-of-functions-to-ccss-hsf-if-c-7a",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.4.1.find-compositions-of-functions",
-      "targetId": "math.standard.ccss.hsf-if-c-7a",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:graphing-explorer:square-root-functions",
-        "family-objective:graphing-explorer:cube-root-functions"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family graphing-explorer:square-root-functions objective; Aligned via problem family graphing-explorer:cube-root-functions objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-4-1-find-compositions-of-functions-to-ccss-n-rn-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.4.1.find-compositions-of-functions",
-      "targetId": "math.standard.ccss.n-rn-a-1",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:nth-roots-rational-exponents",
-        "family-objective:step-by-step-solver:radical-expressions",
-        "family-objective:comprehension-quiz:inverse-radical-vocabulary"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:nth-roots-rational-exponents objective; Aligned via problem family step-by-step-solver:radical-expressions objective; Aligned via problem family comprehension-quiz:inverse-radical-vocabulary objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-4-1-find-compositions-of-functions-to-ccss-n-rn-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.4.1.find-compositions-of-functions",
-      "targetId": "math.standard.ccss.n-rn-a-2",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:nth-roots-rational-exponents",
-        "family-objective:step-by-step-solver:radical-expressions",
-        "family-objective:step-by-step-solver:solve-radical-equations",
-        "family-objective:graphing-explorer:solve-radical-equations"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:nth-roots-rational-exponents objective; Aligned via problem family step-by-step-solver:radical-expressions objective; Aligned via problem family step-by-step-solver:solve-radical-equations objective; Aligned via problem family graphing-explorer:solve-radical-equations objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-4-1-find-sums-differences-products-and-quotients-of-functions-to-ccss-hsf-bf-a-1",
+      "id": "math.alignment.im3-skill-4-1-find-sums-differences-products-and-quotients-of-functions-to-ccss-hsf-bf-a-1b",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.skill.4.1.find-sums-differences-products-and-quotients-of-functions",
-      "targetId": "math.standard.ccss.hsf-bf-a-1",
+      "targetId": "math.standard.ccss.hsf-bf-a-1b",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-4-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:step-by-step-solver:function-operations",
-        "family-objective:step-by-step-solver:function-compositions"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-4-lesson-1; Aligned via problem family step-by-step-solver:function-operations objective; Aligned via problem family step-by-step-solver:function-compositions objective",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-4-1-find-sums-differences-products-and-quotients-of-functions-to-ccss-hsf-bf-a-1a",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.4.1.find-sums-differences-products-and-quotients-of-functions",
-      "targetId": "math.standard.ccss.hsf-bf-a-1a",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-4-lesson-1",
-          "note": "Mapped via lesson standard"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.find-sums-differences-products-and-quotients-of-functions"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-4-lesson-1",
       "metadata": {
-        "isPrimary": false,
+        "isPrimary": true,
         "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-skill-4-1-find-sums-differences-products-and-quotients-of-functions-to-ccss-hsf-bf-b-3",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.4.1.find-sums-differences-products-and-quotients-of-functions",
-      "targetId": "math.standard.ccss.hsf-bf-b-3",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:function-compositions",
-        "family-objective:graphing-explorer:function-transformations"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:function-compositions objective; Aligned via problem family graphing-explorer:function-transformations objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-4-1-find-sums-differences-products-and-quotients-of-functions-to-ccss-hsf-bf-b-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.4.1.find-sums-differences-products-and-quotients-of-functions",
-      "targetId": "math.standard.ccss.hsf-bf-b-4",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:find-inverse-functions",
-        "family-objective:graphing-explorer:inverse-functions",
-        "family-objective:comprehension-quiz:inverse-radical-vocabulary"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:find-inverse-functions objective; Aligned via problem family graphing-explorer:inverse-functions objective; Aligned via problem family comprehension-quiz:inverse-radical-vocabulary objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-4-1-find-sums-differences-products-and-quotients-of-functions-to-ccss-hsf-if-b-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.4.1.find-sums-differences-products-and-quotients-of-functions",
-      "targetId": "math.standard.ccss.hsf-if-b-4",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:graphing-explorer:square-root-functions"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family graphing-explorer:square-root-functions objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-4-1-find-sums-differences-products-and-quotients-of-functions-to-ccss-hsf-if-c-7a",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.4.1.find-sums-differences-products-and-quotients-of-functions",
-      "targetId": "math.standard.ccss.hsf-if-c-7a",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:graphing-explorer:square-root-functions",
-        "family-objective:graphing-explorer:cube-root-functions"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family graphing-explorer:square-root-functions objective; Aligned via problem family graphing-explorer:cube-root-functions objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-4-1-find-sums-differences-products-and-quotients-of-functions-to-ccss-n-rn-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.4.1.find-sums-differences-products-and-quotients-of-functions",
-      "targetId": "math.standard.ccss.n-rn-a-1",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:nth-roots-rational-exponents",
-        "family-objective:step-by-step-solver:radical-expressions",
-        "family-objective:comprehension-quiz:inverse-radical-vocabulary"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:nth-roots-rational-exponents objective; Aligned via problem family step-by-step-solver:radical-expressions objective; Aligned via problem family comprehension-quiz:inverse-radical-vocabulary objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-4-1-find-sums-differences-products-and-quotients-of-functions-to-ccss-n-rn-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.4.1.find-sums-differences-products-and-quotients-of-functions",
-      "targetId": "math.standard.ccss.n-rn-a-2",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:nth-roots-rational-exponents",
-        "family-objective:step-by-step-solver:radical-expressions",
-        "family-objective:step-by-step-solver:solve-radical-equations",
-        "family-objective:graphing-explorer:solve-radical-equations"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:nth-roots-rational-exponents objective; Aligned via problem family step-by-step-solver:radical-expressions objective; Aligned via problem family step-by-step-solver:solve-radical-equations objective; Aligned via problem family graphing-explorer:solve-radical-equations objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-4-2-find-inverses-of-relations-to-ccss-hsf-bf-b-4",
+      "id": "math.alignment.im3-skill-4-2-find-inverses-of-relations-to-ccss-hsf-bf-b-4a",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.skill.4.2.find-inverses-of-relations",
-      "targetId": "math.standard.ccss.hsf-bf-b-4",
+      "targetId": "math.standard.ccss.hsf-bf-b-4a",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-4-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.find-inverses-of-relations"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-4-lesson-2",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-skill-4-2-verify-that-two-relations-are-inverses-by-using-compositions-to-ccss-hsf-bf-b-4",
+      "id": "math.alignment.im3-skill-4-2-verify-that-two-relations-are-inverses-by-using-compositions-to-ccss-hsf-bf-b-4b",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.skill.4.2.verify-that-two-relations-are-inverses-by-using-compositions",
-      "targetId": "math.standard.ccss.hsf-bf-b-4",
+      "targetId": "math.standard.ccss.hsf-bf-b-4b",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-4-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.verify-that-two-relations-are-inverses-by-using-compositions"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-4-lesson-2",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-4-3-simplify-expressions-in-exponential-or-radical-form-to-ccss-n-rn-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.4.3.simplify-expressions-in-exponential-or-radical-form",
-      "targetId": "math.standard.ccss.n-rn-a-1",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-4-lesson-3",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-4-lesson-3",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -1626,47 +1265,20 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im3.skill.4.3.simplify-expressions-in-exponential-or-radical-form",
       "targetId": "math.standard.ccss.n-rn-a-2",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-4-lesson-3",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-4-lesson-3",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-4-3-simplify-expressions-involving-radicals-and-rational-exponen-to-ccss-n-rn-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.4.3.simplify-expressions-involving-radicals-and-rational-exponen",
-      "targetId": "math.standard.ccss.n-rn-a-1",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-4-lesson-3",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.simplify-expressions-in-exponential-or-radical-form"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-4-lesson-3",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -1674,72 +1286,62 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im3.skill.4.3.simplify-expressions-involving-radicals-and-rational-exponen",
       "targetId": "math.standard.ccss.n-rn-a-2",
-      "weight": 0.5,
+      "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-4-lesson-3",
-          "note": "Mapped via lesson standard"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.simplify-expressions-involving-radicals-and-rational-exponen"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-4-lesson-3",
       "metadata": {
-        "isPrimary": false,
+        "isPrimary": true,
         "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-skill-4-4-graph-and-analyze-cube-root-functions-to-ccss-hsf-if-c-7a",
+      "id": "math.alignment.im3-skill-4-4-graph-and-analyze-cube-root-functions-to-ccss-hsf-if-c-7b",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.skill.4.4.graph-and-analyze-cube-root-functions",
-      "targetId": "math.standard.ccss.hsf-if-c-7a",
+      "targetId": "math.standard.ccss.hsf-if-c-7b",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-4-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.graph-and-analyze-cube-root-functions"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-4-lesson-4",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-skill-4-4-graph-and-analyze-square-root-functions-to-ccss-hsf-if-c-7a",
+      "id": "math.alignment.im3-skill-4-4-graph-and-analyze-square-root-functions-to-ccss-hsf-if-c-7b",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.skill.4.4.graph-and-analyze-square-root-functions",
-      "targetId": "math.standard.ccss.hsf-if-c-7a",
+      "targetId": "math.standard.ccss.hsf-if-c-7b",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-4-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.graph-and-analyze-square-root-functions"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-4-lesson-4",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -1751,20 +1353,16 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-4-lesson-5",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.add-subtract-and-multiply-radicals"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-4-lesson-5",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -1776,20 +1374,16 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-4-lesson-5",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.divide-and-simplify-radical-expressions-by-rationalizing-the"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-4-lesson-5",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -1801,70 +1395,58 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-4-lesson-5",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.simplify-radical-expressions"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-4-lesson-5",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-skill-4-6-solve-radical-equations-by-graphing-systems-of-equations-to-ccss-hsa-ced-a-1",
+      "id": "math.alignment.im3-skill-4-6-solve-radical-equations-by-graphing-systems-of-equations-to-ccss-hsa-rei-d-11",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.skill.4.6.solve-radical-equations-by-graphing-systems-of-equations",
-      "targetId": "math.standard.ccss.hsa-ced-a-1",
+      "targetId": "math.standard.ccss.hsa-rei-d-11",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-4-lesson-6",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.solve-radical-equations-by-graphing-systems-of-equations"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-4-lesson-6",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-skill-4-6-solve-radical-equations-in-one-variable-and-identify-extrane-to-ccss-hsa-ced-a-1",
+      "id": "math.alignment.im3-skill-4-6-solve-radical-equations-in-one-variable-and-identify-extrane-to-ccss-hsa-rei-a-2",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.skill.4.6.solve-radical-equations-in-one-variable-and-identify-extrane",
-      "targetId": "math.standard.ccss.hsa-ced-a-1",
+      "targetId": "math.standard.ccss.hsa-rei-a-2",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-4-lesson-6",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.solve-radical-equations-in-one-variable-and-identify-extrane"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-4-lesson-6",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {

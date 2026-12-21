@@ -714,9 +714,9 @@
     {
       "id": "math.im3.skill.8.4.classify-variables-and-analyze-probability-distributions-to",
       "kind": "skill",
-      "title": "8f: Classify variables and analyze probability distributions to determine expected outcomes",
+      "title": "8f: Classify random variables and analyze probability distributions",
       "domain": "math.im3",
-      "description": "Classify variables and analyze probability distributions to determine expected outcomes",
+      "description": "Classify a random variable as discrete or continuous. Use a frequency table to construct and interpret a probability distribution.",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-8-class-period-plan.md"
       ],

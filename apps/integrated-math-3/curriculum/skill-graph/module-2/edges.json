@@ -694,77 +694,24 @@
       }
     },
     {
-      "id": "math.alignment.im3-skill-2-1-graph-and-analyze-polynomial-functions-to-ccss-hsa-apr-a-1",
+      "id": "math.alignment.im3-skill-2-1-graph-and-analyze-polynomial-functions-to-ccss-hsf-if-c-7c",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.skill.2.1.graph-and-analyze-polynomial-functions",
-      "targetId": "math.standard.ccss.hsa-apr-a-1",
+      "targetId": "math.standard.ccss.hsf-if-c-7c",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:step-by-step-solver:polynomial-arithmetic",
-        "family-objective:step-by-step-solver:binomial-expansion",
-        "family-objective:step-by-step-solver:polynomial-division",
-        "family-objective:comprehension-quiz:polynomial-vocabulary"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.graph-and-analyze-polynomial-functions"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-1; Aligned via problem family step-by-step-solver:polynomial-arithmetic objective; Aligned via problem family step-by-step-solver:binomial-expansion objective; Aligned via problem family step-by-step-solver:polynomial-division objective; Aligned via problem family comprehension-quiz:polynomial-vocabulary objective",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-2-1-graph-and-analyze-polynomial-functions-to-ccss-hsa-apr-b-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.2.1.graph-and-analyze-polynomial-functions",
-      "targetId": "math.standard.ccss.hsa-apr-b-2",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:remainder-theorem",
-        "family-objective:step-by-step-solver:factor-theorem"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:remainder-theorem objective; Aligned via problem family step-by-step-solver:factor-theorem objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-2-1-graph-and-analyze-polynomial-functions-to-ccss-hsa-apr-b-3",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.2.1.graph-and-analyze-polynomial-functions",
-      "targetId": "math.standard.ccss.hsa-apr-b-3",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:graphing-explorer:graph-polynomial",
-        "family-objective:graphing-explorer:polynomial-turning-points",
-        "family-objective:step-by-step-solver:factor-theorem"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family graphing-explorer:graph-polynomial objective; Aligned via problem family graphing-explorer:polynomial-turning-points objective; Aligned via problem family step-by-step-solver:factor-theorem objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -772,149 +719,20 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im3.skill.2.1.graph-and-analyze-polynomial-functions",
       "targetId": "math.standard.ccss.hsf-if-b-4",
-      "weight": 0.75,
-      "confidence": "high",
+      "weight": 0.5,
+      "confidence": "medium",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.graph-and-analyze-polynomial-functions"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-1",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-2-1-graph-and-analyze-polynomial-functions-to-ccss-hsf-if-c-7c",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.2.1.graph-and-analyze-polynomial-functions",
-      "targetId": "math.standard.ccss.hsf-if-c-7c",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-1",
-          "note": "Mapped via lesson standard"
-        },
-        "family-objective:graphing-explorer:graph-polynomial",
-        "family-objective:graphing-explorer:polynomial-end-behavior",
-        "family-objective:graphing-explorer:polynomial-turning-points"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-1; Aligned via problem family graphing-explorer:graph-polynomial objective; Aligned via problem family graphing-explorer:polynomial-end-behavior objective; Aligned via problem family graphing-explorer:polynomial-turning-points objective",
       "metadata": {
         "isPrimary": false,
         "course": "im3"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-2-1-graph-and-analyze-power-functions-to-ccss-hsa-apr-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.2.1.graph-and-analyze-power-functions",
-      "targetId": "math.standard.ccss.hsa-apr-a-1",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:step-by-step-solver:polynomial-arithmetic",
-        "family-objective:step-by-step-solver:binomial-expansion",
-        "family-objective:step-by-step-solver:polynomial-division",
-        "family-objective:comprehension-quiz:polynomial-vocabulary"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-1; Aligned via problem family step-by-step-solver:polynomial-arithmetic objective; Aligned via problem family step-by-step-solver:binomial-expansion objective; Aligned via problem family step-by-step-solver:polynomial-division objective; Aligned via problem family comprehension-quiz:polynomial-vocabulary objective",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-2-1-graph-and-analyze-power-functions-to-ccss-hsa-apr-b-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.2.1.graph-and-analyze-power-functions",
-      "targetId": "math.standard.ccss.hsa-apr-b-2",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:remainder-theorem",
-        "family-objective:step-by-step-solver:factor-theorem"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:remainder-theorem objective; Aligned via problem family step-by-step-solver:factor-theorem objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-2-1-graph-and-analyze-power-functions-to-ccss-hsa-apr-b-3",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.2.1.graph-and-analyze-power-functions",
-      "targetId": "math.standard.ccss.hsa-apr-b-3",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:graphing-explorer:graph-polynomial",
-        "family-objective:graphing-explorer:polynomial-turning-points",
-        "family-objective:step-by-step-solver:factor-theorem"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family graphing-explorer:graph-polynomial objective; Aligned via problem family graphing-explorer:polynomial-turning-points objective; Aligned via problem family step-by-step-solver:factor-theorem objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-2-1-graph-and-analyze-power-functions-to-ccss-hsf-if-b-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.2.1.graph-and-analyze-power-functions",
-      "targetId": "math.standard.ccss.hsf-if-b-4",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-1",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
       }
     },
     {
@@ -922,24 +740,61 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im3.skill.2.1.graph-and-analyze-power-functions",
       "targetId": "math.standard.ccss.hsf-if-c-7c",
-      "weight": 0.5,
+      "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-1",
-          "note": "Mapped via lesson standard"
-        },
-        "family-objective:graphing-explorer:graph-polynomial",
-        "family-objective:graphing-explorer:polynomial-end-behavior",
-        "family-objective:graphing-explorer:polynomial-turning-points"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.graph-and-analyze-power-functions"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-1; Aligned via problem family graphing-explorer:graph-polynomial objective; Aligned via problem family graphing-explorer:polynomial-end-behavior objective; Aligned via problem family graphing-explorer:polynomial-turning-points objective",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-2-1-graph-and-analyze-power-functions-to-ccss-hsf-if-b-4",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.2.1.graph-and-analyze-power-functions",
+      "targetId": "math.standard.ccss.hsf-if-b-4",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.graph-and-analyze-power-functions"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
       "metadata": {
         "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-2-2-approximate-zeros-by-graphing-polynomial-functions-to-ccss-hsa-rei-d-11",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.2.2.approximate-zeros-by-graphing-polynomial-functions",
+      "targetId": "math.standard.ccss.hsa-rei-d-11",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.approximate-zeros-by-graphing-polynomial-functions"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
         "course": "im3"
       }
     },
@@ -948,24 +803,20 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im3.skill.2.2.approximate-zeros-by-graphing-polynomial-functions",
       "targetId": "math.standard.ccss.hsf-if-b-4",
-      "weight": 0.75,
-      "confidence": "high",
+      "weight": 0.5,
+      "confidence": "medium",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.approximate-zeros-by-graphing-polynomial-functions"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-2",
       "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "isPrimary": false,
+        "course": "im3"
       }
     },
     {
@@ -977,20 +828,16 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.find-extrema-of-polynomial-functions"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-2",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -1002,20 +849,16 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-3",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.add-and-subtract-polynomials-by-combining-like-terms"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-3",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -1027,95 +870,79 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-3",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.multiply-polynomials-using-the-distributive-property-and-foi"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-3",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-skill-2-4-divide-polynomials-by-using-long-division-to-ccss-hsa-apr-a-1",
+      "id": "math.alignment.im3-skill-2-4-divide-polynomials-by-using-long-division-to-ccss-hsa-apr-d-6",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.skill.2.4.divide-polynomials-by-using-long-division",
-      "targetId": "math.standard.ccss.hsa-apr-a-1",
+      "targetId": "math.standard.ccss.hsa-apr-d-6",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.divide-polynomials-by-using-long-division"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-4",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-skill-2-4-divide-polynomials-by-using-synthetic-division-to-ccss-hsa-apr-a-1",
+      "id": "math.alignment.im3-skill-2-4-divide-polynomials-by-using-synthetic-division-to-ccss-hsa-apr-d-6",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.skill.2.4.divide-polynomials-by-using-synthetic-division",
-      "targetId": "math.standard.ccss.hsa-apr-a-1",
+      "targetId": "math.standard.ccss.hsa-apr-d-6",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.divide-polynomials-by-using-synthetic-division"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-4",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-skill-2-5-expand-powers-of-binomials-by-using-pascals-triangle-and-the-to-ccss-hsa-apr-a-1",
+      "id": "math.alignment.im3-skill-2-5-expand-powers-of-binomials-by-using-pascals-triangle-and-the-to-ccss-hsa-apr-c-5",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.skill.2.5.expand-powers-of-binomials-by-using-pascals-triangle-and-the",
-      "targetId": "math.standard.ccss.hsa-apr-a-1",
+      "targetId": "math.standard.ccss.hsa-apr-c-5",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-2-lesson-5",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.expand-powers-of-binomials-by-using-pascals-triangle-and-the"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-2-lesson-5",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {

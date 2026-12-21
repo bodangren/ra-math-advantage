@@ -224,8 +224,8 @@ describe('IM3 Lesson 1-6 graph bindings', () => {
       ),
     ]);
     expect(ownedRows(moduleTeacher.skills).map((row) => row.standardsCovered)).toEqual([
-      ['math.standard.ccss.hsa-rei-b-4'],
-      ['math.standard.ccss.hsa-rei-b-4'],
+      ['math.standard.ccss.hsa-rei-b-4b'],
+      ['math.standard.ccss.hsa-rei-b-4b'],
     ]);
     expect(ownedRows(activityMapJson.teacherEvidence.skills)).toEqual(
       ownedRows(teacher.skills),

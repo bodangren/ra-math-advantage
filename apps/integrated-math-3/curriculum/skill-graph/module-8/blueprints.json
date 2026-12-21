@@ -398,7 +398,7 @@
         "independentPractice": "comprehension-quiz"
       },
       "workedExampleSpec": {
-        "prompt": "Worked example for 8f: Classify variables and analyze probability distributions to determine expected outcomes",
+        "prompt": "Worked example for 8f: Classify random variables and analyze probability distributions",
         "givens": [
           "See curriculum source"
         ],
@@ -412,7 +412,7 @@
         "explanation": "See curriculum source material."
       },
       "guidedPracticeSpec": {
-        "scaffoldedPrompt": "Guided practice for 8f: Classify variables and analyze probability distributions to determine expected outcomes",
+        "scaffoldedPrompt": "Guided practice for 8f: Classify random variables and analyze probability distributions",
         "stepPrompts": [
           "Step 1"
         ],

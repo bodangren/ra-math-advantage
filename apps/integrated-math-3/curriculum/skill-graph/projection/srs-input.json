@@ -184,7 +184,8 @@
       "nodeId": "math.im3.skill.1.2.interpret-solutions-roots-in-context",
       "blueprintId": "math.im3.skill.1.2.interpret-solutions-roots-in-context.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-rei-b-4"
+        "math.standard.ccss.hsf-if-b-4",
+        "math.standard.ccss.hsa-ced-a-3"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -207,7 +208,7 @@
       "nodeId": "math.im3.skill.1.2.solve-quadratic-equations-by-graphing",
       "blueprintId": "math.im3.skill.1.2.solve-quadratic-equations-by-graphing.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-rei-b-4"
+        "math.standard.ccss.hsa-rei-d-11"
       ],
       "prerequisites": [
         "math.im3.skill.1.1.graph-quadratic-functions"
@@ -220,8 +221,8 @@
       "nodeId": "math.im3.skill.1.3.perform-operations-with-complex-numbers",
       "blueprintId": "math.im3.skill.1.3.perform-operations-with-complex-numbers.blueprint",
       "standards": [
-        "math.standard.ccss.n-cn-a-1",
-        "math.standard.ccss.n-cn-c-7"
+        "math.standard.ccss.n-cn-a-2",
+        "math.standard.ccss.hsn-cn-a-3"
       ],
       "prerequisites": [
         "math.im3.skill.1.3.understand-and-use-the-imaginary-unit-i"
@@ -234,8 +235,7 @@
       "nodeId": "math.im3.skill.1.3.understand-and-use-the-imaginary-unit-i",
       "blueprintId": "math.im3.skill.1.3.understand-and-use-the-imaginary-unit-i.blueprint",
       "standards": [
-        "math.standard.ccss.n-cn-a-1",
-        "math.standard.ccss.n-cn-c-7"
+        "math.standard.ccss.n-cn-a-1"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -246,7 +246,7 @@
       "nodeId": "math.im3.skill.1.4.recognize-special-factor-patterns-gcf-trinomials-difference",
       "blueprintId": "math.im3.skill.1.4.recognize-special-factor-patterns-gcf-trinomials-difference.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-rei-b-4"
+        "math.standard.ccss.a-sse-a-2"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -257,7 +257,8 @@
       "nodeId": "math.im3.skill.1.4.solve-quadratic-equations-by-factoring",
       "blueprintId": "math.im3.skill.1.4.solve-quadratic-equations-by-factoring.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-rei-b-4"
+        "math.standard.ccss.hsa-rei-b-4b",
+        "math.standard.ccss.hsa-sse-b-3a"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -268,7 +269,8 @@
       "nodeId": "math.im3.skill.1.5.connect-completing-the-square-to-vertex-form",
       "blueprintId": "math.im3.skill.1.5.connect-completing-the-square-to-vertex-form.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-rei-b-4"
+        "math.standard.ccss.hsa-sse-b-3b",
+        "math.standard.ccss.hsf-if-c-8a"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -279,7 +281,8 @@
       "nodeId": "math.im3.skill.1.5.solve-quadratic-equations-by-completing-the-square",
       "blueprintId": "math.im3.skill.1.5.solve-quadratic-equations-by-completing-the-square.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-rei-b-4"
+        "math.standard.ccss.hsa-rei-b-4b",
+        "math.standard.ccss.hsa-rei-b-4a"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -290,7 +293,7 @@
       "nodeId": "math.im3.skill.1.6.use-the-discriminant-to-determine-the-number-and-type-of-sol",
       "blueprintId": "math.im3.skill.1.6.use-the-discriminant-to-determine-the-number-and-type-of-sol.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-rei-b-4"
+        "math.standard.ccss.hsa-rei-b-4b"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -301,7 +304,7 @@
       "nodeId": "math.im3.skill.1.6.use-the-quadratic-formula-to-solve-equations",
       "blueprintId": "math.im3.skill.1.6.use-the-quadratic-formula-to-solve-equations.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-rei-b-4"
+        "math.standard.ccss.hsa-rei-b-4b"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -313,7 +316,6 @@
       "nodeId": "math.im3.skill.1.7.graph-quadratic-inequalities-in-two-variables",
       "blueprintId": "math.im3.skill.1.7.graph-quadratic-inequalities-in-two-variables.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-ced-a-1",
         "math.standard.ccss.hsa-ced-a-3"
       ],
       "prerequisites": [
@@ -341,7 +343,8 @@
       "nodeId": "math.im3.skill.1.8.solve-systems-involving-a-linear-and-a-quadratic-equation",
       "blueprintId": "math.im3.skill.1.8.solve-systems-involving-a-linear-and-a-quadratic-equation.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-rei-c-7"
+        "math.standard.ccss.hsa-rei-c-7",
+        "math.standard.ccss.hsa-rei-d-11"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -352,7 +355,7 @@
       "nodeId": "math.im3.skill.1.8.solve-systems-of-two-quadratic-equations",
       "blueprintId": "math.im3.skill.1.8.solve-systems-of-two-quadratic-equations.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-rei-c-7"
+        "math.standard.ccss.hsa-rei-d-11"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -363,11 +366,8 @@
       "nodeId": "math.im3.skill.2.1.graph-and-analyze-polynomial-functions",
       "blueprintId": "math.im3.skill.2.1.graph-and-analyze-polynomial-functions.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-apr-a-1",
-        "math.standard.ccss.hsa-apr-b-2",
-        "math.standard.ccss.hsa-apr-b-3",
-        "math.standard.ccss.hsf-if-b-4",
-        "math.standard.ccss.hsf-if-c-7c"
+        "math.standard.ccss.hsf-if-c-7c",
+        "math.standard.ccss.hsf-if-b-4"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -378,11 +378,8 @@
       "nodeId": "math.im3.skill.2.1.graph-and-analyze-power-functions",
       "blueprintId": "math.im3.skill.2.1.graph-and-analyze-power-functions.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-apr-a-1",
-        "math.standard.ccss.hsa-apr-b-2",
-        "math.standard.ccss.hsa-apr-b-3",
-        "math.standard.ccss.hsf-if-b-4",
-        "math.standard.ccss.hsf-if-c-7c"
+        "math.standard.ccss.hsf-if-c-7c",
+        "math.standard.ccss.hsf-if-b-4"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -393,6 +390,7 @@
       "nodeId": "math.im3.skill.2.2.approximate-zeros-by-graphing-polynomial-functions",
       "blueprintId": "math.im3.skill.2.2.approximate-zeros-by-graphing-polynomial-functions.blueprint",
       "standards": [
+        "math.standard.ccss.hsa-rei-d-11",
         "math.standard.ccss.hsf-if-b-4"
       ],
       "prerequisites": [],
@@ -437,7 +435,7 @@
       "nodeId": "math.im3.skill.2.4.divide-polynomials-by-using-long-division",
       "blueprintId": "math.im3.skill.2.4.divide-polynomials-by-using-long-division.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-apr-a-1"
+        "math.standard.ccss.hsa-apr-d-6"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -448,7 +446,7 @@
       "nodeId": "math.im3.skill.2.4.divide-polynomials-by-using-synthetic-division",
       "blueprintId": "math.im3.skill.2.4.divide-polynomials-by-using-synthetic-division.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-apr-a-1"
+        "math.standard.ccss.hsa-apr-d-6"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -459,7 +457,7 @@
       "nodeId": "math.im3.skill.2.5.expand-powers-of-binomials-by-using-pascals-triangle-and-the",
       "blueprintId": "math.im3.skill.2.5.expand-powers-of-binomials-by-using-pascals-triangle-and-the.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-apr-a-1"
+        "math.standard.ccss.hsa-apr-c-5"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -470,13 +468,7 @@
       "nodeId": "math.im3.skill.3.1.solve-polynomial-equations-by-graphing",
       "blueprintId": "math.im3.skill.3.1.solve-polynomial-equations-by-graphing.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-apr-b-2",
-        "math.standard.ccss.hsa-apr-b-3",
-        "math.standard.ccss.hsa-apr-c-4",
-        "math.standard.ccss.hsa-rei-b-4",
-        "math.standard.ccss.hsa-rei-c-7",
-        "math.standard.ccss.hsf-if-a-2",
-        "math.standard.ccss.n-cn-a-1"
+        "math.standard.ccss.hsa-rei-d-11"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -487,8 +479,7 @@
       "nodeId": "math.im3.skill.3.2.solve-polynomial-equations-by-factoring",
       "blueprintId": "math.im3.skill.3.2.solve-polynomial-equations-by-factoring.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-apr-b-3",
-        "math.standard.ccss.hsa-rei-b-4"
+        "math.standard.ccss.hsa-apr-b-3"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -499,8 +490,8 @@
       "nodeId": "math.im3.skill.3.2.solve-polynomial-equations-by-writing-them-in-quadratic-form",
       "blueprintId": "math.im3.skill.3.2.solve-polynomial-equations-by-writing-them-in-quadratic-form.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-apr-b-3",
-        "math.standard.ccss.hsa-rei-b-4"
+        "math.standard.ccss.a-sse-a-2",
+        "math.standard.ccss.hsa-apr-b-3"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -522,8 +513,7 @@
       "nodeId": "math.im3.skill.3.4.evaluate-functions-by-using-synthetic-substitution",
       "blueprintId": "math.im3.skill.3.4.evaluate-functions-by-using-synthetic-substitution.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-apr-b-2",
-        "math.standard.ccss.hsa-apr-b-3"
+        "math.standard.ccss.hsa-apr-b-2"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -545,7 +535,7 @@
       "nodeId": "math.im3.skill.3.5.use-the-fundamental-theorem-of-algebra-to-determine-the-numb",
       "blueprintId": "math.im3.skill.3.5.use-the-fundamental-theorem-of-algebra-to-determine-the-numb.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-apr-b-3"
+        "math.standard.ccss.hsn-cn-c-9"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -556,14 +546,7 @@
       "nodeId": "math.im3.skill.4.1.find-compositions-of-functions",
       "blueprintId": "math.im3.skill.4.1.find-compositions-of-functions.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-bf-a-1",
-        "math.standard.ccss.hsf-bf-a-1a",
-        "math.standard.ccss.hsf-bf-b-3",
-        "math.standard.ccss.hsf-bf-b-4",
-        "math.standard.ccss.hsf-if-b-4",
-        "math.standard.ccss.hsf-if-c-7a",
-        "math.standard.ccss.n-rn-a-1",
-        "math.standard.ccss.n-rn-a-2"
+        "math.standard.ccss.hsf-bf-a-1c"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -574,14 +557,7 @@
       "nodeId": "math.im3.skill.4.1.find-sums-differences-products-and-quotients-of-functions",
       "blueprintId": "math.im3.skill.4.1.find-sums-differences-products-and-quotients-of-functions.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-bf-a-1",
-        "math.standard.ccss.hsf-bf-a-1a",
-        "math.standard.ccss.hsf-bf-b-3",
-        "math.standard.ccss.hsf-bf-b-4",
-        "math.standard.ccss.hsf-if-b-4",
-        "math.standard.ccss.hsf-if-c-7a",
-        "math.standard.ccss.n-rn-a-1",
-        "math.standard.ccss.n-rn-a-2"
+        "math.standard.ccss.hsf-bf-a-1b"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -592,7 +568,7 @@
       "nodeId": "math.im3.skill.4.2.find-inverses-of-relations",
       "blueprintId": "math.im3.skill.4.2.find-inverses-of-relations.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-bf-b-4"
+        "math.standard.ccss.hsf-bf-b-4a"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -603,7 +579,7 @@
       "nodeId": "math.im3.skill.4.2.verify-that-two-relations-are-inverses-by-using-compositions",
       "blueprintId": "math.im3.skill.4.2.verify-that-two-relations-are-inverses-by-using-compositions.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-bf-b-4"
+        "math.standard.ccss.hsf-bf-b-4b"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -614,7 +590,6 @@
       "nodeId": "math.im3.skill.4.3.simplify-expressions-in-exponential-or-radical-form",
       "blueprintId": "math.im3.skill.4.3.simplify-expressions-in-exponential-or-radical-form.blueprint",
       "standards": [
-        "math.standard.ccss.n-rn-a-1",
         "math.standard.ccss.n-rn-a-2"
       ],
       "prerequisites": [],
@@ -626,7 +601,6 @@
       "nodeId": "math.im3.skill.4.3.simplify-expressions-involving-radicals-and-rational-exponen",
       "blueprintId": "math.im3.skill.4.3.simplify-expressions-involving-radicals-and-rational-exponen.blueprint",
       "standards": [
-        "math.standard.ccss.n-rn-a-1",
         "math.standard.ccss.n-rn-a-2"
       ],
       "prerequisites": [],
@@ -638,7 +612,7 @@
       "nodeId": "math.im3.skill.4.4.graph-and-analyze-cube-root-functions",
       "blueprintId": "math.im3.skill.4.4.graph-and-analyze-cube-root-functions.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-if-c-7a"
+        "math.standard.ccss.hsf-if-c-7b"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -649,7 +623,7 @@
       "nodeId": "math.im3.skill.4.4.graph-and-analyze-square-root-functions",
       "blueprintId": "math.im3.skill.4.4.graph-and-analyze-square-root-functions.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-if-c-7a"
+        "math.standard.ccss.hsf-if-c-7b"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -693,7 +667,7 @@
       "nodeId": "math.im3.skill.4.6.solve-radical-equations-by-graphing-systems-of-equations",
       "blueprintId": "math.im3.skill.4.6.solve-radical-equations-by-graphing-systems-of-equations.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-ced-a-1"
+        "math.standard.ccss.hsa-rei-d-11"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -704,7 +678,7 @@
       "nodeId": "math.im3.skill.4.6.solve-radical-equations-in-one-variable-and-identify-extrane",
       "blueprintId": "math.im3.skill.4.6.solve-radical-equations-in-one-variable-and-identify-extrane.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-ced-a-1"
+        "math.standard.ccss.hsa-rei-a-2"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -715,11 +689,7 @@
       "nodeId": "math.im3.skill.5.1.graph-exponential-decay-functions",
       "blueprintId": "math.im3.skill.5.1.graph-exponential-decay-functions.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-bf-b-5",
-        "math.standard.ccss.hsf-if-c-7e",
-        "math.standard.ccss.hsf-le-a-1",
-        "math.standard.ccss.hsf-le-a-2",
-        "math.standard.ccss.hsf-le-a-4"
+        "math.standard.ccss.hsf-if-c-7e"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -730,11 +700,7 @@
       "nodeId": "math.im3.skill.5.1.graph-exponential-growth-functions",
       "blueprintId": "math.im3.skill.5.1.graph-exponential-growth-functions.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-bf-b-5",
-        "math.standard.ccss.hsf-if-c-7e",
-        "math.standard.ccss.hsf-le-a-1",
-        "math.standard.ccss.hsf-le-a-2",
-        "math.standard.ccss.hsf-le-a-4"
+        "math.standard.ccss.hsf-if-c-7e"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -745,8 +711,7 @@
       "nodeId": "math.im3.skill.5.2.solve-exponential-equations-in-one-variable",
       "blueprintId": "math.im3.skill.5.2.solve-exponential-equations-in-one-variable.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-le-a-2",
-        "math.standard.ccss.hsf-le-b-5"
+        "math.standard.ccss.hsa-ced-a-1"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -757,8 +722,7 @@
       "nodeId": "math.im3.skill.5.2.solve-exponential-inequalities-in-one-variable",
       "blueprintId": "math.im3.skill.5.2.solve-exponential-inequalities-in-one-variable.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-le-a-2",
-        "math.standard.ccss.hsf-le-b-5"
+        "math.standard.ccss.hsa-ced-a-1"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -769,7 +733,7 @@
       "nodeId": "math.im3.skill.5.3.analyze-expressions-and-functions-involving-the-natural-base",
       "blueprintId": "math.im3.skill.5.3.analyze-expressions-and-functions-involving-the-natural-base.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-le-a-2",
+        "math.standard.ccss.hsf-if-c-7e",
         "math.standard.ccss.hsf-le-b-5"
       ],
       "prerequisites": [],
@@ -781,8 +745,7 @@
       "nodeId": "math.im3.skill.5.4.find-sums-of-geometric-series",
       "blueprintId": "math.im3.skill.5.4.find-sums-of-geometric-series.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-le-a-1",
-        "math.standard.ccss.hsf-le-b-5"
+        "math.standard.ccss.hsa-sse-b-4"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -793,8 +756,8 @@
       "nodeId": "math.im3.skill.5.4.generate-geometric-sequences",
       "blueprintId": "math.im3.skill.5.4.generate-geometric-sequences.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-le-a-1",
-        "math.standard.ccss.hsf-le-b-5"
+        "math.standard.ccss.f-bf-a-2",
+        "math.standard.ccss.f-if-a-3"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -805,8 +768,9 @@
       "nodeId": "math.im3.skill.5.5.choose-the-best-function-type-to-model-sets-of-data",
       "blueprintId": "math.im3.skill.5.5.choose-the-best-function-type-to-model-sets-of-data.blueprint",
       "standards": [
+        "math.standard.ccss.hss-id-b-6a",
         "math.standard.ccss.hsf-le-a-1",
-        "math.standard.ccss.hsf-le-a-2"
+        "math.standard.ccss.hss-id-b-6"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -817,12 +781,7 @@
       "nodeId": "math.im3.skill.6.1.write-logarithmic-expressions-in-exponential-form-and-write",
       "blueprintId": "math.im3.skill.6.1.write-logarithmic-expressions-in-exponential-form-and-write.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-bf-b-5",
-        "math.standard.ccss.hsf-if-c-7e",
-        "math.standard.ccss.hsf-le-a-1",
-        "math.standard.ccss.hsf-le-a-2",
-        "math.standard.ccss.hsf-le-a-4",
-        "math.standard.ccss.hsf-le-b-5"
+        "math.standard.ccss.hsf-bf-b-5"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -844,8 +803,8 @@
       "nodeId": "math.im3.skill.6.3.solve-exponential-equations-by-using-common-logarithms",
       "blueprintId": "math.im3.skill.6.3.solve-exponential-equations-by-using-common-logarithms.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-bf-b-5",
-        "math.standard.ccss.hsf-le-a-4"
+        "math.standard.ccss.hsf-le-a-4",
+        "math.standard.ccss.hsf-bf-b-5"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -856,8 +815,7 @@
       "nodeId": "math.im3.skill.6.4.simplify-expressions-with-natural-logarithms",
       "blueprintId": "math.im3.skill.6.4.simplify-expressions-with-natural-logarithms.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-if-c-7e",
-        "math.standard.ccss.hsf-le-a-4"
+        "math.standard.ccss.hsf-bf-b-5"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -868,8 +826,8 @@
       "nodeId": "math.im3.skill.6.4.solve-exponential-equations-by-using-natural-logarithms",
       "blueprintId": "math.im3.skill.6.4.solve-exponential-equations-by-using-natural-logarithms.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-if-c-7e",
-        "math.standard.ccss.hsf-le-a-4"
+        "math.standard.ccss.hsf-le-a-4",
+        "math.standard.ccss.hsf-bf-b-5"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -880,7 +838,9 @@
       "nodeId": "math.im3.skill.6.5.write-and-solve-exponential-decay-equations",
       "blueprintId": "math.im3.skill.6.5.write-and-solve-exponential-decay-equations.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-le-a-4"
+        "math.standard.ccss.hsf-le-a-2",
+        "math.standard.ccss.hsf-le-a-4",
+        "math.standard.ccss.hsf-le-b-5"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -891,7 +851,9 @@
       "nodeId": "math.im3.skill.6.5.write-and-solve-exponential-growth-equations-and-inequalitie",
       "blueprintId": "math.im3.skill.6.5.write-and-solve-exponential-growth-equations-and-inequalitie.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-le-a-4"
+        "math.standard.ccss.hsf-le-a-2",
+        "math.standard.ccss.hsf-le-a-4",
+        "math.standard.ccss.hsf-le-b-5"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -902,10 +864,7 @@
       "nodeId": "math.im3.skill.7.1.simplify-rational-expressions",
       "blueprintId": "math.im3.skill.7.1.simplify-rational-expressions.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-apr-d-6",
-        "math.standard.ccss.hsa-ced-a-2",
-        "math.standard.ccss.hsa-rei-a-2",
-        "math.standard.ccss.hsf-if-c-7d"
+        "math.standard.ccss.hsa-apr-d-6"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -916,10 +875,8 @@
       "nodeId": "math.im3.skill.7.1.simplify-rational-expressions-by-multiplying-and-dividing",
       "blueprintId": "math.im3.skill.7.1.simplify-rational-expressions-by-multiplying-and-dividing.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-apr-d-6",
-        "math.standard.ccss.hsa-ced-a-2",
-        "math.standard.ccss.hsa-rei-a-2",
-        "math.standard.ccss.hsf-if-c-7d"
+        "math.standard.ccss.hsa-apr-d-7",
+        "math.standard.ccss.a-sse-a-2"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -930,7 +887,7 @@
       "nodeId": "math.im3.skill.7.2.simplify-complex-fractions",
       "blueprintId": "math.im3.skill.7.2.simplify-complex-fractions.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-apr-d-6"
+        "math.standard.ccss.hsa-apr-d-7"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -941,7 +898,8 @@
       "nodeId": "math.im3.skill.7.2.simplify-rational-expressions-by-adding-and-subtracting",
       "blueprintId": "math.im3.skill.7.2.simplify-rational-expressions-by-adding-and-subtracting.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-apr-d-6"
+        "math.standard.ccss.hsa-apr-d-7",
+        "math.standard.ccss.a-sse-a-2"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -952,6 +910,7 @@
       "nodeId": "math.im3.skill.7.3.graph-and-write-reciprocal-functions-by-using-transformation",
       "blueprintId": "math.im3.skill.7.3.graph-and-write-reciprocal-functions-by-using-transformation.blueprint",
       "standards": [
+        "math.standard.ccss.hsf-bf-b-3",
         "math.standard.ccss.hsf-if-c-7d"
       ],
       "prerequisites": [],
@@ -963,7 +922,8 @@
       "nodeId": "math.im3.skill.7.3.graph-reciprocal-functions-by-making-tables-of-values",
       "blueprintId": "math.im3.skill.7.3.graph-reciprocal-functions-by-making-tables-of-values.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-if-c-7d"
+        "math.standard.ccss.hsf-if-c-7d",
+        "math.standard.ccss.hsf-if-b-5"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -974,7 +934,8 @@
       "nodeId": "math.im3.skill.7.4.graph-and-analyze-rational-functions-with-oblique-asymptotes",
       "blueprintId": "math.im3.skill.7.4.graph-and-analyze-rational-functions-with-oblique-asymptotes.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-if-c-7d"
+        "math.standard.ccss.hsf-if-c-7d",
+        "math.standard.ccss.hsa-apr-d-6"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -985,7 +946,8 @@
       "nodeId": "math.im3.skill.7.4.graph-and-analyze-rational-functions-with-vertical-and-horiz",
       "blueprintId": "math.im3.skill.7.4.graph-and-analyze-rational-functions-with-vertical-and-horiz.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-if-c-7d"
+        "math.standard.ccss.hsf-if-c-7d",
+        "math.standard.ccss.hsf-if-b-4"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -996,8 +958,7 @@
       "nodeId": "math.im3.skill.7.5.recognize-and-solve-direct-and-joint-variation-equations",
       "blueprintId": "math.im3.skill.7.5.recognize-and-solve-direct-and-joint-variation-equations.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-if-c-7e",
-        "math.standard.ccss.hsf-le-a-1"
+        "math.standard.ccss.hsa-ced-a-2"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -1008,8 +969,7 @@
       "nodeId": "math.im3.skill.7.5.recognize-and-solve-inverse-and-combined-variation-equations",
       "blueprintId": "math.im3.skill.7.5.recognize-and-solve-inverse-and-combined-variation-equations.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-if-c-7e",
-        "math.standard.ccss.hsf-le-a-1"
+        "math.standard.ccss.hsa-ced-a-2"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -1020,8 +980,8 @@
       "nodeId": "math.im3.skill.7.6.solve-rational-equations-in-one-variable",
       "blueprintId": "math.im3.skill.7.6.solve-rational-equations-in-one-variable.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-ced-a-1",
-        "math.standard.ccss.hsa-rei-a-2"
+        "math.standard.ccss.hsa-rei-a-2",
+        "math.standard.ccss.hsa-ced-a-1"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -1032,8 +992,7 @@
       "nodeId": "math.im3.skill.7.6.solve-rational-inequalities-in-one-variable",
       "blueprintId": "math.im3.skill.7.6.solve-rational-inequalities-in-one-variable.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-ced-a-1",
-        "math.standard.ccss.hsa-rei-a-2"
+        "math.standard.ccss.hsa-ced-a-1"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -1045,14 +1004,7 @@
       "blueprintId": "math.im3.skill.8.1.classify-sampling-methods-and-identify-bias-in-samples-and-s.blueprint",
       "standards": [
         "math.standard.ccss.hss-ic-a-1",
-        "math.standard.ccss.hss-ic-b-3",
-        "math.standard.ccss.hss-ic-b-4",
-        "math.standard.ccss.hss-ic-b-5",
-        "math.standard.ccss.hss-ic-b-6",
-        "math.standard.ccss.hss-id-a-1",
-        "math.standard.ccss.hss-id-a-2",
-        "math.standard.ccss.hss-id-a-3",
-        "math.standard.ccss.hss-id-b-6"
+        "math.standard.ccss.hss-ic-b-3"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -1063,15 +1015,7 @@
       "nodeId": "math.im3.skill.8.1.distinguish-among-sample-surveys-experiments-and-observation",
       "blueprintId": "math.im3.skill.8.1.distinguish-among-sample-surveys-experiments-and-observation.blueprint",
       "standards": [
-        "math.standard.ccss.hss-ic-a-1",
-        "math.standard.ccss.hss-ic-b-3",
-        "math.standard.ccss.hss-ic-b-4",
-        "math.standard.ccss.hss-ic-b-5",
-        "math.standard.ccss.hss-ic-b-6",
-        "math.standard.ccss.hss-id-a-1",
-        "math.standard.ccss.hss-id-a-2",
-        "math.standard.ccss.hss-id-a-3",
-        "math.standard.ccss.hss-id-b-6"
+        "math.standard.ccss.hss-ic-b-3"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -1082,8 +1026,7 @@
       "nodeId": "math.im3.skill.8.2.compare-theoretical-and-experimental-probabilities",
       "blueprintId": "math.im3.skill.8.2.compare-theoretical-and-experimental-probabilities.blueprint",
       "standards": [
-        "math.standard.ccss.hss-ic-b-5",
-        "math.standard.ccss.hss-ic-b-6"
+        "math.standard.ccss.hss-ic-a-2"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -1094,8 +1037,7 @@
       "nodeId": "math.im3.skill.8.2.determine-whether-models-are-consistent-with-results-from-si",
       "blueprintId": "math.im3.skill.8.2.determine-whether-models-are-consistent-with-results-from-si.blueprint",
       "standards": [
-        "math.standard.ccss.hss-ic-b-5",
-        "math.standard.ccss.hss-ic-b-6"
+        "math.standard.ccss.hss-ic-a-2"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -1106,8 +1048,8 @@
       "nodeId": "math.im3.skill.8.3.describe-distributions-by-finding-their-mean-and-standard-de",
       "blueprintId": "math.im3.skill.8.3.describe-distributions-by-finding-their-mean-and-standard-de.blueprint",
       "standards": [
-        "math.standard.ccss.hss-id-a-1",
-        "math.standard.ccss.hss-id-a-2"
+        "math.standard.ccss.hss-id-a-2",
+        "math.standard.ccss.hss-id-a-3"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -1118,8 +1060,7 @@
       "nodeId": "math.im3.skill.8.4.analyze-normally-distributed-variables-by-using-the-empirica",
       "blueprintId": "math.im3.skill.8.4.analyze-normally-distributed-variables-by-using-the-empirica.blueprint",
       "standards": [
-        "math.standard.ccss.hss-id-a-3",
-        "math.standard.ccss.hss-id-b-6"
+        "math.standard.ccss.hss-id-a-4"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -1130,8 +1071,7 @@
       "nodeId": "math.im3.skill.8.4.analyze-standardized-data-and-distributions-by-using-z-value",
       "blueprintId": "math.im3.skill.8.4.analyze-standardized-data-and-distributions-by-using-z-value.blueprint",
       "standards": [
-        "math.standard.ccss.hss-id-a-3",
-        "math.standard.ccss.hss-id-b-6"
+        "math.standard.ccss.hss-id-a-4"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -1142,8 +1082,7 @@
       "nodeId": "math.im3.skill.8.4.classify-variables-and-analyze-probability-distributions-to",
       "blueprintId": "math.im3.skill.8.4.classify-variables-and-analyze-probability-distributions-to.blueprint",
       "standards": [
-        "math.standard.ccss.hss-id-a-3",
-        "math.standard.ccss.hss-id-b-6"
+        "math.standard.ccss.hss-md-a-1"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -1154,8 +1093,7 @@
       "nodeId": "math.im3.skill.8.5.use-sample-data-to-infer-a-population-mean-by-using-confiden",
       "blueprintId": "math.im3.skill.8.5.use-sample-data-to-infer-a-population-mean-by-using-confiden.blueprint",
       "standards": [
-        "math.standard.ccss.hss-ic-b-4",
-        "math.standard.ccss.hss-ic-b-6"
+        "math.standard.ccss.hss-ic-b-4"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -1179,9 +1117,7 @@
       "blueprintId": "math.im3.skill.9.1.convert-between-degree-and-radian-measures-and-find-arc-leng.blueprint",
       "standards": [
         "math.standard.ccss.hsf-tf-a-1",
-        "math.standard.ccss.hsf-tf-a-2",
-        "math.standard.ccss.hsf-tf-a-4",
-        "math.standard.ccss.hsf-tf-b-5"
+        "math.standard.ccss.g-c-b-5"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -1192,10 +1128,7 @@
       "nodeId": "math.im3.skill.9.1.draw-angles-in-standard-position-and-identify-coterminal-ang",
       "blueprintId": "math.im3.skill.9.1.draw-angles-in-standard-position-and-identify-coterminal-ang.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-tf-a-1",
-        "math.standard.ccss.hsf-tf-a-2",
-        "math.standard.ccss.hsf-tf-a-4",
-        "math.standard.ccss.hsf-tf-b-5"
+        "math.standard.ccss.hsf-tf-a-2"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -1206,7 +1139,7 @@
       "nodeId": "math.im3.skill.9.2.find-values-of-trigonometric-functions-by-using-reference-an",
       "blueprintId": "math.im3.skill.9.2.find-values-of-trigonometric-functions-by-using-reference-an.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-tf-a-1",
+        "math.standard.ccss.hsf-tf-a-3",
         "math.standard.ccss.hsf-tf-a-2"
       ],
       "prerequisites": [],
@@ -1218,8 +1151,7 @@
       "nodeId": "math.im3.skill.9.2.find-values-of-trigonometric-functions-for-acute-angles",
       "blueprintId": "math.im3.skill.9.2.find-values-of-trigonometric-functions-for-acute-angles.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-tf-a-1",
-        "math.standard.ccss.hsf-tf-a-2"
+        "math.standard.ccss.g-srt-c-6"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -1230,7 +1162,6 @@
       "nodeId": "math.im3.skill.9.2.find-values-of-trigonometric-functions-of-general-angles",
       "blueprintId": "math.im3.skill.9.2.find-values-of-trigonometric-functions-of-general-angles.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-tf-a-1",
         "math.standard.ccss.hsf-tf-a-2"
       ],
       "prerequisites": [],
@@ -1243,7 +1174,7 @@
       "blueprintId": "math.im3.skill.9.3.find-values-of-trigonometric-functions-given-a-point-on-a-un.blueprint",
       "standards": [
         "math.standard.ccss.hsf-tf-a-2",
-        "math.standard.ccss.hsf-tf-a-4"
+        "math.standard.ccss.hsf-tf-a-3"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -1255,7 +1186,7 @@
       "blueprintId": "math.im3.skill.9.3.find-values-of-trigonometric-functions-that-model-periodic-e.blueprint",
       "standards": [
         "math.standard.ccss.hsf-tf-a-2",
-        "math.standard.ccss.hsf-tf-a-4"
+        "math.standard.ccss.hsf-tf-b-5"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -1266,8 +1197,8 @@
       "nodeId": "math.im3.skill.9.4.graph-and-analyze-sine-and-cosine-functions",
       "blueprintId": "math.im3.skill.9.4.graph-and-analyze-sine-and-cosine-functions.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-tf-a-2",
-        "math.standard.ccss.hsf-tf-b-5"
+        "math.standard.ccss.hsf-if-c-7e",
+        "math.standard.ccss.hsf-if-b-4"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -1278,8 +1209,8 @@
       "nodeId": "math.im3.skill.9.4.model-periodic-real-world-situations-with-sine-and-cosine-fu",
       "blueprintId": "math.im3.skill.9.4.model-periodic-real-world-situations-with-sine-and-cosine-fu.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-tf-a-2",
-        "math.standard.ccss.hsf-tf-b-5"
+        "math.standard.ccss.hsf-tf-b-5",
+        "math.standard.ccss.hsf-if-b-4"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -1290,7 +1221,8 @@
       "nodeId": "math.im3.skill.9.5.graph-and-analyze-reciprocal-trigonometric-functions",
       "blueprintId": "math.im3.skill.9.5.graph-and-analyze-reciprocal-trigonometric-functions.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-tf-b-5"
+        "math.standard.ccss.hsf-if-c-7e",
+        "math.standard.ccss.hsf-if-b-4"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -1301,7 +1233,8 @@
       "nodeId": "math.im3.skill.9.5.graph-and-analyze-tangent-functions",
       "blueprintId": "math.im3.skill.9.5.graph-and-analyze-tangent-functions.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-tf-b-5"
+        "math.standard.ccss.hsf-if-c-7e",
+        "math.standard.ccss.hsf-bf-b-3"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -1312,7 +1245,8 @@
       "nodeId": "math.im3.skill.9.6.graph-horizontal-translations-of-trigonometric-functions",
       "blueprintId": "math.im3.skill.9.6.graph-horizontal-translations-of-trigonometric-functions.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-tf-b-5"
+        "math.standard.ccss.hsf-bf-b-3",
+        "math.standard.ccss.hsf-if-c-7e"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -1323,6 +1257,7 @@
       "nodeId": "math.im3.skill.9.6.graph-vertical-translations-of-trigonometric-functions",
       "blueprintId": "math.im3.skill.9.6.graph-vertical-translations-of-trigonometric-functions.blueprint",
       "standards": [
+        "math.standard.ccss.hsf-bf-b-3",
         "math.standard.ccss.hsf-tf-b-5"
       ],
       "prerequisites": [],
@@ -1334,7 +1269,8 @@
       "nodeId": "math.im3.skill.9.7.find-values-of-angle-measures-by-using-inverse-trigonometric",
       "blueprintId": "math.im3.skill.9.7.find-values-of-angle-measures-by-using-inverse-trigonometric.blueprint",
       "standards": [
-        "math.standard.ccss.hsf-tf-a-2"
+        "math.standard.ccss.f-tf-b-7",
+        "math.standard.ccss.f-tf-b-6"
       ],
       "prerequisites": [],
       "difficulty": 0.5,

@@ -1059,140 +1059,16 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:step-by-step-solver:logarithmic-exponential-form",
-        "family-objective:graphing-explorer:exponential-functions-log",
-        "family-objective:comprehension-quiz:logarithmic-vocabulary"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.write-logarithmic-expressions-in-exponential-form-and-write"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-1; Aligned via problem family step-by-step-solver:logarithmic-exponential-form objective; Aligned via problem family graphing-explorer:exponential-functions-log objective; Aligned via problem family comprehension-quiz:logarithmic-vocabulary objective",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-6-1-write-logarithmic-expressions-in-exponential-form-and-write-to-ccss-hsf-if-c-7e",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.6.1.write-logarithmic-expressions-in-exponential-form-and-write",
-      "targetId": "math.standard.ccss.hsf-if-c-7e",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:graphing-explorer:logarithmic-functions",
-        "family-objective:graphing-explorer:exponential-functions-log"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-1; Aligned via problem family graphing-explorer:logarithmic-functions objective; Aligned via problem family graphing-explorer:exponential-functions-log objective",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-6-1-write-logarithmic-expressions-in-exponential-form-and-write-to-ccss-hsf-le-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.6.1.write-logarithmic-expressions-in-exponential-form-and-write",
-      "targetId": "math.standard.ccss.hsf-le-a-1",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:natural-logarithms",
-        "family-objective:step-by-step-solver:compare-exponential-logarithmic"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:natural-logarithms objective; Aligned via problem family step-by-step-solver:compare-exponential-logarithmic objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-6-1-write-logarithmic-expressions-in-exponential-form-and-write-to-ccss-hsf-le-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.6.1.write-logarithmic-expressions-in-exponential-form-and-write",
-      "targetId": "math.standard.ccss.hsf-le-a-2",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:natural-logarithms",
-        "family-objective:step-by-step-solver:continuous-growth-decay",
-        "family-objective:step-by-step-solver:compare-exponential-logarithmic"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:natural-logarithms objective; Aligned via problem family step-by-step-solver:continuous-growth-decay objective; Aligned via problem family step-by-step-solver:compare-exponential-logarithmic objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-6-1-write-logarithmic-expressions-in-exponential-form-and-write-to-ccss-hsf-le-a-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.6.1.write-logarithmic-expressions-in-exponential-form-and-write",
-      "targetId": "math.standard.ccss.hsf-le-a-4",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:logarithmic-exponential-form",
-        "family-objective:step-by-step-solver:solve-logarithmic-equations",
-        "family-objective:comprehension-quiz:logarithmic-vocabulary"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:logarithmic-exponential-form objective; Aligned via problem family step-by-step-solver:solve-logarithmic-equations objective; Aligned via problem family comprehension-quiz:logarithmic-vocabulary objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-6-1-write-logarithmic-expressions-in-exponential-form-and-write-to-ccss-hsf-le-b-5",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.6.1.write-logarithmic-expressions-in-exponential-form-and-write",
-      "targetId": "math.standard.ccss.hsf-le-b-5",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:properties-of-logarithms",
-        "family-objective:step-by-step-solver:change-of-base"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:properties-of-logarithms objective; Aligned via problem family step-by-step-solver:change-of-base objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -1204,42 +1080,15 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.solve-logarithmic-equations-using-properties-of-equality"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-2",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-6-3-solve-exponential-equations-by-using-common-logarithms-to-ccss-hsf-bf-b-5",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.6.3.solve-exponential-equations-by-using-common-logarithms",
-      "targetId": "math.standard.ccss.hsf-bf-b-5",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-3",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-3",
-      "metadata": {
-        "isPrimary": false,
         "course": "im3"
       }
     },
@@ -1252,90 +1101,57 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-3",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.solve-exponential-equations-by-using-common-logarithms"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-3",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-skill-6-4-simplify-expressions-with-natural-logarithms-to-ccss-hsf-if-c-7e",
+      "id": "math.alignment.im3-skill-6-3-solve-exponential-equations-by-using-common-logarithms-to-ccss-hsf-bf-b-5",
       "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.6.4.simplify-expressions-with-natural-logarithms",
-      "targetId": "math.standard.ccss.hsf-if-c-7e",
+      "sourceId": "math.im3.skill.6.3.solve-exponential-equations-by-using-common-logarithms",
+      "targetId": "math.standard.ccss.hsf-bf-b-5",
       "weight": 0.5,
-      "confidence": "high",
+      "confidence": "medium",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-4",
-          "note": "Mapped via lesson standard"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.solve-exponential-equations-by-using-common-logarithms"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-4",
       "metadata": {
         "isPrimary": false,
         "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-skill-6-4-simplify-expressions-with-natural-logarithms-to-ccss-hsf-le-a-4",
+      "id": "math.alignment.im3-skill-6-4-simplify-expressions-with-natural-logarithms-to-ccss-hsf-bf-b-5",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.skill.6.4.simplify-expressions-with-natural-logarithms",
-      "targetId": "math.standard.ccss.hsf-le-a-4",
+      "targetId": "math.standard.ccss.hsf-bf-b-5",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.simplify-expressions-with-natural-logarithms"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-4",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-6-4-solve-exponential-equations-by-using-natural-logarithms-to-ccss-hsf-if-c-7e",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.6.4.solve-exponential-equations-by-using-natural-logarithms",
-      "targetId": "math.standard.ccss.hsf-if-c-7e",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-4",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-4",
-      "metadata": {
-        "isPrimary": false,
         "course": "im3"
       }
     },
@@ -1348,20 +1164,58 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.solve-exponential-equations-by-using-natural-logarithms"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-4",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-6-4-solve-exponential-equations-by-using-natural-logarithms-to-ccss-hsf-bf-b-5",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.6.4.solve-exponential-equations-by-using-natural-logarithms",
+      "targetId": "math.standard.ccss.hsf-bf-b-5",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.solve-exponential-equations-by-using-natural-logarithms"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-6-5-write-and-solve-exponential-decay-equations-to-ccss-hsf-le-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.6.5.write-and-solve-exponential-decay-equations",
+      "targetId": "math.standard.ccss.hsf-le-a-2",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.write-and-solve-exponential-decay-equations"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
       }
     },
     {
@@ -1369,24 +1223,62 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im3.skill.6.5.write-and-solve-exponential-decay-equations",
       "targetId": "math.standard.ccss.hsf-le-a-4",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.write-and-solve-exponential-decay-equations"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-6-5-write-and-solve-exponential-decay-equations-to-ccss-hsf-le-b-5",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.6.5.write-and-solve-exponential-decay-equations",
+      "targetId": "math.standard.ccss.hsf-le-b-5",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.write-and-solve-exponential-decay-equations"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-6-5-write-and-solve-exponential-growth-equations-and-inequalitie-to-ccss-hsf-le-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.6.5.write-and-solve-exponential-growth-equations-and-inequalitie",
+      "targetId": "math.standard.ccss.hsf-le-a-2",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-5",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.write-and-solve-exponential-growth-equations-and-inequalitie"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-5",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -1394,24 +1286,41 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im3.skill.6.5.write-and-solve-exponential-growth-equations-and-inequalitie",
       "targetId": "math.standard.ccss.hsf-le-a-4",
-      "weight": 0.75,
-      "confidence": "high",
+      "weight": 0.5,
+      "confidence": "medium",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-6-lesson-5",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.write-and-solve-exponential-growth-equations-and-inequalitie"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-6-lesson-5",
       "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-6-5-write-and-solve-exponential-growth-equations-and-inequalitie-to-ccss-hsf-le-b-5",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.6.5.write-and-solve-exponential-growth-equations-and-inequalitie",
+      "targetId": "math.standard.ccss.hsf-le-b-5",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.write-and-solve-exponential-growth-equations-and-inequalitie"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
       }
     },
     {

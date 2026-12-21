@@ -705,163 +705,24 @@
       }
     },
     {
-      "id": "math.alignment.im3-skill-3-1-solve-polynomial-equations-by-graphing-to-ccss-hsa-apr-b-2",
+      "id": "math.alignment.im3-skill-3-1-solve-polynomial-equations-by-graphing-to-ccss-hsa-rei-d-11",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.skill.3.1.solve-polynomial-equations-by-graphing",
-      "targetId": "math.standard.ccss.hsa-apr-b-2",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:synthetic-substitution",
-        "family-objective:step-by-step-solver:find-zeros-polynomials"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:synthetic-substitution objective; Aligned via problem family step-by-step-solver:find-zeros-polynomials objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-3-1-solve-polynomial-equations-by-graphing-to-ccss-hsa-apr-b-3",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.3.1.solve-polynomial-equations-by-graphing",
-      "targetId": "math.standard.ccss.hsa-apr-b-3",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:find-zeros-polynomials",
-        "family-objective:step-by-step-solver:fundamental-theorem-algebra"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:find-zeros-polynomials objective; Aligned via problem family step-by-step-solver:fundamental-theorem-algebra objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-3-1-solve-polynomial-equations-by-graphing-to-ccss-hsa-apr-c-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.3.1.solve-polynomial-equations-by-graphing",
-      "targetId": "math.standard.ccss.hsa-apr-c-4",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:solve-polynomial-equations",
-        "family-objective:step-by-step-solver:prove-polynomial-identities",
-        "family-objective:step-by-step-solver:numerical-relationships",
-        "family-objective:comprehension-quiz:polynomial-equations-vocabulary"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:solve-polynomial-equations objective; Aligned via problem family step-by-step-solver:prove-polynomial-identities objective; Aligned via problem family step-by-step-solver:numerical-relationships objective; Aligned via problem family comprehension-quiz:polynomial-equations-vocabulary objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-3-1-solve-polynomial-equations-by-graphing-to-ccss-hsa-rei-b-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.3.1.solve-polynomial-equations-by-graphing",
-      "targetId": "math.standard.ccss.hsa-rei-b-4",
+      "targetId": "math.standard.ccss.hsa-rei-d-11",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-3-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:step-by-step-solver:solve-polynomial-equations",
-        "family-objective:graphing-explorer:solve-polynomial-by-graphing"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.solve-polynomial-equations-by-graphing"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-3-lesson-1; Aligned via problem family step-by-step-solver:solve-polynomial-equations objective; Aligned via problem family graphing-explorer:solve-polynomial-by-graphing objective",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-3-1-solve-polynomial-equations-by-graphing-to-ccss-hsa-rei-c-7",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.3.1.solve-polynomial-equations-by-graphing",
-      "targetId": "math.standard.ccss.hsa-rei-c-7",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:linear-quadratic-systems",
-        "family-objective:graphing-explorer:linear-quadratic-systems"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:linear-quadratic-systems objective; Aligned via problem family graphing-explorer:linear-quadratic-systems objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-3-1-solve-polynomial-equations-by-graphing-to-ccss-hsf-if-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.3.1.solve-polynomial-equations-by-graphing",
-      "targetId": "math.standard.ccss.hsf-if-a-2",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:graphing-explorer:solve-polynomial-by-graphing",
-        "family-objective:step-by-step-solver:synthetic-substitution"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family graphing-explorer:solve-polynomial-by-graphing objective; Aligned via problem family step-by-step-solver:synthetic-substitution objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-3-1-solve-polynomial-equations-by-graphing-to-ccss-n-cn-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.3.1.solve-polynomial-equations-by-graphing",
-      "targetId": "math.standard.ccss.n-cn-a-1",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:fundamental-theorem-algebra"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:fundamental-theorem-algebra objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -869,46 +730,40 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im3.skill.3.2.solve-polynomial-equations-by-factoring",
       "targetId": "math.standard.ccss.hsa-apr-b-3",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-3-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-3-lesson-2",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-3-2-solve-polynomial-equations-by-factoring-to-ccss-hsa-rei-b-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.3.2.solve-polynomial-equations-by-factoring",
-      "targetId": "math.standard.ccss.hsa-rei-b-4",
       "weight": 0.5,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-3-lesson-2",
-          "note": "Mapped via lesson standard"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.solve-polynomial-equations-by-factoring-using-the-zero-produ"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-3-lesson-2",
       "metadata": {
-        "isPrimary": false,
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-3-2-solve-polynomial-equations-by-writing-them-in-quadratic-form-to-ccss-a-sse-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.3.2.solve-polynomial-equations-by-writing-them-in-quadratic-form",
+      "targetId": "math.standard.ccss.a-sse-a-2",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.solve-polynomial-equations-by-writing-them-in-quadratic-form"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
         "course": "im3"
       }
     },
@@ -917,44 +772,17 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im3.skill.3.2.solve-polynomial-equations-by-writing-them-in-quadratic-form",
       "targetId": "math.standard.ccss.hsa-apr-b-3",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-3-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-3-lesson-2",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-3-2-solve-polynomial-equations-by-writing-them-in-quadratic-form-to-ccss-hsa-rei-b-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.3.2.solve-polynomial-equations-by-writing-them-in-quadratic-form",
-      "targetId": "math.standard.ccss.hsa-rei-b-4",
       "weight": 0.5,
-      "confidence": "high",
+      "confidence": "medium",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-3-lesson-2",
-          "note": "Mapped via lesson standard"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.solve-polynomial-equations-by-writing-them-in-quadratic-form"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-3-lesson-2",
       "metadata": {
         "isPrimary": false,
         "course": "im3"
@@ -969,20 +797,16 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-3-lesson-3",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.prove-polynomial-identities-and-use-them-to-describe-numeric"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-3-lesson-3",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -994,42 +818,15 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-3-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.evaluate-functions-by-using-synthetic-substitution"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-3-lesson-4",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-3-4-evaluate-functions-by-using-synthetic-substitution-to-ccss-hsa-apr-b-3",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.3.4.evaluate-functions-by-using-synthetic-substitution",
-      "targetId": "math.standard.ccss.hsa-apr-b-3",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-3-lesson-4",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-3-lesson-4",
-      "metadata": {
-        "isPrimary": false,
         "course": "im3"
       }
     },
@@ -1042,45 +839,37 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-3-lesson-5",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.determine-the-number-and-type-of-roots-of-polynomial-equatio"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-3-lesson-5",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-skill-3-5-use-the-fundamental-theorem-of-algebra-to-determine-the-numb-to-ccss-hsa-apr-b-3",
+      "id": "math.alignment.im3-skill-3-5-use-the-fundamental-theorem-of-algebra-to-determine-the-numb-to-ccss-hsn-cn-c-9",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.skill.3.5.use-the-fundamental-theorem-of-algebra-to-determine-the-numb",
-      "targetId": "math.standard.ccss.hsa-apr-b-3",
+      "targetId": "math.standard.ccss.hsn-cn-c-9",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-3-lesson-5",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.use-the-fundamental-theorem-of-algebra-to-determine-the-numb"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-3-lesson-5",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {

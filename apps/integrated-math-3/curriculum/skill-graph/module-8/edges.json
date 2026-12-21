@@ -723,21 +723,16 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:comprehension-quiz:sampling-methods"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.classify-sampling-methods-and-identify-bias-in-samples-and-s"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-1; Aligned via problem family comprehension-quiz:sampling-methods objective",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -745,203 +740,20 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im3.skill.8.1.classify-sampling-methods-and-identify-bias-in-samples-and-s",
       "targetId": "math.standard.ccss.hss-ic-b-3",
-      "weight": 0.75,
-      "confidence": "high",
+      "weight": 0.5,
+      "confidence": "medium",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:comprehension-quiz:sampling-methods"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.classify-sampling-methods-and-identify-bias-in-samples-and-s"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-1; Aligned via problem family comprehension-quiz:sampling-methods objective",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-8-1-classify-sampling-methods-and-identify-bias-in-samples-and-s-to-ccss-hss-ic-b-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.8.1.classify-sampling-methods-and-identify-bias-in-samples-and-s",
-      "targetId": "math.standard.ccss.hss-ic-b-4",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:normal-distribution",
-        "family-objective:comprehension-quiz:confidence-intervals"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:normal-distribution objective; Aligned via problem family comprehension-quiz:confidence-intervals objective",
       "metadata": {
         "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-8-1-classify-sampling-methods-and-identify-bias-in-samples-and-s-to-ccss-hss-ic-b-5",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.8.1.classify-sampling-methods-and-identify-bias-in-samples-and-s",
-      "targetId": "math.standard.ccss.hss-ic-b-5",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:normal-distribution",
-        "family-objective:comprehension-quiz:confidence-intervals"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:normal-distribution objective; Aligned via problem family comprehension-quiz:confidence-intervals objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-8-1-classify-sampling-methods-and-identify-bias-in-samples-and-s-to-ccss-hss-ic-b-6",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.8.1.classify-sampling-methods-and-identify-bias-in-samples-and-s",
-      "targetId": "math.standard.ccss.hss-ic-b-6",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:confidence-intervals"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:confidence-intervals objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-8-1-classify-sampling-methods-and-identify-bias-in-samples-and-s-to-ccss-hss-id-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.8.1.classify-sampling-methods-and-identify-bias-in-samples-and-s",
-      "targetId": "math.standard.ccss.hss-id-a-1",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:probability-simulations",
-        "family-objective:graphing-explorer:statistical-graphs"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:probability-simulations objective; Aligned via problem family graphing-explorer:statistical-graphs objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-8-1-classify-sampling-methods-and-identify-bias-in-samples-and-s-to-ccss-hss-id-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.8.1.classify-sampling-methods-and-identify-bias-in-samples-and-s",
-      "targetId": "math.standard.ccss.hss-id-a-2",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:probability-simulations",
-        "family-objective:comprehension-quiz:data-distributions"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:probability-simulations objective; Aligned via problem family comprehension-quiz:data-distributions objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-8-1-classify-sampling-methods-and-identify-bias-in-samples-and-s-to-ccss-hss-id-a-3",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.8.1.classify-sampling-methods-and-identify-bias-in-samples-and-s",
-      "targetId": "math.standard.ccss.hss-id-a-3",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:data-distributions"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:data-distributions objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-8-1-classify-sampling-methods-and-identify-bias-in-samples-and-s-to-ccss-hss-id-b-6",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.8.1.classify-sampling-methods-and-identify-bias-in-samples-and-s",
-      "targetId": "math.standard.ccss.hss-id-b-6",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:two-variable-data",
-        "family-objective:graphing-explorer:statistical-graphs"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:two-variable-data objective; Aligned via problem family graphing-explorer:statistical-graphs objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-8-1-distinguish-among-sample-surveys-experiments-and-observation-to-ccss-hss-ic-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.8.1.distinguish-among-sample-surveys-experiments-and-observation",
-      "targetId": "math.standard.ccss.hss-ic-a-1",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:comprehension-quiz:sampling-methods"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-1; Aligned via problem family comprehension-quiz:sampling-methods objective",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -953,294 +765,58 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:comprehension-quiz:sampling-methods"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-1; Aligned via problem family comprehension-quiz:sampling-methods objective",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-8-1-distinguish-among-sample-surveys-experiments-and-observation-to-ccss-hss-ic-b-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.8.1.distinguish-among-sample-surveys-experiments-and-observation",
-      "targetId": "math.standard.ccss.hss-ic-b-4",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:normal-distribution",
-        "family-objective:comprehension-quiz:confidence-intervals"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:normal-distribution objective; Aligned via problem family comprehension-quiz:confidence-intervals objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-8-1-distinguish-among-sample-surveys-experiments-and-observation-to-ccss-hss-ic-b-5",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.8.1.distinguish-among-sample-surveys-experiments-and-observation",
-      "targetId": "math.standard.ccss.hss-ic-b-5",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:normal-distribution",
-        "family-objective:comprehension-quiz:confidence-intervals"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:normal-distribution objective; Aligned via problem family comprehension-quiz:confidence-intervals objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-8-1-distinguish-among-sample-surveys-experiments-and-observation-to-ccss-hss-ic-b-6",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.8.1.distinguish-among-sample-surveys-experiments-and-observation",
-      "targetId": "math.standard.ccss.hss-ic-b-6",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:confidence-intervals"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:confidence-intervals objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-8-1-distinguish-among-sample-surveys-experiments-and-observation-to-ccss-hss-id-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.8.1.distinguish-among-sample-surveys-experiments-and-observation",
-      "targetId": "math.standard.ccss.hss-id-a-1",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:probability-simulations",
-        "family-objective:graphing-explorer:statistical-graphs"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:probability-simulations objective; Aligned via problem family graphing-explorer:statistical-graphs objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-8-1-distinguish-among-sample-surveys-experiments-and-observation-to-ccss-hss-id-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.8.1.distinguish-among-sample-surveys-experiments-and-observation",
-      "targetId": "math.standard.ccss.hss-id-a-2",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:probability-simulations",
-        "family-objective:comprehension-quiz:data-distributions"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:probability-simulations objective; Aligned via problem family comprehension-quiz:data-distributions objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-8-1-distinguish-among-sample-surveys-experiments-and-observation-to-ccss-hss-id-a-3",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.8.1.distinguish-among-sample-surveys-experiments-and-observation",
-      "targetId": "math.standard.ccss.hss-id-a-3",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:data-distributions"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:data-distributions objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-8-1-distinguish-among-sample-surveys-experiments-and-observation-to-ccss-hss-id-b-6",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.8.1.distinguish-among-sample-surveys-experiments-and-observation",
-      "targetId": "math.standard.ccss.hss-id-b-6",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:comprehension-quiz:two-variable-data",
-        "family-objective:graphing-explorer:statistical-graphs"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family comprehension-quiz:two-variable-data objective; Aligned via problem family graphing-explorer:statistical-graphs objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-8-2-compare-theoretical-and-experimental-probabilities-to-ccss-hss-ic-b-5",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.8.2.compare-theoretical-and-experimental-probabilities",
-      "targetId": "math.standard.ccss.hss-ic-b-5",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.distinguish-among-sample-surveys-experiments-and-observation"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-2",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-8-2-compare-theoretical-and-experimental-probabilities-to-ccss-hss-ic-b-6",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.8.2.compare-theoretical-and-experimental-probabilities",
-      "targetId": "math.standard.ccss.hss-ic-b-6",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-2",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-2",
-      "metadata": {
-        "isPrimary": false,
         "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-skill-8-2-determine-whether-models-are-consistent-with-results-from-si-to-ccss-hss-ic-b-5",
+      "id": "math.alignment.im3-skill-8-2-compare-theoretical-and-experimental-probabilities-to-ccss-hss-ic-a-2",
       "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.8.2.determine-whether-models-are-consistent-with-results-from-si",
-      "targetId": "math.standard.ccss.hss-ic-b-5",
-      "weight": 0.75,
-      "confidence": "high",
+      "sourceId": "math.im3.skill.8.2.compare-theoretical-and-experimental-probabilities",
+      "targetId": "math.standard.ccss.hss-ic-a-2",
+      "weight": 0.5,
+      "confidence": "medium",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.compare-theoretical-and-experimental-probabilities"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-2",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-8-2-determine-whether-models-are-consistent-with-results-from-si-to-ccss-hss-ic-b-6",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.8.2.determine-whether-models-are-consistent-with-results-from-si",
-      "targetId": "math.standard.ccss.hss-ic-b-6",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-2",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-2",
-      "metadata": {
-        "isPrimary": false,
         "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-skill-8-3-describe-distributions-by-finding-their-mean-and-standard-de-to-ccss-hss-id-a-1",
+      "id": "math.alignment.im3-skill-8-2-determine-whether-models-are-consistent-with-results-from-si-to-ccss-hss-ic-a-2",
       "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.8.3.describe-distributions-by-finding-their-mean-and-standard-de",
-      "targetId": "math.standard.ccss.hss-id-a-1",
+      "sourceId": "math.im3.skill.8.2.determine-whether-models-are-consistent-with-results-from-si",
+      "targetId": "math.standard.ccss.hss-ic-a-2",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-3",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.determine-whether-models-are-consistent-with-results-from-si"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-3",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -1252,164 +828,100 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-3",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.describe-distributions-by-finding-their-mean-and-standard-de"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-3",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-skill-8-4-analyze-normally-distributed-variables-by-using-the-empirica-to-ccss-hss-id-a-3",
+      "id": "math.alignment.im3-skill-8-3-describe-distributions-by-finding-their-mean-and-standard-de-to-ccss-hss-id-a-3",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.8.3.describe-distributions-by-finding-their-mean-and-standard-de",
+      "targetId": "math.standard.ccss.hss-id-a-3",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.describe-distributions-by-finding-their-mean-and-standard-de"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-8-4-analyze-normally-distributed-variables-by-using-the-empirica-to-ccss-hss-id-a-4",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.skill.8.4.analyze-normally-distributed-variables-by-using-the-empirica",
-      "targetId": "math.standard.ccss.hss-id-a-3",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-4",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-4",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-8-4-analyze-normally-distributed-variables-by-using-the-empirica-to-ccss-hss-id-b-6",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.8.4.analyze-normally-distributed-variables-by-using-the-empirica",
-      "targetId": "math.standard.ccss.hss-id-b-6",
+      "targetId": "math.standard.ccss.hss-id-a-4",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.analyze-normally-distributed-variables-by-using-the-empirica"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-4",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-skill-8-4-analyze-standardized-data-and-distributions-by-using-z-value-to-ccss-hss-id-a-3",
+      "id": "math.alignment.im3-skill-8-4-analyze-standardized-data-and-distributions-by-using-z-value-to-ccss-hss-id-a-4",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.skill.8.4.analyze-standardized-data-and-distributions-by-using-z-value",
-      "targetId": "math.standard.ccss.hss-id-a-3",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-4",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-4",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-8-4-analyze-standardized-data-and-distributions-by-using-z-value-to-ccss-hss-id-b-6",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.8.4.analyze-standardized-data-and-distributions-by-using-z-value",
-      "targetId": "math.standard.ccss.hss-id-b-6",
+      "targetId": "math.standard.ccss.hss-id-a-4",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.analyze-standardized-data-and-distributions-by-using-z-value"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-4",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-8-4-classify-variables-and-analyze-probability-distributions-to-to-ccss-hss-id-a-3",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.8.4.classify-variables-and-analyze-probability-distributions-to",
-      "targetId": "math.standard.ccss.hss-id-a-3",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-4",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-4",
-      "metadata": {
-        "isPrimary": false,
         "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-skill-8-4-classify-variables-and-analyze-probability-distributions-to-to-ccss-hss-id-b-6",
+      "id": "math.alignment.im3-skill-8-4-classify-variables-and-analyze-probability-distributions-to-to-ccss-hss-md-a-1",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.skill.8.4.classify-variables-and-analyze-probability-distributions-to",
-      "targetId": "math.standard.ccss.hss-id-b-6",
+      "targetId": "math.standard.ccss.hss-md-a-1",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.classify-variables-and-analyze-probability-distributions-to"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-4",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -1421,42 +933,15 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-5",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.use-sample-data-to-infer-a-population-mean-by-using-confiden"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-5",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-8-5-use-sample-data-to-infer-a-population-mean-by-using-confiden-to-ccss-hss-ic-b-6",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.8.5.use-sample-data-to-infer-a-population-mean-by-using-confiden",
-      "targetId": "math.standard.ccss.hss-ic-b-6",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-5",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-5",
-      "metadata": {
-        "isPrimary": false,
         "course": "im3"
       }
     },
@@ -1469,20 +954,16 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-5",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.use-sample-data-to-infer-a-population-proportion-by-using-co"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-5",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -1491,18 +972,16 @@
       "sourceId": "math.im3.skill.8.5.use-sample-data-to-infer-a-population-proportion-by-using-co",
       "targetId": "math.standard.ccss.hss-ic-b-6",
       "weight": 0.5,
-      "confidence": "high",
+      "confidence": "medium",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-8-lesson-5",
-          "note": "Mapped via lesson standard"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.use-sample-data-to-infer-a-population-proportion-by-using-co"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-8-lesson-5",
       "metadata": {
         "isPrimary": false,
         "course": "im3"

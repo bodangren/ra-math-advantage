@@ -1894,7 +1894,8 @@
       "rendererKey": "graphing-explorer",
       "mode": "worked_example",
       "alignmentNodeIds": [
-        "math.standard.ccss.hsa-rei-b-4"
+        "math.standard.ccss.hsf-if-b-4",
+        "math.standard.ccss.hsa-ced-a-3"
       ],
       "props": {
         "equation": "f(x) = -16x^2 + 50x + 1.5",
@@ -1914,7 +1915,8 @@
       "rendererKey": "graphing-explorer",
       "mode": "guided_practice",
       "alignmentNodeIds": [
-        "math.standard.ccss.hsa-rei-b-4"
+        "math.standard.ccss.hsf-if-b-4",
+        "math.standard.ccss.hsa-ced-a-3"
       ],
       "props": {
         "equation": "f(x) = -16x^2 + 50x + 1.5",
@@ -2097,7 +2099,7 @@
       "rendererKey": "graphing-explorer",
       "mode": "worked_example",
       "alignmentNodeIds": [
-        "math.standard.ccss.hsa-rei-b-4"
+        "math.standard.ccss.hsa-rei-d-11"
       ],
       "props": {
         "equation": "f(x) = x^2 + 4x + 4",
@@ -2121,7 +2123,7 @@
       "rendererKey": "graphing-explorer",
       "mode": "guided_practice",
       "alignmentNodeIds": [
-        "math.standard.ccss.hsa-rei-b-4"
+        "math.standard.ccss.hsa-rei-d-11"
       ],
       "props": {
         "equation": "f(x) = -x^2 + 3x + 7",
@@ -2142,8 +2144,7 @@
       "rendererKey": "step-by-step-solver",
       "mode": "worked_example",
       "alignmentNodeIds": [
-        "math.standard.ccss.n-cn-a-1",
-        "math.standard.ccss.n-cn-c-7"
+        "math.standard.ccss.n-cn-a-1"
       ],
       "props": {
         "problemType": "square_root_property",
@@ -2190,8 +2191,7 @@
       "rendererKey": "step-by-step-solver",
       "mode": "guided_practice",
       "alignmentNodeIds": [
-        "math.standard.ccss.n-cn-a-1",
-        "math.standard.ccss.n-cn-c-7"
+        "math.standard.ccss.n-cn-a-1"
       ],
       "props": {
         "problemType": "square_root_property",
@@ -2241,7 +2241,7 @@
       "rendererKey": "step-by-step-solver",
       "mode": "worked_example",
       "alignmentNodeIds": [
-        "math.standard.ccss.hsa-rei-b-4"
+        "math.standard.ccss.a-sse-a-2"
       ],
       "props": {
         "problemType": "factoring",
@@ -2297,7 +2297,7 @@
       "rendererKey": "step-by-step-solver",
       "mode": "guided_practice",
       "alignmentNodeIds": [
-        "math.standard.ccss.hsa-rei-b-4"
+        "math.standard.ccss.a-sse-a-2"
       ],
       "props": {
         "problemType": "factoring",
@@ -2349,7 +2349,8 @@
       "rendererKey": "step-by-step-solver",
       "mode": "worked_example",
       "alignmentNodeIds": [
-        "math.standard.ccss.hsa-rei-b-4"
+        "math.standard.ccss.hsa-rei-b-4b",
+        "math.standard.ccss.hsa-sse-b-3a"
       ],
       "props": {
         "problemType": "factoring",
@@ -2401,7 +2402,8 @@
       "rendererKey": "step-by-step-solver",
       "mode": "guided_practice",
       "alignmentNodeIds": [
-        "math.standard.ccss.hsa-rei-b-4"
+        "math.standard.ccss.hsa-rei-b-4b",
+        "math.standard.ccss.hsa-sse-b-3a"
       ],
       "props": {
         "problemType": "factoring",
@@ -2442,7 +2444,8 @@
       "rendererKey": "step-by-step-solver",
       "mode": "worked_example",
       "alignmentNodeIds": [
-        "math.standard.ccss.hsa-rei-b-4"
+        "math.standard.ccss.hsa-sse-b-3b",
+        "math.standard.ccss.hsf-if-c-8a"
       ],
       "props": {
         "problemType": "completing_the_square",
@@ -2495,7 +2498,8 @@
       "rendererKey": "step-by-step-solver",
       "mode": "guided_practice",
       "alignmentNodeIds": [
-        "math.standard.ccss.hsa-rei-b-4"
+        "math.standard.ccss.hsa-sse-b-3b",
+        "math.standard.ccss.hsf-if-c-8a"
       ],
       "props": {
         "problemType": "completing_the_square",
@@ -2564,7 +2568,8 @@
       "rendererKey": "step-by-step-solver",
       "mode": "worked_example",
       "alignmentNodeIds": [
-        "math.standard.ccss.hsa-rei-b-4"
+        "math.standard.ccss.hsa-rei-b-4b",
+        "math.standard.ccss.hsa-rei-b-4a"
       ],
       "props": {
         "problemType": "completing_the_square",
@@ -2619,7 +2624,8 @@
       "rendererKey": "step-by-step-solver",
       "mode": "guided_practice",
       "alignmentNodeIds": [
-        "math.standard.ccss.hsa-rei-b-4"
+        "math.standard.ccss.hsa-rei-b-4b",
+        "math.standard.ccss.hsa-rei-b-4a"
       ],
       "props": {
         "problemType": "completing_the_square",
@@ -2708,7 +2714,7 @@
       "rendererKey": "quadratic-formula",
       "mode": "guided_practice",
       "alignmentNodeIds": [
-        "math.standard.ccss.hsa-rei-b-4"
+        "math.standard.ccss.hsa-rei-b-4b"
       ],
       "props": {
         "prompt": "Use the Quadratic Formula to solve the equation.",
@@ -2742,7 +2748,7 @@
       "rendererKey": "quadratic-formula",
       "mode": "independent_practice",
       "alignmentNodeIds": [
-        "math.standard.ccss.hsa-rei-b-4"
+        "math.standard.ccss.hsa-rei-b-4b"
       ],
       "props": {
         "prompt": "Use the Quadratic Formula to solve the equation.",
@@ -2945,7 +2951,8 @@
       "nodeId": "math.im3.skill.1.2.interpret-solutions-roots-in-context",
       "blueprintId": "math.im3.skill.1.2.interpret-solutions-roots-in-context.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-rei-b-4"
+        "math.standard.ccss.hsf-if-b-4",
+        "math.standard.ccss.hsa-ced-a-3"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -2968,7 +2975,7 @@
       "nodeId": "math.im3.skill.1.2.solve-quadratic-equations-by-graphing",
       "blueprintId": "math.im3.skill.1.2.solve-quadratic-equations-by-graphing.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-rei-b-4"
+        "math.standard.ccss.hsa-rei-d-11"
       ],
       "prerequisites": [
         "math.im3.skill.1.1.graph-quadratic-functions"
@@ -2981,8 +2988,8 @@
       "nodeId": "math.im3.skill.1.3.perform-operations-with-complex-numbers",
       "blueprintId": "math.im3.skill.1.3.perform-operations-with-complex-numbers.blueprint",
       "standards": [
-        "math.standard.ccss.n-cn-a-1",
-        "math.standard.ccss.n-cn-c-7"
+        "math.standard.ccss.n-cn-a-2",
+        "math.standard.ccss.hsn-cn-a-3"
       ],
       "prerequisites": [
         "math.im3.skill.1.3.understand-and-use-the-imaginary-unit-i"
@@ -2995,8 +3002,7 @@
       "nodeId": "math.im3.skill.1.3.understand-and-use-the-imaginary-unit-i",
       "blueprintId": "math.im3.skill.1.3.understand-and-use-the-imaginary-unit-i.blueprint",
       "standards": [
-        "math.standard.ccss.n-cn-a-1",
-        "math.standard.ccss.n-cn-c-7"
+        "math.standard.ccss.n-cn-a-1"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -3007,7 +3013,7 @@
       "nodeId": "math.im3.skill.1.4.recognize-special-factor-patterns-gcf-trinomials-difference",
       "blueprintId": "math.im3.skill.1.4.recognize-special-factor-patterns-gcf-trinomials-difference.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-rei-b-4"
+        "math.standard.ccss.a-sse-a-2"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -3018,7 +3024,8 @@
       "nodeId": "math.im3.skill.1.4.solve-quadratic-equations-by-factoring",
       "blueprintId": "math.im3.skill.1.4.solve-quadratic-equations-by-factoring.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-rei-b-4"
+        "math.standard.ccss.hsa-rei-b-4b",
+        "math.standard.ccss.hsa-sse-b-3a"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -3029,7 +3036,8 @@
       "nodeId": "math.im3.skill.1.5.connect-completing-the-square-to-vertex-form",
       "blueprintId": "math.im3.skill.1.5.connect-completing-the-square-to-vertex-form.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-rei-b-4"
+        "math.standard.ccss.hsa-sse-b-3b",
+        "math.standard.ccss.hsf-if-c-8a"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -3040,7 +3048,8 @@
       "nodeId": "math.im3.skill.1.5.solve-quadratic-equations-by-completing-the-square",
       "blueprintId": "math.im3.skill.1.5.solve-quadratic-equations-by-completing-the-square.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-rei-b-4"
+        "math.standard.ccss.hsa-rei-b-4b",
+        "math.standard.ccss.hsa-rei-b-4a"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -3051,7 +3060,7 @@
       "nodeId": "math.im3.skill.1.6.use-the-discriminant-to-determine-the-number-and-type-of-sol",
       "blueprintId": "math.im3.skill.1.6.use-the-discriminant-to-determine-the-number-and-type-of-sol.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-rei-b-4"
+        "math.standard.ccss.hsa-rei-b-4b"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -3062,7 +3071,7 @@
       "nodeId": "math.im3.skill.1.6.use-the-quadratic-formula-to-solve-equations",
       "blueprintId": "math.im3.skill.1.6.use-the-quadratic-formula-to-solve-equations.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-rei-b-4"
+        "math.standard.ccss.hsa-rei-b-4b"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -3074,7 +3083,6 @@
       "nodeId": "math.im3.skill.1.7.graph-quadratic-inequalities-in-two-variables",
       "blueprintId": "math.im3.skill.1.7.graph-quadratic-inequalities-in-two-variables.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-ced-a-1",
         "math.standard.ccss.hsa-ced-a-3"
       ],
       "prerequisites": [
@@ -3102,7 +3110,8 @@
       "nodeId": "math.im3.skill.1.8.solve-systems-involving-a-linear-and-a-quadratic-equation",
       "blueprintId": "math.im3.skill.1.8.solve-systems-involving-a-linear-and-a-quadratic-equation.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-rei-c-7"
+        "math.standard.ccss.hsa-rei-c-7",
+        "math.standard.ccss.hsa-rei-d-11"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -3113,7 +3122,7 @@
       "nodeId": "math.im3.skill.1.8.solve-systems-of-two-quadratic-equations",
       "blueprintId": "math.im3.skill.1.8.solve-systems-of-two-quadratic-equations.blueprint",
       "standards": [
-        "math.standard.ccss.hsa-rei-c-7"
+        "math.standard.ccss.hsa-rei-d-11"
       ],
       "prerequisites": [],
       "difficulty": 0.5,
@@ -3148,7 +3157,8 @@
           "math.im3.example.1.4.023",
           "math.im3.example.1.4.024",
           "math.im3.example.1.4.025",
-          "math.im3.example.1.5.029"
+          "math.im3.example.1.5.029",
+          "math.im3.skill.1.4.recognize-special-factor-patterns-gcf-trinomials-difference"
         ],
         "workedExampleCount": 4,
         "guidedPracticeCount": 0,
@@ -3286,7 +3296,6 @@
           "math.im3.example.1.7.043",
           "math.im3.example.1.7.044",
           "math.im3.example.1.7.045",
-          "math.im3.skill.1.7.graph-quadratic-inequalities-in-two-variables",
           "math.im3.skill.1.7.solve-quadratic-inequalities-in-one-variable-by-graphing"
         ],
         "workedExampleCount": 5,
@@ -3309,6 +3318,7 @@
           "math.im3.example.1.7.041",
           "math.im3.example.1.7.042",
           "math.im3.example.1.7.045",
+          "math.im3.skill.1.2.interpret-solutions-roots-in-context",
           "math.im3.skill.1.7.graph-quadratic-inequalities-in-two-variables",
           "math.im3.skill.1.7.solve-quadratic-inequalities-in-one-variable-by-graphing",
           "math.im3.skill.1.1.determine-the-contextual-domain-and-range-of-a-quadratic-model"
@@ -3329,14 +3339,6 @@
         "standardId": "math.standard.ccss.hsa-rei-b-4",
         "standardTitle": "HSA-REI.B.4: Solving quadratic equations in one variable",
         "nodeIds": [
-          "math.im3.skill.1.2.interpret-solutions-roots-in-context",
-          "math.im3.skill.1.2.solve-quadratic-equations-by-graphing",
-          "math.im3.skill.1.4.recognize-special-factor-patterns-gcf-trinomials-difference",
-          "math.im3.skill.1.4.solve-quadratic-equations-by-factoring",
-          "math.im3.skill.1.5.connect-completing-the-square-to-vertex-form",
-          "math.im3.skill.1.5.solve-quadratic-equations-by-completing-the-square",
-          "math.im3.skill.1.6.use-the-discriminant-to-determine-the-number-and-type-of-sol",
-          "math.im3.skill.1.6.use-the-quadratic-formula-to-solve-equations",
           "math.im3.skill.1.2.solve-a-quadratic-equation-with-one-real-solution-by-graphing",
           "math.im3.skill.1.2.find-two-numbers-with-given-sum-and-product-by-graphing",
           "math.im3.skill.1.2.estimate-roots-by-graphing"
@@ -3352,7 +3354,8 @@
           "math.im3.example.1.5.029",
           "math.im3.example.1.5.030",
           "math.im3.example.1.5.031",
-          "math.im3.example.1.5.032"
+          "math.im3.example.1.5.032",
+          "math.im3.skill.1.5.solve-quadratic-equations-by-completing-the-square"
         ],
         "workedExampleCount": 4,
         "guidedPracticeCount": 0,
@@ -3381,7 +3384,11 @@
           "math.im3.example.1.6.038",
           "math.im3.example.1.6.039",
           "math.im3.example.1.6.040",
-          "math.im3.example.1.8.051"
+          "math.im3.example.1.8.051",
+          "math.im3.skill.1.4.solve-quadratic-equations-by-factoring",
+          "math.im3.skill.1.5.solve-quadratic-equations-by-completing-the-square",
+          "math.im3.skill.1.6.use-the-discriminant-to-determine-the-number-and-type-of-sol",
+          "math.im3.skill.1.6.use-the-quadratic-formula-to-solve-equations"
         ],
         "workedExampleCount": 20,
         "guidedPracticeCount": 0,
@@ -3395,8 +3402,7 @@
           "math.im3.example.1.8.047",
           "math.im3.example.1.8.048",
           "math.im3.example.1.8.049",
-          "math.im3.skill.1.8.solve-systems-involving-a-linear-and-a-quadratic-equation",
-          "math.im3.skill.1.8.solve-systems-of-two-quadratic-equations"
+          "math.im3.skill.1.8.solve-systems-involving-a-linear-and-a-quadratic-equation"
         ],
         "workedExampleCount": 4,
         "guidedPracticeCount": 0,
@@ -3415,7 +3421,10 @@
           "math.im3.example.1.7.044",
           "math.im3.example.1.8.048",
           "math.im3.example.1.8.049",
-          "math.im3.example.1.8.052"
+          "math.im3.example.1.8.052",
+          "math.im3.skill.1.2.solve-quadratic-equations-by-graphing",
+          "math.im3.skill.1.8.solve-systems-involving-a-linear-and-a-quadratic-equation",
+          "math.im3.skill.1.8.solve-systems-of-two-quadratic-equations"
         ],
         "workedExampleCount": 10,
         "guidedPracticeCount": 0,
@@ -3443,7 +3452,8 @@
         "nodeIds": [
           "math.im3.example.1.4.019",
           "math.im3.example.1.4.020",
-          "math.im3.example.1.4.022"
+          "math.im3.example.1.4.022",
+          "math.im3.skill.1.4.solve-quadratic-equations-by-factoring"
         ],
         "workedExampleCount": 3,
         "guidedPracticeCount": 0,
@@ -3454,7 +3464,8 @@
         "standardTitle": "HSA-SSE.B.3b",
         "nodeIds": [
           "math.im3.example.1.5.033",
-          "math.im3.example.1.5.034"
+          "math.im3.example.1.5.034",
+          "math.im3.skill.1.5.connect-completing-the-square-to-vertex-form"
         ],
         "workedExampleCount": 2,
         "guidedPracticeCount": 0,
@@ -3580,6 +3591,7 @@
           "math.im3.example.1.2.011",
           "math.im3.example.1.5.035",
           "math.im3.example.1.6.036",
+          "math.im3.skill.1.2.interpret-solutions-roots-in-context",
           "math.im3.skill.1.1.identify-a-quadratic-maximum-from-its-graph",
           "math.im3.skill.1.1.find-and-interpret-the-maximum-of-a-quadratic-profit-model",
           "math.im3.skill.1.1.determine-the-contextual-domain-and-range-of-a-quadratic-model",
@@ -3668,7 +3680,8 @@
         "nodeIds": [
           "math.im3.example.1.5.033",
           "math.im3.example.1.5.034",
-          "math.im3.example.1.5.035"
+          "math.im3.example.1.5.035",
+          "math.im3.skill.1.5.connect-completing-the-square-to-vertex-form"
         ],
         "workedExampleCount": 3,
         "guidedPracticeCount": 0,
@@ -3769,7 +3782,8 @@
         "standardId": "math.standard.ccss.hsn-cn-a-3",
         "standardTitle": "HSN-CN.A.3 (+)",
         "nodeIds": [
-          "math.im3.example.1.3.018"
+          "math.im3.example.1.3.018",
+          "math.im3.skill.1.3.perform-operations-with-complex-numbers"
         ],
         "workedExampleCount": 1,
         "guidedPracticeCount": 0,
@@ -3894,7 +3908,6 @@
           "math.im3.example.1.3.012",
           "math.im3.example.1.3.013",
           "math.im3.example.1.3.015",
-          "math.im3.skill.1.3.perform-operations-with-complex-numbers",
           "math.im3.skill.1.3.understand-and-use-the-imaginary-unit-i"
         ],
         "workedExampleCount": 3,
@@ -3907,7 +3920,8 @@
         "nodeIds": [
           "math.im3.example.1.3.013",
           "math.im3.example.1.3.016",
-          "math.im3.example.1.3.017"
+          "math.im3.example.1.3.017",
+          "math.im3.skill.1.3.perform-operations-with-complex-numbers"
         ],
         "workedExampleCount": 3,
         "guidedPracticeCount": 0,
@@ -3921,9 +3935,7 @@
           "math.im3.example.1.4.025",
           "math.im3.example.1.5.028",
           "math.im3.example.1.5.032",
-          "math.im3.example.1.6.038",
-          "math.im3.skill.1.3.perform-operations-with-complex-numbers",
-          "math.im3.skill.1.3.understand-and-use-the-imaginary-unit-i"
+          "math.im3.example.1.6.038"
         ],
         "workedExampleCount": 5,
         "guidedPracticeCount": 0,
@@ -4138,7 +4150,8 @@
         "title": "1d: Interpret solutions (roots) in context",
         "kind": "skill",
         "standardsCovered": [
-          "math.standard.ccss.hsa-rei-b-4"
+          "math.standard.ccss.hsf-if-b-4",
+          "math.standard.ccss.hsa-ced-a-3"
         ],
         "prerequisitesMet": true,
         "independentPracticeReady": false,
@@ -4160,7 +4173,7 @@
         "title": "1c: Solve quadratic equations by graphing",
         "kind": "skill",
         "standardsCovered": [
-          "math.standard.ccss.hsa-rei-b-4"
+          "math.standard.ccss.hsa-rei-d-11"
         ],
         "prerequisitesMet": false,
         "independentPracticeReady": false,
@@ -4171,8 +4184,8 @@
         "title": "1f: Perform operations with complex numbers",
         "kind": "skill",
         "standardsCovered": [
-          "math.standard.ccss.n-cn-a-1",
-          "math.standard.ccss.n-cn-c-7"
+          "math.standard.ccss.n-cn-a-2",
+          "math.standard.ccss.hsn-cn-a-3"
         ],
         "prerequisitesMet": false,
         "independentPracticeReady": false,
@@ -4183,8 +4196,7 @@
         "title": "1e: Understand and use the imaginary unit i",
         "kind": "skill",
         "standardsCovered": [
-          "math.standard.ccss.n-cn-a-1",
-          "math.standard.ccss.n-cn-c-7"
+          "math.standard.ccss.n-cn-a-1"
         ],
         "prerequisitesMet": true,
         "independentPracticeReady": false,
@@ -4195,7 +4207,7 @@
         "title": "1j: Recognize special factor patterns (GCF, trinomials, difference of squares)",
         "kind": "skill",
         "standardsCovered": [
-          "math.standard.ccss.hsa-rei-b-4"
+          "math.standard.ccss.a-sse-a-2"
         ],
         "prerequisitesMet": true,
         "independentPracticeReady": false,
@@ -4206,7 +4218,8 @@
         "title": "1h: Solve quadratic equations by factoring",
         "kind": "skill",
         "standardsCovered": [
-          "math.standard.ccss.hsa-rei-b-4"
+          "math.standard.ccss.hsa-rei-b-4b",
+          "math.standard.ccss.hsa-sse-b-3a"
         ],
         "prerequisitesMet": true,
         "independentPracticeReady": false,
@@ -4217,7 +4230,8 @@
         "title": "1m: Connect completing the square to vertex form",
         "kind": "skill",
         "standardsCovered": [
-          "math.standard.ccss.hsa-rei-b-4"
+          "math.standard.ccss.hsa-sse-b-3b",
+          "math.standard.ccss.hsf-if-c-8a"
         ],
         "prerequisitesMet": true,
         "independentPracticeReady": false,
@@ -4228,7 +4242,8 @@
         "title": "1k: Solve quadratic equations by completing the square",
         "kind": "skill",
         "standardsCovered": [
-          "math.standard.ccss.hsa-rei-b-4"
+          "math.standard.ccss.hsa-rei-b-4b",
+          "math.standard.ccss.hsa-rei-b-4a"
         ],
         "prerequisitesMet": true,
         "independentPracticeReady": false,
@@ -4239,7 +4254,7 @@
         "title": "1o: Use the discriminant to determine the number and type of solutions",
         "kind": "skill",
         "standardsCovered": [
-          "math.standard.ccss.hsa-rei-b-4"
+          "math.standard.ccss.hsa-rei-b-4b"
         ],
         "prerequisitesMet": true,
         "independentPracticeReady": false,
@@ -4250,7 +4265,7 @@
         "title": "1n: Use the Quadratic Formula to solve equations",
         "kind": "skill",
         "standardsCovered": [
-          "math.standard.ccss.hsa-rei-b-4"
+          "math.standard.ccss.hsa-rei-b-4b"
         ],
         "prerequisitesMet": true,
         "independentPracticeReady": false,
@@ -4261,7 +4276,6 @@
         "title": "1p: Graph quadratic inequalities in two variables",
         "kind": "skill",
         "standardsCovered": [
-          "math.standard.ccss.hsa-ced-a-1",
           "math.standard.ccss.hsa-ced-a-3"
         ],
         "prerequisitesMet": false,
@@ -4285,7 +4299,8 @@
         "title": "1s: Solve systems involving a linear and a quadratic equation",
         "kind": "skill",
         "standardsCovered": [
-          "math.standard.ccss.hsa-rei-c-7"
+          "math.standard.ccss.hsa-rei-c-7",
+          "math.standard.ccss.hsa-rei-d-11"
         ],
         "prerequisitesMet": true,
         "independentPracticeReady": false,
@@ -4296,7 +4311,7 @@
         "title": "1t: Solve systems of two quadratic equations",
         "kind": "skill",
         "standardsCovered": [
-          "math.standard.ccss.hsa-rei-c-7"
+          "math.standard.ccss.hsa-rei-d-11"
         ],
         "prerequisitesMet": true,
         "independentPracticeReady": false,

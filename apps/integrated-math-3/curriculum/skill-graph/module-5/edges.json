@@ -904,27 +904,6 @@
       }
     },
     {
-      "id": "math.alignment.im3-skill-5-1-graph-exponential-decay-functions-to-ccss-hsf-bf-b-5",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.5.1.graph-exponential-decay-functions",
-      "targetId": "math.standard.ccss.hsf-bf-b-5",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:exponential-models"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:exponential-models objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
       "id": "math.alignment.im3-skill-5-1-graph-exponential-decay-functions-to-ccss-hsf-if-c-7e",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.skill.5.1.graph-exponential-decay-functions",
@@ -933,121 +912,16 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-5-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:graphing-explorer:exponential-growth",
-        "family-objective:graphing-explorer:exponential-decay",
-        "family-objective:graphing-explorer:exponential-base-e",
-        "family-objective:comprehension-quiz:exponential-vocabulary"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.graph-exponential-decay-functions"
+        }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-5-lesson-1; Aligned via problem family graphing-explorer:exponential-growth objective; Aligned via problem family graphing-explorer:exponential-decay objective; Aligned via problem family graphing-explorer:exponential-base-e objective; Aligned via problem family comprehension-quiz:exponential-vocabulary objective",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-5-1-graph-exponential-decay-functions-to-ccss-hsf-le-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.5.1.graph-exponential-decay-functions",
-      "targetId": "math.standard.ccss.hsf-le-a-1",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-5-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:step-by-step-solver:natural-base-e",
-        "family-objective:graphing-explorer:exponential-base-e",
-        "family-objective:step-by-step-solver:compare-exponential-linear",
-        "family-objective:graphing-explorer:exponential-vs-linear"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-5-lesson-1; Aligned via problem family step-by-step-solver:natural-base-e objective; Aligned via problem family graphing-explorer:exponential-base-e objective; Aligned via problem family step-by-step-solver:compare-exponential-linear objective; Aligned via problem family graphing-explorer:exponential-vs-linear objective",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-5-1-graph-exponential-decay-functions-to-ccss-hsf-le-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.5.1.graph-exponential-decay-functions",
-      "targetId": "math.standard.ccss.hsf-le-a-2",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:natural-base-e",
-        "family-objective:step-by-step-solver:geometric-sequences",
-        "family-objective:step-by-step-solver:geometric-series",
-        "family-objective:step-by-step-solver:compare-exponential-linear"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:natural-base-e objective; Aligned via problem family step-by-step-solver:geometric-sequences objective; Aligned via problem family step-by-step-solver:geometric-series objective; Aligned via problem family step-by-step-solver:compare-exponential-linear objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-5-1-graph-exponential-decay-functions-to-ccss-hsf-le-a-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.5.1.graph-exponential-decay-functions",
-      "targetId": "math.standard.ccss.hsf-le-a-4",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:solve-exponential-equations",
-        "family-objective:step-by-step-solver:exponential-models",
-        "family-objective:comprehension-quiz:exponential-vocabulary"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:solve-exponential-equations objective; Aligned via problem family step-by-step-solver:exponential-models objective; Aligned via problem family comprehension-quiz:exponential-vocabulary objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-5-1-graph-exponential-growth-functions-to-ccss-hsf-bf-b-5",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.5.1.graph-exponential-growth-functions",
-      "targetId": "math.standard.ccss.hsf-bf-b-5",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:exponential-models"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:exponential-models objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -1059,221 +933,79 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-5-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:graphing-explorer:exponential-growth",
-        "family-objective:graphing-explorer:exponential-decay",
-        "family-objective:graphing-explorer:exponential-base-e",
-        "family-objective:comprehension-quiz:exponential-vocabulary"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-5-lesson-1; Aligned via problem family graphing-explorer:exponential-growth objective; Aligned via problem family graphing-explorer:exponential-decay objective; Aligned via problem family graphing-explorer:exponential-base-e objective; Aligned via problem family comprehension-quiz:exponential-vocabulary objective",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-5-1-graph-exponential-growth-functions-to-ccss-hsf-le-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.5.1.graph-exponential-growth-functions",
-      "targetId": "math.standard.ccss.hsf-le-a-1",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-5-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:step-by-step-solver:natural-base-e",
-        "family-objective:graphing-explorer:exponential-base-e",
-        "family-objective:step-by-step-solver:compare-exponential-linear",
-        "family-objective:graphing-explorer:exponential-vs-linear"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-5-lesson-1; Aligned via problem family step-by-step-solver:natural-base-e objective; Aligned via problem family graphing-explorer:exponential-base-e objective; Aligned via problem family step-by-step-solver:compare-exponential-linear objective; Aligned via problem family graphing-explorer:exponential-vs-linear objective",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-5-1-graph-exponential-growth-functions-to-ccss-hsf-le-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.5.1.graph-exponential-growth-functions",
-      "targetId": "math.standard.ccss.hsf-le-a-2",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:natural-base-e",
-        "family-objective:step-by-step-solver:geometric-sequences",
-        "family-objective:step-by-step-solver:geometric-series",
-        "family-objective:step-by-step-solver:compare-exponential-linear"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:natural-base-e objective; Aligned via problem family step-by-step-solver:geometric-sequences objective; Aligned via problem family step-by-step-solver:geometric-series objective; Aligned via problem family step-by-step-solver:compare-exponential-linear objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-5-1-graph-exponential-growth-functions-to-ccss-hsf-le-a-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.5.1.graph-exponential-growth-functions",
-      "targetId": "math.standard.ccss.hsf-le-a-4",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:solve-exponential-equations",
-        "family-objective:step-by-step-solver:exponential-models",
-        "family-objective:comprehension-quiz:exponential-vocabulary"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:solve-exponential-equations objective; Aligned via problem family step-by-step-solver:exponential-models objective; Aligned via problem family comprehension-quiz:exponential-vocabulary objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-5-2-solve-exponential-equations-in-one-variable-to-ccss-hsf-le-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.5.2.solve-exponential-equations-in-one-variable",
-      "targetId": "math.standard.ccss.hsf-le-a-2",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-5-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.graph-exponential-growth-functions"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-5-lesson-2",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-5-2-solve-exponential-equations-in-one-variable-to-ccss-hsf-le-b-5",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.5.2.solve-exponential-equations-in-one-variable",
-      "targetId": "math.standard.ccss.hsf-le-b-5",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-5-lesson-2",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-5-lesson-2",
-      "metadata": {
-        "isPrimary": false,
         "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-skill-5-2-solve-exponential-inequalities-in-one-variable-to-ccss-hsf-le-a-2",
+      "id": "math.alignment.im3-skill-5-2-solve-exponential-equations-in-one-variable-to-ccss-hsa-ced-a-1",
       "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.5.2.solve-exponential-inequalities-in-one-variable",
-      "targetId": "math.standard.ccss.hsf-le-a-2",
+      "sourceId": "math.im3.skill.5.2.solve-exponential-equations-in-one-variable",
+      "targetId": "math.standard.ccss.hsa-ced-a-1",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-5-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.solve-exponential-equations-in-one-variable"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-5-lesson-2",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-5-2-solve-exponential-inequalities-in-one-variable-to-ccss-hsf-le-b-5",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.5.2.solve-exponential-inequalities-in-one-variable",
-      "targetId": "math.standard.ccss.hsf-le-b-5",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-5-lesson-2",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-5-lesson-2",
-      "metadata": {
-        "isPrimary": false,
         "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-skill-5-3-analyze-expressions-and-functions-involving-the-natural-base-to-ccss-hsf-le-a-2",
+      "id": "math.alignment.im3-skill-5-2-solve-exponential-inequalities-in-one-variable-to-ccss-hsa-ced-a-1",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.5.2.solve-exponential-inequalities-in-one-variable",
+      "targetId": "math.standard.ccss.hsa-ced-a-1",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.solve-exponential-inequalities-in-one-variable"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-5-3-analyze-expressions-and-functions-involving-the-natural-base-to-ccss-hsf-if-c-7e",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.skill.5.3.analyze-expressions-and-functions-involving-the-natural-base",
-      "targetId": "math.standard.ccss.hsf-le-a-2",
+      "targetId": "math.standard.ccss.hsf-if-c-7e",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-5-lesson-3",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.analyze-expressions-and-functions-involving-the-natural-base"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-5-lesson-3",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -1282,116 +1014,102 @@
       "sourceId": "math.im3.skill.5.3.analyze-expressions-and-functions-involving-the-natural-base",
       "targetId": "math.standard.ccss.hsf-le-b-5",
       "weight": 0.5,
-      "confidence": "high",
+      "confidence": "medium",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-5-lesson-3",
-          "note": "Mapped via lesson standard"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.analyze-expressions-and-functions-involving-the-natural-base"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-5-lesson-3",
       "metadata": {
         "isPrimary": false,
         "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-skill-5-4-find-sums-of-geometric-series-to-ccss-hsf-le-a-1",
+      "id": "math.alignment.im3-skill-5-4-find-sums-of-geometric-series-to-ccss-hsa-sse-b-4",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.skill.5.4.find-sums-of-geometric-series",
-      "targetId": "math.standard.ccss.hsf-le-a-1",
+      "targetId": "math.standard.ccss.hsa-sse-b-4",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-5-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.find-sums-of-geometric-series"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-5-lesson-4",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-skill-5-4-find-sums-of-geometric-series-to-ccss-hsf-le-b-5",
+      "id": "math.alignment.im3-skill-5-4-generate-geometric-sequences-to-ccss-f-bf-a-2",
       "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.5.4.find-sums-of-geometric-series",
-      "targetId": "math.standard.ccss.hsf-le-b-5",
-      "weight": 0.5,
+      "sourceId": "math.im3.skill.5.4.generate-geometric-sequences",
+      "targetId": "math.standard.ccss.f-bf-a-2",
+      "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-5-lesson-4",
-          "note": "Mapped via lesson standard"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.generate-geometric-sequences"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-5-lesson-4",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-5-4-generate-geometric-sequences-to-ccss-f-if-a-3",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.5.4.generate-geometric-sequences",
+      "targetId": "math.standard.ccss.f-if-a-3",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.generate-geometric-sequences"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
       "metadata": {
         "isPrimary": false,
         "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-skill-5-4-generate-geometric-sequences-to-ccss-hsf-le-a-1",
+      "id": "math.alignment.im3-skill-5-5-choose-the-best-function-type-to-model-sets-of-data-to-ccss-hss-id-b-6a",
       "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.5.4.generate-geometric-sequences",
-      "targetId": "math.standard.ccss.hsf-le-a-1",
+      "sourceId": "math.im3.skill.5.5.choose-the-best-function-type-to-model-sets-of-data",
+      "targetId": "math.standard.ccss.hss-id-b-6a",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-5-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.choose-the-best-function-type-to-model-sets-of-data"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-5-lesson-4",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-skill-5-4-generate-geometric-sequences-to-ccss-hsf-le-b-5",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.skill.5.4.generate-geometric-sequences",
-      "targetId": "math.standard.ccss.hsf-le-b-5",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-5-lesson-4",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-5-lesson-4",
-      "metadata": {
-        "isPrimary": false,
         "course": "im3"
       }
     },
@@ -1400,44 +1118,38 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im3.skill.5.5.choose-the-best-function-type-to-model-sets-of-data",
       "targetId": "math.standard.ccss.hsf-le-a-1",
-      "weight": 0.75,
-      "confidence": "high",
+      "weight": 0.5,
+      "confidence": "medium",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-5-lesson-5",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.choose-the-best-function-type-to-model-sets-of-data"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-5-lesson-5",
       "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "isPrimary": false,
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-skill-5-5-choose-the-best-function-type-to-model-sets-of-data-to-ccss-hsf-le-a-2",
+      "id": "math.alignment.im3-skill-5-5-choose-the-best-function-type-to-model-sets-of-data-to-ccss-hss-id-b-6",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.skill.5.5.choose-the-best-function-type-to-model-sets-of-data",
-      "targetId": "math.standard.ccss.hsf-le-a-2",
+      "targetId": "math.standard.ccss.hss-id-b-6",
       "weight": 0.5,
-      "confidence": "high",
+      "confidence": "medium",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-5-lesson-5",
-          "note": "Mapped via lesson standard"
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.choose-the-best-function-type-to-model-sets-of-data"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "skill-standard-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-5-lesson-5",
       "metadata": {
         "isPrimary": false,
         "course": "im3"

@@ -336,6 +336,7 @@ describe('IM3 Module 1 integration', () => {
         'math.im3.example.7.3.012',
         'math.im3.example.7.4.016',
         'math.im3.example.9.5.024',
+        'math.im3.skill.7.3.graph-reciprocal-functions-by-making-tables-of-values',
         targetNodeId,
         'math.im3.skill.1.1.determine-the-contextual-domain-and-range-of-a-quadratic-model',
       ],
@@ -344,7 +345,7 @@ describe('IM3 Module 1 integration', () => {
       independentPracticeCount: 0,
     });
     expect(expectedRootStandardRows.find((standard) => standard.standardId === hsfIfB4)?.nodeIds)
-      .toHaveLength(28);
+      .toHaveLength(31);
     expect(expectedRootStandardRows.find((standard) => standard.standardId === hsfIfB4)).toMatchObject({
       workedExampleCount: 18,
       guidedPracticeCount: 0,
@@ -515,6 +516,7 @@ describe('IM3 Module 1 integration', () => {
           'math.im3.example.1.2.011',
           'math.im3.example.1.5.035',
           'math.im3.example.1.6.036',
+          'math.im3.skill.1.2.interpret-solutions-roots-in-context',
           'math.im3.skill.1.1.identify-a-quadratic-maximum-from-its-graph',
           targetNodeId,
           'math.im3.skill.1.1.determine-the-contextual-domain-and-range-of-a-quadratic-model',
@@ -540,7 +542,6 @@ describe('IM3 Module 1 integration', () => {
           'math.im3.example.5.3.015',
           'math.im3.example.6.3.013',
           'math.im3.example.6.4.023',
-          'math.im3.skill.3.1.solve-polynomial-equations-by-graphing',
           targetNodeId,
         ],
         workedExampleCount: 9,
@@ -570,12 +571,15 @@ describe('IM3 Module 1 integration', () => {
           'math.im3.example.9.5.024',
           'math.im3.example.9.3.012',
           'math.im3.example.9.3.013',
+          'math.im3.skill.1.2.interpret-solutions-roots-in-context',
           'math.im3.skill.2.1.graph-and-analyze-polynomial-functions',
           'math.im3.skill.2.1.graph-and-analyze-power-functions',
           'math.im3.skill.2.2.approximate-zeros-by-graphing-polynomial-functions',
           'math.im3.skill.2.2.find-extrema-of-polynomial-functions',
-          'math.im3.skill.4.1.find-compositions-of-functions',
-          'math.im3.skill.4.1.find-sums-differences-products-and-quotients-of-functions',
+          'math.im3.skill.7.4.graph-and-analyze-rational-functions-with-vertical-and-horiz',
+          'math.im3.skill.9.4.graph-and-analyze-sine-and-cosine-functions',
+          'math.im3.skill.9.4.model-periodic-real-world-situations-with-sine-and-cosine-fu',
+          'math.im3.skill.9.5.graph-and-analyze-reciprocal-trigonometric-functions',
           targetNodeId,
           'math.im3.skill.1.1.state-the-domain-and-range-of-a-quadratic-from-its-graph',
           'math.im3.skill.1.1.determine-the-contextual-domain-and-range-of-a-quadratic-model',

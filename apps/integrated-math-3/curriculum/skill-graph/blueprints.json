@@ -2767,7 +2767,7 @@
         "math.im3.example.1.2.011"
       ],
       "alignmentNodeIds": [
-        "math.standard.ccss.hsa-rei-b-4"
+        "math.standard.ccss.hsa-rei-d-11"
       ],
       "rendererKey": "graphing-explorer",
       "rendererModeMap": {
@@ -2853,7 +2853,8 @@
         "math.im3.example.1.2.011"
       ],
       "alignmentNodeIds": [
-        "math.standard.ccss.hsa-rei-b-4"
+        "math.standard.ccss.hsf-if-b-4",
+        "math.standard.ccss.hsa-ced-a-3"
       ],
       "rendererKey": "graphing-explorer",
       "rendererModeMap": {
@@ -2942,7 +2943,8 @@
         "math.im3.example.1.4.025"
       ],
       "alignmentNodeIds": [
-        "math.standard.ccss.hsa-rei-b-4"
+        "math.standard.ccss.hsa-rei-b-4b",
+        "math.standard.ccss.hsa-sse-b-3a"
       ],
       "rendererKey": "step-by-step-solver",
       "rendererModeMap": {
@@ -3083,7 +3085,7 @@
         "math.im3.example.1.6.038"
       ],
       "alignmentNodeIds": [
-        "math.standard.ccss.hsa-rei-b-4"
+        "math.standard.ccss.hsa-rei-b-4b"
       ],
       "rendererKey": "quadratic-formula",
       "rendererModeMap": {
@@ -3166,7 +3168,7 @@
         "math.im3.example.1.4.025"
       ],
       "alignmentNodeIds": [
-        "math.standard.ccss.hsa-rei-b-4"
+        "math.standard.ccss.a-sse-a-2"
       ],
       "rendererKey": "step-by-step-solver",
       "rendererModeMap": {
@@ -3328,7 +3330,7 @@
         "math.im3.example.1.6.040"
       ],
       "alignmentNodeIds": [
-        "math.standard.ccss.hsa-rei-b-4"
+        "math.standard.ccss.hsa-rei-b-4b"
       ],
       "rendererKey": "discriminant-analyzer",
       "rendererModeMap": {},
@@ -3347,7 +3349,6 @@
         "math.im3.example.1.7.042"
       ],
       "alignmentNodeIds": [
-        "math.standard.ccss.hsa-ced-a-1",
         "math.standard.ccss.hsa-ced-a-3"
       ],
       "rendererKey": "graphing-explorer",
@@ -3378,7 +3379,8 @@
         "math.im3.example.1.8.049"
       ],
       "alignmentNodeIds": [
-        "math.standard.ccss.hsa-rei-c-7"
+        "math.standard.ccss.hsa-rei-c-7",
+        "math.standard.ccss.hsa-rei-d-11"
       ],
       "rendererKey": "graphing-explorer",
       "rendererModeMap": {},
@@ -3397,7 +3399,7 @@
         "math.im3.example.1.8.052"
       ],
       "alignmentNodeIds": [
-        "math.standard.ccss.hsa-rei-c-7"
+        "math.standard.ccss.hsa-rei-d-11"
       ],
       "rendererKey": "graphing-explorer",
       "rendererModeMap": {},
@@ -3446,7 +3448,8 @@
         "math.im3.example.1.5.032"
       ],
       "alignmentNodeIds": [
-        "math.standard.ccss.hsa-rei-b-4"
+        "math.standard.ccss.hsa-rei-b-4b",
+        "math.standard.ccss.hsa-rei-b-4a"
       ],
       "rendererKey": "step-by-step-solver",
       "rendererModeMap": {
@@ -3658,7 +3661,8 @@
         "math.im3.example.1.5.035"
       ],
       "alignmentNodeIds": [
-        "math.standard.ccss.hsa-rei-b-4"
+        "math.standard.ccss.hsa-sse-b-3b",
+        "math.standard.ccss.hsf-if-c-8a"
       ],
       "rendererKey": "step-by-step-solver",
       "rendererModeMap": {
@@ -3836,8 +3840,7 @@
         "math.im3.example.1.3.014"
       ],
       "alignmentNodeIds": [
-        "math.standard.ccss.n-cn-a-1",
-        "math.standard.ccss.n-cn-c-7"
+        "math.standard.ccss.n-cn-a-1"
       ],
       "rendererKey": "step-by-step-solver",
       "rendererModeMap": {
@@ -3983,8 +3986,8 @@
         "math.im3.example.1.3.018"
       ],
       "alignmentNodeIds": [
-        "math.standard.ccss.n-cn-a-1",
-        "math.standard.ccss.n-cn-c-7"
+        "math.standard.ccss.n-cn-a-2",
+        "math.standard.ccss.hsn-cn-a-3"
       ],
       "rendererKey": "step-by-step-solver",
       "rendererModeMap": {},
@@ -10938,7 +10941,7 @@
         "independentPractice": "comprehension-quiz"
       },
       "workedExampleSpec": {
-        "prompt": "Worked example for 8f: Classify variables and analyze probability distributions to determine expected outcomes",
+        "prompt": "Worked example for 8f: Classify random variables and analyze probability distributions",
         "givens": [
           "See curriculum source"
         ],
@@ -10952,7 +10955,7 @@
         "explanation": "See curriculum source material."
       },
       "guidedPracticeSpec": {
-        "scaffoldedPrompt": "Guided practice for 8f: Classify variables and analyze probability distributions to determine expected outcomes",
+        "scaffoldedPrompt": "Guided practice for 8f: Classify random variables and analyze probability distributions",
         "stepPrompts": [
           "Step 1"
         ],
