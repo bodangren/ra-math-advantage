@@ -580,6 +580,9 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
 - [~] Task BM-F. Commit `c3c45ee79` records the defense. Commit `6115e245a` corrects the time estimates. Verify the timetable, accessibility, review workload and shared-network sign-in.
   - [x] Commits `ba65f2dca` and `86960b3d4`. Check keyboard access and the full pending review queue. Verify 2,176 submissions for 25 synthetic learners.
   - [x] Commit `5658ee8a2`. Require the assigned teacher to confirm instruction. Check the 56 published links, feedback, saved answers and corrections.
+  - [x] Commit `6c737b4da`. Check skill access after transfer and the review schedule for two assigned teachers. Keep earlier grades and reviews separate from new class evidence.
+  - [x] Commit `8f6f430d9`. Verify feedback, keyboard focus and eight simulated reviews from a missed check to retention and a later correction.
+  - [x] Commits `143ffd42e` and `8fd770063`. Keep keyboard focus in the workbook during revisions and grade corrections. Verify a retake and both saved formulas in Chrome.
 - [~] Task BM-G. Commit `f2d5386f5` checks 27 synthetic cases. Compare live grades with teacher decisions after secure setup and spending approval.
   - [x] Commits `4f701b2e1` and `c9f071302`. Verify the teacher score comparison, usage report, stop conditions, corrections and retry delay with simulated responses.
 - [~] Task BM-H. A local update and rollback preserved prior work. Complete the release, curriculum approval and classroom checks.

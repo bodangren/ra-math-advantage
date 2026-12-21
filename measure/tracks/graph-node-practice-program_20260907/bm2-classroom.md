@@ -37,7 +37,8 @@ The local update ran twice. The 26 prior progress records, six submissions, thre
 4. Check each proposed score against the submitted work. Approve a correct proposal. Otherwise enter the criterion scores and mark missing evidence. Select **Save criterion scores**. You can do this during a model outage. **Save teacher grade** saves only a total. This removes criterion scores and cannot qualify the work for skill practice.
 5. For a correction, open the attempt in the unit gradebook. Select **Correct grade**. Check the revision before saving. Each new submission needs a separate decision. The teacher can grade an older attempt without changing the latest attempt. A student can select **Revise workbook** while attempts remain. The default limit is three submissions.
 6. For the capstone, check how the student changes an input and explains the effect on cash and risk. Record the outcome and feedback under **Live capstone defense**. The student must reload to see the feedback.
-7. Use **Skill progress** to check the result after a later independent response. Review missing evidence and required earlier skills before assigning more practice. A correction resets the eligible review history for that grade.
+7. Use **Skill progress** to check the result after a later independent response. After an incorrect check, review the saved explanation with the student. The report shows the date and time of the next review. Reopen the unit at that time. The next independent question does not include the explanation. A correction resets the eligible review history for that grade.
+8. After a class transfer, confirm instruction in the new class. Use fresh individual work for the new class. The guided step stays complete for the same published lesson version. The new teacher cannot use earlier class grades or checks for mastery.
 
 ## Classroom rehearsal
 
@@ -79,3 +80,13 @@ Both tests also passed when the simulator returned HTTP 307 for each of the thre
 The offline scoring sheet passed checks at widths of 390 and 1,280 pixels. The checker accepted simulated teacher marks for the three Unit 1 cases and for all 27 cases. These tests verify the scoring process. They do not measure agreement with a teacher.
 
 After the redirect change, 475 tests passed in 49 suites. The focused run passed 78 tests in six suites. It covered 295 of 310 lines across the five measured files. The root format, lint, type and build checks passed. The Business Math type check and production build passed.
+
+## Transfers, skill reviews and retakes
+
+The transfer test found that a completed guided step could prevent a student from practicing after a transfer. The app keeps the completion time for the current lesson version. The new enrollment limits apply to the independent work, instruction and review evidence. A separate test found that a second teacher could see a different review date. Teachers now use the same schedule for the period of shared enrollment. The tests checked both changes with synthetic class records.
+
+The skill test used a simulated clock and the application handlers for Lesson 2.1. The student missed checks 1 and 5. Three correct checks after each miss restored mastery. The test checked the due time, retention, repeated submissions and both reports. A grade correction removed the earlier checks from the current result. All eight records remained intact. These tests do not establish how well students retain the skill over time.
+
+Two Chrome tests passed in manual mode. Both passed again with simulated OpenAI grading. The student used the keyboard to submit an incorrect check. The explanation received focus and remained available after reload. The teacher entered, canceled and saved a correction. The student opened a revision and pressed Enter twice without submitting it. The student then changed a formula and submitted attempt 2. Both reports showed a pending review without skill credit. The original grade and both formulas remained available. The simulator received four requests including the retake.
+
+The regression run passed 855 tests in 80 suites. The focused run passed 57 tests in five suites. It covered 513 of 529 lines in five files. The root format, lint, type and build checks passed. The Business Math type check and production build passed. The tests used the existing Vitest fixtures and an isolated local Convex backend. Check assistive technology, network sign-in and a review across real school days before release.
