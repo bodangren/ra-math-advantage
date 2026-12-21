@@ -1,5 +1,12 @@
-import { renderAssessmentForms, type AssessmentParams } from "@math-platform/app-shell/components";
+import {
+  renderAssessmentForms,
+  renderStandardReview,
+  type AssessmentParams,
+} from "@math-platform/app-shell/components";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
+import review from "../../../curriculum/standard-review.json";
+import checks from "../../../curriculum/standard-checks.json";
+import work from "../../../curriculum/lesson-practice.json";
 import items from "../../../curriculum/assessment-forms.json";
 import { notFound } from "next/navigation";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
@@ -25,7 +32,7 @@ const tests = [
 export default async function AssessmentForms({
   searchParams,
 }: {
-  searchParams: Promise<AssessmentParams>;
+  searchParams: Promise<AssessmentParams & { standard?: string }>;
 }) {
   const { sub, username, organizationId, role } =
     await requireTeacherSessionClaims("/teacher/assessments");
@@ -39,13 +46,32 @@ export default async function AssessmentForms({
     })) !== true
   )
     notFound();
-  return renderAssessmentForms(
-    await searchParams,
+  const params = await searchParams;
+  const course = "Integrated Math 1";
+  const standards = () =>
+    renderStandardReview(
+      params,
+      course,
+      review,
+      checks,
+      items,
+      (slug) => work[slug as keyof typeof work].paper,
+    );
+  if (params.standard !== undefined) return standards();
+  const scheduled = renderAssessmentForms(
+    params,
     tests,
     items,
-    "Integrated Math 1",
+    course,
     "Allow time for the graphs and written proofs. For Block 3, supply a calculator that can fit a line and give the correlation coefficient.",
     (modules) =>
       modules.includes(5) ? "Use a calculator for linear regression and correlation." : "",
+  );
+  if (params.block !== undefined) return scheduled;
+  return (
+    <>
+      {scheduled}
+      {standards()}
+    </>
   );
 }

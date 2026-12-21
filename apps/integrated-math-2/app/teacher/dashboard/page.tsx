@@ -15,6 +15,9 @@ export default async function TeacherDashboard() {
         <Link href="/teacher/assessments" className="underline">
           Review tests and retakes
         </Link>
+        <Link href="/teacher/assessments#standards" className="ml-4 underline">
+          Common Core checks
+        </Link>
       </p>
       {claims.role === "admin" && (
         <p className="mb-6">

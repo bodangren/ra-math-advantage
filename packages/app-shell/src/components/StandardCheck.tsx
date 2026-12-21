@@ -1,0 +1,276 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { AssessmentParams } from "./AssessmentForms";
+
+type Params = AssessmentParams & { standard?: string };
+type Question = {
+  prompt: string;
+  solution: string;
+  graph?: { xLabel: string; yLabel: string; points: number[][] };
+};
+type Check = {
+  title: string;
+  lesson: string;
+  row: number;
+  criteria: string;
+  check: string;
+  help: string;
+  entry: Question;
+  return: Question;
+  confirmation: Question;
+};
+type Reference = { lesson: string; source: string; note: string };
+type Original = { prompt: string; solution: string; criteria: string };
+const stages = {
+  entry: "Direct entry",
+  return: "Return after help",
+  confirmation: "Independent confirmation",
+};
+const root = "/teacher/assessments";
+const path = (code: string) => root + "?standard=" + code;
+function RateGraph({ graph }: { graph: { xLabel: string; yLabel: string; points: number[][] } }) {
+  const { xLabel, yLabel, points } = graph;
+  const ticks = [0, 1, 2, 3, 4, 5, 6];
+  return (
+    <svg
+      viewBox="0 0 378 277"
+      role="img"
+      aria-label={yLabel + " plotted against " + xLabel}
+      className="w-full max-w-md text-foreground print:max-w-xs"
+      fill="currentColor"
+      fontSize="14"
+    >
+      <text x="40" y="16">
+        {yLabel}
+      </text>
+      {ticks.map((i) => (
+        <g key={i}>
+          <path
+            d={`M${40 + 52 * i} 28v204 M40 ${232 - 34 * i}h312`}
+            stroke="currentColor"
+            opacity={i === 0 ? 1 : 0.32}
+          />
+          <text x="31" y={237 - 34 * i} textAnchor="end">
+            {10 * i}
+          </text>
+          <text x={40 + 52 * i} y="249" textAnchor="middle">
+            {i}
+          </text>
+        </g>
+      ))}
+      <text x="196" y="272" textAnchor="middle">
+        {xLabel}
+      </text>
+      <polyline
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        points={points.map(([x, y]) => [40 + 52 * x, 232 - 3.4 * y].join(",")).join(" ")}
+      />
+      {points.map(([x, y]) => (
+        <circle key={x} cx={40 + 52 * x} cy={232 - 3.4 * y} r="3.5" />
+      ))}
+    </svg>
+  );
+}
+
+export function renderStandardCheck(
+  { standard, form = "entry", view = "questions", block }: Params,
+  course: string,
+  checks: Record<string, Check>,
+) {
+  if (
+    block !== undefined ||
+    typeof standard !== "string" ||
+    !Object.prototype.hasOwnProperty.call(checks, standard) ||
+    (form !== "entry" && form !== "return" && form !== "confirmation") ||
+    (view !== "questions" && view !== "key")
+  )
+    notFound();
+  const item = checks[standard];
+  const question = item[form];
+  const key = view === "key";
+  return (
+    <article className="mx-auto max-w-3xl space-y-5 px-6 py-10 leading-relaxed [overflow-wrap:anywhere] print:p-0 print:space-y-3">
+      <nav
+        aria-label="Standard checks"
+        className="print:hidden flex flex-wrap gap-x-5 gap-y-3 underline"
+      >
+        <Link href={root + "#standards"}>All checks</Link>
+        {Object.entries(stages).map(([stage, name]) => (
+          <Link
+            key={stage}
+            aria-current={form === stage ? "page" : undefined}
+            className="aria-[current=page]:font-bold"
+            href={path(standard) + "&form=" + stage + (key ? "&view=key" : "")}
+          >
+            {name}
+          </Link>
+        ))}
+        <Link href={path(standard) + "&form=" + form + (key ? "" : "&view=key")}>
+          {key ? "Open student copy" : "Open teacher key"}
+        </Link>
+      </nav>
+      <p className="print:hidden">
+        Draft for teacher review. Use the browser print command.{" "}
+        {key ? "Keep this key private." : "Give students the printed question only."}
+      </p>
+      <p className="font-semibold">
+        {course} · {standard} · {key ? "Teacher key" : "Student copy"}
+      </p>
+      <h1 className="font-display text-2xl">
+        {item.title} · {stages[form]}
+      </h1>
+      {!key && (
+        <>
+          <p>Name ________________________ &nbsp; Date ____________</p>
+          <p>Use separate paper. Show your reasoning. Label all graphs and include units.</p>
+        </>
+      )}
+      <p className="whitespace-pre-line">{question.prompt}</p>
+      {question.graph && <RateGraph graph={question.graph} />}
+      {key && (
+        <>
+          <h2 className="font-display text-lg font-semibold">Solution</h2>
+          <p>{question.solution}</p>
+          <h2 className="font-display text-lg font-semibold">Evidence to check</h2>
+          <p>{item.criteria}</p>
+          <h2 className="font-display text-lg font-semibold">
+            Check one step · {item.lesson} · Skill row {item.row}
+          </h2>
+          <p>{item.check}</p>
+          <p>{item.help}</p>
+          <p>
+            Keep correct work. Review only the missed operation. Check a new problem without help
+            before you record a decision.
+          </p>
+        </>
+      )}
+    </article>
+  );
+}
+
+const areas = {
+  A: "Algebra",
+  F: "Functions",
+  G: "Geometry",
+  N: "Number and quantity",
+  S: "Statistics and probability",
+};
+
+export function renderStandardReview(
+  params: Params,
+  course: string,
+  review: Record<string, Reference>,
+  checks: Record<string, Check>,
+  forms: Record<string, { initial: Original; retake: Original }>,
+  paper: (slug: string) => Original,
+) {
+  const { standard, form, view, block } = params;
+  if (standard === undefined)
+    return (
+      <section
+        id="standards"
+        className="mx-auto max-w-4xl space-y-5 px-6 pb-12 [overflow-wrap:anywhere]"
+      >
+        <h2 className="font-display text-3xl">Common Core checks</h2>
+        <p>
+          Review existing work for each of the {Object.keys(review).length} core standards. Open a
+          code to see the question, its key and what else to check. Keep test questions and keys
+          private.
+        </p>
+        <p>
+          Where a lesson has no exact skill match, use the extra checks if the student needs them.
+          Check independent work and any help before you record a decision in Student progress.
+          These drafts do not change grades or placement.
+        </p>
+        {Object.entries(areas).map(([prefix, area]) => (
+          <section key={prefix} className="card-surface p-5">
+            <h3 className="font-display text-xl">{area}</h3>
+            <ul className="divide-y divide-border">
+              {Object.entries(review)
+                .filter(([code]) => code.startsWith(prefix + "-"))
+                .map(([code, ref]) => (
+                  <li key={code}>
+                    <Link
+                      href={path(code) + "&form=review&view=key"}
+                      className="flex flex-wrap gap-x-5 py-3 underline"
+                    >
+                      <strong className="min-w-28">{code}</strong>
+                      <span>
+                        Lesson {ref.lesson} ·{" "}
+                        {ref.source === "paper"
+                          ? "Independent work"
+                          : ref.source === "initial"
+                            ? "Initial test"
+                            : "Retake"}
+                      </span>
+                      {Object.prototype.hasOwnProperty.call(checks, code) && (
+                        <span className="font-semibold">Extra checks</span>
+                      )}
+                    </Link>
+                  </li>
+                ))}
+            </ul>
+          </section>
+        ))}
+      </section>
+    );
+  if (form !== "review") return renderStandardCheck(params, course, checks);
+  if (
+    typeof standard !== "string" ||
+    !Object.prototype.hasOwnProperty.call(review, standard) ||
+    view !== "key" ||
+    block !== undefined
+  )
+    notFound();
+  const { lesson, source, note } = review[standard];
+  const slug = "module-" + lesson.replace(".", "-lesson-");
+  const task =
+    source === "paper"
+      ? paper(slug)
+      : source === "initial" || source === "retake"
+        ? forms[slug]?.[source]
+        : undefined;
+  if (!task) notFound();
+  return (
+    <article className="mx-auto max-w-3xl space-y-5 px-6 py-10 leading-relaxed [overflow-wrap:anywhere] print:p-0 print:space-y-3">
+      <nav className="underline print:hidden">
+        <Link href={root + "#standards"}>All checks</Link>
+      </nav>
+      <p className="font-semibold">{course} · Teacher review · Keep private</p>
+      <h1 className="font-display text-2xl">
+        {standard} · Lesson {lesson}
+      </h1>
+      <h2 className="font-semibold">
+        {source === "paper" ? "Independent work" : source === "initial" ? "Initial test" : "Retake"}
+      </h2>
+      <p className="whitespace-pre-line">{task.prompt}</p>
+      <h2 className="font-semibold">Solution and scoring</h2>
+      <p>{task.solution}</p>
+      <p>{task.criteria}</p>
+      <h2 className="font-semibold">What to check before recording mastery</h2>
+      <p>{note}</p>
+      {Object.prototype.hasOwnProperty.call(checks, standard) && (
+        <section className="space-y-3">
+          <h2 className="font-semibold">Extra checks · {checks[standard].title}</h2>
+          <p>
+            Try direct entry without hints. If a step is wrong, use the short question in the key.
+            Review that step. Give the return question after instruction. Check a fresh problem
+            without help on a separate occasion.
+          </p>
+          <nav
+            aria-label="Extra checks"
+            className="flex flex-wrap gap-x-5 gap-y-3 underline print:hidden"
+          >
+            {Object.entries(stages).map(([stage, name]) => (
+              <Link key={stage} href={path(standard) + (stage === "entry" ? "" : "&form=" + stage)}>
+                {name}
+              </Link>
+            ))}
+          </nav>
+        </section>
+      )}
+    </article>
+  );
+}

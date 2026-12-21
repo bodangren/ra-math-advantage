@@ -1,0 +1,222 @@
+{
+  "A-SSE.A.1b": {
+    "title": "Interpret a grouped expression",
+    "lesson": "IM1 2.1",
+    "row": 14,
+    "check": "A printer charges 3 dollars per page and 8 dollars per cover. A set contains p pages and one cover. Explain 3p + 8 and 4(3p + 8) in words.",
+    "help": "The cost for p pages is 3p dollars. Adding 8 gives the price of one complete set. The multiplier 4 applies to the full price of each of four sets, including all four covers.",
+    "criteria": "Check the meaning and units of the whole group. Ask which factors change and which terms stay fixed. An expanded expression alone cannot show this interpretation.",
+    "entry": {
+      "prompt": "A club sells n identical square prints. Each has side length s cm. A model for total profit in dollars is n[24 − (0.05s² + 3)] − 60. Explain the inner sum, the bracket and the 60 in context. Give a single symbol for the bracket and rewrite the model. The club raises its price from $24 to $26. Explain the change in total profit for fixed n and s.",
+      "solution": "The inner sum is the cost per print in dollars. It includes 5 cents per square centimeter and $3 per print. The bracket B is the price minus that cost per print. The $60 is one fixed expense. Profit is nB − 60 dollars. The price change adds $2 to B. Total profit increases by 2n dollars. The fixed expense stays the same."
+    },
+    "return": {
+      "prompt": "A shipment has m crates. Each crate has n jars. A jar has mass 0.12 kg when empty and holds v liters of oil with mass 0.9 kg per liter. Total mass in kilograms is m[2 + n(0.12 + 0.9v)]. Interpret the parentheses and the bracket. Replace the bracket with one symbol. If each jar holds 0.2 L more oil, how much mass does the shipment gain? Explain.",
+      "solution": "The parentheses give the mass of one filled jar in kilograms. The bracket C gives the mass of one loaded crate, including the 2 kg crate. Total mass is mC kg. Each filled jar gains 0.9(0.2) = 0.18 kg. Each crate gains 0.18n kg. The shipment gains 0.18mn kg. The empty jars and crates have the same masses as before."
+    },
+    "confirmation": {
+      "prompt": "A landscaper buys turf for k identical square gardens of side s meters. A square pond of side p meters lies inside each garden. The cost in dollars is 40 + 1.08[6k(s² − p²)]. The supplier charges a delivery fee of $40. Interpret the difference, the bracket and the factor 1.08. Rewrite the cost using one symbol for the bracket. What happens to the cost if k doubles?",
+      "solution": "The difference is the area to cover in one garden in square meters. The bracket T is the turf price in dollars for all k gardens at $6 per square meter. The factor 1.08 adds 8% to that price. Cost is 40 + 1.08T. Doubling k doubles T. The new cost is 40 + 2.16T. Only one delivery fee applies, so the new cost is $40 less than twice the old cost."
+    }
+  },
+  "F-BF.B.4a": {
+    "title": "Solve for an input and write an inverse",
+    "lesson": "IM2 8.1",
+    "row": 952,
+    "check": "The entire graph consists of (−2, 3), (0, 1) and (2, 3). Does each output have a unique input? If the domain contains only the nonnegative inputs shown, what input gives 3?",
+    "help": "The output 3 has two inputs, −2 and 2. It has no unique inverse value on the full graph. Removing the negative input leaves 0 and 2. The only input for 3 is now 2.",
+    "criteria": "Check the solution of f(x) = c and the inverse rule. Require the correct square root branch, the domain of the inverse and a check in the original function. Use the stated domain.",
+    "entry": {
+      "prompt": "Let f(x) = 2(x − 1)² + 3 for x ≥ 1. Solve f(x) = c for x. Give a rule for the inverse and state its domain. Explain your choice of sign. Find the input that gives 21 and verify it.",
+      "solution": "From (x − 1)² = (c − 3)/2, require c ≥ 3. Since x − 1 ≥ 0, take the nonnegative root. Thus f⁻¹(c) = 1 + √((c − 3)/2) for c ≥ 3. At c = 21 the input is 1 + 3 = 4. Check f(4) = 2(3²) + 3 = 21."
+    },
+    "return": {
+      "prompt": "Let g(x) = 5 − 3(x + 2)² for x ≤ −2. Solve g(x) = c. Write the inverse function and its domain. Explain how the allowed inputs determine the sign. Which input gives −22? Check it.",
+      "solution": "Rearrange to (x + 2)² = (5 − c)/3, so c ≤ 5. The domain gives x + 2 ≤ 0. Hence g⁻¹(c) = −2 − √((5 − c)/3) for c ≤ 5. At c = −22 the input is −2 − 3 = −5. Check g(−5) = 5 − 3(−3)² = −22."
+    },
+    "confirmation": {
+      "prompt": "The function h(x) = 4 − (x − 2)² has domain 0 ≤ x ≤ 2. Solve h(x) = c for the allowed input. State the inverse rule and all permitted values of c. Explain the sign and both endpoints. Find and check the input that gives 3.",
+      "solution": "The square (x − 2)² equals 4 − c. Since −2 ≤ x − 2 ≤ 0, use x − 2 = −√(4 − c). The square ranges from 0 to 4. Thus h⁻¹(c) = 2 − √(4 − c) for 0 ≤ c ≤ 4. The endpoints give h(0) = 0 and h(2) = 4. The input for 3 is 1. Check h(1) = 4 − 1 = 3."
+    }
+  },
+  "F-IF.C.8b": {
+    "title": "Find the rate for one time unit",
+    "lesson": "IM2 10.7",
+    "row": 682,
+    "check": "Write 9^(t/2) as b^t with b positive. Check the result at t = 2. Explain the exponent rule.",
+    "help": "Use the power of a power. Since 9 = 3², (3²)^(t/2) = 3^t. Both expressions give 9 at t = 2. The factor per unit of t is 3.",
+    "criteria": "Check the exponent law and each equivalent form. Require the rate per stated unit and a growth or decay decision. Distinguish the multiplier from the percent change.",
+    "entry": {
+      "prompt": "Two stores model the numbers of visitors after t months by A(t) = 800(1.1236)^(t/2) and B(t) = 900(0.729)^(t/3). Write both models using exponent t. Explain the exponent rule. Classify each trend and give its monthly percent change. You may use a calculator.",
+      "solution": "Write a^(t/n) as (a^(1/n))^t. Since 1.06² = 1.1236 and 0.9³ = 0.729, A(t) = 800(1.06)^t and B(t) = 900(0.9)^t. The first multiplier is 0.06 above 1, so A grows 6% each month. The second is 0.10 below 1, so B decreases 10% each month."
+    },
+    "return": {
+      "prompt": "Two lamps have brightness models P(t) = 30(1.2)^(2t) and Q(t) = 50(0.95)^(2t), where t is in minutes. Rewrite each with exponent t. Explain why the one-minute factor differs from the given base. State the direction and percent of change per minute for each lamp.",
+      "solution": "Each minute includes two changes. Use a^(2t) = (a²)^t. Thus P(t) = 30(1.44)^t and Q(t) = 50(0.9025)^t. P grows 44% per minute since 1.44 − 1 = 0.44. Q decreases 9.75% per minute since 1 − 0.9025 = 0.0975."
+    },
+    "confirmation": {
+      "prompt": "Two machines have output models R(t) = 60(0.64)^(t/2) and S(t) = 40(1.331)^(t/3), where t is in hours. Find equivalent forms that reveal the hourly changes. Use exponent rules to justify both. Give both hourly percent changes and explain whether each model shows growth or decay. You may use a calculator.",
+      "solution": "Use (bⁿ)^(t/n) = b^t for positive b. Since 0.8² = 0.64 and 1.1³ = 1.331, R(t) = 60(0.8)^t and S(t) = 40(1.1)^t. R keeps 80% each hour and decays by 20%. S reaches 110% of its prior value each hour and grows by 10%."
+    }
+  },
+  "F-LE.A.3": {
+    "title": "Compare growth over a longer interval",
+    "lesson": "IM2 12.8",
+    "row": 720,
+    "check": "A table gives 3, 9, 27, 81 for consecutive integer inputs starting at 0. A second table gives 0, 3, 12, 27. Which model has a constant growth factor? Check the first and second differences of the other table.",
+    "help": "The first table has factor 3 at each step. The second has differences 3, 9, 15. Its second differences are 6 and 6. It fits 3n². A fixed second difference and a fixed growth factor describe different changes.",
+    "criteria": "Check the common input scale, the values around each crossing and a later comparison. Require both a table and a graph. A single early comparison cannot show which function eventually grows faster.",
+    "entry": {
+      "prompt": "For integer n from 2 through 11, make a table for 2ⁿ, 10n, 4n² and n³. Graph the four sets of points on the same axes. You may use a graphing tool. Find the first input in this range where 2ⁿ is strictly greater than each other rule separately. Compare all four at 11. What do the table and graph suggest for larger inputs?",
+      "solution": "Plot each column against n. The exponential first passes 10n at 6. It goes from 32 < 50 to 64 > 60. It equals 4n² at 8 with 256 and passes it at 9 with 512 > 324. It passes n³ at 10 after 512 < 729 at 9 and 1,024 > 1,000 at 10. At 11 the values in order are 2,048, 110, 484 and 1,331. The exponential now rises above all three and keeps doubling. The graph suggests it stays ahead."
+    },
+    "return": {
+      "prompt": "Compare 3ⁿ with 18n, 8n² and 3n³ at integer inputs 2 through 7. Make a table and plot the data on one grid. A graphing tool is allowed. Find the first input in this interval where the exponential exceeds each polynomial. Check the ranking at 7. Explain what an early graph ending at 3 would miss.",
+      "solution": "At 3 the exponential gives 27, below 54, 72 and 81. It passes 18n at 4 with 81 > 72. It passes 8n² at 5 with 243 > 200 after 81 < 128. It passes 3n³ at 6 with 729 > 648 after 243 < 375. At 7 the ranking is 2,187 > 1,029 > 392 > 126. The graph begins with 3ⁿ below all three but ends with it above all three. Tripling at each step eventually gives the highest values."
+    },
+    "confirmation": {
+      "prompt": "A student claims that 2ⁿ will always remain below 16n, 9n² and 2n³ because it is lower at n = 6. Test the claim. Make a table and graph all four rules together at integers 6 through 13. You may use technology. Give the first input in this range where 2ⁿ beats each other rule. Check all values at 13. Describe the long-term pattern.",
+      "solution": "At 6 the values in order are 64, 96, 324 and 432. The claim fails. The exponential passes 16n at 7 with 128 > 112. It passes 9n² at 10 after 512 < 729 and 1,024 > 900. It passes 2n³ at 12 after 2,048 < 2,662 and 4,096 > 3,456. At 13 the values in order are 8,192, 208, 1,521 and 4,394. The graph shows the doubling pattern overtaking all three polynomial patterns."
+    }
+  },
+  "G-SRT.A.1a": {
+    "title": "Test how a dilation moves a line",
+    "lesson": "IM1 12.8",
+    "row": 109,
+    "criteria": "Check the center, scale factor and two image points per line. Require a plot and a comparison of both lines with their images. Equal slopes alone cannot distinguish the same line from distinct parallel lines.",
+    "check": "Compare the line through (0, 1) and (2, 5) with each of y = 2x + 1 and y = 2x − 3. Which is the same line? Which is parallel and distinct?",
+    "help": "The slope is (5 − 1)/2 = 2. The point (0, 1) gives the intercept 1. The first equation gives the original line. The second has the same slope and a different intercept.",
+    "entry": {
+      "prompt": "On a grid draw line AB through A(1, 1) and B(2, 2). Draw line CD through C(0, 2) and D(2, 4). Dilate both lines about the origin with scale factor 2. Plot the four images and extend each image line. Compare each original line with its image. Explain how the location of the center affects the result.",
+      "solution": "Double each coordinate. Plot A′(2, 2), B′(4, 4), C′(0, 4) and D′(4, 8). Line AB contains the origin. Its image is the same line y = x, although the marked points move. Line CD misses the origin. Its equation changes from y = x + 2 to y = x + 4. The lines have the same slope and different intercepts, so they are parallel and distinct."
+    },
+    "return": {
+      "prompt": "Mark O(1, 1). Draw the lines through P(1, −3) and Q(1, 7), and through R(5, −1) and S(5, 5). Use a dilation centered at O with scale factor 1/2. Plot the image points. Draw the image lines and write their equations. Test how the location of O relates to each result. Explain whether every point of an unchanged line must stay fixed.",
+      "solution": "Halve each displacement from O. Plot P′(1, −1), Q′(1, 4), R′(3, 0) and S′(3, 3). The line through O remains x = 1. The line x = 5 misses O and moves to the parallel line x = 3. Only O stays fixed. For example, P moves along the unchanged line."
+    },
+    "confirmation": {
+      "prompt": "Plot O(−1, 2), A(1, 0), B(−3, 4), C(−3, 0) and D(3, 0). Draw lines AB and CD. Predict what a dilation of factor 3/2 about O will do to each line. Test your prediction by plotting the four image points and extending the image lines. Use equations to explain both results.",
+      "solution": "Line AB passes through O, so predict the same line. Line CD misses O, so predict a distinct parallel line. Multiply the displacement from O by 3/2. Plot A′(2, −1), B′(−4, 5), C′(−4, −1) and D′(5, −1). Both AB and its image have equation y = 1 − x. Line CD has equation y = 0. Its image has equation y = −1."
+    }
+  },
+  "G-SRT.A.1b": {
+    "title": "Measure the length change under a dilation",
+    "lesson": "IM1 10.4",
+    "row": 436,
+    "criteria": "Check the plotted images, measured lengths and exact calculations. Allow small measurement differences consistent with the grid. Require the image length divided by the original length for both factors. A perimeter comparison alone gives limited evidence.",
+    "check": "Plot P(−2, 1) and Q(1, 5). Find PQ from the horizontal and vertical changes. Why is the length positive?",
+    "help": "The changes are 3 and 4 units. The segment is the hypotenuse of a right triangle. Its length is the positive square root of 3² + 4², or 5 units. The distance is positive because the endpoints differ.",
+    "entry": {
+      "prompt": "On a grid draw the segment from A(−2, 0) to B(4, 8). Make separate dilations of the original segment about the origin with factors 1/2 and 2. Plot both images. Measure the three lengths with a ruler and check by calculation. Divide each image length by AB. What does each ratio tell you?",
+      "solution": "The changes of 6 and 8 give AB = 10 grid units. At 1/2 the endpoints are (−1, 0) and (2, 4). The length is √(3² + 4²) = 5. At 2 the endpoints are (−4, 0) and (8, 16). The length is √(12² + 16²) = 20. The ratios are 5/10 = 1/2 and 20/10 = 2. The first segment is half as long and the second is twice as long."
+    },
+    "return": {
+      "prompt": "Draw segment CD from C(−2, 4) to D(7, 4). Mark the center O(1, 1). Make two separate images of CD about O with scale factors 1/3 and 4/3. Use a ruler to compare each length with the original. Check the ratios using the endpoint coordinates. Explain which image is longer than CD and why.",
+      "solution": "CD is 9 units long. Scale the displacements (−3, 3) and (6, 3) from O. At 1/3 the endpoints are (0, 2) and (3, 2). The length is 3. At 4/3 the endpoints are (−3, 5) and (9, 5). The length is 12. The ratios are 3/9 = 1/3 and 12/9 = 4/3. The second factor exceeds 1, so the second image is longer."
+    },
+    "confirmation": {
+      "prompt": "Mark O(1, −1), P(−1, 3) and Q(7, −3) on a grid. A student says that a dilation about O will multiply the length of PQ by the square of the scale factor. Test the claim by drawing separate images of PQ for factors 1/2 and 3/2. Measure the lengths. Check the two ratios by calculation and give a conclusion.",
+      "solution": "PQ = √(8² + 6²) = 10 units. At 1/2 the endpoints are (0, 1) and (4, −2). The length is √(4² + 3²) = 5. At 3/2 the endpoints are (−2, 5) and (10, −4). The length is √(12² + 9²) = 15. The ratios 5/10 and 15/10 equal 1/2 and 3/2. Each ratio equals the scale factor itself. The squared factors would give 1/4 and 9/4."
+    }
+  },
+  "N-CN.A.1": {
+    "title": "Write numbers in complex form",
+    "lesson": "IM2 10.6",
+    "row": 681,
+    "check": "Simplify √45 by extracting a square factor. Square your result to verify it.",
+    "help": "Write 45 as 9 · 5. The principal square root is 3√5. Its square is 9 · 5 = 45.",
+    "criteria": "Check i² and the form a + bi with real a and b. Check both parts, including zero parts. The imaginary part is the coefficient of i. Require the principal square root when requested.",
+    "entry": {
+      "prompt": "State i². Explain the form a + bi. Give the real and imaginary parts of −5 and 2 − 3i. Simplify the principal square root of −20. Give both parts of that root and check its square.",
+      "solution": "The imaginary unit satisfies i² = −1. A complex number has real part a and imaginary part b, both real. The pairs are (−5, 0) and (2, −3). The principal root is 2√5 i. Its parts are (0, 2√5). Its square is 20i² = −20."
+    },
+    "return": {
+      "prompt": "Write the general form of a complex number. State the square of i. Write 8 and −4 + 5i as pairs of real and imaginary parts. Find the principal square root of −72. Give the pair for this root and verify it.",
+      "solution": "Write a + bi with real a and b. Then i² = −1. The pairs are (8, 0) and (−4, 5). The principal root is 6√2 i. Its parts are (0, 6√2). Squaring gives 72i² = −72."
+    },
+    "confirmation": {
+      "prompt": "Explain why a real number is also a complex number. State i². Name both real coefficients in a + bi for −7i, 3/4 and 6 − i. Find the principal square root of −48 in this form. Check it.",
+      "solution": "A real number a equals a + 0i. The imaginary unit satisfies i² = −1. The pairs are (0, −7), (3/4, 0) and (6, −1). The principal root is 0 + 4√3 i. Squaring gives 48i² = −48."
+    }
+  },
+  "N-CN.A.2": {
+    "title": "Add, subtract and multiply complex numbers",
+    "lesson": "IM2 11.3",
+    "row": 690,
+    "check": "Expand (2 − 3t)(4 + t). Show the four products and combine like terms.",
+    "help": "Distribute to get 8 + 2t − 12t − 3t². Combine the two linear terms to get 8 − 10t − 3t².",
+    "criteria": "Check real and imaginary parts separately. Check both sign changes in subtraction. Require the distributive step and i² = −1 in the product.",
+    "entry": {
+      "prompt": "Let z = 3 − 2i and w = −1 + 4i. Find z + w, z − w and zw in the form a + bi. Show how you use i².",
+      "solution": "The sum is (3 − 1) + (−2 + 4)i = 2 + 2i. The difference is 3 + 1 + (−2 − 4)i = 4 − 6i. The product is −3 + 12i + 2i − 8i² = 5 + 14i because i² = −1."
+    },
+    "return": {
+      "prompt": "For z = −2 + 3i and w = 4 + i, calculate z + w, z − w and zw. Write each in standard complex form. Explain what happens to the term in i².",
+      "solution": "The sum is (−2 + 4) + (3 + 1)i = 2 + 4i. The difference is (−2 − 4) + (3 − 1)i = −6 + 2i. The product is −8 − 2i + 12i + 3i² = −11 + 10i. The term 3i² equals −3."
+    },
+    "confirmation": {
+      "prompt": "Let u = −3 − 5i and v = 2 − 4i. Calculate u + v, u − v and uv. Show the terms before you combine them. Explain the sign of the real contribution from the two imaginary terms.",
+      "solution": "The sum is (−3 + 2) + (−5 − 4)i = −1 − 9i. The difference is (−3 − 2) + (−5 + 4)i = −5 − i. The product is −6 + 12i − 10i + 20i² = −26 + 2i. The coefficient 20 multiplies −1."
+    }
+  },
+  "N-CN.C.7": {
+    "title": "Find and check both nonreal roots",
+    "lesson": "IM2 12.5",
+    "row": 708,
+    "check": "Find c so that x² − 10x + c is a perfect square. Write the square and verify by expansion.",
+    "help": "Take half of −10 to get −5. Square −5 to get 25. Expanding (x − 5)² gives x² − 10x + 25.",
+    "criteria": "Check the algebra and the two conjugate roots separately. Require exact roots and a check of both. A discriminant alone does not give the roots. Accept equivalent methods when the question leaves the method open.",
+    "entry": {
+      "prompt": "Solve 2x² − 16x + 42 = 0 by completing the square. Show the equation after division, the number you add, the squared equation and both roots. Check both roots.",
+      "solution": "Divide by 2 to get x² − 8x + 21 = 0. Move 21 and add 16 to both sides. Then (x − 4)² = −5. The roots are 4 ± √5 i. For each root, 2[(x − 4)² + 5] = 2(−5 + 5) = 0."
+    },
+    "return": {
+      "prompt": "Use completion of the square to solve 3x² + 12x + 39 = 0. Show the equation after division and the number you add to both sides. Find both exact roots. Verify both.",
+      "solution": "Divide by 3 to get x² + 4x + 13 = 0. Subtract 13 and add 4 to both sides. Then (x + 2)² = −9. The roots are −2 ± 3i. Both give 3[(x + 2)² + 9] = 3(−9 + 9) = 0."
+    },
+    "confirmation": {
+      "prompt": "Solve 2x² − 6x + 13 = 0 over the complex numbers. Explain why there are no real roots. Show that each exact solution satisfies the equation.",
+      "solution": "The discriminant is 36 − 104 = −68, so neither root is real. The formula gives x = (6 ± 2√17 i)/4 = (3 ± √17 i)/2. Twice the original left side equals (2x − 3)² + 17. For either root this is −17 + 17 = 0."
+    }
+  },
+  "N-RN.B.3": {
+    "title": "Prove which sums and products are rational",
+    "lesson": "IM1 1.3",
+    "row": 6,
+    "check": "Find 2/5 + 1/3 and (2/5)(1/3) as fractions. Give the additive and multiplicative inverses of 2/5. Which inverse does zero lack?",
+    "help": "The sum is 6/15 + 5/15 = 11/15. The product is 2/15. The inverses of 2/5 are −2/5 and 5/2. No number gives 1 when multiplied by zero.",
+    "criteria": "Check both fraction arguments, both mixed cases and the zero exception. Require reasons for arbitrary inputs. Examples can disprove a universal claim but cannot establish one.",
+    "entry": {
+      "prompt": "Let r and s be rational numbers. Let x be irrational. Classify r + s, rs, s + x and rx. For the last expression, explain whether the value of r matters. Prove every claim for all allowed inputs.",
+      "solution": "Write r = a/b and s = c/d using integers with b and d nonzero. The sum (ad + bc)/(bd) and product ac/(bd) are rational. If s + x were rational, subtracting s would give a rational x, a contradiction. If r is nonzero and rx were rational, multiplying by b/a would also give a rational x. Thus both mixed results are irrational except that 0x = 0 is rational."
+    },
+    "return": {
+      "prompt": "A rule labels a sum or product rational if both inputs are rational. It labels both results irrational if exactly one input is irrational. Test each part of this rule. Prove the parts that hold for all such inputs. Give a counterexample and a corrected rule for any part that fails.",
+      "solution": "For integer ratios a/b and c/d with bd ≠ 0, the results (ad + bc)/(bd) and ac/(bd) are rational. Let u be irrational. If a/b + u is rational, adding −a/b gives a rational u. This is impossible. For a ≠ 0, a rational (a/b)u would give a rational u on multiplication by b/a. The product rule needs a nonzero rational factor. For example, 0 · √2 = 0 is rational."
+    },
+    "confirmation": {
+      "prompt": "Consider the rules T(x) = x + q and M(x) = qx for any rational q. Prove that both rules send rational inputs to rational outputs. Can either rule send an irrational input to a rational output? Give a proof for each rule and explain the case q = 0.",
+      "solution": "Take q = m/n and a rational input a/b with integer parts and nb ≠ 0. T gives (an + bm)/(bn) and M gives am/(bn). Both are rational. If T(x) = y is rational, x = y − q is rational, so T cannot send an irrational input to a rational output. For q ≠ 0, a rational M(x) = y gives x = yn/m rational. For q = 0, T keeps x and M always gives the rational number 0."
+    }
+  },
+  "S-CP.A.5": {
+    "title": "Explain which group the question uses",
+    "lesson": "IM1 9.7",
+    "row": 408,
+    "check": "A box holds 12 red and 8 blue pins. Five red and two blue pins are large. Make a two-way table with totals. How many pins are large but not red?",
+    "help": "Use columns large and small. Red has 5 and 7. Blue has 2 and 6. The column totals are 7 and 13. Of the seven large pins, two are blue.",
+    "criteria": "Check the reference group in each direction. Require an explanation of independence using the overall chance of the same event. Different conditional answers alone cannot establish dependence.",
+    "entry": {
+      "prompt": "A cafe sells 60 drinks. Of 24 cold drinks, 18 have milk. Of 36 hot drinks, 12 have milk. Choose a sale at random. What is the chance it has milk if it is cold? What is the chance it is cold if it has milk? Explain the difference to a customer. Does knowing a drink is cold change the chance it has milk?",
+      "solution": "Of 24 cold drinks, 18 have milk, so the first chance is 18/24 = 75%. Of 30 drinks with milk, 18 are cold, so the second is 18/30 = 60%. The two questions start with different groups. Overall 30/60 = 50% have milk. Knowing it is cold raises the chance to 75%. These events are dependent."
+    },
+    "return": {
+      "prompt": "A depot has 80 parcels. Of 20 priority parcels, 8 are fragile. Of the others, 24 are fragile. Choose one parcel at random. Compare the chance it is fragile given priority with the chance it has priority given fragile. Describe the two groups in ordinary words. Are priority and fragility independent? Explain.",
+      "solution": "Among 20 priority parcels, 8 are fragile, so 8/20 = 40%. Among 32 fragile parcels, 8 have priority, so 8/32 = 25%. These are different starting groups. Overall 32/80 = 40% are fragile. Priority does not change that chance. The events are independent even though the two conditional answers differ."
+    },
+    "confirmation": {
+      "prompt": "A shelf has 100 books. There are 40 hardcovers and 25 mysteries. Ten books are both. Pick one at random. A reader says that different answers to the two questions below prove dependence. Is the reader correct? Explain without symbols. What fraction of hardcovers are mysteries? What fraction of mysteries are hardcovers?",
+      "solution": "One quarter of the hardcovers are mysteries. Two fifths of the mysteries are hardcovers. The starting groups differ. One quarter of all books are mysteries. Knowing the book is a hardcover leaves that chance unchanged. The events are independent. The reader is incorrect."
+    }
+  }
+}

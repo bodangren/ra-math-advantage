@@ -1,5 +1,12 @@
-import { renderAssessmentForms, type AssessmentParams } from "@math-platform/app-shell/components";
+import {
+  renderAssessmentForms,
+  renderStandardReview,
+  type AssessmentParams,
+} from "@math-platform/app-shell/components";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
+import review from "../../../curriculum/standard-review.json";
+import checks from "../../../curriculum/standard-checks.json";
+import work from "../../../curriculum/independent-paper.json";
 import items from "../../../curriculum/assessment-forms.json";
 import calendar from "../../../curriculum/calendar.json";
 
@@ -14,16 +21,35 @@ const tests = calendar.periods
 export default async function AssessmentForms({
   searchParams,
 }: {
-  searchParams: Promise<AssessmentParams>;
+  searchParams: Promise<AssessmentParams & { standard?: string }>;
 }) {
   await requireTeacherSessionClaims("/teacher/assessments");
-  return renderAssessmentForms(
-    await searchParams,
+  const params = await searchParams;
+  const course = "Integrated Math 2";
+  const standards = () =>
+    renderStandardReview(
+      params,
+      course,
+      review,
+      checks,
+      items,
+      (slug) => work[slug as keyof typeof work],
+    );
+  if (params.standard !== undefined) return standards();
+  const scheduled = renderAssessmentForms(
+    params,
     tests,
     items,
-    "Integrated Math 2",
+    course,
     "Check the time needed for Block 4 with 17 questions and Block 6 with seven graphs. Set the time limit before you print.",
     (modules) =>
       modules.includes(1) ? "Use a compass and straightedge for the construction." : "",
+  );
+  if (params.block !== undefined) return scheduled;
+  return (
+    <>
+      {scheduled}
+      {standards()}
+    </>
   );
 }

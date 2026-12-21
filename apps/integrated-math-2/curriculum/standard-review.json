@@ -1,0 +1,312 @@
+{
+  "A-APR.A.1": {
+    "lesson": "11.1",
+    "source": "paper",
+    "note": "The question checks subtraction and classification. Check multiplication in 11.3. Also ask for a sum and an explanation of why all three operations always produce polynomials."
+  },
+  "A-CED.A.1": {
+    "lesson": "12.4",
+    "source": "initial",
+    "note": "The rectangle checks a quadratic model and a feasible root. Check the inequality in 9.2 and the exponential equation in 10.7. Also ask for a simple rational model."
+  },
+  "A-CED.A.2": {
+    "lesson": "9.3",
+    "source": "paper",
+    "note": "The tank question checks three forms of one equation. Ask for the graph from the start until the tank empties. Check both scales, the units and the intercepts."
+  },
+  "A-CED.A.4": {
+    "lesson": "9.3",
+    "source": "paper",
+    "note": "The tank question changes the form of a linear equation. Ask the student to solve V = V₀ − rt for t with letters only. Check the division restriction."
+  },
+  "A-REI.B.4a": {
+    "lesson": "12.5",
+    "source": "paper",
+    "note": "The student completes the square in a numerical equation. Ask for the same steps on ax² + bx + c = 0 with a ≠ 0 and a derivation of both signs in the quadratic formula."
+  },
+  "A-REI.B.4b": {
+    "lesson": "12.6",
+    "source": "paper",
+    "note": "The question specifies the formula and gives two real roots. Check independent method choice across factoring, square roots, completing the square and the formula. Use the complex number tasks for a negative discriminant."
+  },
+  "A-REI.C.7": {
+    "lesson": "12.7",
+    "source": "paper",
+    "note": "The student graphs a line and a parabola and solves the system. Require both intersections as ordered pairs. Check each pair against both equations."
+  },
+  "A-SSE.A.1a": {
+    "lesson": "11.1",
+    "source": "initial",
+    "note": "The shop question checks subtraction and classification. Ask what each revenue and cost term means. Ask for the factors in each term, the signed coefficients and the units."
+  },
+  "A-SSE.A.1b": {
+    "lesson": "11.3",
+    "source": "paper",
+    "note": "The rectangle uses two binomials for lengths. Before expansion, ask what each group represents and how doubling one entire length affects the area if the other stays fixed."
+  },
+  "A-SSE.A.2": {
+    "lesson": "11.7",
+    "source": "paper",
+    "note": "The question names the difference of squares. Ask the student to choose a rewrite for a new expression without a method hint and explain which structure suggests the method."
+  },
+  "A-SSE.B.3a": {
+    "lesson": "12.4",
+    "source": "paper",
+    "note": "Check the move to zero form and the two factors. Ask how each factor locates a zero of the corresponding quadratic function. Check both zeros by substitution."
+  },
+  "A-SSE.B.3b": {
+    "lesson": "12.5",
+    "source": "paper",
+    "note": "The student completes the square and identifies the vertex. Ask why a square cannot be negative and how this gives the minimum value and where it occurs."
+  },
+  "A-SSE.B.3c": {
+    "lesson": "10.7",
+    "source": "paper",
+    "note": "The player model uses a three-hour doubling time. Ask for an equivalent expression with exponent t. Check the exponent law and the meaning of the hourly factor."
+  },
+  "F-BF.A.1a": {
+    "lesson": "10.7",
+    "source": "initial",
+    "note": "The filter question asks for an exponential model. Check the initial amount, the factor for each rinse and the meaning of the input. Require the rule as well as the number of rinses."
+  },
+  "F-BF.A.1b": {
+    "lesson": "12.9",
+    "source": "paper",
+    "note": "The question checks a sum and difference of functions. Ask for a real situation that uses two functions. Check the operation, the combined rule and the meaning of the result. Composition is a separate skill."
+  },
+  "F-BF.B.3": {
+    "lesson": "12.2",
+    "source": "paper",
+    "note": "Check the mapped points and the sketch. Also ask for changes inside the input, recovery of a parameter from a graph and trials with positive and negative values using technology. Check even and odd functions in 8.2."
+  },
+  "F-BF.B.4a": {
+    "lesson": "8.1",
+    "source": "paper",
+    "note": "The repeated output tests whether a function is one-to-one. Give a different function that is one-to-one on its stated domain. Ask the student to solve f(x) = c, write the inverse and check its domain."
+  },
+  "F-IF.B.4": {
+    "lesson": "12.1",
+    "source": "initial",
+    "note": "The toy height question checks a sketch and a maximum. Ask what the intercepts and rising and falling intervals mean. Also check a sketch from a verbal description and interpretation of a table."
+  },
+  "F-IF.B.5": {
+    "lesson": "8.1",
+    "source": "initial",
+    "note": "The graph checks domain endpoints. Ask how the context limits the input. For example, compare a continuous time interval with a count that allows only whole numbers. Check both graphs."
+  },
+  "F-IF.B.6": {
+    "lesson": "8.4",
+    "source": "initial",
+    "note": "The tank comparison checks constant rates. Also ask for the average change over an interval of a nonlinear function from a rule or table. Ask for an estimate from a graph and a signed interpretation with units."
+  },
+  "F-IF.C.7a": {
+    "lesson": "12.1",
+    "source": "paper",
+    "note": "Check the parabola, both types of intercepts and the maximum. Ask for an upward parabola with a minimum. Check a linear graph separately in 9.4 and ask for both intercepts."
+  },
+  "F-IF.C.7b": {
+    "lesson": "8.6",
+    "source": "paper",
+    "note": "The floor function checks a step graph and its endpoints. Use the 8.6 test for a different piecewise rule and 8.7 for absolute value. Request square root and cube root graphs separately."
+  },
+  "F-IF.C.8a": {
+    "lesson": "12.5",
+    "source": "paper",
+    "note": "Completing the square gives the vertex. Ask for the factored form and the axis of symmetry. Check that the student interprets the zeros, extreme value and symmetry in a context such as the toy height in 12.1."
+  },
+  "F-IF.C.8b": {
+    "lesson": "10.7",
+    "source": "paper",
+    "note": "The question uses a doubling time to find a target. Ask for the percent change per hour from an equivalent form. Give a decay model too. Check how the factor determines growth or decay."
+  },
+  "F-IF.C.9": {
+    "lesson": "8.4",
+    "source": "paper",
+    "note": "The student compares a line given by a table with a quadratic given by a rule. Check the intersections and the interval where the line is higher. Ask why the endpoints are excluded."
+  },
+  "F-LE.A.3": {
+    "lesson": "12.8",
+    "source": "paper",
+    "note": "The table checks model selection and a prediction. Ask for tables and graphs over longer intervals. Check when exponential growth overtakes linear, quadratic and higher polynomial growth."
+  },
+  "F-TF.C.8": {
+    "lesson": "13.1",
+    "source": "paper",
+    "note": "Require the proof from the coordinates of a point on the unit circle. Then check how the identity and the quadrant determine the missing signed ratios. A numerical answer alone omits the proof."
+  },
+  "G-C.A.1": {
+    "lesson": "5.1",
+    "source": "paper",
+    "note": "The task goes from concentric circles to arbitrary circles. Check a translation of the centers and a dilation by the ratio of radii. Ask why the image covers the entire target circle."
+  },
+  "G-C.A.2": {
+    "lesson": "5.4",
+    "source": "paper",
+    "note": "The diameter task checks a right angle and intercepted arcs. Check the radius and chord in 5.3 and the radius and tangent in 5.5. Use the initial 5.5 test to relate central and circumscribed angles."
+  },
+  "G-C.A.3": {
+    "lesson": "5.7",
+    "source": "paper",
+    "note": "Check the arcs, centers and radii of both circles for triangle XYZ. Use the quadrilateral in 5.4 to request a general proof that opposite angles are supplementary. Check the two intercepted arcs."
+  },
+  "G-C.B.5": {
+    "lesson": "5.2",
+    "source": "paper",
+    "note": "The task checks arc lengths and radians. Ask why similarity makes arc length divided by radius constant for a fixed central angle. Define radians from that ratio. Derive sector area and apply it in 6.3."
+  },
+  "G-CO.C.10": {
+    "lesson": "1.3",
+    "source": "paper",
+    "note": "The calculation verifies one centroid ratio. Ask why all three medians meet in any triangle. Check proofs of the angle sum, equal base angles and both the length and direction of a midsegment."
+  },
+  "G-CO.C.11": {
+    "lesson": "2.4",
+    "source": "initial",
+    "note": "The proof checks equal rectangle diagonals. Ask for the converse within parallelograms. Require proofs of opposite side and angle equality and diagonal bisection for any parallelogram."
+  },
+  "G-CO.C.9": {
+    "lesson": "1.1",
+    "source": "initial",
+    "note": "The construction asks why points on the bisector are equidistant. Request the converse. Check the vertical angle proof in IM1 12.6. Ask for proofs of corresponding and alternate interior angle relationships."
+  },
+  "G-GMD.A.1": {
+    "lesson": "6.6",
+    "source": "initial",
+    "note": "The volume comparison uses the one-third factor. Ask why it holds. Check informal arguments for circle circumference and area and cylinder, pyramid and cone volumes using dissections, slices and limits."
+  },
+  "G-GMD.A.3": {
+    "lesson": "6.7",
+    "source": "paper",
+    "note": "The composite shape checks cylinder and cone volumes. Use the initial 6.7 test to check the hemisphere and 6.6 for the pyramid. Check perpendicular heights, volume factors and cubic units."
+  },
+  "G-GPE.A.1": {
+    "lesson": "5.7",
+    "source": "paper",
+    "note": "The task starts with a diameter and asks for the equation. Require a derivation from the Pythagorean theorem. Give an expanded circle equation and ask for the center and radius by completing both squares."
+  },
+  "G-GPE.A.2": {
+    "lesson": "5.8",
+    "source": "paper",
+    "note": "The task gives a focus and directrix. Require equality of the two distances for a general point before simplifying to the equation. Checking the given point alone cannot show the derivation."
+  },
+  "G-GPE.B.4": {
+    "lesson": "2.3",
+    "source": "paper",
+    "note": "The changed vertex tests the diagonal midpoint criterion. Check both midpoint pairs and the reason that the criterion works in both directions. Use the initial test for a second proof with side vectors."
+  },
+  "G-GPE.B.6": {
+    "lesson": "1.3",
+    "source": "paper",
+    "note": "The centroid task checks a two-to-one division on one median. Ask the student to locate a point from a given ratio on a new directed segment. Reverse the endpoints. Check the changes in both coordinates."
+  },
+  "G-SRT.A.1a": {
+    "lesson": "3.1",
+    "source": "paper",
+    "note": "The grid task plots a dilated triangle. Extend a side to a line and compare it with its image. Repeat on a line through the center. Check why only the line through the center stays on the same line."
+  },
+  "G-SRT.A.1b": {
+    "lesson": "3.1",
+    "source": "paper",
+    "note": "The triangle task compares perimeters. Ask for measurements of corresponding segments and the ratio of image length to original length. Test both an enlargement and a reduction."
+  },
+  "G-SRT.A.2": {
+    "lesson": "3.2",
+    "source": "paper",
+    "note": "The photo task compares side ratios. Ask for a dilation and rigid motions that align the similar pair. Check why similar triangles have equal corresponding angles and one common side ratio."
+  },
+  "G-SRT.A.3": {
+    "lesson": "3.3",
+    "source": "initial",
+    "note": "The proof uses the angle-angle test. Ask why it works. Align corresponding vertices and one ray, scale one side to match and use the equal angles to locate the third vertex."
+  },
+  "G-SRT.B.4": {
+    "lesson": "3.5",
+    "source": "paper",
+    "note": "The two parts check a converse and a midpoint case. Require a proof for any parallel cut and its converse. Use the altitude in 4.1 to prove the Pythagorean theorem by triangle similarity."
+  },
+  "G-SRT.B.5": {
+    "lesson": "3.4",
+    "source": "paper",
+    "note": "The task checks two similarity tests and a missing length. Check the order of corresponding vertices. Ask for a second proof that uses triangle congruence to establish a length or angle relationship."
+  },
+  "G-SRT.C.6": {
+    "lesson": "4.5",
+    "source": "paper",
+    "note": "The student calculates three ratios in one right triangle. Ask why a second right triangle with the same acute angle has the same ratios. Require a similarity argument for each ratio."
+  },
+  "G-SRT.C.7": {
+    "lesson": "4.5",
+    "source": "paper",
+    "note": "The task asks why cos B equals sin A. Check that the legs exchange roles for the complementary angles. Give a new angle and ask the student to use its complement to evaluate a ratio."
+  },
+  "G-SRT.C.8": {
+    "lesson": "4.6",
+    "source": "paper",
+    "note": "The tower task checks an angle and a height. Ask for the sight line length using the Pythagorean theorem. Check that the vertical leg excludes the eye height. Confirm the length with a trigonometric ratio."
+  },
+  "N-CN.A.1": {
+    "lesson": "12.5",
+    "source": "paper",
+    "note": "The equation has real roots. Use the complex number lesson after 12.5 to check the meaning of i² and the real and imaginary parts of a number."
+  },
+  "N-CN.A.2": {
+    "lesson": "11.1",
+    "source": "paper",
+    "note": "Combining like terms prepares the student for complex addition. Check complex sums, differences and products separately after introducing i in Module 12."
+  },
+  "N-CN.C.7": {
+    "lesson": "12.6",
+    "source": "paper",
+    "note": "This formula problem has real roots. Check a negative discriminant, both complex roots and substitution in the original equation."
+  },
+  "N-RN.A.1": {
+    "lesson": "10.4",
+    "source": "paper",
+    "note": "The cube model connects volume to a fractional power. Ask why the exponent rule forces the cube of a positive base raised to 1/3 to equal the original base."
+  },
+  "N-RN.A.2": {
+    "lesson": "10.4",
+    "source": "paper",
+    "note": "Check radical notation and both evaluations. Ask for the reverse conversion from a radical to a rational exponent and a rewrite using an exponent rule."
+  },
+  "N-RN.B.3": {
+    "lesson": "10.6",
+    "source": "paper",
+    "note": "Check the radical calculations. Ask for general proofs about rational and irrational sums and products. Check what changes when a rational factor is zero."
+  },
+  "S-CP.A.1": {
+    "lesson": "7.2",
+    "source": "paper",
+    "note": "Check the sample space and the two sets. Ask the student to list the outcomes in the union, the intersection and the complement of the union."
+  },
+  "S-CP.A.2": {
+    "lesson": "7.5",
+    "source": "paper",
+    "note": "Compare the two draws with and without replacement. Ask the student to test whether the joint probability equals the product of the two individual probabilities."
+  },
+  "S-CP.A.3": {
+    "lesson": "7.7",
+    "source": "paper",
+    "note": "Check both directions of conditioning and the two denominators. Compare each conditional probability with the corresponding overall rate. Ask what equality would mean."
+  },
+  "S-CP.A.4": {
+    "lesson": "7.8",
+    "source": "paper",
+    "note": "Check all table totals and the comparison of walking rates. Ask for the probability of Class A given that the student walks. Check which total the student uses."
+  },
+  "S-CP.A.5": {
+    "lesson": "7.7",
+    "source": "paper",
+    "note": "The bicycle task already asks for both conditional probabilities. Check whether the explanation distinguishes them in everyday words and describes how information changes the chance."
+  },
+  "S-CP.B.6": {
+    "lesson": "7.7",
+    "source": "initial",
+    "note": "Check that the restricted group consists of oak trees. Ask what the resulting fraction means in this sample space."
+  },
+  "S-CP.B.7": {
+    "lesson": "7.6",
+    "source": "paper",
+    "note": "Check why the students in both groups count only once. Ask for the addition rule and an interpretation of the resulting probability."
+  }
+}

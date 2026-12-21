@@ -1,0 +1,142 @@
+{
+  "A-SSE.A.1a": {
+    "title": "Read the parts of a quantity",
+    "lesson": "IM1 1.2",
+    "row": 3,
+    "check": "Write an expression for the cost of n badges at $3 each and one $5 fee. Read the expression back in words.",
+    "help": "Write 3n + 5. The product gives the cost of all badges. The fee applies once.",
+    "criteria": "Check every term, the role of each factor, the sign and units of each coefficient and the meaning of the constant. Require a contextual explanation of the change.",
+    "entry": {
+      "prompt": "A team starts a game with 30 points. It earns points for goals and loses points for fouls. The final score is 30 + 5g − 2f for g goals and f fouls. Explain each term. Give the meaning and units of both factors in each product. Identify each signed coefficient. How do two extra fouls change the score?",
+      "solution": "The constant 30 is the starting score. The term 5g adds goal points. Its factors are 5 points per goal and g goals. The term −2f deducts foul points. Its factors are −2 points per foul and f fouls. The coefficients are 5 and −2. Two extra fouls change the score by −4 points."
+    },
+    "return": {
+      "prompt": "A library starts with 420 books on the shelves. A cart returns r full boxes. Readers borrow b bundles. The new shelf count is 420 + 12r − 3b. Interpret each term and each factor in context. Give units for each signed coefficient. What happens if one more box returns and two more bundles leave?",
+      "solution": "The 420 books form the starting count. The term 12r adds books from r boxes at 12 books per box. The term −3b removes books from the shelves for b bundles at −3 books per bundle. The coefficients are 12 and −3. The change is 12 − 3(2) = 6 more books on the shelves."
+    },
+    "confirmation": {
+      "prompt": "A workshop pays for materials and sells shelves. It also pays one rental fee. Profit in dollars is 45s − 8p − 60 for s shelves sold and p boards purchased. Describe the signed terms, the factors in each product and the units of each coefficient. How does profit change if the shop buys three more boards and sells one more shelf?",
+      "solution": "Sales add 45s dollars from s shelves at $45 per shelf. The term −8p deducts the cost of p boards at −$8 per board. The coefficients are 45 and −8. The constant −60 deducts the rental fee once. The change is 45 − 8(3) = $21 more profit."
+    }
+  },
+  "A-SSE.A.1b": {
+    "title": "Use a group as one quantity",
+    "lesson": "IM1 1.2",
+    "row": 4,
+    "check": "Evaluate 5(3x + 2) + 1 at x = 4. Show the value inside the parentheses first.",
+    "help": "First find 3(4) + 2 = 14. Then calculate 5(14) + 1 = 71. The multiplier acts on the full group.",
+    "criteria": "Require a meaningful group with units, a shorter equivalent rule and a correct account of how one change affects the total. Keep any fixed quantity separate.",
+    "entry": {
+      "prompt": "A club buys n identical kits. Each has a notebook costing a dollars and two pens costing b dollars each. Shipping costs $9 for the order. The total is n(a + 2b) + 9 dollars. Replace the cost of one kit with one letter. Explain what it includes. Write the shorter rule. If each pen costs $1 more, how does the total change?",
+      "solution": "Let K = a + 2b dollars per kit. It includes one notebook and both pens. The order costs nK + 9 dollars. Each kit costs $2 more, so the total rises by 2n dollars. Shipping stays at $9."
+    },
+    "return": {
+      "prompt": "A bus runs r identical routes. Each route has two drives of d minutes each and three stops of s minutes each. A safety check takes 12 minutes once. The day takes 12 + r(2d + 3s) minutes. Name one repeated quantity and rewrite the total. Explain its units. How much time does the driver save if each stop takes two fewer minutes, with s ≥ 2?",
+      "solution": "Let T = 2d + 3s minutes per route. It includes both drives and all three stops. The day takes 12 + rT minutes. Each route saves 3(2) = 6 minutes. The daily saving is 6r minutes. The safety check still takes 12 minutes."
+    },
+    "confirmation": {
+      "prompt": "A warehouse holds 20 loose cans and n identical cartons. Each carton starts with 6 trays of c cans each. Staff remove 4 damaged cans from each carton. The usable count is 20 + n(6c − 4). Use one letter for the usable contents of a carton. Interpret that letter and rewrite the total. If each tray starts with two more cans and damage stays the same, what changes?",
+      "solution": "Let U = 6c − 4 usable cans per carton. Count all six trays and remove four cans once per carton. The total is 20 + nU. Each carton gains 6(2) = 12 usable cans. The total rises by 12n cans. The loose count stays at 20."
+    }
+  },
+  "F-BF.A.1b": {
+    "title": "Build a model from two functions",
+    "lesson": "IM1 3.2",
+    "row": 30,
+    "check": "Let C(n) = 7 + 2n and R(n) = 5n. Find C(4) and R(4). Show both substitutions.",
+    "help": "Use the same input for both functions. C(4) = 7 + 2(4) = 15 and R(4) = 5(4) = 20.",
+    "criteria": "Check the operation and its order, the common input, the combined rule and the meaning of the result. Require an explanation of what each part contributes.",
+    "entry": {
+      "prompt": "A class sells n tickets at $7 each. Expenses include a $45 room fee and $2 per ticket. Write functions for revenue and cost in dollars. Combine them to model profit. Explain your operation. Find and interpret the profit at 8 tickets. How many tickets give zero profit?",
+      "solution": "Revenue is R(n) = 7n. Cost is C(n) = 45 + 2n. Subtract all expenses from revenue to get P(n) = R(n) − C(n) = 5n − 45. P(8) = −5 means a $5 loss. Solving 5n − 45 = 0 gives 9 tickets."
+    },
+    "return": {
+      "prompt": "A shop has 120 blue beads at the start of day 0. Half of the blue beads remain after each day through day 3. A separate bin holds 15 red beads throughout. Write a function for each color after d days. Combine them to model the total. Explain your operation. Find the total after 2 days. Does the entire stock halve each day?",
+      "solution": "Use B(d) = 120(1/2)^d and R(d) = 15 for whole days 0 to 3. Add the two separate counts to get T(d) = 120(1/2)^d + 15. T(2) = 30 + 15 = 45 beads. Only the blue count halves. The total falls from 135 to 75 on the first day."
+    },
+    "confirmation": {
+      "prompt": "A tank starts with 80 L. Water enters at 6 L per minute. A drain removes 9 L per minute. Both rates hold for 10 minutes. Write one function for the volume the tank would have without drainage and another for the total drained after t minutes. Combine them to model the actual volume. Explain your choice. How much remains after 7 minutes?",
+      "solution": "Without drainage V(t) = 80 + 6t liters. The drain removes D(t) = 9t liters. Subtract the amount removed to get A(t) = V(t) − D(t) = 80 − 3t for 0 ≤ t ≤ 10. A(7) = 80 − 21 = 59 L."
+    }
+  },
+  "F-LE.A.1a": {
+    "title": "Prove how equal intervals affect change",
+    "lesson": "IM1 8.1",
+    "row": 273,
+    "check": "At inputs 1, 3, 5 a function has outputs 80, 40, 20. Find each ratio of the next output to the previous output. State the input interval.",
+    "help": "The input increases by 2 each time. The ratios are 40/80 = 1/2 and 20/40 = 1/2. These are factors over two input units.",
+    "criteria": "Require algebra for arbitrary starting inputs and a fixed positive interval. Check both the difference and the ratio. The results must be independent of the starting input. Examples alone do not prove the claim.",
+    "entry": {
+      "prompt": "Let L(x) = mx + b and E(x) = a·r^x with a > 0 and r > 1. For any fixed h > 0, prove that moving from x to x + h always adds the same amount to L and multiplies E by the same factor. Explain why another starting input gives the same results. Apply the proof to m = 4, r = 2 and h = 3.",
+      "solution": "L(x + h) − L(x) = m(x + h) + b − (mx + b) = mh. The ratio E(x + h)/E(x) = a·r^x·r^h/(a·r^x) = r^h. Neither result depends on x. For the given values, L increases by 12 and E multiplies by 8."
+    },
+    "return": {
+      "prompt": "Two models are P(t) = c − kt and Q(t) = A·b^t with k > 0, A > 0 and 0 < b < 1. Choose any two starting times u and v. Prove that over the same interval d > 0 the changes in P are equal and the factors for Q are equal. Give the change and factor for k = 5, b = 1/2 and d = 2.",
+      "solution": "For either start s = u or s = v, P(s + d) − P(s) = c − ks − kd − (c − ks) = −kd. Also Q(s + d)/Q(s) = A·b^s·b^d/(A·b^s) = b^d. The start cancels in each case. The change is −10 and the factor is 1/4."
+    },
+    "confirmation": {
+      "prompt": "Let f(x) = p + qx and g(x) = C·s^x with C > 0 and s > 0. A student says both models add a fixed amount over every interval of length h > 0. Find formulas for f(x + h) − f(x) and g(x + h)/g(x). Prove what stays fixed. Use g(x) = 3·2^x to test the claim about addition over two consecutive unit intervals.",
+      "solution": "Subtract to get p + qx + qh − (p + qx) = qh. Divide to get C·s^x·s^h/(C·s^x) = s^h. Neither result contains x. The linear difference and the exponential factor stay fixed. The example gives outputs 3, 6, 12 at 0, 1, 2. The increases 3 and 6 differ, so the claim fails."
+    }
+  },
+  "F-LE.A.1b": {
+    "title": "Recognize a constant rate per unit",
+    "lesson": "IM1 4.2",
+    "row": 50,
+    "check": "A cart is 12 m from the start at second 2 and 30 m away at second 5. Find the average change in distance per second.",
+    "help": "The distance changes by 30 − 12 = 18 m in 5 − 2 = 3 seconds. Divide to get 6 m/s.",
+    "criteria": "Check changes per unit over unequal intervals. Require a reason for choosing one situation and rejecting the other. Equal changes in the outputs alone do not show a constant rate.",
+    "entry": {
+      "prompt": "A tank has 86, 74 and 54 liters at minutes 0, 3 and 8. A second tank has 86, 74 and 62 liters at those times. Which readings fit a constant change per minute? Show both interval rates for each tank. Explain your decision and predict the amount at minute 10 for the constant-rate model.",
+      "solution": "The first tank changes by −12/3 = −4 and −20/5 = −4 L/min. It fits the model. The second changes by −12/3 = −4 and −12/5 = −2.4 L/min. Its equal losses take different times. The first model gives 54 − 4(2) = 46 L."
+    },
+    "return": {
+      "prompt": "A cyclist covers 10, 20 and 40 km in total by hours 1, 3 and 6. A second cyclist covers 8, 24 and 48 km by those hours. Which set fits a fixed gain in distance per hour? Calculate the rates on both intervals for both cyclists. Use the constant-rate model to predict total distance at hour 7.",
+      "solution": "The first cyclist averages 10/2 = 5 and 20/3 ≈ 6.67 km/h. The second averages 16/2 = 8 and 24/3 = 8 km/h. Only the second set fits a constant gain per hour. The model predicts 48 + 8 = 56 km."
+    },
+    "confirmation": {
+      "prompt": "A shop quotes $38, $50 and $80 for 2, 4 and 9 hours of work. Another shop quotes $32, $48 and $80 for those hours. Which prices fit one fixed increase per extra hour? Use both intervals for each shop. Give the rate with units and predict the price for 10 hours for the matching shop.",
+      "solution": "The first shop adds $12 in 2 hours and $30 in 5 hours. Both rates equal $6 per hour. The other rates are 16/2 = 8 and 32/5 = 6.40 dollars per hour. Only the first shop fits. Its price at 10 hours is $86."
+    }
+  },
+  "F-LE.A.3": {
+    "title": "Compare growth beyond a crossing",
+    "lesson": "IM1 8.1",
+    "row": 272,
+    "check": "Sketch y = 2^x through x = 0, 1, 2 and 3. How does the output change each time? What horizontal line does the graph approach on the left?",
+    "help": "Plot (0, 1), (1, 2), (2, 4) and (3, 8). Draw a rising curve. Each unit step doubles the output. The curve approaches y = 0 from above on the left.",
+    "criteria": "Check the table, labeled graphs, first whole inputs and later values. Require an observation about eventual growth. A finite table supports an observation but does not prove a general theorem.",
+    "entry": {
+      "prompt": "Compare E(x) = 2^x with L(x) = 12x + 40, Q(x) = 3x² + 20 and C(x) = x³ + 5. Use a graphing tool to draw the four graphs from 1 to 11. Make a table at whole inputs. Starting at 1, when does E first exceed each other model at a whole input? Check the order at 11. What suggests that a short table can mislead?",
+      "solution": "E first exceeds L at 7. The pair changes from 64 and 112 to 128 and 124. E first exceeds Q at 8, from 128 and 167 to 256 and 212. E first exceeds C at 10, from 512 and 734 to 1024 and 1005. At 11, E = 2048, C = 1336, Q = 383 and L = 172. The exponential starts below all three curves and eventually rises above them."
+    },
+    "return": {
+      "prompt": "A student stops at x = 4 and predicts that E(x) = 3^x will always be below L(x) = 40x, Q(x) = 6x² + 60 and C(x) = 3x³ + 10. Graph all four from 1 to 7 with technology. Make a table for whole inputs. Find the first whole input from 1 onward where E exceeds each model. Compare all values at 7 and explain the error.",
+      "solution": "At 4, E = 81, L = 160, Q = 156 and C = 202. At 5, E = 243 first exceeds L = 200 and Q = 210 but stays below C = 385. At 6, E = 729 first exceeds C = 658. At 7, E = 2187, C = 1039, Q = 354 and L = 280. The later graph shows the exponential overtaking each polynomial."
+    },
+    "confirmation": {
+      "prompt": "Graph E(x) = 5·2^x, L(x) = 50x + 50, Q(x) = 16x² and C(x) = x³ + 20 from 1 to 10 with a graphing tool. Make a table for whole inputs. In what order does E overtake the other three models? Give the first whole input from 1 onward for each comparison. Use the values at 10 to explain why initial size is a poor guide to long-term growth.",
+      "solution": "At 4, E = 80 is below C = 84. E first passes C at 5 with 160 > 145. At 6, E = 320 is below L = 350. E first passes L at 7 with 640 > 400, still below Q = 784. At 8, E first passes Q with 1280 > 1024. At 10, E = 5120, Q = 1600, C = 1020 and L = 550. Repeated doubling eventually puts the initially smallest model above all three."
+    }
+  },
+  "G-CO.D.13": {
+    "title": "Construct three regular figures in circles",
+    "lesson": "IM1 12.10",
+    "row": 487,
+    "criteria": "Check each construction separately. Require the compass arcs, vertices on the circle and a closed polygon. Accept equivalent constructions. Check why the central angles give equal sides and why the square has right angles.",
+    "check": "Draw a diameter AC of a circle with center O. Use a compass and an unmarked straightedge to construct a perpendicular to AC through O. Leave the arcs visible.",
+    "help": "Use a compass opening equal to AC. Draw arcs centered at A and C that intersect on both sides of AC. Join the intersections. Each is equally far from A and C. Their line is the perpendicular bisector of AC and passes through O.",
+    "entry": {
+      "prompt": "Draw separate circles with radii 3 cm, 4 cm and 5 cm. Mark the rightmost point of each as a vertex. Use a compass and an unmarked straightedge to inscribe a square, a regular hexagon and an equilateral triangle, respectively. Keep the arcs. Label each figure and explain why it has the required shape.",
+      "solution": "For the square, draw a diameter through the mark. Use equal arcs from its ends to construct the perpendicular diameter. Join adjacent ends. The four 90° central angles give equal chords. Each corner combines two 45° angles. For the hexagon, step the radius around the circle. Each chord forms an equilateral triangle with two radii. Six 60° steps close the figure. On the last circle make the six marks and join alternate marks. The three 120° turns give equal sides."
+    },
+    "return": {
+      "prompt": "Draw circles with diameters 8 cm, 6 cm and 10 cm. On each, mark a starting vertex below and left of the center. With a compass and an unmarked straightedge, inscribe an equilateral triangle, a square and a regular hexagon, respectively. Keep the arcs and label the vertices. Explain why each shape closes and is regular.",
+      "solution": "Step the 4 cm radius around the first circle. Each step gives a 60° angle at the center because the chord and both radii agree. Connect every second mark. Three equal 120° turns close the triangle. In the second circle draw a diameter from the start. Bisect it with equal arcs to get a perpendicular diameter. Four equal quarter turns give equal sides and each corner is 45° + 45°. On the last circle six steps of 5 cm give six equal 60° turns. Join successive marks."
+    },
+    "confirmation": {
+      "prompt": "Draw three circles of different sizes. Mark each center. Start the first figure at the bottom of its circle, the second at the left and the third at the top. Inscribe a regular hexagon, an equilateral triangle and a square in that order. Use a compass and an unmarked straightedge. Show the arcs. Label one central angle for each polygon and justify its regularity.",
+      "solution": "Step the radius around each of the first two circles. The chord and the two radii form an equilateral triangle at each step. Join adjacent marks for the hexagon and alternate marks for the triangle. The central angles are 60° and 120°, respectively. Equal turns give equal sides and corners. Draw the vertical diameter of the third circle. Construct its perpendicular bisector with equal arcs from both ends. Join the four ends in order. The 90° turns give equal sides and each corner has two 45° parts."
+    }
+  }
+}

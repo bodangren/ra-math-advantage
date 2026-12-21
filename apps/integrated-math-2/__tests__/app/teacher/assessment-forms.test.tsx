@@ -17,7 +17,7 @@ vi.mock("next/navigation", () => ({
     throw Error("not found");
   },
 }));
-const page = (params: { block?: string; form?: string; view?: string } = {}) =>
+const page = (params: { standard?: string; block?: string; form?: string; view?: string } = {}) =>
   Page({ searchParams: Promise.resolve(params) });
 beforeEach(() => {
   vi.resetAllMocks();
@@ -34,9 +34,9 @@ it("protects every form and key before selecting content", async () => {
 });
 it("shows exactly two separate draft forms per test day without rendering questions or keys", async () => {
   render(await page());
-  expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(9);
-  expect(screen.getAllByRole("link", { name: /Initial test/ })).toHaveLength(9);
-  expect(screen.getAllByRole("link", { name: /Retake/ })).toHaveLength(9);
+  expect(screen.getAllByRole("heading", { level: 2, name: /^Block / })).toHaveLength(9);
+  expect(screen.getAllByRole("link", { name: /Initial test for Block/ })).toHaveLength(9);
+  expect(screen.getAllByRole("link", { name: /Retake for Block/ })).toHaveLength(9);
   expect(screen.getByText(/85%/)).toBeVisible();
   for (const item of Object.values(items))
     for (const form of Object.values(item))
@@ -121,3 +121,131 @@ it.each(["initial", "retake"] as const)(
     expect(items["module-10-lesson-5"][form].criteria).toMatch(/greater than 1/);
   },
 );
+
+it("protects teacher references and refuses mixed or invalid standard links", async () => {
+  const standard = "A-SSE.A.1b";
+  for (const link of [
+    { standard, form: "review", view: "key" },
+    { standard, form: "confirmation" },
+    { standard, view: "key" },
+  ]) {
+    session.mockRejectedValueOnce(Error("teacher required"));
+    await expect(page(link)).rejects.toThrow("teacher required");
+  }
+
+  for (const link of [
+    { standard: "constructor" },
+    { standard: "" },
+    { standard, form: "review" },
+    { standard, form: "review", view: "questions" },
+    { standard, form: "review", view: "key", block: "1" },
+    { standard, form: "initial" },
+    { standard, block: "1" },
+  ])
+    await expect(page(link)).rejects.toThrow("not found");
+});
+
+it("shows each course reference on its own teacher page with the original question and limits", async () => {
+  const data = JSON.parse(
+    readFileSync("../../outputs/hs-curriculum-review.html", "utf8")
+      .split('<script id="data" type="application/json">')[1]
+      .split("</script>")[0],
+  ) as { map: Record<string, string>[] };
+  const core = data.map.filter((r) => r.Course === "IM2" && r.Scope === "Core");
+  expect(core).toHaveLength(62);
+  const index = render(await page());
+  const section = screen.getByRole("heading", { name: "Common Core checks" }).closest("section")!;
+  const links = new Map(
+    Array.from(section.querySelectorAll("a"), (a) => [a.getAttribute("href"), a.textContent]),
+  );
+  const review = JSON.parse(readFileSync("curriculum/standard-review.json", "utf8")) as Record<
+    string,
+    { lesson: string; source: "paper" | "initial" | "retake"; note: string }
+  >;
+  expect(Object.keys(review).sort()).toEqual(core.map((r) => r["Common Core"]).sort());
+  for (const [code, ref] of Object.entries(review)) {
+    const href = "/teacher/assessments?standard=" + code + "&form=review&view=key";
+    expect(links.get(href)).toContain(
+      { initial: "Initial test", retake: "Retake", paper: "Independent work" }[ref.source],
+    );
+    expect(section.textContent).not.toContain(ref.note);
+  }
+  index.unmount();
+  for (const [standard, ref] of Object.entries(review)) {
+    expect(["initial", "retake", "paper"]).toContain(ref.source);
+    const slug = ("module-" + ref.lesson.replace(".", "-lesson-")) as Key;
+    const task = ref.source === "paper" ? paper[slug] : items[slug][ref.source];
+    expect(task, standard).toBeTruthy();
+    const copy = render(await page({ standard, form: "review", view: "key" }));
+    const text = copy.container.querySelector("article")!.textContent!;
+    for (const part of [
+      standard,
+      ref.lesson,
+      task.prompt,
+      task.solution,
+      task.criteria,
+      ref.note,
+      "Teacher review",
+    ])
+      expect(text, standard).toContain(part);
+    expect(ref.note.length).toBeGreaterThan(40);
+    copy.unmount();
+  }
+}, 20000);
+
+it("separates three new checks and keys for every core reference without an exact course skill", async () => {
+  const report = JSON.parse(
+    readFileSync("../../outputs/hs-curriculum-review.html", "utf8")
+      .split('<script id="data" type="application/json">')[1]
+      .split("</script>")[0],
+  ) as { map: Record<string, string>[]; skills: Record<string, string>[] };
+  const missing = report.map
+    .filter(
+      (r) => r.Course === "IM2" && r.Scope === "Core" && r["Course decision"] === "No exact link",
+    )
+    .map((r) => r["Common Core"]);
+  const stages = ["entry", "return", "confirmation"] as const;
+  const bank = JSON.parse(readFileSync("curriculum/standard-checks.json", "utf8")) as Record<
+    string,
+    { lesson: string; row: number; criteria: string; check: string; help: string } & Record<
+      (typeof stages)[number],
+      { prompt: string; solution: string }
+    >
+  >;
+  expect(Object.keys(bank).sort()).toEqual(missing.sort());
+  expect(missing).toHaveLength(11);
+  const used = new Set(
+    Object.values(items)
+      .flatMap((x) => [x.initial.prompt, x.retake.prompt])
+      .concat(Object.values(paper).map((x) => x.prompt)),
+  );
+  for (const [standard, item] of Object.entries(bank)) {
+    const row = report.skills.find((s) => Number(s["Review row"]) === item.row)!;
+    expect(
+      row["All lessons and evidence status"].split(" | ").map((x) => x.split(" ")[0]),
+    ).toContain(item.lesson.replace(" ", "."));
+    const ref = render(await page({ standard, form: "review", view: "key" }));
+    expect(screen.getByRole("link", { name: "Direct entry" })).toHaveAttribute(
+      "href",
+      "/teacher/assessments?standard=" + standard,
+    );
+    ref.unmount();
+    for (const form of stages) {
+      expect(used.has(item[form].prompt)).toBe(false);
+      used.add(item[form].prompt);
+      for (const view of ["key", "questions"]) {
+        const copy = render(await page({ standard, form, view }));
+        const text = copy.container.querySelector("article")!.textContent!;
+        expect(text).toContain("Integrated Math 2");
+        expect(text).toContain(item[form].prompt);
+        for (const other of stages)
+          if (other !== form) expect(text).not.toContain(item[other].prompt);
+        for (const field of [item[form].solution, item.check, item.help, item.criteria]) {
+          expect(field.length).toBeGreaterThan(15);
+          expect(text.includes(field), standard).toBe(view === "key");
+        }
+        copy.unmount();
+      }
+    }
+  }
+}, 20000);

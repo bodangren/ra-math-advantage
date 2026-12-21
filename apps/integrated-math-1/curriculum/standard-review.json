@@ -1,0 +1,292 @@
+{
+  "A-CED.A.1": {
+    "lesson": "2.3",
+    "source": "paper",
+    "note": "The kit bill checks a linear equation. Check the lift inequality in 6.1. Ask the student to model and solve a problem with a simple exponential equation. Check quadratic and rational models separately as the series progresses."
+  },
+  "A-CED.A.2": {
+    "lesson": "3.3",
+    "source": "paper",
+    "note": "The cable task asks for a cost equation and graph. Check the units, axis labels, scale and both endpoints. Ask how the fixed fee appears in the equation."
+  },
+  "A-CED.A.3": {
+    "lesson": "7.5",
+    "source": "paper",
+    "note": "The juice task checks several constraints and a maximum. Ask the student to test two proposed mixtures. Require one feasible choice and one rejected choice with reasons."
+  },
+  "A-CED.A.4": {
+    "lesson": "2.7",
+    "source": "paper",
+    "note": "The trapezoid task isolates height. Check the symbolic rearrangement before substitution. Ask why the sum of the bases permits division."
+  },
+  "A-REI.A.1": {
+    "lesson": "2.2",
+    "source": "initial",
+    "note": "The fraction task asks why the student multiplies both sides by a reciprocal. Ask for a multistep argument. Start with an assumed solution and justify how each equality follows."
+  },
+  "A-REI.B.3": {
+    "lesson": "2.4",
+    "source": "initial",
+    "note": "The equation puts the variable on both sides. Check a linear inequality in 6.1 and a letter coefficient in 2.7. Ask what changes if the coefficient is zero."
+  },
+  "A-REI.C.5": {
+    "lesson": "7.3",
+    "source": "paper",
+    "note": "The price task checks elimination by subtraction. Ask why adding a multiple of one equation to the other keeps every solution. Require the reverse step to rule out new solutions."
+  },
+  "A-REI.C.6": {
+    "lesson": "7.4",
+    "source": "paper",
+    "note": "The elimination task checks an exact solution. Give a second pair with a crossing between grid marks. Ask for a graph estimate and compare it with the exact solution."
+  },
+  "A-REI.D.10": {
+    "lesson": "4.1",
+    "source": "initial",
+    "note": "The line task checks intercepts. Ask why each point on the line solves the equation and every solution lies on the line. Test one point off the line."
+  },
+  "A-REI.D.11": {
+    "lesson": "7.1",
+    "source": "paper",
+    "note": "The print costs cross at an exact value. Ask why a shared output at one input gives a solution and why every solution gives an intersection. Estimate a crossing of a line and an exponential graph."
+  },
+  "A-REI.D.12": {
+    "lesson": "7.5",
+    "source": "initial",
+    "note": "The backpack constraints include a strict boundary and an included boundary. Check both half-planes, their overlap and the restrictions on each mass. Test points on each boundary."
+  },
+  "A-SSE.A.1a": {
+    "lesson": "2.1",
+    "source": "initial",
+    "note": "The ferry task asks about one fare term. Ask for the meaning of each term and both factors in each product. Check units for coefficients and totals."
+  },
+  "A-SSE.A.1b": {
+    "lesson": "2.3",
+    "source": "paper",
+    "note": "The kit bill groups a tool with its case. Ask the student to name that subtotal, replace it with one variable and explain what changes when the tool price increases."
+  },
+  "F-BF.A.1a": {
+    "lesson": "4.5",
+    "source": "paper",
+    "note": "The seating task asks for a rule from a description. Check the first row and ask why the increase occurs one fewer time than the row number."
+  },
+  "F-BF.A.1b": {
+    "lesson": "7.1",
+    "source": "paper",
+    "note": "The student graphs two print costs separately. Ask for a new function that gives the difference in cost. Check the sign and the meaning of a zero in context."
+  },
+  "F-BF.A.2": {
+    "lesson": "8.6",
+    "source": "paper",
+    "note": "The student writes two recursive rules and an explicit arithmetic rule. Ask for the geometric formula from a recurrence. Use the lengths in 8.5 to check a contextual model."
+  },
+  "F-BF.B.3": {
+    "lesson": "8.2",
+    "source": "paper",
+    "note": "The graph data determine a scale and a shift. Ask the student to test positive and negative changes to inputs and outputs with graphing software. Check even and odd functions from graphs and formulas."
+  },
+  "F-IF.A.1": {
+    "lesson": "3.2",
+    "source": "paper",
+    "note": "The relations test repeated inputs and repeated outputs. Ask the student to graph the valid relation, state its domain and range and connect each point to function notation."
+  },
+  "F-IF.A.2": {
+    "lesson": "3.2",
+    "source": "initial",
+    "note": "The pump task checks notation, interpretation and an algebraic input. Ask for the numerical volume at three minutes with units. Ask why a negative time is outside this model."
+  },
+  "F-IF.A.3": {
+    "lesson": "8.6",
+    "source": "initial",
+    "note": "The theater task asks for recursive and explicit rules. Ask which integers form the domain and why each row has one output. Check why half a row is invalid."
+  },
+  "F-IF.B.4": {
+    "lesson": "3.4",
+    "source": "paper",
+    "note": "The temperature graph checks intercepts and negative values. Use the cart description in 3.6 to check sketching. Ask for a contextual interpretation of peaks and changes in a table."
+  },
+  "F-IF.B.5": {
+    "lesson": "3.3",
+    "source": "paper",
+    "note": "The cable graph has a restricted interval. Ask why fractional lengths belong. Contrast this with the separate points needed for the printer page counts in 4.6."
+  },
+  "F-IF.B.6": {
+    "lesson": "4.2",
+    "source": "paper",
+    "note": "The barrel readings check two rates on unequal time intervals. Check the sign and units. Then ask the student to estimate a rate from a curved graph with endpoints between grid marks."
+  },
+  "F-IF.C.7a": {
+    "lesson": "4.1",
+    "source": "initial",
+    "note": "The student graphs a line and labels both intercepts. Check a quadratic separately in IM2. Require a graph with the intercepts and a maximum or minimum."
+  },
+  "F-IF.C.7e": {
+    "lesson": "8.1",
+    "source": "initial",
+    "note": "The decay graph checks an intercept and an asymptote. Ask about both ends. Check logarithmic and trigonometric graphs separately when taught in IM3."
+  },
+  "F-IF.C.9": {
+    "lesson": "8.6",
+    "source": "paper",
+    "note": "The student compares a sequence described in words with a second sequence given by a formula. Ask how their growth differs across several steps. Compare a table with a graph next."
+  },
+  "F-LE.A.1a": {
+    "lesson": "8.1",
+    "source": "paper",
+    "note": "The table shows constant differences or factors in a few cases. Ask for a proof for every starting input and every fixed interval in a linear model and an exponential model."
+  },
+  "F-LE.A.1b": {
+    "lesson": "4.2",
+    "source": "paper",
+    "note": "The barrel readings test a constant rate on two unequal intervals. Ask the student to distinguish a fixed loss per minute from a fixed percent loss in a new situation."
+  },
+  "F-LE.A.1c": {
+    "lesson": "8.3",
+    "source": "paper",
+    "note": "The camera task assumes a fixed yearly factor. Give a new situation without this hint. Ask whether the change is a fixed percentage or a fixed amount and why."
+  },
+  "F-LE.A.2": {
+    "lesson": "8.1",
+    "source": "paper",
+    "note": "The student writes linear and exponential rules from a table. Ask for rules from two points on each graph. Check arithmetic and geometric sequence models in 4.5 and 8.5."
+  },
+  "F-LE.A.3": {
+    "lesson": "8.6",
+    "source": "paper",
+    "note": "Comparing the fourth terms cannot show long-term growth. Ask for a table and graph extending beyond the crossings of a growing exponential with linear and polynomial models."
+  },
+  "F-LE.B.5": {
+    "lesson": "5.1",
+    "source": "paper",
+    "note": "The repair cost task checks the fixed charge and hourly rate. Use the camera in 8.3 to check the starting value, annual factor and percent decrease."
+  },
+  "G-CO.A.1": {
+    "lesson": "10.3",
+    "source": "paper",
+    "note": "The segment diagram checks betweenness and lengths. Ask for definitions of a segment, angle, circle, parallel lines and perpendicular lines using points, lines, distance and arc length."
+  },
+  "G-CO.A.2": {
+    "lesson": "11.4",
+    "source": "initial",
+    "note": "The coordinate rule maps two points. Ask the student to describe the rotation as a function. Compare it with a horizontal stretch on the same triangle. Check both distances and angles."
+  },
+  "G-CO.A.3": {
+    "lesson": "13.6",
+    "source": "paper",
+    "note": "The rectangle checks reflection axes and rotational symmetry. Ask for every rotation in one turn and all reflections of a regular polygon, a slanted parallelogram and an isosceles trapezoid."
+  },
+  "G-CO.A.4": {
+    "lesson": "13.1",
+    "source": "paper",
+    "note": "The reflection checks a perpendicular bisector. Ask for a definition that includes fixed points. Define a rotation by its center, radius and turn. Define a translation by a fixed distance and direction."
+  },
+  "G-CO.A.5": {
+    "lesson": "13.4",
+    "source": "paper",
+    "note": "The two reflections give a translation. Check both drawings. Give a new pair of figures without the steps. Ask for a sequence of motions. Also check the rotation drawing in 13.3."
+  },
+  "G-CO.B.6": {
+    "lesson": "13.4",
+    "source": "paper",
+    "note": "The student plots both images and explains congruence. Ask for a prediction before drawing. Give a second pair and ask whether a rigid motion can align the figures. Require a motion or a reason it cannot exist."
+  },
+  "G-CO.B.7": {
+    "lesson": "14.2",
+    "source": "paper",
+    "note": "The task asks for both directions of triangle congruence. Check that the student explains how rigid motions preserve all six matches and how to align triangles with those matches. Check the reflection case."
+  },
+  "G-CO.B.8": {
+    "lesson": "14.3",
+    "source": "paper",
+    "note": "The two proofs connect reflection to side-side-side and side-angle-side. Check why a rigid motion fixes the third vertex position after alignment. Use the first case in 14.4 for angle-side-angle."
+  },
+  "G-CO.D.12": {
+    "lesson": "13.1",
+    "source": "paper",
+    "note": "The reflection checks a perpendicular bisector on a grid. Ask for formal constructions with visible steps. Check copying and bisecting segments and angles, perpendiculars and a parallel through an external point."
+  },
+  "G-CO.D.13": {
+    "lesson": "13.6",
+    "source": "retake",
+    "note": "The hexagon sketch checks symmetry. It does not show a construction in a circle. Ask for an inscribed regular hexagon, equilateral triangle and square. Check the construction marks and equal central angles."
+  },
+  "G-GPE.B.4": {
+    "lesson": "14.7",
+    "source": "paper",
+    "note": "The coordinate proof checks equal sides and a perpendicular median. Check why the result holds for any positive a and b. Require the midpoint and the right angle at the base."
+  },
+  "G-GPE.B.5": {
+    "lesson": "12.8",
+    "source": "paper",
+    "note": "The equations check the slope rules and horizontal and vertical cases. Ask for a proof using direction triangles. Explain why a quarter turn exchanges rise and run and changes one sign."
+  },
+  "G-GPE.B.7": {
+    "lesson": "11.3",
+    "source": "paper",
+    "note": "The plot checks rectangle area and perimeter. Check the triangular garden in the initial test for triangle area. Ask for a polygon perimeter with slanted sides. Verify each distance and the units."
+  },
+  "N-Q.A.1": {
+    "lesson": "4.3",
+    "source": "paper",
+    "note": "Check liters, minutes and liters per minute. Ask for a scale and origin that show the starting volume and empty time. Check units in the multi-step formula in 2.7."
+  },
+  "N-Q.A.2": {
+    "lesson": "5.1",
+    "source": "paper",
+    "note": "The shop data give prices and hours. Ask which quantities the shop should record to predict a bill. Check the definitions and units for time, fee and rate before any calculation."
+  },
+  "N-Q.A.3": {
+    "lesson": "11.7",
+    "source": "paper",
+    "note": "The two instruments distinguish precision from accuracy. Ask how many decimal places to report for each instrument. Check the reason against the measurement limits."
+  },
+  "S-ID.A.1": {
+    "lesson": "9.2",
+    "source": "paper",
+    "note": "Check the histogram boundaries and counts. Use the test for 9.2 to check a dot plot. Check the separate box plot in 9.4."
+  },
+  "S-ID.A.2": {
+    "lesson": "9.6",
+    "source": "initial",
+    "note": "Check the two medians and interquartile ranges. Ask why those measures suit skewed data. Compare two symmetric sets with the mean and standard deviation as well."
+  },
+  "S-ID.A.3": {
+    "lesson": "9.5",
+    "source": "paper",
+    "note": "Check the effect of the long wait. Ask the student to remove 24 and compare the shape, center and spread in minutes. Check the effect on the reported wait."
+  },
+  "S-ID.B.5": {
+    "lesson": "9.7",
+    "source": "paper",
+    "note": "Check the joint and conditional fractions and the possible association. Ask for the marginal fraction of all mugs with lids. Check the denominator in each fraction."
+  },
+  "S-ID.B.6a": {
+    "lesson": "5.4",
+    "source": "paper",
+    "note": "The plot and context are available. Ask the student to fit a model and estimate pool visits for 30 sales. Ask when a quadratic or exponential model would fit other data better."
+  },
+  "S-ID.B.6b": {
+    "lesson": "5.5",
+    "source": "paper",
+    "note": "Check each residual as observed minus predicted. Ask how the pattern in the residual plot affects the choice of model. A large correlation alone cannot establish a good fit."
+  },
+  "S-ID.B.6c": {
+    "lesson": "5.5",
+    "source": "paper",
+    "note": "Check the fitted line against a scatter plot. Ask whether a linear fit suits this pattern. Have the student also fit a line to the park data in 5.4."
+  },
+  "S-ID.C.7": {
+    "lesson": "5.1",
+    "source": "paper",
+    "note": "The repair model checks a rate and a fixed fee. Ask for the same interpretation on the fitted line for 5.4. Check whether an intercept at zero sales has meaning in context."
+  },
+  "S-ID.C.8": {
+    "lesson": "5.5",
+    "source": "initial",
+    "note": "Check the calculator result, its sign and the strength of the linear association. Ask why the residuals can still show a curved pattern."
+  },
+  "S-ID.C.9": {
+    "lesson": "5.4",
+    "source": "paper",
+    "note": "Check that the student can explain how another factor could change both counts. A trend in the park data alone cannot establish a cause."
+  }
+}
