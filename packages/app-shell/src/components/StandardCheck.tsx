@@ -180,9 +180,9 @@ export function renderStandardReview(
           private.
         </p>
         <p>
-          Where a lesson has no exact skill match, use the extra checks if the student needs them.
-          Check independent work and any help before you record a decision in Student progress.
-          These drafts do not change grades or placement.
+          Use an extra check if a student has seen only a worked example or still needs to show part
+          of the standard. Check independent work and any help before you record a decision in
+          Student progress. These drafts do not change grades or placement.
         </p>
         {Object.entries(areas).map(([prefix, area]) => (
           <section key={prefix} className="card-surface p-5">

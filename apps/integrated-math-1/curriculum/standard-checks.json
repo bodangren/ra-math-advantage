@@ -1,4 +1,64 @@
 {
+  "A-REI.A.1": {
+    "title": "Justify each equality",
+    "lesson": "IM1 1.4",
+    "row": 8,
+    "check": "Rewrite 4 − 3(t − 2) without parentheses. Which two terms does −3 multiply? Test the rewrite at t = 1.",
+    "help": "Multiply t and −2 by −3. This gives 4 − 3t + 6 = 10 − 3t. At t = 1 both expressions equal 7.",
+    "criteria": "Require an argument that starts from an assumed solution. Check why each new equality follows. Check that division uses a nonzero number. Substitution confirms the result but cannot replace the argument.",
+    "entry": {
+      "prompt": "Assume 3(x − 4) + 2 = x + 8 has a solution. Find it. Explain why each new equation follows from the previous equation. Explain why the steps lose no solution. Verify your answer in the original equation.",
+      "solution": "Any solution satisfies 3x − 10 = x + 8 by distribution and addition. Subtract x from both sides to get 2x − 10 = 8. Add 10 to both sides to get 2x = 18. Divide both sides by 2 to get x = 9. The rewrite is an identity. Each operation has an inverse because 2 is nonzero. At 9 both sides equal 17."
+    },
+    "return": {
+      "prompt": "A student changes 7 − 2(y + 1) = 3y − 5 to 7 − 2y + 2 = 3y − 5. Is the change valid? Assume a solution exists. Build a valid chain of equalities and give a reason for each step. Check the result.",
+      "solution": "No. The factor −2 multiplies 1, so the constant term on the left is 7 − 2. Any solution satisfies 5 − 2y = 3y − 5. Add 2y to both sides to get 5 = 5y − 5. Add 5 to both sides to get 10 = 5y. Divide by 5 to get y = 2. These steps are reversible. Substitution gives 1 on each side."
+    },
+    "confirmation": {
+      "prompt": "Assume that (2z + 1)/3 = (z − 2)/2 + 1 has a solution. Solve it. Give a reason for each equality, including the step that removes the fractions. Explain why only one value is possible. Check the value.",
+      "solution": "Any solution still satisfies equality after both sides are multiplied by 6. Cancel the denominators to get 2(2z + 1) = 3(z − 2) + 6. Distribute and combine to obtain 4z + 2 = 3z. Subtract 3z and then 2 from both sides to get z = −2. Multiplication by 6 and both subtractions are reversible. The only candidate gives −1 on each side."
+    }
+  },
+  "A-REI.C.5": {
+    "title": "Prove that elimination preserves the solution set",
+    "lesson": "IM1 7.1",
+    "row": 230,
+    "check": "Two lines cross at (3, 2). The first also passes through (0, 5). The second passes through (0, −1). Which point solves both equations? Explain.",
+    "help": "The point (3, 2) lies on both lines. At input 0 the first output is 5 and the second is −1. Neither point with input 0 satisfies both equations.",
+    "criteria": "Check the equation that stays fixed. Require the forward implication and its converse for any common solution. An example alone cannot prove equality of the two solution sets.",
+    "entry": {
+      "prompt": "Keep x + 2y = 7 and replace 3x + 5y = 19 by the second equation minus three times the first. Write and solve the new system. Prove for any pair (x, y) that it solves the original system exactly when it solves the new one. Why does the argument work with any multiple?",
+      "solution": "The new equation is −y = −2, so y = 2 and x = 3. A pair satisfying both equations still satisfies the difference because subtracting equal quantities preserves equality. A pair satisfying the first and the difference satisfies the old second equation after adding three times the first. For any multiple, adding back the same multiple reverses subtraction."
+    },
+    "return": {
+      "prompt": "Keep 2a − b = 4. Replace a + 2b = 7 by the sum of this equation and twice the first. Find the new equation and the common solution. Prove that no pair is lost or gained. Would the proof still work if the first equation were discarded? Explain.",
+      "solution": "The sum is 5a = 15. This gives a = 3 and b = 2. Every old solution satisfies the sum because the same equalities are added on both sides. From the sum and the first equation, subtract twice the first to recover the second. Without the first, the pair (3, 0) satisfies the sum but fails the original system."
+    },
+    "confirmation": {
+      "prompt": "Two equations are L = p and M = q. Here L and M are expressions in x and y. Prove that keeping L = p and replacing M = q by M + kL = q + kp preserves all and only the original solutions for every real k. Test the claim on x − 2y = 3 and −2x + 4y = −5 with k = 2. Interpret the result.",
+      "solution": "If a pair satisfies L = p and M = q, adding k times the first equality gives M + kL = q + kp. Conversely subtract kL = kp from this equality to recover M = q. The proof needs no division by k. In the example, the new equation is 0 = 1. Hence neither system has a solution."
+    }
+  },
+  "A-REI.D.11": {
+    "title": "Use intersections to estimate solutions",
+    "lesson": "IM1 3.2",
+    "row": 30,
+    "check": "For f(t) = 3t − 2 and g(t) = 10 − t, evaluate both functions at 3. What point belongs to both graphs?",
+    "help": "The two outputs are 9 − 2 = 7 and 10 − 3 = 7. Both graphs contain (3, 7). The common input is 3.",
+    "criteria": "Check both directions of the argument, a graph or table and the input estimate. Accept equivalent bounds. The question checks IM1 functions. Check other families in IM2 and IM3 before recording the full standard.",
+    "entry": {
+      "prompt": "Use graphs or a table to solve 2^x = x + 3 on [2, 3]. Estimate the input to the nearest tenth. Show values on both sides of the solution. Explain why the input at an intersection solves the equation and why each solution gives an intersection. You may use a calculator.",
+      "solution": "Subtract x + 3 from 2^x. At 2.44 the difference is about −0.014 and at 2.45 it is about 0.014. The curves meet at x about 2.445, so the input rounds to 2.4. At an intersection both functions give the same output at that input. Conversely, equal outputs put the point with that input and output on both graphs."
+    },
+    "return": {
+      "prompt": "A student says the height of the intersection solves 2^x = 2x + 1. Use a graph or table on [2, 3] to decide. Give the input and common output to the nearest tenth. Explain why every solution gives a point on both graphs and why a shared point gives a solution. You may use a calculator.",
+      "solution": "The difference 2^x − 2x − 1 is negative at 2.65 and positive at 2.67. The graphs meet at about (2.660, 6.320). The solution is x about 2.7. The common output is about 6.3. A solution makes both rules give the same output, so the point lies on both graphs. A shared point has equal outputs, so its input solves the equation."
+    },
+    "confirmation": {
+      "prompt": "Graph f(x) = 2^x and g(x) = x + 6 on [3, 4] or make a table. Estimate the solution of f(x) = g(x) to the nearest tenth. Show how you checked the estimate. Give an argument in both directions that links solutions with shared graph points, even when two graphs only touch. You may use a calculator.",
+      "solution": "At 3.20, 2^x is about 9.190 and x + 6 is 9.20. At 3.21 they are about 9.254 and 9.21. The input is about 3.2. At a shared point the output of each function equals the same height. Conversely, at any solution the point (x, f(x)) is also (x, g(x)). This works for a touch as well as a crossing."
+    }
+  },
   "A-SSE.A.1a": {
     "title": "Read the parts of a quantity",
     "lesson": "IM1 1.2",
@@ -119,6 +179,106 @@
       "solution": "At 4, E = 80 is below C = 84. E first passes C at 5 with 160 > 145. At 6, E = 320 is below L = 350. E first passes L at 7 with 640 > 400, still below Q = 784. At 8, E first passes Q with 1280 > 1024. At 10, E = 5120, Q = 1600, C = 1020 and L = 550. Repeated doubling eventually puts the initially smallest model above all three."
     }
   },
+  "G-CO.A.1": {
+    "title": "Define five geometric objects",
+    "lesson": "IM1 10.2",
+    "row": 425,
+    "criteria": "Check all five definitions. Require the endpoints, a fixed positive radius, a common vertex and distinct lines in one plane. Require the connection between a right angle and a quarter circle.",
+    "check": "Point R lies on the line through P and Q beyond Q. Draw and label the points in order. Name the same line in two ways. Which two points determine it?",
+    "help": "Draw P, Q and R in that order on a straight line. Line PQ and line PR name the same line. Any two distinct points on it determine that line.",
+    "entry": {
+      "prompt": "Use points, lines, distances along lines and distances around circular arcs to define a segment, a circle, an angle, parallel lines and perpendicular lines. Explain how to check a right angle with a circle. Are two segments that do not meet necessarily on parallel lines? Justify your answer.",
+      "solution": "Segment AB contains A, B and every point between them. A circle consists of all points in a plane at one fixed positive distance from a center. A ray consists of an endpoint and all points of a line on one side of it. Two rays with a common endpoint form an angle. Distinct coplanar lines are parallel if they never meet. Perpendicular lines meet at a right angle. A circle centered at the vertex has a quarter of its circumference on the minor arc between the rays. Disjoint segments can lie on lines that meet beyond their ends."
+    },
+    "return": {
+      "prompt": "Write a precise definition of each term using points, lines, straight distances and arc lengths. Define parallel lines, perpendicular lines, an angle, a segment and a circle. A circle centered at the vertex has circumference 28 cm. The shorter arc between two rays measures 6 cm. Are the lines containing the rays perpendicular? Explain.",
+      "solution": "Parallel lines are distinct lines in one plane that have no common point. Perpendicular lines intersect at a right angle. An angle consists of two rays with a common endpoint. Each ray includes that point and one whole side of its line. Segment AB consists of both endpoints and the points between them. A circle is the set of all points in a plane at a fixed positive distance from one point. For a right angle the shorter arc measures 28/4 = 7 cm. The 6 cm arc is too short, so the lines are not perpendicular."
+    },
+    "confirmation": {
+      "prompt": "Define a circle, a segment, an angle, perpendicular lines and parallel lines using points, lines, distances along a line and arc lengths. Explain whether each description is sufficient. A circle includes all points less than 2 cm from its center. Two lines in space with no common point must be parallel. Give reasons.",
+      "solution": "A circle consists of all points in a plane at one fixed positive distance from its center. Points closer than the radius lie inside. A segment includes its two endpoints and all points between them. Two rays from one vertex form an angle. Each ray contains the vertex and all points in one direction along a line. Perpendicular lines meet so that adjacent rays cut off a quarter of a circle centered there. Parallel lines are distinct coplanar lines with no intersection. In space, skew lines also have no common point but lie in no common plane."
+    }
+  },
+  "G-CO.A.2": {
+    "title": "Compare two point maps",
+    "lesson": "IM1 10.4",
+    "row": 436,
+    "criteria": "Require two separate plots of the original triangle under the two functions. Check the unique output for each input. Require reasons for preservation under the rigid motion and examples of a changed length and angle under the other map.",
+    "check": "Find the length of the segment joining (−1, 2) to (2, 6). Show the horizontal and vertical changes.",
+    "help": "The changes are 2 − (−1) = 3 and 6 − 2 = 4. The segment is the hypotenuse of a right triangle. Its length is √(3² + 4²) = 5.",
+    "entry": {
+      "prompt": "Plot A(0, 0), B(1, 1) and C(1, −1). On a grid show the images of ABC under R(x, y) = (−y, x) and S(x, y) = (2x, y). Apply each rule to the original. Explain why each is a function on the plane. Which rules preserve all lengths and angles? Justify each decision. Check AB and angle BAC.",
+      "solution": "Each input point gives exactly one output point. R maps A, B, C to (0, 0), (−1, 1), (1, 1). This quarter turn preserves all distances and angles. AB stays √2 and angle A stays 90°. S gives (0, 0), (2, 1), (2, −1). AB becomes √5. Originally BC² = 4 = 2 + 2. Now BC² = 4 but the other squares sum to 10. The image angle at A is no longer right. S fails both tests."
+    },
+    "return": {
+      "prompt": "Use graph paper to draw P(1, 0), Q(3, 2), R(−1, 2) and the separate images under F(x, y) = (x, 2y) and G(x, y) = (−x, y). Explain the input and output of each function. Determine which map preserves all distances and angles. Support each claim. Compare PQ and angle QPR before and after each map.",
+      "solution": "Each rule sends every point to one point. In P, Q, R order, F gives (1, 0), (3, 4), (−1, 4). PQ changes from √8 to √20. Originally QR² = 16 = 8 + 8. Now 16 differs from 20 + 20. The right angle at P changes. G gives (−1, 0), (−3, 2), (1, 2). Reflection across the y-axis preserves all lengths and angles. PQ remains √8 and angle P remains 90°."
+    },
+    "confirmation": {
+      "prompt": "Draw A(1, 1), B(4, 1), C(1, 5). Graph two separate images. T adds 2 to the first coordinate and subtracts 3 from the second. H adds the second coordinate to the first and keeps the second unchanged. Write both as functions on points. Compare AC and angle BAC. Decide with reasons whether each map preserves distances and angles in general.",
+      "solution": "T(x, y) = (x + 2, y − 3) gives (3, −2), (6, −2), (3, 2). Translation moves every point equally in one direction and preserves all lengths and angles. AC stays 4 and angle A stays 90°. H(x, y) = (x + y, y) gives (2, 1), (5, 1), (6, 5). AC becomes √32. AB is horizontal and AC now has slope 1, so angle A becomes 45°. Each function gives one output point per input."
+    }
+  },
+  "G-CO.A.4": {
+    "title": "Define three rigid motions",
+    "lesson": "IM1 10.7",
+    "row": 445,
+    "criteria": "Require a rule for any point. Check the fixed points, perpendicular bisector, circle and directed turn. Require the same length and direction for all translation segments. Check each image independently.",
+    "check": "A segment has endpoints (−2, 5) and (6, 5). Find its midpoint and the equation of the vertical line through the midpoint.",
+    "help": "Average the coordinates. The midpoint is ((−2 + 6)/2, (5 + 5)/2) = (2, 5). All points on the vertical line have x = 2.",
+    "entry": {
+      "prompt": "Give geometric rules for reflecting any point across a line, rotating it around a center and translating it along a directed segment. Explain what happens on the mirror and at the center. Apply the rules separately to P(4, 1). Reflect across x = 1. Rotate 90° counterclockwise about (1, 1). Translate from P by the displacement from (2, 3) to (1, 5).",
+      "solution": "The mirror fixes its points. For other points it perpendicularly bisects the segment to the image. P reflects to (−2, 1). The center stays fixed. Other points move around circles centered there through the given directed angle. The radius from (1, 1) turns from (3, 0) to (0, 3), giving (1, 4). Translation moves every point the same distance in the same direction along parallel or coincident lines. Adding (−1, 2) gives (3, 3)."
+    },
+    "return": {
+      "prompt": "Write geometric definitions of translation, rotation and reflection that specify the image of every point. Include any fixed points for these examples. Start each time with A(−2, 3). Translate by the directed segment from (−1, 2) to (3, 1). Rotate the original A 90° clockwise about (−2, 1). Reflect the original A across y = 1. Give the three images.",
+      "solution": "A translation gives every point the same directed displacement. Its segments have equal length and direction on parallel or coincident lines. Adding (4, −1) gives (2, 2) and fixes no point. Rotation fixes its center. All other points turn through the same directed angle on circles about it. The upward radius turns right, giving (0, 1). Reflection fixes the mirror line point by point. For a point off the mirror, the mirror is the perpendicular bisector of the segment joining the point and its image. The reflected point is (−2, −1)."
+    },
+    "confirmation": {
+      "prompt": "A drawing tool must map every point of the plane. Specify geometric rules for three commands. Turn 180° about (2, −1). Mirror across y = x. Shift by the displacement from (1, 4) to (−1, 1). For each command, give the fixed points and the image of the original point (5, 2). Explain why the shift requires more than a distance.",
+      "solution": "Only the center stays fixed in this half turn. Each other point moves halfway around its circle about the center. The displacement (3, 3) from the center becomes (−3, −3), giving (−1, −4). The mirror fixes exactly its points. For each other point it perpendicularly bisects the segment to its image, giving (2, 5). The shift adds (−2, −3) everywhere, giving (3, −1) and no fixed points. Equal lengths allow many directions. All shifts must have the same direction along parallel or coincident lines."
+    }
+  },
+  "G-CO.B.7": {
+    "title": "Prove the triangle correspondence in both directions",
+    "lesson": "IM1 12.2",
+    "row": 471,
+    "criteria": "Check the vertex order and both directions. Require preservation of all six parts and a motion that aligns all three vertices. Check why a reflection may be needed. Do not accept a named congruence test as the proof.",
+    "check": "Write the two implications in the statement that a triangle is equilateral if and only if its three sides have equal lengths.",
+    "help": "If the triangle is equilateral, its three sides have equal lengths. If its three sides have equal lengths, it is equilateral. Both implications belong to the claim.",
+    "entry": {
+      "prompt": "Triangles ABC and RST have correspondence A to R, B to S and C to T. Prove that a sequence of rigid motions sends one to the other exactly when all corresponding sides and angles agree. Name the six matches. Include the case of opposite orientations. Use the definition of congruence.",
+      "solution": "Rigid motions preserve distances and angles. Thus AB = RS, BC = ST and CA = TR. Angles A, B and C match R, S and T. Conversely, move A to R and rotate ray AB onto RS. Equal lengths put B at S. If C lies opposite T across RS, reflect across RS. Equal angles at R now align the rays toward C and T. Equal distances AC and RT put C at T. The motions match every vertex."
+    },
+    "return": {
+      "prompt": "A student claims that triangles KLM and ZXY are congruent in the stated order if and only if all six corresponding parts match. The student proves only that rigid motions preserve the parts. Identify the pairs and prove the complete statement. Address both possible positions of the third vertex after one side is aligned.",
+      "solution": "A rigid motion preserves distances and angles, so KL = ZX, LM = XY and MK = YZ. Angles K, L and M equal Z, X and Y in order. To prove the missing direction, translate K to Z. Rotate KL onto ZX. Equal lengths align L with X. Reflect across ZX if M and Y are on opposite sides. Equal angles at K and Z select the same ray on that side. Equal lengths KM and ZY put M at Y. The triangles coincide."
+    },
+    "confirmation": {
+      "prompt": "Triangle PQR must match triangle WUV in that order. Write every side and angle equality required by a rigid motion. Prove necessity and sufficiency from the motion definition. Start the reverse argument with side QR. Explain why a mirror image cannot defeat the argument.",
+      "solution": "Distance and angle preservation require PQ = WU, QR = UV and RP = VW. Angles P, Q and R equal W, U and V in order. Assume all matches. Translate Q onto U and rotate ray QR onto UV. Then R lands on V because QR = UV. Reflection in UV fixes both endpoints and can bring P to the side containing W. The equal angles at Q and U now align the remaining rays. Since QP = UW, P lands on W. This proves sufficiency."
+    }
+  },
+  "G-CO.B.8": {
+    "title": "Justify three triangle congruence tests",
+    "lesson": "IM1 13.4",
+    "row": 498,
+    "criteria": "Require three separate arguments from rigid motions. Check base alignment, the choice of side and why the third vertex is unique in each case. The angle in SAS and the side in ASA must be included. Naming the tests alone earns no proof credit.",
+    "check": "A triangle has vertices (0, 0), (3, 0) and (1, 2). The target vertices in order are (2, 1), (5, 1) and (3, −1). Give rigid motions that align the triangles. Verify all three images.",
+    "help": "Translate by (2, 1) to get (2, 1), (5, 1) and (3, 3). Reflect across y = 1. The first two points stay fixed and the third becomes (3, −1).",
+    "entry": {
+      "prompt": "For triangles ABC and DEF, suppose AB = DE. In each separate case the following parts also match. (a) Angles A and D, angles B and E. (b) Angles A and D, sides AC and DF. (c) Sides AC and DF, sides BC and EF. Name each test. Prove each from rigid motions. Explain why the third vertex must coincide, even if the orientations differ.",
+      "solution": "Translate A to D and rotate to put B on E. Reflect across DE if needed to put C and F on the same side. (a) ASA. The two matching angles specify rays from D and E. They meet only at F. (b) SAS. The angle selects a ray from D. The matching length fixes F on it. (c) SSS. Circles about D and E with radii DF and EF meet at only one point on this side, F. In every case the motions align the triangles."
+    },
+    "return": {
+      "prompt": "Two nondegenerate triangles PQR and XYZ have QR = YZ. Consider three separate claims of congruence. (a) PQ = XY and PR = XZ. (b) Angles Q and R match Y and Z. (c) PR = XZ and angle R equals angle Z. Identify each test. Justify it by moving one triangle onto the other. Explain why no second position on the chosen side is possible.",
+      "solution": "Translate Q to Y. Rotate ray QR onto YZ. The equal base lengths align R with Z. Reflect in YZ if needed to place P on the side containing X. (a) SSS. The circles centered at Y and Z with radii XY and XZ intersect only at X on this side. (b) ASA. The two angles select two rays with unique intersection X. (c) SAS. The angle at Z selects ray ZX and the distance XZ locates X. Each sequence maps all three vertices."
+    },
+    "confirmation": {
+      "prompt": "Prove the SAS, SSS and ASA tests from the definition of congruence by rigid motions. Use the same two arbitrary triangles for all three proofs. Name the equal parts you assume in each case. Explain the role of reflection. Do not use one test to prove another.",
+      "solution": "Take ABC and UVW with AB = UV. Translate A to U. Rotate to align B with V. Reflect in UV if necessary so C and W are on the same side. SAS adds angle A = angle U and AC = UW. One ray and one distance locate W. SSS adds AC = UW and BC = VW. The circles centered at U and V with those radii meet only at W on this side. ASA adds angle A = angle U and angle B = angle V. The two selected rays meet only at W. Each proof aligns all vertices by rigid motions."
+    }
+  },
   "G-CO.D.13": {
     "title": "Construct three regular figures in circles",
     "lesson": "IM1 12.10",
@@ -137,6 +297,26 @@
     "confirmation": {
       "prompt": "Draw three circles of different sizes. Mark each center. Start the first figure at the bottom of its circle, the second at the left and the third at the top. Inscribe a regular hexagon, an equilateral triangle and a square in that order. Use a compass and an unmarked straightedge. Show the arcs. Label one central angle for each polygon and justify its regularity.",
       "solution": "Step the radius around each of the first two circles. The chord and the two radii form an equilateral triangle at each step. Join adjacent marks for the hexagon and alternate marks for the triangle. The central angles are 60° and 120°, respectively. Equal turns give equal sides and corners. Draw the vertical diameter of the third circle. Construct its perpendicular bisector with equal arcs from both ends. Join the four ends in order. The 90° turns give equal sides and each corner has two 45° parts."
+    }
+  },
+  "N-Q.A.2": {
+    "title": "Define the quantities in a model",
+    "lesson": "IM1 3.1",
+    "row": 28,
+    "check": "A shop estimates the cost of a repair from the time a mechanic works. Identify the input and output. Give a unit for each.",
+    "help": "The input is labor time in hours. The output is the repair cost in dollars. The customer and the mechanic must agree on which time is billable.",
+    "criteria": "Accept different defensible models. Check the target, units, time period and measurement rules. Require a reason for each quantity. A formula without definitions gives incomplete evidence.",
+    "entry": {
+      "prompt": "A school wants to compare cafeteria food waste on days with different attendance. Define a fair measure. State exactly what to count or weigh, the units and time period, and how to calculate your measure. Explain why total waste alone can mislead. Test the measure on two days with 12 kg for 200 meals and 15 kg for 300 meals.",
+      "solution": "One measure is grams of uneaten food per meal served at lunch. Weigh only food left on trays, excluding containers. Count lunches served during the same period. Divide grams by meals. The two rates are 12,000/200 = 60 and 15,000/300 = 50 g per meal. The second total is larger because more meals can contribute."
+    },
+    "return": {
+      "prompt": "A courier wants to compare fuel use on routes of different lengths. Define a quantity that lets the courier compare routes. State the observations, units and time period. Explain the calculation and a factor that can affect the comparison. Compare 9 L for 120 km with 12 L for 200 km.",
+      "solution": "Measure liters used and kilometers driven on the same complete trip, including all stops. Divide liters by kilometers and multiply by 100. The results are 7.5 and 6 L per 100 km. The second route uses less fuel per 100 km despite the larger total. Different loads or traffic can affect the comparison."
+    },
+    "confirmation": {
+      "prompt": "Two library branches open for different numbers of hours. The manager wants to compare use of study seats while each branch is open. Define a useful measure, units and observation period. Explain how to handle different capacities. On Monday A offers 20 seats for 6 hours and records 84 occupied seat-hours. B offers 30 seats for 5 hours and records 90 occupied seat-hours. Compare them.",
+      "solution": "Use the percentage of available seat-hours in use each Monday. Sum occupied time in hours for every seat during opening hours. Divide by the sum of all available seat-hours. A uses 84/(20 · 6) = 70%. B uses 90/(30 · 5) = 60%. A has higher use relative to its available time and capacity."
     }
   }
 }

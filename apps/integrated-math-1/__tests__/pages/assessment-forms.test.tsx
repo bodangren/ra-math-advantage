@@ -200,6 +200,7 @@ it("shows each course reference on its own teacher page with the original questi
   expect(core).toHaveLength(58);
   const index = render(await page());
   const section = screen.getByRole("heading", { name: "Common Core checks" }).closest("section")!;
+  expect(section.textContent).not.toContain("Where a lesson has no exact skill match");
   const links = new Map(
     Array.from(section.querySelectorAll("a"), (a) => [a.getAttribute("href"), a.textContent]),
   );
@@ -238,7 +239,7 @@ it("shows each course reference on its own teacher page with the original questi
   }
 }, 20000);
 
-it("separates three new checks and keys for every core reference without an exact course skill", async () => {
+it("keeps three independent questions and separate keys for missing, partial and Worked links", async () => {
   const report = JSON.parse(
     readFileSync("../../outputs/hs-curriculum-review.html", "utf8")
       .split('<script id="data" type="application/json">')[1]
@@ -246,7 +247,10 @@ it("separates three new checks and keys for every core reference without an exac
   ) as { map: Record<string, string>[]; skills: Record<string, string>[] };
   const missing = report.map
     .filter(
-      (r) => r.Course === "IM1" && r.Scope === "Core" && r["Course decision"] === "No exact link",
+      (r) =>
+        r.Course === "IM1" &&
+        r.Scope === "Core" &&
+        ["No exact link", "Component only", "Worked only"].includes(r["Course decision"]),
     )
     .map((r) => r["Common Core"]);
   const stages = ["entry", "return", "confirmation"] as const;
@@ -258,7 +262,7 @@ it("separates three new checks and keys for every core reference without an exac
     >
   >;
   expect(Object.keys(bank).sort()).toEqual(missing.sort());
-  expect(missing).toHaveLength(7);
+  expect(missing).toHaveLength(16);
   const used = new Set(
     Object.values(items)
       .flatMap((x) => [x.initial.prompt, x.retake.prompt])
@@ -276,7 +280,9 @@ it("separates three new checks and keys for every core reference without an exac
     );
     ref.unmount();
     for (const form of stages) {
-      expect(used.has(item[form].prompt)).toBe(false);
+      expect(used.has(item[form].prompt), standard + " " + form).toBe(false);
+      expect(item[form].prompt.trim().length).toBeGreaterThan(40);
+      expect(item[form].prompt).not.toContain(item[form].solution);
       used.add(item[form].prompt);
       for (const view of ["key", "questions"]) {
         const copy = render(await page({ standard, form, view }));

@@ -155,6 +155,7 @@ it("shows each course reference on its own teacher page with the original questi
   expect(core).toHaveLength(62);
   const index = render(await page());
   const section = screen.getByRole("heading", { name: "Common Core checks" }).closest("section")!;
+  expect(section.textContent).not.toContain("Where a lesson has no exact skill match");
   const links = new Map(
     Array.from(section.querySelectorAll("a"), (a) => [a.getAttribute("href"), a.textContent]),
   );
@@ -193,7 +194,7 @@ it("shows each course reference on its own teacher page with the original questi
   }
 }, 20000);
 
-it("separates three new checks and keys for every core reference without an exact course skill", async () => {
+it("keeps three independent questions and separate keys for missing, partial and Worked links", async () => {
   const report = JSON.parse(
     readFileSync("../../outputs/hs-curriculum-review.html", "utf8")
       .split('<script id="data" type="application/json">')[1]
@@ -201,7 +202,10 @@ it("separates three new checks and keys for every core reference without an exac
   ) as { map: Record<string, string>[]; skills: Record<string, string>[] };
   const missing = report.map
     .filter(
-      (r) => r.Course === "IM2" && r.Scope === "Core" && r["Course decision"] === "No exact link",
+      (r) =>
+        r.Course === "IM2" &&
+        r.Scope === "Core" &&
+        ["No exact link", "Component only", "Worked only"].includes(r["Course decision"]),
     )
     .map((r) => r["Common Core"]);
   const stages = ["entry", "return", "confirmation"] as const;
@@ -213,7 +217,7 @@ it("separates three new checks and keys for every core reference without an exac
     >
   >;
   expect(Object.keys(bank).sort()).toEqual(missing.sort());
-  expect(missing).toHaveLength(11);
+  expect(missing).toHaveLength(27);
   const used = new Set(
     Object.values(items)
       .flatMap((x) => [x.initial.prompt, x.retake.prompt])
@@ -231,7 +235,9 @@ it("separates three new checks and keys for every core reference without an exac
     );
     ref.unmount();
     for (const form of stages) {
-      expect(used.has(item[form].prompt)).toBe(false);
+      expect(used.has(item[form].prompt), standard + " " + form).toBe(false);
+      expect(item[form].prompt.trim().length).toBeGreaterThan(40);
+      expect(item[form].prompt).not.toContain(item[form].solution);
       used.add(item[form].prompt);
       for (const view of ["key", "questions"]) {
         const copy = render(await page({ standard, form, view }));
@@ -249,3 +255,32 @@ it("separates three new checks and keys for every core reference without an exac
     }
   }
 }, 20000);
+
+it("plots the rate estimates on labeled axes and keeps exact rates separate", async () => {
+  const standard = "F-IF.B.6";
+  for (const [form, start, end, rate, exact, unit] of [
+    ["entry", 1, 4, 8, 10, "m/s"],
+    ["return", 2, 6, -7, -8, "L/min"],
+    ["confirmation", 1, 5, -4, 3, "cm/h"],
+  ] as const) {
+    const { unmount } = render(await page({ standard, form }));
+    const chart = screen.getByRole("img", { name: /plotted against Time/ });
+    const marks = Array.from(chart.querySelectorAll("circle"));
+    expect(marks).toHaveLength(7);
+    const heights = marks.map((point, i) => {
+      expect(Number(point.getAttribute("cx"))).toBe(40 + 52 * i);
+      const value = (232 - Number(point.getAttribute("cy"))) / 3.4;
+      expect(value).toBeGreaterThanOrEqual(0);
+      expect(value).toBeLessThanOrEqual(60);
+      return value;
+    });
+    expect((heights[end] - heights[start]) / (end - start)).toBeCloseTo(rate);
+    unmount();
+    const key = render(await page({ standard, form, view: "key" }));
+    for (const value of [rate, exact])
+      expect(key.container.textContent).toContain(
+        "= " + String(value).replace("-", "−") + " " + unit,
+      );
+    key.unmount();
+  }
+});

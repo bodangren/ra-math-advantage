@@ -1,4 +1,84 @@
 {
+  "A-APR.A.1": {
+    "title": "Explain closure of polynomial operations",
+    "lesson": "IM1 1.4",
+    "row": 8,
+    "check": "Simplify 4(2x − 3) − 3(x − 5). Show the sign of each constant after distribution.",
+    "help": "Expand to get 8x − 12 − 3x + 15. The two negative factors in the last product give +15. Combine like terms to get 5x + 3.",
+    "criteria": "Check each of the three operations separately. Require a reason that works for all polynomials. Check finite sums, nonnegative integer exponents and cancellation.",
+    "entry": {
+      "prompt": "Let P = 2x + 3 and Q = x² − x + 1. Find P + Q, P − Q and PQ in descending powers. Explain why these three operations always give a polynomial for any two polynomials.",
+      "solution": "P + Q = x² + x + 4. P − Q = −x² + 3x + 2. PQ = 2x³ − 2x² + 2x + 3x² − 3x + 3 = 2x³ + x² − x + 3. Adding or subtracting combines coefficients. Multiplying terms adds their nonnegative integer exponents. Each operation leaves a finite sum of allowed terms, possibly zero."
+    },
+    "return": {
+      "prompt": "Let A = 3t² − 2t and B = −3t² + 4. Find A + B, A − B and AB. A student says the lower degree of the sum disproves closure. Explain what closure means here. Justify it for all three operations.",
+      "solution": "A + B = −2t + 4. A − B = 6t² − 2t − 4. AB = −9t⁴ + 6t³ + 12t² − 8t. Closure requires a polynomial result. The degree can change. Sums and differences combine coefficients on the same powers. Products give finitely many terms whose exponents are sums of nonnegative integers. The zero polynomial is also allowed."
+    },
+    "confirmation": {
+      "prompt": "Use F = y² + 2y − 1 and G = 2 − y. Expand FG, F − G and F + G. Explain why no choice of two polynomials can produce a negative exponent by any of these operations. Could subtracting two polynomials give zero? Would that break closure?",
+      "solution": "FG = 2y² + 4y − 2 − y³ − 2y² + y = −y³ + 5y − 2. F − G = y² + 3y − 3. F + G = y² + y + 1. Sums and differences keep only powers from the inputs. Products add nonnegative integer exponents. Each result has finitely many terms. Subtracting a polynomial from itself gives zero, which is a polynomial. Closure still holds."
+    }
+  },
+  "A-CED.A.4": {
+    "title": "Isolate a quantity in a formula",
+    "lesson": "IM1 2.7",
+    "row": 25,
+    "check": "Solve C = F + pn for n. State when your division is valid.",
+    "help": "Subtract F from both sides. This gives C − F = pn. For p ≠ 0, divide both sides by p to get n = (C − F)/p.",
+    "criteria": "Check that each operation preserves equality. Require a symbolic formula, the restriction on division and a check in the original relation. Accept equivalent rearrangements.",
+    "entry": {
+      "prompt": "A tank starts with V₀ liters and drains at r liters per minute. Its volume after t minutes is V = V₀ − rt. Solve for t before using numbers. Explain the restriction on r. When are 30 liters left if V₀ = 78 liters and r = 6 liters per minute? Check.",
+      "solution": "Subtract V₀ and multiply by −1 to obtain V₀ − V = rt. Divide by r to get t = (V₀ − V)/r. This requires r ≠ 0. At zero rate the volume cannot identify an elapsed time. For the tank, t = (78 − 30)/6 = 8 minutes. Check 78 − 6(8) = 30 liters."
+    },
+    "return": {
+      "prompt": "A trapezoid has area A = h(b + c)/2. Solve for b in terms of A, h and c. Identify any restriction needed to divide. Find b if A = 81 cm², h = 9 cm and c = 7 cm. Verify the area.",
+      "solution": "Multiply both sides by 2 to get 2A = h(b + c). Divide by h, which must be nonzero, then subtract c. Thus b = 2A/h − c. With the given values, b = 162/9 − 7 = 11 cm. Check 9(11 + 7)/2 = 81 cm²."
+    },
+    "confirmation": {
+      "prompt": "Two teams work together for t hours. They complete r and s units per hour. One team also finishes 12 units before the joint work begins. The total is U = rt + st + 12. Solve for t. Give the division restriction. Find and check the time for U = 117, r = 8 and s = 7.",
+      "solution": "Subtract 12 to get U − 12 = rt + st. Factor t to get U − 12 = (r + s)t. Divide by the combined rate to obtain t = (U − 12)/(r + s), with r + s ≠ 0. The time is 105/15 = 7 hours. Check 8(7) + 7(7) + 12 = 117 units."
+    }
+  },
+  "A-REI.B.4a": {
+    "title": "Derive the quadratic formula by completing the square",
+    "lesson": "IM2 11.7",
+    "row": 698,
+    "check": "Is 9x² − 24x + 16 a perfect square? Check the middle term and factor.",
+    "help": "The end terms are (3x)² and 4². The cross term is −2(3x)(4) = −24x. Thus the expression is (3x − 4)².",
+    "criteria": "Require both a numerical square and the general derivation. Check division by the leading coefficient, the same addition on both sides and both signs. A formula recalled from memory alone does not show the derivation.",
+    "entry": {
+      "prompt": "Complete the square to solve 2x² − 12x + 10 = 0. Then start from ax² + bx + c = 0 with real coefficients and a ≠ 0. Obtain an equivalent equation of the form (x − p)² = q. Derive the quadratic formula from it. Explain the two signs.",
+      "solution": "Divide by 2. Add 9 to x² − 6x = −5 to get (x − 3)² = 4. Thus x = 1 or 5. In general, x² + (b/a)x = −c/a. Add b²/(4a²) to both sides. Then (x + b/(2a))² = (b² − 4ac)/(4a²). Multiply by 4a² to get (2ax + b)² = b² − 4ac. Opposite square roots give 2ax + b = ±√(b² − 4ac). Thus x = (−b ± √(b² − 4ac))/(2a). At zero discriminant the two values coincide."
+    },
+    "return": {
+      "prompt": "For ax² + bx + c = 0 with a ≠ 0, show which quantity completes the square after division by a. Derive both signs of the quadratic formula. Explain why the derivation works even if a < 0. Solve −3x² + 6x + 6 = 0 by completing the square.",
+      "solution": "From x² + (b/a)x = −c/a, add (b/(2a))² to both sides. Then (x + b/(2a))² = (b² − 4ac)/(4a²). Multiplying by 4a² gives (2ax + b)² = b² − 4ac. Taking both roots gives 2ax + b = ±√(b² − 4ac). Divide after subtracting b to get x = (−b ± √(b² − 4ac))/(2a). Only a ≠ 0 is needed. Dividing the example by −3 gives x² − 2x = 2. Add 1. Then (x − 1)² = 3 and x = 1 ± √3."
+    },
+    "confirmation": {
+      "prompt": "Complete the square to solve 4u² + 12u + 1 = 0 exactly. A student claims that the quadratic formula requires a leading coefficient of 1. Starting from au² + bu + c = 0 for a ≠ 0, show the equivalent square and derive the formula to evaluate the claim.",
+      "solution": "Divide by 4. Add 9/4 to u² + 3u = −1/4 to get (u + 3/2)² = 2. Hence u = −3/2 ± √2. For any nonzero a, divide by a and add b²/(4a²) to u² + (b/a)u = −c/a. Then (u + b/(2a))² = (b² − 4ac)/(4a²). Thus (2au + b)² = b² − 4ac. Taking both roots, 2au + b = ±√(b² − 4ac). Hence u = (−b ± √(b² − 4ac))/(2a). The claim is false."
+    }
+  },
+  "A-SSE.A.1a": {
+    "title": "Interpret each signed term and factor",
+    "lesson": "IM1 2.1",
+    "row": 14,
+    "check": "A rental shop charges 7 dollars per hour plus a fixed fee. Interpret C = 7h + 12. Explain the units of 7, h and 12.",
+    "help": "The time h is in hours. The rate of $7 per hour times h gives the hourly charge in dollars. The $12 fee applies once. C is the total cost in dollars.",
+    "criteria": "Ask for each signed term, its factors, the coefficients and the fixed amount. Check units for each rate and each product. Require the change in the total for the stated change in one input.",
+    "entry": {
+      "prompt": "A company makes n square signs. Each has side s meters. The company earns $45 per sign. It pays for material by area and pays a setup fee. Profit in dollars is 45n − 8ns² − 120. Interpret the terms, factors, signed coefficients and constant. Include units. If s doubles and n stays fixed, how does the material expense change? How does profit change?",
+      "solution": "The revenue 45n is $45 per sign times n signs. Each sign has s² square meters, so ns² is the total area. The coefficient −8 deducts $8 per square meter. The constant −120 deducts the $120 setup fee once. Doubling s multiplies the area by 4. Material expense rises from 8ns² to 32ns² dollars. Profit falls by 24ns² dollars."
+    },
+    "return": {
+      "prompt": "A market buys n trays of fruit. Each tray holds k kilograms. The market sells every kilogram, pays one price per tray and pays one permit fee. Profit in dollars is 6nk − 14n − 40. Explain each signed term, factor, coefficient and constant with units. How does profit change if each tray holds 0.5 kg more at the same cost for the same n?",
+      "solution": "The total mass is n trays times k kilograms per tray. The coefficient 6 gives $6 per kilogram, so 6nk is revenue in dollars. The term −14n deducts $14 per tray times n trays. The constant −40 deducts one $40 permit fee. The extra 0.5n kilograms bring in 6(0.5n) = 3n additional dollars. Costs stay fixed, so profit rises by $3 per tray."
+    },
+    "confirmation": {
+      "prompt": "A tank starts with water. For t minutes, m pumps add water at the same rate per pump. One drain removes water at a constant rate. During this interval the volume in liters is 250 + 9mt − 4t. Explain the constant, signed coefficients, factors and terms with units. How would one fewer pump affect the volume at time t?",
+      "solution": "The constant 250 is the starting volume in liters. Each pump adds 9 liters per minute. Multiplying by m pumps and t minutes gives 9mt liters added. The signed coefficient −4 gives a loss of 4 liters per minute. The drain removes 4t liters in t minutes. Removing one pump reduces 9mt to 9(m − 1)t. The tank holds 9t fewer liters."
+    }
+  },
   "A-SSE.A.1b": {
     "title": "Interpret a grouped expression",
     "lesson": "IM1 2.1",
@@ -19,6 +99,26 @@
       "solution": "The difference is the area to cover in one garden in square meters. The bracket T is the turf price in dollars for all k gardens at $6 per square meter. The factor 1.08 adds 8% to that price. Cost is 40 + 1.08T. Doubling k doubles T. The new cost is 40 + 2.16T. Only one delivery fee applies, so the new cost is $40 less than twice the old cost."
     }
   },
+  "A-SSE.B.3c": {
+    "title": "Rewrite a model to reveal a rate",
+    "lesson": "IM2 10.4",
+    "row": 675,
+    "check": "Write 81^(1/4) using a radical. Evaluate and verify it.",
+    "help": "The expression is ⁴√81. The positive fourth root is 3 because 3⁴ = 81.",
+    "criteria": "Require an equivalent expression before rounding, the exponent rule that justifies it and the rate per requested unit. Check that the student distinguishes the remaining fraction from the percent lost.",
+    "entry": {
+      "prompt": "A population model is P(t) = 350 · 2^(t/3) for t in hours. Rewrite it with exponent t to show the exact hourly multiplier. Explain the exponent law. Use a calculator to report the hourly percent growth to the nearest hundredth of a percent. Verify the three-hour change.",
+      "solution": "The power rule gives 2^(t/3) = (2^(1/3))^t. Thus P(t) = 350 · (∛2)^t. The hourly multiplier is ∛2 ≈ 1.259921. The growth is [100(∛2 − 1)]% ≈ 25.99% per hour. In three hours the factor is (∛2)³ = 2. The model doubles."
+    },
+    "return": {
+      "prompt": "An air filter leaves M(t) = 640 · (1/2)^(t/4) milligrams of dust after t minutes. Write an equivalent model that shows the exact factor for one minute. Justify the rewrite. Use a calculator to find the percent removed per minute to the nearest hundredth of a percent. Check the four-minute factor.",
+      "solution": "By the power rule, M(t) = 640 · [(1/2)^(1/4)]^t. The one-minute factor is the positive fourth root of 1/2, about 0.840896. This is the fraction remaining. The fraction removed is 1 − (1/2)^(1/4), about 15.91% per minute. The fourth power of the exact factor is 1/2."
+    },
+    "confirmation": {
+      "prompt": "A model for annual demand is D(t) = 5,000 · 1.12^t for t in years. Rewrite it with exponent 12t to reveal the monthly multiplier. Explain why the new form is equivalent. A manager claims the monthly increase is exactly 1%. Use a calculator to test that claim. Report the rate to the nearest hundredth of a percent.",
+      "solution": "There are 12t months. The power rule gives D(t) = 5,000 · [1.12^(1/12)]^(12t) because (1/12)(12t) = t. The monthly factor is 1.12^(1/12) ≈ 1.009489. The monthly increase is about 0.95%. A 1% monthly increase would give 1.01¹² ≈ 1.126825 for the year. This exceeds 1.12."
+    }
+  },
   "F-BF.B.4a": {
     "title": "Solve for an input and write an inverse",
     "lesson": "IM2 8.1",
@@ -37,6 +137,148 @@
     "confirmation": {
       "prompt": "The function h(x) = 4 − (x − 2)² has domain 0 ≤ x ≤ 2. Solve h(x) = c for the allowed input. State the inverse rule and all permitted values of c. Explain the sign and both endpoints. Find and check the input that gives 3.",
       "solution": "The square (x − 2)² equals 4 − c. Since −2 ≤ x − 2 ≤ 0, use x − 2 = −√(4 − c). The square ranges from 0 to 4. Thus h⁻¹(c) = 2 − √(4 − c) for 0 ≤ c ≤ 4. The endpoints give h(0) = 0 and h(2) = 4. The input for 3 is 1. Check h(1) = 4 − 1 = 3."
+    }
+  },
+  "F-IF.B.5": {
+    "title": "Choose inputs that fit a situation and its graph",
+    "lesson": "IM1 3.1",
+    "row": 28,
+    "check": "The fare depends on the number of stops. Which value goes on each axis? Can the bus make 2.5 complete stops?",
+    "help": "Put the number of stops on the horizontal axis. Put the fare on the vertical axis. Count complete stops with whole numbers.",
+    "criteria": "Require the input and its units, a reason for both bounds, endpoint marks and a reason to connect or separate the points.",
+    "entry": {
+      "prompt": "A tank holds V(t) = 60 − 4t liters from the start of drainage until it first empties. Time t is in minutes. Graph this model and state its domain. A shop has 60 liters to sell in full 4-liter cans. Graph the liters left after n sales of one can each. Explain the difference between the domains. Mark all included endpoints.",
+      "solution": "Drainage ends at 60/4 = 15 minutes. Draw a segment from (0,60) to (15,0) with both ends filled. All real t in [0,15] are possible. The shop has the same start and end values. Plot 16 separate points (n,60 − 4n) for integers 0 through 15. Sales cannot start below zero, exceed stock or include part of a can."
+    },
+    "return": {
+      "prompt": "A ball follows h(t) = 5t(4 − t) meters from launch up to but excluding impact. Time t is in seconds. Sketch the graph and give the domain. Mark the endpoints. A camera records the ball once each second from launch and stops before impact. Plot the recorded heights separately. Can each graph give a height at 2.5 s? Explain.",
+      "solution": "The zeros are 0 and 4 s. Draw the downward parabola through (2,20) on [0,4). Fill (0,0) and leave (4,0) open. Time starts at launch and the model stops before impact. The camera records (0,0), (1,15), (2,20) and (3,15) only. Only the continuous graph includes 2.5 s. The height is 18.75 m."
+    },
+    "confirmation": {
+      "prompt": "A scale uses C(x) = 2 + 3x dollars for packages heavier than 0 kg and no heavier than 5 kg. A second counter uses the same formula for orders of one to five identical 1 kg boxes. Sketch both price graphs. State each domain. Explain the marks at 0 and 5 and what happens at 1.5 kg.",
+      "solution": "The scale accepts any real mass in (0,5] kg. Draw a segment from an open point at (0,2) to a filled point at (5,17). A 1.5 kg package costs $6.50. Whole boxes give only the five points (1,5), (2,8), (3,11), (4,14) and (5,17). Neither counter accepts zero. Both accept 5 kg. A whole box order cannot weigh 1.5 kg."
+    }
+  },
+  "F-IF.B.6": {
+    "title": "Compute and estimate average rates of change",
+    "lesson": "IM1 4.2",
+    "row": 47,
+    "check": "A container holds 17 L at minute 2 and 5 L at minute 5. Find the signed change in volume and the average rate.",
+    "help": "Subtract in the same order. The change is 5 − 17 = −12 L in 5 − 2 = 3 min. The rate is −4 L/min.",
+    "criteria": "Require both endpoint pairs, changes in the same order, units and a signed interpretation. Accept graph readings within 2 vertical units and correct rates from those readings.",
+    "entry": {
+      "prompt": "One lift rises to height h(t) = 2t² + 3 meters after t seconds. The graph shows a second lift. From 1 to 4 seconds, calculate the first average rate and estimate the second. Explain each sign and compare the motions.",
+      "solution": "The first lift rises from 5 to 35 m. Its rate is (35 − 5)/(4 − 1) = 10 m/s. The graph gives about 11 and 35 m. Its rate is about (35 − 11)/3 = 8 m/s. Both rates are positive. The first lift gains about 2 more meters per second on average.",
+      "graph": {
+        "xLabel": "Time (s)",
+        "yLabel": "Height (m)",
+        "points": [
+          [
+            0,
+            6
+          ],
+          [
+            1,
+            11
+          ],
+          [
+            2,
+            17
+          ],
+          [
+            3,
+            25
+          ],
+          [
+            4,
+            35
+          ],
+          [
+            5,
+            47
+          ],
+          [
+            6,
+            58
+          ]
+        ]
+      }
+    },
+    "return": {
+      "prompt": "At 2, 3, 4, 5 and 6 minutes, tank A holds 50, 45, 38, 29 and 18 liters. The graph shows tank B. From minute 2 to minute 6, calculate the average rate for A and estimate it for B. Interpret the signs. Which tank lost more per minute on average?",
+      "solution": "For A, (18 − 50)/(6 − 2) = −8 L/min. For B, the graph gives about 46 and 18 L. The rate is about (18 − 46)/4 = −7 L/min. Both volumes fell. A lost about 1 L more per minute on average.",
+      "graph": {
+        "xLabel": "Time (min)",
+        "yLabel": "Volume (L)",
+        "points": [
+          [
+            0,
+            52
+          ],
+          [
+            1,
+            50
+          ],
+          [
+            2,
+            46
+          ],
+          [
+            3,
+            41
+          ],
+          [
+            4,
+            34
+          ],
+          [
+            5,
+            26
+          ],
+          [
+            6,
+            18
+          ]
+        ]
+      }
+    },
+    "confirmation": {
+      "prompt": "The depth in pool A is d(t) = 10 + t(t − 3) centimeters at hour t. The graph shows the depth in pool B. From hour 1 to hour 5, find the exact average rate for A and estimate it for B. Interpret each sign. Does the sign prove the depth moved in one direction throughout?",
+      "solution": "A goes from 8 to 20 cm. Its rate is (20 − 8)/(5 − 1) = 3 cm/h. B goes from about 41 to 25 cm. Its rate is about (25 − 41)/4 = −4 cm/h. A gains depth overall and B loses depth overall. The signs show only net change. B rises to about 47 cm before falling.",
+      "graph": {
+        "xLabel": "Time (h)",
+        "yLabel": "Depth (cm)",
+        "points": [
+          [
+            0,
+            35
+          ],
+          [
+            1,
+            41
+          ],
+          [
+            2,
+            47
+          ],
+          [
+            3,
+            43
+          ],
+          [
+            4,
+            36
+          ],
+          [
+            5,
+            25
+          ],
+          [
+            6,
+            11
+          ]
+        ]
+      }
     }
   },
   "F-IF.C.8b": {
@@ -79,6 +321,106 @@
       "solution": "At 6 the values in order are 64, 96, 324 and 432. The claim fails. The exponential passes 16n at 7 with 128 > 112. It passes 9n² at 10 after 512 < 729 and 1,024 > 900. It passes 2n³ at 12 after 2,048 < 2,662 and 4,096 > 3,456. At 13 the values in order are 8,192, 208, 1,521 and 4,394. The graph shows the doubling pattern overtaking all three polynomial patterns."
     }
   },
+  "G-C.A.3": {
+    "title": "Construct two circles and prove the angle relationship",
+    "lesson": "IM2 5.4",
+    "row": 591,
+    "criteria": "Require visible construction arcs and a perpendicular radius for the incircle. Check tangency and equal vertex distances. Require a general proof about both opposite angle pairs. A measured sum alone is insufficient.",
+    "check": "A circle has points A, B and C on it. Arc AC that avoids B measures 146°. Find ∠ABC. If another inscribed angle intercepts the remaining arc, what is its measure?",
+    "help": "An inscribed angle measures half its intercepted arc. The first angle is 73°. The remaining arc measures 360° − 146° = 214°, so the other angle is 107°.",
+    "entry": {
+      "prompt": "Plot A(0, 0), B(6, 0) and C(0, 8). Use a compass and straightedge to construct the incircle and circumcircle. Keep the arcs. Label centers and radii. Explain why each circle works.\nDraw any convex quadrilateral PQRS on a circle in that order. Prove that both pairs of opposite angles are supplementary.",
+      "solution": "Intersect two internal angle bisectors at (2, 2). A perpendicular to a side gives radius 2. Equal distances make all sides tangent. Two perpendicular bisectors meet at (3, 4), distance 5 from each vertex. Draw both circles. Angles P and R intercept arcs QRS and SPQ. These arcs total 360°, so the inscribed angles total 180°. Angles Q and S likewise intercept the two arcs between P and R."
+    },
+    "return": {
+      "prompt": "For triangle D(1, 1), E(13, 1), F(1, 6), construct a circle tangent to all three sides and a circle through the vertices. Use a compass and straightedge. Keep the marks. Identify both centers and radii and justify the construction.\nIn any convex cyclic quadrilateral ABCD, prove the relationship between opposite angles. If ∠A is 107°, find ∠C.",
+      "solution": "Two internal angle bisectors give (3, 3). The perpendicular distance to each side is 2. Draw the tangent circle with this radius. Perpendicular bisectors of two sides give (7, 3.5), equally distant from the vertices with radius 6.5. Angles A and C intercept the two arcs between B and D. They sum to half of 360°, or 180°. Thus ∠C = 73°. The arcs between A and C prove the same sum for B and D."
+    },
+    "confirmation": {
+      "prompt": "Plot J(2, −1), K(14, −1) and L(2, 15). Construct both the inscribed and circumscribed circles with a compass and straightedge. Retain construction marks. Give the centers and radii and explain their roles.\nFour points W, X, Y and Z occur in order on another circle. Prove a rule for both opposite angle pairs. Can W and Y both be obtuse?",
+      "solution": "Two internal angle bisectors meet at (6, 3). Drop a perpendicular to a side for radius 4. Each side is equally far from the center, so each is tangent. Two perpendicular bisectors meet at (8, 7), distance 10 from every vertex. Draw both circles. W and Y intercept the two arcs from X to Z. Half the combined 360° is 180°, so both cannot be obtuse. The two arcs from W to Y give the same sum for X and Z."
+    }
+  },
+  "G-CO.C.10": {
+    "title": "Prove four triangle properties",
+    "lesson": "IM1 10.7",
+    "row": 445,
+    "criteria": "Require reasons for arbitrary triangles, including the isosceles condition where needed. Check direction and length of the joining segment. Check all three medians using one common point. Numerical examples alone are insufficient.",
+    "check": "Find the midpoints of AB and AC for A(−2, 4), B(8, 2) and C(2, −6). Give the horizontal and vertical changes from the first midpoint to the second.",
+    "help": "Average each pair of coordinates. The midpoints are (3, 3) and (0, −1). From the first to the second the changes are −3 horizontally and −4 vertically.",
+    "entry": {
+      "prompt": "Prove the following in a general triangle ABC.\n(a) The interior angles sum to 180°.\n(b) If AB = AC, the base angles are equal.\n(c) The segment joining the midpoints of AB and AC is parallel to BC and half its length.\n(d) The three medians meet. You may use coordinates.",
+      "solution": "Draw a parallel to BC through A. Alternate interior angles place the two base angles beside ∠A on a straight line. If AB = AC, joining A to the midpoint of BC gives two triangles congruent by three sides. Their base angles match. Treat points as coordinate pairs. The midpoint change is (A+C)/2 − (A+B)/2 = (C−B)/2, proving direction and length. Moving two thirds from A toward (B+C)/2 gives (A+B+C)/3. Starting at B or C gives that same point."
+    },
+    "return": {
+      "prompt": "In triangle PQR, let M and N be the midpoints of PQ and PR. Prove that MN has the direction of QR and half its length. Prove that all three medians contain one point. Then justify the interior angle sum. If PQ = PR, prove that ∠Q = ∠R. Give arguments valid for all such triangles.",
+      "solution": "Place P at (0, 0), Q at (b, 0) and R at (c, d). The change from M to N is ((c−b)/2, d/2), half the change from Q to R. Two thirds along each median from its vertex gives ((b+c)/3, d/3) by averaging the opposite endpoints first. A parallel to QR through P puts the two base angles beside ∠P by alternate interior angles. Together they form 180°. For equal legs, bisect ∠P. Equal legs and a shared bisector segment give side-angle-side congruence, hence equal base angles."
+    },
+    "confirmation": {
+      "prompt": "A student measures one triangle and states four general claims. Prove each claim without relying on the measurements.\nThe angles total 180°. Equal sides have equal opposite angles. The midpoints of two sides determine a segment parallel to and half as long as the third side. All medians pass through the same point.",
+      "solution": "Call the vertices X, Y and Z. The parallel to YZ through X copies ∠Y and ∠Z by alternate interior angles to form a straight angle with ∠X. If XY = XZ, the median from X divides the triangle into two congruent triangles by three sides. Their matching base angles agree. Using coordinate pairs, the two midpoints differ by (X+Z)/2 − (X+Y)/2 = (Z−Y)/2. This proves parallelism and the length ratio. The point X + (2/3)((Y+Z)/2 − X) = (X+Y+Z)/3 is unchanged when the vertices cycle. It lies on all three medians."
+    }
+  },
+  "G-CO.C.9": {
+    "title": "Prove line and angle relationships",
+    "lesson": "IM1 11.2",
+    "row": 449,
+    "criteria": "Check the common supplement argument, the role of parallelism and both directions of the equal-distance claim. Accept other valid proofs that do not assume the conclusion.",
+    "check": "Two angles form a linear pair. One measures 63°. Find the other. A third angle also forms a linear pair with the 63° angle. Compare the two unknown angles.",
+    "help": "Both unknown angles supplement 63°. Each equals 180° − 63° = 117°. They are equal because each subtracts the same amount from 180°.",
+    "entry": {
+      "prompt": "Draw two distinct parallel lines cut by a transversal. Prove that vertical angles agree, corresponding angles agree and alternate interior angles agree.\nFor a separate segment AB prove that a point P lies on its perpendicular bisector exactly when PA = PB. Account for the midpoint.",
+      "solution": "Vertical angles supplement the same adjacent angle. Translate one crossing onto the other along the transversal. The transversal maps to itself and one parallel maps to the other, so corresponding angles agree. A vertical angle gives the alternate interior pair. For midpoint M, if P ≠ M lies on the bisector, right triangles PMA and PMB match by side-angle-side. Conversely, PA = PB gives a side-side-side match off line AB. Equal adjacent angles at M are right angles. On AB only M is equidistant and M lies on the bisector."
+    },
+    "return": {
+      "prompt": "A segment CD has midpoint N. Prove that every point equally far from C and D lies on the perpendicular bisector and prove the converse. Include points on line CD.\nDraw parallel lines cut by a transversal. Justify the equality of alternate interior, corresponding and vertical angle pairs without using angle measurements.",
+      "solution": "On line CD equality holds only at N. Off it, PC = PD makes triangles PNC and PND congruent by three sides. The equal angles at N sum to 180°, so PN is perpendicular. Conversely, reflection across the bisector swaps C and D and fixes each point on it, preserving distances. Vertical angles have a common supplement. A half-turn about the midpoint of the crossings exchanges the parallels and reverses the transversal, matching alternate interior angles. Use vertical angles at one crossing to obtain corresponding angles."
+    },
+    "confirmation": {
+      "prompt": "Prove or disprove each claim for arbitrary figures.\n(a) Vertical angles at a crossing are equal.\n(b) A transversal of two distinct parallel lines gives equal corresponding angles and equal alternate interior angles.\n(c) The set of points equally distant from U and V is exactly their perpendicular bisector. Take U and V distinct.",
+      "solution": "(a) Each angle is 180° minus the same adjacent angle. (b) Translation by the displacement between crossings carries the transversal to itself and the first parallel onto the second. Corresponding angles therefore agree. The vertical angle of one gives the alternate interior pair. (c) Put U and V at (−a, 0) and (a, 0) with a > 0 by rigid motions. Equal distances are equivalent to (x + a)² + y² = (x − a)² + y², hence 4ax = 0. This is precisely the line x = 0 through the midpoint and perpendicular to UV."
+    }
+  },
+  "G-GMD.A.1": {
+    "title": "Explain circle and solid formulas",
+    "lesson": "IM2 6.2",
+    "row": 604,
+    "criteria": "Require informal reasons for all five formulas. Check the limiting shape or polygon argument and the equal-height sections. The pyramid argument must explain why the factor is one third. Accept other sound dissections and limit arguments.",
+    "check": "A regular polygon has perimeter 30 cm and apothem 4 cm. Join its center to each vertex. Explain how the resulting triangles give the total area.",
+    "help": "Each triangle has height 4 cm. Their bases sum to 30 cm. Adding half the base times the height gives 30 · 4/2 = 60 cm².",
+    "entry": {
+      "prompt": "Give informal arguments for circle circumference and area using radius r and π. Explain how thin layers give cylinder volume. Show why a pyramid has one third of the volume of a prism with equal base area and height. Explain why that factor also applies to a cone. Explain the slices or dissections you use.",
+      "solution": "The circumference to diameter ratio is π, so C = 2πr. Inscribed regular polygons have area half the perimeter times the apothem. In the limit this gives Cr/2 = πr². Stacking disks gives πr²h. Join a cube center to its six faces. Each congruent pyramid has base s², height s/2 and volume s³/6, or Bh/3. Stretching vertically scales volume and height equally. At fraction t of the height from the apex, slice lengths scale by t and the base area B scales to Bt² for pyramids and cones. Equal heights and matching slices give Bh/3 for either."
+    },
+    "return": {
+      "prompt": "Explain why a circle of diameter d has circumference πd. Rearrange sectors to justify its area. Compare a cylinder with a prism to explain the cylinder formula. Use a cube dissection and cross sections to explain the pyramid and cone volume formulas for any base area B and perpendicular height h.",
+      "solution": "All circles are similar. Scaling changes circumference and diameter by the same factor, so their ratio is the constant π. Alternating many narrow sectors approaches a rectangle with length πr and height r, giving πr². A cylinder and a prism with equal base areas and heights have equal constant slice areas, so V = Bh. Six equal pyramids from the center of a cube of side s have volume s³/6 each and height s/2. Thus V = Bh/3. A vertical stretch changes h and V by the same factor. At fraction t from the tip of a pyramid or cone, the slice scales each base length by t and area by t². Matching slices give the same formula."
+    },
+    "confirmation": {
+      "prompt": "A circular base has radius 3 cm. A cylinder and a cone each use that base and have height 8 cm. A pyramid has base area 9π cm² and height 8 cm. Give informal reasons for the circle circumference and area formulas and all three volume formulas. Explain the one-third factor. Find the five exact measures.",
+      "solution": "The ratio C/(2r) is π, so C = 6π cm. Regular polygons inside the circle approach perimeter C and apothem r. Their area approaches Cr/2 = 9π cm². Disk layers of constant area give cylinder volume Bh = 72π cm³. Six congruent pyramids from a cube center to its faces each have volume s³/6 = s²(s/2)/3. Stretching the height scales volume equally. At fraction t of the height from the tip, a slice of a pyramid or cone scales base lengths by t, giving area Bt². Equal slices give Bh/3 for both, or 24π cm³ each."
+    }
+  },
+  "G-GPE.B.6": {
+    "title": "Divide a directed segment",
+    "lesson": "IM1 10.7",
+    "row": 445,
+    "criteria": "Require the fraction measured from the named start and both signed coordinate changes. Verify the requested ratio in the correct order. Reversing direction changes the point when the ratio is kept unequal.",
+    "check": "Find the midpoint of the segment from (−4, 1) to (8, −7). Check its horizontal and vertical displacements from the start.",
+    "help": "The changes over the full segment are 12 and −8. Half gives 6 and −4. Adding those to the start gives (2, −3).",
+    "entry": {
+      "prompt": "Let A(−5, 7) and B(10, −3). Find P between them with AP to PB in the ratio 2 to 3. Then find Q with BQ to QA also 2 to 3. Explain the difference and verify both ratios.",
+      "solution": "From A to B the change is (15, −10). Take 2/5 of it to get (6, −4), so P = (1, 3). The remaining change (9, −6) gives the ratio 2 to 3. From B the first change is (−6, 4), so Q = (4, 1). The rest is (−9, 6). Reversing the start puts Q nearer B."
+    },
+    "return": {
+      "prompt": "Find the point T on the segment from M(12, −4) to N(−8, 8) where MT is three times TN. Check your result. If the same instruction starts at N, where is the new point U with NU three times UM?",
+      "solution": "From M, take 3/4 of (−20, 12), giving (−15, 9). Thus T = (−3, 5). The remaining change (−5, 3) is one third as large in each coordinate. From N take 3/4 of (20, −12), giving U = (7, −1). The change to U is (15, −9) and the rest is (5, −3)."
+    },
+    "confirmation": {
+      "prompt": "A path runs straight from X(−3, −7) to Y(6, 5). A marker P divides the path so XP to PY is 1 to 5. A second marker Q has YQ to QX equal to 1 to 5. Find both locations exactly. Verify the lengths and explain which marker is closer to X.",
+      "solution": "The total change is (9, 12), of length 15. Take 1/6 from X, or (1.5, 2), to get P = (−1.5, −5). Subtract that change from Y to get Q = (4.5, 3). The short length is √(1.5² + 2²) = 2.5 and the long length is 12.5. XP = YQ = 2.5 and PY = QX = 12.5. P is closer to X."
+    }
+  },
   "G-SRT.A.1a": {
     "title": "Test how a dilation moves a line",
     "lesson": "IM1 12.8",
@@ -117,6 +459,46 @@
     "confirmation": {
       "prompt": "Mark O(1, −1), P(−1, 3) and Q(7, −3) on a grid. A student says that a dilation about O will multiply the length of PQ by the square of the scale factor. Test the claim by drawing separate images of PQ for factors 1/2 and 3/2. Measure the lengths. Check the two ratios by calculation and give a conclusion.",
       "solution": "PQ = √(8² + 6²) = 10 units. At 1/2 the endpoints are (0, 1) and (4, −2). The length is √(4² + 3²) = 5. At 3/2 the endpoints are (−2, 5) and (10, −4). The length is √(12² + 9²) = 15. The ratios 5/10 and 15/10 equal 1/2 and 3/2. Each ratio equals the scale factor itself. The squared factors would give 1/4 and 9/4."
+    }
+  },
+  "G-SRT.A.2": {
+    "title": "Decide similarity by mapping triangles",
+    "lesson": "IM2 3.1",
+    "row": 558,
+    "criteria": "Require a map of all three vertices or an invariant that rules out a match. Check angle equality, one common ratio and the reverse argument for triangles. Accept any valid transformation sequence.",
+    "check": "Dilate A(−2, 1), B(3, 1) and C(−2, 4) about the origin by factor 2. Plot the images. What happens to the perimeter?",
+    "help": "Double both coordinates. The images are (−4, 2), (6, 2) and (−4, 8). Each side doubles, so the perimeter doubles.",
+    "entry": {
+      "prompt": "A triangle has vertices (0, 0), (3, 0), (0, 4). Two proposed images have vertices in matching order.\nP has (2, 1), (2, 7), (−6, 1). Q has (2, 1), (2, 7), (−5, 1).\nGive a similarity map or rule it out for each. Explain why similar triangles have equal matching angles and proportional sides. Why do these conditions also guarantee a map?",
+      "solution": "For P, double about the origin, rotate 90° counterclockwise there, then add (2, 1). Q needs leg factors 6/3 and 7/4, so it fails. Rigid motions preserve lengths and angles. A dilation preserves angles and scales all lengths alike. Conversely, dilate by the common ratio. The three matching sides are now equal. Side-side-side congruence gives a rigid alignment."
+    },
+    "return": {
+      "prompt": "Use the listed correspondence. Map (0, 0), (8, 0), (0, 6) to (−1, 2), (3, 2), (−1, −1) by similarity transformations if possible. What if the last point changes to (−1, −2)? Explain the angle and side conditions forced by any similarity and how those conditions let you map any two triangles.",
+      "solution": "Halve about the origin, reflect across the x-axis and add (−1, 2). Changing the last point gives leg ratios 4/8 and 4/6, which differ. A dilation scales every length by its factor and preserves angles. Rigid motions preserve both. Conversely, scale two corresponding sides by the common ratio. The included angles agree, so side-angle-side congruence permits a rigid match."
+    },
+    "confirmation": {
+      "prompt": "Triangle ABC has A(1, 1), B(3, 1), C(1, 4). Test both proposed images in the given order.\nD(0, 0), E(−6, 0), F(0, −9).\nD(0, 0), E(−6, 0), H(0, −8).\nFor each, give a similarity map or show why none works. Explain both directions of the triangle test using matching angles and side ratios.",
+      "solution": "Subtract (1, 1), rotate 180° about the origin and dilate there by 3 to reach DEF. For DEH the factors 6/2 and 8/3 differ. A similarity preserves angles and multiplies every length by one factor because its rigid motions preserve both and each dilation scales lengths uniformly. Conversely, scale by the common ratio. All three sides then match, so rigid motions can align the congruent triangles."
+    }
+  },
+  "G-SRT.A.3": {
+    "title": "Prove the angle-angle criterion",
+    "lesson": "IM2 3.1",
+    "row": 557,
+    "criteria": "Require a valid correspondence, a positive scale factor, alignment by rigid motions and a reason the third vertices coincide. Accept alignment in either order. Citing angle-angle similarity alone assumes the result.",
+    "check": "A segment of length 8 cm must map to one of length 14 cm by a dilation. Find the scale factor and the factor for the reverse map.",
+    "help": "The forward factor is image length divided by original length, or 14/8 = 7/4. The reverse factor is 8/14 = 4/7. Their product is 1.",
+    "entry": {
+      "prompt": "In triangles ABC and DEF, ∠A = ∠D and ∠B = ∠E. Prove that a sequence of rigid motions and a dilation maps ABC to DEF. Explain why the third vertex must match even if the drawings have opposite orientations. Do not assume angle-angle similarity.",
+      "solution": "Dilate about A by DE/AB. Translate A to D and rotate the image of B onto E. Reflect across DE if needed to place the image of C on the side containing F. These steps preserve angles. On that side the angles at D and E determine the rays DF and EF uniquely. Their only intersection is F. Thus C maps to F and the triangles are similar."
+    },
+    "return": {
+      "prompt": "In triangles JKL and RST, ∠J = ∠T and ∠L = ∠R. Someone claims that K could land at two different points on the same side of TR after J and L map to T and R. Use similarity transformations to settle the claim. Explain why your argument works for any such pair of triangles.",
+      "solution": "Translate J to T. Rotate ray JL onto TR. Dilate about T by TR/JL to send L to R. If needed reflect across TR so the image of K lies on the side containing S. Angles are preserved. The angles at T and R fix rays TS and RS on that side. They meet only at S. The claim is false. This map works for any positive side lengths."
+    },
+    "confirmation": {
+      "prompt": "Two nondegenerate triangles UVW and XYZ have ∠U = ∠Y and ∠V = ∠X. No lengths are given. Prove the angle-angle criterion by mapping XYZ onto UVW. Give the scale factor in symbols. Explain why the equal angles suffice and why a reflection may be necessary.",
+      "solution": "Dilate about X by VU/XY. Move X to V and rotate so the image of Y is U. If the image of Z is across UV from W, reflect it across UV with the triangle. The base stays fixed. Preserved angles at V and U now force the other sides onto rays VW and UW. Those rays meet at W alone. This constructs a similarity from the two angle equalities."
     }
   },
   "N-CN.A.1": {
@@ -179,6 +561,26 @@
       "solution": "The discriminant is 36 − 104 = −68, so neither root is real. The formula gives x = (6 ± 2√17 i)/4 = (3 ± √17 i)/2. Twice the original left side equals (2x − 3)² + 17. For either root this is −17 + 17 = 0."
     }
   },
+  "N-RN.A.1": {
+    "title": "Explain why fractional exponents represent roots",
+    "lesson": "IM2 10.1",
+    "row": 670,
+    "check": "Write (b⁴)³ as a product of three powers. Simplify the product. Explain the exponent.",
+    "help": "The product b⁴ · b⁴ · b⁴ has 4 + 4 + 4 = 12 factors of b. The exponent of b is 4 · 3 = 12.",
+    "criteria": "Require an exponent law that forces the proposed root. Check the meaning of the numerator, the denominator and any minus sign. Use a positive base and the positive root.",
+    "entry": {
+      "prompt": "For a > 0, powers of a are positive. Explain why keeping the power rule forces a^(1/3) to equal the cube root of a. Explain the meaning of a^(2/3). Use your reasoning to evaluate 125^(2/3) without a calculator.",
+      "solution": "The power rule gives (a^(1/3))³ = a^((1/3)·3) = a. The unique positive number whose cube is a is ∛a. Squaring a^(1/3) gives a^(2/3) = (∛a)². Since 5³ = 125, the value is 5² = 25."
+    },
+    "return": {
+      "prompt": "A student claims that b^(3/4) means the cube root of b⁴. Assume b > 0. Use the power rule to determine which root is required and why. Evaluate 16^(3/4) and verify your choice by raising your result to a power.",
+      "solution": "Taking the fourth power gives (b^(3/4))⁴ = b³. Thus b^(3/4) is the positive fourth root of b³. The proposed cube root of b⁴ gives b^(4/3) instead. Since 16 = 2⁴, the value is 2³ = 8. Check 8⁴ = 4,096 = 16³."
+    },
+    "confirmation": {
+      "prompt": "Let a > 0 and let m and n be positive integers. Explain why extending the integer exponent rules gives a^(m/n) as the positive nth root of aᵐ. Explain how a negative exponent changes this result. Find 32^(−2/5) exactly.",
+      "solution": "By the power rule, (a^(m/n))ⁿ = aᵐ. Only one positive number has that nth power. By the product rule, a^(−m/n) · a^(m/n) = a⁰ = 1. The negative exponent gives the reciprocal. Since 32 = 2⁵, the positive fifth root of 32² is 2² = 4. The result is 1/4."
+    }
+  },
   "N-RN.B.3": {
     "title": "Prove which sums and products are rational",
     "lesson": "IM1 1.3",
@@ -197,6 +599,26 @@
     "confirmation": {
       "prompt": "Consider the rules T(x) = x + q and M(x) = qx for any rational q. Prove that both rules send rational inputs to rational outputs. Can either rule send an irrational input to a rational output? Give a proof for each rule and explain the case q = 0.",
       "solution": "Take q = m/n and a rational input a/b with integer parts and nb ≠ 0. T gives (an + bm)/(bn) and M gives am/(bn). Both are rational. If T(x) = y is rational, x = y − q is rational, so T cannot send an irrational input to a rational output. For q ≠ 0, a rational M(x) = y gives x = yn/m rational. For q = 0, T keeps x and M always gives the rational number 0."
+    }
+  },
+  "S-CP.A.2": {
+    "title": "Test independence with the probability of both events",
+    "lesson": "IM1 9.7",
+    "row": 408,
+    "check": "A box has 7 red circles, 3 red squares, 2 blue circles and 8 blue squares. Make a two-way table. Find the red total, the circle total and the count for both.",
+    "help": "Use color for the rows and shape for the columns. There are 10 red pieces, 9 circles and 7 red circles out of 20 pieces.",
+    "criteria": "Require both marginal probabilities and the joint probability. Use equality with the product to justify independence. A shared outcome alone cannot decide the question.",
+    "entry": {
+      "prompt": "Pick one of 60 cards at random. Each card has the same chance. There are 24 striped cards and 15 round cards. Six cards are both striped and round. Are the two events independent? Use the probability of both events and explain your test.",
+      "solution": "P(striped) = 24/60 and P(round) = 15/60. Their product is 1/10. The probability of both is 6/60 = 1/10. The two events are independent because the joint probability equals the product."
+    },
+    "return": {
+      "prompt": "A fair spinner has 12 equal sectors numbered 1 to 12. On one spin let A mean an even result and B mean a multiple of 4. Find the probabilities of A, B and both. Use the product test to decide independence. Explain how the outcomes support your answer.",
+      "solution": "P(A) = 6/12 and P(B) = 3/12. All three multiples of 4 are even, so P(both) = 3/12. This differs from (6/12)(3/12) = 1/8. The events are dependent."
+    },
+    "confirmation": {
+      "prompt": "Draw one ticket at random from 40 equally likely tickets. There are 16 green and 10 gold tickets. No ticket has both colors. Five tickets have a star, including two green ones. Test green with gold and green with a star for independence. Explain why absence of overlap does or does not imply independence.",
+      "solution": "For green and gold the joint probability is 0. The product (16/40)(10/40) = 1/10 is positive. These disjoint events are dependent. For green and a star, (16/40)(5/40) = 1/20 equals 2/40. These events overlap and are independent."
     }
   },
   "S-CP.A.5": {
