@@ -561,6 +561,7 @@ export const getClassAnswers = internalQuery({
       submissions: v.array(
         v.object({
           student: v.string(),
+          username: v.string(),
           attemptNumber: v.number(),
           submittedAt: v.number(),
           parts: v.array(resultPart),
@@ -606,7 +607,8 @@ export const getClassAnswers = internalQuery({
       const attempt = verifiedAttempt(item, row);
       if (attempt)
         submissions.push({
-          student: student.displayName ?? student.username,
+          student: student.displayName?.trim() || student.username,
+          username: student.username,
           attemptNumber: attempt.state.attemptNumber,
           submittedAt: row.submittedAt,
           parts: attempt.parts,

@@ -25,12 +25,14 @@ const saved = {
   submissions: [
     {
       student: "Lee",
+      username: "lee_a",
       attemptNumber: 2,
       submittedAt: 2000,
       parts: [{ stage: "checkpoint", answer: "19", correct: true, usedHint: false, worked: false }],
     },
     {
       student: "Lee",
+      username: "lee_a",
       attemptNumber: 1,
       submittedAt: 1000,
       parts: [
@@ -66,11 +68,11 @@ it("shows only the requested assignment and keeps assisted work with its origina
   const attempts = screen.getAllByRole("article");
   expect(attempts).toHaveLength(2);
   const [latest, earlier] = attempts.map((row) => within(row));
-  expect(latest.getByRole("heading", { name: /Lee · Attempt 2/ })).toBeVisible();
+  expect(latest.getByRole("heading", { name: "Lee (@lee_a) · Attempt 2" })).toBeVisible();
   expect(latest.getByText("19")).toBeVisible();
   expect(latest.getByText("Correct.")).toBeVisible();
   expect(latest.queryByText(review.step.prompt)).toBeNull();
-  expect(earlier.getByRole("heading", { name: /Lee · Attempt 1/ })).toBeVisible();
+  expect(earlier.getByRole("heading", { name: "Lee (@lee_a) · Attempt 1" })).toBeVisible();
   expect(earlier.getByText("16")).toBeVisible();
   expect(earlier.getByText(review.step.prompt)).toBeVisible();
   expect(earlier.getByText("20/4")).toBeVisible();
@@ -236,9 +238,18 @@ it("keeps a temporary review key on one IM1 attempt and clears it when the view 
   fireEvent.change(firstKey(), { target: { value: "A 12" } });
   expect(firstRow()).toHaveValue("");
   for (const [data, options] of [
-    [{ ...saved, submissions: [{ ...saved.submissions[0], student: "Jordan" }] }, args],
     [
-      { ...saved, submissions: [{ ...saved.submissions[0], student: "Jordan" }] },
+      {
+        ...saved,
+        submissions: [{ ...saved.submissions[0], student: "Jordan" }],
+      },
+      args,
+    ],
+    [
+      {
+        ...saved,
+        submissions: [{ ...saved.submissions[0], student: "Jordan" }],
+      },
       { ...args, cursor: "older" },
     ],
     [saved, args],
@@ -254,4 +265,27 @@ it("keeps a temporary review key on one IM1 attempt and clears it when the view 
     expect(firstKey()).toHaveValue("");
     expect(firstRow()).toHaveValue(original);
   }
+});
+
+it("distinguishes classmates with the same name and resets the key without copying the account", async () => {
+  const first = saved.submissions[0];
+  const second = { ...first, username: "lee_b" };
+  query.mockResolvedValueOnce({
+    ...saved,
+    submissions: [first, second, { ...first, student: "only", username: "only" }],
+  });
+  const view = render(await ClassAnswers(args));
+  const label = "Temporary review key (optional)";
+  const field = () => screen.getAllByLabelText(label)[0];
+  const row = () => screen.getAllByLabelText("IM1 practice row")[0];
+  const original = "IM1\t1970-01-01T00:00:02.000Z\tmodule-3-lesson-3\t2\tcorrect\tnone\tnone";
+  fireEvent.change(field(), { target: { value: "A_12" } });
+  expect(row()).toHaveValue("@A_12\t" + original);
+  expect(screen.getByRole("heading", { name: "Lee (@lee_a) · Attempt 2" })).toBeVisible();
+  expect(screen.getByRole("heading", { name: "Lee (@lee_b) · Attempt 2" })).toBeVisible();
+  expect(screen.getByRole("heading", { name: "@only · Attempt 2" })).toBeVisible();
+  query.mockResolvedValueOnce({ ...saved, submissions: [second] });
+  view.rerender(await ClassAnswers(args));
+  expect(field()).toHaveValue("");
+  expect(row()).toHaveValue(original);
 });

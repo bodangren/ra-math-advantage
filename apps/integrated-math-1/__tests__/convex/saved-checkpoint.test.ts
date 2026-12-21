@@ -394,3 +394,22 @@ it("replays an equivalent fraction and preserves the original general question o
   other.tables.activity_submissions[0].submissionData = data;
   expect((await other.list())?.submissions).toEqual([]);
 });
+
+it("identifies classmates with the same name only in their teacher's answer list", async () => {
+  const t = await setup();
+  const other = await t.account("Other");
+  for (const userId of [t.userId, other]) await t.db.patch(userId, { displayName: "Lee" });
+  await t.db.insert("class_enrollments", {
+    classId: t.classId,
+    studentId: other,
+    status: "active",
+    enrolledAt: 1,
+  });
+  await t.save(t.start, "47");
+  await t.save(t.start, "7", { userId: other });
+  expect((await t.list())?.submissions).toMatchObject([
+    { student: "Lee", username: "Other", parts: [{ answer: "7" }] },
+    { student: "Lee", username: "Student", parts: [{ answer: "47" }] },
+  ]);
+  expect(await t.list({ teacherId: other })).toBeNull();
+});

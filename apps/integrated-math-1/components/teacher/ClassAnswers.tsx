@@ -90,13 +90,14 @@ export async function ClassAnswers({
         )}
       </div>
       {!page.submissions.length && <p>No saved answers on this page.</p>}
-      {page.submissions.map(({ student, attemptNumber, submittedAt, parts }, i) => {
+      {page.submissions.map(({ student, username, attemptNumber, submittedAt, parts }, i) => {
         const timestamp = new Date(submittedAt).toISOString();
         const specific = parts[0]?.specific;
         return (
           <article key={`${submittedAt}-${i}`} className="space-y-3 rounded-panel border p-5">
             <h3 className="font-display text-xl font-semibold">
-              {student} · Attempt {attemptNumber}
+              {student === username ? `@${username}` : `${student} (@${username})`} · Attempt{" "}
+              {attemptNumber}
             </h3>
             <time className="text-sm text-secondary-text" dateTime={timestamp}>
               {timestamp.slice(0, 16).replace("T", " ")} UTC
@@ -151,7 +152,14 @@ export async function ClassAnswers({
               </p>
               <p>The date and time apply to the first answer only. This practice earns no grade.</p>
               <EvidenceRows
-                key={JSON.stringify([assignment, page.classId, cursor, student, attemptNumber])}
+                key={JSON.stringify([
+                  assignment,
+                  page.classId,
+                  cursor,
+                  student,
+                  username,
+                  attemptNumber,
+                ])}
                 label="IM1 practice row"
                 className="block w-full select-all rounded-panel border p-2 font-mono text-sm"
                 rows={3}
