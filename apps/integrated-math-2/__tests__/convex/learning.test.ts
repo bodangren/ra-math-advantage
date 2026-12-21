@@ -532,6 +532,67 @@ it("accepts printed minus signs and rejects a stale retry or contradictory compl
   );
   expect((await t.rows())[0].checkpoint).toBeUndefined();
 });
+it("restores the last verified miss when later scores disagree with the saved answers", async () => {
+  const t = await checkpoint("module-12-lesson-5");
+  const miss = await t.submit("3");
+  const history = t.tables.activity_submissions;
+  history[0]._creationTime = 1;
+  await t.submit("9", "wrong-success");
+  history[1]._creationTime = 2;
+  const success = history[1].submissionData as { parts: { isCorrect: boolean }[] };
+  success.parts[0].isCorrect = false;
+  const review = async () => (await t.read()).phases[1].sections[0].review;
+  expect(await review()).toEqual(miss.review);
+  expect(await t.submit("3")).toEqual(miss);
+  await t.submit("6", "wrong-miss");
+  history[2]._creationTime = 3;
+  const error = history[2].submissionData as { answers: { response: string } };
+  error.answers.response = "9";
+  expect(await review()).toEqual(miss.review);
+  expect(await t.submit("3")).toEqual(miss);
+  const [badMiss, badSuccess, original] = await t.rows();
+  expect(badMiss).toMatchObject({ unverifiedCheckpoint: true });
+  expect(badSuccess).toMatchObject({ unverifiedCheckpoint: true });
+  expect(original.checkpoint?.guidance).toBeTruthy();
+  await t.submit("9", "correct");
+  history[3]._creationTime = 4;
+  expect(await review()).toBeUndefined();
+  expect((await t.submit("3")).review).toBeUndefined();
+  expect(history).toHaveLength(4);
+});
+
+it("uses attempt order when the verified scores share a creation time", async () => {
+  const t = await checkpoint("module-7-lesson-2");
+  await t.submit("1/6", "first");
+  const miss = await t.submit("1/3");
+  const history = t.tables.activity_submissions;
+  history[0]._creationTime = history[1]._creationTime = 1;
+  expect((await t.read()).phases[1].sections[0].review).toEqual(miss.review);
+  expect(await t.submit("1/3")).toEqual(miss);
+  await t.submit("2/12", "third");
+  history[2]._creationTime = 1;
+  expect((await t.read()).phases[1].sections[0].review).toBeUndefined();
+  expect((await t.submit("1/3")).review).toBeUndefined();
+});
+
+it("does not restore a stale miss when later valid work may lie beyond the review limit", async () => {
+  const t = await checkpoint("module-7-lesson-2");
+  await t.submit("1/3");
+  await t.submit("1/6", "correct");
+  const history = t.tables.activity_submissions;
+  history[0]._creationTime = 1;
+  history[1]._creationTime = 2;
+  for (let i = 0; i < 10; i++) {
+    await t.submit("1/6", "bad-" + i);
+    history[i + 2]._creationTime = i + 3;
+    history[i + 2].gradedAt = undefined;
+  }
+  expect((await t.read()).phases[1].sections[0].review).toBeUndefined();
+  expect((await t.submit("1/3")).review).toBeUndefined();
+  const miss = await t.submit("1/4", "new");
+  history[12]._creationTime = 13;
+  expect((await t.read()).phases[1].sections[0].review).toEqual(miss.review);
+});
 it("accepts a correct choice ID for a published assessment with no numeric review", async () => {
   const t = await checkpoint("module-7-lesson-2");
   await t.db.patch(t.activity, {

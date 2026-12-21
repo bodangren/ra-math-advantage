@@ -181,6 +181,7 @@ const reviewValidator = v.optional(
 function studentReview({ title, source, step, retry }: NonNullable<ReturnType<typeof checkpoint>>) {
   return { title, source, step, retry };
 }
+const checkpointHistoryLimit = 10;
 async function latestMiss(
   ctx: Pick<QueryCtx, "db">,
   userId: Id<"profiles">,
@@ -188,8 +189,8 @@ async function latestMiss(
   phaseId: Id<"phase_versions">,
   lessonId: Id<"lessons">,
 ) {
-  // The score precedes creation time in this index. Compare the last record for each score.
-  const latest = (score: 0 | 1) =>
+  // The index orders each score separately. Ignore records that fail the saved answer check.
+  const recent = (score: 0 | 1) =>
     ctx.db
       .query("activity_submissions")
       .withIndex("by_user_activity_phase_score", (q) =>
@@ -201,11 +202,25 @@ async function latestMiss(
           .eq("maxScore", 1),
       )
       .order("desc")
-      .first();
-  const [miss, correct] = await Promise.all([latest(0), latest(1)]);
-  return miss &&
-    (!correct || miss._creationTime > correct._creationTime) &&
-    recordedCheckpoint(miss, lessonId, activity)
+      .take(checkpointHistoryLimit);
+  const [misses, successes] = await Promise.all([recent(0), recent(1)]);
+  const verified = (row: Doc<"activity_submissions">) =>
+    recordedCheckpoint(row, lessonId, activity);
+  const miss = misses.find(verified);
+  if (!miss) return null;
+  const correct = successes.find(verified);
+  if (!correct) {
+    // An older, unseen success could still follow the miss if the search reached its limit.
+    if (
+      successes.length === checkpointHistoryLimit &&
+      successes[checkpointHistoryLimit - 1]._creationTime >= miss._creationTime
+    )
+      return null;
+    return miss;
+  }
+  return miss._creationTime > correct._creationTime ||
+    (miss._creationTime === correct._creationTime &&
+      miss.submissionData.attemptNumber > correct.submissionData.attemptNumber)
     ? miss
     : null;
 }
@@ -348,7 +363,7 @@ export const completePhase = internalMutation({
             .eq("maxScore", 1),
         )
         .order("desc")
-        .take(phase.phaseType === "assessment" ? 10 : 1);
+        .take(phase.phaseType === "assessment" ? checkpointHistoryLimit : 1);
       if (!correct.length) throw new ConvexError("complete_practice");
       if (phase.phaseType === "assessment") {
         const activity = await ctx.db.get(activityId);
