@@ -1,0 +1,265 @@
+import { numericAnswer } from "@math-platform/practice-core";
+import type { Doc, Id } from "./_generated/dataModel";
+import type { QueryCtx, MutationCtx } from "./_generated/server";
+import { sameActivityJson } from "./activities";
+import { changeTransfer } from "../lib/practice/change-transfer";
+import { polynomialsTransfer } from "../lib/practice/polynomials-transfer";
+import { ratesTransfer } from "../lib/practice/rates-transfer";
+import type {
+  TransferTask,
+  TransferResult,
+  TransferReview,
+} from "../lib/practice/transfer-question";
+import change from "../curriculum/skill-checks/change.json";
+import rates from "../curriculum/skill-checks/rates.json";
+import polynomials from "../curriculum/skill-checks/polynomials.json";
+
+// Reuse the written checks' exact node and lesson. No teacher content leaves the server.
+const skills = Object.entries({ ...change, ...rates, ...polynomials }).map(
+  ([nodeId, { row, title, lesson }]) => ({
+    nodeId,
+    row,
+    title,
+    topic: lesson.slice(6),
+  }),
+);
+type Skill = (typeof skills)[number];
+const stableId = (skill: Skill) => skill.nodeId + ".transfer.v1";
+const componentKey = "precalculus-transfer";
+function expected(skill: Skill) {
+  return {
+    stableActivityId: stableId(skill),
+    componentKey,
+    displayName: skill.title,
+    props: { nodeId: skill.nodeId, row: skill.row, mode: "independent_practice" },
+    gradingConfig: { generatorKey: stableId(skill) },
+  };
+}
+
+async function activity(ctx: QueryCtx, skill: Skill) {
+  const row = await ctx.db
+    .query("activities")
+    .withIndex("by_stable_activity_id", (q) => q.eq("stableActivityId", stableId(skill)))
+    .unique();
+  if (!row) return null;
+  const fields = expected(skill);
+  return row.componentKey === componentKey &&
+    sameActivityJson(row.props, fields.props) &&
+    sameActivityJson(row.gradingConfig, fields.gradingConfig)
+    ? row
+    : false;
+}
+
+export async function seedTransfer(ctx: MutationCtx) {
+  let created = 0;
+  for (const skill of skills) {
+    const existing = await activity(ctx, skill);
+    if (existing === false) throw new Error("Check the transfer activity for " + skill.title);
+    if (existing) continue;
+    const now = Date.now();
+    await ctx.db.insert("activities", {
+      ...expected(skill),
+      approval: { status: "unreviewed" },
+      createdAt: now,
+      updatedAt: now,
+    });
+    created++;
+  }
+  return created;
+}
+async function available(ctx: QueryCtx, skill: Skill) {
+  const item = await activity(ctx, skill);
+  return item && item.approval?.status !== "rejected" && item.approval?.status !== "needs_changes"
+    ? item
+    : null;
+}
+export async function transferLinks(ctx: QueryCtx, topic: string) {
+  const links = [];
+  for (const skill of skills) {
+    if (skill.topic === topic && (await available(ctx, skill)))
+      links.push({ row: skill.row, title: skill.title });
+  }
+  return links.sort((a, b) => a.row - b.row);
+}
+export function transferTask(row: number, attempt: number) {
+  const seed = (attempt - 1) % 12;
+  const task =
+    changeTransfer(row, seed) ?? ratesTransfer(row, seed) ?? polynomialsTransfer(row, seed);
+  if (!task) throw new Error("Unknown transfer question");
+  return task;
+}
+
+function result(saved: Doc<"activity_submissions">): TransferResult {
+  return {
+    attempt: saved.attemptOrdinal!,
+    score: saved.score!,
+    maxScore: saved.maxScore!,
+    feedback: saved.feedback!,
+  };
+}
+
+export async function transferState(ctx: QueryCtx, learnerId: Id<"profiles">, row: number) {
+  const skill = skills.find((s) => s.row === row);
+  if (!skill) return null;
+  const item = await available(ctx, skill);
+  if (!item) return null;
+  const last = await ctx.db
+    .query("activity_submissions")
+    .withIndex("by_user_and_activity_and_attempt_ordinal", (q) =>
+      q.eq("userId", learnerId).eq("activityId", item._id),
+    )
+    .order("desc")
+    .first();
+  if (
+    last &&
+    (last.stableActivityId !== stableId(skill) ||
+      !Number.isSafeInteger(last.attemptOrdinal) ||
+      !(last.attemptOrdinal! > 0))
+  )
+    return null;
+  const attempt = (last?.attemptOrdinal ?? 0) + 1;
+  return { skill, item, last, attempt };
+}
+type State = NonNullable<Awaited<ReturnType<typeof transferState>>>;
+// One-based links to the existing prerequisite practice within each topic.
+const reviewStep: Record<number, number> = {
+  856: 1,
+  857: 2,
+  858: 1,
+  859: 3,
+  860: 1,
+  861: 4,
+  862: 6,
+  863: 5,
+  864: 1,
+  865: 2,
+  866: 5,
+  867: 2,
+  868: 1,
+  640: 3,
+  870: 2,
+  872: 1,
+  760: 3,
+  874: 1,
+};
+
+export function transferReview(
+  submission: Doc<"activity_submissions">,
+): TransferReview | undefined {
+  if (!submission.stableActivityId?.endsWith(".transfer.v1")) return;
+  const skill = skills.find((s) => stableId(s) === submission.stableActivityId);
+  const attempt = submission.attemptOrdinal;
+  if (!skill || !attempt || !Number.isSafeInteger(attempt) || attempt < 1) return;
+  const question = transferTask(skill.row, attempt);
+  const saved = submission.submissionData?.parts;
+  if (
+    !Array.isArray(saved) ||
+    saved.length !== question.parts.length ||
+    !question.parts.every(
+      (p, i) =>
+        saved[i]?.partId === p.id &&
+        typeof saved[i].isCorrect === "boolean" &&
+        typeof saved[i].rawAnswer === "string",
+    )
+  )
+    return;
+  return {
+    title: skill.title,
+    attempt,
+    prompt:
+      question.prompt +
+      (question.points
+        ? " " + question.points.map((p) => "(" + p.join(", ") + ")").join(", ")
+        : ""),
+    parts: question.parts.map(({ label }, i) => ({
+      label,
+      rawAnswer: saved[i].rawAnswer,
+      isCorrect: saved[i].isCorrect,
+    })),
+  };
+}
+
+export function studentTask({ skill, attempt, last }: State): TransferTask {
+  const { prompt, points, parts } = transferTask(skill.row, attempt);
+  return {
+    ...skill,
+    review: reviewStep[skill.row],
+    attempt,
+    prompt,
+    ...(points ? { points } : {}),
+    parts: parts.map(({ id, label, choices }) => ({ id, label, ...(choices ? { choices } : {}) })),
+    last: last ? result(last) : null,
+  };
+}
+// Inputs have already passed numericAnswer. Compare decimals before floating-point rounding.
+function exactAmount(text: string, expected: number) {
+  function decimal(raw: string) {
+    const [whole, digits = ""] = raw.trim().split(".");
+    return [BigInt(whole + digits), BigInt("1" + "0".repeat(digits.length))];
+  }
+  const [top, bottom = "1"] = text.replaceAll("−", "-").split("/");
+  const [a, b] = decimal(top);
+  const [c, d] = decimal(bottom);
+  const [x, y] = decimal(String(expected));
+  return a * d * y === b * c * x;
+}
+
+export async function saveTransfer(
+  ctx: MutationCtx,
+  state: State,
+  learnerId: Id<"profiles">,
+  attempt: number,
+  answers: Record<string, string>,
+) {
+  const { skill, item, last } = state;
+  if (attempt !== state.attempt) {
+    return last &&
+      attempt === last.attemptOrdinal &&
+      sameActivityJson(answers, last.submissionData.answers)
+      ? result(last)
+      : null;
+  }
+  const question = transferTask(skill.row, attempt);
+  if (Object.keys(answers).length !== question.parts.length) return null;
+  const parts = [];
+  const missed: string[] = [];
+  for (const part of question.parts) {
+    const rawAnswer = answers[part.id];
+    if (typeof rawAnswer !== "string" || rawAnswer.length > 240 || !rawAnswer.trim()) return null;
+    const value = part.choices ? rawAnswer : numericAnswer(rawAnswer);
+    if (value === undefined || (part.choices && !part.choices.includes(rawAnswer))) return null;
+    const isCorrect =
+      typeof part.answer === "number" ? exactAmount(rawAnswer, part.answer) : value === part.answer;
+    if (!isCorrect) missed.push(part.label + " — " + part.feedback);
+    parts.push({ partId: part.id, rawAnswer, isCorrect, score: Number(isCorrect), maxScore: 1 });
+  }
+  const now = Date.now();
+  const stableActivityId = stableId(skill);
+  const grade = {
+    maxScore: parts.length,
+    score: parts.length - missed.length,
+    feedback: missed.length ? missed.join("\n") : "All parts are correct.",
+  };
+  await ctx.db.insert("activity_submissions", {
+    userId: learnerId,
+    activityId: item._id,
+    stableActivityId,
+    attemptOrdinal: attempt,
+    submissionData: {
+      contractVersion: "practice.v1",
+      activityId: stableActivityId,
+      mode: "independent_practice",
+      status: "submitted",
+      attemptNumber: attempt,
+      submittedAt: new Date(now).toISOString(),
+      answers,
+      parts,
+    },
+    ...grade,
+    submittedAt: now,
+    gradedAt: now,
+    createdAt: now,
+    updatedAt: now,
+  });
+  return { attempt, ...grade };
+}

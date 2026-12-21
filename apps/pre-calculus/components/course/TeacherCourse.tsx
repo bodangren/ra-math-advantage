@@ -1,4 +1,5 @@
 "use client";
+import type { TransferReview } from "@/lib/practice/transfer-question";
 import { formBLabel } from "@/lib/practice/independent-form";
 import { useState } from "react";
 import Link from "next/link";
@@ -40,6 +41,7 @@ type Student = {
     feedback?: string;
     stableActivityId?: string;
     alternate?: true;
+    transferReview?: TransferReview;
     submittedAt: number;
     topic11TeacherConfirmed?: boolean;
     dashboardIntroduction?: {
@@ -350,6 +352,34 @@ function PracticeResults({ student }: { student: Student }) {
                   name: className,
                 }))}
               />
+            </li>
+          );
+        }
+        const transfer = s.transferReview;
+        if (transfer && s.stableActivityId?.endsWith(".transfer.v1")) {
+          const skill = s.stableActivityId.slice(0, -".transfer.v1".length);
+          return (
+            <li key={s._id} className="space-y-2">
+              <strong>
+                {transfer.title} · Attempt {transfer.attempt} · {s.score}/{s.maxScore}
+              </strong>
+              <p>Practice only. This score gives no mastery credit.</p>
+              <p>{transfer.prompt}</p>
+              <ul>
+                {transfer.parts.map(({ label, rawAnswer, isCorrect }) => (
+                  <li key={label}>
+                    {label} · {rawAnswer} · {isCorrect ? "Correct" : "Check"}
+                  </li>
+                ))}
+              </ul>
+              <p className="whitespace-pre-line">{s.feedback}</p>
+              <Link
+                href={"/teacher/assessments?skill=" + skill}
+                className="underline block my-2"
+                prefetch={false}
+              >
+                Open written checks for this skill
+              </Link>
             </li>
           );
         }

@@ -1,4 +1,11 @@
-import { dashboardIntroduction, hasActiveCredential } from "./dashboardIntroduction";
+import {
+  transferReview,
+  saveTransfer,
+  studentTask,
+  transferState,
+  transferLinks,
+} from "./transferPractice";
+import { activeProfile, dashboardIntroduction, hasActiveCredential } from "./dashboardIntroduction";
 import {
   paginationOptsValidator,
   paginationResultValidator,
@@ -389,6 +396,7 @@ export const getLesson = internalQuery({
       title: version.title ?? lesson.title,
       topic: `${unit}.${topic}`,
       version: version.version,
+      transferChecks: await transferLinks(ctx, `${unit}.${topic}`),
       phases: await Promise.all(
         phases.map(async (phase) => ({
           ...phase,
@@ -713,8 +721,10 @@ export const getTeacherData = internalQuery({
               submission,
               now,
             );
+            const review = transferReview(submission);
             return {
               ...submission,
+              ...(review ? { transferReview: review } : {}),
               ...(introduction
                 ? {
                     dashboardIntroduction: {
@@ -970,5 +980,32 @@ export const recordCompetency = internalMutation({
         lastUpdated: now,
       });
     return null;
+  },
+});
+
+async function currentTransfer(ctx: QueryCtx, learnerId: Id<"profiles">, row: number) {
+  if (!(await activeProfile(ctx, learnerId, "student"))) return null;
+  const state = await transferState(ctx, learnerId, row);
+  if (!state) return null;
+  const topic = Number(state.skill.topic.split(".")[1]);
+  const lesson = await ctx.db
+    .query("lessons")
+    .withIndex("by_unit_and_order", (q) => q.eq("unitNumber", 1).eq("orderIndex", topic))
+    .unique();
+  return lesson && (await publishedVersion(ctx, lesson._id)) ? state : null;
+}
+const transferArgs = { learnerId: v.id("profiles"), row: v.number() };
+export const getTransferPractice = internalQuery({
+  args: transferArgs,
+  handler: async (ctx, { learnerId, row }) => {
+    const state = await currentTransfer(ctx, learnerId, row);
+    return state ? studentTask(state) : null;
+  },
+});
+export const submitTransferPractice = internalMutation({
+  args: { ...transferArgs, attempt: v.number(), answers: v.record(v.string(), v.string()) },
+  handler: async (ctx, { learnerId, row, attempt, answers }) => {
+    const state = await currentTransfer(ctx, learnerId, row);
+    return state ? saveTransfer(ctx, state, learnerId, attempt, answers) : null;
   },
 });

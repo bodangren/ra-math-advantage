@@ -82,7 +82,11 @@ export function hasActiveCredential(
   );
 }
 
-async function activeProfile(ctx: QueryCtx, id: Id<"profiles">, role: "teacher" | "student") {
+export async function activeProfile(
+  ctx: QueryCtx,
+  id: Id<"profiles">,
+  role: "teacher" | "student",
+) {
   const profile = await ctx.db.get("profiles", id);
   if (!profile || profile.role !== role) return null;
   const credentials = await ctx.db

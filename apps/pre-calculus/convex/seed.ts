@@ -1,7 +1,10 @@
+import { seedTransfer } from "./transferPractice";
 import { internalAction, internalMutation, type ActionCtx } from "./_generated/server";
 import { v } from "convex/values";
 import { makeFunctionReference } from "convex/server";
 import topicIndex from "../curriculum/source/college-board/ced-topic-index.json";
+
+export const seedTransferPractice = internalMutation({ args: {}, handler: seedTransfer });
 
 export const seedUnits = internalMutation({
   args: {},
@@ -577,6 +580,7 @@ export const seedAll = internalAction({
         {},
       ),
     );
+    await ctx.runMutation(makeFunctionReference<"mutation">("seed:seedTransferPractice"), {});
     const lessonStandards = await ctx.runMutation(
       makeFunctionReference<"mutation">("seed/seed_lesson_standards:seedLessonStandards"),
       {},

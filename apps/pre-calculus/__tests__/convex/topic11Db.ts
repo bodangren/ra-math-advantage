@@ -149,7 +149,7 @@ export function topic11Db() {
     };
     return {
       withIndex: (_name: string, configure: (value: typeof index) => unknown) => {
-        configure(index);
+        configure?.(index);
         return result;
       },
     };

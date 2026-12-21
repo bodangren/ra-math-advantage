@@ -54,7 +54,12 @@ export default async function LessonPage({ params }: { params: Promise<{ topic: 
       learnerId: claims.sub,
       unit,
       topic: number,
-    }) as Promise<{ title: string; version: number; phases: Phase[] } | null>,
+    }) as Promise<{
+      title: string;
+      version: number;
+      phases: Phase[];
+      transferChecks?: { row: number; title: string }[];
+    } | null>,
     selectedTopic
       ? fetchInternalQuery(internal.activities.getApprovedTopic11WorkedSource, {})
       : Promise.resolve(null),
@@ -116,6 +121,30 @@ export default async function LessonPage({ params }: { params: Promise<{ topic: 
         recommendation={recommendation}
         returnId={lessonAnchor}
       />
+      {!!lesson.transferChecks?.length && (
+        <nav id="independent-checks" aria-label="Independent skill checks" className="my-6">
+          <h2>Independent skill checks</h2>
+          <p>
+            Try a new problem without help. Your teacher can see the result. This practice gives no
+            mastery credit. Each check opens in a new tab.
+          </p>
+          <ul className="mt-3 space-y-2">
+            {lesson.transferChecks.map(({ row, title }) => (
+              <li key={row}>
+                <Link
+                  className="underline"
+                  prefetch={false}
+                  target="_blank"
+                  rel="noopener"
+                  href={`/student/lessons/${id}/checks/${row}`}
+                >
+                  {title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
       {tangentLessonAnchor && <Topic38TangentSelfCheck lessonAnchor={tangentLessonAnchor} />}
       <nav
         id={lessonAnchor}

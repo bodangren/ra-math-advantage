@@ -389,3 +389,25 @@ it("routes a missed Independent score and a later successful score to their exac
   expect(links[1]).toHaveAttribute("href", "/teacher/assessments?skill=" + graph);
   expect(links[1].closest("li")).toHaveTextContent("Feedback 30");
 });
+
+it("isolates the second problem family and gives teachers the exact missed step", () => {
+  const submission = {
+    ...attempt(table, 100, 1, 2, "transfer.v1"),
+    transferReview: {
+      title: "Rates over unequal intervals",
+      prompt: "Compare rates.",
+      attempt: 2,
+      parts: [
+        { label: "First rate", rawAnswer: "4", isCorrect: true },
+        { label: "Second rate", rawAnswer: "2", isCorrect: false },
+      ],
+    },
+  };
+  show([submission]);
+  expect(screen.getByText(/Rates over unequal intervals/)).toBeTruthy();
+  expect(screen.getByText(/Second rate.*2.*Check/)).toBeTruthy();
+  expect(screen.getByText(/First rate.*4.*Correct/)).toBeTruthy();
+  expect(
+    screen.getByRole("link", { name: "Open written checks for this skill" }).getAttribute("href"),
+  ).toBe("/teacher/assessments?skill=" + table);
+});
