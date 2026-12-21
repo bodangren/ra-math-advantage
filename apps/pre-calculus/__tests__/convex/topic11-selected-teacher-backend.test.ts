@@ -240,6 +240,7 @@ import {
   submitPrecalculusLearningEvidenceHandler,
   submitTopic11TeacherSubmission,
 } from "@/convex/learningEvidence";
+import { getTeacherData } from "@/convex/course";
 import { PRECALCULUS_TOPIC_11_SOURCE_COMPONENT_KEY } from "@/lib/learning-evidence/precalc-pilot";
 import { evaluateLearningEvidenceV1 } from "@math-platform/practice-core";
 const S = `${N}.worked_example`,
@@ -323,6 +324,8 @@ function db() {
         gradingConfig: { variantSeed: 0 },
       },
     ],
+    student_competency: [],
+    competency_standards: [],
     activity_submissions: [],
     learning_evidence: [],
     learning_evidence_receipts: [],
@@ -362,7 +365,7 @@ function db() {
         order: (x: string) => ((dir = x), z),
         take: async (limit: number) => a.slice(0, limit),
       };
-      return { withIndex: (_n: string, f: any) => (f(q), z) };
+      return { withIndex: (_n: string, f: any) => (f?.(q), z) };
     },
   };
   return { ctx: { db: d }, r };
@@ -390,6 +393,10 @@ describe("trusted Topic 1.1 teacher flow", () => {
     const { ctx, r } = db(),
       m = await h(createTopic11DailySubmission)(ctx, ack);
     expect(r.learning_evidence).toHaveLength(0);
+    const confirmed = async () =>
+      (await h(getTeacherData)(ctx, { teacherId: "t" })).students[0].submissions[0]
+        .topic11TeacherConfirmed;
+    expect(await confirmed()).toBe(false);
     const a = {
       teacherId: "t",
       learnerId: "s",
@@ -404,6 +411,7 @@ describe("trusted Topic 1.1 teacher flow", () => {
       delivery: "replay",
     });
     expect(r.learning_evidence).toHaveLength(1);
+    expect(await confirmed()).toBe(true);
     expect(r.learning_evidence[0]).toMatchObject({
       origin: "teacher_led",
       mode: "teaching",

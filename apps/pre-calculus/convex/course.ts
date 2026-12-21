@@ -15,10 +15,6 @@ import type { Doc, Id } from "./_generated/dataModel";
 import { rationalReview } from "./schema";
 import { lesson1_8Version, topic18IndependentMarkdown } from "./seed/seed_lesson_1_8";
 import {
-  PRECALCULUS_PILOT_NODE_ID,
-  PRECALCULUS_TOPIC_11_SOURCE_ACTIVITY_ID,
-} from "../lib/learning-evidence/precalc-pilot";
-import {
   getApprovedTopic11WorkedSourceHandler,
   hasCurrentTopic11Source,
   isStoredTopic11Acknowledgement,
@@ -52,6 +48,26 @@ function hasActiveCredential(
     credential?.username === profile.username &&
     credential?.role === profile.role &&
     credential?.organizationId === profile.organizationId
+  );
+}
+
+async function hasTopic11TeacherConfirmation(
+  ctx: QueryCtx,
+  submission: Doc<"activity_submissions">,
+) {
+  // Teacher confirmations store the acknowledgement ID in the request key.
+  const confirmation = await ctx.db
+    .query("learning_evidence")
+    .withIndex("by_learner_and_idempotency_key", (query) =>
+      query
+        .eq("learnerId", submission.userId)
+        .eq("idempotencyKey", `precalc:teacher-led:submission:${String(submission._id)}`),
+    )
+    .unique();
+  return (
+    confirmation !== null &&
+    (confirmation.submissionId === undefined || confirmation.submissionId === submission._id) &&
+    isTopic11TeacherConfirmationForSubmission(confirmation, submission)
   );
 }
 
@@ -160,16 +176,7 @@ export async function getTopic11TeacherCandidatesHandler(
         !(await hasCurrentTopic11Source(ctx, lesson._id, source.activityId, submission.submittedAt))
       )
         continue;
-      const confirmation = await ctx.db
-        .query("learning_evidence")
-        .withIndex("by_learner_and_idempotency_key", (query) =>
-          query
-            .eq("learnerId", learnerId)
-            .eq("idempotencyKey", `precalc:teacher-led:submission:${String(submission._id)}`),
-        )
-        .unique();
-      if (confirmation && isTopic11TeacherConfirmationForSubmission(confirmation, submission))
-        continue;
+      if (await hasTopic11TeacherConfirmation(ctx, submission)) continue;
       const classChoices = classContexts.flatMap(({ classroom, enrollments, assignments }) => {
         const enrollment = enrollments.filter((row) => row.studentId === learnerId);
         return enrollment.length === 1 &&
@@ -695,6 +702,7 @@ export const getTeacherData = internalQuery({
   returns: v.any(),
   handler: async (ctx, { teacherId }) => {
     const { classes, enrollments } = await roster(ctx, teacherId);
+    const now = Date.now();
     const studentIds = [...new Set(enrollments.map((e) => e.studentId))];
     const students = await Promise.all(
       studentIds.map(async (id) => {
@@ -709,26 +717,12 @@ export const getTeacherData = internalQuery({
           .withIndex("by_student", (q) => q.eq("studentId", id))
           .take(100);
         const submissionsWithTeacherState = await Promise.all(
-          submissions.map(async (submission) => {
-            const evidence =
-              submission.stableActivityId === PRECALCULUS_TOPIC_11_SOURCE_ACTIVITY_ID
-                ? await ctx.db
-                    .query("learning_evidence")
-                    .withIndex("by_learner_and_submission_id", (q) =>
-                      q.eq("learnerId", id).eq("submissionId", submission._id),
-                    )
-                    .take(2)
-                : [];
-            return {
-              ...submission,
-              topic11TeacherConfirmed: evidence.some(
-                (row) =>
-                  row.nodeId === PRECALCULUS_PILOT_NODE_ID &&
-                  row.activityId === PRECALCULUS_TOPIC_11_SOURCE_ACTIVITY_ID &&
-                  row.origin === "teacher_led",
-              ),
-            };
-          }),
+          submissions.map(async (submission) => ({
+            ...submission,
+            topic11TeacherConfirmed:
+              isStoredTopic11Acknowledgement(submission, id, submission.activityId, now) &&
+              (await hasTopic11TeacherConfirmation(ctx, submission)),
+          })),
         );
         return {
           id,

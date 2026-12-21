@@ -13,7 +13,23 @@ const handler = Reflect.get(getTeacherData as object, "_handler") as (
   students: Array<{ submissions: Array<{ _id: string; topic11TeacherConfirmed: boolean }> }>;
 }>;
 
-function context() {
+function context(evidence: Record<string, unknown> = {}, submission: Record<string, unknown> = {}) {
+  const acknowledgement = {
+    userId: "student",
+    activityId: "source",
+    stableActivityId: PRECALCULUS_TOPIC_11_SOURCE_ACTIVITY_ID,
+    masteryContractVersion: "learning-evidence.v1",
+    attemptOrdinal: 1,
+    submittedAt: 50,
+    submissionData: {
+      contractVersion: "practice.v1",
+      activityId: PRECALCULUS_TOPIC_11_SOURCE_ACTIVITY_ID,
+      mode: "worked_example",
+      status: "submitted",
+      answers: {},
+      parts: [],
+    },
+  };
   const tables: Record<string, Array<Record<string, unknown> & { _id: string }>> = {
     profiles: [
       { _id: "teacher", role: "teacher" },
@@ -25,16 +41,8 @@ function context() {
     ],
     lesson_responses: [],
     activity_submissions: [
-      {
-        _id: "confirmed",
-        userId: "student",
-        stableActivityId: PRECALCULUS_TOPIC_11_SOURCE_ACTIVITY_ID,
-      },
-      {
-        _id: "wrong-node",
-        userId: "student",
-        stableActivityId: PRECALCULUS_TOPIC_11_SOURCE_ACTIVITY_ID,
-      },
+      { _id: "confirmed", ...acknowledgement, ...submission },
+      { _id: "wrong-node", ...acknowledgement },
       { _id: "independent", userId: "student", stableActivityId: "independent" },
     ],
     learning_evidence: [
@@ -49,15 +57,22 @@ function context() {
       {
         _id: "evidence-confirmed",
         learnerId: "student",
-        submissionId: "confirmed",
+        idempotencyKey: "precalc:teacher-led:submission:confirmed",
+        mode: "teaching",
+        occurredAt: 50,
+        attemptOrdinal: 1,
         nodeId: PRECALCULUS_PILOT_NODE_ID,
         activityId: PRECALCULUS_TOPIC_11_SOURCE_ACTIVITY_ID,
         origin: "teacher_led",
+        ...evidence,
       },
       {
         _id: "evidence-wrong",
         learnerId: "student",
-        submissionId: "wrong-node",
+        idempotencyKey: "precalc:teacher-led:submission:wrong-node",
+        mode: "teaching",
+        occurredAt: 50,
+        attemptOrdinal: 1,
         nodeId: "another-node",
         activityId: PRECALCULUS_TOPIC_11_SOURCE_ACTIVITY_ID,
         origin: "teacher_led",
@@ -107,4 +122,26 @@ it("projects durable Topic 1.1 teacher confirmation only for exact stored eviden
     expect.objectContaining({ _id: "wrong-node", topic11TeacherConfirmed: false }),
     expect.objectContaining({ _id: "independent", topic11TeacherConfirmed: false }),
   ]);
+});
+
+it.each([
+  { learnerId: "other" },
+  { submissionId: "other" },
+  { idempotencyKey: "precalc:teacher-led:submission:other" },
+  { mode: "worked_example" },
+  { origin: "mastery_advantage" },
+  { attemptOrdinal: 2 },
+  { occurredAt: 51 },
+  { activityId: "another-source" },
+  { gradedEvidence: { isCorrect: true, score: 1, maxScore: 1 } },
+])("rejects mismatched teacher evidence %o even with a submission link", async (damage) => {
+  const result = await handler(context({ submissionId: "confirmed", ...damage }), {
+    teacherId: "teacher",
+  });
+  expect(result.students[0]!.submissions[0]!.topic11TeacherConfirmed).toBe(false);
+});
+
+it("rejects graded work in place of an acknowledgement", async () => {
+  const result = await handler(context({}, { score: 1 }), { teacherId: "teacher" });
+  expect(result.students[0]!.submissions[0]!.topic11TeacherConfirmed).toBe(false);
 });

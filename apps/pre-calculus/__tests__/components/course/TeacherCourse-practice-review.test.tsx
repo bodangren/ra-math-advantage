@@ -188,3 +188,65 @@ it("excludes worked examples, other skills, inexact IDs and invalid or full scor
   );
   expect(screen.queryByText(/Check one possible earlier step/)).toBeNull();
 });
+
+it("keeps an Independent miss after full Guided work until a full Independent answer", () => {
+  show(
+    [attempt(degree, 20, 1, 1), attempt(degree, 10, 0, 1, "independent_practice")],
+    [attempt(ends, 11, 11, 12, "independent_practice"), attempt(ends, 21, 12, 12)],
+    [
+      attempt(degree, 12, 0, 1, "independent_practice"),
+      attempt(degree, 22, 1, 1),
+      attempt(degree, 32, 1, 1, "independent_practice"),
+      attempt(degree, 42, 1, 1),
+    ],
+    [attempt(table, 13, 0, 1), attempt(table, 23, 1, 1)],
+  );
+  const prompts = screen.getAllByText(/Check one possible earlier step/);
+  expect(prompts).toHaveLength(2);
+  expect(prompts[0].closest("li")).toHaveTextContent("0/1 Feedback 10");
+  expect(prompts[1].closest("li")).toHaveTextContent("11/12 Feedback 11");
+});
+
+it("does not restore a stale Independent miss through an unclear result", () => {
+  const first = attempt(degree, 1, 0, 1, "independent_practice");
+  const guided = attempt(degree, 4, 1, 1);
+  const tie = attempt(degree, 3, 0, 1, "independent_practice");
+  show(
+    [first, attempt(degree, 3, 0, 2, "independent_practice"), guided],
+    [first, attempt(degree, 3, undefined, 1, "independent_practice"), guided],
+    [first, tie, { ...tie, _id: "conflict", score: 1 }, guided],
+    [first, attempt(degree, 3, 0, 1, "independent_practice"), attempt(degree, 3, 1, 1)],
+    [first, attempt(degree, 3, 2, 2)],
+    [first, attempt(degree, Number.NaN, 0, 1, "independent_practice"), guided],
+  );
+  expect(screen.queryByText(/Check one possible earlier step/)).toBeNull();
+});
+
+it.each(["guided_practice", "independent_practice"])(
+  "limits a full %s degree score to the number and requests separate evidence",
+  (mode) => {
+    show([attempt(degree, 4, 0, 1, mode), attempt(degree, 5, 1, 1, mode)]);
+    const note = screen.getByText(/This score checks only the least degree/);
+    expect(note.closest("li")).toHaveTextContent("1/1 Feedback 5");
+    expect(note).toHaveTextContent("Topic 1.5 Independent Practice, Problem 2");
+    expect(note).toHaveTextContent(/both conjugates/);
+    expect(note).toHaveTextContent(/multiplicities/);
+    expect(note).toHaveTextContent(/separate written response/);
+    expect(note).toHaveTextContent(/complete factorization/);
+    expect(note).toHaveTextContent(/four linear factors/);
+    expect(screen.queryByText(/Check one possible earlier step/)).toBeNull();
+  },
+);
+
+it("shows the degree limit for an incomplete score without attaching it to another task", () => {
+  show(
+    [attempt(degree, 1, 0, 1)],
+    [attempt(zeros, 2, 2, 2)],
+    [attempt(degree, 3, 1, 1, "worked_example")],
+    [attempt(degree, 4, 0, 1), attempt(degree, 5, 2, 2)],
+    [attempt(degree, 6, 1, 1), attempt(degree, 6, 0, 1, "independent_practice")],
+  );
+  const note = screen.getByText(/This score checks only the least degree/);
+  expect(note.closest("li")).toHaveTextContent("0/1 Feedback 1");
+  expect(note.closest("li")).toHaveTextContent("Check one possible earlier step");
+});

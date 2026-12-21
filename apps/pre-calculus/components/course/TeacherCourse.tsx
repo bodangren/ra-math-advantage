@@ -260,8 +260,27 @@ function PracticeReview({ check }: { check: LessonCheck }) {
   );
 }
 
+type PracticeAttempt = Student["submissions"][number];
+
+function latestScoredAttempt(attempts: PracticeAttempt[], max: number) {
+  const time = Math.max(...attempts.map((s) => s.submittedAt));
+  const latest = attempts.filter((s) => s.submittedAt === time);
+  if (latest.length !== 1) return;
+  const [attempt] = latest;
+  const { score, maxScore } = attempt;
+  if (
+    maxScore === max &&
+    score !== undefined &&
+    Number.isSafeInteger(score) &&
+    score >= 0 &&
+    score <= max
+  )
+    return attempt;
+}
+
 function PracticeResults({ submissions }: Pick<Student, "submissions">) {
-  const reviews = new Map<Student["submissions"][number], LessonCheck>();
+  const reviews = new Map<PracticeAttempt, LessonCheck>();
+  let degreeResult: PracticeAttempt | undefined;
   for (const [node, max, check] of [
     [PRECALCULUS_TOPIC_12_NODE_ID, 1, lessonChecks["1.2"][0]],
     [PRECALCULUS_TOPIC_12_GRAPH_AVERAGE_RATE_NODE_ID, 1, lessonChecks["1.2"][0]],
@@ -289,19 +308,18 @@ function PracticeResults({ submissions }: Pick<Student, "submissions">) {
     );
     // Do not fall back to a stale score if the latest result is unclear.
     if (attempts.some((s) => !Number.isSafeInteger(s.submittedAt) || s.submittedAt <= 0)) continue;
-    const latestTime = Math.max(...attempts.map((s) => s.submittedAt));
-    const latest = attempts.filter((s) => s.submittedAt === latestTime);
-    if (latest.length !== 1) continue;
-    const { score, maxScore } = latest[0];
-    if (
-      maxScore === max &&
-      score !== undefined &&
-      Number.isSafeInteger(score) &&
-      score >= 0 &&
-      score < max
-    ) {
-      reviews.set(latest[0], check);
-    }
+    const latest = latestScoredAttempt(attempts, max);
+    if (!latest) continue;
+    if (node === PRECALCULUS_TOPIC_15_LEAST_POLYNOMIAL_DEGREE_NODE_ID) degreeResult = latest;
+    // A correct Guided answer cannot resolve an Independent error.
+    const result =
+      latest.score === max && latest.stableActivityId === `${node}.guided_practice`
+        ? latestScoredAttempt(
+            attempts.filter((s) => s.stableActivityId === `${node}.independent_practice`),
+            max,
+          )
+        : latest;
+    if (result && result.score !== max) reviews.set(result, check);
   }
   return (
     <ul>
@@ -311,6 +329,14 @@ function PracticeResults({ submissions }: Pick<Student, "submissions">) {
           <li key={s._id}>
             {s.stableActivityId ?? "Practice"}: {s.score ?? "Ungraded"}/{s.maxScore ?? "—"}{" "}
             {s.feedback}
+            {s === degreeResult && (
+              <p className="mt-2">
+                This score checks only the least degree. In Topic 1.5 Independent Practice, Problem
+                2, check both conjugates and the count with multiplicities. Give the Day 16
+                polynomial from the teacher key. Ask for a separate written response that shows the
+                complete factorization with all four linear factors.
+              </p>
+            )}
             {check && <PracticeReview check={check} />}
           </li>
         );
