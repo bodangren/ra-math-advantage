@@ -1998,7 +1998,7 @@ test("review IM2 checkpoints by date without awarding standards or placement", a
   await end.fill("2026-12-16");
   assert.equal(await results.innerText(), "");
   await run([late, miss, first]);
-  assert.equal(await results.locator("a").count(), 0);
+  assert.deepEqual(await results.locator("a").evaluateAll((links) => links.map((a) => a.hash)), ["#confirm-IM2.2.5"]);
   await run([miss.replace("02T", "01T")]);
   assert.equal(await results.locator("a").count(), 0);
   for (const bad of [
@@ -2962,7 +2962,7 @@ test("use the step and retry separately and retire guidance after a later correc
   assert.match(await note.innerText(), /another answer after the hint/);
   await run(later, specific);
   assert.equal(await note.count(), 0);
-  assert.equal(await list.locator("a").count(), 0);
+  assert.deepEqual(await list.locator("a").evaluateAll((links) => links.map((a) => a.hash)), ["#confirm-IM2.12.5"]);
   await run(specific.replace("02T","01T"));
   assert.equal(await note.count(), 0);
   await run(miss);
@@ -3350,4 +3350,112 @@ test("check retained MAP evidence before matching a different term or year", asy
   await page.fill("#scope", "F-IF.B.6");
   await page.fill("#work", work);
   assert.match(await check("2026-10-02", "Fall"), /1 pair/);
+});
+
+test("print a fresh checkpoint confirmation for every IM1 and IM2 lesson without student records or a key", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  const url = new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href;
+  await page.goto(url);
+  await page.getByRole("button", { name: "Lessons", exact: true }).click();
+  await page.fill("#search", "IM2.12.5");
+  const lesson = page.locator("#list details").first();
+  await lesson.locator("summary").click();
+  const open = lesson.locator('a[href="#confirm-IM2.12.5"]');
+  assert.equal(await open.count(), 1);
+  assert.equal(await open.getAttribute("rel"), "noopener noreferrer");
+  const launched = page.waitForEvent("popup");
+  await open.press("Enter");
+  const sheet = await launched;
+  await sheet.waitForLoadState();
+  const picker = sheet.locator("#confirmLesson");
+  assert.equal(await picker.inputValue(), "IM2.12.5");
+  assert.equal(await picker.locator("option").count(), 189);
+  assert.match(await sheet.locator(".tools").innerText(), /without help/);
+  assert.match(await sheet.locator(".tools").innerText(), /mastery/);
+  const data = JSON.parse(await sheet.locator("#data").textContent());
+  const rowOf = new Map(data.skills.map((s) => [s["Skill ID"], s["Review row"]]));
+  const seen = new Set();
+  for (const c of [1, 2]) {
+    const bank = (file) => JSON.parse(readFileSync(new URL(
+      "../../../apps/integrated-math-" + c + "/curriculum/" + file + ".json", import.meta.url), "utf8"));
+    const tasks = bank(c === 1 ? "lesson-practice" : "questions");
+    const reviews = c === 1 ? null : bank("checkpoint-review");
+    const paper = c === 1 ? null : bank("independent-paper");
+    for (const [slug, task] of Object.entries(tasks)) {
+      const id = "IM" + c + "." + slug.match(/\d+/g).join(".");
+      const review = task.review ?? reviews[slug];
+      await picker.selectOption(id);
+      assert.equal(await sheet.locator("#sheet h2").innerText(), id.replace(".", " "));
+      assert.equal(await sheet.locator(".key:visible").count(), 0);
+      const text = await sheet.locator("#sheet article > p").innerText();
+      assert.ok(text.trim() && !seen.has(text), id);
+      seen.add(text);
+      for (const other of [task.checkpoint ?? task, review.step, review.specific, review.retry,
+        task.paper ?? paper[slug]]) assert.notEqual(text, other.prompt, id);
+      await sheet.locator("#showKey").press("Enter");
+      const answer = await sheet.locator(".key:visible > p").first().innerText();
+      const steps = sheet.locator(".key li");
+      assert.equal(await steps.count(), 2, id);
+      assert.equal(new URL(sheet.url()).hash, "#confirm-" + id);
+      for (const [i, check] of [review, review.specific].entries()) {
+        const item = steps.nth(i);
+        assert.ok((await item.innerText()).includes(check.title), id);
+        const expected = check.skillId ? ["#skills-" + rowOf.get(check.skillId)] : [];
+        assert.deepEqual(await item.locator('a[href^="#skills-"]').evaluateAll((links) =>
+          links.map((a) => a.hash)), expected, id);
+      }
+      assert.ok(answer.trim() && answer !== text, id);
+      assert.ok(await sheet.evaluate(() => document.documentElement.scrollWidth <= innerWidth), id);
+      if (["IM1.1.1", "IM2.12.5"].includes(id)) {
+        await sheet.emulateMedia({ media: "print" });
+        assert.equal(await sheet.locator(".key:visible, .tools:visible, header:visible, footer:visible").count(), 0);
+        assert.equal(await sheet.locator("#sheet article:visible").count(), 1);
+        assert.ok(!(await sheet.locator("body").innerText()).includes(answer));
+        await sheet.emulateMedia({ media: "screen" });
+      }
+    }
+  }
+  assert.equal(seen.size, 189);
+  await sheet.reload();
+  assert.equal(await picker.inputValue(), "IM2.13.5");
+  assert.equal(await sheet.locator(".key:visible").count(), 0);
+  await sheet.goto(url + "#confirm-IM3.1.1");
+  await sheet.reload();
+  assert.equal(await sheet.locator("#sheet").count(), 0);
+});
+
+test("offer checkpoint confirmation after help or a correct answer without exporting student details", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  await page.fill("#review-key", "example");
+  for (const c of [1, 2]) {
+    const prefix = "#im" + c + "-";
+    const panel = page.locator(prefix + "review");
+    await panel.locator("summary").click();
+    await page.fill(prefix + "earlier", "2026-12-01");
+    await page.fill(prefix + "current", "2026-12-15");
+    const bank = JSON.parse(readFileSync(new URL("../../../apps/integrated-math-" + c +
+      "/curriculum/" + (c === 1 ? "lesson-practice" : "questions") + ".json", import.meta.url), "utf8"));
+    const slugs = Object.keys(bank);
+    const row = (slug, correct) => ["@example", "IM" + c, "2026-12-02T00:00:00.000Z", slug,
+      ...(correct ? (c === 1 ? ["2", "correct", "none", "none"] : ["2", "1"])
+        : ["1", ...(c === 2 ? ["0"] : []), "specific", "assisted", "solution"])].join("\t");
+    for (const corrected of [false, true]) {
+      await page.fill(prefix + "evidence", slugs.flatMap((s) =>
+        corrected ? [row(s, true), row(s, false)] : [row(s, false)]).join("\n"));
+      await panel.locator('button[type="submit"]').click();
+      const list = page.locator(prefix + "list");
+      assert.deepEqual(await list.locator('a[target="_blank"][rel="noopener noreferrer"][href^="#confirm-"]')
+        .evaluateAll((links) => links.map((a) => a.hash)),
+        slugs.map((s) => "#confirm-IM" + c + "." + s.match(/\d+/g).join(".")));
+      assert.equal(await list.locator("[data-step]").count(), corrected ? 0 : slugs.length);
+      assert.equal(await page.locator("#standard-results").inputValue(), "");
+      assert.equal(await page.locator("#standard-summary").innerText(), "");
+    }
+  }
 });

@@ -53243,7 +53243,7 @@
           "</h2><p>" +
           {
             lessons:
-              "Check for a skill and Worked example on the same objective. One match does not cover the whole lesson.",
+              "Check for a skill and Worked example on the same objective. One match does not cover the whole lesson. Open an IM1 or IM2 lesson for a new checkpoint question.",
             skills:
               "These rows include all 1,155 skill placements. A skill can have a different role in each lesson. The review status applies to the skill. Check the status of each prerequisite separately. Each conditional check now has a review decision. Check the method the student used. Only require a step that the full task needs. These checks never block progress. Row 841 supports row 919. Row 942 checks tangent. Check the tangent ratio and vertical rays separately. These other links also give support only. 50 → 737, 682 → 684, 750 → 776, 780 → 900, 868 → 874 and 868 → 877.",
             map: "These areas are local estimates from Appendix A and the NWEA domain list. Check the test version before comparing scores.",
@@ -53332,6 +53332,9 @@
                   (c === "All courses" || c === "APPC" ? topicOnePractice(id, r) : "") +
                   (id === "skills" && (c === "All courses" || c === "APPC")
                     ? apWrittenCheck(r)
+                    : "") +
+                  (id === "lessons" && checkpointQuestions[r.Lesson]
+                    ? "<dt>Independent work</dt><dd>" + confirmationLink(r.Lesson) + "</dd>"
                     : "") +
                   apLessonReview(id, r) +
                   (id === "map" && r.Scope === "Core"
@@ -66045,6 +66048,850 @@
         "</g></svg>"
       );
     }
+    const worksheetControls =
+      '<button id="showKey" aria-pressed="false">Show teacher key</button> <button id="printChecks">Print student copy</button><p class="small">Draft for teacher review. These checks do not record grades, award mastery or change placement. Use a fresh independent task to confirm readiness.</p></div><div id="sheet"></div>';
+    function bindWorksheetControls(key) {
+      key.onclick = () => {
+        const show = key.getAttribute("aria-pressed") === "false";
+        key.setAttribute("aria-pressed", String(show));
+        key.textContent = show ? "Hide teacher key" : "Show teacher key";
+        for (const el of main.querySelectorAll(".key")) el.hidden = !show;
+      };
+      $("#printChecks").onclick = () => window.print();
+    }
+
+    // These paper questions check the checkpoint method after practice or direct entry.
+    const checkpointQuestions = {
+      "IM1.1.1": [
+        "Take six times the difference between 18 and 11. Then subtract 5. Show one expression and its value.",
+        "6(18 − 11) − 5 = 6 × 7 − 5 = 37. Check that the student subtracts 5 only once.",
+      ],
+      "IM1.1.2": [
+        "Find the sum of 16 and five times p when p = −7. Show the substitution.",
+        "16 + 5(−7) = 16 − 35 = −19. The factor 5 applies only to p.",
+      ],
+      "IM1.1.3": [
+        "Find c so that (−32 + c) + 11 = 11. Explain your choice.",
+        "The first sum must equal 0. The additive inverse of −32 is 32. Thus c = 32 and the total is 0 + 11 = 11.",
+      ],
+      "IM1.1.4": [
+        "Simplify −7(4a − 5) + 9a. Show the expansion. Identify the constant term.",
+        "−28a + 35 + 9a = −19a + 35. The constant is 35. Check the signs in (−7)(−5).",
+      ],
+      "IM1.1.5": [
+        "Evaluate |t − 9| for t = −12. Show the value inside the bars and explain the result.",
+        "−12 − 9 = −21. The distance from −21 to zero is 21. Check that the student subtracts before taking the absolute value.",
+      ],
+      "IM1.1.6": [
+        "An orchard has 125 trees. Of these, 55 are pear trees. What percentage of the trees are pear trees? Show the ratio and your calculation.",
+        "55/125 = 0.44 = 44%. The denominator counts all the trees.",
+      ],
+      "IM1.2.1": [
+        "Each of eight shelves holds n novels and 6 dictionaries. The shelves hold 104 books in all. Write the equation in the form 8n + b = 104. Explain the value of b.",
+        "8(n + 6) = 104 gives 8n + 48 = 104. The eight shelves hold 48 dictionaries. Thus b = 48. Check that the student counts the dictionaries on each shelf.",
+      ],
+      "IM1.2.2": [
+        "Solve −8t = 76. Show your work and check your answer.",
+        "Divide both sides by −8 to get t = −9.5. The product (−8)(−9.5) = 76 confirms the sign.",
+      ],
+      "IM1.2.3": [
+        "Solve 3(4x − 5) + 8 = 77. Show your steps and verify the result.",
+        "Subtract 8 and divide by 3 to get 4x − 5 = 23. Then 4x = 28 and x = 7. Check 3(28 − 5) + 8 = 77.",
+      ],
+      "IM1.2.4": [
+        "Solve 9p + 13 = 4p − 32. Show how you collect the variable terms and verify the solution.",
+        "Subtract 4p to get 5p + 13 = −32. Then 5p = −45 and p = −9. Both sides equal −68.",
+      ],
+      "IM1.2.5": [
+        "Find the smaller solution of |4r − 9| = 21. Show how you know it is the smaller one.",
+        "Solve 4r − 9 = 21 and 4r − 9 = −21. The solutions are 7.5 and −3. The smaller solution is −3.",
+      ],
+      "IM1.2.6": [
+        "A loom uses 14 meters of thread for 8 identical bands. How much thread does it use for 20 bands at the same rate? Show your calculation and units.",
+        "14 ÷ 8 = 1.75 meters per band. For 20 bands, 1.75 × 20 = 35 meters. Check that the rate uses meters per band.",
+      ],
+      "IM1.2.7": [
+        "The perimeter of a rectangular field is P = 2l + 2w. The perimeter is 86 m. The length is 29 m. Find the width in meters. Show the substitution and check your result.",
+        "86 = 2(29) + 2w gives 28 = 2w, so w = 14 m. The check is 2(29) + 2(14) = 86. Check that the student reports one width.",
+      ],
+      "IM1.3.1": [
+        "How many distinct values are in the range of {(2, −3), (4, 7), (6, 0), (8, −3), (10, 5), (12, 0)}? Show the range to justify the count.",
+        "The outputs form the set {−3, 0, 5, 7}. There are 4 values. Each repeated output counts once.",
+      ],
+      "IM1.3.2": [
+        "For g(t) = t² − 5t, find g(−3). Show the substitution and both terms.",
+        "g(−3) = (−3)² − 5(−3) = 9 + 15 = 24. Check the square of the negative input and the sign of the product separately.",
+      ],
+      "IM1.3.3": [
+        "A linear function contains (−3, 19), (1, 7) and (7, k). Find k. Show how the rate determines the missing output.",
+        "The rate is (7 − 19)/(1 − (−3)) = −3. The input increases by 6 from 1 to 7. Thus k = 7 − 3 × 6 = −11.",
+      ],
+      "IM1.3.4": [
+        "Find the x-coordinate of the x-intercept of y = 6x + 24. Explain the equation you solve.",
+        "The output is zero on the x-axis. Solve 6x + 24 = 0 to get x = −4. The intercept is (−4, 0).",
+      ],
+      "IM1.3.5": [
+        "A graph consists of segments joining (−6, 0), (−2, 4), (1, −3), (5, 9) and (7, 2) in order. At which x-value does the absolute maximum occur? Explain.",
+        "Each segment stays between its endpoint heights. The greatest height is 9 at (5, 9). The requested input is x = 5.",
+      ],
+      "IM1.3.6": [
+        "One bicycle rental costs 15 dollars plus 4 dollars per hour. A second costs 7 dollars per hour. After how many hours are the costs equal? Show both cost rules and your solution.",
+        "For h hours the costs are 15 + 4h and 7h. Equate them to get 15 = 3h. At h = 5 hours, both cost 35 dollars.",
+      ],
+      "IM1.4.1": [
+        "Graph 3x − 4y = 24 using both intercepts. Show their coordinates and state the y-coordinate of the vertical intercept.",
+        "At y = 0, x = 8. At x = 0, y = −6. Check the line through (8, 0) and (0, −6). The requested coordinate is −6.",
+      ],
+      "IM1.4.2": [
+        "Find the slope through (−7, 8) and (3, −7). Show both signed changes.",
+        "From the first point to the second, y changes by −15 and x by 10. The slope is −15/10 = −3/2. Keep the point order the same for both changes.",
+      ],
+      "IM1.4.3": [
+        "Rewrite 10x + 6y = 18 as y = mx + b. Show each step and identify m.",
+        "6y = −10x + 18 gives y = (−5/3)x + 3. The slope is m = −5/3. Divide both terms by 6.",
+      ],
+      "IM1.4.4": [
+        "Shift the graph of f(x) = −4x right by 5 units to form g. Show the new rule and find g(2).",
+        "The point with new input 2 had input −3. Thus g(x) = −4(x − 5) and g(2) = −4(−3) = 12.",
+      ],
+      "IM1.4.5": [
+        "An arithmetic sequence starts 42, 35, 28. Find term 12. Explain how many changes you use.",
+        "The common difference is −7. From term 1 to term 12 there are 11 changes. Term 12 is 42 + 11(−7) = −35.",
+      ],
+      "IM1.4.6": [
+        "Let h(x) = 2x + 9 for x < −4 and h(x) = 3 − x for x ≥ −4. Find h(−4). Explain your choice of rule.",
+        "The condition x ≥ −4 includes equality. Thus h(−4) = 3 − (−4) = 7. The first rule excludes the endpoint.",
+      ],
+      "IM1.4.7": [
+        "For y = −5|x + 7| + 2, find the x-coordinate of the vertex. Explain how you find it.",
+        "The vertex occurs where x + 7 = 0. Thus x = −7 and the vertex is (−7, 2). The outside factor changes the opening.",
+      ],
+      "IM1.5.1": [
+        "A line has slope −5 and passes through (−3, 8). Write y = mx + b for this line. Show how you find b.",
+        "8 = (−5)(−3) + b = 15 + b. Thus b = −7 and y = −5x − 7. Check the positive product.",
+      ],
+      "IM1.5.2": [
+        "A line through (−2, 9) has slope 3. Write its equation as 3x − y = C. Show how you determine C.",
+        "At the given point, 3(−2) − 9 = −15. Thus 3x − y = −15. The equivalent rule y = 3x + 15 confirms the slope.",
+      ],
+      "IM1.5.3": [
+        "A line of fit passes through (3, 29) and (9, 11). Predict the output at x = 7. Show your method.",
+        "The slope is (11 − 29)/(9 − 3) = −3. From x = 3 to x = 7 the output falls by 12. The prediction is 29 − 12 = 17.",
+      ],
+      "IM1.5.4": [
+        "Each pair gives a price in dollars and the number of tickets sold. The pairs are (5, 86), (7, 78), (9, 78), (11, 61), (13, 65), (15, 54) and (17, 30). Compare sales at each price with sales at the previous price. How many times did sales decrease? Show those changes.",
+        "Sales decrease from 86 to 78, from 78 to 61, from 65 to 54 and from 54 to 30. The count is 4. Equal sales do not count as a decrease. Check separately whether the student can explain why the data alone cannot prove causation.",
+      ],
+      "IM1.5.5": [
+        "A regression line predicts y = 40 − 3x. The observation is (7, 25). Find the signed residual. Show the predicted value and your subtraction.",
+        "The prediction is 40 − 3(7) = 19. The residual is 25 − 19 = 6. It is positive because the observation lies above the line.",
+      ],
+      "IM1.5.6": [
+        "For f(x) = 5x + 12, find f⁻¹(−8). Explain how to check your answer with f.",
+        "Solve 5x + 12 = −8. Then 5x = −20 and x = −4. Thus f⁻¹(−8) = −4. Check f(−4) = −8.",
+      ],
+      "IM1.6.1": [
+        "Find the greatest integer x that satisfies −7x ≥ 42. Show your solution set and explain the direction of the inequality.",
+        "Division by −7 reverses the inequality. Thus x ≤ −6. The endpoint −6 gives equality, so it is the greatest allowed integer.",
+      ],
+      "IM1.6.2": [
+        "Find the greatest integer x that satisfies 5(x − 3) + 4 ≤ 3x + 15. Show how you simplify the inequality.",
+        "5x − 11 ≤ 3x + 15 gives 2x ≤ 26. Thus x ≤ 13. The greatest integer is 13. Check the distribution of 5.",
+      ],
+      "IM1.6.3": [
+        "How many integers n satisfy −10 < 3n + 2 ≤ 12? Show the bounds and list the integers.",
+        "−12 < 3n ≤ 10 gives −4 < n ≤ 10/3. The 7 integers are −3, −2, −1, 0, 1, 2 and 3. Exclude −4.",
+      ],
+      "IM1.6.4": [
+        "How many integers k satisfy |3k + 6| ≤ 12? Show how you find both endpoints and count the integers.",
+        "−12 ≤ 3k + 6 ≤ 12 gives −18 ≤ 3k ≤ 6. Thus −6 ≤ k ≤ 2. Both endpoints count, so there are 2 − (−6) + 1 = 9 integers.",
+      ],
+      "IM1.6.5": [
+        "Graph 3x + 2y ≤ 26. At x = 2, find the greatest integer y in the shaded region. Explain how the boundary affects your answer.",
+        "Draw the solid line y = 13 − 1.5x and shade below it. At x = 2, 6 + 2y ≤ 26 gives y ≤ 10. The boundary is included, so the greatest integer is 10.",
+      ],
+      "IM1.7.1": [
+        "Graph y = x − 3 and y = −2x + 9. Label their intersection. State its x-coordinate. Show a check of the point in both rules.",
+        "Check a rising line through (0, −3) and a falling line through (0, 9). They meet at (4, 1). For x = 4, both 4 − 3 and −2(4) + 9 equal 1.",
+      ],
+      "IM1.7.2": [
+        "Solve y = 2x + 7 and 3x + 2y = 0 by substitution. Show the substitution and identify x in the solution.",
+        "3x + 2(2x + 7) = 0 gives 7x + 14 = 0. Thus x = −2 and y = 3. Check that the factor 2 multiplies the full expression for y.",
+      ],
+      "IM1.7.3": [
+        "Solve 4x + 3y = 34 and 2x − 3y = 8 by elimination. Show which terms cancel and state x.",
+        "Add the equations. The y terms cancel and 6x = 42 gives x = 7. Then 28 + 3y = 34 gives y = 2. Check the sum of both right sides.",
+      ],
+      "IM1.7.4": [
+        "Use multiplication and elimination to solve 3x + 2y = 20 and 2x + 5y = 17. Show your multipliers and state x.",
+        "Multiply the first equation by 5 and the second by 2. Subtract 4x + 10y = 34 from 15x + 10y = 100. Then 11x = 66 gives x = 6. Substitution gives y = 1.",
+      ],
+      "IM1.7.5": [
+        "For x = 4, how many integers y satisfy both y > x − 3 and 2x + y ≤ 14? Show the bounds and list the values.",
+        "The conditions become y > 1 and y ≤ 6. The values 2, 3, 4, 5 and 6 give a count of 5. Only the upper endpoint is included.",
+      ],
+      "IM1.8.1": [
+        "An exponential function has outputs 375, 150 and 60 at x = 0, 1 and 2. Predict the output at x = 3. Justify your answer.",
+        "Equal input steps give equal ratios. Both 150/375 and 60/150 equal 0.4. The next value is 60 × 0.4 = 24.",
+      ],
+      "IM1.8.2": [
+        "Let f(x) = 4^x. Shift the graph right 3 units and up 6 units to get g. Show the new rule and find g(5).",
+        "g(x) = 4^(x − 3) + 6. Thus g(5) = 4² + 6 = 22. Apply the horizontal shift inside the exponent and the vertical shift outside it.",
+      ],
+      "IM1.8.3": [
+        "The graph of f(x) = a × b^x includes (1, 21) and (3, 189). The base b is positive. Find f(0). Show how you determine the base.",
+        "The two input steps give b² = 189/21 = 9. Thus b = 3. Divide 21 by 3 for one step back to get f(0) = 7.",
+      ],
+      "IM1.8.4": [
+        "A colony grows by 12% every six months. Find the effective annual growth rate as a percent. Show your calculation.",
+        "Two periods give a factor of 1.12² = 1.2544. Subtract 1 to get 0.2544, or 25.44%. The second increase applies to the larger colony.",
+      ],
+      "IM1.8.5": [
+        "A geometric sequence begins 7, −14, 28. Find term 8. Explain how you determine the sign.",
+        "The ratio is −2. Seven multiplications give 7 × (−2)⁷ = −896. An odd number of negative factors gives a negative product.",
+      ],
+      "IM1.8.6": [
+        "A sequence has u(1) = 768 and u(n) = u(n − 1) ÷ 4 for integers n ≥ 2. Find u(5). Show the intermediate terms.",
+        "The terms are 768, 192, 48, 12 and 3. Start at term 1 and divide four times. Thus u(5) = 3.",
+      ],
+      "IM1.9.1": [
+        "The six times are 17, 8, 21, 5, 14 and 11 seconds. Find the median. Show your ordered list and calculation.",
+        "The order is 5, 8, 11, 14, 17, 21. Average the middle pair to get (11 + 14)/2 = 12.5 seconds.",
+      ],
+      "IM1.9.2": [
+        "A histogram uses times in minutes. The observations are 2, 4, 4, 5, 7, 7, 8, 9 and 12. Find the frequency for 4 ≤ t < 9. Show which observations count.",
+        "Include 4, 4, 5, 7, 7 and 8. The frequency is 6. Count repeated times separately and exclude 9.",
+      ],
+      "IM1.9.3": [
+        "Two bars show 86 and 110 orders on a linear vertical scale that starts at 80. How many times as tall is the visible bar for 110 as the one for 86? Show both heights and the ratio.",
+        "The visible heights are 110 − 80 = 30 and 86 − 80 = 6 scale units. Their ratio is 30/6 = 5. Check that both heights use the displayed baseline.",
+      ],
+      "IM1.9.4": [
+        "The full population consists of 3, 9, 9, 11, 13, 15, 15 and 21. Find the population standard deviation. Show the mean and your calculation.",
+        "The mean is 96/8 = 12. The squared deviations sum to 81 + 9 + 9 + 1 + 1 + 9 + 9 + 81 = 200. The variance is 200/8 = 25. The standard deviation is √25 = 5.",
+      ],
+      "IM1.9.5": [
+        "A horizontal box plot has minimum 3, lower quartile 8, median 10, upper quartile 15 and maximum 29. The whiskers end at the extremes. How much longer is the right whisker than the left? Show both lengths.",
+        "The right whisker measures 29 − 15 = 14 units. The left measures 8 − 3 = 5 units. The difference is 14 − 5 = 9 units. Measure each whisker from its quartile.",
+      ],
+      "IM1.9.6": [
+        "A data set has range 9. Multiply every value by 4 and then subtract 7. Find the new range. Explain the effect of each change.",
+        "Multiplication scales the difference between the maximum and minimum by 4. Subtracting 7 from both leaves that difference unchanged. The new range is 4 × 9 = 36.",
+      ],
+      "IM1.9.7": [
+        "A library has 150 new books. Of its 40 new science books, 26 have illustrations. What percentage of the new science books have illustrations? Explain your denominator.",
+        "The question restricts the group to 40 new science books. The fraction is 26/40 = 0.65. Thus 65% have illustrations.",
+      ],
+      "IM1.10.1": [
+        "A model has 12 points, including R. Each line contains exactly two points. Exactly one line joins each pair of points. How many lines contain R? Explain your count.",
+        "Each of the other 11 points forms one line with R. No two of these lines coincide because each line contains only two points. The count is 11.",
+      ],
+      "IM1.10.2": [
+        "Four distinct points lie on one line. A fifth point lies off that line. How many distinct lines do all pairs of these points determine? Explain how you avoid counting a line twice.",
+        "The four collinear points give one line. The fifth point forms four different lines with them. Two such lines could coincide only if the fifth point were on the original line. The total is 5.",
+      ],
+      "IM1.10.3": [
+        "Point Q lies between P and R. The lengths in centimeters are PQ = 5x − 2, QR = 11 and PR = 49. Find x. Show the equation and check the lengths.",
+        "PQ + QR = PR gives 5x − 2 + 11 = 49. Thus 5x = 40 and x = 8. The lengths are 38 cm and 11 cm. Their sum is 49 cm.",
+      ],
+      "IM1.10.4": [
+        "A straight bridge runs from (−6, 9) to (2, −6) on a map. Each grid unit represents one meter. Find the length of the bridge. Show your calculation.",
+        "The horizontal and vertical distances are 8 m and 15 m. The length is √(8² + 15²) = √289 = 17 m. Check both differences across zero.",
+      ],
+      "IM1.10.5": [
+        "On a number line, A is at 23 and B is at −17. Point P lies three fifths of the way from A to B. Find its coordinate. Show how you account for direction.",
+        "The signed change is −17 − 23 = −40. Three fifths of this change is −24. Start at 23 to get 23 − 24 = −1.",
+      ],
+      "IM1.10.6": [
+        "Point P lies one quarter of the way from A = (14, −7) to B = (−6, 5). Find the x-coordinate of P. Show how you use the fraction.",
+        "The horizontal change is −6 − 14 = −20. One quarter of the change is −5. Add it to the starting coordinate to get 14 − 5 = 9.",
+      ],
+      "IM1.10.7": [
+        "A = (8, −3) and the midpoint of AB is (−5, 2). Find the x-coordinate of B. Show your equation and check your result.",
+        "The midpoint gives (8 + x)/2 = −5. Thus 8 + x = −10 and x = −18. The average of 8 and −18 is −5.",
+      ],
+      "IM1.11.1": [
+        "Ray WX bisects angle VWT. Angle XWT measures 53°. Find the measure of angle VWT. Explain why your calculation works.",
+        "The bisector creates two equal angles at W. Each measures 53°, so angle VWT measures 53° + 53° = 106°. Check that the student gives the whole angle.",
+      ],
+      "IM1.11.2": [
+        "Two supplementary angles measure (5x − 8)° and (3x + 12)°. Find x. Show the equation and check both angles.",
+        "Their sum is 180°. Solve 8x + 4 = 180 to get x = 22. The angles measure 102° and 78°. Check that the student gives x as well as the angle measures.",
+      ],
+      "IM1.11.3": [
+        "A rectangle has opposite vertices (−6, 3) and (5, −4). Its sides are parallel to the coordinate axes. Find its area in square units. Show the side lengths.",
+        "The horizontal length is 5 − (−6) = 11. The vertical length is 3 − (−4) = 7. The area is 11 × 7 = 77 square units. Check that both lengths include the distance on each side of zero.",
+      ],
+      "IM1.11.4": [
+        "Reflect P = (8, −5) across the y-axis. Give both coordinates of its image. Explain how you found the new x-coordinate.",
+        "P is 8 units to the right of the y-axis. The image lies 8 units to the left at the same height. Thus P′ = (−8, −5). A change to y would indicate a different reflection.",
+      ],
+      "IM1.11.5": [
+        "A pyramid has a base that measures 12 m by 5 m. The base is rectangular. The perpendicular height is 8 m. Find the volume in cubic meters. Show your work.",
+        "The base area is 12 × 5 = 60 m². The volume is 60 × 8 ÷ 3 = 160 m³. A result of 480 m³ gives the volume of the matching prism.",
+      ],
+      "IM1.11.6": [
+        "The net of a closed rectangular box has six faces. Two have area 14 cm² each, two have area 18 cm² each and two have area 63 cm² each. Find the surface area. Show the sum.",
+        "The six faces have a total area of 2(14 + 18 + 63) = 190 cm². A total of 95 cm² counts only one face in each pair.",
+      ],
+      "IM1.11.7": [
+        "A timer reports 16.8 seconds to the nearest 0.2 second. It rounds ties up. Assume rounding is the only error. Find the largest possible absolute error. Give an actual time that produces it.",
+        "The midpoint between 16.6 and 16.8 is 16.7. It rounds up to 16.8. The largest error is half the spacing, 0.1 second. The upper midpoint 16.9 rounds to 17.0.",
+      ],
+      "IM1.11.8": [
+        "A rectangle measures 2.74 m by 4.6 m. Find the area in square meters. Report the correct number of significant digits. Explain your rounding.",
+        "The product is 12.604 m². The measurement 4.6 m has two significant digits. Report 13 m². Check that the student uses significant digits for multiplication.",
+      ],
+      "IM1.12.1": [
+        "A student claims that n² + n + 3 is prime for every positive integer n. Find the smallest positive counterexample. Prove that it is the smallest.",
+        "At n = 1 the value is 5, which is prime. At n = 2 the value is 9 = 3 × 3. Thus the smallest counterexample is n = 2. Distinguish the input from the composite value.",
+      ],
+      "IM1.12.2": [
+        "Consider this statement. If an integer is a multiple of 42, then it is a multiple of 7. Write the converse. Find its smallest positive counterexample and justify your choice.",
+        "The converse says that every multiple of 7 is a multiple of 42. The smallest positive multiple of 7 is 7. It is not divisible by 42. Check that the student reverses the implication.",
+      ],
+      "IM1.12.3": [
+        "Every green badge is a visitor badge. Each visitor badge permits exactly 16 visits. Lee has used five visits on a green badge. How many visits remain? Explain why the limit applies.",
+        "The green badge is a visitor badge, so its limit is 16 visits. Subtract the five used visits to get 16 − 5 = 11 visits. Check both the deduction and the subtraction.",
+      ],
+      "IM1.12.4": [
+        "Six distinct points lie in one plane. No three lie on one line. How many distinct lines pass through pairs of these points? Explain why your count includes each line once.",
+        "Each pair determines a line. No third point lies on it. Each of six points pairs with five others. Each pair occurs twice in that count, so there are 6 × 5 ÷ 2 = 15 lines.",
+      ],
+      "IM1.12.5": [
+        "Points J, K, L and M lie on a line in that order. JK = LM, KM = 34 cm and KL = 12 cm. Find JK. Justify each step.",
+        "Segment addition gives KM = KL + LM. Thus LM = 34 − 12 = 22 cm. The given equality gives JK = 22 cm. Check that the student identifies the segment inside KM before using the equality.",
+      ],
+      "IM1.12.6": [
+        "A linear pair has angle measures (7x − 9)° and (3x + 19)°. Find the first angle in degrees. Show your equation and check your result.",
+        "The angles are supplementary, so 10x + 10 = 180 and x = 17. The first angle measures 7(17) − 9 = 110°. The other measures 70°. Check that the student reports the angle.",
+      ],
+      "IM1.12.7": [
+        "A transversal crosses two parallel lines. One interior angle measures 116°. Find the interior angle on the same side of the transversal at the other crossing. Explain the relationship.",
+        "Same-side interior angles are supplementary because the lines are parallel. The other angle measures 180° − 116° = 64°. Check that the student distinguishes this pair from alternate interior angles.",
+      ],
+      "IM1.12.8": [
+        "A line through (6, −1) is perpendicular to y = −3x + 4. Find its y-intercept. Show how you used the point and the slope.",
+        "The perpendicular slope is 1/3 because (−3)(1/3) = −1. Substitute the point into y = x/3 + b. Then −1 = 2 + b, so the y-intercept is −3.",
+      ],
+      "IM1.12.9": [
+        "A transversal cuts two coplanar lines. One pair of corresponding angles measures (6t − 5)° and 109°. Find t so the lines are parallel. Prove that the value works.",
+        "Solve 6t − 5 = 109 to get t = 19. Both angles then measure 109°. Equal corresponding angles imply parallel lines by the converse of the corresponding angles theorem.",
+      ],
+      "IM1.12.10": [
+        "Find the distance between y = −3x/4 and y = −3x/4 + 25 in units. Show why your result is the shortest distance.",
+        "The perpendicular through (0, 0) has slope 4/3. Solve 4x/3 = −3x/4 + 25 to get x = 12 and y = 16. The perpendicular distance is √(12² + 16²) = 20 units. The vertical separation of 25 is longer.",
+      ],
+      "IM1.13.1": [
+        "Reflect (−9, 4) across the line x = −3. Find the new x-coordinate. Explain how to check it.",
+        "The point lies 6 units left of the line. The image lies 6 units right of it, at x = 3. The midpoint check gives (−9 + 3)/2 = −3.",
+      ],
+      "IM1.13.2": [
+        "A translation maps (3, −4) to (−6, 1). Find the image of (2, 8) under this translation. Show how you found its x-coordinate.",
+        "The changes are −6 − 3 = −9 and 1 − (−4) = 5. The image is (2 − 9, 8 + 5) = (−7, 13). Check the direction of the horizontal change.",
+      ],
+      "IM1.13.3": [
+        "Rotate (4, 9) by 90° counterclockwise about (−2, 5). Find the new x-coordinate. Show how you used the center.",
+        "Relative to the center, the point is (6, 4). A quarter turn gives (−4, 6). Add the center to get (−6, 11). The x-coordinate is −6. A result of −4 omits the last shift.",
+      ],
+      "IM1.13.4": [
+        "Reflect (8, −3) across x = 3. Then reflect the image across x = −1. Find the final x-coordinate. Show both reflections.",
+        "The first x-coordinate is 2(3) − 8 = −2. The second is 2(−1) − (−2) = 0. The y-coordinate stays at −3. Check that the second reflection acts on the first image.",
+      ],
+      "IM1.13.5": [
+        "A floor has an edge-to-edge tiling of regular hexagons. How many hexagons meet at each interior vertex? Justify your answer with angles.",
+        "Each interior angle measures (6 − 2) × 180° ÷ 6 = 120°. A full turn gives 360° ÷ 120° = 3 hexagons. Check that the student uses interior angles.",
+      ],
+      "IM1.13.6": [
+        "A regular polygon has 15 sides. Find the smallest positive rotation about its center that maps it onto itself. Give the angle in degrees. Explain why no smaller turn works.",
+        "The turn from a vertex to the next is 360° ÷ 15 = 24°. It maps each vertex to the next one. A smaller positive turn puts a vertex between two vertex positions.",
+      ],
+      "IM1.14.1": [
+        "Side AB of triangle ABC extends past B to D. Angle CBD measures 142°. Angle A measures 59°. Find angle C. Explain your reasoning.",
+        "The exterior angle at B equals the sum of the interior angles at A and C. Thus angle C measures 142° − 59° = 83°. A result of 38° gives angle B.",
+      ],
+      "IM1.14.2": [
+        "Triangle KLM is congruent to triangle TRS in that order. KM = (5t − 4) cm and TS = 26 cm. Identify the matching vertices. Find t and show your work.",
+        "K matches T, L matches R and M matches S. Thus KM = TS. Solve 5t − 4 = 26 to obtain t = 6. Check that the student matches the first and third vertices.",
+      ],
+      "IM1.14.3": [
+        "In triangles PQR and WXY, PQ = WX and QR = XY. Angles Q and X are equal. PR = (4t − 3) cm and WY = 41 cm. Find t. Justify the congruence and the equation.",
+        "Q and X are the included angles. Side-angle-side gives congruent triangles in the stated order. The remaining sides match, so 4t − 3 = 41 and t = 11.",
+      ],
+      "IM1.14.4": [
+        "In triangles JKL and CDE, angles J and C are equal. Angles L and E are equal. JL = CE, JK = (3t + 2) cm and CD = 41 cm. Find t. Prove why the two lengths in your equation must agree.",
+        "JL and CE are the included sides. Angle-side-angle gives congruence, with J matching C and K matching D. Thus JK = CD. Solve 3t + 2 = 41 to get t = 13.",
+      ],
+      "IM1.14.5": [
+        "Triangles MNP and GHK have right angles at N and H. MP = GK and MN = GH. NP = (5t + 3) cm and HK = 38 cm. Find t. Explain why the triangles are congruent.",
+        "MP and GK are equal hypotenuses. MN and GH are equal legs. Hypotenuse-leg congruence gives NP = HK. Solve 5t + 3 = 38 to get t = 7.",
+      ],
+      "IM1.14.6": [
+        "Triangle WXY has WX = WY. Angle W measures 76°. Find angle X in degrees. Explain each step.",
+        "The angles at X and Y are equal because they are opposite equal sides. They total 180° − 76° = 104°. Each measures 104° ÷ 2 = 52°.",
+      ],
+      "IM1.14.7": [
+        "A triangle has vertices D = (−7, −2), E = (9, −2) and F = (1, 13). Find the common length of FD and FE. Use coordinates to prove that the lengths are equal.",
+        "The horizontal changes from F are −8 and 8. Both vertical changes are −15. Both squared lengths are 8² + 15² = 289. The common length is √289 = 17 units.",
+      ],
+      "IM2.1.1": [
+        "Point V lies on the perpendicular bisector of segment MN. VM = (7x − 12) cm and VN = (4x + 18) cm. Find x. Justify your equation.",
+        "The perpendicular bisector theorem gives VM = VN. Solve 7x − 12 = 4x + 18 to get 3x = 30 and x = 10. Both lengths are 58 cm. Distinguish the variable from the length.",
+      ],
+      "IM2.1.2": [
+        "F lies inside angle KLM on its bisector. Its perpendicular distances to rays LK and LM are (6t − 4) mm and (2t + 28) mm. Find t. Explain why the equation works.",
+        "A point on an angle bisector has equal perpendicular distances to the sides. Solve 6t − 4 = 2t + 28. Then 4t = 32 and t = 8. Both distances equal 44 mm.",
+      ],
+      "IM2.1.3": [
+        "H is the centroid of triangle KLM. N is the midpoint of KM. The median LN measures 42 cm. Find LH. Explain the ratio you used.",
+        "The centroid divides LN so that LH is twice HN. One part measures 42 ÷ 3 = 14 cm. LH is the longer part, so LH = 28 cm.",
+      ],
+      "IM2.1.4": [
+        "Triangle XYZ has angle X of 81° and angle Y of 45°. Identify the longest side and give the measure of the angle opposite it. Show the comparison.",
+        "Angle Z measures 180° − 81° − 45° = 54°. Angle X is largest at 81°, so YZ is longest. Check that the student compares all three angles.",
+      ],
+      "IM2.1.5": [
+        "An indirect proof starts with an integer n whose square is not divisible by 5. Assume that n = 5k for an integer k. Find c so (5k)² = ck² for every integer k. Explain the contradiction.",
+        "The product (5k)(5k) is 25k², so c = 25. Then n² = 5(5k²), which is divisible by 5. This contradicts the given condition. Check that the student squares both factors.",
+      ],
+      "IM2.1.6": [
+        "Two sides of a triangle measure 7 cm and 14 cm. The third length is a whole number of centimeters. Find the greatest possible length. Show why it works and why a larger value fails.",
+        "The triangle inequality gives 14 − 7 < x < 14 + 7, or 7 < x < 21. Thus 20 cm works. At 21 cm the sides would lie on one line.",
+      ],
+      "IM2.1.7": [
+        "Two triangular panels each have one side of 9 cm and another of 12 cm. The included angles are 104° and 64°. Which angle belongs to the panel with the longer third side? Justify your choice.",
+        "The two pairs of matching sides are equal. By the hinge theorem, the larger included angle gives the longer opposite side. Choose 104°. Check that the student compares the angles between the fixed sides.",
+      ],
+      "IM2.2.1": [
+        "A convex polygon has 11 sides. Find the sum of its interior angles in degrees. Explain how you found the sum.",
+        "Diagonals from one vertex divide the polygon into 11 − 2 = 9 triangles. Their angles total 9 × 180° = 1620°. Check that the student gives the total for the polygon.",
+      ],
+      "IM2.2.2": [
+        "In parallelogram LMNP, angle P measures 132°. Find angle L in degrees. Justify your answer.",
+        "P and L are consecutive vertices. Since PN and LM are parallel, the interior angles on the same side of PL are supplementary. Angle L measures 180° − 132° = 48°.",
+      ],
+      "IM2.2.3": [
+        "The diagonals of quadrilateral WXYZ meet at T. XT = ZT = 12 cm. WT = (5x + 3) cm and YT = 43 cm. Find x so WXYZ is a parallelogram. Show why your value is sufficient.",
+        "T already bisects XZ. For T to bisect WY, solve 5x + 3 = 43 to get x = 8. The diagonals now bisect each other, which proves that WXYZ is a parallelogram.",
+      ],
+      "IM2.2.4": [
+        "A rectangular board has width 9 cm and diagonal 41 cm. Find its length. Show your equation and justify the length you choose.",
+        "The diagonal is the hypotenuse. The squared length is 41² − 9² = 1,600 cm². The positive square root gives 40 cm. Check that the student reports a length.",
+      ],
+      "IM2.2.5": [
+        "A rhombus has diagonals of lengths 16 cm and 30 cm. Find the length of a side. Explain how the diagonals help.",
+        "The diagonals bisect each other at right angles. A side is the hypotenuse of a triangle with legs 8 cm and 15 cm. Its length is √(8² + 15²) = 17 cm. Check that the student halves both diagonals.",
+      ],
+      "IM2.2.6": [
+        "A trapezoid has bases of lengths 13 cm and 24 cm. Find its midsegment length. Explain how you used the bases.",
+        "The midsegment length is the mean of the two base lengths. It is (13 + 24) ÷ 2 = 18.5 cm. Check that the student divides the full sum by 2.",
+      ],
+      "IM2.3.1": [
+        "A dilation with center (0, 0) and scale factor 5 maps R = (−3, 2) to R′. Find the x-coordinate of R′. Explain its sign.",
+        "The x-coordinate is 5(−3) = −15. A positive scale factor keeps the image to the left of the origin. A distance of 15 alone omits the sign.",
+      ],
+      "IM2.3.2": [
+        "Two polygons are similar. A side of 8 cm on the smaller polygon matches a side of 14 cm on the larger polygon. A second side on the smaller polygon measures 12 cm. Find its matching length. Show your proportion.",
+        "The scale factor from small to large is 14/8 = 7/4. Solve x/12 = 14/8 to get x = 21 cm. Check that the student uses the same order for both ratios.",
+      ],
+      "IM2.3.3": [
+        "Triangle PQR has angles P = 43° and R = 69°. Triangle XYZ has angles X = 69° and Y = 43°. Explain why the triangles are similar. Find angle Z and its matching angle.",
+        "P matches Y and R matches X. The two equal angle pairs establish similarity by angle-angle. The remaining angles Z and Q each measure 180° − 69° − 43° = 68°.",
+      ],
+      "IM2.3.4": [
+        "Triangle MNP has MN = 8 cm, NP = 10 cm and PM = 12 cm. Triangle XYZ has XY = 12 cm and YZ = 15 cm. Find ZX so the triangles are similar in the stated order. Check all three ratios.",
+        "XY/MN = 12/8 = 3/2 and YZ/NP = 15/10 = 3/2. Set ZX/PM = 3/2 to get ZX = 18 cm. The three equal ratios establish side-side-side similarity.",
+      ],
+      "IM2.3.5": [
+        "In triangle LMN, P lies between L and M. Q lies between L and N. PQ is parallel to MN. LP = 6 cm, PM = 9 cm and LQ = 10 cm. Find QN. Explain your proportion.",
+        "The parallel segment divides the sides proportionally. LP/PM = LQ/QN gives 6/9 = 10/QN, so QN = 15 cm. A result of 25 cm gives the entire side LN.",
+      ],
+      "IM2.3.6": [
+        "Two similar triangles have matching bases of 10 cm and 14 cm. The altitude to the 10 cm base is 15 cm. Find the altitude to the 14 cm base. Explain why your scale factor applies.",
+        "Corresponding altitudes are lengths, so their ratio equals the base ratio. The altitude is 15 × 14/10 = 21 cm. The square of the ratio would apply to areas.",
+      ],
+      "IM2.4.1": [
+        "Find the positive geometric mean of 12 and 27. Show the equation that determines it. Explain your choice of root.",
+        "Write 12/g = g/27. Then g² = 12 × 27 = 324. The positive root is g = 18. A value of 19.5 would give the arithmetic mean.",
+      ],
+      "IM2.4.2": [
+        "A right triangle has legs of lengths 12 m and 35 m. Find the hypotenuse length. Show your calculation.",
+        "The Pythagorean theorem gives c² = 12² + 35² = 144 + 1225 = 1369. Take the positive square root to get c = 37 m. Check that the student adds the two squares.",
+      ],
+      "IM2.4.3": [
+        "Find the distance in units between A = (3, −4, 8) and B = (−1, 4, 0). Show the three coordinate changes and your calculation.",
+        "The changes from A to B are −4, 8 and −8. The distance is √((−4)² + 8² + (−8)²) = √144 = 12 units. Check that the student includes all three coordinates.",
+      ],
+      "IM2.4.4": [
+        "The hypotenuse of a 30°–60°–90° triangle measures 32 cm. Find the length of the side opposite 30°. Explain your choice of ratio.",
+        "The side opposite 30° is the shorter leg. Its ratio to the hypotenuse is 1 to 2. The length is 32 ÷ 2 = 16 cm. Check which angle the student uses.",
+      ],
+      "IM2.4.5": [
+        "Triangle UVW has a right angle at V. UV = 20 cm, VW = 21 cm and UW = 29 cm. Find sin U. Explain which sides give the ratio.",
+        "VW lies opposite angle U. UW is the hypotenuse because it lies opposite the right angle. Thus sin U = VW/UW = 21/29. The ratio 20/29 gives cos U.",
+      ],
+      "IM2.4.6": [
+        "A straight track rises at 30° to level ground. A cart travels 34 m up the track. Find its vertical rise. Show the trigonometric equation.",
+        "The vertical rise h is opposite 30°. The distance along the track is the hypotenuse. Thus h/34 = sin 30° = 1/2, so h = 17 m.",
+      ],
+      "IM2.4.7": [
+        "Triangle RST has angle R of 30° and angle S of 120°. ST measures 9 cm. Use the Law of Sines to find RT exactly. Show the side and angle pairs.",
+        "RT lies opposite S and ST lies opposite R. Solve RT/sin 120° = 9/sin 30°. Then RT = 9(√3/2)/(1/2) = 9√3 cm. The larger angle must have the longer opposite side.",
+      ],
+      "IM2.4.8": [
+        "Two sides of a triangle measure 9 cm and 11 cm. The angle between them is 60°. The opposite side measures x cm. Find x² and show the calculation.",
+        "The Law of Cosines gives x² = 9² + 11² − 2(9)(11)cos 60° = 202 − 99 = 103. Check the minus sign and the request for the square.",
+      ],
+      "IM2.5.1": [
+        "A circular lid has a radius of 11 cm. Its circumference is kπ cm. Find k. Show your formula and substitution.",
+        "The circumference is 2πr = 2π(11) = 22π cm. Thus k = 22. A coefficient of 121 comes from the area formula.",
+      ],
+      "IM2.5.2": [
+        "A circle has center M. The minor arc PQ measures 114°. Find the smaller angle PMQ in degrees. Explain how the position of M affects your answer.",
+        "M is the center, so PMQ is a central angle. Its measure equals that of the intercepted arc, 114°. A result of 57° would use the inscribed angle rule.",
+      ],
+      "IM2.5.3": [
+        "A circle has radius 25 cm. The perpendicular distance from its center to a chord is 15 cm. Find the length of the chord. Justify your steps.",
+        "The perpendicular from the center bisects the chord. The half length is √(25² − 15²) = √400 = 20 cm. The full length is 2 × 20 = 40 cm. Check that the student doubles the result.",
+      ],
+      "IM2.5.4": [
+        "P, Q and R lie on a circle. The arc PR that excludes Q measures 204°. Find angle PQR in degrees. Explain the relationship you used.",
+        "Angle PQR is inscribed. Its measure is half that of its intercepted arc, so 204° ÷ 2 = 102°. A result of 78° uses the arc that contains Q.",
+      ],
+      "IM2.5.5": [
+        "From a point F outside a circle, segments FG and FH are tangent at G and H. FG = (2u + 13) cm and FH = (5u − 14) cm. Find u. Justify your equation.",
+        "Tangent segments from the same external point to the same circle have equal lengths. Solve 2u + 13 = 5u − 14 to get 3u = 27 and u = 9. Both segments measure 31 cm.",
+      ],
+      "IM2.5.6": [
+        "Two secant rays start at the same point outside a circle. Their intercepted arcs measure 168° between the far points and 46° between the near points. Find the angle between the rays. Explain your calculation.",
+        "The vertex lies outside the circle. Use half the difference of the intercepted arc measures. The angle measures (168° − 46°) ÷ 2 = 61°. A half sum would apply to two chords that intersect inside.",
+      ],
+      "IM2.5.7": [
+        "A circle has equation (x + 8)² + (y − 1)² = 169. Find the radius in units. Explain which part of the equation you used.",
+        "The right side is the squared radius. The radius is a length, so r = √169 = 13 units. Check that the student distinguishes the radius from the center coordinates.",
+      ],
+      "IM2.5.8": [
+        "A parabola has vertex (0, 0) and equation x² = −36y. Find the y-coordinate of its focus. Explain the sign.",
+        "For x² = 4py, the focus is (0, p). Solve 4p = −36 to get p = −9. The parabola opens downward, so its focus lies below the vertex.",
+      ],
+      "IM2.6.1": [
+        "The parallel sides of a trapezoid measure 11 cm and 19 cm. The perpendicular height is 8 cm. Find the area. Show your calculation.",
+        "The mean base length is (11 + 19)/2 = 15 cm. The area is 15 × 8 = 120 cm². Check the factor of one half.",
+      ],
+      "IM2.6.2": [
+        "A regular polygon has perimeter 56 cm and apothem 7 cm. Find its area. Explain how the two lengths enter your calculation.",
+        "Join the center to each vertex. The bases of the triangles total 56 cm. Each triangle has height 7 cm. The area is 56 × 7/2 = 196 cm².",
+      ],
+      "IM2.6.3": [
+        "A circle has radius 10 m. A sector has central angle 72°. Express the sector area as kπ m². Find k and show your work.",
+        "The sector covers 72/360 = 1/5 of the circle. The area is π × 10²/5 = 20π m². Thus k = 20. Check that the student uses the squared radius.",
+      ],
+      "IM2.6.4": [
+        "A closed rectangular box measures 4 cm by 6 cm by 9 cm. Find its total surface area. Show which faces you include.",
+        "The three pairs of opposite faces have areas of 24, 36 and 54 cm² per face. The surface area is 2(24 + 36 + 54) = 228 cm². Check for all six faces.",
+      ],
+      "IM2.6.5": [
+        "A rectangular card measures 9 cm by 14 cm. Rotate it one full turn about the line through a 14 cm edge. Find the radius of the resulting cylinder. Explain your choice.",
+        "The opposite long edge stays 9 cm from the axis. It traces circles with radius 9 cm. The 14 cm edge gives the height.",
+      ],
+      "IM2.6.6": [
+        "A pyramid has base area 52 m² and perpendicular height 9 m. Find the volume. Show your calculation with units.",
+        "A prism with this base and height has volume 52 × 9 = 468 m³. The pyramid has one third of this volume. Its volume is 468/3 = 156 m³.",
+      ],
+      "IM2.6.7": [
+        "A cone has radius 6 cm and perpendicular height 7 cm. Its volume is kπ cm³. Find k and show the calculation.",
+        "The circular base has area 36π cm². The volume is 36π × 7/3 = 84π cm³. Thus k = 84. Check the square of the radius and the division by 3.",
+      ],
+      "IM2.6.8": [
+        "Two similar solids have corresponding edges of 4 cm and 5 cm. The smaller solid has volume 128 cm³. Find the larger volume. Explain the scale factor you use.",
+        "Lengths increase by a factor of 5/4. Volume scales in three dimensions. The larger volume is 128 × (5/4)³ = 128 × 125/64 = 250 cm³.",
+      ],
+      "IM2.6.9": [
+        "A metal sample has mass 143 g and volume 22 cm³. Find its density in grams per cubic centimeter. Show how the units determine your calculation.",
+        "Divide mass by volume to get grams per cubic centimeter. The density is 143 g ÷ 22 cm³ = 6.5 g/cm³. Multiplying by 22 cm³ gives the original mass.",
+      ],
+      "IM2.7.1": [
+        "A game uses a spinner with four different symbols and a die numbered from 1 to 8. Spin once and roll once. Each pair is possible. How many distinct symbol and number pairs are there? Explain the count.",
+        "Each of 4 symbols can occur with each of 8 numbers. There are 4 × 8 = 32 pairs. Check that the student counts complete pairs.",
+      ],
+      "IM2.7.2": [
+        "A ticket has one letter from J, K, L and M, followed by a digit from 0 through 4. All tickets are equally likely. Find the probability of K and an even digit. List the favorable tickets and show the total count.",
+        "There are 4 × 5 = 20 tickets. The favorable tickets are K0, K2 and K4. The probability is 3/20. Check that the student includes zero and applies both conditions.",
+      ],
+      "IM2.7.3": [
+        "Choose a point uniformly on a 28 cm segment. What is the probability that its distance from the left end is between 6 cm and 21 cm? Explain your calculation.",
+        "The specified interval has length 21 − 6 = 15 cm. Uniform selection gives probability 15/28. Check that the student compares lengths and does not count integer marks.",
+      ],
+      "IM2.7.4": [
+        "A class chooses two different students from nine volunteers to carry a banner together. The two roles are identical. How many different teams can the class choose? Explain your count.",
+        "There are 9 × 8 = 72 ordered selections. Each team appears in two orders. Divide by 2 to get 36 teams.",
+      ],
+      "IM2.7.5": [
+        "A bag contains six yellow and four purple beads. Draw two beads at random without replacement. Find the probability that both are yellow. Explain each factor.",
+        "The first bead is yellow with probability 6/10. After a yellow draw, 5 of 9 beads are yellow. The probability is (6/10)(5/9) = 1/3. Check both counts after the first draw.",
+      ],
+      "IM2.7.6": [
+        "For events R and S, P(R) = 0.62, P(S) = 0.41 and P(R and S) = 0.19. Find the probability that at least one event occurs. Explain how you count outcomes in both events.",
+        "The sum counts each shared outcome twice. Subtract the overlap once. The probability is 0.62 + 0.41 − 0.19 = 0.84.",
+      ],
+      "IM2.7.7": [
+        "A shop has 48 lamps. Of the 18 desk lamps, 10 have blue shades. Select one lamp uniformly. Given that it is a desk lamp, find the probability of a blue shade. Explain your denominator.",
+        "The condition restricts the sample space to the 18 desk lamps. Ten qualify. The probability is 10/18 = 5/9. The total of 48 includes other lamps.",
+      ],
+      "IM2.7.8": [
+        "A table lists fiction and nonfiction loans in that order. The Monday row is (13, 17). The Tuesday row is (22, 9). How many nonfiction loans were there over both days? Identify the entries you use.",
+        "The second entry in each row gives nonfiction loans. Add 17 + 9 = 26 loans. Check that the student totals one column across both rows.",
+      ],
+      "IM2.8.1": [
+        "A function h has ordered pairs (−5, 2), (2, −8), (−8, 9) and (9, 2). Find h(2). Explain which pair determines the value.",
+        "The first coordinate gives the input. The pair (2, −8) gives h(2) = −8. Other pairs with 2 as an output do not give h(2).",
+      ],
+      "IM2.8.2": [
+        "Find the x-coordinate where the line y = 3x + 24 crosses the x-axis. Explain which coordinate you set to zero.",
+        "Every point on the x-axis has y = 0. Solve 0 = 3x + 24 to get x = −8. The intercept is (−8, 0).",
+      ],
+      "IM2.8.3": [
+        "For real x, let f(x) = 3(x + 4)² − 11. Find the minimum value of f. Explain why no smaller output is possible.",
+        "The square is nonnegative. At x = −4 the square equals zero, so the minimum output is −11. Check that the student distinguishes the input from the minimum value.",
+      ],
+      "IM2.8.4": [
+        "Let f(x) = −4x + 3 and g(x) = x² − 2. Find g(−2) − f(−2). Show both function values.",
+        "The values are f(−2) = 8 + 3 = 11 and g(−2) = 4 − 2 = 2. Subtract in the stated order to get 2 − 11 = −9.",
+      ],
+      "IM2.8.5": [
+        "For y ≤ 4x − 7, find the y-coordinate of the boundary point at x = −3. Show how you use the boundary equation.",
+        "On the boundary, y = 4x − 7. Substitute x = −3 to get y = −12 − 7 = −19. A smaller y satisfies the inequality but lies below the boundary.",
+      ],
+      "IM2.8.6": [
+        "The floor function gives the greatest integer less than or equal to its input. Find floor(−4.15). Explain your choice using consecutive integers.",
+        "Since −5 ≤ −4.15 < −4, the answer is −5. The integer −4 exceeds the input even though it is closer.",
+      ],
+      "IM2.8.7": [
+        "Let f(x) = x² and g(x) = 4f(x − 5) − 6. Find g(2). Show the input and output of f.",
+        "The input to f is 2 − 5 = −3. Thus f(−3) = 9 and g(2) = 4 × 9 − 6 = 30. Check the order of the input and output changes.",
+      ],
+      "IM2.9.1": [
+        "Solve 6(x + 4) − 5 = 7. Show the equations you use and check your answer.",
+        "Add 5 to get 6(x + 4) = 12. Divide by 6 to get x + 4 = 2. Thus x = −2. Check that 6(−2 + 4) − 5 = 7.",
+      ],
+      "IM2.9.2": [
+        "Solve |4x − 5| = 23. Identify the larger solution. Show how you find both values.",
+        "Solve 4x − 5 = 23 and 4x − 5 = −23. The solutions are 7 and −9/2. The larger solution is 7. Check that the student considers both signs.",
+      ],
+      "IM2.9.3": [
+        "A line passes through (−6, 5) and (4, −3). Find the slope. Show the two changes you use.",
+        "From the first point to the second, the change in y is −3 − 5 = −8. The change in x is 4 − (−6) = 10. The slope is −8/10 = −4/5. Accept the reverse order for both changes.",
+      ],
+      "IM2.9.4": [
+        "Find the x-coordinate where y = 3x + 8 and y = −x − 4 intersect. Show how you find the point. Check it in both equations.",
+        "At the intersection, 3x + 8 = −x − 4. Thus 4x = −12 and x = −3. Both equations give y = −1. Check that the student reports the horizontal coordinate.",
+      ],
+      "IM2.9.5": [
+        "Solve 5x + 2y = 29 and 3x − 2y = 27. Find x. Show your elimination step and check the solution.",
+        "Adding the equations gives 8x = 56, so x = 7. Then 35 + 2y = 29 gives y = −3. Check that 35 − 6 = 29 and 21 + 6 = 27.",
+      ],
+      "IM2.9.6": [
+        "The inequalities are y ≥ 3x + 2 and y ≤ 4 − x. At x = −2, find the least permitted y. Show how both inequalities affect your answer.",
+        "Substitution gives y ≥ −4 and y ≤ 6. The common interval is −4 ≤ y ≤ 6. The least permitted value is −4 because the lower bound is included.",
+      ],
+      "IM2.9.7": [
+        "Maximize P = 6x + 5y for x ≥ 0, y ≥ 0 and x + y ≤ 8. Give the maximum value and explain why it is greatest.",
+        "The feasible triangle has vertices (0, 0), (8, 0) and (0, 8). The linear objective has values 0, 48 and 40 there. Its maximum is 48 at (8, 0). Accept the bound P ≤ 6(x + y) ≤ 48 with equality at (8, 0).",
+      ],
+      "IM2.9.8": [
+        "Solve x + y + z = 19, x − y = −2 and z = 5. Find x and show how you eliminate the other variables.",
+        "Substitute z = 5 to get x + y = 14. Add x − y = −2 to get 2x = 12, so x = 6. Then y = 8. Check that 6 + 8 + 5 = 19 and 6 − 8 = −2.",
+      ],
+      "IM2.9.9": [
+        "The graphs y = |x + 3| and y = 5 meet twice. Find the smaller x-coordinate. Show how you find both intersections.",
+        "Solve x + 3 = 5 and x + 3 = −5. The points are (2, 5) and (−8, 5). The smaller x-coordinate is −8. Check that the student uses both sides of the vertex.",
+      ],
+      "IM2.10.1": [
+        "Write t⁷ · t⁶ as a single power of t. Give the exponent. Explain your rule using factors.",
+        "The product contains seven factors of t and six more. Thus t⁷ · t⁶ = t¹³. The exponent is 13. Check that the student adds the exponents for a common base.",
+      ],
+      "IM2.10.2": [
+        "For m ≠ 0, write m¹⁷ ÷ m⁶ as a single power of m. Give the exponent and explain how you found it.",
+        "Cancel six common factors of m. The remaining exponent is 17 − 6 = 11. The quotient is m¹¹. The nonzero condition allows cancellation.",
+      ],
+      "IM2.10.3": [
+        "Evaluate 4⁻³ as a fraction. Explain the effect of the negative exponent.",
+        "The negative exponent gives the reciprocal of the positive power. Since 4³ = 64, the answer is 1/64. The negative sign applies to the exponent.",
+      ],
+      "IM2.10.4": [
+        "Evaluate 216^(2/3). Show how the numerator and denominator of the exponent affect your calculation.",
+        "The denominator 3 gives a cube root. Since 6³ = 216, the cube root is 6. The numerator 2 gives a square. The value is 6² = 36.",
+      ],
+      "IM2.10.5": [
+        "Write √605 as a√5 with a positive. Find a and show the factorization you use.",
+        "Since 605 = 121 × 5, √605 = √121 × √5 = 11√5. Thus a = 11. Check that the student takes the positive square root of the square factor.",
+      ],
+      "IM2.10.6": [
+        "Write 8√7 + 6√7 as a√7. Find a. Explain which part of each term stays the same.",
+        "Both terms contain √7. Factor it out to get (8 + 6)√7 = 14√7. Thus a = 14. The number under the radical stays 7.",
+      ],
+      "IM2.10.7": [
+        "Solve 2^(x + 3) = 512. Show how you compare the powers.",
+        "Write 512 = 2⁹. With the same base 2, equal powers have equal exponents. Thus x + 3 = 9 and x = 6. Check that the student solves for x after finding the exponent.",
+      ],
+      "IM2.11.1": [
+        "Add 4x² − 7x + 6 and 5x² + 2x − 3. Show the sum in standard form. Identify the coefficient of x.",
+        "Combine like terms to get 9x² + (−7 + 2)x + 3 = 9x² − 5x + 3. The coefficient of x is −5. Check the sign of the first linear term.",
+      ],
+      "IM2.11.2": [
+        "Expand 6x(5x² − 4x + 3). Show each product. Identify the coefficient of x².",
+        "The products are 30x³, −24x² and 18x. Their sum is 30x³ − 24x² + 18x. The coefficient of x² is −24. Check the product of 6x and −4x.",
+      ],
+      "IM2.11.3": [
+        "Expand (x + 9)(x − 2). Show the products that give the linear term. Find the coefficient of x.",
+        "Expand to get x² − 2x + 9x − 18 = x² + 7x − 18. The coefficient is 7. Check that the student combines both linear products with their signs.",
+      ],
+      "IM2.11.4": [
+        "Expand (x − 11)². Find the coefficient of x. Show how the linear term forms.",
+        "The product (x − 11)(x − 11) gives x² − 11x − 11x + 121. The two linear terms combine to give −22x. The coefficient is −22.",
+      ],
+      "IM2.11.5": [
+        "Factor 44x² + 20x as 4x(ax + b). Find a and show how to verify the factors.",
+        "Remove the common factor 4x to get 4x(11x + 5). Thus a = 11. Expansion gives 4x · 11x = 44x² and 4x · 5 = 20x.",
+      ],
+      "IM2.11.6": [
+        "Factor x² + 14x + 48 as (x + a)(x + b), where 0 < a < b. Find a. Show how you choose the pair.",
+        "The numbers must have sum 14 and product 48. Since 6 + 8 = 14 and 6 × 8 = 48, the factors are (x + 6)(x + 8). The smaller value is a = 6.",
+      ],
+      "IM2.11.7": [
+        "Factor x² − 196 as (x − a)(x + a), with a positive. Find a. Show how to verify your answer.",
+        "The product gives x² − a² because the linear terms cancel. Since 14² = 196, a = 14. Expanding (x − 14)(x + 14) gives x² − 196.",
+      ],
+      "IM2.12.1": [
+        "Find the x-coordinate of the vertex of y = 3x² − 30x + 7. Show how the coefficients determine your answer.",
+        "Here a = 3 and b = −30. The vertex has x-coordinate −b/(2a) = 30/6 = 5. Check the sign of b and the full denominator.",
+      ],
+      "IM2.12.2": [
+        "Shift the graph of y = x² left 3 units and down 11 units. Find the y-coordinate of the new vertex. Show where the vertex moves.",
+        "The vertex starts at (0, 0). It moves to (−3, 0) and then to (−3, −11). The y-coordinate is −11. Only the vertical shift changes this coordinate.",
+      ],
+      "IM2.12.3": [
+        "The graph of y = x² − 64 crosses the x-axis twice. Find the positive x-coordinate of a crossing. Show how you locate both crossings.",
+        "On the x-axis, y = 0. Solve x² = 64 to get x = −8 and x = 8. The crossings are (−8, 0) and (8, 0). The positive x-coordinate is 8.",
+      ],
+      "IM2.12.4": [
+        "Solve x² − 7x − 30 = 0 by factoring. Show both roots and identify the smaller one.",
+        "The factors give (x − 10)(x + 3) = 0. Either factor can be zero. The roots are 10 and −3. The smaller root is −3. Check the sign when solving x + 3 = 0.",
+      ],
+      "IM2.12.5": [
+        "Find c so that x² − 18x + c is a perfect square. Show how you find c and verify your result by expansion.",
+        "Half of −18 is −9. Square it to get c = 81. Expanding (x − 9)² gives x² − 18x + 81. Check the signed half and the square separately.",
+      ],
+      "IM2.12.6": [
+        "Find the discriminant of 4x² − 6x − 5 = 0. Show your substitution and calculation.",
+        "Use a = 4, b = −6 and c = −5. Then b² − 4ac = (−6)² − 4(4)(−5) = 36 + 80 = 116. Check the square of the negative coefficient and the subtraction of a negative product.",
+      ],
+      "IM2.12.7": [
+        "The graphs y = x² and y = 2x + 15 intersect twice. Find the larger x-coordinate. Show how you find both x-values.",
+        "Set the outputs equal. Then x² − 2x − 15 = (x − 5)(x + 3) = 0. The two x-values are 5 and −3. The larger is 5. Both equations give y = 25 there.",
+      ],
+      "IM2.12.8": [
+        "A model y = ax² + bx + c passes through (0, 6), (1, 9) and (2, 8). Find a and show how the three points determine it.",
+        "The first point gives c = 6. The other points give a + b = 3 and 4a + 2b = 2. Subtract twice the first of these equations from the second to get 2a = −4. Thus a = −2. Accept the second difference −4 divided by 2 for unit spacing.",
+      ],
+      "IM2.12.9": [
+        "Let f(x) = 3x + 1 and g(x) = x² − 4. Find f(g(−5)). Show the intermediate value and explain the order.",
+        "The inner function acts first. The value g(−5) = 25 − 4 = 21 becomes the input to f. Thus f(21) = 3 × 21 + 1 = 64. Check that the student uses composition.",
+      ],
+      "IM2.13.1": [
+        "The terminal side of θ is in quadrant II. If sin θ = 20/29, find cos θ as a fraction. Show your work and justify the sign.",
+        "Use cos² θ = 1 − sin² θ = (841 − 400)/841 = 441/841. The horizontal coordinate is negative in quadrant II. Thus cos θ = −21/29.",
+      ],
+      "IM2.13.2": [
+        "If sin α = 24/25 and cos α = −7/25, find tan α as a fraction. Show the identity and the calculation.",
+        "Use tan α = sin α / cos α. The quotient (24/25) ÷ (−7/25) is −24/7. Check the order of division and the negative sign.",
+      ],
+      "IM2.13.3": [
+        "Use the cosine difference identity to evaluate [cos(135° − 60°)]² exactly. Show the identity and the calculation.",
+        "Use cos(A − B) = cos A cos B + sin A sin B. Substitution gives (−√2/2)(1/2) + (√2/2)(√3/2) = (√6 − √2)/4. Squaring gives (8 − 4√3)/16 = (2 − √3)/4. Check the cross term.",
+      ],
+      "IM2.13.4": [
+        "For an acute angle β, sin β = 9/41 and cos β = 40/41. Find sin(2β) as a fraction. Show the identity you use.",
+        "Use sin(2β) = 2 sin β cos β. The result is 2(9/41)(40/41) = 720/1681. Check that the student includes the factor 2.",
+      ],
+      "IM2.13.5": [
+        "Solve sin θ = −√2/2 for 0° ≤ θ < 360°. Show how you locate both angles. Identify the larger solution.",
+        "The reference angle is 45°. Sine is negative in quadrants III and IV. The solutions are 180° + 45° = 225° and 360° − 45° = 315°. The larger solution is 315°.",
+      ],
+    };
+    function checkpointStep(lesson, name) {
+      const id = lesson[name + " skill rows"];
+      const skill = id && db.skills[id - 1];
+      return (
+        "<p><strong>" +
+        esc(lesson[name]) +
+        "</strong></p>" +
+        (skill
+          ? '<p>Skill to check · <a target="_blank" rel="noopener noreferrer" href="#skills-' +
+            id +
+            '">' +
+            esc(skill["First lesson"].replace(".", " ") + " · " + skill.Skill) +
+            "</a></p>" +
+            sharedLink(id)
+          : "")
+      );
+    }
+    function confirmationLink(lesson) {
+      return (
+        '<a target="_blank" rel="noopener noreferrer" href="#confirm-' +
+        esc(lesson) +
+        '">Check independent work · ' +
+        esc(lesson.replace(".", " ")) +
+        "</a>"
+      );
+    }
+    function checkpointConfirmation(start) {
+      const lessons = db.lessons.filter((row) => checkpointQuestions[row.Lesson]);
+      main.innerHTML =
+        '<div class="tools"><h2>Independent checkpoint question</h2>' +
+        "<p>Give this question without help. After a correction, use it on another day. If the student has seen it, choose a different problem. Check the method before you decide what to review.</p>" +
+        '<label>Lesson<select id="confirmLesson">' +
+        lessons
+          .map(
+            ({ Lesson, Topic }) =>
+              '<option value="' +
+              esc(Lesson) +
+              '">' +
+              esc(Lesson.replace(".", " ") + " · " + Topic) +
+              "</option>",
+          )
+          .join("") +
+        "</select></label>" +
+        worksheetControls;
+      const picker = $("#confirmLesson");
+      const key = $("#showKey");
+      bindWorksheetControls(key);
+      picker.value = start;
+      function draw() {
+        const lesson = lessons[picker.selectedIndex];
+        const [prompt, answer] = checkpointQuestions[lesson.Lesson];
+        key.setAttribute("aria-pressed", "false");
+        key.textContent = "Show teacher key";
+        $("#sheet").innerHTML =
+          "<h2>" +
+          esc(picker.value.replace(".", " ")) +
+          '</h2><article class="panel"><h3>Independent work</h3><p>' +
+          esc(prompt) +
+          '</p><div class="key" hidden><strong>Teacher key</strong><p>' +
+          esc(answer) +
+          "</p><strong>After an error</strong><p>Compare the work with the original checkpoint. Use only a check that matches the missed step. Ask the student to show that step on its own.</p><ul><li>" +
+          checkpointStep(lesson, "General check") +
+          "</li><li>" +
+          checkpointStep(lesson, "Specific check") +
+          "</li></ul></div></article>";
+      }
+      picker.onchange = () => {
+        location.replace("#confirm-" + picker.value);
+        draw();
+      };
+      draw();
+    }
+
     function practiceChecks(start, mode) {
       const prerequisites = mode === "prerequisites";
       const shared = mode === "shared";
@@ -66088,7 +66935,8 @@
           : "<p>Start with Direct entry. If the student succeeds, select Independent confirmation. If a step fails, select the skill that could explain the error. Ask the student to show the steps. If the error repeats, teach that step. Then select Return to the target. Give Independent confirmation later without help. Use a different problem if the student has seen it.</p>") +
         '<label>Target skill<select id="target">' +
         targets.map(option).join("") +
-        '</select></label><p id="targetName" class="small"></p><label>Worksheet<select id="component"></select></label><div id="relation" class="small"></div><div id="next" class="small"></div><button id="showKey" aria-pressed="false">Show teacher key</button> <button id="printChecks">Print student copy</button><p class="small">Draft for teacher review. These checks do not record grades, award mastery or change placement. Use a fresh independent task to confirm readiness.</p></div><div id="sheet"></div>';
+        '</select></label><p id="targetName" class="small"></p><label>Worksheet<select id="component"></select></label><div id="relation" class="small"></div><div id="next" class="small"></div>' +
+        worksheetControls;
       const target = $("#target"),
         component = $("#component"),
         key = $("#showKey");
@@ -66292,13 +67140,7 @@
         target.focus();
       };
       component.onchange = draw;
-      key.onclick = () => {
-        const show = key.getAttribute("aria-pressed") === "false";
-        key.setAttribute("aria-pressed", String(show));
-        key.textContent = show ? "Hide teacher key" : "Show teacher key";
-        for (const el of main.querySelectorAll(".key")) el.hidden = !show;
-      };
-      $("#printChecks").onclick = () => window.print();
+      bindWorksheetControls(key);
       selectTarget();
     }
 
@@ -66538,17 +67380,8 @@
                 .join("")
             : "";
         return (
-          "<div data-step><p><strong>" +
-          esc(lesson[name]) +
-          "</strong></p>" +
-          (skill
-            ? '<p>Skill to check · <a target="_blank" rel="noopener noreferrer" href="#skills-' +
-              id +
-              '">' +
-              esc(skill["First lesson"].replace(".", " ") + " · " + skill.Skill) +
-              "</a></p>" +
-              sharedLink(id)
-            : "") +
+          "<div data-step>" +
+          checkpointStep(lesson, name) +
           "<p>" +
           earlier[step] +
           " " +
@@ -66710,6 +67543,11 @@
               ? '<p class="small">No Common Core link for these lesson skills. Review the lesson objectives.</p>'
               : "") +
             (missed ? nextCheck(lesson, last) : "") +
+            (last.time >= earlierEnd
+              ? "<p>" +
+                confirmationLink(lesson.Lesson) +
+                " · Check the method on a different problem before you decide whether to advance.</p>"
+              : "") +
             (targets.length
               ? "<p>The latest checkpoint has an error. Compare the work with these lesson skills. Open only a worksheet that matches the method.</p><ul>" +
                 targets
@@ -68570,7 +69408,10 @@
     const sheetTarget = /^#prerequisites-([1-9]\d*)$/.exec(location.hash)?.[1];
     const sharedTarget = /^#shared-([1-9]\d*)$/.exec(location.hash)?.[1];
     const componentTarget = /^#checks-([1-9]\d*)$/.exec(location.hash)?.[1];
-    if (sharedIds.includes(sharedTarget)) go("shared", sharedTarget);
+    const confirmation = /^#confirm-(IM[12]\.\d+\.\d+)$/.exec(location.hash)?.[1];
+    if (confirmation && Object.hasOwn(checkpointQuestions, confirmation))
+      checkpointConfirmation(confirmation);
+    else if (sharedIds.includes(sharedTarget)) go("shared", sharedTarget);
     else if (componentTarget && checks[componentTarget]) go("checks", componentTarget);
     else if (sheetTarget && checkLinks.some(([, to]) => String(to) === sheetTarget))
       go("prerequisites", sheetTarget);
