@@ -179,3 +179,40 @@ it("keeps the earlier skill for a missed calculation with that attempt", async (
   expect(attempt.getByText(specific.skillId)).toBeInTheDocument();
   expect(attempt.queryByText(lesson.review.skillId)).toBeNull();
 });
+
+it("gives each attempt a private report row with the first answer time and latest help at each stage", async () => {
+  const attempt = saved.submissions[1];
+  query.mockResolvedValueOnce({
+    ...saved,
+    submissions: [
+      ...saved.submissions,
+      {
+        ...attempt,
+        attemptNumber: 3,
+        submittedAt: 3000,
+        parts: [
+          { ...attempt.parts[0], specific: true },
+          { ...attempt.parts[1], correct: true },
+          attempt.parts[3],
+        ],
+      },
+    ],
+  });
+  render(await ClassAnswers(args));
+  const expected = [
+    "IM1\t1970-01-01T00:00:02.000Z\tmodule-3-lesson-3\t2\tcorrect\tnone\tnone",
+    "IM1\t1970-01-01T00:00:01.000Z\tmodule-3-lesson-3\t1\tgeneral\tassisted\tsolution",
+    "IM1\t1970-01-01T00:00:03.000Z\tmodule-3-lesson-3\t3\tspecific\tcorrect\thint",
+  ];
+  const attempts = screen.getAllByRole("article");
+  expect(attempts).toHaveLength(expected.length);
+  attempts.forEach((article, index) => {
+    const scope = within(article);
+    fireEvent.click(scope.getByText("Review this attempt in the high school report"));
+    expect(scope.getByText(/Student progress.*Review IM1 practice/)).toBeVisible();
+    expect(scope.getByText(/first answer only/)).toBeVisible();
+    const row = scope.getByRole("textbox", { name: "IM1 practice row" });
+    expect(row).toHaveAttribute("readonly");
+    expect(row).toHaveValue(expected[index]);
+  });
+});

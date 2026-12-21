@@ -1751,6 +1751,8 @@ test("review IM2 checkpoints by date without awarding standards or placement", a
   const questions = JSON.parse(readFileSync(new URL("../../../apps/integrated-math-2/curriculum/questions.json",import.meta.url),"utf8"));
   await run(Object.keys(questions).map(slug => miss.replace("module-2-lesson-5",slug)));
   assert.equal(await results.locator("article").count(), 96);
+  assert.match(await results.innerText(), /Earlier grades · [^\n]*8\.G\.B\.6/);
+  assert.equal(await results.getByText(/No Common Core link/).count(), 1);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await panel.getByRole("button", {name:"Clear IM2 review"}).click();
   for(const field of [rows,start,end]) assert.equal(await field.inputValue(),"");
@@ -2001,4 +2003,83 @@ test("distinguish shared skills from whole standards across course records for e
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
   assert.equal(all.size, 77);
+});
+
+test("review IM1 practice without backdating help or giving credit for corrections", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 840 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  await page.getByText("Review IM1 practice", { exact: true }).click({ timeout: 2000 });
+  const panel = page.locator("#im1-review");
+  const rows = panel.getByLabel("IM1 practice rows");
+  const results = panel.locator("#im1-list");
+  const message = panel.getByRole("status");
+  const run = async (...lines) => {
+    await rows.fill(lines.join("\r\n"));
+    await panel.getByRole("button", { name: "Review practice", exact: true }).click();
+  };
+  const manual = page.getByLabel("Standard results");
+  await manual.fill("F-IF.B.6 U D");
+  const original =
+    "IM1\t2026-12-01T23:59:59.999Z\tmodule-3-lesson-3\t1\tspecific\tassisted\tsolution";
+  const later = "IM1\t2026-12-02T00:00:00.000Z\tmodule-3-lesson-3\t2\tgeneral\tcorrect\thint";
+  const late = "IM1\t2026-12-16T00:00:00.000Z\tmodule-3-lesson-3\t3\tcorrect\tnone\tnone";
+  const start = panel.getByLabel("Earlier IM1 cutoff (UTC)");
+  const end = panel.getByLabel("Current IM1 cutoff (UTC)");
+  await start.fill("2026-12-01");
+  await end.fill("2026-12-01");
+  await run(original);
+  assert.match(await message.innerText(), /earlier/i);
+  await end.fill("2026-12-15");
+  await run(later, late, original, later);
+  assert.match(await message.innerText(), /2 attempts.*1 duplicate.*1 after/);
+  assert.match(
+    await results.innerText(),
+    /Earlier.*Attempt 1.*Incorrect.*specific.*Earlier step.*Correct after a hint.*New problem.*solution.*Current.*Attempt 2.*Incorrect.*general.*Earlier step.*Correct before a hint.*New problem.*hint given/s,
+  );
+  assert.doesNotMatch(await results.innerText(), /Attempt 3|\/1/);
+  assert.match(await results.innerText(), /F-IF.B.6/);
+  assert.match(await panel.innerText(), /Only the first answer has a date/);
+  assert.equal(await results.locator("select,button,input,textarea").count(), 0);
+  assert.equal(await page.locator("#standard-summary").innerText(), "");
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await end.fill("2026-12-16");
+  assert.equal(await results.innerText(), "");
+  await run(late);
+  assert.match(await results.innerText(), /Attempt 3.*Correct/s);
+  assert.doesNotMatch(await results.innerText(), /Earlier step|New problem/);
+  for (const bad of [
+    original.replace("IM1", "IM2"),
+    original.replace("module-3", "module-23"),
+    original.replace("01T", "33T"),
+    original.replace("\t1\t", "\t0\t"),
+    original.replace("specific", "correct"),
+    original.replace("specific", "other"),
+    original.replace("assisted", "none"),
+    original.replace("assisted", "hint"),
+    original.replace("solution", "<svg>"),
+    original + "\tname",
+    original.replace("solution", "correct"),
+  ]) {
+    await run(original, bad);
+    assert.match(await message.innerText(), /row 2/);
+    assert.equal(await results.innerText(), "");
+  }
+  const questions = JSON.parse(
+    readFileSync(
+      new URL("../../../apps/integrated-math-1/curriculum/lesson-practice.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  await run(...Object.keys(questions).map((slug) => original.replace("module-3-lesson-3", slug)));
+  assert.equal(await results.locator("article").count(), 93);
+  assert.match(await results.innerText(), /Earlier grades · [^\n]*6\.EE\.A\.1/);
+  assert.equal(await results.getByText(/No Common Core link/).count(), 4);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await panel.getByRole("button", { name: "Clear IM1 review" }).click();
+  for (const field of [rows, start, end]) assert.equal(await field.inputValue(), "");
+  assert.equal(await results.innerText(), "");
+  assert.equal(await manual.inputValue(), "F-IF.B.6 U D");
 });

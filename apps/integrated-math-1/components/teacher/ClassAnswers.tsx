@@ -15,6 +15,13 @@ function result(part: Part) {
     : "Incorrect. The app gave a hint.";
 }
 
+function stageResult(parts: Part[], stage: "step" | "retry") {
+  const last = parts.findLast((part) => part.stage === stage);
+  if (!last) return "none";
+  if (last.correct) return last.usedHint ? "assisted" : "correct";
+  return last.worked ? "solution" : "hint";
+}
+
 export async function ClassAnswers({
   assignment,
   teacherId,
@@ -133,6 +140,34 @@ export async function ClassAnswers({
                 )}
               </div>
             ))}
+            <details className="space-y-2">
+              <summary className="cursor-pointer font-semibold">
+                Review this attempt in the high school report
+              </summary>
+              <p>
+                Copy this row. Open Student progress. Select Review IM1 practice. Paste rows for one
+                student in one class. Keep the rows private.
+              </p>
+              <p>The date and time apply to the first answer only. This practice earns no grade.</p>
+              <label className="block">
+                IM1 practice row
+                <textarea
+                  className="block w-full select-all rounded-panel border p-2 font-mono text-sm"
+                  readOnly
+                  spellCheck={false}
+                  rows={3}
+                  value={[
+                    "IM1",
+                    timestamp,
+                    page.slug,
+                    attemptNumber,
+                    parts[0].correct ? "correct" : specific ? "specific" : "general",
+                    stageResult(parts, "step"),
+                    stageResult(parts, "retry"),
+                  ].join("\t")}
+                />
+              </label>
+            </details>
           </article>
         );
       })}
