@@ -986,48 +986,51 @@ describe("IM2 teacher source revalidation", () => {
     expect(t.tables.learning_evidence).toEqual([]);
   });
 
-  it("rejects teacher evidence for a Guided submission linked to another lesson", async () => {
-    const t = runtime("guided_practice");
-    t.tables.profiles.push({ _id: "teacher", role: "teacher", organizationId: "school" });
-    t.tables.auth_credentials.push({
-      _id: "teacher-credential",
-      profileId: "teacher",
-      role: "teacher",
-      organizationId: "school",
-      isActive: true,
-    });
-    t.tables.classes.push({ _id: "class", teacherId: "teacher", archived: false });
-    t.tables.class_enrollments.push({
-      _id: "enrollment",
-      classId: "class",
-      studentId: "student",
-      status: "active",
-      enrolledAt: 0,
-    });
-    t.tables.class_lessons.push({
-      _id: "assignment",
-      classId: "class",
-      lessonId: "lesson",
-      assignedAt: 0,
-    });
-    const source = await submitPilotHandler(t.ctx as never, t.args as never, approved);
-    t.tables.activity_submissions[0].lessonId = "another-lesson";
+  it.each(["lessonId", "assignmentId"])(
+    "rejects teacher evidence for a Guided submission linked to another %s",
+    async (field) => {
+      const t = runtime("guided_practice");
+      t.tables.profiles.push({ _id: "teacher", role: "teacher", organizationId: "school" });
+      t.tables.auth_credentials.push({
+        _id: "teacher-credential",
+        profileId: "teacher",
+        role: "teacher",
+        organizationId: "school",
+        isActive: true,
+      });
+      t.tables.classes.push({ _id: "class", teacherId: "teacher", archived: false });
+      t.tables.class_enrollments.push({
+        _id: "enrollment",
+        classId: "class",
+        studentId: "student",
+        status: "active",
+        enrolledAt: 0,
+      });
+      t.tables.class_lessons.push({
+        _id: "assignment",
+        classId: "class",
+        lessonId: "lesson",
+        assignedAt: 0,
+      });
+      const source = await submitPilotHandler(t.ctx as never, t.args as never, approved);
+      t.tables.activity_submissions[0][field] = "another-record";
 
-    await expect(
-      recordTeacherExposureHandler(
-        t.ctx as never,
-        {
-          teacherId: "teacher",
-          studentId: "student",
-          classId: "class",
-          submissionId: source.submissionId,
-          idempotencyKey: "teacher",
-        } as never,
-        approved,
-      ),
-    ).rejects.toThrow("invalid_source_assignment");
-    expect(t.tables.learning_evidence).toEqual([]);
-  });
+      await expect(
+        recordTeacherExposureHandler(
+          t.ctx as never,
+          {
+            teacherId: "teacher",
+            studentId: "student",
+            classId: "class",
+            submissionId: source.submissionId,
+            idempotencyKey: "teacher",
+          } as never,
+          approved,
+        ),
+      ).rejects.toThrow("invalid_source_assignment");
+      expect(t.tables.learning_evidence).toEqual([]);
+    },
+  );
 
   it.each([
     ["nodeId", "wrong-node"],

@@ -246,6 +246,7 @@ export default defineSchema({
     .index("by_phase", ["phaseId"]),
 
   student_progress: defineTable({
+    assignmentId: v.optional(v.id("class_lessons")),
     lessonId: v.optional(v.id("lessons")),
     userId: v.id("profiles"),
     phaseId: v.id("phase_versions"),
@@ -264,10 +265,12 @@ export default defineSchema({
   })
     .index("by_user", ["userId"])
     .index("by_phase", ["phaseId"])
+    .index("by_user_assignment_phase", ["userId", "assignmentId", "phaseId"])
     .index("by_user_and_phase", ["userId", "phaseId"])
     .index("by_user_and_lesson", ["userId", "lessonId"]),
 
   activity_submissions: defineTable({
+    assignmentId: v.optional(v.id("class_lessons")),
     // Optional review belongs to one missed checkpoint. It cannot change the grade.
     checkpointPractice: v.optional(
       v.array(v.object({ prompt: v.string(), answer: v.string(), correct: v.boolean() })),
@@ -293,6 +296,15 @@ export default defineSchema({
     .index("by_user", ["userId"])
     .index("by_activity", ["activityId"])
     .index("by_user_and_activity", ["userId", "activityId"])
+    .index("by_user_assignment_activity_phase", ["userId", "assignmentId", "activityId", "phaseId"])
+    .index("by_user_assignment_activity_phase_score_max", [
+      "userId",
+      "assignmentId",
+      "activityId",
+      "phaseId",
+      "score",
+      "maxScore",
+    ])
     .index("by_user_activity_phase_score", ["userId", "activityId", "phaseId", "score", "maxScore"])
     .index("by_user_and_key", ["userId", "submissionKey"])
     .index("by_user_and_lesson", ["userId", "lessonId"])

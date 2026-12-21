@@ -3,6 +3,9 @@ import { requireStudentSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import type { Id } from "@/convex/_generated/dataModel";
 import { joinClass } from "./actions";
+function lessonPath({ slug, assignmentId }: { slug: string; assignmentId: string }) {
+  return `/student/lessons/${encodeURIComponent(slug)}?assignmentId=${encodeURIComponent(assignmentId)}`;
+}
 export default async function StudentDashboard({
   searchParams,
 }: {
@@ -53,8 +56,11 @@ export default async function StudentDashboard({
       </section>
       {next && (
         <p className="mb-6">
-          <Link className="btn-primary" href={`/student/lessons/${next.slug}`}>
-            Continue: {next.title}
+          <Link
+            className="btn-primary inline-block max-w-full [overflow-wrap:anywhere]"
+            href={lessonPath(next)}
+          >
+            Continue {next.className} · {next.title}
           </Link>
         </p>
       )}
@@ -63,16 +69,16 @@ export default async function StudentDashboard({
       ) : (
         <ul className="space-y-4">
           {lessons.map((lesson) => (
-            <li className="card-surface p-5" key={lesson.id}>
-              <Link href={`/student/lessons/${lesson.slug}`}>
-                {lesson.unitNumber}.{lesson.orderIndex} {lesson.title}
+            <li className="card-surface p-5 [overflow-wrap:anywhere]" key={lesson.assignmentId}>
+              <Link href={lessonPath(lesson)}>
+                {lesson.className} · {lesson.unitNumber}.{lesson.orderIndex} {lesson.title}
               </Link>
               <p>
                 {lesson.completed} of {lesson.total} phases complete
               </p>
               <progress
                 className="w-full"
-                aria-label={`${lesson.title} progress`}
+                aria-label={`${lesson.className} · ${lesson.title} progress`}
                 value={lesson.completed}
                 max={lesson.total || 1}
               />

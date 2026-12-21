@@ -439,6 +439,7 @@ export async function recordTeacherExposureHandler(
   if (
     submission.lessonId !== lesson._id ||
     !assignment ||
+    (submission.assignmentId !== undefined && submission.assignmentId !== assignment._id) ||
     submission.submittedAt < Math.max(enrollment.enrolledAt, assignment.assignedAt)
   )
     throw new Error("invalid_source_assignment");

@@ -80,9 +80,11 @@ function PracticeReview({
 
 function Question({
   question,
+  assignmentId,
   phaseId,
 }: {
   question: Extract<Section, { kind: "question" }>;
+  assignmentId: Lesson["assignmentId"];
   phaseId: string;
 }) {
   const [answer, setAnswer] = useState("");
@@ -99,6 +101,7 @@ function Question({
     try {
       const result = await save({
         operation: "submit",
+        assignmentId,
         phaseId,
         activityId: question.id,
         answer,
@@ -182,6 +185,7 @@ function Question({
             try {
               const next: Review = await save({
                 operation: "review",
+                assignmentId,
                 phaseId,
                 submissionId: review.submissionId,
                 position: review.position,
@@ -214,7 +218,7 @@ export function LearningSession({ lesson }: { lesson: Lesson }) {
     setPending(true);
     setMessage("");
     try {
-      await save({ operation: "complete", phaseId: current.id });
+      await save({ operation: "complete", assignmentId: lesson.assignmentId, phaseId: current.id });
       router.refresh();
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Could not save progress.");
@@ -257,7 +261,12 @@ export function LearningSession({ lesson }: { lesson: Lesson }) {
                 section.kind === "text" ? (
                   <MarkdownRenderer key={i} content={section.markdown} />
                 ) : (
-                  <Question key={section.id} question={section} phaseId={phase.id} />
+                  <Question
+                    key={section.id}
+                    question={section}
+                    assignmentId={lesson.assignmentId}
+                    phaseId={phase.id}
+                  />
                 ),
               )}
             </>

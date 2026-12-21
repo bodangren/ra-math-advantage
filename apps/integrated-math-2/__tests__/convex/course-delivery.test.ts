@@ -169,6 +169,22 @@ it("shows all 96 lessons on the roster and dashboard after review, publication a
     createdAt: 1,
     updatedAt: 1,
   });
+  expect((await dashboard())[0].completed).toBe(0);
+  const before: FunctionReturnType<typeof internal.teacher.getGradebook> = await invoke(
+    getGradebook,
+    ctx,
+    { ...classroom, unitNumber: 1 },
+  );
+  expect(before.students[0].completed[0]).toBe(0);
+  await db.insert("student_progress", {
+    userId,
+    assignmentId: initial[0].assignmentId,
+    phaseId: phases[0]._id,
+    status: "completed",
+    completedAt: Date.now(),
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+  });
   const spy = vi.spyOn(ctx.db, "query");
   const reads = () => spy.mock.calls.filter(([table]) => table === "student_progress").length;
   expect((await dashboard())[0].completed).toBe(1);

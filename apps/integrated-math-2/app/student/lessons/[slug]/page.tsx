@@ -6,12 +6,28 @@ import type { Id } from "@/convex/_generated/dataModel";
 import { LearningSession } from "@/components/lesson/LearningSession";
 import { LessonChecks } from "@math-platform/lesson-renderer/components";
 import { lessonChecks } from "@/lib/lesson-checks";
-export default async function LessonPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function LessonPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ slug: string }>;
+  searchParams?: Promise<{ assignmentId?: string | string[] }>;
+}) {
   const { slug } = await params;
-  const claims = await requireStudentSessionClaims(`/student/lessons/${slug}`);
+  const assignmentId = (await searchParams)?.assignmentId;
+  if (
+    assignmentId !== undefined &&
+    (typeof assignmentId !== "string" || !/^[a-zA-Z0-9_-]{1,100}$/.test(assignmentId))
+  )
+    notFound();
+  const suffix = assignmentId ? `?assignmentId=${assignmentId}` : "";
+  const claims = await requireStudentSessionClaims(
+    `/student/lessons/${encodeURIComponent(slug)}${suffix}`,
+  );
   const lesson = await fetchInternalQuery(internal.learning.getLesson, {
     userId: claims.sub as Id<"profiles">,
     slug,
+    ...(assignmentId ? { assignmentId } : {}),
   });
   if (!lesson) notFound();
   const match = /^module-(\d+)-lesson-(\d+)$/.exec(slug);
@@ -19,8 +35,9 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
     ? `/curriculum/worksheets/Int2_${match[1].padStart(2, "0")}${match[2].padStart(2, "0")}_practice.pdf`
     : null;
   return (
-    <article className="max-w-4xl mx-auto px-6 py-12">
+    <article key={`${lesson.slug}:${lesson.assignmentId}`} className="max-w-4xl mx-auto px-6 py-12">
       <Link href="/student/dashboard">My lessons</Link>
+      <p className="mt-4 [overflow-wrap:anywhere]">{lesson.className}</p>
       <h1 className="text-3xl font-display my-6">{lesson.title}</h1>
       {worksheet && (
         <p className="mb-6">
@@ -29,7 +46,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
           </a>
         </p>
       )}
-      <LessonChecks key={lesson.slug} checks={lessonChecks[lesson.slug]} returnId="lesson-work" />
+      <LessonChecks checks={lessonChecks[lesson.slug]} returnId="lesson-work" />
       <div id="lesson-work" tabIndex={-1}>
         <LearningSession lesson={lesson} />
       </div>

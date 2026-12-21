@@ -4,22 +4,34 @@ import { internalMutation, internalQuery } from "./_generated/server";
 import type { QueryCtx } from "./_generated/server";
 import type { Doc, Id } from "./_generated/dataModel";
 import { activeAccount } from "./auth";
+import { completedForLesson } from "./student";
 import questions from "../curriculum/questions.json";
 import reviews from "../curriculum/checkpoint-review.json";
 import inventory from "./seed/standards_inventory.json";
 import { questionSchema, gradeQuestion, type Question } from "../lib/practice/question";
 
-async function canAccessLesson(
+type Assignment = {
+  assignmentId: Id<"class_lessons">;
+  className: string;
+  lessonId: Id<"lessons">;
+  start: number;
+};
+
+async function lessonAssignment(
   ctx: Pick<QueryCtx, "db">,
   userId: Id<"profiles">,
   lessonId: Id<"lessons">,
-) {
+  assignmentId?: string,
+): Promise<Assignment | null> {
   const user = await activeAccount(ctx, userId);
-  if (!user || user.role !== "student") return false;
+  if (!user || user.role !== "student") return null;
   const enrollments = await ctx.db
     .query("class_enrollments")
     .withIndex("by_student_status", (q) => q.eq("studentId", userId).eq("status", "active"))
-    .take(100);
+    .take(101);
+  // Old lesson links are safe only when exactly one current assignment matches.
+  if (assignmentId === undefined && enrollments.length > 100) return null;
+  let selected: Assignment | null = null;
   for (const enrollment of enrollments) {
     if (enrollment.status !== "active") continue;
     const classroom = await ctx.db.get(enrollment.classId);
@@ -33,35 +45,72 @@ async function canAccessLesson(
         q.eq("classId", classroom._id).eq("lessonId", lessonId),
       )
       .unique();
-    if (assignment) return true;
+    if (!assignment || (assignmentId !== undefined && assignment._id !== assignmentId)) continue;
+    const start = Math.max(enrollment.enrolledAt, assignment.assignedAt);
+    if (
+      selected ||
+      !Number.isFinite(assignment.assignedAt) ||
+      !Number.isFinite(enrollment.enrolledAt) ||
+      start > Date.now()
+    )
+      return null;
+    selected = { assignmentId: assignment._id, lessonId, className: classroom.name, start };
+    if (assignmentId !== undefined) break;
   }
-  return false;
+  return selected;
+}
+
+async function phaseProgress(
+  ctx: Pick<QueryCtx, "db">,
+  userId: Id<"profiles">,
+  phaseId: Id<"phase_versions">,
+  scope: Assignment,
+) {
+  const row = await ctx.db
+    .query("student_progress")
+    .withIndex("by_user_assignment_phase", (q) =>
+      q.eq("userId", userId).eq("assignmentId", scope.assignmentId).eq("phaseId", phaseId),
+    )
+    .unique();
+  const completed = completedForLesson(row, scope.lessonId, scope.start);
+  return { row, completed };
+}
+
+async function currentVersion(ctx: Pick<QueryCtx, "db">, lessonId: Id<"lessons">) {
+  return ctx.db
+    .query("lesson_versions")
+    .withIndex("by_lesson_status_version", (q) =>
+      q.eq("lessonId", lessonId).eq("status", "published"),
+    )
+    .order("desc")
+    .first();
 }
 async function phaseContext(
   ctx: Pick<QueryCtx, "db">,
   userId: Id<"profiles">,
   phaseId: Id<"phase_versions">,
+  assignmentId?: Id<"class_lessons">,
 ) {
   const phase = await ctx.db.get(phaseId);
   const version = phase ? await ctx.db.get(phase.lessonVersionId) : null;
   if (!phase || !version || version.status !== "published") throw new ConvexError("not_available");
-  if (!(await canAccessLesson(ctx, userId, version.lessonId))) throw new ConvexError("not_allowed");
+  const scope = await lessonAssignment(ctx, userId, version.lessonId, assignmentId);
+  if (!scope) throw new ConvexError("not_allowed");
+  if ((await currentVersion(ctx, version.lessonId))?._id !== version._id)
+    throw new ConvexError("not_available");
   const phases = await ctx.db
     .query("phase_versions")
     .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", version._id))
     .take(100);
   for (const earlier of phases.filter((p) => p.phaseNumber < phase.phaseNumber)) {
-    const progress = await ctx.db
-      .query("student_progress")
-      .withIndex("by_user_and_phase", (q) => q.eq("userId", userId).eq("phaseId", earlier._id))
-      .unique();
-    if (progress?.status !== "completed") throw new ConvexError("complete_previous_phase");
+    const { completed } = await phaseProgress(ctx, userId, earlier._id, scope);
+    if (!completed) throw new ConvexError("complete_previous_phase");
   }
   const sections = await ctx.db
     .query("phase_sections")
     .withIndex("by_phase_version", (q) => q.eq("phaseVersionId", phaseId))
     .take(100);
-  return { phase, version, sections };
+  return { phase, version, sections, scope };
 }
 const commonCoreStandards = new Map(
   inventory.filter((item) => item.framework === "CCSS-M").map((item) => [item.code, item]),
@@ -243,15 +292,16 @@ async function latestMiss(
   userId: Id<"profiles">,
   activity: Doc<"activities">,
   phaseId: Id<"phase_versions">,
-  lessonId: Id<"lessons">,
+  scope: Assignment,
 ) {
   // The index orders each score separately. Ignore records that fail the saved answer check.
   const recent = (score: 0 | 1) =>
     ctx.db
       .query("activity_submissions")
-      .withIndex("by_user_activity_phase_score", (q) =>
+      .withIndex("by_user_assignment_activity_phase_score_max", (q) =>
         q
           .eq("userId", userId)
+          .eq("assignmentId", scope.assignmentId)
           .eq("activityId", activity._id)
           .eq("phaseId", phaseId)
           .eq("score", score)
@@ -261,7 +311,7 @@ async function latestMiss(
       .take(checkpointHistoryLimit);
   const [misses, successes] = await Promise.all([recent(0), recent(1)]);
   const verified = (row: Doc<"activity_submissions">) =>
-    recordedCheckpoint(row, lessonId, activity);
+    row.submittedAt >= scope.start && recordedCheckpoint(row, scope.lessonId, activity);
   const miss = misses.find(verified);
   if (!miss) return null;
   const correct = successes.find(verified);
@@ -288,6 +338,7 @@ const resultValidator = v.object({
 });
 export const submitAnswer = internalMutation({
   args: {
+    assignmentId: v.optional(v.id("class_lessons")),
     userId: v.id("profiles"),
     phaseId: v.id("phase_versions"),
     activityId: v.id("activities"),
@@ -298,7 +349,12 @@ export const submitAnswer = internalMutation({
   handler: async (ctx, args): Promise<Infer<typeof resultValidator>> => {
     if (args.answer.length > 128 || !args.submissionKey || args.submissionKey.length > 80)
       throw new ConvexError("invalid_answer");
-    const { sections, version, phase } = await phaseContext(ctx, args.userId, args.phaseId);
+    const { sections, version, phase, scope } = await phaseContext(
+      ctx,
+      args.userId,
+      args.phaseId,
+      args.assignmentId,
+    );
     if (
       !sections.some(
         (section) =>
@@ -312,12 +368,7 @@ export const submitAnswer = internalMutation({
       throw new ConvexError("not_available");
     const { data: question } = parsed;
     if (!validAnswer(question, args.answer)) throw new ConvexError("invalid_answer");
-    const progress = await ctx.db
-      .query("student_progress")
-      .withIndex("by_user_and_phase", (q) =>
-        q.eq("userId", args.userId).eq("phaseId", args.phaseId),
-      )
-      .unique();
+    const { completed } = await phaseProgress(ctx, args.userId, args.phaseId, scope);
     const lesson = phase.phaseType === "assessment" ? await ctx.db.get(version.lessonId) : null;
     const guide = lesson && checkpoint(lesson.slug, phase, sections, activity);
     const existing = await ctx.db
@@ -328,6 +379,8 @@ export const submitAnswer = internalMutation({
       .unique();
     if (existing) {
       if (
+        existing.assignmentId !== scope.assignmentId ||
+        existing.submittedAt < scope.start ||
         existing.activityId !== args.activityId ||
         existing.phaseId !== args.phaseId ||
         existing.submissionData?.answers?.response !== args.answer ||
@@ -337,10 +390,9 @@ export const submitAnswer = internalMutation({
         throw new ConvexError("replay_conflict");
       const restore =
         guide &&
-        progress?.status !== "completed" &&
+        !completed &&
         existing.score === 0 &&
-        (await latestMiss(ctx, args.userId, activity, args.phaseId, version.lessonId))?._id ===
-          existing._id;
+        (await latestMiss(ctx, args.userId, activity, args.phaseId, scope))?._id === existing._id;
       return {
         ...(restore ? { review: checkpointPractice(guide, existing)?.review } : {}),
         score: existing.score ?? 0,
@@ -348,18 +400,24 @@ export const submitAnswer = internalMutation({
         feedback: existing.feedback ?? "",
       };
     }
-    if (progress?.status === "completed") throw new ConvexError("phase_completed");
+    if (completed) throw new ConvexError("phase_completed");
     const result = gradeQuestion(question, args.answer);
     const now = Date.now();
     const prior = await ctx.db
       .query("activity_submissions")
-      .withIndex("by_user_and_activity", (q) =>
-        q.eq("userId", args.userId).eq("activityId", args.activityId),
+      .withIndex("by_user_assignment_activity_phase", (q) =>
+        q
+          .eq("userId", args.userId)
+          .eq("assignmentId", scope.assignmentId)
+          .eq("activityId", args.activityId)
+          .eq("phaseId", args.phaseId),
       )
       .order("desc")
       .first();
     const attemptNumber =
-      typeof prior?.submissionData?.attemptNumber === "number"
+      prior &&
+      prior.submittedAt >= scope.start &&
+      typeof prior.submissionData?.attemptNumber === "number"
         ? prior.submissionData.attemptNumber + 1
         : 1;
     const submissionData = {
@@ -384,6 +442,7 @@ export const submitAnswer = internalMutation({
       ],
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      assignmentId: scope.assignmentId,
       userId: args.userId,
       activityId: args.activityId,
       phaseId: args.phaseId,
@@ -403,6 +462,7 @@ export const submitAnswer = internalMutation({
 });
 export const submitReview = internalMutation({
   args: {
+    assignmentId: v.optional(v.id("class_lessons")),
     userId: v.id("profiles"),
     phaseId: v.id("phase_versions"),
     submissionId: v.id("activity_submissions"),
@@ -415,28 +475,31 @@ export const submitReview = internalMutation({
     const { userId, phaseId, submissionId, position, prompt, answer } = args;
     if (answer.length > 128 || numericAnswer(answer) === undefined)
       throw new ConvexError("invalid_answer");
-    const { phase, version, sections } = await phaseContext(ctx, userId, phaseId);
+    const { phase, version, sections, scope } = await phaseContext(
+      ctx,
+      userId,
+      phaseId,
+      args.assignmentId,
+    );
     const row = await ctx.db.get(submissionId);
     if (
       !row ||
+      row.assignmentId !== scope.assignmentId ||
       row.userId !== userId ||
       row.phaseId !== phaseId ||
       row.lessonId !== version.lessonId ||
       row.score !== 0
     )
       throw new ConvexError("replay_conflict");
-    const progress = await ctx.db
-      .query("student_progress")
-      .withIndex("by_user_and_phase", (q) => q.eq("userId", userId).eq("phaseId", phaseId))
-      .unique();
-    if (progress?.status === "completed") throw new ConvexError("phase_completed");
+    const { completed } = await phaseProgress(ctx, userId, phaseId, scope);
+    if (completed) throw new ConvexError("phase_completed");
     const lesson = await ctx.db.get(version.lessonId);
     const activity = await ctx.db.get(row.activityId);
     const guide = lesson && checkpoint(lesson.slug, phase, sections, activity);
     if (
       !guide ||
       !activity ||
-      (await latestMiss(ctx, userId, activity, phaseId, version.lessonId))?._id !== submissionId
+      (await latestMiss(ctx, userId, activity, phaseId, scope))?._id !== submissionId
     )
       throw new ConvexError("replay_conflict");
     const current = checkpointPractice(guide, row)?.review;
@@ -463,19 +526,29 @@ export const submitReview = internalMutation({
 });
 
 export const completePhase = internalMutation({
-  args: { userId: v.id("profiles"), phaseId: v.id("phase_versions") },
+  args: {
+    assignmentId: v.optional(v.id("class_lessons")),
+    userId: v.id("profiles"),
+    phaseId: v.id("phase_versions"),
+  },
   returns: v.null(),
   handler: async (ctx, args) => {
-    const { version, sections, phase } = await phaseContext(ctx, args.userId, args.phaseId);
+    const { version, sections, phase, scope } = await phaseContext(
+      ctx,
+      args.userId,
+      args.phaseId,
+      args.assignmentId,
+    );
     for (const section of sections) {
       if (section.sectionType !== "activity") continue;
       const activityId = section.content?.activityId as Id<"activities"> | undefined;
       if (!activityId) throw new ConvexError("not_available");
       const correct = await ctx.db
         .query("activity_submissions")
-        .withIndex("by_user_activity_phase_score", (q) =>
+        .withIndex("by_user_assignment_activity_phase_score_max", (q) =>
           q
             .eq("userId", args.userId)
+            .eq("assignmentId", scope.assignmentId)
             .eq("activityId", activityId)
             .eq("phaseId", args.phaseId)
             .eq("score", 1)
@@ -483,22 +556,24 @@ export const completePhase = internalMutation({
         )
         .order("desc")
         .take(phase.phaseType === "assessment" ? checkpointHistoryLimit : 1);
-      if (!correct.length) throw new ConvexError("complete_practice");
+      if (!correct.some((row) => row.lessonId === scope.lessonId && row.submittedAt >= scope.start))
+        throw new ConvexError("complete_practice");
       if (phase.phaseType === "assessment") {
         const activity = await ctx.db.get(activityId);
-        if (!correct.some((row) => recordedCheckpoint(row, version.lessonId, activity)))
+        if (
+          !correct.some(
+            (row) =>
+              row.submittedAt >= scope.start && recordedCheckpoint(row, version.lessonId, activity),
+          )
+        )
           throw new ConvexError("complete_practice");
       }
     }
     const now = Date.now();
-    const existing = await ctx.db
-      .query("student_progress")
-      .withIndex("by_user_and_phase", (q) =>
-        q.eq("userId", args.userId).eq("phaseId", args.phaseId),
-      )
-      .unique();
-    if (existing?.status === "completed") return null;
+    const { row: existing, completed } = await phaseProgress(ctx, args.userId, args.phaseId, scope);
+    if (completed) return null;
     const data = {
+      assignmentId: scope.assignmentId,
       userId: args.userId,
       phaseId: args.phaseId,
       lessonId: version.lessonId,
@@ -530,10 +605,12 @@ const sectionValidator = v.union(
   }),
 );
 export const getLesson = internalQuery({
-  args: { userId: v.id("profiles"), slug: v.string() },
+  args: { assignmentId: v.optional(v.string()), userId: v.id("profiles"), slug: v.string() },
   returns: v.union(
     v.null(),
     v.object({
+      assignmentId: v.id("class_lessons"),
+      className: v.string(),
       id: v.id("lessons"),
       title: v.string(),
       slug: v.string(),
@@ -555,14 +632,10 @@ export const getLesson = internalQuery({
       .query("lessons")
       .withIndex("by_slug", (q) => q.eq("slug", args.slug))
       .unique();
-    if (!lesson || !(await canAccessLesson(ctx, args.userId, lesson._id))) return null;
-    const version = await ctx.db
-      .query("lesson_versions")
-      .withIndex("by_lesson_status_version", (q) =>
-        q.eq("lessonId", lesson._id).eq("status", "published"),
-      )
-      .order("desc")
-      .first();
+    if (!lesson) return null;
+    const scope = await lessonAssignment(ctx, args.userId, lesson._id, args.assignmentId);
+    if (!scope) return null;
+    const version = await currentVersion(ctx, lesson._id);
     if (!version) return null;
     const phases = await ctx.db
       .query("phase_versions")
@@ -571,11 +644,8 @@ export const getLesson = internalQuery({
     let unlocked = true;
     const result = [];
     for (const phase of phases) {
-      const progress = await ctx.db
-        .query("student_progress")
-        .withIndex("by_user_and_phase", (q) => q.eq("userId", args.userId).eq("phaseId", phase._id))
-        .unique();
-      const completed = progress?.status === "completed";
+      const { completed } = await phaseProgress(ctx, args.userId, phase._id, scope);
+
       const sections = unlocked
         ? await ctx.db
             .query("phase_sections")
@@ -595,8 +665,7 @@ export const getLesson = internalQuery({
           const parsed = questionSchema.safeParse(activity?.props);
           if (!activity || !parsed.success) throw new ConvexError("not_available");
           const guide = !completed && checkpoint(lesson.slug, phase, sections, activity);
-          const miss =
-            guide && (await latestMiss(ctx, args.userId, activity, phase._id, lesson._id));
+          const miss = guide && (await latestMiss(ctx, args.userId, activity, phase._id, scope));
           const review = guide && miss && checkpointPractice(guide, miss)?.review;
           content.push({
             kind: "question" as const,
@@ -620,6 +689,8 @@ export const getLesson = internalQuery({
       unlocked = unlocked && completed;
     }
     return {
+      assignmentId: scope.assignmentId,
+      className: scope.className,
       id: lesson._id,
       title: version.title ?? lesson.title,
       slug: lesson.slug,

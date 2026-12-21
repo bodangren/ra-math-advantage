@@ -56,6 +56,8 @@ function showQuestion(
   };
   const lesson: ComponentProps<typeof LearningSession>["lesson"] = {
     id: "lesson" as Id<"lessons">,
+    assignmentId: "assigned" as Id<"class_lessons">,
+    className: "Period 4",
     title,
     slug: selected,
     standards,
@@ -141,10 +143,16 @@ it("saves optional answers separately and returns without revealing the checkpoi
   expect(await screen.findByText("Correct.")).toBeVisible();
   expect(fetchMock).toHaveBeenCalledTimes(6);
   const requests = fetchMock.mock.calls.map(([, options]) => JSON.parse(options.body));
-  expect(requests[0]).toMatchObject({ operation: "submit", activityId: "checkpoint", answer: "3" });
+  expect(requests[0]).toMatchObject({
+    assignmentId: "assigned",
+    operation: "submit",
+    activityId: "checkpoint",
+    answer: "3",
+  });
   expect(requests.slice(1, 5)).toEqual(
     ["5", "-10/2", "-5", "98/2"].map((answer, position) => ({
       operation: "review",
+      assignmentId: "assigned",
       phaseId: "phase",
       submissionId: "miss",
       prompt: position < 2 ? review.prompt : retry.prompt,
@@ -152,7 +160,12 @@ it("saves optional answers separately and returns without revealing the checkpoi
       answer,
     })),
   );
-  expect(requests[5]).toMatchObject({ operation: "submit", activityId: "checkpoint", answer: "9" });
+  expect(requests[5]).toMatchObject({
+    assignmentId: "assigned",
+    operation: "submit",
+    activityId: "checkpoint",
+    answer: "9",
+  });
   expect(requests[5].submissionKey).not.toBe(requests[0].submissionKey);
 });
 

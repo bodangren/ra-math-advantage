@@ -4,7 +4,9 @@ import { ConvexError } from "convex/values";
 import { POST } from "@/app/api/learning/route";
 const { mutate } = vi.hoisted(() => ({ mutate: vi.fn() }));
 vi.mock("@/lib/convex/server", () => ({
-  internal: { learning: { submitAnswer: "submit", submitReview: "review" } },
+  internal: {
+    learning: { submitAnswer: "submit", submitReview: "review", completePhase: "complete" },
+  },
   fetchInternalMutation: mutate,
 }));
 vi.mock("@/lib/auth/server", () => ({
@@ -92,3 +94,40 @@ it("submits an optional step as the signed-in student without accepting a client
   mutate.mockRejectedValueOnce(new ConvexError("replay_conflict"));
   expect((await send()).status).toBe(409);
 });
+
+it.each([
+  { operation: "submit", activityId: "q", submissionKey: "attempt", answer: "7" },
+  { operation: "review", submissionId: "s", position: 0, prompt: "Find x.", answer: "7" },
+  { operation: "complete" },
+])("checks and forwards the selected assignment for $operation", async (operation) => {
+  const current = { ...operation, phaseId: "phase" };
+  const send = (assignmentId: unknown) =>
+    POST(
+      new Request("http://localhost/api/learning", {
+        method: "POST",
+        body: JSON.stringify({ ...current, assignmentId, userId: "other" }),
+      }),
+    );
+  mutate.mockClear().mockResolvedValueOnce({ score: 1 });
+  for (const bad of ["", " ", "a".repeat(101), ["one", "two"], null])
+    expect((await send(bad)).status).toBe(400);
+  expect(mutate).not.toHaveBeenCalled();
+  expect((await send("one")).status).toBe(200);
+  const { operation: name, ...fields } = current;
+  expect(mutate).toHaveBeenCalledWith(name, { ...fields, userId: "student", assignmentId: "one" });
+});
+
+it.each(["not_allowed", "not_available"])(
+  "directs the student to current assignments after %s",
+  async (code) => {
+    mutate.mockRejectedValueOnce(new ConvexError(code));
+    const response = await POST(
+      new Request("http://localhost/api/learning", {
+        method: "POST",
+        body: JSON.stringify({ operation: "complete", phaseId: "phase", assignmentId: "one" }),
+      }),
+    );
+    expect(response.status).toBe(403);
+    expect(await response.json()).toMatchObject({ error: expect.stringContaining("My lessons") });
+  },
+);

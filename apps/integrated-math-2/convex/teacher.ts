@@ -123,13 +123,22 @@ export const getStudentEvidence = internalQuery({
       .query("class_lessons")
       .withIndex("by_class_and_lesson", (q) => q.eq("classId", args.classId))
       .take(200);
-    const assignedAt = new Map(assigned.map((a) => [a.lessonId, a.assignedAt]));
-    const rows = page.page.filter((row) => row.lessonId && assignedAt.has(row.lessonId));
+    const byLesson = new Map(assigned.map((a) => [a.lessonId, a]));
+    const rows = page.page.filter((row) => {
+      const current = row.lessonId && byLesson.get(row.lessonId);
+      // Separate practice pilots have no lesson phase. Never infer a classroom from a date.
+      return (
+        current &&
+        (row.assignmentId !== undefined
+          ? row.assignmentId === current._id
+          : row.phaseId === undefined && row.submissionKey === undefined)
+      );
+    });
     const correctIndependent = (row: (typeof rows)[number]) =>
       row.submissionData?.mode === "independent_practice" && row.score === 1 && row.maxScore === 1;
     const submissions = await Promise.all(
       rows.map(async (row) => {
-        const start = row.lessonId && assignedAt.get(row.lessonId);
+        const start = row.lessonId && byLesson.get(row.lessonId)?.assignedAt;
         const inClass =
           typeof start === "number" &&
           Number.isFinite(start) &&
@@ -316,8 +325,10 @@ export const getGradebook = internalQuery({
       .withIndex("by_unit_and_order", (q) => q.eq("unitNumber", args.unitNumber))
       .take(30);
     const lessons: Array<{ id: Id<"lessons">; title: string; total: number }> = [];
-    const groups: { id: Id<"lessons">; phaseIds: Id<"phase_versions">[] }[] = [];
-    for (const lesson of rows.filter((row) => assigned.some((a) => a.lessonId === row._id))) {
+    const groups = [];
+    for (const lesson of rows) {
+      const assignment = assigned.find((a) => a.lessonId === lesson._id);
+      if (!assignment) continue;
       const version = await ctx.db
         .query("lesson_versions")
         .withIndex("by_lesson_status_version", (q) =>
@@ -335,7 +346,12 @@ export const getGradebook = internalQuery({
         title: version.title ?? lesson.title,
         total: phases.length,
       });
-      groups.push({ id: lesson._id, phaseIds: phases.map((p) => p._id) });
+      groups.push({
+        id: lesson._id,
+        assignmentId: assignment._id,
+        assignedAt: assignment.assignedAt,
+        phaseIds: phases.map((p) => p._id),
+      });
     }
     const page = await ctx.db
       .query("class_enrollments")
@@ -351,7 +367,7 @@ export const getGradebook = internalQuery({
         student.organizationId !== teacher?.organizationId
       )
         continue;
-      const completed = await completedCounts(ctx, student._id, groups);
+      const completed = await completedCounts(ctx, student._id, groups, enrollment.enrolledAt);
       students.push({
         id: student._id,
         name: student.displayName ?? student.username,

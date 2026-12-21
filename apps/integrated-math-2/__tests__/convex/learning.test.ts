@@ -34,6 +34,7 @@ async function setup() {
   });
   const classroom = await t.db.insert("classes", {
     teacherId: teacher,
+    name: "First",
     archived: false,
   });
   await t.db.insert("class_enrollments", {
@@ -187,6 +188,7 @@ it("retains correct evidence after more than 100 later incorrect attempts", asyn
       userId: t.user,
       phaseId: t.second,
       activityId: t.activity,
+      assignmentId: t.tables.class_lessons[0]._id,
       score: 0,
       maxScore: 1,
     });
@@ -293,6 +295,7 @@ it("restores only the latest 12.5 checkpoint miss without changing completed wor
   ]) {
     await t.db.insert("activity_submissions", {
       ...ids,
+      assignmentId: t.tables.class_lessons[0]._id,
       score: 1,
       maxScore: 1,
       ...other,
@@ -775,7 +778,13 @@ it("prevents optional answers on a stale, wrong, changed or completed checkpoint
   t.tables.activity_submissions[1]._creationTime = 2;
   await expect(t.save()).rejects.toThrow("replay_conflict");
   expect(await t.resume()).toMatchObject({ stage: "step", position: 0 });
-  await t.db.insert("student_progress", { userId: t.user, phaseId: t.second, status: "completed" });
+  await t.db.insert("student_progress", {
+    userId: t.user,
+    phaseId: t.second,
+    assignmentId: t.tables.class_lessons[0]._id,
+    completedAt: Date.now(),
+    status: "completed",
+  });
   await expect(t.save({ submissionId: t.tables.activity_submissions[1]._id })).rejects.toThrow(
     "phase_completed",
   );
@@ -819,8 +828,12 @@ it("keeps optional answers with the class period that includes the missed checkp
     const row = (await t.rows())[0];
     expect(row).toMatchObject({ earlierWork: true, score: 0, canRecordExposure: false });
     expect(row.checkpoint).not.toHaveProperty("practice");
-    expect(await t.resume()).toMatchObject({ position: 1, hint: t.guide.step.hint });
+    const lesson = await t.read();
+    expect(lesson?.phases[1].sections[0]?.review).toBeUndefined();
+    await expect(t.save()).rejects.toThrow();
   }
+  enrollment.enrolledAt = 0;
+  assignment.assignedAt = 0;
   enrollment.status = "withdrawn";
   await expect(t.rows()).rejects.toThrow("not_allowed");
   enrollment.status = "active";
@@ -829,4 +842,128 @@ it("keeps optional answers with the class period that includes the missed checkp
   t.tables.classes[0].archived = false;
   t.tables.class_lessons.length = 0;
   expect(await t.rows()).toEqual([]);
+});
+
+it("separates two current assignments through correction, retry, review and completion", async () => {
+  const slug = "module-12-lesson-5";
+  const t = await checkpoint(slug);
+  const userId = t.user;
+  const a = t.tables.class_lessons[0]._id;
+  const classId = await t.db.insert("classes", {
+    teacherId: t.teacher,
+    name: "Second",
+    archived: false,
+  });
+  await t.db.insert("class_enrollments", {
+    studentId: userId,
+    classId,
+    status: "active",
+    enrolledAt: 0,
+  });
+  const b = await t.db.insert("class_lessons", { classId, lessonId: t.lesson, assignedAt: 0 });
+  const load = (assignmentId?: string) => invoke(getLesson, t.ctx, { slug, userId, assignmentId });
+  const finish = (assignmentId: string, phaseId = t.second) =>
+    invoke(completePhase, t.ctx, { userId, phaseId, assignmentId });
+  const submit = (assignmentId: string, answer: string, submissionKey: string) =>
+    invoke(submitAnswer, t.ctx, {
+      userId,
+      assignmentId,
+      phaseId: t.second,
+      activityId: t.activity,
+      answer,
+      submissionKey,
+    });
+  const second = () =>
+    invoke(getStudentEvidence, t.ctx, { studentId: userId, teacherId: t.teacher, classId });
+  expect(await load()).toBeNull();
+  expect(await load("missing")).toBeNull();
+  await expect(t.submit("3")).rejects.toThrow("not_allowed");
+  await expect(finish("missing", t.first)).rejects.toThrow("not_allowed");
+  expect(await load(b)).toMatchObject({
+    assignmentId: b,
+    className: "Second",
+    phases: [{ completed: false }, { unlocked: false }],
+  });
+  await expect(submit(b, "3", "miss")).rejects.toThrow("complete_previous_phase");
+  await finish(b, t.first);
+  await submit(a, "3", "miss");
+  const row = t.tables.activity_submissions[0];
+  expect(row.assignmentId).toBe(a);
+  const review = (assignmentId: string) =>
+    invoke(submitReview, t.ctx, {
+      userId,
+      assignmentId,
+      phaseId: t.second,
+      submissionId: row._id,
+      position: 0,
+      prompt: reviews[slug].step.prompt,
+      answer: "5",
+    });
+  await review(a);
+  await expect(review(b)).rejects.toThrow("replay_conflict");
+  await expect(submit(b, "3", "miss")).rejects.toThrow("replay_conflict");
+  expect(await second()).toMatchObject({ submissions: [] });
+  expect(JSON.stringify(await load(b))).not.toContain(reviews[slug].step.hint);
+  await submit(b, "9", "second-correct");
+  await finish(b);
+  await expect(finish(a)).rejects.toThrow("complete_practice");
+  expect(await second()).toMatchObject({
+    submissions: [{ answer: "9", checkpoint: { retry: false } }],
+  });
+  expect(await t.rows()).toMatchObject([
+    { answer: "3", checkpoint: { practice: [{ answers: ["5"], outcome: "hint" }] } },
+  ]);
+  expect(JSON.stringify(await load(a))).toContain(reviews[slug].step.hint);
+  expect(await load(b)).toMatchObject({ phases: [{ completed: true }, { completed: true }] });
+  await submit(a, "9", "first-correct");
+  await finish(a);
+  expect(await t.rows()).toMatchObject([
+    { answer: "9", checkpoint: { retry: true } },
+    { answer: "3" },
+  ]);
+  expect(t.tables.student_progress.map((p) => p.assignmentId)).toEqual([a, b, b, a]);
+  t.tables.class_enrollments[0].status = "withdrawn";
+  expect(await load(a)).toBeNull();
+  await expect(finish(a)).rejects.toThrow("not_allowed");
+  expect(await load()).toMatchObject({ assignmentId: b });
+});
+
+it("does not attach legacy classroom work to the current assignment", async () => {
+  const t = await missedReview();
+  await t.save();
+  delete t.original.assignmentId;
+  expect(await t.rows()).toEqual([]);
+  expect(await t.resume()).toBeUndefined();
+  await expect(t.save()).rejects.toThrow("replay_conflict");
+  await expect(t.submit("3")).rejects.toThrow("replay_conflict");
+  await t.submit("9", "new");
+  delete t.tables.activity_submissions[1].assignmentId;
+  await expect(invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.second })).rejects.toThrow(
+    "complete_practice",
+  );
+  expect(t.tables.activity_submissions).toHaveLength(2);
+  expect(t.original.checkpointPractice).toHaveLength(1);
+});
+
+it("rejects stale phase writes when a newer edition is also published", async () => {
+  const t = await missedReview();
+  await t.db.insert("lesson_versions", { lessonId: t.lesson, version: 3, status: "published" });
+  await expect(t.save()).rejects.toThrow("not_available");
+  await expect(t.submit("9", "stale")).rejects.toThrow("not_available");
+  await expect(invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.first })).rejects.toThrow(
+    "not_available",
+  );
+});
+
+it("ignores invalid class dates even if the other date is valid", async () => {
+  const t = await missedReview();
+  const enrollment = t.tables.class_enrollments[0];
+  const assignment = t.tables.class_lessons[0];
+  for (const key of ["assignedAt", "enrolledAt"]) {
+    const row = key === "assignedAt" ? assignment : enrollment;
+    row[key] = -Infinity;
+    expect(await t.read()).toBeNull();
+    await expect(t.save()).rejects.toThrow("not_allowed");
+    row[key] = 0;
+  }
 });

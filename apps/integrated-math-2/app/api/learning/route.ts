@@ -4,9 +4,14 @@ import { ConvexError } from "convex/values";
 import { requireRequestSessionClaims } from "@/lib/auth/server";
 import { fetchInternalMutation, internal } from "@/lib/convex/server";
 import type { Id } from "@/convex/_generated/dataModel";
+const assignmentId = z
+  .string()
+  .regex(/^[a-zA-Z0-9_-]{1,100}$/)
+  .optional();
 const input = z.discriminatedUnion("operation", [
   z.object({
     operation: z.literal("review"),
+    assignmentId,
     phaseId: z.string().min(1).max(100),
     submissionId: z.string().min(1).max(100),
     position: z.number().int().min(0).max(3),
@@ -15,10 +20,12 @@ const input = z.discriminatedUnion("operation", [
   }),
   z.object({
     operation: z.literal("complete"),
+    assignmentId,
     phaseId: z.string().min(1).max(100),
   }),
   z.object({
     operation: z.literal("submit"),
+    assignmentId,
     phaseId: z.string().min(1).max(100),
     activityId: z.string().min(1).max(100),
     answer: z.string().max(128),
@@ -35,6 +42,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Check the submitted answer." }, { status: 400 });
   const args = {
     userId: claims.sub as Id<"profiles">,
+    ...(parsed.data.assignmentId
+      ? { assignmentId: parsed.data.assignmentId as Id<"class_lessons"> }
+      : {}),
     phaseId: parsed.data.phaseId as Id<"phase_versions">,
   };
   try {
@@ -63,6 +73,16 @@ export async function POST(request: Request) {
       }),
     );
   } catch (error) {
+    if (
+      error instanceof ConvexError &&
+      (error.data === "not_allowed" || error.data === "not_available")
+    )
+      return NextResponse.json(
+        {
+          error: "This assignment is unavailable. Open My lessons to check your class and lesson.",
+        },
+        { status: 403 },
+      );
     if (
       error instanceof ConvexError &&
       (error.data === "replay_conflict" || error.data === "phase_completed")
