@@ -14,6 +14,25 @@ The [student checks](#student-checks-on-21-december) now cover the 34 prerequisi
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `d1c348b` has 976 skills, 1,152 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
+### IM2 checks for specific answers on 21 December
+
+Each of the 96 Integrated Math 2 (IM2) checkpoints has a [separate question for one possible error](../../../apps/integrated-math-2/curriculum/checkpoint-review.json). An equivalent fraction selects the same question. Other incorrect answers keep the general check. Ask the student to explain the method before you identify a weakness.
+
+| Lesson | Answer to investigate | What to check next |
+| --- | --- | --- |
+| 3.2 | 2.4 cm | Check the direction of the scale factor. A photo grows from 9 cm to 15 cm in width. Its height changes from 21 cm to 35 cm. |
+| 7.5 | 0.36 | Check both counts after removal. Take 2 orange tokens from 8 orange and 5 white tokens. The probability of drawing orange is now 6/11. |
+| 12.5 | 3 | The student may have stopped after dividing 6 by 2. Check the constant in (x − 8)(x − 8). The product of the constants is 64. Review IM2 Lesson 11.4. |
+| 13.2 | 4/3 | Check the order of the legs in the tangent ratio. The opposite leg measures 20. The adjacent leg measures 21. The ratio is 20/21. Review IM2 Lesson 4.5. |
+
+**Teacher instructions.** Open [saved answers](../../../apps/integrated-math-2/app/teacher/students/%5Bid%5D/page.tsx) for the student in the assigned class. Read the first answer and the later attempt separately. Check which questions required a hint or a worked solution. Search for the skill identifier in **Skills** in the [report](../../../outputs/hs-curriculum-review.html). Of the 96 questions, 36 refer to Integrated Math 1 and 17 refer to earlier IM2 lessons. They cover 35 distinct earlier skills. The other 43 stay in the current lesson.
+
+The [server](../../../apps/integrated-math-2/convex/learning.ts) keeps a general question if the student already answered it. The optional questions give no credit. A correction adds a separate scored attempt. Use independent work to confirm mastery. These questions do not change prerequisites or grant placement.
+
+**Verification.** Independent reviewers checked all 96 pairs of answers. Automated checks covered 384 distinct prompts. The isolated copy passed 624 IM2 tests. The two changed server files had 96.87% line coverage. All 35 report tests passed. One test now checks the earlier lessons for both courses. It replaces two separate tests.
+
+A signed-in local check used disposable accounts and two classes. In Lesson 12.5, the student entered 3. The teacher saw the reference to Lesson 11.4. The student used both hints and returned to the checkpoint. The report kept the original score of 0/1 and the later score of 1/1. In the second class, an answer of 7 selected the general question. Both gradebooks kept separate records. Verify the same steps on the school deployment.
+
 ### IM1 checks for specific answers on 21 December
 
 Each of the 93 Integrated Math 1 (IM1) lessons has a [question for one possible error](../../../apps/integrated-math-1/curriculum/lesson-practice.json). A matching number selects that question. A different incorrect number selects the original general check. Neither response proves why the error occurred.
