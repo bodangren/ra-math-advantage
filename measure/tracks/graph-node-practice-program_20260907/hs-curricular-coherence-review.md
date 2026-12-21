@@ -14,6 +14,23 @@ The [student checks](#student-checks-on-21-december) now cover the 34 prerequisi
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `d1c348b` has 976 skills, 1,152 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
+### Common Core decisions across courses on 21 December
+
+Open **Student progress** in the [high school report](../../../outputs/hs-curriculum-review.html). Select **Compare decisions across courses**. This view compares teacher decisions for one student in Integrated Math 1 (IM1), Integrated Math 2 (IM2), Integrated Math 3 (IM3) and Advanced Placement Precalculus (APPC).
+
+1. Match each course account to the student in the school records. Give that student one temporary anonymous key. Keep names and school identifiers out of the report. A matching key cannot prove that two accounts belong to one student.
+2. Use **Prepare dated decisions for score comparison** after a manual review. You can also use the decision rows from **Review IM3 work**. Check the underlying work and the help record before you select mastery. A score alone cannot establish mastery. Check each exported U. A missing period in a source review can produce a U.
+3. Enter the key and two review dates. Use Coordinated Universal Time (UTC). List each standard once. Include unassessed standards. Choose a broader standard or its parts. Paste the decision rows under the course that supplied the evidence. Keep raw checkpoint rows in the separate checkpoint review.
+4. Select **Compare course decisions**. The report counts each standard once per period. The first period ends on the first date. The second starts the next day. Each uses its latest decision. The report shows earlier work when the current period has no decision. This gap contributes no gain or loss.
+5. Inspect the shared skills. The course label describes how the curriculum addresses a standard. The skill status describes the graph review. Neither grants placement. Use a linked worksheet only after you identify the operation in the work. Check each method separately.
+6. Copy **Combined decision rows** before changing tabs. In **Score comparison**, select **Match dated records**. Use all reviewed decisions through the day before each test. Select the course and area of the actual test. Verify the test version and local mapping. Use **Clear course comparison** before you change students.
+
+**Decision dates.** The report rejects different keys, invalid rows and conflicting decisions for the same standard on the same day in scope. It combines repeated identical decisions and shows each source course. The export preserves all decision dates in scope through the second date. A gap adds no row. A dated U supersedes an earlier decision. For score comparison, a test on the date of that U still uses the latest prior decision. A later test excludes the pair until the teacher records a new M or D for the standard.
+
+**Course differences.** The current graph has 77 skills with placements in multiple courses. They have 109 distinct links to standards. For 15 of these links, the course changes the extent of coverage. For example, row 904 addresses part of F-BF.B.4a in IM3. It has a direct link in APPC. Row 628 has a direct link to S-MD.A.2 in optional IM2 work. The IM3 task addresses only a component. For [composition](../../../outputs/hs-curriculum-review.html#prerequisites-780), IM2 Lesson 12.9 checks a partial operation. IM3 Lesson 4.1 supplies direct practice.
+
+**Verification.** All 38 [report tests](./hs-report.test.mjs) passed. The browser checks compared all 77 shared skills with the lesson and course records. They checked manual and IM3 decisions, rejected mixed keys and verified the dated input to MAP Growth comparisons. The tests used generated cases. The focused run reached all 215 measured lines in the comparison and strand functions. Formatting, lint, type checks, build and Measure Doctor passed. No school records entered the report. School account matching, permission to transfer skill evidence and the observed correlation remain open.
+
 ### AP dashboard checks on 21 December
 
 All 18 Advanced Placement (AP) Precalculus dashboard skills now offer [related practice](../../../apps/pre-calculus/lib/lesson-checks.ts). The 13 new checks add 52 questions. The two average rate exercises share a check. The course has 25 optional checks in 14 topics. Other lessons have written tasks that need separate review.
