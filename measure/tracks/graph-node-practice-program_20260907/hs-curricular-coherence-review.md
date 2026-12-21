@@ -31,7 +31,7 @@ The [local report](../../../outputs/hs-curriculum-review.html) passed 31 tests. 
 
 **Local verification.** The graph passed 39 tests and the structure check. All 1,150 placements match the report in both directions. The report lists a repeated skill and objective once per scope. The IM1, IM2 and IM3 runs passed 742, 585 and 8,177 tests respectively. Five IM3 tests did not run. All three builds passed. These checks used the locked dependencies in an isolated copy.
 
-- IM1 students and teachers opened all three revised lessons at phone and desktop widths. Students could use a hint, retry and return. Only teachers saw the keys. The optional answers do not persist.
+- IM1 students and teachers opened all three revised lessons at phone and desktop widths. Students could use a hint, retry and return. Only teachers saw the keys. The [later IM1 check](#saved-im1-practice-on-21-december) verified that the answers now persist.
 - In IM2 Lesson 12.5, the student reloaded a missed checkpoint, reviewed Lesson 11.7 and corrected the answer. The teacher saw both scores. The search checks at most ten attempts per score. If the history is inconclusive, the app can omit a review prompt. The [later check](#saved-im2-practice-on-21-december) verified that both optional steps now persist.
 - The IM3 student opened both revised lessons at phone and desktop widths. Scores of 8/9 and 0/1 persisted after reload. The teacher saw both errors. The review and history checks reject conflicting saved answers and point totals. The teacher still checks the new written work.
 
@@ -73,6 +73,21 @@ The second local check covered both pages of the administration list. It found 5
 
 **IM2 standards.** Check existing records before migration. The revised seed preserves local edits. The description of A-REI.B.4 now includes the derivation, the solution methods and complex roots. Keep four local examples open. Examples 13.4.021 and 13.4.022 apply identities. Neither proves them. Example 13.5.028 uses a cosecant inequality. Example 13.5.030 uses the tangent period. The local list lacks F-TF.A.3 and F-TF.A.4. Preserve the component links and the alignment exception in the shared graph.
 
+### Saved IM1 practice on 21 December
+
+1. On the [teacher dashboard](../../../apps/integrated-math-1/app/teacher/dashboard/page.tsx), enter a name in **New class name**. Select **Create class**. Give the class code to the students.
+2. Select a lesson. Select **Assign lesson**.
+3. On the [student dashboard](../../../apps/integrated-math-1/app/student/dashboard/page.tsx), enter the code in **Class code**. Select **Join class**. Open the lesson under the class name to share the answers with that teacher. Open the lesson from the curriculum for personal practice.
+4. On the teacher dashboard, select **Review answers**. Check the original answer, the help the student used and the correction. The [answer list](../../../apps/integrated-math-1/components/teacher/ClassAnswers.tsx) shows the lesson standards. Practice gives no grade or credit for mastery.
+
+The [server](../../../apps/integrated-math-1/convex/student.ts) checks the student, current enrollment, assignment, published lesson, prompt and answer. It keeps personal practice separate from each class assignment. Reload restores the latest step and feedback. A repeated request cannot use another attempt. Students can return to the checkpoint without completing the optional questions.
+
+The [practice tests](../../../apps/integrated-math-1/__tests__/convex/saved-checkpoint.test.ts) checked a miss, both hint paths and a correction for all 93 first editions. The [class tests](../../../apps/integrated-math-1/__tests__/convex/lesson-classes.test.ts) found that archived classes and closed enrollments could hide current work. The queries now select active records before applying the limits. The dashboards read up to 100 active classes per teacher, 100 active enrollments per student and 200 active enrollments per class.
+
+All 781 IM1 tests passed. The measured files had 98.41% line coverage. The app and workspace builds, backend and app type checks, formatting, lint and Measure doctor passed.
+
+A signed-in local student answered 94/2 in personal practice for Lesson 1.1. In the first class, the student entered 9. The student corrected a step after a hint and saw a solution after two misses on a new problem. Reload restored the original answer. The student entered 47. The teacher saw both attempts and the help. A second class had its own answers for the same lesson. Neither class showed the personal answer. Students and teachers also opened Lessons 3.3, 5.5 and 14.3 at widths of 390 and 1,280 pixels. These checks used a disposable database. Verify the school deployment before classroom use.
+
 ### Saved IM2 practice on 21 December
 
 The [student lesson](../../../apps/integrated-math-2/components/lesson/LearningSession.tsx) offers two optional questions after a verified error. The student can retry the checkpoint immediately. Each practice question allows two answers. One incorrect answer gives a hint. A second incorrect answer shows the solution. Reload restores the question and any feedback.
@@ -87,7 +102,7 @@ The [course tests](../../../apps/integrated-math-2/__tests__/convex/course-deliv
 
 A signed-in local student answered 3 in Lesson 12.5. After a hint, the student entered −10/2. On the new problem, the student entered −7 and then 98/2. Both hints and the return message survived reload. The teacher saw both results with help under the original 0/1. The student entered 9 on the checkpoint and earned 1/1.
 
-A second teacher assigned the lesson in a new class. The second class showed both earlier scores with a warning. It omitted the earlier optional answers. The first class retained those answers. The app compares the submission time with the enrollment and assignment times. It cannot distinguish two classes that both assigned the same lesson to the student before the attempt. No school records changed. IM1 self-checks still do not persist. Verify class setup, saved work and authorized teacher access in IM1.
+A second teacher assigned the lesson in a new class. The second class showed both earlier scores with a warning. It omitted the earlier optional answers. The first class retained those answers. The app compares the submission time with the enrollment and assignment times. It cannot distinguish two classes that both assigned the same lesson to the student before the attempt. No school records changed.
 
 ### Prerequisite review
 
