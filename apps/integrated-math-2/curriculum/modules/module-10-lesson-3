@@ -70,6 +70,16 @@ Rewrite $r^6n^{-7}/(r^4n^2)$ with positive exponents. Assume r≠0 and n≠0.
 
 Subtract exponents for each base: $r^{6-4}n^{-7-2}=r^2n^{-9}=r^2/n^9$. Keep both original nonzero restrictions.
 
+### Keep the nonzero base condition
+
+Simplify (3x − 6)⁰. Which inputs are allowed?
+
+A nonzero number divided by itself is 1. For a nonzero base b, the quotient rule gives b³/b³ = b⁰. Thus b⁰ = 1. Here 3x − 6 is zero at x = 2. The expression is 1 for x ≠ 2. The rule does not define the value at x = 2.
+
+**Try one step.** How do (−5)⁰ and −5⁰ differ?
+
+**Check your work.** The parentheses put the negative sign inside the base, so (−5)⁰ = 1. Without parentheses, −5⁰ = −(5⁰) = −1.
+
 ## Example 2 — Orders of Magnitude
 
 ### Problem

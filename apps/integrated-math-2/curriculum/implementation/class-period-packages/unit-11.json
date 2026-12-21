@@ -282,7 +282,8 @@
       "embeddedObjectives": [
         "Factor trinomials of the form [ax^2 + bx + c] where a ≠ 1.",
         "Determine whether a trinomial is prime or can be factored using integers.",
-        "Apply factoring to solve real-world problems involving area, volume, engineering, and finance."
+        "Apply factoring to solve real-world problems involving area, volume, engineering, and finance.",
+        "Split the middle term of a quadratic trinomial and factor by grouping."
       ],
       "workedExamples": [
         "Example 1 — Factor x^2 + bx + c Trinomials",
@@ -304,7 +305,7 @@
         },
         "independentPractice": {
           "sourceLesson": "module-11-lesson-6",
-          "prompt": "Factor x² − 5x − 24 over the integers. Explain how the signs determine your choice of factors. Verify the result by multiplication."
+          "prompt": "Factor x² − 5x − 24 over the integers. Explain how the signs determine your choice of factors. Verify the result by multiplication.\n\nFactor 6x² + x − 2 by grouping. Show how you split the middle term. Verify by expansion."
         },
         "assessment": {
           "questionId": "module-11-lesson-6",

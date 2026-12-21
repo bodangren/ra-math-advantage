@@ -117,7 +117,7 @@
         },
         "independentPractice": {
           "sourceLesson": "module-10-lesson-3",
-          "prompt": "Simplify (2a⁻²b³)/(4ab⁻¹) using only positive exponents. State all restrictions. Check your expression at a = 2 and b = 4."
+          "prompt": "Simplify (2a⁻²b³)/(4ab⁻¹) using only positive exponents. State all restrictions. Check your expression at a = 2 and b = 4.\n\nSimplify (2t + 8)⁰. State the allowed inputs and justify the restriction."
         },
         "assessment": {
           "questionId": "module-10-lesson-3",

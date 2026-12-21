@@ -907,7 +907,7 @@
         "phaseNumber": 6,
         "title": "Example 2 — Determine Similarity and Scale Factor",
         "phaseType": "worked_example",
-        "markdown": "### Problem\n\nTriangles ABC and DEF have corresponding side lengths (3, 4, 5) cm and (6, 8, 10) cm. Determine whether they are similar and find the scale factor from ABC to DEF.\n\n### Solution\n\nThe corresponding side ratios are 6/3 = 8/4 = 10/5 = 2. The triangles are similar by SSS similarity. The scale factor from ABC to DEF is 2."
+        "markdown": "### Problem\n\nTriangles ABC and DEF have corresponding side lengths (3, 4, 5) cm and (6, 8, 10) cm. Determine whether they are similar and find the scale factor from ABC to DEF.\n\n### Solution\n\nThe corresponding side ratios are 6/3 = 8/4 = 10/5 = 2. The triangles are similar by SSS similarity. The scale factor from ABC to DEF is 2.\n\n### Check both angles and sides\n\nWhich figure is similar to a 4 cm by 6 cm rectangle? One is an 8 cm by 12 cm rectangle. The other is a parallelogram with adjacent sides of 8 cm and 12 cm and angles of 60° and 120°.\n\nMatch each short side to a short side. Both figures give 8/4 = 12/6 = 2. Only the rectangle also has four right angles. Its sides and angles meet both conditions for similarity. The parallelogram fails the angle test.\n\n**Try one step.** Would a 6 cm by 9 cm rectangle be similar to the original rectangle?\n\n**Check your work.** Yes. Each angle is 90°. Both ratios are 1.5."
       },
       {
         "phaseNumber": 7,
@@ -1045,7 +1045,7 @@
         "phaseNumber": 1,
         "title": "Today's Goals",
         "phaseType": "learn",
-        "markdown": "* Apply the Triangle Proportionality Theorem to find unknown lengths.\n* Determine whether lines are parallel using the converse of the Triangle Proportionality Theorem.\n* Find the length of midsegments in triangles.\n* Apply triangle proportionality to real-world problems involving parallel lines."
+        "markdown": "* Apply the Triangle Proportionality Theorem to find unknown lengths.\n* Determine whether lines are parallel using the converse of the Triangle Proportionality Theorem.\n* Find the length of midsegments in triangles.\n* Apply triangle proportionality to real-world problems involving parallel lines.\n* Prove the midpoint relationships in a triangle."
       },
       {
         "phaseNumber": 2,
@@ -1081,7 +1081,7 @@
         "phaseNumber": 7,
         "title": "Example 3 — Find Values with Midsegments",
         "phaseType": "worked_example",
-        "markdown": "### Problem\n\nIn triangle UWY, V is the midpoint of UW and R is the midpoint of UY. WY = 18 cm and VR = 2x + 1 cm. Find x and VR.\n\n### Solution\n\nVR joins two side midpoints. The midsegment theorem gives $VR = WY/2 = 9$ cm and VR parallel to WY. Solve $2x + 1 = 9$ to obtain x = 4."
+        "markdown": "### Problem\n\nIn triangle UWY, V is the midpoint of UW and R is the midpoint of UY. WY = 18 cm and VR = 2x + 1 cm. Find x and VR.\n\n### Solution\n\nVR joins two side midpoints. The midsegment theorem gives $VR = WY/2 = 9$ cm and VR parallel to WY. Solve $2x + 1 = 9$ to obtain x = 4.\n\n### Prove the midsegment relationships\n\nLet D and E be the midpoints of AB and AC in triangle ABC. Why must DE be parallel to BC and half as long?\n\nAD/AB = AE/AC = 1/2. Both triangles have the same included angle at A. By side-angle-side similarity, triangle ADE is similar to triangle ABC. Corresponding sides give DE/BC = 1/2. Angles ADE and ABC are equal, so DE is parallel to BC.\n\nA consequence works in reverse. Draw the parallel to BC through D. Let it meet AC at F. Equal corresponding angles give similar triangles ADF and ABC. Thus AF/AC = AD/AB = 1/2. The parallel passes through the midpoint of AC.\n\n**Try one step.** If AC is 18 cm and BC is 24 cm, how long are AF and DF?\n\n**Check your work.** The scale factor is 1/2. AF is 9 cm and DF is 12 cm."
       },
       {
         "phaseNumber": 8,
@@ -1113,13 +1113,13 @@
         "phaseNumber": 1,
         "title": "Today's Goals",
         "phaseType": "learn",
-        "markdown": "* Find unknown side lengths in similar triangles using proportional reasoning.\n* Find the lengths of altitudes in similar triangles.\n* Apply theorems about proportional relationships of medians and angle bisectors in similar triangles.\n* Use triangle angle bisector theorem to solve problems."
+        "markdown": "* Find unknown side lengths in similar triangles using proportional reasoning.\n* Find the lengths of altitudes in similar triangles.\n* Apply theorems about proportional relationships of medians and angle bisectors in similar triangles.\n* Use triangle angle bisector theorem to solve problems.\n* Use triangle similarity to prove a relationship between special segments."
       },
       {
         "phaseNumber": 2,
         "title": "Vocabulary",
         "phaseType": "vocabulary",
-        "markdown": "* **Altitude** — A perpendicular segment from a vertex to the line containing the opposite side.\n* **Median** — A segment from a vertex to the midpoint of the opposite side.\n* **Angle Bisector** — A ray that divides an angle into two congruent angles.\n* **Triangle Angle Bisector Theorem** — The angle bisector of a triangle divides the opposite side into segments proportional to the adjacent sides.\n* **Theorem 8.12** — Perimeters of similar triangles are in the same ratio as the corresponding sides.\n* **Theorem 8.13** — If two triangles are similar, the lengths of corresponding medians are in the same ratio as the corresponding sides.\n* **Theorem 8.14** — Angle bisectors of similar triangles are proportional to the corresponding sides."
+        "markdown": "* **Altitude** — A perpendicular segment from a vertex to the line containing the opposite side.\n* **Median** — A segment from a vertex to the midpoint of the opposite side.\n* **Angle Bisector** — A ray that divides an angle into two congruent angles.\n* **Triangle Angle Bisector Theorem** — The angle bisector of a triangle divides the opposite side into segments proportional to the adjacent sides.\n* **Theorem 8.12** — In similar triangles, the lengths of corresponding angle bisectors have the same ratio as corresponding sides.\n* **Theorem 8.13** — If two triangles are similar, the lengths of corresponding medians are in the same ratio as the corresponding sides.\n* **Theorem 8.14** — An internal angle bisector divides the opposite side in the ratio of the adjacent sides."
       },
       {
         "phaseNumber": 3,
@@ -1143,13 +1143,13 @@
         "phaseNumber": 6,
         "title": "Example 2 — Altitudes in Similar Triangles",
         "phaseType": "worked_example",
-        "markdown": "### Problem\n\nTriangles RST and EFG are similar in the stated order. SH is the altitude from S to RT, and FJ is the altitude from F to EG. ST = 6, SH = 5, and FJ = 7. Find FG.\n\n### Solution\n\nCorresponding altitudes have the same scale factor as corresponding sides. The scale from RST to EFG is $FJ/SH = 7/5$. Therefore $FG = ST(7/5) = 6(7/5) = 8.4$."
+        "markdown": "### Problem\n\nTriangles RST and EFG are similar in the stated order. SH is the altitude from S to RT, and FJ is the altitude from F to EG. ST = 6, SH = 5, and FJ = 7. Find FG.\n\n### Solution\n\nCorresponding altitudes have the same scale factor as corresponding sides. The scale from RST to EFG is $FJ/SH = 7/5$. Therefore $FG = ST(7/5) = 6(7/5) = 8.4$.\n\n### Prove that corresponding medians are proportional\n\nTriangles ABC and PQR are similar in the stated order. AD and PU are medians to BC and QR. Prove that their lengths have the same ratio as the corresponding sides.\n\nD and U are midpoints. Thus BD/QU = (BC/2)/(QR/2) = BC/QR = AB/PQ. Angles ABD and PQU are equal because B and Q correspond. By side-angle-side similarity, triangles ABD and PQU are similar. Hence AD/PU = AB/PQ.\n\n**Try one step.** If AB/PQ = 3/5 and PU = 20 cm, what is AD?\n\n**Check your work.** The medians have the same ratio. AD = 20 × 3/5 = 12 cm."
       },
       {
         "phaseNumber": 7,
         "title": "Example 3 — Real-World Application",
         "phaseType": "worked_example",
-        "markdown": "### Problem\n\nTwo similar triangular garden layouts have corresponding bases of 50 yd and 35 yd. A fountain in the smaller layout lies at the foot of an altitude that is 5 yd long. Find the corresponding altitude in the larger layout.\n\n### Solution\n\nThe scale from the smaller layout to the larger layout is $50/35 = 10/7$. Corresponding altitudes have this ratio. The larger altitude is $5(10/7) = 50/7$ yd, approximately 7.14 yd."
+        "markdown": "### Problem\n\nTwo similar triangular garden layouts have corresponding bases of 50 yd and 35 yd. A fountain in the smaller layout lies at the foot of an altitude that is 5 yd long. Find the corresponding altitude in the larger layout.\n\n### Solution\n\nThe scale from the smaller layout to the larger layout is $50/35 = 10/7$. Corresponding altitudes have this ratio. The larger altitude is $5(10/7) = 50/7$ yd, approximately 7.14 yd.\n\n### Divide a side with an angle bisector\n\nIn triangle ABC, AB = 10 cm, AC = 14 cm and BC = 12 cm. The internal bisector of angle A meets BC at D. Find BD and DC.\n\nMatch BD to AB and DC to AC. The triangle angle bisector theorem gives BD/DC = 10/14 = 5/7. The 12 equal parts span 12 cm. Therefore BD = 5 cm and DC = 7 cm. The shorter part is next to the shorter side.\n\n**Try one step.** Keep AB and AC unchanged. If BC is now 18 cm, what is BD?\n\n**Check your work.** The ratio stays 5 to 7. BD = 18 × 5/12 = 7.5 cm."
       },
       {
         "phaseNumber": 8,
@@ -1317,7 +1317,7 @@
         "phaseNumber": 5,
         "title": "Example 1 — Graph a Rectangular Solid",
         "phaseType": "worked_example",
-        "markdown": "### Problem\n\nAn axis-aligned rectangular solid has opposite vertices O(0, 0, 0) and A(2, 1, 5). List all eight vertices.\n\n### Solution\n\nEach x-coordinate is 0 or 2. Each y-coordinate is 0 or 1. Each z-coordinate is 0 or 5. The vertices are (0,0,0), (2,0,0), (0,1,0), (2,1,0), (0,0,5), (2,0,5), (0,1,5), and (2,1,5). Join pairs that differ in exactly one coordinate to draw the edges."
+        "markdown": "### Problem\n\nAn axis-aligned rectangular solid has opposite vertices O(0, 0, 0) and A(2, 1, 5). List all eight vertices.\n\n### Solution\n\nEach x-coordinate is 0 or 2. Each y-coordinate is 0 or 1. Each z-coordinate is 0 or 5. The vertices are (0,0,0), (2,0,0), (0,1,0), (2,1,0), (0,0,5), (2,0,5), (0,1,5), and (2,1,5). Join pairs that differ in exactly one coordinate to draw the edges.\n\n### Plot a space diagonal\n\nPlot O and A. Find the distance between them. Start at O. Move 2 units along x. Move 1 unit parallel to y. Move 5 units parallel to z to reach A. Connect O to A.\n\n![The box extends 2 units in x, 1 in y and 5 in z. The diagonal joins O to A.](/curriculum/module-4-lesson-3/space-diagonal.svg)\n\nEach edge gives one coordinate change. The distance formula gives OA = √(2² + 1² + 5²) = √30 units. Use the coordinates to measure the diagonal. The flat drawing changes the apparent lengths.\n\n**Try one step.** If the top moves down to z = 2, how long is the new diagonal?\n\n**Check your work.** The x and y changes stay the same. The length is √(2² + 1² + 2²) = 3 units."
       },
       {
         "phaseNumber": 6,
@@ -1485,7 +1485,7 @@
         "phaseNumber": 1,
         "title": "Today's Goals",
         "phaseType": "learn",
-        "markdown": "* Solve problems involving angles of elevation and depression.\n* Use trigonometry to find areas of triangles.\n* Apply indirect measurement techniques using trigonometry."
+        "markdown": "* Solve problems involving angles of elevation and depression.\n* Use trigonometry to find areas of triangles.\n* Apply indirect measurement techniques using trigonometry.\n* Derive the triangle area formula from a perpendicular height and the sine ratio."
       },
       {
         "phaseNumber": 2,
@@ -1527,7 +1527,7 @@
         "phaseNumber": 8,
         "title": "Example 4 — Area Using Trigonometry",
         "phaseType": "worked_example",
-        "markdown": "### Problem\n\nTwo sides of a triangle are 8 cm and 10 cm. Their included angle is 30°. Find the area.\n\n### Solution\n\nUse $K=\\tfrac12 ab\\sin C$ with the included angle C. Thus $K=\\tfrac12(8)(10)\\sin30^\\circ=20$ square centimeters."
+        "markdown": "### Problem\n\nTwo sides of a triangle are 8 cm and 10 cm. Their included angle is 30°. Find the area.\n\n### Solution\n\nUse $K=\\tfrac12 ab\\sin C$ with the included angle C. Thus $K=\\tfrac12(8)(10)\\sin30^\\circ=20$ square centimeters.\n\n### Derive the area formula\n\nWhy does the formula use the included angle? Take the side of length a as the base. The adjacent side of length b makes angle C with the base. Drop a perpendicular from the opposite vertex to the line of the base. Call the height h.\n\nFor an acute C, sin C = h/b. Thus h = b sin C. For an obtuse C, the altitude falls outside the triangle. The acute angle is 180° − C and its sine equals sin C. The same height formula holds. For a right angle the height is b.\n\nSubstitute the height into the area formula. K = ah/2 = (ab sin C)/2. For a = 8 cm, b = 10 cm and C = 30°, the height is 5 cm. The area is 20 cm².\n\n**Try one step.** What happens to the area if C changes to 150°?\n\n**Check your work.** The height is still 10 sin 150° = 5 cm. The area stays 20 cm²."
       },
       {
         "phaseNumber": 9,
@@ -1665,7 +1665,7 @@
         "phaseNumber": 1,
         "title": "Today's Goals",
         "phaseType": "learn",
-        "markdown": "* Identify and name circles, radii, chords, and diameters.\n* Use the relationships between radii, diameters, and circumference.\n* Find the radius, diameter, and circumference of a circle given any one of these measures.\n* Distinguish between congruent, concentric, and tangent circles."
+        "markdown": "* Identify and name circles, radii, chords, and diameters.\n* Use the relationships between radii, diameters, and circumference.\n* Find the radius, diameter, and circumference of a circle given any one of these measures.\n* Distinguish between congruent, concentric, and tangent circles.\n* Prove that all circles are similar."
       },
       {
         "phaseNumber": 2,
@@ -1695,7 +1695,7 @@
         "phaseNumber": 6,
         "title": "Example 2 — Find Radius, Diameter, and Circumference",
         "phaseType": "worked_example",
-        "markdown": "### Problem\n\nA circular sundial has diameter 9.5 inches. Find its radius and circumference. Round only the final circumference to the nearest hundredth.\n\n### Solution\n\nThe radius is 9.5/2 = 4.75 inches. The circumference is $C=\\pi d=9.5\\pi$, approximately 29.85 inches. Use the full calculator value of pi before rounding. More generally, a positive radius $x/8$ gives diameter $x/4$ and circumference $\\pi x/4$."
+        "markdown": "### Problem\n\nA circular sundial has diameter 9.5 inches. Find its radius and circumference. Round only the final circumference to the nearest hundredth.\n\n### Solution\n\nThe radius is 9.5/2 = 4.75 inches. The circumference is $C=\\pi d=9.5\\pi$, approximately 29.85 inches. Use the full calculator value of pi before rounding. More generally, a positive radius $x/8$ gives diameter $x/4$ and circumference $\\pi x/4$.\n\n### Prove that all circles are similar\n\nTake any circle with center P and radius r and any circle with center Q and radius s. Both radii are positive. How can one circle map exactly onto the other?\n\nTranslate P to Q. Every point on the first circle is now r units from Q. Dilate about Q by the factor s/r. The distance of each image point from Q is r × s/r = s. Every point of the second circle is reached because the reverse dilation by r/s followed by the reverse translation takes it back to the first circle. The translation and dilation prove similarity.\n\n**Try one step.** If the radii are 6 and 4 in that order, what factor maps the first circle to the second after the translation?\n\n**Check your work.** Use 4/6 = 2/3. Each radius of 6 becomes 4."
       },
       {
         "phaseNumber": 7,
@@ -1845,7 +1845,7 @@
         "phaseNumber": 6,
         "title": "Example 2 — Find Angle Measures in Overlapping Triangles",
         "phaseType": "worked_example",
-        "markdown": "### Problem\n\nA, B, C, and D lie on the same circle. C and D lie on the same arc AB. Angle ACB intercepts the other arc AB and measures 35 degrees. Find angle ADB.\n\n### Solution\n\nAngles ACB and ADB intercept the same arc AB. Inscribed angles that intercept the same arc are congruent. Therefore angle ADB is 35 degrees. The intercepted arc measures 70 degrees."
+        "markdown": "### Problem\n\nA, B, C, and D lie on the same circle. C and D lie on the same arc AB. Angle ACB intercepts the other arc AB and measures 35 degrees. Find angle ADB.\n\n### Solution\n\nAngles ACB and ADB intercept the same arc AB. Inscribed angles that intercept the same arc are congruent. Therefore angle ADB is 35 degrees. The intercepted arc measures 70 degrees.\n\n### Find angles of an inscribed quadrilateral\n\nA, B, C and D lie in order on a circle. Angles A and C measure (3x + 10)° and (x + 30)°. Find both angles.\n\nThe opposite angles intercept arcs that together measure 360°. Each angle measures half its arc. Therefore the angle sum is 180°. Solve 3x + 10 + x + 30 = 180. This gives 4x = 140 and x = 35. Angle A is 115° and angle C is 65°.\n\n**Try one step.** If angle B is 70°, what is angle D?\n\n**Check your work.** B and D are opposite. Angle D is 180° − 70° = 110°."
       },
       {
         "phaseNumber": 7,
@@ -1989,7 +1989,7 @@
         "phaseNumber": 1,
         "title": "Today's Goals",
         "phaseType": "learn",
-        "markdown": "* Write the equation of a circle in standard form given center and radius, center and diameter, or center and a point on the circle.\n* Identify the center and radius of a circle from its equation.\n* Find points of intersection between a circle and a line.\n* Apply circle equations to real-world contexts."
+        "markdown": "* Write the equation of a circle in standard form given center and radius, center and diameter, or center and a point on the circle.\n* Identify the center and radius of a circle from its equation.\n* Find points of intersection between a circle and a line.\n* Apply circle equations to real-world contexts.\n* Construct an incircle and a circumcircle for a triangle."
       },
       {
         "phaseNumber": 2,
@@ -2013,7 +2013,7 @@
         "phaseNumber": 5,
         "title": "Example 1 — Write Equations of Circles",
         "phaseType": "worked_example",
-        "markdown": "### Problem\n\nWrite the equation of a circle with center (-2, 6) and diameter 8.\n\n### Solution\n\nThe radius is half the diameter, so r = 4. Use $(x-h)^2+(y-k)^2=r^2$. With h = -2 and k = 6, the equation is $(x+2)^2+(y-6)^2=16$."
+        "markdown": "### Problem\n\nWrite the equation of a circle with center (-2, 6) and diameter 8.\n\n### Solution\n\nThe radius is half the diameter, so r = 4. Use $(x-h)^2+(y-k)^2=r^2$. With h = -2 and k = 6, the equation is $(x+2)^2+(y-6)^2=16$.\n\n### Construct both circles of a triangle\n\nPlot A(0, 0), B(6, 0) and C(0, 8). Join them. Construct the circle through the three vertices and the circle tangent to the three sides. Use a compass and an unmarked straightedge. Keep the construction arcs.\n\n**Circumcircle.** Draw the perpendicular bisectors of AB and AC. For each side, use equal compass openings greater than half its length. Draw arcs from the two endpoints and join the two intersections. The bisectors meet at O(3, 4). O is equidistant from all three vertices. Set the compass to OA and draw the circle centered at O. Check that OA = OB = OC = 5.\n\n**Incircle.** Bisect angles A and B. For each angle, swing an arc about the vertex to mark both rays. From the marks, draw equal arcs that meet inside the angle. Join the vertex to their intersection. The two angle bisectors meet at I(2, 2).\n\nDraw a perpendicular from I to AB. To do this, draw an arc centered at I that cuts the line AB twice. Construct the perpendicular bisector of the two marks. Label its foot on AB as F. Set the compass to IF and draw the circle centered at I. All three perpendicular distances are equal, so the circle touches each side. The radius is 2.\n\n**Try one step.** Why would IB give the wrong radius for the incircle?\n\n**Check your work.** B is a vertex. IB is the hypotenuse of right triangle IFB. It is longer than the perpendicular distance IF."
       },
       {
         "phaseNumber": 6,
@@ -3679,7 +3679,7 @@
         "phaseNumber": 1,
         "title": "Today's Goals",
         "phaseType": "learn",
-        "markdown": "* Solve equations using the distributive property\n* Combine like terms to simplify before solving\n* Solve equations with variables on both sides\n* Identify equations with no solution or infinitely many solutions\n* Apply multi-step equations to real-world break-even problems\n\n---"
+        "markdown": "* Solve equations using the distributive property\n* Combine like terms to simplify before solving\n* Solve equations with variables on both sides\n* Identify equations with no solution or infinitely many solutions\n* Apply multi-step equations to real-world break-even problems\n* Solve linear inequalities in one variable and graph their solution sets.\n\n---"
       },
       {
         "phaseNumber": 2,
@@ -3709,7 +3709,7 @@
         "phaseNumber": 6,
         "title": "Example 2 — Solve [5x - 3 = 2x + 9]",
         "phaseType": "worked_example",
-        "markdown": "### Problem\n\nSolve 5x-3=2x+9 and check the result.\n\n### Solution\n\nSubtract 2x to get 3x-3=9. Add 3, then divide by 3, to obtain x=4. Both sides of the original equation equal 17."
+        "markdown": "### Problem\n\nSolve 5x-3=2x+9 and check the result.\n\n### Solution\n\nSubtract 2x to get 3x-3=9. Add 3, then divide by 3, to obtain x=4. Both sides of the original equation equal 17.\n\n### Solve and graph a linear inequality\n\nSolve 5 − 3x < 17. Show the solution set on a number line.\n\nSubtract 5 from both sides to get −3x < 12. Division by −3 reverses the order. Thus x > −4. Draw an open point at −4 and shade to the right. At x = −4 both sides equal 17, so the endpoint is excluded. At x = 0 the original inequality is true.\n\n**Try one step.** If the sign changes to ≥, which endpoint and direction do you use?\n\n**Check your work.** Division by −3 gives x ≤ −4. Draw a closed point at −4 and shade to the left."
       },
       {
         "phaseNumber": 7,
@@ -4409,7 +4409,7 @@
         "phaseNumber": 5,
         "title": "Example 1 — Simplifying Expressions with Negative Exponents",
         "phaseType": "worked_example",
-        "markdown": "### Problem\n\nRewrite $r^6n^{-7}/(r^4n^2)$ with positive exponents. Assume r≠0 and n≠0.\n\n### Solution\n\nSubtract exponents for each base: $r^{6-4}n^{-7-2}=r^2n^{-9}=r^2/n^9$. Keep both original nonzero restrictions."
+        "markdown": "### Problem\n\nRewrite $r^6n^{-7}/(r^4n^2)$ with positive exponents. Assume r≠0 and n≠0.\n\n### Solution\n\nSubtract exponents for each base: $r^{6-4}n^{-7-2}=r^2n^{-9}=r^2/n^9$. Keep both original nonzero restrictions.\n\n### Keep the nonzero base condition\n\nSimplify (3x − 6)⁰. Which inputs are allowed?\n\nA nonzero number divided by itself is 1. For a nonzero base b, the quotient rule gives b³/b³ = b⁰. Thus b⁰ = 1. Here 3x − 6 is zero at x = 2. The expression is 1 for x ≠ 2. The rule does not define the value at x = 2.\n\n**Try one step.** How do (−5)⁰ and −5⁰ differ?\n\n**Check your work.** The parentheses put the negative sign inside the base, so (−5)⁰ = 1. Without parentheses, −5⁰ = −(5⁰) = −1."
       },
       {
         "phaseNumber": 6,
@@ -5035,7 +5035,7 @@
         "phaseNumber": 1,
         "title": "Today's Goals",
         "phaseType": "learn",
-        "markdown": "* Factor trinomials of the form [x^2 + bx + c] by finding two numbers that multiply to c and add to b.\n* Factor trinomials of the form [ax^2 + bx + c] where a ≠ 1.\n* Determine whether a trinomial is prime or can be factored using integers.\n* Apply factoring to solve real-world problems involving area, volume, engineering, and finance."
+        "markdown": "* Factor trinomials of the form [x^2 + bx + c] by finding two numbers that multiply to c and add to b.\n* Factor trinomials of the form [ax^2 + bx + c] where a ≠ 1.\n* Determine whether a trinomial is prime or can be factored using integers.\n* Apply factoring to solve real-world problems involving area, volume, engineering, and finance.\n* Split the middle term of a quadratic trinomial and factor by grouping."
       },
       {
         "phaseNumber": 2,
@@ -5077,7 +5077,7 @@
         "phaseNumber": 8,
         "title": "Example 4 — Factor ax^2 + bx + c where a ≠ 1",
         "phaseType": "worked_example",
-        "markdown": "### Problem\n\nFactor 4x²+22x+10 completely over the integers.\n\n### Solution\n\nFirst extract 2: 2(2x²+11x+5). The inner trinomial factors as (2x+1)(x+5). Thus the result is 2(2x+1)(x+5). Expansion gives 4x²+22x+10. This polynomial is not prime."
+        "markdown": "### Problem\n\nFactor 4x²+22x+10 completely over the integers.\n\n### Solution\n\nFirst extract 2: 2(2x²+11x+5). The inner trinomial factors as (2x+1)(x+5). Thus the result is 2(2x+1)(x+5). Expansion gives 4x²+22x+10. This polynomial is not prime.\n\n### Factor the trinomial by grouping\n\nHow can we obtain the two binomials above? Work inside the factor 2. For 2x² + 11x + 5, multiply the leading coefficient by the constant. The product is 10. The numbers 10 and 1 have product 10 and sum 11.\n\nSplit 11x into 10x + x. Group the terms as (2x² + 10x) + (x + 5). This gives 2x(x + 5) + (x + 5). Factor out the common binomial to obtain (2x + 1)(x + 5). Restore the factor 2 to get 2(2x + 1)(x + 5).\n\n**Try one step.** For 3x² − 7x + 2, which two terms replace −7x?\n\n**Check your work.** Use −6x and −x. Their coefficients multiply to 6 and add to −7. Grouping gives 3x(x − 2) − (x − 2) = (3x − 1)(x − 2)."
       },
       {
         "phaseNumber": 9,

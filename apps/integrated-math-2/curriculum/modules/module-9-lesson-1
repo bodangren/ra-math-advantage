@@ -9,6 +9,7 @@ Source: (Module 9, Lesson 9-1, Int2_0901_practice.docx)
 * Solve equations with variables on both sides
 * Identify equations with no solution or infinitely many solutions
 * Apply multi-step equations to real-world break-even problems
+* Solve linear inequalities in one variable and graph their solution sets.
 
 ---
 
@@ -68,6 +69,16 @@ Solve 5x-3=2x+9 and check the result.
 ### Solution
 
 Subtract 2x to get 3x-3=9. Add 3, then divide by 3, to obtain x=4. Both sides of the original equation equal 17.
+
+### Solve and graph a linear inequality
+
+Solve 5 − 3x < 17. Show the solution set on a number line.
+
+Subtract 5 from both sides to get −3x < 12. Division by −3 reverses the order. Thus x > −4. Draw an open point at −4 and shade to the right. At x = −4 both sides equal 17, so the endpoint is excluded. At x = 0 the original inequality is true.
+
+**Try one step.** If the sign changes to ≥, which endpoint and direction do you use?
+
+**Check your work.** Division by −3 gives x ≤ −4. Draw a closed point at −4 and shade to the left.
 
 ## Example 3 — Solve Equation with Fractions
 

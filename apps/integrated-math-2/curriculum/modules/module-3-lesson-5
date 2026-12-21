@@ -8,6 +8,7 @@ Source: (Module 3, Lesson 3-5, Int2_0305_practice.docx)
 * Determine whether lines are parallel using the converse of the Triangle Proportionality Theorem.
 * Find the length of midsegments in triangles.
 * Apply triangle proportionality to real-world problems involving parallel lines.
+* Prove the midpoint relationships in a triangle.
 
 ## Vocabulary
 
@@ -72,6 +73,18 @@ In triangle UWY, V is the midpoint of UW and R is the midpoint of UY. WY = 18 cm
 ### Solution
 
 VR joins two side midpoints. The midsegment theorem gives $VR = WY/2 = 9$ cm and VR parallel to WY. Solve $2x + 1 = 9$ to obtain x = 4.
+
+### Prove the midsegment relationships
+
+Let D and E be the midpoints of AB and AC in triangle ABC. Why must DE be parallel to BC and half as long?
+
+AD/AB = AE/AC = 1/2. Both triangles have the same included angle at A. By side-angle-side similarity, triangle ADE is similar to triangle ABC. Corresponding sides give DE/BC = 1/2. Angles ADE and ABC are equal, so DE is parallel to BC.
+
+A consequence works in reverse. Draw the parallel to BC through D. Let it meet AC at F. Equal corresponding angles give similar triangles ADF and ABC. Thus AF/AC = AD/AB = 1/2. The parallel passes through the midpoint of AC.
+
+**Try one step.** If AC is 18 cm and BC is 24 cm, how long are AF and DF?
+
+**Check your work.** The scale factor is 1/2. AF is 9 cm and DF is 12 cm.
 
 ## Example 4 — Apply to Real-World Problems
 

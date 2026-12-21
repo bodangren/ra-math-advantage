@@ -8,6 +8,7 @@ Source: (Module 5, Lesson 5-1, Int2_0501_practice.docx)
 * Use the relationships between radii, diameters, and circumference.
 * Find the radius, diameter, and circumference of a circle given any one of these measures.
 * Distinguish between congruent, concentric, and tangent circles.
+* Prove that all circles are similar.
 
 ## Vocabulary
 
@@ -75,6 +76,16 @@ A circular sundial has diameter 9.5 inches. Find its radius and circumference. R
 ### Solution
 
 The radius is 9.5/2 = 4.75 inches. The circumference is $C=\pi d=9.5\pi$, approximately 29.85 inches. Use the full calculator value of pi before rounding. More generally, a positive radius $x/8$ gives diameter $x/4$ and circumference $\pi x/4$.
+
+### Prove that all circles are similar
+
+Take any circle with center P and radius r and any circle with center Q and radius s. Both radii are positive. How can one circle map exactly onto the other?
+
+Translate P to Q. Every point on the first circle is now r units from Q. Dilate about Q by the factor s/r. The distance of each image point from Q is r × s/r = s. Every point of the second circle is reached because the reverse dilation by r/s followed by the reverse translation takes it back to the first circle. The translation and dilation prove similarity.
+
+**Try one step.** If the radii are 6 and 4 in that order, what factor maps the first circle to the second after the translation?
+
+**Check your work.** Use 4/6 = 2/3. Each radius of 6 becomes 4.
 
 ## Mixed Exercises
 

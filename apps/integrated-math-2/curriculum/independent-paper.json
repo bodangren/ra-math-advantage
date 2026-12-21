@@ -85,14 +85,14 @@
     "criteria": "Require three matching side ratios in the first proof. In the second, require two ratios and the included angle. Two side ratios alone cannot prove similarity."
   },
   "module-3-lesson-5": {
-    "prompt": "In triangle ABC, D lies between A and B. E lies between A and C. The lengths in centimeters are AD = 8, DB = 12, AE = 6 and EC = 9. Must DE be parallel to BC? Justify your answer. If BC = 25 cm, find DE.",
-    "solution": "The two ratios are AD/DB = 8/12 = 2/3 and AE/EC = 6/9 = 2/3. The converse of the Triangle Proportionality Theorem gives DE parallel to BC. The parallel segments give similar triangles ADE and ABC. The scale factor is AD/AB = 8/20 = 2/5. Thus DE = 25 × 2/5 = 10 cm.",
-    "criteria": "Check the converse and the change from a part-to-part ratio to a part-to-whole ratio. Multiplying 25 by 2/3 uses the wrong denominator."
+    "prompt": "In triangle ABC, D lies between A and B. E lies between A and C. The lengths in centimeters are AD = 8, DB = 12, AE = 6 and EC = 9. Must DE be parallel to BC? Justify your answer. If BC = 25 cm, find DE.\n\nIn a new triangle PQR, S is the midpoint of PQ. The parallel to QR through S meets PR at T. Prove that T is the midpoint of PR. If QR is 26 cm, find ST.",
+    "solution": "The two ratios are AD/DB = 8/12 = 2/3 and AE/EC = 6/9 = 2/3. The converse of the Triangle Proportionality Theorem gives DE parallel to BC. The parallel segments give similar triangles ADE and ABC. The scale factor is AD/AB = 8/20 = 2/5. Thus DE = 25 × 2/5 = 10 cm.\n\nThe parallel lines give equal corresponding angles. Triangles PST and PQR are similar by angle-angle similarity. Thus PT/PR = PS/PQ = 1/2. This makes T the midpoint. Also ST/QR = 1/2, so ST = 13 cm.",
+    "criteria": "Check the converse and the change from a part-to-part ratio to a part-to-whole ratio. Multiplying 25 by 2/3 uses the wrong denominator.\n\nCheck the angle relationship from parallel lines, the similarity argument and both ratios. A drawing alone cannot prove that T is the midpoint."
   },
   "module-3-lesson-6": {
-    "prompt": "In triangle ABC, AB = 15 cm, AC = 20 cm and BC = 21 cm. The bisector of angle A meets BC at D. Draw the angle bisector. Find BD and DC. Explain why D is not the midpoint of BC.",
-    "solution": "Mark the two equal angles at A. The angle bisector theorem gives BD/DC = AB/AC = 15/20 = 3/4. Let BD = 3k and DC = 4k. Since 7k = 21, k = 3. Thus BD = 9 cm and DC = 12 cm. These lengths differ, so D is not the midpoint.",
-    "criteria": "Check the ray from A, the corresponding side order and the sum of 21 cm. Bisecting angle A does not require equal lengths on BC."
+    "prompt": "In triangle ABC, AB = 15 cm, AC = 20 cm and BC = 21 cm. The bisector of angle A meets BC at D. Draw the angle bisector. Find BD and DC. Explain why D is not the midpoint of BC.\n\nIn a separate proof, two acute triangles ABC and DEF are similar in the stated order. Drop altitudes BH to AC and ET to DF. Use triangle similarity to prove that BH/ET = AB/DE.",
+    "solution": "Mark the two equal angles at A. The angle bisector theorem gives BD/DC = AB/AC = 15/20 = 3/4. Let BD = 3k and DC = 4k. Since 7k = 21, k = 3. Thus BD = 9 cm and DC = 12 cm. These lengths differ, so D is not the midpoint.\n\nAngles AHB and DTE are right angles. Angles BAH and EDT are equal because A and D correspond. Triangles ABH and DET are similar by angle-angle similarity. Corresponding sides give BH/ET = AB/DE.",
+    "criteria": "Check the ray from A, the corresponding side order and the sum of 21 cm. Bisecting angle A does not require equal lengths on BC.\n\nCheck the right angles and the second angle pair. Require a matching order for the sides. Citing the result about altitudes alone does not prove it."
   },
   "module-4-lesson-1": {
     "prompt": "In right triangle ABC, angle C is 90°. Altitude CD meets hypotenuse AB at D. The lengths are AD = 9 cm and DB = 16 cm. Sketch the triangle. Use similarity to find CD. Then find AC and BC.",
@@ -120,9 +120,9 @@
     "criteria": "Check the side labels for each reference angle and all exact ratios. Using the hypotenuse in the tangent ratio changes the result."
   },
   "module-4-lesson-6": {
-    "prompt": "An observer stands on level ground 18 m from the base of a vertical tower. The observer’s eyes are 1.6 m above ground. The angle of elevation to the top is 45°. Sketch the sight line. Find the tower height and the angle of depression from the top to the observer’s eyes.",
-    "solution": "Draw a horizontal line through the observer’s eyes. The right triangle has a horizontal leg of 18 m. The vertical rise is 18 tan 45° = 18 m. Add the eye height to get 19.6 m. The horizontal lines through the eyes and the tower top are parallel. Alternate interior angles give a depression angle of 45°.",
-    "criteria": "Check the horizontal reference lines, the height of 19.6 m and the angle of 45°. The 18 m rise starts at eye level."
+    "prompt": "An observer stands on level ground 18 m from the base of a vertical tower. The observer’s eyes are 1.6 m above ground. The angle of elevation to the top is 45°. Sketch the sight line. Find the tower height and the angle of depression from the top to the observer’s eyes.\n\nTwo sides of a triangular panel measure 12 cm and 16 cm with an included angle of 120°. Use the 12 cm side as the base. Draw the height and explain why its foot lies outside the triangle. Derive the area formula and find the exact area.",
+    "solution": "Draw a horizontal line through the observer’s eyes. The right triangle has a horizontal leg of 18 m. The vertical rise is 18 tan 45° = 18 m. Add the eye height to get 19.6 m. The horizontal lines through the eyes and the tower top are parallel. Alternate interior angles give a depression angle of 45°.\n\nExtend the base beyond the obtuse angle. The height meets the extension because the 16 cm side makes an acute angle of 60° with that extension. The height is 16 sin 60° = 16 sin 120° = 8√3 cm. In general, h = b sin C. Therefore K = ah/2 = (ab sin C)/2. The area is 12 × 8√3 / 2 = 48√3 cm².",
+    "criteria": "Check the horizontal reference lines, the height of 19.6 m and the angle of 45°. The 18 m rise starts at eye level.\n\nCheck the external height and the supplementary angle. Require a derivation from base and height as well as an exact area in square centimeters."
   },
   "module-4-lesson-7": {
     "prompt": "In triangle ABC, angle A measures 30°, BC = 5√2 cm and AC = 10 cm. Use the Law of Sines to determine all possible pairs of angles B and C. Explain why each pair is possible.",
@@ -135,9 +135,9 @@
     "criteria": "Require the labeled included angle, the reason for the law and the positive length. A result of 49 is a squared length. Check the comparison in kilometers."
   },
   "module-5-lesson-1": {
-    "prompt": "Two circles have center O. Their circumferences are 18π cm and 26π cm. Draw both circles. Draw a diameter AB of the larger circle. Mark C on OA where it meets the smaller circle. Find AB, OC and CA. Explain whether the circles are congruent.",
-    "solution": "Divide each circumference by π. The diameters are 18 cm and 26 cm. Draw two circles about O, with C between O and A. AB = 26 cm, OC = 9 cm and OA = 13 cm. Thus CA = 13 − 9 = 4 cm. The circles are concentric. Their radii differ, so they are not congruent.",
-    "criteria": "Check that AB crosses O and that C lies on the inner circle. Require all three lengths and a comparison of radii. A gap of 8 cm uses the difference of the diameters."
+    "prompt": "Two circles have center O. Their circumferences are 18π cm and 26π cm. Draw both circles. Draw a diameter AB of the larger circle. Mark C on OA where it meets the smaller circle. Find AB, OC and CA. Explain whether the circles are congruent.\n\nGive the dilation that maps the smaller circle to the larger one. Then prove that any two circles with positive radii are similar, even when their centers differ.",
+    "solution": "Divide each circumference by π. The diameters are 18 cm and 26 cm. Draw two circles about O, with C between O and A. AB = 26 cm, OC = 9 cm and OA = 13 cm. Thus CA = 13 − 9 = 4 cm. The circles are concentric. Their radii differ, so they are not congruent.\n\nDilate about O by a factor 13/9. For centers P and Q and radii r and s, translate P to Q. Dilate about Q by s/r. Each point at distance r moves to distance s. The inverse dilation and translation map every point of the second circle back to the first.",
+    "criteria": "Check that AB crosses O and that C lies on the inner circle. Require all three lengths and a comparison of radii. A gap of 8 cm uses the difference of the diameters.\n\nCheck the direction of the dilation. Require the translation, the general scale factor and a reason the entire target circle is covered."
   },
   "module-5-lesson-2": {
     "prompt": "A circle has center O and radius 8 cm. The smaller angle AOB is 135°. Sketch and label the minor and major arcs AB. Give each arc measure in degrees and radians. Find both arc lengths in terms of π.",
@@ -150,9 +150,9 @@
     "criteria": "Check the two right angles and the use of equal radii. Require the full lengths and a reason for the comparison. Answers of 8 cm and 6 cm give only half lengths."
   },
   "module-5-lesson-4": {
-    "prompt": "AB is a diameter. C lies on the circle and angle BAC measures 32°. Sketch the triangle. Find angles ACB and ABC. Find the measures of arcs AC and CB on the semicircle through C. Explain each step.",
-    "solution": "Angle ACB intercepts a semicircle, so it measures 90°. The triangle angle sum gives angle ABC = 180° − 90° − 32° = 58°. Each intercepted arc measures twice its inscribed angle. Arc AC measures 116° and arc CB measures 64°. They sum to 180°.",
-    "criteria": "Require the right angle at C and the correct arc opposite each vertex. If the arcs are reversed, ask which endpoints belong to the sides of angle BAC."
+    "prompt": "AB is a diameter. C lies on the circle and angle BAC measures 32°. Sketch the triangle. Find angles ACB and ABC. Find the measures of arcs AC and CB on the semicircle through C. Explain each step.\n\nIn a separate inscribed quadrilateral PQRS, the vertices lie in order on the circle. Angle P is 68° and angle Q is 83°. Find angles R and S. Use intercepted arcs to explain your method.",
+    "solution": "Angle ACB intercepts a semicircle, so it measures 90°. The triangle angle sum gives angle ABC = 180° − 90° − 32° = 58°. Each intercepted arc measures twice its inscribed angle. Arc AC measures 116° and arc CB measures 64°. They sum to 180°.\n\nThe arcs intercepted by each pair of opposite angles make a full circle. Half of 360° is 180°. Thus R measures 180° − 68° = 112° and S measures 180° − 83° = 97°.",
+    "criteria": "Require the right angle at C and the correct arc opposite each vertex. If the arcs are reversed, ask which endpoints belong to the sides of angle BAC.\n\nCheck both opposite pairs. Require a reason for the sum of 180° that uses the arcs."
   },
   "module-5-lesson-5": {
     "prompt": "A circle has center O and radius 8 cm. Point T lies on the circle. OP = 17 cm and PT = 15 cm. Prove that PT is tangent at T. Draw the other tangent from P with contact point S. Find the perimeter of quadrilateral OTPS.",
@@ -165,9 +165,9 @@
     "criteria": "Require both measures with the vertex location for each rule. An exterior angle of 120° indicates use of the interior sum rule."
   },
   "module-5-lesson-7": {
-    "prompt": "A circle has diameter endpoints (−4, −2) and (2, 6). Find its center and radius. Write its equation in standard form. Find all intersections with the line y = 5 and verify the points.",
-    "solution": "The midpoint is (−1, 2). The diameter is √(6² + 8²) = 10 units, so the radius is 5 units. The equation is (x + 1)² + (y − 2)² = 25. At y = 5, (x + 1)² = 16. Thus x + 1 = ±4. Both (−5, 5) and (3, 5) give 16 + 9 = 25.",
-    "criteria": "Check both midpoint coordinates, the squared radius and both solutions. A single point can result from omitting the negative square root."
+    "prompt": "A circle has diameter endpoints (−4, −2) and (2, 6). Find its center and radius. Write its equation in standard form. Find all intersections with the line y = 5 and verify the points.\n\nPlot X(0, 0), Y(8, 0) and Z(0, 15). Use a compass and straightedge to construct the incircle and circumcircle of triangle XYZ. Keep the arcs. Label both centers and radii. Explain how each circle meets the triangle.",
+    "solution": "The midpoint is (−1, 2). The diameter is √(6² + 8²) = 10 units, so the radius is 5 units. The equation is (x + 1)² + (y − 2)² = 25. At y = 5, (x + 1)² = 16. Thus x + 1 = ±4. Both (−5, 5) and (3, 5) give 16 + 9 = 25.\n\nThe internal angle bisectors meet at (3, 3). Drop a perpendicular to a side. Draw the incircle with radius 3. All three side distances are equal. For the sloping side, the distance is (120 − 15 × 3 − 8 × 3)/17 = 3. The perpendicular bisectors meet at (4, 7.5). Draw the circumcircle with radius 8.5. All three vertices are 8.5 units from this center.",
+    "criteria": "Check both midpoint coordinates, the squared radius and both solutions. A single point can result from omitting the negative square root.\n\nCheck each construction separately. Require angle bisectors, a perpendicular radius and tangency to all three sides for the incircle. Require perpendicular bisectors and equal vertex distances for the circumcircle. Coordinates alone cannot show a construction."
   },
   "module-5-lesson-8": {
     "prompt": "A parabola has focus F(2, 5) and directrix y = −1. Find its vertex, axis and equation. Sketch the opening direction. Use the distance definition to check whether (8, 5) lies on the parabola.",
@@ -295,9 +295,9 @@
     "criteria": "Check the translation sign, the downward opening and both intercepts. A vertex at (3, 4) means the horizontal shift was reversed."
   },
   "module-9-lesson-1": {
-    "prompt": "Solve 5(2x − 3) − 4x = 3(x + 2). Explain why the same operation on both sides preserves equality. Check your solution.",
-    "solution": "Distribute and combine terms to get 6x − 15 = 3x + 6. Subtract 3x and add 15 on both sides. Equal quantities stay equal under the same addition or subtraction. Divide 3x = 21 by 3 to get x = 7. Both original sides equal 27.",
-    "criteria": "Check distribution to both terms, a reason for preserving equality and the original substitution. Look for a missing factor of 5 on the constant."
+    "prompt": "Solve 5(2x − 3) − 4x = 3(x + 2). Explain why the same operation on both sides preserves equality. Check your solution.\n\nSolve 13 − 2x ≥ 3x − 7. Graph the solution set on a number line. Explain any change in the inequality sign and check the endpoint.",
+    "solution": "Distribute and combine terms to get 6x − 15 = 3x + 6. Subtract 3x and add 15 on both sides. Equal quantities stay equal under the same addition or subtraction. Divide 3x = 21 by 3 to get x = 7. Both original sides equal 27.\n\nSubtract 3x and then 13. This gives −5x ≥ −20. Division by −5 reverses the order, so x ≤ 4. Use a closed point at 4 and shade left. At 4 both sides equal 5.",
+    "criteria": "Check distribution to both terms, a reason for preserving equality and the original substitution. Look for a missing factor of 5 on the constant.\n\nCheck the division by a negative number, the closed point and the direction of the ray. Require an endpoint check."
   },
   "module-9-lesson-2": {
     "prompt": "A machine cuts rods to a target length of 48 cm. The length can differ from the target by at most 1.5 cm. Write an absolute value inequality. Solve it and draw the solution on a number line.",
@@ -350,9 +350,9 @@
     "criteria": "Require both original restrictions and the correct quotient. Canceling n⁴ can hide the exclusion of n = 0."
   },
   "module-10-lesson-3": {
-    "prompt": "Simplify (2a⁻²b³)/(4ab⁻¹) using only positive exponents. State all restrictions. Check your expression at a = 2 and b = 4.",
-    "solution": "The negative powers require a ≠ 0 and b ≠ 0. The ratio of coefficients is 1/2. The exponents become −2 − 1 = −3 and 3 − (−1) = 4. The result is b⁴/(2a³). At the given values the original fraction is 32/2 = 16. The new expression is 256/16 = 16.",
-    "criteria": "Check the reciprocal, both signs, both restrictions and the substitution. Subtracting 1 instead of −1 gives the wrong power of b."
+    "prompt": "Simplify (2a⁻²b³)/(4ab⁻¹) using only positive exponents. State all restrictions. Check your expression at a = 2 and b = 4.\n\nSimplify (2t + 8)⁰. State the allowed inputs and justify the restriction.",
+    "solution": "The negative powers require a ≠ 0 and b ≠ 0. The ratio of coefficients is 1/2. The exponents become −2 − 1 = −3 and 3 − (−1) = 4. The result is b⁴/(2a³). At the given values the original fraction is 32/2 = 16. The new expression is 256/16 = 16.\n\nThe base vanishes when 2t + 8 = 0. Therefore (2t + 8)⁰ = 1 for t ≠ −4. At −4 the base is zero and the zero exponent rule does not apply.",
+    "criteria": "Check the reciprocal, both signs, both restrictions and the substitution. Subtracting 1 instead of −1 gives the wrong power of b.\n\nRequire the value 1 and the nonzero base condition. The excluded input must be −4."
   },
   "module-10-lesson-4": {
     "prompt": "Write 32^(3/5) and 16^(3/4) in radical form. Evaluate each one. Explain why the results agree.",
@@ -400,9 +400,9 @@
     "criteria": "Check the least exponent of each variable and the three products. Factoring out q² would leave a negative exponent in the last term."
   },
   "module-11-lesson-6": {
-    "prompt": "Factor x² − 5x − 24 over the integers. Explain how the signs determine your choice of factors. Verify the result by multiplication.",
-    "solution": "The two numbers must have product −24 and sum −5. Opposite signs give a negative product. The number with greater magnitude must be negative. Choose −8 and 3. Expand (x − 8)(x + 3) to get x² + 3x − 8x − 24 = x² − 5x − 24.",
-    "criteria": "Require both the sum and the product checks. The pair 8 and −3 would give the opposite middle coefficient."
+    "prompt": "Factor x² − 5x − 24 over the integers. Explain how the signs determine your choice of factors. Verify the result by multiplication.\n\nFactor 6x² + x − 2 by grouping. Show how you split the middle term. Verify by expansion.",
+    "solution": "The two numbers must have product −24 and sum −5. Opposite signs give a negative product. The number with greater magnitude must be negative. Choose −8 and 3. Expand (x − 8)(x + 3) to get x² + 3x − 8x − 24 = x² − 5x − 24.\n\nThe product is 6 × (−2) = −12. Use 4 and −3 because their sum is 1. Write (6x² + 4x) + (−3x − 2). This gives 2x(3x + 2) − (3x + 2) = (3x + 2)(2x − 1). The product expands to 6x² − 3x + 4x − 2 = 6x² + x − 2.",
+    "criteria": "Require both the sum and the product checks. The pair 8 and −3 would give the opposite middle coefficient.\n\nRequire a valid split of the middle term, the matching binomial in both groups and a check by expansion. Accept either order of the split. Correct factors alone do not show grouping."
   },
   "module-11-lesson-7": {
     "prompt": "Factor 16x⁴ − 81 completely over the integers. Show each difference of squares. Explain why the remaining quadratic factor cannot split into integer linear factors.",

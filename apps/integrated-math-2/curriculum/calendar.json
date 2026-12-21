@@ -1122,7 +1122,8 @@
       "embeddedObjectives": [
         "Determine whether lines are parallel using the converse of the Triangle Proportionality Theorem.",
         "Find the length of midsegments in triangles.",
-        "Apply triangle proportionality to real-world problems involving parallel lines."
+        "Apply triangle proportionality to real-world problems involving parallel lines.",
+        "Prove the midpoint relationships in a triangle."
       ],
       "workedExamples": [
         "Example 1 — Apply the Triangle Proportionality Theorem",
@@ -1144,7 +1145,7 @@
         },
         "independentPractice": {
           "sourceLesson": "module-3-lesson-5",
-          "prompt": "In triangle ABC, D lies between A and B. E lies between A and C. The lengths in centimeters are AD = 8, DB = 12, AE = 6 and EC = 9. Must DE be parallel to BC? Justify your answer. If BC = 25 cm, find DE."
+          "prompt": "In triangle ABC, D lies between A and B. E lies between A and C. The lengths in centimeters are AD = 8, DB = 12, AE = 6 and EC = 9. Must DE be parallel to BC? Justify your answer. If BC = 25 cm, find DE.\n\nIn a new triangle PQR, S is the midpoint of PQ. The parallel to QR through S meets PR at T. Prove that T is the midpoint of PR. If QR is 26 cm, find ST."
         },
         "assessment": {
           "questionId": "module-3-lesson-5",
@@ -1162,7 +1163,8 @@
       "objective": "Determine whether lines are parallel using the converse of the Triangle Proportionality Theorem.",
       "embeddedObjectives": [
         "Find the length of midsegments in triangles.",
-        "Apply triangle proportionality to real-world problems involving parallel lines."
+        "Apply triangle proportionality to real-world problems involving parallel lines.",
+        "Prove the midpoint relationships in a triangle."
       ],
       "workedExamples": [
         "Example 3 — Find Values with Midsegments",
@@ -1209,7 +1211,8 @@
       "embeddedObjectives": [
         "Find the lengths of altitudes in similar triangles.",
         "Apply theorems about proportional relationships of medians and angle bisectors in similar triangles.",
-        "Use triangle angle bisector theorem to solve problems."
+        "Use triangle angle bisector theorem to solve problems.",
+        "Use triangle similarity to prove a relationship between special segments."
       ],
       "workedExamples": [
         "Example 1 — Find Unknown Side Lengths",
@@ -1231,7 +1234,7 @@
         },
         "independentPractice": {
           "sourceLesson": "module-3-lesson-6",
-          "prompt": "In triangle ABC, AB = 15 cm, AC = 20 cm and BC = 21 cm. The bisector of angle A meets BC at D. Draw the angle bisector. Find BD and DC. Explain why D is not the midpoint of BC."
+          "prompt": "In triangle ABC, AB = 15 cm, AC = 20 cm and BC = 21 cm. The bisector of angle A meets BC at D. Draw the angle bisector. Find BD and DC. Explain why D is not the midpoint of BC.\n\nIn a separate proof, two acute triangles ABC and DEF are similar in the stated order. Drop altitudes BH to AC and ET to DF. Use triangle similarity to prove that BH/ET = AB/DE."
         },
         "assessment": {
           "questionId": "module-3-lesson-6",
@@ -1560,7 +1563,8 @@
       "objective": "Solve problems involving angles of elevation and depression.",
       "embeddedObjectives": [
         "Use trigonometry to find areas of triangles.",
-        "Apply indirect measurement techniques using trigonometry."
+        "Apply indirect measurement techniques using trigonometry.",
+        "Derive the triangle area formula from a perpendicular height and the sine ratio."
       ],
       "workedExamples": [
         "Example 1 — Angle of Elevation Problems",
@@ -1582,7 +1586,7 @@
         },
         "independentPractice": {
           "sourceLesson": "module-4-lesson-6",
-          "prompt": "An observer stands on level ground 18 m from the base of a vertical tower. The observer’s eyes are 1.6 m above ground. The angle of elevation to the top is 45°. Sketch the sight line. Find the tower height and the angle of depression from the top to the observer’s eyes."
+          "prompt": "An observer stands on level ground 18 m from the base of a vertical tower. The observer’s eyes are 1.6 m above ground. The angle of elevation to the top is 45°. Sketch the sight line. Find the tower height and the angle of depression from the top to the observer’s eyes.\n\nTwo sides of a triangular panel measure 12 cm and 16 cm with an included angle of 120°. Use the 12 cm side as the base. Draw the height and explain why its foot lies outside the triangle. Derive the area formula and find the exact area."
         },
         "assessment": {
           "questionId": "module-4-lesson-6",
@@ -1841,7 +1845,8 @@
       "embeddedObjectives": [
         "Use the relationships between radii, diameters, and circumference.",
         "Find the radius, diameter, and circumference of a circle given any one of these measures.",
-        "Distinguish between congruent, concentric, and tangent circles."
+        "Distinguish between congruent, concentric, and tangent circles.",
+        "Prove that all circles are similar."
       ],
       "workedExamples": [
         "Example 1 — Identify Parts of Circles",
@@ -1863,7 +1868,7 @@
         },
         "independentPractice": {
           "sourceLesson": "module-5-lesson-1",
-          "prompt": "Two circles have center O. Their circumferences are 18π cm and 26π cm. Draw both circles. Draw a diameter AB of the larger circle. Mark C on OA where it meets the smaller circle. Find AB, OC and CA. Explain whether the circles are congruent."
+          "prompt": "Two circles have center O. Their circumferences are 18π cm and 26π cm. Draw both circles. Draw a diameter AB of the larger circle. Mark C on OA where it meets the smaller circle. Find AB, OC and CA. Explain whether the circles are congruent.\n\nGive the dilation that maps the smaller circle to the larger one. Then prove that any two circles with positive radii are similar, even when their centers differ."
         },
         "assessment": {
           "questionId": "module-5-lesson-1",
@@ -2003,7 +2008,7 @@
         },
         "independentPractice": {
           "sourceLesson": "module-5-lesson-4",
-          "prompt": "AB is a diameter. C lies on the circle and angle BAC measures 32°. Sketch the triangle. Find angles ACB and ABC. Find the measures of arcs AC and CB on the semicircle through C. Explain each step."
+          "prompt": "AB is a diameter. C lies on the circle and angle BAC measures 32°. Sketch the triangle. Find angles ACB and ABC. Find the measures of arcs AC and CB on the semicircle through C. Explain each step.\n\nIn a separate inscribed quadrilateral PQRS, the vertices lie in order on the circle. Angle P is 68° and angle Q is 83°. Find angles R and S. Use intercepted arcs to explain your method."
         },
         "assessment": {
           "questionId": "module-5-lesson-4",
@@ -2169,7 +2174,8 @@
       "embeddedObjectives": [
         "Identify the center and radius of a circle from its equation.",
         "Find points of intersection between a circle and a line.",
-        "Apply circle equations to real-world contexts."
+        "Apply circle equations to real-world contexts.",
+        "Construct an incircle and a circumcircle for a triangle."
       ],
       "workedExamples": [
         "Example 1 — Write Equations of Circles",
@@ -2191,7 +2197,7 @@
         },
         "independentPractice": {
           "sourceLesson": "module-5-lesson-7",
-          "prompt": "A circle has diameter endpoints (−4, −2) and (2, 6). Find its center and radius. Write its equation in standard form. Find all intersections with the line y = 5 and verify the points."
+          "prompt": "A circle has diameter endpoints (−4, −2) and (2, 6). Find its center and radius. Write its equation in standard form. Find all intersections with the line y = 5 and verify the points.\n\nPlot X(0, 0), Y(8, 0) and Z(0, 15). Use a compass and straightedge to construct the incircle and circumcircle of triangle XYZ. Keep the arcs. Label both centers and radii. Explain how each circle meets the triangle."
         },
         "assessment": {
           "questionId": "module-5-lesson-7",
@@ -3836,7 +3842,8 @@
         "Combine like terms to simplify before solving",
         "Solve equations with variables on both sides",
         "Identify equations with no solution or infinitely many solutions",
-        "Apply multi-step equations to real-world break-even problems"
+        "Apply multi-step equations to real-world break-even problems",
+        "Solve linear inequalities in one variable and graph their solution sets."
       ],
       "workedExamples": [
         "Example 1 — Solve [3(x + 4) = 2x + 15]",
@@ -3858,7 +3865,7 @@
         },
         "independentPractice": {
           "sourceLesson": "module-9-lesson-1",
-          "prompt": "Solve 5(2x − 3) − 4x = 3(x + 2). Explain why the same operation on both sides preserves equality. Check your solution."
+          "prompt": "Solve 5(2x − 3) − 4x = 3(x + 2). Explain why the same operation on both sides preserves equality. Check your solution.\n\nSolve 13 − 2x ≥ 3x − 7. Graph the solution set on a number line. Explain any change in the inequality sign and check the endpoint."
         },
         "assessment": {
           "questionId": "module-9-lesson-1",
@@ -4541,7 +4548,7 @@
         },
         "independentPractice": {
           "sourceLesson": "module-10-lesson-3",
-          "prompt": "Simplify (2a⁻²b³)/(4ab⁻¹) using only positive exponents. State all restrictions. Check your expression at a = 2 and b = 4."
+          "prompt": "Simplify (2a⁻²b³)/(4ab⁻¹) using only positive exponents. State all restrictions. Check your expression at a = 2 and b = 4.\n\nSimplify (2t + 8)⁰. State the allowed inputs and justify the restriction."
         },
         "assessment": {
           "questionId": "module-10-lesson-3",
@@ -5177,7 +5184,8 @@
       "embeddedObjectives": [
         "Factor trinomials of the form [ax^2 + bx + c] where a ≠ 1.",
         "Determine whether a trinomial is prime or can be factored using integers.",
-        "Apply factoring to solve real-world problems involving area, volume, engineering, and finance."
+        "Apply factoring to solve real-world problems involving area, volume, engineering, and finance.",
+        "Split the middle term of a quadratic trinomial and factor by grouping."
       ],
       "workedExamples": [
         "Example 1 — Factor x^2 + bx + c Trinomials",
@@ -5199,7 +5207,7 @@
         },
         "independentPractice": {
           "sourceLesson": "module-11-lesson-6",
-          "prompt": "Factor x² − 5x − 24 over the integers. Explain how the signs determine your choice of factors. Verify the result by multiplication."
+          "prompt": "Factor x² − 5x − 24 over the integers. Explain how the signs determine your choice of factors. Verify the result by multiplication.\n\nFactor 6x² + x − 2 by grouping. Show how you split the middle term. Verify by expansion."
         },
         "assessment": {
           "questionId": "module-11-lesson-6",

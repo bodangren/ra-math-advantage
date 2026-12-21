@@ -8,6 +8,7 @@ Source: (Module 3, Lesson 3-6, Int2_0306_practice.docx)
 * Find the lengths of altitudes in similar triangles.
 * Apply theorems about proportional relationships of medians and angle bisectors in similar triangles.
 * Use triangle angle bisector theorem to solve problems.
+* Use triangle similarity to prove a relationship between special segments.
 
 ## Vocabulary
 
@@ -15,9 +16,9 @@ Source: (Module 3, Lesson 3-6, Int2_0306_practice.docx)
 * **Median** — A segment from a vertex to the midpoint of the opposite side.
 * **Angle Bisector** — A ray that divides an angle into two congruent angles.
 * **Triangle Angle Bisector Theorem** — The angle bisector of a triangle divides the opposite side into segments proportional to the adjacent sides.
-* **Theorem 8.12** — Perimeters of similar triangles are in the same ratio as the corresponding sides.
+* **Theorem 8.12** — In similar triangles, the lengths of corresponding angle bisectors have the same ratio as corresponding sides.
 * **Theorem 8.13** — If two triangles are similar, the lengths of corresponding medians are in the same ratio as the corresponding sides.
-* **Theorem 8.14** — Angle bisectors of similar triangles are proportional to the corresponding sides.
+* **Theorem 8.14** — An internal angle bisector divides the opposite side in the ratio of the adjacent sides.
 
 ## Explore: Special Segments in Similar Triangles
 
@@ -68,6 +69,16 @@ Triangles RST and EFG are similar in the stated order. SH is the altitude from S
 
 Corresponding altitudes have the same scale factor as corresponding sides. The scale from RST to EFG is $FJ/SH = 7/5$. Therefore $FG = ST(7/5) = 6(7/5) = 8.4$.
 
+### Prove that corresponding medians are proportional
+
+Triangles ABC and PQR are similar in the stated order. AD and PU are medians to BC and QR. Prove that their lengths have the same ratio as the corresponding sides.
+
+D and U are midpoints. Thus BD/QU = (BC/2)/(QR/2) = BC/QR = AB/PQ. Angles ABD and PQU are equal because B and Q correspond. By side-angle-side similarity, triangles ABD and PQU are similar. Hence AD/PU = AB/PQ.
+
+**Try one step.** If AB/PQ = 3/5 and PU = 20 cm, what is AD?
+
+**Check your work.** The medians have the same ratio. AD = 20 × 3/5 = 12 cm.
+
 ## Example 3 — Real-World Application
 
 ### Problem
@@ -77,6 +88,16 @@ Two similar triangular garden layouts have corresponding bases of 50 yd and 35 y
 ### Solution
 
 The scale from the smaller layout to the larger layout is $50/35 = 10/7$. Corresponding altitudes have this ratio. The larger altitude is $5(10/7) = 50/7$ yd, approximately 7.14 yd.
+
+### Divide a side with an angle bisector
+
+In triangle ABC, AB = 10 cm, AC = 14 cm and BC = 12 cm. The internal bisector of angle A meets BC at D. Find BD and DC.
+
+Match BD to AB and DC to AC. The triangle angle bisector theorem gives BD/DC = 10/14 = 5/7. The 12 equal parts span 12 cm. Therefore BD = 5 cm and DC = 7 cm. The shorter part is next to the shorter side.
+
+**Try one step.** Keep AB and AC unchanged. If BC is now 18 cm, what is BD?
+
+**Check your work.** The ratio stays 5 to 7. BD = 18 × 5/12 = 7.5 cm.
 
 ## Mixed Exercises
 

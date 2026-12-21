@@ -13,7 +13,8 @@
         "Combine like terms to simplify before solving",
         "Solve equations with variables on both sides",
         "Identify equations with no solution or infinitely many solutions",
-        "Apply multi-step equations to real-world break-even problems"
+        "Apply multi-step equations to real-world break-even problems",
+        "Solve linear inequalities in one variable and graph their solution sets."
       ],
       "workedExamples": [
         "Example 1 — Solve [3(x + 4) = 2x + 15]",
@@ -35,7 +36,7 @@
         },
         "independentPractice": {
           "sourceLesson": "module-9-lesson-1",
-          "prompt": "Solve 5(2x − 3) − 4x = 3(x + 2). Explain why the same operation on both sides preserves equality. Check your solution."
+          "prompt": "Solve 5(2x − 3) − 4x = 3(x + 2). Explain why the same operation on both sides preserves equality. Check your solution.\n\nSolve 13 − 2x ≥ 3x − 7. Graph the solution set on a number line. Explain any change in the inequality sign and check the endpoint."
         },
         "assessment": {
           "questionId": "module-9-lesson-1",

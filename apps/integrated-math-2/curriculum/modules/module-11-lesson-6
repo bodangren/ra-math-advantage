@@ -8,6 +8,7 @@ Source: (Module 11, Lesson 11-6, Int2_1106_practice.docx)
 * Factor trinomials of the form [ax^2 + bx + c] where a ≠ 1.
 * Determine whether a trinomial is prime or can be factored using integers.
 * Apply factoring to solve real-world problems involving area, volume, engineering, and finance.
+* Split the middle term of a quadratic trinomial and factor by grouping.
 
 ## Vocabulary
 
@@ -84,6 +85,16 @@ Factor 4x²+22x+10 completely over the integers.
 ### Solution
 
 First extract 2: 2(2x²+11x+5). The inner trinomial factors as (2x+1)(x+5). Thus the result is 2(2x+1)(x+5). Expansion gives 4x²+22x+10. This polynomial is not prime.
+
+### Factor the trinomial by grouping
+
+How can we obtain the two binomials above? Work inside the factor 2. For 2x² + 11x + 5, multiply the leading coefficient by the constant. The product is 10. The numbers 10 and 1 have product 10 and sum 11.
+
+Split 11x into 10x + x. Group the terms as (2x² + 10x) + (x + 5). This gives 2x(x + 5) + (x + 5). Factor out the common binomial to obtain (2x + 1)(x + 5). Restore the factor 2 to get 2(2x + 1)(x + 5).
+
+**Try one step.** For 3x² − 7x + 2, which two terms replace −7x?
+
+**Check your work.** Use −6x and −x. Their coefficients multiply to 6 and add to −7. Grouping gives 3x(x − 2) − (x − 2) = (3x − 1)(x − 2).
 
 ## Mixed Exercises
 

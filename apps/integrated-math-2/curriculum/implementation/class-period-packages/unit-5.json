@@ -12,7 +12,8 @@
       "embeddedObjectives": [
         "Use the relationships between radii, diameters, and circumference.",
         "Find the radius, diameter, and circumference of a circle given any one of these measures.",
-        "Distinguish between congruent, concentric, and tangent circles."
+        "Distinguish between congruent, concentric, and tangent circles.",
+        "Prove that all circles are similar."
       ],
       "workedExamples": [
         "Example 1 — Identify Parts of Circles",
@@ -34,7 +35,7 @@
         },
         "independentPractice": {
           "sourceLesson": "module-5-lesson-1",
-          "prompt": "Two circles have center O. Their circumferences are 18π cm and 26π cm. Draw both circles. Draw a diameter AB of the larger circle. Mark C on OA where it meets the smaller circle. Find AB, OC and CA. Explain whether the circles are congruent."
+          "prompt": "Two circles have center O. Their circumferences are 18π cm and 26π cm. Draw both circles. Draw a diameter AB of the larger circle. Mark C on OA where it meets the smaller circle. Find AB, OC and CA. Explain whether the circles are congruent.\n\nGive the dilation that maps the smaller circle to the larger one. Then prove that any two circles with positive radii are similar, even when their centers differ."
         },
         "assessment": {
           "questionId": "module-5-lesson-1",
@@ -174,7 +175,7 @@
         },
         "independentPractice": {
           "sourceLesson": "module-5-lesson-4",
-          "prompt": "AB is a diameter. C lies on the circle and angle BAC measures 32°. Sketch the triangle. Find angles ACB and ABC. Find the measures of arcs AC and CB on the semicircle through C. Explain each step."
+          "prompt": "AB is a diameter. C lies on the circle and angle BAC measures 32°. Sketch the triangle. Find angles ACB and ABC. Find the measures of arcs AC and CB on the semicircle through C. Explain each step.\n\nIn a separate inscribed quadrilateral PQRS, the vertices lie in order on the circle. Angle P is 68° and angle Q is 83°. Find angles R and S. Use intercepted arcs to explain your method."
         },
         "assessment": {
           "questionId": "module-5-lesson-4",
@@ -340,7 +341,8 @@
       "embeddedObjectives": [
         "Identify the center and radius of a circle from its equation.",
         "Find points of intersection between a circle and a line.",
-        "Apply circle equations to real-world contexts."
+        "Apply circle equations to real-world contexts.",
+        "Construct an incircle and a circumcircle for a triangle."
       ],
       "workedExamples": [
         "Example 1 — Write Equations of Circles",
@@ -362,7 +364,7 @@
         },
         "independentPractice": {
           "sourceLesson": "module-5-lesson-7",
-          "prompt": "A circle has diameter endpoints (−4, −2) and (2, 6). Find its center and radius. Write its equation in standard form. Find all intersections with the line y = 5 and verify the points."
+          "prompt": "A circle has diameter endpoints (−4, −2) and (2, 6). Find its center and radius. Write its equation in standard form. Find all intersections with the line y = 5 and verify the points.\n\nPlot X(0, 0), Y(8, 0) and Z(0, 15). Use a compass and straightedge to construct the incircle and circumcircle of triangle XYZ. Keep the arcs. Label both centers and radii. Explain how each circle meets the triangle."
         },
         "assessment": {
           "questionId": "module-5-lesson-7",

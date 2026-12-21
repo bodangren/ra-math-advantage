@@ -276,7 +276,8 @@
       "objective": "Solve problems involving angles of elevation and depression.",
       "embeddedObjectives": [
         "Use trigonometry to find areas of triangles.",
-        "Apply indirect measurement techniques using trigonometry."
+        "Apply indirect measurement techniques using trigonometry.",
+        "Derive the triangle area formula from a perpendicular height and the sine ratio."
       ],
       "workedExamples": [
         "Example 1 — Angle of Elevation Problems",
@@ -298,7 +299,7 @@
         },
         "independentPractice": {
           "sourceLesson": "module-4-lesson-6",
-          "prompt": "An observer stands on level ground 18 m from the base of a vertical tower. The observer’s eyes are 1.6 m above ground. The angle of elevation to the top is 45°. Sketch the sight line. Find the tower height and the angle of depression from the top to the observer’s eyes."
+          "prompt": "An observer stands on level ground 18 m from the base of a vertical tower. The observer’s eyes are 1.6 m above ground. The angle of elevation to the top is 45°. Sketch the sight line. Find the tower height and the angle of depression from the top to the observer’s eyes.\n\nTwo sides of a triangular panel measure 12 cm and 16 cm with an included angle of 120°. Use the 12 cm side as the base. Draw the height and explain why its foot lies outside the triangle. Derive the area formula and find the exact area."
         },
         "assessment": {
           "questionId": "module-4-lesson-6",

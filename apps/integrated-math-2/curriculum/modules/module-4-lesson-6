@@ -7,6 +7,7 @@ Source: (Module 4, Lesson 4-6, Int2_0406_practice.docx)
 * Solve problems involving angles of elevation and depression.
 * Use trigonometry to find areas of triangles.
 * Apply indirect measurement techniques using trigonometry.
+* Derive the triangle area formula from a perpendicular height and the sine ratio.
 
 ## Vocabulary
 
@@ -64,6 +65,18 @@ Two sides of a triangle are 8 cm and 10 cm. Their included angle is 30°. Find t
 ### Solution
 
 Use $K=\tfrac12 ab\sin C$ with the included angle C. Thus $K=\tfrac12(8)(10)\sin30^\circ=20$ square centimeters.
+
+### Derive the area formula
+
+Why does the formula use the included angle? Take the side of length a as the base. The adjacent side of length b makes angle C with the base. Drop a perpendicular from the opposite vertex to the line of the base. Call the height h.
+
+For an acute C, sin C = h/b. Thus h = b sin C. For an obtuse C, the altitude falls outside the triangle. The acute angle is 180° − C and its sine equals sin C. The same height formula holds. For a right angle the height is b.
+
+Substitute the height into the area formula. K = ah/2 = (ab sin C)/2. For a = 8 cm, b = 10 cm and C = 30°, the height is 5 cm. The area is 20 cm².
+
+**Try one step.** What happens to the area if C changes to 150°?
+
+**Check your work.** The height is still 10 sin 150° = 5 cm. The area stays 20 cm².
 
 ## Example 5 — Area with Different Given Information
 

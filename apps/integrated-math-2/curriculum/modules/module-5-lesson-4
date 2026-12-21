@@ -63,6 +63,16 @@ A, B, C, and D lie on the same circle. C and D lie on the same arc AB. Angle ACB
 
 Angles ACB and ADB intercept the same arc AB. Inscribed angles that intercept the same arc are congruent. Therefore angle ADB is 35 degrees. The intercepted arc measures 70 degrees.
 
+### Find angles of an inscribed quadrilateral
+
+A, B, C and D lie in order on a circle. Angles A and C measure (3x + 10)° and (x + 30)°. Find both angles.
+
+The opposite angles intercept arcs that together measure 360°. Each angle measures half its arc. Therefore the angle sum is 180°. Solve 3x + 10 + x + 30 = 180. This gives 4x = 140 and x = 35. Angle A is 115° and angle C is 65°.
+
+**Try one step.** If angle B is 70°, what is angle D?
+
+**Check your work.** B and D are opposite. Angle D is 180° − 70° = 110°.
+
 ## Example 3 — Prove Inscribed Angle Theorems
 
 ### Problem

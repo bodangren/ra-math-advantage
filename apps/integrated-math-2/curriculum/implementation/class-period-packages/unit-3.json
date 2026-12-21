@@ -210,7 +210,8 @@
       "embeddedObjectives": [
         "Determine whether lines are parallel using the converse of the Triangle Proportionality Theorem.",
         "Find the length of midsegments in triangles.",
-        "Apply triangle proportionality to real-world problems involving parallel lines."
+        "Apply triangle proportionality to real-world problems involving parallel lines.",
+        "Prove the midpoint relationships in a triangle."
       ],
       "workedExamples": [
         "Example 1 — Apply the Triangle Proportionality Theorem",
@@ -232,7 +233,7 @@
         },
         "independentPractice": {
           "sourceLesson": "module-3-lesson-5",
-          "prompt": "In triangle ABC, D lies between A and B. E lies between A and C. The lengths in centimeters are AD = 8, DB = 12, AE = 6 and EC = 9. Must DE be parallel to BC? Justify your answer. If BC = 25 cm, find DE."
+          "prompt": "In triangle ABC, D lies between A and B. E lies between A and C. The lengths in centimeters are AD = 8, DB = 12, AE = 6 and EC = 9. Must DE be parallel to BC? Justify your answer. If BC = 25 cm, find DE.\n\nIn a new triangle PQR, S is the midpoint of PQ. The parallel to QR through S meets PR at T. Prove that T is the midpoint of PR. If QR is 26 cm, find ST."
         },
         "assessment": {
           "questionId": "module-3-lesson-5",
@@ -250,7 +251,8 @@
       "objective": "Determine whether lines are parallel using the converse of the Triangle Proportionality Theorem.",
       "embeddedObjectives": [
         "Find the length of midsegments in triangles.",
-        "Apply triangle proportionality to real-world problems involving parallel lines."
+        "Apply triangle proportionality to real-world problems involving parallel lines.",
+        "Prove the midpoint relationships in a triangle."
       ],
       "workedExamples": [
         "Example 3 — Find Values with Midsegments",
@@ -297,7 +299,8 @@
       "embeddedObjectives": [
         "Find the lengths of altitudes in similar triangles.",
         "Apply theorems about proportional relationships of medians and angle bisectors in similar triangles.",
-        "Use triangle angle bisector theorem to solve problems."
+        "Use triangle angle bisector theorem to solve problems.",
+        "Use triangle similarity to prove a relationship between special segments."
       ],
       "workedExamples": [
         "Example 1 — Find Unknown Side Lengths",
@@ -319,7 +322,7 @@
         },
         "independentPractice": {
           "sourceLesson": "module-3-lesson-6",
-          "prompt": "In triangle ABC, AB = 15 cm, AC = 20 cm and BC = 21 cm. The bisector of angle A meets BC at D. Draw the angle bisector. Find BD and DC. Explain why D is not the midpoint of BC."
+          "prompt": "In triangle ABC, AB = 15 cm, AC = 20 cm and BC = 21 cm. The bisector of angle A meets BC at D. Draw the angle bisector. Find BD and DC. Explain why D is not the midpoint of BC.\n\nIn a separate proof, two acute triangles ABC and DEF are similar in the stated order. Drop altitudes BH to AC and ET to DF. Use triangle similarity to prove that BH/ET = AB/DE."
         },
         "assessment": {
           "questionId": "module-3-lesson-6",

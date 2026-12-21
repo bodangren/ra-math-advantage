@@ -36,6 +36,18 @@ An axis-aligned rectangular solid has opposite vertices O(0, 0, 0) and A(2, 1, 5
 
 Each x-coordinate is 0 or 2. Each y-coordinate is 0 or 1. Each z-coordinate is 0 or 5. The vertices are (0,0,0), (2,0,0), (0,1,0), (2,1,0), (0,0,5), (2,0,5), (0,1,5), and (2,1,5). Join pairs that differ in exactly one coordinate to draw the edges.
 
+### Plot a space diagonal
+
+Plot O and A. Find the distance between them. Start at O. Move 2 units along x. Move 1 unit parallel to y. Move 5 units parallel to z to reach A. Connect O to A.
+
+![The box extends 2 units in x, 1 in y and 5 in z. The diagonal joins O to A.](/curriculum/module-4-lesson-3/space-diagonal.svg)
+
+Each edge gives one coordinate change. The distance formula gives OA = √(2² + 1² + 5²) = √30 units. Use the coordinates to measure the diagonal. The flat drawing changes the apparent lengths.
+
+**Try one step.** If the top moves down to z = 2, how long is the new diagonal?
+
+**Check your work.** The x and y changes stay the same. The length is √(2² + 1² + 2²) = 3 units.
+
 ## Example 2 — Distance in Space
 
 ### Problem

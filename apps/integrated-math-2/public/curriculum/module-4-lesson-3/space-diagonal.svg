@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 404 374" role="img" aria-labelledby="title desc">
+  <title id="title">Space diagonal OA</title>
+  <desc id="desc">The box starts at O, the origin. Move 2 units along x, 1 along y and 5 along z to reach A. The orange diagonal joins O to A. Dashed lines show hidden edges.</desc>
+  <rect width="404" height="374" rx="12" fill="#f8fafc"/>
+  <path d="M70 92H246L310 48H134Z" fill="#ccfbf1"/>
+  <path d="M246 92L310 48V268L246 312Z" fill="#99e5dc"/>
+  <path d="M70 92H246V312H70Z" fill="#e0f2fe"/>
+  <g fill="none" stroke="#184458" stroke-width="2" stroke-linejoin="round">
+    <path stroke-dasharray="6 6" d="M70 312L134 268H310M134 268V48"/>
+    <path d="M70 312V92H246V312ZM70 92L134 48H310L246 92M310 48V268L246 312"/>
+    <path d="M70 92V27M64 36L70 26L76 36M246 312H353M344 306L354 312L344 318M134 268L176 239M165 240L176 239L171 249"/>
+    <path stroke="#bf430b" stroke-width="4" d="M70 312L310 48"/>
+  </g>
+  <g fill="#8c2b08">
+    <circle cx="70" cy="312" r="5"/>
+    <circle cx="310" cy="48" r="5"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="21" fill="#163849" text-anchor="middle">
+    <text x="46" y="35">z</text>
+    <text x="368" y="319">x</text>
+    <text x="184" y="231">y</text>
+    <text x="47" y="209">5</text>
+    <text x="158" y="338">2</text>
+    <text x="299" y="301">1</text>
+    <g fill="#8c2b08" font-weight="bold">
+      <text x="72" y="362">O (0, 0, 0)</text>
+      <text x="310" y="31">A (2, 1, 5)</text>
+    </g>
+  </g>
+</svg>

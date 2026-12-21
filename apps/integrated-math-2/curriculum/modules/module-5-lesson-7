@@ -8,6 +8,7 @@ Source: (Module 5, Lesson 5-7, Int2_0507_practice.docx)
 * Identify the center and radius of a circle from its equation.
 * Find points of intersection between a circle and a line.
 * Apply circle equations to real-world contexts.
+* Construct an incircle and a circumcircle for a triangle.
 
 ## Vocabulary
 
@@ -67,6 +68,20 @@ Write the equation of a circle with center (-2, 6) and diameter 8.
 ### Solution
 
 The radius is half the diameter, so r = 4. Use $(x-h)^2+(y-k)^2=r^2$. With h = -2 and k = 6, the equation is $(x+2)^2+(y-6)^2=16$.
+
+### Construct both circles of a triangle
+
+Plot A(0, 0), B(6, 0) and C(0, 8). Join them. Construct the circle through the three vertices and the circle tangent to the three sides. Use a compass and an unmarked straightedge. Keep the construction arcs.
+
+**Circumcircle.** Draw the perpendicular bisectors of AB and AC. For each side, use equal compass openings greater than half its length. Draw arcs from the two endpoints and join the two intersections. The bisectors meet at O(3, 4). O is equidistant from all three vertices. Set the compass to OA and draw the circle centered at O. Check that OA = OB = OC = 5.
+
+**Incircle.** Bisect angles A and B. For each angle, swing an arc about the vertex to mark both rays. From the marks, draw equal arcs that meet inside the angle. Join the vertex to their intersection. The two angle bisectors meet at I(2, 2).
+
+Draw a perpendicular from I to AB. To do this, draw an arc centered at I that cuts the line AB twice. Construct the perpendicular bisector of the two marks. Label its foot on AB as F. Set the compass to IF and draw the circle centered at I. All three perpendicular distances are equal, so the circle touches each side. The radius is 2.
+
+**Try one step.** Why would IB give the wrong radius for the incircle?
+
+**Check your work.** B is a vertex. IB is the hypotenuse of right triangle IFB. It is longer than the perpendicular distance IF.
 
 ## Example 2 — Identify Center and Radius from an Equation
 
