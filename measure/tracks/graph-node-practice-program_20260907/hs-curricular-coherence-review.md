@@ -14,6 +14,31 @@ The [student checks](#student-checks-on-21-december) now cover the 34 prerequisi
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `d1c348b` has 976 skills, 1,152 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
+### AP objective checks on 21 December
+
+Open **Objectives** in the [high school report](../../../outputs/hs-curriculum-review.html). Select Advanced Placement (AP) Precalculus. Each of the 90 objectives now has a classroom example, an independent problem and a teacher check. The last 59 checks cover 19 objectives in Unit 1, 17 in Unit 2, 15 in Unit 3 and eight in Unit 4.
+
+Use the [student lesson](../../../apps/pre-calculus/curriculum/modules) to find the problem. Use the [teacher guide](../../../apps/pre-calculus/curriculum/topics) to check the work. One problem can assess several objectives. Check each part separately. A grade for the whole phase gives no automatic credit for an objective or a standard.
+
+**Revised lessons.** The 58 instructional topics now have 220 numbered independent problems. The revisions include local rate comparisons, sequence models, binomial expansion, construction of a quadratic model, inverse functions, logarithmic scales, tangent graphs, trigonometric inequalities and identities, and a polar sketch. In Topic 3.14, check the radii, the direction of travel and the return to the pole.
+
+**Lesson editions.** Keep each response with its original prompt and edition. Use the [edition checks](../../../apps/pre-calculus/__tests__/convex/seed/course-editions.test.tsx) before loading the lessons.
+
+| Version | Topics |
+| --- | --- |
+| 5 | 1.14, 2.13, 3.8 and 3.12 |
+| 4 | 1.1, 1.2, 1.3, 1.5, 1.6, 1.11, 2.1, 2.2, 2.7, 2.8, 2.15, 3.1, 3.4, 3.10 and 3.14 |
+| 3 | The other 38 instructional topics |
+| 2 | 2.6 |
+
+**Common Core.** Topic 1.11 now has a supporting link to HSA-APR.C.5 for binomial expansion. The course has 57 main links and 52 supporting links to 44 distinct standards. Check the binomial work separately. Division of polynomials cannot establish this skill.
+
+**Local verification.** A student submitted independent work in each of the 11 revised lessons. The teacher saw the matching edition and answer key. The student could not see the key. In Topic 1.14, the student saw the score and feedback after reload. The report showed 1/2 with Problem 5 and the coefficient check. The student pages fit at 390 and 1,280 pixels. The checks used disposable accounts.
+
+The first full test found seven old text entries in the course graph. Six worked examples and one guided task now match the lesson text. The isolated copy passed 6,745 AP tests and 40 report tests. One test skipped the missing local Passwater files for Units 1 to 3. Formatting, lint, type checks, builds and Measure Doctor passed.
+
+**Remaining work.** Reconcile the objective headings in the teacher guides with the report. For example, Topic 1.2 lists an average rate but omits the comparison near two points. The guide for Topic 2.13 includes inverse functions under 2.13.A. It needs a separate entry for 2.13.B. Check the Unit 4 teaching notes separately. The new references do not approve graph placements, change prerequisite decisions or verify the school deployment.
+
 ### AP written grades in the report on 21 December
 
 In Advanced Placement (AP) Precalculus, open **Gradebook**. Select a student. Open **Written responses**. Check the saved prompt, student work and teacher key. Select **Review this grade in the high school report**. Copy the row for each relevant grade. Use one student. Keep the rows private.
@@ -24,7 +49,7 @@ Open **Student progress** in the [high school report](../../../outputs/hs-curric
 
 The report keeps the latest grade for the same topic, phase and submission time. It applies the cutoff after this step. A regrade after the cutoff removes the earlier score from the review. The report skips duplicates. It rejects conflicting scores at the same grading time. Copy the latest rows again after a change. The report cannot detect missing revisions or rows for different students.
 
-**Coverage.** All 58 instructional topics have teacher keys for Guided Practice, Independent Practice and Reflection. Topic 1.15 is a review. The report shows 90 course objectives. It gives specific problem checks for 31 of them. Check the teacher key for every task. In Topic 2.13, verify both equations and inequalities. In Topic 4.8, use the triangle checks only when the student uses that method.
+**Coverage.** All 58 instructional topics have teacher keys for Guided Practice, Independent Practice and Reflection. Topic 1.15 is a review. The report shows 90 course objectives. The [objective review](#ap-objective-checks-on-21-december) extended the first 31 problem checks to all 90 objectives. Check the teacher key for every task. In Topic 2.13, verify both equations and inequalities. In Topic 4.8, use the triangle checks only when the student uses that method.
 
 Of the 58 topics, 28 have a direct Common Core link for at least one skill. Another 25 have component links only. Topics 3.13, 3.14, 4.1, 4.4 and 4.7 have no matching high school content code in this graph. Check the AP objectives for these topics. A phase grade cannot establish mastery of every linked skill or standard. Check independent evidence before a separate decision. The report does not use phase grades for placement or MAP Growth comparisons.
 
@@ -39,7 +64,7 @@ Of the 58 topics, 28 have a direct Common Core link for at least one skill. Anot
 
 The first browser check found four links without worksheets. The corrected report opens each worksheet with the answers hidden. It can return from 905 to 906 and from 935 to 934. The report now has 157 targets under **Prerequisites**. It has 184 distinct targets across **Prerequisites** and **Component checks**. Do not count a method check as a required skill.
 
-**Remaining work.** Match the other 59 objectives to specific examples, independent problems and teacher checks. Unit 1 has 19. Unit 2 has 17. Unit 3 has 15. Unit 4 has eight. Check each prompt and answer before linking it. Keep the current source limits and school verification requirements.
+**Follow-up.** The [objective review](#ap-objective-checks-on-21-december) covers the remaining 59 objectives.
 
 **Local verification.** A signed-in student submitted Topic 1.6 Independent Practice. A teacher graded it and revised the score from 2/2 to 1/2. The student saw the revision and feedback. The report received both grades in reverse order. It kept only 1/2. The mastery record stayed empty. The browser checks covered 390 and 1,280 pixels.
 
@@ -255,9 +280,9 @@ Use **Objectives** in the local report to check the five objectives that require
 
 **Common Core.** Lesson 12.2 now supplies a direct skill and objective for F-BF.B.3. The proposed IM2 Functions area has seven such matches out of 14. A match does not show that a student has mastered the standard. Lesson 13.3 uses addition and subtraction formulas. The tasks do not prove these formulas. Keep the [F-TF.C.9](https://www.thecorestandards.org/Math/Content/HSF/TF/C/9/) evidence partial. No school test records were available for a correlation.
 
-**AP Precalculus.** All 90 objectives have a Worked example. For 89, the candidate also has a direct skill. For 2.13.A, require both equations and inequalities. Check Problems 1 through 3 for equations. Check Problem 1(d) and Problem 5 for the two inequality types. Use **Objectives** to open the student lesson and teacher guide for each of the 31 revised matches. The 25 additional examples and seven skills remain in draft.
+**AP Precalculus.** All 90 objectives have a Worked example. For 89, the candidate also has a direct skill. For 2.13.A, require both equations and inequalities. Check Problems 1 through 3 for equations. Check Problem 1(d) and Problem 5 for the two inequality types. Use **Objectives** to open the student lesson and teacher guide for each of the 90 matches. The 25 additional examples and seven skills remain in draft.
 
-The [lesson editions](../../../apps/pre-calculus/__tests__/convex/seed/course-editions.test.tsx) cover all 58 topics. Version 4 applies to Topics 1.1, 1.5, 1.6, 1.14, 2.2, 2.7, 2.8, 2.13, 3.1, 3.4, 3.8 and 3.12. Version 2 still applies to Topic 2.6. The other 45 topics use Version 3. Keep the prompt and version with each response. The [teacher key](../../../apps/pre-calculus/app/teacher/gradebook/%5Bstudent%5D/teacherKey.ts) requires both to match. Use the original materials to review earlier responses.
+The [lesson editions](../../../apps/pre-calculus/__tests__/convex/seed/course-editions.test.tsx) cover all 58 topics. Use the [current edition table](#ap-objective-checks-on-21-december). Keep the prompt and version with each response. The [teacher key](../../../apps/pre-calculus/app/teacher/gradebook/%5Bstudent%5D/teacherKey.ts) requires both to match. Use the original materials to review earlier responses.
 
 - In Topic 1.1, require a graph. Choosing a graph only checks recognition. In 1.8, Problem 2 includes a hint. Use the retry from the teacher key without hints to check independent work.
 - In 2.6, check the three models before checking residuals on new data. In 2.7, use the reciprocal square root. Students first study logarithms in 2.9.
@@ -816,17 +841,17 @@ I used the locked packages in an isolated copy. I left the active dependencies a
 
 ### All 58 AP Precalculus topics on 20 December
 
-The [teacher guides](../../../apps/pre-calculus/curriculum/README.md#lesson-answer-guides) now cover 159 Guided questions, 209 Independent questions and 58 exit tickets. They include 58 checks for possible errors. In the teacher gradebook, open a student's written responses. Select **Teacher key**. The key requires an exact match with the topic, edition, phase and question. It shows the related check only for the specified phase. A successful retry gives no automatic credit.
+The [teacher guides](../../../apps/pre-calculus/curriculum/README.md#lesson-answer-guides) on 20 December covered 159 Guided questions, 209 Independent questions and 58 exit tickets. They include 58 checks for possible errors. In the teacher gradebook, open a student's written responses. Select **Teacher key**. The key requires an exact match with the topic, edition, phase and question. It shows the related check only for the specified phase. A successful retry gives no automatic credit.
 
 The next 37 revised lessons supply missing information and separate exit questions from worked examples. For example, the Topic 2.7 composition now gives 23. Omitting the first operation gives 11. Ask for the inner value before you diagnose an error. In Topic 4.2 the first two paths have the same horizontal coordinate at 2 seconds. Their heights differ. The second case gives an actual collision. Topics 4.5 and 4.7 now check both branches, domain restrictions and the difference between a vertical tangent and a finite secant. See the [College Board Unit 4 objectives](https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf#page=120).
 
 The school year has 176 scheduled AP Precalculus periods. The daily review changed 38 Unit 1 entries, 39 Unit 2 entries and 40 Unit 3 entries. It retained the order, total days and assessment dates. Examples include the missing periodic function value, the decay table and the sign of the radius. The review also corrected the Unit 4 motion, secant and conic tasks.
 
-The current lesson editions have 108 links to 43 distinct Common Core standards. There are 57 main links and 51 supporting links. Topic 3.10 has supporting links only. A link identifies related content. A teacher must check the assessed part before recording individual mastery. Examples include [exponential rewrites](https://www.thecorestandards.org/Math/Content/HSA/SSE/), [average rates](https://www.thecorestandards.org/Math/Content/HSF/IF/), [trigonometric identities](https://www.thecorestandards.org/Math/Content/HSF/TF/) and [complex polar form](https://www.thecorestandards.org/Math/Content/HSN/CN/). Using an identity gives no evidence that the student can prove it. In 4.6 use [G-GPE.A.1](https://www.thecorestandards.org/Math/Content/HSG/GPE/) for the circle questions only.
+On 20 December, the lessons had 108 links to 43 distinct Common Core standards. See the [revised counts](#ap-objective-checks-on-21-december). Topic 3.10 has supporting links only. A link identifies related content. A teacher must check the assessed part before recording individual mastery. Examples include [exponential rewrites](https://www.thecorestandards.org/Math/Content/HSA/SSE/), [average rates](https://www.thecorestandards.org/Math/Content/HSF/IF/), [trigonometric identities](https://www.thecorestandards.org/Math/Content/HSF/TF/) and [complex polar form](https://www.thecorestandards.org/Math/Content/HSN/CN/). Using an identity gives no evidence that the student can prove it. In 4.6 use [G-GPE.A.1](https://www.thecorestandards.org/Math/Content/HSG/GPE/) for the circle questions only.
 
 The local course run passed 6,524 tests after the lesson and key changes. One inventory check skipped the missing files. The teacher opened the current reservoir answer and kept the earlier prompt separate. The score and feedback remained after reload. The student had no access to the key. The client files contained no teacher guide. At 390 pixels the first run showed page overflow on Topics 1.4, 2.8 and 3.6. The second run displayed all 406 sections without page overflow or math errors.
 
-The later standards pass gave five additional topics their own edition. At that time, Topic 2.6 used version 2. The other 57 topics used version 3. Use the [21 December edition list](#objective-and-classroom-checks-on-21-december) for the current versions. The standards and key tests check these editions against every lesson. The new tests caught 43 edition or link mismatches and 25 calendar cases before the fixes. The final focused run passed all 164 checks. Formatting, lint, type checks, the repository health check and both builds passed in the isolated copy.
+The later standards pass gave five additional topics their own edition. At that time, Topic 2.6 used version 2. The other 57 topics used version 3. Use the [21 December edition list](#ap-objective-checks-on-21-december) for the current versions. The standards and key tests check these editions against every lesson. The new tests caught 43 edition or link mismatches and 25 calendar cases before the fixes. The final focused run passed all 164 checks. Formatting, lint, type checks, the repository health check and both builds passed in the isolated copy.
 
 The tests did not migrate historical data or change school records. The seed adds missing standard links. It cannot remove obsolete links from an earlier trial of the same edition. Compare stored links against the intended edition before school reporting. The shared graph and any stored draft excerpts still require review.
 

@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   The [AP objective review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-objective-checks-on-21-december) links all 90 objectives to examples, independent problems and teacher checks. Check each part separately.
    The [AP grade review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-written-grades-in-the-report-on-21-december) covers 58 topics and 90 objectives. Verify student identity and use the latest written grades.
    The [IM1 practice review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#saved-im1-answers-in-the-report-on-21-december) separates first answers from later help. Check student identity and class before each copy. Review earlier grade links in IM1 and IM2.
    The [cross-course review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#common-core-decisions-across-courses-on-21-december) compares dated teacher decisions. It shows course differences for 77 shared skills. Verify school identities before use.
