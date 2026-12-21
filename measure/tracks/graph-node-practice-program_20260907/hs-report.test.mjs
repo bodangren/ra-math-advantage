@@ -723,7 +723,20 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   await page.getByRole("button", { name: "Summarize evidence", exact: true }).click();
   assert.match(await page.locator("#standard-summary").innerText(), /1 gained/);
   await decide("N-CN.C.7", "Earlier").selectOption("D");
+  const full = (code, period) =>
+    standard(code).getByRole("checkbox", {
+      name: period + " · I checked independent work for all of " + code + " in this period.",
+      exact: true,
+    });
+  assert.equal(await decide("N-CN.C.7", "Current").locator('option[value="M"]').count(), 0);
+  assert.doesNotMatch(await standard("N-CN.C.7").innerText(), /Common Core checks/);
+  await full("N-CN.C.7", "Current").check();
   await decide("N-CN.C.7", "Current").selectOption("M");
+  assert.equal(await decide("F-BF.B.3", "Earlier").locator('option[value="M"]').count(), 0);
+  assert.equal(await full("F-BF.B.3", "Current").count(), 0);
+  assert.match(await standard("F-BF.B.3").innerText(), /even and odd/);
+  await full("F-BF.B.3", "Earlier").check();
+  assert.equal(await decide("F-BF.B.3", "Earlier").inputValue(), "U");
   await decide("F-BF.B.3", "Earlier").selectOption("M");
   await use.click();
   assert.equal(await manual.inputValue(), "F-IF.B.6 D M");
@@ -775,6 +788,11 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   assert.equal(await decide("N-CN.C.7", "Current").inputValue(), "M");
   assert.equal(await exportBox.inputValue(), decisionRows);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await full("F-BF.B.3", "Earlier").uncheck();
+  assert.equal(await decide("F-BF.B.3", "Earlier").inputValue(), "U");
+  assert.equal(await decide("N-CN.C.7", "Current").inputValue(), "M");
+  assert.equal(await exportBox.inputValue(), "");
+  assert.equal(await page.innerText("#standard-summary"), "");
   await pull("Temporary student key (optional)").fill("case_2");
   assert.equal(await exportBox.inputValue(), "");
   await pull("Temporary student key (optional)").fill("bad key");
@@ -813,6 +831,8 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   await evidence.fill([...exercise("5.3-3"), ...exercise("5.3-2")].join("\n"));
   await inspect.click();
   for (const code of ["F-LE.A.2", "F-IF.C.7e"]) {
+    assert.equal(await mastery(code), 0);
+    await full(code, "Current").check();
     assert.equal(await mastery(code), 1);
     assert.equal(await decide(code, "Current").inputValue(), "U");
   }
@@ -820,6 +840,61 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   await inspect.click();
   assert.match(await message.innerText(), /201 tasks · 201 attempts · 289 standard links/);
   assert.equal(await list.locator("[data-im3-code]").count(), 66);
+  const checkedCodes = await list
+    .getByRole("checkbox")
+    .evaluateAll((nodes) => nodes.map((el) => el.closest("article").dataset.im3Code).sort());
+  const coreChecks = [
+    "A-APR.B.2",
+    "A-APR.B.3",
+    "A-APR.C.4",
+    "A-APR.D.6",
+    "A-CED.A.1",
+    "A-REI.A.2",
+    "A-REI.D.11",
+    "A-SSE.A.2",
+    "F-BF.B.3",
+    "F-IF.C.7c",
+    "F-IF.C.7e",
+    "F-LE.A.4",
+    "S-IC.A.2",
+    "S-IC.B.6",
+    "S-ID.A.4",
+  ];
+  const outsideCore = [
+    "A-SSE.B.3a", "N-CN.C.7", "A-REI.B.4b", "A-REI.C.7", "A-APR.C.5", "F-BF.A.1c", "F-BF.B.4b",
+    "N-RN.A.2", "F-LE.A.2", "F-BF.B.5", "F-IF.C.7d", "S-ID.A.2", "F-TF.A.3", "F-TF.B.7",
+  ];
+  assert.deepEqual(checkedCodes, [...coreChecks, ...outsideCore].sort());
+  assert.equal(await list.locator('option[value="M"]').count(), 0);
+  for (const c of checkedCodes) {
+    assert.equal(await decide(c, "Earlier").locator('option[value="M"]').count(), 0, c);
+    assert.equal(await full(c, "Earlier").isChecked(), false, c);
+    assert.equal((await standard(c).innerText()).includes("Common Core checks"), coreChecks.includes(c), c);
+  }
+  assert.match(await standard("S-IC.B.6").innerText(), /report/);
+  assert.match(await standard("A-CED.A.1").innerText(), /inequalit/);
+  await evidence.fill(
+    [
+      ...taskRows("8.5-3", "2026-11-21T00:00:00.000Z"),
+      ...taskRows("8.5-3", "2026-12-05T00:00:00.000Z", 2),
+    ].join("\n"),
+  );
+  await inspect.click();
+  assert.match(await message.innerText(), /1 task · 2 attempts/);
+  for (const period of ["Earlier", "Current"])
+    assert.equal(await full("S-IC.B.6", period).isChecked(), false);
+  await decide("S-IC.B.6", "Earlier").selectOption("D");
+  await full("S-IC.B.6", "Earlier").check();
+  assert.equal(await mastery("S-IC.B.6"), 0);
+  await full("S-IC.B.6", "Earlier").uncheck();
+  assert.equal(await decide("S-IC.B.6", "Earlier").inputValue(), "D");
+  await full("S-IC.B.6", "Current").check();
+  await decide("S-IC.B.6", "Current").selectOption("M");
+  await inspect.click();
+  assert.equal(await mastery("S-IC.B.6"), 0);
+  assert.equal(await decide("S-IC.B.6", "Current").inputValue(), "U");
+  await evidence.fill(fixtureAll.join("\n"));
+  await inspect.click();
   assert.equal(await sheets.count(), 0);
   assert.equal(await shared.count(), 0);
   const partial = Object.keys(credit.assigned).flatMap((task) =>
