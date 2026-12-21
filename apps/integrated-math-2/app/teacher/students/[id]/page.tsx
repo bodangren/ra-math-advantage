@@ -39,7 +39,11 @@ export default async function StudentEvidence({
       Number.isSafeInteger(row.submittedAt) && row.submittedAt >= 0 && date.getUTCFullYear() <= 9999
         ? date.toISOString()
         : null;
-    return { ...row, time };
+    return {
+      ...row,
+      time,
+      checkpoint: row.earlierRevision === undefined ? row.checkpoint : undefined,
+    };
   });
   const rows = submissions.flatMap(
     ({ checkpoint, earlierWork, unverifiedCheckpoint, score, maxScore, time }) => {
@@ -95,6 +99,12 @@ export default async function StudentEvidence({
           {submissions.map((s) => (
             <li key={s.id} className="card-surface p-5">
               <h2 className="text-xl">{s.activity}</h2>
+              {s.earlierRevision !== undefined && (
+                <p>
+                  Earlier lesson revision {s.earlierRevision}. This score belongs to the previous
+                  work. It does not count toward the current revision or appear in copied rows.
+                </p>
+              )}
               {s.earlierWork && (
                 <p>
                   The submission date is earlier than enrollment or assignment, or a date is

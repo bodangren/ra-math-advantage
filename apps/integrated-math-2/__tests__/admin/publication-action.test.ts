@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { ConvexError } from "convex/values";
 import { it, expect, vi, beforeEach } from "vitest";
 const mocks = vi.hoisted(() => ({
   guard: vi.fn(),
@@ -46,5 +47,14 @@ it("shows a controlled error after a backend outage", async () => {
   const form = new FormData();
   form.set("versionId", "draft-version");
   await expect(publishDraft(form)).rejects.toThrow("?error=unavailable");
+  expect(mocks.revalidate).not.toHaveBeenCalled();
+});
+
+it("tells an administrator to check the newer revision before publication", async () => {
+  mocks.guard.mockResolvedValue({ sub: "trusted-admin" });
+  mocks.mutate.mockRejectedValue(new ConvexError("stale_revision"));
+  const form = new FormData();
+  form.set("versionId", "older-draft");
+  await expect(publishDraft(form)).rejects.toThrow("?error=stale_revision");
   expect(mocks.revalidate).not.toHaveBeenCalled();
 });

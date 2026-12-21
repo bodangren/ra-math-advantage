@@ -144,7 +144,7 @@ async function releaseToClass(lessons: typeof course) {
   expect(roster.students).toEqual([{ id: userId, name: "student" }]);
   const initial = await dashboard();
   expect(initial.map((l) => l.slug)).toEqual(lessons.map((l) => l.slug));
-  return { ctx, db, tables, classroom, userId, initial, source, load, dashboard };
+  return { ctx, db, tables, classroom, userId, adminId, initial, source, load, dashboard };
 }
 
 it("shows all 96 lessons on the roster and dashboard after review, publication and assignment", async () => {
@@ -435,3 +435,87 @@ it.each([
   expect(tables.srs_cards ?? []).toHaveLength(0);
   expect(tables.srs_review_log ?? []).toHaveLength(0);
 });
+
+it.each(["module-7-lesson-7", "module-12-lesson-9"] as const)(
+  "keeps scores for the original %s questions separate after publication into an active class",
+  async (slug) => {
+    const unit = course.find((l) => l.slug === slug)!.unitNumber;
+    const { ctx, db, tables, classroom, userId, adminId, initial, load, dashboard } =
+      await releaseToClass(course.filter((l) => l.unitNumber === unit));
+    const { id: lessonId, assignmentId, total } = initial.find((l) => l.slug === slug)!;
+    const evidence = (): Promise<FunctionReturnType<typeof internal.teacher.getStudentEvidence>> =>
+      invoke(getStudentEvidence, ctx, { ...classroom, studentId: userId });
+    const reach = async () => {
+      const lesson = (await load(slug))!;
+      expect(lesson.assignmentId).toBe(assignmentId);
+      for (const phase of lesson.phases.slice(0, -1))
+        await invoke(completePhase, ctx, { userId, assignmentId, phaseId: phase.id });
+      const phase = (await load(slug))!.phases.at(-1)!;
+      const question = phase.sections[0];
+      if (question.kind !== "question") throw Error("Missing checkpoint");
+      expect(question).not.toHaveProperty("review");
+      return { userId, assignmentId, phaseId: phase.id, activityId: question.id };
+    };
+    const old = await reach();
+    // Model one previous question and one unchanged question in a replaced edition.
+    const original =
+      slug === "module-7-lesson-7"
+        ? {
+            ...questions[slug],
+            prompt: "What is half of one?",
+            answer: 0.5,
+            explanation: "One half is 0.5.",
+          }
+        : questions[slug];
+    await db.patch(old.activityId, { props: original });
+    await invoke(submitAnswer, ctx, { ...old, answer: "999999", submissionKey: "first" });
+    await invoke(submitAnswer, ctx, {
+      ...old,
+      answer: String(original.answer),
+      submissionKey: "retry",
+    });
+    await invoke(completePhase, ctx, { userId, assignmentId, phaseId: old.phaseId });
+    const saved = structuredClone(tables.activity_submissions);
+    const progress = structuredClone(tables.student_progress);
+    const draft = (await seedModule(ctx, unit)).lessons.find((l) => l.lessonId === lessonId)!;
+    expect((await dashboard()).find((l) => l.slug === slug)?.completed).toBe(total);
+    await invoke(publishLesson, ctx, { adminId, versionId: draft.lessonVersionId });
+    expect(tables.activity_submissions).toEqual(saved);
+    expect(tables.student_progress).toEqual(progress);
+    expect((await dashboard()).find((l) => l.slug === slug)).toMatchObject({
+      assignmentId,
+      completed: 0,
+    });
+    await expect(
+      invoke(submitAnswer, ctx, { ...old, answer: "1", submissionKey: "stale" }),
+    ).rejects.toThrow("not_available");
+    const replacement = await reach();
+    expect(replacement.phaseId).not.toBe(old.phaseId);
+    await invoke(submitAnswer, ctx, { ...replacement, answer: "99999", submissionKey: "current" });
+    const [current, pass, miss] = (await evidence()).submissions;
+    expect(current).toMatchObject({
+      prompt: questions[slug].prompt,
+      score: 0,
+      checkpoint: { attemptNumber: 1, retry: false },
+    });
+    expect(current).not.toHaveProperty("earlierRevision");
+    for (const [row, score] of [
+      [pass, 1],
+      [miss, 0],
+    ] as const) {
+      expect(row).toMatchObject({
+        earlierRevision: 2,
+        prompt: original.prompt,
+        score,
+        canRecordExposure: false,
+      });
+      expect(row).not.toHaveProperty("checkpoint");
+      expect(row).not.toHaveProperty("unverifiedCheckpoint");
+    }
+    const oldSection = tables.phase_sections.find((s) => s.phaseVersionId === old.phaseId)!;
+    await db.patch(oldSection._id, { content: { activityId: replacement.activityId } });
+    const invalid = (await evidence()).submissions[1];
+    expect(invalid).toMatchObject({ earlierRevision: 2, unverifiedCheckpoint: true });
+    expect(invalid).not.toHaveProperty("prompt");
+  },
+);

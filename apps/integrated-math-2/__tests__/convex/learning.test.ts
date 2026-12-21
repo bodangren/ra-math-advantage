@@ -948,6 +948,9 @@ it("does not attach legacy classroom work to the current assignment", async () =
 it("rejects stale phase writes when a newer edition is also published", async () => {
   const t = await missedReview();
   await t.db.insert("lesson_versions", { lessonId: t.lesson, version: 3, status: "published" });
+  const [previous] = await t.rows();
+  expect(previous).toMatchObject({ earlierRevision: 2 });
+  expect(previous).not.toHaveProperty("checkpoint");
   await expect(t.save()).rejects.toThrow("not_available");
   await expect(t.submit("9", "stale")).rejects.toThrow("not_available");
   await expect(invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.first })).rejects.toThrow(

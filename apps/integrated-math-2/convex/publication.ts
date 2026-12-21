@@ -55,6 +55,8 @@ export const publishLesson = internalMutation({
       )
       .take(101);
     if (versions.length > 100) throw new ConvexError("too_many_versions");
+    if (versions.some((published) => published.version >= version.version))
+      throw new ConvexError("stale_revision");
     for (const older of versions)
       if (older.status === "published") await ctx.db.patch(older._id, { status: "archived" });
     await ctx.db.patch(versionId, { status: "published" });

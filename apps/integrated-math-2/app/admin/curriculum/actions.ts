@@ -17,7 +17,9 @@ export async function publishDraft(form: FormData) {
       versionId: value as Id<"lesson_versions">,
     });
   } catch (cause) {
-    error = cause instanceof ConvexError ? "invalid_content" : "unavailable";
+    if (cause instanceof ConvexError)
+      error = cause.data === "stale_revision" ? "stale_revision" : "invalid_content";
+    else error = "unavailable";
   }
   if (!error) revalidatePath("/admin/curriculum");
   redirect(

@@ -307,6 +307,7 @@ it("copies only dated, verified checkpoint results for one student and class", a
       { ...row, score: 1, checkpoint: { ...checkpoint, retry: true, attemptNumber: 2 } },
       row,
       { ...row, earlierWork: true },
+      { ...row, earlierRevision: 2, prompt: "Original question", score: 1 },
       { ...row, unverifiedCheckpoint: true },
       { ...row, checkpoint: undefined },
       { ...row, checkpoint: { ...checkpoint, lessonSlug: "module-99-lesson-1" } },
@@ -326,6 +327,12 @@ it("copies only dated, verified checkpoint results for one student and class", a
       searchParams: Promise.resolve({ classId: "class" }),
     }),
   );
+  const previous = within(
+    screen.getAllByRole("listitem").find((li) => li.textContent?.includes("Original question"))!,
+  );
+  expect(previous.getByText(/Earlier lesson revision 2/)).toBeVisible();
+  expect(previous.getByText("Score: 1 / 1")).toBeVisible();
+  expect(previous.queryByText("Common Core lesson codes")).toBeNull();
   const rows = screen.getByRole("textbox", { name: "IM2 checkpoint rows" });
   expect(rows).toHaveAttribute("readonly");
   expect(rows).toHaveValue(

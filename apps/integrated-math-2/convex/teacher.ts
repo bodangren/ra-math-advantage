@@ -1,6 +1,8 @@
 import {
   checkpoint,
   checkpointPractice,
+  currentVersion,
+  isCheckpointActivity,
   lessonStandardList,
   lessonStandards,
   recordedCheckpoint,
@@ -56,6 +58,7 @@ export const getStudentEvidence = internalQuery({
         activity: v.string(),
         prompt: v.optional(v.string()),
         earlierWork: v.optional(v.literal(true)),
+        earlierRevision: v.optional(v.number()),
         unverifiedCheckpoint: v.optional(v.literal(true)),
         checkpoint: v.optional(
           v.object({
@@ -168,19 +171,33 @@ export const getStudentEvidence = internalQuery({
             ? generatePerpendicularBisector({ nodeId, seed, difficulty }).prompt
             : undefined;
         let detail;
-        const validGrade = row.lessonId && recordedCheckpoint(row, row.lessonId, activity);
-        if (activity && row.phaseId && row.lessonId && validGrade) {
+        let earlierRevision: number | undefined;
+        let validGrade = false;
+        if (mode === "assessment" && activity && row.phaseId && row.lessonId) {
           const phase = await ctx.db.get(row.phaseId);
           const version = phase && (await ctx.db.get(phase.lessonVersionId));
-          if (phase && version?.status === "published" && version.lessonId === row.lessonId) {
-            const lesson = await ctx.db.get(row.lessonId);
+          if (
+            phase &&
+            version?.lessonId === row.lessonId &&
+            (version.status === "published" || version.status === "archived")
+          ) {
+            const current =
+              version.status === "published" &&
+              (await currentVersion(ctx, row.lessonId))?._id === version._id;
+            if (!current) earlierRevision = version.version;
             const sections = await ctx.db
               .query("phase_sections")
               .withIndex("by_phase_version_and_sequence", (q) => q.eq("phaseVersionId", phase._id))
               .take(2);
+            validGrade =
+              isCheckpointActivity(phase, sections, activity) &&
+              recordedCheckpoint(row, row.lessonId, activity);
+            // Read the original question from the stored activity. Only the current
+            // edition can use the current review guide or contribute export rows.
+            if (validGrade) prompt = activity.props.prompt;
+            const lesson = current && validGrade ? await ctx.db.get(row.lessonId) : null;
             const base = lesson && checkpoint(lesson.slug, phase, sections, activity);
             if (base) {
-              prompt = activity.props.prompt;
               const replay = inClass && row.score === 0 ? checkpointPractice(base, row) : undefined;
               const guide = replay?.guide ?? base;
               const practice = replay?.results;
@@ -232,6 +249,7 @@ export const getStudentEvidence = internalQuery({
           activity: activity?.displayName ?? "Practice",
           ...(prompt ? { prompt } : {}),
           ...(!inClass ? { earlierWork: true as const } : {}),
+          ...(earlierRevision !== undefined ? { earlierRevision } : {}),
           ...(detail ? { checkpoint: detail } : {}),
           ...(mode === "assessment" && !validGrade ? { unverifiedCheckpoint: true as const } : {}),
           ...(independent ? { independent } : {}),

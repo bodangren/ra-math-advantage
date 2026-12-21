@@ -85,6 +85,15 @@ it("publishes valid content, archives the prior revision, and preserves evidence
   expect(await t.db.get(oldId)).toMatchObject({ status: "published" });
   expect(await t.db.get(versionId)).toMatchObject({ status: "draft" });
   await t.db.patch(t.credential, { isActive: true });
+  for (const stale of [1, 0]) {
+    await t.db.patch(versionId, { version: stale });
+    await expect(invoke(publishLesson, t.ctx, { adminId: t.adminId, versionId })).rejects.toThrow(
+      "stale_revision",
+    );
+    expect(await t.db.get(oldId)).toMatchObject({ status: "published" });
+    expect(await t.db.get(versionId)).toMatchObject({ status: "draft" });
+  }
+  await t.db.patch(versionId, { version: 2 });
   await invoke(publishLesson, t.ctx, { adminId: t.adminId, versionId });
   await invoke(publishLesson, t.ctx, { adminId: t.adminId, versionId });
   expect(await t.db.get(versionId)).toMatchObject({ status: "published" });

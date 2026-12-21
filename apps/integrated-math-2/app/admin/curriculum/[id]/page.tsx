@@ -47,7 +47,9 @@ export default async function DraftPreview({
       )}
       {query.error && (
         <p role="alert">
-          {query.error === "invalid_content"
+          {query.error === "stale_revision"
+            ? "The published revision is the same number or newer. Check the latest draft."
+            : query.error === "invalid_content"
             ? "Publication failed. Check phase order, lesson text, and question data."
             : "Publication is unavailable. Try again later."}
         </p>
@@ -77,9 +79,9 @@ export default async function DraftPreview({
         <form action={publishDraft} className="card-surface p-6 space-y-4">
           <input type="hidden" name="versionId" value={data.id} />
           <p>
-            Publish this revision after you finish the content review. The
-            previous published revision will be archived. Its saved student
-            evidence will remain stored.
+            Check this revision before you publish it. All assigned classes will use it.
+            Students start the new revision with no completed phases. The app archives the
+            previous revision and keeps its saved answers and scores.
           </p>
           <button className="btn-primary">
             Publish revision {data.version}

@@ -76,7 +76,7 @@ async function phaseProgress(
   return { row, completed };
 }
 
-async function currentVersion(ctx: Pick<QueryCtx, "db">, lessonId: Id<"lessons">) {
+export async function currentVersion(ctx: Pick<QueryCtx, "db">, lessonId: Id<"lessons">) {
   return ctx.db
     .query("lesson_versions")
     .withIndex("by_lesson_status_version", (q) =>
@@ -142,24 +142,34 @@ export async function lessonStandards(ctx: Pick<QueryCtx, "db">, version: Id<"le
   );
 }
 
+export function isCheckpointActivity(
+  phase: Doc<"phase_versions">,
+  sections: Doc<"phase_sections">[],
+  activity: Doc<"activities">,
+) {
+  const section = sections[0];
+  return (
+    phase.phaseType === "assessment" &&
+    sections.length === 1 &&
+    section.phaseVersionId === phase._id &&
+    section.sectionType === "activity" &&
+    section.sequenceOrder === 1 &&
+    section.content?.activityId === activity._id &&
+    activity.componentKey === "im2-question" &&
+    activity.masteryNodeId === undefined
+  );
+}
+
 export function checkpoint(
   slug: string,
   phase: Doc<"phase_versions">,
   sections: Doc<"phase_sections">[],
   activity: Doc<"activities"> | null,
 ) {
-  const section = sections[0];
   if (
     !Object.hasOwn(questions, slug) ||
-    phase.phaseType !== "assessment" ||
-    sections.length !== 1 ||
-    section.phaseVersionId !== phase._id ||
-    section.sectionType !== "activity" ||
-    section.sequenceOrder !== 1 ||
     !activity ||
-    section.content?.activityId !== activity._id ||
-    activity.componentKey !== "im2-question" ||
-    activity.masteryNodeId !== undefined
+    !isCheckpointActivity(phase, sections, activity)
   )
     return;
   const key = slug as keyof typeof questions;
