@@ -14,6 +14,37 @@ The [student checks](#student-checks-on-21-december) now cover the 34 prerequisi
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `d1c348b` has 976 skills, 1,152 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
+### AP written grades in the report on 21 December
+
+In Advanced Placement (AP) Precalculus, open **Gradebook**. Select a student. Open **Written responses**. Check the saved prompt, student work and teacher key. Select **Review this grade in the high school report**. Copy the row for each relevant grade. Use one student. Keep the rows private.
+
+Open **Student progress** in the [high school report](../../../outputs/hs-curriculum-review.html). Select **Review AP Precalculus grades**. Enter two end dates in Coordinated Universal Time (UTC). Paste one row per line. Select **Review grades**.
+
+**Dates.** The teacher page requires a matching topic, edition, phase and prompt. It excludes pending work, invalid scores and missing or reversed dates. Each row contains the course, topic, edition, phase, submission time, latest grade time, points and maximum points. It omits names, account identifiers, prompts, responses and feedback.
+
+The report keeps the latest grade for the same topic, phase and submission time. It applies the cutoff after this step. A regrade after the cutoff removes the earlier score from the review. The report skips duplicates. It rejects conflicting scores at the same grading time. Copy the latest rows again after a change. The report cannot detect missing revisions or rows for different students.
+
+**Coverage.** All 58 instructional topics have teacher keys for Guided Practice, Independent Practice and Reflection. Topic 1.15 is a review. The report shows 90 course objectives. It gives specific problem checks for 31 of them. Check the teacher key for every task. In Topic 2.13, verify both equations and inequalities. In Topic 4.8, use the triangle checks only when the student uses that method.
+
+Of the 58 topics, 28 have a direct Common Core link for at least one skill. Another 25 have component links only. Topics 3.13, 3.14, 4.1, 4.4 and 4.7 have no matching high school content code in this graph. Check the AP objectives for these topics. A phase grade cannot establish mastery of every linked skill or standard. Check independent evidence before a separate decision. The report does not use phase grades for placement or MAP Growth comparisons.
+
+**Method checks.** Use **Direct entry** before giving help. If the student makes an error, check the step that matches the method. Use **Independent confirmation** to give a different task. All 13 checks are optional. They add no prerequisites to the graph.
+
+| Topic | Target | Checks |
+| --- | --- | --- |
+| 2.13 | 905. Equations | Logarithm domains, the product rule, common logarithms and natural logarithms |
+| 2.13 | 906. Inequalities | Decreasing exponential functions, logarithm direction and equality boundaries |
+| 4.8 | 934. Angle between vectors | Distance between tips, the Law of Cosines and vector subtraction |
+| 4.8 | 935. Vector operations | Signed components, length and direction |
+
+The first browser check found four links without worksheets. The corrected report opens each worksheet with the answers hidden. It can return from 905 to 906 and from 935 to 934. The report now has 157 targets under **Prerequisites**. It has 184 distinct targets across **Prerequisites** and **Component checks**. Do not count a method check as a required skill.
+
+**Remaining work.** Match the other 59 objectives to specific examples, independent problems and teacher checks. Unit 1 has 19. Unit 2 has 17. Unit 3 has 15. Unit 4 has eight. Check each prompt and answer before linking it. Keep the current source limits and school verification requirements.
+
+**Local verification.** A signed-in student submitted Topic 1.6 Independent Practice. A teacher graded it and revised the score from 2/2 to 1/2. The student saw the revision and feedback. The report received both grades in reverse order. It kept only 1/2. The mastery record stayed empty. The browser checks covered 390 and 1,280 pixels.
+
+The isolated copy passed 6,725 AP tests. The teacher page had full test coverage. One inventory test skipped the missing local Unit 1 to 3 Passwater files. All 40 report tests passed. The browser checks covered all 174 combinations of topic and phase. They tested score conflicts, cutoffs, regrades and the four worksheet links. A second reviewer checked the mathematics. The revised vector task now uses different components for the check and the return. Formatting, lint, type checks, builds and Measure Doctor passed. These checks used local accounts.
+
 ### Saved IM1 answers in the report on 21 December
 
 Open **Saved answers** for an Integrated Math 1 (IM1) assignment. Select **Review this attempt in the high school report**. Copy the row for each attempt. Verify the student and class before each copy. The rows omit names, account identifiers and written answers. Keep them private. The report cannot detect a mix of students.
