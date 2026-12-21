@@ -12094,11 +12094,12 @@
       "kind": "standard",
       "title": "A-REI.B.4",
       "domain": "math",
-      "description": "Use the method of completing the square to transform any quadratic equation in x into an equation of the form (x - p)^2 = q",
+      "description": "Rewrite a quadratic equation in one variable by completing the square. The form (x − p)² = q must have the same solutions. Use that form to derive the quadratic formula. Choose inspection, square roots, factoring, completing the square, or the formula to solve the equation. Use the formula to identify complex roots and write them as a ± bi with real a and b.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "seed-standards:ccss",
+          "location": "apps/integrated-math-2/convex/seed/seed_standards.ts",
+          "note": "A-REI.B.4"
         }
       ],
       "derived": true,

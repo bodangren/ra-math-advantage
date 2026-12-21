@@ -82,7 +82,8 @@
   {
     "code": "A-REI.B.4",
     "source": "Common Core State Standards Initiative",
-    "framework": "CCSS-M"
+    "framework": "CCSS-M",
+    "citation": "https://www.thecorestandards.org/Math/Content/HSA/REI/B/4/"
   },
   {
     "code": "A-REI.C.6",

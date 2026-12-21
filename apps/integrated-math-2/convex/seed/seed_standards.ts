@@ -603,8 +603,9 @@ export const seedStandards = internalMutation({
       {
         code: "A-REI.B.4",
         description:
-          "Use the method of completing the square to transform any quadratic equation in x into an equation of the form (x - p)^2 = q",
-        studentFriendlyDescription: "I can complete the square to solve quadratic equations.",
+          "Rewrite a quadratic equation in one variable by completing the square. The form (x − p)² = q must have the same solutions. Use that form to derive the quadratic formula. Choose inspection, square roots, factoring, completing the square, or the formula to solve the equation. Use the formula to identify complex roots and write them as a ± bi with real a and b.",
+        studentFriendlyDescription:
+          "I can complete the square without changing the solutions. I can derive the quadratic formula and choose a method that fits the equation. I can tell when the formula gives complex roots and write them as a ± bi.",
         category: "Algebra",
         isActive: true,
       },
@@ -904,6 +905,18 @@ export const seedStandards = internalMutation({
         .unique();
 
       if (existing) {
+        if (
+          standard.code === "A-REI.B.4" &&
+          existing.description ===
+            "Use the method of completing the square to transform any quadratic equation in x into an equation of the form (x - p)^2 = q" &&
+          existing.studentFriendlyDescription ===
+            "I can complete the square to solve quadratic equations."
+        ) {
+          await ctx.db.patch(existing._id, {
+            description: standard.description,
+            studentFriendlyDescription: standard.studentFriendlyDescription,
+          });
+        }
         results.push({ code: standard.code, id: existing._id });
       } else {
         const id = await ctx.db.insert("competency_standards", {

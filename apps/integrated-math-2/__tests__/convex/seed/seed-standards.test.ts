@@ -2,6 +2,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { CODE_REGEX, collectReferencedCodes } from "./referenced-codes";
+import { seedStandards } from "../../../convex/seed/seed_standards";
+import graph from "../../../curriculum/skill-graph/edges.json";
+import standardGraph from "../../../curriculum/skill-graph/standard-edges.json";
+import { database, invoke } from "../../helpers/database";
 
 const APP_ROOT = path.resolve(__dirname, "../../..");
 const SEED_DIR = path.join(APP_ROOT, "convex/seed");
@@ -139,4 +143,96 @@ describe("seed-standards (IM2) — Phase 3 shape contract", () => {
     expect(frameworks.size).toBe(1);
     expect(frameworks.has("CCSS-M")).toBe(true);
   });
+});
+
+describe("A-REI.B.4 wording", () => {
+  const code = "A-REI.B.4";
+  const legacyDescription =
+    "Use the method of completing the square to transform any quadratic equation in x into an equation of the form (x - p)^2 = q";
+  const legacyStudentDescription = "I can complete the square to solve quadratic equations.";
+
+  it("covers both parts and uses the same definition in both draft graph catalogs", async () => {
+    const t = database();
+    await invoke(seedStandards, t.ctx, {});
+    const standard = t.tables.competency_standards.find((row) => row.code === code);
+    expect(standard?.description).toEqual(expect.stringContaining("(x − p)² = q"));
+    expect(standard?.description).toEqual(expect.stringContaining("same solutions"));
+    expect(standard?.description).toEqual(expect.stringContaining("derive the quadratic formula"));
+    expect(standard?.description).toEqual(
+      expect.stringContaining("inspection, square roots, factoring, completing the square"),
+    );
+    expect(standard?.description).toEqual(
+      expect.stringContaining("complex roots and write them as a ± bi"),
+    );
+    expect(standard?.studentFriendlyDescription).toEqual(expect.stringContaining("a ± bi"));
+    for (const catalog of [graph, standardGraph]) {
+      const node = catalog.nodes.find((entry) => entry.id === "math.standard.ccss.a-rei-b-4");
+      expect(node).toMatchObject({
+        description: standard?.description,
+        reviewStatus: "draft",
+        sourceRefs: [
+          {
+            source: "seed-standards:ccss",
+            location: "apps/integrated-math-2/convex/seed/seed_standards.ts",
+            note: code,
+          },
+        ],
+      });
+    }
+    expect(loadInventory().find((entry) => entry.code === code)?.citation).toBe(
+      "https://www.thecorestandards.org/Math/Content/HSA/REI/B/4/",
+    );
+  });
+
+  it("corrects the exact legacy pair once and preserves identities and other fields", async () => {
+    const t = database();
+    const legacy = {
+      description: legacyDescription,
+      studentFriendlyDescription: legacyStudentDescription,
+      category: "Local category",
+      isActive: false,
+      createdAt: 17,
+    };
+    const standardId = await t.db.insert("competency_standards", { ...legacy, code });
+    const other = { ...legacy, code: "A-REI.B.3" };
+    const otherId = await t.db.insert("competency_standards", other);
+
+    const first = await invoke(seedStandards, t.ctx, {});
+    const current = await t.db.get(standardId);
+    expect(current).toMatchObject({
+      _id: standardId,
+      code,
+      description: expect.stringContaining("derive the quadratic formula"),
+      studentFriendlyDescription: expect.stringContaining("a ± bi"),
+      category: legacy.category,
+      isActive: legacy.isActive,
+      createdAt: legacy.createdAt,
+    });
+    expect(await t.db.get(otherId)).toEqual({ ...other, _id: otherId });
+
+    const afterFirstSeed = structuredClone(t.tables.competency_standards);
+    const second = await invoke(seedStandards, t.ctx, {});
+    expect(second).toEqual(first);
+    expect(t.tables.competency_standards).toEqual(afterFirstSeed);
+  });
+
+  it.each([
+    ["teacher", "Local teacher description", legacyStudentDescription],
+    ["student", legacyDescription, "Local student description"],
+  ])(
+    "preserves both descriptions when the %s description differs",
+    async (_, description, studentFriendlyDescription) => {
+      const t = database();
+      const local = {
+        code,
+        description,
+        studentFriendlyDescription,
+        isActive: true,
+        createdAt: 11,
+      };
+      const id = await t.db.insert("competency_standards", local);
+      await invoke(seedStandards, t.ctx, {});
+      expect(await t.db.get(id)).toEqual({ ...local, _id: id });
+    },
+  );
 });
