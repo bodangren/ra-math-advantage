@@ -6,7 +6,6 @@ import { MarkdownRenderer } from "@math-platform/lesson-renderer";
 import type { FunctionReturnType } from "convex/server";
 import type { internal } from "@/convex/_generated/api";
 import { numericAnswer } from "@math-platform/practice-core";
-import { gradeQuestion } from "@/lib/practice/question";
 type Lesson = NonNullable<FunctionReturnType<typeof internal.learning.getLesson>>;
 type Section = Lesson["phases"][number]["sections"][number];
 async function save(body: unknown) {
@@ -22,68 +21,58 @@ async function save(body: unknown) {
 type Review = NonNullable<Extract<Section, { kind: "question" }>["review"]>;
 function PracticeReview({
   review,
-  onReturn,
+  pending,
+  onCheck,
 }: {
   review: Review;
-  onReturn: (worked: boolean) => void;
+  pending: boolean;
+  onCheck: (answer: string) => Promise<Review>;
 }) {
   const [answer, setAnswer] = useState("");
-  const [showHint, setShowHint] = useState(false);
-  const [invalid, setInvalid] = useState(false);
-  const [ready, setReady] = useState<"correct" | "worked">();
-  const step = ready ? review.retry : review.step;
+  const [error, setError] = useState("");
   const input = useRef<HTMLInputElement>(null);
+  async function submit(event: React.FormEvent) {
+    event.preventDefault();
+    if (pending) return;
+    if (numericAnswer(answer) === undefined) {
+      setError("Enter a number or a fraction with a nonzero denominator.");
+      return;
+    }
+    setError("");
+    try {
+      const next = await onCheck(answer);
+      if (next.stage === "return") return;
+      if (next.stage !== review.stage) setAnswer("");
+      input.current?.focus();
+      input.current?.select();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not save your practice answer.");
+    }
+  }
   return (
-    <details className="card-surface p-6">
+    <details className="card-surface p-6" open={review.position > 0}>
       <summary>{review.title}</summary>
-      <form
-        className="mt-4 space-y-4"
-        onSubmit={(event) => {
-          event.preventDefault();
-          if (numericAnswer(answer) === undefined) {
-            setInvalid(true);
-            return;
-          }
-          setInvalid(false);
-          const correct = gradeQuestion({ ...step, kind: "numeric" }, answer).score === 1;
-          if (!correct && !showHint) {
-            setShowHint(true);
-          } else if (ready) {
-            onReturn(!correct);
-          } else {
-            setReady(correct ? "correct" : "worked");
-            setAnswer("");
-            setShowHint(false);
-            input.current?.focus();
-          }
-        }}
-      >
-        <p>This practice earns no credit.</p>
-        {!ready && <p className="text-sm">{review.source}</p>}
-        {ready && (
-          <p role="status">
-            {ready === "worked" ? "Worked step. " : ""}
-            {review.step.explanation}
-          </p>
-        )}
-        <p>{step.prompt}</p>
+      <form className="mt-4 space-y-4" onSubmit={submit}>
+        <p>This practice earns no credit. Your teacher can see your answers.</p>
+        {review.stage === "step" && <p className="text-sm">{review.source}</p>}
+        {review.feedback && <p role="status">{review.feedback}</p>}
+        <p>{review.prompt}</p>
         <label className="block">
-          {ready ? "Answer for the new problem" : "Answer for this step"}
+          {review.stage === "retry" ? "Answer for the new problem" : "Answer for this step"}
           <input
             ref={input}
             className="input-field w-full"
             value={answer}
+            readOnly={pending}
             maxLength={128}
             required
             onChange={(event) => setAnswer(event.target.value)}
           />
         </label>
-        <button className="btn-secondary">Check practice answer</button>
-        {invalid ? (
-          <p role="alert">Enter a number or a fraction with a nonzero denominator.</p>
-        ) : (
-          showHint && <p role="status">{step.hint}</p>
-        )}
+        <button disabled={pending} className="btn-secondary">
+          Check practice answer
+        </button>
+        {error ? <p role="alert">{error}</p> : review.hint && <p role="status">{review.hint}</p>}
       </form>
     </details>
   );
@@ -98,14 +87,15 @@ function Question({
 }) {
   const [answer, setAnswer] = useState("");
   const [message, setMessage] = useState("");
-  const [pending, setPending] = useState(false);
+  const [pending, setPending] = useState<"checkpoint" | "review">();
   const [key, setKey] = useState(() => crypto.randomUUID());
   const [showHint, setShowHint] = useState(false);
   const [review, setReview] = useState(question.review);
   const answerInput = useRef<HTMLInputElement>(null);
   async function submit(event: React.FormEvent) {
     event.preventDefault();
-    setPending(true);
+    if (pending) return;
+    setPending("checkpoint");
     try {
       const result = await save({
         operation: "submit",
@@ -115,15 +105,17 @@ function Question({
         submissionKey: key,
       });
       if (result.maxScore === 1) {
-        if (result.score === 0) setReview(result.review);
-        if (result.score === 1) setReview(undefined);
+        const next = result.score === 0 ? result.review : undefined;
+        setReview(next);
+        setMessage(next?.stage === "return" ? "" : result.feedback);
+      } else {
+        setMessage(result.feedback);
       }
-      setMessage(result.feedback);
       setKey(crypto.randomUUID());
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Could not save your answer.");
     } finally {
-      setPending(false);
+      setPending(undefined);
     }
   }
   return (
@@ -137,7 +129,7 @@ function Question({
             value={answer}
             onChange={(e) => setAnswer(e.target.value)}
             required
-            disabled={pending}
+            disabled={!!pending}
             className="input-field w-full"
           >
             <option value="">Select an answer</option>
@@ -154,7 +146,8 @@ function Question({
             onChange={(e) => setAnswer(e.target.value)}
             required
             maxLength={128}
-            disabled={pending}
+            disabled={pending === "checkpoint"}
+            readOnly={pending === "review"}
             className="input-field w-full"
             ref={answerInput}
             aria-describedby={`${question.id}-format`}
@@ -171,22 +164,40 @@ function Question({
             {showHint && <p>{question.hint}</p>}
           </>
         )}
-        <button disabled={pending} className="btn-primary">
-          {pending ? "Saving..." : "Check answer"}
+        <button disabled={!!pending} className="btn-primary">
+          {pending === "checkpoint" ? "Saving..." : "Check answer"}
         </button>
         <p role="status">{message}</p>
+        {review?.stage === "return" && (
+          <p role="status">{review.feedback} Try the checkpoint again.</p>
+        )}
       </form>
-      {review && (
+      {review && review.stage !== "return" && (
         <PracticeReview
           key={key}
           review={review}
-          onReturn={(worked) => {
-            setReview(undefined);
-            setMessage(
-              `${worked ? "Worked step. " : ""}${review.retry.explanation} Try the checkpoint again.`,
-            );
-            answerInput.current?.focus();
-            answerInput.current?.select();
+          pending={!!pending}
+          onCheck={async (response) => {
+            setPending("review");
+            try {
+              const next: Review = await save({
+                operation: "review",
+                phaseId,
+                submissionId: review.submissionId,
+                position: review.position,
+                prompt: review.prompt,
+                answer: response,
+              });
+              setReview(next);
+              if (next.stage === "return") {
+                setMessage("");
+                answerInput.current?.focus();
+                answerInput.current?.select();
+              }
+              return next;
+            } finally {
+              setPending(undefined);
+            }
           }}
         />
       )}

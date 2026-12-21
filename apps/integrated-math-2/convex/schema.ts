@@ -268,6 +268,10 @@ export default defineSchema({
     .index("by_user_and_lesson", ["userId", "lessonId"]),
 
   activity_submissions: defineTable({
+    // Optional review belongs to one missed checkpoint. It cannot change the grade.
+    checkpointPractice: v.optional(
+      v.array(v.object({ prompt: v.string(), answer: v.string(), correct: v.boolean() })),
+    ),
     lessonId: v.optional(v.id("lessons")),
     phaseId: v.optional(v.id("phase_versions")),
     submissionKey: v.optional(v.string()),

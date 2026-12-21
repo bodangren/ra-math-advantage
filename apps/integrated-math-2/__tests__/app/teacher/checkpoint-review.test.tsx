@@ -149,6 +149,7 @@ it("keeps lesson codes, possible checks and repeated attempts with the applicabl
   expect(
     row("4").queryByText(/Common Core|Possible skill|used help|independent credit|mastered/i),
   ).toBeNull();
+  expect(screen.queryByText("Ungraded practice")).toBeNull();
   expect(row("3").getByText(/Check this saved score/)).toBeVisible();
   expect(row("3").queryByText(/Common Core|Possible skill|Repeated attempt/)).toBeNull();
 });
@@ -217,4 +218,68 @@ it("withholds a current key for an earlier published paper prompt even if the la
   expect(screen.queryByText("Teacher key")).toBeNull();
   for (const text of Object.values(paper["module-1-lesson-1"]))
     expect(screen.queryByText(text)).toBeNull();
+});
+
+it("keeps each optional answer and its help with the missed checkpoint", async () => {
+  const guide = reviews["module-12-lesson-5"];
+  const miss = (id: string, practice: unknown[]) => ({
+    id,
+    activity: "Checkpoint",
+    answer: "3",
+    score: 0,
+    maxScore: 1,
+    feedback: "",
+    submittedAt: 10,
+    checkpoint: {
+      standards: [],
+      guidance: guide.teacher,
+      check: {
+        source: guide.source,
+        prompt: guide.step.prompt,
+        explanation: guide.step.explanation,
+      },
+      retry: false,
+      practice,
+    },
+  });
+  fetchInternalQuery.mockResolvedValueOnce({
+    name: "Student",
+    submissions: [
+      miss("partial", [{ prompt: guide.step.prompt, answers: ["5"], outcome: "hint" }]),
+      miss("both", [
+        { prompt: guide.step.prompt, answers: ["10", "-10/2"], outcome: "correct_after_hint" },
+        { prompt: guide.retry.prompt, answers: ["49"], outcome: "correct" },
+      ]),
+      miss("worked", [{ prompt: guide.step.prompt, answers: ["4", "4"], outcome: "worked" }]),
+    ],
+  });
+  render(
+    await StudentEvidence({
+      params: Promise.resolve({ id: "student" }),
+      searchParams: Promise.resolve({ classId: "class" }),
+    }),
+  );
+  const [partial, both, worked] = screen.getAllByRole("listitem").map((item) => within(item));
+  expect(partial.getByRole("heading", { name: "Ungraded practice" })).toBeVisible();
+  expect(partial.getByText("First answer: 5")).toBeVisible();
+  expect(partial.getByText("Incorrect. The app gave a hint.")).toBeVisible();
+  expect(partial.queryByText("New problem")).toBeNull();
+  expect(both.getByText("Earlier step")).toBeVisible();
+  expect(both.getByText(guide.step.prompt)).toBeVisible();
+  expect(both.getByText("First answer: 10")).toBeVisible();
+  expect(both.getByText("Second answer: -10/2")).toBeVisible();
+  expect(both.getByText("Correct after a hint.")).toBeVisible();
+  expect(both.getByText("New problem")).toBeVisible();
+  expect(both.getByText(guide.retry.prompt)).toBeVisible();
+  expect(both.getByText("First answer: 49")).toBeVisible();
+  expect(both.getByText("Correct on the first attempt.")).toBeVisible();
+  expect(both.getByText("Score: 0 / 1")).toBeVisible();
+  expect(both.getByText(/does not change the checkpoint score/)).toBeVisible();
+  expect(worked.getByText("First answer: 4")).toBeVisible();
+  expect(worked.getByText("Second answer: 4")).toBeVisible();
+  expect(
+    worked.getByText("Both answers were incorrect. The app showed the solution."),
+  ).toBeVisible();
+  expect(worked.queryByText(guide.retry.prompt)).toBeNull();
+  expect(screen.queryByText(/earned independent credit/)).toBeNull();
 });

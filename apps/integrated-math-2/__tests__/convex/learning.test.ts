@@ -5,7 +5,7 @@ import { getStudentEvidence } from "../../convex/teacher";
 import { getDashboardData } from "../../convex/student";
 import reviews from "../../curriculum/checkpoint-review.json";
 import questions from "../../curriculum/questions.json";
-import { completePhase, getLesson, submitAnswer } from "../../convex/learning";
+import { completePhase, getLesson, submitAnswer, submitReview } from "../../convex/learning";
 async function setup() {
   const t = database();
   const user = await t.db.insert("profiles", {
@@ -333,7 +333,7 @@ async function checkpoint(slug: keyof typeof questions) {
   const submit = (answer: string, submissionKey = "miss") =>
     invoke<
       unknown,
-      { score: number; review?: { step: { answer: number }; retry: { answer: number } } }
+      { score: number; review?: { submissionId: string; prompt: string; position: number } }
     >(submitAnswer, t.ctx, {
       userId: t.user,
       phaseId: t.second,
@@ -386,8 +386,11 @@ it("binds a scored error and a new problem to each current checkpoint in both vi
     expect(miss.review, slug).toMatchObject({ source: expect.any(String) });
     expect(miss.review).toMatchObject({ source: check.source });
     expect(miss.review).not.toHaveProperty("skillId");
-    expect(miss.review!.step.answer).not.toBe(source.answer);
-    expect(miss.review!.retry.answer).not.toBe(source.answer);
+    expect(check.step.answer).not.toBe(source.answer);
+    expect(miss.review).toMatchObject({ stage: "step", prompt: check.step.prompt, position: 0 });
+    for (const field of ["answer", "explanation", "hint", "step", "retry", "feedback"])
+      expect(miss.review).not.toHaveProperty(field);
+    expect(check.retry.answer).not.toBe(source.answer);
     expect(miss.review).not.toHaveProperty("teacher");
     t.tables.activity_submissions[0]._creationTime = 1;
     expect((await t.read()).phases[1].sections[0].review, slug).toEqual(miss.review);
@@ -658,4 +661,138 @@ it("keeps a stale tab from adding work or restoring a review after completion", 
   expect((await t.submit("1/3")).review).toBeUndefined();
   await expect(t.submit("1/3", "third")).rejects.toThrow("phase_completed");
   expect(t.tables.activity_submissions).toHaveLength(2);
+});
+
+async function missedReview() {
+  const slug = "module-12-lesson-5";
+  const t = await checkpoint(slug);
+  const guide = reviews[slug];
+  const first = await t.submit("3");
+  const original = t.tables.activity_submissions[0];
+  original._creationTime = 1;
+  const step = {
+    userId: t.user,
+    phaseId: t.second,
+    submissionId: first.review!.submissionId,
+    prompt: guide.step.prompt,
+    position: 0,
+    answer: "5",
+  };
+  const save = (change: Record<string, unknown> = {}) =>
+    invoke(submitReview, t.ctx, { ...step, ...change });
+  const resume = async () => (await t.read()).phases[1].sections[0].review;
+  return { ...t, original, save, resume, guide };
+}
+
+it("restores each prompt, distinguishes help from a correct first answer and keeps the miss unchanged", async () => {
+  const t = await missedReview();
+  const grade = structuredClone(t.original);
+  const { step, retry } = t.guide;
+  const hint = await t.save();
+  expect(hint).toMatchObject({ stage: "step", position: 1, hint: step.hint });
+  expect(hint).not.toHaveProperty("feedback");
+  expect(await t.save()).toEqual(hint);
+  expect(await t.resume()).toEqual(hint);
+  expect((await t.rows())[0].checkpoint).toMatchObject({
+    practice: [{ prompt: step.prompt, answers: ["5"], outcome: "hint" }],
+  });
+  await expect(t.save({ answer: "-5" })).rejects.toThrow("replay_conflict");
+  const next = await t.save({ answer: "-10/2", position: 1 });
+  expect(next).toMatchObject({
+    stage: "retry",
+    position: 2,
+    prompt: retry.prompt,
+    feedback: step.explanation,
+  });
+  expect(next).not.toHaveProperty("hint");
+  expect(await t.resume()).toEqual(next);
+  const second = { prompt: retry.prompt, position: 2, answer: "-49" };
+  const retryHint = await t.save(second);
+  expect(retryHint).toMatchObject({ stage: "retry", position: 3, hint: retry.hint });
+  expect(await t.resume()).toEqual(retryHint);
+  const last = { ...second, position: 3, answer: "7" };
+  const done = await t.save(last);
+  expect(done).toMatchObject({
+    stage: "return",
+    position: 4,
+    feedback: "Worked step. " + retry.explanation,
+  });
+  expect(await t.resume()).toEqual(done);
+  expect(await t.save(last)).toEqual(done);
+  expect(t.tables.activity_submissions).toHaveLength(1);
+  expect(t.original).toMatchObject(grade);
+  expect(t.original.submissionData).toEqual(grade.submissionData);
+  await expect(invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.second })).rejects.toThrow(
+    "complete_practice",
+  );
+  expect((await t.rows())[0].checkpoint).toMatchObject({
+    practice: [
+      { prompt: step.prompt, answers: ["5", "-10/2"], outcome: "correct_after_hint" },
+      { prompt: retry.prompt, answers: ["-49", "7"], outcome: "worked" },
+    ],
+  });
+  await t.submit("9", "correct");
+  t.tables.activity_submissions[1]._creationTime = 2;
+  expect(await t.resume()).toBeUndefined();
+  await expect(t.save(last)).rejects.toThrow("replay_conflict");
+  const [latest, prior] = await t.rows();
+  expect(latest.checkpoint).not.toHaveProperty("practice");
+  expect(prior.checkpoint).toHaveProperty("practice");
+  expect(t.tables.learning_evidence ?? []).toHaveLength(0);
+  expect(t.tables.srs_review_log ?? []).toHaveLength(0);
+});
+
+it("prevents optional answers on a stale, wrong, changed or completed checkpoint", async () => {
+  const t = await missedReview();
+  for (const answer of ["", "0/0", "abc", "4".repeat(129)])
+    await expect(t.save({ answer })).rejects.toThrow("invalid_answer");
+  for (const change of [
+    { position: 1 },
+    { position: -1 },
+    { position: 1.1 },
+    { position: 4 },
+    { submissionId: "different" },
+    { prompt: t.guide.retry.prompt },
+    { phaseId: t.first },
+    { userId: t.teacher },
+  ])
+    await expect(t.save(change)).rejects.toThrow();
+  expect(t.original.checkpointPractice).toBeUndefined();
+  t.tables.class_enrollments[0].status = "inactive";
+  await expect(t.save()).rejects.toThrow("not_allowed");
+  t.tables.class_enrollments[0].status = "active";
+  t.tables.phase_sections[0].sequenceOrder = 5;
+  await expect(t.save()).rejects.toThrow();
+  t.tables.phase_sections[0].sequenceOrder = 1;
+  await t.save();
+  const next = await t.save({ position: 1, answer: "6" });
+  expect(next).toMatchObject({
+    stage: "retry",
+    feedback: "Worked step. " + t.guide.step.explanation,
+  });
+  await t.submit("8", "again");
+  t.tables.activity_submissions[1]._creationTime = 2;
+  await expect(t.save()).rejects.toThrow("replay_conflict");
+  expect(await t.resume()).toMatchObject({ stage: "step", position: 0 });
+  await t.db.insert("student_progress", { userId: t.user, phaseId: t.second, status: "completed" });
+  await expect(t.save({ submissionId: t.tables.activity_submissions[1]._id })).rejects.toThrow(
+    "phase_completed",
+  );
+});
+
+it("does not attach old practice to changed prompts or show inconsistent answers", async () => {
+  const t = await missedReview();
+  await t.save();
+  const attempt = (t.original.checkpointPractice as Record<string, unknown>[])[0];
+  for (const item of [
+    { ...attempt, prompt: "a prior edition" },
+    { ...attempt, correct: true },
+    { ...attempt, answer: "1/0" },
+  ]) {
+    t.original.checkpointPractice = [item];
+    expect((await t.rows())[0].checkpoint).not.toHaveProperty("practice");
+    expect(await t.resume()).toBeUndefined();
+    await expect(t.save()).rejects.toThrow("replay_conflict");
+  }
+  expect((await t.submit("9", "direct")).score).toBe(1);
 });

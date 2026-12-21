@@ -5,6 +5,14 @@ import { requireTeacherSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import type { Id } from "@/convex/_generated/dataModel";
 import { PerpendicularBisectorExposureForm } from "@/components/teacher/PerpendicularBisectorExposureForm";
+
+const practiceFeedback = {
+  hint: "Incorrect. The app gave a hint.",
+  correct: "Correct on the first attempt.",
+  correct_after_hint: "Correct after a hint.",
+  worked: "Both answers were incorrect. The app showed the solution.",
+};
+
 export default async function StudentEvidence({
   params,
   searchParams,
@@ -61,7 +69,29 @@ export default async function StudentEvidence({
                   {s.checkpoint.check && (
                     <>
                       <p className="mt-2 font-medium">{s.checkpoint.check.source}</p>
-                      <p>{s.checkpoint.check.prompt}</p>
+                      {s.checkpoint.practice?.length ? (
+                        <>
+                          <h3 className="mt-3 font-medium">Ungraded practice</h3>
+                          <p>
+                            This practice does not change the checkpoint score or establish mastery.
+                          </p>
+                          {s.checkpoint.practice.map(({ prompt, answers, outcome }, i) => (
+                            <div key={prompt} className="my-3">
+                              <h4 className="font-medium">
+                                {i === 0 ? "Earlier step" : "New problem"}
+                              </h4>
+                              <p>{prompt}</p>
+                              <p className="break-all">First answer: {answers[0]}</p>
+                              {answers.length > 1 && (
+                                <p className="break-all">Second answer: {answers[1]}</p>
+                              )}
+                              <p>{practiceFeedback[outcome]}</p>
+                            </div>
+                          ))}
+                        </>
+                      ) : (
+                        <p>{s.checkpoint.check.prompt}</p>
+                      )}
                       <details>
                         <summary>Worked step</summary>
                         <p>{s.checkpoint.check.explanation}</p>

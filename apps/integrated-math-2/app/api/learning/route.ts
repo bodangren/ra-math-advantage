@@ -6,6 +6,14 @@ import { fetchInternalMutation, internal } from "@/lib/convex/server";
 import type { Id } from "@/convex/_generated/dataModel";
 const input = z.discriminatedUnion("operation", [
   z.object({
+    operation: z.literal("review"),
+    phaseId: z.string().min(1).max(100),
+    submissionId: z.string().min(1).max(100),
+    position: z.number().int().min(0).max(3),
+    prompt: z.string().min(1).max(512),
+    answer: z.string().max(128),
+  }),
+  z.object({
     operation: z.literal("complete"),
     phaseId: z.string().min(1).max(100),
   }),
@@ -30,6 +38,18 @@ export async function POST(request: Request) {
     phaseId: parsed.data.phaseId as Id<"phase_versions">,
   };
   try {
+    if (parsed.data.operation === "review") {
+      const { submissionId, position, prompt, answer } = parsed.data;
+      return NextResponse.json(
+        await fetchInternalMutation(internal.learning.submitReview, {
+          ...args,
+          submissionId: submissionId as Id<"activity_submissions">,
+          position,
+          prompt,
+          answer,
+        }),
+      );
+    }
     if (parsed.data.operation === "complete") {
       await fetchInternalMutation(internal.learning.completePhase, args);
       return NextResponse.json({ success: true });

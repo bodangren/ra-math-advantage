@@ -1,5 +1,5 @@
 import { numericAnswer } from "@math-platform/practice-core";
-import { v, ConvexError } from "convex/values";
+import { v, ConvexError, type Infer } from "convex/values";
 import { internalMutation, internalQuery } from "./_generated/server";
 import type { QueryCtx } from "./_generated/server";
 import type { Doc, Id } from "./_generated/dataModel";
@@ -169,17 +169,73 @@ export function recordedCheckpoint(
     gradeQuestion(parsed.data, part.rawAnswer).score === row.score
   );
 }
-const task = v.object({
+const reviewState = v.object({
+  title: v.string(),
+  source: v.string(),
+  submissionId: v.id("activity_submissions"),
+  position: v.number(),
+  stage: v.union(v.literal("step"), v.literal("retry"), v.literal("return")),
   prompt: v.string(),
-  answer: v.number(),
-  hint: v.string(),
-  explanation: v.string(),
+  hint: v.optional(v.string()),
+  feedback: v.optional(v.string()),
 });
-const reviewValidator = v.optional(
-  v.object({ title: v.string(), source: v.string(), step: task, retry: task }),
-);
-function studentReview({ title, source, step, retry }: NonNullable<ReturnType<typeof checkpoint>>) {
-  return { title, source, step, retry };
+const reviewValidator = v.optional(reviewState);
+type Guide = NonNullable<ReturnType<typeof checkpoint>>;
+type PracticeResult = {
+  prompt: string;
+  answers: string[];
+  outcome: "hint" | "correct" | "correct_after_hint" | "worked";
+};
+function startReview(
+  guide: Guide,
+  submissionId: Id<"activity_submissions">,
+): Infer<typeof reviewState> {
+  return {
+    title: guide.title,
+    source: guide.source,
+    submissionId,
+    position: 0,
+    stage: "step",
+    prompt: guide.step.prompt,
+  };
+}
+
+// Replay at most two answers per question. A changed prompt or inconsistent grade
+// cannot establish which step the student completed.
+export function checkpointPractice(guide: Guide, row: Doc<"activity_submissions">) {
+  const attempts = row.checkpointPractice ?? [];
+  if (row.score !== 0 || attempts.length > 4) return;
+  const results: PracticeResult[] = [];
+  const review = startReview(guide, row._id);
+  for (const { prompt, answer, correct } of attempts) {
+    if (
+      review.stage === "return" ||
+      review.prompt !== prompt ||
+      answer.length > 128 ||
+      numericAnswer(answer) === undefined
+    )
+      return;
+    const task = guide[review.stage];
+    if ((gradeQuestion({ ...task, kind: "numeric" }, answer).score === 1) !== correct) return;
+    review.position++;
+    if (!correct && !review.hint) {
+      results.push({ prompt, answers: [answer], outcome: "hint" });
+      review.hint = task.hint;
+      continue;
+    }
+    if (review.hint) {
+      const result = results[results.length - 1];
+      result.answers.push(answer);
+      result.outcome = correct ? "correct_after_hint" : "worked";
+      delete review.hint;
+    } else {
+      results.push({ prompt, answers: [answer], outcome: "correct" });
+    }
+    review.feedback = (correct ? "" : "Worked step. ") + task.explanation;
+    review.stage = review.stage === "step" ? "retry" : "return";
+    review.prompt = review.stage === "retry" ? guide.retry.prompt : "";
+  }
+  return { review, results };
 }
 const checkpointHistoryLimit = 10;
 async function latestMiss(
@@ -239,7 +295,7 @@ export const submitAnswer = internalMutation({
     submissionKey: v.string(),
   },
   returns: resultValidator,
-  handler: async (ctx, args) => {
+  handler: async (ctx, args): Promise<Infer<typeof resultValidator>> => {
     if (args.answer.length > 128 || !args.submissionKey || args.submissionKey.length > 80)
       throw new ConvexError("invalid_answer");
     const { sections, version, phase } = await phaseContext(ctx, args.userId, args.phaseId);
@@ -286,7 +342,7 @@ export const submitAnswer = internalMutation({
         (await latestMiss(ctx, args.userId, activity, args.phaseId, version.lessonId))?._id ===
           existing._id;
       return {
-        ...(restore ? { review: studentReview(guide) } : {}),
+        ...(restore ? { review: checkpointPractice(guide, existing)?.review } : {}),
         score: existing.score ?? 0,
         maxScore: existing.maxScore ?? 1,
         feedback: existing.feedback ?? "",
@@ -327,7 +383,7 @@ export const submitAnswer = internalMutation({
         },
       ],
     };
-    await ctx.db.insert("activity_submissions", {
+    const submissionId = await ctx.db.insert("activity_submissions", {
       userId: args.userId,
       activityId: args.activityId,
       phaseId: args.phaseId,
@@ -340,9 +396,72 @@ export const submitAnswer = internalMutation({
       createdAt: now,
       updatedAt: now,
     });
-    return result.score === 0 && guide ? { ...result, review: studentReview(guide) } : result;
+    return result.score === 0 && guide
+      ? { ...result, review: startReview(guide, submissionId) }
+      : result;
   },
 });
+export const submitReview = internalMutation({
+  args: {
+    userId: v.id("profiles"),
+    phaseId: v.id("phase_versions"),
+    submissionId: v.id("activity_submissions"),
+    position: v.number(),
+    prompt: v.string(),
+    answer: v.string(),
+  },
+  returns: reviewState,
+  handler: async (ctx, args) => {
+    const { userId, phaseId, submissionId, position, prompt, answer } = args;
+    if (answer.length > 128 || numericAnswer(answer) === undefined)
+      throw new ConvexError("invalid_answer");
+    const { phase, version, sections } = await phaseContext(ctx, userId, phaseId);
+    const row = await ctx.db.get(submissionId);
+    if (
+      !row ||
+      row.userId !== userId ||
+      row.phaseId !== phaseId ||
+      row.lessonId !== version.lessonId ||
+      row.score !== 0
+    )
+      throw new ConvexError("replay_conflict");
+    const progress = await ctx.db
+      .query("student_progress")
+      .withIndex("by_user_and_phase", (q) => q.eq("userId", userId).eq("phaseId", phaseId))
+      .unique();
+    if (progress?.status === "completed") throw new ConvexError("phase_completed");
+    const lesson = await ctx.db.get(version.lessonId);
+    const activity = await ctx.db.get(row.activityId);
+    const guide = lesson && checkpoint(lesson.slug, phase, sections, activity);
+    if (
+      !guide ||
+      !activity ||
+      (await latestMiss(ctx, userId, activity, phaseId, version.lessonId))?._id !== submissionId
+    )
+      throw new ConvexError("replay_conflict");
+    const current = checkpointPractice(guide, row)?.review;
+    if (!current || !Number.isInteger(position) || position < 0 || position > 3)
+      throw new ConvexError("replay_conflict");
+    // An exact retry after a lost response returns the current step without consuming another try.
+    const saved = row.checkpointPractice?.[position];
+    if (saved && saved.prompt === prompt && saved.answer === answer) return current;
+    if (position !== current.position || current.stage === "return" || prompt !== current.prompt)
+      throw new ConvexError("replay_conflict");
+    const correct = gradeQuestion({ ...guide[current.stage], kind: "numeric" }, answer).score === 1;
+    const checkpointPracticeAnswers = [
+      ...(row.checkpointPractice ?? []),
+      { prompt, answer, correct },
+    ];
+    const next = checkpointPractice(guide, {
+      ...row,
+      checkpointPractice: checkpointPracticeAnswers,
+    });
+    if (!next) throw new ConvexError("replay_conflict");
+    await ctx.db.patch(submissionId, { checkpointPractice: checkpointPracticeAnswers });
+    return next.review;
+  },
+});
+
 export const completePhase = internalMutation({
   args: { userId: v.id("profiles"), phaseId: v.id("phase_versions") },
   returns: v.null(),
@@ -476,10 +595,9 @@ export const getLesson = internalQuery({
           const parsed = questionSchema.safeParse(activity?.props);
           if (!activity || !parsed.success) throw new ConvexError("not_available");
           const guide = !completed && checkpoint(lesson.slug, phase, sections, activity);
-          const review =
-            guide && (await latestMiss(ctx, args.userId, activity, phase._id, lesson._id))
-              ? studentReview(guide)
-              : undefined;
+          const miss =
+            guide && (await latestMiss(ctx, args.userId, activity, phase._id, lesson._id));
+          const review = guide && miss && checkpointPractice(guide, miss)?.review;
           content.push({
             kind: "question" as const,
             id: activity._id,

@@ -9,9 +9,36 @@ import questions from "../../curriculum/questions.json";
 const slug = "module-12-lesson-5";
 const title = "Check your understanding";
 const source = questions[slug];
-const review = checks[slug];
+const check = checks[slug];
+function practiceStates(item: (typeof checks)[keyof typeof checks], worked = false) {
+  const step = {
+    title: item.title,
+    source: item.source,
+    stage: "step" as const,
+    position: 0,
+    submissionId: "miss" as Id<"activity_submissions">,
+    prompt: item.step.prompt,
+  };
+  const retry = {
+    ...step,
+    stage: "retry" as const,
+    position: 2,
+    prompt: item.retry.prompt,
+    feedback: (worked ? "Worked step. " : "") + item.step.explanation,
+  };
+  const done = {
+    ...retry,
+    stage: "return" as const,
+    position: 4,
+    prompt: "",
+    feedback: (worked ? "Worked step. " : "") + item.retry.explanation,
+  };
+  return { step, retry, done };
+}
+const { step: review, retry, done } = practiceStates(check);
+type Resume = typeof review | typeof retry | typeof done;
 function showQuestion(
-  resume = false,
+  resume: Resume | undefined = undefined,
   selected: keyof typeof questions = slug,
   standards: ComponentProps<typeof LearningSession>["lesson"]["standards"] = [
     { code: "S-CP.A.1", isPrimary: true },
@@ -25,7 +52,7 @@ function showQuestion(
     answerType: "numeric" as const,
     hint: "",
     choices: [],
-    ...(resume ? { review } : {}),
+    ...(resume ? { review: resume } : {}),
   };
   const lesson: ComponentProps<typeof LearningSession>["lesson"] = {
     id: "lesson" as Id<"lessons">,
@@ -43,7 +70,7 @@ function showQuestion(
       },
     ],
   };
-  render(<LearningSession lesson={lesson} />);
+  return render(<LearningSession lesson={lesson} />);
 }
 function submit(answer: string) {
   fireEvent.change(screen.getByLabelText("Your answer"), { target: { value: answer } });
@@ -54,7 +81,7 @@ afterEach(() => vi.unstubAllGlobals());
 it("labels advanced standards as an optional extension in student practice", () => {
   const request = vi.fn();
   vi.stubGlobal("fetch", request);
-  showQuestion(false, "module-7-lesson-6", [
+  showQuestion(undefined, "module-7-lesson-6", [
     { code: "S-CP.B.7", isPrimary: true },
     { code: "S-CP.A.1", isPrimary: false },
     { code: "S-MD.A.2", isPrimary: false, isExtension: true },
@@ -69,10 +96,14 @@ it("labels advanced standards as an optional extension in student practice", () 
   expect(request).not.toHaveBeenCalled();
 });
 
-it("returns to the same question without submitting or revealing its answer", async () => {
+it("saves optional answers separately and returns without revealing the checkpoint answer", async () => {
   const fetchMock = vi
     .fn()
     .mockResolvedValueOnce(Response.json({ score: 0, maxScore: 1, feedback: "Try again.", review }))
+    .mockResolvedValueOnce(Response.json({ ...review, position: 1, hint: check.step.hint }))
+    .mockResolvedValueOnce(Response.json(retry))
+    .mockResolvedValueOnce(Response.json({ ...retry, position: 3, hint: check.retry.hint }))
+    .mockResolvedValueOnce(Response.json(done))
     .mockResolvedValueOnce(Response.json({ score: 1, maxScore: 1, feedback: "Correct." }));
   vi.stubGlobal("fetch", fetchMock);
   showQuestion();
@@ -80,35 +111,49 @@ it("returns to the same question without submitting or revealing its answer", as
   submit("3");
   fireEvent.click(await screen.findByText("Practice completing the square"));
   expect(screen.getByText("Integrated Math 2, Lesson 11.7")).toBeVisible();
+  expect(screen.getByText(/Your teacher can see/i)).toBeVisible();
   const half = screen.getByLabelText("Answer for this step");
   expect(screen.queryByLabelText("Answer for the new problem")).toBeNull();
   fireEvent.change(half, { target: { value: "5" } });
   fireEvent.click(screen.getByRole("button", { name: "Check practice answer" }));
-  expect(screen.getByText(/keep the negative sign/i)).toBeVisible();
+  expect(await screen.findByText(/keep the negative sign/i)).toBeVisible();
   expect(screen.queryByLabelText("Answer for the new problem")).toBeNull();
   fireEvent.change(half, { target: { value: "-10/2" } });
   fireEvent.click(screen.getByRole("button", { name: "Check practice answer" }));
-  const input = screen.getByLabelText("Answer for the new problem");
+  const input = await screen.findByLabelText("Answer for the new problem");
   expect(input).toHaveValue("");
   expect(input).toHaveFocus();
   expect(screen.getByText(/Half of −10 is −5/)).toBeVisible();
   fireEvent.change(input, { target: { value: "-5" } });
   fireEvent.click(screen.getByRole("button", { name: "Check practice answer" }));
-  expect(screen.getByText(/multiply −7 by itself/i)).toBeVisible();
+  expect(await screen.findByText(/multiply −7 by itself/i)).toBeVisible();
   fireEvent.change(input, { target: { value: "98/2" } });
   fireEvent.click(screen.getByRole("button", { name: "Check practice answer" }));
+  expect(await screen.findByText(/Try the checkpoint again/)).toHaveTextContent(
+    check.retry.explanation,
+  );
   expect(screen.getByLabelText("Your answer")).toHaveFocus();
   expect(screen.getByLabelText("Your answer")).toHaveValue("3");
   expect(screen.getByText(source.prompt)).toBeVisible();
   expect(screen.queryByText(/\b9\b/)).toBeNull();
-  expect(fetchMock).toHaveBeenCalledTimes(1);
+  expect(fetchMock).toHaveBeenCalledTimes(5);
   submit("9");
   expect(await screen.findByText("Correct.")).toBeVisible();
-  expect(fetchMock).toHaveBeenCalledTimes(2);
+  expect(fetchMock).toHaveBeenCalledTimes(6);
   const requests = fetchMock.mock.calls.map(([, options]) => JSON.parse(options.body));
   expect(requests[0]).toMatchObject({ operation: "submit", activityId: "checkpoint", answer: "3" });
-  expect(requests[1]).toMatchObject({ operation: "submit", activityId: "checkpoint", answer: "9" });
-  expect(requests[1].submissionKey).not.toBe(requests[0].submissionKey);
+  expect(requests.slice(1, 5)).toEqual(
+    ["5", "-10/2", "-5", "98/2"].map((answer, position) => ({
+      operation: "review",
+      phaseId: "phase",
+      submissionId: "miss",
+      prompt: position < 2 ? review.prompt : retry.prompt,
+      position,
+      answer,
+    })),
+  );
+  expect(requests[5]).toMatchObject({ operation: "submit", activityId: "checkpoint", answer: "9" });
+  expect(requests[5].submissionKey).not.toBe(requests[0].submissionKey);
 });
 
 it.each([
@@ -148,7 +193,7 @@ it("restores the review after reload until the checkpoint has a correct grade", 
     .mockResolvedValueOnce(Response.json({ score: 0, maxScore: 0, feedback: "No grade." }))
     .mockResolvedValueOnce(Response.json({ score: 1, maxScore: 1, feedback: "Correct." }));
   vi.stubGlobal("fetch", request);
-  showQuestion(true);
+  showQuestion(review);
   expect(screen.getByText("Practice completing the square")).toBeVisible();
   expect(screen.getByLabelText("Your answer")).toHaveValue("");
   expect(request).not.toHaveBeenCalled();
@@ -166,13 +211,18 @@ it("restores the review after reload until the checkpoint has a correct grade", 
 
 it("uses the scored lesson to check an intersection, give a new problem and return to the checkpoint", async () => {
   const item = checks["module-7-lesson-2"];
+  const states = practiceStates(item);
   const request = vi
     .fn()
     .mockResolvedValueOnce(
-      Response.json({ score: 0, maxScore: 1, feedback: "Try again.", review: item }),
-    );
+      Response.json({ score: 0, maxScore: 1, feedback: "Try again.", review: states.step }),
+    )
+    .mockResolvedValueOnce(Response.json({ ...states.step, position: 1, hint: item.step.hint }))
+    .mockResolvedValueOnce(Response.json(states.retry))
+    .mockResolvedValueOnce(Response.json({ ...states.retry, position: 3, hint: item.retry.hint }))
+    .mockResolvedValueOnce(Response.json(states.done));
   vi.stubGlobal("fetch", request);
-  showQuestion(false, "module-7-lesson-2");
+  showQuestion(undefined, "module-7-lesson-2");
   expect(screen.getByText(/Main standard · S-CP.A.1/)).toBeVisible();
   expect(screen.getByText(/Supporting standard · S-CP.B.7/)).toBeVisible();
   expect(screen.getByText(questions["module-7-lesson-2"].prompt)).toBeVisible();
@@ -186,23 +236,31 @@ it("uses the scored lesson to check an intersection, give a new problem and retu
     fireEvent.click(screen.getByRole("button", { name: "Check practice answer" }));
   };
   answer("Answer for this step", "222");
-  expect(screen.getByText(item.step.hint)).toBeVisible();
+  expect(await screen.findByText(item.step.hint)).toBeVisible();
   answer("Answer for this step", String(item.step.answer));
-  expect(screen.getByText(item.step.explanation)).toBeVisible();
+  expect(await screen.findByText(item.step.explanation)).toBeVisible();
   expect(screen.getByText(item.retry.prompt)).toBeVisible();
   answer("Answer for the new problem", "-123");
-  expect(screen.getByText(item.retry.hint)).toBeVisible();
+  expect(await screen.findByText(item.retry.hint)).toBeVisible();
   answer("Answer for the new problem", String(item.retry.answer));
-  expect(screen.getByText(/Try the checkpoint again/)).toHaveTextContent(item.retry.explanation);
+  expect(await screen.findByText(/Try the checkpoint again/)).toHaveTextContent(
+    item.retry.explanation,
+  );
   expect(screen.getByLabelText("Your answer")).toHaveValue("12");
   expect(screen.getByLabelText("Your answer")).toHaveFocus();
-  expect(request).toHaveBeenCalledTimes(1);
+  expect(request).toHaveBeenCalledTimes(5);
 });
 
-it("works through both practice questions after two numeric errors without submitting for credit", () => {
-  const send = vi.fn();
+it("works through both practice questions after two numeric errors without submitting for credit", async () => {
+  const states = practiceStates(check, true);
+  const send = vi
+    .fn()
+    .mockResolvedValueOnce(Response.json({ ...review, position: 1, hint: check.step.hint }))
+    .mockResolvedValueOnce(Response.json(states.retry))
+    .mockResolvedValueOnce(Response.json({ ...states.retry, position: 3, hint: check.retry.hint }))
+    .mockResolvedValueOnce(Response.json(states.done));
   vi.stubGlobal("fetch", send);
-  showQuestion(true);
+  showQuestion(review);
   fireEvent.click(screen.getByText(review.title));
   const practice = (value: string) => {
     fireEvent.change(screen.getByLabelText(/Answer for /), { target: { value } });
@@ -210,19 +268,25 @@ it("works through both practice questions after two numeric errors without submi
   };
   practice("1/0");
   expect(screen.getByText(/Enter a number or a fraction/)).toBeVisible();
+  expect(send).not.toHaveBeenCalled();
   practice("555");
-  expect(screen.getByText(review.step.hint)).toBeVisible();
-  expect(screen.queryByText(review.step.explanation)).toBeNull();
+  expect(await screen.findByText(check.step.hint)).toBeVisible();
+  expect(screen.queryByText(check.step.explanation)).toBeNull();
   practice("111");
-  expect(screen.getByText(/Worked step/)).toHaveTextContent(review.step.explanation);
+  expect(await screen.findByText(/Worked step/)).toHaveTextContent(check.step.explanation);
   expect(screen.getByLabelText("Answer for the new problem")).toHaveFocus();
   practice("999");
-  expect(screen.getByText(review.retry.hint)).toBeVisible();
+  expect(await screen.findByText(check.retry.hint)).toBeVisible();
   practice("888");
+  expect(await screen.findByText(/Try the checkpoint again/)).toHaveTextContent(
+    check.retry.explanation,
+  );
   expect(screen.getByLabelText("Your answer")).toHaveFocus();
-  expect(screen.getByText(/Try the checkpoint again/)).toHaveTextContent(review.retry.explanation);
   expect(screen.queryByText(/Correct\./)).toBeNull();
-  expect(send).not.toHaveBeenCalled();
+  expect(send).toHaveBeenCalledTimes(4);
+  expect(
+    send.mock.calls.every(([, options]) => JSON.parse(options.body).operation === "review"),
+  ).toBe(true);
 });
 
 it("checks the named operation in the smaller question", () => {
@@ -237,24 +301,96 @@ it("checks the named operation in the smaller question", () => {
 it("starts a new review at the first step after a second scored checkpoint miss", async () => {
   const request = vi
     .fn()
+    .mockResolvedValueOnce(Response.json({ ...retry, position: 1 }))
+    .mockResolvedValueOnce(Response.json({ ...retry, position: 2, hint: check.retry.hint }))
     .mockResolvedValueOnce(
-      Response.json({ score: 0, maxScore: 1, feedback: "Check again.", review }),
+      Response.json({
+        score: 0,
+        maxScore: 1,
+        feedback: "Check again.",
+        review: { ...review, submissionId: "miss2" },
+      }),
     );
   vi.stubGlobal("fetch", request);
-  showQuestion(true);
+  showQuestion(review);
   fireEvent.click(screen.getByText(review.title));
   fireEvent.change(screen.getByLabelText("Answer for this step"), {
-    target: { value: String(review.step.answer) },
+    target: { value: String(check.step.answer) },
   });
   fireEvent.click(screen.getByRole("button", { name: "Check practice answer" }));
-  fireEvent.change(screen.getByLabelText("Answer for the new problem"), {
+  fireEvent.change(await screen.findByLabelText("Answer for the new problem"), {
     target: { value: "321" },
   });
   fireEvent.click(screen.getByRole("button", { name: "Check practice answer" }));
-  expect(screen.getByText(review.retry.hint)).toBeVisible();
+  expect(await screen.findByText(check.retry.hint)).toBeVisible();
   submit("10");
   await screen.findByText("Check again.");
   expect(screen.queryByLabelText("Answer for the new problem")).toBeNull();
   expect(screen.getByLabelText("Answer for this step")).toHaveValue("");
-  expect(screen.queryByText(review.retry.hint)).toBeNull();
+  expect(screen.queryByText(check.retry.hint)).toBeNull();
+});
+
+it("restores the saved question, hint and return message after reload", () => {
+  const request = vi.fn();
+  vi.stubGlobal("fetch", request);
+  const saved = { ...retry, position: 3, hint: check.retry.hint };
+  const view = showQuestion(saved);
+  expect(screen.getByText(check.step.explanation)).toBeVisible();
+  expect(screen.getByText(check.retry.prompt)).toBeVisible();
+  expect(screen.getByText(check.retry.hint)).toBeVisible();
+  expect(screen.queryByText(check.retry.explanation)).toBeNull();
+  expect(screen.getByLabelText("Answer for the new problem")).toHaveValue("");
+  view.unmount();
+  showQuestion(done);
+  expect(screen.getByText(/Try the checkpoint again/)).toHaveTextContent(check.retry.explanation);
+  expect(screen.queryByText(review.title)).toBeNull();
+  expect(screen.getByRole("button", { name: "Check answer" })).toBeEnabled();
+  expect(request).not.toHaveBeenCalled();
+});
+
+it("prevents overlapping requests and keeps an unsaved answer for a retry", async () => {
+  let fail!: (response: Response) => void;
+  const request = vi
+    .fn()
+    .mockImplementationOnce(
+      () =>
+        new Promise<Response>((resolve) => {
+          fail = resolve;
+        }),
+    )
+    .mockResolvedValueOnce(Response.json({ ...retry, position: 1 }));
+  vi.stubGlobal("fetch", request);
+  showQuestion(review);
+  fireEvent.click(screen.getByText(review.title));
+  const field = screen.getByLabelText("Answer for this step");
+  fireEvent.change(field, { target: { value: "-5" } });
+  const save = screen.getByRole("button", { name: "Check practice answer" });
+  fireEvent.click(save);
+  expect(save).toBeDisabled();
+  expect(screen.getByRole("button", { name: "Check answer" })).toBeDisabled();
+  fireEvent.click(save);
+  expect(request).toHaveBeenCalledTimes(1);
+  fail(Response.json({ error: "Could not save your work." }, { status: 503 }));
+  expect(await screen.findByText("Could not save your work.")).toBeVisible();
+  expect(field).toHaveValue("-5");
+  expect(screen.getByRole("button", { name: "Check answer" })).toBeEnabled();
+  fireEvent.click(save);
+  expect(await screen.findByText(check.retry.prompt)).toBeVisible();
+  expect(request.mock.calls[1][1].body).toEqual(request.mock.calls[0][1].body);
+});
+
+it("shows the completed practice when the server returns the same missed checkpoint again", async () => {
+  const request = vi
+    .fn()
+    .mockResolvedValueOnce(
+      Response.json({ score: 0, maxScore: 1, feedback: "Try again.", review: done }),
+    );
+  vi.stubGlobal("fetch", request);
+  showQuestion();
+  submit("3");
+  expect(await screen.findByText(/Try the checkpoint again/)).toHaveTextContent(
+    check.retry.explanation,
+  );
+  expect(screen.queryByText(review.title)).toBeNull();
+  expect(screen.getByRole("button", { name: "Check answer" })).toBeEnabled();
 });

@@ -4,7 +4,7 @@ import type { FunctionReturnType } from "convex/server";
 import type { api, internal } from "../../convex/_generated/api";
 import { database, invoke } from "../helpers/database";
 import { assignLesson, createClass, getClass, joinClass } from "../../convex/classes";
-import { completePhase, getLesson, submitAnswer } from "../../convex/learning";
+import { completePhase, getLesson, submitAnswer, submitReview } from "../../convex/learning";
 import { getCurriculum } from "../../convex/public";
 import { listDrafts, previewDraft, publishLesson } from "../../convex/publication";
 import { getDashboardData } from "../../convex/student";
@@ -221,14 +221,38 @@ it.each([
     expect(exercise).not.toHaveProperty("explanation");
     const request = { userId, phaseId, activityId: exercise.id };
     const miss = { ...request, answer: String(answer + 1), submissionKey: slug + "-miss" };
-    expect(await invoke(submitAnswer, ctx, miss)).toMatchObject({
+    const initialMiss: FunctionReturnType<typeof internal.learning.submitAnswer> = await invoke(
+      submitAnswer,
+      ctx,
+      miss,
+    );
+    expect(initialMiss).toMatchObject({
       score: 0,
       maxScore: 1,
-      review: { source: review.source, step: review.step, retry: review.retry },
+      review: { source: review.source, stage: "step", prompt: review.step.prompt },
     });
-    expect((await load(slug))?.phases.at(-1)?.sections[0]).toMatchObject({
-      review: { step: review.step },
+    if (!initialMiss.review) throw Error("Missing review for " + slug);
+    const practice = { userId, phaseId, submissionId: initialMiss.review.submissionId };
+    const next = await invoke(submitReview, ctx, {
+      ...practice,
+      position: 0,
+      prompt: review.step.prompt,
+      answer: String(review.step.answer),
     });
+    expect(next).toMatchObject({
+      stage: "retry",
+      prompt: review.retry.prompt,
+      feedback: review.step.explanation,
+    });
+    expect((await load(slug))?.phases.at(-1)?.sections[0]).toMatchObject({ review: next });
+    const done = await invoke(submitReview, ctx, {
+      ...practice,
+      position: 1,
+      prompt: review.retry.prompt,
+      answer: String(review.retry.answer),
+    });
+    expect(done).toMatchObject({ stage: "return", feedback: review.retry.explanation });
+    expect(await invoke(submitAnswer, ctx, miss)).toMatchObject({ score: 0, review: done });
     await expect(invoke(completePhase, ctx, { userId, phaseId })).rejects.toThrow(
       "complete_practice",
     );
@@ -284,6 +308,10 @@ it.each([
       checkpoint: {
         retry: false,
         guidance: guide.teacher,
+        practice: [
+          { prompt: guide.step.prompt, answers: [String(guide.step.answer)], outcome: "correct" },
+          { prompt: guide.retry.prompt, answers: [String(guide.retry.answer)], outcome: "correct" },
+        ],
         check: {
           source: guide.source,
           prompt: guide.step.prompt,

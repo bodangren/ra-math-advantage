@@ -1,4 +1,10 @@
-import { checkpoint, lessonStandardList, lessonStandards, recordedCheckpoint } from "./learning";
+import {
+  checkpoint,
+  checkpointPractice,
+  lessonStandardList,
+  lessonStandards,
+  recordedCheckpoint,
+} from "./learning";
 import { internalQuery } from "./_generated/server";
 import type { Id } from "./_generated/dataModel";
 import { v, ConvexError } from "convex/values";
@@ -55,6 +61,20 @@ export const getStudentEvidence = internalQuery({
             standards: lessonStandardList,
             retry: v.boolean(),
             guidance: v.optional(v.string()),
+            practice: v.optional(
+              v.array(
+                v.object({
+                  prompt: v.string(),
+                  answers: v.array(v.string()),
+                  outcome: v.union(
+                    v.literal("hint"),
+                    v.literal("correct"),
+                    v.literal("correct_after_hint"),
+                    v.literal("worked"),
+                  ),
+                }),
+              ),
+            ),
             check: v.optional(
               v.object({
                 source: v.string(),
@@ -141,12 +161,15 @@ export const getStudentEvidence = internalQuery({
             const guide = lesson && checkpoint(lesson.slug, phase, sections, activity);
             if (guide) {
               prompt = activity.props.prompt;
+              const practice =
+                row.score === 0 ? checkpointPractice(guide, row)?.results : undefined;
               detail = {
                 standards: await lessonStandards(ctx, version._id),
                 retry: row.submissionData.attemptNumber > 1,
                 ...(row.score === 0
                   ? {
                       guidance: guide.teacher,
+                      ...(practice?.length ? { practice } : {}),
                       check: {
                         source: guide.source,
                         ...("skillId" in guide && typeof guide.skillId === "string"

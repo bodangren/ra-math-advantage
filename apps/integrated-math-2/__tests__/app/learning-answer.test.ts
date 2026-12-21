@@ -4,7 +4,7 @@ import { ConvexError } from "convex/values";
 import { POST } from "@/app/api/learning/route";
 const { mutate } = vi.hoisted(() => ({ mutate: vi.fn() }));
 vi.mock("@/lib/convex/server", () => ({
-  internal: { learning: { submitAnswer: "submit" } },
+  internal: { learning: { submitAnswer: "submit", submitReview: "review" } },
   fetchInternalMutation: mutate,
 }));
 vi.mock("@/lib/auth/server", () => ({
@@ -51,3 +51,44 @@ it.each(["phase_completed", "replay_conflict"])(
     });
   },
 );
+
+it("submits an optional step as the signed-in student without accepting a client grade", async () => {
+  const current = {
+    phaseId: "p",
+    submissionId: "s",
+    position: 0,
+    prompt: "Find the constant.",
+    answer: "-3",
+  };
+  const send = (override: Record<string, unknown> = {}) =>
+    POST(
+      new Request("http://localhost/api/learning", {
+        method: "POST",
+        body: JSON.stringify({
+          operation: "review",
+          ...current,
+          userId: "other",
+          score: 1,
+          correct: true,
+          ...override,
+        }),
+      }),
+    );
+  mutate.mockClear().mockResolvedValueOnce({ stage: "retry" });
+  const next = await send();
+  expect(next.status).toBe(200);
+  expect(await next.json()).toEqual({ stage: "retry" });
+  expect(mutate).toHaveBeenCalledWith("review", { userId: "student", ...current });
+  for (const bad of [
+    { position: -1 },
+    { position: 1.5 },
+    { position: 4 },
+    { submissionId: "" },
+    { prompt: "" },
+    { answer: "8".repeat(129) },
+  ])
+    expect((await send(bad)).status).toBe(400);
+  expect(mutate).toHaveBeenCalledTimes(1);
+  mutate.mockRejectedValueOnce(new ConvexError("replay_conflict"));
+  expect((await send()).status).toBe(409);
+});
