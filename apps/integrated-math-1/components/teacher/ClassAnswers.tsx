@@ -1,0 +1,125 @@
+import Link from "next/link";
+import type { FunctionReturnType } from "convex/server";
+import type { Id } from "@/convex/_generated/dataModel";
+import { fetchInternalQuery, internal } from "@/lib/convex/server";
+import { lessonPractice } from "@/lib/lesson-practice";
+
+type Answers = NonNullable<FunctionReturnType<typeof internal.student.getClassAnswers>>;
+type Part = Answers["submissions"][number]["parts"][number];
+
+function result(part: Part) {
+  if (part.correct) return part.usedHint ? "Correct after a hint." : "Correct.";
+  if (part.stage === "checkpoint") return "Incorrect.";
+  return part.worked
+    ? "Incorrect after a hint. The app showed the solution."
+    : "Incorrect. The app gave a hint.";
+}
+
+export async function ClassAnswers({
+  assignment,
+  teacherId,
+  cursor,
+}: {
+  assignment: string;
+  teacherId: Id<"profiles">;
+  cursor?: string;
+}) {
+  const page: Answers | null = await fetchInternalQuery(internal.student.getClassAnswers, {
+    teacherId,
+    assignment,
+    cursor,
+  });
+  const lesson = page && lessonPractice(page.slug, { version: 1, title: page.title });
+  if (!page || !lesson) return <p id="answers">These answers are unavailable.</p>;
+
+  const { checkpoint, review } = lesson;
+  const earlier =
+    page.nextCursor &&
+    new URLSearchParams({
+      classId: page.classId,
+      assignment,
+      cursor: page.nextCursor,
+    });
+  return (
+    <section
+      id="answers"
+      aria-labelledby="answers-heading"
+      className="mx-auto mt-8 max-w-3xl space-y-4 text-left [overflow-wrap:anywhere]"
+    >
+      <h2 id="answers-heading" className="font-display text-2xl font-semibold">
+        {page.className} · Saved answers
+      </h2>
+      <Link
+        href={`/curriculum/${page.slug}#practice`}
+        className="inline-block font-semibold underline"
+      >
+        {page.title}
+      </Link>
+      <div className="space-y-2 rounded-panel border p-5">
+        <h3 className="font-display text-xl font-semibold">Checkpoint</h3>
+        <p>{checkpoint.prompt}</p>
+        <p>This practice earns no grade and does not establish mastery of a standard.</p>
+        {page.standards.length > 0 && (
+          <ul className="flex flex-wrap gap-2 text-sm">
+            {page.standards.map(({ code, isPrimary }) => (
+              <li key={code} className="rounded-panel bg-surface px-3 py-1">
+                {isPrimary ? "Main standard" : "Supporting standard"} · {code}
+              </li>
+            ))}
+          </ul>
+        )}
+        <h3 className="pt-2 font-semibold">What to check after an error</h3>
+        <p>{review.teacher}</p>
+        <p>{review.source}</p>
+        {"skillId" in review && typeof review.skillId === "string" && (
+          <details>
+            <summary className="cursor-pointer font-semibold">
+              Find this skill in the high school report
+            </summary>
+            <p>Open Skills. Search for this skill ID.</p>
+            <code className="break-all select-all">{review.skillId}</code>
+          </details>
+        )}
+      </div>
+      {!page.submissions.length && <p>No saved answers on this page.</p>}
+      {page.submissions.map(({ student, attemptNumber, submittedAt, parts }, i) => {
+        const timestamp = new Date(submittedAt).toISOString();
+        return (
+          <article key={`${submittedAt}-${i}`} className="space-y-3 rounded-panel border p-5">
+            <h3 className="font-display text-xl font-semibold">
+              {student} · Attempt {attemptNumber}
+            </h3>
+            <time className="text-sm text-secondary-text" dateTime={timestamp}>
+              {timestamp.slice(0, 16).replace("T", " ")} UTC
+            </time>
+            {parts.map((part, index) => (
+              <div key={index} className="space-y-1">
+                {parts[index - 1]?.stage !== part.stage && (
+                  <>
+                    <h4 className="font-semibold">
+                      {part.stage === "checkpoint"
+                        ? "Checkpoint"
+                        : part.stage === "step"
+                          ? "Earlier step"
+                          : "New problem"}
+                    </h4>
+                    {part.stage !== "checkpoint" && <p>{review[part.stage].prompt}</p>}
+                  </>
+                )}
+                <p>
+                  Student answer <span className="font-mono-num font-semibold">{part.answer}</span>
+                </p>
+                <p>{result(part)}</p>
+              </div>
+            ))}
+          </article>
+        );
+      })}
+      {earlier && (
+        <Link className="btn-secondary" href={`/teacher/dashboard?${earlier}#answers`}>
+          Earlier attempts
+        </Link>
+      )}
+    </section>
+  );
+}

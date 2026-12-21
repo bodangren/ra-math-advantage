@@ -39,6 +39,7 @@ export default defineSchema({
     .index("by_profile", ["profileId"]),
 
   classes: defineTable({
+    joinCode: v.optional(v.string()),
     teacherId: v.id("profiles"),
     name: v.string(),
     description: v.optional(v.string()),
@@ -47,7 +48,10 @@ export default defineSchema({
     metadata: v.optional(v.any()),
     createdAt: v.number(),
     updatedAt: v.number(),
-  }).index("by_teacher", ["teacherId"]),
+  })
+    .index("by_teacher", ["teacherId"])
+    .index("by_teacher_and_archived", ["teacherId", "archived"])
+    .index("by_join_code", ["joinCode"]),
 
   class_enrollments: defineTable({
     classId: v.id("classes"),
@@ -58,7 +62,9 @@ export default defineSchema({
     updatedAt: v.number(),
   })
     .index("by_class", ["classId"])
+    .index("by_class_and_status", ["classId", "status"])
     .index("by_student", ["studentId"])
+    .index("by_student_and_status", ["studentId", "status"])
     .index("by_class_and_student", ["classId", "studentId"]),
 
   class_lessons: defineTable({

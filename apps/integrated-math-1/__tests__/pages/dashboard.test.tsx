@@ -5,6 +5,12 @@ import { cookies } from "next/headers";
 import Dashboard from "@/app/student/dashboard/page";
 import { requireStudentSessionClaims } from "@/lib/auth/server";
 
+import { fetchInternalQuery } from "@/lib/convex/server";
+vi.mock("@/lib/convex/server", () => ({
+  fetchInternalQuery: vi.fn().mockResolvedValue([]),
+  internal: { teacher: { getAssignments: "assignments" } },
+}));
+vi.mock("@/app/student/dashboard/actions", () => ({ joinClass: vi.fn() }));
 const verify = vi.hoisted(() => vi.fn());
 vi.mock("@math-platform/core-auth", () => ({
   SESSION_COOKIE_NAME: "session",
@@ -39,4 +45,23 @@ it("requires a signed-in student", async () => {
   session("student");
   verify.mockResolvedValue(null);
   await expect(async () => Dashboard()).rejects.toThrow("/auth/login?redirect=/student/dashboard");
+});
+
+it("opens a class checkpoint separately from personal practice", async () => {
+  session("student");
+  vi.mocked(fetchInternalQuery).mockResolvedValueOnce([
+    {
+      id: "class",
+      name: "Algebra",
+      assignments: [{ id: "task", slug: "module-3-lesson-2", title: "Equations" }],
+    },
+  ]);
+  render(await Dashboard({ searchParams: Promise.resolve({ join: "joined" }) }));
+  expect(screen.getByLabelText("Class code")).toBeVisible();
+  expect(screen.getByText("You are enrolled in the class.")).toBeVisible();
+  expect(screen.getByRole("link", { name: /3\.2 Equations/ })).toHaveAttribute(
+    "href",
+    "/curriculum/module-3-lesson-2?assignment=task#practice",
+  );
+  expect(fetchInternalQuery).toHaveBeenCalledWith("assignments", { studentId: "user" });
 });

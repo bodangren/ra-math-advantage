@@ -1,25 +1,62 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { FunctionReturnType } from "convex/server";
+import type { internal } from "@/convex/_generated/api";
+
+type Lesson = NonNullable<FunctionReturnType<typeof internal.student.getPublishedLesson>>;
+type SavedPractice = NonNullable<Lesson["practice"]>;
 type FollowUp =
   | { stage: "step"; prompt: string; source: string }
   | { stage: "retry"; prompt: string };
 
-export function LessonPractice({ slug, prompt }: { slug: string; prompt: string }) {
-  const [question, setQuestion] = useState<FollowUp>();
-  const [original, setOriginal] = useState("");
-  const [answer, setAnswer] = useState("");
-  const [feedback, setFeedback] = useState("");
+function followUp(saved?: SavedPractice): FollowUp | undefined {
+  if (saved?.stage === "step")
+    return { stage: "step", prompt: saved.prompt, source: saved.source ?? "" };
+  if (saved?.stage === "retry") return { stage: "retry", prompt: saved.prompt };
+}
+function savedFeedback(saved?: SavedPractice) {
+  return saved?.stage === "return"
+    ? saved.feedback + " Try the checkpoint again."
+    : (saved?.feedback ?? "");
+}
+
+export function LessonPractice({
+  slug,
+  prompt,
+  assignment,
+  initial,
+}: {
+  slug: string;
+  prompt: string;
+  assignment?: string;
+  initial?: SavedPractice;
+}) {
+  const [saved, setSaved] = useState(initial);
+  const [question, setQuestion] = useState<FollowUp | undefined>(() => followUp(initial));
+  const [original, setOriginal] = useState(initial?.original ?? "");
+  const [answer, setAnswer] = useState(initial?.stage === "return" ? initial.original : "");
+  const [feedback, setFeedback] = useState(() => savedFeedback(initial));
   const [usedHint, setUsedHint] = useState(false);
   const [pending, setPending] = useState(false);
-  const [solved, setSolved] = useState(false);
+  const [solved, setSolved] = useState(initial?.stage === "solved");
   const input = useRef<HTMLInputElement>(null);
+  const restart = useRef<HTMLButtonElement>(null);
+  const focusAfterChange = useRef(false);
+  useEffect(() => {
+    if (!focusAfterChange.current) return;
+    focusAfterChange.current = false;
+    if (solved) restart.current?.focus();
+    else {
+      input.current?.focus();
+      input.current?.select();
+    }
+  }, [question, saved, solved]);
   function returnToCheckpoint(message: string) {
     setUsedHint(false);
     setQuestion(undefined);
     setAnswer(original);
     setFeedback(message);
-    input.current?.focus();
-    input.current?.select();
+    focusAfterChange.current = true;
   }
   async function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -34,12 +71,31 @@ export function LessonPractice({ slug, prompt }: { slug: string; prompt: string 
           stage: question?.stage ?? "checkpoint",
           prompt: question?.prompt ?? prompt,
           answer,
-          usedHint: usedHint || undefined,
+          ...(saved
+            ? { assignment, attemptNumber: saved.attemptNumber, position: saved.position }
+            : { usedHint: usedHint || undefined }),
         }),
       });
       const result = await response.json();
       if (!response.ok) {
-        setFeedback(result.error ?? "Could not check your answer. Try again.");
+        setFeedback(
+          response.status === 409
+            ? "Your work changed. Reload the lesson before you continue."
+            : (result.error ?? "Could not check your answer. Try again."),
+        );
+        return;
+      }
+      if (saved) {
+        const next: SavedPractice = result.practice;
+        if (!next) throw Error("Missing practice state");
+        setSaved(next);
+        setOriginal(next.original);
+        setQuestion(followUp(next));
+        setFeedback(savedFeedback(next));
+        focusAfterChange.current = true;
+        if (next.stage === "solved") setSolved(true);
+        else if (next.stage === "return") setAnswer(next.original);
+        else if (next.stage !== question?.stage) setAnswer("");
         return;
       }
       const feedback =
@@ -54,7 +110,7 @@ export function LessonPractice({ slug, prompt }: { slug: string; prompt: string 
         if (!question) setOriginal(answer);
         setQuestion(result.next);
         setAnswer("");
-        input.current?.focus();
+        focusAfterChange.current = true;
       } else if (!question && result.correct) {
         setSolved(true);
       }
@@ -67,7 +123,14 @@ export function LessonPractice({ slug, prompt }: { slug: string; prompt: string 
   return (
     <div className="space-y-4 rounded-xl border border-border bg-background p-5">
       <h3 className="font-display text-xl font-semibold">Checkpoint</h3>
-      <p className="text-sm">This practice does not save a score or change mastery.</p>
+      <p className="text-sm">
+        {saved
+          ? saved.className
+            ? `Class practice · ${saved.className}. Your teacher can see your answers.`
+            : "Personal practice. Only you can see your saved answers."
+          : "This preview does not save your answers."}{" "}
+        This practice does not change your grade or mastery.
+      </p>
       <p id="checkpoint-question" className="leading-7">
         {prompt}
       </p>
@@ -84,6 +147,21 @@ export function LessonPractice({ slug, prompt }: { slug: string; prompt: string 
           </div>
         )}
       </div>
+      {solved && saved && (
+        <button
+          ref={restart}
+          type="button"
+          className="btn-secondary"
+          onClick={() => {
+            focusAfterChange.current = true;
+            setFeedback("");
+            setAnswer("");
+            setSolved(false);
+          }}
+        >
+          Practice again
+        </button>
+      )}
       {!solved && (
         <form onSubmit={submit} className="space-y-3" aria-busy={pending}>
           <label className="block font-medium" htmlFor="practice-answer">

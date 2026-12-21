@@ -22,7 +22,10 @@ export default function LoginPage() {
       await signIn(username, password);
       const lesson = new URLSearchParams(window.location.search).get("redirect");
       router.push(
-        lesson && /^\/curriculum\/module-[1-9]\d*-lesson-[1-9]\d*$/.test(lesson)
+        lesson &&
+          /^\/curriculum\/module-[1-9]\d*-lesson-[1-9]\d*(?:\?assignment=[A-Za-z0-9_-]{1,100})?$/.test(
+            lesson,
+          )
           ? lesson
           : "/student/dashboard",
       );

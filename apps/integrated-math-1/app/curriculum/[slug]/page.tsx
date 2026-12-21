@@ -8,19 +8,37 @@ import type { Id } from "@/convex/_generated/dataModel";
 import { requireServerSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 
-export default async function LessonPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function LessonPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ slug: string }>;
+  searchParams?: Promise<{ assignment?: string | string[] }>;
+}) {
   const { slug } = await params;
   const match = /^module-([1-9]\d*)-lesson-([1-9]\d*)$/.exec(slug);
   if (!match) notFound();
   const [, unit, number] = match;
-  const claims = await requireServerSessionClaims(`/curriculum/${slug}`);
+  const assignment = (await searchParams)?.assignment;
+  if (
+    assignment !== undefined &&
+    (typeof assignment !== "string" || !/^[A-Za-z0-9_-]{1,100}$/.test(assignment))
+  )
+    notFound();
+  const claims = await requireServerSessionClaims(
+    `/curriculum/${slug}${assignment ? "?assignment=" + assignment : ""}`,
+  );
+  if (assignment && claims.role !== "student") notFound();
   const lesson: FunctionReturnType<typeof internal.student.getPublishedLesson> =
     await fetchInternalQuery(internal.student.getPublishedLesson, {
       userId: claims.sub as Id<"profiles">,
       slug,
+      ...(assignment ? { assignment: assignment as Id<"class_lessons"> } : {}),
     });
   if (!lesson) notFound();
   const practice = lessonPractice(slug, lesson);
+  const saved = claims.role === "student" && !lesson.staff ? lesson.practice : undefined;
+  if (assignment && (!practice || !saved?.className)) notFound();
   const showKey = lesson.staff && (claims.role === "teacher" || claims.role === "admin");
   return (
     <article
@@ -183,7 +201,13 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
                   ))}
                 </details>
               )}
-              <LessonPractice key={slug} slug={slug} prompt={practice.checkpoint.prompt} />
+              <LessonPractice
+                key={`${claims.sub}:${slug}:${assignment ?? ""}`}
+                slug={slug}
+                prompt={practice.checkpoint.prompt}
+                assignment={assignment}
+                initial={saved}
+              />
             </section>
           )}
           <a

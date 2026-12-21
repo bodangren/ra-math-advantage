@@ -8,6 +8,7 @@ type Row = Record<string, unknown>;
 function setup(role = "student") {
   const identity = { username: "reader", role, organizationId: "school" };
   const rows: Record<string, Row[]> = {
+    activities: [],
     profiles: [{ _id: "user", ...identity }],
     auth_credentials: [{ profileId: "user", ...identity, isActive: true }],
     lessons: [{ _id: "lesson", slug, title: "Original title" }],

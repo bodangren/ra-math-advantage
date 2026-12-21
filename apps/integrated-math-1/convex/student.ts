@@ -1,5 +1,8 @@
-import { internalQuery } from "./_generated/server";
-import { v } from "convex/values";
+import type { Doc, Id } from "./_generated/dataModel";
+import { numericAnswer, practiceSubmissionEnvelopeSchema } from "@math-platform/practice-core";
+import { lessonPractice } from "../lib/lesson-practice";
+import { internalQuery, internalMutation, type QueryCtx } from "./_generated/server";
+import { v, ConvexError, type Infer } from "convex/values";
 import { activeProfile } from "./auth";
 import inventory from "./seed/standards_inventory.json";
 
@@ -39,14 +42,416 @@ const commonCore = new Set(
   inventory.filter((row) => row.framework === "CCSS-M").map((row) => row.code),
 );
 
+export async function publishedLesson(ctx: QueryCtx, slug: string) {
+  if (!/^module-[1-9]\d*-lesson-[1-9]\d*$/.test(slug)) return null;
+
+  const lessons = await ctx.db
+    .query("lessons")
+    .withIndex("by_slug", (q) => q.eq("slug", slug))
+    .take(2);
+  if (lessons.length !== 1) return null;
+  const versions = await ctx.db
+    .query("lesson_versions")
+    .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lessons[0]._id))
+    .order("desc")
+    .take(65);
+  const [published, previous] = versions.filter((row) => row.status === "published");
+  if (
+    versions.length > 64 ||
+    !published?.title?.trim() ||
+    !Number.isSafeInteger(published.version) ||
+    published.version < 1 ||
+    previous?.version === published.version
+  )
+    return null;
+
+  return { lesson: lessons[0], published };
+}
+
+async function lessonNotes(ctx: QueryCtx, published: Doc<"lesson_versions">) {
+  const phases = await ctx.db
+    .query("phase_versions")
+    .withIndex("by_lesson_version_and_phase", (q) => q.eq("lessonVersionId", published._id))
+    .take(33);
+  if (phases.length > 32) return null;
+  const notes = [];
+  let previousPhase = 0;
+  for (const phase of phases) {
+    if (!Number.isSafeInteger(phase.phaseNumber) || phase.phaseNumber <= previousPhase) return null;
+    previousPhase = phase.phaseNumber;
+    const rows = await ctx.db
+      .query("phase_sections")
+      .withIndex("by_phase_version_and_sequence", (q) => q.eq("phaseVersionId", phase._id))
+      .take(33);
+    if (rows.length > 32) return null;
+    const sections: string[] = [];
+    let previousSection = 0;
+    for (const row of rows) {
+      if (!Number.isSafeInteger(row.sequenceOrder) || row.sequenceOrder <= previousSection)
+        return null;
+      previousSection = row.sequenceOrder;
+      if (row.sectionType !== "text") continue;
+      const markdown: unknown = row.content?.markdown;
+      if (typeof markdown !== "string") continue;
+      // The source worksheets include editorial notes after the exercise text.
+      const lessonText = markdown
+        .split(/^## Review Notes[ \t]*$/m, 1)[0]
+        .replace(/^> Review Note:[^\n]*\n?/gm, "")
+        .trim();
+      if (lessonText) sections.push(lessonText);
+    }
+    if (sections.length)
+      notes.push({ phaseNumber: phase.phaseNumber, title: phase.title ?? "", sections });
+  }
+  if (!notes.length) return null;
+
+  return notes;
+}
+async function lessonStandards(ctx: QueryCtx, published: Doc<"lesson_versions">, slug: string) {
+  const links = await ctx.db
+    .query("lesson_standards")
+    .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", published._id))
+    .take(33);
+  if (links.length > 32) return null;
+  // A saved link can predate a correction. Never infer a missing link or promote support.
+  const allowed =
+    published.version === 1 ? firstEdition.filter((link) => link.lessonSlug === slug) : undefined;
+  const standards = [];
+  const codes = new Set<string>();
+  for (const link of links) {
+    const standard = await ctx.db.get(link.standardId);
+    if (standard?.isActive !== true || !commonCore.has(standard.code)) continue;
+    if (codes.has(standard.code)) return null;
+    codes.add(standard.code);
+    const current = allowed?.find((item) => item.standardCode === standard.code);
+    if (allowed && !current) continue;
+    standards.push({
+      code: standard.code,
+      description: standard.description,
+      isPrimary: link.isPrimary && current?.isPrimary !== false,
+    });
+  }
+  standards.sort(
+    (a, b) => Number(b.isPrimary) - Number(a.isPrimary) || a.code.localeCompare(b.code),
+  );
+  return standards;
+}
+
+const questionStage = v.union(v.literal("checkpoint"), v.literal("step"), v.literal("retry"));
+const stateValidator = v.object({
+  attemptNumber: v.number(),
+  position: v.number(),
+  original: v.string(),
+  prompt: v.string(),
+  feedback: v.string(),
+  stage: v.union(questionStage, v.literal("solved"), v.literal("return")),
+  source: v.optional(v.string()),
+  className: v.optional(v.string()),
+});
+const resultPart = v.object({
+  stage: questionStage,
+  answer: v.string(),
+  correct: v.boolean(),
+  usedHint: v.boolean(),
+  worked: v.boolean(),
+});
+type State = Infer<typeof stateValidator>;
+type Part = Infer<typeof resultPart>;
+type Item = NonNullable<ReturnType<typeof lessonPractice>>;
+
+async function membership(
+  ctx: QueryCtx,
+  student: Doc<"profiles">,
+  room: Doc<"classes">,
+  assignedAt: number,
+) {
+  if (student.role !== "student") return null;
+  const rows = await ctx.db
+    .query("class_enrollments")
+    .withIndex("by_class_and_student", (q) =>
+      q.eq("classId", room._id).eq("studentId", student._id),
+    )
+    .take(2);
+  if (
+    rows.length !== 1 ||
+    rows[0].status !== "active" ||
+    !Number.isFinite(rows[0].enrolledAt) ||
+    !Number.isFinite(assignedAt)
+  )
+    return null;
+  return Math.max(assignedAt, rows[0].enrolledAt);
+}
+
+// One activity per published edition and assignment. Personal practice never shares a class activity.
+async function findActivity(ctx: QueryCtx, versionId: Id<"lesson_versions">, assignment?: string) {
+  const stableActivityId = "im1.lesson-check." + versionId + "." + (assignment ?? "personal");
+  const rows = await ctx.db
+    .query("activities")
+    .withIndex("by_stable_activity_id", (q) => q.eq("stableActivityId", stableActivityId))
+    .take(2);
+  const activity = rows[0];
+  if (
+    rows.length > 1 ||
+    (activity &&
+      (activity.componentKey !== "im1-lesson-check" ||
+        activity.masteryNodeId !== undefined ||
+        activity.srsEligible ||
+        activity.approval?.status === "approved"))
+  )
+    return null;
+  return { stableActivityId, activity };
+}
+
+async function practiceScope(
+  ctx: QueryCtx,
+  student: Doc<"profiles">,
+  lesson: Doc<"lessons">,
+  published: Doc<"lesson_versions">,
+  assignment?: string,
+) {
+  let start = 0;
+  let className: string | undefined;
+  if (assignment !== undefined) {
+    const id = ctx.db.normalizeId("class_lessons", assignment);
+    const target = id && (await ctx.db.get(id));
+    if (!target || target._id !== assignment || target.lessonId !== lesson._id) return null;
+    const room = await ctx.db.get(target.classId);
+    if (!room || room.archived) return null;
+    const teacher = await activeProfile(ctx, room.teacherId);
+    if (!teacher || teacher.role === "student" || teacher.organizationId !== student.organizationId)
+      return null;
+    const since = await membership(ctx, student, room, target.assignedAt);
+    if (since === null || since > Date.now()) return null;
+    start = since;
+    className = room.name;
+  }
+  const match = await findActivity(ctx, published._id, assignment);
+  if (!match) return null;
+  const { activity } = match;
+  const row = activity
+    ? await ctx.db
+        .query("activity_submissions")
+        .withIndex("by_user_and_activity", (q) =>
+          q.eq("userId", student._id).eq("activityId", activity._id),
+        )
+        .order("desc")
+        .first()
+    : null;
+  return { ...match, className, row: row && row.submittedAt >= start ? row : null };
+}
+
+function initialState(item: Item): State {
+  return {
+    attemptNumber: 0,
+    position: 0,
+    stage: "checkpoint",
+    original: "",
+    feedback: "",
+    prompt: item.checkpoint.prompt,
+  };
+}
+
+// Recompute each answer and the amount of help from the actual sequence.
+function advance(item: Item, state: State, answer: string, previous?: Part): Part | null {
+  const stage = state.stage;
+  const value = numericAnswer(answer);
+  if (stage === "solved" || stage === "return" || value === undefined || answer.length > 128)
+    return null;
+  const task = stage === "checkpoint" ? item.checkpoint : item.review[stage];
+  const correct = Math.abs(value - task.answer) <= 1e-9;
+  const usedHint = stage !== "checkpoint" && previous?.stage === stage;
+  const worked = usedHint && !correct;
+  state.position++;
+  if (stage === "checkpoint") {
+    state.original = answer;
+    state.stage = correct ? "solved" : "step";
+    state.feedback = correct ? task.explanation : item.review.title;
+    if (!correct) {
+      state.prompt = item.review.step.prompt;
+      state.source = item.review.source;
+    }
+  } else if (!correct && !usedHint) {
+    state.feedback = item.review[stage].hint;
+  } else {
+    delete state.source;
+    state.feedback = (worked ? "Worked step. " : "") + task.explanation;
+    state.stage = stage === "step" ? "retry" : "return";
+    state.prompt = stage === "step" ? item.review.retry.prompt : item.checkpoint.prompt;
+  }
+  return { stage, answer, correct, usedHint, worked };
+}
+
+function verifiedAttempt(item: Item, row: Doc<"activity_submissions">) {
+  const parsed = practiceSubmissionEnvelopeSchema.safeParse(row.submissionData);
+  if (
+    !parsed.success ||
+    row.score !== undefined ||
+    row.maxScore !== undefined ||
+    !Number.isSafeInteger(row.submittedAt) ||
+    row.submittedAt < 0 ||
+    row.submittedAt > 8640000000000000
+  )
+    return null;
+  const data = parsed.data;
+  if (
+    data.activityId !== String(row.activityId) ||
+    data.mode !== "guided_practice" ||
+    data.status !== "submitted" ||
+    data.attemptNumber !== row.attemptOrdinal ||
+    data.submittedAt !== new Date(row.submittedAt).toISOString() ||
+    data.parts.length < 1 ||
+    data.parts.length > 5
+  )
+    return null;
+  const state = initialState(item);
+  state.attemptNumber = data.attemptNumber;
+  const parts: Part[] = [];
+  for (const part of data.parts) {
+    if (
+      typeof part.rawAnswer !== "string" ||
+      part.partId !== state.stage + state.position ||
+      part.rawAnswer !== data.answers[part.partId] ||
+      data.artifact?.[part.partId] !== state.prompt
+    )
+      return null;
+    const result = advance(item, state, part.rawAnswer, parts.at(-1));
+    if (
+      !result ||
+      result.correct !== part.isCorrect ||
+      part.hintsUsed !== Number(result.usedHint) ||
+      part.revealStepsSeen !== Number(result.worked)
+    )
+      return null;
+    parts.push(result);
+  }
+  return { state, data, parts };
+}
+
+type Scope = NonNullable<Awaited<ReturnType<typeof practiceScope>>>;
+function resume(item: Item, scope: Scope) {
+  const state = scope.row && verifiedAttempt(item, scope.row)?.state;
+  const result = state || initialState(item);
+  if (scope.className !== undefined) result.className = scope.className;
+  return result;
+}
+
+export const submitLessonPractice = internalMutation({
+  args: {
+    userId: v.id("profiles"),
+    slug: v.string(),
+    assignment: v.optional(v.string()),
+    stage: questionStage,
+    prompt: v.string(),
+    answer: v.string(),
+    position: v.number(),
+    attemptNumber: v.number(),
+  },
+  returns: stateValidator,
+  handler: async (ctx, args): Promise<State> => {
+    const { userId, slug, assignment, stage, prompt, answer, attemptNumber, position } = args;
+    if (
+      answer.length > 128 ||
+      numericAnswer(answer) === undefined ||
+      !Number.isSafeInteger(attemptNumber) ||
+      attemptNumber < 0 ||
+      !Number.isInteger(position) ||
+      position < 0 ||
+      position > 5
+    )
+      throw new ConvexError("invalid");
+    const student = await activeProfile(ctx, userId);
+    const record = await publishedLesson(ctx, slug);
+    if (!student || student.role !== "student" || !record) throw new ConvexError("unavailable");
+    const { lesson, published } = record;
+    const item = lessonPractice(slug, { title: published.title!, version: published.version });
+    if (!item || !(await lessonNotes(ctx, published))) throw new ConvexError("unavailable");
+    const scope = await practiceScope(ctx, student, lesson, published, assignment);
+    if (!scope) throw new ConvexError("unavailable");
+    const prior = scope.row && verifiedAttempt(item, scope.row);
+    const state = prior?.state ?? initialState(item);
+    if (scope.className !== undefined) state.className = scope.className;
+    const checkpoint = stage === "checkpoint";
+    // An exact replay returns the saved state without consuming a second try.
+    if (state.attemptNumber !== attemptNumber || state.position !== position) {
+      const seen = checkpoint ? 0 : position;
+      const part = prior?.parts[seen];
+      if (
+        part &&
+        state.attemptNumber === attemptNumber + Number(checkpoint) &&
+        part.stage === stage &&
+        part.answer === answer &&
+        prior?.data.artifact?.[stage + seen] === prompt
+      )
+        return state;
+      throw new ConvexError("stale");
+    }
+    if (checkpoint) {
+      Object.assign(state, initialState(item), { attemptNumber: attemptNumber + 1 });
+      delete state.source;
+    }
+    if (state.stage !== stage || state.prompt !== prompt) throw new ConvexError("stale");
+    const partId = stage + state.position;
+    const result = advance(item, state, answer, prior?.parts.at(-1));
+    if (!result) throw new ConvexError("invalid");
+    const now = Date.now();
+    const activityId =
+      scope.activity?._id ??
+      (await ctx.db.insert("activities", {
+        componentKey: "im1-lesson-check",
+        displayName: item.title,
+        stableActivityId: scope.stableActivityId,
+        props: {},
+        srsEligible: false,
+        createdAt: now,
+        updatedAt: now,
+      }));
+    const previous = checkpoint ? undefined : prior?.data;
+    const submissionData = {
+      contractVersion: "practice.v1",
+      mode: "guided_practice",
+      status: "submitted",
+      activityId,
+      attemptNumber: state.attemptNumber,
+      submittedAt: previous?.submittedAt ?? new Date(now).toISOString(),
+      answers: { ...previous?.answers, [partId]: answer },
+      artifact: { ...previous?.artifact, [partId]: prompt },
+      parts: [
+        ...(previous?.parts ?? []),
+        {
+          partId,
+          rawAnswer: answer,
+          isCorrect: result.correct,
+          hintsUsed: Number(result.usedHint),
+          revealStepsSeen: Number(result.worked),
+        },
+      ],
+    };
+    if (checkpoint) {
+      await ctx.db.insert("activity_submissions", {
+        userId,
+        activityId,
+        attemptOrdinal: state.attemptNumber,
+        submissionData,
+        submittedAt: now,
+        createdAt: now,
+        updatedAt: now,
+      });
+    } else {
+      if (!scope.row || !prior) throw new ConvexError("stale");
+      await ctx.db.patch(scope.row._id, { submissionData, updatedAt: now });
+    }
+    return state;
+  },
+});
 export const getPublishedLesson = internalQuery({
-  args: { userId: v.id("profiles"), slug: v.string() },
+  args: { userId: v.id("profiles"), slug: v.string(), assignment: v.optional(v.string()) },
   returns: v.union(
     v.null(),
     v.object({
       title: v.string(),
       version: v.number(),
       staff: v.boolean(),
+      practice: v.optional(stateValidator),
       phases: v.array(
         v.object({ phaseNumber: v.number(), title: v.string(), sections: v.array(v.string()) }),
       ),
@@ -55,100 +460,29 @@ export const getPublishedLesson = internalQuery({
       ),
     }),
   ),
-  handler: async (ctx, { userId, slug }) => {
-    if (!/^module-[1-9]\d*-lesson-[1-9]\d*$/.test(slug)) return null;
+  handler: async (ctx, { userId, slug, assignment }) => {
     const profile = await activeProfile(ctx, userId);
     if (!profile) return null;
-
-    const lessons = await ctx.db
-      .query("lessons")
-      .withIndex("by_slug", (q) => q.eq("slug", slug))
-      .take(2);
-    if (lessons.length !== 1) return null;
-    const versions = await ctx.db
-      .query("lesson_versions")
-      .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lessons[0]._id))
-      .order("desc")
-      .take(65);
-    const [published, previous] = versions.filter((row) => row.status === "published");
-    if (
-      versions.length > 64 ||
-      !published?.title?.trim() ||
-      !Number.isSafeInteger(published.version) ||
-      published.version < 1 ||
-      previous?.version === published.version
-    )
-      return null;
-
-    const phases = await ctx.db
-      .query("phase_versions")
-      .withIndex("by_lesson_version_and_phase", (q) => q.eq("lessonVersionId", published._id))
-      .take(33);
-    if (phases.length > 32) return null;
-    const notes = [];
-    let previousPhase = 0;
-    for (const phase of phases) {
-      if (!Number.isSafeInteger(phase.phaseNumber) || phase.phaseNumber <= previousPhase)
-        return null;
-      previousPhase = phase.phaseNumber;
-      const rows = await ctx.db
-        .query("phase_sections")
-        .withIndex("by_phase_version_and_sequence", (q) => q.eq("phaseVersionId", phase._id))
-        .take(33);
-      if (rows.length > 32) return null;
-      const sections: string[] = [];
-      let previousSection = 0;
-      for (const row of rows) {
-        if (!Number.isSafeInteger(row.sequenceOrder) || row.sequenceOrder <= previousSection)
-          return null;
-        previousSection = row.sequenceOrder;
-        if (row.sectionType !== "text") continue;
-        const markdown: unknown = row.content?.markdown;
-        if (typeof markdown !== "string") continue;
-        // The source worksheets include editorial notes after the exercise text.
-        const lessonText = markdown
-          .split(/^## Review Notes[ \t]*$/m, 1)[0]
-          .replace(/^> Review Note:[^\n]*\n?/gm, "")
-          .trim();
-        if (lessonText) sections.push(lessonText);
-      }
-      if (sections.length)
-        notes.push({ phaseNumber: phase.phaseNumber, title: phase.title ?? "", sections });
-    }
-    if (!notes.length) return null;
-
-    const links = await ctx.db
-      .query("lesson_standards")
-      .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", published._id))
-      .take(33);
-    if (links.length > 32) return null;
-    // A saved link can predate a correction. Never infer a missing link or promote support.
-    const allowed =
-      published.version === 1 ? firstEdition.filter((link) => link.lessonSlug === slug) : undefined;
-    const standards = [];
-    const codes = new Set<string>();
-    for (const link of links) {
-      const standard = await ctx.db.get(link.standardId);
-      if (standard?.isActive !== true || !commonCore.has(standard.code)) continue;
-      if (codes.has(standard.code)) return null;
-      codes.add(standard.code);
-      const current = allowed?.find((item) => item.standardCode === standard.code);
-      if (allowed && !current) continue;
-      standards.push({
-        code: standard.code,
-        description: standard.description,
-        isPrimary: link.isPrimary && current?.isPrimary !== false,
-      });
-    }
-    standards.sort(
-      (a, b) => Number(b.isPrimary) - Number(a.isPrimary) || a.code.localeCompare(b.code),
-    );
+    const record = await publishedLesson(ctx, slug);
+    if (!record) return null;
+    const { lesson, published } = record;
+    const phases = await lessonNotes(ctx, published);
+    const standards = await lessonStandards(ctx, published, slug);
+    if (!phases || !standards) return null;
+    const staff = profile.role !== "student";
+    const item = lessonPractice(slug, { title: published.title!, version: published.version });
+    if (assignment !== undefined && (!item || staff)) return null;
+    const scope =
+      !staff && item ? await practiceScope(ctx, profile, lesson, published, assignment) : null;
+    if (assignment !== undefined && !scope) return null;
+    const practice = item && scope ? resume(item, scope) : undefined;
     return {
-      title: published.title,
+      title: published.title!,
       version: published.version,
-      staff: profile.role === "teacher" || profile.role === "admin",
-      phases: notes,
+      staff,
+      phases,
       standards,
+      ...(practice ? { practice } : {}),
     };
   },
 });
@@ -158,5 +492,82 @@ export const getDashboardData = internalQuery({
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   handler: async (_ctx, _args) => {
     return [];
+  },
+});
+
+export const getClassAnswers = internalQuery({
+  args: { teacherId: v.id("profiles"), assignment: v.string(), cursor: v.optional(v.string()) },
+  returns: v.union(
+    v.null(),
+    v.object({
+      classId: v.id("classes"),
+      className: v.string(),
+      slug: v.string(),
+      title: v.string(),
+      nextCursor: v.union(v.string(), v.null()),
+      standards: v.array(v.object({ code: v.string(), isPrimary: v.boolean() })),
+      submissions: v.array(
+        v.object({
+          student: v.string(),
+          attemptNumber: v.number(),
+          submittedAt: v.number(),
+          parts: v.array(resultPart),
+        }),
+      ),
+    }),
+  ),
+  handler: async (ctx, { teacherId, assignment, cursor }) => {
+    const teacher = await activeProfile(ctx, teacherId);
+    if (!teacher || teacher.role === "student") return null;
+    const id = ctx.db.normalizeId("class_lessons", assignment);
+    const target = id && (await ctx.db.get(id));
+    if (!target || target._id !== assignment) return null;
+    const room = await ctx.db.get(target.classId);
+    if (!room || room.archived || room.teacherId !== teacherId) return null;
+    const lesson = await ctx.db.get(target.lessonId);
+    const record = lesson && (await publishedLesson(ctx, lesson.slug));
+    if (!lesson || !record || record.lesson._id !== target.lessonId) return null;
+    const { published } = record;
+    const item = lessonPractice(lesson.slug, {
+      title: published.title!,
+      version: published.version,
+    });
+    if (!item || !(await lessonNotes(ctx, published))) return null;
+    const standards = await lessonStandards(ctx, published, lesson.slug);
+    if (!standards) return null;
+    const match = await findActivity(ctx, published._id, assignment);
+    if (!match) return null;
+    const { activity } = match;
+    const page =
+      activity &&
+      (await ctx.db
+        .query("activity_submissions")
+        .withIndex("by_activity", (q) => q.eq("activityId", activity._id))
+        .order("desc")
+        .paginate({ numItems: 20, cursor: cursor ?? null }));
+    const submissions = [];
+    for (const row of page?.page ?? []) {
+      const student = await activeProfile(ctx, row.userId);
+      if (!student || student.organizationId !== teacher.organizationId) continue;
+      const since = await membership(ctx, student, room, target.assignedAt);
+      if (since === null || row.submittedAt < since) continue;
+      const attempt = verifiedAttempt(item, row);
+      if (attempt)
+        submissions.push({
+          student: student.displayName ?? student.username,
+          attemptNumber: attempt.state.attemptNumber,
+          submittedAt: row.submittedAt,
+          parts: attempt.parts,
+        });
+    }
+    return {
+      classId: room._id,
+      className: room.name,
+      slug: lesson.slug,
+      title: item.title,
+      standards: standards.map(({ code, isPrimary }) => ({ code, isPrimary })),
+      submissions,
+      nextCursor: page && !page.isDone ? page.continueCursor : null,
+    };
   },
 });

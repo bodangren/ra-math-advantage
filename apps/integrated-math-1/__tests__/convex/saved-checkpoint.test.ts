@@ -1,0 +1,315 @@
+// @vitest-environment node
+import { it, expect } from "vitest";
+import { practiceSubmissionEnvelopeSchema } from "@math-platform/practice-core";
+import { database, invoke } from "../helpers/database";
+import { getPublishedLesson, submitLessonPractice, getClassAnswers } from "../../convex/student";
+import items from "../../curriculum/lesson-practice.json";
+
+type State = {
+  attemptNumber: number;
+  position: number;
+  stage: string;
+  prompt: string;
+  original: string;
+  feedback: string;
+};
+async function setup(slug: keyof typeof items = "module-1-lesson-1") {
+  const { db, ctx, tables } = database();
+  const account = async (username: string, role = "student", organizationId = "school") => {
+    const data = { username, role, organizationId };
+    const profileId = await db.insert("profiles", data);
+    await db.insert("auth_credentials", { profileId, ...data, isActive: true });
+    return profileId;
+  };
+  const teacherId = await account("Teacher", "teacher"),
+    userId = await account("Student");
+  const item = items[slug];
+  const classId = await db.insert("classes", { name: "Geometry", archived: false, teacherId });
+  const enrollment = await db.insert("class_enrollments", {
+    classId,
+    studentId: userId,
+    status: "active",
+    enrolledAt: 1,
+  });
+  const lessonId = await db.insert("lessons", { slug });
+  const assignment = await db.insert("class_lessons", { lessonId, classId, assignedAt: 2 });
+  const lessonVersionId = await db.insert("lesson_versions", {
+    lessonId,
+    status: "published",
+    version: 1,
+    title: item.title,
+  });
+  const phaseVersionId = await db.insert("phase_versions", { lessonVersionId, phaseNumber: 1 });
+  await db.insert("phase_sections", {
+    phaseVersionId,
+    sectionType: "text",
+    sequenceOrder: 1,
+    content: { markdown: "Lesson notes" },
+  });
+  const read = (extra = {}) =>
+    invoke<unknown, { practice?: State } | null>(getPublishedLesson, ctx, {
+      userId,
+      slug,
+      assignment,
+      ...extra,
+    });
+  const list = (extra = {}) =>
+    invoke<unknown, { submissions: unknown[]; nextCursor: string | null } | null>(
+      getClassAnswers,
+      ctx,
+      { teacherId, assignment, ...extra },
+    );
+  const save = (state: State, answer: string, extra = {}) =>
+    invoke<unknown, State>(submitLessonPractice, ctx, {
+      userId,
+      slug,
+      assignment,
+      stage: state.stage === "return" || state.stage === "solved" ? "checkpoint" : state.stage,
+      position: state.position,
+      attemptNumber: state.attemptNumber,
+      prompt: state.prompt,
+      answer,
+      ...extra,
+    });
+  const start = {
+    stage: "checkpoint",
+    attemptNumber: 0,
+    position: 0,
+    prompt: item.checkpoint.prompt,
+    feedback: "",
+    original: "",
+  };
+  return {
+    db,
+    ctx,
+    tables,
+    account,
+    teacherId,
+    userId,
+    item,
+    classId,
+    enrollment,
+    assignment,
+    lessonId,
+    lessonVersionId,
+    read,
+    list,
+    save,
+    start,
+  };
+}
+it("restores a miss, two hint paths, a return and a correction in each of the 93 published lessons", async () => {
+  const slugs = Object.keys(items) as (keyof typeof items)[];
+  expect(slugs).toHaveLength(93);
+  for (const slug of slugs) {
+    const t = await setup(slug);
+    const { checkpoint, review } = t.item;
+    expect((await t.read())?.practice, slug).toEqual({ ...t.start, className: "Geometry" });
+    expect((await t.list())?.submissions).toEqual([]);
+    const miss = await t.save(t.start, "9999999");
+    expect(miss).toMatchObject({
+      attemptNumber: 1,
+      position: 1,
+      stage: "step",
+      original: "9999999",
+      feedback: review.title,
+      source: review.source,
+      prompt: review.step.prompt,
+    });
+    expect(miss).not.toHaveProperty("answer");
+    expect(miss).not.toHaveProperty("teacher");
+    expect(await t.save(t.start, "9999999")).toEqual(miss);
+    const first = await t.save(miss, "8888888");
+    expect(first).toMatchObject({ position: 2, stage: "step", feedback: review.step.hint });
+    expect((await t.read())?.practice).toEqual(first);
+    expect(await t.save(miss, "8888888")).toEqual(first);
+    const next = await t.save(first, String(review.step.answer));
+    expect(next).toMatchObject({
+      stage: "retry",
+      prompt: review.retry.prompt,
+      feedback: review.step.explanation,
+      position: 3,
+    });
+    expect((await t.read())?.practice).toEqual(next);
+    const second = await t.save(next, "8888888");
+    expect(second).toMatchObject({ stage: "retry", feedback: review.retry.hint, position: 4 });
+    const done = await t.save(second, "7777777");
+    expect(done).toMatchObject({
+      stage: "return",
+      prompt: checkpoint.prompt,
+      feedback: "Worked step. " + review.retry.explanation,
+      position: 5,
+    });
+    expect((await t.read())?.practice).toEqual(done);
+    const corrected = await t.save(done, String(checkpoint.answer));
+    expect(corrected).toMatchObject({
+      attemptNumber: 2,
+      position: 1,
+      stage: "solved",
+      feedback: checkpoint.explanation,
+    });
+    expect((await t.read())?.practice).toEqual(corrected);
+    expect(await t.save(done, String(checkpoint.answer))).toEqual(corrected);
+    expect((await t.list())?.submissions).toMatchObject([
+      {
+        student: "Student",
+        attemptNumber: 2,
+        parts: [{ stage: "checkpoint", correct: true, answer: String(checkpoint.answer) }],
+      },
+      {
+        attemptNumber: 1,
+        parts: [
+          { stage: "checkpoint", correct: false },
+          { stage: "step", usedHint: false, correct: false },
+          { stage: "step", usedHint: true, correct: true },
+          { stage: "retry", usedHint: false, correct: false },
+          { stage: "retry", worked: true, correct: false },
+        ],
+      },
+    ]);
+    expect(t.tables.activity_submissions).toHaveLength(2);
+    for (const row of t.tables.activity_submissions) {
+      expect(row.score).toBeUndefined();
+      expect(practiceSubmissionEnvelopeSchema.parse(row.submissionData)).toMatchObject({
+        mode: "guided_practice",
+        status: "submitted",
+        activityId: row.activityId,
+      });
+    }
+    for (const table of [
+      "learning_evidence",
+      "student_progress",
+      "student_competency",
+      "srs_cards",
+      "srs_review_log",
+    ])
+      expect(t.tables[table] ?? []).toHaveLength(0);
+  }
+});
+it("keeps personal practice separate, allows a direct retry and resists stale updates", async () => {
+  const t = await setup();
+  const personal = { assignment: undefined };
+  const solved = await t.save(t.start, "94/2", personal);
+  expect((await t.read(personal))?.practice).toEqual(solved);
+  expect(solved).not.toHaveProperty("className");
+  expect((await t.read())?.practice).toMatchObject(t.start);
+  expect((await t.list())?.submissions).toEqual([]);
+  const miss = await t.save(t.start, "2");
+  const again = await t.save(miss, "47", { stage: "checkpoint", prompt: t.item.checkpoint.prompt });
+  expect(again.stage).toBe("solved");
+  await expect(t.save(miss, "2")).rejects.toThrow("stale");
+  await expect(t.save(t.start, "1")).rejects.toThrow("stale");
+  const later = await t.save(again, "1");
+  expect(later).toMatchObject({ attemptNumber: 3, stage: "step" });
+  const retry = await t.save(later, String(t.item.review.step.answer));
+  expect(retry).toMatchObject({ stage: "retry", position: 2 });
+  expect(await t.save(retry, String(t.item.review.retry.answer))).toMatchObject({
+    stage: "return",
+    feedback: t.item.review.retry.explanation,
+  });
+  expect((await t.list())?.submissions).toHaveLength(3);
+  expect((await t.read(personal))?.practice).toEqual(solved);
+});
+it("checks the actual prompt, stage and learner before every write", async () => {
+  const t = await setup();
+  for (const bad of ["", "2/0", "a", "5".repeat(129)])
+    await expect(t.save(t.start, bad)).rejects.toThrow("invalid");
+  for (const bad of [
+    { stage: "step", prompt: t.item.review.step.prompt },
+    { stage: "retry", prompt: t.item.review.retry.prompt },
+    { position: 2 },
+    { attemptNumber: -1 },
+    { position: -1 },
+    { position: 0.1 },
+    { prompt: "other" },
+    { userId: t.teacherId },
+    { assignment: "bogus" },
+  ])
+    await expect(t.save(t.start, "47", bad)).rejects.toThrow();
+  expect(t.tables.activity_submissions ?? []).toHaveLength(0);
+  const miss = await t.save(t.start, "3");
+  await expect(
+    t.save(miss, "7", { stage: "retry", prompt: t.item.review.retry.prompt }),
+  ).rejects.toThrow();
+  const hint = await t.save(miss, "8888888");
+  await expect(t.save(miss, "4")).rejects.toThrow("stale");
+  const retry = await t.save(hint, "8888888");
+  expect(retry.feedback).toEqual("Worked step. " + t.item.review.step.explanation);
+  const other = await t.account("Other");
+  expect(await t.read({ userId: other })).toBeNull();
+  await expect(t.save(retry, "3", { userId: other })).rejects.toThrow();
+  expect(await t.list({ teacherId: other })).toBeNull();
+  expect(await t.list({ teacherId: await t.account("Other teacher", "teacher") })).toBeNull();
+  expect(await t.list({ assignment: "bad" })).toBeNull();
+});
+it.each([
+  "archived",
+  "withdrawn",
+  "inactive",
+  "teacher",
+  "organization",
+  "another lesson",
+  "version",
+  "title",
+])("revokes reads and writes on %s changes", async (change) => {
+  const t = await setup();
+  const miss = await t.save(t.start, "5");
+  if (change === "archived") await t.db.patch(t.classId, { archived: true });
+  if (change === "withdrawn") await t.db.patch(t.enrollment, { status: "withdrawn" });
+  if (change === "inactive") t.tables.auth_credentials[1].isActive = false;
+  if (change === "teacher") t.tables.auth_credentials[0].isActive = false;
+  if (change === "organization")
+    for (const row of [t.tables.auth_credentials[1], t.tables.profiles[1]])
+      row.organizationId = "different";
+  if (change === "another lesson") await t.db.patch(t.assignment, { lessonId: "different" });
+  if (change === "version") await t.db.patch(t.lessonVersionId, { status: "archived" });
+  if (change === "title") await t.db.patch(t.lessonVersionId, { title: "Changed" });
+  expect(await t.read()).toBeNull();
+  expect((await t.list())?.submissions ?? []).toEqual([]);
+  await expect(t.save(miss, "7")).rejects.toThrow();
+});
+it("does not use conflicting records or answers from before enrollment", async () => {
+  const t = await setup();
+  await t.save(t.start, "5");
+  const row = t.tables.activity_submissions[0];
+  const data = row.submissionData as { parts: { isCorrect: boolean }[] };
+  data.parts[0].isCorrect = true;
+  expect((await t.list())?.submissions).toEqual([]);
+  expect((await t.read())?.practice?.stage).not.toBe("step");
+  data.parts[0].isCorrect = false;
+  await t.db.patch(t.enrollment, { enrolledAt: Number(row.submittedAt) + 10000 });
+  expect((await t.list())?.submissions).toEqual([]);
+  expect((await t.read())?.practice?.stage).not.toBe("step");
+});
+it("pages class answers in reverse order and excludes another class and another student's private work", async () => {
+  const t = await setup();
+  const classId = await t.db.insert("classes", {
+    teacherId: t.teacherId,
+    archived: false,
+    name: "Other",
+  });
+  const assignment = await t.db.insert("class_lessons", {
+    lessonId: t.lessonId,
+    classId,
+    assignedAt: 0,
+  });
+  await t.db.insert("class_enrollments", {
+    classId,
+    studentId: t.userId,
+    status: "active",
+    enrolledAt: 0,
+  });
+  await t.save(t.start, "1", { assignment });
+  const other = await t.account("Other");
+  await t.save(t.start, "5", { userId: other, assignment: undefined });
+  let state = t.start;
+  for (let i = 0; i < 21; i++) state = await t.save(state, "47");
+  const page = await t.list();
+  expect(page?.submissions).toHaveLength(20);
+  expect(page?.submissions[0]).toMatchObject({ attemptNumber: 21 });
+  expect(page?.nextCursor).toBeTruthy();
+  expect((await t.list({ cursor: page!.nextCursor }))?.submissions).toMatchObject([
+    { attemptNumber: 1 },
+  ]);
+  expect((await t.list({ assignment }))?.submissions).toMatchObject([{ attemptNumber: 1 }]);
+});

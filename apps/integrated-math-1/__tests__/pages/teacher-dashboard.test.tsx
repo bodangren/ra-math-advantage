@@ -7,12 +7,25 @@ import { fetchInternalQuery } from "@/lib/convex/server";
 vi.mock("@/lib/auth/server", () => ({ requireTeacherSessionClaims: vi.fn() }));
 vi.mock("@/lib/convex/server", () => ({
   fetchInternalQuery: vi.fn(),
-  internal: { activities: { getTeacherTranslationExposureCandidates: "candidates" } },
+  internal: {
+    teacher: { getTeacherDashboardData: "classes" },
+    activities: { getTeacherTranslationExposureCandidates: "candidates" },
+  },
 }));
 
+vi.mock("@/components/teacher/ClassAnswers", () => ({
+  ClassAnswers: ({ assignment, cursor }: { assignment: string; cursor: string }) => (
+    <p>
+      Review {assignment} {cursor}
+    </p>
+  ),
+}));
+vi.mock("@/app/teacher/dashboard/actions", () => ({ createClass: vi.fn(), assignLesson: vi.fn() }));
 it("previews the three lesson prompts before any Guided submissions exist", async () => {
   vi.mocked(requireTeacherSessionClaims).mockResolvedValue({ sub: "teacher" } as never);
-  vi.mocked(fetchInternalQuery).mockResolvedValue([]);
+  vi.mocked(fetchInternalQuery).mockImplementation(async (ref) =>
+    ref === "classes" ? { classes: [], selected: null } : [],
+  );
   render(await TeacherDashboard());
 
   const summary = screen.getByText("Preview Lesson 1.1 practice");
@@ -42,4 +55,36 @@ it("checks teacher access before loading the dashboard", async () => {
   await expect(TeacherDashboard()).rejects.toThrow("Teacher access required");
   expect(requireTeacherSessionClaims).toHaveBeenCalledWith("/teacher/dashboard");
   expect(fetchInternalQuery).not.toHaveBeenCalled();
+});
+
+it("offers available lessons and opens only a selected class assignment", async () => {
+  vi.mocked(requireTeacherSessionClaims).mockResolvedValue({ sub: "teacher" } as never);
+  const cls = { id: "class", name: "Algebra" };
+  const data = {
+    classes: [cls],
+    selected: {
+      ...cls,
+      students: ["Student"],
+      joinCode: "test-join-code",
+      assignments: [{ id: "task", slug: "module-1-lesson-1", title: "Numbers" }],
+      available: [{ slug: "module-3-lesson-2", title: "Equations" }],
+    },
+  };
+  vi.mocked(fetchInternalQuery).mockImplementation(async (ref) => (ref === "classes" ? data : []));
+  const page = (assignment: string) =>
+    TeacherDashboard({
+      searchParams: Promise.resolve({ classId: "class", assignment, cursor: "next" }),
+    });
+  const view = render(await page("task"));
+  expect(screen.getByLabelText("New class name")).toBeVisible();
+  expect(screen.getByText("test-join-code")).toBeVisible();
+  expect(screen.getByText("Student")).toBeInTheDocument();
+  expect(screen.getByRole("option", { name: "3.2 Equations" })).toHaveValue("module-3-lesson-2");
+  expect(screen.getByRole("link", { name: /Review answers for 1\.1 Numbers/ })).toHaveAttribute(
+    "href",
+    "/teacher/dashboard?classId=class&assignment=task#answers",
+  );
+  expect(screen.getByText("Review task next")).toBeVisible();
+  view.rerender(await page("other"));
+  expect(screen.queryByText(/Review other/)).toBeNull();
 });

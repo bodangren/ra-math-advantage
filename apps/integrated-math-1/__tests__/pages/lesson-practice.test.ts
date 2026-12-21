@@ -1,12 +1,14 @@
 // @vitest-environment node
 import { beforeEach, expect, it, vi } from "vitest";
+import { ConvexError } from "convex/values";
 import { POST } from "@/app/api/lesson-practice/route";
 import items from "../../curriculum/lesson-practice.json";
-const mocks = vi.hoisted(() => ({ session: vi.fn(), query: vi.fn() }));
+const mocks = vi.hoisted(() => ({ session: vi.fn(), query: vi.fn(), save: vi.fn() }));
 vi.mock("@/lib/auth/server", () => ({ requireRequestSessionClaims: mocks.session }));
 vi.mock("@/lib/convex/server", () => ({
-  internal: { student: { getPublishedLesson: "read" } },
+  internal: { student: { getPublishedLesson: "read", submitLessonPractice: "save" } },
   fetchInternalQuery: mocks.query,
+  fetchInternalMutation: mocks.save,
 }));
 type Key = keyof typeof items;
 function submit(slug: Key, stage: "checkpoint" | "step" | "retry", answer: string, extra = {}) {
@@ -22,13 +24,14 @@ function submit(slug: Key, stage: "checkpoint" | "step" | "retry", answer: strin
 const slug = "module-3-lesson-1";
 beforeEach(() => {
   vi.resetAllMocks();
-  mocks.session.mockResolvedValue({ sub: "student", role: "student" });
+  mocks.session.mockResolvedValue({ sub: "staff", role: "teacher" });
   mocks.query.mockImplementation((_, a: { slug: Key }) => ({
     title: items[a.slug].title,
     version: 1,
+    staff: true,
   }));
 });
-it("checks all 93 lessons without returning answer keys, creating scores or changing placement", async () => {
+it("previews all 93 lessons as staff without returning answer keys, creating scores or changing placement", async () => {
   for (const slug of Object.keys(items) as Key[]) {
     const { checkpoint, review } = items[slug];
     const miss = await (await submit(slug, "checkpoint", "9999999")).json();
@@ -55,7 +58,7 @@ it("checks all 93 lessons without returning answer keys, creating scores or chan
       correct: true,
       feedback: checkpoint.explanation,
     });
-    expect(mocks.query).toHaveBeenLastCalledWith("read", { userId: "student", slug });
+    expect(mocks.query).toHaveBeenLastCalledWith("read", { userId: "staff", slug });
   }
 });
 it("requires a session and current content on every check", async () => {
@@ -101,4 +104,52 @@ it("keeps the original operation and supplies all the facts for each retry", () 
   expect(retry("module-9-lesson-7").prompt).toMatch(/either blue or white/);
   expect(retry("module-14-lesson-3").prompt).toMatch(/side-angle-side/);
   expect(retry("module-14-lesson-5").prompt).toMatch(/hypotenuse-leg/);
+});
+
+it("saves class and private work as the current student and takes the hint state only from the server", async () => {
+  mocks.session.mockResolvedValue({ sub: "learner", role: "student" });
+  const data = { attemptNumber: 2, position: 1, assignment: "assigned" };
+  const practice = { stage: "retry", prompt: "Try again." };
+  mocks.save.mockResolvedValue(practice);
+  expect(await (await submit(slug, "step", "3/2", data)).json()).toEqual({ practice });
+  expect(mocks.save).toHaveBeenCalledWith("save", {
+    ...data,
+    userId: "learner",
+    slug,
+    stage: "step",
+    answer: "3/2",
+    prompt: items[slug].review.step.prompt,
+  });
+  const start = { attemptNumber: 0, position: 0 };
+  expect((await submit(slug, "checkpoint", "1", start)).status).toBe(200);
+  expect(mocks.query).not.toHaveBeenCalled();
+  for (const bad of [
+    {},
+    { ...data, usedHint: true },
+    { ...data, usedHint: false },
+    { ...data, position: 6 },
+    { ...data, attemptNumber: -1 },
+    { ...data, assignment: "" },
+    { ...data, correct: true },
+    { ...data, userId: "other" },
+  ])
+    expect((await submit(slug, "step", "2", bad)).status).toBe(400);
+  expect(mocks.save).toHaveBeenCalledTimes(2);
+  for (const [code, status] of [
+    ["stale", 409],
+    ["unavailable", 404],
+    ["invalid", 400],
+  ] as const) {
+    mocks.save.mockRejectedValueOnce(new ConvexError(code));
+    expect((await submit(slug, "checkpoint", "3", data)).status).toBe(status);
+  }
+  mocks.save.mockRejectedValueOnce(Error("internal"));
+  expect((await submit(slug, "checkpoint", "3", data)).status).toBe(503);
+});
+
+it("requires current staff access for an unsaved preview", async () => {
+  mocks.query.mockResolvedValueOnce({ title: items[slug].title, version: 1, staff: false });
+  expect((await submit(slug, "step", "4", { usedHint: true })).status).toBe(404);
+  expect((await submit(slug, "step", "4", { attemptNumber: 0, position: 0 })).status).toBe(400);
+  expect(mocks.save).not.toHaveBeenCalled();
 });

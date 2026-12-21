@@ -81,6 +81,10 @@ it("does not show unavailable material", async () => {
 });
 it.each([
   ["/curriculum/" + slug, "/curriculum/" + slug],
+  ["/curriculum/" + slug + "?assignment=abc123", "/curriculum/" + slug + "?assignment=abc123"],
+  ["/curriculum/" + slug + "?assignment=a&assignment=b", "/student/dashboard"],
+  ["/curriculum/" + slug + "?assignment=abc123#other", "/student/dashboard"],
+  ["/curriculum/" + slug + "?assignment=../teacher", "/student/dashboard"],
   ["//other.example/path", "/student/dashboard"],
   ["/curriculum/../admin", "/student/dashboard"],
 ])(
@@ -348,3 +352,271 @@ it.each([
     expect(Boolean(screen.queryByText(/Construct triangle PQR/))).toBe(version === 1);
   },
 );
+
+const assignment = "assigned123";
+const assignedPage = (value: string | string[] = assignment) =>
+  Lesson({
+    params: Promise.resolve({ slug }),
+    searchParams: Promise.resolve({ assignment: value }),
+  });
+function savedLesson(practice: unknown, staff = false) {
+  mocks.query.mockResolvedValueOnce({
+    title: "Representing Relations",
+    version: 1,
+    staff,
+    phases: [],
+    standards: [],
+    practice,
+  });
+}
+function check(value: string) {
+  fireEvent.change(screen.getByLabelText("Your answer"), { target: { value } });
+  fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
+}
+const practice = {
+  className: "Period 2",
+  attemptNumber: 1,
+  position: 1,
+  original: "4",
+  stage: "step",
+  prompt: "Identify the output.",
+  feedback: "Check the outputs.",
+  source: "This lesson",
+};
+it("keeps the class assignment through sign-in and reload and submits the current answer once", async () => {
+  const { default: items } = await import("../../curriculum/lesson-practice.json");
+  const { checkpoint, review } = items[slug];
+  savedLesson(practice);
+  const hinted = { ...practice, position: 2, feedback: review.step.hint };
+  const retry = {
+    ...practice,
+    stage: "retry",
+    position: 3,
+    prompt: review.retry.prompt,
+    feedback: review.step.explanation,
+  };
+  const done = {
+    ...practice,
+    stage: "return",
+    position: 4,
+    prompt: checkpoint.prompt,
+    feedback: review.retry.explanation,
+  };
+  const solved = {
+    ...practice,
+    stage: "solved",
+    attemptNumber: 2,
+    position: 1,
+    prompt: checkpoint.prompt,
+    original: "3",
+    feedback: checkpoint.explanation,
+  };
+  const send = vi.fn();
+  for (const result of [hinted, retry, done, solved, { ...practice, attemptNumber: 3 }])
+    send.mockResolvedValueOnce(Response.json({ practice: result }));
+  vi.stubGlobal("fetch", send);
+  try {
+    const view = render(await assignedPage());
+    expect(mocks.session).toHaveBeenCalledWith("/curriculum/" + slug + "?assignment=" + assignment);
+    expect(mocks.query).toHaveBeenCalledWith("lesson", { userId: "reader", slug, assignment });
+    expect(screen.getByText(/Period 2.*teacher can see/)).toBeVisible();
+    expect(screen.getByText(/does not change your grade or mastery/)).toBeVisible();
+    expect(screen.getByText(practice.prompt)).toBeVisible();
+    expect(screen.getByText("This lesson")).toBeVisible();
+    expect(screen.getByLabelText("Your answer")).toHaveValue("");
+    expect(screen.queryByText(review.retry.prompt)).toBeNull();
+    check("9");
+    await screen.findByText(review.step.hint);
+    expect(screen.getByLabelText("Your answer")).toHaveFocus();
+    check("11");
+    await screen.findByText(review.retry.prompt);
+    expect(screen.getByText(review.step.explanation)).toBeVisible();
+    expect(screen.getByLabelText("Your answer")).toHaveValue("");
+    check("2");
+    await screen.findByText(/Try the checkpoint again/);
+    expect(screen.getByLabelText("Your answer")).toHaveFocus();
+    expect(screen.getByLabelText("Your answer")).toHaveValue("4");
+    expect(screen.getByLabelText("Your answer")).toHaveProperty("selectionStart", 0);
+    check("3");
+    await screen.findByText("Correct.");
+    expect(screen.getByText(checkpoint.explanation)).toBeVisible();
+    view.unmount();
+    savedLesson(solved);
+    render(await assignedPage());
+    expect(screen.getByText("Correct.")).toBeVisible();
+    expect(screen.queryByLabelText("Your answer")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Practice again" }));
+    expect(screen.getByLabelText("Your answer")).toHaveFocus();
+    expect(screen.getByLabelText("Your answer")).toHaveValue("");
+    expect(screen.queryByText(checkpoint.explanation)).toBeNull();
+    check("4");
+    await screen.findByText(practice.prompt);
+    expect(send.mock.calls.map(([, options]) => JSON.parse(options.body))).toEqual([
+      {
+        slug,
+        assignment,
+        stage: "step",
+        answer: "9",
+        prompt: practice.prompt,
+        attemptNumber: 1,
+        position: 1,
+      },
+      {
+        slug,
+        assignment,
+        stage: "step",
+        answer: "11",
+        prompt: practice.prompt,
+        attemptNumber: 1,
+        position: 2,
+      },
+      {
+        slug,
+        assignment,
+        stage: "retry",
+        answer: "2",
+        prompt: review.retry.prompt,
+        attemptNumber: 1,
+        position: 3,
+      },
+      {
+        slug,
+        assignment,
+        stage: "checkpoint",
+        answer: "3",
+        prompt: checkpoint.prompt,
+        attemptNumber: 1,
+        position: 4,
+      },
+      {
+        slug,
+        assignment,
+        stage: "checkpoint",
+        answer: "4",
+        prompt: checkpoint.prompt,
+        attemptNumber: 2,
+        position: 1,
+      },
+    ]);
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
+it("restores the original response and permits a direct retry from a saved practice step", async () => {
+  const { default: items } = await import("../../curriculum/lesson-practice.json");
+  const { checkpoint, review } = items[slug];
+  savedLesson({
+    ...practice,
+    stage: "return",
+    position: 5,
+    feedback: "Worked step. " + review.retry.explanation,
+  });
+  const view = render(await assignedPage());
+  expect(screen.getByText(/Try the checkpoint again/)).toHaveTextContent("Worked step.");
+  expect(screen.getByLabelText("Your answer")).toHaveValue("4");
+  view.unmount();
+  savedLesson({
+    ...practice,
+    stage: "retry",
+    position: 3,
+    feedback: review.retry.hint,
+    prompt: review.retry.prompt,
+  });
+  const send = vi
+    .fn()
+    .mockResolvedValueOnce(Response.json({ error: "Reload the lesson." }, { status: 409 }));
+  vi.stubGlobal("fetch", send);
+  try {
+    render(await assignedPage());
+    expect(screen.getByText(review.retry.hint)).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Return to checkpoint" }));
+    expect(screen.getByLabelText("Your answer")).toHaveValue("4");
+    expect(screen.getByLabelText("Your answer")).toHaveFocus();
+    expect(send).not.toHaveBeenCalled();
+    expect(screen.getByLabelText("Your answer")).toHaveProperty("selectionStart", 0);
+    check("3");
+    await screen.findByText(/Reload/);
+    expect(screen.getByLabelText("Your answer")).toHaveValue("3");
+    expect(JSON.parse(send.mock.calls[0][1].body)).toEqual({
+      slug,
+      assignment,
+      attemptNumber: 1,
+      position: 3,
+      stage: "checkpoint",
+      answer: "3",
+      prompt: checkpoint.prompt,
+    });
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
+it("saves private answers without attaching an assignment", async () => {
+  const { default: items } = await import("../../curriculum/lesson-practice.json");
+  const { checkpoint } = items[slug];
+  savedLesson({
+    stage: "checkpoint",
+    original: "",
+    prompt: checkpoint.prompt,
+    feedback: "",
+    position: 0,
+    attemptNumber: 0,
+  });
+  const send = vi
+    .fn()
+    .mockResolvedValueOnce(Response.json({ practice: { ...practice, className: undefined } }));
+  vi.stubGlobal("fetch", send);
+  try {
+    render(await page());
+    expect(screen.getByText(/Only you can see your saved answers/)).toBeVisible();
+    check("4");
+    await screen.findByText(practice.prompt);
+    expect(JSON.parse(send.mock.calls[0][1].body)).toEqual({
+      slug,
+      position: 0,
+      attemptNumber: 0,
+      stage: "checkpoint",
+      prompt: checkpoint.prompt,
+      answer: "4",
+    });
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
+it("refuses to fall back to personal practice when an assignment is unavailable or invalid", async () => {
+  for (const value of ["", "a&b", ["a", "b"], "x".repeat(101)])
+    await expect(assignedPage(value)).rejects.toThrow("not found");
+  expect(mocks.query).not.toHaveBeenCalled();
+  for (const saved of [undefined, { ...practice, className: undefined }]) {
+    savedLesson(saved);
+    await expect(assignedPage()).rejects.toThrow("not found");
+  }
+  savedLesson(practice, true);
+  await expect(assignedPage()).rejects.toThrow("not found");
+  mocks.session.mockResolvedValue({ role: "teacher", sub: "reader" });
+  await expect(assignedPage()).rejects.toThrow("not found");
+});
+it("does not send saved student data in the teacher preview", async () => {
+  mocks.session.mockResolvedValueOnce({ role: "teacher", sub: "reader" });
+  savedLesson(practice, true);
+  const send = vi.fn().mockResolvedValueOnce(
+    Response.json({
+      correct: false,
+      feedback: "Preview",
+      next: { stage: "step", prompt: "Step", source: "This lesson" },
+    }),
+  );
+  vi.stubGlobal("fetch", send);
+  try {
+    render(await page());
+    expect(screen.getByText(/preview.*does not save/i)).toBeVisible();
+    expect(screen.queryByText(practice.prompt)).toBeNull();
+    check("4");
+    await screen.findByText("Step");
+    const request = JSON.parse(send.mock.calls[0][1].body);
+    expect(request).not.toHaveProperty("position");
+    expect(request).not.toHaveProperty("attemptNumber");
+    expect(request).not.toHaveProperty("assignment");
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});

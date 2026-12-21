@@ -1,0 +1,135 @@
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import { expect, it, vi } from "vitest";
+import { ClassAnswers } from "@/components/teacher/ClassAnswers";
+import type { Id } from "@/convex/_generated/dataModel";
+import items from "@/curriculum/lesson-practice.json";
+
+const { query } = vi.hoisted(() => ({ query: vi.fn() }));
+vi.mock("@/lib/convex/server", () => ({
+  internal: { student: { getClassAnswers: "class-answers" } },
+  fetchInternalQuery: query,
+}));
+
+const args = { teacherId: "teacher" as Id<"profiles">, assignment: "assigned" };
+const slug = "module-3-lesson-3";
+const { title, checkpoint, review } = items[slug];
+const saved = {
+  slug,
+  title,
+  className: "Period 2",
+  classId: "class",
+  standards: [
+    { code: "F-IF.B.6", isPrimary: true },
+    { code: "F-IF.A.2", isPrimary: false },
+  ],
+  submissions: [
+    {
+      student: "Lee",
+      attemptNumber: 2,
+      submittedAt: 2000,
+      parts: [{ stage: "checkpoint", answer: "19", correct: true, usedHint: false, worked: false }],
+    },
+    {
+      student: "Lee",
+      attemptNumber: 1,
+      submittedAt: 1000,
+      parts: [
+        { stage: "checkpoint", answer: "16", correct: false, usedHint: false, worked: false },
+        { stage: "step", answer: "4", correct: false, usedHint: false, worked: false },
+        { stage: "step", answer: "20/4", correct: true, usedHint: true, worked: false },
+        { stage: "retry", answer: "8", correct: false, usedHint: false, worked: false },
+        { stage: "retry", answer: "-3", correct: false, usedHint: true, worked: true },
+      ],
+    },
+  ],
+  nextCursor: "more+/=&",
+};
+
+it("shows only the requested assignment and keeps assisted work with its original attempt", async () => {
+  query.mockResolvedValueOnce(saved);
+  render(await ClassAnswers(args));
+  expect(query).toHaveBeenLastCalledWith("class-answers", args);
+  const region = screen.getByRole("region", { name: /Period 2/ });
+  expect(region.id).toBe("answers");
+  expect(screen.getByRole("link", { name: title })).toHaveAttribute(
+    "href",
+    "/curriculum/" + slug + "#practice",
+  );
+  expect(screen.getByText(checkpoint.prompt)).toBeVisible();
+  expect(screen.getByText("Main standard · F-IF.B.6")).toBeVisible();
+  expect(screen.getByText("Supporting standard · F-IF.A.2")).toBeVisible();
+  expect(screen.getByText(/does not establish mastery/)).toBeVisible();
+  expect(screen.getByText(review.teacher)).toBeVisible();
+  expect(screen.getByText(review.source)).toBeVisible();
+  fireEvent.click(screen.getByText("Find this skill in the high school report"));
+  expect(screen.getByText(review.skillId)).toBeVisible();
+  const attempts = screen.getAllByRole("article");
+  expect(attempts).toHaveLength(2);
+  const [latest, earlier] = attempts.map((row) => within(row));
+  expect(latest.getByRole("heading", { name: /Lee · Attempt 2/ })).toBeVisible();
+  expect(latest.getByText("19")).toBeVisible();
+  expect(latest.getByText("Correct.")).toBeVisible();
+  expect(latest.queryByText(review.step.prompt)).toBeNull();
+  expect(earlier.getByRole("heading", { name: /Lee · Attempt 1/ })).toBeVisible();
+  expect(earlier.getByText("16")).toBeVisible();
+  expect(earlier.getByText(review.step.prompt)).toBeVisible();
+  expect(earlier.getByText("20/4")).toBeVisible();
+  expect(earlier.getByText("Correct after a hint.")).toBeVisible();
+  expect(earlier.getByText(review.retry.prompt)).toBeVisible();
+  expect(earlier.getByText("-3")).toBeVisible();
+  expect(earlier.getAllByText("Incorrect. The app gave a hint.")).toHaveLength(2);
+  expect(earlier.getByText(/showed the solution/)).toBeVisible();
+  expect(screen.getByRole("link", { name: "Earlier attempts" })).toHaveAttribute(
+    "href",
+    "/teacher/dashboard?classId=class&assignment=assigned&cursor=more%2B%2F%3D%26#answers",
+  );
+});
+
+it("keeps a new question separate from the earlier step without inventing help", async () => {
+  const lesson = items["module-1-lesson-1"];
+  query.mockResolvedValueOnce({
+    ...saved,
+    title: lesson.title,
+    slug: "module-1-lesson-1",
+    standards: [],
+    nextCursor: null,
+    submissions: [
+      {
+        ...saved.submissions[1],
+        parts: [
+          { stage: "checkpoint", answer: "12", correct: false, usedHint: false, worked: false },
+          { stage: "step", answer: "16", correct: true, usedHint: false, worked: false },
+          { stage: "retry", answer: "36", correct: true, usedHint: false, worked: false },
+        ],
+      },
+    ],
+  });
+  render(await ClassAnswers({ ...args, cursor: "more+/=&" }));
+  expect(query).toHaveBeenLastCalledWith("class-answers", { ...args, cursor: "more+/=&" });
+  expect(screen.getByText(lesson.review.retry.prompt)).toBeVisible();
+  expect(screen.getAllByText("Correct.")).toHaveLength(2);
+  expect(screen.queryByText(/gave a hint|after a hint|showed the solution/)).toBeNull();
+  expect(screen.queryByText("Find this skill in the high school report")).toBeNull();
+  expect(screen.queryByRole("link", { name: "Earlier attempts" })).toBeNull();
+});
+
+it("lets the teacher continue to earlier attempts on an empty page", async () => {
+  query.mockResolvedValueOnce({ ...saved, submissions: [] });
+  render(await ClassAnswers(args));
+  expect(screen.getByText("No saved answers on this page.")).toBeVisible();
+  expect(screen.getByRole("link", { name: "Earlier attempts" })).toBeVisible();
+  expect(screen.queryByRole("article")).toBeNull();
+});
+
+it.each([null, { ...saved, title: "Revised edition" }])(
+  "withholds student answers and guidance when the assignment or edition is unavailable",
+  async (data) => {
+    query.mockResolvedValueOnce(data);
+    render(await ClassAnswers(args));
+    expect(screen.getByText("These answers are unavailable.")).toBeVisible();
+    expect(screen.queryByText(/Lee|Period 2/)).toBeNull();
+    expect(screen.queryByText(review.teacher)).toBeNull();
+    expect(screen.queryByText(checkpoint.prompt)).toBeNull();
+    expect(screen.queryByRole("link")).toBeNull();
+  },
+);
