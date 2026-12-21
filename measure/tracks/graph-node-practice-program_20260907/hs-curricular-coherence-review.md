@@ -10,9 +10,36 @@ A student can complete the square correctly and still omit the imaginary unit. T
 
 ## Implementation after the audit
 
-The [student checks](#student-checks-on-21-december) now cover the 34 prerequisite links that start in a prior course. The [inverse check](#im3-inverse-functions-on-21-december) uses the new IM2 composition placement. The [IM1 proof revision](#im1-proof-lessons-and-period-counts-on-20-december) supplies missing givens. Use the [teacher guide](#teacher-guide-to-the-34-cross-course-prerequisites) to distinguish checks from approved requirements. The student checks do not change graph status.
+The [student practice guide](#student-practice-for-every-prerequisite-on-21-december) covers the 91 prerequisite links within courses and the 34 that start in a prior course. The [inverse check](#im3-inverse-functions-on-21-december) uses the new IM2 composition placement. The [IM1 proof revision](#im1-proof-lessons-and-period-counts-on-20-december) supplies missing givens. Use the [teacher guide](#teacher-guide-to-the-34-cross-course-prerequisites) to distinguish checks from approved requirements. The student checks do not change graph status.
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `f645646` has 976 skills, 1,155 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
+
+### Student practice for every prerequisite on 21 December
+
+Each of the 125 prerequisite links in candidate `f645646` now has a distinct student check. Of these links, 91 stay within one course and 34 cross courses. The review status has not changed. Teachers must still review the 98 draft links. Four of the 27 reviewed links have weight 0.5. A student can try the target directly.
+
+| Course | Prerequisite links with a student check | New checks | New questions |
+|---|---:|---:|---:|
+| Integrated Math 1 (IM1) | 61 | 61 | 244 |
+| Integrated Math 2 (IM2) | 20 | 11 | 44 |
+| Integrated Math 3 (IM3) | 25 | 10 | 40 |
+| Advanced Placement Precalculus (APPC) | 19 | 8 | 32 |
+| **Total** | **125** | **90** | **360** |
+
+The table counts each link once. Two existing IM2 checks already cover expansion and grouping. The inverse link from row 800 to row 904 has two checks. IM3 Lesson 6.1 covers conversion between forms. APPC Topic 2.13 checks both inverse rules with shifts and domains. The four optional practice lists now have 142 checks and 568 distinct questions. Some checks give extra support.
+
+**Use the teacher report.** Open [Prerequisites](../../../outputs/hs-curriculum-review.html#prerequisites-117). Select the target and give **Direct entry** without help. If the student succeeds, give **Independent confirmation**. After an error, inspect the work. Select the earlier skill in **Worksheet**. Read the lesson number and **Optional practice** title. Ask the student to open that title in the assigned lesson. Select **Practice an earlier step first** if the work already shows the error.
+
+- In IM1 Lesson 5.2, check the slope calculation separately from the signs of the coordinates. In Lesson 9.7, choose the question that matches the table calculation.
+- In IM2, use Lesson 9.4 for a graph and Lesson 9.5 for substitution. In Lesson 12.5, check the added constant separately from the two square roots.
+- In IM3 Lesson 1.5, inspect the squared equation. If it is correct, check the imaginary roots separately. Keep the evidence for completing the square.
+- In APPC Topic 1.4, check the sign of the rate before checking its trend. In Topic 4.14, verify that an earlier state is possible and unique.
+
+**After practice.** Use a fresh independent problem to check the target. The optional questions save no responses. They cannot establish mastery or grant transfer credit. Inspect the student's graph, proof, sign chart or calculation separately. Use the original assignment to review the first error. The IM1 page shows these checks only when the first edition and lesson title match the practice.
+
+**Verification.** Signed-in students in disposable local classes or personal practice completed 92 checks. The run covered the 91 links within courses and the second check for inverse functions. Students missed the target and the earlier step. They corrected the retry and solved the new problem. Each return link led back to the lesson. No optional check submitted a grade. The [report tests](./hs-report.test.mjs) matched every title and earlier lesson to the course data. They also checked direct entry and the student copy.
+
+The isolated copy passed 837 IM1 tests and 635 IM2 tests. It also passed 30 focused IM3 tests, 185 focused APPC tests, 10 shared practice tests and 56 report tests. Formatting, lint, type checks, builds and Measure Doctor passed. The school deployment, shared student identity and permission to transfer evidence remain open.
 
 ### Earlier lesson editions on 21 December
 
@@ -65,7 +92,7 @@ We checked all 69 draft links that start in the same course as their target. The
 | APPC 1.4 | [853 → 866](../../../outputs/hs-curriculum-review.html#prerequisites-866) | Ask for the sign of the rate before its change. A negative rate can increase. Include a horizontal interval. |
 | APPC 4.14 | [937 → 968](../../../outputs/hs-curriculum-review.html#prerequisites-968) | Check the matrix product. Verify a past state by moving forward. A singular matrix can give more than one past state. An invertible matrix can give an impossible negative count. |
 
-**Release limit.** The school must verify the lesson editions. The IM1 seed skips existing phases. The IM2 local checks used newly published test revisions. The report does not change school records or grant transfer credit.
+**Release limit.** The school must verify the lesson editions. The IM1 seed skips existing phases. The [lesson pages](#earlier-lesson-editions-on-21-december) show corrections for exact matches. The IM2 local checks used newly published test revisions. The report does not change school records or grant transfer credit.
 
 **Verification.** Candidate `f645646` adds one draft placement for the square-root step in IM2 Lesson 12.5. It leaves the 125 prerequisites and 197 skill support links unchanged. The crosswalk and report agree on all 1,155 placements and 1,227 distinct skill, objective and scope combinations. The report counts a repeated combination once. IM3 retains 15 component limits. All 48 graph tests and the structure check passed. Readiness and inferred evidence matched the previous candidate for all 976 skills. The local comparison used empty and full prior evidence and each direct success and failure.
 
@@ -847,6 +874,8 @@ Open the target worksheet. In **Worksheet**, select the earlier row that matches
 | [APPC 4.3 · 929](../../../outputs/hs-curriculum-review.html#prerequisites-929) | IM1 4.2 · 52 | Draft | Use 52 to check the slope of the line through the two points. A zero horizontal rate can give an undefined slope and a defined vertical rate. |
 
 ### Student checks on 21 December
+
+The table below describes the earlier cross-course review. See the [updated counts](#student-practice-for-every-prerequisite-on-21-december) for all four courses.
 
 Open the assigned lesson in the student account. Select **Optional practice** and expand the problem that matches the work. Each check starts with the target. The student can select **Practice an earlier step first** before selecting an answer. Use this option after an error on a scored exercise. It starts the check without another incorrect answer. It does not show the first solution.
 

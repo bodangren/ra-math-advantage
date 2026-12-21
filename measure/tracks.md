@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   The [student practice guide](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#student-practice-for-every-prerequisite-on-21-december) covers all 125 current prerequisite links. Teachers can find each title in the report. Check the 98 draft links before using them for placement.
    The [lesson edition checks](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#earlier-lesson-editions-on-21-december) passed locally in all four courses. Verify the assigned editions and earlier grades in the school system.
    The [review of prerequisites within courses](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#prerequisites-within-courses-on-21-december) covers 69 draft links. Candidate f645646 locates the square-root step in Integrated Math 2 Lesson 12.5. Verify the school editions.
    The [temporary review key](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#temporary-review-keys-on-21-december) checks rows from all four courses. Verify the student and class against school records.
