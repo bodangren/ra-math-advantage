@@ -12,7 +12,7 @@ type Phase = {
     content: { readonly markdown: string };
   }[];
 };
-type Attachment = {
+export type Attachment = {
   phaseType: Phase["phaseType"];
   sequenceOrder: number;
   componentKey: string;
@@ -69,6 +69,14 @@ export async function upsertLessonPhases(
         sectionType: section.sectionType,
         content: section.content,
       };
+      if (
+        previous &&
+        section.sectionType === "activity" &&
+        (previous.sectionType !== "activity" ||
+          previous.content?.activityId !== section.content.activityId ||
+          previous.content?.componentKey !== section.content.componentKey)
+      )
+        throw new Error("The lesson activity position is occupied.");
       if (previous) await ctx.db.patch(previous._id, fields);
       else await ctx.db.insert("phase_sections", { ...fields, createdAt: now });
     }

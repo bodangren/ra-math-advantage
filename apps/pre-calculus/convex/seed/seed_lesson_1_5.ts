@@ -1,4 +1,5 @@
-import { upsertLessonPhases } from "./lesson_phases";
+import { seedDashboardWorked } from "./dashboard_worked";
+import { type Attachment, upsertLessonPhases } from "./lesson_phases";
 import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 import {
@@ -199,6 +200,7 @@ export const seedLesson1_5 = internalMutation({
     ] as const;
 
     let activitiesCreated = 0;
+    const workedLinks: Attachment[] = [];
 
     const realZerosWorkedOutput = generateTopic15RealZerosAndMultiplicitiesOutput(0);
     const realZerosWorkedPublicProps = (
@@ -223,24 +225,13 @@ export const seedLesson1_5 = internalMutation({
       gradingConfig: PRECALCULUS_TOPIC_15_REAL_ZEROS_AND_MULTIPLICITIES_WORKED_GRADING_CONFIG,
       updatedAt: now,
     };
-    const existingRealZerosWorkedActivity = await ctx.db
-      .query("activities")
-      .withIndex("by_stable_activity_id", (query) =>
-        query.eq(
-          "stableActivityId",
-          PRECALCULUS_TOPIC_15_REAL_ZEROS_AND_MULTIPLICITIES_WORKED_ACTIVITY_ID,
-        ),
-      )
-      .unique();
-    if (existingRealZerosWorkedActivity) {
-      await ctx.db.patch(existingRealZerosWorkedActivity._id, realZerosWorkedActivityFields);
-    } else {
-      await ctx.db.insert("activities", {
-        ...realZerosWorkedActivityFields,
-        createdAt: now,
-      });
-      activitiesCreated++;
-    }
+    activitiesCreated += await seedDashboardWorked(
+      ctx,
+      realZerosWorkedActivityFields,
+      workedLinks,
+      "1.5",
+      2,
+    );
 
     const realZerosGuidedOutput = generateTopic15RealZerosAndMultiplicitiesOutput(1);
     const realZerosGuidedPublicProps = (
@@ -345,27 +336,13 @@ export const seedLesson1_5 = internalMutation({
       gradingConfig: PRECALCULUS_TOPIC_15_LEAST_POLYNOMIAL_DEGREE_WORKED_GRADING_CONFIG,
       updatedAt: now,
     };
-    const existingLeastPolynomialDegreeWorkedActivity = await ctx.db
-      .query("activities")
-      .withIndex("by_stable_activity_id", (query) =>
-        query.eq(
-          "stableActivityId",
-          PRECALCULUS_TOPIC_15_LEAST_POLYNOMIAL_DEGREE_WORKED_ACTIVITY_ID,
-        ),
-      )
-      .unique();
-    if (existingLeastPolynomialDegreeWorkedActivity) {
-      await ctx.db.patch(
-        existingLeastPolynomialDegreeWorkedActivity._id,
-        leastPolynomialDegreeWorkedActivityFields,
-      );
-    } else {
-      await ctx.db.insert("activities", {
-        ...leastPolynomialDegreeWorkedActivityFields,
-        createdAt: now,
-      });
-      activitiesCreated++;
-    }
+    activitiesCreated += await seedDashboardWorked(
+      ctx,
+      leastPolynomialDegreeWorkedActivityFields,
+      workedLinks,
+      "1.5",
+      3,
+    );
 
     const leastPolynomialDegreeGuidedOutput = generateTopic15LeastPolynomialDegreeOutput(1);
     const leastPolynomialDegreeGuidedPublicProps = (
@@ -473,24 +450,13 @@ export const seedLesson1_5 = internalMutation({
       gradingConfig: PRECALCULUS_TOPIC_15_POLYNOMIAL_INEQUALITY_WORKED_GRADING_CONFIG,
       updatedAt: now,
     };
-    const existingPolynomialInequalityWorkedActivity = await ctx.db
-      .query("activities")
-      .withIndex("by_stable_activity_id", (query) =>
-        query.eq("stableActivityId", PRECALCULUS_TOPIC_15_POLYNOMIAL_INEQUALITY_WORKED_ACTIVITY_ID),
-      )
-      .unique();
-    if (existingPolynomialInequalityWorkedActivity) {
-      await ctx.db.patch(
-        existingPolynomialInequalityWorkedActivity._id,
-        polynomialInequalityWorkedActivityFields,
-      );
-    } else {
-      await ctx.db.insert("activities", {
-        ...polynomialInequalityWorkedActivityFields,
-        createdAt: now,
-      });
-      activitiesCreated++;
-    }
+    activitiesCreated += await seedDashboardWorked(
+      ctx,
+      polynomialInequalityWorkedActivityFields,
+      workedLinks,
+      "1.5",
+      4,
+    );
 
     const polynomialInequalityGuidedOutput = generateTopic15PolynomialInequalityOutput(1);
     const polynomialInequalityGuidedPublicProps = (
@@ -578,7 +544,13 @@ export const seedLesson1_5 = internalMutation({
       activitiesCreated++;
     }
 
-    const phasesCreated = await upsertLessonPhases(ctx, lessonVersionId, phaseData, now);
+    const phasesCreated = await upsertLessonPhases(
+      ctx,
+      lessonVersionId,
+      phaseData,
+      now,
+      workedLinks,
+    );
 
     return {
       lessonId,

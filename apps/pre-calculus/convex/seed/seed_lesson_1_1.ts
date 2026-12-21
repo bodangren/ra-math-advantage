@@ -1,4 +1,5 @@
-import { upsertLessonPhases } from "./lesson_phases";
+import { seedDashboardWorked } from "./dashboard_worked";
+import { type Attachment, upsertLessonPhases } from "./lesson_phases";
 import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 import { v } from "convex/values";
@@ -292,6 +293,7 @@ export const seedLesson1_1 = internalMutation({
     ] as const;
 
     let activitiesCreated = 0;
+    const workedLinks: Attachment[] = [];
 
     const existingPilotActivity = await ctx.db
       .query("activities")
@@ -417,12 +419,6 @@ export const seedLesson1_1 = internalMutation({
     }
 
     const workedVariant = generateTopic11PhysicalContextGraphChoice(0);
-    const existingPhysicalWorkedActivity = await ctx.db
-      .query("activities")
-      .withIndex("by_stable_activity_id", (query) =>
-        query.eq("stableActivityId", PHYSICAL_CONTEXT_WORKED_ACTIVITY_ID),
-      )
-      .unique();
     const physicalWorkedActivityFields = {
       stableActivityId: PHYSICAL_CONTEXT_WORKED_ACTIVITY_ID,
       componentKey: PRECALCULUS_PHYSICAL_CONTEXT_COMPONENT_KEY,
@@ -444,15 +440,13 @@ export const seedLesson1_1 = internalMutation({
       gradingConfig: PRECALCULUS_PHYSICAL_CONTEXT_WORKED_GRADING_CONFIG,
       updatedAt: now,
     };
-    if (existingPhysicalWorkedActivity) {
-      await ctx.db.patch(existingPhysicalWorkedActivity._id, physicalWorkedActivityFields);
-    } else {
-      await ctx.db.insert("activities", {
-        ...physicalWorkedActivityFields,
-        createdAt: now,
-      });
-      activitiesCreated++;
-    }
+    activitiesCreated += await seedDashboardWorked(
+      ctx,
+      physicalWorkedActivityFields,
+      workedLinks,
+      "1.1",
+      3,
+    );
 
     const guidedVariant = generateTopic11PhysicalContextGraphChoice(1);
     const existingPhysicalGuidedActivity = await ctx.db
@@ -535,6 +529,7 @@ export const seedLesson1_1 = internalMutation({
         componentKey: PRECALCULUS_TOPIC_11_SOURCE_COMPONENT_KEY,
         activityId: topic11SourceActivityId,
       },
+      ...workedLinks,
     ]);
 
     return {

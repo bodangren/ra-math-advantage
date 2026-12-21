@@ -1,4 +1,5 @@
-import { upsertLessonPhases } from "./lesson_phases";
+import { seedDashboardWorked } from "./dashboard_worked";
+import { type Attachment, upsertLessonPhases } from "./lesson_phases";
 import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 import {
@@ -181,6 +182,7 @@ export const seedLesson1_6 = internalMutation({
     ] as const;
 
     let activitiesCreated = 0;
+    const workedLinks: Attachment[] = [];
 
     const equationEndBehaviorWorkedOutput = generateTopic16EquationEndBehaviorOutput(0);
     const equationEndBehaviorWorkedPublicProps = (
@@ -203,27 +205,13 @@ export const seedLesson1_6 = internalMutation({
       gradingConfig: PRECALCULUS_TOPIC_16_POLYNOMIAL_EQUATION_END_BEHAVIOR_WORKED_GRADING_CONFIG,
       updatedAt: now,
     };
-    const existingEquationEndBehaviorWorkedActivity = await ctx.db
-      .query("activities")
-      .withIndex("by_stable_activity_id", (query) =>
-        query.eq(
-          "stableActivityId",
-          PRECALCULUS_TOPIC_16_POLYNOMIAL_EQUATION_END_BEHAVIOR_WORKED_ACTIVITY_ID,
-        ),
-      )
-      .unique();
-    if (existingEquationEndBehaviorWorkedActivity) {
-      await ctx.db.patch(
-        existingEquationEndBehaviorWorkedActivity._id,
-        equationEndBehaviorWorkedActivityFields,
-      );
-    } else {
-      await ctx.db.insert("activities", {
-        ...equationEndBehaviorWorkedActivityFields,
-        createdAt: now,
-      });
-      activitiesCreated++;
-    }
+    activitiesCreated += await seedDashboardWorked(
+      ctx,
+      equationEndBehaviorWorkedActivityFields,
+      workedLinks,
+      "1.6",
+      2,
+    );
 
     const equationEndBehaviorGuidedOutput = generateTopic16EquationEndBehaviorOutput(1);
     const equationEndBehaviorGuidedPublicProps = (
@@ -310,7 +298,13 @@ export const seedLesson1_6 = internalMutation({
       activitiesCreated++;
     }
 
-    const phasesCreated = await upsertLessonPhases(ctx, lessonVersionId, phaseData, now);
+    const phasesCreated = await upsertLessonPhases(
+      ctx,
+      lessonVersionId,
+      phaseData,
+      now,
+      workedLinks,
+    );
 
     return {
       lessonId,

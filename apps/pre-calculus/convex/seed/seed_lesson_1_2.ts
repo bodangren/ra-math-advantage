@@ -1,4 +1,5 @@
-import { upsertLessonPhases } from "./lesson_phases";
+import { seedDashboardWorked } from "./dashboard_worked";
+import { type Attachment, upsertLessonPhases } from "./lesson_phases";
 import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 import {
@@ -229,14 +230,9 @@ export const seedLesson1_2 = internalMutation({
     ] as const;
 
     let activitiesCreated = 0;
+    const workedLinks: Attachment[] = [];
 
     const workedVariant = generateTopic12TableAverageRateChoice(0);
-    const existingWorkedActivity = await ctx.db
-      .query("activities")
-      .withIndex("by_stable_activity_id", (query) =>
-        query.eq("stableActivityId", PRECALCULUS_TOPIC_12_WORKED_ACTIVITY_ID),
-      )
-      .unique();
     const workedActivityFields = {
       stableActivityId: PRECALCULUS_TOPIC_12_WORKED_ACTIVITY_ID,
       componentKey: PRECALCULUS_TOPIC_12_COMPONENT_KEY,
@@ -256,15 +252,13 @@ export const seedLesson1_2 = internalMutation({
       gradingConfig: PRECALCULUS_TOPIC_12_WORKED_GRADING_CONFIG,
       updatedAt: now,
     };
-    if (existingWorkedActivity) {
-      await ctx.db.patch(existingWorkedActivity._id, workedActivityFields);
-    } else {
-      await ctx.db.insert("activities", {
-        ...workedActivityFields,
-        createdAt: now,
-      });
-      activitiesCreated++;
-    }
+    activitiesCreated += await seedDashboardWorked(
+      ctx,
+      workedActivityFields,
+      workedLinks,
+      "1.2",
+      2,
+    );
 
     const guidedVariant = generateTopic12TableAverageRateChoice(1);
     const existingGuidedActivity = await ctx.db
@@ -336,12 +330,6 @@ export const seedLesson1_2 = internalMutation({
     }
 
     const graphWorkedVariant = generateTopic12GraphAverageRateChoice(0);
-    const existingGraphWorkedActivity = await ctx.db
-      .query("activities")
-      .withIndex("by_stable_activity_id", (query) =>
-        query.eq("stableActivityId", PRECALCULUS_TOPIC_12_GRAPH_AVERAGE_RATE_WORKED_ACTIVITY_ID),
-      )
-      .unique();
     const graphWorkedActivityFields = {
       stableActivityId: PRECALCULUS_TOPIC_12_GRAPH_AVERAGE_RATE_WORKED_ACTIVITY_ID,
       componentKey: PRECALCULUS_TOPIC_12_GRAPH_AVERAGE_RATE_COMPONENT_KEY,
@@ -363,15 +351,13 @@ export const seedLesson1_2 = internalMutation({
       gradingConfig: PRECALCULUS_TOPIC_12_GRAPH_AVERAGE_RATE_WORKED_GRADING_CONFIG,
       updatedAt: now,
     };
-    if (existingGraphWorkedActivity) {
-      await ctx.db.patch(existingGraphWorkedActivity._id, graphWorkedActivityFields);
-    } else {
-      await ctx.db.insert("activities", {
-        ...graphWorkedActivityFields,
-        createdAt: now,
-      });
-      activitiesCreated++;
-    }
+    activitiesCreated += await seedDashboardWorked(
+      ctx,
+      graphWorkedActivityFields,
+      workedLinks,
+      "1.2",
+      3,
+    );
 
     const graphGuidedVariant = generateTopic12GraphAverageRateChoice(1);
     const existingGraphGuidedActivity = await ctx.db
@@ -453,12 +439,6 @@ export const seedLesson1_2 = internalMutation({
       negativeRateContextWorkedOutput.expectedAnswer as {
         selectedOptionId: string;
       };
-    const existingNegativeRateContextWorkedActivity = await ctx.db
-      .query("activities")
-      .withIndex("by_stable_activity_id", (query) =>
-        query.eq("stableActivityId", PRECALCULUS_TOPIC_12_NEGATIVE_RATE_CONTEXT_WORKED_ACTIVITY_ID),
-      )
-      .unique();
     const negativeRateContextWorkedActivityFields = {
       stableActivityId: PRECALCULUS_TOPIC_12_NEGATIVE_RATE_CONTEXT_WORKED_ACTIVITY_ID,
       componentKey: PRECALCULUS_TOPIC_12_NEGATIVE_RATE_CONTEXT_COMPONENT_KEY,
@@ -475,18 +455,13 @@ export const seedLesson1_2 = internalMutation({
       gradingConfig: PRECALCULUS_TOPIC_12_NEGATIVE_RATE_CONTEXT_WORKED_GRADING_CONFIG,
       updatedAt: now,
     };
-    if (existingNegativeRateContextWorkedActivity) {
-      await ctx.db.patch(
-        existingNegativeRateContextWorkedActivity._id,
-        negativeRateContextWorkedActivityFields,
-      );
-    } else {
-      await ctx.db.insert("activities", {
-        ...negativeRateContextWorkedActivityFields,
-        createdAt: now,
-      });
-      activitiesCreated++;
-    }
+    activitiesCreated += await seedDashboardWorked(
+      ctx,
+      negativeRateContextWorkedActivityFields,
+      workedLinks,
+      "1.2",
+      4,
+    );
 
     const negativeRateContextGuidedVariant = generateTopic12NegativeRateContextChoice(1);
     const existingNegativeRateContextGuidedActivity = await ctx.db
@@ -571,15 +546,6 @@ export const seedLesson1_2 = internalMutation({
       quadraticNegativeRateIntervalWorkedOutput.expectedAnswer as {
         selectedOptionId: string;
       };
-    const existingQuadraticNegativeRateIntervalWorkedActivity = await ctx.db
-      .query("activities")
-      .withIndex("by_stable_activity_id", (query) =>
-        query.eq(
-          "stableActivityId",
-          PRECALCULUS_TOPIC_12_QUADRATIC_NEGATIVE_RATE_INTERVAL_WORKED_ACTIVITY_ID,
-        ),
-      )
-      .unique();
     const quadraticNegativeRateIntervalWorkedActivityFields = {
       stableActivityId: PRECALCULUS_TOPIC_12_QUADRATIC_NEGATIVE_RATE_INTERVAL_WORKED_ACTIVITY_ID,
       componentKey: PRECALCULUS_TOPIC_12_QUADRATIC_NEGATIVE_RATE_INTERVAL_COMPONENT_KEY,
@@ -603,18 +569,13 @@ export const seedLesson1_2 = internalMutation({
       gradingConfig: PRECALCULUS_TOPIC_12_QUADRATIC_NEGATIVE_RATE_INTERVAL_WORKED_GRADING_CONFIG,
       updatedAt: now,
     };
-    if (existingQuadraticNegativeRateIntervalWorkedActivity) {
-      await ctx.db.patch(
-        existingQuadraticNegativeRateIntervalWorkedActivity._id,
-        quadraticNegativeRateIntervalWorkedActivityFields,
-      );
-    } else {
-      await ctx.db.insert("activities", {
-        ...quadraticNegativeRateIntervalWorkedActivityFields,
-        createdAt: now,
-      });
-      activitiesCreated++;
-    }
+    activitiesCreated += await seedDashboardWorked(
+      ctx,
+      quadraticNegativeRateIntervalWorkedActivityFields,
+      workedLinks,
+      "1.2",
+      5,
+    );
 
     const quadraticNegativeRateIntervalGuidedVariant =
       generateTopic12QuadraticNegativeRateIntervalChoice(1);
@@ -709,12 +670,6 @@ export const seedLesson1_2 = internalMutation({
     }
 
     const pointwiseWorkedVariant = generateTopic12PointwiseLeastRateChoice(0);
-    const existingPointwiseWorkedActivity = await ctx.db
-      .query("activities")
-      .withIndex("by_stable_activity_id", (query) =>
-        query.eq("stableActivityId", PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_WORKED_ACTIVITY_ID),
-      )
-      .unique();
     const pointwiseWorkedActivityFields = {
       stableActivityId: PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_WORKED_ACTIVITY_ID,
       componentKey: PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_COMPONENT_KEY,
@@ -737,15 +692,13 @@ export const seedLesson1_2 = internalMutation({
       gradingConfig: PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_WORKED_GRADING_CONFIG,
       updatedAt: now,
     };
-    if (existingPointwiseWorkedActivity) {
-      await ctx.db.patch(existingPointwiseWorkedActivity._id, pointwiseWorkedActivityFields);
-    } else {
-      await ctx.db.insert("activities", {
-        ...pointwiseWorkedActivityFields,
-        createdAt: now,
-      });
-      activitiesCreated++;
-    }
+    activitiesCreated += await seedDashboardWorked(
+      ctx,
+      pointwiseWorkedActivityFields,
+      workedLinks,
+      "1.2",
+      6,
+    );
 
     const pointwiseGuidedVariant = generateTopic12PointwiseLeastRateChoice(1);
     const existingPointwiseGuidedActivity = await ctx.db
@@ -830,15 +783,6 @@ export const seedLesson1_2 = internalMutation({
     const pointwiseOrderingExpectedAnswer = pointwiseOrderingWorkedOutput.expectedAnswer as {
       orderedPointIds: readonly string[];
     };
-    const existingPointwiseOrderingWorkedActivity = await ctx.db
-      .query("activities")
-      .withIndex("by_stable_activity_id", (query) =>
-        query.eq(
-          "stableActivityId",
-          PRECALCULUS_TOPIC_12_POINTWISE_RATE_ORDERING_WORKED_ACTIVITY_ID,
-        ),
-      )
-      .unique();
     const pointwiseOrderingWorkedActivityFields = {
       stableActivityId: PRECALCULUS_TOPIC_12_POINTWISE_RATE_ORDERING_WORKED_ACTIVITY_ID,
       componentKey: PRECALCULUS_TOPIC_12_POINTWISE_RATE_ORDERING_COMPONENT_KEY,
@@ -860,18 +804,13 @@ export const seedLesson1_2 = internalMutation({
       gradingConfig: PRECALCULUS_TOPIC_12_POINTWISE_RATE_ORDERING_WORKED_GRADING_CONFIG,
       updatedAt: now,
     };
-    if (existingPointwiseOrderingWorkedActivity) {
-      await ctx.db.patch(
-        existingPointwiseOrderingWorkedActivity._id,
-        pointwiseOrderingWorkedActivityFields,
-      );
-    } else {
-      await ctx.db.insert("activities", {
-        ...pointwiseOrderingWorkedActivityFields,
-        createdAt: now,
-      });
-      activitiesCreated++;
-    }
+    activitiesCreated += await seedDashboardWorked(
+      ctx,
+      pointwiseOrderingWorkedActivityFields,
+      workedLinks,
+      "1.2",
+      7,
+    );
 
     const pointwiseOrderingGuidedVariant = generateTopic12PointwiseRateOrdering(1);
     const existingPointwiseOrderingGuidedActivity = await ctx.db
@@ -956,7 +895,13 @@ export const seedLesson1_2 = internalMutation({
       activitiesCreated++;
     }
 
-    const phasesCreated = await upsertLessonPhases(ctx, lessonVersionId, phaseData, now);
+    const phasesCreated = await upsertLessonPhases(
+      ctx,
+      lessonVersionId,
+      phaseData,
+      now,
+      workedLinks,
+    );
 
     return {
       lessonId,

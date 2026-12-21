@@ -45,6 +45,30 @@ export function dashboardSource(stableActivityId: string) {
   };
 }
 
+export function approvedDashboardActivity(
+  activity: Doc<"activities">,
+  source: NonNullable<ReturnType<typeof dashboardSource>>,
+  at: number,
+): boolean {
+  const approvedAt = activity.approval?.reviewedAt;
+  return (
+    source.approved &&
+    activity.stableActivityId === source.row.stableActivityId &&
+    activity.approval?.status === "approved" &&
+    approvedAt !== undefined &&
+    Number.isSafeInteger(approvedAt) &&
+    approvedAt > 0 &&
+    approvedAt <= at &&
+    Number.isFinite(activity.updatedAt) &&
+    Number.isFinite(activity.createdAt) &&
+    activity.createdAt <= activity.updatedAt &&
+    activity.updatedAt <= approvedAt &&
+    activity.componentKey === source.row.rendererKey &&
+    sameActivityJson(activity.props, source.row.props) &&
+    sameActivityJson(activity.gradingConfig, { generatorKey: source.generatorKey, variantSeed: 0 })
+  );
+}
+
 export function hasActiveCredential(
   profile: Record<string, unknown>,
   credential: Record<string, unknown> | null,
@@ -141,7 +165,6 @@ export async function dashboardIntroduction(
   const [activity] = activities,
     [lesson] = lessons,
     [review] = reviews;
-  const approvedAt = activity?.approval?.reviewedAt;
   if (
     !teacher ||
     !learner ||
@@ -152,20 +175,7 @@ export async function dashboardIntroduction(
     !activity ||
     activities.length !== 1 ||
     activity._id !== submission.activityId ||
-    activity.approval?.status !== "approved" ||
-    !approvedAt ||
-    !Number.isSafeInteger(approvedAt) ||
-    approvedAt > at ||
-    !Number.isFinite(activity.updatedAt) ||
-    !Number.isFinite(activity.createdAt) ||
-    activity.createdAt > activity.updatedAt ||
-    activity.updatedAt > approvedAt ||
-    activity.componentKey !== source.row.rendererKey ||
-    !sameActivityJson(activity.props, source.row.props) ||
-    !sameActivityJson(activity.gradingConfig, {
-      generatorKey: source.generatorKey,
-      variantSeed: 0,
-    }) ||
+    !approvedDashboardActivity(activity, source, at) ||
     reviews.length !== 1 ||
     !review ||
     review.mode !== "worked_example" ||

@@ -2,12 +2,6 @@ import { afterEach, expect, it, vi } from "vitest";
 import graph from "@/curriculum/skill-graph/nodes.json";
 import catalog from "@/curriculum/skill-graph/blueprints.json";
 import projection from "@/curriculum/skill-graph/projection/practice-v1-activity-map.json";
-import { seedLesson1_1 } from "@/convex/seed/seed_lesson_1_1";
-import { seedLesson1_2 } from "@/convex/seed/seed_lesson_1_2";
-import { seedLesson1_3 } from "@/convex/seed/seed_lesson_1_3";
-import { seedLesson1_4 } from "@/convex/seed/seed_lesson_1_4";
-import { seedLesson1_5 } from "@/convex/seed/seed_lesson_1_5";
-import { seedLesson1_6 } from "@/convex/seed/seed_lesson_1_6";
 import {
   PRECALCULUS_LEARNING_EVIDENCE_PILOT_NODE_IDS,
   PRECALCULUS_PILOT_NODE_ID,
@@ -20,20 +14,20 @@ const skills = new Set<string>(
 );
 
 afterEach(() => {
+  vi.restoreAllMocks();
   vi.doUnmock("@/curriculum/skill-graph/nodes.json");
   vi.doUnmock("@/curriculum/skill-graph/blueprints.json");
   vi.resetModules();
 });
 
-async function seededLessons() {
-  const { db, rows } = createHarness();
+async function seededLessons({ db, rows } = createHarness()) {
   for (const seed of [
-    seedLesson1_1,
-    seedLesson1_2,
-    seedLesson1_3,
-    seedLesson1_4,
-    seedLesson1_5,
-    seedLesson1_6,
+    (await import("@/convex/seed/seed_lesson_1_1")).seedLesson1_1,
+    (await import("@/convex/seed/seed_lesson_1_2")).seedLesson1_2,
+    (await import("@/convex/seed/seed_lesson_1_3")).seedLesson1_3,
+    (await import("@/convex/seed/seed_lesson_1_4")).seedLesson1_4,
+    (await import("@/convex/seed/seed_lesson_1_5")).seedLesson1_5,
+    (await import("@/convex/seed/seed_lesson_1_6")).seedLesson1_6,
   ]) {
     await Reflect.get(seed, "_handler")({ db }, {});
   }
@@ -131,8 +125,22 @@ function mockReview(nodeApproved: boolean, blueprintApproved: boolean) {
 it("requires the assigned Worked link for each of the 17 skills even after approval", async () => {
   mockReview(true, true);
   const { dashboardIntroduction } = await import("@/convex/dashboardIntroduction");
+  const clock = vi.spyOn(Date, "now").mockReturnValue(100);
   const { db, rows } = await seededLessons();
-  const at = Date.now() + 10;
+  const at = 104;
+  for (const row of rows.activities) {
+    if (skills.has(String(row.stableActivityId).replace(/\.worked_example$/, "")))
+      row.approval = { status: "approved", reviewedAt: 101 };
+  }
+  const original = structuredClone(rows.phase_sections);
+  clock.mockReturnValue(102);
+  await seededLessons({ db, rows });
+  expect(rows.phase_sections).toHaveLength(original.length + 17);
+  expect(rows.phase_sections.slice(0, original.length)).toEqual(original);
+  const linked = structuredClone(rows.phase_sections);
+  clock.mockReturnValue(103);
+  await seededLessons({ db, rows });
+  expect(rows.phase_sections).toEqual(linked);
   rows.profiles = ["teacher", "student"].map((role) => ({
     _id: role,
     username: role,
@@ -151,7 +159,7 @@ it("requires the assigned Worked link for each of the 17 skills even after appro
   for (const nodeId of skills) {
     const stableActivityId = nodeId + ".worked_example";
     const activity = rows.activities.find((a) => a.stableActivityId === stableActivityId)!;
-    activity.approval = { status: "approved", reviewedAt: at };
+    expect(activity.updatedAt).toBe(100);
     const lesson = rows.lessons.find((l) => l.orderIndex === Number(nodeId.split(".")[4]))!;
     const version = rows.lesson_versions.find(
       (v) => v.lessonId === lesson._id && v.status === "published",
@@ -203,18 +211,80 @@ it("requires the assigned Worked link for each of the 17 skills even after appro
         submission as never,
         at + 1,
       );
-    expect((await check())?.status, nodeId).toBe("unavailable");
-    await db.insert("phase_sections", {
-      phaseVersionId: phase._id,
-      sectionType: "activity",
-      sequenceOrder: rows.phase_sections.length + 1,
-      createdAt: at,
-      content: { activityId: activity._id, componentKey: activity.componentKey },
-    });
+    const matches = rows.phase_sections.filter(
+      (section) => (section.content as { activityId?: string }).activityId === activity._id,
+    );
+    expect(matches, nodeId).toHaveLength(1);
+    expect(matches[0]).toMatchObject({ phaseVersionId: phase._id, createdAt: 102 });
     expect(await check(), nodeId).toMatchObject({
       status: "pending",
       classChoices: [{ classId: "class", className: "AP" }],
       evidence: { nodeId, activityId: stableActivityId },
     });
   }
+});
+
+it("preserves partial approvals without shifting links or reusing a changed review", async () => {
+  mockReview(true, true);
+  const clock = vi.spyOn(Date, "now").mockReturnValue(100);
+  const { db, rows } = await seededLessons();
+  const examples = rows.activities.filter(
+    (a) =>
+      String(a.stableActivityId).includes(".skill.1.2.") &&
+      String(a.stableActivityId).endsWith(".worked_example"),
+  );
+  expect(examples).toHaveLength(6);
+  const approval = { status: "approved", reviewedAt: 101 };
+  const [first, last, stale, future, changed] = examples;
+  last!.approval = stale!.approval = changed!.approval = approval;
+  stale!.updatedAt = 102;
+  future!.approval = { status: "approved", reviewedAt: 105 };
+  changed!.props = { newContent: true };
+  const links = () =>
+    rows.phase_sections.filter((section) =>
+      examples.some((a) => a._id === (section.content as { activityId?: string }).activityId),
+    );
+  clock.mockReturnValue(103);
+  await seededLessons({ db, rows });
+  expect(changed!.approval).toEqual({ status: "unreviewed" });
+  expect(links()).toHaveLength(1);
+  const prior = structuredClone(links()[0]);
+  expect(prior).toMatchObject({ content: { activityId: last!._id } });
+  first!.approval = approval;
+  clock.mockReturnValue(104);
+  await seededLessons({ db, rows });
+  expect(links()).toHaveLength(2);
+  expect(links()).toContainEqual(prior);
+  expect(links()).toContainEqual(
+    expect.objectContaining({ content: expect.objectContaining({ activityId: first!._id }) }),
+  );
+});
+
+it("does not replace another lesson section with an approved dashboard link", async () => {
+  mockReview(true, true);
+  const clock = vi.spyOn(Date, "now").mockReturnValue(100);
+  const { db, rows } = await seededLessons();
+  const example = rows.activities.find(
+    (a) =>
+      String(a.stableActivityId).includes(".skill.1.6.") &&
+      String(a.stableActivityId).endsWith(".worked_example"),
+  )!;
+  const lesson = rows.lessons.find((l) => l.orderIndex === 6)!;
+  const version = rows.lesson_versions.find((v) => v.lessonId === lesson._id)!;
+  const phase = rows.phase_versions.find(
+    (p) => p.lessonVersionId === version._id && p.phaseType === "worked_example",
+  )!;
+  const content = { markdown: "Existing teacher example" };
+  await db.insert("phase_sections", {
+    phaseVersionId: phase._id,
+    sectionType: "text",
+    sequenceOrder: 2,
+    createdAt: 100,
+    content,
+  });
+  const existing = rows.phase_sections.at(-1)!;
+  example.approval = { status: "approved", reviewedAt: 101 };
+  clock.mockReturnValue(102);
+  await expect(seededLessons({ db, rows })).rejects.toThrow(/occupied/);
+  expect(existing.content).toEqual(content);
 });

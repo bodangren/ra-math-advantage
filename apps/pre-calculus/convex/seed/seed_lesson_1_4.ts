@@ -1,4 +1,5 @@
-import { upsertLessonPhases } from "./lesson_phases";
+import { seedDashboardWorked } from "./dashboard_worked";
+import { type Attachment, upsertLessonPhases } from "./lesson_phases";
 import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 import {
@@ -208,6 +209,7 @@ export const seedLesson1_4 = internalMutation({
     ] as const;
 
     let activitiesCreated = 0;
+    const workedLinks: Attachment[] = [];
 
     const polynomialWorkedVariant = generateTopic14PolynomialDegreeLeadingCoefficient(0);
     const polynomialWorkedOutput = generateTopic14PolynomialDegreeLeadingCoefficientOutput(0);
@@ -230,24 +232,13 @@ export const seedLesson1_4 = internalMutation({
         PRECALCULUS_TOPIC_14_POLYNOMIAL_DEGREE_LEADING_COEFFICIENT_WORKED_GRADING_CONFIG,
       updatedAt: now,
     };
-    const existingPolynomialWorkedActivity = await ctx.db
-      .query("activities")
-      .withIndex("by_stable_activity_id", (query) =>
-        query.eq(
-          "stableActivityId",
-          PRECALCULUS_TOPIC_14_POLYNOMIAL_DEGREE_LEADING_COEFFICIENT_WORKED_ACTIVITY_ID,
-        ),
-      )
-      .unique();
-    if (existingPolynomialWorkedActivity) {
-      await ctx.db.patch(existingPolynomialWorkedActivity._id, polynomialWorkedActivityFields);
-    } else {
-      await ctx.db.insert("activities", {
-        ...polynomialWorkedActivityFields,
-        createdAt: now,
-      });
-      activitiesCreated++;
-    }
+    activitiesCreated += await seedDashboardWorked(
+      ctx,
+      polynomialWorkedActivityFields,
+      workedLinks,
+      "1.4",
+      2,
+    );
 
     const polynomialGuidedVariant = generateTopic14PolynomialDegreeLeadingCoefficient(1);
     const polynomialGuidedActivityFields = {
@@ -350,24 +341,13 @@ export const seedLesson1_4 = internalMutation({
       gradingConfig: PRECALCULUS_TOPIC_14_POLYNOMIAL_EXTREMA_WORKED_GRADING_CONFIG,
       updatedAt: now,
     };
-    const existingPolynomialExtremaWorkedActivity = await ctx.db
-      .query("activities")
-      .withIndex("by_stable_activity_id", (query) =>
-        query.eq("stableActivityId", PRECALCULUS_TOPIC_14_POLYNOMIAL_EXTREMA_WORKED_ACTIVITY_ID),
-      )
-      .unique();
-    if (existingPolynomialExtremaWorkedActivity) {
-      await ctx.db.patch(
-        existingPolynomialExtremaWorkedActivity._id,
-        polynomialExtremaWorkedActivityFields,
-      );
-    } else {
-      await ctx.db.insert("activities", {
-        ...polynomialExtremaWorkedActivityFields,
-        createdAt: now,
-      });
-      activitiesCreated++;
-    }
+    activitiesCreated += await seedDashboardWorked(
+      ctx,
+      polynomialExtremaWorkedActivityFields,
+      workedLinks,
+      "1.4",
+      3,
+    );
 
     const polynomialExtremaGuidedOutput = generateTopic14PolynomialExtremaFromGraphOutput(1);
     const polynomialExtremaGuidedPublicProps = (
@@ -471,21 +451,13 @@ export const seedLesson1_4 = internalMutation({
       gradingConfig: PRECALCULUS_TOPIC_14_RATE_SIGN_AND_TREND_WORKED_GRADING_CONFIG,
       updatedAt: now,
     };
-    const existingRateSignWorkedActivity = await ctx.db
-      .query("activities")
-      .withIndex("by_stable_activity_id", (query) =>
-        query.eq("stableActivityId", PRECALCULUS_TOPIC_14_RATE_SIGN_AND_TREND_WORKED_ACTIVITY_ID),
-      )
-      .unique();
-    if (existingRateSignWorkedActivity) {
-      await ctx.db.patch(existingRateSignWorkedActivity._id, rateSignWorkedActivityFields);
-    } else {
-      await ctx.db.insert("activities", {
-        ...rateSignWorkedActivityFields,
-        createdAt: now,
-      });
-      activitiesCreated++;
-    }
+    activitiesCreated += await seedDashboardWorked(
+      ctx,
+      rateSignWorkedActivityFields,
+      workedLinks,
+      "1.4",
+      4,
+    );
 
     const rateSignGuidedOutput = generateTopic14RateSignAndTrendOutput(1);
     const rateSignGuidedPublicProps = (
@@ -586,27 +558,13 @@ export const seedLesson1_4 = internalMutation({
       gradingConfig: PRECALCULUS_TOPIC_14_POLYNOMIAL_END_BEHAVIOR_WORKED_GRADING_CONFIG,
       updatedAt: now,
     };
-    const existingPolynomialEndWorkedActivity = await ctx.db
-      .query("activities")
-      .withIndex("by_stable_activity_id", (query) =>
-        query.eq(
-          "stableActivityId",
-          PRECALCULUS_TOPIC_14_POLYNOMIAL_END_BEHAVIOR_WORKED_ACTIVITY_ID,
-        ),
-      )
-      .unique();
-    if (existingPolynomialEndWorkedActivity) {
-      await ctx.db.patch(
-        existingPolynomialEndWorkedActivity._id,
-        polynomialEndWorkedActivityFields,
-      );
-    } else {
-      await ctx.db.insert("activities", {
-        ...polynomialEndWorkedActivityFields,
-        createdAt: now,
-      });
-      activitiesCreated++;
-    }
+    activitiesCreated += await seedDashboardWorked(
+      ctx,
+      polynomialEndWorkedActivityFields,
+      workedLinks,
+      "1.4",
+      5,
+    );
 
     const polynomialEndGuidedOutput = generateTopic14PolynomialEndBehaviorOutput(1);
     const polynomialEndGuidedPublicProps = (
@@ -692,7 +650,13 @@ export const seedLesson1_4 = internalMutation({
       activitiesCreated++;
     }
 
-    const phasesCreated = await upsertLessonPhases(ctx, lessonVersionId, phaseData, now);
+    const phasesCreated = await upsertLessonPhases(
+      ctx,
+      lessonVersionId,
+      phaseData,
+      now,
+      workedLinks,
+    );
 
     return {
       lessonId,

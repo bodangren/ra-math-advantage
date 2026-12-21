@@ -1,4 +1,5 @@
-import { upsertLessonPhases } from "./lesson_phases";
+import { seedDashboardWorked } from "./dashboard_worked";
+import { type Attachment, upsertLessonPhases } from "./lesson_phases";
 import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 import {
@@ -195,6 +196,7 @@ export const seedLesson1_3 = internalMutation({
     ] as const;
 
     let activitiesCreated = 0;
+    const workedLinks: Attachment[] = [];
 
     const ratePatternWorkedVariant = generateTopic13RatePatternClassification(0);
     const ratePatternWorkedOutput = generateTopic13RatePatternClassificationOutput(0);
@@ -202,15 +204,6 @@ export const seedLesson1_3 = internalMutation({
       string,
       string
     >;
-    const existingRatePatternWorkedActivity = await ctx.db
-      .query("activities")
-      .withIndex("by_stable_activity_id", (query) =>
-        query.eq(
-          "stableActivityId",
-          PRECALCULUS_TOPIC_13_RATE_PATTERN_CLASSIFICATION_WORKED_ACTIVITY_ID,
-        ),
-      )
-      .unique();
     const ratePatternWorkedActivityFields = {
       stableActivityId: PRECALCULUS_TOPIC_13_RATE_PATTERN_CLASSIFICATION_WORKED_ACTIVITY_ID,
       componentKey: PRECALCULUS_TOPIC_13_RATE_PATTERN_CLASSIFICATION_COMPONENT_KEY,
@@ -227,15 +220,13 @@ export const seedLesson1_3 = internalMutation({
       gradingConfig: PRECALCULUS_TOPIC_13_RATE_PATTERN_CLASSIFICATION_WORKED_GRADING_CONFIG,
       updatedAt: now,
     };
-    if (existingRatePatternWorkedActivity) {
-      await ctx.db.patch(existingRatePatternWorkedActivity._id, ratePatternWorkedActivityFields);
-    } else {
-      await ctx.db.insert("activities", {
-        ...ratePatternWorkedActivityFields,
-        createdAt: now,
-      });
-      activitiesCreated++;
-    }
+    activitiesCreated += await seedDashboardWorked(
+      ctx,
+      ratePatternWorkedActivityFields,
+      workedLinks,
+      "1.3",
+      2,
+    );
 
     const ratePatternGuidedVariant = generateTopic13RatePatternClassification(1);
     const existingRatePatternGuidedActivity = await ctx.db
@@ -335,21 +326,13 @@ export const seedLesson1_3 = internalMutation({
       gradingConfig: PRECALCULUS_TOPIC_13_CONCAVITY_WORKED_GRADING_CONFIG,
       updatedAt: now,
     };
-    const existingConcavityWorkedActivity = await ctx.db
-      .query("activities")
-      .withIndex("by_stable_activity_id", (query) =>
-        query.eq("stableActivityId", PRECALCULUS_TOPIC_13_CONCAVITY_WORKED_ACTIVITY_ID),
-      )
-      .unique();
-    if (existingConcavityWorkedActivity) {
-      await ctx.db.patch(existingConcavityWorkedActivity._id, concavityWorkedActivityFields);
-    } else {
-      await ctx.db.insert("activities", {
-        ...concavityWorkedActivityFields,
-        createdAt: now,
-      });
-      activitiesCreated++;
-    }
+    activitiesCreated += await seedDashboardWorked(
+      ctx,
+      concavityWorkedActivityFields,
+      workedLinks,
+      "1.3",
+      3,
+    );
 
     const concavityGuidedVariant = generateTopic13ConcavityFromRateChange(1);
     const concavityGuidedActivityFields = {
@@ -423,7 +406,13 @@ export const seedLesson1_3 = internalMutation({
       activitiesCreated++;
     }
 
-    const phasesCreated = await upsertLessonPhases(ctx, lessonVersionId, phaseData, now);
+    const phasesCreated = await upsertLessonPhases(
+      ctx,
+      lessonVersionId,
+      phaseData,
+      now,
+      workedLinks,
+    );
 
     return {
       lessonId,
