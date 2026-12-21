@@ -14,6 +14,64 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `f645646` has 976 skills, 1,155 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
+### January 1 readiness on 22 December
+
+**Aim for teacher-led use first.** School access to all four courses remains unverified. Keep automatic placement and transfer of credit off until the school verifies student identity and the evidence for each decision. The [local report](../../../outputs/hs-curriculum-review.html) shows where to check the work.
+
+| Course | Instructional lessons or topics | Scheduled assessments with retakes | Objectives with a direct skill and worked example | Objectives that need combined evidence |
+|---|---:|---:|---:|---:|
+| Integrated Math 1 (IM1) | 93 | 9 | 142 of 145 | 3 |
+| Integrated Math 2 (IM2) | 96 | 9 | 118 of 123 | 5 |
+| Integrated Math 3 (IM3) | 52 | 9 | 74 of 75 | 2 |
+| Advanced Placement (AP) Precalculus | 58 | 17 | 89 of 90 | 1 |
+| Total | 299 | 44 | 423 of 433 | 11 |
+
+The 44 draft assessments and their retakes give 88 forms. The counts exclude the AP review in Topic 1.15 and seven IM2 topic labels. The last two columns overlap. IM3 objective M07-O08 has both links. It also requires algebraic and graphical solutions of rational equations and inequalities. Review all four operations. A link alone cannot establish mastery.
+
+In **Objectives**, check the following work before awarding credit.
+
+- In IM1, check absolute value (M01-O09), residual plots and fit (M05-O10), and equations of parallel or perpendicular lines (M07-O05).
+- In IM2, check both circle constructions (M05-A9), graph transformations (M08-A13), absolute value equations and inequalities (M09-A4), three methods for systems (M09-A6) and both angle identities (M13-A7).
+- In IM3, check rational equations and inequalities (M07-O08). Check variable classification and expected outcomes separately (M08-O05).
+- In AP Precalculus, check exponential and logarithmic equations and inequalities (2.13.A).
+
+**Before the first class**
+
+1. Verify school accounts, enrollment, published editions and assignments in each course. Use a student account to submit a wrong answer. Check the earlier step, help and a new problem. Verify the first score and the new attempt in the teacher view.
+2. Review the assessment questions, time limits, keys and scoring with teachers. Keep 84 IM3 mastery holds and four withdrawals in effect.
+3. Review the 98 draft prerequisites. Of these, 29 start in a prior course. Verify that each proposed skill match requires equivalent work. Check a student who enters a later course without an earlier record. A missing result gives no evidence of failure.
+4. Verify the test version and instructional areas on the school's NWEA MAP Growth Integrated Math 1, 2 and 3 reports. Use the [matching guide](#match-student-evidence-to-map-growth-on-22-december) to compare each student's dated evidence with the same test and area. Local checks cover 12 areas. A school correlation still needs matched school results.
+
+**Grading in January.** The server scores supported answers. Teachers use rubrics for work that requires judgment. The [artificial intelligence (AI) grading plan](../../archive/openrouter-sdk-ai-layer_20261114/spec.md#follow-up-work) requires a later evaluation with real work that teachers have scored. No AI score changes student mastery in these four courses.
+
+### AP tangent practice and placement on 22 December
+
+**Use the same task for direct entry from either course.** In Advanced Placement (AP) Precalculus, open [Topic 3.8](../../../apps/pre-calculus/curriculum/modules/unit-03-trigonometric-polar/lesson-3-8/lesson.md). Select **Construct a tangent branch from the unit circle**. Ask for a sketch. A student can try this check without an Integrated Math 3 (IM3) record. The [server](../../../apps/pre-calculus/convex/course.ts) requires the published lesson in Unit 3. A published Topic 1.8 cannot substitute for Topic 3.8.
+
+**Check the marked step.** The [12 versions](../../../apps/pre-calculus/lib/practice/tangent-transfer.ts) change the angle and the branch. Each version scores six answers. A missed step suggests a question. It does not establish a weakness. Use the [earlier questions](../../../apps/pre-calculus/lib/practice/tangent-recovery.ts) before assigning help.
+
+| Missed part | Ask the student to show | Where to look |
+|---|---|---|
+| Slope | Divide the vertical coordinate by the horizontal coordinate. Check the sign. | [IM3 Lesson 9.3](../../../outputs/hs-curriculum-review.html#skills-942) |
+| Axis rays | Explain why a vertical ray gives no tangent value and a horizontal ray gives zero. | AP Topic 3.2 and IM3 Lesson 9.2 Examples 3 and 4 |
+| One or both asymptotes | Find the two nearest vertical rays. Use one check for both errors. | [AP Topic 3.2](../../../outputs/hs-curriculum-review.html#skills-911) |
+| Limit | Check both coordinate signs as the horizontal coordinate approaches zero. | [AP Topic 3.8](../../../outputs/hs-curriculum-review.html#skills-919) |
+| Adjacent branch | Explain why a half turn preserves the ratio. | AP Topic 3.8 |
+
+**Confirm the sketch separately.** The software checks the six answers. The teacher checks the actual drawing and reasoning. Open **Written skill checks** and select **Skill row 919**. Use [separate questions](../../../apps/pre-calculus/curriculum/skill-checks/tangent.json) for direct entry, return after help and later independent confirmation. Check the two asymptotes and the direction of the curve. A valid slope does not establish graph construction. The practice score does not grant mastery, transfer credit or change the 18 dashboard skills.
+
+**Other placement corrections.** Use the [teacher report](../../../outputs/hs-curriculum-review.html) to check each new case. In [Topic 1.8](../../../outputs/hs-curriculum-review.html#prerequisites-880), separate a repeated zero from a hole or an excluded denominator zero. In [Topic 2.7](../../../outputs/hs-curriculum-review.html#prerequisites-899), check the input restrictions of both functions. In [Topic 2.10](../../../outputs/hs-curriculum-review.html#prerequisites-902), reflect the points of an exponential graph with initial value one. In Unit 4, distinguish [direction of motion](../../../outputs/hs-curriculum-review.html#prerequisites-929), [inverse transformations](../../../outputs/hs-curriculum-review.html#prerequisites-940) and [recovery of a feasible prior state](../../../outputs/hs-curriculum-review.html#prerequisites-968).
+
+**Local verification.** Before the change, the student route rejected Topic 3.8 and the lesson had no scored tangent check. The [server tests](../../../apps/pre-calculus/__tests__/convex/transfer-practice.test.ts) now check all 12 points, scores and repeated submissions. The [recovery tests](../../../apps/pre-calculus/__tests__/lib/practice/transfer-recovery.test.ts) cover 996 answer fields on 228 problems across 19 skills. All 85 focused tests passed. They covered every line of the two new practice files.
+
+A signed-in student in a disposable class scored 6/6, 0/6 and 6/6 on three different versions. All five earlier checks appeared after the second attempt and reload. The teacher saw all 114 attempts across three pages. The report showed 19 skills and 60 suggested checks. It left the mastery fields empty. No school data or paid model was used.
+
+**Open graph issue.** The [local graph](../../../apps/pre-calculus/curriculum/skill-graph/nodes.json) lacks seven worked examples from the current Unit 3 lessons. The [shared review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) has Topic 3.1 Example 4, Topic 3.4 Example 4, Topic 3.8 Example 5 and Topic 3.12 Example 5. Both graphs still lack Topic 3.8 Example 6 on transformations, Topic 3.12 Example 6 on sum identities and Topic 3.14 Example 5 on a polar circle. Check the example text, standards and practice links before using the graph for credit.
+
+**Release checks.** The [lesson setup](../../../apps/pre-calculus/convex/seed.ts) uses `seed:seedTransferPractice` to add missing activities. A new activity starts with status `unreviewed`. Review the material with a teacher and verify the published edition and link at school. No production data changed.
+
+Commit `53be4bc8b` separates the labeled practice angles from the written questions. An independent review found repeated angles. The first full report run used the earlier expected angle during that correction. The final run passed all 79 report tests. The AP suite passed 7,621 tests. One source inventory check skipped the unavailable local Passwater files. The signed-in teacher opened all three questions and separate keys at a width of 390 pixels. Formatting, lint, type checks, builds and Measure Doctor passed in the isolated copy.
+
 ### IM3 errors and shared placement checks on 22 December
 
 **Use the scored part to select a question.** Open the student's lesson responses. For assigned work, you can also open the student's competency history. Review the marked step before you select **Open skill check**. Use only the part of the written question that matches the error. Ask the student to show the operation before you give help. After instruction, give the return problem. Ask for independent confirmation on a later day.
@@ -113,7 +171,7 @@ The isolated IM3 run passed 8,288 tests before the final standard corrections. T
 
 ### AP practice history and earlier skills on 22 December
 
-The Advanced Placement (AP) Precalculus gradebook shows the last 100 practice submissions in the class view. Use the [skill history](../../../apps/pre-calculus/app/teacher/gradebook/%5Bstudent%5D/page.tsx) for older attempts on the 18 independent skill checks in Topics 1.1–1.6. This history covers scored skill checks. It excludes optional review answers and written grades.
+The Advanced Placement (AP) Precalculus gradebook shows the last 100 practice submissions in the class view. Use the [skill history](../../../apps/pre-calculus/app/teacher/gradebook/%5Bstudent%5D/page.tsx) for older attempts on the 19 independent skill checks in Topics 1.1–1.6 and 3.8. This history covers scored skill checks. It excludes optional review answers and written grades.
 
 1. Open **Gradebook**. Select the student. Under **Practice results**, select **Review all skill checks**. Verify the student and class against school records. Work can span classes.
 2. Copy the practice rows. Use **Older practice** until you have all relevant pages. Each page examines up to 50 submissions. A page can have no skill checks. If you use a [temporary key](#temporary-review-keys-on-21-december), enter the same key on each page. Keep all rows private.
@@ -1882,6 +1940,8 @@ The [skill table](./hs-prerequisite-review.csv) has one row for each of 941 dist
 I checked all 2,877 nodes, 6,474 edges, 300 lesson records, and 440 objective or topic records by computer. I read the rationale for each prerequisite and checked selected tasks against the crosswalk and the local source reviews. I did not independently regrade all 1,277 Worked examples or reopen all publisher originals. The review covers the checked-in data and local functions. It does not measure student outcomes or a live deployment.
 
 ## Course readiness
+
+The table below gives the original audit counts. See [January 1 readiness](#january-1-readiness-on-22-december) for the current counts.
 
 Open the [interactive report](../../../outputs/hs-curriculum-review.html) locally. Select a course or instructional area. Follow a skill row number to see a proposed diagnostic check and its limits. A row number refers to this review. Use the skill identifier for student records.
 

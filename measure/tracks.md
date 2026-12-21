@@ -1,6 +1,8 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   The [January 1 readiness review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#january-1-readiness-on-22-december) identifies 11 objectives that require combined evidence. School delivery and automatic placement remain open.
+   The [AP tangent check](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-tangent-practice-and-placement-on-22-december) adds 12 problems and five earlier checks. The teacher checks the drawing separately. The student can enter without an IM3 record. School verification remains open.
    The [IM3 error review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-errors-and-shared-placement-checks-on-22-december) connects 132 scored parts to 12 optional teacher checks. The shared placement questions now test domain restrictions and use a different arc from the scheduled test.
    The [IM3 independent skill checks](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-independent-skill-checks-on-22-december) cover 12 skills without an exact Independent assignment. All 72 local print checks passed. Teacher review and school verification remain open.
    The [IM3 skill standards](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-skill-standards-on-22-december) match 103 shared skills. Seven local source decisions need review. The teacher and practice records exclude 80 empty Independent records.
