@@ -14,6 +14,22 @@ The [student checks](#student-checks-on-21-december) now cover the 34 prerequisi
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `d1c348b` has 976 skills, 1,152 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
+### Grading and evidence dates on 21 December
+
+**January scope.** Use automatic checks for answers that the app can verify. Use a rubric and teacher review for explanations, proofs and models when the app cannot establish correctness. The [practice specification](./spec.md) sets this rule. The [artificial intelligence (AI) plan](../../archive/openrouter-sdk-ai-layer_20261114/spec.md#follow-up-work) reserves math evaluation for later work. That work requires real student responses that teachers have graded. The current series does not use AI to award mastery.
+
+**Integrated Math 2 (IM2).** Open the [saved answers page](../../../apps/integrated-math-2/app/teacher/students/%5Bid%5D/page.tsx) for one student in one class. Copy the checkpoint rows from each relevant page. Open **Student progress** in the [report](../../../outputs/hs-curriculum-review.html). Select **Review IM2 checkpoints**. Enter the two cutoff dates in Coordinated Universal Time (UTC). Paste all the rows together. Select **Review checkpoints**.
+
+Each row gives the course, time, lesson, attempt number and score. The rows omit names, account identifiers and written answers. Keep the rows private. The report cannot detect mixed students. It skips duplicate rows and rejects conflicting scores for the same lesson, time and attempt. A new assignment can restart the attempt count.
+
+If the latest attempt in the current period has an error, check the original work. Use a worksheet only when it matches the method. The Common Core codes describe lesson skills. The report keeps these checkpoints separate from mastery, placement and MAP Growth comparisons.
+
+**AP Precalculus.** The [gradebook](../../../apps/pre-calculus/app/teacher/gradebook/%5Bstudent%5D/page.tsx) shows the submission time and the latest grading time. A regrade replaces the previous score and grading time. Exclude the score if either date is missing, invalid or after the decision cutoff. The app cannot reconstruct earlier grades. Verify the original task, edition and independent work before a standard decision.
+
+**Local verification.** An IM2 student missed the Lesson 12.5 checkpoint and used hints. The teacher copied the miss and then both attempts. The report kept the original error. It removed the worksheet suggestions after the correction. The second class kept separate scores. In AP Precalculus, a teacher revised a Topic 1.6 score. The submission time stayed fixed. The latest grade time changed. The student saw the revised score.
+
+The isolated copy passed 621 IM2 tests, 6,665 AP tests and 35 report tests. One AP source check skipped the missing local packets. Both changed teacher pages had full line coverage. Formatting, lint, type checks, builds and Measure Doctor passed. These checks used disposable local accounts. School verification and matched MAP Growth results remain open.
+
 ### Review of 30 draft links on 21 December
 
 We checked eight links into IM2, thirteen into IM3 and nine into AP Precalculus. Each check compared the full skill with the actual lesson questions. One earlier skill was too broad. The other 29 links still need curriculum approval. A single response can show only part of a skill.
