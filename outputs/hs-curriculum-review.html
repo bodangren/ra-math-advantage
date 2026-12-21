@@ -53331,6 +53331,13 @@
                   (c === "All courses" || c === "IM1" ? moduleThreePractice(id, r) : "") +
                   (c === "All courses" || c === "APPC" ? topicOnePractice(id, r) : "") +
                   apLessonReview(id, r) +
+                  (id === "map" && r.Scope === "Core"
+                    ? "<dt>Independent work</dt><dd>" +
+                      esc(r.Course) +
+                      " teacher dashboard · Open Common Core checks. Select " +
+                      esc(r["Common Core"]) +
+                      ". Review existing work first. Use Direct entry if you need more evidence. After instruction, use Return after help. Give Independent confirmation on another day. Check the whole standard before recording mastery in Student progress.</dd>"
+                    : "") +
                   (id === "skills" ? skillPrerequisites(Number(r["Review row"])) : "") +
                   Object.entries(r)
                     .filter(([k, v]) => v)

@@ -99,6 +99,38 @@ test("keep course evidence, standards and test windows separate", async (t) => {
     await page.selectOption("#course", "All courses");
     assert.match(await page.locator("#list summary").innerText(), /Direct skill link/);
   });
+  await t.test("locate independent work for each course and core code", async () => {
+    await tab("MAP alignment");
+    while (await page.locator("#more").count()) await page.locator("#more").click();
+    const items = page.locator("#list details");
+    assert.equal(await items.count(), 177);
+    const hints = items
+      .locator("dt")
+      .filter({ hasText: /^Independent work$/ })
+      .locator("xpath=following-sibling::dd[1]");
+    const texts = await hints.allTextContents();
+    assert.equal(texts.length, 161);
+    for (const n of [1, 2, 3]) {
+      const bank = JSON.parse(
+        readFileSync(
+          new URL(
+            `../../../apps/integrated-math-${n}/curriculum/standard-checks.json`,
+            import.meta.url,
+          ),
+          "utf8",
+        ),
+      );
+      const courseHints = texts.filter((text) => text.startsWith("IM" + n + " "));
+      assert.equal(courseHints.length, Object.keys(bank).length);
+      for (const code of Object.keys(bank)) {
+        const hint = courseHints.find((text) => text.includes("Select " + code + ". "));
+        assert.match(hint ?? "", /Common Core checks.*Independent confirmation/, code);
+      }
+    }
+    const extras = items.filter({ hasText: "Additional (+)" });
+    assert.equal(await extras.count(), 16);
+    assert.equal(await extras.filter({ hasText: "Common Core checks" }).count(), 0);
+  });
   await t.test("open a component check only from a target skill", async () => {
     await tab("MAP alignment");
     await page.fill("#search", "A-CED.A.1");
