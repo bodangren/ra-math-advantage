@@ -15,6 +15,12 @@ const checks = {
         "Connect (1, −6), (4, −1), (6, −8) and (10, −8) in order with line segments. Which intervals show increase, decrease and constant value, in that order?",
       choices: ["[4, 6], [1, 4], [6, 10]", "[1, 4], [4, 6], [6, 10]", "None, [1, 6], [6, 10]"],
       answer: "[1, 4], [4, 6], [6, 10]",
+      choiceChecks: {
+        "[4, 6], [1, 4], [6, 10]":
+          "Trace the segment from x = 4 to x = 6. Does the output rise from −1 to −8?",
+        "None, [1, 6], [6, 10]":
+          "Compare −6 and −1 on a number line. Can a graph rise while both outputs are negative?",
+      },
       explanation:
         "From left to right, the output rises from −6 to −1. It falls to −8 and then stays at −8. Use the input values for the interval endpoints.",
     },
@@ -39,6 +45,12 @@ const checks = {
         "Connect (−4, −3), (0, −3), (2, −10) and (5, −6) in order with line segments. Give the intervals of increase, decrease and constant value, in that order.",
       choices: ["[2, 5], [0, 2], [−4, 0]", "[0, 2], [2, 5], [−4, 0]", "None, [0, 5], [−4, 0]"],
       answer: "[2, 5], [0, 2], [−4, 0]",
+      choiceChecks: {
+        "[0, 2], [2, 5], [−4, 0]":
+          "Compare the heights at x = 0 and x = 2. Which was greater before the turn?",
+        "None, [0, 5], [−4, 0]":
+          "Look at the last segment. Does the output keep falling as it moves from −10 to −6?",
+      },
       explanation:
         "The first segment is level. The output then falls from −3 to −10. It rises from −10 to −6 as x increases from 2 to 5.",
     },
@@ -52,6 +64,10 @@ const checks = {
       prompt: "The average rate of change of f on [3, 9] is −3. If f(3) = 14, what is f(9)?",
       choices: ["11", "32", "−4"],
       answer: "−4",
+      choiceChecks: {
+        "11": "Does the rate −3 give the change for one input unit or for the whole interval from 3 to 9?",
+        "32": "With a negative average rate and increasing input, should the final value exceed 14?",
+      },
       explanation:
         "The input increases by 6. The output changes by −3 × 6 = −18. Add this change to 14 to get −4.",
     },
@@ -73,6 +89,10 @@ const checks = {
       prompt: "The average rate of change of g on [−2, 5] is −6. If g(−2) = 35, what is g(5)?",
       choices: ["29", "−7", "5"],
       answer: "−7",
+      choiceChecks: {
+        "5": "Measure the full distance from −2 to 5. Would using just the right endpoint count every unit?",
+        "29": "How many input units separate the endpoints? Apply the rate once for each unit.",
+      },
       explanation:
         "The width is 5 − (−2) = 7. The output changes by −6 × 7 = −42. The final output is 35 − 42 = −7.",
     },
@@ -91,6 +111,12 @@ const checks = {
         "The rates are 12, 9 and 6. The graph is concave down.",
       ],
       answer: "The rates are 4, 3 and 2. The graph is concave down.",
+      choiceChecks: {
+        "The rates are 4, 3 and 2. The graph is concave up.":
+          "Follow the rates from 4 to 3 to 2. Does concavity depend on the outputs or on how the slopes change?",
+        "The rates are 12, 9 and 6. The graph is concave down.":
+          "Each input interval has width 3. How do you convert an output change into an average rate?",
+      },
       explanation:
         "Divide each output change by 3. The rates decrease from 4 to 3 to 2. The graph is concave down even though the outputs increase.",
     },
@@ -118,6 +144,12 @@ const checks = {
         "The rates are −5, −3 and −1. The graph is concave up.",
       ],
       answer: "The rates are −5, −3 and −1. The graph is concave up.",
+      choiceChecks: {
+        "The rates are −5, −3 and −1. The graph is concave down.":
+          "Place −5, −3 and −1 on a number line. Are the slopes increasing or decreasing?",
+        "The rates are −15, −9 and −3. The graph is concave up.":
+          "Divide each difference in output by its input change. Do the numbers still match this list?",
+      },
       explanation:
         "Divide the changes by 3. The rates increase from −5 to −3 to −1. The graph is concave up even though the outputs decrease.",
     },
@@ -132,6 +164,10 @@ const checks = {
         "For p(x) = −2(x − 4)² + 7 on [−6, 9], find the full open interval where the rate is positive and decreasing.",
       choices: ["(4, 9)", "(−6, 4)", "(−6, −4)"],
       answer: "(−6, 4)",
+      choiceChecks: {
+        "(4, 9)": "Trace the parabola to the right of its vertex. Is its rate positive there?",
+        "(−6, −4)": "Which x makes x − 4 zero? Use that input to locate the turn.",
+      },
       explanation:
         "The vertex occurs at x = 4. The parabola opens down, so its slope decreases throughout. Its slope is positive to the left of 4.",
     },
@@ -154,6 +190,10 @@ const checks = {
         "On [−10, 8], where does q(x) = 9 − (x + 4)² have a positive and decreasing rate? Choose the full open interval.",
       choices: ["(−10, 4)", "(−4, 8)", "(−10, −4)"],
       answer: "(−10, −4)",
+      choiceChecks: {
+        "(−10, 4)": "Solve x + 4 = 0. Does the proposed interval extend past the peak?",
+        "(−4, 8)": "Compare q(0) and q(1) on this interval. Do those outputs show a positive rate?",
+      },
       explanation:
         "The vertex has input −4. The graph opens down. Its slope is positive from −10 to −4 and falls to zero at the vertex.",
     },
@@ -168,6 +208,12 @@ const checks = {
         "A nonzero polynomial with real coefficients has a triple zero at 6 and zeros at 2i and 4 + 3i. Which additional zeros are required, and what is the least degree?",
       choices: ["−2i and 4 − 3i, degree 7", "−2i and 4 − 3i, degree 5", "−2i only, degree 6"],
       answer: "−2i and 4 − 3i, degree 7",
+      choiceChecks: {
+        "−2i and 4 − 3i, degree 5":
+          "How many factors of x − 6 does a triple zero require? Count those factors before the nonreal pairs.",
+        "−2i only, degree 6":
+          "Check each nonreal zero separately. What does the conjugate rule require for 4 + 3i?",
+      },
       explanation:
         "Each nonreal zero requires its conjugate. The conjugates are −2i and 4 − 3i. Count the triple zero three times. The least degree is 3 + 2 + 2 = 7.",
     },
@@ -191,6 +237,12 @@ const checks = {
         "A nonzero polynomial with real coefficients has a zero of multiplicity 4 at 1 and zeros at −2 − i and 6i. Which additional zeros are required, and what is the least degree?",
       choices: ["2 + i and −6i, degree 8", "−2 + i and −6i, degree 8", "−2 + i and −6i, degree 6"],
       answer: "−2 + i and −6i, degree 8",
+      choiceChecks: {
+        "2 + i and −6i, degree 8":
+          "In the conjugate of −2 − i, which part changes sign? Check the real part.",
+        "−2 + i and −6i, degree 6":
+          "Count all four copies of the zero at 1. How many factors do the nonreal pairs add?",
+      },
       explanation:
         "Conjugation preserves the real part. Add −2 + i and −6i. The four copies of 1 and the two pairs give a least degree of 4 + 2 + 2 = 8.",
     },
@@ -205,6 +257,12 @@ const checks = {
         "For p(x) = 8x⁴ − 3x⁹ + 12, give the leading term and the limits as x → −∞ and x → +∞, in that order.",
       choices: ["8x⁴, +∞, +∞", "−3x⁹, −∞, −∞", "−3x⁹, +∞, −∞"],
       answer: "−3x⁹, +∞, −∞",
+      choiceChecks: {
+        "8x⁴, +∞, +∞":
+          "Put the terms in descending order of exponent. Which power dominates for large absolute inputs?",
+        "−3x⁹, −∞, −∞":
+          "Compare the signs of a negative number and its ninth power before multiplying by −3.",
+      },
       explanation:
         "The highest exponent is 9. The odd power changes sign. The negative coefficient makes −3x⁹ positive on the left and negative on the right. This term controls both limits.",
     },
@@ -227,6 +285,12 @@ const checks = {
         "For q(x) = 11x³ + 6 − 2x⁸, give the leading term and the limits as x → −∞ and x → +∞, in that order.",
       choices: ["−2x⁸, −∞, −∞", "11x³, −∞, +∞", "−2x⁸, +∞, −∞"],
       answer: "−2x⁸, −∞, −∞",
+      choiceChecks: {
+        "11x³, −∞, +∞":
+          "Compare degrees 3 and 8. Does the larger coefficient determine which term dominates at both ends?",
+        "−2x⁸, +∞, −∞":
+          "Check the sign of x⁸ for negative x. How does multiplying by −2 affect that sign?",
+      },
       explanation:
         "The highest power is x⁸. It grows without bound in both directions. The factor −2 makes the leading term and the polynomial tend to −∞ at both ends.",
     },
@@ -240,6 +304,12 @@ const checks = {
       prompt: "Which line is the slant asymptote of f(x) = (2x² + 3)/(x − 4)?",
       choices: ["y = 2x", "y = 2x + 8", "y = 2x − 8"],
       answer: "y = 2x + 8",
+      choiceChecks: {
+        "y = 2x":
+          "Subtract 2x(x − 4) from the numerator. Is the remainder already lower in degree than the divisor?",
+        "y = 2x − 8":
+          "Multiply the proposed quotient by x − 4. Does the linear term cancel as the numerator requires?",
+      },
       explanation:
         "Since (x − 4)(2x + 8) = 2x² − 32, the remainder is 35. The term 35/(x − 4) tends to zero at both ends. The quotient gives the line y = 2x + 8.",
     },
@@ -261,6 +331,12 @@ const checks = {
       prompt: "Which line is the slant asymptote of g(x) = (4x² − 5)/(x + 3)?",
       choices: ["y = 4x + 12", "y = 4x − 12", "y = 4x"],
       answer: "y = 4x − 12",
+      choiceChecks: {
+        "y = 4x + 12":
+          "After subtracting 4x(x + 3), what sign does the remaining linear term have?",
+        "y = 4x":
+          "Compare the degree of the remainder after the first division with the degree of x + 3.",
+      },
       explanation:
         "The numerator equals (x + 3)(4x − 12) + 31. The remainder term 31/(x + 3) tends to zero as x → ±∞. The line is y = 4x − 12.",
     },
@@ -275,6 +351,12 @@ const checks = {
         "For f(x) = (x − 6)(x + 3)/((x + 3)(x − 2)), give the vertical asymptote and the limits from the left and right, in that order.",
       choices: ["x = 2, +∞, −∞", "x = 2, −∞, +∞", "x = −3, +∞, −∞"],
       answer: "x = 2, +∞, −∞",
+      choiceChecks: {
+        "x = 2, −∞, +∞":
+          "Just left of 2, check the signs of x − 6 and x − 2. What sign does the quotient have?",
+        "x = −3, +∞, −∞":
+          "Cancel the common factor x + 3. Does the reduced denominator still vanish at −3?",
+      },
       explanation:
         "Cancel x + 3 to get (x − 6)/(x − 2) away from the excluded inputs. At 2 the numerator tends to −4. The denominator approaches zero through negative values on the left and positive values on the right. The limits are +∞ and −∞.",
     },
@@ -296,6 +378,12 @@ const checks = {
         "For g(x) = (x + 9)(x − 1)/((x + 4)(x − 1)), give the vertical asymptote and the limits from the left and right, in that order.",
       choices: ["x = 1, −∞, +∞", "x = −4, +∞, −∞", "x = −4, −∞, +∞"],
       answer: "x = −4, −∞, +∞",
+      choiceChecks: {
+        "x = 1, −∞, +∞":
+          "Compare the multiplicities of x − 1. Does any copy remain in the denominator?",
+        "x = −4, +∞, −∞":
+          "Just right of −4, compare the signs of x + 9 and x + 4. Which way does the graph extend?",
+      },
       explanation:
         "Cancel x − 1 for x ≠ 1. Near −4 the numerator x + 9 is positive. The denominator x + 4 approaches zero from below on the left and from above on the right. The limits are −∞ and +∞.",
     },
@@ -310,6 +398,12 @@ const checks = {
         "For f(x) = (x − 3)/((x − 3)(x + 5)²(x − 8)), how many vertical asymptotes and holes are there?",
       choices: ["3 asymptotes and 1 hole", "2 asymptotes and 1 hole", "3 asymptotes and 0 holes"],
       answer: "2 asymptotes and 1 hole",
+      choiceChecks: {
+        "3 asymptotes and 1 hole":
+          "How many distinct inputs make (x + 5)² zero? Count locations separately from multiplicities.",
+        "3 asymptotes and 0 holes":
+          "After canceling x − 3, does the reduced rule stay finite at 3? Check the original restriction.",
+      },
       explanation:
         "The factor x − 3 cancels completely, so x = 3 gives a hole. The remaining denominator vanishes at −5 and 8. The repeated root −5 gives one vertical asymptote.",
     },
@@ -332,6 +426,12 @@ const checks = {
         "For g(x) = (x² − 9)/((x + 3)²(x − 3)(x + 6)³(x − 7)), how many vertical asymptotes and holes are there?",
       choices: ["3 asymptotes and 1 hole", "2 asymptotes and 2 holes", "5 asymptotes and 1 hole"],
       answer: "3 asymptotes and 1 hole",
+      choiceChecks: {
+        "2 asymptotes and 2 holes":
+          "Factor x² − 9. After cancellation, how many factors of x + 3 remain below the fraction bar?",
+        "5 asymptotes and 1 hole":
+          "List the distinct zeros of the reduced denominator. Does a cubed factor give three vertical lines?",
+      },
       explanation:
         "Cancel (x − 3)(x + 3). The denominator still has factors x + 3, x + 6 and x − 7. Each gives one vertical asymptote. Only x = 3 gives a hole.",
     },
@@ -346,6 +446,12 @@ const checks = {
         "Divide 6x² + 11x + 8 by 3x + 1. Which quotient gives the slant asymptote, and what is the remainder?",
       choices: ["2x with remainder 8", "2x + 3 with remainder 8", "2x + 3 with remainder 5"],
       answer: "2x + 3 with remainder 5",
+      choiceChecks: {
+        "2x with remainder 8":
+          "Subtract 2x(3x + 1) from the dividend. Is the remainder a constant yet?",
+        "2x + 3 with remainder 8":
+          "Multiply the constant term of the quotient by 1. How does that product affect the 8 left over?",
+      },
       explanation:
         "The first term is 2x. Subtract 2x(3x + 1) to get 9x + 8. The next term is 3. Check that (3x + 1)(2x + 3) + 5 = 6x² + 11x + 8. The line is y = 2x + 3.",
     },
@@ -369,6 +475,12 @@ const checks = {
         "Divide 12x² − 14x + 7 by 4x − 2. Which quotient gives the slant asymptote, and what is the remainder?",
       choices: ["3x with remainder 7", "3x − 2 with remainder 3", "3x − 2 with remainder 11"],
       answer: "3x − 2 with remainder 3",
+      choiceChecks: {
+        "3x with remainder 7":
+          "After subtracting 3x(4x − 2), compare the remaining x-term with the divisor. Can you divide again?",
+        "3x − 2 with remainder 11":
+          "Check the sign of (−2)(−2). What must you subtract from the constant 7?",
+      },
       explanation:
         "Subtract 3x(4x − 2) to get −8x + 7. Divide −8x by 4x to get −2. Check that (4x − 2)(3x − 2) + 3 = 12x² − 14x + 7. The line is y = 3x − 2.",
     },
@@ -387,6 +499,12 @@ const checks = {
         "Domain [−6, 5], range [−5, 16]",
       ],
       answer: "Domain [−6, 5], range [−14, 7]",
+      choiceChecks: {
+        "Domain [−5, 6], range [−14, 7]":
+          "Set 2 − x equal to each endpoint of the domain of f. Check the signs of both solutions.",
+        "Domain [−6, 5], range [−5, 16]":
+          "For each endpoint u of the range of f, evaluate 1 − 3u. What effect does the negative factor have?",
+      },
       explanation:
         "Solve −3 ≤ 2 − x ≤ 8. Subtract 2 and reverse both inequalities when multiplying by −1. This gives −6 ≤ x ≤ 5. The outputs 1 − 3(5) and 1 − 3(−2) give −14 and 7.",
     },
@@ -413,6 +531,12 @@ const checks = {
         "Domain [−1, 10], range [−9, 5]",
       ],
       answer: "Domain [−1, 10], range [−9, 5]",
+      choiceChecks: {
+        "Domain [−10, 1], range [−9, 5]":
+          "Solve 6 − x = −4 and 6 − x = 7 separately. Which inputs correspond to the domain endpoints?",
+        "Domain [−1, 10], range [1, 15]":
+          "Compare 3 − 2(−1) with 3 − 2(6). Which endpoint of the old range gives the new maximum?",
+      },
       explanation:
         "Solve −4 ≤ 6 − x ≤ 7. Subtract 6 and reverse both inequality signs when multiplying by −1. This gives −1 ≤ x ≤ 10. The endpoint outputs are 3 − 2(6) = −9 and 3 − 2(−1) = 5.",
     },
@@ -431,6 +555,12 @@ const checks = {
         "Cubic because the price changes rise and then fall.",
       ],
       answer: "Linear because all three rates are 3 euros per day.",
+      choiceChecks: {
+        "Quadratic because the first two price changes increase.":
+          "Compare the first two price changes per day. Are the time gaps the same length?",
+        "Cubic because the price changes rise and then fall.":
+          "Divide each price change by the number of days it covers. Do the rates still rise and fall?",
+      },
       explanation:
         "Divide each price change by the elapsed time. The rates are 6/2, 15/5 and 3/1. Each equals 3 euros per day. A line fits all four points. A future price can change at a different rate.",
     },
@@ -459,6 +589,12 @@ const checks = {
         "Quadratic with price 12 + 3t² on day t",
       ],
       answer: "Quadratic with price 12 + t² on day t",
+      choiceChecks: {
+        "Linear with a constant rate of 1 euro per day":
+          "Compare the rate from day 0 to day 1 with the rate from day 1 to day 3. Are they equal?",
+        "Quadratic with price 12 + 3t² on day t":
+          "Substitute t = 1 into the proposed formula. Does its prediction match the second price?",
+      },
       explanation:
         "The rates are 1/1 = 1, 8/2 = 4 and 27/3 = 9. They rule out a line. Substitution into 12 + t² gives 12, 13, 21 and 48. The fit does not guarantee future prices.",
     },
@@ -478,6 +614,12 @@ const checks = {
       ],
       answer:
         "The residual is −3 percentage points. The prediction for 2017 is too high. That year is outside the data interval.",
+      choiceChecks: {
+        "The residual is 3 percentage points. The prediction for 2017 is too low. That year is outside the data interval.":
+          "Compute the observed percentage minus the model prediction. Which value is larger?",
+        "The residual is −3 percentage points. The year 2017 is inside the data interval.":
+          "Count the years from 2005 to 2017. Compare that input with the upper limit of 8.",
+      },
       explanation:
         "In 2017, t = 12. The prediction is 48%. The residual is 45 − 48 = −3 percentage points. The model predicts too high. Since 12 exceeds 8, check whether the trend continued.",
     },
@@ -511,6 +653,12 @@ const checks = {
       ],
       answer:
         "The residual is +5 percentage points. The prediction for 2014 is too low. That year is outside the data interval.",
+      choiceChecks: {
+        "The residual is −5 percentage points. The prediction for 2014 is too high. That year is outside the data interval.":
+          "Compare D(14) with the observed 57%. Which quantity comes first in the residual calculation?",
+        "The residual is +5 percentage points. The year 2014 is inside the data interval.":
+          "Find the calendar year that corresponds to t = 10. Is 2014 within the original data period?",
+      },
       explanation:
         "Use t = 14. The predicted value is 80 − 28 = 52%. The residual is 57 − 52 = +5 percentage points. The model underestimates. The year is outside the data interval, so check the trend before using the model again.",
     },
@@ -525,6 +673,11 @@ const checks = {
         "A geometric sequence with a real ratio has term 3 equal to 56 and term 6 equal to 7. What is the common ratio?",
       choices: ["1/8", "1/2", "2"],
       answer: "1/2",
+      choiceChecks: {
+        "2": "Start at 56 and multiply by the proposed ratio three times. Does the sequence reach 7?",
+        "1/8":
+          "Count the steps from term 3 to term 6. Does 7 ÷ 56 give the factor for one step or for all of them?",
+      },
       explanation:
         "Three steps separate the terms. The ratio r satisfies r³ = 7/56 = 1/8. Take the cube root to get 1/2.",
     },
@@ -547,6 +700,11 @@ const checks = {
         "Term 5 of a geometric sequence with a real ratio is 6. Term 8 is 384. What is term 9?",
       choices: ["24,576", "1,536", "96"],
       answer: "1,536",
+      choiceChecks: {
+        "96": "Compare terms 5 and 8. Should the next step move forward by multiplying or backward by dividing?",
+        "24,576":
+          "How many equal steps turn 6 into 384? Does the full factor apply again in a single step?",
+      },
       explanation:
         "The factor across three steps is 384/6 = 64. The common ratio is 4 because 4³ = 64. Multiply 384 by 4.",
     },
@@ -561,6 +719,11 @@ const checks = {
         "A collection grew from 12 samples in 2011 to 192 in 2015. Assume a constant annual growth factor. How many samples does the model give for 2012?",
       choices: ["192", "57", "24"],
       answer: "24",
+      choiceChecks: {
+        "57": "Compare adding a fixed amount with multiplying by a fixed factor. Which rule does the model use?",
+        "192":
+          "Which year has 192 samples? Count how many annual factors apply by the end of the first year.",
+      },
       explanation:
         "The factor over four years is 192/12 = 16. Since 2⁴ = 16, multiply 12 by 2 for one year.",
     },
@@ -585,6 +748,12 @@ const checks = {
         "An orchard grew from 25 trees in 2016 to 675 in 2022. Assume a constant annual growth factor. How many trees does the model give for 2020?",
       choices: ["225", "675", "18,225"],
       answer: "225",
+      choiceChecks: {
+        "675":
+          "Count the years from 2016 to 2020. Does this prediction use the full interval through 2022?",
+        "18,225":
+          "How many years does the factor 675 ÷ 25 cover? Compare that with the length of each growth step.",
+      },
       explanation:
         "The six-year factor is 675/25 = 27. Each two-year interval has factor 3 because 3³ = 27. Four years give 25 × 3² = 225.",
     },
@@ -598,6 +767,12 @@ const checks = {
       prompt: "For f(x) = (1/6)^(−x), what happens as x increases without bound?",
       choices: ["f(x) approaches 0.", "f(x) increases without bound.", "f(x) approaches 1."],
       answer: "f(x) increases without bound.",
+      choiceChecks: {
+        "f(x) approaches 0.":
+          "Rewrite the negative exponent using the reciprocal base. Is that base above or below 1?",
+        "f(x) approaches 1.":
+          "Compare f(0), f(1) and f(2). Do the values move toward 1 as x increases?",
+      },
       explanation:
         "Use the reciprocal to write f(x) = 6^x. The base exceeds 1, so the output increases without bound.",
     },
@@ -619,6 +794,12 @@ const checks = {
       prompt: "For h(x) = (2/3)^(−2x), which pair gives the limits as x approaches −∞ and then +∞?",
       choices: ["+∞ and 0", "0 and 0", "0 and +∞"],
       answer: "0 and +∞",
+      choiceChecks: {
+        "+∞ and 0":
+          "What sign does −2x have as x approaches negative infinity? Apply that sign to the fractional base.",
+        "0 and 0":
+          "Compare the powers at x = 1 and x = 2. Does the negative exponent make the values shrink?",
+      },
       explanation:
         "Rewrite the function as (9/4)^x. The base exceeds 1. The left end approaches 0 and the right end rises without bound.",
     },
@@ -632,6 +813,11 @@ const checks = {
       prompt: "Which square equals 36 × 25^x for every real x?",
       choices: ["(6 × 5^x)²", "(6 × 25^x)²", "(36 × 5^x)²"],
       answer: "(6 × 5^x)²",
+      choiceChecks: {
+        "(6 × 25^x)²": "Square the proposed expression at x = 1. What happens to the factor 25?",
+        "(36 × 5^x)²":
+          "Set x = 0. Compare the constant 36 with the square of the proposed coefficient.",
+      },
       explanation: "Square both factors. The first gives 6² = 36. The second gives (5^x)² = 25^x.",
     },
     step: {
@@ -651,6 +837,11 @@ const checks = {
       prompt: "Which square equals 81 × 6^x for all real x?",
       choices: ["(9 × 6^x)²", "(9 × (√6)^x)²", "(81 × (√6)^x)²"],
       answer: "(9 × (√6)^x)²",
+      choiceChecks: {
+        "(9 × 6^x)²": "Apply the outside square to 6^x. Does the exponent remain x?",
+        "(81 × (√6)^x)²":
+          "Check both sides at x = 0. What happens to 81 when the entire product is squared?",
+      },
       explanation:
         "Take positive square roots of 81 and 6. Squaring 9 gives 81. Squaring (√6)^x gives 6^x.",
     },
@@ -665,6 +856,11 @@ const checks = {
         "A model M(t) = a × b^t gives mass in grams after t hours. M(4) = 320 and M(7) = 5. What is the positive hourly factor b?",
       choices: ["1/64", "4", "1/4"],
       answer: "1/4",
+      choiceChecks: {
+        "4": "Compare the two measured masses. Would a factor greater than 1 make the mass change that way?",
+        "1/64":
+          "What length of time does 5 ÷ 320 represent? How many hourly factors make that ratio?",
+      },
       explanation:
         "Divide the later mass by the earlier mass. This gives b³ = 5/320 = 1/64. Take the cube root to get 1/4.",
     },
@@ -686,6 +882,11 @@ const checks = {
         "A model N(t) = a × b^t gives the number of cells after t minutes. N(7) = 30 and N(12) = 960. What is the positive factor per minute?",
       choices: ["2", "32", "1/2"],
       answer: "2",
+      choiceChecks: {
+        "32": "The observations are five minutes apart. How many copies of the minute factor give the full ratio?",
+        "1/2":
+          "Compare the later cell count with the earlier count. Would a factor below one produce this change?",
+      },
       explanation:
         "Divide the equations to get b^(12 − 7) = 960/30. Thus b⁵ = 32. Since 2⁵ = 32, the factor is 2.",
     },
@@ -700,6 +901,12 @@ const checks = {
         "A shop orders the predicted 16.2 m of fabric. The job requires 17.1 m. What are the residual, absolute error and effect on the order?",
       choices: ["+0.9 m, 0.9 m, surplus", "+0.9 m, 0.9 m, shortage", "−0.9 m, 0.9 m, shortage"],
       answer: "+0.9 m, 0.9 m, shortage",
+      choiceChecks: {
+        "+0.9 m, 0.9 m, surplus":
+          "Is 16.2 m enough to cover a job that needs 17.1 m? Compare the order with the requirement.",
+        "−0.9 m, 0.9 m, shortage":
+          "For the residual, should you subtract the predicted length from the actual length or the reverse?",
+      },
       explanation:
         "Subtract the prediction from the actual length. The residual is 17.1 − 16.2 = +0.9 m. Its absolute value is 0.9 m. The shop needs 0.9 m more.",
     },
@@ -722,6 +929,12 @@ const checks = {
         "A crew buys the predicted 42.5 L of paint. The job requires 41.3 L. What are the residual, absolute error and effect on the order?",
       choices: ["+1.2 L, 1.2 L, surplus", "−1.2 L, 1.2 L, shortage", "−1.2 L, 1.2 L, surplus"],
       answer: "−1.2 L, 1.2 L, surplus",
+      choiceChecks: {
+        "+1.2 L, 1.2 L, surplus":
+          "Use the amount required as the observed value. Is it above or below the prediction?",
+        "−1.2 L, 1.2 L, shortage":
+          "Compare the liters purchased with the liters needed. Would any paint remain after the job?",
+      },
       explanation:
         "The residual is 41.3 − 42.5 = −1.2 L. Its absolute value is 1.2 L. The crew has 1.2 L left. One job cannot show whether the model usually overestimates.",
     },
@@ -735,6 +948,12 @@ const checks = {
       prompt: "Let f(x) = 3x − 4 and g(t) = t² + 2t. Which expression equals g(f(x))?",
       choices: ["9x² − 18x + 8", "9x² + 6x + 8", "9x² − 30x + 24"],
       answer: "9x² − 18x + 8",
+      choiceChecks: {
+        "9x² + 6x + 8":
+          "Expand (3x − 4)² as two factors. Which two products contribute to the linear term?",
+        "9x² − 30x + 24":
+          "Check the sign of 2t in g. What sign should multiply the entire expression 3x − 4?",
+      },
       explanation:
         "Substitute 3x − 4 for t. The square gives 9x² − 24x + 16. Add 6x − 8 and combine like terms.",
     },
@@ -755,6 +974,12 @@ const checks = {
       prompt: "Let u(x) = 2x + 5 and v(t) = t² − 3t. Which expression equals v(u(x))?",
       choices: ["4x² − 6x + 10", "4x² + 14x + 10", "4x² + 17x + 10"],
       answer: "4x² + 14x + 10",
+      choiceChecks: {
+        "4x² − 6x + 10":
+          "Multiply (2x + 5)(2x + 5). Which two cross products contribute to the coefficient of x?",
+        "4x² + 17x + 10":
+          "Expand −3(2x + 5) separately. Which coefficient of x must you combine with the cross products?",
+      },
       explanation: "Expand (2x + 5)² to get 4x² + 20x + 25. Subtract 3(2x + 5) = 6x + 15.",
     },
     target: "Independent Practice Problem 2",
@@ -767,6 +992,12 @@ const checks = {
       prompt: "For f(x) = (x + 6)/(x − 2), which expression gives f⁻¹(x) when x ≠ 1?",
       choices: ["(2x + 6)/(x + 1)", "(2x + 6)/(x − 1)", "(6 − 2x)/(x − 1)"],
       answer: "(2x + 6)/(x − 1)",
+      choiceChecks: {
+        "(2x + 6)/(x + 1)":
+          "After swapping variables, collect xy and y on the left. What factor remains when you take out y?",
+        "(6 − 2x)/(x − 1)":
+          "When you expand x(y − 2), which term moves to the other side? Check its new sign.",
+      },
       explanation:
         "Start with x = (y + 6)/(y − 2). Multiply by y − 2 to get xy − 2x = y + 6. Factor y(x − 1) = 2x + 6. Divide by x − 1.",
     },
@@ -787,6 +1018,12 @@ const checks = {
       prompt: "For h(x) = (3x − 7)/(x + 4), which expression gives h⁻¹(x) when x ≠ 3?",
       choices: ["(4x + 7)/(3 − x)", "(4x + 7)/(x − 3)", "(4x − 7)/(3 − x)"],
       answer: "(4x + 7)/(3 − x)",
+      choiceChecks: {
+        "(4x + 7)/(x − 3)":
+          "Write x(y + 4) = 3y − 7. Subtract xy from 3y and check the order in the resulting factor.",
+        "(4x − 7)/(3 − x)":
+          "Add 7 to both sides of x(y + 4) = 3y − 7. What sign does the constant have beside 4x?",
+      },
       explanation:
         "Write x(y + 4) = 3y − 7. Collect the terms with y to get 3y − xy = 4x + 7. Factor out y and divide by 3 − x.",
     },
@@ -800,6 +1037,11 @@ const checks = {
       prompt: "What is the logarithm of 125 to base 1/5?",
       choices: ["3", "−1/3", "−3"],
       answer: "−3",
+      choiceChecks: {
+        "3": "Raise the fractional base to the proposed positive power. Can the result exceed 1?",
+        "−1/3":
+          "Write the exponential equation with base 1/5. Does the proposed exponent give a cube or a cube root?",
+      },
       explanation:
         "Find the exponent that changes 1/5 to 125. The negative exponent gives (1/5)^(−3) = 5³ = 125.",
     },
@@ -819,6 +1061,11 @@ const checks = {
       prompt: "What is the logarithm of 25/4 to base 2/5?",
       choices: ["2", "−2", "−1/2"],
       answer: "−2",
+      choiceChecks: {
+        "2": "Square the given base. Is the result 25/4 or its reciprocal?",
+        "−1/2":
+          "Rewrite 25/4 as a power of 5/2. Does the fractional exponent square the base or take a root?",
+      },
       explanation: "The reciprocal of 2/5 is 5/2. Squaring 5/2 gives 25/4. Thus (2/5)^(−2) = 25/4.",
     },
     target: "Independent Practice Problem 3",
@@ -831,6 +1078,10 @@ const checks = {
       prompt: "What is the average rate of change of log₄(x) on [4, 64]?",
       choices: ["30", "1/60", "1/30"],
       answer: "1/30",
+      choiceChecks: {
+        "30": "Which change belongs in the numerator of a rate, the change in log₄(x) or the change in x?",
+        "1/60": "Write both endpoints as powers of 4. How far apart are their exponents?",
+      },
       explanation:
         "The points (1, 4) and (3, 64) on y = 4^x give inverse points (4, 1) and (64, 3). Divide 3 − 1 by 64 − 4 to get 1/30.",
     },
@@ -853,6 +1104,11 @@ const checks = {
       prompt: "What is the average rate of change of log₃(x) on [9, 81]?",
       choices: ["1/36", "36", "1/72"],
       answer: "1/36",
+      choiceChecks: {
+        "36": "Start with the change in log₃(x). Which quantity should divide that change?",
+        "1/72":
+          "Count the factors of 3 in 9 and in 81. What is the difference between the two exponents?",
+      },
       explanation:
         "Since 3² = 9 and 3⁴ = 81, the inverse points are (9, 2) and (81, 4). The rate is (4 − 2)/(81 − 9) = 1/36.",
     },
@@ -866,6 +1122,11 @@ const checks = {
       prompt: "What is the domain of h(x) = log₂(14 − 2x)?",
       choices: ["x ≤ 7", "x < 7", "x > 7"],
       answer: "x < 7",
+      choiceChecks: {
+        "x ≤ 7":
+          "At x = 7, what is the logarithm’s argument? Does a real logarithm accept that value?",
+        "x > 7": "Try x = 8 in 14 − 2x. Does the argument meet the positivity requirement?",
+      },
       explanation:
         "The argument must be positive. Solve 14 − 2x > 0 to get x < 7. At x = 7 the argument is zero.",
     },
@@ -891,6 +1152,11 @@ const checks = {
       prompt: "What is the domain of p(x) = log₅(−12 − 3x)?",
       choices: ["x ≥ −4", "x ≤ −4", "x < −4"],
       answer: "x < −4",
+      choiceChecks: {
+        "x ≥ −4":
+          "When you divide −3x > 12 by a negative number, what happens to the inequality sign?",
+        "x ≤ −4": "Substitute −4 in the argument. Can the logarithm have an argument of zero?",
+      },
       explanation:
         "Solve −12 − 3x > 0. Divide −3x > 12 by −3 and reverse the inequality. The result excludes −4.",
     },
@@ -904,6 +1170,12 @@ const checks = {
       prompt: "For x > 0, which single logarithm equals 2 ln(7) − ln(x)?",
       choices: ["ln(49/x)", "ln(14/x)", "ln(49 − x)"],
       answer: "ln(49/x)",
+      choiceChecks: {
+        "ln(14/x)":
+          "Rewrite 2 ln(7) as a sum of two equal logarithms. How do you combine their arguments?",
+        "ln(49 − x)":
+          "Which operation on the arguments corresponds to subtracting logarithms? Test the rule at x = 1.",
+      },
       explanation:
         "Write 2 ln(7) as ln(7 × 7) = ln(49). The difference of the logarithms gives ln(49/x).",
     },
@@ -925,6 +1197,12 @@ const checks = {
       prompt: "For z > 0, which single logarithm equals 3 ln(6) − 4 ln(z)?",
       choices: ["ln(18/(4z))", "ln(216/z⁴)", "ln(216 − z⁴)"],
       answer: "ln(216/z⁴)",
+      choiceChecks: {
+        "ln(18/(4z))":
+          "Use the power rule on each term. Do the coefficients multiply the arguments or become exponents?",
+        "ln(216 − z⁴)":
+          "Try z = 1. Does subtracting the arguments give the same value as subtracting the logarithms?",
+      },
       explanation:
         "Move each coefficient to an exponent. This gives ln(6³) − ln(z⁴). Divide the arguments to get ln(216/z⁴).",
     },
@@ -939,6 +1217,12 @@ const checks = {
         "Let f(t) be the logarithm of t to base 1/2. Find the full set of real solutions to f(x − 3) ≥ −2.",
       choices: ["x ≥ 7", "x ≤ 7", "3 < x ≤ 7"],
       answer: "3 < x ≤ 7",
+      choiceChecks: {
+        "x ≥ 7":
+          "A logarithm with this base is decreasing. What happens to the inequality when you compare inputs?",
+        "x ≤ 7":
+          "Which values of x make x − 3 positive? Check this restriction against the proposed set.",
+      },
       explanation:
         "The logarithm decreases. Its argument must satisfy 0 < x − 3 ≤ (1/2)^(−2) = 4. Add 3 throughout.",
     },
@@ -961,6 +1245,11 @@ const checks = {
         "Let g(t) be the logarithm of t to base 1/5. Find the full set of real solutions to g(x + 4) > −1.",
       choices: ["−4 < x < 1", "x > 1", "x < 1"],
       answer: "−4 < x < 1",
+      choiceChecks: {
+        "x > 1":
+          "Test x = 2. How does increasing the argument of a logarithm with base 1/5 affect its value?",
+        "x < 1": "Test x = −4. Is the argument positive there?",
+      },
       explanation:
         "The logarithm decreases and its argument must be positive. This gives 0 < x + 4 < (1/5)^(−1) = 5. Subtract 4 throughout.",
     },
@@ -974,6 +1263,12 @@ const checks = {
       prompt: "The model L(t) = a + b ln(t) has L(4) = 15 and L(24) = 29. What is b?",
       choices: ["14/ln(20)", "14/ln(6)", "14/ln(96)"],
       answer: "14/ln(6)",
+      choiceChecks: {
+        "14/ln(20)":
+          "Subtract the equations for the two data points. Does ln(24) − ln(4) use a difference of inputs?",
+        "14/ln(96)":
+          "Would multiplying 24 by 4 correspond to adding the logarithms or subtracting them?",
+      },
       explanation:
         "Subtract the equations to get 14 = b(ln(24) − ln(4)). The difference is ln(24/4) = ln(6). Divide by ln(6).",
     },
@@ -995,6 +1290,12 @@ const checks = {
         "A model P(t) = a + b ln(t) has P(6) = 21 and P(18) = 33. Which expression gives P(72)?",
       choices: ["33 + 12 ln(54)/ln(12)", "33 + 12 ln(3)/ln(4)", "33 + 12 ln(4)/ln(3)"],
       answer: "33 + 12 ln(4)/ln(3)",
+      choiceChecks: {
+        "33 + 12 ln(54)/ln(12)":
+          "Write ln(72) − ln(18) as one logarithm. Which operation should connect the inputs?",
+        "33 + 12 ln(3)/ln(4)":
+          "Use the known output change of 12 to find b first. Which logarithmic change divides 12?",
+      },
       explanation:
         "The first increase is 12 = b ln(18/6), so b = 12/ln(3). The next increase is b ln(72/18) = b ln(4). Add it to 33.",
     },
@@ -1009,6 +1310,12 @@ const checks = {
         "An exponential model passes through (2, 7) and (5, 56). What is the slope when you plot log₁₀(y) against x?",
       choices: ["log₁₀(2)", "log₁₀(8)", "8/3"],
       answer: "log₁₀(2)",
+      choiceChecks: {
+        "log₁₀(8)":
+          "Does log₁₀(8) give the vertical change or the slope? Count the horizontal units between the points.",
+        "8/3":
+          "Write the plotted heights as log₁₀(7) and log₁₀(56). Which difference belongs above the run?",
+      },
       explanation:
         "The factor across three steps is 56/7 = 8. Divide the change in log₁₀(y) by 3 to get log₁₀(8)/3 = log₁₀(2).",
     },
@@ -1031,6 +1338,12 @@ const checks = {
         "The plot of log₁₀(y) against x is a straight line. The original data include (0, 5) and (3, 320). Which model fits the data?",
       choices: ["y = 5 × 64^x", "y = 5 × 4^x", "y = 5 × 8^x"],
       answer: "y = 5 × 4^x",
+      choiceChecks: {
+        "y = 5 × 64^x":
+          "How many steps does the ratio 320 ÷ 5 cover? Check whether 64 is a one-step factor.",
+        "y = 5 × 8^x":
+          "Substitute x = 3. Should the growth factor be squared or cubed at this input?",
+      },
       explanation:
         "The initial value is 5. The factor across three units is 320/5 = 64. Since 4³ = 64, the unit factor is 4.",
     },
@@ -1044,6 +1357,10 @@ const checks = {
       prompt: "The function p has period 9. You know p(2) = 5 and p(5) = −4. What is p(p(20))?",
       choices: ["5", "−4", "2"],
       answer: "−4",
+      choiceChecks: {
+        "5": "If the inner function gives 5, where does that value go in the outer function?",
+        "2": "After reducing 20 by two periods, how many function evaluations remain?",
+      },
       explanation:
         "Subtract two periods from 20 to get 2. Then p(20) = 5. Use 5 as the next input to get p(5) = −4.",
     },
@@ -1065,6 +1382,10 @@ const checks = {
         "The function q has period 6. Its values include q(1) = −3 and q(3) = 8. Find q(q(−11)).",
       choices: ["−3", "8", "1"],
       answer: "8",
+      choiceChecks: {
+        "−3": "Once you find q(−11), what input should you use for the outer q?",
+        "1": "Does shifting −11 by two periods give an input or a function value?",
+      },
       explanation:
         "Add 12 to −11 to get 1. Then q(−11) = −3. Add one period to −3 to get 3. Thus q(−3) = q(3) = 8.",
     },
@@ -1079,6 +1400,11 @@ const checks = {
         "The terminal ray of t lies on y = −12x/5 in quadrant II. Which list gives sin t, cos t and tan t in order?",
       choices: ["12/13, −5/13, −12/5", "−12/13, 5/13, −12/5", "5/13, −12/13, −5/12"],
       answer: "12/13, −5/13, −12/5",
+      choiceChecks: {
+        "−12/13, 5/13, −12/5": "Which signs do x and y have on a ray in quadrant II?",
+        "5/13, −12/13, −5/12":
+          "Compare your tangent with the slope of the ray. Which coordinate belongs in the numerator?",
+      },
       explanation:
         "Choose x = −5 to get y = 12. The radius is √(25 + 144) = 13. Use y/r, x/r and y/x in order.",
     },
@@ -1100,6 +1426,12 @@ const checks = {
         "The terminal ray of u lies on y = −7x/24 in quadrant IV. Find sin u, cos u and tan u in order.",
       choices: ["7/25, −24/25, −7/24", "−24/25, 7/25, −24/7", "−7/25, 24/25, −7/24"],
       answer: "−7/25, 24/25, −7/24",
+      choiceChecks: {
+        "7/25, −24/25, −7/24":
+          "Does the ray in quadrant IV point above or below the horizontal axis?",
+        "−24/25, 7/25, −24/7":
+          "Which coordinate has the larger magnitude on a line of slope −7/24?",
+      },
       explanation:
         "Use (24, −7) in quadrant IV. The radius is √(576 + 49) = 25. Divide y and x by 25 for sine and cosine. The ratio y/x is −7/24.",
     },
@@ -1113,6 +1445,10 @@ const checks = {
       prompt: "If sin t = −20/29 and t lies in quadrant III, what is cos t?",
       choices: ["21/29", "−20/29", "−21/29"],
       answer: "−21/29",
+      choiceChecks: {
+        "21/29": "Check the sign of the horizontal coordinate in quadrant III.",
+        "−20/29": "Square your proposed cosine and the given sine. Do the squares add to one?",
+      },
       explanation:
         "Use cos² t = 1 − 400/841 = 441/841. The two roots are ±21/29. Cosine is negative in quadrant III.",
     },
@@ -1132,6 +1468,11 @@ const checks = {
       prompt: "An angle u lies in quadrant II and sin u = 9/41. Find cos u.",
       choices: ["40/41", "−40/41", "−9/41"],
       answer: "−40/41",
+      choiceChecks: {
+        "40/41": "In quadrant II, which side of the vertical axis contains the ray?",
+        "−9/41":
+          "Does using the same magnitude for sine and cosine satisfy the Pythagorean identity?",
+      },
       explanation:
         "Subtract 81/1681 from 1 to get cos² u = 1600/1681. In quadrant II the horizontal coordinate is negative. Use −40/41.",
     },
@@ -1146,6 +1487,10 @@ const checks = {
         "A sinusoid has a minimum at 5 s and its next maximum at 12 s. Find its period in seconds and frequency in cycles per second.",
       choices: ["7 and 1/7", "14 and 1/14", "14 and 14"],
       answer: "14 and 1/14",
+      choiceChecks: {
+        "7 and 1/7": "Does the trip from a minimum to the next maximum complete a whole cycle?",
+        "14 and 14": "Does frequency measure seconds per cycle or cycles per second?",
+      },
       explanation:
         "The 7 seconds from the minimum to the next maximum give half a cycle. Double 7 to get 14 seconds. The frequency is 1/14 cycle per second.",
     },
@@ -1169,6 +1514,11 @@ const checks = {
         "A sinusoidal signal reaches a peak at 2π seconds and its next trough at 7π seconds. Find the period in seconds and frequency in cycles per second.",
       choices: ["10π and 1/(10π)", "5π and 1/(5π)", "10π and π/10"],
       answer: "10π and 1/(10π)",
+      choiceChecks: {
+        "5π and 1/(5π)":
+          "Would the signal be back at its peak after only the time from peak to trough?",
+        "10π and π/10": "Multiply the proposed frequency by the period. Does the π factor cancel?",
+      },
       explanation:
         "The half cycle lasts 7π − 2π = 5π seconds. A full cycle lasts 10π seconds. Take the reciprocal of the entire period to get 1/(10π).",
     },
@@ -1186,6 +1536,12 @@ const checks = {
         "It falls and gets less steep. It is concave up.",
       ],
       answer: "It falls and gets less steep. It is concave up.",
+      choiceChecks: {
+        "It falls and gets steeper. It is concave down.":
+          "Compare the steepness near the midline with the steepness near the minimum at π.",
+        "It rises and gets less steep. It is concave up.":
+          "As x moves from π/2 toward π, do the cosine values move toward a higher or lower value?",
+      },
       explanation:
         "Cosine falls from 0 toward −1. The slope increases from −1 toward 0 as the graph approaches its minimum. The graph is concave up.",
     },
@@ -1221,6 +1577,12 @@ const checks = {
         "It rises and becomes steeper. It is concave up.",
       ],
       answer: "It falls and becomes less steep. It is concave up.",
+      choiceChecks: {
+        "It falls and becomes steeper. It is concave down.":
+          "How steep is the curve as it approaches the trough at 7π/2?",
+        "It rises and becomes steeper. It is concave up.":
+          "Compare the heights at 3π and 7π/2. How does the graph approach the second height?",
+      },
       explanation:
         "Subtract 2π to get the interval (π, 3π/2). The graph falls toward its minimum of −2. Its slope increases from −2 toward 0, so it is concave up.",
     },
@@ -1235,6 +1597,12 @@ const checks = {
         "A sinusoid has a peak at (π/8, 9) and the next trough at (5π/8, 1). Which c fits h(t) = 4 sin(2t + c) + 5?",
       choices: ["π/8", "−π/4", "π/4"],
       answer: "π/4",
+      choiceChecks: {
+        "π/8":
+          "At the peak, substitute the given time into 2t + c. Does the sine reach its maximum?",
+        "−π/4":
+          "With this phase, is the height on the midline or at its maximum at the given peak time?",
+      },
       explanation:
         "At t = π/8, set 2(π/8) + c = π/2. This gives c = π/4. At t = 5π/8 the argument is 3π/2, which gives the minimum 1.",
     },
@@ -1256,6 +1624,11 @@ const checks = {
         "A sinusoid has a maximum at (π/4, 8) and its next minimum at (7π/12, −2). Which c fits g(t) = 5 sin(3t + c) + 3?",
       choices: ["π/4", "−π/4", "3π/4"],
       answer: "−π/4",
+      choiceChecks: {
+        "π/4":
+          "Add the proposed phase to three times the peak time. Is the resulting angle at a sine maximum?",
+        "3π/4": "Does this phase put the graph at a peak or a trough at the stated maximum time?",
+      },
       explanation:
         "At the maximum, solve 3π/4 + c = π/2. This gives c = −π/4. At the minimum the argument is 7π/4 − π/4 = 3π/2.",
     },
@@ -1270,6 +1643,12 @@ const checks = {
         "A wheel has radius 4 cm. Its center is 11 cm high. A mark starts at the bottom. The wheel turns uniformly 4 times per second. Which model gives height in cm after t seconds?",
       choices: ["4 sin(8πt − π/2) + 11", "4 sin(4t − π/2) + 11", "4 sin(8πt + π/2) + 11"],
       answer: "4 sin(8πt − π/2) + 11",
+      choiceChecks: {
+        "4 sin(4t − π/2) + 11":
+          "How many radians does the mark turn through in four complete revolutions?",
+        "4 sin(8πt + π/2) + 11":
+          "Evaluate the model at t = 0. Is the mark above or below the center?",
+      },
       explanation:
         "Each turn covers 2π radians, so the angular speed is 8π radians per second. The phase −π/2 gives a starting height of 7 cm. One turn takes 1/4 second.",
     },
@@ -1293,6 +1672,12 @@ const checks = {
         "A wheel of radius 5 m makes 2 turns every 9 seconds at constant speed. Its center is 8 m high. A lamp starts at the bottom of the rim. Which model gives its height in meters after t seconds?",
       choices: ["5 sin(2t/9 − π/2) + 8", "5 sin(4πt/9 + π/2) + 8", "5 sin(4πt/9 − π/2) + 8"],
       answer: "5 sin(4πt/9 − π/2) + 8",
+      choiceChecks: {
+        "5 sin(2t/9 − π/2) + 8":
+          "Convert two turns to radians before dividing by the number of seconds.",
+        "5 sin(4πt/9 + π/2) + 8":
+          "At t = 0, compare the lamp’s height with the height of the wheel’s center.",
+      },
       explanation:
         "Two turns cover 4π radians. Divide by 9 to get 4π/9 radians per second. The model starts at 8 − 5 = 3 m and repeats after 9/2 seconds.",
     },
@@ -1306,6 +1691,12 @@ const checks = {
       prompt: "Where are all the vertical asymptotes of y = tan(5u) on [0, π/2)?",
       choices: ["π/10 only", "π/10 and 3π/10", "π/10, 3π/10 and π/2"],
       answer: "π/10 and 3π/10",
+      choiceChecks: {
+        "π/10 only":
+          "How far apart are the zeros of cos(5u)? Check the next one after the first asymptote.",
+        "π/10, 3π/10 and π/2":
+          "Does the right parenthesis in the interval include the endpoint π/2?",
+      },
       explanation:
         "Solve 5u = π/2 + kπ for integers k. Divide both terms by 5 to get u = π/10 + kπ/5. Only k = 0 and k = 1 fit. The interval excludes π/2.",
     },
@@ -1325,6 +1716,11 @@ const checks = {
       prompt: "Find all vertical asymptotes of y = tan(6x) on [0, π/2].",
       choices: ["π/12, π/4 and 5π/12", "π/12 only", "π/12 and 5π/12"],
       answer: "π/12, π/4 and 5π/12",
+      choiceChecks: {
+        "π/12 only": "How many times does cosine vanish as its argument runs from zero to 3π?",
+        "π/12 and 5π/12":
+          "Check the gap between the listed values. Could another cosine zero lie halfway between them?",
+      },
       explanation:
         "Divide 6x = π/2 + kπ by 6 to get x = π/12 + kπ/6. The integers 0, 1 and 2 give π/12, 3π/12 and 5π/12. The next value exceeds π/2.",
     },
@@ -1343,6 +1739,12 @@ const checks = {
         "Arccosine contains it. Arctangent approaches π/2. Sine cannot take inputs greater than 1.",
       ],
       answer: "Arccosine contains it. Arctangent approaches π/2. Sine cannot equal 4.",
+      choiceChecks: {
+        "Arctangent contains it. Arctangent reaches π/2. Sine cannot equal 4.":
+          "Is tangent defined at π/2? Could a finite input to arctangent yield that angle?",
+        "Arccosine contains it. Arctangent approaches π/2. Sine cannot take inputs greater than 1.":
+          "Does the interval from −1 to 1 restrict the inputs to sine or its outputs?",
+      },
       explanation:
         "Cosine equals 0 at π/2, so arccos 0 = π/2. Tangent has a vertical asymptote there. Its inverse approaches π/2 without reaching it. Sine only takes values in [−1, 1].",
     },
@@ -1369,6 +1771,12 @@ const checks = {
         "Arcsine contains it. Arctangent approaches −π/2. Cosine cannot take negative inputs.",
       ],
       answer: "Arcsine contains it. Arctangent approaches −π/2. Cosine cannot equal −3.",
+      choiceChecks: {
+        "Arctangent contains it. Arctangent reaches −π/2. Cosine cannot equal −3.":
+          "Can tangent take a value at −π/2? Check whether that angle can belong to the inverse graph.",
+        "Arcsine contains it. Arctangent approaches −π/2. Cosine cannot take negative inputs.":
+          "Try a negative input to cosine. Is the restriction on the input or the output?",
+      },
       explanation:
         "Since sin(−π/2) = −1, arcsin(−1) = −π/2. The left asymptote of the central tangent branch gives the lower limit −π/2 for arctangent. Cosine has range [−1, 1], which excludes −3.",
     },
@@ -1382,6 +1790,11 @@ const checks = {
       prompt: "Solve (cos x + 1)(sin x − 1/2) < 0 on [0, 2π).",
       choices: ["[0, π/6) ∪ (5π/6, 2π)", "(π/6, 5π/6)", "[0, π/6) ∪ (5π/6, π) ∪ (π, 2π)"],
       answer: "[0, π/6) ∪ (5π/6, π) ∪ (π, 2π)",
+      choiceChecks: {
+        "[0, π/6) ∪ (5π/6, 2π)":
+          "At x = π, what happens to the first factor? Check the strict inequality there.",
+        "(π/6, 5π/6)": "Test x = π/2. Do the two factors have opposite signs?",
+      },
       explanation:
         "The first factor is positive except at π, where it is zero. The second is negative before π/6 and after 5π/6. Exclude π because a zero product is not negative.",
     },
@@ -1411,6 +1824,12 @@ const checks = {
         "[0, π/2) ∪ (π/2, 3π/4] ∪ (5π/4, 2π)",
       ],
       answer: "[0, π/2) ∪ (π/2, 3π/4) ∪ (5π/4, 2π)",
+      choiceChecks: {
+        "[0, 3π/4) ∪ (5π/4, 2π)":
+          "Can the first factor vanish inside your first interval? Test the angle where sine reaches its maximum.",
+        "[0, π/2) ∪ (π/2, 3π/4] ∪ (5π/4, 2π)":
+          "Evaluate the second factor at 3π/4. Is its product with the first factor strictly positive?",
+      },
       explanation:
         "Cosine is above −√2/2 before 3π/4 and after 5π/4. The first factor is positive except at π/2. Remove that point because the product is zero.",
     },
@@ -1424,6 +1843,12 @@ const checks = {
       prompt: "Where do y = 3 sec x + 4 and y = 4 + 2√3 intersect on [0, 2π)? Give the x-values.",
       choices: ["π/6 and 11π/6", "π/3 and 5π/3", "No intersections"],
       answer: "π/6 and 11π/6",
+      choiceChecks: {
+        "π/3 and 5π/3":
+          "Substitute π/3. Does the reciprocal of its cosine give the required secant value?",
+        "No intersections":
+          "Does the bound on cosine also bound its reciprocal? Isolate secant and invert the result.",
+      },
       explanation:
         "Subtract 4 and divide by 3 to get sec x = 2√3/3. Its reciprocal gives cos x = 3/(2√3) = √3/2. Both π/6 and 11π/6 give that cosine.",
     },
@@ -1444,6 +1869,12 @@ const checks = {
         "Find all x in [0, 2π) where the graphs of y = 6 sec x − 1 and y = −1 − 4√3 intersect.",
       choices: ["2π/3 and 4π/3", "5π/6 and 7π/6", "No intersections"],
       answer: "5π/6 and 7π/6",
+      choiceChecks: {
+        "2π/3 and 4π/3":
+          "Find the reciprocal of cos(2π/3). Multiply by 6 and subtract 1. Does the height match?",
+        "No intersections":
+          "Which negative values can secant take? Compare its range with the value after isolating it.",
+      },
       explanation:
         "Add 1 and divide by 6 to get sec x = −2√3/3. Thus cos x = −√3/2. The two angles are 5π/6 and 7π/6. Each gives 6 sec x = −4√3.",
     },
@@ -1462,6 +1893,12 @@ const checks = {
         "csc² x with sin x ≠ 0 and cos x ≠ 0",
       ],
       answer: "csc² x with sin x ≠ 0 and cos x ≠ 0",
+      choiceChecks: {
+        "csc² x with sin x ≠ 0 only":
+          "Before canceling, what happens to the original denominator when x = π/2?",
+        "sec² x with sin x ≠ 0 and cos x ≠ 0":
+          "Write cosecant in terms of sine. Which squared function remains below the fraction bar after cancellation?",
+      },
       explanation:
         "Cosecant requires sin x ≠ 0. The denominator requires cos x ≠ 0. Replace csc² x − 1 with cos² x / sin² x. Cancel cos² x and retain both restrictions.",
     },
@@ -1487,6 +1924,12 @@ const checks = {
         "3 csc² t with sin t ≠ 0 and cos t ≠ 0",
       ],
       answer: "3 sec² t with sin t ≠ 0 and cos t ≠ 0",
+      choiceChecks: {
+        "3 sec² t with cos t ≠ 0 only":
+          "Try t = 0 in the original denominator before you cancel any factors.",
+        "3 csc² t with sin t ≠ 0 and cos t ≠ 0":
+          "Write tangent as a quotient. Which squared factor cancels with the divisor?",
+      },
       explanation:
         "Tangent requires cos t ≠ 0. Division by sin² t requires sin t ≠ 0. Write tan² t as sin² t / cos² t. Cancel sin² t to obtain 3 sec² t with both exclusions.",
     },
@@ -1500,6 +1943,12 @@ const checks = {
       prompt: "Which rectangular point represents the polar point (−10, π/6)?",
       choices: ["(5√3, 5)", "(−5√3, −5)", "(−5√3, 5)"],
       answer: "(−5√3, −5)",
+      choiceChecks: {
+        "(5√3, 5)":
+          "Does a negative radius place the point on the given ray or on the opposite ray?",
+        "(−5√3, 5)":
+          "Check the sign of the vertical coordinate when a positive sine is multiplied by a negative radius.",
+      },
       explanation:
         "The unit circle point is (√3/2, 1/2). Multiply both coordinates by −10. Both results are negative, so the point lies in quadrant III.",
     },
@@ -1520,6 +1969,12 @@ const checks = {
       prompt: "Convert the polar point (−12, 5π/6) to rectangular coordinates.",
       choices: ["(−6√3, 6)", "(6√3, 6)", "(6√3, −6)"],
       answer: "(6√3, −6)",
+      choiceChecks: {
+        "(−6√3, 6)":
+          "What happens to both coordinates of the unit circle point when the radius is negative?",
+        "(6√3, 6)":
+          "At 5π/6 the ray is above the horizontal axis. Where does a negative radius place the point?",
+      },
       explanation:
         "At 5π/6 the unit circle point is (−√3/2, 1/2). Multiply both coordinates by −12. This gives (6√3, −6) in quadrant IV.",
     },
@@ -1538,6 +1993,12 @@ const checks = {
         "(0, −5) through III to the pole, then through I to (5, 0)",
       ],
       answer: "(5, 0) through I to the pole, then through III to (0, −5)",
+      choiceChecks: {
+        "(5, 0) through I to the pole, then through I to (0, 5)":
+          "After θ passes π/4, what sign does cos(2θ) have? Check which side of the pole to plot.",
+        "(0, −5) through III to the pole, then through I to (5, 0)":
+          "Start at θ = 0. Which endpoint does that give before the angle increases?",
+      },
       explanation:
         "The radius starts at 5 and reaches 0 at π/4. It then becomes negative. The ray points into quadrant I, so the point moves through III. At π/2 the radius is −5.",
     },
@@ -1564,6 +2025,12 @@ const checks = {
         "(0, 7) through I to the pole, then through III to (−7, 0)",
       ],
       answer: "(−7, 0) through III to the pole, then through I to (0, 7)",
+      choiceChecks: {
+        "(−7, 0) through III to the pole, then through III to (0, −7)":
+          "Check the sign of the radius just after θ = 5π/4. Does the point stay on the ray?",
+        "(0, 7) through I to the pole, then through III to (−7, 0)":
+          "Find the starting point at θ = π. Which direction does the trace follow as θ increases?",
+      },
       explanation:
         "The radius falls from 7 to 0 at θ = 5π/4. The point moves through quadrant III to the pole. A negative radius then places it in quadrant I. The final radius −7 gives (0, 7).",
     },
@@ -1578,6 +2045,12 @@ const checks = {
         "As θ increases, r rises steadily from −11 to −5. What happens to the distance from the pole?",
       choices: ["It increases by 6 units.", "It stays at 11 units.", "It decreases by 6 units."],
       answer: "It decreases by 6 units.",
+      choiceChecks: {
+        "It increases by 6 units.":
+          "Compare the absolute values of the two radii. Which is farther from zero?",
+        "It stays at 11 units.":
+          "Does the final radius have the same magnitude as the initial one?",
+      },
       explanation:
         "Distance equals |r|. The distances are 11 and 5. As the negative radius increases, the distance decreases by 11 − 5 = 6 units.",
     },
@@ -1604,6 +2077,12 @@ const checks = {
         "It increases by 7, then increases by 3.",
       ],
       answer: "It increases by 7, then decreases by 3.",
+      choiceChecks: {
+        "It decreases by 7, then increases by 3.":
+          "For the first part, compare the distances of −2 and −9 from zero on a number line.",
+        "It increases by 7, then increases by 3.":
+          "During the second part, does the change from −9 to −6 bring the point closer to the pole?",
+      },
       explanation:
         "Take the absolute values to get distances of 2, 9 and 6. The distance first increases by 7 units. It then decreases by 3 units.",
     },
@@ -1617,6 +2096,10 @@ const checks = {
       prompt: "For x = 3t + 1 and y = t² with 1 ≤ t ≤ 4, which x-values occur?",
       choices: ["1 ≤ x ≤ 4", "4 ≤ x ≤ 13", "All real numbers"],
       answer: "4 ≤ x ≤ 13",
+      choiceChecks: {
+        "1 ≤ x ≤ 4": "Are the bounds 1 and 4 values of t or values of the expression 3t + 1?",
+        "All real numbers": "How large can the horizontal coordinate get if t cannot exceed 4?",
+      },
       explanation: "The x-coordinate increases from 3(1) + 1 = 4 to 3(4) + 1 = 13.",
     },
     step: {
@@ -1635,6 +2118,12 @@ const checks = {
       prompt: "For x = 6 − 2t and y = t² with 0 ≤ t ≤ 5, which part of the parabola do you trace?",
       choices: ["From x = 0 to x = 5", "From x = 6 to x = −4", "The entire parabola"],
       answer: "From x = 6 to x = −4",
+      choiceChecks: {
+        "From x = 0 to x = 5":
+          "Substitute both endpoint times into 6 − 2t. Does x increase or decrease?",
+        "The entire parabola":
+          "Can the given time interval produce an arbitrarily large value of y?",
+      },
       explanation: "At t = 0 the point is (6, 0). At t = 5 it is (−4, 25). The motion goes left.",
     },
     target: "exit ticket",
@@ -1647,6 +2136,10 @@ const checks = {
       prompt: "A(t) = (t, 2t) and B(t) = (6 − t, 5). Do the objects collide?",
       choices: ["Yes, at t = 3", "Yes, at t = 2.5", "No"],
       answer: "No",
+      choiceChecks: {
+        "Yes, at t = 3": "Compare the heights of the objects at t = 3. Are both coordinates equal?",
+        "Yes, at t = 2.5": "At t = 2.5, do the two horizontal coordinates agree?",
+      },
       explanation: "Only t = 3 gives equal first coordinates. The heights are then 6 and 5.",
     },
     step: {
@@ -1665,6 +2158,11 @@ const checks = {
       prompt: "When do A(t) = (2t, t + 6) and B(t) = (12 − t, 14 − t) meet?",
       choices: ["At t = 4", "At t = 6", "Never"],
       answer: "At t = 4",
+      choiceChecks: {
+        "At t = 6": "Evaluate both horizontal coordinates at t = 6. Do the objects line up?",
+        Never:
+          "Solve for the time when the first coordinates match. Test both heights at that same time.",
+      },
       explanation: "Solving 2t = 12 − t gives 4. At that time both objects are at (8, 10).",
     },
     target: "Independent Practice Problem 3",
@@ -1678,6 +2176,10 @@ const checks = {
         "The average rates of x and y on the same interval are −4 and 10. Find the secant slope in the xy-plane.",
       choices: ["−5/2", "10", "−2/5"],
       answer: "−5/2",
+      choiceChecks: {
+        "10": "Does the vertical rate measure change per unit of time or per unit of horizontal change?",
+        "−2/5": "Which change belongs in the numerator for rise divided by run?",
+      },
       explanation: "Divide the change in y by the change in x. The time factors cancel in 10/(−4).",
     },
     step: {
@@ -1697,6 +2199,11 @@ const checks = {
         "Over 3 seconds, the average horizontal and vertical rates are 5 and −2 units per second. Find the path's secant slope.",
       choices: ["−2", "−5/2", "−2/5"],
       answer: "−2/5",
+      choiceChecks: {
+        "−2": "Over three seconds, how far does the point move horizontally? Use that change as the run.",
+        "−5/2":
+          "Compare the ratio you chose with vertical displacement divided by horizontal displacement.",
+      },
       explanation: "The displacements are 15 and −6. Divide −6 by 15 to get −2/5.",
     },
     target: "Independent Practice Problem 2",
@@ -1710,6 +2217,12 @@ const checks = {
         "A point moves at constant velocity from (9, 1) to (1, 13) in 4 seconds. Starting at t = 0, which equations fit?",
       choices: ["x = 9 − 8t, y = 1 + 12t", "x = 9 + 2t, y = 1 + 3t", "x = 9 − 2t, y = 1 + 3t"],
       answer: "x = 9 − 2t, y = 1 + 3t",
+      choiceChecks: {
+        "x = 9 − 8t, y = 1 + 12t":
+          "Do the coefficients of t give the total changes over four seconds or the changes per second?",
+        "x = 9 + 2t, y = 1 + 3t":
+          "Compare the initial and final x-coordinates. Which sign should the horizontal rate have?",
+      },
       explanation: "The changes are −8 and 12. Divide each by 4 to get the two rates.",
     },
     step: {
@@ -1729,6 +2242,12 @@ const checks = {
         "A point moves at constant velocity from (−2, 7) at t = 0 to (13, 1) at t = 3. Which equations fit for 0 ≤ t ≤ 3?",
       choices: ["x = −2 + 15t, y = 7 − 6t", "x = −2 + 5t, y = 7 + 2t", "x = −2 + 5t, y = 7 − 2t"],
       answer: "x = −2 + 5t, y = 7 − 2t",
+      choiceChecks: {
+        "x = −2 + 15t, y = 7 − 6t":
+          "At t = 1, has the point already reached the proposed endpoint? Check the required travel time.",
+        "x = −2 + 5t, y = 7 + 2t":
+          "Check the y-coordinate at t = 3. Should it be higher or lower than the initial height?",
+      },
       explanation: "The rates are 15/3 and −6/3. At t = 3 the coordinates must be 13 and 1.",
     },
     target: "Independent Practice Problem 4",
@@ -1742,6 +2261,11 @@ const checks = {
         "On x² + y² = 25, x changes from 3 to 4. Find the upper and lower secant slopes, in order.",
       choices: ["−1 and 1", "1 and 1", "1 and −1"],
       answer: "−1 and 1",
+      choiceChecks: {
+        "1 and 1": "As x increases from 3 to 4, what happens to y on the upper semicircle?",
+        "1 and −1":
+          "Which branch has positive heights? Check the order in which you listed the two slopes.",
+      },
       explanation:
         "The upper y-values change from 4 to 3. The lower values change from −4 to −3. Both runs are 1.",
     },
@@ -1762,6 +2286,12 @@ const checks = {
         "On x² + y² = 289, find the upper and lower secant slopes from (17, 0) to x = 15, in order.",
       choices: ["−4 and 4", "4 and −4", "−4 and −4"],
       answer: "−4 and 4",
+      choiceChecks: {
+        "4 and −4":
+          "Check the sign of the horizontal change from 17 to 15. Which direction is the run?",
+        "−4 and −4":
+          "The two branches have opposite heights at x = 15. Can their slopes have the same sign?",
+      },
       explanation: "The heights are 8 and −8. Divide each by 15 − 17 = −2.",
     },
     target: "Guided Practice Problem 1",
@@ -1774,6 +2304,12 @@ const checks = {
       prompt: "Find the center of x² + 10x + y² − 6y = 2.",
       choices: ["(5, −3)", "(−5, 3)", "(−10, 6)"],
       answer: "(−5, 3)",
+      choiceChecks: {
+        "(5, −3)":
+          "Write the two completed squares. Which inputs make the quantities inside them zero?",
+        "(−10, 6)":
+          "Expand (x + 10)². Does its linear coefficient match the one in the original equation?",
+      },
       explanation: "Add 25 and 9 to both sides. The equation becomes (x + 5)² + (y − 3)² = 36.",
     },
     step: {
@@ -1792,6 +2328,12 @@ const checks = {
       prompt: "Find the center of x² − 14x + y² + 4y = 11.",
       choices: ["(−7, 2)", "(7, −2)", "(14, −4)"],
       answer: "(7, −2)",
+      choiceChecks: {
+        "(−7, 2)":
+          "Test the proposed center in the two squared terms. Do both of those terms vanish?",
+        "(14, −4)":
+          "Which constants give the required linear terms when the binomials are squared?",
+      },
       explanation: "Add 49 and 4 to obtain (x − 7)² + (y + 2)² = 64.",
     },
     target: "Independent Practice Problem 3",
@@ -1804,6 +2346,11 @@ const checks = {
       prompt: "If x = t² + 5 for t ≤ 0, which inverse gives t for x ≥ 5?",
       choices: ["t = √(x − 5)", "t = −√(x − 5)", "t = ±√(x − 5)"],
       answer: "t = −√(x − 5)",
+      choiceChecks: {
+        "t = √(x − 5)":
+          "Choose an x greater than 5. Does the principal root satisfy the original restriction on t?",
+        "t = ±√(x − 5)": "For one input above 5, how many outputs can an inverse function return?",
+      },
       explanation:
         "The inverse must return a nonpositive parameter. Only the negative branch does this for all x ≥ 5.",
     },
@@ -1823,6 +2370,11 @@ const checks = {
       prompt: "For x = (t + 3)² and t ≥ −3, find the inverse on x ≥ 0.",
       choices: ["t = −3 − √x", "t = −3 + √x", "t = 3 + √x"],
       answer: "t = −3 + √x",
+      choiceChecks: {
+        "t = −3 − √x":
+          "For x greater than zero, would this branch give a t in the allowed interval?",
+        "t = 3 + √x": "Test x = 0 in your rule. Does the resulting parameter make (t + 3)² vanish?",
+      },
       explanation: "Here t + 3 is nonnegative. Take the principal square root and subtract 3.",
     },
     target: "Independent Practice Problem 4",
@@ -1836,6 +2388,10 @@ const checks = {
         "Two vectors have lengths 4 and 6. Their dot product is −12. Find the angle between them.",
       choices: ["120°", "60°", "90°"],
       answer: "120°",
+      choiceChecks: {
+        "60°": "Compare the sign of cos 60° with the sign of the dot product.",
+        "90°": "What dot product would two perpendicular vectors have?",
+      },
       explanation: "The cosine is −12/(4 × 6) = −1/2. The angle between the vectors is 120°.",
     },
     step: {
@@ -1855,6 +2411,11 @@ const checks = {
       prompt: "Vectors of lengths 5 and 8 have dot product 20. Find the angle between them.",
       choices: ["30°", "120°", "60°"],
       answer: "60°",
+      choiceChecks: {
+        "30°":
+          "Divide the dot product by the product of the lengths. Compare the result with cos 30°.",
+        "120°": "Can an obtuse angle between two vectors give a positive dot product?",
+      },
       explanation: "Divide 20 by 40. The cosine is 1/2, so the angle is 60°.",
     },
     target: "Independent Practice Problem 4",
@@ -1868,6 +2429,11 @@ const checks = {
         "A point starts at (4, 0) and moves with constant velocity (3, 4) for 2 seconds. How far does it travel?",
       choices: ["√164", "5", "10"],
       answer: "10",
+      choiceChecks: {
+        "√164":
+          "Does the length of the final position vector measure distance from the starting point or from the origin?",
+        "5": "Does the magnitude of the velocity give distance in one second or over the whole trip?",
+      },
       explanation:
         "The speed is 5 units per second. The distance traveled is 5 × 2 = 10 units. The final point (10, 8) is √164 units from the origin.",
     },
@@ -1888,6 +2454,12 @@ const checks = {
         "A point starts at (−6, 0) and moves with constant velocity (2, 0) for 5 seconds. Find the distance traveled and the final distance from the origin, in order.",
       choices: ["10 and 4", "4 and 10", "10 and 10"],
       answer: "10 and 4",
+      choiceChecks: {
+        "4 and 10":
+          "Which distance starts at the point (−6, 0)? Check the order of your two results.",
+        "10 and 10":
+          "Does the trip start at the origin? Include the initial coordinate when you find the final position.",
+      },
       explanation: "The point travels 2 × 5 units. Its final position is (4, 0).",
     },
     target: "Independent Practice Problem 4",
@@ -1901,6 +2473,10 @@ const checks = {
         "A = [[2, 5], [3, 1]] and B = [[4, 2], [1, 6]]. Find the entry in row 1, column 2 of AB.",
       choices: ["34", "10", "13"],
       answer: "34",
+      choiceChecks: {
+        "10": "Pair the top row with the second column. Which two products must you add?",
+        "13": "Does pairing the top row with the first column give the entry in the requested column?",
+      },
       explanation: "Use row 1 of A and column 2 of B. Compute 2 × 2 + 5 × 6.",
     },
     step: {
@@ -1920,6 +2496,10 @@ const checks = {
         "A = [[1, 3], [−2, 4]] and B = [[5, 6], [2, 3]]. Find the entry in row 2, column 1 of AB.",
       choices: ["−4", "−2", "0"],
       answer: "−2",
+      choiceChecks: {
+        "−4": "Pair the second row of A with the first column of B. Which products have opposite signs?",
+        "0": "Compare the magnitudes of the two signed products. Do they cancel exactly?",
+      },
       explanation: "Take row 2 of A and column 1 of B. The result is −10 + 8 = −2.",
     },
     target: "Independent Practice Problem 2",
@@ -1932,6 +2512,10 @@ const checks = {
       prompt: "For [[3, −2], [6, 4]], what is the determinant and does an inverse exist?",
       choices: ["0, no", "24, yes", "−24, yes"],
       answer: "24, yes",
+      choiceChecks: {
+        "0, no": "Check the sign of the product of −2 and 6 before subtracting it.",
+        "−24, yes": "Which diagonal product comes first in the determinant formula?",
+      },
       explanation:
         "Subtract the second product from the first. The result 12 − (−12) = 24 is nonzero.",
     },
@@ -1951,6 +2535,11 @@ const checks = {
       prompt: "For [[−2, 5], [4, −10]], what is the determinant and does an inverse exist?",
       choices: ["0, no", "40, yes", "−40, yes"],
       answer: "0, no",
+      choiceChecks: {
+        "40, yes": "Do you add the diagonal products or subtract one from the other?",
+        "−40, yes":
+          "What sign does the product of −2 and −10 have? Check it before subtracting the other product.",
+      },
       explanation: "The determinant is 20 − 20 = 0. The second row is −2 times the first.",
     },
     target: "Independent Practice Problem 1",
@@ -1963,6 +2552,10 @@ const checks = {
       prompt: "A linear map has determinant −6. What is the image area of a triangle of area 7?",
       choices: ["−42", "13", "42"],
       answer: "42",
+      choiceChecks: {
+        "−42": "Does the sign of the determinant describe area or the change in orientation?",
+        "13": "Does an area scale factor add a fixed amount or multiply the original area?",
+      },
       explanation:
         "Multiply the area by |−6| = 6. The negative sign indicates a reversal of orientation.",
     },
@@ -1982,6 +2575,11 @@ const checks = {
       prompt: "The matrix [[0, 3], [2, 0]] acts on a region of area 9. Find the image area.",
       choices: ["−54", "15", "54"],
       answer: "54",
+      choiceChecks: {
+        "−54":
+          "Can the area of the image be negative? Check which part of the determinant describes size.",
+        "15": "How does a scale factor act on the original area? Check the operation on 9.",
+      },
       explanation: "The determinant is 0 − 6 = −6. Multiply 9 by its absolute value.",
     },
     target: "exit ticket",
@@ -1995,6 +2593,10 @@ const checks = {
         "First multiply the x-coordinate by 4. Then swap coordinates. What is the image of (2, 3)?",
       choices: ["(3, 8)", "(12, 2)", "(8, 3)"],
       answer: "(3, 8)",
+      choiceChecks: {
+        "(12, 2)": "Which coordinate of the original point does the first instruction multiply?",
+        "(8, 3)": "After scaling, which two coordinates must you swap?",
+      },
       explanation: "The first step gives (8, 3). Swap those coordinates to get (3, 8).",
     },
     step: {
@@ -2014,6 +2616,12 @@ const checks = {
         "Using column vectors, which matrix first swaps the coordinates and then doubles the y-coordinate?",
       choices: ["[[0, 1], [2, 0]]", "[[0, 2], [1, 0]]", "[[2, 0], [0, 1]]"],
       answer: "[[0, 1], [2, 0]]",
+      choiceChecks: {
+        "[[0, 2], [1, 0]]":
+          "Try the input (1, 0). Which output coordinate should double after the swap?",
+        "[[2, 0], [0, 1]]":
+          "Apply the proposed matrix to (0, 1). Does it exchange the coordinate positions?",
+      },
       explanation:
         "The point (x, y) becomes (y, x) and then (y, 2x). Read each output from one row.",
     },
@@ -2028,6 +2636,11 @@ const checks = {
         "The inverse transition sends (a, b) to (a − b, 2b). Today the state is (17, 3). What was it two periods ago?",
       choices: ["(14, 6)", "(8, 12)", "(11, 9)"],
       answer: "(8, 12)",
+      choiceChecks: {
+        "(14, 6)": "How many periods does one application of the inverse rule reverse?",
+        "(11, 9)":
+          "After one step, which value of b belongs in both calculations for the next step?",
+      },
       explanation: "One inverse step gives (14, 6). The next gives (14 − 6, 2 × 6) = (8, 12).",
     },
     step: {
@@ -2048,6 +2661,11 @@ const checks = {
         "The inverse transition matrix is [[1, −1], [0, 2]]. The current column has entries (26, 4). Find the entries two periods earlier.",
       choices: ["(22, 8)", "(14, 16)", "(18, 12)"],
       answer: "(14, 16)",
+      choiceChecks: {
+        "(22, 8)": "How many inverse steps does the proposed column represent?",
+        "(18, 12)":
+          "For the next multiplication, use the updated second entry. Does the matrix add a fixed amount or double it?",
+      },
       explanation:
         "Apply the inverse to get (22, 8). Apply it again to get (14, 16). The total stays at 30.",
     },

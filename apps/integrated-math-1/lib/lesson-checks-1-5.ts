@@ -10,6 +10,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Find 4x² − 7 when x = −3.",
         choices: ["−43", "137", "29", "−19"],
         answer: "29",
+        choiceChecks: {
+          "137": "Does the exponent in 4x² apply to the coefficient 4 or only to x?",
+          "−43": "Write (−3)² as a product. What sign do two negative factors give?",
+          "−19": "Count the factors of −3 in the power. How many does the exponent require?",
+        },
         explanation: "Replace x with (−3). Square first. Then 4(−3)² − 7 = 4 × 9 − 7 = 29.",
       },
       step: {
@@ -30,6 +35,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "When t = −4, what is 8 − 3t²?",
         choices: ["56", "−40", "80", "−136"],
         answer: "−40",
+        choiceChecks: {
+          "56": "What sign does (−4)² have before you multiply it by 3 and subtract?",
+          "80": "Which operation comes first in 8 − 3t², the subtraction or the power?",
+          "−136": "Compare 3t² with (3t)². Does the original expression square the 3?",
+        },
         explanation: "Use 8 − 3(−4)². The square is 16. Subtract 3 × 16 from 8 to get −40.",
       },
     },
@@ -43,6 +53,10 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Rewrite 1¼ as 1 + ¼. Which sum gives the value of 7 × 1¼ after distribution?",
         choices: ["7 + 0.25 = 7.25", "7 + 1.75 = 8.75", "7 + 0.75 = 7.75"],
         answer: "7 + 1.75 = 8.75",
+        choiceChecks: {
+          "7 + 0.25 = 7.25": "After distributing 7, which factor must also multiply the quarter?",
+          "7 + 0.75 = 7.75": "How many quarters make 0.75? Compare that count with seven quarters.",
+        },
         explanation:
           "Multiply each part by 7. The second product is 7 × ¼ = 1.75. Add it to 7 to get 8.75.",
       },
@@ -62,6 +76,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Use 4.6 = 5 − 0.4. Which difference gives 3 × 4.6 after distribution?",
         choices: ["15 − 0.4 = 14.6", "15 − 1.2 = 13.8", "15 − 12 = 3"],
         answer: "15 − 1.2 = 13.8",
+        choiceChecks: {
+          "15 − 0.4 = 14.6": "Write 3(5 − 0.4) as two products. What multiplies 0.4?",
+          "15 − 12 = 3":
+            "Count three groups of four tenths. Is the result in tenths or whole units?",
+        },
         explanation:
           "Distribute 3 to both numbers in the difference. The products are 15 and 1.2. Their difference is 13.8.",
       },
@@ -76,6 +95,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Find |3x + 4| − 2 when x = −5.",
         choices: ["−13", "13", "17", "9"],
         answer: "9",
+        choiceChecks: {
+          "13": "Where is the subtraction of 2 relative to the absolute value bars?",
+          "17": "Check the sign of the 4 inside the bars. Does adding 4 move −15 toward zero or away from it?",
+          "−13": "Evaluate 3(−5) + 4. Can its distance from zero be negative?",
+        },
         explanation:
           "Inside the bars, 3(−5) + 4 = −11. The absolute value is 11. Subtract 2 to get 9.",
       },
@@ -95,6 +119,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Find 4 + 2|5p + 8| when p = −3.",
         choices: ["−10", "18", "10", "50"],
         answer: "18",
+        choiceChecks: {
+          "10": "After doubling the absolute value, check whether the outside 4 is added or subtracted.",
+          "50": "Combine 5(−3) and 8 before taking the absolute value. How does the 8 change the distance from zero?",
+          "−10": "Find the distance of 5(−3) + 8 from zero before multiplying by 2.",
+        },
         explanation:
           "First calculate 5(−3) + 8 = −7. Its absolute value is 7. Then 4 + 2 × 7 = 18.",
       },
@@ -110,6 +139,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Nine identical tickets cost $108 in total. Let p be the price of one ticket. Which equation and price are correct?",
         choices: ["9p = 108, p = $12", "p + 9 = 108, p = $99", "p ÷ 9 = 108, p = $972"],
         answer: "9p = 108, p = $12",
+        choiceChecks: {
+          "p + 9 = 108, p = $99":
+            "Write the cost as nine copies of p. Does adding 9 represent nine tickets?",
+          "p ÷ 9 = 108, p = $972":
+            "Should one ticket cost more than all nine together? Compare the proposed price with 108 dollars.",
+        },
         explanation:
           "The total is 9 times the price. Divide both sides of 9p = 108 by 9. The check is 9 × 12 = 108 dollars.",
       },
@@ -130,6 +165,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "After cycling 16 km of a route, Mia has 39 km left. Let d be the full distance in kilometers. Which equation and distance fit?",
         choices: ["d + 16 = 39, d = 23 km", "d − 16 = 39, d = 55 km", "16d = 39, d = 2.4375 km"],
         answer: "d − 16 = 39, d = 55 km",
+        choiceChecks: {
+          "d + 16 = 39, d = 23 km":
+            "Can the full route be shorter than the 39 km still left to travel?",
+          "16d = 39, d = 2.4375 km":
+            "Is 16 a distance already traveled or a number of copies of the route?",
+        },
         explanation:
           "Subtract the distance traveled from the full distance. Add 16 to both sides of d − 16 = 39. Check that 55 − 16 = 39 kilometers.",
       },
@@ -148,6 +189,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "x = −1.5, 4(−1.5) + 7 = −13",
         ],
         answer: "x = −5, 4(−5) + 7 = −13",
+        choiceChecks: {
+          "x = 5, 4(5) + 7 = −13": "Check the sign of 4(5) + 7. Could two positive terms give −13?",
+          "x = −1.5, 4(−1.5) + 7 = −13":
+            "Calculate 4(−1.5) first. After adding 7, does the result equal −13?",
+        },
         explanation:
           "Subtract 7 from both sides to get 4x = −20. Divide by 4. With x = −5 the left side is −20 + 7 = −13.",
       },
@@ -168,6 +214,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Solve 3(x − 4) = 6. Which substitution confirms the solution?",
         choices: ["x = −2, 3(−2 − 4) = 6", "x = 10, 3(10 − 4) = 6", "x = 6, 3(6 − 4) = 6"],
         answer: "x = 6, 3(6 − 4) = 6",
+        choiceChecks: {
+          "x = −2, 3(−2 − 4) = 6":
+            "Check the sign inside the parentheses at x = −2. What happens when you multiply by 3?",
+          "x = 10, 3(10 − 4) = 6":
+            "Evaluate 10 − 4. Does that value represent the whole left side or just one factor?",
+        },
         explanation:
           "Divide both sides by 3 to get x − 4 = 2. Add 4 to get x = 6. The original left side becomes 3(6 − 4) = 6.",
       },
@@ -180,6 +232,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Solve 5x − 8 = 17. Which solution and check are correct?",
         choices: ["x = 1.8, 5(1.8) − 8 = 17", "x = −5, 5(−5) − 8 = 17", "x = 5, 5(5) − 8 = 17"],
         answer: "x = 5, 5(5) − 8 = 17",
+        choiceChecks: {
+          "x = 1.8, 5(1.8) − 8 = 17": "Which operation on both sides cancels the subtraction of 8?",
+          "x = −5, 5(−5) − 8 = 17":
+            "Try a negative value for x. Could subtracting 8 from a negative product give 17?",
+        },
         explanation:
           "Add 8 to both sides to get 5x = 25. Divide both sides by 5. At x = 5, the left side is 25 − 8 = 17.",
       },
@@ -200,6 +257,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Solve 3(x + 1) = −21. Which solution and check are correct?",
         choices: ["x = −6, 3(−6 + 1) = −21", "x = −8, 3(−8 + 1) = −21", "x = −7, 3(−7 + 1) = −21"],
         answer: "x = −8, 3(−8 + 1) = −21",
+        choiceChecks: {
+          "x = −6, 3(−6 + 1) = −21":
+            "After dividing by 3, which operation undoes the addition of 1?",
+          "x = −7, 3(−7 + 1) = −21":
+            "Does the quotient −21 ÷ 3 give x alone or the value of the entire group?",
+        },
         explanation:
           "Divide both sides by 3 to get x + 1 = −7. Subtract 1 from both sides to get x = −8. Then 3(−8 + 1) = 3(−7) = −21.",
       },
@@ -214,6 +277,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Solve 3(x − 4) = x + 8. Which equation and solution follow?",
         choices: ["2x = 20, x = 10", "2x = 12, x = 6", "4x = 20, x = 5"],
         answer: "2x = 20, x = 10",
+        choiceChecks: {
+          "2x = 12, x = 6":
+            "After expanding, keep the 8 on the right. What happens to it when you remove −12 on the left?",
+          "4x = 20, x = 5":
+            "Which operation removes the x on the right? Apply it to 3x on the left too.",
+        },
         explanation:
           "Distribute to get 3x − 12 = x + 8. Subtract x from both sides. Add 12 to both sides to get 2x = 20. Divide by 2. At x = 10 both sides of the original equation equal 18.",
       },
@@ -236,6 +305,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Solve (x + 4)/3 = (x − 1)/2. Which equation after clearing the fractions and which solution are correct?",
         choices: ["3x + 12 = 2x − 2, x = −14", "2x + 8 = 3x − 3, x = 11", "2x + 4 = 3x − 1, x = 5"],
         answer: "2x + 8 = 3x − 3, x = 11",
+        choiceChecks: {
+          "3x + 12 = 2x − 2, x = −14":
+            "Multiply both sides by 6. What factor remains on the left after you cancel the denominator 3?",
+          "2x + 4 = 3x − 1, x = 5":
+            "After clearing each denominator, does the remaining factor multiply the constant as well as x?",
+        },
         explanation:
           "Multiply both sides by 6 to get 2(x + 4) = 3(x − 1). Expand to obtain 2x + 8 = 3x − 3. Subtract 2x and add 3 on both sides to get x = 11. Check that 15/3 and 10/2 both equal 5.",
       },
@@ -250,6 +325,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Let f(x) = x² + 3x + 4. Find f(−5).",
         choices: ["14", "44", "−44", "−36"],
         answer: "14",
+        choiceChecks: {
+          "44": "Check 3(−5) separately. What sign should this term have?",
+          "−44": "Evaluate (−5)² and 3(−5) separately. Then check the sign of the final constant.",
+          "−36": "Write (−5)² as (−5)(−5). What is the sign of this product?",
+        },
         explanation:
           "Use (−5) in both places. Then f(−5) = (−5)² + 3(−5) + 4 = 25 − 15 + 4 = 14. Negating f(5) would give −44.",
       },
@@ -269,6 +349,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "For g(s) = 7 − s² + 4s, what is g(−3)?",
         choices: ["−14", "10", "−10", "4"],
         answer: "−14",
+        choiceChecks: {
+          "4": "Compare 7 − (−3)² with 7 + (−3)². Which expression matches the rule?",
+          "10": "Find the sign of 4(−3). Does this term increase or decrease the value of 7 − (−3)²?",
+          "−10":
+            "Separate the constant 7 from the terms containing s. Which terms have a minus sign after substitution?",
+        },
         explanation: "Use g(−3) = 7 − (−3)² + 4(−3). The result is 7 − 9 − 12 = −14.",
       },
     },
@@ -283,6 +369,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A printer charges $25 to set up a design and $8 per shirt. Which rule gives the total cost C in dollars for n shirts?",
         choices: ["C = 25n + 8", "C = 33n", "C = 8n + 25"],
         answer: "C = 8n + 25",
+        choiceChecks: {
+          "C = 25n + 8":
+            "Which charge changes with the number of shirts? Check the coefficient of n.",
+          "C = 33n":
+            "Compare the setup fees for one shirt and two shirts. Does the printer charge for setup twice?",
+        },
         explanation:
           "The fixed cost of $25 is the intercept. Each shirt adds $8, so the slope is 8 dollars per shirt. The cost is C = 8n + 25.",
       },
@@ -305,6 +397,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A feeder starts with 74 kg of grain. It releases 5 kg each hour. Which model gives the mass M in kilograms left after t whole hours, before it empties?",
         choices: ["M = −5t + 74", "M = 5t + 74", "M = −74t + 5"],
         answer: "M = −5t + 74",
+        choiceChecks: {
+          "M = 5t + 74":
+            "After one hour, should the feeder have more or less grain than it started with?",
+          "M = −74t + 5": "Set t = 0. Does the model give the initial mass of grain?",
+        },
         explanation:
           "The initial mass is 74 kg. The change each hour is −5 kg. Therefore M = −5t + 74.",
       },
@@ -320,6 +417,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A line passes through (−2, 7) with slope 4. Which equation gives this line in slope-intercept form?",
         choices: ["y = 4x − 1", "y = 4x + 15", "y = 4x + 7"],
         answer: "y = 4x + 15",
+        choiceChecks: {
+          "y = 4x − 1":
+            "Substitute (−2, 7) into y = 4x + b. Which operation isolates b after you evaluate 4(−2)?",
+          "y = 4x + 7":
+            "At what x-coordinate does a line cross the y-axis? Compare it with the given input −2.",
+        },
         explanation:
           "Substitute into y = 4x + b. Then 7 = −8 + b, so b = 15. Check that 4(−2) + 15 = 7.",
       },
@@ -340,6 +443,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "The slope is −3. The line contains (5, −8). Choose its slope-intercept equation.",
         choices: ["y = −3x − 23", "y = −3x + 7", "y = −3x − 8"],
         answer: "y = −3x + 7",
+        choiceChecks: {
+          "y = −3x − 23": "Write −8 = −3(5) + b. How do you undo the negative product to find b?",
+          "y = −3x − 8":
+            "Does the point with height −8 have input 0 or input 5? Check where the intercept occurs.",
+        },
         explanation: "Use −8 = −3(5) + b. Add 15 to get b = 7. Check that −3(5) + 7 = −8.",
       },
     },
@@ -351,6 +459,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Which slope-intercept equation fits both (1, −3) and (6, 7)?",
         choices: ["y = 2x − 5", "y = 2x − 3", "y = x/2 − 3.5"],
         answer: "y = 2x − 5",
+        choiceChecks: {
+          "y = 2x − 3":
+            "At x = 1 the output must be −3. Does the proposed equation give that output?",
+          "y = x/2 − 3.5":
+            "Compute the vertical change and horizontal change separately. Which goes in the numerator of slope?",
+        },
         explanation:
           "The slope is (7 + 3)/(6 − 1) = 2. Solve −3 = 2(1) + b to get b = −5. At x = 6, the rule gives 12 − 5 = 7.",
       },
@@ -372,6 +486,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A line contains (−1, 13) and (3, −3). Which equation gives the line in slope-intercept form?",
         choices: ["y = 4x + 17", "y = −4x + 9", "y = −4x + 13"],
         answer: "y = −4x + 9",
+        choiceChecks: {
+          "y = 4x + 17":
+            "As x increases from −1 to 3, does y rise or fall? Compare that direction with the slope.",
+          "y = −4x + 13": "Move from x = −1 to x = 0 using the slope. Does the height stay at 13?",
+        },
         explanation:
           "The slope is (−3 − 13)/(3 + 1) = −4. Then 13 = −4(−1) + b, so b = 9. Check that −4(3) + 9 = −3.",
       },
@@ -387,6 +506,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A candle is 46 cm tall after 3 hours. It burns at a constant rate of 2 cm per hour. Which equation models height H in centimeters at hour t while it burns?",
         choices: ["H − 46 = −2(t − 3)", "H − 3 = −2(t − 46)", "H − 46 = 2(t − 3)"],
         answer: "H − 46 = −2(t − 3)",
+        choiceChecks: {
+          "H − 3 = −2(t − 46)":
+            "Match each number to its unit. Which number belongs with time and which belongs with height?",
+          "H − 46 = 2(t − 3)":
+            "Try hour 4. Does the model predict a shorter or a taller candle than at hour 3?",
+        },
         explanation:
           "The known point is (3, 46). Height decreases, so the slope is −2. The height change H − 46 equals −2 times the time change t − 3.",
       },
@@ -408,6 +533,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "After 4 weeks a club has saved $70. It saves another $9 per week. Which model gives savings S in dollars after w weeks in point-slope form?",
         choices: ["S − 70 = 9(w + 4)", "S − 4 = 9(w − 70)", "S − 70 = 9(w − 4)"],
         answer: "S − 70 = 9(w − 4)",
+        choiceChecks: {
+          "S − 70 = 9(w + 4)":
+            "At week 4 the change in savings is zero. Does the expression w + 4 also equal zero then?",
+          "S − 4 = 9(w − 70)": "Check the units in S − 4. Does 4 measure dollars or weeks?",
+        },
         explanation:
           "The point (4, 70) gives a known week and amount. Each extra week adds $9. Multiply the week difference w − 4 by 9 to get S − 70.",
       },
@@ -420,6 +550,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Which point-slope equation fits (−3, 5) and (1, −3)?",
         choices: ["y − 5 = −2(x + 3)", "y − 5 = 2(x + 3)", "y − 5 = −(x + 3)/2"],
         answer: "y − 5 = −2(x + 3)",
+        choiceChecks: {
+          "y − 5 = 2(x + 3)":
+            "Compare the heights from left to right. Does the line rise as x moves from −3 to 1?",
+          "y − 5 = −(x + 3)/2":
+            "Calculate −3 − 5 and 1 − (−3). Which change belongs on top in the slope formula?",
+        },
         explanation:
           "The slope is (−3 − 5)/(1 + 3) = −2. Use (−3, 5) as the known point. At (1, −3), both sides equal −8.",
       },
@@ -440,6 +576,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Which line in point-slope form passes through (1, −5) and (4, 7)?",
         choices: ["y + 5 = 4(x − 1)", "y + 5 = (x − 1)/4", "y + 5 = −4(x − 1)"],
         answer: "y + 5 = 4(x − 1)",
+        choiceChecks: {
+          "y + 5 = (x − 1)/4":
+            "The vertical change is 12 and the horizontal change is 3. Which belongs below the fraction bar?",
+          "y + 5 = −4(x − 1)":
+            "Find both changes in the same order. What sign does the slope have when both are positive?",
+        },
         explanation:
           "The slope is (7 + 5)/(4 − 1) = 4. Use (1, −5) for the differences. At (4, 7), both sides equal 12.",
       },
@@ -453,6 +595,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Use (−2, −7) and (2, 5) to write a point-slope equation. Which equation fits both points?",
         choices: ["y − 7 = 3(x + 2)", "y + 7 = 3(x − 2)", "y + 7 = 3(x + 2)"],
         answer: "y + 7 = 3(x + 2)",
+        choiceChecks: {
+          "y − 7 = 3(x + 2)":
+            "Use y = −7 in the left side. Does that side become zero at the given point?",
+          "y + 7 = 3(x − 2)":
+            "At the first point, x = −2. Does the expression x − 2 become zero there?",
+        },
         explanation:
           "The slope is (5 + 7)/(2 + 2) = 3. Subtract the negative coordinates to get y + 7 and x + 2. At (2, 5), both sides equal 12.",
       },
@@ -475,6 +623,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Use (−1, 6) and (2, −9). Which point-slope equation fits both points?",
         choices: ["y + 6 = −5(x + 1)", "y − 6 = −5(x − 1)", "y − 6 = −5(x + 1)"],
         answer: "y − 6 = −5(x + 1)",
+        choiceChecks: {
+          "y + 6 = −5(x + 1)":
+            "Substitute y = 6 into y + 6. Does the result match the right side at x = −1?",
+          "y − 6 = −5(x − 1)":
+            "Use the first x-coordinate in x − (−1). What sign results when you subtract −1?",
+        },
         explanation:
           "The slope is (−9 − 6)/(2 + 1) = −5. The point (−1, 6) gives y − 6 and x + 1. At (2, −9), both sides equal −15.",
       },
@@ -494,6 +648,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Every taller tree has a wider trunk.",
         ],
         answer: "Taller trees tend to have wider trunks.",
+        choiceChecks: {
+          "Taller trees tend to have narrower trunks.":
+            "Compare the widths of the two shortest trees and the two tallest. What is the overall trend?",
+          "Every taller tree has a wider trunk.":
+            "Compare the trees at 5 m and 6 m. Does the word “every” hold for that pair?",
+        },
         explanation:
           "The points generally rise from left to right. The 6 m tree has a narrower trunk than the 5 m tree. A trend allows exceptions.",
       },
@@ -522,6 +682,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Every longer trip leaves less charge.",
         ],
         answer: "Longer trips tend to leave less charge.",
+        choiceChecks: {
+          "Longer trips tend to leave more charge.":
+            "Compare the charge left after the shortest trips and the longest trips. Which group usually has more?",
+          "Every longer trip leaves less charge.":
+            "Check the trips of 8 km and 12 km. Does the charge decrease for this pair?",
+        },
         explanation:
           "The overall direction is downward. After 12 km the charge is higher than after 8 km. The downward trend allows this exception.",
       },
@@ -535,6 +701,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A scatter plot contains (1, 6), (3, 14) and (6, 21). The marked points on the line of fit are (2, 10) and (5, 19). Which equation gives that line in slope-intercept form?",
         choices: ["y = 3x + 4", "y = 3x + 3", "y = x/3 + 4"],
         answer: "y = 3x + 4",
+        choiceChecks: {
+          "y = 3x + 3":
+            "Test the marked point (2, 10). Does the equation fit that point or the data point (1, 6)?",
+          "y = x/3 + 4":
+            "Between the marked points, y changes by 9 and x by 3. Which change is the numerator of slope?",
+        },
         explanation:
           "Use the two marked points. The slope is (19 − 10)/(5 − 2) = 3. Then 10 = 3(2) + b, so b = 4. At x = 5 the line gives 19.",
       },
@@ -557,6 +729,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A scatter plot includes (2, 24), (4, 16) and (7, 9). Use the marked fit points (3, 20) and (8, 5). Which slope-intercept equation represents the line of fit?",
         choices: ["y = −3x + 30", "y = −3x + 29", "y = −3x + 20"],
         answer: "y = −3x + 29",
+        choiceChecks: {
+          "y = −3x + 30":
+            "Use the marked point (8, 5). Compare the predicted height with 5 before choosing the intercept.",
+          "y = −3x + 20":
+            "At x = 3 the line reaches 20. Would it have that same height at x = 0 with a negative slope?",
+        },
         explanation:
           "Use the points on the line. The slope is (5 − 20)/(8 − 3) = −3. Then 20 = −9 + b gives b = 29. At x = 8 the line gives 5.",
       },
@@ -576,6 +754,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Both counts tend to rise together. A larger crowd could increase both.",
         ],
         answer: "Both counts tend to rise together. A larger crowd could increase both.",
+        choiceChecks: {
+          "Buying a program must make people hungry.":
+            "Did the vendor measure hunger or only sales? What other factor could affect both totals?",
+          "Buying snacks must cause people to buy programs.":
+            "Do game totals show who bought both items or which purchase came first?",
+        },
         explanation:
           "The sales records show an association. More spectators could buy both items. The records cannot establish a direct cause in either direction.",
       },
@@ -612,6 +796,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "The counts are related. More rain could increase both.",
         ],
         answer: "The counts are related. More rain could increase both.",
+        choiceChecks: {
+          "Raincoat purchases must cause taxi trips.":
+            "Could the weather affect taxi use even on days when nobody buys a raincoat?",
+          "Taxi trips must cause raincoat purchases.":
+            "Do the daily counts show that taxi riders later bought raincoats?",
+        },
         explanation:
           "The records show a positive association. Rain could increase demand for both. These data alone cannot show which action causes the other.",
       },
@@ -627,6 +817,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A boat rental costs C(h) = 12h + 19 dollars for h hours. What does C⁻¹(103) equal?",
         choices: ["7 hours", "7 dollars", "10 hours"],
         answer: "7 hours",
+        choiceChecks: {
+          "7 dollars":
+            "The inverse takes the cost as its input. Which unit measures the original input h?",
+          "10 hours":
+            "Does a ten-hour rental cost 103 dollars after including the fixed fee of 19 dollars?",
+        },
         explanation:
           "The input to the inverse is the cost in dollars. Solve 12h + 19 = 103. Subtract 19 and divide 84 by 12 to obtain 7 hours.",
       },
@@ -655,6 +851,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A diver rises from a depth of 42 meters. The depth after t minutes is D(t) = 42 − 5t until the diver reaches the surface. Find D⁻¹(12).",
         choices: ["6 minutes", "6 meters", "10.8 minutes"],
         answer: "6 minutes",
+        choiceChecks: {
+          "6 meters": "In D(t), which quantity does t measure? What unit does the inverse return?",
+          "10.8 minutes":
+            "Check D(10.8). Is the diver still below the surface at the proposed time?",
+        },
         explanation:
           "The inverse takes a depth in meters and gives time in minutes. Solve 12 = 42 − 5t. The diver rises 30 meters at 5 meters per minute. This takes 6 minutes.",
       },
@@ -668,6 +869,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A relation is {(−5, 8), (3, 8), (2, 7)}. A student gives {(8, −5), (7, 2)} as the inverse. Is the answer complete?",
         choices: ["No. Add (3, 8).", "No. Add (8, 3).", "Yes. Each output needs only one pair."],
         answer: "No. Add (8, 3).",
+        choiceChecks: {
+          "No. Add (3, 8).":
+            "Compare (3, 8) with the original pair. Which coordinates must change places?",
+          "Yes. Each output needs only one pair.":
+            "Find both original pairs with output 8. Can you match each to a pair in the proposed inverse?",
+        },
         explanation:
           "Reverse each pair to get (8, −5), (8, 3) and (7, 2). Both pairs with first coordinate 8 belong in the inverse relation.",
       },
@@ -694,6 +901,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "No. The reversed pairs must appear in the original order.",
         ],
         answer: "Yes. All three pairs are reversed.",
+        choiceChecks: {
+          "No. The input 2 cannot occur twice in a relation.":
+            "Does the rule that each input has only one output apply to every relation or only to a function?",
+          "No. The reversed pairs must appear in the original order.":
+            "Match each original pair with its reversal. Does changing the order of a set change its members?",
+        },
         explanation:
           "Reversing each pair gives (2, 6), (9, −3) and (2, 4). The order in a set does not matter. A relation can have more than one output for the same input.",
       },

@@ -6,6 +6,7 @@ type Question = {
   prompt: string;
   choices: string[];
   answer: string;
+  choiceChecks?: Record<string, string>;
   explanation: string;
 };
 
@@ -51,6 +52,7 @@ export function LessonCheckPanel({
   const previousStage = useRef(stage);
   const question = check[stage] ?? check.step;
   const correct = choice === question.answer;
+  const choiceCheck = checked && !correct ? question.choiceChecks?.[choice] : undefined;
   const earlier = stage === "step" || stage === "retry";
   const needsStep = !correct && !earlier && !review;
   const needsRetry = stage === "step" && !correct;
@@ -134,11 +136,9 @@ export function LessonCheckPanel({
           {checked && (
             <>
               <p className="font-semibold">{correct ? "Correct." : "That answer is incorrect."}</p>
-              {needsStep ? (
-                <p>Check one step to find out where you need help.</p>
-              ) : (
-                stage !== "entry" && <p>{question.explanation}</p>
-              )}
+              {choiceCheck && <p>{choiceCheck}</p>}
+              {needsStep && !choiceCheck && <p>Check one step to find out where you need help.</p>}
+              {!needsStep && stage !== "entry" && <p>{question.explanation}</p>}
               {earlier && review && review !== "requested" && check[review] && !needsRetry && (
                 <>
                   <p className="font-semibold">Review the problem</p>

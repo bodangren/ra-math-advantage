@@ -195,3 +195,46 @@ it("checks the first subtraction, the quotient and the remainder limit for each 
     "y = 3x − 7, 22/(x + 2) tends to 0",
   ]);
 });
+
+it("offers a distinct check for every incorrect entry and return choice only", () => {
+  const checks = Object.values(lessonChecks).flat();
+  for (const [stage, count] of [
+    ["entry", 54],
+    ["returnTask", 55],
+  ] as const) {
+    const prompts = new Set<string>();
+    for (const check of checks) {
+      const { choices, answer, choiceChecks } = check[stage];
+      const wrong = choices.filter((choice) => choice !== answer);
+      expect(Object.keys(choiceChecks ?? {}).sort()).toEqual(wrong.sort());
+      for (const choice of wrong) {
+        const prompt = choiceChecks?.[choice]?.trim() ?? "";
+        expect(prompt.length).toBeGreaterThan(15);
+        expect(prompt).not.toContain(answer);
+        expect(prompt).not.toMatch(/[:;]|you (?:forgot|missed|must have|confused)/i);
+        prompts.add(prompt);
+      }
+    }
+    expect(prompts.size).toBe(count);
+  }
+});
+
+it("checks the sign, elapsed time and evidence for a constant rate separately", () => {
+  const [, rate, change] = lessonChecks["1.1"];
+  expect(rate.entry.choiceChecks?.["4 and 3.9"]).toMatch(/sign/i);
+  expect(rate.entry.choiceChecks?.["−23 and −23.4"]).toMatch(/minutes/i);
+  expect(change.entry.choiceChecks?.["Falls by exactly 6 cm in every hour"]).toMatch(/between/i);
+  expect(change.returnTask.choiceChecks?.["Gains 6.4 L per minute on average"]).toMatch(/minute 4/i);
+});
+
+it("separates radical index and sign, endpoint inclusion and remainder size", () => {
+  const power = lessonChecks["4.3"][0];
+  expect(power.entry.choiceChecks?.["−(∛125)² = −25"]).toMatch(/reciprocal/i);
+  expect(power.entry.choiceChecks?.["1/(√125)³ = 1/(625√5)"]).toMatch(/index/i);
+  const sign = lessonChecks["1.7"][0].returnTask.choiceChecks;
+  expect(sign?.["−, +, − and x < −2 or x > 7"]).toMatch(/equality|equal to zero/i);
+  expect(sign?.["+, −, + and −2 ≤ x ≤ 7"]).toMatch(/minus/i);
+  const line = lessonChecks["7.4"][0].returnTask.choiceChecks;
+  expect(line?.["y = 3x + 7, 22/(x + 2) tends to 0"]).toMatch(/subtract/i);
+  expect(line?.["y = 3x − 7, 22/(x + 2) tends to 22"]).toMatch(/denominator/i);
+});

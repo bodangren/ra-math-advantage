@@ -115,3 +115,41 @@ it("checks an inverse operation before solving and checking the original equatio
 it("collects terms on both sides after expanding or clearing denominators", () => {
   expect(keys("2.4")).toEqual(["2x = 20, x = 10", "12", "−2", "2x + 8 = 3x − 3, x = 11"]);
 });
+
+it("checks each incorrect entry and return choice without revealing the answer", () => {
+  const prompts = new Set<string>();
+  for (const check of Object.values(lessonChecks).flat()) {
+    for (const task of [check.entry, check.returnTask]) {
+      const wrong = task.choices.filter((choice) => choice !== task.answer);
+      const hints = task.choiceChecks ?? {};
+      expect(Object.keys(hints).sort(), task.prompt).toEqual(wrong.sort());
+      for (const choice of wrong) {
+        const hint = hints[choice].trim();
+        expect(hint, choice).not.toBe("");
+        expect(hint).not.toMatch(/[:;]/);
+        expect(hint).not.toContain(task.answer);
+        expect(prompts.has(hint), hint).toBe(false);
+        prompts.add(hint);
+      }
+    }
+  }
+  expect(prompts.size).toBe(82);
+});
+
+it("separates the sign of a square, the scope of an exponent and a missing power", () => {
+  const hints = lessonChecks["module-1-lesson-2"][0].entry.choiceChecks!;
+  expect(hints["−43"]).toContain("negative factors");
+  expect(hints["137"]).toContain("coefficient");
+  expect(hints["−19"]).toContain("exponent");
+});
+
+it("distinguishes the overall trend from an exception and checks inverse pairs separately from units", () => {
+  const trend = lessonChecks["module-5-lesson-3"][0].entry.choiceChecks!;
+  expect(trend["Taller trees tend to have narrower trunks."]).toContain("overall");
+  expect(trend["Every taller tree has a wider trunk."]).toContain("5 m and 6 m");
+  const [units, pairs] = lessonChecks["module-5-lesson-6"];
+  expect(units.entry.choiceChecks!["7 dollars"]).toContain("unit");
+  expect(units.entry.choiceChecks!["10 hours"]).toContain("19");
+  expect(pairs.entry.choiceChecks!["No. Add (3, 8)."]).toContain("coordinates");
+  expect(pairs.entry.choiceChecks!["Yes. Each output needs only one pair."]).toContain("both");
+});

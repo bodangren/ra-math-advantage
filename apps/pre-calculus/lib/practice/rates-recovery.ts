@@ -13,6 +13,10 @@ const pointwise: Recovery = {
       "Join (0, 9), (4, 1) and (6, 7) in order with straight segments. What is the rate at x = 3?",
     choices: ["3", "−8", "−2"],
     answer: "−2",
+    choiceChecks: {
+      "3": "Which segment contains the input 3, the first or the second?",
+      "−8": "What horizontal width goes with the vertical change of −8?",
+    },
     explanation:
       "The input 3 lies inside the first segment. Its slope is (1 − 9)/(4 − 0) = −2. The next segment has a different slope.",
   },
@@ -56,6 +60,11 @@ const prediction: Recovery = {
       "A quadratic has values 14, 20 and 22 at inputs 0, 2 and 4. What is the value at input −2?",
     choices: ["10", "24", "4", "8"],
     answer: "4",
+    choiceChecks: {
+      "10": "Try 10 before 14, 20 and 22. Are the second differences equal?",
+      "24": "When you work backward from 14, should you add or subtract the preceding forward change?",
+      "8": "Would placing 8 before 14 give the same second difference on both sets of three points?",
+    },
     explanation:
       "The rates are 3 and 1. They decrease by 2 per interval, so the preceding rate was 5. Subtract 5 × 2 from 14 to get 4.",
   },
@@ -84,6 +93,11 @@ const model: Recovery = {
       "At inputs 0, 2, 4, 6 and 8, the outputs are 2, 4, 10, 20 and 30. Which model fits all five samples exactly?",
     choices: ["Linear", "Neither", "Quadratic"],
     answer: "Neither",
+    choiceChecks: {
+      Linear: "Compare the first two output changes. Are they equal for these equal input steps?",
+      Quadratic:
+        "Subtract consecutive output changes. Does the last second difference match the first?",
+    },
     explanation:
       "The rates are 1, 3, 5 and 5. They vary, so a line fails. The changes are 2, 2 and 0, so a quadratic fails too.",
   },
@@ -99,6 +113,11 @@ const concavity: Recovery = {
       "The average rates on consecutive equal intervals are 1, 3, 5 and 6. Which conclusion is valid for a quadratic model through all the endpoint samples?",
     choices: ["Concave up", "No quadratic fits", "Concave down"],
     answer: "No quadratic fits",
+    choiceChecks: {
+      "Concave up": "The rates rise, but do they rise by the same amount on every equal interval?",
+      "Concave down":
+        "What would the changes between consecutive rates look like for a downward-opening quadratic?",
+    },
     explanation:
       "The changes in rate are 2, 2 and 1. A quadratic requires a constant nonzero change. Rising sample rates alone cannot establish the shape between samples.",
   },
@@ -125,6 +144,10 @@ const velocity: Recovery = {
     prompt: "A robot is at 8 m at time 5 s and at −10 m at time 11 s. Find its average velocity.",
     choices: ["−3 m/s", "3 m/s", "−18 m/s"],
     answer: "−3 m/s",
+    choiceChecks: {
+      "3 m/s": "Which position is later, 8 m or −10 m? What sign does the change have?",
+      "−18 m/s": "Does −18 measure a position change or a change per second?",
+    },
     explanation: "The displacement is −10 − 8 = −18 m. Divide by 11 − 5 = 6 seconds to get −3 m/s.",
   },
 };
@@ -139,6 +162,10 @@ const sign: Recovery = {
       "A cart starts at position −15 m and ends at position −4 m after 3 seconds. What is the sign of its average velocity?",
     choices: ["Negative", "Zero", "Positive"],
     answer: "Positive",
+    choiceChecks: {
+      Negative: "On a number line, is −4 to the left or right of −15?",
+      Zero: "Does the final position equal the initial position?",
+    },
     explanation:
       "The position increases by 11 m. The time interval is positive, so the average velocity is positive even though both positions are negative.",
   },
@@ -165,6 +192,10 @@ const trend: Recovery = {
       "A robot has successive average velocities of −9, −7 and −4 m/s. What is the trend of these signed velocities?",
     choices: ["Constant", "Decreasing", "Increasing"],
     answer: "Increasing",
+    choiceChecks: {
+      Constant: "What is the change in velocity from −9 to −7? Does it vanish?",
+      Decreasing: "As a negative velocity moves toward zero, what happens to its signed value?",
+    },
     explanation:
       "The successive changes are +2 and +3 m/s. Both changes are positive, so the signed velocities increase.",
   },
@@ -191,6 +222,10 @@ const speed: Recovery = {
       "A cart moves at constant velocities of −10, −6 and −2 m/s over successive intervals. How do its speeds change?",
     choices: ["Increasing", "Constant", "Decreasing"],
     answer: "Decreasing",
+    choiceChecks: {
+      Increasing: "Compare the magnitudes of −10 and −6. Which gives the higher speed?",
+      Constant: "Do the three velocities all have the same absolute value?",
+    },
     explanation:
       "The absolute values are 10, 6 and 2. The speeds decrease while the signed velocities increase.",
   },
@@ -206,6 +241,10 @@ const local: Recovery = {
       "Join (0, 1), (2, 8), (6, 3) and (7, 12) in order with segments. Give the inputs of the interior local maximum and minimum, in that order.",
     choices: ["8 and 3", "2 and 6", "7 and 0"],
     answer: "2 and 6",
+    choiceChecks: {
+      "8 and 3": "Which coordinate tells you where a turning point occurs?",
+      "7 and 0": "Do the two endpoints have neighboring segments on both sides?",
+    },
     explanation:
       "The graph turns from rising to falling at x = 2. It turns from falling to rising at x = 6. Use the input coordinates of the turns.",
   },
@@ -234,6 +273,11 @@ const absolute: Recovery = {
       "A graph joins (0, 11), (2, 7), (5, 1), (8, 7) and (10, 4) with consecutive line segments. On [2, 10], list every point at the absolute maximum.",
     choices: ["(0, 11) only", "(2, 7) and (8, 7)", "(8, 7) only"],
     answer: "(2, 7) and (8, 7)",
+    choiceChecks: {
+      "(0, 11) only": "Is the point with input 0 in the specified interval?",
+      "(8, 7) only":
+        "Compare the height at the included left endpoint with the height at x = 8. Do they tie?",
+    },
     explanation:
       "The point (0, 11) lies outside the interval. The highest output in the interval is 7 at both x = 2 and x = 8.",
   },

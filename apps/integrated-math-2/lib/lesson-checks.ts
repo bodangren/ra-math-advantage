@@ -8,6 +8,12 @@ const substitution: LessonCheck = {
       "Use substitution to solve y = 3x − 4 and 2x + y = 11. Which ordered pair is the solution?",
     choices: ["(5, 3)", "(3, 5)", "(3, 7)", "(1, −1)"],
     answer: "(3, 5)",
+    choiceChecks: {
+      "(5, 3)":
+        "Read the pair in (x, y) order. Does 3 times the first coordinate minus 4 give the second?",
+      "(3, 7)": "At x = 3, calculate 3x − 4 again. Compare the result with 7.",
+      "(1, −1)": "Substitute x = 1 and y = −1 into 2x + y. Does the sum equal 11?",
+    },
     explanation:
       "Replace y in the second equation. Then 2x + (3x − 4) = 11, so 5x = 15 and x = 3. Use y = 3(3) − 4 = 5. Check that 2(3) + 5 = 11.",
   },
@@ -35,6 +41,12 @@ const substitution: LessonCheck = {
       "Use substitution to solve y = 2 − 3x and 4x + 2y = 12. Which ordered pair is the solution?",
     choices: ["(4, −10)", "(14, −4)", "(−4, −10)", "(−4, 14)"],
     answer: "(−4, 14)",
+    choiceChecks: {
+      "(4, −10)": "Substitute 4 and −10 into 4x + 2y. Check the sign of the sum.",
+      "(14, −4)":
+        "Which variable did you solve for after replacing y? Check where it belongs in the pair.",
+      "(−4, −10)": "In 2 − 3(−4), what sign does the product of −3 and −4 have?",
+    },
     explanation:
       "Use 4x + 2(2 − 3x) = 12. Then −2x + 4 = 12, so x = −4. Substitution gives y = 2 − 3(−4) = 14. Check that −16 + 28 = 12.",
   },
@@ -50,6 +62,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A graph consists of line segments joining (−5, 9), (−2, −4), (1, 6) and (4, 0) in order. What are the interior local maximum value and the absolute maximum value, in that order?",
         choices: ["9 and 6", "6 and 6", "6 and 9", "1 and −5"],
         answer: "6 and 9",
+        choiceChecks: {
+          "9 and 6": "Is the point with height 9 an interior turn or an endpoint?",
+          "6 and 6": "Compare the peak at x = 1 with the left endpoint. Which is higher?",
+          "1 and −5":
+            "Do 1 and −5 give horizontal positions or heights? Which coordinate gives a maximum value?",
+        },
         explanation:
           "The graph rises to (1, 6) and then falls. The local maximum value there is 6. Compare all turns and both endpoints. The left endpoint gives the highest value, 9.",
       },
@@ -74,6 +92,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A graph consists of line segments joining (−6, −9), (−2, 4), (2, −5) and (5, 3) in order. What are the interior local minimum value and the absolute minimum value, in that order?",
         choices: ["−5 and −9", "−9 and −5", "−5 and −5", "2 and −6"],
         answer: "−5 and −9",
+        choiceChecks: {
+          "−9 and −5": "Can the left endpoint be the interior turn where the graph starts to rise?",
+          "−5 and −5": "Compare the height at x = 2 with the height at the far left.",
+          "2 and −6":
+            "Read the vertical coordinates at x = 2 and x = −6. Which values describe height?",
+        },
         explanation:
           "The graph falls to (2, −5) and rises after that point. The local minimum value there is −5. The lowest value on the whole graph is −9 at the left endpoint.",
       },
@@ -92,6 +116,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Closed circle at −4, shade right",
         ],
         answer: "Closed circle at −4, shade right",
+        choiceChecks: {
+          "Closed circle at −4, shade left":
+            "After subtracting 3, what happens to the inequality sign when you divide by −4?",
+          "Open circle at −4, shade right":
+            "Substitute −4 for x. Does the symbol ≤ allow equality?",
+          "Open circle at −4, shade left":
+            "Test −4 and a point to its right, such as 0. Does the graph include each value that works?",
+        },
         explanation:
           "Subtract 3 to get −4x ≤ 16. Divide by −4 and reverse the inequality to get x ≥ −4. Include −4 with a closed circle and shade right.",
       },
@@ -128,6 +160,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Closed circle at 6, shade right",
         ],
         answer: "Open circle at 6, shade left",
+        choiceChecks: {
+          "Open circle at 6, shade right":
+            "Test 7 in the original inequality. Does the shaded side contain values that fail?",
+          "Closed circle at 6, shade left":
+            "At x = 6, compare the two sides. Does > allow them to be equal?",
+          "Closed circle at 6, shade right":
+            "Try x = 6 and x = 5. Check the circle and the shaded side separately.",
+        },
         explanation:
           "Subtract 5 to get −3x > −18. Divide by −3 and reverse the inequality to get x < 6. Exclude 6 with an open circle and shade left.",
       },
@@ -142,6 +182,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Graph the line through (0, −2) and (2, 2). On the same grid, graph the line through (0, 7) and (5, 2). Which point solves the system?",
         choices: ["(3, 4)", "(4, 3)", "(2, 2)", "(5, 2)"],
         answer: "(3, 4)",
+        choiceChecks: {
+          "(4, 3)": "At the crossing, which number do you read on the horizontal axis first?",
+          "(2, 2)":
+            "Trace the second line from (0, 7) to x = 2. Does it pass through the chosen point?",
+          "(5, 2)": "Extend the first line to x = 5 using its slope. Compare its height with 2.",
+        },
         explanation:
           "The first line rises 2 units per unit to the right. The second falls 1. They cross at (3, 4). At x = 3, both 2x − 2 and 7 − x give 4.",
       },
@@ -165,6 +211,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Graph y = x − 2 and y = −2x + 10 on the same grid. Which point solves the system?",
         choices: ["(2, 4)", "(0, −2)", "(4, 2)", "(5, 0)"],
         answer: "(4, 2)",
+        choiceChecks: {
+          "(2, 4)":
+            "Use the first coordinate as x. Does subtracting 2 from it give the second coordinate?",
+          "(0, −2)":
+            "Find both y-intercepts. Does the second line also cross the vertical axis at −2?",
+          "(5, 0)":
+            "Set y = 0 in the first equation. Does its x-intercept match the one on the second line?",
+        },
         explanation:
           "Draw the first line through (0, −2) and (2, 0). Draw the second through (0, 10) and (5, 0). At the crossing, x = 4 and both outputs equal 2.",
       },
@@ -180,6 +234,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Solve 3x + 2y = 8 and 2x − 3y = 1. Eliminate y by addition. Choose the least positive integer multipliers in equation order and the solution (x, y).",
         choices: ["2 and 3. (2, 1)", "3 and 2. (1, 2)", "3 and 2. (2, 1)", "2 and 3. (1, 2)"],
         answer: "3 and 2. (2, 1)",
+        choiceChecks: {
+          "2 and 3. (2, 1)": "Multiply 2y by 2 and −3y by 3. Do their coefficients add to zero?",
+          "3 and 2. (1, 2)": "Substitute x = 1 and y = 2 into 3x + 2y. Compare the result with 8.",
+          "2 and 3. (1, 2)":
+            "Add the proposed multiples. Does y disappear? Then check (1, 2) in the second equation.",
+        },
         explanation:
           "Multiply the first equation by 3 and the second by 2. Add 9x + 6y = 24 and 4x − 6y = 2. Then 13x = 26, so x = 2. Use 6 + 2y = 8 to get y = 1. Check that 4 − 3 = 1.",
       },
@@ -203,6 +263,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Solve 4x + 3y = 2 and 3x + 2y = 1. Eliminate y by subtraction. Choose the least positive integer multipliers in equation order and the solution (x, y).",
         choices: ["2 and 3. (−1, 2)", "3 and 2. (−1, 2)", "3 and 2. (1, −1)", "2 and 3. (1, −1)"],
         answer: "2 and 3. (−1, 2)",
+        choiceChecks: {
+          "3 and 2. (−1, 2)":
+            "Compare 3 times the first y-coefficient with 2 times the second. Would subtraction cancel y?",
+          "3 and 2. (1, −1)":
+            "Which variable cancels with these multipliers? Test the proposed pair in 4x + 3y = 2.",
+          "2 and 3. (1, −1)":
+            "Subtract the scaled equations in the same order on both sides. What sign does x have?",
+        },
         explanation:
           "Multiply the first equation by 2 and the second by 3. This gives 8x + 6y = 4 and 9x + 6y = 3. Subtract the second equation from the first to get −x = 1. Then x = −1 and −4 + 3y = 2 gives y = 2. Check that −3 + 4 = 1.",
       },
@@ -221,6 +289,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Yes. Both inequalities hold.",
         ],
         answer: "No. Only the second inequality holds.",
+        choiceChecks: {
+          "No. Only the first inequality holds.":
+            "Compare the symbols > and ≤. Which one includes a point on its boundary?",
+          "No. Neither inequality holds.":
+            "Compute 2 + (−1). Does the result satisfy the second inequality at its boundary?",
+          "Yes. Both inequalities hold.":
+            "Compare −1 with 2(2) − 5. Is equality enough for the strict inequality?",
+        },
         explanation:
           "The first test gives −1 > 2(2) − 5, or −1 > −1. This is false. The second gives 2 + (−1) ≤ 1, which is true. A solution must satisfy both.",
       },
@@ -257,6 +333,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "No. Only the first inequality holds.",
         ],
         answer: "Yes. Both inequalities hold.",
+        choiceChecks: {
+          "No. Only the second inequality holds.":
+            "Compare 3(−2) + 3 with −3. Does the symbol ≥ include the boundary?",
+          "No. Neither inequality holds.":
+            "Check equality in the first inequality. Then evaluate the subtraction in 3 − (−2).",
+          "No. Only the first inequality holds.":
+            "Rewrite 3 − (−2) as an addition. How does that result compare with 6?",
+        },
         explanation:
           "The first test gives 3(−2) + 3 = −3, and ≥ permits equality. The second gives 3 − (−2) = 5, which is less than 6. Both inequalities hold.",
       },
@@ -270,6 +354,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Which real numbers solve 2|x + 3| + 5 ≤ 1?",
         choices: ["−5 ≤ x ≤ −1", "All real numbers", "x ≤ −5 or x ≥ −1", "No real numbers"],
         answer: "No real numbers",
+        choiceChecks: {
+          "−5 ≤ x ≤ −1":
+            "Try the midpoint −3 in the original inequality. How small can the left side get?",
+          "All real numbers":
+            "Try a value far from −3, such as 10. Does it satisfy the proposed rule?",
+          "x ≤ −5 or x ≥ −1":
+            "Check x = −5 in the original inequality. What sign must an absolute value have?",
+        },
         explanation:
           "Subtract 5 and divide by 2 to get |x + 3| ≤ −2. The graph of y = |x + 3| never falls below zero. No point lies at or below height −2.",
       },
@@ -290,6 +382,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Which real numbers solve 6 − 2|x − 4| < 10?",
         choices: ["x < 2 or x > 6", "No real numbers", "All real numbers", "2 < x < 6"],
         answer: "All real numbers",
+        choiceChecks: {
+          "x < 2 or x > 6":
+            "Test x = 4, which lies outside those two intervals. Does it satisfy the original inequality?",
+          "No real numbers":
+            "At x = 4 the absolute value is zero. Compare the remaining expression with 10.",
+          "2 < x < 6":
+            "Try x = 8. As the distance from 4 increases, does the left side rise or fall?",
+        },
         explanation:
           "Subtract 6 and divide by −2. Reverse the sign to get |x − 4| > −2. Every absolute value is at least zero, so every real input works.",
       },
@@ -303,6 +403,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "For m ≠ 0, simplify 18m⁸ ÷ (3m⁵).",
         choices: ["6m¹³", "6m³", "15m³", "6/m³"],
         answer: "6m³",
+        choiceChecks: {
+          "6m¹³":
+            "Cancel matching factors of m above and below the fraction bar. Should the exponents add?",
+          "15m³": "Check the numerical factors alone. What operation connects 18 and 3?",
+          "6/m³":
+            "After canceling five factors of m, which side of the fraction bar still has factors of m?",
+        },
         explanation:
           "Divide 18 by 3 to get 6. Write m⁸ as m⁵ · m³. Cancel the common factor m⁵ to get 6m³.",
       },
@@ -324,6 +431,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "For p ≠ 0, simplify 28p³ ÷ (7p⁵). Use positive exponents.",
         choices: ["4p²", "4p⁸", "21/p²", "4/p²"],
         answer: "4/p²",
+        choiceChecks: {
+          "4p²":
+            "Cross out three factors of p in each part of the fraction. Where do the remaining factors belong?",
+          "4p⁸": "Write p³ over p⁵. Does a quotient use the same exponent rule as a product?",
+          "21/p²": "Evaluate the numerical quotient 28 ÷ 7 before simplifying the powers.",
+        },
         explanation:
           "Divide 28 by 7 to get 4. Write the denominator power as p³ · p². Cancel p³ from the numerator and denominator. The factor p² stays in the denominator.",
       },
@@ -337,6 +450,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Expand −3x(2x² − 4x + 5). Which polynomial is the product?",
         choices: ["−6x³ + 12x² − 15x", "−6x³ − 12x² − 15x", "−6x² + 12x − 15", "−6x³ − 4x + 5"],
         answer: "−6x³ + 12x² − 15x",
+        choiceChecks: {
+          "−6x³ − 12x² − 15x":
+            "Check the sign of the product (−3x)(−4x). How many negative factors does it contain?",
+          "−6x² + 12x − 15": "Track the x in −3x. What power of x results when it multiplies x²?",
+          "−6x³ − 4x + 5": "Write a separate product of −3x with each of the last two terms.",
+        },
         explanation:
           "Multiply every term by −3x. The coefficients are −6, 12 and −15. Multiplication by x increases each exponent by 1, giving −6x³ + 12x² − 15x.",
       },
@@ -358,6 +477,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Expand −2t²(4t² + 3t − 6). Which polynomial is the product?",
         choices: ["−8t⁴ − 6t³ − 12t²", "−8t⁴ − 6t² + 12", "−8t⁴ − 6t³ + 12t²", "−8t⁴ + 3t − 6"],
         answer: "−8t⁴ − 6t³ + 12t²",
+        choiceChecks: {
+          "−8t⁴ − 6t³ − 12t²":
+            "Look at the last product, (−2t²)(−6). What sign should its coefficient have?",
+          "−8t⁴ − 6t² + 12":
+            "Count the factors of t in t² times t. Then check what happens to t² times a constant.",
+          "−8t⁴ + 3t − 6": "Which factor must multiply both 3t and −6 as well as 4t²?",
+        },
         explanation:
           "Multiply the coefficients by −2 to get −8, −6 and 12. Add 2 to the exponents 2, 1 and 0. The product is −8t⁴ − 6t³ + 12t².",
       },
@@ -369,6 +495,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Solve x(3x + 4) − 6 = 3x² + 14. What is x?",
         choices: ["2", "−5", "5", "20"],
         answer: "5",
+        choiceChecks: {
+          "2": "After the squared terms cancel, test x = 2 in the remaining equation. Do both sides agree?",
+          "20": "After adding 6 to both sides, does 20 represent x or a multiple of x?",
+          "−5": "Check the sign of the term from x times 4. What sign must x have to make that term positive?",
+        },
         explanation:
           "Multiply both terms by x. The equation becomes 3x² + 4x − 6 = 3x² + 14. Subtract 3x² from both sides. Then 4x = 20, so x = 5.",
       },
@@ -390,6 +521,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Solve y(4y − 5) + 3 = 4y² + 18. What is y?",
         choices: ["3", "−3", "−15", "15"],
         answer: "−3",
+        choiceChecks: {
+          "3": "When y is positive, can the term −5y equal the positive difference 18 − 3?",
+          "15": "Does the difference 18 − 3 give y itself or the product −5y?",
+          "−15":
+            "Write the equation after removing 4y² and 3 from both sides. What coefficient still multiplies y?",
+        },
         explanation:
           "Expand y(4y − 5) to get 4y² − 5y. Subtract 4y² from both sides. Then −5y + 3 = 18, so −5y = 15. Divide by −5 to get y = −3.",
       },
@@ -401,6 +538,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Solve u(2u + 9) − 8 = 2u² + 5u + 16. What is u?",
         choices: ["6", "2", "−6", "4"],
         answer: "6",
+        choiceChecks: {
+          "2": "After canceling the squares, which operation removes the term −8 from the left side?",
+          "4": "Does 9 − 5 give the value of u or its coefficient?",
+          "−6": "Move the variable terms to the left and the constants to the right. Compare the signs on both sides.",
+        },
         explanation:
           "Expand the product to get 2u² + 9u. Subtract 2u² from both sides to get 9u − 8 = 5u + 16. Subtract 5u and add 8. Then 4u = 24, so u = 6.",
       },
@@ -422,6 +564,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Solve v(5v − 4) + 7 = 5v² + 2v + 31. What is v?",
         choices: ["4", "−12", "12", "−4"],
         answer: "−4",
+        choiceChecks: {
+          "4": "Subtract 2v on the left and 7 on the right. Do the coefficient and constant have the same sign?",
+          "12": "Substitute 12 after canceling the squared terms. Does the left side reach the right side?",
+          "−12":
+            "Combine the two linear terms on one side. Which coefficient must divide the difference 31 − 7?",
+        },
         explanation:
           "Expand the product and subtract 5v² from both sides. This gives −4v + 7 = 2v + 31. Subtract 2v and then 7 to get −6v = 24. Divide by −6 to get v = −4.",
       },
@@ -436,6 +584,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Split 7x into 9x − 2x. Which factors result when you group the terms of 6x² + 7x − 3?",
         choices: ["(3x + 1)(2x − 3)", "(3x − 1)(2x + 3)", "(3x + 1)(2x + 3)", "(6x − 1)(x + 3)"],
         answer: "(3x − 1)(2x + 3)",
+        choiceChecks: {
+          "(3x + 1)(2x − 3)":
+            "Add the two cross products −9x and 2x. Does the sign match the middle term?",
+          "(3x + 1)(2x + 3)":
+            "Multiply the constant terms. Does their product match the sign of −3?",
+          "(6x − 1)(x + 3)": "Compare the cross product (6x)(3) with the 9x in the given split.",
+        },
         explanation:
           "Group the terms as (6x² + 9x) + (−2x − 3). Factor each group to get 3x(2x + 3) − (2x + 3). Factor out 2x + 3 to get (3x − 1)(2x + 3).",
       },
@@ -457,6 +612,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Which product gives the factorization of 6x² − 13x + 5 by grouping?",
         choices: ["(3x + 5)(2x + 1)", "(3x − 1)(2x − 5)", "(3x − 5)(2x + 1)", "(3x − 5)(2x − 1)"],
         answer: "(3x − 5)(2x − 1)",
+        choiceChecks: {
+          "(3x + 5)(2x + 1)":
+            "What sign do the two cross products have? Compare their sum with −13x.",
+          "(3x − 1)(2x − 5)": "Expand just the middle terms. Do −15x and −2x combine to give −13x?",
+          "(3x − 5)(2x + 1)":
+            "Check the product of −5 and 1 against the constant term in the trinomial.",
+        },
         explanation:
           "The coefficients −3 and −10 have sum −13 and product 30. Split the middle term to get 6x² − 3x − 10x + 5. Group the terms to get 3x(2x − 1) − 5(2x − 1). The common binomial gives (3x − 5)(2x − 1).",
       },
@@ -471,6 +633,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Of 40 people, 20 swim, 18 run and 12 do both. Draw a Venn diagram. Choose one person at random. Given that the person swims, what is the probability that the person runs?",
         choices: ["3/10", "2/3", "3/5", "1/5"],
         answer: "3/5",
+        choiceChecks: {
+          "3/10":
+            "Does the condition leave all 40 people eligible, or only the people in one circle?",
+          "2/3":
+            "Would a denominator of 18 restrict the group to runners or swimmers? Which group is given?",
+          "1/5":
+            "Mark the people who do both activities. Should the numerator count the overlap or the swimmers outside it?",
+        },
         explanation:
           "Place 12 in both circles, 8 in swimming only and 6 in running only. That leaves 14 outside. Of the 20 swimmers, 12 run. The probability is 12/20 = 3/5.",
       },
@@ -495,6 +665,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Make a two-way table for a class of 30 students. Of 12 walkers, 8 carry lunch. Of 18 bus riders, 6 carry lunch. Choose one student at random. Given that the student carries lunch, what is the probability that the student walks?",
         choices: ["2/3", "4/15", "3/7", "4/7"],
         answer: "4/7",
+        choiceChecks: {
+          "2/3":
+            "Does 8 out of 12 describe carrying lunch given walking, or walking given carrying lunch?",
+          "4/15":
+            "Cross out students who do not carry lunch. How many of the original 30 remain eligible?",
+          "3/7":
+            "Of the students who carry lunch, which count represents walkers and which represents bus riders?",
+        },
         explanation:
           "The walker row has 8 with lunch and 4 without. The bus row has 6 with lunch and 12 without. Of the 14 who carry lunch, 8 walk. Divide to get 8/14 = 4/7.",
       },
@@ -509,6 +687,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Graph x ≥ 0, y ≥ 0, y ≤ 4 and x + y ≤ 7. Which vertex of the feasible region lies off both axes?",
         choices: ["(4, 3)", "(3, 4)", "(7, 4)", "(4, 4)"],
         answer: "(3, 4)",
+        choiceChecks: {
+          "(4, 3)":
+            "A point on the sloping line can lie between corners. Does this point also lie on y = 4?",
+          "(7, 4)": "At x = 7, how much room does x + y ≤ 7 leave for a positive y?",
+          "(4, 4)": "Add the proposed coordinates. Is the sum within the limit of 7?",
+        },
         explanation:
           "Draw solid boundaries in the first quadrant. Shade below both upper bounds. The two upper boundaries meet where y = 4 and x + 4 = 7. The vertices are (0, 0), (7, 0), (3, 4) and (0, 4).",
       },
@@ -531,6 +715,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Graph x ≥ 0, y ≥ 0, x ≤ 5 and x + 2y ≤ 11. Which feasible vertex lies off both axes?",
         choices: ["(3, 5)", "(5, 6)", "(5, 3)", "(5, 5.5)"],
         answer: "(5, 3)",
+        choiceChecks: {
+          "(3, 5)":
+            "Which coordinate must equal 5 on the vertical boundary? Check the order of the pair.",
+          "(5, 6)":
+            "Substitute x = 5 into x + 2y = 11. Does the remaining 6 represent y or twice y?",
+          "(5, 5.5)":
+            "The sloping line reaches 5.5 on the y-axis. Does it keep that height when x increases to 5?",
+        },
         explanation:
           "Shade the first quadrant to the left of x = 5 and below y = (11 − x)/2. Include all boundaries. At x = 5, the sloping boundary gives y = 3. The other vertices are (0, 0), (5, 0) and (0, 5.5).",
       },
@@ -544,6 +736,10 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Simplify (8√3 + 5√5) − (2√3 + 3√5).",
         choices: ["6√3 + 8√5", "6√3 + 2√5", "8√8"],
         answer: "6√3 + 2√5",
+        choiceChecks: {
+          "6√3 + 8√5": "Check the sign of 3√5 after removing the second pair of parentheses.",
+          "8√8": "Compare the numbers under the radical signs. Which coefficients can you combine?",
+        },
         explanation:
           "Subtract both terms in the second group. The coefficients of √3 give 8 − 2 = 6. The coefficients of √5 give 5 − 3 = 2. Keep the two radicals separate.",
       },
@@ -564,6 +760,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Simplify (5√2 − 4√3) − (3√2 − 3√3).",
         choices: ["2√2 − 7√3", "8√2 − √3", "2√2 + √3", "2√2 − √3"],
         answer: "2√2 − √3",
+        choiceChecks: {
+          "2√2 − 7√3":
+            "Check the second √3 term. What happens when you subtract a negative coefficient?",
+          "8√2 − √3":
+            "Check the operation between the two parentheses. What sign does 3√2 have after distribution?",
+          "2√2 + √3":
+            "Mark −4 on a number line. Which side of zero do you reach after subtracting −3?",
+        },
         explanation:
           "Change both signs in the second group. The coefficients are 5 − 3 = 2 and −4 + 3 = −1. This gives 2√2 − √3.",
       },
@@ -575,6 +779,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Simplify 3√2(√2 + √5).",
         choices: ["6 + √5", "3√14", "6 + 3√10"],
         answer: "6 + 3√10",
+        choiceChecks: {
+          "6 + √5": "Write out the product of the outside factor and the second term √5.",
+          "3√14":
+            "Does the addition sign allow you to put both terms under one radical? Try two separate products.",
+        },
         explanation:
           "Multiply both terms by 3√2. The first product is 3 × 2 = 6. The second is 3√10.",
       },
@@ -595,6 +804,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Simplify 2√5(√5 − 2√3).",
         choices: ["10 − 2√3", "10 − 4√15", "5 − 4√15", "10 + 4√15"],
         answer: "10 − 4√15",
+        choiceChecks: {
+          "10 − 2√3": "Which factor multiplies the term −2√3 when you remove the parentheses?",
+          "5 − 4√15":
+            "After evaluating √5 times √5, what happens to the coefficient 2 outside the radical?",
+          "10 + 4√15": "Count the negative factors in the product of 2√5 and −2√3.",
+        },
         explanation:
           "The first product is 2 × 5 = 10. The second product is −4√15 because the coefficients multiply to −4 and 5 × 3 = 15.",
       },
@@ -606,6 +821,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Simplify √50 + √8.",
         choices: ["√58", "7√2", "3√2"],
         answer: "7√2",
+        choiceChecks: {
+          "√58": "Square the sum of the two roots. What term appears besides 50 and 8?",
+          "3√2":
+            "Factor 50 and 8 into a perfect square times 2. Which operation joins the two coefficients?",
+        },
         explanation:
           "Factor out perfect squares. Use √50 = 5√2 and √8 = 2√2. Add the coefficients to get 7√2.",
       },
@@ -625,6 +845,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Simplify √75 − √12.",
         choices: ["√63", "7√3", "3√3"],
         answer: "3√3",
+        choiceChecks: {
+          "√63":
+            "Check whether subtracting two roots is the same as taking the root of a difference. Try √9 − √4.",
+          "7√3":
+            "After extracting the square factors from both radicals, which operation connects their coefficients?",
+        },
         explanation:
           "Since 75 = 25 × 3 and 12 = 4 × 3, the expression is 5√3 − 2√3. Subtract to get 3√3.",
       },
@@ -639,6 +865,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "The height of a ball in meters is h(t) = −5t² + 20t + 1 for time t in seconds during flight. Complete the square. When does the ball reach its greatest height and what is that height?",
         choices: ["2 s, 21 m", "4 s, 1 m", "2 s, 5 m", "−2 s, 21 m"],
         answer: "2 s, 21 m",
+        choiceChecks: {
+          "4 s, 1 m": "Compare h(4) with h(1). Could the ball have been higher earlier?",
+          "2 s, 5 m":
+            "Evaluate each term at t = 2. Did the factor −5 multiply the constant added to complete the square?",
+          "−2 s, 21 m":
+            "Which time makes the squared term zero? Check that the time falls within the flight.",
+        },
         explanation:
           "Factor −5 from the variable terms. Write t² − 4t = (t − 2)² − 4. Then h(t) = −5(t − 2)² + 21. The square is zero at 2 seconds, so the maximum is 21 meters.",
       },
@@ -659,6 +892,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A rectangle has perimeter 24 m. Let its width be w meters. Complete the square in the area formula. Which width gives the greatest area and what is that area?",
         choices: ["12 m, 144 m²", "6 m, 36 m²", "4 m, 32 m²", "6 m, 72 m²"],
         answer: "6 m, 36 m²",
+        choiceChecks: {
+          "12 m, 144 m²":
+            "If the width is 12 m, how much of the perimeter remains for both lengths?",
+          "4 m, 32 m²":
+            "Compare the area at width 4 m with the area at width 5 m. Does the area still increase?",
+          "6 m, 72 m²":
+            "Use the perimeter to find one length when w = 6. Does area use one length or both?",
+        },
         explanation:
           "The length is 12 − w and 0 < w < 12. The area is −w² + 12w = −(w − 6)² + 36. The maximum is 36 m² when w = 6.",
       },
@@ -670,6 +911,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Complete the square to solve x² − 8x = 9. Which pair gives all solutions?",
         choices: ["1 and 7", "−9 and 1", "−1 and 9"],
         answer: "−1 and 9",
+        choiceChecks: {
+          "1 and 7":
+            "When you add 16 on the left, what must happen to the 9 on the right before taking roots?",
+          "−9 and 1":
+            "Expand (x + 4)² and (x − 4)². Which gives the required negative linear term?",
+        },
         explanation:
           "Add 16 to both sides to get (x − 4)² = 25. Then x − 4 = ±5, so x = −1 or x = 9.",
       },
@@ -690,6 +937,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Complete the square to solve x² + 8x = 9. What are both roots?",
         choices: ["−1 and 9", "−9 and 1", "−7 and −1"],
         answer: "−9 and 1",
+        choiceChecks: {
+          "−1 and 9": "Which sign inside the square produces +8x when you expand it?",
+          "−7 and −1":
+            "After completing the square, is the right side still 9? Check what you added on both sides.",
+        },
         explanation:
           "Add 16 to both sides. Then (x + 4)² = 25 and x + 4 = ±5. Subtract 4 to obtain −9 and 1.",
       },
@@ -701,6 +953,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Complete the square in x² + 6x = 7. What is the full solution set?",
         choices: ["1 only", "−7 and 1", "−1 and 7", "−7 only"],
         answer: "−7 and 1",
+        choiceChecks: {
+          "1 only":
+            "After completing the square, what solution comes from the negative square root?",
+          "−1 and 7": "Check the sign of the shift by expanding (x + 3)². How do you isolate x?",
+          "−7 only": "What value of x comes from the positive square root of the new right side?",
+        },
         explanation:
           "Add 9 to obtain (x + 3)² = 16. Both 4 and −4 have square 16. Subtract 3 from each value to get 1 and −7.",
       },
@@ -722,6 +980,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Use completing the square to solve z² − 4z = 21. Which list is complete?",
         choices: ["7 only", "−7 and 3", "−3 only", "−3 and 7"],
         answer: "−3 and 7",
+        choiceChecks: {
+          "7 only": "Use the negative square root as a second case. What value of z follows?",
+          "−7 and 3": "Expand (z + 2)² and (z − 2)². Which square contains −4z?",
+          "−3 only":
+            "Set the expression inside the square equal to the positive square root. What value of z follows?",
+        },
         explanation: "Add 4 to get (z − 2)² = 25. Use z − 2 = ±5. Add 2 to get 7 and −3.",
       },
     },
@@ -733,6 +997,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Complete the square for y = x² − 6x + 13. What are the vertex and axis of symmetry?",
         choices: ["(3, 4), x = 3", "(−3, 4), x = −3", "(3, 13), x = 3"],
         answer: "(3, 4), x = 3",
+        choiceChecks: {
+          "(−3, 4), x = −3":
+            "Which input makes x − 3 equal to zero? Use that input to locate the axis.",
+          "(3, 13), x = 3": "Compare the value at x = 3 with the y-intercept. Are they the same?",
+        },
         explanation:
           "Write y = (x − 3)² − 9 + 13 = (x − 3)² + 4. At x = 3, the square is zero. The vertex is (3, 4) and the axis is x = 3.",
       },
@@ -753,6 +1022,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Complete the square for y = x² + 10x + 27. Which pair gives the vertex and the axis?",
         choices: ["(5, 2), x = 5", "(−5, 2), x = −5", "(−5, 52), x = −5"],
         answer: "(−5, 2), x = −5",
+        choiceChecks: {
+          "(5, 2), x = 5": "Set x + 5 equal to zero. Check the sign of the solution.",
+          "(−5, 52), x = −5":
+            "Expand (x + 5)². How must you adjust 27 to keep the original constant term?",
+        },
         explanation:
           "Write y = (x + 5)² − 25 + 27 = (x + 5)² + 2. The square is zero at x = −5. The vertex is (−5, 2) and the axis is x = −5.",
       },
@@ -767,6 +1041,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A club sells n tickets at $11 each. Costs are $30 plus $4 per ticket. For whole numbers n from 0 to 80, which rule gives profit in dollars?",
         choices: ["15n + 30", "7n + 30", "7n − 30", "11n − 30"],
         answer: "7n − 30",
+        choiceChecks: {
+          "15n + 30": "Should each dollar spent on costs increase or decrease the profit?",
+          "7n + 30": "At zero sales, does the club receive the fixed fee of 30 dollars or pay it?",
+          "11n − 30": "Where does the cost of 4 dollars for each ticket appear in this rule?",
+        },
         explanation:
           "Revenue is 11n. Subtract the entire cost, 4n + 30. Profit is 11n − (4n + 30) = 7n − 30. Only whole ticket counts from 0 to 80 apply.",
       },
@@ -788,6 +1067,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "For n kits, materials cost 4n + 10 dollars and shipping costs 2n + 8 dollars. Orders contain 1 to 25 whole kits. Which rule gives the total cost in dollars?",
         choices: ["2n + 2", "6n + 10", "8n + 42", "6n + 18"],
         answer: "6n + 18",
+        choiceChecks: {
+          "2n + 2": "Are materials and shipping both charges, or does one reduce the other?",
+          "6n + 10":
+            "Check the fixed shipping charge. Where do the extra 8 dollars appear in the total?",
+          "8n + 42":
+            "Calculate both charges for one kit. Does their sum match the proposed rule at n = 1?",
+        },
         explanation:
           "Use the same number of kits for both costs. Add 4n + 10 and 2n + 8 to get 6n + 18 for whole n from 1 to 25.",
       },
@@ -802,6 +1088,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A student stands 24 m from a vertical pole on level ground. The student’s eyes are 1.5 m above the ground. The angle of elevation to the top is 35°. Sketch the sight line. How tall is the pole to the nearest tenth of a meter?",
         choices: ["16.8 m", "18.3 m", "15.3 m", "35.8 m"],
         answer: "18.3 m",
+        choiceChecks: {
+          "16.8 m": "Does 24 tan(35°) measure from eye level or from the ground?",
+          "15.3 m":
+            "Draw the 1.5 m segment below eye level. Does it increase or decrease the total height?",
+          "35.8 m":
+            "With 35° at the student’s eyes, is 24 m the adjacent side or the opposite side?",
+        },
         explanation:
           "Draw a horizontal line at eye level. The rise above that line is 24 tan(35°), about 16.8 m. Add the eye height of 1.5 m. The pole is about 18.3 m tall.",
       },
@@ -826,6 +1119,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A camera 32 m above level ground points at a marker 2 m above the same ground. Their horizontal separation is 42 m. Draw the horizontal through the camera. Find the angle of depression to the nearest tenth of a degree.",
         choices: ["37.3°", "54.5°", "35.5°", "45.6°"],
         answer: "35.5°",
+        choiceChecks: {
+          "37.3°":
+            "Does the sight line end at ground level or at the marker? Compare their heights.",
+          "54.5°":
+            "Draw the angle from the horizontal. Would measuring from the vertical give the same angle?",
+          "45.6°":
+            "Is the 42 m distance a horizontal leg or the hypotenuse? Which ratio uses the two legs?",
+        },
         explanation:
           "Measure down from the horizontal. The drop is 32 − 2 = 30 m. The adjacent leg is 42 m. Use arctan(30/42) to get about 35.5°.",
       },

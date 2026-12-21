@@ -164,3 +164,45 @@ it("includes only the lower endpoint when halfway values round up", () => {
     `${3.15 * 2.5} ≤ A < ${3.25 * 3.5} m²`,
   ]);
 });
+
+it("provides one distinct check for every incorrect entry and return choice", () => {
+  const checks = Object.values(lessonChecks).flat();
+  const prompts = new Set<string>();
+  for (const stage of ["entry", "returnTask"] as const) {
+    let count = 0;
+    for (const check of checks) {
+      const { choices, answer, choiceChecks } = check[stage];
+      const wrong = choices.filter((choice) => choice !== answer);
+      expect(Object.keys(choiceChecks ?? {}).sort()).toEqual(wrong.sort());
+      for (const choice of wrong) {
+        const prompt = choiceChecks?.[choice]?.trim() ?? "";
+        expect(prompt.length).toBeGreaterThan(15);
+        expect(prompt).not.toContain(answer);
+        expect(prompt).not.toMatch(/[:;]|you (?:forgot|missed|must have|confused)/i);
+        prompts.add(prompt);
+        count++;
+      }
+    }
+    expect(count).toBe(38);
+  }
+  expect(prompts.size).toBe(76);
+});
+
+it("checks the path, the squared length and the map scale separately", () => {
+  const bridge = lessonChecks["module-10-lesson-4"][0].entry.choiceChecks;
+  expect(bridge?.["21 units and 147 m"]).toMatch(/legs|path/i);
+  expect(bridge?.["225 units and 1,575 m"]).toMatch(/square/i);
+  expect(bridge?.["15 units and 22 m"]).toMatch(/each|per unit/i);
+  const floor = lessonChecks["module-11-lesson-7"][0].returnTask.choiceChecks;
+  expect(floor?.["7.875 < A ≤ 11.375 m²"]).toMatch(/halfway|round up/i);
+  expect(floor?.["9.2925 ≤ A < 9.9125 m²"]).toMatch(/width/i);
+});
+
+it("checks matching vertices separately from the choice of congruence theorem", () => {
+  const sides = lessonChecks["module-14-lesson-3"][2].returnTask.choiceChecks;
+  expect(sides?.["△RST ≅ △LMN by SAS"]).toMatch(/RS.*LN/);
+  expect(sides?.["△RST ≅ △LNM by SSS"]).toMatch(/third side|side pairs/i);
+  const angles = lessonChecks["module-14-lesson-4"][0].entry.choiceChecks;
+  expect(angles?.["△FGH ≅ △JKL by ASA"]).toMatch(/∠F|vertex F/);
+  expect(angles?.["△FGH ≅ △KJL by AAS"]).toMatch(/between|join/i);
+});

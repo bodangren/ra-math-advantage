@@ -296,3 +296,48 @@ it("distinguishes a matrix product from the reverse product on a column vector",
     "[[0, −3], [1, 0]], (−6, −1), (−2, −3)",
   ]);
 });
+
+it("gives each incorrect entry and return choice its own mathematical check", () => {
+  let count = 0;
+  for (const check of Object.values(lessonChecks).flat()) {
+    for (const stage of ["entry", "returnTask"] as const) {
+      const task = check[stage];
+      const label = check.title + " " + stage;
+      const prompts = task.choiceChecks ?? {};
+      const wrong = task.choices.filter((choice) => choice !== task.answer);
+      expect(Object.keys(prompts).sort(), label).toEqual([...wrong].sort());
+      expect(new Set(Object.values(prompts)).size, label).toBe(wrong.length);
+      for (const option of wrong) {
+        const prompt = prompts[option];
+        expect(prompt, label).toMatch(/\?$/);
+        expect(prompt, label).not.toMatch(
+          /[:;]|you (forgot|mistook|confused|missed)|the answer is/i,
+        );
+        expect(prompt, label).not.toBe(task.explanation);
+        if (task.answer.length > 5) expect(prompt, label).not.toContain(task.answer);
+        count++;
+      }
+    }
+  }
+  expect(count).toBe(190);
+});
+
+it("checks the mathematical step specific to the selected option", () => {
+  const [signs] = lessonChecks["1.8"];
+  const domain = signs.entry.choiceChecks!;
+  expect(domain["(−∞, 1) ∪ {3}"]).toMatch(/−2.*denominator|denominator.*−2/);
+  expect(domain["(−∞, −2) ∪ (−2, 1)"]).toMatch(/3.*zero|zero.*3/);
+  expect(domain["(−∞, −2) ∪ (−2, 1] ∪ {3}"]).toMatch(/denominator.*1|1.*denominator/);
+
+  const [composition] = lessonChecks["2.7"];
+  const display = composition.returnTask.choiceChecks!;
+  expect(display["12/√(40 − 4t), 0 ≤ t ≤ 10, 3"]).toMatch(/denominator.*10|10.*denominator/);
+  expect(display["12/√(40 − 4t), 0 ≤ t ≤ 12, 3"]).toMatch(/square root.*1[12]|1[12].*square root/);
+  expect(display["12/(40 − 4t), 0 ≤ t < 10, 0.75"]).toMatch(/√|square root/);
+
+  const [transition] = lessonChecks["4.14"];
+  const states = transition.returnTask.choiceChecks!;
+  expect(states["(−4, 14)"]).toMatch(/negative|nonnegative/);
+  expect(states["(4, 6)"]).toMatch(/second row|half of 6/);
+  expect(states["(3, 7)"]).toMatch(/today|unchanged/);
+});

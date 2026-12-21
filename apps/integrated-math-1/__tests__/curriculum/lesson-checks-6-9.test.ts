@@ -205,3 +205,46 @@ it("requires every inequality to hold and checks equality at a strict boundary",
     "Only (−2, 4)",
   ]);
 });
+
+it("checks only the incorrect entry and return choices in modules 6 through 9", () => {
+  let count = 0;
+  for (const check of Object.values(lessonChecks).flat()) {
+    for (const stage of ["entry", "returnTask"] as const) {
+      const task = check[stage];
+      const label = check.title + " " + stage;
+      const prompts = task.choiceChecks ?? {};
+      const wrong = task.choices.filter((choice) => choice !== task.answer);
+      expect(Object.keys(prompts).sort(), label).toEqual([...wrong].sort());
+      expect(new Set(Object.values(prompts)).size, label).toBe(wrong.length);
+      for (const choice of wrong) {
+        const prompt = prompts[choice];
+        expect(prompt, label).toMatch(/\?$/);
+        expect(prompt, label).not.toMatch(
+          /[:;]|you (forgot|mistook|confused|missed)|the answer is/i,
+        );
+        expect(prompt, label).not.toBe(task.explanation);
+        if (task.answer.length > 5) expect(prompt, label).not.toContain(task.answer);
+        count++;
+      }
+    }
+  }
+  expect(count).toBe(106);
+});
+
+it("separates direction, inclusion, elimination, repeated growth and table denominators", () => {
+  const line = lessonChecks["module-6-lesson-1"][0].returnTask.choiceChecks!;
+  expect(line["Closed at −4, right"]).toMatch(/divid.*−3/i);
+  expect(line["Open at −4, left"]).toMatch(/equality|equal to/i);
+
+  const elimination = lessonChecks["module-7-lesson-4"][1].entry.choiceChecks!;
+  expect(elimination["11x = 17, (3, 2)"]).toMatch(/8.*3|3.*8/);
+  expect(elimination["11x = 33, (3, 2)"]).toMatch(/x = 3.*y|y.*x = 3/);
+
+  const growth = lessonChecks["module-8-lesson-4"][0].entry.choiceChecks!;
+  expect(growth["24% growth"]).toMatch(/second year/i);
+  expect(growth["125.44% growth"]).toMatch(/original|starting/i);
+
+  const column = lessonChecks["module-9-lesson-7"][2].returnTask.choiceChecks!;
+  expect(column["60% of B ride"]).toMatch(/denominator|column total/i);
+  expect(column["40% of riders are in B"]).toMatch(/numerator|count.*B/i);
+});

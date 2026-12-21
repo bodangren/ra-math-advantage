@@ -67,3 +67,20 @@ it.each([
 ])("points to the operation used by the earlier questions in %s", (topic, lesson) => {
   expect(writtenChecks[topic].earlierLesson).toBe(lesson);
 });
+
+it.each(topics)(
+  "gives a distinct check for each incorrect written review choice in %s",
+  (topic) => {
+    const { entry, returnTask } = writtenChecks[topic];
+    for (const task of [entry, returnTask]) {
+      const prompts = Object.entries(task.choiceChecks ?? {});
+      const wrong = task.choices.filter((choice) => choice !== task.answer);
+      expect(prompts.map(([choice]) => choice).sort()).toEqual(wrong.sort());
+      expect(new Set(prompts.map(([, prompt]) => prompt)).size).toBe(wrong.length);
+      for (const [, prompt] of prompts) {
+        expect(prompt.trim().length).toBeGreaterThan(12);
+        expect(prompt).not.toBe(task.explanation);
+      }
+    }
+  },
+);

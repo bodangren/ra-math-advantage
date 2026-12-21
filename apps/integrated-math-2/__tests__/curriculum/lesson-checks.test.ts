@@ -193,3 +193,44 @@ it("uses the horizontal reference, an eye height and an inverse ratio for depres
     (Math.atan((32 - 2) / 42) / deg).toFixed(1) + "°",
   ]);
 });
+
+it("gives each incorrect entry and return choice its own mathematical check", () => {
+  const prompts = new Set<string>();
+  const checks = Object.values(lessonChecks).flat();
+  for (const check of checks) {
+    for (const task of [check.entry, check.returnTask]) {
+      const wrong = task.choices.filter((choice) => choice !== task.answer);
+      const hints = task.choiceChecks ?? {};
+      expect(Object.keys(hints).sort(), task.prompt).toEqual(wrong.sort());
+      for (const choice of wrong) {
+        const hint = hints[choice].trim();
+        expect(hint, choice).not.toBe("");
+        expect(hint).not.toMatch(/[:;]/);
+        expect(hint).not.toContain(task.answer);
+        expect(prompts.has(hint), hint).toBe(false);
+        prompts.add(hint);
+      }
+    }
+  }
+  expect(prompts.size).toBe(130);
+});
+
+it("distinguishes an endpoint, a reversed condition and a missing square root", () => {
+  const inequality = lessonChecks["module-9-lesson-1"][0].entry.choiceChecks!;
+  expect(inequality["Open circle at −4, shade right"]).toContain("equality");
+  expect(inequality["Closed circle at −4, shade left"]).toContain("divide by −4");
+  const probability = lessonChecks["module-7-lesson-7"][0].entry.choiceChecks!;
+  expect(probability["3/10"]).toContain("40");
+  expect(probability["2/3"]).toContain("runners");
+  expect(probability["1/5"]).toContain("both");
+  const roots = lessonChecks["module-12-lesson-5"][2].returnTask.choiceChecks!;
+  expect(roots["7 only"]).toContain("negative");
+  expect(roots["−3 only"]).toContain("positive");
+});
+
+it("checks the vertical drop, the reference line and the role of the horizontal distance separately", () => {
+  const angle = lessonChecks["module-4-lesson-6"][0].returnTask.choiceChecks!;
+  expect(angle["37.3°"]).toContain("marker");
+  expect(angle["54.5°"]).toContain("horizontal");
+  expect(angle["45.6°"]).toContain("hypotenuse");
+});

@@ -235,3 +235,58 @@ it("starts scored recovery at the missed operation and returns without a teacher
   expect(screen.queryByText(/Return to the lesson/)).toBeNull();
   expect(network).not.toHaveBeenCalled();
 });
+
+const targeted: LessonCheck = {
+  ...check,
+  entry: {
+    ...check.entry,
+    choiceChecks: { A: "Check the sign of the change.", C: "Compare the two time intervals." },
+  },
+  returnTask: {
+    ...check.returnTask,
+    choiceChecks: { A: "Check the units of the slope.", C: "Read both axis scales." },
+  },
+};
+
+it.each(["A", "C"])("asks about the selected operation only after checking %s", (choice) => {
+  const network = vi.spyOn(globalThis, "fetch");
+  const storage = vi.spyOn(Storage.prototype, "setItem");
+  render(<LessonChecks checks={[targeted]} returnId="lesson" />);
+  fireEvent.click(screen.getByText(targeted.title));
+  const other = choice === "A" ? "C" : "A";
+  const prompt = targeted.entry.choiceChecks![choice];
+  fireEvent.click(screen.getByRole("radio", { name: other }));
+  fireEvent.click(screen.getByRole("radio", { name: choice }));
+  expect(screen.queryByText(prompt)).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
+  expect(document.activeElement?.textContent).toContain(prompt);
+  expect(screen.queryByText(targeted.entry.choiceChecks![other])).toBeNull();
+  expect(screen.queryByText(check.entry.explanation)).toBeNull();
+  next(check.step.prompt);
+  expect(screen.queryByText(prompt)).toBeNull();
+  submit("B");
+  expect(screen.getByText(check.entry.explanation)).toBeTruthy();
+  next(check.returnTask.prompt);
+  submit(choice);
+  expect(screen.getByText(targeted.returnTask.choiceChecks![choice])).toBeTruthy();
+  expect(screen.getByText(/ask your teacher/i)).toBeTruthy();
+  expect(screen.queryByRole("button")).toBeNull();
+  expect(network).not.toHaveBeenCalled();
+  expect(storage).not.toHaveBeenCalled();
+});
+
+it("checks a new error after direct entry without showing either solution early", () => {
+  render(<LessonChecks checks={[targeted]} returnId="lesson" />);
+  fireEvent.click(screen.getByText(targeted.title));
+  submit("B");
+  expect(screen.queryByText(targeted.entry.choiceChecks!.A)).toBeNull();
+  next(check.returnTask.prompt);
+  submit("A");
+  expect(screen.getByText(targeted.returnTask.choiceChecks!.A)).toBeTruthy();
+  expect(screen.queryByText(targeted.entry.choiceChecks!.A)).toBeNull();
+  expect(screen.queryByText(check.returnTask.explanation)).toBeNull();
+  next(check.step.prompt);
+  submit("B");
+  expect(screen.getByText(check.returnTask.explanation)).toBeTruthy();
+  expect(screen.queryByText(check.entry.explanation)).toBeNull();
+});

@@ -7,8 +7,9 @@ function question(
   choices: string[],
   answer: string,
   explanation: string,
+  choiceChecks?: Record<string, string>,
 ): Check["step"] {
-  return { prompt, choices, answer, explanation };
+  return { prompt, choices, answer, explanation, ...(choiceChecks && { choiceChecks }) };
 }
 
 const [interval, tank] = lessonChecks["1.1"];
@@ -32,6 +33,10 @@ const increasing: Check = {
     ["[0, 3]", "[−4, 6]", "[−4, 3]"],
     "[−4, 3]",
     "Both of the first two segments rise. The rise ends when the graph becomes level at x = 3.",
+    {
+      "[0, 3]": "Compare the heights at x = −4 and x = 0. Can the interval extend farther left?",
+      "[−4, 6]": "From x = 3 to x = 6, does the output continue to rise?",
+    },
   ),
 };
 const decreasing: Check = {
@@ -49,6 +54,11 @@ const decreasing: Check = {
     ["[1, 8]", "[4, 8]", "[−2, 9]"],
     "[1, 8]",
     "The output falls from 9 to 8 and then to −2. A change in steepness does not end the decrease.",
+    {
+      "[4, 8]": "Check the segment just before x = 4. Can it join the decreasing interval?",
+      "[−2, 9]":
+        "Are −2 and 9 the input coordinates or the heights of the turning point and endpoint?",
+    },
   ),
 };
 const constant: Check = {
@@ -71,6 +81,10 @@ const constant: Check = {
     ["[2, 5]", "[2, 9]", "[−2, 9]"],
     "[2, 9]",
     "The last two segments have output −3. Combine their input intervals.",
+    {
+      "[2, 5]": "What is the height from x = 5 to x = 9? Can the interval extend farther?",
+      "[−2, 9]": "Compare the outputs at x = −2 and x = 2. Does the first segment stay level?",
+    },
   ),
 };
 const height: Check = {
@@ -93,6 +107,12 @@ const height: Check = {
     ["6 then 3", "3 then 6", "3 then 3"],
     "3 then 6",
     "Divide 96 by 32, then by 16. Half the area gives twice the rate.",
+    {
+      "6 then 3":
+        "Which area should you use for the first stage, the area below the joint or above it?",
+      "3 then 3":
+        "If the same amount of water spreads over a smaller area, how does the height gain change?",
+    },
   ),
 };
 const joinTime: Check = {
@@ -115,6 +135,10 @@ const joinTime: Check = {
     ["7 s", "9 s", "5 s"],
     "5 s",
     "Solve 8 + 4t = 28. The water rises 20 cm in 5 seconds.",
+    {
+      "7 s": "Does the water need to rise the full 28 cm from its starting level?",
+      "9 s": "At 4 cm per second, how high would the water be 9 seconds after starting at 8 cm?",
+    },
   ),
 };
 const fillTime: Check = {
@@ -137,6 +161,11 @@ const fillTime: Check = {
     ["9 s", "6 s", "12 s"],
     "9 s",
     "The first rise takes (15 − 3) ÷ 4 = 3 seconds. The second takes (27 − 15) ÷ 2 = 6 seconds. Add the durations.",
+    {
+      "6 s": "Does 6 seconds cover the entire fill or only the rise from 15 to 27 cm?",
+      "12 s":
+        "Which part of the rise occurs at 4 cm per second? How does that affect the total time?",
+    },
   ),
 };
 const graph: Check = {
@@ -149,6 +178,11 @@ const graph: Check = {
     ["(2, 6), (5, 9)", "(2, 9), (5, 12)", "(2, 9), (3, 12)"],
     "(2, 9), (5, 12)",
     "At 2 seconds the height is 3 + 6 = 9 cm. At 2 + 3 = 5 seconds the height is 9 + 3 = 12 cm.",
+    {
+      "(2, 6), (5, 9)":
+        "Is the first 6 cm of rise the height or the change from the starting height?",
+      "(2, 9), (3, 12)": "Do the 3 seconds measure the second stage alone or all the elapsed time?",
+    },
   ),
 };
 const rate: Check = {
@@ -161,6 +195,11 @@ const rate: Check = {
     ["−35 cm/min", "5 cm/min", "−5 cm/min"],
     "−5 cm/min",
     "Divide 46 − 81 by 11 − 4. The result is −35 ÷ 7 = −5 cm/min.",
+    {
+      "−35 cm/min": "What interval in minutes should divide the total change in height?",
+      "5 cm/min":
+        "Which reading comes later? What is the sign of the later height minus the earlier height?",
+    },
   ),
 };
 const fastest: Check = {
@@ -183,6 +222,10 @@ const fastest: Check = {
     ["A", "B", "C"],
     "C",
     "The rates are 4, −10 and 6 cm/min. The greatest signed rate is 6 cm/min.",
+    {
+      A: "Compare the gains per minute in A and C. Does the greater total gain also give the greater rate?",
+      B: "Does the change in B represent a rise or a fall? How does its sign affect the ranking?",
+    },
   ),
 };
 const largest: Check = {
@@ -205,6 +248,10 @@ const largest: Check = {
     ["A", "B", "C"],
     "A",
     "The changes are +20, +12 and −21 cm. A has the greatest rise. B rises faster.",
+    {
+      B: "Compare the total rises from 6 to 26 and from 26 to 38. Which is greater?",
+      C: "Does the change from 38 to 17 represent a rise or a drop?",
+    },
   ),
 };
 const displacement: Check = {
@@ -227,6 +274,11 @@ const displacement: Check = {
     ["−5 m", "5 m", "13 m"],
     "−5 m",
     "Use the endpoints. The net change is 4 − 9 = −5 m. The turn affects distance traveled.",
+    {
+      "5 m":
+        "Is the final position to the left or to the right of the starting position on a number line?",
+      "13 m": "Does 13 measure the path length or the signed change in position?",
+    },
   ),
 };
 const velocity: Check = {
@@ -239,6 +291,12 @@ const velocity: Check = {
     ["5 m/s", "−3 m/s", "3 m/s"],
     "−3 m/s",
     "Divide the signed displacement −7 − 8 = −15 m by the elapsed time 7 − 2 = 5 s.",
+    {
+      "5 m/s":
+        "What is the change from the first position to the last? How many seconds does that change cover?",
+      "3 m/s":
+        "Compare the positions at 2 and 7 seconds. What sign does their difference have in time order?",
+    },
   ),
 };
 const speed: Check = {
@@ -261,6 +319,12 @@ const speed: Check = {
     ["0.5 m/s", "4 m/s", "2 m/s"],
     "4 m/s",
     "Add the lengths 9 m and 7 m. Divide the distance of 16 m by 4 seconds.",
+    {
+      "0.5 m/s":
+        "Should the return trip count toward total distance even though it reduces displacement?",
+      "2 m/s":
+        "Add the distance from 2 to 11 and the distance from 11 to 4. How far did the cart travel?",
+    },
   ),
 };
 const branch: Check = {
@@ -283,6 +347,11 @@ const branch: Check = {
     ["[−7, −2]", "[−2, 6]", "[−2, 9]"],
     "[−2, 6]",
     "The graph opens down and turns at x = −2. The falling branch ends at the right domain boundary, x = 6.",
+    {
+      "[−7, −2]": "Compare f(−7) and f(−6). Is the graph falling on that part of the interval?",
+      "[−2, 9]":
+        "Which value belongs on the horizontal axis, the limit of the domain or the vertex height?",
+    },
   ),
 };
 const quadraticRate: Check = {
@@ -305,6 +374,10 @@ const quadraticRate: Check = {
     ["−5", "−25", "5"],
     "−5",
     "Use f(x) = −x(x − 6). The endpoint outputs are 9 and −16. Divide −16 − 9 by 8 − 3.",
+    {
+      "−25": "How wide is the interval from 3 to 8? What should you divide by that width?",
+      "5": "Compare the values at the vertex and at x = 8. Which is higher?",
+    },
   ),
 };
 const intercept: Check = {
@@ -327,6 +400,10 @@ const intercept: Check = {
     ["60", "52", "48"],
     "52",
     "At t = 0 the player owes 60 − 8 = 52. The first minute of work comes later.",
+    {
+      "60": "At t = 0, has the player already made the payment of 8 credits?",
+      "48": "Does the intercept describe the debt before or after the first minute of earnings?",
+    },
   ),
 };
 const slope: Check = {
@@ -349,6 +426,10 @@ const slope: Check = {
     ["−4", "4", "−6"],
     "−4",
     "The remaining energy falls by 4 each minute. The fixed cost changes the intercept.",
+    {
+      "4": "When the robot spends energy, does its remaining energy rise or fall?",
+      "−6": "Which cost repeats each minute, the startup cost or the operating cost?",
+    },
   ),
 };
 const stop: Check = {
@@ -371,6 +452,10 @@ const stop: Check = {
     ["9", "11", "13"],
     "9",
     "The balance is 33 − 6 − 3t. Solve 27 − 3t = 0 to get 9 minutes.",
+    {
+      "11": "How many credits remain for riding after the initial charge?",
+      "13": "Should the starting fee increase or decrease the credits available for minutes?",
+    },
   ),
 };
 

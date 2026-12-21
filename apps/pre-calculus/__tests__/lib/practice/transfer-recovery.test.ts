@@ -11,6 +11,7 @@ import polynomials from "@/curriculum/skill-checks/polynomials.json";
 import tangent from "@/curriculum/skill-checks/tangent.json";
 it("routes all 996 parts to a specific earlier step, retry and return with one copy per operation", () => {
   let count = 0;
+  const returns = new Set<string>();
   for (const { row } of Object.values({ ...change, ...rates, ...polynomials, ...tangent })) {
     for (let seed = 0; seed < 12; seed++) {
       const q =
@@ -34,6 +35,21 @@ it("routes all 996 parts to a specific earlier step, retry and return with one c
           expect(t.explanation.trim().length).toBeGreaterThan(10);
           expect(t.prompt).not.toBe(q.prompt);
         }
+        const task = check.returnTask;
+        returns.add(task.prompt);
+        const prompts = task.choiceChecks ?? {};
+        const wrong = task.choices.filter((option) => option !== task.answer);
+        expect(Object.keys(prompts).sort(), check.title).toEqual([...wrong].sort());
+        expect(new Set(Object.values(prompts)).size, check.title).toBe(wrong.length);
+        for (const option of wrong) {
+          const prompt = prompts[option];
+          expect(prompt, check.title).toMatch(/\?$/);
+          expect(prompt, check.title).not.toMatch(
+            /[:;]|you (forgot|mistook|confused)|the answer is/i,
+          );
+          expect(prompt, check.title).not.toBe(task.explanation);
+          if (task.answer.length > 5) expect(prompt, check.title).not.toContain(task.answer);
+        }
         count++;
         return check;
       });
@@ -45,6 +61,7 @@ it("routes all 996 parts to a specific earlier step, retry and return with one c
     }
   }
   expect(count).toBe(996);
+  expect(returns.size).toBe(54);
 });
 it("uses separate checks for a missed conjugate, a product, and the total degree", () => {
   expect(recoveryChecks(870, ["imaginary", "constant", "degree"])).toHaveLength(3);
@@ -130,4 +147,25 @@ it("reserves the labeled angles on the teacher sheets for independent work", () 
     expect(labels).not.toContain(angle);
   }
   expect(tangentTransfer(918, 0)).toBeUndefined();
+});
+
+it("asks a different mathematical question for each incorrect recovery choice", () => {
+  const choices = (row: number, part: string) =>
+    recoveryChecks(row, [part])[0].returnTask.choiceChecks!;
+
+  const graph = choices(857, "graph");
+  expect(graph["(2, 6), (5, 9)"]).toMatch(/initial|starting|start/i);
+  expect(graph["(2, 9), (3, 12)"]).toMatch(/second stage|seconds|elapsed/i);
+
+  const rate = choices(859, "rate1");
+  expect(rate["3"]).toMatch(/segment/i);
+  expect(rate["−8"]).toMatch(/width|horizontal|input/i);
+
+  const signs = choices(760, "solution");
+  expect(signs["[3, ∞)"]).toContain("−5");
+  expect(signs["[−5, 3]"]).toMatch(/between|interior|x = 0/i);
+
+  const slope = choices(919, "slope");
+  expect(slope["−√3"]).toMatch(/sign|negative/i);
+  expect(slope["√3/3"]).toMatch(/divide|numerator|denominator/i);
 });

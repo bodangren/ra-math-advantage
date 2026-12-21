@@ -10,6 +10,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A ball leaves a platform at t = 0. Its height in meters is h(t) = 20 − 5(t − 1)² until it hits the ground. Find the time interval in seconds and the height interval in meters, in that order.",
         choices: ["[−1, 3] and [0, 20]", "[0, 3] and [0, 20]", "[0, 3] and [0, 15]"],
         answer: "[0, 3] and [0, 20]",
+        choiceChecks: {
+          "[−1, 3] and [0, 20]":
+            "Does the flight include times before the ball leaves the platform?",
+          "[0, 3] and [0, 15]": "Compare the launch height with the height at the vertex.",
+        },
         explanation:
           "At ground level, (t − 1)² = 4. The times are −1 and 3. Only 3 follows the launch. The ball reaches 20 m at t = 1 and lands at 0 m.",
       },
@@ -38,6 +43,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A stone flies upward from a cliff at t = 0. Its height above the water is h(t) = 80 − 5(t − 3)² meters until water contact. Find the time interval in seconds and the height interval in meters, in that order.",
         choices: ["[0, 7] and [0, 35]", "[−1, 7] and [0, 80]", "[0, 7] and [0, 80]"],
         answer: "[0, 7] and [0, 80]",
+        choiceChecks: {
+          "[0, 7] and [0, 35]": "When does the squared term vanish? Compare that height with 35 m.",
+          "[−1, 7] and [0, 80]":
+            "Which water contact time occurs after the stone leaves the cliff?",
+        },
         explanation:
           "Water contact gives (t − 3)² = 16. The positive solution is 7 seconds. The stone starts at 35 m, reaches 80 m at t = 3 and ends at 0 m.",
       },
@@ -50,6 +60,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A graph shows liters of water against minutes. Its endpoints read about (2, 62) and (8, 39). Estimate the average rate to the nearest whole liter per minute. The exact volumes are 61.8 and 38.4 liters. Which pair gives the estimate and the exact rate?",
         choices: ["4 and 3.9", "−23 and −23.4", "−4 and −3.9"],
         answer: "−4 and −3.9",
+        choiceChecks: {
+          "4 and 3.9": "Which sign should the rate have when the volume falls as time increases?",
+          "−23 and −23.4":
+            "How many minutes pass between the readings? Use that interval for both rates.",
+        },
         explanation:
           "The interval lasts 8 − 2 = 6 minutes. The estimate is −23/6, about −4. The exact rate is (38.4 − 61.8)/6 = −3.9 liters per minute.",
       },
@@ -73,6 +88,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A graph shows distance in meters against seconds. The endpoints read about (3, 30) and (7, 51). Estimate the average rate to the nearest whole meter per second. The exact distances are 29.6 and 50.4 meters. Choose the estimate and the exact rate.",
         choices: ["5 and 5.2", "−5 and −5.2", "21 and 20.8"],
         answer: "5 and 5.2",
+        choiceChecks: {
+          "−5 and −5.2":
+            "Compare the distance at 7 seconds with the distance at 3 seconds. Which is greater?",
+          "21 and 20.8": "Do these differences measure meters or meters per second?",
+        },
         explanation:
           "The elapsed time is 4 seconds. The graph gives 21/4, about 5. The exact rate is (50.4 − 29.6)/4 = 5.2 meters per second.",
       },
@@ -90,6 +110,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Falls by exactly 6 cm in every hour",
         ],
         answer: "Falls by 6 cm per hour on average",
+        choiceChecks: {
+          "Falls by 30 cm per hour on average":
+            "Does 30 cm measure the change over one hour or over the whole interval?",
+          "Rises by 6 cm per hour on average":
+            "Compare the depth at hour 8 with the depth at hour 3. Which way did it change?",
+          "Falls by exactly 6 cm in every hour":
+            "What do the readings tell you about the hours between the two measurements?",
+        },
         explanation:
           "The depth changes by 55 − 85 = −30 cm in 8 − 3 = 5 hours. The rate is −6 cm per hour on average. Two measurements cannot show a constant rate.",
       },
@@ -123,6 +151,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Gains 7 L per minute on average",
         ],
         answer: "Gains 7 L per minute on average",
+        choiceChecks: {
+          "Gains 42 L per minute on average": "How long did it take the tank to gain 42 L?",
+          "Gains 6.4 L per minute on average":
+            "Use minute 4 as the start. Which two differences belong in the rate?",
+          "Loses 7 L per minute on average":
+            "Does the change from 22 L to 64 L describe a gain or a loss?",
+        },
         explanation:
           "The change is 64 − 22 = 42 L. Divide by 10 − 4 = 6 minutes. The positive rate means a gain of 7 L per minute on average.",
       },
@@ -141,6 +176,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "(x − 4)² = −9 and x = 4 ± 3i",
         ],
         answer: "(x − 4)² = −9 and x = 4 ± 3i",
+        choiceChecks: {
+          "(x + 4)² = −9 and x = −4 ± 3i":
+            "Expand (x + 4)². Does the middle term match the equation after division by 2?",
+          "(x − 4)² = 9 and x = 4 ± 3":
+            "After dividing by 2, move the constant to the right. What sign does that side have after adding 16?",
+        },
         explanation:
           "Divide by 2 to get x² − 8x = −25. Add 16 to both sides. Then (x − 4)² = −9, so x − 4 = ±3i.",
       },
@@ -165,6 +206,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "(x − 5)² = −4 and x = 5 ± 2i",
         ],
         answer: "(x + 5)² = −4 and x = −5 ± 2i",
+        choiceChecks: {
+          "(x + 5)² = −4 and x = −5 ± 4i":
+            "Square 4i. Does the result match the right side of the squared equation?",
+          "(x − 5)² = −4 and x = 5 ± 2i":
+            "Compare the linear term in (x − 5)² with the linear term after dividing by 3.",
+        },
         explanation:
           "Divide by 3 and move 29 to get x² + 10x = −29. Add 25. Then (x + 5)² = −4 and x + 5 = ±2i.",
       },
@@ -182,6 +229,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "(x + 3)² = −36, x = −3 + 6i only",
         ],
         answer: "(x + 3)² = −36, x = −3 ± 6i",
+        choiceChecks: {
+          "(x + 3)² = −36, x = −3 ± 6": "Can the square of a real number equal −36?",
+          "(x + 3)² = −36, x = −3 + 6i only":
+            "Compare the squares of 6i and −6i. How many values of x + 3 work?",
+        },
         explanation:
           "Divide by 2 and move the constant. In x² + 6x = −45, add 3² = 9 to both sides. Then (x + 3)² = −36. Both 6i and −6i square to −36. Subtract 3 to get x = −3 ± 6i.",
       },
@@ -208,6 +260,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "(x + 7)² = −25, x = −7 ± 5i",
         ],
         answer: "(x − 7)² = −25, x = 7 ± 5i",
+        choiceChecks: {
+          "(x − 7)² = −25, x = 7 ± 5":
+            "Substitute x = 7 + 5 into the squared equation. Does the square have the required sign?",
+          "(x + 7)² = −25, x = −7 ± 5i":
+            "After dividing by 3, check the sign of the x term against the expansion of (x + 7)².",
+        },
         explanation:
           "Divide by 3 to get x² − 14x + 74 = 0. Move 74 to the right and add (−7)² = 49 on both sides. Then (x − 7)² = −25. Solve x − 7 = ±5i to obtain x = 7 ± 5i.",
       },
@@ -225,6 +283,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "40, two rational real roots",
         ],
         answer: "40, two irrational real roots",
+        choiceChecks: {
+          "−8, two nonreal roots":
+            "Check the sign of 4ac when c = −2. What happens when you subtract it?",
+          "40, two rational real roots":
+            "Which consecutive perfect squares surround 40? What does that tell you about √40?",
+        },
         explanation:
           "D = (−4)² − 4(3)(−2) = 40. It is positive and lies between 6² and 7². Its square root is irrational.",
       },
@@ -250,6 +314,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "−15, two nonreal roots",
         ],
         answer: "−15, two nonreal roots",
+        choiceChecks: {
+          "−15, two irrational real roots": "Can a real number have a square of −15?",
+          "15, two irrational real roots":
+            "Compare 7² with 4 × 2 × 8. Which term is subtracted in the discriminant?",
+        },
         explanation:
           "D = 7² − 4(2)(8) = 49 − 64 = −15. The square root of D is nonreal, so both roots are nonreal.",
       },
@@ -263,6 +332,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Use the quadratic formula for 2x² − 6x + 13 = 0. Which discriminant and pair of roots are correct?",
         choices: ["−68, (3 ± √17)/2", "−68, 3 ± i√17", "−68, (3 ± i√17)/2"],
         answer: "−68, (3 ± i√17)/2",
+        choiceChecks: {
+          "−68, (3 ± √17)/2":
+            "Square the proposed real radical. Could that account for the sign of the discriminant?",
+          "−68, 3 ± i√17":
+            "What is 2a before simplification? Divide both terms in the numerator by the same denominator.",
+        },
         explanation:
           "Compute D = (−6)² − 4(2)(13) = −68. The principal square root is 2i√17. The denominator is 2(2) = 4. Both roots come from x = (6 ± 2i√17)/4 = (3 ± i√17)/2.",
       },
@@ -285,6 +360,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Use the quadratic formula for 3x² + 12x + 17 = 0. Select the discriminant and both solutions.",
         choices: ["−60, (6 ± i√15)/3", "−60, (−6 ± √15)/3", "−60, (−6 ± i√15)/3"],
         answer: "−60, (−6 ± i√15)/3",
+        choiceChecks: {
+          "−60, (6 ± i√15)/3": "Check the sign of −b in the numerator when b = 12.",
+          "−60, (−6 ± √15)/3":
+            "What factor must remain when you simplify the square root of a negative discriminant?",
+        },
         explanation:
           "Compute D = 12² − 4(3)(17) = −60. Its principal square root is 2i√15. Divide both parts of the numerator by 2(3) = 6. Then x = (−12 ± 2i√15)/6 = (−6 ± i√15)/3.",
       },
@@ -299,6 +379,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Evaluate p(−2) by synthetic substitution for p(x) = 2x³ − 3x + 4. Choose the bottom row ending with the value of p(−2).",
         choices: ["2, −4, 5, −6", "2, 4, 5, 14", "2, −4, −11, 26"],
         answer: "2, −4, 5, −6",
+        choiceChecks: {
+          "2, 4, 5, 14":
+            "Which signed input multiplies the first coefficient before you add the zero for x²?",
+          "2, −4, −11, 26":
+            "Multiply the second entry by −2. What sign should that product have before you add −3?",
+        },
         explanation:
           "Use coefficients 2, 0, −3, 4. Bring down 2. Multiply each new entry by −2 and add the next coefficient. This gives −4, 5 and p(−2) = −6.",
       },
@@ -319,6 +405,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Use synthetic substitution for q(x) = −x³ + 2x² − 9 at x = 3. Which bottom row ends in q(3)?",
         choices: ["−1, −1, −3, −18", "−1, 5, −15, 36", "−1, −1, −12, −36"],
         answer: "−1, −1, −3, −18",
+        choiceChecks: {
+          "−1, 5, −15, 36":
+            "Use the input 3 with the leading coefficient −1. What do you add to the coefficient of x²?",
+          "−1, −1, −12, −36":
+            "Write a coefficient for every power. Which column holds the constant −9?",
+        },
         explanation:
           "Use −1, 2, 0, −9. Bring down −1. Then 2 + 3(−1) = −1, 0 + 3(−1) = −3 and −9 + 3(−3) = −18.",
       },
@@ -338,6 +430,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "3x − 2, x + 4, 2x² − 5x − 3, (2x + 1)/(x − 3) with x ≠ −3",
         ],
         answer: "3x − 2, x + 4, 2x² − 5x − 3, (2x + 1)/(x − 3) with x ≠ 3",
+        choiceChecks: {
+          "3x − 2, x + 4, 2x² − 3, (2x + 1)/(x − 3) with x ≠ 3":
+            "Which two products contribute an x term when you expand (2x + 1)(x − 3)?",
+          "3x − 2, x − 2, 2x² − 5x − 3, (2x + 1)/(x − 3) with x ≠ 3":
+            "Distribute the subtraction over (x − 3). What sign does the constant have now?",
+          "3x − 2, x + 4, 2x² − 5x − 3, (2x + 1)/(x − 3) with x ≠ −3":
+            "Substitute −3 into the denominator x − 3. Does the denominator vanish?",
+        },
         explanation:
           "Add like terms to get 3x − 2. Subtract x and add 3 to get x + 4. The product is 2x² − 6x + x − 3. The denominator x − 3 excludes 3.",
       },
@@ -365,6 +465,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "4x + 2, 2x + 2, 3x² + 10x − 8, (3x − 2)/(x + 4) with x ≠ −4",
         ],
         answer: "4x + 2, 2x − 6, 3x² + 10x − 8, (3x − 2)/(x + 4) with x ≠ −4",
+        choiceChecks: {
+          "4x + 2, 2x − 6, 3x² + 10x − 8, (3x − 2)/(x + 4) with x ≠ 4":
+            "Which input makes x + 4 equal to zero?",
+          "4x + 2, 2x − 6, 3x² + 14x − 8, (3x − 2)/(x + 4) with x ≠ −4":
+            "Check the signs of the two linear terms from 3x times 4 and −2 times x.",
+          "4x + 2, 2x + 2, 3x² + 10x − 8, (3x − 2)/(x + 4) with x ≠ −4":
+            "Write (3x − 2) − (x + 4). What happens to the sign of the 4?",
+        },
         explanation:
           "The sum is 4x + 2. Subtract x + 4 to get 2x − 6. Expand the product as 3x² + 12x − 2x − 8. The divisor x + 4 vanishes at −4.",
       },
@@ -383,6 +491,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "|x| for all real x, x for x ≥ 0. No.",
         ],
         answer: "x for x ≥ 0, |x| for all real x. No.",
+        choiceChecks: {
+          "x for x ≥ 0, x for all real x. Yes.":
+            "Test g(f(x)) with x = −2. Does the principal square root recover the input?",
+          "|x| for all real x, x for x ≥ 0. No.":
+            "Which function acts first in f(g(x))? Check whether it accepts a negative input.",
+        },
         explanation:
           "Squaring √x returns x for x ≥ 0. But √(x²) = |x|. For example, g(f(−2)) = 2. The second composition fails to return −2.",
       },
@@ -409,6 +523,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "s for s ≥ 1, t for t ≥ 0. Yes.",
         ],
         answer: "s for s ≥ 1, t for t ≥ 0. Yes.",
+        choiceChecks: {
+          "s for s ≥ 0, t for t ≥ 1. Yes.":
+            "Try s = 0 in q and t = 0 in p. Which starting inputs are allowed?",
+          "s for s ≥ 1, −t for t ≥ 0. No.":
+            "Try a positive t in q(p(t)). Can a principal square root be negative?",
+        },
         explanation:
           "For s ≥ 1, p(q(s)) = (s − 1) + 1 = s. For t ≥ 0, q(p(t)) = √(t²) = t. Each rule returns the original input on the required domain.",
       },
@@ -422,6 +542,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Which radical expression and exact value equal 125^(−2/3)?",
         choices: ["−(∛125)² = −25", "1/(√125)³ = 1/(625√5)", "1/(∛125)² = 1/25"],
         answer: "1/(∛125)² = 1/25",
+        choiceChecks: {
+          "−(∛125)² = −25":
+            "Does a negative exponent change the sign of a positive base or take a reciprocal?",
+          "1/(√125)³ = 1/(625√5)": "Which part of the exponent −2/3 sets the root index?",
+        },
         explanation:
           "The negative exponent gives a reciprocal. The denominator 3 gives a cube root. Since ∛125 = 5, the value is 1/5² = 1/25.",
       },
@@ -443,6 +568,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Write 16^(−3/4) with a radical and evaluate it exactly.",
         choices: ["1/(⁴√16)³ = 1/8", "−(⁴√16)³ = −8", "1/(∛16)⁴ = 1/(32∛2)"],
         answer: "1/(⁴√16)³ = 1/8",
+        choiceChecks: {
+          "−(⁴√16)³ = −8": "Multiply the proposed value by 16^(3/4). Does the product equal 1?",
+          "1/(∛16)⁴ = 1/(32∛2)":
+            "Check which number in −3/4 sets the root index and which sets the power.",
+        },
         explanation:
           "Take the reciprocal of 16^(3/4). Its denominator is the cube of the fourth root of 16, so the value is 1/2³ = 1/8.",
       },
@@ -454,6 +584,10 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Simplify (98x²)^(1/2) for every real x. Then find its value at x = −3.",
         choices: ["7|x|√2 and 21√2", "7x√2 and −21√2", "49|x|√2 and 147√2"],
         answer: "7|x|√2 and 21√2",
+        choiceChecks: {
+          "7x√2 and −21√2": "At x = −3, can the principal square root have a negative value?",
+          "49|x|√2 and 147√2": "Factor 98 as 49 × 2. Which number squared gives 49?",
+        },
         explanation:
           "Factor 98 as 49 × 2. The principal square root of x² is |x|. The expression is 7|x|√2, which gives 21√2 at −3.",
       },
@@ -475,6 +609,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Simplify (75t²)^(1/2) for all real t. Evaluate the result at t = −4.",
         choices: ["5|t|√3 and 20√3", "5t√3 and −20√3", "25|t|√3 and 100√3"],
         answer: "5|t|√3 and 20√3",
+        choiceChecks: {
+          "5t√3 and −20√3":
+            "Compare the principal roots at t = 4 and t = −4. Should their signs differ?",
+          "25|t|√3 and 100√3": "Square the coefficient 25 and multiply by 3. Does that recover 75?",
+        },
         explanation:
           "Take the square root of 25t² to get 5|t|. The factor 3 stays inside the root. At t = −4, the result is 5(4)√3 = 20√3.",
       },
@@ -488,6 +627,10 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Simplify √5 × (√15 + √20) − √27.",
         choices: ["2 + 2√3", "10 + 2√3", "10 + 8√3"],
         answer: "10 + 2√3",
+        choiceChecks: {
+          "2 + 2√3": "Multiply √5 by √20. What perfect square is under the resulting radical?",
+          "10 + 8√3": "After distributing √5, what sign belongs to the √27 term?",
+        },
         explanation: "Distribute √5 to get √75 + √100 − √27. This is 5√3 + 10 − 3√3 = 10 + 2√3.",
       },
       step: {
@@ -507,6 +650,10 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Find the exact simplified form of √2 × (√32 − √10) + √45.",
         choices: ["8 + 5√5", "8 − √5", "8 + √5"],
         answer: "8 + √5",
+        choiceChecks: {
+          "8 + 5√5": "Trace the minus sign in the parentheses. Which product carries it?",
+          "8 − √5": "Which term has the greater magnitude, √45 or √2 × √10?",
+        },
         explanation: "The expression becomes √64 − √20 + √45. Combine 8 − 2√5 + 3√5 to get 8 + √5.",
       },
     },
@@ -517,6 +664,10 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Find the exact value of √112 − √63 + √2 × √14.",
         choices: ["√7", "9√7", "3√7"],
         answer: "3√7",
+        choiceChecks: {
+          "√7": "Where does the product √2 × √14 enter after you combine the first two terms?",
+          "9√7": "Check the sign on √63 when you combine the coefficients of √7.",
+        },
         explanation:
           "Multiply √2 by √14 to get √28. Simplify each root to get 4√7 − 3√7 + 2√7 = 3√7.",
       },
@@ -537,6 +688,10 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Simplify √125 + √3 × √15 − √80.",
         choices: ["12√5", "2√5", "4√5"],
         answer: "4√5",
+        choiceChecks: {
+          "12√5": "Does the coefficient from √80 enter the sum with a plus or a minus?",
+          "2√5": "Is the product √3 × √15 larger or smaller than √5? Compare their squares.",
+        },
         explanation:
           "The product is √45 = 3√5. The other roots are 5√5 and 4√5. The coefficient is 5 + 3 − 4 = 4.",
       },
@@ -556,6 +711,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "−3, −7, 0, 5, 1 with x = 2 and y = −1",
         ],
         answer: "−3, −7, undefined, 5, 1 with x = 2 and y = −1",
+        choiceChecks: {
+          "−3, −7, undefined, 5, 1 with x = 2 and y = 1":
+            "When the fraction gets close to zero, what effect does subtracting 1 have on the graph?",
+          "1, 5, undefined, −7, −3 with x = 2 and y = −1":
+            "At x = −1, check the sign of 6/(x − 2) before subtracting 1.",
+          "−3, −7, 0, 5, 1 with x = 2 and y = −1":
+            "Substitute x = 2 into the denominator. Is division possible?",
+        },
         explanation:
           "The denominators are −3, −1, 0, 1 and 3. Divide 6 by each nonzero value and subtract 1. Draw the branch left of x = 2 below y = −1 and the right branch above it.",
       },
@@ -581,6 +744,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "0, −6, undefined, 10, 4 with x = −3 and y = 2",
         ],
         answer: "4, 10, undefined, −6, 0 with x = −3 and y = 2",
+        choiceChecks: {
+          "4, 10, undefined, −6, 0 with x = 3 and y = 2":
+            "Which x makes the denominator x + 3 vanish?",
+          "4, 10, undefined, −6, 0 with x = −3 and y = −2":
+            "Follow the vertical shift as the fraction approaches zero. Which direction does adding 2 move the graph?",
+          "0, −6, undefined, 10, 4 with x = −3 and y = 2":
+            "At x = −7, check the signs of both −8 and x + 3 before adding 2.",
+        },
         explanation:
           "Use denominators −4, −1, 0, 1 and 4. The denominator vanishes at −3. The fraction approaches 0 far from −3. Draw the left branch above y = 2 and the right branch below it.",
       },
@@ -599,6 +770,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Simple random sampling. The wording favors keeping the program.",
         ],
         answer: "Simple random sampling. The wording favors keeping the program.",
+        choiceChecks: {
+          "Simple random sampling. The wording favors ending the program.":
+            "How might the words “protect” and “wonderful” influence a student’s response?",
+          "Convenience sampling. The wording favors keeping the program.":
+            "If every group of 40 has the same chance, does ease of access determine selection?",
+        },
         explanation:
           "All groups of 40 have equal chances. This is a simple random sample. “Wonderful” praises the program. Ask “Do you support or oppose keeping the music program?”",
       },
@@ -630,6 +807,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Stratified sampling. Should the school keep or end the locker fee?",
         ],
         answer: "Stratified sampling. Should the school keep or end the locker fee?",
+        choiceChecks: {
+          "Stratified sampling. Should students still pay this unfair fee?":
+            "Which word in the replacement question still judges the fee?",
+          "Cluster sampling. Should the school keep or end the locker fee?":
+            "Did the school choose whole grades or select students within every grade?",
+        },
         explanation:
           "The sample includes students from each grade, so it is stratified. “Unfair” favors ending the fee. The neutral question presents both options without a judgment.",
       },
@@ -646,6 +829,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Simple random sampling. Every resident has the same chance.",
         ],
         answer: "Convenience sampling. The sample misses residents who do not use that stop.",
+        choiceChecks: {
+          "Convenience sampling. The question leads riders to support a new route.":
+            "Compare “support” and “oppose”. Does the question favor either response?",
+          "Simple random sampling. Every resident has the same chance.":
+            "How could a resident who never visits this stop enter the sample?",
+        },
         explanation:
           "The worker asks nearby riders. Residents who avoid that stop have no chance to respond. The wording presents both support and opposition.",
       },
@@ -679,6 +868,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         ],
         answer:
           "Voluntary response sampling. Members with strong preferences may reply more often.",
+        choiceChecks: {
+          "Voluntary response sampling. The wording favors evening meetings.":
+            "Which words, if any, make evening meetings sound better than morning meetings?",
+          "Simple random sampling. Every member receives an invitation.":
+            "Who determines the final sample after the club sends the invitations?",
+        },
         explanation:
           "Members select themselves by responding. Strong preferences can affect who replies. The question gives both times and a no-preference option.",
       },
@@ -697,6 +892,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "21/29, 20/29, 21/20, 29/21, 29/20, 20/21",
         ],
         answer: "21/29, 20/29, 21/20, 29/21, 29/20, 20/21",
+        choiceChecks: {
+          "20/29, 21/29, 20/21, 29/20, 29/21, 21/20":
+            "Which leg lies across from angle A? Check which leg belongs in the sine ratio.",
+          "21/29, 20/29, 20/21, 29/21, 29/20, 21/20":
+            "Divide your sine by your cosine. Does the result match your tangent?",
+        },
         explanation:
           "AB = √(20² + 21²) = 29. For A, BC is opposite and AC is adjacent. The first ratios are 21/29, 20/29 and 21/20. Invert each to get the last three.",
       },
@@ -733,6 +934,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "45/53, 28/53, 45/28, 53/45, 53/28, 28/45",
         ],
         answer: "45/53, 28/53, 45/28, 53/45, 53/28, 28/45",
+        choiceChecks: {
+          "28/53, 45/53, 28/45, 53/28, 53/45, 45/28":
+            "Which leg of triangle JKL does not touch angle K?",
+          "45/53, 28/53, 45/28, 53/28, 53/45, 28/45":
+            "Multiply sine by cosecant and cosine by secant. Do both products equal 1?",
+        },
         explanation:
           "KL = √(28² + 45²) = 53. For K, JL is opposite and JK is adjacent. Use 45/53, 28/53 and 45/28. Their reciprocals are 53/45, 53/28 and 28/45.",
       },
@@ -747,6 +954,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Solve x³ − 10x² + 25x = 0 by factoring. Which list gives all distinct real solutions?",
         choices: ["5 only", "0 and 5", "0 and −5", "−5 and 5"],
         answer: "0 and 5",
+        choiceChecks: {
+          "5 only": "What happens to the original equation when x = 0? Check before dividing by x.",
+          "0 and −5":
+            "Expand (x + 5)². Does its middle term match the quadratic after factoring out x?",
+          "−5 and 5": "Which factor is common to all three terms? Check the zero of that factor.",
+        },
         explanation:
           "Factor to get x(x − 5)² = 0. Either x = 0 or x − 5 = 0. The repeated factor gives one distinct value, 5. Dividing by x would lose zero.",
       },
@@ -769,6 +982,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Factor and solve x³ + 2x² − 15x − 36 = 0. Which list gives all distinct real solutions?",
         choices: ["3 and −4", "−3 and 4", "−3 only", "−4 and 4"],
         answer: "−3 and 4",
+        choiceChecks: {
+          "3 and −4": "Substitute 3 into the cubic. Do the four terms sum to zero?",
+          "−3 only": "Divide by x + 3. What zeros does the remaining quadratic have?",
+          "−4 and 4": "Substitute −4 in the original polynomial. Does the result vanish?",
+        },
         explanation:
           "Regroup as x²(x − 4) + 6x(x − 4) + 9(x − 4). This gives (x − 4)(x + 3)² = 0. Thus x = 4 or x = −3.",
       },
@@ -782,6 +1000,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Find the inverse rule and its domain for f(x) = 2^x + 5.",
         choices: ["log₂(x) − 5, x > 0", "log₂(x − 5), x > 5", "log₂(x + 5), x > −5"],
         answer: "log₂(x − 5), x > 5",
+        choiceChecks: {
+          "log₂(x) − 5, x > 0":
+            "In y = 2^x + 5, which operation must you undo before taking a logarithm?",
+          "log₂(x + 5), x > −5":
+            "Which expression isolates 2^x when you move the 5 across the equation?",
+        },
         explanation:
           "Exchange the variables to get x − 5 = 2^y. Then y = log₂(x − 5). The argument must be positive, so x > 5. The range is all real numbers.",
       },
@@ -807,6 +1031,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "3^x − 4, all real x",
         ],
         answer: "3^x + 4, all real x",
+        choiceChecks: {
+          "3^(x − 4), all real x":
+            "Rewrite y = log₃(x − 4) in exponential form. Is the shift part of the exponent?",
+          "3^x + 4, x > 4":
+            "Which values can the original logarithm produce? Use its range as the inverse domain.",
+          "3^x − 4, all real x":
+            "After rewriting the logarithm as a power, what operation isolates x from x − 4?",
+        },
         explanation:
           "From x = log₃(y − 4), obtain 3^x = y − 4. Thus y = 3^x + 4 for every real x. Its range is y > 4.",
       },
@@ -821,6 +1053,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Multiply (3 − 2i)(4 + 5i). Write the product in the form a + bi.",
         choices: ["2 + 7i", "22 + 7i", "22 + 23i"],
         answer: "22 + 7i",
+        choiceChecks: {
+          "2 + 7i":
+            "Evaluate (−2i)(5i) using i². Should that term increase or decrease the real part?",
+          "22 + 23i":
+            "Check the sign of the product (−2i)(4) before combining the imaginary terms.",
+        },
         explanation:
           "Expand to get 12 + 15i − 8i − 10i². Replace i² by −1. The real part is 12 + 10 = 22. The imaginary terms give 7i.",
       },
@@ -842,6 +1080,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Divide (7 + 9i) by (1 + 2i). Use the conjugate of the denominator. Write the result in the form a + bi.",
         choices: ["5 + i", "5 − i", "−11 + 23i"],
         answer: "5 − i",
+        choiceChecks: {
+          "5 + i": "Multiply 5 + i by the original denominator. Does the imaginary part match 9i?",
+          "−11 + 23i":
+            "Which sign on the imaginary term makes the denominator times its conjugate real?",
+        },
         explanation:
           "Multiply the numerator and denominator by 1 − 2i. The numerator is 7 − 5i − 18i² = 25 − 5i. The denominator is 1 − 4i² = 5. Divide both parts by 5.",
       },
@@ -861,6 +1104,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "(x − 11i)(x + 11i) = 0, x = ±11i",
         ],
         answer: "(x − 11i)(x + 11i) = 0, x = ±11i",
+        choiceChecks: {
+          "(x − 11)(x + 11) = 0, x = ±11":
+            "Multiply the proposed real factors. Does the constant have the sign required after moving −121 to the left?",
+          "(x − 11i)² = 0, x = 11i":
+            "Expand the repeated factor. Does the original equation have a term in x?",
+        },
         explanation:
           "Write x² + 121 = 0. Since (11i)² = −121, factor x² − (11i)² as (x − 11i)(x + 11i). Set each factor equal to zero. Both 11i and −11i square to −121.",
       },
@@ -885,6 +1134,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "(2x − 5i)(2x + 5i) = 0, x = ±5i",
         ],
         answer: "(2x − 5i)(2x + 5i) = 0, x = ±5i/2",
+        choiceChecks: {
+          "(2x − 5)(2x + 5) = 0, x = ±5/2":
+            "Compare the constant from (2x − 5)(2x + 5) with the constant in 4x² + 25.",
+          "(2x − 5i)(2x + 5i) = 0, x = ±5i":
+            "Set each factor equal to zero. What must you do to isolate x from 2x?",
+        },
         explanation:
           "Write (2x)² − (5i)² = 0. The factors are 2x − 5i and 2x + 5i. Set each equal to zero to get 2x = ±5i. Both roots square to −25/4, so each satisfies the equation.",
       },
@@ -904,6 +1159,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "−, +, − and x < −6 or x > 3",
         ],
         answer: "+, −, + and −6 < x < 3",
+        choiceChecks: {
+          "+, −, + and −6 ≤ x ≤ 3":
+            "Test either endpoint. Does a product of zero satisfy the strict inequality?",
+          "−, +, − and x < −6 or x > 3":
+            "Test x = 0 between the zeros. Do the two factors have the same sign?",
+        },
         explanation:
           "The factors vanish at −6 and 3. Test −7, 0 and 4 to get 10, −18 and 10. Only the middle interval has a negative product. Exclude both zeros.",
       },
@@ -930,6 +1191,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "+, −, + and −2 ≤ x ≤ 7",
         ],
         answer: "−, +, − and x ≤ −2 or x ≥ 7",
+        choiceChecks: {
+          "−, +, − and x < −2 or x > 7": "Does the inequality allow equality at the two zeros?",
+          "+, −, + and −2 ≤ x ≤ 7":
+            "Test x = 0. What does the minus sign outside the parentheses do to the product?",
+        },
         explanation:
           "The zeros are −2 and 7. At −3, 0 and 8 the expression gives −10, 14 and −10. Take both outer intervals. Include both zeros because equality is allowed.",
       },
@@ -945,6 +1211,10 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Let f(x) = 5x⁵ + x⁴ − 5x⁵ − 4x⁴ + 9. What is the leading term? Describe the left and right ends, in that order.",
         choices: ["5x⁵, down and up", "−3x⁴, down and down", "−3x⁴, up and down"],
         answer: "−3x⁴, down and down",
+        choiceChecks: {
+          "5x⁵, down and up": "Combine the two x⁵ terms. Is their total coefficient nonzero?",
+          "−3x⁴, up and down": "Compare the signs of x⁴ at large positive and negative inputs.",
+        },
         explanation:
           "The fifth powers cancel. The fourth powers give −3x⁴. An even power is positive at both ends. The negative coefficient makes f(x) tend to −∞ as x tends to either −∞ or +∞.",
       },
@@ -968,6 +1238,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Let p(x) = −8x⁶ + 7x⁵ + 8x⁶ − 5x⁵ − 3x. Identify the leading term and the left and right ends, in that order.",
         choices: ["−8x⁶, down and down", "2x⁵, up and down", "2x⁵, down and up"],
         answer: "2x⁵, down and up",
+        choiceChecks: {
+          "−8x⁶, down and down": "What coefficient remains when you combine −8x⁶ and 8x⁶?",
+          "2x⁵, up and down":
+            "Check the sign of 2x⁵ at a large negative x. Which end of the graph is that?",
+        },
         explanation:
           "The sixth powers cancel. The leading term is 2x⁵. It has odd degree and positive coefficient. Thus p(x) tends to −∞ as x tends to −∞ and to +∞ as x tends to +∞.",
       },
@@ -987,6 +1262,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "y = 2x + 6, 19/(x − 3) tends to 19",
         ],
         answer: "y = 2x + 6, 19/(x − 3) tends to 0",
+        choiceChecks: {
+          "y = 2x − 6, 19/(x − 3) tends to 0":
+            "Write the missing linear term as 0x. Subtract 2x(x − 3) and check the sign of the linear term.",
+          "y = 2x + 6, 19/(x − 3) tends to 19":
+            "Compare 19/(x − 3) at x = 100 and x = 1000. Does it approach the numerator?",
+        },
         explanation:
           "Write 2x² + 0x + 1. Subtract 2x(x − 3) to get 6x + 1. Subtract 6(x − 3) to get 19. The quotient is 2x + 6. The difference from this line is 19/(x − 3), which approaches zero at both ends.",
       },
@@ -1015,6 +1296,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "y = 3x − 7, 22/(x + 2) tends to 22",
         ],
         answer: "y = 3x − 7, 22/(x + 2) tends to 0",
+        choiceChecks: {
+          "y = 3x + 7, 22/(x + 2) tends to 0":
+            "Subtract 3x(x + 2) from the dividend. What sign remains on the linear term?",
+          "y = 3x − 7, 22/(x + 2) tends to 22":
+            "What happens to the size of the fraction as the denominator grows in magnitude?",
+        },
         explanation:
           "Subtract 3x(x + 2) to get −7x + 8. Subtract −7(x + 2) to get 22. The quotient is 3x − 7. The difference 22/(x + 2) approaches zero as x tends to −∞ or +∞. The line is y = 3x − 7.",
       },

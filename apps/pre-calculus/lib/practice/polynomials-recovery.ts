@@ -26,6 +26,11 @@ const reflection: Recovery = {
     prompt: "If p(x) = 9x⁵ − 8x, what is the leading coefficient of p(−x) + 100x?",
     choices: ["−9", "9", "108", "−5"],
     answer: "−9",
+    choiceChecks: {
+      "9": "What sign does the fifth power acquire when you substitute −x for x?",
+      "108": "Which power of x has coefficient 108 after you combine like terms?",
+      "−5": "Does the exponent or the factor multiplying the highest power give the leading coefficient?",
+    },
     explanation:
       "The highest power comes from 9(−x)⁵ = −9x⁵. Neither linear term changes that coefficient.",
   },
@@ -52,6 +57,10 @@ const leftEnd: Recovery = {
     prompt: "For f(x) = 4x² − 7x⁹ + 1, what does f(x) approach as x → −∞?",
     choices: ["−∞", "0", "+∞"],
     answer: "+∞",
+    choiceChecks: {
+      "−∞": "For negative x, what sign does x⁹ have before you multiply by −7?",
+      "0": "As the magnitude of x grows, does the magnitude of the highest power shrink or grow?",
+    },
     explanation:
       "The term −7x⁹ dominates. As x decreases without bound, x⁹ is negative with growing magnitude. The product grows without bound.",
   },
@@ -77,6 +86,10 @@ const rightEnd: Recovery = {
     prompt: "For g(x) = 30x⁵ − x⁸, what does g(x) approach as x → +∞?",
     choices: ["−∞", "+∞", "0"],
     answer: "−∞",
+    choiceChecks: {
+      "+∞": "For large positive x, which has greater magnitude, 30x⁵ or −x⁸?",
+      "0": "Do the two terms have the same degree so their leading powers could cancel?",
+    },
     explanation:
       "The term −x⁸ dominates 30x⁵ for large positive inputs. Its coefficient is −1, so the output decreases without bound.",
   },
@@ -102,6 +115,11 @@ const crossTerms: Recovery = {
     prompt: "What is the leading coefficient of x³(x − 5)(x − 4) − x⁵ + 9x⁴?",
     choices: ["20", "−9", "9", "1"],
     answer: "20",
+    choiceChecks: {
+      "−9": "After expanding the product, what happens when you combine its term in x⁴ with +9x⁴?",
+      "9": "What coefficient of x⁴ does the product contribute before you add 9x⁴?",
+      "1": "What happens to the highest power from the product when you subtract x⁵?",
+    },
     explanation:
       "The product is x⁵ − 9x⁴ + 20x³. The two highest powers cancel with the other terms. The remaining coefficient is 20.",
   },
@@ -127,6 +145,10 @@ const squares: Recovery = {
     prompt: "Find all distinct real zeros of (x² − 9)³(2x + 6)²(x² + 4).",
     choices: ["−3 only", "−3, −2, 2 and 3", "−3 and 3"],
     answer: "−3 and 3",
+    choiceChecks: {
+      "−3 only": "Which positive input also makes the factor x² − 9 zero?",
+      "−3, −2, 2 and 3": "Can the square of a real number make x² + 4 equal zero?",
+    },
     explanation:
       "The first factor gives −3 and 3. The second repeats −3. The last factor is positive for every real input.",
   },
@@ -152,6 +174,11 @@ const copies: Recovery = {
     prompt: "What is the multiplicity of 5 in (x² − 25)³(2x − 10)⁴?",
     choices: ["3", "7", "12", "4"],
     answer: "7",
+    choiceChecks: {
+      "3": "How many additional copies of x − 5 come from the factor (2x − 10)⁴?",
+      "12": "When multiplying powers of the same factor, do you add the exponents or multiply them?",
+      "4": "How many copies of x − 5 occur when you factor (x² − 25)³?",
+    },
     explanation:
       "Each copy of x² − 25 contains one factor x − 5. Each copy of 2x − 10 contains one more. Count 3 + 4 = 7.",
   },
@@ -177,6 +204,11 @@ const crossings: Recovery = {
     prompt: "Where does the graph of (x + 6)³(x − 4)² cross the x-axis?",
     choices: ["−6 only", "4 only", "Both zeros", "Neither zero"],
     answer: "−6 only",
+    choiceChecks: {
+      "4 only": "Which factor has an odd exponent, and where does it vanish?",
+      "Both zeros": "Does (x − 4)² change sign as x passes through 4?",
+      "Neither zero": "Check the signs of the product at −7 and −5. Do they agree?",
+    },
     explanation:
       "At −6 the multiplicity is odd, so the sign changes. At 4 the multiplicity is even, so the graph touches the axis and turns.",
   },
@@ -203,6 +235,11 @@ const pairCount: Recovery = {
       "A nonzero real-coefficient polynomial has a zero at −2 + 5i of multiplicity 4. What is the multiplicity of −2 − 5i?",
     choices: ["8", "1", "4", "2"],
     answer: "4",
+    choiceChecks: {
+      "8": "Does 8 count both members of the conjugate pair or just the requested zero?",
+      "1": "What happens to the exponent when you conjugate a repeated linear factor?",
+      "2": "Does the given multiplicity describe a single zero or a total to split across the pair?",
+    },
     explanation:
       "For a polynomial with real coefficients, the two nonreal conjugate zeros have equal multiplicities. Each occurs four times.",
   },
@@ -227,6 +264,12 @@ const pairSum: Recovery = {
     prompt: "The roots of x² + Bx + C are −5 + 2i and −5 − 2i. What is B?",
     choices: ["−10", "10", "29", "−5"],
     answer: "10",
+    choiceChecks: {
+      "−10":
+        "In (x − r)(x − s), how does the sign of the x coefficient compare with the sign of r + s?",
+      "29": "Does the product of the roots give the coefficient of x or the constant term?",
+      "−5": "When you expand the two factors, how many terms contribute to the coefficient of x?",
+    },
     explanation:
       "The roots add to −10. The coefficient of x is the opposite of that sum, so B = 10.",
   },
@@ -252,6 +295,11 @@ const pairProduct: Recovery = {
     prompt: "The roots of x² + Bx + C are 1 + 7i and 1 − 7i. What is C?",
     choices: ["50", "−48", "−2", "48"],
     answer: "50",
+    choiceChecks: {
+      "−48": "In the product (1 + 7i)(1 − 7i), what sign does −49i² have?",
+      "−2": "Which coefficient comes from the product of the two roots rather than their sum?",
+      "48": "After the imaginary terms cancel, what sign connects the two squares in the product?",
+    },
     explanation:
       "The constant is the product of the two roots. Calculate 1² − (7i)² = 1 + 49 = 50.",
   },
@@ -279,6 +327,11 @@ const degreeCount: Recovery = {
       "A nonzero real-coefficient polynomial has a triple zero at 1 + 2i and a triple zero at 4. What is its least possible degree?",
     choices: ["6", "7", "9", "12"],
     answer: "9",
+    choiceChecks: {
+      "6": "Which additional zero must accompany 1 + 2i for the coefficients to be real?",
+      "7": "Does the conjugate of a triple zero occur once or with the same multiplicity?",
+      "12": "Does conjugating the real zero 4 give a different zero that needs more factors?",
+    },
     explanation:
       "Include a triple zero at 1 − 2i. The three zeros each contribute three. The product [(x − 1)² + 4]³(x − 4)³ has degree nine.",
   },
@@ -304,6 +357,13 @@ const signs: Recovery = {
       "For −(6 − x)²(x + 1), what are the signs on the three open intervals separated by −1 and 6, from left to right?",
     choices: ["−, +, +", "+, −, −", "+, −, +", "−, −, +"],
     answer: "+, −, −",
+    choiceChecks: {
+      "−, +, +":
+        "What happens to the sign of the product when you apply the minus sign outside the parentheses?",
+      "+, −, +": "Is (6 − x)² positive or negative on either side of 6?",
+      "−, −, +":
+        "Check the sign of the product at −2 and at 7. How does the square affect each sign?",
+    },
     explanation:
       "The square is positive off the roots. The minus sign reverses the sign of x + 1. Only the root −1 changes the sign.",
   },
@@ -333,6 +393,11 @@ const boundaries: Recovery = {
       "Solve (x + 5)²(x − 3) ≥ 0. The signs on the open intervals from left to right are −, −, +.",
     choices: ["{−5} ∪ [3, ∞)", "[3, ∞)", "(3, ∞)", "[−5, 3]"],
     answer: "{−5} ∪ [3, ∞)",
+    choiceChecks: {
+      "[3, ∞)": "What is the value at x = −5? Does the inequality allow equality?",
+      "(3, ∞)": "Which inputs make the product exactly zero? Does the comparison include them?",
+      "[−5, 3]": "Test x = 0 between the two zeros. Does the product meet the inequality?",
+    },
     explanation:
       "Include the positive interval and both zeros. The sign is negative on each side of −5, so −5 is an isolated solution.",
   },
@@ -358,6 +423,11 @@ const binomial: Recovery = {
     prompt: "What is the leading coefficient of (x − 3)⁶ − x⁶ + 2?",
     choices: ["1", "−18", "18", "−3"],
     answer: "−18",
+    choiceChecks: {
+      "1": "What happens to the x⁶ term when you subtract x⁶?",
+      "18": "When you choose one constant from the six factors, which sign does that constant carry?",
+      "−3": "How many different factors can supply the single constant term in a product that gives x⁵?",
+    },
     explanation:
       "The sixth powers cancel. The next term is 6(−3)x⁵ = −18x⁵. No other term changes its coefficient.",
   },

@@ -15,6 +15,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "None, [−6, 7], none",
         ],
         answer: "[−6, −2], [3, 7], [−2, 3]",
+        choiceChecks: {
+          "[−6, −2], [−2, 3], [3, 7]":
+            "Compare the outputs at x = −2 and x = 3. Does the middle segment fall?",
+          "[3, 7], [−6, −2], [−2, 3]":
+            "Trace the first segment from left to right. Is −3 above or below −8?",
+          "None, [−6, 7], none":
+            "Can two outputs both be negative while the second is greater than the first?",
+        },
         explanation:
           "Read from left to right. The output rises from −8 to −3, stays at −3 and falls to −5. Use the input coordinates to give each interval.",
       },
@@ -44,6 +52,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "[4, 8], [−5, 0], [0, 4]",
         ],
         answer: "[4, 8], [−5, 0], [0, 4]",
+        choiceChecks: {
+          "[−5, 0], [4, 8], [0, 4]":
+            "Trace the first segment from 2 to −4. In which direction does the output change?",
+          "[4, 8], [−5, 4], none": "Do the outputs keep falling between x = 0 and x = 4?",
+          "[0, 4], [−5, 0], [4, 8]": "What is the change in height from (0, −4) to (4, −4)?",
+        },
         explanation:
           "The output rises from −4 to −1 on [4, 8]. It falls from 2 to −4 on [−5, 0]. The middle segment stays at −4 on [0, 4].",
       },
@@ -61,6 +75,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "It rises in a straight line, then rises at twice the initial rate.",
         ],
         answer: "It rises in a straight line, then rises at half the initial rate.",
+        choiceChecks: {
+          "It rises in a straight line, then falls.":
+            "Water still enters the upper section. What would have to happen for the height to fall?",
+          "It rises at the same rate throughout.":
+            "How much water raises the height by 1 cm in each section?",
+          "It rises in a straight line, then rises at twice the initial rate.":
+            "If the same volume spreads over twice the area, does the new layer get thicker or thinner?",
+        },
         explanation:
           "Divide the flow rate by each area. The water rises at 120/30 = 4 cm per second, then at 120/60 = 2 cm per second. Both slopes are positive.",
       },
@@ -95,6 +117,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Water enters an empty vessel at 90 cm³ per second. The horizontal cross section has area 45 cm² in the base and 15 cm² in the neck. Which slopes, in centimeters per second, describe the graph of height against time as water fills the base and then the neck?",
         choices: ["6 then 2", "2 then 6", "2 then −6", "45 then 15"],
         answer: "2 then 6",
+        choiceChecks: {
+          "6 then 2": "Which area should divide 90 first, the area of the base or the neck?",
+          "2 then −6": "What sign does 90 divided by the neck area have?",
+          "45 then 15":
+            "The areas have units of cm². What calculation with the flow rate gives cm per second?",
+        },
         explanation:
           "The height increases by 90/45 = 2 cm each second in the base. It increases by 90/15 = 6 cm each second in the narrower neck.",
       },
@@ -114,6 +142,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "−4 m/s, descending",
         ],
         answer: "−7 m/s, descending",
+        choiceChecks: {
+          "7 m/s, rising": "What sign does the difference 162 − 218 have?",
+          "−56 m/s, descending":
+            "Does −56 measure the change over the whole trip or the change per second?",
+          "−4 m/s, descending": "How many seconds pass from 3 s to 11 s?",
+        },
         explanation:
           "The height changes by 162 − 218 = −56 m in 11 − 3 = 8 s. The rate is −56/8 = −7 m/s. The lift ends lower.",
       },
@@ -153,6 +187,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "−9 m/s, descending",
         ],
         answer: "−8 m/s, descending",
+        choiceChecks: {
+          "−72 m/s, descending": "How many seconds does the change of −72 m cover?",
+          "8 m/s, rising": "Is the drone higher or lower at 14 s than at 5 s?",
+          "−9 m/s, descending":
+            "Multiply the proposed rate by the elapsed time. Does it give the change from 90 m to 18 m?",
+        },
         explanation:
           "The change in height is 18 − 90 = −72 m. Divide by 14 − 5 = 9 s to get −8 m/s. The drone ends lower.",
       },
@@ -165,6 +205,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A, B, C and D lie inside straight segments of a graph. For each unit to the right, the graph falls 2 units at A, rises 7 at B, falls 5 at C and stays level at D. At which point is the rate of change least?",
         choices: ["A", "B", "C", "D"],
         answer: "C",
+        choiceChecks: {
+          A: "Which signed rate lies farther left on the number line, −2 or −5?",
+          B: "How does the sign of a rise compare with the sign of each fall?",
+          D: "Where is the rate of a level segment relative to the rates of falling segments?",
+        },
         explanation:
           "The slopes at A, B, C and D are −2, 7, −5 and 0. The least is −5 at C. The steep rise at B has a positive rate.",
       },
@@ -186,6 +231,10 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "P, Q and R lie inside straight segments of a graph. Moving right, the segment at P falls 9 units in 6 horizontal units. At Q it falls 6 in 2 horizontal units. At R it rises 1 in 4 horizontal units. Which point has the least rate of change?",
         choices: ["P", "Q", "R"],
         answer: "Q",
+        choiceChecks: {
+          P: "Compare a fall of 9 over 6 units with a fall of 6 over 2. Which falls more per unit?",
+          R: "How does the slope of a rising segment compare with either falling slope?",
+        },
         explanation:
           "The slopes are −9/6 = −1.5 at P, −6/2 = −3 at Q and 1/4 at R. The rate at Q is the least, even though the total fall is greater at P.",
       },
@@ -198,6 +247,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A, B and C lie inside straight segments of a graph. For each unit to the right, the graph falls 1 unit at A, rises 3 at B and falls 4 at C. Order the points by rate of change from least to greatest.",
         choices: ["A, C, B", "C, A, B", "B, A, C", "A, B, C"],
         answer: "C, A, B",
+        choiceChecks: {
+          "A, C, B": "Which signed change is smaller, a fall of 1 or a fall of 4 per unit?",
+          "B, A, C": "Is a rise of 3 the least or the greatest signed change?",
+          "A, B, C": "Which side of zero contains a fall of 4 per unit?",
+        },
         explanation:
           "The steepest fall gives the least rate, −4 at C. Next comes −1 at A. The positive rate of 3 at B is greatest.",
       },
@@ -220,6 +274,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "P, Q and R lie inside straight segments of a graph. Moving right, the graph at P rises 4 units in 2 horizontal units. At Q it is level. At R it rises 6 units in 4 horizontal units. Order the points by rate of change from least to greatest.",
         choices: ["Q, P, R", "P, R, Q", "R, Q, P", "Q, R, P"],
         answer: "Q, R, P",
+        choiceChecks: {
+          "Q, P, R": "Compare 4/2 with 6/4. Which rise per unit is smaller?",
+          "P, R, Q": "Where does the slope of a level segment belong among two positive slopes?",
+          "R, Q, P": "Is a rise of 6 over 4 units less than the rate on a horizontal segment?",
+        },
         explanation:
           "The slope at Q is 0. The slope at R is 6/4 = 1.5. The slope at P is 4/2 = 2. Compare these rates even though the total rise at R is larger.",
       },
@@ -232,6 +291,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "For −6 ≤ x ≤ 8, let f(x) = 12 + 6x − x². Which interval has a negative average rate of change on every subinterval of positive length?",
         choices: ["[−6, 0]", "[0, 3]", "[3, 8]", "[1, 5]"],
         answer: "[3, 8]",
+        choiceChecks: {
+          "[−6, 0]": "Compare f(−6) with f(−5). What is the sign of their change as x increases?",
+          "[0, 3]": "From x = 0 to x = 1, how do the terms 6x and −x² change the output?",
+          "[1, 5]": "Check f(1) and f(5). Is the rate over that full interval strictly negative?",
+        },
         explanation:
           "The graph opens down. The vertex occurs at x = −6/(−2) = 3. The graph falls from x = 3 to x = 8. The interval [1, 5] includes part of the rising branch.",
       },
@@ -256,6 +320,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "For −7 ≤ t ≤ 5, let h(t) = 9 − 8t − 2t². Which interval has a negative average rate of change on every subinterval of positive length?",
         choices: ["[−7, −2]", "[−2, 5]", "[−5, 1]", "[−6, −3]"],
         answer: "[−2, 5]",
+        choiceChecks: {
+          "[−7, −2]": "What is the sign of h(−6) − h(−7)?",
+          "[−5, 1]":
+            "Compare two shorter intervals on either side of the vertex. Does the direction stay the same?",
+          "[−6, −3]": "Compute h(−4) and h(−3). Which value is greater?",
+        },
         explanation:
           "The vertex occurs at t = 8/(−4) = −2. The graph opens down and falls to the right of the vertex. Every pair of increasing inputs in [−2, 5] gives decreasing outputs.",
       },
@@ -272,6 +342,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Total volume in both tanks",
         ],
         answer: "Volume in the original tank",
+        choiceChecks: {
+          "Volume in the receiving tank":
+            "Track the receiving tank during the transfer. Does water enter it or leave it?",
+          "Total volume in both tanks":
+            "How does a transfer of 4 liters change the sum of the two volumes?",
+        },
         explanation:
           "Each minute the original tank loses 4 liters. Its rate is −4 liters per minute. The receiving tank gains water. The total volume stays constant.",
       },
@@ -309,6 +385,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "x = distance from the gate, y = time elapsed",
         ],
         answer: "x = distance from the gate, y = distance to the wall",
+        choiceChecks: {
+          "x = time elapsed, y = speed":
+            "How much does the speed change over any part of the trip?",
+          "x = time elapsed, y = distance from the gate":
+            "As time passes, is the cart nearer to or farther from the gate?",
+          "x = distance from the gate, y = time elapsed":
+            "When the cart travels farther from the gate, what happens to the elapsed time?",
+        },
         explanation:
           "For each meter the cart moves away from the gate, the distance to the wall falls by one meter. These distances add to the fixed track length.",
       },
@@ -322,6 +406,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Join (0, 6), (4, 2), (6, −4) and (10, 4) in order with straight segments. Label the points at x = 1, 5 and 8 as A, B and C, respectively. Which point has the least rate of change? Order the rates from least to greatest.",
         choices: ["A, B, C", "B, C, A", "B, A, C", "C, A, B"],
         answer: "B, A, C",
+        choiceChecks: {
+          "A, B, C":
+            "Compare the drops per horizontal unit on the segments containing A and B. Which is steeper?",
+          "B, C, A":
+            "Which segment rises as x increases, the one containing C or the one containing A?",
+          "C, A, B":
+            "Calculate the change from −4 to 4. Where does its sign place C relative to the falling segments?",
+        },
         explanation:
           "Each point lies inside a segment. The slopes are −4/4 = −1 at A, −6/2 = −3 at B and 8/4 = 2 at C. The least rate is −3 at B. Then come A and C.",
       },
@@ -346,6 +438,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Graph consecutive segments through (0, −6), (2, −6), (6, 6) and (10, −2). Label the points at x = 1, 4 and 8 as P, Q and R. Identify the least rate and rank all three from least to greatest.",
         choices: ["P, R, Q", "R, P, Q", "Q, P, R", "R, Q, P"],
         answer: "R, P, Q",
+        choiceChecks: {
+          "P, R, Q":
+            "Compare the horizontal segment at P with the segment from (6, 6) to (10, −2). Which slope is smaller?",
+          "Q, P, R": "At Q, does the graph rise or fall as x moves from 2 to 6?",
+          "R, Q, P":
+            "Compare the rise per unit on the first two segments. Which of P and Q has the greater slope?",
+        },
         explanation:
           "The graph is horizontal at P, so the rate is 0. At Q it is 12/4 = 3. At R it is −8/4 = −2. R has the least slope even though P has the lowest height.",
       },
@@ -360,6 +459,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "At inputs 1, 3, 5 and 7, the outputs are 8, 6, 12 and 26 in order. Which model fits all four points exactly?",
         choices: ["Linear", "Neither linear nor quadratic", "Quadratic of degree 2"],
         answer: "Quadratic of degree 2",
+        choiceChecks: {
+          Linear: "Do the first two equal input steps give the same output change?",
+          "Neither linear nor quadratic":
+            "Subtract consecutive output changes. What pattern do the second differences show?",
+        },
         explanation:
           "Each input interval has width 2. The rates are −2/2, 6/2 and 14/2, or −1, 3 and 7. Each rate increases by 4. This constant nonzero change gives a quadratic pattern.",
       },
@@ -392,6 +496,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "At inputs 0, 1, 4 and 9, the outputs are 23, 21, 15 and 5 in order. Which model fits all four points exactly?",
         choices: ["Neither linear nor quadratic", "Quadratic of degree 2", "Linear"],
         answer: "Linear",
+        choiceChecks: {
+          "Neither linear nor quadratic":
+            "The input steps are 1, 3 and 5. How do the output changes compare after division by each step?",
+          "Quadratic of degree 2":
+            "Compare the three secant slopes. Does the slope change as a degree 2 model would require?",
+        },
         explanation:
           "The changes in output are −2, −6 and −10. Divide by the widths 1, 3 and 5. Each rate is −2. The line y = 23 − 2x fits all four points.",
       },
@@ -409,6 +519,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Neither because all rates have the same sign",
         ],
         answer: "Concave up because the rates increase",
+        choiceChecks: {
+          "Concave down because all rates are negative":
+            "Does a negative slope tell you whether the next slope is steeper or flatter?",
+          "Concave down because the rates decrease":
+            "Compare (19 − 31)/2 with (11 − 19)/2. Which rate is greater?",
+          "Neither because all rates have the same sign":
+            "Can three rates have the same sign but different values?",
+        },
         explanation:
           "The average rates are −12/2 = −6, −8/2 = −4 and −4/2 = −2. The rates increase toward zero. The quadratic graph is concave up even while the outputs fall.",
       },
@@ -438,6 +556,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Concave down because the rates decrease",
         ],
         answer: "Concave down because the rates decrease",
+        choiceChecks: {
+          "Concave up because all rates are positive":
+            "How can a graph keep rising while the size of each rise changes?",
+          "Concave up because the rates increase":
+            "Compare the rises from −5 to 10 and from 10 to 19 over equal steps. Which is larger?",
+          "Neither because the outputs stay in increasing order":
+            "How much does the output increase over each of the three intervals?",
+        },
         explanation:
           "The average rates are 15/3 = 5, 9/3 = 3 and 3/3 = 1. The rates decrease. The quadratic graph is concave down even while the outputs rise.",
       },
@@ -452,6 +578,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "For p(x) = 6x⁵ + 9x² − 4x⁴ − 6x⁵ + 7, what are the degree and the leading coefficient, in that order?",
         choices: ["5 and 6", "4 and −4", "4 and 4", "2 and 9"],
         answer: "4 and −4",
+        choiceChecks: {
+          "5 and 6": "What remains when you combine the two x⁵ terms?",
+          "4 and 4": "Which sign belongs to the coefficient of x⁴?",
+          "2 and 9": "Compare the exponents in 9x² and −4x⁴. Which term has higher degree?",
+        },
         explanation:
           "The two fifth powers cancel. In standard form, p(x) = −4x⁴ + 9x² + 7. The highest remaining power is 4. Its coefficient is −4.",
       },
@@ -475,6 +606,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "For q(x) = 11 − 2x⁵ + 3x⁶ + 9x⁵ − 3x⁶, what are the degree and the leading coefficient, in that order?",
         choices: ["6 and 3", "5 and 9", "5 and 7", "5 and −2"],
         answer: "5 and 7",
+        choiceChecks: {
+          "6 and 3": "What is the coefficient of x⁶ after you combine 3x⁶ and −3x⁶?",
+          "5 and 9": "Which term must you combine with 9x⁵ before reading its coefficient?",
+          "5 and −2": "What is the sum of the coefficients of all terms of degree 5?",
+        },
         explanation:
           "The sixth powers cancel. The coefficient of x⁵ is −2 + 9 = 7. Thus q(x) = 7x⁵ + 11 has degree 5.",
       },
@@ -491,6 +627,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Left up and right down.",
         ],
         answer: "Left up and right down.",
+        choiceChecks: {
+          "Both go up.":
+            "For large positive x, what sign does the term with the highest exponent have?",
+          "Both go down.":
+            "For large negative x, what sign does x⁷ have before multiplication by −5?",
+          "Left down and right up.":
+            "How does the factor −5 affect the two ends of the graph of x⁷?",
+        },
         explanation:
           "The term −5x⁷ controls both ends. A large negative input gives a large positive output. A large positive input gives a large negative output.",
       },
@@ -519,6 +663,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Left down and right up.",
         ],
         answer: "Both go down.",
+        choiceChecks: {
+          "Left up and right down.":
+            "Compare (−10)⁸ with 10⁸. Can an even leading power give opposite signs?",
+          "Both go up.":
+            "Which sign does the leading coefficient give to the term −2x⁸ when x is large?",
+          "Left down and right up.":
+            "Which grows faster in magnitude as x increases, 16x⁵ or −2x⁸?",
+        },
         explanation:
           "The leading term is −2x⁸. The eighth power is positive for large inputs of either sign. The negative coefficient sends both ends down.",
       },
@@ -531,6 +683,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Both ends of a polynomial graph rise without bound. Its only turning points are (−3, −2), (0, 6) and (4, −5). Which inputs give the relative maximum and the absolute minimum, in that order?",
         choices: ["0 and −3", "6 and −5", "0 and 4", "4 and 0"],
         answer: "0 and 4",
+        choiceChecks: {
+          "0 and −3": "Compare the heights −2 and −5. Which turning point is lower?",
+          "6 and −5": "Which coordinate of each turning point gives the requested input?",
+          "4 and 0":
+            "At x = 4, does the graph turn from rising to falling or from falling to rising?",
+        },
         explanation:
           "The peak is at x = 0. The lower valley has height −5 at x = 4. Use the input at each point.",
       },
@@ -554,6 +712,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Both ends of a polynomial graph fall without bound. Its only turning points are (−4, 9), (1, −3) and (3, 5). Which inputs give the relative minimum and the absolute maximum, in that order?",
         choices: ["1 and −4", "1 and 3", "−3 and 9", "−4 and 1"],
         answer: "1 and −4",
+        choiceChecks: {
+          "1 and 3": "Compare the peak heights at x = −4 and x = 3. Which peak is higher?",
+          "−3 and 9": "In the pair (1, −3), which number tells where the minimum occurs?",
+          "−4 and 1": "Both ends point down. At x = −4, does the graph turn at a peak or a valley?",
+        },
         explanation:
           "The valley occurs at x = 1. Compare the peak heights 9 and 5. The greater height occurs at x = −4.",
       },
@@ -571,6 +734,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Negative and decreasing",
         ],
         answer: "Positive and decreasing",
+        choiceChecks: {
+          "Positive and increasing":
+            "As a rising graph flattens, do equal steps to the right give larger or smaller rises?",
+          "Negative and increasing":
+            "What sign does the rise over a positive horizontal step have?",
+          "Negative and decreasing":
+            "Can a graph have a negative slope while its output rises from left to right?",
+        },
         explanation:
           "The graph rises, so its slope is positive. It gets less steep, so its positive slope decreases toward zero.",
       },
@@ -600,6 +771,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Negative and increasing",
         ],
         answer: "Negative and increasing",
+        choiceChecks: {
+          "Positive and decreasing":
+            "Check the direction of the graph first. What sign does a fall give the slope?",
+          "Negative and decreasing":
+            "As a negative slope moves closer to zero, which way does it move on a number line?",
+          "Positive and increasing":
+            "Take a positive step in x. Is the corresponding change in y above or below zero?",
+        },
         explanation:
           "The slope is negative because the graph falls. As the graph gets less steep, the slope moves closer to zero. A change from −6 to −2 is an increase.",
       },
@@ -617,6 +796,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Positive and increasing",
         ],
         answer: "Negative and decreasing",
+        choiceChecks: {
+          "Positive and decreasing":
+            "When the graph falls, is the change in y positive or negative for a step to the right?",
+          "Negative and increasing":
+            "Compare slopes of −1 and −3. Which describes a steeper fall, and which is smaller?",
+          "Positive and increasing":
+            "Sketch two downward segments, the second steeper. What are the signs of both slopes?",
+        },
         explanation:
           "The graph falls, so the rate is negative. As the descent gets steeper, the slope becomes more negative. For example, a change from −2 to −6 is a decrease.",
       },
@@ -645,6 +832,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Positive and decreasing",
         ],
         answer: "Positive and decreasing",
+        choiceChecks: {
+          "Negative and decreasing":
+            "Does the position below the x-axis tell you the sign of the output or of the slope?",
+          "Positive and increasing":
+            "What happens to the size of a positive slope as it approaches zero?",
+          "Negative and increasing":
+            "Take a step right on this rising graph. How does the new height compare with the old one?",
+        },
         explanation:
           "The output is negative, but the graph rises. Its slope is positive. A positive slope that approaches zero decreases.",
       },
@@ -664,6 +859,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "−5 crosses (3), 6 touches (2)",
         ],
         answer: "−5 crosses (3), 2 touches (2)",
+        choiceChecks: {
+          "−5 touches (3), 2 crosses (2)":
+            "Which power changes sign across its zero, an odd power or an even power?",
+          "−5 crosses (2), 2 touches (3)":
+            "Read the exponent on the factor that vanishes at x = −5. Which multiplicity goes with that zero?",
+          "−5 crosses (3), 6 touches (2)": "Substitute x = 6 into 3x − 6. Does the factor vanish?",
+        },
         explanation:
           "The factor x² + 1 is always positive. The odd power at −5 makes the graph cross the axis. The even power at 2 makes it touch and turn.",
       },
@@ -691,6 +893,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "−3 touches (4), 4 crosses (5)",
         ],
         answer: "−3 crosses (5), 4 touches (4)",
+        choiceChecks: {
+          "−6 crosses (5), 4 touches (4)": "What value of x makes 2x + 6 equal to zero?",
+          "−3 touches (5), 4 crosses (4)":
+            "Check the sign of (2x + 6)⁵ on each side of its zero. Does the sign change?",
+          "−3 touches (4), 4 crosses (5)": "Which exponent belongs to the factor x − 4?",
+        },
         explanation:
           "Only the first two factors have real zeros. The graph crosses at −3 with odd multiplicity 5. It touches and turns at 4 with even multiplicity 4.",
       },
@@ -703,6 +911,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A nonzero polynomial with real coefficients has a triple zero at 2 and a zero at −1 + 4i. What is its least possible degree?",
         choices: ["2", "3", "4", "5"],
         answer: "5",
+        choiceChecks: {
+          "2": "How many linear factors does the triple zero alone require?",
+          "3": "After accounting for the triple zero, what factors must represent the nonreal roots?",
+          "4": "Which conjugate must accompany −1 + 4i for the coefficients to be real?",
+        },
         explanation:
           "Real coefficients require the conjugate −1 − 4i. The triple zero and this pair give degree 3 + 2 = 5. The product (x − 2)³[(x + 1)² + 16] works.",
       },
@@ -726,6 +939,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A nonzero polynomial with real coefficients has a double zero at −2. It also has zeros at 2 + i and 3i. What is its least possible degree?",
         choices: ["6", "4", "5", "8"],
         answer: "6",
+        choiceChecks: {
+          "4": "Write the conjugates of both nonreal zeros. How many distinct nonreal factors must you count?",
+          "5": "Does the pure imaginary zero 3i also need a conjugate?",
+          "8": "Which zeros must repeat, and which can occur just once in a polynomial of least degree?",
+        },
         explanation:
           "Include 2 − i and −3i. The double zero and two pairs give 2 + 2 + 2 = 6. The product (x + 2)²[(x − 2)² + 1](x² + 9) works.",
       },
@@ -738,6 +956,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Use a sign chart to solve (x + 5)(x − 2)(x − 7) > 0. Which intervals form the solution?",
         choices: ["(−5, 2) ∪ (7, ∞)", "(−∞, −5) ∪ (2, 7)", "[−5, 2] ∪ [7, ∞)", "(−5, 7)"],
         answer: "(−5, 2) ∪ (7, ∞)",
+        choiceChecks: {
+          "(−∞, −5) ∪ (2, 7)":
+            "Test x = 0 in the product. Is its sign consistent with excluding that point?",
+          "[−5, 2] ∪ [7, ∞)":
+            "What is the product at an endpoint, and does it satisfy a strict inequality?",
+          "(−5, 7)": "Compare the signs at x = 1 and x = 3. What happens as x passes through 2?",
+        },
         explanation:
           "The zeros are −5, 2 and 7. Test −6, 0, 3 and 8. The signs in order are −, +, − and +. Select the positive intervals. Exclude the zeros.",
       },
@@ -759,6 +984,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Use a sign chart to solve (x − 4)²(x + 2) ≤ 0. What is the complete solution?",
         choices: ["[−2, 4]", "(−∞, −2]", "(−∞, 4]", "(−∞, −2] ∪ {4}"],
         answer: "(−∞, −2] ∪ {4}",
+        choiceChecks: {
+          "[−2, 4]":
+            "Test x = 0. Does the product satisfy the inequality inside the proposed interval?",
+          "(−∞, −2]":
+            "What value does the product have at x = 4, and does the inequality allow equality?",
+          "(−∞, 4]":
+            "Check the product just to the left of 4. Does the squared factor change sign at 4?",
+        },
         explanation:
           "The zeros are −2 and 4. The square is positive on each open interval. The product is negative left of −2 and positive on both sides of 4 near that zero. Include both zeros because equality is allowed.",
       },
@@ -778,6 +1011,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Left −∞, right −∞",
         ],
         answer: "Left −∞, right +∞",
+        choiceChecks: {
+          "Left +∞, right −∞": "Which arrow corresponds to x approaching negative infinity?",
+          "Left +∞, right +∞":
+            "Follow the left arrow farther left. Does its vertical coordinate rise or fall?",
+          "Left −∞, right −∞": "Which way does the right arrow move vertically as x increases?",
+        },
         explanation:
           "Follow each arrow away from the center. As x → −∞, the output falls to −∞. As x → +∞, the output rises to +∞.",
       },
@@ -806,6 +1045,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Left −∞, right −∞",
         ],
         answer: "Left −∞, right −∞",
+        choiceChecks: {
+          "Left −∞, right +∞":
+            "For the arrow pointing down and right, which coordinate increases and which decreases?",
+          "Left +∞, right −∞": "When x decreases along the left arrow, what happens to the output?",
+          "Left +∞, right +∞":
+            "Can both outputs grow without bound above if both arrows point downward?",
+        },
         explanation: "Both arrows point down. The output approaches −∞ in both input directions.",
       },
     },
@@ -824,6 +1070,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "y = 0 and y = 2",
         ],
         answer: "y = 0 and y = 2x + 3",
+        choiceChecks: {
+          "y = 2 and y = 2x + 3":
+            "Combine the cubic terms in A. What is the remaining numerator degree?",
+          "y = 0 and y = 2x + 5":
+            "Multiply (x + 1)(2x + 5). Does its linear term match the numerator of B?",
+          "y = 0 and y = 2":
+            "Compare the degrees in B. Does division give a constant or a linear quotient?",
+        },
         explanation:
           "The cubic terms in the first numerator cancel. Its degree is 2, less than 3, so A approaches 0. Division gives B(x) = 2x + 3 − 2/(x + 1). The fraction approaches 0.",
       },
@@ -851,6 +1105,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "y = 6 and y = x − 4",
         ],
         answer: "y = 3 and y = x − 4",
+        choiceChecks: {
+          "y = 3 and y = x − 6":
+            "Multiply (x − 2)(x − 6). What linear term would this produce in the numerator of D?",
+          "y = 0 and y = x − 4":
+            "After the cubic terms cancel in C, how do the degrees of its numerator and denominator compare?",
+          "y = 6 and y = x − 4": "What coefficient of x² appears in the denominator of C?",
+        },
         explanation:
           "The numerator of C becomes 6x² + 1. Equal degrees give the limit 6/2 = 3. Division gives D(x) = x − 4 + 1/(x − 2). The fraction approaches 0.",
       },
@@ -869,6 +1130,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "(−∞, −2) ∪ (−2, 1] ∪ {3}",
         ],
         answer: "(−∞, −2) ∪ (−2, 1) ∪ {3}",
+        choiceChecks: {
+          "(−∞, 1) ∪ {3}":
+            "At x = −2, what is the value of the original denominator before cancellation?",
+          "(−∞, −2) ∪ (−2, 1)": "When x = 3, is the fraction zero, undefined or nonzero?",
+          "(−∞, −2) ∪ (−2, 1] ∪ {3}": "What happens to the denominator at x = 1?",
+        },
         explanation:
           "Exclude −2 and 1 before canceling x + 2. The quotient (x − 3)²/(x − 1) is negative below 1 except at the hole. It is positive on both sides of 3 near that point. Include 3 alone above 1 because the quotient equals zero there.",
       },
@@ -905,6 +1172,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "{−4} ∪ (−1, 6) ∪ (6, ∞)",
         ],
         answer: "{−4} ∪ (−1, 6) ∪ (6, ∞)",
+        choiceChecks: {
+          "{−4} ∪ (−1, ∞)":
+            "Substitute x = 6 before cancellation. Is the original fraction defined there?",
+          "(−1, 6) ∪ (6, ∞)":
+            "At x = −4, what happens to the numerator and the denominator separately?",
+          "[−4, −1) ∪ (−1, 6) ∪ (6, ∞)":
+            "Try x = −3 between −4 and −1. What sign does the fraction have?",
+        },
         explanation:
           "Exclude −1 and 6. After cancellation, (x + 4)²/(x + 1) is positive above −1 except at the hole. It is negative on both sides of −4 near that point. Include −4 because the numerator is zero there and the denominator is nonzero.",
       },
@@ -924,6 +1199,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "12/(x + 2)",
         ],
         answer: "12(x − 4)/[(x − 4)(x + 2)]",
+        choiceChecks: {
+          "2(x − 4)/[(x − 4)(x + 2)]":
+            "After canceling x − 4, what value does the simpler expression approach as x approaches 4?",
+          "12(x + 2)/[(x − 4)(x + 2)]":
+            "Which factor cancels, and which zero of the denominator remains a vertical asymptote?",
+          "12/(x + 2)": "Is the original expression defined at x = 4? What would a hole require?",
+        },
         explanation:
           "Cancel x − 4 but keep 4 excluded. The reduced rule 12/(x + 2) gives height 12/6 = 2 at 4. Its denominator vanishes at −2. Its value approaches 0 at both ends.",
       },
@@ -959,6 +1241,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "−15/(x − 4)",
         ],
         answer: "−15(x + 1)/[(x + 1)(x − 4)]",
+        choiceChecks: {
+          "15(x + 1)/[(x + 1)(x − 4)]":
+            "What sign does 15/(−1 − 4) have? Does it match the required limiting height?",
+          "−15(x − 4)/[(x + 1)(x − 4)]": "Which factor must cancel to give a hole at x = −1?",
+          "−15/(x − 4)": "Does the denominator of this rule exclude x = −1?",
+        },
         explanation:
           "Cancel x + 1 and keep −1 excluded. The reduced rule −15/(x − 4) gives the missing height −15/(−5) = 3. The vertical asymptote is x = 4. The rule approaches 0 at both ends.",
       },
@@ -973,6 +1261,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "At x = 0, 1, 2 the observed values are 3, 6, 11. Compare L(x) = 4x + 1 and Q(x) = x² + 2x + 4. Which model has the smaller maximum absolute error? Give its signed residuals in input order.",
         choices: ["Q with 1, 1, 1", "L with 2, 1, 2", "L with −2, −1, −2", "Q with −1, −1, −1"],
         answer: "Q with −1, −1, −1",
+        choiceChecks: {
+          "Q with 1, 1, 1":
+            "At x = 0, subtract Q(0) from the observation. What sign does the residual have?",
+          "L with 2, 1, 2":
+            "Compare the largest absolute residual for L with the largest for Q. Which model stays closer?",
+          "L with −2, −1, −2":
+            "At x = 0, which is larger, the observation or L(0)? What sign should the residual have?",
+        },
         explanation:
           "Subtract each prediction from its observation. L gives residuals 2, 1, 2. Q gives −1, −1, −1. Q has the smaller maximum absolute error, 1 instead of 2. It overestimates each value by 1.",
       },
@@ -997,6 +1293,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "At x = 0, 1, 2 the observations are 2, 7, 11. Compare L(x) = 4x + 3 and Q(x) = x² + 2x + 2. Which model has the smaller maximum absolute error? Give its signed residuals in input order.",
         choices: ["Q with 0, 2, 1", "L with −1, 0, 0", "L with 1, 0, 0", "Q with 0, −2, −1"],
         answer: "L with −1, 0, 0",
+        choiceChecks: {
+          "Q with 0, 2, 1":
+            "Compare the error of Q at x = 1 with the largest absolute error of L. Which is smaller?",
+          "L with 1, 0, 0":
+            "What sign do you get when you subtract L(0) from the observed value 2?",
+          "Q with 0, −2, −1":
+            "At x = 1, how does the observation 7 compare with Q(1)? Which value comes first in the subtraction?",
+        },
         explanation:
           "L predicts 3, 7, 11. Its residuals are −1, 0, 0. Q predicts 2, 5, 10. Its residuals are 0, 2, 1. The largest absolute errors are 1 for L and 2 for Q.",
       },
@@ -1016,6 +1320,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "√(49 − 5t), 0 ≤ t ≤ 9.8, 9 m",
         ],
         answer: "√(49 − 5t), 0 ≤ t ≤ 9.8, 3 m",
+        choiceChecks: {
+          "√(49 − 5t), t ≥ 0, 3 m":
+            "What area does the rule give at t = 10? Can a square have that area?",
+          "49 − 5√t, 0 ≤ t ≤ 9.8, (49 − 5√8) m":
+            "Which quantity goes under the square root, the time or the whole area expression?",
+          "√(49 − 5t), 0 ≤ t ≤ 9.8, 9 m":
+            "At 8 seconds, does 9 measure the area in square meters or a side in meters?",
+        },
         explanation:
           "Apply the square root to the area. The area stays nonnegative from t = 0 to t = 49/5 = 9.8. At 8 s the area is 9 m², so the side length is 3 m.",
       },
@@ -1048,6 +1360,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "12/(40 − 4t), 0 ≤ t < 10, 0.75",
         ],
         answer: "12/√(40 − 4t), 0 ≤ t < 10, 3",
+        choiceChecks: {
+          "12/√(40 − 4t), 0 ≤ t ≤ 10, 3": "At t = 10, what is the denominator of the display rule?",
+          "12/√(40 − 4t), 0 ≤ t ≤ 12, 3":
+            "At t = 12, is the quantity under the square root nonnegative?",
+          "12/(40 − 4t), 0 ≤ t < 10, 0.75":
+            "Does the display divide 12 by the sensor value or by its square root?",
+        },
         explanation:
           "Use the entire reading as the input to D. A square root in the denominator requires 40 − 4t > 0. Intersect t < 10 with the recording interval to get 0 ≤ t < 10. At 6 seconds the reading is 16. The display gives 12/√16 = 3.",
       },
@@ -1067,6 +1386,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "(1, 0) and (9, 1), x = 0, all real x",
         ],
         answer: "(1, 0) and (9, 1), x = 0, x > 0",
+        choiceChecks: {
+          "(0, 1) and (1, 9), x = 0, x > 0":
+            "Reflect (0, 1) across y = x. Which coordinate becomes the new input?",
+          "(1, 0) and (9, 1), y = 0, x > 0":
+            "What happens to the horizontal line y = 0 when you reflect it across y = x?",
+          "(1, 0) and (9, 1), x = 0, all real x":
+            "Could x = −1 be an inverse input? Can 9 raised to a real power equal −1?",
+        },
         explanation:
           "Exchange the coordinates. The point (0, 1) becomes (1, 0). The four reflected points in order are (1/9, −1), (1, 0), (9, 1) and (81, 2). The asymptote y = 0 becomes x = 0. All exponential outputs are positive, so the inverse has domain x > 0. Its graph is increasing and concave down.",
       },
@@ -1094,6 +1421,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "(1, 0) and (10, 1), x = 0, all real x",
         ],
         answer: "(1, 0) and (10, 1), x = 0, x > 0",
+        choiceChecks: {
+          "(0, 1) and (1, 10), x = 0, x > 0":
+            "After reflection, which coordinate of (1, 10) gives the new horizontal position?",
+          "(1, 0) and (10, 1), y = 0, x > 0":
+            "Reflect two points on the line y = 0. Which coordinate stays constant after reflection?",
+          "(1, 0) and (10, 1), x = 0, all real x":
+            "Which outputs of the original exponential become possible inputs of the inverse?",
+        },
         explanation:
           "Exchange the coordinates. The point (0, 1) becomes (1, 0). The four reflected points in order are (1/10, −1), (1, 0), (10, 1) and (100, 2). The asymptote y = 0 becomes x = 0. All exponential outputs are positive, so the inverse has domain x > 0. Its graph is increasing and concave down.",
       },
@@ -1113,6 +1448,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "−2, 0, 2. Increasing. Asymptotes ±π/5. Period 2π/5.",
         ],
         answer: "−1, 1, 3. Increasing. Asymptotes ±π/5. Period 2π/5.",
+        choiceChecks: {
+          "−1, 1, 3. Increasing. Asymptotes ±π/2. Period π.":
+            "At which values of θ does the inner angle 5θ/2 first reach a vertical ray on either side of zero?",
+          "3, 1, −1. Decreasing. Asymptotes ±π/5. Period 2π/5.":
+            "Compare the unit circle slopes at inner angles −π/4 and π/4. Does multiplying by 2 reverse their order?",
+          "−2, 0, 2. Increasing. Asymptotes ±π/5. Period 2π/5.":
+            "At θ = 0, what effect does the final +1 have on the output?",
+        },
         explanation:
           "The angles 5θ/2 are −π/4, 0 and π/4. Divide the vertical coordinate by the horizontal coordinate. The slopes are −1, 0 and 1. Double each slope and add 1. The branch increases through (0, 1). At angles ±π/2 the horizontal coordinate is zero, so y/x is undefined. Solve 5θ/2 = ±π/2 to get θ = ±π/5. A half turn repeats the slopes after a change of 2π/5 in θ.",
       },
@@ -1142,6 +1485,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "−1, −2, −3. Decreasing. Asymptotes ±5π/2. Period 5π.",
         ],
         answer: "−1, −2, −3. Decreasing. Asymptotes ±5π/2. Period 5π.",
+        choiceChecks: {
+          "−3, −2, −1. Increasing. Asymptotes ±5π/2. Period 5π.":
+            "How does the minus sign before tangent affect the order of the three outputs?",
+          "−1, −2, −3. Decreasing. Asymptotes ±5π. Period 10π.":
+            "Which two values of θ nearest zero make cos(θ/5) vanish? How far apart are they?",
+          "3, 2, 1. Decreasing. Asymptotes ±5π/2. Period 5π.":
+            "At θ = 0, which term remains after you evaluate the tangent?",
+        },
         explanation:
           "The angles θ/5 are −π/4, 0 and π/4. The unit circle slopes y/x are −1, 0 and 1. Reverse each sign and subtract 2. The branch decreases through (0, −2). At angles ±π/2 the ray is vertical, so y/x is undefined. Solve θ/5 = ±π/2 to get θ = ±5π/2. Each half turn in the argument takes 5π radians in θ.",
       },
@@ -1156,6 +1507,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A particle has x(t) = (t − 4)² and y(t) = 2t + 1 in meters. From 2 s to 6 s, find the average horizontal and vertical rates in m/s, then the slope through the two positions.",
         choices: ["0, 2, 0", "0, 8, undefined", "0, 2, undefined", "2, 0, 0"],
         answer: "0, 2, undefined",
+        choiceChecks: {
+          "0, 2, 0":
+            "If the two x-coordinates agree, what happens to the denominator of the secant slope?",
+          "0, 8, undefined": "Is 8 the vertical change over four seconds or the change per second?",
+          "2, 0, 0": "Compare x(2) with x(6). Which entry should record the horizontal rate?",
+        },
         explanation:
           "The positions are (4, 5) and (4, 13). In 4 s the average rates are 0/4 = 0 m/s and 8/4 = 2 m/s. The secant is vertical, so its slope is undefined.",
       },
@@ -1179,6 +1536,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A moving point has x(t) = t² − 3t and y(t) = 10 − 9t in meters. From 2 s to 4 s, find the average horizontal and vertical rates in m/s, then the slope through the two positions.",
         choices: ["6, −18, −3", "3, −9, −1/3", "3, −9, −3", "3, 9, 3"],
         answer: "3, −9, −3",
+        choiceChecks: {
+          "6, −18, −3":
+            "How long does the motion from t = 2 to t = 4 take? How does that affect each rate?",
+          "3, −9, −1/3":
+            "For a graph of y against x, which change belongs in the numerator of the slope?",
+          "3, 9, 3": "What is the sign of y(4) − y(2) for y(t) = 10 − 9t?",
+        },
         explanation:
           "The positions are (−2, −8) and (4, −26). Divide each change by 2 s. The rates are 6/2 = 3 m/s and −18/2 = −9 m/s. The slope is −18/6 = −3.",
       },
@@ -1192,6 +1556,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A point has coordinates x(t) = t² − 9t and y(t) = 6t + 2 in meters. From t = 2 to t = 4 seconds, find the average x and y rates in m/s and then the secant slope.",
         choices: ["−6, 12, −2", "−3, 6, −1/2", "−3, 6, −2", "3, 6, 2"],
         answer: "−3, 6, −2",
+        choiceChecks: {
+          "−6, 12, −2":
+            "Do −6 and 12 measure total changes or changes per second over this interval?",
+          "−3, 6, −1/2":
+            "A slope measures vertical change per horizontal unit. Which rate should divide the other?",
+          "3, 6, 2": "Compare x(2) and x(4) for x(t) = t² − 9t. Which position is farther left?",
+        },
         explanation:
           "The point moves from (−14, 14) to (−20, 26). Divide each change by 2 seconds. The horizontal rate is −3 m/s and the vertical rate is 6 m/s. The secant slope is 12/(−6) = −2.",
       },
@@ -1220,6 +1591,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A particle has x(t) = t² − 10t and y(t) = 50 − 5t in meters. From 3 to 7 seconds, give its average horizontal and vertical rates in m/s and then its secant slope.",
         choices: ["0, −5, 0", "0, −20, undefined", "−5, 0, 0", "0, −5, undefined"],
         answer: "0, −5, undefined",
+        choiceChecks: {
+          "0, −5, 0":
+            "When the x-coordinates agree but the y-coordinates differ, what kind of secant joins the points?",
+          "0, −20, undefined": "How many seconds does the vertical change of −20 meters cover?",
+          "−5, 0, 0": "Compare x(3) with x(7). Which position change gives the horizontal rate?",
+        },
         explanation:
           "The endpoints are (−21, 35) and (−21, 15). The average rates are 0/4 = 0 m/s and −20/4 = −5 m/s. The endpoints are distinct and have the same x-coordinate. The vertical secant has undefined slope.",
       },
@@ -1238,6 +1615,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "2^(x − 1) − 3, x > −3",
         ],
         answer: "2^(x − 1) − 3, all real x",
+        choiceChecks: {
+          "2^(x + 1) − 3, all real x":
+            "After swapping x and y, how do you undo the 1 added outside the logarithm?",
+          "2^(x − 1) + 3, x > −3": "Once you isolate y + 3, which operation leaves y alone?",
+          "2^(x − 1) − 3, x > −3":
+            "Does the inverse domain come from the original inputs or the original outputs?",
+        },
         explanation:
           "Exchange x and y. Convert x − 1 = log₂(y + 3) to 2^(x − 1) = y + 3. Subtract 3. The inverse accepts every real input and has range y > −3.",
       },
@@ -1259,6 +1643,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Let g(x) = 3^(x − 4) − 2. Which rule and domain describe its inverse?",
         choices: ["log₃(x − 2) − 4, x > 2", "log₃(x + 2) − 4, x > −2", "log₃(x + 2) + 4, x > −2"],
         answer: "log₃(x + 2) + 4, x > −2",
+        choiceChecks: {
+          "log₃(x − 2) − 4, x > 2":
+            "When you exchange x and y, what operation first isolates the power of 3?",
+          "log₃(x + 2) − 4, x > −2":
+            "After taking the logarithm, which operation undoes the subtraction in y − 4?",
+        },
         explanation:
           "Exchange x and y to get x + 2 = 3^(y − 4). Take the logarithm to base 3. Add 4 to obtain y = log₃(x + 2) + 4. The input must exceed −2. The range is all real numbers.",
       },
@@ -1273,6 +1663,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A transition multiplies a column of two nonnegative counts by [[0.5, 0.5], [0.5, 0.5]]. Today the counts are (12, 12). How many past states can give this result in one step?",
         choices: ["Exactly one", "No feasible state", "More than one"],
         answer: "More than one",
+        choiceChecks: {
+          "Exactly one":
+            "Move one count from the first group to the second. How does each row of the product change?",
+          "No feasible state":
+            "Try equal past counts. What value of a makes half of a plus half of a equal 12?",
+        },
         explanation:
           "Both rows give half the total. Any pair of nonnegative counts with sum 24 works. For example, both (24, 0) and (10, 14) give (12, 12). The matrix is singular.",
       },
@@ -1297,6 +1693,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A transition multiplies a column of nonnegative counts by [[1, 0.5], [0, 0.5]]. Today the counts are (3, 7). Which past state could give this result in one step?",
         choices: ["(−4, 14)", "(4, 6)", "No feasible state", "(3, 7)"],
         answer: "No feasible state",
+        choiceChecks: {
+          "(−4, 14)": "Can the first entry be negative when both entries represent counts?",
+          "(4, 6)": "Apply the second row to (4, 6). Does the result match the second count today?",
+          "(3, 7)": "Would applying the transition to today’s pair leave both entries unchanged?",
+        },
         explanation:
           "The second count must have been 14. The first count must then have been 3 − 7 = −4. This unique algebraic solution would require a negative count. No past state is feasible.",
       },
@@ -1312,6 +1713,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Bisect an equilateral triangle of side 2 with an altitude. Use the resulting right triangle to find the unit circle point at π/3. Reflect across the y-axis. What are the sine, cosine and tangent at 2π/3, in that order?",
         choices: ["−√3/2, 1/2, −√3", "√3/2, −1/2, −√3", "1/2, −√3/2, −√3/3", "√3/2, −1/2, √3"],
         answer: "√3/2, −1/2, −√3",
+        choiceChecks: {
+          "−√3/2, 1/2, −√3":
+            "When you reflect a point across the y-axis, which coordinate changes sign?",
+          "1/2, −√3/2, −√3/3":
+            "In the bisected triangle, which leg gives the vertical coordinate at π/3?",
+          "√3/2, −1/2, √3":
+            "If sine and cosine have opposite signs, what sign does their quotient have?",
+        },
         explanation:
           "The half base is 1 and the altitude is √(4 − 1) = √3. Divide both by the hypotenuse 2. Reflection changes (1/2, √3/2) to (−1/2, √3/2). Use y for sine, x for cosine and y/x = −√3 for tangent.",
       },
@@ -1335,6 +1744,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Use an isosceles right triangle with hypotenuse 1 to locate the point at π/4. Rotate it half a turn about the origin. Give the sine, cosine and tangent at 5π/4, in that order.",
         choices: ["√2/2, √2/2, 1", "−√2/2, −√2/2, −1", "−√2/2, √2/2, −1", "−√2/2, −√2/2, 1"],
         answer: "−√2/2, −√2/2, 1",
+        choiceChecks: {
+          "√2/2, √2/2, 1": "How does a half turn change the signs of the two coordinates at π/4?",
+          "−√2/2, −√2/2, −1": "What sign does y/x have when both coordinates are negative?",
+          "−√2/2, √2/2, −1":
+            "After the half turn, is the point to the left or to the right of the y-axis?",
+        },
         explanation:
           "For equal legs of length a, 2a² = 1, so a = √2/2. A half turn makes both coordinates negative. Sine and cosine are each −√2/2. Their quotient is 1.",
       },
@@ -1350,6 +1765,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "For r(θ) = 1 + 3 cos(2θ), use θ from 0 to π/2. Find the average rates of change per radian of r and of distance from the pole, in that order.",
         choices: ["−4/π and −12/π", "−12/π and −4/π", "−12/π and −12/π", "−6 and −2"],
         answer: "−12/π and −4/π",
+        choiceChecks: {
+          "−4/π and −12/π":
+            "Which rate uses the signed endpoint value of r at π/2, and which uses its magnitude?",
+          "−12/π and −12/π":
+            "At θ = π/2, does a negative radius give a negative distance from the pole?",
+          "−6 and −2": "What angle change in radians should divide each total change?",
+        },
         explanation:
           "The cosine changes from 1 to −1 at the endpoints. The signed radius goes from 4 to −2. Distance is |r|, so it goes from 4 to 2. Divide −6 and −2 by π/2 to get −12/π and −4/π per radian.",
       },
@@ -1382,6 +1804,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "For r(θ) = 3 − 4 cos θ, the angle increases from 0 to π/2. Which pair gives the average changes in signed radius and distance from the pole per radian, respectively?",
         choices: ["4/π and 8/π", "8/π and 8/π", "4 and 2", "8/π and 4/π"],
         answer: "8/π and 4/π",
+        choiceChecks: {
+          "4/π and 8/π": "Which quantity keeps the sign of r at θ = 0, the first or the second?",
+          "8/π and 8/π":
+            "At the starting angle, what distance corresponds to the initial signed radius?",
+          "4 and 2":
+            "Do 4 and 2 measure changes over one radian or over the entire angle interval?",
+        },
         explanation:
           "At the endpoints r is −1 and 3, so its change is 4. Distance changes from 1 to 3, a gain of 2. Divide each change by π/2. The rates are 8/π and 4/π per radian.",
       },
@@ -1401,6 +1830,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "[[1, −2], [0, −1]], (−5, −3), (−5, −3)",
         ],
         answer: "[[1, −2], [0, −1]], (−5, −3), (7, −3)",
+        choiceChecks: {
+          "[[1, 2], [0, −1]], (7, −3), (−5, −3)":
+            "For a column vector, which matrix must be next to the vector to apply the reflection first?",
+          "[[1, −2], [0, −1]], (−5, −3), (−5, −3)":
+            "In reverse order, what is the sign of the second coordinate when the shear acts?",
+        },
         explanation:
           "Reflect (x, y) to (x, −y). The second map gives (x − 2y, −y), so the product has rows (1, −2) and (0, −1). The image is (−5, −3). In reverse, (1, 3) goes to (7, 3) and then (7, −3).",
       },
@@ -1429,6 +1864,12 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "[[0, −3], [1, 0]], (−6, −1), (−2, −3)",
         ],
         answer: "[[0, −3], [1, 0]], (−6, −1), (−2, −3)",
+        choiceChecks: {
+          "[[0, −1], [3, 0]], (−2, −3), (−6, −1)":
+            "Trace (1, 0) through the two steps. Does the horizontal stretch act before or after the turn?",
+          "[[0, 3], [−1, 0]], (6, 1), (2, 3)":
+            "Where does a 90° counterclockwise turn send the vector (1, 0)?",
+        },
         explanation:
           "Rotation gives (−y, x). Tripling the first coordinate gives (−3y, x), so the product has rows (0, −3) and (1, 0). This gives (−6, −1). Reversing the order gives (−3, 2) before rotation and (−2, −3) after it.",
       },
