@@ -14,6 +14,60 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `f645646` has 976 skills, 1,155 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
+### Independent work for all 161 core references on 22 December
+
+Open **MAP alignment** in the [teacher report](../../../outputs/hs-curriculum-review.html). Select the course. Search for the code and expand the row. **Independent work** identifies the teacher dashboard and the code. Use this route even if the row has no local test area. If the area is missing, keep the evidence in the course report only.
+
+| Course | Direct skill and objective | Objective to check | Partial skill | Worked example only | No exact skill | Core references | Questions |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| [IM1](../../../apps/integrated-math-1/curriculum/standard-checks.json) | 33 | 9 | 9 | 0 | 7 | 58 | 174 |
+| [IM2](../../../apps/integrated-math-2/curriculum/standard-checks.json) | 30 | 5 | 14 | 2 | 11 | 62 | 186 |
+
+[IM3](../../../apps/integrated-math-3/curriculum/standard-checks.json) adds [41 references](#im3-evidence-for-all-41-core-standards-on-22-december) and 123 questions. The totals count course references. A shared code can occur in more than one course. The 483 questions have distinct prompts. They include 231 new questions for the 77 remaining IM1 and IM2 references. The 16 additional references in MAP alignment have no such indication. The graph and its approval status have not changed.
+
+Use the [teacher procedure](#review-one-student). Keep existing evidence. Choose only the missing parts. A student can attempt the target without remediation. If the student misses one part, use **Check one step** in the key. Test that operation before you assign review. Use **Return after help** after instruction. Require **Independent confirmation** on a separate occasion. Enter the decision on its actual date. A later correction cannot change the earlier decision.
+
+#### The 14 objective matches
+
+The [IM1 notes](../../../apps/integrated-math-1/curriculum/standard-review.json) and [IM2 notes](../../../apps/integrated-math-2/curriculum/standard-review.json) distinguish the school objective from evidence for the whole standard. The numbers in the second column identify the reviewed skill rows. Use the [school objective review](./hs-objective-coverage.csv) to check the wording.
+
+| Course and code | Rows | What the teacher must check |
+|---|---|---|
+| IM1 A-CED.A.3 | 260, 261 | Lesson 7.5 supports graphing. Check the construction of each constraint. Require a reason to accept or reject a choice. |
+| IM1 A-REI.D.10 | 98 | One ordered pair checks one solution. Require an explanation that works for all solutions in both directions. |
+| IM1 F-IF.A.3 | 71 | Check the integer inputs and the rule for each term. Include a recursive rule. An arithmetic graph alone has limited scope. |
+| IM1 F-IF.B.5 | 145, 267 | Check why the graph has intervals or separate points. A realistic regression range covers only one situation. |
+| IM1 F-IF.C.9 | 43 | Require a comparison of two representations on common inputs. Drawing a single graph cannot show this. |
+| IM1 F-LE.A.1c | 266 | Check the same percentage over equal intervals. Growth direction alone gives insufficient information. |
+| IM1 G-CO.D.12 | 485, 487 | The school objectives concern angles, distance and lines. Require actual [constructions](https://www.thecorestandards.org/Math/Content/HSG/CO/). Inspect the arcs or folds. |
+| IM1 S-ID.B.6b | 140, 143 | The objective covers both parts. Inspect the residuals and the judgment about fit. |
+| IM1 S-ID.C.7 | 128 | The fixed fee in Lesson 5.1 prepares students for this task. Use a fitted model to check the rate and the meaning of the intercept. |
+| IM2 F-BF.A.1a | 645 | A transformation alone cannot show model construction. Check a rule that the student builds from a process. |
+| IM2 F-IF.C.8a | 709 | Check what factoring and completing the square reveal about the same situation. |
+| IM2 G-GPE.A.2 | 600 | Lesson 5.8 covers the parabola derivation. The school planner has no matching objective. Keep the derivation as course evidence only. |
+| IM2 S-CP.A.1 | 620 | Lesson 7.2 must show combined events as well as individual subsets. |
+| IM2 S-CP.A.3 | 633 | Compare each conditional probability with the corresponding overall probability. Require a reason for independence or dependence. |
+
+#### Limits on direct matches
+
+Check the scoring criteria for each part. The 63 direct matches identify where to look. They cannot decide mastery from a lesson score.
+
+- **Algebra and functions.** Check model types across the series. Include quadratic and simple rational cases for A-CED.A.1. Check quadratics in IM2 for F-IF.C.7a. Check logarithmic and trigonometric graphs in IM3 for F-IF.C.7e. Provide graphing software for F-BF.B.3. Check the input change separately from the output change. For IM2 A-REI.B.4b, check the method choice and both roots. Use the [complex number supplement](./hs-im2-complex-bridge.md) before requiring nonreal roots.
+- **Geometry.** Check the general argument as well as the drawing. For [coordinate proofs](https://www.thecorestandards.org/Math/Content/HSG/GPE/), ask which result justifies the conclusion. Allow time for IM2 Lesson 2.4 on rectangles, 4.1 on the altitude, 5.5 on tangents and 6.3 on sectors. Check completing the square before asking for a circle center from an expanded equation.
+- **Quantities and statistics.** Check [measurement limits](https://www.thecorestandards.org/Math/Content/HSN/Q/) and graph scales. Give students a calculator or spreadsheet for correlation. Check the sign, size and context of the result. Use the [data questions](https://www.thecorestandards.org/Math/Content/HSS/ID/) to distinguish a curved relationship from a linear trend. Check denominators before inferring an error about probability.
+
+#### Teacher review before classroom use
+
+For a scoring trial, have two teachers review the same work independently. Include a complete answer, a partial answer and a correct method with an arithmetic error. Compare which operation each teacher would check first. Record help and use of tools separately. Compare the time, reading demands and number of reasoning steps across the three questions. Change any wording that leads to different judgments. Check again with fresh work. This comparison still requires teachers and actual student work.
+
+#### Local verification
+
+The [IM1 tests](../../../apps/integrated-math-1/__tests__/pages/assessment-forms.test.tsx) and [IM2 tests](../../../apps/integrated-math-2/__tests__/app/teacher/assessment-forms.test.tsx) first failed for missing reference sets and objective notes. The IM1 graph test also failed. Five IM1 graph keys printed on two pages. The IM1 stylesheet omitted the shared print rules. Commit `a5cd31843` corrected the omission.
+
+After the correction, local Chrome opened all 120 teacher references at widths of 390 and 1,200 pixels. All 348 IM1 and 372 IM2 student copies and keys fit one A4 page each. The selected teacher pages refused guest and student access. The isolated copy passed 844 IM1 tests, 642 IM2 tests and 20 focused IM3 tests. Formatting, lint, type checks, builds and Measure Doctor passed.
+
+The [report tests](./hs-report.test.mjs) initially found no directions for independent work in MAP alignment. Commit `4b4702c70` connects each core row to the corresponding course and code. The test checked the directions against all three question banks. All 63 report tests passed. The tests did not establish comparability between forms, use school data or verify the school deployment.
+
 ### Independent checks for 25 partial references on 22 December
 
 A teacher can now check the missing reasoning for 23 references that cover part of a standard. Two more references in Integrated Math 2 (IM2) had only a worked example in the graph. Each of the 25 has a separate question for direct entry, return after help and independent confirmation. Use the [teacher procedure](#review-one-student). Start with the work the student has already done.
@@ -32,7 +86,7 @@ A teacher can now check the missing reasoning for 23 references that cover part 
 
 **Compare representations.** For [F-IF.B.5 and F-IF.B.6](https://www.thecorestandards.org/Math/Content/HSF/IF/), check the possible inputs, endpoints and units. Distinguish a graph estimate from an exact rate. For [S-CP.A.2](https://www.thecorestandards.org/Math/Content/HSS/CP/), compare the joint probability with the product of the two probabilities. Check the two-way table first if the student uses an incorrect count.
 
-**Limits.** The questions supplement existing assignments. They do not change prerequisite approval, grades or placement. Review 14 uncertain objective matches and the full scope of 63 direct matches. Teachers still need to check difficulty and scoring across forms. Keep a decision unknown when the work cannot establish it.
+**Limits.** The questions supplement existing assignments. They do not change prerequisite approval, grades or placement. See the [review of 14 uncertain matches and 63 direct matches](#independent-work-for-all-161-core-references-on-22-december). Teachers still need to check difficulty and scoring across forms. Keep a decision unknown when the work cannot establish it.
 
 **Local verification.** Commit `0de9b758d` passed 842 IM1 tests, 642 IM2 tests and 20 focused IM3 tests. The checks first failed on the missing sets, the directions and the IM2 rate graph. The graph test compared the plotted points and the signed rates with the three keys. Tests covered all 32 lines of the shared [teacher view](../../../packages/app-shell/src/components/StandardCheck.tsx). The three courses have 252 distinct supplemental prompts.
 
