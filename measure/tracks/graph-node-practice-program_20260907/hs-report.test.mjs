@@ -1213,7 +1213,12 @@ test("match every Independent assignment and skill placement in both directions"
   assert.deepEqual(assignments, assigned);
   assert.equal(Object.keys(assigned).length, 201);
   assert.equal(new Set(skills.map((s) => s["Skill ID"])).size, 976);
-  assert.equal(count, 1154);
+  assert.match(skills[705]["All lessons and evidence status"], /IM2\.12\.5 supported_step/);
+  const completing = objectives.find(row => row.Objective === "IM2-M12-A7");
+  assert.equal(completing["Direct skill rows"], "710");
+  assert.ok(rows(completing["Other skill rows"]).includes("706"));
+  assert.ok(rows(completing["Skill links by scope"]).includes("706 supported_step"));
+  assert.equal(count, 1155);
   assert.equal(skills[914]["First lesson"],"APPC.3.4");
   assert.match(skills[914]["All lessons and evidence status"],/3\.4 cross_topic_evidence .*3\.5 direct/);
   assert.match(skills[864]["All lessons and evidence status"],/3\.5 partial_operation/);
@@ -1296,7 +1301,7 @@ test("follow the shared tangent skill from the skill page and the teacher key", 
   await page.getByRole("button", { name: "Skills", exact: true }).click();
   await page.fill("#search", "919");
   await page.locator("#list summary").click();
-  assert.match(await page.locator("footer").innerText(), /b50ecae/);
+  assert.match(await page.locator("footer").innerText(), /f645646/);
   const related = page.locator("#list [data-row='942']");
   assert.equal(await related.count(), 1);
   assert.match(await page.innerText("#list"), /Draft prerequisite/);
@@ -2565,4 +2570,70 @@ test("keep one temporary review key across the four courses and clear the studen
   assert.equal(await page.locator("#standard-summary").innerText(), "");
   await key.fill("B");
   assert.equal(await page.locator("#series-key").inputValue(), "B");
+});
+
+test("check each operation on fresh within-course problems before inferring an earlier skill", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 820 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Prerequisites", exact: true }).click();
+  const { entry, tasks, local } = await page.evaluate(() => {
+    const course = (n) =>
+      db.skills.find((r) => r["Review row"] === String(n))["First lesson"].split(".")[0];
+    const local = prerequisiteLinks.filter(
+      ([s, d, , status]) => status === "draft" && course(s) === course(d),
+    );
+    return { entry: entryTasks, tasks: prerequisiteTasks, local };
+  });
+  assert.equal(local.length, 69);
+  for (const [s, d] of local) {
+    const earlier = tasks[s].slice(0, 2);
+    const retry = tasks[d].slice(-2);
+    assert.equal(new Set([earlier[0], entry[d][0], retry[0]]).size, 3);
+    assert.notEqual(earlier[1], retry[1]);
+  }
+  // The IM1 5.1 assessment and the earlier line must stay independent.
+  assert.doesNotMatch(tasks[107][0], /−2, 9.*4, −3/);
+  assert.match(tasks[106][1], /b = 7/);
+  assert.match(tasks[107][1], /−3\/2.*b = 4/);
+  for (const problem of [tasks[132], entry[132]]) assert.match(problem[0], /slope-intercept/);
+  for (const [problem, percent] of [
+    [tasks[407], 25],
+    [entry[407], 40],
+  ]) {
+    assert.match(problem[0], /row total/);
+    assert.ok(problem[1].includes(percent + "% of all"));
+  }
+  assert.match(tasks[481][1], /vertical.*undefined/i);
+  assert.match(entry[481][1], /horizontal.*zero/i);
+  assert.match(tasks[512][1], /△LMN ≅ △PQR/);
+  assert.doesNotMatch(tasks[511][0], /AB = AD/);
+  assert.match(tasks[511][1], /vertical angles/i);
+  assert.match(tasks[511][1], /flow proof/i);
+  // Using a single distance divided by the final time must give a different rate.
+  const [a, b, c, d] = tasks[735][0].match(/\d+/g).map(Number);
+  assert.notEqual((c - a) / (d - b), c / d);
+  assert.notEqual((c - a) / (d - b), a / b);
+  assert.ok(tasks[735][1].includes((c - a) / (d - b) + " meters per second"));
+  assert.doesNotMatch(tasks[656][0], /y > x − 2 and y ≤ −x \+ 4/);
+  assert.match(tasks[656][1], /\(2, 3\).*excluded/);
+  await page.selectOption("#target", "710");
+  await page.selectOption("#component", "706");
+  assert.match(await page.innerText("#relation"), /12.5.*Step 4.*Example 2/);
+  assert.match(tasks[771][1], /multiplicity 2/);
+  for (const problem of [tasks[904], entry[904]]) assert.match(problem[0], /domain.*range/i);
+  for (const problem of [tasks[968], entry[968]]) {
+    assert.match(problem[0], /unique/i);
+    assert.match(problem[1], /determinant.*zero|zero.*determinant/i);
+    assert.match(problem[1], /forward/i);
+  }
+  for (const id of ["511", "735", "771", "904", "968"]) {
+    await page.selectOption("#target", id);
+    await page.selectOption("#component", "confirm");
+    assert.equal(await page.locator(".key:visible").count(), 0);
+    await page.locator("#showKey").click();
+    assert.equal(await page.locator("#return .key p").innerText(), tasks[id].at(-1));
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
 });

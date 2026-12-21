@@ -86,22 +86,38 @@ Substituting g into f gives f(g(x))=11x²-66x+33. Substituting f into g gives g(
 
 ## Mixed Exercises
 
-The mixed exercises section provides additional practice combining functions in increasingly complex contexts:
+Show the rule for each new function. Explain which inputs are possible.
 
-* Evaluate sum and difference functions given algebraic definitions of f, g, h, j, p, q, r, and t.
-* Compose functions with linear, quadratic, and exponential functions.
-* Write functions for real-world scenarios: membership growth for two clubs combined, ticket pricing and revenue for a magician, cost of golf rounds as a sum of fixed and per-round fees.
-* Analyze a box-making problem: cut identical squares from corners of a 20-by-12 sheet, find the area function (ℓ ∘ w)(x), determine its domain, and evaluate at a specific value.
-* Model granola pricing and sales: write price and quantity functions, combine them to find revenue, and evaluate whether a price increase is profitable.
-* Analyze a tile pattern: write separate functions for shaded and white tiles, combine them to find the total, and verify by evaluating at n = 10.
-* Model temperature cooling: separate a constant lab temperature from the cooling function to write a composition.
-* Find the area of a gravel border around a flower bed as a combination of simpler area functions.
-* Compare adding linear and quadratic functions versus multiplying them.
-* Determine the equation of a translated exponential function when a constant is added.
-* Create and solve problems where (f - g)(x) or (f ∘ g)(x) yields a specified polynomial.
-* Analyze whether multiplying a linear and quadratic function always produces a three-term result.
-* Find and correct errors in function composition.
-* Determine which product of three functions does not belong with the others.
+### Add costs and subtract expenses
+
+A club can sell up to 40 tickets at 10 dollars each. Room rental costs 20 dollars. Printing costs 10 dollars plus 4 dollars per ticket sold.
+
+1. Let n be the number of tickets sold. Write a function for each expense. Add the functions to find total cost C(n).
+2. Write a revenue function. Subtract the total cost to find profit P(n).
+3. State the domain. Interpret C(12) and P(12). How many tickets must the club sell to cover its costs?
+
+### Find the area of a box base
+
+Cut a square of side x inches from each corner of a 20-inch by 12-inch sheet. Fold up the sides to make an open box.
+
+1. Write functions ℓ(x) and w(x) for the length and width of the base.
+2. Find the base area A(x). Explain why you multiply the two outputs at the same input.
+3. State the domain for a box with positive height, length and width. Interpret A(1.5).
+
+### Compare a product with a composition
+
+Let f(x) = √x and g(x) = 2x − 8.
+
+1. Find the product f(x)g(x) and both compositions. State each real domain.
+2. Evaluate all three rules at 9. Explain how the order of calculations affects the result.
+3. A tank holds g(t) liters at time t minutes for t ≥ 4. A sensor maps a volume v in liters to the reading f(v). Which rule gives the reading at 9 minutes?
+
+### Check your work
+
+* The expenses are 20 and 10 + 4n. Their sum is C(n) = 30 + 4n. Revenue is 10n. Subtract the entire cost to get P(n) = 6n − 30. The domain is the whole numbers from 0 to 40. At 12 sales, costs are 78 dollars and profit is 42 dollars. Five tickets give zero profit.
+* Each dimension loses x at both ends. The product is A(x) = (20 − 2x)(12 − 2x). The shorter side requires x < 6. The height must be positive. Thus 0 < x < 6. The base measures 17 inches by 9 inches when x = 1.5. Its area is A(1.5) = 153 square inches.
+* The product is (√x)(2x − 8) for x ≥ 0. The first composition is f(g(x)) = √(2x − 8) for x ≥ 4. The reverse is g(f(x)) = 2√x − 8 for x ≥ 0. Each square root requires a nonnegative input.
+* At 9, the product is 3 × 10 = 30. The compositions give √10 and −2, respectively. The sensor uses the volume as its input. Its reading is f(g(9)) = √10.
 
 ## Review Notes
 

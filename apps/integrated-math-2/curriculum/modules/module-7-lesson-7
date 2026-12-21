@@ -61,29 +61,40 @@ The restricted sample space is {1,3,5,7,9,11,13,15}, with eight equally likely o
 
 ## Mixed Exercises
 
-Problems 5–14 provide practice with all skills:
+Show the restricted sample space or the denominator for each probability. Use fair dice and a fair spinner. Select each marble or card at random.
 
-* Blue marble selected (not replaced) from 3 red and 9 blue — find P(second blue).
-* Die rolled — P(2 | number < 5).
-* Two dice rolled — P(sum = 4 | first die odd).
-* Spinner 1–12 — P(11 | odd number spun).
-* Two dice rolled — P(sum = 8 | first die even).
-* Picnic: 60% order hamburger, 48% order hamburger and chips.
-  * P(chips | hamburger)
-  * If 50% ordered chips, are ordering hamburger and chips independent?
-  * If 80% of hot dog orderers also order drinks and 35% ordered hot dogs, find P(hot dog and drink).
-* Venn diagram of library (L) and home (H) study preferences for 60 students.
-  * Find number who study neither.
-  * P(L and H | student selected library).
-  * Determine if studying at library and studying at home are independent events.
-* House ownership (A) and car ownership (B) — independent or dependent? Compare P(A | B) to P(B | A).
-* North High School: 25% in Algebra, 20% in Algebra and Health.
-  * P(Health | Algebra)
-  * If 50% in Health, are Algebra and Health independent?
-  * Accounting (20%) and Accounting and Spanish (5%) — if independent, what percent in Spanish?
-* Standard deck face-value cards (2–10), two drawn without replacement.
-  * P(two face-value cards)
-  * P(exactly one is a 4)
+### Restrict the sample space
+
+1. A bag has 3 red marbles and 9 blue marbles. You draw a blue marble and keep it. Find the probability that the next marble is blue.
+2. Roll one die. Given a result less than 5, find the probability of a 2.
+3. Roll two dice. Find the probability of a sum of 4 given that the first die shows an odd number. Then find the probability of a sum of 8 given that the first die shows an even number.
+4. Spin a spinner with 12 equal sectors numbered 1 through 12. Given an odd result, find the probability of 11.
+
+### Use a diagram and a table
+
+Of 60 students, 12 study at the library only, 6 study at both places and 36 study at home only. Let L mean library and H mean home.
+
+1. Draw a Venn diagram. How many students study at neither place?
+2. Make a two-way table. Use rows for L and its complement. Use columns for H and its complement. Include totals.
+3. Select one student at random. Find P(H | L) and P(L | H). Explain why the denominators differ.
+4. Compare P(H | L) with P(H). Are the events independent? Explain.
+
+### Test a claim
+
+1. At a picnic, 60% order a hamburger, 50% order chips and 48% order both. Find the probability of chips given a hamburger. Are the orders independent? Also, 35% order hot dogs. Of these, 80% order a drink. What percent order both a hot dog and a drink?
+2. A survey asks about house ownership and car ownership. No counts are available. Can you decide whether these events are independent? What data would let you decide?
+3. At a school, 25% take algebra, 50% take health and 20% take both. Find the probability of health given algebra. Test independence. In the same school, 20% take accounting and 5% take both accounting and Spanish. If the two enrollments are independent, what percent take Spanish?
+4. Draw two cards from a standard 52-card deck without replacement. Find the probability that both ranks are from 2 through 10. Given that both ranks are in this range, find the probability that exactly one card is a 4.
+
+### Check your work
+
+* The bag has 8 blue marbles among 11. The die has one 2 among four possible results. These probabilities are 8/11 and 1/4. Each condition on the first die leaves 18 ordered pairs. The two sums give 2/18 and 3/18, respectively. The spinner has six odd sectors, so the probability is 1/6.
+* The three regions contain 54 students. Thus 6 study at neither place. The row totals are 18 and 42. The column totals are 42 and 18.
+* P(H | L) = 6/18 = 1/3. P(L | H) = 6/42 = 1/7. Use the total for the given event. Since P(H) = 42/60 = 7/10 differs from 1/3, the events are dependent.
+* At the picnic, 48/60 = 0.8 differs from 0.5. The orders are dependent. The fraction who order a hot dog and a drink is 0.35 × 0.8 = 0.28.
+* For the survey, compare the fraction who own both with the product of the two ownership fractions. The question alone gives no answer.
+* At school, 20/25 = 0.8 differs from 0.5. The events are dependent. The Spanish enrollment is 5/20 = 25%.
+* There are 36 cards in the range. The first probability is (36/52)(35/51). For the second, either draw can be the 4. The result is 2(4/36)(32/35).
 
 ## Review Notes
 

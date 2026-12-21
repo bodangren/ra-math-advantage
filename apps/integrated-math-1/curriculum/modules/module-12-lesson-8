@@ -12,184 +12,80 @@ Source: (Module 12, Lesson 12-8, Int1_1208_practice.docx)
 
 ## Vocabulary
 
-* **Slope** — The ratio of vertical change to horizontal change between two points on a line, often denoted [m].
-* **Parallel Lines** — Lines in the same plane that never intersect; they have equal slopes.
-* **Perpendicular Lines** — Lines that intersect at a right angle; their slopes are negative reciprocals.
-* **Slope-Intercept Form** — The form [y = mx + b], where [m] is the slope and [b] is the [y]-intercept.
-* **Point-Slope Form** — The form [y - y_1 = m(x - x_1)], where [m] is the slope and [(x_1, y_1)] is a point on the line.
-* **Negative Reciprocal** — Two numbers whose product is [-1]; the slopes of perpendicular lines are negative reciprocals.
-* **Collinear** — Points that lie on the same straight line.
-* **Biconditional Statement** — A statement of the form "[p] if and only if [q]," combining a conditional and its converse.
+* **Slope** — The change in y divided by the change in x when the change in x is nonzero.
+* **Parallel lines** — Distinct lines in one plane that never meet.
+* **Coincident lines** — Two descriptions of the same line. They share every point.
+* **Perpendicular lines** — Lines that meet at a right angle.
+* **Slope-intercept form** — The equation y = mx + b has slope m and y-intercept b.
+* **Point-slope form** — The equation y − y₁ = m(x − x₁) describes a line with slope m through (x₁, y₁).
+* **Negative reciprocal** — For a nonzero number m, the number −1/m has product −1 with m.
+* **Collinear points** — Points on the same line.
+* **Biconditional statement** — A statement that uses “if and only if” to assert both directions of a rule.
 
 ## Explore: How Can We Tell If Two Lines Never Meet or Cross at Right Angles?
 
-Students investigate what information about two lines is needed to predict whether they are parallel, perpendicular, or neither. They explore whether examining graphs, equations, or pairs of points gives the same conclusion.
-
-Inquiry Question:
-If two lines have the same slope, will they always be parallel? If the product of their slopes is [-1], will they always be perpendicular?
+Draw the lines x = 4, y = −2 and x = 1. Which pair never meets? Which pairs meet at right angles? Now graph 2x = 8. Explain why the fourth equation gives no new line.
 
 ## Learn: Slope and Relationships Between Lines
 
-The slope of a line determines its direction and steepness. By comparing slopes, we can classify the relationship between two lines without graphing.
+### Calculate the slope
 
-### Key Concept: Calculating Slope
+Choose two distinct points. Subtract the coordinates in the same order. If x₂ differs from x₁, use m = (y₂ − y₁)/(x₂ − x₁).
 
-Given two points [(x_1, y_1)] and [(x_2, y_2)], the slope is:
-[
-m = \frac{y_2 - y_1}{x_2 - x_1}
-]
+A horizontal line has slope 0. The change in y is zero. A vertical line has undefined slope. The change in x is zero. Do not divide by zero.
 
-### Key Concept: Parallel Lines
+### Compare lines in the same plane
 
-* Two non-vertical lines are parallel if and only if they have the same slope.
-* Parallel lines never intersect.
-* Vertical lines are parallel to each other.
+* Two vertical lines with different x-values are parallel. If the x-values match, the lines coincide.
+* For two nonvertical lines with equal slopes, compare the y-intercepts. Different intercepts give parallel lines. Equal intercepts give coincident lines.
+* A vertical line and a horizontal line are perpendicular. For two nonvertical lines, the lines are perpendicular if and only if their slopes multiply to −1.
 
-### Key Concept: Perpendicular Lines
+### Write an equation through a point
 
-* Two non-vertical lines are perpendicular if and only if the product of their slopes is [-1], which means their slopes are negative reciprocals.
-* If one line has slope [m], a perpendicular line has slope [\text{-}\frac{1}{m}].
-* A horizontal line is perpendicular to a vertical line.
+For a nonzero slope m, the perpendicular slope is −1/m. For a parallel line, keep the slope. If the given point lies on the original line, no distinct parallel line goes through it.
 
-### Key Concept: Writing Equations of Parallel and Perpendicular Lines
-
-To write the equation of a line through a given point that is parallel or perpendicular to a given line:
-* Identify the slope of the given line.
-* For a parallel line, use the same slope.
-* For a perpendicular line, use the negative reciprocal of the slope.
-* Substitute the slope and the given point into point-slope form, then convert to slope-intercept form.
+Use y − y₁ = m(x − x₁) with the new slope for a nonvertical line. For a horizontal line, use y = y₁. For a vertical line, use x = x₁. A vertical line has no slope-intercept form.
 
 ## Example 1 — Determine Whether Lines Through Given Points Are Parallel, Perpendicular, or Neither
 
-Given the coordinates of two pairs of points that define two lines, calculate each slope and compare them to classify the relationship.
+Classify the line through (4, 1) and (4, 7) and the line through (0, −2) and (6, −2).
 
-### Step 1: Calculate the Slope of Each Line
-
-Use the slope formula with the given coordinates for each line.
-
-For a line through [(x_1, y_1)] and [(x_2, y_2)]:
-[
-m = \frac{y_2 - y_1}{x_2 - x_1}
-]
-
-### Step 2: Compare the Slopes
-
-* If the slopes are equal, the lines are parallel.
-* If the product of the slopes is [-1], the lines are perpendicular.
-* Otherwise, the lines are neither parallel nor perpendicular.
-
-### Step 3: Verify by Graphing
-
-Sketch both lines on a coordinate plane to confirm the algebraic conclusion.
+The first line has no horizontal change. Its equation is x = 4. The second line has no vertical change. Its equation is y = −2. The lines x = 4 and y = −2 are perpendicular at (4, −2).
 
 ## Example 2 — Determine Whether Graphed Lines Are Parallel, Perpendicular, or Neither
 
-Given graphs of two lines on a coordinate plane, determine their relationship by analyzing their slopes visually and algebraically.
+Plot A(−1, 2), B(3, 4), C(0, −3) and D(4, −1). Draw lines AB and CD. Compare their directions.
 
-### Step 1: Identify Points on Each Graphed Line
-
-Read the coordinates of two points that lie on each line from the graph.
-
-### Step 2: Calculate or Compare Slopes
-
-Use the identified points to compute each slope, or compare the rise-over-run visually.
-
-### Step 3: Classify the Relationship
-
-Use the slope comparison rules to state whether the lines are parallel, perpendicular, or neither.
+From A to B, move 4 units right and 2 units up. From C to D, make the same moves. Both slopes are 2/4 = 1/2. The lines have different intercepts of 5/2 and −3. Thus they are parallel.
 
 ## Example 3 — Determine Whether Lines Given by Equations Are Parallel, Perpendicular, or Neither
 
-Given the equations of two lines, rewrite them in slope-intercept form if necessary, identify their slopes, and classify their relationship.
+Compare 2y = 6x + 8 with y = 3x + 4 and y = 3x − 1.
 
-### Step 1: Rewrite in Slope-Intercept Form
+Divide both sides of the first equation by 2. The result is y = 3x + 4. The first two equations describe coincident lines. The third line has the same slope but a different intercept. It is parallel to the first line.
 
-Convert each equation to [y = mx + b] to identify the slope [m].
+## Example 4 — Graph Lines Using Parallel and Perpendicular Relationships
 
-For example, an equation in point-slope form:
-[
-y - y_1 = m(x - x_1)
-]
-is solved for [y] to reveal the slope.
+On a grid map, a road follows x = −2. Draw a parallel road and a perpendicular path through a gate at (3, 1).
 
-### Step 2: Identify the Slopes
+The road is vertical. Plot (3, 1) and (3, 4) to draw the parallel road x = 3. Draw the horizontal path y = 1 through the gate and (−2, 1). The path meets the original road at a right angle.
 
-Extract the slope from each equation in slope-intercept form.
+## Example 5 — Write Equations for Parallel and Perpendicular Lines
 
-### Step 3: Compare the Slopes
+Through (3, −1), write a parallel and a perpendicular line to y = 2x − 4.
 
-* Equal slopes indicate parallel lines.
-* Negative reciprocal slopes indicate perpendicular lines.
-* Special cases: a vertical line ([x = k]) has undefined slope, and a horizontal line ([y = k]) has slope [0]; they are perpendicular to each other.
+Use slope 2 for the parallel line. Substitute the point to get y + 1 = 2(x − 3). Thus y = 2x − 7.
 
-## Example 4 — Graph Lines and Solve Real-World Problems Using Parallel and Perpendicular Relationships
+Use slope −1/2 for the perpendicular line. Then y + 1 = (−1/2)(x − 3). Thus y = (−1/2)x + 1/2.
 
-Graph a line that satisfies a given condition, such as passing through a specified point and being parallel or perpendicular to a line through two other points. Apply these concepts to real-world contexts.
-
-### Step 1: Find the Slope of the Reference Line
-
-Calculate the slope of the line through the given reference points.
-
-### Step 2: Determine the Slope of the Desired Line
-
-* For a parallel line, use the same slope.
-* For a perpendicular line, use the negative reciprocal slope.
-
-### Step 3: Graph the Line
-
-Plot the given point and use the slope to find a second point. Draw the line through these points.
-
-### Step 4: Write the Equation
-
-Substitute the slope and the given point into point-slope form, then convert to slope-intercept form.
-
-### Step 5: Apply to Real-World Contexts
-
-In applied problems, interpret the slope as a rate of change. Use parallel slopes to model objects moving in the same direction with the same steepness, and use perpendicular slopes to model right-angle turns or crossings.
-
-## Example 5 — Write Equations in Slope-Intercept Form for Parallel and Perpendicular Lines
-
-Write the equation of a line in slope-intercept form that passes through a given point and is either parallel or perpendicular to a given line.
-
-### Step 1: Identify the Slope of the Given Line
-
-Read the slope from the given equation in slope-intercept form.
-
-### Step 2: Determine the New Slope
-
-* Parallel: [m_{\text{new}} = m_{\text{given}}] 
-* Perpendicular: [m_{\text{new}} = \text{-}\frac{1}{m_{\text{given}}}] 
-
-### Step 3: Use Point-Slope Form
-
-Substitute the new slope and the given point [(x_1, y_1)] into point-slope form:
-[
-y - y_1 = m_{\text{new}}(x - x_1)
-]
-
-### Step 4: Convert to Slope-Intercept Form
-
-Solve for [y] to write the final equation as [y = mx + b].
+Both equations give −1 at x = 3. The parallel line has a different intercept from the original. The product 2(−1/2) = −1 verifies the perpendicular line.
 
 ## Mixed Exercises
 
-The mixed exercises provide practice with all skills from the lesson:
-
-* Finding the value of an unknown coordinate so that a line through two points is parallel or perpendicular to another line.
-* Writing both a parallel and a perpendicular equation in slope-intercept form through a given point.
-* Determining from a diagram whether any lines in a figure are parallel or perpendicular, and justifying the answer with slopes.
-* Applying slope concepts to a city map with parallel roads to find distances and slopes.
-* Finding possible coordinates for a point so that two lines are parallel, using the property that parallel lines have equal slopes.
-* Using a model to find where a perpendicular path meets an axis in a video game design context.
-* Finding slopes of two lines and determining possible values for variables that make the lines parallel.
-* Writing equations of parallel and perpendicular lines in point-slope and slope-intercept form using variables for coefficients.
-* Constructing arguments about whether a line equation can be written in a specified standard form.
-* Analyzing a square given opposite vertices by finding the other vertices and proving sides are parallel and angles are right angles.
-* Persevering through multi-step algebra to find an unknown value so that a perpendicular line passes through two given points.
-* Determining whether three points are collinear by comparing slopes between pairs of points.
-* Creating original equations for a pair of perpendicular lines that intersect at a given point.
-* Writing biconditional statements that use slopes to characterize parallel and perpendicular lines.
-* Finding and explaining errors in a student's work when writing the equation of a perpendicular line.
+1. Plot (−2, 3) and (−2, 8). Find the equation of the line through them. Explain its slope.
+2. Through (5, 1), draw a parallel line and a perpendicular line to the line in Problem 1. Give both equations.
+3. Classify the lines 3y = 6x + 15 and y = 2x + 5. Can a distinct parallel line pass through (0, 5)? Justify your answer.
+4. A trail rises from 42 m to 57 m over a horizontal distance of 100 m. Find the slope. Interpret its sign and value.
 
 ## Review Notes
 

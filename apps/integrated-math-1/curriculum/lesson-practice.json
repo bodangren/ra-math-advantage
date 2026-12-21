@@ -3122,9 +3122,9 @@
   "module-12-lesson-8": {
     "title": "Slope and Equations of Lines",
     "paper": {
-      "prompt": "Line L passes through (−3, 4) and (3, 8). Find equations for a parallel line and a perpendicular line through (2, −1). Verify the slopes and show that each new line contains the given point.",
-      "solution": "The slope of L is (8 − 4)/(3 + 3) = 2/3. The parallel line is y = (2/3)x − 7/3. The perpendicular line is y = (−3/2)x + 2. The parallel slope matches. The perpendicular slope gives a product of −1. Both equations give y = −1 at x = 2.",
-      "criteria": "Check the change in y over the change in x and both substitutions. A perpendicular slope needs both a sign change and a reciprocal."
+      "prompt": "Line L passes through (−3, 4) and (3, 8). Find equations for a parallel line and a perpendicular line through (2, −1). Verify the slopes and show that each new line contains the given point. Next, write the perpendicular through (2, −1) to each of the lines y = 5 and x = −3. Explain the slope of each new line. Finally, classify y = 5 and 2y = 10.",
+      "solution": "The slope of L is (8 − 4)/(3 + 3) = 2/3. The parallel line is y = (2/3)x − 7/3. The perpendicular line is y = (−3/2)x + 2. The parallel slope matches. The perpendicular slope gives a product of −1. Both equations give y = −1 at x = 2. The perpendicular to y = 5 is the vertical line x = 2. Its slope is undefined because the change in x is zero. The perpendicular to x = −3 is the horizontal line y = −1. Its slope is zero because the change in y is zero. Divide 2y = 10 by 2 to get y = 5. Those two lines are coincident.",
+      "criteria": "Check both substitutions and the slope product for the sloping lines. Distinguish an undefined slope from a zero slope. Check that equivalent equations describe the same line."
     },
     "checkpoint": {
       "prompt": "A line perpendicular to y = 2x + 3 passes through (4, 5). Find its y-intercept as a number.",

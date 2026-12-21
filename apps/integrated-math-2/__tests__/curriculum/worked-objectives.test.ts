@@ -187,3 +187,35 @@ it("teaches substitution with fractions and requires a separate elimination solu
   expect(task.solution).toContain("13x = 26");
   expect(task.criteria).toContain("both methods");
 });
+
+it("uses the worksheet counts to test independence against the marginal probability in 7.7", () => {
+  const lesson = lessons.find((l) => l.slug === "module-7-lesson-7")!;
+  expect(lesson.phases).toHaveLength(6);
+  const task = lesson.phases[5].markdown;
+  expect(task).toMatch(/60 students.*12.*library only.*6.*both.*36.*home only/);
+  expect(task).toContain("Draw a Venn diagram");
+  expect(task).toContain("two-way table");
+  const library = 12 + 6;
+  const home = 36 + 6;
+  expect(task).toContain(`${60 - library - 36} study at neither`);
+  expect(task).toContain(`P(H | L) = 6/${library}`);
+  expect(task).toContain(`P(L | H) = 6/${home}`);
+  expect(task).toContain(`P(H) = ${home}/60`);
+  expect(task).toContain("dependent");
+});
+
+it("distinguishes a product from a composition and models a sum and difference in 12.9", () => {
+  const lesson = lessons.find((l) => l.slug === "module-12-lesson-9")!;
+  expect(lesson.phases).toHaveLength(7);
+  const task = lesson.phases[6].markdown;
+  expect(task).not.toContain("(ℓ ∘ w)(x)");
+  expect(task).toContain("A(x) = (20 − 2x)(12 − 2x)");
+  expect(task).toContain("0 < x < 6");
+  const x = 1.5;
+  expect(task).toContain(`A(${x}) = ${(20 - 2 * x) * (12 - 2 * x)} square inches`);
+  expect(task).toContain("C(n) = 30 + 4n");
+  expect(task).toContain("P(n) = 6n − 30");
+  expect(task).toContain("whole numbers from 0 to 40");
+  expect(task).toContain("f(g(x)) = √(2x − 8)");
+  expect(task).toContain("x ≥ 4");
+});
