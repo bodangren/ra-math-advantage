@@ -1,464 +1,154 @@
 {
   "edges": [
     {
-      "id": "math.alignment.im3-example-3-1-001-to-ccss-hsa-apr-b-2",
+      "id": "math.alignment.im3-example-3-1-001-to-ccss-hsa-rei-d-11",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.3.1.001",
-      "targetId": "math.standard.ccss.hsa-apr-b-2",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:synthetic-substitution",
-        "family-objective:step-by-step-solver:find-zeros-polynomials"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:synthetic-substitution objective; Aligned via problem family step-by-step-solver:find-zeros-polynomials objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-3-1-001-to-ccss-hsa-apr-b-3",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.3.1.001",
-      "targetId": "math.standard.ccss.hsa-apr-b-3",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:find-zeros-polynomials",
-        "family-objective:step-by-step-solver:fundamental-theorem-algebra"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:find-zeros-polynomials objective; Aligned via problem family step-by-step-solver:fundamental-theorem-algebra objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-3-1-001-to-ccss-hsa-apr-c-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.3.1.001",
-      "targetId": "math.standard.ccss.hsa-apr-c-4",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:solve-polynomial-equations",
-        "family-objective:step-by-step-solver:prove-polynomial-identities",
-        "family-objective:step-by-step-solver:numerical-relationships",
-        "family-objective:comprehension-quiz:polynomial-equations-vocabulary"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:solve-polynomial-equations objective; Aligned via problem family step-by-step-solver:prove-polynomial-identities objective; Aligned via problem family step-by-step-solver:numerical-relationships objective; Aligned via problem family comprehension-quiz:polynomial-equations-vocabulary objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-3-1-001-to-ccss-hsa-rei-b-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.3.1.001",
-      "targetId": "math.standard.ccss.hsa-rei-b-4",
+      "targetId": "math.standard.ccss.hsa-rei-d-11",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-3-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:step-by-step-solver:solve-polynomial-equations",
-        "family-objective:graphing-explorer:solve-polynomial-by-graphing"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-3-lesson-1; Aligned via problem family step-by-step-solver:solve-polynomial-equations objective; Aligned via problem family graphing-explorer:solve-polynomial-by-graphing objective",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-3-1-001-to-ccss-hsa-rei-c-7",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.3.1.001",
-      "targetId": "math.standard.ccss.hsa-rei-c-7",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:linear-quadratic-systems",
-        "family-objective:graphing-explorer:linear-quadratic-systems"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:linear-quadratic-systems objective; Aligned via problem family graphing-explorer:linear-quadratic-systems objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-3-1-001-to-ccss-hsf-if-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.3.1.001",
-      "targetId": "math.standard.ccss.hsf-if-a-2",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:graphing-explorer:solve-polynomial-by-graphing",
-        "family-objective:step-by-step-solver:synthetic-substitution"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family graphing-explorer:solve-polynomial-by-graphing objective; Aligned via problem family step-by-step-solver:synthetic-substitution objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-3-1-001-to-ccss-n-cn-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.3.1.001",
-      "targetId": "math.standard.ccss.n-cn-a-1",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:fundamental-theorem-algebra"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:fundamental-theorem-algebra objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-3-1-002-to-ccss-hsa-apr-b-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.3.1.002",
-      "targetId": "math.standard.ccss.hsa-apr-b-2",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:synthetic-substitution",
-        "family-objective:step-by-step-solver:find-zeros-polynomials"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:synthetic-substitution objective; Aligned via problem family step-by-step-solver:find-zeros-polynomials objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-3-1-002-to-ccss-hsa-apr-b-3",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.3.1.002",
-      "targetId": "math.standard.ccss.hsa-apr-b-3",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:find-zeros-polynomials",
-        "family-objective:step-by-step-solver:fundamental-theorem-algebra"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:find-zeros-polynomials objective; Aligned via problem family step-by-step-solver:fundamental-theorem-algebra objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-3-1-002-to-ccss-hsa-apr-c-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.3.1.002",
-      "targetId": "math.standard.ccss.hsa-apr-c-4",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:solve-polynomial-equations",
-        "family-objective:step-by-step-solver:prove-polynomial-identities",
-        "family-objective:step-by-step-solver:numerical-relationships",
-        "family-objective:comprehension-quiz:polynomial-equations-vocabulary"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:solve-polynomial-equations objective; Aligned via problem family step-by-step-solver:prove-polynomial-identities objective; Aligned via problem family step-by-step-solver:numerical-relationships objective; Aligned via problem family comprehension-quiz:polynomial-equations-vocabulary objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-3-1-002-to-ccss-hsa-rei-b-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.3.1.002",
-      "targetId": "math.standard.ccss.hsa-rei-b-4",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-3-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        },
-        "family-objective:step-by-step-solver:solve-polynomial-equations",
-        "family-objective:graphing-explorer:solve-polynomial-by-graphing"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-3-lesson-1; Aligned via problem family step-by-step-solver:solve-polynomial-equations objective; Aligned via problem family graphing-explorer:solve-polynomial-by-graphing objective",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-3-1-002-to-ccss-hsa-rei-c-7",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.3.1.002",
-      "targetId": "math.standard.ccss.hsa-rei-c-7",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:linear-quadratic-systems",
-        "family-objective:graphing-explorer:linear-quadratic-systems"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:linear-quadratic-systems objective; Aligned via problem family graphing-explorer:linear-quadratic-systems objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-3-1-002-to-ccss-hsf-if-a-2",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.3.1.002",
-      "targetId": "math.standard.ccss.hsf-if-a-2",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:graphing-explorer:solve-polynomial-by-graphing",
-        "family-objective:step-by-step-solver:synthetic-substitution"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family graphing-explorer:solve-polynomial-by-graphing objective; Aligned via problem family step-by-step-solver:synthetic-substitution objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-3-1-002-to-ccss-n-cn-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.3.1.002",
-      "targetId": "math.standard.ccss.n-cn-a-1",
-      "weight": 0.5,
-      "confidence": "medium",
-      "sourceRefs": [
-        "family-objective:step-by-step-solver:fundamental-theorem-algebra"
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via problem family step-by-step-solver:fundamental-theorem-algebra objective",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3",
-        "originalWeight": 0.4,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-3-2-003-to-ccss-hsa-apr-b-3",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.3.2.003",
-      "targetId": "math.standard.ccss.hsa-apr-b-3",
-      "weight": 0.75,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-3-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.3.1.001"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-3-lesson-2",
+      "rationale": "Find real solutions from the intercepts of a related function.",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-3-2-003-to-ccss-hsa-rei-b-4",
+      "id": "math.alignment.im3-example-3-1-002-to-ccss-hsa-ced-a-1",
       "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.3.2.003",
-      "targetId": "math.standard.ccss.hsa-rei-b-4",
+      "sourceId": "math.im3.example.3.1.002",
+      "targetId": "math.standard.ccss.hsa-ced-a-1",
       "weight": 0.5,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-3-lesson-2",
-          "note": "Mapped via lesson standard"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.3.1.002"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-3-lesson-2",
+      "rationale": "Write a volume equation. Read the solution where the volume graph meets the target.",
       "metadata": {
         "isPrimary": false,
         "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-3-2-004-to-ccss-hsa-apr-b-3",
+      "id": "math.alignment.im3-example-3-1-002-to-ccss-hsa-rei-d-11",
       "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.3.2.004",
-      "targetId": "math.standard.ccss.hsa-apr-b-3",
+      "sourceId": "math.im3.example.3.1.002",
+      "targetId": "math.standard.ccss.hsa-rei-d-11",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-3-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.3.1.002"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-3-lesson-2",
+      "rationale": "Write a volume equation. Read the solution where the volume graph meets the target.",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-3-2-004-to-ccss-hsa-rei-b-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.3.2.004",
-      "targetId": "math.standard.ccss.hsa-rei-b-4",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-3-lesson-2",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-3-lesson-2",
-      "metadata": {
-        "isPrimary": false,
         "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-3-2-005-to-ccss-hsa-apr-b-3",
+      "id": "math.alignment.im3-example-3-2-003-to-ccss-a-sse-a-2",
       "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.3.2.005",
-      "targetId": "math.standard.ccss.hsa-apr-b-3",
+      "sourceId": "math.im3.example.3.2.003",
+      "targetId": "math.standard.ccss.a-sse-a-2",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-3-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.3.2.003"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-3-lesson-2",
+      "rationale": "Recognize cubes and rewrite their sum or difference as a product.",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-3-2-005-to-ccss-hsa-rei-b-4",
+      "id": "math.alignment.im3-example-3-2-004-to-ccss-a-sse-a-2",
       "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.3.2.005",
-      "targetId": "math.standard.ccss.hsa-rei-b-4",
-      "weight": 0.5,
+      "sourceId": "math.im3.example.3.2.004",
+      "targetId": "math.standard.ccss.a-sse-a-2",
+      "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-3-lesson-2",
-          "note": "Mapped via lesson standard"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.3.2.004"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-3-lesson-2",
+      "rationale": "Group terms to expose a common factor.",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-3-2-005-to-ccss-a-sse-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.3.2.005",
+      "targetId": "math.standard.ccss.a-sse-a-2",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.3.2.005"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "rationale": "Factor a difference of squares and then both cube expressions.",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-3-2-006-to-ccss-a-sse-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.3.2.006",
+      "targetId": "math.standard.ccss.a-sse-a-2",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.3.2.006"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "rationale": "Rewrite the polynomial as a product and find its zeros.",
       "metadata": {
         "isPrimary": false,
         "course": "im3"
@@ -473,40 +163,36 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-3-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.3.2.006"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-3-lesson-2",
+      "rationale": "Rewrite the polynomial as a product and find its zeros.",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-3-2-006-to-ccss-hsa-rei-b-4",
+      "id": "math.alignment.im3-example-3-2-007-to-ccss-a-sse-a-2",
       "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.3.2.006",
-      "targetId": "math.standard.ccss.hsa-rei-b-4",
+      "sourceId": "math.im3.example.3.2.007",
+      "targetId": "math.standard.ccss.a-sse-a-2",
       "weight": 0.5,
-      "confidence": "high",
+      "confidence": "medium",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-3-lesson-2",
-          "note": "Mapped via lesson standard"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.3.2.007"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-3-lesson-2",
+      "rationale": "Write a cubic equation for the volume. Use the factors to select a valid length.",
       "metadata": {
         "isPrimary": false,
         "course": "im3"
@@ -517,140 +203,106 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.3.2.007",
       "targetId": "math.standard.ccss.hsa-apr-b-3",
-      "weight": 0.75,
+      "weight": 0.5,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-3-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.3.2.007"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-3-lesson-2",
+      "rationale": "Write a cubic equation for the volume. Use the factors to select a valid length.",
       "metadata": {
-        "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "isPrimary": false,
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-3-2-007-to-ccss-hsa-rei-b-4",
+      "id": "math.alignment.im3-example-3-2-007-to-ccss-hsa-ced-a-1",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.3.2.007",
-      "targetId": "math.standard.ccss.hsa-rei-b-4",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-3-lesson-2",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-3-lesson-2",
-      "metadata": {
-        "isPrimary": false,
-        "course": "im3"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-3-2-008-to-ccss-hsa-apr-b-3",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.3.2.008",
-      "targetId": "math.standard.ccss.hsa-apr-b-3",
+      "targetId": "math.standard.ccss.hsa-ced-a-1",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-3-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.3.2.007"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-3-lesson-2",
+      "rationale": "Write a cubic equation for the volume. Use the factors to select a valid length.",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-3-2-008-to-ccss-hsa-rei-b-4",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.3.2.008",
-      "targetId": "math.standard.ccss.hsa-rei-b-4",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-3-lesson-2",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-3-lesson-2",
-      "metadata": {
-        "isPrimary": false,
         "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-3-2-009-to-ccss-hsa-apr-b-3",
+      "id": "math.alignment.im3-example-3-2-008-to-ccss-a-sse-a-2",
       "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.3.2.009",
-      "targetId": "math.standard.ccss.hsa-apr-b-3",
+      "sourceId": "math.im3.example.3.2.008",
+      "targetId": "math.standard.ccss.a-sse-a-2",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-3-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.3.2.008"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-3-lesson-2",
+      "rationale": "Identify the repeated expression in a quadratic form.",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-3-2-009-to-ccss-hsa-rei-b-4",
+      "id": "math.alignment.im3-example-3-2-009-to-ccss-a-sse-a-2",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.3.2.009",
-      "targetId": "math.standard.ccss.hsa-rei-b-4",
+      "targetId": "math.standard.ccss.a-sse-a-2",
       "weight": 0.5,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-3-lesson-2",
-          "note": "Mapped via lesson standard"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.3.2.009"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-3-lesson-2",
+      "rationale": "Use substitution to obtain a quadratic equation. Solve it and recover the original variable.",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-3-2-009-to-ccss-hsa-rei-b-4b",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.3.2.009",
+      "targetId": "math.standard.ccss.hsa-rei-b-4b",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.3.2.009"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "rationale": "Use substitution to obtain a quadratic equation. Solve it and recover the original variable.",
       "metadata": {
         "isPrimary": false,
         "course": "im3"
@@ -665,20 +317,17 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-3-lesson-3",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.3.3.010"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-3-lesson-3",
+      "rationale": "Prove the identity by expanding and collecting terms.",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -690,20 +339,17 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-3-lesson-3",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.3.3.011"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-3-lesson-3",
+      "rationale": "Use a polynomial identity to prove a geometric relation.",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
@@ -715,42 +361,16 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-3-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.3.4.012"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-3-lesson-4",
+      "rationale": "Use the remainder to evaluate a polynomial.",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-3-4-012-to-ccss-hsa-apr-b-3",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.3.4.012",
-      "targetId": "math.standard.ccss.hsa-apr-b-3",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-3-lesson-4",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-3-lesson-4",
-      "metadata": {
-        "isPrimary": false,
         "course": "im3"
       }
     },
@@ -759,44 +379,40 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.3.4.013",
       "targetId": "math.standard.ccss.hsa-apr-b-2",
-      "weight": 0.75,
-      "confidence": "high",
+      "weight": 0.5,
+      "confidence": "medium",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-3-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.3.4.013"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-3-lesson-4",
+      "rationale": "Evaluate the model by synthetic substitution. Interpret the result in context.",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-3-4-013-to-ccss-hsa-apr-b-3",
+      "id": "math.alignment.im3-example-3-4-013-to-ccss-hsf-if-a-2",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.3.4.013",
-      "targetId": "math.standard.ccss.hsa-apr-b-3",
+      "targetId": "math.standard.ccss.hsf-if-a-2",
       "weight": 0.5,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-3-lesson-4",
-          "note": "Mapped via lesson standard"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.3.4.013"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-3-lesson-4",
+      "rationale": "Evaluate the model by synthetic substitution. Interpret the result in context.",
       "metadata": {
         "isPrimary": false,
         "course": "im3"
@@ -811,42 +427,16 @@
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-3-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.3.4.014"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-3-lesson-4",
+      "rationale": "Use a zero remainder to confirm a factor.",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
-      }
-    },
-    {
-      "id": "math.alignment.im3-example-3-4-014-to-ccss-hsa-apr-b-3",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im3.example.3.4.014",
-      "targetId": "math.standard.ccss.hsa-apr-b-3",
-      "weight": 0.5,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-3-lesson-4",
-          "note": "Mapped via lesson standard"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-3-lesson-4",
-      "metadata": {
-        "isPrimary": false,
         "course": "im3"
       }
     },
@@ -855,49 +445,263 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.3.5.015",
       "targetId": "math.standard.ccss.hsa-apr-b-3",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.3.5.015"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "rationale": "Count roots with multiplicity. Factor the polynomial and solve for nonreal roots.",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-3-5-015-to-ccss-hsn-cn-c-9",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.3.5.015",
+      "targetId": "math.standard.ccss.hsn-cn-c-9",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-3-lesson-5",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.3.5.015"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-3-lesson-5",
+      "rationale": "Count roots with multiplicity. Factor the polynomial and solve for nonreal roots.",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
       }
     },
     {
-      "id": "math.alignment.im3-example-3-5-016-to-ccss-hsa-apr-b-3",
+      "id": "math.alignment.im3-example-3-5-015-to-ccss-n-cn-c-7",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.3.5.015",
+      "targetId": "math.standard.ccss.n-cn-c-7",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.3.5.015"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "rationale": "Count roots with multiplicity. Factor the polynomial and solve for nonreal roots.",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-3-5-016-to-ccss-hsn-cn-c-9",
       "type": "aligned_to_standard",
       "sourceId": "math.im3.example.3.5.016",
+      "targetId": "math.standard.ccss.hsn-cn-c-9",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.3.5.016"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "rationale": "Use the degree to check the total number of roots after counting possible real roots.",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-3-5-017-to-ccss-hsa-apr-b-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.3.5.017",
+      "targetId": "math.standard.ccss.hsa-apr-b-2",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.3.5.017"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "rationale": "Find the zeros by division and factoring. Use real intercepts and end behavior to sketch the graph.",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-3-5-017-to-ccss-hsa-apr-b-3",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.3.5.017",
       "targetId": "math.standard.ccss.hsa-apr-b-3",
       "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-3-lesson-5",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.3.5.017"
         }
       ],
       "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derivationMethod": "worked-example-review",
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-3-lesson-5",
+      "rationale": "Find the zeros by division and factoring. Use real intercepts and end behavior to sketch the graph.",
       "metadata": {
         "isPrimary": true,
-        "course": "im3",
-        "originalWeight": 0.8,
-        "weightNormalization": "t5-review-remediation"
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-3-5-017-to-ccss-n-cn-c-7",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.3.5.017",
+      "targetId": "math.standard.ccss.n-cn-c-7",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.3.5.017"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "rationale": "Find the zeros by division and factoring. Use real intercepts and end behavior to sketch the graph.",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-3-5-018-to-ccss-a-sse-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.3.5.018",
+      "targetId": "math.standard.ccss.a-sse-a-2",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.3.5.018"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "rationale": "Read zeros from the graph. Use the corresponding factors and a point to write and expand the polynomial.",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-3-5-018-to-ccss-hsa-apr-a-1",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.3.5.018",
+      "targetId": "math.standard.ccss.hsa-apr-a-1",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.3.5.018"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "rationale": "Read zeros from the graph. Use the corresponding factors and a point to write and expand the polynomial.",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-3-5-018-to-ccss-hsa-apr-b-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.3.5.018",
+      "targetId": "math.standard.ccss.hsa-apr-b-2",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.3.5.018"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "rationale": "Read zeros from the graph. Use the corresponding factors and a point to write and expand the polynomial.",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-3-5-019-to-ccss-hsa-apr-b-3",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.3.5.019",
+      "targetId": "math.standard.ccss.hsa-apr-b-3",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.3.5.019"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "rationale": "Use the break-even points to write factors. Choose the graph that fits the profit data.",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-3-5-019-to-ccss-hsf-if-c-7c",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.3.5.019",
+      "targetId": "math.standard.ccss.hsf-if-c-7c",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.3.5.019"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "rationale": "Use the break-even points to write factors. Choose the graph that fits the profit data.",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
       }
     },
     {
@@ -1540,6 +1344,54 @@
       "id": "math.im3.edge.m2plus.edge.0036",
       "type": "appears_in_context",
       "sourceId": "math.im3.example.3.5.016",
+      "targetId": "math.im3.lesson.3.5",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "3",
+        "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.3.5.017.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.3.5.017",
+      "targetId": "math.im3.lesson.3.5",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "3",
+        "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.3.5.018.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.3.5.018",
+      "targetId": "math.im3.lesson.3.5",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "3",
+        "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.3.5.019.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.3.5.019",
       "targetId": "math.im3.lesson.3.5",
       "weight": 0.75,
       "confidence": "medium",
@@ -2237,6 +2089,54 @@
       "type": "contains",
       "sourceId": "math.im3.lesson.3.5",
       "targetId": "math.im3.example.3.5.016",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "3",
+        "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.3.5.017.contains",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.3.5",
+      "targetId": "math.im3.example.3.5.017",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "3",
+        "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.3.5.018.contains",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.3.5",
+      "targetId": "math.im3.example.3.5.018",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "3",
+        "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.3.5.019.contains",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.3.5",
+      "targetId": "math.im3.example.3.5.019",
       "weight": 1,
       "confidence": "high",
       "reviewStatus": "draft",

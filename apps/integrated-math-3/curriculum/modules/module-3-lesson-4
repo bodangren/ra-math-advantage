@@ -9,310 +9,317 @@ Source: (Module 3, Lesson 3-4, Int3_0304_practice.docx)
 
 ## Vocabulary
 
-* **Synthetic Substitution** — A streamlined method for evaluating a polynomial at a given value by using only the coefficients and basic arithmetic operations.
-* **Depressed Polynomial** — The quotient obtained when a polynomial is divided by a binomial factor; it has a degree one less than the original polynomial.
-* **Remainder Theorem** — If a polynomial [f(x)] is divided by [(x - c)], the remainder equals [f(c)].
-* **Factor Theorem** — A polynomial [f(x)] has a factor [(x - c)] if and only if [f(c) = 0]. This is a special case of the Remainder Theorem.
+* **Synthetic Substitution** — Use the coefficients of a polynomial to find its value at an input c.
+* **Depressed Polynomial** — The quotient after division by a linear factor. Its degree is one less than the degree of the original polynomial.
+* **Remainder Theorem** — Division of f(x) by x − c gives the remainder f(c).
+* **Factor Theorem** — The expression x − c is a factor of f(x) if and only if f(c) = 0.
 
 ## Explore: Connecting Division and Function Values
 
-When you divide a polynomial by a linear expression, the remainder carries information about the original polynomial. The Remainder Theorem reveals that you do not need to perform the full division to find this remainder — you simply evaluate the polynomial at the appropriate value.
+Write the division equation f(x) = (x − c)Q(x) + r. Here Q(x) is the quotient and r is a constant.
 
-Inquiry Question:
-How can knowing the remainder when dividing by [(x - c)] tell you whether [(x - c)] is a factor of the polynomial?
+What happens to the product (x − c)Q(x) when you use x = c?
+How can the remainder tell you if x − c is a factor?
 
 ## Learn: The Remainder and Factor Theorems
 
-### Key Concept: Synthetic Substitution
+Substitute c into the division equation. Then f(c) = (c − c)Q(c) + r = r.
+If f(c) = 0, the remainder is zero. Thus f(x) = (x − c)Q(x).
+If x − c is a factor, division gives zero remainder. Thus f(c) = 0.
 
-To evaluate [f(c)] for a polynomial using synthetic substitution:
-
-1. Write the coefficients of the polynomial in order, including zeros for missing terms.
-2. Bring down the leading coefficient.
-3. Multiply by [c] and add to the next coefficient.
-4. Repeat until all coefficients are processed.
-5. The final sum is [f(c)].
-
-### Key Concept: Remainder Theorem
-
-If [f(x)] is divided by [(x - c)], then the remainder is [f(c)].
-
-This means:
-* If you want [f(c)], divide by [(x - c)] and look at the remainder.
-* If you want to check if [(x - c)] is a factor, compute [f(c)]. If [f(c) = 0], then [(x - c)] is a factor.
-
-### Key Concept: Factor Theorem
-
-Since [(x - c)] is a factor of [f(x)] if and only if [f(c) = 0]:
-* If [f(c) = 0], then [(x - c)] is a factor.
-* If [(x - c)] is a factor, then [f(c) = 0].
-
-When one factor is known, you can use synthetic division to find the remaining factor(s).
+1. Solve x − c = 0 to find the synthetic input. For x + b, use −b.
+2. List the coefficients in descending order of powers. Write zero for each missing power.
+3. Copy the first coefficient to the bottom row.
+4. Multiply the last bottom entry by c. Add the product to the next coefficient.
+5. Repeat Step 4 through the constant term. The last entry is f(c).
+6. Read the other bottom entries as the coefficients of the quotient for division by x − c.
 
 ## Example 1 — Use Synthetic Substitution to Evaluate Polynomials
 
-Use synthetic substitution to find [f(-5)] and [f(2)] for each function.
+### Step 1: Evaluate at two inputs
 
-### Step 1: Set Up Synthetic Substitution for [f(-5)]
+For Problems 1–8, use synthetic substitution to find f(−5) and f(2).
 
-**Problem 1:** [f(x) = x^3 + 2x^2 - 3x + 1]
+**Problem 1.** f(x) = x³ + 2x² − 3x + 1
 
-Coefficients: 1, 2, -3, 1
+Start with 1. Multiply by −5 and add 2 to get −3. Repeat with each new bottom entry.
 
-For [f(-5)]:
+| Input −5 | 1 | 2 | −3 | 1 |
+|---|---|---|---|---|
+| Products | | −5 | 15 | −60 |
+| Bottom row | 1 | −3 | 12 | −59 |
 
-| -5 | 1 | 2 | -3 | 1 |
-|----|---|---|---|---|
-| | | -5 | 15 | -60 |
-| | 1 | -3 | 12 | -59 |
+Thus f(−5) = −59. Check by substitution. The sum is −125 + 50 + 15 + 1 = −59.
 
-[f(-5) = -59]
+Start again with the original coefficients.
 
-For [f(2)]:
+| Input 2 | 1 | 2 | −3 | 1 |
+|---|---|---|---|---|
+| Products | | 2 | 8 | 10 |
+| Bottom row | 1 | 4 | 5 | 11 |
 
-| 2 | 1 | 2 | -3 | 1 |
-|---|--|--|---|---|
-| | | 2 | 8 | 10 |
-| | 1 | 4 | 5 | 11 |
+Thus f(2) = 11. The direct check gives 8 + 8 − 6 + 1 = 11.
 
-[f(2) = 11]
+**Problem 2.** f(x) = x² − 8x + 6
 
-**Problem 2:** [f(x) = x^2 - 8x + 6]
+At −5, the products are −5 and 65. The bottom row is 1, −13, 71. Thus f(−5) = 71.
+At 2, the products are 2 and −12. The bottom row is 1, −6, −6. Thus f(2) = −6.
 
-Coefficients: 1, -8, 6
+**Problem 3.** f(x) = 3x⁴ + x³ − 2x² + x + 12
 
-For [f(-5)]:
+**Problem 4.** f(x) = 2x³ − 8x² − 2x + 5
 
-| -5 | 1 | -8 | 6 |
-|----|---|----|---|
-| | | -5 | 65 |
-| | 1 | -13 | 71 |
+**Problem 5.** f(x) = x³ − 5x + 2
 
-[f(-5) = 71]
+**Problem 6.** f(x) = x⁵ + 8x³ + 2x − 15
 
-For [f(2)]:
+**Problem 7.** f(x) = x⁶ − 4x⁴ + 3x² − 10
 
-| 2 | 1 | -8 | 6 |
-|---|--|---|---|
-| | | 2 | -12 |
-| | 1 | -6 | -6 |
+**Problem 8.** f(x) = x⁴ − 6x − 8
 
-[f(2) = -6]
+### Step 2: Account for missing powers
 
-**Problem 3:** [f(x) = 3x^4 + x^3 - 2x^2 + x + 12]
+For Problems 9–20, use synthetic substitution to find f(2) and f(−1).
 
-**Problem 4:** [f(x) = 2x^3 - 8x^2 - 2x + 5]
+**Problem 9.** f(x) = x² + 6x + 5
 
-**Problem 5:** [f(x) = x^3 - 5x + 2]
+**Problem 10.** f(x) = x² − x + 1
 
-**Problem 6:** [f(x) = x^5 + 8x^3 + 2x - 15]
+**Problem 11.** f(x) = x² − 2x − 2
 
-**Problem 7:** [f(x) = x^6 - 4x^4 + 3x^2 - 10]
+**Problem 12.** f(x) = x³ + 2x² + 5
 
-**Problem 8:** [f(x) = x^4 - 6x - 8]
+**Problem 13.** f(x) = x³ − x² − 2x + 3
 
-### Step 2: Use Synthetic Substitution for [f(2)] and [f(-1)]
+**Problem 14.** f(x) = x³ + 6x² + x − 4
 
-Use synthetic substitution to find [f(2)] and [f(-1)] for each function.
+**Problem 15.** f(x) = x³ − 3x² + x − 2
 
-**Problem 9:** [f(x) = x^2 + 6x + 5]
+**Problem 16.** f(x) = x³ − 5x² − x + 6
 
-**Problem 10:** [f(x) = x^2 - x + 1]
+**Problem 17.** f(x) = x⁴ + 2x² − 9
 
-**Problem 11:** [f(x) = x^2 - 2x - 2]
+The terms in x³ and x are missing. Use 1, 0, 2, 0, −9.
+At 2, the bottom row is 1, 2, 6, 12, 15. Thus f(2) = 15.
+At −1, the bottom row is 1, −1, 3, −3, −6. Thus f(−1) = −6.
 
-**Problem 12:** [f(x) = x^3 + 2x^2 + 5]
+**Problem 18.** f(x) = x⁴ − 3x³ + 2x² − 2x + 6
 
-**Problem 13:** [f(x) = x^3 - x^2 - 2x + 3]
+**Problem 19.** f(x) = x⁵ − 7x³ − 4x + 10
 
-**Problem 14:** [f(x) = x^3 + 6x^2 + x - 4]
-
-**Problem 15:** [f(x) = x^3 - 3x^2 + x - 2]
-
-**Problem 16:** [f(x) = x^3 - 5x^2 - x + 6]
-
-**Problem 17:** [f(x) = x^4 + 2x^2 - 9]
-
-**Problem 18:** [f(x) = x^4 - 3x^3 + 2x^2 - 2x + 6]
-
-**Problem 19:** [f(x) = x^5 - 7x^3 - 4x + 10]
-
-**Problem 20:** [f(x) = x^6 - 2x^5 + x^4 + x^3 - 9x^2 - 20]
+**Problem 20.** f(x) = x⁶ − 2x⁵ + x⁴ + x³ − 9x² − 20
 
 ## Example 2 — Apply Polynomials to Real-World Situations
 
-### Step 1: Evaluate at Given Points
+### Step 1: Identify the input and the units
 
-**Problem 21. BUSINESS:** The revenue from online advertising in the United States from 2000 to 2015 can be modeled by [y = 0.01x^3 + 0.02x^2 + x + 6], where [x] is the number of years since 2000 and [y] is the revenue in billions of U.S. dollars.
+For each model, use synthetic substitution. Check the time interval that the data cover.
+A prediction outside that interval is an extrapolation. Its accuracy depends on whether the same trend continues.
 
-**a.** Estimate the revenue from online advertising in 2008.
+**Problem 21.** The model y = 0.01x³ + 0.02x² + x + 6 describes online advertising revenue in the United States from 2000 to 2015.
+The input x counts years since 2000. The output y gives revenue in billions of U.S. dollars.
 
-**b.** Predict the revenue from online advertising in 2022.
+**a.** Estimate the revenue in 2008.
 
-**Problem 22. PROFIT:** The profit, in thousands, of Clyde's Corporation can be modeled by [P(y) = y^4 - 4y^3 + 2y^2 + 10y - 200], where [y] is the number of years after the business was started. Predict the profit of Clyde's Corporation after 10 years.
+**b.** Predict the revenue in 2022. Identify the year outside the data interval. Name this type of prediction.
+
+**Problem 22.** The model P(y) = y⁴ − 4y³ + 2y² + 10y − 200 gives the profit of Clyde's Corporation in thousands.
+The input y counts years since the business started. Predict the profit after 10 years.
+
+### Step 2: Evaluate the profit model and interpret the output
+
+Use y = 10 for Problem 22. Multiply each bottom entry by 10 to get the next product.
+
+| Input 10 | 1 | −4 | 2 | 10 | −200 |
+|---|---|---|---|---|---|
+| Products | | 10 | 60 | 620 | 6300 |
+| Bottom row | 1 | 6 | 62 | 630 | 6100 |
+
+The model gives P(10) = 6100. Each unit represents one thousand.
+The predicted profit is 6100 × 1000 = 6,100,000 in the original units.
 
 ## Example 3 — Find Remaining Factors Using the Factor Theorem
 
-Given a polynomial and one of its factors, find the remaining factors of the polynomial.
+For Problems 23–44, use synthetic division to check each given factor.
+State the quotient and remainder. Factor the quotient over the rational numbers.
 
-### Step 1: Use Synthetic Division with the Known Factor
+### Step 1: Test the zero and factor the quotient
 
-**Problem 23:** [x^3 - 3x + 2]; factor is [x + 2]
+**Problem 23.** x³ − 3x + 2. Given factor x + 2.
 
-Since [x + 2 = 0] when [x = -2], use synthetic division with [-2].
+**Problem 24.** x⁴ + 2x³ − 8x − 16. Given factor x + 2.
 
-| -2 | 1 | 0 | -3 | 2 |
-|----|---|---|---|---|
-| | | -2 | 4 | -2 |
-| | 1 | -2 | 1 | 0 |
+For Problem 24, solve x + 2 = 0. Use −2 as the input. Include zero for the missing x² term.
 
-The remainder is 0, confirming [(x + 2)] is a factor.
-The quotient is [x^2 - 2x + 1 = (x - 1)^2].
+| Input −2 | 1 | 2 | 0 | −8 | −16 |
+|---|---|---|---|---|---|
+| Products | | −2 | 0 | 0 | 16 |
+| Bottom row | 1 | 0 | 0 | −8 | 0 |
 
-So: [x^3 - 3x + 2 = (x + 2)(x - 1)^2]
+The zero remainder confirms the factor x + 2.
+The quotient is the difference of cubes x³ − 8 = (x − 2)(x² + 2x + 4).
+The full factorization is (x + 2)(x − 2)(x² + 2x + 4).
+Multiply the last two factors to check that the middle terms cancel.
 
-**Problem 24:** [x^4 + 2x^3 - 8x - 16]; factor is [x + 2]
+**Problem 25.** x³ − x² − 10x − 8. Given factor x + 2.
 
-Use synthetic division with [-2].
+**Problem 26.** x³ − x² − 5x − 3. Given factor x − 3.
 
-| -2 | 1 | 2 | 0 | -8 | -16 |
-|----|---|---|---|----|----|
-| | | -2 | 0 | 0 | 16 |
-| | 1 | 0 | 0 | -8 | 0 |
+**Problem 27.** 2x³ + 17x² + 23x − 42. Given factor x − 1.
 
-Quotient: [x^3 - 8 = (x - 2)(x^2 + 2x + 4)]
+**Problem 28.** 2x³ + 7x² − 53x − 28. Given factor x − 4.
 
-Full factorization: [(x + 2)(x - 2)(x^2 + 2x + 4)]
+**Problem 29.** x⁴ + 2x³ + 2x² − 2x − 3. Given factor x − 1.
 
-**Problem 25:** [x^3 - x^2 - 10x - 8]; factor is [x + 2]
+**Problem 30.** 3x³ − 19x² − 15x + 7. Given factor x − 7.
 
-**Problem 26:** [x^3 - x^2 - 5x - 3]; factor is [x - 3]
+**Problem 31.** x³ + 2x² − x − 2. Given factor x + 1.
 
-**Problem 27:** [2x^3 + 17x^2 + 23x - 42]; factor is [x - 1]
+**Problem 32.** x³ + x² − 5x + 3. Given factor x − 1.
 
-**Problem 28:** [2x^3 + 7x^2 - 53x - 28]; factor is [x - 4]
+**Problem 33.** x³ + 3x² − 4x − 12. Given factor x + 3.
 
-**Problem 29:** [x^4 + 2x^3 + 2x^2 - 2x - 3]; factor is [x - 1]
+**Problem 34.** x³ − 6x² + 11x − 6. Given factor x − 3.
 
-**Problem 30:** [x^3 + 2x^2 - x - 2]; factor is [x + 2]
+**Problem 35.** x³ + 2x² − 33x − 90. Given factor x + 5.
 
-**Problem 31:** [x^3 + 2x^2 - x - 2]; factor is [x + 1]
+**Problem 36.** x³ − 6x² + 32. Given factor x − 4.
 
-**Problem 32:** [x^3 + x^2 - 5x + 3]; factor is [x - 1]
+**Problem 37.** x³ − x² − 10x − 8. Given factor x + 2.
 
-**Problem 33:** [x^3 + 3x^2 - 4x - 12]; factor is [x + 3]
+**Problem 38.** x³ − 19x + 30. Given factor x − 2.
 
-**Problem 34:** [x^3 - 6x^2 + 11x - 6]; factor is [x - 3]
+**Problem 39.** 2x³ + x² − 2x − 1. Given factor x + 1.
 
-**Problem 35:** [x^3 + 2x^2 - 33x - 90]; factor is [x + 5]
+**Problem 40.** 2x³ + x² − 5x + 2. Given factor x + 2.
 
-**Problem 36:** [x^3 - 6x^2 + 32]; factor is [x - 4]
+### Step 2: Adjust the quotient when the leading coefficient of the divisor differs from 1
 
-**Problem 37:** [x^3 - x^2 - 10x - 8]; factor is [x + 2]
+**Problem 41.** 3x³ + 4x² − 5x − 2. Given factor 3x + 1.
 
-**Problem 38:** [x^3 - 19x + 30]; factor is [x - 2]
+Solve 3x + 1 = 0. Use −1/3 as the input.
 
-**Problem 39:** [2x^3 + x^2 - 2x - 1]; factor is [x + 1]
+| Input −1/3 | 3 | 4 | −5 | −2 |
+|---|---|---|---|---|
+| Products | | −1 | −1 | 2 |
+| Bottom row | 3 | 3 | −6 | 0 |
 
-**Problem 40:** [2x^3 + x^2 - 5x + 2]; factor is [x + 2]
+The remainder is zero. The quotient for x + 1/3 is 3x² + 3x − 6.
+Since 3x + 1 = 3(x + 1/3), divide this quotient by 3.
+The quotient for 3x + 1 is x² + x − 2 = (x + 2)(x − 1).
+Thus 3x³ + 4x² − 5x − 2 = (3x + 1)(x + 2)(x − 1).
 
-**Problem 41:** [3x^3 + 4x^2 - 5x - 2]; factor is [3x + 1]
+**Problem 42.** 3x³ + x² + x − 2. Given factor 3x − 2.
 
-**Problem 42:** [3x^3 + x^2 + x - 2]; factor is [3x - 2]
+**Problem 43.** 6x³ − 25x² + 2x + 8. Given factor 2x + 1.
 
-**Problem 43:** [6x^3 - 25x^2 + 2x + 8]; factor is [2x + 1]
-
-**Problem 44:** [16x^5 - 32x^4 - 81x + 162]; factor is [2x - 3]
+**Problem 44.** 16x⁵ − 32x⁴ − 81x + 162. Given factor 2x − 3.
 
 ## Mixed Exercises
 
-**Problem 45. REASONING:** Jessica evaluates the polynomial [p(x) = x^3 - 5x^2 + 3x + 5] for a factor using synthetic substitution. Some of his work is shown below. Find the values of [a] and [b].
+**Problem 45.** Jessica uses synthetic substitution to evaluate p(x) = x³ − 5x² + 3x + 5. Find a and b.
 
-| a | 1 | -5 | 3 | 5 |
-|---|--|----|---|---|
-| | | 11 | 66 | 759 |
-| | 1 | 6 | 69 | b |
+| Input a | 1 | −5 | 3 | 5 |
+|---|---|---|---|---|
+| Products | | 11 | 66 | 759 |
+| Bottom row | 1 | 6 | 69 | b |
 
-**Problem 46. STATE YOUR ASSUMPTION:** The revenue from streaming music services in the United States from 2005 to 2016 can be modeled by [y = 0.26x^5 - 7.48x^4 + 79.20x^3 - 333.33x^2 + 481.68x + 99.13], where [x] is the number of years since 2005 and [y] is the revenue in millions of U.S. dollars.
+**Problem 46.** The model y = 0.26x⁵ − 7.48x⁴ + 79.20x³ − 333.33x² + 481.68x + 99.13 describes U.S. streaming music revenue from 2005 to 2016.
+The input x counts years since 2005. The output y gives revenue in millions of U.S. dollars.
 
-**a.** Estimate the revenue from streaming music services in 2010.
+**a.** Estimate the revenue in 2010.
 
-**b.** What might the revenue from streaming music services be in 2020? What assumption did you make to make your prediction?
+**b.** Predict the revenue in 2020. State the assumption that you use for this prediction.
 
-**Problem 47. NATURAL EXPONENTIAL FUNCTION:** The natural exponential function [y = e^x] is a special function that is applied in many fields such as physics, biology, and economics. It is not a polynomial function, however for small values of [x], the value of [e^x] is very closely approximated by the polynomial function [f(x) = \frac{1}{6}x^3 + \frac{1}{2}x^2 + x + 1]. Use synthetic substitution to determine [f(0.1)].
+**Problem 47.** Near x = 0, the polynomial f(x) = x³/6 + x²/2 + x + 1 approximates the exponential function y = eˣ.
+Use synthetic substitution to find f(0.1).
 
-**Find values of [k] so that each remainder is 3.**
+For Problems 48–51, find all values of k that give a remainder of 3.
 
-**Problem 48.** [(x^2 - x + k) \div (x - 1)]
+**Problem 48.** (x² − x + k) ÷ (x − 1)
 
-**Problem 49.** [(x^2 + kx - 17) \div (x - 2)]
+**Problem 49.** (x² + kx − 17) ÷ (x − 2)
 
-**Problem 50.** [(x^2 + 5x + 7) \div (x + k)]
+**Problem 50.** (x² + 5x + 7) ÷ (x + k)
 
-**Problem 51.** [(x^3 + 4x^2 + x + k) \div (x + 2)]
+**Problem 51.** (x³ + 4x² + x + k) ÷ (x + 2)
 
-**Problem 52.** If [f(-8) = 0] and [f(x) = x^3 - x^2 - 58x + 112], find all the zeros of [f(x)] and use them to graph the function.
+**Problem 52.** Let f(x) = x³ − x² − 58x + 112. Use f(−8) = 0 to find all zeros. Use the zeros to graph f.
 
-**Problem 53. REASONING:** If [P(1) = 0] and [P(x) = 10x^3 + kx^2 - 16x + 3], find all the factors of [P(x)] and use them to graph the function. Explain your reasoning.
+**Problem 53.** Let P(x) = 10x³ + kx² − 16x + 3. Use P(1) = 0 to find k.
+Factor P(x) completely. Use the factors to graph P. Explain your reasoning.
 
-**Problem 54. GEOMETRY:** The volume of a box with a square base is [V(x) = 2x^3 + 15x^2 + 36x + 27]. If the height of the box is [(2x + 3)] units, what are the measures of the sides of the base in terms of [x]?
+**Problem 54.** A box has a square base and a volume of V(x) = 2x³ + 15x² + 36x + 27 cubic units.
+The height is 2x + 3 units. Find the length of each side of the base in terms of x. Use positive dimensions.
 
-**Problem 55. GEOMETRY:** The average value of a franchise in the National Football League from 2000 to 2018 can be modeled by [y = -0.037x^5 + 1.658x^4 - 24.804x^3 + 145.100x^2 - 207.594x + 482.008], where [x] is the number of years since 2000 and [y] is the value in millions of U.S. dollars.
+**Problem 55.** The model y = −0.037x⁵ + 1.658x⁴ − 24.804x³ + 145.100x² − 207.594x + 482.008 describes average National Football League franchise values from 2000 to 2018.
+The input x counts years since 2000. The output y gives the average value in millions of U.S. dollars.
 
-**a.** Complete the table of estimated values. Round to the nearest million.
+**a.** Complete the table. Round each estimate to the nearest million dollars.
 
-![](media/image1.png)
+| Year | 2003 | 2012 | 2021 | 2025 |
+|---|---|---|---|---|
+| Estimated value in millions | | | | |
 
-**b.** What assumption did you make to make your predictions? Do you think the assumption is valid? Explain.
+**b.** State the assumption that you use to predict future values. Is it reasonable? Use your results to explain.
 
-**Problem 56. CONSTRUCT ARGUMENTS:** Divide the polynomial function [f(x) = 4x^3 - 10x + 8] by the factor [(x + 5)]. Then state and confirm the Remainder Theorem for this particular polynomial function and factor.
+**Problem 56.** Divide f(x) = 4x³ − 10x + 8 by the divisor x + 5.
+State the Remainder Theorem for this division. Evaluate f directly to check your remainder.
 
-**Problem 57. REGULARITY:** The polynomial function [P(x)] is symmetric in the [y]-axis and contains the point (2, -5). What is the remainder when [P(x)] is divided by [(x + 2)]? Explain your reasoning.
+**Problem 57.** The graph of the polynomial P is symmetric about the y-axis. It contains the point (2, −5).
+Find the remainder when you divide P(x) by x + 2. Explain your reasoning.
 
-**Problem 58. STRUCTURE:** Verify the Remainder Theorem for the polynomial [x^2 + 3x + 5] and the factor [(x - ![](media/image2.wmf))] by first using synthetic division and then evaluating for [x = ![](media/image2.wmf)].
+**Problem 58.** Use synthetic division with the polynomial x² + 3x + 5 and the divisor x − √3.
+Then substitute x = √3 into the polynomial to verify the Remainder Theorem.
 
-**Problem 59. STRUCTURE:** If [(x + 6)] is a factor of [kx^3 + 15x^2 + 13x - 30], determine the value of [k], factor the polynomial and confirm the result graphically.
+**Problem 59.** The polynomial kx³ + 15x² + 13x − 30 has the factor x + 6.
+Find k. Factor the polynomial. Use a graph to confirm your result.
 
-**Problem 60. REGULARITY:** Polynomial [f(x)] is divided by [x - c]. What can you conclude if:
+**Problem 60.** Suppose you divide a polynomial f(x) by x − c. What can you conclude in each case?
 
-**a.** the remainder is 0?
+**a.** The remainder is 0.
 
-**b.** the remainder is 1?
+**b.** The remainder is 1.
 
-**c.** the quotient is 1, and the remainder is 0?
+**c.** The quotient is 1 and the remainder is 0.
 
-**Problem 61. CREATE:** Write a polynomial function that has a double zero of 1 and a double zero of -5. Graph the function.
+**Problem 61.** Write a polynomial function with a double zero at 1 and a double zero at −5. Graph the function.
 
-**Problem 62. PERSEVERE:** For a cubic function [P(x)], [P(2) = -90], [P(-8) = 0], and [P(5) = 0].
+**Problem 62.** A cubic function P satisfies P(2) = −90, P(−8) = 0 and P(5) = 0.
 
-**a.** Write two possible equations for [P(x)]. Explain your answer.
+**a.** Write two possible equations for P(x). Explain how each meets the conditions.
 
-**b.** Graph your equations from part a. What three points do these graphs have in common?
+**b.** Graph both equations. Identify the three points that the graphs have in common.
 
-**c.** If [P(4) = 60], write the equation for [P(x)].
+**c.** Find the equation for P(x) if P(4) = 60.
 
-**Problem 63. ANALYZE:** Review the definition for the Factor Theorem. Provide a proof of the theorem.
+**Problem 63.** State the Factor Theorem. Prove both directions.
 
-**Problem 64. CREATE:** Write a cubic function that has a remainder of 8 for [f(2)] and a remainder of -5 for [f(3)].
+**Problem 64.** Write a cubic function f with f(2) = 8 and f(3) = −5.
+Verify the remainders for division by x − 2 and x − 3.
 
-**Problem 65. PERSEVERE:** Show that the quartic function [f(x) = ax^4 + bx^3 + cx^2 + dx + e] will always have a rational zero when the numbers 1, -2, 3, 4, and -6 are randomly assigned to replace [a] through [e], and all of the numbers are used.
+**Problem 65.** Let f(x) = ax⁴ + bx³ + cx² + dx + e. Assign the numbers 1, −2, 3, 4 and −6 to a, b, c, d and e in any order.
+Use each number once. Prove that f always has a rational zero.
 
-**Problem 66. WRITE:** Explain how the zeros of a function can be located by using the Remainder Theorem and making a table of values for different input values and then comparing the remainders.
+**Problem 66.** Explain how to use the Remainder Theorem and a table of inputs and remainders to locate zeros.
 
-**Problem 67. FIND THE ERROR:** The table shows the [x]-values and their corresponding [P(x)] values for a polynomial function. Tyrone and Nia used the Factor Theorem to find factors of [P(x)]. Is either of them correct? Explain your reasoning.
+**Problem 67.** Tyrone says that x + 1 and x − 2 are factors of P(x).
+Nia says that x − 6 is a factor. Which claims does the table support? Explain your reasoning.
 
-![](media/image3.png)
-
+| x | −3 | −1 | 0 | 1 | 2 | 4 |
+|---|---|---|---|---|---|---|
+| P(x) | −18 | 0 | 6 | 2 | 0 | 122 |
 
 ## Objective Alignment
 
-- **3e.** Evaluate functions by using synthetic substitution. Proficiency means a student can use synthetic substitution to evaluate a polynomial at a given value and interpret the result accurately.
-- **3f.** Use the Factor Theorem to determine factors of polynomials. Proficiency means a student can test candidate zeros efficiently and decide whether a linear expression is a factor based on the function value.
+- **3e.** Evaluate functions by using synthetic substitution. Check the input, coefficients and final entry. Interpret the result in the units of the model.
+- **3f.** Use the Factor Theorem to determine factors of polynomials. Verify a zero remainder and factor the quotient. Account for the leading coefficient of the divisor.
+
 ## Review Notes
 
-* Images referenced in the worksheet:
-  * ![](media/image1.png) — table of NFL franchise values (Problem 55)
-  * ![](media/image2.wmf) — mathematical expression referenced in Problem 58
-  * ![](media/image3.png) — error analysis table for Problem 67
-* Teachers should consult the original worksheet for exact diagrams and values.
-* The worksheet contains 67 practice problems involving synthetic substitution, the Remainder Theorem, the Factor Theorem, and applied problems.
+* Reserve Problems 5, 21 and 27 for Independent practice in the app. Reserve Problem 23 for Guided practice.
+* The worksheet repeats Problem 25 as Problem 37. Count the pair once when you check mastery.
+* In Problem 55, the estimates are 621, 1197, 1740 and −15,255 million dollars. The negative estimate for 2025 shows the risk of extrapolation.
+* In Problem 56, f(−5) = −442. In Problem 58, the remainder is 8 + 3√3. Neither divisor is a factor.
+* In Problem 67, P(−1) and P(2) are zero. These values support both of Tyrone's factors.
+  Nia uses an output as an input. The table gives P(0) = 6. It gives no value for P(6), so the table cannot establish her claim.

@@ -5,246 +5,310 @@ Source: (Module 3, Lesson 3-2, Int3_0302_practice.docx)
 ## Today's Goals
 
 * Solve polynomial equations by factoring.
-* Solve polynomial equations in quadratic form and factoring.
+* Write equations in quadratic form. Factor and solve for the original variable.
+* Use the conditions of a volume problem to select a solution.
 
 ## Vocabulary
 
-* **Factoring Completely** — Expressing a polynomial as a product of factors that cannot be factored further using real number coefficients.
-* **Prime Polynomial** — A polynomial that cannot be written as a product of two polynomials with integral coefficients.
-* **Sum of Cubes** — A polynomial of the form [a^3 + b^3] that factors as [(a + b)(a^2 - ab + b^2)].
-* **Difference of Cubes** — A polynomial of the form [a^3 - b^3] that factors as [(a - b)(a^2 + ab + b^2)].
-* **Quadratic Form** — An expression of degree [2n] that can be written as [au^2 + bu + c] where [u = x^n].
-* **Zero Product Property** — If [AB = 0], then either [A = 0] or [B = 0].
+* **Factor completely** — Take out the greatest common factor. Write the remaining polynomial as a product of factors that cannot split further over the integers.
+* **Prime polynomial** — After you remove any common numerical factor, you cannot write the polynomial as a product of two nonconstant polynomials with integer coefficients.
+* **Quadratic form** — An expression that you can write as au² + bu + c, where a ≠ 0. In this lesson, u can be a power of x or a constant times that power.
+* **Zero product property** — If AB = 0, then A = 0 or B = 0 or both.
 
-## Explore: Why Factoring Matters
+## Explore: Why Keep Every Factor?
 
-Factoring polynomial expressions reveals their structure and allows us to solve equations. When a polynomial equals zero, finding its factors helps identify the roots. This connects to the Fundamental Theorem of Algebra, which tells us that every polynomial of degree [n] has exactly [n] complex roots.
-
-Inquiry Question:
-How can recognizing patterns like the difference of squares or sum/difference of cubes help you factor more efficiently?
+Compare x(x − 2) = 0 and x − 2 = 0. Which solution do you lose if you divide the first equation by x? When is division by x valid?
 
 ## Learn: Factoring and Solving Polynomial Equations
 
-### Key Concept: Special Factoring Patterns
+### Special factoring patterns
 
-**Difference of Squares:** [a^2 - b^2 = (a + b)(a - b)]
+* Difference of squares gives a² − b² = (a − b)(a + b).
+* Sum of cubes gives a³ + b³ = (a + b)(a² − ab + b²).
+* Difference of cubes gives a³ − b³ = (a − b)(a² + ab + b²).
+* Perfect square trinomials give a² + 2ab + b² = (a + b)² and a² − 2ab + b² = (a − b)².
 
-**Sum of Cubes:** [a^3 + b^3 = (a + b)(a^2 - ab + b^2)]
+Multiply the factors to check each identity. In each cube identity, the two terms in a²b cancel. The two terms in ab² also cancel.
 
-**Difference of Cubes:** [a^3 - b^3 = (a - b)(a^2 + ab + b^2)]
+### Solving polynomial equations
 
-**Perfect Square Trinomials:**
-* [a^2 + 2ab + b^2 = (a + b)^2]
-* [a^2 - 2ab + b^2 = (a - b)^2]
+1. Move all terms to one side. Set the resulting expression equal to zero.
+2. Remove the greatest common factor. Keep it in the product.
+3. Check for groups with a common factor. Look for special patterns in each factor.
+4. Set each nonconstant factor equal to zero. Use the quadratic formula if necessary.
+5. Check each solution in the original equation. For degree n ≥ 1, expect n complex roots when you count repetitions.
 
-### Key Concept: Solving Polynomial Equations
+For factoring exercises, use integer coefficients. Write “prime” if you cannot factor further and there is no common factor to remove. For equations, include real and nonreal solutions unless a condition restricts the domain. Use i² = −1.
 
-1. Move all terms to one side so the equation equals zero.
-2. Factor the polynomial completely.
-3. Apply the Zero Product Property: set each factor equal to zero.
-4. Solve each resulting equation.
-5. Check all solutions in the original equation.
+## Example 1 — Factor sums and differences of cubes
 
-## Examples 1-3
+Factor 8x³ + 125y¹². The cube roots of its terms are 2x and 5y⁴. Use the sum of cubes.
 
-**Factor completely. If the polynomial is not factorable, write prime.**
+8x³ + 125y¹² = (2x + 5y⁴)(4x² − 10xy⁴ + 25y⁸).
 
-**1.** [8c^3 - 27d^3]
+Now factor 54x⁵ − 128x²y³. Take out 2x² first. This leaves the cubes of 3x and 4y.
 
-**2.** [64x^4 + xy^3]
+54x⁵ − 128x²y³ = 2x²(27x³ − 64y³) = 2x²(3x − 4y)(9x² + 12xy + 16y²).
 
-**3.** [a^8 - a^2b^6]
+### Practice
 
-**4.** [x^6y^3 + y^9]
+Factor completely. Check each remaining factor for another pattern.
 
-**5.** [18x^6 + 5y^6]
+**1.** 8c³ − 27d³
 
-**6.** [w^3 - 2y^3]
+**2.** 64x⁴ + xy³
 
-**7.** [gx^2 - 3hx^2 - 6fy^2 - gy^2 + 6fx^2 + 3hy^2]
+**3.** a⁸ − a²b⁶
 
-**8.** [12ax^2 - 20cy^2 - 18bx^2 - 10ay^2 + 15by^2 + 24cx^2]
+**4.** x⁶y³ + y⁹
 
-**9.** [a^3x^2 - 16a^3x + 64a^3 - b^3x^2 + 16b^3x - 64b^3]
+**5.** 18x⁶ + 5y⁶
 
-**10.** [8x^5 - 25y^3 + 80x^4 - x^2y^3 + 200x^3 - 10xy^3]
+**6.** w³ − 2y³
 
-## Example 4
+## Example 2 — Factor by grouping
 
-**Solve each equation.**
+Factor 14ax² − 16by + 20cy + 28bx² − 35cx² − 8ay.
 
-**11.** [a^3 - 9a^2 + 14a = 0]
+1. Group the terms with x². This gives 14ax² + 28bx² − 35cx² = 7x²(2a + 4b − 5c).
+2. Group the terms with y. This gives −8ay − 16by + 20cy = −4y(2a + 4b − 5c).
+3. Take out the common factor 2a + 4b − 5c. The product is (7x² − 4y)(2a + 4b − 5c).
 
-**12.** [x^3 = 3x^2]
+### Practice
 
-**13.** [t^4 - 3t^3 - 40t^2 = 0]
+Factor completely by grouping.
 
-**14.** [b^3 - 8b^2 + 16b = 0]
+**7.** gx² − 3hx² − 6fy² − gy² + 6fx² + 3hy²
 
-![](media/image1.png)
+**8.** 12ax² − 20cy² − 18bx² − 10ay² + 15by² + 24cx²
 
-## Example 5
+## Example 3 — Combine difference of squares and cubes
 
-**15. FURNITURE** A modern table is constructed with four legs made of concrete cubes with cube-shaped notches.
+Factor 64x⁶ − y⁶. First write the expression as (8x³)² − (y³)².
 
-**a.** Define one or more variables and write an expression that represents the volume of one table leg.
+64x⁶ − y⁶ = (8x³ − y³)(8x³ + y³).
 
-**b.** Marisol determined that she will use 12,636 cubic inches of concrete to construct the four table legs. If the sides of the notches are 40% of the sides of the legs, how long are the sides of the legs?
+The first factor is a difference of cubes. The second is a sum of cubes. Use 2x and y in both identities.
 
-## Example 6
+64x⁶ − y⁶ = (2x − y)(2x + y)(4x² + 2xy + y²)(4x² − 2xy + y²).
 
-**Write each expression in quadratic form, if possible.**
+### Practice
 
-**16.** [x^4 + 12x^2 - 8]
+Factor completely. Group terms first. Look for cubes and perfect square trinomials.
 
-**17.** [-15x^4 + 18x^2 - 4]
+**9.** a³x² − 16a³x + 64a³ − b³x² + 16b³x − 64b³
 
-**18.** [8x^6 + 6x^3 + 7]
+**10.** 8x⁵ − 25y³ + 80x⁴ − x²y³ + 200x³ − 10xy³
 
-**19.** [5x^6 - 2x^2 + 8]
+## Example 4 — Solve a polynomial equation by factoring
 
-**20.** [9x^8 - 21x^4 + 12]
+Solve 4x³ + 12x² − 9x − 27 = 0.
 
-**21.** [16x^10 + 2x^5 + 6]
+1. Group pairs of terms to get 4x²(x + 3) − 9(x + 3) = 0.
+2. Factor out x + 3. This gives (4x² − 9)(x + 3) = 0.
+3. Factor the difference of squares. Now (2x + 3)(2x − 3)(x + 3) = 0.
+4. Set each factor equal to zero. The solutions are x = −3/2, x = 3/2 and x = −3. Each value makes one factor zero.
 
-## Example 7
+### Practice
 
-**Solve each equation.**
+Solve each equation. Identify repeated roots.
 
-**22.** [x^4 + 6x^2 + 5 = 0]
+**11.** a³ − 9a² + 14a = 0
 
-**23.** [x^4 - 3x^2 - 10 = 0]
+**12.** x³ = 3x²
 
-**24.** [4x^4 - 14x^2 + 12 = 0]
+**13.** t⁴ − 3t³ − 40t² = 0
 
-**25.** [9x^4 - 27x^2 + 20 = 0]
+**14.** b³ − 8b² + 16b = 0
 
-**26.** [4x^4 - 5x^2 - 6 = 0]
+## Example 5 — Write and solve a polynomial equation by factoring
 
-**27.** [24x^4 + 14x^2 - 3 = 0]
+A cube has an edge of 4x centimeters. Remove a cube with an edge of x centimeters from one corner. The remaining volume is 1,701 cubic centimeters. Find both edge lengths.
+
+1. Subtract the volume of the small cube. The equation is (4x)³ − x³ = 1,701.
+2. Simplify to 63x³ = 1,701. Divide by 63 to get x³ = 27.
+3. Factor x³ − 27 = 0 to get (x − 3)(x² + 3x + 9) = 0.
+4. The linear factor gives x = 3. The quadratic formula gives x = (−3 ± 3i√3)/2. Only 3 is a positive real length.
+5. The original cube has a 12-centimeter edge. The cutout has a 3-centimeter edge. Check the volume with 12³ − 3³ = 1,728 − 27 = 1,701.
+
+### Practice
+
+**15. FURNITURE** A square glass tabletop rests on four identical concrete legs. Each leg is a cube with a cube-shaped notch at one corner.
+
+**a.** Define the variables. Write an expression for the volume of concrete in one leg.
+
+**b.** Marisol uses 12,636 cubic inches of concrete for all four legs. Each notch has an edge length equal to 40% of the original cube edge length. Find the original edge length of each leg.
+
+## Example 6 — Write expressions in quadratic form
+
+For a trinomial with a constant term and two different positive exponents, compare the exponents. The larger exponent must be twice the smaller one for a power substitution to work.
+
+* In 4x²⁰ + 6x¹⁰ + 15, let u = 2x¹⁰. Then u² = 4x²⁰ and 3u = 6x¹⁰. The result is u² + 3u + 15.
+* Rewrite 18x⁴ + 180x⁸ − 28 as 180x⁸ + 18x⁴ − 28. Let u = 6x⁴. Then u² = 36x⁸. The result is 5u² + 3u − 28.
+* In 9x⁶ − 4x² − 12, the exponents fail the test because 6 ≠ 2 × 2. No single power substitution gives quadratic form.
+
+### Practice
+
+Write each expression in quadratic form if possible. State the substitution or explain why it fails.
+
+**16.** x⁴ + 12x² − 8
+
+**17.** −15x⁴ + 18x² − 4
+
+**18.** 8x⁶ + 6x³ + 7
+
+**19.** 5x⁶ − 2x² + 8
+
+**20.** 9x⁸ − 21x⁴ + 12
+
+**21.** 16x¹⁰ + 2x⁵ + 6
+
+## Example 7 — Solve equations in quadratic form
+
+Solve 8x⁴ + 10x² − 12 = 0.
+
+1. Let u = 2x². Since u² = 4x⁴, the equation becomes 2u² + 5u − 12 = 0.
+2. Factor to get (2u − 3)(u + 4) = 0. Thus u = 3/2 or u = −4.
+3. Replace u with 2x². Solve 2x² = 3/2 and 2x² = −4 to get x² = 3/4 or x² = −2.
+4. Take both square roots in each case. The four solutions are x = ±√3/2 and x = ±i√2.
+5. Check both values of x². For 3/4, the left side is 9/2 + 15/2 − 12 = 0. For −2, it is 32 − 20 − 12 = 0.
+
+### Practice
+
+Solve each equation in quadratic form. Give all solutions for x.
+
+**22.** x⁴ + 6x² + 5 = 0
+
+**23.** x⁴ − 3x² − 10 = 0
+
+**24.** 4x⁴ − 14x² + 12 = 0
+
+**25.** 9x⁴ − 27x² + 20 = 0
+
+**26.** 4x⁴ − 5x² − 6 = 0
+
+**27.** 24x⁴ + 14x² − 3 = 0
 
 ## Mixed Exercises
 
-**Factor completely. If the polynomial is not factorable, write prime.**
+Factor completely over the integers. Write “prime” if needed.
 
-**28.** [x^4 - 625]
+**28.** x⁴ − 625
 
-**29.** [x^6 - 64]
+**29.** x⁶ − 64
 
-**30.** [x^5 - 16x]
+**30.** x⁵ − 16x
 
-**31.** [8x^5y^2 - 27x^2y^5]
+**31.** 8x⁵y² − 27x²y⁵
 
-**32.** [x^6 - 4x^4 - 8x^4 + 32x^2 + 16x^2 - 64]
+**32.** x⁶ − 4x⁴ − 8x⁴ + 32x² + 16x² − 64
 
-**33.** [y^9 - y^6 - 2y^6 + 2y^3 + y^3 - 1]
+**33.** y⁹ − y⁶ − 2y⁶ + 2y³ + y³ − 1
 
-**34. DECOR** Each box in a set of decorative storage boxes is a cube.
+**34. DECOR** A stack has six cube-shaped boxes. The largest box is at the bottom. The smallest is at the top.
 
-**a.** The sides of the smallest box are 30% of the length of the sides of the largest box. The volume of the largest box is 7784 cubic inches more than the volume of the smallest box. Define one or more variables, and write an equation that represents the situation.
+**a.** The smallest box has an edge length equal to 30% of the largest box edge length. The largest box holds 7,784 cubic inches more than the smallest box. Define the variables. Write an equation for the difference in volume.
 
-**b.** What are the lengths of the sides of the largest and smallest boxes?
+**b.** Find the edge lengths of the largest and smallest boxes.
 
-**c.** Two of the other boxes have a total volume of 2457 cubic inches. The length of the sides of the smaller of these boxes is 75% of those of the larger box. Write and solve an equation to find the lengths of the sides of the boxes.
+**c.** Two other boxes have a total volume of 2,457 cubic inches. The smaller box in this pair has edges 75% as long as those of the larger box. Write and solve an equation for both edge lengths.
 
-![](media/image2.png)
+Solve each equation. Include all complex roots. When a substitution gives x³ = k, factor x³ − k to find the other roots as well.
 
-**Solve each equation.**
+**35.** x⁴ + x² − 90 = 0
 
-**35.** [x^4 + x^2 - 90 = 0]
+**36.** x⁴ − 16x² − 720 = 0
 
-**36.** [x^4 - 16x^2 - 720 = 0]
+**37.** x⁴ − 7x² − 44 = 0
 
-**37.** [x^4 - 7x^2 - 44 = 0]
+**38.** x⁴ + 6x² − 91 = 0
 
-**38.** [x^4 + 6x^2 - 91 = 0]
+**39.** x³ + 216 = 0
 
-**39.** [x^3 + 216 = 0]
+**40.** 64x³ + 1 = 0
 
-**40.** [64x^3 + 1 = 0]
+**41.** 8x⁴ + 10x² − 3 = 0
 
-**41.** [8x^4 + 10x^2 - 3 = 0]
+**42.** 6x⁴ − 5x² − 4 = 0
 
-**42.** [6x^4 - 5x^2 - 4 = 0]
+**43.** 20x⁴ − 53x² + 18 = 0
 
-**43.** [20x^4 - 53x^2 + 18 = 0]
+**44.** 18x⁴ + 43x² − 5 = 0
 
-**44.** [18x^4 + 43x^2 - 5 = 0]
+**45.** 8x⁴ − 18x² + 4 = 0
 
-**45.** [8x^4 - 18x^2 + 4 = 0]
+**46.** 3x⁴ − 22x² − 45 = 0
 
-**46.** [3x^4 - 22x^2 - 45 = 0]
+**47.** x⁶ + 7x³ − 8 = 0
 
-**47.** [x^6 + 7x^3 - 8 = 0]
+**48.** x⁶ − 26x³ − 27 = 0
 
-**48.** [x^6 - 26x^3 - 27 = 0]
+**49.** 8x⁶ + 999x³ = 125
 
-**49.** [8x^6 + 999x^3 = 125]
+**50.** 4x⁴ − 4x² − x² + 1 = 0
 
-**50.** [4x^4 - 4x^2 - x^2 + 1 = 0]
+**51.** x⁶ − 9x⁴ − x² + 9 = 0
 
-**51.** [x^6 - 9x^4 - x^2 + 9 = 0]
+**52.** x⁴ + 8x² + 15 = 0
 
-**52.** [x^4 + 8x^2 + 15 = 0]
+**53. STRUCTURE** Consider x^(1/2) − 8x^(1/4) + 15 = 0. Use real, nonnegative roots for the fractional powers.
 
-**53. STRUCTURE** Consider the equation ![](media/image3.wmf).
+**a.** How are the two exponents related?
 
-**a.** How are the exponents in the equation related?
+**b.** Define u so that you can write the equation in quadratic form. Write the equation in u.
 
-**b.** How could you define [u] so that you could rewrite the equation as a quadratic equation in terms of [u]? Write the quadratic equation.
+**c.** Solve the original equation. Check each solution.
 
-**c.** Solve the original equation.
+Factor completely over the integers. Write “prime” if needed.
 
-**Factor completely. If the polynomial is not factorable, write prime.**
+**54.** 21x³ − 18x²y + 24xy²
 
-**54.** [21x^3 - 18x^2y + 24xy^2]
+**55.** 8j³k − 4jk³ − 7
 
-**55.** [8j^3k - 4jk^3 - 7]
+**56.** a² + 7a − 18
 
-**56.** [a^2 + 7a - 18]
+**57.** 2ak − 6a + k − 3
 
-**57.** [2ak - 6a + k - 3]
+**58.** b² + 8b + 7
 
-**58.** [b^2 + 8b + 7]
+**59.** z² − 8z − 10
 
-**59.** [z^2 - 8z - 10]
+**60.** 4f² − 64
 
-**60.** [4f^2 - 64]
+**61.** d² − 12d + 36
 
-**61.** [d^2 - 12d + 36]
+**62.** 9x² + 25
 
-**62.** [9x^2 + 25]
+**63.** y² + 18y + 81
 
-**63.** [y^2 + 18y + 81]
+**64.** 7x² − 14x
 
-**64.** [7x^2 - 14x]
+**65.** 19x³ − 38x²
 
-**65.** [19x^3 - 38x^2]
+**66.** n³ − 125
 
-**66.** [n^3 - 125]
+**67.** m⁴ − 1
 
-**67.** [m^4 - 1]
+**68. REASONING** A rectangular box has height x inches, length (x + 5) inches and width (x − 2) inches. Its volume is 30x cubic inches. Find all three dimensions. Explain which values of x give positive dimensions.
 
-**68. REASONING** A rectangular box has dimensions of [x] inches, [(x + 5)] inches, and [(x - 2)] inches. If the volume of the box is [30x] cubic inches. Find the dimensions of the box. Explain your reasoning.
+**69. GEOMETRY** A cube and a cylinder have a total volume of 1,000 cubic inches. The cylinder height is twice its radius. The cube edge is four times the cylinder radius. Find the radius to the nearest tenth of an inch.
 
-**69. GEOMETRY** The combined volume of a cube and a cylinder is 1000 cubic inches. If the height of the cylinder is twice the radius and the side of the cube is four times the radius, find the radius of the cylinder to the nearest tenth of an inch.
+**70. ANALYZE** Solve (a + 3)⁴ − 2(a + 3)² − 8 = 0. Show your work.
 
-**70. ANALYZE** Find the solutions of [(a + 3)^4 - 2(a + 3)^2 - 8 = 0]. Show your work.
+**71. WRITE** Let a ≠ 0. The roots of ax² + bx + c = 0 are m and n, with repetitions allowed. What are the roots of ax⁴ + bx² + c = 0? Explain how to count repeated roots, including zero.
 
-**71. WRITE** If the equation [ax^2 + bx + c = 0] has solutions [x = m] and [x = n], what are the solutions to [ax^4 + bx^2 + c = 0]. Explain your reasoning.
+**72. PERSEVERE** Let n be a positive integer. Factor 36x^(2n) + 12x^n + 1.
 
-**72. PERSEVERE** Factor [36x^{2n} + 12x^n + 1].
-
-**73. CREATE** The cubic form of an equation is [ax^3 + bx^2 + cx + d = 0]. Write an equation with degree 6 that can be written in cubic form.
-
+**73. CREATE** A cubic equation has the form au³ + bu² + cu + d = 0 with a ≠ 0. Write a degree 6 equation in x that has cubic form. Show your substitution.
 
 ## Objective Alignment
 
-- **3b.** Solve polynomial equations by factoring. Proficiency means a student can factor polynomial expressions and use those factors to find all solutions that follow from the factorization.
-- **3c.** Solve polynomial equations by writing them in quadratic form and factoring. Proficiency means a student can recognize quadratic structure inside a higher-degree equation, substitute strategically, solve the resulting quadratic, and convert back to the original variable.
+- **3b.** Solve polynomial equations by factoring. Choose a pattern. Factor completely. Use each factor to find solutions. Check the conditions of a model.
+- **3c.** Solve polynomial equations by writing them in quadratic form and factoring. Justify a substitution. Find all values of the original variable. Check each value.
+
 ## Review Notes
 
-* ![](media/image1.png) referenced in Example 4 (problems 11-14) — diagram could not be fully described without visual reference. Teachers should consult the original worksheet.
-* ![](media/image2.png) referenced in DECOR problem (problem 34) — diagram of storage boxes could not be fully described without visual reference. Teachers should consult the original worksheet.
-* ![](media/image3.wmf) referenced in STRUCTURE problem (problem 53) — equation image could not be fully described without visual reference. Teachers should consult the original worksheet.
-* The worksheet contains 73 practice problems across factoring, solving equations, and applied problems.
+* The worksheet groups Problems 1–10 under Examples 1–3. Some problems use more than one pattern.
+* Reserve Problems 4, 7, 13, 19, 20, 23, 29, 31 and 34a–b for independent practice in the app. The app uses Problems 1, 2, 3, 8 and 15 for guided work.
+* The table drawing belongs to Problem 15. The stack belongs to Problem 34. The dimensions of the rectangular box appear in Problem 68. Each prompt includes the information from its drawing.
+* In Problem 53, the equation in the worksheet image has exponents 1/2 and 1/4. For x ≥ 0, let u = x^(1/4). Then u² = x^(1/2). The equation becomes u² − 8u + 15 = 0, so (u − 3)(u − 5) = 0. Both roots are nonnegative. Raise each to the fourth power to get x = 81 and x = 625. The checks give 9 − 24 + 15 = 0 and 25 − 40 + 15 = 0.

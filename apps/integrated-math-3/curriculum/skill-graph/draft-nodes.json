@@ -1399,7 +1399,7 @@
     {
       "id": "math.im3.example.3.1.001",
       "kind": "worked_example",
-      "title": "Example 1: Solve Polynomial Equations by Graphing",
+      "title": "Example 1: Solve a polynomial equation by graphing",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-3-class-period-plan.md (3-1, Example 1)"
@@ -1411,13 +1411,13 @@
         "lesson": "1",
         "exampleNumber": 1,
         "sourceLesson": "3-1",
-        "rawText": "3-1, Examples 1-2 — Solve Polynomial Equations by Graphing; Solve Polynomial Equations with Higher Degrees"
+        "rawText": "3-1, Examples 1-2 — Solve a polynomial equation by graphing; Solve a polynomial model by graphing a system"
       }
     },
     {
       "id": "math.im3.example.3.1.002",
       "kind": "worked_example",
-      "title": "Example 2: Solve Polynomial Equations with Higher Degrees",
+      "title": "Example 2: Solve a polynomial model by graphing a system",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-3-class-period-plan.md (3-1, Example 2)"
@@ -1429,13 +1429,13 @@
         "lesson": "1",
         "exampleNumber": 2,
         "sourceLesson": "3-1",
-        "rawText": "3-1, Examples 1-2 — Solve Polynomial Equations by Graphing; Solve Polynomial Equations with Higher Degrees"
+        "rawText": "3-1, Examples 1-2 — Solve a polynomial equation by graphing; Solve a polynomial model by graphing a system"
       }
     },
     {
       "id": "math.im3.example.3.2.003",
       "kind": "worked_example",
-      "title": "Example 1: 3",
+      "title": "Example 1: Factor sums and differences of cubes",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-3-class-period-plan.md (3-2, Example 1)"
@@ -1447,13 +1447,13 @@
         "lesson": "2",
         "exampleNumber": 1,
         "sourceLesson": "3-2",
-        "rawText": "3-2, Examples 1-5 — 3; Example 2; Example 3; Example 4; Example 5"
+        "rawText": "3-2, Examples 1-5 — Factor sums and differences of cubes; Factor by grouping; Combine difference of squares and cubes; Solve a polynomial equation by factoring; Write and solve a polynomial equation by factoring"
       }
     },
     {
       "id": "math.im3.example.3.2.004",
       "kind": "worked_example",
-      "title": "Example 2: Example 2",
+      "title": "Example 2: Factor by grouping",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-3-class-period-plan.md (3-2, Example 2)"
@@ -1465,13 +1465,13 @@
         "lesson": "2",
         "exampleNumber": 2,
         "sourceLesson": "3-2",
-        "rawText": "3-2, Examples 1-5 — 3; Example 2; Example 3; Example 4; Example 5"
+        "rawText": "3-2, Examples 1-5 — Factor sums and differences of cubes; Factor by grouping; Combine difference of squares and cubes; Solve a polynomial equation by factoring; Write and solve a polynomial equation by factoring"
       }
     },
     {
       "id": "math.im3.example.3.2.005",
       "kind": "worked_example",
-      "title": "Example 3: Example 3",
+      "title": "Example 3: Combine difference of squares and cubes",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-3-class-period-plan.md (3-2, Example 3)"
@@ -1483,13 +1483,13 @@
         "lesson": "2",
         "exampleNumber": 3,
         "sourceLesson": "3-2",
-        "rawText": "3-2, Examples 1-5 — 3; Example 2; Example 3; Example 4; Example 5"
+        "rawText": "3-2, Examples 1-5 — Factor sums and differences of cubes; Factor by grouping; Combine difference of squares and cubes; Solve a polynomial equation by factoring; Write and solve a polynomial equation by factoring"
       }
     },
     {
       "id": "math.im3.example.3.2.006",
       "kind": "worked_example",
-      "title": "Example 4: Example 4",
+      "title": "Example 4: Solve a polynomial equation by factoring",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-3-class-period-plan.md (3-2, Example 4)"
@@ -1501,13 +1501,13 @@
         "lesson": "2",
         "exampleNumber": 4,
         "sourceLesson": "3-2",
-        "rawText": "3-2, Examples 1-5 — 3; Example 2; Example 3; Example 4; Example 5"
+        "rawText": "3-2, Examples 1-5 — Factor sums and differences of cubes; Factor by grouping; Combine difference of squares and cubes; Solve a polynomial equation by factoring; Write and solve a polynomial equation by factoring"
       }
     },
     {
       "id": "math.im3.example.3.2.007",
       "kind": "worked_example",
-      "title": "Example 5: Example 5",
+      "title": "Example 5: Write and solve a polynomial equation by factoring",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-3-class-period-plan.md (3-2, Example 5)"
@@ -1519,13 +1519,13 @@
         "lesson": "2",
         "exampleNumber": 5,
         "sourceLesson": "3-2",
-        "rawText": "3-2, Examples 1-5 — 3; Example 2; Example 3; Example 4; Example 5"
+        "rawText": "3-2, Examples 1-5 — Factor sums and differences of cubes; Factor by grouping; Combine difference of squares and cubes; Solve a polynomial equation by factoring; Write and solve a polynomial equation by factoring"
       }
     },
     {
       "id": "math.im3.example.3.2.008",
       "kind": "worked_example",
-      "title": "Example 6: Write Expressions in Quadratic Form",
+      "title": "Example 6: Write expressions in quadratic form",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-3-class-period-plan.md (3-2, Example 6)"
@@ -1537,13 +1537,13 @@
         "lesson": "2",
         "exampleNumber": 6,
         "sourceLesson": "3-2",
-        "rawText": "3-2, Examples 6-7 — Write Expressions in Quadratic Form; Solve Equations in Quadratic Form"
+        "rawText": "3-2, Examples 6-7 — Write expressions in quadratic form; Solve equations in quadratic form"
       }
     },
     {
       "id": "math.im3.example.3.2.009",
       "kind": "worked_example",
-      "title": "Example 7: Solve Equations in Quadratic Form",
+      "title": "Example 7: Solve equations in quadratic form",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-3-class-period-plan.md (3-2, Example 7)"
@@ -1555,13 +1555,13 @@
         "lesson": "2",
         "exampleNumber": 7,
         "sourceLesson": "3-2",
-        "rawText": "3-2, Examples 6-7 — Write Expressions in Quadratic Form; Solve Equations in Quadratic Form"
+        "rawText": "3-2, Examples 6-7 — Write expressions in quadratic form; Solve equations in quadratic form"
       }
     },
     {
       "id": "math.im3.example.3.3.010",
       "kind": "worked_example",
-      "title": "Example 1: Prove Polynomial Identities",
+      "title": "Example 1: Prove polynomial identities by simplifying one side",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-3-class-period-plan.md (3-3, Example 1)"
@@ -1573,13 +1573,13 @@
         "lesson": "3",
         "exampleNumber": 1,
         "sourceLesson": "3-3",
-        "rawText": "3-3, Examples 1-2 — Prove Polynomial Identities; Apply Polynomial Identities to Geometric Problems"
+        "rawText": "3-3, Examples 1-2 — Prove polynomial identities by simplifying one side; Use polynomial identities to prove geometric claims"
       }
     },
     {
       "id": "math.im3.example.3.3.011",
       "kind": "worked_example",
-      "title": "Example 2: Apply Polynomial Identities to Geometric Problems",
+      "title": "Example 2: Use polynomial identities to prove geometric claims",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-3-class-period-plan.md (3-3, Example 2)"
@@ -1591,13 +1591,13 @@
         "lesson": "3",
         "exampleNumber": 2,
         "sourceLesson": "3-3",
-        "rawText": "3-3, Examples 1-2 — Prove Polynomial Identities; Apply Polynomial Identities to Geometric Problems"
+        "rawText": "3-3, Examples 1-2 — Prove polynomial identities by simplifying one side; Use polynomial identities to prove geometric claims"
       }
     },
     {
       "id": "math.im3.example.3.4.012",
       "kind": "worked_example",
-      "title": "Example 1: Use Synthetic Substitution to Evaluate Polynomials",
+      "title": "Example 1: Evaluate a polynomial by synthetic substitution",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-3-class-period-plan.md (3-4, Example 1)"
@@ -1609,13 +1609,13 @@
         "lesson": "4",
         "exampleNumber": 1,
         "sourceLesson": "3-4",
-        "rawText": "3-4, Examples 1-2 — Use Synthetic Substitution to Evaluate Polynomials; Apply Polynomials to Real-World Situations"
+        "rawText": "3-4, Examples 1-2 — Evaluate a polynomial by synthetic substitution; Use a polynomial model to make a prediction"
       }
     },
     {
       "id": "math.im3.example.3.4.013",
       "kind": "worked_example",
-      "title": "Example 2: Apply Polynomials to Real-World Situations",
+      "title": "Example 2: Use a polynomial model to make a prediction",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-3-class-period-plan.md (3-4, Example 2)"
@@ -1627,13 +1627,13 @@
         "lesson": "4",
         "exampleNumber": 2,
         "sourceLesson": "3-4",
-        "rawText": "3-4, Examples 1-2 — Use Synthetic Substitution to Evaluate Polynomials; Apply Polynomials to Real-World Situations"
+        "rawText": "3-4, Examples 1-2 — Evaluate a polynomial by synthetic substitution; Use a polynomial model to make a prediction"
       }
     },
     {
       "id": "math.im3.example.3.4.014",
       "kind": "worked_example",
-      "title": "Example 3: Find Remaining Factors Using the Factor Theorem",
+      "title": "Example 3: Use the Factor Theorem to find remaining factors",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-3-class-period-plan.md (3-4, Example 3)"
@@ -1645,13 +1645,13 @@
         "lesson": "4",
         "exampleNumber": 3,
         "sourceLesson": "3-4",
-        "rawText": "3-4, Examples 3 — Find Remaining Factors Using the Factor Theorem"
+        "rawText": "3-4, Examples 3 — Use the Factor Theorem to find remaining factors"
       }
     },
     {
       "id": "math.im3.example.3.5.015",
       "kind": "worked_example",
-      "title": "Example 1: Solve Equations and State Number and Type of Roots",
+      "title": "Example 1: Find the number and type of roots",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-3-class-period-plan.md (3-5, Example 1)"
@@ -1663,13 +1663,13 @@
         "lesson": "5",
         "exampleNumber": 1,
         "sourceLesson": "3-5",
-        "rawText": "3-5, Examples 1-2 — Solve Equations and State Number and Type of Roots; Use Descartes' Rule of Signs"
+        "rawText": "3-5, Examples 1-2 — Find the number and type of roots; Use Descartes’ Rule of Signs to count possible roots"
       }
     },
     {
       "id": "math.im3.example.3.5.016",
       "kind": "worked_example",
-      "title": "Example 2: Use Descartes' Rule of Signs",
+      "title": "Example 2: Use Descartes’ Rule of Signs to count possible roots",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-3-class-period-plan.md (3-5, Example 2)"
@@ -1681,13 +1681,13 @@
         "lesson": "5",
         "exampleNumber": 2,
         "sourceLesson": "3-5",
-        "rawText": "3-5, Examples 1-2 — Solve Equations and State Number and Type of Roots; Use Descartes' Rule of Signs"
+        "rawText": "3-5, Examples 1-2 — Find the number and type of roots; Use Descartes’ Rule of Signs to count possible roots"
       }
     },
     {
       "id": "math.im3.example.3.5.017",
       "kind": "worked_example",
-      "title": "Example 3: Find All Zeros and Sketch Graphs",
+      "title": "Example 3: Find polynomial zeros and sketch the graph",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-3-class-period-plan.md (3-5, Example 3)"
@@ -1699,13 +1699,13 @@
         "lesson": "5",
         "exampleNumber": 3,
         "sourceLesson": "3-5",
-        "rawText": "3-5, Examples 3-5 — Find All Zeros and Sketch Graphs; Write Polynomials from Graphs; Apply Zeros to Real-World Problems"
+        "rawText": "3-5, Examples 3-5 — Find polynomial zeros and sketch the graph; Write a polynomial from a graph; Choose a reasonable model from its zeros"
       }
     },
     {
       "id": "math.im3.example.3.5.018",
       "kind": "worked_example",
-      "title": "Example 4: Write Polynomials from Graphs",
+      "title": "Example 4: Write a polynomial from a graph",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-3-class-period-plan.md (3-5, Example 4)"
@@ -1717,13 +1717,13 @@
         "lesson": "5",
         "exampleNumber": 4,
         "sourceLesson": "3-5",
-        "rawText": "3-5, Examples 3-5 — Find All Zeros and Sketch Graphs; Write Polynomials from Graphs; Apply Zeros to Real-World Problems"
+        "rawText": "3-5, Examples 3-5 — Find polynomial zeros and sketch the graph; Write a polynomial from a graph; Choose a reasonable model from its zeros"
       }
     },
     {
       "id": "math.im3.example.3.5.019",
       "kind": "worked_example",
-      "title": "Example 5: Apply Zeros to Real-World Problems",
+      "title": "Example 5: Choose a reasonable model from its zeros",
       "domain": "math.im3",
       "sourceRefs": [
         "apps/integrated-math-3/curriculum/module-3-class-period-plan.md (3-5, Example 5)"
@@ -1735,7 +1735,7 @@
         "lesson": "5",
         "exampleNumber": 5,
         "sourceLesson": "3-5",
-        "rawText": "3-5, Examples 3-5 — Find All Zeros and Sketch Graphs; Write Polynomials from Graphs; Apply Zeros to Real-World Problems"
+        "rawText": "3-5, Examples 3-5 — Find polynomial zeros and sketch the graph; Write a polynomial from a graph; Choose a reasonable model from its zeros"
       }
     },
     {

@@ -5,184 +5,188 @@ Source: (Module 3, Lesson 3-3, Int3_0303_practice.docx)
 ## Today's Goals
 
 * Prove polynomial identities and use them to describe numerical relationships.
+* Use an identity to explain a relationship between lengths or areas.
 
 ## Vocabulary
 
-* **Identity** — An equation that is satisfied by any numbers that replace the variables.
-* **Polynomial Identity** — A polynomial equation that is true for any values that are substituted for the variables.
-* **Proof** — A logical argument that demonstrates why a statement is true.
-* **Area Model** — A visual representation that uses geometric shapes to illustrate multiplication and factorization of algebraic expressions.
+* **Polynomial Identity** — An equation between polynomials that holds for every value of each variable.
+* **Proof** — A logical argument that shows why a statement is true.
+* **Counterexample** — One example that shows a statement is false.
+* **Area Model** — A diagram that shows a product as the area of a rectangle.
+* **Pythagorean Triple** — Three positive integers a, b and c that satisfy a² + b² = c².
 
-## Explore: The Nature of Identities
+## Explore: When Is an Equation an Identity?
 
-An identity differs from a regular equation because it holds true for every possible value of the variable. Proving an identity requires showing that the left side can be transformed into the right side (or vice versa) through valid algebraic operations.
-
-Inquiry Question:
-Why is it not sufficient to test a few values to prove that an equation is an identity?
+At x = 0 and x = 1, the expressions x² and x have the same value. What happens at x = 2? How many counterexamples do you need to rule out an identity?
 
 ## Learn: Proving Polynomial Identities
 
-### Key Concept: Methods of Proof
+### Key Concept: Algebraic Proof
 
-**Algebraic Proof:** Start with one side of the identity and use algebraic operations (expanding, factoring, simplifying) to transform it into the other side.
+Start with one side. Expand products or factor expressions. Combine like terms. Show how each step leads to the other side. You can also simplify both sides separately to the same polynomial.
 
-**Substitution Proof:** Replace variables with specific values to show that both sides produce the same result for those values. This alone does not prove an identity but can provide evidence.
+A numerical check can reveal a counterexample. Agreement at a few inputs alone does not establish an identity.
 
-**Area Model Proof:** Use geometric representations to show that two expressions represent the same area.
+### Key Concept: Area Models
 
-### Key Concept: Common Identities to Know
-
-**Binomial Square:**
-* [(x + y)^2 = x^2 + 2xy + y^2]
-* [(x - y)^2 = x^2 - 2xy + y^2]
-
-**Difference of Squares:** [x^2 - y^2 = (x + y)(x - y)]
-
-**Sum and Difference of Cubes:**
-* [x^3 + y^3 = (x + y)(x^2 - xy + y^2)]
-* [x^3 - y^3 = (x - y)(x^2 + xy + y^2)]
-
-**Sum of Squares (special pattern):** [x^4 + 4y^4 = (x^2 + 2xy + 2y^2)(x^2 - 2xy + 2y^2)]
+Multiply the side lengths to find the area of a rectangle. Then add the areas of its parts. Both methods must give the same area. Check that each length is positive. Use algebra to verify the identity for all real inputs.
 
 ## Example 1 — Prove Polynomial Identities
 
-Prove each polynomial identity.
+### Step 1: Distribute and Combine Like Terms
 
-### Step 1: Expand One Side
+Prove x³ − y³ = (x − y)(x² + xy + y²). Start with the product.
 
-**Identity 1:** [(x - y)^2 = x^2 - 2xy + y^2]
+* Multiply by x to get x³ + x²y + xy².
+* Multiply by −y to get −x²y − xy² − y³.
+* Add the two rows. The x²y terms cancel. The xy² terms also cancel. The result is x³ − y³.
 
-Starting with the left side:
-[(x - y)^2 = (x - y)(x - y)]
+### Step 2: Prove Each Identity
 
-Expand: [= x \cdot x + x \cdot (-y) + (-y) \cdot x + (-y) \cdot (-y)]
+**1.** (x − y)² = x² − 2xy + y²
 
-Simplify: [= x^2 - xy - xy + y^2 = x^2 - 2xy + y^2]
+Multiply (x − y)(x − y). The two middle products are both −xy. Their sum is −2xy. The last product is (−y)(−y) = y².
 
-This matches the right side. Identity proven.
+**2.** (x + 5)² = x² + 10x + 25
 
-**Identity 2:** [(x + 5)^2 = x^2 + 10x + 25]
+Expand (x + 5)(x + 5) to get x² + 5x + 5x + 25. Combine the middle terms to get 10x.
 
-Left side: [(x + 5)^2 = (x + 5)(x + 5)]
+**3.** 4(x − 7)² = 4x² − 56x + 196
 
-Expand: [= x^2 + 5x + 5x + 25 = x^2 + 10x + 25]
+First expand the square to get x² − 14x + 49. Multiply each term by 4 to get 4x² − 56x + 196.
 
-**Identity 3:** [4(x - 7)^2 = 4x^2 - 56x + 196]
+**4.** (2x² + y²)² = (2x² − y²)² + (2xy√2)²
 
-Left side: [4(x - 7)^2 = 4(x - 7)(x - 7)]
+The left side expands to 4x⁴ + 4x²y² + y⁴. On the right, (2xy√2)² = 4x²y² · 2 = 8x²y². Add the two squares.
 
-First expand: [(x - 7)(x - 7) = x^2 - 14x + 49]
+4x⁴ − 4x²y² + y⁴ + 8x²y² = 4x⁴ + 4x²y² + y⁴.
 
-Then multiply by 4: [= 4x^2 - 56x + 196]
+**5.** a² − b² = (a + b)(a − b)
 
-**Identity 4:** [(x^2 - y^2)^2 + (2xy)^2 = (x^2 + y^2)^2]
+Expand the product to get a² − ab + ab − b². The middle terms cancel. This proves the difference of squares identity.
 
-Expand the left side: [x^4 - 2x^2y^2 + y^4 + 4x^2y^2 = x^4 + 2x^2y^2 + y^4].
+**6.** x³ + y³ = (x + y)(x² − xy + y²)
 
-Expand the right side: [x^4 + 2x^2y^2 + y^4]. Both sides are equal.
+Show which terms cancel. Explain why the equation holds for every x and y.
 
-### Step 2: Factor-Based Proofs
+**7.** p⁴ − q⁴ = (p − q)(p + q)(p² + q²)
 
-**Identity 5:** [a^2 - b^2 = (a + b)(a - b)]
+Write p⁴ − q⁴ as (p²)² − (q²)². Apply Problem 5 to get (p² − q²)(p² + q²). Apply it again to p² − q².
 
-This factors directly using the difference of squares pattern.
+**8.** a⁵ − b⁵ = (a − b)(a⁴ + a³b + a²b² + ab³ + b⁴)
 
-**Identity 6:** [x^3 + y^3 = (x + y)(x^2 - xy + y^2)]
+Multiply the second factor by a and by −b separately.
 
-Multiply the right side to verify:
-[(x + y)(x^2 - xy + y^2) = x^3 - x^2y + xy^2 + x^2y - xy^2 + y^3 = x^3 + y^3]
+* a⁵ + a⁴b + a³b² + a²b³ + ab⁴
+* −a⁴b − a³b² − a²b³ − ab⁴ − b⁵
 
-**Identity 7:** [p^4 - q^4 = (p - q)(p + q)(p^2 + q^2)]
-
-Factor stepwise: [p^4 - q^4 = (p^2 - q^2)(p^2 + q^2) = (p - q)(p + q)(p^2 + q^2)]
-
-**Identity 8:** [a^5 - b^5 = (a - b)(a^4 + a^3b + a^2b^2 + ab^3 + b^4)]
-
-This is a difference of fifth powers, which factors as [(a - b)] times the sum of the geometric series.
+Add the rows. Each term that contains both variables cancels. The sum is a⁵ − b⁵.
 
 ## Example 2 — Apply Polynomial Identities to Geometric Problems
 
-### Step 1: Verify Area Calculations Using Identities
+### Step 1: Check Pedro's Triangle
 
-**SQUARES (Problem 9):** Aponi claims that you can find the area of a square using the following method: take two positive integers [x] and [y]. The side length of the square is defined by the expression [3x + y]. The area of the square is defined by the expression [9x^2 + 6xy + y^2]. Is Aponi correct?
+Pedro chooses positive integers x and y with x > y. He claims that x² − y², 2xy and x² + y² form a Pythagorean triple.
 
-The area of a square with side [3x + y] should be [(3x + y)^2].
+All three lengths are positive integers. Square the first two lengths and add.
 
-Using the binomial square identity: [(3x + y)^2 = (3x)^2 + 2(3x)(y) + y^2 = 9x^2 + 6xy + y^2]
+(x² − y²)² + (2xy)² = x⁴ − 2x²y² + y⁴ + 4x²y² = x⁴ + 2x²y² + y⁴.
 
-Aponi is correct.
+The last expression is the square of the third length. Thus (x² − y²)² + (2xy)² = (x² + y²)². By the converse of the Pythagorean Theorem, the lengths form a right triangle with hypotenuse x² + y².
 
-![](media/image2.png)
+### Step 2: Use Area Models
 
-**USE A MODEL (Problem 10):** Julio claims that you can find the area of a rectangle using the following method: take two positive integers [x] and [y], where [x > y]. The side lengths of the rectangle are defined by the expression [2x + y] and [2x - y]. The area of the rectangle is defined by the expression [4x^2 - y^2]. Is Julio correct?
+**9.** Aponi chooses positive integers x and y. She says that a square with side 3x + y has area 9x² + 6xy + y². Is she correct? Use a polynomial identity to explain.
 
-The area of a rectangle with sides [2x + y] and [2x - y] is [(2x + y)(2x - y)].
+Split each side into lengths 3x and y. Each cell shows the area of one part.
 
-Using the difference of squares identity: [(2x + y)(2x - y) = (2x)^2 - y^2 = 4x^2 - y^2]
+| Height / Width | 3x | y |
+| --- | --- | --- |
+| 3x | 9x² | 3xy |
+| y | 3xy | y² |
 
-Julio is correct.
+Add the four areas. The two rectangles contribute 3xy + 3xy = 6xy. The sum confirms Aponi's claim because (3x + y)² = 9x² + 6xy + y².
 
-![](media/image3.png)
+**10.** Julio chooses positive integers x and y with x > y. He says that a rectangle with sides 2x + y and 2x − y has area 4x² − y².
+
+Draw a square with side 2x. Leave a strip of height y along the bottom unshaded. Shade the rest of the square. Extend the shaded part to the right by a strip of width y and height 2x − y.
+
+Is Julio correct? Use the shaded rectangle and a polynomial identity to explain your answer.
 
 ## Mixed Exercises
 
-**Determine whether each equation is an identity.**
+For Problems 11–15, prove each identity or give a counterexample.
 
-**11.** [(x + 3)^2(x^3 + 3x^2 + 3x + 1) = (x^2 + 6x + 9)(x + 1)^3]
+**11.** (x + 3)²(x³ + 3x² + 3x + 1) = (x² + 6x + 9)(x + 1)³
 
-**12.** [(x + 2)(x + 1)^2 = (x^2 + 3x + 2)(x + 1)]
+**12.** (x + 2)(x + 1)² = (x² + 3x + 2)(x + 1)
 
-**13.** [(x + 3)(x - 1)^2 = (x^2 - 2x - 3)(x - 1)]
+**13.** (x + 3)(x − 1)² = (x² − 2x − 3)(x − 1)
 
-**14.** [(x + 2)^2(x^3 - 3x^2 + 3x - 1) = (x^2 + 4x + 4)(x - 1)^3]
+**14.** (x + 2)²(x³ − 3x² + 3x − 1) = (x² + 4x + 4)(x − 1)³
 
-**15.** [(a + b)^2 = a^2 - 2ab + b^2]
+**15.** (a + b)² = a² − 2ab + b²
 
-**16. USE TOOLS:** Consider the following equation.
+**16.** Use tools to investigate this equation.
 
-[(x - 2)^2(x^3 + 9x^2 + 27x + 27) = (x^2 - 4x + 4)(x + 3)^3]
+(x − 2)²(x³ + 9x² + 27x + 27) = (x² − 4x + 4)(x + 3)³
 
-**a.** Evaluate the expressions for each value to complete the table.
+**a.** Evaluate both sides for each value of x. Complete the table.
 
-![](media/image4.png)
+| x | Left side | Right side |
+| --- | --- | --- |
+| 0 |   |   |
+| 1 |   |   |
+| 2 |   |   |
+| 3 |   |   |
+| 4 |   |   |
 
-**b.** What conclusion can you make about the equation, based on the results in your table? Explain.
+**b.** What conclusion does the table suggest? Explain what the results tell you.
 
 **c.** How can you prove your conclusion from part b?
 
-**USE TOOLS Use a computer algebra system (CAS) to prove each identity.**
+For Problems 17–20, use a computer algebra system (CAS) to prove each identity. Subtract the right side from the left side. Expand the difference with the variables in place. Explain what the result means.
 
-**17.** [g^6 + h^6 = (g^2 + h^2)(g^4 - g^2h^2 + h^4)]
+**17.** g⁶ + h⁶ = (g² + h²)(g⁴ − g²h² + h⁴)
 
-**18.** [a^5 + b^5 = (a + b)(a^4 - a^3b + a^2b^2 - ab^3 + b^4)]
+**18.** a⁵ + b⁵ = (a + b)(a⁴ − a³b + a²b² − ab³ + b⁴)
 
-**19.** [u^6 - w^6 = (u + w)(u - w)(u^2 + uw + w^2)(u^2 - uw + w^2)]
+**19.** u⁶ − w⁶ = (u + w)(u − w)(u² + uw + w²)(u² − uw + w²)
 
-**20.** [(x + 1)^2(x - 4)^3 = (x^2 - 3x - 4)(x^3 - 7x^2 + 8x + 16)]
+**20.** (x + 1)²(x − 4)³ = (x² − 3x − 4)(x³ − 7x² + 8x + 16)
 
-**21. WRITE:** Explain the meaning of polynomial identity and summarize the method for proving an equation is a polynomial identity.
+**21.** Explain what a polynomial identity is. Describe how to prove that an equation is a polynomial identity.
 
-**22. CREATE:** Write and solve a system of equations using the identity, [(x^2 - y^2)^2 + (2xy)^2 = (x^2 + y^2)^2] to find the values of [x] and [y] that make a 3, 4, 5 Pythagorean triple.
+**22.** Use (x² − y²)² + (2xy)² = (x² + y²)² to make the 3, 4, 5 Pythagorean triple. Write and solve a system of equations for x and y.
 
-**23. ANALYZE:** Refer to Example 2. Notice that Pedro says [x] and [y] must be positive integers and [x] must be greater than [y]. Explain why these restrictions are necessary.
+**23.** In Example 2, Pedro chooses integers with x > y > 0. Explain how these conditions ensure positive lengths and integer side lengths. Does the algebraic identity require the same conditions?
 
-**24. PERSEVERE:** Rebecca has a square garden with side length [a] that she wants to transform into a rectangle. Rebecca speculates that if she subtracts the same length [b] from one dimension of the garden and adds it to the other dimension the new rectangle's area will be smaller than the original garden in the amount of [b^2]. Draw a diagram and show algebraically that Rebecca is correct.
+**24.** Rebecca has a square garden with side a. She subtracts length b from one dimension and adds b to the other. Use 0 < b < a. She says the area decreases by b². Draw a diagram and prove her claim algebraically.
 
-**25. FIND THE ERROR:** George is proving the identity [a^3 + b^3 = (a + b)(a^2 - ab + b^2)] by simplifying the right side. His work is shown. Is George correct? If not, identify and correct his error.
+**25.** George wants to prove a³ + b³ = (a + b)(a² − ab + b²). He simplifies the right side as follows.
 
-![](media/image5.png)
+(a + b)(a² − ab + b²)
 
+= a³ − a²b + ab² − a²b − ab² + b³
+
+= a³ − 2a²b + b³
+
+Is George correct? Identify and correct any error.
 
 ## Objective Alignment
 
-- **3d.** Prove polynomial identities and use them to describe numerical relationships. Proficiency means a student can transform expressions algebraically to verify an identity and explain how the identity represents a valid numerical relationship.
+* **3d.** Prove polynomial identities and use them to describe numerical relationships. Ask students to justify each algebraic step and explain how an identity applies to lengths or areas.
+
 ## Review Notes
 
-* Images referenced in the worksheet:
-  * ![](media/image1.wmf) — diagram referenced in identity 4
-  * ![](media/image2.png) — Aponi square diagram
-  * ![](media/image3.png) — Julio rectangle diagram
-  * ![](media/image4.png) — table of values for problem 16
-  * ![](media/image5.png) — George's work on error analysis
-* Teachers should consult the original worksheet for exact diagrams and values.
-* The worksheet contains 25 practice problems involving identity proofs and applications.
+* Reserve Problems 6 and 10 for the app's Independent tasks. Give Problem 25 after Problem 6. Problems 7 and 9 match the Guided work.
+* Problem 10. The shaded part of the square has area 4x² − 2xy. The added strip has area 2xy − y². Their sum is 4x² − y².
+* Problems 11, 12 and 14. The common forms are (x + 3)²(x + 1)³, (x + 2)(x + 1)² and (x + 2)²(x − 1)³, respectively.
+* Problem 13. At x = 2, the left side is 5 and the right side is −3.
+* Problem 15. At a = b = 1, the left side is 4 and the right side is 0.
+* Problem 16. Each column gives 108, 64, 0, 216, 1372. The five checks alone do not prove the identity. Factor the cubic on the left and the quadratic on the right. Both sides become (x − 2)²(x + 3)³.
+* Problems 17–20. Each symbolic difference simplifies to the zero polynomial. Thus each equation holds for all inputs. In Problem 20, the right side factors as (x + 1)(x − 4) · (x + 1)(x − 4)².
+* Problem 22. Set x² − y² = 3, 2xy = 4 and x² + y² = 5. Add the first and third equations to get 2x² = 8. Pedro uses positive integers, so x = 2. Then 4y = 4 gives y = 1. Check that 4 − 1 = 3 and 4 + 1 = 5.
+* Problem 23. Positive x and y give 2xy > 0. The condition x > y then gives x² − y² > 0. Integer inputs guarantee integer outputs. The identity holds for all real x and y.
+* Problem 24. Label the new sides a − b and a + b. Their product is a² − b². Subtract this area from a² to get b².
+* Problem 25. George used the wrong sign for the fourth product. It is b · a² = +a²b. The a²b terms cancel, as do the ab² terms. The sum is a³ + b³.

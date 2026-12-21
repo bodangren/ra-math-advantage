@@ -4,179 +4,152 @@ Source: (Module 3, Lesson 3-1, Int3_0301_practice.docx)
 
 ## Today's Goals
 
-* Solve polynomial equations by graphing.
+* Find real solutions of a polynomial equation on a graph.
+* Use the points where two graphs meet to solve a problem. Check the units and the domain.
 
 ## Vocabulary
 
-* **Polynomial Equation** — An equation that contains a polynomial expression set equal to another value, often zero.
-* **System of Equations** — A set of two or more equations with the same variables that are solved simultaneously.
-* **Volume** — The amount of three-dimensional space occupied by an object, often expressed in cubic units.
+* **Real zero** — A real input for which the function value is zero.
+* **System of equations** — Equations that must hold for the same values of the variables.
+* **Domain** — The set of allowed inputs.
 
-## Explore: Solving Polynomials Graphically
+## Explore: Which solutions can you see?
 
-When a polynomial equation cannot be solved algebraically by factoring, graphing provides a numerical approach. By finding where the related function crosses or touches the x-axis, you can identify real roots. When roots are irrational or non-integer, graphing calculators allow you to approximate solutions to any required precision.
+Graph y = (x − 2)² and y = (x − 2)² − 1. How many times does each graph meet the x-axis? Does the function change sign at every zero?
 
-Inquiry Question:
-How can you determine the number of real solutions to a polynomial equation by analyzing its graph?
+## Learn: Two ways to use a graph
 
-## Learn: Solving Polynomial Equations by Graphing
+To solve P(x) = Q(x), graph y = P(x) − Q(x). Find the x-coordinate of each point on the x-axis. Also check where the curve touches the axis and turns. A sign change finds a crossing. It can miss a point of contact.
 
-### Key Concept: Using a Graphing Calculator
+You can also graph y = P(x) and y = Q(x) together. The x-coordinate of each intersection solves the equation. The y-coordinate is the common value.
 
-1. Rewrite the equation in the form [f(x) = 0] by moving all terms to one side.
-2. Enter the resulting polynomial as [Y₁] in the graphing calculator.
-3. Adjust the window to show the region where the graph intersects the x-axis.
-4. Use the zero or root feature to find where [f(x) = 0].
-5. For multiple roots or complex roots, analyze the graph's behavior and use additional algebraic methods.
+Change the viewing window to check for other solutions. A graph shows only part of the domain. Substitute the unrounded estimates into the original equation. Round only the final answers.
 
-### Key Concept: Systems with Polynomial Equations
+## Example 1 — Solve a polynomial equation by graphing
 
-When a problem involves two or more polynomial expressions, you may need to:
-1. Write a system of equations representing the relationships.
-2. Graph both equations on the same coordinate plane.
-3. Identify intersection points as solutions.
+Use a graphing calculator for Problems 1–6. Find all real solutions. Round to the nearest hundredth if necessary.
 
-## Example 1 — Solve Polynomial Equations by Graphing
+**1.** (2/3)x³ + x² − 5x = −9
 
-Use a graphing calculator to solve each equation by graphing. If necessary, round to the nearest hundredth.
+**2.** x³ − 9x² + 27x = 20
 
-### Step 1: Set Up Each Equation
+**3.** x³ + 1 = 4x²
 
-For each equation, rewrite it so one side equals zero, then graph the related function.
+**4.** x⁶ − 15 = 5x⁴ − x²
 
-**Equation 1:** [\frac{2}{3}x^3 + x^2 - 5x = -9]
+**5.** (1/2)x⁵ = (1/5)x² − 2
 
-Rewrite as: [\frac{2}{3}x^3 + x^2 - 5x + 9 = 0]
+**6.** x⁸ = −x⁷ + 3
 
-Graph [f(x) = \frac{2}{3}x^3 + x^2 - 5x + 9] and find where it crosses the x-axis.
+### Worked solution for Problem 1
 
-**Equation 2:** [x^3 - 9x^2 + 27x = 20]
+Add 9 to both sides. Graph y = (2/3)x³ + x² − 5x + 9. Start with −6 ≤ x ≤ 5 and −15 ≤ y ≤ 25. The curve crosses the x-axis between −5 and −4. The local minimum to the right of the y-axis stays above zero.
 
-Rewrite as: [x^3 - 9x^2 + 27x - 20 = 0]
+Use the zero tool near the crossing. The estimate is −4.11765. The left side of the original equation is about −9 at that input. The solution is x ≈ −4.12.
 
-Graph [f(x) = x^3 - 9x^2 + 27x - 20] and find the roots.
+### Worked solution for Problem 4
 
-**Equation 3:** [x^3 + 1 = 4x^2]
+Graph y = x⁶ − 5x⁴ + x² − 15. Start with −3 ≤ x ≤ 3 and −40 ≤ y ≤ 40. At 2.31 the value is about −0.094. At 2.32 it is about 1.461. The zero tool gives x ≈ 2.31061.
 
-Rewrite as: [x^3 - 4x^2 + 1 = 0]
+Every power of x is even. The graph is symmetric about the y-axis. The two real solutions are about −2.31 and 2.31.
 
-### Step 2: Use the Zero Feature
+## Example 2 — Solve a polynomial model by graphing a system
 
-Use the graphing calculator's zero or root-finding feature to approximate each solution to the nearest hundredth.
+For each problem, use the dimensions to write an equation. For a maximum, first find the boundary. Graph the two sides as a system. Check that each dimension is positive.
 
-## Example 2 — Solve Polynomial Equations with Higher Degrees
+**7.** Shipping. Grace can ship a package for $7.50 if its volume is at most 15,000 cm³. Its length is (3x − 5) cm. Its width is 2x cm. Its height is (x + 20) cm.
 
-Solve each equation by graphing. If necessary, round to the nearest hundredth.
+a. Write a polynomial equation for the volume limit.
 
-### Step 1: Rearrange and Graph
+b. Write and solve the system.
 
-**Equation 4:** [x^6 - 15 = 5x^4 - x^2]
+c. Find the dimensions of the package with the maximum allowed volume.
 
-Rewrite as: [x^6 - 5x^4 + x^2 - 15 = 0]
+**8.** Garden. A rectangular garden measures 12 ft by 16 ft. A strip of mulch of width x ft runs along all four sides outside the garden. The total area cannot exceed 285 ft².
 
-**Equation 5:** [\frac{1}{2}x^5 = \frac{1}{5}x^2 - 2]
+a. Write a polynomial equation for the area limit.
 
-Rewrite as: [\frac{1}{2}x^5 - \frac{1}{5}x^2 + 2 = 0]
+b. Write and solve the system.
 
-**Equation 6:** [x^8 = -x^7 + 3]
+c. Find the outside dimensions at the limit.
 
-Rewrite as: [x^8 + x^7 - 3 = 0]
+### Worked solution for Problem 8
 
-## Example 3 — Applied Problems with Polynomial Equations
+The mulch adds x at both ends of each dimension. The outside dimensions are 12 + 2x and 16 + 2x in feet. The area increases as x increases for x ≥ 0. At the limit, (12 + 2x)(16 + 2x) = 285.
 
-Solve each real-world problem by writing and solving a system of polynomial equations.
+Graph y = (12 + 2x)(16 + 2x) and y = 285. The graphs meet at (−15.5, 285) and (1.5, 285). Reject the negative width. The maximum width is 1.5 ft. The outside dimensions are 15 ft by 19 ft. Check that 15 × 19 = 285.
 
-### Step 1: Define Variables and Write Equations
+**9.** Packaging. A cylindrical juice can has a volume of 628 in³. Its height is 3 in more than its radius. Use 3.14 for π.
 
-**SHIPPING (Problem 7):** A shipping company will ship a package for $7.50 when the volume is no more than 15,000 cm³. Grace needs to ship a package that is [3x - 5] cm long, [2x] cm wide, and [x + 20] cm tall.
+a. Write a polynomial equation for the volume.
 
-Let [x] represent the value that defines the dimensions.
+b. Write and solve the system.
 
-**a.** Write a polynomial equation to represent the situation.
-
-Volume: [V = (3x - 5)(2x)(x + 20)]
-
-The constraint: [V \leq 15{,}000]
-
-**b.** Write and solve a system of equations.
-
-**c.** What should the dimensions of the package be to have the maximum volume?
-
-![](media/image1.png)
-
-**GARDEN (Problem 8):** A rectangular garden is 12 feet across and 16 feet long. It is surrounded by a border of mulch that is a uniform width, [x]. The maximum area for the garden, plus border, is 285 ft².
-
-**a.** Write a polynomial equation to represent the situation.
-
-**b.** Write and solve a system of equations.
-
-**c.** What are the dimensions of the garden plus border?
-
-**PACKAGING (Problem 9):** A juice manufacturer is creating new cylindrical packaging. The height of the cylinder is to be 3 units longer than the radius of the can. The cylinder is to have a volume of 628 cubic inches. Use 3.14 for π.
-
-**a.** Write a polynomial equation to support the model.
-
-Volume of cylinder: [V = \pi r^2 h]. If [r] is the radius and [h = r + 3], then:
-
-[628 = 3.14 \cdot r^2 \cdot (r + 3)]
-
-**b.** Write and solve a system of equations.
-
-**c.** What is the radius and height of the new packaging?
+c. Find the radius and height of the can.
 
 ## Mixed Exercises
 
-Solve each equation. If necessary, round to the nearest hundredth.
+Solve Problems 10–13 by graphing. Find all real solutions. Round to the nearest hundredth if necessary.
 
-**10.** [x^4 + 2x^3 = 7]
+**10.** x⁴ + 2x³ = 7
 
-**11.** [x^4 - 15x^2 = -24]
+**11.** x⁴ − 15x² = −24
 
-**12.** [x^3 - 6x^2 + 4x = -6]
+**12.** x³ − 6x² + 4x = −6
 
-**13.** [x^4 - 15x^2 + x + 65 = 0]
+**13.** x⁴ − 15x² + x + 65 = 0
 
-**14. BALLOON:** Treyvon is standing 9 yards from the base of a hill that has a slope of [\frac{3}{4}]. He throws a water balloon from a height of 2 yards. Its path is modeled by [h(x) = -0.1x^2 + 0.8x + 2], where [h] is the height of the balloon in yards and [x] is the distance the balloon travels in yards.
+**14.** Balloon. Treyvon stands 9 yards from the base of a hill. The hill rises with slope 3/4 from (9, 0). Treyvon throws a water balloon from a height of 2 yards. Its height in yards is h(x) = −0.1x² + 0.8x + 2. The horizontal distance x is in yards from Treyvon.
 
-**a.** Write a polynomial equation to represent the situation.
+a. Write an equation for the intersection with the hill.
 
-**b.** How far from Treyvon will the balloon hit the hill?
+b. Find the horizontal distance to the point of impact. Check that x ≥ 9.
 
-**15. USE TOOLS:** A company models its revenue in dollars using the function [P(x) = 70{,}000(x - x^4)] on the domain (0, 1) where [x] is the price at which they sell their product in dollars. Use a graphing calculator to sketch a graph and find the price at which their product should be sold to make revenue of $20,000. Describe your solution process.
+**15.** Revenue. A company models its revenue in dollars by P(x) = 70,000(x − x⁴). The price x in dollars satisfies 0 < x < 1. Sketch the graph with a graphing calculator. Find all prices in the model that give $20,000 in revenue. Explain how you found them. Give approximate prices before rounding to cents.
 
-![](media/image2.png)
+**16.** Roller coasters. Two trains start together. Let t be the time in seconds, with 0 ≤ t ≤ 35. The models give heights in feet.
 
-**16. ROLLER COASTERS:** On a racing roller coaster, two trains start at the same time and race to see which returns to the station first. On one coaster, the height of a train on the blue track can be modeled by [f(x) = \frac{1}{20}(x^3 - 60x^2 + 900x)] and the height of a train on the green track can be modeled by [g(x) = \frac{1}{12{,}000}(x^5 - 144x^4 + 7{,}384x^3 - 158{,}400x^2 + 1{,}210{,}000x)] where [x] is time in seconds for the first 35 seconds of the ride.
+* Blue train. f(t) = (t³ − 60t² + 900t)/20.
+* Green train. g(t) = (t⁵ − 144t⁴ + 7,384t³ − 158,400t² + 1,210,000t)/12,000.
 
-**a.** What equation would determine the times when the blue and green trains are at the same height?
+a. Write an equation for equal heights.
 
-**b.** Use a graphing calculator to sketch a graph of [f(x)] and [g(x)] and solve the equation from part a. Interpret the solution in the context of the situation.
+b. Sketch both graphs with a graphing calculator. Find and interpret all solutions in the interval. Check the starting time.
 
-**c.** Write an equation to determine the times for which the blue train modeled by [f(x)] is at a height of 150 feet. Use a graphing calculator to solve the equation. Interpret the solution in the context of the situation.
+c. Write and solve an equation for a blue train height of 150 ft. Interpret each solution in the interval.
 
-**17. WRITE:** Use a graph to explain why a function with an even degree can have zero real solutions, but a function with an odd degree must have at least one real solution.
+**17.** Explain with graphs why a nonconstant real polynomial of even degree can have no real zeros. Why must a real polynomial of odd degree have a real zero? Use continuity and the behavior at both ends.
 
-**18. CREATE:** Write a polynomial equation and solve it by graphing a related function and finding its zeros.
+**18.** Write a polynomial equation. Graph a related function and use its zeros to solve the equation.
 
-**19. ANALYZE:** Determine whether the following statement is sometimes, always, or never true. Justify your argument.
+**19.** Decide whether this claim is always, sometimes or never true. Explain how the domain affects the answer.
 
-*If a system of equations has more than one solution, then the positive solution is the only viable solution.*
+*If a system has more than one solution, only the positive solution is viable.*
 
-**20. PERSEVERE:** During practice, a player kicks a ball from the ground with an initial velocity of 32 feet per second. The polynomial [f(x) = -16x^2 + 32x] models the height of the ball, where [x] represents time in seconds. At the same time, another player heads a ball at some distance [c] feet off the ground with an initial velocity of 27 feet per second. The polynomial [g(x) = -16x^2 + 27x + 6] models the height of the ball.
+**20.** Two soccer balls. One player kicks a ball from the ground at 32 ft/s upward. At the same time, a second player heads a ball upward at 27 ft/s from a height of c feet. The models give height in feet at time t in seconds.
 
-**a.** If the balls are at the same height after 1.2 seconds, from what height did the second player head the ball?
+* First ball. f(t) = −16t² + 32t.
+* Second ball. g(t) = −16t² + 27t + c.
 
-**b.** If [c > 0], is it possible that the soccer balls are never at the same height? Is it reasonable in the context of the situation? Explain your reasoning.
+a. The balls have the same height at 1.2 seconds. Find the starting height of the second ball.
 
-**21. WHICH ONE DOESN'T BELONG?** Which polynomial doesn't belong? Justify your conclusion.
+b. For c > 0, can the two graphs fail to meet for t > 0? Can the balls fail to reach the same height while both are in the air? Explain which values of c are reasonable for a player.
 
-![](media/image3.png)
+**21.** Which equation does not belong? Choose a property and justify your choice.
 
+* A. x − 17 = 18x³ + 3x²
+* B. x² = 4x⁴ + 3x² − 8
+* C. 5x² = −2x − 11
+* D. −4 = 2x⁵ − x²
 
 ## Objective Alignment
 
-- **3a.** Solve polynomial equations by graphing. Proficiency means a student can use a graph to locate real zeros, estimate solutions to a reasonable precision, and connect the graph to the equation.
+- **3a.** Solve polynomial equations by graphing. Check the choice of function, all real solutions, accuracy and the domain of each model.
+
 ## Review Notes
 
-* Images referenced in the worksheet (graph for the shipping problem, graph for the revenue problem, graph for the roller coaster problem, and the "Which One Doesn't Belong?" polynomial images) could not be fully described without visual reference. Teachers should consult the original worksheet for exact diagrams and values.
-* The worksheet contains 21 practice problems across three examples and mixed exercises.
+* Reserve Problems 3 and 9 for Independent practice. Problem 7 matches Guided practice. Use a fresh question if a student has seen a solution.
+* Problem 8 includes the dimensions from the garden diagram. The roller coaster picture supplies no numerical data. Problem 21 gives all four equations from the image.
+* In Problem 15, check both prices near $0.29309 and $0.87684. Rounding to cents changes the revenue.
+* In Problem 16, the heights agree at approximately 0, 9.64 and 26.04 seconds in the interval. The blue train reaches 150 ft at about 4.68 and 16.53 seconds.
+* In Problem 20, the worksheet gives 6 where the question asks for c. Keep c unknown. Equal heights require 5t = c. At t = 1.2, c = 6 ft. For every c > 0 the graphs meet at t = c/5. The first ball lands at 2 seconds. For 0 < c < 10 both balls are in the air when the graphs meet. For c = 10 they meet at ground level. For c > 10 the intersection is below ground.
