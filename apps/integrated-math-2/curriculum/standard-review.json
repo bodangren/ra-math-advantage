@@ -67,7 +67,7 @@
   "F-BF.A.1a": {
     "lesson": "10.7",
     "source": "initial",
-    "note": "The filter question asks for an exponential model. Check the initial amount, the factor for each rinse and the meaning of the input. Require the rule as well as the number of rinses."
+    "note": "The filter question asks for an exponential model. Check the initial amount, the factor for each rinse and the meaning of the input. Require the rule as well as the number of rinses. IM2-M08-A13 checks graph transformations. Require a rule built from the situation before giving credit for modeling."
   },
   "F-BF.A.1b": {
     "lesson": "12.9",
@@ -112,7 +112,7 @@
   "F-IF.C.8a": {
     "lesson": "12.5",
     "source": "paper",
-    "note": "Completing the square gives the vertex. Ask for the factored form and the axis of symmetry. Check that the student interprets the zeros, extreme value and symmetry in a context such as the toy height in 12.1."
+    "note": "Completing the square gives the vertex. Ask for the factored form and the axis of symmetry. Check that the student interprets the zeros, extreme value and symmetry in a context such as the toy height in 12.1. IM2-M12-A7 targets completing the square. Check what both the vertex form and the factored form reveal."
   },
   "F-IF.C.8b": {
     "lesson": "10.7",
@@ -187,7 +187,7 @@
   "G-GPE.A.2": {
     "lesson": "5.8",
     "source": "paper",
-    "note": "The task gives a focus and directrix. Require equality of the two distances for a general point before simplifying to the equation. Checking the given point alone cannot show the derivation."
+    "note": "The task gives a focus and directrix. Require equality of the two distances for a general point before simplifying to the equation. Checking the given point alone cannot show the derivation. The course includes this derivation. The IM2 planner has no school objective for this lesson. Keep this evidence separate from school objective credit."
   },
   "G-GPE.B.4": {
     "lesson": "2.3",
@@ -277,7 +277,7 @@
   "S-CP.A.1": {
     "lesson": "7.2",
     "source": "paper",
-    "note": "Check the sample space and the two sets. Ask the student to list the outcomes in the union, the intersection and the complement of the union."
+    "note": "Check the sample space and the two sets. Ask the student to list the outcomes in the union, the intersection and the complement of the union. IM2-M07-A2 covers events as subsets. Require both simple and combined events."
   },
   "S-CP.A.2": {
     "lesson": "7.5",
@@ -287,7 +287,7 @@
   "S-CP.A.3": {
     "lesson": "7.7",
     "source": "paper",
-    "note": "Check both directions of conditioning and the two denominators. Compare each conditional probability with the corresponding overall rate. Ask what equality would mean."
+    "note": "Check both directions of conditioning and the two denominators. Compare each conditional probability with the corresponding overall rate. Ask what equality would mean. IM2-M07-A7 checks conditional probability. Require a separate explanation of independence."
   },
   "S-CP.A.4": {
     "lesson": "7.8",

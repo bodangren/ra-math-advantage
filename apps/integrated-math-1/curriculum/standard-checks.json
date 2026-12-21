@@ -1,4 +1,84 @@
 {
+  "A-CED.A.1": {
+    "title": "Model a limit and a repeated change",
+    "row": 13,
+    "lesson": "IM1 2.1",
+    "check": "Write an equation for a $9 charge plus $4 per ticket when the total is $37. Define your variable.",
+    "help": "Use n for the ticket count. Pay the $9 once. Thus 9 + 4n = 37.",
+    "criteria": "Check the variable, both models, integer limits and verification. Use after exponential models in 8.1. Check quadratic and simple rational equations separately in later courses.",
+    "entry": {
+      "prompt": "A club has $86. Entry costs $14 plus $9 per event. What is the largest number of events it can enter? A display starts with 6 stars and doubles the count each round. After how many rounds does it have 96? Write, solve and check a model for each problem.",
+      "solution": "Use whole event counts n. From 14 + 9n ≤ 86, n ≤ 8. Eight costs $86 and nine costs $95. For r completed rounds, 6 × 2^r = 96. Divide by 6 to get 2^r = 16. Four doublings give 96."
+    },
+    "return": {
+      "prompt": "Each box holds 7 notebooks. With 5 loose notebooks, how many full boxes are needed to supply at least 60 notebooks? A printer starts with 80 m of tape. Each job uses half the tape left. After how many jobs are 5 m left? Write, solve and verify both models.",
+      "solution": "With b boxes, 7b + 5 ≥ 60 gives b ≥ 55/7. Eight boxes give 61 and seven give only 54. For j jobs, 80(1/2)^j = 5 gives (1/2)^j = 1/16. The lengths after each job are 40, 20, 10 and 5 m. Four jobs leave 5 m."
+    },
+    "confirmation": {
+      "prompt": "A stage has space for 74 performers. A group has 11 singers plus teams of 6 dancers. How many complete teams can perform at most? A light pattern starts with 4 dots. Each step triples the count. When are there 324 dots? Create and solve two models. Check both answers.",
+      "solution": "For t teams, 11 + 6t ≤ 74 gives t ≤ 10.5. Ten teams give 71 performers and eleven give 77. For s steps, 4 × 3^s = 324 means 3^s = 81. Four triples give 4 × 81 = 324."
+    }
+  },
+  "A-CED.A.2": {
+    "title": "Create and graph a relationship",
+    "row": 28,
+    "lesson": "IM1 3.1",
+    "check": "Water depth depends on elapsed time. Which quantity goes on each axis? Suggest units for both.",
+    "help": "Time is the input on the horizontal axis, for example in seconds. Depth is the output on the vertical axis, for example in cm.",
+    "criteria": "Require an equation, units, labeled axes, uniform scales and the correct segment or separate points. Accept any clear scale that displays the full domain.",
+    "entry": {
+      "prompt": "A candle starts at 24 cm. It burns at a steady 3 cm per hour for 6 hours. Write the height as a function of time. Graph all possible pairs on labeled axes with scales. Show how the starting height and burn rate appear.",
+      "solution": "For hours t from 0 to 6, height h = 24 − 3t cm. Use 1 hour and 3 cm per division. Draw the closed segment from (0,24) to (6,6). It starts at 24 cm and falls 3 cm per hour."
+    },
+    "return": {
+      "prompt": "A rack weighs 6 kg. It holds up to 8 identical 2 kg weights. Write an equation for total mass. Draw the graph on labeled axes with scales. Explain whether to join the points.",
+      "solution": "For whole counts n from 0 to 8, mass M = 6 + 2n kg. Use 1 weight and 2 kg per division. Plot nine points from (0,6) through (1,8) to (8,22). Leave gaps because a fraction of a weight is unavailable."
+    },
+    "confirmation": {
+      "prompt": "A rectangular pen has 36 m of fencing around all four sides. Each side is at least 2 m long. Write an equation relating length and width. Graph every allowed pair. Label the axes and scales. Explain the endpoints.",
+      "solution": "Use length x and width y in meters. Then 2x + 2y = 36, so y = 18 − x. Use 2 m per division on both axes. Draw the closed segment from (2,16) to (16,2). At each end one dimension reaches its minimum. Fractional lengths are possible."
+    }
+  },
+  "A-CED.A.3": {
+    "title": "Decide which choices satisfy every constraint",
+    "row": 218,
+    "lesson": "IM1 6.5",
+    "check": "Test (3,4) and (4,3) in 2x + y ≤ 10. Explain whether equality counts.",
+    "help": "The first pair gives 10, which is allowed. The second gives 11, above the limit.",
+    "criteria": "Check the full system, variable definitions and domain. Require a separate decision for each proposal. Check the student’s revision against all constraints.",
+    "entry": {
+      "prompt": "A bus carries exactly 24 people. Each adult supervises at most 5 children. At least 18 children must travel. Model all restrictions. Test 3 adults with 21 children and 5 adults with 19 children. Give a different valid plan.",
+      "solution": "Use nonnegative integers a adults and c children. Require a + c = 24, c ≤ 5a and c ≥ 18. The first group fails because 21 > 15. The second fits because 19 ≤ 25 and 19 ≥ 18. Another plan is 4 adults and 20 children."
+    },
+    "return": {
+      "prompt": "A baker packs at least 12 boxes. Small boxes use 3 rolls each and large boxes use 5. There are 50 rolls. At least 4 boxes must be large. Write constraints. Test (8,4) and (5,8) in small, large order. Give another possible order.",
+      "solution": "Use nonnegative integers s and l. Require s + l ≥ 12, 3s + 5l ≤ 50 and l ≥ 4. The first order packs 12 boxes with 44 rolls and works. The second needs 55 rolls and fails. The order (7,5) uses 46 rolls for 12 boxes."
+    },
+    "confirmation": {
+      "prompt": "Blend exactly 10 L of two paints. The first costs $4 per liter and the second costs $7 per liter. Spend at most $58. Use at least 2 L of each. Model the restrictions. Test 3 L then 7 L and 4.5 L then 5.5 L in that order. Find another valid mixture.",
+      "solution": "Let x and y be real volumes in liters in price order. Require x + y = 10, 4x + 7y ≤ 58, x ≥ 2 and y ≥ 2. The first costs $61 and fails. The second costs $56.50 and meets all conditions. The mixture (4,6) costs $58 and also fits."
+    }
+  },
+  "A-CED.A.4": {
+    "title": "Rearrange a formula and check the divisor",
+    "row": 17,
+    "lesson": "IM1 2.3",
+    "check": "Solve 7 + 4x = 31. Which operation do you reverse first?",
+    "help": "Subtract 7 from both sides to get 4x = 24. Divide by 4 to get x = 6.",
+    "criteria": "Require an equivalent symbolic formula before substitution. Check the allowed divisor, units and the original equation.",
+    "entry": {
+      "prompt": "An order costs C = d + n(p − r) dollars. Delivery costs d. Each of n items has price p and discount r. Solve for r and state when the division works. Use C = 68, d = 8, n = 5 and p = 15. Verify.",
+      "solution": "Subtract d and divide by n ≠ 0 to get p − r = (C − d)/n. Then r = p − (C − d)/n. Here r = 15 − 60/5 = $3 per item. Check 8 + 5(15 − 3) = 68."
+    },
+    "return": {
+      "prompt": "The mean speed for two trips is v = (a + b)/(t + u). Distances a and b are in km. Times t and u are in hours. Solve for u. State the restrictions on division. Verify for v = 40, a = 55, b = 45 and t = 1.",
+      "solution": "The original formula requires t + u ≠ 0. Multiply by t + u and divide by v ≠ 0. Then t + u = (a + b)/v and u = (a + b)/v − t. This gives 100/40 − 1 = 1.5 h. Check 100/(1 + 1.5) = 40 km/h."
+    },
+    "confirmation": {
+      "prompt": "A triangular sign has area A = b(h + k)/2 square meters. Its base b and both height parts h and k are in meters. Isolate k. State the condition on the divisor. Verify your expression when A = 21, b = 6 and h = 2.",
+      "solution": "Multiply by 2 and divide by b ≠ 0 to obtain 2A/b = h + k. Subtract h to get k = 2A/b − h. Here k = 42/6 − 2 = 5 m. The area is 6(2 + 5)/2 = 21 m²."
+    }
+  },
   "A-REI.A.1": {
     "title": "Justify each equality",
     "lesson": "IM1 1.4",
@@ -17,6 +97,26 @@
     "confirmation": {
       "prompt": "Assume that (2z + 1)/3 = (z − 2)/2 + 1 has a solution. Solve it. Give a reason for each equality, including the step that removes the fractions. Explain why only one value is possible. Check the value.",
       "solution": "Any solution still satisfies equality after both sides are multiplied by 6. Cancel the denominators to get 2(2z + 1) = 3(z − 2) + 6. Distribute and combine to obtain 4z + 2 = 3z. Subtract 3z and then 2 from both sides to get z = −2. Multiplication by 6 and both subtractions are reversible. The only candidate gives −1 on each side."
+    }
+  },
+  "A-REI.B.3": {
+    "title": "Solve linear equations and inequalities with a parameter",
+    "row": 17,
+    "lesson": "IM1 2.3",
+    "check": "Solve 5 − 3x = 17. Verify the sign of your answer by substitution.",
+    "help": "Subtract 5 to get −3x = 12. Divide by −3 to get x = −4. Then 5 − 3(−4) = 17.",
+    "criteria": "Require all three parameter cases and the correct inequality direction. Ask for inequalities after Module 6. Check the original statement when the coefficient vanishes.",
+    "entry": {
+      "prompt": "For real a solve ax + 5 = 17 and ax + 5 < 17 for x. Explain what happens for positive, negative and zero values of a.",
+      "solution": "Subtract 5. For a ≠ 0 the equation gives x = 12/a. The inequality gives x < 12/a for a > 0 and x > 12/a for a < 0 because division by a negative reverses order. At a = 0 the equation is false and the inequality holds for every real x."
+    },
+    "return": {
+      "prompt": "Solve bx − 4 = 2x − 4 and bx − 4 ≥ 2x − 4 for all real b. A student divides by b − 2 immediately. Explain what this misses.",
+      "solution": "The statements reduce to (b − 2)x = 0 and (b − 2)x ≥ 0. For b ≠ 2 the equation gives x = 0. The inequality gives x ≥ 0 for b > 2 and x ≤ 0 for b < 2. At b = 2 division is undefined. Both statements then hold for all real x."
+    },
+    "confirmation": {
+      "prompt": "For any real c, solve 3x + 2 = cx + 8 and 3x + 2 ≤ cx + 8. State the values of c that change the solution process. Explain why.",
+      "solution": "Subtract cx and 2. For c ≠ 3 the equation gives x = 6/(3 − c). For c < 3 divide by a positive to get x ≤ 6/(3 − c). For c > 3 divide by a negative to get x ≥ 6/(3 − c). At c = 3, 0 = 6 fails and 0 ≤ 6 holds for every real x."
     }
   },
   "A-REI.C.5": {
@@ -39,6 +139,46 @@
       "solution": "If a pair satisfies L = p and M = q, adding k times the first equality gives M + kL = q + kp. Conversely subtract kL = kp from this equality to recover M = q. The proof needs no division by k. In the example, the new equation is 0 = 1. Hence neither system has a solution."
     }
   },
+  "A-REI.C.6": {
+    "title": "Compare a graph estimate with an exact solution",
+    "row": 230,
+    "lesson": "IM1 7.1",
+    "check": "Two lines meet at (−1,3). One line also contains (1,2). Which point solves both equations? Explain.",
+    "help": "Only (−1,3) lies on both lines. Distinct lines that cross have one common point.",
+    "criteria": "Require both graphed lines and a reasonable estimate before algebra. Check both coordinates exactly. Accept any valid algebraic method.",
+    "entry": {
+      "prompt": "Graph y = 2x + 1 and y = 8 − x. Estimate the intersection to the nearest tenth. Find the exact pair algebraically. Check it in both equations and compare with the estimate.",
+      "solution": "Plot (0,1), (2,5) and (0,8), (2,6) on the respective lines. The crossing is near (2.3,5.7). Set 2x + 1 = 8 − x to get 3x = 7. The solution is (7/3,17/3). Both rules give 17/3. The exact values round to the estimate."
+    },
+    "return": {
+      "prompt": "Draw 2x + y = 5 and x − 2y = 4. Read the crossing to the nearest whole grid point. Solve exactly and verify. Does that grid point satisfy the system?",
+      "solution": "Draw lines through (0,5), (2,1) and (0,−2), (4,0) respectively. Estimate (3,−1). Twice the first equation plus the second gives 5x = 14. Thus x = 14/5 and y = −3/5. Check (28 − 3)/5 = 5 and (14 + 6)/5 = 4. The grid point gives 5 instead of 4 in the second equation."
+    },
+    "confirmation": {
+      "prompt": "Graph 2x − y = −2 and x + y = 1. Give a graph estimate of their common point to one decimal place. Use algebra to find and check the exact point. Explain any difference.",
+      "solution": "Use (0,2), (−1,0) and (0,1), (1,0) for the respective lines. Estimate about (−0.3,1.3). Adding gives 3x = −1, so the exact point is (−1/3,4/3). Check −2/3 − 4/3 = −2 and −1/3 + 4/3 = 1. A graph reading rounds each coordinate."
+    }
+  },
+  "A-REI.D.10": {
+    "title": "Connect every solution to a graph point",
+    "row": 27,
+    "lesson": "IM1 3.1",
+    "check": "Plot the pairs (−2,1) and (1,−2). How do the horizontal and vertical coordinates differ?",
+    "help": "Move left 2 and up 1 for the first point. Move right 1 and down 2 for the second. The first coordinate is always horizontal.",
+    "criteria": "Require both directions of the solution argument. Check an excluded point. A few plotted solutions cannot prove the claim for every pair.",
+    "entry": {
+      "prompt": "Graph 2x + y = 4. Test (−1,6) and (1,1). Explain why every solution lies on your graph and every point you drew on the line solves the equation.",
+      "solution": "Rewrite as y = 4 − 2x. Draw the line through (0,4) and (2,0). The first point gives 4 and belongs. The second gives 3 and fails. For every x the equation forces exactly the plotted height 4 − 2x. Conversely 2x + (4 − 2x) = 4 everywhere on the line."
+    },
+    "return": {
+      "prompt": "Sketch the graph of 3x + 6 = 0 in the xy-plane. Test (−2,7) and (0,−2). Explain why the graph includes all solutions and excludes every other pair.",
+      "solution": "The graph is the vertical line x = −2. Each solution must have x = −2 because 3x = −6. The equation allows every y. Every point on that line gives 3(−2) + 6 = 0. Thus (−2,7) works. At (0,−2) the left side is 6."
+    },
+    "confirmation": {
+      "prompt": "A student plots only (0,−3) and (6,0) for x − 2y = 6. Complete the graph. Test (3,−1.5) and (2,2). Prove your completed graph gives exactly all solutions.",
+      "solution": "Draw the entire line through the two points. Substitution gives 6 at (3,−1.5) and −2 at (2,2). Each solution has y = (x − 6)/2, the height of the line. Every pair on that line satisfies x − 2((x − 6)/2) = 6."
+    }
+  },
   "A-REI.D.11": {
     "title": "Use intersections to estimate solutions",
     "lesson": "IM1 3.2",
@@ -57,6 +197,26 @@
     "confirmation": {
       "prompt": "Graph f(x) = 2^x and g(x) = x + 6 on [3, 4] or make a table. Estimate the solution of f(x) = g(x) to the nearest tenth. Show how you checked the estimate. Give an argument in both directions that links solutions with shared graph points, even when two graphs only touch. You may use a calculator.",
       "solution": "At 3.20, 2^x is about 9.190 and x + 6 is 9.20. At 3.21 they are about 9.254 and 9.21. The input is about 3.2. At a shared point the output of each function equals the same height. Conversely, at any solution the point (x, f(x)) is also (x, g(x)). This works for a touch as well as a crossing."
+    }
+  },
+  "A-REI.D.12": {
+    "title": "Graph the intersection of half-planes",
+    "row": 226,
+    "lesson": "IM1 6.5",
+    "check": "For y < 2x + 1, decide whether to include the line. Test (0,0) to choose a side.",
+    "help": "The strict sign excludes the line. Use a dashed boundary. Since 0 < 1, shade the side containing (0,0).",
+    "criteria": "Require the individual half-planes, line types and common region. A point on an included line must still satisfy the other inequality.",
+    "entry": {
+      "prompt": "Graph y > x − 1 and y ≤ 5 − x. Mark each half-plane and show their overlap. Test (1,0), (1,4) and the crossing of the two lines. Explain each decision.",
+      "solution": "Shade above the dashed line through (0,−1) and (1,0). Shade on or below the solid line through (0,5) and (5,0). The overlap has x < 3. The lower edge excludes (1,0). The upper edge includes (1,4). The crossing (3,2) fails the strict inequality."
+    },
+    "return": {
+      "prompt": "Show the separate half-planes and common region for x ≥ −2 and 2x + y < 3. Test (−2,1), (0,3) and the intersection of the boundary lines.",
+      "solution": "Shade right of the solid vertical x = −2, including that line. Shade below the dashed line y = 3 − 2x through (0,3) and (1,1). Keep both conditions. At (−2,1), −3 < 3, so include it. Exclude (0,3) and the crossing (−2,7) because both give equality in the strict condition."
+    },
+    "confirmation": {
+      "prompt": "Graph x − 2y ≤ 4 and y < 1. Show the solution of each and of the system. Decide if (0,−2), (2,1) and the crossing solve the system. Explain the boundary choices.",
+      "solution": "Divide by −2 and reverse the sign to get y ≥ x/2 − 2. Shade on or above the solid line through (0,−2) and (4,0). Shade below the dashed horizontal y = 1. Keep their overlap for x < 6. Include (0,−2). The strict upper bound excludes (2,1) and the crossing (6,1)."
     }
   },
   "A-SSE.A.1a": {
@@ -99,6 +259,26 @@
       "solution": "Let U = 6c − 4 usable cans per carton. Count all six trays and remove four cans once per carton. The total is 20 + nU. Each carton gains 6(2) = 12 usable cans. The total rises by 12n cans. The loose count stays at 20."
     }
   },
+  "F-BF.A.1a": {
+    "title": "Build a rule from a situation",
+    "row": 55,
+    "lesson": "IM1 4.3",
+    "check": "A line has slope 3 and passes through (0,8). Write its rule. Which value is the rate?",
+    "help": "Use y = 3x + 8. The rate is 3 per unit of x. The starting output is 8.",
+    "criteria": "Require the input meaning, a valid rule on the specified domain and a check of the starting value. Check how many changes occur before the requested input.",
+    "entry": {
+      "prompt": "A mosaic uses 11 tiles for the first panel. Each panel after the first adds 7 tiles because panels share an edge. Build a function for total tiles in n panels. Explain the index. How many tiles do 12 panels need?",
+      "solution": "Use T(n) = 11 + 7(n − 1) for positive integers n. One panel requires 11 tiles. There are n − 1 additions after that panel. Thus T(12) = 11 + 77 = 88 tiles."
+    },
+    "return": {
+      "prompt": "A roll starts with 96 m of cloth. Each completed banner uses 5 m of cloth plus 1 m for testing. Write a function for cloth left after n banners. State all possible n and explain when the function starts. Find the amount left after 9 banners.",
+      "solution": "Each banner uses 6 m. With n completed banners, L(n) = 96 − 6n meters. Start at n = 0 with 96 m. Use integers through n = 16 because 16 × 6 = 96. After 9 banners, 96 − 54 = 42 m remain."
+    },
+    "confirmation": {
+      "prompt": "A locker costs $3 for the first hour and $2 for each additional hour. Rentals last a whole number of hours from 1 to 10. Build a cost function. Explain the error in the rule C(h) = 3 + 2h. Find the 8-hour cost.",
+      "solution": "For whole hours h from 1 through 10, C(h) = 3 + 2(h − 1) dollars. Only h − 1 hours cost $2 each. At h = 1 this gives $3. The rule 3 + 2h charges $5 for the first hour. C(8) = 3 + 14 = $17."
+    }
+  },
   "F-BF.A.1b": {
     "title": "Build a model from two functions",
     "lesson": "IM1 3.2",
@@ -117,6 +297,362 @@
     "confirmation": {
       "prompt": "A tank starts with 80 L. Water enters at 6 L per minute. A drain removes 9 L per minute. Both rates hold for 10 minutes. Write one function for the volume the tank would have without drainage and another for the total drained after t minutes. Combine them to model the actual volume. Explain your choice. How much remains after 7 minutes?",
       "solution": "Without drainage V(t) = 80 + 6t liters. The drain removes D(t) = 9t liters. Subtract the amount removed to get A(t) = V(t) − D(t) = 80 − 3t for 0 ≤ t ≤ 10. A(7) = 80 − 21 = 59 L."
+    }
+  },
+  "F-BF.A.2": {
+    "title": "Translate between recursive and explicit models",
+    "row": 297,
+    "lesson": "IM1 8.5",
+    "check": "Consider 5, 15, 45, 135. Check every successive ratio. Does this sequence have a common difference?",
+    "help": "The three ratios are 3. The differences are 10, 30 and 90, so only the ratio is constant.",
+    "criteria": "Require both translations, a starting term, a valid index range and an explanation of the change per step in each situation. Check the requested terms.",
+    "entry": {
+      "prompt": "A game awards a(n) = 12 + 5(n − 1) points on round n. A light display starts with b(1) = 3 lights and follows b(n) = 2b(n − 1). Give the other form of each rule. Interpret each change. Compare both values at round 5.",
+      "solution": "For n ≥ 2 use a(n) = a(n − 1) + 5 with a(1) = 12. Add 5 points each round. The lights double, so b(n) = 3 × 2^(n − 1) for integers n ≥ 1. At round 5 there are 32 points and 48 lights after four changes."
+    },
+    "return": {
+      "prompt": "A tank has 90 L at minute 0 and loses 6 L each minute until empty. A second tank has 96 L at minute 0 and loses half its contents each minute. For whole minutes write the first model recursively and the second explicitly. Convert both to the other form. Compare at minute 3.",
+      "solution": "A(0) = 90 and A(n) = A(n − 1) − 6 for n = 1 through 15. Subtracting 6 each minute gives A(n) = 90 − 6n for 0 through 15. Halving gives B(n) = 96(1/2)^n for n ≥ 0. Thus B(0) = 96 and B(n) = B(n − 1)/2 for n ≥ 1. At minute 3, A has 72 L and B has 12 L."
+    },
+    "confirmation": {
+      "prompt": "Strip n has length a(n) = 42 − 4(n − 1) cm for n from 1 to 10. Pattern n uses b(1) = 2 beads and b(n) = 3b(n − 1) for n from 2 to 10. Translate each rule to the other form. Explain the pattern and give both fourth terms.",
+      "solution": "Start with a(1) = 42 and use a(n) = a(n − 1) − 4 for n = 2 through 10. Each strip is 4 cm shorter. Each pattern triples the bead count, so b(n) = 2 × 3^(n − 1) for n = 1 through 10. The fourth terms are 30 cm and 54 beads."
+    }
+  },
+  "F-BF.B.3": {
+    "title": "Explain changes to inputs and outputs",
+    "row": 64,
+    "lesson": "IM1 4.4",
+    "check": "If (2,5) lies on y = f(x), which points on y = f(x) + 3 and y = f(x + 3) come from this point?",
+    "help": "Adding 3 to the output gives (2,8). For the same output at input x + 3 = 2, solve x = −1. The new point is (−1,5).",
+    "criteria": "Inspect the software graphs, including both signs. Require a point mapping, the unknown constant and symmetry tests from both graphs and equations. Supply graphing software.",
+    "entry": {
+      "prompt": "Use software to graph f(x) = 2^x with each of f(x) + k, kf(x), f(kx) and f(x + k) for k = 2 and −2. Sketch and explain each change. A graph of f(x + k) crosses y = 1 at x = 3. Find k. Graph |x| and x. Classify each as even or odd from graph and formula.",
+      "solution": "Each (x,y) goes to (x,y + k), (x,ky), (x/k,y) or (x − k,y). Shift up 2 or down 2. Double heights or double and reflect across the x-axis. Halve horizontal distances with a y-axis reflection for −2. Shift left 2 or right 2. From 3 + k = 0, k = −3. The graph of |x| has y-axis symmetry since |−x| = |x|. It is even. The line g(x) = x has origin symmetry and is odd since g(−x) = −g(x)."
+    },
+    "return": {
+      "prompt": "Use software to graph f(x) = 3^x. Compare f(x) + k, kf(x), f(kx) and f(x + k) for k = 3 and −3. Sketch and explain each. A graph of kf(x) crosses the vertical axis at −2. Find k. Graph 2x and 3|x|. Use symmetry and the formulas to identify the even and odd functions.",
+      "solution": "The points become (x,y + k), (x,ky), (x/k,y) and (x − k,y). Shift up or down 3. Triple heights. Reduce horizontal distances to one third. With −3 reflect the vertical stretch across the x-axis and the horizontal change across the y-axis. Shift left or right 3. Since f(0) = 1, k = −2. The line is odd by origin symmetry and 2(−x) = −2x. The other graph is even by y-axis symmetry and 3|−x| = 3|x|."
+    },
+    "confirmation": {
+      "prompt": "Use software to graph f(x) = (1/2)^x and f(x) + k, kf(x), f(kx) and f(x + k) for k = 1/2 and −1/2. Sketch and explain each effect. A graph of f(kx) contains (2,8). Find k. Graph −|x| and −4x. Identify even and odd functions from the shapes and formulas.",
+      "solution": "The four maps send (x,y) to (x,y + k), (x,ky), (x/k,y) and (x − k,y). Shift up or down half a unit. Halve heights. Double horizontal distances. Negative factors reflect the output change across the x-axis and the input change across the y-axis. Shift left or right half a unit. Since (1/2)^(2k) = 8, 2k = −3 and k = −3/2. The first graph is even by y-axis symmetry and −|−x| = −|x|. The line is odd by origin symmetry and −4(−x) = 4x."
+    }
+  },
+  "F-IF.A.1": {
+    "title": "Connect a function to its graph and outputs",
+    "row": 27,
+    "lesson": "IM1 3.1",
+    "check": "Make a table and plot (3,−2) and (1,−2). Which coordinate is the input?",
+    "help": "The input column and horizontal axis contain 3 and 1. Both points have output −2 on the vertical axis.",
+    "criteria": "Check one output per domain element, the distinct outputs, function notation and all points of y = f(x). Reject an extra point if it changes an existing input’s output.",
+    "entry": {
+      "prompt": "Define f by (−1,4), (0,4), (3,−2). State its domain and range. Plot y = f(x). Use notation to name the output at 0. Why is this a function? What happens if (3,4) is added?",
+      "solution": "Domain {−1,0,3}, range {−2,4}. Plot only the three given points. Each input has one output and f(0) = 4. Two different inputs may share 4. The extra point gives input 3 two outputs, −2 and 4, so the new relation fails."
+    },
+    "return": {
+      "prompt": "A rule g assigns to each member of {−2,−1,1,2} its distance from 0. Write the domain and range. Show g(−2) and g(2). Graph y = g(x). Would adding (1,0) still define a function? Explain.",
+      "solution": "The domain is {−2,−1,1,2} and range is {1,2}. Plot only (−2,2), (−1,1), (1,1), (2,2). Both g(−2) and g(2) equal 2. Every input has exactly one distance. Adding (1,0) gives input 1 two outputs and breaks the rule."
+    },
+    "confirmation": {
+      "prompt": "Inputs 1, 2, 3 and 4 must have exactly one output each. The graph of y = h(x) contains (1,6), (2,5), (4,6). Add either (2,3) or (3,5). Explain your choice. Plot the result. State the domain, range and h(3).",
+      "solution": "Add (3,5) and plot only those four points. The other choice gives input 2 two outputs and leaves 3 without an output. The domain is {1,2,3,4}. The range is {5,6}. Each input has one output, including h(3) = 5."
+    }
+  },
+  "F-IF.A.2": {
+    "title": "Read and evaluate a function in context",
+    "row": 4,
+    "lesson": "IM1 1.2",
+    "check": "Substitute x = 4 in 30 − 3x. Then substitute x = b + 1. Keep the entire input together.",
+    "help": "Use 30 − 3(4) = 18. With b + 1 the expression is 30 − 3(b + 1) = 27 − 3b.",
+    "criteria": "Require notation, numerical and symbolic evaluation, interpretation with units and a domain check before evaluation.",
+    "entry": {
+      "prompt": "A bike rental costs C(h) = 6 + 4h dollars for 1 to 8 whole hours. Find and interpret C(5). Express a 3-hour rental costing $18 in function notation. Simplify C(t + 1) when allowed. Is C(2.5) a rental price here?",
+      "solution": "C(5) = 6 + 20 = 26 means $26 for 5 hours. Write C(3) = 18. For whole t from 0 to 7, C(t + 1) = 10 + 4t. No rental covers 2.5 hours under this model."
+    },
+    "return": {
+      "prompt": "A tank has V(t) = 45 − 3t liters for 0 ≤ t ≤ 15 minutes. Find V(9) and explain its meaning. Use notation to report 30 liters after 5 minutes. Simplify V(a + 2) for valid inputs. Can you use V(16) here?",
+      "solution": "V(9) = 45 − 27 = 18 liters remain after 9 minutes. Write V(5) = 30. For 0 ≤ a + 2 ≤ 15, V(a + 2) = 39 − 3a. At 16 minutes the input exceeds 15. The tank is already empty."
+    },
+    "confirmation": {
+      "prompt": "An elevator is H(s) = 2 + 1.5s meters above ground for 0 ≤ s ≤ 12 seconds. Evaluate H(4) and explain. Write a statement in function notation for 17 m at 10 s. Simplify H(2u) for allowed inputs. Does H(−1) describe this ride?",
+      "solution": "H(4) = 2 + 6 = 8 means 8 m above ground after 4 s. Write H(10) = 17. For 0 ≤ u ≤ 6, H(2u) = 2 + 3u. The input −1 is before the ride starts and lies outside the domain."
+    }
+  },
+  "F-IF.A.3": {
+    "title": "Recognize a sequence as a function",
+    "row": 71,
+    "lesson": "IM1 4.5",
+    "check": "Graph the sequence 4, 7, 10 at indices 1 through 3. Should you connect the points?",
+    "help": "Plot (1,4), (2,7), (3,10). Leave gaps because only the three integer positions are inputs.",
+    "criteria": "Require the exact set of integer inputs, a starting value and a reason the recurrence produces a unique output for each index. Check exclusions separately.",
+    "entry": {
+      "prompt": "A path uses 8 stones in section 1 and 4 more in each later section. There are 6 sections. Define the sequence recursively. List its domain. Sketch its graph. Explain why it is a function and whether section 2.5 has a value.",
+      "solution": "Use a(1) = 8 and a(n) = a(n − 1) + 4 for n = 2 through 6. Plot separate points at inputs 1, 2, 3, 4, 5, 6 with outputs 8, 12, 16, 20, 24, 28. The starting value and one fixed operation force one result per section. There is no section 2.5."
+    },
+    "return": {
+      "prompt": "A robot records 64 cm at step 0 and half its previous distance at each of 4 more steps. Write a recurrence. Give its domain and graph. Explain why a rule that uses the preceding value is still a function. Is step 5 allowed?",
+      "solution": "Use d(0) = 64 and d(n) = d(n − 1)/2 for n = 1 through 4. Plot separate points at indices 0, 1, 2, 3, 4 with heights 64, 32, 16, 8, 4 cm. Each recorded step has one value because halving the unique previous value gives one number. Step 5 is outside the domain."
+    },
+    "confirmation": {
+      "prompt": "A tile pattern has 2 tiles at stage 1 and 3 at stage 2. Each later stage has the sum of the previous two counts. Stop at stage 6. Give a recurrence, domain and graph. Why is this a function? Are stages 0 and 3.5 allowed?",
+      "solution": "Use T(1) = 2, T(2) = 3 and T(n) = T(n − 1) + T(n − 2) for integer n from 3 to 6. Plot just the inputs 1, 2, 3, 4, 5, 6 with outputs 2, 3, 5, 8, 13, 21. The two fixed starts and a unique sum give one output per index. Neither proposed input belongs."
+    }
+  },
+  "F-IF.B.4": {
+    "title": "Read and sketch changes in context",
+    "row": 27,
+    "lesson": "IM1 3.1",
+    "check": "A reading is −3 at hour 0 and 1 at hour 2. Put these readings in a table and plot them. When is the reading above zero among those times?",
+    "help": "Plot (0,−3) and (2,1) with time horizontal. Only the reading at hour 2 is above zero.",
+    "criteria": "Check the table, sketch, intercepts, signs, turning points, units and explanations. Use after 3.6. Check symmetry, end behavior and periodicity in their applicable models across the series.",
+    "entry": {
+      "prompt": "A room has temperatures −2, 4, 0 °C at hours 0, 3, 5. The temperature changes steadily between readings. It then falls steadily to −4 °C by hour 6. Sketch the full graph. Explain its intercepts, periods of increase and decrease, peak and times above zero.",
+      "solution": "Join (0,−2), (3,4), (5,0) and (6,−4) with segments. It starts 2 °C below zero and rises 2 °C per hour to its peak of 4 °C at hour 3. It falls from hour 3 to 6. It reaches zero at hours 1 and 5. It is above zero only for 1 < t < 5."
+    },
+    "return": {
+      "prompt": "A diver’s height relative to the surface is 3, −3 and −1 m at seconds 0, 2 and 4. The diver then reaches the surface at second 5. Each change has a constant rate. Sketch the graph. Explain both kinds of intercepts, the lowest point, the direction changes and when the diver is underwater.",
+      "solution": "Connect (0,3), (2,−3), (4,−1) and (5,0). The diver starts 3 m above water and descends to 3 m below the surface at 2 s. The diver rises from 2 s to 5 s. The first segment falls 3 m/s, so the diver reaches the surface at 1 s and 5 s. The diver is underwater for 1 < t < 5."
+    },
+    "confirmation": {
+      "prompt": "A cart’s signed position is −6, 6 and 6 m at seconds 0, 4 and 6. It then returns to −6 m at second 10. Assume steady motion between readings. Sketch its position. Interpret the intercepts, maximum and changes. When is the cart on the positive side? Is the graph symmetric?",
+      "solution": "Join (0,−6), (4,6), (6,6), (10,−6). The cart starts at −6 m. It gains 3 m/s to 4 s, stays at its maximum 6 m until 6 s, then loses 3 m/s until 10 s. It passes the origin at 2 s and 8 s. Position is positive for 2 < t < 8. The graph reflects across t = 5."
+    }
+  },
+  "F-IF.B.5": {
+    "title": "Connect allowed inputs to the graph",
+    "row": 28,
+    "lesson": "IM1 3.1",
+    "check": "The total cost depends on the number of tickets. Which quantity is the input? Can a customer buy half a whole ticket?",
+    "help": "Ticket count is the input. The count must be a whole number because each ticket is indivisible.",
+    "criteria": "Check lower and upper limits, endpoint inclusion, units and whether intermediate inputs are possible. Require a graph consistent with each domain.",
+    "entry": {
+      "prompt": "A shop sells ribbon for $2 per meter. One counter cuts any length from 0.5 m to 4 m inclusive. A second sells only 1 m pieces, up to four per purchase. Graph cost against total length for each purchase. State both domains. Explain whether 2.5 belongs.",
+      "solution": "Cost is 2x dollars for x meters. Draw the closed segment from (0.5,1) to (4,8) for the first counter. Its domain is [0.5,4], including 2.5. Plot (1,2), (2,4), (3,6) and (4,8) only for the second. Its domain is {1,2,3,4} because pieces are whole."
+    },
+    "return": {
+      "prompt": "A lift rises according to h(t) = 3t meters from departure through 6 seconds. A camera records the lift at departure and every 2 seconds after that through arrival. Graph height against time for the ride and for the recorded frames. Give the domains. Explain whether t = 3 belongs.",
+      "solution": "The ride uses every real t from 0 to 6 seconds inclusive. Draw the closed segment from (0,0) to (6,18). At 3 s the height is 9 m. The camera uses only {0,2,4,6} seconds. Plot just (0,0), (2,6), (4,12) and (6,18). There is no frame at 3 s."
+    },
+    "confirmation": {
+      "prompt": "A tank holds 8 L. Compare the water remaining after removing any positive amount up to 8 L with the amount remaining after removing one or more full 2 L buckets. Graph liters left against liters removed. State both domains. Explain the endpoints and the input 5.",
+      "solution": "Use y = 8 − x. The continuous domain is (0,8]. Join an open (0,8) to a filled (8,0). Removing 5 L leaves 3 L. The bucket domain is {2,4,6,8}. Plot only (2,6), (4,4), (6,2), (8,0). The task requires a removal and allows emptying. Full buckets cannot remove exactly 5 L."
+    }
+  },
+  "F-IF.B.6": {
+    "title": "Estimate and compare rates over an interval",
+    "row": 27,
+    "lesson": "IM1 3.1",
+    "check": "Plot the readings 9 m at 2 minutes and 25 m at 6 minutes. State the change in each coordinate, in time order.",
+    "help": "The points are (2,9) and (6,25). Time increases by 6 − 2 = 4 minutes. Height increases by 25 − 9 = 16 m.",
+    "criteria": "Require both differences in the same order, units and a signed interpretation. Accept graph readings within 2 vertical units and rates consistent with them.",
+    "entry": {
+      "prompt": "At minutes 1, 3 and 5, lift A is at 8, 20 and 44 m. The graph shows lift B. From minute 1 to minute 5 calculate A’s average rate and estimate B’s rate. Compare their changes.",
+      "solution": "For A, (44 − 8)/(5 − 1) = 9 m/min. B rises from about 13 to 41 m. Its rate is about (41 − 13)/4 = 7 m/min. Both rise overall. A gains about 2 m more per minute.",
+      "graph": {
+        "xLabel": "Time (min)",
+        "yLabel": "Height (m)",
+        "points": [
+          [
+            0,
+            7
+          ],
+          [
+            1,
+            13
+          ],
+          [
+            2,
+            16
+          ],
+          [
+            3,
+            23
+          ],
+          [
+            4,
+            31
+          ],
+          [
+            5,
+            41
+          ],
+          [
+            6,
+            54
+          ]
+        ]
+      }
+    },
+    "return": {
+      "prompt": "Tank A holds V(t) = 50 − 6t liters at hour t for 0 ≤ t ≤ 6. The graph shows tank B. From hour 1 to 4 compute A’s average rate and estimate B’s. What does each sign mean? Which tank lost more?",
+      "solution": "A falls from 44 to 26 L. Its rate is (26 − 44)/(4 − 1) = −6 L/h. B falls from about 47 to 23 L. Its rate is about (23 − 47)/3 = −8 L/h. Both lose water. B loses about 24 L compared with 18 L for A.",
+      "graph": {
+        "xLabel": "Time (h)",
+        "yLabel": "Volume (L)",
+        "points": [
+          [
+            0,
+            56
+          ],
+          [
+            1,
+            47
+          ],
+          [
+            2,
+            37
+          ],
+          [
+            3,
+            29
+          ],
+          [
+            4,
+            23
+          ],
+          [
+            5,
+            18
+          ],
+          [
+            6,
+            15
+          ]
+        ]
+      }
+    },
+    "confirmation": {
+      "prompt": "At seconds 2, 4 and 6 a marker has heights 10, 14 and 26 cm. The graph shows a second marker. From second 2 to 6 calculate the first average rate and estimate the second. Explain their signs. Does the second move in one direction throughout?",
+      "solution": "The first rate is (26 − 10)/(6 − 2) = 4 cm/s. The second is about (19 − 39)/4 = −5 cm/s. The first gains height overall. The second loses height overall but first rises from about 39 to 45 cm.",
+      "graph": {
+        "xLabel": "Time (s)",
+        "yLabel": "Height (cm)",
+        "points": [
+          [
+            0,
+            25
+          ],
+          [
+            1,
+            31
+          ],
+          [
+            2,
+            39
+          ],
+          [
+            3,
+            45
+          ],
+          [
+            4,
+            40
+          ],
+          [
+            5,
+            33
+          ],
+          [
+            6,
+            19
+          ]
+        ]
+      }
+    }
+  },
+  "F-IF.C.7a": {
+    "title": "Graph a line and justify its features",
+    "row": 27,
+    "lesson": "IM1 3.1",
+    "check": "Plot (−3,0) and (0,6). Which point lies on each axis? Explain using the zero coordinates.",
+    "help": "The first lies on the horizontal axis because y = 0. The second lies on the vertical axis because x = 0.",
+    "criteria": "Require both intercepts, a scaled line and a reason about extrema on the stated domain. These tasks cover lines. Check quadratic intercepts and extrema separately in IM2.",
+    "entry": {
+      "prompt": "Graph f(x) = 6 − 2x for all real inputs. Label the intercepts. Does f have a highest or lowest value? Explain. How would the answer change on [0,5]?",
+      "solution": "Plot (0,6) and (3,0) and extend the line both ways. It falls without bound to the right and rises without bound to the left. There is no extreme value. On [0,5] the decreasing segment has maximum 6 at x = 0 and minimum −4 at x = 5."
+    },
+    "return": {
+      "prompt": "Graph y = 3x + 6 on all real inputs. Show each intercept and explain whether there are extrema. Then mark the part for −3 ≤ x ≤ 2. Identify the maximum and minimum on that part.",
+      "solution": "Draw the line through (−2,0) and (0,6). The positive slope gives unlimited increase to the right and unlimited decrease to the left. There is no maximum or minimum on the line. The closed segment has minimum −3 at x = −3 and maximum 12 at x = 2."
+    },
+    "confirmation": {
+      "prompt": "Graph 2x + 3y = 12 for all real x and label both intercepts. Explain whether the graph has a maximum or minimum. Restrict the graph to −3 ≤ x ≤ 9. Give its extreme values and where they occur.",
+      "solution": "Set y = 0 to get (6,0) and x = 0 to get (0,4). Extend the line through both. The rule y = 4 − 2x/3 decreases without bound to the right and increases without bound to the left. On the closed interval the maximum is 6 at x = −3 and the minimum is −2 at x = 9."
+    }
+  },
+  "F-IF.C.7e": {
+    "title": "Graph exponential functions and explain both ends",
+    "row": 4,
+    "lesson": "IM1 1.2",
+    "check": "For 2^x find the values at x = −1, 0 and 1. Which value gives the vertical intercept?",
+    "help": "Use 2^(−1) = 1/2, 2^0 = 1 and 2^1 = 2. The vertical intercept is (0,1).",
+    "criteria": "Require a smooth exponential curve, intercepts, asymptote, both end behaviors and a reason for any missing intercept. Check logarithmic and trigonometric graphs in IM3.",
+    "entry": {
+      "prompt": "Graph f(x) = 3 × 2^x for all real x. Give three points. Show the intercepts, or justify their absence. Mark the horizontal asymptote. Describe both ends of the graph.",
+      "solution": "Plot (−1,1.5), (0,3) and (1,6). Draw a rising curve. The vertical intercept is (0,3). The product of 3 and any real power of 2 is positive, so no horizontal intercept exists. The curve approaches y = 0 from above to the left and rises without bound to the right."
+    },
+    "return": {
+      "prompt": "Graph g(x) = 9(1/3)^x for real x. Use three points. Label each intercept and the horizontal asymptote. A student extends the curve below the axis at the right. Evaluate that choice and describe both ends.",
+      "solution": "Plot (0,9), (1,3) and (2,1). The falling curve meets the vertical axis at 9 and always stays positive because every factor is positive. It has no horizontal intercept. It approaches y = 0 from above on the right and rises without bound on the left."
+    },
+    "confirmation": {
+      "prompt": "Sketch h(x) = 4 × 3^x for all real x. Mark three points and any intercepts. Explain how the graph behaves far to the left and right. Does it ever meet its horizontal asymptote?",
+      "solution": "Plot (−1,4/3), (0,4) and (1,12) on a rising curve. The vertical intercept is 4. Since 4 × 3^x is positive for every x, there is no horizontal intercept. The graph approaches the asymptote y = 0 from above to the left and grows without bound to the right."
+    }
+  },
+  "F-IF.C.9": {
+    "title": "Compare functions in different representations",
+    "row": 43,
+    "lesson": "IM1 3.6",
+    "check": "One graph starts at (0,4) and rises 3 per unit. Another starts at (0,8) and rises 1 per unit. Which starts higher and which is steeper?",
+    "help": "The second starts higher because 8 > 4. The first is steeper because a rise of 3 exceeds a rise of 1 over the same interval.",
+    "criteria": "Compare the same properties over the same inputs. Require values from both representations, a reason about growth or change and an explanation of any tie.",
+    "entry": {
+      "prompt": "At whole hours 0, 1, 2, 3 and 4 a tank A has 8, 16, 32, 64 and 128 L. Tank B holds B(t) = 20 + 12t liters. Compare their initial values, growth patterns and which holds more at each listed hour. Use calculations.",
+      "solution": "A starts with 8 L and doubles at each listed step. B starts with 20 L and adds 12 L each hour. Its values are 20, 32, 44, 56, 68 L. B has more at hours 0 through 2. A has more at hours 3 and 4. The listed values never tie."
+    },
+    "return": {
+      "prompt": "A table lists heights for A of 10, 20, 30, 40, 50 m at hours 0 through 4 in order. The graph gives B in meters. Compare the starting heights, changes over each hour and which is higher at each listed hour. Can equal start and end heights prove identical motion?",
+      "solution": "Both start at 10 m and reach 50 m at hour 4. A gains 10 m each hour. B has heights 10, 30, 30, 20 and 50 m. Its changes are 20, 0, −10 and 30 m. B is higher at hour 1. A is higher at hour 3. They tie at hours 0, 2 and 4. Equal endpoints cannot establish the same motion.",
+      "graph": {
+        "xLabel": "Time (h)",
+        "yLabel": "Height (m)",
+        "points": [
+          [
+            0,
+            10
+          ],
+          [
+            1,
+            30
+          ],
+          [
+            2,
+            30
+          ],
+          [
+            3,
+            20
+          ],
+          [
+            4,
+            50
+          ],
+          [
+            5,
+            40
+          ],
+          [
+            6,
+            50
+          ]
+        ]
+      }
+    },
+    "confirmation": {
+      "prompt": "Pattern A has 6 dots at stage 1 and triples its count each stage. Pattern B uses b(n) = 10 + 20(n − 1) dots at stage n. Compare the first four stages, the changes and which pattern has more dots. Does the larger first value settle the comparison?",
+      "solution": "A has 6, 18, 54, 162 dots. Its gains are 12, 36 and 108. B has 10, 30, 50, 70 dots with constant gain 20. B starts higher and remains higher at stage 2. A has more at stages 3 and 4. The first count alone cannot predict the later order."
     }
   },
   "F-LE.A.1a": {
@@ -159,6 +695,80 @@
       "solution": "The first shop adds $12 in 2 hours and $30 in 5 hours. Both rates equal $6 per hour. The other rates are 16/2 = 8 and 32/5 = 6.40 dollars per hour. Only the first shop fits. Its price at 10 hours is $86."
     }
   },
+  "F-LE.A.1c": {
+    "title": "Identify a constant percent change",
+    "row": 11,
+    "lesson": "IM1 1.6",
+    "check": "A value grows from 60 to 75. Which number is the base for the percent increase? Calculate the percent.",
+    "help": "The starting value is 60. Divide the gain of 15 by 60 to obtain 0.25, or 25%.",
+    "criteria": "Require equal time steps, two or more percent comparisons using each starting value, a classification and a contrast with the fixed change. Use the given intervals only.",
+    "entry": {
+      "prompt": "At months 0, 1 and 2 a club has 80, 100 and 125 members. A second club has 80, 100 and 120. Which record fits constant percent growth? Give the monthly percent. Explain why the other record differs.",
+      "solution": "The first grows by 20/80 = 25% and 25/100 = 25%. The second gains 20 members each month. Its rates are 20/80 = 25% and 20/100 = 20%. Only the first record fits a fixed monthly growth factor of 1.25."
+    },
+    "return": {
+      "prompt": "At weekly checks one roll has 200, 160 and 128 m left. Another has 200, 160 and 120 m. Which series fits a constant percent loss? Find that rate. Explain how equal first losses can lead to different patterns.",
+      "solution": "The first loses 40/200 = 20% and 32/160 = 20%, leaving a factor of 0.8 weekly. The second loses 40 m each week. Its losses are 20% and 40/160 = 25%. The first loss alone fits either pattern."
+    },
+    "confirmation": {
+      "prompt": "After 0, 2, 4 and 6 days two samples weigh 1000, 900, 810, 729 g and 1000, 900, 800, 700 g. Which pattern fits constant percent decay? Give the factor, rate and time unit. Explain the distinction.",
+      "solution": "The first retains 900/1000 = 810/900 = 729/810 = 0.9. It loses 10% per two days. The second loses 100 g per two days. Its loss changes from 10% to 100/900, about 11.1%, then 100/800 = 12.5%."
+    }
+  },
+  "F-LE.A.2": {
+    "title": "Build linear and exponential rules",
+    "row": 70,
+    "lesson": "IM1 4.5",
+    "check": "For the sequence 7, 10, 13, 16, find the common difference. Does it have a constant ratio?",
+    "help": "Each increase is 3. The first two ratios are 10/7 and 13/10. These differ, so the ratio changes.",
+    "criteria": "Require both rules, checks at both given points and a distinction between changes and factors. Use after 8.5 for sequences. Require a positive exponential base.",
+    "entry": {
+      "prompt": "A line contains (1,9) and (3,17). A graph of y = ab^x contains (1,9) and (3,81). Find each rule for real x. Show how you use the horizontal distance. Verify the two given points for each model.",
+      "solution": "The slope is (17 − 9)/2 = 4. Subtract 4 from 9 to get L(x) = 5 + 4x, giving 9 and 17. Two exponential steps multiply by 81/9 = 9. Thus b = 3 and a = 9/3 = 3. E(x) = 3 × 3^x gives 9 and 81."
+    },
+    "return": {
+      "prompt": "A table lists terms at n = 2 and n = 5. Arithmetic sequence A has 18 and 30. Geometric sequence B has 24 and 3. Find explicit rules starting at n = 1. Show how to recover each first term. Check both columns.",
+      "solution": "Three intervals give d = (30 − 18)/3 = 4. The first term is 14. Thus A(n) = 14 + 4(n − 1) gives 18 and 30. For B, r³ = 3/24 = 1/8, so r = 1/2. The first term is 48. B(n) = 48(1/2)^(n − 1) gives 24 and 3."
+    },
+    "confirmation": {
+      "prompt": "A graph shows the amount of water in tank A. Tank B has 10 L initially and doubles every 2 hours. Use the graph to construct a linear rule for A. Write an exponential rule for B. Check your rules at hours 2 and 4 and compare the amounts.",
+      "solution": "A passes through (0,20) and (6,50). Its rate is (50 − 20)/6 = 5 L/h. A(t) = 20 + 5t gives 30 and 40 L. B(t) = 10 × 2^(t/2) gives 20 and 40 L because t/2 counts doubling periods. A holds 10 L more at 2 h. They tie at 4 h.",
+      "graph": {
+        "xLabel": "Time (h)",
+        "yLabel": "Volume (L)",
+        "points": [
+          [
+            0,
+            20
+          ],
+          [
+            1,
+            25
+          ],
+          [
+            2,
+            30
+          ],
+          [
+            3,
+            35
+          ],
+          [
+            4,
+            40
+          ],
+          [
+            5,
+            45
+          ],
+          [
+            6,
+            50
+          ]
+        ]
+      }
+    }
+  },
   "F-LE.A.3": {
     "title": "Compare growth beyond a crossing",
     "lesson": "IM1 8.1",
@@ -177,6 +787,26 @@
     "confirmation": {
       "prompt": "Graph E(x) = 5·2^x, L(x) = 50x + 50, Q(x) = 16x² and C(x) = x³ + 20 from 1 to 10 with a graphing tool. Make a table for whole inputs. In what order does E overtake the other three models? Give the first whole input from 1 onward for each comparison. Use the values at 10 to explain why initial size is a poor guide to long-term growth.",
       "solution": "At 4, E = 80 is below C = 84. E first passes C at 5 with 160 > 145. At 6, E = 320 is below L = 350. E first passes L at 7 with 640 > 400, still below Q = 784. At 8, E first passes Q with 1280 > 1024. At 10, E = 5120, Q = 1600, C = 1020 and L = 550. Repeated doubling eventually puts the initially smallest model above all three."
+    }
+  },
+  "F-LE.B.5": {
+    "title": "Interpret both parameters in context",
+    "row": 57,
+    "lesson": "IM1 4.3",
+    "check": "A delivery costs C(k) = 9 + 2k dollars for k kilometers. What do 9 and 2 mean? Find the charge for 3 km.",
+    "help": "The fixed charge is $9. Each kilometer costs $2. At 3 km the total charge is 9 + 6 = $15.",
+    "criteria": "Require the starting amounts, changes per stated interval and units. Distinguish a multiplier from the percent change. Use the exponential model after 8.3.",
+    "entry": {
+      "prompt": "A sensor has two battery models. A(t) = 90 − 3t and B(t) = 90(0.97)^t give stored energy in watt-hours after t hours, for the first 10 hours. Interpret each number. Do both batteries lose 3 watt-hours in the first hour? Explain.",
+      "solution": "Each starts at 90 watt-hours. A loses 3 watt-hours every hour. B retains 97% of the previous energy each hour, so it loses 3% of that amount. Its first loss is 90 × 0.03 = 2.7 watt-hours. Only A loses 3 watt-hours."
+    },
+    "return": {
+      "prompt": "Plant heights in cm after w weeks follow P(w) = 12 + 1.5w and Q(w) = 10(1.15)^w. Interpret the parameters. A gardener says both grow 1.5 cm each week. Use the second week to evaluate this claim.",
+      "solution": "P starts at 12 cm and adds 1.5 cm each week. Q starts at 10 cm and grows 15% per week because 1.15 = 1 + 0.15. It adds 1.5 cm in week 1 but 0.15 × 11.5 = 1.725 cm in week 2. The claim fails for Q."
+    },
+    "confirmation": {
+      "prompt": "Two screens have brightness A(t) = 600 − 20t and B(t) = 500(0.8)^(t/2) in nits after t years for 0 ≤ t ≤ 10. Interpret the starts, rates and time units. Compare the losses over the first 2 years.",
+      "solution": "A starts at 600 nits and loses 20 nits each year. It loses 40 nits in two years. B starts at 500 nits. The exponent counts two-year intervals. Each interval retains 80% and loses 20% of the current brightness. The first loss is 100 nits, 60 more than A."
     }
   },
   "G-CO.A.1": {
@@ -219,6 +849,26 @@
       "solution": "T(x, y) = (x + 2, y − 3) gives (3, −2), (6, −2), (3, 2). Translation moves every point equally in one direction and preserves all lengths and angles. AC stays 4 and angle A stays 90°. H(x, y) = (x + y, y) gives (2, 1), (5, 1), (6, 5). AC becomes √32. AB is horizontal and AC now has slope 1, so angle A becomes 45°. Each function gives one output point per input."
     }
   },
+  "G-CO.A.3": {
+    "title": "Identify all symmetries",
+    "lesson": "IM1 13.3",
+    "row": 494,
+    "check": "Rotate (3,1) through 90° and then another 90° counterclockwise about the origin. Give both images.",
+    "help": "Use (x,y) → (−y,x) twice. The points are (−1,3) and (−3,−1).",
+    "criteria": "Check the center, every rotation in one turn and all reflection axes. Accept 360° in place of 0°. Require a reason that excludes other possibilities.",
+    "entry": {
+      "prompt": "Draw a nonsquare rectangle and a regular pentagon. For each, mark every line of symmetry. Give the center and all rotations from 0° up to but excluding 360° that preserve it. Explain why the lists are complete.",
+      "solution": "Use the rectangle center. The rotations are 0° and 180°. Only the two lines through opposite side midpoints work. Unequal adjacent sides exclude a quarter turn and diagonal reflections. Around the pentagon center use 0°, 72°, 144°, 216° and 288°. Each of five axes joins a vertex to the opposite side midpoint. A vertex must go to another vertex or itself. These exhaust the choices for each orientation."
+    },
+    "return": {
+      "prompt": "Compare a slanted parallelogram with unequal adjacent sides and no right angles with an isosceles trapezoid with unequal bases. Draw them. Mark every reflection axis. List every rotation in [0°,360°) that preserves each figure. Explain.",
+      "solution": "Both admit 0°. The parallelogram also admits 180° about the diagonal intersection. Opposite vertices pair. Unequal sides prevent a quarter turn or a diagonal axis. The slant prevents a midpoint axis. The trapezoid has just the perpendicular bisector of both bases as an axis. Each base must stay on itself, so no other rotation works."
+    },
+    "confirmation": {
+      "prompt": "A sign maker claims every regular hexagon and every rhombus has the same number of reflection axes. Test the claim with a regular hexagon and a nonsquare rhombus. Draw all axes and list all rotations in [0°,360°). Justify each list.",
+      "solution": "About the hexagon center use multiples of 60° from 0° through 300°. Three axes join opposite vertices and three join opposite side midpoints. Each symmetry permutes the six vertices in forward or reverse order. The rhombus has only its two diagonals as axes. Its acute vertices must map to acute vertices. Only 0° and 180° about the diagonal intersection work. The claim fails."
+    }
+  },
   "G-CO.A.4": {
     "title": "Define three rigid motions",
     "lesson": "IM1 10.7",
@@ -237,6 +887,46 @@
     "confirmation": {
       "prompt": "A drawing tool must map every point of the plane. Specify geometric rules for three commands. Turn 180° about (2, −1). Mirror across y = x. Shift by the displacement from (1, 4) to (−1, 1). For each command, give the fixed points and the image of the original point (5, 2). Explain why the shift requires more than a distance.",
       "solution": "Only the center stays fixed in this half turn. Each other point moves halfway around its circle about the center. The displacement (3, 3) from the center becomes (−3, −3), giving (−1, −4). The mirror fixes exactly its points. For each other point it perpendicularly bisects the segment to its image, giving (2, 5). The shift adds (−2, −3) everywhere, giving (3, −1) and no fixed points. Equal lengths allow many directions. All shifts must have the same direction along parallel or coincident lines."
+    }
+  },
+  "G-CO.A.5": {
+    "title": "Draw an image and recover a sequence of motions",
+    "lesson": "IM1 13.1",
+    "row": 489,
+    "check": "Reflect P(−3,2) across x = 1. What condition must the line satisfy?",
+    "help": "The point is four units left of the line. Its image (5,2) is four units right. The line bisects the joining segment at a right angle.",
+    "criteria": "Check each labeled drawing, direction and order. Require a sequence that maps all three original vertices to the specified targets. Accept any valid sequence.",
+    "entry": {
+      "prompt": "Plot A(1,1), B(4,1), C(1,3). Draw the image after a 90° counterclockwise turn about the origin. Then reflect this image in the x-axis and draw the result. Separately find motions from ABC to A′(4,0), B′(4,3), C′(2,0).",
+      "solution": "The turn gives (−1,1), (−1,4), (−3,1). Reflection gives (−1,−1), (−1,−4), (−3,−1). To reach the stated target from ABC, use the same turn and then translate by (5,−1)."
+    },
+    "return": {
+      "prompt": "Plot P(−2,0), Q(1,1), R(0,3). Translate by (2,−1), then rotate 180° about the origin. Draw both images. Separately give motions from PQR to P′(5,2), Q′(2,3), R′(3,5).",
+      "solution": "Translation gives (0,−1), (3,0), (2,2). The half turn gives (0,1), (−3,0), (−2,−2). From PQR reflect across the y-axis. Then add (3,2) to each image to reach the target."
+    },
+    "confirmation": {
+      "prompt": "Draw D(0,1), E(2,1), F(1,4). Reflect across y = x. Then translate by (−3,2). Show both drawings. Independently describe a sequence that maps DEF to D′(3,3), E′(3,1), F′(6,2).",
+      "solution": "Reflection gives (1,0), (1,2), (4,1). Translation gives (−2,2), (−2,4), (1,3). For the requested target, rotate DEF 90° clockwise about the origin to obtain (1,0), (1,−2), (4,−1). Translate by (2,3)."
+    }
+  },
+  "G-CO.B.6": {
+    "title": "Decide congruence by rigid motions",
+    "lesson": "IM1 10.4",
+    "row": 436,
+    "check": "Find the length from (1,−2) to (4,2). What happens to it under translation?",
+    "help": "The changes are 3 and 4. The length is √(3² + 4²) = 5. Translation adds the same vector at each end, so the changes stay fixed.",
+    "criteria": "Require a prediction before drawing. Verify the correspondence by a motion or a preserved quantity. A visual match alone is insufficient.",
+    "entry": {
+      "prompt": "A(0,0), B(4,0), C(1,2) turn 90° counterclockwise about the origin. Predict the direction of AB and the new side lengths. Draw the image. Is the original congruent to P(2,1), Q(2,5), R(0,2)? Give a motion sequence or a reason.",
+      "solution": "AB points up. The lengths remain 4, √13 and √5 in order. The turn gives (0,0), (0,4), (−2,1). Translate by (2,1) to reach PQR. Both motions preserve distances, so the triangles are congruent."
+    },
+    "return": {
+      "prompt": "Reflect A(1,1), B(5,1), C(1,4) in the y-axis. Predict the orientation and perimeter before drawing the image. Is the original congruent to P(0,0), Q(4,0), R(0,4)? Justify your decision using rigid motions.",
+      "solution": "The order becomes clockwise. The perimeter stays 4 + 5 + 3 = 12. Plot (−1,1), (−5,1), (−1,4). No rigid motion can carry the original onto PQR. The original has a side of length 3 and the target has only 4, 4 and √32."
+    },
+    "confirmation": {
+      "prompt": "Translate A(−1,0), B(2,0), C(0,2) by (1,1). Predict what will happen to lengths and orientation. Draw the result. A student says the original cannot be congruent to P(0,−1), Q(3,−1), R(1,−3) because it faces the other way. Decide and justify.",
+      "solution": "Translation preserves lengths and counterclockwise order. The result is (0,1), (3,1), (1,3). Reflect across the x-axis to reach PQR. Reflection reverses orientation but preserves distance and angle size. The two motions prove congruence."
     }
   },
   "G-CO.B.7": {
@@ -279,6 +969,26 @@
       "solution": "Take ABC and UVW with AB = UV. Translate A to U. Rotate to align B with V. Reflect in UV if necessary so C and W are on the same side. SAS adds angle A = angle U and AC = UW. One ray and one distance locate W. SSS adds AC = UW and BC = VW. The circles centered at U and V with those radii meet only at W on this side. ASA adds angle A = angle U and angle B = angle V. The two selected rays meet only at W. Each proof aligns all vertices by rigid motions."
     }
   },
+  "G-CO.D.12": {
+    "title": "Make and justify formal constructions",
+    "lesson": "IM1 12.9",
+    "row": 485,
+    "check": "Two lines meet a transversal at equal corresponding angles. How can you use that fact to construct a parallel through a point off the first line?",
+    "help": "Join the point to a point on the line. Copy the corresponding angle at the outside point on the correct side. The converse of the corresponding angle theorem proves parallelism.",
+    "criteria": "Require visible arcs or folds and reasons for each construction. Check segment and angle copies, both bisectors, perpendiculars and the parallel. A measured sketch is insufficient.",
+    "entry": {
+      "prompt": "Draw a segment, an acute angle, a line and an outside point P. With a compass and unmarked straightedge, copy and bisect the segment and the angle. Construct the perpendicular and the parallel to the line through P. Keep the arcs. Explain each step.",
+      "solution": "Transfer the length to a ray. Equal arcs from the new ends meeting above and below give the perpendicular bisector by equal distances. Copy the angle with equal vertex arcs and the same chord. The triangles agree by three sides. From the new arc ends draw equal arcs meeting inside. Join that crossing to the vertex. Two congruent triangles give equal angles. A circle about P cuts the line at two points. Bisect their chord perpendicularly to pass through P. Construct the perpendicular to this new line at P by bisecting a segment centered there. Two right angles prove parallelism."
+    },
+    "return": {
+      "prompt": "Draw an obtuse angle and a segment. Use a compass and straightedge to reproduce both. Use folds to bisect both copies. Draw line m with A on it and B off it. Construct the perpendicular at A and a parallel to m through B. Explain why your constructions work.",
+      "solution": "Transfer the segment length. Transfer the vertex arc radius and its chord to copy the angle on the correct side by three equal sides. Fold one endpoint onto the other for the perpendicular bisector. Fold one ray onto the other through the vertex for the internal angle bisector. Equal offsets on m from A give a segment with midpoint A. Its perpendicular bisector is required. Use AB as a transversal and copy a corresponding angle at B. Equal corresponding angles give a parallel."
+    },
+    "confirmation": {
+      "prompt": "Draw triangle ABC. Copy AB and angle ABC at a new vertex. Bisect each copy. Through C construct a perpendicular and a parallel to line AB. Use a compass and unmarked straightedge or geometric software with basic line and circle tools. Show and justify all steps.",
+      "solution": "Transfer AB as a radius. Copy an arc centered at B and its chord at the new vertex. Three equal sides prove the copied angle. Intersect equal arcs from the segment ends on both sides. Equal distances give the perpendicular bisector. Join the new vertex to the midpoint of its arc chord. Congruent halves of the isosceles triangle prove angle bisection. Center a circle at C cutting AB twice. The perpendicular bisector of this chord passes through C. Construct its perpendicular at C with equal offsets. This gives the parallel."
+    }
+  },
   "G-CO.D.13": {
     "title": "Construct three regular figures in circles",
     "lesson": "IM1 12.10",
@@ -299,6 +1009,86 @@
       "solution": "Step the radius around each of the first two circles. The chord and the two radii form an equilateral triangle at each step. Join adjacent marks for the hexagon and alternate marks for the triangle. The central angles are 60° and 120°, respectively. Equal turns give equal sides and corners. Draw the vertical diameter of the third circle. Construct its perpendicular bisector with equal arcs from both ends. Join the four ends in order. The 90° turns give equal sides and each corner has two 45° parts."
     }
   },
+  "G-GPE.B.4": {
+    "title": "Prove a geometric claim with coordinates",
+    "lesson": "IM1 10.7",
+    "row": 445,
+    "check": "Find the midpoint of (−2p,4) and (6p,−2). Explain how to check it.",
+    "help": "Average like coordinates to get (2p,1). The displacement from the first point to the midpoint and then to the second is (4p,−3) each time.",
+    "criteria": "Require a proof for the given parameter range. Identify the theorem or definition that makes the coordinate equalities sufficient. A single drawing cannot prove a general claim.",
+    "entry": {
+      "prompt": "For positive a and b let A(0,0), B(a,b), C(2a,0) and D(a,−b) be vertices in order. Prove ABCD is a rhombus. Determine exactly when it is a square.",
+      "solution": "Each side has squared length a² + b². Thus the quadrilateral is a rhombus. Its diagonals have lengths 2a and 2b. A rhombus is a square exactly when its diagonals are equal. This occurs exactly when a = b."
+    },
+    "return": {
+      "prompt": "For t > 0 let P(−t,0), Q(0,2t), R(4t,0). A student claims the angle at Q is always right. Prove or disprove the claim with coordinates. Is the triangle ever isosceles?",
+      "solution": "PQ² = 5t², QR² = 20t² and PR² = 25t². The first two sum to the third, so the converse of the Pythagorean theorem gives a right angle at Q. The three positive lengths are distinct for all t > 0."
+    },
+    "confirmation": {
+      "prompt": "For a,b > 0 and real c, take A(0,0), B(a,0), C(a+c,b), D(c,b). Prove that ABCD is a parallelogram. Determine exactly when it is a rectangle.",
+      "solution": "Both diagonals have midpoint ((a+c)/2,b/2), so they bisect one another. This proves the parallelogram claim. Their squared lengths differ by (a+c)² − (c−a)² = 4ac. They agree exactly when c = 0. A parallelogram is a rectangle exactly when its diagonals agree in length."
+    }
+  },
+  "G-GPE.B.5": {
+    "title": "Prove and use the slope criteria",
+    "lesson": "IM1 4.2",
+    "row": 47,
+    "check": "From (−3,2) to (1,−4), find the rise, run and slope. Reverse the order and compare.",
+    "help": "The rise is −6 and the run is 4. Both −6/4 and 6/(−4) give −3/2. Reverse both differences together.",
+    "criteria": "Require both directions for parallel and perpendicular lines, the special case of vertical lines and equations through the given point. Check that the lines are distinct.",
+    "entry": {
+      "prompt": "Use a direction (a,b) and a quarter turn to prove the slope tests for parallel and perpendicular lines in both directions. Include horizontal and vertical lines. Write both lines through (3,2) for the reference line y = 2x/3 − 4.",
+      "solution": "Parallel lines have proportional directions and conversely. For nonvertical lines this means equal slopes. A quarter turn sends (a,b) to (−b,a). The new slope −a/b is the negative reciprocal of b/a. Conversely that slope gives the turned direction. Vertical lines are parallel to one another and perpendicular to horizontal lines. Use y − 2 = (2/3)(x − 3) and y − 2 = (−3/2)(x − 3)."
+    },
+    "return": {
+      "prompt": "Prove why the slope of a perpendicular is the negative reciprocal when both slopes exist. Prove the parallel test too. Include the converses. Apply both tests through (0,5) to the line through (1,3) and (5,1). What changes for x = 7?",
+      "solution": "Two finite slopes agree exactly when the directions (1,m) agree. Distinct lines with this direction are parallel. A right turn gives (m,−1), with slope −1/m. Any line with that slope has this direction, so the converse holds. The reference slope is −1/2. The lines are y = 5 − x/2 and y = 5 + 2x. For x = 7 use the vertical x = 0 and the horizontal y = 5."
+    },
+    "confirmation": {
+      "prompt": "A student says distinct parallel lines always have equal numerical slopes and perpendicular slopes always sum to zero. Correct both claims. Prove both corrected tests in both directions. Find the parallel and perpendicular through (1,−2) to 3x − y = 4.",
+      "solution": "Vertical lines have no finite slope. They are parallel to one another and perpendicular to horizontals. Otherwise two lines are parallel exactly when their run-1 directions (1,m) match. A quarter turn sends (1,m) to (−m,1). For m ≠ 0 the perpendicular slope is −1/m, so the product is −1. That slope also forces the turned direction. The lines are y + 2 = 3(x − 1) and y + 2 = −(x − 1)/3."
+    }
+  },
+  "G-GPE.B.7": {
+    "title": "Measure a tilted rectangle and triangle",
+    "lesson": "IM1 10.4",
+    "row": 436,
+    "check": "Calculate the distance between (−1,2) and (5,−6). Why is adding the two absolute changes incorrect?",
+    "help": "The legs measure 6 and 8. The direct distance is √(36 + 64) = 10. Adding the legs measures the path along the grid.",
+    "criteria": "Check that the sides used for area are perpendicular. Check all distances, the three sides of the triangle, the factor of one half and linear versus square units.",
+    "entry": {
+      "prompt": "A park has corners A(0,0), B(4,3), C(−2,11), D(−6,8) in meters. Verify a right angle at B. Find the rectangle perimeter and area. A diagonal fence joins A and C. Find the perimeter and area of triangle ABC.",
+      "solution": "AB has slope 3/4 and BC has slope −4/3. The side lengths are √25 = 5 and √100 = 10 m. The rectangle has perimeter 30 m and area 50 m². AC = √125 = 5√5 m. The triangle perimeter is 15 + 5√5 m and its area is 25 m²."
+    },
+    "return": {
+      "prompt": "A rectangular tile has corners P(−3,1), Q(0,5), R(4,2), S(1,−2) in centimeters. Verify perpendicular sides at P. Cut along QS. Find the perimeter and area of the original tile and triangle PQS.",
+      "solution": "PQ has slope 4/3 and PS has slope −3/4. Both lengths are √(9 + 16) = 5 cm. The tile perimeter is 20 cm and its area is 25 cm². QS = √(1 + 49) = 5√2 cm. Triangle PQS has perimeter 10 + 5√2 cm and area 25/2 cm²."
+    },
+    "confirmation": {
+      "prompt": "On a map, the rectangle A(1,2), B(3,3), C(0,9), D(−2,8) has a scale of 2 km per unit. Verify perpendicular sides at B. Find the actual perimeter and area for both ABCD and triangle ABC.",
+      "solution": "The slopes 1/2 and −2 give a right angle. AB, BC and AC measure √5, 3√5 and √50 map units. Actual lengths are 2√5, 6√5 and 10√2 km. The rectangle perimeter is 16√5 km. The area is 60 km². The triangle perimeter is 8√5 + 10√2 km. Its area is 30 km²."
+    }
+  },
+  "N-Q.A.1": {
+    "title": "Use consistent units and choose graph scales",
+    "lesson": "IM1 2.7",
+    "row": 26,
+    "check": "Convert 750 milliliters per minute to liters per hour. Show which units cancel.",
+    "help": "Multiply 750 mL/min by 1 L per 1000 mL and 60 min per hour. Milliliters and minutes cancel. The result is 45 L/h.",
+    "criteria": "Require unit conversion in the equation. Check the meaning of the origin, axis labels, scale and endpoints. Accept other readable scales.",
+    "entry": {
+      "prompt": "A tank contains 36 L. A pump removes 250 mL each second. Write the volume in liters after t minutes. When is it empty? Graph the model with labeled scales. Explain the origin and the rate.",
+      "solution": "The pump removes 0.25 × 60 = 15 L/min. V = 36 − 15t reaches 0 at 2.4 min. Use a segment from (0,36) to (2.4,0), with steps of 0.4 min and 6 L. The axes start at pump start and zero volume. Each minute removes 15 L."
+    },
+    "return": {
+      "prompt": "A roll already holds 12 m of cable. A machine adds 40 cm each second until the roll holds 60 m. Model length in meters against time in minutes. Draw the graph. Explain your scale, origin, rate and stopping time.",
+      "solution": "Each minute adds 40 × 60/100 = 24 m. L = 12 + 24t reaches 60 at 2 min. Plot the segment (0,12) to (2,60). Steps of 0.5 min and 12 m show each half minute of growth. Zero means the machine start on one axis and an empty roll on the other."
+    },
+    "confirmation": {
+      "prompt": "A hiker has 1.8 km left at noon. She walks 1.5 m each second. Model the remaining kilometers in minutes after noon. Give the arrival time and graph the trip. Explain the units, rate, origin and scales.",
+      "solution": "The rate is 1.5 × 60/1000 = 0.09 km/min. Distance left is 1.8 − 0.09t. It reaches zero after 20 min at 12:20 p.m. Draw a segment from (0,1.8) to (20,0). Steps of 5 min and 0.45 km show equal losses. The zeros mean noon and no distance left."
+    }
+  },
   "N-Q.A.2": {
     "title": "Define the quantities in a model",
     "lesson": "IM1 3.1",
@@ -317,6 +1107,226 @@
     "confirmation": {
       "prompt": "Two library branches open for different numbers of hours. The manager wants to compare use of study seats while each branch is open. Define a useful measure, units and observation period. Explain how to handle different capacities. On Monday A offers 20 seats for 6 hours and records 84 occupied seat-hours. B offers 30 seats for 5 hours and records 90 occupied seat-hours. Compare them.",
       "solution": "Use the percentage of available seat-hours in use each Monday. Sum occupied time in hours for every seat during opening hours. Divide by the sum of all available seat-hours. A uses 84/(20 · 6) = 70%. B uses 90/(30 · 5) = 60%. A has higher use relative to its available time and capacity."
+    }
+  },
+  "N-Q.A.3": {
+    "title": "Match reported accuracy to the instrument",
+    "lesson": "IM1 1.6",
+    "row": 12,
+    "check": "A dial rounds to the nearest 0.2 kg. Halfway values round up. What masses give a reading of 4.0 kg?",
+    "help": "Half a step is 0.1 kg. From 3.9 kg up to but excluding 4.1 kg the reading is 4.0 kg.",
+    "criteria": "Check the rounding interval, units and the final claim. Count only the stated source of error. Accept a suitable rounded estimate with its uncertainty.",
+    "entry": {
+      "prompt": "A balance reads 2.4 kg to the nearest tenth. A student reports 2.4000 kg and guarantees the parcel is within a 2.42 kg limit. Evaluate both claims. Give a suitable reading and possible mass interval. Round ties up.",
+      "solution": "Report 2.4 kg. The extra zeros imply unsupported precision. Half a step is 0.05 kg. The true mass is at least 2.35 and less than 2.45 kg. A value such as 2.43 kg is possible, so the limit is uncertain."
+    },
+    "return": {
+      "prompt": "A board measures 84 cm to the nearest centimeter. A plan needs at least 83.8 cm. Someone converts the reading to 0.84000 m and accepts the board. Give a suitable result in meters. Use the possible lengths to evaluate the decision. Round ties up.",
+      "solution": "Use 0.84 m, to the nearest 0.01 m. Lengths from 0.835 m up to but excluding 0.845 m give this reading. Some fall below 0.838 m. The extra digits overstate precision. Measure more closely before accepting."
+    },
+    "confirmation": {
+      "prompt": "An exact 100 m course takes 16.0 s on a timer that rounds to the nearest tenth. Round ties up. A runner reports 6.250000 m/s. Bound the possible average speed. Give a defensible report with units and explain the precision.",
+      "solution": "Time is at least 15.95 and below 16.05 s. Speed exceeds 100/16.05 and is at most 100/15.95 m/s. This is about 6.23 to 6.27 m/s. Report about 6.25 m/s with uncertainty 0.02 m/s. The timer cannot support six decimal places."
+    }
+  },
+  "S-ID.A.1": {
+    "title": "Draw three displays on number lines",
+    "lesson": "IM1 9.1",
+    "row": 312,
+    "check": "Order 8, 4, 6, 4, 1 and 10. What is the median? Keep both copies of 4.",
+    "help": "Order the data as 1, 4, 4, 6, 8, 10. Average the middle values 4 and 6 to get 5.",
+    "criteria": "Check the labeled scales, stacked dots, adjacent bars and box with median and whiskers. Include each lower bin edge only. Use the median of each half for quartiles.",
+    "entry": {
+      "prompt": "Trip times in minutes are 7, 2, 4, 1, 6, 2, 4, 3. Draw a dot plot, a histogram with width 2 starting at 0 and a box plot. Count a boundary in the bin on its right. Take the median of each half for quartiles. Where do both 4s go?",
+      "solution": "Plot 1 dot at 1, 2 at 2, 1 at 3, 2 at 4 and 1 each at 6 and 7. The four bar heights are 1, 3, 2 and 2. Both 4s are in [4,6). Draw the box from 2 to 5 with median 3.5 and whiskers at 1 and 7."
+    },
+    "return": {
+      "prompt": "A display lists books read and the number of readers. Zero books has 2 readers, 1 has 1, 3 has 3, 4 has 1 and 5 has 1. Draw a dot plot, histogram and box plot. Use bins [0,2), [2,4) and [4,6). Find quartiles as medians of halves. Explain the gap at 2.",
+      "solution": "Stack 2, 1, 0, 3, 1 and 1 dots at the integers from 0 to 5. No one read 2 books. The three histogram heights are 3, 3 and 2, so the gap is hidden. Whiskers end at 0 and 5. The box runs from 0.5 to 3.5 with median 3."
+    },
+    "confirmation": {
+      "prompt": "Temperature changes in degrees are 2, −1, 0, −3, 1, −1, 3 and 3. Draw a dot plot, histogram and box plot. Start the bins at −4 with width 2. Include lower bounds only. Use medians of halves for quartiles. Which display shows the repeated values exactly?",
+      "solution": "Stack 1, 0, 2, 1, 1, 1 and 2 dots from −3 through 3. Only this display shows the repeated values exactly. Bar heights are 1, 2, 2 and 3. The box runs from −1 to 2.5. Its median is 0.5. The whiskers end at −3 and 3."
+    }
+  },
+  "S-ID.A.2": {
+    "title": "Choose statistics that fit the distribution",
+    "lesson": "IM1 9.5",
+    "row": 367,
+    "check": "Most waits cluster near 6 minutes. One is 75 minutes. Which pair better describes typical waits and spread? Explain.",
+    "help": "Use the median and interquartile range. The very long wait can shift the mean and increase the standard deviation. It has less effect on the middle positions.",
+    "criteria": "Check both groups with the same measures. Require reasons based on shape, a comparison of center and spread and a conclusion in context. Accept equivalent units.",
+    "entry": {
+      "prompt": "Two symmetric sets of masses in grams have no outliers. A has 8, 10, 10, 12. B has 7, 11, 11, 15. Compare typical mass and variation. Select statistics and justify them. Treat each list as a population. You may use technology.",
+      "solution": "Use means and population standard deviations because both groups are symmetric without extremes. A has mean 10 g and deviation √(8/4) ≈ 1.41 g. B has mean 11 g and deviation √(32/4) ≈ 2.83 g. B is heavier on average and has twice the spread by this measure."
+    },
+    "return": {
+      "prompt": "Delivery times in minutes for A are 4, 5, 6, 6, 7, 8, 9, 70. For B they are 5, 6, 7, 8, 8, 9, 11, 60. Choose and compute suitable statistics to compare center and spread. Use medians of halves for quartiles. Explain your choice.",
+      "solution": "The long right tails favor medians and interquartile ranges. For A the median is 6.5 min and the middle half spans 5.5 to 8.5, a range of 3 min. For B the median is 8 min and the middle half spans 6.5 to 10, a range of 3.5 min. A has the shorter typical time and a slightly smaller middle spread."
+    },
+    "confirmation": {
+      "prompt": "Two routes have strongly right-skewed travel times. Route X has mean 24, median 18, standard deviation 11 and quartiles 15 and 20 minutes. Route Y has mean 23, median 20, standard deviation 9 and quartiles 16 and 24 minutes. A driver claims Y is typically quicker and more consistent. Evaluate both parts with suitable measures.",
+      "solution": "Long trips affect both the mean and standard deviation. Compare medians and interquartile ranges. X has median 18 min against 20 min for Y. Its middle half spans 20 − 15 = 5 min against 24 − 16 = 8 min for Y. By these measures X is typically quicker and varies less."
+    }
+  },
+  "S-ID.A.3": {
+    "title": "Explain how an extreme value affects a comparison",
+    "lesson": "IM1 9.3",
+    "row": 350,
+    "check": "The values are 4, 5, 6, 7 and 8. Replace 8 with 38. Which changes more, the mean or the median?",
+    "help": "The total increases by 30, so the mean increases by 6 from 6 to 12. The middle observation stays at 6.",
+    "criteria": "Require shape, center and spread in context for both groups. Check the effect of the extreme observation. Keep valid unusual data unless there is a reason to remove it.",
+    "entry": {
+      "prompt": "Compare checkout times in minutes. A has 3, 4, 4, 4, 5. B has 2, 3, 3, 4, 23. Explain differences in shape, median, mean and range. How would the average comparison change if the last B value were 3 instead?",
+      "solution": "A is symmetric with median and mean 4 min and range 2 min. B has a long right tail, median 3 min, mean 7 min and range 21 min. The unusual delay makes B slower on average despite its lower median. With 3 instead, B has mean 3 min, below A."
+    },
+    "return": {
+      "prompt": "Two groups score points. X has 2, 16, 17, 17, 18. Y has 14, 15, 16, 17, 18. Describe shape, center and spread. A coach says the higher mean proves Y usually scores more. Evaluate this claim. Show the effect of recording 2 instead of 12.",
+      "solution": "X has a long left tail, mean 14, median 17 and range 16 points. Y is symmetric with mean and median 16 and range 4 points. X has a higher median despite a lower mean. With 12, the X mean would rise to 16 and its range would fall to 6. Verify the original score before any correction."
+    },
+    "confirmation": {
+      "prompt": "Two machines pack bags. A masses in grams are 48, 49, 50, 51, 52. B masses are 49, 50, 50, 51, 75. Do equal medians imply similar output? Compare shape, center and spread. Explain what the 75 g bag changes by comparing B with and without it.",
+      "solution": "A is symmetric with mean and median 50 g and range 4 g. B has a right tail. Its median is 50 g but its mean is 55 g and range 26 g. Without the 75 g bag the B values are symmetric with mean and median 50 g and range 2 g. The medians hide the extra variation."
+    }
+  },
+  "S-ID.B.5": {
+    "title": "Compare frequencies within groups",
+    "lesson": "IM1 9.2",
+    "row": 315,
+    "check": "A chart shows 12 bus riders in a class of 30. Of the riders, 3 wear hats. What fraction of riders wear hats? What fraction of the class ride and wear hats?",
+    "help": "Use 3/12 for the fraction among riders. Use 3/30 for the fraction of all students with both traits. The group named in the question fixes the denominator.",
+    "criteria": "Check all four counts and totals. Require a joint, a marginal and two conditional frequencies with labels. Use the conditional comparison to assess association. Avoid causal claims.",
+    "entry": {
+      "prompt": "Of 80 borrowers, 30 are adults. Of these adults 18 borrow fiction. Among the others 20 borrow fiction. Make a two-way table with totals. What fractions of all borrowers are adults borrowing fiction and borrow fiction overall? Compare fiction rates by age group. What association do you see?",
+      "solution": "For fiction and other books the adult row is 18, 12, total 30. The other row is 20, 30, total 50. Totals are 38, 42, 80. Adults who borrow fiction are 18/80 of all borrowers. Fiction accounts for 38/80. The rates are 18/30 = 60% and 20/50 = 40%. Adults in this sample borrow fiction more often."
+    },
+    "return": {
+      "prompt": "A club has 60 members. There are 24 morning members and 15 cyclists overall. Six cyclists attend in the morning. The club has only morning and evening sessions. Each member attends one session. Show a two-way table with totals. Find the joint fraction for morning and cycling and the overall morning fraction. Is cycling associated with session time? Compare rates.",
+      "solution": "Use morning for 24 members and evening for 36. With cycling first, the rows are 6, 18, 24 and 9, 27, 36. Column totals are 15, 45, 60. The joint fraction is 6/60. The morning fraction is 24/60. Cycling rates 6/24 and 9/36 both equal 25%. These data show no association."
+    },
+    "confirmation": {
+      "prompt": "At a fair 50 people try a puzzle. Of 35 visitors using a diagram, 21 solve it. Nine visitors without a diagram solve it. Make a two-way table with totals. Find the fraction of all visitors who solved with a diagram and the fraction who solved overall. Does the larger count show a higher success rate? Explain.",
+      "solution": "For solved and unsolved the diagram row is 21, 14, 35. Without a diagram it is 9, 6, 15. Totals are 30, 20, 50. Joint and overall fractions are 21/50 and 30/50. The rates 21/35 and 9/15 both equal 60%. The different counts reflect group size. The rates show no association."
+    }
+  },
+  "S-ID.B.6a": {
+    "title": "Fit a model and make a prediction",
+    "lesson": "IM1 4.2",
+    "row": 47,
+    "check": "As time increases from 0 to 1 to 2 minutes, counts go from 5 to 10 to 20. Compare successive differences and ratios.",
+    "help": "The increases are 5 and 10. Both ratios are 2. A constant factor fits these counts better than a constant increase.",
+    "criteria": "Check the scatter plot, model choice and fitted values. Require a prediction with units and a reason for any restriction. Accept another justified fit near the data.",
+    "entry": {
+      "prompt": "A candle measures 24, 21, 15 and 12 cm at hours 0, 1, 3 and 4. Plot the data. Choose a linear or exponential model and fit it. Estimate the height after 2.5 hours. Explain whether the same model should predict height after 10 hours.",
+      "solution": "Plot (0,24), (1,21), (3,15), (4,12). The height falls 3 cm each hour, with no fixed ratio. Fit h = 24 − 3t. At 2.5 hours it gives 16.5 cm. It reaches zero at hour 8. The prediction of −6 cm at hour 10 has no physical meaning."
+    },
+    "return": {
+      "prompt": "For each of days 0, 1, 2 and 3 a greenhouse records an area of 3, 6, 12 and 24 cm² covered by a plant. Plot the points. Fit a linear or exponential model. Predict the area on day 5. Explain why the model cannot hold indefinitely on a 200 cm² tray.",
+      "solution": "Plot (0,3), (1,6), (2,12), (3,24). The differences change but each ratio is 2. Fit A = 3 · 2^d. Day 5 gives 96 cm² if growth continues. The tray limits the area. Day 7 would require 384 cm², more than the tray holds."
+    },
+    "confirmation": {
+      "prompt": "At times 0, 1, 2, 3 and 4 seconds a ball is 1, 16, 21, 16 and 1 meters above the ground. Plot the points. Choose between h = a + bt and h = a − b(t − 2)². Fit a and b. Predict the height at 2.5 seconds. Explain the choice.",
+      "solution": "Plot (0,1), (1,16), (2,21), (3,16), (4,1). Height rises and falls symmetrically, so use the quadratic. The peak gives a = 21 and the fall at 3 s gives b = 5. All points fit h = 21 − 5(t − 2)². At 2.5 s the height is 19.75 m."
+    }
+  },
+  "S-ID.B.6b": {
+    "title": "Check a model with a residual plot",
+    "lesson": "IM1 5.3",
+    "row": 130,
+    "check": "A fitted line predicts y = 3x + 8. At x = 4 the observed y is 18. Find the prediction and compare it with the observation.",
+    "help": "The prediction is 3(4) + 8 = 20. It is 2 above the observation. Observed minus predicted is −2.",
+    "criteria": "Require labeled residuals against the input and a visible zero line. Check the direction of subtraction and the fit judgment. A small sample cannot establish that a model will always work.",
+    "entry": {
+      "prompt": "At x = 1, 2, 3, 4, 5 the measured values are 8, 8, 10, 14, 20. Plot the residuals for y = 3x + 3. Where does the line overpredict? Is a straight line a good description? Explain the pattern.",
+      "solution": "The predictions are 6, 9, 12, 15, 18. Plot residuals 2, −1, −2, −1, 2 at the five x values. The line overpredicts at 2, 3 and 4. Positive ends and a negative middle form a curve. Try a curved model."
+    },
+    "return": {
+      "prompt": "For x = 0, 1, 2, 3, 4, 5 the observations are 11, 11, 14, 15, 19, 20. Use a residual plot to assess the line y = 10 + 2x. Estimate the size of the largest miss. Is a change of model clearly necessary?",
+      "solution": "The predicted values are 10, 12, 14, 16, 18, 20. Plot 1, −1, 0, −1, 1, 0 against x. The largest absolute miss is 1. The points are near zero on both sides without a clear trend or bend. A line is reasonable on this interval."
+    },
+    "confirmation": {
+      "prompt": "A sensor model predicts 4x + 8 at settings x = 1 through 5. Actual readings are 9, 14, 20, 26, 31 in order. A colleague says the line fits because it is exact at the middle setting. Make a residual plot and evaluate the claim.",
+      "solution": "Predictions are 12, 16, 20, 24, 28. Plot −3, −2, 0, 2, 3 at the corresponding settings. The residuals rise from negative to positive. The line overpredicts low readings and underpredicts high readings. Its slope is too small despite the exact middle value."
+    }
+  },
+  "S-ID.B.6c": {
+    "title": "Fit a line to a scatter plot",
+    "lesson": "IM1 4.2",
+    "row": 47,
+    "check": "Find the slope of a line through (2,9) and (5,21). What does a one-unit increase in x do to y?",
+    "help": "The slope is (21 − 9)/(5 − 2) = 4. The line rises 4 units for each unit increase in x.",
+    "criteria": "Check both axes and every point. Require a line and equation that follow the trend with points on both sides. Accept a justified hand fit or a regression line.",
+    "entry": {
+      "prompt": "At x = 0, 1, 2, 3 and 4 the values of y are 4, 4, 7, 8 and 12. Draw a scatter plot. Decide whether a line is reasonable. Draw a line of fit and give its equation. Check the balance of points about your line.",
+      "solution": "The plot rises without a clear bend. One fit is y = 2x + 3 through (0,3) and (4,11). From left to right the differences from the line are 1, −1, 0, −1 and 1. Two points lie above, two below and one on it."
+    },
+    "return": {
+      "prompt": "Plot temperatures of 21, 16, 15, 10 and 8 °C at hours 0, 1, 2, 3 and 4. Fit a line over these hours if the plot suggests a linear association. Show how you got the equation and why it suits the points.",
+      "solution": "The points fall at a roughly steady rate. Draw a line through (0,20) and (4,8). The slope is −12/4 = −3 °C per hour. T = 20 − 3t gives differences 1, −1, 1, −1 and 0. It follows the center of the points."
+    },
+    "confirmation": {
+      "prompt": "A cart carries 2, 4, 6, 8 or 10 boxes. Its measured total masses are 9, 10, 14, 16 and 21 kg respectively. Draw the scatter plot. Fit a line. A student proposes m = 2b. Use the points to compare this proposal with your line.",
+      "solution": "The rising plot suggests a line. Use (2,8) and (10,20) to get slope 12/8 = 1.5 and m = 1.5b + 5. The deviations are 1, −1, 0, −1 and 1 kg. The proposed line has deviations 5, 2, 2, 0 and 1 kg. It usually predicts too little."
+    }
+  },
+  "S-ID.C.7": {
+    "title": "Interpret a fitted slope and intercept",
+    "lesson": "IM1 4.1",
+    "row": 45,
+    "check": "For a trip cost C = 7 + 2d dollars after d kilometers, what does the vertical intercept represent?",
+    "help": "Set distance to zero. The cost is $7. This is the starting charge before the vehicle travels.",
+    "criteria": "Check the rate per input unit, fitted output at zero and whether zero makes sense. Require estimates in context. A fitted line need not predict an individual case exactly.",
+    "entry": {
+      "prompt": "A fitted line for taxi receipts is C = 4.8 + 1.6d. C is cost in dollars. Trips in the sample range from 1 to 18 km. Interpret both coefficients. Is the intercept useful? What change does the line predict for 3 extra kilometers?",
+      "solution": "The estimated fare rises $1.60 per kilometer. At zero kilometers the model gives $4.80, a possible starting fee. Zero lies outside the sample, so check the fee before using it. Three extra kilometers add about $4.80."
+    },
+    "return": {
+      "prompt": "A line fitted to data for trees aged 10 to 30 years is h = 0.45a − 1.2. Height h is in meters and age a in years. Explain the slope and intercept. Is either value physically questionable? What difference does the line predict for trees 4 years apart in age?",
+      "solution": "The estimate increases 0.45 m per year of age. At age zero the model gives −1.2 m, which is impossible. Zero is outside the observed ages. Within the data range, a tree 4 years older has a predicted height 1.8 m greater."
+    },
+    "confirmation": {
+      "prompt": "A line fitted to tank readings during the first 8 hours is V = 95 − 6.2t. The data include time zero. V is in liters. A student says 95 is the exact starting volume and the tank gains 6.2 liters per hour. Evaluate both claims. Predict the change over 2 hours.",
+      "solution": "The intercept estimates 95 L at the start. A fitted value can differ from the observed reading even at time zero. The slope is −6.2 L/h, so the volume falls. The model predicts a change of −12.4 L in 2 hours."
+    }
+  },
+  "S-ID.C.8": {
+    "title": "Compute and interpret correlation",
+    "lesson": "IM1 5.3",
+    "row": 125,
+    "check": "Plot (1,9), (2,8), (3,5) and (4,3). Does a line of fit rise or fall? Explain.",
+    "help": "The values decrease as x increases. Draw a line near the middle of the points from upper left to lower right. Its slope is negative.",
+    "criteria": "Require a technology calculation with the correct pairs, sign and rounded correlation. Check direction, strength and context. Distinguish a linear trend from other relationships.",
+    "entry": {
+      "prompt": "For practice times of 1, 2, 3, 4 and 5 hours, scores are 5, 8, 7, 13 and 12 points respectively. Use technology to calculate the linear correlation coefficient to two decimal places. Interpret it. Must an extra hour always lead to a higher score?",
+      "solution": "Enter hours and scores as paired columns. The correlation is about 0.88588, or 0.89. This is a strong positive linear association. Longer practice generally goes with higher scores. The score falls from 8 to 7 between hours 2 and 3. The trend is no guarantee."
+    },
+    "return": {
+      "prompt": "For distances of 1, 2, 3, 4 and 5 km, signal readings are 15, 9, 10, 7 and 4 units. Use technology to compute r to two decimal places. Explain the direction and strength. A student reports 0.87 from the regression display. Explain the error.",
+      "solution": "Enter the five distance and signal pairs. The correlation is about −0.93420, or −0.93. Greater distances tend to have weaker signals. This is a strong negative linear association. The value 0.87 is approximately r². Squaring removes the sign."
+    },
+    "confirmation": {
+      "prompt": "An experiment uses settings 1, 2, 3, 4 and 5. The measured errors are 4, 1, 0, 1 and 4 mm in order. Use technology to compute r to two decimal places. Interpret this result and check it against a scatter plot. Are settings unrelated to errors?",
+      "solution": "Enter the paired data. The linear correlation is 0.00. There is no positive or negative linear trend. The plotted errors fall to zero and rise again. They follow (x − 3)² exactly. Zero linear correlation can occur with a strong curved relationship."
+    }
+  },
+  "S-ID.C.9": {
+    "title": "Distinguish association from cause",
+    "lesson": "IM1 5.3",
+    "row": 125,
+    "check": "Plot the pairs (1,3), (2,4), (3,6) and (4,8). Describe what happens to the second variable as the first increases.",
+    "help": "The points rise from left to right. A line of fit has positive slope. The variables increase together in these observations.",
+    "criteria": "Require the direction of association, a reason for the limit on causal inference and an explanation of the proposed alternative. Check the role of random assignment.",
+    "entry": {
+      "prompt": "A school observes that students who visit the library more often have higher test scores. A principal says extra visits will raise scores. Evaluate the claim. Explain one other cause of the pattern. Suggest a way to test the effect of scheduled visits.",
+      "solution": "The association is positive. Students who already study more may both visit more and score higher. Visits were not assigned, so the data cannot isolate their effect. Randomly assign comparable students to extra library sessions or usual study time. Compare changes on the same assessment."
+    },
+    "return": {
+      "prompt": "People who use a sleep app more often report fewer hours of sleep. A headline blames the app. Describe the association and explain a possible reverse direction of cause. What comparison could give stronger evidence?",
+      "solution": "The association is negative. People who already sleep poorly may seek the app more often. The observations cannot tell which came first. Randomly assign volunteers to app access or a comparison group. Measure sleep the same way before and after for both groups."
+    },
+    "confirmation": {
+      "prompt": "At a nursery, plants given more water by staff are taller. In a separate trial, staff randomly assign similar plants to two water amounts and keep other conditions equal. The higher amount gives a clear increase in growth beyond chance variation. Compare what each result supports and explain the limits.",
+      "solution": "The first association is positive. Staff may water tall plants more, so it does not establish cause. Random assignment reduces systematic differences. The trial supports a causal effect of the tested amounts on growth under those conditions. It does not justify claims about all species or unlimited water."
     }
   }
 }

@@ -12,7 +12,7 @@
   "A-CED.A.3": {
     "lesson": "7.5",
     "source": "paper",
-    "note": "The juice task checks several constraints and a maximum. Ask the student to test two proposed mixtures. Require one feasible choice and one rejected choice with reasons."
+    "note": "The juice task checks several constraints and a maximum. Ask the student to test two proposed mixtures. Require one feasible choice and one rejected choice with reasons. IM1-M07-O07 checks graphing a system of inequalities. Also require the student to write constraints and interpret feasible and infeasible choices."
   },
   "A-CED.A.4": {
     "lesson": "2.7",
@@ -42,7 +42,7 @@
   "A-REI.D.10": {
     "lesson": "4.1",
     "source": "initial",
-    "note": "The line task checks intercepts. Ask why each point on the line solves the equation and every solution lies on the line. Test one point off the line."
+    "note": "The line task checks intercepts. Ask why each point on the line solves the equation and every solution lies on the line. Test one point off the line. IM1-M05-O01 uses a point and slope to find a line. The meaning of the entire solution set needs a separate explanation."
   },
   "A-REI.D.11": {
     "lesson": "7.1",
@@ -97,7 +97,7 @@
   "F-IF.A.3": {
     "lesson": "8.6",
     "source": "initial",
-    "note": "The theater task asks for recursive and explicit rules. Ask which integers form the domain and why each row has one output. Check why half a row is invalid."
+    "note": "The theater task asks for recursive and explicit rules. Ask which integers form the domain and why each row has one output. Check why half a row is invalid. IM1-M04-O09 covers arithmetic sequences as linear functions. Check other sequences and rules that use earlier terms."
   },
   "F-IF.B.4": {
     "lesson": "3.4",
@@ -107,7 +107,7 @@
   "F-IF.B.5": {
     "lesson": "3.3",
     "source": "paper",
-    "note": "The cable graph has a restricted interval. Ask why fractional lengths belong. Contrast this with the separate points needed for the printer page counts in 4.6."
+    "note": "The cable graph has a restricted interval. Ask why fractional lengths belong. Contrast this with the separate points needed for the printer page counts in 4.6. IM1-M08-O01 covers exponential growth graphs. A graph alone cannot show why a domain fits a situation."
   },
   "F-IF.B.6": {
     "lesson": "4.2",
@@ -127,7 +127,7 @@
   "F-IF.C.9": {
     "lesson": "8.6",
     "source": "paper",
-    "note": "The student compares a sequence described in words with a second sequence given by a formula. Ask how their growth differs across several steps. Compare a table with a graph next."
+    "note": "The student compares a sequence described in words with a second sequence given by a formula. Ask how their growth differs across several steps. Compare a table with a graph next. IM1-M03-O15 checks graph sketches. Require comparisons across different representations."
   },
   "F-LE.A.1a": {
     "lesson": "8.1",
@@ -142,7 +142,7 @@
   "F-LE.A.1c": {
     "lesson": "8.3",
     "source": "paper",
-    "note": "The camera task assumes a fixed yearly factor. Give a new situation without this hint. Ask whether the change is a fixed percentage or a fixed amount and why."
+    "note": "The camera task assumes a fixed yearly factor. Give a new situation without this hint. Ask whether the change is a fixed percentage or a fixed amount and why. IM1-M08-O06 uses exponential models. Check whether the student can recognize a constant percent change before choosing a model."
   },
   "F-LE.A.2": {
     "lesson": "8.1",
@@ -202,7 +202,7 @@
   "G-CO.D.12": {
     "lesson": "13.1",
     "source": "paper",
-    "note": "The reflection checks a perpendicular bisector on a grid. Ask for formal constructions with visible steps. Check copying and bisecting segments and angles, perpendiculars and a parallel through an external point."
+    "note": "The reflection checks a perpendicular bisector on a grid. Ask for formal constructions with visible steps. Check copying and bisecting segments and angles, perpendiculars and a parallel through an external point. IM1-M12-O09 concerns angle pairs. IM1-M12-O11 concerns distance and lines. Check the construction steps separately."
   },
   "G-CO.D.13": {
     "lesson": "13.6",
@@ -267,7 +267,7 @@
   "S-ID.B.6b": {
     "lesson": "5.5",
     "source": "paper",
-    "note": "Check each residual as observed minus predicted. Ask how the pattern in the residual plot affects the choice of model. A large correlation alone cannot establish a good fit."
+    "note": "Check each residual as observed minus predicted. Ask how the pattern in the residual plot affects the choice of model. A large correlation alone cannot establish a good fit. IM1-M05-O10 targets both the residual plot and the fit decision. Check the work for each part separately."
   },
   "S-ID.B.6c": {
     "lesson": "5.5",
@@ -277,7 +277,7 @@
   "S-ID.C.7": {
     "lesson": "5.1",
     "source": "paper",
-    "note": "The repair model checks a rate and a fixed fee. Ask for the same interpretation on the fitted line for 5.4. Check whether an intercept at zero sales has meaning in context."
+    "note": "The repair model checks a rate and a fixed fee. Ask for the same interpretation on the fitted line for 5.4. Check whether an intercept at zero sales has meaning in context. IM1-M05-O07 concerns predictions. Require the rate and starting value of a fitted line with their units."
   },
   "S-ID.C.8": {
     "lesson": "5.5",

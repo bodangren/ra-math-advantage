@@ -150,7 +150,7 @@ it("shows each course reference on its own teacher page with the original questi
     readFileSync("../../outputs/hs-curriculum-review.html", "utf8")
       .split('<script id="data" type="application/json">')[1]
       .split("</script>")[0],
-  ) as { map: Record<string, string>[] };
+  ) as { map: Record<string, string>[]; skills: Record<string, string>[] };
   const core = data.map.filter((r) => r.Course === "IM2" && r.Scope === "Core");
   expect(core).toHaveLength(62);
   const index = render(await page());
@@ -164,11 +164,28 @@ it("shows each course reference on its own teacher page with the original questi
     { lesson: string; source: "paper" | "initial" | "retake"; note: string }
   >;
   expect(Object.keys(review).sort()).toEqual(core.map((r) => r["Common Core"]).sort());
+  for (const row of core.filter((r) => r["Course decision"] === "Check objective match")) {
+    const code = row["Common Core"];
+    const ids = row["Direct skill rows"].split(" | ");
+    const objectives = data.skills
+      .filter((skill) => ids.includes(String(skill["Review row"])))
+      .flatMap((skill) => skill.Objectives.split(" | "))
+      .filter((id) => id.startsWith(row.Course + "-"));
+    if (objectives.length) {
+      expect(
+        objectives.some((id) => review[code].note.includes(id)),
+        code,
+      ).toBe(true);
+    } else {
+      expect(review[code].note, code).toContain("no school objective");
+    }
+  }
   for (const [code, ref] of Object.entries(review)) {
     const href = "/teacher/assessments?standard=" + code + "&form=review&view=key";
     expect(links.get(href)).toContain(
       { initial: "Initial test", retake: "Retake", paper: "Independent work" }[ref.source],
     );
+    expect(links.get(href)).toContain("Extra checks");
     expect(section.textContent).not.toContain(ref.note);
   }
   index.unmount();
@@ -194,19 +211,14 @@ it("shows each course reference on its own teacher page with the original questi
   }
 }, 20000);
 
-it("keeps three independent questions and separate keys for missing, partial and Worked links", async () => {
+it("keeps three independent questions and separate keys for all core standards", async () => {
   const report = JSON.parse(
     readFileSync("../../outputs/hs-curriculum-review.html", "utf8")
       .split('<script id="data" type="application/json">')[1]
       .split("</script>")[0],
   ) as { map: Record<string, string>[]; skills: Record<string, string>[] };
-  const missing = report.map
-    .filter(
-      (r) =>
-        r.Course === "IM2" &&
-        r.Scope === "Core" &&
-        ["No exact link", "Component only", "Worked only"].includes(r["Course decision"]),
-    )
+  const codes = report.map
+    .filter((r) => r.Course === "IM2" && r.Scope === "Core")
     .map((r) => r["Common Core"]);
   const stages = ["entry", "return", "confirmation"] as const;
   const bank = JSON.parse(readFileSync("curriculum/standard-checks.json", "utf8")) as Record<
@@ -216,8 +228,8 @@ it("keeps three independent questions and separate keys for missing, partial and
       { prompt: string; solution: string }
     >
   >;
-  expect(Object.keys(bank).sort()).toEqual(missing.sort());
-  expect(missing).toHaveLength(27);
+  expect(Object.keys(bank).sort()).toEqual(codes.sort());
+  expect(codes).toHaveLength(62);
   const used = new Set(
     Object.values(items)
       .flatMap((x) => [x.initial.prompt, x.retake.prompt])

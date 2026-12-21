@@ -9,6 +9,7 @@
 @source "../../../packages/app-shell/src/layout/Footer.tsx";
 @source "../../../packages/app-shell/src/components/UserMenu.tsx";
 @source "../../../packages/app-shell/src/components/AssessmentForms.tsx";
+@source "../../../packages/app-shell/src/components/StandardCheck.tsx";
 @tailwind components;
 @tailwind utilities;
 
