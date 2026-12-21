@@ -85,7 +85,7 @@
 
 ## Lesson answers
 
-Use these answers only for [Version 3](../modules/unit-01-polynomial-rational/lesson-1-6/lesson.md). Check the original response separately. A retry gives no automatic credit.
+Use these answers only for [Version 4](../modules/unit-01-polynomial-rational/lesson-1-6/lesson.md). Check the original response separately. A retry gives no automatic credit.
 
 ## Guided Practice Key
 
@@ -111,6 +111,16 @@ $$\lim_{x\to-\infty}k(x)=+\infty,\qquad \lim_{x\to\infty}k(x)=-\infty$$
 - B matches $-x^6+4$. Even degree and a negative coefficient give two falling ends.
 - C matches $x^5-2x$. Odd degree and a positive coefficient give a falling left end and a rising right end.
 - D matches $-2x^3+x$. Odd degree and a negative coefficient give a rising left end and a falling right end.
+
+**Problem 4.** The left end falls without bound. The right end rises without bound. The two turns near the center do not determine the end behavior.
+
+$$\lim_{x\to-\infty}P(x)=-\infty,\qquad \lim_{x\to+\infty}P(x)=+\infty$$
+
+**Problem 5.** Both ends fall without bound. Both arrows point down as the input moves away from zero.
+
+$$\lim_{x\to-\infty}Q(x)=-\infty,\qquad \lim_{x\to+\infty}Q(x)=-\infty$$
+
+**Graph review.** Check each end separately. Require the correct input direction, the output direction from the arrow and the matching limit. If the student reads an arrow incorrectly, use IM1 Lesson 3.5. If the student describes the end correctly, check the limit notation separately. After help on Problem 4, use Problem 5 for an independent check. Keep the equation score separate.
 
 ## Exit Ticket Key
 

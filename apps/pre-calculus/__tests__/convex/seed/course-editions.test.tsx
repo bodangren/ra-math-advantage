@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { render } from "@testing-library/react";
 import { LessonMarkdownRenderer } from "@math-platform/lesson-renderer";
 import { expect, it } from "vitest";
+import { teacherKey } from "@/app/teacher/gradebook/[student]/teacherKey";
 import { seedLessonStandards } from "@/convex/seed/seed_lesson_standards";
 import { seedStandards } from "@/convex/seed/seed_standards";
 import { createHarness } from "./lesson-seed-harness";
@@ -66,7 +67,20 @@ it("has one written lesson per topic in every unit", () => {
 it.each(ids)("matches the seven authored sections and keeps prior work for %s", async (id) => {
   const { db, rows } = createHarness();
   const topic = id.replace("_", ".");
-  const revised = ["1.1", "1.5", "1.14", "2.2", "2.7", "2.8", "2.13", "3.1", "3.4", "3.8", "3.12"];
+  const revised = [
+    "1.1",
+    "1.5",
+    "1.6",
+    "1.14",
+    "2.2",
+    "2.7",
+    "2.8",
+    "2.13",
+    "3.1",
+    "3.4",
+    "3.8",
+    "3.12",
+  ];
   const edition = revised.includes(topic) ? 4 : topic === "2.6" ? 2 : 3;
   expect(read("topics/unit-" + topic[0] + "-topic-" + topic + ".md")).toContain(
     "[Version " + edition + "]",
@@ -182,4 +196,34 @@ it("uses fresh data and scale factors for the logarithm tasks", () => {
   expect(source("2_10")).toContain("24, 12, 6, 3");
   expect(source("2_12")).toContain("Show that $\\log_8(x)$ is a vertical dilation of $\\log_4(x)$");
   expect(Math.log(4) / Math.log(8)).toBeCloseTo(2 / 3);
+});
+
+it("requires two graph readings in Topic 1.6 and limits the key to the new prompt", () => {
+  const task = source("1_6")
+    .split("## Independent Practice\n\n### Section: text")[1]
+    .split("## Reflection")[0]
+    .trim();
+  expect(task).toContain("Match the four graph descriptions");
+  const { container } = render(<LessonMarkdownRenderer content={task} />);
+  const images = [...container.querySelectorAll("img")];
+  expect(images.map((img) => img.getAttribute("src"))).toEqual([
+    "/polynomial-p.svg",
+    "/polynomial-q.svg",
+  ]);
+  for (const img of images) {
+    expect(img.alt).toMatch(/left.*right/i);
+    const svg = readFileSync("public" + img.getAttribute("src"), "utf8");
+    expect(svg).toContain('aria-labelledby="title description"');
+    expect(svg).toContain('<desc id="description">');
+  }
+  expect(task).toContain("both limits");
+  const row = { topic: "1.6", version: 4, phaseTitle: "Independent Practice", prompts: [task] };
+  const key = teacherKey(row);
+  expect(key).toContain(String.raw`\lim_{x\to-\infty}P(x)=-\infty`);
+  expect(key).toContain(String.raw`\lim_{x\to+\infty}P(x)=+\infty`);
+  expect(key).toContain(String.raw`\lim_{x\to-\infty}Q(x)=-\infty`);
+  expect(key).toContain(String.raw`\lim_{x\to+\infty}Q(x)=-\infty`);
+  expect(key).toContain("IM1 Lesson 3.5");
+  expect(teacherKey({ ...row, version: 3 })).toBeNull();
+  expect(teacherKey({ ...row, prompts: [task.split("**Problem 4")[0].trim()] })).toBeNull();
 });

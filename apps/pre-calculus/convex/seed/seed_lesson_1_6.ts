@@ -15,7 +15,7 @@ import {
 import { generateTopic16EquationEndBehaviorOutput } from "@math-platform/math-content/knowledge-space";
 
 export const lesson1_6Slug = "1-6-polynomial-functions-end-behavior";
-export const lesson1_6Version = 3;
+export const lesson1_6Version = 4;
 
 interface SeedLesson1_6Result {
   lessonId: Id<"lessons">;
@@ -157,7 +157,7 @@ export const seedLesson1_6 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** Determine end behavior and write limit statements for $f(x) = -4x^3 + 2x - 1$.\n\n**Problem 2:** Let $k(x) = 6x^2 + 9 - 2x^7$. Find the leading term, determine end behavior, and write limit statements.\n\n**Problem 3:** Match the four graph descriptions to the four equations.\n\n- Graph A: both ends rise.\n- Graph B: both ends fall.\n- Graph C: the left end falls and the right end rises.\n- Graph D: the left end rises and the right end falls.\n\nEquations: $y=-2x^3+x$, $y=3x^4-1$, $y=x^5-2x$, and $y=-x^6+4$.",
+                "**Problem 1:** Determine end behavior and write limit statements for $f(x) = -4x^3 + 2x - 1$.\n\n**Problem 2:** Let $k(x) = 6x^2 + 9 - 2x^7$. Find the leading term, determine end behavior, and write limit statements.\n\n**Problem 3:** Match the four graph descriptions to the four equations.\n\n- Graph A: both ends rise.\n- Graph B: both ends fall.\n- Graph C: the left end falls and the right end rises.\n- Graph D: the left end rises and the right end falls.\n\nEquations: $y=-2x^3+x$, $y=3x^4-1$, $y=x^5-2x$, and $y=-x^6+4$.\n\n**Problem 4.** Read the graph of the polynomial $P$. Trace each end away from the center. Describe what happens to the output as $x$ decreases without bound and as $x$ increases without bound. Write both limits. Explain which part of the graph supports each limit.\n\n![The curve has an arrow at the lower left. It passes through a peak, the origin and a low point. The other arrow is at the upper right.](/polynomial-p.svg)\n\n**Problem 5.** Use the graph of the polynomial $Q$. Describe both ends and write both limits. Explain how you know whether the two limits agree. Show your work to your teacher.\n\n![The curve has an arrow at the lower left. It passes through a peak above the origin. The other arrow is at the lower right.](/polynomial-q.svg)",
             },
           },
         ],

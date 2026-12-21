@@ -107,6 +107,14 @@ c) $m(x) = 2x(x - 1)(6 - x)$ → Multiply leading terms: $2x \cdot x \cdot (-x) 
 
 Equations: $y=-2x^3+x$, $y=3x^4-1$, $y=x^5-2x$, and $y=-x^6+4$.
 
+**Problem 4.** Read the graph of the polynomial $P$. Trace each end away from the center. Describe what happens to the output as $x$ decreases without bound and as $x$ increases without bound. Write both limits. Explain which part of the graph supports each limit.
+
+![The curve has an arrow at the lower left. It passes through a peak, the origin and a low point. The other arrow is at the upper right.](/polynomial-p.svg)
+
+**Problem 5.** Use the graph of the polynomial $Q$. Describe both ends and write both limits. Explain how you know whether the two limits agree. Show your work to your teacher.
+
+![The curve has an arrow at the lower left. It passes through a peak above the origin. The other arrow is at the lower right.](/polynomial-q.svg)
+
 ## Reflection
 
 ### Section: text
