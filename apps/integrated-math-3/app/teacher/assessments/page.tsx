@@ -1,5 +1,6 @@
 import { renderAssessmentForms, type AssessmentParams } from "@math-platform/app-shell/components";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
+import { StandardCheck, StandardList } from "./StandardCheck";
 import items from "../../../curriculum/assessment-forms.json";
 import module1 from "../../../curriculum/implementation/class-period-packages/module-1.json";
 import module2 from "../../../curriculum/implementation/class-period-packages/module-2.json";
@@ -34,11 +35,13 @@ const tests = [module1, module2, module3, module4, module5, module6, module7, mo
 export default async function AssessmentForms({
   searchParams,
 }: {
-  searchParams: Promise<AssessmentParams>;
+  searchParams: Promise<AssessmentParams & { standard?: string }>;
 }) {
   await requireTeacherSessionClaims("/auth/login", "/student/dashboard");
-  return renderAssessmentForms(
-    await searchParams,
+  const params = await searchParams;
+  if (params.standard !== undefined) return StandardCheck(params);
+  const scheduled = renderAssessmentForms(
+    params,
     tests,
     items,
     "Integrated Math 3",
@@ -50,5 +53,12 @@ export default async function AssessmentForms({
         : module === 8
           ? " You may use a calculator for arithmetic."
           : ""),
+  );
+  if (params.block !== undefined) return scheduled;
+  return (
+    <>
+      {scheduled}
+      <StandardList />
+    </>
   );
 }

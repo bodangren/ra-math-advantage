@@ -113,6 +113,12 @@ export default async function TeacherDashboardPage() {
           Tests and retakes
         </Link>
         <Link
+          href="/teacher/assessments#standards"
+          className="rounded-md border border-border px-4 py-2 text-sm font-medium text-foreground hover:bg-muted/40 transition-colors"
+        >
+          Common Core checks
+        </Link>
+        <Link
           href="/teacher/students"
           className="rounded-md border border-border px-4 py-2 text-sm font-medium text-foreground hover:bg-muted/40 transition-colors"
         >

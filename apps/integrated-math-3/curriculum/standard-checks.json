@@ -1,0 +1,624 @@
+{
+  "A-APR.A.1": {
+    "title": "Operations with polynomials",
+    "lesson": "IM2 11.1",
+    "row": 688,
+    "criteria": "Check each operation separately. Require a reason that works for all polynomials. Three examples alone cannot establish closure.",
+    "check": "Simplify (5x² − x) − (2x² − 3x). Which signs change?",
+    "help": "Subtract both terms in the second group. Write 5x² − x − 2x² + 3x. Combine equal powers to get 3x² + 2x.",
+    "entry": {
+      "prompt": "Let P = x² − 3x + 2 and Q = 2x − 5. Write P + Q, P − Q and PQ in standard form. Explain why each of these operations always gives a polynomial when both inputs are polynomials.",
+      "solution": "P + Q = x² − x − 3. P − Q = x² − 5x + 7. PQ = 2x³ − 6x² + 4x − 5x² + 15x − 10 = 2x³ − 11x² + 19x − 10. Sums and differences combine coefficients of like powers. Products add nonnegative integer exponents. In each case only finitely many polynomial terms remain, possibly none for a zero result."
+    },
+    "return": {
+      "prompt": "For A = 2t² + t − 4 and B = 3 − t, calculate A − B, AB and A + B. Collect like terms. A student says a negative coefficient can make one of these operations produce a nonpolynomial. Decide and justify your answer for any two polynomials.",
+      "solution": "A − B = 2t² + 2t − 7. AB = 6t² + 3t − 12 − 2t³ − t² + 4t = −2t³ + 5t² + 7t − 12. A + B = 2t² − 1. The claim is false. Adding or subtracting changes coefficients, which may be negative or zero. Multiplying terms adds their nonnegative integer exponents. All three operations give finite polynomial sums."
+    },
+    "confirmation": {
+      "prompt": "Use F = y + 4 and G = 3y² − 2y − 5. Expand and simplify FG, F + G and F − G. Explain the role of exponents and the number of terms in deciding whether polynomials are closed under each operation.",
+      "solution": "FG = 3y³ − 2y² − 5y + 12y² − 8y − 20 = 3y³ + 10y² − 13y − 20. F + G = 3y² − y − 1. F − G = −3y² + 3y + 9. Sums and differences retain only powers already present. Products add nonnegative integer exponents. Two finite lists give finitely many terms in each case, so all three operations preserve polynomials."
+    }
+  },
+  "A-CED.A.2": {
+    "title": "Model two quantities",
+    "lesson": "IM1 5.2",
+    "row": 108,
+    "criteria": "Check how the student obtains the rate and intercept from the data. Require a two-variable equation, labeled axes with units, a uniform scale on each axis and a graph limited to the stated interval.",
+    "check": "A line passes through (2, 9) and (5, 15). Find its slope and equation.",
+    "help": "The rise is 15 − 9 = 6. The run is 5 − 2 = 3. The slope is 2. Use y − 9 = 2(x − 2) to get y = 2x + 5.",
+    "entry": {
+      "prompt": "A tank fills at a constant rate from minute 0 through minute 10. It contains 26 L at minute 2 and 50 L at minute 6. Define two variables. Write an equation that relates them. Graph the relationship during filling. Label the axes, units and scales.",
+      "solution": "Let t be minutes since filling started and V the volume in liters. The rate is (50 − 26)/(6 − 2) = 6 L/min. The starting volume is 26 − 6(2) = 14 L. Graph V = 6t + 14 from (0, 14) to (10, 74) as a segment with both endpoints. Use t horizontally and V vertically. One possible scale is 1 min by 10 L per grid square."
+    },
+    "return": {
+      "prompt": "A reel releases cable at a constant rate during the first 8 seconds. At 1 second, 66 m remain. At 5 seconds, 42 m remain. Define two variables and write an equation for the cable left on the reel. Graph the full 8-second interval. Label both axes with units and scales.",
+      "solution": "Let t be elapsed seconds and L the remaining length in meters. The rate is (42 − 66)/(5 − 1) = −6 m/s. At the start, 66 + 6 = 72 m remain. Graph L = 72 − 6t as the closed segment from (0, 72) to (8, 24). Put t on the horizontal axis and L on the vertical axis. Use 1 s and 6 m per division, for example."
+    },
+    "confirmation": {
+      "prompt": "A spring stretches at a constant rate as the load increases from 0 to 12 newtons. Its length is 15 cm at 4 newtons and 18 cm at 10 newtons. Define variables. Write the equation for length as a function of load. Graph it over the stated range with labels, units and scales.",
+      "solution": "Let F be the load in newtons and L the length in centimeters. The rate is (18 − 15)/(10 − 4) = 0.5 cm per newton. The unloaded length is 15 − 0.5(4) = 13 cm. Plot L = 13 + 0.5F from (0, 13) to (12, 19) with both endpoints included. Use F horizontally and L vertically. For example, use 2 newtons and 1 cm per division."
+    }
+  },
+  "A-CED.A.3": {
+    "title": "Decide which plans work",
+    "lesson": "IM1 7.5",
+    "row": 261,
+    "criteria": "Require a system that includes the count restrictions. Check the units and both limits for each viable plan. Ask for a specific reason to reject each other plan.",
+    "check": "Test (3, 4) against x + y ≥ 7 and 2x + 3y ≤ 17. Does the pair satisfy the system?",
+    "help": "The sum is 7, which meets the minimum. The second total is 6 + 12 = 18, which exceeds 17. The pair fails because every limit must hold.",
+    "entry": {
+      "prompt": "A club must pack at least 12 whole kits. A small kit uses 2 sheets and a large kit uses 5 sheets. The club has 39 sheets. Define variables and write all constraints. Decide which plans work. The pairs give small kits first and large kits second. Test (7, 5), (6, 6), (8, 3) and (8.5, 3.5). Explain each decision.",
+      "solution": "Let x and y count small and large kits. Both must be nonnegative integers. Require x + y ≥ 12 and 2x + 5y ≤ 39. The plan (7, 5) works with 12 kits and 39 sheets. The plan (6, 6) needs 42 sheets. The plan (8, 3) makes only 11 kits. The last pair gives 12 and 34.5 but uses fractional kits."
+    },
+    "return": {
+      "prompt": "A team must earn at least 80 points from whole projects. A poster earns 5 points and takes 2 hours. A video earns 12 points and takes 6 hours. The team has 36 hours. Define variables and model all constraints. Test (4, 5), (9, 3), (6, 4) and (10.5, 2.5), with posters first. Explain which plans are feasible.",
+      "solution": "Let p and v count posters and videos. Both must be nonnegative integers. Require 5p + 12v ≥ 80 and 2p + 6v ≤ 36. The plan (4, 5) takes 38 hours. The plan (9, 3) works with 81 points in 36 hours. The plan (6, 4) earns only 78 points. The last plan would earn 82.5 points in 36 hours but uses fractional projects."
+    },
+    "confirmation": {
+      "prompt": "A workshop needs at least 50 seats. A small table seats 4 people and costs $9 to rent. A large table seats 7 people and costs $15. The budget is $110. Define variables and write the constraints. Test the plans (4, 5), (7, 3), (2, 6) and (5.5, 4). Each pair gives small tables first. Justify each decision.",
+      "solution": "Let s and l be nonnegative integer counts of small and large tables. Require 4s + 7l ≥ 50 and 9s + 15l ≤ 110. The plan (4, 5) seats 51 but costs $111. The plan (7, 3) seats only 49. The plan (2, 6) works with 50 seats for $108. The last pair gives 50 seats and $109.50, but a half table is impossible."
+    }
+  },
+  "A-CED.A.4": {
+    "title": "Rearrange a formula",
+    "lesson": "IM1 2.7",
+    "row": 25,
+    "criteria": "Require a symbolic rearrangement before substitution. Check the inverse operations, the nonzero divisor and the result in the original formula.",
+    "check": "Solve Q = 3(u + v) for v. Why can you divide by 3?",
+    "help": "The factor 3 is nonzero. Divide both sides by 3 to get Q/3 = u + v. Subtract u to obtain v = Q/3 − u.",
+    "entry": {
+      "prompt": "The area of a trapezoid is A = h(a + b)/2. Solve for base b. Identify the quantity that must be nonzero. Find b if A = 70 cm², a = 9 cm and h = 7 cm. Check your answer.",
+      "solution": "Multiply by 2 to get 2A = h(a + b). Divide by h, with h ≠ 0. Subtract a to get b = 2A/h − a. Then b = 140/7 − 9 = 11 cm. Substitution gives 7(9 + 11)/2 = 70 cm²."
+    },
+    "return": {
+      "prompt": "For a closed cylinder, the surface area is S = 2πr² + 2πrh. Solve for h. State the restriction needed for division. Find h when S = 120π cm² and r = 4 cm. Verify the result.",
+      "solution": "Subtract 2πr² from both sides. Divide S − 2πr² = 2πrh by 2πr, with r ≠ 0. Thus h = (S − 2πr²)/(2πr) = (120π − 32π)/(8π) = 11 cm. Check 32π + 2π(4)(11) = 120π cm²."
+    },
+    "confirmation": {
+      "prompt": "The mean speed over two stages is v = (d₁ + d₂)/(t₁ + t₂). Both times are positive. Solve for t₂. State the additional restriction needed. Find t₂ for d₁ = 18 km, d₂ = 42 km, t₁ = 1.5 h and v = 15 km/h. Check the result.",
+      "solution": "Multiply by t₁ + t₂ to get v(t₁ + t₂) = d₁ + d₂. Divide by v, with v ≠ 0. Subtract t₁ to get t₂ = (d₁ + d₂)/v − t₁. This gives 60/15 − 1.5 = 2.5 h. The check gives 60/(1.5 + 2.5) = 15 km/h."
+    }
+  },
+  "A-SSE.A.1a": {
+    "title": "Interpret an expression in context",
+    "lesson": "IM1 1.2",
+    "row": 3,
+    "criteria": "Check each signed term, factor and coefficient in context. Require units. Evaluating the expression alone does not show what the parts mean.",
+    "check": "Read 5xy − 2x in words. Which term decreases the total for x > 0?",
+    "help": "Multiply 5 by x and y. Subtract twice x. The second signed term is −2x. It decreases the total when x is positive.",
+    "entry": {
+      "prompt": "A club sells n shirts for p dollars each. Its net earnings in dollars are np − 6n − 45. The supplier charges for each shirt and for one setup. Identify each signed term. Explain the factors in np, the coefficient of the term in n alone and the constant. Include units. What changes if the price increases by $2 with n fixed?",
+      "solution": "The term np is sales revenue in dollars. The factors are n shirts and p dollars per shirt. The term −6n deducts the shirt cost. The coefficient −6 means a deduction of $6 per shirt. The constant −45 deducts the $45 setup cost once. Only np changes. Earnings rise by 2n dollars."
+    },
+    "return": {
+      "prompt": "A garden starts with water in a tank. It receives water from k pumps for h hours and loses water through one outlet for the same time. The final volume in liters is 320 + 12kh − 5h. Identify each signed term. Interpret the factors of 12kh, both variable-term coefficients and the constant with units. What is the effect of one more pump for the same time?",
+      "solution": "The constant 320 is the starting volume in liters. The term 12kh adds liters from k pumps running for h hours. The coefficient 12 gives liters per pump per hour. The term −5h accounts for outflow. Its coefficient −5 indicates a loss of 5 L per hour. One more pump increases the final volume by 12h liters."
+    },
+    "confirmation": {
+      "prompt": "A theater runs s shows with v paid visitors per show. The profit in dollars is 9vs − 80s − 240. It pays a fee for each show and a fixed rental charge. Identify each signed term. Explain every factor in 9vs, both variable-term coefficients and the constant with units. What happens if each show gains three paid visitors?",
+      "solution": "The term 9vs gives ticket revenue in dollars. Multiply the price of $9 per visitor by v visitors per show and s shows. The term −80s deducts show fees. The coefficient −80 means a cost of $80 per show. The constant −240 deducts $240 for the rental. Revenue and profit rise by 9(3)s = 27s dollars."
+    }
+  },
+  "A-SSE.A.1b": {
+    "title": "Explain a model",
+    "lesson": "IM1 2.1",
+    "row": 14,
+    "criteria": "Look for a meaningful group of terms or factors treated as one quantity. Check its units, its role in the whole model and its response to the stated change. A numerical result alone is insufficient.",
+    "check": "The total mass of four identical boxes is M = 4(b + c) kg. Each empty box has mass b kg and its contents have mass c kg. What does b + c measure?",
+    "help": "Add the mass of the box and its contents. The sum b + c gives the mass of one full box in kilograms. Use m = b + c to write M = 4m.",
+    "entry": {
+      "prompt": "A lab starts with P liters of liquid. It removes a fraction r of the remaining liquid each day. After t days it divides the liquid equally among four tanks. Each tank already holds 3 L. The final volume in one tank is 3 + P(1 − r)ᵗ/4 liters. Replace the repeated-change factor with one symbol. Explain its meaning, rewrite the model and describe the effect of one more day before division.",
+      "solution": "Let f = (1 − r)ᵗ. This unitless factor is the fraction of the original liquid left after t days. The volume is 3 + Pf/4 liters. One more day changes f to f(1 − r). The added volume becomes Pf(1 − r)/4 liters. The original 3 L per tank stays fixed."
+    },
+    "return": {
+      "prompt": "A school buys n identical kits. Each kit contains a markers at $2 each and b books at $5 each. A discount of 10% applies to the supplies. Delivery costs $18. The bill is 18 + 0.90n(2a + 5b) dollars. Replace the cost of one kit before the discount with one symbol. Explain that quantity and rewrite the bill. How does one extra book in every kit affect the bill?",
+      "solution": "Let K = 2a + 5b, the combined marker and book cost in dollars per kit before the discount. The bill is 18 + 0.90nK dollars. One extra book per kit increases K by $5. The bill increases by 0.90n(5) = 4.50n dollars. Delivery stays fixed."
+    },
+    "confirmation": {
+      "prompt": "A vehicle makes n identical trips each day. Each trip includes x km at 40 km/h, y km at 60 km/h and a stop of 0.25 h. A daily inspection takes 0.5 h. The total time is 0.5 + n(x/40 + y/60 + 0.25) hours. Use one symbol for a useful group inside the expression. Explain its units and rewrite the model. How does adding 12 km at 60 km/h to each trip change the total?",
+      "solution": "Let T = x/40 + y/60 + 0.25, the hours for one trip including the stop. The total time is 0.5 + nT hours. The extra distance adds 12/60 = 0.2 h to each T. The total increases by 0.2n hours. The daily inspection time stays fixed."
+    }
+  },
+  "A-SSE.B.4": {
+    "title": "Totals over several stages",
+    "lesson": "IM1 8.5",
+    "row": 300,
+    "criteria": "Require a general derivation with cancellation and the restriction on the ratio. Check the first term, ratio, term count and units in the application. A list of terms alone does not show the derivation.",
+    "check": "The first three terms are 7, 21 and 63. Write a formula for term n, starting at n = 1. Which power of the ratio occurs in term 5?",
+    "help": "Divide consecutive terms to get the ratio 3. The first term uses 3⁰. Term n is 7 × 3ⁿ⁻¹. Term 5 uses 3⁴ because only four multiplications follow the first term.",
+    "entry": {
+      "prompt": "A display has 6 lights in the first row. Each new row has three times as many lights as the preceding row. Derive the sum formula for n terms of a geometric sequence with first term a and common ratio r ≠ 1. Explain the restriction on r. Use the formula to find the total lights in the first five rows.",
+      "solution": "Write S = a + ar + … + arⁿ⁻¹. Then rS = ar + … + arⁿ. Subtraction cancels the middle terms, so (1 − r)S = a(1 − rⁿ). Thus S = a(1 − rⁿ)/(1 − r). Division requires r ≠ 1. Here S = 6(1 − 3⁵)/(1 − 3) = 6(242)/2 = 726 lights."
+    },
+    "return": {
+      "prompt": "A model vehicle travels 243 m on its first run. Each next run covers one third of the preceding distance. Derive a formula for the total of n terms with first term a and common ratio r ≠ 1. Explain why the formula needs that restriction. Apply it to find the distance traveled in six runs.",
+      "solution": "Let S = a + ar + … + arⁿ⁻¹. Multiplying by r gives rS = ar + … + arⁿ. In S − rS all shared terms cancel. Divide (1 − r)S = a − arⁿ by 1 − r to get S = a(1 − rⁿ)/(1 − r). At r = 1 the divisor is zero. Use a = 243, r = 1/3 and n = 6. The total is 243(1 − 1/729)/(2/3) = 364 m."
+    },
+    "confirmation": {
+      "prompt": "A theater sells 32 tickets on the first day of a promotion. Each day it sells 1.5 times as many tickets as on the previous day. Derive the general finite geometric sum formula for n terms, beginning with a and using a ratio r ≠ 1. Explain why r = 1 needs separate treatment. Use the formula for the first six days of ticket sales.",
+      "solution": "For S = a + ar + … + arⁿ⁻¹, write rS = ar + … + arⁿ. The shared terms cancel in rS − S. Thus (r − 1)S = a(rⁿ − 1), so S = a(rⁿ − 1)/(r − 1). If r = 1, division fails and the total is na. Here 32((3/2)⁶ − 1)/(1/2) = 32(729/64 − 1) × 2 = 665 tickets."
+    }
+  },
+  "F-BF.A.1b": {
+    "title": "Sales at a school event",
+    "lesson": "IM2 12.9",
+    "row": 724,
+    "criteria": "Check the product, subtraction of all costs and use of the same input in each rule. Require a dollar amount with its meaning. A numerical answer alone does not show how to build the function.",
+    "check": "At a price of p dollars, a club sells 30 − 2p tickets. What is its revenue function? What does it give at p = 4?",
+    "help": "Use one price for both factors. At p = 4, the club sells 22 tickets. Multiply dollars per ticket by tickets. R(p) = p(30 − 2p), so R(4) = $88 before costs.",
+    "entry": {
+      "prompt": "A club sells notebooks. At a price of p dollars each, it sells q(p) = 80 − 4p notebooks. Its total cost is C(p) = 30 + 3q(p) dollars. Write the profit as a function of p alone. Explain your operations. Interpret the result at p = 12.",
+      "solution": "Sales bring in p(80 − 4p) dollars. Subtract both costs. P(p) = p(80 − 4p) − 30 − 3(80 − 4p) = −4p² + 92p − 270. At $12 each, 32 notebooks bring in $384 and cost $126. The profit is $258."
+    },
+    "return": {
+      "prompt": "A team sells shirts. At a price of x dollars each, it sells n(x) = 90 − 3x shirts. Its total cost is K(x) = 75 + 8n(x) dollars. Model profit using only x. Explain each operation. What does your model predict at x = 20?",
+      "solution": "Multiply price by sales count. Subtract the fixed cost and the cost of the shirts. P(x) = x(90 − 3x) − 75 − 8(90 − 3x) = −3x² + 114x − 795. At $20 each, the team sells 30 shirts. Profit is $600 − $315 = $285."
+    },
+    "confirmation": {
+      "prompt": "At an admission price of t dollars, a play attracts a(t) = 120 − 5t people. The venue charges V(t) = 250 + 2a(t) dollars. This is the only expense. Write the net earnings as a function of t alone. Justify the model and interpret its value at t = 4.",
+      "solution": "Each person pays t dollars. Subtract the full venue charge from ticket sales. E(t) = t(120 − 5t) − 250 − 2(120 − 5t) = −5t² + 130t − 490. At $4 each, 100 people pay $400. The charge is $450. The play loses $50."
+    }
+  },
+  "F-BF.B.4a": {
+    "title": "Recover the original input",
+    "lesson": "IM1 5.6",
+    "row": 156,
+    "criteria": "Require a rule that recovers every original input, a justification of uniqueness and a check. Accept equivalent real cube root notation. A check at one number cannot replace the algebra.",
+    "check": "For f(x) = 5x − 8, solve f(x) = y for x. Which operation do you undo first?",
+    "help": "Undo the subtraction first. Add 8 to both sides to get 5x = y + 8. Then divide by 5. The inverse sends y to (y + 8)/5.",
+    "entry": {
+      "prompt": "For all real x, f(x) = 3(x − 2)³ + 5. Solve f(x) = y for x. Write the inverse function and explain why every real y has exactly one input. Find the input for y = −19 and check it.",
+      "solution": "Subtract 5 and divide by 3. Then (x − 2)³ = (y − 5)/3, so f⁻¹(y) = 2 + ∛((y − 5)/3). Each real number has one real cube root. At y = −19, x = 2 + ∛(−8) = 0. Check f(0) = 3(−8) + 5 = −19."
+    },
+    "return": {
+      "prompt": "Let g(x) = 7 − 2(x + 1)³ for all real x. Find the inverse by solving g(x) = y. Justify that each real output comes from exactly one input. Recover and check the input for y = 61.",
+      "solution": "Rearrange to 2(x + 1)³ = 7 − y. Divide by 2 and take the unique real cube root. Thus g⁻¹(y) = ∛((7 − y)/2) − 1 for all real y. For y = 61, x = ∛(−27) − 1 = −4. Check g(−4) = 7 − 2(−27) = 61."
+    },
+    "confirmation": {
+      "prompt": "A rule h(x) = (2x − 3)³ − 4 uses all real inputs. Derive a rule for h⁻¹(y). Explain why it works for every real y and gives only one value. Find the input for y = 60 and verify it.",
+      "solution": "Set h(x) = y. Then (2x − 3)³ = y + 4. The real cube root exists and is unique for each real y + 4. Solve 2x − 3 = ∛(y + 4) to get h⁻¹(y) = (3 + ∛(y + 4))/2. At y = 60, x = 7/2. Check h(7/2) = 4³ − 4 = 60."
+    }
+  },
+  "F-IF.B.4": {
+    "title": "How a measurement changes",
+    "lesson": "IM1 3.6",
+    "row": 42,
+    "criteria": "Require labeled axes, a sketch that follows the verbal changes and an interpretation of zeros, signs and the extreme value in context. Check the time intervals separately from the heights.",
+    "check": "A lift starts 2 m below street level and rises at a constant rate to 4 m above it in 3 seconds. Sketch height against time. What does the horizontal intercept mean?",
+    "help": "Plot time horizontally. Join (0, −2) to (3, 4). The lift rises 2 m each second. It crosses height zero at 1 second, when it reaches street level.",
+    "entry": {
+      "prompt": "A sensor records the air temperature in °C. At hours 0, 2, 4 and 5 it reads −4, 0, 4 and 4. The temperature rises at a constant rate for four hours, stays level for one hour, then falls at a constant rate to −2 at hour 8. Sketch the graph. Interpret its zeros and maximum. When is the temperature above freezing?",
+      "solution": "With time in hours and temperature in °C, join (0, −4), (2, 0), (4, 4), (5, 4) and (8, −2) with line segments. The last rate is −2 °C per hour. The temperature reaches freezing at hours 2 and 7. It is above freezing for 2 < t < 7. Its maximum is 4 °C from hour 4 through hour 5."
+    },
+    "return": {
+      "prompt": "A diver measures vertical position in meters relative to a marker. At minutes 0, 1, 3 and 5 the readings are 3, 0, −6 and −6. She descends at a constant rate for three minutes, holds her position for two minutes, then rises at a constant rate to 2 m above the marker at minute 9. Sketch the graph. Explain its zeros and minimum. When is she below the marker?",
+      "solution": "Put minutes on the horizontal axis and position in meters on the vertical axis. Join (0, 3), (1, 0), (3, −6), (5, −6) and (9, 2). The final rise is 2 m per minute. She passes the marker at minutes 1 and 8. She is below it for 1 < t < 8. The minimum position is −6 m from minute 3 through minute 5."
+    },
+    "confirmation": {
+      "prompt": "A battery monitor shows power in watts. Positive power charges the battery. At seconds 0, 2, 3 and 6 the readings are −6, 0, 3 and 3. Power increases at a constant rate for three seconds, stays fixed for three more, then decreases at a constant rate to −3 W at second 10. Sketch the graph. Explain its zeros and peak. When does the battery charge?",
+      "solution": "Put seconds on the horizontal axis and watts on the vertical axis. Join (0, −6), (2, 0), (3, 3), (6, 3) and (10, −3). The final drop is 1.5 W per second. No power flows at seconds 2 and 8. Charging occurs for 2 < t < 8. Peak charging power is 3 W from second 3 through second 6."
+    }
+  },
+  "F-IF.B.5": {
+    "title": "Which inputs make sense?",
+    "lesson": "IM1 5.5",
+    "row": 145,
+    "criteria": "Check both bounds, endpoint inclusion and whether the input can vary continuously. Require a graph consistent with the quantities and a reason for rejecting an algebraically valid input.",
+    "check": "A shelf holds at most four full boxes. Each weighs 3 kg. Can you use x = 2.5 or x = 5 in the model W = 3x for the mass of boxes on this shelf?",
+    "help": "The formula accepts both numbers. The shelf holds only 0, 1, 2, 3 or 4 full boxes. A fraction of a box fails the count condition. Five exceeds the capacity.",
+    "entry": {
+      "prompt": "A shop has 18 m of ribbon. It sells only 3 m rolls. Let R(x) = 18 − 3x be the meters left after x sales of one roll each. Include the start and the sale of the last roll. Give the domain and sketch the graph. Explain whether x = 2.5 makes sense. How would both answers change if x measured hours of continuous use at 3 m per hour?",
+      "solution": "Sales are whole counts. Since R ≥ 0, x ≤ 6. Plot the seven separate points (x, 18 − 3x) for x = 0 through 6. A sale count of 2.5 is impossible. For time, every real x in [0, 6] is possible. Draw the solid segment from (0, 18) to (6, 0). At 2.5 hours, 10.5 m remain."
+    },
+    "return": {
+      "prompt": "A hopper starts empty and holds 40 kg. A worker adds full bags of 5 kg. The mass is M(n) = 5n after n bags. Include the empty and full states. State the domain and sketch the graph. Explain whether n = 3.2 is possible. Repeat for n minutes of continuous filling at 5 kg per minute.",
+      "solution": "A count must be a whole number. Since 5n ≤ 40, use n = 0 through 8 and draw nine separate points (n, 5n). No count of full bags is 3.2. Time can vary continuously from 0 through 8 minutes. Join (0, 0) and (8, 40) with both ends included. At 3.2 minutes, the mass is 16 kg."
+    },
+    "confirmation": {
+      "prompt": "A print shop has a $42 credit. Each poster costs $6. The balance after x posters is B(x) = 42 − 6x. Spending cannot exceed the credit. Include both the initial and zero balances. Give the domain and sketch the graph. Can x be 4.5? Now let x measure hours of printer rental billed continuously at $6 per hour. Explain how the domain and graph change.",
+      "solution": "Use whole poster counts from 0 through 7 since 42 − 6x ≥ 0. Plot eight separate points (x, 42 − 6x). The count cannot be 4.5. Rental permits every real x in [0, 7]. Draw the closed segment from (0, 42) to (7, 0). At 4.5 hours, $15 remain."
+    }
+  },
+  "F-IF.B.6": {
+    "title": "Change over an interval",
+    "lesson": "IM1 4.2",
+    "row": 47,
+    "criteria": "Check the endpoint readings and elapsed time separately. Accept readings within 2 vertical units of the plotted values and a rate consistent with those readings. Require signed rates, units and an interpretation of both results. Check the exact rate independently.",
+    "check": "A graph shows 36 m at 2 seconds and 24 m at 5 seconds. What is the average change in height per second?",
+    "help": "Subtract in the same order. The height changes by 24 − 36 = −12 m in 5 − 2 = 3 seconds. The rate is −4 m/s. On average the height falls 4 m each second.",
+    "entry": {
+      "prompt": "The graph shows the total distance traveled by cart A since its trip began. The clock starts after A begins to move. Read the distances at seconds 1 and 5. Estimate the average speed of A over that interval. Cart B travels d(t) = 2t² meters in t seconds. Calculate its exact average speed from second 1 to second 5. Interpret both results.",
+      "solution": "Cart A travels about 8 m by second 1 and 44 m by second 5. Its average speed is about (44 − 8)/4 = 9 m/s. For B, d(1) = 2 and d(5) = 50. Its average speed is (50 − 2)/4 = 12 m/s. In these four seconds A covers about 9 m per second on average and B covers 12.",
+      "graph": {
+        "xLabel": "Time (s)",
+        "yLabel": "Distance (m)",
+        "points": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            2,
+            13
+          ],
+          [
+            3,
+            23
+          ],
+          [
+            4,
+            37
+          ],
+          [
+            5,
+            44
+          ],
+          [
+            6,
+            56
+          ]
+        ]
+      }
+    },
+    "return": {
+      "prompt": "The graph shows the mass of ice sample A. Read the masses at minutes 1 and 4. Estimate its average rate of change over this interval. Sample B has mass m(t) = 60 − 3t² grams at t minutes for 0 ≤ t ≤ 4. Find its exact average rate of change from minute 1 to minute 4. Explain both results.",
+      "solution": "Read about 52 g and 16 g for A. Its rate is about (16 − 52)/3 = −12 g/min. For B, m(1) = 57 and m(4) = 12. Its rate is (12 − 57)/3 = −15 g/min. On average, A loses about 12 g per minute and B loses 15 g per minute during this interval.",
+      "graph": {
+        "xLabel": "Time (min)",
+        "yLabel": "Mass (g)",
+        "points": [
+          [
+            0,
+            58
+          ],
+          [
+            1,
+            52
+          ],
+          [
+            2,
+            35
+          ],
+          [
+            3,
+            28
+          ],
+          [
+            4,
+            16
+          ],
+          [
+            5,
+            12
+          ],
+          [
+            6,
+            5
+          ]
+        ]
+      }
+    },
+    "confirmation": {
+      "prompt": "The graph shows the height of load A. Read the heights at seconds 2 and 6. Estimate the average rate of change of height between them. A second load B has height h(t) = 10 + 12t − t² meters for 0 ≤ t ≤ 6 seconds. Find its exact average rate of change from second 2 to second 6. Interpret both results.",
+      "solution": "Read about 18 m and 42 m for A. Its rate is about (42 − 18)/4 = 6 m/s. For B, h(2) = 30 and h(6) = 46. Its rate is (46 − 30)/4 = 4 m/s. On average in this interval, A rises about 6 m per second and B rises 4 m per second.",
+      "graph": {
+        "xLabel": "Time (s)",
+        "yLabel": "Height (m)",
+        "points": [
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            12
+          ],
+          [
+            2,
+            18
+          ],
+          [
+            3,
+            36
+          ],
+          [
+            4,
+            30
+          ],
+          [
+            5,
+            38
+          ],
+          [
+            6,
+            42
+          ]
+        ]
+      }
+    }
+  },
+  "F-IF.C.7b": {
+    "title": "Sketch five functions",
+    "lesson": "IM1 4.6",
+    "row": 75,
+    "criteria": "Check each graph separately. Require the root endpoint, cube root center, absolute value vertex, correct branches and endpoint marks. A correct step graph alone covers only part of the standard.",
+    "check": "If a point at a break is wrong, graph h(x) = 3 for −2 ≤ x < 1 and h(x) = −1 for 1 ≤ x < 4. Give the domain, range and h(1).",
+    "help": "Draw two horizontal segments. Include each left endpoint and omit each right endpoint. The domain is [−2, 4). The range is {−1, 3}. Only the second rule includes 1, so h(1) = −1.",
+    "entry": {
+      "prompt": "Sketch each function on separate axes. Label three points on each of the first three graphs. Mark open and closed endpoints on the last two.\n(a) y = √(x − 2) + 1.\n(b) y = ∛(x + 1) − 2.\n(c) y = |x − 1| − 2.\n(d) y = x + 1 for x < 0 and y = 3 − x for x ≥ 0.\n(e) y = −1 for −3 ≤ x < 0 and y = 2 for 0 ≤ x ≤ 2.",
+      "solution": "The square root starts at (2, 1) and rises through (3, 2) and (6, 3). The increasing cube root passes through (−2, −3), (−1, −2) and (0, −1). The V has vertex (1, −2) and passes through (−1, 0) and (3, 0). For (d), draw a left ray of slope 1 open at (0, 1) and a right ray of slope −1 closed at (0, 3). For (e), draw horizontal segments at −1 on [−3, 0) and 2 on [0, 2]."
+    },
+    "return": {
+      "prompt": "Draw five separate graphs. Label three points on each of (a) to (c). Show which endpoints belong to (d) and (e).\n(a) y = 2 − √(x + 3).\n(b) y = ∛(x − 2) + 1.\n(c) y = 3 − |x + 1|.\n(d) y = 2x for x ≤ 1 and y = x − 2 for x > 1.\n(e) y = 4 for −2 < x ≤ 1 and y = 0 for 1 < x ≤ 3.",
+      "solution": "The square root starts at (−3, 2) and falls through (−2, 1) and (1, 0). The increasing cube root passes through (1, 0), (2, 1) and (3, 2). The inverted V has vertex (−1, 3) and passes through (−4, 0) and (2, 0). For (d), draw a left ray of slope 2 closed at (1, 2) and a right ray of slope 1 open at (1, −1). For (e), draw horizontal segments at 4 on (−2, 1] and 0 on (1, 3]."
+    },
+    "confirmation": {
+      "prompt": "Use separate axes for the five graphs. Label three points on each of the first three graphs. Mark open and closed endpoints on the last two.\n(a) y = √(x + 1) − 3.\n(b) y = 2 − ∛(x + 2).\n(c) y = 2|x − 2| − 2.\n(d) y = −x for x < −1 and y = x + 4 for x ≥ −1.\n(e) y = 1 for −4 ≤ x < −1 and y = −2 for −1 ≤ x < 2.",
+      "solution": "The square root starts at (−1, −3) and rises through (0, −2) and (3, −1). The decreasing cube root passes through (−3, 3), (−2, 2) and (−1, 1). The V has vertex (2, −2) and passes through (1, 0) and (3, 0). For (d), draw a left ray of slope −1 open at (−1, 1) and a right ray of slope 1 closed at (−1, 3). For (e), draw horizontal segments at 1 on [−4, −1) and −2 on [−1, 2)."
+    }
+  },
+  "F-IF.C.8": {
+    "title": "Read features from equivalent formulas",
+    "lesson": "IM2 12.5",
+    "row": 711,
+    "criteria": "Check the factors, completed square and exponent rule. Require an explanation of each feature and the rate per time unit. Check the quadratic and exponential work separately.",
+    "check": "If the vertex is wrong, write x² − 10x + 6 as (x − h)² + k. Find the axis and vertex.",
+    "help": "Half of −10 is −5. Add and subtract 25. The result is (x − 5)² − 19. The square is zero at x = 5, so the axis is x = 5 and the vertex is (5, −19).",
+    "entry": {
+      "prompt": "Rewrite q(x) = −x² + 8x − 7 in two ways. Use the forms to explain the zeros, axis and extreme value. An account has balance B(t) = 80(1.21)^(t/2) dollars after t years. Rewrite B with exponent t. Explain the yearly percent change.",
+      "solution": "Factor to get −(x − 1)(x − 7), so the zeros are 1 and 7. Completing the square gives −(x − 4)² + 9. The axis is x = 4. The maximum is 9 because the squared term is subtracted. Since √1.21 = 1.1, B(t) = 80(1.1)^t. Each year the balance increases by 10%."
+    },
+    "return": {
+      "prompt": "Use two equivalent forms of g(x) = x² + 6x + 5 to explain its zeros, axis and extreme value. A filter leaves M(t) = 45(0.64)^(t/2) grams after t hours. Write an equivalent formula with exponent t. Interpret the hourly percent change.",
+      "solution": "The factors (x + 1)(x + 5) give zeros −1 and −5. Add and subtract 9 to get (x + 3)² − 4. The axis is x = −3. The minimum is −4 because the square is nonnegative. Since √0.64 = 0.8, M(t) = 45(0.8)^t. The mass decreases by 20% each hour."
+    },
+    "confirmation": {
+      "prompt": "Rewrite p(x) = 2x² − 20x + 42 in two ways to explain the zeros, axis and extreme value. A culture has mass C(t) = 66(1.728)^(t/3) milligrams after t days. Rewrite the model with exponent t. Explain the percent change each day.",
+      "solution": "Factor out 2. Then 2(x − 3)(x − 7) gives zeros 3 and 7. Completing the square gives 2((x − 5)² − 4) = 2(x − 5)² − 8. The axis is x = 5. The minimum is −8 because the square has a positive coefficient. Since 1.2³ = 1.728, C(t) = 66(1.2)^t. The mass increases by 20% per day."
+    }
+  },
+  "F-IF.C.9": {
+    "title": "Compare two designs",
+    "lesson": "IM2 8.4",
+    "row": 641,
+    "criteria": "Require comparisons of the same two features in common units. Check that the student uses the quadratic shape and equal table values to locate the second vertex. The largest entry in a table need not be the maximum.",
+    "check": "A downward-opening parabola passes through (1, 6) and (7, 6). Where is its axis? Compare that location with the axis of y = 10 − (x − 5)².",
+    "help": "Points at equal heights lie equally far from the axis. Their midpoint has x = (1 + 7)/2 = 4. The second graph has axis x = 5. Its axis is one unit farther right.",
+    "entry": {
+      "prompt": "Two arches have downward-opening quadratic profiles. Both use the same horizontal origin. Heights and distances are in meters. Arch A has height 12x − 2x². For arch B, the table of (distance, height) pairs is (1, 3), (3, 11), (7, 3). Which peak is higher and by how much? Which peak lies farther right and by how much? Justify both comparisons.",
+      "solution": "A has height 18 − 2(x − 3)² and peak (3, 18). For B the equal heights give axis x = 4. Write B(x) = k + a(x − 4)². Then k + a = 11 and k + 9a = 3, so a = −1 and k = 12. A is 6 m higher. B peaks 1 m farther right."
+    },
+    "return": {
+      "prompt": "Two fountains produce downward-opening parabolic jets. Measure horizontal distance x and height in meters from the same origin. Jet A follows A(x) = 8x − x². The table for B gives (3, 2), (5, 18), (9, 2) as (distance, height). Compare the peak heights and their horizontal positions. State both differences and justify them.",
+      "solution": "A(x) = 16 − (x − 4)² has peak (4, 16). The equal heights on B give axis x = 6. In B(x) = k + a(x − 6)², k + a = 18 and k + 9a = 2. Therefore a = −2 and k = 20. B peaks 4 m higher and 2 m farther right than A."
+    },
+    "confirmation": {
+      "prompt": "Two tracks have downward-opening quadratic profiles. Use the same origin and meters for both axes. Track A has height A(x) = 10x − x². Track B has a table of (distance, height) pairs (0, 3), (2, 27), (6, 3). Which crest is higher? Which lies farther right? Find each difference and justify your conclusions.",
+      "solution": "A(x) = 25 − (x − 5)² has crest (5, 25). The equal heights on B give axis x = 3. In B(x) = k + a(x − 3)², k + a = 27 and k + 9a = 3. Hence a = −3 and k = 30. B is 5 m higher. A peaks 2 m farther right."
+    }
+  },
+  "F-TF.A.1": {
+    "title": "Measure a turn",
+    "lesson": "IM2 5.2",
+    "row": 589,
+    "criteria": "Require a link between the central angle and arc length on the unit circle. Check that the angle stays fixed when the radius changes. A degree conversion alone is insufficient.",
+    "check": "If the angle changes with the radius, compare a quarter turn on circles of radii 1 and 6. What are the arc lengths and the angle in radians?",
+    "help": "A quarter of 2πr is πr/2. The arc lengths are π/2 and 3π. Divide each length by its radius to get the same angle of π/2 radians.",
+    "entry": {
+      "prompt": "A point on a circle of radius 8 cm moves counterclockwise along a 6π cm arc. Sketch the turn on a unit circle. Label the arc length there. Explain why that length gives the radian measure. Find the arc length for the same turn at radius 12 cm.",
+      "solution": "Scale lengths by 1/8. The unit arc has length 6π/8 = 3π/4, or 3/8 of a full circle. The angle is 3π/4 radians because a radian spans one radius of arc. At radius 12 cm the length is 12(3π/4) = 9π cm."
+    },
+    "return": {
+      "prompt": "A marker travels 15π m counterclockwise around a circle of radius 9 m. Show this turn on a unit circle. Label the length of the traveled unit arc and explain its relation to the angle in radians. How far would a marker at radius 6 m travel in the same turn?",
+      "solution": "The traveled arc is 15π/(18π) = 5/6 of the circle. Scale by 1/9 to get unit arc length 5π/3. A radian spans an arc of one radius, so this length gives 5π/3 radians. The path at radius 6 m is 6(5π/3) = 10π m."
+    },
+    "confirmation": {
+      "prompt": "A disk turns counterclockwise. A dot 12 mm from its center travels 14π mm. Sketch this turn on a unit circle. Give the traveled unit arc length and use it to explain the radian measure. Find the distance traveled by a dot 18 mm from the center.",
+      "solution": "The arc covers 14π/(24π) = 7/12 of a circle. Dividing all lengths by 12 gives unit arc length 7π/6. This length counts the radii along the arc, so the angle is 7π/6 radians. The other dot travels 18(7π/6) = 21π mm."
+    }
+  },
+  "F-TF.A.2": {
+    "title": "Follow a point through several turns",
+    "lesson": "IM3 9.1",
+    "row": 837,
+    "criteria": "Check the direction, the terminal point and the coordinate meanings. Require a rule for every real input and an explanation of repetition. A special triangle alone is insufficient.",
+    "check": "If a sign is wrong, draw −π/2 from the positive x-axis. Give a positive coterminal angle and the terminal point on the unit circle.",
+    "help": "Turn clockwise by a quarter turn. The point is (0, −1). Add 2π to −π/2 to get 3π/2. Both angles end on the negative y-axis.",
+    "entry": {
+      "prompt": "A dial pointer starts at (1, 0) on the unit circle. Positive rotations go counterclockwise. Sketch a rotation of −13π/6 radians. Find the tip coordinates and the sine and cosine. Explain how to define both functions for every real angle. Why does the dial reading repeat after 2π radians?",
+      "solution": "Turn clockwise. Adding 2π gives −π/6. Its reference angle is π/6 in quadrant IV, so the tip is (√3/2, −1/2). Thus sine is −1/2 and cosine is √3/2. For any real angle, follow its signed unit arc from (1, 0). The x-coordinate gives cosine and the y-coordinate gives sine. One more full turn returns to that point."
+    },
+    "return": {
+      "prompt": "A light turns around a unit circle from (1, 0). Positive angles run counterclockwise. Sketch its rotation by 11π/4 radians. Give the coordinates, sine and cosine. Explain how the circle defines sine and cosine for all real angles. What happens to the coordinates after one more revolution? Why?",
+      "solution": "Turn counterclockwise. Subtract 2π to obtain 3π/4. The reference angle is π/4 in quadrant II, so the point is (−√2/2, √2/2). Sine is √2/2 and cosine is −√2/2. For any real input follow that signed arc from (1, 0), clockwise for a negative input. Read cosine from x and sine from y. A revolution adds 2π and leaves both coordinates unchanged."
+    },
+    "confirmation": {
+      "prompt": "A sensor rotates around a unit circle from (1, 0). Positive rotations go counterclockwise. Sketch the rotation −14π/3 radians. Give the final coordinates, sine and cosine. Explain how each real number determines these two values. Explain why adding 2π leaves the sensor at the same point.",
+      "solution": "Turn clockwise. Add 4π to obtain −2π/3. The reference angle is π/3 in quadrant III, so the point is (−1/2, −√3/2). Sine is −√3/2 and cosine is −1/2. Every real number gives a signed arc from (1, 0), including zero for no turn. The x-coordinate gives cosine and the y-coordinate gives sine. Adding 2π adds one full revolution."
+    }
+  },
+  "F-TF.B.5": {
+    "title": "Model repeated measurements",
+    "lesson": "IM3 9.3",
+    "row": 842,
+    "criteria": "Check the amplitude, midline, frequency with units and the starting position or direction. Accept any equivalent sinusoidal model. Check that the model predicts the requested value.",
+    "check": "If the frequency is wrong, a fan turns 3 times in 12 seconds. Find the period and the angle in radians through which it turns in one second.",
+    "help": "One turn takes 12/3 = 4 seconds. A full turn is 2π radians, so the fan turns through 2π/4 = π/2 radians in one second.",
+    "entry": {
+      "prompt": "A buoy moves sinusoidally from 1 m to 5 m above a sensor. It completes 3 cycles per minute. At t = 0 it crosses its midline going up. Choose a function for height in meters at t seconds. Explain the amplitude, midline, frequency and starting direction. Predict the height after 15 seconds.",
+      "solution": "The amplitude is (5 − 1)/2 = 2 m and the midline is 3 m. The frequency is 3/60 = 1/20 cycle per second. A rising sine with period 20 s gives h(t) = 3 + 2 sin(πt/10). At t = 15, sin(3π/2) = −1, so the height is 1 m."
+    },
+    "return": {
+      "prompt": "A rotating sign has a light that moves sinusoidally between 2 m and 12 m above the ground. It completes 5 cycles per minute. The light starts at its lowest point. Model its height in meters at t seconds. Explain the amplitude, midline, frequency and starting value. Find the height at 4 seconds.",
+      "solution": "The amplitude is (12 − 2)/2 = 5 m and the midline is 7 m. The frequency is 5/60 = 1/12 cycle per second. A negative cosine starts at the minimum. The period is 12 s, so h(t) = 7 − 5 cos(πt/6). At t = 4, cos(2π/3) = −1/2. The height is 9.5 m."
+    },
+    "confirmation": {
+      "prompt": "A piston moves sinusoidally between 4 cm and 16 cm above a base. It completes 10 cycles per minute. It starts on the midline and moves down. Choose a function for height in centimeters at t seconds. Explain the amplitude, midline, frequency and initial direction. Find the height after 5 seconds.",
+      "solution": "The amplitude is (16 − 4)/2 = 6 cm and the midline is 10 cm. The frequency is 10/60 = 1/6 cycle per second. A falling sine with period 6 s gives h(t) = 10 − 6 sin(πt/3). At t = 5, sin(5π/3) = −√3/2, so the height is 10 + 3√3 cm."
+    }
+  },
+  "G-GMD.B.4": {
+    "title": "Sections and rotations",
+    "lesson": "IM2 6.5",
+    "row": 612,
+    "criteria": "Check the filled section and the dimensions separately. Ask the student to show what stays fixed during the rotation. A correct solid name alone gives limited evidence.",
+    "check": "A plane cuts a solid ball through its center. What is the section? Rotate a filled rectangle 2 cm by 5 cm about a 2 cm edge. What solid forms?",
+    "help": "The section is a disk with a circular boundary. The fixed edge gives the cylinder height of 2 cm. The other edge sweeps a disk of radius 5 cm.",
+    "entry": {
+      "prompt": "Sketch the section of a solid right circular cylinder cut by a plane through its axis. Label its dimensions if the radius is 3 cm and the height is 8 cm. Rotate a filled right triangle with legs 3 cm and 8 cm about the 8 cm leg. Name the solid and its dimensions.",
+      "solution": "Rectangle, 6 cm by 8 cm. The rotation gives a cone of radius 3 cm and height 8 cm."
+    },
+    "return": {
+      "prompt": "Slice a solid sphere of radius 5 cm through its center. Sketch the section and give its radius. Rotate a filled 4 cm by 7 cm rectangle about a 7 cm edge. Name and label the solid.",
+      "solution": "Disk of radius 5 cm. The rotation gives a cylinder of radius 4 cm and height 7 cm."
+    },
+    "confirmation": {
+      "prompt": "A solid right circular cone has height 12 cm and base radius 5 cm. A plane cuts it through its axis. Sketch and label the section. Rotate a filled semicircle of radius 4 cm about its diameter. Name the solid and give its radius and diameter.",
+      "solution": "The plane contains a base diameter. The section is a filled isosceles triangle with base 10 cm, height 12 cm and sides 13 cm. Rotating the semicircle fills a ball of radius 4 cm. Its diameter is 8 cm."
+    }
+  },
+  "G-MG.A.1": {
+    "title": "A solid model for a real object",
+    "lesson": "IM2 6.6",
+    "row": 614,
+    "criteria": "Check the choice of solid, the use of the measurements and a realistic limit. Accept other models if the student explains the assumptions and uses consistent units.",
+    "check": "A straight jar is round inside. It measures 10 cm across inside and 6 cm deep. What capacity does a cylinder predict?",
+    "help": "The inside radius is half the width, or 5 cm. Multiply the base area by the depth. The capacity is 25π × 6 = 150π cm³ if the inside width stays constant.",
+    "entry": {
+      "prompt": "A straight log is 3 m long. Its nearly circular ends are about 0.4 m across. Choose a solid to estimate the wood volume. Explain your choice. Give the estimate and one limit.",
+      "solution": "A cylinder matches the nearly circular sections and straight length. Estimate π(0.2)²(3)=0.12π m³. Taper can change the volume."
+    },
+    "return": {
+      "prompt": "A straight trough has a nearly semicircular inside profile, 1 m across. Its usable length is 4 m. Model its capacity when full. Explain one source of error.",
+      "solution": "Model the interior as half a cylinder. Its capacity is ½π(0.5)²(4)=0.5π m³. A flat bottom or changing profile affects the estimate. Accept a justified alternative in either task."
+    },
+    "confirmation": {
+      "prompt": "A grain hopper has a nearly circular top opening 3 m across. Its straight walls slope to a point 2 m directly below the center. Choose a model and estimate the volume it holds when full. Explain the choice and one source of error.",
+      "solution": "A right circular cone fits the circular opening and the taper to a point. The radius is 1.5 m. The volume is π(1.5)²(2)/3 = 1.5π m³. A flat outlet at the bottom could reduce the usable capacity."
+    }
+  },
+  "G-MG.A.2": {
+    "title": "Density in two and three dimensions",
+    "lesson": "IM2 6.9",
+    "row": 619,
+    "criteria": "Check both rates, their units and the assumptions. Distinguish finding a unit rate from choosing whether to multiply or divide by that rate.",
+    "check": "A plot of 6 m² has 30 plants. A sample of 8 cm³ has mass 48 g. Find the count in 4 m² and the mass of 4 cm³ at the same densities.",
+    "help": "Divide each quantity by its area or volume to find the rates. The rates are 5 plants/m² and 6 g/cm³. Multiply by 4 m² or 4 cm³ to get 20 plants and 24 g.",
+    "entry": {
+      "prompt": "A 3 km² park contains 450 trees. Use its mean density to estimate a count in 0.8 km². An 80 cm³ sample has mass 200 g. Estimate the mass of 12 cm³ of the same material. State your assumptions.",
+      "solution": "150 trees/km² gives about 120 trees if the chosen area has similar density. A density of 2.5 g/cm³ gives 30 g if the material is uniform."
+    },
+    "return": {
+      "prompt": "A 4 m² sample contains 96 seedlings. Estimate the count in 7 m². A 50 cm³ sample has mass 135 g. Estimate the volume of 81 g. Explain when each rate applies.",
+      "solution": "24 seedlings/m² gives about 168 seedlings under similar growing conditions and density. A density of 2.7 g/cm³ gives 30 cm³ for the same uniform material."
+    },
+    "confirmation": {
+      "prompt": "A nesting site contains 180 nests in 12 hectares. What area would hold 75 nests at this density? A sample of 24 cm³ has mass 42 g. Estimate the mass of 40 cm³. Explain when each estimate is reasonable.",
+      "solution": "The density is 180 ÷ 12 = 15 nests per hectare. At similar nesting density, 75 ÷ 15 = 5 hectares. The sample density is 42 ÷ 24 = 1.75 g/cm³. For the same uniform material, 40 × 1.75 = 70 g."
+    }
+  },
+  "G-MG.A.3": {
+    "title": "Design with edge clearance",
+    "lesson": "IM2 1.2",
+    "row": 528,
+    "criteria": "Check the construction of the center, its perpendicular distance to each edge and the final clearance. Require a design decision with a calculation.",
+    "check": "A triangle has sides 12, 16 and 20 cm. Find the point equally far from the three sides inside the triangle. Can a circular opening with radius 3.5 cm leave 0.6 cm at every edge?",
+    "help": "The internal angle bisectors meet at the incenter. The right triangle has area 96 cm². Splitting it into three triangles gives 96 = ½(12 + 16 + 20)r. The inradius is 4 cm. Only 0.5 cm remains, so the design fails.",
+    "entry": {
+      "prompt": "A triangular sign has side lengths 6, 8 and 10 cm. Place the center of a circular opening equally far from its three edges. Can a radius of 1.5 cm leave at least 0.4 cm of material at every edge? Show the center and justify the clearance.",
+      "solution": "Use the intersection of two internal angle bisectors. Its perpendicular distance to each side is the inradius r. The three triangles with this center as a vertex give 24=½(6+8+10)r. Thus r=2 cm. Clearance is 0.5 cm, which meets the requirement."
+    },
+    "return": {
+      "prompt": "A triangular plate has sides 8, 15 and 17 cm. A circular opening needs at least 0.3 cm of material at each edge. Locate the center at equal distances from the edges. Choose the largest acceptable radius from 2.6 and 2.8 cm. Justify the design.",
+      "solution": "Use the incenter again. Since 8²+15²=17², the area is 8(15)/2=60 cm². Thus 60=½(8+15+17)r gives r=3 cm. The 2.6 cm radius leaves 0.4 cm. The 2.8 cm radius leaves only 0.2 cm."
+    },
+    "confirmation": {
+      "prompt": "A triangular panel has sides 10, 24 and 26 cm. The center of a circular opening must be inside and equally far from the three sides. Draw the center. Specify the greatest opening diameter that leaves at least 0.7 cm of material at every edge. Justify the design.",
+      "solution": "Mark the intersection of two internal angle bisectors. The sides satisfy 10² + 24² = 26². The area is 120 cm². With perpendicular distance r to each side, 120 = ½(10 + 24 + 26)r, so r = 4 cm. The radius can be at most 3.3 cm. A diameter of 6.6 cm leaves exactly 0.7 cm."
+    }
+  },
+  "S-IC.A.1": {
+    "title": "From a sample to a population",
+    "lesson": "IM1 9.3",
+    "row": 347,
+    "criteria": "Require the target population, its unknown parameter and the sample statistic. Check why random selection supports the estimate, why the estimate can vary and which group the other sample could miss.",
+    "check": "A gym polls only members who arrive before 8 a.m. Whose views could the poll miss? How could you give every member a chance of selection?",
+    "help": "People who always visit later cannot enter this sample. Use the full membership list. Give each member a different number. Draw distinct numbers at random with equal chances.",
+    "entry": {
+      "prompt": "A farm draws 80 distinct tree numbers at random from its full list of 2,000 trees. Of those trees, 18 bear fruit. Define the population and parameter. Estimate the parameter and the total number of trees bearing fruit. Why can a second random sample give a different result? Explain why sampling only trees beside a water channel could change the inference.",
+      "solution": "The population is all 2,000 trees. The parameter is the fraction bearing fruit. The sample fraction is 18/80 = 0.225. Estimate 0.225 × 2,000 = 450 trees. Every tree had a chance to enter the sample. Chance can change the mix of fruiting trees. The channel sample omits distant trees, whose water supply and fruit production may differ."
+    },
+    "return": {
+      "prompt": "From all 1,200 parcels shipped yesterday, a courier takes a simple random sample of 60. Their total mass is 144 kg. Identify the population and the unknown mean. Estimate that mean and the total mass of the shipment. Why might a repeat sample change the estimate? Would using only parcels from the small-item chute support the same inference?",
+      "solution": "The population is the 1,200 parcels. The parameter is their mean mass. Estimate it by 144/60 = 2.4 kg per parcel. Estimate the total by 1,200 × 2.4 = 2,880 kg. Random selection includes all sizes in the sampling frame. A different draw can contain more heavy parcels. The chute excludes large parcels, which may be heavier."
+    },
+    "confirmation": {
+      "prompt": "A library checks 75 books from a simple random sample of all 9,000 books in its collection. Twelve need repairs. State the population and the parameter of interest. Estimate the proportion and count that need repairs. Explain why another random draw may differ. What could go wrong if staff checked only books returned today?",
+      "solution": "For all 9,000 books, the unknown parameter is the proportion that need repair. The sample gives 12/75 = 0.16. Estimate 0.16 × 9,000 = 1,440 books. Every book was eligible. Another draw can include a different mix of worn books. Today's returns omit books that rarely circulate. Wear can depend on how often a book circulates."
+    }
+  },
+  "S-IC.B.3": {
+    "title": "How a study supports a claim",
+    "lesson": "IM3 8.1",
+    "row": 826,
+    "criteria": "Require the purpose and design of each study. Distinguish random selection from random assignment. Check the population for each inference, one plausible confounder and the limits of a causal claim.",
+    "check": "A researcher records whether plants in existing gardens receive compost. Another researcher flips a coin for each plot to decide whether to add compost. Which researcher assigns a treatment?",
+    "help": "The first records existing practice. The second uses chance to assign compost or no compost. A random choice of gardens to visit would change the sample without assigning compost.",
+    "entry": {
+      "prompt": "A club studies garden mulch. A asks a random sample of members which mulch they prefer. B randomly selects member gardens and compares yields under mulches the owners chose. C randomly assigns two mulches to equal groups of volunteer plots and measures yields. Classify each study. State its purpose, the role of chance and the claim it can support. Give a possible confounder in B. Can C establish the effect for all gardens?",
+      "solution": "A is a sample survey. Random selection supports an estimate of member preferences. B is observational. Random selection supports an association in member gardens. Soil quality could affect both choice and yield. C is an experiment. Random assignment supports a causal comparison of yields on the participating plots under comparable conditions. Volunteers may differ from other gardeners."
+    },
+    "return": {
+      "prompt": "A factory studies packing methods. A randomly assigns volunteer packers to two training methods and measures errors. B asks randomly selected packers which method they prefer. C randomly selects shifts and compares errors for methods the supervisors chose. Identify each design and purpose. Explain what chance controls and what each study can show. Give a possible confounder in C. Can A alone justify a claim about every packer?",
+      "solution": "A is an experiment. Random assignment permits a causal comparison of errors for participating packers under comparable conditions. Volunteers may differ from other packers. B is a sample survey. Random selection supports an estimate of preferences among factory packers. C is observational. Randomly selected shifts support a shift-level association. The workload may influence both method choice and errors."
+    },
+    "confirmation": {
+      "prompt": "A museum studies audio guides. A randomly samples visitors and compares visit lengths for people who chose a guide and people who did not. B randomly assigns consenting volunteers to use a guide or no guide and times their visits. C asks a random sample of visitors whether they want more guides. Give each design, purpose and role of chance. Which conclusions follow? Name a confounder in A and a limit on generalizing B.",
+      "solution": "A is observational. Random selection supports an association among visitors. Interest in the exhibits can influence guide use and time spent. B is an experiment. Random assignment supports a causal comparison of visit lengths for the volunteers under comparable conditions. Volunteers may differ from other visitors. C is a sample survey. Random selection supports an estimate of visitor demand."
+    }
+  },
+  "S-IC.B.4": {
+    "title": "How precise is a survey estimate?",
+    "lesson": "IM3 8.5",
+    "row": 836,
+    "criteria": "Require a population estimate, a sampling model with the original sample size and a margin derived from the simulation. Check the conversion from counts to percentage points. Sampling variation excludes bias from a missing group.",
+    "check": "Of 40 surveyed households, 14 agree. What proportion agrees? How far is a simulated count of 18 from 14 as a share of the sample?",
+    "help": "Use the sample size in both calculations. The estimate is 14/40 = 35%. The absolute difference is 4/40 = 0.10, or 10 percentage points. In a simulation, repeat the same number of draws per sample.",
+    "entry": {
+      "prompt": "In a simple random survey of 100 households in a large city, 35 favor a new park. Estimate the city proportion. Describe how to simulate 1,000 samples of size 100 using this estimate. In one simulation the absolute difference from 35 yes votes was at most 8 in 940 samples and at most 9 in 961. Find the smallest count margin covering at least 95% of samples. Give the margin in percentage points, an approximate interval and one limitation.",
+      "solution": "Estimate 35/100 = 35%. For each sample draw 100 independent random integers from 1 to 100. Count 1 through 35 as yes. Record the absolute gap from 35 and repeat for 1,000 samples. The target is 950. Since 940 < 950 ≤ 961, use 9 votes. The margin is 9/100 = 9 percentage points. The interval is 26% to 44%. The model uses an estimated probability and cannot correct nonresponse bias."
+    },
+    "return": {
+      "prompt": "A random survey of 200 members of a large association finds 120 in favor of evening meetings. Estimate the member proportion. Specify a model for 1,000 random samples of 200. A simulation has 932 samples within 12 votes of 120 and 950 within 13 votes, including the boundaries. Find the smallest vote margin covering at least 95%. Convert to percentage points and give the approximate interval. What uncertainty does this model omit?",
+      "solution": "Estimate 120/200 = 60%. In each sample draw 200 independent random digits from 0 to 9. Count 0 through 5 as yes. Record the absolute gap from 120. Repeat for 1,000 samples. A margin of 12 covers only 932. A margin of 13 covers 950. The margin is 13/200 = 6.5 percentage points. The interval is 53.5% to 66.5%. This model does not measure errors from leading questions."
+    },
+    "confirmation": {
+      "prompt": "A simple random sample of 50 subscribers to a large magazine yields 20 requests for a print edition. Estimate the population proportion. Explain how to simulate 1,000 samples of size 50. In a simulation the absolute gap from 20 requests was at most 6 in 928 samples and at most 7 in 964. Find the smallest count margin that covers at least 95%. Report the margin in percentage points, an approximate interval and one limit of the simulation.",
+      "solution": "Estimate 20/50 = 40%. For each sample generate 50 independent random integers from 1 to 5. Count 1 or 2 as a request. Record the absolute difference from 20. Repeat for 1,000 samples. Since 928 < 950 ≤ 964, use 7 requests. The margin is 7/50 = 14 percentage points. The interval is 26% to 54%. The model treats 40% as the sampling probability. The true proportion is unknown."
+    }
+  },
+  "S-IC.B.5": {
+    "title": "Compare two treatments",
+    "lesson": "IM3 8.2",
+    "row": 830,
+    "criteria": "Require both means, the signed difference and a simulation under no treatment effect. Keep group sizes fixed. Count ties and both directions. Use the stated decision rule. Check that the conclusion respects the experimental conditions and the selection of units.",
+    "check": "In 100 random reassignments, 4 absolute mean gaps exceed the observed gap and 3 equal it. What fraction are at least as large? Why use absolute gaps?",
+    "help": "Include ties. The fraction is (4 + 3)/100 = 0.07. Absolute gaps count differences in either direction. Under no effect, keep each outcome fixed and randomly reassign the treatment labels.",
+    "entry": {
+      "prompt": "A grower randomly assigns 12 seedlings to two lights, six per light. Growth in cm under A is 18, 21, 22, 20, 19, 20. Under B it is 14, 17, 16, 18, 13, 12. Find mean A minus mean B. Describe one random reassignment under no effect. In 1,000 reassignments the absolute mean gap d was below 4 in 967, 4 ≤ d < 5 in 29, and at least 5 in 4. Estimate the fraction at least as extreme as observed. Use a two-sided 5% cutoff and interpret the result.",
+      "solution": "A averages 120/6 = 20 cm. B averages 90/6 = 15 cm. The difference is +5 cm. Under no effect, shuffle all 12 outcome cards, deal six per light and recompute the absolute mean gap. Only 4/1,000 = 0.4% reach 5 cm. This is below 5%. The result supports greater mean growth under A for these experimental conditions."
+    },
+    "return": {
+      "prompt": "A lab randomly assigns 12 tiles to two coatings in equal groups. Drying times in minutes for A are 10, 14, 12, 15, 9, 12. For B they are 8, 12, 9, 14, 11, 12. Compute mean A minus mean B. Describe how to simulate no effect. In 1,000 reassignments the absolute mean gap was below 1 minute in 475, exactly 1 in 159, and above 1 in 366. Estimate the two-sided tail fraction. Is the difference significant at 5%? Explain what the result means.",
+      "solution": "Means are 72/6 = 12 and 66/6 = 11 minutes. A is 1 minute slower on average. Under no effect, randomly choose six of the 12 fixed times without replacement for A and give B the rest. Recompute the absolute mean gap. Repeat. The fraction reaching 1 is (159 + 366)/1,000 = 52.5%. It exceeds 5%. The difference is consistent with chance. This does not establish equal drying times."
+    },
+    "confirmation": {
+      "prompt": "A technician randomly assigns 12 filters to two cleaning methods, six to each. Residue in mg for A is 14, 11, 13, 12, 11, 11. For B it is 18, 15, 17, 13, 14, 19. Calculate mean A minus mean B. Explain a randomization model for no effect. Of 1,000 simulated absolute mean gaps, 920 were below 3 mg, 66 were from 3 up to but excluding 4, 13 equaled 4 and 1 exceeded 4. Estimate the two-sided tail fraction. Decide significance at 5% and interpret the direction.",
+      "solution": "A averages 72/6 = 12 mg. B averages 96/6 = 16 mg. The difference is −4 mg. Under no effect, shuffle six A and six B labels among the fixed outcomes and recompute the absolute mean gap. Repeat. A gap of at least 4 occurs in (13 + 1)/1,000 = 1.4%. This is below 5%. The experiment supports less mean residue with A under these conditions."
+    }
+  }
+}
