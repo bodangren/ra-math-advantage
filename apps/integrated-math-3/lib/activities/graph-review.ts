@@ -1,3 +1,4 @@
+import { ratioField } from "./step-check";
 const inverseRetry = {
   title: "Find time in another exponential model",
   prompt:
@@ -38,11 +39,11 @@ const reciprocalRetry = {
     ],
     ["Range", "All real y except 1", ["All real y except −2", "All real y", "All real y except 1"]],
     ["x-intercept x-coordinate", 1],
-    ["y-intercept y-coordinate", -1 / 2],
+    ratioField("y-intercept y-coordinate", -1, 2),
     ["Plotted y-coordinate at x = −5", 2],
     ["Plotted y-coordinate at x = −3", 4],
     ["Plotted y-coordinate at x = −1", -2],
-    ["Plotted y-coordinate at x = 0", -1 / 2],
+    ratioField("Plotted y-coordinate at x = 0", -1, 2),
   ],
   hint: "Draw the lines x = h and y = k. Use the denominator to check which side each x-coordinate is on.",
   feedback:
@@ -82,10 +83,10 @@ const triangleLengthsRetry = {
     "The hypotenuse of a right triangle is 10 units long. The leg opposite the acute angle θ is 4 units long. Find the adjacent leg. Then give all six trigonometric ratios for θ. Use exact values.",
   fields: [
     ["Adjacent leg (units)", "2√21", ["2√29", "2√21", "4√21"]],
-    ["Sine", 2 / 5],
+    ratioField("Sine", 2, 5),
     ["Cosine", "√21/5", ["5/√21", "2/5", "√21/5"]],
     ["Tangent", "2/√21", ["2/√21", "√21/2", "√21/5"]],
-    ["Cosecant", 5 / 2],
+    ratioField("Cosecant", 5, 2),
     ["Secant", "5/√21", ["√21/5", "5/2", "5/√21"]],
     ["Cotangent", "√21/2", ["√21/2", "2/√21", "5/√21"]],
   ],
@@ -102,7 +103,7 @@ const triangleRatioRetry = {
     ["Adjacent leg (units)", "2√10", ["√58", "2√10", "4√10"]],
     ["Cosine", "2√10/7", ["7/(2√10)", "3/7", "2√10/7"]],
     ["Tangent", "3/(2√10)", ["2√10/3", "3/(2√10)", "3/7"]],
-    ["Cosecant", 7 / 3],
+    ratioField("Cosecant", 7, 3),
     ["Secant", "7/(2√10)", ["2√10/7", "7/3", "7/(2√10)"]],
     ["Cotangent", "2√10/3", ["2√10/3", "3/(2√10)", "7/(2√10)"]],
   ],
@@ -110,11 +111,6 @@ const triangleRatioRetry = {
   feedback:
     "The opposite leg is 3. The adjacent leg is 2√10. Keep the same reference angle for each ratio.",
 } as const;
-
-// Accept equivalent numeric answers. Show teachers the exact fraction.
-function ratioField(label: string, numerator: number, denominator: number) {
-  return [label, numerator / denominator, undefined, `${numerator}/${denominator}`] as const;
-}
 
 const cosineCheck = {
   earlierLesson: "IM2 Lesson 4.5",
@@ -145,7 +141,7 @@ const cosecantCheck = {
   teacher: "Check whether the student reverses the sine ratio.",
   title: "Find cosecant from sine",
   prompt: "For an acute angle θ, sin θ = 7/25. Find csc θ as a fraction.",
-  fields: [["Cosecant", 25 / 7]],
+  fields: [ratioField("Cosecant", 25, 7)],
   hint: "Use the reciprocal of sine.",
 } as const;
 
@@ -153,7 +149,7 @@ const secantCheck = {
   teacher: "Check whether the student uses the reciprocal of cosine.",
   title: "Find secant from cosine",
   prompt: "For an acute angle θ, cos θ = 15/17. Find sec θ as a fraction.",
-  fields: [["Secant", 17 / 15]],
+  fields: [ratioField("Secant", 17, 15)],
   hint: "Divide 1 by 15/17.",
 } as const;
 
@@ -161,7 +157,7 @@ const cotangentCheck = {
   teacher: "Check whether the student reverses the tangent ratio.",
   title: "Find cotangent from tangent",
   prompt: "For an acute angle θ, tan θ = 20/21. Find cot θ as a fraction.",
-  fields: [["Cotangent", 21 / 20]],
+  fields: [ratioField("Cotangent", 21, 20)],
   hint: "Use the reciprocal of tangent.",
 } as const;
 
@@ -282,7 +278,7 @@ export const graphChecks = {
     teacher: "Check the zero of the output. Keep denominator restrictions separate.",
     title: "Find the x-intercept",
     prompt: "Find the x-intercept of f(x) = −3/x + 6. Give its x-coordinate as a fraction.",
-    fields: [["x-coordinate", 1 / 2]],
+    fields: [ratioField("x-coordinate", 1, 2)],
     hint: "Set f(x) to zero and solve. Check that x is in the domain.",
     retry: reciprocalRetry,
   },

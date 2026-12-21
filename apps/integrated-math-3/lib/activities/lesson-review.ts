@@ -1,3 +1,4 @@
+import { ratioField } from "./step-check";
 import { functionChecks } from "./function-review";
 import { graphChecks } from "./graph-review";
 import { polynomialChecks } from "./polynomial-review";
@@ -164,17 +165,14 @@ export const reviewChecks = {
     teacher: "Ask the student to divide −b by 2a. Check the sign and the reduced fraction.",
     title: "Divide the first term",
     prompt: "The formula gives −b = −14 and 2a = 8. Find p = (−b)/(2a).",
-    fields: [["Value of p", -7 / 4]],
+    fields: [ratioField("Value of p", -7, 4)],
     hint: "Divide the signed numerator by the denominator. Reduce the fraction.",
   },
   rootCoefficients: {
     teacher: "Ask the student to divide the radical coefficient by 2a and use both signs.",
     title: "Check both coefficients",
     prompt: "Write (10 ± 6√5)/8 as p + k√5. Find both values of k.",
-    fields: [
-      ["Positive k", 3 / 4],
-      ["Negative k", -3 / 4],
-    ],
+    fields: [ratioField("Positive k", 3, 4), ratioField("Negative k", -3, 4)],
     hint: "Divide 6 by 8. Use opposite signs for the two coefficients.",
   },
   realCount: {

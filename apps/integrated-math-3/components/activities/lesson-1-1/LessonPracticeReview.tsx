@@ -1,5 +1,6 @@
+import { ratioField } from "@/lib/activities/step-check";
 import { reviewChecks, extrema, rootTypes } from "@/lib/activities/lesson-review";
-import { useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { lesson11NumericInput } from "@/lib/activities/lesson-1-1-practice";
 import type { LessonPracticeReceipt } from "@/lib/activities/submission";
 
@@ -29,9 +30,9 @@ const realRetry = {
     ["Value of 2a", 4],
     ["Factor m", 2],
     ["Radicand r", 19],
-    ["Value of p", 3 / 2],
-    ["Positive k", 1 / 2],
-    ["Negative k", -1 / 2],
+    ratioField("Value of p", 3, 2),
+    ratioField("Positive k", 1, 2),
+    ratioField("Negative k", -1, 2),
   ],
   hint: "Use D = (−6)² − 4(2)(−5). Remove the largest square factor. Divide both −b and ±m by 2a.",
   feedback: "Both roots are correct. The solutions are 3/2 ± √19/2.",
@@ -47,9 +48,9 @@ const nonrealRetry = {
     ["Value of 2a", 8],
     ["Factor m", 2],
     ["Radicand r", 11],
-    ["Value of p", -3 / 4],
-    ["Positive k", 1 / 4],
-    ["Negative k", -1 / 4],
+    ratioField("Value of p", -3, 4),
+    ratioField("Positive k", 1, 4),
+    ratioField("Negative k", -1, 4),
   ],
   hint: "Use D = 6² − 4(4)(5). Write √D as i√(−D). Divide both −b and ±m by 2a.",
   feedback: "Both roots are correct. The solutions are −3/4 ± i√11/4.",
@@ -74,10 +75,7 @@ const squareRetry = {
 const trinomialRetry = {
   title: "Complete another trinomial",
   prompt: "Find p and c so that x² − 13x + c = (x + p)². Use exact fractions.",
-  fields: [
-    ["Signed term p", -13 / 2],
-    ["Value of c", 169 / 4],
-  ],
+  fields: [ratioField("Signed term p", -13, 2), ratioField("Value of c", 169, 4)],
   hint: "Expand the square. Match 2p to the coefficient of x. Then square p.",
   feedback: "Correct. x² − 13x + 169/4 = (x − 13/2)².",
 } as const;
@@ -104,13 +102,13 @@ const fractionRetry = {
   prompt:
     "Solve 6x² − 5x − 4 = 0. Divide by 6 first. Then move the constant. Write the result as (x + p)² = q after you complete the square. Use exact fractions.",
   fields: [
-    ["New coefficient of x", -5 / 6],
-    ["New constant", -2 / 3],
-    ["Signed term p", -5 / 12],
-    ["Number added to both sides", 25 / 144],
-    ["Right side of the squared equation", 121 / 144],
-    ["Smaller root", -1 / 2],
-    ["Larger root", 4 / 3],
+    ratioField("New coefficient of x", -5, 6),
+    ratioField("New constant", -2, 3),
+    ratioField("Signed term p", -5, 12),
+    ratioField("Number added to both sides", 25, 144),
+    ratioField("Right side of the squared equation", 121, 144),
+    ratioField("Smaller root", -1, 2),
+    ratioField("Larger root", 4, 3),
     ["Original left side at the smaller root", 0],
     ["Original left side at the larger root", 0],
   ],
@@ -162,7 +160,22 @@ export function LessonPracticeReview({
     step === "constant" && retry !== squareRetry ? "half" : "check",
   );
   const [values, setValues] = useState<Record<string, string>>({});
-  const [hint, setHint] = useState("");
+  const helpId = useId();
+  const panel = useRef<HTMLElement>(null);
+  const previousStage = useRef(stage);
+  const [miss, setMiss] = useState<{
+    index: number;
+    first?: string | number;
+    show: boolean;
+    invalid: boolean;
+  }>();
+  useEffect(() => {
+    if (miss || previousStage.current !== stage) {
+      const fields = panel.current?.querySelectorAll<HTMLElement>("input, select");
+      fields?.[miss?.index ?? 0]?.focus();
+    }
+    previousStage.current = stage;
+  }, [miss, stage]);
   const task = stage === "half" ? reviewChecks.half : stage === "check" ? probe : retry;
   const prompt =
     nonreal && stage === "check" && step === "radical"
@@ -174,22 +187,42 @@ export function LessonPracticeReview({
 
   function check() {
     if (!complete) return;
-    const missed = task.fields.find(([label, answer]) =>
-      typeof answer === "number"
-        ? lesson11NumericInput(values[label]) !== answer
-        : values[label] !== answer,
-    );
-    if (missed) {
-      setHint("firstHint" in task && missed === task.fields[0] ? task.firstHint : task.hint);
+    for (const [index, [label, answer]] of task.fields.entries()) {
+      const value =
+        typeof answer === "number" ? lesson11NumericInput(values[label]) : values[label];
+      if (value === answer) continue;
+      const invalid = Number.isNaN(value);
+      const previous = miss?.index === index ? miss : undefined;
+      // A double click or an equivalent fraction is still the same attempt.
+      const first = previous?.first ?? (invalid ? undefined : value);
+      const show = !!previous?.show || (!invalid && first !== value);
+      setMiss({ index, first, show, invalid });
       return;
     }
     setStage(stage === "half" ? "check" : stage === "check" ? "retry" : "done");
     setValues({});
-    setHint("");
+    setMiss(undefined);
+  }
+
+  function feedback() {
+    if (!miss) return;
+    const [label, answer, , exact] = task.fields[miss.index];
+    if (miss.invalid) return `${label}. Enter a number or a fraction.`;
+    const hint = "firstHint" in task && miss.index === 0 ? task.firstHint : task.hint;
+    if (!miss.show) return `${label}. ${hint}`;
+    if (task === reviewChecks.half) return "Divide the signed coefficient by 2. −10 ÷ 2 = −5.";
+    if (task === reviewChecks.constant)
+      return "Square half the coefficient. −10 ÷ 2 = −5. Then (−5)² = 25. Expand (x − 5)² to check.";
+    if (task === reviewChecks.imaginary) {
+      if (miss.index === 0) return "IM3 Lesson 1.3. By definition, i² = −1. Check the sign.";
+      if (miss.index === 1) return "The largest square factor of 12 is 4. Use √4 = 2 for k.";
+      return "Divide out the square factor. The remaining radicand is 12 ÷ 4 = 3.";
+    }
+    return `${hint} ${label} → ${exact ?? String(answer).replace(/^-/, "−")}.`;
   }
 
   return (
-    <section className="space-y-3 rounded-lg border p-4" aria-label="Extra practice">
+    <section ref={panel} className="space-y-3 rounded-lg border p-4" aria-label="Extra practice">
       <p className="text-sm text-muted-foreground">Extra practice does not change your score.</p>
       <h3 className="font-semibold" aria-live="polite">
         {stage === "done" ? retry.feedback : task.title}
@@ -203,13 +236,14 @@ export function LessonPracticeReview({
             <p className="text-sm text-muted-foreground">{task.earlierLesson}</p>
           )}
           <p>{prompt}</p>
-          {task.fields.map(([label, , options]) => (
+          {task.fields.map(([label, , options], index) => (
             <label key={label} className="block">
               {label}
               {options ? (
                 <select
                   aria-label={label}
                   className="mt-1 block w-full max-w-xs rounded-md border bg-background p-2"
+                  aria-describedby={miss?.index === index ? helpId : undefined}
                   value={values[label] ?? ""}
                   onChange={(event) => setValues({ ...values, [label]: event.target.value })}
                 >
@@ -221,6 +255,7 @@ export function LessonPracticeReview({
               ) : (
                 <input
                   className="mt-1 block w-full max-w-xs rounded-md border bg-background p-2"
+                  aria-describedby={miss?.index === index ? helpId : undefined}
                   value={values[label] ?? ""}
                   onChange={(event) => setValues({ ...values, [label]: event.target.value })}
                   onKeyDown={(event) => {
@@ -241,7 +276,11 @@ export function LessonPracticeReview({
           >
             {stage === "retry" ? "Check solution" : "Check step"}
           </button>
-          {hint && <p role="status">{hint}</p>}
+          {miss && (
+            <p id={helpId} role="status">
+              {feedback()}
+            </p>
+          )}
         </>
       )}
     </section>

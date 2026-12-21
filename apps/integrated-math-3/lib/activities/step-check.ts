@@ -7,3 +7,13 @@ export type StepCheck = readonly [
   hint: string,
   explanation: string,
 ];
+
+// Accept equivalent numeric answers. Show the exact fraction in feedback.
+export function ratioField(label: string, numerator: number, denominator: number) {
+  return [
+    label,
+    numerator / denominator,
+    undefined,
+    `${numerator}/${denominator}`.replace(/^-/, "−"),
+  ] as const;
+}

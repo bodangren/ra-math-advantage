@@ -177,9 +177,23 @@ describe("lesson practice receipt", () => {
     fireEvent.change(input, { target: { value: "5" } });
     fireEvent.click(check);
     expect(screen.getByText(/Square half/)).toBeVisible();
+    expect(input).toHaveFocus();
+    expect(input).toHaveAccessibleDescription(/Square half/);
+    const practice = within(screen.getByRole("region", { name: "Extra practice" }));
+    for (const value of ["5", "10/2", "1/0"]) {
+      fireEvent.change(input, { target: { value } });
+      fireEvent.click(check);
+      expect(practice.queryByText(/25/)).toBeNull();
+    }
+    expect(practice.getByRole("status")).toHaveTextContent("Enter a number or a fraction.");
+    fireEvent.change(input, { target: { value: "100" } });
+    fireEvent.click(check);
+    expect(practice.getByRole("status")).toHaveTextContent("−10 ÷ 2 = −5. Then (−5)² = 25.");
+    expect(practice.queryByText(/Try another quadratic/)).toBeNull();
     fireEvent.change(input, { target: { value: "25" } });
     fireEvent.click(check);
     expect(screen.getByText("Try another quadratic")).toBeVisible();
+    expect(practice.queryByText(/25/)).toBeNull();
     for (const [label, value] of [
       ["Number added to both sides", "4"],
       ["Right side of the squared equation", "-7"],
@@ -194,6 +208,106 @@ describe("lesson practice receipt", () => {
     expect(screen.getByText(/Both roots are correct/)).toBeVisible();
     expect(screen.getByText("Score 1 of 2")).toBeVisible();
     expect(submit).toHaveBeenCalledOnce();
+  });
+
+  it("shows how to halve the signed coefficient before asking for the constant", () => {
+    render(
+      <LessonPracticeReview
+        step="constant"
+        parts={[{ ...receipt.parts[0], partId: "binomial" }]}
+      />,
+    );
+    const check = screen.getByRole("button", { name: "Check step" });
+    const half = screen.getByLabelText("Signed half");
+    for (const value of ["5", "-10"]) {
+      fireEvent.change(half, { target: { value } });
+      fireEvent.click(check);
+    }
+    expect(screen.getByRole("status")).toHaveTextContent("−10 ÷ 2 = −5");
+    expect(screen.queryByText(/25/)).toBeNull();
+    fireEvent.change(half, { target: { value: "-5" } });
+    fireEvent.click(check);
+    expect(screen.getByLabelText("Value of c")).toHaveFocus();
+    expect(screen.queryByRole("status")).toBeNull();
+  });
+
+  it("checks one field at a time and keeps the imaginary unit separate from the radical", () => {
+    render(<LessonPracticeReview step="imaginary" parts={receipt.parts} />);
+    const check = screen.getByRole("button", { name: "Check step" });
+    const enter = (label: string, value: string) =>
+      fireEvent.change(screen.getByLabelText(label), { target: { value } });
+    enter("Value of k", "4");
+    enter("Value of r", "4");
+    for (const value of ["1", "0"]) {
+      enter("Value of i²", value);
+      fireEvent.click(check);
+    }
+    expect(screen.getByRole("status")).toHaveTextContent("i² = −1");
+    expect(screen.getByRole("status")).not.toHaveTextContent(/√3|square factor/);
+    enter("Value of i²", "-1");
+    fireEvent.click(check);
+    expect(screen.getByRole("status")).not.toHaveTextContent(/i²|k = 2/);
+    expect(screen.getByLabelText("Value of k")).toHaveFocus();
+    enter("Value of k", "6");
+    fireEvent.click(check);
+    expect(screen.getByRole("status")).toHaveTextContent("√4 = 2");
+    expect(screen.getByRole("status")).not.toHaveTextContent(/r = 3/);
+    enter("Value of k", "2");
+    fireEvent.click(check);
+    expect(screen.getByLabelText("Value of r")).toHaveFocus();
+    enter("Value of r", "6");
+    fireEvent.click(check);
+    expect(screen.getByRole("status")).toHaveTextContent("12 ÷ 4 = 3");
+    enter("Value of r", "3");
+    fireEvent.click(check);
+    expect(screen.getByText("Try another quadratic")).toBeVisible();
+    expect(screen.getByLabelText("Number added to both sides")).toHaveFocus();
+  });
+
+  it("explains a missed ratio only after two different answers for that ratio", () => {
+    render(<LessonPracticeReview step="graphCosineFromRatio" parts={receipt.parts} />);
+    const check = screen.getByRole("button", { name: "Check step" });
+    const leg = screen.getByLabelText("Adjacent leg");
+    const ratio = screen.getByLabelText("Cosine");
+    fireEvent.change(ratio, { target: { value: "5/13" } });
+    for (const value of ["PQ", "QR"]) {
+      fireEvent.change(leg, { target: { value } });
+      fireEvent.click(check);
+    }
+    expect(screen.getByRole("status")).toHaveTextContent("Adjacent leg → PR");
+    expect(screen.queryByText(/12\/13/)).toBeNull();
+    fireEvent.change(leg, { target: { value: "PR" } });
+    fireEvent.click(check);
+    expect(screen.queryByText(/12\/13/)).toBeNull();
+    fireEvent.change(ratio, { target: { value: "13/12" } });
+    fireEvent.click(check);
+    expect(screen.getByRole("status")).toHaveTextContent("Cosine → 12/13");
+    expect(screen.getByRole("status")).not.toHaveTextContent("0.923");
+  });
+
+  it("gives an exact fraction on the retry and does not finish until it is corrected", () => {
+    render(<LessonPracticeReview step="fnFraction" parts={receipt.parts} />);
+    const enter = (label: string, value: string) =>
+      fireEvent.change(screen.getByLabelText(label), { target: { value } });
+    enter("Denominator", "243");
+    enter("Exact fraction", "1/243");
+    fireEvent.click(screen.getByRole("button", { name: "Check step" }));
+    const check = screen.getByRole("button", { name: "Check solution" });
+    enter("Reciprocal form", "1/(27^(4/3))");
+    enter("Radical form", "1/(∛27)⁴");
+    enter("Value of the root", "3");
+    enter("Denominator after raising the root to a power", "81");
+    for (const value of ["81", "1/27"]) {
+      enter("Exact fraction", value);
+      fireEvent.click(check);
+    }
+    expect(screen.getByRole("status")).toHaveTextContent("Exact fraction → 1/81");
+    expect(screen.getByRole("status")).not.toHaveTextContent("0.012");
+    expect(check).toBeEnabled();
+    enter("Exact fraction", "1/81");
+    fireEvent.click(check);
+    expect(screen.queryByRole("button")).toBeNull();
+    expect(screen.getByRole("heading")).toHaveTextContent("The cube root of 27 is 3.");
   });
 
   it("offers a domain check for a scored domain miss without a second submission", async () => {

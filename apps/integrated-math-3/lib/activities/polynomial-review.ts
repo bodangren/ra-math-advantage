@@ -1,3 +1,4 @@
+import { ratioField } from "./step-check";
 const complexRetry = {
   title: "Factor another quadratic over the complex numbers",
   prompt:
@@ -387,7 +388,7 @@ export const polynomialChecks = {
     title: "Compare cube volumes",
     prompt:
       "Two cubes have sides x and x/4. Write the larger volume minus the smaller volume as cx³. Find c.",
-    fields: [["Coefficient c", 63 / 64]],
+    fields: [ratioField("Coefficient c", 63, 64)],
     hint: "Cube each side. Subtract the coefficients of x³.",
     retry: volumeRetry,
   },

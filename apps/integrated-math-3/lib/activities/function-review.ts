@@ -1,3 +1,4 @@
+import { ratioField } from "./step-check";
 const yesNo = ["Yes", "No"] as const;
 const predictions = ["Interpolation", "Extrapolation"] as const;
 const domains = [
@@ -65,8 +66,8 @@ const codeRetry = {
   fields: [
     ["Direction of the inverse", "Code to letter number", codeDirections],
     ["Equation to solve for n", "k = 3n + 2", ["k = 3n + 2", "n = 3k + 2", "k = 3n − 2"]],
-    ["Coefficient m", 1 / 3],
-    ["Constant b", -2 / 3],
+    ratioField("Coefficient m", 1, 3),
+    ratioField("Constant b", -2, 3),
     ["First letter number", 3],
     ["Second letter number", 1],
     ["Third letter number", 20],
@@ -125,7 +126,7 @@ const powerRetry = {
     ["Radical form", "1/(∛27)⁴", ["1/(∛27)⁴", "1/(⁴√27)³", "1/(√27)⁴"]],
     ["Value of the root", 3],
     ["Denominator after raising the root to a power", 81],
-    ["Exact fraction", 1 / 81],
+    ratioField("Exact fraction", 1, 81),
   ],
   hint: "Use the denominator of the exponent as the root index. Raise that root to the numerator power.",
   feedback: "The cube root of 27 is 3. Its fourth power is 81. The negative exponent gives 1/81.",
@@ -138,7 +139,7 @@ const variableRetry = {
   fields: [
     ["Numerator for 2/5 with denominator 30", 12],
     ["Numerator for 1/6 with denominator 30", 5],
-    ["Exponent of x in the product", 17 / 30],
+    ratioField("Exponent of x in the product", 17, 30),
     ["Domain for x", "Nonnegative numbers", domains],
     ["Expression with denominator y", "y^(1/3)/y", ["y^(2/3)/y", "y^(1/3)/y", "y^(1/3)"]],
     ["Domain for y", "Nonzero real numbers", domains],
@@ -309,10 +310,7 @@ export const functionChecks = {
     teacher: "Check that division applies to both terms after the student moves the constant.",
     title: "Solve for the letter number",
     prompt: "Solve x = 5y − 2 for y. Write y = mx + b. Use fractions.",
-    fields: [
-      ["Coefficient m", 1 / 5],
-      ["Constant b", 2 / 5],
-    ],
+    fields: [ratioField("Coefficient m", 1, 5), ratioField("Constant b", 2, 5)],
     hint: "Add 2 to both sides. Divide each term by 5.",
     retry: codeRetry,
   },
@@ -362,9 +360,9 @@ export const functionChecks = {
       ["g(4)", 6],
       ["f(g(4))", 9],
       ["f(4)", 5],
-      ["g(f(4))", 13 / 2],
+      ["g(f(4))", 6.5],
       ["Value of b in f(g(x))", 5],
-      ["Value of b in g(f(x))", 5 / 2],
+      ["Value of b in g(f(x))", 2.5],
     ],
     firstHint: "For g(4), divide 4 by 2 before you add 4.",
     hint: "Use the inner output as the next input. Substitute the entire inner expression into the outer rule. Then expand.",
@@ -499,10 +497,7 @@ export const functionChecks = {
     teacher: "Check the final power and keep the reciprocal in the answer.",
     title: "Finish the fraction",
     prompt: "Evaluate 1/(3⁵). Give the exact fraction.",
-    fields: [
-      ["Denominator", 243],
-      ["Exact fraction", 1 / 243],
-    ],
+    fields: [["Denominator", 243], ratioField("Exact fraction", 1, 243)],
     hint: "Multiply five factors of 3. Use the product as the denominator.",
     retry: powerRetry,
   },
@@ -521,7 +516,7 @@ export const functionChecks = {
     teacher: "Check fraction addition separately from the choice of exponent law.",
     title: "Add the exponents",
     prompt: "Find 8/15 + 3/15.",
-    fields: [["Sum as a fraction", 11 / 15]],
+    fields: [ratioField("Sum as a fraction", 11, 15)],
     hint: "Add the numerators. Keep the common denominator.",
     retry: variableRetry,
   },
@@ -532,7 +527,7 @@ export const functionChecks = {
     prompt: "Let x > 0. Write x^(1/3) · x^(1/4) as x raised to one power.",
     fields: [
       ["Operation on the exponents", "Add", ["Multiply", "Add", "Subtract"]],
-      ["New exponent", 7 / 12],
+      ratioField("New exponent", 7, 12),
     ],
     hint: "For a product of powers with the same base, add the exponents.",
     retry: variableRetry,
@@ -556,7 +551,7 @@ export const functionChecks = {
     teacher: "Check the quotient law. The denominator y contributes an exponent of 1.",
     title: "Rewrite a negative power",
     prompt: "For y ≠ 0, write y^(−3/7) as y^p divided by y. Find p.",
-    fields: [["Exponent p", 4 / 7]],
+    fields: [ratioField("Exponent p", 4, 7)],
     hint: "Subtracting 1 from p must give −3/7. Add 1 to find p.",
     retry: variableRetry,
   },
