@@ -53330,7 +53330,9 @@
                   "</span></summary><dl>" +
                   (c === "All courses" || c === "IM1" ? moduleThreePractice(id, r) : "") +
                   (c === "All courses" || c === "APPC" ? topicOnePractice(id, r) : "") +
-                  (id === "skills" && (c === "All courses" || c === "APPC") ? apWrittenCheck(r) : "") +
+                  (id === "skills" && (c === "All courses" || c === "APPC")
+                    ? apWrittenCheck(r)
+                    : "") +
                   apLessonReview(id, r) +
                   (id === "map" && r.Scope === "Core"
                     ? "<dt>Independent work</dt><dd>" +
@@ -53435,13 +53437,22 @@
     }
     function apWrittenCheck(row) {
       const n = Number(row["Review row"]);
-      if (![640, 760, 856, 857, 858, 859, 860, 861, 862, 863, 864, 865, 866, 867, 868, 870, 872, 874].includes(n))
+      if (
+        ![
+          640, 760, 856, 857, 858, 859, 860, 861, 862, 863, 864, 865, 866, 867, 868, 870, 872, 874,
+        ].includes(n)
+      )
         return "";
       const topic = row["All lessons and evidence status"].match(/APPC\.(1\.[1-6]) /)?.[1];
       if (!topic) return "";
       return (
-        '<dt>AP Precalculus written work</dt><dd data-ap-written="' + n + '">' +
-        "AP Precalculus teacher dashboard · Open Written skill checks. Select Topic " + topic + " · Skill row " + n +
+        '<dt>AP Precalculus written work</dt><dd data-ap-written="' +
+        n +
+        '">' +
+        "AP Precalculus teacher dashboard · Open Written skill checks. Select Topic " +
+        topic +
+        " · Skill row " +
+        n +
         ". Give Direct entry before instruction. Review the missed step. Use Return after help. Give Independent confirmation without hints on a later day. Check the scope in each course. This work gives no automatic credit.</dd>"
       );
     }
@@ -66338,6 +66349,19 @@
       $("#" + prefix + "-key-message").textContent = "";
     }
 
+    function useDecisionKey(key, message) {
+      const review = $("#review-key");
+      const expected = review.value || review.dataset.decisionKey;
+      if (expected && expected !== key) {
+        message.textContent =
+          "Use the same key for this student. Select Clear student work to change students.";
+        return false;
+      }
+      review.dataset.decisionKey = key;
+      review.readOnly = true;
+      return true;
+    }
+
     function exportDecisions(prefix, rows) {
       const field = (name) => $("#" + prefix + "-" + name);
       const before = field("earlier").value;
@@ -66356,7 +66380,7 @@
           "Enter a temporary key. Use letters, numbers, underscores or hyphens.";
         return;
       }
-      target.value = rows
+      const text = rows
         .flatMap(([code, start, end]) => [
           [key, before, code, start],
           [key, after, code, end],
@@ -66364,7 +66388,8 @@
         .filter((row) => row[3] !== "-")
         .map((row) => row.join("\t"))
         .join("\n");
-      if (!target.value) message.textContent = "No dated decisions. Both periods have gaps.";
+      if (!text) message.textContent = "No dated decisions. Both periods have gaps.";
+      else if (useDecisionKey(key, message)) target.value = text;
     }
 
     function readIm3Evidence(text) {
@@ -67838,7 +67863,6 @@
           return;
         }
 
-        $("#review-key").readOnly = true;
         const groups = new Map(),
           history = new Map(),
           exported = [];
@@ -67862,6 +67886,7 @@
           message.textContent = "No decisions in scope through the second review date.";
           return;
         }
+        if (!useDecisionKey(expected, message)) return;
         message.textContent =
           exported.length +
           (exported.length === 1 ? " dated decision · " : " dated decisions · ") +
@@ -67976,7 +68001,7 @@
             <input id="review-key" type="text" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="review-help">
           </label>
           <p id="review-help">Check each account against the school records. Enter the same temporary key here and in each teacher view before copying rows. Omit names and school identifiers. A key can detect a mismatch. It cannot verify identity.</p>
-          <p>Leave the field blank for rows without a key. The field locks after the first successful review. Copy any results you need before you clear this page.</p>
+          <p>Leave the field blank for rows without a key. The field locks after the first successful review. Use the same key for all dated decisions. Select Clear student work before changing students. Copy any results you need before you clear this page.</p>
           <button type="button" id="clear-student">Clear student work</button>
         </section>
         <p>Use one student and two dates. Enter each standard in the planned scope once. Include unassessed standards. Omit names and identifiers.</p>
@@ -68073,7 +68098,7 @@
         <details id="im3-review">
           <summary>Review IM3 work</summary>
           <section class="panel">
-            <p>Copy Common Core evidence from the IM3 teacher view. Paste rows for one student. Include all relevant pages. The earlier period ends on the first date. The current period starts the next day and includes the second date. Both dates use Coordinated Universal Time (UTC).</p>
+            <p>Copy Common Core evidence from the IM3 teacher view. Paste rows for one student. The history can include several classes. Check the dates and class records. Include all relevant pages. The earlier period ends on the first date. The current period starts the next day and includes the second date. Both dates use Coordinated Universal Time (UTC).</p>
             <form>
               <p><label>Earlier cutoff (UTC) <input type="date" id="im3-earlier"></label></p>
               <p><label>Current cutoff (UTC) <input type="date" id="im3-current"></label></p>
@@ -68097,7 +68122,7 @@
         <details id="appc-review">
           <summary>Review AP Precalculus grades</summary>
           <section class="panel">
-            <p>Copy current rows for one student from Written responses. Check the student before each copy. Replace old rows after a new submission or regrade. The report cannot detect missing regrades. It cannot distinguish students who share a key or have no key. Keep these rows private.</p>
+            <p>Copy current rows for one student from Written responses. The history can include several classes. Check the student, class and dates before each copy. Replace old rows after a new submission or regrade. The report cannot detect missing regrades. It cannot distinguish students who share a key or have no key. Keep these rows private.</p>
             <p>Each period includes its end date in Coordinated Universal Time (UTC). The latest grading date sets the period. A regrade replaces the old score even if the new date falls after the cutoff.</p>
             <p>A saved teacher recommendation links to the earlier step and the target. A score alone cannot identify the error. Compare the original prompt and response with the teacher key. The objectives and Common Core links describe the lesson. A phase score cannot establish mastery of a standard. Check independent work before recording a separate decision. Do not use these grades as MAP Growth results.</p>
             <form>
@@ -68139,9 +68164,15 @@
         $("#manual-key-message").textContent = "";
         summarySource = "";
       };
-      box.oninput = clear;
+      let draftKey;
+      box.oninput = () => {
+        clear();
+        if (!box.value.trim()) draftKey = undefined;
+        else if (validKey(reviewKey.value)) draftKey ??= reviewKey.value;
+      };
       $("#clear").onclick = () => {
         box.value = "";
+        draftKey = undefined;
         clear();
       };
       $("#progress").onclick = () => summarize(box.value, "manual");
@@ -68190,6 +68221,11 @@
           return;
         }
         if (!reviewKeyValid(out)) return;
+        if (source === "manual" && draftKey && draftKey !== reviewKey.value) {
+          out.textContent =
+            "The review key changed. Restore the original key or select Clear student work.";
+          return;
+        }
         reviewKey.readOnly = true;
         summarySource = source;
         if (source === "reviewed") {
@@ -68318,6 +68354,13 @@
         const prior = test.latest.get(code);
         if (!prior || date > prior.date) test.latest.set(code, { date, status });
       }
+      const work = $("#work");
+      const period = year + " " + term;
+      if (work.dataset.period && work.dataset.period !== period)
+        throw Error(
+          "The test term or year changed. Check the student keys. Paste the evidence again or select Clear.",
+        );
+      work.dataset.period = period;
       const pairs = [],
         testDates = [],
         decisionDates = [];
@@ -68434,7 +68477,10 @@
           .filter((r) => r.Course === c && r["MAP area candidate"] === area && r.Scope === "Core")
           .map((r) => r["Common Core"]);
         inputs.innerHTML =
-          '<p>Confirm the Common Core 2010 version 1.1 test and the local area mapping before use. Choose the same assessed standards for everyone.</p><label>Core standards in scope<textarea rows="2" id="scope" spellcheck="false"></textarea></label><p>Paste rows without headers. Use commas or tabs between fields. Use YYYY-MM-DD dates. The report shows the test dates you enter and the decision dates it uses. Use the same temporary key in both lists.</p><label>Test rows · Key, test date, course, version, term, area, area RIT score<textarea id="scores" rows="4" autocomplete="off" spellcheck="false"></textarea></label><p class="small" id="format"></p><label>Reviewed independent evidence · Key, date, standard, decision<textarea id="work" rows="5" autocomplete="off" spellcheck="false"></textarea></label><p class="small">Use M for mastered, D for developing and U for unknown. Use a full standard decision. A single component cannot establish mastery. The latest decision before the test controls each standard. The report excludes tests with a blank score or incomplete evidence. Each standard has equal weight. Use codes from the Standards tab. The report ignores listed codes outside the scope.</p>';
+          '<p>Confirm the Common Core 2010 version 1.1 test and the local area mapping before use. Choose the same assessed standards for everyone.</p><label>Core standards in scope<textarea rows="2" id="scope" spellcheck="false"></textarea></label><p>Paste rows without headers. Use commas or tabs between fields. Use YYYY-MM-DD dates. The report shows the test dates you enter and the decision dates it uses. Use the same temporary key in both lists. Never reuse a key for another student. Select Clear before changing groups.</p><label>Test rows · Key, test date, course, version, term, area, area RIT score<textarea id="scores" rows="4" autocomplete="off" spellcheck="false"></textarea></label><p class="small" id="format"></p><label>Reviewed independent evidence · Key, date, standard, decision<textarea id="work" rows="5" autocomplete="off" spellcheck="false"></textarea></label><p class="small">Use M for mastered, D for developing and U for unknown. Use a full standard decision. A single component cannot establish mastery. The latest decision before the test controls each standard. The report excludes tests with a blank score or incomplete evidence. Each standard has equal weight. Use codes from the Standards tab. The report ignores listed codes outside the scope.</p>';
+        $("#work").oninput = (event) => {
+          delete event.target.dataset.period;
+        };
         $("#scope").value = codes.join(" ");
         $("#format").textContent =
           "Use " +

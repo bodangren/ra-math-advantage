@@ -826,6 +826,8 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   assert.equal(await exportBox.inputValue(), "");
   assert.equal(await page.innerText("#standard-summary"), "");
   await pull("Temporary student key (optional)").fill("case_2");
+  await page.click("#im3-prepare");
+  assert.match(await page.innerText("#im3-key-message"), /Clear student work/);
   assert.equal(await exportBox.inputValue(), "");
   await pull("Temporary student key (optional)").fill("bad key");
   assert.equal(await exportBox.inputValue(), "");
@@ -3248,4 +3250,104 @@ test("match AP written checks to the actual high school skill and AP placement",
   await page.fill("#search", "640");
   await page.selectOption("#course", "IM2");
   assert.equal(await links.count(), 0);
+});
+
+test("keep a manual draft with its original review key", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Student progress" }).click();
+  await page.fill("#review-key", "A");
+  await page.fill("#standard-results", "F-IF.B.6 D M");
+  await page.fill("#review-key", "B");
+  await page.click("#progress");
+  assert.equal(await page.isVisible("#manual-review"), false);
+  assert.match(await page.innerText("#standard-summary"), /review key/i);
+  assert.equal(await page.inputValue("#standard-results"), "F-IF.B.6 D M");
+  await page.fill("#review-key", "A");
+  await page.click("#progress");
+  assert.equal(await page.isVisible("#manual-review"), true);
+  await page.click("#clear-student");
+  await page.fill("#review-key", "B");
+  await page.fill("#standard-results", "F-IF.B.6 M D");
+  await page.click("#progress");
+  assert.equal(await page.inputValue("#manual-key"), "B");
+});
+
+test("use one key for dated decisions even when the source rows have no key", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Student progress" }).click();
+  const manual = async (key) => {
+    await page.fill("#standard-results", "F-IF.B.6 D M");
+    await page.click("#progress");
+    await page.click("#manual-review summary");
+    await page.fill("#manual-earlier", "2026-09-01");
+    await page.fill("#manual-current", "2026-12-01");
+    await page.fill("#manual-key", key);
+    await page.click("#manual-prepare");
+  };
+  await manual("A");
+  assert.match(await page.inputValue("#manual-export"), /^A\t/);
+  await page.fill("#manual-key", "a");
+  await page.click("#manual-prepare");
+  assert.equal(await page.inputValue("#manual-export"), "");
+  assert.match(await page.innerText("#manual-key-message"), /Clear student work/);
+  const compare = async (key, code) => {
+    await page.fill("#series-key", key);
+    await page.fill("#series-first", "2026-09-01");
+    await page.fill("#series-last", "2026-12-01");
+    await page.fill("#series-scope", code);
+    await page.fill("#series-IM1", key + ",2026-09-01,F-IF.B.6,D");
+    await page.getByRole("button", { name: "Compare course decisions" }).click();
+  };
+  await page.click("#series-review summary");
+  await compare("B", "F-IF.B.6");
+  assert.equal(await page.inputValue("#series-export"), "");
+  assert.match(await page.innerText("#series-message"), /Clear student work/);
+  await compare("A", "F-IF.B.6");
+  assert.match(await page.inputValue("#series-export"), /^A\t/);
+  await page.click("#clear-student");
+  await page.click("#series-review summary");
+  await compare("A", "G-CO.D.13");
+  assert.equal(await page.locator("#review-key").isEditable(), true);
+  await compare("B", "F-IF.B.6");
+  assert.match(await page.inputValue("#series-export"), /^B\t/);
+  await manual("A");
+  assert.equal(await page.inputValue("#manual-export"), "");
+  assert.match(await page.innerText("#manual-key-message"), /Clear student work/);
+});
+
+test("check retained MAP evidence before matching a different term or year", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Score comparison" }).click();
+  await page.click("#match");
+  await page.selectOption("#pick", "IM1 · Functions");
+  await page.fill("#scope", "F-IF.B.6");
+  const work = "A,2026-09-01,F-IF.B.6,M";
+  await page.fill("#work", work);
+  const check = async (date, term) => {
+    await page.fill("#scores", ["A", date, "IM1", "1.1", term, "Functions", 210].join(","));
+    await page.click("#calc");
+    return page.innerText("output");
+  };
+  assert.match(await check("2026-10-02", "Fall"), /1 pair/);
+  assert.match(await check("2026-10-03", "Fall"), /1 pair/);
+  for (const [date, term] of [["2026-12-20", "Winter"], ["2027-10-02", "Fall"]]) {
+    assert.match(await check(date, term), /term or year/i);
+    assert.equal(await page.innerText("#matches"), "");
+    assert.equal(await page.inputValue("#work"), work);
+  }
+  await page.fill("#work", "A,2027-09-01,F-IF.B.6,D");
+  assert.match(await check("2027-10-02", "Fall"), /1 pair/);
+  await page.click("#clear");
+  await page.fill("#scope", "F-IF.B.6");
+  await page.fill("#work", work);
+  assert.match(await check("2026-10-02", "Fall"), /1 pair/);
 });
