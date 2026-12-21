@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   The [IM2 class check](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#overlapping-im2-assignments-on-21-december) kept answers, hints and phase credit separate for two teachers. Review older records before school use.
    The [IM1 class review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#saved-im1-practice-on-21-december) covers all 93 lessons. A local student kept separate answers for two classes and personal practice. Verify the school deployment.
    The [IM2 practice review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#saved-im2-practice-on-21-december) covers all 96 checkpoints. Four prompts now match the earlier skill. All 599 tests passed. A second class saw earlier scores with a history label.
    IM2 saves optional answers with the missed checkpoint. Teachers can see which steps needed a hint. Practice earns no credit. Verify the school deployment and keep IM1 self-checks separate.

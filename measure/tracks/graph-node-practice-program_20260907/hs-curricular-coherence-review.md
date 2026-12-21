@@ -88,6 +88,18 @@ All 781 IM1 tests passed. The measured files had 98.41% line coverage. The app a
 
 A signed-in local student answered 94/2 in personal practice for Lesson 1.1. In the first class, the student entered 9. The student corrected a step after a hint and saw a solution after two misses on a new problem. Reload restored the original answer. The student entered 47. The teacher saw both attempts and the help. A second class had its own answers for the same lesson. Neither class showed the personal answer. Students and teachers also opened Lessons 3.3, 5.5 and 14.3 at widths of 390 and 1,280 pixels. These checks used a disposable database. Verify the school deployment before classroom use.
 
+### Overlapping IM2 assignments on 21 December
+
+Open **My lessons**. Select the lesson under the correct class name. If an old link matches two assignments, the app directs the student to **My lessons**. A link with one current assignment still works. Check the class name above the lesson title before submitting an answer.
+
+The [lesson server](../../../apps/integrated-math-2/convex/learning.ts) checks the enrollment, assignment and current published edition. Each new answer and phase completion identifies its assignment. A hint, retry or correct answer in one class cannot unlock a phase in another class. The [teacher view](../../../apps/integrated-math-2/convex/teacher.ts) uses the same assignment for the saved answers and phase counts. A phase count does not establish mastery.
+
+The [tests](../../../apps/integrated-math-2/__tests__/convex/learning.test.ts) reproduced a shared lesson link, a legacy answer without an assignment and a write to a superseded edition. The [course tests](../../../apps/integrated-math-2/__tests__/convex/course-delivery.test.ts) checked all 96 lessons. All 617 IM2 tests passed. The measured files had 95.62% line coverage. Builds, type checks, formatting, lint and Measure doctor passed with the locked dependencies.
+
+In local Chrome, two teachers assigned Lesson 12.5 before the student submitted any work. The old link showed the class selection instructions. In the first class, the student corrected 3 to 9 after two hints. The teacher saw both scores. The gradebooks showed 12 of 12 phases in the first class and 0 of 12 in the second. The student then entered 7 in the second class. That teacher saw one attempt and 11 of 12 phases. The first class retained its answers and all 12 phases.
+
+**Before release.** Check older school records against the original assignments. The app retains older lesson submissions and phase records without an assignment identifier. It excludes them from current class results. Students may see less progress until staff verify those records. Do not infer the class from the submission date. The separate draft practice pilots still have no assignment identifier. Verify their class access before activation. These checks used a disposable database. No school records changed.
+
 ### Saved IM2 practice on 21 December
 
 The [student lesson](../../../apps/integrated-math-2/components/lesson/LearningSession.tsx) offers two optional questions after a verified error. The student can retry the checkpoint immediately. Each practice question allows two answers. One incorrect answer gives a hint. A second incorrect answer shows the solution. Reload restores the question and any feedback.
@@ -102,7 +114,7 @@ The [course tests](../../../apps/integrated-math-2/__tests__/convex/course-deliv
 
 A signed-in local student answered 3 in Lesson 12.5. After a hint, the student entered −10/2. On the new problem, the student entered −7 and then 98/2. Both hints and the return message survived reload. The teacher saw both results with help under the original 0/1. The student entered 9 on the checkpoint and earned 1/1.
 
-A second teacher assigned the lesson in a new class. The second class showed both earlier scores with a warning. It omitted the earlier optional answers. The first class retained those answers. The app compares the submission time with the enrollment and assignment times. It cannot distinguish two classes that both assigned the same lesson to the student before the attempt. No school records changed.
+A second teacher assigned the lesson in a new class. The second class showed both earlier scores with a warning. It omitted the earlier optional answers. The first class retained those answers. The app compares the submission time with the enrollment and assignment times. The original time check could not distinguish two concurrent assignments. The [later class check](#overlapping-im2-assignments-on-21-december) verified the correction. No school records changed.
 
 ### Prerequisite review
 

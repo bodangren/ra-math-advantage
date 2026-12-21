@@ -298,6 +298,7 @@ This is in-scope implementation. Use the existing graph repair plans as detailed
   - [x] Resolve skill scope, prerequisite direction and the three practice modes. Test direct entry and error diagnosis before adaptive use. Keep the current pilot restrictions.
   Earlier Unit 1 source reviews are in `e3cc8eec` and `3e20e0d0`. The 33 task records do not grant individual mastery. The separate catalog approval remains open.
 - [~] Task 3.6: Verify graph corrections through actual learning decisions.
+  - [x] Bind IM2 lessons, attempts, hints and phase completion to the selected class assignment. Test overlapping classes, earlier records and teacher review. Verify the signed-in flow. See `e84008e4e`.
   - [x] Give IM1 teachers a class, enrollment code and lesson assignment controls. Let students open the correct class assignment. Verify access at each operation. See `b1f1bb616`.
   - [x] Save IM1 self-checks and optional follow-up answers. Verify prompt, edition, ownership, earlier help and replay. Restore the latest step. Let the teacher inspect only assigned work. Keep practice separate from mastery and grade totals. See `b1f1bb616`.
   - [x] Distinguish checkpoint history before enrollment or lesson assignment from current IM2 class results. Check active class access and the visibility of earlier practice. `d96b009fa`
