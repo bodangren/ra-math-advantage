@@ -10,9 +10,29 @@ A student can complete the square correctly and still omit the imaginary unit. T
 
 ## Implementation after the audit
 
-The [student checks](#student-checks-on-21-december) now cover the 35 prerequisite links that start in a prior course. The [inverse check](#im3-inverse-functions-on-21-december) uses the new IM2 composition placement. The [IM1 proof revision](#im1-proof-lessons-and-period-counts-on-20-december) supplies missing givens. Use the [teacher guide](#teacher-guide-to-the-35-cross-course-prerequisites) to distinguish checks from approved requirements. The student checks do not change graph status.
+The [student checks](#student-checks-on-21-december) now cover the 34 prerequisite links that start in a prior course. The [inverse check](#im3-inverse-functions-on-21-december) uses the new IM2 composition placement. The [IM1 proof revision](#im1-proof-lessons-and-period-counts-on-20-december) supplies missing givens. Use the [teacher guide](#teacher-guide-to-the-34-cross-course-prerequisites) to distinguish checks from approved requirements. The student checks do not change graph status.
 
-The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `fc15bf4` has 976 skills, 1,151 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
+The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `d1c348b` has 976 skills, 1,152 skill placements and 3,571 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
+
+### Review of 30 draft links on 21 December
+
+We checked eight links into IM2, thirteen into IM3 and nine into AP Precalculus. Each check compared the full skill with the actual lesson questions. One earlier skill was too broad. The other 29 links still need curriculum approval. A single response can show only part of a skill.
+
+**Distribution.** In [IM2 Lesson 11.2](../../../outputs/hs-curriculum-review.html#prerequisites-954), multiplying −3x by 2x² − 4x + 5 gives −6x³ + 12x² − 15x. The powers differ. The student never combines like terms. The earlier IM1 skill includes both operations. The previous candidate blocked entry without that skill. A correct expansion could also imply credit for it. The revised graph offers distribution as support. The simulation removed the false credit from expansion and from a later cancellation task. Use a product of binomials to check collection.
+
+**Method and evidence.** In [IM2](../../../apps/integrated-math-2/lib/lesson-checks.ts), use the graph for Lesson 9.4. Ask for the isolated expression or the elimination multipliers in Lesson 9.5. In IM3 Lesson 4.3, Example 6 can use power laws alone. Check conversion or radical extraction only when the work requires it. In IM3 Lesson 8.1, check the sample and the survey wording separately. In AP Precalculus Topic 2.6, a U-shaped residual plot suggests curvature. It cannot prove that a quadratic is necessary.
+
+**Teacher return.** Open [synthetic substitution](../../../outputs/hs-curriculum-review.html#prerequisites-774). If evaluation fails, select **Check earlier steps for 32**. If substitution fails, select **Check earlier steps for 4**. Check the order of operations. Select **Return to target 32**, then **Return to target 774**. Each return opens only the independent confirmation problem. The key stays hidden. If a student has already seen that problem, use another problem. Selecting a new target or leaving the worksheet clears the route. No result transfers to a grade.
+
+**Local classroom checks.** These checks used disposable accounts and built apps. They did not change school records.
+
+- An IM2 teacher assigned both lessons. The student checked graphing, substitution and elimination at phone and desktop widths. A wrong multiplier and signed sum led to a retry and a new problem. The app saved no optional responses. The teacher still saw 0 of 11 and 0 of 12 phases complete.
+- The IM3 flight check now points to [IM2 Lesson 8.1 Example 5](../../../apps/integrated-math-2/curriculum/lessons.json). Compare whole admission counts with continuous grape weights. Lesson 8.2 gives the lunch counts. Both routes reached a new question. Neither route submitted work.
+- [AP Precalculus Topic 1.6](../../../apps/pre-calculus/curriculum/modules/unit-01-polynomial-rational/lesson-1-6/lesson.md) now asks students to read two graphs. The student saw both at 390 and 1,280 pixels and submitted a written response. The teacher saw the Version 4 key. The grade and feedback persisted after reload. Keep this teacher judgment separate from automatic equation scores.
+
+**Verification.** The graph passed 43 tests and the structure check. It has 2,944 nodes and 6,818 edges. All 125 prerequisites passed the local readiness and inference checks. The report matched 1,152 placements and 156 support links between skills. The objective table counts identical skill and scope links once. The IM3 report shows 15 links at component scope because the course covers only part of the skill. The report passed 34 browser tests.
+
+The isolated copy passed 619 IM2 tests, 24 focused IM3 tests and 6,663 AP tests. One AP source test could not find the local packet. Formatting, lint, type checks, builds and Measure Doctor passed. School access, shared student identities, approved credit transfer and matched MAP Growth results remain open.
 
 ### IM3 inverse functions on 21 December
 
@@ -40,7 +60,7 @@ The [candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261
 
 **Composition evidence.** The [local example](../../../apps/integrated-math-2/curriculum/lessons.json) and [independent work](../../../apps/integrated-math-2/curriculum/independent-paper.json) use composition. The [two written forms](../../../apps/integrated-math-2/curriculum/assessment-forms.json) separate the radical rule from its domain. The school worksheet uses multiplication with the same functions. Count the local work as partial evidence for IM2-M12-A11. The shared skill links directly to F-BF.A.1c, an additional standard. The placement does not add an IM2 MAP Growth area. IM3 Lesson 4.1 remains the first direct placement. For inverse verification, check both identities and their domains. For the AP Precalculus model, check the allowed time and intermediate value.
 
-**Verification.** Two graph checks first failed. The existing placement test also detected a reversed lesson link. After correction, the candidate passed 41 course tests and the structure check. It has 2,944 nodes and 6,817 edges. The report matches all 1,151 skill placements, 126 prerequisites and 155 skill support links. It provides questions for 47 optional links. The 68 new problems consist of 14 earlier checks, 27 entry problems and 27 return problems. Teachers must review the problems before school use.
+**Verification.** Two graph checks first failed. The existing placement test also detected a reversed lesson link. After correction, the candidate passed 41 course tests and the structure check. At that stage, the graph had 2,944 nodes and 6,817 edges. The report matched all 1,151 skill placements, 126 prerequisites and 155 skill support links. It provided questions for 47 optional links. The 68 new problems consist of 14 earlier checks, 27 entry problems and 27 return problems. Teachers must review the problems before school use.
 
 The report previously opened the home page for an optional worksheet link. IM3 evidence review also omitted these links. The [report tests](./hs-report.test.mjs) now verify worksheet access from a missed attempt and the absence of a recommendation after a full score. All 32 tests passed in local Chrome. The tests used controlled inputs. The school deployment, student identity across courses and transfer of credit remain open.
 
@@ -83,7 +103,7 @@ Use **Objectives** in the local report to check the five objectives that require
 
 **AP Precalculus.** All 90 objectives have a Worked example. For 89, the candidate also has a direct skill. For 2.13.A, require both equations and inequalities. Check Problems 1 through 3 for equations. Check Problem 1(d) and Problem 5 for the two inequality types. Use **Objectives** to open the student lesson and teacher guide for each of the 31 revised matches. The 25 additional examples and seven skills remain in draft.
 
-The [lesson editions](../../../apps/pre-calculus/__tests__/convex/seed/course-editions.test.tsx) cover all 58 topics. Version 4 applies to Topics 1.1, 1.5, 1.14, 2.2, 2.7, 2.8, 2.13, 3.1, 3.4, 3.8 and 3.12. Version 2 still applies to Topic 2.6. The other 46 topics use Version 3. Keep the prompt and version with each response. The [teacher key](../../../apps/pre-calculus/app/teacher/gradebook/%5Bstudent%5D/teacherKey.ts) requires both to match. Use the original materials to review earlier responses.
+The [lesson editions](../../../apps/pre-calculus/__tests__/convex/seed/course-editions.test.tsx) cover all 58 topics. Version 4 applies to Topics 1.1, 1.5, 1.6, 1.14, 2.2, 2.7, 2.8, 2.13, 3.1, 3.4, 3.8 and 3.12. Version 2 still applies to Topic 2.6. The other 45 topics use Version 3. Keep the prompt and version with each response. The [teacher key](../../../apps/pre-calculus/app/teacher/gradebook/%5Bstudent%5D/teacherKey.ts) requires both to match. Use the original materials to review earlier responses.
 
 - In Topic 1.1, require a graph. Choosing a graph only checks recognition. In 1.8, Problem 2 includes a hint. Use the retry from the teacher key without hints to check independent work.
 - In 2.6, check the three models before checking residuals on new data. In 2.7, use the reciprocal square root. Students first study logarithms in 2.9.
@@ -201,7 +221,7 @@ A second teacher assigned the lesson in a new class. The second class showed bot
 
 Of the 57 proposed required operations, 22 were already prerequisites after the first repair. The second repair added 29 draft prerequisites and six support links. The six support links cover table rates, exponent rules, conjugates, two polynomial end behavior tasks and function decomposition. For example, a student can identify a correct decomposition without composing the functions. Check composition separately.
 
-Candidate `9d4950d` had 65 prerequisites for 61 skills. The [conditional review](#conditional-checks-on-20-december) changed four of these prerequisites to draft support and added 61 draft prerequisites. The 21 December review added four draft prerequisites. The candidate now has 27 reviewed and 99 draft prerequisites. Only 109 of 976 skills have a direct prerequisite. A skill can be an entry point or have several valid methods. Check each remaining gap against the task before adding a requirement.
+Candidate `9d4950d` had 65 prerequisites for 61 skills. The [conditional review](#conditional-checks-on-20-december) changed four of these prerequisites to draft support and added 61 draft prerequisites. The 21 December review added four draft prerequisites. The later review moved one broad requirement to support. The candidate now has 27 reviewed and 98 draft prerequisites. Only 108 of 976 skills have a direct prerequisite. A skill can be an entry point or have several valid methods. Check each remaining gap against the task before adding a requirement.
 
 - The [three core lessons](./hs-core-supplement.md) address G-CO.D.13, S-CP.A.5 and N-RN.B.3. They include entry checks, Worked, Guided and Independent tasks, retests, keys and teacher criteria. They need classroom review.
 - IM1 now has the median prerequisite. The [restored record review](./hs-im1-restored-review.md) matches 42 restored skills and two Worked examples to existing records. Preserve the frozen seed map. Check the app identifiers before migrating evidence.
@@ -266,7 +286,7 @@ Open **Prerequisites** in the [local report](../../../outputs/hs-curriculum-revi
 
 For example, choose row 755 for a nonreal quadratic. Row 708 checks how to complete a square. Row 750 checks the imaginary unit. If the student completes the square correctly, preserve that evidence. Check the use of i separately. The return problem requires both operations. For row 711, ask for the vertex and axis. That task requires no root calculation.
 
-The Prerequisites tab has 115 earlier checks and 153 return tasks. Nineteen skills have both roles. Each role has its own question and solution. Separate entry problems cover the same 153 targets. The worksheets cover all 126 prerequisites and 47 optional links. The 27 reviewed prerequisites include four with weight 0.5. The 99 drafts need review. All 249 skill identifiers and 320 placements for these checks match the candidate. The questions record no grades.
+The Prerequisites tab has 115 earlier checks and 153 return tasks. Nineteen skills have both roles. Each role has its own question and solution. Separate entry problems cover the same 153 targets. The worksheets cover all 125 prerequisites and 48 optional links. The 27 reviewed prerequisites include four with weight 0.5. The 98 drafts need review. All 249 skill identifiers and 321 placements for these checks match the candidate. The questions record no grades.
 
 For IM2 Lesson 10.2, check a quotient by multiplication. Cancellation is also valid. For Lesson 11.2, first check distribution. Then check multiplication of a polynomial by a monomial. If the quadratic terms cancel, inspect the remaining linear equation. Use the optional check for variables on both sides only if this pattern appears. For Lesson 11.6, check whether the student can extract a common binomial before repeating the grouping task.
 
@@ -452,24 +472,24 @@ All 211 focused tests passed. The full IM3 run passed 7,970 tests. It skipped th
 
 ### Reach of the shared graph on 21 December
 
-I matched the [local report](../../../outputs/hs-curriculum-review.html) with the [review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/math-us-hs-knowledge-space.json) at `fc15bf4`. The match covered all 126 prerequisite pairs, their weights and their review status. All 201 assigned IM3 Independent examples matched the skill identifiers in the report. The current graph has 1,151 lesson placements. It uses 77 skills in more than one course.
+I matched the [local report](../../../outputs/hs-curriculum-review.html) with the [review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/math-us-hs-knowledge-space.json) at `d1c348b`. The match covered all 125 prerequisite pairs, their weights and their review status. All 201 assigned IM3 Independent examples matched the skill identifiers in the report. The current graph has 1,152 lesson placements. It uses 77 skills in more than one course.
 
 | Course | Distinct skills | Targets with a prerequisite | Targets with a reviewed prerequisite | Targets with a prerequisite taught in a prior course | Of those, targets with a reviewed link to a prior course |
 |---|---:|---:|---:|---:|---:|
 | IM1 | 522 | 52 | 8 | 0 | 0 |
-| IM2 | 249 | 24 | 4 | 13 | 3 |
+| IM2 | 249 | 23 | 4 | 12 | 3 |
 | IM3 | 170 | 25 | 8 | 16 | 2 |
 | AP Precalculus | 112 | 23 | 10 | 17 | 5 |
 
 Count a skill once in each course that contains it. Include later uses of the same skill. Count a target when it has at least one link in the column. For a prior course, use the first course that teaches the prerequisite. A shared skill can appear in more than one row. The table includes all skill placements. The IM3 worksheet count uses only its assigned Independent examples.
 
-Of the 976 skills, 109 have a prerequisite. Only 25 have a reviewed prerequisite. Rows 17 and 929 each have a reviewed link and a draft link. The prerequisite graph has no cycles. Its longest paths have three links. With only reviewed links, just one target has a two-step path. The other 867 skills outside the 109 targets have no incoming prerequisite in this candidate. Some are entry skills. Do not add a restriction on the basis of course order. No prerequisite first appears after its target when lessons follow the course sequence. This order check cannot establish that two skills are equivalent.
+Of the 976 skills, 108 have a prerequisite. Only 25 have a reviewed prerequisite. Rows 17 and 929 each have a reviewed link and a draft link. The prerequisite graph has no cycles. Its longest paths have three links. With only reviewed links, just one target has a two-step path. The other 868 skills outside the 108 targets have no incoming prerequisite in this candidate. Some are entry skills. Do not add a restriction on the basis of course order. No prerequisite first appears after its target when lessons follow the course sequence. This order check cannot establish that two skills are equivalent.
 
 Use the [direct entry and confirmation procedure](#direct-entry-and-confirmation-on-21-december). The entry problem now differs from the return problem.
 
-### Teacher guide to the 35 cross-course prerequisites
+### Teacher guide to the 34 cross-course prerequisites
 
-This table compares the first lesson for each skill. The 35 links connect 31 targets to a skill that starts in a prior course. Five links have a review decision. The other 30 remain drafts. This count excludes skills that first appear in the same course and recur in later courses. No link changes student placement. The IM2 placement for row 780 adds a cross-course connection to IM3 row 782. The link already had a review decision. Check IM2 composition work separately from the direct IM3 task.
+This table compares the first lesson for each skill. The 34 links connect 30 targets to a skill that starts in a prior course. Five links have a review decision. The other 29 remain drafts. This count excludes skills that first appear in the same course and recur in later courses. No link changes student placement. The IM2 placement for row 780 adds a cross-course connection to IM3 row 782. The link already had a review decision. Check IM2 composition work separately from the direct IM3 task.
 
 Open the target worksheet. In **Worksheet**, select the earlier row that matches the missed step. Ask the student to show the work. Use the check to confirm or rule out that explanation. Keep credit for any correct steps. After teaching the missed step, use a different problem to check independent work. APPC means AP Precalculus.
 
@@ -477,13 +497,12 @@ Open the target worksheet. In **Worksheet**, select the earlier row that matches
 |---|---|---|---|
 | [IM2 8.3 · 640](../../../outputs/hs-curriculum-review.html#prerequisites-640) | IM1 3.5 · 41 | Draft | Check the direction changes at interior points. Check endpoints separately for absolute extrema. |
 | [IM2 9.1 · 652](../../../outputs/hs-curriculum-review.html#prerequisites-652) | IM1 6.1 · 173 | Draft | Ask the student to graph a given inequality. If the graph is correct, check division by a negative number. |
-| [IM2 9.4 · 655](../../../outputs/hs-curriculum-review.html#prerequisites-655) | IM1 7.1 · 230 and IM1 7.2 · 246 | Draft | Use 230 for a missed intersection. Use 246 for a substitution error. Inspect elimination separately. |
+| [IM2 9.4 · 655](../../../outputs/hs-curriculum-review.html#prerequisites-655) | IM1 7.1 · 230 and IM1 7.2 · 246 | Draft | Use 230 for a missed intersection in Lesson 9.4. In Lesson 9.5, use 246 for substitution. Inspect elimination separately. |
 | [IM2 9.6 · 658](../../../outputs/hs-curriculum-review.html#prerequisites-658) | IM1 6.5 · 218 | Draft | Ask the student to substitute one ordered pair. Check whether equality is allowed. Then require all inequalities to hold. |
 | [IM2 9.9 · 667](../../../outputs/hs-curriculum-review.html#prerequisites-667) | IM1 6.4 · 205 | Draft | Ask whether an absolute value can be negative. Check the comparison sign before choosing all or no real numbers. |
 | [IM2 11.2 · 690](../../../outputs/hs-curriculum-review.html#prerequisites-690) | IM1 1.4 · 8 | Draft | Check the sign of each product before the student combines like terms. |
-| [IM2 11.2 · 954](../../../outputs/hs-curriculum-review.html#prerequisites-954) | IM1 1.4 · 8 | Draft | Check whether the student distributes the monomial to every term. Check powers separately. |
 | [IM3 1.1 · 741](../../../outputs/hs-curriculum-review.html#prerequisites-741) | IM1 4.2 · 49 | Draft | Check the order of both differences. If they are correct, compare the graph estimate with the computed rate. |
-| [IM3 1.1 · 740](../../../outputs/hs-curriculum-review.html#prerequisites-740) | IM2 8.2 · 638 | Draft | Ask which inputs the situation permits. For the flight, stop at the landing time before determining the range. |
+| [IM3 1.1 · 740](../../../outputs/hs-curriculum-review.html#prerequisites-740) | IM2 8.1 · 638 | Draft | Ask which inputs the situation permits. For the flight, stop at the landing time before determining the range. |
 | [IM3 1.5 · 755](../../../outputs/hs-curriculum-review.html#prerequisites-755) | IM2 12.5 · 708 | Reviewed | Check the constant after the student divides by the leading coefficient. If the constant is correct, inspect the imaginary unit separately. |
 | [IM3 1.6 · 756](../../../outputs/hs-curriculum-review.html#prerequisites-756) | IM2 12.6 · 714 | Draft | Check the sign of the discriminant first. For a positive discriminant, ask whether its square root is rational. |
 | [IM3 3.4 · 774](../../../outputs/hs-curriculum-review.html#prerequisites-774) | IM1 3.2 · 32 | Draft | Compare direct evaluation with the synthetic result. If only synthetic substitution fails, check the missing coefficient and the row of products. |
@@ -497,11 +516,11 @@ Open the target worksheet. In **Worksheet**, select the earlier row that matches
 | [APPC 1.2 · 860](../../../outputs/hs-curriculum-review.html#prerequisites-860) | IM3 1.1 · 745 | Draft | Ask what the signed rate means per unit of time. If the interpretation is sound, check the interval and subtraction. |
 | [APPC 1.5 · 872](../../../outputs/hs-curriculum-review.html#prerequisites-872) | IM3 1.4 · 753 | Draft | Ask for the distinct real zeros. Then ask which exponent gives each multiplicity and how the graph behaves there. |
 | [APPC 1.5 · 870](../../../outputs/hs-curriculum-review.html#prerequisites-870) | IM3 3.5 · 776 | Reviewed | Check the real coefficient assumption and the conjugate pair. Count repeated real zeros separately when finding the least degree. |
-| [APPC 1.6 · 873](../../../outputs/hs-curriculum-review.html#prerequisites-873) | IM1 3.5 · 40 | Draft | Ask the student to trace both tails away from the center before using limit notation. |
+| [APPC 1.6 · 873](../../../outputs/hs-curriculum-review.html#prerequisites-873) | IM1 3.5 · 40 | Draft | Use Problems 4 and 5 in Topic 1.6. Ask the student to trace both tails before using limit notation. |
 | [APPC 1.7 · 878](../../../outputs/hs-curriculum-review.html#prerequisites-878) | IM3 2.1 · 868 | Draft | Check cancellation of like terms and the leading term of each polynomial before comparing degrees. |
 | [APPC 1.8 · 880](../../../outputs/hs-curriculum-review.html#prerequisites-880) | IM3 7.4 · 879 | Reviewed | Check the original denominator before cancellation. Mark the excluded inputs and genuine zeros before testing signs. |
 | [APPC 1.10 · 883](../../../outputs/hs-curriculum-review.html#prerequisites-883) | IM3 7.4 · 818 | Reviewed | Ask which factor cancels. Check the surviving denominator and the limiting height of the hole. |
-| [APPC 2.6 · 898](../../../outputs/hs-curriculum-review.html#prerequisites-898) | IM1 5.5 · 141 | Draft | Check observed value minus predicted value. Then compare the pattern of the residuals. |
+| [APPC 2.6 · 898](../../../outputs/hs-curriculum-review.html#prerequisites-898) | IM1 5.5 · 141 | Draft | Check observed value minus predicted value. Curvature alone cannot identify a unique model. |
 | [APPC 2.7 · 899](../../../outputs/hs-curriculum-review.html#prerequisites-899) | IM2 12.9 · 780 | Draft | Confirm the order in IM3 Lesson 4.1. Check the allowable times separately from the square root operation. |
 | [APPC 2.10 · 902](../../../outputs/hs-curriculum-review.html#prerequisites-902) | IM1 5.6 · 157 | Draft | Reflect two points across y = x. Check whether the student also reflects the horizontal asymptote. |
 | [APPC 3.8 · 919](../../../outputs/hs-curriculum-review.html#prerequisites-919) | IM3 9.3 · 942 | Draft | Ask for the ratio y/x on a ray. Ask why the tangent is undefined on a vertical ray before drawing the graph. |
@@ -513,11 +532,11 @@ Open the assigned lesson in the student account. Select **Optional practice** an
 
 | Course | Different checks | Different questions | Where to look |
 |---|---:|---:|---|
-| [IM2](../../../apps/integrated-math-2/lib/lesson-checks.ts) | 11 | 44 | Nine lessons. Lessons 9.4 and 9.5 share a substitution check. Lesson 11.2 includes three checks. |
+| [IM2](../../../apps/integrated-math-2/lib/lesson-checks.ts) | 12 | 48 | Nine lessons. Lesson 9.4 checks graphing. Lesson 9.5 separates substitution from elimination. Lesson 11.2 includes three checks. |
 | [IM3](../../../apps/integrated-math-3/lib/lesson-checks.ts) | 15 | 60 | Eleven first lessons. Lessons 1.1, 4.3, 4.5 and 8.1 have two checks each. |
 | [AP Precalculus](../../../apps/pre-calculus/lib/lesson-checks.ts) | 12 | 48 | Eleven topics. Topic 1.5 separates real zeros from the least degree. |
 
-Lesson 11.2 uses one distribution check for two links from IM1. Use it to check multiplication by a monomial. Require separate work for multiplication of binomials. The other checks distinguish expansion from the linear equation after cancellation. Lesson 10.2 uses multiplication to check a quotient. Lesson 11.6 checks extraction of a common factor before grouping.
+In Lesson 11.2, the [monomial check](../../../outputs/hs-curriculum-review.html#prerequisites-954) uses distribution as optional support. Use it to check multiplication by a monomial. Require separate work for multiplication of binomials. The other checks distinguish expansion from the linear equation after cancellation. Lesson 10.2 uses multiplication to check a quotient. Lesson 11.6 checks extraction of a common factor before grouping.
 
 1. Ask for independent work. A correct answer opens a different target problem without a hint.
 2. If the student misses either problem, check the earlier step. An incorrect final answer alone cannot identify the cause. If the student already checked the step and misses the new problem, inspect the work together.
@@ -525,7 +544,7 @@ Lesson 11.2 uses one distribution check for two links from IM1. Use it to check 
 4. After help on the first target, ask for the second target. After help on the second target, use a different problem from the lesson. Ask the student to show the work.
 5. Use **Return to the lesson** at any time. The [check](../../../packages/lesson-renderer/src/components/LessonChecks.tsx) does not submit an answer. It cannot change a grade, unlock practice or establish mastery. Opening the same question again does not give new evidence.
 
-**Limits of the questions.** IM2 Lesson 9.1 includes inequalities on the source worksheet. Its scored checkpoint tests an equation. Use the inequality check for the worksheet. Inspect the method in Lesson 9.4 before assigning substitution. In Lesson 9.9, check a negative bound separately from finding roots. Some graph questions give coordinates in words. Require an independent drawing or a reading from a graph before awarding graph credit.
+**Limits of the questions.** IM2 Lesson 9.1 includes inequalities on the source worksheet. Its scored checkpoint tests an equation. Use the inequality check for the worksheet. In Lesson 9.4, substituting an ordered pair verifies the intersection. In Lesson 9.5, substituting an expression eliminates a variable. In Lesson 9.9, check a negative bound separately from finding roots. Some graph questions give coordinates in words. Require an independent drawing or a reading from a graph before awarding graph credit.
 
 **Scored IM3 work.** The [review questions](../../../apps/integrated-math-3/lib/activities/lesson-review.ts) now identify the earlier lesson for 19 additional checks. The teacher can read the same prompt and key in **Lesson responses** and **Student Competency Detail**. Both views use Coordinated Universal Time (UTC). In Lesson 9.2, check which leg is opposite the angle before you check the sine. An incorrect ratio with the correct leg needs a different explanation. The new triangle uses different lengths. The original score stays in the record.
 
@@ -639,7 +658,7 @@ I used the locked packages in an isolated copy. I left the active dependencies a
 - For AP Precalculus, the 68 assessment views covered 108 A4 pages. The four free-response views covered six pages. These checks do not establish how much time students need. Ask teachers to time the work and review the questions before class.
 - The IM3 curriculum audit, package build, app builds, app and backend type checks, formatting, lint and Measure Doctor passed. All 19 browser tests passed for the local report. They covered the four courses and the 12 MAP Growth instructional areas. The tests used generated calculator inputs. They did not use student records.
 
-**Before school use.** Confirm course identities and permission to transfer evidence. Check the 99 draft prerequisites, the 4,787 draft equivalences and any conflicts in the stored lesson editions. Keep the 84 mastery holds and four withdrawals in effect. Confirm the course-specific MAP Growth version and area mapping. Use matched school results for the correlation. The local checks did not publish content, migrate student records or activate placement.
+**Before school use.** Confirm course identities and permission to transfer evidence. Check the 98 draft prerequisites, the 4,787 draft equivalences and any conflicts in the stored lesson editions. Keep the 84 mastery holds and four withdrawals in effect. Confirm the course-specific MAP Growth version and area mapping. Use matched school results for the correlation. The local checks did not publish content, migrate student records or activate placement.
 
 ### All 58 AP Precalculus topics on 20 December
 
