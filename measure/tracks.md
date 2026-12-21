@@ -1,7 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
-   Business Math classroom acceptance is in progress. The direct OpenAI path passed simulated grading checks. Live grading remains unverified. See [the release criteria](./tracks/graph-node-practice-program_20260907/bm2-classroom.md). Keep the high school audit separate.
+   Business Math classroom acceptance is in progress. Local tests covered grading, 56 skills, the capstone defense and recovery on a demo copy. Live model grading, school network sign-in and classroom approval remain open. See [the release criteria](./tracks/graph-node-practice-program_20260907/bm2-classroom.md). Keep the high school audit separate.
    The [21 December review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#objective-and-classroom-checks-on-21-december) matches 359 of 433 objectives to both a skill and a Worked example. All 123 IM2 school objectives have a Worked example. Check the remaining 29 skill links. The report also shows the classroom tasks for 15 open AP Precalculus Unit 4 objectives.
    All 568 IM2 tests passed. In a local browser, the administrator published Lesson 4.3. The teacher assigned it. The student completed an IM1 review and corrected the answer. The teacher saw both attempts. School release remains open.
    The [checkpoint review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#checkpoint-review-and-im2-lesson-links-on-20-december) now covers all 189 IM1 and IM2 checkpoints. The draft links 122 checks to earlier lessons. IM2 has a new graph task and three lesson supplements. The 540 IM2 tests and 23 report tests passed. Keep the optional extension separate from core credit.

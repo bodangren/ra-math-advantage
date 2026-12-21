@@ -566,13 +566,13 @@ Workers may author different course files concurrently. Workers that share a cou
 Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from the high school changes.
 
 - [x] Task BM-A. Commit `8e7b75587`. Add direct OpenAI workbook proposals and a time limit. Check both providers without spending money.
-- [~] Task BM-B. Verify roster isolation and access to class results.
-- [~] Task BM-C. Verify the 56 individual skills. Repair the Lesson 1.1 event activity and its evidence.
-- [~] Task BM-D. Support teacher decisions by criterion, corrections, revisions and pending reviews.
-- [~] Task BM-E. Connect confirmed evidence to skill history, remediation, review and student and teacher reports.
-- [ ] Task BM-F. Check the calendar, capstone defense, accessibility and classroom load.
-- [ ] Task BM-G. Compare live grades with teacher decisions after secure setup and spending approval.
-- [ ] Task BM-H. Verify the release on a database copy. Complete the applicable publication and classroom checks.
+- [x] Task BM-B. Commit `54fd1e2bf`. Verify roster isolation and access to class results.
+- [x] Task BM-C. Commit `54fd1e2bf`. Verify the 56 individual skills. Repair the Lesson 1.1 event activity and its evidence.
+- [x] Task BM-D. Commit `54fd1e2bf`. Support teacher decisions by criterion, corrections, revisions and pending reviews.
+- [x] Task BM-E. Commit `b621e49d8`. Connect confirmed evidence to skill history, remediation, review and student and teacher reports.
+- [~] Task BM-F. Commit `c3c45ee79` records the defense. Commit `6115e245a` corrects the time estimates. Verify the timetable, accessibility, review workload and shared-network sign-in.
+- [~] Task BM-G. Commit `f2d5386f5` checks 27 synthetic cases. Compare live grades with teacher decisions after secure setup and spending approval.
+- [~] Task BM-H. A local update and rollback preserved prior work. Complete the release, curriculum approval and classroom checks.
 
 - [ ] Task 6.1: Verify every accepted row against the real app registry and server grading path.
   Execute real seed/projection consumers in suitable tests. Assert rendered behavior and stored results. Do not rely on source-text searches alone.
