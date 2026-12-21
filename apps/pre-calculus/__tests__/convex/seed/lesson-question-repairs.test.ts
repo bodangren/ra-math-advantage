@@ -10,11 +10,11 @@ import { seedStandards } from "@/convex/seed/seed_standards";
 import { createHarness } from "./lesson-seed-harness";
 
 const topics = [
-  ["1-12-transformations-of-functions", seedLesson1_12, ["HSF-BF.B.3"]],
-  ["1-13-function-model-selection", seedLesson1_13, ["HSS-ID.B.6", "HSF-IF.B.6"]],
-  ["2-9-logarithmic-expressions", seedLesson2_9, ["HSF-BF.B.5"]],
-  ["3-1-periodic-phenomena", seedLesson3_1, ["HSF-IF.B.4", "HSF-IF.A.2"]],
-  ["3-4-graphs-transformations", seedLesson3_4, ["HSF-IF.C.7e", "HSF-BF.B.3"]],
+  ["1-12-transformations-of-functions", seedLesson1_12, ["HSF-BF.B.3"], 3],
+  ["1-13-function-model-selection", seedLesson1_13, ["HSS-ID.B.6", "HSF-IF.B.6"], 3],
+  ["2-9-logarithmic-expressions", seedLesson2_9, ["HSF-BF.B.5"], 3],
+  ["3-1-periodic-phenomena", seedLesson3_1, ["HSF-IF.B.4", "HSF-IF.A.2"], 4],
+  ["3-4-graphs-transformations", seedLesson3_4, ["HSF-IF.C.7e", "HSF-BF.B.3"], 4],
 ] as const;
 
 function source(topic: string) {
@@ -98,7 +98,7 @@ it("specifies adjacent extrema so their separation determines half the period", 
 
 it.each(topics)(
   "keeps old work and links while loading all seven corrected phases for %s",
-  async (slug, seed, codes) => {
+  async (slug, seed, codes, edition) => {
     const sections = source(slug.split("-").slice(0, 2).join("-"));
     expect(sections).toHaveLength(7);
     const { db, rows } = createHarness();
@@ -123,7 +123,7 @@ it.each(topics)(
     for (const [table, before] of Object.entries(original)) {
       expect(rows[table].slice(0, before.length)).toEqual(before);
     }
-    const current = rows.lesson_versions.find((v) => v.version === 3);
+    const current = rows.lesson_versions.find((v) => v.version === edition);
     expect(current).toMatchObject({ lessonId: "lesson", status: "published" });
     const phases = rows.phase_versions.filter((p) => p.lessonVersionId === current?._id);
     expect(

@@ -3,7 +3,7 @@ import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 
 export const sineCosineSlug = "3-4-graphs-transformations";
-export const sineCosineVersion = 3;
+export const sineCosineVersion = 4;
 
 interface SeedLesson3_4Result {
   lessonId: Id<"lessons">;
@@ -113,7 +113,7 @@ export const seedLesson3_4 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Example 1:** A sinusoidal function $h(\\theta)$ has a maximum value of $8$ and a minimum value of $-2$. Find the midline, amplitude, period (if max occurs at $\\pi$ and next min at $3\\pi$), and frequency.\n\n**Solution:**\n- Midline: $y = (8 + (-2))/2 = 3$\n- Amplitude: $(8 - (-2))/2 = 5$\n- Period: $2(3\\pi - \\pi) = 4\\pi$\n- Frequency: $1/(4\\pi)$\n\n**Example 2:** Describe the behavior of $f(\\theta) = \\sin \\theta$ on the interval $(0, \\pi/2)$.\n\n**Solution:** On $(0, \\pi/2)$, $f$ is **increasing** and **concave down** (the graph is above the midline and bending toward the maximum).\n\n**Example 3:** Describe the behavior on $(\\pi/2, \\pi)$.\n\n**Solution:** On $(\\pi/2, \\pi)$, $f$ is **decreasing** and **concave down** (above the midline, curving away from the peak).",
+                "**Example 1:** A sinusoidal function $h(\\theta)$ has a maximum value of $8$ and a minimum value of $-2$. Find the midline, amplitude, period (if max occurs at $\\pi$ and next min at $3\\pi$), and frequency.\n\n**Solution:**\n- Midline: $y = (8 + (-2))/2 = 3$\n- Amplitude: $(8 - (-2))/2 = 5$\n- Period: $2(3\\pi - \\pi) = 4\\pi$\n- Frequency: $1/(4\\pi)$\n\n**Example 2:** Describe the behavior of $f(\\theta) = \\sin \\theta$ on the interval $(0, \\pi/2)$.\n\n**Solution:** On $(0, \\pi/2)$, $f$ is **increasing** and **concave down** (the graph is above the midline and bending toward the maximum).\n\n**Example 3:** Describe the behavior on $(\\pi/2, \\pi)$.\n\n**Solution:** On $(\\pi/2, \\pi)$, $f$ is **decreasing** and **concave down** (above the midline, curving away from the peak).\n\n**Example 4:** Use the unit circle to draw the sine and cosine graphs for one turn. Check both graphs at $\\theta=2\\pi/3$.\n\n**Solution:** Start at $(1,0)$. Turn counterclockwise. Record the unit circle point $(x,y)$ at each quarter turn.\n\n| Angle in radians | Circle point | Sine $y$ | Cosine $x$ |\n| --- | --- | --- | --- |\n| $0$ | $(1,0)$ | $0$ | $1$ |\n| $\\pi/2$ | $(0,1)$ | $1$ | $0$ |\n| $\\pi$ | $(-1,0)$ | $0$ | $-1$ |\n| $3\\pi/2$ | $(0,-1)$ | $-1$ | $0$ |\n| $2\\pi$ | $(1,0)$ | $0$ | $1$ |\n\nUse the angle in radians as the horizontal input for both graphs. Plot $(\\theta,y)$ for sine and $(\\theta,x)$ for cosine.\nAt $2\\pi/3$, the circle point is $(-1/2,\\sqrt{3}/2)$. Sine is positive and cosine is negative.\nDraw a smooth curve through each set of points. Both graphs repeat every $2\\pi$ radians.\n\n![Sine rises from zero to one, falls to negative one and returns to zero. Cosine starts at one, falls to negative one and returns to one.](/circle-sine-cosine.svg)",
             },
           },
         ],
@@ -129,7 +129,7 @@ export const seedLesson3_4 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** A sinusoidal graph has a maximum of $12$ at $\\theta = 0$ and the next minimum of $4$ at $\\theta = \\pi$. Find the midline, amplitude, period, and frequency.\n\n**Hint:** The midline is the average of max and min. The period is twice the horizontal distance from a maximum to the next minimum.\n\n**Problem 2:** On the interval $(\\pi, 3\\pi/2)$, is $\\sin \\theta$ increasing or decreasing? Is it concave up or concave down?\n\n**Hint:** Sine is below the midline on $(\\pi, 2\\pi)$ and heading toward its minimum.\n\n**Problem 3:** A sinusoidal function $g$ has a minimum at $(\\pi/2, 0)$ and a maximum at $(\\pi, 1)$. Find the midline and amplitude.\n\n**Hint:** Midline = $(1 + 0)/2 = 0.5$. Amplitude = $(1 - 0)/2 = 0.5$.",
+                "**Problem 1:** A sinusoidal graph has a maximum of $12$ at $\\theta = 0$ and the next minimum of $4$ at $\\theta = \\pi$. Find the midline, amplitude, period, and frequency.\n\n**Hint:** The midline is the average of max and min. The period is twice the horizontal distance from a maximum to the next minimum.\n\n**Problem 2:** On the interval $(\\pi, 3\\pi/2)$, is $\\sin \\theta$ increasing or decreasing? Is it concave up or concave down?\n\n**Hint:** Sine is below the midline on $(\\pi, 2\\pi)$ and heading toward its minimum.\n\n**Problem 3:** A sinusoidal function $g$ has a minimum at $(\\pi/2, 0)$ and a maximum at $(\\pi, 1)$. Find the midline and amplitude.\n\n**Hint:** Midline = $(1 + 0)/2 = 0.5$. Amplitude = $(1 - 0)/2 = 0.5$.\n\n**Problem 4:** Use the unit circle to sketch both graphs from $0$ to $\\pi$. Add the points for $5\\pi/6$ to both graphs.\n\n**Hint:** Start with the reference angle $\\pi/6$. Which coordinate is negative in quadrant II?",
             },
           },
         ],
@@ -145,7 +145,7 @@ export const seedLesson3_4 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** Use each description of a sinusoidal graph to find its period, frequency, amplitude and midline.\n- (a) Maximum $6$, minimum $-4$, one cycle from $0$ to $2\\pi$.\n- (b) Maximum $3$, minimum $1$, one cycle from $0$ to $\\pi$.\n\n**Problem 2:** A sinusoidal function $k(\\theta)$ has a minimum at $(\\pi, -10)$ and the next maximum at $(4\\pi, 0)$. Find the period, frequency, amplitude and midline.\n\n**Problem 3:** Describe the behavior of $\\cos \\theta$ on $(0, \\pi/2)$ — is it increasing or decreasing? Concave up or concave down? Positive or negative?\n\n**Problem 4:** The function $f(\\theta) = \\cos \\theta$ has a maximum at $(0, 1)$ and a minimum at $(\\pi, -1)$. Verify that the period is $2\\pi$, the amplitude is $1$, and the midline is $y = 0$.",
+                "**Problem 1:** Use each description of a sinusoidal graph to find its period, frequency, amplitude and midline.\n- (a) Maximum $6$, minimum $-4$, one cycle from $0$ to $2\\pi$.\n- (b) Maximum $3$, minimum $1$, one cycle from $0$ to $\\pi$.\n\n**Problem 2:** A sinusoidal function $k(\\theta)$ has a minimum at $(\\pi, -10)$ and the next maximum at $(4\\pi, 0)$. Find the period, frequency, amplitude and midline.\n\n**Problem 3:** Describe the behavior of $\\cos \\theta$ on $(0, \\pi/2)$ — is it increasing or decreasing? Concave up or concave down? Positive or negative?\n\n**Problem 4:** The function $f(\\theta) = \\cos \\theta$ has a maximum at $(0, 1)$ and a minimum at $(\\pi, -1)$. Verify that the period is $2\\pi$, the amplitude is $1$, and the midline is $y = 0$.\n\n**Problem 5:** Make a unit circle table for the quarter turns from $0$ through $2\\pi$. Add a row for $4\\pi/3$. Use the coordinates to draw separate sine and cosine graphs. Label both axes and mark the point for $4\\pi/3$ on each graph. Explain the signs. Show your table and graphs to your teacher.",
             },
           },
         ],

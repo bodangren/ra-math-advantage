@@ -122,7 +122,7 @@ Examples 5 through 8 use one graph. The graph is a smooth curve through A(0,-2),
 
 ## Authored practice
 
-The following tables and text-only graphs are authored extensions. They are not recovered Passwater examples.
+The following tables and graphs are authored extensions. They are not recovered Passwater examples.
 
 ## Authored Worked Examples
 
@@ -149,6 +149,12 @@ Compare each pair of consecutive displayed values. Do not infer behavior between
 - The function is decreasing on $[-1,3]$.
 - The function is constant on $[3,5]$.
 
+**Authored worked example C:** A tank starts with 2 liters of water. It fills at 2 liters per minute for 3 minutes. The water volume stays constant for 2 minutes. The tank then empties at 4 liters per minute. Draw the volume against time until the tank is empty.
+
+**Solution:** Put time in minutes on the horizontal axis. Put volume in liters on the vertical axis. Start at $(0,2)$. After 3 minutes, the tank holds $2+2(3)=8$ liters. The pause ends at minute 5. Draining takes $8/4=2$ minutes. Plot $(0,2),(3,8),(5,8),(7,0)$. Join consecutive points with straight segments because each rate is constant. The falling segment is steeper than the rising segment.
+
+![The water volume rises from 2 to 8 liters in 3 minutes, stays level for 2 minutes and falls to zero in 2 minutes.](/water-volume.svg)
+
 ## Guided Practice
 
 ### Section: text
@@ -171,6 +177,10 @@ On which interval(s) is $T$ increasing? Decreasing? Use the sentence frame to de
 
 **Hint:** Yes. Increasing describes direction. Negative describes position.
 
+**Problem 3:** A bin holds 9 liters of water. It loses 1 liter per minute for 3 minutes. The volume stays constant for 1 minute. Water then enters at 2 liters per minute for 2 minutes. Sketch volume against time. Label both axes and each change in rate.
+
+**Hint:** Record the time and volume at the end of each stage. Which segment is horizontal?
+
 ## Independent Practice
 
 ### Section: text
@@ -190,6 +200,8 @@ Identify all intervals where $p$ is increasing, decreasing, or constant.
 **Topic 1.2 preview:** Which interval has the greatest average rate of change? Justify your answer using the table. This preview does not supply Topic 1.1 mastery evidence.
 
 **Problem 3:** Describe in words how $x$ and $p(x)$ change together on the interval from $x=5$ to $x=9$.
+
+**Problem 4:** A cyclist leaves home on a straight road. She rides away at 3 meters per second for 4 seconds. She stops for 2 seconds. She then rides toward home at 3 meters per second for 3 seconds. Draw her distance from home against elapsed time. Label both axes with units. Mark each change in motion and the final point. Explain the shape of each segment. Show your graph to your teacher.
 
 ## Reflection
 

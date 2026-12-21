@@ -11,7 +11,7 @@ const guide = readFileSync("curriculum/topics/unit-1-topic-1.5.md", "utf8");
 const prompt = (phase: string) =>
   lesson.split("## " + phase + "\n\n### Section: text\n\n")[1].split("\n## ")[0].trim();
 const phaseTitle = "Independent Practice";
-const row = { topic: "1.5", version: 3, phaseTitle, prompts: [prompt(phaseTitle)] };
+const row = { topic: "1.5", version: 4, phaseTitle, prompts: [prompt(phaseTitle)] };
 const key = teacherKey(row);
 
 it("shows the separate factorization tasks only with the exact Independent prompt and edition", () => {
@@ -19,7 +19,7 @@ it("shows the separate factorization tasks only with the exact Independent promp
   expect(key).toContain("separate written response");
   expect(key).toContain("Your work and explanation");
   expect(key).toContain("no automatic credit");
-  expect(teacherKey({ ...row, version: 2 })).toBeNull();
+  expect(teacherKey({ ...row, version: 3 })).toBeNull();
   expect(teacherKey({ ...row, prompts: [prompt(phaseTitle).replace("3i", "2i")] })).toBeNull();
   expect(teacherKey({ ...row, prompts: [...row.prompts, "extra"] })).toBeNull();
   for (const phase of ["Guided Practice", "Reflection"]) {

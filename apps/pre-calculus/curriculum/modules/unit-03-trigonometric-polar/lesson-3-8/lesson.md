@@ -65,6 +65,25 @@ $\tan(\pi/6) = \frac{\sqrt{3}}{3}$, $\tan(\pi/4) = 1$, $\tan(\pi/3) = \sqrt{3}$,
 - $\tan(4\pi/3) = \sin(4\pi/3)/\cos(4\pi/3) = (-\sqrt{3}/2)/(-1/2) = \sqrt{3}$
 - $\tan(7\pi/4) = \sin(7\pi/4)/\cos(7\pi/4) = (-\sqrt{2}/2)/(\sqrt{2}/2) = -1$
 
+**Example 5:** Use the unit circle to construct the tangent graph between $-\pi/2$ and $\pi/2$. Explain how to repeat this branch.
+
+**Solution:** For the circle point $(x,y)$, the slope of the terminal ray is $y/x$ when $x\ne0$.
+
+| Angle in radians | Circle point | Slope |
+| --- | --- | --- |
+| $-\pi/2$ | $(0,-1)$ | Undefined |
+| $-\pi/4$ | $(\sqrt{2}/2,-\sqrt{2}/2)$ | $-1$ |
+| $0$ | $(1,0)$ | $0$ |
+| $\pi/4$ | $(\sqrt{2}/2,\sqrt{2}/2)$ | $1$ |
+| $\pi/2$ | $(0,1)$ | Undefined |
+
+Plot angle horizontally and slope vertically. At both ends, $x=0$. Draw vertical asymptotes there.
+Inside this interval, $x$ is positive. As $x$ approaches zero, the slope approaches $-\infty$ near the left end and $+\infty$ near the right end.
+Draw a smooth increasing curve through $(-\pi/4,-1),(0,0),(\pi/4,1)$.
+A half turn changes $(x,y)$ to $(-x,-y)$ and preserves the slope. Repeat the branch every $\pi$ radians. Never connect branches across $\theta=\pi/2+k\pi$ for integer $k$.
+
+![An increasing tangent branch crosses zero at angle zero. The slope is negative one at negative pi over four and one at pi over four. Dashed vertical lines mark the excluded angles.](/circle-tangent.svg)
+
 ## Guided Practice
 
 ### Section: text
@@ -81,6 +100,10 @@ $\tan(\pi/6) = \frac{\sqrt{3}}{3}$, $\tan(\pi/4) = 1$, $\tan(\pi/3) = \sqrt{3}$,
 
 **Hint:** $\tan(3\pi/2) = \sin(3\pi/2)/\cos(3\pi/2) = (-1)/0$. Division by zero is undefined.
 
+**Problem 4:** Find the unit circle point at $-3\pi/4$. Plot its slope on the tangent graph. Sketch the branch that contains this point. Label its zero and both asymptotes.
+
+**Hint:** Which angle in the worked branch differs by a half turn?
+
 ## Independent Practice
 
 ### Section: text
@@ -90,6 +113,8 @@ $\tan(\pi/6) = \frac{\sqrt{3}}{3}$, $\tan(\pi/4) = 1$, $\tan(\pi/3) = \sqrt{3}$,
 **Problem 2:** Find all vertical asymptotes on $[0, 2\pi]$: (a) $j(\theta) = \tan(2\theta)$, (b) $f(\theta) = \tan(\theta/2)$.
 
 **Problem 3:** Find exact values without a calculator: $\tan(17\pi/6)$, $\tan(3\pi/4)$, $\tan(2\pi/3)$, $\tan(5\pi/3)$, $\tan(11\pi/6)$, $\tan(\pi)$.
+
+**Problem 4:** Use unit circle coordinates to make a slope table at $3\pi/4,\pi,5\pi/4$. Draw the tangent graph on $(\pi/2,3\pi/2)$. Label both axes, the zero and both asymptotes. Explain the sign of the slope on each side of the zero. Describe the behavior near each end. Show your table and graph to your teacher.
 
 ## Reflection
 

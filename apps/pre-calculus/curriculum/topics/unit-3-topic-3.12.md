@@ -19,6 +19,7 @@
 ## CED Learning Objectives
 
 - LO 3.12.A: Use trigonometric identities — including reciprocal, Pythagorean, sum/difference, and double angle — to rewrite expressions in equivalent forms.
+- LO 3.12.C. Solve equations with equivalent trigonometric expressions. Check each candidate in the original equation. See the [equation objective](https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf#page=104).
 
 ## CED Essential Knowledge
 
@@ -83,7 +84,7 @@ The matching activity in Worksheet B is a high-engagement format: each simplifie
 
 ## Lesson answers
 
-Use these answers only for [Version 3](../modules/unit-03-trigonometric-polar/lesson-3-12/lesson.md). Check the original response separately. A retry gives no automatic credit.
+Use these answers only for [Version 4](../modules/unit-03-trigonometric-polar/lesson-3-12/lesson.md). Check the original response separately. A retry gives no automatic credit.
 
 ## Guided Practice Key
 
@@ -93,6 +94,8 @@ Use these answers only for [Version 3](../modules/unit-03-trigonometric-polar/le
 
 **Problem 3.** The square expands to $\sin^2 x+2\sin x\cos x+\cos^2 x$. The two squares sum to 1. The result is $1+2\sin x\cos x=1+\sin(2x)$ for all real $x$.
 
+**Problem 4.** The identity gives $1-2\sin^2 x=-\sin x$. Factor to get $(2\sin x+1)(\sin x-1)=0$. The values $-1/2$ and $1$ give $x=7\pi/6,11\pi/6$ and $x=\pi/2$, respectively. Substitution gives $1/2$ on both sides for the first two angles and $-1$ for the last angle.
+
 ## Independent Practice Key
 
 **Problem 1.** For $g$, $\tan x\sec x=\sin x/\cos^2 x=\sin x/(1-\sin^2 x)$ with $\cos x\ne0$. For $h$, $(1-\sin^2 x)/\sin^2 x=\cos^2 x/\sin^2 x=\cot^2 x$ with $\sin x\ne0$. For $f$, $(\sec^2 x-1)/\sin^2 x=\tan^2 x/\sin^2 x=1/\cos^2 x=\sec^2 x$. Keep both restrictions $\sin x\ne0$ and $\cos x\ne0$.
@@ -100,6 +103,11 @@ Use these answers only for [Version 3](../modules/unit-03-trigonometric-polar/le
 **Problem 2.** **(a)** $\cot^2\theta-\csc^2\theta=-1$ since $\csc^2\theta=1+\cot^2\theta$. Require $\sin\theta\ne0$. **(b)** The cross terms cancel. The sum is $2(\sin^2\theta+\cos^2\theta)=2$ for all real $\theta$. **(c)** $\tan^2\theta/(1+\tan^2\theta)=\tan^2\theta/\sec^2\theta=\sin^2\theta$. Keep $\cos\theta\ne0$.
 
 **Problem 3.** Apply the cosine sum identity. The result is $\cos(\pi/8+\pi/16)=\cos(3\pi/16)$.
+
+**Problem 4.**
+
+- **(a)** Both sides exist on the full interval. Substitute $2\cos^2 x-1=\cos x$. Factor to get $(2\cos x+1)(\cos x-1)=0$. Thus $\cos x=-1/2$ or $\cos x=1$. The solutions are $0,2\pi/3,4\pi/3$. Both sides equal $1$ at zero and $-1/2$ at the other two angles. Exclude $2\pi$.
+- **(b)** Require $\sin x\ne0$ and $\cos x\ne0$. Exclude $0,\pi/2,\pi,3\pi/2$. On the remaining domain, the product equals $1/\cos x$. The equation requires $\cos x=1$. The only candidate in the interval is zero. The original cosecant is undefined there. The equation has no solution.
 
 ## Exit Ticket Key
 

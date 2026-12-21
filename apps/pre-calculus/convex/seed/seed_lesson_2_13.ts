@@ -3,7 +3,7 @@ import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 
 export const lesson2_13Slug = "2-13-exp-log-equations-inequalities";
-export const lesson2_13Version = 3;
+export const lesson2_13Version = 4;
 
 interface SeedLesson2_13Result {
   lessonId: Id<"lessons">;
@@ -115,7 +115,7 @@ export const seedLesson2_13 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Example 1:** Solve single exponential equations.\n- a) $4^{x-2} = 7$ → $x - 2 = \\log_4(7)$ → $x = 2 + \\log_4(7)$\n- b) $2^{x+3} + 5 = 26$ → $2^{x+3} = 21$ → $x + 3 = \\log_2(21)$ → $x = \\log_2(21) - 3$\n- c) $-7 = 3 - 4e^x$ → $e^x = \\frac{5}{2}$ → $x = \\ln(\\frac{5}{2})$\n\n**Example 2:** Solve single logarithmic equations.\n- a) $2 \\log_3(x+3) + 4 = 10$ → $\\log_3(x+3) = 3$ → $x + 3 = 27$ → $x = 24$\n- b) $\\ln(2-x)/5 = 1$ → $\\ln(2-x) = 5$ → $2 - x = e^5$ → $x = 2 - e^5$\n\n**Example 3:** Solve equations with multiple logs (check extraneous).\n- a) $\\log_3(x+2) + \\log_3(x-3) = \\log_3(14)$ → $(x+2)(x-3) = 14$ → $x^2 - x - 20 = 0$ → $(x-5)(x+4) = 0$. Check: $x = 5$ gives positive arguments. $x = -4$ gives $x - 3 = -7 < 0$ — extraneous. Solution: $x = 5$.\n\n**Example 4:** Solve using common bases.\n- a) $9^{2x} = 27^{x+2}$ → $3^{4x} = 3^{3x+6}$ → $4x = 3x + 6$ → $x = 6$\n- b) $(1/2)^{5x+7} = 4^x$ → $2^{-5x-7} = 2^{2x}$ → $-5x - 7 = 2x$ → $x = -1$\n\n**Example 5:** Find the inverse of $f(x) = 4^{3x+2} - 15$.\n- $y = 4^{3x+2} - 15$ → $y + 15 = 4^{3x+2}$ → $\\log_4(y+15) = 3x + 2$ → $x = \\frac{\\log_4(y+15) - 2}{3}$. So $f^{-1}(x) = \\frac{\\log_4(x+15) - 2}{3}$.",
+                "**Example 1:** Solve single exponential equations.\n- a) $4^{x-2} = 7$ → $x - 2 = \\log_4(7)$ → $x = 2 + \\log_4(7)$\n- b) $2^{x+3} + 5 = 26$ → $2^{x+3} = 21$ → $x + 3 = \\log_2(21)$ → $x = \\log_2(21) - 3$\n- c) $-7 = 3 - 4e^x$ → $e^x = \\frac{5}{2}$ → $x = \\ln(\\frac{5}{2})$\n\n**Example 2:** Solve single logarithmic equations.\n- a) $2 \\log_3(x+3) + 4 = 10$ → $\\log_3(x+3) = 3$ → $x + 3 = 27$ → $x = 24$\n- b) $\\ln(2-x)/5 = 1$ → $\\ln(2-x) = 5$ → $2 - x = e^5$ → $x = 2 - e^5$\n\n**Example 3:** Solve equations with multiple logs (check extraneous).\n- a) $\\log_3(x+2) + \\log_3(x-3) = \\log_3(14)$ → $(x+2)(x-3) = 14$ → $x^2 - x - 20 = 0$ → $(x-5)(x+4) = 0$. Check: $x = 5$ gives positive arguments. $x = -4$ gives $x - 3 = -7 < 0$ — extraneous. Solution: $x = 5$.\n\n**Example 4:** Solve using common bases.\n- a) $9^{2x} = 27^{x+2}$ → $3^{4x} = 3^{3x+6}$ → $4x = 3x + 6$ → $x = 6$\n- b) $(1/2)^{5x+7} = 4^x$ → $2^{-5x-7} = 2^{2x}$ → $-5x - 7 = 2x$ → $x = -1$\n\n**Example 5:** Find the inverse of $f(x) = 4^{3x+2} - 15$.\n- $y = 4^{3x+2} - 15$ → $y + 15 = 4^{3x+2}$ → $\\log_4(y+15) = 3x + 2$ → $x = \\frac{\\log_4(y+15) - 2}{3}$. So $f^{-1}(x) = \\frac{\\log_4(x+15) - 2}{3}$.\n\n**Example 6:** Solve $(1/5)^{x-1}<1/5$ and $\\log_3(x+2)\\ge2$ separately.\n\n**Solution:** The first base lies between 0 and 1. The exponential decreases, so a smaller output requires a larger exponent. Compare $x-1$ with 1. We need $x-1>1$, so $x>2$. At 2 both sides are equal. Exclude 2.\n\nThe logarithm requires $x>-2$. Its base exceeds 1, so it increases. The inequality gives $x+2\\ge3^2=9$. Thus $x\\ge7$. The endpoint 7 gives equality and belongs to the domain.",
             },
           },
         ],
@@ -131,7 +131,7 @@ export const seedLesson2_13 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** Solve both parts.\n\n- a) $3^{x+4}=15$\n- b) $(1/2)^{x+1}\\ge1/8$\n\n**Hint:** In part (a), take the base 3 logarithm. In part (b), compare powers with base $1/2$. Check the direction of change.\n\n**Problem 2:** Solve $\\log(3) + \\log(x+4) = \\log(5x-2)$.\n\n**Hint:** Combine the left side using the product property: $\\log(3(x+4)) = \\log(5x-2)$. Then set arguments equal. Check for extraneous solutions.\n\n**Problem 3:** Solve $8^{3x-2} = 2^{x+5}$.\n\n**Hint:** Rewrite $8$ as $2^3$: $2^{3(3x-2)} = 2^{x+5}$. Set exponents equal.\n\n**Problem 4:** Find the inverse of $g(x) = 3^{x-2} + 1$.\n\n**Hint:** Swap $x$ and $y$, then isolate the exponential and convert to log form.",
+                "**Problem 1:** Solve both parts.\n\n- a) $3^{x+4}=15$\n- b) $(1/2)^{x+1}\\ge1/8$\n\n**Hint:** In part (a), take the base 3 logarithm. In part (b), compare powers with base $1/2$. Check the direction of change.\n\n**Problem 2:** Solve $\\log(3) + \\log(x+4) = \\log(5x-2)$.\n\n**Hint:** Combine the left side using the product property: $\\log(3(x+4)) = \\log(5x-2)$. Then set arguments equal. Check for extraneous solutions.\n\n**Problem 3:** Solve $8^{3x-2} = 2^{x+5}$.\n\n**Hint:** Rewrite $8$ as $2^3$: $2^{3(3x-2)} = 2^{x+5}$. Set exponents equal.\n\n**Problem 4:** Find the inverse of $g(x) = 3^{x-2} + 1$.\n\n**Hint:** Swap $x$ and $y$, then isolate the exponential and convert to log form.\n\n**Problem 5:** Solve $\\log_{1/3}(x+1)\\le-1$. Explain any change in the inequality sign.\n\n**Hint:** Check the argument first. Does raising $1/3$ to a larger power increase or decrease the result?",
             },
           },
         ],
@@ -147,7 +147,7 @@ export const seedLesson2_13 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** Solve.\n- a) $4^{x+3} - 7 = 2$\n- b) $\\log_2(x-1) = 3$\n- c) $3 \\log_4(x) + 2 = -7$\n- d) $\\log_{1/2}(x-2)>-2$\n\n**Problem 2:** Solve and check for extraneous solutions.\n- a) $\\ln(x+1) - \\ln(3x-5) = \\ln(7)$\n- b) $\\log_3(2x-1) - \\log_3(x+3) = \\log_3(4)$\n\n**Problem 3:** Solve using common bases.\n- a) $3^{x-1} = 9^{2x+5}$\n- b) $4^{2x-3} = 2^x$\n\n**Problem 4:** Find the inverse of $k(x) = 3 \\log(x+1) - 2$.",
+                "**Problem 1:** Solve.\n- a) $4^{x+3} - 7 = 2$\n- b) $\\log_2(x-1) = 3$\n- c) $3 \\log_4(x) + 2 = -7$\n- d) $\\log_{1/2}(x-2)>-2$\n\n**Problem 2:** Solve and check for extraneous solutions.\n- a) $\\ln(x+1) - \\ln(3x-5) = \\ln(7)$\n- b) $\\log_3(2x-1) - \\log_3(x+3) = \\log_3(4)$\n\n**Problem 3:** Solve using common bases.\n- a) $3^{x-1} = 9^{2x+5}$\n- b) $4^{2x-3} = 2^x$\n\n**Problem 4:** Find the inverse of $k(x) = 3 \\log(x+1) - 2$.\n\n**Problem 5:** Solve $(1/4)^{x-1}\\ge16$. Explain the direction of the inequality and check the endpoint. Show your work to your teacher.",
             },
           },
         ],

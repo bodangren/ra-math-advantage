@@ -3,7 +3,7 @@ import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 
 export const lesson2_7Slug = "2-7-composition-of-functions";
-export const lesson2_7Version = 3;
+export const lesson2_7Version = 4;
 
 interface SeedLesson2_7Result {
   lessonId: Id<"lessons">;
@@ -113,7 +113,7 @@ export const seedLesson2_7 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Example 1:** Let $f(x) = 3x - 5$ and $g(x) = 2x + 1$.\n\nFind $f(g(3))$.\n\n**Solution:**\n$$\\text{Step 1: } g(3) = 2(3) + 1 = 7$$\n$$\\text{Step 2: } f(7) = 3(7) - 5 = 16$$\n\nSo $f(g(3)) = 16$.\n\n**Example 2:** Find $(f \\circ g)(x)$ for the same functions.\n\n**Solution:**\n$$(f \\circ g)(x) = f(g(x)) = 3(2x + 1) - 5 = 6x + 3 - 5 = 6x - 2$$\n\n**Example 3:** Find $(g \\circ f)(x)$.\n\n**Solution:**\n$$(g \\circ f)(x) = g(f(x)) = 2(3x - 5) + 1 = 6x - 10 + 1 = 6x - 9$$\n\nNote: $(f \\circ g)(x) = 6x - 2$ but $(g \\circ f)(x) = 6x - 9$. Order matters.\n\n**Example 4:** Find $(k \\circ p)(x)$ where $k(x) = x^2 + 4x + 5$ and $p(x) = \\sqrt{3x + 1}$.\n\n**Solution:**\n$$(k \\circ p)(x) = (\\sqrt{3x+1})^2 + 4\\sqrt{3x+1} + 5 = 3x + 1 + 4\\sqrt{3x+1} + 5 = 3x + 6 + 4\\sqrt{3x+1}$$",
+                "**Example 1:** Let $f(x) = 3x - 5$ and $g(x) = 2x + 1$.\n\nFind $f(g(3))$.\n\n**Solution:**\n$$\\text{Step 1: } g(3) = 2(3) + 1 = 7$$\n$$\\text{Step 2: } f(7) = 3(7) - 5 = 16$$\n\nSo $f(g(3)) = 16$.\n\n**Example 2:** Find $(f \\circ g)(x)$ for the same functions.\n\n**Solution:**\n$$(f \\circ g)(x) = f(g(x)) = 3(2x + 1) - 5 = 6x + 3 - 5 = 6x - 2$$\n\n**Example 3:** Find $(g \\circ f)(x)$.\n\n**Solution:**\n$$(g \\circ f)(x) = g(f(x)) = 2(3x - 5) + 1 = 6x - 10 + 1 = 6x - 9$$\n\nNote: $(f \\circ g)(x) = 6x - 2$ but $(g \\circ f)(x) = 6x - 9$. Order matters.\n\n**Example 4:** Find $(k \\circ p)(x)$ where $k(x) = x^2 + 4x + 5$ and $p(x) = \\sqrt{3x + 1}$.\n\n**Solution:**\n$$(k \\circ p)(x) = (\\sqrt{3x+1})^2 + 4\\sqrt{3x+1} + 5 = 3x + 1 + 4\\sqrt{3x+1} + 5 = 3x + 6 + 4\\sqrt{3x+1}$$\n\n**Example 5:** Write $H(x)=\\sqrt{3x-2}$ as a composition of two nonconstant functions.\n\n**Solution:** First compute $3x-2$. Then take its square root. Choose the inner function $g(x)=3x-2$ and the outer function $f(u)=\\sqrt{u}$. Check by substitution. We get $f(g(x))=\\sqrt{3x-2}=H(x)$. The outer function requires $3x-2\\ge0$. The composition and the original function both have domain $x\\ge2/3$.",
             },
           },
         ],
@@ -129,7 +129,7 @@ export const seedLesson2_7 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** Let $f(x) = 4x - 5$, $g(x) = x^2 - 2x + 4$, and $h(x) = 3(2)^x$.\n\na) Find $f(g(1))$.\n\nb) Find $h(h(0))$.\n\nc) Find $f(g(x))$.\n\n**Hint:** For (b), compute $h(0) = 3(2)^0 = 3$, then $h(3) = 3(2)^3$.\n\n**Problem 2:** Use $f$ and $g$ from Problem 1. Let $k(x) = 3 - 2x$. Find $(f \\circ g \\circ k)(2)$.\n\n**Hint:** Start with $k(2)$, then $g$ of that result, then $f$.",
+                "**Problem 1:** Let $f(x) = 4x - 5$, $g(x) = x^2 - 2x + 4$, and $h(x) = 3(2)^x$.\n\na) Find $f(g(1))$.\n\nb) Find $h(h(0))$.\n\nc) Find $f(g(x))$.\n\n**Hint:** For (b), compute $h(0) = 3(2)^0 = 3$, then $h(3) = 3(2)^3$.\n\n**Problem 2:** Use $f$ and $g$ from Problem 1. Let $k(x) = 3 - 2x$. Find $(f \\circ g \\circ k)(2)$.\n\n**Hint:** Start with $k(2)$, then $g$ of that result, then $f$.\n\n**Problem 3:** Write $P(x)=(2x+5)^4$ as a composition. Give the inner and outer functions. Check by substitution.\n\n**Hint:** Which operation comes last?",
             },
           },
         ],
@@ -145,7 +145,7 @@ export const seedLesson2_7 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** Let $f(x) = 4x - 5$, $g(x) = x^2 - 2x + 4$, $h(x) = 3(2)^x$.\n\na) Find $g(f(0))$.\n\nb) Find $h(k(2))$ where $k(x) = 3 - 2x$.\n\nc) Find $f(f(-1))$.\n\n**Problem 2:** Find $(g \\circ f)(x)$ where $f(x) = 4x - 5$ and $g(x) = x^2 - 2x + 4$.\n\n**Problem 3:** Use $f(1)=3$, $f(3)=5$, $f(5)=7$, $g(1)=3$, $g(3)=1$ and $g(5)=1$. Find $f(g(3))$ and $g(f(3))$.",
+                "**Problem 1:** Let $f(x) = 4x - 5$, $g(x) = x^2 - 2x + 4$, $h(x) = 3(2)^x$.\n\na) Find $g(f(0))$.\n\nb) Find $h(k(2))$ where $k(x) = 3 - 2x$.\n\nc) Find $f(f(-1))$.\n\n**Problem 2:** Find $(g \\circ f)(x)$ where $f(x) = 4x - 5$ and $g(x) = x^2 - 2x + 4$.\n\n**Problem 3:** Use $f(1)=3$, $f(3)=5$, $f(5)=7$, $g(1)=3$, $g(3)=1$ and $g(5)=1$. Find $f(g(3))$ and $g(f(3))$.\n\n**Problem 4:** Write $R(x)=1/\\sqrt{5-2x}$ as a composition of two nonconstant functions. Use an outer function that takes the reciprocal of a square root. Verify the composition and give its real domain. Show your work to your teacher.",
             },
           },
         ],

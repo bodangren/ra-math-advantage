@@ -19,6 +19,7 @@
 ## CED Learning Objectives
 
 - LO 2.7.A: Evaluate composite functions numerically, graphically, and algebraically, and find composite function expressions using f(g(x)) and (f∘g)(x) notation.
+- LO 2.7.C. Rewrite a given function as a composition of two or more functions.
 
 ## CED Essential Knowledge
 
@@ -82,7 +83,7 @@ Students evaluate compositions numerically (f(g(1)), g(f(0)), h(k(2)), f(f(−1)
 
 ## Lesson answers
 
-Use these answers only for [Version 3](../modules/unit-02-exponential-logarithmic/lesson-2-7/lesson.md). Check the original response separately. A retry gives no automatic credit.
+Use these answers only for [Version 4](../modules/unit-02-exponential-logarithmic/lesson-2-7/lesson.md). Check the original response separately. A retry gives no automatic credit.
 
 ## Guided Practice Key
 
@@ -93,6 +94,8 @@ Use these answers only for [Version 3](../modules/unit-02-exponential-logarithmi
 - **(c)** Substitute the whole expression for $g$. Then $f(g(x))=4(x^2-2x+4)-5=4x^2-8x+11$.
 
 **Problem 2.** Work from right to left. First $k(2)=3-4=-1$. Then $g(-1)=1+2+4=7$ and $f(7)=23$. Thus $(f\circ g\circ k)(2)=23$. An answer of 11 can result from skipping $k$. Ask for the inner value to check.
+
+**Problem 3.** Choose $g(x)=2x+5$ and $f(u)=u^4$. Then $f(g(x))=(2x+5)^4$ for all real inputs.
 
 ## Independent Practice Key
 
@@ -105,6 +108,8 @@ Use these answers only for [Version 3](../modules/unit-02-exponential-logarithmi
 **Problem 2.** Replace both inputs in $g$ with $4x-5$. Then $(g\circ f)(x)=(4x-5)^2-2(4x-5)+4=16x^2-48x+39$.
 
 **Problem 3.** Look up the inner output first. Since $g(3)=1$, $f(g(3))=f(1)=3$. Since $f(3)=5$, $g(f(3))=g(5)=1$. The order changes the output.
+
+**Problem 4.** One choice is $g(x)=5-2x$ and $f(u)=1/\sqrt{u}$. Then $f(g(x))=1/\sqrt{5-2x}$. The square root is in the denominator. This requires $5-2x>0$. Divide by $-2$ and reverse the inequality to obtain $x<5/2$. Accept equivalent decompositions that preserve the domain.
 
 ## Exit Ticket Key
 

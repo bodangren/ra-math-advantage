@@ -55,7 +55,7 @@ Average-rate calculation belongs to Topic 1.2. It is not an additional Topic 1.1
 
 The graph remains draft and inactive. Source-only blueprints do not establish usable practice. Verify the generator, renderer, grading, and evidence path before enabling each capability.
 
-The interval pilot assesses interval classification. The physical-context pilot assesses graph selection. LO 1.1.B graph construction remains a coverage gap. Selecting a supplied graph does not establish construction mastery.
+The interval pilot assesses interval classification. The physical-context pilot assesses graph selection. Automatic scoring for LO 1.1.B graph construction remains a coverage gap. Use authored worked example C and review the graph for Independent Practice Problem 4 by hand. Selecting a supplied graph does not establish construction mastery.
 
 Use readable graphs or complete accessible descriptions. Guided practice must require student work. Independent practice must conceal solutions until submission. State one endpoint convention in each prompt and use that convention in its grader.
 
@@ -63,13 +63,15 @@ The class plan allocates three instructional periods to Topic 1.1. Course public
 
 ## Lesson answers
 
-Use these answers only for [Version 3](../modules/unit-01-polynomial-rational/lesson-1-1/lesson.md). Check the original response separately. A retry gives no automatic credit.
+Use these answers only for [Version 4](../modules/unit-01-polynomial-rational/lesson-1-1/lesson.md). Check the original response separately. A retry gives no automatic credit.
 
 ## Guided Practice Key
 
 **Problem 1.** Use the stated linear change between readings. The temperature increases on $[6,14]$ and decreases on $[14,18]$. As $h$ increases from 10 to 12 hours, the temperature increases from 70 to 76 degrees, a rise of 6 degrees. The scale is unspecified.
 
 **Problem 2.** Yes. On $[-4,-1)$ the graph rises toward the axis while every output is negative. The graph reaches zero at $x=-1$. Its position relative to the axis gives the sign. Its upward motion gives the direction.
+
+**Problem 3.** Plot time in minutes horizontally and volume in liters vertically. Draw straight segments through $(0,9),(3,6),(4,6),(6,10)$. The segment from minute 3 to minute 4 is horizontal.
 
 ## Independent Practice Key
 
@@ -80,6 +82,8 @@ Use these answers only for [Version 3](../modules/unit-01-polynomial-rational/le
 **Topic 1.2 preview.** Every input step is 2. The average rates are $5/2,0,5/2,3$. The greatest is 3 output units per input unit on $[7,9]$. Keep this preview separate from Topic 1.1 mastery evidence.
 
 **Problem 3.** As $x$ increases from 5 to 9, $p(x)$ increases from $-3$ to 8. It increases by 5 on the first segment and by 6 on the next. The total increase is 11.
+
+**Problem 4.** Plot elapsed time in seconds horizontally and distance from home in meters vertically. Join $(0,0),(4,12),(6,12),(9,3)$ with straight segments. Distance increases at a constant rate, stays at 12 during the stop and decreases at the same rate. The cyclist travels 9 meters back. She remains 3 meters from home. Check the graph itself, including units and the horizontal segment. A list of points alone does not show construction.
 
 ## Exit Ticket Key
 

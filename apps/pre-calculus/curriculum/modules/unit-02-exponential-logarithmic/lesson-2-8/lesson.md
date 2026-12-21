@@ -83,6 +83,10 @@ $$g(f(x)) = \frac{1}{2}(2x - 3) + \frac{3}{2} = x - \frac{3}{2} + \frac{3}{2} = 
 
 Yes, they are inverses.
 
+**Example 4:** A function has exactly the pairs $(2,-4),(5,0),(8,3)$. Find all pairs of its inverse.
+
+**Solution:** The three outputs are distinct. Each output can serve as an input to the inverse. Since $f(2)=-4$, the inverse sends $-4$ to 2. Exchange the coordinates of every pair. The inverse pairs are $(-4,2),(0,5),(3,8)$. Check the middle pair. The function sends 5 to 0 and the inverse sends 0 back to 5.
+
 ## Guided Practice
 
 ### Section: text
@@ -112,6 +116,8 @@ c) Find $(f^{-1} \circ f)(-2)$.
 **Problem 3:** Show that $n(x) = 6/(x - 4)$ and $p(x) = 6/x + 4$ are inverses by verifying both compositions.
 
 **Problem 4:** The function $k$ is continuous and one-to-one on its domain $[-4,11]$. Its minimum value is $-2$ and its maximum value is 8. What are the domain and range of $k^{-1}$?
+
+**Problem 5:** The pairs of a function are $(-2,6),(4,-5),(7,0),(9,3)$. List every ordered pair of its inverse. Give the domain and range of the inverse. Explain why the inverse is a function. Show your work to your teacher.
 
 ## Reflection
 

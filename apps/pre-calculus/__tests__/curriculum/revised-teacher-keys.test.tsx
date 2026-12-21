@@ -20,7 +20,8 @@ it.each(topics)(
     const path = "modules/" + directory + "/lesson-" + topic.replace(".", "-") + "/lesson.md";
     const lesson = read(path);
     const guide = keyFor(topic);
-    const version = topic === "2.6" ? 2 : 3;
+    const version = Number(guide.match(/Use these answers only for \[Version (\d+)\]/)?.[1]);
+    expect(version).toBeGreaterThan(1);
     expect(guide).toContain("[Version " + version + "](../" + path + ")");
     expect(read("README.md")).toContain(
       "(topics/unit-" + topic[0] + "-topic-" + topic + ".md#lesson-answers)",

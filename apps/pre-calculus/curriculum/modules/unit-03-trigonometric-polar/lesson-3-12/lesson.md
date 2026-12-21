@@ -65,6 +65,13 @@ Trigonometric identities are equations that are true for every value in the doma
 **Solution:**
 - Require $\cos\theta\ne0$. Use $1+\tan^2\theta=\sec^2\theta$ to get $\tan^2\theta-\sec^2\theta=-1$.
 
+**Example 5:** Solve $\cos(2x)=\sin x$ on $[0,2\pi)$.
+
+**Solution:** Both sides exist throughout this interval. Use $\cos(2x)=1-2\sin^2 x$.
+Move all terms to one side to get $2\sin^2 x+\sin x-1=0$. Factor to get $(2\sin x-1)(\sin x+1)=0$.
+Thus $\sin x=1/2$ or $\sin x=-1$. The positive value gives $\pi/6$ and $5\pi/6$. The negative value gives $3\pi/2$.
+At the first two angles, both sides of the original equation equal $1/2$. At $3\pi/2$, both equal $-1$. All three angles satisfy the interval.
+
 ## Guided Practice
 
 ### Section: text
@@ -80,6 +87,10 @@ Trigonometric identities are equations that are true for every value in the doma
 **Problem 3:** Expand $(\sin(x) + \cos(x))^2$ and simplify using identities.
 
 **Hint:** Expand the square, then recognize $\sin^2x + \cos^2x = 1$.
+
+**Problem 4:** Solve $\cos(2x)=-\sin x$ on $[0,2\pi)$. Check each solution.
+
+**Hint:** Write the equation in terms of sine. Which sign changes in the quadratic from Example 5?
 
 ## Independent Practice
 
@@ -98,6 +109,11 @@ Trigonometric identities are equations that are true for every value in the doma
 **Problem 3:** $\cos(\pi/8)\cos(\pi/16) - \sin(\pi/8)\sin(\pi/16)$ equals what single trig value?
 
 **Hint:** This matches the cosine sum identity $\cos(\alpha)\cos(\beta) - \sin(\alpha)\sin(\beta)$.
+
+**Problem 4:** Solve each equation on $[0,2\pi)$. State all original restrictions before you rewrite. Check each candidate in the original equation. Show your work to your teacher.
+
+- **(a)** $\cos(2x)=\cos x$
+- **(b)** $\tan x\csc x=1$
 
 ## Reflection
 

@@ -66,7 +66,11 @@ it("has one written lesson per topic in every unit", () => {
 it.each(ids)("matches the seven authored sections and keeps prior work for %s", async (id) => {
   const { db, rows } = createHarness();
   const topic = id.replace("_", ".");
-  const edition = topic === "2.6" ? 2 : 3;
+  const revised = ["1.1", "1.5", "1.14", "2.2", "2.7", "2.8", "2.13", "3.1", "3.4", "3.8", "3.12"];
+  const edition = revised.includes(topic) ? 4 : topic === "2.6" ? 2 : 3;
+  expect(read("topics/unit-" + topic[0] + "-topic-" + topic + ".md")).toContain(
+    "[Version " + edition + "]",
+  );
   const seed = lessons["../../../convex/seed/seed_lesson_" + id + ".ts"]["seedLesson" + id];
   const load = async () => Reflect.get(seed, "_handler")({ db }, {});
   const first = await load();

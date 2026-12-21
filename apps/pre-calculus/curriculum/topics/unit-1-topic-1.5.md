@@ -19,6 +19,7 @@
 ## CED Learning Objectives
 
 - LO 1.5.A: Determine the zeros and the multiplicities of polynomial functions and relate the multiplicity of a zero to the graph of the function.
+- LO 1.5.B. Determine whether a polynomial function is even, odd or neither.
 
 ## CED Essential Knowledge
 
@@ -82,13 +83,15 @@
 
 ## Lesson answers
 
-Use these answers only for [Version 3](../modules/unit-01-polynomial-rational/lesson-1-5/lesson.md). Check the original response separately. A retry gives no automatic credit.
+Use these answers only for [Version 4](../modules/unit-01-polynomial-rational/lesson-1-5/lesson.md). Check the original response separately. A retry gives no automatic credit.
 
 ## Guided Practice Key
 
 **Problem 1.** Factor $x^3-4x=x(x-2)(x+2)$. Each zero, $-2,0,2$, has multiplicity 1. The graph crosses the axis at each zero.
 
 **Problem 2.** The square $(x+2)^2$ is positive except at $-2$. The factor $x-5$ is negative to the left of 5 and positive to its right. Include both zeros, $-2$ and 5. The solution is $(-\infty,5]$.
+
+**Problem 3.** $q(-x)=2(-x)^5-3(-x)=-2x^5+3x=-q(x)$. The function is odd.
 
 ## Independent Practice Key
 
@@ -102,6 +105,8 @@ Use these answers only for [Version 3](../modules/unit-01-polynomial-rational/le
 For example, $(x-3)^2(x^2+9)((x-4)^2+1)$ has exactly these zeros. Check complete factorization separately.
 
 **Problem 3.** From left to right, the zeros are $-3,1,2$. Each has multiplicity 1. The signs on the four open intervals are $-,+,-,+$. Exclude the zeros because the inequality is strict. The solution is $(-\infty,-3)\cup(1,2)$.
+
+**Problem 4.** $a(-x)=x^4-3x^2+2=a(x)$, so $a$ is even. Also $b(-x)=-x^3+2x=-b(x)$, so $b$ is odd. For $c$, the expression $c(-x)=x^2-x$ differs from both $x^2+x$ and $-x^2-x$ as a polynomial. Thus $c$ is neither. Require an identity for each even or odd claim. A single pair of matching values is insufficient.
 
 ### Complete factorization
 

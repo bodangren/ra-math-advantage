@@ -18,7 +18,8 @@
 
 ## CED Learning Objectives
 
-- LO 2.2.A: Determine from a table of values or a graph whether a function is linear, exponential, or neither, and use two data points to construct linear and exponential models for real-world contexts.
+- LO 2.2.A. Construct real functions that extend arithmetic and geometric sequences.
+- LO 2.2.B. Describe similarities and differences between linear and exponential functions.
 
 ## CED Essential Knowledge
 
@@ -81,7 +82,7 @@ Students receive tables and must determine function type by computing difference
 
 ## Lesson answers
 
-Use these answers only for [Version 3](../modules/unit-02-exponential-logarithmic/lesson-2-2/lesson.md). Check the original response separately. A retry gives no automatic credit.
+Use these answers only for [Version 4](../modules/unit-02-exponential-logarithmic/lesson-2-2/lesson.md). Check the original response separately. A retry gives no automatic credit.
 
 ## Guided Practice Key
 
@@ -92,6 +93,8 @@ Use these answers only for [Version 3](../modules/unit-02-exponential-logarithmi
 - **(c)** Exponential. Each input step of 2 doubles the output. The factor per unit is $\sqrt2$.
 
 **Problem 2.** Over 3 hours the multiplier is $20000/2500=8$. The hourly factor is $\sqrt[3]{8}=2$. From hour 3 to hour 10 there are 7 steps. The model predicts $2500(2)^7=320000$ viewers.
+
+**Problem 3.** Use $L(x)=8+2x$ and $E(x)=8(1/2)^x$ on the real numbers. At 1 the outputs are 10 and 4. For every unit step, the line increases by 2 and the exponential decreases by half of its current value.
 
 ## Independent Practice Key
 
@@ -104,6 +107,8 @@ Use these answers only for [Version 3](../modules/unit-02-exponential-logarithmi
 **Problem 2.** The hourly increase is $(22250-11750)/(11-5)=1750$ passengers. Another 7 hours give $22250+7(1750)=34500$ passengers by 6 PM.
 
 **Problem 3.** The growth factor over 56 years is $71400/417$. The year 2000 is $2000-1963=37$ years after the start. The estimate is $417(71400/417)^{37/56}\approx12470.46$. Round to 12,470 nesting pairs.
+
+**Problem 4.** The common difference is 6. The common ratio is 9. The rules $L(x)=6+6x$ and $G(x)=3(9)^x$ apply to all real inputs. At $0,1,2$ they give $6,12,18$ and $3,27,243$. Halfway between 1 and 2, $L(1.5)=15$ and $G(1.5)=81$ because $9^{3/2}=27$. Both increase on the real line. Each unit step adds 6 to the linear output and changes the exponential output by a factor of 9. Check the extensions and the comparison separately.
 
 ## Exit Ticket Key
 

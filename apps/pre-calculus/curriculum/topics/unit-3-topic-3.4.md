@@ -83,7 +83,7 @@ The concavity analysis is new for many students: a sinusoidal graph is concave d
 
 ## Lesson answers
 
-Use these answers only for [Version 3](../modules/unit-03-trigonometric-polar/lesson-3-4/lesson.md). Check the original response separately. A retry gives no automatic credit.
+Use these answers only for [Version 4](../modules/unit-03-trigonometric-polar/lesson-3-4/lesson.md). Check the original response separately. A retry gives no automatic credit.
 
 ## Guided Practice Key
 
@@ -99,6 +99,8 @@ The maximum and the next minimum are half a cycle apart. The period is $2(\pi-0)
 
 **Problem 3.** Average the two outputs for the midline $y=(1+0)/2=1/2$. Half their difference gives the amplitude $(1-0)/2=1/2$.
 
+**Problem 4.** For $0,\pi/2,\pi$, plot sine values $0,1,0$ and cosine values $1,0,-1$. The circle point at $5\pi/6$ is $(-\sqrt{3}/2,1/2)$. Mark $(5\pi/6,1/2)$ on the sine graph and $(5\pi/6,-\sqrt{3}/2)$ on the cosine graph. Draw smooth curves.
+
 ## Independent Practice Key
 
 **Problem 1.** Use the width of one cycle for the period. Its reciprocal gives the frequency in cycles per radian.
@@ -112,6 +114,9 @@ The amplitude is $(0-(-10))/2=5$. The midline is $y=(0+(-10))/2=-5$.
 **Problem 3.** On $(0,\pi/2)$ the horizontal coordinate decreases from 1 toward 0. Cosine stays positive. Its graph is above the midline and becomes steeper as it falls. It is concave down.
 
 **Problem 4.** On the unit circle, the horizontal coordinate goes from 1 to $-1$ and back to 1. Its first return to 1 takes one full turn. Thus the period is $2\pi$ radians. The amplitude is $(1-(-1))/2=1$. The midline is $y=(1+(-1))/2=0$.
+
+**Problem 5.** The circle points at successive quarter turns are $(1,0),(0,1),(-1,0),(0,-1),(1,0)$. Plot the angle in radians horizontally. The vertical values are $0,1,0,-1,0$ for sine and $1,0,-1,0,1$ for cosine. Check both smooth curves.
+The angle $4\pi/3$ has reference angle $\pi/3$. Both coordinates are negative in quadrant III. The circle point is $(-1/2,-\sqrt{3}/2)$. Mark $(4\pi/3,-\sqrt{3}/2)$ on the sine graph and $(4\pi/3,-1/2)$ on the cosine graph.
 
 ## Exit Ticket Key
 

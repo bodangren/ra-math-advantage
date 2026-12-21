@@ -18,7 +18,8 @@
 
 ## CED Learning Objectives
 
-- LO 2.8.A: Find inverse relations numerically, graphically, and analytically; verify two functions are inverses using composition; and sketch inverse graphs by reflecting over y = x.
+- LO 2.8.A. Determine the input-output pairs of the inverse of a function.
+- LO 2.8.B. Find the inverse function analytically. Check the domain and verify by composition.
 
 ## CED Essential Knowledge
 
@@ -81,7 +82,7 @@ Students find inverse relations from tables and graphs, sketch inverses on the s
 
 ## Lesson answers
 
-Use these answers only for [Version 3](../modules/unit-02-exponential-logarithmic/lesson-2-8/lesson.md). Check the original response separately. A retry gives no automatic credit.
+Use these answers only for [Version 4](../modules/unit-02-exponential-logarithmic/lesson-2-8/lesson.md). Check the original response separately. A retry gives no automatic credit.
 
 ## Guided Practice Key
 
@@ -105,6 +106,8 @@ The inverse is $f^{-1}(x)=(2x+3)/(1-x)$. Its domain excludes 1 and its range exc
 For $x\ne4$, $p(n(x))=6/(6/(x-4))+4=x-4+4=x$. Both compositions give the identity on the required domains.
 
 **Problem 4.** Continuity gives every output between the minimum and maximum. The one-to-one condition ensures an inverse function. Exchange the original range and domain. The inverse has domain $[-2,8]$ and range $[-4,11]$.
+
+**Problem 5.** Exchange each input and output. The inverse pairs are $(6,-2),(-5,4),(0,7),(3,9)$. The domain is $\{-5,0,3,6\}$ and the range is $\{-2,4,7,9\}$. The original outputs are distinct. Each inverse input has exactly one output. Accept the pairs in any order.
 
 ## Exit Ticket Key
 

@@ -61,6 +61,10 @@ The model is $R(t)\approx 0.293711t^3-1.899461t^2+2.759389t+1.467655$. Keep the 
 
 The input is $2008-1988=20$. The prediction is $F(20)=1.06(20)+23.8=45$. This gives 45%. The input is within the observed range, so the estimate is an interpolation.
 
+**Example 4:** A printer charges 120 dollars to set up a job and 3 dollars for each poster. Model the average cost per poster for an order of $n$ posters.
+
+**Solution:** The total cost is $120+3n$ dollars. Divide the total by the number of posters. The average cost is $A(n)=(120+3n)/n=3+120/n$ dollars per poster. The domain consists of positive integers. At $n=20$ the cost is $180/20=9$ dollars per poster. Larger orders spread the setup charge over more posters. The average approaches 3 dollars from above.
+
 ## Guided Practice
 
 ### Section: text
@@ -74,6 +78,10 @@ The input is $2008-1988=20$. The prediction is $F(20)=1.06(20)+23.8=45$. This gi
 **Problem 3:** A cubic model predicts a population will be negative in the year 2080. What does this tell you about the model's appropriateness for long-term prediction?
 *Hint:* Can population ever be negative?
 
+**Problem 4:** A group rents a bus for 240 dollars. Each rider also pays a 6 dollar admission fee. The bus holds 40 riders. Write a rational model for the average cost per rider. Give the domain.
+
+**Hint:** Find the total cost for $n$ riders before dividing by $n$.
+
 ## Independent Practice
 
 ### Section: text
@@ -83,6 +91,8 @@ The input is $2008-1988=20$. The prediction is $F(20)=1.06(20)+23.8=45$. This gi
 **Problem 2:** A model predicts the number of registered voters will be 95,000 in 2035. The original data spans 2000–2020. The model is quadratic. Evaluate whether this extrapolation is reasonable, considering that quadratic functions have unbounded end behavior.
 
 **Problem 3:** Use $F(t)=1.06t+23.8$ for the percentage of doctors who are women. Here $t$ counts years since 1988. The data cover $0\le t\le25$. For 2021, use a recorded value of 55%. Compute the residual in percentage points. Interpret its sign and discuss whether the linear model remains appropriate.
+
+**Problem 4:** A tank holds 10 liters of water with 40 grams of dissolved salt. A solution with 3 grams of salt per liter flows into the tank. The tank holds at most 50 liters. No liquid leaves. Assume the volumes add. Construct a rational function for the salt concentration after $x$ liters enter. State the domain and units. Check the model when $x=0$ and when the tank is full. Show your work to your teacher.
 
 ## Reflection
 

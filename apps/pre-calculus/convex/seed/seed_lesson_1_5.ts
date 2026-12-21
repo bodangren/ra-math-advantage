@@ -33,7 +33,7 @@ import {
 } from "@math-platform/math-content/knowledge-space";
 
 export const lesson1_5Slug = "1-5-polynomial-functions-complex-zeros";
-export const lesson1_5Version = 3;
+export const lesson1_5Version = 4;
 
 interface SeedLesson1_5Result {
   lessonId: Id<"lessons">;
@@ -143,7 +143,7 @@ export const seedLesson1_5 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Example 1:** Find all real zeros with multiplicity.\n\na) $f(x) = -2x^3(x+1)(x-4)^2$ → Degree: $3 + 1 + 2 = 6$. Zeros: $x = 0$ (mult. 3), $x = -1$ (mult. 1), $x = 4$ (mult. 2).\n\nb) $g(x) = 3(x^2 - 4)(x - 2)^4 = 3(x-2)(x+2)(x-2)^4$ → Zeros: $x = 2$ (mult. 5), $x = -2$ (mult. 1).\n\n**Example 2.** A polynomial $f$ with real coefficients has three distinct real zeros and the nonreal zero $x=i\\sqrt{3}$. What is its least possible degree?\n\nThe conjugate $-i\\sqrt{3}$ must also be a zero. The pair contributes two zeros. The three real zeros raise the minimum degree to 5. For example, $f(x)=x(x-1)(x+1)(x^2+3)$ has exactly these types of zeros.\n\n**Example 3:** Solve $(x - 3)(x + 1)(x + 4) > 0$.\n\nRoots: $x = -4$, $x = -1$, $x = 3$. Test intervals:\n- $(-\\infty, -4)$: test $x = -5$ → $(-)(-)(-) = -$. Not part of solution.\n- $(-4,-1)$ gives $(-)(-)(+)=+$ at $x=-2$. Include this interval.\n- $(-1, 3)$: test $x = 0$ → $(-)(+)(+) = -$. Not part of solution.\n- $(3, \\infty)$: test $x = 4$ → $(+)(+)(+) = +$. **Solution.**\n\nSolution: $(-4, -1) \\cup (3, \\infty)$.",
+                "**Example 1:** Find all real zeros with multiplicity.\n\na) $f(x) = -2x^3(x+1)(x-4)^2$ → Degree: $3 + 1 + 2 = 6$. Zeros: $x = 0$ (mult. 3), $x = -1$ (mult. 1), $x = 4$ (mult. 2).\n\nb) $g(x) = 3(x^2 - 4)(x - 2)^4 = 3(x-2)(x+2)(x-2)^4$ → Zeros: $x = 2$ (mult. 5), $x = -2$ (mult. 1).\n\n**Example 2.** A polynomial $f$ with real coefficients has three distinct real zeros and the nonreal zero $x=i\\sqrt{3}$. What is its least possible degree?\n\nThe conjugate $-i\\sqrt{3}$ must also be a zero. The pair contributes two zeros. The three real zeros raise the minimum degree to 5. For example, $f(x)=x(x-1)(x+1)(x^2+3)$ has exactly these types of zeros.\n\n**Example 3:** Solve $(x - 3)(x + 1)(x + 4) > 0$.\n\nRoots: $x = -4$, $x = -1$, $x = 3$. Test intervals:\n- $(-\\infty, -4)$: test $x = -5$ → $(-)(-)(-) = -$. Not part of solution.\n- $(-4,-1)$ gives $(-)(-)(+)=+$ at $x=-2$. Include this interval.\n- $(-1, 3)$: test $x = 0$ → $(-)(+)(+) = -$. Not part of solution.\n- $(3, \\infty)$: test $x = 4$ → $(+)(+)(+) = +$. **Solution.**\n\nSolution: $(-4, -1) \\cup (3, \\infty)$.\n\n**Example 4:** Classify $p(x)=2x^4-3x^2+1$ and $h(x)=x^3+1$ as even, odd or neither.\n\n**Solution:** Substitute $-x$ for every $x$. For the first polynomial, $p(-x)=2(-x)^4-3(-x)^2+1=2x^4-3x^2+1$. Since $p(-x)=p(x)$ for every real input, the function is even. For the second polynomial, $h(-x)=-x^3+1$. The cubic term changes sign. The constant stays positive. This result equals neither $h(x)$ nor $-h(x)$ as a polynomial, so the function is neither even nor odd.",
             },
           },
         ],
@@ -159,7 +159,7 @@ export const seedLesson1_5 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** $f(x) = x^3 - 4x$. Factor completely, find all zeros with multiplicity, and state whether the graph crosses or is tangent at each zero.\n\n**Hint:** Factor: $x(x^2 - 4) = x(x-2)(x+2)$. All zeros have multiplicity 1 (odd), so the graph crosses at every zero.\n\n**Problem 2:** Solve $(x+2)^2(x-5) \\leq 0$.\n\n**Hint:** Root at $x = -2$ (even — tangent) and $x = 5$ (odd — crosses). Use a sign chart. Since the inequality is $\\leq$, include endpoints where $f(x) = 0$.",
+                "**Problem 1:** $f(x) = x^3 - 4x$. Factor completely, find all zeros with multiplicity, and state whether the graph crosses or is tangent at each zero.\n\n**Hint:** Factor: $x(x^2 - 4) = x(x-2)(x+2)$. All zeros have multiplicity 1 (odd), so the graph crosses at every zero.\n\n**Problem 2:** Solve $(x+2)^2(x-5) \\leq 0$.\n\n**Hint:** Root at $x = -2$ (even — tangent) and $x = 5$ (odd — crosses). Use a sign chart. Since the inequality is $\\leq$, include endpoints where $f(x) = 0$.\n\n**Problem 3:** Classify $q(x)=2x^5-3x$. Show how $q(-x)$ compares with $q(x)$ and $-q(x)$.\n\n**Hint:** Write each negative input in parentheses before applying the exponent.",
             },
           },
         ],
@@ -175,7 +175,7 @@ export const seedLesson1_5 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** $g(x) = -2x(x-5)^3(x+1)^2$. Find all zeros with multiplicity and describe the graph behavior at each.\n\n**Problem 2:** A polynomial with real coefficients has zeros $x = 3$ (multiplicity 2), $x = 3i$, and $x = 4 - i$. What is the least possible degree? Justify your answer.\n\n**Problem 3:** Solve $(x+3)(x-1)(x-2) < 0$.",
+                "**Problem 1:** $g(x) = -2x(x-5)^3(x+1)^2$. Find all zeros with multiplicity and describe the graph behavior at each.\n\n**Problem 2:** A polynomial with real coefficients has zeros $x = 3$ (multiplicity 2), $x = 3i$, and $x = 4 - i$. What is the least possible degree? Justify your answer.\n\n**Problem 3:** Solve $(x+3)(x-1)(x-2) < 0$.\n\n**Problem 4:** Classify $a(x)=x^4-3x^2+2$, $b(x)=x^3-2x$ and $c(x)=x^2+x$ as even, odd or neither. Justify each answer for all real inputs. Show your work to your teacher.",
             },
           },
         ],

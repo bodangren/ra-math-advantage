@@ -3,7 +3,7 @@ import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 
 export const lesson3_8Slug = "3-8-tangent-function";
-export const lesson3_8Version = 3;
+export const lesson3_8Version = 4;
 
 interface SeedLesson3_8Result {
   lessonId: Id<"lessons">;
@@ -113,7 +113,7 @@ export const seedLesson3_8 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Example 1:** Find the period of $h(x) = 7\\tan(3x) - 4$.\n\n**Solution:** Period = $\\pi/|b| = \\pi/3$.\n\n**Example 2:** Find the vertical asymptotes of $j(\\theta) = \\tan(2\\theta)$.\n\n**Solution:** Asymptotes occur where $2\\theta = \\pi/2 + k\\pi$, so $\\theta = \\pi/4 + k\\pi/2$. The asymptotes are at $\\ldots, -\\pi/4, \\pi/4, 3\\pi/4, 5\\pi/4, \\ldots$\n\n**Example 3:** Find the vertical asymptotes of $g(\\theta) = 2\\tan(\\theta - 1/3)$.\n\n**Solution:** Start with the standard asymptotes at $\\theta = \\pi/2 + k\\pi$, then shift right by $1/3$: $\\theta = \\pi/2 + k\\pi + 1/3$.\n\n**Example 4:** Find exact values: $\\tan(5\\pi/6)$, $\\tan(4\\pi/3)$, $\\tan(7\\pi/4)$.\n\n**Solution:**\n- $\\tan(5\\pi/6) = \\sin(5\\pi/6)/\\cos(5\\pi/6) = (1/2)/(-\\sqrt{3}/2) = -\\frac{\\sqrt{3}}{3}$\n- $\\tan(4\\pi/3) = \\sin(4\\pi/3)/\\cos(4\\pi/3) = (-\\sqrt{3}/2)/(-1/2) = \\sqrt{3}$\n- $\\tan(7\\pi/4) = \\sin(7\\pi/4)/\\cos(7\\pi/4) = (-\\sqrt{2}/2)/(\\sqrt{2}/2) = -1$",
+                "**Example 1:** Find the period of $h(x) = 7\\tan(3x) - 4$.\n\n**Solution:** Period = $\\pi/|b| = \\pi/3$.\n\n**Example 2:** Find the vertical asymptotes of $j(\\theta) = \\tan(2\\theta)$.\n\n**Solution:** Asymptotes occur where $2\\theta = \\pi/2 + k\\pi$, so $\\theta = \\pi/4 + k\\pi/2$. The asymptotes are at $\\ldots, -\\pi/4, \\pi/4, 3\\pi/4, 5\\pi/4, \\ldots$\n\n**Example 3:** Find the vertical asymptotes of $g(\\theta) = 2\\tan(\\theta - 1/3)$.\n\n**Solution:** Start with the standard asymptotes at $\\theta = \\pi/2 + k\\pi$, then shift right by $1/3$: $\\theta = \\pi/2 + k\\pi + 1/3$.\n\n**Example 4:** Find exact values: $\\tan(5\\pi/6)$, $\\tan(4\\pi/3)$, $\\tan(7\\pi/4)$.\n\n**Solution:**\n- $\\tan(5\\pi/6) = \\sin(5\\pi/6)/\\cos(5\\pi/6) = (1/2)/(-\\sqrt{3}/2) = -\\frac{\\sqrt{3}}{3}$\n- $\\tan(4\\pi/3) = \\sin(4\\pi/3)/\\cos(4\\pi/3) = (-\\sqrt{3}/2)/(-1/2) = \\sqrt{3}$\n- $\\tan(7\\pi/4) = \\sin(7\\pi/4)/\\cos(7\\pi/4) = (-\\sqrt{2}/2)/(\\sqrt{2}/2) = -1$\n\n**Example 5:** Use the unit circle to construct the tangent graph between $-\\pi/2$ and $\\pi/2$. Explain how to repeat this branch.\n\n**Solution:** For the circle point $(x,y)$, the slope of the terminal ray is $y/x$ when $x\\ne0$.\n\n| Angle in radians | Circle point | Slope |\n| --- | --- | --- |\n| $-\\pi/2$ | $(0,-1)$ | Undefined |\n| $-\\pi/4$ | $(\\sqrt{2}/2,-\\sqrt{2}/2)$ | $-1$ |\n| $0$ | $(1,0)$ | $0$ |\n| $\\pi/4$ | $(\\sqrt{2}/2,\\sqrt{2}/2)$ | $1$ |\n| $\\pi/2$ | $(0,1)$ | Undefined |\n\nPlot angle horizontally and slope vertically. At both ends, $x=0$. Draw vertical asymptotes there.\nInside this interval, $x$ is positive. As $x$ approaches zero, the slope approaches $-\\infty$ near the left end and $+\\infty$ near the right end.\nDraw a smooth increasing curve through $(-\\pi/4,-1),(0,0),(\\pi/4,1)$.\nA half turn changes $(x,y)$ to $(-x,-y)$ and preserves the slope. Repeat the branch every $\\pi$ radians. Never connect branches across $\\theta=\\pi/2+k\\pi$ for integer $k$.\n\n![An increasing tangent branch crosses zero at angle zero. The slope is negative one at negative pi over four and one at pi over four. Dashed vertical lines mark the excluded angles.](/circle-tangent.svg)",
             },
           },
         ],
@@ -129,7 +129,7 @@ export const seedLesson3_8 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** Find the period and vertical asymptotes of $f(\\theta) = 3\\tan(2\\theta - \\pi)$.\n\n**Hint:** Period = $\\pi/2$. Asymptotes where $2\\theta - \\pi = \\pi/2 + k\\pi$.\n\n**Problem 2:** Find $\\tan(\\pi/6)$, $\\tan(\\pi/4)$, and $\\tan(\\pi/3)$ using $\\tan \\theta = \\sin \\theta / \\cos \\theta$.\n\n**Hint:** Use the known unit circle values for sine and cosine, then divide.\n\n**Problem 3:** Explain why $\\tan(3\\pi/2)$ is undefined.\n\n**Hint:** $\\tan(3\\pi/2) = \\sin(3\\pi/2)/\\cos(3\\pi/2) = (-1)/0$. Division by zero is undefined.",
+                "**Problem 1:** Find the period and vertical asymptotes of $f(\\theta) = 3\\tan(2\\theta - \\pi)$.\n\n**Hint:** Period = $\\pi/2$. Asymptotes where $2\\theta - \\pi = \\pi/2 + k\\pi$.\n\n**Problem 2:** Find $\\tan(\\pi/6)$, $\\tan(\\pi/4)$, and $\\tan(\\pi/3)$ using $\\tan \\theta = \\sin \\theta / \\cos \\theta$.\n\n**Hint:** Use the known unit circle values for sine and cosine, then divide.\n\n**Problem 3:** Explain why $\\tan(3\\pi/2)$ is undefined.\n\n**Hint:** $\\tan(3\\pi/2) = \\sin(3\\pi/2)/\\cos(3\\pi/2) = (-1)/0$. Division by zero is undefined.\n\n**Problem 4:** Find the unit circle point at $-3\\pi/4$. Plot its slope on the tangent graph. Sketch the branch that contains this point. Label its zero and both asymptotes.\n\n**Hint:** Which angle in the worked branch differs by a half turn?",
             },
           },
         ],
@@ -145,7 +145,7 @@ export const seedLesson3_8 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** Find the periods: (a) $f(\\theta) = \\tan(3\\theta)$, (b) $g(\\theta) = 5\\tan(\\theta/4) - 2$, (c) $h(\\theta) = \\tan(\\pi\\theta)$.\n\n**Problem 2:** Find all vertical asymptotes on $[0, 2\\pi]$: (a) $j(\\theta) = \\tan(2\\theta)$, (b) $f(\\theta) = \\tan(\\theta/2)$.\n\n**Problem 3:** Find exact values without a calculator: $\\tan(17\\pi/6)$, $\\tan(3\\pi/4)$, $\\tan(2\\pi/3)$, $\\tan(5\\pi/3)$, $\\tan(11\\pi/6)$, $\\tan(\\pi)$.",
+                "**Problem 1:** Find the periods: (a) $f(\\theta) = \\tan(3\\theta)$, (b) $g(\\theta) = 5\\tan(\\theta/4) - 2$, (c) $h(\\theta) = \\tan(\\pi\\theta)$.\n\n**Problem 2:** Find all vertical asymptotes on $[0, 2\\pi]$: (a) $j(\\theta) = \\tan(2\\theta)$, (b) $f(\\theta) = \\tan(\\theta/2)$.\n\n**Problem 3:** Find exact values without a calculator: $\\tan(17\\pi/6)$, $\\tan(3\\pi/4)$, $\\tan(2\\pi/3)$, $\\tan(5\\pi/3)$, $\\tan(11\\pi/6)$, $\\tan(\\pi)$.\n\n**Problem 4:** Use unit circle coordinates to make a slope table at $3\\pi/4,\\pi,5\\pi/4$. Draw the tangent graph on $(\\pi/2,3\\pi/2)$. Label both axes, the zero and both asymptotes. Explain the sign of the slope on each side of the zero. Describe the behavior near each end. Show your table and graph to your teacher.",
             },
           },
         ],

@@ -57,6 +57,15 @@ Periodic functions model real-world cyclical phenomena: rotating objects, oscill
 - $h(-2)$: $-2 + 5 = 3$, so $h(-2) = h(3) = 0$.
 - $h(h(9))$: First find $h(9)$. Since $9 - 5 = 4$, $h(9) = h(4) = 3$. Then $h(3) = 0$. So $h(h(9)) = 0$.
 
+**Example 4:** A tank holds 2 liters of water. It fills at a constant rate to 8 liters in 2 minutes. It then drains at a constant rate to 2 liters in 4 minutes. The cycle repeats. Sketch the volume for the first 12 minutes.
+
+**Solution:** Plot time in minutes on the horizontal axis and volume in liters on the vertical axis.
+Start at $(0,2)$. The first peak is $(2,8)$. Draining takes 4 more minutes, so the first cycle ends at $(6,2)$.
+The period is $2+4=6$ minutes. Add 6 to each time to repeat the cycle.
+Join $(0,2),(2,8),(6,2),(8,8),(12,2)$ with straight segments. Each rate is constant. The shorter filling time gives a steeper segment.
+
+![The volume rises from 2 to 8 liters in 2 minutes. It falls to 2 liters in the next 4 minutes. The same pattern repeats from minute 6 to minute 12.](/periodic-tank.svg)
+
 ## Guided Practice
 
 ### Section: text
@@ -73,6 +82,10 @@ Periodic functions model real-world cyclical phenomena: rotating objects, oscill
 
 **Hint:** Use $p(x) = p(x - kP)$ with $k$ chosen so the result lands on a known input.
 
+**Problem 4:** A lift starts 1 meter above the floor. It rises at constant speed to 7 meters in 3 seconds. It stops for 2 seconds. It returns at constant speed to its starting height in 1 second. It repeats this motion. Sketch two cycles of height against time. Label each change in motion.
+
+**Hint:** Add the time for each stage to the previous time. What slope represents the stop?
+
 ## Independent Practice
 
 ### Section: text
@@ -86,6 +99,8 @@ Periodic functions model real-world cyclical phenomena: rotating objects, oscill
 **Part (A)** Sketch one period. Label points F, G, J, K and P at times $0, 2, 4, 6, 8$ seconds in that order. Give the coordinates $(t, d(t))$ of each point.
 
 **Part (B)** Between G and J, is $d$ positive or negative? Is it increasing or decreasing?
+
+Show your graph and your explanation for Problem 3 to your teacher.
 
 ## Reflection
 

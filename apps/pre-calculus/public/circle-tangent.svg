@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 350" role="img" aria-labelledby="title description">
+  <title id="title">Tangent between two vertical asymptotes</title>
+  <desc id="description">The slope increases without bound from negative to positive through (−π/4, −1), (0, 0) and (π/4, 1). Neither −π/2 nor π/2 has a defined slope.</desc>
+  <rect width="440" height="350" rx="10" fill="white"/>
+  <g font-family="system-ui, sans-serif" font-size="15" fill="#162f44">
+    <text x="220" y="21" text-anchor="middle">Slope</text>
+    <path d="M44 32V284 M396 32V284" stroke="#af3911" stroke-width="2" stroke-dasharray="6 4"/>
+    <path d="M132 158V180H220 M220 136H308V158" stroke="#8493a1" stroke-dasharray="4 4" fill="none"/>
+    <path d="M220 29V284 M24 158H416" stroke="#526174" stroke-width="1.5"/>
+    <path d="M64 280C70 243 79 201 132 180C161 168.5 190 163.9 220 158S279 147.5 308 136C361 115 370 73 376 36" fill="none" stroke="#145e99" stroke-width="3"/>
+    <path d="M58 270L64 282L73 272 M367 44L376 34L382 46" fill="none" stroke="#145e99" stroke-width="3"/>
+    <g fill="#145e99">
+      <circle cx="132" cy="180" r="4"/><circle cx="220" cy="158" r="4"/><circle cx="308" cy="136" r="4"/>
+    </g>
+    <text x="203" y="141">1</text><text x="226" y="185">−1</text>
+    <g text-anchor="middle">
+      <text x="44" y="303">−π/2</text><text x="132" y="303">−π/4</text><text x="220" y="303">0</text>
+      <text x="308" y="303">π/4</text><text x="396" y="303">π/2</text>
+      <text x="220" y="335">Angle (radians)</text>
+    </g>
+  </g>
+</svg>

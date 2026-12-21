@@ -73,6 +73,12 @@ For $\log_2(x-1)\le3$, require $x>1$. The base is greater than 1, so $x-1\le8$. 
 **Example 5:** Find the inverse of $f(x) = 4^{3x+2} - 15$.
 - $y = 4^{3x+2} - 15$ → $y + 15 = 4^{3x+2}$ → $\log_4(y+15) = 3x + 2$ → $x = \frac{\log_4(y+15) - 2}{3}$. So $f^{-1}(x) = \frac{\log_4(x+15) - 2}{3}$.
 
+**Example 6:** Solve $(1/5)^{x-1}<1/5$ and $\log_3(x+2)\ge2$ separately.
+
+**Solution:** The first base lies between 0 and 1. The exponential decreases, so a smaller output requires a larger exponent. Compare $x-1$ with 1. We need $x-1>1$, so $x>2$. At 2 both sides are equal. Exclude 2.
+
+The logarithm requires $x>-2$. Its base exceeds 1, so it increases. The inequality gives $x+2\ge3^2=9$. Thus $x\ge7$. The endpoint 7 gives equality and belongs to the domain.
+
 ## Guided Practice
 
 ### Section: text
@@ -96,6 +102,10 @@ For $\log_2(x-1)\le3$, require $x>1$. The base is greater than 1, so $x-1\le8$. 
 
 **Hint:** Swap $x$ and $y$, then isolate the exponential and convert to log form.
 
+**Problem 5:** Solve $\log_{1/3}(x+1)\le-1$. Explain any change in the inequality sign.
+
+**Hint:** Check the argument first. Does raising $1/3$ to a larger power increase or decrease the result?
+
 ## Independent Practice
 
 ### Section: text
@@ -115,6 +125,8 @@ For $\log_2(x-1)\le3$, require $x>1$. The base is greater than 1, so $x-1\le8$. 
 - b) $4^{2x-3} = 2^x$
 
 **Problem 4:** Find the inverse of $k(x) = 3 \log(x+1) - 2$.
+
+**Problem 5:** Solve $(1/4)^{x-1}\ge16$. Explain the direction of the inequality and check the endpoint. Show your work to your teacher.
 
 ## Reflection
 

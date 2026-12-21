@@ -19,6 +19,7 @@
 ## CED Learning Objectives
 
 - LO 1.14.A: Construct a function model from real-world data, use it to make predictions, and evaluate the appropriateness of the model for interpolation and extrapolation within and beyond the data's domain.
+- LO 1.14.B. Construct a rational function model from a context.
 
 ## CED Essential Knowledge
 
@@ -94,7 +95,7 @@
 
 ## Lesson answers
 
-Use these answers only for [Version 3](../modules/unit-01-polynomial-rational/lesson-1-14/lesson.md). Check the original response separately. A retry gives no automatic credit.
+Use these answers only for [Version 4](../modules/unit-01-polynomial-rational/lesson-1-14/lesson.md). Check the original response separately. A retry gives no automatic credit.
 
 ## Guided Practice Key
 
@@ -108,6 +109,8 @@ Use the calculator’s stored model at $t=1967-1960=7$. The prediction is about 
 
 **Problem 3.** A population cannot be negative. Reject the prediction for 2080. Restrict the model to a range where the predictions are plausible and agree with observations. The failure in 2080 alone does not rule out a useful fit over the original interval.
 
+**Problem 4.** The total is $240+6n$ dollars. The average is $(240+6n)/n$ dollars per rider. The number of riders is an integer from 1 through 40.
+
 ## Independent Practice Key
 
 **Problem 1.** The estimate is $W(3)=0.185(3)+3.545=4.100$ kilograms. This is extrapolation because 3 is below 4. It is only one week outside the data range. The earlier growth rate may differ. Check an earlier measurement before relying on the prediction.
@@ -115,6 +118,8 @@ Use the calculator’s stored model at $t=1967-1960=7$. The prediction is about 
 **Problem 2.** The prediction of 95,000 voters is 15 years beyond the final observation. A quadratic eventually increases or decreases without bound. The number of registered voters cannot be negative or exceed the eligible population. The forecast may be plausible in 2035, but the data range alone cannot establish this. Ask for recent counts and an estimate of the eligible population.
 
 **Problem 3.** The input is $2021-1988=33$. The prediction is $1.06(33)+23.8=58.78$ percent. The residual is $55-58.78=-3.78$ percentage points. The model overestimates by 3.78 percentage points. The prediction is eight years beyond the data. Check recent residuals. One error cannot establish a trend. The line eventually exceeds 100 percent, so it cannot remain appropriate indefinitely.
+
+**Problem 4.** The salt mass is $40+3x$ grams. The volume is $10+x$ liters. The concentration is $C(x)=(40+3x)/(10+x)$ grams per liter. The added volume can be any real number with $0\le x\le40$. The initial concentration is $40/10=4$ grams per liter. At capacity, $C(40)=160/50=3.2$ grams per liter. Check that the student includes the initial volume in the denominator.
 
 ## Exit Ticket Key
 

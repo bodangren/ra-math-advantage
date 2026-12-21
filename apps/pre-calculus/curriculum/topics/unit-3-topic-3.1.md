@@ -86,7 +86,7 @@ The quiz after Topic 3.1 tests graph extension, period identification, periodic 
 
 ## Lesson answers
 
-Use these answers only for [Version 3](../modules/unit-03-trigonometric-polar/lesson-3-1/lesson.md). Check the original response separately. A retry gives no automatic credit.
+Use these answers only for [Version 4](../modules/unit-03-trigonometric-polar/lesson-3-1/lesson.md). Check the original response separately. A retry gives no automatic credit.
 
 ## Guided Practice Key
 
@@ -100,6 +100,8 @@ Use these answers only for [Version 3](../modules/unit-03-trigonometric-polar/le
 First find $g(10)=g(2)=5$. Then $g(g(10))=g(5)=-3$.
 
 **Problem 3.** Both $21-3(6)$ and $-9+2(6)$ equal 3. Thus $p(21)=p(-9)=p(3)=11$.
+
+**Problem 4.** Use seconds horizontally and meters vertically. Join $(0,1),(3,7),(5,7),(6,1)$ with straight segments. The stop gives a horizontal segment. The period is $3+2+1=6$ seconds. Continue through $(9,7),(11,7),(12,1)$. Check that the descent is steeper than the ascent.
 
 ## Independent Practice Key
 

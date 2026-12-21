@@ -3,7 +3,7 @@ import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 
 export const lesson2_8Slug = "2-8-inverse-functions";
-export const lesson2_8Version = 3;
+export const lesson2_8Version = 4;
 
 interface SeedLesson2_8Result {
   lessonId: Id<"lessons">;
@@ -113,7 +113,7 @@ export const seedLesson2_8 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Example 1:** Find $f^{-1}(x)$ for $f(x) = 3x - 7$.\n\n**Solution:**\n$$y = 3x - 7$$\n$$\\text{Switch: } x = 3y - 7$$\n$$x + 7 = 3y$$\n$$y = \\frac{x + 7}{3}$$\n$$f^{-1}(x) = \\frac{x + 7}{3}$$\n\n**Verification:**\n$$f(f^{-1}(x)) = 3\\left(\\frac{x+7}{3}\\right) - 7 = x + 7 - 7 = x \\quad \\checkmark$$\n\n$$f^{-1}(f(x))=\\frac{(3x-7)+7}{3}=x$$\n\n**Example 2:** Find the inverse of $f(x) = (x - 2)/(x + 3)$.\n\n**Solution:**\n$$y = \\frac{x - 2}{x + 3}$$\n$$\\text{Switch: } x = \\frac{y - 2}{y + 3}$$\n$$x(y + 3) = y - 2$$\n$$xy + 3x = y - 2$$\n$$xy - y = -2 - 3x$$\n$$y(x - 1) = -2 - 3x$$\n$$y = \\frac{-2 - 3x}{x - 1} = \\frac{3x + 2}{1 - x}$$\n\nThe original domain excludes $-3$. The inverse is $f^{-1}(x)=(3x+2)/(1-x)$. Its domain excludes 1.\n\n**Example 3:** Are $f(x) = 2x - 3$ and $g(x) = \\frac{1}{2}x + \\frac{3}{2}$ inverses?\n\n**Solution:**\n$$f(g(x)) = 2\\left(\\frac{1}{2}x + \\frac{3}{2}\\right) - 3 = x + 3 - 3 = x \\quad \\checkmark$$\n$$g(f(x)) = \\frac{1}{2}(2x - 3) + \\frac{3}{2} = x - \\frac{3}{2} + \\frac{3}{2} = x \\quad \\checkmark$$\n\nYes, they are inverses.",
+                "**Example 1:** Find $f^{-1}(x)$ for $f(x) = 3x - 7$.\n\n**Solution:**\n$$y = 3x - 7$$\n$$\\text{Switch: } x = 3y - 7$$\n$$x + 7 = 3y$$\n$$y = \\frac{x + 7}{3}$$\n$$f^{-1}(x) = \\frac{x + 7}{3}$$\n\n**Verification:**\n$$f(f^{-1}(x)) = 3\\left(\\frac{x+7}{3}\\right) - 7 = x + 7 - 7 = x \\quad \\checkmark$$\n\n$$f^{-1}(f(x))=\\frac{(3x-7)+7}{3}=x$$\n\n**Example 2:** Find the inverse of $f(x) = (x - 2)/(x + 3)$.\n\n**Solution:**\n$$y = \\frac{x - 2}{x + 3}$$\n$$\\text{Switch: } x = \\frac{y - 2}{y + 3}$$\n$$x(y + 3) = y - 2$$\n$$xy + 3x = y - 2$$\n$$xy - y = -2 - 3x$$\n$$y(x - 1) = -2 - 3x$$\n$$y = \\frac{-2 - 3x}{x - 1} = \\frac{3x + 2}{1 - x}$$\n\nThe original domain excludes $-3$. The inverse is $f^{-1}(x)=(3x+2)/(1-x)$. Its domain excludes 1.\n\n**Example 3:** Are $f(x) = 2x - 3$ and $g(x) = \\frac{1}{2}x + \\frac{3}{2}$ inverses?\n\n**Solution:**\n$$f(g(x)) = 2\\left(\\frac{1}{2}x + \\frac{3}{2}\\right) - 3 = x + 3 - 3 = x \\quad \\checkmark$$\n$$g(f(x)) = \\frac{1}{2}(2x - 3) + \\frac{3}{2} = x - \\frac{3}{2} + \\frac{3}{2} = x \\quad \\checkmark$$\n\nYes, they are inverses.\n\n**Example 4:** A function has exactly the pairs $(2,-4),(5,0),(8,3)$. Find all pairs of its inverse.\n\n**Solution:** The three outputs are distinct. Each output can serve as an input to the inverse. Since $f(2)=-4$, the inverse sends $-4$ to 2. Exchange the coordinates of every pair. The inverse pairs are $(-4,2),(0,5),(3,8)$. Check the middle pair. The function sends 5 to 0 and the inverse sends 0 back to 5.",
             },
           },
         ],
@@ -145,7 +145,7 @@ export const seedLesson2_8 = internalMutation({
             sectionType: "text",
             content: {
               markdown:
-                "**Problem 1:** Find the inverse of $y = -2x + 7$.\n\n**Problem 2:** Find the inverse of $f(x) = (x - 3)/(x + 2)$.\n\n**Problem 3:** Show that $n(x) = 6/(x - 4)$ and $p(x) = 6/x + 4$ are inverses by verifying both compositions.\n\n**Problem 4:** The function $k$ is continuous and one-to-one on its domain $[-4,11]$. Its minimum value is $-2$ and its maximum value is 8. What are the domain and range of $k^{-1}$?",
+                "**Problem 1:** Find the inverse of $y = -2x + 7$.\n\n**Problem 2:** Find the inverse of $f(x) = (x - 3)/(x + 2)$.\n\n**Problem 3:** Show that $n(x) = 6/(x - 4)$ and $p(x) = 6/x + 4$ are inverses by verifying both compositions.\n\n**Problem 4:** The function $k$ is continuous and one-to-one on its domain $[-4,11]$. Its minimum value is $-2$ and its maximum value is 8. What are the domain and range of $k^{-1}$?\n\n**Problem 5:** The pairs of a function are $(-2,6),(4,-5),(7,0),(9,3)$. List every ordered pair of its inverse. Give the domain and range of the inverse. Explain why the inverse is a function. Show your work to your teacher.",
             },
           },
         ],

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 246" role="img" aria-labelledby="title description">
+  <title id="title">Two filling and draining cycles</title>
+  <desc id="description">Straight segments connect time in minutes to volume in liters at (0, 2), (2, 8), (6, 2), (8, 8) and (12, 2).</desc>
+  <rect width="440" height="246" rx="10" fill="white"/>
+  <g font-family="system-ui, sans-serif" font-size="15" fill="#162f44">
+    <text x="14" y="23">Volume (liters)</text>
+    <text x="228" y="235" text-anchor="middle">Time (minutes)</text>
+    <path d="M42 46H414 M42 154H414 M104 46V190 M228 154V190 M290 46V190 M414 154V190" fill="none" stroke="#8493a1" stroke-dasharray="4 4"/>
+    <path d="M42 34V190H425" fill="none" stroke="#526174" stroke-width="1.5"/>
+    <path d="M42 154L104 46L228 154L290 46L414 154" fill="none" stroke="#145e99" stroke-width="3"/>
+    <g fill="#145e99">
+      <circle cx="42" cy="154" r="4"/><circle cx="104" cy="46" r="4"/><circle cx="228" cy="154" r="4"/>
+      <circle cx="290" cy="46" r="4"/><circle cx="414" cy="154" r="4"/>
+    </g>
+    <g text-anchor="middle">
+      <text x="26" y="51">8</text><text x="26" y="159">2</text>
+      <text x="42" y="209">0</text><text x="104" y="209">2</text><text x="228" y="209">6</text>
+      <text x="290" y="209">8</text><text x="414" y="209">12</text>
+    </g>
+  </g>
+</svg>

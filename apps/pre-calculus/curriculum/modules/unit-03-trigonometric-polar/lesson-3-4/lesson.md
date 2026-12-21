@@ -61,6 +61,24 @@ The cosine function is a horizontal shift of sine: $\cos \theta = \sin(\theta + 
 
 **Solution:** On $(\pi/2, \pi)$, $f$ is **decreasing** and **concave down** (above the midline, curving away from the peak).
 
+**Example 4:** Use the unit circle to draw the sine and cosine graphs for one turn. Check both graphs at $\theta=2\pi/3$.
+
+**Solution:** Start at $(1,0)$. Turn counterclockwise. Record the unit circle point $(x,y)$ at each quarter turn.
+
+| Angle in radians | Circle point | Sine $y$ | Cosine $x$ |
+| --- | --- | --- | --- |
+| $0$ | $(1,0)$ | $0$ | $1$ |
+| $\pi/2$ | $(0,1)$ | $1$ | $0$ |
+| $\pi$ | $(-1,0)$ | $0$ | $-1$ |
+| $3\pi/2$ | $(0,-1)$ | $-1$ | $0$ |
+| $2\pi$ | $(1,0)$ | $0$ | $1$ |
+
+Use the angle in radians as the horizontal input for both graphs. Plot $(\theta,y)$ for sine and $(\theta,x)$ for cosine.
+At $2\pi/3$, the circle point is $(-1/2,\sqrt{3}/2)$. Sine is positive and cosine is negative.
+Draw a smooth curve through each set of points. Both graphs repeat every $2\pi$ radians.
+
+![Sine rises from zero to one, falls to negative one and returns to zero. Cosine starts at one, falls to negative one and returns to one.](/circle-sine-cosine.svg)
+
 ## Guided Practice
 
 ### Section: text
@@ -77,6 +95,10 @@ The cosine function is a horizontal shift of sine: $\cos \theta = \sin(\theta + 
 
 **Hint:** Midline = $(1 + 0)/2 = 0.5$. Amplitude = $(1 - 0)/2 = 0.5$.
 
+**Problem 4:** Use the unit circle to sketch both graphs from $0$ to $\pi$. Add the points for $5\pi/6$ to both graphs.
+
+**Hint:** Start with the reference angle $\pi/6$. Which coordinate is negative in quadrant II?
+
 ## Independent Practice
 
 ### Section: text
@@ -90,6 +112,8 @@ The cosine function is a horizontal shift of sine: $\cos \theta = \sin(\theta + 
 **Problem 3:** Describe the behavior of $\cos \theta$ on $(0, \pi/2)$ — is it increasing or decreasing? Concave up or concave down? Positive or negative?
 
 **Problem 4:** The function $f(\theta) = \cos \theta$ has a maximum at $(0, 1)$ and a minimum at $(\pi, -1)$. Verify that the period is $2\pi$, the amplitude is $1$, and the midline is $y = 0$.
+
+**Problem 5:** Make a unit circle table for the quarter turns from $0$ through $2\pi$. Add a row for $4\pi/3$. Use the coordinates to draw separate sine and cosine graphs. Label both axes and mark the point for $4\pi/3$ on each graph. Explain the signs. Show your table and graphs to your teacher.
 
 ## Reflection
 

@@ -69,6 +69,10 @@ Roots: $x = -4$, $x = -1$, $x = 3$. Test intervals:
 
 Solution: $(-4, -1) \cup (3, \infty)$.
 
+**Example 4:** Classify $p(x)=2x^4-3x^2+1$ and $h(x)=x^3+1$ as even, odd or neither.
+
+**Solution:** Substitute $-x$ for every $x$. For the first polynomial, $p(-x)=2(-x)^4-3(-x)^2+1=2x^4-3x^2+1$. Since $p(-x)=p(x)$ for every real input, the function is even. For the second polynomial, $h(-x)=-x^3+1$. The cubic term changes sign. The constant stays positive. This result equals neither $h(x)$ nor $-h(x)$ as a polynomial, so the function is neither even nor odd.
+
 ## Guided Practice
 
 ### Section: text
@@ -81,6 +85,10 @@ Solution: $(-4, -1) \cup (3, \infty)$.
 
 **Hint:** Root at $x = -2$ (even — tangent) and $x = 5$ (odd — crosses). Use a sign chart. Since the inequality is $\leq$, include endpoints where $f(x) = 0$.
 
+**Problem 3:** Classify $q(x)=2x^5-3x$. Show how $q(-x)$ compares with $q(x)$ and $-q(x)$.
+
+**Hint:** Write each negative input in parentheses before applying the exponent.
+
 ## Independent Practice
 
 ### Section: text
@@ -90,6 +98,8 @@ Solution: $(-4, -1) \cup (3, \infty)$.
 **Problem 2:** A polynomial with real coefficients has zeros $x = 3$ (multiplicity 2), $x = 3i$, and $x = 4 - i$. What is the least possible degree? Justify your answer.
 
 **Problem 3:** Solve $(x+3)(x-1)(x-2) < 0$.
+
+**Problem 4:** Classify $a(x)=x^4-3x^2+2$, $b(x)=x^3-2x$ and $c(x)=x^2+x$ as even, odd or neither. Justify each answer for all real inputs. Show your work to your teacher.
 
 ## Reflection
 

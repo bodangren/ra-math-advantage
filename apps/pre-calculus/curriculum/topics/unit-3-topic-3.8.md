@@ -18,7 +18,8 @@
 
 ## CED Learning Objectives
 
-- LO 3.8.A: Analyze the graph of the tangent function, including its period, vertical asymptotes, and domain. Write equations for transformed tangent functions.
+- LO 3.8.A. Use the unit circle to construct a table and graph of tangent. See the [tangent objectives](https://apcentral.collegeboard.org/media/pdf/ap-precalculus-course-and-exam-description.pdf#page=98).
+- Check the period and asymptotes of transformed graphs separately under 3.8.B and 3.8.C.
 
 ## CED Essential Knowledge
 
@@ -82,7 +83,7 @@ Tangent has period π rather than 2π because the terminal ray reaches a vertica
 
 ## Lesson answers
 
-Use these answers only for [Version 3](../modules/unit-03-trigonometric-polar/lesson-3-8/lesson.md). Check the original response separately. A retry gives no automatic credit.
+Use these answers only for [Version 4](../modules/unit-03-trigonometric-polar/lesson-3-8/lesson.md). Check the original response separately. A retry gives no automatic credit.
 
 ## Guided Practice Key
 
@@ -92,6 +93,8 @@ Use these answers only for [Version 3](../modules/unit-03-trigonometric-polar/le
 
 **Problem 3.** At $3\pi/2$, sine is $-1$ and cosine is 0. The quotient $-1/0$ is undefined.
 
+**Problem 4.** The point $(-\sqrt{2}/2,-\sqrt{2}/2)$ gives slope $1$. Plot $(-3\pi/4,1)$. Shift the worked branch left by $\pi$. The graph increases through $(-\pi,0)$ between the asymptotes $\theta=-3\pi/2$ and $\theta=-\pi/2$.
+
 ## Independent Practice Key
 
 **Problem 1.** Use $\pi/|b|$ for the coefficient $b$ of $\theta$ in the argument. **(a)** $\pi/3$. **(b)** $\pi/(1/4)=4\pi$. **(c)** $\pi/\pi=1$ radian.
@@ -99,6 +102,9 @@ Use these answers only for [Version 3](../modules/unit-03-trigonometric-polar/le
 **Problem 2.** The argument must be $\pi/2+k\pi$ for an integer $k$. **(a)** $2\theta=\pi/2+k\pi$ gives $\theta=\pi/4,3\pi/4,5\pi/4,7\pi/4$. **(b)** $\theta/2=\pi/2+k\pi$ gives only $\theta=\pi$ in the interval.
 
 **Problem 3.** Reduce the arguments modulo $\pi$ to $-\pi/6,-\pi/4,-\pi/3,-\pi/3,-\pi/6,0$. In order, the tangent values are $-\sqrt3/3,-1,-\sqrt3,-\sqrt3,-\sqrt3/3,0$.
+
+**Problem 4.** The circle points are $(-\sqrt{2}/2,\sqrt{2}/2),(-1,0),(-\sqrt{2}/2,-\sqrt{2}/2)$. Divide each vertical coordinate by its horizontal coordinate. Plot angle in radians horizontally and slope vertically. Draw one increasing curve through $(3\pi/4,-1),(\pi,0),(5\pi/4,1)$.
+The horizontal coordinate is negative. The vertical coordinate changes from positive to negative at $\pi$. Thus the slope changes from negative to positive through zero. The horizontal coordinate vanishes at both ends. Draw vertical asymptotes at $\theta=\pi/2$ and $\theta=3\pi/2$. From inside the interval the slope approaches $-\infty$ at the left and $+\infty$ at the right. Exclude both ends.
 
 ## Exit Ticket Key
 

@@ -87,7 +87,7 @@ Students solve single exponential/log equations (3^(x+4) = 15, 4^(x+3) − 7 = 2
 
 ## Lesson answers
 
-Use these answers only for [Version 3](../modules/unit-02-exponential-logarithmic/lesson-2-13/lesson.md). Check the original response separately. A retry gives no automatic credit.
+Use these answers only for [Version 4](../modules/unit-02-exponential-logarithmic/lesson-2-13/lesson.md). Check the original response separately. A retry gives no automatic credit.
 
 ## Guided Practice Key
 
@@ -101,6 +101,8 @@ Use these answers only for [Version 3](../modules/unit-02-exponential-logarithmi
 **Problem 3.** Since $8=2^3$, equate the exponents $3(3x-2)=x+5$. Thus $8x=11$ and $x=11/8$.
 
 **Problem 4.** From $x=3^{y-2}+1$, obtain $y-2=\log_3(x-1)$. Thus $g^{-1}(x)=2+\log_3(x-1)$ for $x>1$. Its range is all real numbers.
+
+**Problem 5.** Require $x>-1$. The base is between 0 and 1. Reverse the inequality to get $x+1\ge(1/3)^{-1}=3$. The solution is $x\ge2$.
 
 ## Independent Practice Key
 
@@ -122,6 +124,8 @@ Use these answers only for [Version 3](../modules/unit-02-exponential-logarithmi
 - **(b)** Use $4=2^2$. Then $4x-6=x$, so $x=2$.
 
 **Problem 4.** From $x=3\log(y+1)-2$, obtain $\log(y+1)=(x+2)/3$. Thus $k^{-1}(x)=10^{(x+2)/3}-1$. Its domain is all real numbers and its range is $(-1,\infty)$.
+
+**Problem 5.** Write $16=(1/4)^{-2}$. A decreasing exponential gives $x-1\le-2$, so $x\le-1$. At $-1$ the two sides equal 16. Include this endpoint. Check the exponential inequality separately from the logarithmic inequality in Problem 1(d).
 
 ## Exit Ticket Key
 
