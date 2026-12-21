@@ -237,6 +237,7 @@ export default defineSchema({
     learnerId: v.id("profiles"),
     phaseId: v.id("phase_versions"),
     response: v.string(),
+    idempotencyKey: v.optional(v.string()),
     rationalReview,
     writtenReview: v.optional(v.string()),
     createdAt: v.number(),
@@ -247,7 +248,8 @@ export default defineSchema({
     gradedAt: v.optional(v.number()),
   })
     .index("by_learner", ["learnerId"])
-    .index("by_learner_and_phase", ["learnerId", "phaseId"]),
+    .index("by_learner_and_phase", ["learnerId", "phaseId"])
+    .index("by_learner_and_idempotency_key", ["learnerId", "idempotencyKey"]),
 
   student_progress: defineTable({
     userId: v.id("profiles"),

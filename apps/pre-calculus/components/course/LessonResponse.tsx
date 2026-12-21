@@ -1,11 +1,12 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 export function LessonResponse({ phaseId }: { phaseId: string }) {
   const [response, setResponse] = useState("");
   const [status, setStatus] = useState("");
   const [saving, setSaving] = useState(false);
   const router = useRouter();
+  const attempt = useRef<{ body: string; key: string } | null>(null);
   return (
     <form
       className="mt-6 grid gap-3"
@@ -15,21 +16,39 @@ export function LessonResponse({ phaseId }: { phaseId: string }) {
         setSaving(true);
         setStatus("");
         try {
+          const body = JSON.stringify({ phaseId, response: response.trim() });
+          if (attempt.current?.body !== body) {
+            const key =
+              crypto.randomUUID?.() ??
+              `precalc-written-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+            attempt.current = { body, key };
+          }
           const result = await fetch("/api/course/response", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ phaseId, response }),
+            headers: { "Content-Type": "application/json", "Idempotency-Key": attempt.current.key },
+            body,
           });
-          if (result.status === 409)
-            throw new Error(
-              "This lesson version is no longer available. Copy your work. Reopen the lesson and check the question.",
-            );
-          if (!result.ok) throw new Error("Could not save your response. Try again.");
+          if (result.status === 409) {
+            if ((await result.json()).error === "idempotency_conflict") {
+              attempt.current = null;
+              setStatus(
+                "This attempt already contains different work. Check your submitted work before you try again.",
+              );
+            } else {
+              setStatus(
+                "This lesson version is no longer available. Copy your work. Reopen the lesson and check the question.",
+              );
+            }
+            return;
+          }
+          const receipt = result.ok ? await result.json() : null;
+          if (typeof receipt?.id !== "string" || !receipt.id) throw new Error("Missing receipt");
+          attempt.current = null;
           setResponse("");
           setStatus("Response saved for teacher review.");
           router.refresh();
-        } catch (error) {
-          setStatus(error instanceof Error ? error.message : "Could not save.");
+        } catch {
+          setStatus("The app could not confirm your submission. Try again.");
         } finally {
           setSaving(false);
         }

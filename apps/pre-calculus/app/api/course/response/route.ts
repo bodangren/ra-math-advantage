@@ -5,7 +5,9 @@ export async function POST(request: Request) {
   const claims = await requireStudentRequestClaims(request);
   if (claims instanceof Response) return claims;
   const body = await request.json().catch(() => null);
+  const idempotencyKey = request.headers.get("Idempotency-Key")?.trim();
   if (
+    (idempotencyKey !== undefined && (!idempotencyKey || idempotencyKey.length > 128)) ||
     typeof body?.phaseId !== "string" ||
     typeof body?.response !== "string" ||
     !body.response.trim() ||
@@ -17,7 +19,9 @@ export async function POST(request: Request) {
       learnerId: claims.sub,
       phaseId: body.phaseId,
       response: body.response,
+      ...(idempotencyKey && { idempotencyKey }),
     });
+    if (id === "idempotency_conflict") return NextResponse.json({ error: id }, { status: 409 });
     if (id === null)
       return NextResponse.json(
         { error: "This lesson version is no longer available." },

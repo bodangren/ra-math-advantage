@@ -25,14 +25,15 @@ async function fixture(topic: string) {
   const section = rows.phase_sections!.find((s) => s.phaseVersionId === phase._id)!;
   const writtenReview = { topic, prompt: writtenPrompt(topic) };
   expect(writtenReview.prompt).toBe(section.content.markdown);
-  const submit = () =>
+  const submit = (idempotencyKey?: string) =>
     handler<string>(saveResponse)(ctx, {
       learnerId: "student",
       phaseId: phase._id,
       response: "My work",
+      idempotencyKey,
     });
   const old = await submit();
-  const responseId = await submit();
+  const responseId = await submit("retry-key");
   const grade = (changes: object = {}) =>
     handler<null>(gradeResponse)(ctx, {
       teacherId: "teacher",
@@ -53,15 +54,31 @@ async function fixture(topic: string) {
         paginationOpts: { cursor: null, numItems: 10 },
       })
     ).page.filter((r) => r.canReviewWritten);
-  return { ctx, rows, phase, section, grade, eligible, old, responseId, check, writtenReview };
+  return {
+    ctx,
+    rows,
+    phase,
+    section,
+    grade,
+    eligible,
+    old,
+    responseId,
+    check,
+    writtenReview,
+    submit,
+  };
 }
 it.each(Object.keys(writtenChecks))(
   "limits %s suggestions to the current answer and clears on regrade",
   async (topic) => {
-    const { ctx, grade, eligible, responseId, old, check, phase } = await fixture(topic);
+    const { ctx, rows, grade, eligible, responseId, old, check, phase, submit } =
+      await fixture(topic);
     expect((await eligible()).map((r) => r._id)).toEqual([responseId]);
     await expect(grade({ responseId: old })).rejects.toThrow();
     await grade();
+    const graded = structuredClone(rows.lesson_responses);
+    expect(await submit("retry-key")).toBe(responseId);
+    expect(rows.lesson_responses).toEqual(graded);
     expect((await eligible())[0].writtenReview).toBe(check.title);
     const [unit, number] = topic.split(".").map(Number);
     const result = await handler<{

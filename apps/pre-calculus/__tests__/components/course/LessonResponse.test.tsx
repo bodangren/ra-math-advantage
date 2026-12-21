@@ -31,6 +31,7 @@ it.each([null, "saved-id"])(
     await screen.findByText(id ? /saved for teacher review/i : /copy your work/i);
     expect(mocks.mutate).toHaveBeenCalledWith("save", {
       learnerId: "student",
+      idempotencyKey: expect.stringMatching(/\S/),
       phaseId: "phase",
       response: "My solution",
     });
@@ -38,3 +39,91 @@ it.each([null, "saved-id"])(
     expect(mocks.refresh).toHaveBeenCalledTimes(id ? 1 : 0);
   },
 );
+
+it.each(["My solution", "Revised solution"])(
+  "reuses a lost request only for unchanged work, then starts a new attempt for %s",
+  async (retry) => {
+    mocks.mutate.mockResolvedValue("saved-id");
+    let lost = true;
+    vi.stubGlobal("fetch", async (url: string, init: RequestInit) => {
+      const result = await POST(new Request(new URL(url, "http://localhost"), init));
+      if (lost) {
+        lost = false;
+        throw new Error("Lost reply");
+      }
+      return result;
+    });
+    render(<LessonResponse phaseId="phase" />);
+    const input = screen.getByRole("textbox");
+    const submit = (value: string) => {
+      fireEvent.change(input, { target: { value } });
+      fireEvent.click(screen.getByRole("button", { name: "Submit response" }));
+    };
+    submit("My solution");
+    await screen.findByText(/try again/i);
+    expect(input).toHaveValue("My solution");
+    submit(retry);
+    await screen.findByText(/saved for teacher review/i);
+    submit(retry);
+    await screen.findByText(/saved for teacher review/i);
+    expect(mocks.refresh).toHaveBeenCalledTimes(2);
+    const keys = mocks.mutate.mock.calls.map(([, args]) => args.idempotencyKey);
+    expect(keys[0]).toMatch(/\S/);
+    expect(keys[1] === keys[0]).toBe(retry === "My solution");
+    expect(keys[2]).not.toBe(keys[1]);
+  },
+);
+
+it("rejects invalid retry keys and keeps legacy unkeyed requests separate", async () => {
+  const request = (key?: string) =>
+    POST(
+      new Request("http://localhost/api/course/response", {
+        method: "POST",
+        headers: key === undefined ? {} : { "Idempotency-Key": key },
+        body: JSON.stringify({ phaseId: "phase", response: "My solution" }),
+      }),
+    );
+  for (const bad of [" ", "a".repeat(129)]) expect((await request(bad)).status).toBe(400);
+  expect(mocks.mutate).not.toHaveBeenCalled();
+  mocks.mutate.mockResolvedValueOnce("saved-id");
+  expect((await request()).status).toBe(200);
+  expect(mocks.mutate).toHaveBeenCalledWith("save", {
+    learnerId: "student",
+    phaseId: "phase",
+    response: "My solution",
+  });
+});
+
+it("distinguishes conflicting work from an obsolete edition and retains the draft", async () => {
+  mocks.mutate.mockResolvedValueOnce("idempotency_conflict");
+  vi.stubGlobal("fetch", async (url: string, init: RequestInit) => {
+    const result = await POST(new Request(new URL(url, "http://localhost"), init));
+    expect(result.status).toBe(409);
+    return result;
+  });
+  render(<LessonResponse phaseId="phase" />);
+  const field = screen.getByRole("textbox");
+  fireEvent.change(field, { target: { value: "My solution" } });
+  fireEvent.click(screen.getByRole("button", { name: "Submit response" }));
+  await screen.findByText(/different work/i);
+  expect(field).toHaveValue("My solution");
+  expect(mocks.refresh).not.toHaveBeenCalled();
+});
+
+it("retains the same key after an incomplete receipt when randomUUID is unavailable", async () => {
+  vi.stubGlobal("crypto", {});
+  mocks.mutate.mockResolvedValueOnce(undefined).mockResolvedValueOnce("saved-id");
+  vi.stubGlobal("fetch", async (url: string, init: RequestInit) =>
+    POST(new Request(new URL(url, "http://localhost"), init)),
+  );
+  render(<LessonResponse phaseId="phase" />);
+  const field = screen.getByRole("textbox");
+  const submit = screen.getByRole("button", { name: "Submit response" });
+  fireEvent.change(field, { target: { value: "My answer" } });
+  fireEvent.click(submit);
+  await screen.findByText(/try again/i);
+  expect(field).toHaveValue("My answer");
+  fireEvent.click(submit);
+  await screen.findByText(/saved for teacher review/i);
+  expect(mocks.mutate.mock.calls[0]).toEqual(mocks.mutate.mock.calls[1]);
+});

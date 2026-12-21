@@ -330,3 +330,36 @@ it("does not substitute a new or unpublished question for missing historical con
     version: null,
   });
 });
+
+it("scopes retries to one learner, rejects changed work and preserves later attempts", async () => {
+  const { ctx, rows } = fixture();
+  const save = (changes: object = {}) =>
+    handler<string | null>(saveResponse)(ctx, {
+      learnerId: "student",
+      phaseId: "phase",
+      response: "My solution",
+      idempotencyKey: "initial",
+      ...changes,
+    });
+  rows.lesson_responses = [
+    {
+      _id: "other",
+      learnerId: "another",
+      phaseId: "phase",
+      response: "My solution",
+      idempotencyKey: "initial",
+    },
+  ];
+  rows.phase_versions!.push({ ...rows.phase_versions![0], _id: "other-phase", phaseNumber: 5 });
+  const first = await save();
+  expect(first).not.toBe("other");
+  const second = await save({ idempotencyKey: "next" });
+  expect(first).not.toBe(second);
+  const snapshot = structuredClone(rows);
+  expect(await save()).toBe(first);
+  expect(await save({ response: "Revised solution" })).toBe("idempotency_conflict");
+  expect(await save({ phaseId: "other-phase" })).toBe("idempotency_conflict");
+  for (const bad of [" ", "a".repeat(129)])
+    await expect(save({ idempotencyKey: bad })).rejects.toThrow();
+  expect(rows).toEqual(snapshot);
+});

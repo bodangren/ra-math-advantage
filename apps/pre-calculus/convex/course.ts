@@ -420,9 +420,14 @@ function validWrittenResponse(response: string) {
 }
 
 export const saveResponse = internalMutation({
-  args: { learnerId: v.id("profiles"), phaseId: v.id("phase_versions"), response: v.string() },
-  returns: v.union(v.id("lesson_responses"), v.null()),
-  handler: async (ctx, { learnerId, phaseId, response }) => {
+  args: {
+    learnerId: v.id("profiles"),
+    phaseId: v.id("phase_versions"),
+    response: v.string(),
+    idempotencyKey: v.optional(v.string()),
+  },
+  returns: v.union(v.id("lesson_responses"), v.null(), v.literal("idempotency_conflict")),
+  handler: async (ctx, { learnerId, phaseId, response, idempotencyKey }) => {
     await requireRole(ctx, learnerId, "student");
     if (!validWrittenResponse(response)) throw new Error("Write 1 to 10000 characters");
     const phase = await ctx.db.get("phase_versions", phaseId);
@@ -441,11 +446,27 @@ export const saveResponse = internalMutation({
       )
       .take(2);
     if (phases.length !== 1 || phases[0]?._id !== phaseId) return null;
+    const work = response.trim();
+    if (idempotencyKey !== undefined) {
+      if (!idempotencyKey.trim() || idempotencyKey.length > 128)
+        throw new Error("Invalid request key");
+      const saved = await ctx.db
+        .query("lesson_responses")
+        .withIndex("by_learner_and_idempotency_key", (q) =>
+          q.eq("learnerId", learnerId).eq("idempotencyKey", idempotencyKey),
+        )
+        .unique();
+      if (saved)
+        return saved.phaseId === phaseId && saved.response === work
+          ? saved._id
+          : "idempotency_conflict";
+    }
     const now = Date.now();
     const id = await ctx.db.insert("lesson_responses", {
       learnerId,
       phaseId,
-      response: response.trim(),
+      response: work,
+      ...(idempotencyKey && { idempotencyKey }),
       createdAt: now,
     });
     const progress = await ctx.db

@@ -23,14 +23,15 @@ async function fixture() {
   expect(section.content.markdown).toContain(
     "**Problem 2:** Find the zeros of $f(x) = (x² - 9) / (x² - 2x - 15)$.",
   );
-  const write = (phaseId: string) =>
+  const write = (phaseId: string, idempotencyKey?: string) =>
     handler<string>(saveResponse)(ctx, {
       learnerId: "student",
       phaseId,
       response: "I got 3 and −3.",
+      idempotencyKey,
     });
   const older = await write(phase._id);
-  const latest = await write(phase._id);
+  const latest = await write(phase._id, "latest");
   const other = await write("phase");
   const grade = (changes: object = {}) =>
     handler<null>(gradeResponse)(ctx, {
@@ -92,10 +93,12 @@ it("offers the latest Topic 1.8 response only, even across pages of other work",
 it.each(["restrictions", "cancellation", "zeros"])(
   "saves %s on just the newest Independent response and clears it on an ordinary regrade",
   async (rationalReview) => {
-    const { rows, phase, older, latest, grade, student, eligible, lessonId } = await fixture();
+    const { rows, phase, older, latest, grade, student, eligible, lessonId, write } =
+      await fixture();
     rows.lesson_versions!.push({ _id: "draft", lessonId, version: 4, status: "draft" });
     expect(await eligible()).toEqual([latest]);
     await grade({ rationalReview });
+    expect(await write(phase._id, "latest")).toBe(latest);
     const phases = await student();
     expect(phases.filter((p) => p.canReviewRationalZeros).map((p) => p._id)).toEqual([phase._id]);
     expect(phases.find((p) => p._id === phase._id)!.responses).toMatchObject([
