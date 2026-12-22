@@ -18,12 +18,13 @@ import type {
  *
  * @param {KnowledgeSpaceNode[]} nodes - Knowledge space nodes
  * @param {KnowledgeSpaceEdge[]} edges - Knowledge space edges
+ * @param classStats - Omit for a curriculum preview. Pass an empty object for a class without results.
  * @returns {TeacherEvidence} - TeacherEvidence with standard coverage, skill coverage, prerequisite gaps, and attempt artifacts
  */
 export function projectTeacherEvidence(
   nodes: KnowledgeSpaceNode[],
   edges: KnowledgeSpaceEdge[],
-  classStats: Record<string, { mastered: number; total: number }> = {},
+  classStats?: Record<string, { mastered: number; total: number }>,
 ): TeacherEvidence {
   edges = edges.filter((edge) => edge.reviewStatus !== "rejected");
   const nodeMap = new Map(nodes.map((n) => [n.id, n]));
@@ -102,34 +103,7 @@ export function projectTeacherEvidence(
 
   skills.sort((a, b) => a.nodeId.localeCompare(b.nodeId));
 
-  // --- Prerequisite gaps ---
-  const prerequisiteGaps: PrerequisiteGap[] = [];
-
-  for (const node of nodes) {
-    if (node.kind === "domain" || node.kind === "content_group") continue;
-
-    const prereqEdges = edges.filter(
-      (e) => e.type === "prerequisite_for" && e.targetId === node.id,
-    );
-
-    if (prereqEdges.length === 0) continue;
-
-    const stats = classStats[node.id];
-    const proficiency = stats && stats.total > 0 ? stats.mastered / stats.total : 0;
-    if (proficiency >= 0.6) continue;
-
-    const missingPrerequisites = prereqEdges.map((e) => e.sourceId);
-    const blockingLevel: "full" | "partial" = proficiency < 0.3 ? "full" : "partial";
-
-    prerequisiteGaps.push({
-      nodeId: node.id,
-      title: node.title,
-      missingPrerequisites,
-      blockingLevel,
-    });
-  }
-
-  prerequisiteGaps.sort((a, b) => a.nodeId.localeCompare(b.nodeId));
+  const prerequisiteGaps = projectPrerequisiteGaps(nodes, edges, classStats);
 
   // --- Attempt artifacts (from worked_example nodes) ---
   const attemptArtifacts: AttemptArtifact[] = [];
@@ -191,4 +165,59 @@ export function projectTeacherEvidence(
   equivalentComponents.sort((a, b) => a.componentId.localeCompare(b.componentId));
 
   return { standards, skills, prerequisiteGaps, attemptArtifacts, equivalentComponents };
+}
+
+/** With no class, list curriculum dependencies for authors. Class reports require weak results on both skills. */
+export function projectPrerequisiteGaps(
+  nodes: KnowledgeSpaceNode[],
+  edges: KnowledgeSpaceEdge[],
+  classStats?: Record<string, { mastered: number; total: number }>,
+): PrerequisiteGap[] {
+  const weakSkills = new Map<string, number>();
+  if (classStats) {
+    for (const node of nodes) {
+      if (
+        node.kind !== "skill" ||
+        (node.reviewStatus !== "approved" && node.reviewStatus !== "reviewed")
+      )
+        continue;
+      const stats = classStats[node.id];
+      if (!stats) continue;
+      const { mastered, total } = stats;
+      if (
+        !Number.isSafeInteger(total) ||
+        total <= 0 ||
+        !Number.isSafeInteger(mastered) ||
+        mastered < 0
+      )
+        continue;
+      const rate = mastered / total;
+      if (rate < 0.6) weakSkills.set(node.id, rate);
+    }
+  }
+
+  const gaps: PrerequisiteGap[] = [];
+  for (const node of nodes) {
+    if (node.kind === "domain" || node.kind === "content_group") continue;
+    const rate = classStats ? weakSkills.get(node.id) : 0;
+    if (rate === undefined) continue;
+    const missingPrerequisites = edges
+      .filter(
+        (edge) =>
+          edge.type === "prerequisite_for" &&
+          edge.targetId === node.id &&
+          (!classStats ||
+            ((edge.reviewStatus === "reviewed" || edge.reviewStatus === "approved") &&
+              weakSkills.has(edge.sourceId))),
+      )
+      .map((edge) => edge.sourceId);
+    if (missingPrerequisites.length === 0) continue;
+    gaps.push({
+      nodeId: node.id,
+      title: node.title,
+      missingPrerequisites,
+      blockingLevel: rate < 0.3 ? "full" : "partial",
+    });
+  }
+  return gaps.sort((a, b) => a.nodeId.localeCompare(b.nodeId));
 }

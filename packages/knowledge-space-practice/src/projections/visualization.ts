@@ -16,9 +16,9 @@ import type {
   TeacherVisualizationV1,
   TeacherVisualizationOptions,
   TeacherHeatmapCell,
-  PrerequisiteGap,
   InterventionGroup,
 } from "./types";
+import { projectPrerequisiteGaps } from "./teacher-evidence";
 import { getRecommendedNext } from "../planner/recommended-next";
 
 // ---------------------------------------------------------------------------
@@ -428,27 +428,7 @@ export function projectTeacherVisualization(
     difficulty: nodeMap.get(c.nodeId)?.difficulty,
   }));
 
-  // --- Prerequisite gaps ---
-  const prerequisiteGaps: PrerequisiteGap[] = [];
-  for (const node of skillNodes) {
-    const prereqEdges = edges.filter(
-      (e) => e.type === "prerequisite_for" && e.targetId === node.id,
-    );
-    if (prereqEdges.length === 0) continue;
-
-    const stats = classStats[node.id];
-    const proficiency = stats && stats.total > 0 ? stats.mastered / stats.total : 0;
-
-    if (proficiency < 0.6) {
-      prerequisiteGaps.push({
-        nodeId: node.id,
-        title: node.title,
-        missingPrerequisites: prereqEdges.map((e) => e.sourceId),
-        blockingLevel: proficiency < 0.3 ? "full" : "partial",
-      });
-    }
-  }
-  prerequisiteGaps.sort((a, b) => a.nodeId.localeCompare(b.nodeId));
+  const prerequisiteGaps = projectPrerequisiteGaps(nodes, edges, classStats);
 
   // --- Misconception clusters ---
   const misconceptionNodes = nodes.filter((n) => n.kind === "misconception");
