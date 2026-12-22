@@ -22,6 +22,9 @@ import { semilogTransfer } from "../lib/practice/semilog-transfer";
 import { periodicTransfer } from "../lib/practice/periodic-transfer";
 import { circleTransfer } from "../lib/practice/circle-transfer";
 import { wavesTransfer } from "../lib/practice/waves-transfer";
+import { inverseTransfer } from "../lib/practice/inverse-transfer";
+import { identitiesTransfer } from "../lib/practice/identities-transfer";
+import { polarTransfer } from "../lib/practice/polar-transfer";
 import { representationsTransfer } from "../lib/practice/representations-transfer";
 import { ratesTransfer } from "../lib/practice/rates-transfer";
 import type {
@@ -50,6 +53,9 @@ import semilog from "../curriculum/skill-checks/semilog.json";
 import periodic from "../curriculum/skill-checks/periodic.json";
 import circle from "../curriculum/skill-checks/circle.json";
 import waves from "../curriculum/skill-checks/waves.json";
+import inverse from "../curriculum/skill-checks/inverse.json";
+import identities from "../curriculum/skill-checks/identities.json";
+import polar from "../curriculum/skill-checks/polar.json";
 
 // Reuse the written checks' exact node and lesson. No teacher content leaves the server.
 const skills = Object.entries({
@@ -74,6 +80,9 @@ const skills = Object.entries({
   ...periodic,
   ...circle,
   ...waves,
+  ...inverse,
+  ...identities,
+  ...polar,
 }).map(([nodeId, { row, title, lesson }]) => ({
   nodeId,
   row,
@@ -163,6 +172,9 @@ export function transferTask(row: number, attempt: number) {
     periodicTransfer(row, seed) ??
     circleTransfer(row, seed) ??
     wavesTransfer(row, seed) ??
+    inverseTransfer(row, seed) ??
+    identitiesTransfer(row, seed) ??
+    polarTransfer(row, seed) ??
     tangentTransfer(row, seed);
   if (!task) throw new Error("Unknown transfer question");
   return task;

@@ -19,6 +19,9 @@ import { semilogRecovery } from "./semilog-recovery";
 import { periodicRecovery } from "./periodic-recovery";
 import { circleRecovery } from "./circle-recovery";
 import { wavesRecovery } from "./waves-recovery";
+import { inverseRecovery } from "./inverse-recovery";
+import { identitiesRecovery } from "./identities-recovery";
+import { polarRecovery } from "./polar-recovery";
 import { representationsRecovery } from "./representations-recovery";
 import { polynomialsRecovery } from "./polynomials-recovery";
 
@@ -48,6 +51,9 @@ export function recoveryChecks(row: number, missed: string[]) {
       periodicRecovery(row, part) ??
       circleRecovery(row, part) ??
       wavesRecovery(row, part) ??
+      inverseRecovery(row, part) ??
+      identitiesRecovery(row, part) ??
+      polarRecovery(row, part) ??
       tangentRecovery(row, part);
     if (check && !checks.some((c) => c.title === check.title)) {
       const { title, earlierLesson, step, retry, returnTask } = check;

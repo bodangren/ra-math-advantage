@@ -41,6 +41,7 @@ it.each([
   ["1.10", 1],
   ["2.10", 1],
   ["3.3", 1],
+  ["3.13", 2],
   ["3.15", 1],
   ["4.3", 2],
   ["4.13", 1],
@@ -120,3 +121,23 @@ it.each([
     }
   },
 );
+
+it("opens shared coordinates at their published topic and keeps the polar work separate", async () => {
+  query.mockResolvedValueOnce({
+    title: "Polar",
+    phases: [],
+    transferChecks: [{ row: 912, title: "Convert coordinates", sourceTopic: "3.3" }],
+  });
+  render(await LessonPage({ params: Promise.resolve({ topic: "3.13" }) }));
+  const nav = screen.getByRole("navigation", { name: "Independent skill checks" });
+  expect(within(nav).getByRole("link", { name: /Topic 3.3.*Convert coordinates/ })).toHaveAttribute(
+    "href",
+    "/student/lessons/3.3/checks/912",
+  );
+  expect(nav).toHaveTextContent(/negative radii and complex numbers separately/);
+  expect(
+    within(screen.getByRole("region", { name: "Optional practice" })).getAllByText(
+      "Try the problem",
+    ),
+  ).toHaveLength(2);
+});

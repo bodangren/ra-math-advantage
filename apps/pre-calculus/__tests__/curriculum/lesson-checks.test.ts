@@ -4,7 +4,7 @@ import { lessonChecks } from "@/lib/lesson-checks";
 
 const stages = ["entry", "step", "retry", "returnTask"] as const;
 
-it("keeps all 33 checks on the intended topics", () => {
+it("keeps all 35 checks on the intended topics", () => {
   const links = Object.fromEntries(
     Object.entries(lessonChecks).map(([topic, checks]) => [
       topic,
@@ -45,6 +45,7 @@ it("keeps all 33 checks on the intended topics", () => {
     "2.13": ["Integrated Math 3, Lesson 6.1"],
     "4.14": ["AP Precalculus, Topic 4.10"],
     "3.3": ["AP Precalculus, Topic 3.2"],
+    "3.13":["AP Precalculus, Topic 3.3","AP Precalculus, Topic 3.3"],
     "3.15": ["AP Precalculus, Topic 1.2"],
     "4.3": ["Integrated Math 1, Lesson 4.2", "AP Precalculus, Topic 1.2"],
     "4.13": ["AP Precalculus, Topic 4.12"],
@@ -68,8 +69,8 @@ it("gives a distinct entry, earlier step, retry and return with one listed key e
     expect(check.entry.answer).not.toBe(check.returnTask.answer);
     expect(check.step.answer).not.toBe(check.retry.answer);
   }
-  expect(titles.size).toBe(33);
-  expect(prompts.size).toBe(132);
+  expect(titles.size).toBe(35);
+  expect(prompts.size).toBe(140);
 });
 
 function keys(topic: string, index = 0) {
@@ -319,7 +320,7 @@ it("gives each incorrect entry and return choice its own mathematical check", ()
       }
     }
   }
-  expect(count).toBe(190);
+  expect(count).toBe(198);
 });
 
 it("checks the mathematical step specific to the selected option", () => {
@@ -517,4 +518,15 @@ it("checks transformed tangent, polar distances, secants and matrix order", () =
   expect(confirmKey("4.3", 1)).toBe("0, 7, undefined");
   expect(confirmKey("4.13")).toBe("[[−1, −3], [0, 1]], (−8, 2), (4, 2)");
   expect(confirmKey("4.14")).toBe("(12, 8)");
+});
+
+it("distinguishes a half turn from a full turn and the modulus from the argument",()=>{
+ expect(keys("3.13")).toEqual(["(−5, 4π/3)","(−3, 4)","(2, −7)","(7, 3π/4)"]);
+ expect(confirmKey("3.13")).toBe("(−8, π/6)");
+ expect(keys("3.13",1)).toEqual(["6, 5π/6","2π/3","7π/4","10, 7π/6"]);
+ expect(confirmKey("3.13",1)).toBe("−3 + 3√3i");
+ const c=lessonChecks["3.13"][1];
+ const scale=c.entry.choicePractice?.["36, 5π/6"];
+ expect(scale?.step.answer).toBe("5");
+ expect(c.returnTask.choicePractice?.["100, 7π/6"]).toBe(scale);
 });

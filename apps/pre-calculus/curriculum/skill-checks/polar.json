@@ -1,0 +1,42 @@
+{
+  "math.us-hs.skill.classify-and-graph-polar-functions": {
+    "title": "Construct a polar graph and trace its path",
+    "lesson": "Topic 3.14",
+    "row": 925,
+    "criteria": "Inspect the graph and table together. Require signed radii, plotted points, angle order, pole visits and a tracing interval. Check the direction on both sides of a zero.",
+    "check": "At θ = π/2, a radius of −3 gives the point (0, −3). The negative radius reverses the ray.",
+    "help": "Use Topic 3.13 to reverse a negative radius. In Topic 3.14, mark the zeros and the points halfway between consecutive zeros. Follow increasing angles.",
+    "entry": {
+      "prompt": "Draw r = 5 sin(2θ) over 0 ≤ θ ≤ 2π. Make a table at steps of π/4. Show the direction of travel from π/2 to π. Explain which petals come from negative radii. State whether the second half of the interval repeats the first.",
+      "solution": "The radii in order are 0, 5, 0, −5, 0, 5, 0, −5 and 0. Draw four smooth petals with tips 5 units from the pole in quadrants I, IV, III and II in that order. From π/2 to π follow the lower right petal out to the tip at (5√2/2, −5√2/2) and back. The ray turns counterclockwise. Negative radii give the tips in IV and II. The radius repeats after π but the ray reverses. The second half gives the opposite petals."
+    },
+    "return": {
+      "prompt": "Sketch r = 2 + 4 cos θ over 0 ≤ θ ≤ 2π. Locate each pole visit and the points at multiples of π/2. Identify the interval that traces the inner loop. Give its direction and explain which side of the vertical axis contains it.",
+      "solution": "Cosine equals −1/2 at 2π/3 and 4π/3. Both inputs give the pole. At 0, π/2, π, 3π/2 and 2π the radii are 6, 2, −2, 2 and 6. Plot (6, 0), (0, 2), (2, 0), (0, −2) and (6, 0). Draw a limaçon. From 2π/3 to 4π/3 the negative radii between the zeros trace the inner loop counterclockwise from the pole through quadrant IV to (2, 0), then through quadrant I to the pole. The loop lies on the right."
+    },
+    "confirmation": {
+      "prompt": "Draw r = −6 cos θ from 0 to 2π. Tabulate the points at steps of π/4 from 0 to π. Give the center and radius. Justify an interval for one complete trace. Compare with r = θ from 0 to π. Mark its start, midpoint and endpoint, and draw its path.",
+      "solution": "For the first rule, the radii are −6, −3√2, 0, 3√2 and 6. Plot (−6, 0), (−3, −3), (0, 0), (−3, 3) and (−6, 0). The equation x² + y² = −6x gives the circle with center (−3, 0) and radius 3. The center angle increases by twice the input change, so [0, π] traces the circle counterclockwise once. The next half turn repeats it. The spiral starts at the pole, passes through (0, π/2) and ends at (−π, 0). It turns counterclockwise and moves outward without repeating."
+    }
+  },
+  "math.us-hs.skill.analyze-rates-of-change-in-polar-functions": {
+    "title": "Compare signed radius and distance from the pole",
+    "lesson": "Topic 3.15",
+    "row": 926,
+    "criteria": "Require signed changes, interval widths and units. Check distance separately. Look for zeros, turning points and endpoints. Require a linear estimate and a reason for the chosen interval.",
+    "check": "A radius changes from −6 to −2 in 2 radians. The signed average rate is 2 units per radian. The distance rate is −2 units per radian.",
+    "help": "Review the difference quotient in Topic 1.3. Use Integrated Math 1 Lesson 1.5 for absolute values. Mark each signed radius before computing distance.",
+    "entry": {
+      "prompt": "A continuous radius in meters rises strictly from −8 at θ = 1 to −2 at θ = 4, then falls strictly to −5 at θ = 5. Describe the distance trend on each interval. Give both extreme distances and their angles. Compute both average rates from 1 to 5 radians. Use the first two readings for a linear estimate of r at θ = 2.",
+      "solution": "Distance falls from 8 to 2 and rises to 5. The greatest distance is 8 m at 1 radian and the least is 2 m at 4 radians. The signed average rate is (−5 + 8)/4 = 3/4 m per radian. The distance rate is (5 − 8)/4 = −3/4 m per radian. The first slope is 6/3 = 2. Add 2 to −8 to estimate −6 m."
+    },
+    "return": {
+      "prompt": "For r = 6 cos θ in centimeters on [0, π], mark zeros and endpoints. Describe changes in signed radius and distance. Find the extreme distances and both average rates over the full interval. Estimate r at π/4 by linear interpolation using 0 and π/2. Compare with the exact value.",
+      "solution": "The radius decreases from 6 through 0 at π/2 to −6. Distance falls to zero at π/2, then rises. Both endpoints give the maximum distance 6 cm. The signed rate is −12/π cm per radian. The distance rate is zero because the endpoint distances agree. The midpoint estimate is 3 cm. The exact value 3√2 cm is greater."
+    },
+    "confirmation": {
+      "prompt": "A continuous radius in meters decreases strictly from 4 at θ = 0 to −9 at θ = π/2. It then increases strictly to 3 at θ = π. Compare the two signed average rates. Compute the distance rate over the full interval. Find the farthest point and count the pole visits. Use the final two readings to estimate r at 3π/4. Explain whether the table fixes the exact pole angles.",
+      "solution": "The signed rates are −26/π and 24/π m per radian. The first is smaller and has greater magnitude. The distance rate over the full interval is (3 − 4)/π = −1/π m per radian. At θ = π/2 the radius −9 gives the farthest point (0, −9). Each strict monotone interval crosses zero once by continuity. The midpoint estimate is (−9 + 3)/2 = −3 m. The readings do not fix the shape between them, so they do not determine the exact zero angles."
+    }
+  }
+}

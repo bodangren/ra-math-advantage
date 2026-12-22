@@ -393,11 +393,22 @@ export const getLesson = internalQuery({
       .withIndex("by_lesson_version_and_phase", (q) => q.eq("lessonVersionId", version._id))
       .take(20);
     const reviewPhase = unit === 1 && topic === 8 ? await currentRationalPhase(ctx) : null;
+    // Keep the published conversion task and its attempt history in Topic 3.3.
+    const coordinates =
+      unit === 3 && topic === 13 ? await currentTransfer(ctx, learnerId, 912) : null;
     return {
       title: version.title ?? lesson.title,
       topic: `${unit}.${topic}`,
       version: version.version,
-      transferChecks: await transferLinks(ctx, `${unit}.${topic}`),
+      transferChecks: coordinates
+        ? [
+            {
+              row: coordinates.skill.row,
+              title: coordinates.skill.title,
+              sourceTopic: coordinates.skill.topic,
+            },
+          ]
+        : await transferLinks(ctx, `${unit}.${topic}`),
       phases: await Promise.all(
         phases.map(async (phase) => ({
           ...phase,

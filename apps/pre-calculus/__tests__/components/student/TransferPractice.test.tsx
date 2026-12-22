@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import { TransferPractice } from "@/components/student/TransferPractice";
 import type { TransferTask } from "@/lib/practice/transfer-question";
@@ -47,7 +47,7 @@ it("keeps the work after an error, submits the exact answers, and offers help af
   expect(screen.getByDisplayValue("-2")).toBeTruthy();
   fireEvent.click(submit);
   expect(await screen.findByText("Check the change in height.")).toBeTruthy();
-  expect(document.activeElement).toBe(screen.getByRole("status"));
+  await waitFor(() => expect(document.activeElement).toBe(screen.getByRole("status")));
   expect(JSON.parse(post.mock.calls[1][1].body)).toEqual({
     row: 856,
     attempt: 1,

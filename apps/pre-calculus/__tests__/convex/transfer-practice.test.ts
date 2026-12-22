@@ -28,7 +28,8 @@ function setup() {
     });
   }
   for (const unit of [2, 3])
-    for (let i = 1; i <= (unit === 2 ? 15 : 7); i++) {
+    for (let i = 1; i <= 15; i++) {
+      if (unit === 3 && i === 8) continue;
       const lessonId = "unit" + unit + "-" + i;
       rows.lessons!.push({ _id: lessonId, unitNumber: unit, orderIndex: i });
       rows.lesson_versions!.push({
@@ -64,7 +65,7 @@ function setup() {
 it("provisions a separate family per exact dashboard skill and grades all forms on the server", async () => {
   const { rows, seed, run, read, submit, history } = setup();
   expect(await read(856)).toBeNull();
-  expect(await seed()).toBe(83);
+  expect(await seed()).toBe(92);
   expect(await seed()).toBe(0);
   const ids = new Set<string>();
   const covered = new Set<string>();
@@ -153,6 +154,13 @@ const laterTopics = [
   [3, 5, [915]],
   [3, 6, [850, 916]],
   [3, 7, [917]],
+  [3, 8, [918, 919]],
+  [3, 9, [920, 921]],
+  [3, 10, [852]],
+  [3, 11, [922]],
+  [3, 12, [923, 924]],
+  [3, 14, [925]],
+  [3, 15, [926]],
   [2, 1, [891]],
   [2, 2, [892, 893, 894]],
   [2, 3, [895]],
@@ -331,7 +339,6 @@ it("uses each stored wrong answer for the same step on save, replay, reload and 
     872,
     760,
     874,
-    919,
     42,
     853,
     854,
@@ -380,7 +387,7 @@ it("uses each stored wrong answer for the same step on save, replay, reload and 
     expect(rows.learning_evidence).toEqual([]);
     expect(rows.srs_cards).toEqual([]);
   }
-  expect(count).toBe(375);
+  expect(count).toBe(427);
 });
 
 it("clears earlier help after success without changing the original multi-part review", async () => {
@@ -525,11 +532,13 @@ it("requires published Topic 3.8 even if Topic 1.8 is available and accepts all 
   await seed();
   const version = rows.lesson_versions!.find((v) => v.lessonId === "lesson3-8")!;
   version.status = "draft";
+  expect(await read(918)).toBeNull();
   expect(await read(919)).toBeNull();
   expect(await submit(919, 1, {})).toBeNull();
   version.status = "published";
   const lesson = await run(getLesson, { learnerId: "student", unit: 3, topic: 8 });
   expect(lesson.transferChecks).toEqual([
+    { row: 918, title: expect.any(String) },
     { row: 919, title: "Construct a tangent branch from the unit circle" },
   ]);
   const other = await run(getLesson, { learnerId: "student", unit: 1, topic: 8 });
@@ -584,4 +593,29 @@ it("requires published Topic 3.8 even if Topic 1.8 is available and accepts all 
   expect((await history(null, 50)).page).toHaveLength(12);
   expect(rows.learning_evidence).toEqual([]);
   expect(rows.srs_cards).toEqual([]);
+});
+
+it("reuses the published coordinate practice in Topic 3.13 without a second record or credit", async () => {
+  const { seed, run, submit, read, rows, history } = setup();
+  const open = () => run(getLesson, { learnerId: "student", unit: 3, topic: 13 });
+  expect((await open()).transferChecks).toEqual([]);
+  await seed();
+  const task = await read(912);
+  expect((await open()).transferChecks).toEqual([
+    { row: 912, title: task.title, sourceTopic: "3.3" },
+  ]);
+  const q = transferTask(912, 1);
+  const values = Object.fromEntries(q.parts.map((p) => [p.id, String(p.answer)]));
+  await submit(912, 1, values);
+  expect((await open()).transferChecks).toHaveLength(1);
+  expect((await read(912)).attempt).toBe(2);
+  expect((await history()).page).toHaveLength(1);
+  expect(rows.learning_evidence).toEqual([]);
+  expect(rows.srs_cards).toEqual([]);
+  const earlier = rows.lesson_versions!.find((v) => v.lessonId === "unit3-3")!;
+  earlier.status = "draft";
+  expect((await open()).transferChecks).toEqual([]);
+  earlier.status = "published";
+  rows.activities!.find((a) => a.props?.row === 912)!.approval = { status: "rejected" };
+  expect((await open()).transferChecks).toEqual([]);
 });

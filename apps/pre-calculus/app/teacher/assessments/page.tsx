@@ -21,6 +21,9 @@ import semilog from "@/curriculum/skill-checks/semilog.json";
 import periodic from "@/curriculum/skill-checks/periodic.json";
 import circle from "@/curriculum/skill-checks/circle.json";
 import waves from "@/curriculum/skill-checks/waves.json";
+import inverse from "@/curriculum/skill-checks/inverse.json";
+import identities from "@/curriculum/skill-checks/identities.json";
+import polar from "@/curriculum/skill-checks/polar.json";
 import {
   renderStandardCheck,
   renderAssessmentForms,
@@ -55,6 +58,9 @@ const checks = Object.entries({
   ...periodic,
   ...circle,
   ...waves,
+  ...inverse,
+  ...identities,
+  ...polar,
 }).sort(
   ([, a], [, b]) => a.lesson.localeCompare(b.lesson, "en", { numeric: true }) || a.row - b.row,
 );

@@ -24,6 +24,9 @@ import semilog from "@/curriculum/skill-checks/semilog.json";
 import periodic from "@/curriculum/skill-checks/periodic.json";
 import circle from "@/curriculum/skill-checks/circle.json";
 import waves from "@/curriculum/skill-checks/waves.json";
+import inverse from "@/curriculum/skill-checks/inverse.json";
+import identities from "@/curriculum/skill-checks/identities.json";
+import polar from "@/curriculum/skill-checks/polar.json";
 it("routes all scored parts to a specific earlier step, retry and return with one copy per operation", () => {
   let count = 0;
   const returns = new Set<string>();
@@ -49,6 +52,9 @@ it("routes all scored parts to a specific earlier step, retry and return with on
     ...periodic,
     ...circle,
     ...waves,
+    ...inverse,
+    ...identities,
+    ...polar,
   })) {
     for (let seed = 0; seed < 12; seed++) {
       const q = transferTask(row, seed + 1);
@@ -93,8 +99,8 @@ it("routes all scored parts to a specific earlier step, retry and return with on
       expect(recoveryChecks(row, ["unrelated"])).toEqual([]);
     }
   }
-  expect(count).toBe(4500);
-  expect(returns.size).toBe(232);
+  expect(count).toBe(5124);
+  expect(returns.size).toBe(269);
 });
 it("uses separate checks for a missed conjugate, a product, and the total degree", () => {
   expect(recoveryChecks(870, ["imaginary", "constant", "degree"])).toHaveLength(3);
@@ -114,8 +120,15 @@ it("matches the teacher report to every scored part and its actual earlier quest
     apOperations: Record<string, { earlierLesson: string; step: unknown; skill: number | null }>;
     skills: { "Skill ID": string; "All lessons and evidence status": string }[];
   };
-  expect(Object.keys(report.apPractice)).toHaveLength(83);
-  for (const [id, item] of Object.entries({ ...periodic, ...circle, ...waves })) {
+  expect(Object.keys(report.apPractice)).toHaveLength(92);
+  for (const [id, item] of Object.entries({
+    ...periodic,
+    ...circle,
+    ...waves,
+    ...inverse,
+    ...identities,
+    ...polar,
+  })) {
     const skill = report.skills[item.row - 1];
     expect(skill["Skill ID"]).toBe(id);
     const lessons = skill["All lessons and evidence status"].split(" | ");
@@ -423,6 +436,58 @@ it("matches the teacher report to every scored part and its actual earlier quest
     [942, "reflection", 490],
     [942, "axes", 942],
     [942, "point", 942],
+    [852, "isolate", 732],
+    [852, "principal", 851],
+    [852, "first", 976],
+    [852, "last", 976],
+    [852, "region", 760],
+    [852, "boundary", 760],
+    [918, "shift", 647],
+    [918, "period", 846],
+    [918, "left", 911],
+    [918, "right", 911],
+    [918, "direction", 644],
+    [918, "bend", 854],
+    [918, "height", 849],
+    [920, "interval", 851],
+    [920, "principal", 851],
+    [920, "leg", 571],
+    [920, "composite", 780],
+    [920, "valid", 160],
+    [921, "branch", 901],
+    [921, "rule", 15],
+    [921, "domain", 160],
+    [921, "range", 851],
+    [921, "point", 157],
+    [921, "boundary", 918],
+    [922, "sec", 725],
+    [922, "csc", 725],
+    [922, "cot", 725],
+    [922, "pole", 847],
+    [922, "zero", 847],
+    [922, "range", 847],
+    [923, "missing", 728],
+    [923, "square", 727],
+    [923, "double", 730],
+    [923, "sum", 729],
+    [923, "difference", 729],
+    [923, "domain", 810],
+    [924, "rewrite", 730],
+    [924, "factor", 771],
+    [924, "extreme", 976],
+    [924, "allowed", 810],
+    [924, "count", 852],
+    [925, "family", 925],
+    [925, "radius", 914],
+    [925, "ray", 912],
+    [925, "pole", 925],
+    [925, "quadrant", 912],
+    [925, "passes", 925],
+    [926, "trend", 10],
+    [926, "rate", 860],
+    [926, "distance", 10],
+    [926, "estimate", 97],
+    [926, "farthest", 926],
   ] as const) {
     expect.soft(report.apOperations[report.apPractice[row].parts[part]].skill, part).toBe(skill);
   }
@@ -468,6 +533,9 @@ it("matches the teacher report to every scored part and its actual earlier quest
     ...periodic,
     ...circle,
     ...waves,
+    ...inverse,
+    ...identities,
+    ...polar,
   })) {
     const task = report.apPractice[row];
     expect(task.title).toBe(title);

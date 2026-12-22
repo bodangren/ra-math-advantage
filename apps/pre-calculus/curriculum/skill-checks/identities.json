@@ -1,0 +1,82 @@
+{
+  "math.us-hs.skill.solve-trigonometric-equations-on-specified-intervals": {
+    "row": 852,
+    "title": "Solve trigonometric equations and inequalities on an interval",
+    "lesson": "Topic 3.10",
+    "criteria": "Require the principal value, all solutions in each turn and the restricted set. Inspect signs between roots. Check equality, excluded points and interval endpoints independently.",
+    "check": "Ask for all solutions of sin x = 1/2 on [0, 2π). The two heights occur at π/6 and 5π/6.",
+    "help": "Use Integrated Math 3 Lesson 9.7 for the inverse and the second angle. Apply the sign test from Topic 1.5 between consecutive boundary points.",
+    "entry": {
+      "prompt": "On [−π, 2π), solve 2 sin x = −1 and 2 sin x < −1. Give the principal inverse value and the general equation solutions first. Explain each boundary.",
+      "solution": "The principal value is −π/6. Add 2kπ to −π/6 and −5π/6 for integers k. The interval contains −5π/6, −π/6, 7π/6 and 11π/6. The sine lies below −1/2 near each minimum. Use (−5π/6, −π/6) ∪ (7π/6, 11π/6). Strictness excludes each root."
+    },
+    "return": {
+      "prompt": "An oscillator has height h(t) = 3 + 2 cos(πt/4) meters for 0 ≤ t ≤ 10 seconds. Find every time it reaches 4 m. Give the intervals when its height is at least 4 m. Justify the endpoints.",
+      "solution": "Use cosine 1/2. The principal angle is π/3. The full set of times is 8k ± 4/3 for integers k. Keep 4/3, 20/3 and 28/3 seconds. Test at 0 and 8. The solution is [0, 4/3] ∪ [20/3, 28/3] seconds. The initial height is 5 m. The final height is 3 m. Include equality."
+    },
+    "confirmation": {
+      "prompt": "Solve tan x = 1 and tan x ≤ 1 on [−π, π). Include the general equation solution and justify every break in the inequality solution.",
+      "solution": "The principal angle is π/4. Use π/4 + kπ for integers k. Keep −3π/4 and π/4. Tangent increases on each branch. It is undefined at ±π/2. Include both roots and the left endpoint. The result is [−π, −3π/4] ∪ (−π/2, π/4] ∪ (π/2, π). The right endpoint lies outside the interval."
+    }
+  },
+  "math.us-hs.skill.analyze-reciprocal-trigonometric-functions": {
+    "row": 922,
+    "title": "Analyze secant, cosecant and cotangent",
+    "lesson": "Topic 3.11",
+    "criteria": "Check all three quotient definitions. Require poles, signs, ranges and branch direction. Check where cotangent exists even though tangent does not.",
+    "check": "Ask for sec 0, csc 0 and cot 0. The first is 1. Both remaining denominators vanish.",
+    "help": "Use Integrated Math 2 Lesson 13.1 to identify each denominator. Sketch the branches with Integrated Math 3 Lesson 9.5.",
+    "entry": {
+      "prompt": "Sketch sec x, csc x and cot x for 0 ≤ x ≤ 2π. Give their full domains, ranges and least periods. Mark every vertex, zero and asymptote on this interval. Explain the value of cot(π/2).",
+      "solution": "For integer k, exclude π/2 + kπ from secant and kπ from cosecant and cotangent. Draw vertical asymptotes at the excluded inputs. Secant has vertices (0, 1), (π, −1), (2π, 1). Cosecant has (π/2, 1) and (3π/2, −1). Each reciprocal has period 2π, no zeros and range (−∞, −1] ∪ [1, ∞). Draw branches away from zero. Cotangent has period π and range all real numbers. It decreases from positive to negative infinity between poles. Both vertical rays give zero because cos x / sin x = 0."
+    },
+    "return": {
+      "prompt": "On [−π, π], sketch 2 sec x − 3 and 2 csc x − 3. Locate their poles and vertices. Find the full range of each. Compare with cot x at all their poles.",
+      "solution": "The secant model has poles at ±π/2. Its vertices are (−π, −5), (0, −1), (π, −5). The cosecant model has poles at −π, 0 and π. Its vertices are (−π/2, −5) and (π/2, −1). Both models have range (−∞, −5] ∪ [−1, ∞). Draw branches outward from the vertices. Cotangent is zero at the secant poles. It is undefined at the cosecant poles."
+    },
+    "confirmation": {
+      "prompt": "Analyze sec(2x), csc(2x) and cot(2x). Give the least periods and ranges. Sketch on [0, π] with vertices, poles and zeros. A student uses 1/tan(2x) at every point of the cotangent graph. Test the claim.",
+      "solution": "Secant and cosecant have period π and range (−∞, −1] ∪ [1, ∞). Neither has zeros. Secant has poles at π/4 and 3π/4. Mark (0, 1), (π/2, −1), (π, 1). Cosecant and cotangent have poles at 0, π/2 and π. Mark cosecant vertices (π/4, 1), (3π/4, −1). Draw reciprocal branches away from zero. Cotangent decreases between its poles, takes every real value and has period π/2. It vanishes at π/4 and 3π/4. The tangent is undefined at both inputs. Use cosine over sine."
+    }
+  },
+  "math.us-hs.skill.apply-trigonometric-identities-and-equivalent-representations": {
+    "row": 923,
+    "title": "Verify and apply Pythagorean and angle identities",
+    "lesson": "Topic 3.12",
+    "criteria": "Require the original domain and the steps of the verification. Check the double angle separately from the sum and difference. Require exact results.",
+    "check": "Ask for cos(a − b). The products cos a cos b and sin a sin b add.",
+    "help": "Review Integrated Math 2 Lessons 13.1, 13.3 and 13.4. Use the unit circle for signs. Preserve each original restriction.",
+    "entry": {
+      "prompt": "Verify (1 − cos² x)/sin x = sin x on its original domain. Use addition and subtraction identities to find sin 75° and cos 15° exactly. Derive sin(2x) from the sum formula.",
+      "solution": "Require sin x ≠ 0. The numerator becomes sin² x. Cancel one factor on this domain. Use 45° and 30°. Sine of the sum is √2/2 · √3/2 + √2/2 · 1/2. Cosine of the difference gives the same two terms. Each value is (√6 + √2)/4. Set both angles to x in the sine sum to obtain 2 sin x cos x."
+    },
+    "return": {
+      "prompt": "Derive 1 + tan² x = sec² x with restrictions. Given sin a = 5/13 in quadrant II, find cos(2a), sin(a − π/6) and cos(a + π/6). Give exact values and justify the signs.",
+      "solution": "Divide sin² x + cos² x = 1 by cos² x where cos x ≠ 0. The two terms become tan² x and 1. The right side becomes sec² x. The horizontal coordinate is negative, so cos a = −12/13. Use 1 − 2 sin² a to obtain 119/169. Sine of the difference gives (5√3 + 12)/26. Cosine of the sum gives (−12√3 − 5)/26."
+    },
+    "confirmation": {
+      "prompt": "Verify (csc² x − 1) sin² x = cos² x. State the domain. Given tan a = 3/4 in quadrant III and cos b = 5/13 in quadrant IV, find sin(2a), sin(a + b) and cos(a − b). Show each identity.",
+      "solution": "Require sin x ≠ 0. Substitute cot² x for csc² x − 1 and cancel sin² x to get cos² x. The unit points are (−4/5, −3/5) and (5/13, −12/13). Twice the product at a gives 24/25. Add cross products for sine to get (−15 + 48)/65 = 33/65. Add like products for cosine to get (−20 + 36)/65 = 16/65."
+    }
+  },
+  "math.us-hs.skill.solve-trigonometric-equations-by-rewriting-with-identities": {
+    "row": 924,
+    "title": "Solve a trigonometric equation after an identity rewrite",
+    "lesson": "Topic 3.12",
+    "criteria": "Require an equivalent rewrite, every algebraic root and all corresponding angles. Check the original domain. Inspect any step that divides by a variable expression.",
+    "check": "Ask for cos(2x) in terms of sine. The expression is 1 − 2 sin² x.",
+    "help": "Use Integrated Math 2 Lesson 13.4 for the rewrite. Use Integrated Math 3 Lesson 3.2 for factors. Return to Topic 3.10 to check the angle set.",
+    "entry": {
+      "prompt": "Solve sin(2x) = sin x on [0, 2π). Explain what happens if you divide by sin x.",
+      "solution": "Write 2 sin x cos x − sin x = 0. Factor sin x (2 cos x − 1) = 0. The first factor gives 0 and π. The second gives π/3 and 5π/3. All four satisfy the original equation. Dividing by sin x loses 0 and π. The right endpoint is excluded."
+    },
+    "return": {
+      "prompt": "Solve (cos(2t) − cos t)/sin t = 0 on [−π, π]. Justify the status of each candidate and each endpoint.",
+      "solution": "Require sin t ≠ 0. Exclude −π, 0 and π. Write u = cos t. Then 2u² − u − 1 = (2u + 1)(u − 1). The root 1 requires t = 0, which fails the domain check. The root −1/2 gives ±2π/3. Both make the numerator zero and the denominator nonzero."
+    },
+    "confirmation": {
+      "prompt": "On [0, 2π], solve 2 sin² x + 3 cos x = 0. Then solve 2 sin² x + 3 cos x ≥ 0. Show how the quadratic and the interval endpoints affect both answers.",
+      "solution": "Set u = cos x and use sin² x = 1 − u². Factor 2 − 2u² + 3u as (2 − u)(2u + 1). Cosine cannot equal 2. The other root −1/2 gives 2π/3 and 4π/3. The first factor stays positive. The inequality requires cos x ≥ −1/2. Include both endpoints and both roots in [0, 2π/3] ∪ [4π/3, 2π]."
+    }
+  }
+}

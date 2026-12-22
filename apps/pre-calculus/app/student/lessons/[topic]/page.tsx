@@ -58,7 +58,7 @@ export default async function LessonPage({ params }: { params: Promise<{ topic: 
       title: string;
       version: number;
       phases: Phase[];
-      transferChecks?: { row: number; title: string }[];
+      transferChecks?: { row: number; title: string; sourceTopic?: string }[];
     } | null>,
     selectedTopic
       ? fetchInternalQuery(internal.activities.getApprovedTopic11WorkedSource, {})
@@ -129,17 +129,24 @@ export default async function LessonPage({ params }: { params: Promise<{ topic: 
             mastery credit. Each check opens in a new tab.
           </p>
           <ul className="mt-3 space-y-2">
-            {lesson.transferChecks.map(({ row, title }) => (
+            {lesson.transferChecks.map(({ row, title, sourceTopic }) => (
               <li key={row}>
                 <Link
                   className="underline"
                   prefetch={false}
                   target="_blank"
                   rel="noopener"
-                  href={`/student/lessons/${id}/checks/${row}`}
+                  href={`/student/lessons/${sourceTopic ?? id}/checks/${row}`}
                 >
+                  {sourceTopic && "Topic " + sourceTopic + " · "}
                   {title}
                 </Link>
+                {sourceTopic && (
+                  <p>
+                    This opens your earlier coordinate practice. Check negative radii and complex
+                    numbers separately in this lesson.
+                  </p>
+                )}
               </li>
             ))}
           </ul>

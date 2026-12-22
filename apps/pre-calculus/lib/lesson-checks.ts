@@ -174,6 +174,24 @@ const feasibleCounts = {
   },
 };
 
+const modulus = {
+  earlierLesson: "Integrated Math 1, Lesson 10.4",
+  step: {
+    prompt: "How far is (−3, 4) from the origin?",
+    choices: ["5", "7", "25"],
+    answer: "5",
+    explanation:
+      "Square both coordinates and add to get 25. The distance is the positive square root, 5.",
+  },
+  retry: {
+    prompt: "What is the distance from (0, 0) to (5, −12)?",
+    choices: ["17", "169", "13"],
+    answer: "13",
+    explanation:
+      "The sum of the squares is 25 + 144 = 169. Take the positive square root to get 13.",
+  },
+};
+
 export const lessonChecks: Record<string, LessonCheck[]> = {
   "1.1": [
     {
@@ -2275,6 +2293,106 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         },
         explanation:
           "For equal legs of length a, 2a² = 1, so a = √2/2. A half turn makes both coordinates negative. Sine and cosine are each −√2/2. Their quotient is 1.",
+      },
+    },
+  ],
+  "3.13": [
+    {
+      title: "Change the radius sign without moving the point",
+      earlierLesson: "AP Precalculus, Topic 3.3",
+      entry: {
+        prompt:
+          "Use a negative radius to represent the same point as (5, π/3). Which polar pair works?",
+        choices: ["(−5, π/3)", "(−5, 4π/3)", "(−5, 5π/3)"],
+        answer: "(−5, 4π/3)",
+        explanation:
+          "A negative radius reverses the ray. Add π to π/3 to reverse the ray a second time and keep the same point.",
+        choiceChecks: {
+          "(−5, π/3)": "If only the sign changes, which way does the point move?",
+          "(−5, 5π/3)": "Does reflecting across the horizontal axis reverse both coordinates?",
+        },
+      },
+      step: {
+        prompt:
+          "The vector (3, −4) turns through π about the origin. What are its new rectangular coordinates?",
+        choices: ["(3, 4)", "(−3, −4)", "(−3, 4)"],
+        answer: "(−3, 4)",
+        explanation: "A half turn changes both signs. The opposite vector is (−3, 4).",
+      },
+      retry: {
+        prompt: "Where does a half turn about the origin send (−2, 7)?",
+        choices: ["(2, −7)", "(−2, −7)", "(2, 7)"],
+        answer: "(2, −7)",
+        explanation: "Reverse both coordinates. Negate −2 to get 2 and negate 7 to get −7.",
+      },
+      returnTask: {
+        prompt: "Write (−7, −π/4) with positive radius and angle in [0, 2π).",
+        choices: ["(7, 7π/4)", "(7, π/4)", "(7, 3π/4)"],
+        answer: "(7, 3π/4)",
+        choiceChecks: {
+          "(7, 7π/4)": "Does a full turn compensate for a change in the radius sign?",
+          "(7, π/4)": "Does the opposite of a ray in quadrant IV lie in quadrant I or II?",
+        },
+        explanation:
+          "The new radius is 7. Add π to −π/4 to get 3π/4. This is the opposite direction in quadrant II.",
+      },
+      confirmation: {
+        prompt:
+          "For the point (8, 7π/6), choose a polar pair with negative radius and angle in [0, 2π).",
+        choices: ["(−8, π/6)", "(−8, 7π/6)", "(−8, 5π/6)"],
+        answer: "(−8, π/6)",
+        explanation:
+          "Subtract π from 7π/6. The new ray at π/6 points into quadrant I. A negative radius puts the point back in quadrant III.",
+      },
+    },
+    {
+      title: "Find the modulus and argument of a complex number",
+      earlierLesson: "AP Precalculus, Topic 3.3",
+      entry: {
+        prompt:
+          "Write −3√3 + 3i as r(cos θ + i sin θ). Choose r > 0 and θ in [0, 2π), in that order.",
+        choices: ["6, π/6", "36, 5π/6", "6, 5π/6"],
+        answer: "6, 5π/6",
+        choiceChecks: {
+          "6, π/6": "Which quadrant has a negative real part and a positive imaginary part?",
+          "36, 5π/6": "Does the sum of the squares give the distance or its square?",
+        },
+        choicePractice: { "36, 5π/6": modulus },
+        explanation:
+          "The modulus is √(27 + 9) = 6. Divide the coordinates by 6. The unit point (−√3/2, 1/2) has angle 5π/6.",
+      },
+      step: {
+        prompt: "Which angle in [0, 2π) gives the unit point (−1/2, √3/2)?",
+        choices: ["π/3", "2π/3", "4π/3"],
+        answer: "2π/3",
+        explanation:
+          "The reference angle is π/3. The point lies in quadrant II, so subtract π/3 from π.",
+      },
+      retry: {
+        prompt: "Which angle in [0, 2π) gives the unit point (√2/2, −√2/2)?",
+        choices: ["7π/4", "π/4", "5π/4"],
+        answer: "7π/4",
+        explanation:
+          "The point lies in quadrant IV. Subtract the reference angle π/4 from 2π to get 7π/4.",
+      },
+      returnTask: {
+        prompt: "Find the positive modulus and the argument in [0, 2π) of −5√3 − 5i.",
+        choices: ["10, 7π/6", "10, 5π/6", "100, 7π/6"],
+        answer: "10, 7π/6",
+        choiceChecks: {
+          "10, 5π/6": "Is the imaginary part above or below zero?",
+          "100, 7π/6": "What step converts a squared distance into a distance?",
+        },
+        choicePractice: { "100, 7π/6": modulus },
+        explanation:
+          "The distance is √(75 + 25) = 10. Both coordinates are negative. Add π/6 to π to reach the point in quadrant III.",
+      },
+      confirmation: {
+        prompt: "Write 6(cos(2π/3) + i sin(2π/3)) in rectangular form.",
+        choices: ["3 + 3√3i", "−3 + 3√3i", "−3√3 + 3i"],
+        answer: "−3 + 3√3i",
+        explanation:
+          "Multiply the cosine −1/2 and the sine √3/2 by 6. The real part is −3 and the imaginary part is 3√3.",
       },
     },
   ],

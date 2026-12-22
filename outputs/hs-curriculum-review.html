@@ -587,6 +587,103 @@
         ]
       },
       "apPractice": {
+        "852": {
+          "title": "Solve trigonometric equations and inequalities on an interval",
+          "parts": {
+            "isolate": "Isolate the trigonometric value",
+            "principal": "Restrict an inverse sine to its principal interval",
+            "first": "Locate all angles for a specified height",
+            "last": "Locate all angles for a specified height",
+            "region": "Test signs between consecutive roots",
+            "boundary": "Include boundary and isolated solutions"
+          }
+        },
+        "918": {
+          "title": "Analyze a transformed tangent branch",
+          "parts": {
+            "shift": "Locate the horizontal shift",
+            "period": "Compare a tangent period with the input scale",
+            "left": "Locate the nearest vertical ray",
+            "right": "Locate the nearest vertical ray",
+            "direction": "Check the sign of the vertical scale",
+            "bend": "Connect changing slopes to concavity",
+            "height": "Apply the vertical shift after the stretch"
+          }
+        },
+        "920": {
+          "title": "Evaluate an inverse angle and a composition",
+          "parts": {
+            "interval": "Choose the principal interval for an inverse angle",
+            "principal": "Select the matching angle in the principal interval",
+            "leg": "Recover the missing leg before using a second ratio",
+            "composite": "Feed the inner result to the outer rule",
+            "valid": "Read the inverse domain from the original range"
+          }
+        },
+        "921": {
+          "title": "Restrict trigonometric functions and construct their inverses",
+          "parts": {
+            "branch": "Check whether an output comes from two inputs",
+            "rule": "Undo the outer addition and multiplication in order",
+            "domain": "Read the inverse domain from the original range",
+            "range": "Shift the full interval of possible inverse angles",
+            "point": "Reflect an ordered pair across the line y = x",
+            "boundary": "Distinguish an excluded tangent angle from an endpoint"
+          }
+        },
+        "922": {
+          "title": "Analyze secant, cosecant and cotangent",
+          "parts": {
+            "sec": "Take the reciprocal of the signed ratio",
+            "csc": "Take the reciprocal of the signed ratio",
+            "cot": "Write cotangent using both coordinates",
+            "pole": "Locate poles of reciprocal functions",
+            "zero": "Find a cotangent zero without losing its domain",
+            "range": "Transform the range of a reciprocal function"
+          }
+        },
+        "923": {
+          "title": "Verify and apply Pythagorean and angle identities",
+          "parts": {
+            "missing": "Select the signed square root for the missing ratio",
+            "square": "Divide the Pythagorean identity by a square",
+            "double": "Expand sine of a doubled angle",
+            "sum": "Expand sine of a sum using cross products",
+            "difference": "Expand cosine of a difference using like coordinates",
+            "domain": "Keep the original denominator nonzero"
+          }
+        },
+        "924": {
+          "title": "Solve a trigonometric equation after an identity rewrite",
+          "parts": {
+            "rewrite": "Express a double cosine with one ratio",
+            "factor": "Keep both factors of the quadratic",
+            "extreme": "Locate all angles for a specified height",
+            "allowed": "Keep the original denominator nonzero",
+            "count": "Count angles at each admissible level"
+          }
+        },
+        "925": {
+          "title": "Construct a polar graph and trace its path",
+          "parts": {
+            "family": "Distinguish an offset from an angular multiplier",
+            "radius": "Evaluate the cosine before applying the scale",
+            "ray": "Locate a negative radius on the opposite ray",
+            "pole": "Find the next zero of a signed radius",
+            "quadrant": "Track a small increase in the plotted angle",
+            "passes": "Check for a repeated trace after a half turn"
+          }
+        },
+        "926": {
+          "title": "Compare signed radius and distance from the pole",
+          "parts": {
+            "trend": "Compare the magnitudes of two signed radii",
+            "rate": "Divide signed output change by angle change",
+            "distance": "Subtract distances after evaluating both absolute values",
+            "estimate": "Use the secant slope from the given starting point",
+            "farthest": "Check both endpoints and every radial turning point"
+          }
+        },
         "843": {
           "title": "Find a least period and evaluate at equivalent inputs",
           "parts": {
@@ -1379,6 +1476,376 @@
         }
       },
       "apOperations": {
+        "Isolate the trigonometric value": {
+          "earlierLesson": "Integrated Math 2, Lesson 13.5",
+          "step": {
+            "prompt": "If 3 sin x − 1 = 2, find sin x.",
+            "choices": ["3", "1/3", "1"],
+            "answer": "1",
+            "explanation": "Add 1 and divide by 3."
+          },
+          "skill": 732
+        },
+        "Restrict an inverse sine to its principal interval": {
+          "earlierLesson": "Integrated Math 3, Lesson 9.7",
+          "step": {
+            "prompt": "Which is arcsin(1)?",
+            "choices": ["π/2", "5π/2", "−π/2"],
+            "answer": "π/2",
+            "explanation": "The top point occurs at π/2 on the right semicircle."
+          },
+          "skill": 851
+        },
+        "Locate all angles for a specified height": {
+          "earlierLesson": "Integrated Math 3, Lesson 9.7",
+          "step": {
+            "prompt": "Where does sin x = 1 on [0, 2π)?",
+            "choices": ["π", "π/2", "3π/2"],
+            "answer": "π/2",
+            "explanation": "Only the top point has height 1."
+          },
+          "skill": 976
+        },
+        "Compare a tangent period with the input scale": {
+          "earlierLesson": "Integrated Math 3, Lesson 9.5",
+          "step": {
+            "prompt": "How many degrees separate consecutive zeros of y = tan θ?",
+            "choices": ["90", "180", "360"],
+            "answer": "180",
+            "explanation": "Opposite rays have the same slope. A half turn repeats the slope."
+          },
+          "skill": 846
+        },
+        "Apply the vertical shift after the stretch": {
+          "earlierLesson": "Integrated Math 3, Lesson 9.6",
+          "step": {
+            "prompt": "If tan θ = 1, what is tan θ − 4?",
+            "choices": ["−3", "−4", "5"],
+            "answer": "−3",
+            "explanation": "Subtract 4 from the original height 1."
+          },
+          "skill": 849
+        },
+        "Choose the principal interval for an inverse angle": {
+          "earlierLesson": "Integrated Math 3, Lesson 9.7",
+          "step": {
+            "prompt": "Which angle can arccos return?",
+            "choices": ["−π/3", "2π/3", "5π/3"],
+            "answer": "2π/3",
+            "explanation": "Inverse cosine returns an angle from 0 to π inclusive."
+          },
+          "skill": 851
+        },
+        "Select the matching angle in the principal interval": {
+          "earlierLesson": "Integrated Math 3, Lesson 9.7",
+          "step": {
+            "prompt": "Which principal angle has sine 1/2?",
+            "choices": ["5π/6", "π/6", "−π/6"],
+            "answer": "π/6",
+            "explanation": "The positive sine and principal interval select the first quadrant."
+          },
+          "skill": 851
+        },
+        "Recover the missing leg before using a second ratio": {
+          "earlierLesson": "Integrated Math 2, Lesson 4.2",
+          "step": {
+            "prompt": "A right triangle has hypotenuse 10 and leg 6. Find the other leg.",
+            "choices": ["8", "4", "64"],
+            "answer": "8",
+            "explanation": "Subtract 36 from 100 and take the positive square root."
+          },
+          "skill": 571
+        },
+        "Check whether an output comes from two inputs": {
+          "earlierLesson": "AP Precalculus, Topic 2.8",
+          "step": {
+            "prompt": "For f(x) = x², which restriction gives each nonnegative output exactly once?",
+            "choices": ["x ≥ 0", "All real numbers", "x ≥ −1"],
+            "answer": "x ≥ 0",
+            "explanation": "Only this restriction keeps the vertex and just one side."
+          },
+          "skill": 901
+        },
+        "Undo the outer addition and multiplication in order": {
+          "earlierLesson": "Integrated Math 1, Lesson 2.2",
+          "step": {
+            "prompt": "Solve u + 6 = 11.",
+            "choices": ["17", "5", "−5"],
+            "answer": "5",
+            "explanation": "Subtract 6 from both sides."
+          },
+          "skill": 15
+        },
+        "Shift the full interval of possible inverse angles": {
+          "earlierLesson": "Integrated Math 3, Lesson 9.7",
+          "step": {
+            "prompt": "What is the least value of arccos x?",
+            "choices": ["0", "−π", "−1"],
+            "answer": "0",
+            "explanation": "Its range starts at angle 0 and ends at π."
+          },
+          "skill": 851
+        },
+        "Distinguish an excluded tangent angle from an endpoint": {
+          "earlierLesson": "AP Precalculus, Topic 3.8",
+          "step": {
+            "prompt": "What occurs at x = π/2 for y = tan x?",
+            "choices": ["A maximum", "A vertical asymptote", "A zero"],
+            "answer": "A vertical asymptote",
+            "explanation": "Cosine vanishes and sine is nonzero."
+          },
+          "skill": 918
+        },
+        "Take the reciprocal of the signed ratio": {
+          "earlierLesson": "Integrated Math 2, Lesson 13.1",
+          "step": {
+            "prompt": "If cos x = −1/4, find sec x.",
+            "choices": ["4", "−1/4", "−4"],
+            "answer": "−4",
+            "explanation": "Invert the fraction and preserve the negative sign."
+          },
+          "skill": 725
+        },
+        "Write cotangent using both coordinates": {
+          "earlierLesson": "Integrated Math 2, Lesson 13.1",
+          "step": {
+            "prompt": "Which quotient is cot x wherever the cotangent exists?",
+            "choices": ["1 / sin x", "cos x / sin x", "sin x / cos x"],
+            "answer": "cos x / sin x",
+            "explanation": "Divide cosine by sine."
+          },
+          "skill": 725
+        },
+        "Locate poles of reciprocal functions": {
+          "earlierLesson": "Integrated Math 3, Lesson 9.5",
+          "step": {
+            "prompt": "Where does csc x have a vertical asymptote?",
+            "choices": ["x = π/2", "x = π/4", "x = π"],
+            "answer": "x = π",
+            "explanation": "The denominator is sine. It vanishes at π."
+          },
+          "skill": 847
+        },
+        "Find a cotangent zero without losing its domain": {
+          "earlierLesson": "Integrated Math 3, Lesson 9.5",
+          "step": {
+            "prompt": "Which function is zero at π/2?",
+            "choices": ["Tangent", "Cosecant", "Cotangent"],
+            "answer": "Cotangent",
+            "explanation": "Cosine is zero and sine is 1."
+          },
+          "skill": 847
+        },
+        "Transform the range of a reciprocal function": {
+          "earlierLesson": "Integrated Math 3, Lesson 9.5",
+          "step": {
+            "prompt": "Which value can sec x attain?",
+            "choices": ["1/2", "−1", "0"],
+            "answer": "−1",
+            "explanation": "A reciprocal cosine has magnitude at least 1."
+          },
+          "skill": 847
+        },
+        "Select the signed square root for the missing ratio": {
+          "earlierLesson": "Integrated Math 2, Lesson 13.1",
+          "step": {
+            "prompt": "If cos² x = 9/25, find sin² x.",
+            "choices": ["4/5", "9/25", "16/25"],
+            "answer": "16/25",
+            "explanation": "Subtract the square from 1."
+          },
+          "skill": 728
+        },
+        "Divide the Pythagorean identity by a square": {
+          "earlierLesson": "Integrated Math 2, Lesson 13.1",
+          "step": {
+            "prompt": "Which expression equals 1/cos² x on its domain?",
+            "choices": ["sec² x", "csc² x", "tan² x"],
+            "answer": "sec² x",
+            "explanation": "Square the reciprocal cosine."
+          },
+          "skill": 727
+        },
+        "Expand sine of a doubled angle": {
+          "earlierLesson": "Integrated Math 2, Lesson 13.4",
+          "step": {
+            "prompt": "Write sin(2x) using sin x and cos x.",
+            "choices": ["sin² x", "2 sin x cos x", "2 sin x"],
+            "answer": "2 sin x cos x",
+            "explanation": "Use the sine sum formula with both angles equal."
+          },
+          "skill": 730
+        },
+        "Expand sine of a sum using cross products": {
+          "earlierLesson": "Integrated Math 2, Lesson 13.3",
+          "step": {
+            "prompt": "Complete sin(a + b) = sin a cos b + …",
+            "choices": ["cos a sin b", "sin a sin b", "cos a cos b"],
+            "answer": "cos a sin b",
+            "explanation": "Exchange the roles of the angles in the first product."
+          },
+          "skill": 729
+        },
+        "Expand cosine of a difference using like coordinates": {
+          "earlierLesson": "Integrated Math 2, Lesson 13.3",
+          "step": {
+            "prompt": "Complete cos(a − b) = cos a cos b + …",
+            "choices": ["sin a cos b", "cos a sin b", "sin a sin b"],
+            "answer": "sin a sin b",
+            "explanation": "Multiply the two vertical coordinates."
+          },
+          "skill": 729
+        },
+        "Keep the original denominator nonzero": {
+          "earlierLesson": "Integrated Math 3, Lesson 7.1",
+          "step": {
+            "prompt": "What value is excluded from 1/(u + 3)?",
+            "choices": ["−3", "3", "0"],
+            "answer": "−3",
+            "explanation": "Set the denominator equal to zero."
+          },
+          "skill": 810
+        },
+        "Express a double cosine with one ratio": {
+          "earlierLesson": "Integrated Math 2, Lesson 13.4",
+          "step": {
+            "prompt": "Which difference equals cos(2x)?",
+            "choices": ["sin² x − cos² x", "cos x − sin x", "cos² x − sin² x"],
+            "answer": "cos² x − sin² x",
+            "explanation": "Apply cosine of a sum to x + x."
+          },
+          "skill": 730
+        },
+        "Keep both factors of the quadratic": {
+          "earlierLesson": "Integrated Math 3, Lesson 3.2",
+          "step": {
+            "prompt": "If (u − 2)(u + 1) = 0, give both roots.",
+            "choices": ["2 and −1", "−2 and 1", "2 only"],
+            "answer": "2 and −1",
+            "explanation": "Set each factor to zero."
+          },
+          "skill": 771
+        },
+        "Count angles at each admissible level": {
+          "earlierLesson": "AP Precalculus, Topic 3.10",
+          "step": {
+            "prompt": "How many times does sin x = 1/2 on [0, 2π)?",
+            "choices": ["3", "2", "1"],
+            "answer": "2",
+            "explanation": "A horizontal line at this height meets the circle twice."
+          },
+          "skill": 852
+        },
+        "Distinguish an offset from an angular multiplier": {
+          "earlierLesson": "AP Precalculus, Topic 3.14",
+          "step": {
+            "prompt": "In r = 3 + 5 cos θ, which number shifts the signed radius values upward?",
+            "choices": ["3", "5", "8"],
+            "answer": "3",
+            "explanation": "The added constant shifts every signed value by 3."
+          },
+          "skill": 925
+        },
+        "Evaluate the cosine before applying the scale": {
+          "earlierLesson": "AP Precalculus, Topic 3.4",
+          "step": {
+            "prompt": "At x = π/2, what is cos(2x)?",
+            "choices": ["−1", "0", "1"],
+            "answer": "−1",
+            "explanation": "Double the input to get π. The unit point lies at the left extreme."
+          },
+          "skill": 914
+        },
+        "Locate a negative radius on the opposite ray": {
+          "earlierLesson": "AP Precalculus, Topic 3.13",
+          "step": {
+            "prompt": "Which rectangular point represents (−4, 0) in polar coordinates?",
+            "choices": ["(4, 0)", "(−4, 0)", "(0, −4)"],
+            "answer": "(−4, 0)",
+            "explanation": "Face right at angle zero. Move four units in the opposite direction."
+          },
+          "skill": 912
+        },
+        "Find the next zero of a signed radius": {
+          "earlierLesson": "AP Precalculus, Topic 3.14",
+          "step": {
+            "prompt": "What condition puts a polar point at the pole?",
+            "choices": ["θ = 0", "r = 0", "r = 1"],
+            "answer": "r = 0",
+            "explanation": "The distance from the pole must be zero."
+          },
+          "skill": 925
+        },
+        "Track a small increase in the plotted angle": {
+          "earlierLesson": "AP Precalculus, Topic 3.13",
+          "step": {
+            "prompt": "A point at positive radius starts on the positive horizontal axis. A small increase in angle takes it into which quadrant?",
+            "choices": ["I", "II", "IV"],
+            "answer": "I",
+            "explanation": "Increasing the angle moves the ray counterclockwise into quadrant I."
+          },
+          "skill": 912
+        },
+        "Check for a repeated trace after a half turn": {
+          "earlierLesson": "AP Precalculus, Topic 3.14",
+          "step": {
+            "prompt": "Which pair gives the same point as (2, π/6)?",
+            "choices": ["(2, 7π/6)", "(−2, 7π/6)", "(−2, π/6)"],
+            "answer": "(−2, 7π/6)",
+            "explanation": "Reverse both the ray and the sign of the radius."
+          },
+          "skill": 925
+        },
+        "Compare the magnitudes of two signed radii": {
+          "earlierLesson": "Integrated Math 1, Lesson 1.5",
+          "step": {
+            "prompt": "What is |−7|?",
+            "choices": ["−7", "0", "7"],
+            "answer": "7",
+            "explanation": "The distance from zero is seven."
+          },
+          "skill": 10
+        },
+        "Divide signed output change by angle change": {
+          "earlierLesson": "AP Precalculus, Topic 1.3",
+          "step": {
+            "prompt": "A value changes from −5 to 3. What is its signed change?",
+            "choices": ["−8", "8", "−2"],
+            "answer": "8",
+            "explanation": "Subtract the initial value from the final value."
+          },
+          "skill": 860
+        },
+        "Subtract distances after evaluating both absolute values": {
+          "earlierLesson": "Integrated Math 1, Lesson 1.5",
+          "step": {
+            "prompt": "Find |−3| − |−6|.",
+            "choices": ["−3", "3", "9"],
+            "answer": "−3",
+            "explanation": "The difference is 3 − 6."
+          },
+          "skill": 10
+        },
+        "Use the secant slope from the given starting point": {
+          "earlierLesson": "Integrated Math 1, Lesson 5.1",
+          "step": {
+            "prompt": "A line passes through (2, 5) with slope 3. What is its output at 3?",
+            "choices": ["8", "9", "14"],
+            "answer": "8",
+            "explanation": "One input step adds 3 to 5."
+          },
+          "skill": 97
+        },
+        "Check both endpoints and every radial turning point": {
+          "earlierLesson": "AP Precalculus, Topic 3.15",
+          "step": {
+            "prompt": "Which signed radius is farthest from the pole?",
+            "choices": ["−8", "0", "6"],
+            "answer": "−8",
+            "explanation": "Compare magnitudes. Eight exceeds six."
+          },
+          "skill": 926
+        },
         "Measure between consecutive peaks": {
           "earlierLesson": "Integrated Math 3, Lesson 9.3",
           "step": {
@@ -68533,6 +69000,13 @@
         " · Skill row " +
         n +
         ". Give Direct entry before instruction. Review the missed step. Use Return after help. Give Independent confirmation without hints on a later day. Check the scope in each course. This work gives no automatic credit." +
+        (n === 912
+          ? " In Topic 3.13, check negative radii and complex numbers separately. The Topic 3.3 score covers coordinate conversion only."
+          : n === 918
+            ? " Check construction from the unit circle separately on row 919."
+            : n === 920
+              ? " Check the restricted inverse rule and graph separately on row 921."
+              : "") +
         (row.Objectives === "APPC-2.13.A"
           ? ' Check all four methods. <a target="_blank" rel="noopener noreferrer" href="#objective-APPC-2.13.A">Review exponential and logarithmic equations and inequalities together</a>.'
           : "") +
