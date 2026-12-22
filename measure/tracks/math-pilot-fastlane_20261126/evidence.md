@@ -1,12 +1,11 @@
 # Pilot Evidence
 
 Planning base: `9be40b4b`. The PM amendment of 2026-11-26 establishes the unified-app pilot scope.
-This file contains no implementation or deployment result yet.
+The first pilot phase covers local IM3 checks. The school deployment remains open.
 
 ## P1: IM3 readiness
 
-Record the quadratic-formula decision and seed references.
-Record failure classifications, exact remaining keys, debt references, and gate logs.
+See the [23 December results](#p1-results-on-23-december) for the current status. The November records below describe earlier revisions.
 
 ### T1.1 decision
 
@@ -182,6 +181,17 @@ The root command `npm run curriculum:check` failed because the script exists onl
 The CI step now calls `npm run curriculum:check --workspace=apps/integrated-math-2`.
 `node scripts/validate-ci.mjs` exited 0.
 `npm run curriculum:check --workspace=apps/integrated-math-2` exited 0 after it checked 96 source lessons and 180 class periods.
+
+### P1 results on 23 December
+
+The isolated checkout used commit `96aa23b87` and the locked packages. Only `apps/integrated-math-3` changed in this phase at the app level. T1.4 changed the root workflow. The IM2 curriculum check passed for 96 lessons and 180 periods.
+
+- **T1.2** All 37 files that failed in the original S4 run passed 1,082 tests. All 36 files in the [later classification](./t12-classification.md) ran. There are no remaining pilot or other failure keys. Commit `d8920cca2` restored the graph checks and the quadratic formula schema. The three suites with four failures in the T1.2c record passed 67 checks. These include all 52 lesson seeds. The current tests use the revised contracts. The earlier results above describe the original failures.
+- **Lesson check** The validator treated two practice helpers as separate lessons. The new regression failed for both helpers. Commit `c70c2c099` checks their component keys under their own file names. The validator found 52 lesson identifiers and 52 curriculum directories. Separate local checks rejected a missing component and a helper without a parent. No seed or grading rule changed.
+- **T1.3** The clean type check at `cd553e493` found TS2307 in the Worker before the first build. Commit `96aa23b87` declares the generated module. Its export stays unknown until the Worker checks it. The type check passed with no build output or incremental cache. No runtime or test file diagnostic remains.
+- **Test limits** Five older tests remain skipped. Two cover algebraic equivalence. Three cover the viewport guard. The parent portal caller check reached its time limit during a concurrent build in `test/run.O839f19V`. The separate run used the same test and time limit. No skip or threshold changed.
+
+The original per-workspace D2 logs are missing from `measure/runs/dependency-refresh_20261121/gates/d2-green`. The summary files lack the required logs and exit records. The move affects file checks in `packages/activity-components` and `packages/math-content`. Resolve this before the move. The P1 comparison uses only the IM3 S4 logs.
 
 ## P2: Unified base
 
@@ -400,4 +410,25 @@ Record the pulled scope and remaining work for the original set and deployment t
 
 ## Gate logs and checkpoints
 
-Record commands, log paths, comparison baselines, task commits, and phase checkpoint SHAs here.
+### P1 verification on 23 December
+
+Use the [plan](./plan.md) for the task and checkpoint commits. The phase base was `7732f580`. The verification used `96aa23b87`. Run the commands from the repo root. Set `CI=true` and `GATES_WORKSPACES=apps/integrated-math-3`. The runner removes the duplicate entry. This avoids an empty array error in Bash 3.2.
+
+The comparison used `measure/runs/openrouter-sdk-ai-layer_20261114/gates/s4`. The local run directories below start at `measure/runs/math-pilot-fastlane_20261126/gates/green/`. All three commands reported `NEWFAIL=0`. Each underlying command exited 0.
+
+| Command | Run | Result |
+|---|---|---|
+| `bash measure/tracks/math-pilot-fastlane_20261126/gates.sh lint green` | `lint/run.iwK4GDmF` | Lint passed. |
+| `bash measure/tracks/math-pilot-fastlane_20261126/gates.sh checks-all green` | `checks-all/run.ewCFdZF4` | Format, type check and build passed. |
+| `bash measure/tracks/math-pilot-fastlane_20261126/gates.sh test green` | `test/run.l3yf5glQ` | 686 files passed. 8,565 tests passed. Five tests were skipped. |
+
+Set `GATES_IM3_BASE=measure/runs/math-pilot-fastlane_20261126/gates/p1-96aa23b87` for later comparisons. The directory holds the two accepted logs and both exit files. Keep the original workspace key after the move.
+
+The following checks also exited 0.
+
+- `npm run doctor` and `node scripts/architecture/generate-architecture-reports.mjs --check`
+- `node scripts/validate-ci.mjs` and `npm run curriculum:check --workspace=apps/integrated-math-2`
+- `npm run validate:seeds --workspace=apps/integrated-math-3` and 80 focused tests across six files
+- `npm run format:check`, `npm run lint`, `npm run typecheck`, `npm run build` and `CI=true npm run test`. The package tests needed access to the local pipe for the generator.
+
+Generated path changes stayed in the isolated checkout. No production data or service changed.

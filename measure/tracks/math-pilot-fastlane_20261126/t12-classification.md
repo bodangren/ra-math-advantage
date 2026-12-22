@@ -7,7 +7,7 @@ Role `role_base_sha`: `344e6569b2b468a53e9511eaa6e54424932e321b`.
 Green HEAD for this classification: `344e6569b2b468a53e9511eaa6e54424932e321b`.
 
 This file holds the classification of the IM3 test failures and the IM3 typecheck diagnostics.
-It holds no production change. It does not close T1.2 or T1.3.
+This is the November classification. The [23 December checks](./evidence.md#p1-results-on-23-december) resolved the remaining failures and diagnostics.
 
 ## Commands and logs
 
@@ -296,10 +296,10 @@ remaining test-file keys stay open as debt until the fix groups land.
 The test log of this role is clean at HEAD. The test run ended at 09:45:18. The T1.2a write
 landed at 09:45:20, and the log reports the seed helper as absent.
 
-## Remaining disposition
+## November disposition
 
 - Pilot-path failures: 159 tests in 18 files. They must pass before the P1 checkpoint.
 - Stale-test failures: 51 tests in 15 files. Each test needs an update to the current contract.
 - Non-pilot failures: 5 tests in 3 files. They stay open as debt.
 
-T1.2 and T1.3 stay open. This role made no production change and no test change.
+This classification left T1.2 and T1.3 open. It changed no production or test file.
