@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   The [fresh questions after an error on return](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#fresh-questions-after-an-error-on-return-on-22-december) cover all 142 optional lesson checks. Students can show the teacher their steps before leaving the page. The apps give no credit for this work.
    The [mathematical practice questions](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#mathematical-practices-on-22-december) cover all eight practices in each course. Teachers can compare two observations. The 37 questions include ten lessons and topics without a content link.
    The [follow-up dates in IM1 and IM2](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#dates-for-practice-answers-on-22-december) separate the original error from later help. The teacher report uses dated responses through the cutoff. Older answers can lack dates.
    The [practice checks for specific wrong choices](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#practice-for-a-specific-wrong-choice-on-22-december) give 72 new questions for 80 choices across 26 lessons and topics. Local classroom checks covered all four apps. The checks give no credit.

@@ -44,6 +44,36 @@ Use the [combined objective worksheets](#independent-work-for-combined-objective
 
 **Grading in January.** The server scores supported answers. Teachers use rubrics for work that requires judgment. The [artificial intelligence (AI) grading plan](../../archive/openrouter-sdk-ai-layer_20261114/spec.md#follow-up-work) requires a later evaluation with real work that teachers have scored. No AI score changes student mastery in these four courses.
 
+### Fresh questions after an error on return on 22 December
+
+In **Optional practice**, give the student the target problem first. No earlier course record is necessary. A student can also request the earlier step. A correct answer to the second target problem ends the check.
+
+If the student misses the second target problem, use the [practice panel](../../../packages/lesson-renderer/src/components/LessonChecks.tsx).
+
+1. Select **Check an earlier step** if available. A different error can lead to a different question. If the same step would repeat, review the solution and ask the teacher to check the method.
+2. If the student misses the earlier step, review the solution. Select **Try the step again**. Ask the student to explain the method. Review the solution to the missed target after the step.
+3. Select **Check the method on a fresh problem**. The new question checks the target skill. It has a different answer from the previous target problem. Select an answer. Select **Check answer** to see the solution.
+4. Select **Review your steps** after the last answer. Ask the student to show you the questions and choices. Check which earlier operation was difficult. A student who solved the earlier step can still need help with the target. A correct choice alone cannot verify a proof, a sketch or the method.
+5. Select **Return to the lesson**. For a decision about placement or mastery, use separate independent work. Keep the first error and any help in mind.
+
+For example, an Integrated Math 3 student can solve a quadratic by completing the square. Check the sign of the linear term separately from the use of the imaginary unit. On the fresh problem with 4x² − 24x + 100 = 0, division by 4 and completion of the square give (x − 3)² = −16. Ask the student to show both roots. They are 3 + 4i and 3 − 4i.
+
+| Course | Lessons or topics with these checks | Fresh target problems |
+|---|---:|---:|
+| Integrated Math 1 | 36 | 61 |
+| Integrated Math 2 | 15 | 23 |
+| Integrated Math 3 | 18 | 25 |
+| Advanced Placement Precalculus | 19 | 33 |
+| Total | 88 | 142 |
+
+Of the 142 checks, 49 name a prior course for the usual earlier step. A particular error can lead to another operation in the same lesson. These counts describe practice questions. They do not count distinct graph links.
+
+**Limits.** The review is temporary. Show it to the teacher before reloading or leaving. The app does not send these answers to the teacher or add them to the gradebook. This change covers the optional lesson questions. Separate AP written recommendations and scored skill checks retain their own questions. These checks cannot approve a draft prerequisite, unlock a lesson or transfer credit.
+
+**Local verification.** In the four built apps, signed-in students tried all 142 checks. The browser checked the missed target, the earlier step, a retry, the fresh target, the temporary review and the link back to the lesson. The browser detected no answer submissions from these checks. The IM2 teacher saw no new answers. Lesson 9.5 also passed four separate checks for direct success, a repeated error, a different error and a requested step. A reload cleared the review. The first AP run reached a local database time limit. The full rerun passed with less concurrent work. This does not establish school capacity.
+
+All 36 rendering tests passed. They covered all lines in the practice panel. The full IM1 and IM2 suites passed 861 and 663 tests. The selected IM3 and AP suites passed 66 and 190 tests. Formatting, lint, type checks, builds and Measure Doctor passed in the isolated copy. Check the school editions and both account roles before classroom use.
+
 ### Mathematical practices on 22 December
 
 Use the [Common Core Standards for Mathematical Practice](https://www.thecorestandards.org/Math/Practice/) to review how a student solves a problem. These questions check the method. A student can justify a deduction without demonstrating a full geometry content standard.
@@ -104,7 +134,7 @@ The [practice panel](../../../packages/lesson-renderer/src/components/LessonChec
 
 - If the student answers the earlier question correctly, inspect the original method. The wrong choice alone does not establish a weakness.
 - If the earlier answer is incorrect, the panel shows the steps and gives a fresh question on that operation. The student then reviews the original problem.
-- If the student misses a different operation on the new target problem, the panel can check that operation separately. If the same check would repeat, ask the student to show the method to a teacher. Use another problem for independent confirmation.
+- If the student misses a different operation on the new target problem, the panel can check that operation separately. If the same check would repeat, ask the student to show the method to a teacher. Give the [fresh target problem](#fresh-questions-after-an-error-on-return-on-22-december). Check independent work separately.
 
 | Course | Lessons or topics | Choices on entry | Choices on return | New pairs of questions |
 |---|---|---:|---:|---:|
