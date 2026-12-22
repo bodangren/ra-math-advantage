@@ -343,7 +343,7 @@
   <main>
     <section></section>
     <footer>
-      Candidate f645646 · Audit baseline af29a75 · Proposed links have no effect on student
+      Candidate e6fc821 · Audit baseline af29a75 · Proposed links have no effect on student
       placement. This file runs locally. It contains no student records. Common Core © Copyright
       2010. National Governors Association Center for Best Practices and Council of Chief State
       School Officers. All rights reserved.
@@ -64286,7 +64286,7 @@
               "These rows include all 1,155 skill placements. A skill can have a different role in each lesson. The review status applies to the skill. Check the status of each prerequisite separately. Each conditional check now has a review decision. Check the method the student used. Only require a step that the full task needs. These checks never block progress. Row 841 supports row 919. Row 942 checks tangent. Check the tangent ratio and vertical rays separately. These other links also give support only. 50 → 737, 682 → 684, 750 → 776, 780 → 900, 868 → 874 and 868 → 877.",
             map: "These areas are local estimates from Appendix A and the NWEA domain list. Check the test version before comparing scores.",
             objectives:
-              "Direct links indicate curriculum scope. Check independent student work before awarding credit.",
+              "Direct links indicate curriculum scope. Check independent work before awarding credit. To find the 11 objectives with more than one required skill, filter by Verify the combined evidence before credit. Select Check all methods.",
             standards:
               "Search by canonical code. A component supports part of a standard. IM3 direct skill only means the lesson has limited evidence. Check other work before you report mastery. Use the course menu to show codes with local skill links.",
           }[id] +
@@ -64382,6 +64382,11 @@
                     : "") +
                   (id === "lessons" && checkpointQuestions[r.Lesson]
                     ? "<dt>Independent work</dt><dd>" + confirmationLink(r.Lesson) + "</dd>"
+                    : "") +
+                  (id === "objectives" && Object.hasOwn(objectiveQuestions, r.Objective)
+                    ? '<dt>Independent work</dt><dd><a target="_blank" rel="noopener noreferrer" href="#objective-' +
+                      esc(r.Objective) +
+                      '">Check all methods</a></dd>'
                     : "") +
                   apLessonReview(id, r) +
                   (id === "map" && r.Scope === "Core"
@@ -79173,22 +79178,756 @@
       draw();
     }
 
+    const objectiveQuestions = {
+      "IM1-M01-O09": [
+        [
+          "A freezer has a target temperature of −13 °C. Sensor A reads −19 °C. Sensor B reads −5 °C.",
+          [
+            "Write an absolute value expression for each sensor's distance from the target. Show the subtraction inside the bars.",
+            "A gives |−19 − (−13)|. B gives |−5 − (−13)|. Reversing the subtraction in either expression gives the same distance.",
+            9,
+            "Ask the student to mark each reading and the target on a number line. Check that the bars enclose the entire difference.",
+          ],
+          [
+            "Evaluate both distances. Which reading is closer to the target? By how much?",
+            "A is |−6| = 6 °C away. B is |8| = 8 °C away. A is closer by 2 °C.",
+            10,
+            "Check the subtraction of a negative number before evaluating each absolute value. Compare the distances from the target.",
+          ],
+        ],
+        [
+          "The target temperature for two cold chambers is −9 °C. Chamber A is at 2 °C. Chamber B is at −16 °C.",
+          [
+            "For each chamber, write the distance from the target as an absolute value expression. Keep the temperatures in the expression.",
+            "A gives |2 − (−9)|. B gives |−16 − (−9)|. Accept either order of subtraction inside each pair of bars.",
+            9,
+            "Ask which two temperatures define each distance. For chamber A, check the distance across zero.",
+          ],
+          [
+            "Find both distances in degrees Celsius. Which chamber is closer to the target? State the difference between the distances.",
+            "A is |11| = 11 °C away. B is |−7| = 7 °C away. B is closer by 4 °C.",
+            10,
+            "If the student reports a negative distance, check the value inside the bars and then its distance from zero.",
+          ],
+        ],
+        [
+          "A temperature controller has a target of 5.5 °C. Probe A reads −3 °C. Probe B reads 14 °C.",
+          [
+            "Use absolute value to write the distance of each probe reading from the target. Show the numbers before you simplify.",
+            "A gives |−3 − 5.5|. B gives |14 − 5.5|. Either subtraction can run in the opposite order inside the bars.",
+            9,
+            "If the expression uses |−3| − 5.5, ask which difference represents the full distance to the target.",
+          ],
+          [
+            "Calculate the two distances. Is either reading closer to the target? Explain your conclusion.",
+            "A is |−8.5| = 8.5 °C away. B is |8.5| = 8.5 °C away. They are equally close despite lying on opposite sides of the target.",
+            10,
+            "Check that the student compares the magnitudes of the two differences. Equal distances need not mean equal readings.",
+          ],
+        ],
+      ],
+      "IM1-M05-O10": [
+        [
+          "At x = 0, 1, 2, 3, 4 and 5, the observed values of y are 8, 18, 25, 30, 33 and 33, in that order. The fitted line is ŷ = 5x + 12.",
+          [
+            "Calculate the residuals. Plot each residual against x. Label both axes and mark the zero line.",
+            "Predictions are 12, 17, 22, 27, 32 and 37. Plot (0, −4), (1, 1), (2, 3), (3, 3), (4, 1) and (5, −4). Label the horizontal axis x and the vertical axis residual. Show residual = 0.",
+            143,
+            "Check observed minus predicted at x = 0. Check that each point keeps its original input.",
+          ],
+          [
+            "Is the line a good model over this interval? Use the residual pattern to explain where the predictions are too high or too low.",
+            "No. Both ends have negative residuals and the middle has positive residuals. The line predicts too high at both ends and too low in the middle. The curved pattern suggests a nonlinear model.",
+            140,
+            "If the student reversed all signs but identified the curve, retain the evidence for recognizing curvature. Check the direction of the prediction errors separately.",
+          ],
+        ],
+        [
+          "For integer inputs x from 1 through 8, the observed values of y are 48, 42, 42, 37, 37, 32, 27 and 27, in that order. The model is ŷ = 50 − 3x.",
+          [
+            "Find the residual for each input. Draw a residual plot with labeled axes and a line at zero.",
+            "Predictions are 47, 44, 41, 38, 35, 32, 29 and 26. Plot (1, 1), (2, −2), (3, 1), (4, −1), (5, 2), (6, 0), (7, −2) and (8, 1). Label x and residual. Mark residual = 0.",
+            143,
+            "Ask how to plot a reading that equals the prediction. Check the point at x = 6 and both nonzero signs.",
+          ],
+          [
+            "Does the plot support using the line over the observed range? Describe the pattern and the largest absolute error.",
+            "The line is reasonable for these data. The residuals scatter on both sides of zero with no clear curve or increasing spread. The largest absolute error is 2. This small sample cannot prove the model.",
+            140,
+            "If the student rejects any nonzero error, ask whether the errors show a consistent pattern across x.",
+          ],
+        ],
+        [
+          "At x = 2, 4, 6, 8, 10 and 12, the observations are 21, 26, 37, 49, 62 and 81, in that order. The fitted line is ŷ = 6x + 4. The correlation is about 0.985.",
+          [
+            "Construct a residual plot against x. Show your calculations, label the axes and draw the zero line.",
+            "Predictions are 16, 28, 40, 52, 64 and 76. Plot (2, 5), (4, −2), (6, −3), (8, −3), (10, −2) and (12, 5). Label x and residual. Mark residual = 0.",
+            143,
+            "Check whether the horizontal scale uses the actual inputs. Ask which reading and prediction belong to x = 4.",
+          ],
+          [
+            "A student chooses the line because the correlation is close to 1. Does the residual plot support that choice? Explain.",
+            "No. The residuals are positive at both ends and negative in the middle. This U shape indicates curvature that the high correlation does not rule out. Investigate a nonlinear model.",
+            140,
+            "Ask the student to compare both ends with the middle. Check whether the student can distinguish a strong association from a suitable linear fit.",
+          ],
+        ],
+      ],
+      "IM1-M07-O05": [
+        [
+          "Line L has equation 3x − 2y = 8. Point P is (6, 2).",
+          [
+            "Write an equation of the line through P parallel to L. Verify its slope and point.",
+            "L has slope 3/2. Use y − 2 = (3/2)(x − 6). Equivalently, y = (3/2)x − 7. At x = 6, y = 9 − 7 = 2.",
+            114,
+            "Ask the student to isolate y in L. Check that the parallel line has the same slope and a different intercept.",
+          ],
+          [
+            "Write an equation of the line through P perpendicular to L. Verify the slope relationship and the point.",
+            "Use y − 2 = (−2/3)(x − 6), or y = (−2/3)x + 6. The slopes multiply to −1. At x = 6, y = −4 + 6 = 2.",
+            115,
+            "If the student only changed the sign, ask for the product of the slopes. Check the reciprocal separately.",
+          ],
+          [
+            "Now use y = −x/3 − 4 and the point (−6, 7). Write both the parallel and perpendicular lines through this point in slope-intercept form. Check both equations.",
+            "Parallel gives y = −x/3 + 5. Perpendicular gives y = 3x + 25. The parallel slope is −1/3. The product of the perpendicular slope and −1/3 is −1. At x = −6, the outputs are 2 + 5 = 7 and −18 + 25 = 7.",
+            482,
+            "If the slopes are correct, keep that evidence. Ask the student to substitute the new point into each equation to find its intercept.",
+          ],
+        ],
+        [
+          "Line L is y = (−5/2)x + 3. Point P is (−4, 1).",
+          [
+            "Find the line through P parallel to L. Explain your slope and verify P.",
+            "The equal slope is −5/2. Use y − 1 = (−5/2)(x + 4), or y = (−5/2)x − 9. At x = −4, y = 10 − 9 = 1.",
+            114,
+            "If the slope is correct but the point fails, check the sign of the x-coordinate in point-slope form.",
+          ],
+          [
+            "Find the line through P perpendicular to L. Check the slopes and substitute P.",
+            "Use y − 1 = (2/5)(x + 4), or y = (2/5)x + 13/5. The product of slopes is −1. At x = −4, y = −8/5 + 13/5 = 1.",
+            115,
+            "Ask which sign makes the slope product negative. Check the fraction used for the intercept separately.",
+          ],
+          [
+            "For 4x − y = 6, write the parallel and perpendicular lines through (4, −3) in slope-intercept form. Check both equations.",
+            "The reference slope is 4. Parallel gives y = 4x − 19. Perpendicular gives y = −x/4 − 2. At x = 4, the outputs are 16 − 19 = −3 and −1 − 2 = −3.",
+            482,
+            "Check the sign when solving the reference equation for y. Ask the student to calculate each intercept using the same point.",
+          ],
+        ],
+        [
+          "Line L passes through (−3, 4) and (5, 6). Point P is (8, −5).",
+          [
+            "Write a line through P parallel to L. Show the slope calculation and check the point.",
+            "The slope is (6 − 4)/(5 − (−3)) = 1/4. Use y + 5 = (x − 8)/4, or y = x/4 − 7. At x = 8, y = 2 − 7 = −5.",
+            114,
+            "Check the order of the two coordinate differences. If the student used a wrong slope consistently, check the parallel rule separately.",
+          ],
+          [
+            "Write a line through P perpendicular to L. Verify the slope relationship and the point.",
+            "Use y + 5 = −4(x − 8), or y = −4x + 27. The product (1/4)(−4) is −1. At x = 8, y = −32 + 27 = −5.",
+            115,
+            "If the student carried forward a slope error, supply the original slope for a separate check of the negative reciprocal.",
+          ],
+          [
+            "Use x − 2y = 6 and the point (−6, −2). Write one parallel line and one perpendicular line through this point in slope-intercept form. Check both.",
+            "The reference slope is 1/2. Parallel gives y = x/2 + 1. Perpendicular gives y = −2x − 14. At x = −6, the outputs are −3 + 1 = −2 and 12 − 14 = −2.",
+            482,
+            "Check each slope before each intercept. If only one equation fails, ask the student to test the point in that equation.",
+          ],
+        ],
+      ],
+      "IM2-M05-A9": [
+        [
+          "Plot A(−5, 0), B(5, 0) and C(0, 12). Use a compass and straightedge. Keep the arcs. Label both centers and radii.",
+          [
+            "Construct the incircle of ABC. Explain why all three sides are tangent.",
+            "Two interior angle bisectors meet at (0, 10/3). Draw a perpendicular to AB. Use its length 10/3 as the radius. The three sides are equally far from the center.",
+            959,
+            "Check the angle bisectors first. Then check that the radius meets a side at a right angle.",
+          ],
+          [
+            "Construct the circumcircle of ABC. Explain why it passes through all three vertices.",
+            "Two perpendicular bisectors of sides meet at (0, 119/24). Each vertex lies 169/24 units away. Set the compass to that distance and draw the circle.",
+            599,
+            "Look for equal distances to the vertices. Accept an accurate construction without calculated coordinates.",
+          ],
+        ],
+        [
+          "Plot D(−7, 0), E(9, 0) and F(1, 6). Keep space below DE. Use a compass and straightedge. Leave the arcs visible. Label both centers and radii.",
+          [
+            "Construct a circle tangent to each side of DEF. Justify the radius.",
+            "Two interior angle bisectors meet at (1, 8/3). Drop a perpendicular to DE. Its length is 8/3. All three sides have this distance from the center. Draw the circle with this radius.",
+            959,
+            "Check the distance to a side, then check the other two points of tangency.",
+          ],
+          [
+            "Construct a circle through D, E and F. Explain the location of its center.",
+            "The perpendicular bisectors of DE and DF meet below DE at (1, −7/3). The triangle is obtuse at F. Each vertex is 25/3 units from this exterior center. Draw the circle through F.",
+            599,
+            "Extend the bisectors if needed. Verify the distance to each vertex. Accept accurate construction marks.",
+          ],
+        ],
+        [
+          "Plot P(0, 0), Q(14, 0) and R(5, 12). Use a compass and straightedge. Show all construction marks. Label each center and radius.",
+          [
+            "Construct the inscribed circle of PQR. Explain how you located its center and found its radius.",
+            "Two interior angle bisectors intersect at (6, 4). The perpendicular from there to PQ has length 4. Use radius 4. The center is equally far from all three sides.",
+            959,
+            "Ask which lines divide the angles equally. Check that the radius is perpendicular to a side.",
+          ],
+          [
+            "Construct the circumscribed circle of PQR. Justify the construction.",
+            "Two perpendicular bisectors of sides meet at (7, 33/8). The distance to each vertex is 65/8. Draw the circle with that radius.",
+            599,
+            "Check that each bisector meets a side at its midpoint and forms a right angle. Accept an accurate drawing without exact coordinates.",
+          ],
+        ],
+      ],
+      "IM2-M08-A13": [
+        [
+          "Use the parent function f(x) = x². Draw both graphs on one grid. Label each vertex and two other points on each graph.",
+          [
+            "Graph p(x) = f(x − 3) + 2. Describe the shifts.",
+            "Move right 3 and up 2. Draw the upward parabola through (2, 3), (3, 2) and (4, 3). The vertex is (3, 2).",
+            643,
+            "Check the input that makes x − 3 zero. Then check the height.",
+          ],
+          [
+            "From the parent graph, describe the changes for g(x) = −3f(x − 3) + 2. Graph g.",
+            "Shift right 3. Reflect across the x-axis and stretch vertically by 3. Move up 2 last. Draw the downward parabola through (2, −1), (3, 2) and (4, −1) with vertex (3, 2).",
+            644,
+            "Check the sign and scale of each height change from the vertex. Accept the equivalent transformation of p about y = 2.",
+          ],
+        ],
+        [
+          "Start with f(x) = |x|. Sketch both graphs on the same axes. Mark the corner and one point on each ray of each graph.",
+          [
+            "Draw p(x) = f(x + 4) − 3. Explain how each shift moves the corner.",
+            "Shift left 4 and down 3. Draw two upward rays from (−4, −3) through (−6, −1) and (−2, −1).",
+            643,
+            "Identify the input that makes x + 4 zero. Check the vertical shift separately.",
+          ],
+          [
+            "Graph g(x) = −(1/2)f(x + 4) − 3. Describe the transformations from f.",
+            "Shift left 4. Reflect across the x-axis and compress vertically by a factor of 1/2. Shift down 3 last. Draw downward rays from (−4, −3) through (−6, −4) and (−2, −4).",
+            644,
+            "Check whether a run of 2 from the corner gives a drop of 1 on each side.",
+          ],
+        ],
+        [
+          "Let f(x) = √x. Use one grid for both graphs. Mark the endpoint and two more points on each graph.",
+          [
+            "Graph p(x) = f(x − 2) + 5. Describe both translations.",
+            "Move right 2 and up 5. Draw the increasing root curve from (2, 5) through (3, 6) and (6, 7). The domain is x ≥ 2.",
+            643,
+            "Check the first allowed input and its output before checking the curve.",
+          ],
+          [
+            "Graph g(x) = −2f(x − 2) + 5. Explain the changes from the parent graph.",
+            "Shift right 2. Reflect across the x-axis and stretch vertically by a factor of 2. Shift up 5 last. Draw the decreasing root curve from (2, 5) through (3, 3) and (6, 1) for x ≥ 2.",
+            644,
+            "Check the direction of the curve and how far the new points lie below the endpoint.",
+          ],
+        ],
+      ],
+      "IM2-M09-A4": [
+        [
+          "Solve each problem over the real numbers. Show both cases for the equation. Write each inequality as a compound inequality. Draw each inequality solution on a number line.",
+          [
+            "Solve 2|x − 5| + 3 = 15.",
+            "|x − 5| = 6. From x − 5 = 6 or x − 5 = −6, get x = 11 or x = −1.",
+            653,
+            "Check isolation before checking the two signs.",
+          ],
+          [
+            "Solve |2x + 1| \u003c 7.",
+            "−7 \u003c 2x + 1 \u003c 7 gives −4 \u003c x \u003c 3. Shade between open endpoints at −4 and 3.",
+            203,
+            "Check whether x = 0 works. Ask whether either endpoint gives a strict inequality.",
+          ],
+          [
+            "Solve |3x − 9| ≥ 6.",
+            "3x − 9 ≤ −6 or 3x − 9 ≥ 6 gives x ≤ 1 or x ≥ 5. Use closed endpoints at 1 and 5. Shade outward.",
+            203,
+            "Test x = 3 to check the gap. Check equality at each boundary.",
+          ],
+        ],
+        [
+          "Find all real solutions. Show each branch for the equation. For each inequality, write a compound inequality and graph the solution.",
+          [
+            "Solve 3|2x + 5| − 4 = 17.",
+            "|2x + 5| = 7 gives 2x + 5 = 7 or 2x + 5 = −7. Thus x = 1 or x = −6.",
+            653,
+            "Check the two cases after the student adds 4 and divides by 3.",
+          ],
+          [
+            "Solve 2|x + 4| ≤ 6.",
+            "−3 ≤ x + 4 ≤ 3 gives −7 ≤ x ≤ −1. Shade the segment with closed endpoints at −7 and −1.",
+            203,
+            "Check that the center −4 lies in the solution. Test both endpoints.",
+          ],
+          [
+            "Solve |2x − 8| > 12.",
+            "2x − 8 \u003c −12 or 2x − 8 > 12 gives x \u003c −2 or x > 10. Shade outward from open endpoints at −2 and 10.",
+            203,
+            "Ask why x = 4 fails. Check the sign in the left branch.",
+          ],
+        ],
+        [
+          "Use real numbers. Show the cases for the equation. Give each inequality solution as a compound inequality and as a number line graph.",
+          [
+            "Solve 5 − |3x − 1| = −3.",
+            "|3x − 1| = 8. Solve 3x − 1 = 8 or 3x − 1 = −8. The answers are x = 3 and x = −7/3.",
+            653,
+            "Check the negative sign outside the absolute value before checking each branch.",
+          ],
+          [
+            "Solve |4x − 6| + 1 \u003c 11.",
+            "−10 \u003c 4x − 6 \u003c 10 gives −1 \u003c x \u003c 4. Shade between open endpoints at −1 and 4.",
+            203,
+            "Check the subtraction of 1 and each boundary independently.",
+          ],
+          [
+            "Solve 3|x + 2| − 5 ≥ 10.",
+            "x + 2 ≤ −5 or x + 2 ≥ 5 gives x ≤ −7 or x ≥ 3. Draw closed endpoints at −7 and 3. Shade outward.",
+            203,
+            "Check that −2 fails and both endpoints work. Require both rays.",
+          ],
+        ],
+      ],
+      "IM2-M09-A6": [
+        [
+          "Solve three different systems. Show each requested method. Give each answer as an ordered pair.",
+          [
+            "Graph y = x − 5 and y = −2x + 4 together. Mark their intersection.",
+            "Draw the first line through (0, −5) and (5, 0). Draw the second through (0, 4) and (2, 0). They meet at (3, −2).",
+            230,
+            "Check the slope and intercept of each line before checking the intersection.",
+          ],
+          [
+            "Solve y = 2x + 2 and 3x − 2y = −1 by substitution.",
+            "Substitute to get 3x − 2(2x + 2) = −1. Then −x − 4 = −1, so x = −3 and y = −4. The solution is (−3, −4).",
+            246,
+            "Check that −2 multiplies the entire expression for y.",
+          ],
+          [
+            "Solve 2x + 3y = 10 and 3x − 2y = −11 by elimination. Show the scaled equations.",
+            "Use 4x + 6y = 20 and 9x − 6y = −33. Add to get 13x = −13. Then x = −1 and y = 4. The solution is (−1, 4).",
+            256,
+            "Check each scaled constant and the terms that cancel. Accept elimination of either variable.",
+          ],
+        ],
+        [
+          "Use the indicated method for each system. Show the work and label the three solution pairs.",
+          [
+            "Draw the lines y = −x + 3 and y = 2x + 9 on one grid. Label the intersection.",
+            "The first line passes through (0, 3) and (3, 0). The second passes through (−4, 1) and (−3, 3). The graph gives (−2, 5).",
+            230,
+            "Check the rise for a unit run. Ask which point lies on both lines.",
+          ],
+          [
+            "Use substitution for x = 11 − 2y and 3x + y = 8.",
+            "Substitution gives 3(11 − 2y) + y = 8. Thus 33 − 5y = 8, so y = 5 and x = 1. The solution is (1, 5).",
+            246,
+            "Check the replacement for x and the order of coordinates separately.",
+          ],
+          [
+            "Use elimination for 3x − 2y = 17 and 5x + 3y = 3. Write both scaled equations.",
+            "Use 9x − 6y = 51 and 10x + 6y = 6. Add to get 19x = 57. Then x = 3 and y = −4. The solution is (3, −4).",
+            256,
+            "Check whether scaling makes the coefficients cancel. Accept either elimination order.",
+          ],
+        ],
+        [
+          "Solve each system with the stated method. Show all work and give ordered pairs.",
+          [
+            "On one grid, graph y = −2x + 7 and y = x/2 − 3. Mark their common point.",
+            "Draw the first line through (0, 7) and (2, 3). Draw the second through (0, −3) and (6, 0). The lines meet at (4, −1).",
+            230,
+            "Check the half-unit slope and the negative slope separately. Require the marked point.",
+          ],
+          [
+            "Use substitution for 2x + y = −8 and 5x − 3y = 2. Show the isolated expression.",
+            "Use y = −8 − 2x to get 5x − 3(−8 − 2x) = 2. Then 11x + 24 = 2, so x = −2 and y = −4. The solution is (−2, −4).",
+            246,
+            "Check the isolated expression first. Then check how the negative multiplier acts on both terms.",
+          ],
+          [
+            "Use elimination for 4x + 3y = −19 and 3x − 5y = −7. Show the scaled equations.",
+            "Use 20x + 15y = −95 and 9x − 15y = −21. Add to get 29x = −116. Then x = −4 and y = −1. The solution is (−4, −1).",
+            256,
+            "Check the signs of the scaled constants and the cancellation. Accept either variable first.",
+          ],
+        ],
+      ],
+      "IM2-M13-A7": [
+        [
+          "Let 180° \u003c θ \u003c 270° and cos θ = −5/13. Use identities. Give exact values. Explain the signs using the quadrants.",
+          [
+            "Find sin(2θ) and cos(2θ). Identify the quadrant of the terminal side of 2θ.",
+            "In quadrant III, sin θ = −12/13. Then sin(2θ) = 2(−12/13)(−5/13) = 120/169. Also cos(2θ) = (25 − 144)/169 = −119/169. The terminal side is in quadrant II.",
+            730,
+            "Check the sign of sin θ before checking the product and the difference of squares.",
+          ],
+          [
+            "Find sin(θ/2) and cos(θ/2). Identify the quadrant of θ/2.",
+            "Since 90° \u003c θ/2 \u003c 135°, use quadrant II. Thus sin(θ/2) = √((1 + 5/13)/2) = 3/√13 and cos(θ/2) = −√((1 − 5/13)/2) = −2/√13.",
+            731,
+            "Check the halved bounds. Separate a sign error outside the root from a wrong sign inside it.",
+          ],
+        ],
+        [
+          "Let 90° \u003c θ \u003c 180° and sin θ = 7/25. Use identities to give exact values. Explain the signs for each angle.",
+          [
+            "Find the sine and cosine of 2θ. Give the quadrant of its terminal side.",
+            "Quadrant II gives cos θ = −24/25. Then sin(2θ) = 2(7/25)(−24/25) = −336/625 and cos(2θ) = (576 − 49)/625 = 527/625. The terminal side is in quadrant IV.",
+            730,
+            "Check the missing cosine first. Ask which squared term comes first in the cosine identity.",
+          ],
+          [
+            "Find the sine and cosine of θ/2. State its quadrant.",
+            "Use cos θ = −24/25. Since 45° \u003c θ/2 \u003c 90°, both values are positive in quadrant I. Then sin(θ/2) = √((1 + 24/25)/2) = 7/√50 and cos(θ/2) = √((1 − 24/25)/2) = 1/√50.",
+            731,
+            "Check the cosine used inside both roots. Track one earlier cosine error separately from the choice of signs.",
+          ],
+        ],
+        [
+          "Let 270° \u003c θ \u003c 360° and cos θ = 8/17. Use identities. Find exact values and justify each sign.",
+          [
+            "Determine sin(2θ) and cos(2θ). Locate the terminal side of 2θ by quadrant.",
+            "Quadrant IV gives sin θ = −15/17. Then sin(2θ) = 2(−15/17)(8/17) = −240/289. Also cos(2θ) = (64 − 225)/289 = −161/289. The terminal side is in quadrant III.",
+            730,
+            "Check the sign of the missing sine. Check the product and the cosine identity separately.",
+          ],
+          [
+            "Determine sin(θ/2) and cos(θ/2). Locate θ/2 by quadrant.",
+            "Since 135° \u003c θ/2 \u003c 180°, use quadrant II. Thus sin(θ/2) = √((1 − 8/17)/2) = 3/√34 and cos(θ/2) = −√((1 + 8/17)/2) = −5/√34.",
+            731,
+            "Check the angle interval before each root sign. Verify both radicands.",
+          ],
+        ],
+      ],
+      "IM3-M07-O08": [
+        [
+          "Solve over the real numbers. Show the algebra for the first two problems. For each of the last two problems, draw both graphs on the same axes. Use a new grid for each problem.",
+          [
+            "Solve (x² − 25)/(x − 5) = 13. Check your solution in the original equation.",
+            "Exclude 5. Factor the numerator as (x − 5)(x + 5). Solve x + 5 = 13 to get x = 8. Check 39/3 = 13.",
+            822,
+            "If the student accepts 5, ask which input makes the original denominator zero.",
+          ],
+          [
+            "Solve (x + 7)/(x − 3) > 0. Show the interval signs and explain the endpoints.",
+            "The signs from left to right across −7 and 3 are +, −, +. The solution is (−∞, −7) ∪ (3, ∞). At −7 the fraction is zero. At 3 it is undefined.",
+            823,
+            "If the left interval is missing, ask for the signs of both factors at x = −8.",
+          ],
+          [
+            "Graph y = 6/(x − 2) and y = x − 3 together. Label all intersections. Read the solutions of 6/(x − 2) = x − 3 from the graph.",
+            "The hyperbola approaches x = 2 and y = 0. The line meets the left branch at (0, −3) and the right branch at (5, 2). The solutions are 0 and 5. Both denominators are nonzero.",
+            824,
+            "If only one solution appears, ask for the branch on the other side of the vertical asymptote.",
+          ],
+          [
+            "Graph y = 12/(x + 4) and y = 2 together. Where is the first graph at least as high as the second? Explain each boundary.",
+            "The hyperbola approaches x = −4 and y = 0. Its left branch is below the line. Its right branch starts above the line and falls through (2, 2). The interval is (−4, 2]. Exclude the undefined input. Include equality.",
+            973,
+            "If the interval extends past 2, compare both heights at x = 8.",
+          ],
+        ],
+        [
+          "Use real inputs. Solve the first two problems algebraically. For each graph problem, draw the curves together and mark each excluded input.",
+          [
+            "Solve (x² − 16)/(x + 4) = −11. Verify the result.",
+            "Exclude −4. Factor (x − 4)(x + 4). Solve x − 4 = −11 to get x = −7. Check 33/(−3) = −11.",
+            822,
+            "Ask which factor remains after cancellation. Check the sign of the constant term.",
+          ],
+          [
+            "Solve (x − 8)/(x + 5) ≤ 0. Explain the signs and both endpoint decisions.",
+            "Across −5 and 8 the signs are +, −, +. The solution is (−5, 8]. The denominator is zero at −5. The fraction equals zero at 8.",
+            823,
+            "If both endpoints are closed, ask which endpoint gives a valid zero.",
+          ],
+          [
+            "Plot y = 12/(x + 2) and y = x + 3. Use the intersections to solve 12/(x + 2) = x + 3. Label the points.",
+            "The hyperbola approaches x = −2 and y = 0. The line meets it at (−6, −3) and (1, 4). Read x = −6 and x = 1. Neither input is −2.",
+            824,
+            "If the student reports the heights, ask which coordinate represents the input.",
+          ],
+          [
+            "Plot y = −10/(x − 2) and y = 2. Where is the first graph strictly below the second? Justify the intervals.",
+            "The hyperbola approaches x = 2 and y = 0. The left branch rises through (−3, 2). The right branch is negative. The solution is (−∞, −3) ∪ (2, ∞). Exclude equality at −3 and the undefined input at 2.",
+            973,
+            "If the right interval is missing, ask where the right branch lies relative to the horizontal line.",
+          ],
+        ],
+        [
+          "Find every real solution. Use algebra for the first two comparisons. Sketch both sides of each remaining comparison and justify the solution from your sketch.",
+          [
+            "Solve (x² − 9)/(x − 3) = 6. Check every candidate in the original expression.",
+            "The denominator excludes 3. For x ≠ 3, the expression reduces to x + 3. The only candidate is 3. The original fraction there is undefined. There is no real solution.",
+            822,
+            "If the student keeps the candidate, ask for its denominator before cancellation.",
+          ],
+          [
+            "Solve (2x − 3)/(x + 6) ≥ 0. Show the signs and explain the endpoints.",
+            "The signs across −6 and 3/2 are +, −, +. The solution is (−∞, −6) ∪ [3/2, ∞). Exclude −6 because the denominator vanishes. Include 3/2 because the fraction is zero.",
+            823,
+            "If the sign does not change at −6, ask for the denominator sign on each side.",
+          ],
+          [
+            "Graph y = 8/(x − 3) and y = x − 1. Label the intersections and use them to solve 8/(x − 3) = x − 1.",
+            "The asymptotes are x = 3 and y = 0. The line meets the branches at (−1, −2) and (5, 4). The solutions are −1 and 5. Neither is the excluded input 3.",
+            824,
+            "If the graph crosses the vertical asymptote, ask the student to plot each branch separately.",
+          ],
+          [
+            "Graph y = 15/(x + 1) and y = 3. Identify all inputs where the first graph is at or below the second. Explain both boundaries.",
+            "The asymptotes are x = −1 and y = 0. The left branch lies below the line. The right branch falls through (4, 3). The solution is (−∞, −1) ∪ [4, ∞). Exclude the undefined input −1. Include equality at 4.",
+            973,
+            "If the student gives only the intersection, ask which graph is higher on each of the three intervals.",
+          ],
+        ],
+      ],
+      "IM3-M08-O05": [
+        [
+          "Select one of 20 art kits at random. Each kit is equally likely. Five kits contain 1 brush each, 12 contain 3 each and 3 contain 6 each. Let X be the brush count and M the exact mass in grams of paint that a pump will dispense for this kit. Assume the mass can vary over an interval.",
+          [
+            "Classify X and M as discrete or continuous. Explain both choices using the possible values.",
+            "X is discrete. It can equal only 1, 3 or 6. M is continuous under the usual measurement model. A mass can take any value in an interval before rounding.",
+            832,
+            "Ask whether a fractional brush count or a fractional gram makes sense. Check the measurement before rounding.",
+          ],
+          [
+            "Make the probability table for X. Draw its bar graph. Verify the total probability.",
+            "At 1, 3 and 6 brushes the bar heights are 5/20, 12/20 and 3/20. These probabilities sum to 20/20 = 1. Use a probability axis that starts at zero.",
+            832,
+            "If the bars show kit counts, ask how to convert each count to a probability.",
+          ],
+          [
+            "Use the original counts to find the expected number of brushes. Interpret the result for repeated selections with replacement.",
+            "The mean is (5 × 1 + 12 × 3 + 3 × 6)/20 = 59/20 = 2.95 brushes per kit. Over many selections, the average count should approach 2.95.",
+            628,
+            "If the student averages the three possible counts equally, ask how often each count occurs.",
+          ],
+        ],
+        [
+          "Choose one of 25 delivery routes with equal probability. Eight routes have 2 stops each, 10 have 4 each and 7 have 5 each. Let X count stops. Let T be the exact time in minutes to drive the chosen route on the next trip. Travel time can vary over an interval.",
+          [
+            "Classify X and T as discrete or continuous. Give a reason for each classification.",
+            "X is discrete because its values are 2, 4 and 5. T is continuous because the travel time can vary through an interval, including fractions of a minute.",
+            832,
+            "If both are called discrete, ask whether the same route always takes an exact whole number of minutes.",
+          ],
+          [
+            "Give the distribution of X as a table and a bar graph. Check the sum.",
+            "The bars at 2, 4 and 5 stops have heights 8/25, 10/25 and 7/25. Use zero as the baseline. The probabilities sum to 25/25 = 1.",
+            832,
+            "If the student treats all three values as equally likely, ask what the random choice selects.",
+          ],
+          [
+            "From the route counts, calculate the expected number of stops. Explain it for many independent choices from the same list.",
+            "The mean is (8 × 2 + 10 × 4 + 7 × 5)/25 = 91/25 = 3.64 stops per trip. Many trips should average about 3.64 stops each.",
+            628,
+            "If the student rounds to 4, ask how an average differs from the count on one route.",
+          ],
+        ],
+        [
+          "Choose one of 40 seed trays at random. Each tray is equally likely. Nine trays have no seedlings, 17 have 2 seedlings each and 14 have 5 each. Let X count the seedlings in the chosen tray. Let V be the exact volume of water in milliliters that a dispenser will supply to that tray. The volume can vary over an interval.",
+          [
+            "Classify X and V as discrete or continuous. Explain why.",
+            "X is discrete. Its possible values are 0, 2 and 5. Under a continuous measurement model, V can take any value in an interval before rounding.",
+            832,
+            "If the student refers to marks on the dispenser, ask about the exact volume between marks.",
+          ],
+          [
+            "Tabulate the distribution of X. Draw its probability bar graph and verify the total.",
+            "At 0, 2 and 5 seedlings the bar heights are 9/40, 17/40 and 14/40. Draw the bars from zero. The probabilities sum to 40/40 = 1.",
+            832,
+            "If the total is below 1, ask whether a tray with zero seedlings is an outcome.",
+          ],
+          [
+            "From the original tray counts, find the expected number of seedlings. Explain the result for repeated random draws with replacement.",
+            "The weighted mean is (9 × 0 + 17 × 2 + 14 × 5)/40 = 104/40 = 2.6 seedlings per tray. The long-run average should approach 2.6.",
+            628,
+            "If the denominator is 31, ask which trays were eligible for a draw.",
+          ],
+        ],
+      ],
+      "APPC-2.13.A": [
+        [
+          "Solve each problem over the real numbers. Give exact values. Check logarithm arguments and explain the inequality endpoints.",
+          [
+            "Solve 5^(2x − 1) = 11. Verify the exponent.",
+            "Take the logarithm to base 5. Then 2x − 1 = log₅ 11, so x = (1 + log₅ 11)/2. Substitution gives 5^(log₅ 11) = 11.",
+            905,
+            "If the base appears as a multiplier, ask which operation undoes exponentiation.",
+          ],
+          [
+            "Solve log₄(x − 5) + log₄(x − 2) = 1. Check both candidates.",
+            "Require x > 5. The product (x − 5)(x − 2) equals 4. The candidates are 1 and 6. At 1 both arguments are negative. At 6 the arguments are 1 and 4. Only 6 works.",
+            905,
+            "If both roots remain, ask for the sign of each original argument at the smaller root.",
+          ],
+          [
+            "Solve (1/5)^(x − 1) > 125. Explain the direction.",
+            "Write 125 = (1/5)^(−3). The exponential function decreases and reverses the comparison, so x − 1 \u003c −3. Thus x \u003c −2. Exclude −2 because it gives equality.",
+            906,
+            "If the inequality points the wrong way, compare two consecutive powers of 1/5.",
+          ],
+          [
+            "Solve log base 1/2 of (x + 5) ≥ −3. Explain both boundaries.",
+            "The logarithm decreases. Thus 0 \u003c x + 5 ≤ 8. The interval is (−5, 3]. Exclude the zero argument at −5. Include equality at 3.",
+            906,
+            "If the left endpoint is missing, ask for the domain before comparing outputs.",
+          ],
+        ],
+        [
+          "Find exact real solutions. Show why each candidate works or fails. Explain each boundary in the two inequalities.",
+          [
+            "Solve 9^(x + 1) = 27^(2x − 3) using a common base.",
+            "Use base 3. Solve 2(x + 1) = 3(2x − 3) to get x = 11/4. Both exponents of 3 equal 15/2.",
+            905,
+            "If the exponents differ after substitution, check that each multiplier acts on the entire exponent.",
+          ],
+          [
+            "Solve log₆(x + 4) + log₆(x + 3) = 1. Test both roots.",
+            "Require x > −3. The equation (x + 4)(x + 3) = 6 gives −6 and −1. At −6 both arguments are negative. At −1 the arguments are 3 and 2, with product 6. Keep −1.",
+            905,
+            "If the student rejects every negative input, ask which quantities must be positive.",
+          ],
+          [
+            "Solve (1/3)^(2x + 2) ≤ 27. Justify the comparison.",
+            "Use 27 = (1/3)^(−3). The function decreases, so 2x + 2 ≥ −3. Thus x ≥ −5/2. Include −5/2 because both sides equal 27.",
+            906,
+            "If the boundary is correct but the interval is reversed, ask whether x = 0 satisfies the original comparison.",
+          ],
+          [
+            "Solve log base 1/5 of (2x − 3) > −1. Justify both endpoints.",
+            "The decreasing logarithm gives 0 \u003c 2x − 3 \u003c 5. Thus 3/2 \u003c x \u003c 4. At 3/2 the argument is zero. At 4 the outputs are equal. Exclude both.",
+            906,
+            "Ask which boundary comes from the domain and which comes from the strict comparison.",
+          ],
+        ],
+        [
+          "Use exact values for all four real solution sets. Check the equations and explain how the domains and directions affect the inequalities.",
+          [
+            "Solve 3^(x + 2) − 4 = 9 and check the result.",
+            "Isolate the power to get 3^(x + 2) = 13. Thus x = log₃ 13 − 2. The original left side becomes 13 − 4 = 9.",
+            905,
+            "If the logarithm has argument 9, ask which term must move before taking a logarithm.",
+          ],
+          [
+            "Solve log₃(x − 1) + log₃(x + 7) = 2. Explain every rejection.",
+            "Require x > 1. The product (x − 1)(x + 7) equals 9. The roots are −8 and 2. Both arguments are negative at −8. At 2 they are 1 and 9, so the sum is 2. Keep 2.",
+            905,
+            "If the product is 2, ask the student to rewrite the combined logarithm in exponential form.",
+          ],
+          [
+            "Solve (1/2)^(3 − x) ≥ 32. Explain each change of direction.",
+            "Write 32 = (1/2)^(−5). The exponential decreases, so 3 − x ≤ −5. Dividing by −1 reverses the comparison again. The solution is x ≥ 8. Equality holds at 8.",
+            906,
+            "Ask the student to separate the decreasing function from the negative coefficient of x.",
+          ],
+          [
+            "Solve log base 1/3 of (10 − x) ≥ −2. Explain both endpoint decisions.",
+            "The logarithm decreases, so 0 \u003c 10 − x ≤ 9. This gives [1, 10). At 1 the logarithm equals −2. At 10 the argument is zero. Exclude 10.",
+            906,
+            "If the domain points right, ask for the sign of the argument when x exceeds 10.",
+          ],
+        ],
+      ],
+    };
+    function skillLessons(id) {
+      const entries = db.skills[id - 1]["All lessons and evidence status"].split(" | ");
+      const showScope = entries.some((entry) => !entry.endsWith(" direct"));
+      return entries
+        .map((entry) => {
+          const [lesson, status] = entry.split(" ");
+          const title = lesson.replace(".", " ");
+          return showScope ? title + " (" + status.replaceAll("_", " ") + ")" : title;
+        })
+        .join(" · ");
+    }
+
+    function methodLinks(n) {
+      return (
+        (checkLinks.some(([, to]) => to === Number(n))
+          ? '<a target="_blank" rel="noopener noreferrer" href="#prerequisites-' +
+            n +
+            '">Check earlier steps</a> '
+          : "") +
+        (checks[n]
+          ? '<a target="_blank" rel="noopener noreferrer" href="#checks-' +
+            n +
+            '">Check the parts separately</a> '
+          : "")
+      );
+    }
+    function combinedWork(id) {
+      const stages = ["Direct entry", "Return after help", "Independent confirmation"];
+      main.innerHTML =
+        '<div class="tools"><h2>Check all methods</h2>' +
+        "<p>Check existing work first. Keep evidence for correct steps. Use the key to check a possible cause of each error. Give a new problem after help. Ask for independent work on another day.</p>" +
+        '<label>Worksheet<select id="stage">' +
+        options(stages) +
+        "</select></label>" +
+        worksheetControls;
+      const picker = $("#stage");
+      const key = $("#showKey");
+      bindWorksheetControls(key);
+      function draw() {
+        const [scenario, ...parts] = objectiveQuestions[id][picker.selectedIndex];
+        key.setAttribute("aria-pressed", "false");
+        key.textContent = "Show teacher key";
+        $("#sheet").innerHTML =
+          "<h2>" +
+          esc(id) +
+          " · " +
+          esc(picker.value) +
+          "</h2>" +
+          '<p id="scenario">' +
+          esc(scenario) +
+          "</p><p>Show your work. Use extra paper for graphs and constructions.</p>" +
+          parts
+            .map(([prompt, answer, n, guidance], i) => {
+              const row = db.skills[n - 1];
+              return (
+                '<article class="panel"><h3>Part ' +
+                (i + 1) +
+                "</h3><p>" +
+                esc(prompt) +
+                '</p><div class="key" hidden><strong>Teacher key</strong><p>' +
+                esc(answer) +
+                "</p><strong>After an error</strong><p>" +
+                esc(guidance) +
+                '</p><p><a target="_blank" rel="noopener noreferrer" href="#skills-' +
+                n +
+                '">' +
+                esc(row.Skill) +
+                "</a></p>" +
+                '<p class="small">' +
+                esc(skillLessons(n)) +
+                "</p>" +
+                methodLinks(n) +
+                sharedLink(String(n)) +
+                "</div></article>"
+              );
+            })
+            .join("");
+      }
+      picker.onchange = draw;
+      draw();
+    }
+
     function practiceChecks(start, mode) {
       const prerequisites = mode === "prerequisites";
       const shared = mode === "shared";
       const returnTargets = [];
       const skill = (n) => db.skills[n - 1];
-      const lessons = (id) => {
-        const entries = skill(id)["All lessons and evidence status"].split(" | ");
-        const showScope = entries.some((entry) => !entry.endsWith(" direct"));
-        return entries
-          .map((entry) => {
-            const [lesson, status] = entry.split(" ");
-            const title = lesson.replace(".", " ");
-            return showScope ? title + " (" + status.replaceAll("_", " ") + ")" : title;
-          })
-          .join(" · ");
-      };
       const targets = shared
         ? sharedIds
         : prerequisites
@@ -79255,16 +79994,7 @@
             esc(step) +
             "</p>" +
             (limit ? "<p>" + esc(limit) + "</p>" : "") +
-            (checkLinks.some(([, to]) => to === Number(n))
-              ? '<a target="_blank" rel="noopener noreferrer" href="#prerequisites-' +
-                n +
-                '">Check earlier steps</a> '
-              : "") +
-            (checks[n]
-              ? '<a target="_blank" rel="noopener noreferrer" href="#checks-' +
-                n +
-                '">Check the parts separately</a>'
-              : "");
+            methodLinks(n);
         }
         if (prerequisites) {
           const selected = checkLinks.filter(
@@ -79273,7 +80003,7 @@
           const later = checkLinks.filter(
             ([from, to]) => from === Number(n) && !returnTargets.includes(String(to)),
           );
-          $("#targetName").textContent = row.Skill + " · " + lessons(n);
+          $("#targetName").textContent = row.Skill + " · " + skillLessons(n);
           if (!targetOnly)
             $("#relation").innerHTML += selected
               .map(
@@ -79286,7 +80016,7 @@
                   relationLabel(from, Number(n), weight, status) +
                   (weight === null ? "" : " · Weight " + weight) +
                   " · " +
-                  esc(lessons(from)) +
+                  esc(skillLessons(from)) +
                   " · " +
                   esc(
                     supportNote(from, Number(n)) ||
@@ -79333,7 +80063,7 @@
                   " · " +
                   relationLabel(Number(n), to, weight, status) +
                   " · " +
-                  esc(lessons(to)) +
+                  esc(skillLessons(to)) +
                   " · " +
                   esc(skill(to).Skill) +
                   "</button>",
@@ -81946,7 +82676,10 @@
     const componentTarget = /^#checks-([1-9]\d*)$/.exec(location.hash)?.[1];
     const confirmation = /^#confirm-(IM[12]\.\d+\.\d+)$/.exec(location.hash)?.[1];
     const lesson = /^#lessons-(IM[123]\.\d+\.\d+)$/.exec(location.hash)?.[1];
-    if (lesson && db.lessons.some((r) => r.Lesson === lesson)) go("lessons", lesson);
+    const objective = location.hash.slice("#objective-".length);
+    if (location.hash.startsWith("#objective-") && Object.hasOwn(objectiveQuestions, objective))
+      combinedWork(objective);
+    else if (lesson && db.lessons.some((r) => r.Lesson === lesson)) go("lessons", lesson);
     else if (confirmation && Object.hasOwn(checkpointQuestions, confirmation))
       checkpointConfirmation(confirmation);
     else if (sharedIds.includes(sharedTarget)) go("shared", sharedTarget);

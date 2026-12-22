@@ -1646,7 +1646,7 @@ test("follow the shared tangent skill from the skill page and the teacher key", 
   await page.getByRole("button", { name: "Skills", exact: true }).click();
   await page.fill("#search", "919");
   await page.locator("#list summary").click();
-  assert.match(await page.locator("footer").innerText(), /f645646/);
+  assert.match(await page.locator("footer").innerText(), /e6fc821/);
   const related = page.locator("#list [data-row='942']");
   assert.equal(await related.count(), 1);
   assert.match(await page.innerText("#list"), /Draft prerequisite/);
@@ -4099,4 +4099,88 @@ test("count AP worked links without granting a matrix skill for an example", () 
       assert.equal(row["APPC direct rows"] + row["APPC component rows"], "");
     }
   }
+});
+
+test("check each method for all eleven combined objectives on separate student copies", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  page.setDefaultTimeout(6000);
+  const report = new URL("../../../outputs/hs-curriculum-review.html", import.meta.url);
+  await page.goto(report.href);
+  await page.getByRole("button", { name: "Objectives", exact: true }).click();
+  await page.selectOption("#filter", { label: "Verify the combined evidence before credit" });
+  const list = page.locator("#list details");
+  assert.equal(await list.count(), 11);
+  const checks = list.getByRole("link", { name: "Check all methods", includeHidden: true });
+  assert.equal(await checks.count(), 11);
+  const expected = await page.evaluate(() => db.objectives
+    .filter(o => o["Review decision"] === "Verify the combined evidence before credit")
+    .map(o => [o.Objective, o["Separate evidence"].split(" | ").filter(n => /^\d+$/.test(n))]));
+  let count = 0;
+  for (const [i, [id, rows]] of expected.entries()) {
+    const link = checks.nth(i);
+    assert.equal(await link.getAttribute("href"), "#objective-" + id);
+    assert.equal(await link.getAttribute("target"), "_blank");
+    await list.nth(i).locator("summary").click();
+    const open = page.waitForEvent("popup");
+    await link.click();
+    const sheet = await open;
+    sheet.setDefaultTimeout(6000);
+    await sheet.waitForSelector("#sheet article");
+    assert.equal(await sheet.locator("#stage option").count(), 3);
+    const copies = new Set();
+    for (const [index, label] of ["Direct entry", "Return after help", "Independent confirmation"].entries()) {
+      await sheet.selectOption("#stage", { label });
+      const student = await sheet.innerText("#sheet");
+      assert.ok(student.includes(id) && student.includes(label), student);
+      assert.equal(await sheet.locator("#showKey").getAttribute("aria-pressed"), "false");
+      assert.equal(await sheet.locator(".key:visible").count(), 0);
+      copies.add(await sheet.innerText("#scenario"));
+      await sheet.click("#showKey");
+      const parts = await sheet.locator("#sheet article").evaluateAll(articles => articles.map(a => [
+        a.querySelector("p").textContent,
+        a.querySelector(".key p").textContent,
+        a.querySelector(".key a").hash,
+        a.querySelector(".key p:nth-of-type(2)").textContent,
+      ]));
+      assert.equal(await sheet.locator(".key:visible").count(), parts.length);
+      count += parts.length;
+      if (id === "IM3-M08-O05") {
+        assert.deepEqual(parts.map(p => p[2]), ["#skills-832", "#skills-832", "#skills-628"]);
+        assert.ok(parts[2][1].includes(["2.95", "3.64", "2.6"][index]));
+        const review = sheet.locator(".key").last();
+        assert.match(await review.innerText(), /IM2 7.6 .+no school objective.*IM3 8.4 .+partial operation/i);
+        assert.equal(await review.locator('a[href="#shared-628"]').count(), 1);
+      }
+      if (id === "IM3-M07-O08") {
+        assert.deepEqual(parts.map(p => p[2]), ["#skills-822", "#skills-823", "#skills-824", "#skills-973"]);
+        if (index === 2) assert.match(parts[0][1], /no real solution/);
+      }
+      if (id === "IM1-M07-O05")
+        assert.equal(await sheet.locator('.key a[href="#checks-482"]').count(), 1);
+      if (id === "IM2-M05-A9" && index === 1) assert.match(parts[1][1], /exterior/);
+      if (id === "APPC-2.13.A") {
+        assert.deepEqual(parts.map(p => p[2]), ["#skills-905", "#skills-905", "#skills-906", "#skills-906"]);
+        if (index === 2) assert.match(parts[3][1], /\[1, 10\)/);
+      }
+      assert.deepEqual(new Set(parts.map(([, , ref]) => ref)), new Set(rows.map(n => "#skills-" + n)), id);
+      for (const [prompt, answer, , guidance] of parts) {
+        assert.ok(prompt.trim() && answer.trim() && guidance.trim());
+        assert.ok(student.includes(prompt) && !student.includes(answer) && !student.includes(guidance), id);
+      }
+      assert.ok(await sheet.evaluate(() => document.documentElement.scrollWidth <= innerWidth), id);
+      await sheet.emulateMedia({ media: "print" });
+      assert.equal(await sheet.locator(".tools:visible,.key:visible").count(), 0);
+      assert.equal(await sheet.innerText("#sheet"), student, id + " " + index);
+      await sheet.emulateMedia({ media: "screen" });
+    }
+    assert.equal(copies.size, 3, id);
+    await sheet.close();
+  }
+  assert.equal(count, 90);
+  await page.goto(report.href + "#objective-APPC-4.8.D");
+  await page.reload();
+  assert.equal(await page.locator("#sheet").count(), 0);
+  assert.match(await page.innerText("h2"), /Course coverage/);
 });
