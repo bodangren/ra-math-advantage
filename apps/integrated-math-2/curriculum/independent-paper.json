@@ -140,9 +140,9 @@
     "criteria": "Check that AB crosses O and that C lies on the inner circle. Require all three lengths and a comparison of radii. A gap of 8 cm uses the difference of the diameters.\n\nCheck the direction of the dilation. Require the translation, the general scale factor and a reason the entire target circle is covered."
   },
   "module-5-lesson-2": {
-    "prompt": "A circle has center O and radius 8 cm. The smaller angle AOB is 135°. Sketch and label the minor and major arcs AB. Give each arc measure in degrees and radians. Find both arc lengths in terms of π.",
-    "solution": "The minor arc measures 135° and the major arc measures 360° − 135° = 225°. Multiply by π/180 to get 3π/4 and 5π/4 radians. Multiply each radian measure by 8 cm. The lengths are 6π cm and 10π cm. Together they give the circumference of 16π cm.",
-    "criteria": "Require the shorter arc to match 135°. Check both conversions and both lengths. If a length exceeds the circumference, check whether the student used degrees in the radian formula."
+    "prompt": "A circle has center O and radius 8 cm. The smaller angle AOB is 135°. Sketch and label the minor and major arcs AB. Give each arc measure in degrees and radians. Find both arc lengths in terms of π.\n\nDraw both arcs on a unit circle with the same central angles. Find their lengths. Why does s/r give the angle in radians for arc length s and radius r?",
+    "solution": "The minor arc measures 135° and the major arc measures 360° − 135° = 225°. Multiply by π/180 to get 3π/4 and 5π/4 radians. Multiply each radian measure by 8 cm. The lengths are 6π cm and 10π cm. Together they give the circumference of 16π cm.\n\nScale the circle by 1/r. The radius becomes 1. Each arc length becomes s/r because the angle stays the same and all lengths scale together. The unit circle lengths are 6π/8 = 3π/4 and 10π/8 = 5π/4. Each length gives the angle in radians.",
+    "criteria": "Require the shorter arc to match 135°. Check both conversions and both lengths. If a length exceeds the circumference, check whether the student used degrees in the radian formula. Check both unit circle lengths and the scaling argument."
   },
   "module-5-lesson-3": {
     "prompt": "A circle has center O and radius 10 cm. Chords AB and CD are 6 cm and 8 cm from O, respectively. Draw a perpendicular from O to each chord. Find both chord lengths. Explain why the nearer chord is longer.",
@@ -265,9 +265,9 @@
     "criteria": "Check that the points stay separate. Require the repeated output and the unused codomain value as evidence. Including 11 in the range treats a possible output as an actual one.\n\nCheck the function test for each relation before checking the classifications. Require the conflicting outputs for R. For S, check output uniqueness for each input, the shared output across two inputs, the range and the isolated inputs."
   },
   "module-8-lesson-2": {
-    "prompt": "Consider f(x) = x² − 9 for all real x. Find both x-intercepts and the y-intercept. Use substitution to test symmetry. Use the outputs at x = 0, 1 and 2 to decide whether the function is linear. Sketch the graph.",
-    "solution": "Set x² − 9 = 0 to get (−3, 0) and (3, 0). At x = 0 the point is (0, −9). Since f(−x) = (−x)² − 9 = f(x), the graph is symmetric about the y-axis. The outputs −9, −8 and −5 increase by 1 and 3 for equal input steps. The function is nonlinear. Sketch an upward parabola with vertex (0, −9).",
-    "criteria": "Require three intercepts, the symmetry calculation and unequal first differences. A graph with only the positive root misses one intersection with the x-axis."
+    "prompt": "Consider f(x) = x² − 9 for all real x. Find both x-intercepts and the y-intercept. Use substitution to test symmetry. Use the outputs at x = 0, 1 and 2 to decide whether the function is linear. Sketch the graph.\n\nState where the graph rises, falls or stays constant. Does symmetry imply that the graph is constant between x = −1 and x = 1? Explain.",
+    "solution": "Set x² − 9 = 0 to get (−3, 0) and (3, 0). At x = 0 the point is (0, −9). Since f(−x) = (−x)² − 9 = f(x), the graph is symmetric about the y-axis. The outputs −9, −8 and −5 increase by 1 and 3 for equal input steps. The function is nonlinear. Sketch an upward parabola with vertex (0, −9).\n\nThe graph falls for x < 0 and rises for x > 0. It has no constant interval. Symmetry gives f(−1) = f(1) = −8, but f(0) = −9.",
+    "criteria": "Require three intercepts, the symmetry calculation and unequal first differences. A graph with only the positive root misses one intersection with the x-axis. Check both intervals. Require a reason why symmetry does not imply a constant interval."
   },
   "module-8-lesson-3": {
     "prompt": "A smooth graph rises to (−3, 5), falls to (0, −2), rises to (2, 3) and then falls. These are its only turns. Both ends fall without bound. Sketch a possible graph. List its local extrema. Decide which are absolute extrema and describe both ends.\n\nAn arch spans 6 m. Its height in meters is H(x) = 9 − (x − 3)², where x is the horizontal distance in meters from the left end and 0 ≤ x ≤ 6. Find H(1). Explain what that value measures. Find H(3 + d) for −3 ≤ d ≤ 3. Explain what the expression measures. Use it to find the greatest height and its location.",
@@ -355,9 +355,9 @@
     "criteria": "Check the reciprocal, both signs, both restrictions and the substitution. Subtracting 1 instead of −1 gives the wrong power of b.\n\nRequire the value 1 and the nonzero base condition. The excluded input must be −4."
   },
   "module-10-lesson-4": {
-    "prompt": "Write 32^(3/5) and 16^(3/4) in radical form. Evaluate each one. Explain why the results agree.\n\nA closed cube has volume V = 343 cm³. Write its surface area as a power of V times a constant. Explain the exponent. Find the area with units.",
-    "solution": "The expressions are (⁵√32)³ and (⁴√16)³. The fifth root of 32 is 2 and the positive fourth root of 16 is 2. Both expressions give 2³ = 8. The denominator specifies the root and the numerator specifies the power.\n\nThe side length is V^(1/3). Each square face has area V^(2/3). The six faces have area 6V^(2/3). The cube root of 343 is 7. The area is 6 × 7² = 294 cm².",
-    "criteria": "Require both radical forms and the reason the values agree. Check for an exchange of the root index and the power. Require a model with all six faces, an explanation of the exponent and square units. A radical conversion alone does not show the model."
+    "prompt": "Write 32^(3/5) and 16^(3/4) in radical form. Evaluate each one. Explain why the results agree.\n\nA closed cube has volume V = 343 cm³. Write its surface area as a power of V times a constant. Explain the exponent. Find the area with units.\n\nFor x > 0, rewrite ∛(x²) · x^(1/6) as one rational power. Explain the exponent rule.",
+    "solution": "The expressions are (⁵√32)³ and (⁴√16)³. The fifth root of 32 is 2 and the positive fourth root of 16 is 2. Both expressions give 2³ = 8. The denominator specifies the root and the numerator specifies the power.\n\nThe side length is V^(1/3). Each square face has area V^(2/3). The six faces have area 6V^(2/3). The cube root of 343 is 7. The area is 6 × 7² = 294 cm².\n\nWrite ∛(x²) = x^(2/3). For the same base, add the exponents in a product. Since 2/3 + 1/6 = 5/6, the result is x^(5/6).",
+    "criteria": "Require both radical forms and the reason the values agree. Check for an exchange of the root index and the power. Require a model with all six faces, an explanation of the exponent and square units. A radical conversion alone does not show the model. Check the reverse conversion and the product rule."
   },
   "module-10-lesson-5": {
     "prompt": "Simplify √12 · √18 and √150 / √5. Show the product and quotient rules. Explain why the remaining radicals cannot be simplified further.",
@@ -420,9 +420,9 @@
     "criteria": "Check the three images, reflection, scale and vertex. A shift to the right misreads the sign inside the parentheses."
   },
   "module-12-lesson-3": {
-    "prompt": "Graph y = x² − 2x − 3 using a table for integer x from −2 to 4. Use the graph to solve x² − 2x − 3 = 0. Predict how many real solutions remain if the graph shifts up 5 units. Explain.",
-    "solution": "The outputs in order are 5, 0, −3, −4, −3, 0 and 5. Draw a smooth parabola with vertex (1, −4). It crosses at (−1, 0) and (3, 0), so the solutions are −1 and 3. After the shift, the minimum is 1. The new graph has no x-intercepts and no real zeros.",
-    "criteria": "Check the table, both crossings and the new minimum. A vertical shift affects the outputs, so the new roots cannot be found by adding 5 to the old roots."
+    "prompt": "Graph y = x² − 2x − 3 using a table for integer x from −2 to 4. Use the graph to solve x² − 2x − 3 = 0. Predict how many real solutions remain if the graph shifts up 5 units. Explain.\n\nUse the original graph for the first 4 seconds of a trip. Let x be seconds since the start. Let y be the signed position in meters relative to a marker. Interpret both zeros. Which one applies to the trip?",
+    "solution": "The outputs in order are 5, 0, −3, −4, −3, 0 and 5. Draw a smooth parabola with vertex (1, −4). It crosses at (−1, 0) and (3, 0), so the solutions are −1 and 3. After the shift, the minimum is 1. The new graph has no x-intercepts and no real zeros.\n\nThe time domain is 0 ≤ x ≤ 4. Reject −1 second because it is before the start. The traveler crosses the marker at 3 seconds because the position is zero and changes sign.",
+    "criteria": "Check the table, both crossings and the new minimum. A vertical shift affects the outputs, so the new roots cannot be found by adding 5 to the old roots. Check the time domain and units. Require a reason for rejecting the earlier zero."
   },
   "module-12-lesson-4": {
     "prompt": "Solve 2x² + x = 6 by factoring. Explain when the zero product property applies. Verify both roots in the original equation.",

@@ -2241,6 +2241,12 @@ test("review IM2 checkpoints by date without awarding standards or placement", a
   const questions = JSON.parse(readFileSync(new URL("../../../apps/integrated-math-2/curriculum/questions.json",import.meta.url),"utf8"));
   await run(Object.keys(questions).map(slug => miss.replace("module-2-lesson-5",slug)));
   assert.equal(await results.locator("article").count(), 96);
+  const lesson = id => results.locator("article").filter({ hasText: "IM2 " + id + " ·" });
+  assert.match(await lesson("5.2").innerText(), /Component links · [^\n]*F-TF\.A\.1/);
+  assert.doesNotMatch(await lesson("5.2").innerText(), /Direct skill links/);
+  assert.match(await lesson("8.2").innerText(), /Direct and component links · F-IF\.B\.4/);
+  assert.equal((await lesson("8.2").innerText()).match(/F-IF\.B\.4/g)?.length, 1);
+  assert.match(await lesson("12.3").innerText(), /Direct skill links · F-IF\.B\.4/);
   assert.match(await results.innerText(), /Earlier grades · [^\n]*8\.G\.B\.6/);
   assert.equal(await results.getByText(/No Common Core link/).count(), 1);
   assert.deepEqual(
@@ -2570,6 +2576,9 @@ test("review IM1 practice without backdating help or giving credit for correctio
   );
   await run(...Object.keys(questions).map((slug) => original.replace("module-3-lesson-3", slug)));
   assert.equal(await results.locator("article").count(), 93);
+  const exponential = results.locator("article").filter({ hasText: "IM1 8.3 ·" });
+  assert.match(await exponential.innerText(), /Component links · [^\n]*F-LE\.A\.1c/);
+  assert.doesNotMatch(await exponential.innerText(), /Direct skill links · [^\n]*F-LE\.A\.1c/);
   assert.match(await results.innerText(), /Earlier grades · [^\n]*6\.EE\.A\.1/);
   assert.equal(await results.getByText(/No Common Core link/).count(), 4);
   assert.deepEqual(
@@ -4506,7 +4515,7 @@ test("plan course entry without earlier records or transfer of credit", async (t
   const panel = out.locator('[data-entry-standard="F-IF.B.4"]');
   await panel.locator("summary").press("Enter");
   const check = panel.locator('[data-entry-skill="39"]');
-  assert.match(await check.innerText(), /Direct standard link.*IM2\.8\.2 partial operation.*monotonicity and symmetry separately/s);
+  assert.match(await check.innerText(), /Component of the standard.*IM2\.8\.2 partial operation.*symmetry.*intervals/s);
   assert.doesNotMatch(await check.innerText(), /IM1\.3\.5/);
   assert.equal(await panel.locator('[data-entry-skill="42"]').count(), 0);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
@@ -5000,7 +5009,7 @@ test("reconcile all MAP rows with course links and keep partial IM3 tasks separa
     assert.deepEqual(codes, rows.filter(r => !r["Direct skill rows"] && !r["Component rows"]).map(r => r["Common Core"]));
   }
   for (const [id, code, course, lesson] of [
-    [589, "F-TF.A.1", "IM2", "IM3.9.1"],
+
     [676, "N-RN.A.2", "IM2", "IM3.4.5"],
     [850, "F-BF.B.3", "APPC", "IM3.9.6"],
   ]) {
@@ -5014,6 +5023,46 @@ test("reconcile all MAP rows with course links and keep partial IM3 tasks separa
   }
   const radian = data.map.find(r => r.Course === "IM3" && r["Common Core"] === "F-TF.A.1");
   assert.equal(radian["Course decision"], "Component only");
+  assert.equal(radian["Earlier direct rows"], "");
+  assert.equal(radian["Component rows"], "589 | 975");
   assert.match(radian["Follow-up"], /unit circle/);
   assert.equal(data.standards.find(r => r["Common Core"] === "A-SSE.B.3b")["IM3 direct rows"], "711");
+});
+
+test("distinguish shared methods from the standard checks in IM1 and IM2", async t => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  const { skills, standards, lessons, tasks } = await page.evaluate(() => ({
+    skills: db.skills, standards: db.standards, lessons: db.lessons, tasks: sharedTasks,
+  }));
+  const ids = s => s.split(" | ").filter(Boolean);
+  for (const [n, code, course, scope] of [
+    [266, "F-LE.A.1c", "IM1", "component"],
+    [39, "F-IF.B.4", "IM2", "component"],
+    [589, "F-TF.A.1", "IM2", "component"],
+    [675, "N-RN.A.2", "IM2", "direct"],
+    [676, "N-RN.A.2", "IM2", "direct"],
+    [703, "F-IF.B.4", "IM2", "direct"],
+    [708, "A-SSE.A.2", "IM2", "direct"],
+  ]) {
+    const record = standards.find(s => s["Common Core"] === code);
+    assert.ok(ids(record[course + " " + scope + " rows"]).includes(String(n)), code + " " + n);
+    assert.ok(ids(skills[n - 1]["Direct Common Core"]).includes(code));
+    assert.ok(skills[n - 1]["Cross-course credit check"]);
+  }
+  for (const [lesson, code] of [["IM1.8.1", "F-LE.A.1c"], ["IM1.8.3", "F-LE.A.1c"], ["IM2.5.2", "F-TF.A.1"]]) {
+    const row = lessons.find(l => l.Lesson === lesson);
+    assert.ok(!ids(row["Direct high school codes"]).includes(code), lesson);
+    assert.ok(ids(row["Component high school codes"]).includes(code), lesson);
+  }
+  for (const [question, key] of tasks[589]) {
+    assert.match(question, /unit circle/);
+    assert.match(key, /unit circle/);
+  }
+  assert.match(tasks[675][0][1], /7\/6/);
+  assert.match(tasks[675][1][1], /5\/4/);
+  assert.match(tasks[676][2][1], /5\/3/);
+  assert.match(tasks[708][2][1], /difference of squares/);
 });

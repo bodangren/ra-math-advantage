@@ -152,7 +152,7 @@
   "G-C.B.5": {
     "lesson": "5.2",
     "source": "paper",
-    "note": "The task checks arc lengths and radians. Ask why similarity makes arc length divided by radius constant for a fixed central angle. Define radians from that ratio. Derive sector area and apply it in 6.3."
+    "note": "Check both arc lengths and their values on the unit circle. Ask why scaling preserves the central angle and gives the ratio s/r. Derive sector area and apply it in 6.3."
   },
   "G-CO.C.10": {
     "lesson": "1.3",
@@ -267,7 +267,7 @@
   "N-RN.A.2": {
     "lesson": "10.4",
     "source": "paper",
-    "note": "Check radical notation and both evaluations. Ask for the reverse conversion from a radical to a rational exponent and a rewrite using an exponent rule."
+    "note": "Check both conversions to radicals and both evaluations. Check that the student writes the cube root as a rational power and adds the exponents for the product."
   },
   "N-RN.B.3": {
     "lesson": "10.6",

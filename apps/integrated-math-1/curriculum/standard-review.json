@@ -142,7 +142,7 @@
   "F-LE.A.1c": {
     "lesson": "8.3",
     "source": "paper",
-    "note": "The camera task assumes a fixed yearly factor. Give a new situation without this hint. Ask whether the change is a fixed percentage or a fixed amount and why. IM1-M08-O06 uses exponential models. Check whether the student can recognize a constant percent change before choosing a model."
+    "note": "The camera task assumes a fixed yearly factor. It checks exponential modeling for IM1-M08-O06. Use the tank comparison to check recognition of constant percent change. Require a reason for each choice. The first loss is the same in both tanks."
   },
   "F-LE.A.2": {
     "lesson": "8.1",

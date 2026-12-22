@@ -3,6 +3,33 @@ import { expect, it } from "vitest";
 import paper from "../../curriculum/independent-paper.json";
 import forms from "../../curriculum/assessment-forms.json";
 
+it("connects each arc to its radian measure on the unit circle in Lesson 5.2", () => {
+  const { prompt, solution, criteria } = paper["module-5-lesson-2"];
+  expect(prompt).toMatch(/both arcs.*unit circle/);
+  expect(prompt).toContain("s/r");
+  expect(solution).toContain("6π/8 = 3π/4");
+  expect(solution).toContain("10π/8 = 5π/4");
+  expect(solution).toContain("1/r");
+  expect(criteria).toMatch(/both unit circle lengths.*scaling/);
+});
+
+it("distinguishes equal outputs from a constant interval in Lesson 8.2", () => {
+  const { prompt, solution, criteria } = paper["module-8-lesson-2"];
+  expect(prompt).toMatch(/rises.*falls.*constant/);
+  expect(solution).toContain("falls for x < 0");
+  expect(solution).toContain("rises for x > 0");
+  expect(solution).toMatch(/f\(−1\) = f\(1\) = −8.*f\(0\) = −9/);
+  expect(criteria).toMatch(/symmetry.*constant interval/);
+});
+
+it("interprets both zeros within the time limits in Lesson 12.3", () => {
+  const { prompt, solution, criteria } = paper["module-12-lesson-3"];
+  expect(prompt).toMatch(/original graph.*seconds.*marker/);
+  expect(solution).toMatch(/−1 second.*before the start/);
+  expect(solution).toMatch(/marker.*3 seconds/);
+  expect(criteria).toMatch(/time domain.*units/);
+});
+
 it("checks the expansion and the equation separately in Lesson 11.2", () => {
   const { prompt, solution, criteria } = paper["module-11-lesson-2"];
   expect(prompt).toContain("Explain why the degree decreases");
@@ -66,6 +93,11 @@ it("uses a rational exponent to model a cube instead of only converting radicals
   expect(solution).toContain("6V^(2/3)");
   expect(solution).toContain("294 cm²");
   expect(criteria).toContain("square units");
+  expect(prompt).toContain("∛(x²) · x^(1/6)");
+  expect(solution).toContain("∛(x²) = x^(2/3)");
+  expect(solution).toContain("2/3 + 1/6 = 5/6");
+  expect(solution).toContain("x^(5/6)");
+  expect(criteria).toMatch(/reverse conversion.*product rule/);
 });
 
 it("uses angle measures alone for the separate side order in Lesson 4.5", () => {

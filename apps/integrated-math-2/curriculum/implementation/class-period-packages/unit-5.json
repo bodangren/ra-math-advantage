@@ -76,7 +76,7 @@
         },
         "independentPractice": {
           "sourceLesson": "module-5-lesson-2",
-          "prompt": "A circle has center O and radius 8 cm. The smaller angle AOB is 135°. Sketch and label the minor and major arcs AB. Give each arc measure in degrees and radians. Find both arc lengths in terms of π."
+          "prompt": "A circle has center O and radius 8 cm. The smaller angle AOB is 135°. Sketch and label the minor and major arcs AB. Give each arc measure in degrees and radians. Find both arc lengths in terms of π.\n\nDraw both arcs on a unit circle with the same central angles. Find their lengths. Why does s/r give the angle in radians for arc length s and radius r?"
         },
         "assessment": {
           "questionId": "module-5-lesson-2",

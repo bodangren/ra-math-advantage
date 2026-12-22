@@ -1785,9 +1785,9 @@
   "module-8-lesson-3": {
     "title": "Writing Exponential Functions",
     "paper": {
-      "prompt": "A camera has a resale value of 640 dollars after 1 year and 360 dollars after 3 years. Assume a constant positive yearly factor. Write the exponential model for its value t years after purchase. Find the yearly percent decrease and the value after 4 years.",
-      "solution": "Two years give a factor of 360 ÷ 640 = 0.5625. The positive square root gives the yearly factor 0.75. The decrease is 25% per year. Starting from year 1 gives V(t) = 640(0.75)^(t − 1). Then V(4) = 360 × 0.75 = 270 dollars.",
-      "criteria": "Accept an equivalent rule that fits both years. If the student uses 0.5625 as the yearly factor, ask how many years separate the observations."
+      "prompt": "1. A camera has a resale value of 640 dollars after 1 year and 360 dollars after 3 years. Assume a constant positive yearly factor. Write the exponential model for its value t years after purchase. Find the yearly percent decrease and the value after 4 years.\n\n2. On days 0, 2 and 4, tank A holds 200, 180 and 162 liters. Tank B holds 200, 180 and 160 liters. For each tank, decide whether it loses a fixed amount or a fixed percent every two days. Give the loss and justify your choice.",
+      "solution": "Two years give a factor of 360 ÷ 640 = 0.5625. The positive square root gives the yearly factor 0.75. The decrease is 25% per year. Starting from year 1 gives V(t) = 640(0.75)^(t − 1). Then V(4) = 360 × 0.75 = 270 dollars. Tank A loses 20 then 18 liters. Its loss is 20/200 = 18/180 = 10% every two days. Tank B loses 20 liters every two days. Its loss changes from 20/200 = 10% to 20/180 ≈ 11.1%.",
+      "criteria": "Accept an equivalent rule that fits both years. If the student uses 0.5625 as the yearly factor, ask how many years separate the observations. Check both two-day intervals for each tank. Require the percent loss for A and the loss in liters for B."
     },
     "checkpoint": {
       "prompt": "The graph of f(x) = a × b^x contains (1, 10) and (3, 40). The base b is positive. Find f(0).",

@@ -116,7 +116,7 @@
         },
         "independentPractice": {
           "sourceLesson": "module-12-lesson-3",
-          "prompt": "Graph y = x² − 2x − 3 using a table for integer x from −2 to 4. Use the graph to solve x² − 2x − 3 = 0. Predict how many real solutions remain if the graph shifts up 5 units. Explain."
+          "prompt": "Graph y = x² − 2x − 3 using a table for integer x from −2 to 4. Use the graph to solve x² − 2x − 3 = 0. Predict how many real solutions remain if the graph shifts up 5 units. Explain.\n\nUse the original graph for the first 4 seconds of a trip. Let x be seconds since the start. Let y be the signed position in meters relative to a marker. Interpret both zeros. Which one applies to the trip?"
         },
         "assessment": {
           "questionId": "module-12-lesson-3",

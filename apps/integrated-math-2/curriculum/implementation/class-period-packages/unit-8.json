@@ -74,7 +74,7 @@
         },
         "independentPractice": {
           "sourceLesson": "module-8-lesson-2",
-          "prompt": "Consider f(x) = x² − 9 for all real x. Find both x-intercepts and the y-intercept. Use substitution to test symmetry. Use the outputs at x = 0, 1 and 2 to decide whether the function is linear. Sketch the graph."
+          "prompt": "Consider f(x) = x² − 9 for all real x. Find both x-intercepts and the y-intercept. Use substitution to test symmetry. Use the outputs at x = 0, 1 and 2 to decide whether the function is linear. Sketch the graph.\n\nState where the graph rises, falls or stays constant. Does symmetry imply that the graph is constant between x = −1 and x = 1? Explain."
         },
         "assessment": {
           "questionId": "module-8-lesson-2",

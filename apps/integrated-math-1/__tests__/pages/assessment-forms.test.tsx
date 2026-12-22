@@ -190,6 +190,23 @@ it("protects teacher references and refuses mixed or invalid standard links", as
     await expect(page(link)).rejects.toThrow("not found");
 });
 
+it("separates a supplied camera model assumption from recognizing a constant percent in IM1 8.3", async () => {
+  const { prompt, solution, criteria } = practice["module-8-lesson-3"].paper;
+  expect(prompt).toContain("Assume a constant positive yearly factor.");
+  expect(solution).toContain("V(4) = 360 × 0.75 = 270 dollars");
+  expect(prompt).toContain("days 0, 2 and 4");
+  expect(prompt).toContain("200, 180 and 162");
+  expect(prompt).toContain("200, 180 and 160");
+  expect(prompt).not.toMatch(/10%|11\.1%/);
+  expect(solution).toContain("20/200 = 18/180 = 10%");
+  expect(solution).toContain("20/180 ≈ 11.1%");
+  expect(criteria).toContain("both two-day intervals");
+  const key = render(await page({ standard: "F-LE.A.1c", form: "review", view: "key" }));
+  const text = key.container.querySelector("article")!.textContent;
+  expect(text).toContain("The camera task assumes a fixed yearly factor.");
+  expect(text).toContain("Use the tank comparison");
+});
+
 it("shows each course reference on its own teacher page with the original question and limits", async () => {
   const data = JSON.parse(
     readFileSync("../../outputs/hs-curriculum-review.html", "utf8")

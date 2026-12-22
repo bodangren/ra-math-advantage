@@ -131,7 +131,7 @@ Problems 39-70 include:
 ## Review Notes
 
 Images in the source:
-* Problem 27: Ladder diagram against a wall.
+* Problem 28 shows a ladder against a wall.
 * Problem 30: Box formed by cutting 3-inch squares from corners.
 * Problems 31-34: Four parabola graphs for writing equations.
 * Problem 62: Rectangle with perimeter expression.
