@@ -12,7 +12,7 @@ A student can complete the square correctly and still omit the imaginary unit. T
 
 The [student practice guide](#student-practice-for-every-prerequisite-on-21-december) and [IM3 checks](#im3-module-5-on-22-december) cover 92 prerequisite links within courses and 38 that start in a prior course. The [inverse check](#im3-inverse-functions-on-21-december) uses the new IM2 composition placement. The [IM1 proof revision](#im1-proof-lessons-and-period-counts-on-20-december) supplies missing givens. Use the [teacher guide](#teacher-guide-to-the-38-cross-course-prerequisites) to distinguish checks from approved requirements. The student checks do not change graph status.
 
-The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `92fc42b` has 1,010 skills, 1,224 skill placements and 3,634 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
+The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `aee9493` has 1,011 skills, 1,228 skill placements and 3,636 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
 ### January 1 readiness on 22 December
 
@@ -44,9 +44,35 @@ Use the [combined objective worksheets](#independent-work-for-combined-objective
 
 **Grading in January.** The server scores supported answers. Teachers use rubrics for work that requires judgment. The [artificial intelligence (AI) grading plan](../../archive/openrouter-sdk-ai-layer_20261114/spec.md#follow-up-work) requires a later evaluation with real work that teachers have scored. No AI score changes student mastery in these four courses.
 
+### School release on 22 December
+
+The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) covers IM3 first and AP Precalculus second. IM1 and IM2 still require separate imports. The workspace has four separate apps. It lacks the unified `apps/math` release target. The [deployment runbook](../math-pilot-fastlane_20261126/deploy-runbook.md) still lists the production backend, Worker and domain as pending. Each current app requests Google Fonts. The pilot requires local or system fonts.
+
+Use the release tracks for deployment. Check sign-in, enrollment, assignments and the teacher gradebook on the school domain. Confirm that an IM3 Lesson 1.1 score survives a reload. Rehearse with 40 test accounts on one network. Verify export and deletion with test records. Get school data terms and Daniel's class approval before real students participate. The local checks below do not establish school readiness.
+
+### IM3 error checks on 22 December
+
+The [lesson grader](../../../apps/integrated-math-3/curriculum/lesson-4-4-revised.ts) accepts the tested inequalities, intervals and set notation in Examples 1 and 2. The Guided domain field still requires the simplified bound. A teacher must check answers such as `x ≥ 8/6` for `x ≥ 4/3`. The output field accepts `y=2` and rejects `x=2`. The [student review](../../../apps/integrated-math-3/convex/lib/lesson_review.ts) adds 17 checks across three withdrawn exercises. The existing probability exercise has four. A correct retry does not restore mastery credit.
+
+| Task | What to check |
+|---|---|
+| 4.4-1, 4.4-2 and 4.4-6 | Use [algebraic domain and range](../../../outputs/hs-curriculum-review.html#prerequisites-1011) for the square root rule. Check the graph separately. |
+| 4.4-3 | Check [physical time and distance limits](../../../outputs/hs-curriculum-review.html#shared-638). Ask for the units and endpoints. |
+| 6.4-7 | Check the [regression](../../../outputs/hs-curriculum-review.html#prerequisites-971). Ask for a model through two points separately. |
+| 7.4-5 | Check [hole coordinates](../../../outputs/hs-curriculum-review.html#prerequisites-993). Ask for a case with a remaining denominator factor. |
+| 9.3-4 | Check the [motion model](../../../outputs/hs-curriculum-review.html#prerequisites-845). Check how the distance changes after the start. Check the period and graph. Keep the hold. |
+
+For a student who needs help with notation, use IM2 Lesson 8.1, Examples 6 and 7. The graph places row 636 there. Check the earlier examples before moving the broader row 637 from Lesson 8.2. For regression, check the fit on all observations. Substitution into a known rule cannot verify that operation.
+
+**Coverage.** Seven optional links bring the total to 280. The 130 prerequisites stay the same. A partial score can open a worksheet on 90 of the 201 assigned exercises. These cover 49 target skills. For the other exercises, check the marked field and use the lesson question. A missed step suggests a question. It does not prove that an earlier skill is weak.
+
+**Local verification.** The signed-in test student corrected four errors. The teacher saw 9/10 with the domain error and 10/10 on the retry. The export omitted the three withdrawn exercises before and after correction. The report opened row 1011 at widths of 390 and 1,280 pixels. The IM3 tests passed 8,501 checks. Two algebraic equivalence tests and three viewport tests did not run. The graph passed 75 tests. The decisions for 1,010 prior skills stayed the same with empty and full evidence and after success and failure.
+
+The [report tests](./hs-report.test.mjs) caught a duplicate F-TF.B.5 entry. Lessons 9.3 and 9.4 use the same modeling skill. Both placements now refer to one course record in the standards and MAP Growth views. All 106 checks passed after correction. Formatting, lint, type checks, builds and Measure Doctor passed in the isolated copy. All 53 student copies in the print check fit on one A4 page each. The print view hid the teacher keys.
+
 ### IM3 Module 9 graph on 22 December
 
-The [candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) adds eight draft skills, ten placements for existing skills and 23 optional checks. The 130 prerequisites stay the same. The [report](../../../outputs/hs-curriculum-review.html) now covers 273 optional supports. All 16 held exercises in this module have links to separate checks. Keep the [credit decisions](./im3-independent-mastery-audit.md#module-9-review-on-22-december) until review.
+The [candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) adds eight draft skills, ten placements for existing skills and 23 optional checks. The 130 prerequisites stay the same. The [report](../../../outputs/hs-curriculum-review.html) covered 273 optional supports after the Module 9 review. All 16 held exercises in this module have links to separate checks. Keep the [credit decisions](./im3-independent-mastery-audit.md#module-9-review-on-22-december) until review.
 
 | Lesson | Check after an error | Limit on credit |
 |---|---|---|
@@ -60,7 +86,7 @@ The [candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261
 
 **Local verification.** The signed-in teacher exported the codes for a reciprocal error, a reference angle error and a tangent error. At widths of 390 and 1,280 pixels the report opened 725, 1005 and 911 respectively. All five student retries earned full points. No held task entered the standards export. The graph passed 73 tests and the structure check. Two runs gave identical files. Readiness and credit decisions matched for the 1,002 earlier skills in the test cases.
 
-All 106 [teacher report tests](./hs-report.test.mjs) passed. They covered all 177 MAP course references. All 103 student copies in the print check fit one A4 page each. The print view hid the keys after the teacher opened them. Formatting, lint, type checks, the build and Measure checks passed. A partial score can open a prerequisite worksheet on 87 of the 201 assigned IM3 exercises. These exercises cover 48 target skills. The report also uses the specific error codes to suggest individual checks. Check the student's method before using one. Missing evidence gives no basis for a failure or a transfer. The school still needs to verify the editions and both account roles.
+All 106 [teacher report tests](./hs-report.test.mjs) passed. They covered all 177 MAP course references. All 103 student copies in the print check fit one A4 page each. The print view hid the keys after the teacher opened them. Formatting, lint, type checks, the build and Measure checks passed. At this stage, a partial score could open a prerequisite worksheet on 87 of the 201 assigned IM3 exercises. These exercises covered 48 target skills. The report also uses the specific error codes to suggest individual checks. Check the student's method before using one. Missing evidence gives no basis for a failure or a transfer. The school still needs to verify the editions and both account roles.
 
 ### IM3 Module 9 grading on 22 December
 
@@ -371,16 +397,16 @@ All 95 [teacher report tests](./hs-report.test.mjs) passed. They included the re
 
 **Example.** For F-IF.B.4, compare IM1 Lesson 3.5 with IM2 Lesson 8.2. IM1 links [skill 39](../../../outputs/hs-curriculum-review.html#shared-39) directly to the standard. In IM2, this skill covers only part of the standard. Check the intervals of increase, decrease and constant value. Check line symmetry separately. Missing evidence gives no reason to repeat a course.
 
-**Coverage.** Each row counts distinct skills with a standard link in that course. A shared skill occurs in two courses. Of the 101 shared skills, 20 have a direct lesson placement in both courses. A placement identifies curriculum coverage. It gives no student credit.
+**Coverage.** Each row counts distinct skills with a standard link in that course. A shared skill occurs in two courses. Of the 103 shared skills, 20 have a direct lesson placement in both courses. A placement identifies curriculum coverage. It gives no student credit.
 
 | Course | Skills with a standard link | Entry worksheet available | Skill reference only |
 |---|---:|---:|---:|
 | IM1 | 500 | 137 | 363 |
-| IM2 | 245 | 80 | 165 |
-| IM3 | 228 | 167 | 61 |
+| IM2 | 245 | 82 | 163 |
+| IM3 | 231 | 171 | 60 |
 | AP Precalculus | 103 | 83 | 20 |
 
-The entry view links to worksheets for 366 distinct skills. It adds no decisions to the student record or to the MAP Growth comparison. A teacher must check independent work.
+The entry view links to worksheets for 370 distinct skills. It adds no decisions to the student record or to the MAP Growth comparison. A teacher must check independent work.
 
 **Check the dates**
 
@@ -412,7 +438,7 @@ The four withdrawn links remain inactive. The new questions ask for the missing 
 
 An earlier 2/2 on Lesson 8.2 Example 1 shows both calculations. The revised exercise has four parts. The new question gives 26 successes in 120 trials with a fair die. The observed rate exceeds the model by five percentage points. Check both the direction and the difference. On the confirmation question, the direction changes.
 
-The [teacher view](../../../apps/integrated-math-3/components/teacher/SubmissionReviewPanel.tsx) uses the exercise number only after the server checks the current activity and the recorded parts. The link opens a question. It changes no grades, standards, mastery decisions, prerequisite links or placement. Students receive no teacher links. The revised four-part probability task gives feedback on missed steps. The other withdrawn tasks have teacher checks only. None of the withdrawals can change mastery.
+The [teacher view](../../../apps/integrated-math-3/components/teacher/SubmissionReviewPanel.tsx) uses the exercise number only after the server checks the current activity and the recorded parts. The link opens a question. It changes no grades, standards, mastery decisions, prerequisite links or placement. Students receive no teacher links. All four withdrawn tasks give students a question for each missed step. None of the withdrawals can change mastery.
 
 **Find an exercise in the [teacher report](../../../outputs/hs-curriculum-review.html)**
 
@@ -539,7 +565,7 @@ All 85 [report tests](./hs-report.test.mjs) passed. Chrome checked the 33 forms 
 
 **Coverage.** The 201 assigned tasks have 1,636 scored parts. Some parts share a question. The report has 1,528 combinations of tasks and checks. Of the 201 tasks, 199 have at least one check that links to an earlier lesson. Of these, 190 have a check in IM1 or IM2. The links cover 113 lessons. IM3 Lesson 8.4 Example 5 introduces the empirical rule. Lesson 9.7 Example 3 checks the principal angle. Both use the current lesson.
 
-**Which questions have a lesson link?** The report links 625 checks to IM1, 396 to IM2 and 232 to earlier IM3 lessons. It keeps 212 checks on the current step. The other 63 checks cover entry skills. A task can have more than one type of check. Separate worksheets cover 56 assignments. Keep 84 other tasks on hold for mastery. Keep four tasks withdrawn.
+**Which questions have a lesson link?** The report links 625 checks to IM1, 396 to IM2 and 232 to earlier IM3 lessons. It keeps 212 checks on the current step. The other 63 checks cover entry skills. A task can have more than one type of check. Separate worksheets cover 90 assignments. Keep 84 other tasks on hold for mastery. Keep four tasks withdrawn.
 
 **Question review.** A review of 256 written question pairs found 26 that needed changes. In 17 pairs, the practice question gave away part of the return answer. Nine other pairs needed clearer conditions or boundaries. For example, Lesson 4.4 Example 4 now includes the solid vertical ray at x = 1 for y ≤ −2.
 
@@ -1066,7 +1092,7 @@ The tests covered all 57 written recommendations and the three choices for Topic
 
 - If a student writes an incorrect price or sales expression in Lesson 1.1 Example 3, use [IM1 Lesson 1.2](../../../apps/integrated-math-1/curriculum/modules/module-1-lesson-2) to check the expression first.
 - In Lesson 1.6 Example 1, the student can find both roots and count only one valid time. Check the domain in [IM1 Lesson 3.2](../../../apps/integrated-math-1/curriculum/modules/module-3-lesson-2). Keep the points for the algebra. Then ask the student to solve the new problem on paper.
-- The 201 assigned tasks keep their existing links. Of these tasks, 29 have interactive review and 172 have written review. The 84 held tasks give no mastery credit. Four withdrawn tasks remain excluded. The [field tests](../../../apps/integrated-math-3/__tests__/convex/independent-step-check.test.ts) cover 1,804 scored parts on all 256 written reviews.
+- The 201 assigned tasks keep their existing links. Of these tasks, 29 have interactive review and 172 have written review. The 84 held tasks give no mastery credit. Four withdrawn tasks remain outside mastery. The [field tests](../../../apps/integrated-math-3/__tests__/convex/independent-step-check.test.ts) cover 1,804 scored parts on those 256 written reviews. The four withdrawn tasks add 21 scored parts with separate checks.
 
 **Saved work.** A retry with the same request key could return the earlier grade after a student changed the order of table cells or plotted points. Lesson practice now rejects these changes. An identical retry returns the saved result. The [submission tests](../../../apps/integrated-math-3/__tests__/convex/staged-long-division-mastery.test.ts) verify one stored submission and one scheduled job.
 
@@ -1327,14 +1353,14 @@ The full IM3 run passed 8,222 tests in 669 files. Two algebraic equivalence test
 
 ### Shared skills on 22 December
 
-Use **Shared skills** in the [teacher report](../../../outputs/hs-curriculum-review.html#shared-39) to check work across courses. The candidate has 101 skills that appear in two courses. Only 20 have a direct placement in both courses. At least one course has a more limited role for each of the other 71 skills. A placement describes the curriculum. Check the actual work before you recommend acceleration.
+Use **Shared skills** in the [teacher report](../../../outputs/hs-curriculum-review.html#shared-39) to check work across courses. The candidate has 103 skills that appear in two courses. Only 20 have a direct placement in both courses. At least one course has a more limited role for each of the other 83 skills. A placement describes the curriculum. Check the actual work before you recommend acceleration.
 
 | Courses | Shared skills |
 |---|---:|
 | Integrated Math 1 and Integrated Math 2 | 18 |
 | Integrated Math 1 and Integrated Math 3 | 28 |
 | Integrated Math 1 and AP Precalculus | 2 |
-| Integrated Math 2 and Integrated Math 3 | 24 |
+| Integrated Math 2 and Integrated Math 3 | 26 |
 | Integrated Math 2 and AP Precalculus | 1 |
 | Integrated Math 3 and AP Precalculus | 28 |
 
@@ -1345,7 +1371,7 @@ Use **Shared skills** in the [teacher report](../../../outputs/hs-curriculum-rev
 
 **Example.** In [skill 39](../../../outputs/hs-curriculum-review.html#shared-39), Integrated Math 1 Lesson 3.5 covers symmetry and intervals of change. Integrated Math 2 Lesson 8.2 uses part of this skill. Ask the student to identify the line of symmetry and justify the intervals separately. Correct intervals alone cannot confirm symmetry.
 
-**Coverage.** The 226 placements include 99 direct placements, 66 partial operations and 49 supporting steps. The other 12 cover reverse operations, another method, another topic or missing objective references. The 101 shared skills have 303 distinct questions with teacher keys.
+**Coverage.** The 231 placements include 99 direct placements, 66 partial operations and 51 supporting steps. The other 15 cover reverse operations, another method, another topic or missing objective references. The 103 shared skills have 309 distinct questions with teacher keys.
 
 **Local verification.** The tests initially found no shared worksheets and no link from Integrated Math 3 errors or AP teacher recommendations. They also detected the first course name on a shared worksheet. The corrected report passed all 60 [tests](./hs-report.test.mjs). All 231 shared student copies printed on one A4 page each. They omitted the teacher key and diagnostic advice. The checks covered all 77 lesson histories, 378 Integrated Math 1 and 2 question choices, 201 Integrated Math 3 assignments and 57 AP recommendation paths.
 
@@ -2336,7 +2362,7 @@ If the student misses the radicand, check i² first. If the student gives −1, 
 
 For an IM3 [evidence review](#im3-standards-review-on-20-december), open a link under **Check related skills and shared work**. Each opens a lesson or worksheet in a new tab. The link contains only the lesson or skill code. Choose a possible weakness after you inspect the work. The report uses the latest imported attempt for each task in the current period. It hides the link after a full score. It keeps the teacher decisions in the first tab. Older rows can omit the check codes. The report cannot diagnose an error from a total score.
 
-All 201 assigned tasks support [checks for missed parts](#im3-checks-from-scored-work-on-22-december). Of these, 56 also have a worksheet for a [related skill check](#optional-skill-checks-on-22-december). The worksheets cover 31 assigned target skills. In Lesson 1.5 Example 8, compare the IM2 constant check on row 708 with the IM3 imaginary unit check on row 750. Both lead to row 755. On other worksheets, check the status before use. A draft relationship cannot restrict access or award credit. To print a copy, select **Print student copy**. Use **Show teacher key** after the student responds.
+All 201 assigned tasks support [checks for missed parts](#im3-checks-from-scored-work-on-22-december). Of these, 90 also have a worksheet for a [related skill check](#optional-skill-checks-on-22-december). The worksheets cover 49 assigned target skills. In Lesson 1.5 Example 8, compare the IM2 constant check on row 708 with the IM3 imaginary unit check on row 750. Both lead to row 755. On other worksheets, check the status before use. A draft relationship cannot restrict access or award credit. To print a copy, select **Print student copy**. Use **Show teacher key** after the student responds.
 
 ### Classroom assessments on 20 December
 

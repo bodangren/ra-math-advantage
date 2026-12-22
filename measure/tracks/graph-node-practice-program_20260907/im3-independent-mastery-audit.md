@@ -35,7 +35,7 @@ The [candidate review](./hs-curricular-coherence-review.md#im3-module-9-graph-on
 
 Reveal p. 418 and Word exercises 4, 9 and 22 distinguish a directed drawing (974) from coterminal measures (1003). Reveal p. 420 and Word exercises 36, 50 and 53 distinguish angle conversion (975) from arc length (1004). A student can find the clock angle as a fraction of a turn. Converting from degrees is optional.
 
-Check the [period](../../../outputs/hs-curriculum-review.html#prerequisites-1006) in 9.3-3. Check the [angle reduction and value](../../../outputs/hs-curriculum-review.html#prerequisites-1007) in 9.3-5. For 9.3-4, the periodic evaluation question checks one part only. Use a new [sinusoidal model](../../../outputs/hs-curriculum-review.html#prerequisites-845) to check the starting height, rule and graph.
+Check the [period](../../../outputs/hs-curriculum-review.html#prerequisites-1006) in 9.3-3. Check the [angle reduction and value](../../../outputs/hs-curriculum-review.html#prerequisites-1007) in 9.3-5. For 9.3-4, use the motion model placement in row 845. Periodic evaluation checks one part only. Use a new [sinusoidal model](../../../outputs/hs-curriculum-review.html#prerequisites-845) to check the starting height, rule and graph.
 
 ## Module 8 review on 22 December
 
@@ -53,9 +53,11 @@ The [candidate review](./hs-curricular-coherence-review.md#im3-module-6-on-22-de
 
 The 30 examples retain 18 assignments, 11 holds and one withdrawal. Check graph intersections in 6.3-2 and 6.3-6 separately from the algebra. The 6.5 grader now accepts exact logarithmic rates in the later steps. A rate error and a comparison error lead to different questions. The assignment table below records the original credit decisions.
 
-## Graph changes still open
+## Lesson 4.4 credit on 22 December
 
-- Add a narrow square-root domain and range skill for 4-4 Example 1. Reveal p. 184 and Word exercise 6 require algebraic domain and range. The graph construction starts in Example 2.
+Use [row 1011](../../../outputs/hs-curriculum-review.html#prerequisites-1011) for the algebraic domain and range in Example 1. Reveal p. 184 and Word exercise 6 do not require a graph. Check graph construction in Example 2. Use [row 638](../../../outputs/hs-curriculum-review.html#shared-638) to check physical restrictions in Example 3. The graph skill remains withdrawn for Example 1.
+
+All four withdrawn exercises give [feedback on scored errors](./hs-curricular-coherence-review.md#im3-error-checks-on-22-december). A correct retry gives practice points only.
 
 ## All example decisions
 
@@ -177,7 +179,7 @@ The 30 examples retain 18 assignments, 11 holds and one withdrawal. Check graph 
 | 4.3-4 | Hold | 178 | 19 and 20 | Only exponent-to-radical direction. The placed skill says convert between the two forms. |
 | 4.3-5 | `math.us-hs.skill.simplify-expressions-involving-radicals-and-rational-exponen` | 178 | 23 and 26 | Reciprocal, radical form, evaluated root, and exact fractional answer. |
 | 4.3-6 | `math.us-hs.skill.simplify-expressions-involving-radicals-and-rational-exponen` | 178 | 27–30 | Sum rational exponents, remove the negative fractional denominator power and restrict domains. The canonical scope covers exponent-law simplification. |
-| 4.4-1 | Withdrawn from `math.us-hs.skill.graph-and-analyze-square-root-functions` | 184 | 5 and 6 | Reveal p.184 specifies algebraic domain and range. Word #6 asks for no graph. No construction response exists. Generic equation domain/range nodes describe the action but lack a square-root-specific IM3 placement. |
+| 4.4-1 | Withdrawn from `math.us-hs.skill.graph-and-analyze-square-root-functions` | 184 | 5 and 6 | Reveal p.184 specifies algebraic domain and range. Word #6 asks for no graph. No construction response exists. Draft row 1011 checks the algebraic work only. |
 | 4.4-2 | `math.us-hs.skill.graph-and-analyze-square-root-functions` | 184 | 7 and 8 | Radical curve, table, plotted points, domain and range, reflection, and both shifts. |
 | 4.4-3 | `math.us-hs.skill.graph-and-analyze-square-root-functions` | 185 | 13 and Mixed exercise 4 (Reveal p. 192 exercise 40) | Model curve, table, three plotted points, domain, range, intercepts and long-term behavior. |
 | 4.4-4 | Hold | 186 | 16 and 18 | Region, boundary style and test point assess a radical inequality. A square-root function curve is one component. |
@@ -328,7 +330,7 @@ The 30 examples retain 18 assignments, 11 holds and one withdrawal. Check graph 
 | 9.3-1 | `math.us-hs.skill.find-values-of-trigonometric-functions-given-a-point-on-a-un` | 435 | 1 and 5 | Uses unit-circle coordinates to give sine and cosine. |
 | 9.3-2 | `math.us-hs.skill.find-values-of-trigonometric-functions-given-a-point-on-a-un` | 436 | 8 and 12 | Finds exact ratios at special angles. |
 | 9.3-3 | Hold | 437 | Adapted from 16 and 14 | Reads a period from consecutive maxima on a graph. It does not construct a model. |
-| 9.3-4 | Hold | 439 | 20 and 19 | Models periodic motion and graphs the result. The existing candidate targets evaluating values in periodic events. |
+| 9.3-4 | Hold | 439 | 20 and 19 | Models periodic motion and graphs the result. Draft placement 845 covers the model. Keep the hold for teacher review. |
 | 9.3-5 | Hold | 440–441 | 21 and 22 | Evaluates periodic expressions. No exact current periodicity skill. |
 | 9.4-1 | Hold | 445 | 1 and 4 | Reads amplitude, midline and period from a graph. It does not construct a curve. |
 | 9.4-2 | Hold | 446 | 5 and 10 | Finds amplitude and period from equations. The graph-analysis skill is broader. |

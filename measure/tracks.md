@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   The [IM3 error checks](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-error-checks-on-22-december) cover the four withdrawn exercises without mastery credit. The candidate has 1,011 skills. The pilot covers IM3 and AP Precalculus. Schedule the IM1 and IM2 imports for the four-course release.
    The [IM3 Module 9 graph review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-module-9-graph-on-22-december) links ten existing skills and adds eight draft skills. The candidate has 1,010 skills. Keep all 16 holds. Verify the school editions before transfer.
    The [IM3 Module 9 grading review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-module-9-grading-on-22-december) covers 38 examples. Teachers review nine written responses. Check the remaining skill links to AP Precalculus.
    The [IM3 Module 8 review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-module-8-on-22-december) covers all 25 examples. Check the direction and the difference between probabilities. The candidate has 1,002 skills. Verify the revised editions before school use.
