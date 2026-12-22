@@ -62,8 +62,18 @@ export default async function StudentEvidence({
     );
     return { ...row, checkpoint, time: reportTime(row.submittedAt), practiceTimes };
   });
+  const latest = new Map<string, { id: string; time: string; attemptNumber: number }>();
   const rows = submissions.flatMap(
-    ({ checkpoint, earlierWork, unverifiedCheckpoint, score, maxScore, time, practiceTimes }) => {
+    ({
+      id,
+      checkpoint,
+      earlierWork,
+      unverifiedCheckpoint,
+      score,
+      maxScore,
+      time,
+      practiceTimes,
+    }) => {
       if (
         !checkpoint ||
         earlierWork ||
@@ -81,6 +91,13 @@ export default async function StudentEvidence({
         attemptNumber < 1
       )
         return [];
+      const prior = latest.get(lessonSlug);
+      if (
+        !prior ||
+        time > prior.time ||
+        (time === prior.time && attemptNumber > prior.attemptNumber)
+      )
+        latest.set(lessonSlug, { id, time, attemptNumber });
       const cells = ["IM2", time, lessonSlug, attemptNumber, score];
       if (score === 0 && checkpoint.check) {
         // A student can have a saved general question from before specific checks existed.
@@ -245,6 +262,17 @@ export default async function StudentEvidence({
                     </>
                   )}
                 </>
+              )}
+              {s.checkpoint && latest.get(s.checkpoint.lessonSlug)?.id === s.id && (
+                <div className="mt-3 print:hidden">
+                  <Link
+                    className="inline-block py-2 font-medium underline"
+                    href={`/teacher/assessments?checkpoint=${s.checkpoint.lessonSlug}`}
+                  >
+                    Check independent work
+                  </Link>
+                  <p>On another day, ask the student to solve a new problem without help.</p>
+                </div>
               )}
               {s.independent && (
                 <>

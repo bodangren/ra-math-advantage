@@ -333,6 +333,12 @@ it("copies only dated, verified checkpoint results for one student and class", a
   expect(previous.getByText(/Earlier lesson revision 2/)).toBeVisible();
   expect(previous.getByText("Score: 1 / 1")).toBeVisible();
   expect(previous.queryByText("Common Core lesson codes")).toBeNull();
+  const link = screen.getByRole("link", { name: "Check independent work" });
+  expect(link).toHaveAttribute("href", "/teacher/assessments?checkpoint=module-1-lesson-1");
+  expect(link.closest("li")).toHaveTextContent("Repeated attempt on this checkpoint.");
+  expect(link.closest("li")).toHaveTextContent(/another day.*new problem without help/i);
+  link.focus();
+  expect(link).toHaveFocus();
   const rows = screen.getByRole("textbox", { name: "IM2 checkpoint rows" });
   expect(rows).toHaveAttribute("readonly");
   expect(rows).toHaveValue(
@@ -343,6 +349,53 @@ it("copies only dated, verified checkpoint results for one student and class", a
     /Review IM2 checkpoints/,
   );
   expect(screen.getByRole("link", { name: "Older answers" })).toBeVisible();
+});
+
+it("offers one lesson-only link for each current checkpoint and ignores invalid attempts", async () => {
+  const checkpoint = { lessonSlug: "module-12-lesson-5", attemptNumber: 1, standards: [] };
+  const miss = {
+    checkpoint,
+    submittedAt: 1000,
+    score: 0,
+    maxScore: 1,
+    answer: "3",
+  };
+  const invalid = { ...miss, checkpoint: { ...checkpoint, lessonSlug: "module-1-lesson-1" } };
+  fetchInternalQuery.mockResolvedValueOnce({
+    name: "Private name",
+    submissions: [
+      { ...invalid, earlierWork: true },
+      { ...invalid, earlierRevision: 1 },
+      { ...invalid, unverifiedCheckpoint: true },
+      { ...invalid, score: 2 },
+      { ...invalid, maxScore: 2 },
+      { ...invalid, submittedAt: -1 },
+      { ...invalid, checkpoint: { ...invalid.checkpoint, attemptNumber: 0 } },
+      { ...invalid, checkpoint: { ...checkpoint, lessonSlug: "module-1-lesson-1&view=key" } },
+      { ...miss, submittedAt: 950, checkpoint: { ...checkpoint, attemptNumber: 3 } },
+      miss,
+      { ...miss, checkpoint: { ...checkpoint, lessonSlug: "module-9-lesson-5" } },
+      {
+        ...miss,
+        answer: "9",
+        score: 1,
+        checkpoint: { ...checkpoint, attemptNumber: 2, retry: true },
+      },
+    ].map((row, i) => ({ ...row, id: "private-" + i })),
+  });
+  render(
+    await StudentEvidence({
+      params: Promise.resolve({ id: "private-student" }),
+      searchParams: Promise.resolve({ classId: "private-class", cursor: "private-cursor" }),
+    }),
+  );
+  const links = screen.getAllByRole("link", { name: "Check independent work" });
+  expect(links.map((link) => link.getAttribute("href"))).toEqual([
+    "/teacher/assessments?checkpoint=module-9-lesson-5",
+    "/teacher/assessments?checkpoint=module-12-lesson-5",
+  ]);
+  expect(links[0].closest("li")).toHaveTextContent("Score: 0 / 1");
+  expect(links[1].closest("li")).toHaveTextContent("Score: 1 / 1");
 });
 
 it("keeps pagination when the current page has no answers for this class", async () => {

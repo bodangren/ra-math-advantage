@@ -58,6 +58,9 @@ it("shows only the requested assignment and keeps assisted work with its origina
     "/curriculum/" + slug + "#practice",
   );
   expect(screen.getByText(checkpoint.prompt)).toBeVisible();
+  const check = screen.getByRole("link", { name: "Check independent work" });
+  expect(check).toHaveAttribute("href", "/teacher/assessments?checkpoint=" + slug);
+  expect(screen.getByText(/another day.*new problem without help/i)).toBeVisible();
   expect(screen.getByText("Main standard · F-IF.B.6")).toBeVisible();
   expect(screen.getByText("Supporting standard · F-IF.A.2")).toBeVisible();
   expect(screen.getByText(/does not establish mastery/)).toBeVisible();
@@ -108,6 +111,10 @@ it("keeps a new question separate from the earlier step without inventing help",
   });
   render(await ClassAnswers({ ...args, cursor: "more+/=&" }));
   expect(query).toHaveBeenLastCalledWith("class-answers", { ...args, cursor: "more+/=&" });
+  expect(screen.getByRole("link", { name: "Check independent work" })).toHaveAttribute(
+    "href",
+    "/teacher/assessments?checkpoint=module-1-lesson-1",
+  );
   expect(screen.getByText(lesson.review.retry.prompt)).toBeVisible();
   expect(screen.getAllByText("Correct.")).toHaveLength(2);
   expect(screen.queryByText(/gave a hint|after a hint|showed the solution/)).toBeNull();
@@ -123,7 +130,11 @@ it("lets the teacher continue to earlier attempts on an empty page", async () =>
   expect(screen.queryByRole("article")).toBeNull();
 });
 
-it.each([null, { ...saved, title: "Revised edition" }])(
+it.each([
+  null,
+  { ...saved, title: "Revised edition" },
+  { ...saved, slug: "module-3-lesson-3&view=key" },
+])(
   "withholds student answers and guidance when the assignment or edition is unavailable",
   async (data) => {
     query.mockResolvedValueOnce(data);

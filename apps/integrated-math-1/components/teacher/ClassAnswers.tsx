@@ -67,6 +67,13 @@ export async function ClassAnswers({
         <h3 className="font-display text-xl font-semibold">Checkpoint</h3>
         <p>{checkpoint.prompt}</p>
         <p>This practice earns no grade and does not establish mastery of a standard.</p>
+        <Link
+          href={`/teacher/assessments?checkpoint=${page.slug}`}
+          className="btn-secondary inline-block max-w-full"
+        >
+          Check independent work
+        </Link>
+        <p>On another day, ask the student to solve a new problem without help.</p>
         {page.standards.length > 0 && (
           <ul className="flex flex-wrap gap-2 text-sm">
             {page.standards.map(({ code, isPrimary }) => (
