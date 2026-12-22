@@ -175,10 +175,12 @@ function IndependentWork({ detail }: StudentCompetencyDetailGridProps) {
       </h3>
       <p className="text-sm text-muted-foreground">
         This page shows linked Independent tasks from up to 40 submissions, newest first. Dates use
-        Coordinated Universal Time (UTC). These reviewed links describe practice. Direct links
-        address the named standard. Component links address part of it. The (+) mark identifies
-        additional mathematics. Older records may lack information about help. Check written
-        explanations separately.
+        Coordinated Universal Time (UTC). The (+) mark identifies additional mathematics. Older
+        records may lack information about help. Check written explanations separately.
+      </p>
+      <p className="text-sm text-muted-foreground">
+        A direct skill link shows which standard the skill addresses. A component link covers part
+        of a standard. Neither link confirms lesson coverage or mastery of the full standard.
       </p>
       {choices.length > 0 && (
         <label className="block text-sm font-medium">
@@ -232,7 +234,7 @@ function IndependentWork({ detail }: StudentCompetencyDetailGridProps) {
                 {entry.standards.map(({ code, scope, plus }) => (
                   <p key={code} className="text-sm">
                     {strand(code)} · {code}
-                    {plus ? " (+)" : ""} · {scope === "direct" ? "Direct" : "Component"}
+                    {plus ? " (+)" : ""} · {scope === "direct" ? "Direct skill link" : "Component"}
                   </p>
                 ))}
                 {entry.writtenReview && <WrittenReview task={entry.writtenReview} teacher />}

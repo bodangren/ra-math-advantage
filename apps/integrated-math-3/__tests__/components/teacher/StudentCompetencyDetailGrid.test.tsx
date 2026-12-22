@@ -345,8 +345,11 @@ it("shows dated evidence even without a whole-standard score and filters by stra
   expect(screen.getByText(/IM2 Lesson 12.5/)).toBeVisible();
   expect(screen.getByText(/Find c so that x² − 10x \+ c/)).toBeVisible();
   expect(screen.getByText(/A-REI.B.4b · Component/)).toBeVisible();
-  expect(screen.getByText(/F-TF.B.6 \(\+\)/)).toBeVisible();
-  expect(screen.getByText(/N-CN.C.7 · Direct/)).toBeVisible();
+  expect(screen.getByText(/F-TF.B.6 \(\+\) · Direct skill link/)).toBeVisible();
+  expect(screen.getByText(/N-CN.C.7 · Direct skill link/)).toBeVisible();
+  expect(
+    screen.getByText(/Neither link confirms lesson coverage or mastery of the full standard/),
+  ).toBeVisible();
   expect(screen.getByRole("link", { name: "Older work" })).toHaveAttribute(
     "href",
     expect.stringContaining("cursor=older"),

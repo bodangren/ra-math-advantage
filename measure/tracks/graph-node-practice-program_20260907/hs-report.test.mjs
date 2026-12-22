@@ -921,6 +921,30 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
     assert.equal(await mastery(code), 0);
     assert.equal(await decide(code, "Current").inputValue(), "U");
   }
+  await evidence.fill([
+    ...taskRows("9.6-1", "2026-11-30T00:00:00.000Z"),
+    ...exercise("9.6-5"), ...exercise("4.5-1"), ...exercise("1.5-10"), ...exercise("8.4-2"),
+  ].join("\n"));
+  await inspect.click();
+  for (const code of ["F-BF.B.3", "N-RN.A.2", "S-MD.A.2"]) {
+    assert.match(await standard(code).innerText(), /Direct skill link · Limited lesson evidence · IM3 component only/);
+    assert.equal(await full(code, "Current").count(), 0);
+  }
+  assert.equal(await full("F-BF.B.3", "Earlier").count(), 1);
+  assert.doesNotMatch(await standard("A-SSE.B.3b").innerText(), /IM3 component only/);
+  assert.equal(await full("A-SSE.B.3b", "Current").count(), 0);
+  // A later change in lesson placement alone cannot promote component evidence.
+  const placement = await page.evaluate(() => {
+    const row = db.skills[849];
+    const old = row["All lessons and evidence status"];
+    row["All lessons and evidence status"] = old.replace("IM3.9.6 related_reverse_operation", "IM3.9.6 direct");
+    return old;
+  });
+  await evidence.fill(exercise("9.6-5").join("\n"));
+  await inspect.click();
+  assert.equal(await full("F-BF.B.3", "Current").count(), 0);
+  assert.match(await standard("F-BF.B.3").innerText(), /IM3 component only/);
+  await page.evaluate(old => { db.skills[849]["All lessons and evidence status"] = old; }, placement);
   await evidence.fill([...exercise("5.3-3"), ...exercise("5.3-2")].join("\n"));
   await inspect.click();
   for (const code of ["F-LE.A.2", "F-IF.C.7e"]) {
@@ -932,6 +956,9 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   await evidence.fill(fixtureAll.join("\n"));
   await inspect.click();
   assert.match(await message.innerText(), /201 tasks · 201 attempts · 289 standard links/);
+  const labels = await list.locator("[data-im3-code] li").allTextContents();
+  assert.equal(labels.filter(text => text.endsWith("Direct skill and lesson")).length, 72);
+  assert.equal(labels.filter(text => text.endsWith("IM3 component only")).length, 20);
   assert.equal(await list.locator("[data-im3-code]").count(), 66);
   const checkedCodes = await list
     .getByRole("checkbox")
@@ -4928,4 +4955,65 @@ test("keep IM3 Module 5 method checks separate from the assigned skill", async (
     assert.match(question, /both R² values on (distance|the mass scale|the intensity scale)/i);
     assert.match(fit, /log/i);
   }
+});
+
+test("reconcile all MAP rows with course links and keep partial IM3 tasks separate", () => {
+  const data = JSON.parse(
+    readFileSync(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url), "utf8")
+      .split('<script id="data" type="application/json">')[1]
+      .split("</script>")[0],
+  );
+  const ids = (text) => text.split(" | ").filter(Boolean);
+  const courses = ["IM1", "IM2", "IM3", "APPC"];
+  for (const entry of data.map) {
+    const course = entry.Course;
+    const code = entry["Common Core"];
+    const standard = data.standards.find(r => r["Common Core"] === code);
+    const direct = ids(standard[course + " direct rows"]);
+    const component = ids(standard[course + " component rows"]);
+    const index = courses.indexOf(course);
+    const links = c => ids(standard[c + " direct rows"]);
+    const earlier = new Set(courses.slice(0, index).flatMap(links).filter(id => !direct.includes(id)));
+    const later = new Set(courses.slice(index + 1).flatMap(links)
+      .filter(id => !direct.includes(id) && !earlier.has(id)));
+    const label = course + " " + code;
+    assert.deepEqual(ids(entry["Direct skill rows"]), direct, label);
+    assert.deepEqual(ids(entry["Component rows"]), component, label);
+    assert.deepEqual(new Set(ids(entry["Earlier direct rows"])), earlier, label);
+    assert.deepEqual(new Set(ids(entry["Later direct rows"])), later, label);
+    assert.equal(new Set([...direct, ...component]).size, direct.length + component.length, label);
+    if (!data.summary.some(([c, area]) => c === course && area === entry["MAP area candidate"])) continue;
+    for (const id of [...direct, ...component]) {
+      const tag = data.skills[Number(id) - 1][course + " MAP area candidate"];
+      const [, primary, sequence, scope] = tag.split(" / ");
+      assert.equal(sequence, "in sequence", label + " " + id);
+      if (primary === code)
+        assert.equal(scope, direct.includes(id) ? "direct" : "component", label + " " + id);
+    }
+  }
+  for (const [course, area, total, direct, verify, partial, missing, codes] of data.summary) {
+    const rows = data.map.filter(r => r.Course === course && r["MAP area candidate"] === area);
+    const count = name => rows.filter(r => r["Course decision"] === name).length;
+    assert.deepEqual([total, direct, verify, partial, missing], [rows.length,
+      count("Direct skill and objective"), count("Check objective match"), count("Component only"),
+      count("No exact link") + count("Worked only")], course + " " + area);
+    assert.deepEqual(codes, rows.filter(r => !r["Direct skill rows"] && !r["Component rows"]).map(r => r["Common Core"]));
+  }
+  for (const [id, code, course, lesson] of [
+    [589, "F-TF.A.1", "IM2", "IM3.9.1"],
+    [676, "N-RN.A.2", "IM2", "IM3.4.5"],
+    [850, "F-BF.B.3", "APPC", "IM3.9.6"],
+  ]) {
+    const standard = data.standards.find(r => r["Common Core"] === code);
+    assert.ok(ids(standard[course + " direct rows"]).includes(String(id)));
+    assert.ok(ids(standard["IM3 component rows"]).includes(String(id)));
+    assert.ok(!ids(standard["IM3 direct rows"]).includes(String(id)));
+    const row = data.lessons.find(r => r.Lesson === lesson);
+    assert.ok(ids(row["Component high school codes"]).includes(code));
+    assert.equal(ids(row["Direct high school codes"]).includes(code), id === 850);
+  }
+  const radian = data.map.find(r => r.Course === "IM3" && r["Common Core"] === "F-TF.A.1");
+  assert.equal(radian["Course decision"], "Component only");
+  assert.match(radian["Follow-up"], /unit circle/);
+  assert.equal(data.standards.find(r => r["Common Core"] === "A-SSE.B.3b")["IM3 direct rows"], "711");
 });
