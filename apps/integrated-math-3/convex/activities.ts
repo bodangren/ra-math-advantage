@@ -1,5 +1,10 @@
 import { reviewChecks } from "../lib/activities/lesson-review";
-import { currentLessonPractice, lessonReview } from "./lib/lesson_review";
+import {
+  currentLessonPractice,
+  lessonComparison,
+  lessonReview,
+  type PracticeAttempt,
+} from "./lib/lesson_review";
 import {
   internalMutation,
   internalQuery,
@@ -2502,12 +2507,7 @@ async function legacySubmitActivityHandler(ctx: MutationCtx, args: LegacySubmiss
     }
     const receipt =
       activity.componentKey === LESSON11_COMPONENT
-        ? lessonPracticeReceipt(
-            currentLessonPractice(activity) ? activity.stableActivityId : undefined,
-            existingSubmission.submissionData,
-            existingSubmission.score,
-            existingSubmission.maxScore,
-          )
+        ? await lessonPracticeReceipt(ctx, activity, existingSubmission)
         : null;
     return {
       ...(receipt ? { receipt } : {}),
@@ -2563,7 +2563,7 @@ async function legacySubmitActivityHandler(ctx: MutationCtx, args: LegacySubmiss
     attemptNumber: serverAttemptOrdinal,
   };
 
-  const submissionId = await ctx.db.insert("activity_submissions", {
+  const submission = {
     userId: args.userId,
     activityId: args.activityId,
     submissionData: storedSubmissionData,
@@ -2584,7 +2584,8 @@ async function legacySubmitActivityHandler(ctx: MutationCtx, args: LegacySubmiss
     submittedAt: now,
     createdAt: now,
     updatedAt: now,
-  });
+  } satisfies Omit<Doc<"activity_submissions">, "_id" | "_creationTime">;
+  const submissionId = await ctx.db.insert("activity_submissions", submission);
 
   // The graph and domain and range examples require separate teacher confirmation.
   if (isIm3WorkedSource && !isIm3DomainRangeWorkedActivity) {
@@ -2652,12 +2653,7 @@ async function legacySubmitActivityHandler(ctx: MutationCtx, args: LegacySubmiss
 
   const receipt =
     activity.componentKey === LESSON11_COMPONENT
-      ? lessonPracticeReceipt(
-          activity.stableActivityId,
-          storedSubmissionData,
-          graded.score,
-          graded.maxScore,
-        )
+      ? await lessonPracticeReceipt(ctx, activity, submission)
       : null;
   return {
     ...(receipt ? { receipt } : {}),
@@ -2818,8 +2814,7 @@ const writtenStepCheck = v.object({
 const reviewStep = v.union(
   ...(Object.keys(reviewChecks) as (keyof typeof reviewChecks)[]).map((key) => v.literal(key)),
 );
-const lessonPracticeReceiptValidator = v.object({
-  readOnly: v.optional(v.literal(true)),
+const lessonReviewFields = {
   writtenReview: v.optional(
     v.object({
       check: v.optional(writtenStepCheck),
@@ -2836,23 +2831,48 @@ const lessonPracticeReceiptValidator = v.object({
   ),
   review: v.optional(reviewStep),
   otherReviews: v.optional(v.array(reviewStep)),
-  answers: v.record(v.string(), v.any()),
   parts: v.array(v.object({ partId: v.string(), isCorrect: v.boolean() })),
+};
+const lessonPracticeReceiptValidator = v.object({
+  ...lessonReviewFields,
+  readOnly: v.optional(v.literal(true)),
+  comparison: v.optional(
+    v.object({
+      attempt: v.number(),
+      firstScore: v.number(),
+      currentScore: v.number(),
+      maxScore: v.number(),
+      parts: v.array(
+        v.object({
+          partId: v.string(),
+          label: v.string(),
+          firstCorrect: v.boolean(),
+          currentCorrect: v.boolean(),
+          firstAnswer: v.string(),
+          currentAnswer: v.string(),
+        }),
+      ),
+    }),
+  ),
+  followUp: v.optional(v.object(lessonReviewFields)),
+  answers: v.record(v.string(), v.any()),
   score: v.number(),
   maxScore: v.number(),
 });
 
-function lessonPracticeReceipt(
-  stableActivityId: string | undefined,
-  submissionData: Doc<"activity_submissions">["submissionData"],
-  score: number | undefined,
-  maxScore: number | undefined,
+async function lessonPracticeReceipt(
+  ctx: QueryCtx,
+  activity: Doc<"activities">,
+  row: PracticeAttempt,
 ) {
+  const { submissionData, score, maxScore } = row;
+  const stableActivityId = currentLessonPractice(activity) ? activity.stableActivityId : undefined;
   if (submissionData.status !== "graded" || score === undefined || maxScore === undefined)
     return null;
   const review = lessonReview(stableActivityId, submissionData, score, maxScore);
   return {
     ...review,
+    ...(await lessonComparison(ctx, activity, row)),
     ...(!stableActivityId ? { readOnly: true as const } : {}),
     answers: submissionData.answers,
     parts: submissionData.parts.flatMap(({ partId, isCorrect }) =>
@@ -2877,12 +2897,7 @@ export const getLessonPracticeReceipt = internalQuery({
       .order("desc")
       .first();
     if (!row) return null;
-    return lessonPracticeReceipt(
-      currentLessonPractice(activity) ? activity.stableActivityId : undefined,
-      row.submissionData,
-      row.score,
-      row.maxScore,
-    );
+    return lessonPracticeReceipt(ctx, activity, row);
   },
 });
 

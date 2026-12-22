@@ -18,6 +18,7 @@ import { graphSteps } from "../../lib/activities/graph-review";
 import { polynomialSteps } from "../../lib/activities/polynomial-review";
 import { rationalSteps } from "../../lib/activities/rational-review";
 import { AUTHORED_LESSON_EXAMPLES } from "../../lib/activities/server-grading";
+import type { QueryCtx } from "../_generated/server";
 import type { Doc } from "../_generated/dataModel";
 
 import type { LessonPracticeReceipt } from "../../lib/activities/submission";
@@ -201,6 +202,126 @@ export function consistentLessonGrade(
         JSON.stringify(p.rawAnswer) === JSON.stringify(data.answers[p.partId]),
     )
   );
+}
+
+export type PracticeAttempt = Pick<
+  Doc<"activity_submissions">,
+  "userId" | "activityId" | "submissionData" | "score" | "maxScore" | "attemptOrdinal" | "gradedAt"
+>;
+
+export function validIndependentScore(row: PracticeAttempt) {
+  const { submissionData: data, score, maxScore, attemptOrdinal, gradedAt } = row;
+  return (
+    data.activityId === row.activityId &&
+    attemptOrdinal !== undefined &&
+    Number.isSafeInteger(attemptOrdinal) &&
+    attemptOrdinal > 0 &&
+    data.attemptNumber === attemptOrdinal &&
+    gradedAt !== undefined &&
+    Number.isFinite(gradedAt) &&
+    gradedAt >= 0 &&
+    gradedAt <= 8640000000000000 &&
+    consistentLessonGrade(data, score, maxScore) &&
+    data.parts.every((p) =>
+      typeof p.rawAnswer === "string"
+        ? p.rawAnswer.trim().length > 0
+        : Array.isArray(p.rawAnswer)
+          ? p.rawAnswer.length > 0
+          : typeof p.rawAnswer === "number" && Number.isFinite(p.rawAnswer),
+    )
+  );
+}
+
+function answerText(value: unknown) {
+  if (!Array.isArray(value)) return String(value);
+  // answered() has checked each table entry or point.
+  return value
+    .map((entry) => (typeof entry === "object" ? `(${entry.x}, ${entry.y})` : String(entry)))
+    .join(", ");
+}
+
+// Compare the two recorded marks. A correction of the same problem gives
+// no new mastery evidence. Never reconstruct missing marks from today's key.
+export async function lessonComparison(
+  ctx: QueryCtx,
+  activity: Doc<"activities">,
+  row: PracticeAttempt,
+) {
+  const { attemptOrdinal: attempt, score: currentScore, maxScore, gradedAt } = row;
+  if (
+    attempt === undefined ||
+    attempt < 2 ||
+    currentScore === undefined ||
+    maxScore === undefined ||
+    gradedAt === undefined ||
+    row.activityId !== activity._id ||
+    !activity.stableActivityId?.endsWith(".independent") ||
+    !validIndependentScore(row)
+  )
+    return;
+  const practice = currentLessonPractice(activity);
+  if (!practice) return;
+  const [first, duplicate] = await ctx.db
+    .query("activity_submissions")
+    .withIndex("by_user_activity_attempt_ordinal", (q) =>
+      q.eq("userId", row.userId).eq("activityId", row.activityId).eq("attemptOrdinal", 1),
+    )
+    .take(2);
+  if (
+    !first ||
+    duplicate ||
+    first.score === undefined ||
+    first.maxScore !== maxScore ||
+    first.gradedAt === undefined ||
+    first.gradedAt > gradedAt ||
+    !validIndependentScore(first)
+  )
+    return;
+  const rubric = gradeLesson11Practice(practice, {}, true);
+  if (rubric.length !== maxScore) return;
+  const byPart = (r: PracticeAttempt) => new Map(r.submissionData.parts.map((p) => [p.partId, p]));
+  const before = byPart(first);
+  const now = byPart(row);
+  const parts: NonNullable<LessonPracticeReceipt["comparison"]>["parts"] = [];
+  for (const { partId } of rubric) {
+    const old = before.get(partId);
+    const current = now.get(partId);
+    if (
+      !old ||
+      !current ||
+      !answered(partId, old.rawAnswer, practice) ||
+      !answered(partId, current.rawAnswer, practice)
+    )
+      return;
+    if (old.isCorrect && current.isCorrect) continue;
+    const label = practice.fields.find((f) => f.id === partId)?.label ?? extraLabels[partId];
+    if (!label) return;
+    parts.push({
+      partId,
+      label,
+      firstCorrect: old.isCorrect === true,
+      currentCorrect: current.isCorrect === true,
+      firstAnswer: answerText(old.rawAnswer),
+      currentAnswer: answerText(current.rawAnswer),
+    });
+  }
+  if (!parts.length) return;
+  const comparison = { attempt, firstScore: first.score, currentScore, maxScore, parts };
+  const review =
+    currentScore === maxScore
+      ? lessonReview(activity.stableActivityId, first.submissionData, first.score, maxScore)
+      : undefined;
+  if (!review) return { comparison };
+  return {
+    comparison,
+    followUp: {
+      ...review,
+      parts: first.submissionData.parts.map(({ partId, isCorrect }) => ({
+        partId,
+        isCorrect: isCorrect === true,
+      })),
+    },
+  };
 }
 
 function writtenStep([source, prompt, answer, wrongA, wrongB, hint, explanation]: StepCheck) {

@@ -884,6 +884,89 @@ describe("isolated staged long-division evidence", () => {
     expect((await (await GET(receiptRequest())).json()).receipt.review).toBeUndefined();
   });
 
+  it("compares each marked answer with the first attempt and keeps current errors in review", async () => {
+    const setup = fixture();
+    const first = await (
+      await POST(submissionRequest({ ...answers, remainder: "4", restriction: "5" }))
+    ).json();
+    expect(first.receipt.comparison).toBeUndefined();
+    const retry = submissionRequest({ ...answers, remainder: "7", quotient: "n-2" });
+    retry.headers.set("Idempotency-Key", "second-division");
+    const { receipt } = await (await POST(retry)).json();
+    expect(receipt.comparison).toMatchObject({
+      attempt: 2,
+      firstScore: 6,
+      currentScore: 6,
+      maxScore: 8,
+      parts: expect.arrayContaining([
+        expect.objectContaining({
+          partId: "remainder",
+          firstCorrect: false,
+          currentCorrect: false,
+          firstAnswer: "4",
+          currentAnswer: "7",
+        }),
+        expect.objectContaining({
+          partId: "quotient",
+          firstCorrect: true,
+          currentCorrect: false,
+          firstAnswer: "n+2",
+          currentAnswer: "n-2",
+        }),
+        expect.objectContaining({
+          partId: "restriction",
+          firstCorrect: false,
+          currentCorrect: true,
+          firstAnswer: "5",
+          currentAnswer: "-5",
+        }),
+      ]),
+    });
+    expect(receipt.comparison.parts).toHaveLength(3);
+    expect(receipt.followUp).toBeUndefined();
+    expect(receipt.writtenReview).toBeDefined();
+    const request = submissionRequest();
+    request.headers.set("Idempotency-Key", "third-division");
+    const third = (await (await POST(request)).json()).receipt;
+    expect(third.comparison).toMatchObject({ attempt: 3, firstScore: 6, currentScore: 8 });
+    expect(third.comparison.parts.map((p: { partId: string }) => p.partId)).toEqual([
+      "remainder",
+      "restriction",
+    ]);
+    const rows = setup.rows("activity_submissions");
+    const read = async () => (await (await GET(receiptRequest())).json()).receipt;
+    const original = rows[0];
+    for (const change of [
+      { userId: otherLearner },
+      { activityId: "other" },
+      { attemptOrdinal: 0 },
+      { score: 8 },
+      { gradedAt: undefined },
+      { gradedAt: Number(rows[2].gradedAt) + 1 },
+    ]) {
+      rows[0] = { ...original, ...change };
+      const saved = await read();
+      expect(saved.comparison).toBeUndefined();
+      expect(saved.followUp).toBeUndefined();
+      expect(saved.score).toBe(8);
+    }
+    rows[0] = original;
+    rows.unshift({ ...original });
+    expect((await read()).comparison).toBeUndefined();
+    rows.shift();
+    expect(await read()).toEqual(third);
+    rows[2].score = 0;
+    expect((await read()).comparison).toBeUndefined();
+    rows[2].score = 8;
+    Object.defineProperty(setup.rows("activities")[0], "props", {
+      value: { prompt: "New version" },
+    });
+    const stale = await read();
+    expect(stale.readOnly).toBe(true);
+    expect(stale.comparison).toBeUndefined();
+    expect(stale.followUp).toBeUndefined();
+  });
+
   it("saves a corrected fixed task without giving a second review or mastery credit", async () => {
     const setup = fixture(objectiveId);
     const first = await (await POST(submissionRequest({ ...answers, restriction: "5" }))).json();
@@ -900,6 +983,27 @@ describe("isolated staged long-division evidence", () => {
     const second = await retry();
     expect(second.receipt.score).toBe(8);
     expect(second.receipt.writtenReview).toBeUndefined();
+    expect(second.receipt.comparison).toEqual({
+      attempt: 2,
+      firstScore: 7,
+      currentScore: 8,
+      maxScore: 8,
+      parts: [
+        {
+          partId: "restriction",
+          label: "Excluded value of n",
+          firstCorrect: false,
+          currentCorrect: true,
+          firstAnswer: "5",
+          currentAnswer: "-5",
+        },
+      ],
+    });
+    expect(second.receipt.followUp).toEqual({
+      writtenReview: first.receipt.writtenReview,
+      parts: first.receipt.parts,
+    });
+    expect(second.receipt.followUp.writtenReview.problem).toBeTruthy();
     expect((await (await GET(receiptRequest())).json()).receipt).toEqual(second.receipt);
     expect(await retry()).toEqual(second);
     expect(setup.rows("activity_submissions").map((r) => r.attemptOrdinal)).toEqual([1, 2]);

@@ -135,6 +135,87 @@ describe("lesson practice receipt", () => {
     expect(screen.getByText("Incorrect")).toBeVisible();
   });
 
+  it.each(["written", "interactive"])(
+    "keeps the %s check available after a full correction without changing either score",
+    async (kind) => {
+      const submit = vi.fn();
+      const fixed = {
+        answers: { first: "7", second: "5" },
+        parts: receipt.parts.map((part) => ({ ...part, isCorrect: true })),
+        score: 2,
+        maxScore: 2,
+        comparison: {
+          attempt: 3,
+          firstScore: 1,
+          currentScore: 2,
+          maxScore: 2,
+          parts: [
+            {
+              partId: "second",
+              label: "Second answer",
+              firstCorrect: false,
+              currentCorrect: true,
+              firstAnswer: "4",
+              currentAnswer: "5",
+            },
+          ],
+        },
+        followUp: {
+          parts: receipt.parts,
+          ...(kind === "written"
+            ? {
+                writtenReview: {
+                  partId: "second",
+                  step: "Second answer",
+                  question: "Find the midpoint of 2 and 8.",
+                  explanation: "The mean of the inputs is 5.",
+                  problem: "Find the axis of y = (x − 7)².",
+                  solution: "The square is zero at x = 7.",
+                },
+              }
+            : { review: "constant" }),
+        },
+      };
+      const load = vi
+        .spyOn(globalThis, "fetch")
+        .mockResolvedValueOnce(new Response(JSON.stringify({ receipt: fixed })));
+      try {
+        render(
+          <Lesson11PracticeActivity
+            activityId="one"
+            mode="practice"
+            fields={fields}
+            onSubmissionRestored={vi.fn()}
+            onSubmit={submit}
+          />,
+        );
+        expect(await screen.findByText("Score 2 of 2")).toBeVisible();
+        const table = within(screen.getByRole("table", { name: "Compare attempts" }));
+        expect(table.getByRole("columnheader", { name: "Attempt 1 · 1/2" })).toBeVisible();
+        expect(table.getByRole("columnheader", { name: "Attempt 3 · 2/2" })).toBeVisible();
+        expect(table.getByRole("rowheader", { name: "Second answer" })).toBeVisible();
+        expect(table.getByRole("cell", { name: "Incorrect 4" })).toBeVisible();
+        expect(table.getByRole("cell", { name: "Correct 5" })).toBeVisible();
+        const summary = screen.getByText("Practice with a different problem");
+        expect(summary.closest("details")).not.toHaveAttribute("open");
+        fireEvent.click(summary);
+        if (kind === "written") {
+          expect(screen.getByText("Find the axis of y = (x − 7)².")).toBeVisible();
+          expect(screen.getByText("The square is zero at x = 7.")).not.toBeVisible();
+        } else {
+          fireEvent.change(screen.getByLabelText("Value of c"), { target: { value: "25" } });
+          fireEvent.click(screen.getByRole("button", { name: "Check step" }));
+          expect(screen.getByText("Try another quadratic")).toBeVisible();
+        }
+        expect(screen.getByText("Score 2 of 2")).toBeVisible();
+        expect(screen.queryByRole("button", { name: "Correct my answers" })).toBeNull();
+        expect(submit).not.toHaveBeenCalled();
+      } finally {
+        load.mockRestore();
+      }
+    },
+  );
+
   it("shows a written check only after scoring and keeps both keys closed", async () => {
     const writtenReview = {
       partId: "axis",

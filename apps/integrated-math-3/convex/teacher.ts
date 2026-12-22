@@ -1,5 +1,6 @@
 import { independentHistory } from "./lib/independent_history";
-import { currentLessonPractice, lessonReview } from "./lib/lesson_review";
+import { currentLessonPractice, lessonComparison, lessonReview } from "./lib/lesson_review";
+import type { LessonPracticeReceipt } from "../lib/activities/submission";
 import { LESSON11_COMPONENT } from "../lib/activities/lesson-1-1-practice";
 import { internalQuery, type QueryCtx } from "./_generated/server";
 import type { Id } from "./_generated/dataModel";
@@ -95,6 +96,7 @@ interface PracticeSubmissionEvidence {
 }
 
 interface SubmissionEvidence extends NonNullable<ReturnType<typeof lessonReview>> {
+  comparison?: LessonPracticeReceipt["comparison"];
   kind: "spreadsheet" | "practice";
   activityId: string;
   activityTitle: string;
@@ -1100,7 +1102,11 @@ export async function getSubmissionDetailHandler(
         .first();
       if (!row) return null;
       const activity = await ctx.db.get(activityId);
-      return { activityId, phaseNumber, row, activity };
+      const comparison =
+        activity?.componentKey === LESSON11_COMPONENT
+          ? (await lessonComparison(ctx, activity, row))?.comparison
+          : undefined;
+      return { activityId, phaseNumber, row, activity, comparison };
     }),
   );
 
@@ -1123,6 +1129,7 @@ export async function getSubmissionDetailHandler(
     const evidence: SubmissionEvidence = {
       kind: "practice",
       ...review,
+      ...(entry.comparison && { comparison: entry.comparison }),
       activityId,
       activityTitle: activity?.displayName ?? "Practice submission",
       componentKey: activity?.componentKey ?? "practice",

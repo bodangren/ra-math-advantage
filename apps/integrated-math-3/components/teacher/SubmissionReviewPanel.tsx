@@ -1,6 +1,7 @@
 "use client";
 
 import type { LessonPracticeReceipt } from "@/lib/activities/submission";
+import { AttemptComparison } from "@/components/activities/lesson-1-1/AttemptComparison";
 import { WrittenReview } from "@/components/activities/lesson-1-1/WrittenReview";
 import { OtherReviewSteps } from "./OtherReviewSteps";
 import { teacherReview } from "@/lib/activities/lesson-review";
@@ -32,7 +33,7 @@ interface SubmissionReviewPanelProps {
   evidence:
     | (SubmissionEvidence & { exerciseCheck?: string } & Pick<
           LessonPracticeReceipt,
-          "review" | "otherReviews" | "writtenReview"
+          "review" | "otherReviews" | "writtenReview" | "comparison"
         >)
     | null;
   errorSummary: DeterministicErrorSummary | null;
@@ -93,6 +94,7 @@ export function SubmissionReviewPanel({
         return (
           <div className="space-y-2">
             <h4 className="text-sm font-medium text-foreground">Student Answers</h4>
+            {evidence.comparison && <AttemptComparison comparison={evidence.comparison} />}
             {evidence.exerciseCheck && (
               <p className="text-sm">
                 This exercise gives no automatic mastery credit. Check the student&apos;s work

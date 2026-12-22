@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { SubmissionReviewPanel } from "@/components/teacher/SubmissionReviewPanel";
 import { reviewChecks } from "@/lib/activities/lesson-review";
 import type {
@@ -97,6 +97,48 @@ const mockErrorSummary: DeterministicErrorSummary = {
 describe("SubmissionReviewPanel", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+  });
+
+  it("compares the recorded answers even when the same score hides a new error", () => {
+    render(
+      <SubmissionReviewPanel
+        evidence={{
+          ...mockPracticeEvidence,
+          attemptNumber: 2,
+          comparison: {
+            firstScore: 1,
+            currentScore: 1,
+            maxScore: 2,
+            attempt: 2,
+            parts: [
+              {
+                partId: "part-1",
+                label: "Rule",
+                firstAnswer: "2x - 1",
+                currentAnswer: "2x + 1",
+                firstCorrect: true,
+                currentCorrect: false,
+              },
+              {
+                partId: "part-2",
+                label: "Output",
+                firstAnswer: "6",
+                currentAnswer: "5",
+                firstCorrect: false,
+                currentCorrect: true,
+              },
+            ],
+          },
+        }}
+        errorSummary={null}
+        isOpen
+      />,
+    );
+    const table = within(screen.getByRole("table", { name: "Compare attempts" }));
+    expect(table.getByRole("row", { name: "Rule Correct 2x - 1 Incorrect 2x + 1" })).toBeVisible();
+    expect(table.getByRole("row", { name: "Output Incorrect 6 Correct 5" })).toBeVisible();
+    expect(screen.queryByText("Practice with a different problem")).toBeNull();
+    expect(screen.queryByText(/Suggested prerequisite check/)).toBeNull();
   });
 
   it("suggests the matching prerequisite without marking an ungraded part wrong", () => {

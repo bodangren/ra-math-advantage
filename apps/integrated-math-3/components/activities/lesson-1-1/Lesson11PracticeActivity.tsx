@@ -42,6 +42,7 @@ import {
   reconstructSinusoid,
 } from "@/lib/activities/trigonometric-plot";
 import { StandardPositionAngle } from "./StandardPositionAngle";
+import { AttemptComparison } from "./AttemptComparison";
 import { WrittenReview } from "./WrittenReview";
 import { LessonPracticeReview } from "./LessonPracticeReview";
 import { PopulationStatisticsTool } from "./PopulationStatisticsTool";
@@ -1465,6 +1466,18 @@ export function Lesson11PracticeActivity({
                   ? fieldInputs
                   : [];
 
+  const review = receipt?.followUp ?? receipt;
+  const practiceReview = review?.writtenReview ? (
+    <WrittenReview key={activityId} task={review.writtenReview} />
+  ) : review?.review ? (
+    <LessonPracticeReview
+      key={activityId + ":" + review.review}
+      step={review.review}
+      otherReviews={review.otherReviews}
+      parts={review.parts}
+    />
+  ) : null;
+
   return (
     <form
       ref={form}
@@ -1779,17 +1792,24 @@ export function Lesson11PracticeActivity({
           {receipt ? `Score ${receipt.score} of ${receipt.maxScore}` : "Responses submitted."}
         </p>
       )}
-      {mode === "practice" && receipt?.writtenReview && (
-        <WrittenReview key={activityId} task={receipt.writtenReview} />
+      {mode === "practice" && receipt?.comparison && (
+        <AttemptComparison comparison={receipt.comparison} />
       )}
-      {mode === "practice" && receipt?.review && (
-        <LessonPracticeReview
-          key={`${activityId}:${receipt.review}`}
-          step={receipt.review}
-          otherReviews={receipt.otherReviews}
-          parts={receipt.parts}
-        />
-      )}
+      {mode === "practice" &&
+        (receipt?.followUp ? (
+          <details key={activityId}>
+            <summary className="cursor-pointer py-2 font-medium text-primary">
+              Practice with a different problem
+            </summary>
+            <p className="mb-3">
+              Use this optional practice to check a step from your first attempt. It gives no extra
+              credit.
+            </p>
+            {practiceReview}
+          </details>
+        ) : (
+          practiceReview
+        ))}
       {optionalCheck &&
         restoreSubmission &&
         mode === "practice" &&

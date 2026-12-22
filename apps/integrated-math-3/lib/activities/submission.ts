@@ -175,6 +175,21 @@ interface WrittenStepCheck {
 }
 
 export interface LessonPracticeReceipt {
+  comparison?: {
+    attempt: number;
+    firstScore: number;
+    currentScore: number;
+    maxScore: number;
+    parts: {
+      partId: string;
+      label: string;
+      firstCorrect: boolean;
+      currentCorrect: boolean;
+      firstAnswer: string;
+      currentAnswer: string;
+    }[];
+  };
+  followUp?: Pick<LessonPracticeReceipt, "review" | "otherReviews" | "writtenReview" | "parts">;
   readOnly?: true;
   review?: keyof typeof reviewChecks;
   otherReviews?: (keyof typeof reviewChecks)[];

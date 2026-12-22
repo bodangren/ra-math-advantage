@@ -4,9 +4,9 @@ import {
   gradeLesson11Practice,
   LESSON11_COMPONENT,
 } from "../../lib/activities/lesson-1-1-practice";
-import type { Id, Doc } from "../_generated/dataModel";
+import type { Id } from "../_generated/dataModel";
 import type { QueryCtx } from "../_generated/server";
-import { consistentLessonGrade, currentLessonPractice, lessonReview } from "./lesson_review";
+import { currentLessonPractice, lessonReview, validIndependentScore } from "./lesson_review";
 
 // Read a page of submitted work. A practice score never changes standard mastery.
 // The standards are the reviewed skill links from the shared graph at 9d4950d.
@@ -14,29 +14,6 @@ const assignments: Readonly<Record<string, string>> = credit.assigned;
 const standards: Readonly<Record<string, { code: string; scope: string; plus?: boolean }[]>> =
   credit.standards;
 const skillTitles: Readonly<Record<string, string>> = titles;
-
-function validIndependentScore(row: Doc<"activity_submissions">) {
-  const { submissionData: data, score, maxScore, attemptOrdinal, gradedAt } = row;
-  return (
-    data.activityId === row.activityId &&
-    attemptOrdinal !== undefined &&
-    Number.isSafeInteger(attemptOrdinal) &&
-    attemptOrdinal > 0 &&
-    data.attemptNumber === attemptOrdinal &&
-    gradedAt !== undefined &&
-    Number.isFinite(gradedAt) &&
-    gradedAt >= 0 &&
-    gradedAt <= 8640000000000000 &&
-    consistentLessonGrade(data, score, maxScore) &&
-    data.parts.every((p) =>
-      typeof p.rawAnswer === "string"
-        ? p.rawAnswer.trim().length > 0
-        : Array.isArray(p.rawAnswer)
-          ? p.rawAnswer.length > 0
-          : typeof p.rawAnswer === "number" && Number.isFinite(p.rawAnswer),
-    )
-  );
-}
 
 export async function independentHistory(
   ctx: QueryCtx,

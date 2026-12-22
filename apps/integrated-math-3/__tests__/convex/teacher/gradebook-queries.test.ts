@@ -1039,6 +1039,7 @@ describe("getSubmissionDetailHandler", () => {
 
   it.each([
     ["example-8", "independent_practice", "graded", true, "constant"],
+    ["example-8", "independent_practice", "graded", true, undefined, undefined, true],
     ["example-8", "independent_practice", "graded", true, undefined, "Changed equation"],
     ["example-8", "guided_practice", "graded", true, undefined],
     ["example-8", "independent_practice", "submitted", true, undefined],
@@ -1046,28 +1047,72 @@ describe("getSubmissionDetailHandler", () => {
     ["example-9", "independent_practice", "graded", true, undefined],
   ] as const)(
     "selects the first verified review for %s %s %s with normalization %s",
-    async (example, mode, status, normalized, review, previousPrompt?: string) => {
+    async (
+      example,
+      mode,
+      status,
+      normalized,
+      review,
+      previousPrompt?: string,
+      fullyCorrected?: boolean,
+    ) => {
       const practice = AUTHORED_LESSON_EXAMPLES["1.5"].find(
         (e) => e.number === Number(example.split("-")[1]),
       )!.independent;
       const props = publicLesson11Practice(practice);
-      const parts = [
-        {
-          partId: "normalized",
-          isCorrect: normalized,
-          rawAnswer: "x²+6x+19=0",
-          score: 1,
-          maxScore: 1,
+      const score = fullyCorrected ? 7 : 1;
+      const parts = fullyCorrected
+        ? gradeLesson11Practice(practice, {
+            normalized: "x²+6x+19=0",
+            "square-term": "9",
+            "squared-form": "(x+3)^2=-10",
+            "real-part": "-3",
+            radicand: "10",
+            "positive-branch": "1",
+            "negative-branch": "-1",
+          })
+        : [
+            {
+              partId: "normalized",
+              isCorrect: normalized,
+              rawAnswer: "x²+6x+19=0",
+              score: 1,
+              maxScore: 1,
+            },
+            ...[
+              "squared-form",
+              "square-term",
+              "real-part",
+              "radicand",
+              "positive-branch",
+              "negative-branch",
+            ].map((partId) => ({
+              partId,
+              isCorrect: false,
+              rawAnswer: "20",
+              score: 0,
+              maxScore: 1,
+            })),
+          ];
+      const original = parts.map((p) => ({ ...p, rawAnswer: "20", isCorrect: false, score: 0 }));
+      const first = {
+        userId: mockStudentId,
+        activityId: mockActivityId,
+        attemptOrdinal: 1,
+        gradedAt: 2,
+        submittedAt: 2,
+        score: 0,
+        maxScore: 7,
+        submissionData: {
+          activityId: mockActivityId,
+          attemptNumber: 1,
+          status: "graded",
+          mode: "independent_practice",
+          contractVersion: "practice.v1",
+          answers: Object.fromEntries(original.map((part) => [part.partId, part.rawAnswer])),
+          parts: original,
         },
-        ...[
-          "squared-form",
-          "square-term",
-          "real-part",
-          "radicand",
-          "positive-branch",
-          "negative-branch",
-        ].map((partId) => ({ partId, isCorrect: false, rawAnswer: "20", score: 0, maxScore: 1 })),
-      ];
+      };
       const ctx = {
         db: createMockDb({
           profiles: [teacherProfile, studentProfile],
@@ -1094,20 +1139,29 @@ describe("getSubmissionDetailHandler", () => {
             },
           ],
           activity_submissions: [
+            first,
+            { ...first, userId: mockOtherStudentId },
+            { ...first, activityId: "other-activity" },
             {
-              userId: mockStudentId,
-              activityId: mockActivityId,
+              ...first,
+              attemptOrdinal: 2,
+              gradedAt: 4,
               submittedAt: 4,
-              score: 1,
-              maxScore: 7,
+              score,
               submissionData: {
+                ...first.submissionData,
+                attemptNumber: 2,
                 status,
                 mode,
                 review: "imaginary",
-                contractVersion: "practice.v1",
                 answers: Object.fromEntries(parts.map((part) => [part.partId, part.rawAnswer])),
                 parts,
               },
+            },
+            {
+              ...first,
+              attemptOrdinal: 3,
+              submissionData: { ...first.submissionData, status: "draft", attemptNumber: 3 },
             },
           ],
         }),
@@ -1119,9 +1173,31 @@ describe("getSubmissionDetailHandler", () => {
         studentName: "Student One",
       });
       const evidence = detail?.phases[0].evidence[0];
-      expect(evidence).toMatchObject({ score: 1, maxScore: 7 });
+      expect(evidence).toMatchObject({ score, maxScore: 7 });
       if (review) expect(evidence).toHaveProperty("review", review);
       else expect(evidence).not.toHaveProperty("review");
+      expect(evidence).not.toHaveProperty("followUp");
+      if (review || fullyCorrected) {
+        expect(evidence).toMatchObject({
+          comparison: {
+            attempt: 2,
+            firstScore: 0,
+            currentScore: score,
+            maxScore: 7,
+            parts: expect.arrayContaining([
+              expect.objectContaining({
+                partId: "normalized",
+                firstAnswer: "20",
+                firstCorrect: false,
+                currentAnswer: "x²+6x+19=0",
+                currentCorrect: true,
+              }),
+            ]),
+          },
+        });
+      } else {
+        expect(evidence).not.toHaveProperty("comparison");
+      }
     },
   );
 
