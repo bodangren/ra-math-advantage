@@ -50,6 +50,29 @@ The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) cover
 
 Use the release tracks for deployment. Check sign-in, enrollment, assignments and the teacher gradebook on the school domain. Confirm that an IM3 Lesson 1.1 score survives a reload. Rehearse with 40 test accounts on one network. Verify export and deletion with test records. Get school data terms and Daniel's class approval before real students participate. The local checks below do not establish school readiness.
 
+### IM3 evidence by standard on 23 December
+
+Open **Scores by standard** on the IM3 teacher dashboard. Select the student. Under **Independent practice by strand**, select a strand and a Common Core standard. The list includes all 41 IM3 core standards. It also includes other codes from the work on this page. A code without a score can still have a question.
+
+1. Check the dates and the method. The report counts each exercise once for the selected standard. It lists repeat attempts separately. A component covers only part of a standard. A second answer to the same exercise cannot confirm mastery.
+2. Use **Direct entry** to check prior learning. After instruction, use **Return after help**. Give **Independent confirmation** on a different day. Each link opens a student copy in a new tab. Keep the teacher key private.
+3. To inspect a previous page, select **Older work**. The filters apply to the current page only. Set the filters again. Check that the records belong to the same student. Copy the evidence from each page that you need.
+4. In the [four-course report](../../../outputs/hs-curriculum-review.html), open **Student progress** and **Review IM3 work**. Enter both dates. Paste the evidence for one student. Review any missed operation. Under **Earlier course checks**, select the same code in an earlier course. Verify the method and conditions before using that work.
+
+**Coverage.** The 201 IM3 Independent exercises reference 66 codes. Of these, 29 have an IM3 core check. The remaining 37 keep their own evidence. Of those, 21 have a check in IM1 or IM2. For example, the IM3 distribution tasks link directly to S-ID.A.2 and address part of S-ID.A.3. Use the IM1 question for each code. A code for a broader standard cannot stand in for a specific subpart.
+
+**Earlier courses.** Across the 66 codes, the report offers 41 links for 34 distinct codes. Seven have checks in both earlier courses. In **Compare decisions across courses**, IM2 can refer to 58 earlier checks. IM3 can refer to 120. AP Precalculus can refer to 161 checks across 128 codes. The links carry the course and code only. A link cannot change a decision, transfer credit or establish a MAP Growth correlation.
+
+**Practice.** In IM3 Lesson 8.3, distinguish a mean from a median with a list that gives different results. Check the calculator output for a population separately from the sample output. When both values are correct and a student compares them incorrectly, check IM1 Lesson 9.6. The next problem changes which group varies less. These changes replace a question that repeated a practice test. They do not change any saved score.
+
+**Lesson 2.4.** In Example 2, ask for both products. The Guided and Independent directions mention the first product. Each form also has a second product field. Update these prompts at the next lesson publication. The server checks the stored prompt against the published activity before it accepts previous work.
+
+**Local verification.** In Chrome, a student made five errors in Lessons 2.4 and 8.3. The student completed earlier practice and returned to the lesson. The saved scores stayed the same. A teacher opened the three polynomial division questions, their keys and an entry check for S-IC.B.5 without a previous score. A student could not open the teacher key. The teacher exported S-ID.A.2 and S-ID.A.3 separately. Each export gave three records for the selected code only. Each opened the correct IM1 check in the local report. Neither supplied mastery credit.
+
+All 128 report tests passed. The IM3 suite passed 8,595 tests and skipped five existing tests. Formatting, lint, type checks, builds and Measure Doctor passed in the isolated copy. The tests used local demonstration accounts. School sign-in, published lessons and matched MAP Growth results still need verification.
+
+**Release records.** The [pilot](../math-pilot-fastlane_20261126/plan.md#gate-commands) needs the original workspace logs and exit records. The [dependency plan](../dependency-refresh_20261121/plan.md) identifies Linux checkout `/home/daniebo/Desktop/ra-math-advantage` and D2 acceptance at `be64041e`. Look for `measure/runs/dependency-refresh_20261121/gates/d2-green` in that checkout or its backup. The current checkout and Git history lack the raw records. A new comparison requires approval to change the pilot plan.
+
 ### IM3 long division and distributions on 23 December
 
 Open **Prerequisites** in the [teacher report](../../../outputs/hs-curriculum-review.html). Start with the target question. A missing earlier record gives no evidence of failure. After an error, use the student’s work to select the earlier question. Check a new problem before making a decision.

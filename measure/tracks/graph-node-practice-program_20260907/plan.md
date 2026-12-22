@@ -238,6 +238,7 @@ This is in-scope implementation. Use the existing graph repair plans as detailed
   - [x] Preserve existing AP Precalculus plans when the planning script creates missing files. Reproduce the data loss only on a disposable copy. `11acc78`.
   - [x] Repair AP Precalculus 2.6. Separate constructing models in 2.6.A from validating them in 2.6.B. Check the source, examples, calendar and actual app references. `4fa4f38`.
   - [~] Trace student evidence to Common Core and course-specific MAP Growth areas. Test strand progress and standard mastery. Compare matched results without cross-course score subtraction.
+  - [x] Verify [IM3 evidence by standard](./hs-curricular-coherence-review.md#im3-evidence-by-standard-on-23-december). Check statistics errors in `5d63832a6`, individual records in `c3cf30666` and earlier course checks in `7efea2578`. Verify both roles and both statistics exports locally.
   - [x] Check the MAP Growth term against the date. Link matched and excluded results to [course checks](./hs-curricular-coherence-review.md#course-checks-from-map-growth-on-23-december) without student data. `f4b9a9e8f`
   - [x] Reject an incorrect maximum score for all 201 IM3 exercises. Verify strand decisions and course entry with missing or conflicting evidence. `72c36a38a`
   - [x] Show mathematical practice tasks with lesson work. Apply the report date to AP Precalculus recommendations. Link the return task and independent confirmation. `17c0efe41`

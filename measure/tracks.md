@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   The [IM3 standards view](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-evidence-by-standard-on-23-december) links all 41 core checks. The report connects 34 IM3 evidence codes to earlier course checks. School verification remains open.
    The [IM3 prerequisite checks](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-long-division-and-distributions-on-23-december) cover five more exercises. The report matches 133 prerequisites. Keep all 106 drafts out of placement and credit.
    The [IM3 lesson review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-shared-answers-after-an-error-on-23-december) shows the steps that students choose to share. Local checks verified both roles after corrections in Lessons 1.5 and 5.4.
    The [first IM3 pilot checks](./tracks/math-pilot-fastlane_20261126/evidence.md#p1-results-on-23-december) passed locally at checkpoint `b5990865a`. The course move and school checks remain open.
