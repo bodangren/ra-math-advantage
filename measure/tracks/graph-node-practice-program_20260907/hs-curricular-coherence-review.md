@@ -40,9 +40,29 @@ Use the [combined objective worksheets](#independent-work-for-combined-objective
 1. Verify school accounts, enrollment, published editions and assignments in each course. Use a student account to submit a wrong answer. Check the earlier step, help and a new problem. Verify the first score and the new attempt in the teacher view.
 2. Review the [revised assessments](#tests-and-retakes-on-22-december), time limits, keys and scoring with teachers. Keep 84 IM3 mastery holds and four withdrawals in effect.
 3. Review the 98 draft prerequisites. Of these, 29 start in a prior course. Verify that each proposed skill match requires equivalent work. Check a student who enters a later course without an earlier record. A missing result gives no evidence of failure.
-4. Verify the test version and instructional areas on the school's NWEA MAP Growth Integrated Math 1, 2 and 3 reports. Use the [matching guide](#match-student-evidence-to-map-growth-on-22-december) to compare each student's dated evidence with the same test and area. Local checks cover 12 areas. A school correlation still needs matched school results.
+4. Confirm the current NWEA MAP Growth test names against the [spring 2025–26 school fields](#school-map-growth-results-on-22-december). Match each test with earlier independent work. Review area ranges separately. A school correlation still needs dated evidence and matched point scores.
 
 **Grading in January.** The server scores supported answers. Teachers use rubrics for work that requires judgment. The [artificial intelligence (AI) grading plan](../../archive/openrouter-sdk-ai-layer_20261114/spec.md#follow-up-work) requires a later evaluation with real work that teachers have scored. No AI score changes student mastery in these four courses.
+
+### School MAP Growth results on 22 December
+
+The school’s **MAP Grade Summary** for spring 2025–26 lists Integrated Math 1, 2 and 3. Each test name follows the same format as `Growth: High School Integrated Math 1 CCSS Intl 2010 1.1`. The four areas per test agree with the [NWEA area guide, pages 12–14](https://www.nwea.org/uploads/CCSS_2025.pdf#page=12). Verify the current test names before using 2026–27 results. These checks establish the historical field labels only.
+
+**Prepare records at school.** The Grade Summary gives the term but omits the test date. The **MAP Achievement and Growth** reports have start and end fields. Use `TestDate` with `StartRIT` or `EndTestDate` with `EndRIT`. Verify the student, course, test version, term and matching score for the same administration. If the match is uncertain or the date is missing, leave the test out. Never infer the date from the term. Keep the source records and key list in the authorized school system.
+
+In the [teacher report](../../../outputs/hs-curriculum-review.html), open **Score comparison**. Select **Match dated records**. Choose a result type before entering the [seven fields](#match-dated-records-in-the-local-report). Enter only anonymous rows. The report does not import school files.
+
+| Result type | Source value | Use |
+|---|---|---|
+| Area RIT range | The interval under the matching mathematics heading | Select **Review ranges**. Check each interval with the earlier decisions. The report does not use midpoints or calculate a correlation. |
+| Overall RIT score | The single value in `RIT Score` | Compare the overall result with the same set of local course standards for everyone. Exclude `RIT Score 10 Point Range`. |
+| Area RIT score | A verified numeric score for that area | Compare only with that area. The Grade Summary reviewed here supplies intervals. Obtain a verified point score before using this option. |
+
+RIT means Rasch unit. Some headings repeat. Use the single nonblank value for the matching test and heading. If two values appear, resolve the difference at school. The IM2 label **Probability** corresponds to **Mathematics: Applications of Probability**. The report shows the school heading for each selection.
+
+The default overall comparison uses 58 local core standards for IM1, 62 for IM2 and 41 for IM3. It excludes additional (+) standards. The IM3 total includes S-IC.A.1–2 and S-IC.B.3–6. These six inference codes have no confirmed instructional area. The four IM3 area comparisons use the other 35 codes. These counts describe the local comparison. They do not establish mastery, test coverage or item weights. If you select fewer codes, report the result for that subset only.
+
+**Checks and limits.** All 88 local report tests passed. The score tests use generated calculator inputs. They cover 12 area ranges and three overall comparisons. The phone layout passed a separate check. Empty tab-separated fields cannot shift a score into a missing column. Editing or appending a row cannot carry an unchanged decision into another term. Select **Clear** and verify the keys before changing groups. The school still needs dated, matched independent evidence. No school correlation was calculated. These comparisons do not change grades, mastery or placement.
 
 ### Tests and retakes on 22 December
 
@@ -845,8 +865,8 @@ Open the [local teacher report](../../../outputs/hs-curriculum-review.html). Mat
 2. Under **Student progress**, use M for mastered and D for developing. Use U when a review leaves the standard status unknown. Use a hyphen (-) if no review took place. A gap does not change an earlier decision. Neither U nor a gap counts as a gain or a loss.
 3. Check each date and key. Select **Prepare manual rows** or **Prepare IM3 rows**. A change clears the prepared rows. For Integrated Math 3 (IM3), a period without work produces no row. If the period has work, check each decision before copying. A later U can exclude a score.
 4. For multiple courses, [compare decisions across courses](#common-core-decisions-across-courses-on-21-december). Copy the combined rows before changing tabs. Select **Clear student work** before you review another student.
-5. In **Score comparison**, select the course and instructional area. [Match dated records](#match-dated-records-in-the-local-report). Use the same assessed standards for each student. Confirm the test version, area and student identity with the school.
-6. Select **Calculate correlation**. Under **Check individual matches**, open each test. Check the date, area score and the decision date for each standard. An included test shows how many standards the student mastered. An excluded test shows the missing score, missing decision or unknown status. Check unmatched keys for case differences. Review the counts for late decisions and codes outside the scope. Correct the source rows before interpreting the result.
+5. In **Score comparison**, select [Match dated records](#match-dated-records-in-the-local-report). Choose the [result type](#school-map-growth-results-on-22-december) and course. Check the area if applicable. Choose the same assessed standards for each student. Confirm the test version and student identity at school.
+6. Select **Review ranges** for intervals or **Calculate correlation** for point scores. Under **Check individual matches**, open each test. Check the date, result and the decision date for each standard. An included test shows how many standards the student mastered. An excluded test shows the missing score, missing decision or unknown status. Check unmatched keys for case differences. Review the counts for late decisions and codes outside the scope. Correct the source rows before interpreting the result.
 
 **Example.** A teacher checks the full independent work for F-BF.B.3 and records M on 1 December. A second period ends on 15 December without new work. A 16 December comparison uses the 1 December decision. If a teacher records U on 15 December, the comparison excludes the pair. A 15 December test still uses the earlier decision. The comparison uses only decisions made before the test day.
 
@@ -2133,7 +2153,7 @@ For the 201 IM3 Independent assignments, 111 have a direct high school link, 89 
 
 ## Course-specific MAP Growth tests
 
-The school uses the Integrated Math 1, 2 and 3 tests. I used [NWEA instructional areas, pages 12–14](https://www.nwea.org/uploads/CCSS_2025.pdf#page=12) for CCSS 2010 version 1.1. Confirm the exact version in the school export. Use APPC evidence for progression. The school did not identify a fourth test.
+The school uses the Integrated Math 1, 2 and 3 tests. I used [NWEA instructional areas, pages 12–14](https://www.nwea.org/uploads/CCSS_2025.pdf#page=12) for CCSS 2010 version 1.1. The [spring 2025–26 school report](#school-map-growth-results-on-22-december) confirms this version for that term. Check the current export before use. Use APPC evidence for progression. The school did not identify a fourth test.
 
 The [course table](./hs-integrated-pathway.csv) compares 177 course and code pairs with [Common Core Appendix A, pages 49–53 and 76](https://www.oregon.gov/ode/educator-resources/standards/mathematics/Documents/math-appendix-a-model-course-pathways.pdf#page=49). It includes additional (+) codes. The model pathway helps locate timing differences. These counts do not specify test items or weights. [NWEA describes the course tests and prior knowledge they assess](https://www.nwea.org/uploads/Course-Specific-Math-CCSS-MAP-Growth.pdf).
 
@@ -2152,19 +2172,19 @@ Among the 39 pairs without an exact skill, three have a Worked link. Look for ea
 
 1. Use a fixed set of standards for a student and reporting period. Select one level of detail. Count a shared skill once. Show the most recent independent evidence, missing evidence and partial work separately. Require evidence for the full standard before reporting mastery.
 2. In **Student progress**, enter reviewed prior and current decisions for the same standards. Compare gains and losses by strand. A first observation has no prior measurement. A student can change courses without losing prior evidence.
-3. Match the [school test export](https://teach.mapnwea.org/assist/help_map/Content/Data/AboutExportingTestResultData.htm) to the student and test date inside the authorized school system. Use only earlier evidence. Use one course, version, term and area per comparison. Check that the export contains numeric area scores. Do not substitute the overall score for an area score.
-4. In **Score comparison**, enter one anonymous pair per student. Use a consistent mastery denominator and the matching area Rasch Unit (RIT) score. Report the number of pairs and Pearson correlation. Exclude incomplete pairs. Constant scores have no correlation. Small groups can give unstable results. A correlation cannot establish causation. Follow [NWEA guidance for course-specific growth](https://connection.nwea.org/articles/Knowledge/Measuring-growth-with-course-specific-math-tests). Do not subtract scores across different course tests.
+3. Match the [school test export](https://teach.mapnwea.org/assist/help_map/Content/Data/AboutExportingTestResultData.htm) to the student and test date inside the authorized school system. Use only earlier evidence. Use one course, version, term and result type per comparison. For an area comparison, use only one area. Do not substitute the overall score for an area score.
+4. In **Score comparison**, enter one anonymous pair per student. Use a fixed set of standards. Use the matching numeric score in Rasch units (RIT). Use dated records for overall scores. Review intervals separately. Report the number of pairs and Pearson correlation. Exclude incomplete pairs. Constant scores have no correlation. Small groups can give unstable results. A correlation cannot establish causation. Follow [NWEA guidance for course-specific growth](https://connection.nwea.org/articles/Knowledge/Measuring-growth-with-course-specific-math-tests). Do not subtract scores across different course tests.
 
 ### Match dated records in the local report
 
-Open [Score comparison](../../../outputs/hs-curriculum-review.html). Choose a course and area. Select **Match dated records**. Check the course-specific version and local area mapping against the school export first. This mode accepts Common Core 2010 version 1.1 only. Use the area label shown in the report. The report uses local group names. Do not treat them as an official item blueprint.
+Open [Score comparison](../../../outputs/hs-curriculum-review.html). Select **Match dated records**. Choose the result type and course. Check the course-specific version and each selected area against the school export. This mode accepts Common Core 2010 version 1.1 only. Use the school heading or its local label. The report shows both. Do not treat them as an official item blueprint.
 
 1. Choose one fixed set of assessed core codes. Use one anonymous key per student in both lists. Keep names and school identifiers out of the report.
-2. Enter one test row per key. Use one term within one calendar year. Give the key, test date, course, version, term, area and area RIT score. Leave missing scores blank. Use commas or tabs between columns. Omit headers.
+2. Enter one test row per key. Use one term within one calendar year. Give the key, test date, course, version or exact test name, term, field and result. Use the displayed school course name or IM1, IM2 or IM3. Use the exact test name or the verified version 1.1. For overall results, use the field RIT Score or Overall. For area ranges, separate the two three-digit values with a hyphen. Leave missing results blank. Use commas or tabs between columns. Omit headers.
 3. Enter the key, decision date, standard code and decision for each reviewed independent result. Use M for mastered, D for developing and U for unknown. Use dates in YYYY-MM-DD format. Combine same-day decisions for the same code before entry. The report rejects unknown codes. It ignores listed codes outside the selected scope.
 4. The report uses the latest decision strictly before the test. It excludes a test if any selected standard lacks a decision or has an unknown result. It also excludes tests with missing scores. Check the displayed test dates and decision dates. Each selected code has equal weight. The percentage is the number mastered divided by the number selected, times 100.
 
-Run `node --test measure/tracks/graph-node-practice-program_20260907/hs-report.test.mjs` with Chrome and the locked project tools. The test checked all 12 groups. The report has no connection to live student records. No matched school results were available for an observed correlation.
+Run `node --test measure/tracks/graph-node-practice-program_20260907/hs-report.test.mjs` with Chrome and the locked project tools. The tests cover all 12 areas and the three course totals. The report has no connection to live student records. No matched school results were available for an observed correlation.
 
 ## Proposed prerequisite decisions
 
