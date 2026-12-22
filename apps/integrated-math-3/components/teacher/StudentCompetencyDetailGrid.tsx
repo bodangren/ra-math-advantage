@@ -14,7 +14,12 @@ import {
   cellBgClass,
 } from "@math-platform/teacher-reporting-core";
 
+function checkPath(code: string, form = "entry") {
+  return "/teacher/assessments?standard=" + encodeURIComponent(code) + "&form=" + form;
+}
+
 interface StudentCompetencyDetailGridProps {
+  core?: Record<string, string>;
   detail: StudentCompetencyDetail & Partial<Awaited<ReturnType<typeof independentHistory>>>;
 }
 
@@ -24,10 +29,18 @@ interface StudentCompetencyDetailGridProps {
  * @param {StudentCompetencyDetailGridProps} props - Student competency detail configuration.
  * @returns {JSX.Element} A styled competency detail grid.
  */
-export function StudentCompetencyDetailGrid({ detail }: StudentCompetencyDetailGridProps) {
+export function StudentCompetencyDetailGrid({
+  detail,
+  core = {},
+}: StudentCompetencyDetailGridProps) {
   const { displayName, username, competencies } = detail;
 
-  if (!competencies.length && !detail.history?.length && !detail.nextCursor) {
+  if (
+    !Object.keys(core).length &&
+    !competencies.length &&
+    !detail.history?.length &&
+    !detail.nextCursor
+  ) {
     return (
       <div className="rounded-xl border border-border p-8 text-center text-muted-foreground">
         No competency data found for this student.
@@ -50,10 +63,11 @@ export function StudentCompetencyDetailGrid({ detail }: StudentCompetencyDetailG
         </p>
       </section>
 
-      {detail.history && (
+      {(detail.history || Object.keys(core).length > 0) && (
         <IndependentWork
           key={JSON.stringify([detail.studentId, detail.nextCursor])}
           detail={detail}
+          core={core}
         />
       )}
       {competencies.length > 0 && (
@@ -80,33 +94,47 @@ export function StudentCompetencyDetailGrid({ detail }: StudentCompetencyDetailG
             </thead>
 
             <tbody className="divide-y divide-border">
-              {competencies.map((comp) => (
-                <tr
-                  key={comp.standardId}
-                  id={`standard-${comp.standardId}`}
-                  tabIndex={-1}
-                  className="scroll-mt-24 target:outline-2 target:outline-primary target:-outline-offset-2 hover:bg-muted/10 transition-colors"
-                >
-                  <td className="px-4 py-2 font-medium">
-                    <div>{comp.standardCode}</div>
-                    {comp.category && (
-                      <div className="text-xs text-muted-foreground font-normal">
-                        {comp.category}
-                      </div>
-                    )}
-                  </td>
-                  <td className="px-4 py-2 text-muted-foreground">{comp.standardDescription}</td>
-                  <td
-                    className={`text-center px-4 py-2 font-medium tabular-nums ${cellBgClass(computeCompetencyColor(comp.masteryLevel))}`}
+              {competencies.map((comp) => {
+                const code = comp.standardCode.replace(/^HS(?=[AFGNS]-)/, "");
+                return (
+                  <tr
+                    key={comp.standardId}
+                    id={`standard-${comp.standardId}`}
+                    tabIndex={-1}
+                    className="scroll-mt-24 target:outline-2 target:outline-primary target:-outline-offset-2 hover:bg-muted/10 transition-colors"
                   >
-                    {comp.masteryLevel !== null ? `${comp.masteryLevel}%` : "—"}
-                  </td>
-                  <td className="px-4 py-2">
-                    {comp.unitNumber ? `Module ${comp.unitNumber}` : "—"}
-                  </td>
-                  <td className="px-4 py-2">{comp.lessonTitle || "—"}</td>
-                </tr>
-              ))}
+                    <td className="px-4 py-2 font-medium">
+                      <div>{comp.standardCode}</div>
+                      {Object.hasOwn(core, code) && (
+                        <a
+                          className="underline"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={"Check standard " + code + " in a new tab"}
+                          href={checkPath(code)}
+                        >
+                          Check standard
+                        </a>
+                      )}
+                      {comp.category && (
+                        <div className="text-xs text-muted-foreground font-normal">
+                          {comp.category}
+                        </div>
+                      )}
+                    </td>
+                    <td className="px-4 py-2 text-muted-foreground">{comp.standardDescription}</td>
+                    <td
+                      className={`text-center px-4 py-2 font-medium tabular-nums ${cellBgClass(computeCompetencyColor(comp.masteryLevel))}`}
+                    >
+                      {comp.masteryLevel !== null ? `${comp.masteryLevel}%` : "—"}
+                    </td>
+                    <td className="px-4 py-2">
+                      {comp.unitNumber ? `Module ${comp.unitNumber}` : "—"}
+                    </td>
+                    <td className="px-4 py-2">{comp.lessonTitle || "—"}</td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
@@ -132,16 +160,33 @@ function strand(code: string) {
   }
 }
 
-function IndependentWork({ detail }: StudentCompetencyDetailGridProps) {
+function IndependentWork({ detail, core = {} }: StudentCompetencyDetailGridProps) {
   const { history = [], nextCursor, studentId } = detail;
   const [selected, setSelected] = useState("");
-  const choices: string[] = [
-    ...new Set(history.flatMap((entry) => entry.standards.map((link) => strand(link.code)))),
+  const [standard, setStandard] = useState("");
+  const codes = [
+    ...new Set([
+      ...Object.keys(core),
+      ...history.flatMap((entry) => entry.standards.map(({ code }) => code)),
+    ]),
   ].sort();
+  const choices: string[] = [...new Set(codes.map(strand))].sort();
   const current = choices.includes(selected) ? selected : "";
-  const visible = history.filter(
-    (entry) => !current || entry.standards.some((link) => strand(link.code) === current),
-  );
+  const available = codes.filter((code) => !current || strand(code) === current);
+  const active = available.includes(standard) ? standard : "";
+  const matches = ({ code }: { code: string }) =>
+    active ? code === active : !current || strand(code) === current;
+  const visible =
+    !current && !active ? history : history.filter((entry) => entry.standards.some(matches));
+  const dates = visible.map((entry) => new Date(entry.at).toISOString().slice(0, 10)).sort();
+  const tasks = (scope: string) =>
+    new Set(
+      visible
+        .filter((entry) =>
+          entry.standards.some((link) => link.code === active && link.scope === scope),
+        )
+        .map((entry) => entry.lesson + "-" + entry.example),
+    ).size;
   const evidence = visible
     .flatMap((entry) => {
       const fields = [
@@ -165,7 +210,7 @@ function IndependentWork({ detail }: StudentCompetencyDetailGridProps) {
           ? [checks.join(",")]
           : [];
       return entry.standards
-        .filter(({ code }) => !current || strand(code) === current)
+        .filter(matches)
         .map(({ code, scope, plus }) =>
           [...fields, code, scope, plus ? 1 : 0, ...extra].join("\t"),
         );
@@ -193,7 +238,10 @@ function IndependentWork({ detail }: StudentCompetencyDetailGridProps) {
           <select
             className="ml-2 max-w-full rounded-md border border-border bg-background px-2 py-1.5"
             value={current}
-            onChange={(e) => setSelected(e.target.value)}
+            onChange={(e) => {
+              setSelected(e.target.value);
+              setStandard("");
+            }}
           >
             <option value="">All strands</option>
             {choices.map((name) => (
@@ -202,13 +250,81 @@ function IndependentWork({ detail }: StudentCompetencyDetailGridProps) {
           </select>
         </label>
       )}
+      {available.length > 0 && (
+        <label className="block text-sm font-medium">
+          Common Core standard
+          <select
+            className="ml-2 max-w-full rounded-md border border-border bg-background px-2 py-1.5"
+            value={active}
+            onChange={(e) => setStandard(e.target.value)}
+          >
+            <option value="">All standards</option>
+            {available.map((code) => (
+              <option key={code}>{code}</option>
+            ))}
+          </select>
+        </label>
+      )}
+      {active && (
+        <div className="space-y-2 border-l-2 border-primary pl-3 text-sm" aria-live="polite">
+          <h4 className="font-semibold">
+            {strand(active)} · {active}
+          </h4>
+          {dates.length ? (
+            <>
+              <p>
+                Work on this page · {dates[0]} to {dates.at(-1)}
+              </p>
+              <p>
+                Direct tasks {tasks("direct")} · Component tasks {tasks("component")} · Repeat
+                attempts {visible.filter((entry) => entry.attempt > 1).length}
+              </p>
+              <p>
+                Count each exercise once. A repeat uses the same question. Check a different problem
+                before you decide on mastery.
+              </p>
+            </>
+          ) : (
+            <p>Missing work does not show a weakness. Check older work or give a new question.</p>
+          )}
+          {Object.hasOwn(core, active) ? (
+            <>
+              <p className="font-medium">{core[active]}</p>
+              <p>
+                Check the whole standard. Give the return problem after instruction. Use the
+                confirmation on another day without help. Each student copy opens in a new tab.
+              </p>
+              <div className="flex flex-wrap gap-x-5 gap-y-3">
+                {Object.entries({
+                  entry: "Direct entry",
+                  return: "Return after help",
+                  confirmation: "Independent confirmation",
+                }).map(([form, label]) => (
+                  <a
+                    key={form}
+                    href={checkPath(active, form)}
+                    className="underline"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {label}
+                  </a>
+                ))}
+              </div>
+            </>
+          ) : (
+            <p>No IM3 standard check for this code. Review the original course materials.</p>
+          )}
+        </div>
+      )}
       {evidence && (
         <details className="space-y-2 rounded-xl border border-border p-4">
           <summary className="cursor-pointer font-medium">Copy Common Core evidence</summary>
           <p className="text-sm text-muted-foreground">
-            This export uses only this page and the current strand filter. Open older work to copy
-            evidence from another page. For missed steps, the last field lists available review
-            check codes. The export omits student answers.
+            This export uses only this page and the current strand filter. If you select a standard,
+            it includes only that code. Open older work to copy evidence from another page. For
+            missed steps, the last field lists available review check codes. The export omits
+            student answers.
           </p>
           <EvidenceRows
             label="Common Core evidence text"
@@ -242,7 +358,7 @@ function IndependentWork({ detail }: StudentCompetencyDetailGridProps) {
                   </p>
                 )}
                 <p className="font-medium">{entry.skill}</p>
-                {entry.standards.map(({ code, scope, plus }) => (
+                {entry.standards.filter(matches).map(({ code, scope, plus }) => (
                   <p key={code} className="text-sm">
                     {strand(code)} · {code}
                     {plus ? " (+)" : ""} · {scope === "direct" ? "Direct skill link" : "Component"}

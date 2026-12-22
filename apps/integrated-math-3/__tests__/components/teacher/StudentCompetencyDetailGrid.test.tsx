@@ -495,3 +495,79 @@ it("copies the review key and ordered checks on each visible row and clears the 
     vi.unstubAllGlobals();
   }
 });
+
+it("links only exact core codes in recorded scores, with or without the HS prefix", () => {
+  const detail = createMockDetail();
+  const codes = ["HSA-APR.D.6", "F-BF.B.4a", "HSF-BF.B.4", "F-BF.B.4b", "A-APR.6", "constructor"];
+  detail.competencies = codes.map((standardCode, i) => ({
+    ...detail.competencies[0],
+    standardCode,
+    standardId: String(i),
+  }));
+  render(
+    <StudentCompetencyDetailGrid
+      detail={detail}
+      core={{ "A-APR.D.6": "Division", "F-BF.B.4a": "Inverses" }}
+    />,
+  );
+  const links = screen.getAllByRole("link", { name: /Check standard/ });
+  expect(links.map((a) => a.getAttribute("href"))).toEqual([
+    "/teacher/assessments?standard=A-APR.D.6&form=entry",
+    "/teacher/assessments?standard=F-BF.B.4a&form=entry",
+  ]);
+  expect(screen.getByText("HSA-APR.D.6")).toBeVisible();
+});
+
+it("separates component work, new tasks and repeated scores and clears a previous selection", () => {
+  const code = "A-APR.D.6";
+  const core = { [code]: "Polynomial division", "S-IC.B.5": "Comparing treatments" };
+  const entry = {
+    lesson: "2.4",
+    example: 2,
+    attempt: 1,
+    at: Date.UTC(2026, 11, 17),
+    score: 7,
+    maxScore: 8,
+    skill: "Long division",
+    standards: [
+      { code, scope: "direct" },
+      { code: "F-IF.B.4", scope: "component" },
+    ],
+  };
+  const detail = {
+    ...createMockDetail(),
+    history: [
+      { ...entry, attempt: 2, at: Date.UTC(2026, 11, 21), score: 8 },
+      { ...entry, example: 3, standards: [{ code, scope: "component" }] },
+      entry,
+      {
+        ...entry,
+        example: 1,
+        skill: "Another skill",
+        standards: [{ code: "F-IF.B.4", scope: "direct" }],
+      },
+    ],
+  };
+  const { rerender } = render(<StudentCompetencyDetailGrid detail={detail} core={core} />);
+  const select = () => screen.getByLabelText("Common Core standard");
+  fireEvent.change(select(), { target: { value: code } });
+  expect(screen.getByText(/Direct tasks 1 · Component tasks 1 · Repeat attempts 1/)).toBeVisible();
+  expect(screen.getByText(/2026-12-17 to 2026-12-21/)).toBeVisible();
+  expect(screen.queryByText("Another skill")).toBeNull();
+  expect(screen.queryByText(/F-IF.B.4 · Component/)).toBeNull();
+  expect(screen.getByText("8/8")).toBeVisible();
+  expect(screen.getAllByText("7/8")).toHaveLength(2);
+  const evidence = screen.getByLabelText<HTMLTextAreaElement>("Common Core evidence text");
+  expect(evidence.value.split("\n")).toHaveLength(3);
+  expect(evidence.value).not.toContain("F-IF");
+  fireEvent.change(screen.getByLabelText("Strand on this page"), {
+    target: { value: "Functions" },
+  });
+  expect(select()).toHaveValue("");
+  expect(evidence.value).not.toContain(code);
+  expect(screen.queryByText("Polynomial division")).toBeNull();
+  fireEvent.change(select(), { target: { value: "F-IF.B.4" } });
+  rerender(<StudentCompetencyDetailGrid detail={{ ...detail, studentId: "s2" }} core={core} />);
+  expect(select()).toHaveValue("");
+  expect(evidence.isConnected).toBe(false);
+});

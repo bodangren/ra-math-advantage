@@ -1,3 +1,4 @@
+import checks from "@/curriculum/standard-checks.json";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
@@ -52,7 +53,12 @@ export default async function TeacherStudentCompetencyPage({ params, searchParam
       </header>
 
       <section aria-label="Student competency detail">
-        <StudentCompetencyDetailGrid detail={studentCompetencyDetail} />
+        <StudentCompetencyDetailGrid
+          detail={studentCompetencyDetail}
+          core={Object.fromEntries(
+            Object.entries(checks).map(([code, item]) => [code, item.title]),
+          )}
+        />
       </section>
     </div>
   );
