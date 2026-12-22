@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   The [IM3 standard review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-standard-scope-on-22-december) distinguishes the original skill link from the work in the course. The report checks all 177 MAP course references.
    The [IM3 Module 5 review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-module-5-on-22-december) adds six draft skills and five lesson placements. The candidate has 988 skills and 130 prerequisites. No assignment gained credit.
    The [IM3 methods in Modules 1 to 3](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-methods-in-modules-1-to-3-on-22-december) add six draft skills. The previous review had 982 skills and 128 prerequisites. Keep all mastery holds in effect.
    The [review of follow-up questions](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#review-of-follow-up-questions-on-22-december) covers 142 questions. We revised 13 questions and one earlier step. Teachers still need to read student proofs.

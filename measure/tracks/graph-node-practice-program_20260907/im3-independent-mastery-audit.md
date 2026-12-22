@@ -326,7 +326,7 @@ The attached skills have six incoming hard prerequisites in the pinned graph. Ea
 | 9.6-2 | `math.us-hs.skill.graph-horizontal-translations-of-trigonometric-functions` | 464 | Int3_0906 #7–12 | Graph and analyze a shifted, dilated sine curve. |
 | 9.6-3 | `math.us-hs.skill.graph-vertical-translations-of-trigonometric-functions` | 465 | Int3_0906 #13–18 | Graph a vertical translation and give its midline. |
 | 9.6-4 | Hold | 466–467 | Int3_0906 #19–20 | Models a translated periodic situation. No exact matching skill in this batch. |
-| 9.6-5 | `math.us-hs.skill.write-a-sinusoidal-function-from-its-graph` | 468 | Int3_0906 #21–22 | Reads graph features, writes the sinusoidal rule and graphs the resulting rule. |
+| 9.6-5 | `math.us-hs.skill.write-a-sinusoidal-function-from-its-graph` | 468 | Int3_0906 #21–22 | Identifies four graph features and writes the sinusoidal rule. Check a separate graph from a given rule. |
 | 9.7-1 | `math.us-hs.skill.find-values-of-angle-measures-by-using-inverse-trigonometric` | 473 | Int3_0907 #1–9 | Evaluates inverse trig functions and gives exact principal angles. |
 | 9.7-2 | `math.us-hs.skill.evaluate-inverse-trigonometric-functions` | 473–474 | Int3_0907 #10–18 | Evaluates a composite inverse-trig expression. The inverse-angle skill does not cover composition. |
 | 9.7-3 | `math.us-hs.skill.find-values-of-angle-measures-by-using-inverse-trigonometric` | 474 | Int3_0907 #19–30 | Finds and rounds an angle with inverse trig. |

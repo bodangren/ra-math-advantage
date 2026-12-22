@@ -44,6 +44,25 @@ Use the [combined objective worksheets](#independent-work-for-combined-objective
 
 **Grading in January.** The server scores supported answers. Teachers use rubrics for work that requires judgment. The [artificial intelligence (AI) grading plan](../../archive/openrouter-sdk-ai-layer_20261114/spec.md#follow-up-work) requires a later evaluation with real work that teachers have scored. No AI score changes student mastery in these four courses.
 
+### IM3 standard scope on 22 December
+
+Open **Student progress** in the [teacher report](../../../outputs/hs-curriculum-review.html). Select **Review IM3 work**. Paste the evidence from the IM3 teacher page. Check the date and the lesson before you make a decision.
+
+A direct skill link describes the shared skill. **IM3 component only** means that this course covers part of the standard through that skill. A full score on a component cannot establish mastery. Check the full standard on separate independent work. Keep the earlier and current periods separate.
+
+| Row | Evidence in IM3 | Teacher check |
+|---|---|---|
+| [589](../../../outputs/hs-curriculum-review.html#shared-589) | Exercises 9.1-4 to 9.1-6 test angle conversions and arc length separately. All three exercises remain on hold. | For [F-TF.A.1](https://www.thecorestandards.org/Math/Content/HSF/TF/), ask why a central angle that gives arc length 3 at radius 2 gives arc length 1.5 on the unit circle. |
+| [676](../../../outputs/hs-curriculum-review.html#shared-676) | Students can simplify the radicals in 4.3-2 and 4.5-1, 2 and 4 by extracting perfect powers. | For [N-RN.A.2](https://www.thecorestandards.org/Math/Content/HSN/RN/), ask for the rational exponent rule. Check the domain and the sign of each even root. |
+| [711](../../../outputs/hs-curriculum-review.html#shared-711) | Exercise 1.5-10 requires vertex form and the maximum. It directly addresses [A-SSE.B.3b](https://www.thecorestandards.org/Math/Content/HSA/SSE/). The lesson objective covers equation solving. | Ask how the sign of the leading coefficient determines the type of extreme value. Check the solution of an equation separately. |
+| [850](../../../outputs/hs-curriculum-review.html#shared-850) | Exercise 9.6-5 requires four graph features and a sine equation. The student receives the graph. | For [F-BF.B.3](https://www.thecorestandards.org/Math/Content/HSF/BF/), also ask for a graph from a rule with a nonzero phase shift. See the [assignment review](./im3-independent-mastery-audit.md). |
+
+**Coverage.** All 201 assignments retain their 289 original links. On 18 exercises, 20 links cover only a component in IM3 despite a direct shared skill link. The same 72 links still qualify for teacher review of the full standard. The report checks the scope in IM3 and the exact lesson independently. The student receives no automatic credit.
+
+**MAP Growth.** The report now includes five omitted component links for continuity, finite sums, inverse variation, directed angles and angle conversion. All 177 course references agree with the standards table. The 12 area summaries include additional mathematics. The default score comparison still uses only core standards. No school correlation follows from these counts.
+
+**Local verification.** The teacher export retained the scores of 2/2 for 4.5-1 and 5/5 for 9.6-5. The report accepted all three exported rows. Both standards with a direct shared skill link stayed unknown. Neither offered a mastery decision. The check used local demo accounts at two screen widths. All 101 report tests and 170 focused app tests passed. Root checks and the IM3 build passed.
+
 ### IM3 Module 5 on 22 December
 
 Use the [teacher report](../../../outputs/hs-curriculum-review.html) after a partial score. Select **Check this step separately**. Check the student's method before assigning earlier work. The link opens a worksheet. It cannot change a grade or transfer credit.
