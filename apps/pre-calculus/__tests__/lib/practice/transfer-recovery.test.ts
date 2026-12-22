@@ -5,19 +5,30 @@ import { changeTransfer } from "@/lib/practice/change-transfer";
 import { ratesTransfer } from "@/lib/practice/rates-transfer";
 import { polynomialsTransfer } from "@/lib/practice/polynomials-transfer";
 import { tangentTransfer } from "@/lib/practice/tangent-transfer";
+import { rationalTransfer } from "@/lib/practice/rational-transfer";
+import { representationsTransfer } from "@/lib/practice/representations-transfer";
 import change from "@/curriculum/skill-checks/change.json";
 import rates from "@/curriculum/skill-checks/rates.json";
 import polynomials from "@/curriculum/skill-checks/polynomials.json";
 import tangent from "@/curriculum/skill-checks/tangent.json";
-it("routes all 996 parts to a specific earlier step, retry and return with one copy per operation", () => {
+import rational from "@/curriculum/skill-checks/rational.json";
+it("routes all scored parts to a specific earlier step, retry and return with one copy per operation", () => {
   let count = 0;
   const returns = new Set<string>();
-  for (const { row } of Object.values({ ...change, ...rates, ...polynomials, ...tangent })) {
+  for (const { row } of Object.values({
+    ...change,
+    ...rates,
+    ...polynomials,
+    ...tangent,
+    ...rational,
+  })) {
     for (let seed = 0; seed < 12; seed++) {
       const q =
         changeTransfer(row, seed) ??
         ratesTransfer(row, seed) ??
         polynomialsTransfer(row, seed) ??
+        rationalTransfer(row, seed) ??
+        representationsTransfer(row, seed) ??
         tangentTransfer(row, seed)!;
       const ids = q.parts.map((p) => p.id);
       const individual = ids.map((id) => {
@@ -60,8 +71,8 @@ it("routes all 996 parts to a specific earlier step, retry and return with one c
       expect(recoveryChecks(row, ["unrelated"])).toEqual([]);
     }
   }
-  expect(count).toBe(996);
-  expect(returns.size).toBe(54);
+  expect(count).toBe(1428);
+  expect(returns.size).toBe(74);
 });
 it("uses separate checks for a missed conjugate, a product, and the total degree", () => {
   expect(recoveryChecks(870, ["imaginary", "constant", "degree"])).toHaveLength(3);
@@ -81,7 +92,7 @@ it("matches the teacher report to every scored part and its actual earlier quest
     apOperations: Record<string, { earlierLesson: string; step: unknown; skill: number | null }>;
     skills: { "All lessons and evidence status": string }[];
   };
-  expect(Object.keys(report.apPractice)).toHaveLength(19);
+  expect(Object.keys(report.apPractice)).toHaveLength(29);
   // This step supplies the rate. It only checks its interpretation in context.
   for (const [row, part, skill] of [
     [860, "velocity", 745],
@@ -91,11 +102,28 @@ it("matches the teacher report to every scored part and its actual earlier quest
     [872, "crossings", 778],
     [760, "lower", 753],
     [760, "upper", 753],
+    [878, "a", 868],
+    [879, "lower", 992],
+    [879, "zero", 879],
+    [880, "signs", 760],
+    [881, "count", 810],
+    [882, "left", 814],
+    [818, "hole", 992],
+    [883, "linear", 690],
+    [767, "subtraction", 688],
+    [884, "pascal", 769],
+    [885, "remainder", 767],
   ] as const) {
     expect.soft(report.apOperations[report.apPractice[row].parts[part]].skill, part).toBe(skill);
   }
   const titles = new Set<string>();
-  for (const { row, title } of Object.values({ ...change, ...rates, ...polynomials, ...tangent })) {
+  for (const { row, title } of Object.values({
+    ...change,
+    ...rates,
+    ...polynomials,
+    ...tangent,
+    ...rational,
+  })) {
     const task = report.apPractice[row];
     expect(task.title).toBe(title);
     for (let seed = 0; seed < 12; seed++) {
@@ -103,6 +131,8 @@ it("matches the teacher report to every scored part and its actual earlier quest
         changeTransfer(row, seed) ??
         ratesTransfer(row, seed) ??
         polynomialsTransfer(row, seed) ??
+        rationalTransfer(row, seed) ??
+        representationsTransfer(row, seed) ??
         tangentTransfer(row, seed)!;
       expect(Object.keys(task.parts)).toEqual(question.parts.map(({ id }) => id));
       for (const { id } of question.parts) {

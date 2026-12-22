@@ -1,0 +1,202 @@
+{
+  "math.us-hs.skill.classify-rational-end-behavior-three-cases": {
+    "title": "Classify both ends of a rational graph",
+    "lesson": "Topic 1.7",
+    "row": 878,
+    "criteria": "Check the degrees and the leading terms in all three cases. Require a limit at each end and a reason for the shape of the graph.",
+    "check": "Ask what happens to 7/x as x tends to either infinity. The magnitude tends to zero. The sign changes between the two ends.",
+    "help": "Review the leading term of a polynomial in Topic 1.6. Divide the leading terms. Check the parity of the remaining power before you draw either end.",
+    "entry": {
+      "prompt": "Compare A(x) = (3x − 5)/(x² + 4), B(x) = (2 − 6x²)/(3x² + 1) and C(x) = (x² + 5)/(x − 2). For each, compare the degrees. State both end limits. Draw the two ends and label any horizontal or slant asymptote.",
+      "solution": "A has degree 1 over 2. Its leading ratio 3/x gives a limit of 0 on both ends. Draw the left end below y = 0 and the right above. B has equal degrees. Both ends approach y = −2 from above because B + 2 = 4/(3x² + 1). For C, division gives x + 2 + 9/(x − 2). The left end falls to −∞ below y = x + 2. The right rises to +∞ above that line."
+    },
+    "return": {
+      "prompt": "A student claims every rational function with a larger numerator degree has a slant asymptote. Test the claim with F(x) = (1 − 2x⁴)/(x² + 1). Compare both end limits with those of G(x) = (1 − 2x⁴)/(x⁴ + 1) and H(x) = (1 − 2x⁴)/(x⁵ + 1). Explain each choice.",
+      "solution": "The claim fails. The degree difference for F is 2. Its leading ratio is −2x², so both limits are −∞. The graph approaches the quadratic y = −2x² + 2 because the remainder term is −1/(x² + 1). G has equal degrees, so both limits are −2. H has leading ratio −2/x, so both limits are 0. The left end approaches from above and the right from below."
+    },
+    "confirmation": {
+      "prompt": "Let R(x) = (ax³ + 1)/(xⁿ + 2), where a is nonzero and n is 2, 3 or 4. Both ends approach 5. Determine n and a. Keep this a and classify both ends for each other value of n. Give any horizontal or slant asymptote.",
+      "solution": "A finite nonzero limit requires equal degrees, so n = 3. The leading coefficient ratio gives a = 5. The horizontal asymptote is y = 5. For n = 4, the leading ratio 5/x gives limit 0 at both ends and asymptote y = 0. For n = 2, division gives 5x + (1 − 10x)/(x² + 2). The left limit is −∞ and the right limit is +∞. The slant asymptote is y = 5x."
+    }
+  },
+  "math.us-hs.skill.find-rational-function-zeros-with-domain-restrictions": {
+    "title": "Find the zeros in the original domain",
+    "lesson": "Topic 1.8",
+    "row": 879,
+    "criteria": "Require the original exclusions and all real numerator roots. Check each candidate against the original denominator. Ask for a reason when a candidate fails.",
+    "check": "Ask if 4 is a zero of (x − 4)/(x − 4). Both parts vanish at 4, so the original function is undefined there.",
+    "help": "Factor both polynomials. List the denominator zeros before you simplify. Cross out any numerator root that is outside the domain.",
+    "entry": {
+      "prompt": "Find the real zeros and domain of f(x) = (x² − x − 20)/(x² − 7x + 10). Explain whether each numerator root gives an x-intercept.",
+      "solution": "Factor to get (x − 5)(x + 4)/[(x − 5)(x − 2)]. Exclude 5 and 2. The numerator vanishes at 5 and −4. At 5 the original denominator is zero. At −4 both denominator factors are nonzero. The only intercept on the x-axis is (−4, 0)."
+    },
+    "return": {
+      "prompt": "A student reports two zeros for g(x) = (x + 3)²(x − 6)/[(x + 3)(x² + 1)]. After cancellation the numerator still has x + 3. Decide whether the student is correct. Give the domain and mark every valid x-intercept.",
+      "solution": "The original domain excludes −3 because x² + 1 is positive and x + 3 vanishes there. The reduced numerator vanishes at −3 and 6. The exclusion at −3 still applies. Only (6, 0) is an x-intercept. The student counted an excluded input."
+    },
+    "confirmation": {
+      "prompt": "For h(x) = (x² − 16)/[(x − c)(x + 1)], find all real values of c that leave exactly one real zero. Give that zero and both excluded inputs in each case. Explain why no other c works.",
+      "solution": "The numerator factors as (x − 4)(x + 4). Its roots are 4 and −4. The exclusion at −1 removes neither. If c = 4, exclude 4 and −1. The only zero is −4. If c = −4, exclude −4 and −1. The only zero is 4. Every other c leaves both roots in the domain."
+    }
+  },
+  "math.us-hs.skill.solve-rational-inequalities-by-sign-chart": {
+    "title": "Solve a rational inequality with a sign chart",
+    "lesson": "Topic 1.8",
+    "row": 880,
+    "criteria": "Require a sign chart with every boundary. Check repeated factors, holes, vertical asymptotes and equality at each endpoint. This check covers the sign method only.",
+    "check": "Ask for the signs of (x − 2)² just before and just after 2. Both are positive. The value at 2 is zero.",
+    "help": "Mark every original denominator zero with an open circle. Mark valid numerator zeros separately. Test a point in each interval. Keep a hole out of the solution even if both adjacent signs work.",
+    "entry": {
+      "prompt": "Draw a sign chart and solve [(x + 3)(x − 1)²(x − 4)]/[(x + 3)(x + 1)] ≤ 0. Classify every boundary. Explain each endpoint and write the solution as intervals.",
+      "solution": "Cancel x + 3 but exclude −3. There is a hole at −3 and a vertical asymptote at −1. The zeros are 1 and 4. Testing −4, −2, 0, 2 and 5 gives signs +, +, −, −, +. The double zero at 1 preserves the sign. Both zeros satisfy equality. Neither excluded input is allowed. The solution is (−1, 4]."
+    },
+    "return": {
+      "prompt": "A student includes every x > −2 in the solution of [(x − 5)(x + 2)]/[(x − 5)(x − 1)²] > 0. Draw a sign chart. Correct the answer and explain the effect of each denominator factor.",
+      "solution": "The reduced rule is (x + 2)/(x − 1)² with exclusions 1 and 5. The zero is −2. The vertical asymptote at 1 has even multiplicity. The hole is at 5. Testing −3, 0, 2 and 6 gives signs −, +, +, +. Strict inequality excludes −2. Split the positive intervals at both excluded inputs. The solution is (−2, 1) ∪ (1, 5) ∪ (5, ∞)."
+    },
+    "confirmation": {
+      "prompt": "Solve [(x − 2)(x + 4)²]/[(x − 2)(x − 6)] ≥ 0. Draw a sign chart and mark the solution on a number line. Identify any isolated solution. Explain every open and closed endpoint.",
+      "solution": "Exclude 2 and 6. Cancel x − 2 to expose a hole at 2. The vertical asymptote is x = 6. The double zero is −4. Testing −5, 0, 3 and 7 gives signs −, −, −, +. Equality includes −4 alone. Mark a solid point at −4. Keep 2 and 6 open. Shade to the right of 6. The solution is {−4} ∪ (6, ∞)."
+    }
+  },
+  "math.us-hs.skill.identify-vertical-asymptotes-by-factoring": {
+    "title": "Find vertical asymptotes after cancellation",
+    "lesson": "Topic 1.9",
+    "row": 881,
+    "criteria": "Check factor counts before and after cancellation. Require every vertical asymptote and the original restrictions. A canceled copy can leave another copy in the denominator.",
+    "check": "Ask what remains when (x + 2) divides (x + 2)³. Two factors remain, so the quotient is (x + 2)².",
+    "help": "Factor the numerator and denominator. Match copies one at a time. Mark an asymptote only if a denominator factor remains after every possible cancellation.",
+    "entry": {
+      "prompt": "Factor f(x) = (x² − 16)/[(x − 4)²(x + 4)(x − 7)]. List the original restrictions. Find and justify all vertical asymptotes. Draw their positions on labeled axes.",
+      "solution": "The numerator is (x − 4)(x + 4). Exclude −4, 4 and 7. Cancel one copy of each common factor. The reduced rule is 1/[(x − 4)(x − 7)]. Draw dashed lines at x = 4 and x = 7. The numerator stays nonzero there. All copies of x + 4 cancel, so −4 gives a hole."
+    },
+    "return": {
+      "prompt": "A student cancels x + 1 in g(x) = (x² − x − 2)/[(x + 1)³(x − 2)] and concludes that there are no vertical asymptotes. Show the factor counts and correct the claim. Give all excluded inputs.",
+      "solution": "Factor the numerator as (x + 1)(x − 2). Exclude −1 and 2. The factor x − 2 cancels completely. One of three copies of x + 1 cancels. The rule reduces to 1/(x + 1)². The vertical asymptote is x = −1. The exclusion at 2 gives a hole."
+    },
+    "confirmation": {
+      "prompt": "Compare P(x) = (x² − 6x + 9)/[(x − 3)²(x + 5)] and Q(x) = (x² − 6x + 9)/[(x − 3)³(x + 5)]. Do their vertical asymptotes agree? Factor both expressions and explain the difference.",
+      "solution": "Both domains exclude 3 and −5. Both numerators equal (x − 3)². For P, both copies cancel. Its reduced rule is 1/(x + 5), so its only vertical asymptote is x = −5. For Q, one copy remains in the denominator. Its reduced rule is 1/[(x − 3)(x + 5)]. Its vertical asymptotes are x = 3 and x = −5."
+    }
+  },
+  "math.us-hs.skill.write-one-sided-limit-statements-at-vertical-asymptotes": {
+    "title": "Write limits from each side of an asymptote",
+    "lesson": "Topic 1.9",
+    "row": 882,
+    "criteria": "Check the local signs and both one-sided statements at each supplied asymptote. Require the sketches to agree with the limits. This task gives the asymptote locations.",
+    "check": "Ask for the signs of 1/(x + 3) at −3.1 and −2.9. The values are −10 and 10.",
+    "help": "Use the sign of the numerator near the given input. Check the denominator on each side. Draw a vertical dashed line and place an arrow on each side.",
+    "entry": {
+      "prompt": "At the vertical asymptote x = 4 of f(x) = (1 − 2x)/(x − 4), write both one-sided limits. Explain the signs and sketch the nearby branches.",
+      "solution": "The numerator tends to −7. On the left, x − 4 is a small negative number. On the right, it is positive. Thus lim(x→4⁻) f(x) = +∞ and lim(x→4⁺) f(x) = −∞. Draw the left branch rising and the right branch falling as they approach x = 4."
+    },
+    "return": {
+      "prompt": "A sketch of g(x) = (x − 5)/(x + 2)² points up on the left of x = −2 and down on the right. Check both arrows. Write the two one-sided limits and correct the sketch.",
+      "solution": "The numerator tends to −7. The squared denominator tends to zero through positive values on both sides. Thus lim(x→−2⁻) g(x) = −∞ and lim(x→−2⁺) g(x) = −∞. Draw both arrows downward next to x = −2."
+    },
+    "confirmation": {
+      "prompt": "For h(x) = 6/[(x + 1)(x − 3)], the vertical asymptotes are x = −1 and x = 3. Write all four one-sided limits. Show the factor signs. Sketch the ends of the branches at each line.",
+      "solution": "Near −1 the factor x − 3 is negative. The product changes from positive to negative. Thus lim(x→−1⁻) h(x) = +∞ and lim(x→−1⁺) h(x) = −∞. Near 3 the factor x + 1 is positive. The product changes from negative to positive. Thus lim(x→3⁻) h(x) = −∞ and lim(x→3⁺) h(x) = +∞. Draw both inner ends down and both outer ends up."
+    }
+  },
+  "math.us-hs.skill.distinguish-holes-from-vertical-asymptotes": {
+    "title": "Distinguish holes from vertical asymptotes",
+    "lesson": "Topic 1.10",
+    "row": 818,
+    "criteria": "Check each classification before you check the hole coordinates. Require an open circle at each missing point and a vertical line at each surviving denominator zero.",
+    "check": "Ask what happens at x = 2 in (x − 2)/(x − 2). The simplified expression tends to 1. The original expression is undefined there.",
+    "help": "List the original exclusions. Cancel common factors. Use the reduced rule to find a finite height at each hole. Check whether any denominator factor remains.",
+    "entry": {
+      "prompt": "Find and classify the discontinuities of f(x) = (x² + x − 12)/(x² − 5x + 6). Give each hole coordinate. Sketch both branches and mark the missing point.",
+      "solution": "Factor to get (x + 4)(x − 3)/[(x − 3)(x − 2)]. Exclude 2 and 3. The reduced rule is 1 + 6/(x − 2). The vertical asymptote is x = 2. At 3 the reduced height is 7. Draw the left branch through (−4, 0) and (0, −2) below y = 1. Draw the right branch above y = 1 through (4, 4) and (5, 3). Leave an open circle at (3, 7)."
+    },
+    "return": {
+      "prompt": "A student marks a zero at −2 and a hole at 1 for g(x) = (x + 2)²(x − 1)/[(x + 2)(x − 1)²]. Check both marks. Show the cancellation. Sketch the graph with corrected labels.",
+      "solution": "Both inputs are excluded. Cancellation gives (x + 2)/(x − 1) = 1 + 3/(x − 1). Mark the hole (−2, 0) with an open circle. It is outside the domain, so the graph has no zero. A denominator factor remains at 1. Draw x = 1 as a vertical asymptote. The left branch passes through (0, −2) below y = 1. The right passes through (2, 4) above y = 1."
+    },
+    "confirmation": {
+      "prompt": "For h(x) = (x² − 1)(2x + 3)/[(x − 1)(x + 1)(x − 4)], classify every excluded input. Compute any missing heights. Sketch the graph near the discontinuities. Explain why canceling two factors can produce holes at different heights.",
+      "solution": "Since x² − 1 = (x − 1)(x + 1), both linear factors cancel. Exclude −1, 1 and 4. The reduced rule is (2x + 3)/(x − 4). Substitution gives open circles at (−1, −1/5) and (1, −5/3). Their heights depend on the input in the reduced rule. At 4 the numerator tends to 11. Draw a vertical asymptote at x = 4 with the left end down and the right end up."
+    }
+  },
+  "math.us-hs.skill.construct-rational-functions-with-specified-discontinuities": {
+    "title": "Build a rational rule with specified discontinuities",
+    "lesson": "Topic 1.10",
+    "row": 883,
+    "criteria": "Accept equivalent constructions. Require the original denominator, the reduced rule and an explanation of each excluded input. Score the construction separately from any calculation of a missing height.",
+    "check": "Ask which factor belongs in both parts of a fraction to remove its value at 6. Multiply both parts by x − 6 if the reduced denominator is nonzero there.",
+    "help": "Start with the denominator factors that must remain. Add the required numerator zeros. Multiply both parts by a common factor for each hole. Test the resulting domain.",
+    "entry": {
+      "prompt": "Construct a rational function with a hole at x = −4, a vertical asymptote at x = 3 and a zero at x = 2. The horizontal asymptote must be y = −2. Show the original and reduced forms. Justify all four features.",
+      "solution": "Use f(x) = −2(x − 2)(x + 4)/[(x − 3)(x + 4)]. The domain excludes −4 and 3. Cancel x + 4 to get −2(x − 2)/(x − 3). The reduced value at −4 is finite, so the original graph has a hole there. The denominator still vanishes at 3. The numerator vanishes at 2. The leading coefficient ratio gives y = −2."
+    },
+    "return": {
+      "prompt": "A proposed rule is (x − 5)/[(x + 2)(x − 1)]. Change it to keep the zero at 5, make a hole at 1 and keep a vertical asymptote at −2. Both branches must rise to +∞ near −2. Explain your changes.",
+      "solution": "One solution is g(x) = (5 − x)(x − 1)/[(x + 2)²(x − 1)]. Exclude −2 and 1. Cancel x − 1 to get (5 − x)/(x + 2)². The value at 1 would be finite, so mark a hole there. The squared denominator approaches zero through positive values at −2 and the numerator tends to 7. Both branches rise near −2. The only zero is 5."
+    },
+    "confirmation": {
+      "prompt": "Construct a rational function whose only holes occur at x = 0 and x = 6. It must have exactly two vertical asymptotes at x = −3 and x = 2. It must have no real zeros and pass through (1, 2). Show how you choose the scale factor.",
+      "solution": "Start with k/[(x + 3)(x − 2)]. At 1 the denominator is −4, so k/(−4) = 2 gives k = −8. Use h(x) = −8x(x − 6)/[x(x − 6)(x + 3)(x − 2)]. The common factors leave holes at 0 and 6. The reduced denominator leaves vertical asymptotes at −3 and 2. The nonzero constant numerator gives no zeros."
+    }
+  },
+  "math.us-hs.skill.divide-polynomials-by-using-long-division": {
+    "title": "Divide polynomials by long division",
+    "lesson": "Topic 1.11",
+    "row": 767,
+    "criteria": "Require long division with aligned powers and each subtraction. Check the quotient and remainder by multiplication. The remainder must have lower degree than the divisor. An asymptote alone is insufficient.",
+    "check": "Ask for the first quotient term of (6x³ + 5)/(2x − 1). It is 3x². Subtracting 6x³ − 3x² leaves 3x² + 5.",
+    "help": "Review Integrated Math 3, Lesson 2.4. Insert a zero coefficient for each missing degree. Divide the leading terms. Multiply the divisor by that term and subtract the entire product.",
+    "entry": {
+      "prompt": "Use long division to divide 2x³ + 5x − 4 by x − 2. Show every subtraction. Write the dividend as divisor times quotient plus remainder. Verify your result.",
+      "solution": "Start with 2x³ + 0x² + 5x − 4. Subtract 2x²(x − 2) to leave 4x² + 5x − 4. Subtract 4x(x − 2) to leave 13x − 4. Subtract 13(x − 2) to leave 22. The quotient is 2x² + 4x + 13. Check that (x − 2)(2x² + 4x + 13) + 22 = 2x³ + 5x − 26 + 22 = 2x³ + 5x − 4."
+    },
+    "return": {
+      "prompt": "Use long division to rewrite (6x² + x − 7)/(2x − 3) as a polynomial plus a proper fraction. Verify the division. Give the restriction and justify the slant asymptote.",
+      "solution": "Divide 6x² by 2x to get 3x. Subtract 3x(2x − 3) to leave 10x − 7. Subtract 5(2x − 3) to leave 8. Check that (2x − 3)(3x + 5) + 8 = 6x² + x − 15 + 8. The rule is 3x + 5 + 8/(2x − 3) for x ≠ 3/2. The fraction tends to 0 at both ends, so the slant asymptote is y = 3x + 5."
+    },
+    "confirmation": {
+      "prompt": "A student says the remainder must be constant when dividing x⁴ − 2x³ + 4x − 1 by x² + 1. Use long division to decide. Include the missing power and verify the identity.",
+      "solution": "Write x⁴ − 2x³ + 0x² + 4x − 1. Subtract x²(x² + 1) to leave −2x³ − x² + 4x − 1. Subtract −2x(x² + 1) to leave −x² + 6x − 1. Subtract −1(x² + 1) to leave 6x. The remainder has degree 1, below 2. Check that (x² + 1)(x² − 2x − 1) + 6x = x⁴ − 2x³ − 2x − 1 + 6x. The claim is false."
+    }
+  },
+  "math.us-hs.skill.apply-binomial-theorem-and-pascal-triangle": {
+    "title": "Expand a binomial with Pascal’s triangle",
+    "lesson": "Topic 1.11",
+    "row": 884,
+    "criteria": "Require the correct row, powers and signs. Ask how a coefficient counts choices from the factors. Check the requested identity separately.",
+    "check": "Ask for the coefficient of a²b in (a + b)³. There are three choices for the factor that supplies b, so the coefficient is 3.",
+    "help": "Write row zero as 1. Add adjacent entries to form the next row and put 1 at each end. Use descending powers of the first term and ascending powers of the second.",
+    "entry": {
+      "prompt": "Use Pascal’s triangle and the binomial theorem to expand (x − 4)⁴. Explain the sign and size of the x² coefficient. Use the expansion to justify the identity 1 − 4 + 6 − 4 + 1 = 0.",
+      "solution": "Row 4 is 1, 4, 6, 4, 1. The expansion is x⁴ − 16x³ + 96x² − 256x + 256. Choose two of the four factors to supply −4 in 6 ways. The coefficient is 6(−4)² = 96. Set x = 4. The left side is 0 and every term on the right contains 4⁴. Divide by 4⁴ to get the identity."
+    },
+    "return": {
+      "prompt": "Expand (2t + 1)⁵ with the binomial theorem. Use Pascal’s triangle to justify the row. Explain the coefficient of t³. Show why the sum of the coefficients is 243.",
+      "solution": "Add adjacent entries of row 4 and place 1 at each end. Row 5 is 1, 5, 10, 10, 5, 1. The expansion is 32t⁵ + 80t⁴ + 80t³ + 40t² + 10t + 1. There are 10 ways to choose three factors for 2t. The coefficient is 10 · 2³ = 80. Set t = 1 to get the sum (2 + 1)⁵ = 243."
+    },
+    "confirmation": {
+      "prompt": "Use Pascal’s triangle to expand (u − 2v)⁶. Explain why the middle entry of row 6 is 10 + 10. Find the coefficient of u³v³. Verify your expansion by substituting u = v = 1.",
+      "solution": "Row 6 is 1, 6, 15, 20, 15, 6, 1. To choose three factors for −2v, include the last factor and choose two of five, or omit it and choose three of five. Each case gives 10 choices. The coefficient is 20(−2)³ = −160. The expansion is u⁶ − 12u⁵v + 60u⁴v² − 160u³v³ + 240u²v⁴ − 192uv⁵ + 64v⁶. At u = v = 1, the sum is 1, equal to (1 − 2)⁶."
+    }
+  },
+  "math.us-hs.skill.convert-between-equivalent-representations-of-rational-functions": {
+    "title": "Choose equivalent forms of a rational function",
+    "lesson": "Topic 1.11",
+    "row": 885,
+    "criteria": "Require equivalent rules on the original domain. Check the purpose of each form. Require labeled intercepts, holes and asymptotes on the sketches.",
+    "check": "Ask if (x² − 25)/(x − 5) and x + 5 have identical graphs. The first graph has a hole at (5, 10).",
+    "help": "Use factored form to identify exclusions. Use division to separate a line or constant from the remainder term. Keep all original restrictions when you sketch.",
+    "entry": {
+      "prompt": "Rewrite f(x) = (x² − 3x − 10)/(x² − 7x + 10) in factored form and as a constant plus a proper fraction. Explain which form reveals the hole and which shows the end behavior. Sketch the graph with both intercepts. State the domain and range.",
+      "solution": "Factor to get (x − 5)(x + 2)/[(x − 5)(x − 2)]. Exclude 2 and 5. The canceled factor gives a hole at (5, 7/3). Division gives 1 + 4/(x − 2). Draw asymptotes x = 2 and y = 1. Draw the left branch below y = 1 through (−2, 0) and (0, −1). The right branch lies above y = 1 with the hole open. The range excludes 1 and 7/3 because only x = 5 would give 7/3."
+    },
+    "return": {
+      "prompt": "A graph follows y = −2 + 10/(x + 1) except for an open circle at x = −2. Write one quotient of factored polynomials and then expand it. Preserve the missing point. Label the intercepts, hole and asymptotes on a sketch.",
+      "solution": "Combine terms to get (−2x + 8)/(x + 1). Multiply both parts by x + 2. The rule is −2(x − 4)(x + 2)/[(x + 1)(x + 2)] = (−2x² + 4x + 16)/(x² + 3x + 2). Exclude −1 and −2. Mark the hole (−2, −12) on the left branch below y = −2. Draw the right branch through (0, 8) and (4, 0) above y = −2. The asymptotes are x = −1 and y = −2."
+    },
+    "confirmation": {
+      "prompt": "Compare p(x) = (x³ + 3x² − x − 3)/(x² + x − 6) and q(x) = x + 2 + 3/(x − 2). Use factoring and division to decide where their values agree. Sketch p with its intercepts and asymptotes. Explain how to change the sketch to get q.",
+      "solution": "Factor p as (x + 3)(x − 1)(x + 1)/[(x + 3)(x − 2)]. Exclude −3 and 2. Divide x² − 1 by x − 2 to obtain x + 2 with remainder 3. Thus p = q wherever p is defined. Draw x = 2 and y = x + 2 as asymptotes. Draw the left branch below the line. It passes through (−1, 0), (0, 1/2) and (1, 0). The right branch passes through (3, 8) above the line. Mark a hole at (−3, −8/5). Fill only that hole to get q."
+    }
+  }
+}

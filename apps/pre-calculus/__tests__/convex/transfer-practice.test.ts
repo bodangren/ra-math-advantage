@@ -14,7 +14,8 @@ import { topic11Db } from "./topic11Db";
 
 function setup() {
   const { ctx, rows } = topic11Db();
-  for (let i = 2; i <= 6; i++) {
+  for (let i = 2; i <= 11; i++) {
+    if (i === 8) continue;
     rows.lessons!.push({ _id: "lesson" + i, unitNumber: 1, orderIndex: i });
     rows.lesson_versions!.push({
       _id: "version" + i,
@@ -49,7 +50,7 @@ function setup() {
 it("provisions a separate family per exact dashboard skill and grades all forms on the server", async () => {
   const { rows, seed, run, read, submit, history } = setup();
   expect(await read(856)).toBeNull();
-  expect(await seed()).toBe(19);
+  expect(await seed()).toBe(29);
   expect(await seed()).toBe(0);
   const ids = new Set<string>();
   const covered = new Set<string>();
@@ -125,6 +126,61 @@ it("provisions a separate family per exact dashboard skill and grades all forms 
   expect(rows.learning_evidence).toEqual([]);
   expect(rows.srs_cards).toEqual([]);
 });
+
+const rationalTopics = [
+  [7, [878]],
+  [8, [879, 880]],
+  [9, [881, 882]],
+  [10, [818, 883]],
+  [11, [767, 884, 885]],
+] as const;
+
+it.each(rationalTopics)(
+  "opens Topic 1.%i directly and records separate attempts without credit",
+  async (topic, expected) => {
+    const { rows, run, seed, read, submit, history } = setup();
+    await seed();
+    const lesson = await run(getLesson, { learnerId: "student", unit: 1, topic });
+    expect(lesson.transferChecks.map((s: { row: number }) => s.row)).toEqual(expected);
+    for (const row of expected) {
+      const prompts = new Set<string>();
+      const answers = new Set<string>();
+      const ids = transferTask(row, 1).parts.map((p) => p.id);
+      expect(new Set(ids).size).toBe(ids.length);
+      for (let attempt = 1; attempt <= 12; attempt++) {
+        const task = await read(row);
+        expect(task).toMatchObject({ row, topic: "1." + topic, attempt });
+        expect(task.parts).toEqual(
+          transferTask(row, attempt).parts.map(({ id, label, choices }) => ({
+            id,
+            label,
+            ...(choices ? { choices } : {}),
+          })),
+        );
+        const question = transferTask(row, attempt);
+        expect(question.parts.map((p) => p.id)).toEqual(ids);
+        const values = Object.fromEntries(question.parts.map((p) => [p.id, String(p.answer)]));
+        prompts.add(question.prompt);
+        answers.add(JSON.stringify(values));
+        const result = await submit(row, attempt, values);
+        expect(result).toMatchObject({ missed: [], score: ids.length, maxScore: ids.length });
+        const stored = rows.activity_submissions!.at(-1)!;
+        expect(stored.stableActivityId).toBe(task.nodeId + ".transfer.v1");
+        expect(practiceSubmissionEnvelopeSchema.safeParse(stored.submissionData).success).toBe(
+          true,
+        );
+      }
+      expect(prompts.size, String(row)).toBe(12);
+      expect(answers.size, String(row)).toBe(12);
+      expect(transferTask(row, 13)).toEqual(transferTask(row, 1));
+    }
+    const result = await history(null, 50);
+    expect(result.invalid).toBe(0);
+    expect(result.page).toHaveLength(expected.length * 12);
+    expect(rows.learning_evidence).toEqual([]);
+    expect(rows.srs_cards).toEqual([]);
+  },
+);
 
 it("preserves the first answer, checks equivalent numbers, and gives feedback for the missed step only", async () => {
   const { seed, rows, run, submit, read } = setup();
@@ -204,7 +260,26 @@ it.each([
 it("uses each stored wrong answer for the same step on save, replay, reload and teacher review", async () => {
   let count = 0;
   for (const row of [
-    856, 857, 858, 859, 860, 861, 862, 863, 864, 865, 866, 867, 868, 640, 870, 872, 760, 874, 919,
+    856,
+    857,
+    858,
+    859,
+    860,
+    861,
+    862,
+    863,
+    864,
+    865,
+    866,
+    867,
+    868,
+    640,
+    870,
+    872,
+    760,
+    874,
+    919,
+    ...rationalTopics.flatMap(([, ids]) => ids),
   ]) {
     const { seed, rows, submit, run, read } = setup();
     await seed();
@@ -234,7 +309,7 @@ it("uses each stored wrong answer for the same step on save, replay, reload and 
     expect(rows.learning_evidence).toEqual([]);
     expect(rows.srs_cards).toEqual([]);
   }
-  expect(count).toBe(83);
+  expect(count).toBe(119);
 });
 
 it("clears earlier help after success without changing the original multi-part review", async () => {
@@ -387,7 +462,10 @@ it("requires published Topic 3.8 even if Topic 1.8 is available and accepts all 
     { row: 919, title: "Construct a tangent branch from the unit circle" },
   ]);
   const other = await run(getLesson, { learnerId: "student", unit: 1, topic: 8 });
-  expect(other.transferChecks).toEqual([]);
+  expect(other.transferChecks.map((link: { row: number }) => link.row)).toEqual([879, 880]);
+  rows.lesson_versions!.find((v) => v.lessonId === "lesson1-8")!.status = "draft";
+  expect(await read(879)).toBeNull();
+  expect(await read(880)).toBeNull();
   const seen = new Set<string>();
   for (let attempt = 1; attempt <= 12; attempt++) {
     const task = await read(919);

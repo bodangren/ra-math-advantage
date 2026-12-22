@@ -6,6 +6,7 @@ import change from "@/curriculum/skill-checks/change.json";
 import rates from "@/curriculum/skill-checks/rates.json";
 import polynomials from "@/curriculum/skill-checks/polynomials.json";
 import tangent from "@/curriculum/skill-checks/tangent.json";
+import rational from "@/curriculum/skill-checks/rational.json";
 import items from "@/curriculum/assessment-forms.json";
 
 const auth = vi.hoisted(() => vi.fn());
@@ -58,10 +59,16 @@ it.each([
 it("lists each skill once and keeps the questions out of the schedule", async () => {
   render(await page());
   const list = within(screen.getByRole("region", { name: "Written skill checks" }));
-  expect(list.getAllByRole("link")).toHaveLength(19);
+  const links = list.getAllByRole("link");
+  expect(links).toHaveLength(29);
+  const topics = links.map((link) => link.textContent?.split(" · ")[0]);
+  expect([...new Set(topics)]).toEqual([
+    ...Array.from({ length: 11 }, (_, i) => "Topic 1." + (i + 1)),
+    "Topic 3.8",
+  ]);
   expect(screen.getAllByRole("link", { name: /Retake for Block/ })).toHaveLength(17);
   expect(list.getByText(/do not change grades or placement/)).toBeVisible();
-  for (const row of rows)
+  for (const row of [...rows, 878, 879, 880, 881, 882, 818, 883, 767, 884, 885])
     expect(
       list.getByRole("link", { name: new RegExp("Skill row " + row + "\\b") }),
     ).toHaveAttribute("href", "/teacher/assessments?standard=" + row);
@@ -83,19 +90,23 @@ it.each(nodes.map((node, i) => [node, rows[i]] as const))(
   },
 );
 
-const tasks = { ...change, ...rates, ...polynomials, ...tangent };
+const tasks = { ...change, ...rates, ...polynomials, ...tangent, ...rational };
 const stages = ["entry", "return", "confirmation"] as const;
 
 it("covers all dashboard nodes with separate tasks and leaves the test questions private", async () => {
-  expect(Object.keys(tasks).sort()).toEqual([...nodes, ...Object.keys(tangent)].sort());
+  expect(Object.keys(tasks).sort()).toEqual(
+    [...nodes, ...Object.keys(tangent), ...Object.keys(rational)].sort(),
+  );
   const prompts = new Set(
     Object.values(items).flatMap(({ initial, retake }) => [initial.prompt, retake.prompt]),
   );
   const menu = render(await page());
-  for (const node of nodes) {
-    const task = tasks[node];
-    expect(task.row).toBe(rows[nodes.indexOf(node)]);
-    expect(task.lesson).toBe("Topic " + node.split(".").slice(3, 5).join("."));
+  for (const [id, task] of Object.entries(tasks)) {
+    const node = nodes.find((n) => n === id);
+    if (node) {
+      expect(task.row).toBe(rows[nodes.indexOf(node)]);
+      expect(task.lesson).toBe("Topic " + node.split(".").slice(3, 5).join("."));
+    }
     for (const stage of stages) {
       const { prompt, solution } = task[stage];
       expect(prompts.has(prompt)).toBe(false);

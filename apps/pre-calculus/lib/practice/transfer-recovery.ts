@@ -2,6 +2,8 @@ import type { LessonCheck } from "@math-platform/lesson-renderer/components";
 import { changeRecovery } from "./change-recovery";
 import { ratesRecovery } from "./rates-recovery";
 import { tangentRecovery } from "./tangent-recovery";
+import { rationalRecovery } from "./rational-recovery";
+import { representationsRecovery } from "./representations-recovery";
 import { polynomialsRecovery } from "./polynomials-recovery";
 
 // Several incorrect parts can point to the same operation.
@@ -12,6 +14,8 @@ export function recoveryChecks(row: number, missed: string[]) {
       changeRecovery(row, part) ??
       ratesRecovery(row, part) ??
       polynomialsRecovery(row, part) ??
+      rationalRecovery(row, part) ??
+      representationsRecovery(row, part) ??
       tangentRecovery(row, part);
     if (check && !checks.some((c) => c.title === check.title)) {
       const { title, earlierLesson, step, retry, returnTask } = check;
