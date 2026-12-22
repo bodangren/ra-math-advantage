@@ -784,11 +784,11 @@
     "explanation": "Multiply 81 by 1/3. This gives 81 ÷ 3 = 27."
   },
   "m5-l5-q1": {
-    "skill": "Convert percent growth to a factor",
-    "prompt": "A balance grows by 12% each year. Which factor takes it to the next year?",
-    "correctAnswer": "1.12",
-    "distractor": "0.12",
-    "explanation": "Keep the full balance and add 12% of it. The factor is 1 + 0.12 = 1.12."
+    "skill": "Find a common ratio",
+    "prompt": "At equal time intervals, the outputs are 8, 10 and 12.5. What factor takes each output to the next?",
+    "correctAnswer": "1.25",
+    "distractor": "2",
+    "explanation": "Divide each output by the one before it. Both 10 ÷ 8 and 12.5 ÷ 10 equal 1.25. The differences are 2 and 2.5."
   },
   "m5-l5-q2": {
     "skill": "Count doubling periods",

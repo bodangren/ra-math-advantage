@@ -215,7 +215,7 @@ const MODULE_5_QUESTIONS: PracticeTestQuestion[] = [
     distractors: ["P = 500 * 2^t", "P = 500 * 3^t", "P = 500t + 2"],
     explanation:
       "The doubling time is 3 hours, so the exponent is t/3 to account for the number of doubling periods.",
-    objectiveTags: ["5h"],
+    objectiveTags: [],
   },
   {
     id: "m5-l5-q3",

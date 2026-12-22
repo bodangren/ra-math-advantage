@@ -63,6 +63,84 @@ describe("Lesson 5.3 server grading", () => {
     }
   });
 
+  it.each([
+    [
+      "guided",
+      "(f(-5)-f(-2))/(-5-(-2))",
+      "(f(-2)-f(-5))/(-2+5)",
+      "(f(-2)-f(-5))/(-3)",
+      "(f(-5)-f(-2))/3",
+    ],
+    [
+      "independent",
+      "(g(-7)-g(-4))/(-3)",
+      "(g(-4)-g(-7))/(-4+7)",
+      "(g(-4)-g(-7))/(-7-(-4))",
+      "(g(-7)-g(-4))/3",
+    ],
+  ] as const)(
+    "requires consistent order in both %s secant differences",
+    (mode, reverse, forward, wrongRun, wrongRise) => {
+      const id = mode + "-secant-setup";
+      for (const answer of [reverse, forward, wrongRun, wrongRise]) {
+        const result = grade(2, mode, { ...responses(2, mode), [id]: answer });
+        const correct = answer === reverse || answer === forward;
+        expect(result.submissionData.parts.find((p) => p.partId === id)?.isCorrect, answer).toBe(
+          correct,
+        );
+        expect(result.score).toBe(correct ? 16 : 15);
+      }
+    },
+  );
+
+  it.each([
+    ["guided", "A(t)=5000*e^(0.025*t)", "5000e^((0.025)(7))", "5000(1.025)^t", "5000e^(0.025+7)"],
+    [
+      "independent",
+      "A=6500*e^(0.0325*t)",
+      "6500*e^(0.0325*18)",
+      "6500e^(0.0325x)",
+      "6500e^0.0325*18",
+    ],
+  ] as const)(
+    "accepts equivalent %s continuous models and checks substitution separately",
+    (mode, model, substitution, wrongModel, wrongSubstitution) => {
+      const valid = { ...responses(3, mode), model, substitution };
+      const correct = grade(3, mode, valid);
+      expect(correct.score).toBe(correct.maxScore);
+      const invalid = grade(3, mode, {
+        ...valid,
+        model: wrongModel,
+        substitution: wrongSubstitution,
+      });
+      expect(invalid.submissionData.parts.filter((p) => !p.isCorrect).map((p) => p.partId)).toEqual(
+        ["model", "substitution"],
+      );
+    },
+  );
+
+  it.each([
+    ["guided", "5000e^(0.025(7))"],
+    ["guided", "A(7)=5000e^(7(0.025))"],
+    ["independent", "6500e^(0.0325(18))"],
+    ["independent", "6500exp(18(0.0325))"],
+  ] as const)("accepts implicit multiplication in the %s substitution %s", (mode, substitution) => {
+    const result = grade(3, mode, { ...responses(3, mode), substitution });
+    expect(result.score).toBe(result.maxScore);
+  });
+
+  it("accepts the evaluated exponent and keeps annual compounding out of continuous growth", () => {
+    const valid = {
+      ...responses(3, "guided"),
+      model: "5000e^(0.025*t)",
+      substitution: "5000e^(0.175)",
+    };
+    const correct = grade(3, "guided", valid);
+    expect(correct.score).toBe(correct.maxScore);
+    const wrong = grade(3, "guided", { ...valid, model: "A=5000(1+0.025)^t" });
+    expect(wrong.score).toBe(5);
+  });
+
   it("requires correctly rounded natural-exponential evaluations and a plotted crossing", () => {
     const result = grade(2, "independent", {
       ...responses(2, "independent"),

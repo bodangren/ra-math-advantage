@@ -15,6 +15,51 @@ const value = (id: string, label: string, answer: number, tolerance = 1e-8) => (
 
 const allReal = ["all real numbers", "all reals", "ℝ", "(-infinity,infinity)", "(-inf,inf)"];
 
+// Both endpoints are negative. Reverse both differences together.
+function secantSetups(name: string, start: number, end: number) {
+  return [[end, start], [start, end]].flatMap(([x, y]) => {
+    const rise = `(${name}(${x})-${name}(${y}))`;
+    const run = x - y;
+    return [
+      `${rise}/(${x}-(${y}))`,
+      `${rise}/${run}`,
+      `${rise}/(${run})`,
+      `${rise}/(${x}+${-y})`,
+    ];
+  });
+}
+
+function continuousModel(principal: number, rate: number) {
+  return ["A=", "", "A(t)="].flatMap((head) =>
+    [`${rate}t`, `${rate}*t`, `t*${rate}`].flatMap((power) =>
+      ["", "*"].flatMap((times) => [
+        `${head}${principal}${times}e^(${power})`,
+        `${head}${principal}${times}exp(${power})`,
+      ]),
+    ),
+  );
+}
+
+function continuousSubstitution(principal: number, rate: number, years: number, product: number) {
+  const powers = [
+    `${rate}*${years}`,
+    `(${rate})(${years})`,
+    `${rate}(${years})`,
+    `${years}(${rate})`,
+    `${years}*${rate}`,
+    product,
+  ];
+  return ["", "A=", `A(${years})=`].flatMap((head) =>
+    ["", "*"].flatMap((times) => {
+      const prefix = `${head}${principal}${times}`;
+      return [
+        ...powers.flatMap((power) => [`${prefix}e^(${power})`, `${prefix}exp(${power})`]),
+        `${prefix}e^${product}`,
+      ];
+    }),
+  );
+}
+
 export const lesson53Examples: Lesson11Example[] = [
   {
     number: 1,
@@ -138,7 +183,7 @@ For example, on $[4,8]$ use $g(4)=2-2e$ and $g(8)=2-2e^5$. Subtract $g(4)$ from 
         field("guided-range", "Range", ["y>3", "(3,infinity)", "(3,∞)"]),
         field("guided-asymptote", "Horizontal asymptote", ["y=3"]),
         value("guided-estimate", "Estimated average rate from the graph", 0.047, 0.03),
-        field("guided-secant-setup", "Average rate setup on [−5,−2]", ["(f(-2)-f(-5))/(-2-(-5))", "(f(-2)-f(-5))/3"]),
+        field("guided-secant-setup", "Average rate setup on [−5,−2]", secantSetups("f", -5, -2)),
         value("guided-secant", "Average rate of change, rounded to the nearest thousandth", 0.047, 0.0005),
       ],
       table: { rows: [
@@ -173,7 +218,7 @@ For example, on $[4,8]$ use $g(4)=2-2e$ and $g(8)=2-2e^5$. Subtract $g(4)$ from 
         field("independent-range", "Range", ["y<2", "(-infinity,2)", "(-∞,2)"]),
         field("independent-asymptote", "Horizontal asymptote", ["y=2"]),
         value("independent-estimate", "Estimated average rate from the graph", -0.233, 0.06),
-        field("independent-secant-setup", "Average rate setup on [−7,−4]", ["(g(-4)-g(-7))/(-4-(-7))", "(g(-4)-g(-7))/3"]),
+        field("independent-secant-setup", "Average rate setup on [−7,−4]", secantSetups("g", -7, -4)),
         value("independent-secant", "Average rate of change, rounded to the nearest thousandth", -0.233, 0.0005),
       ],
       table: { rows: [
@@ -216,22 +261,22 @@ After 4 years, the account balance is about 1,657.76 dollars. Keep the exact exp
     guided: {
       prompt: String.raw`Worksheet #13: Ryan invests 5,000 dollars in an account that grows continuously at 2.5% per year. Write the model $A=Pe^{rt}$, substitute the parameters, and find the balance after 7 years. Give the amount to the nearest cent.`,
       fields: [
-        field("model", "Continuous-growth model", ["A=5000e^(0.025t)", "5000e^(0.025t)", "5000*e^(0.025*t)"], "Use A=Pe^(rt). Convert the percent to a decimal first."),
+        field("model", "Continuous-growth model", continuousModel(5000, 0.025), "Use A=Pe^(rt). Convert the percent to a decimal first."),
         value("principal", "Principal P, in dollars", 5000),
         value("rate", "Annual rate r as a decimal", 0.025),
         value("time", "Time t, in years", 7),
-        field("substitution", "Substitution before evaluation", ["5000e^(0.025*7)", "5000e^0.175", "5000*e^0.175"], "Multiply r by t in the exponent."),
+        field("substitution", "Substitution before evaluation", continuousSubstitution(5000, 0.025, 7, 0.175), "Multiply r by t in the exponent."),
         value("balance", "Balance after 7 years, in dollars", 5956.23, 0.00001),
       ],
     },
     independent: {
       prompt: String.raw`Worksheet #14: Jariah invests 6,500 dollars in a savings account that grows continuously at 3.25% per year. Write the model $A=Pe^{rt}$, substitute the parameters, and find the balance after 18 years. Give the amount to the nearest cent.`,
       fields: [
-        field("model", "Continuous-growth model", ["A=6500e^(0.0325t)", "6500e^(0.0325t)", "6500*e^(0.0325*t)"]),
+        field("model", "Continuous-growth model", continuousModel(6500, 0.0325)),
         value("principal", "Principal P, in dollars", 6500),
         value("rate", "Annual rate r as a decimal", 0.0325),
         value("time", "Time t, in years", 18),
-        field("substitution", "Substitution before evaluation", ["6500e^(0.0325*18)", "6500e^0.585", "6500*e^0.585"]),
+        field("substitution", "Substitution before evaluation", continuousSubstitution(6500, 0.0325, 18, 0.585)),
         value("balance", "Balance after 18 years, in dollars", 11667.44, 0.00001),
       ],
     },

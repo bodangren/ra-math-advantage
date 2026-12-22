@@ -1606,6 +1606,193 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       },
     },
   ],
+  "5.3": [
+    {
+      title: "Calculate a continuously compounded balance",
+      earlierLesson: "Integrated Math 1, Lesson 3.2",
+      entry: {
+        prompt:
+          "You deposit 730 dollars at 4.5% annual interest compounded continuously. Write the balance A(t) after t years. Find the balance after 4 years to the nearest cent.",
+        choices: [
+          "A(t) = 730(1.045)^t, 870.54 dollars",
+          "A(t) = 730e^(0.045t), 873.97 dollars",
+          "A(t) = 730e^(0.045t), 763.60 dollars",
+        ],
+        answer: "A(t) = 730e^(0.045t), 873.97 dollars",
+        choiceChecks: {
+          "A(t) = 730(1.045)^t, 870.54 dollars":
+            "Which model uses the base e for continuous compounding?",
+          "A(t) = 730e^(0.045t), 763.60 dollars":
+            "How many years of growth does the exponent 0.045 represent?",
+        },
+        explanation:
+          "Use A(t) = Pe^(rt). Convert 4.5% to 0.045. Then A(t) = 730e^(0.045t). At t = 4, the exponent is 0.18. Round 730e^0.18 to 873.97 dollars.",
+      },
+      step: {
+        prompt: "For f(t) = 5 × 2^(3t), find f(2).",
+        choices: ["320", "80", "40"],
+        answer: "320",
+        explanation: "Substitute 2 for t. The exponent is 3 × 2 = 6. Multiply 5 by 2⁶ to get 320.",
+      },
+      retry: {
+        prompt: "For g(x) = 3 × 4^(2x), find g(2).",
+        choices: ["48", "96", "768"],
+        answer: "768",
+        explanation:
+          "Replace x with 2. Calculate 2 × 2 = 4 in the exponent. Then 3 × 4⁴ = 3 × 256 = 768.",
+      },
+      confirmation: {
+        prompt:
+          "An account starts with 850 dollars and earns 2.5% annual interest compounded continuously. Give the balance model for t years. Calculate the balance after 3 years to the nearest cent.",
+        choices: [
+          "A(t) = 850e^(0.025t), 916.20 dollars",
+          "A(t) = 850e^(0.025t), 66.20 dollars",
+          "A(t) = 850(1.025)^t, 915.36 dollars",
+        ],
+        answer: "A(t) = 850e^(0.025t), 916.20 dollars",
+        explanation:
+          "Use P = 850 and r = 0.025 in A(t) = Pe^(rt). This gives A(t) = 850e^(0.025t). At t = 3, the balance is 850e^0.075 ≈ 916.20 dollars.",
+      },
+      returnTask: {
+        prompt:
+          "A deposit of 1240 dollars earns 3.5% annual interest compounded continuously. Write A(t) for the balance after t years. Evaluate A(6) to the nearest cent.",
+        choices: [
+          "A(t) = 1240e^(0.035t), 289.76 dollars",
+          "A(t) = 1240(1.035)^t, 1524.28 dollars",
+          "A(t) = 1240e^(0.035t), 1529.76 dollars",
+        ],
+        answer: "A(t) = 1240e^(0.035t), 1529.76 dollars",
+        choiceChecks: {
+          "A(t) = 1240e^(0.035t), 289.76 dollars":
+            "Does the account balance include the original deposit as well as the interest?",
+          "A(t) = 1240(1.035)^t, 1524.28 dollars":
+            "Does (1 + r)^t represent interest compounded once per year or continuously?",
+        },
+        explanation:
+          "Write 3.5% as 0.035. The continuous model A(t) = Pe^(rt) gives A(t) = 1240e^(0.035t). Multiply 0.035 by 6 to get 0.21. Round 1240e^0.21 to 1529.76 dollars.",
+      },
+    },
+  ],
+  "5.4": [
+    {
+      title: "Extend and graph a geometric sequence",
+      earlierLesson: "Integrated Math 1, Lesson 8.5",
+      entry: {
+        prompt:
+          "A geometric sequence starts with 3, −6, 12. Find the next three terms. On paper, draw the graph of the first six terms starting at n = 1. Which description gives the last three points and shows how to plot them?",
+        choices: [
+          "(4, −24), (5, 48), (6, −96). Connected points.",
+          "(4, 24), (5, 48), (6, 96). Separate points.",
+          "(4, −24), (5, 48), (6, −96). Separate points.",
+        ],
+        answer: "(4, −24), (5, 48), (6, −96). Separate points.",
+        choiceChecks: {
+          "(4, −24), (5, 48), (6, −96). Connected points.":
+            "Is there a sequence term at n = 4.5? What would a line between terms suggest?",
+          "(4, 24), (5, 48), (6, 96). Separate points.":
+            "Divide −6 by 3. How does the sign of the ratio affect each new term?",
+        },
+        explanation:
+          "The ratio is −6/3 = −2. Multiply by −2 each time to get −24, 48 and −96. Plot (1, 3), (2, −6), (3, 12), (4, −24), (5, 48) and (6, −96). Leave gaps because the indices are integers.",
+      },
+      step: {
+        prompt:
+          "A geometric sequence has a term of 7 and a common ratio of −2. What are the next two terms?",
+        choices: ["14, 28", "−14, 28", "5, 3"],
+        answer: "−14, 28",
+        explanation: "Multiply 7 by −2 to get −14. Multiply −14 by −2 to get 28.",
+      },
+      retry: {
+        prompt:
+          "A geometric sequence begins at 54. Its common ratio is 1/3. Find the second and third terms.",
+        choices: ["18, 6", "162, 486", "18, 18"],
+        answer: "18, 6",
+        explanation: "Multiply each term by 1/3. This gives 54 × 1/3 = 18 and 18 × 1/3 = 6.",
+      },
+      confirmation: {
+        prompt:
+          "The first three terms of a geometric sequence are −2, 6, −18. Calculate terms 4 through 6. Draw the first six terms on paper with indices 1 through 6. How should the last three points appear?",
+        choices: [
+          "(54, 4), (−162, 5), (486, 6). Separate points.",
+          "(4, −54), (5, −162), (6, −486). Separate points.",
+          "(4, 54), (5, −162), (6, 486). Separate points.",
+          "(4, 54), (5, −162), (6, 486). Connected points.",
+        ],
+        answer: "(4, 54), (5, −162), (6, 486). Separate points.",
+        explanation:
+          "The ratio is 6/(−2) = −3. Multiply −18 by −3 to get 54. Repeat to get −162 and 486. Plot each index first and its term second. Leave the six points separate because only integer indices occur.",
+      },
+      returnTask: {
+        prompt:
+          "A geometric sequence begins with 160, 80, 40. Calculate the next three terms. Draw all six terms on paper starting at n = 1. Which description matches the last three points on your graph?",
+        choices: [
+          "(4, 20), (5, 10), (6, 5). Separate points.",
+          "(4, 80), (5, 160), (6, 320). Separate points.",
+          "(4, 20), (5, 10), (6, 5). Connected points.",
+        ],
+        answer: "(4, 20), (5, 10), (6, 5). Separate points.",
+        choiceChecks: {
+          "(4, 80), (5, 160), (6, 320). Separate points.":
+            "Divide the second term by the first. Should the next term be larger or smaller than 40?",
+          "(4, 20), (5, 10), (6, 5). Connected points.":
+            "Which indices between 5 and 6 belong to the domain of this sequence?",
+        },
+        explanation:
+          "The ratio is 80/160 = 1/2. Halve 40 three times to get 20, 10 and 5. Plot (4, 20), (5, 10) and (6, 5) after the first three points. The domain contains only the integers 1 through 6. Leave gaps between points.",
+      },
+    },
+    {
+      title: "Sum a geometric series from a later index",
+      earlierLesson: "Integrated Math 1, Lesson 8.5",
+      entry: {
+        prompt:
+          "Sum 3 × 2^(k − 1) for integers k = 3 through 6. Give the first included term, the number of terms and the sum in that order.",
+        choices: ["6, 4, 90", "12, 4, 180", "12, 3, 84"],
+        answer: "12, 4, 180",
+        choiceChecks: {
+          "6, 4, 90": "Substitute the lower index 3 into k − 1. What exponent do you get?",
+          "12, 3, 84": "List the integers from 3 through 6. Did you count both endpoints?",
+        },
+        explanation:
+          "Start at k = 3 with 3 × 2² = 12. Count 6 − 3 + 1 = 4 terms. With ratio 2, the sum is 12(1 − 2⁴)/(1 − 2) = 180.",
+      },
+      step: {
+        prompt: "Given aₙ = 7(−2)^(n − 1), what is a₄?",
+        choices: ["112", "56", "−56"],
+        answer: "−56",
+        explanation:
+          "Substitute n = 4. The exponent is 4 − 1 = 3. The fourth term is 7(−2)³ = 7(−8) = −56.",
+      },
+      retry: {
+        prompt: "Use bₙ = 4 × 3^(n − 1) to find b₅.",
+        choices: ["972", "324", "108"],
+        answer: "324",
+        explanation: "Set n = 5. The exponent is 5 − 1 = 4. Multiply 4 by 3⁴ to get 4 × 81 = 324.",
+      },
+      confirmation: {
+        prompt:
+          "For integers k = 4 through 6, add the terms 2 × 3^(k − 1). Which choice lists the first included term, the term count and the sum?",
+        choices: ["54, 3, 702", "18, 3, 234", "54, 2, 216"],
+        answer: "54, 3, 702",
+        explanation:
+          "At k = 4, the term is 2 × 3³ = 54. Count 6 − 4 + 1 = 3 terms. With ratio 3, the sum is 54(1 − 3³)/(1 − 3) = 702.",
+      },
+      returnTask: {
+        prompt:
+          "Find the sum of 9(−2)^(k − 1) for integers k = 2 through 6. Select the first included term, the number of terms and the sum in that order.",
+        choices: ["−18, 4, 90", "18, 5, 198", "−18, 5, −198"],
+        answer: "−18, 5, −198",
+        choiceChecks: {
+          "−18, 4, 90":
+            "Count every index starting with 2 and ending with 6. How many terms does that give?",
+          "18, 5, 198":
+            "At k = 2, is the exponent on −2 even or odd? Check the sign of the first included term.",
+        },
+        explanation:
+          "At k = 2, the first included term is 9(−2)¹ = −18. There are 6 − 2 + 1 = 5 terms. Use the ratio −2 to get −18(1 − (−2)⁵)/(1 − (−2)) = −198.",
+      },
+    },
+  ],
   "6.1": [
     {
       title: "Switch between logarithms and powers to find an inverse",

@@ -83,6 +83,8 @@ it.each([
   ["m4-l4-q4", "4h"],
   ["m5-l2-q1", "5c"],
   ["m5-l2-q3", "5d"],
+  ["m5-l5-q1", "5h"],
+  ["m5-l5-q3", "5h"],
   ["m6-l2-q3", "6d"],
   ["m6-l5-q2-v2", "6j"],
   ["m7-l5-q1", "7i"],
@@ -102,6 +104,7 @@ it.each([
   "m2-l4-q4", // The given remainder does not require division.
   "m3-l3-q4", // Recognizing an identity does not prove it.
   "m5-l3-q1", // Recalling e does not analyze an expression.
+  "m5-l5-q2", // The doubling pattern is given. The question checks the time conversion.
   "m6-l5-q1", // The equation has no growth model.
   "m8-l3-q2-v2", // The question stops at the variance.
   "m9-l7-q3", // A range does not give a particular angle.

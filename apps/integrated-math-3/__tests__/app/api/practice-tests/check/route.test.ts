@@ -92,6 +92,20 @@ it("offers a separate check for every missed problem and checks only those optio
   expect(prompts.size).toBe(208);
 });
 
+it("checks the common ratio on fresh data after a model choice error", async () => {
+  const body = { moduleNumber: 5, questionId: "m5-l5-q1", answer: "Linear model" };
+  const { review } = await (await submit(body)).json();
+  expect(review.prompt).toMatch(/equal time intervals.*8, 10 and 12\.5/);
+  expect(review.choices).toEqual(expect.arrayContaining([String(10 / 8), String(10 - 8)]));
+  const ratio = await submit({ ...body, reviewAnswer: String(12.5 / 10) });
+  expect(await ratio.json()).toMatchObject({
+    correct: true,
+    explanation: expect.stringContaining("1.25"),
+  });
+  const difference = await submit({ ...body, reviewAnswer: "2" });
+  expect(await difference.json()).toMatchObject({ correct: false });
+});
+
 it("rejects checks for successful responses or choices from a different step", async () => {
   for (const body of [
     { ...response, reviewAnswer: "−5" },

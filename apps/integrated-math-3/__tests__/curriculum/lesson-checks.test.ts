@@ -4,7 +4,7 @@ import { lessonChecks } from "../../lib/lesson-checks";
 const stages = ["entry", "step", "retry", "returnTask"] as const;
 
 describe("Integrated Math 3 optional lesson checks", () => {
-  it("covers the 28 earlier steps at their first lesson, including both uses of function evaluation", () => {
+  it("covers the 31 earlier steps at their first lesson", () => {
     const placements = Object.entries(lessonChecks).map(([lesson, checks]) => [
       lesson,
       checks.map((check) => check.earlierLesson),
@@ -18,6 +18,8 @@ describe("Integrated Math 3 optional lesson checks", () => {
       "2.4": ["Integrated Math 2, Lesson 10.2"],
       "3.2": ["Integrated Math 3, Lesson 1.4", "Integrated Math 2, Lesson 10.1"],
       "3.5": ["Integrated Math 3, Lesson 3.5"],
+      "5.3": ["Integrated Math 1, Lesson 3.2"],
+      "5.4": ["Integrated Math 1, Lesson 8.5", "Integrated Math 1, Lesson 8.5"],
       "6.1": ["Integrated Math 3, Lesson 6.1"],
       "1.3": ["Integrated Math 3, Lesson 1.3"],
       "1.4": ["Integrated Math 3, Lesson 1.3"],
@@ -39,12 +41,12 @@ describe("Integrated Math 3 optional lesson checks", () => {
 
   it("offers five distinct problems per check with one selectable answer and worked feedback", () => {
     const checks = Object.values(lessonChecks).flat();
-    expect(new Set(checks.map((check) => check.title.trim())).size).toBe(28);
+    expect(new Set(checks.map((check) => check.title.trim())).size).toBe(31);
     const questions = checks.flatMap((check) => {
         if (!check.confirmation) throw Error("Missing final question for " + check.title);
         return [...stages.map((stage) => check[stage]),check.confirmation];
     });
-    expect(new Set(questions.map(({ prompt }) => prompt.trim())).size).toBe(140);
+    expect(new Set(questions.map(({ prompt }) => prompt.trim())).size).toBe(155);
     for (const { prompt, choices, answer, explanation } of questions) {
       expect(prompt).not.toMatch(/hint|integrated math|worksheet|see above/i);
       expect([3, 4]).toContain(choices.length);
@@ -204,8 +206,8 @@ it("checks the first subtraction, the quotient and the remainder limit for each 
 it("offers a distinct check for every incorrect entry and return choice only", () => {
   const checks = Object.values(lessonChecks).flat();
   for (const [stage, count] of [
-    ["entry", 60],
-    ["returnTask", 61],
+    ["entry", 66],
+    ["returnTask", 67],
   ] as const) {
     const prompts = new Set<string>();
     for (const check of checks) {
@@ -380,5 +382,56 @@ it("uses multiplicity and every even reduction in the two sign counts", () => {
       }
     }
     expect(task.answer).toBe(triples.join(" or "));
+  }
+});
+
+it("evaluates three continuous models and rounds only the balance to cents", () => {
+  const [balance] = lessonChecks["5.3"];
+  expect(balance.title).toBe("Calculate a continuously compounded balance");
+  expect(balance.step.answer).toBe(String(5 * 2 ** (3 * 2)));
+  expect(balance.retry.answer).toBe(String(3 * 4 ** (2 * 2)));
+  for (const [task, principal, rate, years] of [
+    [balance.entry, 730, 0.045, 4],
+    [balance.returnTask, 1240, 0.035, 6],
+    [balance.confirmation!, 850, 0.025, 3],
+  ] as const) {
+    const cents = (principal * Math.exp(rate * years)).toFixed(2);
+    expect(task.answer).toBe("A(t) = " + principal + "e^(" + rate + "t), " + cents + " dollars");
+  }
+});
+
+it("requires a paper plot and pairs each new term with its one-based index", () => {
+  const [plot] = lessonChecks["5.4"];
+  expect(plot.title).toBe("Extend and graph a geometric sequence");
+  expect(plot.step.answer).toBe("−14, 28");
+  expect(plot.retry.answer).toBe("18, 6");
+  for (const [task, first, ratio] of [
+    [plot.entry, 3, -2],
+    [plot.returnTask, 160, 0.5],
+    [plot.confirmation!, -2, -3],
+  ] as const) {
+    const points = [4, 5, 6].map((n) => "(" + n + ", " + first * ratio ** (n - 1) + ")");
+    expect(task.prompt).toMatch(/on paper/i);
+    const alternatives = task.choices.filter((choice) => choice !== task.answer);
+    expect(alternatives.some((choice) => choice.startsWith("(4, ") && choice.endsWith("Separate points."))).toBe(true);
+    expect(alternatives.some((choice) => choice.endsWith("Connected points."))).toBe(true);
+    expect(task.answer).toBe(points.join(", ").replaceAll("-", "−") + ". Separate points.");
+  }
+});
+
+it("counts both endpoints and sums only the terms at the requested indices", () => {
+  const [, series] = lessonChecks["5.4"];
+  expect(series.title).toBe("Sum a geometric series from a later index");
+  expect(series.step.answer).toBe("−56");
+  expect(series.retry.answer).toBe("324");
+  for (const [task, coefficient, ratio, start, end] of [
+    [series.entry, 3, 2, 3, 6],
+    [series.returnTask, 9, -2, 2, 6],
+    [series.confirmation!, 2, 3, 4, 6],
+  ] as const) {
+    const terms = [];
+    for (let k = start; k <= end; k++) terms.push(coefficient * ratio ** (k - 1));
+    const sum = terms.reduce((a, b) => a + b, 0);
+    expect(task.answer).toBe([terms[0], terms.length, sum].join(", ").replaceAll("-", "−"));
   }
 });
