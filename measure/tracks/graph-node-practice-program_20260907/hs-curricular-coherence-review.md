@@ -44,6 +44,44 @@ Use the [combined objective worksheets](#independent-work-for-combined-objective
 
 **Grading in January.** The server scores supported answers. Teachers use rubrics for work that requires judgment. The [artificial intelligence (AI) grading plan](../../archive/openrouter-sdk-ai-layer_20261114/spec.md#follow-up-work) requires a later evaluation with real work that teachers have scored. No AI score changes student mastery in these four courses.
 
+### Mathematical practices on 22 December
+
+Use the [Common Core Standards for Mathematical Practice](https://www.thecorestandards.org/Math/Practice/) to review how a student solves a problem. These questions check the method. A student can justify a deduction without demonstrating a full geometry content standard.
+
+In the [local report](../../../outputs/hs-curriculum-review.html), select **Student progress**. Open **Compare mathematical practices across courses**. Each practice has a question for each course. You can also open the question from **Lessons**. The Integrated Math 1 (IM1) list includes all eight lessons that specify a mathematical practice in the course materials.
+
+| Practice | What to check | IM1 | IM2 | IM3 | AP Precalculus |
+|---|---|---|---|---|---|
+| MP1 | Change a plan and check a solution | 7.4 | 1.6 | 4.6 | 1.10 |
+| MP2 | Explain what numbers and symbols mean | 4.2 | 6.9 | 7.5 | 1.2 |
+| MP3 | Justify a claim or find a fault in an argument | 10.1 and 12.1 through 12.5 | 1.5 | 8.1 | 4.1 |
+| MP4 | Build and test a model | 5.1 | 6.7 | 5.5 | 4.4 |
+| MP5 | Choose a tool and explain its limits | 5.5 | 12.3 | 3.1 | 3.14 |
+| MP6 | Use exact statements, notation and units | 10.2 | 7.7 | 9.1 | 3.13 |
+| MP7 | Use a structure to simplify a problem | 13.5 | 11.7 | 3.2 | 4.7 |
+| MP8 | Explain why a repeated process gives a general rule | 4.5 | 2.1 | 5.4 | 2.1 |
+
+**Give the question**
+
+1. Choose a lesson. Select **Print student copy**. Keep the report and the teacher key with the teacher.
+2. Ask the student to show the method. Allow tools when the task asks the student to choose one. Give a different problem if the student has seen this question.
+3. Select **Show teacher key**. Accept an equivalent method that shows the required reasoning. If the student misses a step, use the specific question under **After an error**. Ask the student to return to the original problem. Check a new example without help.
+
+**Compare the observations**
+
+Check the student and class before each review. Enter the earlier and current review dates. For each practice, select the lesson and result for the work you reviewed on each date.
+
+- Choose **Independent** when the student completes and explains the required work without help.
+- Choose **With help** when the student completes the work after a hint or example.
+- Choose **Incomplete** when you have work to inspect and a required step is still missing.
+- Leave both fields blank if you have no evidence. A missing sample gives no evidence of a weakness.
+
+Select **Compare observations**. For example, compare how the student tests a deduction in IM1 Lesson 12.3 with how the student proves a claim by contradiction in IM2 Lesson 1.5. Look for a valid reason for each step. The problems can differ in difficulty. Check another example before you infer progress. Select **Clear student work** before you change students. The report does not save these observations.
+
+**Limits.** Ten instructional lessons or topics have no content link in the graph. These are IM1 Lessons 10.1, 12.2, 12.3 and 13.5, IM2 Lesson 1.5 and AP Topics 3.13, 3.14, 4.1, 4.4 and 4.7. All ten have questions above. AP Topic 1.15 is a review. Keep these observations separate from content mastery, grades, placement and MAP Growth. The questions do not change the graph or assign new content codes.
+
+**Local verification.** All 98 report tests passed. Formatting, lint, type checks, builds and Measure Doctor passed in the isolated copy. All 37 student copies fit on one A4 page each. The print check excluded the teacher key even when the teacher opened it on screen. The comparison worked at widths of 360, 390 and 1,280 pixels. The checks covered missing observations, repeated questions, changes of task and clearing student work. A calculation check corrected the IM1 Lesson 5.1 model. The folder measures 7 mm without sheets and 21 mm with 70 sheets. The school still needs to verify the tasks and scoring with teachers.
+
 ### Dates for practice answers on 22 December
 
 In Integrated Math 1 (IM1) and Integrated Math 2 (IM2), the server saves the time of each answer to the earlier step and the new problem. Copy the rows for one student in one class. Open **Student progress** in the [high school report](../../../outputs/hs-curriculum-review.html). Select **Review IM1 practice** or **Review IM2 checkpoints**. Set both end dates in Coordinated Universal Time (UTC). Paste the rows. Select **Review practice** or **Review checkpoints**.
@@ -1390,7 +1428,7 @@ The report separates high school links from earlier grades. The links describe l
 | IM1 | 42 | 45 | 2 | 4 | 93 |
 | Integrated Math 2 (IM2) | 84 | 7 | 4 | 1 | 96 |
 
-Review the course objectives for IM1 Lessons 10.1, 12.2, 12.3 and 13.5 and IM2 Lesson 1.5. The graph has no matching Common Core content code for these lesson skills. Do not assign a nearby standard solely to fill the gap.
+Review the course objectives and [mathematical practice questions](#mathematical-practices-on-22-december) for IM1 Lessons 10.1, 12.2, 12.3 and 13.5 and IM2 Lesson 1.5. The graph has no matching Common Core content code for these lesson skills. Do not assign a nearby standard solely to fill the gap.
 
 **Local verification.** The signed-in student made an error, corrected a step after a hint, saw a solution and answered the checkpoint again. The teacher copied both attempts. The report showed the two attempts and the earlier grade codes. It left the mastery record empty. Personal practice and two classes stayed separate. The checks passed at widths of 390 and 1,280 pixels. The 788 IM1 tests and 39 report tests passed. The changed teacher component had full test coverage. School access and matching still need verification.
 
