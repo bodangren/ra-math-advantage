@@ -63,6 +63,7 @@ type Lesson11Field = {
     | `excluded${"X" | "Y" | "A" | "W" | "R" | "N"}`
     | "factoredProduct"
     | "commonDenominatorSum"
+    | "closedRay"
     | "variableSet"
     | "numberList"
     | "trigExact"
@@ -528,6 +529,19 @@ function normalizeFraction(value: string): string | null {
   return `${negative ? "-" : ""}${numerator}/${denominator}`;
 }
 
+function matchesClosedRay(raw: unknown, forms: string[]) {
+  if (typeof raw !== "string" || raw.length > 240 || /[\d.]\s+[\d.]|\$|usd|dollars/i.test(raw)) {
+    return false;
+  }
+  // Only the finite endpoint may vary. The authored form fixes the variable and direction.
+  const text = normalize(raw);
+  const number = /[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:\/[+-]?(?:\d+(?:\.\d+)?|\.\d+))?/;
+  const actual = text.match(number)?.[0];
+  const expected = forms[0]?.match(number)?.[0];
+  if (!actual || !expected || !forms.includes(text.replace(actual, expected))) return false;
+  return matchesExpandedPolynomial(normalizeFraction(actual) ?? actual, expected);
+}
+
 function matches(raw: unknown, expected: ExpectedAnswer, functionForm = false): boolean {
   if (typeof expected === "number") return Math.abs(lesson11NumericInput(raw) - expected) <= 1e-8;
   if (!Array.isArray(expected) && typeof expected === "object") {
@@ -731,6 +745,9 @@ export function gradeLesson11Practice(
   const parts = scoredFields.map(({ id, answer: original, answerFormat }) => {
     const answer = alternate && Object.hasOwn(alternate, id) ? alternate[id] : original;
     const raw = answers[id];
+    if (answerFormat === "closedRay" && Array.isArray(answer)) {
+      return grade(id, matchesClosedRay(raw, answer));
+    }
     if (answerFormat === "commonDenominatorSum" && typeof answer === "string") {
       return grade(id, matchesCommonDenominatorSum(raw, answer));
     }

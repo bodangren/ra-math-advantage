@@ -83,6 +83,51 @@ describe("Lesson 4.4 server grading", () => {
   });
 
   it.each([
+    ["x ≥ 8/6", "y ≥ 0/5"],
+    ["12/9 ≤ x", "0/7 ≤ y"],
+    ["{x | x ≥ 20/15}", "{y : 0/3 ≤ y}"],
+    ["{x : −8/−6 ≤ x}", "[0/5,∞)"],
+    ["[16/12,+∞)", "[0,inf)"],
+  ])("accepts equivalent fractional bounds %s and %s", (domain, range) => {
+    const result = grade(1, "guided", {
+      ...responses(1, "guided"),
+      "guided-domain": domain,
+      "guided-range": range,
+    });
+    expect(result.score).toBe(result.maxScore);
+  });
+
+  it.each([
+    "x ≥ 4/0",
+    "x ≥ 8/6/1",
+    "x ≥ 1 2/9",
+    "x ≥ 4/3..1",
+    "x ≥ 1.3333333333333333",
+    "x ≥ 40000000000000001/30000000000000000",
+    "x > 8/6",
+    "x ≤ 8/6",
+    "y ≥ 8/6",
+    "{y | x ≥ 8/6}",
+    "{x | x ≥ 8/6",
+    "(8/6,+∞)",
+    "[8/6,+∞]",
+  ])("rejects inexact or invalid domain %s", (domain) => {
+    const result = grade(1, "guided", { ...responses(1, "guided"), "guided-domain": domain });
+    expect(result.score).toBe(4);
+  });
+
+  it("accepts fractional bounds on both sides of zero", () => {
+    const guided = grade(2, "guided", {
+      ...responses(2, "guided"),
+      domain: "{x | x ≥ −2/2}",
+      range: "(-∞,0/4]",
+    });
+    expect(guided.score).toBe(guided.maxScore);
+  });
+
+  it.each([
+    ["[6/3, infinity)", "(-inf, 9/3]"],
+    ["{x | 4/2 ≤ x}", "{y : y ≤ 6/2}"],
     ["2 ≤ x", "3 ≥ y"],
     ["{x | x ≥ 2}", "{y | y ≤ 3}"],
     ["[2,+∞)", "(-∞,3]"],
