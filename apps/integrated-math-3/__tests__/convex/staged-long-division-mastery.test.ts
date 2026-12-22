@@ -721,7 +721,11 @@ describe("isolated staged long-division evidence", () => {
       expect(result.success).toBe(true);
       const { receipt } = result;
       expect(receipt.score).toBe(receipt.maxScore - Number(wrong || part === "withdrawn"));
-      expect(receipt.writtenReview).toBeUndefined();
+      if (part === "withdrawn") {
+        expect(receipt.writtenReview?.partId).toBe(practice.fields[0].id);
+        expect(receipt.writtenReview?.check.prompt).toBeTruthy();
+        expect(receipt.exerciseCheck).toBeUndefined();
+      } else expect(receipt.writtenReview).toBeUndefined();
       if (wrong) {
         expect(receipt.review).toBeTruthy();
         const check = reviewChecks[receipt.review as keyof typeof reviewChecks];

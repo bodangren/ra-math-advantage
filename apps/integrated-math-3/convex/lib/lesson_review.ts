@@ -312,9 +312,8 @@ export function lessonReview(
   const key = lesson + "-" + example;
   const assigned = Object.hasOwn(credit.assigned, key);
   const withdrawn = Object.hasOwn(credit.withdrawn, key);
-  // The revised probability exercise checks the comparison. Its credit is still withdrawn.
-  const comparison = key === "8.2-1" ? exercises[key] : undefined;
-  if (withdrawn && !comparison && audience !== "teacher") return;
+  // A withdrawn exercise can still provide practice. It gives no mastery credit.
+  const followUp = withdrawn ? exercises[key as keyof typeof credit.withdrawn] : undefined;
   if (!assigned && !withdrawn && !Object.hasOwn(written, key)) return;
   const fields = steps[key];
   const checks = fields ? Object.entries(fields) : quadraticChecks(stableActivityId);
@@ -345,15 +344,15 @@ export function lessonReview(
   // Even a full score on a partial task can leave a step untested. The separate
   // teacher question gives no credit and never restores a withdrawn assignment.
   const extra = audience === "teacher" && !assigned ? { exerciseCheck: key } : undefined;
-  if ((withdrawn && !comparison) || score === maxScore) return extra;
-  if (!comparison && !Object.hasOwn(written, key)) return;
+  if (score === maxScore || (withdrawn && !paperChecks[key])) return extra;
+  if (!followUp && !Object.hasOwn(written, key)) return;
   const [missed, ...later] = rubric.filter((p) => grades.get(p.partId) === false);
   if (!missed) return;
   const label = (id: string) => practice.fields.find((f) => f.id === id)?.label ?? extraLabels[id];
   const step = label(missed.partId);
   if (!step) return;
-  const [question, explanation, problem, solution] = comparison
-    ? [comparison.check, comparison.help, comparison.return.prompt, comparison.return.solution]
+  const [question, explanation, problem, solution] = followUp
+    ? [followUp.check, followUp.help, followUp.return.prompt, followUp.return.solution]
     : written[key as keyof typeof written];
   const task: NonNullable<LessonPracticeReceipt["writtenReview"]> = {
     partId: missed.partId,

@@ -56,6 +56,24 @@ const workedInequalityGraph = {
 };
 
 const num = (id: string, label: string, answer: number, hint?: string) => ({ id, label, answer, ...(hint ? { hint } : {}) });
+// The midline format accepts a number or y = value and rejects x = value.
+const outputValue = (id: string, label: string, value: number) => ({
+  ...num(id, label, value),
+  answerFormat: "midline" as const,
+});
+
+function closedRay(variable: "x" | "y", sign: ">=" | "<=", endpoint: string) {
+  const right = sign === ">=";
+  const bounds = [`${variable}${sign}${endpoint}`, `${endpoint}${right ? "<=" : ">="}${variable}`];
+  return [
+    ...bounds,
+    ...bounds.flatMap((bound) => [`{${variable}|${bound}}`, `{${variable}:${bound}}`]),
+    ...(right
+      ? [`[${endpoint},infinity)`, `[${endpoint},+infinity)`, `[${endpoint},inf)`, `[${endpoint},+inf)`]
+      : [`(-infinity,${endpoint}]`, `(-inf,${endpoint}]`]),
+  ];
+}
+
 const txt = (id: string, label: string, answer: string[], hint?: string) => ({ id, label, answer, ...(hint ? { hint } : {}) });
 const real = ["all real numbers", "all reals", "ℝ", "(-infinity,infinity)", "(-inf,inf)"];
 const none = ["none", "does not exist", "no intercept"];
@@ -91,20 +109,20 @@ The square root can only increase from this endpoint. The range is $\{y\mid y\ge
       prompt: String.raw`Find the domain and range of $y=\sqrt{3x-4}$. Show the inequality for the radicand, solve it, then state the minimum output.`,
       fields: [
         textField("guided-radicand-condition", "Condition on the radicand", ["3x-4>=0", "3x−4≥0", "0<=3x-4"], "A real square root has a nonnegative radicand."),
-        numericField("guided-domain-endpoint", "Least x-value in the domain", 4 / 3),
-        textField("guided-domain", "Domain", ["x>=4/3", "x≥4/3", "[4/3,infinity)", "[4/3,∞)"]),
-        numericField("guided-minimum-output", "Minimum output value", 0),
-        textField("guided-range", "Range", ["y>=0", "y≥0", "[0,infinity)", "[0,∞)"]),
+        num("guided-domain-endpoint", "Least x-value in the domain", 4 / 3),
+        textField("guided-domain", "Domain", closedRay("x", ">=", "4/3")),
+        outputValue("guided-minimum-output", "Minimum output value", 0),
+        textField("guided-range", "Range", closedRay("y", ">=", "0")),
       ],
     },
     independent: {
       prompt: String.raw`Find the domain and range of $y=-\sqrt{x-2}+2$. Show the radicand condition and the output at the domain endpoint.`,
       fields: [
-        textField("independent-radicand-condition", "Condition on the radicand", ["x-2>=0", "x−2≥0"]),
-        numericField("independent-domain-endpoint", "Least x-value in the domain", 2),
-        textField("independent-domain", "Domain", ["x>=2", "x≥2", "[2,infinity)", "[2,∞)"]),
-        numericField("independent-maximum-output", "Maximum output value", 2),
-        textField("independent-range", "Range", ["y<=2", "2>=y", "(-infinity,2]", "(-inf,2]"]),
+        textField("independent-radicand-condition", "Condition on the radicand", ["x-2>=0", "0<=x-2"]),
+        num("independent-domain-endpoint", "Least x-value in the domain", 2),
+        textField("independent-domain", "Domain", closedRay("x", ">=", "2")),
+        outputValue("independent-maximum-output", "Maximum output value", 2),
+        textField("independent-range", "Range", closedRay("y", "<=", "2")),
       ],
     },
   },
@@ -151,8 +169,8 @@ The domain is $x\ge-1$. The maximum output is 2, so the range is $y\le2$. The fa
         numericField("y-1", "Value at x=−1", 0, "Evaluate the radicand at −1 first."),
         numericField("y0", "Value at x=0", -1 / 3),
         numericField("y3", "Value at x=3", -2 / 3),
-        textField("domain", "Domain", ["x>=-1", "[-1,infinity)", "[-1,inf)"]),
-        textField("range", "Range", ["y<=0", "(-infinity,0]", "(-inf,0]"]),
+        textField("domain", "Domain", closedRay("x", ">=", "-1")),
+        textField("range", "Range", closedRay("y", "<=", "0")),
         textField("reflection", "Axis of reflection", ["x-axis", "x axis", "x"]),
         numericField("scale", "Vertical scale factor", 1 / 3),
         textField("horizontal", "Horizontal shift", ["left 1", "1 unit left", "1 left"]),
@@ -173,8 +191,8 @@ The domain is $x\ge-1$. The maximum output is 2, so the range is $y\le2$. The fa
         numericField("y2", "Value at x=2", 3),
         numericField("y3", "Value at x=3", 2),
         numericField("y6", "Value at x=6", 1),
-        textField("domain", "Domain", ["x>=2", "[2,infinity)", "[2,inf)"]),
-        textField("range", "Range", ["y<=3", "(-infinity,3]", "(-inf,3]"]),
+        textField("domain", "Domain", closedRay("x", ">=", "2")),
+        textField("range", "Range", closedRay("y", "<=", "3")),
         textField("reflection", "Axis of reflection", ["x-axis", "x axis", "x"]),
         textField("horizontal", "Horizontal shift", ["right 2", "2 units right", "2 right"]),
         textField("vertical", "Vertical shift", ["up 3", "3 units up", "3 up"]),

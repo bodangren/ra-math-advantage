@@ -357,16 +357,41 @@ it("checks all four revised probability steps without credit or feedback on the 
   expect(reviewErrors(key, [])).toBeUndefined();
 });
 
-it("keeps compound modeling tasks separate from mastery and excludes unrevised withdrawals", () => {
+it("keeps compound modeling tasks separate from mastery", () => {
   expect(reviewErrors("1.6-1", ["feasible-count"])?.writtenReview?.check?.prompt).toBeTruthy();
   expect(reviewErrors("1.6-1", [])).toBeUndefined();
+});
+
+it("checks the marked step on each withdrawn exercise without granting credit", () => {
   for (const key of Object.keys(credit.withdrawn)) {
-    if (key === "8.2-1") continue;
-    const [lesson, number] = key.split("-");
-    const practice = AUTHORED_LESSON_EXAMPLES[lesson].find(
-      (e) => e.number === Number(number),
-    )!.independent;
-    expect(reviewErrors(key, [practice.fields[0].id]), key).toBeUndefined();
+    const { stable, cases, rubric } = singleMisses(key);
+    const n = rubric.length;
+    expect(Object.hasOwn(credit.assigned, key)).toBe(false);
+    const prompts = new Set();
+    for (const { data, missed } of cases) {
+      const student = lessonReview(stable, data, n - 1, n);
+      const task = student?.writtenReview;
+      expect(task?.partId, key).toBe(missed.partId);
+      expect(task?.problem).toBeTruthy();
+      expect(task?.solution).toBeTruthy();
+      expect(task?.teacherCheck).toBeUndefined();
+      expect(student?.exerciseCheck).toBeUndefined();
+      expect(student?.review).toBeUndefined();
+      const check = task!.check!;
+      expect(check.prompt).toBeTruthy();
+      expect(check.source).toBeTruthy();
+      expect(check.explanation).toBeTruthy();
+      expect(check.hint).toBeTruthy();
+      expect(new Set(check.choices).size).toBe(3);
+      expect(check.choices).toContain(check.answer);
+      prompts.add(check.prompt);
+      expect(lessonReview(stable, data, n - 1, n, "teacher")).toEqual({
+        ...student,
+        exerciseCheck: key,
+      });
+    }
+    expect(prompts.size, key).toBe(n);
+    expect(reviewErrors(key, [])).toBeUndefined();
   }
 });
 
@@ -445,13 +470,8 @@ it("offers a separate teacher question for verified held and withdrawn exercises
     } as typeof data;
     const teacher = lessonReview(stable, data, n - 1, n, "teacher");
     expect(teacher?.exerciseCheck, key).toBe(key);
-    if (Object.hasOwn(credit.withdrawn, key) && key !== "8.2-1") {
-      expect(teacher).toEqual({ exerciseCheck: key });
-      expect(lessonReview(stable, data, n - 1, n)).toBeUndefined();
-    } else {
-      expect(teacher?.writtenReview?.check).toBeDefined();
-      expect(lessonReview(stable, data, n - 1, n)).not.toHaveProperty("exerciseCheck");
-    }
+    expect(teacher?.writtenReview?.check).toBeDefined();
+    expect(lessonReview(stable, data, n - 1, n)).not.toHaveProperty("exerciseCheck");
     expect(lessonReview(stable, graded, n, n, "teacher")).toEqual({ exerciseCheck: key });
     expect(lessonReview(stable, graded, n, n)).toBeUndefined();
     expect(lessonReview(stable, data, n, n, "teacher")).toBeUndefined();

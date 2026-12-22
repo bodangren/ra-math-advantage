@@ -63,6 +63,60 @@ describe("Lesson 4.4 server grading", () => {
     }
   });
 
+  it("accepts the set-builder notation from the worked example and equivalent bounds", () => {
+    const guided = grade(1, "guided", {
+      "guided-radicand-condition": "0 ≤ 3x − 4",
+      "guided-domain-endpoint": "x = 4/3",
+      "guided-domain": "{x | x ≥ 4/3}",
+      "guided-minimum-output": "y = 0",
+      "guided-range": "{y | y ≥ 0}",
+    });
+    expect(guided.score).toBe(5);
+    const independent = grade(1, "independent", {
+      "independent-radicand-condition": "0 ≤ x − 2",
+      "independent-domain-endpoint": "2",
+      "independent-domain": "{x | x ≥ 2}",
+      "independent-maximum-output": "y = 2",
+      "independent-range": "{y | y ≤ 2}",
+    });
+    expect(independent.score).toBe(5);
+  });
+
+  it.each([
+    ["2 ≤ x", "3 ≥ y"],
+    ["{x | x ≥ 2}", "{y | y ≤ 3}"],
+    ["[2,+∞)", "(-∞,3]"],
+  ])("accepts domain %s and range %s for the transformed graph", (domain, range) => {
+    const result = grade(2, "independent", { ...responses(2, "independent"), domain, range });
+    expect(result.score).toBe(result.maxScore);
+  });
+
+  it("requires exact endpoints and the correct variable for the output", () => {
+    const guided = grade(1, "guided", {
+      ...responses(1, "guided"),
+      "guided-domain-endpoint": "1.33",
+      "guided-minimum-output": "x=0",
+    });
+    expect(guided.score).toBe(3);
+    const independent = grade(1, "independent", {
+      ...responses(1, "independent"),
+      "independent-domain-endpoint": "1.999",
+      "independent-maximum-output": "x=2",
+    });
+    expect(independent.score).toBe(3);
+  });
+
+  it("rejects open endpoints, swapped variables and incorrect directions", () => {
+    const result = grade(1, "independent", {
+      "independent-radicand-condition": "0 > x − 2",
+      "independent-domain-endpoint": "y=2",
+      "independent-domain": "(2,+∞)",
+      "independent-maximum-output": "2.001",
+      "independent-range": "{x | y ≤ 2}",
+    });
+    expect(result.score).toBe(0);
+  });
+
   it("accepts a coherent test point within the domain and distinguishes strict inequalities", () => {
     const data = { "test-x": -3, "test-y": 0, "test-value": 0, "test-satisfies": "true" };
     const inclusive = grade(4, "guided", { ...responses(4, "guided"), ...data });
