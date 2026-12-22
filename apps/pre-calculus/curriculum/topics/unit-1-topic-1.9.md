@@ -63,7 +63,7 @@ Use the signs of the remaining factors to check each side separately. See the [F
 ## FRQ Expectations
 
 - FRQ 1 (Function Concepts): Students may need to identify VAs and holes from an equation, or describe behavior near a VA using limit notation.
-- FRQ 3 (Function Concepts from a Graph): Students may interpret a graph showing VAs and write corresponding limit statements.
+  - Read the vertical asymptotes from a graph. Write the one-sided limits at each asymptote.
 - AP mathematical practices targeted:
   - 1.A: Execute algebraic procedures (factor, cancel, identify remaining denominator zeros).
   - 2.A: Identify information from mathematical representations (graph → VA locations → limit statements).

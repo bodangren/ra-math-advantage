@@ -66,7 +66,7 @@ Factor both polynomials before canceling. If any copy of x − c remains in the 
 ## FRQ Expectations
 
 - FRQ 1 (Function Concepts): Students may need to identify holes and VAs from a rational function equation, describe behavior using limits, or construct a rational function with specified features.
-- FRQ 3 (Function Concepts from a Graph): Students may interpret a graph showing a hole and write the corresponding limit statement (e.g., "lim(x→6) f(x) = 5").
+  - Read the height of a hole from the graph. For example, a hole at (6, 5) on an otherwise continuous rational curve gives lim(x→6) f(x) = 5.
 - AP mathematical practices targeted:
   - 1.A: Execute algebraic procedures (factor, cancel, classify).
   - 2.A: Identify information from mathematical representations (graph → VA/hole locations).

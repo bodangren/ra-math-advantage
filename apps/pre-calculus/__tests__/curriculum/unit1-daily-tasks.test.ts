@@ -152,3 +152,29 @@ it("includes the last objective in each review and assessment range", () => {
     }
   }
 });
+
+it("tracks both original exclusions and the sign of the transformed rational function", () => {
+  const guide = read("topics/unit-1-topic-1.12.md");
+  const example = guide.split("- Example 7")[1].split("- Example 8")[0];
+  expect(example).toContain("−4r(−x/2)");
+  const image = (p: number) => -2 * p;
+  const pole = image(-4);
+  const hole = image(3);
+  const zero = image(-1);
+  expect(example).toContain("vertical asymptote at x = " + pole);
+  expect(example).not.toContain("x = −8");
+  expect(example).toContain("hole at x = " + String(hole).replace("-", "−"));
+  expect(example).toContain("k(x) ≥ 0 on [" + zero + ", " + pole + ")");
+  expect(guide).toContain("4 − 2(10) = −16");
+  expect(guide).toMatch(/range is \(−16, 20\]/i);
+  expect(guide).toContain("range is $[-16,20]$");
+});
+
+it("keeps function graphs separate from periodic modeling in the Unit 1 guides", () => {
+  expect(read("course-spec.md")).toContain("FRQ 3: Modeling a Periodic Context");
+  for (let topic = 1; topic <= 14; topic++) {
+    const guide = read("topics/unit-1-topic-1." + topic + ".md");
+    expect.soft(guide.includes("FRQ 3 (Function Concepts"), String(topic)).toBe(false);
+    if ([4, 5, 9, 10, 12].includes(topic)) expect(guide).toContain("FRQ 1 (Function Concepts)");
+  }
+});

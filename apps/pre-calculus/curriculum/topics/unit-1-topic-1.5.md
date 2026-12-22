@@ -67,7 +67,7 @@ Use the example and problem numbers from the student lesson. The worksheet numbe
 ## FRQ Expectations
 
 - FRQ 1 (Function Concepts): Students may be asked to identify zeros and their multiplicities from a factored polynomial, then describe graph behavior at each zero (cross vs. tangent).
-- FRQ 3 (Function Concepts from a Graph): Students may need to determine the least possible degree of a polynomial given graph features and complex zeros.
+  - Use the graph and the given complex zeros to find the least possible polynomial degree. Explain how you counted multiplicities.
 - AP mathematical practices targeted:
   - 1.A: Execute algebraic procedures (factor, find zeros, build sign charts).
   - 2.A: Identify information from mathematical representations (graph to zeros, zeros to graph behavior).

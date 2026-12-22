@@ -60,7 +60,7 @@ Use the example and problem numbers from the student lesson. The worksheet numbe
 ## FRQ Expectations
 
 - FRQ 1 (Function Concepts): Students may be asked to identify extrema from a graph, describe intervals of increase/decrease, and identify points of inflection. Subskill: classify extrema type.
-- FRQ 3 (Function Concepts from a Graph): Passwater's format with five labeled points — students describe function behavior and rate of change on intervals.
+  - Use the five labeled points in the Passwater exercise. Describe the behavior of the function and the rate of change on each interval.
 - Common assessment item: "On which interval is f increasing and the graph of f concave down?" requires combining increase/decrease with concavity.
 - Ask students to label points on a graph. Assess the direction of change and changes in the rate separately.
 - AP mathematical practices targeted:

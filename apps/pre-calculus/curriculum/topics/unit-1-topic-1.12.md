@@ -53,16 +53,19 @@ Use the example and problem numbers from the student lesson. The worksheet numbe
   - e) Intervals where g is increasing (same relative positions shifted right by 1)
 - Example 5: f(x) = −2(x+3)²(x−1). Let g(x) = f(−x):
   - a) Zeros of g: g(x) = f(−x) = −2(−x+3)²(−x−1) = −2(3−x)²(−x−1). Zeros: x = 3, x = −1.
-  - b) Intervals where g < 0: test sign chart.
-- Example 7: r(x) = (x−3)(x+1)/((x−3)(x+4)). Let k(x) = −4r(−x/2):
-  - a) VA at x = −8 (from x+4 → −x/2+4 = 0 → x = −8), hole at x = −6 (from x−3 → −x/2−3 = 0 → x = −6)
-  - b) Values where k(x) ≥ 0
+  - b) The rule is g(x) = 2(3−x)²(x+1). Only x+1 changes sign. Thus g(x) < 0 for x < −1.
+- Example 7. Let r(x) = (x−3)(x+1)/((x−3)(x+4)) and k(x) = −4r(−x/2).
+  - Solve −x/2 = −4. The denominator factor that remains gives a vertical asymptote at x = 8.
+  - Solve −x/2 = 3. The canceled factor gives a hole at x = −6. Keep this exclusion when you simplify to k(x) = −4(x−2)/(x−8). The missing point is (−6, −16/7).
+  - The only zero is 2. The quotient (x−2)/(x−8) is negative between 2 and 8. The factor −4 reverses the sign. Thus k(x) ≥ 0 on [2, 8).
 - Example 8: p is cubic. Table: x: −2, 0, 2, 4, 6; p(x): 1, −1, 0, 3, 7. Let m(x) = −3p(x+4):
   - a) Horizontal translation left 4, vertical dilation by −3 (reflect and stretch)
   - b) Zero of m: p(x+4) = 0 when x+4 = 2, so x = −2.
   - c) AROC of m over [0, 2]: m(0) = −3p(4) = −9, m(2) = −3p(6) = −21. AROC = (−21−(−9))/(2−0) = −6.
 - Example 9: n has domain [−6, 9], range [−8, 10), increasing on [−6, 1] and [5, 9), decreasing on [1, 5]. Let q(x) = 4 − 2n(5−x):
-  - a) Domain of q: 5−x ∈ [−6, 9] → x ∈ [−4, 11]. Range of q: 4 − 2·[−8, 10) = 4 − (−16, 20] = (−16, 20].
+  - Solve −6 ≤ 5−x ≤ 9. The domain of q is [−4, 11].
+  - Map each output with 4 − 2y. Include 4 − 2(−8) = 20. Exclude 4 − 2(10) = −16. The range is (−16, 20].
+  - In Guided Practice Problem 1 of the student lesson, the original range includes 10. Include −16 in that answer.
 
 ## Independent Practice Description
 
@@ -77,7 +80,7 @@ Use the example and problem numbers from the student lesson. The worksheet numbe
 ## FRQ Expectations
 
 - FRQ 1 (Function Concepts): Students may be given a graph of f and a transformation equation for g, then asked to find g's domain, range, zeros, or specific values. Subskill: map a point from f to g.
-- FRQ 3 (Function Concepts from a Graph): Students may need to identify which transformation produced a given graph.
+  - Identify the transformation that maps one graph to the other. Check the image of a labeled point.
 - AP mathematical practices targeted:
   - 1.A: Execute algebraic procedures (substitute into transformation equations).
   - 1.B: Identify information from multiple representations (graph of f → graph of g, equation → domain/range).
