@@ -44,6 +44,18 @@ Use the [combined objective worksheets](#independent-work-for-combined-objective
 
 **Grading in January.** The server scores supported answers. Teachers use rubrics for work that requires judgment. The [artificial intelligence (AI) grading plan](../../archive/openrouter-sdk-ai-layer_20261114/spec.md#follow-up-work) requires a later evaluation with real work that teachers have scored. No AI score changes student mastery in these four courses.
 
+### Dates for practice answers on 22 December
+
+In Integrated Math 1 (IM1) and Integrated Math 2 (IM2), the server saves the time of each answer to the earlier step and the new problem. Copy the rows for one student in one class. Open **Student progress** in the [high school report](../../../outputs/hs-curriculum-review.html). Select **Review IM1 practice** or **Review IM2 checkpoints**. Set both end dates in Coordinated Universal Time (UTC). Paste the rows. Select **Review practice** or **Review checkpoints**.
+
+Read the original error and the follow-up answers separately. For example, a student can get a hint on Monday and correct the step on Tuesday. With a Monday cutoff, the report shows the hint. With a Tuesday cutoff, it shows the correction after the hint. The original score stays the same. A later correct checkpoint ends the advice for the earlier error. Check a different problem without help before you decide whether to advance.
+
+**Older records.** If the report shows **Follow-up dates unavailable**, the row can include help after the cutoff. Check the original work. Do not use an undated correction as evidence for that period. The report rejects dates out of order. It does not use practice answers to award credit, change a standard decision or compare MAP Growth scores.
+
+**Local verification.** In both apps, a student made an error and submitted four answers to two practice questions. A teacher copied the original attempt and a later correction. The four answer times matched in each teacher view and the report. The report kept the original error. It removed the advice after the correction. The IM2 teacher saw the original score of 0/1 and the later score of 1/1. IM1 practice stayed ungraded.
+
+The isolated copy passed 857 IM1 tests and 659 IM2 tests. All 96 report tests passed. The report checks covered dates across midnight, a correction after a hint, a worked solution, a later correct checkpoint and rows without dates. Formatting, lint, type checks, builds and Measure Doctor passed. The school deployment and school account checks remain open.
+
 ### Practice for a specific wrong choice on 22 December
 
 **How to use the checks**
@@ -1120,14 +1132,14 @@ Keep the report with the teacher. Give students printed copies. The report does 
 
 Open **Student progress** in the [teacher report](../../../outputs/hs-curriculum-review.html). Use the [temporary key instructions](#temporary-review-keys-on-21-december) for one student at a time. Use one class per course. Replace an older copy of an attempt when you copy updated practice results.
 
-**Integrated Math 1 and 2.** Select the practice or checkpoint review. Set both dates. Paste the rows from the teacher view. The report uses the last checkpoint for each lesson in the current period. After an error, it identifies the question the app gave. It shows separate advice for the earlier step and the new problem. A later correct checkpoint removes that advice. Keep the first error in the history.
+**Integrated Math 1 and 2.** Select the practice or checkpoint review. Set both dates. Paste the rows from the teacher view. The report uses the last checkpoint for each lesson through the cutoff. It shows advice for a current error or current practice on that error. After an error, it identifies the question the app gave. It shows separate advice for the earlier step and the new problem. A later correct checkpoint removes that advice. Keep the first error in the history.
 
 - If the student has not tried the earlier step, ask the question before you select a skill for review.
 - If the student needed help, use a different example to check independent work.
 - If the student answered the earlier question correctly without help, inspect the target method. Check the new problem separately.
 - In Integrated Math 2 Lesson 12.5, distinguish the general method for completing the square from squaring half the coefficient. Check the student's calculation before you select the method.
 
-The report checks 378 question choices across 189 lessons. Of these, 217 refer to a shared skill. The other 161 refer to a local or entry check. A reference identifies a skill to check. It cannot establish a weakness. The date applies to the checkpoint only. Help can come later. The report keeps practice separate from grades, Common Core decisions and MAP Growth comparisons.
+The report checks 378 question choices across 189 lessons. Of these, 217 refer to a shared skill. The other 161 refer to a local or entry check. A reference identifies a skill to check. It cannot establish a weakness. Check the [dates for practice answers](#dates-for-practice-answers-on-22-december). An older row can include help after the cutoff. The report keeps practice separate from grades, Common Core decisions and MAP Growth comparisons.
 
 **Integrated Math 3.** In extra practice, the first error identifies a field and gives a hint. A second different valid error in that field gives the answer. The student must correct the field to continue. A repeated value, an equivalent fraction or an invalid entry does not count as a second error. Selected checks explain the signed half, the square, the imaginary unit and square factors. Other fields use the existing hint and the answer.
 
@@ -1369,7 +1381,7 @@ Open **Saved answers** for an Integrated Math 1 (IM1) assignment. Select **Revie
 
 Open **Student progress** in the [high school report](../../../outputs/hs-curriculum-review.html). Select **Review IM1 practice**. Set the end dates in Coordinated Universal Time (UTC). Paste one row per line. Select **Review practice**. Each period includes its end date. The report skips duplicates. If records conflict, copy the latest saved row for that attempt.
 
-Only the first answer has a date. The earlier step and the new problem show the latest saved responses. The student can use a hint or see a solution after the cutoff. A later correct answer can follow a worked solution. Review the method and ask for fresh independent work. These rows give no grade, mastery decision, placement or test score comparison.
+Check the [dates for practice answers](#dates-for-practice-answers-on-22-december). Older rows can give only the first date. In these rows, the student can use a hint or see a solution after the cutoff. A later correct answer can follow a worked solution. Review the method and ask for fresh independent work. These rows give no grade, mastery decision, placement or test score comparison.
 
 The report separates high school links from earlier grades. The links describe lesson skills. They do not specify which standards a single question assesses.
 
@@ -1476,7 +1488,7 @@ The signed-in local check used disposable accounts. The student and teacher open
 
 **Integrated Math 2 (IM2).** Open the [saved answers page](../../../apps/integrated-math-2/app/teacher/students/%5Bid%5D/page.tsx) for one student in one class. Copy the checkpoint rows from each relevant page. Open **Student progress** in the [report](../../../outputs/hs-curriculum-review.html). Select **Review IM2 checkpoints**. Enter the two cutoff dates in Coordinated Universal Time (UTC). Paste all the rows together. Select **Review checkpoints**.
 
-Each row gives the course, time, lesson, attempt number and score. A verified error can also include the question type and two [practice results](#follow-up-after-practice-errors-on-22-december). The report still accepts the earlier five fields. The rows omit names, account identifiers and written answers. Keep the rows private. The report cannot distinguish students who share a key or have no key. It skips duplicate rows and rejects conflicting scores for the same lesson, time and attempt. A new assignment can restart the attempt count.
+Each row gives the course, time, lesson, attempt number and score. A verified error can also include the question type and two [practice results](#follow-up-after-practice-errors-on-22-december). When all practice answers have dates, the row also gives the [dates for practice answers](#dates-for-practice-answers-on-22-december). The report still accepts the earlier five fields. The rows omit names, account identifiers and written answers. Keep the rows private. The report cannot distinguish students who share a key or have no key. It skips duplicate rows and rejects conflicting scores for the same lesson, time and attempt. A new assignment can restart the attempt count.
 
 If the latest attempt in the current period has an error, check the original work. Use a worksheet only when it matches the method. The Common Core codes describe lesson skills. The report keeps these checkpoints separate from mastery, placement and MAP Growth comparisons.
 
