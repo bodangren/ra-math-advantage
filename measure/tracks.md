@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   Students and teachers can [compare IM3 answers](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-corrections-on-23-december) from the first and current attempts. After a full correction, the student can practice the first missed step on a different problem. The practice gives no extra credit.
    The [AP Precalculus review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-precalculus-shared-step-answers-on-23-december) lets students share completed steps for a specific practice attempt. Teachers can compare the first answer, retry and return. The evidence export excludes step answers.
    The [IM3 grading and worksheet checks](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-equations-and-practice-after-errors-on-23-december) cover all 201 assigned exercises. Check each reported error separately. The 84 holds and four withdrawals still apply.
    The [four-course check](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#independent-work-for-all-1011-skills-on-23-december) found three questions with keys for all 1,011 graph skills. The [course table](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#course-entry-and-teacher-decisions-on-23-december) covers the Common Core links. Verify the school accounts and grades before using the courses in class.

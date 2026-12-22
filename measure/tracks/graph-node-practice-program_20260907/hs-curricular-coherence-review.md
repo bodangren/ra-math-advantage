@@ -50,6 +50,20 @@ The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) cover
 
 Use the release tracks for deployment. Check sign-in, enrollment, assignments and the teacher gradebook on the school domain. Confirm that an IM3 Lesson 1.1 score survives a reload. Rehearse with 40 test accounts on one network. Verify export and deletion with test records. Get school data terms and Daniel's class approval before real students participate. The local checks below do not establish school readiness.
 
+### IM3 corrections on 23 December
+
+**Student.** In [Independent practice](../../../apps/integrated-math-3/components/activities/lesson-1-1/Lesson11PracticeActivity.tsx), select **Correct my answers**. Submit the correction. Use **Compare attempts** to see each part that had an error on either attempt. If an error remains, review that step. After a full correction, open **Practice with a different problem**. Check the step from the first attempt. This optional practice gives no extra credit.
+
+**Teacher.** Open the student's [lesson responses](../../../apps/integrated-math-3/app/teacher/students/page.tsx). Check both answers and marks. A score of 6 out of 8 on both attempts can hide a correction and a new error. Ask the student to solve a different problem before you decide that the student can do the work independently. Keep the 84 holds and four withdrawals in effect.
+
+**Records.** The [comparison](../../../apps/integrated-math-3/convex/lib/lesson_review.ts) uses attempt 1 and the displayed attempt for the same student and exercise. It omits parts that were correct on both attempts. It requires a unique first record, consistent grades, complete answers and the current exercise. It does not assign a new grade, change a standard or export the answers.
+
+**Local check.** In Lesson 5.4, Example 2, the test account entered 0.5 for the sixth term. The account scored 9 out of 10. The student route opened the earlier step from IM1 Lesson 8.5. It gave help, a retry and a new sequence. The test account returned and entered −0.5. The score was 10 out of 10. Both views showed the two answers and marks at a width of 390 pixels. The comparison survived a reload. The keyboard check of optional practice left the grade unchanged.
+
+In a second run, the student fixed the sixth term and changed the fifth term from 2 to −2. The score stayed at 9 out of 10. Both views showed the correction and the new error. The review asked about the fifth term. The third attempt corrected it. Both views then compared attempts 1 and 3.
+
+**Verification at `e445db69d`.** The [curriculum test](../../../apps/integrated-math-3/__tests__/convex/lesson-comparison-curriculum.test.ts) used simulated marks for each of 2,107 fields in 289 exercises. It verified 1,825 written and 282 interactive follow-ups. The focused tests exercised 57 of 60 statements on changed lines. The IM3 suite passed 8,564 tests. It skipped two algebra checks and three viewport checks. The IM3 build, formatting, lint, type checks, workspace build and Measure Doctor passed in the isolated copy. School verification remains open.
+
 ### AP Precalculus shared step answers on 23 December
 
 **Student.** In [AP Precalculus practice](../../../apps/pre-calculus/components/student/TransferPractice.tsx), open **Earlier steps to check** after a missed part. Complete the step. If the answer is incorrect, try the step again. Complete the return problem.
