@@ -29,12 +29,17 @@ The attached skills have six incoming hard prerequisites in the pinned graph. Ea
 | Understand and use the imaginary unit | Solve quadratics with nonreal roots by using the quadratic formula | Keep. The negative discriminant requires the imaginary unit to write the two roots. Reveal pp. 21 and 44. Word extra practice Int3_0106, items 9–13. |
 | Find compositions of functions | Verify inverse relations with compositions | Keep. The student calculates both compositions before testing for the identity function. Reveal pp. 161 and 170. Int3_0401 and Int3_0402 Word practice, Examples 4–6. |
 
+## Module 6 review on 22 December
+
+The [candidate review](./hs-curricular-coherence-review.md#im3-module-6-on-22-december) separates regression from a two-point model. Reveal pp. 289–290 and Word exercises 42–43 support the regression in Example 6.4-7. Use draft row 971 for instruction. Keep the assignment for row 907 withdrawn.
+
+The 30 examples retain 18 assignments, 11 holds and one withdrawal. Check graph intersections in 6.3-2 and 6.3-6 separately from the algebra. The 6.5 grader now accepts exact logarithmic rates in the later steps. A rate error and a comparison error lead to different questions. The assignment table below records the original credit decisions.
+
 ## Graph changes still open
 
 - Split the combined Lesson 9-1 drawing and coterminal skill. Reveal p. 418 and Word items 4, 9, and 22 assess different products. Use one skill for drawing a standard-position angle and one for finding coterminal angles.
 - Split the Lesson 9-1 conversion and arc-length skill. Reveal p. 420 and Word items 36, 50, and 53 separate the operations. The clock arc-length task supplies a fraction of one revolution. It can be solved directly in radians. Keep the conversion and arc-length skills independently creditable.
 - Add a narrow square-root domain and range skill for 4-4 Example 1. Reveal p. 184 and Word exercise 6 require algebraic domain and range. The graph construction starts in Example 2.
-- Separate fitting a logarithmic regression from building a logarithmic model through two points. Reveal pp. 289–290 and Word exercises 42–43 support the regression task in 6-4 Example 7.
 - Separate locating holes from distinguishing holes and vertical asymptotes. Reveal p. 342 and Word exercises 17 and 22 support locating holes. The current 7-4 Example 5 prompt identifies both discontinuities as holes.
 - For 8-2 Example 1, add a scored comparison of the two probabilities or use an objective that covers only their calculation. Reveal pp. 379–380 and Word exercises 1 and 3 support the two calculations.
 
