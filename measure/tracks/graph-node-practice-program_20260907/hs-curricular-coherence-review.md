@@ -44,6 +44,45 @@ Use the [combined objective worksheets](#independent-work-for-combined-objective
 
 **Grading in January.** The server scores supported answers. Teachers use rubrics for work that requires judgment. The [artificial intelligence (AI) grading plan](../../archive/openrouter-sdk-ai-layer_20261114/spec.md#follow-up-work) requires a later evaluation with real work that teachers have scored. No AI score changes student mastery in these four courses.
 
+### Practice after a scored error on 22 December
+
+Check the recorded work before assigning an earlier lesson. An equivalent answer can look different from the key. One error can affect later calculations. Check each correct step separately. These changes do not approve draft prerequisites or transfer credit.
+
+**Integrated Math 2**
+
+- In [Lesson 4.5](../../../apps/integrated-math-2/curriculum/independent-paper.json), check the opposite side before asking for sine. Use the second triangle to check whether the student can order sides from their opposite angles. Score the ordering separately.
+- In [Lesson 9.6](../../../apps/integrated-math-2/curriculum/checkpoint-review.json), ask for a graph. At x = 6, the inequality y ≥ 3x − 5 includes (6, 13) and excludes (6, 12). A correct lower bound alone does not verify the graph or point tests. Check the [IM1 ordered pair task](../../../outputs/hs-curriculum-review.html#prerequisites-658) before assigning earlier work.
+- In Lesson 9.9, ask the student to explain both negative bounds. The equation |x + 2| = −1 has no real solution. The inequality |x + 2| > −1 holds for all real numbers. Check the reasoning apart from the two intersections in the graph problem.
+- The 96 saved checkpoint questions and their practice answer keys remain unchanged. The calendar and period materials include both new paper tasks.
+
+**Integrated Math 3**
+
+| Lesson | What to check |
+|---|---|
+| [1.5](../../../apps/integrated-math-3/curriculum/lesson-1-5-examples-7-to-11.ts) | Squaring −x − 3 gives the same result as squaring x + 3. Check the sign on the other side separately. |
+| [4.3](../../../apps/integrated-math-3/curriculum/lesson-4-3-revised.ts) | Accept both abs(x³) and abs(x)³ for the fourth root of x¹². Require a common denominator for the exponent sum. Check each addend. Accept either order and any valid common multiple. |
+| [4.5](../../../apps/integrated-math-3/curriculum/lesson-4-5-revised.ts) | Expand the base times the height before dividing the sum by two. For the radical quotient, the multiplier can be √(10x³) or √(10x). Check the product, denominator and simplified numerator against the same method. Both give √70/(10x) for x > 0. |
+| [7.3](../../../apps/integrated-math-3/curriculum/lesson-7-3-revised.ts) | Accept equivalent numeric parameters and interval unions. Check the signs, vertical asymptote and omitted values separately. |
+| [9.2](../../../apps/integrated-math-3/curriculum/lesson-9-2-revised.ts) | Use radians for the reference angle. For cosine in quadrant III, check the triangle ratio and then the sign. The tree problem now specifies two different observations. |
+
+The [update tests](../../../apps/integrated-math-3/__tests__/convex/seed/all-lesson-contracts.test.ts) check the wording changes in Lessons 4.5 and 9.2. They preserve activity identifiers and saved grades. A different prompt or a changed field still stops the update. Check any prior disputed answer against the original prompt. The software does not rescore previous work automatically.
+
+**AP Precalculus**
+
+The [teacher view](../../../apps/pre-calculus/components/course/TeacherCourse.tsx) keeps the earlier answers. Only the latest verified attempt for that skill can suggest a step. A later success clears the suggestion. A conflicting result requires review. In Topic 1.6, check the leading term for a polynomial equation. Use the limit question for directions on a graph. In Topic 3.8, the [new tangent question](../../../apps/pre-calculus/lib/practice/tangent-recovery.ts) uses a different point from every scored version.
+
+The [teacher report](../../../outputs/hs-curriculum-review.html) links 22 of 54 operations to skills in the cited lessons. Check rate interpretation with [745](../../../outputs/hs-curriculum-review.html#skills-745), complex multiplication with [751](../../../outputs/hs-curriculum-review.html#skills-751), real zeros with [753](../../../outputs/hs-curriculum-review.html#skills-753), multiplicity with [777](../../../outputs/hs-curriculum-review.html#skills-777) and graph behavior near a zero with [778](../../../outputs/hs-curriculum-review.html#skills-778). A single part does not demonstrate the whole skill.
+
+**Local checks**
+
+A signed-in student account received 2/2 and 6/6 for the two alternate answers in Lesson 4.3. The second method in Lesson 4.5 received 6/6. In Lesson 9.2, the student entered the wrong cosine sign. The software kept the other three marks. At a screen width of 390 pixels, the student selected 3/5, read the hint and selected −3/5. The teacher saw the same IM2 Lesson 4.5 check and the original 3/4. The saved submission did not change.
+
+The isolated course tests passed for IM2 (655) and IM3 (8,349). The IM3 suite skipped two algebra tests and three screen width tests. The AP suite passed 7,751 tests on the first run. The display test exceeded five seconds. All five tests in that file passed with a 30-second limit. This gives 7,752 distinct passes. One AP source check requires local source files that were unavailable. Five browser checks passed for the teacher report. The repository checks and the three course builds passed.
+
+**School checks**
+
+Verify the published prompts and both account roles at school. Review the 98 draft links with teachers. Keep the 84 IM3 mastery holds and four withdrawals in place. No student gains credit for a hint. The local checks do not verify school access, shared identity or a correlation with MAP Growth results.
+
 ### School MAP Growth results on 22 December
 
 The school’s **MAP Grade Summary** for spring 2025–26 lists Integrated Math 1, 2 and 3. Each test name follows the same format as `Growth: High School Integrated Math 1 CCSS Intl 2010 1.1`. The four areas per test agree with the [NWEA area guide, pages 12–14](https://www.nwea.org/uploads/CCSS_2025.pdf#page=12). Verify the current test names before using 2026–27 results. These checks establish the historical field labels only.
@@ -340,9 +379,9 @@ The Advanced Placement (AP) Precalculus gradebook shows the last 100 practice su
 4. Compare attempt numbers, dates and missed parts. Check for missing attempts. Only the latest attempt in the current period can suggest earlier steps. If two missed parts use the same step, the report lists both numbers above one question.
 5. Ask the student to show the suspected step before opening **Answer and explanation**. The student may have seen this question in optional practice. Use a fresh problem for independent confirmation. Check the written task for the target skill. Select **Clear student work** before changing students.
 
-**Example.** On [skill 870](../../../outputs/hs-curriculum-review.html#skills-870), distinguish a sign error in the conjugate from an incorrect constant. Ask the student to identify the conjugate of 5 − 2i. If this step fails, check [skill 776](../../../outputs/hs-curriculum-review.html#skills-776) in Integrated Math 3 (IM3) Lesson 3.5. If only the product fails, check complex multiplication in IM3 Lesson 1.3. Preserve the correct conjugate. Then ask for a new factorization.
+**Example.** On [skill 870](../../../outputs/hs-curriculum-review.html#skills-870), distinguish a sign error in the conjugate from an incorrect constant. Ask the student to identify the conjugate of 5 − 2i. If this step fails, check [skill 776](../../../outputs/hs-curriculum-review.html#skills-776) in Integrated Math 3 (IM3) Lesson 3.5. If only the product fails, check [complex multiplication](../../../outputs/hs-curriculum-review.html#skills-751) in IM3 Lesson 1.3. Preserve the correct conjugate. Then ask for a new factorization.
 
-**Evidence limits.** The [server](../../../apps/pre-calculus/convex/transferPractice.ts) checks the activity, submission time, original answers, marks and score. The copied rows omit names, school identifiers, answers and feedback. The report checks row consistency. It cannot establish the identity of a student from pasted text. Of 49 operations, 13 have a related skill link in the cited lesson. The other 36 give the lesson and question only. A check can use the same skill as the target. No practice row grants credit, changes placement or enters a MAP Growth comparison.
+**Evidence limits.** The [server](../../../apps/pre-calculus/convex/transferPractice.ts) checks the activity, submission time, original answers, marks and score. The copied rows omit names, school identifiers, answers and feedback. The report checks row consistency. It cannot establish the identity of a student from pasted text. The [updated practice review](#practice-after-a-scored-error-on-22-december) covers 54 operations. Of these, 22 link to a skill in the cited lesson. The other 32 give the lesson and question only. A check can use the same skill as the target. No practice row grants credit, changes placement or enters a MAP Growth comparison.
 
 **Local verification.** The first tests found no history query, gradebook link or practice panel. Tests checked 216 attempts over five pages. The [question test](../../../apps/pre-calculus/__tests__/lib/practice/transfer-recovery.test.ts) checked the operation and earlier question for all 924 scored parts. In a disposable local class, a student submitted one question in the browser. The same signed-in session sent 107 more attempts through the scoring route. The first browser check failed to locate the populated export field by its label. The corrected check read 50, 50 and 8 rows from the three pages. The teacher report matched all 108 results and 55 review paths. The link to skill 776 opened the correct skill. We verified the view at 390 pixels.
 

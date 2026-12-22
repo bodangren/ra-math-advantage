@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   The [scored practice review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#practice-after-a-scored-error-on-22-december) corrects equivalent answers in IM3. It separates IM2 graph and angle evidence and clears obsolete AP recommendations. Check the school editions before use.
    The [school MAP Growth guide](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#school-map-growth-results-on-22-december) separates 12 area ranges from three overall scores. Confirm current versions and match dated school evidence before reporting a correlation.
    The [assessment review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#tests-and-retakes-on-22-december) covered 734 questions. It corrected 49 and verified all 88 student copies and keys locally. Verify timing and scoring with teachers.
    The [combined objective worksheets](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#independent-work-for-combined-objectives-on-22-december) cover all 11 objectives with 33 forms and 90 parts. Check the timing and scoring with teachers.
