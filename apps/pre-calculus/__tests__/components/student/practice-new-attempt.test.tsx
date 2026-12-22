@@ -126,7 +126,7 @@ const checks = [
   ["graph", PrecalculusTopic12GraphPracticePilot, "1.2", 0, 1],
   ["zeros", PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot, "1.5", 0, 2],
   ["degree", PrecalculusTopic15LeastPolynomialDegreePracticePilot, "1.5", 1, 1],
-  ["end behavior", PrecalculusTopic16EquationEndBehaviorPracticePilot, "1.6", 0, 12],
+  ["end behavior", PrecalculusTopic16EquationEndBehaviorPracticePilot, "1.4", 1, 12],
   ["MasteryAdvantage", PrecalculusMasteryAdvantagePilot, "1.1", 0, 3],
   ["PhysicalContextPractice", PrecalculusPhysicalContextPracticePilot, "1.1", 1, 1],
   ["Topic12PointwisePractice", PrecalculusTopic12PointwisePracticePilot, "1.2", 5, 1],

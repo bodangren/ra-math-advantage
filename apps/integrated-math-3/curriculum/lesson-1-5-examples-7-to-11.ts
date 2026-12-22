@@ -132,7 +132,7 @@ The solutions are a conjugate pair. Substitution gives $3(12\pm i\sqrt{11})^2-72
           hint: "Divide each term by 2.",
         },
         { id: "square-term", label: "Number added to each side", answer: 4 },
-        { id: "squared-form", label: "Equation after completing the square", answer: ["(x+2)^2=-2", "(2+x)^2=-2", "-2=(x+2)^2", "-2=(2+x)^2"] },
+        { id: "squared-form", label: "Equation after completing the square", answer: equationOrders(squaredBinomials("2"), "-2") },
         { id: "real-part", label: "Real part of both roots", answer: -2 },
         { id: "radicand", label: "Square-free radicand r", answer: 2 },
         { id: "positive-branch", label: "Value of k for the positive imaginary branch", answer: 1 },
@@ -155,7 +155,7 @@ The solutions are a conjugate pair. Substitution gives $3(12\pm i\sqrt{11})^2-72
         {
           id: "squared-form",
           label: "Equation after completing the square",
-          answer: ["(x+3)^2=-10", "(3+x)^2=-10", "-10=(x+3)^2", "-10=(3+x)^2"],
+          answer: equationOrders(squaredBinomials("3"), "-10"),
         },
         { id: "real-part", label: "Real part of both roots", answer: -3 },
         { id: "radicand", label: "Square-free radicand r", answer: 10 },

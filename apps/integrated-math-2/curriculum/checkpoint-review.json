@@ -649,14 +649,14 @@
   },
   "module-4-lesson-5": {
     "title": "Identify the opposite side",
-    "teacher": "Ask which side is across from the chosen angle and which side is across from the right angle. Check the order in the sine ratio.",
+    "teacher": "Ask the student to label each opposite side on paper. Give only the angle measures in triangle DEF from the independent task. Check the side order separately from the sine ratio.",
     "source": "Integrated Math 2, Lesson 1.4",
     "skillId": "math.us-hs.skill.order-triangle-sides-from-angle-measures",
     "step": {
       "prompt": "Right triangle RST has a right angle at T. RS = 25 cm, RT = 7 cm and ST = 24 cm. Find the length in centimeters of the side opposite angle R.",
       "answer": 24,
-      "hint": "Find the side with neither endpoint at R.",
-      "explanation": "The side across from R is ST. Its length is 24 cm."
+      "hint": "Find the side with neither endpoint at R. Order the sides by length. Which side faces the largest angle?",
+      "explanation": "The side opposite R is ST. Its length is 24 cm. The lengths give RT < ST < RS. A longer side faces a larger angle, so ∠S < ∠R < ∠T. The hypotenuse RS faces the right angle."
     },
     "retry": {
       "prompt": "Right triangle JKL has a right angle at L. JK = 20 cm, JL = 12 cm and KL = 16 cm. Find sin J. Enter a fraction or a decimal.",
@@ -1809,14 +1809,14 @@
   },
   "module-9-lesson-6": {
     "title": "Find the shared interval",
-    "teacher": "Ask the student to mark both bounds for y at the given x. Check that both endpoints satisfy both inequalities. Ask which endpoint gives the least value of y.",
+    "teacher": "Ask the student to graph the inequality on paper. Check the boundary, shading and point tests separately from the numeric answer. For the system, ask which endpoint gives the least value of y. Check both inequalities at that point.",
     "source": "Integrated Math 1, Lesson 6.5",
     "skillId": "math.us-hs.skill.graph-linear-inequalities-in-slope-intercept-form",
     "step": {
       "prompt": "If y ≥ 3x − 5 and x = 6, what is the lower bound for y?",
       "answer": 13,
-      "hint": "Substitute the given x into the expression on the right.",
-      "explanation": "At x = 6, the bound is 3(6) − 5 = 13. Thus y ≥ 13."
+      "hint": "Graph y ≥ 3x − 5. Find the boundary height at x = 6. Test a point on the line and one unit below it.",
+      "explanation": "Draw the solid line y = 3x − 5 and shade above it. At x = 6 the lower bound is 3(6) − 5 = 13. Include (6, 13) because 13 ≥ 13. Exclude (6, 12) because 12 < 13."
     },
     "retry": {
       "prompt": "For y ≥ 2x − 5 and y ≤ 9 − x, set x = 3. Find the least permitted value of y.",

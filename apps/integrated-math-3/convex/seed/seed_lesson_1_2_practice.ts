@@ -167,6 +167,29 @@ async function upsertActivity(
     return existing._id;
   }
   let previousProps;
+  // Restore only the previous directions. The full activity comparison below protects other edits.
+  if (mode === "independent" && typeof props.prompt === "string") {
+    let previous = props.prompt;
+    if (lessonKey === "4.5" && example.number === 5) {
+      previous = props.prompt.replace(
+        "Enter the area setup. Multiply the base by the height. Enter and simplify the four products before dividing by 2. Multiply the first base term by each height term in order. Repeat with the second base term. Divide the sum by 2 for the area.",
+        "Enter the area setup, expand the product, and simplify. Enter the four product terms in order.",
+      );
+    }
+    if (lessonKey === "4.5" && example.number === 6) {
+      previous = props.prompt.replace(
+        "Multiply by the full denominator or by its remaining radical factor after you extract all square factors. Use the same multiplier in each step. Show the product, denominator, cancellation, exact final form and real domain.",
+        "Show the radical multiplier, product, denominator, cancellation, exact final form, and the real domain.",
+      );
+    }
+    if (lessonKey === "9.2" && example.number === 7) {
+      previous = props.prompt.replace(
+        " The tree stands upright on level ground. Parts (a) and (b) show the shadow at two different times.",
+        "",
+      );
+    }
+    if (previous !== props.prompt) previousProps = { ...props, prompt: previous };
+  }
   if (lessonKey === "9.2" && example.number === 2 && mode !== "worked") {
     const { previous, clarified } = lesson92SideLengths[mode];
     if (props.prompt === clarified) previousProps = { ...props, prompt: previous };

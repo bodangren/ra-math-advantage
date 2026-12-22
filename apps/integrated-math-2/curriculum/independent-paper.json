@@ -115,9 +115,9 @@
     "criteria": "Check both sketches and the roles of the two given sides. The 10 cm side is a leg in the square and a hypotenuse in the equilateral triangle. Require exact lengths."
   },
   "module-4-lesson-5": {
-    "prompt": "Triangle ABC has a right angle at C. AC = 5 cm and BC = 12 cm. Draw the triangle. Find sin A, cos A and tan A as exact fractions. Explain why cos B equals sin A and why tan B differs from tan A.",
-    "solution": "The hypotenuse is AB = √(5² + 12²) = 13 cm. Relative to A, BC is opposite and AC is adjacent. Thus sin A = 12/13, cos A = 5/13 and tan A = 12/5. Relative to B, BC is adjacent, so cos B = 12/13 = sin A. The two legs exchange roles. Thus tan B = 5/12, the reciprocal of tan A.",
-    "criteria": "Check the side labels for each reference angle and all exact ratios. Using the hypotenuse in the tangent ratio changes the result."
+    "prompt": "Triangle ABC has a right angle at C. AC = 5 cm and BC = 12 cm. Draw the triangle. Find sin A, cos A and tan A as exact fractions. Explain why cos B equals sin A and why tan B differs from tan A.\n\nIn triangle DEF, angles D, E and F measure 35°, 90° and 55°, respectively. Order the sides from shortest to longest. Explain how the angles determine this order.",
+    "solution": "The hypotenuse is AB = √(5² + 12²) = 13 cm. Relative to A, BC is opposite and AC is adjacent. Thus sin A = 12/13, cos A = 5/13 and tan A = 12/5. Relative to B, BC is adjacent, so cos B = 12/13 = sin A. The two legs exchange roles. Thus tan B = 5/12, the reciprocal of tan A.\n\nThe angles in increasing order are D, F and E. A larger angle faces a longer side. The opposite sides give EF < DE < DF.",
+    "criteria": "Check the side labels for each reference angle and all exact ratios. Using the hypotenuse in the tangent ratio changes the result.\n\nCheck the side order separately. Require each angle to match the side opposite it."
   },
   "module-4-lesson-6": {
     "prompt": "An observer stands on level ground 18 m from the base of a vertical tower. The observer’s eyes are 1.6 m above ground. The angle of elevation to the top is 45°. Sketch the sight line. Find the tower height and the angle of depression from the top to the observer’s eyes.\n\nTwo sides of a triangular panel measure 12 cm and 16 cm with an included angle of 120°. Use the 12 cm side as the base. Draw the height and explain why its foot lies outside the triangle. Derive the area formula and find the exact area.",
@@ -335,9 +335,9 @@
     "criteria": "Check the subtraction signs and all three substitutions. Treating −z as +z gives 0 = 10 instead of 2z = 10."
   },
   "module-9-lesson-9": {
-    "prompt": "Graph y = |2x + 4| and y = 6 on one grid. Use the graph to solve |2x + 4| = 6 and |2x + 4| < 6. Explain which endpoints to include.",
-    "solution": "The vertex is (−2, 0). The branches pass through (−5, 6) and (1, 6). Draw the horizontal line at height 6. Equality holds at x = −5 and x = 1. The V lies below that line for −5 < x < 1. The strict inequality excludes both endpoints.",
-    "criteria": "Check the plotted vertex, both intersections and the open interval. A horizontal distance of 6 ignores the factor 2."
+    "prompt": "Graph y = |2x + 4| and y = 6 on one grid. Use the graph to solve |2x + 4| = 6 and |2x + 4| < 6. Explain which endpoints to include.\n\nSolve 3|x + 2| + 5 = 2 and 3|x + 2| + 5 > 2 over the real numbers. Explain why the solution sets differ.",
+    "solution": "The vertex is (−2, 0). The branches pass through (−5, 6) and (1, 6). Draw the horizontal line at height 6. Equality holds at x = −5 and x = 1. The V lies below that line for −5 < x < 1. The strict inequality excludes both endpoints.\n\nSubtract 5 and divide by 3 in each case. The equation |x + 2| = −1 has no real solution because an absolute value cannot be negative. The inequality |x + 2| > −1 holds for every real x because even the minimum value, zero, exceeds −1.",
+    "criteria": "Check the plotted vertex, both intersections and the open interval. A horizontal distance of 6 ignores the factor 2.\n\nCheck the negative bound and each conclusion separately. Require a reason that applies to all real inputs."
   },
   "module-10-lesson-1": {
     "prompt": "A rectangle has side lengths 3a²b and 4ab³ centimeters, with a and b positive. Find its area as one monomial. Explain how the exponents change. Check the area for a = 2 and b = 1.\n\nSimplify (a³)⁴ and (2ab)³. Show the factors in each product. Explain why you use a different exponent rule in each case.",

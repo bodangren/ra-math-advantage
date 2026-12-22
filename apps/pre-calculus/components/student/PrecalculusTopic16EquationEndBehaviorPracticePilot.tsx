@@ -248,8 +248,8 @@ export function PrecalculusTopic16EquationEndBehaviorPracticePilot({
         </p>
       )}
       <OptionalPracticeLink
-        topic="1.6"
-        index={0}
+        topic="1.4"
+        index={1}
         blocked={status === "idle" && knowledgeState?.readiness === "blocked"}
         savedScore={status === "saved" && showReview ? serverResult : null}
       />

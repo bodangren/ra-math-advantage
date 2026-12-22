@@ -78,3 +78,85 @@ describe("Lesson 4.5 server grading", () => {
     }
   });
 });
+
+it("specifies when to divide the triangle product by two", () => {
+  const submission = grade(5, "independent", {
+    ...responses(5, "independent"),
+    setup: "(1/2)*(6sqrt(3)+5sqrt(2))*(2sqrt(6)+3sqrt(8))",
+  });
+  expect(submission.score).toBe(submission.maxScore);
+  expect(lesson45Examples[4].independent.prompt).toMatch(
+    /base by the height.*before dividing by 2/i,
+  );
+});
+
+it("keeps both valid rationalizations coherent and isolates a misplaced power", () => {
+  const full = responses(6, "independent");
+  const shorter = {
+    ...full,
+    multiplier: "sqrt(10x)",
+    product: "sqrt(70x^2)",
+    denominator: "10x^2",
+    "simplified-numerator": "xsqrt(70)",
+  };
+  const incorrect = (answers: Record<string, unknown>) =>
+    grade(6, "independent", answers)
+      .submissionData.parts.filter((p) => !p.isCorrect)
+      .map((p) => p.partId);
+  expect(incorrect(shorter)).toEqual([]);
+  expect
+    .soft(
+      incorrect({
+        ...shorter,
+        multiplier: "sqrt(10*x)",
+        product: "sqrt(70*x^2)",
+        denominator: "10*x^2",
+        "simplified-numerator": "x*sqrt(70)",
+      }),
+    )
+    .toEqual([]);
+  expect
+    .soft(
+      incorrect({
+        ...full,
+        multiplier: "sqrt(10*x^3)",
+        product: "sqrt(70*x^4)",
+        denominator: "10*x^3",
+        "simplified-numerator": "x^2*sqrt(70)",
+      }),
+    )
+    .toEqual([]);
+  expect.soft(incorrect({ ...shorter, multiplier: "sqrt(7x)" })).toEqual(["multiplier"]);
+  expect
+    .soft(
+      incorrect({
+        ...shorter,
+        multiplier: "sqrt(7x)",
+        product: "sqrt(77x)",
+        denominator: full.denominator,
+      }),
+    )
+    .toEqual(["multiplier", "product", "simplified-numerator"]);
+  expect
+    .soft(incorrect({ ...shorter, multiplier: "sqrt(7x)", product: "sqrt(77x)" }))
+    .toEqual(["multiplier", "product"]);
+  expect(
+    incorrect({
+      ...shorter,
+      multiplier: "√(10x)",
+      product: "√(70x²)",
+      denominator: "10x²",
+      "simplified-numerator": "x√70",
+    }),
+  ).toEqual([]);
+  for (const id of ["product", "denominator", "simplified-numerator"] as const) {
+    expect(incorrect({ ...shorter, [id]: full[id] })).toEqual([id]);
+    expect(incorrect({ ...full, [id]: shorter[id] })).toEqual([id]);
+  }
+  expect(incorrect({ ...full, multiplier: "sqrt(7x)" })).toEqual(["multiplier"]);
+  expect(incorrect({ ...shorter, domain: "x>=0" })).toEqual(["domain"]);
+  expect(incorrect({ ...shorter, "exact-form": "sqrt(70)/10" })).toEqual(["exact-form"]);
+  expect(JSON.stringify(publicLesson11Practice(lesson45Examples[5].independent))).not.toContain(
+    "sqrt(70x",
+  );
+});

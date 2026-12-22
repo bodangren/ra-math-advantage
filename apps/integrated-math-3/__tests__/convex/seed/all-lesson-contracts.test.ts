@@ -257,6 +257,49 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
     await seed._handler({ db }, {});
     expect(rows).toEqual(firstWrite);
   }
+  for (const [source, stableId, previous] of [
+    [
+      "seed_lesson_4_5.ts",
+      "math.im3.lesson.4.5.example-5.independent",
+      String.raw`A triangle has a base of $6\sqrt3+5\sqrt2$ centimeters and a perpendicular height of $2\sqrt6+3\sqrt8$ centimeters. Find its exact area. Enter the area setup, expand the product, and simplify. Enter the four product terms in order. Type square roots with sqrt(...).`,
+    ],
+    [
+      "seed_lesson_4_5.ts",
+      "math.im3.lesson.4.5.example-6.independent",
+      String.raw`Simplify $\frac{\sqrt{7x}}{\sqrt{10x^3}}$. Rationalize the denominator. Show the radical multiplier, product, denominator, cancellation, exact final form, and the real domain. Type square roots with sqrt(...).`,
+    ],
+    [
+      "seed_lesson_9_2.ts",
+      "math.im3.lesson.9.2.example-7.independent",
+      String.raw`Use Worksheet #68. A tree is $15\frac{1}{3}$ feet tall. In part (a), find the distance from the top of the tree to the end of its shadow. The 13-degree angle is at the top of the tree between the vertical trunk and the line to the end of the shadow. In part (b), the 58-degree angle is above the ground at the end of the shadow. Find the shadow length. Round each answer to the nearest tenth of a foot.`,
+    ],
+  ] as const) {
+    if (file !== source) continue;
+    const activity = activities.find((row) => row.data.stableActivityId === stableId)!;
+    const current = structuredClone(activity.data.props);
+    expect(current.prompt).not.toEqual(previous);
+    const grade = {
+      activityId: activity.id,
+      score: 2,
+      maxScore: current.fields.length,
+      attemptOrdinal: 1,
+    };
+    const saved = { table: "activity_submissions", id: "saved-" + stableId, data: { ...grade } };
+    rows.push(saved);
+    activity.data.props.prompt = previous;
+    await seed._handler({ db }, {});
+    expect(activity.data.props).toEqual(current);
+    expect(rows).toContainEqual({ ...saved, data: grade });
+    const before = structuredClone(rows);
+    await seed._handler({ db }, {});
+    expect(rows).toEqual(before);
+    activity.data.props.prompt = previous + " Local edit.";
+    await expect(seed._handler({ db }, {})).rejects.toThrow(/conflicts/);
+    activity.data.props.prompt = previous;
+    activity.data.props.fields[0].label = "Local field";
+    await expect(seed._handler({ db }, {})).rejects.toThrow(/conflicts/);
+    activity.data.props = current;
+  }
   if (file === "seed_lesson_9_3.ts") {
     const activity = activities.find(
       (row) => row.data.stableActivityId === "math.im3.lesson.9.3.example-4.independent",

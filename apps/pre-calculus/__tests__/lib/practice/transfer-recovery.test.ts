@@ -82,6 +82,18 @@ it("matches the teacher report to every scored part and its actual earlier quest
     skills: { "All lessons and evidence status": string }[];
   };
   expect(Object.keys(report.apPractice)).toHaveLength(19);
+  // This step supplies the rate. It only checks its interpretation in context.
+  for (const [row, part, skill] of [
+    [860, "velocity", 745],
+    [870, "constant", 751],
+    [872, "lowerCount", 777],
+    [872, "upperCount", 777],
+    [872, "crossings", 778],
+    [760, "lower", 753],
+    [760, "upper", 753],
+  ] as const) {
+    expect.soft(report.apOperations[report.apPractice[row].parts[part]].skill, part).toBe(skill);
+  }
   const titles = new Set<string>();
   for (const { row, title } of Object.values({ ...change, ...rates, ...polynomials, ...tangent })) {
     const task = report.apPractice[row];
@@ -166,6 +178,18 @@ it("asks a different mathematical question for each incorrect recovery choice", 
   expect(signs["[−5, 3]"]).toMatch(/between|interior|x = 0/i);
 
   const slope = choices(919, "slope");
-  expect(slope["−√3"]).toMatch(/sign|negative/i);
-  expect(slope["√3/3"]).toMatch(/divide|numerator|denominator/i);
+  expect(slope["−12/5"]).toMatch(/sign|negative/i);
+  expect(slope["5/12"]).toMatch(/divide|numerator|denominator/i);
+});
+
+it("does not reuse any scored unit-circle point or its revealed slope for the return problem", () => {
+  const task = recoveryChecks(919, ["slope"])[0].returnTask;
+  for (let seed = 0; seed < 12; seed++) {
+    const q = tangentTransfer(919, seed)!;
+    const point = q.prompt.match(/unit circle point is (\([^)]+\))/)![1];
+    expect(task.prompt).not.toContain(point);
+    expect(task.answer).not.toBe(q.parts.find((p) => p.id === "slope")!.answer);
+  }
+  expect(task.prompt).toContain("(−5/13, −12/13)");
+  expect(task.answer).toBe("12/5");
 });

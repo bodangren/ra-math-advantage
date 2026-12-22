@@ -258,7 +258,7 @@
         },
         "independentPractice": {
           "sourceLesson": "module-4-lesson-5",
-          "prompt": "Triangle ABC has a right angle at C. AC = 5 cm and BC = 12 cm. Draw the triangle. Find sin A, cos A and tan A as exact fractions. Explain why cos B equals sin A and why tan B differs from tan A."
+          "prompt": "Triangle ABC has a right angle at C. AC = 5 cm and BC = 12 cm. Draw the triangle. Find sin A, cos A and tan A as exact fractions. Explain why cos B equals sin A and why tan B differs from tan A.\n\nIn triangle DEF, angles D, E and F measure 35°, 90° and 55°, respectively. Order the sides from shortest to longest. Explain how the angles determine this order."
         },
         "assessment": {
           "questionId": "module-4-lesson-5",

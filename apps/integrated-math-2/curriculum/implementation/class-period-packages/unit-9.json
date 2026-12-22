@@ -450,7 +450,7 @@
         },
         "independentPractice": {
           "sourceLesson": "module-9-lesson-9",
-          "prompt": "Graph y = |2x + 4| and y = 6 on one grid. Use the graph to solve |2x + 4| = 6 and |2x + 4| < 6. Explain which endpoints to include."
+          "prompt": "Graph y = |2x + 4| and y = 6 on one grid. Use the graph to solve |2x + 4| = 6 and |2x + 4| < 6. Explain which endpoints to include.\n\nSolve 3|x + 2| + 5 = 2 and 3|x + 2| + 5 > 2 over the real numbers. Explain why the solution sets differ."
         },
         "assessment": {
           "questionId": "module-9-lesson-9",

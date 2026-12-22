@@ -73,7 +73,7 @@ it.each([
   [graph, 1, "1.2", "Average rate of change"],
   [zeros, 2, "1.5", "Real zeros and graph behavior"],
   [degree, 1, "1.5", "Least polynomial degree"],
-  [ends, 12, "1.6", "Limits at the ends of a graph"],
+  [ends, 12, "1.4", "Polynomial end behavior from the leading term"],
   [PRECALCULUS_PILOT_NODE_ID, 3, "1.1", "Intervals of increase, decrease and constant value"],
   [PRECALCULUS_PHYSICAL_CONTEXT_NODE_ID, 1, "1.1", "Water height in a filling container"],
   [PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_NODE_ID, 1, "1.2", "Rank local slopes on a graph"],
@@ -424,4 +424,47 @@ it("opens the full skill check history for each learner even without a recent at
       screen.getByRole("link", { name: "Review all skill checks for Learner " + id }),
     ).toHaveAttribute("href", "/teacher/gradebook/" + id + "?practice=1");
   }
+});
+
+function cart(n: number, time: number, missed: string[]): Submission {
+  const ids = ["displacement", "velocity", "speed"];
+  return {
+    ...attempt("cart", time, 3 - missed.length, 3, "transfer.v1"),
+    _id: "cart-" + n,
+    transferReview: {
+      row: 860,
+      attempt: n,
+      title: "Cart motion",
+      prompt: "Compare the rates.",
+      missed,
+      parts: ids.map((label) => ({ label, rawAnswer: "2", isCorrect: !missed.includes(label) })),
+    },
+  };
+}
+
+it("keeps earlier transfer answers but suggests help only for a learner's latest attempt on that skill", () => {
+  show(
+    [cart(1, 10, ["speed"]), cart(2, 20, [])],
+    [cart(2, 10, ["velocity"]), cart(1, 10, ["speed"]), attempt(table, 12, 1, 1)],
+  );
+  expect(screen.getAllByText(/Cart motion · Attempt 1 · 2\/3/)).toHaveLength(2);
+  expect(screen.getByText(/Cart motion · Attempt 2 · 3\/3/)).toBeTruthy();
+  expect(screen.getAllByText(/speed · 2 · Check/)).toHaveLength(2);
+  const help = screen.getAllByText(/Check one possible earlier step/);
+  expect(help).toHaveLength(1);
+  expect(help[0]).toHaveTextContent("Use signed displacement for average velocity");
+  expect(help[0].closest("li")).toHaveTextContent("Cart motion · Attempt 2");
+});
+
+it("does not reuse old transfer advice after a conflicting, invalid or unreadable attempt", () => {
+  const old = cart(1, 10, ["speed"]);
+  const next = cart(2, 20, ["velocity"]);
+  show(
+    [old, { ...next, score: 3 }],
+    [old, { ...next, transferReview: undefined }],
+    [old, { ...next, submittedAt: Number.NaN }],
+    [old, { ...next, transferReview: { ...next.transferReview!, attempt: 1 } }],
+    [old, cart(2, 5, ["velocity"])],
+  );
+  expect(screen.queryByText(/Check one possible earlier step/)).toBeNull();
 });

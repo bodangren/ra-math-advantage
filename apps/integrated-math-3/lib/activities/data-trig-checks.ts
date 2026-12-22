@@ -677,21 +677,21 @@ const quadrant: StepCheck = [
 ];
 const reference: StepCheck = [
   "Current step",
-  "What is the reference angle for 150°?",
-  "30°",
-  "60°",
-  "150°",
-  "Measure from the nearest part of the horizontal axis.",
-  "The terminal ray is 180° − 150° = 30° from the negative horizontal axis.",
+  "Find the reference angle in radians for 7π/6 in Quadrant III.",
+  "π/6",
+  "5π/6",
+  "7π/6",
+  "Measure from the negative x-axis at π radians.",
+  "Subtract π from 7π/6. The acute angle is 7π/6 − 6π/6 = π/6.",
 ];
 const trigValue: StepCheck = [
   "IM2 Lesson 4.5",
-  "An acute angle has adjacent side 1 and hypotenuse √2. What is its cosine?",
-  "√2/2",
-  "√2",
-  "1/2",
-  "Divide the adjacent length by the hypotenuse.",
-  "The ratio 1/√2 equals √2/2.",
+  "An angle lies in Quadrant III. Its reference triangle has adjacent leg 3 and hypotenuse 5. Find the cosine of the original angle.",
+  "−3/5",
+  "3/5",
+  "−4/5",
+  "Find the cosine of the reference angle. Then check the sign of the horizontal coordinate.",
+  "The reference angle has cosine 3/5. The horizontal coordinate is negative in Quadrant III, so the original angle has cosine −3/5.",
 ];
 const unitCos: StepCheck = [
   "IM3 Lesson 9.2",

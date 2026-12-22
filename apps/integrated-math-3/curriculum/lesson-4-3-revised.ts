@@ -105,8 +105,8 @@ The exponent after extraction is odd, so the factor inside the absolute value ca
 
 $$\text{a. }\sqrt[8]{256(x-3)^{24}}\qquad\text{b. }\sqrt[4]{x^8y^4}$$`,
       fields: [
-        textField("guided-eighth-root", "a. Eighth root", ["2|(x-3)^3|", "2|x-3|^3", "2abs((x-3)^3)", "2|x−3|^3"], "The eighth root of a factor raised to the eighth power is its absolute value."),
-        textField("guided-fourth-root", "b. Fourth root", ["x^2|y|", "x²|y|", "|x^2y|", "x^2abs(y)"], "Take the fourth root of each fourth power, then keep the principal value nonnegative."),
+        textField("guided-eighth-root", "a. Eighth root", ["2|(x-3)^3|", "2|x-3|^3", "2abs((x-3)^3)", "2abs(x-3)^3", "2|x-3|³", "2abs(x-3)³"], "The eighth root of a factor raised to the eighth power is its absolute value."),
+        textField("guided-fourth-root", "b. Fourth root", ["x^2|y|", "x²|y|", "|x^2y|", "abs(x^2y)", "x^2abs(y)"], "Take the fourth root of each fourth power, then keep the principal value nonnegative."),
       ],
     },
     independent: {
@@ -115,7 +115,7 @@ $$\text{a. }\sqrt[8]{256(x-3)^{24}}\qquad\text{b. }\sqrt[4]{x^8y^4}$$`,
 $$\text{a. }\sqrt[6]{729(x-4)^6}\qquad\text{b. }\sqrt[4]{x^{12}}$$`,
       fields: [
         textField("independent-sixth-root", "a. Sixth root", ["3|x-4|", "3|x−4|", "3abs(x-4)" ]),
-        textField("independent-fourth-root", "b. Fourth root", ["|x^3|", "|x³|", "abs(x^3)" ]),
+        textField("independent-fourth-root", "b. Fourth root", ["|x^3|", "|x³|", "abs(x^3)", "abs(x³)", "|x|^3", "|x|³", "abs(x)^3", "abs(x)³"]),
       ],
     },
   },
@@ -254,7 +254,7 @@ The factor $z^{3/4}$ requires $z\ge0$. The negative exponent requires $z\ne0$. T
 
 $$\text{a. }x^{1/3}\cdot x^{2/5}\qquad\text{b. }b^{-3/4}$$`,
       fields: [
-        textField("common-denominator-sum", "Exponent sum with a common denominator", ["5/15+6/15", "6/15+5/15"], "Use 15 as the common denominator."),
+        { id: "common-denominator-sum", label: "Exponent sum with a common denominator", answer: "5/15+6/15", answerFormat: "commonDenominatorSum", hint: "Use 15 as the common denominator." },
         textField("exponent-sum", "Simplified exponent", ["11/15"]),
         textField("simplified-expression", "Simplified expression", ["x^(11/15)", "x^{11/15}"]),
         textField("real-domain", "Real domain", ["all real numbers", "all reals", "ℝ", "(-∞,∞)", "(-inf,inf)"]),
@@ -271,7 +271,7 @@ $$a^{4/9}\cdot a^{1/4}$$
 ### b.
 $$y^{-4/5}$$`,
       fields: [
-        textField("a-common-denominator-sum", "a. Exponent sum with a common denominator", ["16/36+9/36", "16/36 + 9/36"]),
+        { id: "a-common-denominator-sum", label: "a. Exponent sum with a common denominator", answer: "16/36+9/36", answerFormat: "commonDenominatorSum" },
         textField("a-exponent-sum", "a. Simplified exponent", ["25/36"]),
         textField("a-simplified-expression", "a. Simplified expression", ["a^(25/36)", "a^{25/36}"]),
         textField("a-real-domain", "a. Real domain", ["a>=0", "a≥0", "[0,∞)", "[0,inf)"]),

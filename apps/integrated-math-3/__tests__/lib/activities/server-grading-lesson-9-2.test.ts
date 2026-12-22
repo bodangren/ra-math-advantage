@@ -56,6 +56,19 @@ describe("Lesson 9.2 trigonometric ratios", () => {
     expect(grade(2, "independent", { ...correctIndependent, adjacent: "2√65" }).score).toBe(5);
   });
 
+  it("uses separate observations for the two tree shadows", () => {
+    const task = publicLesson11Practice(lesson92Examples[6].independent);
+    expect(task.prompt).toContain("two different times");
+    const height = 46 / 3;
+    const result = grade(7, "independent", {
+      "part-a-equation": "cos(13°) = (46/3)/d",
+      "part-a-distance": (height / Math.cos((13 * Math.PI) / 180)).toFixed(1),
+      "part-b-equation": "tan(58°) = (46/3)/s",
+      "part-b-shadow": (height / Math.tan((58 * Math.PI) / 180)).toFixed(1),
+    });
+    expect(result.score).toBe(4);
+  });
+
   it.each(["guided", "independent"] as const)("grades each %s example", (mode) => {
     for (const example of lesson92Examples) {
       const practice = example[mode];

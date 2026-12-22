@@ -237,6 +237,21 @@ function reviewErrors(key: string, errors: string[], audience: "student" | "teac
   );
 }
 
+it("checks the radian reference angle and the sign of cosine separately", () => {
+  const angle = reviewErrors("9.2-6", ["reference-angle"])?.writtenReview;
+  expect(angle?.check?.prompt).toContain("7π/6");
+  expect(angle?.check?.answer).toBe("π/6");
+  expect(angle?.check?.source).toBe("Current step");
+  const cosine = reviewErrors("9.2-6", ["trig-value"])?.writtenReview;
+  expect(cosine?.check?.source).toBe("IM2 Lesson 4.5");
+  expect(cosine?.check?.prompt).toContain("Quadrant III");
+  expect(cosine?.check?.answer).toBe("−3/5");
+  expect(cosine?.check?.choices).toContain("3/5");
+  const both = reviewErrors("9.2-6", ["trig-value", "reference-angle"], "teacher")?.writtenReview;
+  expect(both?.check).toEqual(angle?.check);
+  expect(both?.otherChecks?.map((other) => other.check)).toEqual([cosine?.check]);
+});
+
 it("uses earlier operations where they match the scored field and keeps new ideas local", () => {
   const sources = Object.fromEntries(
     Object.entries(reviewChecks).map(([id, check]) => [

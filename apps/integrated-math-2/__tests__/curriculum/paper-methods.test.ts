@@ -67,3 +67,23 @@ it("uses a rational exponent to model a cube instead of only converting radicals
   expect(solution).toContain("294 cm²");
   expect(criteria).toContain("square units");
 });
+
+it("uses angle measures alone for the separate side order in Lesson 4.5", () => {
+  const { prompt, solution, criteria } = paper["module-4-lesson-5"];
+  expect(prompt).toContain("Find sin A, cos A and tan A");
+  expect(prompt).toMatch(/triangle DEF.*35°.*90°.*55°.*shortest to longest/i);
+  expect(solution).toContain("EF < DE < DF");
+  expect(solution).toContain("sin A = 12/13");
+  expect(criteria).toMatch(/side order separately/i);
+});
+
+it("compares an impossible equation with a universal inequality in Lesson 9.9", () => {
+  const { prompt, solution, criteria } = paper["module-9-lesson-9"];
+  expect(prompt).toContain("|2x + 4| < 6");
+  expect(prompt).toContain("3|x + 2| + 5 = 2");
+  expect(prompt).toContain("3|x + 2| + 5 > 2");
+  expect(solution).toContain("−5 < x < 1");
+  expect(solution).toMatch(/\|x \+ 2\| = −1.*no real solution/i);
+  expect(solution).toMatch(/\|x \+ 2\| > −1.*every real/i);
+  expect(criteria).toMatch(/negative bound.*separately/i);
+});

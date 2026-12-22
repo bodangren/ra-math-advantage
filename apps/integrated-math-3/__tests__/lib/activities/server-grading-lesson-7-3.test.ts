@@ -64,6 +64,47 @@ describe("Lesson 7.3 server grading", () => {
     }
   });
 
+  it.each([
+    ["guided", "14", "-1.0", "-10/2", "-6.0", "-5", "-6"],
+    ["independent", "48", "2.0", "4/1", "-5.0", "4", "-5"],
+  ] as const)(
+    "accepts equivalent parameters and interval notation in %s example 4",
+    (mode, id, a, h, k, x, y) => {
+      const prefix = mode + "-" + id + "-";
+      const answers = {
+        ...responses(4, mode),
+        [prefix + "a"]: a,
+        [prefix + "h"]: h,
+        [prefix + "k"]: k,
+        [prefix + "domain"]: "(-∞," + x + ")∪(" + x + ",∞)",
+        [prefix + "range"]: "(-∞," + y + ")∪(" + y + ",∞)",
+      };
+      const result = grade(4, mode, answers);
+      expect(result.score).toBe(result.maxScore);
+      const wrong = grade(4, mode, {
+        ...answers,
+        [prefix + "h"]: -Number(x),
+        [prefix + "domain"]: answers[prefix + "range"],
+      });
+      expect(wrong.submissionData.parts.filter((p) => !p.isCorrect).map((p) => p.partId)).toEqual([
+        prefix + "h",
+        prefix + "domain",
+      ]);
+    },
+  );
+
+  it.each([
+    ["guided", "guided-19-a", "18/2"],
+    ["independent", "independent-22-a", "-5.0"],
+  ] as const)("accepts an equivalent reciprocal coefficient in %s example 5", (mode, id, value) => {
+    const result = grade(5, mode, { ...responses(5, mode), [id]: value });
+    expect(result.score).toBe(result.maxScore);
+    const invalid = grade(5, mode, { ...responses(5, mode), [id]: "5/0" });
+    expect(invalid.submissionData.parts.filter((p) => !p.isCorrect).map((p) => p.partId)).toEqual([
+      id,
+    ]);
+  });
+
   it("grades an equivalent rule while checking the entered asymptotes independently", () => {
     const answers = responses(2, "guided");
     const same = grade(2, "guided", {

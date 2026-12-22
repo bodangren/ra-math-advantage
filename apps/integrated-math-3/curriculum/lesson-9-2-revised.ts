@@ -524,7 +524,7 @@ The ball is about $75.7$ inches above the ground.`,
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #68. A tree is $15\frac{1}{3}$ feet tall. In part (a), find the distance from the top of the tree to the end of its shadow. The 13-degree angle is at the top of the tree between the vertical trunk and the line to the end of the shadow. In part (b), the 58-degree angle is above the ground at the end of the shadow. Find the shadow length. Round each answer to the nearest tenth of a foot.`,
+      prompt: String.raw`Use Worksheet #68. A tree is $15\frac{1}{3}$ feet tall. The tree stands upright on level ground. Parts (a) and (b) show the shadow at two different times. In part (a), find the distance from the top of the tree to the end of its shadow. The 13-degree angle is at the top of the tree between the vertical trunk and the line to the end of the shadow. In part (b), the 58-degree angle is above the ground at the end of the shadow. Find the shadow length. Round each answer to the nearest tenth of a foot.`,
       fields: [
         choiceField(
           "part-a-equation",

@@ -289,6 +289,30 @@ function latestScoredAttempt(attempts: PracticeAttempt[], max: number) {
     return attempt;
 }
 
+function currentTransferMiss(s: PracticeAttempt, submissions: PracticeAttempt[]) {
+  const review = s.transferReview;
+  if (
+    !review?.missed.length ||
+    !Number.isSafeInteger(s.submittedAt) ||
+    s.submittedAt <= 0 ||
+    s.maxScore !== review.parts.length ||
+    s.score !== review.parts.filter((part) => part.isCorrect).length ||
+    s.score + review.missed.length !== s.maxScore
+  )
+    return false;
+
+  // Attempt numbers distinguish submissions saved in the same millisecond.
+  return submissions.every(
+    (other) =>
+      other === s ||
+      other.stableActivityId !== s.stableActivityId ||
+      (other.submittedAt <= s.submittedAt &&
+        (other.transferReview
+          ? other.transferReview.attempt < review.attempt
+          : other.submittedAt < s.submittedAt)),
+  );
+}
+
 function PracticeResults({ student }: { student: Student }) {
   const { submissions } = student;
   const reviews = new Map<PracticeAttempt, { node: string; check?: LessonCheck }>();
@@ -298,7 +322,7 @@ function PracticeResults({ student }: { student: Student }) {
     [PRECALCULUS_TOPIC_12_GRAPH_AVERAGE_RATE_NODE_ID, 1, lessonChecks["1.2"][0]],
     [PRECALCULUS_TOPIC_15_REAL_ZEROS_AND_MULTIPLICITIES_NODE_ID, 2, lessonChecks["1.5"][0]],
     [PRECALCULUS_TOPIC_15_LEAST_POLYNOMIAL_DEGREE_NODE_ID, 1, lessonChecks["1.5"][1]],
-    [PRECALCULUS_TOPIC_16_POLYNOMIAL_EQUATION_END_BEHAVIOR_NODE_ID, 12, lessonChecks["1.6"][0]],
+    [PRECALCULUS_TOPIC_16_POLYNOMIAL_EQUATION_END_BEHAVIOR_NODE_ID, 12, lessonChecks["1.4"][1]],
     [PRECALCULUS_PILOT_NODE_ID, 3, lessonChecks["1.1"][0]],
     [PRECALCULUS_PHYSICAL_CONTEXT_NODE_ID, 1, lessonChecks["1.1"][1]],
     [PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_NODE_ID, 1, lessonChecks["1.2"][5]],
@@ -374,9 +398,10 @@ function PracticeResults({ student }: { student: Student }) {
                 ))}
               </ul>
               <p className="whitespace-pre-line">{s.feedback}</p>
-              {recoveryChecks(transfer.row, transfer.missed).map((check) => (
-                <PracticeReview key={check.title} check={check} />
-              ))}
+              {currentTransferMiss(s, submissions) &&
+                recoveryChecks(transfer.row, transfer.missed).map((check) => (
+                  <PracticeReview key={check.title} check={check} />
+                ))}
               <Link
                 href={"/teacher/assessments?skill=" + skill}
                 className="underline block my-2"

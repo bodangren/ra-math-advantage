@@ -59,6 +59,7 @@ type Lesson11Field = {
     | "numberSet"
     | "excludedY"
     | "factoredProduct"
+    | "commonDenominatorSum"
     | "variableSet"
     | "numberList"
     | "trigExact"
@@ -147,6 +148,7 @@ type FamilyRegression = {
 export type Lesson11Practice = {
   prompt: string;
   fields: Lesson11Field[];
+  alternateRationalization?: Record<string, string[]>;
   graph?: Lesson11Graph;
   trigonometricModel?: { fieldId: string; domain: [number, number] };
   quadraticTable?: Quadratic;
@@ -491,6 +493,21 @@ export function lessonZeroEstimate(
   return bisectSignChange(value, left, right);
 }
 
+// Check the two addends, not just their total. A common multiple is valid.
+function matchesCommonDenominatorSum(raw: unknown, answer: string) {
+  if (typeof raw !== "string" || raw.length > 240) return false;
+  const sum = /^(-?\d+)\/(-?\d+)\+(-?\d+)\/(-?\d+)$/;
+  if (/\d\s+\d/.test(raw)) return false;
+  const text = raw.replace(/[−–]/g, "-").replace(/\s+/g, "");
+  const actual = sum.exec(text.replace(/(^|\+)\((-?\d+\/-?\d+)\)(?=\+|$)/g, "$1$2"));
+  const expected = sum.exec(answer);
+  if (!actual || !expected) return false;
+  const [a, d, b, other] = actual.slice(1).map(BigInt);
+  if (d === BigInt(0) || d !== other) return false;
+  const [x, m, y, n] = expected.slice(1).map(BigInt);
+  return (a * m === x * d && b * n === y * d) || (b * m === x * d && a * n === y * d);
+}
+
 function normalizeFraction(value: string): string | null {
   const parts = value.match(/^([+-]?)(\d+)\/([+-]?)(\d+)$/);
   if (!parts) return null;
@@ -690,8 +707,24 @@ export function gradeLesson11Practice(
       ? { fieldId: graph.trigModelFieldId, domain: graph.domain }
       : undefined);
   const scoredFields = practice.fields.filter(({ reviewText }) => !reviewText);
-  const parts = scoredFields.map(({ id, answer, answerFormat }) => {
+  // Use the first recognizable step if the multiplier is wrong. Keep the rest of the work on that path.
+  let alternate = practice.alternateRationalization;
+  if (alternate) {
+    for (const { id, answer } of scoredFields) {
+      if (!Object.hasOwn(alternate, id)) continue;
+      if (matches(answers[id], alternate[id])) break;
+      if (matches(answers[id], answer)) {
+        alternate = undefined;
+        break;
+      }
+    }
+  }
+  const parts = scoredFields.map(({ id, answer: original, answerFormat }) => {
+    const answer = alternate && Object.hasOwn(alternate, id) ? alternate[id] : original;
     const raw = answers[id];
+    if (answerFormat === "commonDenominatorSum" && typeof answer === "string") {
+      return grade(id, matchesCommonDenominatorSum(raw, answer));
+    }
     if (answerFormat === "factoredProduct" && typeof answer === "string") {
       return grade(id, matchesFactoredProduct(raw, answer));
     }

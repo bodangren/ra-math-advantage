@@ -212,3 +212,30 @@ it("checks all 96 specific wrong answers and their separate question keys", () =
   }
   expect(prompts.size).toBe(384);
 });
+
+it("checks the side order separately from the sine ratio in Lesson 4.5", () => {
+  const { step, specific, teacher, skillId } = reviews["module-4-lesson-5"];
+  expect(skillId).toContain("order-triangle-sides-from-angle-measures");
+  expect(step.prompt).toContain("RS = 25 cm, RT = 7 cm and ST = 24 cm");
+  expect(step.answer).toBe(24);
+  expect(step.hint).toMatch(/order.*sides/i);
+  expect(step.explanation).toContain("RT < ST < RS");
+  expect(step.explanation).toContain("∠S < ∠R < ∠T");
+  expect(teacher).toMatch(/paper.*angle measures.*separately/i);
+  expect(specific.wrong).toBe(3 / 4);
+  expect(specific.answer).toBe(Math.hypot(8, 15));
+});
+
+it("checks boundary membership separately from the numeric bound in Lesson 9.6", () => {
+  const { step, specific, teacher, skillId } = reviews["module-9-lesson-6"];
+  expect(skillId).toContain("graph-linear-inequalities-in-slope-intercept-form");
+  expect(step.prompt).toBe("If y ≥ 3x − 5 and x = 6, what is the lower bound for y?");
+  expect(step.answer).toBe(3 * 6 - 5);
+  expect(step.hint).toMatch(/graph.*boundary/i);
+  expect(step.explanation).toMatch(/solid.*shade above/i);
+  expect(step.explanation).toMatch(/\(6, 13\).*13 ≥ 13/);
+  expect(step.explanation).toMatch(/\(6, 12\).*12 < 13/);
+  expect(teacher).toMatch(/paper.*separately/i);
+  expect(specific.wrong).toBe(6);
+  expect(specific.answer).toBe(-8);
+});

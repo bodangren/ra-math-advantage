@@ -46,14 +46,15 @@ const checks: Record<string, Recovery> = {
       explanation: "Divide 2 by −9. The slope is negative.",
     },
     returnTask: {
-      prompt: "The point at angle β is (−1/2, −√3/2). What is tan β?",
-      choices: ["−√3", "√3", "√3/3"],
-      answer: "√3",
+      prompt: "The unit circle point at angle β is (−5/13, −12/13). What is tan β?",
+      choices: ["−12/5", "12/5", "5/12"],
+      answer: "12/5",
       choiceChecks: {
-        "−√3": "What sign does the quotient have when both circle coordinates are negative?",
-        "√3/3": "For the slope of a ray, which coordinate goes in the numerator?",
+        "−12/5": "What sign does the quotient have when both circle coordinates are negative?",
+        "5/12": "For the slope of a ray, which coordinate goes in the numerator?",
       },
-      explanation: "Both coordinates are negative. Their ratio (−√3/2)/(−1/2) is √3.",
+      explanation:
+        "Both coordinates are negative. Divide the vertical coordinate by the horizontal coordinate. The ratio (−12/13)/(−5/13) is 12/5.",
     },
   },
   axes: {
