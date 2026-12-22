@@ -36,7 +36,13 @@ Use the example and problem numbers from the student lesson. The worksheet numbe
 
 ## Passwater Scaffolding Notes
 
-Passwater scaffolds by first reviewing the parallel between arithmetic/linear and geometric/exponential using a comparison table. The key distinction: linear functions have constant rate of change (additive — the change in y is m·Δx), while exponential functions have constant proportional change (multiplicative — the change in y is b^Δx). Students practice identifying function type from tables by computing differences (constant = linear) or ratios (constant = exponential). Common misconception: "neither" is always a valid answer — not all data fits linear or exponential patterns (e.g., quadratic data, Fibonacci). Passwater uses real-world contexts (rumor spreading, theater seats, bald eagles) to motivate constructing models from two data points.
+Compare outputs over equal input intervals. Start with the table in the student lesson.
+
+- For a linear model, the output difference is y₂ − y₁ = m·Δx.
+- For an exponential model with nonzero outputs, the output ratio is y₂/y₁ = b^Δx. The output difference is y₂ − y₁ = y₁(b^Δx − 1).
+- For example, take outputs 3, 6 and 12 at inputs 0, 1 and 2. The ratios agree. We have 6/3 = 2 and 12/6 = 2. The differences vary. We have 6 − 3 = 3 and 12 − 6 = 6.
+
+If a student calls 2 the increase, ask how much to add to 6 to reach 12. Then ask what to multiply 6 by to reach 12. Check both comparisons on a new interval. Use the rumor and theater examples below to compare the models in context.
 
 ## Guided Practice
 

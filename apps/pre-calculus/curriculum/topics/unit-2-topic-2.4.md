@@ -31,7 +31,13 @@ Use the example and problem numbers from the student lesson. The worksheet numbe
 
 ## Passwater Scaffolding Notes
 
-Passwater reviews exponent rules (product, power, negative exponent) before introducing the key insight: horizontal transformations of exponential functions are equivalent to vertical dilations or base changes. This is unique to exponential functions. Scaffolding moves: first, students identify horizontal transformations (e.g., f(x) = 2^(x+4) is a horizontal translation left 4); then convert to vertical dilation form (f(x) = 8·2^x); finally, identify equivalent forms in AP-style multiple choice. Misconception: students may think horizontal translations cannot be rewritten as vertical dilations — Passwater shows the equivalence explicitly.
+Use the product rule for exponents to check the warm-up. A shift of four units to the left gives f(x) = 2^(x+4) = 16·2^x. A shift of three units to the left gives g(x) = 2^(x+3) = 8·2^x.
+
+- At x = 0, f(0) = 16 and g(0) = 8.
+- At x = 1, f(1) = 32 and g(1) = 16.
+- At x = 3, f(3) = 128 and g(3) = 64.
+
+Each value of f is twice the corresponding value of g. Ask the student to explain why f(x) = 2g(x) for every real x. Then ask which shift gives a multiplier of 32. A shift of five units to the left gives 2^5 = 32.
 
 ## Guided Practice
 

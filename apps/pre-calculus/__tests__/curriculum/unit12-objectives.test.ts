@@ -140,3 +140,34 @@ it("divides by each input step and subtracts the fitted value from the observati
     expect(guide).not.toContain("W(5)_predicted − W(5)_actual");
   }
 });
+
+it("distinguishes a factor over an interval from the actual change in output in Topic 2.2", () => {
+  const student = read("curriculum/modules/unit-02-exponential-logarithmic/lesson-2-2/lesson.md");
+  const guide = read("curriculum/topics/unit-2-topic-2.2.md");
+  expect(student).toContain("y_2 / y_1 = b^{\\Delta x}");
+  expect(guide).not.toContain("the change in y is b^Δx");
+  expect(guide).toContain("y₂/y₁ = b^Δx");
+  expect(guide).toContain("y₂ − y₁ = y₁(b^Δx − 1)");
+  const outputs = [3, 6, 12];
+  for (const i of [1, 2]) {
+    const first = outputs[i - 1],
+      last = outputs[i];
+    expect(guide).toContain(last + "/" + first + " = " + last / first);
+    expect(guide).toContain(last + " − " + first + " = " + (last - first));
+  }
+});
+
+it("checks the four-unit shift separately from the three-unit shift in Topic 2.4", () => {
+  const student = read("curriculum/modules/unit-02-exponential-logarithmic/lesson-2-4/lesson.md");
+  const guide = read("curriculum/topics/unit-2-topic-2.4.md").split("## Guided Practice")[0];
+  expect(student).toContain("2^{(x+4)}");
+  expect(student).toContain("8 \\cdot 2^x");
+  expect(guide).toContain("2^(x+4) = " + 2 ** 4 + "·2^x");
+  for (const x of [0, 1, 3]) {
+    const f = 2 ** (x + 4);
+    const g = 8 * 2 ** x;
+    expect(guide).toContain("f(" + x + ") = " + f);
+    expect(guide).toContain("g(" + x + ") = " + g);
+    expect(f / g).toBe(2);
+  }
+});
