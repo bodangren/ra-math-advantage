@@ -587,6 +587,120 @@
         ]
       },
       "apPractice": {
+        "843": {
+          "title": "Find a least period and evaluate at equivalent inputs",
+          "parts": {
+            "period": "Measure between consecutive peaks",
+            "equivalent": "Move a negative input forward by complete cycles",
+            "value": "Read a signed height after a fraction of a turn",
+            "sign": "Use the horizontal axis for sign intervals",
+            "trend": "Read the sign of a segment slope",
+            "rate": "Connect changing slopes to concavity"
+          }
+        },
+        "850": {
+          "title": "Construct a sinusoidal rule from a graph",
+          "parts": {
+            "basis": "Choose a parent from the starting height",
+            "a": "Choose the signed scale at a known phase",
+            "b": "Recover angular speed from a full period",
+            "h": "Locate the start of a horizontal translation",
+            "d": "Average the extreme heights of a sinusoid"
+          }
+        },
+        "910": {
+          "title": "Sketch a repeating motion from a description",
+          "parts": {
+            "turn": "Apply a signed rate for an elapsed time",
+            "pause": "Place the end of a stop on the time axis",
+            "slope": "Calculate the slope inside a straight segment",
+            "period": "Use every stage of a repeating motion",
+            "repeat": "Shift one point to the next cycle"
+          }
+        },
+        "911": {
+          "title": "Find the three ratios from a unit circle point",
+          "parts": {
+            "radius": "Measure the distance from the origin",
+            "sine": "Normalize the signed vertical coordinate",
+            "cosine": "Normalize the signed horizontal coordinate",
+            "tangent": "Divide the vertical coordinate by the horizontal coordinate",
+            "axis": "Distinguish zero slope from undefined slope",
+            "radians": "Divide directed arc length by radius"
+          }
+        },
+        "912": {
+          "title": "Find circle coordinates and recover the radius and angle",
+          "parts": {
+            "x": "Read cosine before scaling the horizontal coordinate",
+            "y": "Read sine before scaling the vertical coordinate",
+            "radius": "Measure the distance from the origin",
+            "direction": "Locate the terminal ray in standard position"
+          }
+        },
+        "913": {
+          "title": "Derive exact values and apply quadrant signs",
+          "parts": {
+            "reference": "Measure the acute angle to the horizontal axis",
+            "leg": "Use the side ratios of a special right triangle",
+            "sine": "Apply the quadrant sign to a reference sine",
+            "cosine": "Apply the quadrant sign to a reference cosine",
+            "tangent": "Divide the vertical coordinate by the horizontal coordinate"
+          }
+        },
+        "914": {
+          "title": "Construct sine and cosine graphs from the unit circle",
+          "parts": {
+            "coordinate": "Choose a coordinate for a trigonometric output",
+            "first": "Locate the point after quarter turns",
+            "second": "Locate the point after quarter turns",
+            "third": "Locate the point after quarter turns",
+            "peak": "Find the next occurrence of a parent maximum",
+            "symmetry": "Relate a negative angle to a reflected point"
+          }
+        },
+        "915": {
+          "title": "Find the characteristics of a sinusoid",
+          "parts": {
+            "amplitude": "Halve the vertical span of a sinusoid",
+            "midline": "Average the extreme heights of a sinusoid",
+            "period": "Find a full repeat with the same direction",
+            "frequency": "Convert cycle duration into cycles per unit",
+            "direction": "Read the sign of a segment slope",
+            "bend": "Connect changing slopes to concavity"
+          }
+        },
+        "916": {
+          "title": "Transform a sinusoid and plot one cycle",
+          "parts": {
+            "amplitude": "Check the sign of the vertical scale",
+            "midline": "Separate the added height from a vertical stretch",
+            "period": "Use the reciprocal horizontal scale",
+            "shift": "Locate the horizontal shift",
+            "start": "Apply a signed scale to a quarter-turn value",
+            "next": "Apply a signed scale to a quarter-turn value"
+          }
+        },
+        "917": {
+          "title": "Fit and check a sinusoidal model in context",
+          "parts": {
+            "a": "Use motion to choose a signed sine model",
+            "d": "Average the extreme heights of a sinusoid",
+            "period": "Find a full repeat with the same direction",
+            "b": "Recover angular speed from a full period",
+            "predict": "Follow a periodic event through quarter cycles",
+            "residual": "Subtract the prediction from the observation"
+          }
+        },
+        "942": {
+          "title": "Distinguish a finite tangent from a vertical ray",
+          "parts": {
+            "slope": "Compute a slope from two points",
+            "reflection": "Reflect a point across a coordinate axis",
+            "axes": "Distinguish zero slope from undefined slope",
+            "point": "Check for a nonzero direction"
+          }
+        },
         "801": {
           "title": "Determine logarithmic domains, shape and limits",
           "parts": {
@@ -1265,6 +1379,366 @@
         }
       },
       "apOperations": {
+        "Measure between consecutive peaks": {
+          "earlierLesson": "Integrated Math 3, Lesson 9.3",
+          "step": {
+            "prompt": "A sinusoid has consecutive peaks at times 2 and 9. What is its least period?",
+            "choices": ["7", "9", "11"],
+            "answer": "7",
+            "explanation": "Subtract the first peak time from the next one. The difference is 9 − 2 = 7."
+          },
+          "skill": 1006
+        },
+        "Move a negative input forward by complete cycles": {
+          "earlierLesson": "Integrated Math 3, Lesson 9.3",
+          "step": {
+            "prompt": "A motion repeats every 6 seconds. Which time in [0, 6) has the same position in the cycle as −2?",
+            "choices": ["2", "4", "8"],
+            "answer": "4",
+            "explanation": "Add a complete cycle. The result is −2 + 6 = 4."
+          },
+          "skill": 843
+        },
+        "Read a signed height after a fraction of a turn": {
+          "earlierLesson": "Integrated Math 3, Lesson 9.3",
+          "step": {
+            "prompt": "A dot starts at the top of a wheel of radius 6. Measure height from the center with up positive. Find its height after half a turn.",
+            "choices": ["6", "0", "−6"],
+            "answer": "−6",
+            "explanation": "The dot is at the bottom. It is one radius below the center."
+          },
+          "skill": 843
+        },
+        "Choose a parent from the starting height": {
+          "earlierLesson": "AP Precalculus, Topic 3.4",
+          "step": {
+            "prompt": "At argument zero, which parent has value 1?",
+            "choices": ["Sine", "Cosine", "Both"],
+            "answer": "Cosine",
+            "explanation": "The unit point starts at (1, 0)."
+          },
+          "skill": 914
+        },
+        "Choose the signed scale at a known phase": {
+          "earlierLesson": "Integrated Math 3, Lesson 9.4",
+          "step": {
+            "prompt": "The curve a cos x starts at −7. What is a?",
+            "choices": ["7", "0", "−7"],
+            "answer": "−7",
+            "explanation": "Use cos 0 = 1."
+          },
+          "skill": 844
+        },
+        "Recover angular speed from a full period": {
+          "earlierLesson": "AP Precalculus, Topic 3.5",
+          "step": {
+            "prompt": "A cycle takes 12 seconds. How many radians per second complete one turn in that time?",
+            "choices": ["π/6", "1/12", "12π"],
+            "answer": "π/6",
+            "explanation": "Divide 2π radians by 12 seconds."
+          },
+          "skill": 915
+        },
+        "Locate the start of a horizontal translation": {
+          "earlierLesson": "Integrated Math 3, Lesson 9.6",
+          "step": {
+            "prompt": "Where is the argument zero in sin(x − 7)?",
+            "choices": ["−7", "7", "0"],
+            "answer": "7",
+            "explanation": "Solve x − 7 = 0."
+          },
+          "skill": 848
+        },
+        "Average the extreme heights of a sinusoid": {
+          "earlierLesson": "Integrated Math 3, Lesson 9.4",
+          "step": {
+            "prompt": "A sine curve rises from a minimum of 2 to a maximum of 10. Find its midline height.",
+            "choices": ["4", "6", "12"],
+            "answer": "6",
+            "explanation": "Add 2 and 10. Divide by two."
+          },
+          "skill": 844
+        },
+        "Place the end of a stop on the time axis": {
+          "earlierLesson": "Integrated Math 1, Lesson 3.6",
+          "step": {
+            "prompt": "A lift stops at time 3 for 2 seconds. At what time does the horizontal segment end?",
+            "choices": ["2", "3", "5"],
+            "answer": "5",
+            "explanation": "Start at 3 and add the duration of the stop."
+          },
+          "skill": 42
+        },
+        "Use every stage of a repeating motion": {
+          "earlierLesson": "Integrated Math 3, Lesson 9.3",
+          "step": {
+            "prompt": "A piston rises for 2 seconds and falls for 3 seconds. It repeats immediately. How many seconds does one cycle take?",
+            "choices": ["5", "2", "3"],
+            "answer": "5",
+            "explanation": "Include both motions to reach the starting phase again."
+          },
+          "skill": 843
+        },
+        "Shift one point to the next cycle": {
+          "earlierLesson": "Integrated Math 3, Lesson 9.3",
+          "step": {
+            "prompt": "A wave repeats every 4 seconds. A peak occurs at 3. Where is the corresponding peak one cycle later?",
+            "choices": ["7", "4", "12"],
+            "answer": "7",
+            "explanation": "Move the input ahead by one period. Add 4 to 3."
+          },
+          "skill": 843
+        },
+        "Measure the distance from the origin": {
+          "earlierLesson": "Integrated Math 1, Lesson 10.4",
+          "step": {
+            "prompt": "How far is (−6, 8) from (0, 0)?",
+            "choices": ["2", "10", "14"],
+            "answer": "10",
+            "explanation": "The sum of the squared changes is 36 + 64 = 100. Take its positive square root."
+          },
+          "skill": 436
+        },
+        "Normalize the signed vertical coordinate": {
+          "earlierLesson": "Integrated Math 3, Lesson 9.2",
+          "step": {
+            "prompt": "A terminal ray passes through (5, −12) at distance 13. Which ratio gives its sine?",
+            "choices": ["5/13", "−12/13", "12/13"],
+            "answer": "−12/13",
+            "explanation": "Divide the signed height −12 by the distance 13."
+          },
+          "skill": 839
+        },
+        "Normalize the signed horizontal coordinate": {
+          "earlierLesson": "Integrated Math 3, Lesson 9.2",
+          "step": {
+            "prompt": "A ray passes through (−12, 5) at distance 13. Which ratio gives its cosine?",
+            "choices": ["−12/13", "5/13", "12/13"],
+            "answer": "−12/13",
+            "explanation": "Divide the horizontal coordinate −12 by 13."
+          },
+          "skill": 839
+        },
+        "Divide directed arc length by radius": {
+          "earlierLesson": "Integrated Math 2, Lesson 5.2",
+          "step": {
+            "prompt": "An arc of length 15 lies on a circle of radius 5. What is its central angle in radians?",
+            "choices": ["75", "1/3", "3"],
+            "answer": "3",
+            "explanation": "Divide the arc length 15 by the radius 5."
+          },
+          "skill": 589
+        },
+        "Read cosine before scaling the horizontal coordinate": {
+          "earlierLesson": "AP Precalculus, Topic 3.2",
+          "step": {
+            "prompt": "A unit circle ray ends at (−3/5, 4/5). What is its cosine?",
+            "choices": ["4/5", "3/5", "−3/5"],
+            "answer": "−3/5",
+            "explanation": "Read the signed horizontal coordinate."
+          },
+          "skill": 911
+        },
+        "Read sine before scaling the vertical coordinate": {
+          "earlierLesson": "AP Precalculus, Topic 3.2",
+          "step": {
+            "prompt": "The unit circle point is (−4/5, 3/5). What is the sine?",
+            "choices": ["3/5", "−4/5", "−3/5"],
+            "answer": "3/5",
+            "explanation": "Read the signed vertical coordinate."
+          },
+          "skill": 911
+        },
+        "Locate the terminal ray in standard position": {
+          "earlierLesson": "Integrated Math 3, Lesson 9.1",
+          "step": {
+            "prompt": "Where does an angle of 135° in standard position end?",
+            "choices": ["Quadrant I", "Quadrant II", "Quadrant IV"],
+            "answer": "Quadrant II",
+            "explanation": "A positive turn from the positive x-axis past 90° and before 180° ends in quadrant II."
+          },
+          "skill": 837
+        },
+        "Measure the acute angle to the horizontal axis": {
+          "earlierLesson": "Integrated Math 3, Lesson 9.2",
+          "step": {
+            "prompt": "What is the reference angle for 150°?",
+            "choices": ["60°", "30°", "150°"],
+            "answer": "30°",
+            "explanation": "Subtract 150° from 180°."
+          },
+          "skill": 1005
+        },
+        "Use the side ratios of a special right triangle": {
+          "earlierLesson": "Integrated Math 2, Lesson 4.4",
+          "step": {
+            "prompt": "A 30°-60°-90° triangle has hypotenuse 6. How long is the leg opposite 30°?",
+            "choices": ["3", "3√3", "6"],
+            "answer": "3",
+            "explanation": "The short leg is half the hypotenuse."
+          },
+          "skill": 575
+        },
+        "Apply the quadrant sign to a reference sine": {
+          "earlierLesson": "Integrated Math 3, Lesson 9.2",
+          "step": {
+            "prompt": "The reference sine is 1/2. What is the sine in quadrant III?",
+            "choices": ["1/2", "−1/2", "−√3/2"],
+            "answer": "−1/2",
+            "explanation": "The point lies below the horizontal axis. Keep the magnitude."
+          },
+          "skill": 840
+        },
+        "Apply the quadrant sign to a reference cosine": {
+          "earlierLesson": "Integrated Math 3, Lesson 9.2",
+          "step": {
+            "prompt": "The reference cosine is 1/2. What is the cosine in quadrant II?",
+            "choices": ["−1/2", "1/2", "−√3/2"],
+            "answer": "−1/2",
+            "explanation": "The point lies left of the vertical axis. Keep the magnitude."
+          },
+          "skill": 840
+        },
+        "Choose a coordinate for a trigonometric output": {
+          "earlierLesson": "AP Precalculus, Topic 3.2",
+          "step": {
+            "prompt": "The unit point is (3/5, 4/5). What is its sine?",
+            "choices": ["3/5", "4/5", "4/3"],
+            "answer": "4/5",
+            "explanation": "Use the vertical coordinate."
+          },
+          "skill": 911
+        },
+        "Locate the point after quarter turns": {
+          "earlierLesson": "Integrated Math 3, Lesson 9.3",
+          "step": {
+            "prompt": "Start at (1, 0). Move one quarter turn clockwise. Where do you land?",
+            "choices": ["(0, −1)", "(0, 1)", "(−1, 0)"],
+            "answer": "(0, −1)",
+            "explanation": "Clockwise movement goes down from the rightmost point."
+          },
+          "skill": 841
+        },
+        "Find the next occurrence of a parent maximum": {
+          "earlierLesson": "AP Precalculus, Topic 3.4",
+          "step": {
+            "prompt": "Where does sine first reach 1 for x ≥ 0?",
+            "choices": ["π/2", "π", "2π"],
+            "answer": "π/2",
+            "explanation": "The top of the circle comes after one quarter turn."
+          },
+          "skill": 914
+        },
+        "Relate a negative angle to a reflected point": {
+          "earlierLesson": "AP Precalculus, Topic 3.4",
+          "step": {
+            "prompt": "Reflect (4/5, 3/5) across the horizontal axis. Which coordinate changes sign?",
+            "choices": ["Both", "Vertical", "Horizontal"],
+            "answer": "Vertical",
+            "explanation": "Reflection across the horizontal axis reverses height."
+          },
+          "skill": 914
+        },
+        "Halve the vertical span of a sinusoid": {
+          "earlierLesson": "Integrated Math 3, Lesson 9.4",
+          "step": {
+            "prompt": "A sinusoid ranges from 1 to 7. Find its amplitude.",
+            "choices": ["3", "4", "6"],
+            "answer": "3",
+            "explanation": "Divide the span of 6 by two."
+          },
+          "skill": 844
+        },
+        "Find a full repeat with the same direction": {
+          "earlierLesson": "Integrated Math 3, Lesson 9.3",
+          "step": {
+            "prompt": "Successive peaks of a sinusoid occur at 3 and 13 seconds. Find the period in seconds.",
+            "choices": ["5", "16", "10"],
+            "answer": "10",
+            "explanation": "Subtract the peak times."
+          },
+          "skill": 843
+        },
+        "Convert cycle duration into cycles per unit": {
+          "earlierLesson": "AP Precalculus, Topic 3.5",
+          "step": {
+            "prompt": "One cycle takes 20 seconds. How many cycles occur each second?",
+            "choices": ["1/20", "20", "10"],
+            "answer": "1/20",
+            "explanation": "Divide one cycle by 20 seconds."
+          },
+          "skill": 915
+        },
+        "Separate the added height from a vertical stretch": {
+          "earlierLesson": "Integrated Math 3, Lesson 9.6",
+          "step": {
+            "prompt": "What is the midline height of 8 sin x − 3?",
+            "choices": ["−3", "8", "3"],
+            "answer": "−3",
+            "explanation": "Move the original midline down 3."
+          },
+          "skill": 849
+        },
+        "Apply a signed scale to a quarter-turn value": {
+          "earlierLesson": "AP Precalculus, Topic 3.4",
+          "step": {
+            "prompt": "Evaluate sin(−π/2).",
+            "choices": ["0", "−1", "1"],
+            "answer": "−1",
+            "explanation": "A clockwise quarter turn puts the point at the bottom."
+          },
+          "skill": 914
+        },
+        "Use motion to choose a signed sine model": {
+          "earlierLesson": "Integrated Math 3, Lesson 9.4",
+          "step": {
+            "prompt": "A buoy starts at its mean height and rises. Which sign of a fits a sin t + d?",
+            "choices": ["Negative", "Zero", "Positive"],
+            "answer": "Positive",
+            "explanation": "Sine increases from zero."
+          },
+          "skill": 845
+        },
+        "Follow a periodic event through quarter cycles": {
+          "earlierLesson": "Integrated Math 3, Lesson 9.3",
+          "step": {
+            "prompt": "A sinusoidal tide starts at its mean and rises. After a quarter cycle, where is it?",
+            "choices": ["Peak", "Mean", "Trough"],
+            "answer": "Peak",
+            "explanation": "It reaches its highest value after a quarter cycle."
+          },
+          "skill": 842
+        },
+        "Compute a slope from two points": {
+          "earlierLesson": "Integrated Math 1, Lesson 4.2",
+          "step": {
+            "prompt": "What is the slope from (1, 4) to (4, 10)?",
+            "choices": ["2", "1/2", "6"],
+            "answer": "2",
+            "explanation": "Divide the rise 10 − 4 by the run 4 − 1."
+          },
+          "skill": 52
+        },
+        "Reflect a point across a coordinate axis": {
+          "earlierLesson": "Integrated Math 1, Lesson 13.1",
+          "step": {
+            "prompt": "Reflect (4, −3) across the x-axis. What is the image?",
+            "choices": ["(4, 3)", "(−4, −3)", "(−4, 3)"],
+            "answer": "(4, 3)",
+            "explanation": "Keep the horizontal coordinate and change the sign of the height."
+          },
+          "skill": 490
+        },
+        "Check for a nonzero direction": {
+          "earlierLesson": "AP Precalculus, Topic 3.2",
+          "step": {
+            "prompt": "Which point fixes a ray from the origin along the positive y-axis?",
+            "choices": ["(0, 0)", "(0, 6)", "(6, 0)"],
+            "answer": "(0, 6)",
+            "explanation": "The height must be positive and the horizontal change must be zero."
+          },
+          "skill": 942
+        },
         "Find the open endpoint of a logarithmic domain": {
           "earlierLesson": "Integrated Math 3, Lesson 6.1",
           "step": {
@@ -68046,7 +68520,9 @@
     function apWrittenCheck(row) {
       const n = Number(row["Review row"]);
       if (!Object.hasOwn(db.apPractice, n)) return "";
-      const topic = row["All lessons and evidence status"].match(/APPC\.([1-4]\.\d+) /)?.[1];
+      const topic = row["All lessons and evidence status"].match(
+        /APPC\.([1-4]\.\d+) (?!cross_topic_evidence)/,
+      )?.[1];
       if (!topic) return "";
       return (
         '<dt>AP Precalculus written work</dt><dd data-ap-written="' +

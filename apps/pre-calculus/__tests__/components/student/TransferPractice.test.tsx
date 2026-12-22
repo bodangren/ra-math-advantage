@@ -176,3 +176,41 @@ it("spaces equal output factors equally and labels the original observations", (
   expect(plot).toHaveTextContent("10000");
   expect(plot.querySelector("polyline")).toBeNull();
 });
+
+it.each([1, -1])(
+  "plots the five marked points on the actual cycle with initial direction %i",
+  (direction) => {
+    const wave = {
+      pi: true,
+      points: [
+        [-0.5, 2],
+        [0, 2 + direction * 3],
+        [0.5, 2],
+        [1, 2 - direction * 3],
+        [1.5, 2],
+      ],
+    };
+    render(
+      <TransferPractice task={{ ...task, points: undefined, wave, row: 850, topic: "3.6" }} />,
+    );
+    const plot = screen.getByRole("img", { name: /Sinusoidal/ });
+    expect(plot).toHaveAccessibleName(/−π\/2, 2.*3π\/2, 2/);
+    expect(plot).toHaveTextContent("3π/2");
+    const coords = plot
+      .querySelector("polyline")!
+      .getAttribute("points")!
+      .split(" ")
+      .map((pair) => pair.split(",").map(Number));
+    const dots = Array.from(plot.querySelectorAll("circle"), (p) => [
+      Number(p.getAttribute("cx")),
+      Number(p.getAttribute("cy")),
+    ]);
+    expect(dots).toHaveLength(5);
+    for (let i = 0; i < 5; i++) {
+      expect(coords[i * 32][0]).toBeCloseTo(dots[i][0]);
+      expect(coords[i * 32][1]).toBeCloseTo(dots[i][1]);
+    }
+    expect(Math.sign(dots[0][1] - dots[1][1])).toBe(direction);
+    expect((dots[0][1] - coords[16][1]) / (dots[0][1] - dots[1][1])).toBeCloseTo(Math.SQRT1_2);
+  },
+);

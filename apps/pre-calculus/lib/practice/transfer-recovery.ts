@@ -16,6 +16,9 @@ import { compositionRecovery } from "./composition-recovery";
 import { logarithmsRecovery } from "./logarithms-recovery";
 import { logsolveRecovery } from "./logsolve-recovery";
 import { semilogRecovery } from "./semilog-recovery";
+import { periodicRecovery } from "./periodic-recovery";
+import { circleRecovery } from "./circle-recovery";
+import { wavesRecovery } from "./waves-recovery";
 import { representationsRecovery } from "./representations-recovery";
 import { polynomialsRecovery } from "./polynomials-recovery";
 
@@ -42,6 +45,9 @@ export function recoveryChecks(row: number, missed: string[]) {
       logarithmsRecovery(row, part) ??
       logsolveRecovery(row, part) ??
       semilogRecovery(row, part) ??
+      periodicRecovery(row, part) ??
+      circleRecovery(row, part) ??
+      wavesRecovery(row, part) ??
       tangentRecovery(row, part);
     if (check && !checks.some((c) => c.title === check.title)) {
       const { title, earlierLesson, step, retry, returnTask } = check;

@@ -1,6 +1,6 @@
 "use client";
 import { SegmentGraph } from "./SegmentGraph";
-import { PolynomialGraph, SemiLogGraph } from "@math-platform/app-shell/components";
+import { PolynomialGraph, SemiLogGraph, WaveGraph } from "@math-platform/app-shell/components";
 import { recoveryChecks } from "@/lib/practice/transfer-recovery";
 import type { TransferReview } from "@/lib/practice/transfer-question";
 import { formBLabel } from "@/lib/practice/independent-form";
@@ -356,6 +356,7 @@ function PracticeResults({ student }: { student: Student }) {
               </strong>
               <p>Practice only. This score gives no mastery credit.</p>
               <p>{transfer.prompt}</p>
+              {transfer.wave && <WaveGraph wave={transfer.wave} />}
               {transfer.semiLog && <SemiLogGraph graph={transfer.semiLog} />}
               {transfer.points && <SegmentGraph points={transfer.points} />}
               {transfer.curve && <PolynomialGraph graph={transfer.curve} />}

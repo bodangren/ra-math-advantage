@@ -534,3 +534,30 @@ it("shows a teacher the original semi-log observations and scale", () => {
   expect(graph).toHaveAccessibleName(/\(0, 16\).*\(8, 1\)/);
   expect(graph.querySelectorAll("circle")).toHaveLength(5);
 });
+
+it("shows the original cycle on a numeric scale in the teacher review", () => {
+  const result = cart(1, 10, []);
+  show([
+    {
+      ...result,
+      transferReview: {
+        ...result.transferReview!,
+        row: 915,
+        wave: {
+          pi: false,
+          points: [
+            [2, -1],
+            [4, 2],
+            [6, 5],
+            [8, 2],
+            [10, -1],
+          ],
+        },
+      },
+    },
+  ]);
+  const graph = screen.getByRole("img", { name: /Sinusoidal/ });
+  expect(graph).toHaveAccessibleName(/2, -1.*6, 5.*10, -1/);
+  expect(graph).not.toHaveTextContent("π");
+  expect(graph.querySelectorAll("circle")).toHaveLength(5);
+});

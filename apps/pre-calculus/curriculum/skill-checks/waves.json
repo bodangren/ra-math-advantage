@@ -1,0 +1,252 @@
+{
+  "math.us-hs.skill.graph-sine-and-cosine-parent-functions": {
+    "row": 914,
+    "title": "Construct sine and cosine graphs from the unit circle",
+    "lesson": "Topic 3.4",
+    "criteria": "Ask for the unit circle points, both axes and a smooth curve. Check the meaning of each plotted height. Require the full domain and range.",
+    "check": "At the top of the unit circle, ask for cosine and sine. The values are 0 and 1.",
+    "help": "Use Topic 3.2. Move counterclockwise by quarter turns. Plot horizontal coordinates for cosine and vertical coordinates for sine.",
+    "entry": {
+      "prompt": "Plot y = sin θ from −π to π using quarter turns. Label each unit circle point and its graph point. Add a point at π/6. Explain the symmetry, domain and range of the full function.",
+      "solution": "The circle points in order are (−1, 0), (0, −1), (1, 0), (0, 1), (−1, 0). Plot their heights 0, −1, 0, 1, 0 at −π, −π/2, 0, π/2, π. Add (π/6, 1/2). Join smoothly. Opposite angles have opposite heights. The function is odd with domain all real numbers and range [−1, 1]."
+    },
+    "return": {
+      "prompt": "Build a cosine graph from π to 3π. Use the unit circle to label the five quarter-turn points and a point at 4π/3. Explain the symmetry, domain and range of the full function.",
+      "solution": "The unit points go from left to bottom, right, top and left. Plot the horizontal coordinates −1, 0, 1, 0, −1 at π, 3π/2, 2π, 5π/2, 3π. Add (4π/3, −1/2). Join smoothly. The horizontal coordinate stays fixed when the angle changes sign. Cosine is even on all real numbers with range [−1, 1]."
+    },
+    "confirmation": {
+      "prompt": "Plot both parent functions from −π/2 through 3π/2 using quarter turns. Explain the two outputs at π/4. State the full domain and range of each. Give a translation that maps sine to cosine.",
+      "solution": "The circle points start at the bottom and go right, up, left and down. At −π/2, 0, π/2, π, 3π/2 plot sine heights −1, 0, 1, 0, −1 and cosine heights 0, 1, 0, −1, 0. Join each set smoothly. The point at π/4 has equal positive coordinates √2/2. Both functions have domain all real numbers and range [−1, 1]. Move sine left π/2 to get cosine."
+    }
+  },
+  "math.us-hs.skill.identify-sinusoidal-function-parameters": {
+    "row": 915,
+    "title": "Find the characteristics of a sinusoid",
+    "lesson": "Topic 3.5",
+    "criteria": "Check the period, reciprocal frequency, midline and amplitude. Ask for the signs of the slope and its change on the indicated interval.",
+    "check": "Ask how much of a cycle lies between a maximum and the next minimum. It is half a cycle.",
+    "help": "Use Integrated Math 3 Lesson 9.4. Compare matching points one full cycle apart. Compare heights with the center to check concavity.",
+    "entry": {
+      "prompt": "Read the period, frequency, amplitude and midline. Describe the slope and concavity on (1, 4). Explain how the curve changes at x = 4.",
+      "solution": "The period is 12 and frequency is 1/12. The extreme heights 14 and 2 give amplitude 6 and midline y = 8. On (1, 4) the slope is negative and decreases. The curve is concave down. It crosses the midline at 4 and becomes concave up.",
+      "wave": {
+        "points": [
+          [
+            1,
+            14
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            10,
+            8
+          ],
+          [
+            13,
+            14
+          ]
+        ],
+        "pi": false
+      }
+    },
+    "return": {
+      "prompt": "Read the period, frequency, amplitude and midline. Explain the behavior of the slope and concavity on (−π, 0). Locate the next maximum after the plotted cycle.",
+      "solution": "The period is 4π and frequency is 1/(4π). The heights −12 and 2 give amplitude 7 and midline y = −5. The graph rises from the minimum at −π to the midline. The positive slope increases. The curve is concave up. The next maximum is at (5π, 2).",
+      "wave": {
+        "points": [
+          [
+            -2,
+            -5
+          ],
+          [
+            -1,
+            -12
+          ],
+          [
+            0,
+            -5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            -5
+          ]
+        ],
+        "pi": true
+      }
+    },
+    "confirmation": {
+      "prompt": "Use the adjacent extrema to find the period, frequency, amplitude and midline. Compare the slope and concavity on (3, 8) and (8, 13).",
+      "solution": "The peak follows the minimum by 10 units. A full cycle takes 20 units. Frequency is 1/20. The extremes −3 and 15 give amplitude 9 and midline y = 6. The slope is positive on both intervals. It increases below the midline and decreases above it. Concavity changes from up to down.",
+      "wave": {
+        "points": [
+          [
+            3,
+            -3
+          ],
+          [
+            8,
+            6
+          ],
+          [
+            13,
+            15
+          ],
+          [
+            18,
+            6
+          ],
+          [
+            23,
+            -3
+          ]
+        ],
+        "pi": false
+      }
+    }
+  },
+  "math.us-hs.skill.write-a-sinusoidal-function-from-its-graph": {
+    "row": 850,
+    "title": "Construct a sinusoidal rule from a graph",
+    "lesson": "Topic 3.6",
+    "criteria": "Verify the entire rule at all five points. Accept equivalent phase and sign choices. Check the slope direction between points.",
+    "check": "Ask for the input spacing between quarter turns of a sinusoid with period 28. It is 7.",
+    "help": "Use Topic 3.5 to get the half-span, center and full repeat. Use the point and direction at the chosen start to select the parent and sign.",
+    "entry": {
+      "prompt": "Write a cosine rule with a positive outer factor. Use the left endpoint as the phase origin. Show how the period and the heights determine the rule. Check every marked point.",
+      "solution": "The period is 8π, so the angular coefficient is 1/4. The range [−3, 13] gives a center of 5 and amplitude 8. Use y = 8 cos((x − π)/4) + 5. The arguments run from 0 to 2π in quarter turns, giving 13, 5, −3, 5, 13.",
+      "wave": {
+        "points": [
+          [
+            1,
+            13
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            5,
+            -3
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            9,
+            13
+          ]
+        ],
+        "pi": true
+      }
+    },
+    "return": {
+      "prompt": "Write a sine rule that uses the left endpoint as its phase origin. Explain the sign and horizontal scale. Check all marked points.",
+      "solution": "The amplitude is 7 and the midline is y = 2. The period is 12. With a positive angular coefficient, the downward crossing gives y = −7 sin(π(x + 4)/6) + 2. A step of 3 increases this argument by π/2. Also accept y = 7 sin(−π(x + 4)/6) + 2. Sine is odd, so reversing both signs preserves the function. The heights are 2, −5, 2, 9 and 2.",
+      "wave": {
+        "points": [
+          [
+            -4,
+            2
+          ],
+          [
+            -1,
+            -5
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        "pi": false
+      }
+    },
+    "confirmation": {
+      "prompt": "Write a cosine rule and an equivalent sine rule. Include a horizontal shift in each rule. Explain the two phase origins and verify all the marked heights.",
+      "solution": "The period is 4π, amplitude 6 and midline y = −3. Start at the minimum with y = −6 cos((x + π)/2) − 3. Start at the downward crossing at 2π with y = −6 sin((x − 2π)/2) − 3. Both give −9, −3, 3, −3 and −9 at the marked inputs.",
+      "wave": {
+        "points": [
+          [
+            -1,
+            -9
+          ],
+          [
+            0,
+            -3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            -3
+          ],
+          [
+            3,
+            -9
+          ]
+        ],
+        "pi": true
+      }
+    }
+  },
+  "math.us-hs.skill.write-and-graph-sinusoidal-function-transformations": {
+    "row": 916,
+    "title": "Transform a sinusoid and plot one cycle",
+    "lesson": "Topic 3.6",
+    "criteria": "Check both scale factors, the two shifts, the period and the direction from the first point. Require a smooth graph through five labeled points.",
+    "check": "For sin(4x − π), the argument vanishes at x = π/4. Ask why the shift is smaller than π.",
+    "help": "Use Integrated Math 2 Lesson 8.7. Factor the full input. Use the reciprocal horizontal scale. Apply the signed vertical factor before adding the vertical shift.",
+    "entry": {
+      "prompt": "Graph y = −7 sin(2x + π) + 4 over one cycle. Give the amplitude, period, vertical shift and phase shift from factoring. Start at zero argument and mark five points moving right.",
+      "solution": "Factor 2(x + π/2). Shift left π/2 and up 4. The amplitude is 7 and period is π. Mark (−π/2, 4), (−π/4, −3), (0, 4), (π/4, 11) and (π/2, 4). Draw a smooth curve that starts by falling."
+    },
+    "return": {
+      "prompt": "Graph y = 6 cos(−3x + π) − 2. Factor the input. Give both shifts, amplitude and period. Mark one full cycle moving right from the point where the argument is zero.",
+      "solution": "The input is −3(x − π/3). Shift right π/3 and down 2. The amplitude is 6 and the period is 2π/3. Cosine is even. Mark (π/3, 4), (π/2, −2), (2π/3, −8), (5π/6, −2), (π, 4). Connect smoothly."
+    },
+    "confirmation": {
+      "prompt": "Transform y = sin x. Reflect across the vertical axis and stretch horizontally by 2. Multiply heights by −5. Shift right π and up 3. Write the rule with both reflections visible. Identify the amplitude, period and shifts. Plot a cycle.",
+      "solution": "Use y = −5 sin(−(x − π)/2) + 3. Amplitude is 5, period is 4π, and the shifts are right π and up 3. The two reflections cancel for sine. Draw a smooth curve through (π, 3), (2π, 8), (3π, 3), (4π, −2) and (5π, 3)."
+    }
+  },
+  "math.us-hs.skill.model-periodic-contexts-with-sinusoidal-functions": {
+    "row": 917,
+    "title": "Fit and check a sinusoidal model in context",
+    "lesson": "Topic 3.7",
+    "criteria": "Check the starting position and direction, units, full period and both extreme heights. Ask for a prediction and a limitation. Accept equivalent equations.",
+    "check": "A wheel turns 5 times in 30 seconds. Ask for its period and angular speed. They are 6 seconds and π/3 radians per second.",
+    "help": "Use Integrated Math 3 Lesson 9.4. Sketch a full cycle in the stated units. Use the first observation to set the phase. Check a second observation.",
+    "entry": {
+      "prompt": "A wheel moves at constant speed. A marker passes its lowest point 2 m above the ground at t = 3 seconds. It next reaches the top at 15 seconds, 18 m above the ground. Write a height model. Predict the height at 21 seconds. At that time a sensor reports 9.8 m. Find the residual and explain a limit on the prediction.",
+      "solution": "The center height is 10 m and the radius is 8 m. The 12 seconds between extremes give a 24-second period. Use H(t) = 10 − 8 cos(π(t − 3)/12). At 21 seconds the prediction is 10 m. The residual is −0.2 m. Use this model only while the wheel keeps the same speed and center height."
+    },
+    "return": {
+      "prompt": "At 6, 9, 12, 15 and 18 hours, a water level is 4, 7, 4, 1 and 4 m. The first and last readings are consecutive upward crossings of the center. Model the data. Check all readings. Predict the level at hour 27. Explain what a measurement of 1.4 m at that time suggests.",
+      "solution": "Use H(t) = 4 + 3 sin(π(t − 6)/6). The 12-hour period gives angular speed π/6. The quarter-cycle heights are 4, 7, 4, 1 and 4 m. Hour 27 matches hour 15, so predict 1 m. The residual is 0.4 m. Check later cycles before assuming that the pattern continues."
+    },
+    "confirmation": {
+      "prompt": "A piston moves from 3 to 13 cm and back in each cycle. It completes 8 cycles in 4 seconds. At time zero it passes the center moving down. Model its position. Predict its position and direction at 0.25 seconds. State one assumption. Compare the prediction with a reading of 7.9 cm.",
+      "solution": "The amplitude is 5 cm and the center is 8 cm. Each cycle takes 0.5 seconds. Use H(t) = 8 − 5 sin(4πt). After half a cycle the piston crosses 8 cm moving up. The residual is −0.1 cm. Assume sinusoidal motion with a stable period."
+    }
+  }
+}

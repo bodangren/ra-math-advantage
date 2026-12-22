@@ -5,7 +5,9 @@ import { notFound } from "next/navigation";
 import type { AssessmentParams } from "./AssessmentForms";
 
 type Params = AssessmentParams & { standard?: string };
+export type WaveData = { points: number[][]; pi: boolean };
 type Question = {
+  wave?: WaveData;
   prompt: string;
   solution: string;
   graph?: { xLabel: string; yLabel: string } & (
@@ -13,7 +15,7 @@ type Question = {
     | { points: number[][] }
     | { coefficients: number[]; min: number; max: number; tails: boolean }
     | { centerX: number; centerY: number; scale: number }
-    | { start: number; quarter: number; midline: number; offset: number }
+    | { start: number; quarter: number; midline: number; offset: number; wave?: WaveData }
   );
 };
 type Check = {
@@ -36,6 +38,35 @@ const stages = {
 };
 const root = "/teacher/assessments";
 const path = (code: string) => root + "?standard=" + code;
+function angleLabel(x: number) {
+  if (!x) return "0";
+  const n = Math.abs(x);
+  const denominator = Number.isInteger(n) ? 1 : Number.isInteger(n * 2) ? 2 : 4;
+  const k = n * denominator;
+  return (
+    (x < 0 ? "−" : "") + (k === 1 ? "" : k) + "π" + (denominator === 1 ? "" : "/" + denominator)
+  );
+}
+
+// Each marked input advances one quarter of a cycle.
+export function WaveGraph({ wave }: { wave: WaveData }) {
+  const [[start, first], [secondX, second]] = wave.points;
+  const values = wave.points.map(([, y]) => y);
+  const midline = (Math.min(...values) + Math.max(...values)) / 2;
+  return (
+    <QuestionGraph
+      graph={{
+        start,
+        quarter: secondX - start,
+        midline,
+        offset: (first === midline ? second : first) - midline,
+        wave,
+        xLabel: wave.pi ? "Input (radians)" : "Input",
+        yLabel: "Output",
+      }}
+    />
+  );
+}
 function QuestionGraph({ graph }: { graph: NonNullable<Question["graph"]> }) {
   if ("logBase" in graph) return <SemiLogGraph graph={graph} />;
   if ("coefficients" in graph) return <PolynomialGraph graph={graph} />;
@@ -52,6 +83,13 @@ function QuestionGraph({ graph }: { graph: NonNullable<Question["graph"]> }) {
       : "centerY" in graph
         ? graph.centerY + (i - 2) * Math.abs(graph.scale)
         : graph.midline + ((i - 2) * Math.abs(graph.offset)) / 2;
+  const wave = "wave" in graph ? graph.wave : undefined;
+  const description = wave
+    ? "Sinusoidal graph. Marked points in order are " +
+      wave.points.map(([a, b]) => "(" + (wave.pi ? angleLabel(a) : a) + ", " + b + ")").join(", ") +
+      "."
+    : yLabel + " plotted against " + xLabel;
+  const startsAtMidline = "midline" in graph && wave?.points[0][1] === graph.midline;
   const points = series
     ? graph.points.map(([a, b]) => [x(a), y(b / 10)])
     : Array.from({ length: 129 }, (_, i) => {
@@ -60,14 +98,14 @@ function QuestionGraph({ graph }: { graph: NonNullable<Question["graph"]> }) {
           const t = i / 32 - 2;
           return [x(2 + t ** 3 / 4), y(2 + Math.sign(graph.scale) * t)];
         }
-        // One cycle starts at an extremum. Each tick spans one quarter of the cycle.
-        return [x(i / 32), y(2 + 2 * Math.sign(graph.offset) * Math.cos((i * Math.PI) / 64))];
+        const ordinate = startsAtMidline ? Math.sin : Math.cos;
+        return [x(i / 32), y(2 + 2 * Math.sign(graph.offset) * ordinate((i * Math.PI) / 64))];
       });
   return (
     <svg
       viewBox="0 0 378 277"
       role="img"
-      aria-label={yLabel + " plotted against " + xLabel}
+      aria-label={description}
       className="w-full max-w-md text-foreground print:max-w-xs"
       fill="currentColor"
       fontSize="14"
@@ -86,7 +124,7 @@ function QuestionGraph({ graph }: { graph: NonNullable<Question["graph"]> }) {
             {yTick(i)}
           </text>
           <text x={x(i)} y="249" textAnchor="middle">
-            {xTick(i)}
+            {wave?.pi ? angleLabel(xTick(i)) : xTick(i)}
           </text>
         </g>
       ))}
@@ -99,6 +137,8 @@ function QuestionGraph({ graph }: { graph: NonNullable<Question["graph"]> }) {
         strokeWidth="2.5"
         points={points.map((point) => point.join(",")).join(" ")}
       />
+      {wave &&
+        ticks.map((i) => <circle key={i} cx={points[i * 32][0]} cy={points[i * 32][1]} r="4" />)}
       {series && points.map(([cx, cy]) => <circle key={cx} cx={cx} cy={cy} r="3.5" />)}
     </svg>
   );
@@ -158,6 +198,7 @@ export function renderStandardCheck(
         </>
       )}
       <p className="whitespace-pre-line">{question.prompt}</p>
+      {question.wave && <WaveGraph wave={question.wave} />}
       {question.graph && <QuestionGraph graph={question.graph} />}
       {key && (
         <>

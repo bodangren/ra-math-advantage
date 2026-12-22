@@ -27,16 +27,17 @@ function setup() {
       status: "published",
     });
   }
-  for (let i = 1; i <= 15; i++) {
-    const lessonId = "unit2-" + i;
-    rows.lessons!.push({ _id: lessonId, unitNumber: 2, orderIndex: i });
-    rows.lesson_versions!.push({
-      _id: "version-" + lessonId,
-      lessonId,
-      version: 1,
-      status: "published",
-    });
-  }
+  for (const unit of [2, 3])
+    for (let i = 1; i <= (unit === 2 ? 15 : 7); i++) {
+      const lessonId = "unit" + unit + "-" + i;
+      rows.lessons!.push({ _id: lessonId, unitNumber: unit, orderIndex: i });
+      rows.lesson_versions!.push({
+        _id: "version-" + lessonId,
+        lessonId,
+        version: 1,
+        status: "published",
+      });
+    }
   for (const unit of [1, 3]) {
     rows.lessons!.push({ _id: "lesson" + unit + "-8", unitNumber: unit, orderIndex: 8 });
     rows.lesson_versions!.push({
@@ -63,7 +64,7 @@ function setup() {
 it("provisions a separate family per exact dashboard skill and grades all forms on the server", async () => {
   const { rows, seed, run, read, submit, history } = setup();
   expect(await read(856)).toBeNull();
-  expect(await seed()).toBe(72);
+  expect(await seed()).toBe(83);
   expect(await seed()).toBe(0);
   const ids = new Set<string>();
   const covered = new Set<string>();
@@ -145,6 +146,13 @@ it("provisions a separate family per exact dashboard skill and grades all forms 
 });
 
 const laterTopics = [
+  [3, 1, [843, 910]],
+  [3, 2, [911, 942]],
+  [3, 3, [912, 913]],
+  [3, 4, [914]],
+  [3, 5, [915]],
+  [3, 6, [850, 916]],
+  [3, 7, [917]],
   [2, 1, [891]],
   [2, 2, [892, 893, 894]],
   [2, 3, [895]],
@@ -197,7 +205,15 @@ it.each(laterTopics)(
         const values = Object.fromEntries(question.parts.map((p) => [p.id, String(p.answer)]));
         expect(task.semiLog).toEqual(question.semiLog);
         if (row === 908) expect(task.semiLog.points).toHaveLength(5);
-        prompts.add(JSON.stringify([question.prompt, question.semiLog]));
+        if (row === 911 && attempt === 1) {
+          expect(
+            task.parts.find((part: { id: string }) => part.id === "tangent").choices,
+          ).toContain("4/3");
+          expect(values.tangent).toBe("4/3");
+        }
+        expect(task.wave).toEqual(question.wave);
+        if (row === 915 || row === 850) expect(task.wave.points).toHaveLength(5);
+        prompts.add(JSON.stringify([question.prompt, question.semiLog, question.wave]));
         answers.add(JSON.stringify(values));
         const result = await submit(row, attempt, values);
         expect(result).toMatchObject({ missed: [], score: ids.length, maxScore: ids.length });
@@ -355,6 +371,7 @@ it("uses each stored wrong answer for the same step on save, replay, reload and 
       expect(transferReview.row).toBe(row);
       const original = transferTask(row, transferReview.attempt);
       expect(transferReview.points).toEqual(original.points);
+      expect(transferReview.wave).toEqual(original.wave);
       expect(transferReview.semiLog).toEqual(original.semiLog);
       expect(transferReview.prompt).toBe(original.prompt);
       expect(transferReview.curve).toEqual(transferTask(row, transferReview.attempt).curve);
@@ -363,7 +380,7 @@ it("uses each stored wrong answer for the same step on save, replay, reload and 
     expect(rows.learning_evidence).toEqual([]);
     expect(rows.srs_cards).toEqual([]);
   }
-  expect(count).toBe(316);
+  expect(count).toBe(375);
 });
 
 it("clears earlier help after success without changing the original multi-part review", async () => {

@@ -20,6 +20,9 @@ import composition from "@/curriculum/skill-checks/composition.json";
 import logarithms from "@/curriculum/skill-checks/logarithms.json";
 import logsolve from "@/curriculum/skill-checks/logsolve.json";
 import semilog from "@/curriculum/skill-checks/semilog.json";
+import periodic from "@/curriculum/skill-checks/periodic.json";
+import circle from "@/curriculum/skill-checks/circle.json";
+import waves from "@/curriculum/skill-checks/waves.json";
 import items from "@/curriculum/assessment-forms.json";
 
 const auth = vi.hoisted(() => vi.fn());
@@ -73,12 +76,12 @@ it("lists each skill once and keeps the questions out of the schedule", async ()
   render(await page());
   const list = within(screen.getByRole("region", { name: "Written skill checks" }));
   const links = list.getAllByRole("link");
-  expect(links).toHaveLength(72);
+  expect(links).toHaveLength(83);
   const topics = links.map((link) => link.textContent?.split(" · ")[0]);
   expect([...new Set(topics)]).toEqual([
     ...Array.from({ length: 14 }, (_, i) => "Topic 1." + (i + 1)),
     ...Array.from({ length: 15 }, (_, i) => "Topic 2." + (i + 1)),
-    "Topic 3.8",
+    ...Array.from({ length: 8 }, (_, i) => "Topic 3." + (i + 1)),
   ]);
   expect(screen.getAllByRole("link", { name: /Retake for Block/ })).toHaveLength(17);
   expect(list.getByText(/do not change grades or placement/)).toBeVisible();
@@ -137,6 +140,17 @@ it("lists each skill once and keeps the questions out of the schedule", async ()
     907,
     908,
     909,
+    843,
+    910,
+    911,
+    942,
+    912,
+    913,
+    914,
+    915,
+    850,
+    916,
+    917,
   ])
     expect(
       list.getByRole("link", { name: new RegExp("Skill row " + row + "\\b") }),
@@ -178,6 +192,9 @@ const tasks = {
   ...logarithms,
   ...logsolve,
   ...semilog,
+  ...periodic,
+  ...circle,
+  ...waves,
 };
 const stages = ["entry", "return", "confirmation"] as const;
 
@@ -200,6 +217,9 @@ it("covers all dashboard nodes with separate tasks and leaves the test questions
       ...Object.keys(logarithms),
       ...Object.keys(logsolve),
       ...Object.keys(semilog),
+      ...Object.keys(periodic),
+      ...Object.keys(circle),
+      ...Object.keys(waves),
     ].sort(),
   );
   const prompts = new Set(
@@ -234,7 +254,9 @@ it.each(stages)(
         expect(sheet.textContent).toContain(task.prompt);
         for (const stage of stages.filter((s) => s !== form))
           expect(sheet.textContent).not.toContain(item[stage].prompt);
-        expect(sheet.querySelectorAll("svg")).toHaveLength("graph" in task ? 1 : 0);
+        expect(sheet.querySelectorAll("svg")).toHaveLength(
+          "graph" in task || "wave" in task ? 1 : 0,
+        );
         expect(sheet.querySelectorAll("form,input,button")).toHaveLength(0);
         const key = view === "key";
         expect(sheet).toHaveTextContent(key ? "Teacher key" : "Student copy");

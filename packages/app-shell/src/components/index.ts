@@ -4,4 +4,9 @@ export { UserMenu } from "./UserMenu";
 export { renderAssessmentForms, type AssessmentParams } from "./AssessmentForms";
 export { SemiLogGraph, type SemiLogData } from "./SemiLogGraph";
 export { PolynomialGraph } from "./PolynomialGraph";
-export { renderStandardCheck, renderStandardReview } from "./StandardCheck";
+export {
+  WaveGraph,
+  type WaveData,
+  renderStandardCheck,
+  renderStandardReview,
+} from "./StandardCheck";
