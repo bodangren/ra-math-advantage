@@ -289,11 +289,11 @@ test("offer each graph support once with its review status and no placement weig
     };
   });
   assert.equal(result.warnings, 17);
-  assert.equal(result.expected.length, 280);
-  assert.equal(result.actual.length, 280);
+  assert.equal(result.expected.length, 287);
+  assert.equal(result.actual.length, 287);
   assert.deepEqual(result.actual, result.expected);
-  assert.equal(result.pairs.length, 424);
-  assert.equal(new Set(result.pairs).size, 424);
+  assert.equal(result.pairs.length, 435);
+  assert.equal(new Set(result.pairs).size, 435);
   await page.getByRole("button", { name: "Skills", exact: true }).click();
   await page.fill("#search", "801");
   await page.locator("#list summary").click();
@@ -327,7 +327,7 @@ test("show the candidate prerequisite and a separate return task without grantin
   assert.equal(await tab.count(), 1);
   await tab.click();
   const ids = await page.locator("#target option").evaluateAll((opts) => opts.map((o) => o.value));
-  assert.equal(new Set(ids).size, 305);
+  assert.equal(new Set(ids).size, 313);
   let method = 0,
     support = 0,
     draft = 0,
@@ -382,11 +382,11 @@ test("show the candidate prerequisite and a separate return task without grantin
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     }
   }
-  assert.deepEqual([draft, reviewed, soft, support], [106, 27, 4, 280]);
+  assert.deepEqual([draft, reviewed, soft, support], [110, 27, 4, 287]);
   assert.match(questions.get("935"), /v − u.*2u.*dot product/);
   assert.equal(method, 13);
-  assert.equal(questions.size, 257);
-  assert.equal(returns.size, 305);
+  assert.equal(questions.size, 260);
+  assert.equal(returns.size, 313);
   for (const q of questions.values()) assert.ok(!returns.has(q));
   await page.selectOption("#target", "710");
   assert.match(await page.locator("#targetName").innerText(), /IM2 12.5 · IM3 1.5/);
@@ -446,7 +446,7 @@ test("offer direct entry without showing earlier checks or granting credit", asy
   await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
   const entries = new Map();
   const confirmations = new Map();
-  for (const [name, count] of [["Component checks", 32], ["Prerequisites", 305]]) {
+  for (const [name, count] of [["Component checks", 32], ["Prerequisites", 313]]) {
     await page.getByRole("button", { name, exact: true }).click();
     assert.equal(await page.locator('#component option[value="entry"]').count(), 1);
     const ids = await page.locator("#target option").evaluateAll((items) => items.map((o) => o.value));
@@ -463,7 +463,7 @@ test("offer direct entry without showing earlier checks or granting credit", asy
       assert.equal(await page.locator("#return h3").innerText(), "Direct entry");
       const entry = await page.locator("#return > p").innerText();
       const graph = page.locator('#return svg[role="img"][aria-label]');
-      const illustrated = ["49", "129", "168", "265", "640", "704", "741", "862", "866", "873"].includes(id);
+      const illustrated = ["49", "129", "168", "265", "640", "641", "704", "741", "862", "866", "873"].includes(id);
       assert.equal(await graph.count(), Number(illustrated), id);
       if (illustrated) {
         assert.ok((await graph.getAttribute("aria-label")).length > 24, id);
@@ -522,10 +522,10 @@ test("offer direct entry without showing earlier checks or granting credit", asy
     assert.equal(await page.locator("#return:visible").count(), 1);
     await page.emulateMedia({ media: "screen" });
   }
-  assert.equal(confirmations.size, 323);
-  assert.equal(new Set([...entries.values(), ...confirmations.values()].map(([prompt]) => prompt)).size, 646);
-  assert.equal(entries.size, 323);
-  assert.equal(new Set([...entries.values()].map(([prompt]) => prompt)).size, 323);
+  assert.equal(confirmations.size, 331);
+  assert.equal(new Set([...entries.values(), ...confirmations.values()].map(([prompt]) => prompt)).size, 662);
+  assert.equal(entries.size, 331);
+  assert.equal(new Set([...entries.values()].map(([prompt]) => prompt)).size, 331);
   await page.selectOption("#target", "17");
   await page.selectOption("#component", "entry");
   assert.match(await page.locator("#next").innerText(), /Next target 19.*Reviewed/);
@@ -568,7 +568,7 @@ test("show the reason for every conditional check without treating methods as pr
     });
     return { expected: expected.sort(), found: found.sort() };
   });
-  assert.equal(new Set(pairs.expected).size, 1878);
+  assert.equal(new Set(pairs.expected).size, 1883);
   assert.deepEqual(pairs.found, pairs.expected);
   for (const [target, from, decision] of [
     [31, 8, "method"],
@@ -1343,6 +1343,13 @@ test("open the exact IM3 step and return to a different problem for the assigned
     }
     assert.equal(await steps.count(), withParts ? 201 : 0);
     assert.equal(await list.locator("option[value=M]").count(), 0);
+  }
+  for (const part of [undefined, "independent-sum", "independent-negated-g", "independent-difference"]) {
+    await review([row("4.1-1", part)]);
+    const subtraction = part === "independent-negated-g" || part === "independent-difference";
+    assert.equal(await list.locator('a[href="#prerequisites-688"]').count(), Number(subtraction));
+    assert.equal(await list.locator('a[href="#shared-688"]').count(), 1);
+    if (part) assert.equal(await steps.getAttribute("href"), "#im3-step-4.1-1." + part);
   }
   const line = row("1.5-8", "constant,imaginary");
   await review([line]);
@@ -3426,7 +3433,7 @@ test("show the student practice title for the selected prerequisite only", async
   const links = await page.evaluate(() => prerequisiteLinks.map(([s, d]) => [
     s, d, db.skills[d - 1]["First lesson"], db.skills[s - 1]["All lessons and evidence status"]
   ]));
-  assert.equal(links.length, 133);
+  assert.equal(links.length, 137);
   const seen = new Set();
   for (const [s, d, first, placements] of links) {
     const lesson = s === 246 && d === 655 ? "IM2.9.5" :
@@ -3484,7 +3491,7 @@ test("choose the actual earlier question for every IM1 and IM2 miss without infe
     for (const kind of ["specific", "general"]) {
       await run(Object.keys(bank).map((slug) => row(slug, kind)));
       const notes = await list.locator("[data-step]").evaluateAll((elements) => elements.map((el) => ({
-        text: el.innerText, href: el.querySelector('a[href^="#skills-"]')?.getAttribute("href"),
+        worksheet: el.querySelector("[data-step-check]")?.hash, text: el.innerText, href: el.querySelector('a[href^="#skills-"]')?.getAttribute("href"),
         shared: el.querySelector('a[href^="#shared-"]')?.hash,
       })));
       assert.equal(notes.length, Object.keys(bank).length);
@@ -3500,12 +3507,15 @@ test("choose the actual earlier question for every IM1 and IM2 miss without infe
           assert.equal(href, "#skills-" + skill["Review row"]);
           const courses = new Set(skill["All lessons and evidence status"].split(" | ").map((v) => v.split(".")[0]));
           assert.equal(notes[i].shared, courses.size > 1 ? "#shared-" + skill["Review row"] : undefined);
+          assert.equal(notes[i].worksheet, "#entry-" + skill["Review row"]);
+          assert.ok(await page.evaluate((id) => entryWorksheet(id),skill["Review row"]), check.skillId);
           assert.ok(text.includes(skill.Skill));
           assert.ok(text.includes(skill["First lesson"].replace(".", " ")));
           matched++;
         } else {
           assert.equal(href, undefined);
           assert.equal(notes[i].shared, undefined);
+          assert.equal(notes[i].worksheet, undefined);
           assert.ok(text.includes(check.source ?? "This lesson"));
           local++;
         }
@@ -4218,6 +4228,25 @@ test("AP practice history separates the latest missed operations from written wo
   assert.match(await model.locator("[data-ap-written]").innerText(), /Topic 2\.5/);
   assert.equal(await list.locator('[data-practice-row="963"] a[href="#shared-963"]').count(),0);
   const operations = await page.evaluate(() => db.apOperations);
+  const routes = await list.evaluate((node) => {
+    let matched = 0;
+    const links = node.querySelectorAll("[data-operation] [data-step-check]");
+    for (const link of links) {
+      const id = link.closest("[data-practice-row]").dataset.practiceRow;
+      const title = link.closest("[data-operation]").dataset.operation;
+      const from = id === "891" && db.apPractice[id].parts.difference === title
+        ? 70 : db.apOperations[title].skill;
+      const pair = checkLinks.some(([a,b]) => a === from && b === Number(id));
+      if (pair) matched++;
+      const expected = pair ? "#prerequisites-" + id + "-" + from : "#entry-" + from;
+      if (link.hash !== expected || !entryWorksheet(String(from))) throw Error(expected);
+      if (!node.querySelector('[data-practice-row="' + id + '"] a[href="#return-' + id + '"]'))
+        throw Error("Missing return " + id);
+    }
+    return [links.length,matched];
+  });
+  assert.equal(routes[0], 446);
+  assert.ok(routes[1] > 0);
   for (const [id, task] of Object.entries(tasks)) {
     const article = list.locator('[data-practice-row="'+id+'"]');
     const labels = [...new Set(Object.values(task.parts))];
@@ -5651,6 +5680,16 @@ test("compare AP practice parts by strand without converting links to credit", a
   };
   const card = (id) => page.locator('[data-practice-row="' + id + '"]');
   const comparison = card(891).locator("[data-comparison]");
+  for (const [id, part, other, from] of [[891, "difference", "ratio", 70], [963, "base", "square", 290], [965, "length", "y", 436]]) {
+    const suggestion = card(id).locator('a[href="#prerequisites-' + id + '-' + from + '"]');
+    const miss = row(id, 1, "02", [part]);
+    await run(miss);
+    assert.equal(await suggestion.count(), 1);
+    await run(row(id, 1, "02", [other]));
+    assert.equal(await suggestion.count(), 0);
+    await run(miss, row(id, 2, "03"));
+    assert.equal(await suggestion.count(), 0);
+  }
   const prior = row(891, 1, "01", ["ratio", "initialG"]);
   const later = row(891, 2, "15", ["difference", "initialG"]);
   await run(later, prior, row(891, 3, "16"), row(892, 1, "15"), row(854, 1, "01"),
@@ -6318,7 +6357,7 @@ test("report cross-course prerequisites by first lesson", async (t) => {
   assert.deepEqual(additions, [
     [954, 767, 1, "draft"], [311, 831, 1, "draft"], [356, 831, 1, "draft"],
   ]);
-  assert.deepEqual(counts, [40, 36]);
+  assert.deepEqual(counts, [44, 40]);
   const changes = page.locator("details").filter({ hasText: "Changes after this audit" });
   await changes.locator("summary").click();
   assert.match(
@@ -6403,7 +6442,7 @@ test("open independent work from each marked step without losing the target", as
     }
     return totals;
   });
-  assert.equal(checked.prerequisites, 424);
+  assert.equal(checked.prerequisites, 435);
   assert.ok(checked.checks >= 32);
   await page.goto(url + "#prerequisites-904");
   await page.reload();
@@ -6573,4 +6612,38 @@ test("show the mathematical practice separately on imported lesson records in al
     await run();
     assert.equal(await links.count(), 0);
   }
+});
+
+test("open only the matching cross-course operation and keep the target independent", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  const url = new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href;
+  for (const [i, [from, to]] of [
+    [448, 530], [445, 574], [70, 891], [290, 963],
+    [8, 688], [32, 641], [8, 693], [19, 526], [399, 635], [944, 896], [436, 965],
+  ].entries()) {
+    await page.goto(url + "#prerequisites-" + to + "-" + from);
+    await page.reload();
+    assert.equal(await page.inputValue("#target", { timeout: 3500 }), String(to));
+    assert.equal(await page.inputValue("#component"), String(from));
+    const text = await page.innerText("#relation");
+    assert.match(text, i < 4 ? /Draft · Weight 1/ : /Draft · Optional support/);
+    if (i >= 4) assert.doesNotMatch(text, /Weight/);
+    assert.equal(await page.locator("[data-check]").count(), 1);
+    assert.equal(await page.locator(".key:visible").count(), 0);
+    const prompt = await page.innerText("[data-check] > p");
+    const back = await page.innerText("#return > p");
+    assert.notEqual(prompt, back);
+    await page.selectOption("#component", "return");
+    assert.equal(await page.innerText("#return > p"), back);
+    assert.equal(await page.locator("[data-check]").count(), 0);
+    await page.selectOption("#component", "confirm");
+    assert.notEqual(await page.innerText("#return > p"), back);
+    assert.equal(await page.locator(".key:visible").count(), 0);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+  await page.goto(url + "#prerequisites-530-445");
+  await page.reload();
+  assert.equal(await page.locator("#target").count(), 0);
 });
