@@ -82391,19 +82391,38 @@
       }
     }
 
-    function matchRecords() {
+    function scoreScope() {
       const [courseId, area] = $("#pick").value.split(" · ");
-      const allowed = db.map
+      const overall = $("#score-kind").value === "overall";
+      const ranges = $("#score-kind").value === "range";
+      const fullCourse = "Integrated Math " + courseId.slice(-1);
+      const testName = "Growth: High School " + fullCourse + " CCSS Intl 2010 1.1";
+      const title = {
+        "Algebra and quantities": "Algebra and Quantities",
+        "Algebra and number": "Algebra and Number",
+        "Descriptive statistics": "Descriptive Statistics",
+        Probability: "Applications of Probability",
+      };
+      const field = overall ? "RIT Score" : "Mathematics: " + (title[area] ?? area);
+      const codes = db.map
         .filter(
-          (r) => r.Course === courseId && r["MAP area candidate"] === area && r.Scope === "Core",
+          (r) =>
+            r.Course === courseId &&
+            r.Scope === "Core" &&
+            (overall || r["MAP area candidate"] === area),
         )
-        .map((r) => codeOf(r["Common Core"]));
+        .map((r) => r["Common Core"]);
+      return { courseId, area, overall, ranges, fullCourse, testName, field, codes };
+    }
+    function matchRecords() {
+      const { courseId, area, overall, ranges, fullCourse, testName, field, codes } = scoreScope();
+      const allowed = codes.map(codeOf);
       const scope = $("#scope")
         .value.trim()
         .split(/[\s,]+/)
         .map(codeOf);
       if (new Set(scope).size !== scope.length || scope.some((code) => !allowed.includes(code)))
-        throw Error("Check the scope. Use distinct core codes for the selected course and area.");
+        throw Error("Check the scope. Use distinct core codes for this comparison.");
       const tests = new Map(),
         unmatched = new Map(),
         seen = new Set();
@@ -82414,22 +82433,31 @@
         if (!line.trim()) continue;
         const cells = split(line);
         const [key, date, c, version, t, group, score] = cells;
+        const schoolTerm = /^(Fall|Spring) (\d{4})-(\d{4})$/i.exec(t);
+        const interval = ranges && /^(\d{3})[-–](\d{3})$/.exec(score);
+        const validScore = ranges
+          ? interval && +interval[1] > 0 && +interval[1] < +interval[2]
+          : /^\d+(\.\d+)?$/.test(score) && Number.isFinite(+score) && +score > 0;
         if (
           cells.length !== 7 ||
           !validKey(key) ||
           !validDate(date) ||
-          c !== courseId ||
-          version !== "1.1" ||
+          (c !== courseId && c !== fullCourse) ||
+          (version !== "1.1" && version !== testName) ||
           !t ||
+          (schoolTerm &&
+            (+schoolTerm[3] !== +schoolTerm[2] + 1 ||
+              date.slice(0, 4) !== schoolTerm[schoolTerm[1].toLowerCase() === "fall" ? 2 : 3])) ||
           (term && t !== term) ||
           (year && date.slice(0, 4) !== year) ||
-          group !== area ||
-          (score && (!/^\d+(\.\d+)?$/.test(score) || !Number.isFinite(+score) || +score <= 0))
+          (group !== area && group !== field) ||
+          (score && !validScore)
         )
           throw Error(
             "Check test row " +
               (i + 1) +
-              ". Use one term in one calendar year. Check the course, area and version 1.1.",
+              ". Use one term in one calendar year. Check the course, version 1.1, field and " +
+              (ranges ? "range." : "point score."),
           );
         if (tests.has(key)) throw Error("Duplicate test key on test row " + (i + 1) + ".");
         term = t;
@@ -82438,9 +82466,12 @@
       }
       if (!tests.size) throw Error("Enter at least one test row.");
       let ignored = 0;
+      const evidence = new Set();
       for (const [i, line] of rows("#work")) {
         if (!line.trim()) continue;
         const { key, date, code, status } = decisionRow(line, "evidence row " + (i + 1));
+        const identity = key + "|" + date + "|" + code;
+        evidence.add(identity);
         const test = tests.get(key);
         if (!test || date >= test.date || !scope.includes(code)) {
           if (!test) unmatched.set(key, (unmatched.get(key) ?? 0) + 1);
@@ -82449,7 +82480,6 @@
           ignored++;
           continue;
         }
-        const identity = key + "|" + date + "|" + code;
         if (seen.has(identity))
           throw Error(
             "Duplicate decision on evidence row " + (i + 1) + ". Combine decisions for that day.",
@@ -82460,11 +82490,16 @@
       }
       const work = $("#work");
       const period = year + " " + term;
-      if (work.dataset.period && work.dataset.period !== period)
+      if (
+        work.previous &&
+        work.previous.period !== period &&
+        [...evidence].some((id) => work.previous.evidence.has(id))
+      )
         throw Error(
-          "The test term or year changed. Check the student keys. Paste the evidence again or select Clear.",
+          "The test term or year changed. Check the student keys. Select Clear before you reuse evidence for a different term.",
         );
-      work.dataset.period = period;
+      work.previous = { period, evidence };
+      let included = 0;
       const pairs = [],
         testDates = [],
         decisionDates = [];
@@ -82494,7 +82529,8 @@
           const mastered = decisions.filter((d) => d === "M").length;
           const percent = (100 * mastered) / scope.length;
           for (const result of latest.values()) decisionDates.push(result.date);
-          pairs.push([percent, +score]);
+          included++;
+          if (!ranges) pairs.push([percent, +score]);
           outcome =
             "Included · " +
             mastered +
@@ -82549,19 +82585,25 @@
         " · " +
         scope.length +
         (scope.length === 1 ? " standard · " : " standards · ") +
-        (tests.size - pairs.length) +
-        (tests.size - pairs.length === 1 ? " excluded test · " : " excluded tests · ") +
+        (scope.length < allowed.length
+          ? "Selected subset · "
+          : overall
+            ? "All local core standards · "
+            : "") +
+        (tests.size - included) +
+        (tests.size - included === 1 ? " excluded test · " : " excluded tests · ") +
         ignored +
         (ignored === 1
           ? " evidence row outside the match · "
           : " evidence rows outside the match · ");
-      return { pairs, summary };
+      return { pairs, summary, included };
     }
     function compare() {
+      const areas = db.summary.map((r) => r[0] + " · " + r[1]);
       main.innerHTML =
-        '<h2>Compare matched scores</h2><p>Use one test version, course, area and cohort. Use one term in one calendar year. Include one pair per student. Use only evidence dated before the test. Exclude missing scores. Use temporary anonymous keys. Keep names and school identifiers out of this report.</p><div class="panel"><label>Test and instructional area <select id="pick">' +
-        options(db.summary.map((r) => r[0] + " · " + r[1])) +
-        '</select></label> <button id="match" aria-pressed="false">Match dated records</button><div id="inputs"><p style="margin-top:16px">Paste two numeric columns per line. Enter the independently assessed mastery percentage first. Enter the matching MAP area score in Rasch units (RIT) second. Separate values with a space, tab or comma.</p><textarea aria-label="Matched numeric pairs" rows="6" spellcheck="false" autocomplete="off"></textarea></div><button class="dark" id="calc">Calculate correlation</button> <button id="clear">Clear</button><output aria-live="polite"></output><div id="matches"></div></div><p>Use a consistent set of assessed standards for all students. Use Pearson correlation only as a descriptive association. Small samples and narrow score ranges can give unstable results. Do not interpret this result as a growth estimate or proof of causation.</p>';
+        '<h2>Compare matched scores</h2><p>Use one test version, course, result type and cohort. Use one term in one calendar year. Use one result per student. Use only evidence dated before the test. Exclude missing scores. Use temporary anonymous keys. Keep names and school identifiers out of this report. Changing the test or result type clears the entries.</p><div class="panel"><div class="legend"><label hidden id="kind-label">Result type <select id="score-kind"><option value="area">Area RIT score</option><option value="range">Area RIT range</option><option value="overall">Overall RIT score</option></select></label> <label>Test and scope <select id="pick">' +
+        options(areas) +
+        '</select></label> <button id="match" aria-pressed="false">Match dated records</button></div><div id="inputs"><p style="margin-top:16px">Paste two numeric columns per line. Enter the independently assessed mastery percentage first. Enter the matching MAP area score in Rasch units (RIT) second. Use a point score. For ranges or overall scores, select Match dated records. Separate values with a space, tab or comma.</p><textarea aria-label="Matched numeric pairs" rows="6" spellcheck="false" autocomplete="off"></textarea></div><button class="dark" id="calc">Calculate correlation</button> <button id="clear">Clear</button><output aria-live="polite"></output><div id="matches"></div></div><p>Use a consistent set of assessed standards for all students. Use Pearson correlation only as a descriptive association. Small samples and narrow score ranges can give unstable results. Do not interpret this result as a growth estimate or proof of causation.</p>';
       const inputs = $("#inputs"),
         manual = inputs.innerHTML;
       let dated = false;
@@ -82572,32 +82614,56 @@
       }
       function resetInputs() {
         clearResult();
+        $("#calc").textContent =
+          $("#score-kind").value === "range" ? "Review ranges" : "Calculate correlation";
         if (!dated) {
           inputs.innerHTML = manual;
           return;
         }
-        const [c, area] = $("#pick").value.split(" · ");
-        const codes = db.map
-          .filter((r) => r.Course === c && r["MAP area candidate"] === area && r.Scope === "Core")
-          .map((r) => r["Common Core"]);
+        const { courseId, area, overall, ranges, fullCourse, testName, field, codes } =
+          scoreScope();
         inputs.innerHTML =
-          '<p>Confirm the Common Core 2010 version 1.1 test and the local area mapping before use. Choose the same assessed standards for everyone.</p><label>Core standards in scope<textarea rows="2" id="scope" spellcheck="false"></textarea></label><p>Paste rows without headers. Use commas or tabs between fields. Use YYYY-MM-DD dates. The report shows the test dates you enter and the decision dates it uses. Use the same temporary key in both lists. Never reuse a key for another student. Select Clear before changing groups.</p><label>Test rows · Key, test date, course, version, term, area, area RIT score<textarea id="scores" rows="4" autocomplete="off" spellcheck="false"></textarea></label><p class="small" id="format"></p><label>Reviewed independent evidence · Key, date, standard, decision<textarea id="work" rows="5" autocomplete="off" spellcheck="false"></textarea></label><p class="small">Use M for mastered, D for developing and U for unknown. Use a full standard decision. A single component cannot establish mastery. The latest decision before the test controls each standard. The report excludes tests with a blank score or incomplete evidence. Each standard has equal weight. Use codes from the Standards tab. The report ignores listed codes outside the scope.</p>';
-        $("#work").oninput = (event) => {
-          delete event.target.dataset.period;
-        };
+          '<p>Confirm the Common Core 2010 version 1.1 test and the local standards before use. Choose the same assessed standards for everyone. The Grade Summary has no test date. Verify the date of the same test at school. Never estimate it from the term.</p><label>Core standards in scope<textarea rows="2" id="scope" spellcheck="false"></textarea></label><p>Paste rows without headers. Use commas or tabs between fields. Use YYYY-MM-DD dates. The report shows the test dates you enter and the decision dates it uses. Use the same key in both lists. Never reuse a key for another student. Select Clear before changing groups.</p><label>Test rows · Key, test date, course, version or test name, term, field, result<textarea id="scores" rows="4" autocomplete="off" spellcheck="false"></textarea></label><p class="small" id="format"></p><label>Reviewed independent evidence · Key, date, standard, decision<textarea id="work" rows="5" autocomplete="off" spellcheck="false"></textarea></label><p class="small">Use M for mastered, D for developing and U for unknown. Use a full standard decision. A single component cannot establish mastery. The latest decision before the test controls each standard. The report excludes tests with a blank score or incomplete evidence. Each standard has equal weight. Use codes from the Standards tab. The report ignores listed codes outside the scope.</p>';
         $("#scope").value = codes.join(" ");
         $("#format").textContent =
           "Use " +
-          c +
-          " for the course, 1.1 for the version and " +
+          fullCourse +
+          " (" +
+          courseId +
+          "). Check the test name " +
+          testName +
+          ". Enter that name or the verified version 1.1. For the field, enter " +
+          field +
+          " or " +
           area +
-          " for the area. Use the area score in Rasch units (RIT).";
+          ". " +
+          (overall
+            ? "Use the overall RIT score. Exclude the 10 Point Range. This comparison uses local course standards. A subset describes only those standards."
+            : ranges
+              ? "If a heading repeats, use the only nonblank range. Check ambiguous rows at school. Separate the two three-digit values with a hyphen. Review ranges individually. Do not calculate a midpoint or correlation."
+              : "Use a verified area point score in Rasch units (RIT). If the export gives an interval, select Area RIT range.");
       }
+      function changeKind() {
+        const pick = $("#pick"),
+          previous = pick.value;
+        const labels =
+          $("#score-kind").value === "overall"
+            ? [...new Set(db.summary.map((r) => r[0] + " · Overall"))]
+            : areas;
+        pick.innerHTML = options(labels);
+        pick.value = labels.includes(previous)
+          ? previous
+          : labels.find((l) => l.startsWith(previous.split(" · ")[0] + " · "));
+        resetInputs();
+      }
+      $("#score-kind").onchange = changeKind;
       $("#match").onclick = () => {
         dated = !dated;
         $("#match").setAttribute("aria-pressed", String(dated));
         $("#match").textContent = dated ? "Use numeric pairs" : "Match dated records";
-        resetInputs();
+        $("#kind-label").hidden = !dated;
+        $("#score-kind").value = "area";
+        changeKind();
       };
       $("#clear").onclick = $("#pick").onchange = resetInputs;
       inputs.oninput = clearResult;
@@ -82607,14 +82673,26 @@
           summary = "";
         if (dated) {
           try {
-            ({ pairs, summary } = matchRecords());
+            const result = matchRecords();
+            ({ pairs, summary } = result);
+            if ($("#score-kind").value === "range")
+              return say(
+                $("#pick").value +
+                  " · " +
+                  summary +
+                  result.included +
+                  (result.included === 1 ? " range." : " ranges.") +
+                  " Review each interval below. No correlation was calculated.",
+              );
           } catch (error) {
             return say(error.message);
           }
         } else {
-          for (const [j, line] of $("textarea").value.trim().split(/\r?\n/).entries()) {
+          for (const [j, line] of $("textarea").value.split(/\r?\n/).entries()) {
             if (!line.trim()) continue;
-            const cells = line.trim().split(/\s*,\s*|\s+/),
+            const cells = /[,\t]/.test(line)
+                ? line.split(/[,\t]/).map((cell) => cell.trim())
+                : line.trim().split(/\s+/),
               [a, b] = cells.map(Number);
             if (
               cells.length !== 2 ||

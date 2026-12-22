@@ -4184,3 +4184,178 @@ test("check each method for all eleven combined objectives on separate student c
   assert.equal(await page.locator("#sheet").count(), 0);
   assert.match(await page.innerText("h2"), /Course coverage/);
 });
+
+async function comparisonPage(t) {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Score comparison" }).click();
+  return page;
+}
+
+test("reject empty MAP columns and retained evidence after a term change", async (t) => {
+  const page = await comparisonPage(t);
+  for (const line of ["50\t\t210", "50\t210\t", "\t50\t210"]) {
+    await page.fill("textarea", line + "\n0,180\n100,240");
+    await page.click("#calc");
+    assert.match(await page.innerText("output"), /Check row 1/);
+  }
+  await page.click("#match");
+  await page.selectOption("#pick", "IM1 · Functions");
+  await page.fill("#scope", "F-IF.B.6");
+  const work = "A,2026-09-01,F-IF.B.6,M";
+  await page.fill("#work", work);
+  await page.fill("#scores", "A,2026-10-02,IM1,1.1,Fall,Functions,210");
+  await page.click("#calc");
+  assert.match(await page.innerText("output"), /1 pair/);
+  await page.fill("#scores", "A,2026-12-02,IM1,1.1,Winter,Functions,210");
+  for (const amended of [
+    work + " ",
+    work + "\nB,2026-09-02,F-IF.B.6,M",
+    work.replaceAll(",", "\t"),
+  ]) {
+    await page.fill("#work", amended);
+    await page.click("#calc");
+    assert.match(await page.innerText("output"), /term or year/i);
+    assert.equal(await page.innerText("#matches"), "");
+  }
+});
+
+test("review MAP area ranges separately for all school course fields", async (t) => {
+  const page = await comparisonPage(t);
+  await page.click("#match");
+  assert.equal(await page.locator("#score-kind").count(), 1);
+  await page.selectOption("#score-kind", "range");
+  assert.equal(await page.innerText("#calc"), "Review ranges");
+  const kind = await page.locator("#score-kind").boundingBox();
+  const scopeLabel = await page.locator("label:has(#pick)").boundingBox();
+  assert.ok(scopeLabel.y >= kind.y + kind.height);
+  const fields = [
+    "Algebra and Quantities",
+    "Functions",
+    "Geometry",
+    "Descriptive Statistics",
+    "Algebra and Number",
+    "Functions",
+    "Geometry",
+    "Applications of Probability",
+    "Algebra and Number",
+    "Functions",
+    "Geometry",
+    "Descriptive Statistics",
+  ];
+  const labels = await page.locator("#pick option").allTextContents();
+  assert.equal(labels.length, 12);
+  for (const [i, label] of labels.entries()) {
+    await page.selectOption("#pick", label);
+    const c = "Integrated Math " + label[2];
+    const testName = "Growth: High School " + c + " CCSS Intl 2010 1.1";
+    const field = "Mathematics: " + fields[i];
+    assert.ok((await page.innerText("#format")).includes(field));
+    assert.ok((await page.innerText("#format")).includes(testName));
+    const codes = (await page.inputValue("#scope")).split(/\s+/);
+    assert.equal(codes.length, [16, 19, 13, 10, 19, 14, 22, 7, 15, 15, 4, 1][i]);
+    await page.fill("#scope", codes[0]);
+    const row = ["A", "2026-05-01", c, testName, "Spring 2025-2026", field, "180-192"];
+    const rows = ["180-192", "200-212", "220-232", "", "210-222"].map((v, j) =>
+      [String.fromCharCode(65 + j), ...row.slice(1, -1), v].join("\t"),
+    );
+    await page.fill("#scores", rows.join("\n"));
+    await page.fill(
+      "#work",
+      ["A", "B", "C", "D", "E"]
+        .map((k) => [k, "2026-04-25", codes[0], k === "A" ? "D" : "M"].join(","))
+        .concat("A,2026-05-01," + codes[0] + ",M", "E,2026-04-26," + codes[0] + ",U")
+        .join("\n"),
+    );
+    await page.click("#calc");
+    const output = await page.innerText("output");
+    assert.match(output, /2 excluded tests .*3 ranges/);
+    assert.doesNotMatch(output, /Pearson|r =|pairs|186/);
+    assert.match(await page.locator("#matches summary").first().innerText(), /0%.*180-192 RIT/);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    if (i === 7) {
+      for (const [idx, value] of [
+        [1, ""],
+        [1, "2025-05-01"],
+        [4, "Fall 2025-2026"],
+        [3, testName.replace("Math 2", "Math 1")],
+        [5, "RIT Score"],
+        [5, "Mathematics: Probability"],
+        [6, "220"],
+        [6, "200-190"],
+        [6, "0-100"],
+        [6, "***"],
+      ]) {
+        const bad = [...row];
+        bad[idx] = value;
+        await page.fill("#scores", bad.join(","));
+        await page.click("#calc");
+        assert.match(await page.innerText("output"), /test row 1/);
+        assert.equal(await page.innerText("#matches"), "");
+      }
+    }
+  }
+  await page.selectOption("#score-kind", "area");
+  assert.equal(await page.inputValue("#work"), "");
+  assert.equal(await page.inputValue("#scores"), "");
+  assert.equal(await page.innerText("output"), "");
+  assert.equal(await page.innerText("#matches"), "");
+});
+
+test("compare overall MAP scores with a fixed local course scope", async (t) => {
+  const page = await comparisonPage(t);
+  await page.click("#match");
+  assert.equal(await page.locator("#score-kind").count(), 1);
+  await page.selectOption("#score-kind", "overall");
+  const standards = JSON.parse(await page.textContent("#data")).standards;
+  assert.equal(await page.locator("#pick option").count(), 3);
+  for (const [c, count] of [
+    ["IM1", 58],
+    ["IM2", 62],
+    ["IM3", 41],
+  ]) {
+    await page.selectOption("#pick", c + " · Overall");
+    const codes = (await page.inputValue("#scope")).split(/\s+/);
+    assert.equal(codes.length, count);
+    assert.deepEqual(
+      new Set(codes),
+      new Set(
+        standards
+          .filter(
+            (s) =>
+              s["Grade or scope"] === "High school" && s["Integrated course reference"].includes(c),
+          )
+          .map((s) => s["Common Core"]),
+      ),
+    );
+    const rows = ["A", "B", "C"]
+      .map((k, i) =>
+        [k, "2026-05-01", c, "1.1", "Spring", "RIT Score", i === 0 ? 180 : 210].join(","),
+      )
+      .join("\n");
+    const work = codes.flatMap((code) =>
+      ["A", "B", "C"].map((k) => [k, "2026-04-01", code, k === "A" ? "D" : "M"].join(",")),
+    );
+    await page.fill("#scores", rows);
+    await page.fill("#work", work.join("\n"));
+    await page.click("#calc");
+    assert.match(await page.innerText("output"), /Overall .*3 pairs · Pearson r = 1.000/);
+    await page.fill("#work", work.slice(1).join("\n"));
+    await page.click("#calc");
+    assert.match(await page.innerText("output"), /1 excluded test .*2 pairs/);
+    await page.fill("#scope", codes[1]);
+    await page.click("#calc");
+    assert.match(await page.innerText("output"), /Selected subset.*3 pairs/);
+    for (const wrong of ["Functions,180", "RIT Score,180-190", "RIT Score 10 Point Range,180"]) {
+      await page.fill("#scores", rows.replace("RIT Score,180", wrong));
+      await page.click("#calc");
+      assert.match(await page.innerText("output"), /test row 1/);
+    }
+  }
+  await page.click("#match");
+  assert.equal(await page.locator("#score-kind").isVisible(), false);
+  assert.equal(await page.locator("#pick option").count(), 12);
+  assert.equal(await page.inputValue("textarea"), "");
+});
