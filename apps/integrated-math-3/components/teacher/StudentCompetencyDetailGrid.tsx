@@ -230,6 +230,12 @@ function IndependentWork({ detail }: StudentCompetencyDetailGridProps) {
                   </time>{" "}
                   · Lesson {entry.lesson} · Example {entry.example} · Attempt {entry.attempt}
                 </p>
+                {entry.attempt > 1 && (
+                  <p className="text-sm">
+                    This attempt repeats the same exercise. Check a new problem before you confirm
+                    mastery.
+                  </p>
+                )}
                 <p className="font-medium">{entry.skill}</p>
                 {entry.standards.map(({ code, scope, plus }) => (
                   <p key={code} className="text-sm">

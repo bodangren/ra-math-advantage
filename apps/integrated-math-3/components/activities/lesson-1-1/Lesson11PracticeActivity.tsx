@@ -200,6 +200,8 @@ export function Lesson11PracticeActivity({
   const [draftSimulationSeed, setSimulationSeed] = useState<number>();
   const [calculatedNormal, setCalculatedNormal] = useState(false);
   const [calculatedLists, setCalculatedLists] = useState<Record<string, boolean>>({});
+  const form = useRef<HTMLFormElement>(null);
+  const [correction, setCorrection] = useState<LessonPracticeReceipt>();
   const pending = useRef<PracticeSubmissionEnvelope | null>(null);
   const teaching = mode === "teaching";
   const [receipt, setReceipt] = useState<LessonPracticeReceipt>();
@@ -231,6 +233,16 @@ export function Lesson11PracticeActivity({
       cancelled = true;
     };
   }, [activityId, readAttempt, restoreSubmission]);
+
+  useEffect(() => {
+    if (!correction || !form.current) return;
+    const missed = correction.parts.find((part) => !part.isCorrect);
+    const input = document.getElementById(id + "-" + missed?.partId);
+    const first = form.current.querySelector<HTMLElement>(
+      "input:enabled, select:enabled, textarea:enabled, button:enabled",
+    );
+    (input ?? first)?.focus();
+  }, [correction, id]);
 
   const answers = receipt
     ? Object.fromEntries(
@@ -675,6 +687,12 @@ export function Lesson11PracticeActivity({
     if (correct === undefined) return null;
     return <span id={`${id}-grade-${partId}`}>{correct ? "Correct" : "Incorrect"}</span>;
   };
+  const calculatorReady =
+    (!regression || (polynomialDegrees.every((degree) => fits[degree]) && showEstimate)) &&
+    (!familyRegression || Boolean(modelFit && modelMark)) &&
+    (!populationStatistics || populationStatistics.every(({ id }) => calculatedLists[id])) &&
+    (!normalCdf || readyNormal) &&
+    (!zeroTool || typeof zeroResult === "number");
   const complete =
     fields.every(({ id: field }) => answers[field]?.trim()) &&
     (!quadraticTable ||
@@ -687,12 +705,8 @@ export function Lesson11PracticeActivity({
         : freePlot
           ? !findIntersections || points.length > 0
           : points.length === plotCount)) &&
-    (!regression || (polynomialDegrees.every((degree) => fits[degree]) && showEstimate)) &&
-    (!familyRegression || Boolean(modelFit && modelMark)) &&
+    calculatorReady &&
     (!probabilitySimulation || Boolean(simulationResult)) &&
-    (!populationStatistics || populationStatistics.every(({ id }) => calculatedLists[id])) &&
-    (!normalCdf || readyNormal) &&
-    (!zeroTool || typeof zeroResult === "number") &&
     (!verification || showVerification);
   const calculatorIds = new Set(populationStatistics?.map(({ id }) => id));
   const visibleFields =
@@ -835,6 +849,22 @@ export function Lesson11PracticeActivity({
     setIntersectionMessage("Crossing marked on the graph.");
   }
 
+  function correctAnswers() {
+    if (!receipt) return;
+    // A restored grade can have no local draft. Copy only the student's work.
+    setAnswers(answers);
+    setOffsets(offsets);
+    setStudentInputs({ ...studentInputs });
+    setOutputs(outputs);
+    setPoints(points);
+    setSimulationSeed(simulationSeed);
+    setShowVerification(false);
+    pending.current = null;
+    setCorrection(receipt);
+    setReceipt(undefined);
+    setSaved(false);
+  }
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (
@@ -861,6 +891,7 @@ export function Lesson11PracticeActivity({
     setFailure(undefined);
     try {
       const result = await onSubmit(pending.current);
+      setCorrection(undefined);
       if (result) setReceipt(result);
       setSaved(true);
       onComplete?.();
@@ -1429,6 +1460,7 @@ export function Lesson11PracticeActivity({
 
   return (
     <form
+      ref={form}
       className="space-y-4"
       onSubmit={(event) => {
         void submit(event);
@@ -1516,6 +1548,13 @@ export function Lesson11PracticeActivity({
         </div>
       )}
       {verification && chart}
+      {correction && (
+        <p role="status">
+          Previous score {correction.score} of {correction.maxScore}. Check your work and submit
+          your changes.
+          {!calculatorReady && " Run the calculator again before you submit."}
+        </p>
+      )}
       <fieldset className="space-y-4" disabled={!canEdit}>
         <legend className="font-semibold">Your responses</legend>
         {populationStatistics && (
@@ -1744,6 +1783,27 @@ export function Lesson11PracticeActivity({
           parts={receipt.parts}
         />
       )}
+      {receipt?.readOnly && <p role="status">{LESSON_PRACTICE_CHANGED}</p>}
+      {restoreSubmission &&
+        onSubmit &&
+        saved &&
+        receipt &&
+        !receipt.readOnly &&
+        receipt.score < receipt.maxScore && (
+          <div className="space-y-2">
+            <p>
+              Try the same exercise again. This correction gives practice only. Your previous score
+              stays in the record.
+            </p>
+            <button
+              type="button"
+              className="rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground"
+              onClick={correctAnswers}
+            >
+              Correct my answers
+            </button>
+          </div>
+        )}
     </form>
   );
 }

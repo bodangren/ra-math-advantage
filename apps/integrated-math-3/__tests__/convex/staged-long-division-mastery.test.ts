@@ -306,8 +306,10 @@ describe("isolated staged long-division evidence", () => {
     const old = structuredClone(task.props as { fields: { label: string }[] });
     old.fields[0].label = "Different expression";
     setup.rows("activities")[0] = { ...task, props: old };
-    expect((await (await GET(receiptRequest())).json()).receipt).toEqual(points);
-    expect((await (await POST(submissionRequest(response))).json()).receipt).toEqual(points);
+    expect(saved.receipt).not.toHaveProperty("readOnly");
+    const archived = { ...points, readOnly: true };
+    expect((await (await GET(receiptRequest())).json()).receipt).toEqual(archived);
+    expect((await (await POST(submissionRequest(response))).json()).receipt).toEqual(archived);
     expect(setup.rows("activity_submissions")).toEqual(previous);
     expect(setup.scheduled).toHaveLength(1);
   });
@@ -880,6 +882,31 @@ describe("isolated staged long-division evidence", () => {
     expect(result.success).toBe(true);
     expect(result.receipt.review).toBeUndefined();
     expect((await (await GET(receiptRequest())).json()).receipt.review).toBeUndefined();
+  });
+
+  it("saves a corrected fixed task without giving a second review or mastery credit", async () => {
+    const setup = fixture(objectiveId);
+    const first = await (await POST(submissionRequest({ ...answers, restriction: "5" }))).json();
+    expect(first.receipt.score).toBe(7);
+    expect(setup.scheduled).toHaveLength(1);
+    await setup.drain();
+    const previous = structuredClone(setup.rows("activity_submissions")[0]);
+    const original = structuredClone(setup.rows("srs_cards"));
+    const retry = () => {
+      const request = submissionRequest();
+      request.headers.set("Idempotency-Key", "corrected-division");
+      return POST(request).then((response) => response.json());
+    };
+    const second = await retry();
+    expect(second.receipt.score).toBe(8);
+    expect(second.receipt.writtenReview).toBeUndefined();
+    expect((await (await GET(receiptRequest())).json()).receipt).toEqual(second.receipt);
+    expect(await retry()).toEqual(second);
+    expect(setup.rows("activity_submissions").map((r) => r.attemptOrdinal)).toEqual([1, 2]);
+    expect(setup.rows("activity_submissions")[0]).toEqual(previous);
+    expect(setup.scheduled).toHaveLength(0);
+    expect(setup.rows("srs_cards")).toEqual(original);
+    expect(setup.rows("student_competency")).toEqual([]);
   });
 
   it("projects the exact staged skill as history after the third fixture variant", async () => {

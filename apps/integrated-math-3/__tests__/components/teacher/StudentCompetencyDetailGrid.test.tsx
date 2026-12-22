@@ -395,6 +395,7 @@ it("copies the exact text and keeps it selectable when the clipboard fails", asy
     };
     render(<StudentCompetencyDetailGrid detail={detail} />);
     fireEvent.click(screen.getByText("Copy Common Core evidence"));
+    expect(screen.getByText(/same exercise/i)).toHaveTextContent(/new problem/i);
     const copy = screen.getByRole("button", { name: "Copy evidence text" });
     const transfer = screen.getByLabelText("Common Core evidence text");
     const expected = "2026-12-19T14:02:05.123Z\t1.5\t4\t2\t0\t3\tA-REI.B.4b\tcomponent\t0";

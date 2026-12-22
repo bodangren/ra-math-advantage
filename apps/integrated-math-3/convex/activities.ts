@@ -2598,7 +2598,10 @@ async function legacySubmitActivityHandler(ctx: MutationCtx, args: LegacySubmiss
     graded.score !== undefined &&
     graded.maxScore !== undefined &&
     storedSubmissionData.status === "graded";
-  if (!isIm3TeacherLedActivity && !isIm3WorkedSource && hasServerGrade) {
+  // A second response to the same fixed lesson exercise is a correction.
+  // Keep its grade in history without counting another independent observation.
+  const repeatedLesson = activity.componentKey === LESSON11_COMPONENT && latestSubmission !== null;
+  if (!isIm3TeacherLedActivity && !isIm3WorkedSource && hasServerGrade && !repeatedLesson) {
     // Keep a single activity score. Repeated partial answers cannot add up to mastery.
     const standardId = activity.standardId;
     const maxScore = graded.maxScore ?? 0;
@@ -2816,6 +2819,7 @@ const reviewStep = v.union(
   ...(Object.keys(reviewChecks) as (keyof typeof reviewChecks)[]).map((key) => v.literal(key)),
 );
 const lessonPracticeReceiptValidator = v.object({
+  readOnly: v.optional(v.literal(true)),
   writtenReview: v.optional(
     v.object({
       check: v.optional(writtenStepCheck),
@@ -2849,6 +2853,7 @@ function lessonPracticeReceipt(
   const review = lessonReview(stableActivityId, submissionData, score, maxScore);
   return {
     ...review,
+    ...(!stableActivityId ? { readOnly: true as const } : {}),
     answers: submissionData.answers,
     parts: submissionData.parts.flatMap(({ partId, isCorrect }) =>
       typeof isCorrect === "boolean" ? [{ partId, isCorrect }] : [],

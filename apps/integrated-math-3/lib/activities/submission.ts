@@ -175,6 +175,7 @@ interface WrittenStepCheck {
 }
 
 export interface LessonPracticeReceipt {
+  readOnly?: true;
   review?: keyof typeof reviewChecks;
   otherReviews?: (keyof typeof reviewChecks)[];
   writtenReview?: {

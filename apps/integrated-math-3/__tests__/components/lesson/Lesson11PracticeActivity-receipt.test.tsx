@@ -455,6 +455,163 @@ describe("lesson practice receipt", () => {
     expect(complete).not.toHaveBeenCalled();
   });
 
+  it("shows a saved grade without offering a correction when the exercise has changed", async () => {
+    const load = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ receipt: { ...receipt, readOnly: true } })),
+      );
+    try {
+      render(
+        <Lesson11PracticeActivity
+          activityId="one"
+          mode="practice"
+          fields={fields}
+          onSubmissionRestored={vi.fn()}
+          onSubmit={vi.fn()}
+        />,
+      );
+      expect(await screen.findByText("Score 1 of 2")).toBeVisible();
+      expect(screen.getByLabelText("Second answer")).toHaveValue("4");
+      expect(screen.getByLabelText("Second answer")).toBeDisabled();
+      expect(screen.getByText(/does not match the answer key/i)).toBeVisible();
+      expect(screen.queryByRole("button", { name: "Correct my answers" })).toBeNull();
+      expect(screen.getByRole("button", { name: "Submit responses" })).toBeDisabled();
+    } finally {
+      load.mockRestore();
+    }
+  });
+
+  it("prompts a student to rerun the calculator for a restored correction until it is ready", async () => {
+    const load = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({ receipt: { ...receipt, answers: { first: "1, 3, 5", second: "4" } } }),
+        ),
+      );
+    try {
+      render(
+        <Lesson11PracticeActivity
+          activityId="one"
+          mode="practice"
+          fields={fields}
+          populationStatistics={[{ id: "first", label: "Scores" }]}
+          onSubmissionRestored={vi.fn()}
+          onSubmit={vi.fn()}
+        />,
+      );
+      fireEvent.click(await screen.findByRole("button", { name: "Correct my answers" }));
+      const submit = screen.getByRole("button", { name: "Submit responses" });
+      expect(submit).toBeDisabled();
+      expect(screen.getByText(/run the calculator again/i)).toBeVisible();
+      fireEvent.click(screen.getByRole("button", { name: "Run 1-Var Stats for Scores" }));
+      expect(screen.queryByText(/run the calculator again/i)).toBeNull();
+      expect(submit).toBeEnabled();
+    } finally {
+      load.mockRestore();
+    }
+  });
+
+  it.each(["guided", "practice"] as const)(
+    "lets a student correct a restored %s response and save a distinct attempt",
+    async (mode) => {
+      const load = vi
+        .spyOn(globalThis, "fetch")
+        .mockResolvedValueOnce(new Response(JSON.stringify({ receipt })));
+      try {
+        const fixed = {
+          ...receipt,
+          answers: { first: "7", second: "5" },
+          parts: receipt.parts.map((part) => ({ ...part, isCorrect: true })),
+          score: 2,
+        };
+        const submit = vi
+          .fn()
+          .mockRejectedValueOnce(new Error("Save failed"))
+          .mockResolvedValue(fixed);
+        render(
+          <Lesson11PracticeActivity
+            activityId="one"
+            mode={mode}
+            fields={fields}
+            onSubmissionRestored={vi.fn()}
+            onSubmit={submit}
+          />,
+        );
+        expect(await screen.findByText("Score 1 of 2")).toBeVisible();
+        fireEvent.click(screen.getByRole("button", { name: "Correct my answers" }));
+        expect(screen.getByLabelText("First answer")).toHaveValue("7");
+        expect(screen.getByLabelText("Second answer")).toHaveValue("4");
+        expect(screen.getByLabelText("Second answer")).toHaveFocus();
+        expect(screen.getByLabelText("Second answer")).toBeEnabled();
+        expect(screen.queryByText("Incorrect")).toBeNull();
+        expect(screen.getByText(/Previous score 1 of 2/)).toBeVisible();
+        expect(screen.queryByText(/teacher can see both attempts/i)).toBeNull();
+        expect(screen.queryByText(/run the calculator again/i)).toBeNull();
+        expect(submit).not.toHaveBeenCalled();
+        fireEvent.change(screen.getByLabelText("Second answer"), { target: { value: "5" } });
+        fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+        const retry = await screen.findByRole("button", { name: "Retry submission" });
+        expect(screen.getByLabelText("Second answer")).toBeDisabled();
+        fireEvent.click(retry);
+        expect(await screen.findByText("Score 2 of 2")).toBeVisible();
+        expect(submit.mock.calls[0][0]).toMatchObject({
+          answers: fixed.answers,
+          mode: mode === "guided" ? "guided_practice" : "independent_practice",
+        });
+        expect(submit.mock.calls[1][0]).toBe(submit.mock.calls[0][0]);
+        expect(screen.queryByRole("button", { name: "Correct my answers" })).toBeNull();
+        expect(load).toHaveBeenCalledTimes(1);
+      } finally {
+        load.mockRestore();
+      }
+    },
+  );
+
+  it("returns to the original task after help and clears the previous request and review", async () => {
+    const load = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(new Response(JSON.stringify({ receipt: null })));
+    try {
+      const submit = vi
+        .fn()
+        .mockResolvedValueOnce({ ...receipt, review: "half" })
+        .mockResolvedValueOnce({
+          ...receipt,
+          answers: { first: "7", second: "6" },
+          review: "constant",
+        });
+      render(
+        <Lesson11PracticeActivity
+          activityId="one"
+          mode="practice"
+          fields={fields}
+          onSubmissionRestored={vi.fn()}
+          onSubmit={submit}
+        />,
+      );
+      await screen.findByRole("button", { name: "Submit responses" });
+      await vi.waitFor(() => expect(screen.getByLabelText("Second answer")).toBeEnabled());
+      for (const [k, v] of [
+        ["First answer", "7"],
+        ["Second answer", "4"],
+      ])
+        fireEvent.change(screen.getByLabelText(k), { target: { value: v } });
+      fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+      expect(await screen.findByRole("region", { name: "Extra practice" })).toBeVisible();
+      fireEvent.click(screen.getByRole("button", { name: "Correct my answers" }));
+      expect(screen.queryByRole("region", { name: "Extra practice" })).toBeNull();
+      fireEvent.change(screen.getByLabelText("Second answer"), { target: { value: "6" } });
+      fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+      expect(await screen.findByRole("region", { name: "Extra practice" })).toBeVisible();
+      expect(submit.mock.calls.map(([item]) => item.answers.second)).toEqual(["4", "6"]);
+      expect(screen.getByRole("button", { name: "Correct my answers" })).toBeEnabled();
+    } finally {
+      load.mockRestore();
+    }
+  });
+
   it("preserves the first submission when the save fails", async () => {
     const submit = vi
       .fn()
