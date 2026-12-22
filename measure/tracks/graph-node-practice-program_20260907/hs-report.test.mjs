@@ -1228,6 +1228,124 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   );
 });
 
+test("open the exact IM3 step and return to a different problem for the assigned skill", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 820 } });
+  page.setDefaultTimeout(4500);
+  const url = new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href;
+  await page.goto(url);
+  await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  await page.getByText("Review IM3 work", { exact: true }).click();
+  await page.fill("#im3-earlier", "2026-12-01");
+  await page.fill("#im3-current", "2026-12-15");
+  const credit = JSON.parse(
+    readFileSync(
+      new URL(
+        "../../../apps/integrated-math-3/curriculum/skill-graph/im3-independent-practice-credit.json",
+        import.meta.url,
+      ),
+      "utf8",
+    ),
+  );
+  const tasks = Object.keys(credit.assigned);
+  const bank = JSON.parse(await page.locator("#im3-checks").textContent());
+  const row = (task, part, attempt = 1, when = 6) => {
+    const { code, scope, plus } = credit.standards[credit.assigned[task]][0];
+    const max = bank[task][0];
+    return [
+      "2026-12-" + String(when).padStart(2, "0") + "T12:30:00.000Z",
+      ...task.split("-"),
+      attempt,
+      part === "full" ? max : max - (part?.split(",").length ?? 1),
+      max,
+      code,
+      scope,
+      Number(Boolean(plus)),
+      ...(part && part !== "full" ? [part] : []),
+    ].join("\t");
+  };
+  const review = async (lines) => {
+    await page.fill("#im3-evidence", lines.join("\n"));
+    await page.getByRole("button", { name: "Review pasted evidence", exact: true }).click();
+  };
+  const list = page.locator("#im3-review-list");
+  const steps = list.locator("a[data-im3-step]");
+  const ids = await page.evaluate(() => db.skills.map((s) => s["Skill ID"]));
+  for (const withParts of [false, true]) {
+    await review(
+      tasks.map((task) => row(task, withParts ? Object.keys(bank[task][1])[0] : undefined)),
+    );
+    assert.match(await page.innerText("#im3-message"), /201 tasks · 201 attempts/);
+    const links = await list
+      .locator("section.panel > ul > li")
+      .evaluateAll((items) =>
+        items.map((item) => [
+          item.textContent.match(/^IM3 ([\d.]+-\d+)/)[1],
+          [...item.querySelectorAll("a:not([data-method])")].map((a) => a.hash),
+        ]),
+      );
+    assert.equal(links.length, 201);
+    assert.deepEqual(links.map(([task]) => task).sort(), [...tasks].sort());
+    for (const [task, hashes] of links) {
+      const id = ids.indexOf(credit.assigned[task]) + 1;
+      assert.ok(
+        hashes.some((h) =>
+          ["#entry-", "#prerequisites-", "#shared-"].some((prefix) => h === prefix + id),
+        ),
+        task,
+      );
+    }
+    assert.equal(await steps.count(), withParts ? 201 : 0);
+    assert.equal(await list.locator("option[value=M]").count(), 0);
+  }
+  const line = row("1.5-8", "constant,imaginary");
+  await review([line]);
+  assert.deepEqual(await steps.evaluateAll((items) => items.map((a) => a.hash)), [
+    "#im3-step-1.5-8.constant",
+    "#im3-step-1.5-8.imaginary",
+  ]);
+  assert.equal(await steps.first().getAttribute("rel"), "noopener noreferrer");
+  const [sheet] = await Promise.all([page.waitForEvent("popup"), steps.first().click()]);
+  await sheet.waitForLoadState();
+  assert.equal(await sheet.innerText("#sheet article > p"), bank["1.5-8"][1].constant[1]);
+  assert.deepEqual(await sheet.locator("#sheet li").allTextContents(), ["Value of c"]);
+  assert.equal(await sheet.locator(".key:visible").count(), 0);
+  assert.doesNotMatch(await sheet.innerText("body"), /Attempt 1|12:30|Give i²|2026-12-06/);
+  await sheet.click("#showKey");
+  assert.match(await sheet.innerText("#sheet .key"), /Value of c → 25/);
+  await sheet.emulateMedia({ media: "print" });
+  assert.equal(await sheet.locator(".tools:visible,.key:visible").count(), 0);
+  assert.equal(await sheet.locator("#sheet article:visible").count(), 1);
+  await sheet.emulateMedia({ media: "screen" });
+  await sheet.getByRole("button", { name: "Return to the target after help", exact: true }).click();
+  assert.equal(await sheet.inputValue("#target"), "755");
+  assert.equal(await sheet.inputValue("#component"), "return");
+  assert.equal(await sheet.locator(".key:visible,[data-check]").count(), 0);
+  const second = await sheet.innerText("#return > p");
+  assert.notEqual(second, bank["1.5-8"][1].constant[1]);
+  await sheet.selectOption("#component", "confirm");
+  assert.notEqual(await sheet.innerText("#return > p"), second);
+  await sheet.close();
+  for (const last of [row("1.5-8", "full", 2, 7), row("1.5-8", "full", 3, 17)]) {
+    await review([line, last]);
+    assert.equal(await steps.count(), 0);
+    assert.equal(await list.locator('a[href="#prerequisites-755"]').count(), 0);
+  }
+  for (const invalid of [
+    "1.5-8.constructor",
+    "1.5-8.__proto__",
+    "1.5-8.random",
+    "1.5-8.constant.more",
+    "1.1-3.axis",
+    "1.5-8.constant?score=3",
+  ]) {
+    await page.goto(url + "?test=step#im3-step-" + invalid);
+    await page.reload();
+    assert.equal(await page.locator("#sheet").count(), 0, invalid);
+  }
+});
+
 test("carry IM3 scored checks to their source lessons without changing standards or copying student work", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
@@ -1306,7 +1424,7 @@ test("carry IM3 scored checks to their source lessons without changing standards
   assert.equal(await probes.locator("details[open]").count(), 0);
   await probes.first().locator("summary").click();
   assert.match(await probes.first().innerText(), /Value of c → 25/);
-  const source = probes.last().locator("a");
+  const source = probes.last().locator('a[href^="#lessons-"]');
   assert.equal(await source.getAttribute("href"), "#lessons-IM1.9.3");
   const [copy] = await Promise.all([page.context().waitForEvent("page"), source.click()]);
   await copy.waitForLoadState();
@@ -4681,16 +4799,38 @@ test("find every IM3 exercise check by lesson without restoring credit or showin
     "8.1-1":997,"8.1-5":828,"8.2-1":829,"8.4-1":998,"8.4-6":999,"8.4-7":1000,
     "8.5-1":1001,"8.5-4":1002,
     "9.1-1":974,"9.1-2":974,"9.1-3":1003,"9.1-4":975,"9.1-5":975,"9.1-6":1004,"9.2-5":1005,"9.2-7":578,"9.3-3":1006,"9.3-4":845,"9.3-5":1007,"9.4-1":915,"9.4-2":1008,"9.4-5":1009,"9.5-5":1010,"9.6-4":917 };
-  const linked = await guides.locator('li a[href^="#prerequisites-"], li a[href^="#shared-"]').evaluateAll(anchors =>
-    anchors.map(a => [a.closest("li").textContent.split(" · ")[0].slice(4), Number(a.hash.split("-")[1])]));
-  assert.deepEqual(Object.fromEntries(linked), heldSteps);
-  assert.equal(linked.length, Object.keys(heldSteps).length);
-  for (const [task, target] of Object.entries(heldSteps)) {
+  const operations = {"1.1-3": 740, "1.1-6": 741, "1.2-4": 32, "1.2-5": 703, "1.3-2": 750, "1.3-4": 17, "1.3-5": 8, "1.3-6": 751, "1.3-7": 751, "1.4-3": 705, "1.5-6": 706, "1.5-9": 711, "1.5-11": 709, "1.6-1": 713, "1.6-5": 756, "1.8-4": 717, "2.1-5": 37, "2.2-4": 127, "2.3-2": 688, "2.3-3": 688, "2.3-4": 954, "2.3-5": 690, "2.3-7": 691, "3.2-2": 693, "3.3-1": 773, "4.1-2": 779, "4.1-3": 723, "4.3-1": 750, "4.3-4": 675, "4.4-4": 784, "4.4-7": 785, "4.5-3": 786, "4.5-5": 679, "4.6-2": 788, "4.6-5": 789, "6.1-1": 800, "6.1-2": 800, "6.1-6": 801, "6.1-8": 801, "6.2-3": 803, "6.2-4": 803, "6.2-5": 803, "6.2-6": 800, "6.3-1": 805, "6.4-1": 805, "6.4-2": 805};
+  const expected = { ...heldSteps, ...operations };
+  assert.deepEqual(Object.keys(expected).sort(), Object.keys(tasks).sort());
+  const links = await guides.locator("li").evaluateAll((items) => items.map(item => {
+    const link = item.querySelector("a");
+    const written = item.querySelector("[data-im3-operation]");
+    const task = item.textContent.split(" · ")[0].slice(4);
+    const id = link?.hash.split("-").at(-1) ?? written?.dataset.im3Operation;
+    if (!id) throw Error("Missing operation for " + task);
+    const skill = db.skills[id-1];
+    const [unit, lesson] = task.split("-")[0].split(".").map(Number);
+    const [course, first, position] = skill["First lesson"].split(".");
+    if (course === "IM3" && (+first > unit || (+first === unit && +position > lesson)))
+      throw Error("Later skill for " + task);
+    if (link) {
+      const mode = sharedIds.includes(id) ? "shared" : entryWorksheet(id);
+      const prefix = mode === "shared" ? "shared" : mode === "prerequisites" && !item.textContent.includes("Check only") ? "prerequisites" : "entry";
+      if (link.hash !== "#" + prefix + "-" + id || link.rel !== "noopener noreferrer" || link.target !== "_blank")
+        throw Error("Invalid worksheet for " + task);
+    } else if (!written?.textContent.includes("Choose 6a.")) throw Error("Missing written directions " + task);
+    return [task, Number(id)];
+  }));
+  assert.deepEqual(Object.fromEntries(links),expected);
+  assert.equal(links.length,88);
+  for (const task of Object.keys(expected)) assert.ok(!Object.hasOwn(credit.assigned,task));
+  for (const [task, id] of Object.entries(operations)) {
     const item = guides.locator("li").filter({ hasText: "IM3 " + task + " · " });
-    assert.match(await item.textContent(), Object.hasOwn(credit.withdrawn,task) ? /Withdrawn.*Check earlier steps/ : /On hold.*Check (earlier steps|this skill across courses)/);
-    assert.ok(!Object.hasOwn(credit.assigned, task));
-    assert.equal(await item.locator("a").getAttribute("href"), ([578,915,917].includes(target) ? "#shared-" : "#prerequisites-") + target);
+    assert.match(await item.textContent(), /On hold.*Check only/);
+    assert.equal(await item.locator("a").count(), id === 800 ? 0 : 1);
   }
+  const held = guides.locator("li").filter({hasText:"IM3 1.3-5 · "});
+  assert.match(await held.textContent(),/distribut/i);
   for (const [code, item] of Object.entries(tasks)) {
     const lesson = code.split("-")[0];
     const guide = perLesson.get("IM3."+lesson);

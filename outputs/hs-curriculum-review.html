@@ -69747,60 +69747,172 @@
                         (id === "lessons" && k === "IM3 exercise checks"
                           ? '<div data-exercises="' +
                             esc(r.Lesson) +
-                            '"><p>Open Common Core checks on the IM3 teacher dashboard. Select Go to exercise checks. Choose the lesson and example. Check each missing step separately. These questions give no automatic mastery credit.</p><ul>' +
+                            '"><p>Open Common Core checks on the IM3 teacher dashboard. Select Go to exercise checks. Choose the lesson and example. Use the linked skill only when it matches the error. After help, return to the exercise check on the teacher dashboard. The skill covers one part of the work. These questions give no automatic mastery credit.</p><ul>' +
                             v
                               .split(" | ")
                               .map((task) => {
-                                const row = {
-                                  "IM3 1.7-5": 977,
-                                  "IM3 2.4-1": 978,
-                                  "IM3 2.5-2": 979,
-                                  "IM3 3.2-1": 980,
-                                  "IM3 3.2-3": 980,
-                                  "IM3 3.2-6": 981,
-                                  "IM3 3.5-2": 982,
-                                  "IM3 4.4-1": 1011,
-                                  "IM3 6.4-7": 971,
-                                  "IM3 7.2-2": 813,
-                                  "IM3 7.2-3": 813,
-                                  "IM3 7.3-1": 992,
-                                  "IM3 7.4-5": 993,
-                                  "IM3 7.5-1": 994,
-                                  "IM3 7.5-2": 995,
-                                  "IM3 7.5-3": 972,
-                                  "IM3 7.5-4": 996,
-                                  "IM3 7.5-5": 996,
-                                  "IM3 8.1-1": 997,
-                                  "IM3 8.1-5": 828,
-                                  "IM3 8.2-1": 829,
-                                  "IM3 8.4-1": 998,
-                                  "IM3 8.4-6": 999,
-                                  "IM3 8.4-7": 1000,
-                                  "IM3 8.5-1": 1001,
-                                  "IM3 8.5-4": 1002,
-                                  "IM3 9.1-1": 974,
-                                  "IM3 9.1-2": 974,
-                                  "IM3 9.1-3": 1003,
-                                  "IM3 9.1-4": 975,
-                                  "IM3 9.1-5": 975,
-                                  "IM3 9.1-6": 1004,
-                                  "IM3 9.2-5": 1005,
-                                  "IM3 9.2-7": 578,
-                                  "IM3 9.3-3": 1006,
-                                  "IM3 9.3-4": 845,
-                                  "IM3 9.3-5": 1007,
-                                  "IM3 9.4-1": 915,
-                                  "IM3 9.4-2": 1008,
-                                  "IM3 9.4-5": 1009,
-                                  "IM3 9.5-5": 1010,
-                                  "IM3 9.6-4": 917,
-                                }[task.split(" · ")[0]];
-                                const check = row
-                                  ? "<br>Skill to check · " +
-                                    esc(db.skills[row - 1].Skill) +
-                                    ". " +
-                                    (sharedLink(row) || methodLinks(row))
-                                  : "";
+                                const [row, step] =
+                                  {
+                                    "IM3 1.1-3": [740, "the feasible domain and range"],
+                                    "IM3 1.1-6": [741, "the graph estimate and its verification"],
+                                    "IM3 1.2-4": [32, "substitution at the trial endpoints"],
+                                    "IM3 1.2-5": [703, "which root fits the time interval"],
+                                    "IM3 1.3-2": [
+                                      750,
+                                      "the principal square root before multiplying",
+                                    ],
+                                    "IM3 1.3-4": [
+                                      17,
+                                      "the two linear equations after matching real and imaginary parts",
+                                    ],
+                                    "IM3 1.3-5": [
+                                      8,
+                                      "distribution of the minus sign before combining terms",
+                                    ],
+                                    "IM3 1.3-6": [751, "multiplication and the sign of i²"],
+                                    "IM3 1.3-7": [751, "division by the conjugate method"],
+                                    "IM3 1.4-3": [
+                                      705,
+                                      "factoring after the distance equation is set up",
+                                    ],
+                                    "IM3 1.5-11": [709, "the times on either side of the vertex"],
+                                    "IM3 1.5-6": [
+                                      706,
+                                      "both square roots before choosing a length",
+                                    ],
+                                    "IM3 1.5-9": [
+                                      711,
+                                      "the vertex and axis after completing the square",
+                                    ],
+                                    "IM3 1.6-1": [
+                                      713,
+                                      "the quadratic formula before selecting a time",
+                                    ],
+                                    "IM3 1.6-5": [756, "the type and number of roots"],
+                                    "IM3 1.7-5": [977],
+                                    "IM3 1.8-4": [
+                                      717,
+                                      "the intersection points before interpreting the prices",
+                                    ],
+                                    "IM3 2.1-5": [
+                                      37,
+                                      "where the curve touches or crosses the horizontal axis",
+                                    ],
+                                    "IM3 2.2-4": [
+                                      127,
+                                      "whether the proposed input lies outside the data range",
+                                    ],
+                                    "IM3 2.3-2": [688, "alignment of like powers"],
+                                    "IM3 2.3-3": [688, "subtraction of each term"],
+                                    "IM3 2.3-4": [954, "the monomial products"],
+                                    "IM3 2.3-5": [
+                                      690,
+                                      "the first two factors and the next expansion",
+                                    ],
+                                    "IM3 2.3-7": [691, "the base area before scaling the volume"],
+                                    "IM3 2.4-1": [978],
+                                    "IM3 2.5-2": [979],
+                                    "IM3 3.2-1": [980],
+                                    "IM3 3.2-2": [693, "common factors in the groups"],
+                                    "IM3 3.2-3": [980],
+                                    "IM3 3.2-6": [981],
+                                    "IM3 3.3-1": [
+                                      773,
+                                      "the identity before the numerical calculation",
+                                    ],
+                                    "IM3 3.5-2": [982],
+                                    "IM3 4.1-2": [779, "the domain of the quotient"],
+                                    "IM3 4.1-3": [723, "the rule for combining quantities"],
+                                    "IM3 4.3-1": [750, "the principal root of a negative number"],
+                                    "IM3 4.3-4": [
+                                      675,
+                                      "conversion between radicals and rational exponents",
+                                    ],
+                                    "IM3 4.4-1": [1011],
+                                    "IM3 4.4-4": [
+                                      784,
+                                      "the square root curve before checking the boundary and shading",
+                                    ],
+                                    "IM3 4.4-7": [785, "the cube root curve and its shifts"],
+                                    "IM3 4.5-3": [786, "like terms and products separately"],
+                                    "IM3 4.5-5": [
+                                      679,
+                                      "the radical calculation after modeling the lengths",
+                                    ],
+                                    "IM3 4.6-2": [
+                                      788,
+                                      "the original equation for extraneous solutions",
+                                    ],
+                                    "IM3 4.6-5": [789, "the input at the intersection"],
+                                    "IM3 6.1-1": [800, "conversion from logarithms to powers"],
+                                    "IM3 6.1-2": [800, "conversion from powers to logarithms"],
+                                    "IM3 6.1-6": [801, "the domain and end behavior"],
+                                    "IM3 6.1-8": [801, "the asymptote and the shift"],
+                                    "IM3 6.2-3": [803, "the product rule"],
+                                    "IM3 6.2-4": [803, "the quotient rule"],
+                                    "IM3 6.2-5": [803, "the power rule"],
+                                    "IM3 6.2-6": [800, "the exponent that gives the amplitude"],
+                                    "IM3 6.3-1": [805, "evaluation after choosing a base"],
+                                    "IM3 6.4-1": [
+                                      805,
+                                      "the argument restriction and conversion to a power",
+                                    ],
+                                    "IM3 6.4-2": [
+                                      805,
+                                      "the conversion between logarithms and powers",
+                                    ],
+                                    "IM3 6.4-7": [971],
+                                    "IM3 7.2-2": [813],
+                                    "IM3 7.2-3": [813],
+                                    "IM3 7.3-1": [992],
+                                    "IM3 7.4-5": [993],
+                                    "IM3 7.5-1": [994],
+                                    "IM3 7.5-2": [995],
+                                    "IM3 7.5-3": [972],
+                                    "IM3 7.5-4": [996],
+                                    "IM3 7.5-5": [996],
+                                    "IM3 8.1-1": [997],
+                                    "IM3 8.1-5": [828],
+                                    "IM3 8.2-1": [829],
+                                    "IM3 8.4-1": [998],
+                                    "IM3 8.4-6": [999],
+                                    "IM3 8.4-7": [1000],
+                                    "IM3 8.5-1": [1001],
+                                    "IM3 8.5-4": [1002],
+                                    "IM3 9.1-1": [974],
+                                    "IM3 9.1-2": [974],
+                                    "IM3 9.1-3": [1003],
+                                    "IM3 9.1-4": [975],
+                                    "IM3 9.1-5": [975],
+                                    "IM3 9.1-6": [1004],
+                                    "IM3 9.2-5": [1005],
+                                    "IM3 9.2-7": [578],
+                                    "IM3 9.3-3": [1006],
+                                    "IM3 9.3-4": [845],
+                                    "IM3 9.3-5": [1007],
+                                    "IM3 9.4-1": [915],
+                                    "IM3 9.4-2": [1008],
+                                    "IM3 9.4-5": [1009],
+                                    "IM3 9.5-5": [1010],
+                                    "IM3 9.6-4": [917],
+                                  }[task.split(" · ")[0]] ?? [];
+                                if (!row) return "<li>" + esc(task) + "</li>";
+                                const route =
+                                  sharedLink(row) ||
+                                  (step
+                                    ? entryWorksheet(row)
+                                      ? '<a target="_blank" rel="noopener noreferrer" href="#entry-' +
+                                        row +
+                                        '">Open a separate problem</a>'
+                                      : im3WrittenCheck(row, "step")
+                                    : methodLinks(row));
+                                const check =
+                                  "<br>" +
+                                  (step ? "Check only " + esc(step) + ". " : "") +
+                                  "Skill to check · " +
+                                  esc(db.skills[row - 1].Skill) +
+                                  ". " +
+                                  route;
                                 return "<li>" + esc(task) + check + "</li>";
                               })
                               .join("") +
@@ -69907,7 +70019,7 @@
         '" target="_blank" rel="noopener">Teacher key</a></dd>'
       );
     }
-    function im3WrittenCheck(n) {
+    function im3WrittenCheck(n, mode) {
       const code = {
         779: "4a",
         786: "4j",
@@ -69923,6 +70035,11 @@
         842: "9g",
       }[n];
       if (!code) return "";
+      const directions =
+        "Open Common Core checks on the IM3 teacher dashboard. Select Go to independent skill checks. Choose " +
+        code +
+        ".";
+      if (mode === "step") return '<span data-im3-operation="' + n + '">' + directions + "</span>";
       const row = db.skills[n - 1];
       const lesson = row["All lessons and evidence status"].match(/IM3\.(\d+\.\d+) /)?.[1];
       if (!lesson) return "";
@@ -69935,9 +70052,9 @@
         code +
         "</strong> · " +
         esc(row.Skill.replace(/^\d+[a-z]: /, "").replace("\\e\\", "e")) +
-        ". Open Common Core checks on the IM3 teacher dashboard. Select Go to independent skill checks. Choose " +
-        code +
-        ". Use Direct entry. After an error, use Check one step in the teacher key. If the student needs help, teach that step. Give Return after help. Use Independent confirmation on a later day. This draft gives no automatic credit.</p>"
+        ". " +
+        directions +
+        " Use Direct entry. After an error, use Check one step in the teacher key. If the student needs help, teach that step. Give Return after help. Use Independent confirmation on a later day. This draft gives no automatic credit.</p>"
       );
     }
     function writtenWork(ids, course) {
@@ -89225,7 +89342,7 @@
             ". Check the objective separately before awarding credit.</p>";
     }
 
-    function practiceChecks(start, mode) {
+    function practiceChecks(start, mode, stage) {
       const prerequisites = mode === "prerequisites";
       const shared = mode === "shared";
       const independent = mode === "independent";
@@ -89480,7 +89597,7 @@
       };
       component.onchange = draw;
       bindWorksheetControls(key);
-      selectTarget(start && location.hash === "#entry-" + start ? "entry" : undefined);
+      selectTarget(stage ?? (start && location.hash === "#entry-" + start ? "entry" : undefined));
     }
 
     const codeOf = (s) => s.toUpperCase().replace(/^HS(?=[A-Z]-)/, "");
@@ -89574,7 +89691,16 @@
     }
 
     const im3Checks = JSON.parse($("#im3-checks").textContent);
-    function im3Probe([source, prompt, fields, answer]) {
+    function stepQuestion(prompt, fields) {
+      return (
+        "<p>" +
+        esc(prompt) +
+        "</p><ul>" +
+        fields.map((field) => "<li>" + esc(field) + "</li>").join("") +
+        "</ul>"
+      );
+    }
+    function im3Probe([source, prompt, fields, answer], task, part) {
       const lesson = source.replace(" Lesson ", ".");
       const reference = db.lessons.some((row) => row.Lesson === lesson)
         ? '<a target="_blank" rel="noopener noreferrer" href="#lessons-' +
@@ -89586,16 +89712,48 @@
       return (
         "<li data-im3-probe>" +
         reference +
-        "<p>" +
-        esc(prompt) +
-        "</p><ul>" +
-        fields.map((field) => "<li>" + esc(field) + "</li>").join("") +
-        '</ul><details class="tools"><summary>Show teacher key</summary><p>' +
+        stepQuestion(prompt, fields) +
+        '<details class="tools"><summary>Show teacher key</summary><p>' +
         esc(answer) +
-        "</p></details></li>"
+        "</p></details>" +
+        (task
+          ? '<a data-im3-step target="_blank" rel="noopener noreferrer" href="#im3-step-' +
+            esc(task + "." + part) +
+            '">Open this question and return to the skill</a>'
+          : "") +
+        "</li>"
       );
     }
-    function readIm3Evidence(text) {
+    function im3Step(task, part) {
+      const target = im3Assignments().get("IM3 " + task)?.target;
+      const id = String(target);
+      const mode = sharedIds.includes(id) ? "shared" : entryWorksheet(id);
+      const questions = im3Checks[task]?.[1];
+      if (!target || !mode || !questions || !Object.hasOwn(questions, part)) return go("home");
+      const [source, prompt, fields, answer] = questions[part];
+      main.innerHTML =
+        '<div class="tools"><h2>Check one step</h2><p>' +
+        esc(source) +
+        " · IM3 " +
+        esc(task) +
+        " · " +
+        esc(db.skills[target - 1].Skill) +
+        "</p><p>Ask the student to show the method. If the error repeats, teach this step. Then give a new problem without hints. Check independent work on another day.</p>" +
+        '<button id="im3-return">Return to the target after help</button> ' +
+        worksheetControls;
+      $("#sheet").innerHTML =
+        '<article class="panel"><h3>Show your work</h3>' +
+        stepQuestion(prompt, fields) +
+        '<div class="key" hidden><strong>Teacher key</strong><p>' +
+        esc(answer) +
+        "</p></div></article>";
+      bindWorksheetControls($("#showKey"));
+      $("#im3-return").onclick = () => {
+        practiceChecks(id, mode, "return");
+        $("#component").focus();
+      };
+    }
+    function im3Assignments() {
       const assignments = new Map();
       for (const skill of db.skills) {
         const examples = skill["IM3 Independent examples"];
@@ -89616,6 +89774,10 @@
           assignments.set(example, { scopes, target, directLesson });
         }
       }
+      return assignments;
+    }
+    function readIm3Evidence(text) {
+      const assignments = im3Assignments();
       const attempts = new Map();
       const integer = (value) =>
         /^(0|[1-9]\d*)$/.test(value) && Number.isSafeInteger(Number(value));
@@ -91401,7 +91563,8 @@
             if (task === "7.4-4" && /slant-asymptote$|remainder$/.test(id)) methods.add(819);
             if (task === "7.6-6" && /interval-\d-sign$|-solution$/.test(id)) methods.add(880);
           }
-          if (!earlier && !across && !checks && !methods.size) return [];
+          const direct = !earlier && !across && entryWorksheet(target);
+          if (!earlier && !across && !direct && !checks && !methods.size) return [];
           const worksheet = [...methods]
             .map(
               (method) =>
@@ -91415,18 +91578,20 @@
                 "</a>",
             )
             .join("");
-          const first = earlier
-            ? '<a target="_blank" rel="noopener noreferrer" href="#prerequisites-' +
-              target +
-              '">' +
-              label +
-              "</a>"
-            : label;
+          const first =
+            earlier || direct
+              ? '<a target="_blank" rel="noopener noreferrer" href="#' +
+                (earlier ? "prerequisites-" : "entry-") +
+                target +
+                '">' +
+                label +
+                "</a>"
+              : label;
           const questions = checks
             ? "<ol>" +
               checks
                 .split(",")
-                .map((id) => im3Probe(im3Checks[task][1][id]))
+                .map((id) => im3Probe(im3Checks[task][1][id], task, id))
                 .join("") +
               "</ol>"
             : "";
@@ -91449,7 +91614,7 @@
             "afterbegin",
             '<section class="panel"><h4>Check related skills and shared work</h4>' +
               "<p>The latest attempt in this period received less than full credit. Check the student's work to find the step. A score alone cannot identify a weak skill.</p>" +
-              "<p>Each link opens a lesson or worksheet in a new tab. Start with the first marked step. If the student has seen the check, use a fresh example. Teach the step if the error repeats. Then return to the target. These checks give no credit.</p><ul>" +
+              "<p>Each link opens a lesson or worksheet in a new tab. If a missed step is listed, open its question. Print a student copy. If no step is listed, ask for the method on a fresh problem for the assigned skill. Teach the step if the error repeats. Then return to the target. These checks give no credit.</p><ul>" +
               sheets.join("") +
               "</ul></section>",
           );
@@ -101019,6 +101184,7 @@
     const sheetTarget = /^#prerequisites-([1-9]\d*)$/.exec(location.hash)?.[1];
     const sharedTarget = /^#shared-([1-9]\d*)$/.exec(location.hash)?.[1];
     const componentTarget = /^#checks-([1-9]\d*)$/.exec(location.hash)?.[1];
+    const stepTarget = /^#im3-step-([1-9]\.\d+-[1-9]\d*)\.([A-Za-z0-9_-]+)$/.exec(location.hash);
     const im3Target = /^#im3-confirm-([1-9]\d*)$/.exec(location.hash)?.[1];
     const confirmation = /^#confirm-(IM[12]\.\d+\.\d+)$/.exec(location.hash)?.[1];
     const lesson = /^#lessons-(IM[123]\.\d+\.\d+)$/.exec(location.hash)?.[1];
@@ -101031,6 +101197,7 @@
     else if (lesson && db.lessons.some((r) => r.Lesson === lesson)) go("lessons", lesson);
     else if (confirmation && Object.hasOwn(checkpointQuestions, confirmation))
       checkpointConfirmation(confirmation);
+    else if (stepTarget) im3Step(stepTarget[1], stepTarget[2]);
     else if (im3Target && im3Confirmation(im3Target)) showIm3Confirmation(im3Target);
     else if (entryTarget && entryWorksheet(entryTarget))
       go(entryWorksheet(entryTarget), entryTarget);
