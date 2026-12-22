@@ -50,6 +50,27 @@ The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) cover
 
 Use the release tracks for deployment. Check sign-in, enrollment, assignments and the teacher gradebook on the school domain. Confirm that an IM3 Lesson 1.1 score survives a reload. Rehearse with 40 test accounts on one network. Verify export and deletion with test records. Get school data terms and Daniel's class approval before real students participate. The local checks below do not establish school readiness.
 
+### Independent checkpoint questions in IM1 and IM2 on 23 December
+
+After help, a student can recall the answer on a repeated checkpoint. Check the same method with a different problem on another day. Teachers can now print a question for each of the [93 IM1 lessons](../../../apps/integrated-math-1/curriculum/checkpoint-confirmations.json) and [96 IM2 lessons](../../../apps/integrated-math-2/curriculum/checkpoint-confirmations.json).
+
+1. Open **Review tests and retakes**. Under **Independent checkpoint questions**, select the lesson. Select **Open student copy**. You can do this before the student has a score.
+2. To start from saved work in IM1, select **Review answers** for the assigned lesson. In IM2, open the student's saved answers in the class. Select **Check independent work**. In IM2 the link appears on the most recent verified attempt for that lesson on the page. A correction keeps the link available.
+3. Print the student copy. Give the problem without help. If the student has already seen it, select a different problem for that method.
+4. Select **Open teacher key**. Compare the method with the solution. Under **Original checkpoint only**, use the general or specific question only when the same step caused difficulty. Verify the step before assigning more practice.
+
+**Example.** In IM1 Lesson 5.1, a slope of −5 and the point (−3, 8) give an intercept of −7. The original problem uses a slope of −3 and the point (4, 5). Its intercept is 17. Always check the problem and the reasoning. A correct response alone does not show mastery of a standard.
+
+**Limits.** The link contains only the lesson identifier. Only authorized staff can open either copy. The student receives the printed question. Opening a worksheet does not submit a new score, change the saved attempts or grant credit.
+
+**Verification.** The browser test compared all 189 questions and solutions with the [teacher report](../../../outputs/hs-curriculum-review.html). The questions differ from the original checkpoints, earlier checks, retries and independent paper tasks. The first tests found no checkpoint selector or link. Five IM2 lessons used the same title for both earlier checks. The page now identifies each check by its role. The keys offer 378 checks. Of these, 217 give a graph skill ID.
+
+**Local classroom tests.** The first IM1 enrollment request timed out during a concurrent build. The separate rehearsal passed. The student made an error, used help, corrected the checkpoint and reloaded the lesson. In IM2 Lesson 1.1, the student entered the length instead of the value of the variable. The app selected IM1 Lesson 2.3. After help, the student corrected the answer. The teacher saw both 0/1 and 1/1. Neither course passed student details to the worksheet.
+
+In both courses, a teacher opened the question from saved work and selected another lesson on the assessment page. The tests used the keyboard at a width of 390 pixels. Student accounts could not open either teacher page. Chrome checked all 189 questions and keys. Twelve sample student copies each fit one A4 page. The test used disposable classes. Repeat the rehearsal on the school domain.
+
+The full suites passed 866 IM1 tests, 679 IM2 tests and two shared package tests. The new test for equal titles failed before the fix. All 42 IM1 and IM2 assessment tests then passed. The IM2 tests covered all lines in the shared assessment component. All 15 IM3 and 26 AP assessment form tests passed. Formatting, lint, type checks, builds and Measure Doctor passed with the locked packages in the isolated copy.
+
 ### Four cross-course checks on 23 December
 
 The [review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `3295a75` adds four draft prerequisites. Check the work that could explain the error. Give help if needed. Ask the student to solve a different problem without help.
@@ -105,7 +126,7 @@ Open **Scores by standard** on the IM3 teacher dashboard. Select the student. Un
 
 All 128 report tests passed. The IM3 suite passed 8,595 tests and skipped five existing tests. Formatting, lint, type checks, builds and Measure Doctor passed in the isolated copy. The tests used local demonstration accounts. School sign-in, published lessons and matched MAP Growth results still need verification.
 
-**Release records.** The [pilot](../math-pilot-fastlane_20261126/plan.md#gate-commands) needs the original workspace logs and exit records. The [dependency plan](../dependency-refresh_20261121/plan.md) identifies Linux checkout `/home/daniebo/Desktop/ra-math-advantage` and D2 acceptance at `be64041e`. Look for `measure/runs/dependency-refresh_20261121/gates/d2-green` in that checkout or its backup. The current checkout and Git history lack the raw records. A new comparison requires approval to change the pilot plan.
+**Release records.** The [pilot](../math-pilot-fastlane_20261126/plan.md#gate-commands) needs the original workspace logs and exit records. The [dependency plan](../dependency-refresh_20261121/plan.md) identifies Linux checkout `/home/daniebo/Desktop/ra-math-advantage` and D2 acceptance at `be64041e`. Look for `measure/runs/dependency-refresh_20261121/gates/d2-green` in that checkout or its backup. The current checkout and Git history lack the raw records. The 23 December search of accessible Google Drive names found no matching project backup, D2 folder, workspace logs or exit files. A new comparison requires approval to change the pilot plan.
 
 ### IM3 long division and distributions on 23 December
 
