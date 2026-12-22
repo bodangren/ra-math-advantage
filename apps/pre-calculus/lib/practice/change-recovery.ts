@@ -384,7 +384,7 @@ const intercept: Check = {
   title: "Identify the balance when time starts",
   earlierLesson: "Integrated Math 1, Lesson 4.3",
   step: question(
-    "For y = 18 − 3t, find y when t = 0.",
+    "A balance of y credits remains after t weeks. If y = 18 − 3t, what is the starting balance?",
     ["−3", "15", "18"],
     "18",
     "At time zero the term −3t is zero. The intercept is 18.",

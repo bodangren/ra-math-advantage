@@ -283,10 +283,12 @@ const identity: Recovery = {
   title: "Use substitution to sum polynomial coefficients",
   earlierLesson: "Integrated Math 3, Lesson 3.3",
   step: {
-    prompt: "What is 4x² + 5x + 2 at x = 1?",
-    choices: ["11", "1", "2"],
-    answer: "11",
-    explanation: "At 1 each power equals 1. The result is 4 + 5 + 2 = 11.",
+    prompt:
+      "Use the identity (2x + 1)² = 4x² + 4x + 1. What is the sum of the coefficients on the right? Check by substitution.",
+    choices: ["8", "9", "1"],
+    answer: "9",
+    explanation:
+      "At x = 1 each power equals 1. The right side gives the sum of the coefficients, 4 + 4 + 1. The left side gives (2 + 1)² = 9.",
   },
   retry: {
     prompt: "What is 6x² + 2x + 3 at x = −1?",

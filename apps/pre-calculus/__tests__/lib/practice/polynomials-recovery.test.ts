@@ -13,7 +13,7 @@ const routes = [
   [872, ["crossings"], "3, Lesson 3.5", ["+, +", "+, −", "−6 only"]],
   [870, ["imaginary"], "3, Lesson 3.5", ["5 + 2i", "−4 − 3i", "6"]],
   [870, ["multiplicity"], "3, Lesson 3.5", ["3", "2", "4"]],
-  [870, ["linear"], "3, Lesson 3.5", ["8", "−6", "10"]],
+  [870, ["linear"], "3, Lesson 1.3", ["8", "−6", "10"]],
   [870, ["constant"], "3, Lesson 1.3", ["13", "41", "50"]],
   [870, ["degree"], "3, Lesson 3.5", ["4", "5", "9"]],
   [760, ["lower", "upper"], "3, Lesson 1.4", ["−4 and 3", "−3 and 6", "(−∞, −2] ∪ {4}"]],

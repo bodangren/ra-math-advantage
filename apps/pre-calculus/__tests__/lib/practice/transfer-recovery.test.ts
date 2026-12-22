@@ -102,6 +102,30 @@ it("matches the teacher report to every scored part and its actual earlier quest
     [872, "crossings", 778],
     [760, "lower", 753],
     [760, "upper", 753],
+    [856, "increasing", 39],
+    [856, "decreasing", 39],
+    [856, "constant", 39],
+    [857, "lowerRate", 25],
+    [857, "graph", 48],
+    [863, "quantity", 48],
+    [863, "intercept", 57],
+    [863, "stop", 38],
+    [866, "speed", 10],
+    [760, "signs", 760],
+    [760, "solution", 760],
+    [858, "fastest", 735],
+    [867, "left", 867],
+    [867, "right", 867],
+    [874, "coefficient", 769],
+    [870, "linear", 751],
+    [640, "local-maximum", 640],
+    [640, "absolute-maximum", 640],
+    [861, "axis", 699],
+    [868, "degree", 686],
+    [868, "coefficient", 690],
+    [872, "lower", 696],
+    [864, "prediction", 864],
+    [866, "trend", 865],
     [878, "a", 868],
     [879, "lower", 992],
     [879, "zero", 879],
@@ -116,6 +140,25 @@ it("matches the teacher report to every scored part and its actual earlier quest
   ] as const) {
     expect.soft(report.apOperations[report.apPractice[row].parts[part]].skill, part).toBe(skill);
   }
+  // A subtraction alone cannot demonstrate an average rate. Keep the simpler
+  // questions available even when there is no corresponding skill in that lesson.
+  for (const [row, part] of [
+    [857, "joinTime"],
+    [857, "fillTime"],
+    [858, "largest"],
+    [860, "displacement"],
+    [860, "speed"],
+    [861, "left"],
+    [866, "velocity1"],
+    [867, "coefficient"],
+  ] as const) {
+    expect(report.apOperations[report.apPractice[row].parts[part]].skill).toBeNull();
+  }
+  expect(recoveryChecks(870, ["linear"])[0].earlierLesson).toBe("Integrated Math 3, Lesson 1.3");
+  expect(recoveryChecks(863, ["intercept"])[0].step.prompt).toMatch(/balance/i);
+  const identity = recoveryChecks(884, ["identity"])[0].step;
+  expect(identity.prompt).toMatch(/identity/i);
+  expect(identity.explanation).toMatch(/coefficient/i);
   const titles = new Set<string>();
   for (const { row, title } of Object.values({
     ...change,

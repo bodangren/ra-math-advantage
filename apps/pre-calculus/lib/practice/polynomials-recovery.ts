@@ -247,7 +247,7 @@ const pairCount: Recovery = {
 
 const pairSum: Recovery = {
   title: "Find the middle coefficient from a conjugate sum",
-  earlierLesson: "Integrated Math 3, Lesson 3.5",
+  earlierLesson: "Integrated Math 3, Lesson 1.3",
   step: {
     prompt: "What is the sum of 4 + 3i and 4 − 3i?",
     choices: ["8", "−8", "6i", "25"],
