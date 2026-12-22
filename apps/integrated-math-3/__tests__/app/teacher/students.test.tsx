@@ -172,6 +172,10 @@ describe("StudentsPage", () => {
       studentName: "John Doe",
     });
     expect(screen.getByText("What is your opinion on bringing lunch from home?")).toBeVisible();
+    // A long lesson title must not expand the implicit grid beyond the phone screen.
+    const responses = screen.getByRole("region", { name: "Lesson responses" });
+    const lesson = responses.closest('[data-testid="teacher-student-detail-lesson-card"]');
+    expect(lesson?.parentElement).toHaveClass("grid-cols-1");
     expect(
       screen.getByRole("link", { name: "Review responses for Graphing Quadratics" }),
     ).toHaveAttribute(

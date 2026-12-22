@@ -294,7 +294,7 @@ function StudentDetailView({
               <h3 className="text-lg font-semibold text-foreground">{unit.unitTitle}</h3>
               <span className="text-sm text-muted-foreground">Module {unit.unitNumber}</span>
             </div>
-            <div className="grid gap-3">
+            <div className="grid grid-cols-1 gap-3">
               {unit.lessons.map((lesson, index) => (
                 <LessonCard
                   key={lesson.id}
