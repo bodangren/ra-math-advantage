@@ -27,7 +27,7 @@ function setup() {
       status: "published",
     });
   }
-  for (let i = 1; i <= 6; i++) {
+  for (let i = 1; i <= 15; i++) {
     const lessonId = "unit2-" + i;
     rows.lessons!.push({ _id: lessonId, unitNumber: 2, orderIndex: i });
     rows.lesson_versions!.push({
@@ -63,7 +63,7 @@ function setup() {
 it("provisions a separate family per exact dashboard skill and grades all forms on the server", async () => {
   const { rows, seed, run, read, submit, history } = setup();
   expect(await read(856)).toBeNull();
-  expect(await seed()).toBe(58);
+  expect(await seed()).toBe(72);
   expect(await seed()).toBe(0);
   const ids = new Set<string>();
   const covered = new Set<string>();
@@ -151,6 +151,15 @@ const laterTopics = [
   [2, 4, [896]],
   [2, 5, [271, 897]],
   [2, 6, [898, 963]],
+  [2, 7, [899, 900]],
+  [2, 8, [901]],
+  [2, 9, [805]],
+  [2, 10, [902, 903]],
+  [2, 11, [801]],
+  [2, 12, [803]],
+  [2, 13, [904, 905, 906]],
+  [2, 14, [907]],
+  [2, 15, [908, 909]],
   [1, 7, [878]],
   [1, 8, [879, 880]],
   [1, 9, [881, 882]],
@@ -186,7 +195,9 @@ it.each(laterTopics)(
         const question = transferTask(row, attempt);
         expect(question.parts.map((p) => p.id)).toEqual(ids);
         const values = Object.fromEntries(question.parts.map((p) => [p.id, String(p.answer)]));
-        prompts.add(question.prompt);
+        expect(task.semiLog).toEqual(question.semiLog);
+        if (row === 908) expect(task.semiLog.points).toHaveLength(5);
+        prompts.add(JSON.stringify([question.prompt, question.semiLog]));
         answers.add(JSON.stringify(values));
         const result = await submit(row, attempt, values);
         expect(result).toMatchObject({ missed: [], score: ids.length, maxScore: ids.length });
@@ -344,6 +355,7 @@ it("uses each stored wrong answer for the same step on save, replay, reload and 
       expect(transferReview.row).toBe(row);
       const original = transferTask(row, transferReview.attempt);
       expect(transferReview.points).toEqual(original.points);
+      expect(transferReview.semiLog).toEqual(original.semiLog);
       expect(transferReview.prompt).toBe(original.prompt);
       expect(transferReview.curve).toEqual(transferTask(row, transferReview.attempt).curve);
       expect(transferReview.missed).toEqual([parts[transferReview.attempt - 1].id]);
@@ -351,7 +363,7 @@ it("uses each stored wrong answer for the same step on save, replay, reload and 
     expect(rows.learning_evidence).toEqual([]);
     expect(rows.srs_cards).toEqual([]);
   }
-  expect(count).toBe(247);
+  expect(count).toBe(316);
 });
 
 it("clears earlier help after success without changing the original multi-part review", async () => {

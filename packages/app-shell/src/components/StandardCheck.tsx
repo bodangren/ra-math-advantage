@@ -1,3 +1,4 @@
+import { SemiLogGraph, type SemiLogData } from "./SemiLogGraph";
 import { PolynomialGraph } from "./PolynomialGraph";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -8,6 +9,7 @@ type Question = {
   prompt: string;
   solution: string;
   graph?: { xLabel: string; yLabel: string } & (
+    | SemiLogData
     | { points: number[][] }
     | { coefficients: number[]; min: number; max: number; tails: boolean }
     | { centerX: number; centerY: number; scale: number }
@@ -35,6 +37,7 @@ const stages = {
 const root = "/teacher/assessments";
 const path = (code: string) => root + "?standard=" + code;
 function QuestionGraph({ graph }: { graph: NonNullable<Question["graph"]> }) {
+  if ("logBase" in graph) return <SemiLogGraph graph={graph} />;
   if ("coefficients" in graph) return <PolynomialGraph graph={graph} />;
   const { xLabel, yLabel } = graph;
   const series = "points" in graph;

@@ -14,6 +14,10 @@ import tails from "@/curriculum/skill-checks/tails.json";
 import sequences from "@/curriculum/skill-checks/sequences.json";
 import exponents from "@/curriculum/skill-checks/exponents.json";
 import fit from "@/curriculum/skill-checks/fit.json";
+import composition from "@/curriculum/skill-checks/composition.json";
+import logarithms from "@/curriculum/skill-checks/logarithms.json";
+import logsolve from "@/curriculum/skill-checks/logsolve.json";
+import semilog from "@/curriculum/skill-checks/semilog.json";
 import {
   renderStandardCheck,
   renderAssessmentForms,
@@ -41,6 +45,10 @@ const checks = Object.entries({
   ...sequences,
   ...exponents,
   ...fit,
+  ...composition,
+  ...logarithms,
+  ...logsolve,
+  ...semilog,
 }).sort(
   ([, a], [, b]) => a.lesson.localeCompare(b.lesson, "en", { numeric: true }) || a.row - b.row,
 );

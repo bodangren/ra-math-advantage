@@ -12,6 +12,10 @@ import { tailsRecovery } from "./tails-recovery";
 import { sequencesRecovery } from "./sequences-recovery";
 import { exponentsRecovery } from "./exponents-recovery";
 import { fitRecovery } from "./fit-recovery";
+import { compositionRecovery } from "./composition-recovery";
+import { logarithmsRecovery } from "./logarithms-recovery";
+import { logsolveRecovery } from "./logsolve-recovery";
+import { semilogRecovery } from "./semilog-recovery";
 import { representationsRecovery } from "./representations-recovery";
 import { polynomialsRecovery } from "./polynomials-recovery";
 
@@ -34,6 +38,10 @@ export function recoveryChecks(row: number, missed: string[]) {
       sequencesRecovery(row, part) ??
       exponentsRecovery(row, part) ??
       fitRecovery(row, part) ??
+      compositionRecovery(row, part) ??
+      logarithmsRecovery(row, part) ??
+      logsolveRecovery(row, part) ??
+      semilogRecovery(row, part) ??
       tangentRecovery(row, part);
     if (check && !checks.some((c) => c.title === check.title)) {
       const { title, earlierLesson, step, retry, returnTask } = check;

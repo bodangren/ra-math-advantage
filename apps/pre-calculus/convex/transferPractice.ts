@@ -15,6 +15,10 @@ import { tailsTransfer } from "../lib/practice/tails-transfer";
 import { sequencesTransfer } from "../lib/practice/sequences-transfer";
 import { exponentsTransfer } from "../lib/practice/exponents-transfer";
 import { fitTransfer } from "../lib/practice/fit-transfer";
+import { compositionTransfer } from "../lib/practice/composition-transfer";
+import { logarithmsTransfer } from "../lib/practice/logarithms-transfer";
+import { logsolveTransfer } from "../lib/practice/logsolve-transfer";
+import { semilogTransfer } from "../lib/practice/semilog-transfer";
 import { representationsTransfer } from "../lib/practice/representations-transfer";
 import { ratesTransfer } from "../lib/practice/rates-transfer";
 import type {
@@ -36,6 +40,10 @@ import tails from "../curriculum/skill-checks/tails.json";
 import sequences from "../curriculum/skill-checks/sequences.json";
 import exponents from "../curriculum/skill-checks/exponents.json";
 import fit from "../curriculum/skill-checks/fit.json";
+import composition from "../curriculum/skill-checks/composition.json";
+import logarithms from "../curriculum/skill-checks/logarithms.json";
+import logsolve from "../curriculum/skill-checks/logsolve.json";
+import semilog from "../curriculum/skill-checks/semilog.json";
 
 // Reuse the written checks' exact node and lesson. No teacher content leaves the server.
 const skills = Object.entries({
@@ -53,6 +61,10 @@ const skills = Object.entries({
   ...sequences,
   ...exponents,
   ...fit,
+  ...composition,
+  ...logarithms,
+  ...logsolve,
+  ...semilog,
 }).map(([nodeId, { row, title, lesson }]) => ({
   nodeId,
   row,
@@ -135,6 +147,10 @@ export function transferTask(row: number, attempt: number) {
     sequencesTransfer(row, seed) ??
     exponentsTransfer(row, seed) ??
     fitTransfer(row, seed) ??
+    compositionTransfer(row, seed) ??
+    logarithmsTransfer(row, seed) ??
+    logsolveTransfer(row, seed) ??
+    semilogTransfer(row, seed) ??
     tangentTransfer(row, seed);
   if (!task) throw new Error("Unknown transfer question");
   return task;
@@ -203,6 +219,7 @@ export function transferReview(
   return {
     title: skill.title,
     row: skill.row,
+    ...(question.semiLog ? { semiLog: question.semiLog } : {}),
     ...(question.curve ? { curve: question.curve } : {}),
     missed: missedParts(saved),
     attempt,
@@ -217,12 +234,13 @@ export function transferReview(
 }
 
 export function studentTask({ skill, attempt, last }: State): TransferTask {
-  const { prompt, points, curve, parts } = transferTask(skill.row, attempt);
+  const { prompt, points, curve, semiLog, parts } = transferTask(skill.row, attempt);
   return {
     ...skill,
     attempt,
     prompt,
     ...(points ? { points } : {}),
+    ...(semiLog ? { semiLog } : {}),
     ...(curve ? { curve } : {}),
     parts: parts.map(({ id, label, choices }) => ({ id, label, ...(choices ? { choices } : {}) })),
     last: last ? result(last) : null,

@@ -506,3 +506,31 @@ it("shows the teacher the submitted line segments and the coordinates in order",
   expect(graph.closest("figure")).toHaveTextContent("(-3, -2), (-1, 5), (4, 0)");
   expect(graph.querySelectorAll("circle")).toHaveLength(3);
 });
+
+it("shows a teacher the original semi-log observations and scale", () => {
+  const result = cart(1, 10, []);
+  show([
+    {
+      ...result,
+      transferReview: {
+        ...result.transferReview!,
+        row: 908,
+        semiLog: {
+          logBase: 2,
+          xLabel: "Input",
+          yLabel: "Output",
+          points: [
+            [0, 16],
+            [2, 8],
+            [4, 4],
+            [6, 2],
+            [8, 1],
+          ],
+        },
+      },
+    },
+  ]);
+  const graph = screen.getByRole("img", { name: /Output.*Input/ });
+  expect(graph).toHaveAccessibleName(/\(0, 16\).*\(8, 1\)/);
+  expect(graph.querySelectorAll("circle")).toHaveLength(5);
+});

@@ -1,4 +1,6 @@
+import type { SemiLogData } from "@math-platform/app-shell/components";
 export type TransferQuestion = {
+  semiLog?: SemiLogData;
   prompt: string;
   points?: [number, number][];
   curve?: { coefficients: number[]; min: number; max: number; tails: boolean };
@@ -18,7 +20,7 @@ export type TransferResult = {
   feedback: string;
   attempt: number;
 };
-export type TransferTask = Pick<TransferQuestion, "prompt" | "points" | "curve"> & {
+export type TransferTask = Pick<TransferQuestion, "prompt" | "points" | "curve" | "semiLog"> & {
   parts: Pick<TransferQuestion["parts"][number], "id" | "label" | "choices">[];
   row: number;
   nodeId: string;
@@ -28,7 +30,7 @@ export type TransferTask = Pick<TransferQuestion, "prompt" | "points" | "curve">
   last: TransferResult | null;
 };
 
-export type TransferReview = Pick<TransferQuestion, "points" | "curve"> & {
+export type TransferReview = Pick<TransferQuestion, "points" | "curve" | "semiLog"> & {
   row: number;
   missed: string[];
   title: string;

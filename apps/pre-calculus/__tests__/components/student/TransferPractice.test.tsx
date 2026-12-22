@@ -149,3 +149,30 @@ it("offers distinct checks without marking an earlier skill incorrect or recordi
   );
   expect(screen.queryByRole("region", { name: "Earlier steps to check" })).toBeNull();
 });
+
+it("spaces equal output factors equally and labels the original observations", () => {
+  const semiLog = {
+    logBase: 10,
+    xLabel: "Time",
+    yLabel: "Mass",
+    points: [
+      [0, 1],
+      [1, 10],
+      [2, 100],
+      [3, 1000],
+      [4, 10000],
+    ],
+  };
+  render(
+    <TransferPractice task={{ ...task, points: undefined, semiLog, row: 908, topic: "2.15" }} />,
+  );
+  const plot = screen.getByRole("img", { name: /Mass.*Time/ });
+  const dots = Array.from(plot.querySelectorAll("circle"), (p) => Number(p.getAttribute("cy")));
+  expect(dots).toHaveLength(5);
+  const step = dots[0] - dots[1];
+  expect(step).toBeGreaterThan(0);
+  for (let i = 1; i < dots.length; i++) expect(dots[i - 1] - dots[i]).toBeCloseTo(step);
+  expect(plot).toHaveAccessibleName(/\(2, 100\)/);
+  expect(plot).toHaveTextContent("10000");
+  expect(plot.querySelector("polyline")).toBeNull();
+});

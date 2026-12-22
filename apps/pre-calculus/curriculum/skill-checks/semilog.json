@@ -1,0 +1,123 @@
+{
+  "math.us-hs.skill.assess-exponential-fit-from-a-semi-log-plot": {
+    "title": "Check an exponential model on a semi-log plot",
+    "lesson": "Topic 2.15",
+    "row": 908,
+    "criteria": "Check both scales and the ratios over equal input steps. Ask for an exact fit across the whole interval. Check construction separately.",
+    "check": "Read the labels 1, 10 and 100. One step multiplies by 10.",
+    "help": "Use Topic 2.3 to compare successive factors. Check the direction and spacing of the points in Topic 2.15.",
+    "entry": {
+      "prompt": "Does a model y = a·b^x with a > 0, b > 0 and b ≠ 1 fit all five points? Give the original output at x = 4. Compare the vertical steps and give the factor per input unit.",
+      "graph": {
+        "xLabel": "Input x",
+        "yLabel": "Output y",
+        "logBase": 4,
+        "points": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            16
+          ],
+          [
+            6,
+            64
+          ],
+          [
+            8,
+            256
+          ]
+        ]
+      },
+      "solution": "Yes. At 4 the output is 16. Each two-unit step moves up one mark and multiplies the output by 4. The unit factor is √4 = 2."
+    },
+    "return": {
+      "prompt": "Can one exponential growth model fit these observations exactly? Compare the first and last output ratios. Explain what a ruler placed through the first two points would miss.",
+      "graph": {
+        "xLabel": "Hours",
+        "yLabel": "Reading",
+        "logBase": 2,
+        "points": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            4,
+            32
+          ]
+        ]
+      },
+      "solution": "No. The first ratio is 2. The last ratio is 4. The line through the first two points reaches 16 after four hours. The actual value is 32, one mark higher."
+    },
+    "confirmation": {
+      "prompt": "Does an exponential decay model fit all five observations? Justify the shape and find the factor per day. Explain why you cannot add a point with a mass of zero.",
+      "graph": {
+        "xLabel": "Days",
+        "yLabel": "Mass in grams",
+        "logBase": 10,
+        "points": [
+          [
+            0,
+            10000
+          ],
+          [
+            1,
+            1000
+          ],
+          [
+            2,
+            100
+          ],
+          [
+            3,
+            10
+          ],
+          [
+            4,
+            1
+          ]
+        ]
+      },
+      "solution": "Yes. The points lie on a falling line. Each day the mass decreases by a factor of 0.1. Zero has no real logarithm."
+    }
+  },
+  "math.us-hs.skill.use-semi-log-plots-to-linearize-exponential-data": {
+    "title": "Construct a line from exponential data",
+    "lesson": "Topic 2.15",
+    "row": 909,
+    "criteria": "Require a labeled plot of transformed points and both equations. Check the slope per input unit. Verify the original scale at another point.",
+    "check": "The logarithm of 8 with base 2 is 3. Use 2³ = 8 to convert back.",
+    "help": "Use Integrated Math 1 Lesson 4.2 for the slope. Use Topic 2.9 to undo each logarithm.",
+    "entry": {
+      "prompt": "A model passes through (1, 6), (3, 24) and (5, 96). Plot z = log₂(y) against x. Give the exact line and the exponential rule. Verify the middle observation.",
+      "solution": "Plot heights log₂(6), log₂(24) and log₂(96). The slope is log₂(4)/2 = 1. The intercept is log₂(6) − 1 = log₂(3). Use z = x + log₂(3) and y = 3·2^x. At x = 3 the output is 24."
+    },
+    "return": {
+      "prompt": "The observations are (2, 64), (4, 16) and (6, 4). Plot z = log₄(y) against x. Find the line and the original rule. Predict y at x = 5.",
+      "solution": "Plot (2, 3), (4, 2) and (6, 1). The slope is −1/2 and the intercept is 4. Use z = 4 − x/2. The rule is y = 256(1/2)^x. At x = 5 the value is 8."
+    },
+    "confirmation": {
+      "prompt": "At times 2, 4 and 6 hours a meter reads 5, 50 and 500 watts. Plot the base-10 logarithm of power against time. Write both models and predict the reading after five hours. Explain the unit factor.",
+      "solution": "Plot heights log(5), log(5) + 1 and log(5) + 2. Use z = 0.5t + log(5) − 1. Thus P(t) = 0.5(√10)^t. Two hours give a factor of 10, so one hour gives √10. At hour 5 the prediction is 50√10 watts."
+    }
+  }
+}

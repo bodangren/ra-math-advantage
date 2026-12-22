@@ -1,0 +1,62 @@
+{
+  "math.us-hs.skill.compute-and-analyze-function-compositions": {
+    "title": "Construct both compositions and check their domains",
+    "lesson": "Topic 2.7",
+    "row": 899,
+    "criteria": "Check the order, intermediate output and final value separately. Require both composite rules and restrictions. Ask for an input where each restriction matters.",
+    "check": "Ask which input reaches f in f(g(3)) when g(x) = 2x − 1. The value is g(3) = 5.",
+    "help": "Use Integrated Math 2 Lesson 12.9. Check the inner domain first. Compare its output with the outer domain. Substitute the whole inner rule.",
+    "entry": {
+      "prompt": "Let f(x) = x² − 2 for x ≥ 0 and g(x) = 3 − x on the real line. Write both composite rules and their domains. Evaluate each at 2 and at 5 when possible. Explain each rejection.",
+      "solution": "For f(g(x)), require 3 − x ≥ 0. Use (3 − x)² − 2 = x² − 6x + 7 for x ≤ 3. At 2 the result is −1. At 5 the intermediate value −2 is outside the domain of f. For g(f(x)), use 3 − (x² − 2) = 5 − x² for x ≥ 0. The results are 1 and −20."
+    },
+    "return": {
+      "prompt": "Let u(x) = √(x + 2) and v(x) = 2x − 6 on their natural real domains. Write both composite rules with their domains. Evaluate both at 7. Find v(u(v(7))).",
+      "solution": "Use u(v(x)) = √(2x − 4) for x ≥ 2 and v(u(x)) = 2√(x + 2) − 6 for x ≥ −2. At 7 the results are √10 and 0. Apply v to √10 to obtain 2√10 − 6 for the three-step composition."
+    },
+    "confirmation": {
+      "prompt": "Two tables give all ordered pairs. Function A has (1, 3), (2, 1) and (3, 4). Function B has (1, 2), (2, 3) and (4, 1). Make a table for each composition. Explain why one order has fewer inputs. Evaluate B(A(B(1))).",
+      "solution": "For A ∘ B, the pairs are (1, 1), (2, 4) and (4, 3). Each output of B is an input of A. For B ∘ A, the pairs are (2, 2) and (3, 1). The input 1 fails because A(1) = 3 and B has no input 3. For B(A(B(1))), the successive values are 2, 1 and 2."
+    }
+  },
+  "math.us-hs.skill.decompose-a-function-into-a-composition": {
+    "title": "Decompose a rule and verify each reconstruction",
+    "lesson": "Topic 2.7",
+    "row": 900,
+    "criteria": "Accept any two distinct decompositions that satisfy the stated conditions. Check each by substitution. Require the original domain after composition.",
+    "check": "If H(x) = (3x + 5)³ and G(x) = 3x + 5, ask for an outer rule. F(u) = u³ gives F(G(x)) = H(x).",
+    "help": "Use Integrated Math 1 Lesson 3.2. Replace the inner expression by one variable. Reverse the replacement to verify the composite.",
+    "entry": {
+      "prompt": "Give two decompositions of H(x) = 45/(3x − 12)² + 7 as F(G(x)). Use G(x) = x − 4 first. For the second use a different nonidentity inner rule. Verify both and state the domain.",
+      "solution": "Use G(x) = x − 4 and F(u) = 5/u² + 7. Since (3x − 12)² = 9(x − 4)², substitution gives the original rule. Alternatively use G(x) = 3x − 12 and F(u) = 45/u² + 7. Both compositions require x ≠ 4."
+    },
+    "return": {
+      "prompt": "Write H(x) = 2√(7 − x) + 1 as a composition in two ways. Use a linear inner rule first and a square root as the inner rule second. Verify both rules and find the domain.",
+      "solution": "Use G(x) = 7 − x and F(u) = 2√u + 1. The outer input must be nonnegative. Alternatively use G(x) = √(7 − x) and F(u) = 2u + 1. Now the inner rule requires 7 − x ≥ 0. Substitution gives 2√(7 − x) + 1 for x ≤ 7 in both cases."
+    },
+    "confirmation": {
+      "prompt": "Let H(x) = (x² + 2x)³ − 4. Give two decompositions with different nonlinear inner functions. Check both by substitution. Explain why shifting the input by 1 changes the form of the outer rule.",
+      "solution": "Use G(x) = x² + 2x and F(u) = u³ − 4. The composite is (x² + 2x)³ − 4. Another choice is G(x) = (x + 1)² and F(u) = (u − 1)³ − 4. Expanding (x + 1)² adds 1 to x² + 2x. Subtract that 1 before cubing to recover H. Both domains are all real numbers."
+    }
+  },
+  "math.us-hs.skill.find-and-verify-inverse-functions": {
+    "title": "Find an inverse on a restricted domain and verify it",
+    "lesson": "Topic 2.8",
+    "row": 901,
+    "criteria": "Check the rule, domain and range. Require a graph with matching scales and a reflected point. Check both identities on their respective domains. A single point cannot establish either identity.",
+    "check": "Given f(5) = −3 for an invertible function, ask for the corresponding inverse point. The point is (−3, 5).",
+    "help": "Use Integrated Math 1 Lesson 5.6 for reflection. Use Integrated Math 3 Lesson 4.2 to verify that both compositions return their inputs.",
+    "entry": {
+      "prompt": "Let f(x) = (x − 2)² − 3 on x ≥ 2. Find the inverse, its domain and range. Prove both composition identities. Draw both graphs on the same axes with y = x. Mark the image of (5, 6).",
+      "solution": "Use G(t) = 2 + √(t + 3) for t ≥ −3. The range is [2, ∞). The branch must give outputs at least 2. For x ≥ 2, G(f(x)) = 2 + |x − 2| = x. For t ≥ −3, f(G(t)) = t + 3 − 3 = t. Reflect the right branch across y = x. The vertex becomes (−3, 2) and (5, 6) becomes (6, 5)."
+    },
+    "return": {
+      "prompt": "Let f(x) = (x + 1)² + 4 for x ≤ −1. A student proposes G(t) = −1 + √(t − 4). Test G(f(−4)). Correct G and verify both compositions. Give the inverse domain and range. Sketch both graphs and label a reflected pair.",
+      "solution": "The proposed rule gives G(13) = 2. This fails to return −4. Use G(t) = −1 − √(t − 4) for t ≥ 4 with range (−∞, −1]. For x ≤ −1, G(f(x)) = −1 − |x + 1| = x. For t ≥ 4, f(G(t)) = t − 4 + 4 = t. Reflect the left branch across y = x. The pair (−4, 13) becomes (13, −4)."
+    },
+    "confirmation": {
+      "prompt": "Let f(x) = (2x + 1)/(x − 3). Find its inverse and all restrictions. Verify both identities. Graph both rules with y = x. Mark the asymptotes and one reflected point. Explain why neither graph crosses its horizontal asymptote.",
+      "solution": "Write f(x) = 2 + 7/(x − 3) for x ≠ 3. Solve for x to obtain G(t) = 3 + 7/(t − 2) for t ≠ 2. The inverse range excludes 3. For x ≠ 3, G(f(x)) = 3 + 7/(7/(x − 3)) = x. For t ≠ 2, f(G(t)) = 2 + 7/(7/(t − 2)) = t. Reflect across y = x. The asymptotes x = 3 and y = 2 become y = 3 and x = 2. The point (4, 9) becomes (9, 4). Neither fraction with numerator 7 can be zero."
+    }
+  }
+}

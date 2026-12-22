@@ -1,5 +1,6 @@
 "use client";
 
+import { SemiLogGraph } from "@math-platform/app-shell/components";
 import { SegmentGraph } from "../course/SegmentGraph";
 import { LessonCheckPanel } from "@math-platform/lesson-renderer/components";
 import { recoveryChecks } from "@/lib/practice/transfer-recovery";
@@ -99,6 +100,7 @@ export function TransferPractice({ task, children }: { task: TransferTask; child
       {task.attempt > 12 && <p>This question repeats an earlier question. Use it for review.</p>}
       <p>{task.prompt}</p>
       {children}
+      {task.semiLog && <SemiLogGraph graph={task.semiLog} />}
       {task.points && <SegmentGraph points={task.points} />}
       {task.parts.some((p) => !p.choices) && <p>Enter exact numbers or fractions. Omit units.</p>}
       <form className="space-y-5" onSubmit={submit}>

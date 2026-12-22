@@ -16,6 +16,10 @@ import tails from "@/curriculum/skill-checks/tails.json";
 import sequences from "@/curriculum/skill-checks/sequences.json";
 import exponents from "@/curriculum/skill-checks/exponents.json";
 import fit from "@/curriculum/skill-checks/fit.json";
+import composition from "@/curriculum/skill-checks/composition.json";
+import logarithms from "@/curriculum/skill-checks/logarithms.json";
+import logsolve from "@/curriculum/skill-checks/logsolve.json";
+import semilog from "@/curriculum/skill-checks/semilog.json";
 import items from "@/curriculum/assessment-forms.json";
 
 const auth = vi.hoisted(() => vi.fn());
@@ -69,11 +73,11 @@ it("lists each skill once and keeps the questions out of the schedule", async ()
   render(await page());
   const list = within(screen.getByRole("region", { name: "Written skill checks" }));
   const links = list.getAllByRole("link");
-  expect(links).toHaveLength(58);
+  expect(links).toHaveLength(72);
   const topics = links.map((link) => link.textContent?.split(" · ")[0]);
   expect([...new Set(topics)]).toEqual([
     ...Array.from({ length: 14 }, (_, i) => "Topic 1." + (i + 1)),
-    ...Array.from({ length: 6 }, (_, i) => "Topic 2." + (i + 1)),
+    ...Array.from({ length: 15 }, (_, i) => "Topic 2." + (i + 1)),
     "Topic 3.8",
   ]);
   expect(screen.getAllByRole("link", { name: /Retake for Block/ })).toHaveLength(17);
@@ -119,6 +123,20 @@ it("lists each skill once and keeps the questions out of the schedule", async ()
     897,
     898,
     963,
+    899,
+    900,
+    901,
+    805,
+    902,
+    903,
+    801,
+    803,
+    904,
+    905,
+    906,
+    907,
+    908,
+    909,
   ])
     expect(
       list.getByRole("link", { name: new RegExp("Skill row " + row + "\\b") }),
@@ -156,6 +174,10 @@ const tasks = {
   ...sequences,
   ...exponents,
   ...fit,
+  ...composition,
+  ...logarithms,
+  ...logsolve,
+  ...semilog,
 };
 const stages = ["entry", "return", "confirmation"] as const;
 
@@ -174,6 +196,10 @@ it("covers all dashboard nodes with separate tasks and leaves the test questions
       ...Object.keys(sequences),
       ...Object.keys(exponents),
       ...Object.keys(fit),
+      ...Object.keys(composition),
+      ...Object.keys(logarithms),
+      ...Object.keys(logsolve),
+      ...Object.keys(semilog),
     ].sort(),
   );
   const prompts = new Set(

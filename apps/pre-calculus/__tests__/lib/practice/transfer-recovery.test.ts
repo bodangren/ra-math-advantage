@@ -17,6 +17,10 @@ import tails from "@/curriculum/skill-checks/tails.json";
 import sequences from "@/curriculum/skill-checks/sequences.json";
 import exponents from "@/curriculum/skill-checks/exponents.json";
 import fit from "@/curriculum/skill-checks/fit.json";
+import composition from "@/curriculum/skill-checks/composition.json";
+import logarithms from "@/curriculum/skill-checks/logarithms.json";
+import logsolve from "@/curriculum/skill-checks/logsolve.json";
+import semilog from "@/curriculum/skill-checks/semilog.json";
 it("routes all scored parts to a specific earlier step, retry and return with one copy per operation", () => {
   let count = 0;
   const returns = new Set<string>();
@@ -35,6 +39,10 @@ it("routes all scored parts to a specific earlier step, retry and return with on
     ...sequences,
     ...exponents,
     ...fit,
+    ...composition,
+    ...logarithms,
+    ...logsolve,
+    ...semilog,
   })) {
     for (let seed = 0; seed < 12; seed++) {
       const q = transferTask(row, seed + 1);
@@ -79,8 +87,8 @@ it("routes all scored parts to a specific earlier step, retry and return with on
       expect(recoveryChecks(row, ["unrelated"])).toEqual([]);
     }
   }
-  expect(count).toBe(2964);
-  expect(returns.size).toBe(152);
+  expect(count).toBe(3792);
+  expect(returns.size).toBe(196);
 });
 it("uses separate checks for a missed conjugate, a product, and the total degree", () => {
   expect(recoveryChecks(870, ["imaginary", "constant", "degree"])).toHaveLength(3);
@@ -100,7 +108,7 @@ it("matches the teacher report to every scored part and its actual earlier quest
     apOperations: Record<string, { earlierLesson: string; step: unknown; skill: number | null }>;
     skills: { "All lessons and evidence status": string }[];
   };
-  expect(Object.keys(report.apPractice)).toHaveLength(58);
+  expect(Object.keys(report.apPractice)).toHaveLength(72);
   // This step supplies the rate. It only checks its interpretation in context.
   for (const [row, part, skill] of [
     [860, "velocity", 745],
@@ -273,6 +281,75 @@ it("matches the teacher report to every scored part and its actual earlier quest
     [963, "first", 720],
     [963, "base", 290],
     [963, "middle", 32],
+    [899, "forward", 780],
+    [899, "reverse", 780],
+    [899, "middle", 692],
+    [899, "constant", 31],
+    [899, "domain", 722],
+    [900, "shift", 955],
+    [900, "scale", 692],
+    [900, "outside", 31],
+    [900, "excluded", 992],
+    [900, "check", 780],
+    [901, "branch", 706],
+    [901, "domain", 160],
+    [901, "vertex", 157],
+    [901, "value", 706],
+    [901, "verify", 782],
+    [805, "power", 800],
+    [805, "log", 800],
+    [805, "reciprocal", 673],
+    [805, "root", 675],
+    [805, "calculator", 805],
+    [902, "reflection", 157],
+    [902, "point", 157],
+    [902, "anchor", 157],
+    [902, "asymptote", 270],
+    [902, "domain", 160],
+    [903, "output", 155],
+    [903, "input", 155],
+    [903, "rule", 800],
+    [903, "check", 805],
+    [801, "boundary", 801],
+    [801, "range", 160],
+    [801, "direction", 801],
+    [801, "curve", 854],
+    [801, "near", 801],
+    [801, "far", 801],
+    [803, "power", 670],
+    [803, "denominator", 803],
+    [803, "product", 803],
+    [803, "domain", 803],
+    [803, "base", 803],
+    [904, "inverseF", 800],
+    [904, "domain", 160],
+    [904, "inverseG", 800],
+    [904, "range", 160],
+    [905, "power", 684],
+    [905, "exact", 807],
+    [905, "boundary", 801],
+    [905, "product", 803],
+    [905, "solution", 802],
+    [906, "threshold", 684],
+    [906, "exponential", 795],
+    [906, "boundary", 801],
+    [906, "endpoint", 805],
+    [906, "logarithmic", 906],
+    [907, "rate", 803],
+    [907, "initial", 805],
+    [907, "output", 805],
+    [907, "input", 802],
+    [907, "fitA", 149],
+    [907, "fitB", 149],
+    [908, "tick", 908],
+    [908, "middle", 908],
+    [908, "shape", 121],
+    [908, "fit", 895],
+    [909, "first", 805],
+    [909, "slope", 50],
+    [909, "intercept", 106],
+    [909, "initial", 805],
+    [909, "base", 805],
   ] as const) {
     expect.soft(report.apOperations[report.apPractice[row].parts[part]].skill, part).toBe(skill);
   }
@@ -311,6 +388,10 @@ it("matches the teacher report to every scored part and its actual earlier quest
     ...sequences,
     ...exponents,
     ...fit,
+    ...composition,
+    ...logarithms,
+    ...logsolve,
+    ...semilog,
   })) {
     const task = report.apPractice[row];
     expect(task.title).toBe(title);
