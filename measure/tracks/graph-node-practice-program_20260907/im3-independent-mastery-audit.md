@@ -53,6 +53,10 @@ The [candidate review](./hs-curricular-coherence-review.md#im3-module-6-on-22-de
 
 The 30 examples retain 18 assignments, 11 holds and one withdrawal. Check graph intersections in 6.3-2 and 6.3-6 separately from the algebra. The 6.5 grader now accepts exact logarithmic rates in the later steps. A rate error and a comparison error lead to different questions. The assignment table below records the original credit decisions.
 
+## Corrections on 22 December
+
+The [student correction review](./hs-curricular-coherence-review.md#student-corrections-on-22-december) covers saved Guided and Independent work. The application stores each score. A correction to the same exercise cannot update competency or schedule another review. In the teacher report, check a different independent problem before you confirm mastery. Keep all 84 holds and four withdrawals.
+
 ## Lesson 4.4 credit on 22 December
 
 Use [row 1011](../../../outputs/hs-curriculum-review.html#prerequisites-1011) for the algebraic domain and range in Example 1. Reveal p. 184 and Word exercise 6 do not require a graph. Check graph construction in Example 2. Use [row 638](../../../outputs/hs-curriculum-review.html#shared-638) to check physical restrictions in Example 3. The graph skill remains withdrawn for Example 1.

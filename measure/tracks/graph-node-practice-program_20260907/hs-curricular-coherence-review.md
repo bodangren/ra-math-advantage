@@ -50,9 +50,29 @@ The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) cover
 
 Use the release tracks for deployment. Check sign-in, enrollment, assignments and the teacher gradebook on the school domain. Confirm that an IM3 Lesson 1.1 score survives a reload. Rehearse with 40 test accounts on one network. Verify export and deletion with test records. Get school data terms and Daniel's class approval before real students participate. The local checks below do not establish school readiness.
 
+### Student corrections on 22 December
+
+**Integrated Math 2.** Lesson 8.1 now has two optional checks. Students identify outputs from a table or graph. They also find the domain and range of a square root function. Lesson 8.2 asks students to distinguish counts from continuous quantities. In the local class, the student used both help paths for each check. The two Lesson 8.1 checks refer to IM1 Lessons 3.1 and 6.1. The student tried a different problem after the earlier step. The app did not save those answers or change a checkpoint score.
+
+Keep the notation work in row 636. Lesson 8.1 Examples 6 and 7 support the equation step. They cannot show all four representations in row 637. Keep the wider check in Lesson 8.2. Use row 638 for restrictions that depend on the context.
+
+**Integrated Math 3.** The server accepts equivalent fractions in eight domain and range fields in Lesson 4.4. It checks the variable, direction and endpoint. For example, `x ≥ 8/6` is correct for `x ≥ 4/3`. The open endpoint `x > 8/6` is incorrect.
+
+Students can select **Correct my answers** after a partial score on a current Guided or Independent lesson exercise. The form keeps their answers and plotted points. It asks them to run a required calculation again if necessary. A changed exercise keeps the old score for reading only.
+
+In the local browser, the student reopened Examples 1 and 2, used a hint and completed the earlier check. The student used the keyboard to correct both exercises. Scores changed from 4/5 to 5/5 and from 9/10 to 10/10. Both corrections survived a reload. The teacher saw both attempts for Example 2 in the Common Core export. Example 1 stayed out of the export.
+
+The server keeps each grade. A repeat on the same exercise cannot change automatic competency or schedule another review. The grade export can average both scores. Do not use that average as a mastery decision. In [Student progress](../../../outputs/hs-curriculum-review.html), a period with only corrections cannot enable the mastery option. Check a first attempt on another problem and verify the full standard. Use manual entry for separate teacher evidence.
+
+**AP Precalculus.** The dashboard checks the last 100 submissions across activity types. It can restore the score and feedback for 17 independent skills in Topics 1.1 to 1.6. The Topic 1.1 interval exercise retains its separate record. A tie for the latest time, inconsistent answer data or an unpublished lesson prevents a suggestion. An older error can leave this list. A missing suggestion does not establish mastery.
+
+A student missed the table rate in Topic 1.2. A correct Guided answer left the Independent error open. The student practiced the earlier IM3 Lesson 1.1 step and returned to Topic 1.2. The next correct Independent answer cleared the suggestion. The teacher saw both scores. Reload displayed the same table. Use a different problem to confirm transfer. The app does not save the optional step. Local checks covered both forms of all 17 skills.
+
+**Verification.** All 669 IM2 tests and all 106 report tests passed. The IM3 suite passed 8,526 tests. It skipped two algebra tests and three viewport tests. After the changes for older exercises and calculator reminders, all 292 focused tests passed. The AP rendering test exceeded five seconds twice. Only that test now allows 30 seconds to check all 58 lessons. The AP suite passed 7,767 tests. It skipped one source inventory test. Formatting, lint, type checks, builds and Measure Doctor passed in the isolated copy. The checks used disposable accounts. Keep [school verification](#school-release-on-22-december) open.
+
 ### IM3 error checks on 22 December
 
-The [lesson grader](../../../apps/integrated-math-3/curriculum/lesson-4-4-revised.ts) accepts the tested inequalities, intervals and set notation in Examples 1 and 2. The Guided domain field still requires the simplified bound. A teacher must check answers such as `x ≥ 8/6` for `x ≥ 4/3`. The output field accepts `y=2` and rejects `x=2`. The [student review](../../../apps/integrated-math-3/convex/lib/lesson_review.ts) adds 17 checks across three withdrawn exercises. The existing probability exercise has four. A correct retry does not restore mastery credit.
+The [lesson grader](../../../apps/integrated-math-3/curriculum/lesson-4-4-revised.ts) accepts the tested inequalities, intervals and set notation in Examples 1 and 2. The Guided domain field accepts `x ≥ 8/6` for `x ≥ 4/3`. The output field accepts `y=2` and rejects `x=2`. The [student review](../../../apps/integrated-math-3/convex/lib/lesson_review.ts) adds 17 checks across three withdrawn exercises. The existing probability exercise has four. A correct retry does not restore mastery credit.
 
 | Task | What to check |
 |---|---|
@@ -62,11 +82,11 @@ The [lesson grader](../../../apps/integrated-math-3/curriculum/lesson-4-4-revise
 | 7.4-5 | Check [hole coordinates](../../../outputs/hs-curriculum-review.html#prerequisites-993). Ask for a case with a remaining denominator factor. |
 | 9.3-4 | Check the [motion model](../../../outputs/hs-curriculum-review.html#prerequisites-845). Check how the distance changes after the start. Check the period and graph. Keep the hold. |
 
-For a student who needs help with notation, use IM2 Lesson 8.1, Examples 6 and 7. The graph places row 636 there. Check the earlier examples before moving the broader row 637 from Lesson 8.2. For regression, check the fit on all observations. Substitution into a known rule cannot verify that operation.
+For a student who needs help with notation, use IM2 Lesson 8.1, Examples 6 and 7. The graph places row 636 there. Keep row 637 in Lesson 8.2. The two earlier examples cover only part of this skill. For regression, check the fit on all observations. Substitution into a known rule cannot verify that operation.
 
 **Coverage.** Seven optional links bring the total to 280. The 130 prerequisites stay the same. A partial score can open a worksheet on 90 of the 201 assigned exercises. These cover 49 target skills. For the other exercises, check the marked field and use the lesson question. A missed step suggests a question. It does not prove that an earlier skill is weak.
 
-**Local verification.** The signed-in test student corrected four errors. The teacher saw 9/10 with the domain error and 10/10 on the retry. The export omitted the three withdrawn exercises before and after correction. The report opened row 1011 at widths of 390 and 1,280 pixels. The IM3 tests passed 8,501 checks. Two algebraic equivalence tests and three viewport tests did not run. The graph passed 75 tests. The decisions for 1,010 prior skills stayed the same with empty and full evidence and after success and failure.
+**Local verification.** The first local check submitted four corrections through the signed-in application interface. It did not test the student correction button. The teacher saw 9/10 with the domain error and 10/10 on the retry. The export omitted the three withdrawn exercises before and after correction. The report opened row 1011 at widths of 390 and 1,280 pixels. The IM3 tests passed 8,501 checks. Two algebraic equivalence tests and three viewport tests did not run. The graph passed 75 tests. The decisions for 1,010 prior skills stayed the same with empty and full evidence and after success and failure.
 
 The [report tests](./hs-report.test.mjs) caught a duplicate F-TF.B.5 entry. Lessons 9.3 and 9.4 use the same modeling skill. Both placements now refer to one course record in the standards and MAP Growth views. All 106 checks passed after correction. Formatting, lint, type checks, builds and Measure Doctor passed in the isolated copy. All 53 student copies in the print check fit on one A4 page each. The print view hid the teacher keys.
 
@@ -262,16 +282,16 @@ For example, an Integrated Math 3 student can solve a quadratic by completing th
 | Course | Lessons or topics with these checks | Fresh target problems |
 |---|---:|---:|
 | Integrated Math 1 | 36 | 61 |
-| Integrated Math 2 | 15 | 23 |
+| Integrated Math 2 | 17 | 26 |
 | Integrated Math 3 | 18 | 25 |
 | Advanced Placement Precalculus | 19 | 33 |
-| Total | 88 | 142 |
+| Total | 90 | 145 |
 
-Of the 142 checks, 49 name a prior course for the usual earlier step. A particular error can lead to another operation in the same lesson. These counts describe practice questions. They do not count distinct graph links.
+Of the 145 checks, 51 name a prior course for the usual earlier step. A particular error can lead to another operation in the same lesson. These counts describe practice questions. They do not count distinct graph links.
 
 **Limits.** The review is temporary. Show it to the teacher before reloading or leaving. The app does not send these answers to the teacher or add them to the gradebook. This change covers the optional lesson questions. Separate AP written recommendations and scored skill checks retain their own questions. These checks cannot approve a draft prerequisite, unlock a lesson or transfer credit.
 
-**Local verification.** In the four built apps, signed-in students tried all 142 checks. The browser checked the missed target, the earlier step, a retry, the fresh target, the temporary review and the link back to the lesson. The browser detected no answer submissions from these checks. The IM2 teacher saw no new answers. Lesson 9.5 also passed four separate checks for direct success, a repeated error, a different error and a requested step. A reload cleared the review. The first AP run reached a local database time limit. The full rerun passed with less concurrent work. This does not establish school capacity.
+**Local verification.** In the four built apps, signed-in students tried the first 142 checks. The [student correction review](#student-corrections-on-22-december) covers the three additional IM2 checks. The browser checked the missed target, the earlier step, a retry, the fresh target, the temporary review and the link back to the lesson. The browser detected no answer submissions from these checks. The IM2 teacher saw no new answers. Lesson 9.5 also passed four separate checks for direct success, a repeated error, a different error and a requested step. A reload cleared the review. The first AP run reached a local database time limit. The full rerun passed with less concurrent work. This does not establish school capacity.
 
 All 36 rendering tests passed. They covered all lines in the practice panel. The full IM1 and IM2 suites passed 861 and 663 tests. The selected IM3 and AP suites passed 66 and 190 tests. Formatting, lint, type checks, builds and Measure Doctor passed in the isolated copy. Check the school editions and both account roles before classroom use.
 
