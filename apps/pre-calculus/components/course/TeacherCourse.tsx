@@ -330,9 +330,12 @@ function currentTransferMiss(s: PracticeAttempt, submissions: PracticeAttempt[])
 
 function PracticeResults({ student }: { student: Student }) {
   const { submissions } = student;
-  const reviews = new Map<PracticeAttempt, { node: string; check?: LessonCheck }>();
+  const reviews = new Map<
+    PracticeAttempt,
+    { node: string; check?: LessonCheck; earlier?: (typeof dashboardChecks)[number][4] }
+  >();
   let degreeResult: PracticeAttempt | undefined;
-  for (const [node, max, topic, index] of dashboardChecks) {
+  for (const [node, max, topic, index, earlier] of dashboardChecks) {
     const check = lessonChecks[topic][index];
     const attempts = submissions.filter(
       (s) =>
@@ -353,7 +356,7 @@ function PracticeResults({ student }: { student: Student }) {
           )
         : latest;
     const selected = result ?? latest;
-    reviews.set(selected, { node, check: selected.score === max ? undefined : check });
+    reviews.set(selected, selected.score === max ? { node } : { node, check, earlier });
   }
   return (
     <ul>
@@ -436,6 +439,19 @@ function PracticeResults({ student }: { student: Student }) {
               </p>
             )}
             {written?.check && <PracticeReview check={written.check} />}
+            {written?.earlier && (
+              <p className="my-2">
+                <Link
+                  href={"/teacher/assessments?standard=" + written.earlier.row}
+                  prefetch={false}
+                  className="underline"
+                >
+                  Check the earlier skill · {written.earlier.title}
+                </Link>{" "}
+                Use separate written work. This score gives no automatic credit for the earlier
+                skill.
+              </p>
+            )}
             {written && (
               <Link
                 href={"/teacher/assessments?skill=" + written.node}

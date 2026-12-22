@@ -391,6 +391,46 @@ it("routes a missed Independent score and a later successful score to their exac
   expect(links[1].closest("li")).toHaveTextContent("Feedback 30");
 });
 
+it.each([
+  [PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_NODE_ID, 1, 859],
+  [PRECALCULUS_TOPIC_14_POLYNOMIAL_END_BEHAVIOR_NODE_ID, 2, 868],
+  [degree, 1, 776],
+] as const)("offers a separate written check for the current miss on %s", (node, max, row) => {
+  show(
+    [
+      attempt(node, 1, 0, max),
+      attempt(node, 2, max - 1, max, "independent_practice"),
+      attempt(node, 3, max, max),
+    ],
+    [attempt(node, 4, max - 1, max)],
+  );
+  const checks = screen.getAllByRole("link", { name: /Check the earlier skill/ });
+  expect(checks).toHaveLength(2);
+  for (const [i, link] of checks.entries()) {
+    const item = link.closest("li")!;
+    expect(item).toHaveTextContent(i === 0 ? "Feedback 2" : "Feedback 4");
+    expect(link).toHaveAttribute("href", "/teacher/assessments?standard=" + row);
+    expect(item).toHaveTextContent(/no automatic credit/i);
+    expect(
+      within(item).getByRole("link", { name: "Open written checks for this skill" }),
+    ).toHaveAttribute("href", "/teacher/assessments?skill=" + node);
+  }
+});
+
+it("omits prerequisite worksheets after correction and for ambiguous or unrelated results", () => {
+  const miss = attempt(degree, 1, 0, 1, "independent_practice");
+  show(
+    [miss, attempt(degree, 2, 1, 1, "independent_practice")],
+    [miss, attempt(degree, 2, 0, 2)],
+    [miss, attempt(degree, 1, 1, 1)],
+    [miss, attempt(degree, Number.NaN, 0, 1)],
+    [attempt(degree, 3, undefined, 1)],
+    [attempt(degree, 4, 0, 1, "worked_example")],
+    [attempt(table, 5, 0, 1), attempt(ends, 6, 11, 12)],
+  );
+  expect(screen.queryByRole("link", { name: /Check the earlier skill/ })).toBeNull();
+});
+
 it("isolates the second problem family and gives teachers the exact missed step", () => {
   const submission = {
     ...attempt(table, 100, 1, 2, "transfer.v1"),
