@@ -44,6 +44,27 @@ In **Objectives**, check the following work before awarding credit.
 
 **Grading in January.** The server scores supported answers. Teachers use rubrics for work that requires judgment. The [artificial intelligence (AI) grading plan](../../archive/openrouter-sdk-ai-layer_20261114/spec.md#follow-up-work) requires a later evaluation with real work that teachers have scored. No AI score changes student mastery in these four courses.
 
+### IM3 checks from scored work on 22 December
+
+**Start with the student's work.** A missed part suggests a question. It does not prove that the student lacks a skill. Keep the evidence for correct parts.
+
+1. Open the student's IM3 competency history. Select **Copy Common Core evidence**. Check the page and strand filter. Include older pages if you need them.
+2. Open **Student progress** in the [teacher report](../../../outputs/hs-curriculum-review.html). Select **Review IM3 work**. Set the dates. Paste work from one student. Select **Review pasted evidence**.
+3. Check the latest attempt for each task in the current period. Ask the question before you open its key. For example, a student can name a sampling method correctly and still miss a source of bias. Use IM1 Lesson 9.3 to check which population the sample represents.
+4. Give help only where the student needs it. Return to a different problem that requires the same operation. A later full score in the period clears the suggestion for that task. The report does not change scores, transfer credit or award mastery.
+
+**Evidence format.** The [export](../../../apps/integrated-math-3/components/teacher/StudentCompetencyDetailGrid.tsx) keeps the nine fields for each standard. For a partial or zero score, it can add a tenth field with check codes. The codes identify checks for parts that the server marked incorrect. The export excludes names and student responses. Keep the rows private. The report accepts older rows. If a row has no codes, inspect the work before you select a question.
+
+**Coverage.** The 201 assigned tasks have 1,636 scored parts. Some parts share a question. The report has 1,528 combinations of tasks and checks. Of the 201 tasks, 199 have at least one check that links to an earlier lesson. Of these, 190 have a check in IM1 or IM2. The links cover 113 lessons. IM3 Lesson 8.4 Example 5 introduces the empirical rule. Lesson 9.7 Example 3 checks the principal angle. Both use the current lesson.
+
+**Which questions have a lesson link?** The report links 625 checks to IM1, 396 to IM2 and 232 to earlier IM3 lessons. It keeps 212 checks on the current step. The other 63 checks cover entry skills. A task can have more than one type of check. Separate worksheets cover 56 assignments. Keep 84 other tasks on hold for mastery. Keep four tasks withdrawn.
+
+**Question review.** A review of 256 written question pairs found 26 that needed changes. In 17 pairs, the practice question gave away part of the return answer. Nine other pairs needed clearer conditions or boundaries. For example, Lesson 4.4 Example 4 now includes the solid vertical ray at x = 1 for y ≤ −2.
+
+**Verification.** The [IM3 test](../../../apps/integrated-math-3/__tests__/convex/independent-step-check.test.ts) compared the report with the teacher review for each missed part. The [report tests](./hs-report.test.mjs) checked the questions, keys and links. Each linked IM3 lesson precedes the task. The report passed all 84 tests. IM3 passed 8,332 tests. Five tests did not run. Formatting, lint, type checks, builds and Measure Doctor passed in the isolated copy.
+
+**Local use only.** A student and a teacher signed in to a temporary class. The teacher copied the evidence into the report. The report showed three checks for two assignments. It opened IM1 Lesson 9.3. The scores stayed at 2 of 5 and 4 of 5. Verify this process with school accounts before release. These tests did not use school results.
+
 ### Optional skill checks on 22 December
 
 The [teacher report](../../../outputs/hs-curriculum-review.html) now covers all 197 optional skill links in candidate `e6fc821`. The graph marks 185 as drafts and 12 as reviewed. The skills on 82 links first occur in different courses. On 15 links, the suggested skill first occurs later in the sequence. The report flags these links. Check a later skill only when it appears in the student’s work. Do not infer a gap from a lesson that the student has yet to take.
@@ -166,7 +187,7 @@ The [lesson review](../../../apps/integrated-math-3/convex/lib/lesson_review.ts)
 
 **Use the [shared report](../../../outputs/hs-curriculum-review.html) for placement.** Under **Skills** or **Lessons**, select IM3. Open a matching row. Use the displayed lesson and code on the IM3 teacher dashboard. The report also shows the code when you select a matching prerequisite or shared skill. Teacher directions stay off the printed student worksheet.
 
-The evidence export contains scores and standard links. It omits the missed parts. For example, after a low score on IM3 Lesson 6.1 Example 4, open [skill 904](../../../outputs/hs-curriculum-review.html#prerequisites-904). Check how the student changed between logarithmic and exponential forms. Select 6a only if that step needs further evidence. A later correct attempt removes the suggestion. The report keeps the teacher's mastery decision separate.
+The [evidence export](#im3-checks-from-scored-work-on-22-december) includes scores and standard links. When the server identifies a check for a missed part, the export includes its code. For example, after a low score on IM3 Lesson 6.1 Example 4, open [skill 904](../../../outputs/hs-curriculum-review.html#prerequisites-904). Check how the student changed between logarithmic and exponential forms. Select 6a only if that step needs further evidence. A later correct attempt removes the suggestion. The report keeps the teacher's mastery decision separate.
 
 **Check the transfer of learning.** The [arc question](../../../outputs/hs-curriculum-review.html#shared-589) previously repeated the radius and angle on a scheduled test. It now uses 28 meters and 67.5°. The [composition questions](../../../outputs/hs-curriculum-review.html#shared-780) previously accepted all real inputs in both orders. Now the student must check a restricted linear rule, trace ordered pairs and test the domain of a square root. Keep numerical evaluation in IM2 separate from the full IM3 task.
 
@@ -1828,9 +1849,9 @@ In IM3 Lesson 1.5 Example 8, inspect the first incorrect step in the [server res
 
 If the student misses the radicand, check i² first. If the student gives −1, ask for the largest square factor of 12. Check that √(−12) = 2i√3. A student who can use i may still need help with the square factor. The two [hints](../../../apps/integrated-math-3/lib/activities/lesson-review.ts) address different errors. Neither check updates the grade.
 
-For an IM3 [evidence review](#im3-standards-review-on-20-december), open a link under **Check related skills and shared work**. Each opens a worksheet in a new tab. The link contains only the target row. Choose a possible weakness after you inspect the work. The report uses the latest imported attempt for each task in the current period. It hides the link after a full score. It keeps the teacher decisions in the first tab. Pasted rows omit the incorrect field. The report cannot diagnose an error from a total score.
+For an IM3 [evidence review](#im3-standards-review-on-20-december), open a link under **Check related skills and shared work**. Each opens a lesson or worksheet in a new tab. The link contains only the lesson or skill code. Choose a possible weakness after you inspect the work. The report uses the latest imported attempt for each task in the current period. It hides the link after a full score. It keeps the teacher decisions in the first tab. Older rows can omit the check codes. The report cannot diagnose an error from a total score.
 
-Of the 201 assigned tasks, 56 have a link to a [related skill check](#optional-skill-checks-on-22-december). The worksheets cover 31 assigned target skills. In Lesson 1.5 Example 8, compare the IM2 constant check on row 708 with the IM3 imaginary unit check on row 750. Both lead to row 755. On other worksheets, check the status before use. A draft relationship cannot restrict access or award credit. To print a copy, select **Print student copy**. Use **Show teacher key** after the student responds.
+All 201 assigned tasks support [checks for missed parts](#im3-checks-from-scored-work-on-22-december). Of these, 56 also have a worksheet for a [related skill check](#optional-skill-checks-on-22-december). The worksheets cover 31 assigned target skills. In Lesson 1.5 Example 8, compare the IM2 constant check on row 708 with the IM3 imaginary unit check on row 750. Both lead to row 755. On other worksheets, check the status before use. A draft relationship cannot restrict access or award credit. To print a copy, select **Print student copy**. Use **Show teacher key** after the student responds.
 
 ### Classroom assessments on 20 December
 
