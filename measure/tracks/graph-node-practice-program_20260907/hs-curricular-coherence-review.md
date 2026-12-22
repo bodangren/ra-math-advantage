@@ -105,13 +105,25 @@ Use **Skills** or **Lessons** in the [teacher report](../../../outputs/hs-curric
 |---|---:|---:|---:|---:|
 | IM1 | 522 | 522 | 0 | 22 |
 | IM2 | 231 | 231 | 0 | 4 |
-| IM3 | 177 | 172 | 5 | 0 |
-| AP Precalculus | 81 | 59 | 22 | 9 |
-| Total | 1,011 | 984 | 27 | 35 |
+| IM3 | 177 | 177 | 0 | 0 |
+| AP Precalculus | 81 | 81 | 0 | 9 |
+| Total | 1,011 | 1,011 | 0 | 35 |
 
 Count each skill once by its first lesson. The [course table](#course-entry-and-teacher-decisions-on-23-december) counts a shared skill once per course with a standard link. Of the 1,011 distinct skills, 976 have a direct or component link to Common Core. Keep the other 35 as skill evidence. The last column is part of the total. A skill check alone cannot establish mastery of a broader standard.
 
-The new sets cover 132 IM1 skills and 52 IM2 skills. They replace 159 references and give six operations in combined tasks a separate check. Another 19 sets cover skills without a Common Core link. The bank adds 552 questions with worked keys. It includes plots, constructions, proofs, modeling and calculations. Teachers score this written work.
+**Direct entry without an earlier record.** Teachers can open all 3,033 questions in one report. Five IM3 skills and 22 AP Precalculus skills now have additional sets here. Keep the separate app questions available for a student who has seen a report question. The 81 new questions include 18 graphs. For example, [row 853](../../../outputs/hs-curriculum-review.html#entry-853) separates a negative output from a negative rate. [Row 908](../../../outputs/hs-curriculum-review.html#entry-908) checks the scale before the student decides whether an exponential model fits.
+
+**Example for an AP student with no prior results**
+
+1. Open [the inverse functions task](../../../outputs/hs-curriculum-review.html#entry-904). Give **Direct entry** without help. A missing IM3 score gives no evidence of an error.
+2. Check the conversion, the inverse rule and its domain separately. If the student switched a base and an exponent, select skill 800 under **Worksheet**. Check the first part. A correct conversion can coexist with an incorrect domain.
+3. If the same error occurs again, select **Show teacher key**. Open [a different problem for skill 800](../../../outputs/hs-curriculum-review.html#entry-800) in a new tab. For example, ask the student to identify the exponent in log₄(1/8) = −3/2. The exponent is −3/2. Check both directions. Solving an equation with a common base tests a different operation.
+4. Teach the missing step. Return to the original tab. Select **Return to the target**. Give the new inverse problems without help. Preserve the first result.
+5. Give **Independent confirmation** on another day. Open the teacher key. Resolve any conflict with earlier work. Record the date, the specific skill and the work that remains in the class record. The teacher decides which practice the student may skip. The report does not change grades, placement or standards.
+
+**Local verification at `a139fb233`.** The browser verified three different questions with hidden keys for each skill. It opened all 592 earlier worksheets from the suggested steps, prerequisite checks and component checks. Each new student copy fit at a width of 390 pixels and printed on one A4 page. Print mode hid each key and the decision instructions. The [report suite](./hs-report.test.mjs) passed 124 tests. Nine focused tests passed with the final links. These included the return from IM3 row 800 to AP row 904. All 73 related course tests passed. Formatting, lint, type checks, the package build and Measure Doctor passed in the isolated copy. School access, observation of independent work and the actual teacher decision remain open.
+
+**Earlier work.** The sets at `057e22e33` cover 132 IM1 skills and 52 IM2 skills. They replace 159 references and give six operations in combined tasks a separate check. Another 19 sets cover skills without a Common Core link. The bank adds 552 questions with worked keys. It includes plots, constructions, proofs, modeling and calculations. Teachers score this written work.
 
 **Use an error to choose the next question.**
 
@@ -119,7 +131,7 @@ The new sets cover 132 IM1 skills and 52 IM2 skills. They replace 159 references
 - In [IM2 row 599](../../../outputs/hs-curriculum-review.html#entry-599), inspect the midpoints and perpendicular bisectors separately. Use [IM1 row 445](../../../outputs/hs-curriculum-review.html#entry-445) for a midpoint error. Use [IM1 row 115](../../../outputs/hs-curriculum-review.html#entry-115) if the student used a parallel slope. Return to IM2 for a new triangle.
 - In [IM1 row 384](../../../outputs/hs-curriculum-review.html#entry-384), ask which histogram interval contains the middle values. Check [row 378](../../../outputs/hs-curriculum-review.html#shared-378) if the student misread the bars. Use [row 377](../../../outputs/hs-curriculum-review.html#entry-377) if the student misread the median in the box plot.
 
-**Suggested earlier steps.** The new sets have 341 suggestions for 155 targets. Of these, 58 lead from IM2 to IM1. Across 707 independent and shared sets, 622 targets have 1,279 suggestions. Of these, 1,270 open worksheets and nine refer to IM3 written checks. The report excludes 11 rejected links. These suggestions do not change graph prerequisites or transfer credit.
+**Suggested earlier steps.** The IM1 and IM2 sets at `057e22e33` have 341 suggestions for 155 targets. Of these, 58 lead from IM2 to IM1. Across 734 independent and shared sets, 648 targets now have 1,328 suggestions. All open worksheets. The report omits 14 rejected links from the suggestions. These suggestions do not change graph prerequisites or transfer credit.
 
 **Local verification for `057e22e33`.** The browser checked 984 sets in the report. The other 27 matched the [IM3 checks](../../../apps/integrated-math-3/curriculum/independent-skill-checks.json) and [AP checks](../../../apps/pre-calculus/curriculum/skill-checks). All 3,033 prompts were distinct. The browser verified 461 earlier worksheets and 622 returns and confirmations. Each new student copy fit at 390 pixels and printed on one A4 page with its key hidden. Reviewers checked the mathematics. The [report suite](./hs-report.test.mjs) passed 119 tests. Seven focused tests passed with the final revisions. The four course apps passed 73 related tests. Formatting, lint, type checks, build and the Measure project check passed in the isolated copy. School accounts, live grades and matched MAP results remain unverified.
 
@@ -213,10 +225,10 @@ Open **Student progress** in the [teacher report](../../../outputs/hs-curriculum
 |---|---:|---:|---:|---:|---:|
 | IM1 | 500 | 500 | 0 | 0 | 0 |
 | IM2 | 245 | 245 | 0 | 0 | 0 |
-| IM3 | 231 | 226 | 5 | 0 | 0 |
-| AP Precalculus | 103 | 83 | 20 | 0 | 0 |
+| IM3 | 231 | 231 | 0 | 0 | 0 |
+| AP Precalculus | 103 | 103 | 0 | 0 | 0 |
 
-The report now gives 55 more IM3 skills a direct entry route. It adds 117 questions with worked keys. It reuses 48 confirmation questions. Open **Skills** or **Lessons** to find the 55 sets. In AP Precalculus, all 112 skills have written checks. Nine have no Common Core content link. Use the AP teacher dashboard for these nine.
+The report now gives 55 more IM3 skills a direct entry route. It adds 117 questions with worked keys. It reuses 48 confirmation questions. Open **Skills** or **Lessons** to find the 55 sets. In AP Precalculus, all 112 skills have written checks. Nine have no Common Core content link. Use **Skills** in the report or the AP teacher dashboard for these nine. Keep them separate from Common Core totals.
 
 The [161 Integrated Math core references](#independent-work-for-all-161-core-references-on-22-december) have separate checks. Use them even for the 28 references without a listed skill. A standard check can test a different operation. Its earlier question can refer to another course. Check all three forms before using the work as evidence for a specific skill.
 
