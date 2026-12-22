@@ -44,6 +44,22 @@ Use the [combined objective worksheets](#independent-work-for-combined-objective
 
 **Grading in January.** The server scores supported answers. Teachers use rubrics for work that requires judgment. The [artificial intelligence (AI) grading plan](../../archive/openrouter-sdk-ai-layer_20261114/spec.md#follow-up-work) requires a later evaluation with real work that teachers have scored. No AI score changes student mastery in these four courses.
 
+### IM1 and IM2 written work on 22 December
+
+Use the new questions on the [IM1 paper](../../../apps/integrated-math-1/curriculum/lesson-practice.json) and [IM2 papers](../../../apps/integrated-math-2/curriculum/independent-paper.json). Keep the original score. Check the written reason separately. In **Student progress**, a standard can have both direct and component links in a lesson. The [report](../../../outputs/hs-curriculum-review.html) shows the code once and identifies both links.
+
+| Lesson and skill row | What to check |
+|---|---|
+| IM1 8.3 · [266](../../../outputs/hs-curriculum-review.html#shared-266) | For [F-LE.A.1c](https://www.thecorestandards.org/Math/Content/HSF/LE/), compare the two tanks over equal intervals. One loses 10 percent each time. The other loses 20 liters each time. A decrease alone cannot distinguish them. |
+| IM2 5.2 · [589](../../../outputs/hs-curriculum-review.html#shared-589) | For [F-TF.A.1](https://www.thecorestandards.org/Math/Content/HSF/TF/), ask why the arc length on the unit circle equals the original arc length divided by the radius. A conversion alone gives partial evidence. |
+| IM2 8.2 · [39](../../../outputs/hs-curriculum-review.html#shared-39) | For [F-IF.B.4](https://www.thecorestandards.org/Math/Content/HSF/IF/), ask why equal endpoint values do not imply a constant value between them. Check symmetry and the intervals of change separately. |
+| IM2 10.4 · [675](../../../outputs/hs-curriculum-review.html#shared-675) and [676](../../../outputs/hs-curriculum-review.html#shared-676) | For [N-RN.A.2](https://www.thecorestandards.org/Math/Content/HSN/RN/), require the conversion and the product rule. For positive x, the exponents 2/3 and 1/6 give 5/6. Lesson 10.5, question 74 also requires rational exponents. |
+| IM2 12.3 · [703](../../../outputs/hs-curriculum-review.html#shared-703) | Interpret both solutions. The time −1 second precedes the start. The time 3 seconds is in the interval. Questions 26a and 27b also require interpretations of the intercepts. |
+
+**Scope.** Rows 266, 589 and 39 give component evidence for the indicated course and standard. Rows 675, 676, 703 and [708](../../../outputs/hs-curriculum-review.html#shared-708) retain direct skill links in IM2. For row 708, Lesson 12.5, question 30 requires students to recognize perfect squares with leading coefficients other than 1. Ask why the selected form helps. In [Lesson 12.4](../../../apps/integrated-math-2/curriculum/modules/module-12-lesson-4/index.md), the ladder problem is question 28. Question 27 concerns consecutive integers.
+
+**Local verification.** Signed-in demo accounts displayed the five questions and the teacher keys at phone and desktop widths. Students could not see the keys. All 1,560 app tests in this check passed. The first report run passed 101 of 102 tests. One code appeared twice. After the correction, all seven related tests passed. The report checks 177 MAP Growth references and 12 area summaries. The school still needs to verify student records and test dates.
+
 ### IM3 standard scope on 22 December
 
 Open **Student progress** in the [teacher report](../../../outputs/hs-curriculum-review.html). Select **Review IM3 work**. Paste the evidence from the IM3 teacher page. Check the date and the lesson before you make a decision.
@@ -263,7 +279,7 @@ All 95 [teacher report tests](./hs-report.test.mjs) passed. They included the re
 5. Give **Direct entry** without hints. If the report has no entry worksheet, open the skill reference. Select a new problem from the lesson. Check the student's method.
 6. If the student makes an error, check the suspected step. Teach that step if necessary. Return to the target. Use a different problem for independent confirmation before you advance the student.
 
-**Example.** For F-IF.B.4, compare IM1 Lesson 3.5 with IM2 Lesson 8.2. Both courses link [skill 39](../../../outputs/hs-curriculum-review.html#shared-39) directly to the standard. The IM2 lesson checks only part of the operation. Check the intervals of increase, decrease and constant value. Check line symmetry separately. Missing evidence gives no reason to repeat a course.
+**Example.** For F-IF.B.4, compare IM1 Lesson 3.5 with IM2 Lesson 8.2. IM1 links [skill 39](../../../outputs/hs-curriculum-review.html#shared-39) directly to the standard. In IM2, this skill covers only part of the standard. Check the intervals of increase, decrease and constant value. Check line symmetry separately. Missing evidence gives no reason to repeat a course.
 
 **Coverage.** Each row counts distinct skills with a standard link in that course. A shared skill occurs in two courses. Of the 77 shared skills, 21 have a direct lesson placement in both courses. A placement identifies curriculum coverage. It gives no student credit.
 
@@ -978,14 +994,14 @@ Open **MAP alignment** in the [teacher report](../../../outputs/hs-curriculum-re
 
 | Course | Direct skill and objective | Objective to check | Partial skill | Worked example only | No exact skill | Core references | Questions |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| [IM1](../../../apps/integrated-math-1/curriculum/standard-checks.json) | 33 | 9 | 9 | 0 | 7 | 58 | 174 |
+| [IM1](../../../apps/integrated-math-1/curriculum/standard-checks.json) | 33 | 8 | 10 | 0 | 7 | 58 | 174 |
 | [IM2](../../../apps/integrated-math-2/curriculum/standard-checks.json) | 30 | 5 | 14 | 2 | 11 | 62 | 186 |
 
 [IM3](../../../apps/integrated-math-3/curriculum/standard-checks.json) adds [41 references](#im3-evidence-for-all-41-core-standards-on-22-december) and 123 questions. The totals count course references. A shared code can occur in more than one course. The 483 questions have distinct prompts. They include 231 new questions for the 77 remaining IM1 and IM2 references. The 16 additional references in MAP alignment have no such indication. The graph and its approval status have not changed.
 
 Use the [teacher procedure](#review-one-student). Keep existing evidence. Choose only the missing parts. A student can attempt the target without remediation. If the student misses one part, use **Check one step** in the key. Test that operation before you assign review. Use **Return after help** after instruction. Require **Independent confirmation** on a separate occasion. Enter the decision on its actual date. A later correction cannot change the earlier decision.
 
-#### The 14 objective matches
+#### The 13 objective matches
 
 The [IM1 notes](../../../apps/integrated-math-1/curriculum/standard-review.json) and [IM2 notes](../../../apps/integrated-math-2/curriculum/standard-review.json) distinguish the school objective from evidence for the whole standard. The numbers in the second column identify the reviewed skill rows. Use the [school objective review](./hs-objective-coverage.csv) to check the wording.
 
@@ -996,7 +1012,6 @@ The [IM1 notes](../../../apps/integrated-math-1/curriculum/standard-review.json)
 | IM1 F-IF.A.3 | 71 | Check the integer inputs and the rule for each term. Include a recursive rule. An arithmetic graph alone has limited scope. |
 | IM1 F-IF.B.5 | 145, 267 | Check why the graph has intervals or separate points. A realistic regression range covers only one situation. |
 | IM1 F-IF.C.9 | 43 | Require a comparison of two representations on common inputs. Drawing a single graph cannot show this. |
-| IM1 F-LE.A.1c | 266 | Check the same percentage over equal intervals. Growth direction alone gives insufficient information. |
 | IM1 G-CO.D.12 | 485, 487 | The school objectives concern angles, distance and lines. Require actual [constructions](https://www.thecorestandards.org/Math/Content/HSG/CO/). Inspect the arcs or folds. |
 | IM1 S-ID.B.6b | 140, 143 | The objective covers both parts. Inspect the residuals and the judgment about fit. |
 | IM1 S-ID.C.7 | 128 | The fixed fee in Lesson 5.1 prepares students for this task. Use a fitted model to check the rate and the meaning of the intercept. |
