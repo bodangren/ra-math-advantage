@@ -252,6 +252,63 @@ All 56 focused tests passed after the color change. The root format, lint, type 
 
 **Next requirement.** The activity component tests, math content tests and Business Math preview use live IM3 paths. The pilot runner requires historical D2 logs for these workspaces. The local records contain only summaries. The original logs were absent from both working trees and Git history. These pre-move results do not replace the D2 logs.
 
+### Standards and course path rehearsal on 23 December
+
+**Standards.** The previous command exited 0 on copies after it reported validation failures for IM1, IM3 and AP Precalculus. It replaced all four standards files and review queues in that copy. The originals did not change. Commit `3abf12d92` checks for existing files before writing any course file. It preserves rejected decisions. The audit alone prints its result. Select a new review directory to save proposals separately.
+
+```sh
+node --import tsx scripts/align-standards.ts --all --review-dir <new-directory>
+```
+
+The first run exited 1. It identified eleven IM1 records without links. A second check found 332 keyword suggestions for another 40 records. Commit `c8ad2408d` keeps these suggestions in the review queue only. The [51 exceptions](../graph-node-practice-program_20260907/hs-curricular-coherence-review.md#standards-proposals-before-the-app-move-on-23-december) cite the mathematical practice or the two reasons for withholding content credit. The final command exited 0. All four draft graphs passed structural validation. They still require review. The check gives no mastery credit.
+
+- IM1 now uses `seed_standards.ts`. The previous file exported no definitions. All 72 referenced codes now resolve.
+- The IM3 validation reads the course generator links. Removing them in the fixture produced the expected error.
+- AP Precalculus uses unit and lesson numbers. Topics 1.1 and 1.10 select different standards. The draft inventory already includes standard nodes. The check keeps each existing node once.
+- The tests verify that the course files, review queues and saved audit stay intact. The first focused script checks passed 44 tests. The final run with the toolchain tests passed 100 tests. Two tests await implementation. The full script run passed 135 tests. Two checks still flag the Business Math development guide.
+
+**Paths.** The rehearsal used tracked copies from `81c6bd065` and the revised standards script. It used the locked tools. The two directory tests failed before the change and passed on the copies after the change. A temporary course path table selected `apps/math/curriculum/im3`. The check changed 3,902 path occurrences in copied graph files. It kept course identifiers. The Git search excluded only the base story keep list. It still found 5,590 lines in 209 files in the live checkout. The move and the repository path test remain open.
+
+| Script in the isolated copies | Result |
+|---|---|
+| `generate-cross-course-edges.ts --review-dir <new-directory>` | Exit 0. The 5,559 proposed links and the accompanying report matched byte for byte. |
+| `align-standards.ts --all --review-dir <new-directory>` | Exit 0 before and after the path change. All four proposals and their queues matched after allowing for the source paths and generation times. The two review reports matched. |
+| `remediate-concept-blueprints.ts --dry-run` | Exit 0. Both scans found 23 files and zero direct concept targets. |
+| `generate-course-edges.ts` | Exit 1. Both copies reported the same 400 missing IM1 alignments. This command stopped at IM1. |
+| `validate-skill-inventory.ts` | Exit 1. Both copies retained the six rejected IM1 source records. The other three inventories passed. |
+| `extract-skill-inventory.ts --all` | Exit 1. The legacy reader refuses to replace the reviewed IM2 inventory. |
+
+These tests used temporary fixtures. The application and the course folders remain in place. The missing D2 comparisons still prevent the shared workspace changes.
+
+### Signed-in IM3 checks on 23 December
+
+**Local setup.** The first sign-in failed with an unavailable authentication service. Commit `10820866f` uses Node for the explicit `im3-local` development server. The build still uses the Worker. The tests reject cloud settings. The isolated database used the existing demonstration accounts, 52 lessons, 62 standards and 97 lesson links. It contained no school records.
+
+The run used two terminals in `apps/integrated-math-3`. The first terminal ran `CI=true npm run dev:stack`. The second terminal used the local seed and the installed Chrome browser. The expected Chromium executable was absent. The temporary configuration used the running local server. It disabled traces and screenshots. The account values stayed in memory.
+
+```sh
+../../node_modules/.bin/convex run seed:seedAll '{}'
+../../node_modules/.bin/playwright test --config playwright.local-190.ts --project=chromium e2e/accessibility.spec.ts e2e/teacher-flow.spec.ts --grep='Accessibility|FR5.drilldown' --max-failures=1 --retries=0 --reporter=line
+```
+
+**Browser results.** All 12 checks passed. Each role used the sign-in form. The tests checked the destination and the page content before each scan. The ten automated scans found zero critical, serious, moderate or minor violations. The pages included three public pages, four student pages and three teacher pages. See [the browser tests](../../../apps/integrated-math-3/e2e/accessibility.spec.ts).
+
+- `bf39979b0` corrects the heading order, lesson navigation labels, main landmark and contrast. The student opened the dashboard, practice, study and Lesson 1.1.
+- `2daf7c2c5` passes the lesson identifier to the student report. The teacher selected a Unit 5 gradebook cell. The test checked the student name, lesson title and response panel together.
+- `05331e2d1` links the dashboard to the heatmap. Pressing Enter originally left the teacher on the heatmap. A direct link now opens the selected student and brings the target standard into view. Component tests check both missing and recorded scores, the tablet touch area and sorting.
+
+**Local checks.** All 188 focused tests passed in 22 files. The selected pages and components had 92.92% line coverage. The full IM3 run passed 8,570 tests in 687 files. Five tests skipped. The gradebook and heatmap tests do not grant credit.
+
+The pilot runner used `GATES_WORKSPACES=apps/integrated-math-3` and the IM3 baseline `p1-96aa23b87`. All three commands exited 0 and reported `NEWFAIL=0`. The local logs are under `measure/runs/math-pilot-fastlane_20261126/gates/green/`.
+
+| Command from the repository root | Local run |
+|---|---|
+| `bash measure/tracks/math-pilot-fastlane_20261126/gates.sh lint green` | `lint/run.POVgefzB` |
+| `bash measure/tracks/math-pilot-fastlane_20261126/gates.sh checks-all green` | `checks-all/run.3LrcTUGk` |
+| `bash measure/tracks/math-pilot-fastlane_20261126/gates.sh test green` | `test/run.MpdefrN9` |
+
+One root lint run overlapped the tests that create temporary lint fixtures. Lint tried to read removed files. The separate root runs of `format:check`, `lint`, `typecheck`, `build` and `doctor` all passed. Keep these runs separate. No dependencies changed in the active workspace. School sign-in and the deployed Worker still require verification. The D2 requirement remains open.
+
 ## P3: Glossary
 
 Record the term inventory, lookup and lesson matching evidence, review file path, and PM handoff.

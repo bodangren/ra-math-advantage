@@ -133,10 +133,17 @@ The light checkpoints replace the S1, S4, S5, and S6 user manual verification ta
 
 - [~] Task: T2.1 — Record move references and move IM3 (Green; base S1 Contract, S1 Test, S1 Implement — move the app folder).
     - [x] Record the [references and exceptions](./im3-move-references.md) at `52870dccc`. See the [check results](./evidence.md#im3-move-checks-on-23-december).
+    - [x] Rehearse the two path tests and all six course graph scripts on isolated inputs. Compare the actual files. `c8ad2408d`
+    - [x] Preserve reviewed links and queues when checking the standards generator. Report invalid proposals before any course file changes. Separate keyword matches from standards evidence. Verify each IM1 exception against its source. `c8ad2408d`
     - [ ] Verify the live path guard and post-move checks. Resolve the D2 log requirement before working in the other workspaces.
     - [x] Protect stored links during generation. Verify practice targets and the archived tool paths. `32d67fb7e` `72b9803d5` `a224ac174`
     - [x] Repair the local IM3 test launcher. Reject cloud settings. Report early exits and release the test ports. `647a80baa`
     - [x] Fix the contrast of the header and course figures. Check all three public IM3 pages in Chrome. `237f0d7f8`
+    - [x] Check all seven signed-in pages with the IM3 demonstration accounts. Verify each page before scanning it. `05331e2d1`
+    - [x] Fix the contrast of the lesson controls and standards legend. Check the home page headings and lesson landmarks. `bf39979b0`
+    - [x] Keep the Worker bindings out of the local IM3 browser tests. Check that the production build still uses the Worker. `10820866f`
+    - [x] Open the correct student and lesson from each gradebook score. Check the response panel. `2daf7c2c5`
+    - [x] Link the dashboard to the standards heatmap. Open the selected standard in the student record by keyboard or mouse. `05331e2d1`
     - Inventory live references and kept historical references. Use `git mv apps/integrated-math-3 apps/math`.
     - Update workspace scripts, CI, architecture manifest, audit fixtures, and live paths. Change only workspace paths in the lockfile.
     - Keep the JWT auth and existing data paths. Do not change lesson content.

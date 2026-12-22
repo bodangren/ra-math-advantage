@@ -50,6 +50,46 @@ The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) cover
 
 Use the release tracks for deployment. Check sign-in, enrollment, assignments and the teacher gradebook on the school domain. Confirm that an IM3 Lesson 1.1 score survives a reload. Rehearse with 40 test accounts on one network. Verify export and deletion with test records. Get school data terms and Daniel's class approval before real students participate. The local checks below do not establish school readiness.
 
+### Standards proposals before the app move on 23 December
+
+**Keep the saved links.** Commit `3abf12d92` protects the four standards files and their review queues. The old command could overwrite the 96 approved IM2 lesson placements in the standards file. It also proposed a rejected IM1 link again. Neither event occurred in the course files.
+
+This comparison uses the original course files named `standard-edges.json`. It counts distinct pairs of skill and standard identifiers. It excludes rejected skills and links. It excludes example links and lesson placements. The teacher report uses a different reviewed set. A code with a different identifier can name the same standard. A common identifier alone cannot establish a curricular match.
+
+| Course | Saved pairs | Proposed pairs | Pairs in both | Saved pairs absent from the proposals |
+|---|---:|---:|---:|---:|
+| IM1 | 218 | 889 | 115 | 103 |
+| IM2 | 245 | 362 | 145 | 100 |
+| IM3 | 157 | 335 | 108 | 49 |
+| AP Precalculus | 117 | 153 | 68 | 49 |
+| Total | 737 | 1,739 | 436 | 301 |
+
+**Check the task before assigning credit.** The IM1 Lesson 1.1 student writes a numerical expression with grouping. The [review decision](./im1-translation-catalog-review.md#resolution) rejects both proposed standards. A correct expression without exponents gives no evidence for `6.EE.A.1`. A task with no variables gives no evidence for `6.EE.A.2`. Keep this skill available for instruction. Do not infer mastery of either standard.
+
+**Report the lesson practice separately.** The [IM1 lesson file](../../../apps/integrated-math-1/curriculum/lesson-practice.json) identifies eight lessons that focus on a mathematical practice. These lessons contain 21 draft skills and 29 worked examples. The proposal records the reason for each missing content code. It makes no decision about a student's mastery.
+
+| Lessons | Mathematical practice | Work to check |
+|---|---|---|
+| 10.1 | MP3 | Separate an assumption from a conclusion. Justify the conclusion. |
+| 10.2 | MP6 | Name points, lines, planes and intersections precisely. |
+| 12.1 to 12.5 | MP3 | Test a conjecture. Check the direction of a conditional. Justify each inference in a proof. |
+| 13.5 | MP7 | Use the angles at one vertex to decide whether a pattern can tile a plane. |
+
+The initial check identified ten examples without a proposal. Their saved geometry links were drafts. For example, [Lesson 12.3](../../../apps/integrated-math-1/curriculum/module-12-class-period-plan.md) asks for valid conclusions. The old link to `G-CO.A.2` requires work with transformations. Keep the reasoning task. Withhold the geometry credit.
+
+The other 40 records had 332 matches from shared words. A conjecture in Lesson 12.1 received a proposed link to `6.EE.A.2` because the two descriptions shared “write” and “numbers.” Commit `c8ad2408d` keeps these suggestions in the review queue. The skill counts exclude these suggestions. The [generator tests](../../../scripts/__tests__/align-standards.test.ts) verify that a missing practice description or rejection reason still stops validation. No exception supplies a score or a prerequisite.
+
+| Lesson | Example suffixes | Saved draft codes to withhold |
+|---|---|---|
+| 10.1 | 001, 002 | G-CO.A.1 |
+| 12.3 | 012, 013, 014 | G-CO.A.2 |
+| 12.4 | 015 | G-CO.A.4 |
+| 13.5 | 019 to 022 | 8.G.A.4 and G-CO.B.6 |
+
+The IM1 draft inventory also retains six rejected records without a source. Five repeat other examples. The [sixth record](./im1-lesson75-capabilities-review.md) concerns optimization. The worksheet asks for feasible solutions. It gives no objective to optimize. Keep all six records inactive. A missing source for these records gives no evidence of a student weakness.
+
+The [pilot checks](../math-pilot-fastlane_20261126/evidence.md#standards-and-course-path-rehearsal-on-23-december) explain the scope of the comparison. These proposals change no grade, strand result or MAP Growth comparison.
+
 ### Cross-course matches before the app move on 23 December
 
 **Keep automatic transfer off.** The stored file contains 4,787 draft links. Of these, 4,186 connect a worked example to a skill. An example shows a method. A student must still demonstrate the skill. The other 601 links connect two skills. None has approval for credit.
@@ -73,6 +113,14 @@ Only 397 skill pairs occur in both lists. The new list omits 204 stored pairs an
 **Another proposed match.** A student can calculate the midpoint of a segment and still need help with a perpendicular bisector. Check the equal distances and the equation separately. A correct midpoint alone cannot establish the second skill.
 
 The [pilot check](../math-pilot-fastlane_20261126/evidence.md#im3-move-checks-on-23-december) shows why the generated identifiers cannot replace the existing ones. Commit `32d67fb7e` protects the saved file during regeneration. Commit `72b9803d5` checks the direct skills in all four projection files. IM1 has 291 activity rows. IM3 has 211 and AP Precalculus has 181. The separate 51 IM3 Module 1 rows also reference skills. IM2 has an empty projection. Its 96 lesson checkpoints remain separate.
+
+### IM3 scores and lesson responses on 23 December
+
+**To check a recorded score**, open **Scores by standard** on the teacher dashboard. Select a student name for the complete report. Select a score to open that student's row for the standard. A dash means that the student has no recorded score. Check independent work before deciding on mastery. Use the strand filter to review related work.
+
+**To check an answer**, select the lesson score in the gradebook. The link uses the student and lesson identifiers. The old link used a column number. The response page could open without displaying the answers for that lesson.
+
+The [local browser checks](../math-pilot-fastlane_20261126/evidence.md#signed-in-im3-checks-on-23-december) covered the keyboard path to a standard and the response panel in Unit 5. The demonstration accounts do not verify school enrollment, grade history or the other three courses. No scores or placement rules changed.
 
 ### IM3 pilot checks on 23 December
 
