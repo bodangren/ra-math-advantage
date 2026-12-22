@@ -50,6 +50,25 @@ The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) cover
 
 Use the release tracks for deployment. Check sign-in, enrollment, assignments and the teacher gradebook on the school domain. Confirm that an IM3 Lesson 1.1 score survives a reload. Rehearse with 40 test accounts on one network. Verify export and deletion with test records. Get school data terms and Daniel's class approval before real students participate. The local checks below do not establish school readiness.
 
+### AP Precalculus shared step answers on 23 December
+
+**Student.** In [AP Precalculus practice](../../../apps/pre-calculus/components/student/TransferPractice.tsx), open **Earlier steps to check** after a missed part. Complete the step. If the answer is incorrect, try the step again. Complete the return problem.
+
+1. Open **Review your steps**. Check the questions and your choices.
+2. To keep the answers private, leave the page without sharing them. A reload clears unshared answers.
+3. To let teachers who can view this attempt see your answers, select **Share these steps**. Wait for **You shared these steps**. Share each check separately before you submit a new attempt. You cannot replace a shared check with a later answer.
+4. Reload the current attempt to see **Shared steps**. Return to the skill and try a different question. The app keeps the first score.
+
+**Teacher.** In the [gradebook](../../../apps/pre-calculus/components/course/TeacherCourse.tsx), open the student's original attempt. Select **Shared steps**. For an older attempt, select **Review all skill checks**. Use **Older practice** to find the attempt. A newer correct score clears the suggestion. The original attempt retains any shared responses.
+
+Compare the first answer with the retry and the return problem. If both earlier answers were wrong, check that operation with the student. A correct return after help does not establish independent mastery. An absent record gives no evidence of failure. The student selects which answers to share. Use a different independent problem before you change placement.
+
+**What the record means.** The server checks the signed-in student, the exact saved attempt, the missed part and the available choices. It checks the marks from the original question. It verifies the sequence and evaluates the choices again. The answers are a student report of practice with feedback. They cannot prove unaided work. Sharing does not change grades, mastery, standards or the review schedule. The [teacher report](../../../outputs/hs-curriculum-review.html) receives the original score and missed part codes. It does not receive the shared responses.
+
+**Local verification for `17431631f` and `8caa65424`.** Server tests covered 446 checks across 112 skills. They rejected a changed prompt, a missing retry and an attempt from a different student. They kept the first shared response after a conflicting request. A student who moved to another school no longer appeared on the class list. The teacher could still open the other records. Two tests verified that sharing and a new submission cannot interrupt each other. In a disposable local class, the student checked 20 operations across six skills at a screen width of 390 pixels. The student shared 14 checks and kept six private. The teacher saw the 14 shared checks after six correct submissions on different problems. After 100 more test attempts, the teacher found the same responses on page three. The three pages contained 50, 50 and 12 scored attempts. The browser checked each exported row against the expected score and missed parts. No step answers appeared in the export. The report removed the 20 suggestions after the corrections. All six skills still had written confirmation questions.
+
+The AP suite passed 8,945 tests. The source inventory check skipped because the Passwater source files were unavailable. The shared renderer passed 38 tests. The three Integrated Math apps passed 207 related tests. Five AP report tests passed. The focused coverage run exercised 109 of 110 statements on changed lines in the AP files. Formatting, lint, type checks, builds and Measure Doctor passed in the isolated copy. School deployment and school accounts remain unverified.
+
 ### IM3 equations and practice after errors on 23 December
 
 Open **Student progress** in the [teacher report](../../../outputs/hs-curriculum-review.html). Select **Review IM3 work**. Use the latest attempt in the selected period. An incomplete score now links to the assigned skill for all 201 exercises. These exercises cover 126 skills. Before this change, the list showed 129 tasks when the export omitted the codes. Three of the 129 linked only to a method. Earlier exports can omit the codes for incorrect parts. In this case, ask the student to show the method. The score alone cannot identify the error.
@@ -195,9 +214,9 @@ All 113 focused app tests passed. Combined coverage of the shared question compo
 
 ### AP earlier questions and response review on 23 December
 
-**Student and teacher review.** After a missed part, open **Earlier steps to check**. Answer the question. If necessary, try the step again. Complete the return problem. Open **Review your steps** before leaving the page. The [student view](../../../apps/pre-calculus/components/student/TransferPractice.tsx) shows the first answer, any retry and the answer to the return problem. Reloading the page clears these answers.
+**Student and teacher review.** After a missed part, open **Earlier steps to check**. Answer the question. If necessary, try the step again. Complete the return problem. Open **Review your steps** before leaving the page. The [student view](../../../apps/pre-calculus/components/student/TransferPractice.tsx) shows the first answer, any retry and the answer to the return problem. Reloading clears unshared answers. See [shared step answers](#ap-precalculus-shared-step-answers-on-23-december).
 
-The [teacher view](../../../apps/pre-calculus/components/course/TeacherCourse.tsx) shows the saved practice attempt and the questions for the latest miss. Compare the student's first answer with any retry on the student screen. If both are wrong, check the method even if the student answered the return problem correctly. Use a different problem to confirm independent work. The step answers do not enter the gradebook or the [teacher report](../../../outputs/hs-curriculum-review.html).
+The [teacher view](../../../apps/pre-calculus/components/course/TeacherCourse.tsx) shows the saved practice attempt and the questions for the latest miss. Compare the first answer with any retry on the student screen or the shared check. If both are wrong, check the method even if the student answered the return problem correctly. Use a different problem to confirm independent work. Only shared step answers appear in the gradebook. The [teacher report](../../../outputs/hs-curriculum-review.html) excludes all step answers.
 
 **What changed.** Eight checks for 11 parts now have related skill links. Each check gives evidence about one operation. A missed part alone cannot establish a missing prerequisite.
 
