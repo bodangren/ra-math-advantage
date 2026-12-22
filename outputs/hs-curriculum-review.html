@@ -346,7 +346,7 @@
     }
   </style>
   <header>
-    <small>RA MATH ADVANTAGE &nbsp; / &nbsp; 22 DEC 2026</small>
+    <small>RA MATH ADVANTAGE &nbsp; / &nbsp; 23 DEC 2026</small>
     <h1>High school curriculum audit</h1>
     <p>Integrated Math 1–3 and AP Precalculus · Review candidate · 1,011 skills in 300 lessons</p>
     <nav></nav>
@@ -69595,12 +69595,12 @@
             .join("") +
           '</div><div class="note"><b>Check first</b> &nbsp; IM2 has no local skill links for five complex-number references. IM3 has none for seven pathway geometry references. Check prior evidence before assigning review.</div><h2>Explore a student decision</h2><p>Open a skill to see what to ask next. Follow a row link to check earlier learning.</p>' +
           [755, 360, 919, 901].map(link).join(" ") +
-          '<p class="small" style="margin-top:20px">The 12 areas use the NWEA Common Core 2010 1.1 test family. The bars group 169 of 177 course references. Eight IM3 references lack an explicit area match. AP Precalculus has separate objectives. These counts measure curriculum coverage. They do not measure student mastery or MAP test weights.</p><details class="panel"> <summary>Changes after this audit · 1,011 skills in the review candidate</summary> <p>Candidate 9d4950d had 65 prerequisite links. Reviewers checked 31. The other 34 were drafts.</p> <p>The next review found 122 prerequisites for 105 of 942 skills. At that stage, 95 links were drafts. Six optional checks also had questions and keys. The current Skills tab covers 1,878 conditional checks.</p> <p>The candidate now has 1,228 skill placements. It has 130 prerequisites. The report offers 280 optional support checks and 13 optional method checks. Two method checks also appear as supports. Of the 38 prerequisites across courses, 33 still need review. All 201 IM3 Independent assignments have a matching placement. Thirty-five draft skills in IM3 Modules 1 to 9 have separate worksheets. Keep the 84 mastery holds and four withdrawals in effect. Placement alone gives no credit.</p> <p>The tables include the 40 IM3 assignment repairs, the IM2 supplements and the shared tangent skill. A component can support part of a lesson. Check the full objective before granting credit. The candidate adds the median check for a five-number summary and the constant check for completing a square. Check terminal slope and the undefined case before graphing tangent. The apps do not use these draft links for placement.</p> </details>';
+          '<p class="small" style="margin-top:20px">The 12 areas use the NWEA Common Core 2010 1.1 test family. The bars group 169 of 177 course references. Eight IM3 references lack an explicit area match. AP Precalculus has separate objectives. These counts measure curriculum coverage. They do not measure student mastery or MAP test weights.</p><details class="panel"> <summary>Changes after this audit · 1,011 skills in the review candidate</summary> <p>Candidate 9d4950d had 65 prerequisite links. Reviewers checked 31. The other 34 were drafts.</p> <p>The next review found 122 prerequisites for 105 of 942 skills. At that stage, 95 links were drafts. Six optional checks also had questions and keys. The current Skills tab covers 1,878 conditional checks.</p> <p>The candidate now has 1,228 skill placements. It has 130 prerequisites. The report offers 280 optional support checks and 13 optional method checks. Two method checks also appear as supports. Of the 37 prerequisites across courses, 33 still need review. All 201 IM3 Independent assignments have a matching placement. Thirty-five draft skills in IM3 Modules 1 to 9 have separate worksheets. Keep the 84 mastery holds and four withdrawals in effect. Placement alone gives no credit.</p> <p>The tables include the 40 IM3 assignment repairs, the IM2 supplements and the shared tangent skill. A component can support part of a lesson. Check the full objective before granting credit. The candidate adds the median check for a five-number summary and the constant check for completing a square. Check terminal slope and the undefined case before graphing tangent. The apps do not use these draft links for placement.</p> </details>';
         document
           .querySelectorAll(".area")
           .forEach((b) => (b.onclick = () => go("map", "", b.dataset.c, b.dataset.a)));
       } else if (id === "student") student();
-      else if (id === "checks" || id === "prerequisites" || id === "shared" || id === "im3")
+      else if (id === "checks" || id === "prerequisites" || id === "shared" || id === "independent")
         practiceChecks(query, id);
       else if (id === "compare") compare();
       else {
@@ -69708,11 +69708,9 @@
                   "</span></summary><dl>" +
                   (c === "All courses" || c === "IM1" ? moduleThreePractice(id, r) : "") +
                   (c === "All courses" || c === "APPC" ? topicOnePractice(id, r) : "") +
-                  (id === "skills" && (c === "All courses" || c === "IM3")
-                    ? im3WrittenWork([r["Review row"]])
-                    : "") +
-                  (id === "lessons" && r.Lesson.startsWith("IM3.")
-                    ? im3WrittenWork(r["Skill rows"].split(" | "))
+                  (id === "skills" ? writtenWork([r["Review row"]], c) : "") +
+                  (id === "lessons"
+                    ? writtenWork(r["Skill rows"].split(" | "), r.Lesson.split(".")[0])
                     : "") +
                   (id === "skills" && (c === "All courses" || c === "APPC")
                     ? apWrittenCheck(r)
@@ -69942,11 +69940,16 @@
         ". Use Direct entry. After an error, use Check one step in the teacher key. If the student needs help, teach that step. Give Return after help. Use Independent confirmation on a later day. This draft gives no automatic credit.</p>"
       );
     }
-    function im3WrittenWork(ids) {
+    function writtenWork(ids, course) {
       const work = ids
-        .map((id) =>
-          Object.hasOwn(im3Questions, id)
-            ? '<p><a target="_blank" rel="noopener noreferrer" data-im3-entry="' +
+        .map((id) => {
+          if (Object.hasOwn(independentQuestions, id)) {
+            const source = db.skills[id - 1]["First lesson"].split(".")[0];
+            if (course !== "All courses" && course !== source) return "";
+            return (
+              '<p><a target="_blank" rel="noopener noreferrer" data-' +
+              source.toLowerCase() +
+              '-entry="' +
               id +
               '" href="#entry-' +
               id +
@@ -69955,10 +69958,12 @@
               " · " +
               esc(db.skills[id - 1].Skill) +
               "</a></p>"
-            : im3WrittenCheck(id),
-        )
+            );
+          }
+          return course === "All courses" || course === "IM3" ? im3WrittenCheck(id) : "";
+        })
         .join("");
-      return work ? "<dt>IM3 written work</dt><dd>" + work + "</dd>" : "";
+      return work ? "<dt>Written skill checks</dt><dd>" + work + "</dd>" : "";
     }
     function apWrittenCheck(row) {
       const n = Number(row["Review row"]);
@@ -84460,6 +84465,20 @@
       ],
     };
     function picture(name) {
+      if (/^dots[ABC]$/.test(name)) {
+        const [a, b] = { dotsA: [-5, 3], dotsB: [-3, 9], dotsC: [-9, -1] }[name];
+        const min = Math.min(0, a) - 1,
+          max = Math.max(0, b) + 1;
+        const x = (n) => 20 + (320 * (n - min)) / (max - min);
+        const label = (n) => String(n).replace("-", "−");
+        const marks = Array.from({ length: max - min + 1 }, (_, i) => {
+          const n = i + min;
+          return `<path d="M${x(n)} 24v12" stroke="currentColor"/><text x="${x(n)}" y="51" font-size="12" text-anchor="middle" fill="currentColor">${label(n)}</text>`;
+        }).join("");
+        return `<svg role="img" aria-label="Number line with filled dots at ${label(a)} and ${label(b)}." viewBox="0 0 360 64" width="360" style="height:auto;color:#183137">
+          <path d="M8 30H352" stroke="currentColor"/>${marks}<circle cx="${x(a)}" cy="30" r="5" fill="#145e58"/><circle cx="${x(b)}" cy="30" r="5" fill="#145e58"/>
+        </svg>`;
+      }
       if (/^s413[abc]$/.test(name)) {
         const [left, right, first, second] = {
           s413a: ["Bus", "Walk", ["Grade 9", 12, 8], ["Grade 10", 3, 7]],
@@ -84564,11 +84583,456 @@
       }
 
       if (
-        /^(?:s(?:37|39|230|284|850)[abc]|(?:peak|range)[ABC]|verify49|verify129|verify265|verify640|verify704|verify741|verify862|axis37|entry704|entry49|entry129|entry265|entry640|entry741|entry862|c41|c49|r49|c121|r129|c230|r640|r741|c853|r866)$/.test(
+        /^(?:s(?:37|39|230|284|850)[abc]|(?:peak|range|axes|linear|turn|money|branch|step|abs)[ABC]|verify49|verify129|verify265|verify640|verify704|verify741|verify862|axis37|entry704|entry49|entry129|entry265|entry640|entry741|entry862|c41|c49|r49|c121|r129|c230|r640|r741|c853|r866)$/.test(
           name,
         )
       ) {
         const figures = {
+          axesA: {
+            bounds: [0, 10, 0, 500],
+            description:
+              "Horizontal axis Time (minutes). The first ticks are 0, 2, 4. Vertical axis Distance (m). The first ticks are 0, 100, 200. Straight segments connect (0, 0), (6, 300), (10, 400) in order.",
+            lines: [
+              [
+                [0, 0],
+                [6, 300],
+                [10, 400],
+              ],
+            ],
+            points: [
+              [0, 0],
+              [6, 300],
+              [10, 400],
+            ],
+            xStep: 2,
+            yStep: 100,
+            labels: ["Time (minutes)", "Distance (m)"],
+          },
+          axesB: {
+            bounds: [0, 25, 0, 10],
+            description:
+              "Horizontal axis Time (seconds). The first ticks are 0, 5, 10. Vertical axis Water added (L). The first ticks are 0, 2, 4. Straight segments connect (0, 0), (15, 6), (25, 10) in order.",
+            lines: [
+              [
+                [0, 0],
+                [15, 6],
+                [25, 10],
+              ],
+            ],
+            points: [
+              [0, 0],
+              [15, 6],
+              [25, 10],
+            ],
+            xStep: 5,
+            yStep: 2,
+            labels: ["Time (seconds)", "Water added (L)"],
+          },
+          axesC: {
+            bounds: [0, 6, 0, 150],
+            labels: ["Time (minutes)", "Labels printed"],
+            yStep: 25,
+            description:
+              "Horizontal axis Time (minutes). The first ticks are 0, 1, 2. Vertical axis Labels printed. The first ticks are 0, 25, 50. The counts at minutes 0 through 6 are 0, 25, 50, 75, 100, 125 and 150 labels.",
+            points: [
+              [0, 0],
+              [1, 25],
+              [2, 50],
+              [3, 75],
+              [4, 100],
+              [5, 125],
+              [6, 150],
+            ],
+          },
+          linearA: {
+            bounds: [-4, 4, -3, 8],
+            description:
+              "A smooth curve runs through (−3, 7), (−1, −1), (0, −2), (1, −1) and (3, 7).",
+            quadratic: [
+              [-3, 7],
+              [0, -11],
+              [3, 7],
+            ],
+            points: [
+              [-3, 7],
+              [-1, -1],
+              [0, -2],
+              [1, -1],
+              [3, 7],
+            ],
+          },
+          linearB: {
+            bounds: [-4, 4, -3, 6],
+            description: "Straight segments connect (−3, 5), (0, 2), (3, −1) in order.",
+            lines: [
+              [
+                [-3, 5],
+                [0, 2],
+                [3, -1],
+              ],
+            ],
+            points: [
+              [-3, 5],
+              [0, 2],
+              [3, -1],
+            ],
+          },
+          linearC: {
+            bounds: [-5, 4, -3, 5],
+            description: "Straight segments connect (−4, 3), (−1, 0), (3, 2) in order.",
+            lines: [
+              [
+                [-4, 3],
+                [-1, 0],
+                [3, 2],
+              ],
+            ],
+            points: [
+              [-4, 3],
+              [-1, 0],
+              [3, 2],
+            ],
+          },
+          turnA: {
+            bounds: [-6, 5, -3, 4],
+            description:
+              "Straight segments connect (−5, 0), (−3, 3), (0, −2), (2, 2), (4, 1) in order.",
+            lines: [
+              [
+                [-5, 0],
+                [-3, 3],
+                [0, -2],
+                [2, 2],
+                [4, 1],
+              ],
+            ],
+            points: [
+              [-5, 0],
+              [-3, 3],
+              [0, -2],
+              [2, 2],
+              [4, 1],
+            ],
+          },
+          turnB: {
+            bounds: [-5, 6, -4, 4],
+            description:
+              "Straight segments connect (−4, 2), (−2, −1), (1, 3), (3, −3), (5, 0) in order.",
+            lines: [
+              [
+                [-4, 2],
+                [-2, -1],
+                [1, 3],
+                [3, -3],
+                [5, 0],
+              ],
+            ],
+            points: [
+              [-4, 2],
+              [-2, -1],
+              [1, 3],
+              [3, -3],
+              [5, 0],
+            ],
+          },
+          turnC: {
+            bounds: [-5, 5, -6, 1],
+            description: "Straight segments connect (−4, −4), (−1, −1), (2, −5), (4, −2) in order.",
+            lines: [
+              [
+                [-4, -4],
+                [-1, -1],
+                [2, -5],
+                [4, -2],
+              ],
+            ],
+            points: [
+              [-4, -4],
+              [-1, -1],
+              [2, -5],
+              [4, -2],
+            ],
+          },
+          moneyA: {
+            bounds: [0, 6, 0, 20],
+            description:
+              "Horizontal axis Cards. The first ticks are 0, 1, 2. Vertical axis Cost ($). The first ticks are 0, 2, 4. Straight segments connect (0, 6), (2, 10), (4, 14), (6, 18) in order.",
+            lines: [
+              [
+                [0, 6],
+                [2, 10],
+                [4, 14],
+                [6, 18],
+              ],
+            ],
+            points: [
+              [0, 6],
+              [2, 10],
+              [4, 14],
+              [6, 18],
+            ],
+            labels: ["Cards", "Cost ($)"],
+            yStep: 2,
+          },
+          moneyB: {
+            bounds: [0, 6, 0, 21],
+            description:
+              "Horizontal axis Bags. The first ticks are 0, 1, 2. Vertical axis Revenue ($). The first ticks are 0, 3, 6. Straight segments connect (0, 0), (2, 6), (4, 12), (6, 18) in order.",
+            lines: [
+              [
+                [0, 0],
+                [2, 6],
+                [4, 12],
+                [6, 18],
+              ],
+            ],
+            points: [
+              [0, 0],
+              [2, 6],
+              [4, 12],
+              [6, 18],
+            ],
+            labels: ["Bags", "Revenue ($)"],
+            yStep: 3,
+          },
+          moneyC: {
+            bounds: [0, 6, 0, 25],
+            description:
+              "Horizontal axis Books. The first ticks are 0, 1, 2. Vertical axis Cost ($). The first ticks are 0, 5, 10. Straight segments connect (0, 5), (2, 11), (4, 17), (6, 23) in order.",
+            lines: [
+              [
+                [0, 5],
+                [2, 11],
+                [4, 17],
+                [6, 23],
+              ],
+            ],
+            points: [
+              [0, 5],
+              [2, 11],
+              [4, 17],
+              [6, 23],
+            ],
+            labels: ["Books", "Cost ($)"],
+            yStep: 5,
+          },
+          branchA: {
+            bounds: [-5, 4, -3, 4],
+            description:
+              "A segment joins (−4, −1) filled to (0, 3) open. A segment joins (0, 1) filled to (3, −2) filled.",
+            lines: [
+              [
+                [-4, -1],
+                [0, 3],
+              ],
+              [
+                [0, 1],
+                [3, -2],
+              ],
+            ],
+            points: [
+              [-4, -1],
+              [0, 1],
+              [3, -2],
+            ],
+            open: [[0, 3]],
+          },
+          branchB: {
+            bounds: [-2, 4, -2, 5],
+            description:
+              "A segment joins (−1, 3) open to (1, −1) filled. A segment joins (1, 2) open to (3, 4) filled.",
+            lines: [
+              [
+                [-1, 3],
+                [1, -1],
+              ],
+              [
+                [1, 2],
+                [3, 4],
+              ],
+            ],
+            points: [
+              [1, -1],
+              [3, 4],
+            ],
+            open: [
+              [-1, 3],
+              [1, 2],
+            ],
+          },
+          branchC: {
+            bounds: [-6, 3, -4, 4],
+            description:
+              "A segment joins (−5, −2) filled to (−1, 0) open. A segment joins (−1, 3) filled to (2, −3) open.",
+            lines: [
+              [
+                [-5, -2],
+                [-1, 0],
+              ],
+              [
+                [-1, 3],
+                [2, -3],
+              ],
+            ],
+            points: [
+              [-5, -2],
+              [-1, 3],
+            ],
+            open: [
+              [-1, 0],
+              [2, -3],
+            ],
+          },
+          stepA: {
+            bounds: [-5, 5, -2, 4],
+            description:
+              "A segment joins (−4, 1) filled to (−1, 1) open. A segment joins (−1, 3) filled to (2, 3) open. A segment joins (2, −1) filled to (4, −1) filled.",
+            lines: [
+              [
+                [-4, 1],
+                [-1, 1],
+              ],
+              [
+                [-1, 3],
+                [2, 3],
+              ],
+              [
+                [2, -1],
+                [4, -1],
+              ],
+            ],
+            points: [
+              [-4, 1],
+              [-1, 3],
+              [2, -1],
+              [4, -1],
+            ],
+            open: [
+              [-1, 1],
+              [2, 3],
+            ],
+          },
+          stepB: {
+            bounds: [-4, 6, -3, 5],
+            description:
+              "A segment joins (−3, −2) open to (0, −2) filled. A segment joins (0, 2) open to (3, 2) filled. A segment joins (3, 4) open to (5, 4) filled.",
+            lines: [
+              [
+                [-3, -2],
+                [0, -2],
+              ],
+              [
+                [0, 2],
+                [3, 2],
+              ],
+              [
+                [3, 4],
+                [5, 4],
+              ],
+            ],
+            points: [
+              [0, -2],
+              [3, 2],
+              [5, 4],
+            ],
+            open: [
+              [-3, -2],
+              [0, 2],
+              [3, 4],
+            ],
+          },
+          stepC: {
+            bounds: [-4, 5, -1, 5],
+            description:
+              "A segment joins (−3, 4) filled to (−1, 4) filled. A segment joins (−1, 0) open to (1, 0) open. A segment joins (1, 2) filled to (4, 2) open.",
+            lines: [
+              [
+                [-3, 4],
+                [-1, 4],
+              ],
+              [
+                [-1, 0],
+                [1, 0],
+              ],
+              [
+                [1, 2],
+                [4, 2],
+              ],
+            ],
+            points: [
+              [-3, 4],
+              [-1, 4],
+              [1, 2],
+            ],
+            open: [
+              [-1, 0],
+              [1, 0],
+              [4, 2],
+            ],
+          },
+          absA: {
+            bounds: [-3, 5, -3, 6],
+            description:
+              "Straight segments connect (−3, 6), (−1, 2), (1, −2), (3, 2), (5, 6) in order.",
+            lines: [
+              [
+                [-3, 6],
+                [-1, 2],
+                [1, -2],
+                [3, 2],
+                [5, 6],
+              ],
+            ],
+            points: [
+              [-3, 6],
+              [-1, 2],
+              [1, -2],
+              [3, 2],
+              [5, 6],
+            ],
+          },
+          absB: {
+            bounds: [-6, 2, -3, 5],
+            description:
+              "Straight segments connect (−6, −2), (−4, 1), (−2, 4), (0, 1), (2, −2) in order.",
+            lines: [
+              [
+                [-6, -2],
+                [-4, 1],
+                [-2, 4],
+                [0, 1],
+                [2, -2],
+              ],
+            ],
+            points: [
+              [-6, -2],
+              [-4, 1],
+              [-2, 4],
+              [0, 1],
+              [2, -2],
+            ],
+          },
+          absC: {
+            bounds: [-7, 5, -1, 5],
+            description:
+              "Straight segments connect (−7, 4), (−5, 3), (−1, 1), (3, 3), (5, 4) in order.",
+            lines: [
+              [
+                [-7, 4],
+                [-5, 3],
+                [-1, 1],
+                [3, 3],
+                [5, 4],
+              ],
+            ],
+            points: [
+              [-7, 4],
+              [-5, 3],
+              [-1, 1],
+              [3, 3],
+              [5, 4],
+            ],
+          },
           s37a: {
             bounds: [-5, 4, -3, 3],
             labels: ["Hours from noon", "Temperature (°C)"],
@@ -85286,7 +85750,7 @@
           );
         const label = (value) => String(value).replace("-", "−");
         const xTicks = ticks(minX, maxX, figure.xStep || 1);
-        const yTicks = ticks(minY, maxY, 1);
+        const yTicks = ticks(minY, maxY, figure.yStep || 1);
         const grid = xTicks
           .map((value) => `M${x(value)} ${top}V${bottom}`)
           .concat(yTicks.map((value) => `M${left} ${y(value)}H${right}`))
@@ -85308,7 +85772,7 @@
         const paths = (figure.lines || [])
           .map(
             (points, index) =>
-              `<polyline points="${points.map(position).join(" ")}"${index === 1 ? (name.startsWith("s230") ? ' stroke="#764321"' : ' stroke="#764321" stroke-dasharray="7 4"') : ""}/>`,
+              `<polyline points="${points.map(position).join(" ")}"${index === 1 && !figure.open ? (name.startsWith("s230") ? ' stroke="#764321"' : ' stroke="#764321" stroke-dasharray="7 4"') : ""}/>`,
           )
           .join("");
         if (figure.formula) {
@@ -85344,7 +85808,7 @@
             ${figure.asymptote !== undefined ? `<path d="M${left} ${y(figure.asymptote)}H${right}" stroke="#764321" stroke-dasharray="7 4"/>` : ""}
             ${paths}${curve}${parabola}
           </g>
-          <g>${points}</g>
+          <g>${points}${(figure.open || []).map(([a, b]) => `<circle cx="${x(a)}" cy="${y(b)}" r="4" fill="white" stroke="#145e58" stroke-width="2"/>`).join("")}</g>
         </svg>`;
       }
 
@@ -87255,12 +87719,15 @@
     function practiceChecks(start, mode) {
       const prerequisites = mode === "prerequisites";
       const shared = mode === "shared";
-      const independent = mode === "im3";
-      const targetForms = independent ? im3Questions : sharedTasks;
+      const independent = mode === "independent";
+      const targetForms = independent ? independentQuestions : sharedTasks;
       const returnTargets = [];
       const skill = (n) => db.skills[n - 1];
+      const source = independent && skill(start)["First lesson"].split(".")[0];
       const targets = independent
-        ? Object.keys(im3Questions)
+        ? Object.keys(independentQuestions).filter((id) =>
+            skill(id)["First lesson"].startsWith(source + "."),
+          )
         : shared
           ? sharedIds
           : prerequisites
@@ -87278,7 +87745,7 @@
         "</option>";
       main.innerHTML =
         '<div class="tools"><h2>' +
-        (independent ? "IM3 independent skill checks" : tabs[mode]) +
+        (independent ? source + " independent skill checks" : tabs[mode]) +
         "</h2>" +
         (prerequisites
           ? "<p>The candidate has 130 prerequisites for 113 target skills. The report covers 280 optional supports and 13 AP method checks. Two methods also appear as supports. Use a method check only if it matches the student’s work. A draft needs review. Weight 0.5 marks a weaker link. A lesson can cover only part of a skill. No link here can block a student or grant credit.</p>"
@@ -89486,7 +89953,1477 @@
       groups.get(group).push([rec["Common Core"], start, end]);
     }
 
-    const im3Questions = {
+    const independentQuestions = {
+      1: [
+        [
+          "Write a numerical expression for each instruction. Show the grouping. A. Multiply the sum of 14 and 6 by 3. B. Add 14 to the product of 6 and 3. C. Subtract the quotient of 24 and 4 from 19.",
+          "A. Use (14 + 6) × 3 because the entire sum is a factor. B. Write 14 + (6 × 3) because only 6 is multiplied by 3. C. Start with 19 and subtract the quotient to get 19 − (24 ÷ 4).",
+        ],
+        [
+          "Use numbers, operation symbols and parentheses to write each expression. A. Divide the difference of 45 and 9 by 6. B. Subtract the quotient of 9 and 6 from 45. C. Find twice the sum of 8 and 13.",
+          "A. Write (45 − 9) ÷ 6. Divide the whole difference. B. Write 45 − (9 ÷ 6). Divide only 9 by 6. C. In 2 × (8 + 13), both terms in the sum contribute to the amount doubled.",
+        ],
+        [
+          "Write each instruction as a numerical expression. Make the order clear. A. Divide 84 by the sum of 4 and 3. B. Add 3 to the quotient of 84 and 4. C. Subtract 11 from the product of 5 and 7.",
+          "A. Both numbers belong in the divisor, so use 84 ÷ (4 + 3). B. Divide first to get (84 ÷ 4) + 3. C. Start with the product and take away 11 to get (5 × 7) − 11.",
+        ],
+      ],
+      2: [
+        [
+          "Evaluate both expressions. Show the steps and explain why the results differ. A. 42 − 6 ÷ 3 × 2². B. (42 − 6) ÷ 3 × 2².",
+          "A. Square 2 to get 4. Divide and multiply from left to right to get 42 − 2 × 4 = 34. B. The parentheses require subtraction first. Compute 36 ÷ 3 × 4 = 12 × 4 = 48.",
+        ],
+        [
+          "Show the order of operations and evaluate each expression. A. 5 + 3² × 8 ÷ 4 − 2. B. (5 + 3)² × 8 ÷ 4 − 2. Explain the change in the base of the power.",
+          "A. Only 3 is squared. Compute 5 + 9 × 8 ÷ 4 − 2 = 5 + 18 − 2 = 21. B. The base is the sum 8. Compute 64 × 8 ÷ 4 − 2 = 128 − 2 = 126.",
+        ],
+        [
+          "Calculate each value. Show which operation you do first and how you handle division and multiplication. A. 72 ÷ 3² × 2 + 4. B. 72 ÷ (3² × 2) + 4.",
+          "A. Square 3 first. Divide and multiply from left to right to get 72 ÷ 9 × 2 + 4 = 8 × 2 + 4 = 20. B. The whole product is the divisor. Compute 72 ÷ (9 × 2) + 4 = 4 + 4 = 8.",
+        ],
+      ],
+      5: [
+        [
+          "Suppose a = b and b = c. Name the property that justifies each statement. A. b = b. B. b = a. C. a = c. Now use p = q and q = r to write a new example of each property.",
+          "A. Reflexive equality compares b with itself. B. Symmetric equality reverses a = b. C. Transitive equality links a and c through b. Examples are q = q, q = p and p = r, respectively.",
+        ],
+        [
+          "Let u = v and v = 7. Complete each statement and name the property you use. A. Reverse v = 7 to get 7 = __. B. Connect u to 7 through v to get u = __. C. Compare u + 2 with itself to get u + 2 = __.",
+          "A. Write 7 = v by the symmetric property. B. Write u = 7 by the transitive property because v links the two equalities. C. Write u + 2 = u + 2 by the reflexive property.",
+        ],
+        [
+          "Three lengths satisfy L = M and N = M. First write an equality comparing N with itself. Then reverse N = M. Use that result and L = M to relate L to N. Name the property at each step.",
+          "Write N = N by the reflexive property. Reverse the second given equality to get M = N by the symmetric property. The chain L = M and M = N gives L = N by the transitive property.",
+        ],
+      ],
+      6: [
+        [
+          "Simplify (9 + 14) + (−9) and (5 × 13) × (1/5). In each calculation, change the order, change the grouping, use an inverse and remove an identity. Name the property at each step.",
+          "For addition, commute to (14 + 9) + (−9). Associate to get 14 + (9 + (−9)). Additive inverses give 14 + 0. The additive identity leaves 14. For multiplication, commute to (13 × 5) × (1/5). Associate to get 13 × (5 × (1/5)). Multiplicative inverses give 13 × 1. The multiplicative identity leaves 13.",
+        ],
+        [
+          "Simplify −12 + (7 + 12) and (2/3) × (11 × (3/2)). For each expression, show and name a change of order, a change of grouping, an inverse step and an identity step.",
+          "Commute the inner addends to get −12 + (12 + 7). Associate to get (−12 + 12) + 7. Additive inverses give 0 + 7. The additive identity leaves 7. Commute the inner factors to get (2/3) × ((3/2) × 11). Associate the first two factors. Multiplicative inverses give 1 × 11. The multiplicative identity leaves 11.",
+        ],
+        [
+          "Simplify (t + 17) + (−t) and (w × 8) × (1/w) for real t and nonzero real w. Show where you use the commutative, associative, inverse and identity properties in both expressions. Explain the restriction.",
+          "Commute to (17 + t) + (−t). Associate to get 17 + (t + (−t)). Additive inverses give 17 + 0. The identity leaves 17. Commute to (8 × w) × (1/w). Associate to get 8 × (w × (1/w)). Multiplicative inverses give 8 × 1. The identity leaves 8. Zero has no reciprocal.",
+        ],
+      ],
+      8: [
+        [
+          "Simplify 4(2x − 3) − 5(x + 2) + 7. Show each product before you combine like terms. Check the result at x = 2.",
+          "Distribute both factors to get 8x − 12 − 5x − 10 + 7. Collect the variable terms and constants separately to get 3x − 15. At 2, the original gives 4 − 20 + 7 = −9. The result gives 6 − 15 = −9.",
+        ],
+        [
+          "Expand −3(2a − b + 4) + 2(a + 5b) − 6b. Show the signs of all products. Combine like terms and explain why the result has separate terms in a and b.",
+          "Distribute to get −6a + 3b − 12 + 2a + 10b − 6b. The coefficients of a sum to −4. Those of b sum to 7. The result is −4a + 7b − 12. Terms in different variables are not like terms.",
+        ],
+        [
+          "Simplify (1/2)(8y − 6) − 2(3y − 5) + y. Show the distribution and the grouping of like terms. Check at y = −1.",
+          "Expand to get 4y − 3 − 6y + 10 + y. Collect terms to get (4 − 6 + 1)y + (−3 + 10) = −y + 7. At −1 the original gives −7 + 16 − 1 = 8. The simplified form gives 1 + 7 = 8.",
+        ],
+      ],
+      11: [
+        [
+          "Pack A has 12 pens for $15 with 20% off. Pack B has 18 pens for $20 with 10% off. Each discount applies to the listed pack price. Identify each percent base. Find each discount and each sale price per pen. Which pack, if either, has a lower unit price?",
+          "The bases are $15 and $20. A saves 0.20 × $15 = $3 and costs $12/12 = $1 per pen. B saves 0.10 × $20 = $2 and costs $18/18 = $1 per pen. The unit prices are equal. Neither pack has a lower unit price.",
+        ],
+        [
+          "Store A sells 8 notebooks for $24 with 25% off. Store B sells 10 for $26 with 10% off. Identify the amount each discount uses. Calculate both discounts and the prices per notebook. Choose the cheaper offer per notebook and explain.",
+          "The original pack prices are the bases. A saves 25% of $24, or $6. Its unit price is $18/8 = $2.25. B saves 10% of $26, or $2.60. Its unit price is $23.40/10 = $2.34. A costs $0.09 less per notebook.",
+        ],
+        [
+          "A printer charges $32 for 80 cards with 15% off. Another charges $48 for 150 cards with 5% off. Give each percent base and discount. Compare the sale prices per card without rounding. Which printer costs less per card?",
+          "The bases are $32 and $48. The first discount is 0.15 × $32 = $4.80. The second is 0.05 × $48 = $2.40. The unit prices are $27.20/80 = $0.34 and $45.60/150 = $0.304. The second printer costs less per card.",
+        ],
+      ],
+      12: [
+        [
+          "A roll costs $17 for 6 meters. A shop charges for 5 meters at the exact unit rate. Compare rounding the rate to cents first with rounding only the total to cents. Evaluate a receipt for $14.15. Explain which method to use.",
+          "Rounding $17/6 per meter to $2.83 first gives 5 × $2.83 = $14.15. Keeping the fraction gives $85/6, which rounds to $14.17. The receipt is $0.02 low. Round the total once to cents because the shop uses the exact rate.",
+        ],
+        [
+          "A machine fills 7 equal bottles from 16 liters, measured to the nearest liter. Estimate the total in 4 bottles. Compare rounding each bottle to tenths of a liter first with rounding the total to tenths. Evaluate a claim of exactly 9.143 liters.",
+          "Rounding 16/7 to 2.3 liters gives 9.2 liters for four bottles. Keeping 16/7 gives 64/7 ≈ 9.1 liters to the nearest tenth. An uncertainty of half a liter in the batch gives about 0.29 liter in four bottles. Report about 9.1 liters. The measurement cannot support an exact value to thousandths.",
+        ],
+        [
+          "A bus travels 52 kilometers in exactly 9 equal time intervals at constant speed. The distance is measured to the nearest kilometer. Estimate the distance in 5 intervals. Compare rounding to tenths before and after multiplication. Is a report of exactly 28.89 kilometers justified?",
+          "Rounding 52/9 first gives 5.8 × 5 = 29.0 kilometers. Keeping the fraction gives 260/9 ≈ 28.9 kilometers to the nearest tenth. The original measurement can differ by 0.5 kilometer. The estimate for five intervals can differ by about 0.28 kilometer. Report about 28.9 kilometers. Exact hundredths are unjustified.",
+        ],
+      ],
+      13: [
+        [
+          "Write each equation or formula. Define the variables in B and C. A. Six less than twice a number is 28. B. Two rides cost the same for a trip of unknown length. One charges $5 plus $3 per mile. The other charges $9 plus $2 per mile. C. A hall charges $70 plus $8 per guest. Give the total cost.",
+          "A. For number x, write 2x − 6 = 28. B. Let m be miles. Set the first cost equal to the second to get 5 + 3m = 9 + 2m. C. For g guests, the cost C in dollars is C = 70 + 8g.",
+        ],
+        [
+          "Translate each statement. A. Three times the sum of a number and 4 is 33. B. A gym charges $12 plus $6 per visit. Another charges $32 plus $4 per visit. Write an equation for equal costs at the same number of visits. C. Write a formula for pay at $14 per hour plus a $25 bonus. Define each variable.",
+          "A. Use 3(x + 4) = 33 for number x. B. For v visits, the two costs in dollars give 12 + 6v = 32 + 4v. C. For h hours, the pay P in dollars is P = 14h + 25.",
+        ],
+        [
+          "Write an equation or formula for each situation. Define your variables. A. Half the difference of a number and 9 equals 13. B. One printer charges $15 plus $2 per poster. Another charges $3 per poster. Express equal total costs for the same order. C. A tank starts with 95 liters and loses 4 liters per minute. Give its remaining volume before it empties.",
+          "A. Let x be the number. Write (x − 9)/2 = 13. B. For n posters, the dollar costs are equal when 15 + 2n = 3n. C. After t minutes, the volume V in liters is V = 95 − 4t.",
+        ],
+      ],
+      14: [
+        [
+          "Write 5(x − 2) = 35 as a complete sentence. A bike rental costs C = 7 + 3h dollars for h hours. Describe the formula in words. Give the meaning and units of 7, 3 and C. Interpret C when h = 4.",
+          "Five times the difference of a number and 2 equals 35. The rental has a fixed charge of $7 and costs another $3 per hour. C is the total in dollars. Four hours cost 7 + 3 × 4 = 19 dollars.",
+        ],
+        [
+          "Express 24 − 2y = 10 in a complete sentence. A vat contains V = 160 − 5t liters after t minutes. Explain the formula in words. Give the meaning and units of each number and the output. Interpret the value at t = 8.",
+          "Twenty-four minus twice a number equals ten. The vat starts with 160 liters and loses 5 liters per minute. V is the remaining volume in liters. After 8 minutes, 160 − 5 × 8 = 120 liters remain.",
+        ],
+        [
+          "Write (m + 6)/4 = 9 as a complete sentence. A club models its balance by B = 12n − 85 dollars for n tickets sold. Explain the formula. Describe both numbers and the output with units. Interpret the balance for 5 sales.",
+          "When you add six to a number and divide the sum by four, the result is nine. Each ticket adds $12. The club pays a fixed cost of $85. B is the balance in dollars. At five tickets, B = 60 − 85 = −25. The club has a $25 deficit.",
+        ],
+      ],
+      18: [
+        [
+          "A. Solve p(2x − q) = r for x. State the condition on p for your formula. B. Solve 3(2t − 5) + 4 = 25 by distribution. Check the answer.",
+          "A. Divide by p only if p ≠ 0. Then 2x − q = r/p, so x = (r/p + q)/2. B. Expand to get 6t − 15 + 4 = 25. Thus 6t = 36 and t = 6. Check 3(12 − 5) + 4 = 25.",
+        ],
+        [
+          "A. Solve P = 2r + s(w − 4) for w and name the restriction needed to divide. B. Distribute and solve 18 − 2(3y + 1) = 4. Verify your result.",
+          "A. Subtract 2r and divide by s, where s ≠ 0. Then w − 4 = (P − 2r)/s, so w = 4 + (P − 2r)/s. B. Expand to get 16 − 6y = 4. Thus −6y = −12 and y = 2. Check 18 − 2(6 + 1) = 4.",
+        ],
+        [
+          "A. Isolate h in V = k(3h + d) − b. When is the division valid? B. Solve 4(z − 3) − 3(2z + 1) = 7 by distribution. Check your solution.",
+          "A. Add b and divide by k for k ≠ 0. Subtract d and divide by 3 to get h = ((V + b)/k − d)/3. B. Expand to get 4z − 12 − 6z − 3 = 7. Thus −2z = 22 and z = −11. Check 4(−14) − 3(−21) = 7.",
+        ],
+      ],
+      20: [
+        [
+          "Classify each equation as an identity, a contradiction or an equation with one solution. Show why. A. 3(x + 4) = 3x + 12. B. 7 + 2x = 2(x + 5). C. Opposite sides of a rectangle measure 5x − 1 and 2x + 8 centimeters. Write and classify the equation. Find the side length.",
+          "A. Expansion gives 3x + 12 = 3x + 12, an identity. B. Cancel 2x to get 7 = 10, a contradiction with no solution. C. Opposite sides are equal. Solve 5x − 1 = 2x + 8 to get 3x = 9 and x = 3. The unique solution gives 14 cm on each side.",
+        ],
+        [
+          "Find the number of solutions to each equation and explain your classification. A. 4(y − 3) = 4y − 8. B. 6y − 2(y + 5) = 4y − 10. C. Adjacent angles form a straight angle. They measure (3y + 10)° and (2y + 20)°. Write the equation, classify it and find both angles.",
+          "A. Cancel 4y to get −12 = −8. There is no solution. B. Both sides simplify to 4y − 10, an identity for all real y. C. Solve 3y + 10 + 2y + 20 = 180. The equation 5y = 150 has one solution, y = 30. The angles are 100° and 80°.",
+        ],
+        [
+          "Classify each equation by its number of real solutions. Justify each result. A. 2(3t + 1) − t = 5t + 2. B. 9t − 4 = 3(3t − 2). C. A square has side length (t + 2) meters and perimeter (2t + 26) meters. Write and classify the equation. Give the side length and perimeter.",
+          "A. Both sides equal 5t + 2 for every t. This identity has infinitely many solutions. B. Subtract 9t to get −4 = −6, so no solution exists. C. Four sides give 4(t + 2) = 2t + 26. Thus 2t = 18 and t = 9 is the only solution. Each side is 11 m and the perimeter is 44 m.",
+        ],
+      ],
+      21: [
+        [
+          "Solve over the real numbers. Explain the number of solutions in each case. A. |2x − 7| = 9. B. |3x + 6| = 0. C. |5x − 1| = −2.",
+          "A. Set 2x − 7 equal to 9 or −9. This gives x = 8 or x = −1. B. Only zero has absolute value zero. Solve 3x + 6 = 0 to get x = −2. C. Absolute value cannot be negative, so no solution exists.",
+        ],
+        [
+          "Find every real solution and explain why no others exist. A. |4 − 2t| = −6. B. |3t + 2| = 10. C. |5t − 15| = 0.",
+          "A. No absolute value is negative, so there is no solution. B. The expression 3t + 2 must be 10 or −10. These give t = 8/3 and t = −4. C. The expression must be zero. Solving 5t − 15 = 0 gives only t = 3.",
+        ],
+        [
+          "Solve each equation and explain how the right side affects the number of real solutions. A. |6y + 3| = 0. B. |2y + 11| = −1. C. |7 − 3y| = 8.",
+          "A. The expression can only equal zero, so 6y = −3 and y = −1/2. B. A negative absolute value is impossible. C. Set 7 − 3y equal to 8 or −8. Then −3y = 1 or −15, giving y = −1/3 or 5.",
+        ],
+      ],
+      22: [
+        [
+          "Write an absolute value equation with exactly the two marked solutions. Explain the center and distance. On a new number line, graph the solutions of |x − 2| = 5. @dotsA",
+          "The midpoint of −5 and 3 is −1. Each solution is 4 units away, so |x + 1| = 4. For the second equation, mark just −3 and 7 with filled dots.",
+        ],
+        [
+          "Use the two dots to find c and r in |x − c| = r. Then graph all solutions of |2x + 4| = 6 on a separate line. @dotsB",
+          "The midpoint of −3 and 9 is 3. The distance to each point is 6. Write |x − 3| = 6. Divide the second equation by 2 to get |x + 2| = 3. Mark only −5 and 1.",
+        ],
+        [
+          "Write an absolute value equation for the marked points. Explain why it has no other solutions. Draw a different number line for |3 − x| = 4. @dotsC",
+          "The midpoint of −9 and −1 is −5. Use |x + 5| = 4. Only one point on each side is 4 units from −5. For the new graph mark only −1 and 7, each 4 units from 3.",
+        ],
+      ],
+      23: [
+        [
+          "Solve both proportions. State excluded values before cross multiplication. Check each result in the original proportion. A. (x + 4)/(x − 1) = 3/2. B. (2y − 6)/(y − 3) = 5/4.",
+          "A. Exclude 1. Solve 2x + 8 = 3x − 3 to get x = 11. Check 15/10 = 3/2. B. Exclude 3. Multiplying gives 8y − 24 = 5y − 15, so y = 3. The original denominator is zero there. No solution exists.",
+        ],
+        [
+          "Give all real solutions. Identify invalid inputs before cross multiplication and check the candidates. A. 4/(t + 2) = 6/(t + 5). B. (3w + 6)/(w + 2) = 7/2.",
+          "A. Exclude −2 and −5. Solve 4t + 20 = 6t + 12 to get t = 4. Then 4/6 = 6/9. B. Exclude −2. Solve 6w + 12 = 7w + 14 to get w = −2. This would give 0/0 on the left, so there is no solution.",
+        ],
+        [
+          "Solve algebraically. Give denominator restrictions first and check all results. A. (2x − 5)/(x + 4) = 3/5. B. 8/3 = (4z − 8)/(z − 2).",
+          "A. Exclude −4. Cross multiplication gives 10x − 25 = 3x + 12. Thus x = 37/7. Check (39/7)/(65/7) = 3/5. B. Exclude 2. Solve 8z − 16 = 12z − 24 to get z = 2. It makes the original denominator zero, so no solution exists.",
+        ],
+      ],
+      24: [
+        [
+          "Write and solve a proportion for each part. A. A club spends 18% of $450 on supplies. Find the amount. B. A map uses 3 cm for 12 km. How far is 7.5 cm? C. A blend contains 2 parts oats to 3 parts nuts by mass. How many grams of oats are in 350 g of blend?",
+          "A. Set a/450 = 18/100 to get a = $81. B. Match map lengths to actual distances. Solve 3/12 = 7.5/d to get d = 30 km. C. Oats are 2 of 5 parts. Solve m/350 = 2/5 to get m = 140 g.",
+        ],
+        [
+          "Use a proportion for each situation. A. Thirty tickets represent 24% of all tickets. Find the total. B. A model uses 4 cm for 15 m. Find the model length for 42 m. C. A fruit mix is 35% raisins by mass. How much other fruit goes with 140 g of raisins?",
+          "A. Solve 30/T = 24/100 to get T = 125 tickets. B. Match centimeters to meters. Solve 4/15 = x/42 to get x = 11.2 cm. C. If m is other fruit in grams, then 140/(140 + m) = 35/100. Total mass is 400 g. Subtract 140 g to get 260 g.",
+        ],
+        [
+          "Set up and solve three proportions. A. What percent of 160 seats do 52 people occupy if each uses one seat? B. A plan shows 2.5 cm for 6 m. What distance does 9 cm represent? C. A blend uses 3 parts tea to 5 parts herbs by mass. How many grams of herbs go with 72 g of tea?",
+          "A. Solve 52/160 = p/100 to get 32.5%. B. Match centimeters to meters. Solve 2.5/6 = 9/d to get d = 21.6 m. C. Match tea to herbs. Solve 3/5 = 72/h to get h = 120 g.",
+        ],
+      ],
+      26: [
+        [
+          "A cart moves at a constant 54 kilometers per hour for 35 seconds. Find the distance in meters. Use d = vt, where v is speed and t is time. Show the unit factors. Use 1 km = 1000 m and 1 h = 3600 s.",
+          "Convert speed to match the time. Multiply (54 km/h)(1000 m/km)(1 h/3600 s) = 15 m/s. The kilometer and hour units cancel. Then d = (15 m/s)(35 s) = 525 m.",
+        ],
+        [
+          "A rectangular board is 1.8 m long and 45 cm wide. Find the area in square meters and square centimeters. Show the conversion factors and explain why the area conversion uses two factors. Use A = lw and 1 m = 100 cm.",
+          "Convert (45 cm)(1 m/100 cm) = 0.45 m. Then A = (1.8 m)(0.45 m) = 0.81 m². Each length contributes one conversion factor. Compute (0.81 m²)(100 cm/1 m)² = 8100 cm².",
+        ],
+        [
+          "A pump moves 2.4 liters per minute at a constant rate for 1 hour 15 minutes. Find the volume in milliliters. Use V = rt, where r is rate and t is time. Show how the units cancel. Use 1 h = 60 min and 1 L = 1000 mL.",
+          "Convert (1 h)(60 min/1 h) + 15 min = 75 min. Then V = (2.4 L/min)(75 min) = 180 L because minutes cancel. Convert (180 L)(1000 mL/1 L) = 180000 mL.",
+        ],
+      ],
+      27: [
+        [
+          "At hour 0 a sensor reads −3 °C. At hours 1 and 4 it reads 2 °C. Use time as the input. Make a table, a mapping diagram, a set of ordered pairs and a graph of just these readings. Give the domain and range.",
+          "Use columns for hours and degrees Celsius. The rows give {(0, −3), (1, 2), (4, 2)}. Draw arrows 0 → −3, 1 → 2 and 4 → 2. Plot the three separate points with hours on the horizontal axis. The domain is {0, 1, 4}. List the repeated output once in the range {−3, 2}.",
+        ],
+        [
+          "A relation pairs −2 with both 1 and 4. It pairs 3 with 1. The first number in each pair is the input. Show the relation in a table, a mapping diagram, ordered pairs and a graph. List its domain and range.",
+          "Use input and output columns with rows (−2, 1), (−2, 4) and (3, 1). The relation is {(−2, 1), (−2, 4), (3, 1)}. Draw two arrows from −2 to 1 and 4. Draw 3 → 1. Plot just these three points, with two directly above x = −2. The domain is {−2, 3}. The range is {1, 4}.",
+        ],
+        [
+          "A survey records the number of books on each shelf. Shelves 2, 3, 5 and 6 have 4, 0, 4 and 1 books, respectively. Use the shelf number as input. Make a table and a mapping. Write the set of ordered pairs and draw the graph. State the domain and range.",
+          "Label the columns shelf and books. The rows form the set {(2, 4), (3, 0), (5, 4), (6, 1)}. Draw arrows 2 → 4, 3 → 0, 5 → 4 and 6 → 1. Plot four separate points with shelf number on the horizontal axis. Include (3, 0). The domain is {2, 3, 5, 6}. The range is {0, 1, 4}.",
+        ],
+      ],
+      28: [
+        [
+          "A runner tracks distance from the start along a straight route. Identify the independent and dependent variables. Interpret each axis, one grid interval on each axis, the origin and the point at 6 minutes. @axesA",
+          "Time is the independent variable on the horizontal axis. Distance depends on time. Each interval represents 2 minutes horizontally and 100 meters vertically. At time zero the runner is at the start. At 6 minutes the runner is 300 m from the start.",
+        ],
+        [
+          "A pump adds water to a tank. Name the input and output. Read one interval on each axis. Interpret the origin and the marked point at 15 seconds. Is the tank empty at the start? @axesB",
+          "Time controls the volume added. The horizontal grid interval is 5 seconds. The vertical interval is 2 liters. At 0 seconds the pump has added 0 liters. At 15 seconds it has added 6 liters. The graph does not show the starting volume.",
+        ],
+        [
+          "A printer counts labels from the start of a job. Identify the variable on each axis and its role. Explain one grid interval in each direction, the origin and the reading at 4 minutes. @axesC",
+          "Elapsed time is the independent variable. The number of labels printed depends on time. One interval represents 1 minute horizontally and 25 labels vertically. The printer starts with zero completed labels and has completed 100 labels at minute 4.",
+        ],
+      ],
+      31: [
+        [
+          "Let f(x) = x² + 3x − 4. Find f(t − 2). Show the substitution before you simplify.",
+          "Replace both occurrences of x with t − 2. Then f(t − 2) = (t − 2)² + 3(t − 2) − 4 = t² − 4t + 4 + 3t − 6 − 4 = t² − t − 6.",
+        ],
+        [
+          "For g(u) = 2u² − u + 6, evaluate g(3a + 1). Show how you square the input. Combine like terms.",
+          "Write g(3a + 1) = 2(3a + 1)² − (3a + 1) + 6. Expand to get 2(9a² + 6a + 1) − 3a − 1 + 6. The result is 18a² + 9a + 7.",
+        ],
+        [
+          "If h(p) = 7 − p² + 2p, simplify h(4 − b). Show how you handle the minus sign before the square.",
+          "Substitute to get 7 − (4 − b)² + 2(4 − b). This gives 7 − (16 − 8b + b²) + 8 − 2b. Distribute the minus sign to obtain −b² + 6b − 1.",
+        ],
+      ],
+      33: [
+        [
+          "A print shop charges C(n) dollars for n posters. Explain C(7) = 42 in a sentence. Identify the input, output and units. Can you determine C(1), the total charge for an order of one poster?",
+          "The input is 7 posters. The output is 42 dollars. The shop charges 42 dollars for the entire order of 7 posters. The equation alone does not give C(1). The shop could charge a fixed fee.",
+        ],
+        [
+          "A diver measures height H(t) in meters relative to the water surface. Time t is in minutes after the dive starts. Explain H(6) = −11. Give both quantities and units. What does the sign tell you?",
+          "The input is 6 minutes after the start. The output is −11 meters relative to the surface. At that time the diver is 11 meters below the surface. The sign describes position alone. It gives no direction of motion.",
+        ],
+        [
+          "A delivery van has R(d) liters of fuel left after traveling d kilometers. Interpret R(85) = 14. Include both units. Can you conclude that the van has used 14 liters? Explain.",
+          "The input is 85 kilometers traveled. The output is 14 liters remaining. After 85 kilometers, the tank still holds 14 liters. The amount used depends on the starting amount, which this value does not supply.",
+        ],
+      ],
+      35: [
+        [
+          "Classify each relation as linear or nonlinear. Justify each answer. Use the graph, the equation y = 2x(x + 1) − 2x² and the table of pairs (0, 1), (1, 3), (3, 9). @linearA",
+          "The graph curves and has different slopes on the two sides of its lowest point. It is nonlinear. Simplify the rule to y = 2x, which is linear. The table gives slopes 2 and 3, so no single line fits it.",
+        ],
+        [
+          "Decide whether each representation is linear. Explain using the graph, the equation y = (x − 2)² − 4 and the table (−2, 8), (0, 4), (3, −2). @linearB",
+          "The graph is one straight segment with slope −1. The equation simplifies to y = x² − 4x, which is nonlinear. The table gives slopes −4/2 and −6/3, both −2. The listed points lie on a line.",
+        ],
+        [
+          "For the graph, the rule 3y + 2x = 6 and the table (1, 4), (2, 7), (4, 10), decide whether each is linear. Explain your tests. @linearC",
+          "The graph changes slope at its corner, so it is nonlinear. The rule is y = 2 − (2/3)x, which is linear. The table gives slopes 3 and 3/2. The points do not lie on one line.",
+        ],
+      ],
+      36: [
+        [
+          "Rewrite y = 5(x − 2) + 3 in standard form Ax + By = C. Use integers with no common factor greater than 1 and A > 0. Show the steps.",
+          "Distribute to get y = 5x − 10 + 3 = 5x − 7. Move the variable terms to the same side. This gives 5x − y = 7.",
+        ],
+        [
+          "Put y − 4 = −(3/5)(x + 10) in standard form Ax + By = C. Use integer coefficients with no common factor greater than 1. Make A positive.",
+          "Multiply both sides by 5. Then 5y − 20 = −3(x + 10) = −3x − 30. Add 3x and 20 to both sides to get 3x + 5y = −10.",
+        ],
+        [
+          "Convert 4(y + 2) = 6(x − 3) to Ax + By = C. Show the distribution and simplify to integers with no common factor greater than 1 and a positive A.",
+          "Expand to get 4y + 8 = 6x − 18. Move the variable terms together to obtain 6x − 4y = 26. Divide by 2 to get 3x − 2y = 13.",
+        ],
+      ],
+      38: [
+        [
+          "A roll has L(t) = 24 − 4t meters of cloth left after t minutes, for 0 ≤ t ≤ 6. Graph L and the line y = 8. Solve L(t) = 8 and find and interpret the zero of L. On separate axes, graph both sides of x² = 2x + 3. Mark the intersections and check all solutions.",
+          "Draw the segment from (0, 24) to (6, 0). It meets y = 8 at (4, 8) because 24 − 4(4) = 8. The zero is 6 because L(6) = 0. The roll is empty after 6 minutes. Draw y = x² with vertex (0, 0) and y = 2x + 3 through (0, 3) and (1, 5). They meet at (−1, 1) and (3, 9). Both sides give 1 at −1 and 9 at 3.",
+        ],
+        [
+          "A bicycle is D(t) = 35 − 5t kilometers from the finish after t hours, for 0 ≤ t ≤ 7. Graph D. Use a horizontal line to solve D(t) = 20. Find and interpret the zero. On a second graph solve x² − 2x = 8. Label all crossings between the two sides of each equation. Verify your answers.",
+          "Graph the segment from (0, 35) to (7, 0). The line y = 20 meets it at (3, 20). Check D(3) = 20 and D(7) = 0. The rider reaches the finish after 7 hours. Sketch y = (x − 1)² − 1 with vertex (1, −1) and the line y = 8. The crossings are (−2, 8) and (4, 8). Both x = −2 and x = 4 work because 4 + 4 = 8 and 16 − 8 = 8.",
+        ],
+        [
+          "A drone descends from a platform. Its height above the ground is H(t) = 45 − 3t meters for 0 ≤ t ≤ 15 seconds. Graph both sides of H(t) = 12. Solve it and explain the zero of H. On new axes solve x² + 1 = 3x + 5 by graphing both sides. Label the intersections and check the solutions.",
+          "Draw the segment from (0, 45) to (15, 0). It crosses y = 12 at (11, 12). Check H(11) = 12 and H(15) = 0. The drone reaches the ground after 15 seconds. Graph the upward parabola with vertex (0, 1) and the line through (0, 5) and (1, 8). They meet at (−1, 2) and (4, 17). At x = −1 both sides equal 2. At x = 4 both equal 17.",
+        ],
+      ],
+      41: [
+        [
+          "Identify every interior relative maximum and minimum. Give each input and output. Compare nearby values on both sides. @turnA",
+          "Relative maxima occur at (−3, 3) and (2, 2). The graph rises then falls at each. The relative minimum is (0, −2), where the graph falls then rises.",
+        ],
+        [
+          "Read the interior turning points. Which are relative minima? Which are relative maxima? Explain why a local low point need not be the lowest point. @turnB",
+          "Relative minima occur at (−2, −1) and (3, −3). Each has higher neighbors on both sides. The first minimum lies above the second. The relative maximum is (1, 3), with lower neighbors on both sides.",
+        ],
+        [
+          "A student claims that a relative maximum must have a positive output. Use the graph to evaluate the claim. Identify both interior extrema and justify their types. @turnC",
+          "At (−1, −1) the graph changes from rising to falling. This negative output is a relative maximum. At (2, −5) the graph changes from falling to rising, so this point is a relative minimum.",
+        ],
+      ],
+      43: [
+        [
+          "The graph shows the total cost in dollars of making x cards. Each card sells for $4. All cards sell. Write cost, revenue and profit rules. Compare both starting values and rates. Find the break-even quantity and the first profitable whole quantity. @moneyA",
+          "The graph gives C(x) = 6 + 2x. Revenue R(x) = 4x starts at zero and grows by $4 per card. Cost starts at $6 and grows by $2. Profit P(x) = 2x − 6. At 3 cards both amounts equal $12. The first profit occurs at 4 cards.",
+        ],
+        [
+          "The graph gives sales revenue in dollars for x bags. A stall costs $8 plus $1 per bag. Each bag sells. Compare initial amounts and slopes. Write cost, revenue and profit rules. When do sales cover costs exactly? Find the profit at 5 bags. @moneyB",
+          "Revenue rises from $0 by $3 per bag. Cost rises from $8 by $1 per bag. Thus R(x) = 3x, C(x) = 8 + x and P(x) = 2x − 8. At 4 bags both amounts are $12. The profit at 5 bags is $2.",
+        ],
+        [
+          "The graph shows the total cost in dollars for x books. A club sells every book at $5. Write the two linear rules and the profit rule. Compare the intercepts and rates. Find the first whole quantity with a profit and explain why no whole quantity breaks even. @moneyC",
+          "Cost C(x) = 5 + 3x starts at $5 and increases by $3 per book. Revenue R(x) = 5x starts at $0 and increases by $5. Profit P(x) = 2x − 5 vanishes at x = 2.5. The club sells whole books. The first profit is $1 at 3 books.",
+        ],
+      ],
+      44: [
+        [
+          "Graph 2x + 5y = 20 from a table for x = −5, 5 and 15. On new axes, graph the same line using only the intercepts. Show how to find both intercepts. Check one table point on the second graph.",
+          "Use y = (20 − 2x)/5. The table gives (−5, 6), (5, 2) and (15, −2). Plot them and draw the line. For y = 0 solve 2x = 20. For x = 0 solve 5y = 20. Draw the second line through (10, 0) and (0, 4). It passes through (5, 2) since 10 + 10 = 20.",
+        ],
+        [
+          "Make a table for 3x − 4y = −12 at x = −8, 4 and 8. Plot the points and draw the line. Find the intercepts by substitution. Draw a second graph from the intercepts and check a table point.",
+          "Use y = (3x + 12)/4 to get (−8, −3), (4, 6) and (8, 9). Draw the line through these points. Set y = 0 to get 3x = −12. Set x = 0 to get −4y = −12. Draw the second line through (−4, 0) and (0, 3). Check (4, 6) because 12 − 24 = −12.",
+        ],
+        [
+          "Draw 5x + 2y = −10 twice. First make a table for x = −4, 2 and 4 and use the points. Then calculate both intercepts and use those points alone. Verify a table point on the second line.",
+          "Solving for y gives y = (−10 − 5x)/2. Plot (−4, 5), (2, −10) and (4, −15). Draw the line. Set y = 0 to get x = −2 and x = 0 to get y = −5. Draw the second line through (−2, 0) and (0, −5). It includes (2, −10) because 10 − 20 = −10.",
+        ],
+      ],
+      45: [
+        [
+          "A straight segment shows the amount of water left in a tank, in liters, against time in minutes. Its endpoints are (0, 63) and (9, 0). Identify each intercept. Explain both in context.",
+          "The y-intercept is (0, 63). The tank starts with 63 liters. The x-intercept is (9, 0). After 9 minutes, the tank is empty.",
+        ],
+        [
+          "A prepaid card balance decreases linearly with time on a call. The horizontal axis shows minutes and the vertical axis shows dollars. The graph meets the axes at (16, 0) and (0, 12). Name the intercepts. Explain what each means.",
+          "The x-intercept is (16, 0). After 16 minutes the balance reaches zero dollars. The y-intercept is (0, 12). The card holds 12 dollars at the start of the call.",
+        ],
+        [
+          "A machine cuts a strip at a constant rate. Its graph shows length remaining in centimeters against running time in seconds. It joins (0, 150) to (25, 0). Which point is each intercept? Explain both with units.",
+          "The y-intercept (0, 150) means 150 centimeters remain when the machine starts. The x-intercept (25, 0) means the machine finishes the strip after 25 seconds.",
+        ],
+      ],
+      46: [
+        [
+          "Rewrite 4x + 3y = 24 in slope-intercept form. Then solve for x in terms of y. Use these forms to identify the slope and both intercepts as points.",
+          "From 3y = 24 − 4x, obtain y = −(4/3)x + 8. The slope is −4/3 and the y-intercept is (0, 8). From 4x = 24 − 3y, obtain x = 6 − (3/4)y. At y = 0 the x-intercept is (6, 0).",
+        ],
+        [
+          "For 5x − 2y = −20, write one equivalent equation with y alone and another with x alone. State the slope of y against x. Give the two intercepts as ordered pairs.",
+          "Subtract 5x and divide by −2 to obtain y = (5/2)x + 10. The slope is 5/2 and the y-intercept is (0, 10). Add 2y and divide by 5 to get x = (2/5)y − 4. Setting y = 0 gives the x-intercept (−4, 0).",
+        ],
+        [
+          "The line 7y + 14 = −2x can be written with either variable alone on the left. Show both forms. Use them to find the slope of y against x and both intercepts.",
+          "Subtract 14 and divide by 7 to get y = −(2/7)x − 2. The slope is −2/7 and the y-intercept is (0, −2). Dividing the original equation by −2 gives x = −(7/2)y − 7. The x-intercept is (−7, 0).",
+        ],
+      ],
+      48: [
+        [
+          "A straight road drops 18 meters in 300 meters of horizontal travel east. A marker at the start is at elevation 245 meters. Find the signed grade as a percentage. Explain the slope in meters per horizontal kilometer. Find the elevation 150 meters east of the start.",
+          "Take east as positive. The grade is −18/300 = −0.06 = −6%. Elevation falls 60 meters per horizontal kilometer. At 150 meters east, the drop is 0.06(150) = 9 meters. The marker there would be at 245 − 9 = 236 meters.",
+        ],
+        [
+          "A straight trail gains 28 m over 400 m horizontally toward the north. Its starting elevation is 380 m. Find the grade as a percent. Interpret it in meters per horizontal kilometer. Find the elevation 250 m north of the start.",
+          "Use north as the positive direction. The slope is 28/400 = 0.07. The grade is 7%. The trail rises at a rate of 70 m per horizontal kilometer. At 250 m the rise is 0.07(250) = 17.5 m, so the elevation is 397.5 m.",
+        ],
+        [
+          "A straight underwater cable starts 6 m below sea level. It ends 18 m below sea level at a point 240 m horizontally to the west. Treat west as positive. Find the signed percent grade. Interpret the rate per horizontal kilometer. How far below sea level is the cable 80 m west of the start?",
+          "Use elevations −6 m and −18 m. The slope is (−18 + 6)/240 = −0.05. The grade is −5%, a drop of 50 m per horizontal kilometer. At 80 m the elevation is −6 − 0.05(80) = −10 m. The cable is 10 m below sea level.",
+        ],
+      ],
+      51: [
+        [
+          "A reservoir contains 920 liters at 2 hours and 695 liters at 7 hours. Find the average rate of change in volume. Explain the sign and include units.",
+          "The volume changes by 695 − 920 = −225 liters in 7 − 2 = 5 hours. The rate is −225/5 = −45 liters per hour. The reservoir loses an average of 45 liters each hour.",
+        ],
+        [
+          "At minute 4, a conveyor has delivered 58 cartons. At minute 13, it has delivered 193 cartons. Calculate the average rate of change in the count. State the units and interpret the sign.",
+          "The count rises by 193 − 58 = 135 cartons in 13 − 4 = 9 minutes. The rate is 135/9 = 15 cartons per minute. The positive sign shows an increase in the total delivered.",
+        ],
+        [
+          "A freezer reads 5 °C at minute 8 and −13 °C at minute 20. Calculate and interpret the average rate of change in temperature over this interval.",
+          "The temperature changes by −13 − 5 = −18 °C over 20 − 8 = 12 minutes. The rate is −18/12 = −1.5 °C per minute. The temperature falls by an average of 1.5 °C each minute.",
+        ],
+      ],
+      52: [
+        [
+          "Find the slope through (−4, 6) and (2, −3). Show the calculation in both point orders. Then find the slope through (2, −3) and (2, 7). Explain any undefined result.",
+          "Use (−3 − 6)/(2 − (−4)) = −9/6 = −3/2. In reverse, (6 − (−3))/(−4 − 2) = 9/(−6) = −3/2. The second pair gives (7 − (−3))/(2 − 2) = 10/0. The line is vertical, so the slope is undefined.",
+        ],
+        [
+          "Let A = (−5, −2), B = (3, 4) and C = (−5, 8). Calculate the slope of AB from A to B and from B to A. Find the slope of AC. Explain your results.",
+          "From A to B, the slope is (4 + 2)/(3 + 5) = 6/8 = 3/4. In reverse, (−2 − 4)/(−5 − 3) = −6/(−8) = 3/4. Both changes reverse sign. For AC the run is zero. The quotient 10/0 is undefined.",
+        ],
+        [
+          "The points P = (7, −6), Q = (−1, −6) and R = (−1, 5) form a triangle. Calculate the slope of PQ in both point orders. Calculate the slope of QR. Explain why the results for the two sides differ.",
+          "From P to Q, the slope is (−6 + 6)/(−1 − 7) = 0/(−8) = 0. In reverse, 0/8 = 0. PQ is horizontal. For QR the slope calculation gives (5 + 6)/(−1 + 1) = 11/0. QR is vertical. Division by zero is undefined.",
+        ],
+      ],
+      53: [
+        [
+          "Each list gives all the points of a function. A has (−1, 8), (1, 4) and (4, −2). B has (0, 1), (2, 7) and (5, 13). Compute the rate on each consecutive interval. Which functions are linear? Explain.",
+          "For A the rates are (4 − 8)/2 = −2 and (−2 − 4)/3 = −2. The constant rate makes A linear on its domain. For B the rates are (7 − 1)/2 = 3 and (13 − 7)/3 = 2. The rate changes, so B is nonlinear.",
+        ],
+        [
+          "Two functions have domain {0, 3, 4, 8}. In that order, the outputs of F are 2, 8, 10, 14. The outputs of G are −3, 3, 5, 13. Test each for linearity. Show the rate of change on every consecutive interval.",
+          "The input changes are 3, 1 and 4. The rates for F are 6/3 = 2, 2/1 = 2 and 4/4 = 1. The last rate differs, so F is nonlinear. For G the rates are 6/3 = 2, 2/1 = 2 and 8/4 = 2. G is linear on the given domain.",
+        ],
+        [
+          "A student claims equal changes in output always show linearity. At the only inputs 1, 5 and 7, function P has outputs 9, 5 and 1. Function Q has outputs 9, 5 and 3. Compare consecutive rates for both functions. Decide which are linear and assess the claim.",
+          "For P the rates are (5 − 9)/4 = −1 and (1 − 5)/2 = −2. Equal drops over unequal input steps give different rates here. P is nonlinear and disproves the claim. For Q the rates are −4/4 = −1 and −2/2 = −1. Q is linear on these inputs.",
+        ],
+      ],
+      54: [
+        [
+          "A line through (−2, 7) and (4, a) has slope −5/3. Another line through (b, −1) and (7, 5) has slope 3/2. Write a slope equation for each. Find a and b and check the slopes.",
+          "Use (a − 7)/(4 + 2) = −5/3. Then a − 7 = −10, so a = −3. Check −10/6 = −5/3. For the second line, 6/(7 − b) = 3/2 gives 12 = 3(7 − b). Thus b = 3. Check 6/4 = 3/2.",
+        ],
+        [
+          "Find u if the slope through (u, 6) and (2, −2) is −4/5. Find v if the slope through (5, v) and (−4, 1) is 2/3. Show each slope equation and verify each answer.",
+          "For u, use −8/(2 − u) = −4/5. This gives 2 − u = 10, so u = −8. Check −8/10 = −4/5. For v, use (1 − v)/(−9) = 2/3. Thus 1 − v = −6 and v = 7. Check −6/(−9) = 2/3.",
+        ],
+        [
+          "Line AB has slope 7/4 with A = (−6, −3) and B = (2, p). Line CD has slope −2 with C = (4, 1) and D = (q, 11). Write the two slope equations. Solve for p and q and check both results.",
+          "For AB, (p + 3)/8 = 7/4 gives p + 3 = 14, so p = 11. Check 14/8 = 7/4. For CD, 10/(q − 4) = −2 gives q − 4 = −5, so q = −1. Check 10/(−5) = −2.",
+        ],
+      ],
+      56: [
+        [
+          "On separate axes, graph y = (2/3)x − 4 and 3x + 2y = 8. For each line show the y-intercept and a slope step. Check a second point in the original equation.",
+          "Start at (0, −4). Move right 3 and up 2 to (3, −2). Check −2 = (2/3)3 − 4. Draw the line through the points. Rewrite the second rule as y = −(3/2)x + 4. Start at (0, 4). Move right 2 and down 3 to (2, 1). Check 3(2) + 2(1) = 8. Draw the second line.",
+        ],
+        [
+          "Sketch the lines 4x − 3y = 9 and y = −(1/4)x + 2 on separate grids. Mark each y-intercept and use the slope to plot another point. Verify each new point by substitution.",
+          "Isolate y to obtain y = (4/3)x − 3. From (0, −3) move right 3 and up 4 to (3, 1). Check 4(3) − 3(1) = 9. Draw this line. For the second graph start at (0, 2). Move right 4 and down 1 to (4, 1). Check 1 = −(1/4)4 + 2. Draw the line through the two points.",
+        ],
+        [
+          "Graph y = −(5/2)x − 1 and 2x − 5y = −15. Use a separate plane for each. Show the starting point on the y-axis and the rise and run to another point. Check that point in the given equation.",
+          "Draw the first line from (0, −1) through (2, −6). The run is 2 and the rise is −5. Check −6 = −(5/2)2 − 1. Rewrite the second equation as y = (2/5)x + 3. Use a run of 5 and rise of 2 to draw the line through (0, 3) and (5, 5). Check 2(5) − 5(5) = −15.",
+        ],
+      ],
+      58: [
+        [
+          "Rewrite 7x − 4y = 20 in slope-intercept form. Show how you isolate y. State the slope and the y-intercept.",
+          "Subtract 7x to obtain −4y = 20 − 7x. Divide both terms by −4. The result is y = (7/4)x − 5. The slope is 7/4 and the y-intercept is (0, −5).",
+        ],
+        [
+          "Convert 9x + 6y = −15 to y = mx + b. Show the sign of each term. Identify the slope and the intercept on the y-axis.",
+          "Subtract 9x from both sides. Then 6y = −9x − 15. Divide by 6 to obtain y = −(3/2)x − 5/2. The slope is −3/2 and the y-intercept is (0, −5/2).",
+        ],
+        [
+          "Put −8x − 3y = −12 into slope-intercept form. Explain the sign of the slope and give the y-intercept.",
+          "Add 8x to obtain −3y = 8x − 12. Divide each term by −3. Then y = −(8/3)x + 4. The positive coefficient 8 divided by −3 gives slope −8/3. The y-intercept is (0, 4).",
+        ],
+      ],
+      59: [
+        [
+          "Write the equation of a line with slope −3/5 and y-intercept (0, 7). Use slope-intercept form. Verify the intercept and the change in y when x increases from 0 to 5.",
+          "Substitute m = −3/5 and b = 7 into y = mx + b. This gives y = −(3/5)x + 7. At 0 the output is 7. At 5 it is 4. The slope is (4 − 7)/5 = −3/5.",
+        ],
+        [
+          "A line crosses the y-axis at (0, −6). Its slope is 5/4. Write the rule in slope-intercept form. Use the outputs at 0 and 4 to check both parameters.",
+          "Use m = 5/4 and b = −6. The equation is y = (5/4)x − 6. The outputs are −6 at x = 0 and −1 at x = 4. The intercept is correct and the slope is (−1 + 6)/4 = 5/4.",
+        ],
+        [
+          "The slope of a line is −4 and its y-intercept is (0, −3/2). Write its equation in slope-intercept form. Check it at x = 0 and x = 2 to verify the intercept and slope.",
+          "Substitute m = −4 and b = −3/2. The equation is y = −4x − 3/2. The outputs at 0 and 2 are −3/2 and −19/2. The slope is (−19/2 + 3/2)/2 = −4.",
+        ],
+      ],
+      61: [
+        [
+          "Let f(x) = x and g(x) = 4f(x). Describe the dilation shown by the output rule. Compare both functions at 0 and 3. Could a single translation produce g?",
+          "Multiply each output by 4 for a vertical stretch by 4. Both outputs at 0 are 0. At 3 they are 3 and 12. The change is not constant. A translation preserves slope. The input rule f(4x) gives the same line by horizontal compression.",
+        ],
+        [
+          "For f(x) = x, the rule g(x) = f(x)/3 scales the output. Describe the dilation. Compare the two outputs at −6 and 9. Explain why a shift cannot do this.",
+          "Compress vertically by a factor of 1/3. At −6 the output changes from −6 to −2. At 9 it changes from 9 to 3. The changes are +4 and −6. A shift of a line preserves its slope. A horizontal stretch by 3 also gives this line.",
+        ],
+        [
+          "Start with f(x) = x. Describe the dilation in h(x) = f(5x) as an input change. Compare f and h at 1 and 2. Give an output change that produces the same graph.",
+          "To obtain the old output at u, solve 5x = u. Each horizontal coordinate becomes u/5. This compresses horizontally by a factor of 1/5. The outputs at 1 change from 1 to 5 and at 2 from 2 to 10. A vertical stretch by 5 also gives y = 5x.",
+        ],
+      ],
+      62: [
+        [
+          "For f(x) = x, compare f(4) and −f(4). Which axis gives the reflection in g(x) = −f(x) if each input stays fixed? Could the other axis produce the same line? Explain.",
+          "The output at 4 changes from 4 to −4. The point (4, 4) moves to (4, −4) across the x-axis. Reflection across the y-axis sends it to (−4, 4). Both images lie on y = −x because f(−x) = −f(x) for this parent.",
+        ],
+        [
+          "Let f(x) = x and h(x) = f(−x). Name the reflection shown by this input change. Track (−5, −5). Compare this with negating each output instead.",
+          "Negating the input reflects the graph across the y-axis. The point moves to (5, −5). Negating the output reflects across the x-axis and gives (−5, 5). Both rules give y = −x. The point mappings differ.",
+        ],
+        [
+          "A reflection of y = x sends (7, 7) to (7, −7). Write the new rule using f(x) = x. Name the axis. Does the rule y = −x alone identify this axis? Justify your answer.",
+          "The fixed input and opposite output give g(x) = −f(x), a reflection across the x-axis. The rule alone cannot identify the axis. Reflection across the y-axis gives f(−x) = −x and sends (7, 7) to (−7, 7).",
+        ],
+      ],
+      63: [
+        [
+          "Let f(x) = x. Describe the input shift in g(x) = f(x − 6). Compare f(0) and g(0). Where does the original origin move? Give a vertical shift with the same graph.",
+          "Solve x − 6 = 0 to find the new position of the origin, (6, 0). Shift right 6. At input 0, the output changes from 0 to −6. Shifting down 6 also gives y = x − 6.",
+        ],
+        [
+          "For f(x) = x, describe the output change in h(x) = f(x) + 8. Compare both graphs at x = 0. Which horizontal translation gives the same line? Track the origin in both cases.",
+          "Shift up 8. At 0 the output changes from 0 to 8. The origin moves to (0, 8). A shift left 8 sends the origin to (−8, 0) and gives f(x + 8) = x + 8, the same line.",
+        ],
+        [
+          "Let f(x) = x. The input rule p(x) = f(x + 5) moves the parent graph. Describe the shift. Compare the outputs at 0. Show how a different translation gives the same graph.",
+          "Shift left 5 because x + 5 = 0 at x = −5. The origin moves to (−5, 0). The outputs at 0 are 0 and 5. Moving up 5 sends the origin to (0, 5) and gives f(x) + 5 = x + 5.",
+        ],
+      ],
+      64: [
+        [
+          "Let f(x) = 2x + 7. Compare f(x − 4) and f(x) − 8. Identify the input or output change in each before simplifying. Track (0, 7) and compare the resulting lines.",
+          "Subtracting 4 inside moves the graph right 4 and takes (0, 7) to (4, 7). Subtracting 8 outside moves it down 8 and takes (0, 7) to (0, −1). Both simplify to 2x − 1. The same line can result from different shifts.",
+        ],
+        [
+          "For f(x) = 3x − 5, classify f(2x) and 2f(x) as horizontal or vertical changes before expanding. Track (2, 1) in each. Do these rules give the same line?",
+          "The input factor 2 compresses horizontally by 1/2. The point goes to (1, 1). The output factor 2 stretches vertically by 2 and gives (2, 2). The rules 6x − 5 and 6x − 10 differ in intercept. For a line through the origin the rules would agree.",
+        ],
+        [
+          "For f(x) = −4x + 9, compare f(x + 3) with f(x) − 12. Describe each transformation before simplifying. Where does (1, 5) move in each case? Compare the graphs.",
+          "The input change shifts left 3 and gives (−2, 5). The output change shifts down 12 and gives (1, −7). Expanding gives −4x − 12 + 9 and −4x + 9 − 12. Both graphs are the line y = −4x − 3.",
+        ],
+      ],
+      65: [
+        [
+          "A printer charges f(n) = 18 + 3n dollars for n posters. Each order has at least one poster. The setup fee rises by $5. The price per poster falls by $1. Write the new cost using f, simplify it and check the cost of 6 posters.",
+          "Add 5 once and subtract 1 for each poster. The new rule is g(n) = f(n) + 5 − n = 23 + 2n for whole numbers n ≥ 1. Six posters cost $35. The old cost was $36 and the change is $5 − $6 = −$1.",
+        ],
+        [
+          "A bike rental costs C(h) = 12 + 8h dollars for h hours. The fixed fee falls by $4 and the hourly rate increases by 25%. Write the new rule in terms of C. Simplify and compare the two costs for 3 hours.",
+          "The hourly increase is 0.25·8 = $2. Thus D(h) = C(h) − 4 + 2h = 8 + 10h. At 3 hours, the old cost is $36. The new cost is $38. The $4 reduction applies only once.",
+        ],
+        [
+          "A courier charges P(d) = 9 + 2d dollars for d kilometers. The new base charge is twice the old one. The distance rate falls by $0.50 per kilometer. Use P to write and simplify the new rule. Check both charges at 10 km.",
+          "Doubling the base adds $9 once. The distance discount is $0.50 times d. Thus Q(d) = P(d) + 9 − 0.50d = 18 + 1.50d. For 10 km, the old charge is $29 and the new charge is $33.",
+        ],
+      ],
+      66: [
+        [
+          "Shift f(x) = 4x − 1 right 3 units. Then increase every output by 5. Write the rule after each step using f. Simplify the final rule. Track (0, −1).",
+          "Use f(x − 3) for the right shift. Then g(x) = f(x − 3) + 5 = 4(x − 3) − 1 + 5 = 4x − 8. The point moves to (3, −1) and then (3, 4). The equivalent rule f(x) − 7 alone does not show both steps.",
+        ],
+        [
+          "Shift f(x) = −2x + 6 left 4 units. Reflect the result across the x-axis. Write each rule with f and simplify the last one. Track (1, 4).",
+          "The left shift gives f(x + 4). Reflect the output to get −f(x + 4) = −[−2(x + 4) + 6] = 2x + 2. The point moves to (−3, 4) and then (−3, −4). An equivalent final line must still show the requested changes.",
+        ],
+        [
+          "Start with f(x) = 3x + 2. Multiply all outputs by 2. Then shift the graph right 5 units and down 1 unit. Give each rule in terms of f. Simplify the final rule and track (0, 2).",
+          "Use 2f(x), then 2f(x − 5), then 2f(x − 5) − 1. This gives 2[3(x − 5) + 2] − 1 = 6x − 27. The point moves to (0, 4), (5, 4) and (5, 3). Other transformations can yield the same line. Check the steps shown.",
+        ],
+      ],
+      67: [
+        [
+          "Decide whether each finite sequence is arithmetic. Compare all consecutive differences. Identify the first change if there is one. A starts 17, 12, 7, 2, −3. B starts 17, 12, 7, 1, −4. Use only these terms.",
+          "Subtract each term from the next. A has differences −5, −5, −5, −5, so it is arithmetic with d = −5. B has −5, −5, −6, −5. The change from 7 to 1 breaks the pattern. B is not arithmetic.",
+        ],
+        [
+          "Classify the lists A = (−8, −4, 0, 4, 9) and B = (−11, −7, −3, 1, 5). Show all consecutive differences. Give the common difference or the first pair that breaks the pattern.",
+          "A gives 4, 4, 4, 5. The change from 4 to 9 differs from the earlier changes, so A is not arithmetic. B gives 4, 4, 4, 4 and is arithmetic with d = 4.",
+        ],
+        [
+          "Are the finite sequences (6, 6, 6, 6) and (9, 6, 4, 1) arithmetic? Justify each answer with differences. Locate the first mismatch if one occurs.",
+          "The first differences are 0, 0, 0. The constant list is arithmetic with d = 0. The second list gives −3, −2, −3. The step from 6 to 4 breaks the pattern, so there is no common difference.",
+        ],
+      ],
+      68: [
+        [
+          "A club has S(n) = 35 + 12(n − 1) dollars at the end of week n, starting at week 1. How much does it have at the end of week 5? Explain the number of increases and the unit of the answer.",
+          "Week 5 is four weekly increases after week 1. Substitute n = 5 to get S(5) = 35 + 12·4 = 83. The club has $83 at the end of week 5.",
+        ],
+        [
+          "A runner plans D(n) = 2.5 + 0.4(n − 1) kilometers on training day n for days 1 through 12. How far does she run on day 9? How much farther is that than on day 1?",
+          "Day 9 follows eight increases. D(9) = 2.5 + 0.4·8 = 5.7 km. Subtract D(1) = 2.5 km to find an increase of 3.2 km.",
+        ],
+        [
+          "A workshop has N(n) = 184 − 7n bolts after it finishes n kits, for n = 0 through 26. Find the stock after 17 kits. Does it have enough for 10 more kits at the same rate?",
+          "N(17) = 184 − 7·17 = 65 bolts. Each kit requires 7 bolts. Ten more kits require 70 bolts. The workshop needs 5 more bolts.",
+        ],
+      ],
+      69: [
+        [
+          "An arithmetic sequence starts 26, 19, 12. Find its common difference. Write the next three terms and show each addition.",
+          "The difference is 19 − 26 = 12 − 19 = −7. Add −7 each time. The next terms are 12 − 7 = 5, 5 − 7 = −2 and −2 − 7 = −9.",
+        ],
+        [
+          "Extend the arithmetic sequence −14, −8, −2 by three terms. Explain how you use the common difference.",
+          "Subtract to get −8 − (−14) = 6 and −2 − (−8) = 6. Add 6 repeatedly. The next terms are −2 + 6 = 4, 4 + 6 = 10 and 10 + 6 = 16.",
+        ],
+        [
+          "An arithmetic sequence begins 4.5, 3, 1.5. Find the common difference. Use it to produce the next three terms. Show your work.",
+          "Both 3 − 4.5 and 1.5 − 3 equal −1.5. Continue by subtracting 1.5 each time. The next terms are 0, −1.5 and −3.",
+        ],
+      ],
+      70: [
+        [
+          "Find the common difference of the arithmetic sequence 23, 15, 7, −1. Show the subtraction for each consecutive pair.",
+          "Subtract the previous term from the next. The three differences are 15 − 23 = −8, 7 − 15 = −8 and −1 − 7 = −8. Thus d = −8.",
+        ],
+        [
+          "The consecutive terms −19, −12, −5, 2 belong to an arithmetic sequence. Show how to find the signed common difference. Verify it on every pair.",
+          "Use the later term minus the earlier term. Compute −12 − (−19) = 7, −5 − (−12) = 7 and 2 − (−5) = 7. The common difference is +7.",
+        ],
+        [
+          "An arithmetic sequence includes the consecutive terms 2, 3/4, −1/2, −7/4. Find the common difference. Show the direction of subtraction for each pair.",
+          "Write the terms in fourths. Then 3/4 − 8/4 = −5/4, −2/4 − 3/4 = −5/4 and −7/4 − (−2/4) = −5/4. Thus d = −5/4.",
+        ],
+      ],
+      71: [
+        [
+          "Graph the finite arithmetic sequence 14, 9, 4, −1, −6. The first index is 1. Label the axes. State the domain and explain whether to join the points.",
+          "Put index n on the horizontal axis and term aₙ on the vertical axis. Plot (1, 14), (2, 9), (3, 4), (4, −1) and (5, −6). The domain is {1, 2, 3, 4, 5}. Leave gaps because fractional indices have no terms.",
+        ],
+        [
+          "Plot aₙ = −7 + 3n for integer indices 0 through 4. Label both axes and give the domain. Does the point at n = 1.5 belong to this graph? Explain.",
+          "Label the axes n and aₙ. Substitute the indices in {0, 1, 2, 3, 4}. Plot (0, −7), (1, −4), (2, −1), (3, 2) and (4, 5). Leave the points separate. The index 1.5 is outside the integer domain.",
+        ],
+        [
+          "The first term is 3 and the common difference is 5/2. Graph only terms 1 through 5 of this arithmetic sequence. Label the axes. Describe the input set and justify the gaps in the graph.",
+          "Add 2.5 to get each new term. Use the horizontal axis for n and the vertical axis for aₙ. Plot (1, 3), (2, 5.5), (3, 8), (4, 10.5) and (5, 13). Only indices {1, 2, 3, 4, 5} occur. There is no term between consecutive indices.",
+        ],
+      ],
+      72: [
+        [
+          "A student has $46 after the first deposit. Each later deposit adds $9. There are no other changes. Model the balance after deposit n with an arithmetic sequence. Identify the first term and common difference. Check deposit 4.",
+          "The first balance is $46. Each additional deposit increases it by $9. For integers n ≥ 1, B(n) = 46 + 9(n − 1) dollars. Three increases give B(4) = 46 + 27 = $73.",
+        ],
+        [
+          "A tank contains 156 liters before any water is removed. Each full batch uses 12 liters. No water enters the tank. Model the volume after n batches as an arithmetic sequence. Give its starting value, common difference and possible indices. Check batch 5.",
+          "At n = 0 the volume is 156 liters. The difference is −12 liters per batch. Thus V(n) = 156 − 12n for integers 0 through 13. V(5) = 156 − 60 = 96 liters. The tank is empty after batch 13.",
+        ],
+        [
+          "The first stack of tiles is 18 cm high. Each of the next seven stacks is 1.5 cm taller than the previous stack. Write an arithmetic sequence model for stack n. State the starting term, difference and domain. Find the last height.",
+          "The first term is 18 cm and the difference is 1.5 cm. For integer n from 1 through 8, H(n) = 18 + 1.5(n − 1) centimeters. The last stack has height H(8) = 18 + 10.5 = 28.5 cm.",
+        ],
+      ],
+      73: [
+        [
+          "Use aₙ = 13 + 8(n − 1), for integers n ≥ 1, to find the seventh term. Show the substitution and explain the offset.",
+          "Substitute n = 7. There are six changes after the first term. Thus a₇ = 13 + 8(7 − 1) = 13 + 48 = 61.",
+        ],
+        [
+          "For positive integer n, an arithmetic sequence has bₙ = 42 − 5(n − 1). Find b₁₂ directly. Show your substitution.",
+          "Substitute 12 for n and subtract 1 inside the parentheses. Then b₁₂ = 42 − 5(12 − 1) = 42 − 55 = −13.",
+        ],
+        [
+          "For n = 1, 2, 3, … use cₙ = −7 + (3/4)(n − 1) to calculate the nineteenth term. Show the exact value.",
+          "Use n = 19. Then c₁₉ = −7 + (3/4)(18) = −7 + 27/2 = 13/2. There are 18 increases.",
+        ],
+      ],
+      74: [
+        [
+          "An arithmetic sequence begins −9, −5, −1, 3 at index 1. Write an explicit rule for term n. Test your rule at the first two indices.",
+          "The difference is −5 − (−9) = 4. Use aₙ = −9 + 4(n − 1) for n ≥ 1. At 1 it gives −9. At 2 it gives −9 + 4 = −5.",
+        ],
+        [
+          "The first three terms of an arithmetic sequence are a₀ = 11, a₁ = 5 and a₂ = −1. Write an explicit rule for all nonnegative integer indices. Check both starting values.",
+          "Each difference is −6. Starting at 0 gives n changes at index n. Thus aₙ = 11 − 6n. It gives a₀ = 11 and a₁ = 11 − 6 = 5.",
+        ],
+        [
+          "An arithmetic sequence starts 2.5, 4, 5.5, 7 at n = 1. Write an explicit formula for aₙ. Verify its first and second terms.",
+          "Subtract 2.5 from 4 to obtain d = 1.5. There are n − 1 increases, so aₙ = 2.5 + 1.5(n − 1) for integers n ≥ 1. The rule gives a₁ = 2.5 and a₂ = 4.",
+        ],
+      ],
+      76: [
+        [
+          "Graph f(x) = ⌊x⌋ on −3 ≤ x \u003c 2. Mark open and closed endpoints. Give f(−1.2), f(−1) and f(−0.9).",
+          "For each integer k from −3 through 1, draw y = k on [k, k + 1). Fill the left endpoint and leave the right one open. The values are −2, −1 and −1. Use the greatest integer at or below the input.",
+        ],
+        [
+          "Draw y = ⌊x + 1⌋ − 2 for −2 ≤ x \u003c 3. Show both ends of each step. Explain the jump at x = 0 using x = −0.1 and x = 0.",
+          "For k from −2 through 2, draw height k − 1 on [k, k + 1). The heights are −3, −2, −1, 0 and 1. Use closed left and open right endpoints. At −0.1 the height is −2. At 0 it is −1.",
+        ],
+        [
+          "Graph y = 1 − 2⌊x/2⌋ for −4 ≤ x \u003c 4. Give the height and endpoints of each step. Explain the value at −2.1.",
+          "Draw heights 5, 3, 1 and −1 on [−4, −2), [−2, 0), [0, 2) and [2, 4), respectively. Fill only the left end of each step. Since ⌊−1.05⌋ = −2, the height at −2.1 is 5.",
+        ],
+      ],
+      78: [
+        [
+          "Find the domain and range of f. Use f(x) = x + 2 for −3 ≤ x \u003c 0 and f(x) = 5 − x for 1 ≤ x ≤ 3. Explain any gaps.",
+          "The domain is [−3, 0) ∪ [1, 3]. The first branch gives [−1, 2). The second gives [2, 4]. The second includes 2, so the range is [−1, 4].",
+        ],
+        [
+          "A function equals 2x on −2 \u003c x ≤ 1 and x + 4 on 1 \u003c x ≤ 3. State the domain and range. Explain whether 2 and 5 are possible outputs.",
+          "The domain is (−2, 3]. The two ranges are (−4, 2] and (5, 7]. Their union includes 2 at x = 1 but excludes 5 because the second branch starts after x = 1.",
+        ],
+        [
+          "For −2 ≤ x ≤ 0 use y = x². For 2 \u003c x \u003c 5 use y = 6 − x. Give the domain and range. Explain how the two output sets combine.",
+          "The domain is [−2, 0] ∪ (2, 5). The square gives [0, 4] and the line gives (1, 4). The second set lies inside the first, so the range is [0, 4].",
+        ],
+      ],
+      79: [
+        [
+          "A step function has height 4 on [−3, 0), height 1 on [0, 2] and height 4 on (3, 5]. Give its domain and range. Can it output 2?",
+          "The domain is [−3, 2] ∪ (3, 5]. The range is {1, 4}. Repeated heights count once. No step has height 2.",
+        ],
+        [
+          "Use g(x) = ⌊x⌋ on −1.5 ≤ x \u003c 3. Give the domain and list every output. Explain why the two end values of the domain matter.",
+          "The domain is [−1.5, 3). The range is {−2, −1, 0, 1, 2}. The floor of −1.5 is −2. The excluded right endpoint prevents an output of 3.",
+        ],
+        [
+          "A signal is −2 on (0, 2], 0 on [4, 6) and 3 on [6, 7]. It has no other values. Give the domain and range. Does it have a value at 3 or at 6?",
+          "The domain is (0, 2] ∪ [4, 7]. The range is {−2, 0, 3}. The signal has no value at 3. At 6 the last step gives 3.",
+        ],
+      ],
+      80: [
+        [
+          "A taxi charges $3 to start and $2 per kilometer for the first 5 km. Each additional kilometer costs $1.50. Charges vary continuously with distance. Write the fare for 0 to 12 km. Check 5 km and 8 km.",
+          "For 0 ≤ x ≤ 5 use 3 + 2x. At 5 km the fare is $13. For 5 \u003c x ≤ 12 use 13 + 1.5(x − 5). At 8 km the fare is $17.50.",
+        ],
+        [
+          "A tank initially contains 12 liters. A pump adds 4 liters per minute for 6 minutes and then stops. A drain then removes 3 liters per minute until the tank is empty. Model the volume in elapsed minutes. Check the changeover and the empty time.",
+          "For 0 ≤ t ≤ 6 use V(t) = 12 + 4t. At 6 minutes the tank holds 36 liters. For 6 \u003c t ≤ 18 use V(t) = 36 − 3(t − 6). Draining takes 12 minutes. The tank is empty at minute 18.",
+        ],
+        [
+          "A worker earns $14 per hour for the first 8 hours and $21 per hour after that. Pay includes fractions of an hour. Model pay for a shift up to 12 hours. Find the pay for 8 and 9.5 hours.",
+          "For 0 ≤ h ≤ 8 use P(h) = 14h. The first 8 hours pay $112. For 8 \u003c h ≤ 12 use P(h) = 112 + 21(h − 8). At 9.5 hours the pay is $143.50.",
+        ],
+      ],
+      81: [
+        [
+          "A garage charges $4 for each hour or part of an hour. Parking lasts at most 3 hours. Model the cost for positive stays. Compare the charges for 2 hours and 2.01 hours.",
+          "The cost is $4 on (0, 1], $8 on (1, 2] and $12 on (2, 3]. At 2 hours pay $8. At 2.01 hours a third block has begun, so pay $12.",
+        ],
+        [
+          "A bakery packs up to 6 rolls per box. Use the fewest boxes possible. Each box costs $2.50, even if partly full. Write a function for the cost of boxes for 0 to 18 whole rolls. Check 6 and 7 rolls.",
+          "Use integer inputs. For 0 rolls the cost is $0. For 1 to 6 rolls it is $2.50, for 7 to 12 it is $5, and for 13 to 18 it is $7.50. The seventh roll needs a second box.",
+        ],
+        [
+          "Bike hire costs $6 for the first 30 minutes or less. Each additional 15 minutes or part costs $2. Model the cost for positive times through 75 minutes. Compare 45 and 45.5 minutes.",
+          "Use $6 on (0, 30], $8 on (30, 45], $10 on (45, 60] and $12 on (60, 75]. At 45 minutes pay $8. At 45.5 minutes pay $10.",
+        ],
+      ],
+      82: [
+        [
+          "Write a piecewise rule for the two segments. Include each endpoint condition. Find f(0) and explain which segment gives it. @branchA",
+          "The first slope is 1. Use f(x) = x + 3 for −4 ≤ x \u003c 0. The second slope is −1. Use f(x) = 1 − x for 0 ≤ x ≤ 3. The closed point gives f(0) = 1.",
+        ],
+        [
+          "Give the rule and input interval for each segment. Is f(1) positive or negative? Justify your answer. @branchB",
+          "The first slope is −2. Use f(x) = 1 − 2x for −1 \u003c x ≤ 1. The other slope is 1. Use f(x) = x + 1 for 1 \u003c x ≤ 3. The filled point at (1, −1) makes f(1) negative.",
+        ],
+        [
+          "Recover a piecewise equation from the graph. Show both slopes. Give the value at x = −1 and state whether the rightmost point belongs. @branchC",
+          "The left slope is 1/2. Use f(x) = (x + 1)/2 on [−5, −1). The right slope is −2. Use f(x) = 1 − 2x on [−1, 2). Thus f(−1) = 3 and x = 2 is excluded.",
+        ],
+      ],
+      83: [
+        [
+          "A table lists (−2, 1), (0, 5), (1, 7), (2, 6), (4, 4). The graph connects consecutive points by line segments. Write the simplest two linear rules with their intervals. Find f(1.5).",
+          "The slopes are 2 up to x = 1 and −1 after it. Use 2x + 5 on [−2, 1] and 8 − x on (1, 4]. The rules agree at 1. The second gives f(1.5) = 6.5.",
+        ],
+        [
+          "A table gives y = 8, 6, 4, 5, 6 at x = 0, 1, 2, 4, 6 in that order. Use straight segments between entries only. Write a two-part function and evaluate it at 3.",
+          "The slope is −2 up to x = 2 and 1/2 beyond it. Use 8 − 2x on [0, 2] and 3 + x/2 on (2, 6]. At x = 3 the value is 4.5.",
+        ],
+        [
+          "The inputs are −3, −2, −1, 1, 3. The matching outputs are 4, 4, 4, 0, −4. Connect adjacent entries linearly only over the listed span. Write a piecewise rule. Does it give f(4)?",
+          "Use the constant 4 for −3 ≤ x ≤ −1. The second slope is −2. Use 2 − 2x for −1 \u003c x ≤ 3. The table and interpolation rule do not specify f(4).",
+        ],
+      ],
+      84: [
+        [
+          "A rule doubles each negative input and adds 3. For all other inputs it subtracts the input from 5. Write the function in two parts. Find its values at −2 and 0.",
+          "Use f(x) = 2x + 3 for x \u003c 0 and f(x) = 5 − x for x ≥ 0. Thus f(−2) = −1 and f(0) = 5.",
+        ],
+        [
+          "For an input at most 2, square its difference from 1. Above 2, use three times the input minus 4. Write both rules and conditions. Evaluate at 2 and 3.",
+          "Use (x − 1)² for x ≤ 2 and 3x − 4 for x > 2. The first rule gives 1 at 2. The second gives 5 at 3.",
+        ],
+        [
+          "Below −1, use the opposite of the input. From −1 through 2, use the input plus 3. Above 2, use half the input. Give the piecewise rule and both boundary values.",
+          "Use −x for x \u003c −1, x + 3 for −1 ≤ x ≤ 2 and x/2 for x > 2. The middle branch gives 2 at −1 and 5 at 2.",
+        ],
+      ],
+      85: [
+        [
+          "Write the height and interval of every step. Find the outputs at −1 and 2. @stepA",
+          "Use 1 on [−4, −1), 3 on [−1, 2) and −1 on [2, 4]. Filled points give f(−1) = 3 and f(2) = −1.",
+        ],
+        [
+          "Write a step function for the graph. Determine the values at 0 and 3. Explain which endpoints control your answers. @stepB",
+          "Use −2 on (−3, 0], 2 on (0, 3] and 4 on (3, 5]. The right ends of the first two steps are filled. Thus f(0) = −2 and f(3) = 2.",
+        ],
+        [
+          "Describe the graph by a piecewise constant rule. Does an input of 1 use the upper or lower step? Give the full domain. @stepC",
+          "Use 4 on [−3, −1], 0 on (−1, 1) and 2 on [1, 4). The filled upper endpoint gives f(1) = 2. The domain is [−3, 4).",
+        ],
+      ],
+      86: [
+        [
+          "A table gives (0, 4), (1, 4), (2, 9), (3, 9), (4, 2). Each output holds from its listed input up to but excluding the next input. The table ends just before 5. Write the rule and find f(2).",
+          "Combine equal neighboring values. Use 4 on [0, 2), 9 on [2, 4) and 2 on [4, 5). The new step starts at x = 2, so f(2) = 9.",
+        ],
+        [
+          "A table gives right endpoints 1, 3, 5, 6 with heights 8, 5, 5, 1. Each step includes its right end and excludes its left end. The domain is (0, 6]. Write the rule. Compare f(1) and f(1.1).",
+          "Use 8 on (0, 1], 5 on (1, 5] and 1 on (5, 6]. The middle intervals have the same height. Thus f(1) = 8 and f(1.1) = 5.",
+        ],
+        [
+          "A table lists f(−2) = 3, f(−1) = 3, f(0) = 7 and f(1) = 7. On [−2, 2), write a step rule that changes only at listed inputs and includes each new value on the left. Would the four pairs alone determine the jump?",
+          "Use 3 on [−2, 0) and 7 on [0, 2). Without the extra condition the jump could occur between −1 and 0, for example at −0.5. The four pairs alone do not locate it.",
+        ],
+      ],
+      87: [
+        [
+          "A parcel costs $5 to send up to and including 2 kg, $8 above 2 through 5 kg and $12 above 5 through 9 kg. Write a step rule for positive weights. Price exactly 5 kg.",
+          "Use 5 on (0, 2], 8 on (2, 5] and 12 on (5, 9]. Exactly 5 kg belongs to the middle step and costs $8.",
+        ],
+        [
+          "The admission fee is $3 for ages under 6, $7 from age 6 up to age 18, and $10 from age 18 onward. Use age in years, including fractions. Write the rule. State the fees on the sixth and eighteenth birthdays.",
+          "Use 3 on [0, 6), 7 on [6, 18) and 10 on [18, ∞). Each birthday starts the next fee. The fees are $7 and $10.",
+        ],
+        [
+          "Shipping costs $9 on orders under $30, $4 on orders of at least $30 but under $75, and zero on larger orders including $75. Give a step rule for positive order amounts. Compare $74.99 with $75.",
+          "Use 9 on (0, 30), 4 on [30, 75) and 0 on [75, ∞). The $74.99 order costs $4 to ship. The $75 order ships free.",
+        ],
+      ],
+      89: [
+        [
+          "Describe how y = |x| changes to y = −3|x − 5| + 2. Use a vertical scale before the translations. Give the signed factor, vertex and opening direction. Check x = 6.",
+          "The signed factor −3 reflects across the x-axis and stretches vertically by 3. Shift right 5 and up 2. The vertex is (5, 2). The V opens down. At 6 the output is −3·1 + 2 = −1.",
+        ],
+        [
+          "Transform y = |x| to y = (1/4)|x + 6| − 5. State the signed vertical factor before shifting. Give both shifts, the vertex and the opening direction. Test x = −2.",
+          "The factor +1/4 compresses vertically without reflection. Shift left 6 and down 5. The vertex is (−6, −5) and the V opens up. At −2 the output is 4/4 − 5 = −4.",
+        ],
+        [
+          "Starting with y = |x|, describe the changes in y = −(2/3)|x + 4| − 7. Apply the signed vertical factor first. Name the shifts, vertex and opening direction. Check x = −7.",
+          "The factor −2/3 reflects across the x-axis and compresses vertically by 2/3. Translate left 4 and down 7. The V opens down from (−4, −7). At −7 the output is −(2/3)·3 − 7 = −9.",
+        ],
+      ],
+      90: [
+        [
+          "Compare y = 5|x| and y = |x|/2 with y = |x|. Describe each vertical dilation. Find the vertical distances from the vertex at x = 4 and compare the widths.",
+          "All vertices are (0, 0). At 4 the parent height is 4. A vertical stretch by 5 gives 20 and a narrower V. A compression by 1/2 gives 2 and a wider V. Both open up.",
+        ],
+        [
+          "Compare y = −4|x| and y = −|x|/3 with y = |x|. State each vertical scale and opening direction. Compare the distances below the vertex at x = −6.",
+          "The common vertex is (0, 0). The negative signs turn both graphs downward. A stretch by 4 gives a distance of 4·6 = 24 below the vertex. A compression by 1/3 gives a distance of 6/3 = 2.",
+        ],
+        [
+          "Describe the vertical dilations from y = |x| to y = (3/2)|x| and y = (3/4)|x|. Compare heights at x = −8. Which graph is narrower and why?",
+          "At −8 the parent height is 8. A stretch by 3/2 gives 12. A compression by 3/4 gives 6. Both open up from (0, 0). The first graph rises twice as far for the same horizontal distance, so it is narrower.",
+        ],
+      ],
+      91: [
+        [
+          "Let f(x) = |x|. Compare −f(x) with f(−x). Name each reflection. State which way each graph opens and which graph coincides with the parent. Check x = 5.",
+          "Negating the output reflects across the x-axis. The V opens down and gives −5. Negating the input reflects across the y-axis. Since |−x| = |x|, this graph coincides with the upward parent and gives 5.",
+        ],
+        [
+          "For p(x) = 2|x|, compare p(−x) and −p(x). Identify the reflection axis of each rule. Track (−3, 6) and explain which graph opens down.",
+          "The input change reflects across the y-axis to (3, 6). Since 2|−x| = 2|x|, the upward V stays the same. The output change reflects across the x-axis to (−3, −6). The resulting graph opens down.",
+        ],
+        [
+          "Let f(x) = |x − 4|. Compare f(−x) and −f(x). Identify the axes of reflection, vertices and opening directions. Explain why the input change now moves the vertex.",
+          "Reflection across the y-axis gives f(−x) = |−x − 4| = |x + 4|. It opens up at (−4, 0). The old vertex (4, 0) was off the y-axis. Reflection across the x-axis gives −|x − 4|. It opens down at (4, 0).",
+        ],
+      ],
+      92: [
+        [
+          "Describe the translation from y = |x| to y = |x − 7| − 3. Set the inside expression equal to zero. Give the new vertex and check its height.",
+          "Solve x − 7 = 0 to get x = 7. The height is |0| − 3 = −3. Move the origin right 7 and down 3. The vertex is (7, −3).",
+        ],
+        [
+          "Compare y = |x + 8| + 2 with y = |x|. Explain both translations. Show how to find the vertex from the expression inside the bars.",
+          "Set x + 8 = 0 to get x = −8. The outside addition gives |0| + 2 = 2 there. Translate left 8 and up 2. The vertex is (−8, 2).",
+        ],
+        [
+          "Which shifts take y = |x| to y = |x − 1.5| + 6? Show the equation for the vertex input and verify the output at that input.",
+          "The inside expression vanishes when x − 1.5 = 0, so x = 1.5. The output is 0 + 6 = 6. Shift right 1.5 and up 6 to put the vertex at (1.5, 6).",
+        ],
+      ],
+      93: [
+        [
+          "Graph y = 2|x + 3| − 6. Label the vertex, both intercepts on the x-axis and the intercept on the y-axis. Show both rays.",
+          "The vertex is (−3, −6). Solve |x + 3| = 3 to get x = −6 or 0. Plot (−6, 0) and (0, 0). The origin is also the y-intercept. Draw upward rays from the vertex through the two intercepts.",
+        ],
+        [
+          "Sketch y = 8 − 2|x − 1|. Mark the vertex and all intercepts. Plot a point on each side and show the directions of the rays.",
+          "The graph opens down from (1, 8). At 0 the output is 6. Set |x − 1| = 4 to get x = −3 and 5. Draw rays from the vertex through (−3, 0) and (5, 0). Label (0, 6) on the left ray.",
+        ],
+        [
+          "Draw the full graph of y = |x − 6|/2 + 1. Plot the vertex and two more points on opposite sides. Identify the intercepts and explain any missing intercept.",
+          "The vertex is (6, 1). At x = 2 and x = 10 the output is 3. Draw upward rays from the vertex through (2, 3) and (10, 3). At x = 0 the graph passes through (0, 4). The minimum is 1, so there is no x-intercept.",
+        ],
+      ],
+      94: [
+        [
+          "Give the domain and range of f(x) = 4 − 5|x + 2|. Explain whether the extreme output is included and show which input gives it.",
+          "Every real input is allowed. The absolute value is at least 0 and is unbounded above. At −2 the output reaches its maximum of 4. The domain is (−∞, ∞) and the range is (−∞, 4].",
+        ],
+        [
+          "Find the domain and range of g(x) = |x − 9|/3 − 7. State the extreme value and the input where it occurs. Justify the endpoints.",
+          "The domain is (−∞, ∞). The nonnegative term |x − 9|/3 equals 0 at x = 9 and takes every nonnegative value. The minimum is −7. The range is [−7, ∞).",
+        ],
+        [
+          "For h(x) = −2|x − 3.5| − 1, determine the domain and range. Explain what happens at x = 3.5 and whether −1 is an attainable output.",
+          "The domain is all real numbers. At 3.5 the absolute value is 0, so h(3.5) = −1. Away from 3.5, the output decreases without bound as the distance increases. The range is (−∞, −1].",
+        ],
+      ],
+      95: [
+        [
+          "A contest has a target time of 75 seconds. Each second early or late costs 3 points. Fractions of a second cost the same fraction of 3 points. Write the penalty as a function of time t ≥ 0. Test 75, 71 and 79 seconds.",
+          "The distance from the target is |t − 75| seconds. The penalty is P(t) = 3|t − 75| points. It is 0 at 75 seconds. At 71 and 79 seconds the distance is 4 seconds, so each costs 12 points.",
+        ],
+        [
+          "A station lies at kilometer 18 on a straight track from kilometer 0 to 50. A cart at position x needs 2.5 minutes per kilometer to reach the station. Model travel time as a function of x. Check the station and positions 12 and 24.",
+          "Distance is |x − 18| km. Thus T(x) = 2.5|x − 18| minutes for 0 ≤ x ≤ 50. T(18) = 0. The other positions are each 6 km away. Both trips take 2.5·6 = 15 minutes.",
+        ],
+        [
+          "A machine targets a mass of 240 g. It displays 4 warning units per gram above or below the target, including fractional grams. Model the reading for mass m ≥ 0. Check the target, 237.5 g and 242.5 g.",
+          "The deviation is |m − 240| grams. The display reads W(m) = 4|m − 240| warning units. At 240 g it reads 0. Each other mass differs by 2.5 g. Both readings are 4·2.5 = 10 units.",
+        ],
+      ],
+      96: [
+        [
+          "The two rays of an absolute value graph continue beyond the window. Find a rule for the graph. Use a marked point to justify the scale. @absA",
+          "The vertex is (1, −2). In y = a|x − 1| − 2, substitute (3, 2) to get 2 = 2a − 2. Thus a = 2 and y = 2|x − 1| − 2.",
+        ],
+        [
+          "Write the absolute value function represented by the graph. Use the vertex and another marked point. Explain why the coefficient has its sign. @absB",
+          "The vertex is (−2, 4). The arms fall away from it. Use (0, 1) to obtain 1 = 2a + 4, so a = −3/2. The rule is y = 4 − (3/2)|x + 2|.",
+        ],
+        [
+          "Find the equation of this absolute value graph. Explain how far the output changes when the input moves two units away from the vertex. @absC",
+          "The vertex is (−1, 1). The point (3, 3) gives 3 = 4a + 1. Thus y = 1 + |x + 1|/2. Moving two units away from the vertex increases the output by 1.",
+        ],
+      ],
+      523: [
+        [
+          "Sketch two separate figures. A. M is the midpoint of AB. PM is perpendicular to AB. If PA = 13 cm and AM = 5 cm, find PB and AB. B. Ray OS bisects ∠ROT. If ∠ROS measures 34°, find ∠SOT and ∠ROT. Give reasons. The perpendicular distance from S to one side of the angle is 5 cm. Find the perpendicular distance to the other side.",
+          "A. Mark the right angle at M and the equal halves of AB. P lies on the perpendicular bisector, so PB = PA = 13 cm. AB = 2 × 5 = 10 cm. B. Mark equal angles on each side of OS. The other half measures 34°. The whole angle measures 68°. The perpendicular distances are both 5 cm because S lies on the internal angle bisector. Check part A for Lesson 1.1. Assess part B separately in Lesson 1.2.",
+        ],
+        [
+          "Draw both situations. A. In triangle XYZ, XY = XZ = 10 m. The perpendicular from X meets YZ at D. If YZ = 12 m, find YD and DZ. Explain why they are equal. B. Ray UV bisects an angle of 116° at U. Find each new angle. The perpendicular distance from V to one side of the angle is 7 cm. Find the perpendicular distance to the other side.",
+          "A. Mark XY and XZ equal. By the converse of the perpendicular bisector theorem, X lies on the perpendicular bisector of YZ. Its foot D is the midpoint. Thus YD = DZ = 6 m. B. Mark two equal angles. Each measures 116° ÷ 2 = 58°. The perpendicular distances are both 7 cm because V lies on the internal angle bisector. Check part A for Lesson 1.1. Assess part B separately in Lesson 1.2.",
+        ],
+        [
+          "Make separate sketches. A. The perpendicular bisector of JK meets JK at L. Point Q lies on that bisector. Given QK = 17 cm and LK = 8 cm, find QJ and JK. B. Ray BC bisects ∠ABD. If ∠CBD measures 43°, find ∠ABC and ∠ABD. Explain both rules. The perpendicular distance from C to one side of the angle is 9 cm. Find the perpendicular distance to the other side.",
+          "A. Mark L as the midpoint and draw QL perpendicular to JK. The perpendicular bisector theorem gives QJ = QK, so QJ = 17 cm. Doubling LK gives JK = 16 cm. B. Mark equal angles at B. Thus ∠ABC measures 43° and ∠ABD measures 86°. The perpendicular distances are both 9 cm because C lies on the internal angle bisector. Check part A for Lesson 1.1. Assess part B separately in Lesson 1.2.",
+        ],
+      ],
+      524: [
+        [
+          "Three houses are at (2, 6), (10, 10) and (10, 2) on a map in kilometers. A water station must be the same straight-line distance from each house. Sketch the sites. Use perpendicular bisectors to find the station and verify all three distances.",
+          "Plot the three houses and join them. The last two have perpendicular bisector y = 6. The first two have midpoint (6, 8) and slope 1/2. Their perpendicular bisector is y − 8 = −2(x − 6). The lines meet at the circumcenter (7, 6). The squared distances are 25, 9 + 16 and 9 + 16. Each house is 5 km away.",
+        ],
+        [
+          "A planner puts a warning light equally far from three gates at (8, 13), (4, 5) and (12, 5). Coordinates are in meters. Draw the triangle and locate the light using two perpendicular bisectors. How far is each gate from the light? Verify your answer.",
+          "The lower gates have midpoint (8, 5) and horizontal connecting segment. Draw its perpendicular bisector x = 8. The first two gates have midpoint (6, 9) and slope 2. Draw y − 9 = −(x − 6)/2. At x = 8 this gives y = 8. Mark the circumcenter (8, 8). The distances are 5 m, √(16 + 9) m and √(16 + 9) m, all 5 m.",
+        ],
+        [
+          "A park has signs at (6, 18), (6, 2) and (22, 10). Each grid unit is 1 m. Sketch the sites. Locate the center of a circle through the signs using perpendicular bisectors. Find the radius and verify that all signs lie on the circle.",
+          "Join the signs. The first pair has midpoint (6, 10) and perpendicular bisector y = 10. The last pair has midpoint (14, 6) and slope 1/2. The bisector y − 6 = −2(x − 14) meets y = 10 at x = 12. Mark the circumcenter (12, 10). The first two distances are √(36 + 64) = 10 m. The third is 22 − 12 = 10 m. The radius is 10 m.",
+        ],
+      ],
+      525: [
+        [
+          "Draw the triangle with A(−3, 1), B(5, 1) and C(3, 7). Find its circumcenter by writing the equations of two perpendicular bisectors. Show their midpoints. Verify the center using squared distances.",
+          "AB has midpoint (1, 1) and bisector x = 1. AC has midpoint (0, 4) and slope 1. Its bisector is y = 4 − x. The intersection is (1, 3). The squared distances to A, B and C are 16 + 4, 16 + 4 and 4 + 16. Each is 20.",
+        ],
+        [
+          "Sketch triangle PQR with P(2, −4), Q(2, 2) and R(8, 0). Locate the circumcenter exactly. Show the midpoints and equations for two perpendicular bisectors. Check all three distances.",
+          "PQ has midpoint (2, −1) and bisector y = −1. QR has midpoint (5, 1) and slope −1/3. Its bisector is y − 1 = 3(x − 5). Set y = −1 to get x = 13/3. From (13/3, −1) the squared distances to P and Q are 49/9 + 9 = 130/9. To R the result is 121/9 + 1 = 130/9. Each distance is √130/3.",
+        ],
+        [
+          "A triangle has vertices D(−6, 1), E(2, 5) and F(3, −2). Plot the triangle. Use two side midpoints and perpendicular slopes to determine the circumcenter. Check it against all vertices.",
+          "DE has midpoint (−2, 3) and slope 1/2. Draw y − 3 = −2(x + 2). DF has midpoint (−3/2, −1/2) and slope −1/3. Draw y + 1/2 = 3(x + 3/2). Solve −2x − 1 = 3x + 4 to get (−1, 1). The distances are 5, √(9 + 16) and √(16 + 9), all 5.",
+        ],
+      ],
+      526: [
+        [
+          "P lies on the perpendicular bisector of AB. The lengths PA and PB in centimeters are 4x + 1 and 2x + 13. Explain the geometric equality before solving. Find x and both distances. Check your result.",
+          "The perpendicular bisector theorem gives PA = PB. Set 4x + 1 = 2x + 13. Then 2x = 12 and x = 6. Check PA = 24 + 1 = 25 cm and PB = 12 + 13 = 25 cm.",
+        ],
+        [
+          "M is the midpoint of CD. The line through M and T is perpendicular to CD. In meters, TC = 3(y + 2) and TD = 5y − 4. Justify an equation for y. Solve and verify both lengths.",
+          "TM is on the perpendicular bisector of CD. Thus TC = TD. Expand 3(y + 2) = 5y − 4 to get 3y + 6 = 5y − 4. Then 2y = 10 and y = 5. Both 3(5 + 2) and 5 × 5 − 4 give 21 m.",
+        ],
+        [
+          "Point W is on the perpendicular bisector of RS. In centimeters, WR = 38 − 2t and WS = (t + 16)/2. State why an equation connects these measures. Find t, WR and WS. Verify each length.",
+          "Equal distances to R and S give 38 − 2t = (t + 16)/2. Multiply by 2 to get 76 − 4t = t + 16. Then 5t = 60 and t = 12. Check WR = 38 − 24 = 14 cm and WS = 28/2 = 14 cm.",
+        ],
+      ],
+      527: [
+        [
+          "Ray OP bisects ∠AOB, which measures 74°. From P, draw perpendiculars PC to OA and PD to OB. In centimeters, PC = 3x + 1 and PD = x + 9. Sketch and mark the right angles. Find both half angles, x and both lengths. Explain the equalities.",
+          "The bisector makes ∠AOP and ∠POB equal, so each measures 37°. Mark right angles at C and D. The perpendicular distances from P to the sides are equal. Solve 3x + 1 = x + 9 to get x = 4. Then PC = PD = 13 cm.",
+        ],
+        [
+          "Point P is inside ∠XYZ. Its perpendiculars to YX and YZ have equal lengths of (2a + 1) cm and (5a − 14) cm. Sketch the situation. Find a and both distances. If ∠XYP measures 29°, justify the position of P and find ∠PYZ and ∠XYZ.",
+          "Mark equal perpendiculars to the two sides. Solve 2a + 1 = 5a − 14 to get a = 5. Both distances are 11 cm. By the converse of the angle bisector theorem, P lies on the internal bisector. Thus ∠PYZ measures 29° and ∠XYZ measures 58°.",
+        ],
+        [
+          "Ray KL bisects ∠JKM. In degrees, ∠JKL measures 2t + 6 and ∠LKM measures 4t − 14. The perpendicular from L to KJ measures 11 m. Sketch the bisector and both perpendiculars. Find t, the whole angle and the perpendicular distance from L to KM. Explain each equality.",
+          "The bisector gives 2t + 6 = 4t − 14. Thus t = 10. Each half measures 26°, so ∠JKM measures 52°. Mark a right angle at each foot. Since L lies on the bisector, its perpendicular distances to KJ and KM are equal. Both are 11 m.",
+        ],
+      ],
+      528: [
+        [
+          "A triangular park needs a fountain inside it at equal perpendicular distances from the three straight fence lines. Sketch the park. Show how to locate the center of the fountain. Its distance to one fence is 9 m. Find the other two distances. Would equal distances from the corners suffice?",
+          "Draw two internal angle bisectors. Mark their intersection, the incenter. It lies on the third bisector. Draw perpendiculars to the three sides. The angle bisector theorem makes all three distances 9 m. Equal distances from the corners locate the circumcenter, which need not be the incenter.",
+        ],
+        [
+          "A circular clock face must fit inside a triangular sign and touch all three edges. Sketch how to locate its center using two angle bisectors. One contact point is 14 cm from the center. How far is the center from the other edges? Explain how to check the fit.",
+          "Draw the internal bisectors of two vertex angles and mark their intersection. This is the incenter. Draw perpendiculars from it to the edges. Each has length 14 cm because the incenter is equally far from all three sides. A circle of radius 14 cm touches each edge at a perpendicular foot.",
+        ],
+        [
+          "A designer must place a post inside a triangular courtyard at equal distances from the three wall lines. Sketch and describe a construction using angle bisectors. The post will be 6 m from one wall. Can a circular bed of radius 5 m centered at the post fit? Explain.",
+          "Draw the internal bisectors of two corners. Their intersection is the incenter and lies on the third bisector. Draw perpendiculars from the post to all three walls. Each distance is 6 m. A radius of 5 m leaves at least 1 m to each wall, so the bed fits.",
+        ],
+      ],
+      529: [
+        [
+          "I is the incenter of triangle ABC. Its perpendicular distances to AB and BC are (2x + 3) cm and (4x − 7) cm. Sketch and mark the radii to all three sides. Find x and the inradius. Explain why IA is not a radius of the inscribed circle.",
+          "Draw the perpendiculars from I to the sides. Each is a radius. Set 2x + 3 = 4x − 7. Thus x = 5 and the inradius is 13 cm. IA runs to a vertex. A radius to a point of contact ends on a side before the vertex.",
+        ],
+        [
+          "Triangle DEF has incenter J. The perpendiculars from J to DE and DF measure (30 − y) m and 2(y + 3) m. Sketch these segments. Find y and the radius of the circle tangent to all three sides. Explain the distance from J to EF.",
+          "The angle bisectors meet at J. The perpendiculars from J to the sides are equal radii. Solve 30 − y = 2y + 6 to get y = 8. The two lengths are 30 − 8 = 22 m and 2(8 + 3) = 22 m. The perpendicular to EF also measures 22 m.",
+        ],
+        [
+          "In triangle PQR the three internal angle bisectors meet at O. Perpendiculars from O to PQ and QR measure (3t − 4) cm and (t + 10) cm. Sketch the circle tangent to all three sides. Find t, the inradius and the diameter. Explain how you use the third side.",
+          "Mark O as the incenter. Draw a perpendicular from O to each side and use the feet as contact points. All three lengths equal the inradius. Solve 3t − 4 = t + 10 to get t = 7. All radii measure 17 cm, including the perpendicular to PR. The diameter is 34 cm.",
+        ],
+      ],
+      530: [
+        [
+          "Ray BD bisects ∠ABC. The measures of ∠ABD and ∠DBC in degrees are 4x + 2 and 2x + 18. Write the equal-angle equation. Find x, each half angle and the whole angle. Check your result.",
+          "Set the half angles equal because BD bisects ∠ABC. Solve 4x + 2 = 2x + 18 to get x = 8. Both 4 × 8 + 2 and 2 × 8 + 18 give 34°. Add the halves to get 68°.",
+        ],
+        [
+          "Ray YW bisects ∠XYZ. In degrees, ∠XYW measures 3(t + 5) and ∠WYZ measures 75 − 2t. Set up an equation. Find t and the measures of the two parts and the original angle. Verify the halves.",
+          "The bisector gives 3(t + 5) = 75 − 2t. Thus 3t + 15 = 75 − 2t and t = 12. Each part measures 51° because 3 × 17 = 75 − 24 = 51. The original angle measures 102°.",
+        ],
+        [
+          "Ray OM divides ∠PON into equal angles. In degrees, ∠POM measures 7y − 5 and ∠MON measures 4y + 22. A student reports the value of y as the whole angle measure. Solve the equation and explain the error. Give both half angles and the whole angle.",
+          "Set 7y − 5 = 4y + 22 to get 3y = 27 and y = 9. Substitute to get 63 − 5 = 58 and 36 + 22 = 58. The two halves each measure 58°. The whole angle measures 116°. The variable is an input to each expression.",
+        ],
+      ],
+      531: [
+        [
+          "In triangle ABC, M is the midpoint of BC and G is the centroid. Draw median AM and label the ratio AG to GM. If GM = 7 cm, find AG and AM. Justify the lengths.",
+          "Mark B and C equally far from M. Draw AM with G between A and M. By the centroid theorem, AG to GM is 2 to 1. Thus AG = 2 × 7 = 14 cm and AM = 14 + 7 = 21 cm.",
+        ],
+        [
+          "Median PT of triangle PQR passes through centroid G. Sketch the triangle and mark the midpoint. The length PG is 18 m. Use the centroid theorem to find GT and PT. Explain which part is longer.",
+          "Mark T halfway between Q and R. G divides PT in the ratio PG to GT of 2 to 1. The part from the vertex is longer. Divide 18 by 2 to get GT = 9 m. Add the two lengths to get PT = 27 m.",
+        ],
+        [
+          "In triangle DEF, DS is a median and G is the centroid. In centimeters, DG = 5x + 1 and GS = 2x + 4. Sketch and label the median. Find x and all three lengths DG, GS and DS. Verify their ratio.",
+          "Place S at the midpoint of EF and G between D and S. The vertex part DG is twice GS. Solve 5x + 1 = 2(2x + 4) to get x = 7. Then DG = 36 cm and GS = 18 cm, a ratio of 2 to 1. The full median DS is 54 cm.",
+        ],
+      ],
+      532: [
+        [
+          "Plot A(0, 0), B(8, 0) and C(2, 2). Draw two altitudes, extending side lines as needed. Find the orthocenter from their equations. Compare the altitude from C, the median from C and the perpendicular bisector of AB. Name the center for each family of lines.",
+          "AB is horizontal, so the altitude from C lies on x = 2. BC has slope −1/3. The altitude from A lies on y = 3x. The orthocenter (2, 6) lies outside the triangle. The median joins C to midpoint (4, 0) and passes through the centroid. The perpendicular bisector x = 4 passes through the midpoint and the circumcenter. Only the altitude passes through C perpendicular to AB.",
+        ],
+        [
+          "Sketch triangle PQR with P(1, −3), Q(1, 5) and R(7, −1). Find the orthocenter using two altitude equations. Describe how the altitude from R, the median from R and the perpendicular bisector of PQ differ. Name the common point of each type of line.",
+          "PQ is vertical, so the altitude from R lies on y = −1. QR has slope −1, so the altitude from P lies on y = x − 4. The altitudes meet at the orthocenter (3, −1). The median runs from R to the midpoint (1, 1) and contains the centroid. The perpendicular bisector y = 1 passes through that midpoint and the circumcenter. Only the altitude is perpendicular to PQ through R.",
+        ],
+        [
+          "Draw D(−4, 1), E(2, 1) and F(4, 5). Extend the sides where needed. Find the orthocenter by intersecting two altitudes. Compare the altitude from F and the median from F with the perpendicular bisector of DE. Name the three corresponding centers.",
+          "DE is horizontal. The altitude from F lies on x = 4 and meets the extension of DE. EF has slope 2. The altitude from D lies on y − 1 = −(x + 4)/2. The orthocenter (4, −3) is outside. The median joins F to midpoint (−1, 1) and contains the centroid. The perpendicular bisector x = −1 passes through that midpoint and the circumcenter. Both vertical lines are perpendicular to DE.",
+        ],
+      ],
+      533: [
+        [
+          "Plot A(−5, 4), B(7, 1) and C(1, −8). Find the exact coordinates of the centroid. Show both coordinate calculations. Verify the result using the midpoint of AB and the median from C.",
+          "Average each coordinate to get ((−5 + 7 + 1)/3, (4 + 1 − 8)/3) = (1, −1). AB has midpoint (1, 5/2). Move two thirds of the way from C to this midpoint. The change in y is (2/3)(5/2 + 8) = 7. This gives (1, −1).",
+        ],
+        [
+          "A triangle has vertices P(−6, −3), Q(2, 8) and R(5, 2). Sketch it. Give the centroid as exact coordinates. Check your answer by moving from P toward the midpoint of QR along the median.",
+          "Compute the means (−6 + 2 + 5)/3 = 1/3 and (−3 + 8 + 2)/3 = 7/3. The centroid is (1/3, 7/3). QR has midpoint (7/2, 5). The change from P is (19/2, 8). Add two thirds of this change to P to get (−6 + 19/3, −3 + 16/3) = (1/3, 7/3).",
+        ],
+        [
+          "Sketch the triangle with D(−8, 6), E(−2, −4) and F(4, 7). Find its centroid without rounding. Show both averages. Check the position of the centroid on the median from E.",
+          "The horizontal mean is (−8 − 2 + 4)/3 = −2. The vertical mean is (6 − 4 + 7)/3 = 3. The centroid is (−2, 3). DF has midpoint (−2, 13/2). From E move up (2/3)(13/2 + 4) = 7 units to reach (−2, 3).",
+        ],
+      ],
+      535: [
+        [
+          "Straight paths join three stations A, B and C in a triangle. The angle at B is 83° and the angle at C is 46°. Sketch the triangle. Prove that AC is the longest path. Which station is closer to A? Justify your answer.",
+          "The angle at A is 180° − 83° − 46° = 51°. Mark AC opposite 83°, BC opposite 51° and AB opposite 46°. The larger angle in a triangle faces the longer side. Thus AC > BC > AB. The path from A to B is shorter than the path from A to C, so B is closer.",
+        ],
+        [
+          "Three buoys P, Q and R form a triangle. The angle at P is 39° and the angle at R is 72°. Draw a labeled sketch. Prove which pair is farthest apart. A boat at R will sail straight to the closer of P and Q. Which should it choose?",
+          "The angle at Q is 180° − 39° − 72° = 69°. Mark PQ opposite R, PR opposite Q and QR opposite P. Since 72° > 69° > 39°, the opposite sides satisfy PQ > PR > QR. Buoys P and Q are farthest apart. The boat should go to Q because QR \u003c PR.",
+        ],
+        [
+          "The corners D, E and F of a park form a triangle. The angle at D is twice the angle at E. The angle at F is 54°. Sketch the park. Prove which boundary is longest. Which straight walk from E is shorter, to D or to F?",
+          "Let the angle at E be x degrees. Then 3x + 54 = 180, so x = 42. Label D with 84°, F with 54° and E with 42°. Longer sides face larger angles. Thus EF > DE > DF. The boundary EF is longest. Walking from E to D is shorter than walking from E to F.",
+        ],
+      ],
+      536: [
+        [
+          "Triangle ABC has AB = 8 cm, BC = 14 cm and AC = 11 cm. Sketch it. Match each side to its opposite angle. Order the angles from smallest to largest and explain.",
+          "Label AB opposite C, AC opposite B and BC opposite A. Since 8 \u003c 11 \u003c 14, the opposite angles satisfy ∠C \u003c ∠B \u003c ∠A. A longer side faces a larger angle.",
+        ],
+        [
+          "Sketch triangle JKL with JK = 15 m, JL = 9 m and KL = 12 m. Show which angle each side faces. List the angles in increasing order and justify the order.",
+          "The 9 m side JL faces K. The 12 m side KL faces J. The 15 m side JK faces L. The opposite angles increase with side length, so ∠K \u003c ∠J \u003c ∠L.",
+        ],
+        [
+          "Triangle RST has RS = 6.5 cm, RT = 8 cm and ST = 5 cm. Make a labeled sketch. Name the angle opposite each side and use the lengths to order the angles from least to greatest.",
+          "Side RS faces T, RT faces S and ST faces R. Since ST \u003c RS \u003c RT, the side and opposite angle relationship gives ∠R \u003c ∠T \u003c ∠S.",
+        ],
+      ],
+      537: [
+        [
+          "In triangle DEF, ∠D = 58°, ∠E = 35° and ∠F = 87°. Draw a labeled sketch. Name the side opposite each angle. Order the sides from shortest to longest and justify your answer.",
+          "Mark DF opposite E, EF opposite D and DE opposite F. Since 35° \u003c 58° \u003c 87°, the corresponding lengths satisfy DF \u003c EF \u003c DE. The smallest angle faces the shortest side.",
+        ],
+        [
+          "In triangle XYZ, ∠X = 43° and ∠Y = 76°. Find the missing angle. Sketch the triangle. Identify the side opposite each angle and use the angles to rank the sides from shortest to longest.",
+          "The missing angle is ∠Z = 180° − 43° − 76° = 61°. Mark YZ opposite X, XY opposite Z and XZ opposite Y. Since 43° \u003c 61° \u003c 76°, the opposite sides satisfy YZ \u003c XY \u003c XZ.",
+        ],
+        [
+          "Triangle KLM has ∠K = 115° and ∠M = 24°. Draw and label the triangle. Find the third angle. Show how each angle determines the order of the side lengths from smallest to largest.",
+          "Subtract from 180° to get ∠L = 41°. Label KL opposite M, KM opposite L and LM opposite K. Since 24° \u003c 41° \u003c 115°, the larger angles face longer sides in the order KL \u003c KM \u003c LM.",
+        ],
+      ],
+      540: [
+        [
+          "Two sides of a triangle measure 8 cm and 13 cm. Find the full range of the third length x. Test proposed lengths 5 cm, 19 cm and 21 cm. Explain your decisions.",
+          "The third length must exceed 13 − 8 = 5 and be less than 13 + 8 = 21. Thus 5 \u003c x \u003c 21 in centimeters. Only 19 cm works. At 5 or 21 cm, two sides add to the third, so the segments lie on a line.",
+        ],
+        [
+          "A frame uses two rods of lengths 4.5 m and 7 m. Find the interval of third rod lengths that make a triangle. Decide whether 2 m, 2.5 m, 8 m and 11.5 m each work. Explain.",
+          "The difference is 7 − 4.5 = 2.5 m. The sum is 11.5 m. The length must lie strictly between them. The 2 m rod is too short. Both endpoints give a straight line. Only 8 m lies in (2.5, 11.5).",
+        ],
+        [
+          "Can sides of lengths 11, 17 and 28 units make a triangle? Find all possible real lengths of the third side when the first two stay fixed. Give the shortest and longest whole lengths that work. Justify the bounds.",
+          "No. Since 11 + 17 = 28, the proposed lengths force the points onto a line. For a triangle, the third side must exceed 17 − 11 and be less than 17 + 11. Thus 6 \u003c x \u003c 28. The possible whole lengths run from 7 to 27 units.",
+        ],
+      ],
+      541: [
+        [
+          "A straight route from A to C measures 18 km. A guide says a stop B off the line AC is 7 km from A and 11 km from C. Sketch the proposed route. Use the Triangle Inequality Theorem to prove or disprove the claim. Explain what the distances imply about B.",
+          "If B is off the line, ABC is a triangle. Its sides must satisfy AB + BC > AC. The claimed distances give 7 + 11 = 18, so the strict inequality fails. The only possible position is on the segment AC, 7 km from A. Mark that point on the sketch.",
+        ],
+        [
+          "A cable joins posts P and R through a guide Q off the line PR. The straight distance PR is 16 m. A worker proposes 6 m of cable from P to Q and 9 m from Q to R. Draw the intended path. Prove whether this can work. If PQ stays 6 m, prove a strict lower bound for QR.",
+          "Sketch triangle PQR with Q off PR. For any such path, PQ + QR > PR. The proposal gives 6 + 9 = 15 \u003c 16. It cannot work. Since 6 + QR > 16, the second length must exceed 10 m. Equality would place Q on PR.",
+        ],
+        [
+          "A delivery path goes from A to B to C to D along straight segments. B lies off line AC. Sketch the route. Prove that the full path is longer than AD. Could AB = 4 km, BC = 8 km, CD = 5 km and AD = 17 km all hold?",
+          "Draw segment AC. In triangle ABC, AB + BC > AC. Add CD to get AB + BC + CD > AC + CD. The route through C has AC + CD ≥ AD, including the case when C lies on AD. Thus AB + BC + CD > AD. The proposed sum is 4 + 8 + 5 = 17 km, equal to AD, so the distances are impossible.",
+        ],
+      ],
+      543: [
+        [
+          "Two triangular frames have matching sides of 5 cm and 8 cm. The first has a larger angle between those sides than the second. The opposite sides are x cm and 7 cm, respectively. Sketch both frames. Find the full range of x. Name the theorem you use. In a separate pair of triangles with two corresponding side pairs equal, the first opposite side is shorter. The included angles are (3t + 6)° and 72°. Find the range of t by the converse.",
+          "Mark the angles between the matching arms. The Hinge Theorem gives x > 7. The triangle bounds are 3 \u003c x \u003c 13, so 7 \u003c x \u003c 13. In the separate pair, the converse gives 0 \u003c 3t + 6 \u003c 72. Thus −2 \u003c t \u003c 22.",
+        ],
+        [
+          "Sketch two triangles with matching sides of 6 m and 10 m. The first included angle is smaller. The opposite sides measure (2x + 1) m and 11 m, respectively. Find all possible x. In another pair of triangles with two corresponding side pairs equal, the first opposite side is longer. The included angles are (4y − 8)° and 68°. Find all possible y. Justify both comparisons.",
+          "The Hinge Theorem gives 2x + 1 \u003c 11. The third side must also exceed 10 − 6 = 4. Thus 4 \u003c 2x + 1 \u003c 11, so 1.5 \u003c x \u003c 5. In the second pair the converse requires the first angle to exceed 68°. Use 68 \u003c 4y − 8 \u003c 180 to get 19 \u003c y \u003c 47.",
+        ],
+        [
+          "Two triangles each have sides of 9 cm and 12 cm. In the first triangle the angle between these sides is larger. The opposite sides are (3a − 2) cm and 10 cm, respectively. Sketch the triangles and find the range of a. In a different pair of triangles with two corresponding side pairs equal, the first opposite side is shorter. The included angles are 95° and (5b + 10)°. Find all possible b. Name each theorem you use.",
+          "Mark the angles between the equal pairs of sides. The Hinge Theorem gives 3a − 2 > 10. The Triangle Inequality Theorem gives 3a − 2 \u003c 21. Combine to get 4 \u003c a \u003c 23/3. The converse of the Hinge Theorem gives 95 \u003c 5b + 10 \u003c 180. Thus 17 \u003c b \u003c 34.",
+        ],
+      ],
+      544: [
+        [
+          "Sketch a regular nonagon. Draw all diagonals from one vertex. Use the resulting triangles to calculate the sum of the interior angles. Find the measure of each interior angle. Explain the division.",
+          "Draw a convex polygon with nine equal sides and angles. The six diagonals from one vertex divide it into seven triangles. Their angle sums give 7 × 180° = 1260°. All nine angles are equal, so each measures 1260°/9 = 140°.",
+        ],
+        [
+          "Draw a regular 12-sided polygon and divide it into triangles using one vertex. Find the total of the interior angles and the measure of one interior angle. Explain both steps.",
+          "Draw nine diagonals from the chosen vertex to the nonadjacent vertices. This makes ten triangles. The angle sum is 10 × 180° = 1800°. Regularity gives twelve equal angles, so each is 1800°/12 = 150°.",
+        ],
+        [
+          "Sketch a regular octagon and mark every diagonal from one vertex. Use your sketch to find the sum of its interior angles and the measure of each. Which result still holds for an irregular convex octagon?",
+          "Five diagonals from one vertex make six triangles. Their interior angles sum to 6 × 180° = 1080°. The regular octagon has eight equal angles of 1080°/8 = 135°. An irregular convex octagon has the same total, but its angles need not be equal.",
+        ],
+      ],
+      545: [
+        [
+          "At four vertices of a convex pentagon, the exterior turns measure 68°, 75°, 82° and 60°. Sketch one exterior turn at each vertex in the same direction. State their sum. Find the fifth exterior angle and its adjacent interior angle.",
+          "Extend the incoming side at each vertex and mark the turn to the next side. The five turns make one full turn of 360°. The known angles sum to 285°. The missing turn is 360° − 285° = 75°. Its adjacent interior angle is 180° − 75° = 105°.",
+        ],
+        [
+          "A robot follows the boundary of a regular convex polygon. It turns through 18° in the same direction at every corner. Sketch a corner and mark the exterior turn. Give the total turn for one circuit, the number of sides and each interior angle. Explain.",
+          "Extend the incoming side and mark 18° between the extension and the outgoing side. One circuit gives 360° of exterior turns. Equal turns give 360/18 = 20 sides. The interior angle forms a straight angle with the turn, so it measures 180° − 18° = 162°.",
+        ],
+        [
+          "A convex hexagon has exterior turns of 45°, 55°, 70°, 80°, x° and (x + 10)°. Mark one turn at each vertex on a sketch. Explain the total. Find both unknown turns and the corresponding interior angles.",
+          "Extend each incoming side and mark the turn in the same direction. A circuit makes 360°. Thus 250 + x + x + 10 = 360. This gives x = 50. The turns are 50° and 60°. Subtract each from 180° to get interior angles of 130° and 120°.",
+        ],
+      ],
+      547: [
+        [
+          "A parallelogram has base (2x + 1) cm, slanted side 10 cm and height 8 cm perpendicular to the base. Its perimeter is 46 cm. Sketch the figure and mark the height. Find x, the base and the area. Check the perimeter.",
+          "Draw the altitude perpendicular to the base. The side lengths add to half the perimeter, so 2x + 1 + 10 = 23. Thus x = 6 and the base is 13 cm. Area uses the height, so A = 13 × 8 = 104 cm². Check P = 2(13 + 10) = 46 cm.",
+        ],
+        [
+          "A parallelogram has base 16 m and side 13 m. Its perpendicular height to the base is (3h − 2) m and its area is 160 m². Sketch and label the side and height separately. Find h, the height and the perimeter. Verify the area.",
+          "Mark the altitude at a right angle to the 16 m base. Solve 16(3h − 2) = 160. This gives 3h − 2 = 10, so h = 4. The height is 10 m. The perimeter is 2(16 + 13) = 58 m. The area is 16 × 10 = 160 m².",
+        ],
+        [
+          "A parallelogram has area 132 cm², perimeter 54 cm and height 11 cm to its base. Its slanted side measures (4k − 1) cm. Sketch and label the altitude. Find the base, the slanted side and k. Verify the area and perimeter.",
+          "Draw the 11 cm height perpendicular to the base. Divide 132 by 11 to obtain a 12 cm base. Half the perimeter is 27 cm, so the adjacent side is 27 − 12 = 15 cm. Solve 4k − 1 = 15 to get k = 4. Check A = 12 × 11 = 132 cm² and P = 2(12 + 15) = 54 cm.",
+        ],
+      ],
+      548: [
+        [
+          "Consider three separate convex quadrilaterals ABCD. In the first, AB is parallel to CD and AB = CD. In the second, ∠A = ∠C and ∠B = ∠D. In the third, the diagonals have equal lengths. Decide which facts guarantee a parallelogram. Justify each answer with a theorem or a counterexample.",
+          "The first is a parallelogram because one opposite pair is both parallel and congruent. The second is a parallelogram because both pairs of opposite angles are congruent. The third is uncertain. An isosceles trapezoid with unequal bases has equal diagonals and only one parallel pair.",
+        ],
+        [
+          "In three separate convex quadrilaterals PQRS, decide whether each condition guarantees a parallelogram. First, PQ is parallel to RS. Second, ∠P = 72°, ∠Q = 108° and ∠R = 72°. Third, the diagonals meet at M with PM = MR and QM = MS. Prove your decisions.",
+          "The first condition alone permits a trapezoid with unequal parallel bases. For the second, ∠S = 360° − 72° − 108° − 72° = 108°. Both pairs of opposite angles are equal, so PQRS is a parallelogram. In the third, the diagonals bisect each other. This also proves a parallelogram.",
+        ],
+        [
+          "For three different convex quadrilaterals WXYZ, test each condition separately. First, WX = YZ and XY = ZW. Second, ∠W + ∠X = 180°. Third, the diagonals meet at N with WN = NY = 5 cm, XN = 4 cm and NZ = 7 cm. State whether a parallelogram is certain, possible but uncertain, or impossible. Explain.",
+          "The first condition guarantees a parallelogram because both opposite side pairs are congruent. The second proves only WZ parallel to XY. A parallelogram or a trapezoid with unequal parallel bases could satisfy it. The third rules out a parallelogram because XN ≠ NZ. The diagonals would have to bisect each other.",
+        ],
+      ],
+      549: [
+        [
+          "Plot A(−4, 1), B(2, −1), C(5, 4) and D(−1, 6) in order. State a test using diagonals. Write a coordinate proof that decides whether ABCD is a parallelogram.",
+          "Connect the points in order. A quadrilateral is a parallelogram if its diagonals bisect each other. The midpoint of AC is ((−4 + 5)/2, (1 + 4)/2) = (1/2, 5/2). The midpoint of BD is ((2 − 1)/2, (−1 + 6)/2) = (1/2, 5/2). Each diagonal bisects the other, so ABCD is a parallelogram.",
+        ],
+        [
+          "Plot K(−3, −4), L(1, −2), M(−1, 4) and N(−5, 2) in order. Write a coordinate proof using the slopes of opposite sides. State the test and decide whether KLMN is a parallelogram.",
+          "Join the vertices in order. Two pairs of parallel opposite sides prove a parallelogram. The slopes of KL and NM are 2/4 = 1/2 and 2/4 = 1/2. The slopes of KN and LM are 6/(−2) = −3 and 6/(−2) = −3. Both opposite pairs are parallel. Thus KLMN is a parallelogram.",
+        ],
+        [
+          "Draw P(1, −3), Q(6, −2), R(8, 2) and S(3, 1) in order. Write a coordinate proof using side lengths to determine whether PQRS is a parallelogram. State the condition you test.",
+          "Connect the vertices in order. Two congruent pairs of opposite sides prove a parallelogram. For PQ and SR the coordinate changes are 5 and 1. Each length is √(5² + 1²) = √26. For PS and QR the changes are 2 and 4. Each length is √(2² + 4²) = √20. Both pairs match, so PQRS is a parallelogram.",
+        ],
+      ],
+      550: [
+        [
+          "Sketch rectangle ABCD in order. Its diagonals meet at O. Given ∠BAC = 32°, AO = (2x + 1) cm and BO = (x + 7) cm, find ∠CAD, x and both diagonal lengths. Prove triangles ABC and BAD congruent without using equal diagonals.",
+          "Mark the right angle at A. Then ∠CAD = 90° − 32° = 58°. In the two triangles, AB is common, BC = AD and ∠ABC = ∠BAD = 90°. Thus △ABC ≅ △BAD by side-angle-side. Hence AC = BD. The diagonals bisect each other, so 2x + 1 = x + 7. This gives x = 6. Each half is 13 cm, so AC = BD = 26 cm.",
+        ],
+        [
+          "Draw rectangle JKLM in order with diagonals meeting at T. Given ∠JKM = 61°, JL = (5a − 2) m and KM = (3a + 8) m, find ∠MKL, a and both diagonal lengths. Prove △JKL ≅ △MLK without using the diagonal lengths. Give JT.",
+          "At K, ∠MKL = 90° − 61° = 29°. The opposite sides JK and ML are equal. KL is common and ∠JKL = ∠MLK = 90°. Side-angle-side proves △JKL ≅ △MLK, so JL = MK. Solve 5a − 2 = 3a + 8 to get a = 5. Both diagonals are 23 m. They bisect each other, so JT = 11.5 m.",
+        ],
+        [
+          "Sketch rectangle PQRS in order. Its diagonals meet at H. Given ∠QRP = 38°, PH = (t + 4) cm and QS = (5t − 1) cm, find ∠PRS, t and both diagonal lengths. Prove △RQP ≅ △QRS without assuming equal diagonals.",
+          "At R, ∠PRS = 90° − 38° = 52°. Side RQ is common, QP = RS and ∠RQP = ∠QRS = 90°. Thus △RQP ≅ △QRS by side-angle-side. Hence RP = QS. The diagonals bisect each other, so 2(t + 4) = 5t − 1. Therefore t = 3 and PR = QS = 14 cm.",
+        ],
+      ],
+      551: [
+        [
+          "Plot A(−3, 2), B(1, 4), C(4, −2) and D(0, −4) in order. Decide whether ABCD is a rectangle. Use both the midpoints and lengths of the diagonals. Explain what each test shows.",
+          "Join A, B, C and D in order. The midpoints of AC and BD are both (1/2, 0), so the diagonals bisect each other. This proves a parallelogram. Compute AC² = 7² + (−4)² = 65 and BD² = (−1)² + (−8)² = 65. A parallelogram with congruent diagonals is a rectangle.",
+        ],
+        [
+          "Graph P(−5, 0), Q(5, 0), R(3, 4) and S(−3, 4) in order. A student says equal diagonals prove the figure is a rectangle. Check the lengths and the midpoints. Decide whether the claim holds.",
+          "Join the four points in order. The diagonal squares are PR² = 8² + 4² = 80 and QS² = (−8)² + 4² = 80. However, the midpoint of PR is (−1, 2) and the midpoint of QS is (1, 2). The diagonals do not bisect each other, so the figure cannot be a parallelogram or a rectangle. Equal lengths alone are insufficient.",
+        ],
+        [
+          "Plot K(1, 1), L(7, −1), M(8, 2) and N(2, 4) in order. Use slopes to test whether the figure is a rectangle. Explain why your calculations settle the question. Would matching diagonal lengths alone suffice?",
+          "Join the vertices in order. The slopes of KL and NM are both −2/6 = −1/3. The slopes of KN and LM are both 3/1 = 3. Both opposite pairs are parallel. The adjacent slopes have product −1, so the parallelogram has a right angle. It is a rectangle. An isosceles trapezoid with unequal bases can also have equal diagonals, so lengths alone would not suffice.",
+        ],
+      ],
+      553: [
+        [
+          "Plot A(−4, 1), B(0, 4), C(4, 1) and D(0, −2) in order. Prove the most specific classification of ABCD. Decide whether it is a square. Give one extra condition that would make a rhombus a square.",
+          "Each side measures √(4² + 3²) = 5. Four congruent sides prove that ABCD is a rhombus. Its diagonals measure 8 and 6. A square has equal diagonals, so this is not a square. A rhombus with one right angle is a square.",
+        ],
+        [
+          "Plot P(1, 2), Q(4, 3), R(3, 6) and S(0, 5) in order. Prove whether PQRS is a rhombus and whether it is a square. Explain why the side lengths alone do not settle both questions.",
+          "For each side, the squared length is 3² + 1² = 10. Thus PQRS is a rhombus. The slopes of PQ and QR are 1/3 and −3. Their product is −1, so angle Q is right. A rhombus with one right angle is a square. Equal side lengths alone do not guarantee that angle.",
+        ],
+        [
+          "The diagonals of a convex quadrilateral bisect each other at right angles. They measure 10 cm and 24 cm. Sketch the figure. Prove its most specific classification. How would the result change if both diagonals measured 10 cm?",
+          "Mark half lengths of 5 and 12 cm. Each side is the hypotenuse of a right triangle and measures √(5² + 12²) = 13 cm. This proves a rhombus. Unequal diagonals rule out a square. With both diagonals 10 cm, the four right triangles have equal legs. Two 45° angles meet at each vertex, so the rhombus is a square.",
+        ],
+      ],
+      555: [
+        [
+          "In convex kite ABCD, AB = AD and CB = CD. The diagonals meet at O. In centimeters, AO = 5, OB = 5 and CO = 12. Sketch the kite. Find all side lengths, the perimeter and ∠BAD. Justify the angle.",
+          "AC is the perpendicular bisector of BD, so OD = 5. The right triangles give AB = AD = √(25 + 25) = 5√2 cm and CB = CD = √(144 + 25) = 13 cm. The perimeter is 26 + 10√2 cm. The two right triangles at A have equal legs. Each contributes 45°, so ∠BAD = 90°.",
+        ],
+        [
+          "Sketch convex kite KLMN with KL = KN and ML = MN. Its diagonals meet at T. In meters, LN = 8, KT = 4√3 and MT = 3. Find each side, the perimeter and ∠LKN. Explain your reasoning.",
+          "KM bisects LN at right angles, so LT = NT = 4 m. Then KL = KN = √(48 + 16) = 8 m and ML = MN = √(9 + 16) = 5 m. The perimeter is 2(8 + 5) = 26 m. Triangle KLN has three sides of 8 m, so ∠LKN = 60°.",
+        ],
+        [
+          "In convex kite PQRS, PQ = QR and SP = SR. Diagonals PR and QS meet at U. In centimeters, PR = 12, QU = 8 and SU = 6. Draw the kite. Find its side lengths, perimeter and ∠PSR. Prove your angle result.",
+          "QS bisects PR at right angles, so PU = UR = 6 cm. Then PQ = QR = √(36 + 64) = 10 cm and SP = SR = √(36 + 36) = 6√2 cm. The perimeter is 20 + 12√2 cm. Triangles SUP and SUR are isosceles right triangles. Each gives a 45° angle at S, so ∠PSR = 90°.",
+        ],
+      ],
+      556: [
+        [
+          "A has four equal sides and four right angles. B has four equal sides and one angle of 70°. Both are convex quadrilaterals. List every class that applies to each from square, rectangle, rhombus, parallelogram, kite and trapezoid. Explain the difference. Use the course definitions.",
+          "A is a square, rectangle, rhombus and parallelogram. B is a rhombus and parallelogram. Its 70° angle rules out a rectangle and a square. Both have two pairs of parallel sides. A trapezoid has exactly one pair. Neither is a kite because its two pairs of equal adjacent sides would need different lengths.",
+        ],
+        [
+          "Compare two parallelograms with four right angles. One has consecutive sides 7 cm and 7 cm. The other has consecutive sides 7 cm and 11 cm. For each, list all applicable classes from rectangle, square, rhombus, parallelogram, trapezoid and kite. Justify the exclusions using the course definitions.",
+          "Opposite sides are equal. The first has four equal sides and four right angles. It is a square, rectangle, rhombus and parallelogram. The second is a rectangle and parallelogram only. Its adjacent sides differ. Both have two parallel pairs, so neither is a trapezoid. Neither has the two distinct pairs of equal adjacent sides required for a kite.",
+        ],
+        [
+          "A convex quadrilateral has four equal sides and equal diagonals. A second has consecutive sides 5, 5, 8, 8 cm and no parallel sides. Compare their properties. Classify each in every applicable group from square, rectangle, rhombus, parallelogram, kite and trapezoid. Use the course definitions.",
+          "The first is a rhombus and a parallelogram. Equal diagonals in a parallelogram make it a rectangle. Thus it is also a square. It has two parallel pairs and only one side length. The second is a kite only. Its two adjacent pairs have different lengths. No sides are parallel, so it cannot be a parallelogram or any of its special cases. Neither figure has exactly one parallel pair for a trapezoid.",
+        ],
+      ],
+      557: [
+        [
+          "A dilation with positive scale factor maps a 14 cm segment to a 35 cm segment. Find the factor and classify the dilation. Find and classify the reverse dilation.",
+          "Divide image length by original length. The factor is 35/14 = 5/2. It exceeds 1, so the image is an enlargement. The reverse factor 14/35 = 2/5 is less than 1, so it gives a reduction.",
+        ],
+        [
+          "A dilation maps P to P′ on the same ray from center O. OP = 24 m and OP′ = 9 m. Find the scale factor and state whether the image is larger or smaller. Check your result on an original length of 16 m.",
+          "The positive factor is OP′/OP = 9/24 = 3/8. It is less than 1, so the dilation is a reduction. A length of 16 m becomes 16·3/8 = 6 m.",
+        ],
+        [
+          "A dilation about C(−2, 1) sends A(1, 5) to A′(7, 13). Find its scale factor. Use distances and direction from C to justify the classification.",
+          "From C the displacements are (3, 4) and (9, 12). They point along the same ray. The distances are √25 = 5 and √225 = 15. The scale factor is 15/5 = 3. Since 3 > 1, this is an enlargement.",
+        ],
+      ],
+      558: [
+        [
+          "Plot triangle A(2, 1), B(5, 1), C(2, 5). Dilate it by 2 about (1, 1). Show the coordinate calculation for one vertex. Graph the image and compare both perimeters.",
+          "Double each displacement from (1, 1). For B, add 2(4, 0) to (1, 1) to get B′(9, 1). Join A′(3, 1), B′(9, 1) and C′(3, 9). The original sides are 3, 4 and 5 units. The new sides are 6, 8 and 10. The perimeter doubles from 12 to 24 units.",
+        ],
+        [
+          "Graph the rectangle P(−5, 4), Q(3, 4), R(3, −2), S(−5, −2). Dilate it by 1/2 about (−1, 2). Show one vertex calculation. Plot the image and find the ratio of its perimeter to the original perimeter.",
+          "For P, halve (−4, 2) and add it to the center (−1, 2). This gives P′(−3, 3). Join P′, Q′(1, 3), R′(1, 0) and S′(−3, 0) in order. The perimeters are 2(8 + 6) = 28 and 2(4 + 3) = 14 units. Their image to original ratio is 14/28 = 1/2.",
+        ],
+        [
+          "Graph triangle D(0, −1), E(6, −1), F(0, 7). Use center (2, −3) and factor 3/2 to graph its image. Explain one vertex calculation. Find both perimeters and the factor relating them.",
+          "For F, multiply (−2, 10) by 3/2 and add (−3, 15) to the center. Join D′(−1, 0), E′(8, 0) and F′(−1, 12). The original legs are 6 and 8, so the hypotenuse is 10. The image sides are 9, 12 and 15. The perimeter changes from 24 to 36 units by a factor of 36/24 = 3/2.",
+        ],
+      ],
+      559: [
+        [
+          "Quadrilaterals ABCD and RSPQ are similar in the order given. List every pair of congruent corresponding angles. Write one proportion that uses all four pairs of corresponding sides. Must AB equal RS?",
+          "Match A with R, B with S, C with P and D with Q. Thus ∠A ≅ ∠R, ∠B ≅ ∠S, ∠C ≅ ∠P and ∠D ≅ ∠Q. The ratios AB/RS = BC/SP = CD/PQ = DA/QR are equal. AB and RS need only be proportional. They are equal if the scale factor is 1.",
+        ],
+        [
+          "The similarity statement is △LMN ∼ △YZX. Give all pairs of congruent corresponding angles. Write the three equal side ratios with the second triangle on top. If LM = 8 and YZ = 12, what do the ratios equal?",
+          "The order gives ∠L ≅ ∠Y, ∠M ≅ ∠Z and ∠N ≅ ∠X. Put corresponding sides of YZX in the numerators. Then YZ/LM = ZX/MN = XY/NL = 12/8 = 3/2.",
+        ],
+        [
+          "Pentagons ABCDE and WVUTS are similar in that order. Identify all corresponding congruent angles. Write a chain of equal side ratios starting with AB/WV. Explain which side corresponds to EA.",
+          "Use the stated order. The pairs are ∠A ≅ ∠W, ∠B ≅ ∠V, ∠C ≅ ∠U, ∠D ≅ ∠T and ∠E ≅ ∠S. Thus AB/WV = BC/VU = CD/UT = DE/TS = EA/SW. The last side joins the fifth vertex to the first in each pentagon.",
+        ],
+      ],
+      560: [
+        [
+          "A triangular plan ABC is similar to a garden PQR in that order. On the plan, AB = 6 cm, BC = 8 cm and CA = 10 cm. In the garden, PQ = 15 m. Write a proportion. Find QR and RP in meters.",
+          "Use meters of garden length per centimeter on the plan. Then 15/6 = QR/8 = RP/10 in those units. Multiply 8 and 10 by 2.5 to get QR = 20 m and RP = 25 m.",
+        ],
+        [
+          "A rectangular photo JKLM is similar to a smaller print STUV in that order. JK = 30 cm, KL = 18 cm and TU = 12 cm. Use corresponding side ratios to find ST and the perimeter of the smaller print.",
+          "TU corresponds to KL. The proportion ST/30 = 12/18 gives ST = 20 cm. Opposite sides of the print are equal, so its perimeter is 2(20 + 12) = 64 cm.",
+        ],
+        [
+          "A model roof panel WXYZ is similar to the full panel ABCD in that order. The model sides WX, XY and YZ are 11 cm, 8 cm and 13 cm. The full side CD is 325 cm. Write equal ratios. Find AB and BC in meters.",
+          "Match YZ to CD. The full to model ratios are AB/11 = BC/8 = 325/13 = 25 when all lengths use centimeters. Hence AB = 275 cm = 2.75 m and BC = 200 cm = 2 m.",
+        ],
+      ],
+      563: [
+        [
+          "Two triangular frames have sides 6, 8, 10 cm and 15, 20, 25 cm. Prove similarity and scale the 4.8 cm altitude to the longest side of the first frame. Next, two triangular flags have legs 5 and 12 cm and legs 15 and 36 cm. Both included angles are right angles. Prove similarity and scale the 13 cm third side. Name both criteria.",
+          "The frame ratios are 15/6 = 20/8 = 25/10 = 5/2. All three sides are proportional, so SSS proves similarity. The matching altitude is 4.8·5/2 = 12 cm. For the flags, 15/5 = 36/12 = 3 and the included angles are equal. SAS proves similarity. The third side is 13·3 = 39 cm.",
+        ],
+        [
+          "Two triangular plots have side lengths 16, 24, 32 m and 10, 15, 20 m. Use the side data to prove similarity and scale the 72 m perimeter. Two triangular braces have sides 8 and 10 cm and sides 12 and 15 cm with equal included angles. The third side of the first brace is 14 cm. Prove similarity and find the other third side. Name each criterion.",
+          "For the plots, 10/16 = 15/24 = 20/32 = 5/8. SSS proves similarity. The smaller perimeter is 72·5/8 = 45 m. For the braces, 12/8 = 15/10 = 3/2. The included angles are congruent, so SAS applies. Multiply 14 by 3/2 to obtain 21 cm.",
+        ],
+        [
+          "One triangular sail has sides 9, 12, 15 m. Another has sides 12, 16, 20 m. Prove similarity and scale the 7.2 m altitude to the longest side of the first sail. Two triangular tiles have sides 7 and 9 cm and sides 21 and 27 cm. Their included angles are equal. Prove similarity and scale the first tile's third side of 11 cm. Name the criteria.",
+          "For the sails, 12/9 = 16/12 = 20/15 = 4/3. SSS gives similarity. The corresponding altitude is 7.2·4/3 = 9.6 m. For the tiles, the two ratios are 21/7 = 27/9 = 3. The equal included angles give SAS similarity. The other third side measures 3·11 = 33 cm.",
+        ],
+      ],
+      565: [
+        [
+          "Sketch a triangular park ABC with BC = 48 m. A path joins the midpoints of AB and AC. Find its length. Another path DE runs parallel to BC, with D on AB and E on AC. If AD = 10 m, DB = 15 m and AE = 12 m, find EC. Justify both answers.",
+          "The midpoint path is a midsegment, so its length is 48/2 = 24 m. Since DE is parallel to BC, the sides divide proportionally. Then AD/DB = AE/EC gives 10/15 = 12/EC, so EC = 18 m.",
+        ],
+        [
+          "A triangular roof frame PQR has a 7 m bar joining the midpoints of PQ and PR. Sketch the frame. Find QR. A second bar ST is parallel to QR, with S on PQ and T on PR. Given PS = 6 m, SQ = 4 m and PR = 15 m, find PT and TR.",
+          "The midsegment is half of QR, so QR = 14 m. Since ST is parallel to QR, △PST ∼ △PQR. Then PT/15 = PS/PQ = 6/10. Thus PT = 9 m and TR = 15 − 9 = 6 m.",
+        ],
+        [
+          "A triangular banner XYZ has base YZ = 90 cm. Sketch a seam joining the midpoints of XY and XZ. Find its length. A stripe AB runs parallel to YZ with A on XY and B on XZ. If XA = 24 cm, XB = 20 cm and BZ = 40 cm, find AY. Explain both steps.",
+          "The seam is a midsegment of length 90/2 = 45 cm. The parallel stripe divides the other two sides proportionally. Use XA/AY = XB/BZ to get 24/AY = 20/40. Then AY = 48 cm.",
+        ],
+      ],
+      566: [
+        [
+          "In △ABC ∼ △DEF, AB = 10 cm, BC = 12 cm and DE = 15 cm. The altitude from A to BC is 8 cm. Sketch both triangles. Identify the matching altitude. Find EF and the matching altitude using proportions.",
+          "BC corresponds to EF, so the matching altitude runs from D to EF. The factor from ABC to DEF is DE/AB = 15/10 = 3/2. Thus EF = 12·3/2 = 18 cm. The altitude from D is 8·3/2 = 12 cm.",
+        ],
+        [
+          "Sketch △PQR ∼ △XYZ with PQ = 25 m, QR = 30 m and XY = 10 m. The altitude from Q to PR measures 20 m. Pair it with the correct altitude. Find YZ and that altitude by proportional reasoning.",
+          "Q corresponds to Y and PR to XZ. Use the altitude from Y to XZ. The scale factor is XY/PQ = 10/25 = 2/5. Thus YZ = 30·2/5 = 12 m. The altitude from Y is 20·2/5 = 8 m.",
+        ],
+        [
+          "Triangles KLM and RST are similar in that order. Sketch them. KL = 13 cm, LM = 14 cm and ST = 35 cm. The altitude from T to RS measures 30 cm. Identify its partner. Find RS and the altitude from the corresponding vertex in KLM.",
+          "The partner runs from M to KL. The scale factor from KLM to RST is ST/LM = 35/14 = 5/2. Thus RS = 13·5/2 = 32.5 cm. Reverse the factor for the altitude. The length from M to KL is 30·2/5 = 12 cm.",
+        ],
+      ],
+      567: [
+        [
+          "In △ABC, AB = 15 cm, AC = 20 cm and BC = 21 cm. The internal bisector of ∠A meets BC at D. Find BD and DC. In △PQR ∼ △ABC, PQ = 30 cm. The bisector of ∠P meets QR at S. Find QS, SR and PS/AD. Justify the ratios.",
+          "The angle bisector gives BD/DC = AB/AC = 3/4. The seven parts total 21 cm, so BD = 9 cm and DC = 12 cm. The scale factor is PQ/AB = 2. Thus QS = 18 cm and SR = 24 cm. Corresponding angle bisectors scale with the sides, so PS/AD = 2.",
+        ],
+        [
+          "In △DEF, DE = 18 m, EF = 12 m and DF = 20 m. The internal bisector from E meets DF at G. Find DG and GF. In △DEF ∼ △JKL, KL = 9 m. The internal angle bisector from K meets JL at M. Determine JM, ML and KM/EG. Explain.",
+          "The angle bisector gives DG/GF = DE/EF = 18/12 = 3/2. Divide 20 m into five equal parts to get DG = 12 m and GF = 8 m. The second triangle scales by KL/EF = 9/12 = 3/4. Thus JM = 9 m and ML = 6 m. Corresponding angle bisectors give KM/EG = 3/4.",
+        ],
+        [
+          "In △RST, RS = 14 cm, ST = 21 cm and RT = 25 cm. The internal angle bisector from S meets RT at U. Find RU and UT. In △RST ∼ △ABC, AB = 20 cm. Find AC and the ratio of the median from B to the median from S. Justify each step.",
+          "Use RU/UT = RS/ST = 14/21 = 2/3. Five parts span 25 cm, so RU = 10 cm and UT = 15 cm. The factor from RST to ABC is AB/RS = 20/14 = 10/7. Thus AC = 25·10/7 = 250/7 cm. Corresponding medians have the same ratio 10/7.",
+        ],
+      ],
+      568: [
+        [
+          "Acute triangles ABC and DEF are similar in that order. Altitudes AH and DK meet BC and EF at H and K. Sketch the triangles. Prove AH/DK = AB/DE by proving two smaller triangles similar. Name the criterion.",
+          "Angles AHB and DKE are right angles. Since H and K are on the opposite segments, ∠ABH = ∠ABC and ∠DEK = ∠DEF. The original similarity makes these angles equal. Thus △ABH ∼ △DEK by AA. Corresponding sides give AH/DK = AB/DE.",
+        ],
+        [
+          "Given △PQR ∼ △XYZ, mark M and N as the midpoints of QR and YZ. Draw medians PM and XN. Prove PM/XN = PQ/XY using a similarity criterion on smaller triangles. Show why that criterion applies.",
+          "The midpoint conditions give QM/YN = (QR/2)/(YZ/2) = QR/YZ. By the given similarity this equals PQ/XY. The included angles PQM and XYN equal the corresponding original angles at Q and Y. Thus △PQM ∼ △XYN by SAS. Corresponding sides give PM/XN = PQ/XY.",
+        ],
+        [
+          "In △ABC ∼ △KLM, internal angle bisectors AD and KN meet BC and LM at D and N. Sketch the segments. Use a similarity theorem on two smaller triangles to prove AD/KN = AC/KM. Explain each angle equality.",
+          "The original similarity gives ∠BAC = ∠LKM and ∠ACB = ∠KML. Bisecting the first pair gives ∠DAC = ∠NKM. Since D lies on BC and N lies on LM, ∠ACD = ∠KMN. Thus △ACD ∼ △KMN by AA. Corresponding sides give AD/KN = AC/KM.",
+        ],
+      ],
       734: [
         [
           "Make a table for y = −x² + 2x + 3 at the integers from −1 to 3. Show the substitution for −1. Draw the parabola. State its vertex, axis of symmetry, domain and range.",
@@ -90261,7 +92198,7 @@
 
     function im3Confirmation(id) {
       if (!db.skills[id - 1]?.["IM3 Independent examples"]) return;
-      return sharedTasks[id]?.[2] ?? confirmationTasks[id] ?? im3Questions[id]?.[2];
+      return sharedTasks[id]?.[2] ?? confirmationTasks[id] ?? independentQuestions[id]?.[2];
     }
 
     function showIm3Confirmation(id) {
@@ -90289,7 +92226,7 @@
     function entryWorksheet(id) {
       if (checkLinks.some(([, to]) => to === Number(id))) return "prerequisites";
       if (checks[id]) return "checks";
-      if (Object.hasOwn(im3Questions, id)) return "im3";
+      if (Object.hasOwn(independentQuestions, id)) return "independent";
     }
 
     function coreCheck(course, code) {

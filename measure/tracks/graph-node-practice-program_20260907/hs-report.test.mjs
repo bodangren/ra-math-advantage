@@ -5679,7 +5679,7 @@ test("open the new IM3 entry problems from the skill and lesson lists", async (t
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
   await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
-  const ids = await page.evaluate(() => Object.keys(im3Questions));
+  const ids = await page.evaluate(() => Object.keys(independentQuestions).filter(id => db.skills[id - 1]["First lesson"].startsWith("IM3.")));
   for (const name of ["Skills", "Lessons"]) {
     await page.getByRole("button", { name, exact: true }).click();
     await page.selectOption("#course", "IM3");
@@ -5712,5 +5712,150 @@ test("open the new IM3 entry problems from the skill and lesson lists", async (t
     await copy.close();
     await page.selectOption("#course", "IM2");
     assert.equal(await page.locator("[data-im3-entry]").count(), 0);
+  }
+});
+
+for (const [course, ids] of [
+  [
+    "IM1",
+    [
+      1, 2, 5, 6, 8, 11, 12, 13, 14, 18, 20, 21, 22, 23, 24, 26, 27, 28, 31, 33, 35, 36, 38, 41, 43,
+      44, 45, 46, 48, 51, 52, 53, 54, 56, 58, 59, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72,
+      73, 74, 76, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 89, 90, 91, 92, 93, 94, 95, 96,
+    ],
+  ],
+  [
+    "IM2",
+    [
+      523, 524, 525, 526, 527, 528, 529, 530, 531, 532, 533, 535, 536, 537, 540, 541, 543, 544, 545,
+      547, 548, 549, 550, 551, 553, 555, 556, 557, 558, 559, 560, 563, 565, 566, 567, 568,
+    ],
+  ],
+]) {
+  test(
+    "cover the remaining " + course + " skills in the first modules with independent questions",
+    async (t) => {
+      const browser = await chromium.launch({ channel: "chrome" });
+      t.after(() => browser.close());
+      const page = await browser.newPage({ viewport: { width: 390, height: 820 } });
+      const url = new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href;
+      await page.goto(url + "#entry-" + ids[0]);
+
+      const routes = await page.evaluate((ids) => ids.filter((id) => !entryWorksheet(id)), ids);
+      assert.deepEqual(routes, []);
+      assert.match(
+        await page.locator("main h2").first().innerText(),
+        new RegExp(course + " independent"),
+      );
+      const questions = new Set();
+      for (const id of ids) {
+        await page.selectOption("#target", String(id));
+        assert.equal(await page.inputValue("#component"), "entry");
+        const skill = await page.evaluate((id) => db.skills[id - 1], id);
+        assert.ok((await page.innerText("#next")).includes(skill["Diagnostic check"]));
+        for (const stage of ["entry", "return", "confirm"]) {
+          await page.selectOption("#component", stage);
+          const sheet = page.locator("#sheet");
+          const prompt = await sheet.locator("article > p").first().innerText();
+          assert.ok(prompt.length > 24 && !questions.has(prompt), id + " " + prompt);
+          questions.add(prompt);
+          assert.equal(await sheet.locator(".key:visible").count(), 0);
+          const graphic = [22, 28, 35, 41, 43, 82, 85, 96].includes(id);
+          assert.equal(
+            await sheet.locator("svg[aria-label]").count(),
+            Number(graphic),
+            id + " " + stage,
+          );
+          assert.ok(
+            await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+            id,
+          );
+          await page.click("#showKey");
+          assert.ok((await sheet.locator(".key").innerText()).length > 35, id);
+        }
+      }
+      assert.equal(questions.size, ids.length * 3);
+      for (const tab of ["Skills", "Lessons"]) {
+        await page.getByRole("button", { name: tab, exact: true }).click();
+        await page.selectOption("#course", course);
+        while (await page.locator("#more").count()) await page.click("#more");
+        const found = await page
+          .locator("#list a[data-" + course.toLowerCase() + "-entry]")
+          .evaluateAll(
+            (links, course) =>
+              links.map((a) => {
+                if (a.hash !== "#entry-" + a.dataset[course.toLowerCase() + "Entry"])
+                  throw Error(a.hash);
+                return Number(a.dataset[course.toLowerCase() + "Entry"]);
+              }),
+            course,
+          );
+        for (const id of ids) assert.ok(found.includes(id), tab + " " + id);
+        await page.selectOption("#course", course === "IM1" ? "IM2" : "IM1");
+        assert.equal(await page.locator("a[data-" + course.toLowerCase() + "-entry]").count(), 0);
+      }
+    },
+  );
+}
+test("report cross-course prerequisites by first lesson", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  const counts = await page.evaluate(() => {
+    const course = (n) => db.skills[n - 1]["First lesson"].split(".")[0];
+    const links = prerequisiteLinks.filter(([a, b]) => course(a) !== course(b));
+    return [links.length, links.filter((x) => x[3] === "draft").length];
+  });
+  assert.deepEqual(counts, [37, 33]);
+  const changes = page.locator("details").filter({ hasText: "Changes after this audit" });
+  await changes.locator("summary").click();
+  assert.match(
+    await changes.innerText(),
+    new RegExp(counts[0] + " prerequisites across courses, " + counts[1] + " still need review"),
+  );
+});
+
+test("give the axes and scale in graph descriptions and distinguish both bisector theorems", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 820 } });
+  const url = new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href;
+  await page.goto(url + "#entry-28");
+  for (const [stage, h, v, x, y] of [
+    ["entry", "Time (minutes)", "Distance (m)", 2, 100],
+    ["return", "Time (seconds)", "Water added (L)", 5, 2],
+    ["confirm", "Time (minutes)", "Labels printed", 1, 25],
+  ]) {
+    await page.selectOption("#component", stage);
+    const figure = page.locator("#sheet svg");
+    const description = await figure.getAttribute("aria-label");
+    for (const word of [h, v, "0, " + x + ", " + 2 * x, "0, " + y + ", " + 2 * y])
+      assert.ok(description.includes(word), word);
+  }
+  for (const id of [82, 85]) {
+    await page.selectOption("#target", String(id));
+    for (const stage of ["entry", "return", "confirm"]) {
+      await page.selectOption("#component", stage);
+      const figure = page.locator("#sheet svg");
+      const description = await figure.getAttribute("aria-label");
+      for (const [word, fill] of [
+        ["open", "white"],
+        ["filled", "#145e58"],
+      ]) {
+        const expected = description.split(word).length - 1;
+        assert.ok(expected > 0);
+        assert.equal(await figure.locator('circle[fill="' + fill + '"]').count(), expected);
+      }
+    }
+  }
+  await page.goto(url + "#entry-523");
+  await page.reload();
+  for (const stage of ["entry", "return", "confirm"]) {
+    await page.selectOption("#component", stage);
+    await page.click("#showKey");
+    const key = await page.innerText("#sheet .key");
+    assert.match(key, /perpendicular bisector/i);
+    assert.match(key, /perpendicular distances/i);
   }
 });
