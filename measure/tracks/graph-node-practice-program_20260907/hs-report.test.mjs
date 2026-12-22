@@ -5727,12 +5727,15 @@ for (const [course, ids] of [
   [
     "IM1",
     [
-      1, 2, 5, 6, 8, 11, 12, 13, 14, 18, 20, 21, 22, 23, 24, 26, 27, 28, 31, 33, 35, 36, 38, 41, 43,
-      44, 45, 46, 48, 51, 52, 53, 54, 56, 58, 59, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72,
-      73, 74, 76, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 89, 90, 91, 92, 93, 94, 95, 96, 98, 99,
-      100, 101, 102, 103, 104, 105, 109, 110, 111, 112, 116, 118, 119, 121, 122, 124, 125, 126, 127,
-      128, 130, 131, 134, 136, 137, 138, 141, 142, 144, 145, 146, 147, 148, 149, 151, 152, 153, 154,
-      155, 158, 159, 160, 161, 162, 163, 165, 167,
+      1, 2, 5, 6, 8, 9, 11, 12, 13, 14, 18, 20, 21, 22, 23, 24, 26, 27, 28, 31, 33, 35, 36, 38, 41,
+      43, 44, 45, 46, 48, 51, 52, 53, 54, 56, 58, 59, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71,
+      72, 73, 74, 76, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 89, 90, 91, 92, 93, 94, 95, 96, 98,
+      99, 100, 101, 102, 103, 104, 105, 109, 110, 111, 112, 116, 118, 119, 121, 122, 124, 125, 126,
+      127, 128, 130, 131, 134, 136, 137, 138, 141, 142, 144, 145, 146, 147, 148, 149, 151, 152, 153,
+      154, 155, 158, 159, 160, 161, 162, 163, 165, 167, 169, 170, 171, 173, 174, 175, 176, 177, 178,
+      179, 180, 181, 183, 185, 186, 187, 188, 189, 190, 191, 193, 194, 195, 196, 197, 198, 199, 200,
+      201, 202, 204, 205, 206, 207, 208, 209, 212, 213, 214, 216, 217, 218, 219, 220, 222, 223, 451,
+      455, 457, 459, 504,
     ],
   ],
   [
@@ -5741,7 +5744,8 @@ for (const [course, ids] of [
       523, 524, 525, 526, 527, 528, 529, 530, 531, 532, 533, 535, 536, 537, 540, 541, 543, 544, 545,
       547, 548, 549, 550, 551, 553, 555, 556, 557, 558, 559, 560, 563, 565, 566, 567, 568, 569, 570,
       571, 572, 573, 574, 575, 576, 580, 581, 582, 583, 584, 585, 586, 587, 588, 590, 592, 593, 594,
-      595, 596, 597, 598, 600, 601,
+      595, 596, 597, 598, 600, 601, 602, 603, 605, 606, 607, 608, 609, 610, 611, 612, 614, 616, 617,
+      618, 619, 948,
     ],
   ],
 ]) {
@@ -5782,7 +5786,10 @@ for (const [course, ids] of [
           assert.doesNotMatch(await sheet.innerText(), /Record skill evidence only/);
           questions.add(prompt);
           assert.equal(await sheet.locator(".key:visible").count(), 0);
-          const graphic = [22, 28, 35, 41, 43, 82, 85, 96, 104, 121, 125, 131, 159].includes(id);
+          const graphic = [
+            22, 28, 35, 41, 43, 82, 85, 96, 104, 121, 125, 131, 159, 183, 194, 202, 213, 214, 217,
+            451, 459,
+          ].includes(id);
           assert.equal(
             await sheet.locator("svg[aria-label]").count(),
             Number(graphic),
@@ -5819,6 +5826,101 @@ for (const [course, ids] of [
     },
   );
 }
+test("check the suspected operation and return to a fresh problem without transferring credit", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 820 } });
+  const url = new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href;
+  await page.goto(url + "#entry-98");
+  assert.equal(await page.locator('#next [data-from="4"] a[href="#entry-4"]').count(), 1);
+  const result = await page.evaluate(() => {
+    const node = document.createElement("div");
+    let count = 0,
+      excluded = 0;
+    for (const id of [...Object.keys(independentQuestions), ...sharedIds]) {
+      const target = Number(id);
+      node.innerHTML = conditionalAdvice(target, true);
+      const expected = methodChecks.filter(([, to]) => to === target);
+      const keep = expected.filter(([, , kind]) => kind !== "remove");
+      excluded += expected.length - keep.length;
+      if (node.querySelectorAll("[data-from]").length !== keep.length) throw Error("Count " + id);
+      for (const [from, , kind, note] of keep) {
+        const item = node.querySelector('[data-from="' + from + '"]');
+        const link = item?.querySelector("a");
+        const prefix = sharedIds.includes(String(from))
+          ? "shared"
+          : entryWorksheet(from)
+            ? "entry"
+            : "skills";
+        if (
+          item?.dataset.kind !== kind ||
+          !item.textContent.includes(note) ||
+          !item.textContent.includes(db.skills[from - 1]["Diagnostic check"]) ||
+          link?.hash !== "#" + prefix + "-" + from ||
+          link.target !== "_blank" ||
+          item.querySelector("button")
+        )
+          throw Error("Wrong check " + from + " to " + id);
+        count++;
+      }
+    }
+    return { count, excluded };
+  });
+  assert.ok(result.count > 250 && result.excluded > 0);
+  for (const [target, from] of [
+    [619, 26],
+    [191, 179],
+  ]) {
+    await page.goto(url + "#entry-" + target);
+    await page.reload();
+    const task = await page.locator("#sheet article > p").innerText();
+    await page.click("#showKey");
+    await page.locator("#next details summary").click();
+    const check = page.locator('#next [data-from="' + from + '"]');
+    assert.equal(await check.getAttribute("data-kind"), "method");
+    const [earlier] = await Promise.all([page.waitForEvent("popup"), check.locator("a").click()]);
+    await earlier.waitForLoadState();
+    assert.equal(await earlier.inputValue("#target"), String(from));
+    assert.equal(await earlier.inputValue("#component"), "entry");
+    assert.equal(await earlier.locator(".key:visible").count(), 0);
+    await earlier.close();
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.locator("#next [data-retry]").click();
+    assert.equal(await page.inputValue("#target"), String(target));
+    assert.equal(await page.inputValue("#component"), "return");
+    assert.notEqual(await page.locator("#sheet article > p").innerText(), task);
+    assert.equal(await page.locator(".key:visible, [data-retry]").count(), 0);
+    assert.equal(await page.locator("#sheet .advice").count(), 0);
+    await page.selectOption("#component", "confirm");
+    assert.equal(await page.locator("[data-retry]").count(), 0);
+    await page.emulateMedia({ media: "print" });
+    assert.equal(await page.locator("#next:visible,.key:visible").count(), 0);
+    await page.emulateMedia({ media: "screen" });
+  }
+});
+test("give every suggested step in the new Module 6 sets an independent question", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  const result = await page.evaluate(() => {
+    const found = [],
+      missing = [];
+    for (const id of Object.keys(independentQuestions)) {
+      if (!/^IM[12]\.6\./.test(db.skills[id - 1]["First lesson"])) continue;
+      const node = document.createElement("div");
+      node.innerHTML = conditionalAdvice(Number(id), true);
+      for (const a of node.querySelectorAll("a")) {
+        found.push(a.hash);
+        if (!/^#(entry|shared)-/.test(a.hash)) missing.push(a.hash);
+      }
+    }
+    return { count: found.length, missing };
+  });
+  assert.deepEqual(result.missing, []);
+  assert.ok(result.count >= 119);
+});
+
 test("report cross-course prerequisites by first lesson", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());

@@ -70050,7 +70050,7 @@
         '<a href="../output/pdf/appc-topic-1-1-teacher.pdf#page=1" target="_blank" rel="noopener">Teacher key</a></dd>'
       );
     }
-    function conditionalAdvice(target) {
+    function conditionalAdvice(target, worksheet = false) {
       const labels = {
         required: "Candidate prerequisite",
         method: "Check this method",
@@ -70058,13 +70058,31 @@
         remove: "Skip this check",
       };
       return methodChecks
-        .filter(([, to]) => to === target)
+        .filter(([, to, kind]) => to === target && (!worksheet || kind !== "remove"))
         .map(([from, , kind, note]) => {
           const row = db.skills[from - 1];
-          const reference =
+          let reference =
             kind === "remove"
               ? esc(from + " · " + row.Skill)
               : link(from) + " · " + esc(row["First lesson"]);
+          if (worksheet) {
+            const check = sharedIds.includes(String(from))
+              ? "shared"
+              : entryWorksheet(from)
+                ? "entry"
+                : "skills";
+            reference =
+              '<a target="_blank" rel="noopener noreferrer" href="#' +
+              check +
+              "-" +
+              from +
+              '">' +
+              (check === "skills" ? "Review skill " : "Open check ") +
+              from +
+              " · " +
+              esc(row["First lesson"] + " · " + row.Skill) +
+              "</a>";
+          }
           return (
             '<div class="advice" data-from="' +
             from +
@@ -84465,6 +84483,182 @@
       ],
     };
     function picture(name) {
+      if (/^measure[ABC]$/.test(name)) {
+        const [vertices, dimension, diameter] = {
+          measureA: [
+            [
+              [1, 1],
+              [6, 1],
+              [6, 4],
+              [1, 4],
+            ],
+            "3 cm",
+            false,
+          ],
+          measureB: [
+            [
+              [2, 1],
+              [6, 1],
+              [2, 4],
+            ],
+            "8 m",
+            true,
+          ],
+          measureC: [
+            [
+              [1, 1],
+              [7, 1],
+              [7, 3],
+              [4, 3],
+              [4, 5],
+              [1, 5],
+            ],
+            "2.5 cm",
+            false,
+          ],
+        }[name];
+        const grid = Array.from({ length: 9 }, (_, i) => {
+          const x = 24 + i * 22,
+            y = 148 - i * 22;
+          return (
+            `<path d="M${x} 16V148" stroke="#b1c0bd"/><text x="${x}" y="165">${i}</text>` +
+            (i <= 6
+              ? `<path d="M24 ${y}H200" stroke="#b1c0bd"/><text x="11" y="${y + 4}">${i}</text>`
+              : "")
+          );
+        }).join("");
+        const description =
+          "Polygon with vertices " +
+          vertices.map(([x, y]) => "(" + x + ", " + y + ")").join(", ") +
+          ". A separate circle has " +
+          (diameter ? "diameter " : "radius ") +
+          dimension +
+          ".";
+        return `<svg role="img" aria-label="${description}" viewBox="0 0 360 180" width="360" style="height:auto" text-anchor="middle" font-size="12" fill="currentColor">
+           ${grid}<path d="M24 16V148H200" stroke="currentColor" fill="none"/><text x="210" y="152">x</text><text x="24" y="11">y</text>
+           <g stroke="#145e58" fill="none" stroke-width="2.5">
+           <polygon points="${vertices.map(([x, y]) => [24 + x * 22, 148 - y * 22].join(",")).join(" ")}"/>
+           <circle cx="287" cy="83" r="52"/><path d="M${diameter ? 235 : 287} 83H339"/></g>
+           <circle cx="287" cy="83" r="3"/><text x="${diameter ? 287 : 312}" y="74" font-size="13">${dimension}</text></svg>`;
+      }
+      if (/^model[ABC]$/.test(name)) {
+        const pyramid = name === "modelB",
+          cube = name === "modelA";
+        const description = pyramid
+          ? "A square has a congruent isosceles triangle on each of its four sides. A dashed perpendicular marks the height of the top triangle."
+          : "A row of four " +
+            (cube ? "squares" : "rectangles") +
+            " A, B, C, D from left to right. Face E is attached above B and face F below B.";
+        const drawing = pyramid
+          ? '<path d="M135 85L180 10L225 85L300 130L225 175L180 250L135 175L60 130Z"/><path stroke-dasharray="5 3" d="M135 85H225V175H135ZM180 10V85"/><path d="M180 77H188V85"/><text stroke="none" fill="currentColor" x="161" y="79" font-size="12">5 cm</text><text stroke="none" fill="currentColor" x="180" y="162">6 cm</text>'
+          : (cube
+              ? [
+                  [60, 70, 60, 60],
+                  [120, 70, 60, 60],
+                  [180, 70, 60, 60],
+                  [240, 70, 60, 60],
+                  [120, 10, 60, 60],
+                  [120, 130, 60, 60],
+                ]
+              : [
+                  [80, 70, 60, 100],
+                  [140, 70, 40, 100],
+                  [180, 70, 60, 100],
+                  [240, 70, 40, 100],
+                  [140, 10, 40, 60],
+                  [140, 170, 40, 60],
+                ]
+            )
+              .map(
+                ([x, y, w, h], i) =>
+                  `<rect x="${x}" y="${y}" width="${w}" height="${h}"/><text stroke="none" fill="currentColor" x="${x + w / 2}" y="${y + h / 2 + 5}">${"ABCDEF"[i]}</text>`,
+              )
+              .join("");
+        return `<svg role="img" aria-label="${description}" viewBox="0 0 360 ${pyramid ? 260 : cube ? 200 : 240}" width="360" style="height:auto"><g fill="none" stroke="#145e58" stroke-width="2" text-anchor="middle" font-size="13">${drawing}</g></svg>`;
+      }
+      if (/^(inequality|combine|compound|inside|outside)[ABC]$/.test(name)) {
+        // Each row is a number line. Each interval gives the endpoints and their inclusion.
+        const lines = {
+          inequalityA: [[[null, -3, false, false]]],
+          inequalityB: [[[2, null, true, false]]],
+          inequalityC: [[[null, 4, false, true]]],
+          combineA: [[[-2, null, false, false]], [[null, 3, false, true]]],
+          combineB: [[[null, -3, false, true]], [[1, null, false, false]]],
+          combineC: [[[null, 1, false, true]], [[1, null, true, false]]],
+          compoundA: [
+            [
+              [null, -4, false, false],
+              [2, null, true, false],
+            ],
+          ],
+          compoundB: [[[-3, 1, true, false]]],
+          compoundC: [
+            [
+              [null, -1, false, true],
+              [4, null, false, false],
+            ],
+          ],
+          insideA: [[[-4, 2, true, true]]],
+          insideB: [[[1, 5, false, false]]],
+          insideC: [[[-5, 3, false, false]]],
+          outsideA: [
+            [
+              [null, -2, false, true],
+              [4, null, true, false],
+            ],
+          ],
+          outsideB: [
+            [
+              [null, -5, false, false],
+              [1, null, false, false],
+            ],
+          ],
+          outsideC: [
+            [
+              [null, 1, false, true],
+              [5, null, true, false],
+            ],
+          ],
+        }[name];
+        const x = (n) => 180 + n * 26;
+        const label = (n) => String(n).replace("-", "−");
+        const ticks = Array.from({ length: 13 }, (_, i) => i - 6)
+          .map(
+            (n) =>
+              `<path d="M${x(n)} 18v12" stroke="currentColor"/><text x="${x(n)}" y="47" text-anchor="middle" fill="currentColor" font-size="13">${label(n)}</text>`,
+          )
+          .join("");
+        const descriptions = [];
+        const rows = lines
+          .map((intervals, i) => {
+            const parts = intervals
+              .map(([a, b, left, right]) => {
+                const endpoint = (n, closed) =>
+                  `<circle cx="${x(n)}" cy="24" r="5" stroke="#145e58" stroke-width="2.5" fill="${closed ? "#145e58" : "white"}"/>`;
+                const mark = (n, closed) => (closed ? "filled" : "open") + " dot at " + label(n);
+                descriptions.push(
+                  (lines.length === 1 ? "" : i ? "Bottom. " : "Top. ") +
+                    (a === null
+                      ? "Left ray with " + mark(b, right)
+                      : b === null
+                        ? "Right ray with " + mark(a, left)
+                        : "Segment from " + mark(a, left) + " to " + mark(b, right)) +
+                    ".",
+                );
+                return (
+                  `<path d="M${a === null ? 7 : x(a)} 24H${b === null ? 353 : x(b)}" stroke="#145e58" stroke-width="4"/>` +
+                  (a === null ? '<path d="M4 24L16 17V31Z" fill="#145e58"/>' : endpoint(a, left)) +
+                  (b === null
+                    ? '<path d="M356 24L344 17V31Z" fill="#145e58"/>'
+                    : endpoint(b, right))
+                );
+              })
+              .join("");
+            return `<g transform="translate(0 ${i * 60})"><path d="M4 24H356" stroke="currentColor"/>${ticks}${parts}</g>`;
+          })
+          .join("");
+        return `<svg role="img" aria-label="${descriptions.join(" ")}" viewBox="0 0 360 ${60 * lines.length}" width="360" style="height:auto">${rows}</svg>`;
+      }
       if (/^dots[ABC]$/.test(name)) {
         const [a, b] = { dotsA: [-5, 3], dotsB: [-3, 9], dotsC: [-9, -1] }[name];
         const min = Math.min(0, a) - 1,
@@ -84583,11 +84777,56 @@
       }
 
       if (
-        /^(?:s(?:37|39|230|284|850)[abc]|(?:peak|range|axes|linear|turn|money|branch|step|abs|read|trend|sketch|select|match)[ABC]|verify49|verify129|verify265|verify640|verify704|verify741|verify862|axis37|entry704|entry49|entry129|entry265|entry640|entry741|entry862|c41|c49|r49|c121|r129|c230|r640|r741|c853|r866)$/.test(
+        /^(?:s(?:37|39|230|284|850)[abc]|(?:peak|range|axes|linear|turn|money|branch|step|abs|read|trend|sketch|select|match|shade)[ABC]|verify49|verify129|verify265|verify640|verify704|verify741|verify862|axis37|entry704|entry49|entry129|entry265|entry640|entry741|entry862|c41|c49|r49|c121|r129|c230|r640|r741|c853|r866)$/.test(
           name,
         )
       ) {
         const figures = {
+          shadeA: {
+            bounds: [-4, 4, -4, 4],
+            description: "A solid line through (0, 1) and (2, 3). The region above it is shaded.",
+            lines: [
+              [
+                [-4, -3],
+                [3, 4],
+              ],
+            ],
+            shade: [
+              [-4, -3],
+              [3, 4],
+              [-4, 4],
+            ],
+          },
+          shadeB: {
+            bounds: [-4, 4, -4, 4],
+            description: "A solid line through (0, 2) and (2, 0). The region above it is shaded.",
+            lines: [
+              [
+                [-2, 4],
+                [4, -2],
+              ],
+            ],
+            shade: [
+              [-2, 4],
+              [4, -2],
+              [4, 4],
+            ],
+          },
+          shadeC: {
+            bounds: [-4, 4, -4, 4],
+            description: "A dashed line through (0, −1) and (1, 0). The region below it is shaded.",
+            lines: [
+              [
+                [-3, -4],
+                [4, 3],
+              ],
+            ],
+            shade: [
+              [-3, -4],
+              [4, 3],
+              [4, -4],
+            ],
+          },
           readA: {
             bounds: [-3, 4, -5, 5],
             description:
@@ -86000,7 +86239,7 @@
         const paths = (figure.lines || [])
           .map(
             (points, index) =>
-              `<polyline points="${points.map(position).join(" ")}"${index === 1 && !figure.open ? (name.startsWith("s230") ? ' stroke="#764321"' : ' stroke="#764321" stroke-dasharray="7 4"') : ""}/>`,
+              `<polyline points="${points.map(position).join(" ")}"${name === "shadeC" ? ' stroke-dasharray="7 4"' : index === 1 && !figure.open ? (name.startsWith("s230") ? ' stroke="#764321"' : ' stroke="#764321" stroke-dasharray="7 4"') : ""}/>`,
           )
           .join("");
         if (figure.formula) {
@@ -86022,6 +86261,7 @@
           )
           .join("");
         return `<svg role="img" aria-label="${esc(figure.description)}" viewBox="0 0 360 282" width="360" style="height:auto;color:#183137">
+          ${figure.shade ? `<polygon points="${figure.shade.map(position).join(" ")}" fill="#145e58" fill-opacity=".24"/>` : ""}
           ${name === "verify265" ? `<rect x="${x(-1)}" y="${top}" width="${right - x(-1)}" height="${y(2) - top}" fill="#145e58" fill-opacity=".22"/>` : ""}
           ${name === "entry265" ? `<rect x="${left}" y="${top}" width="${x(-2) - left}" height="${y(5) - top}" fill="#145e58" fill-opacity=".22"/>` : ""}
           <path d="${grid}" fill="none" stroke="#c4d0cb" stroke-width="1"/>
@@ -88034,6 +88274,19 @@
             (limit ? "<p>" + esc(limit) + "</p>" : "") +
             (independent ? objectiveLimit(row, source) : "") +
             methodLinks(n);
+          const advice = conditionalAdvice(Number(n), true);
+          if (advice) {
+            $("#next").insertAdjacentHTML(
+              "beforeend",
+              "<details><summary>Check a possible cause</summary>" +
+                "<p>Choose only a step that matches the error. Check it before assigning practice. Each link opens a separate tab. A missed step does not establish a gap in another course.</p>" +
+                advice +
+                (entry
+                  ? '<button type="button" data-retry>Return to the target after help</button>'
+                  : "") +
+                "</details>",
+            );
+          }
         }
         if (prerequisites) {
           const selected = checkLinks.filter(
@@ -88180,7 +88433,9 @@
         target.focus();
       };
       $("#next").onclick = (event) => {
-        if (event.target.hasAttribute("data-return")) {
+        if (event.target.hasAttribute("data-retry")) {
+          selectTarget("return");
+        } else if (event.target.hasAttribute("data-return")) {
           target.value = returnTargets.pop();
           selectTarget("return");
         } else if (event.target.dataset.next) {
@@ -90261,6 +90516,20 @@
           "Expand to get 4y − 3 − 6y + 10 + y. Collect terms to get (4 − 6 + 1)y + (−3 + 10) = −y + 7. At −1 the original gives −7 + 16 − 1 = 8. The simplified form gives 1 + 7 = 8.",
         ],
       ],
+      9: [
+        [
+          "A sensor reports T degrees Celsius. The actual temperature is −4 °C. Write an absolute value expression for the size of the error. Compare the errors for readings of −7 °C and −1 °C.",
+          "Use |T − (−4)| = |T + 4|. The reference temperature is −4 °C. The two errors are |−7 + 4| = 3 °C and |−1 + 4| = 3 °C. Both readings are equally accurate.",
+        ],
+        [
+          "A straight hiking trail has markers in kilometers. A shelter is at marker 6.5. Write an absolute value expression for the distance from marker x to the shelter. Find the distances from markers 2 and 8.",
+          "The distance is |x − 6.5| km. From marker 2 it is |2 − 6.5| = 4.5 km. From marker 8 it is |8 − 6.5| = 1.5 km. Reversing the difference gives the same distance.",
+        ],
+        [
+          "A robot aims for position −12 cm on a marked axis. It stops at position p cm. Model the distance from the target with absolute value. Compare stops at −10 cm and −15 cm. Which is more accurate?",
+          "Use |p − (−12)| = |p + 12| cm. The errors are |−10 + 12| = 2 cm and |−15 + 12| = 3 cm. The stop at −10 cm is closer to the target.",
+        ],
+      ],
       11: [
         [
           "Pack A has 12 pens for $15 with 20% off. Pack B has 18 pens for $20 with 10% off. Each discount applies to the listed pack price. Identify each percent base. Find each discount and each sale price per pen. Which pack, if either, has a lower unit price?",
@@ -91843,6 +92112,720 @@
           "Exchange variables to get 5x − 3y = 15. Solve −3y = 15 − 5x to get y = (5x − 15)/3. The point (5, 6) becomes (6, 5). Check (30 − 15)/3 = 5.",
         ],
       ],
+      169: [
+        [
+          "For a \u003c b, compare 1/a and 1/b when both numbers are positive, when both are negative and when they have opposite signs. Give an example of each. What if one is zero?",
+          "Same signs reverse the order. For 2 \u003c 6, 1/2 > 1/6. For −5 \u003c −1, −1/5 > −1. Opposite signs preserve it. For −3 \u003c 2, −1/3 \u003c 1/2. Zero has no reciprocal.",
+        ],
+        [
+          "A student claims that p > q always implies 1/p \u003c 1/q. Decide exactly when the claim works. Explain using the sign of pq. Include the case pq = 0.",
+          "For pq ≠ 0, 1/p − 1/q = (q − p)/(pq). The numerator is negative. Two positives or two negatives give a positive denominator, so 1/p \u003c 1/q. Opposite signs give 1/p > 1/q. A zero factor makes one reciprocal undefined.",
+        ],
+        [
+          "Order the reciprocals of −8, −2, 3 and 9 from least to greatest. Explain the order within each sign group and across the groups. Could you add the reciprocal of zero?",
+          "−1/2 \u003c −1/8 \u003c 1/9 \u003c 1/3. Within each sign group the larger original value gives a smaller reciprocal. Every negative reciprocal is below every positive one. Division by zero is undefined.",
+        ],
+      ],
+      170: [
+        [
+          "Test x = 2, 3 and 4 in 5x − 1 ≤ 14. Which values work? Show each comparison and explain whether equality counts.",
+          "The left sides are 9, 14 and 19. Both 9 ≤ 14 and 14 ≤ 14 are true. The value 19 exceeds 14. Thus 2 and 3 work, including the boundary.",
+        ],
+        [
+          "A student lists −3, −2 and −1 as solutions to 4 − 2t > 8. Check each by substitution. Identify any value that gives equality.",
+          "The left sides are 10, 8 and 6. Only t = −3 gives a value above 8. The value −2 gives equality, which the strict sign excludes. The value −1 fails too.",
+        ],
+        [
+          "For n = 0.4, 0.5 and 0.6, test whether 3n + 1 ≥ n + 2. Show both sides for each value. Which tested values satisfy the inequality?",
+          "At 0.4, 2.2 ≥ 2.4 is false. At 0.5, 2.5 ≥ 2.5 is true. At 0.6, 2.8 ≥ 2.6 is true. The solutions among these values are 0.5 and 0.6.",
+        ],
+      ],
+      171: [
+        [
+          "A solution reads 7 − 3x \u003c 16, then −3x \u003c 9, then x \u003c −3. Find the first incorrect step. Correct it and give a value that exposes the error.",
+          "Subtracting 7 is valid. Dividing by −3 must reverse the sign, so x > −3. For example, x = 0 gives 7 \u003c 16 but fails the claimed result.",
+        ],
+        [
+          "A student writes 4t − 6 ≥ 10, then 4t ≥ 4, then t ≥ 1. Which step first changes the solution set? Repair the work and disprove the reported answer with one input.",
+          "To cancel −6, add 6 to both sides. The second line must be 4t ≥ 16. Divide by 4 to get t ≥ 4. The proposed value 1 gives −2 ≥ 10, which is false.",
+        ],
+        [
+          "Check the work 2(y + 5) ≤ 18, then y + 5 ≤ 9, then y \u003c 4. Identify the first error. Give a counterexample and the correct solution.",
+          "Dividing by 2 preserves ≤. Subtracting 5 also preserves ≤, so the final line must be y ≤ 4. At y = 4 the original gives 18 ≤ 18, yet the reported answer excludes 4.",
+        ],
+      ],
+      173: [
+        [
+          "On separate number lines, graph x \u003c −2 and x ≤ −2. Label the endpoints. Explain why the graphs differ at exactly one point.",
+          "Shade left from −2 in each graph. Use an open circle for \u003c and a filled circle for ≤. Only the second inequality accepts −2 itself.",
+        ],
+        [
+          "Graph 3/2 \u003c t and 3/2 ≥ t on separate number lines. Mark 0 and the boundary. Which graph contains 0?",
+          "The first means t > 3/2. Use an open circle at 1.5 and shade right. The second means t ≤ 3/2. Use a filled circle there and shade left. Only the second contains 0.",
+        ],
+        [
+          "Draw separate number lines for y ≥ −0.5 and y > −0.5. Mark one value that belongs to both graphs and one that belongs to just one.",
+          "Shade both rays to the right of −0.5. Fill the endpoint for ≥ and leave it open for >. For example, 0 is in both. Only the first includes −0.5.",
+        ],
+      ],
+      174: [
+        [
+          "A shelf can hold n identical boxes if n ≤ 6.8. Give all possible counts, including an empty shelf. Can a worker put seven boxes on it? Explain.",
+          "Counts are nonnegative integers, so n can be 0 through 6. Seven exceeds 6.8. Rounding to the nearest whole number would violate the limit.",
+        ],
+        [
+          "A van needs k trips. The capacity calculation gives k > 4. Determine the least number of trips. Explain how the answer would change for k ≥ 4.",
+          "Trips are whole counts. The strict bound excludes 4, so the least possible count is 5. With k ≥ 4, four trips are allowed.",
+        ],
+        [
+          "A rope must have length L ≥ 3.421 meters. A shop sells lengths in steps of 0.01 meter. What is the shortest length you can buy? Explain whether 3.42 meters works.",
+          "The length 3.42 m falls short of 3.421 m by 0.001 m. The next available length is 3.43 m. It meets the lower bound.",
+        ],
+      ],
+      175: [
+        [
+          "A club has $46 to spend on packs priced at $6 each. There are no other charges. Write and solve an inequality for the number of packs. Check the maximum count and the next count.",
+          "Let p be a nonnegative whole count. Solve 6p ≤ 46 to get p ≤ 7⅔. Seven packs cost $42 and eight cost $48. The maximum is seven.",
+        ],
+        [
+          "A crew must move at least 74 tiles. Each trip can carry at most 9 tiles. Write and solve an inequality for the least number of trips. Check the neighboring count.",
+          "For a whole number n of trips, 9n ≥ 74 gives n ≥ 74/9. Eight trips hold at most 72 tiles. Nine can hold 81, so the crew needs at least nine trips.",
+        ],
+        [
+          "A tank holds 55 liters. A pump removes 4 liters each full minute. More than 15 liters must remain. Write and solve an inequality for the greatest number of full minutes. Check the cutoff.",
+          "For nonnegative whole m, 55 − 4m > 15 gives −4m > −40. Divide by −4 and reverse the sign to get m \u003c 10. After 9 minutes, 19 L remain. At 10 minutes only 15 L remain. The maximum is 9.",
+        ],
+      ],
+      176: [
+        [
+          "Solve 4x + 9 > 7x − 3. Collect the variable terms on the left. Explain the final inequality direction. Check the boundary.",
+          "Subtract 7x and then 9 to get −3x > −12. Division by −3 reverses the sign, so x \u003c 4. At 4 both sides are 25, which fails >.",
+        ],
+        [
+          "Solve 5 − 2t ≤ 3t + 15 by collecting variable terms on the right. Explain the order of the result. Test a value on each side of the boundary.",
+          "Add 2t and subtract 15 to get −10 ≤ 5t. Divide by positive 5 to get −2 ≤ t, or t ≥ −2. At −3, 11 ≤ 6 fails. At −1, 7 ≤ 12 holds.",
+        ],
+        [
+          "Find all z such that 3z − 7 ≥ 5z + 2. Show two ways to collect the variable terms and explain why the results agree.",
+          "Subtract 5z and add 7 to get −2z ≥ 9. Dividing by −2 gives z ≤ −9/2. Instead subtract 3z and then 2 to get −9 ≥ 2z. Dividing by 2 gives −9/2 ≥ z, the same order.",
+        ],
+      ],
+      177: [
+        [
+          "Solve ax + 4 \u003c 13 for x when a is positive, negative or zero. Explain each sign decision.",
+          "Subtract 4 to get ax \u003c 9. For a > 0, x \u003c 9/a. For a \u003c 0, division reverses the inequality, so x > 9/a. For a = 0, 0 \u003c 9 holds for every real x.",
+        ],
+        [
+          "Solve 7 − bx ≥ 11 for x for every real b. State when the solution is empty. Justify the case where division is impossible.",
+          "Rearrange to bx ≤ −4. For b > 0, x ≤ −4/b. For b \u003c 0, x ≥ −4/b. For b = 0 the original becomes 7 ≥ 11, which is false. There is no solution in that case.",
+        ],
+        [
+          "Find all real x satisfying (k − 2)x ≤ 6 for each real k. Give the case boundaries and explain what happens at equality in the parameter.",
+          "For k > 2 the coefficient is positive, so x ≤ 6/(k − 2). For k \u003c 2 it is negative, so x ≥ 6/(k − 2). At k = 2 the inequality is 0 ≤ 6. Every real x works.",
+        ],
+      ],
+      178: [
+        [
+          "Solve x − 8 ≤ −3 and y + 6 > 2. Name what you do to each side and explain why the signs stay the same.",
+          "Add 8 to both sides to get x ≤ 5. Subtract 6 from both sides to get y > −4. Equal shifts preserve order.",
+        ],
+        [
+          "Solve 11 \u003c n + 4 and 0.5 ≥ t − 1.2. Write each answer with the variable first. Identify the operation on both sides.",
+          "Subtract 4 to get 7 \u003c n, or n > 7. Add 1.2 to get 1.7 ≥ t, or t ≤ 1.7. Writing the variable first describes the same comparison.",
+        ],
+        [
+          "Solve u + 3/4 ≥ 1/2 and v − 2/3 \u003c 1/6. Show the same change on both sides. Test equality at each boundary.",
+          "Subtract 3/4 to obtain u ≥ −1/4. Add 2/3 to obtain v \u003c 5/6. The first boundary gives 1/2 ≥ 1/2 and is included. The second gives 1/6 \u003c 1/6 and is excluded.",
+        ],
+      ],
+      179: [
+        [
+          "Solve −4x ≤ 12. Explain the sign change. Test one number on each side of the boundary in the original inequality.",
+          "Divide by −4 and reverse the sign to get x ≥ −3. At −4, 16 ≤ 12 fails. At −2, 8 ≤ 12 holds.",
+        ],
+        [
+          "Solve t/(−5) > −2. Explain which operation changes the sign. Check one value below the cutoff and one above it.",
+          "Multiplying both sides by −5 reverses the order, so t \u003c 10. At 5, −1 > −2 holds. At 15, −3 > −2 fails.",
+        ],
+        [
+          "Solve 6 \u003c −1.5n. Show how negative scaling affects order. Test one value on each side of the cutoff.",
+          "Divide both sides by −1.5 to get −4 > n, or n \u003c −4. At −5, 6 \u003c 7.5 holds. At −3, 6 \u003c 4.5 fails.",
+        ],
+      ],
+      180: [
+        [
+          "Solve 7x \u003c 28. Explain the effect of division on the sign. Check a solution and the endpoint.",
+          "Divide both sides by positive 7 to get x \u003c 4. Positive division preserves order. At 3, 21 \u003c 28 holds. At 4, 28 \u003c 28 fails.",
+        ],
+        [
+          "Solve y/6 ≥ −3. Explain the direction and test one value on each side of the boundary.",
+          "Multiply by positive 6 to get y ≥ −18 without reversing the comparison. At −24, −4 ≥ −3 fails. At −12, −2 ≥ −3 holds.",
+        ],
+        [
+          "Solve 2.5 ≤ 0.5w. Explain the effect of the coefficient. Test the boundary and one smaller value of w.",
+          "Divide by positive 0.5 to get 5 ≤ w, so w ≥ 5. Equality holds at w = 5. At w = 4 the comparison 2.5 ≤ 2 fails.",
+        ],
+      ],
+      181: [
+        [
+          "Write inequalities for these conditions. A. A group has at least 12 people. B. A group has more than 12 people. Use n for the count. Which condition accepts 12?",
+          "At least 12 gives n ≥ 12. More than 12 gives n > 12. Only the first allows equality at 12.",
+        ],
+        [
+          "A box weighs w kg. Translate each phrase into symbols. A. The weight is under 8 kg. B. The weight is no more than 8 kg. Does 8 kg meet each rule?",
+          "Under 8 kg gives w \u003c 8 and excludes 8 kg. No more than 8 kg gives w ≤ 8 and includes 8 kg.",
+        ],
+        [
+          "A. Twice a number x is at most 9. B. The sum of x and 4 exceeds 9. Write each inequality without solving. Which comparison permits equality?",
+          "Twice x is 2x, so 2x ≤ 9. The sum is x + 4, so x + 4 > 9. Only the first permits equality.",
+        ],
+      ],
+      183: [
+        [
+          "Write the solution as an inequality in x. Explain whether the endpoint belongs to the set. @inequalityA",
+          "The open circle excludes −3. The ray points left. Use x \u003c −3.",
+        ],
+        [
+          "Translate the number line into an inequality. Give one solution and one value outside the set. @inequalityB",
+          "The filled dot includes 2 and the ray points right. Thus x ≥ 2. For example, 2 is a solution and 1 is not.",
+        ],
+        [
+          "Write the inequality for the shaded ray. Explain how the picture distinguishes the boundary from its neighbors. @inequalityC",
+          "The ray runs left from the filled dot at 4. The inequality is x ≤ 4. It includes 4 and smaller values and excludes every larger value.",
+        ],
+      ],
+      185: [
+        [
+          "A triangle has side lengths x, x + 3 and x + 5 in cm. The perimeter is at most 29 cm. Find all real x that give a triangle. Check the limiting values.",
+          "The sides must be positive, so x > 0. The two shorter sides must sum to more than the longest. Thus 2x + 3 > x + 5 gives x > 2. The perimeter 3x + 8 ≤ 29 gives x ≤ 7. At 2 the sides lie flat. At 7 the perimeter is 29 cm. Use 2 \u003c x ≤ 7.",
+        ],
+        [
+          "A rectangle has adjacent sides of x meters and (2x − 6) meters. Its perimeter must be less than 30 meters. Find all possible real values of x. Explain why x = 3 and x = 7 fail for different reasons.",
+          "Require x > 0 and 2x − 6 > 0, so x > 3. The perimeter gives 2(x + 2x − 6) \u003c 30, so 6x \u003c 42 and x \u003c 7. At 3 the second side is zero. At 7 the perimeter equals 30. Use 3 \u003c x \u003c 7 meters.",
+        ],
+        [
+          "An isosceles triangle has two equal sides of length s cm and a base of length s + 4 cm. Its perimeter cannot exceed 25 cm. Find all real s that work. Can the smallest or largest bound occur?",
+          "Positivity gives s > 0. The triangle inequality gives 2s > s + 4, so s > 4. The perimeter gives 3s + 4 ≤ 25, so s ≤ 7. At 4 the sides do not form a triangle. At 7 the sides 7, 7 and 11 work. Use 4 \u003c s ≤ 7.",
+        ],
+      ],
+      186: [
+        [
+          "Expand the left side of −4(x − 3) ≤ 20 before solving. Explain when the inequality symbol must change.",
+          "Distribute to get −4x + 12 ≤ 20. This rewrites one side, so the sign stays. Subtract 12 to get −4x ≤ 8. Divide by −4 and reverse the sign to obtain x ≥ −2.",
+        ],
+        [
+          "Solve 3 − 2(4 − y) > 9 by expanding first. State how the negative factor affects each term and the comparison.",
+          "Distribute −2 to get 3 − 8 + 2y > 9. A rewrite leaves the sign unchanged. Add 5 to both sides to get 2y > 14. Divide by 2 to get y > 7.",
+        ],
+        [
+          "Expand both sides of 2(t + 1) ≥ −3(t − 4). Explain why distribution preserves the comparison. Then solve.",
+          "Equivalent expressions keep the comparison true for the same inputs. Expand to 2t + 2 ≥ −3t + 12. Add 3t and subtract 2 to get 5t ≥ 10. Thus t ≥ 2.",
+        ],
+      ],
+      187: [
+        [
+          "Solve both inequalities. A. 5x + 3 \u003c 5x + 8. B. 5x + 8 ≤ 5x + 3. Explain why each answer covers every real number or none.",
+          "Subtract 5x from both sides in each case. A gives 3 \u003c 8, always true, so all real x work. B gives 8 ≤ 3, always false, so there is no solution.",
+        ],
+        [
+          "Compare 3(t − 2) > 3t − 6 and 3(t − 2) ≥ 3t − 6. Give both solution sets and explain the effect of equality.",
+          "Expand and subtract 3t. The first becomes −6 > −6, which is false for all t. The second becomes −6 ≥ −6, which is true for every real t.",
+        ],
+        [
+          "Solve A. 7 − 2y ≤ 4 − y − y and B. 7 − 2y > 4 − y − y. A student says cancellation gives y = 0. Explain the mistake.",
+          "Combine −y − y and add 2y on both sides. A gives 7 ≤ 4, so no y works. B gives 7 > 4, so every real y works. Cancellation leaves a numerical comparison, not a value for y.",
+        ],
+      ],
+      188: [
+        [
+          "Build an inequality of the form ax + b ≤ c with a negative integer a and nonzero integers b and c. Its solution must be x ≥ 5. Solve it and check the boundary.",
+          "For example, multiply x ≥ 5 by −2 and add 3 to get −2x + 3 ≤ −7. Subtract 3 and divide by −2 to recover x ≥ 5. At 5 both sides equal −7. Accept other valid choices.",
+        ],
+        [
+          "Construct an inequality with nonzero variable terms on both sides, different positive integer coefficients and solution x \u003c −3. Solve it and test the endpoint.",
+          "One choice is 4x + 7 \u003c 2x + 1. Subtract 2x and 7 to get 2x \u003c −6. Divide by 2 to get x \u003c −3. At −3 both sides equal −5, so the strict sign excludes it. Accept equivalent constructions.",
+        ],
+        [
+          "Write an inequality that uses a negative integer times a binomial in x and a nonzero constant outside the parentheses on the same side. Require solution x ≤ 2. Show the algebra and check equality.",
+          "For example, use −3(x − 1) + 4 ≥ 1. Expand to −3x + 7 ≥ 1, then −3x ≥ −6. Divide by −3 to get x ≤ 2. At 2 both sides equal 1. Accept other valid constructions.",
+        ],
+      ],
+      189: [
+        [
+          "Justify every step from 4 − 5x ≥ 19 to −5x ≥ 15 to x ≤ −3. Explain why only one step reverses the order.",
+          "Subtracting 4 from each side shifts both values equally and preserves order. Dividing both sides by −5 reverses order. The larger value becomes the smaller after negative scaling. Equality remains possible.",
+        ],
+        [
+          "Explain each transition from 2(3 − y) \u003c 10 to 6 − 2y \u003c 10 to −2y \u003c 4 to y > −2. Why does the comparison stay the same during expansion?",
+          "Distributing 2 replaces the left expression by an equal one. Subtracting 6 from both sides preserves order. Dividing by negative 2 reverses order, giving y > −2.",
+        ],
+        [
+          "Two solutions to 3x + 7 > 5x + 1 begin with different steps. One gives 6 > 2x. The other gives −2x > −6. Justify both lines and finish both solutions. Explain the difference in sign changes.",
+          "Subtract 3x and 1 to get 6 > 2x. Division by positive 2 gives 3 > x. Or subtract 5x and 7 to get −2x > −6. Division by −2 reverses order and gives x \u003c 3. These describe the same values.",
+        ],
+      ],
+      190: [
+        [
+          "A taxi charges $3 for the first 1/a km and $0.75 for each later 1/a km. Here a is a positive integer. Trips consist of one or more whole segments. With at most $9, model all possible distances d in km. Check the shortest and longest trips. Then set a = 4.",
+          "The segment count ad is a positive integer. Solve 3 + 0.75(ad − 1) ≤ 9 to get 1 ≤ ad ≤ 9. Thus d runs from 1/a to 9/a in steps of 1/a. The endpoints cost $3 and $9. The next trip costs $9.75. For a = 4 the distances run from 0.25 to 2.25 km in quarter kilometers.",
+        ],
+        [
+          "A studio rents time in whole blocks of h hours, with h > 0. The first block costs $8 and each later block costs $3. A renter must spend less than $23. Model all positive rental times t. Check the ends of the allowed set and give the maximum for h = 0.5.",
+          "The count n = t/h is a positive integer. Solve 8 + 3(n − 1) \u003c 23 to get n \u003c 6. Times are h, 2h, 3h, 4h and 5h. One block costs $8 and five cost $20. Six cost exactly $23 and fail. For h = 0.5 the maximum is 2.5 hours.",
+        ],
+        [
+          "A shop sells ribbon in whole lengths of 1/b meter, where b is a positive integer. The first length costs $2 and each extra length costs $0.40. A coupon requires a total of at least $4 but no more than $6 before discounts. Model the eligible amounts m in meters. Check both cutoffs and apply b = 5.",
+          "The count bm is a positive integer. Solve 4 ≤ 2 + 0.40(bm − 1) ≤ 6 to get 6 ≤ bm ≤ 11. Thus m runs from 6/b to 11/b in steps of 1/b. Six lengths cost $4 and eleven cost $6. Five cost $3.60 and twelve cost $6.40. For b = 5 use 1.2 through 2.2 m in steps of 0.2 m.",
+        ],
+      ],
+      191: [
+        [
+          "Solve 3x − 8 − 7x + 2 ≤ 10. Show how you collect like terms. Check the boundary in the original inequality.",
+          "Combine terms to get −4x − 6 ≤ 10. Add 6 and divide by −4 to get x ≥ −4. At −4 the left side is −12 − 8 + 28 + 2 = 10, so equality holds.",
+        ],
+        [
+          "Solve 2(3y − 1) + 5 > y + 4y − 3. Collect like terms on each side before isolating y. Test the boundary.",
+          "Expand and combine to get 6y + 3 > 5y − 3. Subtract 5y and 3 to get y > −6. At −6 both sides are −33, which fails the strict sign.",
+        ],
+        [
+          "Solve 0.5t + 4 − 1.5t ≥ 2t − 5 + 3. Show each simplification and test one value on each side of the boundary.",
+          "Collect terms to obtain −t + 4 ≥ 2t − 2. Subtract 2t and 4 to get −3t ≥ −6. Division by −3 gives t ≤ 2. At 1, 3 ≥ 0 holds. At 3, 1 ≥ 4 fails.",
+        ],
+      ],
+      193: [
+        [
+          "Let A and B be nonempty closed intervals on a number line. Classify each claim as always, sometimes or never true. Explain with examples or a rule. A. Their intersection is empty. B. Their union includes all of A. C. Their intersection contains a point outside B.",
+          "A. Sometimes. [1, 2] and [3, 4] are disjoint. The intervals [1, 5] and [2, 3] overlap. B. Always. Every point in A satisfies at least one condition. C. Never. Every point in the intersection must belong to B.",
+        ],
+        [
+          "For real numbers a and b, classify each claim as always, sometimes or never true. Explain. A. The condition x ≤ a or x ≥ b covers every real number. B. The condition x \u003c a and x > b includes a. C. The set x > a and x > b is a ray.",
+          "A. Sometimes. If a = b = 1 the union covers every number. If a = 1 and b = 3 it misses 2. B. Never. The first inequality excludes a. C. Always. The solution is the open ray above the larger boundary.",
+        ],
+        [
+          "Suppose a \u003c b. Classify each statement as always, sometimes or never true and justify it. A. The solution of x ≥ a and x ≥ b is x ≥ a. B. The set x > a and x \u003c b contains an integer. C. The solution of x \u003c a or x \u003c b is x \u003c b.",
+          "A. Never. The value a fails x ≥ b. B. Sometimes. The open interval from 0 to 2 contains 1. The open interval from 0 to 1 contains no integer. C. Always. Every x below a is already below b.",
+        ],
+      ],
+      194: [
+        [
+          "The top and bottom number lines show two sets. Describe their intersection and union. Test 0 in both results. @combineA",
+          "The top shows x > −2 and the bottom shows x ≤ 3. Their intersection is −2 \u003c x ≤ 3. Their union is all real numbers. Zero lies in both original sets and both results.",
+        ],
+        [
+          "Write the union and intersection of the two graphed sets. Explain what happens between the marked values and at each endpoint. @combineB",
+          "The rays show x ≤ −3 and x > 1. Their union is x ≤ −3 or x > 1. It includes −3, excludes 1 and excludes everything between. No point lies on both rays, so the intersection is empty.",
+        ],
+        [
+          "Describe which values appear on both graphs and which appear on at least one graph. Check the common endpoint separately. @combineC",
+          "The top graph gives x ≤ 1 and the lower graph gives x ≥ 1. Both include 1. The intersection is {1}. The union is all real numbers.",
+        ],
+      ],
+      195: [
+        [
+          "On separate number lines graph A. −4 ≤ x \u003c 2 and B. x \u003c −4 or x ≥ 2. Explain where 0 belongs.",
+          "A. Fill the dot at −4, open the dot at 2 and shade between them. B. Use an open dot at −4 and a filled dot at 2. Shade left of −4 and right of 2. Zero belongs only to A.",
+        ],
+        [
+          "Draw the solution sets on separate number lines. A. t > −2 and t ≤ 5. B. t ≤ −2 or t > 5. Decide which set contains each boundary.",
+          "A. Shade from an open dot at −2 to a filled dot at 5. B. Shade left from a filled dot at −2 and right from an open dot at 5. Thus −2 belongs only to B and 5 only to A.",
+        ],
+        [
+          "Graph A. s \u003c 1/2 or s > 7/2 and B. 1/2 ≤ s ≤ 7/2 on separate number lines. Show the boundary points. Check the value 2.",
+          "A. Use open dots at 1/2 and 7/2. Shade outward in both directions. B. Use filled dots at both endpoints and shade the interval between them. The number 2 lies only in B.",
+        ],
+      ],
+      196: [
+        [
+          "A control cabinet operates when the temperature T is above −6 °C and at most 28 °C. Model the temperature range with one compound inequality. Test each endpoint.",
+          "Use −6 \u003c T ≤ 28. The lower limit is strict, so −6 °C fails. The upper limit is inclusive, so 28 °C passes.",
+        ],
+        [
+          "A van can carry 18 passengers. A trip runs only if more than two thirds of the seats are occupied. Write a compound inequality for the number n of passengers and give the possible whole numbers.",
+          "Two thirds of 18 is 12. Use 12 \u003c n ≤ 18 because the van cannot exceed capacity. The possible counts are 13, 14, 15, 16, 17 and 18.",
+        ],
+        [
+          "A workshop pays $8 for delivery and $3 per meter of fabric. The total must be at least $20 and less than $35. The shop cuts any positive length. Model the costs and give the range of lengths m in meters.",
+          "Use 20 ≤ 8 + 3m \u003c 35. Subtract 8 to get 12 ≤ 3m \u003c 27. Divide by 3 to get 4 ≤ m \u003c 9 meters. A length of 4 m qualifies. A length of 9 m costs $35 and fails.",
+        ],
+      ],
+      197: [
+        [
+          "The accepted range for a sensor reading r is from −3 through 7, inclusive. Write a compound inequality for a rejected reading. Test −3 and 7.",
+          "The reading must fall below the lower limit or above the upper limit. Use r \u003c −3 or r > 7. The sensor accepts both −3 and 7.",
+        ],
+        [
+          "A phone shows a notice if its charge c is 15% or less or if it exceeds 90%. Write the two ranges for c as a percentage from 0 to 100. Check c = 15 and c = 90.",
+          "The ranges are 0 ≤ c ≤ 15 or 90 \u003c c ≤ 100. The notice appears at 15% but does not appear at 90%. The two ranges cannot occur at the same time.",
+        ],
+        [
+          "A park offers free entry to visitors under 8 years old and to visitors aged 65 or older. Use age a in completed years. Model free entry with a compound inequality. Test ages 8 and 65.",
+          "For nonnegative whole years use a \u003c 8 or a ≥ 65. Age 8 fails both tests. Age 65 satisfies the second test. Either condition is sufficient.",
+        ],
+      ],
+      198: [
+        [
+          "Simplify each set over the real numbers. A. x > −4 and x ≤ 1. B. x \u003c 2 or x \u003c 6. C. x ≤ 3 or x > 3. D. x \u003c 0 and x ≥ 0. Explain the effect of each connector.",
+          "A. The overlap is −4 \u003c x ≤ 1. B. The larger ray includes the smaller, so x \u003c 6. C. All real numbers. The first ray includes 3 and the second covers all larger values. D. No real number can satisfy both.",
+        ],
+        [
+          "Give the simplest solution for each. A. t ≥ −2 and t ≥ 5. B. t ≥ −1 or t ≤ 4. C. t > 7 and t ≤ 7. D. 1 ≤ t ≤ 5 or 3 \u003c t \u003c 9. Justify your answers.",
+          "A. Their intersection is t ≥ 5 because this ray lies in the other. B. All real numbers because the rays overlap and extend in opposite directions. C. The intersection is empty. D. The intervals overlap from above 3 through 5. Their union is 1 ≤ t \u003c 9.",
+        ],
+        [
+          "Simplify each compound condition. A. −6 \u003c u \u003c 2 and −1 ≤ u ≤ 4. B. u ≤ −2 or u ≥ −5. C. u > 1 or u ≥ 1. D. u \u003c −3 and u > −1. Explain which values stay.",
+          "A. Keep the common part, −1 ≤ u \u003c 2. B. All real numbers. The rays overlap from −5 through −2. C. The second ray contains the first, so u ≥ 1. D. There is no overlap, so the solution set is empty.",
+        ],
+      ],
+      199: [
+        [
+          "Solve 3x − 2 > −8 and 2x + 5 ≤ 13. Explain which solutions satisfy both inequalities. Check the endpoints.",
+          "The first gives 3x > −6, so x > −2. The second gives 2x ≤ 8, so x ≤ 4. The intersection is −2 \u003c x ≤ 4. The first inequality fails at −2. Both hold at 4.",
+        ],
+        [
+          "Solve 7 − 2y ≥ 1 and 4(y + 1) > 8. Is y = 1 in the solution set? Show both steps.",
+          "From −2y ≥ −6, divide by −2 and reverse the sign to get y ≤ 3. From y + 1 > 2, get y > 1. Both hold for 1 \u003c y ≤ 3. At y = 1 the second side comparison is 8 > 8, which is false.",
+        ],
+        [
+          "Find all real numbers t for which 5t − 4 ≤ 2t + 8 and t/2 + 1 ≥ 0. Give the intersection. Test one point in it.",
+          "The first condition gives 3t ≤ 12 and t ≤ 4. The second gives t/2 ≥ −1 and t ≥ −2. The intersection is −2 ≤ t ≤ 4. At 0 the tests are −4 ≤ 8 and 1 ≥ 0.",
+        ],
+      ],
+      200: [
+        [
+          "Solve 2x + 5 \u003c 1 or 3x − 2 ≥ 10. Give the union and identify one value that satisfies only the second condition.",
+          "Subtract 5 and divide by 2 to get x \u003c −2. Add 2 and divide by 3 to get x ≥ 4. Keep either ray, x \u003c −2 or x ≥ 4. The value 4 satisfies only the second condition.",
+        ],
+        [
+          "Solve 1 − 4s ≤ −7 or 5(s + 1) \u003c 0. Show one value the union excludes and one value it includes.",
+          "The first gives −4s ≤ −8. Division by −4 gives s ≥ 2. The second gives s + 1 \u003c 0, so s \u003c −1. The union is s \u003c −1 or s ≥ 2. Zero fails both. The value −2 satisfies the second.",
+        ],
+        [
+          "Solve 3t − 2 ≤ t + 4 or 2t + 1 > 5. Does the result have a gap? Use the two individual solution sets to justify your answer.",
+          "From 2t ≤ 6 get t ≤ 3. From 2t > 4 get t > 2. The union covers all real numbers. The rays overlap for 2 \u003c t ≤ 3, so there is no gap.",
+        ],
+      ],
+      201: [
+        [
+          "Solve −8 \u003c 3x + 1 ≤ 13. Show the operation on all three parts at each step. Identify the included endpoint.",
+          "Subtract 1 throughout to obtain −9 \u003c 3x ≤ 12. Divide all three parts by 3 to obtain −3 \u003c x ≤ 4. Only 4 is included.",
+        ],
+        [
+          "Solve 1 ≤ 7 − 2m \u003c 15 as a single chain. Show both signs after division. Write the final answer in increasing order.",
+          "Subtract 7 throughout to get −6 ≤ −2m \u003c 8. Divide by −2 throughout and reverse both signs to get 3 ≥ m > −4. In increasing order, −4 \u003c m ≤ 3.",
+        ],
+        [
+          "Find every real t with −5 \u003c (2 − t)/3 ≤ 2. Keep the three parts together through each operation. Check the lower endpoint.",
+          "Multiply throughout by 3 to get −15 \u003c 2 − t ≤ 6. Subtract 2 to get −17 \u003c −t ≤ 4. Multiply by −1 to get 17 > t ≥ −4. Thus −4 ≤ t \u003c 17. At −4 the expression equals 2, which is included.",
+        ],
+      ],
+      202: [
+        [
+          "Write one compound inequality for the shaded set. Explain how the shading determines the connector. @compoundA",
+          "Use x \u003c −4 or x ≥ 2. Each ray gives an alternative. The open endpoint excludes −4 and the filled endpoint includes 2.",
+        ],
+        [
+          "Translate the shaded segment into a compound inequality. Explain the status of both endpoints. @compoundB",
+          "Use −3 ≤ x \u003c 1. A solution must satisfy both bounds. The left dot includes −3. The open right dot excludes 1.",
+        ],
+        [
+          "Describe the solution with two inequalities and a connector. Use the graph to test x = 0 and x = 4. @compoundC",
+          "Use x ≤ −1 or x > 4. The two rays are alternatives. The gap excludes 0. The open endpoint excludes 4.",
+        ],
+      ],
+      204: [
+        [
+          "A student rewrites |x − 3| ≤ 5 as x ≤ −2 or x ≥ 8. Test the center and both cutoffs. Is the rewrite equivalent? Give the correct compound inequality.",
+          "At 3 the distance is 0, so the original holds but the rewrite fails. Both include −2 and 8 because those distances equal 5. The distance must be at most 5. Use −2 ≤ x ≤ 8.",
+        ],
+        [
+          "Decide whether |t + 2| > 4 is equivalent to t \u003c −6 or t > 2. Explain the rule and check the center and endpoints.",
+          "Yes. More than 4 units from −2 means strictly below −2 − 4 or above −2 + 4. Both forms exclude −2 because its distance is zero. Both exclude −6 and 2 because each endpoint has distance 4.",
+        ],
+        [
+          "A classmate says −3 \u003c y ≤ 7 can be written as |y − 2| ≤ 5. Test the center and endpoints. Could changing ≤ to \u003c in the absolute value inequality fix the claim? Explain.",
+          "Both forms include 2 and 7, but only the absolute value form includes −3. Both endpoints have distance 5 from 2. A strict bound rejects both and loses 7. One centered distance comparison cannot include just one endpoint.",
+        ],
+      ],
+      205: [
+        [
+          "Classify each inequality as true for every real x or true for no real x. Explain. A. |x − 6| \u003c −2. B. |x − 6| ≥ −2.",
+          "The smallest value of |x − 6| is 0. A. Nothing nonnegative is below −2, so there is no solution. B. Every nonnegative value exceeds −2, so all real numbers work.",
+        ],
+        [
+          "Solve both over the real numbers. A. 3 + |2t + 1| ≤ 1. B. 3 + |2t + 1| > 1. Why can you decide without splitting into cases?",
+          "Subtract 3 in each part. A. |2t + 1| ≤ −2 is impossible. B. |2t + 1| > −2 holds for every real t. An absolute value cannot be negative.",
+        ],
+        [
+          "For each inequality, decide whether the solution is empty or all real numbers. A. −2|s + 4| ≤ 6. B. −2|s + 4| > 6. Show how you handle the negative factor.",
+          "Division by −2 reverses both comparisons. A. |s + 4| ≥ −3 holds for all real s. B. |s + 4| \u003c −3 has no solution. Both follow because the distance is at least 0.",
+        ],
+      ],
+      206: [
+        [
+          "Construct an absolute value inequality whose solution is the closed interval from −8 to 4. Show how the cutoffs determine the center, radius and sign.",
+          "The midpoint is (−8 + 4)/2 = −2. The radius is (4 − (−8))/2 = 6. The solution includes the interior and endpoints, so use |x + 2| ≤ 6.",
+        ],
+        [
+          "Write one absolute value inequality for all real t below 3 or above 12, excluding 3 and 12. Explain how you chose the center and distance.",
+          "The midpoint is (3 + 12)/2 = 7.5 and half the gap is 4.5. Keep distances strictly greater than 4.5. One form is |t − 7.5| > 4.5.",
+        ],
+        [
+          "The cutoffs are −11 and −3. Write one absolute value inequality for the numbers strictly between them. Write another for all other real numbers. Explain which includes the cutoffs.",
+          "The midpoint is −7 and the radius is 4. For the interior use |u + 7| \u003c 4. For all other numbers use |u + 7| ≥ 4. Each cutoff has distance 4, so it belongs to the second set.",
+        ],
+      ],
+      207: [
+        [
+          "Solve 5 − 3|x − 1| \u003c −7. Show the isolated absolute value before writing two inequalities. Check whether the cutoffs count.",
+          "Subtract 5 to get −3|x − 1| \u003c −12. Division by −3 gives |x − 1| > 4. Thus x − 1 \u003c −4 or x − 1 > 4. The solution is x \u003c −3 or x > 5. Equality fails at both cutoffs.",
+        ],
+        [
+          "Solve |2y + 3|/4 + 1 ≤ 3. Show how you isolate the absolute value. Explain the connector or chain you use.",
+          "Subtract 1 and multiply by 4 to get |2y + 3| ≤ 8. Both bounds apply, so −8 ≤ 2y + 3 ≤ 8. Subtract 3 and divide by 2 to get −11/2 ≤ y ≤ 5/2.",
+        ],
+        [
+          "Find the real solutions of 2 − |3 − 2t|/5 ≥ 1. Isolate the absolute value and show how the signs change.",
+          "Subtract 2 and multiply by −5 to get |3 − 2t| ≤ 5. Then −5 ≤ 3 − 2t ≤ 5, so −8 ≤ −2t ≤ 2. Dividing by −2 gives 4 ≥ t ≥ −1. Thus −1 ≤ t ≤ 4.",
+        ],
+      ],
+      208: [
+        [
+          "A shaft diameter d can differ from 18 mm by at most 0.3 mm. Write an absolute value inequality for acceptable diameters. Give the interval and check 17.7 mm.",
+          "Use |d − 18| ≤ 0.3. The limits are 18 − 0.3 and 18 + 0.3, so 17.7 ≤ d ≤ 18.3 mm. A diameter of 17.7 mm qualifies because the error equals the tolerance.",
+        ],
+        [
+          "A greenhouse controller accepts a temperature T that differs from 22 °C by less than 1.5 °C. Model the accepted readings with absolute value. Give both cutoffs and decide whether they count.",
+          "Use |T − 22| \u003c 1.5. Subtract and add 1.5 to get 20.5 \u003c T \u003c 23.5 in °C. Neither cutoff qualifies because its error equals 1.5 °C.",
+        ],
+        [
+          "A tile qualifies when its length L is from 29.6 through 30.8 cm, including both limits. Find the target length and tolerance. Write one absolute value inequality and test 30.7 cm.",
+          "The midpoint is (29.6 + 30.8)/2 = 30.2 cm. The tolerance is 0.6 cm. Use |L − 30.2| ≤ 0.6. At 30.7 cm the error is 0.5 cm, so the tile qualifies.",
+        ],
+      ],
+      209: [
+        [
+          "A machine rejects a package if its mass m differs from 240 g by more than 6 g. Use absolute value to model rejection. State the ranges for positive masses. Check 246 g.",
+          "Use |m − 240| > 6. Rejection occurs for 0 \u003c m \u003c 234 or m > 246, in grams. At 246 g the difference equals 6 g. The machine accepts it.",
+        ],
+        [
+          "A sensor sends a warning whenever temperature T differs from −12 °C by at least 3 °C. Model the warning with absolute value. Give both warning ranges and test −9 °C.",
+          "Use |T + 12| ≥ 3. The warning appears when T ≤ −15 or T ≥ −9 in °C. The difference at −9 °C is 3 °C, so the warning appears.",
+        ],
+        [
+          "A clock shows a signed timing error e in seconds. The clock fails a test for e ≤ −5 or e ≥ 5. Express failure with one absolute value inequality. Explain whether −5 and 4.9 seconds fail.",
+          "The center is 0 and the minimum distance for failure is 5 seconds. Use |e| ≥ 5. An error of −5 seconds fails. An error of 4.9 seconds passes because its magnitude is below 5.",
+        ],
+      ],
+      212: [
+        [
+          "Solve 2 \u003c |x − 1| ≤ 6. Give both intervals and explain which four endpoints belong.",
+          "The outer condition gives −5 ≤ x ≤ 7. The inner condition requires x \u003c −1 or x > 3. Intersect them to get −5 ≤ x \u003c −1 or 3 \u003c x ≤ 7. Only −5 and 7 belong.",
+        ],
+        [
+          "Find all real t with 1 ≤ |t + 4| \u003c 3. Show how the inner and outer bounds determine the endpoints.",
+          "The outer bound gives −7 \u003c t \u003c −1. The lower bound requires t ≤ −5 or t ≥ −3. Keep −7 \u003c t ≤ −5 or −3 ≤ t \u003c −1. The inner endpoints have distance 1 and belong.",
+        ],
+        [
+          "Solve 3 ≤ |2y − 1| ≤ 7. Give both parts of the solution and test whether y = 1 belongs.",
+          "Use −7 ≤ 2y − 1 ≤ −3 or 3 ≤ 2y − 1 ≤ 7. Add 1 and divide by 2 throughout each chain to get −3 ≤ y ≤ −1 or 2 ≤ y ≤ 4. At y = 1 the distance is 1, below 3.",
+        ],
+      ],
+      213: [
+        [
+          "Write one absolute value inequality for the shaded interval. Show how to recover its center and radius. @insideA",
+          "The midpoint of −4 and 2 is −1. Half the width is 3. Both endpoints are included, so |x + 1| ≤ 3.",
+        ],
+        [
+          "Use the graph to write an absolute value inequality. Explain which comparison symbol you used. @insideB",
+          "The endpoints 1 and 5 have midpoint 3 and lie 2 units from it. Shading between open endpoints gives |x − 3| \u003c 2.",
+        ],
+        [
+          "Express the graph with an absolute value inequality. Check both boundary values and the midpoint. @insideC",
+          "The center is (−5 + 3)/2 = −1. The radius is 4. Use |x + 1| \u003c 4. At −5 and 3 the distance equals 4, so both fail. At −1 it is zero.",
+        ],
+      ],
+      214: [
+        [
+          "Write an absolute value inequality for the shaded rays. What is the center of the gap? @outsideA",
+          "The midpoint of −2 and 4 is 1. The endpoints are 3 units from 1. Both are included and the center is excluded. Use |x − 1| ≥ 3.",
+        ],
+        [
+          "Represent the shaded set with one absolute value inequality. Explain the direction and strictness of the comparison. @outsideB",
+          "The cutoffs −5 and 1 have midpoint −2 and radius 3. The outer rays exclude both endpoints. Distances exceed 3, so |x + 2| > 3.",
+        ],
+        [
+          "Write the absolute value inequality shown. Check a boundary point and the center of the unshaded interval. @outsideC",
+          "The midpoint of 1 and 5 is 3. The distance at either filled endpoint is 2. Use |x − 3| ≥ 2. At 1 the inequality holds. At 3 the distance is zero and it fails.",
+        ],
+      ],
+      216: [
+        [
+          "A tank holds at most 18 L of two liquids. The first amount x can be any positive real number. The second amount y can be any nonnegative real number. Find the least upper bound of y. Can y attain it? What changes if x = 0 is allowed?",
+          "Use x + y ≤ 18. For x > 0, y ≤ 18 − x \u003c 18. As x approaches 0 from above, y = 18 − x approaches 18 L. There is no maximum. If x = 0 is allowed, (0, 18) gives a maximum of 18 L.",
+        ],
+        [
+          "A machine runs for x hours on one task and y hours on another. Both times are nonnegative real numbers. The rule is 2x + 3y \u003c 24. Find the smallest upper bound for y and decide if there is a maximum. Repeat for 2x + 3y ≤ 24.",
+          "Since x ≥ 0, the strict rule gives 3y \u003c 24 and y \u003c 8. With x = 0, y can approach 8 hours but cannot reach it. The least upper bound is 8 hours. Under the inclusive rule (0, 8) works, so 8 hours is the maximum.",
+        ],
+        [
+          "A 12 m cable supplies two pieces of lengths x and y in meters. Lengths vary continuously. At least 2.5 m must go to x and y must be positive. Assume no cutting loss. Can y attain its upper bound? What changes if x must exceed 2.5 m?",
+          "Since x + y ≤ 12, the first rule gives y ≤ 9.5. Choosing x = 2.5 and y = 9.5 attains the maximum. With x > 2.5 the bound becomes y \u003c 9.5. Use x just above 2.5 and y = 12 − x to approach 9.5 m. No greatest y exists.",
+        ],
+      ],
+      217: [
+        [
+          "A student drew this graph for y > x + 1. Check the line, its style and the shaded side. Use a test point. Describe any correction. @shadeA",
+          "The line through (0, 1) and (2, 3) is correct. The point (0, 2) satisfies 2 > 1, so shading above is correct. The solid line wrongly includes equality. Draw a dashed line.",
+        ],
+        [
+          "A student graphed y ≤ 2 − x as shown. Test a point off the line and a point on it. Explain what to keep and what to change. @shadeB",
+          "At (0, 0), 0 ≤ 2 is true but the graph leaves it unshaded. At (2, 0), equality holds. Keep the solid line through (0, 2) and (2, 0). Shade below it instead.",
+        ],
+        [
+          "Review this proposed graph of y ≥ x − 1. Identify every error. Use one point on the line and one off it to support your answer. @shadeC",
+          "The line goes through (1, 0). This point satisfies equality, so use a solid line. The point (0, 0) satisfies 0 ≥ −1. Shade above the line to include it. Both the dashed boundary and shading below are wrong.",
+        ],
+      ],
+      218: [
+        [
+          "Which of (3, 2), (2, 3) and (4, −1) satisfy 2x − y \u003c 4? Substitute each pair and explain the boundary case.",
+          "At (3, 2), 6 − 2 = 4, so the strict test fails. At (2, 3), 4 − 3 = 1 \u003c 4. At (4, −1), 8 − (−1) = 9 > 4. Only (2, 3) satisfies the inequality.",
+        ],
+        [
+          "Test (−2, 1), (1, −2) and (3, 3) in y ≥ 2x − 3. Show both sides for each pair. Which solution lies on the boundary?",
+          "At (−2, 1), 1 ≥ −7 is true. At (1, −2), −2 ≥ −1 is false. At (3, 3), 3 ≥ 3 is true. The last pair lies on the included boundary.",
+        ],
+        [
+          "Check (−1, 2), (2, −1) and (−2, 0) in 3x + 2y ≤ 1. Show the substitutions. Could exchanging the coordinates change the result?",
+          "The left sides are −3 + 4 = 1, 6 − 2 = 4 and −6 + 0 = −6. The first and third satisfy the condition. The first is on the boundary. Exchanging the first pair gives the second, which fails.",
+        ],
+      ],
+      219: [
+        [
+          "Construct one linear inequality in x and y that includes (−2, 4), (0, 2) and (3, −1) but excludes (2, 2). Verify every point.",
+          "For example, use x + y ≤ 2. The first three sums are −2 + 4 = 2, 0 + 2 = 2 and 3 − 1 = 2. The last sum is 4, so the last point fails. Accept any linear inequality that passes all tests.",
+        ],
+        [
+          "Write a strict linear inequality using both x and y. It must include (1, 4) and (−1, 0) but exclude (2, 4) and (0, −2). Check all four pairs.",
+          "One choice is y > 2x. The included points give 4 > 2 and 0 > −2. The excluded points give 4 > 4 and −2 > 0, both false. Accept any strict linear inequality in both variables that meets all conditions.",
+        ],
+        [
+          "Find a linear inequality in two variables with (1, 3) and (3, 2) on its included boundary. It must include (0, 0) and exclude (4, 2). Verify the boundary and the side.",
+          "The boundary slope is (2 − 3)/(3 − 1) = −1/2. The line through the two points is x + 2y = 7. Both give 7. The origin gives 0 and (4, 2) gives 8, so use x + 2y ≤ 7. Accept equivalent forms.",
+        ],
+      ],
+      220: [
+        [
+          "A market sells baskets for $4 and jars for $3. Spend at most $18. Write one inequality in basket count b and jar count j. Give two feasible pairs using both items. If b = 2, find the greatest possible j.",
+          "Use 4b + 3j ≤ 18 for nonnegative whole counts. For example, one basket and four jars cost $16. Two baskets and three jars cost $17. At b = 2, 3j ≤ 10, so the greatest whole j is 3.",
+        ],
+        [
+          "A van can carry 50 kg of cargo. A crate weighs 9 kg and a box weighs 4 kg. Let c count crates and b count boxes. Model the limit. Check (3, 6) and (2.5, 6). Find the greatest box count with three crates.",
+          "Use 9c + 4b ≤ 50 with nonnegative integer counts. Three crates and six boxes weigh 51 kg, which exceeds the limit. The second pair weighs 46.5 kg but needs a partial crate. At c = 3, 4b ≤ 23. Five boxes fit with three crates, for 47 kg.",
+        ],
+        [
+          "A stall earns $5 per cap and $8 per scarf. It must earn more than $64. Let c count caps and s count scarves. Model the target. With four scarves, find the least cap count. Give another feasible pair with fewer scarves.",
+          "Use 5c + 8s > 64 for nonnegative integers. If s = 4, then 5c > 32. The least cap count is 7, for $67. For example, nine caps and three scarves give $69. Accept any other feasible pair with fewer than four scarves.",
+        ],
+      ],
+      222: [
+        [
+          "On separate coordinate planes, graph x ≥ −2 and y \u003c 3. Describe each boundary and test the origin to choose the shaded half-plane.",
+          "Use a solid vertical line at x = −2 and shade right. Use a dashed horizontal line at y = 3 and shade below. The origin satisfies both since 0 ≥ −2 and 0 \u003c 3.",
+        ],
+        [
+          "Graph 5 − 2x > 1 and 3y + 6 ≤ 0 on separate coordinate planes. Show each simplified inequality and use a test point.",
+          "First −2x > −4 gives x \u003c 2. Draw a dashed vertical line at x = 2 and shade left. The origin passes. Next 3y ≤ −6 gives y ≤ −2. Draw a solid horizontal line at y = −2 and shade below. The origin fails.",
+        ],
+        [
+          "On separate coordinate planes, graph x/3 + 1 ≤ 0 and 4 − y \u003c 2. Decide which boundary points are included. Check (−4, 3) in both graphs.",
+          "Use x ≤ −3. Draw a solid vertical line at x = −3 and shade left. Use −y \u003c −2, so y > 2. Draw a dashed horizontal line at y = 2 and shade above. The point (−4, 3) passes both tests. Only the vertical boundary is included.",
+        ],
+      ],
+      223: [
+        [
+          "A shop sells whole notebooks for $6 each and ribbon cut to any length for $2 per meter. A customer may spend at most $30 and may buy either item alone. Define both variables. Write one budget inequality and justify each variable domain.",
+          "Let n count notebooks and r measure ribbon in meters. Use 6n + 2r ≤ 30. Whole notebooks require nonnegative integer n. A length can be any nonnegative real r. Either amount may be zero. The budget also gives n ≤ 5 and r ≤ 15.",
+        ],
+        [
+          "A club earns $9 per adult ticket and $4 per child ticket. It needs at least $180. Only whole tickets count. Either group may be absent. Define two variables, write the revenue inequality and explain their domains.",
+          "Let a count adult tickets and c count child tickets. Use 9a + 4c ≥ 180. Ticket counts are integers and cannot be negative. Either count can be zero if the other provides enough revenue. The revenue target gives no upper limit.",
+        ],
+        [
+          "A blend uses both tea leaves at $20 per kg and dried fruit at $12 per kg. Any positive mass of each ingredient is possible. The cost must stay below $48. Define two variables, write the constraint and describe their domains.",
+          "Let t and f be the masses of tea and fruit in kg. Use 20t + 12f \u003c 48. Both variables are positive real numbers because each ingredient is required and fractions are allowed. The budget also gives t \u003c 2.4 and f \u003c 4.",
+        ],
+      ],
+      451: [
+        [
+          "Each grid unit is 1 cm. Find the perimeter and area of the rectangle. Find the circumference and area of the separate circle. Use exact values. @measureA",
+          "The horizontal length is 6 − 1 = 5 cm. The vertical length is 4 − 1 = 3 cm. The perimeter is 2(5 + 3) = 16 cm and the area is 15 cm². The radius is 3 cm, so the circumference is 6π cm and the area is 9π cm².",
+        ],
+        [
+          "Each grid unit is 1 m. Find the perimeter and area of the triangle. Calculate the circumference and area of the circle. Explain how the marked segment affects your calculation. @measureB",
+          "The perpendicular legs are 4 m and 3 m. The third side is √(16 + 9) = 5 m. The perimeter is 12 m and the area is 4 × 3 ÷ 2 = 6 m². The marked diameter is 8 m. Use radius 4 m to get circumference 8π m and area 16π m².",
+        ],
+        [
+          "Each grid unit is 1 cm. Find the perimeter and area of the L-shaped figure. Find the circumference and area of the separate circle. Explain the units in each answer. @measureC",
+          "The six sides total 6 + 2 + 3 + 2 + 3 + 4 = 20 cm. Subtract a 3 by 2 corner from a 6 by 4 rectangle to get 18 cm². Radius 2.5 cm gives circumference 5π cm and area 6.25π cm². Length uses cm and area uses cm².",
+        ],
+      ],
+      455: [
+        [
+          "Name and classify each solid as a polyhedron or a non-polyhedron. Explain which surfaces decide. A. Two parallel congruent triangular bases joined by three rectangular faces. B. Two parallel congruent circular bases joined by a curved side.",
+          "A. A triangular prism is a polyhedron. Every face is a triangle or rectangle. B. A cylinder is a non-polyhedron. Its side curves and its circular bases are not polygons.",
+        ],
+        [
+          "Each solid has a single base and tapers to one vertex. A has a square base and four triangular faces. B has a circular base and a curved side. Name each solid and decide if it is a polyhedron. Does the shared vertex feature settle the question?",
+          "A is a square pyramid. It is a polyhedron because the square and all four triangles are polygons. B is a cone. Its curved side rules out a polyhedron. Having an apex alone does not decide the classification.",
+        ],
+        [
+          "Name both solids. Decide whether each is a polyhedron and justify your answer. A. A solid bounded by six congruent square faces. B. A ball whose surface points are all the same distance from its center.",
+          "A. A cube is a polyhedron because all six faces are polygons. B. A sphere has a curved surface and no polygonal faces, so it is a non-polyhedron.",
+        ],
+      ],
+      457: [
+        [
+          "Use two different closed rectangular boxes. A. A box with base 6 cm by 4 cm has volume 168 cm³. Find its height. B. A box with base 5 cm by 3 cm has total surface area 126 cm². Find its height. Show the equations.",
+          "A. Use V = 6 × 4 × h. Then 24h = 168, so h = 7 cm. B. The two bases have area 30 cm². The sides have total area 2(5 + 3)h. Thus 30 + 16h = 126, giving h = 96/16 = 6 cm.",
+        ],
+        [
+          "Two right circular cylinders each have radius 3 m. A. The first has total surface area 66π m², including both bases. Find its height. B. The second has volume 45π m³. Find its height. Show the equations.",
+          "A. Use 2πr² + 2πrh = 66π. This gives 18π + 6πh = 66π. Subtract 18π and divide by 6π to get h = 8 m. B. Use πr²h = 45π. Thus 9πh = 45π and h = 5 m.",
+        ],
+        [
+          "A. A square pyramid has base side 6 cm and volume 108 cm³. Find its perpendicular height. B. A cube has total surface area 294 cm². Find its edge length. Explain why a negative answer cannot describe an edge.",
+          "A. Use V = 6²h/3. Then 12h = 108 and h = 9 cm. B. The six square faces give 6s² = 294, so s² = 49. An edge length is positive, so s = 7 cm.",
+        ],
+      ],
+      459: [
+        [
+          "Each square in this net has side 4 cm. Identify the solid and find its surface area. Copy the net to scale and fold it. Which face is opposite B? Mark both faces on your model. @modelA",
+          "The six squares form a cube. Its surface area is 6 × 4² = 96 cm². Fold the strip A, B, C, D around the sides. A and C are opposite. B and D are opposite. E and F close the ends.",
+        ],
+        [
+          "The center of this net is a square of side 6 cm. Each attached isosceles triangle has height 5 cm. Name the solid and find its surface area. Draw and fold a scale model. Explain where the four outer tips meet. @modelB",
+          "This is a square pyramid. The square contributes 36 cm². Each triangle contributes 6 × 5 ÷ 2 = 15 cm². The total is 36 + 4 × 15 = 96 cm². Fold on the square edges. The four tips meet at one apex above the center.",
+        ],
+        [
+          "The four rectangles in the strip are 5 cm tall. Their widths from left to right are 3, 2, 3 and 2 cm. Each attached rectangle is 2 cm by 3 cm. Name the solid. Find its surface area. Draw the net to scale and fold it. Label each opposite pair. @modelC",
+          "The net forms a 3 cm by 2 cm by 5 cm rectangular prism. The strip covers 5(3 + 2 + 3 + 2) = 50 cm². Add both ends for 50 + 2 × 6 = 62 cm². Fold the strip to meet the two outside edges. The opposite pairs are A and C, B and D, E and F.",
+        ],
+      ],
+      504: [
+        [
+          "Sketch a rectangle 6 cm long and 3 cm wide. Draw every line of symmetry. Give the number of lines and explain why a diagonal does or does not qualify.",
+          "Draw two lines through the midpoints of opposite sides. Each reflection exchanges pairs of vertices. A diagonal would exchange unequal adjacent sides, so neither diagonal qualifies. There are two lines.",
+        ],
+        [
+          "Sketch a triangle with side lengths 5 cm, 5 cm and 6 cm. Draw all its lines of symmetry. State the number of lines. Explain your result by tracking the vertices under reflection.",
+          "Draw one line from the vertex where the equal sides meet to the midpoint of the 6 cm base. It fixes that vertex and swaps the base endpoints. The unique 6 cm side must map to itself, so there is no other axis.",
+        ],
+        [
+          "Sketch a regular hexagon. Draw every line of symmetry. Count the lines and explain how they act on the vertices.",
+          "Draw three lines through opposite vertices and three through the midpoints of opposite sides. Each first type fixes two vertices and exchanges the others in pairs. Each second type exchanges all six vertices in pairs. There are six lines.",
+        ],
+      ],
       523: [
         [
           "Sketch two separate figures. A. M is the midpoint of AB. PM is perpendicular to AB. If PA = 13 cm and AM = 5 cm, find PB and AB. B. Ray OS bisects ∠ROT. If ∠ROS measures 34°, find ∠SOT and ∠ROT. Give reasons. The perpendicular distance from S to one side of the angle is 5 cm. Find the perpendicular distance to the other side.",
@@ -92723,6 +93706,230 @@
         [
           "A bridge arch follows y = 16 − x²/9 above the water. The origin is at water level under the middle of the arch. Measure x horizontally and y upward in meters. Find the span at the waterline and the height 9 m from the middle.",
           "The waterline has y = 0. Thus x² = 9 × 16 = 144 and x = ±12 m. The span is 12 − (−12) = 24 m. At x = 9 or −9, y = 16 − 81/9 = 7 m.",
+        ],
+      ],
+      602: [
+        [
+          "A parallelogram has a base of 11 cm, an adjacent side of 7 cm and a height of 5 cm to the base. A rhombus has diagonals of 8 cm and 14 cm. Find both areas. Explain which lengths you use.",
+          "The perpendicular height gives 11 × 5 = 55 cm². The 7 cm side is oblique. The rhombus has perpendicular diagonals, so its area is 8 × 14 ÷ 2 = 56 cm².",
+        ],
+        [
+          "Compare two tiles. A parallelogram has base 15 cm and perpendicular height 6 cm. In a rhombus, the distances from the diagonal intersection to two adjacent vertices are 5 cm and 9 cm. Which covers more area?",
+          "The parallelogram covers 15 × 6 = 90 cm². The diagonals of the rhombus bisect each other. Their full lengths are 10 and 18 cm. The area is 10 × 18 ÷ 2 = 90 cm². They cover equal areas.",
+        ],
+        [
+          "A parallelogram has vertices (0, 0), (8, 0), (11, 4) and (3, 4) in meters. A rhombus has diagonals 6 m and 12 m. Find each area and their difference.",
+          "The horizontal base is 8 m. The vertical separation is 4 m, so the parallelogram covers 32 m². The rhombus covers 6 × 12 ÷ 2 = 36 m². It covers 4 m² more.",
+        ],
+      ],
+      603: [
+        [
+          "A banner consists of a trapezoid and a kite with no overlap. The parallel edges of the trapezoid are 5 m and 9 m long and 4 m apart. The kite has diagonals of 3 m and 4 m. Find each area and the total fabric cost at $6 per square meter. Ignore waste.",
+          "The trapezoid covers (5 + 9) × 4 ÷ 2 = 28 m². The kite covers 3 × 4 ÷ 2 = 6 m². The 34 m² of fabric costs 34 × $6 = $204.",
+        ],
+        [
+          "A trapezoidal sign has parallel sides 60 cm and 100 cm long. Their perpendicular separation is 50 cm. A kite-shaped opening lies entirely inside the sign. Its diagonals are 30 cm and 24 cm. Find the sign area before cutting, the area removed and the area left.",
+          "Average the bases and multiply by the height to get (60 + 100) × 50 ÷ 2 = 4,000 cm². The kite removes 30 × 24 ÷ 2 = 360 cm². The remaining area is 3,640 cm².",
+        ],
+        [
+          "A crew will seed two beds. One is a trapezoid with bases 8 m and 14 m and height 6 m. The other is a kite with diagonals 5 m and 8 m. Find both areas. One bag covers 12 m². How many whole bags are needed if seed can be shared between beds?",
+          "The trapezoid covers (8 + 14) × 6 ÷ 2 = 66 m². The kite covers 5 × 8 ÷ 2 = 20 m². The total is 86 m². Seven bags cover only 84 m². Buy eight bags.",
+        ],
+      ],
+      605: [
+        [
+          "A regular hexagon has side 6 cm and apothem 3√3 cm. A square of side 4 cm is cut from its center. Find the area left. Give an exact answer.",
+          "The hexagon has perimeter 36 cm. Its area is 36 × 3√3 ÷ 2 = 54√3 cm². Remove the square area of 16 cm². The result is (54√3 − 16) cm².",
+        ],
+        [
+          "Attach an equilateral triangle outside each of two opposite sides of a square of side 8 m. Each triangle shares one whole side of the square. Find the total area of this design.",
+          "The square has area 64 m². Each triangle has height √(8² − 4²) = 4√3 m and area 8 × 4√3 ÷ 2 = 16√3 m². The triangles do not overlap. The total is (64 + 32√3) m².",
+        ],
+        [
+          "A regular octagonal plaza has sides of 10 m and an apothem of approximately 12.07 m. Each of two separate square gardens inside the plaza has side 4 m. What area outside the gardens needs paving? Round to the nearest square meter.",
+          "Use perimeter 8 × 10 = 80 m. The plaza area is about 80 × 12.07 ÷ 2 = 482.8 m². Remove 2 × 4² = 32 m². The remaining 450.8 m² rounds to 451 m².",
+        ],
+      ],
+      606: [
+        [
+          "The diameter of a round mat is 18 cm. Find its radius and area. Which length do you square?",
+          "The radius is half the diameter, 9 cm. Square the radius to get an area of π × 9² = 81π cm².",
+        ],
+        [
+          "A circular lid has a radius of 7.5 cm. Find the diameter and area. Explain why π times the diameter squared gives the wrong area.",
+          "The diameter is 2 × 7.5 = 15 cm. The area is π × 7.5² = 56.25π cm². Squaring twice the radius would give four times the area.",
+        ],
+        [
+          "The ends of a diameter of a disk are (−3, 2) and (9, 2) in meters. Find the diameter length, radius and area of the disk.",
+          "The endpoints have the same height. The diameter is 9 − (−3) = 12 m. The radius is 6 m. The area is π × 6² = 36π m².",
+        ],
+      ],
+      607: [
+        [
+          "A sector has radius 12 cm and central angle 75°. What fraction of the disk does it cover? Find its exact area.",
+          "The fraction is 75/360 = 5/24. Multiply by the disk area to get (5/24) × 144π = 30π cm².",
+        ],
+        [
+          "Two radii of a circle of diameter 20 m form a smaller angle of 108°. Find the area of the larger sector.",
+          "The larger angle is 360° − 108° = 252°. The radius is 10 m. The sector area is (252/360) × 100π = 70π m².",
+        ],
+        [
+          "A circular cake of radius 15 cm is divided into 10 equal sectors. Find the central angle and top area of a portion made of three consecutive sectors.",
+          "The portion takes 3/10 of a turn, or 108°. Its area is (108/360) × π × 15² = 67.5π cm².",
+        ],
+      ],
+      608: [
+        [
+          "A closed right prism has a rectangular base 3 cm by 5 cm and height 8 cm. A closed right circular cylinder has radius 4 cm and height 7 cm. For each, sketch the lateral net and find the lateral area and total surface area.",
+          "The prism sides unfold to a 16 by 8 rectangle. Its lateral area is 128 cm². Add 2 × 15 to get 158 cm². The cylinder wall unfolds to an 8π by 7 rectangle. It has area 56π cm². Add two disks of area 16π each to get 88π cm².",
+        ],
+        [
+          "A right prism has right triangle bases with sides 6, 8 and 10 m. Its length between bases is 9 m. A right circular cylinder has diameter 6 m and height 10 m. Find the lateral and total surface areas of each closed solid. Show what each base adds.",
+          "The prism base perimeter is 24 m. Its lateral area is 24 × 9 = 216 m². Each triangle adds 6 × 8 ÷ 2 = 24 m², for 264 m² total. The cylinder radius is 3 m. Its lateral area is 6π × 10 = 60π m². Each disk adds 9π m², for 78π m² total.",
+        ],
+        [
+          "A closed right prism has square bases of side 4 cm. Its height is 11 cm. A cylinder has a rectangular wall net 10π cm around and 6 cm high. For both solids, find the wall area and the total area with both bases attached.",
+          "The prism walls cover 4 × 4 × 11 = 176 cm². Add 2 × 4² to get 208 cm². The cylinder wall covers 10π × 6 = 60π cm². The radius is 10π/(2π) = 5 cm. Both bases add 50π cm², for 110π cm² total.",
+        ],
+      ],
+      609: [
+        [
+          "A regular square pyramid has base side 10 m and vertical height 12 m. A right circular cone has radius 3 m and vertical height 4 m. For each, find the slant height, lateral area and total surface area.",
+          "The pyramid face height is √(12² + 5²) = 13 m. Its lateral area is 40 × 13 ÷ 2 = 260 m². Add 100 to get 360 m². The cone slant height is √(4² + 3²) = 5 m. Its lateral area is π × 3 × 5 = 15π m². Add 9π to get 24π m².",
+        ],
+        [
+          "A regular square pyramid has base side 16 cm, vertical height 15 cm and face slant height 17 cm. A right cone has diameter 10 cm, vertical height 12 cm and slant height 13 cm. Choose the lengths needed for each lateral area. Find both lateral and total surface areas.",
+          "Use the heights along the surfaces. The four triangular faces cover 4 × 16 × 17 ÷ 2 = 544 cm². Add 16² to get 800 cm². The cone radius is 5 cm. Its lateral area is π × 5 × 13 = 65π cm². Add 25π to get 90π cm².",
+        ],
+        [
+          "A regular square pyramid has base perimeter 24 cm and vertical height 4 cm. A right circular cone has base circumference 16π cm and vertical height 6 cm. Find the lateral area and total surface area of each. Show how you find both slant heights.",
+          "The pyramid side is 6 cm. Its face slant height is √(3² + 4²) = 5 cm. The lateral area is 24 × 5 ÷ 2 = 60 cm². The total is 60 + 36 = 96 cm². The cone radius is 8 cm. Its slant height is √(8² + 6²) = 10 cm. The areas are 80π cm² laterally and 144π cm² in total.",
+        ],
+      ],
+      610: [
+        [
+          "Find the surface area of a sphere of radius 3 cm. A separate solid consists of a right circular cylinder of radius 3 cm and height 8 cm with a matching solid hemisphere on each end. Find its exposed surface area. Identify any hidden faces.",
+          "The sphere area is 4π × 3² = 36π cm². The hemispheres together expose the same area. The cylinder wall adds 2π × 3 × 8 = 48π cm². The joining disks are hidden. The total is 84π cm².",
+        ],
+        [
+          "Find the surface area of a sphere of diameter 10 m. A solid hemisphere has that diameter. Its flat face covers the top of a right circular cylinder of the same diameter and height 6 m. Find the total exposed area including the bottom. Explain the effect of the join.",
+          "The radius is 5 m. The sphere has area 4π × 25 = 100π m². The hemisphere exposes half, or 50π m². The joined faces are hidden. Add the wall area 10π × 6 and bottom area 25π. The total is 135π m².",
+        ],
+        [
+          "A sphere has radius 2 cm. Find its surface area. A separate solid hemisphere of the same radius is glued by its flat face to the center of one face of a cube of edge 6 cm. Find the total exposed area of the combined solid.",
+          "The sphere has area 4π × 2² = 16π cm². The cube starts with 6 × 6² = 216 cm². Remove the covered disk area 4π and add the curved hemisphere area 8π. The flat face is hidden. The result is (216 + 4π) cm².",
+        ],
+      ],
+      611: [
+        [
+          "A solid rectangular box is 8 cm long, 5 cm wide and 4 cm high. A horizontal plane cuts it 1 cm above its base. Describe the section. Is the cutting plane a plane of symmetry? Describe all planes of symmetry of this box.",
+          "The cut gives an 8 cm by 5 cm rectangular region. The two heights are 1 and 3 cm, so the parts cannot reflect onto each other. The box has three symmetry planes. Each passes through the center parallel to a pair of opposite faces. The three unequal edge lengths exclude diagonal planes.",
+        ],
+        [
+          "A solid right circular cylinder has radius 3 m and height 8 m. Describe the section through its axis. Does reflection in that plane preserve the solid? Describe every plane of symmetry.",
+          "The section is a rectangular region 6 m wide and 8 m high. Both halves reflect onto each other. Every plane containing the axis is a symmetry plane. The plane parallel to the bases halfway between them is also a symmetry plane. Other planes cannot preserve the two circular ends as a pair.",
+        ],
+        [
+          "A plane cuts a solid ball of radius 5 cm at a perpendicular distance of 3 cm from its center. Identify the section and its radius. Decide whether this plane gives mirror halves. Describe all planes that do.",
+          "The cut is a disk. Its radius, the distance to the plane and a radius of the ball form a right triangle. Its radius is √(5² − 3²) = 4 cm. Reflection in the cutting plane moves the center, so it cannot preserve the ball. All planes through the center preserve distances to the center and give mirror halves.",
+        ],
+      ],
+      612: [
+        [
+          "Rotate a filled rectangle 5 cm by 12 cm through a full turn about a 12 cm side. Name the solid and its dimensions. Describe the path of an opposite corner. Is the solid unchanged after a 37° rotation about the same line? Explain.",
+          "The corner traces a circle of radius 5 cm. Each perpendicular segment fills a disk of that radius. This gives a right circular cylinder of radius 5 cm and height 12 cm. Its disks stay fixed as sets under any rotation about that axis, including 37°.",
+        ],
+        [
+          "A right triangle has legs 6 m and 8 m. Rotate the filled triangle through a full turn about the 6 m leg. Which solid forms? Give its dimensions. Explain its axial symmetry. Would rotating about the other leg give the same dimensions?",
+          "The end of the 8 m leg traces a circle of radius 8 m. The hypotenuse sweeps the side of a right circular cone of height 6 m. Every rotation about the fixed leg preserves the cone because the perpendicular sections are centered disks. Using the other leg gives radius 6 m and height 8 m.",
+        ],
+        [
+          "Rotate a filled semicircle of diameter 14 cm through a full turn about its diameter. Identify the solid and its size. Trace the path of the point on the arc farthest from the diameter. Is the original diameter the only axis of rotational symmetry?",
+          "The farthest point traces a circle of radius 7 cm. The region fills a solid ball of radius 7 cm. Rotation around any line through the center preserves distance to the center. Every diameter therefore gives an axis of symmetry.",
+        ],
+      ],
+      614: [
+        [
+          "A storage building has a rectangular interior 8 m by 6 m by 4 m. A pyramid roof space has the same base as the floor and vertical height 3 m. Find the total interior volume including the roof space. A fan must move that volume in 6 minutes. Find its required average rate.",
+          "The lower prism holds 8 × 6 × 4 = 192 m³. The pyramid adds 8 × 6 × 3 ÷ 3 = 48 m³. Total volume is 240 m³. The rate is 240 ÷ 6 = 40 m³ per minute.",
+        ],
+        [
+          "A mold forms a solid rectangular block 30 cm by 20 cm by 12 cm. A square pyramid cavity opens on the top. Its base side is 12 cm and its perpendicular depth is 9 cm. How much material makes one block? How many whole blocks can 20,000 cm³ make if no material is lost in molding?",
+          "The outer prism has volume 30 × 20 × 12 = 7,200 cm³. Subtract the pyramid volume 12² × 9 ÷ 3 = 432 cm³. Each block needs 6,768 cm³. Two blocks need 13,536 cm³. Three need 20,304 cm³. The material makes two whole blocks.",
+        ],
+        [
+          "A solid concrete platform has a rectangular base block 5 m long, 3 m wide and 0.4 m high. On top, a solid ramp rises uniformly from 0 to 1.2 m along the entire 5 m length. It spans the full width. Find the combined volume and the cost at $120 per cubic meter.",
+          "The block has volume 5 × 3 × 0.4 = 6 m³. The ramp is a triangular prism with triangular cross section of area 5 × 1.2 ÷ 2 = 3 m² and width 3 m. It adds 9 m³. The total is 15 m³. The cost is 15 × $120 = $1,800.",
+        ],
+      ],
+      616: [
+        [
+          "A solid model has a right cylinder of radius 3 cm and height 8 cm. A cone of height 6 cm and a hemisphere fit its two ends. Both have radius 3 cm. The pieces meet only at their bases. Find each volume and the exact total.",
+          "The cylinder contributes π × 3² × 8 = 72π cm³. The cone contributes π × 3² × 6 ÷ 3 = 18π cm³. The hemisphere is half a ball, so it contributes (2/3)π × 3³ = 18π cm³. The sum is 108π cm³.",
+        ],
+        [
+          "A cylinder of diameter 12 cm and height 15 cm has a hemispherical cavity of radius 6 cm cut into one end. A cone of base diameter 12 cm and vertical height 9 cm is attached outside the other end. Find the exact volume of material. Show each contribution.",
+          "The radius is 6 cm. The cylinder has volume 36π × 15 = 540π cm³. Remove the hemisphere volume (2/3)π × 6³ = 144π cm³. Add the cone volume 36π × 9 ÷ 3 = 108π cm³. This gives 504π cm³.",
+        ],
+        [
+          "A tank has three interior sections with no overlap. A cylinder of height 4 m joins a cone of vertical height 3 m below and a hemisphere above. Each has radius 1.5 m. Find the exact volume of each section and the full capacity in liters. Use 1 m³ = 1,000 L.",
+          "The cylinder holds π × 1.5² × 4 = 9π m³. The cone holds π × 1.5² × 3 ÷ 3 = 2.25π m³. The hemisphere holds (2/3)π × 1.5³ = 2.25π m³. The sum is 13.5π m³, or 13,500π L.",
+        ],
+      ],
+      617: [
+        [
+          "A. Two similar signs have corresponding lengths of 6 cm and 10 cm. The first has area 54 cm². Find the second area. B. Two other similar figures have areas of 45 and 80 m². Find the length scale factor from the first to the second.",
+          "A. The length factor is 10/6 = 5/3. The second area is 54 × (5/3)² = 150 cm². B. The area ratio is 80/45 = 16/9. Its positive square root gives a length factor of 4/3.",
+        ],
+        [
+          "A. A copier reduces every length to 75% of the original. The copy covers 81 cm². Find the original area. B. Find the length factor that takes a 98 cm² design to a similar design of 32 cm².",
+          "A. The area factor is (3/4)² = 9/16. The original covers 81 ÷ (9/16) = 144 cm². B. The length factor is √(32/98) = √(16/49) = 4/7.",
+        ],
+        [
+          "Two similar floor plans have areas 72 cm² and 162 cm². Find the length scale factor from the smaller to the larger. A room takes 20 cm² on the smaller plan. What area does the corresponding room take on the larger plan? Explain both steps.",
+          "The area ratio is 162/72 = 9/4. Take its positive square root to obtain the length factor 3/2. Area scales in two dimensions. The room takes 20 × (3/2)² = 45 cm².",
+        ],
+      ],
+      618: [
+        [
+          "A model sculpture has surface area 140 cm² and volume 85 cm³. An enlarged copy doubles every length. Find the surface area and volume of the copy. Explain why the two factors differ.",
+          "Surface area scales in two dimensions, so the factor is 2² = 4. The copy has 560 cm² of surface. Volume scales in three dimensions, so the factor is 2³ = 8. The volume is 680 cm³.",
+        ],
+        [
+          "Two similar solid ornaments have surface areas 150 cm² and 384 cm². The smaller one has volume 125 cm³. Find the length factor from smaller to larger and the larger volume. Compare the amounts of paint needed at the same coverage rate.",
+          "The area factor is 384/150 = 64/25. Take its square root to get a length factor of 8/5. The volume is 125 × (8/5)³ = 512 cm³. The larger ornament needs 64/25 as much paint because paint covers area.",
+        ],
+        [
+          "A full-size casting has volume 1,000 cm³ and surface area 800 cm². A similar sample has volume 216 cm³. Find the length and area factors from casting to sample. Find the sample surface area. Five new copies each have lengths 1.5 times those of the sample. Find their total volume.",
+          "The volume factor is 216/1,000 = 27/125. Its cube root gives a length factor of 3/5. The area factor is 9/25, so the sample area is 800 × 9/25 = 288 cm². Each new copy requires 216 × (3/2)³ = 729 cm³. Five require 3,645 cm³.",
+        ],
+      ],
+      619: [
+        [
+          "A. A district with 18,000 residents covers 24 km². Find its population density and estimate the population of 6 km² at that density. B. A 4 cm by 5 cm by 3 cm block has mass 0.162 kg. Find its mass density in g/cm³ and the mass of 10 cm³ of the same material.",
+          "A. Divide by area to get 18,000 ÷ 24 = 750 people/km². The estimate is 750 × 6 = 4,500 people. B. The volume is 60 cm³. Convert 0.162 kg to 162 g. Divide by volume to get 162 ÷ 60 = 2.7 g/cm³. A 10 cm³ piece has mass 27 g.",
+        ],
+        [
+          "A. A rectangular town measures 8 km by 5 km and has 32,000 residents. Find its population density. How much land would 40,000 residents need at the same density? B. A metal sample of mass 390 g raises a water reading from 120 to 170 mL when fully submerged. Find the mass density and the volume of 0.78 kg of the same metal.",
+          "A. The area is 40 km². The density is 32,000 ÷ 40 = 800 people/km². The land needed is 40,000 ÷ 800 = 50 km². B. The sample displaces 50 mL. Its density is 390 ÷ 50 = 7.8 g/mL. Convert 0.78 kg to 780 g. The volume is 780 ÷ 7.8 = 100 mL.",
+        ],
+        [
+          "A. A reserve has 540 deer on 18 km². Find the population density. At the same density, how many more deer could 4 additional km² support? B. A solid cube with edge 5 cm has mass 100 g. Find the mass density. Would a 300 cm³ piece of the same material have mass below 0.25 kg?",
+          "A. The density is 540 ÷ 18 = 30 deer/km². The extra area supports 4 × 30 = 120 more deer at that density. B. The cube volume is 125 cm³. Its density is 100 ÷ 125 = 0.8 g/cm³. The other piece has mass 300 × 0.8 = 240 g, below 0.25 kg = 250 g.",
+        ],
+      ],
+      948: [
+        [
+          "A plane parallel to the base cuts a solid right circular cone 6 cm from the vertex along the axis. The cone has height 15 cm and radius 10 cm. Describe the whole section, name its boundary and find its radius.",
+          "The plane cuts a filled disk. Only its boundary is a circle. The smaller cone is similar to the full cone. The section radius is 10 × 6/15 = 4 cm.",
+        ],
+        [
+          "A solid right circular cylinder has radius 4 cm and height 11 cm. Consider two separate cuts. One is parallel to the base halfway up. The other contains the axis. Name each flat region, its dimensions and its boundary.",
+          "The first section is a disk of radius 4 cm bounded by a circle. The second is a rectangular region of width 8 cm and height 11 cm. Its boundary consists of four segments, two diameters and two vertical sides.",
+        ],
+        [
+          "A solid right circular cone has height 12 m and base radius 8 m. One plane cuts parallel to the base 3 m above it. A second plane contains the axis. Describe each section and its boundary. Give the first radius and the second base and height.",
+          "The first section lies 9 m from the vertex. Its radius is 8 × 9/12 = 6 m. The disk has a circular boundary. The axial section is a filled isosceles triangle with base 16 m and height 12 m. Two slant segments and a diameter bound it.",
         ],
       ],
       734: [
