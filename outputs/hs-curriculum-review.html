@@ -181,6 +181,17 @@
     .series-courses {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+    #mp-review .grid > div {
+      min-width: 0;
+    }
+    #mp-fields select {
+      display: block;
+      width: 100%;
+      margin: 4px 0 12px;
+    }
+    #mp-fields {
+      margin-top: 18px;
+    }
     #series-summary > p + div {
       border-left: 3px solid #b2c4ba;
       padding: 0 0 1px 12px;
@@ -351,6 +362,230 @@
   </main>
   <script id="data" type="application/json">
     {
+      "practiceTasks": {
+        "IM1.7.4": [
+          "MP1",
+          "Three mats and two ropes cost $43. Two mats and three ropes cost $42. A first attempt subtracts the bills and finds only the price difference. Finish the plan. Check both bills.",
+          "A mat costs $9 and a rope costs $8. Look for a way past the price difference. For example, double the first bill and triple the second. Subtraction gives five ropes for $40. Check 27 + 16 and 18 + 24.",
+          "Ask which quantities can match after scaling both bills. Try the same orders for $36 and $34. The prices are $8 and $6."
+        ],
+        "IM1.4.2": [
+          "MP2",
+          "A trail reaches 1,800 m above sea level at kilometer 3 and 1,260 m at kilometer 9. Write a ratio for the average change in elevation per kilometer. Interpret its sign. Does it describe every kilometer?",
+          "The ratio is (1,260 − 1,800)/(9 − 3) = −90 m per km. Check that the student explains the average descent and allows for uphill sections.",
+          "Ask which reading came first. From kilometer 9 to kilometer 13 the trail rises to 1,380 m. The average change is +30 m per km."
+        ],
+        "IM1.4.5": [
+          "MP8",
+          "One square uses four sticks. Each new square in a straight row shares one full side with the previous square. Count the sticks for two, three and four squares. Explain a rule for n squares. Check it for six.",
+          "The counts are 7, 10 and 13. Each new square adds three sticks. Look for 4 + 3(n − 1) or an equivalent rule. Six squares use 19 sticks.",
+          "Mark the shared side before adding sticks. Start a row of regular hexagons with one shared side per new tile. The rule is 6 + 5(n − 1). Four tiles use 21 sticks."
+        ],
+        "IM1.5.1": [
+          "MP4",
+          "A folder with 10 sheets is 9 mm thick. With 40 sheets it is 15 mm thick. Model the thickness as a function of the sheet count. State an assumption. Test the model against both measurements. A shelf has 20 mm of space. Will 70 sheets in the folder fit?",
+          "For a fixed folder and identical sheets with no compression, T = 7 + 0.2n in millimeters. With 70 sheets, the folder is 21 mm thick. It exceeds the space by 1 mm. Check that the student tests the rule against both measurements and interprets the limit.",
+          "Ask what remains when all sheets are removed. With 17 mm of space, the model allows at most 50 sheets."
+        ],
+        "IM1.5.5": [
+          "MP5",
+          "Choose a tool to fit a least-squares line to (0, 5), (1, 6), (2, 8), (3, 10) and (4, 11). Explain your choice. Check the result against the point at x = 4. What can this check miss?",
+          "A spreadsheet or regression calculator gives y = 1.6x + 4.8. It predicts 11.2 at x = 4. The residual is −0.2. Check why the student chose the tool. One residual cannot verify the whole fit.",
+          "Ask how the tool pairs the two columns. Add 3 to every y-value and refit. The slope stays 1.6 and the intercept becomes 7.8."
+        ],
+        "IM1.10.1": [
+          "MP3",
+          "A geometry has one rule. Exactly one line passes through each pair of distinct points. A student draws two different lines through both P and Q, where P and Q are distinct. What conclusion follows from the rule? Justify it.",
+          "The two marks represent the same line. Check that the student uses uniqueness for the pair P and Q and identifies the conflict with the drawing.",
+          "Underline the word that limits the number of lines. If two lines share only P, does this rule force them to coincide? No. The rule requires two distinct common points."
+        ],
+        "IM1.10.2": [
+          "MP6",
+          "Distinct planes F and G contain distinct points J and K. Ray JR lies in F. Point R lies outside G. Name the intersection of the planes. Name the intersection of the ray with G. Explain each answer.",
+          "The planes meet in line JK. Ray JR meets G only at point J. Check for the full line and the single point. A second common point on the ray would put line JR in G.",
+          "Ask which objects extend in both directions. If S lies in F outside G, the segment KS meets G only at point K."
+        ],
+        "IM1.12.1": [
+          "MP3",
+          "The expression n² + n + 5 gives a prime number for n = 0, 1, 2 and 3. A student claims it gives a prime for every nonnegative integer. Test the claim. Explain why your evidence settles it.",
+          "For n = 4 the result is 25 = 5 × 5. Check that the student verifies the allowed input and explains why one composite result defeats the claim.",
+          "Ask what kind of result would disprove the claim. Test n² + n + 7 instead. At n = 6 the result is 49 = 7 × 7."
+        ],
+        "IM1.12.2": [
+          "MP3",
+          "A student claims that a real number x is greater than 3 if and only if x² is greater than 9. Test each direction. Give a reason or a counterexample for each.",
+          "If x > 3, then x² > 9 because x² > 3x > 9. The converse fails at −4. Check that the student assigns the counterexample to the correct direction.",
+          "Write the two implications on separate lines. For real x, the revised claim |x| > 5 if and only if x² > 25 holds in both directions."
+        ],
+        "IM1.12.3": [
+          "MP3",
+          "Each sealed box has a stamp. Every stamped box has a number. Box U has no number. Box V has a stamp. A student says that U is unsealed and V is sealed. Check each conclusion.",
+          "U cannot be sealed because that would require a number. V can be an unsealed box with a stamp and a number. Look for a valid deduction and a possible case that disproves the other deduction.",
+          "Ask what a sealed box must have. If W has a number but no stamp, W cannot be sealed. A number alone would not decide this."
+        ],
+        "IM1.12.4": [
+          "MP3",
+          "Given 4(p − 3) = 2p + 8, a proof starts with 4p − 3 = 2p + 8. Explain the error. Write a corrected proof of the value of p. Give a reason for each line.",
+          "Distribute to get 4p − 12 = 2p + 8. Subtract 2p, add 12 and divide by 2 to get p = 10. Check that the student justifies each equivalent equation and corrects the missing factor of 4.",
+          "Ask which terms the factor multiplies. For 3(q + 4) = q + 22, distribution gives 3q + 12 = q + 22. Subtraction and division give q = 5."
+        ],
+        "IM1.12.5": [
+          "MP3",
+          "Points H, J, K and L lie on a line in that order. HK = JL. A student claims that J must be the midpoint of HK. Prove which outer lengths are equal. Test the midpoint claim.",
+          "Segment addition gives HJ + JK = JK + KL. Subtract JK to get HJ = KL. Look for a counterexample to the midpoint claim. Consecutive lengths 2, 5 and 2 work.",
+          "Mark the common segment. For points P, Q, R and S in order with PR = QS = 17 and QR = 6, segment addition gives PQ = RS = 11."
+        ],
+        "IM1.13.5": [
+          "MP7",
+          "At a vertex of an edge-to-edge tiling with equal side lengths, two regular octagons meet. Could one square fill the gap? Could one equilateral triangle fill it? Explain what the angle test tells you about the rest of the tiling.",
+          "Each octagon contributes 135°. The gap is 90°. A square fits and a 60° triangle leaves a gap. Look for use of the full turn and recognition that one vertex alone cannot prove a whole tiling.",
+          "Have the student mark each occupied angle. Two regular hexagons and a square leave 360° − 240° − 90° = 30°. One equilateral triangle cannot fit."
+        ],
+        "IM2.1.5": [
+          "MP3",
+          "A student checks three examples and concludes that no two consecutive integers are both odd. Explain the gap in the argument. Prove the claim by contradiction.",
+          "Assume the integers are 2a + 1 and 2b + 1 in increasing order. Their difference 2(b − a) would equal 1. Check that the student explains why an even difference contradicts the assumption of consecutive integers.",
+          "Ask what the difference of two odd integers must be. Can two even integers differ by 7? No. Their difference has the form 2(b − a), so it cannot equal 7."
+        ],
+        "IM2.1.6": [
+          "MP1",
+          "A triangle has a perimeter of 24 cm. Its unique longest side is 10 cm. The other sides have whole numbers of centimeters. A trial of 3 cm and 11 cm fails. Revise the plan. Find every pair and show why your list is complete.",
+          "The two shorter sides total 14 cm. Each is at most 9 cm. The smaller ranges from 5 to 7 cm. The pairs are (5, 9), (6, 8) and (7, 7). Look for a systematic revision and the check 14 > 10.",
+          "Order the two unknown sides. With a perimeter of 23 cm and the same unique longest side, the pairs in centimeters are (4, 9), (5, 8) and (6, 7)."
+        ],
+        "IM2.2.1": [
+          "MP8",
+          "Draw all diagonals from one vertex in a convex quadrilateral, pentagon and hexagon. Count the triangles. Explain a general rule for the interior angle sum. Test the rule on a convex nonagon.",
+          "The counts are 2, 3 and 4. Each extra side adds one triangle. Look for a reason that n sides give n − 2 triangles. The sum is (n − 2) × 180°. A nonagon gives 1,260°.",
+          "Mark the two sides at the chosen vertex. Each other side forms the base of one triangle. A convex polygon with sum 1,800° has 10 triangles and 12 sides."
+        ],
+        "IM2.6.7": [
+          "MP4",
+          "A cylindrical rain barrel has an inside diameter of 60 cm and an inside height of 90 cm. It is half full. Can it take 120 more liters? Model the space. State an assumption. Use 1 liter = 1,000 cm³.",
+          "The free space is π × 30² × 45 = 40,500π cm³, about 127.2 liters. It fits if the barrel has straight sides and can fill to the rim. Look for a comparison in the same units.",
+          "Ask which height represents empty space. If the top 5 cm must stay empty, only 36π liters are available. The available space is about 113.1 liters. The extra 120 liters will overflow."
+        ],
+        "IM2.6.9": [
+          "MP2",
+          "A uniform foam block has mass 84 g and volume 120 cm³. Write a formula for the mass of a piece with volume v. Interpret the coefficient. What volume gives a mass of 21 g?",
+          "The density is 84/120 = 0.7 g per cm³. The rule m = 0.7v gives v = 30 cm³. Check that the student connects the coefficient to mass per unit volume and uses the correct units.",
+          "Ask for the mass of 1 cm³ in grams. A 45 cm³ piece has mass 31.5 g. A 42 g piece has volume 60 cm³."
+        ],
+        "IM2.7.7": [
+          "MP6",
+          "A club has 30 members. Of the 18 runners, 12 swim. There are 20 swimmers in all. Choose a member at random with equal chances. A report gives 12/18 for the chance that a runner swims. Write the conditional probability in symbols. Explain the denominator. Reverse the condition and compute the new probability.",
+          "P(swims | runs) is 12/18 = 2/3. P(runs | swims) is 12/20 = 3/5. Check that the student names each reference group before selecting the denominator.",
+          "Circle the group named after the word given. Of the 12 members who do not run, 8 swim. The probability of swimming given no running is 8/12 = 2/3."
+        ],
+        "IM2.11.7": [
+          "MP7",
+          "Factor (3x + 2)² − (x − 4)² completely over the integers without expanding the squares. Explain how you use the two groups. Check the result at x = 0.",
+          "Use the difference and sum of the groups. The product is (2x + 6)(4x − 2) = 4(x + 3)(2x − 1). Both forms give −12 at zero. Look for subtraction of the entire second group.",
+          "Ask the student to name the two squared expressions. For (2x + 5)² − (x + 1)², the factors give (x + 4)(3x + 6) = 3(x + 4)(x + 2)."
+        ],
+        "IM2.12.3": [
+          "MP5",
+          "A graph of y = (x − 18)² − 4 shows no zeros in the window −10 ≤ x ≤ 10. Choose a graphing tool and a better window. Explain the choice. Locate the zeros and verify them.",
+          "A graphing calculator or a hand plot with x from 14 to 22 and y from −6 to 14 shows the vertex and both crossings. The zeros 16 and 20 give (±2)² − 4 = 0. Check why the student centers the view near 18.",
+          "Ask which x-value makes the square zero. For y = (x + 23)² − 9, a window centered near x = −23 shows zeros at −26 and −20 if it includes both crossings."
+        ],
+        "IM3.4.6": [
+          "MP1",
+          "Squaring both sides of √(2x + 7) = x − 4 gives two candidates. A graph shows only one intersection. Find the candidates. Resolve the disagreement. Explain how you would adjust your plan for another equation.",
+          "Squaring gives (x − 1)(x − 9) = 0. At 1, the sides are 3 and −3. At 9, both equal 5. Only 9 works. Look for a change in strategy, such as requiring x ≥ 4 before squaring.",
+          "Ask which side can be negative. Try √(3x + 4) = x − 2. The candidates are 0 and 7. The condition x ≥ 2 leaves 7. Both sides equal 5."
+        ],
+        "IM3.7.5": [
+          "MP2",
+          "At 18 km/h, a cyclist takes 40 minutes to ride a route. At what constant speed could the cyclist finish in 30 minutes? Give an equation for speed and time. Explain what stays fixed and why the answer makes sense.",
+          "For speed v in km/h and time t in minutes, vt/60 = 12 km. So v = 24 km/h at 30 minutes. Look for the same distance in both trips and a higher speed for a shorter time.",
+          "Ask how many hours each ride takes. On the same route, a 48-minute trip takes 0.8 hours. The speed is 12 ÷ 0.8 = 15 km/h."
+        ],
+        "IM3.8.1": [
+          "MP3",
+          "A school wants to know what fraction of all students want a later bus. Some students belong to no club. A student draws 60 names at random from the after-school club lists. She says the sample is fair because the draw is random. Test her argument. Give a way to improve the survey.",
+          "Students outside the clubs have no chance of selection. Club members may need late transport more often. Look for an explanation of this risk and a random draw from the complete school roster.",
+          "Ask who cannot enter the draw. Would 120 names from the same lists fix the problem? No. Students outside the clubs still have no chance of selection."
+        ],
+        "IM3.5.5": [
+          "MP4",
+          "A ball rebounds to heights of 125, 100 and 80 cm on its first three bounces. Choose a linear or exponential model. Predict the fourth height. The measured fourth height is 63 cm. Evaluate your model and state one assumption.",
+          "The ratios are 0.8. The differences are −25 and −20 cm. For bounce n, h(n) = 125(0.8)^(n − 1) cm predicts 64 cm. Look for a comparison with 63 cm and a reason to expect a similar rebound ratio on each bounce.",
+          "Ask what fraction of the height remains. For heights of 80, 60 and 45 cm, the ratio is 0.75. The next prediction is 33.75 cm. A measurement of 30 cm is 3.75 cm lower."
+        ],
+        "IM3.3.1": [
+          "MP5",
+          "A graph of y = x³ − 24x² + 117x + 338 for −10 ≤ x ≤ 10 shows one zero. Choose a graph, a table or algebra to check for more real zeros. Explain your choice and how you can tell that you found them all.",
+          "The polynomial is (x + 2)(x − 13)². The graph crosses at −2 and touches at 13, outside the given window. Look for a reason to adjust the window or use another tool. Check that the factors account for degree three.",
+          "Ask how a graph can touch the axis without crossing. For y = (x + 14)²(x − 3), the same window shows 3. A wider view also shows the double zero at −14."
+        ],
+        "IM3.9.1": [
+          "MP6",
+          "A wheel has radius 45 cm. It turns through 112°. A label gives the distance a point on the rim travels around the fixed center as 45 × 112 cm. Correct the label. Give the exact distance and the distance to the nearest millimeter. Explain the units.",
+          "The formula s = rθ needs radians. The angle is 28π/45 radians. The arc length is 28π cm = 280π mm, about 880 mm. Look for the angle conversion, consistent length units and rounding only at the end.",
+          "Ask what fraction of a turn the angle represents. For radius 36 cm and angle 115°, the arc is (115/360)(72π) = 23π cm, about 723 mm."
+        ],
+        "IM3.3.2": [
+          "MP7",
+          "Solve (x − 3)⁴ − 29(x − 3)² + 100 = 0 without expanding the fourth power. Identify the repeated expression. Explain how it helps you find every real solution.",
+          "Set u = (x − 3)². Then (u − 4)(u − 25) = 0. Thus x − 3 is ±2 or ±5. The solutions are −2, 1, 5 and 8. Look for the quadratic structure and both signs for each square root.",
+          "Ask which expression has a square equal to the first term. For (x + 2)⁴ − 17(x + 2)² + 16 = 0, the square (x + 2)² is 1 or 16. The solutions are −6, −3, −1 and 2."
+        ],
+        "IM3.5.4": [
+          "MP8",
+          "A geometric sequence starts with 11, 33, 99. Let Sₙ be the sum of its first n terms. For n = 1, 2 and 3, calculate 3Sₙ − Sₙ. Describe the pattern. Use it to derive a rule for Sₙ and check the rule for n = 4.",
+          "The differences are 22, 88 and 286. Multiplication by 3 shifts the terms one place. All shared terms cancel, so 2Sₙ = 11(3ⁿ − 1). Thus Sₙ = 11(3ⁿ − 1)/2 and S₄ = 440. Look for an explanation that applies to any positive n.",
+          "Align the original sum and its multiple. For 7, 14, 28 and continuing doubles, subtract Sₙ from 2Sₙ. The result is Sₙ = 7(2ⁿ − 1). The first four terms total 105."
+        ],
+        "APPC.1.10": [
+          "MP1",
+          "A graph of f(x) = (x² − 49)/(x² − 5x − 14) looks continuous near 7. Substitution gives 0/0. Explain your next step. Find the missing point and check your result by a different method.",
+          "Cancel x − 7 to get (x + 7)/(x + 2) for x ≠ 7, −2. The hole is (7, 14/9). Look for a change of strategy and a check. For example, the values at 6.9 and 7.1 are 139/89 and 141/91. They bracket 14/9.",
+          "Ask which factor makes both parts zero. Then locate the hole in (x² − 81)/(x² − 8x − 9). For x ≠ 9, −1, the reduced expression (x + 9)/(x + 1) gives (9, 9/5)."
+        ],
+        "APPC.1.2": [
+          "MP2",
+          "A tank holds 83 liters at minute 4, 59 at minute 10 and 41 at minute 13. Represent both average rates with signed quotients. In which interval did the tank lose more water per minute on average? Explain.",
+          "The rates are (59 − 83)/6 = −4 and (41 − 59)/3 = −6 liters per minute. Look for the distinction between the larger total loss of 24 liters and the faster average loss in the second interval.",
+          "Ask what one unit of the denominator means. Compare losses of 35 liters in 7 minutes and 16 liters in 2 minutes. The rates are −5 and −8 liters per minute. The second loss is faster on average."
+        ],
+        "APPC.4.1": [
+          "MP3",
+          "For x = t² and y = t − 4 with 0 ≤ t ≤ 3, a student says the path includes (4, −6) because x = (y + 4)². Test the argument. Use a table to show the direction of the actual path.",
+          "The point requires t = −2, outside the interval. For t = 0, 1, 2, 3 the points are (0, −4), (1, −3), (4, −2), (9, −1). Look for an explanation of the lost restriction and the order of the points.",
+          "Ask which t gives the claimed y. For x = t² and y = t + 5 on −3 ≤ t ≤ 0, test (4, 7). It requires t = 2. At x = 4 the path contains (4, 3)."
+        ],
+        "APPC.4.4": [
+          "MP4",
+          "A mark starts at the top of a wheel with center (6, 8) and radius 5 meters. The wheel turns clockwise at a constant rate once every 20 seconds. Model the position for one turn. Check the position after 5 seconds. Take right and up as positive.",
+          "In meters, x = 6 + 5 sin(πt/10) and y = 8 + 5 cos(πt/10) for 0 ≤ t ≤ 20 seconds. Look for checks at the top (6, 13) and at the right edge (11, 8) after a quarter turn.",
+          "Ask where the mark goes first. For a counterclockwise turn in 12 seconds on the same wheel, use x = 6 − 5 sin(πt/6) and y = 8 + 5 cos(πt/6). At 3 seconds the mark is at (1, 8)."
+        ],
+        "APPC.3.14": [
+          "MP5",
+          "A table for r = 9 sin(4θ) starts at 0 and uses steps of π/4 radians. It shows only the origin. Choose a tool and a step size to sketch the first petal. Explain why the first table failed. Verify the tip exactly.",
+          "Each original angle makes 4θ a multiple of π. A table or polar graph with steps of π/16 shows the radius rise from 0 to 9 at θ = π/8 and fall to 0 at π/4. Look for a reason for the chosen settings and a check using sin(π/2) = 1.",
+          "Ask what happens between successive zeros. For r = 7 sin(3θ), steps of π/3 miss the first tip. Steps of π/12 capture the tip at θ = π/6 with r = 7."
+        ],
+        "APPC.3.13": [
+          "MP6",
+          "A point has polar coordinates (−8, 5π/6). Give exact rectangular coordinates. Write the polar pair with positive radius and angle in [0, 2π). Explain how the signs check the quadrant.",
+          "The point is (4√3, −4). The positive polar pair is (8, 11π/6). Look for a half turn from the original ray and a check that positive x and negative y put the point in quadrant IV.",
+          "Ask which ray a negative radius uses. For (−10, 4π/3), the rectangular pair is (5, 5√3). The positive polar pair is (10, π/3)."
+        ],
+        "APPC.4.7": [
+          "MP7",
+          "Write (x + 5)²/81 + (y − 3)²/16 = 1 as a sum of two squares. Use that structure to parametrize the full ellipse once. Start at the rightmost point and move counterclockwise. Verify your choice.",
+          "The squared terms are ((x + 5)/9)² and ((y − 3)/4)². Set x = −5 + 9 cos t and y = 3 + 4 sin t for 0 ≤ t ≤ 2π. Look for cos² t + sin² t = 1 and a check from (4, 3) to (−5, 7) in the first quarter turn.",
+          "Ask which lengths square to the denominators. For (x − 2)²/25 + (y + 6)²/121 = 1, use x = 2 + 5 cos t and y = −6 + 11 sin t for 0 ≤ t ≤ 2π."
+        ],
+        "APPC.2.1": [
+          "MP8",
+          "A sequence starts at a₁ = 7. Multiply each term by −3 to get the next term. List the first five terms. Find a shortcut for every odd position a₂ₖ₊₁ for integers k ≥ 0. Justify it and check a₇.",
+          "The terms are 7, −21, 63, −189, 567. Each pair of steps multiplies by 9. Thus a₂ₖ₊₁ = 7 × 9ᵏ and a₇ = 5103. Look for the student to explain why k counts pairs of steps.",
+          "Ask which factor repeats after two steps. With b₁ = 5 and ratio −2, find the even terms. They satisfy b₂ₖ = −10 × 4^(k − 1) for k ≥ 1. The sixth term is −160."
+        ]
+      },
       "apPractice": {
         "919": {
           "title": "Construct a tangent branch from the unit circle",
@@ -64419,6 +64654,13 @@
                   (id === "skills" && (c === "All courses" || c === "APPC")
                     ? apWrittenCheck(r)
                     : "") +
+                  (id === "lessons" && db.practiceTasks[r.Lesson]
+                    ? "<dt>Mathematical practice</dt><dd>" +
+                      practiceLink(r.Lesson) +
+                      " · " +
+                      esc(practices[db.practiceTasks[r.Lesson][0]]) +
+                      "</dd>"
+                    : "") +
                   (id === "lessons" && checkpointQuestions[r.Lesson]
                     ? "<dt>Independent work</dt><dd>" + confirmationLink(r.Lesson) + "</dd>"
                     : "") +
@@ -79196,48 +79438,230 @@
         "</a>"
       );
     }
-    function checkpointConfirmation(start) {
-      const lessons = db.lessons.filter((row) => checkpointQuestions[row.Lesson]);
+    const practices = {
+      MP1: "Plan, adapt and check a solution",
+      MP2: "Connect symbols and quantities",
+      MP3: "Justify a claim and check an argument",
+      MP4: "Build and test a mathematical model",
+      MP5: "Choose a tool and check its limits",
+      MP6: "Use precise notation, units and statements",
+      MP7: "Use mathematical structure",
+      MP8: "Find and justify a rule in repeated steps",
+    };
+
+    function practiceLink(id) {
+      const [code] = db.practiceTasks[id];
+      return (
+        '<a target="_blank" rel="noopener noreferrer" href="#mp-' +
+        esc(id) +
+        '">' +
+        code +
+        " · " +
+        esc(id.replace(".", " ")) +
+        "</a>"
+      );
+    }
+
+    function practicePanel() {
+      const form = $("#mp-review form");
+      const list = $("#mp-list");
+      const message = $("#mp-message");
+      const results = { independent: "Independent", help: "With help", partial: "Incomplete" };
+      const periods = ["earlier", "current"];
+      const tasks = db.lessons.filter((row) => db.practiceTasks[row.Lesson]);
+      $("#mp-fields").innerHTML = Object.entries(practices)
+        .map(([code, title]) => {
+          const choices = tasks.filter((row) => db.practiceTasks[row.Lesson][0] === code);
+          const pick = choices
+            .map(
+              ({ Lesson, Topic }) =>
+                '<option value="' +
+                esc(Lesson) +
+                '">' +
+                esc(Lesson.replace(".", " ") + " · " + Topic) +
+                "</option>",
+            )
+            .join("");
+          return (
+            '<div class="advice"><h3>' +
+            code +
+            " · " +
+            title +
+            "</h3><p>Open a question · " +
+            choices.map((row) => practiceLink(row.Lesson)).join(" · ") +
+            '</p><div class="grid series-courses">' +
+            periods
+              .map((period) => {
+                const id = code + "-" + period;
+                const label = code + " " + period;
+                return (
+                  "<div><label>" +
+                  label +
+                  ' task<select id="' +
+                  id +
+                  '"><option value="">No observation</option>' +
+                  pick +
+                  "</select></label> <label>" +
+                  label +
+                  ' result <select id="' +
+                  id +
+                  '-result"><option value="">Select a result</option>' +
+                  Object.entries(results)
+                    .map(([value, text]) => '<option value="' + value + '">' + text + "</option>")
+                    .join("") +
+                  "</select></label></div>"
+                );
+              })
+              .join("") +
+            "</div></div>"
+          );
+        })
+        .join("");
+      const clear = () => {
+        message.textContent = "";
+        list.replaceChildren();
+      };
+      form.onreset = clear;
+      form.oninput = (event) => {
+        clear();
+        const field = event.target;
+        if (field.tagName === "SELECT") {
+          if (!field.id.endsWith("-result")) $("#" + field.id + "-result").value = "";
+          if (field.value && reviewKeyValid(message)) $("#review-key").readOnly = true;
+        }
+      };
+      form.onsubmit = (event) => {
+        event.preventDefault();
+        clear();
+        if (!reviewKeyValid(message)) return;
+        const dates = periods.map((period) => $("#mp-" + period).value);
+        if (!dates.every(validDate) || dates[0] >= dates[1]) {
+          message.textContent = "The earlier date must precede the current date.";
+          return;
+        }
+        const rows = [];
+        for (const [code, title] of Object.entries(practices)) {
+          const samples = [];
+          for (const period of periods) {
+            const id = "#" + code + "-" + period;
+            const task = $(id).value;
+            const result = $(id + "-result").value;
+            if (!!task !== !!result) {
+              message.textContent =
+                "Select both the task and the result for " +
+                code +
+                " in the " +
+                period +
+                " period.";
+              return;
+            }
+            samples.push({ task, result });
+          }
+          const [before, after] = samples;
+          if (!before.task && !after.task) continue;
+          const advice =
+            before.task === after.task
+              ? "The student saw the same question twice. Check a different problem before you judge progress."
+              : after.result === "help"
+                ? "Ask for a new example without help."
+                : after.result === "partial"
+                  ? "Check the missing step. Then give a new problem."
+                  : !after.task
+                    ? "Collect a current example before comparing the work."
+                    : "Check the reasoning again in a different setting.";
+          rows.push(
+            '<article class="panel"><h3>' +
+              code +
+              " · " +
+              title +
+              "</h3>" +
+              samples
+                .map(
+                  ({ task, result }, i) =>
+                    "<p>" +
+                    dates[i] +
+                    " · " +
+                    (task ? practiceLink(task) + " · " + results[result] : "No observation") +
+                    "</p>",
+                )
+                .join("") +
+              "<p>" +
+              advice +
+              "</p></article>",
+          );
+        }
+        if (!rows.length) {
+          message.textContent = "Enter at least one observation.";
+          return;
+        }
+        $("#review-key").readOnly = true;
+        message.textContent =
+          "Compare the methods and the help given. The tasks can differ in difficulty.";
+        list.innerHTML = rows.join("");
+      };
+    }
+
+    function checkpointConfirmation(start, practice = false) {
+      const bank = practice ? db.practiceTasks : checkpointQuestions;
+      const selector = practice ? "mpLesson" : "confirmLesson";
+      const lessons = db.lessons.filter((row) => bank[row.Lesson]);
       main.innerHTML =
-        '<div class="tools"><h2>Independent checkpoint question</h2>' +
+        '<div class="tools"><h2>' +
+        (practice ? "Mathematical practice" : "Independent checkpoint question") +
+        "</h2>" +
         "<p>Give this question without help. After a correction, use it on another day. If the student has seen it, choose a different problem. Check the method before you decide what to review.</p>" +
-        '<label>Lesson<select id="confirmLesson">' +
+        '<label>Lesson<select id="' +
+        selector +
+        '">' +
         lessons
           .map(
             ({ Lesson, Topic }) =>
               '<option value="' +
               esc(Lesson) +
               '">' +
-              esc(Lesson.replace(".", " ") + " · " + Topic) +
+              esc(
+                (practice ? bank[Lesson][0] + " · " : "") +
+                  Lesson.replace(".", " ") +
+                  " · " +
+                  Topic,
+              ) +
               "</option>",
           )
           .join("") +
         "</select></label>" +
         worksheetControls;
-      const picker = $("#confirmLesson");
+      const picker = $("#" + selector);
       const key = $("#showKey");
       bindWorksheetControls(key);
       picker.value = start;
       function draw() {
         const lesson = lessons[picker.selectedIndex];
-        const [prompt, answer] = checkpointQuestions[lesson.Lesson];
+        const [code, prompt, answer, followUp] = practice
+          ? bank[lesson.Lesson]
+          : ["", ...bank[lesson.Lesson]];
         key.setAttribute("aria-pressed", "false");
         key.textContent = "Show teacher key";
         $("#sheet").innerHTML =
           "<h2>" +
           esc(picker.value.replace(".", " ")) +
-          '</h2><article class="panel"><h3>Independent work</h3><p>' +
+          '</h2><article class="panel"><h3>' +
+          (practice ? code + " · " + esc(practices[code]) : "Independent work") +
+          "</h3><p>" +
           esc(prompt) +
           '</p><div class="key" hidden><strong>Teacher key</strong><p>' +
           esc(answer) +
-          "</p><strong>After an error</strong><p>Compare the work with the original checkpoint. Use only a check that matches the missed step. Ask the student to show that step on its own.</p><ul><li>" +
-          checkpointStep(lesson, "General check") +
-          "</li><li>" +
-          checkpointStep(lesson, "Specific check") +
-          "</li></ul></div></article>";
+          "</p><strong>After an error</strong><p>" +
+          (practice
+            ? esc(followUp) + "</p>"
+            : "Compare the work with the original checkpoint. Use only a check that matches the missed step. Ask the student to show that step on its own.</p><ul><li>" +
+              checkpointStep(lesson, "General check") +
+              "</li><li>" +
+              checkpointStep(lesson, "Specific check") +
+              "</li></ul>") +
+          "</div></article>";
       }
       picker.onchange = () => {
-        location.replace("#confirm-" + picker.value);
+        location.replace((practice ? "#mp-" : "#confirm-") + picker.value);
         draw();
       };
       draw();
@@ -80721,7 +81145,10 @@
                 "</p>"
               : "") +
             (!codes.size && !prior.size
-              ? '<p class="small">No Common Core link for these lesson skills. Review the lesson objectives.</p>'
+              ? '<p class="small">No Common Core link for these content skills. Review the lesson objectives.</p>' +
+                (db.practiceTasks[lesson.Lesson]
+                  ? "<p>Check mathematical practice · " + practiceLink(lesson.Lesson) + "</p>"
+                  : "")
               : "") +
             (missed ? nextCheck(lesson, last) : "") +
             (current
@@ -81669,8 +82096,12 @@
           const component = lesson["Component high school codes"];
           if (direct) add("p", "Direct skill links · " + direct);
           if (component) add("p", "Component skill links · " + component);
-          if (!direct && !component)
-            add("p", "No Common Core link for these lesson skills. Check the AP objectives.");
+          if (!direct && !component) {
+            add("p", "No Common Core link for these content skills. Check the AP objectives.");
+            if (db.practiceTasks[lesson.Lesson])
+              add("p", "").innerHTML =
+                "Check mathematical practice · " + practiceLink(lesson.Lesson);
+          }
           const items = document.createElement("ul");
           for (const row of work)
             add(
@@ -82339,6 +82770,25 @@
             </section>
           </details>
         </div>
+        <details id="mp-review">
+          <summary>Compare mathematical practices across courses</summary>
+          <div class="panel">
+            <p>Check the eight Common Core Standards for Mathematical Practice (MP). Each link opens a question and a teacher key in a separate tab. Print the student copy. Use a fresh task if the student has seen the question.</p>
+            <p>For one student, select a work sample for each practice you observed at either review date. Check the method against the key. Choose Independent for a complete explanation without help. Choose With help if the student needed a hint or example to finish. Choose Incomplete if a required step is missing. Leave both fields blank if you have no evidence.</p>
+            <p>These observations describe individual tasks. They do not change grades, content mastery, placement or MAP Growth comparisons. Use Clear student work before changing students.</p>
+            <form autocomplete="off">
+              <div class="grid series-courses">
+                <label>Earlier review date <input type="date" id="mp-earlier"></label>
+                <label>Current review date <input type="date" id="mp-current"></label>
+              </div>
+              <div id="mp-fields"></div>
+              <button class="dark" type="submit">Compare observations</button>
+              <button type="reset">Clear observations</button>
+            </form>
+            <p id="mp-message" role="status"></p>
+            <div id="mp-list"></div>
+          </div>
+        </details>
         <details id="series-review">
           <summary>Compare decisions across courses</summary>
           <div class="panel">
@@ -82510,6 +82960,7 @@
         clear();
       };
       $("#progress").onclick = () => summarize(box.value, "manual");
+      practicePanel();
       seriesReviewPanel();
       checkpointReviewPanel("IM1");
       checkpointReviewPanel("IM2");
@@ -82983,9 +83434,12 @@
     const componentTarget = /^#checks-([1-9]\d*)$/.exec(location.hash)?.[1];
     const confirmation = /^#confirm-(IM[12]\.\d+\.\d+)$/.exec(location.hash)?.[1];
     const lesson = /^#lessons-(IM[123]\.\d+\.\d+)$/.exec(location.hash)?.[1];
+    const mp = location.hash.slice("#mp-".length);
     const objective = location.hash.slice("#objective-".length);
     if (location.hash.startsWith("#objective-") && Object.hasOwn(objectiveQuestions, objective))
       combinedWork(objective);
+    else if (location.hash.startsWith("#mp-") && Object.hasOwn(db.practiceTasks, mp))
+      checkpointConfirmation(mp, true);
     else if (lesson && db.lessons.some((r) => r.Lesson === lesson)) go("lessons", lesson);
     else if (confirmation && Object.hasOwn(checkpointQuestions, confirmation))
       checkpointConfirmation(confirmation);

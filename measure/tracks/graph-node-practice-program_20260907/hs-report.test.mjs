@@ -2211,6 +2211,10 @@ test("review IM2 checkpoints by date without awarding standards or placement", a
   assert.equal(await results.locator("article").count(), 96);
   assert.match(await results.innerText(), /Earlier grades · [^\n]*8\.G\.B\.6/);
   assert.equal(await results.getByText(/No Common Core link/).count(), 1);
+  assert.deepEqual(
+    await results.locator('a[href^="#mp-"]').evaluateAll(links => links.map(a => a.hash.slice(4)).sort()),
+    ["IM2.1.5"],
+  );
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await panel.getByRole("button", {name:"Clear IM2 review"}).click();
   for(const field of [rows,start,end]) assert.equal(await field.inputValue(),"");
@@ -2536,6 +2540,10 @@ test("review IM1 practice without backdating help or giving credit for correctio
   assert.equal(await results.locator("article").count(), 93);
   assert.match(await results.innerText(), /Earlier grades · [^\n]*6\.EE\.A\.1/);
   assert.equal(await results.getByText(/No Common Core link/).count(), 4);
+  assert.deepEqual(
+    await results.locator('a[href^="#mp-"]').evaluateAll(links => links.map(a => a.hash.slice(4)).sort()),
+    ["IM1.10.1", "IM1.12.2", "IM1.12.3", "IM1.13.5"],
+  );
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await panel.getByRole("button", { name: "Clear IM1 review" }).click();
   for (const field of [rows, start, end]) assert.equal(await field.inputValue(), "");
@@ -2645,6 +2653,10 @@ test("review AP Precalculus grades only after the latest grade and the submissio
   assert.equal(await grades.count(), 174);
   assert.equal(new Set((await results.innerText()).match(/APPC-\d\.\d+\.[A-Z]/g)).size, 90);
   assert.equal(await results.getByText(/No Common Core link/).count(), 5);
+  assert.deepEqual(
+    await results.locator('a[href^="#mp-"]').evaluateAll(links => links.map(a => a.hash.slice(4)).sort()),
+    ["APPC.3.13", "APPC.3.14", "APPC.4.1", "APPC.4.4", "APPC.4.7"],
+  );
   const combined = results.locator("article").filter({ hasText: "APPC-2.13.A" });
   assert.match(await combined.innerText(), /Verify the combined evidence before credit/);
   assert.match(await combined.locator('a[href="#prerequisites-905"]').innerText(), /equations/);
@@ -4694,4 +4706,138 @@ test("date each IM1 and IM2 follow-up at the cutoff without changing the checkpo
     }
     assert.equal(await page.locator("#standard-summary").innerText(), "");
   }
+});
+
+test("check all eight mathematical practices in each course without claiming content mastery", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 840 } });
+  const url = new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href;
+  await page.goto(url);
+  await page.getByRole("button", { name: "Lessons", exact: true }).click();
+  await page.fill("#search", "IM1.10.1");
+  const card = page.locator("#list details").first();
+  await card.locator("summary").click();
+  const link = card.locator('a[href="#mp-IM1.10.1"]');
+  assert.equal(await link.count(), 1);
+  assert.match(await link.innerText(), /MP3/);
+  assert.equal(await link.getAttribute("rel"), "noopener noreferrer");
+  const popup = page.waitForEvent("popup");
+  await link.press("Enter");
+  const sheet = await popup;
+  await sheet.waitForLoadState();
+  const picker = sheet.locator("#mpLesson");
+  assert.equal(await picker.inputValue(), "IM1.10.1");
+  const db = JSON.parse(await sheet.locator("#data").textContent());
+  const tasks = await picker.locator("option").evaluateAll(nodes => nodes.map(n => n.value));
+  assert.equal(tasks.length, new Set(tasks).size);
+  const im1 = JSON.parse(readFileSync(new URL("../../../apps/integrated-math-1/curriculum/lesson-practice.json",import.meta.url),"utf8"));
+  const needsPractice = db.lessons.filter(r => r.Lesson !== "APPC.1.15" && !r["Direct high school codes"] && !r["Component high school codes"] &&
+    !r["Skill rows"].split(" | ").filter(Boolean).some(i => db.skills[i-1]["Direct Common Core"] || db.skills[i-1]["Component Common Core"]));
+  assert.equal(needsPractice.length,10);
+  for (const row of needsPractice) assert.ok(tasks.includes(row.Lesson),row.Lesson);
+  for (const [slug,task] of Object.entries(im1)) if (task.mathematicalPractice)
+    assert.ok(tasks.includes("IM1."+slug.match(/\d+/g).join(".")));
+  const seen = new Set(), prompts = new Set(), answers = new Set(), checks = new Set();
+  for (const id of tasks) {
+    const lesson = db.lessons.find(r => r.Lesson === id);
+    assert.ok(lesson && id !== "APPC.1.15");
+    const [course,unit,number] = id.split(".");
+    await picker.selectOption(id);
+    const code = (await sheet.locator("#sheet h3").innerText()).match(/^MP[1-8]\b/)?.[0];
+    assert.ok(code);
+    if (course==="IM1") {
+      const item = im1["module-"+unit+"-lesson-"+number];
+      if(item.mathematicalPractice) assert.ok(item.mathematicalPractice.startsWith(code+"."));
+      assert.notEqual(await sheet.locator("#sheet article > p").innerText(),item.paper.prompt);
+    }
+    if (id==="IM2.1.5") assert.equal(code,"MP3");
+    seen.add(course+code);
+    assert.equal(new URL(sheet.url()).hash,"#mp-"+id);
+    assert.equal(await sheet.locator(".key").isVisible(),false);
+    const prompt = await sheet.locator("#sheet article > p").innerText();
+    assert.ok(prompt.length>55);
+    prompts.add(prompt);
+    await sheet.locator("#showKey").click();
+    const [answer,check] = await sheet.locator(".key p").allInnerTexts();
+    assert.ok(answer.length>40 && check.length>30);
+    answers.add(answer);
+    checks.add(check);
+    assert.ok(await sheet.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await sheet.emulateMedia({media:"print"});
+    assert.equal(await sheet.locator(".key").isVisible(),false);
+    assert.equal(await sheet.locator(".tools").isVisible(),false);
+    assert.equal(await sheet.locator("#sheet article > p").isVisible(),true);
+    await sheet.emulateMedia({media:"screen"});
+  }
+  assert.equal(seen.size,32);
+  for (const set of [prompts,answers,checks]) assert.equal(set.size,tasks.length);
+  await sheet.goto(url.split("#")[0]+"?test#mp-APPC.1.15");
+  assert.equal(await sheet.locator("#sheet").count(),0);
+});
+
+test("compare dated practice observations without assigning credit or transferring a student record", async (t) => {
+  const browser = await chromium.launch({channel:"chrome"});
+  t.after(() => browser.close());
+  const page = await browser.newPage({viewport:{width:390,height:850}});
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html",import.meta.url).href);
+  await page.getByRole("button",{name:"Student progress",exact:true}).click();
+  const panel = page.locator("#mp-review");
+  assert.equal(await panel.count(),1);
+  await panel.locator("summary").click();
+  const summary = page.locator("#mp-list");
+  const message = page.locator("#mp-message");
+  const submit = () => panel.locator('button[type="submit"]').click();
+  const date = (when,value) => page.fill("#mp-"+when,value);
+  const key = page.locator("#review-key");
+  await key.fill("Review_314");
+  await date("earlier","2026-12-01");
+  await date("current","2026-12-01");
+  await submit();
+  assert.match(await message.innerText(),/earlier date/);
+  await date("current","2026-12-15");
+  await submit();
+  assert.match(await message.innerText(),/at least one/);
+  const choose = (code,when,id) => page.selectOption("#"+code+"-"+when,id);
+  const rate = (code,when,status) => page.selectOption("#"+code+"-"+when+"-result",status);
+  await choose("MP3","earlier","IM1.12.3");
+  await submit();
+  assert.match(await message.innerText(),/MP3/);
+  await rate("MP3","earlier","help");
+  await choose("MP3","current","IM2.1.5");
+  await rate("MP3","current","independent");
+  await choose("MP7","earlier","IM1.13.5");
+  await rate("MP7","earlier","partial");
+  const ap = await page.locator('#MP1-current option[value^="APPC."]').first().getAttribute("value");
+  await choose("MP1","current",ap);
+  await rate("MP1","current","help");
+  await submit();
+  assert.equal(await key.evaluate(n => n.readOnly),true);
+  const text = await summary.innerText();
+  assert.match(text,/MP3.*2026-12-01.*IM1 12.3.*With help.*2026-12-15.*IM2 1.5.*Independent/s);
+  assert.match(text,/MP7.*Incomplete.*No observation/s);
+  assert.match(text,/MP1.*No observation.*APPC.*With help/s);
+  assert.doesNotMatch(text,/Review_314|mastered|%|failed/i);
+  assert.equal(await summary.locator('a[href="#mp-IM2.1.5"]').count(),1);
+  assert.equal(await page.inputValue("#standard-results"),"");
+  assert.equal(await page.inputValue("#manual-export"),"");
+  assert.equal(await page.innerText("#standard-summary"),"");
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await choose("MP3","current","IM1.12.3");
+  assert.equal(await summary.innerText(),"");
+  assert.equal(await page.inputValue("#MP3-current-result"),"");
+  await rate("MP3","current","independent");
+  await submit();
+  assert.match(await summary.innerText(),/same question/i);
+  await date("current","2026-12-16");
+  assert.equal(await summary.innerText(),"");
+  await panel.locator('button[type="reset"]').click();
+  assert.equal(await page.inputValue("#MP3-earlier"),"");
+  await page.fill("#standard-results","MP3 D M");
+  await page.click("#progress");
+  assert.match(await page.innerText("#standard-summary"),/Check row 1/);
+  await choose("MP7","earlier","IM1.13.5");
+  await page.click("#clear-student");
+  assert.equal(await page.inputValue("#MP7-earlier"),"");
+  assert.equal(await key.inputValue(),"");
 });
