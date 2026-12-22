@@ -44,6 +44,17 @@ Use the [combined objective worksheets](#independent-work-for-combined-objective
 
 **Grading in January.** The server scores supported answers. Teachers use rubrics for work that requires judgment. The [artificial intelligence (AI) grading plan](../../archive/openrouter-sdk-ai-layer_20261114/spec.md#follow-up-work) requires a later evaluation with real work that teachers have scored. No AI score changes student mastery in these four courses.
 
+### Review of follow-up questions on 22 December
+
+Three reviewers checked the mathematics in all 142 fresh questions. Each question had one correct choice. We revised 13 follow-up questions and one earlier step. Each follow-up now has a different answer from both the opening problem and the problem on return.
+
+- **Integrated Math 1.** In Lesson 9.7, check the denominator. Team A has more returning players. Team B has the higher return rate, 80% compared with 75%. In Lessons 14.3, 14.5 and 14.6, check the named angles or sides and the reason. Read the student's proof before you award credit. A selected answer shows only one part of the proof.
+- **Integrated Math 2.** In Lesson 4.6, check which leg is adjacent to the angle. Use tangent to find the opposite leg. In Lesson 9.9, ask why division by a negative number reverses the inequality. In Lesson 11.2, check the linear equation after the quadratic terms cancel.
+- **Integrated Math 3.** In Lesson 1.1, the graph readings give about −6 liters per minute. The exact readings give −6.56 liters per minute. Rounding the exact result gives −7. Ask which readings the student used. In Lesson 8.1, check the sampling method and the wording separately.
+- **AP Precalculus.** In Topic 1.3, ask for the second differences or the average rates that justify the answer. In Topic 1.4, check the rates from the four points. In Topic 3.3, ask the student to draw the altitude before using the side lengths.
+
+**Local verification.** Signed-in students tried all 142 questions in the built courses. The first AP run reached the local database time limit while other checks ran. All 33 AP questions passed on a separate run. Verify school capacity before class use. The full IM1 and IM2 test suites and the selected IM3 and AP suites passed 1,780 tests. These changes leave grades and graph decisions unchanged.
+
 ### Fresh questions after an error on return on 22 December
 
 In **Optional practice**, give the student the target problem first. No earlier course record is necessary. A student can also request the earlier step. A correct answer to the second target problem ends the check.
