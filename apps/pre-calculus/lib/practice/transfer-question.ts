@@ -14,7 +14,20 @@ export type TransferQuestion = {
   }[];
 };
 
+export type SharedStep = {
+  title: string;
+  earlierLesson: string;
+  responses: {
+    stage: "step" | "retry" | "returnTask";
+    prompt: string;
+    choice: string;
+    correct: boolean;
+  }[];
+};
+
 export type TransferResult = {
+  submissionId?: string;
+  sharedSteps?: SharedStep[];
   missed: string[];
   score: number;
   maxScore: number;
@@ -36,6 +49,7 @@ export type TransferTask = Pick<
 
 export type TransferReview = Pick<TransferQuestion, "points" | "curve" | "semiLog" | "wave"> & {
   row: number;
+  sharedSteps?: SharedStep[];
   missed: string[];
   title: string;
   prompt: string;

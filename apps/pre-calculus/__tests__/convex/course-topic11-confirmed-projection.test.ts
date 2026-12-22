@@ -32,8 +32,24 @@ function context(evidence: Record<string, unknown> = {}, submission: Record<stri
   };
   const tables: Record<string, Array<Record<string, unknown> & { _id: string }>> = {
     profiles: [
-      { _id: "teacher", role: "teacher" },
-      { _id: "student", role: "student", username: "student", displayName: "Student" },
+      { _id: "teacher", role: "teacher", username: "teacher", organizationId: "org" },
+      {
+        _id: "student",
+        role: "student",
+        username: "student",
+        displayName: "Student",
+        organizationId: "org",
+      },
+    ],
+    auth_credentials: [
+      {
+        _id: "credential",
+        profileId: "teacher",
+        role: "teacher",
+        username: "teacher",
+        organizationId: "org",
+        isActive: true,
+      },
     ],
     classes: [{ _id: "class", teacherId: "teacher", archived: false }],
     class_enrollments: [

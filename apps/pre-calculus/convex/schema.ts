@@ -5,6 +5,19 @@ export const rationalReview = v.optional(
   v.union(v.literal("restrictions"), v.literal("cancellation"), v.literal("zeros")),
 );
 
+export const sharedStep = v.object({
+  title: v.string(),
+  earlierLesson: v.string(),
+  responses: v.array(
+    v.object({
+      stage: v.union(v.literal("step"), v.literal("retry"), v.literal("returnTask")),
+      prompt: v.string(),
+      choice: v.string(),
+      correct: v.boolean(),
+    }),
+  ),
+});
+
 export default defineSchema({
   organizations: defineTable({
     name: v.string(),
@@ -277,6 +290,7 @@ export default defineSchema({
     activityId: v.id("activities"),
     stableActivityId: v.optional(v.string()),
     submissionData: v.any(),
+    sharedSteps: v.optional(v.array(sharedStep)),
     masteryContractVersion: v.optional(v.string()),
     createIdempotencyKey: v.optional(v.string()),
     attemptOrdinal: v.optional(v.number()),

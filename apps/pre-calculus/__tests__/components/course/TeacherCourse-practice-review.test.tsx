@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import { TeacherCourse, type TeacherData } from "@/components/course/TeacherCourse";
+import { recoveryChecks } from "@/lib/practice/transfer-recovery";
 import { lessonChecks } from "@/lib/lesson-checks";
 import {
   PRECALCULUS_PILOT_NODE_ID,
@@ -407,7 +408,10 @@ it("isolates the second problem family and gives teachers the exact missed step"
   };
   show([submission]);
   expect(screen.getByText(/Rates over unequal intervals/)).toBeTruthy();
-  expect(screen.getByText(/Review your steps/)).toBeTruthy();
+  expect(screen.getByText(/Review your steps/)).toHaveTextContent(/can share/);
+  expect(screen.getByText(/Unshared answers stay private/)).toBeVisible();
+  expect(screen.queryByText(/Shared steps ·/)).toBeNull();
+  expect(screen.queryByText(/gradebook does not save/)).toBeNull();
   const earlier = screen.getByText(/Check one possible earlier step/).closest("details")!;
   fireEvent.click(earlier.querySelector("summary")!);
   expect(within(earlier).getAllByText("Answer")).toHaveLength(3);
@@ -455,6 +459,68 @@ it("keeps earlier transfer answers but suggests help only for a learner's latest
   expect(help).toHaveLength(1);
   expect(help[0]).toHaveTextContent("Use signed displacement for average velocity");
   expect(help[0].closest("li")).toHaveTextContent("Cart motion · Attempt 2");
+});
+
+it("keeps shared answers on the original attempt after a successful return and correction", () => {
+  const first = cart(1, 10, ["speed"]);
+  const [check] = recoveryChecks(860, ["speed"]);
+  first.transferReview!.sharedSteps = [
+    {
+      title: check.title,
+      earlierLesson: check.earlierLesson,
+      responses: [
+        { stage: "step", prompt: check.step.prompt, choice: "|3 − 0|", correct: false },
+        { stage: "retry", prompt: check.retry.prompt, choice: "1 m/s", correct: false },
+        { stage: "returnTask", prompt: check.returnTask.prompt, choice: "4 m/s", correct: true },
+      ],
+    },
+  ];
+  show([cart(2, 20, []), first], [cart(1, 11, ["speed"]), cart(2, 21, [])]);
+  const shared = screen.getByText("Shared steps · " + check.title);
+  const original = shared.closest("li")!;
+  expect(original).toHaveTextContent("Cart motion · Attempt 1 · 2/3");
+  expect(original).not.toHaveTextContent("Attempt 2");
+  expect(screen.queryByText(/Check one possible earlier step/)).toBeNull();
+  const panel = shared.closest("details")!;
+  expect(panel).not.toHaveAttribute("open");
+  fireEvent.click(shared);
+  expect(panel).toHaveTextContent(check.earlierLesson);
+  expect(panel).toHaveTextContent("Both earlier answers were incorrect.");
+  const answers = within(panel).getAllByRole("listitem");
+  expect(answers).toHaveLength(3);
+  for (const [i, label, q, answer] of [
+    [0, "First answer", check.step, "|3 − 0| · Incorrect"],
+    [1, "Retry", check.retry, "1 m/s · Incorrect"],
+    [2, "Return problem", check.returnTask, "4 m/s · Correct"],
+  ] as const) {
+    expect(answers[i]).toHaveTextContent(label);
+    expect(answers[i]).toHaveTextContent(q.prompt);
+    expect(answers[i]).toHaveTextContent(answer);
+  }
+  expect(panel).not.toHaveTextContent(/mastered|credit awarded/i);
+});
+
+it("separates a shared step from a current suggestion without inventing a retry", () => {
+  const first = cart(1, 10, ["speed", "velocity"]);
+  const [check] = recoveryChecks(860, ["speed"]);
+  first.transferReview!.sharedSteps = [
+    {
+      title: check.title,
+      earlierLesson: check.earlierLesson,
+      responses: [
+        { stage: "step", prompt: check.step.prompt, choice: check.step.answer, correct: true },
+        { stage: "returnTask", prompt: check.returnTask.prompt, choice: "2 m/s", correct: false },
+      ],
+    },
+  ];
+  show([first]);
+  expect(screen.getAllByText(/Check one possible earlier step/)).toHaveLength(2);
+  const shared = screen.getByText("Shared steps · " + check.title);
+  fireEvent.click(shared);
+  const panel = shared.closest("details")!;
+  expect(panel).not.toHaveTextContent(/Both earlier answers|Retry|average velocity/);
+  expect(panel).toHaveTextContent("2 m/s · Incorrect");
+  expect(screen.getAllByText(/Shared steps ·/)).toHaveLength(1);
 });
 
 it("does not reuse old transfer advice after a conflicting, invalid or unreadable attempt", () => {

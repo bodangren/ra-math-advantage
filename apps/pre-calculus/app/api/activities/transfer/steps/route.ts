@@ -1,0 +1,31 @@
+import { z } from "zod";
+import { requireStudentRequestClaims } from "@/lib/auth/server";
+import { fetchInternalMutation, internal } from "@/lib/convex/server";
+
+const label = z.string().max(128).regex(/\S/);
+const step = z.strictObject({ prompt: z.string().max(512).regex(/\S/), choice: label });
+const check = z.strictObject({
+  row: z.int().positive(),
+  attempt: z.int().positive(),
+  submissionId: label,
+  title: label,
+  responses: z.array(step).min(2).max(3),
+});
+
+export async function POST(request: Request) {
+  try {
+    const claims = await requireStudentRequestClaims(request);
+    if (claims instanceof Response) return claims;
+    const type = request.headers.get("content-type")?.split(";", 1)[0]?.trim().toLowerCase();
+    if (type !== "application/json") return Response.json(null, { status: 400 });
+    const body = check.safeParse(await request.json().catch(() => null));
+    if (!body.success) return Response.json(null, { status: 400 });
+    const result = await fetchInternalMutation(internal.course.shareTransferSteps, {
+      learnerId: claims.sub,
+      ...body.data,
+    });
+    return Response.json(result, { status: result ? 200 : 409 });
+  } catch {
+    return Response.json(null, { status: 503 });
+  }
+}

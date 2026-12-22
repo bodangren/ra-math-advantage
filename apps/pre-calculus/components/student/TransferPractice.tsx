@@ -8,8 +8,85 @@ import { numericAnswer } from "@math-platform/practice-core";
 import { type ReactNode, useState, useEffect, useRef, type FormEvent } from "react";
 import type { TransferResult, TransferTask } from "@/lib/practice/transfer-question";
 
+function ShareSteps({
+  busy,
+  start,
+  finish,
+  ...data
+}: {
+  busy: boolean;
+  start: () => boolean;
+  finish: () => void;
+  row: number;
+  submissionId: string;
+  attempt: number;
+  title: string;
+  responses: { prompt: string; choice: string }[];
+}) {
+  const [state, setState] = useState<"ready" | "saving" | "shared" | "changed" | "error">("ready");
+
+  async function share() {
+    if (!start()) return;
+    setState("saving");
+    try {
+      const res = await fetch("/api/activities/transfer/steps", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      if (res.status === 409) {
+        setState("changed");
+        return;
+      }
+      if (!res.ok || (await res.json())?.title !== data.title) throw Error();
+      setState("shared");
+    } catch {
+      setState("error");
+    } finally {
+      finish();
+    }
+  }
+
+  if (state === "shared") return <p role="status">You shared these steps.</p>;
+  if (state === "changed")
+    return (
+      <p role="alert">
+        The attempt or the saved steps changed. Reload the page to see the current result.
+      </p>
+    );
+  return (
+    <div className="mt-3 space-y-2">
+      <p>
+        Teachers who can view this attempt will see the answers above if you share them. Sharing
+        saves these answers with attempt {data.attempt}. It does not change your score.
+      </p>
+      <button
+        type="button"
+        className="min-h-11 rounded-md border px-4 py-2 font-semibold"
+        disabled={busy}
+        onClick={share}
+      >
+        {state === "saving" ? "Sharing…" : "Share these steps"}
+      </button>
+      {state === "error" && <p role="alert">The server did not confirm sharing. Try again.</p>}
+    </div>
+  );
+}
+
 export function TransferPractice({ task, children }: { task: TransferTask; children?: ReactNode }) {
-  const [saving, setSaving] = useState(false);
+  const [pending, setPending] = useState<"share" | "submit" | null>(null);
+  // The form and the review can both receive an event before React disables the controls.
+  const busy = useRef(false);
+  function start(action: "share" | "submit") {
+    if (busy.current) return false;
+    busy.current = true;
+    setPending(action);
+    return true;
+  }
+  function finish() {
+    busy.current = false;
+    setPending(null);
+  }
   const [result, setResult] = useState<TransferResult | null>(null);
   const [error, setError] = useState("");
   const status = useRef<HTMLDivElement>(null);
@@ -22,7 +99,7 @@ export function TransferPractice({ task, children }: { task: TransferTask; child
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (saving || result) return;
+    if (busy.current || result) return;
     const answers = Object.fromEntries(new FormData(e.currentTarget));
     const invalid = task.parts.find(
       ({ choices, id }) => !choices && numericAnswer(String(answers[id])) === undefined,
@@ -33,7 +110,7 @@ export function TransferPractice({ task, children }: { task: TransferTask; child
       if (field instanceof HTMLInputElement) field.focus();
       return;
     }
-    setSaving(true);
+    start("submit");
     setError("");
     try {
       const res = await fetch("/api/activities/transfer/submissions", {
@@ -52,12 +129,15 @@ export function TransferPractice({ task, children }: { task: TransferTask; child
     } catch {
       setError("The server did not confirm your score. Submit the same answers again.");
     } finally {
-      setSaving(false);
+      finish();
     }
   }
   return (
     <section className="mt-5 space-y-4">
-      <p>Practice only. Your teacher can see your answers. This score gives no mastery credit.</p>
+      <p>
+        Practice only. Your teacher can see your submitted answers. This score gives no mastery
+        credit.
+      </p>
       {latest && (
         <section className="rounded-lg border p-4 space-y-3">
           <div role="status" ref={status} tabIndex={-1}>
@@ -71,12 +151,59 @@ export function TransferPractice({ task, children }: { task: TransferTask; child
               <h3>Earlier steps to check</h3>
               <p>
                 Open a check for a part you missed. If you can do that step, try the new problem.
-                Only you can see these step answers until you show them to your teacher. These
-                checks do not change your score.
+                Only you can see these step answers unless you share them. These checks do not
+                change your score.
               </p>
+              {latest.sharedSteps?.map((step) => (
+                <details
+                  key={step.title}
+                  className="my-3 rounded-lg border p-4 [overflow-wrap:anywhere]"
+                >
+                  <summary className="cursor-pointer py-1 font-semibold">
+                    Shared steps · {step.title}
+                  </summary>
+                  <p>
+                    {step.earlierLesson} · Attempt {latest.attempt}
+                  </p>
+                  <ol className="list-decimal space-y-2 pl-5">
+                    {step.responses.map((item) => (
+                      <li key={item.stage}>
+                        <p>
+                          {item.stage === "step"
+                            ? "First answer"
+                            : item.stage === "retry"
+                              ? "Retry"
+                              : "New problem"}
+                        </p>
+                        <p>{item.prompt}</p>
+                        <p>
+                          You chose {item.choice} · {item.correct ? "Correct" : "Incorrect"}
+                        </p>
+                      </li>
+                    ))}
+                  </ol>
+                </details>
+              ))}
               {checks.map((check, index) => (
                 <LessonCheckPanel
-                  key={latest.attempt + "-" + check.title}
+                  key={(latest.submissionId ?? latest.attempt) + "-" + check.title}
+                  renderShare={
+                    latest.submissionId &&
+                    !latest.sharedSteps?.some((step) => step.title === check.title)
+                      ? (responses) => (
+                          <ShareSteps
+                            busy={!!pending}
+                            start={() => start("share")}
+                            finish={finish}
+                            row={task.row}
+                            attempt={latest.attempt}
+                            submissionId={latest.submissionId!}
+                            title={check.title}
+                            responses={responses}
+                          />
+                        )
+                      : undefined
+                  }
                   check={check}
                   number={index + 1}
                   returnId="skill-check"
@@ -110,7 +237,7 @@ export function TransferPractice({ task, children }: { task: TransferTask; child
         </p>
       )}
       <form className="space-y-5" onSubmit={submit}>
-        <fieldset disabled={saving || !!result} className="min-w-0 space-y-5">
+        <fieldset disabled={pending === "submit" || !!result} className="min-w-0 space-y-5">
           {task.parts.map(({ id, label, choices }) =>
             choices ? (
               <fieldset className="min-w-0" key={id}>
@@ -136,8 +263,8 @@ export function TransferPractice({ task, children }: { task: TransferTask; child
             ),
           )}
           {!result && (
-            <button className="btn-primary" type="submit">
-              {saving ? "Checking…" : "Check my work"}
+            <button className="btn-primary" type="submit" disabled={!!pending}>
+              {pending === "submit" ? "Checking…" : "Check my work"}
             </button>
           )}
         </fieldset>

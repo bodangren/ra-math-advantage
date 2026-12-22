@@ -255,6 +255,37 @@ function PracticeReview({ check }: { check: Omit<LessonCheck, "entry"> }) {
   );
 }
 
+const sharedLabels = { step: "First answer", retry: "Retry", returnTask: "Return problem" };
+
+export function SharedStepReview({ steps }: { steps: TransferReview["sharedSteps"] }) {
+  return steps?.map(({ title, earlierLesson, responses }) => (
+    <details
+      key={title}
+      className="rounded-panel border border-subtle p-3 [overflow-wrap:anywhere]"
+    >
+      <summary className="cursor-pointer py-2 font-semibold">Shared steps · {title}</summary>
+      <p>{earlierLesson}</p>
+      {responses.some((r) => r.stage === "step" && !r.correct) &&
+        responses.some((r) => r.stage === "retry" && !r.correct) && (
+          <p className="mt-2 font-semibold">
+            Check this step with the student. Both earlier answers were incorrect.
+          </p>
+        )}
+      <ol className="mt-2 space-y-3">
+        {responses.map(({ stage, prompt, choice, correct }) => (
+          <li key={stage}>
+            <strong>{sharedLabels[stage]}</strong>
+            <p>{prompt}</p>
+            <p>
+              Student answer · {choice} · {correct ? "Correct" : "Incorrect"}
+            </p>
+          </li>
+        ))}
+      </ol>
+    </details>
+  ));
+}
+
 type PracticeAttempt = Student["submissions"][number];
 
 function latestScoredAttempt(attempts: PracticeAttempt[], max: number) {
@@ -368,12 +399,12 @@ function PracticeResults({ student }: { student: Student }) {
                 ))}
               </ul>
               <p className="whitespace-pre-line">{s.feedback}</p>
+              <SharedStepReview steps={transfer.sharedSteps} />
               {currentTransferMiss(s, submissions) && (
                 <>
                   <p>
-                    Ask the student to open Review your steps after the last question in each check.
-                    Compare the first answer with any retry before the student leaves the page. The
-                    gradebook does not save these steps.
+                    The student can share a completed check from Review your steps. Unshared answers
+                    stay private. Compare the first answer with any retry.
                   </p>
                   {recoveryChecks(transfer.row, transfer.missed).map((check) => (
                     <PracticeReview key={check.title} check={check} />

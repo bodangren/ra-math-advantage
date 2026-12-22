@@ -1,3 +1,4 @@
+import { recoveryChecks } from "@/lib/practice/transfer-recovery";
 import graphs from "@/curriculum/skill-checks/graphs.json";
 import zeros from "@/curriculum/skill-checks/zeros.json";
 import tails from "@/curriculum/skill-checks/tails.json";
@@ -6,6 +7,8 @@ import { practiceSubmissionEnvelopeSchema } from "@math-platform/practice-core";
 import { seedTransferPractice } from "@/convex/seed";
 import {
   getTransferPractice,
+  shareTransferSteps,
+  recordCompetency,
   submitTransferPractice,
   getTeacherData,
   getTeacherPractice,
@@ -632,4 +635,238 @@ it("reuses the published coordinate practice in Topic 3.13 without a second reco
   earlier.status = "published";
   rows.activities!.find((a) => a.props?.row === 912)!.approval = { status: "rejected" };
   expect((await open()).transferChecks).toEqual([]);
+});
+
+async function missedTransfer() {
+  const f = setup();
+  await f.seed();
+  const row = 874;
+  const answers = Object.fromEntries(
+    transferTask(row, 1).parts.map((p) => [p.id, String(p.answer)]),
+  );
+  const result = await f.submit(row, 1, { ...answers, degree: "100", left: "0" });
+  const [first, second] = recoveryChecks(row, result.missed);
+  const bad = first.step.choices.find((c) => c !== first.step.answer)!;
+  const responses = [first.step, first.retry, first.returnTask].map((q, i) => ({
+    prompt: q.prompt,
+    choice: i === 0 ? bad : q.answer,
+  }));
+  const data = {
+    learnerId: "student",
+    attempt: 1,
+    row,
+    submissionId: result.submissionId,
+    title: first.title,
+    responses,
+  };
+  const share = (patch: object = {}) => f.run(shareTransferSteps, { ...data, ...patch });
+  const teacher = () => f.run(getTeacherData, { teacherId: "teacher" });
+  return { ...f, share, teacher, first, second, data, result };
+}
+it("keeps a shared earlier step with its original attempt and leaves the score and export intact", async () => {
+  const { share, history, teacher, read, rows, result, submit, first, second, data } =
+    await missedTransfer();
+  const before = await history();
+  const original = structuredClone(rows.activity_submissions![0]);
+  expect(result.submissionId).toBe(original._id);
+  expect(result.sharedSteps).toBeUndefined();
+  const expected = {
+    title: first.title,
+    earlierLesson: first.earlierLesson,
+    responses: data.responses.map((r, i) => ({
+      ...r,
+      stage: ["step", "retry", "returnTask"][i],
+      correct: i > 0,
+    })),
+  };
+  expect(await share()).toEqual(expected);
+  expect(await share()).toEqual(expected);
+  expect(
+    await share({
+      responses: [first.step, first.returnTask].map((q) => ({
+        prompt: q.prompt,
+        choice: q.answer,
+      })),
+    }),
+  ).toBeNull();
+  expect((await read(874)).last).toEqual({ ...result, sharedSteps: [expected] });
+  const more = await share({
+    title: second.title,
+    responses: [second.step, second.returnTask].map((q) => ({
+      prompt: q.prompt,
+      choice: q.answer,
+    })),
+  });
+  expect(more.responses.map((r: { stage: string }) => r.stage)).toEqual(["step", "returnTask"]);
+  expect(rows.activity_submissions).toEqual([{ ...original, sharedSteps: [expected, more] }]);
+  expect(await history()).toEqual({
+    ...before,
+    page: [{ ...before.page[0], sharedSteps: [expected, more] }],
+  });
+  const next = Object.fromEntries(transferTask(874, 2).parts.map((p) => [p.id, String(p.answer)]));
+  await submit(874, 2, next);
+  expect(await share()).toBeNull();
+  expect((await read(874)).last.sharedSteps).toBeUndefined();
+  const [newer, older] = (await teacher()).students[0].submissions;
+  expect(newer.transferReview.sharedSteps).toBeUndefined();
+  expect(older.transferReview.sharedSteps).toEqual([expected, more]);
+  expect(older.sharedSteps).toBeUndefined();
+  expect(rows.learning_evidence).toEqual([]);
+  expect(rows.srs_cards).toEqual([]);
+});
+it("rejects missing, substituted or out of sequence answers, stale attempts and invalid scores", async () => {
+  const { share, rows, data, first, second } = await missedTransfer();
+  const [step, retry, last] = data.responses;
+  const correct = { ...step, choice: first.step.answer };
+  for (const patch of [
+    { submissionId: "another" },
+    { row: 875 },
+    { attempt: 2 },
+    { learnerId: "teacher" },
+    { title: "Other" },
+    { title: second.title },
+    { responses: [] },
+    { responses: [step, last] },
+    { responses: [correct, retry, last] },
+    { responses: [step, last, retry] },
+    { responses: [step, retry, last, last] },
+    { responses: [{ ...step, choice: "Not a choice" }, retry, last] },
+    { responses: [correct, { ...last, prompt: "different problem" }] },
+  ])
+    expect(await share(patch)).toBeNull();
+  const saved = rows.activity_submissions![0]!;
+  saved.score++;
+  expect(await share()).toBeNull();
+  saved.score--;
+  rows.auth_credentials![1]!.isActive = false;
+  expect(await share()).toBeNull();
+  rows.auth_credentials![1]!.isActive = true;
+  rows.lesson_versions!.forEach((v) => (v.status = "draft"));
+  expect(await share()).toBeNull();
+  expect(saved.sharedSteps).toBeUndefined();
+});
+it("keeps an unsuccessful retry and limits the review to an active teacher in the student's school", async () => {
+  const { share, teacher, rows, first } = await missedTransfer();
+  const responses = [first.step, first.retry, first.returnTask].map((q) => ({
+    prompt: q.prompt,
+    choice: q.choices.find((c) => c !== q.answer)!,
+  }));
+  expect(
+    (await share({ responses })).responses.map((r: { correct: boolean }) => r.correct),
+  ).toEqual([false, false, false]);
+  rows.auth_credentials![0]!.isActive = false;
+  await expect(teacher()).rejects.toThrow("Forbidden");
+  rows.auth_credentials![0]!.isActive = true;
+  rows.profiles![1]!.organizationId = "other";
+  expect((await teacher()).students).toEqual([]);
+  rows.profiles![1]!.organizationId = "org";
+  rows.class_enrollments![0]!.status = "inactive";
+  expect((await teacher()).students).toEqual([]);
+});
+
+it("matches shared answers to each missed operation across the entire AP course", async () => {
+  const { seed, rows, submit, read, run } = setup();
+  await seed();
+  let total = 0;
+  const skills = rows.activities!.filter((a) => a.componentKey === "precalculus-transfer");
+  expect(skills).toHaveLength(112);
+  for (const {
+    props: { row },
+  } of skills) {
+    const { parts } = transferTask(row, 1);
+    const wrong = Object.fromEntries(
+      parts.map((p) => [p.id, p.choices?.find((c) => c !== p.answer) ?? "9999999"]),
+    );
+    const result = await submit(row, 1, wrong);
+    expect(result.score, String(row)).toBe(0);
+    const checks = recoveryChecks(row, result.missed);
+    for (const check of checks) {
+      const responses = [check.step, check.retry, check.returnTask].map((q, i) => ({
+        prompt: q.prompt,
+        choice: i === 0 ? q.choices.find((c) => c !== q.answer)! : q.answer,
+      }));
+      const step = await run(shareTransferSteps, {
+        row,
+        attempt: 1,
+        learnerId: "student",
+        submissionId: result.submissionId,
+        title: check.title,
+        responses,
+      });
+      expect(
+        step?.responses.map((r: { correct: boolean }) => r.correct),
+        check.title,
+      ).toEqual([false, true, true]);
+      total++;
+    }
+    const task = await read(row);
+    expect(task.last.sharedSteps.map((r: { title: string }) => r.title)).toEqual(
+      checks.map((c) => c.title),
+    );
+  }
+  expect(total).toBe(446);
+  expect(rows.activity_submissions).toHaveLength(112);
+  expect(rows.learning_evidence).toEqual([]);
+  expect(rows.srs_cards).toEqual([]);
+});
+
+it("keeps shared checks in teacher history beyond the latest 100 submissions", async () => {
+  const { share, rows, teacher, history } = await missedTransfer();
+  const shared = await share();
+  for (let i = 0; i < 100; i++)
+    rows.activity_submissions!.push({
+      _id: "older" + i,
+      userId: "student",
+      stableActivityId: "other",
+    });
+  expect(
+    (await teacher()).students[0].submissions.every(
+      (s: { transferReview?: unknown }) => !s.transferReview,
+    ),
+  ).toBe(true);
+  const first = await history(null, 50);
+  const second = await history(first.continueCursor, 50);
+  const last = await history(second.continueCursor, 50);
+  expect([first.page, second.page]).toEqual([[], []]);
+  expect(last.page).toMatchObject([{ attempt: 1, row: 874, sharedSteps: [shared] }]);
+  rows.class_enrollments![0]!.status = "inactive";
+  await expect(history(second.continueCursor, 50)).rejects.toThrow("Forbidden");
+});
+
+it("keeps other students visible when a former class member has moved schools", async () => {
+  const { rows, teacher, share, history, run } = await missedTransfer();
+  rows.profiles!.push({
+    _id: "current",
+    organizationId: "org",
+    username: "current",
+    role: "student",
+  });
+  rows.class_enrollments!.push({
+    _id: "other",
+    classId: "class",
+    studentId: "current",
+    status: "active",
+  });
+  await share();
+  rows.competency_standards = [{ _id: "standard", isActive: true }];
+  const record = () =>
+    run(recordCompetency, {
+      teacherId: "teacher",
+      studentId: "student",
+      standardId: "standard",
+      masteryLevel: 2,
+    });
+  expect(rows.student_competency ?? []).toEqual([]);
+  await record();
+  expect(rows.student_competency).toHaveLength(1);
+  rows.profiles![1]!.organizationId = "new-school";
+  await expect(record()).rejects.toThrow("Forbidden");
+  const view = await teacher();
+  expect(view.students.map((s: { id: string }) => s.id)).toEqual(["current"]);
+  expect(view.enrollments.map((e: { studentId: string }) => e.studentId)).toEqual(["current"]);
+  await expect(history()).rejects.toThrow("Forbidden");
+  rows.activity_submissions!.length = 0;
+  expect((await teacher()).students).toHaveLength(1);
+  rows.auth_credentials![0]!.isActive = false;
+  await expect(teacher()).rejects.toThrow("Forbidden");
 });

@@ -1,4 +1,6 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { recoveryChecks } from "@/lib/practice/transfer-recovery";
 import { afterEach, expect, it, vi } from "vitest";
 import { TransferPractice } from "@/components/student/TransferPractice";
 import type { TransferTask } from "@/lib/practice/transfer-question";
@@ -234,3 +236,166 @@ it("reserves rounding for fields that ask for it", () => {
   expect(screen.getByText(/Round only when the question asks you to/)).toBeTruthy();
   expect(screen.getByLabelText(/nearest tenth/)).toBeTruthy();
 });
+
+const previous = {
+  submissionId: "saved-practice",
+  attempt: 1,
+  score: 1,
+  maxScore: 2,
+  missed: ["increasing"],
+  feedback: "Check the change in height.",
+};
+const [check] = recoveryChecks(task.row, previous.missed);
+const shareButton = { name: "Share these steps" };
+function finishCheck(retry: boolean) {
+  fireEvent.click(screen.getByText(check.title));
+  const stages = retry
+    ? (["step", "retry", "returnTask"] as const)
+    : (["step", "returnTask"] as const);
+  const responses = stages.map((stage) => {
+    const q = check[stage];
+    const choice = stage === "step" && retry ? q.choices.find((a) => a !== q.answer)! : q.answer;
+    expect(screen.queryByText(shareButton.name)).toBeNull();
+    fireEvent.click(screen.getByLabelText(choice));
+    fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
+    if (stage !== "returnTask")
+      fireEvent.click(
+        screen.getByRole("button", {
+          name: stage === "step" && retry ? "Try the step again" : "Try a new problem",
+        }),
+      );
+    return { stage, prompt: q.prompt, choice, correct: choice === q.answer };
+  });
+  fireEvent.click(screen.getByText("Review your steps"));
+  return { title: check.title, earlierLesson: check.earlierLesson, responses };
+}
+
+it("shares only the completed check by keyboard and keeps the first choice, retry and return together", async () => {
+  const user = userEvent.setup();
+  const post = vi.fn();
+  vi.stubGlobal("fetch", post);
+  render(<TransferPractice task={{ ...task, attempt: 2, last: previous }} />);
+  const shared = finishCheck(true);
+  expect(screen.getByText(/Teachers who can view this attempt/)).toBeVisible();
+  expect(screen.getByText(/Reloading clears unshared answers/)).toBeVisible();
+  expect(post).not.toHaveBeenCalled();
+  const button = screen.getByRole("button", shareButton);
+  button.focus();
+  post.mockResolvedValueOnce(Response.json(shared));
+  await user.keyboard("{Enter}");
+  expect(await screen.findByText("You shared these steps.")).toBeVisible();
+  expect(post).toHaveBeenCalledTimes(1);
+  expect(post).toHaveBeenCalledWith(
+    "/api/activities/transfer/steps",
+    expect.objectContaining({ method: "POST" }),
+  );
+  expect(JSON.parse(post.mock.calls[0][1].body)).toEqual({
+    row: task.row,
+    attempt: previous.attempt,
+    submissionId: previous.submissionId,
+    title: check.title,
+    responses: shared.responses.map(({ prompt, choice }) => ({ prompt, choice })),
+  });
+  expect(screen.getByText(/Previous result.*1\/2/)).toBeVisible();
+  expect(screen.queryByRole("button", shareButton)).toBeNull();
+});
+
+it("allows retry after a network failure and stops after a changed attempt", async () => {
+  const post = vi
+    .fn()
+    .mockRejectedValueOnce(new Error("offline"))
+    .mockResolvedValueOnce(Response.json(null, { status: 409 }));
+  vi.stubGlobal("fetch", post);
+  render(<TransferPractice task={{ ...task, attempt: 2, last: previous }} />);
+  finishCheck(false);
+  fireEvent.click(screen.getByRole("button", shareButton));
+  expect(await screen.findByRole("alert")).toHaveTextContent(/Try again/);
+  fireEvent.click(screen.getByRole("button", shareButton));
+  expect(await screen.findByRole("alert")).toHaveTextContent(/Reload/);
+  expect(post).toHaveBeenCalledTimes(2);
+  expect(JSON.parse(post.mock.calls[1][1].body).responses).toHaveLength(2);
+  expect(post.mock.calls[0][1].body).toEqual(post.mock.calls[1][1].body);
+  expect(screen.queryByRole("button", shareButton)).toBeNull();
+});
+
+it("restores a shared review without allowing replacement or sending private practice", () => {
+  const post = vi.fn();
+  vi.stubGlobal("fetch", post);
+  const { rerender } = render(<TransferPractice task={{ ...task, attempt: 2, last: previous }} />);
+  const shared = finishCheck(true);
+  rerender(
+    <TransferPractice
+      task={{ ...task, attempt: 2, last: { ...previous, sharedSteps: [shared] } }}
+    />,
+  );
+  const summary = screen.getByText("Shared steps · " + check.title);
+  fireEvent.click(summary);
+  const lines = summary.closest("details")!.querySelectorAll("li");
+  expect(lines).toHaveLength(3);
+  shared.responses.forEach(({ prompt, choice, correct }, i) => {
+    expect(lines[i]).toHaveTextContent(prompt);
+    expect(lines[i]).toHaveTextContent(
+      "You chose " + choice + " · " + (correct ? "Correct" : "Incorrect"),
+    );
+  });
+  expect(screen.queryByText(shareButton.name)).toBeNull();
+  expect(post).not.toHaveBeenCalled();
+});
+
+it("does not offer sharing without an attempt identifier", () => {
+  const post = vi.fn();
+  vi.stubGlobal("fetch", post);
+  render(
+    <TransferPractice
+      task={{ ...task, attempt: 2, last: { ...previous, submissionId: undefined } }}
+    />,
+  );
+  finishCheck(false);
+  expect(screen.queryByText(shareButton.name)).toBeNull();
+  expect(post).not.toHaveBeenCalled();
+});
+
+it.each(["share", "submit"])(
+  "holds the other action while a %s request is pending",
+  async (first) => {
+    let finish!: (response: Response) => void;
+    const pending = new Promise<Response>((resolve) => {
+      finish = resolve;
+    });
+    const post = vi.fn().mockReturnValue(pending);
+    vi.stubGlobal("fetch", post);
+    const user = userEvent.setup();
+    render(<TransferPractice task={{ ...task, attempt: 2, last: previous }} />);
+    const shared = finishCheck(true);
+    const rise = screen.getByLabelText("Rise");
+    fireEvent.change(rise, { target: { value: "1" } });
+    fireEvent.click(screen.getByLabelText("Up"));
+    const share = screen.getByRole("button", shareButton);
+    const submit = screen.getByRole("button", { name: "Check my work" });
+    const form = submit.closest("form")!;
+    const shareFirst = first === "share";
+    act(() => {
+      fireEvent.click(shareFirst ? share : submit);
+      if (shareFirst) fireEvent.submit(form);
+      else fireEvent.click(share);
+    });
+    expect(post).toHaveBeenCalledTimes(1);
+    expect(share).toBeDisabled();
+    expect(submit).toBeDisabled();
+    if (shareFirst) {
+      rise.focus();
+      await user.keyboard("{Enter}");
+      fireEvent.submit(form);
+      finish(Response.json(shared));
+      expect(await screen.findByText("You shared these steps.")).toBeVisible();
+      expect(submit).toBeEnabled();
+      expect(rise).toHaveValue("1");
+    } else {
+      fireEvent.click(share);
+      finish(Response.json(null, { status: 503 }));
+      await screen.findByRole("alert");
+      expect(share).toBeEnabled();
+    }
+    expect(post).toHaveBeenCalledTimes(1);
+  },
+);

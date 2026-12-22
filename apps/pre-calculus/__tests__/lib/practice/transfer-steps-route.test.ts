@@ -1,0 +1,103 @@
+import { beforeEach, expect, it, vi } from "vitest";
+import { POST } from "@/app/api/activities/transfer/steps/route";
+import { recoveryChecks } from "@/lib/practice/transfer-recovery";
+
+const { claims, share } = vi.hoisted(() => ({ claims: vi.fn(), share: vi.fn() }));
+vi.mock("@/lib/auth/server", () => ({ requireStudentRequestClaims: claims }));
+vi.mock("@/lib/convex/server", () => ({
+  internal: { course: { shareTransferSteps: "share" } },
+  fetchInternalMutation: share,
+}));
+
+const [check] = recoveryChecks(856, ["increasing"]);
+const step = { prompt: check.step.prompt, choice: check.step.answer };
+const retry = { prompt: check.retry.prompt, choice: check.retry.answer };
+const target = { prompt: check.returnTask.prompt, choice: check.returnTask.answer };
+const valid = {
+  row: 856,
+  attempt: 1,
+  submissionId: "saved",
+  title: check.title,
+  responses: [step, target],
+};
+
+function send(body: object | string, type = "application/json; charset=utf-8") {
+  return POST(
+    new Request("http://localhost/api/activities/transfer/steps", {
+      method: "POST",
+      headers: { "Content-Type": type },
+      body: typeof body === "string" ? body : JSON.stringify(body),
+    }),
+  );
+}
+
+beforeEach(() => {
+  vi.resetAllMocks();
+  claims.mockResolvedValue({ sub: "learner" });
+});
+
+it("checks student access before reading the answers", async () => {
+  for (const status of [401, 403]) {
+    claims.mockResolvedValueOnce(new Response(null, { status }));
+    expect((await send("{")).status).toBe(status);
+  }
+  expect(share).not.toHaveBeenCalled();
+});
+
+it("rejects invalid check data, learner IDs and client grades", async () => {
+  expect((await send(valid, "text/plain")).status).toBe(400);
+  expect((await send("{")).status).toBe(400);
+  for (const fields of [
+    { learnerId: "other" },
+    { score: 1 },
+    { row: 0 },
+    { attempt: 1.5 },
+    { submissionId: " " },
+    { title: "" },
+    { responses: [step] },
+    { responses: [step, retry, retry, target] },
+    { responses: [{ ...step, correct: true }, target] },
+    { responses: [step, { ...target, stage: "returnTask" }] },
+    { responses: [step, { ...target, choice: 2 }] },
+    { responses: [step, { ...target, prompt: " " }] },
+    { responses: [step, { ...target, choice: "x".repeat(129) }] },
+    { responses: [step, { ...target, prompt: "x".repeat(513) }] },
+  ])
+    expect((await send({ ...valid, ...fields })).status).toBe(400);
+  expect(share).not.toHaveBeenCalled();
+});
+
+it("passes the signed-in learner and the exact choices, with or without a retry", async () => {
+  for (const responses of [
+    valid.responses,
+    [{ ...step, choice: check.step.choices[0] }, retry, target],
+  ]) {
+    const canonical = {
+      title: check.title,
+      earlierLesson: check.earlierLesson,
+      responses: responses.map(({ prompt, choice }, index) => ({
+        prompt,
+        choice,
+        stage: index === 0 ? "step" : index === responses.length - 1 ? "returnTask" : "retry",
+        correct: index !== 0 || choice === check.step.answer,
+      })),
+    };
+    share.mockResolvedValueOnce(canonical);
+    const response = await send({ ...valid, responses });
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual(canonical);
+    expect(share).toHaveBeenLastCalledWith("share", { learnerId: "learner", ...valid, responses });
+  }
+});
+
+it("distinguishes a changed attempt from an unavailable service", async () => {
+  claims.mockRejectedValueOnce(new Error("unavailable"));
+  expect((await send(valid)).status).toBe(503);
+  expect(share).not.toHaveBeenCalled();
+  share.mockResolvedValueOnce(null).mockRejectedValueOnce(new Error("offline"));
+  for (const status of [409, 503]) {
+    const response = await send(valid);
+    expect(response.status).toBe(status);
+    expect(await response.json()).toBeNull();
+  }
+});

@@ -403,3 +403,44 @@ it("ends the practice history at the last page and withholds results after acces
   expect(screen.queryByText(/Private error/)).toBeNull();
   expect(screen.queryByLabelText("AP Precalculus practice rows")).toBeNull();
 });
+
+it("shows shared answers on an older practice page but keeps the exported row free of step answers", async () => {
+  const older = practiceHistory.page[1];
+  mocks.query.mockResolvedValueOnce({
+    ...practiceHistory,
+    invalid: 0,
+    isDone: true,
+    page: [
+      {
+        ...older,
+        sharedSteps: [
+          {
+            title: "Read the signs",
+            earlierLesson: "IM3 Lesson 3.2",
+            responses: [
+              {
+                stage: "step",
+                prompt: "What is the sign of the product?",
+                choice: "Negative",
+                correct: true,
+              },
+              {
+                stage: "returnTask",
+                prompt: "Which interval has a positive product?",
+                choice: "Between the roots",
+                correct: false,
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  });
+  render(await practicePage("learner", "older"));
+  fireEvent.click(screen.getByText("Shared steps · Read the signs"));
+  expect(screen.getByText("IM3 Lesson 3.2")).toBeVisible();
+  expect(screen.getByText(/Student answer · Between the roots · Incorrect/)).toBeVisible();
+  expect(screen.getByLabelText("AP Precalculus practice rows")).toHaveValue(
+    "APPC\ttransfer.v1\t2026-12-20T23:59:59.987Z\t760\t1\t2\t4\tlower,signs",
+  );
+});

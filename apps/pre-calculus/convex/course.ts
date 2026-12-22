@@ -21,7 +21,10 @@ import {
 } from "./_generated/server";
 import { phaseTitleFor, writtenChecks } from "../lib/written-checks";
 import type { Doc, Id } from "./_generated/dataModel";
-import { rationalReview } from "./schema";
+import { rationalReview, sharedStep } from "./schema";
+import { sameActivityJson } from "./activities";
+import { recoveryChecks } from "../lib/practice/transfer-recovery";
+import type { SharedStep } from "../lib/practice/transfer-question";
 import { lesson1_8Version, topic18IndependentMarkdown } from "./seed/seed_lesson_1_8";
 import {
   getApprovedTopic11WorkedSourceHandler,
@@ -220,7 +223,7 @@ function teacherClasses(ctx: QueryCtx | MutationCtx, teacherId: Id<"profiles">) 
     .take(100);
 }
 async function roster(ctx: QueryCtx | MutationCtx, teacherId: Id<"profiles">) {
-  await requireRole(ctx, teacherId, "teacher");
+  const teacher = await requireTeacherProfile(ctx, teacherId);
   const classes = await teacherClasses(ctx, teacherId);
   const enrollments = (
     await Promise.all(
@@ -236,7 +239,14 @@ async function roster(ctx: QueryCtx | MutationCtx, teacherId: Id<"profiles">) {
   )
     .flat()
     .filter((e) => e.status === "active");
-  return { classes, enrollments };
+  // A student may have changed schools while an old enrollment remains active.
+  const ids = [...new Set(enrollments.map((e) => e.studentId))];
+  const profiles = (await Promise.all(ids.map((id) => ctx.db.get(id)))).filter(
+    (p): p is Doc<"profiles"> =>
+      p?.role === "student" && p.organizationId === teacher.organizationId,
+  );
+  const current = new Set(profiles.map((p) => p._id));
+  return { classes, profiles, enrollments: enrollments.filter((e) => current.has(e.studentId)) };
 }
 export async function publishedVersion(ctx: QueryCtx | MutationCtx, lessonId: Id<"lessons">) {
   const versions = await ctx.db
@@ -507,17 +517,22 @@ export const saveResponse = internalMutation({
   },
 });
 
-async function requireResponseAccess(
-  ctx: QueryCtx | MutationCtx,
-  teacherId: Id<"profiles">,
-  learnerId: Id<"profiles">,
-) {
+async function requireTeacherProfile(ctx: QueryCtx | MutationCtx, teacherId: Id<"profiles">) {
   const teacher = await requireRole(ctx, teacherId, "teacher");
   const credential = await ctx.db
     .query("auth_credentials")
     .withIndex("by_profile", (q) => q.eq("profileId", teacherId))
     .unique();
   if (!hasActiveCredential(teacher, credential)) throw new Error("Forbidden");
+  return teacher;
+}
+
+async function requireResponseAccess(
+  ctx: QueryCtx | MutationCtx,
+  teacherId: Id<"profiles">,
+  learnerId: Id<"profiles">,
+) {
+  const teacher = await requireTeacherProfile(ctx, teacherId);
   const learner = await requireRole(ctx, learnerId, "student");
   if (learner.organizationId !== teacher.organizationId) throw new Error("Forbidden");
   for (const classroom of await teacherClasses(ctx, teacherId)) {
@@ -665,6 +680,7 @@ export const getTeacherPractice = internalQuery({
       score: v.number(),
       maxScore: v.number(),
       missed: v.array(v.string()),
+      sharedSteps: v.optional(v.array(sharedStep)),
     }),
   ).extend({ name: v.string(), username: v.string(), invalid: v.number() }),
   handler: async (ctx, { teacherId, learnerId, paginationOpts }) => {
@@ -684,7 +700,10 @@ export const getTeacherPractice = internalQuery({
             (typeof s.submissionData?.activityId === "string" &&
               s.submissionData.activityId.endsWith(".transfer.v1")),
         )
-        .map((s) => verifiedTransfer(ctx, s)),
+        .map(async (s) => {
+          const attempt = await verifiedTransfer(ctx, s);
+          return attempt && { ...attempt, ...(s.sharedSteps && { sharedSteps: s.sharedSteps }) };
+        }),
     );
     const verified = attempts.filter((row) => row !== null);
     return {
@@ -759,12 +778,11 @@ export const getTeacherData = internalQuery({
   args: { teacherId: v.id("profiles") },
   returns: v.any(),
   handler: async (ctx, { teacherId }) => {
-    const { classes, enrollments } = await roster(ctx, teacherId);
+    const { classes, enrollments, profiles } = await roster(ctx, teacherId);
     const now = Date.now();
-    const studentIds = [...new Set(enrollments.map((e) => e.studentId))];
     const students = await Promise.all(
-      studentIds.map(async (id) => {
-        const profile = await ctx.db.get(id);
+      profiles.map(async (profile) => {
+        const id = profile._id;
         const submissions = await ctx.db
           .query("activity_submissions")
           .withIndex("by_user", (q) => q.eq("userId", id))
@@ -784,8 +802,9 @@ export const getTeacherData = internalQuery({
               now,
             );
             const review = transferReview(submission);
+            const { sharedSteps: _sharedSteps, ...attempt } = submission;
             return {
-              ...submission,
+              ...attempt,
               ...(review ? { transferReview: review } : {}),
               ...(introduction
                 ? {
@@ -805,8 +824,8 @@ export const getTeacherData = internalQuery({
         );
         return {
           id,
-          username: profile?.username,
-          name: profile?.displayName ?? profile?.username,
+          username: profile.username,
+          name: profile.displayName ?? profile.username,
           submissions: submissionsWithTeacherState,
           competencies,
         };
@@ -1013,8 +1032,7 @@ export const recordCompetency = internalMutation({
   },
   returns: v.null(),
   handler: async (ctx, { teacherId, studentId, standardId, masteryLevel }) => {
-    const { enrollments } = await roster(ctx, teacherId);
-    if (!enrollments.some((e) => e.studentId === studentId)) throw new Error("Forbidden");
+    await requireResponseAccess(ctx, teacherId, studentId);
     const standard = await ctx.db.get(standardId);
     if (
       !standard?.isActive ||
@@ -1069,5 +1087,50 @@ export const submitTransferPractice = internalMutation({
   handler: async (ctx, { learnerId, row, attempt, answers }) => {
     const state = await currentTransfer(ctx, learnerId, row);
     return state ? saveTransfer(ctx, state, learnerId, attempt, answers) : null;
+  },
+});
+
+// A student can share one completed check per missed operation.
+// This leaves the original practice envelope, grade and timestamps intact.
+export const shareTransferSteps = internalMutation({
+  args: {
+    ...transferArgs,
+    attempt: v.number(),
+    submissionId: v.id("activity_submissions"),
+    title: v.string(),
+    responses: v.array(v.object({ prompt: v.string(), choice: v.string() })),
+  },
+  returns: v.union(v.null(), sharedStep),
+  handler: async (ctx, { learnerId, row, attempt, submissionId, title, responses }) => {
+    const state = await currentTransfer(ctx, learnerId, row);
+    const last = state?.last;
+    if (
+      !last ||
+      last._id !== submissionId ||
+      last.attemptOrdinal !== attempt ||
+      last.userId !== learnerId
+    )
+      return null;
+    const verified = await verifiedTransfer(ctx, last);
+    if (!verified || verified.row !== row) return null;
+    const check = recoveryChecks(row, verified.missed).find((c) => c.title === title);
+    if (!check) return null;
+    const stages =
+      responses[0]?.choice === check.step.answer
+        ? (["step", "returnTask"] as const)
+        : (["step", "retry", "returnTask"] as const);
+    if (responses.length !== stages.length) return null;
+    const step: SharedStep = { title, earlierLesson: check.earlierLesson, responses: [] };
+    for (const [index, stage] of stages.entries()) {
+      const question = check[stage];
+      const { prompt, choice } = responses[index];
+      if (prompt !== question.prompt || !question.choices.includes(choice)) return null;
+      step.responses.push({ stage, prompt, choice, correct: choice === question.answer });
+    }
+    const saved = last.sharedSteps ?? [];
+    const existing = saved.find((s) => s.title === title);
+    if (existing) return sameActivityJson(existing, step) ? existing : null;
+    await ctx.db.patch(last._id, { sharedSteps: [...saved, step] });
+    return step;
   },
 });

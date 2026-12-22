@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 
 type Question = {
   prompt: string;
@@ -37,7 +37,9 @@ export function LessonCheckPanel({
   returnId,
   number,
   target,
+  renderShare,
 }: {
+  renderShare?: (answers: { prompt: string; choice: string }[]) => ReactNode;
   target?: string;
   check: Omit<LessonCheck, "entry"> & { entry?: Question };
   returnId: string;
@@ -136,7 +138,14 @@ export function LessonCheckPanel({
             {target === "exit ticket" ? "the exit ticket" : target}.
           </p>
         )}
-        <p>The app does not save these answers or change your grade.</p>
+        {renderShare ? (
+          <p>
+            To share your answers, finish this check and open Review your steps. Reloading clears
+            unshared answers.
+          </p>
+        ) : (
+          <p>The app does not save these answers or change your grade.</p>
+        )}
         <div id={name}>
           <p className="font-semibold">{stages[stage]}</p>
           {earlier && <p>{practice.earlierLesson}</p>}
@@ -192,9 +201,11 @@ export function LessonCheckPanel({
         {checked && !next && review && showHistory && (
           <details className="rounded-md border p-3">
             <summary className="cursor-pointer py-2 font-semibold">Review your steps</summary>
-            <p>
-              Show your teacher which step you tried. This review clears when you reload the page.
-            </p>
+            {!renderShare && (
+              <p>
+                Show your teacher which step you tried. This review clears when you reload the page.
+              </p>
+            )}
             <ol className="list-decimal space-y-2 pl-5">
               {[...previous, response].map((item, index) => (
                 <li key={index}>
@@ -207,6 +218,9 @@ export function LessonCheckPanel({
                 </li>
               ))}
             </ol>
+            {renderShare?.(
+              [...previous, response].map(({ prompt, choice }) => ({ prompt, choice })),
+            )}
           </details>
         )}
         <div className="flex flex-wrap items-center gap-4">

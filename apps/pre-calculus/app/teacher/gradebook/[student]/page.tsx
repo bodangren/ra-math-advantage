@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { FunctionReturnType } from "convex/server";
 import { LessonMarkdownRenderer } from "@math-platform/lesson-renderer";
 import { EvidenceRows } from "@math-platform/lesson-renderer/components";
-import { ResponseGradeForm } from "@/components/course/TeacherCourse";
+import { ResponseGradeForm, SharedStepReview } from "@/components/course/TeacherCourse";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import { writtenChecks } from "@/lib/written-checks";
@@ -75,7 +75,7 @@ export default async function TeacherResponses({
                 <p>
                   Copy the rows from each relevant page. Open Student progress in the high school
                   report. Select Review AP Precalculus practice. Paste rows for one student only.
-                  Keep the rows private.
+                  The export excludes step answers. Keep the rows private.
                 </p>
                 <EvidenceRows
                   key={`${student}:${pageCursor ?? ""}`}
@@ -109,6 +109,7 @@ export default async function TeacherResponses({
                         Attempt {item.attempt} · {item.score}/{item.maxScore} ·{" "}
                         {displayTime(new Date(item.submittedAt).toISOString())}
                       </p>
+                      <SharedStepReview steps={item.sharedSteps} />
                     </li>
                   ))}
                 </ul>

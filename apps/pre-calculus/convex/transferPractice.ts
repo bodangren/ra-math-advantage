@@ -205,6 +205,8 @@ function missedParts(parts: unknown): string[] {
 
 function result(saved: Doc<"activity_submissions">): TransferResult {
   return {
+    submissionId: saved._id,
+    ...(saved.sharedSteps ? { sharedSteps: saved.sharedSteps } : {}),
     attempt: saved.attemptOrdinal!,
     score: saved.score!,
     maxScore: saved.maxScore!,
@@ -262,6 +264,7 @@ export function transferReview(
     ...(question.wave ? { wave: question.wave } : {}),
     ...(question.semiLog ? { semiLog: question.semiLog } : {}),
     ...(question.curve ? { curve: question.curve } : {}),
+    ...(submission.sharedSteps ? { sharedSteps: submission.sharedSteps } : {}),
     missed: missedParts(saved),
     attempt,
     prompt: question.prompt,
@@ -401,7 +404,7 @@ export async function saveTransfer(
   const now = Date.now();
   const grade = gradeTransfer(skill, attempt, answers, now);
   if (!grade) return null;
-  await ctx.db.insert("activity_submissions", {
+  const submissionId = await ctx.db.insert("activity_submissions", {
     userId: learnerId,
     activityId: item._id,
     attemptOrdinal: attempt,
@@ -412,5 +415,12 @@ export async function saveTransfer(
     updatedAt: now,
   });
   const { score, maxScore, feedback, submissionData } = grade;
-  return { attempt, missed: missedParts(submissionData.parts), score, maxScore, feedback };
+  return {
+    submissionId,
+    attempt,
+    missed: missedParts(submissionData.parts),
+    score,
+    maxScore,
+    feedback,
+  };
 }
