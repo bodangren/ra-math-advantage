@@ -163,6 +163,38 @@ The [local server and public page checks](../math-pilot-fastlane_20261126/eviden
 
 The school still needs one app, the course imports and live checks with both roles. Two shared package tests use the current IM3 path. The [pilot plan](../math-pilot-fastlane_20261126/plan.md#gate-commands) requires comparison logs for those packages. The local D2 records contain only summaries. Keep school access, placement and credit transfer open for verification.
 
+### IM3 shared answers after an error on 23 December
+
+**Students.** In Independent practice, open the check for a marked step. Try the check before you use the hint. If the first answer is incorrect, try again. Under **Step answers**, read the question, attempt number and answers. Select **Share this step** only for the work that you want your teacher to see. Wait for **Shared with your teacher** before you start a correction. If you leave the review, the app does not save unshared checks.
+
+**Teachers.** Open the student's lesson responses. Expand **Shared checks** for the attempt that you want to review. The panel shows up to five attempts in order of the most recent share for each exercise. A later correction does not move the answers to a different attempt. If a full correction opens a check from attempt 1, the app identifies it as attempt 1.
+
+1. Check the question and the first answer. Ask the student to explain the step. A missing answer gives no evidence of a weakness.
+2. Compare the first answer with the retry after help. A repeated error warrants another question on that step. If the step is correct, inspect the rest of the original work.
+3. Have the student return to the target. Use a different problem on another day to check independent work. Neither a shared answer nor a correction to the same problem proves mastery.
+
+**What the app saves.** A student can share a marked check once per source attempt. The server checks the active student, the saved marks and the current review. It verifies the prompt and the answers. It rejects a changed response for a step already shared. A choice check can end with a second error. A typed check records the first complete response that the app can read and the final correct response after a miss. It omits intermediate tries, warm-up work and the return problem. The server can check the answers. It cannot verify how much help the student received.
+
+The [submission record](../../../apps/integrated-math-3/convex/schema.ts) keeps the step, prompt, answers and last sharing time separate from the graded response. The [teacher view](../../../apps/integrated-math-3/convex/teacher.ts) requires active enrollment in a class that the teacher teaches at the same school. Archived classes do not qualify. Sharing does not create another submission. It does not change grades, review schedules, standards or credit. The 84 holds and four withdrawals remain in effect. Include these optional fields in the school review of retention, account export and deletion.
+
+**Local verification**
+
+- The [step tests](../../../apps/integrated-math-3/__tests__/convex/shared-step.test.ts) varied one mark at a time across 289 exercises. They checked 1,825 parts with a choice check and 282 with typed or selected fields. The [submission tests](../../../apps/integrated-math-3/__tests__/convex/staged-long-division-mastery.test.ts) covered changed prompts, incomplete answers, the wrong student, an inactive account, a stale attempt, a repeated request and a conflicting retry.
+- In Lesson 1.5, Example 8, the student checked the constant from IM2 Lesson 12.5 and the imaginary unit from IM3 Lesson 1.3. The student shared only the second check. The teacher saw the change from 1 to −1 for the value of i². The correction raised the exercise score from 5 of 7 to 7 of 7.
+- In Lesson 5.4, Example 2, the student corrected the sixth term and made an error in the fifth term. The grade stayed at 9 of 10. The student shared the fifth-term check on attempt 2. After the student earned 10 of 10 on attempt 3, the teacher could still see the answers from attempt 2.
+
+The checks used a disposable local database and signed-in demonstration accounts. The first mobile check found a lesson list 482 pixels wide. After the correction, both teacher pages fit a 390-pixel screen. The student used the keyboard to share a response. The browser checks covered two examples. The school accounts and deployment still require verification.
+
+**Test results.** The 332 focused tests passed. The focused run exercised 178 of 187 statements on changed lines for step sharing. The [lesson page test](../../../apps/integrated-math-3/__tests__/app/teacher/students.test.tsx) failed before the layout change. All 11 page tests passed after the change. The separate Convex type check and the root formatting, lint, type, build and doctor checks passed in the isolated copy.
+
+The pilot commands ran from the isolated copy with the locked packages. The workspace was `apps/integrated-math-3`. The comparison used `measure/runs/math-pilot-fastlane_20261126/gates/p1-96aa23b87`. Log paths start at `measure/runs/math-pilot-fastlane_20261126/gates/green/` in that copy.
+
+| Command | Log directory | Exit | Result |
+|---|---|---:|---|
+| `bash measure/tracks/math-pilot-fastlane_20261126/gates.sh lint green` | `lint/run.ue6Wjjw2` | 0 | Lint passed. |
+| `bash measure/tracks/math-pilot-fastlane_20261126/gates.sh checks-all green` | `checks-all/run.nH4IeUgl` | 0 | Formatting, type checks and build passed. |
+| `bash measure/tracks/math-pilot-fastlane_20261126/gates.sh test green` | `test/run.emsRDhST` | 0 | 8,587 tests passed. 5 existing tests skipped. |
+
 ### IM3 corrections on 23 December
 
 **Student.** In [Independent practice](../../../apps/integrated-math-3/components/activities/lesson-1-1/Lesson11PracticeActivity.tsx), select **Correct my answers**. Submit the correction. Use **Compare attempts** to see each part that had an error on either attempt. If an error remains, review that step. After a full correction, open **Practice with a different problem**. Check the step from the first attempt. This optional practice gives no extra credit.

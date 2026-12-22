@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   The [IM3 lesson review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-shared-answers-after-an-error-on-23-december) shows the steps that students choose to share. Local checks verified both roles after corrections in Lessons 1.5 and 5.4.
    The [first IM3 pilot checks](./tracks/math-pilot-fastlane_20261126/evidence.md#p1-results-on-23-december) passed locally at checkpoint `b5990865a`. The course move and school checks remain open.
    The [teacher report](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#course-checks-from-map-growth-on-23-december) links all 161 Integrated Math course and standard pairs to method checks. School correlations still require matched records.
    Teachers can now use [all 1,011 skills](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#independent-work-for-all-1011-skills-on-23-december) in the same report. Each skill has a direct entry question, a return problem and an independent confirmation. The teacher decides which practice a student may skip.
