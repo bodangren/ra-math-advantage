@@ -27,6 +27,16 @@ function setup() {
       status: "published",
     });
   }
+  for (let i = 1; i <= 6; i++) {
+    const lessonId = "unit2-" + i;
+    rows.lessons!.push({ _id: lessonId, unitNumber: 2, orderIndex: i });
+    rows.lesson_versions!.push({
+      _id: "version-" + lessonId,
+      lessonId,
+      version: 1,
+      status: "published",
+    });
+  }
   for (const unit of [1, 3]) {
     rows.lessons!.push({ _id: "lesson" + unit + "-8", unitNumber: unit, orderIndex: 8 });
     rows.lesson_versions!.push({
@@ -53,7 +63,7 @@ function setup() {
 it("provisions a separate family per exact dashboard skill and grades all forms on the server", async () => {
   const { rows, seed, run, read, submit, history } = setup();
   expect(await read(856)).toBeNull();
-  expect(await seed()).toBe(48);
+  expect(await seed()).toBe(58);
   expect(await seed()).toBe(0);
   const ids = new Set<string>();
   const covered = new Set<string>();
@@ -135,22 +145,28 @@ it("provisions a separate family per exact dashboard skill and grades all forms 
 });
 
 const laterTopics = [
-  [7, [878]],
-  [8, [879, 880]],
-  [9, [881, 882]],
-  [10, [818, 883]],
-  [11, [767, 884, 885]],
-  [12, [886, 887]],
-  [13, [888, 889]],
-  [14, [821, 890, 962]],
+  [2, 1, [891]],
+  [2, 2, [892, 893, 894]],
+  [2, 3, [895]],
+  [2, 4, [896]],
+  [2, 5, [271, 897]],
+  [2, 6, [898, 963]],
+  [1, 7, [878]],
+  [1, 8, [879, 880]],
+  [1, 9, [881, 882]],
+  [1, 10, [818, 883]],
+  [1, 11, [767, 884, 885]],
+  [1, 12, [886, 887]],
+  [1, 13, [888, 889]],
+  [1, 14, [821, 890, 962]],
 ] as const;
 
 it.each(laterTopics)(
-  "opens Topic 1.%i directly and records separate attempts without credit",
-  async (topic, expected) => {
+  "opens Topic %i.%i directly and records separate attempts without credit",
+  async (unit, topic, expected) => {
     const { rows, run, seed, read, submit, history } = setup();
     await seed();
-    const lesson = await run(getLesson, { learnerId: "student", unit: 1, topic });
+    const lesson = await run(getLesson, { learnerId: "student", unit, topic });
     expect(lesson.transferChecks.map((s: { row: number }) => s.row)).toEqual(expected);
     for (const row of expected) {
       const prompts = new Set<string>();
@@ -159,7 +175,7 @@ it.each(laterTopics)(
       expect(new Set(ids).size).toBe(ids.length);
       for (let attempt = 1; attempt <= 12; attempt++) {
         const task = await read(row);
-        expect(task).toMatchObject({ row, topic: "1." + topic, attempt });
+        expect(task).toMatchObject({ row, topic: unit + "." + topic, attempt });
         expect(task.parts).toEqual(
           transferTask(row, attempt).parts.map(({ id, label, choices }) => ({
             id,
@@ -301,7 +317,7 @@ it("uses each stored wrong answer for the same step on save, replay, reload and 
     875,
     876,
     877,
-    ...laterTopics.flatMap(([, ids]) => ids),
+    ...laterTopics.flatMap(([, , ids]) => ids),
   ]) {
     const { seed, rows, submit, run, read } = setup();
     await seed();
@@ -335,7 +351,7 @@ it("uses each stored wrong answer for the same step on save, replay, reload and 
     expect(rows.learning_evidence).toEqual([]);
     expect(rows.srs_cards).toEqual([]);
   }
-  expect(count).toBe(197);
+  expect(count).toBe(247);
 });
 
 it("clears earlier help after success without changing the original multi-part review", async () => {

@@ -13,6 +13,9 @@ import modeling from "@/curriculum/skill-checks/modeling.json";
 import graphs from "@/curriculum/skill-checks/graphs.json";
 import zeros from "@/curriculum/skill-checks/zeros.json";
 import tails from "@/curriculum/skill-checks/tails.json";
+import sequences from "@/curriculum/skill-checks/sequences.json";
+import exponents from "@/curriculum/skill-checks/exponents.json";
+import fit from "@/curriculum/skill-checks/fit.json";
 import items from "@/curriculum/assessment-forms.json";
 
 const auth = vi.hoisted(() => vi.fn());
@@ -53,7 +56,7 @@ it.each([
   { skill: [nodes[0], nodes[1]] },
   { skill: nodes[1], standard: "856" },
   { standard: "0856" },
-  { standard: "891" },
+  { standard: "99999" },
   { standard: "856", block: "1" },
   { standard: "856", form: "review" },
   { standard: "856", view: "solutions" },
@@ -66,10 +69,11 @@ it("lists each skill once and keeps the questions out of the schedule", async ()
   render(await page());
   const list = within(screen.getByRole("region", { name: "Written skill checks" }));
   const links = list.getAllByRole("link");
-  expect(links).toHaveLength(48);
+  expect(links).toHaveLength(58);
   const topics = links.map((link) => link.textContent?.split(" · ")[0]);
   expect([...new Set(topics)]).toEqual([
     ...Array.from({ length: 14 }, (_, i) => "Topic 1." + (i + 1)),
+    ...Array.from({ length: 6 }, (_, i) => "Topic 2." + (i + 1)),
     "Topic 3.8",
   ]);
   expect(screen.getAllByRole("link", { name: /Retake for Block/ })).toHaveLength(17);
@@ -105,6 +109,16 @@ it("lists each skill once and keeps the questions out of the schedule", async ()
     875,
     876,
     877,
+    891,
+    892,
+    893,
+    894,
+    895,
+    896,
+    271,
+    897,
+    898,
+    963,
   ])
     expect(
       list.getByRole("link", { name: new RegExp("Skill row " + row + "\\b") }),
@@ -139,6 +153,9 @@ const tasks = {
   ...graphs,
   ...zeros,
   ...tails,
+  ...sequences,
+  ...exponents,
+  ...fit,
 };
 const stages = ["entry", "return", "confirmation"] as const;
 
@@ -154,6 +171,9 @@ it("covers all dashboard nodes with separate tasks and leaves the test questions
       ...Object.keys(graphs),
       ...Object.keys(zeros),
       ...Object.keys(tails),
+      ...Object.keys(sequences),
+      ...Object.keys(exponents),
+      ...Object.keys(fit),
     ].sort(),
   );
   const prompts = new Set(

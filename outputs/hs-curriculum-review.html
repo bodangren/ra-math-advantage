@@ -587,6 +587,106 @@
         ]
       },
       "apPractice": {
+        "271": {
+          "title": "Use an exponential model and interpret the result",
+          "parts": {
+            "amount": "Evaluate a power before the remaining operations",
+            "meaning": "Identify what an output measures",
+            "seconds": "Change a growth factor to a shorter time unit"
+          }
+        },
+        "891": {
+          "title": "Build two sequences from nonconsecutive terms",
+          "parts": {
+            "difference": "Find a unit rate from two table entries",
+            "initialA": "Recover the constant in an arithmetic rule",
+            "ratio": "Find a positive ratio across an index gap",
+            "initialG": "Reverse geometric steps to index zero",
+            "domain": "Test an input against a discrete domain"
+          }
+        },
+        "892": {
+          "title": "Classify a sequence from every step",
+          "parts": {
+            "firstDiff": "Compare every consecutive difference",
+            "firstRatio": "Test all consecutive ratios",
+            "sameDiff": "Compare every consecutive difference",
+            "sameRatio": "Test all consecutive ratios",
+            "kind": "Distinguish addition from multiplication in a sequence"
+          }
+        },
+        "893": {
+          "title": "Compare changes over equal input intervals",
+          "parts": {
+            "linear": "Check equal rates over matching input steps",
+            "change": "Check equal rates over matching input steps",
+            "factor": "Find the common factor over a table step",
+            "unitRate": "Find a unit rate from two table entries",
+            "unitFactor": "Recover the exponential base from two inputs"
+          }
+        },
+        "894": {
+          "title": "Extend indexed values to real inputs",
+          "parts": {
+            "slope": "Find a unit rate from two table entries",
+            "intercept": "Recover the constant in an arithmetic rule",
+            "base": "Test all consecutive ratios",
+            "multiplier": "Anchor a geometric rule at its first displayed index",
+            "linearHalf": "Evaluate a line at a fractional input",
+            "expHalf": "Use a square root for a half step"
+          }
+        },
+        "895": {
+          "title": "Analyze the direction, concavity and limits of an exponential function",
+          "parts": {
+            "initial": "Evaluate a power at input zero",
+            "magnitude": "Compare the size factor with one",
+            "direction": "Reflect an exponential graph across the horizontal axis",
+            "curve": "Connect changing slopes to concavity",
+            "range": "Separate a horizontal asymptote from the range",
+            "left": "Rewrite negative inputs with a reciprocal base",
+            "right": "Identify the end that approaches the horizontal asymptote"
+          }
+        },
+        "896": {
+          "title": "Rewrite exponential expressions and interpret the base",
+          "parts": {
+            "coefficient": "Convert an exponent shift to an output multiplier",
+            "base": "Convert the coefficient of x to a new base",
+            "half": "Read a half power as the positive square root",
+            "double": "Combine two equal exponential steps"
+          }
+        },
+        "897": {
+          "title": "Find a hidden exponential pattern and predict values",
+          "parts": {
+            "offset": "Remove a constant from each output before comparing ratios",
+            "factor": "Convert the ratio between two data points to a unit factor",
+            "initial": "Recover the starting value from a later observation",
+            "output": "Evaluate a power before the remaining operations",
+            "time": "Recover the input from an exponential output"
+          }
+        },
+        "898": {
+          "title": "Compare models with signed residuals and a context limit",
+          "parts": {
+            "linear": "Subtract the prediction from the observation",
+            "exponential": "Subtract the prediction from the observation",
+            "pattern": "Read a pattern in signed residuals for a line",
+            "fit": "Compare the largest absolute errors of two models",
+            "limit": "Check the operating limits of a model"
+          }
+        },
+        "963": {
+          "title": "Construct three models from the same observations",
+          "parts": {
+            "slope": "Calculate a rate from a table",
+            "square": "Use a second difference to determine a quadratic coefficient",
+            "first": "Use a known quadratic term to find the linear term",
+            "base": "Convert the ratio between two data points to a unit factor",
+            "middle": "Evaluate a power before the remaining operations"
+          }
+        },
         "42": {
           "title": "Draw a graph from a changing quantity",
           "parts": {
@@ -1026,6 +1126,356 @@
         }
       },
       "apOperations": {
+        "Evaluate a power before the remaining operations": {
+          "earlierLesson": "Integrated Math 1, Lesson 3.2",
+          "step": {
+            "prompt": "If f(x) = 5 × 2^x, what is f(3)?",
+            "choices": ["30", "40", "1000"],
+            "answer": "40",
+            "explanation": "Use 2³ = 8 first. Multiply by 5 to get 40."
+          },
+          "skill": 32
+        },
+        "Identify what an output measures": {
+          "earlierLesson": "Integrated Math 1, Lesson 3.2",
+          "step": {
+            "prompt": "A(t) gives the area of a pond in square meters after t days. What does A(4) measure?",
+            "choices": ["Elapsed days", "Area after four days", "Daily change in area"],
+            "answer": "Area after four days",
+            "explanation": "The input is the number of days. The output is the area on that day."
+          },
+          "skill": 33
+        },
+        "Change a growth factor to a shorter time unit": {
+          "earlierLesson": "Integrated Math 1, Lesson 8.4",
+          "step": {
+            "prompt": "A quantity quadruples every two hours. Which positive factor applies each hour?",
+            "choices": ["2", "4", "8"],
+            "answer": "2",
+            "explanation": "The hourly factor must multiply by itself to give 4. Use 2."
+          },
+          "skill": 294
+        },
+        "Find a unit rate from two table entries": {
+          "earlierLesson": "Integrated Math 1, Lesson 4.2",
+          "step": {
+            "prompt": "The table pairs 2 with 7 and 5 with 19. What is the average rate of change?",
+            "choices": ["12", "4", "3"],
+            "answer": "4",
+            "explanation": "Divide the output change 12 by the input change 3."
+          },
+          "skill": 50
+        },
+        "Recover the constant in an arithmetic rule": {
+          "earlierLesson": "Integrated Math 1, Lesson 4.5",
+          "step": {
+            "prompt": "A sequence starts at index 0. A(2) = 13 and each step adds 4. Which rule fits?",
+            "choices": ["5 + 4n", "13 + 4n", "9 + 4n"],
+            "answer": "5 + 4n",
+            "explanation": "Reverse two additions of 4 to get A(0) = 5. Check 5 + 4 × 2 = 13."
+          },
+          "skill": 74
+        },
+        "Find a positive ratio across an index gap": {
+          "earlierLesson": "AP Precalculus, Topic 2.1",
+          "step": {
+            "prompt": "A positive geometric sequence has G(1) = 5 and G(3) = 45. Find the common ratio.",
+            "choices": ["9", "3", "20"],
+            "answer": "3",
+            "explanation": "Two equal factors give 45/5 = 9. The positive square root is 3."
+          },
+          "skill": 891
+        },
+        "Reverse geometric steps to index zero": {
+          "earlierLesson": "Integrated Math 1, Lesson 8.5",
+          "step": {
+            "prompt": "G(2) = 20 and G(4) = 80 in a positive geometric sequence. Find G(0).",
+            "choices": ["10", "5", "20"],
+            "answer": "5",
+            "explanation": "Two steps multiply by 4. Divide 20 by 4 to reverse two steps."
+          },
+          "skill": 296
+        },
+        "Test an input against a discrete domain": {
+          "earlierLesson": "Integrated Math 1, Lesson 3.3",
+          "step": {
+            "prompt": "A table gives one value after each completed lap from 1 through 6. Can 2.5 be an input?",
+            "choices": ["Yes", "No"],
+            "answer": "No",
+            "explanation": "Only whole counts of completed laps appear."
+          },
+          "skill": 34
+        },
+        "Compare every consecutive difference": {
+          "earlierLesson": "Integrated Math 1, Lesson 4.5",
+          "step": {
+            "prompt": "The terms are 14, 10, 6, 1. Which differences test for an arithmetic sequence?",
+            "choices": ["4, 4, 5", "−4, −4, −5", "−4, −4, −4"],
+            "answer": "−4, −4, −5",
+            "explanation": "Subtract each term from the next. The final difference changes."
+          },
+          "skill": 67
+        },
+        "Test all consecutive ratios": {
+          "earlierLesson": "Integrated Math 1, Lesson 8.5",
+          "step": {
+            "prompt": "The terms are 12, 6, 3, 1. Which ratios test for a geometric sequence?",
+            "choices": ["2, 2, 3", "1/2, 1/2, 1/2", "1/2, 1/2, 1/3"],
+            "answer": "1/2, 1/2, 1/3",
+            "explanation": "Divide each term by the preceding term. The last ratio changes."
+          },
+          "skill": 297
+        },
+        "Distinguish addition from multiplication in a sequence": {
+          "earlierLesson": "AP Precalculus, Topic 2.2",
+          "step": {
+            "prompt": "For 5, 8, 11, 14, the differences match and the ratios vary. Which type fits?",
+            "choices": ["Geometric", "Arithmetic", "Neither"],
+            "answer": "Arithmetic",
+            "explanation": "A common difference of 3 makes this sequence arithmetic."
+          },
+          "skill": 892
+        },
+        "Check equal rates over matching input steps": {
+          "earlierLesson": "Integrated Math 1, Lesson 4.2",
+          "step": {
+            "prompt": "Inputs increase by 2. Which outputs fit a linear rule?",
+            "choices": ["5, 9, 13, 17", "5, 10, 20, 40", "5, 9, 13, 18"],
+            "answer": "5, 9, 13, 17",
+            "explanation": "Each difference in the first list is 4. The rate is 4/2 = 2 each time."
+          },
+          "skill": 53
+        },
+        "Find the common factor over a table step": {
+          "earlierLesson": "Integrated Math 1, Lesson 8.1",
+          "step": {
+            "prompt": "Inputs are 0, 2, 4. Outputs are 3, 12, 48. Which factor is constant from one entry to the next?",
+            "choices": ["2", "4", "9"],
+            "answer": "4",
+            "explanation": "Both ratios equal 4. The factor covers the full step of 2 units."
+          },
+          "skill": 273
+        },
+        "Recover the exponential base from two inputs": {
+          "earlierLesson": "Integrated Math 1, Lesson 8.3",
+          "step": {
+            "prompt": "For E(x) = a · b^x with b positive, E(0) = 8 and E(2) = 32. Find b.",
+            "choices": ["4", "2", "16"],
+            "answer": "2",
+            "explanation": "Two steps give b² = 32/8 = 4. The positive base is 2."
+          },
+          "skill": 290
+        },
+        "Anchor a geometric rule at its first displayed index": {
+          "earlierLesson": "Integrated Math 1, Lesson 8.5",
+          "step": {
+            "prompt": "At indices 1, 2 and 3, the values are 6, 18 and 54. Which formula fits?",
+            "choices": ["2 · 3^n", "6 · 3^n", "18 · 3^n"],
+            "answer": "2 · 3^n",
+            "explanation": "The ratio is 3. Divide 6 by 3 to find the value at index 0."
+          },
+          "skill": 300
+        },
+        "Evaluate a line at a fractional input": {
+          "earlierLesson": "Integrated Math 1, Lesson 3.2",
+          "step": {
+            "prompt": "Find L(1.5) for L(x) = 4 + 6x.",
+            "choices": ["10", "13", "15"],
+            "answer": "13",
+            "explanation": "Multiply 6 by 1.5, then add 4."
+          },
+          "skill": 32
+        },
+        "Use a square root for a half step": {
+          "earlierLesson": "Integrated Math 3, Lesson 4.3",
+          "step": {
+            "prompt": "What is 9^(1/2)?",
+            "choices": ["4.5", "3", "81"],
+            "answer": "3",
+            "explanation": "An exponent of 1/2 gives the positive square root of 9."
+          },
+          "skill": 783
+        },
+        "Evaluate a power at input zero": {
+          "earlierLesson": "Integrated Math 1, Lesson 8.1",
+          "step": {
+            "prompt": "Where does y = 7·3^x meet the vertical axis?",
+            "choices": ["(0, 21)", "(0, 7)", "(0, 0)"],
+            "answer": "(0, 7)",
+            "explanation": "At x = 0 the factor 3^0 is 1. Multiply 7 by 1."
+          },
+          "skill": 268
+        },
+        "Compare the size factor with one": {
+          "earlierLesson": "Integrated Math 1, Lesson 8.1",
+          "step": {
+            "prompt": "A positive mass changes by a factor of 0.7 per hour. What happens each hour?",
+            "choices": ["It increases", "It decreases", "It stays constant"],
+            "answer": "It decreases",
+            "explanation": "The mass retains 70% of its previous value. The factor lies between 0 and 1."
+          },
+          "skill": 266
+        },
+        "Reflect an exponential graph across the horizontal axis": {
+          "earlierLesson": "Integrated Math 1, Lesson 8.2",
+          "step": {
+            "prompt": "A graph passes through (2, 9). Reflect it across the horizontal axis. Which point results?",
+            "choices": ["(−2, 9)", "(2, −9)", "(−2, −9)"],
+            "answer": "(2, −9)",
+            "explanation": "Keep the input. Multiply the output by −1."
+          },
+          "skill": 277
+        },
+        "Separate a horizontal asymptote from the range": {
+          "earlierLesson": "Integrated Math 1, Lesson 8.1",
+          "step": {
+            "prompt": "Which outputs can 3^x take for real x?",
+            "choices": ["All positive numbers", "All real numbers", "All nonnegative numbers"],
+            "answer": "All positive numbers",
+            "explanation": "The powers approach zero without reaching it and grow without bound."
+          },
+          "skill": 269
+        },
+        "Rewrite negative inputs with a reciprocal base": {
+          "earlierLesson": "Integrated Math 2, Lesson 10.3",
+          "step": {
+            "prompt": "Rewrite 2^(−3) with a positive exponent.",
+            "choices": ["−2³", "1/2³", "2³"],
+            "answer": "1/2³",
+            "explanation": "Use the reciprocal of the base for a negative exponent. The value is 1/8."
+          },
+          "skill": 673
+        },
+        "Identify the end that approaches the horizontal asymptote": {
+          "earlierLesson": "Integrated Math 1, Lesson 8.1",
+          "step": {
+            "prompt": "What horizontal line does 6·0.5^x approach as x increases without bound?",
+            "choices": ["y = 0.5", "y = 6", "y = 0"],
+            "answer": "y = 0",
+            "explanation": "Halving repeatedly brings the output closer to zero."
+          },
+          "skill": 270
+        },
+        "Convert an exponent shift to an output multiplier": {
+          "earlierLesson": "Integrated Math 1, Lesson 8.2",
+          "step": {
+            "prompt": "Which product equals 3^(x + 2) for every real x?",
+            "choices": ["9·3^x", "2·3^x", "6·3^x"],
+            "answer": "9·3^x",
+            "explanation": "The sum of exponents gives the product 3^x·3². The constant factor is 9."
+          },
+          "skill": 282
+        },
+        "Convert the coefficient of x to a new base": {
+          "earlierLesson": "Integrated Math 2, Lesson 10.7",
+          "step": {
+            "prompt": "Write 3^(2x) as b^x. What is b?",
+            "choices": ["6", "3", "9"],
+            "answer": "9",
+            "explanation": "Use 3^(2x) = (3²)^x. The new base is 9."
+          },
+          "skill": 682
+        },
+        "Read a half power as the positive square root": {
+          "earlierLesson": "Integrated Math 2, Lesson 10.4",
+          "step": {
+            "prompt": "Which expression equals 25^(1/2)?",
+            "choices": ["25/2", "√25", "25²"],
+            "answer": "√25",
+            "explanation": "The denominator 2 in the exponent gives a square root."
+          },
+          "skill": 675
+        },
+        "Combine two equal exponential steps": {
+          "earlierLesson": "Integrated Math 1, Lesson 8.4",
+          "step": {
+            "prompt": "A quantity triples per day. What is the factor for two days?",
+            "choices": ["6", "9", "3"],
+            "answer": "9",
+            "explanation": "Multiply by 3 twice. The two-day factor is 3·3 = 9."
+          },
+          "skill": 294
+        },
+        "Remove a constant from each output before comparing ratios": {
+          "earlierLesson": "AP Precalculus, Topic 2.5",
+          "step": {
+            "prompt": "For equal time steps, the readings are 9, 13 and 21. Which constant must you subtract to get a ratio of 2?",
+            "choices": ["4", "5", "9"],
+            "answer": "5",
+            "explanation": "Subtract 5 to get 4, 8 and 16. Each term doubles."
+          },
+          "skill": 897
+        },
+        "Convert the ratio between two data points to a unit factor": {
+          "earlierLesson": "Integrated Math 1, Lesson 8.3",
+          "step": {
+            "prompt": "An exponential model gives 3 at input 1 and 27 at input 3. Which positive factor applies per unit?",
+            "choices": ["9", "3", "12"],
+            "answer": "3",
+            "explanation": "The ratio 27/3 is 9 over two steps. The positive square root is 3."
+          },
+          "skill": 290
+        },
+        "Recover the starting value from a later observation": {
+          "earlierLesson": "Integrated Math 1, Lesson 8.3",
+          "step": {
+            "prompt": "The model y = a·3^t gives 45 at t = 2. What is a?",
+            "choices": ["5", "15", "45"],
+            "answer": "5",
+            "explanation": "Solve 45 = 9a. Divide by 9 to obtain 5."
+          },
+          "skill": 290
+        },
+        "Recover the input from an exponential output": {
+          "earlierLesson": "Integrated Math 2, Lesson 10.7",
+          "step": {
+            "prompt": "A signal starts at 7 volts and doubles each second. When does it reach 56 volts?",
+            "choices": ["8 seconds", "3 seconds", "4 seconds"],
+            "answer": "3 seconds",
+            "explanation": "Solve 2^t = 56/7 = 8. Three doublings give 8."
+          },
+          "skill": 685
+        },
+        "Read a pattern in signed residuals for a line": {
+          "earlierLesson": "Integrated Math 1, Lesson 5.5",
+          "step": {
+            "prompt": "A line has residuals −4, −1, 2 and 5 in time order. Which pattern do the points show?",
+            "choices": ["Always positive", "Increasing", "Decreasing"],
+            "answer": "Increasing",
+            "explanation": "Each residual is greater than the one before it. The line misses a trend."
+          },
+          "skill": 140
+        },
+        "Compare the largest absolute errors of two models": {
+          "earlierLesson": "AP Precalculus, Topic 2.6",
+          "step": {
+            "prompt": "The signed errors of a model are −7, 2 and 4. What is its largest absolute error?",
+            "choices": ["4", "7", "−7"],
+            "answer": "7",
+            "explanation": "Compare distances from zero. The distances are 7, 2 and 4."
+          },
+          "skill": 898
+        },
+        "Use a second difference to determine a quadratic coefficient": {
+          "earlierLesson": "Integrated Math 2, Lesson 12.8",
+          "step": {
+            "prompt": "For inputs 0, 1 and 2, a quadratic gives 1, 6 and 17. What is the second difference?",
+            "choices": ["6", "11", "16"],
+            "answer": "6",
+            "explanation": "The first differences are 5 and 11. Subtract to get 6."
+          },
+          "skill": 720
+        },
+        "Use a known quadratic term to find the linear term": {
+          "earlierLesson": "Integrated Math 2, Lesson 12.8",
+          "step": {
+            "prompt": "The rule Q(x) = 3x² + bx + 2 gives 12 at x = 1. What is b?",
+            "choices": ["10", "7", "9"],
+            "answer": "7",
+            "explanation": "Subtract 3 and 2 from 12. This leaves b = 7."
+          },
+          "skill": 720
+        },
         "Apply a signed rate for an elapsed time": {
           "earlierLesson": "Integrated Math 1, Lesson 4.2",
           "step": {

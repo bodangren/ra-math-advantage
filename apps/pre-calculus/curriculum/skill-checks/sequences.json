@@ -1,0 +1,82 @@
+{
+  "math.us-hs.skill.construct-arithmetic-and-geometric-sequences": {
+    "title": "Build two sequences from nonconsecutive terms",
+    "lesson": "Topic 2.1",
+    "row": 891,
+    "criteria": "Check each rule separately. Require the number of index steps, the arithmetic difference, the positive geometric ratio and a domain of whole numbers. Check both rules at both given indices.",
+    "check": "An arithmetic sequence gains 18 over three steps. A positive geometric sequence grows by a factor of 8 over three steps. Ask for the change at each step. The difference is 6 and the ratio is 2.",
+    "help": "Use Integrated Math 1 Lessons 4.5 and 8.5. Mark the indices. Count the gaps. Reverse additions or multiplications to reach the starting index.",
+    "entry": {
+      "prompt": "Two machines record masses in grams on days 0 through 6 at whole days only. On day 1 the masses are A = 19 and G = 4. On day 4 the masses are A = 13 and G = 32. A is arithmetic. G is geometric and positive. Write both rules from day 0. Give their domain and the masses on day 3.",
+      "solution": "Three steps give d = (13 − 19)/3 = −2 and r³ = 32/4 = 8, so r = 2. Use A(n) = 21 − 2n and G(n) = 2 · 2^n. Both domains contain the integers from 0 through 6. On day 3 the masses are 15 g and 16 g."
+    },
+    "return": {
+      "prompt": "For whole numbers n from 0 through 5, A is arithmetic and G is positive and geometric. A(2) = 8, A(4) = 11, G(2) = 20 and G(4) = 5. Give explicit rules and find the terms at index 1. Explain why the sign of the geometric ratio matters.",
+      "solution": "Across two steps d = 3/2 and r² = 1/4. Positive terms require r = 1/2. A negative ratio would make neighboring terms have opposite signs. A(n) = 5 + 1.5n and G(n) = 80 · (1/2)^n. At index 1 the values are 6.5 and 40."
+    },
+    "confirmation": {
+      "prompt": "A school counts two groups after each round from 0 through 5. Group A gains a fixed number each round. Group G grows by a fixed factor. At round 2 the counts are 27 and 18. At round 4 they are 35 and 162. Write each rule, state the domain and plot each count for rounds 0, 1 and 2. Explain the gaps.",
+      "solution": "For A, d = 8/2 = 4. For G, r² = 162/18 = 9 and growth requires r = 3. Use A(n) = 19 + 4n and G(n) = 2 · 3^n for integer n from 0 through 5. Plot (0, 19), (1, 23), (2, 27) and (0, 2), (1, 6), (2, 18). Leave gaps because only whole rounds have counts."
+    }
+  },
+  "math.us-hs.skill.classify-sequences-as-arithmetic-or-geometric": {
+    "title": "Classify a sequence from every step",
+    "lesson": "Topic 2.2",
+    "row": 892,
+    "criteria": "Use all displayed terms. Require evidence for the pattern. For a sequence that fits neither rule, require a failure of each test. Avoid division by zero.",
+    "check": "Ask which test fails for 4, 8, 16, 33. The differences change. The last ratio differs from 2. Both tests fail.",
+    "help": "Use Integrated Math 1 Lessons 4.5 and 8.5. Write the change and the factor above each gap. When a term is zero, test multiplication directly.",
+    "entry": {
+      "prompt": "Classify each finite sequence as arithmetic, geometric or neither. Justify each decision with differences or ratios. The sequences are (12, 8, 4, 0), (8, 4, 2, 1) and (3, 6, 12, 21).",
+      "solution": "The first is arithmetic with differences −4. The second is geometric with ratios 1/2. For the third, the differences are 3, 6 and 9. The ratios are 2, 2 and 7/4. Neither test succeeds."
+    },
+    "return": {
+      "prompt": "Inspect (−2, 6, −18, 54), (−2, 1, 4, 7) and (−2, 0, 2, 6). Classify each finite sequence. Explain how to check multiplication when a term is zero.",
+      "solution": "The first is geometric with ratio −3. The second is arithmetic with difference 3. The last has differences 2, 2 and 4. No real factor can take 0 to 2. It fits neither pattern."
+    },
+    "confirmation": {
+      "prompt": "In the list (3, k, 27), find every real k that gives an arithmetic sequence. Then find every real k that gives a geometric sequence. Test k = 6 against both rules.",
+      "solution": "For constant differences, k − 3 = 27 − k gives k = 15. For a constant factor, 3r² = 27 gives r = 3 or −3. Thus k = 9 or −9. With k = 6, differences 3 and 21 differ. Ratios 2 and 4.5 also differ. Neither rule fits."
+    }
+  },
+  "math.us-hs.skill.compare-linear-and-exponential-functions-on-equal-intervals": {
+    "title": "Compare changes over equal input intervals",
+    "lesson": "Topic 2.2",
+    "row": 893,
+    "criteria": "Check all intervals. Require a signed change for a linear model and a factor for an exponential model. Distinguish the change per table step from the change per unit.",
+    "check": "An output doubles per unit. Ask for the factor over three units. Multiply 2 by itself three times to get 8.",
+    "help": "Review Integrated Math 1 Lessons 4.2 and 8.1. Mark the input gap. Divide a constant difference by the gap. Take the corresponding root of a positive constant ratio.",
+    "entry": {
+      "prompt": "For x = 0, 2, 4, 6, F gives 4, 16, 64, 256 and G gives 22, 16, 10, 4. Identify the linear and exponential models. Justify each choice. Give the change for each model per table step and per unit. Assume a positive exponential base.",
+      "solution": "F has a common factor of 4 per two units. Its unit factor is 2. Use F(x) = 4 · 2^x. G has a constant difference of −6 per two units. Its slope is −3. Use G(x) = 22 − 3x."
+    },
+    "return": {
+      "prompt": "At x = 0, 3, 6, 9, model A gives 7, 13, 19, 25 and model B gives 512, 64, 8, 1. One rule is linear. The other is exponential with a positive base. Write both rules and compare the changes over one and three units.",
+      "solution": "A adds 6 per three units. Its slope is 2. Use A(x) = 7 + 2x. B has a constant ratio of 1/8 per three units. The cube root gives a unit factor of 1/2. Use B(x) = 512 · (1/2)^x."
+    },
+    "confirmation": {
+      "prompt": "The inputs are 0, 1, 3 and 4. P gives 5, 8, 14, 17 and Q gives 5, 10, 40, 80. Compare the changes. Explain why using the raw differences or ratios alone can mislead. Identify the models and predict both values at input 2.",
+      "solution": "The input gaps are 1, 2 and 1. P changes by 3, 6 and 3. All rates equal 3. Q changes by factors 2, 4 and 2. Each unit factor is 2. Use P(x) = 5 + 3x and Q(x) = 5 · 2^x. The predictions are 11 and 20."
+    }
+  },
+  "math.us-hs.skill.extend-a-sequence-to-a-real-domain-function": {
+    "title": "Extend indexed values to real inputs",
+    "lesson": "Topic 2.2",
+    "row": 894,
+    "criteria": "Check the linear and exponential rules at each given index. Require a positive exponential base. Check each extension at a fractional input. Separate the domain of the sequence from the domain of the extension.",
+    "check": "A positive geometric sequence starts at 5 and multiplies by 9 each step. Its exponential extension multiplies by 3 over a half step. At input 0.5 it gives 15.",
+    "help": "Use AP Precalculus Topic 2.1 to identify the starting value and step. Use Integrated Math 3 Lesson 4.3 for the half power. Test each formula on whole inputs first.",
+    "entry": {
+      "prompt": "For whole indices starting at 0, an arithmetic sequence has A(1) = 7 and A(2) = 11. A positive geometric sequence has G(1) = 12 and G(2) = 48. Write the linear and exponential extensions for all real inputs. Check them at 1 and 2. Evaluate both at 1.5.",
+      "solution": "A adds 4 and G multiplies by 4. Use L(x) = 3 + 4x and E(x) = 3 · 4^x. These give 7 and 11, and 12 and 48, at 1 and 2. At 1.5, L gives 9 and E gives 24. The sequences have no term at 1.5."
+    },
+    "return": {
+      "prompt": "At indices 0 and 2, A has values 18 and 10. G has values 64 and 4. A is arithmetic and G is positive and geometric. Write the linear and exponential extensions. Find their values at 0.5. Does the original sequence include that index?",
+      "solution": "The slope is −8/2 = −4. The positive factor is the square root of 4/64, which is 1/4. Use L(x) = 18 − 4x and E(x) = 64 · (1/4)^x. At 0.5 the values are 16 and 32. Only the extensions admit this fractional input."
+    },
+    "confirmation": {
+      "prompt": "An arithmetic sequence starts at index 1 with 14 and adds 6. A geometric sequence starts at index 1 with 4 and multiplies by 9. Write the linear and exponential extensions. Compare each value at 1.5 with the average of the values at 1 and 2. Explain the difference.",
+      "solution": "Use L(x) = 14 + 6(x − 1) and E(x) = 4 · 9^(x − 1). L(1.5) = 17, the average of 14 and 20. E(1.5) = 12. The average of 4 and 36 is 20. Equal half steps multiply by 3 in this exponential model. They add 3 in the linear model."
+    }
+  }
+}

@@ -9,6 +9,9 @@ import { modelingRecovery } from "./modeling-recovery";
 import { graphsRecovery } from "./graphs-recovery";
 import { zerosRecovery } from "./zeros-recovery";
 import { tailsRecovery } from "./tails-recovery";
+import { sequencesRecovery } from "./sequences-recovery";
+import { exponentsRecovery } from "./exponents-recovery";
+import { fitRecovery } from "./fit-recovery";
 import { representationsRecovery } from "./representations-recovery";
 import { polynomialsRecovery } from "./polynomials-recovery";
 
@@ -28,6 +31,9 @@ export function recoveryChecks(row: number, missed: string[]) {
       graphsRecovery(row, part) ??
       zerosRecovery(row, part) ??
       tailsRecovery(row, part) ??
+      sequencesRecovery(row, part) ??
+      exponentsRecovery(row, part) ??
+      fitRecovery(row, part) ??
       tangentRecovery(row, part);
     if (check && !checks.some((c) => c.title === check.title)) {
       const { title, earlierLesson, step, retry, returnTask } = check;

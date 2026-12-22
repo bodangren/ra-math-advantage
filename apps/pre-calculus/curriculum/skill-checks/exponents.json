@@ -1,0 +1,42 @@
+{
+ "math.us-hs.skill.analyze-exponential-function-growth-and-decay":{
+  "row":895,
+  "lesson":"Topic 2.3",
+  "title":"Analyze the direction, concavity and limits of an exponential function",
+  "criteria":"Check both limits and the side of approach. Check the sketch against the intercept, asymptote and range. Require a reason for the direction and concavity. Check for a vertical shift before using zero as a boundary.",
+  "check":"Ask which graph lies above the axis for all real inputs, 3·0.5^x or −3·0.5^x. The first graph does. The power is positive for every real x.",
+  "help":"Review Integrated Math 1 Lesson 8.1 for the asymptote and Lesson 8.2 for reflection. Compare two outputs one step apart. Explain the effect of changing the sign of the multiplier.",
+  "entry":{
+   "prompt":"An unshifted exponential function has f(0) = −4 and f(1) = −12. Find its equation. Sketch the graph. State the domain, range, horizontal asymptote, direction and concavity. Write both limits and state the side of approach.",
+   "solution":"The ratio is −12/(−4) = 3. Thus f(x) = −4·3^x. Plot (−1, −4/3), (0, −4) and (1, −12). The domain is all real numbers. The range is (−∞, 0). Reflection reverses growth and concavity. The curve decreases and is concave down. As x → −∞, f(x) → 0 from below the asymptote y = 0. As x → +∞, f(x) → −∞."
+  },
+  "return":{
+   "prompt":"Sketch g(x) = −8·(1/2)^x on its full real domain. Label three points and the horizontal asymptote. Give its range, direction, concavity and both limits. Explain why the size and signed value change in different directions.",
+   "solution":"Plot (−1, −16), (0, −8) and (1, −4). The magnitude halves per step, so these negative outputs increase toward zero. The graph is concave down because reflection reverses the upward concavity of (1/2)^x. The range is (−∞, 0). As x → −∞, g(x) → −∞. As x → +∞, g(x) → 0 from below the asymptote y = 0."
+  },
+  "confirmation":{
+   "prompt":"Sketch h(x) = 6·(1/3)^x − 2 for all real x. Compare its range with that of the unshifted function. Give the direction, concavity, asymptote and both limits. Locate the maximum and minimum on [0, 2].",
+   "solution":"Shift the positive curve down by 2. Plot (0, 4), (1, 0) and (2, −4/3). The range changes from (0, +∞) to (−2, +∞). The base is below 1 and the coefficient is positive. The graph decreases and stays concave up. As x → −∞, h(x) → +∞. As x → +∞, h(x) → −2 from above the asymptote y = −2. On [0, 2] the maximum is 4 at 0 and the minimum is −4/3 at 2."
+  }
+ },
+ "math.us-hs.skill.manipulate-exponential-expressions-into-standard-form":{
+  "row":896,
+  "lesson":"Topic 2.4",
+  "title":"Rewrite exponential expressions and interpret the base",
+  "criteria":"Require an identity valid for every real input. Check the constant factor and the unit factor separately. Require positive bases and the positive root for a fractional step. A match at one input is insufficient.",
+  "check":"Ask for the coefficient and base of 2^(3x). They are 1 and 8 because (2³)^x = 8^x.",
+  "help":"Review Integrated Math 1 Lesson 8.2 and Integrated Math 2 Lesson 10.7. Split the sum in the exponent into a product. Rewrite the variable part as a power of the new base.",
+  "entry":{
+   "prompt":"Write 5·2^(3x − 2) in the form a·b^x. Explain the role of each exponent term. Give the initial value and the output factor over an increase of two input units.",
+   "solution":"Separate 2^(−2)·2^(3x). The constant term gives a multiplier of 1/4. The coefficient of x gives the base 2³ = 8. The expression is (5/4)·8^x. The initial value is 5/4. Two units give the factor 8² = 64."
+  },
+  "return":{
+   "prompt":"Rewrite 12·9^(1 − x/2) in the form a·b^x. Show the exponent laws. Use the base to predict the direction of change. Verify the prediction at inputs 0 and 1.",
+   "solution":"Write 12·9·(9^(−1/2))^x. The reciprocal of the positive square root of 9 is 1/3. The result is 108·(1/3)^x. The positive output falls because the base is between 0 and 1. The outputs are 108 at 0 and 36 at 1."
+  },
+  "confirmation":{
+   "prompt":"Write (3·2^(x − 1))² as a·b^x and explain why the equality holds for all real x. Find the factor for a half step. A student suggests 3·4^(x − 1). Test this rule and explain any error.",
+   "solution":"Square both factors to get 9·2^(2x − 2) = (9/4)·4^x. The product and power laws apply for every real x because the base is positive. A half step gives the factor √4 = 2. At x = 1 the original gives 9. The proposed rule gives 3 because it leaves the coefficient unsquared."
+  }
+ }
+}

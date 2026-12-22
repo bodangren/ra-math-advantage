@@ -12,6 +12,9 @@ import { modelingTransfer } from "../lib/practice/modeling-transfer";
 import { graphsTransfer } from "../lib/practice/graphs-transfer";
 import { zerosTransfer } from "../lib/practice/zeros-transfer";
 import { tailsTransfer } from "../lib/practice/tails-transfer";
+import { sequencesTransfer } from "../lib/practice/sequences-transfer";
+import { exponentsTransfer } from "../lib/practice/exponents-transfer";
+import { fitTransfer } from "../lib/practice/fit-transfer";
 import { representationsTransfer } from "../lib/practice/representations-transfer";
 import { ratesTransfer } from "../lib/practice/rates-transfer";
 import type {
@@ -30,6 +33,9 @@ import modeling from "../curriculum/skill-checks/modeling.json";
 import graphs from "../curriculum/skill-checks/graphs.json";
 import zeros from "../curriculum/skill-checks/zeros.json";
 import tails from "../curriculum/skill-checks/tails.json";
+import sequences from "../curriculum/skill-checks/sequences.json";
+import exponents from "../curriculum/skill-checks/exponents.json";
+import fit from "../curriculum/skill-checks/fit.json";
 
 // Reuse the written checks' exact node and lesson. No teacher content leaves the server.
 const skills = Object.entries({
@@ -44,6 +50,9 @@ const skills = Object.entries({
   ...graphs,
   ...zeros,
   ...tails,
+  ...sequences,
+  ...exponents,
+  ...fit,
 }).map(([nodeId, { row, title, lesson }]) => ({
   nodeId,
   row,
@@ -123,6 +132,9 @@ export function transferTask(row: number, attempt: number) {
     graphsTransfer(row, seed) ??
     zerosTransfer(row, seed) ??
     tailsTransfer(row, seed) ??
+    sequencesTransfer(row, seed) ??
+    exponentsTransfer(row, seed) ??
+    fitTransfer(row, seed) ??
     tangentTransfer(row, seed);
   if (!task) throw new Error("Unknown transfer question");
   return task;

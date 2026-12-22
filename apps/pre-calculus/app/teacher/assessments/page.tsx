@@ -11,6 +11,9 @@ import modeling from "@/curriculum/skill-checks/modeling.json";
 import graphs from "@/curriculum/skill-checks/graphs.json";
 import zeros from "@/curriculum/skill-checks/zeros.json";
 import tails from "@/curriculum/skill-checks/tails.json";
+import sequences from "@/curriculum/skill-checks/sequences.json";
+import exponents from "@/curriculum/skill-checks/exponents.json";
+import fit from "@/curriculum/skill-checks/fit.json";
 import {
   renderStandardCheck,
   renderAssessmentForms,
@@ -35,6 +38,9 @@ const checks = Object.entries({
   ...graphs,
   ...zeros,
   ...tails,
+  ...sequences,
+  ...exponents,
+  ...fit,
 }).sort(
   ([, a], [, b]) => a.lesson.localeCompare(b.lesson, "en", { numeric: true }) || a.row - b.row,
 );
