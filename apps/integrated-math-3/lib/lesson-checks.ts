@@ -304,11 +304,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       },
       confirmation: {
         prompt:
-          "A graph of water volume in liters against time in minutes shows about (4, 92) and (9, 61). Estimate the average rate to the nearest whole liter per minute. The exact readings are 92.4 and 61.4 liters. Give the estimate and the exact rate.",
-        choices: ["−31 and −31", "6 and 6.2", "−6 and −6.2"],
-        answer: "−6 and −6.2",
+          "A graph of water volume in liters against time in minutes shows about (4, 92) and (9, 60). Use these graph readings to estimate the average rate to the nearest whole liter per minute. The exact readings are 92.4 and 59.6 liters. Give the estimate and the exact rate.",
+        choices: ["−7 and −6.56", "−6 and −6.4", "−6 and −6.56"],
+        answer: "−6 and −6.56",
         explanation:
-          "The interval lasts 9 − 4 = 5 minutes. The graph gives (61 − 92)/5 ≈ −6. The exact rate is (61.4 − 92.4)/5 = −6.2 liters per minute.",
+          "The interval lasts 9 − 4 = 5 minutes. The graph gives (60 − 92)/5 = −6.4. This rounds to −6 liters per minute. The exact rate is (59.6 − 92.4)/5 = −6.56 liters per minute.",
       },
       returnTask: {
         prompt:
@@ -1195,7 +1195,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       },
       confirmation: {
         prompt:
-          "A school draws 25 students from its full roster. Each group of 25 has the same chance. All respond to “Should we fix our terrible start time?” Identify the sample and choose neutral wording.",
+          "A school draws 25 students from its full roster. Each group of 25 has the same chance. All respond to “Should we fix our terrible start time?” Identify the sampling method and choose neutral wording.",
         choices: [
           "Stratified sample. Should the school start earlier, later or at the same time?",
           "Simple random sample. Should the school start earlier, later or at the same time?",

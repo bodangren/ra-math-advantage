@@ -298,8 +298,10 @@ function confirmation(id: string,index = 0) {
 
 it("confirms flight limits, signed average rates and both survey decisions", () => {
   expect(confirmation("1.1")).toBe("[0, 6] and [0, 64]");
-  expect(confirmation("1.1",1)).toBe("−6 and −6.2");
+  expect(confirmation("1.1",1)).toBe("−6 and −6.56");
+  expect(lessonChecks["1.1"][1].confirmation?.choices).toContain("−7 and −6.56");
   expect(confirmation("1.1",2)).toBe("Loses 8 L per minute on average");
+  expect(lessonChecks["8.1"][0].confirmation?.prompt).toContain("sampling method");
   expect(confirmation("8.1")).toBe("Simple random sample. Should the school start earlier, later or at the same time?");
   expect(confirmation("8.1",1)).toBe("Convenience sample. People who do not use the park are missing.");
 });

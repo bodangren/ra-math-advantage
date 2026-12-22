@@ -720,13 +720,9 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       },
       confirmation: {
         prompt:
-          "Segments AC and BD cross at E. Also AE = CE and BE = DE. Draw a flow proof of △AEB ≅ △CED. Which fact about the angles at E and which reason finish it?",
-        choices: [
-          "Vertical angles, then SAS",
-          "Adjacent angles, then SAS",
-          "Vertical angles, then ASA",
-        ],
-        answer: "Vertical angles, then SAS",
+          "Segments AC and BD cross at E. Also AE = CE and BE = DE. Draw a flow proof of △AEB ≅ △CED. Which angle statement and congruence rule complete the proof?",
+        choices: ["∠AEB ≅ ∠CED, then SAS", "∠AEB ≅ ∠BEC, then SAS", "∠AEB ≅ ∠CED, then ASA"],
+        answer: "∠AEB ≅ ∠CED, then SAS",
         explanation:
           "Angles AEB and CED are vertical angles and are congruent. Each lies between the two given sides. This gives side-angle-side.",
       },
@@ -979,11 +975,15 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       },
       confirmation: {
         prompt:
-          "Two right triangular frames each have a 25 cm hypotenuse and a 7 cm leg. Write a proof that the frames are congruent. Which right triangle theorem uses these lengths directly?",
-        choices: ["Leg-leg", "Hypotenuse-angle", "Hypotenuse-leg"],
-        answer: "Hypotenuse-leg",
+          "Two triangular frames ABC and DEF have right angles at C and F. AB and DE each measure 25 cm. AC and DF each measure 7 cm. Write a proof of congruence. Which side pairs and theorem use the given measurements directly?",
+        choices: [
+          "AB = DE and AC = DF, then leg-leg",
+          "BC = EF and AC = DF, then leg-leg",
+          "AB = DE and AC = DF, then hypotenuse-leg",
+        ],
+        answer: "AB = DE and AC = DF, then hypotenuse-leg",
         explanation:
-          "Both frames form right triangles. Their hypotenuses match and one pair of legs matches. This gives hypotenuse-leg without calculating the other leg.",
+          "AB and DE are opposite the right angles. They are equal hypotenuses. AC and DF are equal legs. Thus △ABC ≅ △DEF by hypotenuse-leg. The lengths of BC and EF are not given.",
       },
       returnTask: {
         prompt:
@@ -1044,9 +1044,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       },
       confirmation: {
         prompt:
-          "In △RST, RS = RT. In △XYZ, ∠X ≅ ∠S and ∠Z ≅ ∠T. Write a two-column proof that XY = YZ. In which order do you use the Isosceles Triangle Theorem and its converse?",
-        choices: ["Theorem, then converse", "Theorem twice", "Converse, then theorem"],
-        answer: "Theorem, then converse",
+          "In △RST, RS = RT. In △XYZ, ∠X ≅ ∠S and ∠Z ≅ ∠T. Write a two-column proof that XY = YZ. Which steps use the Isosceles Triangle Theorem and its converse correctly?",
+        choices: [
+          "∠S ≅ ∠T by the theorem, then XY = YZ by the converse",
+          "∠R ≅ ∠T by the theorem, then XY = YZ by the converse",
+          "∠S ≅ ∠T by the converse, then XY = YZ by the theorem",
+        ],
+        answer: "∠S ≅ ∠T by the theorem, then XY = YZ by the converse",
         explanation:
           "Use the theorem on the equal sides to get ∠S ≅ ∠T. The angle matches give ∠X ≅ ∠Z. Use the converse to show that the opposite sides YZ and XY are equal.",
       },

@@ -476,11 +476,14 @@ it("checks the new extrema, signed rates, differences and flow rates", () => {
   expect(confirmKey("1.2", 3)).toBe("[" + -12 / (2 * -3) + ", 9]");
   expect(confirmKey("1.2", 4)).toBe("Length left on the roll");
   expect(confirmKey("1.2", 5)).toBe("V, W, U");
-  expect(confirmKey("1.3")).toBe("Quadratic of degree 2");
-  expect(confirmKey("1.3", 1)).toBe("Concave up because the rates increase");
+  expect(confirmKey("1.3")).toBe("Quadratic with second differences of 18");
+  expect(confirmKey("1.3", 1)).toBe("−6, −4, −2. Concave up.");
   expect(confirmKey("1.4")).toBe("3 and −6");
   expect(confirmKey("1.4", 1)).toBe("Left down and right up.");
   expect(confirmKey("1.4", 2)).toBe("2 and −5");
+  const rates = lessonChecks["1.4"][3].confirmation;
+  expect(rates?.prompt).toContain("(0, 14), (1, 12), (2, 8) and (3, 2)");
+  expect(rates?.explanation).toContain("−2, −4 and −6");
   expect(confirmKey("1.4", 3)).toBe("Negative and decreasing");
   expect(confirmKey("1.4", 4)).toBe("Positive and increasing");
 });
@@ -504,6 +507,7 @@ it("compares signed residuals and checks domains, inverse points and shifts", ()
 });
 
 it("checks transformed tangent, polar distances, secants and matrix order", () => {
+  expect(lessonChecks["3.3"][0].confirmation?.prompt).toContain("altitude");
   expect(confirmKey("3.3")).toBe("−1/2, √3/2, −√3/3");
   expect(confirmKey("3.8")).toBe("−5, −2, 1. Increasing. Asymptotes ±π/6. Period π/3.");
   expect(confirmKey("3.15")).toBe("−" + (7 + 3) + "/π and " + (7 - 3) + "/π");

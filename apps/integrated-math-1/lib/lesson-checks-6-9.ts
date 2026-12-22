@@ -1147,11 +1147,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       },
       confirmation: {
         prompt:
-          "A table lists small then large cups. Stand A has 6 and 14. Stand B has 12 and 8. Use all cups as the denominator. Which percentages give A then B? A slash separates rows.",
-        choices: ["30%, 70% / 60%, 40%", "15%, 30% / 35%, 20%", "15%, 35% / 30%, 20%"],
-        answer: "15%, 35% / 30%, 20%",
+          "A table lists small then large cups. Stand A has 8 and 16. Stand B has 10 and 6. Use all cups as the denominator. Which percentages give A then B? A slash separates rows.",
+        choices: ["40%, 20% / 15%, 25%", "20%, 25% / 40%, 15%", "20%, 40% / 25%, 15%"],
+        answer: "20%, 40% / 25%, 15%",
         explanation:
-          "There are 40 cups in all. Divide each count by 40 in row order. The four percentages sum to 100%.",
+          "Divide each count by all 40 cups. Stand A has 8/40 = 20% and 16/40 = 40%. Stand B has 10/40 = 25% and 6/40 = 15%. The four percentages sum to 100%.",
       },
       returnTask: {
         prompt:
@@ -1464,15 +1464,15 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       },
       confirmation: {
         prompt:
-          "Team A has 27 returning players out of 36. Team B has 24 out of 40. Which team has a higher rate and by how many percentage points?",
+          "Team A has 27 returning players out of 36. Team B has 16 out of 20. Which team has a higher rate and by how many percentage points?",
         choices: [
-          "A by 15 percentage points",
-          "A by 3 percentage points",
-          "B by 15 percentage points",
+          "B by 5 percentage points",
+          "A by 11 percentage points",
+          "A by 5 percentage points",
         ],
-        answer: "A by 15 percentage points",
+        answer: "B by 5 percentage points",
         explanation:
-          "Use each team total. A has 27/36 = 75% and B has 24/40 = 60%. Subtract the two rates to get 15 percentage points.",
+          "Use each team total. A has 27/36 = 75% and B has 16/20 = 80%. B has fewer returning players but a higher rate. The difference is 80 − 75 = 5 percentage points.",
       },
       returnTask: {
         prompt:

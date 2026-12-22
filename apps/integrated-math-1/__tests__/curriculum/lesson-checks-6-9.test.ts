@@ -307,11 +307,11 @@ it("checks the final bounds, systems, factors and table denominators", () => {
   expect(keys("9.4")).toEqual([String(9 - -17), "−8, −3, 3, 9, 13"]);
   expect(keys("9.7")).toEqual([
     "40%, 60% / 75%, 25%",
-    "15%, 35% / 30%, 20%",
+    "20%, 40% / 25%, 15%",
     "70% of swimmers are in A",
     "35% are red pens, 60% are red",
     String(31 - (42 - 23)),
     String(87 - 26 - 14),
-    "A by " + ((27 / 36) * 100 - (24 / 40) * 100) + " percentage points",
+    "B by " + ((16 / 20) * 100 - (27 / 36) * 100) + " percentage points",
   ]);
 });

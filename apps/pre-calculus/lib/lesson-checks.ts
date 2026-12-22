@@ -735,9 +735,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       },
       confirmation: {
         prompt:
-          "The inputs are −3, 0, 3 and 6. Their respective outputs are 11, 2, 11 and 38. Which model fits all four points exactly?",
-        choices: ["Linear", "Quadratic of degree 2", "Exponential with a constant positive ratio"],
-        answer: "Quadratic of degree 2",
+          "The inputs are −3, 0, 3 and 6. Their respective outputs are 11, 2, 11 and 38. Which model and differences fit all four points?",
+        choices: [
+          "Linear with first differences of 9",
+          "Quadratic with second differences of 18",
+          "Quadratic with second differences of 9",
+        ],
+        answer: "Quadratic with second differences of 18",
         explanation:
           "For equal input steps, the first differences are −9, 9 and 27. Both second differences equal 18. The rule y = x² + 2 fits every pair.",
       },
@@ -798,13 +802,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       },
       confirmation: {
         prompt:
-          "A quadratic function takes the values 42, 24, 12 and 6 at inputs −3, 0, 3 and 6. Which statement describes its concavity?",
+          "A quadratic function takes the values 42, 24, 12 and 6 at inputs −3, 0, 3 and 6. Find its average rates of change on consecutive intervals from left to right. State the concavity.",
         choices: [
-          "Concave up because the rates increase",
-          "Concave down because the rates decrease",
-          "Neither because the rate stays constant",
+          "−6, −4, −2. Concave up.",
+          "−6, −4, −2. Concave down.",
+          "−18, −12, −6. Concave up.",
         ],
-        answer: "Concave up because the rates increase",
+        answer: "−6, −4, −2. Concave up.",
         explanation:
           "Divide each change by 3. The rates are −6, −4 and −2. The outputs fall, but the signed rates increase. The graph is concave up.",
       },
@@ -1048,7 +1052,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       },
       confirmation: {
         prompt:
-          "A quadratic graph falls and becomes steeper as x increases on an open interval. What are the sign and trend of its rate of change?",
+          "A quadratic passes through (0, 14), (1, 12), (2, 8) and (3, 2). What are the sign and trend of its average rates of change on these three unit intervals from left to right?",
         choices: [
           "Negative and decreasing",
           "Negative and increasing",
@@ -1057,7 +1061,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         ],
         answer: "Negative and decreasing",
         explanation:
-          "The slope is negative because the graph falls. A steeper fall makes the slope more negative. For example, −6 is less than −2.",
+          "Each interval has width 1. Subtract consecutive outputs to get the rates −2, −4 and −6. All three rates are negative. Each rate is less than the previous rate.",
       },
       returnTask: {
         prompt:
@@ -2252,7 +2256,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       },
       confirmation: {
         prompt:
-          "Bisect an equilateral triangle of side 2 to find the unit circle point at π/6. Reflect across the x-axis. Give the sine, cosine and tangent at 11π/6, in that order.",
+          "Bisect an equilateral triangle of side 2 with an altitude to find the unit circle point at π/6. Reflect across the x-axis. Give the sine, cosine and tangent at 11π/6, in that order.",
         choices: ["1/2, √3/2, √3/3", "−1/2, √3/2, −√3/3", "√3/2, −1/2, −√3", "−1/2, √3/2, −√3"],
         answer: "−1/2, √3/2, −√3/3",
         explanation:

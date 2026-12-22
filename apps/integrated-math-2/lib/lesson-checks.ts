@@ -550,11 +550,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation: "The distance from x to −2 cannot be negative. No distance is less than −3.",
       },
       confirmation: {
-        prompt: "Which real numbers satisfy 7 − 3|x + 8| ≥ 10?",
-        choices: ["No real numbers", "All real numbers", "Only −8", "x ≤ −9 or x ≥ −7"],
-        answer: "No real numbers",
+        prompt: "Which real numbers satisfy 7 − 3|x + 8| ≥ 1?",
+        choices: ["No real numbers", "All real numbers", "−10 ≤ x ≤ −6", "x ≤ −10 or x ≥ −6"],
+        answer: "−10 ≤ x ≤ −6",
         explanation:
-          "Subtract 7 and divide by −3. Reverse the inequality to get |x + 8| ≤ −1. An absolute value is at least zero, so no input works.",
+          "Subtract 7 and divide by −3. Reverse the inequality to get |x + 8| ≤ 2. Write −2 ≤ x + 8 ≤ 2. Subtract 8 from all three parts to get −10 ≤ x ≤ −6.",
       },
       returnTask: {
         prompt: "Which real numbers solve 6 − 2|x − 4| < 10?",
@@ -760,11 +760,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Subtract 3b from both sides to get 5 = 5b + 15. Subtract 15 to get −10 = 5b. Divide by 5 to get b = −2.",
       },
       confirmation: {
-        prompt: "Solve y(3y + 2) + 8 = 3y² + 7y − 22. Find y.",
-        choices: ["−6", "6", "10/3", "14/5"],
-        answer: "6",
+        prompt: "Solve y(3y + 2) + 8 = 3y² + 7y − 17. Find y.",
+        choices: ["−5", "5", "25/9", "9/5"],
+        answer: "5",
         explanation:
-          "Both sides have 3y² after expansion. Subtract it to get 2y + 8 = 7y − 22. Subtract 2y and add 22. Then 30 = 5y, so y = 6.",
+          "Both sides have 3y² after expansion. Subtract it to get 2y + 8 = 7y − 17. Subtract 2y and add 17. Then 25 = 5y, so y = 5.",
       },
       returnTask: {
         prompt: "Solve v(5v − 4) + 7 = 5v² + 2v + 31. What is v?",
@@ -1392,11 +1392,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       },
       step: {
         prompt:
-          "A right triangle has a hypotenuse of 17 cm. Find the length of the side opposite the 40° angle to the nearest tenth of a centimeter.",
-        choices: ["13.0 cm", "14.3 cm", "10.9 cm"],
-        answer: "10.9 cm",
+          "In a right triangle, the leg adjacent to a 40° angle is 17 cm long. Find the length of the opposite leg to the nearest tenth of a centimeter.",
+        choices: ["20.3 cm", "14.3 cm", "10.9 cm"],
+        answer: "14.3 cm",
         explanation:
-          "Sine is the opposite length divided by the hypotenuse. Multiply 17 by sin(40°) to get about 10.9 cm.",
+          "Tangent is the opposite length divided by the adjacent length. Multiply 17 by tan(40°) to get about 14.3 cm.",
       },
       retry: {
         prompt:

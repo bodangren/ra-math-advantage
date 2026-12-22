@@ -224,10 +224,10 @@ it("checks the final geometry calculations and the reasons for congruence", () =
   expect(answers("14.2")).toEqual(["∠B ≅ ∠Z and △ABC ≅ △YZX"]);
   expect(answers("14.3")).toEqual([
     "△PLS ≅ △QLS by SSS",
-    "Vertical angles, then SAS",
+    "∠AEB ≅ ∠CED, then SAS",
     "∠HJK ≅ ∠RTS",
   ]);
   expect(answers("14.4")).toEqual(["△ABC ≅ △QPR by ASA", "AAS with a side outside the two angles"]);
-  expect(answers("14.5")).toEqual(["Hypotenuse-leg"]);
-  expect(answers("14.6")).toEqual(["Theorem, then converse"]);
+  expect(answers("14.5")).toEqual(["AB = DE and AC = DF, then hypotenuse-leg"]);
+  expect(answers("14.6")).toEqual(["∠S ≅ ∠T by the theorem, then XY = YZ by the converse"]);
 });

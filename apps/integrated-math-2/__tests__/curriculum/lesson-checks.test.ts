@@ -189,7 +189,7 @@ it("uses the horizontal reference, an eye height and an inverse ratio for depres
   const deg = Math.PI / 180;
   expect(answers("module-4-lesson-6")).toEqual([
     (1.5 + 24 * Math.tan(35 * deg)).toFixed(1) + " m",
-    (17 * Math.sin(40 * deg)).toFixed(1) + " cm",
+    (17 * Math.tan(40 * deg)).toFixed(1) + " cm",
     (Math.atan(7 / 15) / deg).toFixed(1) + "°",
     (Math.atan((32 - 2) / 42) / deg).toFixed(1) + "°",
   ]);
@@ -348,7 +348,7 @@ it("confirms the graph, substitution and elimination with a fresh system each", 
   expect(confirmation("9.5",1)).toBe("3 and 2. (4, −1)");
   expect(confirmation("9.6")).toBe("No. Only the first inequality holds.");
   expect(confirmation("9.7")).toBe("(4, 5)");
-  expect(confirmation("9.9")).toBe("No real numbers");
+  expect(confirmation("9.9")).toBe("−10 ≤ x ≤ −6");
 });
 
 it("confirms powers, radicals, polynomial operations and factoring with new coefficients", () => {
@@ -358,7 +358,7 @@ it("confirms powers, radicals, polynomial operations and factoring with new coef
   const x = Number(confirmation("11.2",1));
   expect(x*(6*x+7)-11).toBe(6*x*x+38);
   const y = Number(confirmation("11.2",2));
-  expect(y*(3*y+2)+8).toBe(3*y*y+7*y-22);
+  expect(y*(3*y+2)+8).toBe(3*y*y+7*y-17);
   expect(confirmation("11.6")).toBe("(4x + 3)(2x − 5)");
 });
 
