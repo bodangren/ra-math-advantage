@@ -289,3 +289,33 @@ it("distinguishes classmates with the same name and resets the key without copyi
   expect(field()).toHaveValue("");
   expect(row()).toHaveValue(original);
 });
+
+it("shows saved answer times and copies dates only for a complete sequence", async () => {
+  const attempt = saved.submissions[1];
+  const times = [1000, 1100, 1200, 1300, 1400].map((ms) => new Date(ms).toISOString());
+  const parts = attempt.parts.map((part, i) => (i ? { ...part, answeredAt: times[i] } : part));
+  query.mockResolvedValueOnce({
+    ...saved,
+    submissions: [
+      { ...attempt, parts },
+      { ...attempt, parts: parts.slice(0, 2) },
+      { ...attempt, parts: [parts[0], attempt.parts[1], parts[2]] },
+    ],
+  });
+  render(await ClassAnswers(args));
+  const [complete, first, mixed] = screen.getAllByRole("article");
+  const prefix = "IM1\t" + times[0] + "\t" + slug + "\t1\tgeneral\t";
+  const row = (article: HTMLElement) => within(article).getByLabelText("IM1 practice row");
+  expect(row(complete)).toHaveValue(
+    prefix + "assisted\tsolution\t" + times[1] + "," + times[2] + "\t" + times[3] + "," + times[4],
+  );
+  expect(Array.from(complete.querySelectorAll("time"), (e) => e.dateTime)).toEqual(times);
+  expect(within(complete).queryByText(/first answer only/)).toBeNull();
+  expect(row(first)).toHaveValue(prefix + "hint\tnone\t" + times[1] + "\t-");
+  expect(row(mixed)).toHaveValue(prefix + "assisted\tnone");
+  expect(within(mixed).getByText(/first answer only/)).toBeInTheDocument();
+  expect(Array.from(mixed.querySelectorAll("time"), (e) => e.dateTime)).toEqual([
+    times[0],
+    times[2],
+  ]);
+});

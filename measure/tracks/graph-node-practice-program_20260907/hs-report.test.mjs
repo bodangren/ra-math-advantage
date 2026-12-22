@@ -4627,3 +4627,71 @@ test("separate the cross-course operation from the target and use fresh confirma
     assert.equal(paths.size,7);
   });
 });
+
+test("date each IM1 and IM2 follow-up at the cutoff without changing the checkpoint", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  const first = "2026-12-01T23:59:59.999Z";
+  const second = "2026-12-02T00:00:00.000Z";
+  const third = "2026-12-03T00:00:00.000Z";
+  const fourth = "2026-12-04T00:00:00.000Z";
+  for (const course of ["IM1", "IM2"]) {
+    const im1 = course === "IM1";
+    const prefix = "#" + course.toLowerCase() + "-";
+    const panel = page.locator(prefix + "review");
+    await panel.locator("summary").click();
+    const list = page.locator(prefix + "list");
+    const note = list.locator("[data-step]");
+    const base = [course, first, im1 ? "module-3-lesson-3" : "module-12-lesson-5", "1"].join("\t");
+    const miss = base + (im1 ? "" : "\t0") + "\tspecific\t";
+    const row = miss + "assisted\tsolution\t" + [second, third] + "\t" + [third, fourth];
+    const run = async (end, ...rows) => {
+      await page.fill(prefix + "current", end);
+      await page.fill(prefix + "evidence", rows.join("\n"));
+      await panel.locator('button[type="submit"]').click();
+      return list.innerText();
+    };
+    await page.fill(prefix + "earlier", "2026-11-30");
+    const start = await run("2026-12-01", row);
+    assert.match(start, /No answer by the cutoff/);
+    assert.doesNotMatch(start, /2026-12-0[234]|after a hint|solution/);
+    assert.match(await note.innerText(), /Ask for the earlier step/);
+    await page.fill(prefix + "earlier", "2026-12-01");
+    const hint = await run("2026-12-02", row, row);
+    assert.match(hint, /Earlier .*Attempt 1.*hint given.*Current · 2026-12-02/s);
+    assert.doesNotMatch(hint, /2026-12-0[34]|Correct after a hint|showed the solution/);
+    assert.match(await note.innerText(), /another answer after the hint/);
+    assert.equal(await list.locator("li").filter({hasText: "Attempt 1"}).count(), 1);
+    await page.fill(prefix + "earlier", "2026-12-02");
+    const midway = await run("2026-12-03", row);
+    assert.match(midway, /Correct after a hint.*Earlier · 2026-12-02.*Current · 2026-12-03.*New problem.*hint given/s);
+    assert.match(await note.innerText(), /Finish the new problem after the hint/);
+    assert.doesNotMatch(midway, /2026-12-04|showed the solution/);
+    const full = await run("2026-12-04", row);
+    assert.match(full, im1 ? /Incorrect\./ : /0\/1/);
+    assert.match(full, /showed the solution.*Current · 2026-12-04/s);
+    assert.match(await note.innerText(), /Review the missed part/);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    const corrected = base.replace(first, third) + (im1 ? "\tcorrect\tnone\tnone" : "\t1");
+    await run("2026-12-04", corrected, row);
+    assert.equal(await note.count(), 0);
+    const partial = miss + "correct\tnone\t" + first + "\t-";
+    assert.match(await run("2026-12-04", partial), /Correct before a hint.*Earlier · 2026-12-01/s);
+    assert.equal(await note.count(), 0);
+    assert.match(await run("2026-12-04", miss + "correct\thint"), /Follow-up dates unavailable/);
+    for (const bad of [
+      row.replace(second, first.replace("999Z", "998Z")),
+      row.replace(second, fourth), row.replace(fourth, second), row.replace(third, "bad"),
+      row.replace(second + ",", ""), row.replace(third, third.replace(".000Z","Z")),
+      row.replace("solution", "correct"), partial + "x", partial.replace(first + "\t-", "-\t-"),
+      miss + "none\tnone\t-\t-", corrected + "\t" + third + "\t-",
+    ]) {
+      assert.equal(await run("2026-12-04", bad), "");
+      assert.match(await panel.getByRole("status").innerText(), /Check row 1/);
+    }
+    assert.equal(await page.locator("#standard-summary").innerText(), "");
+  }
+});

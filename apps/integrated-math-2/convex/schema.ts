@@ -273,7 +273,14 @@ export default defineSchema({
     assignmentId: v.optional(v.id("class_lessons")),
     // Optional review belongs to one missed checkpoint. It cannot change the grade.
     checkpointPractice: v.optional(
-      v.array(v.object({ prompt: v.string(), answer: v.string(), correct: v.boolean() })),
+      v.array(
+        v.object({
+          prompt: v.string(),
+          answer: v.string(),
+          correct: v.boolean(),
+          submittedAt: v.optional(v.number()),
+        }),
+      ),
     ),
     lessonId: v.optional(v.id("lessons")),
     phaseId: v.optional(v.id("phase_versions")),

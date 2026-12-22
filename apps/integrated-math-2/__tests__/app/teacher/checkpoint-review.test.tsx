@@ -508,3 +508,70 @@ it("copies the verified question and both outcomes without exposing answers or c
     /does not change the grade/,
   );
 });
+
+it("dates each practice answer and copies only complete ordered dates with the two outcomes", async () => {
+  const lessonSlug = "module-12-lesson-5";
+  const { step, retry } = reviews[lessonSlug];
+  const first = { prompt: step.prompt, answers: ["8", "-5"], outcome: "correct_after_hint" };
+  const second = { prompt: retry.prompt, answers: ["9", "7"], outcome: "worked" };
+  const record = (attemptNumber: number, practice: unknown[]) => ({
+    id: "private-" + attemptNumber,
+    answer: "6",
+    submittedAt: 1000,
+    score: 0,
+    maxScore: 1,
+    checkpoint: {
+      lessonSlug,
+      attemptNumber,
+      standards: [],
+      guidance: "Check this step.",
+      check: { prompt: step.prompt },
+      practice,
+    },
+  });
+  const stepDates = { ...first, answerTimes: [1000, 2000] };
+  fetchInternalQuery.mockResolvedValueOnce({
+    name: "Private name",
+    submissions: [
+      record(1, [stepDates, { ...second, answerTimes: [3000, 4000] }]),
+      record(2, [{ ...first, answers: ["8"], outcome: "hint", answerTimes: [5000] }]),
+      record(3, [
+        { ...first, answerTimes: [null, 2000] },
+        { ...second, answerTimes: [3000, 4000] },
+      ]),
+      record(4, [stepDates, { ...second, answerTimes: [1999, 2000] }]),
+      record(5, [{ ...first, answerTimes: [999, 2000] }]),
+      record(6, [{ ...first, answerTimes: [1000, Number.MAX_SAFE_INTEGER] }]),
+      record(7, [{ ...first, answerTimes: [1000, 1000] }]),
+      record(8, [{ ...first, answerTimes: [1000] }]),
+    ],
+  });
+  render(
+    await StudentEvidence({
+      params: Promise.resolve({ id: "private" }),
+      searchParams: Promise.resolve({ classId: "private" }),
+    }),
+  );
+  const at = (s: number) => new Date(s * 1000).toISOString();
+  const lines = [
+    "1\t0\tgeneral\tassisted\tsolution\t" + at(1) + "," + at(2) + "\t" + at(3) + "," + at(4),
+    "2\t0\tgeneral\thint\tnone\t" + at(5) + "\t-",
+    "3\t0\tgeneral\tassisted\tsolution",
+    "4\t0\tgeneral\tassisted\tsolution",
+    "5\t0\tgeneral\tassisted\tnone",
+    "6\t0\tgeneral\tassisted\tnone",
+    "7\t0\tgeneral\tassisted\tnone\t" + at(1) + "," + at(1) + "\t-",
+    "8\t0\tgeneral\tassisted\tnone",
+  ].map((end) => "IM2\t" + at(1) + "\t" + lessonSlug + "\t" + end);
+  expect(screen.getByLabelText("IM2 checkpoint rows")).toHaveValue(lines.join("\n"));
+  const cards = screen.getAllByRole("listitem");
+  expect(Array.from(cards[0].querySelectorAll("time"), (t) => t.dateTime)).toEqual([
+    at(1),
+    at(2),
+    at(3),
+    at(4),
+    at(1),
+  ]);
+  expect(within(cards[2]).getByText("Answer date unavailable.")).toBeVisible();
+  expect(within(cards[2]).getByText(at(2))).toBeVisible();
+});

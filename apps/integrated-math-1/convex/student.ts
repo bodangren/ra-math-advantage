@@ -194,6 +194,7 @@ const resultPart = v.object({
   usedHint: v.boolean(),
   worked: v.boolean(),
   specific: v.optional(v.literal(true)),
+  answeredAt: v.optional(v.string()),
 });
 type State = Infer<typeof stateValidator>;
 type Part = Infer<typeof resultPart>;
@@ -356,6 +357,7 @@ function verifiedAttempt(item: Item, row: Doc<"activity_submissions">) {
   const state = initialState(item);
   state.attemptNumber = data.attemptNumber;
   const parts: Part[] = [];
+  let lastTime = row.submittedAt;
   // Keep the general question if the student already answered it before the new checks.
   const originalStep = data.parts.length > 1 && data.artifact?.step1 === item.review.step.prompt;
   for (const part of data.parts) {
@@ -374,6 +376,18 @@ function verifiedAttempt(item: Item, row: Doc<"activity_submissions">) {
       part.revealStepsSeen !== Number(result.worked)
     )
       return null;
+    // A missing or invalid time does not change a verified answer.
+    if (result.stage !== "checkpoint" && part.answeredAt) {
+      const time = Date.parse(part.answeredAt);
+      if (
+        time >= lastTime &&
+        time <= row.updatedAt &&
+        new Date(time).toISOString() === part.answeredAt
+      ) {
+        result.answeredAt = part.answeredAt;
+        lastTime = time;
+      }
+    }
     parts.push(result);
   }
   return { state, data, parts };
@@ -472,6 +486,7 @@ export const submitLessonPractice = internalMutation({
         {
           partId,
           rawAnswer: answer,
+          ...(checkpoint ? {} : { answeredAt: new Date(now).toISOString() }),
           isCorrect: result.correct,
           hintsUsed: Number(result.usedHint),
           revealStepsSeen: Number(result.worked),

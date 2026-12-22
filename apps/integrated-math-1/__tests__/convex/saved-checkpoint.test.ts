@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { it, expect } from "vitest";
+import { it, expect, vi } from "vitest";
 import { practiceSubmissionEnvelopeSchema } from "@math-platform/practice-core";
 import { database, invoke } from "../helpers/database";
 import { getPublishedLesson, submitLessonPractice, getClassAnswers } from "../../convex/student";
@@ -412,4 +412,56 @@ it("identifies classmates with the same name only in their teacher's answer list
     { student: "Lee", username: "Student", parts: [{ answer: "47" }] },
   ]);
   expect(await t.list({ teacherId: other })).toBeNull();
+});
+
+it("dates each follow-up on the server and keeps the first time on a replay", async () => {
+  const t = await setup();
+  const clock = vi.spyOn(Date, "now");
+  const first = Date.parse("2026-12-01T23:59:59.000Z");
+  const at = (ms: number) => new Date(first + ms).toISOString();
+  try {
+    clock.mockReturnValue(first);
+    const miss = await t.save(t.start, "999999");
+    clock.mockReturnValue(first + 500);
+    const hint = await t.save(miss, "999999");
+    clock.mockReturnValue(first + 1000);
+    expect(await t.save(miss, "999999")).toEqual(hint);
+    const retry = await t.save(hint, String(t.item.review.step.answer));
+    const back = await t.save(retry, String(t.item.review.retry.answer));
+    expect(back).not.toHaveProperty("answeredAt");
+    const row = t.tables.activity_submissions[0];
+    expect(row.submittedAt).toBe(first);
+    expect(row.score).toBeUndefined();
+    expect((await t.list())?.submissions).toMatchObject([
+      {
+        submittedAt: first,
+        parts: [
+          { stage: "checkpoint" },
+          { stage: "step", answeredAt: at(500), correct: false },
+          { stage: "step", answeredAt: at(1000), correct: true, usedHint: true },
+          { stage: "retry", answeredAt: at(1000), correct: true },
+        ],
+      },
+    ]);
+    const data = practiceSubmissionEnvelopeSchema.parse(row.submissionData);
+    row.submissionData = data;
+    for (const invalid of [
+      undefined,
+      "bad",
+      at(-1),
+      at(499),
+      at(1001),
+      at(1000).replace(".000Z", "Z"),
+    ]) {
+      data.parts[2].answeredAt = invalid;
+      const teacher = (await t.list())?.submissions[0];
+      expect(teacher).toMatchObject({
+        parts: [{}, {}, { stage: "step", correct: true, usedHint: true }, { stage: "retry" }],
+      });
+      expect(teacher).not.toHaveProperty("parts.2.answeredAt");
+      expect((await t.read())?.practice).toEqual(back);
+    }
+  } finally {
+    clock.mockRestore();
+  }
 });

@@ -73,6 +73,7 @@ export const getStudentEvidence = internalQuery({
                 v.object({
                   prompt: v.string(),
                   answers: v.array(v.string()),
+                  answerTimes: v.array(v.union(v.number(), v.null())),
                   outcome: v.union(
                     v.literal("hint"),
                     v.literal("correct"),

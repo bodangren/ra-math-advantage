@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { it, expect } from "vitest";
+import { it, expect, vi } from "vitest";
 import { database, invoke } from "../helpers/database";
 import { getStudentEvidence } from "../../convex/teacher";
 import { getDashboardData } from "../../convex/student";
@@ -1106,4 +1106,40 @@ it("shows a worked solution after two missed attempts on the specific step", asy
     practice: [{ prompt: specific.prompt, outcome: "worked" }],
   });
   expect(await t.submit("9", "direct")).toMatchObject({ score: 1 });
+});
+
+it("keeps server times for individual answers across an exact retry and old records", async () => {
+  const t = await missedReview();
+  const start = Number(t.original.submittedAt);
+  const clock = vi.spyOn(Date, "now").mockReturnValue(start + 1);
+  try {
+    await t.save();
+    clock.mockReturnValue(start + 2);
+    await t.save();
+    await t.save({ answer: "-5", position: 1 });
+    clock.mockReturnValue(start + 3);
+    await t.save({ prompt: t.guide.retry.prompt, position: 2, answer: "49" });
+    const attempts = t.original.checkpointPractice as { submittedAt?: number }[];
+    expect(attempts.map((a) => a.submittedAt)).toEqual([start + 1, start + 2, start + 3]);
+    expect((await t.rows())[0]).toMatchObject({
+      score: 0,
+      submittedAt: start,
+      checkpoint: {
+        practice: [
+          { answerTimes: [start + 1, start + 2], outcome: "correct_after_hint" },
+          { answerTimes: [start + 3], outcome: "correct" },
+        ],
+      },
+    });
+    delete attempts[0].submittedAt;
+    expect((await t.rows())[0].checkpoint).toMatchObject({
+      practice: [
+        { answerTimes: [null, start + 2], answers: ["5", "-5"] },
+        { answerTimes: [start + 3] },
+      ],
+    });
+    expect(await t.resume()).toMatchObject({ stage: "return", position: 3 });
+  } finally {
+    clock.mockRestore();
+  }
 });

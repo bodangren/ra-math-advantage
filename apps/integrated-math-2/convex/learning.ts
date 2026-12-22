@@ -243,6 +243,7 @@ type Guide = NonNullable<ReturnType<typeof checkpoint>>;
 type PracticeResult = {
   prompt: string;
   answers: string[];
+  answerTimes: (number | null)[];
   outcome: "hint" | "correct" | "correct_after_hint" | "worked";
 };
 function reviewForAnswer(guide: Guide, answer: string, savedPrompt?: string) {
@@ -279,7 +280,7 @@ export function checkpointPractice(base: Guide, row: Doc<"activity_submissions">
   const guide = reviewForAnswer(base, row.submissionData.answers.response, attempts[0]?.prompt);
   const results: PracticeResult[] = [];
   const review = startReview(guide, row._id);
-  for (const { prompt, answer, correct } of attempts) {
+  for (const { prompt, answer, correct, submittedAt } of attempts) {
     if (
       review.stage === "return" ||
       review.prompt !== prompt ||
@@ -291,17 +292,28 @@ export function checkpointPractice(base: Guide, row: Doc<"activity_submissions">
     if ((gradeQuestion({ ...task, kind: "numeric" }, answer).score === 1) !== correct) return;
     review.position++;
     if (!correct && !review.hint) {
-      results.push({ prompt, answers: [answer], outcome: "hint" });
+      results.push({
+        prompt,
+        answers: [answer],
+        answerTimes: [submittedAt ?? null],
+        outcome: "hint",
+      });
       review.hint = task.hint;
       continue;
     }
     if (review.hint) {
       const result = results[results.length - 1];
       result.answers.push(answer);
+      result.answerTimes.push(submittedAt ?? null);
       result.outcome = correct ? "correct_after_hint" : "worked";
       delete review.hint;
     } else {
-      results.push({ prompt, answers: [answer], outcome: "correct" });
+      results.push({
+        prompt,
+        answers: [answer],
+        answerTimes: [submittedAt ?? null],
+        outcome: "correct",
+      });
     }
     review.feedback = (correct ? "" : "Worked step. ") + task.explanation;
     review.stage = review.stage === "step" ? "retry" : "return";
@@ -541,7 +553,7 @@ export const submitReview = internalMutation({
       gradeQuestion({ ...replay.guide[current.stage], kind: "numeric" }, answer).score === 1;
     const checkpointPracticeAnswers = [
       ...(row.checkpointPractice ?? []),
-      { prompt, answer, correct },
+      { prompt, answer, correct, submittedAt: Date.now() },
     ];
     const next = checkpointPractice(guide, {
       ...row,

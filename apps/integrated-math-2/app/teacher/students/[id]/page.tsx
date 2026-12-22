@@ -23,6 +23,13 @@ const reportOutcome = {
   worked: "solution",
 };
 
+function reportTime(ms: number) {
+  const date = new Date(ms);
+  return Number.isSafeInteger(ms) && ms >= 0 && date.getUTCFullYear() <= 9999
+    ? date.toISOString()
+    : null;
+}
+
 export default async function StudentEvidence({
   params,
   searchParams,
@@ -42,19 +49,21 @@ export default async function StudentEvidence({
     cursor: query.cursor,
   });
   const submissions = evidence.submissions.map((row) => {
-    const date = new Date(row.submittedAt);
-    const time =
-      Number.isSafeInteger(row.submittedAt) && row.submittedAt >= 0 && date.getUTCFullYear() <= 9999
-        ? date.toISOString()
-        : null;
-    return {
-      ...row,
-      time,
-      checkpoint: row.earlierRevision === undefined ? row.checkpoint : undefined,
-    };
+    const checkpoint = row.earlierRevision === undefined ? row.checkpoint : undefined;
+    let previous = row.submittedAt;
+    const practiceTimes = checkpoint?.practice?.map(({ answers, answerTimes }) =>
+      answers.map((_, i) => {
+        const ms = answerTimes?.[i];
+        if (answerTimes?.length !== answers.length || ms == null || ms < previous) return null;
+        const time = reportTime(ms);
+        if (time) previous = ms;
+        return time;
+      }),
+    );
+    return { ...row, checkpoint, time: reportTime(row.submittedAt), practiceTimes };
   });
   const rows = submissions.flatMap(
-    ({ checkpoint, earlierWork, unverifiedCheckpoint, score, maxScore, time }) => {
+    ({ checkpoint, earlierWork, unverifiedCheckpoint, score, maxScore, time, practiceTimes }) => {
       if (
         !checkpoint ||
         earlierWork ||
@@ -94,6 +103,10 @@ export default async function StudentEvidence({
             step ? reportOutcome[step.outcome] : "none",
             retry ? reportOutcome[retry.outcome] : "none",
           );
+          // A partial timeline cannot show which help was available at the report cutoff.
+          if (practiceTimes?.length && practiceTimes.every((times) => times.every(Boolean))) {
+            cells.push(practiceTimes[0].join(","), practiceTimes[1]?.join(",") ?? "-");
+          }
         }
       }
       return [cells.join("\t")];
@@ -115,8 +128,9 @@ export default async function StudentEvidence({
             answers to find more pages. Dates use Coordinated Universal Time (UTC).
           </p>
           <p>
-            The date applies only to the checkpoint. Optional practice can include later answers and
-            help. It does not change the grade.
+            The first date applies only to the checkpoint. The rows include practice dates if all
+            answers have valid dates. Otherwise, practice can include later help. Optional practice
+            does not change the grade.
           </p>
           <p>
             In the high school report, open Student progress by strand. Select Review IM2
@@ -190,10 +204,21 @@ export default async function StudentEvidence({
                                 {i === 0 ? "Earlier step" : "New problem"}
                               </h4>
                               <p>{prompt}</p>
-                              <p className="break-all">First answer: {answers[0]}</p>
-                              {answers.length > 1 && (
-                                <p className="break-all">Second answer: {answers[1]}</p>
-                              )}
+                              {answers.map((answer, j) => {
+                                const time = s.practiceTimes?.[i]?.[j];
+                                return (
+                                  <div className="break-all" key={j}>
+                                    <p>
+                                      {j === 0 ? "First" : "Second"} answer: {answer}
+                                    </p>
+                                    {time ? (
+                                      <time dateTime={time}>{time}</time>
+                                    ) : (
+                                      <p>Answer date unavailable.</p>
+                                    )}
+                                  </div>
+                                );
+                              })}
                               <p>{practiceFeedback[outcome]}</p>
                             </div>
                           ))}

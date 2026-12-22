@@ -80458,17 +80458,70 @@
         if (!followUp.has(step) || !followUp.has(retry)) return false;
         return retry === "none" || (step !== "none" && step !== "hint");
       }
-      function describe({ score, kind, step, retry }) {
+      // An assisted answer or a solution always starts with a miss and a hint.
+      function datedPractice(fields, step, retry, time, earlierEnd, currentEnd) {
+        if (fields.length !== 2 || step === "none") return null;
+        let previous = time;
+        function read(outcome, field) {
+          const dates = field === "-" ? [] : field.split(",");
+          const count =
+            outcome === "none" ? 0 : outcome === "assisted" || outcome === "solution" ? 2 : 1;
+          if (dates.length !== count) return null;
+          const visible = [];
+          for (const date of dates) {
+            const at = Date.parse(date);
+            if (!Number.isFinite(at) || at < previous || new Date(at).toISOString() !== date)
+              return null;
+            previous = at;
+            if (at < currentEnd) visible.push(at);
+          }
+          return {
+            outcome: !visible.length ? "none" : visible.length < count ? "hint" : outcome,
+            dates: visible,
+          };
+        }
+        const earlier = read(step, fields[0]);
+        const target = read(retry, fields[1]);
+        if (!earlier || !target) return null;
+        return {
+          step: earlier.outcome,
+          retry: target.outcome,
+          stepDates: earlier.dates,
+          retryDates: target.dates,
+          currentPractice: [...earlier.dates, ...target.dates].some((at) => at >= earlierEnd),
+        };
+      }
+      function describe({ score, kind, step, retry, stepDates, retryDates }, earlierEnd) {
+        function result(outcome, dates) {
+          if (!dates) return followUp.get(outcome);
+          if (!dates.length) return "No answer by the cutoff.";
+          return (
+            followUp.get(outcome) +
+            dates
+              .map(
+                (at) =>
+                  "<br>" +
+                  (at < earlierEnd ? "Earlier" : "Current") +
+                  " · " +
+                  new Date(at).toISOString(),
+              )
+              .join("")
+          );
+        }
         if (practice && score === "correct") return "Correct.";
         if (!kind) return score + "/1";
         return (
           (practice ? "Incorrect. " : "0/1. ") +
           "The app gave a " +
           kind +
-          " check.<br>Earlier step · " +
-          followUp.get(step) +
+          " check." +
+          (!stepDates && step !== "none"
+            ? " Follow-up dates unavailable. The work can include later help."
+            : "") +
+          "<br>Earlier step · " +
+          result(step, stepDates) +
           "<br>New problem · " +
-          followUp.get(retry)
+          result(retry, retryDates)
         );
       }
       function nextCheck(lesson, { kind, step, retry }) {
@@ -80555,11 +80608,15 @@
           if (!line.trim()) continue;
           const cells = line.split("\t");
           const [course, at, slug, ordinal, score] = cells;
-          const [kind, step, retry] = cells.slice(practice ? 4 : 5);
+          const [kind, step, retry, ...dates] = cells.slice(practice ? 4 : 5);
           const time = Date.parse(at);
+          const dated = dates.length
+            ? datedPractice(dates, step, retry, time, earlierEnd, currentEnd)
+            : {};
           const lesson = lessons.get(slug);
           if (
-            (practice ? cells.length !== 7 : cells.length !== 5 && (cells.length !== 8 || !kind)) ||
+            !dated ||
+            (!practice && cells.length !== 5 && !kind) ||
             course !== expectedCourse ||
             !lesson ||
             !Number.isFinite(time) ||
@@ -80593,7 +80650,7 @@
             continue;
           }
           if (!byLesson.has(lesson)) byLesson.set(lesson, []);
-          byLesson.get(lesson).push({ at, time, ordinal, score, kind, step, retry });
+          byLesson.get(lesson).push({ at, time, ordinal, score, kind, step, retry, ...dated });
         }
         if (!seen.size) {
           message.textContent = "Paste at least one " + expectedCourse + " row.";
@@ -80627,8 +80684,8 @@
               );
             }),
           );
-          const missed =
-            last.time >= earlierEnd && (practice ? last.score !== "correct" : last.score === "0");
+          const current = last.time >= earlierEnd || last.currentPractice;
+          const missed = current && (practice ? last.score !== "correct" : last.score === "0");
           const targets = missed
             ? skills.filter((id) => checkLinks.some(([, to]) => to === id))
             : [];
@@ -80648,7 +80705,7 @@
                   " · Attempt " +
                   attempt.ordinal +
                   " · " +
-                  describe(attempt) +
+                  describe(attempt, earlierEnd) +
                   "</li>",
               )
               .join("") +
@@ -80667,7 +80724,7 @@
               ? '<p class="small">No Common Core link for these lesson skills. Review the lesson objectives.</p>'
               : "") +
             (missed ? nextCheck(lesson, last) : "") +
-            (last.time >= earlierEnd
+            (current
               ? "<p>" +
                 confirmationLink(lesson.Lesson) +
                 " · Check the method on a different problem before you decide whether to advance.</p>"
@@ -82325,7 +82382,7 @@
           <summary>Review IM1 practice</summary>
           <section class="panel">
             <p>Copy each row from Saved answers for one student in one class. Check the student before you copy each row. The report cannot distinguish students who share a key or have no key. Keep these rows private. Use Coordinated Universal Time (UTC). Each period includes its end date. The current period starts the day after the earlier date.</p>
-            <p>Only the first answer has a date. The earlier step and the new problem show the latest saved work. They can include help or corrections after the cutoff. A correct answer on a later attempt can follow a worked solution. This practice earns no grade.</p>
+            <p>The report shows dated answers through the current cutoff. For older rows, check the date warning. Only the first answer has a date in these rows. Later help can appear. A correct answer on a later attempt can follow a worked solution. This practice earns no grade.</p>
             <p>Check the original question and the student's method. The codes describe skills in the lesson. A checkpoint alone cannot establish mastery or a missing prerequisite. Use separate independent work for the standard decisions above.</p>
             <form>
               <p><label>Earlier IM1 cutoff (UTC) <input type="date" id="im1-earlier"></label></p>
@@ -82343,7 +82400,7 @@
           <section class="panel">
             <p>Paste all relevant pages for one student in one class. Omit names. Use Coordinated Universal Time (UTC). Each period includes its end date. The current period starts the day after the earlier date.</p>
             <p>Check the original question and the student's method. The codes describe skills in the lesson. A checkpoint alone cannot establish mastery or a missing prerequisite. Use separate independent work for the standard decisions above.</p>
-            <p>Only the checkpoint has a date. The earlier step and the new problem can include later help. Older rows can contain a score only. A correction does not verify independent work.</p>
+            <p>The report shows dated answers through the current cutoff. For older rows, check the date warning. Only the checkpoint has a date in these rows. Later help can appear. Older rows can contain a score only. A correction does not verify independent work.</p>
             <form>
               <p><label>Earlier IM2 cutoff (UTC) <input type="date" id="im2-earlier"></label></p>
               <p><label>Current IM2 cutoff (UTC) <input type="date" id="im2-current"></label></p>

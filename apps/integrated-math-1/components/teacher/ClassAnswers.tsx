@@ -93,6 +93,17 @@ export async function ClassAnswers({
       {page.submissions.map(({ student, username, attemptNumber, submittedAt, parts }, i) => {
         const timestamp = new Date(submittedAt).toISOString();
         const specific = parts[0]?.specific;
+        const followUps = parts.slice(1);
+        const dates =
+          followUps.length && followUps.every((part) => part.answeredAt)
+            ? ["step", "retry"].map(
+                (stage) =>
+                  followUps
+                    .filter((part) => part.stage === stage)
+                    .map((part) => part.answeredAt)
+                    .join(",") || "-",
+              )
+            : [];
         return (
           <article key={`${submittedAt}-${i}`} className="space-y-3 rounded-panel border p-5">
             <h3 className="font-display text-xl font-semibold">
@@ -123,6 +134,11 @@ export async function ClassAnswers({
                   Student answer <span className="font-mono-num font-semibold">{part.answer}</span>
                 </p>
                 <p>{result(part)}</p>
+                {part.answeredAt && (
+                  <time className="text-sm text-secondary-text" dateTime={part.answeredAt}>
+                    {part.answeredAt.slice(0, 19).replace("T", " ")} UTC
+                  </time>
+                )}
                 {part.specific && (
                   <>
                     <p>{review.specific.teacher}</p>
@@ -150,7 +166,12 @@ export async function ClassAnswers({
                 Copy this row. Open Student progress. Select Review IM1 practice. Paste rows for one
                 student in one class. Keep the rows private.
               </p>
-              <p>The date and time apply to the first answer only. This practice earns no grade.</p>
+              <p>
+                {dates.length
+                  ? "This row gives the date and time of each answer."
+                  : "The date and time in this row apply to the first answer only."}{" "}
+                This practice earns no grade.
+              </p>
               <EvidenceRows
                 key={JSON.stringify([
                   assignment,
@@ -171,6 +192,7 @@ export async function ClassAnswers({
                   parts[0].correct ? "correct" : specific ? "specific" : "general",
                   stageResult(parts, "step"),
                   stageResult(parts, "retry"),
+                  ...dates,
                 ].join("\t")}
               />
             </details>
