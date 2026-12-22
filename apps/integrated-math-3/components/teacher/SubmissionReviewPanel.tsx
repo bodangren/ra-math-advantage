@@ -30,8 +30,10 @@ function displayAnswer(partId: string, answer: unknown) {
 
 interface SubmissionReviewPanelProps {
   evidence:
-    | (SubmissionEvidence &
-        Pick<LessonPracticeReceipt, "review" | "otherReviews" | "writtenReview">)
+    | (SubmissionEvidence & { exerciseCheck?: string } & Pick<
+          LessonPracticeReceipt,
+          "review" | "otherReviews" | "writtenReview"
+        >)
     | null;
   errorSummary: DeterministicErrorSummary | null;
   onOpenReview?: (evidence: SubmissionEvidence) => void;
@@ -91,6 +93,21 @@ export function SubmissionReviewPanel({
         return (
           <div className="space-y-2">
             <h4 className="text-sm font-medium text-foreground">Student Answers</h4>
+            {evidence.exerciseCheck && (
+              <p className="text-sm">
+                This exercise gives no automatic mastery credit. Check the student&apos;s work
+                first. If you need more evidence,{" "}
+                <a
+                  className="underline font-medium text-primary"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href={"/teacher/assessments?standard=" + evidence.exerciseCheck}
+                >
+                  open exercise check {evidence.exerciseCheck} in a new tab
+                </a>
+                .
+              </p>
+            )}
             {evidence.writtenReview && <WrittenReview task={evidence.writtenReview} teacher />}
             {evidence.review && (
               <div className="rounded-lg border p-3">

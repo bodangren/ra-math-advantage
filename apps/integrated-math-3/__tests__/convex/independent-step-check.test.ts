@@ -373,9 +373,58 @@ it("offers a matching teacher task for a missed operation only", () => {
     const review = reviewErrors(key, [field], "teacher")?.writtenReview;
     expect(review?.partId, key).toBe(field);
     expect(review?.teacherCheck?.code, key + " " + field).toBe(code);
-    expect(reviewErrors(key, [], "teacher")).toBeUndefined();
+    // A full score must suppress error advice. A hold still has a separate evidence question.
+    expect(reviewErrors(key, [], "teacher")).toEqual(
+      Object.hasOwn(credit.assigned, key) ? undefined : { exerciseCheck: key },
+    );
   }
   const review = reviewErrors("4.5-5", ["setup", "product-2"], "teacher")?.writtenReview;
   expect(review?.partId).toBe("setup");
   expect(review?.teacherCheck).toEqual({ code: "4j", step: review?.otherChecks?.[0].step });
+});
+
+it("offers a separate teacher question for verified held and withdrawn exercises even at full score", () => {
+  const expected = Object.entries(AUTHORED_LESSON_EXAMPLES).flatMap(([lesson, examples]) =>
+    examples
+      .map((e) => lesson + "-" + e.number)
+      .filter((key) => !Object.hasOwn(credit.assigned, key)),
+  );
+  expect(expected).toHaveLength(88);
+  for (const key of expected) {
+    const { stable, cases, rubric } = singleMisses(key);
+    const n = rubric.length;
+    const { data, parts } = cases[0];
+    const graded = {
+      ...data,
+      parts: parts.map((p) => ({ ...p, isCorrect: true, score: 1 })),
+    } as typeof data;
+    const teacher = lessonReview(stable, data, n - 1, n, "teacher");
+    expect(teacher?.exerciseCheck, key).toBe(key);
+    if (Object.hasOwn(credit.withdrawn, key)) {
+      expect(teacher).toEqual({ exerciseCheck: key });
+      expect(lessonReview(stable, data, n - 1, n)).toBeUndefined();
+    } else {
+      expect(teacher?.writtenReview?.check).toBeDefined();
+      expect(lessonReview(stable, data, n - 1, n)).not.toHaveProperty("exerciseCheck");
+    }
+    expect(lessonReview(stable, graded, n, n, "teacher")).toEqual({ exerciseCheck: key });
+    expect(lessonReview(stable, graded, n, n)).toBeUndefined();
+    expect(lessonReview(stable, data, n, n, "teacher")).toBeUndefined();
+    expect(
+      lessonReview(stable, { ...data, mode: "guided_practice" }, n - 1, n, "teacher"),
+    ).toBeUndefined();
+    const wrong = {
+      ...data,
+      answers: { ...data.answers, unrelated: parts[0].rawAnswer },
+      parts: parts.map((p, i) => (i ? p : { ...p, partId: "unrelated" })),
+    } as typeof data;
+    expect(lessonReview(stable, wrong, n - 1, n, "teacher")).toBeUndefined();
+  }
+  for (const key of Object.keys(credit.assigned)) {
+    const { stable, cases, rubric } = singleMisses(key);
+    expect(
+      lessonReview(stable, cases[0].data, rubric.length - 1, rubric.length, "teacher")
+        ?.exerciseCheck,
+    ).toBeUndefined();
+  }
 });

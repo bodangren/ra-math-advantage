@@ -297,7 +297,11 @@ export function lessonReview(
   score: number | undefined,
   maxScore: number | undefined,
   audience: "student" | "teacher" = "student",
-): Pick<LessonPracticeReceipt, "review" | "otherReviews" | "writtenReview"> | undefined {
+):
+  | (Pick<LessonPracticeReceipt, "review" | "otherReviews" | "writtenReview"> & {
+      exerciseCheck?: string;
+    })
+  | undefined {
   if (!stableActivityId) return;
   const match = /^math\.im3\.lesson\.(\d+\.\d+)\.example-([1-9]\d*)\.independent$/.exec(
     stableActivityId,
@@ -305,10 +309,10 @@ export function lessonReview(
   if (!match) return;
   const [, lesson, example] = match;
   const key = lesson + "-" + example;
-  // A held skill can have a paper check. A withdrawn task cannot trigger review.
-  if (Object.hasOwn(credit.withdrawn, key)) return;
   const assigned = Object.hasOwn(credit.assigned, key);
-  if (!assigned && !Object.hasOwn(written, key)) return;
+  const withdrawn = Object.hasOwn(credit.withdrawn, key);
+  if (withdrawn && audience !== "teacher") return;
+  if (!assigned && !withdrawn && !Object.hasOwn(written, key)) return;
   const fields = steps[key];
   const checks = fields ? Object.entries(fields) : quadraticChecks(stableActivityId);
   const practice = AUTHORED_LESSON_EXAMPLES[lesson]?.find(
@@ -316,7 +320,7 @@ export function lessonReview(
   )?.independent;
   if (
     !practice ||
-    score === maxScore ||
+    (score === maxScore && (assigned || audience !== "teacher")) ||
     !consistentLessonGrade(data, score, maxScore) ||
     data.parts.some((p) => !answered(p.partId, p.rawAnswer, practice))
   )
@@ -333,9 +337,13 @@ export function lessonReview(
 
   // A missed field identifies work to inspect. The paper task checks one component
   // of this assignment. The field does not establish a prerequisite failure.
-  if (!Object.hasOwn(written, key)) return;
   const rubric = gradeLesson11Practice(practice, {}, true);
   if (rubric.length !== maxScore || rubric.some((p) => !grades.has(p.partId))) return;
+  // Even a full score on a partial task can leave a step untested. The separate
+  // teacher question gives no credit and never restores a withdrawn assignment.
+  const extra = audience === "teacher" && !assigned ? { exerciseCheck: key } : undefined;
+  if (withdrawn || score === maxScore) return extra;
+  if (!Object.hasOwn(written, key)) return;
   const [missed, ...later] = rubric.filter((p) => grades.get(p.partId) === false);
   if (!missed) return;
   const label = (id: string) => practice.fields.find((f) => f.id === id)?.label ?? extraLabels[id];
@@ -361,7 +369,7 @@ export function lessonReview(
     }
   }
   const probe = paperChecks[key]?.[missed.partId];
-  if (!probe) return { writtenReview: task };
+  if (!probe) return { ...extra, writtenReview: task };
   const check = writtenStep(probe);
   const prompts = new Set([check.prompt]);
   const otherChecks = later.flatMap(({ partId }) => {
@@ -371,5 +379,8 @@ export function lessonReview(
     prompts.add(next[1]);
     return [{ partId, step, check: writtenStep(next) }];
   });
-  return { writtenReview: { ...task, check, ...(otherChecks.length ? { otherChecks } : {}) } };
+  return {
+    ...extra,
+    writtenReview: { ...task, check, ...(otherChecks.length ? { otherChecks } : {}) },
+  };
 }

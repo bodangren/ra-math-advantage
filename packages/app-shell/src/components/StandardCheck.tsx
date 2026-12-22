@@ -6,12 +6,16 @@ type Params = AssessmentParams & { standard?: string };
 type Question = {
   prompt: string;
   solution: string;
-  graph?: { xLabel: string; yLabel: string; points: number[][] };
+  graph?: { xLabel: string; yLabel: string } & (
+    | { points: number[][] }
+    | { centerX: number; centerY: number; scale: number }
+    | { start: number; quarter: number; midline: number; offset: number }
+  );
 };
 type Check = {
   title: string;
   lesson: string;
-  row: number;
+  row: number | null;
   criteria: string;
   check: string;
   help: string;
@@ -28,9 +32,31 @@ const stages = {
 };
 const root = "/teacher/assessments";
 const path = (code: string) => root + "?standard=" + code;
-function RateGraph({ graph }: { graph: { xLabel: string; yLabel: string; points: number[][] } }) {
-  const { xLabel, yLabel, points } = graph;
-  const ticks = [0, 1, 2, 3, 4, 5, 6];
+function QuestionGraph({ graph }: { graph: NonNullable<Question["graph"]> }) {
+  const { xLabel, yLabel } = graph;
+  const series = "points" in graph;
+  const ticks = series ? [0, 1, 2, 3, 4, 5, 6] : [0, 1, 2, 3, 4];
+  const x = (i: number) => 40 + (series ? 52 : 78) * i;
+  const y = (i: number) => 232 - (series ? 34 : 51) * i;
+  const xTick = (i: number) =>
+    series ? i : "centerX" in graph ? graph.centerX + 4 * (i - 2) : graph.start + i * graph.quarter;
+  const yTick = (i: number) =>
+    series
+      ? 10 * i
+      : "centerY" in graph
+        ? graph.centerY + (i - 2) * Math.abs(graph.scale)
+        : graph.midline + ((i - 2) * Math.abs(graph.offset)) / 2;
+  const points = series
+    ? graph.points.map(([a, b]) => [x(a), y(b / 10)])
+    : Array.from({ length: 129 }, (_, i) => {
+        if ("centerX" in graph) {
+          // Parameterize by the root so that the curve stays smooth near the vertical tangent.
+          const t = i / 32 - 2;
+          return [x(2 + t ** 3 / 4), y(2 + Math.sign(graph.scale) * t)];
+        }
+        // One cycle starts at an extremum. Each tick spans one quarter of the cycle.
+        return [x(i / 32), y(2 + 2 * Math.sign(graph.offset) * Math.cos((i * Math.PI) / 64))];
+      });
   return (
     <svg
       viewBox="0 0 378 277"
@@ -46,15 +72,15 @@ function RateGraph({ graph }: { graph: { xLabel: string; yLabel: string; points:
       {ticks.map((i) => (
         <g key={i}>
           <path
-            d={`M${40 + 52 * i} 28v204 M40 ${232 - 34 * i}h312`}
+            d={`M${x(i)} 28v204 M40 ${y(i)}h312`}
             stroke="currentColor"
             opacity={i === 0 ? 1 : 0.32}
           />
-          <text x="31" y={237 - 34 * i} textAnchor="end">
-            {10 * i}
+          <text x="31" y={y(i) + 5} textAnchor="end">
+            {yTick(i)}
           </text>
-          <text x={40 + 52 * i} y="249" textAnchor="middle">
-            {i}
+          <text x={x(i)} y="249" textAnchor="middle">
+            {xTick(i)}
           </text>
         </g>
       ))}
@@ -65,11 +91,9 @@ function RateGraph({ graph }: { graph: { xLabel: string; yLabel: string; points:
         fill="none"
         stroke="currentColor"
         strokeWidth="2.5"
-        points={points.map(([x, y]) => [40 + 52 * x, 232 - 3.4 * y].join(",")).join(" ")}
+        points={points.map((point) => point.join(",")).join(" ")}
       />
-      {points.map(([x, y]) => (
-        <circle key={x} cx={40 + 52 * x} cy={232 - 3.4 * y} r="3.5" />
-      ))}
+      {series && points.map(([cx, cy]) => <circle key={cx} cx={cx} cy={cy} r="3.5" />)}
     </svg>
   );
 }
@@ -128,15 +152,23 @@ export function renderStandardCheck(
         </>
       )}
       <p className="whitespace-pre-line">{question.prompt}</p>
-      {question.graph && <RateGraph graph={question.graph} />}
+      {question.graph && <QuestionGraph graph={question.graph} />}
       {key && (
         <>
           <h2 className="font-display text-lg font-semibold">Solution</h2>
           <p>{question.solution}</p>
           <h2 className="font-display text-lg font-semibold">Evidence to check</h2>
           <p>{item.criteria}</p>
+          {item.row === null && (
+            <p>
+              This exercise gives no automatic mastery credit. Check only the steps in the return
+              problem. It can repeat earlier practice. Use a fresh confirmation question before you
+              decide on the full skill.
+            </p>
+          )}
           <h2 className="font-display text-lg font-semibold">
-            Check one step · {item.lesson} · Skill row {item.row}
+            Check one step · {item.lesson}
+            {item.row === null ? "" : " · Skill row " + item.row}
           </h2>
           <p>{item.check}</p>
           <p>{item.help}</p>

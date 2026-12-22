@@ -2,6 +2,9 @@ import Link from "next/link";
 import { renderStandardCheck, type AssessmentParams } from "@math-platform/app-shell/components";
 import checks from "../../../curriculum/standard-checks.json";
 import skills from "../../../curriculum/independent-skill-checks.json";
+import credit from "../../../curriculum/skill-graph/im3-independent-practice-credit.json";
+import exercises from "../../../curriculum/exercise-checks.json";
+import written from "../../../curriculum/independent-written-review.json";
 
 const root = "/teacher/assessments";
 const path = (code: string) => root + "?standard=" + code;
@@ -38,6 +41,9 @@ export function StandardList() {
         </p>
         <a href="#skill-checks" className="inline-block py-2 underline">
           Go to independent skill checks
+        </a>
+        <a href="#exercise-checks" className="block py-2 underline">
+          Go to exercise checks
         </a>
         {Object.entries(areas).map(([prefix, area]) => (
           <section key={prefix} className="card-surface p-5">
@@ -85,10 +91,56 @@ export function StandardList() {
           ))}
         </ul>
       </section>
+      <section
+        id="exercise-checks"
+        className="mx-auto max-w-4xl space-y-5 px-6 pb-12 [overflow-wrap:anywhere]"
+      >
+        <h2 className="font-display text-3xl">Exercise checks</h2>
+        <p>
+          Use these questions when an exercise leaves part of a skill untested. The status applies
+          to the original skill link. Keep the original grade. These questions give no automatic
+          mastery credit.
+        </p>
+        <p>
+          Give direct entry without hints. Check the method before you give help. The return problem
+          can repeat the paper practice. Use independent confirmation on another day. Replace a
+          question if the student has seen it.
+        </p>
+        <ul className="card-surface divide-y divide-border px-5">
+          {Object.entries(exercises).map(([code, item]) => {
+            const [lesson, number] = code.split("-");
+            return (
+              <li key={code}>
+                <Link className="flex flex-wrap gap-x-4 py-3 underline" href={path(code)}>
+                  <strong>
+                    Lesson {lesson} · Example {number}
+                  </strong>
+                  {item.title}
+                </Link>
+                <span>{Object.hasOwn(credit.withdrawn, code) ? "Withdrawn" : "On hold"}</span>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
     </>
   );
 }
 
 export function StandardCheck(params: AssessmentParams & { standard?: string }) {
+  const code = params.standard;
+  if (typeof code === "string" && Object.hasOwn(exercises, code)) {
+    const item = exercises[code as keyof typeof exercises];
+    const [lesson, number] = code.split("-");
+    const reference = { lesson: "IM3 " + lesson + " · Example " + number, row: null };
+    if ("check" in item)
+      return renderStandardCheck(params, "Integrated Math 3", {
+        [code]: { ...item, ...reference },
+      });
+    const [check, help, prompt, solution] = written[code as keyof typeof written];
+    return renderStandardCheck(params, "Integrated Math 3", {
+      [code]: { ...item, ...reference, check, help, return: { prompt, solution } },
+    });
+  }
   return renderStandardCheck(params, "Integrated Math 3", { ...checks, ...skills });
 }

@@ -4359,3 +4359,40 @@ test("compare overall MAP scores with a fixed local course scope", async (t) => 
   assert.equal(await page.locator("#pick option").count(), 12);
   assert.equal(await page.inputValue("textarea"), "");
 });
+
+test("find every IM3 exercise check by lesson without restoring credit or showing teacher keys", async (t) => {
+  const source = "../../../apps/integrated-math-3/curriculum/";
+  const read = name => JSON.parse(readFileSync(new URL(source + name, import.meta.url), "utf8"));
+  const tasks = read("exercise-checks.json");
+  const credit = read("skill-graph/im3-independent-practice-credit.json");
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 820 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Lessons", exact: true }).click();
+  await page.selectOption("#course", "IM3");
+  const guides = page.locator("#list [data-exercises]");
+  const lessons = new Set(Object.keys(tasks).map(code => code.split("-")[0]));
+  assert.equal(await guides.count(), lessons.size);
+  const all = await guides.evaluateAll(nodes=>nodes.map(n=>[n.dataset.exercises,n.textContent]));
+  const perLesson = new Map(all);
+  for (const [code, item] of Object.entries(tasks)) {
+    const lesson = code.split("-")[0];
+    const guide = perLesson.get("IM3."+lesson);
+    const status = Object.hasOwn(credit.withdrawn,code) ? "Withdrawn" : "On hold";
+    assert.ok(guide.includes(code+" · "+status+" · "+item.title),code);
+    assert.ok(!guide.includes(item.entry.prompt) && !guide.includes(item.confirmation.solution));
+  }
+  for (const code of Object.keys(credit.assigned)) {
+    assert.ok(!perLesson.get("IM3."+code.split("-")[0])?.includes(code+" · "),code);
+  }
+  for(const code of ["1.5-11","2.3-7","4.4-1","6.4-7","7.4-5","8.2-1"]) {
+    await page.fill("#search","IM3 "+code);
+    assert.equal(await guides.count(),1,code);
+    await guides.locator("xpath=ancestor::details/summary").click();
+    assert.match(await guides.innerText(),/Go to exercise checks.*no automatic mastery credit/s);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  }
+  await page.selectOption("#course","IM2");
+  assert.equal(await guides.count(),0);
+});

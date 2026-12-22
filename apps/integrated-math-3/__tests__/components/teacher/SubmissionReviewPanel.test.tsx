@@ -525,3 +525,26 @@ describe("SubmissionReviewPanel", () => {
     });
   });
 });
+
+it("links to a separate exercise check only from teacher evidence, even after a full score", () => {
+  const evidence = {
+    ...mockPracticeEvidence,
+    score: 2,
+    submissionData: { ...mockSubmissionData, exerciseCheck: "1.2-4" },
+  };
+  const { rerender } = render(
+    <SubmissionReviewPanel evidence={evidence} errorSummary={null} isOpen />,
+  );
+  expect(screen.queryByRole("link", { name: /exercise check/i })).toBeNull();
+  rerender(
+    <SubmissionReviewPanel
+      evidence={{ ...evidence, exerciseCheck: "8.2-1" }}
+      errorSummary={null}
+      isOpen
+    />,
+  );
+  const link = screen.getByRole("link", { name: /exercise check 8.2-1/i });
+  expect(link).toHaveAttribute("href", "/teacher/assessments?standard=8.2-1");
+  expect(screen.getByText(/Score: 2\/2/)).toBeVisible();
+  expect(screen.getByText(/no automatic mastery credit/i)).toBeVisible();
+});

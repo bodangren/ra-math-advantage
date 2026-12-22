@@ -325,3 +325,157 @@ it("keeps the arc and period questions distinct from both scheduled Module 9 tes
   expect(8 * Math.sin((Math.PI * 42) / 8)).toBeCloseTo(-4 * Math.sqrt(2));
   expect(final.solution).toContain("30 − 4√2 mm");
 });
+
+it("offers a teacher check for each hold and withdrawal without giving students keys", async () => {
+  session.mockRejectedValueOnce(Error("staff only"));
+  await expect(page({ standard: "8.2-1", view: "key" })).rejects.toThrow("staff only");
+  const index = render(await page({}));
+  const links = index.container.querySelectorAll("#exercise-checks li a");
+  expect(links).toHaveLength(88);
+  const tasks = JSON.parse(readFileSync("curriculum/exercise-checks.json", "utf8")) as Record<
+    string,
+    Task
+  >;
+  const written = JSON.parse(
+    readFileSync("curriculum/independent-written-review.json", "utf8"),
+  ) as Record<string, string[]>;
+  const keys = [
+    ...Object.keys(written).filter((k) => !Object.hasOwn(credit.assigned, k)),
+    ...Object.keys(credit.withdrawn),
+  ];
+  expect(Object.keys(tasks).sort()).toEqual(keys.sort());
+  const prompts = new Set([
+    ...Object.values(forms).flatMap((c) => [c.initial.prompt, c.retake.prompt]),
+    ...Object.values({ ...checks(), ...skillChecks() }).flatMap((c) =>
+      stages.map((s) => c[s].prompt),
+    ),
+    ...Object.values(written).flatMap((x) => [x[0], x[2]]),
+  ]);
+  for (const link of links) {
+    const key = link.getAttribute("href")!.split("=")[1];
+    const task = tasks[key];
+    expect(link).toHaveTextContent(task.title);
+    expect(index.container.textContent).not.toContain(task.entry.prompt);
+    expect(link.closest("li")).toHaveTextContent(
+      Object.hasOwn(credit.withdrawn, key) ? "Withdrawn" : "On hold",
+    );
+    for (const q of [task.entry, task.confirmation, ...(task.return ? [task.return] : [])]) {
+      expect(prompts.has(q.prompt), key).toBe(false);
+      prompts.add(q.prompt);
+      expect(q.prompt.length, key).toBeGreaterThan(25);
+      expect(q.solution.length, key).toBeGreaterThan(24);
+    }
+  }
+  index.unmount();
+  for (const [standard, t] of Object.entries(tasks)) {
+    const [check, help, prompt, solution] = written[standard] ?? [
+      t.check,
+      t.help,
+      t.return.prompt,
+      t.return.solution,
+    ];
+    const item = { ...t, return: { prompt, solution } };
+    for (const form of stages) {
+      for (const view of ["questions", "key"]) {
+        const { container, unmount } = render(await page({ standard, form, view }));
+        const article = container.querySelector("article")!;
+        const text = article.textContent!;
+        expect(text).toContain(item[form].prompt);
+        for (const stage of stages)
+          if (stage !== form) expect(text).not.toContain(item[stage].prompt);
+        for (const part of [
+          item[form].solution,
+          check,
+          help,
+          t.criteria,
+          "no automatic mastery credit",
+        ]) {
+          expect(text.includes(part), standard + " " + form + " " + part).toBe(view === "key");
+        }
+        expect(text).not.toContain("Skill row");
+        expect(article.querySelector("a[aria-current]")).toHaveAttribute(
+          "href",
+          "/teacher/assessments?standard=" +
+            standard +
+            "&form=" +
+            form +
+            (view === "key" ? "&view=key" : ""),
+        );
+        unmount();
+      }
+    }
+  }
+}, 30000);
+
+it("asks for estimates before giving exact readings and shows cycles without naming the extrema", async () => {
+  for (const [form, readings] of [
+    ["entry", "49 L and 17 L"],
+    ["confirmation", "12 cm and 45 cm"],
+  ]) {
+    const copy = render(await page({ standard: "1.1-6", form }));
+    expect(copy.container.textContent).not.toContain(readings);
+    expect(copy.container.querySelectorAll("svg circle")).toHaveLength(7);
+    copy.unmount();
+    const answer = render(await page({ standard: "1.1-6", form, view: "key" }));
+    expect(answer.container.textContent).toContain(readings);
+    answer.unmount();
+  }
+  for (const [standard, form, xs, ys] of [
+    ["9.3-3", "entry", [3, 5.5, 8, 10.5, 13], [11, 6, 1, 6, 11]],
+    ["9.3-3", "confirmation", [2, 5, 8, 11, 14], [9, 6, 3, 6, 9]],
+    ["9.4-1", "entry", [40, 90, 140, 190, 240], [9, 3, -3, 3, 9]],
+    ["9.4-1", "confirmation", [-60, 20, 100, 180, 260], [-8, -3, 2, -3, -8]],
+  ] as const) {
+    const { container, unmount } = render(await page({ standard, form }));
+    const graph = screen.getByRole("img");
+    const labels = Array.from(graph.querySelectorAll("text"), (node) => node.textContent);
+    for (const n of [...xs, ...ys]) expect(labels).toContain(String(n));
+    const curve = graph
+      .querySelector("polyline")!
+      .getAttribute("points")!
+      .split(" ")
+      .map((p) => p.split(",").map(Number));
+    expect(curve.length).toBeGreaterThan(50);
+    for (let i = 0; i < 5; i++) {
+      const [x, y] = curve[(i * (curve.length - 1)) / 4];
+      const labelX = Array.from(graph.querySelectorAll('text[text-anchor="middle"]')).find(
+        (n) => n.textContent === String(xs[i]),
+      )!;
+      const labelY = Array.from(graph.querySelectorAll('text[text-anchor="end"]')).find(
+        (n) => n.textContent === String(ys[i]),
+      )!;
+      expect(x).toBeCloseTo(Number(labelX.getAttribute("x")));
+      expect(y).toBeCloseTo(Number(labelY.getAttribute("y")) - 5);
+    }
+    expect(container.querySelector("article p.whitespace-pre-line")!.textContent).not.toMatch(
+      /peaks at|maxima of|troughs at/,
+    );
+    unmount();
+  }
+});
+
+it("uses the plotted root curve to elicit the rule and asks for construction separately", async () => {
+  for (const [form, h, k, a] of [
+    ["entry", -3, 2, -3],
+    ["confirmation", 4, -3, 2],
+  ] as const) {
+    const { container, unmount } = render(await page({ standard: "4.4-7", form }));
+    const graph = screen.getByRole("img");
+    const labels = Array.from(graph.querySelectorAll("text"), (node) => node.textContent);
+    for (const n of [h - 8, h, h + 8, k - 2 * a, k, k + 2 * a]) expect(labels).toContain(String(n));
+    const curve = graph
+      .querySelector("polyline")!
+      .getAttribute("points")!
+      .split(" ")
+      .map((p) => p.split(",").map(Number));
+    for (const [cx, cy] of curve) {
+      const x = h + ((cx - 196) * 8) / 156;
+      const y = k + ((130 - cy) * Math.abs(a)) / 51;
+      expect(((y - k) / a) ** 3 + h).toBeCloseTo(x);
+    }
+    const prompt = container.querySelector("article p.whitespace-pre-line")!.textContent!;
+    expect(prompt).toMatch(/center/);
+    expect(prompt).not.toContain("(");
+    unmount();
+  }
+});

@@ -1,0 +1,1196 @@
+{
+  "1.1-3": {
+    "title": "Revenue and feasible sales",
+    "criteria": "Check both rules and the revenue product. Require a feasible vertex and the full range, including zero sales. Costs are unknown, so this gives no profit estimate.",
+    "entry": {
+      "prompt": "A club sells 140 tickets at $8 each. Each $2 increase reduces sales by 10 tickets. Let x count increases in a continuous model with x ≥ 0. Write the price, sales and revenue rules. Find the domain, revenue range, best x and best price.",
+      "solution": "Price is 8 + 2x. Sales are 140 − 10x, so 0 ≤ x ≤ 14. Multiply to get R = −20x² + 200x + 1120 = 1620 − 20(x − 5)². At x = 5, the price is $18 and revenue is $1,620. At x = 14 sales are zero. Revenue ranges from $0 to $1,620."
+    },
+    "confirmation": {
+      "prompt": "A shop sells 204 bags at $15 each. Each $3 increase reduces sales by 12 bags. Use a continuous model for the number n of increases, with n ≥ 0. Model price, sales and revenue. Give both bounds on n and revenue. Which n and price maximize revenue?",
+      "solution": "Price is 15 + 3n. Sales are 204 − 12n, so 0 ≤ n ≤ 17. Revenue is (15 + 3n)(204 − 12n) = 4356 − 36(n − 6)². The maximum is $4,356 at n = 6 and price $33. With no sales at n = 17, the range is $0 through $4,356."
+    }
+  },
+  "1.1-6": {
+    "title": "Rates from a graph and exact readings",
+    "criteria": "Check the first estimate using the graph scale. Then check the exact signed rate and its meaning over the stated interval. An average does not describe every minute.",
+    "entry": {
+      "prompt": "Use the graph to estimate the average change in tank volume per minute from minute 1 to minute 5. Record the estimate first. Ask your teacher for the exact readings. Verify the rate. Explain the sign and units.",
+      "solution": "After the estimate, give the readings of 49 L and 17 L. The graph suggests about (20 − 50)/4 = −7.5 L/min. The exact rate is (17 − 49)/(5 − 1) = −8 L/min. From minute 1 to minute 5, the tank lost 8 liters per minute on average.",
+      "graph": {
+        "xLabel": "Minutes",
+        "yLabel": "Volume (L)",
+        "points": [
+          [
+            0,
+            53
+          ],
+          [
+            1,
+            49
+          ],
+          [
+            2,
+            33
+          ],
+          [
+            3,
+            36
+          ],
+          [
+            4,
+            21
+          ],
+          [
+            5,
+            17
+          ],
+          [
+            6,
+            8
+          ]
+        ]
+      }
+    },
+    "confirmation": {
+      "prompt": "Use the graph to estimate the average change in water depth per hour from hour 2 to hour 5. Record the estimate first. Ask your teacher for the exact readings. Verify the rate. Interpret the rate.",
+      "solution": "After the estimate, give the readings of 12 cm and 45 cm. From the graph, about (45 − 10)/3 ≈ 11.7 cm/h. The exact rate is (45 − 12)/(5 − 2) = 11 cm/h. From hour 2 to hour 5, the depth increased by 11 centimeters per hour on average.",
+      "graph": {
+        "xLabel": "Hours",
+        "yLabel": "Depth (cm)",
+        "points": [
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            3,
+            21
+          ],
+          [
+            4,
+            39
+          ],
+          [
+            5,
+            45
+          ],
+          [
+            6,
+            50
+          ]
+        ]
+      }
+    }
+  },
+  "1.2-4": {
+    "title": "Locate zeros with a sign table",
+    "criteria": "Check the signs at both ends of each interval. Require midpoint values to justify rounding. A rounded calculator root alone does not show the table method.",
+    "entry": {
+      "prompt": "Use a sign table for f(x) = x² − 2. Bracket each zero between consecutive integers and then between consecutive hundredths. Test the midpoints of the last two intervals. Round each root to the nearest hundredth.",
+      "solution": "At ±1 and ±2, f is −1 and 2. Use (−2, −1) and (1, 2). At ±1.41, ±1.42 and ±1.415 the values are −0.0119, 0.0164 and 0.002225. Each root has magnitude between 1.41 and 1.415. The rounded roots are −1.41 and 1.41."
+    },
+    "confirmation": {
+      "prompt": "Make a sign table for g(x) = (x − 1)² − 7. Find integer brackets for the two zeros. Refine each to adjacent hundredths. Use the midpoint sign in each final bracket to round to the nearest hundredth.",
+      "solution": "At −2, −1, 3 and 4, g gives 2, −3, −3 and 2. Use (−2, −1) and (3, 4). At −1.65 and 3.65, g is 0.0225. At −1.64 and 3.64, g is −0.0304. At −1.645 and 3.645, g is −0.003975. Round outward to −1.65 and 3.65."
+    }
+  },
+  "1.2-5": {
+    "title": "Landing time from a graph",
+    "criteria": "Check the model and the graph bounds for both zeros. Require the physical reason for selecting one time. Check rounding and units separately.",
+    "entry": {
+      "prompt": "A ball starts 20 ft high and moves upward at 64 ft/s. Use h = −16t² + vt + c for seconds t after launch. Write and graph the model with technology. Bracket each zero between consecutive integers. Estimate both times to tenths. Which gives ground contact? Explain.",
+      "solution": "For h = −16t² + 64t + 20, the vertex is (2, 84). Heights at −1, 0, 4 and 5 are −60, 20, 20 and −60 ft. Search (−1, 0) and (4, 5). The zeros are about −0.3 and 4.3 s. Only 4.3 s is after launch."
+    },
+    "confirmation": {
+      "prompt": "A stone leaves an 8 m ledge at 15 m/s upward. Use h = −5t² + vt + c with t in seconds. Write the model. Use technology to graph it. Give integer bounds for each zero. Estimate each to tenths and explain which gives impact.",
+      "solution": "For h = −5t² + 15t + 8, the vertex is (1.5, 19.25). Heights at −1, 0, 3 and 4 are −12, 8, 8 and −12 m. Search (−1, 0) and (3, 4). The zeros are about −0.5 and 3.5 s. The negative time precedes release. Impact occurs at about 3.5 s."
+    }
+  },
+  "1.3-2": {
+    "title": "Products of principal square roots",
+    "criteria": "Check each principal root and each extracted square. Require the sign from i² and a simplified product. A correct magnitude alone is insufficient.",
+    "entry": {
+      "prompt": "Find the principal square roots √(−27) and √(−50). Multiply them. Explain why taking the principal square root of the product of the radicands changes the answer.",
+      "solution": "The roots are 3i√3 and 5i√2. Their product is 15i²√6 = −15√6. Taking √1350 first gives positive 15√6 and loses the sign from i²."
+    },
+    "confirmation": {
+      "prompt": "Find √(−48) and √(−75) as principal roots. Multiply them. Compare with √3600 and explain the signs.",
+      "solution": "The roots are 4i√3 and 5i√3. Multiply to get 20i²(3) = −60. The principal root √3600 is 60. The separate roots contribute two factors of i."
+    }
+  },
+  "1.3-4": {
+    "title": "Match parts of complex numbers",
+    "criteria": "Require real parameters. Check the real equation and the imaginary coefficient equation separately. Verify both values in the original equality.",
+    "entry": {
+      "prompt": "For real a and b, solve 2a − 7 + (5 − 3b)i = 4 + 11i. Show both matching equations. Verify the result.",
+      "solution": "Match real parts to get 2a − 7 = 4, so a = 11/2. Match imaginary coefficients to get 5 − 3b = 11, so b = −2. Substitution gives 11 − 7 + (5 + 6)i = 4 + 11i."
+    },
+    "confirmation": {
+      "prompt": "For real x and y, solve 8 − 4y + (2x + 3)i = −2 − 5i. Give the matching equations and check the pair.",
+      "solution": "The real equation 8 − 4y = −2 gives y = 5/2. The imaginary equation 2x + 3 = −5 gives x = −4. Check 8 − 10 + (−8 + 3)i = −2 − 5i."
+    }
+  },
+  "1.3-5": {
+    "title": "Complex sums and differences",
+    "criteria": "Check each sum and difference independently. Require the additive inverse of the entire second number. Verify the difference by addition.",
+    "entry": {
+      "prompt": "Let z = 8 − 7i and w = −3 + 2i. Write z + w and z − w in standard form. Show −w. Check your difference.",
+      "solution": "Add like parts to get 5 − 5i. Since −w = 3 − 2i, the difference is 11 − 9i. Adding −3 + 2i to this result gives 8 − 7i."
+    },
+    "confirmation": {
+      "prompt": "Let u = −6 − i and v = −2 − 8i. Find u + v and u − v. Write −v before subtracting. Verify the difference.",
+      "solution": "The sum is −8 − 9i. The inverse is −v = 2 + 8i, so u − v = −4 + 7i. Check (−4 + 7i) + (−2 − 8i) = −6 − i."
+    }
+  },
+  "1.3-6": {
+    "title": "Complex multiplication and voltage",
+    "criteria": "Check all four products in each expansion. Check i² and j² separately from collection of like parts. Require volts for the second product.",
+    "entry": {
+      "prompt": "Multiply (2 − 3i)(5 + 4i). Then find V = IZ for current I = 3 + 2j amperes and impedance Z = 5 − j ohms. Show both expansions. Use i² = j² = −1.",
+      "solution": "The product is 10 + 8i − 15i − 12i² = 22 − 7i. Voltage is 15 − 3j + 10j − 2j² = 17 + 7j volts."
+    },
+    "confirmation": {
+      "prompt": "Multiply (−1 + 4i)(3 − 2i). Find V = IZ for current I = 2 − 5j amperes and impedance Z = 3 + 4j ohms. Give all four terms for each product. Use i² = j² = −1.",
+      "solution": "Expand to get −3 + 2i + 12i − 8i² = 5 + 14i. Voltage is 6 + 8j − 15j − 20j² = 26 − 7j volts."
+    }
+  },
+  "1.3-7": {
+    "title": "Division by a complex number",
+    "criteria": "Check the conjugate, the real denominator and the signed numerator separately. Require a reduced quotient and multiplication check.",
+    "entry": {
+      "prompt": "Use the conjugate to simplify (3 + 7i)/(2 − i). Give the new numerator and denominator. Write the result in a + bi form. Check by multiplication.",
+      "solution": "Multiply both parts by 2 + i. The numerator is 6 + 3i + 14i + 7i² = −1 + 17i. The denominator is 4 + 1 = 5. The quotient is −1/5 + (17/5)i. Multiplying by 2 − i gives (15 + 35i)/5 = 3 + 7i."
+    },
+    "confirmation": {
+      "prompt": "Divide 5 − 3i by 1 + 3i using the conjugate. Show the numerator and denominator before reduction. Give a + bi form and verify it.",
+      "solution": "Use 1 − 3i. The numerator is 5 − 15i − 3i + 9i² = −4 − 18i. The denominator is 1 + 9 = 10. The quotient is −2/5 − (9/5)i. Multiplying by 1 + 3i gives (25 − 15i)/5 = 5 − 3i."
+    }
+  },
+  "1.4-3": {
+    "title": "Distance and feasible time",
+    "criteria": "Check the unit conversion and distance equation. Require factoring and both candidate times. Check the time restriction separately.",
+    "entry": {
+      "prompt": "A car starts at 60 mi/h and accelerates at 4 ft/s². When has it traveled 282 ft? Use 1 mi = 5,280 ft, 1 h = 3,600 s and d = vt + at²/2. Factor the equation. Explain both roots.",
+      "solution": "Convert 60 × 5280/3600 = 88 ft/s. Set 88t + 2t² = 282. Divide by 2 and rearrange to get t² + 44t − 141 = (t − 3)(t + 47) = 0. The time −47 s precedes the start. The car takes 3 s."
+    },
+    "confirmation": {
+      "prompt": "A vehicle starts at 45 mi/h and accelerates at 6 ft/s². Find the time to travel 405 ft. Use 5,280 ft per mile, 3,600 s per hour and d = vt + at²/2. Factor and interpret both roots.",
+      "solution": "Convert 45 × 5280/3600 = 66 ft/s. Set 66t + 3t² = 405. Divide by 3 and rearrange to get t² + 22t − 135 = (t − 5)(t + 27) = 0. The time −27 s precedes the start. Use 5 s."
+    }
+  },
+  "1.5-6": {
+    "title": "Cube surface area and edge length",
+    "criteria": "Require all six faces and both square roots. Check that the shortened edge stays positive. Check the area in square units.",
+    "entry": {
+      "prompt": "Each edge of a cube becomes 4 cm shorter. Its new total surface area is 216 cm². Model the area using the original length s. Solve both branches, select the feasible length and check the area.",
+      "solution": "Use 6(s − 4)² = 216 and s > 4. Then s − 4 = ±6, so s = 10 or −2. Only 10 cm works. The new edge measures 6 cm and 6 × 6² = 216 cm²."
+    },
+    "confirmation": {
+      "prompt": "Shorten every edge of a cube by 9 in. The new total surface area is 150 in². Find the original edge length. Show the equation, both candidates and a check. Is a positive candidate always valid?",
+      "solution": "Use 6(s − 9)² = 150, so s − 9 = ±5. Both 14 and 4 are positive. Only 14 in satisfies s > 9. The new length is 5 in and the area is 6 × 5² = 150 in²."
+    }
+  },
+  "1.5-9": {
+    "title": "Vertex form and the extremum",
+    "criteria": "Check the term inside the square and the compensation outside it. Require the vertex, axis, extremum value and a reason for its type.",
+    "entry": {
+      "prompt": "Complete the square for y = −4x² + 24x − 29. Show both adjustments. Give the vertex, axis and extremum. Explain the type of extremum.",
+      "solution": "Write −4(x² − 6x + 9) + 36 − 29 = −4(x − 3)² + 7. The vertex is (3, 7). The axis is x = 3. The squared term has a negative coefficient, so the maximum is 7."
+    },
+    "confirmation": {
+      "prompt": "Put y = 3x² + 24x + 41 in vertex form by completing the square. Show the inside and outside adjustments. Identify the vertex, axis and extremum. Justify your choice.",
+      "solution": "Write 3(x² + 8x + 16) − 48 + 41 = 3(x + 4)² − 7. The vertex is (−4, −7) and the axis is x = −4. The squared term has a positive coefficient, so the minimum is −7."
+    }
+  },
+  "1.5-11": {
+    "title": "Symmetry during flight",
+    "criteria": "Check the model and its square separately. Require a second time in the flight interval. Distinguish the peak time from the maximum height.",
+    "entry": {
+      "prompt": "A flare starts 7 ft above the ground at 128 ft/s upward. Use h = −16t² + vt + c for t seconds. Write both standard and vertex forms. Give the peak time and height. When does the flare repeat its height at t = 1 s?",
+      "solution": "Use h = −16t² + 128t + 7 = −16(t − 4)² + 263. The maximum is 263 ft at 4 s. Reflect 1 across 4 to get 7 s. Both heights are 119 ft."
+    },
+    "confirmation": {
+      "prompt": "A ball starts at 3 m with an upward speed of 25 m/s. Use h = −5t² + vt + c with t in seconds. Give both standard and vertex forms. Find the peak time and height. When else does the ball reach its height at t = 1.5 s?",
+      "solution": "Use h = −5t² + 25t + 3 = −5(t − 2.5)² + 34.25. The peak is 34.25 m at 2.5 s. Reflect 1.5 across 2.5 to get 3.5 s. Both heights are 29.25 m."
+    }
+  },
+  "1.6-1": {
+    "title": "Use the quadratic formula in flight",
+    "criteria": "Check the target height equation, coefficients and discriminant. Check both formula values before deciding how many occur after launch.",
+    "entry": {
+      "prompt": "A ball starts 5 m high at 20 m/s upward. Use h = −5t² + vt + c for seconds t after launch. Use the quadratic formula to find when h = 20 m. Give the coefficients, discriminant and both times. How many occur during flight?",
+      "solution": "Set −5t² + 20t + 5 = 20. Divide the rearranged equation by −5 to get t² − 4t + 3 = 0. The coefficients are 1, −4, 3. The discriminant is 16 − 12 = 4. Then t = (4 ± 2)/2 gives 1 s and 3 s. Both times occur during flight."
+    },
+    "confirmation": {
+      "prompt": "A stone starts 24 m high at 15 m/s upward. Use h = −5t² + vt + c with t in seconds. Use the quadratic formula to find when it passes 4 m. Show the coefficients, discriminant and both candidates. Explain the feasible count.",
+      "solution": "Set −5t² + 15t + 24 = 4. Divide the rearranged equation by −5 to get t² − 3t − 4 = 0. The coefficients are 1, −3, −4. The discriminant is 9 + 16 = 25. Then t = (3 ± 5)/2 gives −1 and 4. Only 4 s occurs after release."
+    }
+  },
+  "1.6-5": {
+    "title": "Classify roots from the discriminant",
+    "criteria": "Check each discriminant and each classification. Require the distinct real root count. A positive discriminant needs a square test to distinguish rational from irrational roots.",
+    "entry": {
+      "prompt": "Use b² − 4ac to classify the roots of each equation. Give the number of distinct real roots and the type of each pair. Explain. Use x² + 4x + 8 = 0, x² − 6x + 9 = 0, x² − 5x + 4 = 0 and x² − 4x + 1 = 0.",
+      "solution": "In order, 16 − 32 = −16 gives two nonreal conjugates and no real roots. The value 36 − 36 = 0 gives one repeated real root. The square 25 − 16 = 9 gives two distinct rational roots. The positive nonsquare 16 − 4 = 12 gives two distinct irrational roots."
+    },
+    "confirmation": {
+      "prompt": "For each equation, use the discriminant to justify the type of roots and count distinct real roots. Use 2x² − 7x + 3 = 0, 2x² + 2x + 3 = 0, 2x² + 4x − 1 = 0 and 4x² − 12x + 9 = 0.",
+      "solution": "In order, the square 49 − 24 = 25 gives two distinct rational roots. The value 4 − 24 = −20 gives two nonreal conjugates and no real roots. The positive nonsquare 16 + 8 = 24 gives two distinct irrational roots. The value 144 − 144 = 0 gives one repeated real root."
+    }
+  },
+  "1.7-5": {
+    "title": "Area with an upper bound",
+    "criteria": "Check the factored inequality, signs and endpoint inclusion. Check the physical restriction separately from the algebraic interval.",
+    "entry": {
+      "prompt": "A 6 m by 9 m plot gains x meters on each dimension, with x > 0. Its area must be at most 130 m². Model the inequality, factor and test all regions. Mark both the algebraic and feasible solutions on number lines. Find the greatest increase.",
+      "solution": "Use (x + 6)(x + 9) ≤ 130, so (x + 19)(x − 4) ≤ 0. The signs from left to right are +, −, +. Shade [−19, 4] with closed endpoints. For x > 0, shade (0, 4] with 0 open. The greatest increase is 4 m."
+    },
+    "confirmation": {
+      "prompt": "A 5 ft by 11 ft panel gains the same positive amount x on each dimension. Its area cannot exceed 112 ft². Write and factor the inequality. Test the regions. Draw the algebraic and feasible solutions on number lines. Give the greatest increase.",
+      "solution": "Use (x + 5)(x + 11) ≤ 112. Then (x + 19)(x − 3) ≤ 0. The signs are +, −, +. Shade [−19, 3] with closed endpoints. Since x > 0, shade (0, 3] with 0 open. The greatest increase is 3 ft."
+    }
+  },
+  "1.8-4": {
+    "title": "Revenue targets and intersections",
+    "criteria": "Check the graph scale, peak and price. Require every feasible intersection and the difference from the target in dollars.",
+    "entry": {
+      "prompt": "A shop models revenue in thousands of dollars by R = −p² + 16p for prices 0 ≤ p ≤ 16 dollars. Graph R and the target of $60,000. Find all intersections. Give the best price, maximum revenue and difference from the target. Can the shop meet it?",
+      "solution": "Plot the zeros at 0 and 16. Use R = 64 − (p − 8)². At $8 the maximum is $64,000, or $4,000 above target. The line R = 60 gives (p − 8)² = 4. The two intersections (6, 60) and (10, 60) both meet the target."
+    },
+    "confirmation": {
+      "prompt": "A seller models revenue in hundreds of dollars by R = −3p² + 30p for prices 0 ≤ p ≤ 10 dollars. Graph R and the target of $8,000. Give the maximum revenue, its price and the difference from the target. Find all intersections and decide if the target is feasible.",
+      "solution": "The zeros are 0 and 10. Plot R = 75 − 3(p − 5)² with vertex (5, 75). The maximum at $5 is $7,500. The line R = 80 lies above the whole curve. There is no intersection. The seller falls $500 short."
+    }
+  },
+  "2.1-5": {
+    "title": "Real zeros and axis contacts",
+    "criteria": "Check the graph and the coordinates of each intercept. Count each contact once. Require an explanation of how the curve behaves on both sides.",
+    "entry": {
+      "prompt": "Use technology to graph y = x³ − 4x² − 3x + 18 for −3 ≤ x ≤ 5. Mark all x-intercepts. Count the distinct real zeros. Which intercepts cross the axis and which touch and turn? Verify by factoring.",
+      "solution": "The curve crosses at (−2, 0) and turns at (3, 0). It stays above the axis on both sides of 3. The factors (x + 2)(x − 3)² confirm one simple zero and one double zero. There are two distinct real zeros."
+    },
+    "confirmation": {
+      "prompt": "Use technology to graph y = x⁴ − 20x² + 64 for −5 ≤ x ≤ 5. Mark each x-intercept. Count the distinct real zeros. Identify crossings or turns at the axis. Check by factoring.",
+      "solution": "The graph crosses at (−4, 0), (−2, 0), (2, 0) and (4, 0). The curve changes sign at each one. The factors (x² − 4)(x² − 16) confirm four distinct simple real zeros."
+    }
+  },
+  "2.2-4": {
+    "title": "Fit and test a polynomial forecast",
+    "criteria": "Check the scatter plot and the four fits. Require a numerical forecast and a separate decision about its use. Check the physical limit and the observed interval.",
+    "entry": {
+      "prompt": "A hall holds 120 people. Counts at hours 0 through 6 are 93, 30, 17, 18, 21, 38 and 105. Plot the data. Fit polynomials of degrees 1 through 4 with technology. Compare R². Use the best fit to predict the count at hour 7. Is the prediction useful?",
+      "solution": "Plot the counts against consecutive hours. R² values are about 0.014, 0.945, 0.945 and 1. The quartic P(t) = 12 + 2t + (t − 3)⁴ fits every point. At hour 7 it gives 26 + 256 = 282 people. This extrapolation exceeds capacity. Reject it."
+    },
+    "confirmation": {
+      "prompt": "Water volumes in liters at hours 0 through 6 are 9, 73, 87, 87, 85, 69 and 3. Make a scatter plot. Fit polynomials of degrees 1 through 4 with technology. Compare R². Predict the volume at hour 7 with the highest R² model. Explain whether to use it.",
+      "solution": "Plot each volume against its hour. R² values are about 0.003, 0.945, 0.945 and 1. The quartic V(t) = 90 − t − (t − 3)⁴ fits every reading. It gives 83 − 256 = −173 L at hour 7. This is outside the measured times. A negative volume is impossible."
+    }
+  },
+  "2.3-2": {
+    "title": "Align powers for sums and differences",
+    "criteria": "Check the missing powers before combining terms. Score addition separately from changing every sign in subtraction.",
+    "entry": {
+      "prompt": "Let A = 2x³ − 5x + 4 and B = −3x³ + 6x² + 2x − 7. Align powers. Find A + B and A − B. Verify both at x = 1.",
+      "solution": "Use coefficients (2, 0, −5, 4) and (−3, 6, 2, −7). Add to get −x³ + 6x² − 3x − 3. Subtract to get 5x³ − 6x² − 7x + 11. At 1, A = 1 and B = −2, giving −1 and 3."
+    },
+    "confirmation": {
+      "prompt": "Let P = 7t² − 2 and Q = 4t³ − 5t² − 3t + 6. Align all powers. Give P + Q and P − Q. Check both at t = 2.",
+      "solution": "Use (0, 7, 0, −2) and (4, −5, −3, 6). The sum is 4t³ + 2t² − 3t + 4. The difference is −4t³ + 12t² + 3t − 8. At 2, P = 26 and Q = 12, giving 38 and 14."
+    }
+  },
+  "2.3-3": {
+    "title": "Subtract and check by addition",
+    "criteria": "Check the signs of every term of the additive inverse. Ask for a separate sum. Verify the difference by adding back the subtracted polynomial.",
+    "entry": {
+      "prompt": "Use F = 3a² − 8a + 2 and G = −2a² + 3a − 9. Write −G. Find F − G and F + G. Check the difference by adding G.",
+      "solution": "Use −G = 2a² − 3a + 9. Add like terms to get F − G = 5a² − 11a + 11 and F + G = a² − 5a − 7. Adding G to the difference gives 3a² − 8a + 2."
+    },
+    "confirmation": {
+      "prompt": "Use U = −5b³ + b and V = 2b³ − b² − 4. Write −V. Find U − V and U + V. Add V to the difference to verify it.",
+      "solution": "Use −V = −2b³ + b² + 4. Then U − V = −7b³ + b² + b + 4 and U + V = −3b³ − b² + b − 4. Adding V to the difference leaves −5b³ + b."
+    }
+  },
+  "2.3-4": {
+    "title": "Distribute a monomial",
+    "criteria": "Require a separate product for every term. Check signs and exponent addition separately. Use substitution to check the result.",
+    "entry": {
+      "prompt": "Expand −3m²n(2m³ − 5mn + 4n²). Write each product before simplifying. Check at m = 1 and n = 2.",
+      "solution": "Distribute to get (−3m²n)(2m³) + (−3m²n)(−5mn) + (−3m²n)(4n²). This is −6m⁵n + 15m³n² − 12m²n³. At (1, 2), −6(2 − 10 + 16) = −12 + 60 − 96 = −48."
+    },
+    "confirmation": {
+      "prompt": "Expand 4uv³(−2u²v + 3v² − 5). Show the individual products. Check at u = 1 and v = −2.",
+      "solution": "Write (4uv³)(−2u²v) + (4uv³)(3v²) + (4uv³)(−5). Add exponents to get −8u³v⁴ + 12uv⁵ − 20uv³. At (1, −2), −32(4 + 12 − 5) = −128 − 384 + 160 = −352."
+    }
+  },
+  "2.3-5": {
+    "title": "Show the products of three binomials",
+    "criteria": "Require all four products from the first two factors. Check cancellation and the second distribution separately. The final polynomial alone cannot show the method.",
+    "entry": {
+      "prompt": "Expand (2x − y)(2x + y)(x − 3y). Show all four products from the first two factors. Explain any cancellation. Show the next distribution.",
+      "solution": "The first product is 4x² + 2xy − 2xy − y² = 4x² − y². The xy terms are opposites. Distribute again to get 4x³ − 12x²y − xy² + 3y³."
+    },
+    "confirmation": {
+      "prompt": "Expand (a + 3b)(a − 3b)(2a + b). Show the four terms before collecting. Explain the cancellation. Distribute the last factor.",
+      "solution": "The first two factors give a² − 3ab + 3ab − 9b² = a² − 9b². The ab terms sum to zero. Multiply by 2a + b to get 2a³ + a²b − 18ab² − 9b³."
+    }
+  },
+  "2.3-7": {
+    "title": "Base area and scaled box volumes",
+    "criteria": "Check the positive dimensions and base area first. Check each volume and its scale factor separately. Distinguish square units from cubic units.",
+    "entry": {
+      "prompt": "A box has base sides x − 1 and x + 3 cm and height 4x cm. A second box has half its volume. A third has half the second volume. Find the domain. Expand the first base area, each volume and the total. Check at x = 2.",
+      "solution": "Use x > 1. The base area is (x − 1)(x + 3) = x² + 2x − 3 cm². Multiply by 4x to get 4x³ + 8x² − 12x. Halving twice gives 2x³ + 4x² − 6x and x³ + 2x² − 3x. Total volume is 7x³ + 14x² − 21x cm³. At 2, the total is 40 + 20 + 10 = 70 cm³."
+    },
+    "confirmation": {
+      "prompt": "A carton has base sides y + 5 and y − 3 inches and height 6y inches. A second carton has one third its volume. A third has half the second volume. Give the domain. Expand the first base area, each volume and their total. Check at y = 4.",
+      "solution": "Use y > 3. Area is (y + 5)(y − 3) = y² + 2y − 15 in². Multiply by 6y to get 6y³ + 12y² − 90y. The other volumes are 2y³ + 4y² − 30y and y³ + 2y² − 15y. Total volume is 9y³ + 18y² − 135y in³. At 4, the total is 216 + 72 + 36 = 324 in³."
+    }
+  },
+  "2.4-1": {
+    "title": "Monomial division and a separate binomial division",
+    "criteria": "Check each term quotient and the original restriction. Require long division for the second task. A correct monomial quotient alone cannot verify this method.",
+    "entry": {
+      "prompt": "Divide 12x⁴ − 18x³ + 6x² by 3x² term by term. Give the original restriction. Then use long division to divide the resulting polynomial by x − 2. Show both subtractions and give the remainder.",
+      "solution": "For x ≠ 0 the term quotients give 4x² − 6x + 2. Subtract 4x(x − 2) to leave 2x + 2. Subtract 2(x − 2) to leave 6. The second quotient is 4x + 2 with remainder 6. The second rational expression is undefined at 2."
+    },
+    "confirmation": {
+      "prompt": "Divide 15t⁵ + 5t⁴ − 35t³ by 5t³ term by term. State the original restriction. Use long division to divide your resulting polynomial by t + 2. Show both subtractions. Give the quotient and remainder.",
+      "solution": "For t ≠ 0 the three quotients give 3t² + t − 7. Subtract 3t(t + 2) to leave −5t − 7. Subtract −5(t + 2) to leave 3. The second quotient is 3t − 5 with remainder 3. The second rational expression is undefined at −2."
+    }
+  },
+  "2.5-2": {
+    "title": "Binomial coefficients and probability",
+    "criteria": "Require a Pascal row or the Binomial Theorem. Check the specified term, total outcomes and probability separately. Check the percent before rounding.",
+    "entry": {
+      "prompt": "Toss a fair coin six times independently. Use Pascal’s triangle or the Binomial Theorem to expand (H + T)⁶. Count outcomes with exactly two heads. Give the probability as a reduced fraction, an exact percent and the nearest whole percent.",
+      "solution": "Pascal row 6 gives H⁶ + 6H⁵T + 15H⁴T² + 20H³T³ + 15H²T⁴ + 6HT⁵ + T⁶. The coefficient of H²T⁴ is 15. There are 2⁶ = 64 outcomes. The probability is 15/64 = 23.4375%, about 23%."
+    },
+    "confirmation": {
+      "prompt": "Spin a fair spinner with equal red and blue halves seven times independently. Use the Binomial Theorem or Pascal’s triangle to expand (R + B)⁷. Count outcomes with exactly four reds. Give the reduced probability, exact percent and nearest whole percent.",
+      "solution": "Pascal row 7 gives R⁷ + 7R⁶B + 21R⁵B² + 35R⁴B³ + 35R³B⁴ + 21R²B⁵ + 7RB⁶ + B⁷. The coefficient of R⁴B³ gives 35 outcomes among 2⁷ = 128. The probability is 35/128 = 27.34375%, about 27%."
+    }
+  },
+  "3.2-1": {
+    "title": "Cubic factors and real zeros",
+    "criteria": "Check the common factor and both cube formulas separately. Require all real zeros, including zero when the variable is a common factor.",
+    "entry": {
+      "prompt": "Factor 2x⁴ − 54x and 8x³ + 125 over the integers. Set each expression equal to zero. Solve over the real numbers.",
+      "solution": "Use 2x(x³ − 27) = 2x(x − 3)(x² + 3x + 9). The real zeros are 0 and 3. The sum of cubes gives (2x + 5)(4x² − 10x + 25), with real zero −5/2. Both quadratic factors have negative discriminants."
+    },
+    "confirmation": {
+      "prompt": "Factor 27t³ − 64 and 3t⁵ + 24t² over the integers. Give all real zeros and their multiplicities.",
+      "solution": "The difference gives (3t − 4)(9t² + 12t + 16), with simple zero 4/3. Extract 3t² to get 3t²(t + 2)(t² − 2t + 4). Zero has multiplicity 2 and −2 has multiplicity 1. Both quadratics have negative discriminants."
+    }
+  },
+  "3.2-2": {
+    "title": "Grouping and common factors",
+    "criteria": "Check the factor common to all terms. Inspect the two groups, the trinomial factors and the difference of squares separately.",
+    "entry": {
+      "prompt": "Factor 2x⁴ − 10x³ + 12x² − 8x² + 40x − 48 over the integers. Group the first three terms and the last three terms.",
+      "solution": "The groups give 2x²(x² − 5x + 6) − 8(x² − 5x + 6). Factor 2(x² − 4)(x² − 5x + 6) to obtain 2(x − 2)²(x + 2)(x − 3)."
+    },
+    "confirmation": {
+      "prompt": "Use two groups of three terms to factor 3y⁴ + 3y³ − 18y² − 27y² − 27y + 162 completely over the integers.",
+      "solution": "Write 3y²(y² + y − 6) − 27(y² + y − 6). This gives 3(y² − 9)(y² + y − 6) = 3(y − 3)(y + 3)²(y − 2)."
+    }
+  },
+  "3.2-3": {
+    "title": "Sixth powers and their zeros",
+    "criteria": "Check the difference of squares and the two cubic factorizations separately. Ask which factors give real zeros.",
+    "entry": {
+      "prompt": "Factor x⁶ − 4096 completely over the integers. Show the two cubic factors. Find every real zero.",
+      "solution": "Use (x³ − 64)(x³ + 64). The factors are (x − 4)(x² + 4x + 16)(x + 4)(x² − 4x + 16). Each quadratic has discriminant −48. Only 4 and −4 are real zeros."
+    },
+    "confirmation": {
+      "prompt": "Factor 64t⁶ − 729 over the integers. Show the difference of squares first. Solve 64t⁶ − 729 = 0 over the reals.",
+      "solution": "Start with (8t³ − 27)(8t³ + 27). This gives (2t − 3)(4t² + 6t + 9)(2t + 3)(4t² − 6t + 9). Each quadratic has discriminant −108. Thus t = ±3/2."
+    }
+  },
+  "3.2-6": {
+    "title": "Quadratic substitutions",
+    "criteria": "Check the exponent pattern before substitution. Require the return to the original variable and all real solutions.",
+    "entry": {
+      "prompt": "Solve x⁶ − 7x³ − 8 = 0 over the reals using a substitution. Can x⁶ − 7x² − 8 be quadratic in a positive integer power of x? Explain.",
+      "solution": "Set u = x³. Then (u − 8)(u + 1) = 0. The cube roots give x = 2 or −1. For the second expression, twice 2 is 4, not 6, so no such substitution works."
+    },
+    "confirmation": {
+      "prompt": "Solve t⁸ − 17t⁴ + 16 = 0 over the reals by substitution. Explain whether t⁸ − 17t³ + 16 is quadratic in a positive integer power of t.",
+      "solution": "Set u = t⁴. Then (u − 1)(u − 16) = 0. Both fourth powers are positive. The real solutions are ±1 and ±2. The second expression fails the pattern because 2 × 3 ≠ 8."
+    }
+  },
+  "3.3-1": {
+    "title": "Cubic identities in arithmetic",
+    "criteria": "Check all partial products. Require a general proof and a separate numerical application.",
+    "entry": {
+      "prompt": "Prove (a + b)(a² − ab + b²) = a³ + b³ for all real a and b. Use the identity to compute 21³ + 9³.",
+      "solution": "Expand to obtain a³ − a²b + ab² + a²b − ab² + b³. Both mixed pairs cancel for all a and b. With a = 21 and b = 9, the result is 30(441 − 189 + 81) = 9990."
+    },
+    "confirmation": {
+      "prompt": "Prove (p − q)(p² + pq + q²) = p³ − q³ by expansion. Use it to calculate 32³ − 29³.",
+      "solution": "Expand to get p³ + p²q + pq² − p²q − pq² − q³. Both mixed pairs cancel for all real p and q. The difference is 3(1024 + 928 + 841) = 8379."
+    }
+  },
+  "3.5-2": {
+    "title": "Possible and actual root counts",
+    "criteria": "Separate possible counts from the counts verified by factoring. Check negative inputs, nonreal roots and graph crossings.",
+    "entry": {
+      "prompt": "For f(x) = x³ − 2x² + 4x − 8, use Descartes’ rule to list all possible counts of positive, negative and nonreal roots. Factor to find every root. Sketch the real graph and label the intercepts.",
+      "solution": "The signs + − + − give 3 or 1 positive roots. All signs for f(−x) are negative. Possible counts are (3,0,0) and (1,0,2). Group to get (x − 2)(x² + 4). Roots are 2 and ±2i. The graph rises through (0,−8) and (2,0) from lower left to upper right."
+    },
+    "confirmation": {
+      "prompt": "For g(t) = t³ + 3t² + 9t + 27, use Descartes’ rule to list possible counts of positive, negative and nonreal roots. Find all roots and sketch the graph with both intercepts.",
+      "solution": "All signs are positive. For g(−t), the signs − + − + give 3 or 1 negative roots. The possible counts are (0,3,0) and (0,1,2). Group to obtain (t + 3)(t² + 9). Roots are −3 and ±3i. The graph rises from lower left through (−3,0) and (0,27) to upper right."
+    }
+  },
+  "4.1-2": {
+    "title": "Four rules and their domains",
+    "criteria": "Check the signs in the difference and every product term. Check the original divisor before canceling a factor.",
+    "entry": {
+      "prompt": "Let f(x) = x² − 25 and g(x) = x + 5 for real x. Find f + g, f − g, fg and f/g. Expand the product. State the domain of each result.",
+      "solution": "The sum is x² + x − 20. The difference is x² − x − 30. The product is x³ + 5x² − 25x − 125. All three allow every real input. Factoring f gives (x − 5)(x + 5), so f/g = x − 5 for x ≠ −5."
+    },
+    "confirmation": {
+      "prompt": "Let p(t) = 2t² + 3 and q(t) = 3t − 9. Find p + q, p − q, pq and p/q. Expand the product. Identify any excluded real inputs.",
+      "solution": "Add or subtract each term to obtain 2t² + 3t − 6 and 2t² − 3t + 12. Distribution gives 6t³ − 18t² + 9t − 27. These rules accept all real inputs. Only (2t² + 3)/(3t − 9) excludes 3, where the divisor vanishes."
+    }
+  },
+  "4.1-3": {
+    "title": "Two changing quantities",
+    "criteria": "Check the combined quantity and its graph. Assess subtraction, multiplication and division separately. Require the time restrictions and the divisor check.",
+    "entry": {
+      "prompt": "Two tanks contain f(t) = 12 + 3t and g(t) = 20 − 5t liters after t minutes, for 0 ≤ t ≤ 4. Find f + g, f − g, fg and f/g with domains. Graph the total and interpret its endpoints.",
+      "solution": "The total is 32 − 2t liters. Its segment joins (0,32) to (4,24). The tanks hold 32 liters together at first and 24 after four minutes. The difference is 8t − 8. The product is 240 − 15t². These use [0,4]. The ratio (12 + 3t)/(20 − 5t) excludes 4, so use [0,4)."
+    },
+    "confirmation": {
+      "prompt": "Two pumps deliver p(t) = 4t and q(t) = 10 + 2t liters per minute for the first 5 minutes, including both endpoints. Find p + q, q − p, pq and q/p with domains. Graph and interpret the combined rate.",
+      "solution": "The segment for 10 + 6t joins (0,10) to (5,40). The combined rate rises from 10 to 40 liters per minute. The difference is 10 − 2t. The product is 40t + 8t². All three use [0,5]. The ratio (10 + 2t)/(4t) uses (0,5] because p(0) = 0."
+    }
+  },
+  "4.3-1": {
+    "title": "Real and complex roots",
+    "criteria": "Check absolute values and odd roots. Distinguish both signs from a principal square root. Verify the imaginary factor independently.",
+    "entry": {
+      "prompt": "For real x, simplify ±√(49x⁶), −√(81x⁴), ∛(−64x⁹) and the principal square root √(−121x²). Which expressions can be nonreal?",
+      "solution": "The principal real square roots are nonnegative. The first two results are ±7|x|³ and −9x². The odd root is −4x³. The last is 11i|x| since i² = −1. Only this result is nonreal for x ≠ 0. It is zero at x = 0."
+    },
+    "confirmation": {
+      "prompt": "For real t, simplify −√(16t¹⁰), ∛(125t⁶), ±√(36t⁴) and the principal square root √(−9t⁶). Specify when the last result is real.",
+      "solution": "The leading minus gives −4|t|⁵. The cube root is 5t². Both signs give ±6t². Since √(t⁶) = |t|³, the last root is 3i|t|³. It is real only at t = 0."
+    }
+  },
+  "4.3-4": {
+    "title": "Powers in depreciation models",
+    "criteria": "Check the elapsed time in years and the ratio inside the root. Require conversions in both directions.",
+    "entry": {
+      "prompt": "The annual depreciation rate is 1 − (T/P)^(1/n), where P is the purchase price and T is the value after n years. Write it with a radical for a 9000-dollar tool after 36 months. Separately, write 1 − ⁵√(S/7000) using a rational exponent.",
+      "solution": "The age is 36/12 = 3 years. Use P = 9000 to get 1 − ∛(T/9000). A fifth root applies the exponent 1/5 to the whole ratio. The second rate is 1 − (S/7000)^(1/5)."
+    },
+    "confirmation": {
+      "prompt": "A car cost 24,000 dollars. After 60 months it is worth V dollars. Write its annual rate 1 − (V/P)^(1/n) as a radical using its age n in years and purchase price P. Change 1 − ⁴√(W/15000) to power form.",
+      "solution": "Use n = 60/12 = 5 and P = 24000. The rate is 1 − ⁵√(V/24000). The fourth root of the ratio in the second rate gives 1 − (W/15000)^(1/4)."
+    }
+  },
+  "4.4-1": {
+    "title": "Square root domains, ranges and graphs",
+    "criteria": "Require a radicand inequality and a range argument. Check the endpoint, direction and two additional plotted points separately.",
+    "entry": {
+      "prompt": "Find the domain and range of y = 3 − 2√(x + 4) algebraically. Sketch the graph. Mark its endpoint and two other points.",
+      "solution": "The condition x + 4 ≥ 0 gives x ≥ −4. Subtracting twice a nonnegative root gives y ≤ 3. The graph starts at (−4,3) and falls rightward through (−3,1) and (0,−1) without a lower bound."
+    },
+    "confirmation": {
+      "prompt": "For y = √(6 − x) − 2, justify the domain and range algebraically. Graph the curve through its endpoint and two more points.",
+      "solution": "The condition 6 − x ≥ 0 gives x ≤ 6. The root takes every nonnegative value, so y ≥ −2. The graph rises to the left from (6,−2) through (5,−1) and (2,0)."
+    },
+    "check": "For y = 7 − √(x − 8), where is the endpoint? Can the output exceed 7?",
+    "help": "Set x − 8 = 0 to get (8,7). The square root is nonnegative, so subtracting it cannot give a value above 7.",
+    "return": {
+      "prompt": "Give the domain and range of y = 2√(x − 5) − 4. Justify both. Draw the graph through three points.",
+      "solution": "Since x − 5 ≥ 0, use x ≥ 5. Twice the root takes every nonnegative value, so y ≥ −4. Start at (5,−4) and rise to the right through (6,−2) and (9,0)."
+    }
+  },
+  "4.4-4": {
+    "title": "Radical inequalities and their boundaries",
+    "criteria": "Check the graph and range of the boundary separately from the solution region. Require an endpoint rule and a point test.",
+    "entry": {
+      "prompt": "Graph y < 4 − √(x + 5). State the domain and range of the square root function. Mark three boundary points and test (−1,1). Explain what happens at x = −5.",
+      "solution": "The square root function has x ≥ −5 and y ≤ 4. Draw a dashed falling curve through (−5,4), (−4,3) and (−1,2). Shade below it only for x ≥ −5. Include the vertical ray x = −5, y < 4. Since 1 < 2, (−1,1) works."
+    },
+    "confirmation": {
+      "prompt": "Graph y ≥ 2√(5 − x) + 1. Mark three boundary points. Give the domain and range of the square root function. Test (1,4) and describe the solutions at x = 5.",
+      "solution": "The curve has x ≤ 5 and y ≥ 1. Draw a solid curve from (5,1) leftward through (4,3) and (1,5). Shade on and above it only for x ≤ 5. Include x = 5, y ≥ 1. The test fails because 4 < 5."
+    }
+  },
+  "4.4-7": {
+    "title": "A root graph and its rule",
+    "criteria": "Check the choice of root, center and scale separately. Require two calculated points and a sketch from the rule.",
+    "entry": {
+      "prompt": "The graph shows part of a translated and vertically scaled square or cube root curve. Identify the root. Read the center and the point at the right edge of the grid. Find the rule. Use it to sketch the graph on paper. Calculate and label two more points.",
+      "solution": "The curve continues on both sides of its center (−3,2). Use y = a∛(x + 3) + 2. At (5,−4), −4 = 2a + 2, so a = −3. Draw a decreasing curve through (−4,5), (−3,2), (−2,−1) and (5,−4).",
+      "graph": {
+        "xLabel": "x",
+        "yLabel": "y",
+        "centerX": -3,
+        "centerY": 2,
+        "scale": -3
+      }
+    },
+    "confirmation": {
+      "prompt": "The graph shows part of a translated and vertically scaled square or cube root curve. Identify the root. Read the center and the point at the left edge of the grid. Find the rule. Use it to sketch the graph on paper. Calculate and label two more points.",
+      "solution": "The graph extends both ways from (4,−3). Use a cube root. At (−4,−7), y = a∛(x − 4) − 3 gives −7 = −2a − 3. Thus a = 2. Draw an increasing curve through (−4,−7), (3,−5), (4,−3) and (5,−1).",
+      "graph": {
+        "xLabel": "x",
+        "yLabel": "y",
+        "centerX": 4,
+        "centerY": -3,
+        "scale": 2
+      }
+    }
+  },
+  "4.5-3": {
+    "title": "Combining and multiplying radicals",
+    "criteria": "Require simplified radical terms, signs in the difference and both cross products. Check unlike radicals separately.",
+    "entry": {
+      "prompt": "Let A = √80 + √2 and B = √125 − 2√2. Simplify A + B, A − B and AB. Show how you group like radicals.",
+      "solution": "Use A = 4√5 + √2 and B = 5√5 − 2√2. Their sum is 9√5 − √2 and their difference is −√5 + 3√2. The product is 100 − 8√10 + 5√10 − 4 = 96 − 3√10."
+    },
+    "confirmation": {
+      "prompt": "Let C = √48 − √7 and D = √27 + 2√7. Find C + D, C − D and CD in simplest radical form. Show the products.",
+      "solution": "Extract squares to obtain C = 4√3 − √7 and D = 3√3 + 2√7. Their sum is 7√3 + √7 and their difference is √3 − 3√7. The product is 36 + 8√21 − 3√21 − 14 = 22 + 5√21."
+    }
+  },
+  "4.5-5": {
+    "title": "Triangle measurements with radicals",
+    "criteria": "Check addition and subtraction separately. Verify all four products, the factor of one half and the area units.",
+    "entry": {
+      "prompt": "A triangle has base 3√5 + √3 cm and perpendicular height 2√5 + 4√3 cm. Find their sum and the height minus the base. Expand all four products and find the exact area.",
+      "solution": "The sum is 5√5 + 5√3 cm. The difference is 3√3 − √5 cm. The product is 30 + 12√15 + 2√15 + 12 = 42 + 14√15. Half gives (21 + 7√15) cm²."
+    },
+    "confirmation": {
+      "prompt": "A triangle has base 5√2 + 2√7 m and perpendicular height √2 + 3√7 m. Find their sum, the base minus the height and the area. Show each product.",
+      "solution": "The sum is 6√2 + 5√7 m. The difference is 4√2 − √7 m. Multiply to get 10 + 15√14 + 2√14 + 42. Divide by 2 for (26 + 17√14/2) m²."
+    }
+  },
+  "4.6-2": {
+    "title": "Checking radical equations",
+    "criteria": "Require a correct odd power and a separate check of both candidates after squaring. Ask why squaring can introduce an extra answer.",
+    "entry": {
+      "prompt": "Solve ∛(3x − 2) = −2 and √(x + 6) = x over the reals. Test all candidates in the original equations. Explain the difference between cubing and squaring.",
+      "solution": "Cubing preserves equivalence. Solve 3x − 2 = −8 to get x = −2, which gives ∛(−8) = −2. Squaring loses the sign. From x² − x − 6 = (x − 3)(x + 2) = 0, test 3 and −2. Only 3 works because √9 = 3 and √4 ≠ −2."
+    },
+    "confirmation": {
+      "prompt": "Solve ∛(5t + 1) = 3 and √(2t + 8) = t. Verify each candidate. Explain any rejection.",
+      "solution": "Cubing gives 5t + 1 = 27, so t = 26/5 and ∛27 = 3. Squaring gives (t − 4)(t + 2) = 0. The input 4 gives √16 = 4. Reject −2 since √4 = 2. Squaring allowed opposite signs to give the same square."
+    }
+  },
+  "4.6-5": {
+    "title": "Zeros and graph intersections",
+    "criteria": "Check both representations. The zero and the intersection must have the same input and different output coordinates.",
+    "entry": {
+      "prompt": "Solve ∛(3x + 1) = 2 by graphing a function with zero at the solution. Then graph both sides together. Label the zero and intersection. Check the exact input and round it to two decimal places.",
+      "solution": "Graph y = ∛(3x + 1) − 2 through (−1/3,−2), (0,−1) and (7/3,0). Shift it up 2 for the left side. The line y = 2 meets that increasing curve at (7/3,2). Cubing gives 3x + 1 = 8, so x = 7/3 ≈ 2.33."
+    },
+    "confirmation": {
+      "prompt": "Solve ∛(5t − 2) = −2. Graph both sides on one grid. On another grid, graph a related function and show its zero. Verify the exact solution and give its decimal value.",
+      "solution": "Graph y = ∛(5t − 2) through (−6/5,−2), (1/5,−1) and (2/5,0). The line y = −2 meets the curve at (−6/5,−2). Shift the curve up 2 to get y = ∛(5t − 2) + 2 with zero (−6/5,0). Cubing gives 5t − 2 = −8, so t = −6/5 = −1.2."
+    }
+  },
+  "6.1-1": {
+    "title": "Logarithms and exponents",
+    "criteria": "Check each base, argument and exponent. Require both directions. Check the reciprocal and fractional exponent separately.",
+    "entry": {
+      "prompt": "Write log₄ 256 = 4, log₃(1/81) = −4 and log₂₇ 3 = 1/3 as powers. Write 9² = 81 as a logarithm. Label the parts of the last logarithm.",
+      "solution": "The powers are 4⁴ = 256, 3⁻⁴ = 1/81 and 27^(1/3) = 3. In log₉ 81 = 2, the base is 9, the argument is 81 and the exponent is 2."
+    },
+    "confirmation": {
+      "prompt": "Change log₆ 36 = 2, log₈(1/64) = −2 and log₁₆ 2 = 1/4 to powers. Write 11⁻² = 1/121 as a logarithm. Label its parts.",
+      "solution": "The powers are 6² = 36, 8⁻² = 1/64 and 16^(1/4) = 2. Write log₁₁(1/121) = −2. The base is 11, the argument is 1/121 and the exponent is −2."
+    }
+  },
+  "6.1-2": {
+    "title": "Reading powers in logarithmic form",
+    "criteria": "Check that the output of each power becomes the argument. Check the reverse conversion separately.",
+    "entry": {
+      "prompt": "Write 3⁵ = 243, 4⁻³ = 1/64 and 49^(1/2) = 7 as logarithms. Change log₅ 125 = 3 to a power. Identify its base and exponent.",
+      "solution": "Use log of the output to recover the exponent. Thus log₃ 243 = 5, log₄(1/64) = −3 and log₄₉ 7 = 1/2. The reverse form is 5³ = 125 with base 5 and exponent 3."
+    },
+    "confirmation": {
+      "prompt": "Convert 6³ = 216, 10⁻⁴ = 0.0001 and 32^(1/5) = 2 to logarithms. Rewrite log₁₂₁ 11 = 1/2 as a power. Identify its base and exponent.",
+      "solution": "Keep each base. Write log₆ 216 = 3, log₁₀(0.0001) = −4 and log₃₂ 2 = 1/5. The final equation gives 121^(1/2) = 11 with base 121 and exponent 1/2."
+    }
+  },
+  "6.1-6": {
+    "title": "Transformations and end behavior",
+    "criteria": "Require three plotted points and the correct transformations. Check the asymptote, domain, range and both limits separately.",
+    "entry": {
+      "prompt": "Graph g(x) = 2 log₃(x + 1) − 4 from parent outputs −1, 0 and 1. State the transformations, domain, range and asymptote. Describe both ends.",
+      "solution": "Shift left 1, stretch vertically by 2 and move down 4. Draw a rising curve through (−2/3,−6), (0,−4) and (2,−2). The domain is x > −1 and the range is all real numbers. As x approaches the asymptote x = −1 from the right, g falls without bound. As x increases without bound, g rises without bound."
+    },
+    "confirmation": {
+      "prompt": "Graph h(x) = −2 log₄(x − 3) + 5. Transform the parent points with outputs −1, 0 and 1. Give the domain, range, asymptote and end behavior.",
+      "solution": "Shift right 3. Reflect over the x-axis, stretch vertically by 2 and shift up 5. Draw a falling curve through (3.25,7), (4,5) and (7,3). The domain is x > 3 and the range is all real numbers. At the asymptote x = 3 from the right, h rises without bound. As x increases without bound, h falls without bound."
+    }
+  },
+  "6.1-8": {
+    "title": "A shifted logarithmic graph",
+    "criteria": "Use the point at x = 1 to identify the shift. Check the other point and both ends of the curve. Require the asymptote and domain.",
+    "entry": {
+      "prompt": "A vertical shift of y = log₂ x passes through (1,−4) and (2,−3). Find and verify the rule. Sketch it. Give the domain, range, asymptote and end behavior.",
+      "solution": "Since log₂ 1 = 0, subtract 4 to get y = log₂ x − 4. At 2 the value is 1 − 4 = −3. Draw an increasing curve through the given points and (4,−2). For x > 0 the range is all real numbers. The curve falls without bound near x = 0 from the right and rises without bound as x increases. The asymptote is x = 0."
+    },
+    "confirmation": {
+      "prompt": "A graph is a vertical shift of y = log₇ x. It contains (1,2) and (49,4). Determine and check the rule. Sketch it and describe its domain, range, asymptote and both ends.",
+      "solution": "At 1 the parent value is zero. Add 2 for y = log₇ x + 2. At 49 the result is 2 + 2 = 4. Draw the rising curve through (1,2), (7,3) and (49,4). The domain is x > 0 and the range is all real numbers. At the asymptote x = 0 from the right, y falls without bound. As x grows without bound, y rises without bound."
+    }
+  },
+  "6.2-3": {
+    "title": "Products of positive arguments",
+    "criteria": "Check the positive factors and the sum formed from the given estimates. Require a separate condensation with a product.",
+    "entry": {
+      "prompt": "Use common logarithms. Given log 2 ≈ 0.3010 and log 7 ≈ 0.8451, expand log 14 and estimate it to four decimal places using these values. Write log 4 + log 11 as one logarithm.",
+      "solution": "Since 14 = 2 × 7, log 14 = log 2 + log 7 ≈ 0.3010 + 0.8451 = 1.1461. Multiply the other arguments to obtain log 44."
+    },
+    "confirmation": {
+      "prompt": "Use common logarithms. Given log 3 ≈ 0.4771 and log 5 ≈ 0.6990, factor and estimate log 15 to four decimal places. Condense log 8 + log 13.",
+      "solution": "Factor 15 as 3 × 5. Add log 3 and log 5 to get approximately 1.1761. The second sum is log(8 × 13) = log 104."
+    }
+  },
+  "6.2-4": {
+    "title": "Quotients of positive arguments",
+    "criteria": "Check which term is subtracted. Require the correct numerator and denominator when condensing a difference.",
+    "entry": {
+      "prompt": "Given log₂ 5 ≈ 2.3219, expand log₂(16/5) and estimate it to four decimal places. Condense log₂ 9 − log₂ 4.",
+      "solution": "Since 16 = 2⁴, subtract log₂ 5 from 4 to get approximately 1.6781. Keep the first argument on top. The second result is log₂(9/4)."
+    },
+    "confirmation": {
+      "prompt": "Use log₅ 2 ≈ 0.4307 to estimate log₅(2/125) to four decimal places. Show the expansion. Write log₅ 7 − log₅ 12 as one logarithm.",
+      "solution": "Since 125 = 5³, the difference log₅ 2 − log₅ 125 is about 0.4307 − 3 = −2.5693. The second difference gives log₅(7/12)."
+    }
+  },
+  "6.2-5": {
+    "title": "Powers in logarithms",
+    "criteria": "Check the exponent as a multiplier and a multiplier as an exponent. Accept the estimate obtained from the stated value.",
+    "entry": {
+      "prompt": "Use common logarithms. Given log 2 ≈ 0.30103, express log 16 as a multiple of log 2. Estimate it to four decimal places using the stated value. Condense 3 log 6.",
+      "solution": "Since 16 = 2⁴, log 16 = 4 log 2 ≈ 1.20412, or 1.2041 using the given value. Moving the other multiplier to the exponent gives log(6³) = log 216."
+    },
+    "confirmation": {
+      "prompt": "Use common logarithms. Given log 3 ≈ 0.47712, expand log 729 using one power. Estimate it to four decimal places from the given value. Write −2 log 5 as one logarithm.",
+      "solution": "Since 729 = 3⁶, log 729 = 6 log 3 ≈ 2.86272, or 2.8627. Move −2 to the exponent to obtain log(5⁻²) = log(1/25)."
+    }
+  },
+  "6.2-6": {
+    "title": "Magnitude and equal logarithms",
+    "criteria": "Check the amplitude ratio and change in magnitude. Require positive arguments, an equation between them and a check in the original equation.",
+    "entry": {
+      "prompt": "Use magnitude M = log₁₀ A for relative amplitude A. A wave has magnitude 5.2. Find the amplitude and magnitude of a wave with one tenth its amplitude. Separately, solve log₁₀(3x − 4) = log₁₀(x + 8). Check the result.",
+      "solution": "Divide 10^5.2 by 10 to get 10^4.2, so the new magnitude is 4.2. Both arguments require x > 4/3. Equate 3x − 4 and x + 8 to get 2x = 12. At x = 6 both logs have argument 14."
+    },
+    "confirmation": {
+      "prompt": "Let M = log₁₀ A for relative amplitude A. A second wave has 100 times the amplitude of a wave of magnitude 3.6. Find its amplitude and magnitude. Solve log₁₀(x²) = log₁₀(4x) and test each candidate.",
+      "solution": "The new amplitude is 100 × 10^3.6 = 10^5.6. Its magnitude is 5.6. Both logarithms require x > 0. Equal arguments give x(x − 4) = 0. Reject 0 because log₁₀ 0 is undefined. At 4 each argument is 16."
+    }
+  },
+  "6.3-1": {
+    "title": "Calculator logarithms and a change of base",
+    "criteria": "Check the sign and rounding of each result. Require the change of base quotient in the correct order. Keep extra digits until the last step.",
+    "entry": {
+      "prompt": "Use a calculator to evaluate log₁₀ 0.017 and log₅ 12. Change the second logarithm to base 10 first. Show eight decimal places and round each answer to four.",
+      "solution": "Enter log(0.017) to get approximately −1.76955108, or −1.7696. Use log(12)/log(5) ≈ 1.54395931, or 1.5440."
+    },
+    "confirmation": {
+      "prompt": "Evaluate log₁₀ 0.052 and log₇ 20 with a calculator. Use a quotient of common logarithms for the second value. Record eight decimal places and then round to four.",
+      "solution": "The first value is log(0.052) ≈ −1.28399666, or −1.2840. The second is log(20)/log(7) ≈ 1.53950185, or 1.5395."
+    }
+  },
+  "6.4-1": {
+    "title": "Natural logarithms and domains",
+    "criteria": "Require conversion in both directions. Check the domain before solving for a shifted variable. Verify the original equation.",
+    "entry": {
+      "prompt": "Rewrite e^u = 18 and e³ = v − 5 as natural logarithms. Give the domain of ln(v − 5) and solve for v. Convert ln w = −4 to exponential form.",
+      "solution": "The equations become ln 18 = u and ln(v − 5) = 3. Require v > 5. Then v = 5 + e³ gives v − 5 = e³. The reverse conversion gives e⁻⁴ = w."
+    },
+    "confirmation": {
+      "prompt": "Write e^t = 1/7 and e⁻² = 6 − s in natural logarithmic form. Find the domain of ln(6 − s) and solve for s. Rewrite ln r = 5 as a power.",
+      "solution": "Write ln(1/7) = t and ln(6 − s) = −2. Require s < 6. Then s = 6 − e⁻² gives 6 − s = e⁻². The reverse conversion is e⁵ = r."
+    }
+  },
+  "6.4-2": {
+    "title": "Exact and estimated natural logarithms",
+    "criteria": "Separate exact equations from approximations. Check the estimate and the conversion back to a logarithm.",
+    "entry": {
+      "prompt": "Write ln(0.003) = a and ln b ≈ −0.4 in exponential form. Use the given approximate logarithm to estimate b to four decimal places. Convert e^y = 14 to a logarithm.",
+      "solution": "The first equation is e^a = 0.003. The second gives b ≈ e^(−0.4) ≈ 0.6703. Taking the natural logarithm of 14 gives ln 14 = y."
+    },
+    "confirmation": {
+      "prompt": "Convert ln(1/25) = p and ln q ≈ −0.7 to powers of e. Use the given approximate logarithm to estimate q to four decimal places. Rewrite e^z = 0.36 as a logarithm.",
+      "solution": "Write e^p = 1/25 and q ≈ e^(−0.7) ≈ 0.4966. The reverse conversion gives ln(0.36) = z."
+    }
+  },
+  "6.4-7": {
+    "title": "Logarithmic models from two or more points",
+    "criteria": "Check the two-point rule independently of the regression. Verify the plotted data, curve, fit statistic and prediction. Compare the input with the observed interval.",
+    "entry": {
+      "prompt": "Plot the observations (1,20), (2,17), (4,16) and (8,11). Fit y = a + b ln x through the first and last points. Then run logarithmic regression on all four points and draw its curve. Report the coefficients and R² to three decimals. Use the unrounded regression to predict y at x = 16 to two decimals. Classify the prediction.",
+      "solution": "At x = 1, a = 20. Solve 11 = 20 + b ln 8 to get b = −9/ln 8 ≈ −4.328. Plot the four points. Regress y on ln x to obtain y ≈ 20.200 − 4.040 ln x with R² ≈ 0.933. Draw a decreasing curve through (1,20.2) and (8,11.8). The estimate 9.00 at 16 is extrapolation because 16 > 8."
+    },
+    "confirmation": {
+      "prompt": "Plot the observations (1,7), (3,13), (9,15) and (27,22). Fit y = a + b ln x through the first and last points. Then run logarithmic regression on all four points and draw its curve. Report the coefficients and R² to three decimals. Use the unrounded regression to predict y at x = 6 to two decimals. Classify the prediction.",
+      "solution": "Use a = 7 and 22 = 7 + b ln 27. Thus b = 15/ln 27 ≈ 4.551. Plot all points. Regress y on ln x to get y ≈ 7.200 + 4.278 ln x with R² ≈ 0.963. Draw a rising curve through (1,7.2) and (27,21.3). The estimate 14.87 at 6 is interpolation since 3 < 6 < 9."
+    },
+    "check": "A model y = a + b ln x passes through (1,5) and (e²,11). Find a and b. Which input gives the intercept in the variable ln x?",
+    "help": "Since ln 1 = 0, x = 1 gives a = 5. Substitute the other point to get 11 = 5 + 2b and b = 3.",
+    "return": {
+      "prompt": "Plot the observations (1,34), (2,29), (4,23) and (8,21). Fit y = a + b ln x through the first and last points. Then run logarithmic regression on all four points and draw its curve. Report the coefficients and R² to three decimals. Use the unrounded regression to predict y at x = 12 to two decimals. Classify the prediction.",
+      "solution": "Use a = 34 and 21 = 34 + b ln 8 to get b = −13/ln 8 ≈ −6.252. Plot all four points. Regress y on ln x to get y ≈ 33.500 − 6.492 ln x and R² ≈ 0.967. Draw a decreasing curve through (1,33.5) and (8,20). The estimate 17.37 at 12 is extrapolation because 12 > 8."
+    }
+  },
+  "7.2-2": {
+    "title": "Sums and differences with shared factors",
+    "criteria": "Check the factoring, least common denominator and original exclusions. Check both numerators and the subtraction sign separately.",
+    "entry": {
+      "prompt": "Let A = 4/(x² − x − 6) and B = 3/(x² + 7x + 10). Show the least common denominator. Simplify A + B and A − B. Give the restrictions.",
+      "solution": "The factors are (x − 3)(x + 2) and (x + 2)(x + 5). Use D = (x − 3)(x + 2)(x + 5). Exclude 3, −2 and −5. Combine 4(x + 5) and 3(x − 3). The sum is (7x + 11)/D. The difference is (x + 29)/D."
+    },
+    "confirmation": {
+      "prompt": "For U = 5/(t² − 4t − 5) and V = 2/(t² − 9t + 20), find V − U and V + U. Show the least common denominator. List all excluded inputs.",
+      "solution": "Factor to get (t − 5)(t + 1) and (t − 5)(t − 4). Use D = (t − 5)(t + 1)(t − 4). Exclude 5, −1 and 4. Combine 2(t + 1) and 5(t − 4). This gives (22 − 3t)/D and (7t − 18)/D, respectively."
+    }
+  },
+  "7.2-3": {
+    "title": "Reciprocal sums and differences",
+    "criteria": "Check both operations, denominator restrictions and units. A correct sum alone does not show subtraction.",
+    "entry": {
+      "prompt": "A lens has positive distances p and q in cm. Its focal length f satisfies 1/f = 1/p + 1/q. Write 1/f and 1/p − 1/q as single fractions. Show the least common denominator and restrictions. Evaluate both for p = 30 and q = 15.",
+      "solution": "Use pq with p, q > 0. The numerators are q and p. The sum is (q + p)/(pq) = 45/450 = 1/10 per cm. The difference is (q − p)/(pq) = −15/450 = −1/30 per cm."
+    },
+    "confirmation": {
+      "prompt": "Two machines each produce one part in a and b minutes, respectively. Write their combined rate and the first rate minus the second as single fractions. Give restrictions. Evaluate both at a = 6 and b = 10.",
+      "solution": "Require a, b > 0. Write the rates as b/(ab) and a/(ab). Together they give (b + a)/(ab) = 16/60 = 4/15 part per minute. The difference is (b − a)/(ab) = 4/60 = 1/15 part per minute."
+    }
+  },
+  "7.3-1": {
+    "title": "Reciprocal functions and excluded inputs",
+    "criteria": "Check the excluded input, asymptotes and both intercepts. Require a table and two branches that approach the correct lines.",
+    "entry": {
+      "prompt": "For y = 6/(x − 2) + 1, find the excluded input, asymptotes and intercepts. Make a table with two points on each side of the excluded input. Sketch both branches.",
+      "solution": "x − 2 = 0 excludes 2. The asymptotes are x = 2 and y = 1. Setting y = 0 gives x = −4. At x = 0, y = −2. A table gives (−4,0), (0,−2), (3,7), (5,3). Draw the left branch below y = 1 and the right branch above it."
+    },
+    "confirmation": {
+      "prompt": "For y = 3 − 8/(x + 2), give the excluded input, asymptotes and intercepts. Tabulate two points on each side of the vertical asymptote and graph the curve.",
+      "solution": "x + 2 = 0 excludes −2. The asymptotes are x = −2 and y = 3. Solve 3(x + 2) = 8 for the intercept (2/3,0). The other is (0,−1). Plot (−6,5), (−4,7), (0,−1), (2,1). The left branch lies above y = 3. The right branch lies below it."
+    }
+  },
+  "7.4-5": {
+    "title": "Classify discontinuities",
+    "criteria": "Check every original restriction before cancellation. Require the coordinates of all holes and the reason for each vertical asymptote.",
+    "entry": {
+      "prompt": "Graph f(x) = (x − 1)(x + 4)(x + 2)/[(x + 4)(x − 1)(x − 3)]. State the reduced rule and all original restrictions. Classify each discontinuity. Give coordinates for any missing points.",
+      "solution": "Exclude −4, 1 and 3. The rule reduces to (x + 2)/(x − 3) = 1 + 5/(x − 3). At the canceled inputs mark open circles at (−4,2/7) and (1,−3/2). The remaining denominator gives a vertical asymptote at x = 3. Draw branches below y = 1 on the left and above it on the right."
+    },
+    "confirmation": {
+      "prompt": "Sketch g(t) = (t² − 16)(t − 1)/[(t + 4)(t − 4)(t + 2)]. Reduce the rule. Classify all excluded inputs. Label any missing points and explain your decisions.",
+      "solution": "Factor t² − 16 = (t − 4)(t + 4). Exclude −4, 4 and −2. Use (t − 1)/(t + 2) = 1 − 3/(t + 2). The holes are (−4,5/2) and (4,1/2). At t = −2 a denominator factor remains. Draw a vertical asymptote there. The left branch lies above y = 1 and the right below."
+    },
+    "check": "For h(x) = (x − 6)/[(x − 6)(x + 1)], what happens at 6 and at −1? Explain.",
+    "help": "Exclude both inputs. The reduced rule 1/(x + 1) gives 1/7 at 6, so the graph has a hole at (6,1/7). The denominator still vanishes at −1. The graph has a vertical asymptote there.",
+    "return": {
+      "prompt": "Graph y = (x − 5)(x + 2)/[(x − 5)(x + 2)(x − 1)]. Reduce the expression. Classify the discontinuities and label any missing points.",
+      "solution": "Exclude −2, 5 and 1. Sketch y = 1/(x − 1) with asymptotes x = 1 and y = 0. Mark holes at (−2,−1/3) and (5,1/4). The remaining denominator gives the vertical asymptote at x = 1."
+    }
+  },
+  "7.5-1": {
+    "title": "Direct and joint variation",
+    "criteria": "Check the ratio for the direct model and the product in the joint model. Verify each signed prediction.",
+    "entry": {
+      "prompt": "A varies directly with u. At u = −4, A = 14. B varies jointly with u and v. At u = −4 and v = 2, B = 12. Find each rule and both outputs at u = 6 and v = −3.",
+      "solution": "Use A = ku. The ratio 14/(−4) gives A = −7u/2, so A = −21. Use B = cuv. Divide 12 by −8 to get B = −3uv/2, so B = 27."
+    },
+    "confirmation": {
+      "prompt": "The price P varies directly with length L. The cost C varies jointly with length L and width W. When L = 5 and W = 4, P and C each equal 60. Find both rules. Will they agree when L = 8 and W = 6?",
+      "solution": "P/L = 60/5 = 12 gives P = 12L. C/(LW) = 60/20 = 3 gives C = 3LW. They give 96 and 144, so they differ."
+    }
+  },
+  "7.5-2": {
+    "title": "One input and two inputs",
+    "criteria": "Check that the two-input rule uses the product. Check the constants and predictions in both rules.",
+    "entry": {
+      "prompt": "R varies jointly with m and n. S varies directly with n. At m = −2 and n = 7, R = 35 and S = −21. Write both rules. Find R and S at m = 4 and n = −5.",
+      "solution": "R/(mn) = 35/(−14) = −5/2. Thus R = −5mn/2 gives 50. S/n = −21/7 = −3. Thus S = −3n gives 15."
+    },
+    "confirmation": {
+      "prompt": "The area A of a design varies jointly with p and q. Its height H varies directly with p. At p = 8 and q = 3, A = 36 and H = 6. Find both constants and rules. What are the outputs if p doubles and q halves?",
+      "solution": "A/(pq) = 36/24 = 3/2, so A = 3pq/2. H/p = 6/8 = 3/4, so H = 3p/4. At p = 16 and q = 1.5 the product stays 24. A stays 36 and H becomes 12."
+    }
+  },
+  "7.5-3": {
+    "title": "Inverse and combined variation",
+    "criteria": "Check the constant product in the inverse rule. Require a separate model with both a direct and an inverse factor. Check restrictions.",
+    "entry": {
+      "prompt": "F varies inversely with x. G varies directly with y and inversely with x. At x = −5 and y = 3, F = 12 and G = −9. Find both rules and restrictions. Evaluate at x = 4 and y = −2.",
+      "solution": "Fx = −60 gives F = −60/x. Gx/y = 15 at the given point gives G = 15y/x. Both require x ≠ 0. The outputs are −15 and −15/2."
+    },
+    "confirmation": {
+      "prompt": "P varies inversely with b. Q varies directly with a and inversely with b. At a = 8 and b = 6 both outputs equal −4. Find the rules and restrictions. Compare the outputs at a = 2 and b = −3.",
+      "solution": "Pb = −24 gives P = −24/b. Qb/a = −3 at the given point gives Q = −3a/b. Exclude b = 0. The outputs are 8 and 2, so P is four times Q."
+    }
+  },
+  "7.5-4": {
+    "title": "Solve for a divisor",
+    "criteria": "Check the two constants independently. Check how the student solves for each nonzero divisor.",
+    "entry": {
+      "prompt": "X varies directly with Y and inversely with Z. X = 8 when Y = −6 and Z = 3. Find Z for X = 2 and Y = 5. Separately, W varies inversely with Z. W = 9 when Z = 8. Find Z when W = −6. Show both rules.",
+      "solution": "Use X = kY/Z. Then k = 8(3)/(−6) = −4. From 2Z = −4(5), Z = −10. For W = c/Z, c = 72. From −6Z = 72, Z = −12. Both divisors are nonzero."
+    },
+    "confirmation": {
+      "prompt": "D varies directly with m and inversely with n. D = −15 at m = 5 and n = −2. Find n when D = 8 and m = 12. In another model E varies inversely with n. E = −15 at n = −2. Find n when E = 8. Show your models.",
+      "solution": "D = 6m/n since (−15)(−2)/5 = 6. Solve 8n = 72 to get n = 9. E = 30/n since (−15)(−2) = 30. Solve 8n = 30 to get n = 15/4. Neither divisor is zero."
+    }
+  },
+  "7.5-5": {
+    "title": "Distance and inverse variation",
+    "criteria": "Check both population factors and the square on distance. Verify the separate inverse rule and the predicted quantities.",
+    "entry": {
+      "prompt": "Mean daily messages M vary jointly with populations P and Q in thousands and inversely with distance d squared. At P = 4, Q = 6, d = 2, M = 90. A separate rate R varies inversely with d and equals 90 at d = 2. Find both rules. Predict M and R for P = 8, Q = 5 and d = 4.",
+      "solution": "M = kPQ/d² gives k = 90(4)/24 = 15. R = c/d gives c = 180. At the new inputs M = 15(8)(5)/16 = 37.5 messages per day on average. R = 180/4 = 45. Use d > 0."
+    },
+    "confirmation": {
+      "prompt": "Mean daily visits V vary jointly with two town sizes A and B and inversely with the square of distance d. A fee F varies inversely with d. At A = 12, B = 5 and d = 3, V = 80 and F = 30. Find both models. Triple d with A and B fixed. Estimate both results to two decimal places.",
+      "solution": "V = kAB/d² gives k = 80(9)/60 = 12. F = 90/d since Fd = 90. At d = 9, V = 720/81 ≈ 8.89 visits per day and F = 90/9 = 10.00. Tripling a positive distance divides V by nine and F by three."
+    }
+  },
+  "8.1-1": {
+    "title": "Systematic samples and bias",
+    "criteria": "Check the population, selection interval and sample. Ask how the list order affects representation. Check the survey wording separately.",
+    "entry": {
+      "prompt": "A coach wants the views of all 300 club members. Each row of the list has six people in the same order, with the captain first. The coach asks members 1, 7, 13 and so on, “Do you support our excellent new schedule?” Describe the population, sample and method. Explain two risks of bias. Improve the selection and question.",
+      "solution": "The population is all 300 members. The systematic sample takes every sixth name, giving 50 captains. It omits all other members. The word ‘excellent’ favors approval. Draw 50 names at random from the full list. Ask whether members favor, oppose or have no opinion on the new schedule."
+    },
+    "confirmation": {
+      "prompt": "At a school of 800, each group of eight names lists the tutor first and seven learners next. All are students. A survey asks students 1, 9, 17 and so on, “Should we keep the tutoring program?” Identify the population, sample and method. Assess selection bias. Give a fairer plan and a balanced response set.",
+      "solution": "The population is all 800 students. The systematic sample selects 100 tutors at an interval of eight. It excludes learners, whose views may differ. Select 100 students at random from the full list. Offer yes, no and unsure."
+    }
+  },
+  "8.1-5": {
+    "title": "Design two survey items",
+    "criteria": "Review the actual wording and response choices for both measures. Require one neutral question per measure, distinct choices and a sampling plan.",
+    "entry": {
+      "prompt": "A music center wants to learn which new class its members prefer and which day they prefer. State the objective, population and two measures. Propose a fair sample. Write two neutral single-choice questions. Give a balanced response set for each.",
+      "solution": "Survey a random sample from all members to estimate preferred class and day. Ask each member to choose one answer per question. Which class would you add? Guitar, drums, piano, other, none or no preference. Which day would you prefer for a class? Monday, Saturday, Sunday, other, none or no preference."
+    },
+    "confirmation": {
+      "prompt": "A sports club wants members’ views on new equipment and the main reason for their choice. Identify the objective, population and measures. Give a sampling plan. Write one neutral question per measure. Give choices that permit one response to each question.",
+      "solution": "Draw a random sample of all club members to learn their first equipment choice and main reason. Ask for one answer each. Which item would you add? Mats, weights, bikes, other, none or no preference. What is your main reason? Cost, space, ease of use, other or no single reason."
+    }
+  },
+  "8.2-1": {
+    "title": "Compare observed and predicted chances",
+    "criteria": "Check the theoretical model and observed rate separately. Require a comparison and the difference in percentage points. Check rounding after subtraction.",
+    "entry": {
+      "prompt": "A fair die has six faces numbered 1 to 6. In 120 rolls, 26 show a 5. Find the theoretical and experimental chances of a 5 as percentages. Which is larger? Give the difference in percentage points. Round to tenths.",
+      "solution": "One of six faces gives 1/6 ≈ 16.7%. The observed rate is 26/120 ≈ 21.7%. The experimental rate is higher by (26 − 20)/120 × 100 = 5.0 percentage points."
+    },
+    "confirmation": {
+      "prompt": "A bag holds 3 green and 5 gray counters. Draw at random, replace the counter and mix each time. Green appears 52 times in 160 draws. Find both probabilities of green as percentages. Compare them and state the difference in percentage points.",
+      "solution": "The model gives 3/8 = 37.5%. The experiment gives 52/160 = 32.5%. The theoretical value is larger by 37.5 − 32.5 = 5 percentage points."
+    },
+    "check": "A team expects success in 40% of trials. It observes 18 successes in 50 trials. How many percentage points separate the rates?",
+    "help": "Divide 18 by all 50 trials to get 36%. Subtract 36 from 40. The observed rate is lower by 4 percentage points.",
+    "return": {
+      "prompt": "A fair coin lands heads 46 times in 80 tosses. Give the theoretical and experimental probabilities of heads as percentages. Which is larger and by how many percentage points?",
+      "solution": "The two equally likely outcomes give 50% heads. The observed rate is 46/80 = 57.5%. The experimental rate is larger by 7.5 percentage points."
+    }
+  },
+  "8.4-1": {
+    "title": "Measured quantities and count distributions",
+    "criteria": "Require a continuous measurement with units and a discrete count. Check every probability and the weighted mean separately.",
+    "entry": {
+      "prompt": "For a future delivery, classify the exact travel time in minutes and the number of stops. Explain. Select one of 25 past deliveries at random. Five had 1 stop, twelve had 2 and eight had 3. Give the probability distribution of the count. Check the total and interpret the mean.",
+      "solution": "Exact time is continuous because fractions of a minute are possible. The count is discrete because stops are whole units. For 1, 2 and 3 stops the probabilities are 5/25, 12/25 and 8/25. They sum to 1. Repeated random selections average (5 + 24 + 24)/25 = 2.12 stops in the long run."
+    },
+    "confirmation": {
+      "prompt": "A plant study records exact stem length in cm and the number of buds. Classify both variables and explain. Select one plant at random from 30. Nine have 0 buds, fifteen have 1 and six have 2. Make a distribution for the bud count. Check the total. Interpret the expected count.",
+      "solution": "Length in cm can vary continuously. Bud counts take discrete whole values. For 0, 1 and 2 buds the probabilities are 0.3, 0.5 and 0.2. They total 1. The long-run average for random selections is 0(0.3) + 1(0.5) + 2(0.2) = 0.9 bud per plant."
+    }
+  },
+  "8.4-6": {
+    "title": "Signed deviations and normal areas",
+    "criteria": "Check both signed deviations and division by the standard deviation. Require the area between the two standardized limits.",
+    "entry": {
+      "prompt": "Lengths follow a normal distribution with mean 32 cm and standard deviation 2.4 cm. For 29 cm and 33.2 cm, find the signed deviations and z-scores. Use a cumulative normal table to estimate the proportion between them.",
+      "solution": "The deviations are −3 cm and 1.2 cm. Divide by 2.4 cm to get −1.25 and 0.50. The left areas are 0.1056 and 0.6915. The difference is 0.5859, about 58.59%."
+    },
+    "confirmation": {
+      "prompt": "Times follow a normal distribution with mean 18 s and standard deviation 1.5 s. For 16.8 s and 20.25 s find each signed deviation and z-score. Use a cumulative normal table to estimate the percentage between those times.",
+      "solution": "The deviations are −1.2 s and 2.25 s. Divide by 1.5 s for −0.80 and 1.50. Subtract the left areas to get 0.9332 − 0.2119 = 0.7213, or about 72.13%."
+    }
+  },
+  "8.4-7": {
+    "title": "Interval probabilities from raw measurements",
+    "criteria": "Check the conversion from measurements to z-scores. Verify the order of the left areas and the subtraction, including same-side limits.",
+    "entry": {
+      "prompt": "A normal distribution has mean 72 kg and standard deviation 5 kg. Find the z-scores for 74 kg and 80 kg. Use a cumulative normal table to estimate the probability of a value between these bounds. Give four decimal places.",
+      "solution": "The bounds give (74 − 72)/5 = 0.40 and (80 − 72)/5 = 1.60. Subtract the two left areas to get 0.9452 − 0.6554 = 0.2898."
+    },
+    "confirmation": {
+      "prompt": "Travel times follow a normal distribution with mean 45 minutes and standard deviation 4 minutes. Find the z-scores and cumulative table entries for 39 and 44 minutes. What fraction of trips lie between those times? Give four decimal places.",
+      "solution": "The z-scores are −6/4 = −1.50 and −1/4 = −0.25. The table gives 0.0668 and 0.4013. The difference is 0.3345."
+    }
+  },
+  "8.5-1": {
+    "title": "Intervals for a population mean",
+    "criteria": "Check the critical value, standard error and margin separately. Require both endpoints. Check that the interpretation addresses the population mean.",
+    "entry": {
+      "prompt": "An independent random sample of 225 eggs has mean mass 58 g. The population standard deviation is 6 g. Find the positive critical z-value and margin for 95% confidence. Give and interpret the interval for the mean. Round masses to hundredths.",
+      "solution": "Use z = 1.96 and standard error 6/√225 = 0.4 g. The margin is 1.96(0.4) = 0.784 g, about 0.78 g. We are 95% confident that the population mean egg mass lies between 57.22 and 58.78 g."
+    },
+    "confirmation": {
+      "prompt": "An independent random sample of 144 commuters has mean travel time 36 minutes. The population standard deviation is 9 minutes. Find the positive critical z-value and margin for 90% confidence. Compute and interpret the interval for the mean. Round times to hundredths.",
+      "solution": "Use z = 1.645 and standard error 9/12 = 0.75 minute. The margin is 1.645(0.75) ≈ 1.23 minutes. We are 90% confident that the population mean commute lies between 34.77 and 37.23 minutes."
+    }
+  },
+  "8.5-4": {
+    "title": "Check and estimate a population proportion",
+    "criteria": "Check the implied count and the course minimum of five per outcome. Require a separate valid estimate from the new sample. Check both bounds and the population interpretation.",
+    "entry": {
+      "prompt": "A report gives an exact symmetric interval from 0.74 to 0.82 for a sample of 18. It centers the interval on the sample proportion. Check the midpoint, margin, implied counts and minimum of five per outcome. In a new independent random sample of 400 from a large town, 300 favor a park. Use z = 1.96 to estimate the town proportion at 95% confidence.",
+      "solution": "The center is 0.78 and the margin is 0.04. Counts 14.04 and 3.96 are impossible. The second is below five. The new counts 300 and 100 pass. Use 0.75 ± 1.96√(0.75 × 0.25/400). We are 95% confident that about 70.76% to 79.24% of the town favor the park."
+    },
+    "confirmation": {
+      "prompt": "A report gives an exact symmetric interval from 0.06 to 0.16 for 30 people. It centers the interval on the sample proportion. Check the center, margin, implied counts and minimum of five per outcome. A new independent random survey of 625 city residents finds 125 cyclists. Use z = 1.96 to estimate the city proportion at 95% confidence.",
+      "solution": "The center is 0.11 and the margin is 0.05. Counts 3.3 and 26.7 are impossible. The first is below five. The fresh counts 125 and 500 pass. Use 0.20 ± 1.96√(0.20 × 0.80/625). We are 95% confident that about 16.86% to 23.14% of city residents are cyclists."
+    }
+  },
+  "9.1-1": {
+    "title": "Draw a turn and name its equivalents",
+    "criteria": "Check the initial ray, direction and quadrant. Verify each proposed measure by a whole-turn difference.",
+    "entry": {
+      "prompt": "Draw 232° in standard position. Show the direction and terminal ray. Give a positive and a negative coterminal measure different from 232°. Explain.",
+      "solution": "Rotate counterclockwise from the positive x-axis to 52° past the negative x-axis in quadrant III. Add 360° to get 592°. Subtract 360° to get −128°. These full turns leave the ray unchanged."
+    },
+    "confirmation": {
+      "prompt": "Draw −142° in standard position. Label both rays and the direction. Find two other coterminal angles of opposite signs. Justify them.",
+      "solution": "Turn clockwise from the positive x-axis through 142°. The ray ends 38° below the negative x-axis in quadrant III. Add or subtract a full turn to get 218° and −502°."
+    }
+  },
+  "9.1-2": {
+    "title": "Several complete turns",
+    "criteria": "Check the signed whole turns, remainder and final ray separately. Require coterminal measures of both signs.",
+    "entry": {
+      "prompt": "Draw −995° in standard position. Mark all complete turns and the remainder. Give the signed count of full turns. Give a positive and a negative coterminal angle within one turn.",
+      "solution": "Start at the positive x-axis. Draw two clockwise turns, then another 275° clockwise. The signed count is −2. Since −995° = −720° − 275°, the ray is in quadrant I. Use −275° or −275° + 360° = 85°."
+    },
+    "confirmation": {
+      "prompt": "A pointer starts on the positive x-axis and turns counterclockwise through 1240°. Sketch its path. Show the signed number of whole turns and the remainder. Give two coterminal measures of opposite signs within one turn.",
+      "solution": "Draw three positive turns and a further 160° because 1240° − 3(360°) = 160°. The terminal ray lies 20° above the negative x-axis. The two angles are 160° and 160° − 360° = −200°."
+    }
+  },
+  "9.1-3": {
+    "title": "Recognize coterminal rays",
+    "criteria": "Check the drawing and each angle independently. Equal acute angles with the axes can lead to different rays.",
+    "entry": {
+      "prompt": "Which of −290°, 110° and 430° are coterminal with 70°? Draw all four angles in standard position. Give a rule for all measures coterminal with 70°.",
+      "solution": "From the positive x-axis draw 70°, 110° and 430° counterclockwise and −290° clockwise. The ray at 70° also represents 70° ± 360°, or −290° and 430°. The ray at 110° is in quadrant II. The rule is 70° + 360°n for integer n."
+    },
+    "confirmation": {
+      "prompt": "Draw −180° in standard position. Give one other negative and one positive coterminal angle. Sketch their rotations too. Explain whether 360° lies on the same ray.",
+      "solution": "Rotate clockwise half a turn from the positive x-axis. Subtract a turn for −540° and add a turn for 180°. Show one and a half clockwise turns and one counterclockwise half turn. All end on the negative x-axis. A 360° turn ends on the positive x-axis."
+    }
+  },
+  "9.1-4": {
+    "title": "Signed degree measures and arc length",
+    "criteria": "Check the signs and both conversion factors. Require the magnitude in radians for a positive distance.",
+    "entry": {
+      "prompt": "A radius of 15 cm rotates through −132°. Convert to radians. How far does its tip travel? Convert a separate turn of 13π/18 radians to degrees. Show both factors.",
+      "solution": "Multiply −132° by π/180° to get −11π/15 radians. Use 15 × 11π/15 = 11π cm. Multiply 13π/18 by 180°/π to get 130°."
+    },
+    "confirmation": {
+      "prompt": "A wheel of radius 14 m turns through 225°. Convert to radians and find the exact distance along the rim for this angle. Convert −4π/9 radians to degrees. Show both factors.",
+      "solution": "Use 225° × π/180° = 5π/4 radians. The length is 14 × 5π/4 = 35π/2 m. Multiply −4π/9 by 180°/π to get −80°."
+    }
+  },
+  "9.1-5": {
+    "title": "Radian measures and distance",
+    "criteria": "Check conversion from radians and the separate conversion from degrees. Check the radius and the sign of the distance.",
+    "entry": {
+      "prompt": "A pointer of length 16 mm rotates −9π/8 radians. Convert the rotation to degrees. Give its tip’s exact travel distance. Express a second rotation of 54° in radians.",
+      "solution": "Multiply −9π/8 by 180°/π to get −202.5°. The tip travels 16 × 9π/8 = 18π mm. Use 54° × π/180° = 3π/10 radians."
+    },
+    "confirmation": {
+      "prompt": "A disk of diameter 30 cm rotates through 7π/15 radians. Give the angle in degrees and the arc length at the rim. Convert a separate clockwise turn of 126° to signed radians.",
+      "solution": "Multiply 7π/15 by 180°/π to get 84°. The radius is 15 cm. The arc measures 15 × 7π/15 = 7π cm. For clockwise rotation use −126° × π/180° = −7π/10 radians."
+    }
+  },
+  "9.1-6": {
+    "title": "Clock motion and arc distance",
+    "criteria": "Check the fraction of a turn, direction, conversions in both directions, exact distance and rounding.",
+    "entry": {
+      "prompt": "A 9 cm minute hand moves from 1:00 to 1:20. Give its direction and angle magnitude in degrees. Convert to radians. Find the exact path length of the tip and round to hundredths. Convert a separate sweep of 5π/9 radians to degrees.",
+      "solution": "The clockwise hand covers 20/60 of a turn, or 120°. Multiply by π/180° to get 2π/3 radians. The tip travels 9 × 2π/3 = 6π ≈ 18.85 cm. The other sweep is (5π/9)(180°/π) = 100°."
+    },
+    "confirmation": {
+      "prompt": "A second hand is 8 cm long. It moves for 45 seconds. Give the direction, angle magnitude in degrees and equivalent radians. Find the exact distance the tip travels and round to hundredths. Convert a separate turn of 7π/10 radians to degrees.",
+      "solution": "Clockwise motion covers 45/60 of a turn, or 270°. Multiply by π/180° to get 3π/2 radians. The tip travels 8 × 3π/2 = 12π ≈ 37.70 cm. The other turn is (7π/10)(180°/π) = 126°."
+    }
+  },
+  "9.2-5": {
+    "title": "A reference angle and an exact value",
+    "criteria": "Check the ray, quadrant, coterminal angle and reference angle. Then check the function magnitude and sign.",
+    "entry": {
+      "prompt": "Draw −315° in standard position. Give a coterminal angle in [0°,360°), its quadrant and the reference angle. Use this work to find the exact cosine of −315°.",
+      "solution": "Turn clockwise from the positive x-axis. Adding 360° gives 45°, so the ray lies in quadrant I. The reference angle is 45°. Cosine is positive there, so cos(−315°) = √2/2."
+    },
+    "confirmation": {
+      "prompt": "Draw −120° in standard position. Give a coterminal angle in [0°,360°), the quadrant and the reference angle. Find the exact sine of −120°. Explain its sign.",
+      "solution": "Rotate clockwise 120° from the positive x-axis. Add 360° to get 240° in quadrant III. The reference angle is 240° − 180° = 60°. The y-coordinate is negative, so sin(−120°) = −√3/2."
+    }
+  },
+  "9.2-7": {
+    "title": "Two right triangles with different angles",
+    "criteria": "Check which leg touches each marked angle. Require separate equations for the sloping length and the ground distance. Check units and rounding.",
+    "entry": {
+      "prompt": "A vertical mast is 21 m tall on level ground. A guy wire from the top to the ground makes a 35° angle with the mast. A separate shadow gives a 50° angle of elevation to the top. Sketch both triangles. Find the wire length and shadow length to the nearest tenth.",
+      "solution": "The mast is the vertical leg of each triangle. Label the wire L as the hypotenuse and the shadow s as the base. Then cos 35° = 21/L and tan 50° = 21/s. Divide to obtain L ≈ 25.6 m and s ≈ 17.6 m."
+    },
+    "confirmation": {
+      "prompt": "A 12 m pole stands on level ground. At the top, a ray to the shadow tip makes a 40° angle with the pole. Later, the tip gives a 55° angle of elevation to the top. Sketch both triangles. Find the first sloping distance and the later shadow length to tenths of a meter.",
+      "solution": "Use a vertical leg of 12 m in both sketches. For the first hypotenuse h, cos 40° = 12/h gives h ≈ 15.7 m. For the second base b, tan 55° = 12/b gives b ≈ 8.4 m."
+    }
+  },
+  "9.3-3": {
+    "title": "Read a cycle and predict a value",
+    "criteria": "Check the use of adjacent peaks and their input difference. Require a separate reduction of time and a value with units.",
+    "entry": {
+      "prompt": "Use the graph of the sinusoidal signal. Find the times of two consecutive peaks. Sketch a cycle and find its period. Predict the signal at 48 s. Explain.",
+      "solution": "Subtract the peak times to get 10 s. Draw a smooth curve through (3,11), (5.5,6), (8,1), (10.5,6) and (13,11). Since 48 − 4(10) = 8, the signal is 1 V.",
+      "graph": {
+        "xLabel": "Time (s)",
+        "yLabel": "Signal (V)",
+        "start": 3,
+        "quarter": 2.5,
+        "midline": 6,
+        "offset": 5
+      }
+    },
+    "confirmation": {
+      "prompt": "Read two consecutive peaks on the graph of the sinusoidal water level. Draw one cycle and find its period. Use periodicity to find the height at 53 h.",
+      "solution": "Peak spacing gives 14 − 2 = 12 h. Trace a smooth curve through (2,9), (5,6), (8,3), (11,6) and (14,9). Subtract four cycles to get 53 − 48 = 5 h. The level is 6 m.",
+      "graph": {
+        "xLabel": "Time (h)",
+        "yLabel": "Water level (m)",
+        "start": 2,
+        "quarter": 3,
+        "midline": 6,
+        "offset": 3
+      }
+    }
+  },
+  "9.3-4": {
+    "title": "Model rotation and evaluate a later position",
+    "criteria": "Check radius, height limits, midline, period, starting extreme and graph. Check the later value separately from the model.",
+    "entry": {
+      "prompt": "A vertical wheel has diameter 18 m. Its lowest point is 4 m above ground. It turns uniformly at 3 revolutions per minute. A mark starts at the bottom. State the height limits, midline and period. Model height in seconds. Plot one cycle. Find the height after 70 s.",
+      "solution": "Radius 9 m gives limits 4 and 22 m and midline 13 m. The period is 60/3 = 20 s. Use h = 13 − 9 cos(πt/10). Draw a smooth curve through (0,4), (5,13), (10,22), (15,13) and (20,4). At 70 s the mark is at the 10 s position, 22 m."
+    },
+    "confirmation": {
+      "prompt": "A pulley of diameter 20 cm rotates uniformly at 10 revolutions per minute. Its center is 16 cm above a bench. A rim mark starts at the top. Give height limits, midline and period. Model height in seconds and graph a cycle. Find the height after 25 s.",
+      "solution": "Radius 10 cm gives limits 6 and 26 cm and midline 16 cm. The period is 6 s. Use h = 16 + 10 cos(πt/3). Draw through (0,26), (1.5,16), (3,6), (4.5,16) and (6,26). Reduce 25 s to 1 s. The height is 16 + 10(1/2) = 21 cm."
+    }
+  },
+  "9.3-5": {
+    "title": "Exact values after several turns",
+    "criteria": "Check full-turn reduction and the signed value separately. Require an explanation of why the function repeats.",
+    "entry": {
+      "prompt": "Find sin 1020° exactly. Show the angle in [0°,360°) and the reference angle. Explain why removing full turns preserves the sine.",
+      "solution": "Subtract 720° to get 300°. The reference angle is 60°. Full turns preserve the terminal point and its y-coordinate. In quadrant IV, sin 1020° = −√3/2."
+    },
+    "confirmation": {
+      "prompt": "Find cos(−945°) exactly. Give the angle in [0°,360°) and the reference angle. Explain why you can use the new angle.",
+      "solution": "Add 1080° to get 135° in quadrant II. The reference angle is 45°. Three full turns preserve the x-coordinate. Hence cos(−945°) = −√2/2."
+    }
+  },
+  "9.4-1": {
+    "title": "Rebuild a wave from its graph features",
+    "criteria": "Check the half-range, average height and peak spacing separately. Require both midline crossings and the direction through each one.",
+    "entry": {
+      "prompt": "Use the sinusoidal graph to find the amplitude, midline and period. Reconstruct one cycle with five labeled points.",
+      "solution": "The amplitude is (9 + 3)/2 = 6. The midline is y = (9 − 3)/2 = 3. The period is 200°. Draw a smooth curve through (40°,9), (90°,3), (140°,−3), (190°,3) and (240°,9).",
+      "graph": {
+        "xLabel": "Angle (degrees)",
+        "yLabel": "y",
+        "start": 40,
+        "quarter": 50,
+        "midline": 3,
+        "offset": 6
+      }
+    },
+    "confirmation": {
+      "prompt": "Read the extrema from this sinusoidal graph. Find the amplitude, midline and period. Draw one cycle with five labeled landmarks.",
+      "solution": "The amplitude is (2 + 8)/2 = 5. The midline is y = (2 − 8)/2 = −3. The period is 260° − (−60°) = 320°. Draw a smooth curve through (−60°,−8), (20°,−3), (100°,2), (180°,−3) and (260°,−8).",
+      "graph": {
+        "xLabel": "Angle (degrees)",
+        "yLabel": "y",
+        "start": -60,
+        "quarter": 80,
+        "midline": -3,
+        "offset": -5
+      }
+    }
+  },
+  "9.4-2": {
+    "title": "Graph a scaled trigonometric function",
+    "criteria": "Check the amplitude and period independently. Inspect the initial value, direction of motion, extrema and quarter-cycle spacing.",
+    "entry": {
+      "prompt": "With θ in degrees, analyze y = −6 cos(4θ). Give amplitude, period, midline and range. Draw one cycle starting at 0°. Label five quarter-cycle points.",
+      "solution": "Amplitude is 6 and period is 360°/4 = 90°. The midline is y = 0 and the range is [−6,6]. Start at the minimum. Draw a smooth curve through (0°,−6), (22.5°,0), (45°,6), (67.5°,0) and (90°,−6)."
+    },
+    "confirmation": {
+      "prompt": "With θ in degrees, give amplitude, period, midline and range for y = 2.5 sin(1.5θ). Sketch a cycle from 0°. Label five quarter-cycle points.",
+      "solution": "Amplitude is 2.5 and period is 360°/1.5 = 240°. The midline is y = 0 and the range is [−2.5,2.5]. Rise from zero and trace (0°,0), (60°,2.5), (120°,0), (180°,−2.5) and (240°,0)."
+    }
+  },
+  "9.4-5": {
+    "title": "Frequency and motion over a full cycle",
+    "criteria": "Distinguish radians per second from cycles per second and seconds per cycle. Check the time domain and range. Verify the graph separately.",
+    "entry": {
+      "prompt": "A pendulum angle is y = (π/6) cos(4t) radians from t = 0 onward, with t in seconds. Find angular frequency, period and cycle frequency. Round cycle frequency to four decimals. Interpret them. Give domain and range. Graph one cycle.",
+      "solution": "The angle in cosine increases by 4 rad/s. Each cycle takes 2π/4 = π/2 s, giving 2/π ≈ 0.6366 cycles per second. Use t ≥ 0 and −π/6 ≤ y ≤ π/6. From t = 0, draw a smooth wave at intervals of π/8 s with heights π/6, 0, −π/6, 0, π/6."
+    },
+    "confirmation": {
+      "prompt": "A beam vibrates with displacement y = 7 sin(3t) mm from t = 0 onward, in seconds. Give angular frequency, exact period and cycle frequency to four decimals. Interpret the rates. State domain and range. Sketch one cycle.",
+      "solution": "The sine argument increases by 3 rad/s. A cycle takes 2π/3 s, giving 3/(2π) ≈ 0.4775 cycles per second. Use t ≥ 0 and −7 ≤ y ≤ 7 mm. Starting at zero, draw a smooth curve at intervals of π/6 s with heights 0, 7, 0, −7, 0 mm."
+    }
+  },
+  "9.5-5": {
+    "title": "Physical and mathematical distance models",
+    "criteria": "Check the triangle, model, physical interval and minimum. Check the full graph separately. A negative mathematical branch cannot represent distance.",
+    "entry": {
+      "prompt": "A balloon travels at a fixed height of 45 m toward a ground sensor and ends overhead. Its horizontal distance can be any nonnegative value. Let θ be the elevation angle in degrees. Model the sloping distance d. Give the physical domain, range and minimum. Sketch a full mathematical cycle from 0° to 360°. Mark asymptotes and extrema. Explain any negative values.",
+      "solution": "Use sin θ = 45/d, so d = 45 csc θ for 0° < θ ≤ 90°. The range is d ≥ 45 m, with minimum 45 m at 90°. The extended period is 360°. Draw asymptotes at 0°, 180° and 360°. Draw an upward branch with minimum (90°,45) and a downward branch with maximum (270°,−45). Negative values cannot give distance."
+    },
+    "confirmation": {
+      "prompt": "A boat approaches a bridge light 32 m above still water and ends directly below it. Any nonnegative horizontal distance is possible. Let x measure the angle in degrees from the downward vertical to the sight line. Model distance D from the light to the boat at water level. Give the physical domain, range and minimum. Sketch the extended cycle from −90° to 270°. Mark asymptotes and extrema. Which part is physical?",
+      "solution": "Use cos x = 32/D, so D = 32 sec x. The physical part has 0° ≤ x < 90° and D ≥ 32 m. The minimum is 32 m at 0°. The period is 360°. Draw asymptotes at −90°, 90° and 270°. Draw an upward branch with minimum (0°,32) and a downward branch with maximum (180°,−32). Negative distances are impossible."
+    }
+  },
+  "9.6-4": {
+    "title": "A shifted cycle and a later measurement",
+    "criteria": "Check amplitude, midline, period and starting phase. Inspect the plotted landmarks and the later value separately. Accept equivalent rules.",
+    "entry": {
+      "prompt": "A sinusoidal tide first peaks at 11 m at t = 2 h and reaches 3 m at t = 8 h, the next low. Find the amplitude, midline and period. Give a shifted cosine model and justify the shift. Graph one full cycle and estimate the depth at 16 h to tenths.",
+      "solution": "The amplitude is 4 m and the midline is 7 m. Six hours is half a period, so T = 12 h. Use d = 7 + 4 cos(π(t − 2)/6) to put a peak at 2 h. Sketch through (2,11), (5,7), (8,3), (11,7) and (14,11). At 16 h the phase reduces to π/3, giving 9.0 m."
+    },
+    "confirmation": {
+      "prompt": "A sinusoidal water level has its first low of 4 m at t = 1 h. Its next high is 16 m at t = 5 h. Give the amplitude, midline and period. Write and justify a shifted cosine rule. Graph a cycle. Estimate the level at 12 h to tenths.",
+      "solution": "Amplitude 6 m and midline 10 m follow from the extremes. Double the 4 h rise to get 8 h. Use h = 10 − 6 cos(π(t − 1)/4) for a minimum at 1 h. Draw through (1,4), (3,10), (5,16), (7,10) and (9,4). At 12 h the phase reduces to 3π/4, giving 10 + 3√2 ≈ 14.2 m."
+    }
+  }
+}
