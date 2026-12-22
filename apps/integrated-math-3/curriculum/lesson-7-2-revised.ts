@@ -5,7 +5,13 @@ const field = (
   label: string,
   answer: string | string[] | { polynomial: string },
   hint?: string,
-  answerFormat?: "numberSet" | "variableSet" | "factoredProduct",
+  answerFormat?:
+    | "excludedR"
+    | "excludedW"
+    | "excludedX"
+    | "excludedY"
+    | "factoredProduct"
+    | "variableSet",
 ) => ({
   id,
   label,
@@ -61,7 +67,7 @@ The original denominators require $y\ne0$ and $z\ne0$.`,
         field(
           "guided-2-lcd",
           "#2 least common denominator",
-          "8p^2r",
+          { polynomial: "8p^2r" },
           "The denominators differ only by a numerical factor.",
         ),
         field(
@@ -89,9 +95,11 @@ The original denominators require $y\ne0$ and $z\ne0$.`,
           "Set each original denominator unequal to zero.",
           "variableSet",
         ),
-        field("guided-5-lcd", "#5 least common denominator", "5y^2z"),
-        field("guided-5-first", "#5 first numerator after rewriting", "12z"),
-        field("guided-5-second", "#5 signed second numerator after rewriting", "-2y"),
+        field("guided-5-lcd", "#5 least common denominator", { polynomial: "5y^2z" }),
+        field("guided-5-first", "#5 first numerator after rewriting", { polynomial: "12z" }),
+        field("guided-5-second", "#5 signed second numerator after rewriting", {
+          polynomial: "-2y",
+        }),
         field("guided-5-combined", "#5 combined numerator", { polynomial: "12z-2y" }),
         field(
           "guided-5-domain",
@@ -109,7 +117,7 @@ The original denominators require $y\ne0$ and $z\ne0$.`,
 
 #25 $\frac{4b}{15x^3y^2}-\frac{3b}{35x^2y^4z}$`,
       fields: [
-        field("independent-6-lcd", "#6 least common denominator", "4gh^2"),
+        field("independent-6-lcd", "#6 least common denominator", { polynomial: "4gh^2" }),
         field("independent-6-first", "#6 first numerator with the common denominator", {
           polynomial: "7h",
         }),
@@ -124,9 +132,13 @@ The original denominators require $y\ne0$ and $z\ne0$.`,
           undefined,
           "variableSet",
         ),
-        field("independent-25-lcd", "#25 least common denominator", "105x^3y^4z"),
-        field("independent-25-first", "#25 first numerator after rewriting", "28by^2z"),
-        field("independent-25-second", "#25 signed second numerator after rewriting", "-9bx"),
+        field("independent-25-lcd", "#25 least common denominator", { polynomial: "105x^3y^4z" }),
+        field("independent-25-first", "#25 first numerator after rewriting", {
+          polynomial: "28by^2z",
+        }),
+        field("independent-25-second", "#25 signed second numerator after rewriting", {
+          polynomial: "-9bx",
+        }),
         field("independent-25-combined", "#25 combined numerator", { polynomial: "28by^2z-9bx" }),
         field(
           "independent-25-factored-numerator",
@@ -208,23 +220,41 @@ The original denominators are zero at $x=3$ and $x=-5$. Keep these restrictions.
           "#7 excluded values",
           "{-3,3}",
           "Use zeros of the original denominator.",
-          "numberSet",
+          "excludedW",
         ),
       ],
     },
     independent: {
       prompt: String.raw`Use Worksheet #12. Simplify $\frac{3}{y^2+y-12}-\frac{2}{y^2+6y+8}$. Factor both denominators. Find the least common denominator. Rewrite the fractions and combine the numerators. State every value excluded by the original denominators.`,
       fields: [
-        field("independent-12-factor-first", "#12 factor the first denominator", "(y-3)(y+4)"),
-        field("independent-12-factor-second", "#12 factor the second denominator", "(y+2)(y+4)"),
-        field("independent-12-lcd", "#12 least common denominator", "(y-3)(y+4)(y+2)"),
+        field(
+          "independent-12-factor-first",
+          "#12 factor the first denominator",
+          "(y-3)(y+4)",
+          undefined,
+          "factoredProduct",
+        ),
+        field(
+          "independent-12-factor-second",
+          "#12 factor the second denominator",
+          "(y+2)(y+4)",
+          undefined,
+          "factoredProduct",
+        ),
+        field(
+          "independent-12-lcd",
+          "#12 least common denominator",
+          "(y-3)(y+4)(y+2)",
+          undefined,
+          "factoredProduct",
+        ),
         field("independent-12-first", "#12 first numerator after rewriting", ["3(y+2)", "3y+6"]),
         field("independent-12-second", "#12 signed second numerator after rewriting", [
           "-2(y-3)",
           "-2y+6",
         ]),
         field("independent-12-result", "#12 numerator of the difference", { polynomial: "y+12" }),
-        field("independent-12-domain", "#12 excluded values", "{-4,-2,3}", undefined, "numberSet"),
+        field("independent-12-domain", "#12 excluded values", "{-4,-2,3}", undefined, "excludedY"),
       ],
     },
   },
@@ -281,19 +311,19 @@ The original expression excludes $x=0$. The oil-well model uses positive elapsed
           "#13 excluded values",
           "{0,1}",
           "Set each original denominator unequal to zero.",
-          "numberSet",
+          "excludedR",
         ),
       ],
     },
     independent: {
       prompt: String.raw`Use Mixed Exercise #36. The lens formula is $\frac{1}{f}=\frac{1}{p}+\frac{1}{q}$, where p is the subject-to-lens distance and q is the lens-to-image distance. Express $\frac{1}{p}+\frac{1}{q}$ as one fraction. Find the least common denominator and state the physical restrictions on p and q.`,
       fields: [
-        field("independent-36-lcd", "#36 least common denominator", "pq"),
+        field("independent-36-lcd", "#36 least common denominator", { polynomial: "pq" }),
         field("independent-36-first", "#36 first numerator after rewriting", "q"),
         field("independent-36-second", "#36 second numerator after rewriting", "p"),
         field("independent-36-result", "#36 numerator of the sum", { polynomial: "p+q" }),
-        field("independent-36-domain-p", "#36 restriction on p", "p>0"),
-        field("independent-36-domain-q", "#36 restriction on q", "q>0"),
+        field("independent-36-domain-p", "#36 restriction on p", ["p>0", "0<p"]),
+        field("independent-36-domain-q", "#36 restriction on q", ["q>0", "0<q"]),
       ],
     },
   },
@@ -333,6 +363,10 @@ The result is $\frac{x(x+y)}{y^2-x}$ with $x,y\ne0$ and $y^2\ne x$.`,
       prompt: String.raw`Worksheet #16. Simplify the complex fraction. Find separate least common denominators for its numerator and denominator. Rewrite each term, combine the numerators, and divide by the simplified denominator. State all restrictions from the original expression.
 
 $$\frac{\frac{2}{x-3}+\frac{3x}{x^2-9}}{\frac{3}{x+3}-\frac{4x}{x^2-9}}$$`,
+      alternateRationalization: {
+        "guided-16-reduced-numerator": ["5x+6"],
+        "guided-16-reduced-denominator": ["-x-9", "-(x+9)"],
+      },
       fields: [
         field("guided-16-top-lcd", "#16 numerator LCD", "(x-3)(x+3)", undefined, "factoredProduct"),
         field(
@@ -383,7 +417,7 @@ $$\frac{\frac{2}{x-3}+\frac{3x}{x^2-9}}{\frac{3}{x+3}-\frac{4x}{x^2-9}}$$`,
           "#16 restrictions from the original expression",
           "{-9,-3,3}",
           "Include zeros of every original denominator and values that make the divisor zero.",
-          "numberSet",
+          "excludedX",
         ),
         field("guided-16-reduced-numerator", "#16 reduced numerator", { polynomial: "-5x-6" }),
         field("guided-16-reduced-denominator", "#16 reduced denominator", "x+9"),
@@ -394,7 +428,7 @@ $$\frac{\frac{2}{x-3}+\frac{3x}{x^2-9}}{\frac{3}{x+3}-\frac{4x}{x^2-9}}$$`,
 
 $$\frac{\frac{x}{xy}-2}{2xy-\frac{3}{y}}$$`,
       fields: [
-        field("independent-check-top-lcd", "Check numerator LCD", "xy"),
+        field("independent-check-top-lcd", "Check numerator LCD", { polynomial: "xy" }),
         field(
           "independent-check-top-first-cleared",
           "Check first numerator term after clearing its denominator",
@@ -403,7 +437,7 @@ $$\frac{\frac{x}{xy}-2}{2xy-\frac{3}{y}}$$`,
         field(
           "independent-check-top-second-cleared",
           "Check signed second numerator term after clearing its denominator",
-          "-2xy",
+          { polynomial: "-2xy" },
         ),
         field(
           "independent-check-top-combined",
@@ -414,7 +448,7 @@ $$\frac{\frac{x}{xy}-2}{2xy-\frac{3}{y}}$$`,
         field(
           "independent-check-bottom-first-cleared",
           "Check first denominator term after clearing its denominator",
-          "2xy^2",
+          { polynomial: "2xy^2" },
         ),
         field(
           "independent-check-bottom-second-cleared",
@@ -518,7 +552,7 @@ $$\frac{\frac{4}{x+5}+\frac{9}{x-6}}{\frac{5}{x-6}-\frac{8}{x+5}}$$`,
           "#17 restrictions from the original expression",
           "{-5,6,73/3}",
           "Include zeros of the original denominators and values that make the divisor zero.",
-          "numberSet",
+          "excludedX",
         ),
         field(
           "guided-17-final-quotient",
@@ -572,7 +606,7 @@ $$\frac{\frac{5}{x+6}-\frac{2x}{2x-1}}{\frac{x}{2x-1}+\frac{4}{x+6}}$$`,
           "#18 values excluded by the original denominators",
           "{-6,1/2}",
           undefined,
-          "numberSet",
+          "excludedX",
         ),
         field(
           "independent-18-divisor-restriction",

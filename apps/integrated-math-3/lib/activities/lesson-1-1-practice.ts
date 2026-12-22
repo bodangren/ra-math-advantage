@@ -57,7 +57,7 @@ type Lesson11Field = {
   reviewText?: true;
   answerFormat?:
     | "numberSet"
-    | "excludedY"
+    | `excluded${"X" | "Y" | "A" | "W" | "R" | "N"}`
     | "factoredProduct"
     | "commonDenominatorSum"
     | "variableSet"
@@ -782,11 +782,20 @@ export function gradeLesson11Practice(
       return grade(id, coterminalInDirection(actual, answer - direction * 360, direction));
     }
     if (answerFormat === "numberList") return grade(id, matchesPopulationList(raw, answer));
-    if (answerFormat === "numberSet" || answerFormat === "excludedY") {
+    if (answerFormat === "numberSet" || answerFormat?.startsWith("excluded")) {
       let values = raw;
-      if (answerFormat === "excludedY" && typeof raw === "string") {
+      if (answerFormat !== "numberSet" && typeof raw === "string") {
         if (raw.length > 240) return grade(id, false);
-        values = raw.replace(/(^|,)\s*y\s*(?:≠|!=)\s*/gi, "$1");
+        const axis = answerFormat.slice(-1).toLowerCase();
+        values = raw
+          .trim()
+          .toLowerCase()
+          .replace(/^([a-z])\s*∉\s*(\{.*\})$/, (text, variable, set) =>
+            variable === axis ? set : text,
+          )
+          .replace(/(^|,)\s*([a-z])\s*(?:≠|!=)\s*/g, (text, comma, variable) =>
+            variable === axis ? comma : text,
+          );
         if (/[a-z=]/i.test(String(values))) return grade(id, false);
       }
       const actual = parseNumberSet(values);

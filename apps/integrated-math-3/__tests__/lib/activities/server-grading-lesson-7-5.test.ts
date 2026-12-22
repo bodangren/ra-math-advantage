@@ -67,7 +67,9 @@ describe("Lesson 7.5 server grading", () => {
   it("distinguishes direct and inverse dependency and retains the new input sign", () => {
     for (const [example, mode, part, value] of [
       [2, "guided", "guided-11-model", "y=kx/z"],
+      [2, "independent", "independent-12-substitution", "y=-2(7)(1)"],
       [3, "independent", "independent-15-coefficient", "228"],
+      [3, "independent", "independent-15-substitution", "f(6)=-228"],
       [4, "guided", "guided-19-result", "10"],
       [5, "guided", "guided-23-area-ratio", "3"],
       [5, "independent", "independent-69-model", "c=kP1P2/d"],
@@ -77,5 +79,47 @@ describe("Lesson 7.5 server grading", () => {
         false,
       );
     }
+  });
+
+  it("accepts signed substitutions with reordered variation factors", () => {
+    for (const [example, mode, responsesToCheck] of [
+      [2, "guided", { "guided-11-model": "y=z*k*x", "guided-11-substitution": "y=3(6)(5)" }],
+      [
+        2,
+        "independent",
+        { "independent-12-model": "y=x*k*z", "independent-12-substitution": "y=-2(7)(-1)" },
+      ],
+      [3, "guided", { "guided-13-substitution": "f(-6)=135" }],
+      [
+        3,
+        "independent",
+        { "independent-15-model": "fg=k", "independent-15-substitution": "f(-6)=-228" },
+      ],
+      [
+        4,
+        "independent",
+        { "independent-20-model": "xz=ky", "independent-20-target-equation": "10z=-60" },
+      ],
+    ] as const) {
+      const result = grade(example, mode, { ...responses(example, mode), ...responsesToCheck });
+      expect(result.score, mode + example).toBe(result.maxScore);
+    }
+  });
+
+  it("uses numeric area ratios and states the resistance precision", () => {
+    expect(lesson75Examples[4].guided.prompt).toContain("eight decimal places");
+    const result = grade(5, "guided", {
+      ...responses(5, "guided"),
+      "guided-23-area-ratio": "9.0",
+      "guided-23-result": ((0.0107 * (2 / 3)) / 9).toFixed(8),
+    });
+    expect(result.score).toBe(result.maxScore);
+    const wrong = grade(5, "guided", {
+      ...responses(5, "guided"),
+      "guided-23-result": "0.00079260",
+    });
+    expect(wrong.submissionData.parts.find((p) => p.partId === "guided-23-result")?.isCorrect).toBe(
+      false,
+    );
   });
 });

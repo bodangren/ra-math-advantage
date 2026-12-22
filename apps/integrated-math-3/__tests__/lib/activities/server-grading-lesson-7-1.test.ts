@@ -112,4 +112,80 @@ describe("Lesson 7.1 server grading", () => {
     });
     expect(unsafe.score).toBe(lesson71Examples[2].guided.fields.length - 1);
   });
+
+  it("grades reordered reduced factors and preserves the variables", () => {
+    const result = grade(3, "independent", {
+      ...responses(3, "independent"),
+      "independent-12-numerator": "7*z^2",
+      "independent-12-denominator": "18*w^5",
+      "independent-14-numerator": "15y³",
+      "independent-14-denominator": "2*z*x",
+    });
+    expect(result.score).toBe(result.maxScore);
+    const wrong = grade(2, "independent", {
+      ...responses(2, "independent"),
+      "independent-9-denominator": "t+6",
+    });
+    expect(wrong.score).toBe(6);
+  });
+
+  it("requires a positive physical radius in either order", () => {
+    for (const [restriction, score] of [
+      ["0<r", 6],
+      ["r≠0", 5],
+      ["r>=0", 5],
+    ] as const) {
+      const result = grade(4, "independent", {
+        ...responses(4, "independent"),
+        "independent-18-surface-factor": "18+r",
+        "independent-18-ratio-numerator": "18+r",
+        "independent-18-restriction": restriction,
+      });
+      expect(result.score).toBe(score);
+    }
+  });
+
+  it("keeps both signs in the original divisor restrictions after cancellation", () => {
+    for (const [denominator, divisor, score] of [
+      ["a≠b, a≠−b", "x≠−y, x≠y", 9],
+      ["b²−a²!=0", "x²−y²≠0", 9],
+      ["a≠b", "x≠±y", 8],
+      ["a≠±b", "x≠−y", 8],
+    ] as const) {
+      const result = grade(5, "independent", {
+        ...responses(5, "independent"),
+        "independent-23-reduced-numerator": "-a+b",
+        "independent-23-reduced-denominator": "y+x",
+        "independent-23-divisor-denominator-restriction": denominator,
+        "independent-23-divisor-nonzero-restriction": divisor,
+      });
+      expect(result.score).toBe(score);
+    }
+  });
+
+  it.each([
+    [1, "guided", "guided-4-restrictions", "x", "-8,-2,8"],
+    [2, "guided", "guided-7-restrictions", "x", "-4,7"],
+    [2, "independent", "independent-9-restrictions", "x", "-8,-6,4,6"],
+    [4, "guided", "guided-17-restrictions", "a", "-5/4,-2/3,4"],
+    [5, "guided", "guided-20-dividend-denominator-restrictions", "x", "2"],
+    [5, "guided", "guided-20-divisor-denominator-restrictions", "x", "-1,2"],
+  ] as const)(
+    "grades the original exclusions for example %i in %s field %s",
+    (number, mode, field, axis, values) => {
+      for (const [answer, correct] of [
+        [axis + "≠" + values, true],
+        [axis + "!=" + values.split(",").join(", " + axis + "!="), true],
+        ["{" + values + "}", true],
+        [axis + "=" + values, false],
+        ["z≠" + values, false],
+        [values.split(",").slice(1).join(","), false],
+      ] as const) {
+        const result = grade(number, mode, { ...responses(number, mode), [field]: answer });
+        expect(result.submissionData.parts.find((p) => p.partId === field)?.isCorrect, answer).toBe(
+          correct,
+        );
+      }
+    },
+  );
 });

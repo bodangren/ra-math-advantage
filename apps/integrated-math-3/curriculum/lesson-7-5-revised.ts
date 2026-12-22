@@ -6,8 +6,31 @@ const field = (id: string, label: string, answer: string | string[], hint?: stri
   answer,
   ...(hint ? { hint } : {}),
 });
-const numberField = (id: string, label: string, answer: number) => ({ id, label, answer });
+const numberField = (id: string, label: string, value: number, tolerance?: number) => ({
+  id,
+  label,
+  answer: tolerance === undefined ? value : { value, tolerance },
+});
+const jointOrders = ["kxz", "kzx", "xkz", "xzk", "zkx", "zxk"];
+const jointModels = jointOrders.flatMap((order) => [
+  "y=" + order,
+  "y=" + order.split("").join("*"),
+]);
 
+function jointSubstitutions(values: Record<string, number>) {
+  return jointOrders.flatMap((order) => {
+    const factors = order.split("").map((symbol) => values[symbol]);
+    const [a, b, c] = factors;
+    const grouped = factors.map((n) => (n < 0 ? "(" + n + ")" : String(n)));
+    return [
+      "y=" + grouped[0] + "(" + b + ")(" + c + ")",
+      "y=" + grouped.join("*"),
+      ...(a < 0
+        ? ["y=" + a + "(" + b + ")(" + c + ")", "y=" + a + "*" + grouped.slice(1).join("*")]
+        : []),
+    ];
+  });
+}
 export const lesson75Examples: Lesson11Example[] = [
   {
     number: 1,
@@ -97,25 +120,15 @@ When $x=4$ and $z=-3$, $y=-30$.`,
         field(
           "guided-11-model",
           "#11 joint variation model using x, y, and z",
-          [
-            "y=kxz",
-            "y=kzx",
-            "y=xkz",
-            "y=xzk",
-            "y=zkx",
-            "y=zxk",
-            "y=k*x*z",
-            "y=k*z*x",
-            "y=x*z*k",
-            "y=z*x*k",
-          ],
+          jointModels,
           "In a joint variation model, multiply the two input variables.",
         ),
         numberField("guided-11-coefficient", "#11 constant of variation k", 3),
-        field("guided-11-substitution", "#11 substitute the new x and z values into the model", [
-          "y=3(5)(6)",
-          "y=3*5*6",
-        ]),
+        field(
+          "guided-11-substitution",
+          "#11 substitute the new x and z values into the model",
+          jointSubstitutions({ k: 3, x: 5, z: 6 }),
+        ),
         numberField("guided-11-result", "#11 value of y", 90),
       ],
     },
@@ -123,23 +136,12 @@ When $x=4$ and $z=-3$, $y=-30$.`,
       prompt: String.raw`Use Worksheet #12. If $y$ varies jointly as $x$ and $z$, find $y$ when $x=-1$ and $z=7$ if $y=-16$ when $x=4$ and $z=2$. Write the model, find the constant, substitute both new values, and find $y$.
 `,
       fields: [
-        field("independent-12-model", "#12 joint variation model using x, y, and z", [
-          "y=kxz",
-          "y=kzx",
-          "y=xkz",
-          "y=xzk",
-          "y=zkx",
-          "y=zxk",
-          "y=k*x*z",
-          "y=k*z*x",
-          "y=x*z*k",
-          "y=z*x*k",
-        ]),
+        field("independent-12-model", "#12 joint variation model using x, y, and z", jointModels),
         numberField("independent-12-coefficient", "#12 constant of variation k", -2),
         field(
           "independent-12-substitution",
           "#12 substitute the new x and z values into the model",
-          ["y=(-2)(-1)(7)", "y=(-2)*(-1)*7"],
+          jointSubstitutions({ k: -2, x: -1, z: 7 }),
         ),
         numberField("independent-12-result", "#12 value of y", 14),
       ],
@@ -177,6 +179,12 @@ When $n=-10$, $m=\frac{12}{5}$.`,
         field("guided-13-substitution", "#13 substitute the new g value into the model", [
           "f=135/(-6)",
           "f=135/-6",
+          "f(-6)=135",
+          "f*(-6)=135",
+          "-6f=135",
+          "(-6)f=135",
+          "135=f(-6)",
+          "135=-6f",
         ]),
         numberField("guided-13-result", "#13 value of f", -22.5),
       ],
@@ -201,6 +209,13 @@ When $n=-10$, $m=\frac{12}{5}$.`,
         field("independent-15-substitution", "#15 substitute the new g value into the model", [
           "f=(-228)/(-6)",
           "f=-228/-6",
+          "f=-228/(-6)",
+          "f(-6)=-228",
+          "f*(-6)=-228",
+          "-6f=-228",
+          "(-6)f=-228",
+          "-228=f(-6)",
+          "-228=-6f",
         ]),
         numberField("independent-15-result", "#15 value of f", 38),
       ],
@@ -281,6 +296,8 @@ Keep the negative value $c=-4$ in the substitution.`,
           "10=(60/7)(-7)/z",
           "10=(60/7)*(-7)/z",
           "10=-60/z",
+          "10z=(60/7)(-7)",
+          "10z=-60",
         ]),
         numberField("independent-20-result", "#20 value of z", -6),
       ],
@@ -321,7 +338,7 @@ The radii are 1 mm and 3 mm.
 
 ### Step 2. Use the first wire to find $k$, or form a ratio so $k$ and $\pi$ cancel.
 
-### Step 3. Use the new length and area to find the resistance.`,
+### Step 3. Use the new length and area to find the resistance. Give the exact fraction or round the resistance in ohms to eight decimal places.`,
       fields: [
         field(
           "guided-23-model",
@@ -329,13 +346,13 @@ The radii are 1 mm and 3 mm.
           ["R=kL/A", "R=k*L/A", "RA=kL", "AR=kL", "RA=k*L", "AR=k*L"],
           "The cross-sectional area changes with the square of the radius.",
         ),
-        field("guided-23-area-ratio", "#23 area ratio A₂/A₁, enter as a number", "9"),
+        numberField("guided-23-area-ratio", "#23 area ratio A₂/A₁, enter as a number", 9),
         field("guided-23-substitution", "#23 ratio substitution for the new resistance", [
           "0.0107(2/3)(1/9)",
           "0.0107*(2/3)*(1/9)",
           "0.0107*(2/27)",
         ]),
-        numberField("guided-23-result", "#23 new resistance in ohms", 107 / 135000),
+        numberField("guided-23-result", "#23 new resistance in ohms", 107 / 135000, 5e-9),
       ],
     },
     independent: {

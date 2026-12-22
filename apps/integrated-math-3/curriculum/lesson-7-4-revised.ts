@@ -8,7 +8,7 @@ const field = (
   label: string,
   answer: string | number | string[],
   hint?: string,
-  answerFormat?: "numberSet",
+  answerFormat?: "numberSet" | "excludedX",
 ) => ({
   id,
   label,
@@ -109,17 +109,17 @@ Plot the points. Draw the vertical asymptote. The points at $x=-2$ and $x=-1$ li
 
 ![Reveal Example 1 table and graph for f(x)=x³/(x+2/3). The graph shows the vertical asymptote x=−2/3 and points from the table.](/im3-74-reveal-e1-graph.png)`,
     guided: {
-      prompt: String.raw`Use Worksheet #2. Graph $f(x)=\frac{x^3}{8x-4}$. Find the zero, the vertical asymptote, and the domain. Compare the degrees to decide if the function has a horizontal asymptote. The table gives four inputs. Enter each function value. Plot at least two points on each branch. Enter the vertical asymptote and graph the function.`,
+      prompt: String.raw`Use Worksheet #2. Graph $f(x)=\frac{x^3}{8x-4}$. Find the zero, the vertical asymptote, and the domain. Compare the degrees to decide if the function has a horizontal asymptote. The table gives four inputs. Enter each function value. Plot all 4 table points on the two branches. Enter the vertical asymptote and graph the function.`,
       fields: [
         field("guided-2-function", "#2 function rule for the graph", "x^3/(8x-4)"),
         field(
           "guided-2-zero",
           "#2 zero",
-          "0",
+          0,
           "Set the numerator to zero. Check that the original denominator stays nonzero.",
         ),
         field("guided-2-vertical-asymptote", "#2 vertical asymptote", "x=1/2"),
-        field("guided-2-domain", "#2 algebraic domain", ["x!=1/2", "x≠1/2", "x≠0.5"]),
+        field("guided-2-domain", "#2 algebraic domain", ["x!=1/2", "x≠1/2", "x≠0.5", "x!=0.5","(-∞,1/2)∪(1/2,∞)","(-∞,1/2)U(1/2,∞)","(-∞,0.5)∪(0.5,∞)","(-∞,0.5)U(0.5,∞)"]),
         numberField("guided-2-numerator-degree", "#2 degree of the numerator", 3),
         numberField("guided-2-denominator-degree", "#2 degree of the denominator", 1),
         field("guided-2-horizontal-asymptote", "#2 horizontal asymptote", [
@@ -140,7 +140,7 @@ Plot the points. Draw the vertical asymptote. The points at $x=-2$ and $x=-1$ li
         rationalFunctions: [{ fieldId: "guided-2-function" }],
         rationalAsymptotes: [{ fieldId: "guided-2-vertical-asymptote", orientation: "vertical" }],
         instruction:
-          "Plot at least two points on each side of the vertical asymptote. Draw the vertical asymptote.",
+          "Plot all 4 table points on the two branches. Draw the vertical asymptote.",
       },
       table: {
         rows: [
@@ -152,12 +152,12 @@ Plot the points. Draw the vertical asymptote. The points at $x=-2$ and $x=-1$ li
       },
     },
     independent: {
-      prompt: String.raw`Use Worksheet #4. Graph $f(x)=\frac{x^3+64}{16x-24}$. Find every real zero, the vertical asymptote, and the algebraic domain. Compare the degrees to decide if the function has a horizontal asymptote. Enter the table values. Plot at least two points on each branch.`,
+      prompt: String.raw`Use Worksheet #4. Graph $f(x)=\frac{x^3+64}{16x-24}$. Find every real zero, the vertical asymptote, and the algebraic domain. Compare the degrees to decide if the function has a horizontal asymptote. Enter the table values. Plot all 4 table points on the two branches.`,
       fields: [
         field("independent-4-function", "#4 function rule for the graph", "(x^3+64)/(16x-24)"),
-        field("independent-4-zero", "#4 real zero", "-4"),
+        field("independent-4-zero", "#4 real zero", -4),
         field("independent-4-vertical-asymptote", "#4 vertical asymptote", "x=3/2"),
-        field("independent-4-domain", "#4 algebraic domain", ["x!=3/2", "x≠3/2", "x≠1.5"]),
+        field("independent-4-domain", "#4 algebraic domain", ["x!=3/2", "x≠3/2", "x≠1.5", "x!=1.5","(-∞,3/2)∪(3/2,∞)","(-∞,3/2)U(3/2,∞)","(-∞,1.5)∪(1.5,∞)","(-∞,1.5)U(1.5,∞)"]),
         numberField("independent-4-numerator-degree", "#4 degree of the numerator", 3),
         numberField("independent-4-denominator-degree", "#4 degree of the denominator", 1),
         field("independent-4-horizontal-asymptote", "#4 horizontal asymptote", [
@@ -180,7 +180,7 @@ Plot the points. Draw the vertical asymptote. The points at $x=-2$ and $x=-1$ li
           { fieldId: "independent-4-vertical-asymptote", orientation: "vertical" },
         ],
         instruction:
-          "Plot at least two points on each side of the vertical asymptote. Draw the vertical asymptote.",
+          "Plot all 4 table points on the two branches. Draw the vertical asymptote.",
       },
       table: {
         rows: [
@@ -233,12 +233,15 @@ The model gives $100$ mg at $x=12$. In the full algebraic graph, $f(x)$ approach
           "(60+30x)/x",
           "Divide the total cost by the number of months.",
         ),
-        field("guided-5-algebraic-domain", "#5 algebraic domain", ["x!=0", "x≠0"]),
+        field("guided-5-algebraic-domain", "#5 algebraic domain", ["x!=0", "x≠0","(-∞,0)∪(0,∞)","(-∞,0)U(0,∞)"]),
         field("guided-5-physical-domain", "#5 physical domain", [
           "positive integers",
           "positive integer values",
           "x is a positive integer",
           "x∈Z, x>0",
+          "x∈ℤ, x>0",
+          "x∈ℤ, x≥1",
+          "x∈Z, x≥1",
         ]),
         field("guided-5-vertical-asymptote", "#5 vertical asymptote of the algebraic model", "x=0"),
         field(
@@ -246,7 +249,7 @@ The model gives $100$ mg at $x=12$. In the full algebraic graph, $f(x)$ approach
           "#5 horizontal asymptote of the algebraic model",
           "y=30",
         ),
-        field("guided-5-x-intercept", "#5 algebraic x-intercept", "-2"),
+        field("guided-5-x-intercept", "#5 algebraic x-intercept", -2),
         field("guided-5-y-intercept", "#5 y-intercept", ["none", "no y-intercept"]),
         numberField("guided-5-end-behavior-left", "#5 limit as x decreases without bound", 30),
         numberField("guided-5-end-behavior-right", "#5 limit as x increases without bound", 30),
@@ -283,7 +286,7 @@ The model gives $100$ mg at $x=12$. In the full algebraic graph, $f(x)$ approach
       prompt: String.raw`Use Worksheet #7. The cost function is $f(x)=\frac{18x-12}{6x}$, where $x$ is the number of parts made. Find the algebraic zero, y-intercept, end behavior, and algebraic domain. State the physical domain. Graph only positive integer part counts. Enter the table values. Then find the model cost at six parts, in cents.`,
       fields: [
         field("independent-7-function", "#7 cost function", "(18x-12)/(6x)"),
-        field("independent-7-algebraic-domain", "#7 algebraic domain", ["x!=0", "x≠0"]),
+        field("independent-7-algebraic-domain", "#7 algebraic domain", ["x!=0", "x≠0","(-∞,0)∪(0,∞)","(-∞,0)U(0,∞)"]),
         field("independent-7-physical-domain", "#7 physical domain", [
           "positive integers",
           "positive integer values",
@@ -394,12 +397,12 @@ The graph shows that $h$ has a y-intercept near $(0,-2)$. Since $-1>-2$, $g$ has
     },
     workedAfterGraph: "Compare the plotted graph of g with the Reveal graph of h above.",
     guided: {
-      prompt: String.raw`Use Worksheet #9. Graph $h(x)=\frac{x+1}{4x-4}$. The diagram shows $j(x)$. Find the zero, y-intercept, vertical asymptote, and horizontal asymptote of $h$. The table gives two inputs on each branch. Enter each function value, then plot the points. Compare the y-intercepts. Then state which function has the leftmost vertical asymptote and which function has the higher horizontal asymptote. Use the graph to compare positions. Give the relative positions of the asymptotes.
+      prompt: String.raw`Use Worksheet #9. Graph $h(x)=\frac{x+1}{4x-4}$. The diagram shows $j(x)$. Find the zero, y-intercept, vertical asymptote, and horizontal asymptote of $h$. Enter each function value. Plot all 4 table points on the two branches. Compare the y-intercepts. Then state which function has the leftmost vertical asymptote and which function has the higher horizontal asymptote. Use the graph to compare positions. Give the relative positions of the asymptotes.
 
 ![Worksheet #9 comparison graph of j(x). Use its curve and asymptotes to compare it with h(x).](/im3-74-worksheet9-comparison.png)`,
       fields: [
         field("guided-9-function", "#9 function rule for the graph", "(x+1)/(4x-4)"),
-        field("guided-9-zero", "#9 zero of h", "-1"),
+        field("guided-9-zero", "#9 zero of h", -1),
         field(
           "guided-9-y-intercept",
           "#9 y-intercept of h",
@@ -437,7 +440,7 @@ The graph shows that $h$ has a y-intercept near $(0,-2)$. Since $-1>-2$, $g$ has
           { fieldId: "guided-9-horizontal-asymptote", orientation: "horizontal" },
         ],
         instruction:
-          "Plot at least two points on each side of the vertical asymptote. Enter both asymptotes and graph h(x).",
+          "Plot all 4 table points on the two branches. Enter both asymptotes and graph h(x).",
       },
       table: {
         rows: [
@@ -449,12 +452,12 @@ The graph shows that $h$ has a y-intercept near $(0,-2)$. Since $-1>-2$, $g$ has
       },
     },
     independent: {
-      prompt: String.raw`Use Worksheet #10. Graph $f(x)=\frac{x-3}{2x+7}$. The diagram shows $g(x)$. Use $y\approx0.4$ for its horizontal asymptote. Find the zero, y-intercept, vertical asymptote, and horizontal asymptote of $f$. The table gives two inputs on each branch. Enter each function value, then plot the points. Compare the y-intercepts. Then state which function has the leftmost vertical asymptote and which function has the higher horizontal asymptote. Use the graph to compare positions. Give the relative positions of the asymptotes.
+      prompt: String.raw`Use Worksheet #10. Graph $f(x)=\frac{x-3}{2x+7}$. The diagram shows $g(x)$. Use $y\approx0.4$ for its horizontal asymptote. Find the zero, y-intercept, vertical asymptote, and horizontal asymptote of $f$. Enter each function value. Plot all 5 table points on the two branches. Compare the y-intercepts. Then state which function has the leftmost vertical asymptote and which function has the higher horizontal asymptote. Use the graph to compare positions. Give the relative positions of the asymptotes.
 
 ![Worksheet #10 comparison graph of g(x). Use its curve and asymptotes to compare it with f(x).](/im3-74-worksheet10-comparison.png)`,
       fields: [
         field("independent-10-function", "#10 function rule for the graph", "(x-3)/(2x+7)"),
-        field("independent-10-zero", "#10 zero of f", "3"),
+        field("independent-10-zero", "#10 zero of f", 3),
         field("independent-10-y-intercept", "#10 y-intercept of f", [
           "-3/7",
           "-0.42857142857142855",
@@ -493,7 +496,7 @@ The graph shows that $h$ has a y-intercept near $(0,-2)$. Since $-1>-2$, $g$ has
           { fieldId: "independent-10-horizontal-asymptote", orientation: "horizontal" },
         ],
         instruction:
-          "Plot at least two points on each side of the vertical asymptote. Enter both asymptotes and graph f(x).",
+          "Plot all 5 table points on the two branches. Enter both asymptotes and graph f(x).",
       },
       table: {
         rows: [
@@ -587,7 +590,7 @@ Plot the points on each side of $x=-4$. Draw the vertical asymptote $x=-4$ and t
         "The curve has two branches separated by x=-4. The dashed line y=x-2 is the oblique asymptote.",
     },
     guided: {
-      prompt: String.raw`Use Worksheet #11. Find the zeros and asymptotes of $f(x)=\frac{(x-4)^2}{x+2}$. Divide the numerator by the denominator to find the oblique asymptote. Then graph the function. Plot at least two points on each side of the vertical asymptote.`,
+      prompt: String.raw`Use Worksheet #11. Find the zeros and asymptotes of $f(x)=\frac{(x-4)^2}{x+2}$. Divide the numerator by the denominator to find the oblique asymptote. Then graph the function. Plot all 5 table points on the two branches.`,
       fields: [
         field("guided-11-function", "#11 original rational function", "(x-4)^2/(x+2)"),
         field("guided-11-zeros", "#11 zeros", "{4}", undefined, "numberSet"),
@@ -604,7 +607,7 @@ Plot the points on each side of $x=-4$. Draw the vertical asymptote $x=-4$ and t
           "#11 excluded value from the original denominator",
           "{-2}",
           undefined,
-          "numberSet",
+          "excludedX",
         ),
         ...guidedObliquePoints.map(({ x, y }) =>
           numberField(
@@ -627,7 +630,7 @@ Plot the points on each side of $x=-4$. Draw the vertical asymptote $x=-4$ and t
           { fieldId: "guided-11-slant-asymptote", orientation: "slant" },
         ],
         instruction:
-          "Plot at least two points on each side of the vertical asymptote. Enter the vertical and oblique asymptotes.",
+          "Plot all 5 table points on the two branches. Enter the vertical and oblique asymptotes.",
       },
       table: {
         rows: guidedObliquePoints.map(({ x }) => ({
@@ -637,7 +640,7 @@ Plot the points on each side of $x=-4$. Draw the vertical asymptote $x=-4$ and t
       },
     },
     independent: {
-      prompt: String.raw`Use Worksheet #14. Find the zeros and asymptotes of $f(x)=\frac{2x^2+7x}{x-2}$. Divide the numerator by the denominator to find the oblique asymptote. Then graph the function. Plot at least two points on each side of the vertical asymptote.`,
+      prompt: String.raw`Use Worksheet #14. Find the zeros and asymptotes of $f(x)=\frac{2x^2+7x}{x-2}$. Divide the numerator by the denominator to find the oblique asymptote. Then graph the function. Plot all 5 table points on the two branches.`,
       fields: [
         field("independent-14-function", "#14 original rational function", "(2x^2+7x)/(x-2)"),
         field("independent-14-zeros", "#14 zeros", "{-7/2,0}", undefined, "numberSet"),
@@ -649,7 +652,7 @@ Plot the points on each side of $x=-4$. Draw the vertical asymptote $x=-4$ and t
           "#14 excluded value from the original denominator",
           "{2}",
           undefined,
-          "numberSet",
+          "excludedX",
         ),
         ...independentObliquePoints.map(({ x, y }) =>
           numberField(
@@ -672,7 +675,7 @@ Plot the points on each side of $x=-4$. Draw the vertical asymptote $x=-4$ and t
           { fieldId: "independent-14-slant-asymptote", orientation: "slant" },
         ],
         instruction:
-          "Plot at least two points on each side of the vertical asymptote. Enter the vertical and oblique asymptotes.",
+          "Plot all 5 table points on the two branches. Enter the vertical and oblique asymptotes.",
       },
       table: {
         rows: independentObliquePoints.map(({ x }) => ({
@@ -728,7 +731,7 @@ The point discontinuity is $(-2,-4)$. Graph the line $y=x-2$ with an open point 
           "#17 excluded value in the original function",
           "{4}",
           undefined,
-          "numberSet",
+          "excludedX",
         ),
         numberField("guided-17-hole-x", "#17 hole x-coordinate", 4),
         numberField("guided-17-hole-y", "#17 hole y-coordinate", 6),
@@ -752,7 +755,7 @@ The point discontinuity is $(-2,-4)$. Graph the line $y=x-2$ with an open point 
           "#22 excluded values in the original function",
           "{-5,-3}",
           undefined,
-          "numberSet",
+          "excludedX",
         ),
         numberField("independent-22-hole-1-x", "#22 first hole x-coordinate", -5),
         numberField("independent-22-hole-1-y", "#22 first hole y-coordinate", -6),

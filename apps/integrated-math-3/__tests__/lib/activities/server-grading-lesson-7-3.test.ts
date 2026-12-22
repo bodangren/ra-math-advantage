@@ -130,4 +130,37 @@ describe("Lesson 7.3 server grading", () => {
     });
     expect(result.score).toBe(result.maxScore);
   });
+
+  it("keeps the flight interval open and computer counts discrete", () => {
+    const flight = grade(3, "guided", {
+      ...responses(3, "guided"),
+      "guided-11-domain": "(2,∞)",
+      "guided-11-range": "(0,∞)",
+    });
+    expect(flight.score).toBe(flight.maxScore);
+    const invalid = grade(3, "guided", {
+      ...responses(3, "guided"),
+      "guided-11-domain": "[2,∞)",
+      "guided-11-range": "[0,∞)",
+    });
+    expect(invalid.submissionData.parts.filter((p) => !p.isCorrect).map((p) => p.partId)).toEqual([
+      "guided-11-domain",
+      "guided-11-range",
+    ]);
+    for (const [domain, correct] of [
+      ["n ∈ ℤ, n ≥ 1", true],
+      ["n ∈ Z, n > 0", true],
+      ["n > 0", false],
+      ["n ∈ ℤ, n ≥ 0", false],
+    ] as const) {
+      const cost = grade(3, "independent", {
+        ...responses(3, "independent"),
+        "independent-12-domain": domain,
+      });
+      expect(
+        cost.submissionData.parts.find((p) => p.partId === "independent-12-domain")?.isCorrect,
+        domain,
+      ).toBe(correct);
+    }
+  });
 });

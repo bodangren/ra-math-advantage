@@ -127,4 +127,106 @@ describe("Lesson 7.4 server grading", () => {
       }
     }
   });
+
+  it.each([
+    [4, "guided", "guided-11-restrictions", "x ≠ -2", "x != -2", "y != -2"],
+    [4, "independent", "independent-14-restrictions", "x ≠ 2", "x != 2", "x ≠ -2"],
+    [5, "guided", "guided-17-restriction", "x ≠ 4", "x != 4", "x ≠ 6"],
+    [
+      5,
+      "independent",
+      "independent-22-restrictions",
+      "x ≠ -3, x ≠ -5",
+      "x != -5, -3",
+      "x ≠ -5, y ≠ -3",
+    ],
+  ] as const)(
+    "grades both exclusion symbols and keeps the original domain for %s %s",
+    (n, mode, id, unicode, ascii, wrong) => {
+      for (const [value, correct] of [
+        [unicode, true],
+        [ascii, true],
+        [wrong, false],
+      ] as const) {
+        const result = grade(n, mode, { ...responses(n, mode), [id]: value });
+        expect(result.submissionData.parts.find((p) => p.partId === id)?.isCorrect, value).toBe(
+          correct,
+        );
+      }
+    },
+  );
+
+  it.each([
+    ["guided", "guided-2", "0", "1/2", "0.5"],
+    ["independent", "independent-4", "-4", "3/2", "1.5"],
+  ] as const)(
+    "accepts equivalent zeros and domains for %s rational graphs",
+    (mode, prefix, zero, fraction, decimal) => {
+      for (const domain of [
+        "x != " + decimal,
+        "(-∞," + fraction + ")∪(" + fraction + ",∞)",
+        "(-∞," + decimal + ")∪(" + decimal + ",∞)",
+      ]) {
+        const result = grade(1, mode, {
+          ...responses(1, mode),
+          [prefix + "-zero"]: "x = " + zero,
+          [prefix + "-domain"]: domain,
+        });
+        expect(result.score, domain).toBe(result.maxScore);
+      }
+      const wrong = grade(1, mode, {
+        ...responses(1, mode),
+        [prefix + "-zero"]: fraction,
+        [prefix + "-domain"]: "x ≠ " + zero,
+      });
+      expect(wrong.submissionData.parts.filter((p) => !p.isCorrect).map((p) => p.partId)).toEqual([
+        prefix + "-zero",
+        prefix + "-domain",
+      ]);
+    },
+  );
+
+  it("accepts a symbolic integer domain for internet billing and keeps the algebraic domain separate", () => {
+    const result = grade(2, "guided", {
+      ...responses(2, "guided"),
+      "guided-5-algebraic-domain": "(-∞,0)∪(0,∞)",
+      "guided-5-physical-domain": "x ∈ ℤ, x ≥ 1",
+    });
+    expect(result.score).toBe(result.maxScore);
+    const invalid = grade(2, "guided", {
+      ...responses(2, "guided"),
+      "guided-5-algebraic-domain": "x > 0",
+      "guided-5-physical-domain": "x ≠ 0",
+    });
+    expect(invalid.submissionData.parts.filter((p) => !p.isCorrect).map((p) => p.partId)).toEqual([
+      "guided-5-algebraic-domain",
+      "guided-5-physical-domain",
+    ]);
+  });
+
+  it("asks for every scored table point on both branches", () => {
+    for (const n of [1, 3, 4]) {
+      for (const mode of ["guided", "independent"] as const) {
+        const activity = lesson74Examples[n - 1][mode];
+        const points = activity.graph!.expectedPoints!;
+        expect(activity.prompt).toContain("Plot all " + points.length + " table points");
+        expect(activity.graph!.instruction).toContain(
+          "Plot all " + points.length + " table points",
+        );
+        expect(activity.table!.rows).toHaveLength(points.length);
+        const missing = grade(n, mode, { ...responses(n, mode), plot: points.slice(0, -1) });
+        expect(
+          missing.submissionData.parts.filter((p) => !p.isCorrect).map((p) => p.partId),
+        ).toEqual(["plot"]);
+      }
+    }
+  });
+  it.each([
+    [2, "guided", "guided-5-x-intercept", "x = −2"],
+    [3, "guided", "guided-9-zero", "x = −1"],
+    [3, "independent", "independent-10-zero", "x = 3"],
+  ] as const)("accepts x notation for graph zeros in example %s %s", (n, mode, id, answer) => {
+    const result = grade(n, mode, { ...responses(n, mode), [id]: answer });
+    expect(result.score).toBe(result.maxScore);
+  });
 });

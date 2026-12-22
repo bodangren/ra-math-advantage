@@ -90,4 +90,66 @@ describe("Lesson 7.6 server grading", () => {
     expect(mixture.score).toBe(mixture.maxScore);
     expect(mower.score).toBe(mower.maxScore);
   });
+
+  it("accepts restrictions written with the problem variable and refuses a different one", () => {
+    for (const [example, mode, part, right, wrong] of [
+      [1, "guided", "guided-3-restrictions", "x ≠ 7, x != 6", "x=7,x=6"],
+      [1, "independent", "independent-4-restrictions", "y != -4, y ≠ -3", "x ≠ -4, x ≠ -3"],
+      [2, "guided", "guided-45-restrictions", "x != -1, x ≠ 3", "x ≠ -1"],
+      [2, "independent", "independent-9-restrictions", "x ≠ -1", "x=-1"],
+      [6, "guided", "guided-21-excluded", "x ≠ 2, x != -2", "x ≠ 2, x ≠ 14"],
+      [6, "independent", "independent-24-excluded", "x != -2, x ≠ 1", "x ≠ -5, x ≠ 2"],
+      [7, "guided", "guided-25-excluded", "N ≠ 0", "x ≠ 0"],
+      [7, "independent", "independent-26-excluded", "n != 0", "n=0"],
+    ] as const) {
+      for (const value of [right, wrong]) {
+        const result = grade(example, mode, { ...responses(example, mode), [part]: value });
+        expect(
+          result.submissionData.parts.find((p) => p.partId === part)?.isCorrect,
+          part + " " + value,
+        ).toBe(value === right);
+      }
+    }
+  });
+
+  it("keeps equivalent steps in rational applications and rejects incorrect endpoints", () => {
+    for (const [example, mode, part, right, wrong] of [
+      [2, "independent", "independent-9-cleared-equation", "2x-8=4x-6", "2x-8=2x-3"],
+      [3, "independent", "independent-mixture-feasible", "0 ≤ x", "0 < x"],
+      [
+        4,
+        "independent",
+        "independent-14-part-c-equation",
+        "2500/(525-150)-2500/(525+150)",
+        "2500/(525+150)-2500/(525-150)",
+      ],
+      [5, "guided", "guided-15-paola-rate", "14/576", "14/288"],
+      [5, "independent", "independent-18-42-rate", "8/26", "8/13"],
+      [5, "independent", "independent-18-36-rate", "10/52", "10/26"],
+      [
+        7,
+        "guided",
+        "guided-25-algebraic-solution",
+        "(-infinity,0)U[200/3,infinity)",
+        "(-infinity,0)U(200/3,infinity)",
+      ],
+      [7, "independent", "independent-26-inequality", "12+3345/n<20", "12+3345/n≤20"],
+      [
+        7,
+        "independent",
+        "independent-26-algebraic-solution",
+        "(-infinity,0)U(418.125,infinity)",
+        "(-infinity,0)U[418.125,infinity)",
+      ],
+    ] as const) {
+      for (const value of [right, wrong]) {
+        const result = grade(example, mode, { ...responses(example, mode), [part]: value });
+        expect(
+          result.submissionData.parts.find((p) => p.partId === part)?.isCorrect,
+          part + " " + value,
+        ).toBe(value === right);
+      }
+    }
+    expect(lesson76Examples[6].independent.prompt).toContain("Let $n$");
+  });
 });

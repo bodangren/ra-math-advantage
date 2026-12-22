@@ -5,7 +5,7 @@ const field = (
   label: string,
   answer: string | string[] | { polynomial: string },
   hint?: string,
-  answerFormat?: "numberSet" | "factoredProduct",
+  answerFormat?: "numberSet" | "factoredProduct" | "excludedX" | "excludedY" | "excludedN",
 ) => ({
   id,
   label,
@@ -54,7 +54,7 @@ So $x=20$ is the solution.`,
           "#3 excluded values from the original denominators",
           "{6,7}",
           undefined,
-          "numberSet",
+          "excludedX",
         ),
         field(
           "guided-3-lcd",
@@ -83,7 +83,7 @@ So $x=20$ is the solution.`,
           "#4 excluded values from the original denominators",
           "{-4,-3}",
           undefined,
-          "numberSet",
+          "excludedY",
         ),
         field(
           "independent-4-lcd",
@@ -162,7 +162,7 @@ The right side is $\frac{4(-1)}{3(-1)-6}=\frac49$. Therefore, $m=-1$ is the only
           "#45 excluded values from the original denominator",
           "{-1,3}",
           undefined,
-          "numberSet",
+          "excludedX",
         ),
         field(
           "guided-45-candidates",
@@ -192,7 +192,7 @@ The right side is $\frac{4(-1)}{3(-1)-6}=\frac49$. Therefore, $m=-1$ is the only
           "#9 excluded value from the original denominators",
           "{-1}",
           undefined,
-          "numberSet",
+          "excludedX",
         ),
         field(
           "independent-9-lcd",
@@ -201,11 +201,12 @@ The right side is $\frac{4(-1)}{3(-1)-6}=\frac49$. Therefore, $m=-1$ is the only
           undefined,
           "factoredProduct",
         ),
-        field(
-          "independent-9-cleared-equation",
-          "#9 equation after multiplying by the LCD",
+        field("independent-9-cleared-equation", "#9 equation after multiplying by the LCD", [
           "x-8+x=2(2x-3)",
-        ),
+          "2x-8=2(2x-3)",
+          "2x-8=4x-6",
+          "x-8+x=4x-6",
+        ]),
         field("independent-9-candidate", "#9 candidate solution", "{-1}", undefined, "numberSet"),
         field(
           "independent-9-check",
@@ -284,7 +285,11 @@ The amount is positive, so it is possible to add 210 milliliters.`,
           "#13 value excluded by the original volume expression",
           -8,
         ),
-        field("guided-13-feasible", "#13 physical condition on the amount added", "x>=0"),
+        field("guided-13-feasible", "#13 physical condition on the amount added", [
+          "x>=0",
+          "0<=x",
+          "[0,infinity)",
+        ]),
       ],
       table: {
         rows: [
@@ -337,7 +342,11 @@ The amount is positive, so it is possible to add 210 milliliters.`,
           "Value excluded by the original volume expression",
           -200,
         ),
-        field("independent-mixture-feasible", "Physical condition on the amount added", "x>=0"),
+        field("independent-mixture-feasible", "Physical condition on the amount added", [
+          "x>=0",
+          "0<=x",
+          "[0,infinity)",
+        ]),
       ],
       table: {
         rows: [
@@ -443,7 +452,7 @@ Choose the root that keeps both travel speeds positive.`,
         field(
           "independent-14-part-c-equation",
           "#14 time difference for 525-mph airspeed and 150-mph wind",
-          ["2500/375-2500/675", "(2500/375)-(2500/675)"],
+          ["2500/375-2500/675", "(2500/375)-(2500/675)", "2500/(525-150)-2500/(525+150)"],
         ),
         numberField("independent-14-part-c-time", "#14 extra flight time in hours", 80 / 27),
       ],
@@ -486,7 +495,7 @@ Add Rosita's rate and Paola's rate to get the joint rate.
           ["1/32+1/p=1/18", "1/p+1/32=1/18", "1/18=1/32+1/p"],
           "Use the reciprocal of a time to find the rate.",
         ),
-        field("guided-15-paola-rate", "#15 Paola's work rate in basements per hour", "7/288"),
+        numberField("guided-15-paola-rate", "#15 Paola's work rate in basements per hour", 7 / 288),
         numberField("guided-15-exact-time", "#15 exact time for Paola alone in hours", 288 / 7),
         numberField("guided-15-rounded-time", "#15 time rounded to the nearest hour", 41),
       ],
@@ -506,8 +515,8 @@ Add Rosita's rate and Paola's rate to get the joint rate.
           "1/2=1/p+4/13",
           "1/2-4/13=1/p",
         ]),
-        field("independent-18-42-rate", "#18 42-inch mower rate in jobs per hour", "4/13"),
-        field("independent-18-36-rate", "#18 36-inch mower rate in jobs per hour", "5/26"),
+        numberField("independent-18-42-rate", "#18 42-inch mower rate in jobs per hour", 4 / 13),
+        numberField("independent-18-36-rate", "#18 36-inch mower rate in jobs per hour", 5 / 26),
         numberField(
           "independent-18-alone-time",
           "#18 time for the 36-inch mower alone in hours",
@@ -600,7 +609,7 @@ The point $-1$ is excluded because it makes the original denominator zero. The i
           "#21 excluded values from the original denominators",
           "{-2,2}",
           undefined,
-          "numberSet",
+          "excludedX",
         ),
         field(
           "guided-21-zeros",
@@ -636,7 +645,7 @@ The point $-1$ is excluded because it makes the original denominator zero. The i
           "#24 excluded values from the original denominators",
           "{-2,1}",
           undefined,
-          "numberSet",
+          "excludedX",
         ),
         field(
           "independent-24-zeros",
@@ -720,16 +729,17 @@ Divide the number of cranes by the number of people. Use the inequality symbol f
           ["1000/N<=15", "15>=1000/N"],
           "At most includes equality.",
         ),
-        field("guided-25-excluded", "#25 excluded value", "{0}", undefined, "numberSet"),
+        field("guided-25-excluded", "#25 excluded value", "{0}", undefined, "excludedN"),
         field("guided-25-algebraic-solution", "#25 algebraic solution", [
           "N<0 or N>=200/3",
           "(-∞,0)∪[200/3,∞)",
+          "(-infinity,0)U[200/3,infinity)",
         ]),
         numberField("guided-25-minimum", "#25 minimum whole number of people", 67),
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #26. A prom venue costs 1,250 dollars, a DJ costs 625 dollars, and decorations cost 1,470 dollars. Dinner costs 12 dollars per student. Find the minimum number of students when the average cost per ticket must be less than 20 dollars.
+      prompt: String.raw`Use Worksheet #26. A prom venue costs 1,250 dollars, a DJ costs 625 dollars, and decorations cost 1,470 dollars. Dinner costs 12 dollars per student. Let $n$ be the number of students. Find the minimum number of students when the average cost per ticket must be less than 20 dollars.
 
 ### Step 1. Add the fixed costs and write an average-cost inequality.
 
@@ -738,12 +748,28 @@ Divide the number of cranes by the number of people. Use the inequality symbol f
 ### Step 3. Apply the positive whole-number context. State the algebraic solution and the minimum number of students.`,
       fields: [
         numberField("independent-26-fixed-cost", "#26 total fixed cost in dollars", 3345),
-        field("independent-26-inequality", "#26 average-cost inequality", "(3345+12n)/n<20"),
-        field("independent-26-excluded", "#26 excluded value", "{0}", undefined, "numberSet"),
+        field("independent-26-inequality", "#26 average-cost inequality", [
+          "(3345+12n)/n<20",
+          "(12n+3345)/n<20",
+          "3345/n+12<20",
+          "12+3345/n<20",
+          "20>(3345+12n)/n",
+          "20>(12n+3345)/n",
+          "20>3345/n+12",
+          "20>12+3345/n",
+        ]),
+        field("independent-26-excluded", "#26 excluded value", "{0}", undefined, "excludedN"),
         field(
           "independent-26-algebraic-solution",
           "#26 algebraic solution, before applying the context",
-          ["n<0 or n>418.125", "n<0 or n>3345/8", "(-∞,0)∪(3345/8,∞)", "(-∞,0)∪(418.125,∞)"],
+          [
+            "n<0 or n>418.125",
+            "n<0 or n>3345/8",
+            "(-∞,0)∪(3345/8,∞)",
+            "(-∞,0)∪(418.125,∞)",
+            "(-infinity,0)U(3345/8,infinity)",
+            "(-infinity,0)U(418.125,infinity)",
+          ],
         ),
         numberField("independent-26-minimum", "#26 minimum whole number of students", 419),
       ],

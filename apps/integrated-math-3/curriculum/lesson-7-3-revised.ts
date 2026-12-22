@@ -402,8 +402,8 @@ Resistance is positive for this passive circuit. The physical model uses $R>0$ a
         ),
         field("guided-11-vertical-asymptote", "#11 vertical asymptote", "t=2"),
         field("guided-11-horizontal-asymptote", "#11 horizontal asymptote", "r=0"),
-        field("guided-11-domain", "#11 physical domain", "t>2"),
-        field("guided-11-range", "#11 physical range", "r>0"),
+        field("guided-11-domain", "#11 physical domain", ["t>2", "2<t", "(2,∞)"]),
+        field("guided-11-range", "#11 physical range", ["r>0", "0<r", "(0,∞)"]),
         field("guided-11-intercepts", "#11 intercepts", ["none", "no intercepts"]),
         numberField("guided-11-limit", "#11 speed approached for large t, in mi/h", 0),
         ...flightPoints.map(({ x, y }) =>
@@ -442,7 +442,7 @@ Resistance is positive for this passive circuit. The physical model uses $R>0$ a
           "#12 horizontal asymptote of the algebraic model",
           "C=435",
         ),
-        field("independent-12-domain", "#12 domain in context", "positive integers"),
+        field("independent-12-domain", "#12 domain in context", ["positive integers", "positive integer values", "n is a positive integer", "n∈Z, n>0", "n∈ℤ, n>0", "n∈Z, n≥1", "n∈ℤ, n≥1"]),
         field("independent-12-range", "#12 cost values form a discrete set or an interval", [
           "discrete",
           "discrete set",
