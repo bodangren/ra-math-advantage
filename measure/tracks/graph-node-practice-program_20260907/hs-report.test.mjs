@@ -5380,3 +5380,76 @@ test("check IM3 trigonometry by operation without granting credit for AP or held
     assert.equal(await page.locator(".key:visible").count(),0);
   }
 });
+test("compare AP practice parts by strand without converting links to credit", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Student progress" }).click();
+  const panel = page.locator("#transfer-review");
+  await panel.locator("summary").first().click();
+  await page.fill("#transfer-earlier", "2026-12-01");
+  await page.fill("#transfer-current", "2026-12-15");
+  const practice = await page.evaluate(() => db.apPractice);
+  const row = (id, n, day, misses = []) => {
+    const parts = Object.keys(practice[id].parts);
+    return ["APPC", "transfer.v1", "2026-12-" + day + "T23:59:59.999Z", id, n,
+      parts.length - misses.length, parts.length, misses.join(",") || "-"].join("\t");
+  };
+  const run = async (...records) => {
+    await page.fill("#transfer-evidence", records.join("\n"));
+    await panel.getByRole("button", { name: "Review skill checks" }).click();
+  };
+  const card = (id) => page.locator('[data-practice-row="' + id + '"]');
+  const comparison = card(891).locator("[data-comparison]");
+  const prior = row(891, 1, "01", ["ratio", "initialG"]);
+  const later = row(891, 2, "15", ["difference", "initialG"]);
+  await run(later, prior, row(891, 3, "16"), row(892, 1, "15"), row(854, 1, "01"),
+    row(271, 1, "04"), row(871, 1, "01"));
+  assert.equal(await comparison.count(), 1);
+  const text = await comparison.innerText();
+  assert.match(text, /Attempt 1 to attempt 2/);
+  assert.match(text, /Now correct · 3\b/);
+  assert.match(text, /Newly missed · 1\b/);
+  assert.match(text, /Missed both times · 4\b/);
+  assert.match(await card(891).innerText(), /Functions.*Direct Common Core · F-BF\.A\.2.*Partial Common Core · F-LE\.A\.2/s);
+  assert.match(await card(892).innerText(), /Partial Common Core · F-BF\.A\.2.*F-LE\.A\.1/);
+  assert.doesNotMatch(await card(892).innerText(), /Direct Common Core/);
+  assert.match(await card(854).innerText(), /No Common Core link/);
+  assert.match(await card(871).innerText(), /Algebra.*Functions/);
+  assert.match(await card(271).innerText(), /Direct Common Core · F-IF\.A\.2/);
+  assert.equal(await panel.locator("[data-comparison]").count(), 1);
+  const skills = await page.evaluate(() => db.skills);
+  await run(...Object.keys(practice).flatMap((id) => [
+    row(id, 1, "01", [Object.keys(practice[id].parts)[0]]), row(id, 2, "15"),
+  ]));
+  assert.equal(await panel.locator("[data-comparison]").count(), Object.keys(practice).length);
+  for (const id of Object.keys(practice)) {
+    const item = skills[Number(id) - 1];
+    const lines = (await card(id).innerText()).split("\n");
+    assert.ok(lines.includes(item.Strands), id);
+    for (const [label, field] of [["Direct", "Direct"], ["Partial", "Component"]]) {
+      const codes = item[field + " Common Core"];
+      const shown = lines.filter((line) => line.startsWith(label + " Common Core · "));
+      assert.deepEqual(shown, codes ? [label + " Common Core · " + codes] : [], id);
+    }
+    assert.ok(lines.includes("Now correct · 1"), id);
+    assert.ok(lines.includes("Newly missed · None"), id);
+    assert.ok(lines.includes("Missed both times · None"), id);
+  }
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await run(prior, row(891, 3, "15"));
+  assert.equal(await comparison.count(), 0);
+  await run(prior, later, row(891, 4, "16"));
+  assert.equal(await comparison.count(), 0);
+  await run(prior, ...Array.from({length: 12}, (_, i) => row(891, i + 2, "14")));
+  assert.match(await card(891).innerText(), /same question/i);
+  assert.equal(await comparison.count(), 0);
+  await run(prior, row(891, 2, "03"), row(891, 3, "15"));
+  assert.match(await comparison.innerText(), /Attempt 1 to attempt 3.*Now correct · 3, 4/s);
+  assert.equal(await page.locator("#standard-results").inputValue(), "");
+  assert.equal(await page.locator("#appc-evidence").inputValue(), "");
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.fill("#transfer-earlier", "2026-12-02");
+  assert.equal(await panel.locator("[data-comparison]").count(), 0);
+});

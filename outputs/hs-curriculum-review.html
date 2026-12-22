@@ -85998,6 +85998,35 @@
         "AP Precalculus " + topic + ". " + scope + question + " " + limit,
       ]);
     }
+    function comparePracticeParts(work, earlierEnd) {
+      const prior = work.findLastIndex((item) => item.time < earlierEnd);
+      if (prior < 0 || prior === work.length - 1) return "";
+      const first = work[prior];
+      const last = work.at(-1);
+      const gap = last.n - first.n;
+      if (gap !== work.length - 1 - prior) return "";
+      // Each transfer.v1 skill uses the same part order on twelve rotating questions.
+      if (gap % 12 === 0)
+        return "<p>Both dates use the same question. Check a different problem before you compare results.</p>";
+      const nowCorrect = first.positions.filter((n) => !last.positions.includes(n));
+      const newMisses = last.positions.filter((n) => !first.positions.includes(n));
+      const repeated = last.positions.filter((n) => first.positions.includes(n));
+      return (
+        "<p data-comparison>Attempt " +
+        first.n +
+        " to attempt " +
+        last.n +
+        " · Part numbers" +
+        "<br>Now correct · " +
+        (nowCorrect.join(", ") || "None") +
+        "<br>Newly missed · " +
+        (newMisses.join(", ") || "None") +
+        "<br>Missed both times · " +
+        (repeated.join(", ") || "None") +
+        "</p>"
+      );
+    }
+
     function apPracticePanel() {
       const form = $("#transfer-review form");
       const message = $("#transfer-message");
@@ -86109,6 +86138,18 @@
             '">' +
             esc(target.Skill) +
             "</a></p>" +
+            "<p>" +
+            esc(target.Strands) +
+            (target["Direct Common Core"]
+              ? "<br>Direct Common Core · " + esc(target["Direct Common Core"])
+              : "") +
+            (target["Component Common Core"]
+              ? "<br>Partial Common Core · " + esc(target["Component Common Core"])
+              : "") +
+            (!target["Direct Common Core"] && !target["Component Common Core"]
+              ? "<br>No Common Core link"
+              : "") +
+            "</p>" +
             sharedLink(id) +
             (uncertain
               ? "<p>Missing attempt. Check the dates to confirm the last attempt before you select practice.</p>"
@@ -86135,7 +86176,8 @@
                   "</li>",
               )
               .join("") +
-            "</ul>";
+            "</ul>" +
+            (uncertain ? "" : comparePracticeParts(work, earlierEnd));
           if (!uncertain && last.time >= earlierEnd && last.missed.length) {
             const titles = new Set(last.missed.map((part) => task.parts[part]));
             for (const title of titles) {
@@ -87529,7 +87571,8 @@
           <summary>Review AP Precalculus practice</summary>
           <section class="panel">
             <p>Open AP Precalculus skill checks in the gradebook. Copy all relevant pages for one student. Check the student and class. The history can include several classes. Use Coordinated Universal Time (UTC). Both dates include the full day.</p>
-            <p>Compare the latest attempt in the current period with earlier work. The questions below repeat the optional review from practice. Ask for the method before you teach a step. If the student has seen the question, use a fresh example. A missed part suggests a check. It cannot establish a weakness.</p>
+            <p>The report compares the last attempt by each date for the same skill. It lists part numbers in question order. A gap between attempts or a repeated question can prevent comparison.</p>
+            <p>The strand and Common Core links describe the skill. A partial link covers only part of a standard. The questions below repeat the optional review from practice. Ask for the method before you teach a step. If the student has seen the question, use a fresh example. A missed part suggests a check. It cannot establish a weakness.</p>
             <p>These practice scores do not change grades, mastery, placement or MAP Growth results. Use separate written work to confirm readiness.</p>
             <form>
               <p><label>Earlier AP practice cutoff (UTC) <input type="date" id="transfer-earlier"></label></p>
