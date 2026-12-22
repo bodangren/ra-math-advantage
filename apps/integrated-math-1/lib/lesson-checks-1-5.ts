@@ -1,5 +1,137 @@
 import type { LessonCheck } from "@math-platform/lesson-renderer/components";
 
+const squareSign = {
+  earlierLesson: "Integrated Math 1, Lesson 1.1",
+  step: {
+    prompt: "Calculate (−6)². Write the two factors first.",
+    choices: ["−36", "36", "−12"],
+    answer: "36",
+    explanation: "Both factors are negative. Their product is (−6)(−6) = 36.",
+  },
+  retry: {
+    prompt: "What is the square of −8?",
+    choices: ["64", "−16", "−64"],
+    answer: "64",
+    explanation: "The square is (−8)(−8). The two negative factors give a positive product of 64.",
+  },
+};
+
+const exponentScope = {
+  earlierLesson: "Integrated Math 1, Lesson 1.1",
+  step: {
+    prompt: "Evaluate 2 × 5².",
+    choices: ["100", "20", "50"],
+    answer: "50",
+    explanation: "The exponent applies to 5. Multiply 2 by 5 × 5 to get 50.",
+  },
+  retry: {
+    prompt: "What is the value of 6 × 3²?",
+    choices: ["324", "54", "36"],
+    answer: "54",
+    explanation:
+      "Square only 3. Then multiply 6 by 9 to get 54. Squaring the whole product would require parentheses.",
+  },
+};
+
+const distance = {
+  earlierLesson: "Integrated Math 1, Lesson 1.5",
+  step: {
+    prompt: "Find |−12|. How far is −12 from zero?",
+    choices: ["12", "−12", "0"],
+    answer: "12",
+    explanation: "Moving from −12 to zero takes 12 units. The distance is 12.",
+  },
+  retry: {
+    prompt: "The expression inside the absolute value bars equals −16. What is the absolute value?",
+    choices: ["−16", "0", "16"],
+    answer: "16",
+    explanation: "The point −16 is 16 units to the left of zero. Its distance from zero is 16.",
+  },
+};
+
+const isolateIntercept = {
+  earlierLesson: "Integrated Math 1, Lesson 2.2",
+  step: {
+    prompt: "Solve 9 = −8 + b for b.",
+    choices: ["1", "−1", "17"],
+    answer: "17",
+    explanation: "Add 8 to both sides. Then 9 + 8 = b, so b = 17.",
+  },
+  retry: {
+    prompt: "Find b in −13 = −18 + b.",
+    choices: ["5", "−31", "−5"],
+    answer: "5",
+    explanation: "Adding 18 to both sides gives b = −13 + 18 = 5.",
+  },
+};
+
+const interceptPoint = {
+  earlierLesson: "Integrated Math 1, Lesson 4.3",
+  step: {
+    prompt: "A line contains (−3, 0), (0, 6) and (1, 8). Which point is the y-intercept?",
+    choices: ["(1, 8)", "(−3, 0)", "(0, 6)"],
+    answer: "(0, 6)",
+    explanation: "Every point on the y-axis has x = 0. The line crosses it at (0, 6).",
+  },
+  retry: {
+    prompt: "Which point on y = 7x − 7 lies on the y-axis?",
+    choices: ["(1, 0)", "(0, −7)", "(2, 7)"],
+    answer: "(0, −7)",
+    explanation: "Set x = 0. Then y = 7(0) − 7 = −7. The intercept is (0, −7).",
+  },
+};
+
+const trendException = {
+  earlierLesson: "Integrated Math 1, Lesson 5.3",
+  step: {
+    prompt:
+      "A plot trends upward. Which pair disproves the claim that y increases every time x increases?",
+    choices: ["(1, 4) and (2, 8)", "(2, 8) and (3, 7)", "(3, 7) and (4, 12)"],
+    answer: "(2, 8) and (3, 7)",
+    explanation:
+      "As x increases from 2 to 3, y falls from 8 to 7. One exception disproves the claim.",
+  },
+  retry: {
+    prompt: "A plot trends downward. Which pair shows an exception to that trend?",
+    choices: ["(5, 3) and (6, 5)", "(3, 9) and (4, 7)", "(4, 7) and (5, 3)"],
+    answer: "(5, 3) and (6, 5)",
+    explanation:
+      "As x increases from 5 to 6, y rises from 3 to 5. The overall trend can still be downward.",
+  },
+};
+
+const fitPoint = {
+  earlierLesson: "Integrated Math 1, Lesson 5.3",
+  step: {
+    prompt: "A data point is (4, 11). The line of fit y = 2x + b passes through (4, 13). Find b.",
+    choices: ["3", "13", "5"],
+    answer: "5",
+    explanation: "Use the point on the line. Solve 13 = 2(4) + b to get b = 5.",
+  },
+  retry: {
+    prompt: "At x = 2 the observed value is 6. The fitted line y = −2x + b predicts 8. Find b.",
+    choices: ["12", "10", "8"],
+    answer: "12",
+    explanation: "Use the predicted value for the line. Then 8 = −2(2) + b, so b = 12.",
+  },
+};
+
+const recoverInput = {
+  earlierLesson: "Integrated Math 1, Lesson 2.3",
+  step: {
+    prompt: "Find h when 5h + 8 = 53.",
+    choices: ["9", "12.2", "45"],
+    answer: "9",
+    explanation: "Subtract 8 to get 5h = 45. Divide by 5 to obtain h = 9.",
+  },
+  retry: {
+    prompt: "Find t when 39 − 7t = 11.",
+    choices: ["28", "4", "−4"],
+    answer: "4",
+    explanation: "Subtract 39 to get −7t = −28. Divide by −7 to get t = 4.",
+  },
+};
+
 export const lessonChecks: Record<string, LessonCheck[]> = {
   "module-1-lesson-2": [
     // 2 → 4
@@ -10,6 +142,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Find 4x² − 7 when x = −3.",
         choices: ["−43", "137", "29", "−19"],
         answer: "29",
+        choicePractice: { "−43": squareSign, "137": exponentScope, "−19": squareSign },
         choiceChecks: {
           "137": "Does the exponent in 4x² apply to the coefficient 4 or only to x?",
           "−43": "Write (−3)² as a product. What sign do two negative factors give?",
@@ -35,6 +168,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "When t = −4, what is 8 − 3t²?",
         choices: ["56", "−40", "80", "−136"],
         answer: "−40",
+        choicePractice: { "56": squareSign, "−136": exponentScope },
         choiceChecks: {
           "56": "What sign does (−4)² have before you multiply it by 3 and subtract?",
           "80": "Which operation comes first in 8 − 3t², the subtraction or the power?",
@@ -95,6 +229,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Find |3x + 4| − 2 when x = −5.",
         choices: ["−13", "13", "17", "9"],
         answer: "9",
+        choicePractice: { "−13": distance },
         choiceChecks: {
           "13": "Where is the subtraction of 2 relative to the absolute value bars?",
           "17": "Check the sign of the 4 inside the bars. Does adding 4 move −15 toward zero or away from it?",
@@ -119,6 +254,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Find 4 + 2|5p + 8| when p = −3.",
         choices: ["−10", "18", "10", "50"],
         answer: "18",
+        choicePractice: { "−10": distance },
         choiceChecks: {
           "10": "After doubling the absolute value, check whether the outside 4 is added or subtracted.",
           "50": "Combine 5(−3) and 8 before taking the absolute value. How does the 8 change the distance from zero?",
@@ -417,6 +553,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A line passes through (−2, 7) with slope 4. Which equation gives this line in slope-intercept form?",
         choices: ["y = 4x − 1", "y = 4x + 15", "y = 4x + 7"],
         answer: "y = 4x + 15",
+        choicePractice: { "y = 4x − 1": isolateIntercept, "y = 4x + 7": interceptPoint },
         choiceChecks: {
           "y = 4x − 1":
             "Substitute (−2, 7) into y = 4x + b. Which operation isolates b after you evaluate 4(−2)?",
@@ -443,6 +580,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "The slope is −3. The line contains (5, −8). Choose its slope-intercept equation.",
         choices: ["y = −3x − 23", "y = −3x + 7", "y = −3x − 8"],
         answer: "y = −3x + 7",
+        choicePractice: { "y = −3x − 23": isolateIntercept, "y = −3x − 8": interceptPoint },
         choiceChecks: {
           "y = −3x − 23": "Write −8 = −3(5) + b. How do you undo the negative product to find b?",
           "y = −3x − 8":
@@ -459,6 +597,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Which slope-intercept equation fits both (1, −3) and (6, 7)?",
         choices: ["y = 2x − 5", "y = 2x − 3", "y = x/2 − 3.5"],
         answer: "y = 2x − 5",
+        choicePractice: { "y = 2x − 3": interceptPoint },
         choiceChecks: {
           "y = 2x − 3":
             "At x = 1 the output must be −3. Does the proposed equation give that output?",
@@ -486,6 +625,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A line contains (−1, 13) and (3, −3). Which equation gives the line in slope-intercept form?",
         choices: ["y = 4x + 17", "y = −4x + 9", "y = −4x + 13"],
         answer: "y = −4x + 9",
+        choicePractice: { "y = −4x + 13": interceptPoint },
         choiceChecks: {
           "y = 4x + 17":
             "As x increases from −1 to 3, does y rise or fall? Compare that direction with the slope.",
@@ -648,6 +788,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Every taller tree has a wider trunk.",
         ],
         answer: "Taller trees tend to have wider trunks.",
+        choicePractice: { "Every taller tree has a wider trunk.": trendException },
         choiceChecks: {
           "Taller trees tend to have narrower trunks.":
             "Compare the widths of the two shortest trees and the two tallest. What is the overall trend?",
@@ -682,6 +823,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Every longer trip leaves less charge.",
         ],
         answer: "Longer trips tend to leave less charge.",
+        choicePractice: { "Every longer trip leaves less charge.": trendException },
         choiceChecks: {
           "Longer trips tend to leave more charge.":
             "Compare the charge left after the shortest trips and the longest trips. Which group usually has more?",
@@ -701,6 +843,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A scatter plot contains (1, 6), (3, 14) and (6, 21). The marked points on the line of fit are (2, 10) and (5, 19). Which equation gives that line in slope-intercept form?",
         choices: ["y = 3x + 4", "y = 3x + 3", "y = x/3 + 4"],
         answer: "y = 3x + 4",
+        choicePractice: { "y = 3x + 3": fitPoint },
         choiceChecks: {
           "y = 3x + 3":
             "Test the marked point (2, 10). Does the equation fit that point or the data point (1, 6)?",
@@ -729,6 +872,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A scatter plot includes (2, 24), (4, 16) and (7, 9). Use the marked fit points (3, 20) and (8, 5). Which slope-intercept equation represents the line of fit?",
         choices: ["y = −3x + 30", "y = −3x + 29", "y = −3x + 20"],
         answer: "y = −3x + 29",
+        choicePractice: { "y = −3x + 30": fitPoint, "y = −3x + 20": interceptPoint },
         choiceChecks: {
           "y = −3x + 30":
             "Use the marked point (8, 5). Compare the predicted height with 5 before choosing the intercept.",
@@ -817,6 +961,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A boat rental costs C(h) = 12h + 19 dollars for h hours. What does C⁻¹(103) equal?",
         choices: ["7 hours", "7 dollars", "10 hours"],
         answer: "7 hours",
+        choicePractice: { "10 hours": recoverInput },
         choiceChecks: {
           "7 dollars":
             "The inverse takes the cost as its input. Which unit measures the original input h?",
@@ -851,6 +996,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A diver rises from a depth of 42 meters. The depth after t minutes is D(t) = 42 − 5t until the diver reaches the surface. Find D⁻¹(12).",
         choices: ["6 minutes", "6 meters", "10.8 minutes"],
         answer: "6 minutes",
+        choicePractice: { "10.8 minutes": recoverInput },
         choiceChecks: {
           "6 meters": "In D(t), which quantity does t measure? What unit does the inverse return?",
           "10.8 minutes":

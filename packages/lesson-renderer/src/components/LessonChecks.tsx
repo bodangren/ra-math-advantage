@@ -7,15 +7,19 @@ type Question = {
   choices: string[];
   answer: string;
   choiceChecks?: Record<string, string>;
+  choicePractice?: Record<string, EarlierPractice>;
   explanation: string;
 };
 
-export type LessonCheck = {
-  title: string;
+type EarlierPractice = {
   earlierLesson: string;
-  entry: Question;
   step: Question;
   retry: Question;
+};
+
+export type LessonCheck = EarlierPractice & {
+  title: string;
+  entry: Question;
   returnTask: Question;
 };
 
@@ -49,12 +53,17 @@ export function LessonCheckPanel({
   const [review, setReview] = useState<"entry" | "returnTask" | "requested" | undefined>(
     target || recovery ? "requested" : undefined,
   );
+  const [selectedPractice, setSelectedPractice] = useState<EarlierPractice>();
   const previousStage = useRef(stage);
-  const question = check[stage] ?? check.step;
+  const practice = selectedPractice ?? check;
+  const earlier = stage === "step" || stage === "retry";
+  const question = earlier ? practice[stage] : (check[stage] ?? check.step);
   const correct = choice === question.answer;
   const choiceCheck = checked && !correct ? question.choiceChecks?.[choice] : undefined;
-  const earlier = stage === "step" || stage === "retry";
-  const needsStep = !correct && !earlier && !review;
+  const nextPractice = question.choicePractice?.[choice];
+  const newOperation =
+    stage === "returnTask" && (nextPractice ?? check).step.prompt !== practice.step.prompt;
+  const needsStep = !correct && !earlier && (!review || newOperation);
   const needsRetry = stage === "step" && !correct;
   const next = needsStep
     ? "step"
@@ -84,7 +93,10 @@ export function LessonCheckPanel({
 
   function advance() {
     if (!next) return;
-    if (needsStep && (stage === "entry" || stage === "returnTask")) setReview(stage);
+    if (needsStep && !earlier) {
+      setReview(stage);
+      setSelectedPractice(nextPractice);
+    }
     setChoice("");
     setChecked(false);
     setStage(next);
@@ -110,7 +122,7 @@ export function LessonCheckPanel({
         <p>The app does not save these answers or change your grade.</p>
         <div id={name}>
           <p className="font-semibold">{stages[stage]}</p>
-          {earlier && <p>{check.earlierLesson}</p>}
+          {earlier && <p>{practice.earlierLesson}</p>}
         </div>
         <fieldset className="min-w-0 space-y-2" disabled={checked}>
           <legend ref={prompt} aria-describedby={name} tabIndex={-1} className="w-full pb-1">

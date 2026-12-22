@@ -341,3 +341,97 @@ it("checks the mathematical step specific to the selected option", () => {
   expect(states["(4, 6)"]).toMatch(/second row|half of 6/);
   expect(states["(3, 7)"]).toMatch(/today|unchanged/);
 });
+
+it("checks the specific operation suggested by each AP answer without repeating a correct step", () => {
+  const routes = [
+    ["1.5", 1, "2", "8", String(4 + 3), String(2 + 5 + 1)],
+    [
+      "2.7",
+      0,
+      "√(49 − 5t), 0 ≤ t ≤ 9.8, 9 m",
+      "12/(40 − 4t), 0 ≤ t < 10, 0.75",
+      String(Math.sqrt(64)),
+      String(30 / Math.sqrt(36)),
+    ],
+    [
+      "2.10",
+      0,
+      "(1, 0) and (9, 1), x = 0, all real x",
+      "(1, 0) and (10, 1), x = 0, all real x",
+      "x > 3",
+      "x < 7",
+    ],
+    [
+      "3.8",
+      0,
+      "−1, 1, 3. Increasing. Asymptotes ±π/2. Period π.",
+      "−1, −2, −3. Decreasing. Asymptotes ±5π. Period 10π.",
+      "±π/6 and π/3",
+      "±2π and 4π",
+    ],
+    [
+      "3.8",
+      0,
+      "−2, 0, 2. Increasing. Asymptotes ±π/5. Period 2π/5.",
+      "3, 2, 1. Decreasing. Asymptotes ±5π/2. Period 5π.",
+      String(3 * 2 + 4),
+      String(-2 * -4 - 3),
+    ],
+    ["3.15", 0, "−12/π and −12/π", "8/π and 8/π", "−9 and 1", "10 and −4"],
+    [
+      "4.3",
+      0,
+      "0, 8, undefined",
+      "6, −18, −3",
+      String((27 - 7) / (8 - 3)),
+      "−" + (19 - 4) / (7 - 2),
+    ],
+  ] as const;
+  for (const [topic, index, first, last, step, retry] of routes) {
+    const target = lessonChecks[topic][index];
+    const route = target.entry.choicePractice?.[first];
+    expect(route, topic + " " + first).toBeDefined();
+    expect(target.returnTask.choicePractice?.[last]).toBe(route);
+    expect(route?.step.answer).toBe(step);
+    expect(route?.retry.answer).toBe(retry);
+  }
+  const [composition] = lessonChecks["2.7"];
+  expect(composition.entry.choicePractice?.["√(49 − 5t), t ≥ 0, 3 m"]).toBeUndefined();
+  const [secant, rates] = lessonChecks["4.3"];
+  expect(secant.entry.choicePractice?.["0, 2, 0"]).toBeUndefined();
+  expect(rates.entry.choicePractice?.["−3, 6, −1/2"]?.step.answer).toBe("−3");
+  expect(rates.entry.choicePractice?.["−3, 6, −1/2"]?.retry.answer).toBe("2/5");
+  expect(rates.returnTask.choicePractice?.["0, −5, 0"]?.step.answer).toBe("Undefined");
+  expect(rates.returnTask.choicePractice?.["0, −5, 0"]?.retry.answer).toBe("0 and undefined");
+  expect(lessonChecks["4.14"][0].returnTask.choicePractice?.["(−4, 14)"]?.step.answer).toBe(
+    "Neither",
+  );
+});
+
+it("binds each AP practice pair to a listed wrong answer with one key per new question", () => {
+  const targets = Object.values(lessonChecks).flat();
+  const seen = new Set(targets.flatMap((target) => stages.map((stage) => target[stage].prompt)));
+  const practices = new Set();
+  for (const { entry, returnTask } of targets) {
+    for (const question of [entry, returnTask]) {
+      for (const [choice, practice] of Object.entries(question.choicePractice ?? {})) {
+        expect(question.choices).toContain(choice);
+        expect(choice).not.toBe(question.answer);
+        expect(question.choiceChecks?.[choice]).toBeTruthy();
+        if (practices.has(practice)) continue;
+        practices.add(practice);
+        expect(practice.earlierLesson).toMatch(
+          /^(AP Precalculus, Topic |Integrated Math |This lesson, )/,
+        );
+        for (const item of [practice.step, practice.retry]) {
+          expect(seen.has(item.prompt)).toBe(false);
+          seen.add(item.prompt);
+          expect(new Set(item.choices).size).toBe(item.choices.length);
+          expect(item.choices).toContain(item.answer);
+          expect(item.explanation.length).toBeGreaterThan(20);
+        }
+      }
+    }
+  }
+  expect(practices.size).toBeGreaterThanOrEqual(10);
+});

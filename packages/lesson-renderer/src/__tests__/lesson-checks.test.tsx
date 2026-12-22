@@ -290,3 +290,101 @@ it("checks a new error after direct entry without showing either solution early"
   expect(screen.getByText(check.returnTask.explanation)).toBeTruthy();
   expect(screen.queryByText(check.entry.explanation)).toBeNull();
 });
+
+const signPractice = {
+  earlierLesson: "Check signed change",
+  step: question("Subtract the starting height"),
+  retry: question("Subtract the initial balance"),
+};
+const unitsPractice = {
+  earlierLesson: "Check units",
+  step: question("Read the time unit"),
+  retry: question("Convert the time unit"),
+};
+const routed: LessonCheck = {
+  ...targeted,
+  entry: { ...targeted.entry, choicePractice: { A: signPractice } },
+  returnTask: { ...targeted.returnTask, choicePractice: { A: unitsPractice, C: signPractice } },
+};
+
+function startRouted() {
+  render(<LessonChecks checks={[routed]} returnId="lesson" />);
+  fireEvent.click(screen.getByText(routed.title));
+}
+
+it("uses the checked choice for the step and retry without changing credit", () => {
+  const send = vi.spyOn(globalThis, "fetch");
+  const save = vi.spyOn(Storage.prototype, "setItem");
+  startRouted();
+  fireEvent.click(screen.getByRole("radio", { name: "C" }));
+  submit("A");
+  expect(screen.queryByText(signPractice.earlierLesson)).toBeNull();
+  next(signPractice.step.prompt);
+  expect(screen.getByText(signPractice.earlierLesson)).toBeTruthy();
+  expect(screen.queryByText(check.earlierLesson)).toBeNull();
+  submit("C");
+  expect(screen.getByText(signPractice.step.explanation)).toBeTruthy();
+  expect(screen.queryByText(check.entry.explanation)).toBeNull();
+  next(signPractice.retry.prompt);
+  submit("B");
+  expect(screen.getByText(check.entry.explanation)).toBeTruthy();
+  next(check.returnTask.prompt);
+  submit("B");
+  expect(screen.queryByRole("button")).toBeNull();
+  expect(send).not.toHaveBeenCalled();
+  expect(save).not.toHaveBeenCalled();
+});
+
+it("checks a different operation on return and never repeats the target", () => {
+  startRouted();
+  submit("A");
+  next(signPractice.step.prompt);
+  submit("B");
+  next(check.returnTask.prompt);
+  submit("A");
+  expect(screen.queryByText(check.returnTask.explanation)).toBeNull();
+  next(unitsPractice.step.prompt);
+  expect(screen.getByText(unitsPractice.earlierLesson)).toBeTruthy();
+  submit("A");
+  next(unitsPractice.retry.prompt);
+  submit("B");
+  expect(screen.getByText(check.returnTask.explanation)).toBeTruthy();
+  expect(screen.queryByRole("button")).toBeNull();
+});
+
+it("stops after a repeated error on the same operation", () => {
+  startRouted();
+  submit("A");
+  next(signPractice.step.prompt);
+  submit("B");
+  next(check.returnTask.prompt);
+  submit("C");
+  expect(screen.getByText(/ask your teacher/i)).toBeTruthy();
+  expect(screen.queryByRole("button")).toBeNull();
+});
+
+it("keeps direct success and a correct default step separate from a new missed operation", () => {
+  startRouted();
+  submit("B");
+  next(check.returnTask.prompt);
+  submit("A");
+  next(unitsPractice.step.prompt);
+  submit("B");
+  expect(screen.getByText(check.returnTask.explanation)).toBeTruthy();
+  expect(screen.queryByRole("button")).toBeNull();
+});
+
+it("can use the default step on return after a different earlier check", () => {
+  render(
+    <LessonChecks checks={[{ ...routed, returnTask: targeted.returnTask }]} returnId="lesson" />,
+  );
+  fireEvent.click(screen.getByText(routed.title));
+  submit("A");
+  next(signPractice.step.prompt);
+  submit("B");
+  next(check.returnTask.prompt);
+  submit("A");
+  next(check.step.prompt);
+  submit("B");
+  expect(screen.queryByRole("button")).toBeNull();
+});

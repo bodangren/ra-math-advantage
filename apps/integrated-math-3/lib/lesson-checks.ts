@@ -1,5 +1,209 @@
 import type { LessonCheck } from "@math-platform/lesson-renderer/components";
 
+const maximumHeight = {
+  earlierLesson: "This lesson, finding the peak of a flight",
+  step: {
+    prompt:
+      "For 0 ≤ t ≤ 4, the height is h(t) = 28 − 3(t − 2)² meters. What is the maximum height?",
+    choices: ["16 m", "28 m", "25 m"],
+    answer: "28 m",
+    explanation:
+      "The square cannot be negative. At t = 2 it is zero, so the maximum is 28 m. The launch height is 16 m.",
+  },
+  retry: {
+    prompt: "For 0 ≤ t ≤ 6, find the greatest height in meters if h(t) = 45 − 5(t − 3)².",
+    choices: ["45 m", "40 m", "0 m"],
+    answer: "45 m",
+    explanation:
+      "At t = 3 the subtracted term is zero. At every other time it is positive, so the peak is 45 m.",
+  },
+};
+
+const squareSign = {
+  earlierLesson: "Integrated Math 2, Lesson 12.5",
+  step: {
+    prompt: "Which linear term appears in the expansion of (x − 6)²?",
+    choices: ["−6x", "12x", "−12x"],
+    answer: "−12x",
+    explanation: "The two products x(−6) and (−6)x give −12x in total.",
+  },
+  retry: {
+    prompt: "Which linear term appears in (x + 9)²?",
+    choices: ["18x", "−18x", "9x"],
+    answer: "18x",
+    explanation:
+      "The linear term is twice the product of x and 9. It is positive because both factors contain +9.",
+  },
+};
+
+const imaginaryPair = {
+  earlierLesson: "Integrated Math 3, Lesson 1.3",
+  step: {
+    prompt: "Which values solve u² = −64? Give every solution.",
+    choices: ["±8", "±8i", "8i only"],
+    answer: "±8i",
+    explanation: "Both 8i and −8i square to 64i² = −64. Include both signs.",
+  },
+  retry: {
+    prompt: "Find the complete solution set of v² = −121.",
+    choices: ["11i only", "±11", "±11i"],
+    answer: "±11i",
+    explanation: "Since i² = −1, the squares of 11i and −11i both equal −121.",
+  },
+};
+
+const squareTest = {
+  earlierLesson: "This lesson, classifying a positive discriminant",
+  step: {
+    prompt: "Classify √58.",
+    choices: ["Irrational", "Rational", "Nonreal"],
+    answer: "Irrational",
+    explanation: "The integer 58 lies between 7² and 8². Its square root is real and irrational.",
+  },
+  retry: {
+    prompt: "Classify √169.",
+    choices: ["Nonreal", "Rational", "Irrational"],
+    answer: "Rational",
+    explanation: "The positive square root is 13 because 13² = 169. Every integer is rational.",
+  },
+};
+
+const formulaDivisor = {
+  earlierLesson: "This lesson, the denominator in the quadratic formula",
+  step: {
+    prompt:
+      "For 4x² + 5x + 7 = 0, what denominator divides the entire numerator in the quadratic formula before simplification?",
+    choices: ["4", "5", "8"],
+    answer: "8",
+    explanation:
+      "The denominator is 2a. The coefficient of x² is 4, so both terms in the numerator are divided by 8.",
+  },
+  retry: {
+    prompt:
+      "For 3t² − 8t + 9 = 0, what is the denominator in the quadratic formula before simplification?",
+    choices: ["6", "3", "−8"],
+    answer: "6",
+    explanation: "Use the leading coefficient a = 3. The denominator is 2 × 3 = 6.",
+  },
+};
+
+const linearProduct = {
+  earlierLesson: "This lesson, multiplying binomials",
+  step: {
+    prompt: "What is the linear term in (2x + 3)(x − 5)?",
+    choices: ["−10x", "−7x", "−13x"],
+    answer: "−7x",
+    explanation: "The products with one x give −10x and 3x. Their sum is −7x.",
+  },
+  retry: {
+    prompt: "Find the linear term in (3x − 4)(x + 5).",
+    choices: ["19x", "15x", "11x"],
+    answer: "11x",
+    explanation: "Add 3x times 5 and −4 times x. This gives 15x − 4x = 11x.",
+  },
+};
+
+const zeroDivisor = {
+  earlierLesson: "This lesson, excluded inputs",
+  step: {
+    prompt: "Which input makes 5/(x + 6) undefined?",
+    choices: ["6", "0", "−6"],
+    answer: "−6",
+    explanation: "Set the denominator equal to zero. Then x + 6 = 0, so exclude −6.",
+  },
+  retry: {
+    prompt: "Which value must you exclude from the domain of (x + 2)/(x − 9)?",
+    choices: ["9", "−2", "−9"],
+    answer: "9",
+    explanation: "The denominator vanishes at x = 9. A zero numerator at x = −2 is allowed.",
+  },
+};
+
+const negativePower = {
+  earlierLesson: "This lesson, negative exponents",
+  step: {
+    prompt: "Evaluate 6^(−2).",
+    choices: ["−36", "1/36", "−1/36"],
+    answer: "1/36",
+    explanation: "Take the reciprocal of the positive power. Since 6² = 36, the result is 1/36.",
+  },
+  retry: {
+    prompt: "What is 5^(−3)?",
+    choices: ["1/125", "−125", "1/15"],
+    answer: "1/125",
+    explanation: "The negative exponent gives 1/(5 × 5 × 5). The value is 1/125.",
+  },
+};
+
+const horizontalLimit = {
+  earlierLesson: "This lesson, horizontal asymptotes",
+  step: {
+    prompt: "As x increases without bound, which horizontal line does y = 8/(x − 3) + 6 approach?",
+    choices: ["y = 3", "y = −6", "y = 6"],
+    answer: "y = 6",
+    explanation: "The fraction approaches zero. Adding 6 makes the output approach 6.",
+  },
+  retry: {
+    prompt: "Which horizontal line does y = −3/(x + 2) − 4 approach as x decreases without bound?",
+    choices: ["y = −4", "y = 4", "y = −2"],
+    answer: "y = −4",
+    explanation:
+      "The fraction tends to zero even for large negative inputs. Subtract 4 to get the limiting height −4.",
+  },
+};
+
+const sampleDesign = {
+  earlierLesson: "Integrated Math 1, Lesson 9.3",
+  step: {
+    prompt:
+      "Each group of 25 names on a roster has the same chance of selection. Identify the sampling method.",
+    choices: ["Convenience", "Simple random", "Voluntary response"],
+    answer: "Simple random",
+    explanation:
+      "All groups of the specified size are equally likely. That defines a simple random sample.",
+  },
+  retry: {
+    prompt:
+      "A company randomly selects five workers from each department. Identify the sampling method.",
+    choices: ["Cluster", "Convenience", "Stratified"],
+    answer: "Stratified",
+    explanation:
+      "The departments are strata. The company samples within each one. Cluster sampling would select entire groups.",
+  },
+};
+
+const surveyWording = {
+  earlierLesson: "Integrated Math 1, Lesson 9.3",
+  step: {
+    prompt: "Classify the wording of “Do you favor or oppose the proposed change?”",
+    choices: ["Neutral", "Leading", "Two questions in one"],
+    answer: "Neutral",
+    explanation: "The question presents both positions without language that favors either one.",
+  },
+  retry: {
+    prompt: "Classify the wording of “Should the city keep this harmful policy?”",
+    choices: ["Neutral", "Leading", "Two questions in one"],
+    answer: "Leading",
+    explanation: "The word “harmful” suggests a negative judgment. It can influence the response.",
+  },
+};
+
+const reciprocalRatios = {
+  earlierLesson: "This lesson, reciprocal trigonometric ratios",
+  step: {
+    prompt: "For an acute angle A, sin A = 8/17 and cos A = 15/17. Find csc A.",
+    choices: ["17/15", "8/17", "17/8"],
+    answer: "17/8",
+    explanation: "Cosecant is the reciprocal of sine. Invert 8/17 to obtain 17/8.",
+  },
+  retry: {
+    prompt: "For an acute angle B, sin B = 5/13 and cos B = 12/13. Find sec B.",
+    choices: ["13/12", "13/5", "12/13"],
+    answer: "13/12",
+    explanation: "Secant is the reciprocal of cosine. The product of 12/13 and 13/12 is 1.",
+  },
+};
+
 export const lessonChecks: Record<string, LessonCheck[]> = {
   "1.1": [
     {
@@ -15,6 +219,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
             "Does the flight include times before the ball leaves the platform?",
           "[0, 3] and [0, 15]": "Compare the launch height with the height at the vertex.",
         },
+        choicePractice: { "[0, 3] and [0, 15]": maximumHeight },
         explanation:
           "At ground level, (t − 1)² = 4. The times are −1 and 3. Only 3 follows the launch. The ball reaches 20 m at t = 1 and lands at 0 m.",
       },
@@ -48,6 +253,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "[−1, 7] and [0, 80]":
             "Which water contact time occurs after the stone leaves the cliff?",
         },
+        choicePractice: { "[0, 7] and [0, 35]": maximumHeight },
         explanation:
           "Water contact gives (t − 3)² = 16. The positive solution is 7 seconds. The stone starts at 35 m, reaches 80 m at t = 3 and ends at 0 m.",
       },
@@ -182,6 +388,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "(x − 4)² = 9 and x = 4 ± 3":
             "After dividing by 2, move the constant to the right. What sign does that side have after adding 16?",
         },
+        choicePractice: { "(x + 4)² = −9 and x = −4 ± 3i": squareSign },
         explanation:
           "Divide by 2 to get x² − 8x = −25. Add 16 to both sides. Then (x − 4)² = −9, so x − 4 = ±3i.",
       },
@@ -212,6 +419,10 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "(x − 5)² = −4 and x = 5 ± 2i":
             "Compare the linear term in (x − 5)² with the linear term after dividing by 3.",
         },
+        choicePractice: {
+          "(x − 5)² = −4 and x = 5 ± 2i": squareSign,
+          "(x + 5)² = −4 and x = −5 ± 4i": imaginaryPair,
+        },
         explanation:
           "Divide by 3 and move 29 to get x² + 10x = −29. Add 25. Then (x + 5)² = −4 and x + 5 = ±2i.",
       },
@@ -234,6 +445,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "(x + 3)² = −36, x = −3 + 6i only":
             "Compare the squares of 6i and −6i. How many values of x + 3 work?",
         },
+        choicePractice: { "(x + 3)² = −36, x = −3 + 6i only": imaginaryPair },
         explanation:
           "Divide by 2 and move the constant. In x² + 6x = −45, add 3² = 9 to both sides. Then (x + 3)² = −36. Both 6i and −6i square to −36. Subtract 3 to get x = −3 ± 6i.",
       },
@@ -266,6 +478,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "(x + 7)² = −25, x = −7 ± 5i":
             "After dividing by 3, check the sign of the x term against the expansion of (x + 7)².",
         },
+        choicePractice: { "(x + 7)² = −25, x = −7 ± 5i": squareSign },
         explanation:
           "Divide by 3 to get x² − 14x + 74 = 0. Move 74 to the right and add (−7)² = 49 on both sides. Then (x − 7)² = −25. Solve x − 7 = ±5i to obtain x = 7 ± 5i.",
       },
@@ -289,6 +502,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "40, two rational real roots":
             "Which consecutive perfect squares surround 40? What does that tell you about √40?",
         },
+        choicePractice: { "40, two rational real roots": squareTest },
         explanation:
           "D = (−4)² − 4(3)(−2) = 40. It is positive and lies between 6² and 7². Its square root is irrational.",
       },
@@ -338,6 +552,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "−68, 3 ± i√17":
             "What is 2a before simplification? Divide both terms in the numerator by the same denominator.",
         },
+        choicePractice: { "−68, 3 ± i√17": formulaDivisor },
         explanation:
           "Compute D = (−6)² − 4(2)(13) = −68. The principal square root is 2i√17. The denominator is 2(2) = 4. Both roots come from x = (6 ± 2i√17)/4 = (3 ± i√17)/2.",
       },
@@ -438,6 +653,10 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "3x − 2, x + 4, 2x² − 5x − 3, (2x + 1)/(x − 3) with x ≠ −3":
             "Substitute −3 into the denominator x − 3. Does the denominator vanish?",
         },
+        choicePractice: {
+          "3x − 2, x + 4, 2x² − 3, (2x + 1)/(x − 3) with x ≠ 3": linearProduct,
+          "3x − 2, x + 4, 2x² − 5x − 3, (2x + 1)/(x − 3) with x ≠ −3": zeroDivisor,
+        },
         explanation:
           "Add like terms to get 3x − 2. Subtract x and add 3 to get x + 4. The product is 2x² − 6x + x − 3. The denominator x − 3 excludes 3.",
       },
@@ -472,6 +691,10 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
             "Check the signs of the two linear terms from 3x times 4 and −2 times x.",
           "4x + 2, 2x + 2, 3x² + 10x − 8, (3x − 2)/(x + 4) with x ≠ −4":
             "Write (3x − 2) − (x + 4). What happens to the sign of the 4?",
+        },
+        choicePractice: {
+          "4x + 2, 2x − 6, 3x² + 14x − 8, (3x − 2)/(x + 4) with x ≠ −4": linearProduct,
+          "4x + 2, 2x − 6, 3x² + 10x − 8, (3x − 2)/(x + 4) with x ≠ 4": zeroDivisor,
         },
         explanation:
           "The sum is 4x + 2. Subtract x + 4 to get 2x − 6. Expand the product as 3x² + 12x − 2x − 8. The divisor x + 4 vanishes at −4.",
@@ -547,6 +770,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
             "Does a negative exponent change the sign of a positive base or take a reciprocal?",
           "1/(√125)³ = 1/(625√5)": "Which part of the exponent −2/3 sets the root index?",
         },
+        choicePractice: { "−(∛125)² = −25": negativePower },
         explanation:
           "The negative exponent gives a reciprocal. The denominator 3 gives a cube root. Since ∛125 = 5, the value is 1/5² = 1/25.",
       },
@@ -573,6 +797,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "1/(∛16)⁴ = 1/(32∛2)":
             "Check which number in −3/4 sets the root index and which sets the power.",
         },
+        choicePractice: { "−(⁴√16)³ = −8": negativePower },
         explanation:
           "Take the reciprocal of 16^(3/4). Its denominator is the cube of the fourth root of 16, so the value is 1/2³ = 1/8.",
       },
@@ -719,6 +944,10 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "−3, −7, 0, 5, 1 with x = 2 and y = −1":
             "Substitute x = 2 into the denominator. Is division possible?",
         },
+        choicePractice: {
+          "−3, −7, 0, 5, 1 with x = 2 and y = −1": zeroDivisor,
+          "−3, −7, undefined, 5, 1 with x = 2 and y = 1": horizontalLimit,
+        },
         explanation:
           "The denominators are −3, −1, 0, 1 and 3. Divide 6 by each nonzero value and subtract 1. Draw the branch left of x = 2 below y = −1 and the right branch above it.",
       },
@@ -752,6 +981,10 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "0, −6, undefined, 10, 4 with x = −3 and y = 2":
             "At x = −7, check the signs of both −8 and x + 3 before adding 2.",
         },
+        choicePractice: {
+          "4, 10, undefined, −6, 0 with x = 3 and y = 2": zeroDivisor,
+          "4, 10, undefined, −6, 0 with x = −3 and y = −2": horizontalLimit,
+        },
         explanation:
           "Use denominators −4, −1, 0, 1 and 4. The denominator vanishes at −3. The fraction approaches 0 far from −3. Draw the left branch above y = 2 and the right branch below it.",
       },
@@ -775,6 +1008,9 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
             "How might the words “protect” and “wonderful” influence a student’s response?",
           "Convenience sampling. The wording favors keeping the program.":
             "If every group of 40 has the same chance, does ease of access determine selection?",
+        },
+        choicePractice: {
+          "Convenience sampling. The wording favors keeping the program.": sampleDesign,
         },
         explanation:
           "All groups of 40 have equal chances. This is a simple random sample. “Wonderful” praises the program. Ask “Do you support or oppose keeping the music program?”",
@@ -813,6 +1049,9 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Cluster sampling. Should the school keep or end the locker fee?":
             "Did the school choose whole grades or select students within every grade?",
         },
+        choicePractice: {
+          "Cluster sampling. Should the school keep or end the locker fee?": sampleDesign,
+        },
         explanation:
           "The sample includes students from each grade, so it is stratified. “Unfair” favors ending the fee. The neutral question presents both options without a judgment.",
       },
@@ -834,6 +1073,9 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
             "Compare “support” and “oppose”. Does the question favor either response?",
           "Simple random sampling. Every resident has the same chance.":
             "How could a resident who never visits this stop enter the sample?",
+        },
+        choicePractice: {
+          "Convenience sampling. The question leads riders to support a new route.": surveyWording,
         },
         explanation:
           "The worker asks nearby riders. Residents who avoid that stop have no chance to respond. The wording presents both support and opposition.",
@@ -873,6 +1115,9 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
             "Which words, if any, make evening meetings sound better than morning meetings?",
           "Simple random sampling. Every member receives an invitation.":
             "Who determines the final sample after the club sends the invitations?",
+        },
+        choicePractice: {
+          "Voluntary response sampling. The wording favors evening meetings.": surveyWording,
         },
         explanation:
           "Members select themselves by responding. Strong preferences can affect who replies. The question gives both times and a no-preference option.",
@@ -940,6 +1185,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "45/53, 28/53, 45/28, 53/28, 53/45, 28/45":
             "Multiply sine by cosecant and cosine by secant. Do both products equal 1?",
         },
+        choicePractice: { "45/53, 28/53, 45/28, 53/28, 53/45, 28/45": reciprocalRatios },
         explanation:
           "KL = √(28² + 45²) = 53. For K, JL is opposite and JK is adjacent. Use 45/53, 28/53 and 45/28. Their reciprocals are 53/45, 53/28 and 28/45.",
       },

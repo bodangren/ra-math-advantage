@@ -1,5 +1,116 @@
 import type { LessonCheck } from "@math-platform/lesson-renderer/components";
 
+const height = {
+  earlierLesson: "This lesson, height above the ground",
+  step: {
+    prompt:
+      "Your eyes are 1.6 m above level ground. A roof is 12.4 m above your eyes. What is its height above the ground?",
+    choices: ["12.4 m", "14 m", "10.8 m"],
+    answer: "14 m",
+    explanation:
+      "Add the distance from the ground to your eyes to the rise above your eyes. The total is 1.6 + 12.4 = 14 m.",
+  },
+  retry: {
+    prompt:
+      "A lookout is 23 m above a lake. A sailboat mast reaches 4 m above the water. What is the vertical drop from the lookout to the top of the mast?",
+    choices: ["27 m", "23 m", "19 m"],
+    answer: "19 m",
+    explanation:
+      "Both heights start at the water. Subtract the mast height to get a drop of 23 − 4 = 19 m.",
+  },
+};
+
+const numerator = {
+  earlierLesson: "This lesson, the numerator of a conditional probability",
+  step: {
+    prompt:
+      "Among 15 dancers, 8 do not sing. For the probability of singing given that a person dances, what count goes over 15?",
+    choices: ["7", "8", "15"],
+    answer: "7",
+    explanation:
+      "Count dancers who sing. Remove the 8 who do not sing from the 15 dancers. This leaves 7.",
+  },
+  retry: {
+    prompt:
+      "A jar holds 11 round red beads and 9 square red beads. For the probability of a square bead given a red bead, what count goes over 20?",
+    choices: ["11", "9", "20"],
+    answer: "9",
+    explanation:
+      "Count the beads that are both red and square. There are 9 such beads among the 20 red beads.",
+  },
+};
+
+const reverseSign = {
+  earlierLesson: "This lesson, division by a negative number",
+  step: {
+    prompt: "Solve −6x ≤ −30.",
+    choices: ["x ≤ 5", "x ≥ −5", "x ≥ 5"],
+    answer: "x ≥ 5",
+    explanation: "Divide both sides by −6. Reverse ≤ to ≥. The quotient of −30 and −6 is 5.",
+  },
+  retry: {
+    prompt: "Solve −7y > 21.",
+    choices: ["y < −3", "y > −3", "y < 3"],
+    answer: "y < −3",
+    explanation:
+      "Divide by −7 and reverse the inequality. This gives y < −3. For example, −7 times −4 is 28, which exceeds 21.",
+  },
+};
+
+const testPoint = {
+  earlierLesson: "This lesson, testing a point on both lines",
+  step: {
+    prompt:
+      "The first line is y = 3x + 1. The second is y = 8 − x. Which lines pass through (2, 7)?",
+    choices: ["Both lines", "First line only", "Second line only", "Neither line"],
+    answer: "First line only",
+    explanation:
+      "At x = 2 the first output is 3(2) + 1 = 7. The second is 8 − 2 = 6. Only the first line passes through (2, 7).",
+  },
+  retry: {
+    prompt: "The first line is y = x + 6. The second is y = 1 − 2x. Which lines contain (−2, 5)?",
+    choices: ["Neither line", "Second line only", "First line only", "Both lines"],
+    answer: "Second line only",
+    explanation:
+      "At x = −2 the first line gives −2 + 6 = 4. The second gives 1 − 2(−2) = 5. The point lies only on the second line.",
+  },
+};
+
+const coordinates = {
+  earlierLesson: "This lesson, finding both coordinates after elimination",
+  step: {
+    prompt: "Elimination gives 4x = −12. Use x + 2y = 7 to find the solution (x, y).",
+    choices: ["(5, −3)", "(−3, 5)", "(3, 2)"],
+    answer: "(−3, 5)",
+    explanation:
+      "Divide by 4 to get x = −3. Then −3 + 2y = 7 gives 2y = 10 and y = 5. Write x first in (−3, 5).",
+  },
+  retry: {
+    prompt: "Elimination gives −5x = −20. Use 2x − 3y = 14 to find (x, y).",
+    choices: ["(4, 2)", "(−2, 4)", "(4, −2)"],
+    answer: "(4, −2)",
+    explanation:
+      "Divide by −5 to get x = 4. Substitute to get 8 − 3y = 14. Thus −3y = 6 and y = −2. The pair is (4, −2).",
+  },
+};
+
+const squareShift = {
+  earlierLesson: "This lesson, the sign of the shift in a square",
+  step: {
+    prompt: "Which square expands to x² − 12x + 36?",
+    choices: ["(x + 6)²", "(x − 12)²", "(x − 6)²"],
+    answer: "(x − 6)²",
+    explanation:
+      "Half of −12 is −6. Expanding (x − 6)² gives the middle term 2(−6)x = −12x and the constant 36.",
+  },
+  retry: {
+    prompt: "Which square has middle term 10y and constant term 25?",
+    choices: ["(y + 5)²", "(y − 5)²", "(y + 10)²"],
+    answer: "(y + 5)²",
+    explanation: "Half of 10 is 5. Expanding (y + 5)² gives y² + 10y + 25.",
+  },
+};
+
 const substitution: LessonCheck = {
   title: "Solve a system by substitution",
   earlierLesson: "Integrated Math 1, Lesson 7.2",
@@ -116,6 +227,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Closed circle at −4, shade right",
         ],
         answer: "Closed circle at −4, shade right",
+        choicePractice: { "Closed circle at −4, shade left": reverseSign },
         choiceChecks: {
           "Closed circle at −4, shade left":
             "After subtracting 3, what happens to the inequality sign when you divide by −4?",
@@ -160,6 +272,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Closed circle at 6, shade right",
         ],
         answer: "Open circle at 6, shade left",
+        choicePractice: { "Open circle at 6, shade right": reverseSign },
         choiceChecks: {
           "Open circle at 6, shade right":
             "Test 7 in the original inequality. Does the shaded side contain values that fail?",
@@ -182,6 +295,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Graph the line through (0, −2) and (2, 2). On the same grid, graph the line through (0, 7) and (5, 2). Which point solves the system?",
         choices: ["(3, 4)", "(4, 3)", "(2, 2)", "(5, 2)"],
         answer: "(3, 4)",
+        choicePractice: { "(2, 2)": testPoint, "(5, 2)": testPoint },
         choiceChecks: {
           "(4, 3)": "At the crossing, which number do you read on the horizontal axis first?",
           "(2, 2)":
@@ -211,6 +325,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Graph y = x − 2 and y = −2x + 10 on the same grid. Which point solves the system?",
         choices: ["(2, 4)", "(0, −2)", "(4, 2)", "(5, 0)"],
         answer: "(4, 2)",
+        choicePractice: { "(0, −2)": testPoint, "(5, 0)": testPoint },
         choiceChecks: {
           "(2, 4)":
             "Use the first coordinate as x. Does subtracting 2 from it give the second coordinate?",
@@ -234,6 +349,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Solve 3x + 2y = 8 and 2x − 3y = 1. Eliminate y by addition. Choose the least positive integer multipliers in equation order and the solution (x, y).",
         choices: ["2 and 3. (2, 1)", "3 and 2. (1, 2)", "3 and 2. (2, 1)", "2 and 3. (1, 2)"],
         answer: "3 and 2. (2, 1)",
+        choicePractice: { "3 and 2. (1, 2)": coordinates },
         choiceChecks: {
           "2 and 3. (2, 1)": "Multiply 2y by 2 and −3y by 3. Do their coefficients add to zero?",
           "3 and 2. (1, 2)": "Substitute x = 1 and y = 2 into 3x + 2y. Compare the result with 8.",
@@ -263,6 +379,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Solve 4x + 3y = 2 and 3x + 2y = 1. Eliminate y by subtraction. Choose the least positive integer multipliers in equation order and the solution (x, y).",
         choices: ["2 and 3. (−1, 2)", "3 and 2. (−1, 2)", "3 and 2. (1, −1)", "2 and 3. (1, −1)"],
         answer: "2 and 3. (−1, 2)",
+        choicePractice: { "2 and 3. (1, −1)": coordinates },
         choiceChecks: {
           "3 and 2. (−1, 2)":
             "Compare 3 times the first y-coefficient with 2 times the second. Would subtraction cancel y?",
@@ -633,6 +750,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Of 40 people, 20 swim, 18 run and 12 do both. Draw a Venn diagram. Choose one person at random. Given that the person swims, what is the probability that the person runs?",
         choices: ["3/10", "2/3", "3/5", "1/5"],
         answer: "3/5",
+        choicePractice: { "1/5": numerator },
         choiceChecks: {
           "3/10":
             "Does the condition leave all 40 people eligible, or only the people in one circle?",
@@ -665,6 +783,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Make a two-way table for a class of 30 students. Of 12 walkers, 8 carry lunch. Of 18 bus riders, 6 carry lunch. Choose one student at random. Given that the student carries lunch, what is the probability that the student walks?",
         choices: ["2/3", "4/15", "3/7", "4/7"],
         answer: "4/7",
+        choicePractice: { "3/7": numerator },
         choiceChecks: {
           "2/3":
             "Does 8 out of 12 describe carrying lunch given walking, or walking given carrying lunch?",
@@ -953,6 +1072,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Complete the square in x² + 6x = 7. What is the full solution set?",
         choices: ["1 only", "−7 and 1", "−1 and 7", "−7 only"],
         answer: "−7 and 1",
+        choicePractice: { "−1 and 7": squareShift },
         choiceChecks: {
           "1 only":
             "After completing the square, what solution comes from the negative square root?",
@@ -980,6 +1100,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Use completing the square to solve z² − 4z = 21. Which list is complete?",
         choices: ["7 only", "−7 and 3", "−3 only", "−3 and 7"],
         answer: "−3 and 7",
+        choicePractice: { "−7 and 3": squareShift },
         choiceChecks: {
           "7 only": "Use the negative square root as a second case. What value of z follows?",
           "−7 and 3": "Expand (z + 2)² and (z − 2)². Which square contains −4z?",
@@ -1088,6 +1209,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A student stands 24 m from a vertical pole on level ground. The student’s eyes are 1.5 m above the ground. The angle of elevation to the top is 35°. Sketch the sight line. How tall is the pole to the nearest tenth of a meter?",
         choices: ["16.8 m", "18.3 m", "15.3 m", "35.8 m"],
         answer: "18.3 m",
+        choicePractice: { "16.8 m": height, "15.3 m": height },
         choiceChecks: {
           "16.8 m": "Does 24 tan(35°) measure from eye level or from the ground?",
           "15.3 m":
@@ -1119,6 +1241,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A camera 32 m above level ground points at a marker 2 m above the same ground. Their horizontal separation is 42 m. Draw the horizontal through the camera. Find the angle of depression to the nearest tenth of a degree.",
         choices: ["37.3°", "54.5°", "35.5°", "45.6°"],
         answer: "35.5°",
+        choicePractice: { "37.3°": height },
         choiceChecks: {
           "37.3°":
             "Does the sight line end at ground level or at the marker? Compare their heights.",

@@ -241,3 +241,87 @@ it("asks whether the proposed multiples cancel and includes zero for absolute va
   const absolute = lessonChecks["module-9-lesson-9"][0].entry;
   expect(absolute.choiceChecks!["x ≤ −5 or x ≥ −1"]).toMatch(/can an absolute value be negative/i);
 });
+
+it("checks the missed operation without repeating a correct part of the answer", () => {
+  const routes = [
+    [
+      "module-4-lesson-6",
+      0,
+      ["16.8 m", "15.3 m"],
+      ["37.3°"],
+      "height",
+      `${1.6 + 12.4} m`,
+      `${23 - 4} m`,
+    ],
+    ["module-7-lesson-7", 0, ["1/5"], ["3/7"], "numerator", String(15 - 8), String(20 - 11)],
+    [
+      "module-9-lesson-1",
+      0,
+      ["Closed circle at −4, shade left"],
+      ["Open circle at 6, shade right"],
+      "negative",
+      "x ≥ 5",
+      "y < −3",
+    ],
+    [
+      "module-9-lesson-4",
+      0,
+      ["(2, 2)", "(5, 2)"],
+      ["(0, −2)", "(5, 0)"],
+      "both lines",
+      "First line only",
+      "Second line only",
+    ],
+    [
+      "module-9-lesson-5",
+      1,
+      ["3 and 2. (1, 2)"],
+      ["2 and 3. (1, −1)"],
+      "coordinates",
+      "(−3, 5)",
+      "(4, −2)",
+    ],
+    ["module-12-lesson-5", 2, ["−1 and 7"], ["−7 and 3"], "shift", "(x − 6)²", "(y + 5)²"],
+  ] as const;
+  const seen = new Set(
+    Object.values(lessonChecks)
+      .flat()
+      .flatMap((check) =>
+        [check.entry, check.step, check.retry, check.returnTask].map((question) => question.prompt),
+      ),
+  );
+  for (const [slug, index, entry, returning, operation, stepAnswer, retryAnswer] of routes) {
+    const check = lessonChecks[slug][index];
+    const practice = check.entry.choicePractice?.[entry[0]];
+    if (!practice) throw Error("Missing practice in " + slug);
+    expect(practice.earlierLesson).toContain(operation);
+    if (operation === "coordinates") {
+      const [x, y] = practice.step.answer.slice(1, -1).replace("−", "-").split(", ").map(Number);
+      expect([4 * x, x + 2 * y]).toEqual([-12, 7]);
+      const [u, v] = practice.retry.answer.slice(1, -1).replace("−", "-").split(", ").map(Number);
+      expect([-5 * u, 2 * u - 3 * v]).toEqual([-20, 14]);
+    }
+    for (const [task, choices] of [
+      [check.entry, entry],
+      [check.returnTask, returning],
+    ] as const) {
+      expect(Object.keys(task.choicePractice ?? {})).toEqual(choices);
+      for (const choice of choices) {
+        expect(task.choices).toContain(choice);
+        expect(choice).not.toBe(task.answer);
+        expect(task.choicePractice?.[choice]).toBe(practice);
+      }
+    }
+    for (const [question, answer] of [
+      [practice.step, stepAnswer],
+      [practice.retry, retryAnswer],
+    ] as const) {
+      expect(seen.has(question.prompt)).toBe(false);
+      seen.add(question.prompt);
+      expect(question.answer).toBe(answer);
+      expect(question.choices).toContain(answer);
+      expect(new Set(question.choices).size).toBe(question.choices.length);
+      expect(question.explanation.length).toBeGreaterThan(20);
+    }
+  }
+});

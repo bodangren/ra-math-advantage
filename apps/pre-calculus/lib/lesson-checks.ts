@@ -1,5 +1,179 @@
 import type { LessonCheck } from "@math-platform/lesson-renderer/components";
 
+const countFactors = {
+  earlierLesson: "This lesson, zero multiplicity",
+  step: {
+    prompt:
+      "A nonzero polynomial has a quadruple zero at 7 and a triple zero at −5. What is the least possible degree?",
+    choices: ["2", "4", "7"],
+    answer: "7",
+    explanation:
+      "The factor x − 7 occurs four times. The factor x + 5 occurs three times. Their product has degree 7.",
+  },
+  retry: {
+    prompt: "What is the degree of (x + 6)²(x − 9)⁵(x − 1)?",
+    choices: ["8", "3", "7"],
+    answer: "8",
+    explanation: "Count each linear factor with its multiplicity. The degree is 2 + 5 + 1 = 8.",
+  },
+};
+
+const evaluateRoot = {
+  earlierLesson: "This lesson, evaluating a square root",
+  step: {
+    prompt: "A square has area 64 m². What is its side length in meters?",
+    choices: ["64", "8", "16"],
+    answer: "8",
+    explanation: "Square the side length to get the area. The side is positive and 8² = 64.",
+  },
+  retry: {
+    prompt: "If h(s) = 30/√s, what is h(36)?",
+    choices: ["5/6", "180", "5"],
+    answer: "5",
+    explanation:
+      "Evaluate the square root before division. The denominator is √36 = 6, so h(36) = 30/6 = 5.",
+  },
+};
+
+const inverseDomain = {
+  earlierLesson: "AP Precalculus, Topic 2.8",
+  step: {
+    prompt:
+      "An invertible function has domain ℝ and range y > 3. What is the domain of its inverse?",
+    choices: ["All real x", "x > 3", "x ≥ 3"],
+    answer: "x > 3",
+    explanation:
+      "Each output becomes an inverse input. The outputs exceed 3, so the inverse requires x > 3.",
+  },
+  retry: {
+    prompt: "The range of an invertible function is (−∞, 7). Which inputs can its inverse accept?",
+    choices: ["x ≤ 7", "x > 7", "x < 7"],
+    answer: "x < 7",
+    explanation:
+      "The inverse domain is the original range. The function never outputs 7, so the inverse excludes 7.",
+  },
+};
+
+const tangentScale = {
+  earlierLesson: "This lesson, scaling the tangent input",
+  step: {
+    prompt:
+      "For y = tan(3θ), find the nearest asymptotes on each side of zero and the distance between them.",
+    choices: ["±π/6 and π/3", "±π/2 and π", "±π/3 and 2π/3"],
+    answer: "±π/6 and π/3",
+    explanation:
+      "The nearest vertical rays have 3θ = ±π/2. Divide by 3 to get θ = ±π/6. The distance is π/3.",
+  },
+  retry: {
+    prompt: "For y = tan(θ/4), give the asymptotes of the branch through the origin and its width.",
+    choices: ["±π/8 and π/4", "±2π and 4π", "±π and 2π"],
+    answer: "±2π and 4π",
+    explanation: "Solve θ/4 = ±π/2. Multiply by 4 to get θ = ±2π. The width is 2π − (−2π) = 4π.",
+  },
+};
+
+const transformOutput = {
+  earlierLesson: "AP Precalculus, Topic 1.12",
+  step: {
+    prompt: "Given f(a) = 2 and g(x) = 3f(x) + 4, find g(a).",
+    choices: ["6", "18", "10"],
+    answer: "10",
+    explanation: "Multiply the output by 3 and then add 4. This gives 3(2) + 4 = 10.",
+  },
+  retry: {
+    prompt: "If h(b) = −4, what is the value of −2h(b) − 3?",
+    choices: ["5", "−11", "11"],
+    answer: "5",
+    explanation: "The product of −2 and −4 is 8. Subtract 3 to get 5.",
+  },
+};
+
+const polarDistance = {
+  earlierLesson: "AP Precalculus, Topic 3.13",
+  step: {
+    prompt:
+      "A polar radius changes from 4 to −5. Give the change in signed radius and the change in distance from the pole, in order.",
+    choices: ["1 and −9", "−9 and −9", "−9 and 1"],
+    answer: "−9 and 1",
+    explanation: "The signed change is −5 − 4 = −9. Distance is |r|, so it increases by 5 − 4 = 1.",
+  },
+  retry: {
+    prompt: "A polar radius changes from −7 to 3. Find the change in r and then the change in |r|.",
+    choices: ["10 and −4", "10 and 10", "−4 and 10"],
+    answer: "10 and −4",
+    explanation: "The radius changes by 3 − (−7) = 10. The distance changes by 3 − 7 = −4.",
+  },
+};
+
+const ratePerSecond = {
+  earlierLesson: "AP Precalculus, Topic 1.2",
+  step: {
+    prompt: "The height is 7 m at 3 s and 27 m at 8 s. Find the average rate of change in m/s.",
+    choices: ["20", "4", "5"],
+    answer: "4",
+    explanation: "The height increases by 20 m over 5 s. Divide 20 by 5 to get 4 m/s.",
+  },
+  retry: {
+    prompt:
+      "A coordinate decreases from 19 m at 2 s to 4 m at 7 s. Find its average rate of change in m/s.",
+    choices: ["−15", "3", "−3"],
+    answer: "−3",
+    explanation: "The change is 4 − 19 = −15 m. Divide by 7 − 2 = 5 s to get −3 m/s.",
+  },
+};
+
+const secantSlope = {
+  earlierLesson: "Integrated Math 1, Lesson 4.2",
+  step: {
+    prompt: "A secant has horizontal change 5 and vertical change −15. What is its slope?",
+    choices: ["−1/3", "−3", "3"],
+    answer: "−3",
+    explanation: "Divide vertical change by horizontal change. The slope is −15/5 = −3.",
+  },
+  retry: {
+    prompt: "What is the slope of the secant through (3, 1) and (13, 5)?",
+    choices: ["5/2", "−2/5", "2/5"],
+    answer: "2/5",
+    explanation: "Divide the rise by the run. The slope is (5 − 1)/(13 − 3) = 4/10 = 2/5.",
+  },
+};
+
+const verticalSecant = {
+  earlierLesson: "Integrated Math 1, Lesson 4.2",
+  step: {
+    prompt: "A secant passes through (5, −2) and (5, 10). What is its slope?",
+    choices: ["Undefined", "0", "12"],
+    answer: "Undefined",
+    explanation: "The horizontal change is zero. The quotient 12/0 is undefined.",
+  },
+  retry: {
+    prompt: "Give the slopes of y = −5 and x = 8, in order.",
+    choices: ["Undefined and 0", "0 and undefined", "−5 and 8"],
+    answer: "0 and undefined",
+    explanation:
+      "The first line has no rise, so its slope is zero. The second line has no run, so its slope is undefined.",
+  },
+};
+
+const feasibleCounts = {
+  earlierLesson: "This lesson, possible counts",
+  step: {
+    prompt:
+      "Two groups contain 16 students in total. Which proposed pair of counts is possible, (−1, 17) or (3.5, 12.5)?",
+    choices: ["Only (−1, 17)", "Neither", "Only (3.5, 12.5)", "Both"],
+    answer: "Neither",
+    explanation:
+      "Both sums are 16. Counts must be nonnegative integers. The first pair has a negative count. The second has fractions.",
+  },
+  retry: {
+    prompt:
+      "Two groups can be empty. Together they contain 12 students. Which pair can give their counts?",
+    choices: ["(14, −2)", "(5, 8)", "(0, 12)"],
+    answer: "(0, 12)",
+    explanation: "Zero is allowed. Both counts must be whole numbers and their sum must be 12.",
+  },
+};
+
 export const lessonChecks: Record<string, LessonCheck[]> = {
   "1.1": [
     {
@@ -911,6 +1085,9 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A nonzero polynomial with real coefficients has a triple zero at 2 and a zero at −1 + 4i. What is its least possible degree?",
         choices: ["2", "3", "4", "5"],
         answer: "5",
+        choicePractice: {
+          "2": countFactors,
+        },
         choiceChecks: {
           "2": "How many linear factors does the triple zero alone require?",
           "3": "After accounting for the triple zero, what factors must represent the nonreal roots?",
@@ -939,6 +1116,9 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A nonzero polynomial with real coefficients has a double zero at −2. It also has zeros at 2 + i and 3i. What is its least possible degree?",
         choices: ["6", "4", "5", "8"],
         answer: "6",
+        choicePractice: {
+          "8": countFactors,
+        },
         choiceChecks: {
           "4": "Write the conjugates of both nonreal zeros. How many distinct nonreal factors must you count?",
           "5": "Does the pure imaginary zero 3i also need a conjugate?",
@@ -1320,6 +1500,9 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "√(49 − 5t), 0 ≤ t ≤ 9.8, 9 m",
         ],
         answer: "√(49 − 5t), 0 ≤ t ≤ 9.8, 3 m",
+        choicePractice: {
+          "√(49 − 5t), 0 ≤ t ≤ 9.8, 9 m": evaluateRoot,
+        },
         choiceChecks: {
           "√(49 − 5t), t ≥ 0, 3 m":
             "What area does the rule give at t = 10? Can a square have that area?",
@@ -1360,6 +1543,9 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "12/(40 − 4t), 0 ≤ t < 10, 0.75",
         ],
         answer: "12/√(40 − 4t), 0 ≤ t < 10, 3",
+        choicePractice: {
+          "12/(40 − 4t), 0 ≤ t < 10, 0.75": evaluateRoot,
+        },
         choiceChecks: {
           "12/√(40 − 4t), 0 ≤ t ≤ 10, 3": "At t = 10, what is the denominator of the display rule?",
           "12/√(40 − 4t), 0 ≤ t ≤ 12, 3":
@@ -1386,6 +1572,9 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "(1, 0) and (9, 1), x = 0, all real x",
         ],
         answer: "(1, 0) and (9, 1), x = 0, x > 0",
+        choicePractice: {
+          "(1, 0) and (9, 1), x = 0, all real x": inverseDomain,
+        },
         choiceChecks: {
           "(0, 1) and (1, 9), x = 0, x > 0":
             "Reflect (0, 1) across y = x. Which coordinate becomes the new input?",
@@ -1421,6 +1610,9 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "(1, 0) and (10, 1), x = 0, all real x",
         ],
         answer: "(1, 0) and (10, 1), x = 0, x > 0",
+        choicePractice: {
+          "(1, 0) and (10, 1), x = 0, all real x": inverseDomain,
+        },
         choiceChecks: {
           "(0, 1) and (1, 10), x = 0, x > 0":
             "After reflection, which coordinate of (1, 10) gives the new horizontal position?",
@@ -1448,6 +1640,10 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "−2, 0, 2. Increasing. Asymptotes ±π/5. Period 2π/5.",
         ],
         answer: "−1, 1, 3. Increasing. Asymptotes ±π/5. Period 2π/5.",
+        choicePractice: {
+          "−1, 1, 3. Increasing. Asymptotes ±π/2. Period π.": tangentScale,
+          "−2, 0, 2. Increasing. Asymptotes ±π/5. Period 2π/5.": transformOutput,
+        },
         choiceChecks: {
           "−1, 1, 3. Increasing. Asymptotes ±π/2. Period π.":
             "At which values of θ does the inner angle 5θ/2 first reach a vertical ray on either side of zero?",
@@ -1485,6 +1681,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "−1, −2, −3. Decreasing. Asymptotes ±5π/2. Period 5π.",
         ],
         answer: "−1, −2, −3. Decreasing. Asymptotes ±5π/2. Period 5π.",
+        choicePractice: {
+          "−1, −2, −3. Decreasing. Asymptotes ±5π. Period 10π.": tangentScale,
+          "3, 2, 1. Decreasing. Asymptotes ±5π/2. Period 5π.": transformOutput,
+          "−3, −2, −1. Increasing. Asymptotes ±5π/2. Period 5π.": transformOutput,
+        },
         choiceChecks: {
           "−3, −2, −1. Increasing. Asymptotes ±5π/2. Period 5π.":
             "How does the minus sign before tangent affect the order of the three outputs?",
@@ -1507,6 +1708,9 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A particle has x(t) = (t − 4)² and y(t) = 2t + 1 in meters. From 2 s to 6 s, find the average horizontal and vertical rates in m/s, then the slope through the two positions.",
         choices: ["0, 2, 0", "0, 8, undefined", "0, 2, undefined", "2, 0, 0"],
         answer: "0, 2, undefined",
+        choicePractice: {
+          "0, 8, undefined": ratePerSecond,
+        },
         choiceChecks: {
           "0, 2, 0":
             "If the two x-coordinates agree, what happens to the denominator of the secant slope?",
@@ -1536,6 +1740,10 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A moving point has x(t) = t² − 3t and y(t) = 10 − 9t in meters. From 2 s to 4 s, find the average horizontal and vertical rates in m/s, then the slope through the two positions.",
         choices: ["6, −18, −3", "3, −9, −1/3", "3, −9, −3", "3, 9, 3"],
         answer: "3, −9, −3",
+        choicePractice: {
+          "6, −18, −3": ratePerSecond,
+          "3, −9, −1/3": secantSlope,
+        },
         choiceChecks: {
           "6, −18, −3":
             "How long does the motion from t = 2 to t = 4 take? How does that affect each rate?",
@@ -1556,6 +1764,9 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A point has coordinates x(t) = t² − 9t and y(t) = 6t + 2 in meters. From t = 2 to t = 4 seconds, find the average x and y rates in m/s and then the secant slope.",
         choices: ["−6, 12, −2", "−3, 6, −1/2", "−3, 6, −2", "3, 6, 2"],
         answer: "−3, 6, −2",
+        choicePractice: {
+          "−3, 6, −1/2": secantSlope,
+        },
         choiceChecks: {
           "−6, 12, −2":
             "Do −6 and 12 measure total changes or changes per second over this interval?",
@@ -1591,6 +1802,9 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A particle has x(t) = t² − 10t and y(t) = 50 − 5t in meters. From 3 to 7 seconds, give its average horizontal and vertical rates in m/s and then its secant slope.",
         choices: ["0, −5, 0", "0, −20, undefined", "−5, 0, 0", "0, −5, undefined"],
         answer: "0, −5, undefined",
+        choicePractice: {
+          "0, −5, 0": verticalSecant,
+        },
         choiceChecks: {
           "0, −5, 0":
             "When the x-coordinates agree but the y-coordinates differ, what kind of secant joins the points?",
@@ -1693,6 +1907,9 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A transition multiplies a column of nonnegative counts by [[1, 0.5], [0, 0.5]]. Today the counts are (3, 7). Which past state could give this result in one step?",
         choices: ["(−4, 14)", "(4, 6)", "No feasible state", "(3, 7)"],
         answer: "No feasible state",
+        choicePractice: {
+          "(−4, 14)": feasibleCounts,
+        },
         choiceChecks: {
           "(−4, 14)": "Can the first entry be negative when both entries represent counts?",
           "(4, 6)": "Apply the second row to (4, 6). Does the result match the second count today?",
@@ -1765,6 +1982,10 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "For r(θ) = 1 + 3 cos(2θ), use θ from 0 to π/2. Find the average rates of change per radian of r and of distance from the pole, in that order.",
         choices: ["−4/π and −12/π", "−12/π and −4/π", "−12/π and −12/π", "−6 and −2"],
         answer: "−12/π and −4/π",
+        choicePractice: {
+          "−4/π and −12/π": polarDistance,
+          "−12/π and −12/π": polarDistance,
+        },
         choiceChecks: {
           "−4/π and −12/π":
             "Which rate uses the signed endpoint value of r at π/2, and which uses its magnitude?",
@@ -1804,6 +2025,10 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "For r(θ) = 3 − 4 cos θ, the angle increases from 0 to π/2. Which pair gives the average changes in signed radius and distance from the pole per radian, respectively?",
         choices: ["4/π and 8/π", "8/π and 8/π", "4 and 2", "8/π and 4/π"],
         answer: "8/π and 4/π",
+        choicePractice: {
+          "4/π and 8/π": polarDistance,
+          "8/π and 8/π": polarDistance,
+        },
         choiceChecks: {
           "4/π and 8/π": "Which quantity keeps the sign of r at θ = 0, the first or the second?",
           "8/π and 8/π":

@@ -238,3 +238,51 @@ it("separates radical index and sign, endpoint inclusion and remainder size", ()
   expect(line?.["y = 3x + 7, 22/(x + 2) tends to 0"]).toMatch(/subtract/i);
   expect(line?.["y = 3x − 7, 22/(x + 2) tends to 22"]).toMatch(/denominator/i);
 });
+
+it("matches the missed operation without repeating correct work in a multi-part answer", () => {
+  const pair = (lesson:string, index:number, stage:"entry"|"returnTask", choice:string) => {
+    const task = lessonChecks[lesson][index][stage];
+    expect(task.choices).toContain(choice);
+    expect(choice).not.toBe(task.answer);
+    const branch = task.choicePractice?.[choice];
+    expect(branch, choice).toBeDefined();
+    return [branch!.step.answer,branch!.retry.answer];
+  };
+  expect(pair("1.1",0,"entry","[0, 3] and [0, 15]")).toEqual(["28 m","45 m"]);
+  expect(pair("1.5",0,"entry","(x + 4)² = −9 and x = −4 ± 3i")).toEqual(["−12x","18x"]);
+  expect(pair("1.5",0,"returnTask","(x + 5)² = −4 and x = −5 ± 4i")).toEqual(["±8i","±11i"]);
+  expect(pair("1.5",1,"entry","(x + 3)² = −36, x = −3 + 6i only")).toEqual(["±8i","±11i"]);
+  expect(pair("1.6",0,"entry","40, two rational real roots")).toEqual(["Irrational","Rational"]);
+  expect(pair("1.6",1,"entry","−68, 3 ± i√17")).toEqual(["8","6"]);
+  const operations = lessonChecks["4.1"][0];
+  expect(pair("4.1",0,"entry",operations.entry.choices[0])).toEqual(["−7x","11x"]);
+  expect(pair("4.1",0,"returnTask",operations.returnTask.choices[1])).toEqual(["−6","9"]);
+  expect(operations.entry.choicePractice?.[operations.entry.choices[1]]).toBeUndefined();
+  expect(pair("4.3",0,"entry","−(∛125)² = −25")).toEqual(["1/36","1/125"]);
+  expect(pair("7.3",0,"entry",lessonChecks["7.3"][0].entry.choices[0])).toEqual(["y = 6","y = −4"]);
+  expect(pair("8.1",0,"entry","Convenience sampling. The wording favors keeping the program.")).toEqual(["Simple random","Stratified"]);
+  expect(pair("8.1",1,"entry","Convenience sampling. The question leads riders to support a new route.")).toEqual(["Neutral","Leading"]);
+  expect(pair("9.2",0,"returnTask","45/53, 28/53, 45/28, 53/28, 53/45, 28/45")).toEqual(["17/8","13/12"]);
+});
+
+it("reserves every alternate step for a real wrong choice and uses fresh questions", () => {
+  const checks = Object.values(lessonChecks).flat();
+  const prompts = new Set(checks.flatMap(c => stages.map(s=>c[s].prompt)));
+  const branches = new Set<NonNullable<typeof checks[number]["entry"]["choicePractice"]>[string]>();
+  for (const c of checks) for (const task of [c.entry,c.returnTask]) {
+    for (const [choice,branch] of Object.entries(task.choicePractice ?? {})) {
+      expect(task.choiceChecks?.[choice]).toBeTruthy();
+      if (branches.has(branch)) continue;
+      branches.add(branch);
+      expect(branch.earlierLesson.trim()).toBeTruthy();
+      for (const q of [branch.step,branch.retry]) {
+        expect(prompts.has(q.prompt),q.prompt).toBe(false);
+        prompts.add(q.prompt);
+        expect(q.choices).toContain(q.answer);
+        expect(new Set(q.choices).size).toBe(3);
+        expect(q.explanation.length).toBeGreaterThan(20);
+      }
+    }
+  }
+  expect(branches.size).toBe(12);
+});

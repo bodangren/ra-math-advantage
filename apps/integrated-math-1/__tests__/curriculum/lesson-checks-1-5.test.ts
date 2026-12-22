@@ -153,3 +153,64 @@ it("distinguishes the overall trend from an exception and checks inverse pairs s
   expect(pairs.entry.choiceChecks!["No. Add (3, 8)."]).toContain("coordinates");
   expect(pairs.entry.choiceChecks!["Yes. Each output needs only one pair."]).toContain("both");
 });
+
+it("checks the missed operation without repeating a correct slope, trend or unit", () => {
+  const powers = lessonChecks["module-1-lesson-2"][0];
+  expect(powers.entry.choicePractice?.["137"].retry.prompt).toMatch(/value of 6 × 3²\?$/);
+  const distance = lessonChecks["module-1-lesson-5"][0];
+  const [given, points] = lessonChecks["module-5-lesson-1"];
+  const [trend, fit] = lessonChecks["module-5-lesson-3"];
+  const inverse = lessonChecks["module-5-lesson-6"][0];
+  const cases = [
+    [powers, "−43", "56", "1.1", (-6) ** 2, (-8) ** 2],
+    [powers, "137", "−136", "1.1", 2 * 5 ** 2, 6 * 3 ** 2],
+    [distance, "−13", "−10", "1.5", Math.abs(-12), Math.abs(-16)],
+    [given, "y = 4x − 1", "y = −3x − 23", "2.2", 9 - (-8), -13 - (-18)],
+    [given, "y = 4x + 7", "y = −3x − 8", "4.3", "(0, 6)", "(0, −7)"],
+    [points, "y = 2x − 3", "y = −4x + 13", "4.3", "(0, 6)", "(0, −7)"],
+    [
+      trend,
+      "Every taller tree has a wider trunk.",
+      "Every longer trip leaves less charge.",
+      "5.3",
+      "(2, 8) and (3, 7)",
+      "(5, 3) and (6, 5)",
+    ],
+    [fit, "y = 3x + 3", "y = −3x + 30", "5.3", 13 - 2 * 4, 8 - (-2) * 2],
+    [inverse, "10 hours", "10.8 minutes", "2.3", (53 - 8) / 5, (39 - 11) / 7],
+  ] as const;
+  for (const [check, entry, later, source, a, b] of cases) {
+    const help = check.entry.choicePractice?.[entry];
+    expect(help, entry).toBeDefined();
+    expect(help).toBe(check.returnTask.choicePractice?.[later]);
+    expect(help!.earlierLesson).toBe("Integrated Math 1, Lesson " + source);
+    expect([help!.step.answer, help!.retry.answer]).toEqual([String(a), String(b)]);
+  }
+  expect(fit.returnTask.choicePractice?.["y = −3x + 20"]).toBe(
+    points.entry.choicePractice?.["y = 2x − 3"],
+  );
+  expect(powers.entry.choicePractice?.["−19"]).toBe(powers.entry.choicePractice?.["−43"]);
+  expect(points.entry.choicePractice?.["y = x/2 − 3.5"]).toBeUndefined();
+  expect(inverse.returnTask.choicePractice?.["6 meters"]).toBeUndefined();
+});
+
+it("binds each alternate pair to an incorrect choice with a matching hint", () => {
+  const seen = new Set<string>();
+  for (const check of Object.values(lessonChecks).flat()) {
+    for (const target of [check.entry, check.returnTask]) {
+      for (const [choice, practice] of Object.entries(target.choicePractice ?? {})) {
+        expect(target.choices).toContain(choice);
+        expect(choice).not.toBe(target.answer);
+        expect(target.choiceChecks?.[choice]).toBeTruthy();
+        expect(practice.step.prompt).not.toBe(practice.retry.prompt);
+        for (const q of [practice.step, practice.retry]) {
+          expect(q.choices.filter((c) => c === q.answer)).toHaveLength(1);
+          expect(new Set(q.choices).size).toBe(q.choices.length);
+          expect(q.explanation.length).toBeGreaterThan(25);
+          seen.add(q.prompt);
+        }
+      }
+    }
+  }
+  expect(seen.size).toBe(16);
+});
