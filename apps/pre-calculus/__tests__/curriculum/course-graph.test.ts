@@ -36,6 +36,13 @@ it("validates every AP node and edge and excludes the rejected duplicate", () =>
     if (n.kind !== "skill" || n.reviewStatus === "rejected") continue;
     const id = n.id;
     const refs = links(id, "aligned_to_standard");
+    const required = edges
+      .filter((e: Edge) => e.type === "prerequisite_for" && e.targetId === id)
+      .map((e: Edge) => e.sourceId);
+    expect(srsInputs.find((r: Row) => r.nodeId === id)?.prerequisites, id).toEqual(required);
+    expect(teacherEvidence.skills.find((r: Row) => r.nodeId === id)?.prerequisitesMet, id).toBe(
+      required.length === 0,
+    );
     expect(teacherEvidence.skills.find((r: Row) => r.nodeId === id)?.standardsCovered, id).toEqual(
       refs,
     );
@@ -137,4 +144,46 @@ it("keeps the 2021 prediction separate from interpolation and requires the inver
   const tank = "math.precalc.skill.4.14.model-contexts-with-matrices";
   expect(links(inverse, "prerequisite_for")).not.toContain(tank);
   expect(links(inverse, "supports")).toContain(tank);
+});
+
+it("pairs each retained dashboard prerequisite with its own independent check", async () => {
+  const { dashboardChecks } = await import("@/lib/practice/dashboard-checks");
+  const checks = ["rates", "polynomials", "zeros"].flatMap((name) =>
+    Object.values(JSON.parse(read("skill-checks/" + name + ".json")) as Record<
+      string, { row: number; lesson: string; confirmation: { prompt: string } }
+    >),
+  );
+  const offered = dashboardChecks.flatMap(([target, , topic, , earlier]) => {
+    if (!earlier) return [];
+    const task = checks.find((entry) => entry.row === earlier.row);
+    expect(task?.lesson).toBe("Topic " + topic);
+    expect(task?.confirmation.prompt).toBeTruthy();
+    return [[target, earlier.row]];
+  });
+  expect(offered).toEqual([
+    ["math.precalc.skill.1.5.determine-least-polynomial-degree-from-zeros-and-conjugate-pairs", 776],
+    ["math.precalc.skill.1.2.identify-least-pointwise-rate-of-change-from-graphs", 859],
+    ["math.precalc.skill.1.4.determine-end-behavior-from-leading-term", 868],
+  ]);
+});
+
+it("keeps optional methods out of AP readiness across the four units", () => {
+  const skillLinks = edges.filter((e: Edge) => node(e.sourceId)?.kind === "skill" && node(e.targetId)?.kind === "skill");
+  expect(skillLinks.filter((e: Edge) => e.type === "supports")).toHaveLength(70);
+  const pairs = skillLinks
+    .filter((e: Edge) => e.type === "prerequisite_for")
+    .map((e: Edge) => [e.sourceId, e.targetId].map(id => id.replace("math.precalc.skill.", "")).join(" → "));
+  expect(pairs.sort()).toEqual([
+    "1.1.determine-rate-of-change-sign-from-graphs → 1.4.describe-rate-of-change-behavior-on-intervals",
+    "1.2.compare-pointwise-rates-of-change-from-graphs → 1.2.identify-least-pointwise-rate-of-change-from-graphs",
+    "1.2.compute-and-interpret-average-rate-of-change → 3.15.analyze-rates-of-change-in-polar-functions",
+    "1.2.compute-and-interpret-average-rate-of-change → 4.3.compute-rates-of-change-for-parametric-functions",
+    "1.4.identify-polynomial-degree-and-leading-coefficient → 1.4.determine-end-behavior-from-leading-term",
+    "1.4.identify-polynomial-degree-and-leading-coefficient → 1.7.classify-rational-end-behavior-three-cases",
+    "1.5.apply-complex-conjugate-zeros-theorem → 1.5.determine-least-polynomial-degree-from-zeros-and-conjugate-pairs",
+    "1.8.find-rational-function-zeros-with-domain-restrictions → 1.8.solve-rational-inequalities-by-sign-chart",
+    "1.10.distinguish-holes-from-vertical-asymptotes → 1.10.construct-rational-functions-with-specified-discontinuities",
+    "3.2.evaluate-sine-cosine-and-tangent-using-the-unit-circle → 3.3.find-exact-trigonometric-values-at-special-angles",
+    "4.12.apply-linear-transformations-using-matrices → 4.13.interpret-matrices-as-functions",
+  ].sort());
 });

@@ -2972,7 +2972,8 @@
       "stableActivityId": "math.precalc.skill.1.3.determine-concavity-from-rate-of-change.worked_example",
       "nodeId": "math.precalc.skill.1.3.determine-concavity-from-rate-of-change",
       "sourceNodeIds": [
-        "math.precalc.example.1.3.002"
+        "math.precalc.example.1.3.002",
+        "math.precalc.skill.1.2.compute-and-interpret-average-rate-of-change"
       ],
       "rendererKey": "concavity-from-rate-change",
       "mode": "worked_example",
@@ -3021,7 +3022,8 @@
       "stableActivityId": "math.precalc.skill.1.3.determine-concavity-from-rate-of-change.guided_practice",
       "nodeId": "math.precalc.skill.1.3.determine-concavity-from-rate-of-change",
       "sourceNodeIds": [
-        "math.precalc.example.1.3.002"
+        "math.precalc.example.1.3.002",
+        "math.precalc.skill.1.2.compute-and-interpret-average-rate-of-change"
       ],
       "rendererKey": "concavity-from-rate-change",
       "mode": "guided_practice",
@@ -3070,7 +3072,8 @@
       "stableActivityId": "math.precalc.skill.1.3.determine-concavity-from-rate-of-change.independent_practice",
       "nodeId": "math.precalc.skill.1.3.determine-concavity-from-rate-of-change",
       "sourceNodeIds": [
-        "math.precalc.example.1.3.002"
+        "math.precalc.example.1.3.002",
+        "math.precalc.skill.1.2.compute-and-interpret-average-rate-of-change"
       ],
       "rendererKey": "concavity-from-rate-change",
       "mode": "independent_practice",
@@ -3113,7 +3116,8 @@
       "nodeId": "math.precalc.skill.1.4.describe-rate-of-change-behavior-on-intervals",
       "sourceNodeIds": [
         "math.precalc.example.1.4.003",
-        "math.precalc.skill.1.3.determine-concavity-from-rate-of-change"
+        "math.precalc.skill.1.3.determine-concavity-from-rate-of-change",
+        "math.precalc.skill.1.1.determine-rate-of-change-sign-from-graphs"
       ],
       "rendererKey": "rate-sign-and-trend-from-graph",
       "mode": "worked_example",
@@ -3186,7 +3190,8 @@
       "nodeId": "math.precalc.skill.1.4.describe-rate-of-change-behavior-on-intervals",
       "sourceNodeIds": [
         "math.precalc.example.1.4.003",
-        "math.precalc.skill.1.3.determine-concavity-from-rate-of-change"
+        "math.precalc.skill.1.3.determine-concavity-from-rate-of-change",
+        "math.precalc.skill.1.1.determine-rate-of-change-sign-from-graphs"
       ],
       "rendererKey": "rate-sign-and-trend-from-graph",
       "mode": "guided_practice",
@@ -3254,7 +3259,8 @@
       "nodeId": "math.precalc.skill.1.4.describe-rate-of-change-behavior-on-intervals",
       "sourceNodeIds": [
         "math.precalc.example.1.4.003",
-        "math.precalc.skill.1.3.determine-concavity-from-rate-of-change"
+        "math.precalc.skill.1.3.determine-concavity-from-rate-of-change",
+        "math.precalc.skill.1.1.determine-rate-of-change-sign-from-graphs"
       ],
       "rendererKey": "rate-sign-and-trend-from-graph",
       "mode": "independent_practice",
@@ -4914,7 +4920,8 @@
       "nodeId": "math.precalc.skill.1.6.determine-polynomial-end-behavior-from-equations",
       "sourceNodeIds": [
         "math.precalc.example.1.6.003",
-        "math.precalc.skill.1.4.determine-end-behavior-from-leading-term"
+        "math.precalc.skill.1.4.determine-end-behavior-from-leading-term",
+        "math.precalc.skill.1.4.identify-polynomial-degree-and-leading-coefficient"
       ],
       "rendererKey": "polynomial-equation-end-behavior",
       "mode": "worked_example",
@@ -5005,7 +5012,8 @@
       "nodeId": "math.precalc.skill.1.6.determine-polynomial-end-behavior-from-equations",
       "sourceNodeIds": [
         "math.precalc.example.1.6.003",
-        "math.precalc.skill.1.4.determine-end-behavior-from-leading-term"
+        "math.precalc.skill.1.4.determine-end-behavior-from-leading-term",
+        "math.precalc.skill.1.4.identify-polynomial-degree-and-leading-coefficient"
       ],
       "rendererKey": "polynomial-equation-end-behavior",
       "mode": "guided_practice",
@@ -5079,7 +5087,8 @@
       "nodeId": "math.precalc.skill.1.6.determine-polynomial-end-behavior-from-equations",
       "sourceNodeIds": [
         "math.precalc.example.1.6.003",
-        "math.precalc.skill.1.4.determine-end-behavior-from-leading-term"
+        "math.precalc.skill.1.4.determine-end-behavior-from-leading-term",
+        "math.precalc.skill.1.4.identify-polynomial-degree-and-leading-coefficient"
       ],
       "rendererKey": "polynomial-equation-end-behavior",
       "mode": "independent_practice",
@@ -5147,7 +5156,8 @@
       "nodeId": "math.precalc.skill.1.6.write-polynomial-end-behavior-in-limit-notation",
       "sourceNodeIds": [
         "math.precalc.example.1.6.004",
-        "math.precalc.skill.1.6.determine-polynomial-end-behavior-from-equations"
+        "math.precalc.skill.1.6.determine-polynomial-end-behavior-from-equations",
+        "math.precalc.skill.1.4.identify-polynomial-degree-and-leading-coefficient"
       ],
       "rendererKey": "polynomial-limit-notation-end-behavior",
       "mode": "worked_example",
@@ -5198,7 +5208,8 @@
       "nodeId": "math.precalc.skill.1.6.write-polynomial-end-behavior-in-limit-notation",
       "sourceNodeIds": [
         "math.precalc.example.1.6.004",
-        "math.precalc.skill.1.6.determine-polynomial-end-behavior-from-equations"
+        "math.precalc.skill.1.6.determine-polynomial-end-behavior-from-equations",
+        "math.precalc.skill.1.4.identify-polynomial-degree-and-leading-coefficient"
       ],
       "rendererKey": "polynomial-limit-notation-end-behavior",
       "mode": "guided_practice",
@@ -5244,7 +5255,8 @@
       "nodeId": "math.precalc.skill.1.6.write-polynomial-end-behavior-in-limit-notation",
       "sourceNodeIds": [
         "math.precalc.example.1.6.004",
-        "math.precalc.skill.1.6.determine-polynomial-end-behavior-from-equations"
+        "math.precalc.skill.1.6.determine-polynomial-end-behavior-from-equations",
+        "math.precalc.skill.1.4.identify-polynomial-degree-and-leading-coefficient"
       ],
       "rendererKey": "polynomial-limit-notation-end-behavior",
       "mode": "independent_practice",
@@ -5492,7 +5504,8 @@
         "math.precalc.example.1.9.001",
         "math.precalc.example.1.9.002",
         "math.precalc.example.1.9.003",
-        "math.precalc.skill.1.9.identify-vertical-asymptotes-by-factoring"
+        "math.precalc.skill.1.9.identify-vertical-asymptotes-by-factoring",
+        "math.precalc.skill.1.8.solve-rational-inequalities-by-sign-chart"
       ],
       "rendererKey": "lesson-written-response",
       "mode": "worked_example",
@@ -5512,7 +5525,8 @@
         "math.precalc.example.1.9.001",
         "math.precalc.example.1.9.002",
         "math.precalc.example.1.9.003",
-        "math.precalc.skill.1.9.identify-vertical-asymptotes-by-factoring"
+        "math.precalc.skill.1.9.identify-vertical-asymptotes-by-factoring",
+        "math.precalc.skill.1.8.solve-rational-inequalities-by-sign-chart"
       ],
       "rendererKey": "lesson-written-response",
       "mode": "guided_practice",
@@ -5800,7 +5814,8 @@
         "math.precalc.example.2.14.001",
         "math.precalc.example.2.14.002",
         "math.precalc.example.2.14.003",
-        "math.precalc.skill.2.13.solve-exponential-and-logarithmic-equations"
+        "math.precalc.skill.2.13.solve-exponential-and-logarithmic-equations",
+        "math.precalc.skill.2.12.expand-and-condense-logarithmic-expressions"
       ],
       "rendererKey": "lesson-written-response",
       "mode": "worked_example",
@@ -5820,7 +5835,8 @@
         "math.precalc.example.2.14.001",
         "math.precalc.example.2.14.002",
         "math.precalc.example.2.14.003",
-        "math.precalc.skill.2.13.solve-exponential-and-logarithmic-equations"
+        "math.precalc.skill.2.13.solve-exponential-and-logarithmic-equations",
+        "math.precalc.skill.2.12.expand-and-condense-logarithmic-expressions"
       ],
       "rendererKey": "lesson-written-response",
       "mode": "guided_practice",
@@ -5840,7 +5856,8 @@
         "math.precalc.example.2.15.001",
         "math.precalc.example.2.15.002",
         "math.precalc.example.2.15.003",
-        "math.precalc.skill.2.9.evaluate-and-convert-logarithmic-expressions"
+        "math.precalc.skill.2.9.evaluate-and-convert-logarithmic-expressions",
+        "math.precalc.skill.2.5.model-with-exponential-functions-and-handle-hidden-proportionality"
       ],
       "rendererKey": "lesson-written-response",
       "mode": "worked_example",
@@ -5861,7 +5878,8 @@
         "math.precalc.example.2.15.001",
         "math.precalc.example.2.15.002",
         "math.precalc.example.2.15.003",
-        "math.precalc.skill.2.9.evaluate-and-convert-logarithmic-expressions"
+        "math.precalc.skill.2.9.evaluate-and-convert-logarithmic-expressions",
+        "math.precalc.skill.2.5.model-with-exponential-functions-and-handle-hidden-proportionality"
       ],
       "rendererKey": "lesson-written-response",
       "mode": "guided_practice",
@@ -6216,7 +6234,8 @@
         "math.precalc.example.3.1.001",
         "math.precalc.example.3.1.002",
         "math.precalc.example.3.1.003",
-        "math.precalc.example.3.1.004"
+        "math.precalc.example.3.1.004",
+        "math.precalc.skill.2.7.compute-and-analyze-function-compositions"
       ],
       "rendererKey": "lesson-written-response",
       "mode": "worked_example",
@@ -6236,7 +6255,8 @@
         "math.precalc.example.3.1.001",
         "math.precalc.example.3.1.002",
         "math.precalc.example.3.1.003",
-        "math.precalc.example.3.1.004"
+        "math.precalc.example.3.1.004",
+        "math.precalc.skill.2.7.compute-and-analyze-function-compositions"
       ],
       "rendererKey": "lesson-written-response",
       "mode": "guided_practice",
@@ -6257,7 +6277,8 @@
         "math.precalc.example.3.10.002",
         "math.precalc.example.3.10.003",
         "math.precalc.skill.3.3.find-exact-trigonometric-values-at-special-angles",
-        "math.precalc.skill.3.9.evaluate-inverse-trigonometric-functions"
+        "math.precalc.skill.3.9.evaluate-inverse-trigonometric-functions",
+        "math.precalc.skill.1.5.solve-polynomial-inequalities-using-sign-charts"
       ],
       "rendererKey": "lesson-written-response",
       "mode": "worked_example",
@@ -6279,7 +6300,8 @@
         "math.precalc.example.3.10.002",
         "math.precalc.example.3.10.003",
         "math.precalc.skill.3.3.find-exact-trigonometric-values-at-special-angles",
-        "math.precalc.skill.3.9.evaluate-inverse-trigonometric-functions"
+        "math.precalc.skill.3.9.evaluate-inverse-trigonometric-functions",
+        "math.precalc.skill.1.5.solve-polynomial-inequalities-using-sign-charts"
       ],
       "rendererKey": "lesson-written-response",
       "mode": "guided_practice",
@@ -6638,7 +6660,8 @@
         "math.precalc.example.3.5.001",
         "math.precalc.example.3.5.002",
         "math.precalc.example.3.5.003",
-        "math.precalc.skill.3.4.graph-sine-and-cosine-parent-functions"
+        "math.precalc.skill.3.4.graph-sine-and-cosine-parent-functions",
+        "math.precalc.skill.3.1.analyze-periodic-phenomena-and-periodic-functions"
       ],
       "rendererKey": "lesson-written-response",
       "mode": "worked_example",
@@ -6658,7 +6681,8 @@
         "math.precalc.example.3.5.001",
         "math.precalc.example.3.5.002",
         "math.precalc.example.3.5.003",
-        "math.precalc.skill.3.4.graph-sine-and-cosine-parent-functions"
+        "math.precalc.skill.3.4.graph-sine-and-cosine-parent-functions",
+        "math.precalc.skill.3.1.analyze-periodic-phenomena-and-periodic-functions"
       ],
       "rendererKey": "lesson-written-response",
       "mode": "guided_practice",
@@ -6678,7 +6702,8 @@
         "math.precalc.example.3.6.001",
         "math.precalc.example.3.6.002",
         "math.precalc.example.3.6.003",
-        "math.precalc.skill.3.5.identify-sinusoidal-function-parameters"
+        "math.precalc.skill.3.5.identify-sinusoidal-function-parameters",
+        "math.precalc.skill.3.4.graph-sine-and-cosine-parent-functions"
       ],
       "rendererKey": "lesson-written-response",
       "mode": "worked_example",
@@ -6699,7 +6724,8 @@
         "math.precalc.example.3.6.001",
         "math.precalc.example.3.6.002",
         "math.precalc.example.3.6.003",
-        "math.precalc.skill.3.5.identify-sinusoidal-function-parameters"
+        "math.precalc.skill.3.5.identify-sinusoidal-function-parameters",
+        "math.precalc.skill.3.4.graph-sine-and-cosine-parent-functions"
       ],
       "rendererKey": "lesson-written-response",
       "mode": "guided_practice",
@@ -6880,7 +6906,8 @@
       "nodeId": "math.precalc.skill.4.10.perform-matrix-operations",
       "sourceNodeIds": [
         "math.precalc.example.4.10.001",
-        "math.precalc.example.4.10.002"
+        "math.precalc.example.4.10.002",
+        "math.precalc.skill.4.8.perform-vector-operations"
       ],
       "rendererKey": "lesson-written-response",
       "mode": "worked_example",
@@ -6898,7 +6925,8 @@
       "nodeId": "math.precalc.skill.4.10.perform-matrix-operations",
       "sourceNodeIds": [
         "math.precalc.example.4.10.001",
-        "math.precalc.example.4.10.002"
+        "math.precalc.example.4.10.002",
+        "math.precalc.skill.4.8.perform-vector-operations"
       ],
       "rendererKey": "lesson-written-response",
       "mode": "guided_practice",
@@ -7163,7 +7191,8 @@
         "math.precalc.example.4.4.002",
         "math.precalc.example.4.4.003",
         "math.precalc.skill.4.1.represent-curves-using-parametric-functions",
-        "math.precalc.skill.3.3.find-exact-trigonometric-values-at-special-angles"
+        "math.precalc.skill.3.3.find-exact-trigonometric-values-at-special-angles",
+        "math.precalc.skill.4.3.compute-rates-of-change-for-parametric-functions"
       ],
       "rendererKey": "lesson-written-response",
       "mode": "worked_example",
@@ -7182,7 +7211,8 @@
         "math.precalc.example.4.4.002",
         "math.precalc.example.4.4.003",
         "math.precalc.skill.4.1.represent-curves-using-parametric-functions",
-        "math.precalc.skill.3.3.find-exact-trigonometric-values-at-special-angles"
+        "math.precalc.skill.3.3.find-exact-trigonometric-values-at-special-angles",
+        "math.precalc.skill.4.3.compute-rates-of-change-for-parametric-functions"
       ],
       "rendererKey": "lesson-written-response",
       "mode": "guided_practice",
@@ -7472,9 +7502,7 @@
       "standards": [
         "math.standard.ccss.hsf-if-c-7d"
       ],
-      "prerequisites": [
-        "math.precalc.skill.1.9.identify-vertical-asymptotes-by-factoring"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -7497,9 +7525,7 @@
         "math.standard.ccss.hsa-apr-d-6",
         "math.standard.ccss.f-if-c-8"
       ],
-      "prerequisites": [
-        "math.precalc.skill.1.10.distinguish-holes-from-vertical-asymptotes"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -7522,9 +7548,7 @@
         "math.standard.ccss.hsf-bf-b-3",
         "math.standard.ccss.hsf-if-b-5"
       ],
-      "prerequisites": [
-        "math.precalc.skill.1.12.apply-function-transformations-to-polynomial-functions"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -7546,9 +7570,7 @@
       "standards": [
         "math.standard.ccss.hss-id-b-6a"
       ],
-      "prerequisites": [
-        "math.precalc.skill.1.2.compute-and-interpret-average-rate-of-change"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -7559,10 +7581,7 @@
       "standards": [
         "math.standard.ccss.hss-id-b-6a"
       ],
-      "prerequisites": [
-        "math.precalc.skill.1.13.select-function-models-using-successive-differences",
-        "math.precalc.skill.1.13.distinguish-interpolation-from-extrapolation"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -7585,9 +7604,7 @@
       "standards": [
         "math.standard.ccss.hsf-if-b-6"
       ],
-      "prerequisites": [
-        "math.precalc.skill.1.2.compute-and-interpret-average-rate-of-change"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorKey": "topic12-table-average-rate-choice",
       "generatorReady": true,
@@ -7669,7 +7686,7 @@
       "blueprintId": "math.precalc.skill.1.4.describe-rate-of-change-behavior-on-intervals.blueprint",
       "standards": [],
       "prerequisites": [
-        "math.precalc.skill.1.3.determine-concavity-from-rate-of-change"
+        "math.precalc.skill.1.1.determine-rate-of-change-sign-from-graphs"
       ],
       "difficulty": 0.5,
       "generatorKey": "topic14-rate-sign-and-trend",
@@ -7708,9 +7725,7 @@
       "standards": [
         "math.standard.ccss.hsf-if-b-4"
       ],
-      "prerequisites": [
-        "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorKey": "topic14-polynomial-extrema-from-graph",
       "generatorReady": true,
@@ -7773,9 +7788,7 @@
         "math.standard.ccss.hsa-ced-a-1",
         "math.standard.ccss.hsa-apr-b-3"
       ],
-      "prerequisites": [
-        "math.precalc.skill.1.5.find-real-zeros-and-multiplicities-from-factored-form"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorKey": "topic15-polynomial-inequality-sign-chart",
       "generatorReady": true,
@@ -7798,9 +7811,7 @@
       "standards": [
         "math.standard.ccss.hsf-if-c-7c"
       ],
-      "prerequisites": [
-        "math.precalc.skill.1.4.determine-end-behavior-from-leading-term"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorKey": "topic16-equation-end-behavior",
       "generatorReady": true,
@@ -7835,9 +7846,7 @@
       "standards": [
         "math.standard.ccss.hsf-if-b-4"
       ],
-      "prerequisites": [
-        "math.precalc.skill.1.6.determine-polynomial-end-behavior-from-equations"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorKey": "topic16-limit-notation-end-behavior",
       "generatorReady": false,
@@ -7864,9 +7873,7 @@
         "math.standard.ccss.hsa-apr-d-6",
         "math.standard.ccss.hsf-if-c-7d"
       ],
-      "prerequisites": [
-        "math.precalc.skill.1.7.classify-rational-end-behavior-three-cases"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -7877,9 +7884,7 @@
       "standards": [
         "math.standard.ccss.hsf-if-c-7d"
       ],
-      "prerequisites": [
-        "math.precalc.skill.1.5.find-real-zeros-and-multiplicities-from-factored-form"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -7904,9 +7909,7 @@
       "standards": [
         "math.standard.ccss.hsf-if-c-7d"
       ],
-      "prerequisites": [
-        "math.precalc.skill.1.8.find-rational-function-zeros-with-domain-restrictions"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -7917,9 +7920,7 @@
       "standards": [
         "math.standard.ccss.hsf-if-c-7d"
       ],
-      "prerequisites": [
-        "math.precalc.skill.1.9.identify-vertical-asymptotes-by-factoring"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -7943,10 +7944,7 @@
         "math.standard.ccss.hsf-bf-b-5",
         "math.standard.ccss.hsf-bf-b-4"
       ],
-      "prerequisites": [
-        "math.precalc.skill.2.8.find-and-verify-inverse-functions",
-        "math.precalc.skill.2.9.evaluate-and-convert-logarithmic-expressions"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -7958,9 +7956,7 @@
         "math.standard.ccss.hsf-if-c-7e",
         "math.standard.ccss.hsf-if-b-4"
       ],
-      "prerequisites": [
-        "math.precalc.skill.2.10.identify-inverses-of-exponential-functions"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -7971,9 +7967,7 @@
       "standards": [
         "math.standard.ccss.hsf-bf-b-5"
       ],
-      "prerequisites": [
-        "math.precalc.skill.2.9.evaluate-and-convert-logarithmic-expressions"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -7985,9 +7979,7 @@
         "math.standard.ccss.hsf-bf-b-4a",
         "math.standard.ccss.hsf-bf-b-5"
       ],
-      "prerequisites": [
-        "math.precalc.skill.2.8.find-and-verify-inverse-functions"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -7999,9 +7991,7 @@
         "math.standard.ccss.hsf-le-a-4",
         "math.standard.ccss.hsf-bf-b-5"
       ],
-      "prerequisites": [
-        "math.precalc.skill.2.12.expand-and-condense-logarithmic-expressions"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -8012,9 +8002,7 @@
       "standards": [
         "math.standard.ccss.hss-id-b-6a"
       ],
-      "prerequisites": [
-        "math.precalc.skill.2.13.solve-exponential-and-logarithmic-equations"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -8026,9 +8014,7 @@
         "math.standard.ccss.hsf-bf-b-5",
         "math.standard.ccss.hss-id-b-6"
       ],
-      "prerequisites": [
-        "math.precalc.skill.2.9.evaluate-and-convert-logarithmic-expressions"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -8040,9 +8026,7 @@
         "math.standard.ccss.hsf-le-a-1",
         "math.standard.ccss.f-bf-a-2"
       ],
-      "prerequisites": [
-        "math.precalc.skill.2.1.construct-arithmetic-and-geometric-sequences"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -8054,9 +8038,7 @@
         "math.standard.ccss.hsf-if-c-7e",
         "math.standard.ccss.hsf-if-b-4"
       ],
-      "prerequisites": [
-        "math.precalc.skill.2.2.classify-sequences-as-arithmetic-or-geometric"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -8067,9 +8049,7 @@
       "standards": [
         "math.standard.ccss.hsa-sse-b-3c"
       ],
-      "prerequisites": [
-        "math.precalc.skill.2.3.analyze-exponential-function-growth-and-decay"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -8081,9 +8061,7 @@
         "math.standard.ccss.hsf-le-a-2",
         "math.standard.ccss.hsf-le-b-5"
       ],
-      "prerequisites": [
-        "math.precalc.skill.2.4.manipulate-exponential-expressions-into-standard-form"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -8094,9 +8072,7 @@
       "standards": [
         "math.standard.ccss.hss-id-b-6b"
       ],
-      "prerequisites": [
-        "math.precalc.skill.1.14.construct-regression-models-and-evaluate-appropriateness"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -8120,9 +8096,7 @@
         "math.standard.ccss.hsf-bf-b-4a",
         "math.standard.ccss.hsf-bf-b-4b"
       ],
-      "prerequisites": [
-        "math.precalc.skill.2.7.compute-and-analyze-function-compositions"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -8133,9 +8107,7 @@
       "standards": [
         "math.standard.ccss.hsf-bf-b-5"
       ],
-      "prerequisites": [
-        "math.precalc.skill.2.3.analyze-exponential-function-growth-and-decay"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -8158,10 +8130,7 @@
         "math.standard.ccss.f-tf-b-7",
         "math.standard.ccss.hsa-ced-a-1"
       ],
-      "prerequisites": [
-        "math.precalc.skill.3.3.find-exact-trigonometric-values-at-special-angles",
-        "math.precalc.skill.3.9.evaluate-inverse-trigonometric-functions"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -8172,9 +8141,7 @@
       "standards": [
         "math.standard.ccss.hsf-if-c-7e"
       ],
-      "prerequisites": [
-        "math.precalc.skill.3.10.solve-trigonometric-equations-on-specified-intervals"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -8186,9 +8153,7 @@
         "math.standard.ccss.f-tf-c-9",
         "math.standard.ccss.f-tf-c-8"
       ],
-      "prerequisites": [
-        "math.precalc.skill.3.2.evaluate-sine-cosine-and-tangent-using-the-unit-circle"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -8197,9 +8162,7 @@
       "nodeId": "math.precalc.skill.3.13.convert-between-polar-and-rectangular-coordinates",
       "blueprintId": "math.precalc.skill.3.13.convert-between-polar-and-rectangular-coordinates.blueprint",
       "standards": [],
-      "prerequisites": [
-        "math.precalc.skill.3.3.find-exact-trigonometric-values-at-special-angles"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -8208,9 +8171,7 @@
       "nodeId": "math.precalc.skill.3.14.classify-and-graph-polar-functions",
       "blueprintId": "math.precalc.skill.3.14.classify-and-graph-polar-functions.blueprint",
       "standards": [],
-      "prerequisites": [
-        "math.precalc.skill.3.13.convert-between-polar-and-rectangular-coordinates"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -8222,7 +8183,6 @@
         "math.standard.ccss.hsf-if-b-6"
       ],
       "prerequisites": [
-        "math.precalc.skill.3.14.classify-and-graph-polar-functions",
         "math.precalc.skill.1.2.compute-and-interpret-average-rate-of-change"
       ],
       "difficulty": 0.5,
@@ -8260,10 +8220,7 @@
       "standards": [
         "math.standard.ccss.hsf-if-c-7e"
       ],
-      "prerequisites": [
-        "math.precalc.skill.3.1.analyze-periodic-phenomena-and-periodic-functions",
-        "math.precalc.skill.3.3.find-exact-trigonometric-values-at-special-angles"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -8274,9 +8231,7 @@
       "standards": [
         "math.standard.ccss.hsf-if-b-4"
       ],
-      "prerequisites": [
-        "math.precalc.skill.3.4.graph-sine-and-cosine-parent-functions"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -8288,9 +8243,7 @@
         "math.standard.ccss.hsf-bf-b-3",
         "math.standard.ccss.hsf-if-c-7e"
       ],
-      "prerequisites": [
-        "math.precalc.skill.3.5.identify-sinusoidal-function-parameters"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -8301,9 +8254,7 @@
       "standards": [
         "math.standard.ccss.hsf-tf-b-5"
       ],
-      "prerequisites": [
-        "math.precalc.skill.3.6.write-and-graph-sinusoidal-function-transformations"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -8315,9 +8266,7 @@
         "math.standard.ccss.hsf-bf-b-3",
         "math.standard.ccss.hsf-if-c-7e"
       ],
-      "prerequisites": [
-        "math.precalc.skill.3.2.evaluate-sine-cosine-and-tangent-using-the-unit-circle"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -8329,9 +8278,7 @@
         "math.standard.ccss.hsf-tf-b-6",
         "math.standard.ccss.hsf-bf-b-4"
       ],
-      "prerequisites": [
-        "math.precalc.skill.2.8.find-and-verify-inverse-functions"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -8363,9 +8310,7 @@
         "math.standard.ccss.hsn-vm-c-10",
         "math.standard.ccss.hsn-vm-c-12"
       ],
-      "prerequisites": [
-        "math.precalc.skill.4.10.perform-matrix-operations"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -8378,10 +8323,7 @@
         "math.standard.ccss.g-co-a-2",
         "math.standard.ccss.hsn-vm-c-12"
       ],
-      "prerequisites": [
-        "math.precalc.skill.4.10.perform-matrix-operations",
-        "math.precalc.skill.4.8.perform-vector-operations"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -8408,9 +8350,7 @@
         "math.standard.ccss.hsn-vm-c-6",
         "math.standard.ccss.hsn-vm-c-11"
       ],
-      "prerequisites": [
-        "math.precalc.skill.4.10.perform-matrix-operations"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -8422,9 +8362,7 @@
         "math.standard.ccss.hsn-vm-a-3",
         "math.standard.ccss.hsf-if-b-4"
       ],
-      "prerequisites": [
-        "math.precalc.skill.4.1.represent-curves-using-parametric-functions"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -8437,7 +8375,6 @@
         "math.standard.ccss.hsn-vm-a-3"
       ],
       "prerequisites": [
-        "math.precalc.skill.4.1.represent-curves-using-parametric-functions",
         "math.precalc.skill.1.2.compute-and-interpret-average-rate-of-change"
       ],
       "difficulty": 0.5,
@@ -8448,10 +8385,7 @@
       "nodeId": "math.precalc.skill.4.4.parametrize-lines-and-circles",
       "blueprintId": "math.precalc.skill.4.4.parametrize-lines-and-circles.blueprint",
       "standards": [],
-      "prerequisites": [
-        "math.precalc.skill.4.1.represent-curves-using-parametric-functions",
-        "math.precalc.skill.3.3.find-exact-trigonometric-values-at-special-angles"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -8474,9 +8408,7 @@
       "standards": [
         "math.standard.ccss.a-rei-d-10"
       ],
-      "prerequisites": [
-        "math.precalc.skill.4.5.work-with-implicitly-defined-functions"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -8485,10 +8417,7 @@
       "nodeId": "math.precalc.skill.4.7.parametrize-implicitly-defined-conics",
       "blueprintId": "math.precalc.skill.4.7.parametrize-implicitly-defined-conics.blueprint",
       "standards": [],
-      "prerequisites": [
-        "math.precalc.skill.4.6.classify-and-analyze-conic-sections",
-        "math.precalc.skill.4.4.parametrize-lines-and-circles"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -8513,9 +8442,7 @@
         "math.standard.ccss.hsn-vm-a-3",
         "math.standard.ccss.hsn-vm-a-2"
       ],
-      "prerequisites": [
-        "math.precalc.skill.4.8.perform-vector-operations"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -9077,7 +9004,7 @@
         "standardsCovered": [
           "math.standard.ccss.hsf-if-b-6"
         ],
-        "prerequisitesMet": false,
+        "prerequisitesMet": true,
         "independentPracticeReady": true
       },
       {
@@ -9143,7 +9070,7 @@
           "math.standard.ccss.hsa-ced-a-1",
           "math.standard.ccss.hsa-apr-b-3"
         ],
-        "prerequisitesMet": false,
+        "prerequisitesMet": true,
         "independentPracticeReady": true
       },
       {
@@ -9165,7 +9092,7 @@
           "math.standard.ccss.hsa-apr-d-6",
           "math.standard.ccss.hsf-if-c-7d"
         ],
-        "prerequisitesMet": false,
+        "prerequisitesMet": true,
         "independentPracticeReady": false
       },
       {
@@ -9175,7 +9102,7 @@
         "standardsCovered": [
           "math.standard.ccss.hsf-if-c-7d"
         ],
-        "prerequisitesMet": false,
+        "prerequisitesMet": true,
         "independentPracticeReady": false
       },
       {
@@ -9196,7 +9123,7 @@
         "standardsCovered": [
           "math.standard.ccss.hsf-if-c-7d"
         ],
-        "prerequisitesMet": false,
+        "prerequisitesMet": true,
         "independentPracticeReady": false
       },
       {
@@ -9206,7 +9133,7 @@
         "standardsCovered": [
           "math.standard.ccss.hsf-if-c-7d"
         ],
-        "prerequisitesMet": false,
+        "prerequisitesMet": true,
         "independentPracticeReady": false
       },
       {
@@ -9216,7 +9143,7 @@
         "standardsCovered": [
           "math.standard.ccss.hsf-if-c-7d"
         ],
-        "prerequisitesMet": false,
+        "prerequisitesMet": true,
         "independentPracticeReady": false
       },
       {
@@ -9237,7 +9164,7 @@
           "math.standard.ccss.hsa-apr-d-6",
           "math.standard.ccss.f-if-c-8"
         ],
-        "prerequisitesMet": false,
+        "prerequisitesMet": true,
         "independentPracticeReady": false
       },
       {
@@ -9268,7 +9195,7 @@
           "math.standard.ccss.hsf-bf-b-3",
           "math.standard.ccss.hsf-if-b-5"
         ],
-        "prerequisitesMet": false,
+        "prerequisitesMet": true,
         "independentPracticeReady": false
       },
       {
@@ -9278,7 +9205,7 @@
         "standardsCovered": [
           "math.standard.ccss.hss-id-b-6a"
         ],
-        "prerequisitesMet": false,
+        "prerequisitesMet": true,
         "independentPracticeReady": false
       },
       {
@@ -9298,7 +9225,7 @@
         "standardsCovered": [
           "math.standard.ccss.hss-id-b-6a"
         ],
-        "prerequisitesMet": false,
+        "prerequisitesMet": true,
         "independentPracticeReady": false
       },
       {
@@ -9320,7 +9247,7 @@
           "math.standard.ccss.hsf-le-a-1",
           "math.standard.ccss.f-bf-a-2"
         ],
-        "prerequisitesMet": false,
+        "prerequisitesMet": true,
         "independentPracticeReady": false
       },
       {
@@ -9331,7 +9258,7 @@
           "math.standard.ccss.hsf-if-c-7e",
           "math.standard.ccss.hsf-if-b-4"
         ],
-        "prerequisitesMet": false,
+        "prerequisitesMet": true,
         "independentPracticeReady": false
       },
       {
@@ -9341,7 +9268,7 @@
         "standardsCovered": [
           "math.standard.ccss.hsa-sse-b-3c"
         ],
-        "prerequisitesMet": false,
+        "prerequisitesMet": true,
         "independentPracticeReady": false
       },
       {
@@ -9352,7 +9279,7 @@
           "math.standard.ccss.hsf-le-a-2",
           "math.standard.ccss.hsf-le-b-5"
         ],
-        "prerequisitesMet": false,
+        "prerequisitesMet": true,
         "independentPracticeReady": false
       },
       {
@@ -9362,7 +9289,7 @@
         "standardsCovered": [
           "math.standard.ccss.hss-id-b-6b"
         ],
-        "prerequisitesMet": false,
+        "prerequisitesMet": true,
         "independentPracticeReady": false
       },
       {
@@ -9384,7 +9311,7 @@
           "math.standard.ccss.hsf-bf-b-4a",
           "math.standard.ccss.hsf-bf-b-4b"
         ],
-        "prerequisitesMet": false,
+        "prerequisitesMet": true,
         "independentPracticeReady": false
       },
       {
@@ -9394,7 +9321,7 @@
         "standardsCovered": [
           "math.standard.ccss.hsf-bf-b-5"
         ],
-        "prerequisitesMet": false,
+        "prerequisitesMet": true,
         "independentPracticeReady": false
       },
       {
@@ -9405,7 +9332,7 @@
           "math.standard.ccss.hsf-bf-b-5",
           "math.standard.ccss.hsf-bf-b-4"
         ],
-        "prerequisitesMet": false,
+        "prerequisitesMet": true,
         "independentPracticeReady": false
       },
       {
@@ -9416,7 +9343,7 @@
           "math.standard.ccss.hsf-if-c-7e",
           "math.standard.ccss.hsf-if-b-4"
         ],
-        "prerequisitesMet": false,
+        "prerequisitesMet": true,
         "independentPracticeReady": false
       },
       {
@@ -9426,7 +9353,7 @@
         "standardsCovered": [
           "math.standard.ccss.hsf-bf-b-5"
         ],
-        "prerequisitesMet": false,
+        "prerequisitesMet": true,
         "independentPracticeReady": false
       },
       {
@@ -9437,7 +9364,7 @@
           "math.standard.ccss.hsf-le-a-4",
           "math.standard.ccss.hsf-bf-b-5"
         ],
-        "prerequisitesMet": false,
+        "prerequisitesMet": true,
         "independentPracticeReady": false
       },
       {
@@ -9448,7 +9375,7 @@
           "math.standard.ccss.hsf-bf-b-4a",
           "math.standard.ccss.hsf-bf-b-5"
         ],
-        "prerequisitesMet": false,
+        "prerequisitesMet": true,
         "independentPracticeReady": false
       },
       {
@@ -9458,7 +9385,7 @@
         "standardsCovered": [
           "math.standard.ccss.hss-id-b-6a"
         ],
-        "prerequisitesMet": false,
+        "prerequisitesMet": true,
         "independentPracticeReady": false
       },
       {
@@ -9469,7 +9396,7 @@
           "math.standard.ccss.hsf-bf-b-5",
           "math.standard.ccss.hss-id-b-6"
         ],
-        "prerequisitesMet": false,
+        "prerequisitesMet": true,
         "independentPracticeReady": false
       },
       {
@@ -9500,7 +9427,7 @@
           "math.standard.ccss.hsf-tf-a-3",
           "math.standard.ccss.hsf-tf-a-2"
         ],
-        "prerequisitesMet": true,
+        "prerequisitesMet": false,
         "independentPracticeReady": false
       },
       {
@@ -9621,7 +9548,7 @@
         "standardsCovered": [
           "math.standard.ccss.hsf-if-b-6"
         ],
-        "prerequisitesMet": true,
+        "prerequisitesMet": false,
         "independentPracticeReady": false
       },
       {
@@ -9640,7 +9567,7 @@
           "math.standard.ccss.hsn-vm-a-3",
           "math.standard.ccss.hsf-if-b-4"
         ],
-        "prerequisitesMet": false,
+        "prerequisitesMet": true,
         "independentPracticeReady": false
       },
       {
@@ -9659,7 +9586,7 @@
         "title": "Parametrize lines and circles",
         "kind": "skill",
         "standardsCovered": [],
-        "prerequisitesMet": false,
+        "prerequisitesMet": true,
         "independentPracticeReady": false
       },
       {
@@ -9680,7 +9607,7 @@
         "standardsCovered": [
           "math.standard.ccss.a-rei-d-10"
         ],
-        "prerequisitesMet": false,
+        "prerequisitesMet": true,
         "independentPracticeReady": false
       },
       {
@@ -9688,7 +9615,7 @@
         "title": "Parametrize implicitly defined conics using trigonometric functions",
         "kind": "skill",
         "standardsCovered": [],
-        "prerequisitesMet": false,
+        "prerequisitesMet": true,
         "independentPracticeReady": false
       },
       {
@@ -9711,7 +9638,7 @@
           "math.standard.ccss.hsn-vm-a-3",
           "math.standard.ccss.hsn-vm-a-2"
         ],
-        "prerequisitesMet": false,
+        "prerequisitesMet": true,
         "independentPracticeReady": false
       },
       {
@@ -9732,7 +9659,7 @@
           "math.standard.ccss.hsn-vm-c-10",
           "math.standard.ccss.hsn-vm-c-12"
         ],
-        "prerequisitesMet": false,
+        "prerequisitesMet": true,
         "independentPracticeReady": false
       },
       {
@@ -9744,7 +9671,7 @@
           "math.standard.ccss.g-co-a-2",
           "math.standard.ccss.hsn-vm-c-12"
         ],
-        "prerequisitesMet": false,
+        "prerequisitesMet": true,
         "independentPracticeReady": false
       },
       {
@@ -9767,7 +9694,7 @@
           "math.standard.ccss.hsn-vm-c-6",
           "math.standard.ccss.hsn-vm-c-11"
         ],
-        "prerequisitesMet": false,
+        "prerequisitesMet": true,
         "independentPracticeReady": false
       },
       {
@@ -9866,7 +9793,7 @@
         "standardsCovered": [
           "math.standard.ccss.hsf-if-b-4"
         ],
-        "prerequisitesMet": false,
+        "prerequisitesMet": true,
         "independentPracticeReady": true
       },
       {
@@ -9917,7 +9844,7 @@
         "standardsCovered": [
           "math.standard.ccss.hsf-if-c-7c"
         ],
-        "prerequisitesMet": false,
+        "prerequisitesMet": true,
         "independentPracticeReady": true
       },
       {
@@ -9927,7 +9854,7 @@
         "standardsCovered": [
           "math.standard.ccss.hsf-if-b-4"
         ],
-        "prerequisitesMet": false,
+        "prerequisitesMet": true,
         "independentPracticeReady": false
       },
       {

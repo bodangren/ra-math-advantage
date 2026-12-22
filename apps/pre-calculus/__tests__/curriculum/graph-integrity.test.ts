@@ -50,16 +50,20 @@ describe('canonical course graph', () => {
     const ids = new Set(nodes.map((n: any) => n.id));
     for (const edge of graph.edges) { expect(ids.has(edge.sourceId)).toBe(true); expect(ids.has(edge.targetId)).toBe(true); }
   });
-  it('keeps reviewed prerequisite relationships acyclic', () => {
+  it('keeps both reviewed and draft prerequisite relationships acyclic', () => {
     const edges = read('edges').edges.filter((edge: any) => edge.type === 'prerequisite_for');
-    expect(edges.length).toBeGreaterThan(2);
+    expect(edges.filter((edge: any) => edge.reviewStatus === 'reviewed')).toHaveLength(9);
+    expect(edges.filter((edge: any) => edge.reviewStatus === 'draft').map((edge: any) => edge.targetId).sort()).toEqual([
+      'math.precalc.skill.1.4.describe-rate-of-change-behavior-on-intervals',
+      'math.precalc.skill.1.7.classify-rational-end-behavior-three-cases',
+    ]);
     const visited = new Set<string>(), active = new Set<string>();
     const visit = (id: string) => {
       expect(active.has(id), `Prerequisite cycle at ${id}`).toBe(false);
       if (visited.has(id)) return;
       active.add(id);
       for (const edge of edges.filter((edge: any) => edge.sourceId === id)) {
-        expect(edge.reviewStatus).toBe('reviewed'); visit(edge.targetId);
+        expect(['draft', 'reviewed']).toContain(edge.reviewStatus); visit(edge.targetId);
       }
       active.delete(id); visited.add(id);
     };

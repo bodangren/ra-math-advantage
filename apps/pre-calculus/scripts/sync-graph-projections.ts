@@ -15,6 +15,13 @@ const nodes = read("nodes").nodes,
 const activities = projectActivityMap(nodes, edges, blueprints),
   inputs = projectSrsInputs(nodes, edges, blueprints);
 const activityMap = read("projection/practice-v1-activity-map");
+// Keep the teacher preview in step with the same authoring graph as the review inputs.
+const required = new Set(
+  inputs.filter((entry) => entry.prerequisites.length).map((entry) => entry.nodeId),
+);
+for (const skill of activityMap.teacherEvidence.skills) {
+  skill.prerequisitesMet = !required.has(skill.nodeId);
+}
 write("projection/practice-v1-activity-map", { ...activityMap, activities, srsInputs: inputs });
 write("projection/srs-input", { ...read("projection/srs-input"), inputs });
 for (const name of ["edges", "standard-edges", "draft-nodes"]) {

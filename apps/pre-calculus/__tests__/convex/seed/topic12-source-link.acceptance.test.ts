@@ -334,14 +334,12 @@ describe("Passwater Topic 1.2 authored examples", () => {
       ),
     ).toHaveLength(1);
 
-    const prerequisites = rootEdges.filter(
+    const rateSupport = rootEdges.filter(
       (edge) =>
-        edge.type === "prerequisite_for" &&
-        edge.sourceId === skillIds[0] &&
-        edge.targetId === skillIds[1],
+        edge.type === "supports" && edge.sourceId === skillIds[0] && edge.targetId === skillIds[1],
     );
-    expect(prerequisites).toHaveLength(1);
-    expect(prerequisites[0]).toMatchObject({ confidence: "high", reviewStatus: "reviewed" });
+    expect(rateSupport).toHaveLength(1);
+    expect(rateSupport[0]).toMatchObject({ confidence: "high", reviewStatus: "draft" });
     const leastPrerequisites = rootEdges.filter(
       (edge) =>
         edge.type === "prerequisite_for" &&
@@ -574,7 +572,7 @@ describe("Passwater Topic 1.2 authored examples", () => {
       generatorKey: "topic12-table-average-rate-choice",
       generatorReady: true,
       blueprintId: "math.precalc.skill.1.2.compare-rates-of-change-across-intervals.blueprint",
-      prerequisites: ["math.precalc.skill.1.2.compute-and-interpret-average-rate-of-change"],
+      prerequisites: [],
     });
     expect(actualStandaloneSrs).toHaveLength(1);
     const standaloneCore = actualStandaloneSrs[0]!;

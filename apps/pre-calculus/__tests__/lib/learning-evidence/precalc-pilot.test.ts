@@ -144,7 +144,7 @@ describe("AP Precalculus learning-evidence.v1 pilot runtime", () => {
       sourceRefs: ["apps/pre-calculus/curriculum/APPC  Unit 1 Passwater.pdf#page=14"],
       reviewStatus: "reviewed",
       rationale:
-        "Comparing local direction and steepness is a prerequisite for identifying the least local rate at a labeled point.",
+        "Finding the least local rate from the labeled graph requires comparing the signs and steepness of the local rates before selecting the minimum.",
       metadata: { course: "precalc", unit: "1", lesson: "2" },
     });
     expect(PRECALCULUS_PHYSICAL_CONTEXT_WORKED_ACTIVITY_ID).toBe(

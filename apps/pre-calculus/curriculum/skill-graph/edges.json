@@ -6,7 +6,7 @@
     "pilotEdgesPreserved": 0,
     "standardEdgesMerged": 404,
     "suggestedEdges": 375,
-    "totalEdges": 1014,
+    "totalEdges": 1027,
     "totalNodes": 446,
     "normalizedWeights": 404
   },
@@ -9006,7 +9006,7 @@
     },
     {
       "id": "math.precalc.edge.0388",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.1.2.compute-and-interpret-average-rate-of-change",
       "targetId": "math.precalc.skill.1.2.compare-rates-of-change-across-intervals",
       "weight": 1,
@@ -9014,8 +9014,8 @@
       "sourceRefs": [
         "apps/pre-calculus/curriculum/APPC  Unit 1 Passwater.pdf#page=15"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Average rate calculation is a prerequisite for comparing interval rates.",
+      "reviewStatus": "draft",
+      "rationale": "Calculate interval rates when the comparison requires deriving them. Comparing rates supplied in a table does not require calculating them again.",
       "metadata": {
         "course": "precalc",
         "unit": "1",
@@ -9033,7 +9033,7 @@
         "apps/pre-calculus/curriculum/APPC  Unit 1 Passwater.pdf#page=14"
       ],
       "reviewStatus": "reviewed",
-      "rationale": "Comparing local direction and steepness is a prerequisite for identifying the least local rate at a labeled point.",
+      "rationale": "Finding the least local rate from the labeled graph requires comparing the signs and steepness of the local rates before selecting the minimum.",
       "metadata": {
         "course": "precalc",
         "unit": "1",
@@ -15318,14 +15318,14 @@
         "apps/pre-calculus/curriculum/modules/unit-01-polynomial-rational/lesson-1-4/lesson.md (1-4, Example 4)"
       ],
       "reviewStatus": "reviewed",
-      "rationale": "The leading term and its degree determine polynomial end behavior.",
+      "rationale": "For the stated method, the parity of the degree and the sign of the leading coefficient determine both ends of the polynomial. The source skill supplies those two inputs.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.002",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.1.4.determine-end-behavior-from-leading-term",
       "targetId": "math.precalc.skill.1.6.determine-polynomial-end-behavior-from-equations",
       "weight": 1,
@@ -15333,15 +15333,15 @@
       "sourceRefs": [
         "apps/pre-calculus/curriculum/APPC  Unit 1 Passwater.pdf#page=78"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Equation end behavior uses degree parity and the leading coefficient.",
+      "reviewStatus": "draft",
+      "rationale": "Both nodes use the leading term. Merge if their tasks are identical. Otherwise require degree and leading coefficient directly on the equation path.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.003",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.1.6.determine-polynomial-end-behavior-from-equations",
       "targetId": "math.precalc.skill.1.6.write-polynomial-end-behavior-in-limit-notation",
       "weight": 1,
@@ -15349,15 +15349,15 @@
       "sourceRefs": [
         "apps/pre-calculus/curriculum/APPC  Unit 1 Passwater.pdf#page=79"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Limit notation expresses the previously determined end behavior.",
+      "reviewStatus": "draft",
+      "rationale": "Write limit notation for the end behavior already shown by a graph or equation. Keep interpretation of end behavior as support across both representations.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.004",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs",
       "targetId": "math.precalc.skill.1.4.identify-relative-and-absolute-extrema-from-graphs",
       "weight": 1,
@@ -15365,15 +15365,15 @@
       "sourceRefs": [
         "apps/pre-calculus/curriculum/modules/unit-01-polynomial-rational/lesson-1-4/lesson.md (1-4, Example 2)"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Extrema require identifying changes between increasing and decreasing behavior.",
+      "reviewStatus": "draft",
+      "rationale": "Use changes in increasing and decreasing behavior to explain relative extrema. Read absolute extrema and endpoints directly when the graph provides them.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.005",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.1.3.determine-concavity-from-rate-of-change",
       "targetId": "math.precalc.skill.1.4.describe-rate-of-change-behavior-on-intervals",
       "weight": 1,
@@ -15381,15 +15381,15 @@
       "sourceRefs": [
         "apps/pre-calculus/curriculum/modules/unit-01-polynomial-rational/lesson-1-4/lesson.md (1-4, Example 3)"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Rate trend descriptions require concavity and the sign of change.",
+      "reviewStatus": "draft",
+      "rationale": "Use concavity to connect statements about changing rate. The direction and sign of a rate can be read without first classifying concavity.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.006",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.1.5.find-real-zeros-and-multiplicities-from-factored-form",
       "targetId": "math.precalc.skill.1.5.solve-polynomial-inequalities-using-sign-charts",
       "weight": 1,
@@ -15397,8 +15397,8 @@
       "sourceRefs": [
         "apps/pre-calculus/curriculum/modules/unit-01-polynomial-rational/lesson-1-5/lesson.md (1-5, Example 3)"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "A sign chart requires real zeros and their multiplicities.",
+      "reviewStatus": "draft",
+      "rationale": "Find zeros as sign-chart boundaries. Multiplicity can predict sign changes, and a test value provides an alternate method.",
       "metadata": {
         "course": "precalc"
       }
@@ -15414,7 +15414,7 @@
         "apps/pre-calculus/curriculum/modules/unit-01-polynomial-rational/lesson-1-5/lesson.md (1-5, Example 2)"
       ],
       "reviewStatus": "reviewed",
-      "rationale": "A least-degree count requires the conjugate partner of every nonreal zero.",
+      "rationale": "Counting the least possible degree of the stated real-coefficient polynomial requires including any unlisted conjugate of a given nonreal zero. This is the required part of the conjugate skill.",
       "metadata": {
         "course": "precalc"
       }
@@ -15430,15 +15430,15 @@
         "apps/pre-calculus/curriculum/unit-1-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-1.md"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Rational end behavior compares numerator and denominator degrees.",
+      "reviewStatus": "draft",
+      "rationale": "Classifying by the three degree cases requires identifying both degrees. Finding the horizontal limit in the equal-degree case also requires both leading coefficients. These determinations match the earlier skill.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.009",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.1.7.classify-rational-end-behavior-three-cases",
       "targetId": "math.precalc.skill.1.7.find-slant-asymptotes-by-long-division",
       "weight": 1,
@@ -15447,15 +15447,15 @@
         "apps/pre-calculus/curriculum/unit-1-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-1.md"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "The degree difference identifies when polynomial division gives a slant asymptote.",
+      "reviewStatus": "draft",
+      "rationale": "Check the degree condition when deciding which asymptote occurs. Require polynomial division when the task asks for the quotient. A task that already states there is a slant asymptote skips classification.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.010",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.1.5.find-real-zeros-and-multiplicities-from-factored-form",
       "targetId": "math.precalc.skill.1.8.find-rational-function-zeros-with-domain-restrictions",
       "weight": 1,
@@ -15464,8 +15464,8 @@
         "apps/pre-calculus/curriculum/unit-1-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-1.md"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Rational zeros require factoring and finding numerator zeros.",
+      "reviewStatus": "draft",
+      "rationale": "Find numerator zeros and check the original denominator. Omit the requirement to find multiplicities unless the task uses them.",
       "metadata": {
         "course": "precalc"
       }
@@ -15482,14 +15482,14 @@
         "apps/pre-calculus/curriculum/source/passwater/unit-1.md"
       ],
       "reviewStatus": "reviewed",
-      "rationale": "Rational sign charts require zeros and excluded denominator values.",
+      "rationale": "The sign-chart method needs the real zeros and the excluded denominator values to partition the domain. The source distinguishes an actual zero from an excluded value so that a canceled factor is not included as a solution.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.012",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.1.8.find-rational-function-zeros-with-domain-restrictions",
       "targetId": "math.precalc.skill.1.9.identify-vertical-asymptotes-by-factoring",
       "weight": 1,
@@ -15498,15 +15498,15 @@
         "apps/pre-calculus/curriculum/unit-1-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-1.md"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Factoring with domain restrictions distinguishes zeros from poles.",
+      "reviewStatus": "draft",
+      "rationale": "Use factoring and cancellation directly to identify vertical asymptotes. Finding the zeros of the rational function can help compare numerator and denominator behavior.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.013",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.1.9.identify-vertical-asymptotes-by-factoring",
       "targetId": "math.precalc.skill.1.9.write-one-sided-limit-statements-at-vertical-asymptotes",
       "weight": 1,
@@ -15515,15 +15515,15 @@
         "apps/pre-calculus/curriculum/unit-1-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-1.md"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "A one-sided limit is evaluated at an identified vertical asymptote.",
+      "reviewStatus": "draft",
+      "rationale": "Identify where the vertical asymptote occurs. A supplied graph supports this without first factoring an equation.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.014",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.1.9.identify-vertical-asymptotes-by-factoring",
       "targetId": "math.precalc.skill.1.10.distinguish-holes-from-vertical-asymptotes",
       "weight": 1,
@@ -15532,8 +15532,8 @@
         "apps/pre-calculus/curriculum/unit-1-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-1.md"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "A hole must be distinguished from an uncanceled denominator zero.",
+      "reviewStatus": "draft",
+      "rationale": "Use cancellation and the original domain to distinguish removable and nonremovable discontinuities. The classification can be done together.",
       "metadata": {
         "course": "precalc"
       }
@@ -15550,14 +15550,14 @@
         "apps/pre-calculus/curriculum/source/passwater/unit-1.md"
       ],
       "reviewStatus": "reviewed",
-      "rationale": "Constructing discontinuities requires selecting canceled and uncanceled factors.",
+      "rationale": "Constructing the requested discontinuities requires deciding which denominator factors should cancel fully and which must remain. That is the distinction the source teaches.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.016",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.1.10.distinguish-holes-from-vertical-asymptotes",
       "targetId": "math.precalc.skill.1.11.convert-between-equivalent-representations-of-rational-functions",
       "weight": 1,
@@ -15566,15 +15566,15 @@
         "apps/pre-calculus/curriculum/unit-1-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-1.md"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Equivalent rational expressions retain original domain exclusions.",
+      "reviewStatus": "draft",
+      "rationale": "Preserve exclusions when simplifying equivalent expressions. Make identifying a hole a requirement only when the task asks for the associated graph feature.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.017",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.1.12.apply-function-transformations-to-polynomial-functions",
       "targetId": "math.precalc.skill.1.12.determine-domain-and-range-under-transformations",
       "weight": 1,
@@ -15583,15 +15583,15 @@
         "apps/pre-calculus/curriculum/unit-1-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-1.md"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Domain and range changes follow from the input and output transformations.",
+      "reviewStatus": "draft",
+      "rationale": "Apply the specific input or output transformation to the original domain or range. Allow graph reading when the transformed graph is supplied.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.018",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.1.2.compute-and-interpret-average-rate-of-change",
       "targetId": "math.precalc.skill.1.13.select-function-models-using-successive-differences",
       "weight": 1,
@@ -15600,15 +15600,15 @@
         "apps/pre-calculus/curriculum/unit-1-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-1.md"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Model selection from unequal inputs requires average rates, not raw differences.",
+      "reviewStatus": "draft",
+      "rationale": "Use average rates when unequally spaced data require normalization. Use successive differences directly for equally spaced inputs.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.019",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.1.13.select-function-models-using-successive-differences",
       "targetId": "math.precalc.skill.1.14.construct-regression-models-and-evaluate-appropriateness",
       "weight": 1,
@@ -15617,15 +15617,15 @@
         "apps/pre-calculus/curriculum/unit-1-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-1.md"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Regression requires selecting and checking a candidate model family.",
+      "reviewStatus": "draft",
+      "rationale": "Model selection by differences supports choosing a family. Regression can be fitted when the family is already specified.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.020",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.1.13.distinguish-interpolation-from-extrapolation",
       "targetId": "math.precalc.skill.1.14.construct-regression-models-and-evaluate-appropriateness",
       "weight": 1,
@@ -15634,15 +15634,15 @@
         "apps/pre-calculus/curriculum/unit-1-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-1.md"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Model application requires distinguishing in-range and out-of-range predictions.",
+      "reviewStatus": "draft",
+      "rationale": "Use interpolation and extrapolation to judge use of the fitted model. Fitting and evaluating within the observed domain can proceed independently.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.021",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.2.1.construct-arithmetic-and-geometric-sequences",
       "targetId": "math.precalc.skill.2.2.classify-sequences-as-arithmetic-or-geometric",
       "weight": 1,
@@ -15651,15 +15651,15 @@
         "apps/pre-calculus/curriculum/unit-2-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-2.md"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Sequence classification requires constant differences and constant ratios.",
+      "reviewStatus": "draft",
+      "rationale": "Use constant differences or ratios to classify supplied terms. Constructing a sequence gives related practice.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.022",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.2.2.classify-sequences-as-arithmetic-or-geometric",
       "targetId": "math.precalc.skill.2.3.analyze-exponential-function-growth-and-decay",
       "weight": 1,
@@ -15668,15 +15668,15 @@
         "apps/pre-calculus/curriculum/unit-2-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-2.md"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Exponential analysis uses a constant multiplicative factor.",
+      "reviewStatus": "draft",
+      "rationale": "Use the constant multiplicative factor for exponential growth and decay. Classification of arithmetic sequences serves a separate objective.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.023",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.2.3.analyze-exponential-function-growth-and-decay",
       "targetId": "math.precalc.skill.2.4.manipulate-exponential-expressions-into-standard-form",
       "weight": 1,
@@ -15685,15 +15685,15 @@
         "apps/pre-calculus/curriculum/unit-2-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-2.md"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Equivalent exponential forms must preserve the base and growth factor.",
+      "reviewStatus": "draft",
+      "rationale": "Growth and decay interpretation helps explain the result. Rewriting the expression uses exponent rules.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.024",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.2.4.manipulate-exponential-expressions-into-standard-form",
       "targetId": "math.precalc.skill.2.5.model-with-exponential-functions-and-handle-hidden-proportionality",
       "weight": 1,
@@ -15702,15 +15702,15 @@
         "apps/pre-calculus/curriculum/unit-2-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-2.md"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Exponential models require converting interval factors to a common time unit.",
+      "reviewStatus": "draft",
+      "rationale": "Normalize the factor when a model changes the time unit. A model with the factor already given can be written directly.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.025",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.1.14.construct-regression-models-and-evaluate-appropriateness",
       "targetId": "math.precalc.skill.2.6.validate-function-models-with-residual-analysis",
       "weight": 1,
@@ -15719,15 +15719,15 @@
         "apps/pre-calculus/curriculum/unit-2-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-2.md"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Residual validation compares observations with fitted predictions.",
+      "reviewStatus": "draft",
+      "rationale": "Compare observed and predicted values when analyzing residuals. A supplied residual plot does not require building the regression.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.026",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.2.7.compute-and-analyze-function-compositions",
       "targetId": "math.precalc.skill.2.8.find-and-verify-inverse-functions",
       "weight": 1,
@@ -15736,15 +15736,15 @@
         "apps/pre-calculus/curriculum/unit-2-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-2.md"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Inverse verification uses compositions in both orders.",
+      "reviewStatus": "draft",
+      "rationale": "Require composition for analytical verification of an inverse. A reflected graph or reversal of inputs and outputs gives an alternate route to finding it.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.027",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.2.3.analyze-exponential-function-growth-and-decay",
       "targetId": "math.precalc.skill.2.9.evaluate-and-convert-logarithmic-expressions",
       "weight": 1,
@@ -15753,15 +15753,15 @@
         "apps/pre-calculus/curriculum/unit-2-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-2.md"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "A logarithm is the exponent in an equivalent exponential equation.",
+      "reviewStatus": "draft",
+      "rationale": "Use equivalent exponential and logarithmic forms. Full exponential growth and end behavior can provide context.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.028",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.2.8.find-and-verify-inverse-functions",
       "targetId": "math.precalc.skill.2.10.identify-inverses-of-exponential-functions",
       "weight": 1,
@@ -15770,15 +15770,15 @@
         "apps/pre-calculus/curriculum/unit-2-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-2.md"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "The inverse of an exponential reverses input and output on appropriate domains.",
+      "reviewStatus": "draft",
+      "rationale": "Use reversal of inputs and outputs for the table and graph tasks. General verification by composition is a separate operation.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.029",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.2.9.evaluate-and-convert-logarithmic-expressions",
       "targetId": "math.precalc.skill.2.10.identify-inverses-of-exponential-functions",
       "weight": 1,
@@ -15787,15 +15787,15 @@
         "apps/pre-calculus/curriculum/unit-2-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-2.md"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Logarithmic notation expresses the inverse exponential relationship.",
+      "reviewStatus": "draft",
+      "rationale": "Use log notation for tasks that explicitly represent the exponential inverse in logarithmic form. Swapping table entries is a separate route.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.030",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.2.10.identify-inverses-of-exponential-functions",
       "targetId": "math.precalc.skill.2.11.analyze-logarithmic-function-properties",
       "weight": 1,
@@ -15804,15 +15804,15 @@
         "apps/pre-calculus/curriculum/unit-2-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-2.md"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Logarithmic graphs inherit inverse domain and range restrictions.",
+      "reviewStatus": "draft",
+      "rationale": "Use domain and range reversal on the inverse-based explanation. A supplied logarithmic graph can be analyzed directly.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.031",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.2.9.evaluate-and-convert-logarithmic-expressions",
       "targetId": "math.precalc.skill.2.12.expand-and-condense-logarithmic-expressions",
       "weight": 1,
@@ -15821,15 +15821,15 @@
         "apps/pre-calculus/curriculum/unit-2-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-2.md"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Logarithm laws require positive arguments and a valid base.",
+      "reviewStatus": "draft",
+      "rationale": "Equivalent forms help justify the logarithm laws. A simplification task can apply the laws directly without separately converting the expression.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.032",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.2.12.expand-and-condense-logarithmic-expressions",
       "targetId": "math.precalc.skill.2.13.solve-exponential-and-logarithmic-equations",
       "weight": 1,
@@ -15838,15 +15838,15 @@
         "apps/pre-calculus/curriculum/unit-2-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-2.md"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Equation solving uses logarithm laws while retaining domain restrictions.",
+      "reviewStatus": "draft",
+      "rationale": "Require logarithm laws for equations that actually combine or expand logs. Form conversion or graphing is sufficient for other equations.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.033",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.2.8.find-and-verify-inverse-functions",
       "targetId": "math.precalc.skill.2.13.find-inverses-of-exponential-and-logarithmic-functions",
       "weight": 1,
@@ -15855,15 +15855,15 @@
         "apps/pre-calculus/curriculum/unit-2-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-2.md"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Finding inverse formulas requires reversing and verifying the mapping.",
+      "reviewStatus": "draft",
+      "rationale": "Require the algebraic reversal of inputs and outputs where the task finds an inverse formula. Composition applies when the task asks for verification.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.034",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.2.13.solve-exponential-and-logarithmic-equations",
       "targetId": "math.precalc.skill.2.14.construct-logarithmic-models-from-data",
       "weight": 1,
@@ -15872,15 +15872,15 @@
         "apps/pre-calculus/curriculum/unit-2-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-2.md"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Logarithmic model coefficients are found by solving equations from data.",
+      "reviewStatus": "draft",
+      "rationale": "Solve for parameters on the two-point modeling path. Use regression output when the task supplies the fit or asks a tool to compute it.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.035",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.2.9.evaluate-and-convert-logarithmic-expressions",
       "targetId": "math.precalc.skill.2.15.use-semi-log-plots-to-linearize-exponential-data",
       "weight": 1,
@@ -15889,15 +15889,15 @@
         "apps/pre-calculus/curriculum/unit-2-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-2.md"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Semi-log plots require interpreting logarithmic output coordinates.",
+      "reviewStatus": "draft",
+      "rationale": "Interpret logarithmic coordinates or obtain the transformed coordinates. A supplied semi-log plot can be interpreted without evaluating every logarithm.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.036",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.3.1.analyze-periodic-phenomena-and-periodic-functions",
       "targetId": "math.precalc.skill.3.4.graph-sine-and-cosine-parent-functions",
       "weight": 1,
@@ -15906,8 +15906,8 @@
         "apps/pre-calculus/curriculum/unit-3-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-3.md"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Sine and cosine graphs require period and repeating behavior.",
+      "reviewStatus": "draft",
+      "rationale": "Use the definition of period for the feature-analysis task. Evaluating an arbitrary periodic function is a separate operation.",
       "metadata": {
         "course": "precalc"
       }
@@ -15924,14 +15924,14 @@
         "apps/pre-calculus/curriculum/source/passwater/unit-3.md"
       ],
       "reviewStatus": "reviewed",
-      "rationale": "Special-angle values follow from unit-circle coordinates.",
+      "rationale": "The target uses known special-triangle lengths and quadrant signs. The unit-circle definition is necessary to translate the signed coordinates into sine, cosine, and tangent values for the angle.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.038",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.3.3.find-exact-trigonometric-values-at-special-angles",
       "targetId": "math.precalc.skill.3.4.graph-sine-and-cosine-parent-functions",
       "weight": 1,
@@ -15940,15 +15940,15 @@
         "apps/pre-calculus/curriculum/unit-3-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-3.md"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Parent sine and cosine graphs use exact values at key angles.",
+      "reviewStatus": "draft",
+      "rationale": "Use exact values for constructing key points when required. Read features directly when the parent graph is supplied.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.039",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.3.4.graph-sine-and-cosine-parent-functions",
       "targetId": "math.precalc.skill.3.5.identify-sinusoidal-function-parameters",
       "weight": 1,
@@ -15957,15 +15957,15 @@
         "apps/pre-calculus/curriculum/unit-3-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-3.md"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Amplitude, period, and midline are measured from the parent-wave structure.",
+      "reviewStatus": "draft",
+      "rationale": "Read amplitude, period, and midline from a graph. Constructing both parent graphs is a separate skill.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.040",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.3.5.identify-sinusoidal-function-parameters",
       "targetId": "math.precalc.skill.3.6.write-and-graph-sinusoidal-function-transformations",
       "weight": 1,
@@ -15974,15 +15974,15 @@
         "apps/pre-calculus/curriculum/unit-3-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-3.md"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "A transformed sinusoid uses the identified amplitude, period, and midline.",
+      "reviewStatus": "draft",
+      "rationale": "Extract parameters when moving from a graph or data to an equation. A task with parameters already specified can graph the function directly.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.041",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.3.6.write-and-graph-sinusoidal-function-transformations",
       "targetId": "math.precalc.skill.3.7.model-periodic-contexts-with-sinusoidal-functions",
       "weight": 1,
@@ -15991,15 +15991,15 @@
         "apps/pre-calculus/curriculum/unit-3-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-3.md"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Periodic context models use sinusoidal parameters and initial position.",
+      "reviewStatus": "draft",
+      "rationale": "Use the relevant parameter interpretation to model a context. A full transformation graph is necessary only when the task requests it.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.042",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.3.2.evaluate-sine-cosine-and-tangent-using-the-unit-circle",
       "targetId": "math.precalc.skill.3.8.analyze-the-tangent-function-and-its-transformations",
       "weight": 1,
@@ -16008,15 +16008,15 @@
         "apps/pre-calculus/curriculum/unit-3-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-3.md"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Tangent is the sine-to-cosine ratio and is undefined at cosine zeros.",
+      "reviewStatus": "draft",
+      "rationale": "Use tangent as a quotient to explain its zeros and asymptotes. Graph transformation and period tasks need the tangent parent structure, with no general unit-circle evaluation requirement.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.043",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.2.8.find-and-verify-inverse-functions",
       "targetId": "math.precalc.skill.3.9.evaluate-inverse-trigonometric-functions",
       "weight": 1,
@@ -16025,15 +16025,15 @@
         "apps/pre-calculus/curriculum/unit-3-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-3.md"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Inverse trigonometric functions require restricted one-to-one domains.",
+      "reviewStatus": "draft",
+      "rationale": "Require one-to-one restrictions and inverse function meaning for the relevant inverse trig path. General graphing and composition verification are separate.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.044",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.3.3.find-exact-trigonometric-values-at-special-angles",
       "targetId": "math.precalc.skill.3.10.solve-trigonometric-equations-on-specified-intervals",
       "weight": 1,
@@ -16042,15 +16042,15 @@
         "apps/pre-calculus/curriculum/unit-3-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-3.md"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Trigonometric equations require angle values and periodic solutions.",
+      "reviewStatus": "draft",
+      "rationale": "Require exact angle values for a special-angle equation. Numerical or graph methods can handle other equations.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.045",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.3.9.evaluate-inverse-trigonometric-functions",
       "targetId": "math.precalc.skill.3.10.solve-trigonometric-equations-on-specified-intervals",
       "weight": 1,
@@ -16059,15 +16059,15 @@
         "apps/pre-calculus/curriculum/unit-3-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-3.md"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Nonspecial solutions use principal inverse values and symmetry.",
+      "reviewStatus": "draft",
+      "rationale": "Use a principal inverse value and periodic cases when solving a nonspecial equation by that method. Exact special-angle tasks can use the unit circle.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.046",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.3.10.solve-trigonometric-equations-on-specified-intervals",
       "targetId": "math.precalc.skill.3.11.analyze-reciprocal-trigonometric-functions",
       "weight": 1,
@@ -16076,15 +16076,15 @@
         "apps/pre-calculus/curriculum/unit-3-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-3.md"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Reciprocal equations reduce to sine, cosine, or tangent equations.",
+      "reviewStatus": "draft",
+      "rationale": "Move equation solving to the reciprocal-equation method. Reciprocal graph shapes, domains, and asymptotes can be analyzed from definitions or supplied graphs.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.047",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.3.2.evaluate-sine-cosine-and-tangent-using-the-unit-circle",
       "targetId": "math.precalc.skill.3.12.apply-trigonometric-identities-and-equivalent-representations",
       "weight": 1,
@@ -16093,15 +16093,15 @@
         "apps/pre-calculus/curriculum/unit-3-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-3.md"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Equivalent identities use the unit-circle relationship and ratio definitions.",
+      "reviewStatus": "draft",
+      "rationale": "Use the unit-circle identity and ratio definitions when deriving the stated identities. Applying a supplied identity and selecting a useful form are separate.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.048",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.3.3.find-exact-trigonometric-values-at-special-angles",
       "targetId": "math.precalc.skill.3.13.convert-between-polar-and-rectangular-coordinates",
       "weight": 1,
@@ -16110,15 +16110,15 @@
         "apps/pre-calculus/curriculum/unit-3-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-3.md"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Polar conversion uses sine and cosine at the specified angle.",
+      "reviewStatus": "draft",
+      "rationale": "Use exact special-angle values when conversion asks for an exact coordinate at a special angle. General conversion uses the coordinate formulas.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.049",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.3.13.convert-between-polar-and-rectangular-coordinates",
       "targetId": "math.precalc.skill.3.14.classify-and-graph-polar-functions",
       "weight": 1,
@@ -16127,15 +16127,15 @@
         "apps/pre-calculus/curriculum/unit-3-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-3.md"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Polar graphs require interpreting signed radii and angle coordinates.",
+      "reviewStatus": "draft",
+      "rationale": "Interpret the sign and angle of a polar coordinate when constructing a graph. General conversion to rectangular coordinates is optional.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.050",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.3.14.classify-and-graph-polar-functions",
       "targetId": "math.precalc.skill.3.15.analyze-rates-of-change-in-polar-functions",
       "weight": 1,
@@ -16144,8 +16144,8 @@
         "apps/pre-calculus/curriculum/unit-3-class-period-plan.md",
         "apps/pre-calculus/curriculum/source/passwater/unit-3.md"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Polar rate interpretation requires distinguishing radius from distance.",
+      "reviewStatus": "draft",
+      "rationale": "Use graph features when they help read radius. Computing average radius change does not require classifying the curve family.",
       "metadata": {
         "course": "precalc"
       }
@@ -16162,14 +16162,14 @@
         "apps/pre-calculus/curriculum/source/passwater/unit-3.md"
       ],
       "reviewStatus": "reviewed",
-      "rationale": "Polar average rates divide radius change by angle change.",
+      "rationale": "The target uses the same interval quotient with signed radius as the output and angle as the input. Interpreting the result and using it for estimates require the ordinary average-rate skill.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.052",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.4.1.represent-curves-using-parametric-functions",
       "targetId": "math.precalc.skill.4.2.model-planar-motion-with-parametric-functions",
       "weight": 1,
@@ -16178,15 +16178,15 @@
         "apps/pre-calculus/curriculum/unit-4-class-period-plan.md (CED-only)",
         "apps/pre-calculus/curriculum/source/college-board/ced-topic-index.json"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Planar motion requires paired coordinates for each parameter value.",
+      "reviewStatus": "draft",
+      "rationale": "Check the order of positions when the student draws a path. A student can find the time of an axis crossing from one coordinate alone.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.053",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.4.1.represent-curves-using-parametric-functions",
       "targetId": "math.precalc.skill.4.3.compute-rates-of-change-for-parametric-functions",
       "weight": 1,
@@ -16196,7 +16196,7 @@
         "apps/pre-calculus/curriculum/source/college-board/ced-topic-index.json"
       ],
       "reviewStatus": "reviewed",
-      "rationale": "Parametric rates require evaluating both coordinate functions.",
+      "rationale": "A learner can compute the two independent interval rates from supplied endpoint coordinates or directly evaluate the two functions. The target does not require constructing or tracing the full parametric curve.",
       "metadata": {
         "course": "precalc"
       }
@@ -16213,14 +16213,14 @@
         "apps/pre-calculus/curriculum/source/college-board/ced-topic-index.json"
       ],
       "reviewStatus": "reviewed",
-      "rationale": "Each coordinate rate is an average rate over the same parameter interval.",
+      "rationale": "The target calculates change in each coordinate output divided by change in the shared parameter. That is the ordinary average-rate calculation applied twice over the same interval.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.055",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.4.1.represent-curves-using-parametric-functions",
       "targetId": "math.precalc.skill.4.4.parametrize-lines-and-circles",
       "weight": 1,
@@ -16230,14 +16230,14 @@
         "apps/pre-calculus/curriculum/source/college-board/ced-topic-index.json"
       ],
       "reviewStatus": "reviewed",
-      "rationale": "Line and circle parameterizations require a shared parameter for both coordinates.",
+      "rationale": "A shared parameter is necessary. Constructing a graph or table from supplied formulas is optional practice before writing formulas from a line segment’s endpoints or from a circle’s center, radius, and angle interval.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.056",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.3.3.find-exact-trigonometric-values-at-special-angles",
       "targetId": "math.precalc.skill.4.4.parametrize-lines-and-circles",
       "weight": 1,
@@ -16246,15 +16246,15 @@
         "apps/pre-calculus/curriculum/unit-4-class-period-plan.md (CED-only)",
         "apps/pre-calculus/curriculum/source/college-board/ced-topic-index.json"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Circle parameterizations use sine and cosine coordinates.",
+      "reviewStatus": "draft",
+      "rationale": "Use sine and cosine coordinates on the circle path. Lines do not require trigonometry. A general circle does not require evaluating named special angles.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.057",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.4.5.work-with-implicitly-defined-functions",
       "targetId": "math.precalc.skill.4.6.classify-and-analyze-conic-sections",
       "weight": 1,
@@ -16263,15 +16263,15 @@
         "apps/pre-calculus/curriculum/unit-4-class-period-plan.md (CED-only)",
         "apps/pre-calculus/curriculum/source/college-board/ced-topic-index.json"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Conic equations are implicit relationships between two coordinates.",
+      "reviewStatus": "draft",
+      "rationale": "Read an implicit equation in two variables when classifying conics algebraically. A conic supplied as a graph can be classified visually.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.058",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.4.6.classify-and-analyze-conic-sections",
       "targetId": "math.precalc.skill.4.7.parametrize-implicitly-defined-conics",
       "weight": 1,
@@ -16280,15 +16280,15 @@
         "apps/pre-calculus/curriculum/unit-4-class-period-plan.md (CED-only)",
         "apps/pre-calculus/curriculum/source/college-board/ced-topic-index.json"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Conic parameterization requires identifying the conic and its dimensions.",
+      "reviewStatus": "draft",
+      "rationale": "Identify the conic form and dimensions needed for the parameterization. Full classification of all conic types is a separate task.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.059",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.4.4.parametrize-lines-and-circles",
       "targetId": "math.precalc.skill.4.7.parametrize-implicitly-defined-conics",
       "weight": 1,
@@ -16297,15 +16297,15 @@
         "apps/pre-calculus/curriculum/unit-4-class-period-plan.md (CED-only)",
         "apps/pre-calculus/curriculum/source/college-board/ced-topic-index.json"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Conic parameterization extends the line and circle constructions.",
+      "reviewStatus": "draft",
+      "rationale": "Use a circle parameterization as scaffolding for the ellipse path. The skill of parameterizing lines does not apply to that task.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.060",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.4.8.perform-vector-operations",
       "targetId": "math.precalc.skill.4.9.analyze-vector-valued-functions",
       "weight": 1,
@@ -16314,15 +16314,15 @@
         "apps/pre-calculus/curriculum/unit-4-class-period-plan.md (CED-only)",
         "apps/pre-calculus/curriculum/source/college-board/ced-topic-index.json"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Vector-valued functions apply vector operations to parameter-dependent components.",
+      "reviewStatus": "draft",
+      "rationale": "Require the vector operations that the task uses. Evaluating position components alone does not require finding magnitude and direction.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.061",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.4.10.perform-matrix-operations",
       "targetId": "math.precalc.skill.4.11.compute-determinant-and-inverse-of-matrices",
       "weight": 1,
@@ -16331,15 +16331,15 @@
         "apps/pre-calculus/curriculum/unit-4-class-period-plan.md (CED-only)",
         "apps/pre-calculus/curriculum/source/college-board/ced-topic-index.json"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Matrix inverses must multiply to the identity matrix.",
+      "reviewStatus": "draft",
+      "rationale": "Use matrix multiplication for verifying an inverse by obtaining the identity. Computing a determinant and applying the inverse formula use other operations.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.062",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.4.10.perform-matrix-operations",
       "targetId": "math.precalc.skill.4.12.apply-linear-transformations-using-matrices",
       "weight": 1,
@@ -16348,15 +16348,15 @@
         "apps/pre-calculus/curriculum/unit-4-class-period-plan.md (CED-only)",
         "apps/pre-calculus/curriculum/source/college-board/ced-topic-index.json"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "A matrix transformation is computed with matrix-vector multiplication.",
+      "reviewStatus": "draft",
+      "rationale": "Check the row products when the matrix acts on a column vector. This leaves compatibility for other matrix sizes untested.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.063",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.4.8.perform-vector-operations",
       "targetId": "math.precalc.skill.4.12.apply-linear-transformations-using-matrices",
       "weight": 1,
@@ -16365,8 +16365,8 @@
         "apps/pre-calculus/curriculum/unit-4-class-period-plan.md (CED-only)",
         "apps/pre-calculus/curriculum/source/college-board/ced-topic-index.json"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Linear transformations act on vectors and their components.",
+      "reviewStatus": "draft",
+      "rationale": "Read and order the vector components. Finding magnitude and direction is unnecessary for multiplying a matrix by a supplied column vector.",
       "metadata": {
         "course": "precalc"
       }
@@ -16383,14 +16383,14 @@
         "apps/pre-calculus/curriculum/source/college-board/ced-topic-index.json"
       ],
       "reviewStatus": "reviewed",
-      "rationale": "Interpreting matrices as functions uses their action on input vectors.",
+      "rationale": "Interpreting a matrix as a function on vectors and applying an inverse to an image both require the matrix action on an input vector. Composition groups two such actions in a specified order.",
       "metadata": {
         "course": "precalc"
       }
     },
     {
       "id": "math.precalc.edge.prerequisite-review.065",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.precalc.skill.4.10.perform-matrix-operations",
       "targetId": "math.precalc.skill.4.14.model-contexts-with-matrices",
       "weight": 1,
@@ -16399,8 +16399,8 @@
         "apps/pre-calculus/curriculum/unit-4-class-period-plan.md (CED-only)",
         "apps/pre-calculus/curriculum/source/college-board/ced-topic-index.json"
       ],
-      "reviewStatus": "reviewed",
-      "rationale": "Matrix context models require compatible dimensions and matrix multiplication.",
+      "reviewStatus": "draft",
+      "rationale": "Use dimensions and multiplication for context tasks that require products or transition steps. Reading or constructing a data matrix uses a separate path.",
       "metadata": {
         "course": "precalc"
       }
@@ -27183,6 +27183,237 @@
         "apps/pre-calculus/curriculum/modules/unit-04-parameters-vectors-matrices/lesson-4-14/lesson.md"
       ],
       "rationale": "Topic 4.14 includes Build the tank model."
+    },
+    {
+      "id": "math.precalc.edge.prerequisite-review.067",
+      "type": "supports",
+      "sourceId": "math.precalc.skill.1.5.solve-polynomial-inequalities-using-sign-charts",
+      "targetId": "math.precalc.skill.3.10.solve-trigonometric-equations-on-specified-intervals",
+      "weight": 1,
+      "confidence": "high",
+      "sourceRefs": [
+        "apps/pre-calculus/curriculum/topics/unit-3-topic-3.10.md, Prerequisite check",
+        "apps/pre-calculus/curriculum/modules/unit-03-trigonometric-polar/lesson-3-10/lesson.md, Independent Practice Problem 3",
+        "apps/pre-calculus/lib/written-checks.ts, Topic 3.10, Exclude zeros from strict inequalities"
+      ],
+      "reviewStatus": "draft",
+      "rationale": "Topic 3.10, Independent Practice Problem 3. If the student includes 3π/2, ask for the product at that angle. Check whether zero satisfies the strict inequality. Check the zeros of both trigonometric factors and the signs between them separately.",
+      "metadata": {
+        "course": "precalc"
+      }
+    },
+    {
+      "id": "math.precalc.edge.prerequisite-review.068",
+      "type": "supports",
+      "sourceId": "math.precalc.skill.2.12.expand-and-condense-logarithmic-expressions",
+      "targetId": "math.precalc.skill.2.14.construct-logarithmic-models-from-data",
+      "weight": 1,
+      "confidence": "high",
+      "sourceRefs": [
+        "apps/pre-calculus/curriculum/topics/unit-2-topic-2.14.md, Prerequisite check",
+        "apps/pre-calculus/curriculum/modules/unit-02-exponential-logarithmic/lesson-2-14/lesson.md, Independent Practice Problem 3",
+        "apps/pre-calculus/lib/written-checks.ts, Topic 2.14, Fit a logarithmic model from two values"
+      ],
+      "reviewStatus": "draft",
+      "rationale": "Topic 2.14, Independent Practice Problem 3. Ask how to combine ln(30) − ln(5). Check whether the student used a quotient or a difference of inputs. The quotient rule alone cannot verify the fitted parameters or the prediction at 100 hours.",
+      "metadata": {
+        "course": "precalc"
+      }
+    },
+    {
+      "id": "math.precalc.edge.prerequisite-review.069",
+      "type": "supports",
+      "sourceId": "math.precalc.skill.3.1.analyze-periodic-phenomena-and-periodic-functions",
+      "targetId": "math.precalc.skill.3.5.identify-sinusoidal-function-parameters",
+      "weight": 1,
+      "confidence": "high",
+      "sourceRefs": [
+        "apps/pre-calculus/curriculum/topics/unit-3-topic-3.4.md, Prerequisite check",
+        "apps/pre-calculus/curriculum/modules/unit-03-trigonometric-polar/lesson-3-4/lesson.md, Independent Practice Problem 2",
+        "apps/pre-calculus/lib/written-checks.ts, Topic 3.4, One full cycle from a peak and a trough"
+      ],
+      "reviewStatus": "draft",
+      "rationale": "Topic 3.4, Independent Practice Problem 2. If the student gives 3π as the period, ask where the next minimum occurs. Compare the two minima. This checks the length of a cycle. Check frequency separately. The task does not test graph construction.",
+      "metadata": {
+        "course": "precalc"
+      }
+    },
+    {
+      "id": "math.precalc.edge.prerequisite-review.070",
+      "type": "prerequisite_for",
+      "sourceId": "math.precalc.skill.1.1.determine-rate-of-change-sign-from-graphs",
+      "targetId": "math.precalc.skill.1.4.describe-rate-of-change-behavior-on-intervals",
+      "weight": 1,
+      "confidence": "high",
+      "sourceRefs": [
+        "apps/pre-calculus/curriculum/topics/unit-1-topic-1.1.md · Examples 3–8 and 10–12, sign of rate",
+        "apps/pre-calculus/curriculum/modules/unit-01-polynomial-rational/lesson-1-4/lesson.md · Worked Example 3. Independent Practice, Problems 2 and 3 (parabola with vertex at x = 4)"
+      ],
+      "reviewStatus": "draft",
+      "rationale": "The full description contains two independent decisions. The student must identify the sign of the rate and determine whether it increases or decreases. The earlier skill measures the first decision. Check a flat interval before inferring the full earlier skill.",
+      "metadata": {
+        "course": "precalc"
+      }
+    },
+    {
+      "id": "math.precalc.edge.prerequisite-review.071",
+      "type": "supports",
+      "sourceId": "math.precalc.skill.1.2.compute-and-interpret-average-rate-of-change",
+      "targetId": "math.precalc.skill.1.3.determine-concavity-from-rate-of-change",
+      "weight": 1,
+      "confidence": "high",
+      "sourceRefs": [
+        "apps/pre-calculus/curriculum/topics/unit-1-topic-1.3.md, Prerequisite check",
+        "apps/pre-calculus/curriculum/modules/unit-01-polynomial-rational/lesson-1-3/lesson.md, Independent Practice Problem 3",
+        "apps/pre-calculus/lib/written-checks.ts, Topic 1.3, Use consecutive average rates to determine concavity"
+      ],
+      "reviewStatus": "draft",
+      "rationale": "Topic 1.3, Independent Practice Problem 3. Ask for the average rates on successive intervals. Check whether the student used rising outputs alone to infer concavity. Correct rates still require a comparison to determine concavity.",
+      "metadata": {
+        "course": "precalc"
+      }
+    },
+    {
+      "id": "math.precalc.edge.prerequisite-review.072",
+      "type": "supports",
+      "sourceId": "math.precalc.skill.1.4.identify-polynomial-degree-and-leading-coefficient",
+      "targetId": "math.precalc.skill.1.6.determine-polynomial-end-behavior-from-equations",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        "School AP Track/Precalculus/Unit 1/practice/Unit 1 Practice Packet - Passwater.pdf · PDF pp. 49, 53",
+        "School AP Track/Precalculus/Unit 1/practice/Unit 1 Practice Packet - Passwater.pdf · PDF pp. 77, 79, 81"
+      ],
+      "reviewStatus": "draft",
+      "rationale": "Degree parity and the sign of the leading coefficient determine the tails of a nonconstant polynomial. Describing the tails does not demonstrate the exact coefficient.",
+      "metadata": {
+        "course": "precalc"
+      }
+    },
+    {
+      "id": "math.precalc.edge.prerequisite-review.073",
+      "type": "supports",
+      "sourceId": "math.precalc.skill.1.4.identify-polynomial-degree-and-leading-coefficient",
+      "targetId": "math.precalc.skill.1.6.write-polynomial-end-behavior-in-limit-notation",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        "School AP Track/Precalculus/Unit 1/practice/Unit 1 Practice Packet - Passwater.pdf · PDF pp. 49, 53",
+        "School AP Track/Precalculus/Unit 1/practice/Unit 1 Practice Packet - Passwater.pdf · PDF pp. 78, 81"
+      ],
+      "reviewStatus": "draft",
+      "rationale": "The limit statements require parity and sign. They do not establish the exact coefficient of the leading term.",
+      "metadata": {
+        "course": "precalc"
+      }
+    },
+    {
+      "id": "math.precalc.edge.prerequisite-review.074",
+      "type": "supports",
+      "sourceId": "math.precalc.skill.1.8.solve-rational-inequalities-by-sign-chart",
+      "targetId": "math.precalc.skill.1.9.write-one-sided-limit-statements-at-vertical-asymptotes",
+      "weight": 1,
+      "confidence": "high",
+      "sourceRefs": [
+        "apps/pre-calculus/curriculum/topics/unit-1-topic-1.9.md, Prerequisite check",
+        "apps/pre-calculus/curriculum/modules/unit-01-polynomial-rational/lesson-1-9/lesson.md, Independent Practice Problem 1",
+        "apps/pre-calculus/lib/written-checks.ts, Topic 1.9, Check the sign on each side of a vertical asymptote"
+      ],
+      "reviewStatus": "draft",
+      "rationale": "Topic 1.9, Independent Practice Problem 1. Ask for the signs just below and just above −2. Check whether the student reversed the two limits. Testing signs alone cannot locate a vertical asymptote or establish a complete inequality solution.",
+      "metadata": {
+        "course": "precalc"
+      }
+    },
+    {
+      "id": "math.precalc.edge.prerequisite-review.075",
+      "type": "supports",
+      "sourceId": "math.precalc.skill.2.5.model-with-exponential-functions-and-handle-hidden-proportionality",
+      "targetId": "math.precalc.skill.2.15.use-semi-log-plots-to-linearize-exponential-data",
+      "weight": 1,
+      "confidence": "high",
+      "sourceRefs": [
+        "apps/pre-calculus/curriculum/topics/unit-2-topic-2.15.md, Prerequisite check",
+        "apps/pre-calculus/curriculum/modules/unit-02-exponential-logarithmic/lesson-2-15/lesson.md, Independent Practice Problem 3",
+        "apps/pre-calculus/lib/written-checks.ts, Topic 2.15, Find the slope on a semi-log plot"
+      ],
+      "reviewStatus": "draft",
+      "rationale": "Topic 2.15, Independent Practice Problem 3. Ask how many input units the factor of 9 covers. Check the factor for one unit before finding the slope. The one-unit factor does not determine the initial value. Check the logarithmic slope and intercept separately.",
+      "metadata": {
+        "course": "precalc"
+      }
+    },
+    {
+      "id": "math.precalc.edge.prerequisite-review.076",
+      "type": "supports",
+      "sourceId": "math.precalc.skill.2.7.compute-and-analyze-function-compositions",
+      "targetId": "math.precalc.skill.3.1.analyze-periodic-phenomena-and-periodic-functions",
+      "weight": 1,
+      "confidence": "high",
+      "sourceRefs": [
+        "apps/pre-calculus/curriculum/topics/unit-3-topic-3.1.md, Prerequisite check",
+        "apps/pre-calculus/curriculum/modules/unit-03-trigonometric-polar/lesson-3-1/lesson.md, Independent Practice Problem 2",
+        "apps/pre-calculus/lib/written-checks.ts, Topic 3.1, Two evaluations of a periodic function"
+      ],
+      "reviewStatus": "draft",
+      "rationale": "Topic 3.1, Independent Practice Problem 2. Ask for w(8) first. If the student stops there, ask which input to use next. Check the period reduction separately. The earlier task gives the function values. Use composition for this AP task only. IM3 Lesson 9.3 comes before this method.",
+      "metadata": {
+        "course": "precalc"
+      }
+    },
+    {
+      "id": "math.precalc.edge.prerequisite-review.077",
+      "type": "supports",
+      "sourceId": "math.precalc.skill.3.4.graph-sine-and-cosine-parent-functions",
+      "targetId": "math.precalc.skill.3.6.write-and-graph-sinusoidal-function-transformations",
+      "weight": 1,
+      "confidence": "high",
+      "sourceRefs": [
+        "apps/pre-calculus/curriculum/topics/unit-3-topic-3.6.md, Prerequisite check",
+        "apps/pre-calculus/curriculum/modules/unit-03-trigonometric-polar/lesson-3-6/lesson.md, Independent Practice Problem 1(b)",
+        "apps/pre-calculus/lib/written-checks.ts, Topic 3.6, Set the sine argument at a maximum"
+      ],
+      "reviewStatus": "draft",
+      "rationale": "Topic 3.6, Independent Practice Problem 1(b). If the student copies the first input as the phase constant, ask which sine argument gives a maximum for positive amplitude. Accept equivalent phase constants. Check the period and a second point separately.",
+      "metadata": {
+        "course": "precalc"
+      }
+    },
+    {
+      "id": "math.precalc.edge.prerequisite-review.078",
+      "type": "supports",
+      "sourceId": "math.precalc.skill.4.3.compute-rates-of-change-for-parametric-functions",
+      "targetId": "math.precalc.skill.4.4.parametrize-lines-and-circles",
+      "weight": 1,
+      "confidence": "high",
+      "sourceRefs": [
+        "apps/pre-calculus/curriculum/topics/unit-4-topic-4.4.md, Prerequisite check",
+        "apps/pre-calculus/curriculum/modules/unit-04-parameters-vectors-matrices/lesson-4-4/lesson.md, Independent Practice Problem 4",
+        "apps/pre-calculus/lib/written-checks.ts, Topic 4.4, Use signed rates in a line segment model"
+      ],
+      "reviewStatus": "draft",
+      "rationale": "Topic 4.4, Independent Practice Problem 4. If the student uses a total change as a coefficient, ask for each signed change per unit of time. Check the start time, both endpoints and the parameter interval.",
+      "metadata": {
+        "course": "precalc"
+      }
+    },
+    {
+      "id": "math.precalc.edge.prerequisite-review.079",
+      "type": "supports",
+      "sourceId": "math.precalc.skill.4.8.perform-vector-operations",
+      "targetId": "math.precalc.skill.4.10.perform-matrix-operations",
+      "weight": 1,
+      "confidence": "high",
+      "sourceRefs": [
+        "apps/pre-calculus/curriculum/topics/unit-4-topic-4.10.md, Prerequisite check",
+        "apps/pre-calculus/curriculum/modules/unit-04-parameters-vectors-matrices/lesson-4-10/lesson.md, Independent Practice Problem 2",
+        "apps/pre-calculus/lib/written-checks.ts, Topic 4.10, Use a row and a column for each product entry"
+      ],
+      "reviewStatus": "draft",
+      "rationale": "Topic 4.10, Independent Practice Problem 2. If the student multiplies entries in matching positions, ask which row and column give one entry. Check the dimensions and the order of the two matrices separately.",
+      "metadata": {
+        "course": "precalc"
+      }
     }
   ]
 }

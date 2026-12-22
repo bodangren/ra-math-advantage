@@ -577,8 +577,17 @@ describe("Topic 1.6 Example 3 capability support", () => {
       },
     ]);
     expect(
-      edges.filter((edge) => edge.type === "supports" && edge.targetId === THIRD_SKILL_ID),
-    ).toHaveLength(1);
+      edges
+        .filter((edge) => edge.type === "supports" && edge.targetId === THIRD_SKILL_ID)
+        .map((edge) => edge.sourceId)
+        .sort(),
+    ).toEqual(
+      [
+        THIRD_SOURCE_ID,
+        "math.precalc.skill.1.4.determine-end-behavior-from-leading-term",
+        "math.precalc.skill.1.4.identify-polynomial-degree-and-leading-coefficient",
+      ].sort(),
+    );
     expect(
       edges.filter((edge) => edge.type === "supports" && edge.sourceId === THIRD_SOURCE_ID),
     ).toHaveLength(1);
@@ -630,8 +639,17 @@ describe("Topic 1.6 Example 4 capability support", () => {
       },
     ]);
     expect(
-      edges.filter((edge) => edge.type === "supports" && edge.targetId === FOURTH_SKILL_ID),
-    ).toHaveLength(1);
+      edges
+        .filter((edge) => edge.type === "supports" && edge.targetId === FOURTH_SKILL_ID)
+        .map((edge) => edge.sourceId)
+        .sort(),
+    ).toEqual(
+      [
+        FOURTH_SOURCE_ID,
+        "math.precalc.skill.1.6.determine-polynomial-end-behavior-from-equations",
+        "math.precalc.skill.1.4.identify-polynomial-degree-and-leading-coefficient",
+      ].sort(),
+    );
     expect(
       edges.filter((edge) => edge.type === "supports" && edge.sourceId === FOURTH_SOURCE_ID),
     ).toHaveLength(1);

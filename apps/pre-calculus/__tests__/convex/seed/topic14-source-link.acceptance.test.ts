@@ -378,8 +378,16 @@ c) $g(x) = 4$ → This is $4x^0$. **LC: 4, Degree: 0**`,
     });
     expect(edges.filter((edge) => edge.id === "math.precalc.edge.0394")).toHaveLength(1);
     expect(
-      edges.filter((edge) => edge.type === "supports" && edge.targetId === EXAMPLE_TWO_SKILL_ID),
-    ).toHaveLength(1);
+      edges
+        .filter((edge) => edge.type === "supports" && edge.targetId === EXAMPLE_TWO_SKILL_ID)
+        .map((edge) => edge.sourceId)
+        .sort(),
+    ).toEqual(
+      [
+        EXAMPLE_TWO_ID,
+        "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs",
+      ].sort(),
+    );
     expect(
       edges.some(
         (edge) =>
@@ -461,8 +469,13 @@ c) $g(x) = 4$ → This is $4x^0$. **LC: 4, Degree: 0**`,
     });
     expect(edges.filter((edge) => edge.id === "math.precalc.edge.0395")).toHaveLength(1);
     expect(
-      edges.filter((edge) => edge.type === "supports" && edge.targetId === EXAMPLE_THREE_SKILL_ID),
-    ).toHaveLength(1);
+      edges
+        .filter((edge) => edge.type === "supports" && edge.targetId === EXAMPLE_THREE_SKILL_ID)
+        .map((edge) => edge.sourceId)
+        .sort(),
+    ).toEqual(
+      [EXAMPLE_THREE_ID, "math.precalc.skill.1.3.determine-concavity-from-rate-of-change"].sort(),
+    );
     expect(
       edges.some(
         (edge) =>
