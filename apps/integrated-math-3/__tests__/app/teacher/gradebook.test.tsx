@@ -236,6 +236,29 @@ describe("GradebookPage", () => {
     expect(screen.getByText("Unit Test")).toBeInTheDocument();
   });
 
+  it("opens the selected student's lesson responses for each score and empty cell", async () => {
+    const { fetchInternalQuery } = await import("@/lib/convex/server");
+    const data = createMockGradebookData();
+    vi.mocked(fetchInternalQuery).mockResolvedValue(data);
+
+    const { default: GradebookPage } = await import("@/app/teacher/gradebook/page");
+    render(await GradebookPage({ searchParams: Promise.resolve({ unit: "5" }) }));
+
+    const links = screen.getAllByTestId("teacher-gradebook-cell");
+    expect(links[0]).toHaveAccessibleName("Review Intro to Quadratics for Alice Johnson, 95%");
+    expect(links[2]).toHaveAccessibleName(
+      "Review Factoring Quadratics for Alice Johnson, no score",
+    );
+    expect(links.map((link) => link.getAttribute("href"))).toEqual(
+      data.rows.flatMap((row) =>
+        row.cells.map(
+          ({ lesson }) =>
+            `/teacher/students?id=${row.studentId}&reviewLesson=${lesson.lessonId}#lesson-responses`,
+        ),
+      ),
+    );
+  });
+
   it("renders mastery percentages in cells", async () => {
     const { fetchInternalQuery } = await import("@/lib/convex/server");
     const data = createMockGradebookData();
@@ -285,7 +308,7 @@ describe("GradebookPage", () => {
     const jsx = await GradebookPage({ searchParams: Promise.resolve({ unit: "1" }) });
     render(jsx);
 
-    const link = screen.getByRole("link", { name: /alice johnson/i });
+    const link = screen.getByRole("link", { name: "Alice Johnson" });
     expect(link).toHaveAttribute("href", "/teacher/students?id=s1");
   });
 

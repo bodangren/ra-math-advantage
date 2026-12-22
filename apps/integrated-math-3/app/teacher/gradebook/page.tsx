@@ -101,13 +101,14 @@ export default async function GradebookPage({ searchParams }: PageProps) {
                       {row.displayName}
                     </Link>
                   </td>
-                  {row.cells.map((cell, cellIndex) => (
+                  {row.cells.map((cell) => (
                     <td
                       key={cell.lesson.lessonId}
                       className={`text-center px-2 py-2 ${cellBgClass(cell.color)}`}
                     >
                       <Link
-                        href={`/teacher/students?id=${row.studentId}&lesson=${cellIndex}`}
+                        href={`/teacher/students?${new URLSearchParams({ id: row.studentId, reviewLesson: cell.lesson.lessonId })}#lesson-responses`}
+                        aria-label={`Review ${cell.lesson.lessonTitle} for ${row.displayName}, ${cell.masteryLevel === null ? "no score" : `${cell.masteryLevel}%`}`}
                         className="block hover:opacity-80 transition-opacity"
                         title={`${cell.lesson.lessonTitle} - ${cell.completionStatus}`}
                         data-testid="teacher-gradebook-cell"

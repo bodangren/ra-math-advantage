@@ -91,17 +91,13 @@ test.describe("Teacher Flow — Phase 4 Red: gradebook drilldown + student detai
   test("gradebook cell → student detail navigation (FR5 drilldown)", async ({
     teacherPage: page,
   }) => {
-    // Strategy §5: "Gradebook drilldown asserts the cell→detail navigation
-    // (uses GradebookGrid.tsx)." The cell link href already encodes
-    // /teacher/students?id=...&lesson=N; the detail page must accept the
-    // id and surface a stable testid on the lesson card.
-    await page.goto("/teacher/gradebook");
+    await page.goto("/teacher/gradebook?unit=5");
     await page.waitForLoadState("networkidle");
 
-    const firstCell = page
-      .locator(`[data-testid="${SEL_PHASE4_TEACHER.teacherGradebookCell}"]`)
-      .first();
+    const firstCell = page.getByTestId(SEL_PHASE4_TEACHER.teacherGradebookCell).first();
     await expect(firstCell).toBeVisible({ timeout: 15_000 });
+    const student = await page.locator("tbody tr").first().getByRole("link").first().innerText();
+    const title = await page.getByRole("columnheader").nth(1).innerText();
     await firstCell.click();
 
     await page.waitForURL(/\/teacher\/students\?id=/, { timeout: 15_000 });
@@ -110,6 +106,13 @@ test.describe("Teacher Flow — Phase 4 Red: gradebook drilldown + student detai
       page.locator(`[data-testid="${SEL_PHASE4_TEACHER.teacherStudentDetail}"]`),
     ).toBeVisible({ timeout: 15_000 });
 
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(student);
+    const responses = page.getByRole("region", { name: "Lesson responses" });
+    await expect(responses).toBeVisible();
+    const selected = page
+      .getByTestId(SEL_PHASE4_TEACHER.teacherStudentDetailLessonCard)
+      .filter({ has: responses });
+    await expect(selected.getByRole("heading", { level: 3 })).toHaveText(title);
     await expect(
       page.locator(`[data-testid="${SEL_PHASE4_TEACHER.teacherStudentDetailBackLink}"]`),
     ).toBeVisible();
