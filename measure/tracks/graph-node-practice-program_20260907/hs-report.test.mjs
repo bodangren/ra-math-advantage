@@ -1073,6 +1073,26 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   assert.equal(labels.filter(text => text.endsWith("Direct skill and lesson")).length, 72);
   assert.equal(labels.filter(text => text.endsWith("IM3 component only")).length, 20);
   assert.equal(await list.locator("[data-im3-code]").count(), 66);
+  const earlierLinks = await list.locator("[data-earlier-standard]").evaluateAll(nodes =>
+    nodes.map(link => [link.closest("[data-im3-code]").dataset.im3Code,link.hash]));
+  assert.equal(earlierLinks.length, 41);
+  const im3Core = Object.keys(JSON.parse(readFileSync(new URL(
+    "../../../apps/integrated-math-3/curriculum/standard-checks.json",import.meta.url),"utf8")));
+  const outside = earlierLinks.filter(([code]) => !im3Core.includes(code));
+  assert.equal(outside.length, 22);
+  assert.equal(new Set(outside.map(([code]) => code)).size, 21);
+  assert.equal(new Set(earlierLinks.map(([code]) => code)).size, 34);
+  for (const [code, href] of earlierLinks) assert.ok(href.endsWith("-" + code));
+  assert.deepEqual(earlierLinks.filter(([code]) => code === "F-IF.C.7a").map(r => r[1]),
+    ["#standard-IM1-F-IF.C.7a", "#standard-IM2-F-IF.C.7a"]);
+  const prior = standard("S-ID.A.2").locator("[data-earlier-standard]");
+  const [priorPage] = await Promise.all([page.context().waitForEvent("page"),prior.press("Enter")]);
+  await priorPage.waitForLoadState();
+  assert.ok(await priorPage.locator('[data-entry-standard="S-ID.A.2"] [data-core-check]').isVisible());
+  assert.match(await priorPage.locator("[data-core-check]").innerText(), /IM1 teacher dashboard/);
+  assert.equal(await priorPage.evaluate(() => window.opener),null);
+  assert.doesNotMatch(await priorPage.innerText("body"), /case_1|2026-12-05T|Attempt 1/);
+  await priorPage.close();
   const checkedCodes = await list
     .getByRole("checkbox")
     .evaluateAll((nodes) => nodes.map((el) => el.closest("article").dataset.im3Code).sort());
@@ -5779,6 +5799,7 @@ test("route entry to the course checks and separate the standard from the operat
   await page.getByRole("button", { name: "Student progress", exact: true }).click();
   await page.click("#series-review summary");
   const courses = ["IM1", "IM2", "IM3", "APPC"];
+  const previous = {};
   for (const course of courses) {
     const files = (name) =>
       JSON.parse(
@@ -5881,12 +5902,20 @@ test("route entry to the course checks and separate the standard from the operat
         },
         { course, skills, methods: standards },
       );
+      const targets = await page.locator("[data-entry-standard]").evaluateAll(nodes =>
+        nodes.map(panel => [panel.dataset.entryStandard, [...panel.querySelectorAll("[data-earlier-standard]")].map(a => a.hash)]));
+      for (const [code, links] of targets) {
+        const expected = Object.entries(previous)
+          .filter(([,codes]) => codes.includes(code)).map(([c]) => "#standard-" + c + "-" + code);
+        assert.deepEqual(links,expected,course+" "+code);
+      }
       result.covered.forEach((s) => covered.add(s));
       result.direct.forEach((s) => direct.add(s));
       result.grouped.forEach((s) => grouped.add(s));
       result.written.forEach((s) => written.add(s));
       assert.equal(await page.inputValue("#series-export"), "");
     }
+    previous[course] = Object.keys(standards);
     assert.deepEqual([...covered].sort(), Object.keys(standards).sort());
     if (course === "IM1") assert.equal(direct.size, 500);
     if (course === "IM2") assert.equal(direct.size, 245);

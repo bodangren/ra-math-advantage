@@ -91980,6 +91980,7 @@
                   display +
                   ".</p>"
                 : "") +
+              earlierStandards("IM3", standard["Common Core"]) +
               body +
               "</article>"
             );
@@ -101051,6 +101052,34 @@
       if (Object.hasOwn(independentQuestions, id)) return "independent";
     }
 
+    function earlierStandards(target, code) {
+      const earlier = course
+        .slice(0, course.indexOf(target))
+        .filter((c) =>
+          db.map.some(
+            (row) => row.Course === c && row.Scope === "Core" && row["Common Core"] === code,
+          ),
+        );
+      if (!earlier.length) return "";
+      const links = earlier.map(
+        (c) =>
+          '<a data-earlier-standard target="_blank" rel="noopener noreferrer" href="#standard-' +
+          c +
+          "-" +
+          esc(code) +
+          '">' +
+          c +
+          " · " +
+          esc(code) +
+          "</a>",
+      );
+      return (
+        '<p class="small">Earlier course checks · ' +
+        links.join(" · ") +
+        ". Check the same operation and conditions before using earlier work. These checks give no automatic credit.</p>"
+      );
+    }
+
     function coreCheck(course, code) {
       return (
         esc(course) +
@@ -101116,6 +101145,7 @@
             "</a><br>Use this problem only if the method matches the work. It cannot establish mastery of the full standard.</p>",
         );
       }
+      panel.insertAdjacentHTML("beforeend", earlierStandards(target, code));
       const list = document.createElement("ul");
       for (const kind of ["direct", "component"]) {
         const ids = rec[target + " " + kind + " rows"];
