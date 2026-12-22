@@ -50,9 +50,35 @@ The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) cover
 
 Use the release tracks for deployment. Check sign-in, enrollment, assignments and the teacher gradebook on the school domain. Confirm that an IM3 Lesson 1.1 score survives a reload. Rehearse with 40 test accounts on one network. Verify export and deletion with test records. Get school data terms and Daniel's class approval before real students participate. The local checks below do not establish school readiness.
 
+### AP trigonometry and polar coordinates on 23 December
+
+The [teacher report](../../../outputs/hs-curriculum-review.html) now covers 92 of 112 graph skills with Advanced Placement (AP) Precalculus placements. Topics 3.8 to 3.15 add nine skills, 108 practice questions and 27 written tasks. Give the target problem first. Use the missed part to select an earlier question. Check the method again on a different problem without help.
+
+| Topics and written tasks | Skill rows | Parts per set | What to check |
+|---|---|---:|---|
+| [3.8](../../../apps/pre-calculus/curriculum/skill-checks/inverse.json) | 918 | 7 | Locate the specified center and both asymptotes. Inspect the sketch and range. Check construction from unit circle slopes separately in row 919. |
+| [3.9](../../../apps/pre-calculus/curriculum/skill-checks/inverse.json) | 920, 921 | 11 | Check the principal angle and composition. Require a restriction that gives an inverse. Inspect the inverse graph, endpoints and asymptotes. |
+| [3.10](../../../apps/pre-calculus/curriculum/skill-checks/identities.json) | 852 | 6 | Solve on the given interval. Check the solution region and boundary points separately. |
+| [3.11](../../../apps/pre-calculus/curriculum/skill-checks/identities.json) | 922 | 6 | Check signs and exact ratios. Distinguish a zero from an undefined value. |
+| [3.12](../../../apps/pre-calculus/curriculum/skill-checks/identities.json) | 923, 924 | 11 | Verify the identity and each change to the equation. Reject solutions outside the original domain. |
+| [3.14](../../../apps/pre-calculus/curriculum/skill-checks/polar.json) | 925 | 6 | Inspect the original drawing. Check the direction of travel, the pole and how often the curve passes through a point. |
+| [3.15](../../../apps/pre-calculus/curriculum/skill-checks/polar.json) | 926 | 5 | Distinguish the signed radius from distance to the pole. Check the average rate and the farthest point. |
+
+**Topic 3.13.** Use the [coordinate check](../../../outputs/hs-curriculum-review.html#skills-912) in Topic 3.3 when it is available. Both lessons show the same attempt history. A correct conversion alone cannot establish that a student can use a negative radius or represent a complex number. Two [optional questions](../../../apps/pre-calculus/lib/lesson-checks.ts) check those methods. A wrong angle leads to a quadrant check. A squared distance in place of the modulus leads to IM1 Lesson 10.4. The optional answers stay on the page. Check the written work separately.
+
+**Earlier questions.** Of 52 scored parts, seven refer to Integrated Math 1 (IM1), 14 to IM2, 17 to IM3 and 14 to AP Precalculus. A shared step appears once per problem. For example, a wrong inverse rule in [row 921](../../../outputs/hs-curriculum-review.html#skills-921) leads to a question about undoing operations. A wrong inverse domain leads to a question about the original range. Record the answers separately.
+
+**Standards and credit.** Of 92 skills, 30 have a direct Common Core content link. Another 56 have a component link only. Rows 854, 864, 865, 866, 912 and 925 have no Common Core content link. Keep these six in the AP report. Row 918 links directly to F-BF.B.3. The IM3 placement covers only part of that work. Use the [practice history](#ap-practice-history-and-earlier-skills-on-22-december) to compare dated attempts. Practice gives no mastery credit and does not enter a MAP Growth comparison.
+
+**Local verification.** The local classroom test used a 390-pixel screen. The student missed all 52 parts, completed 49 earlier checks and solved nine different problems. The student also opened Topic 3.3 from Topic 3.13. The two optional questions saved no attempts. The teacher reviewed 18 attempts and all 27 written tasks and keys. Exported rows omitted answers and student identifiers. The report cleared the suggestions after correction.
+
+All 464 focused tests and all 109 [report tests](./hs-report.test.mjs) passed. The AP suite passed 8,714 tests. One test skipped because the local Passwater files were absent. The practice checks cover 5,124 scored parts across 12 versions per skill. Of 269 earlier questions, 261 link to graph skills. The other eight give a lesson and question. Formatting, lint, type checks, builds and Measure Doctor passed in the isolated copy.
+
+**Remaining work.** Verify the 20 Unit 4 skills. Start with parametric equations in Topic 4.1. Teachers still need to review drawings and reasoning. Verify all four courses on the school deployment before classroom use.
+
 ### AP periodic functions and models on 23 December
 
-The [teacher report](../../../outputs/hs-curriculum-review.html) covers 83 of the 112 graph skills with AP placements. Topics 3.1 to 3.7 add 11 skills, 132 practice questions and 33 written tasks. Teachers can give the target first. After help, check a different problem. Confirm the method later without prompts.
+The [teacher report](../../../outputs/hs-curriculum-review.html) covered 83 of the 112 graph skills with AP placements after the Topic 3.7 review. Topics 3.1 to 3.7 add 11 skills, 132 practice questions and 33 written tasks. Teachers can give the target first. After help, check a different problem. Confirm the method later without prompts.
 
 | Topics and written tasks | Skill rows | Parts per set | What to check |
 |---|---|---:|---|
@@ -77,7 +103,7 @@ IM3 Lesson 9.3 and AP Topic 3.1 share [row 843](../../../outputs/hs-curriculum-r
 
 The tests covered 4,500 scored parts across 12 versions per skill. Of 232 distinct earlier questions, 224 link to graph skills. The other eight give a lesson and question. All 66 related Integrated Math tests and both shared component tests passed. The final AP run passed 8,581 tests. One test skipped because the local Passwater files were absent. The [report suite](./hs-report.test.mjs) passed 108 of 109 tests. The remaining test expected four new skills to have no written work. After updating the expected list, both the placement test and the practice history test passed. Formatting, lint, type checks, builds and Measure Doctor passed in the isolated copy.
 
-**Remaining work.** Nine Unit 3 skills and 20 Unit 4 skills still need scored checks. Start with tangent transformations in Topic 3.8. Keep these separate from the existing construction in row 919. Check the additional demands in Topics 3.5 and 3.13 before inferring coverage from shared skills. School use remains unverified.
+**Next review.** The [trigonometry and polar review](#ap-trigonometry-and-polar-coordinates-on-23-december) covers the remaining nine Unit 3 skills. Check the additional demands in Topics 3.5 and 3.13 before inferring coverage from shared skills. School use remains unverified.
 
 ### AP composition and logarithms on 23 December
 
@@ -968,7 +994,7 @@ The isolated IM3 run passed 8,288 tests before the final standard corrections. T
 
 ### AP practice history and earlier skills on 22 December
 
-The Advanced Placement (AP) Precalculus gradebook shows the last 100 practice submissions in the class view. Use the [skill history](../../../apps/pre-calculus/app/teacher/gradebook/%5Bstudent%5D/page.tsx) for older attempts on the 83 independent skill checks in Topics 1.1–1.14, 2.1–2.15 and 3.1–3.8. This history covers scored skill checks. It excludes optional review answers and written grades.
+The Advanced Placement (AP) Precalculus gradebook shows the last 100 practice submissions in the class view. Use the [skill history](../../../apps/pre-calculus/app/teacher/gradebook/%5Bstudent%5D/page.tsx) for older attempts on the 92 independent skill checks in Units 1 to 3. This history covers scored skill checks. It excludes optional review answers and written grades.
 
 1. Open **Gradebook**. Select the student. Under **Practice results**, select **Review all skill checks**. Verify the student and class against school records. Work can span classes.
 2. Copy the practice rows. Use **Older practice** until you have all relevant pages. Each page examines up to 50 submissions. A page can have no skill checks. If you use a [temporary key](#temporary-review-keys-on-21-december), enter the same key on each page. Keep all rows private.
@@ -978,7 +1004,7 @@ The Advanced Placement (AP) Precalculus gradebook shows the last 100 practice su
 
 **Example.** On [skill 870](../../../outputs/hs-curriculum-review.html#skills-870), distinguish a sign error in the conjugate from an incorrect constant. Ask the student to identify the conjugate of 5 − 2i. If this step fails, check [skill 776](../../../outputs/hs-curriculum-review.html#skills-776) in Integrated Math 3 (IM3) Lesson 3.5. If only the product fails, check [complex multiplication](../../../outputs/hs-curriculum-review.html#skills-751) in IM3 Lesson 1.3. Preserve the correct conjugate. Then ask for a new factorization.
 
-**Evidence limits.** The [server](../../../apps/pre-calculus/convex/transferPractice.ts) checks the activity, submission time, original answers, marks and score. The copied rows omit names, school identifiers, answers and feedback. The report checks row consistency. It cannot establish the identity of a student from pasted text. The [updated practice review](#ap-periodic-functions-and-models-on-23-december) covers 232 operations. Of these, 224 link to a related skill. The other eight give the lesson and question only. A check can use the same skill as the target. No practice row grants credit, changes placement or enters a MAP Growth comparison.
+**Evidence limits.** The [server](../../../apps/pre-calculus/convex/transferPractice.ts) checks the activity, submission time, original answers, marks and score. The copied rows omit names, school identifiers, answers and feedback. The report checks row consistency. It cannot establish the identity of a student from pasted text. The [updated practice review](#ap-trigonometry-and-polar-coordinates-on-23-december) covers 269 operations. Of these, 261 link to a related skill. The other eight give the lesson and question only. A check can use the same skill as the target. No practice row grants credit, changes placement or enters a MAP Growth comparison.
 
 **Local verification.** The first tests found no history query, gradebook link or practice panel. Tests checked 216 attempts over five pages. The [question test](../../../apps/pre-calculus/__tests__/lib/practice/transfer-recovery.test.ts) checked the operation and earlier question for all 924 scored parts. In a disposable local class, a student submitted one question in the browser. The same signed-in session sent 107 more attempts through the scoring route. The first browser check failed to locate the populated export field by its label. The corrected check read 50, 50 and 8 rows from the three pages. The teacher report matched all 108 results and 55 review paths. The link to skill 776 opened the correct skill. We verified the view at 390 pixels.
 

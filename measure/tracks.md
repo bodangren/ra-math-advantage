@@ -1,7 +1,8 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
-   The [periodic functions and models review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-periodic-functions-and-models-on-23-december) covers AP Topics 3.1 to 3.7. Teachers can check 83 of 112 AP skills. Continue with tangent transformations.
+   The [AP trigonometry and polar review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-trigonometry-and-polar-coordinates-on-23-december) covers AP Topics 3.8 to 3.15. Teachers can check 92 of 112 AP skills. Continue with the 20 Unit 4 skills.
+   The [periodic functions and models review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-periodic-functions-and-models-on-23-december) covers AP Topics 3.1 to 3.7. Use the same coordinate check for Topics 3.3 and 3.13.
    The [AP composition and logarithms review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-composition-and-logarithms-on-23-december) covers Topics 2.7 to 2.15. Check the earlier operation for each missed part.
    The [AP sequence and model review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-sequences-and-exponential-models-on-22-december) covers Topics 2.1 to 2.6. Teachers can compare individual parts by date and check Common Core links on 58 AP skills.
    The [AP Unit 1 graph review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-unit-1-graph-skills-on-22-december) covers the last 12 of 47 skills. Teachers can review the original graphs and 36 more written tasks.

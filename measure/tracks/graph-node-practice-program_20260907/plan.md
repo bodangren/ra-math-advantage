@@ -562,7 +562,10 @@ This is in-scope implementation. Use the existing graph repair plans as detailed
     - [x] Check unit circle values, terminal slopes, reference angles and coordinates in Topics 3.2 and 3.3. Use exact fractions. Keep Topic 3.13 extensions separate. `64b3b45f4`
     - [x] Check parent graphs, parameters, transformations and models in Topics 3.4 to 3.7. Verify all 22 attempts, 33 written tasks and links to earlier questions across seven topics. `64b3b45f4`
     - [x] Verify the two equivalent sine rules on the Topic 3.6 key at all five points. Keep the solutions off the student copy. `64b3b45f4`
-    - [ ] Continue independent checks in Topics 3.8 to 3.15 and Unit 4. Check tangent transformations separately from construction. Check each response and link to earlier work.
+    - [x] Check [AP tangent transformations and inverse rules](./hs-curricular-coherence-review.md#ap-trigonometry-and-polar-coordinates-on-23-december) in Topics 3.8 and 3.9. Preserve tangent construction. `45af50e06`
+    - [x] Verify equations, inequalities, reciprocal functions and identities in Topics 3.10 to 3.12. Check excluded inputs separately. `45af50e06`
+    - [x] Check polar coordinates, curves and rates in Topics 3.13 to 3.15. Verify the shared coordinate check, 18 attempts and 27 written tasks across Topics 3.8 to 3.15. `45af50e06`
+    - [ ] Continue independent checks for the 20 Unit 4 skills. Start with parametric equations in Topic 4.1. Check each response and link to earlier work.
     - [ ] Verify the return to a different independent problem in each school course. Test a student who enters a later course without earlier results. Confirm the teacher decision before the student skips work.
     - [ ] Verify the [school release path](./hs-curricular-coherence-review.md#school-release-on-22-december) in the release tracks. Check the IM3 and AP Precalculus pilot. Verify both later imports before reporting four courses live.
     - [x] Verify the [IM3 Module 9 graph and teacher checks](./hs-curricular-coherence-review.md#im3-module-9-graph-on-22-december). Separate 23 optional links from the 130 prerequisites. Match the exported codes to the IM2 reciprocal, IM3 reference angle and AP unit circle checks. See `92fc42b` and `f60d427d5`.
