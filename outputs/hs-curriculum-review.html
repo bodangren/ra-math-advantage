@@ -84583,11 +84583,239 @@
       }
 
       if (
-        /^(?:s(?:37|39|230|284|850)[abc]|(?:peak|range|axes|linear|turn|money|branch|step|abs)[ABC]|verify49|verify129|verify265|verify640|verify704|verify741|verify862|axis37|entry704|entry49|entry129|entry265|entry640|entry741|entry862|c41|c49|r49|c121|r129|c230|r640|r741|c853|r866)$/.test(
+        /^(?:s(?:37|39|230|284|850)[abc]|(?:peak|range|axes|linear|turn|money|branch|step|abs|read|trend|sketch|select|match)[ABC]|verify49|verify129|verify265|verify640|verify704|verify741|verify862|axis37|entry704|entry49|entry129|entry265|entry640|entry741|entry862|c41|c49|r49|c121|r129|c230|r640|r741|c853|r866)$/.test(
           name,
         )
       ) {
         const figures = {
+          readA: {
+            bounds: [-3, 4, -5, 5],
+            description:
+              "Axes x and y have unit spacing. Marked points are (0, −1), (2, 3). The solid line passes through (−2, −5), (3, 5).",
+            lines: [
+              [
+                [-2, -5],
+                [3, 5],
+              ],
+            ],
+            points: [
+              [0, -1],
+              [2, 3],
+            ],
+          },
+          readB: {
+            bounds: [0, 10, 0, 6],
+            description:
+              "Axes x and y have unit spacing. Marked points are (4, 5), (8, 3). The solid line passes through (2, 6), (10, 2).",
+            lines: [
+              [
+                [2, 6],
+                [10, 2],
+              ],
+            ],
+            points: [
+              [4, 5],
+              [8, 3],
+            ],
+          },
+          readC: {
+            bounds: [-3, 6, -3, 5],
+            description:
+              "Axes x and y have unit spacing. One line passes through the marked points (−3, 4) and (3, 0).",
+            lines: [
+              [
+                [-3, 4],
+                [6, -2],
+              ],
+            ],
+            points: [
+              [-3, 4],
+              [3, 0],
+            ],
+          },
+          trendA: {
+            bounds: [0, 8, 0, 9],
+            description:
+              "Axes x and y have unit spacing. Marked points are (1, 2), (2, 1), (3, 4), (4, 3), (5, 6), (6, 5), (7, 8).",
+            points: [
+              [1, 2],
+              [2, 1],
+              [3, 4],
+              [4, 3],
+              [5, 6],
+              [6, 5],
+              [7, 8],
+            ],
+          },
+          trendB: {
+            bounds: [0, 8, 0, 9],
+            description:
+              "Axes x and y have unit spacing. Marked points are (1, 5), (2, 2), (3, 7), (4, 4), (5, 7), (6, 2), (7, 5).",
+            points: [
+              [1, 5],
+              [2, 2],
+              [3, 7],
+              [4, 4],
+              [5, 7],
+              [6, 2],
+              [7, 5],
+            ],
+          },
+          trendC: {
+            bounds: [0, 8, 0, 9],
+            description:
+              "Axes x and y have unit spacing. Marked points are (1, 8), (2, 5), (3, 7), (4, 4), (5, 2), (6, 3), (7, 1).",
+            points: [
+              [1, 8],
+              [2, 5],
+              [3, 7],
+              [4, 4],
+              [5, 2],
+              [6, 3],
+              [7, 1],
+            ],
+          },
+          sketchA: {
+            bounds: [0, 7, 0, 8],
+            description:
+              "Axes x and y have unit spacing. Marked points are (1, 3), (2, 2), (3, 5), (4, 4), (5, 7), (6, 6).",
+            points: [
+              [1, 3],
+              [2, 2],
+              [3, 5],
+              [4, 4],
+              [5, 7],
+              [6, 6],
+            ],
+          },
+          sketchB: {
+            bounds: [0, 7, 0, 8],
+            description:
+              "Axes x and y have unit spacing. Marked points are (1, 7), (2, 5), (3, 6), (4, 3), (5, 4), (6, 2).",
+            points: [
+              [1, 7],
+              [2, 5],
+              [3, 6],
+              [4, 3],
+              [5, 4],
+              [6, 2],
+            ],
+          },
+          sketchC: {
+            bounds: [0, 7, 0, 8],
+            description:
+              "Axes x and y have unit spacing. Marked points are (1, 2), (2, 4), (3, 3), (4, 3), (5, 5), (6, 5).",
+            points: [
+              [1, 2],
+              [2, 4],
+              [3, 3],
+              [4, 3],
+              [5, 5],
+              [6, 5],
+            ],
+          },
+          selectA: {
+            bounds: [0, 7, 0, 8],
+            description:
+              "Axes x and y have unit spacing. Marked points are (1, 4), (2, 2), (3, 5), (4, 3), (5, 6), (6, 5). The solid line passes through (0, 2), (7, 5.5).",
+            lines: [
+              [
+                [0, 2],
+                [7, 5.5],
+              ],
+            ],
+            points: [
+              [1, 4],
+              [2, 2],
+              [3, 5],
+              [4, 3],
+              [5, 6],
+              [6, 5],
+            ],
+          },
+          selectB: {
+            bounds: [0, 7, 0, 8],
+            description:
+              "Axes x and y have unit spacing. Marked points are (1, 6), (2, 7), (3, 3), (4, 4), (5, 1), (6, 2). The solid line passes through (0, 7), (7, 0).",
+            lines: [
+              [
+                [0, 7],
+                [7, 0],
+              ],
+            ],
+            points: [
+              [1, 6],
+              [2, 7],
+              [3, 3],
+              [4, 4],
+              [5, 1],
+              [6, 2],
+            ],
+          },
+          selectC: {
+            bounds: [0, 7, 0, 8],
+            description:
+              "Axes x and y have unit spacing. Marked points are (1, 1), (2, 3), (3, 4), (4, 2), (5, 5), (6, 6). The line passes through (0, 1) and (3, 3).",
+            lines: [
+              [
+                [0, 1],
+                [7, 5.666666666666667],
+              ],
+            ],
+            points: [
+              [1, 1],
+              [2, 3],
+              [3, 4],
+              [4, 2],
+              [5, 5],
+              [6, 6],
+            ],
+          },
+          matchA: {
+            bounds: [-4, 4, -4, 4],
+            description:
+              "Axes x and y have unit spacing. The solid line passes through (−4, −3), (4, 1). The dashed line passes through (−4, 3), (4, −1).",
+            lines: [
+              [
+                [-4, -3],
+                [4, 1],
+              ],
+              [
+                [-4, 3],
+                [4, -1],
+              ],
+            ],
+          },
+          matchB: {
+            bounds: [-4, 4, -4, 4],
+            description:
+              "Axes x and y have unit spacing. The solid line passes through (−4, 1), (4, −3). The dashed line passes through (−4, 3), (4, −1).",
+            lines: [
+              [
+                [-4, 1],
+                [4, -3],
+              ],
+              [
+                [-4, 3],
+                [4, -1],
+              ],
+            ],
+          },
+          matchC: {
+            bounds: [-4, 4, -4, 4],
+            description:
+              "Axes x and y have unit spacing. The solid line passes through (−1, −4), (3, 4). The dashed line passes through (−4, −3), (4, 1).",
+            lines: [
+              [
+                [-1, -4],
+                [3, 4],
+              ],
+              [
+                [-4, -3],
+                [4, 1],
+              ],
+            ],
+          },
           axesA: {
             bounds: [0, 10, 0, 500],
             description:
@@ -87716,6 +87944,14 @@
       draw();
     }
 
+    function objectiveLimit(skill, course) {
+      return skill.Objectives.split(" | ").some((code) => code.startsWith(course + "-"))
+        ? ""
+        : "<p>Record skill evidence only. This skill has no linked objective in " +
+            esc(course) +
+            ". Check the objective separately before awarding credit.</p>";
+    }
+
     function practiceChecks(start, mode) {
       const prerequisites = mode === "prerequisites";
       const shared = mode === "shared";
@@ -87796,6 +88032,7 @@
             esc(step) +
             "</p>" +
             (limit ? "<p>" + esc(limit) + "</p>" : "") +
+            (independent ? objectiveLimit(row, source) : "") +
             methodLinks(n);
         }
         if (prerequisites) {
@@ -90920,6 +91157,692 @@
           "The vertex is (−1, 1). The point (3, 3) gives 3 = 4a + 1. Thus y = 1 + |x + 1|/2. Moving two units away from the vertex increases the output by 1.",
         ],
       ],
+      98: [
+        [
+          "Which of (−2, 7) and (3, −4) lie on y = 3 − 2x? Show a numerical check for each point.",
+          "At x = −2, the right side is 3 + 4 = 7. The first point lies on the line. At x = 3, the result is −3, so (3, −4) fails the check.",
+        ],
+        [
+          "A student marks (1, 5) and (5, 1) on 2x + 3y = 13. Check each mark using both coordinates.",
+          "For (1, 5), 2 + 15 = 17. Reject that mark. For (5, 1), 10 + 3 = 13. Keep that mark.",
+        ],
+        [
+          "Test the points (−4, 0), (0, 2) and (2, 4) against y − 1 = (x + 2)/2. Show the two sides for each.",
+          "At (−4, 0), both sides equal −1. At (0, 2), both equal 1. These points lie on the line. At (2, 4), the sides are 3 and 2. Reject that point.",
+        ],
+      ],
+      99: [
+        [
+          "The point (−1, 5) lies on y = 2 − 3x. Find another point with positive x. Check it in the equation.",
+          "For example, choose x = 2. Then y = 2 − 6 = −4. The point (2, −4) satisfies −4 = 2 − 3(2). Accept any checked point with x positive.",
+        ],
+        [
+          "A line has slope −2/3 and passes through (4, 1). Find another point with integer coordinates to the left of this point. Verify the slope.",
+          "Move 3 left and 2 up to (1, 3). The slope is (3 − 1)/(1 − 4) = −2/3. Accept any integer point to the left that gives this slope.",
+        ],
+        [
+          "The line 3x − 2y = 8 passes through (2, −1). Find a different point on this line where y is positive. Verify it.",
+          "One choice is x = 4. Solve 12 − 2y = 8 to get y = 2. Check (4, 2) with 12 − 4 = 8. Accept any verified point with y positive.",
+        ],
+      ],
+      100: [
+        [
+          "A tank holds V = 240 − 6t liters after t minutes of draining. Interpret the slope and vertical intercept. Include units.",
+          "The slope is −6 liters per minute. The tank loses 6 liters each minute. At t = 0, the vertical intercept gives the initial volume of 240 liters.",
+        ],
+        [
+          "A bike rental costs C = 2.50h + 7 dollars for h hours. Explain the meaning and units of 2.50 and 7 for a customer.",
+          "The slope is $2.50 per hour. Each extra hour adds $2.50. The intercept is $7, the fixed charge when the rental begins.",
+        ],
+        [
+          "For the first hour of warming, a sensor reports T = −8 + 0.4m degrees Celsius after m minutes. Describe both parameters, including their signs and units.",
+          "The intercept is −8 °C. The initial temperature is 8 °C below zero. The positive slope means the temperature increases by 0.4 °C per minute.",
+        ],
+      ],
+      101: [
+        [
+          "A bus starts a trip with 90 L of fuel. It uses 12 L each hour at a constant rate. Model the fuel left after t hours. Check the start and the first hour.",
+          "Use F(t) = 90 − 12t liters while fuel remains. F(0) = 90 and F(1) = 78. The drop of 12 L in one hour agrees with the rate.",
+        ],
+        [
+          "A candle is 16 cm tall when lit. Its height decreases by 3 mm each hour. Write a model for its height in centimeters after h hours. Verify the starting height and the change in two hours.",
+          "Convert 3 mm to 0.3 cm. Use H(h) = 16 − 0.3h cm while it burns. H(0) = 16 and H(2) = 15.4. The decrease is 0.6 cm in two hours.",
+        ],
+        [
+          "A diver starts 7 m below sea level and rises at 0.5 m per second. Model the diver’s position relative to sea level until the diver reaches the surface. Check the start and the time at the surface.",
+          "Take upward as positive. The position is p(t) = −7 + 0.5t meters after t seconds. The initial value is −7. Each second adds 0.5 m. Solving p(t) = 0 gives t = 14 seconds.",
+        ],
+      ],
+      102: [
+        [
+          "A stall charges a fixed fee plus a constant price per badge. An order of 4 badges costs $17. An order of 10 costs $35. Model the cost of n badges. Identify both charges.",
+          "The rate is (35 − 17)/(10 − 4) = $3 per badge. The fee is 17 − 3(4) = $5. Use C(n) = 5 + 3n dollars. Ten badges cost 5 + 30 = $35.",
+        ],
+        [
+          "A pool drains at a constant rate from the start. It has 760 L left after 3 minutes and 520 L after 9 minutes. Model the volume after t minutes. Find the initial volume.",
+          "The change per minute is (520 − 760)/(9 − 3) = −40 L. Add back the first 120 L to get 880 L at the start. Use V(t) = 880 − 40t liters until empty.",
+        ],
+        [
+          "A platform rises steadily. At 8 seconds it is 1 m above ground. At 2 seconds it was 2 m below ground. Model its signed height in meters from the start through 8 seconds. Find its starting position.",
+          "Use positive heights above ground. The slope is (1 − (−2))/(8 − 2) = 0.5 m per second. At zero seconds the height was −2 − 0.5(2) = −3 m. Use H(t) = 0.5t − 3. The platform began 3 m below ground.",
+        ],
+      ],
+      103: [
+        [
+          "Write the line through (−3, 4) and (5, 4). Then write the line through (−3, 4) and (−3, −2). Give the fixed coordinate and direction of each line.",
+          "The first pair has y fixed at 4. Its horizontal line is y = 4. The second pair has x fixed at −3. Its vertical line is x = −3.",
+        ],
+        [
+          "A rectangle has consecutive corners A(2, −5), B(2, 1) and C(−6, 1). Write equations for the lines along AB and BC. Explain their directions.",
+          "On AB, x stays at 2. The vertical line is x = 2. On BC, y stays at 1. The horizontal line is y = 1.",
+        ],
+        [
+          "One line passes through (0, −2) and (0, 6). Another passes through (−7, −2) and (3, −2). Name the fixed coordinate in each pair. Write and classify each line.",
+          "Both points in the first pair have x = 0. This is the vertical axis. Both points in the second pair have y = −2. This is a horizontal line.",
+        ],
+      ],
+      104: [
+        [
+          "Write the equation of the line. Explain which feature of the graph gives the constant term in slope-intercept form. @readA",
+          "Read (0, −1) on the vertical axis. The slope to (2, 3) is 4/2 = 2. The equation is y = 2x − 1.",
+        ],
+        [
+          "Use two marked points to write an equation for the line. Does the upper end of the visible line give its y-intercept? Explain. @readB",
+          "From (4, 5) to (8, 3), the slope is −2/4 = −1/2. Use 5 = −2 + b to get y = −x/2 + 7. The top edge meets the line at x = 2. The y-intercept lies above the window.",
+        ],
+        [
+          "Find the equation of this line from its graph. Show how to check it using the horizontal intercept. @readC",
+          "Using (−3, 4) and (3, 0) gives slope −4/6 = −2/3. The vertical intercept is 2. Check y = 2 − 2x/3 at x = 3. It gives y = 0 as shown.",
+        ],
+      ],
+      105: [
+        [
+          "A table has inputs x = 2, 5, 8 and outputs y = 1, 7, 13 in order. Write a linear equation. Show the rate and the value at x = 0.",
+          "Each increase of 3 in x adds 6 to y. The rate is 2. Subtract 2(2) from 1 to get −3 at zero. The equation is y = 2x − 3.",
+        ],
+        [
+          "Use the table to find a linear rule. Inputs x = −4, 2, 6. Outputs y = 8, 5, 3 in order. Check the rate on both intervals and find the intercept.",
+          "The rates are −3/6 and −2/4. Both equal −1/2. Use (2, 5) to find the intercept 5 − (−1/2)(2) = 6. The rule is y = −x/2 + 6.",
+        ],
+        [
+          "A table for a linear function lists inputs x = 7, 3, −5 and outputs y = 8, 2, −10 in the same order. Find the equation and explain how you recover the missing row for x = 0.",
+          "The rates are (2 − 8)/(3 − 7) = 3/2 and (−10 − 2)/(−5 − 3) = 3/2. Move 3 units left from (3, 2) to get 2 − 9/2 = −5/2 at zero. Use y = (3/2)x − 5/2.",
+        ],
+      ],
+      109: [
+        [
+          "For each pair, decide whether the lines are parallel, perpendicular or neither. Explain. A. y = 2x − 1 and y = 5 + x/2. B. y = 3 and x = 3. C. y = 2x + 7 and y = 2x.",
+          "A. The slopes 2 and 1/2 differ and have product 1. The pair is neither. B. The horizontal and vertical lines are perpendicular. C. Equal slopes and different intercepts give parallel lines.",
+        ],
+        [
+          "Classify each pair as parallel, perpendicular or neither. Compare the directions. A. x = −4 and y = 0. B. 3x + y = 8 and y = −3x − 1. C. y = 3x and y = x/3 + 1.",
+          "A. A vertical line and a horizontal line are perpendicular. B. Both slopes are −3. The intercepts are 8 and −1, so the lines are parallel. C. The slopes differ and their product is 1. The pair is neither.",
+        ],
+        [
+          "Which pairs are parallel, perpendicular or neither? Justify each choice. A. y = 6 and x = −1. B. 2y = x − 6 and y = x/2. C. y = −x + 4 and y = −2x + 4.",
+          "A. A horizontal and a vertical line are perpendicular. B. Both slopes are 1/2 with different intercepts −3 and 0. These lines are parallel. C. Different slopes with product 2 give neither relationship.",
+        ],
+      ],
+      110: [
+        [
+          "Rewrite y − 4 = −2(x + 3) in slope-intercept form. Show the expansion and identify the intercept.",
+          "Distribute −2 to get y − 4 = −2x − 6. Add 4 to get y = −2x − 2. The y-intercept is (0, −2).",
+        ],
+        [
+          "Convert y + 5 = 3(x − 2) to slope-intercept form. Show the constant after distribution and the final y-intercept.",
+          "The expansion gives y + 5 = 3x − 6. Subtract 5 from both sides. The equation is y = 3x − 11 with y-intercept (0, −11).",
+        ],
+        [
+          "A student writes y = −x/2 + 7 for y + 3 = (−1/2)(x − 8). Check the expansion. Find the correct slope-intercept form and y-intercept.",
+          "Distribution gives y + 3 = −x/2 + 4. Subtract 3 to isolate y. The result is y = −x/2 + 1. The y-intercept is (0, 1).",
+        ],
+      ],
+      111: [
+        [
+          "The points (−2, 1), (2, 7) and (8, k) lie on one line. Find k and verify that the third point is on the line.",
+          "The first slope is 6/4 = 3/2. From x = 2 to 8 the rise is 6(3/2) = 9. Thus k = 16. Check (16 − 7)/(8 − 2) = 3/2.",
+        ],
+        [
+          "Find h so that (1, 8), (h, 2) and (7, −1) are collinear. Check your answer with the given points.",
+          "The slope through the known points is (−1 − 8)/(7 − 1) = −3/2. Solve 2 − 8 = (−3/2)(h − 1) to get h = 5. The slopes are −6/4 and −3/2, which agree.",
+        ],
+        [
+          "A straight path runs through (−6, −4) and (3, 2). A marker on this path has x = −3. Find its y-coordinate. Show that all three points are collinear.",
+          "The slope is 6/9 = 2/3. A run of 3 from (−6, −4) gives a rise of 2. The marker is (−3, −2). The next slope is (2 + 2)/(3 + 3) = 2/3.",
+        ],
+      ],
+      112: [
+        [
+          "Graph the line through (−2, 1) with slope 3/4. Label the given point, a second point and one rise and run.",
+          "Plot (−2, 1). Move 4 right and 3 up to (2, 4). Mark the run and rise. Draw a straight line through the points and extend it both ways.",
+        ],
+        [
+          "On a coordinate grid, graph y − 3 = (−2/3)(x − 1). Label the given point and a second point. Show the slope step.",
+          "Start at (1, 3). Mark a run of 3 right and a rise of −2 to (4, 1). Draw the full straight line through both points.",
+        ],
+        [
+          "Draw the line with slope −3/2 through (3, −2). Show a step to the left. Label both points and the changes in x and y.",
+          "Plot (3, −2). Use a run of −2 and a rise of 3 to reach (1, 1). The ratio 3/(−2) gives the slope. Draw the line in both directions.",
+        ],
+      ],
+      116: [
+        [
+          "Write an equation in point-slope form for the line through (−2, 3) with slope 4. Show how you used both coordinates.",
+          "Use y − 3 = 4(x − (−2)), which gives y − 3 = 4(x + 2). The given point makes both sides zero.",
+        ],
+        [
+          "A line passes through (5, −1) with slope −2/3. Write its equation in point-slope form. Check the given point.",
+          "Substitute the slope and point to get y + 1 = (−2/3)(x − 5). At (5, −1), both sides are zero.",
+        ],
+        [
+          "A line has slope 1/2 and contains (−6, −4). Write the point-slope equation using this point. Explain both signs inside the differences.",
+          "Subtract the coordinates to get y − (−4) = (1/2)(x − (−6)). Each subtraction of a negative gives addition. Thus y + 4 = (1/2)(x + 6).",
+        ],
+      ],
+      118: [
+        [
+          "A line crosses the axes at (6, 0) and (0, 4). Write Ax + By = C with integer coefficients. Verify both crossings.",
+          "The intercept form is x/6 + y/4 = 1. Multiply by 12 to get 2x + 3y = 12. At the crossings, 2(6) = 12 and 3(4) = 12. Accept equivalent standard forms.",
+        ],
+        [
+          "The x-intercept is −3 and the y-intercept is 5. Find the standard form Ax + By = C with integer coefficients. Check both points.",
+          "Use x/(−3) + y/5 = 1. Multiply by −15 to get 5x − 3y = −15. At (−3, 0) and (0, 5), the left side is −15. Accept equivalent standard forms.",
+        ],
+        [
+          "A line crosses the x-axis at 5/2 and the y-axis at −5. Find a standard equation with integer coefficients. Use both crossings to check it.",
+          "Start with x/(5/2) + y/(−5) = 1. Multiply by 5 to get 2x − y = 5. The checks are 2(5/2) = 5 and −(−5) = 5. Accept equivalent standard forms.",
+        ],
+      ],
+      119: [
+        [
+          "Write a standard equation Ax + By = C with integer coefficients for each line. Check both points in each case. A. (1, 4) and (3, 1). B. (−2, 6) and (−2, −3).",
+          "A. A run of 2 gives a rise of −3. Use 3x + 2y = 11 since 3 + 8 = 9 + 2 = 11. B. Both points have x = −2. Use x = −2. Accept equivalent standard forms.",
+        ],
+        [
+          "For each pair, write the line in standard form with integer coefficients. Verify each point. A. (5, 0) and (5, 9). B. (−3, −2) and (1, 0).",
+          "A. Both x-values are 5, so x = 5. B. The slope is 2/4 = 1/2. From 2y = x − 1 obtain x − 2y = 1. The points give −3 + 4 = 1 and 1 − 0 = 1. Accept equivalent standard forms.",
+        ],
+        [
+          "Find a standard equation with integer coefficients for each line. Verify both points. A. (−4, 1) and (2, 5). B. (0, 3) and (0, −4).",
+          "A. The slope is 4/6 = 2/3. Rearrange 3(y − 1) = 2(x + 4) to get 2x − 3y = −11. The points give −8 − 3 = −11 and 4 − 15 = −11. B. Both x-values are zero. Use x = 0. Accept equivalent standard forms.",
+        ],
+      ],
+      121: [
+        [
+          "Classify the linear association. Explain how the points support your answer. @trendA",
+          "Positive. From left to right, y tends to increase even though some neighboring points drop. For example, the first two values are at most 2 and the last two are at least 5.",
+        ],
+        [
+          "A viewer sees a rise from x = 2 to x = 3 and calls the correlation positive. Classify the pattern using the whole plot. @trendB",
+          "There is no clear linear correlation. Values at equal distances on opposite sides of x = 4 are the same. The rises on one side balance the falls on the other.",
+        ],
+        [
+          "Decide whether the plot shows positive, negative or no clear linear correlation. Explain why one pair alone could mislead you. @trendC",
+          "Negative. Large responses tend to occur on the left and small ones on the right. The increase from (2, 5) to (3, 7) does not describe the full set.",
+        ],
+      ],
+      122: [
+        [
+          "The points are (1, 4), (2, 4), (3, 5) and (4, 8). Compare y = x + 3 and y = x + 4. Which fits better? Use the vertical gaps and the positions of the points.",
+          "For y = x + 3 the observed values minus the fitted values are 0, −1, −1 and 1. For y = x + 4 they are −1, −2, −2 and 0. The first line has smaller total absolute error, 3 versus 5, and points on both sides.",
+        ],
+        [
+          "For (0, 9), (1, 6), (2, 5), (3, 4) and (4, 1), choose between y = 9 − x and y = 9 − 2x. Compare the vertical errors. Does a shared intercept guarantee the same fit?",
+          "The first line misses by 0, 2, 2, 2 and 4 units. The second misses by 0, 1, 0, 1 and 0. Choose the second line. Despite the same intercept, its steeper decrease follows the observations more closely.",
+        ],
+        [
+          "Compare y = 2x and y = x + 3 for (1, 3), (2, 4), (3, 6), (4, 8) and (5, 9). One student counts only the points above and below each line. Which model has the smaller total vertical distance? Explain.",
+          "For y = 2x the absolute gaps are 1, 0, 0, 0 and 1. For y = x + 3 they are 1, 1, 0, 1 and 1. The first wins 2 to 4. Each has equal counts above and below, so balance alone cannot decide.",
+        ],
+      ],
+      124: [
+        [
+          "Describe two measurable quantities that you expect to show negative correlation. Name the observations and explain the direction.",
+          "Example. On one trip, record travel time and fuel remaining at several stops. Without refueling, later stops tend to have less fuel. Accept a plausible exposure and response with a decreasing trend.",
+        ],
+        [
+          "Propose a positive association between two numerical variables in a shop. Identify the units and explain why the pattern need not be perfect.",
+          "For each day, record the number of purchases and total sales in dollars. More purchases usually bring more sales, but purchase amounts vary. Accept other plausible increasing relationships.",
+        ],
+        [
+          "Give two measurements on packages that should show little linear association. Explain your choice. Change one variable to make a negative association plausible.",
+          "For unrelated shipments, weight in kg and time of day at arrival may have no trend if delivery times are random. Instead compare weight with remaining capacity in kg on the same empty cart after each single load. Heavier loads leave less capacity. Accept other justified pairs.",
+        ],
+      ],
+      125: [
+        [
+          "Draw a line of fit on the grid. Describe the positions of the observations relative to the line. @sketchA",
+          "One choice joins (0, 1) and (6, 7). For y = x + 1 the gaps alternate between 1 above and 1 below. Accept another increasing line through the middle with a similar balance.",
+        ],
+        [
+          "Sketch a straight line of fit. Explain why its direction and position match the cloud. @sketchB",
+          "For example, join (0, 8) to (6, 2). Relative to y = 8 − x, two points are above, two below and two on it. Accept other central lines with a similar decrease.",
+        ],
+        [
+          "Draw a reasonable line to model the trend. Explain how you checked the fit near both ends of the plot. @sketchC",
+          "For example, draw y = x/2 + 2 through (0, 2) and (6, 5). The first pair straddles the line. The last two points lie just above and on it. Accept similar central lines with a gentle rise.",
+        ],
+      ],
+      126: [
+        [
+          "A line of fit predicts distance d in meters from time t in seconds by d = 2.5t + 3. Observations cover 2 to 12 seconds. Estimate the time for a distance of 23 m. Interpret the estimate.",
+          "Set the response to 23. Then 2.5t = 20 and t = 8 seconds. This is the time at which the fitted distance is 23 m. An observed time can differ.",
+        ],
+        [
+          "A trend line for cooling gives temperature T in °C after m minutes as T = 86 − 1.5m for 0 ≤ m ≤ 30. About how many minutes correspond to 53 °C? Check your input.",
+          "Solve 53 = 86 − 1.5m. Thus m = 33/1.5 = 22 minutes. At 22 minutes the fitted temperature is 86 − 33 = 53 °C.",
+        ],
+        [
+          "A line of fit for shipping cost in dollars against mass in kilograms goes through (2, 11) and (6, 23). What mass corresponds to a fitted cost of $20?",
+          "The line rises $12 in 4 kg, or $3 per kg. An increase from $11 to $20 takes 3 more kg. The fitted mass is 2 + 3 = 5 kg.",
+        ],
+      ],
+      127: [
+        [
+          "A greenhouse tracks plant heights from day 4 through day 20. The fitted line gives 80 cm at day 60. Assess the prediction. Name a growth assumption and a way to test it.",
+          "Day 60 is well outside the data. Growth might slow as plants mature. The prediction assumes a steady rate for 40 more days. Measure comparable plants through day 60 and check the errors.",
+        ],
+        [
+          "Delivery times for routes of 10 to 50 km follow a roughly linear trend. The dispatcher uses it for 35 km and 150 km. Which estimate has better support? Explain a condition that could change.",
+          "35 km is inside the observed range. The 150 km prediction extends the trend far beyond 50 km. Highway speeds, traffic or required breaks could change the minutes per kilometer.",
+        ],
+        [
+          "A bakery fits a line to weekly production costs for 300 to 700 loaves. Is its estimate for 80 loaves dependable? Explain one assumption and identify data that would help.",
+          "80 is below 300. The estimate assumes the same cost behavior at much smaller volumes. Minimum staffing or loss of bulk pricing could change it. Check weeks with output near 80.",
+        ],
+      ],
+      128: [
+        [
+          "For trips from 3 to 18 km, a fare model is F = 2.4d + 5 dollars. Interpret the vertical intercept. Does the sample establish the actual starting fee?",
+          "At d = 0 the line gives $5. This is a possible fixed fee. Zero lies outside 3 to 18 km, so the fitted intercept alone cannot establish the fee.",
+        ],
+        [
+          "A model gives water remaining in liters as V = 90 − 6t after t minutes. Data cover 0 through 10 minutes. Interpret both intercepts and state which one is outside the data.",
+          "At t = 0 the fitted starting volume is 90 L. Solving 90 − 6t = 0 gives an estimated empty time of 15 minutes. Only the latter lies outside the observed times.",
+        ],
+        [
+          "A line of fit for the mass of packed crates is M = 0.8n + 1.6 kg, based on crates holding 2 to 12 jars. What might each intercept mean? Which is impossible in context?",
+          "At n = 0 the estimated mass of an empty crate is 1.6 kg. This is outside the observed counts. Solving M = 0 gives n = −2. A negative jar count is impossible.",
+        ],
+      ],
+      130: [
+        [
+          "A fitted line gives the time in minutes to wrap n parcels as t = 1.4n + 3. Estimate the time for 15 parcels. Explain what the estimate means.",
+          "Insert n = 15. The prediction is 1.4 × 15 + 3 = 24 minutes. Individual batches of 15 can take more or less time.",
+        ],
+        [
+          "A line predicting battery charge in percent against hours of use passes through (1, 91) and (5, 55). Predict the charge after 3.5 hours.",
+          "The line loses (91 − 55)/4 = 9 percentage points per hour. At 3.5 hours the predicted charge is 91 − 9 × 2.5 = 68.5%.",
+        ],
+        [
+          "A trend line for kiln energy use is E = 18 + 0.65m, where m is mass in kg and E is energy in kilowatt-hours. Predict energy for 32 kg. Round to the nearest whole kilowatt-hour.",
+          "At m = 32, the fitted value is 18 + 0.65 × 32 = 38.8 kilowatt-hours. The rounded estimate is 39 kilowatt-hours.",
+        ],
+      ],
+      131: [
+        [
+          "Choose and label two points on the drawn line of fit. Write its equation. Why might two observations give another answer? @selectA",
+          "One pair is (2, 3) and (6, 5). The slope is 2/4 = 1/2 and 3 = 1 + b gives b = 2. Thus y = x/2 + 2. The observations can lie off the line.",
+        ],
+        [
+          "Select two grid intersections on the fit line. Use them to write an equation. Check it using a third point on the line. @selectB",
+          "For example, (1, 6) and (5, 2) give −4/4 = −1. The line is y = 7 − x. At x = 3 the line gives 4, even though the observation gives 3.",
+        ],
+        [
+          "Mark two points of your choice on the line of fit. Use the coordinates to find the slope and write the equation. @selectC",
+          "For example, use (3, 3) and (6, 5). The slope is 2/3 and 3 = 2 + b gives b = 1. Thus y = 2x/3 + 1. Accept equivalent equations from other points on the line.",
+        ],
+      ],
+      134: [
+        [
+          "Gardeners choose whether to use compost. Those who use it grow more tomatoes. Assess the claim that compost caused the higher yields. How could a study test it?",
+          "The comparison alone cannot establish causation. The gardeners chose the treatment. They may also water more often. Compare yields after randomly assigning comparable plots to compost or no compost under the same care.",
+        ],
+        [
+          "A factory randomly assigns 400 comparable parts to two cooling procedures. Workers change only the cooling method. A reliable difference in breakage remains after accounting for chance. What causal claim is reasonable?",
+          "Random assignment and control of other conditions support an effect of the cooling method on breakage for parts like those tested. A result for other materials would require more evidence.",
+        ],
+        [
+          "A town randomly samples households and finds that homes with insulation have lower heating bills. A reporter credits the insulation for the entire difference. Evaluate the claim using the study design.",
+          "Random sampling helps represent the town. It does not assign insulation. Building age or size might affect bills and insulation use. The comparison alone cannot identify the entire difference as a treatment effect.",
+        ],
+      ],
+      136: [
+        [
+          "Road crews use more salt on days with more collisions. Does the evidence show association, a causal effect or both? Cite the design and one alternative explanation.",
+          "The daily records show positive association. The records give no evidence of random assignment. Severe ice can increase both salt use and collisions. The observations alone do not establish a causal effect.",
+        ],
+        [
+          "Researchers randomly assign identical seeds to two light levels and keep all other conditions the same. The higher level consistently produces greater growth beyond what chance can explain. Describe the association and assess causation.",
+          "Greater light is associated with greater growth. Random assignment, common conditions and a difference beyond chance support a causal effect in the tested range for these seeds.",
+        ],
+        [
+          "Shops with longer queues tend to have higher daily sales. A manager says making customers wait will raise sales. Classify the relationship and justify your decision using the method of data collection.",
+          "This is a positive association from observations across shops. The comparison gives no evidence of random assignment. More customers could produce both queues and sales. The data do not establish the proposed cause.",
+        ],
+      ],
+      137: [
+        [
+          "A city finds that neighborhoods with more bicycle racks have more cyclists. Explain two ways the variables could be related. Why does the association alone leave the effect of adding racks uncertain?",
+          "Racks could attract cyclists, or the city could install racks where cycling is already popular. The association cannot separate the two directions of influence.",
+        ],
+        [
+          "Sales of fans and cold drinks rise together. Explain why a strong positive correlation cannot establish that buying a fan increases demand for cold drinks.",
+          "Hot weather can raise demand for each product independently. The data can show a strong association without any effect of fan purchases on drink sales.",
+        ],
+        [
+          "Over ten years a museum records increases in both admission prices and visits. Explain how both can rise without higher prices attracting visitors. What comparison is missing?",
+          "Tourism may grow over time even while prices rise. We do not know attendance under a lower price with the same tourism and exhibits. The two time trends alone cannot isolate a price effect.",
+        ],
+      ],
+      138: [
+        [
+          "Larger umbrella sales tend to occur on days with lower park attendance. Name a common cause. Explain both effects and how they give the observed direction.",
+          "Rain can increase demand for umbrellas and discourage park visits. The opposite effects create a negative association. Accept another cause that explains both directions.",
+        ],
+        [
+          "Across towns, the number of streetlights increases with the number of grocery stores. Suggest one lurking variable. Explain its link to each count.",
+          "Population is one candidate. Larger populations usually require more streets with lighting and more shops for food. Both counts can rise with population.",
+        ],
+        [
+          "Homes with more windows tend to cost more to heat. Propose a common cause, explain each connection and describe a fairer comparison.",
+          "A larger floor area often means more windows and more space to heat. Compare similar-sized homes with different window counts. Other features such as insulation may still differ.",
+        ],
+      ],
+      141: [
+        [
+          "A delivery takes 37 minutes. A line of fit predicted 42 minutes. Calculate the residual and explain the direction of the error.",
+          "Observed minus predicted is 37 − 42 = −5 minutes. The model overestimated the delivery time by 5 minutes.",
+        ],
+        [
+          "A crop model predicts yields of 8.6 and 9.2 tonnes for two fields. The observed yields are 9.1 and 9.0 tonnes in that order. Find both residuals. Which estimate is closer?",
+          "The residuals are 9.1 − 8.6 = 0.5 tonne and 9.0 − 9.2 = −0.2 tonne. The second estimate has smaller absolute error.",
+        ],
+        [
+          "A line predicts a cost of $18 for a repair. The actual charge is $21.50. Find the residual. A second job had a residual of zero. What does that tell you?",
+          "The first residual is $21.50 − $18 = $3.50. The model underestimated the charge. A zero residual means the second actual cost equals its predicted cost.",
+        ],
+      ],
+      142: [
+        [
+          "Data are (1, 4), (2, 4), (3, 8). A student draws y = 2x + 1. Software gives y = 2x + 4/3. Compare sums of squared vertical errors. Which model is better by this rule?",
+          "For the student line, residuals 1, −1, 1 give 3. The regression residuals are 2/3, −4/3, 2/3. Their squares total 24/9 = 8/3. The regression line has the smaller total.",
+        ],
+        [
+          "For (0, 8), (1, 5), (2, 5) and (3, 2), a student proposes y = 8 − 2x. Regression gives y = 7.7 − 1.8x. Which has smaller total absolute error? Does this contradict least squares?",
+          "The student line gives absolute errors 0, 1, 1 and 0 for a total of 2. Regression gives 0.3, 0.9, 0.9 and 0.3 for 2.4. The student line wins by this rule. Least squares minimizes the sum of squared errors.",
+        ],
+        [
+          "Data are (0, 3), (1, 3), (2, 7), (3, 9) and (4, 9). Compare a student line y = 1.5x + 3 with the regression line y = 1.8x + 2.6. Use the sum of squared errors. Show the residuals.",
+          "The student residuals are 0, −1.5, 1, 1.5 and 0. Their squares sum to 5.5. Regression gives 0.4, −1.4, 0.8, 1 and −0.8. Their squares sum to 4.4. Choose regression by this criterion.",
+        ],
+      ],
+      144: [
+        [
+          "A city uses travel times from weekday rush-hour bus riders to predict trip times for all bus riders. Even for trips of the same distance, is the sample suitable? Explain and suggest an improvement.",
+          "Rush-hour trips can have heavier traffic than trips at other times. The sample misses off-peak and weekend trips. Sample trips randomly across times and days in proportion to ridership.",
+        ],
+        [
+          "A company randomly samples boxes from every shift in proportion to output this month. Its model predicts packing time from box mass. Assess its use for other boxes from this month and for a new automated line.",
+          "The shifts represent this month’s output. The model has support for similar boxes in the sampled mass range. Automation may change the relation. Collect new data before applying it on that line.",
+        ],
+        [
+          "A nursery estimates water use from height for 500 trees of one species in shade. Does the large sample support estimates for all species in full sun at those heights? Justify your answer.",
+          "No. The sample excludes other species and full sun. Both factors can affect water use at the same height. A larger sample of the same group does not resolve the mismatch.",
+        ],
+      ],
+      145: [
+        [
+          "A tank contains 120 L and drains at a fitted rate of 4 L per minute. Model V = 120 − 4t from the start until empty. State the possible times. Assess the prediction for minute 35.",
+          "Time and volume must both be nonnegative. Solve 120 − 4t ≥ 0 to get 0 ≤ t ≤ 30 minutes. At 35 minutes the model gives −20 L, which is impossible.",
+        ],
+        [
+          "A lift holds at most 12 passengers. The fitted loading time is T = 6 + 2.5p seconds for p passengers. State the possible inputs. A worker predicts 37.25 seconds for 12.5 passengers. Evaluate the claim.",
+          "The inputs are whole numbers from 0 through 12. The arithmetic gives 37.25 seconds, but 12.5 exceeds capacity and is not a whole passenger count.",
+        ],
+        [
+          "A fitted line gives charge C = 28 + 3t percent for t minutes after a device starts charging. Give the longest interval allowed by time and charge limits. Can the device reach the predicted charge at 30 minutes?",
+          "Require t ≥ 0 and C ≤ 100. Since 28 + 3t ≤ 100, use 0 ≤ t ≤ 24 minutes at most. The model gives 118% at 30 minutes. A device cannot exceed full charge.",
+        ],
+      ],
+      146: [
+        [
+          "Across delivery routes, distance in kilometers and fuel remaining in liters have r = −0.91. Interpret the direction and strength. Does 0.91 give liters used per kilometer?",
+          "There is a strong negative linear association. Longer routes tend to end with less fuel. The unitless correlation does not give a fuel consumption rate.",
+        ],
+        [
+          "The correlation between the surface area of a panel and its mass is 0.96. Interpret this number. Does it guarantee that the larger of any two panels is heavier?",
+          "The strong positive linear association means larger panels tend to be heavier. A value below 1 allows scatter. The order of two individual masses can differ from the trend.",
+        ],
+        [
+          "For a set of pears, the correlation between width and sweetness is −0.08. What does this suggest about direction and strength? What type of pattern might still be present?",
+          "The negative sign indicates a slight downward tendency. The magnitude near zero gives little evidence of a linear trend. A curved relationship could still exist.",
+        ],
+      ],
+      147: [
+        [
+          "Two scatter plots have r = −0.93 and r = 0.51. Which one has the closer linear association? Describe each direction. Explain how you used the numbers.",
+          "The first decreases and the second increases. Since 0.93 exceeds 0.51, the first has the stronger linear association. The sign gives direction.",
+        ],
+        [
+          "Compare r = 0.82 and r = −0.82. A classmate claims only the positive value indicates a good linear fit. Evaluate that claim using both magnitude and sign.",
+          "The magnitudes are equal, so both indicate equally strong linear association. The first trend rises and the second falls. A negative sign does not indicate a poor fit.",
+        ],
+        [
+          "Rank three data sets by linear association from weakest to strongest. Their correlations are −0.24, 0.67 and −0.98. Which fitted lines slope downward?",
+          "The magnitudes are 0.24, 0.67 and 0.98 in increasing order. The ranking is −0.24, 0.67, −0.98. Both negative correlations correspond to downward slopes.",
+        ],
+      ],
+      148: [
+        [
+          "Hours of use and remaining energy in watt-hours for five different batteries are paired in order. The first list is [1, 2, 3, 4, 5]. The second is [8, 6, 7, 3, 1]. Use technology to find the correlation coefficient to three decimals. Show how you kept each pair together. Explain which output gives the direction.",
+          "Enter the 5 pairs in aligned columns. Use Pearson correlation on the columns. The signed value is r ≈ −0.922. Its square is about 0.850. The negative r indicates a decreasing trend.",
+        ],
+        [
+          "Shipment mass in kg and cost in dollars are paired in order. The first list is [2, 4, 5, 8, 9, 12]. The second is [3, 7, 5, 8, 12, 10]. Use technology to find the correlation coefficient to three decimals. Use the unrounded results for r and its square. Round each to three decimals. Which value has the direction information?",
+          "Enter the 6 pairs in aligned columns. Use Pearson correlation on the columns. The signed value is r ≈ 0.850. Its square is about 0.722. Only r carries the positive sign of the trend.",
+        ],
+        [
+          "Order size in items and wait in minutes are paired in order. The first list is [1, 3, 3, 5, 6, 8]. The second is [5, 8, 2, 3, 7, 4]. Use technology to find the correlation coefficient to three decimals. Keep both entries with the same input. Explain how you read the direction if the software gives only R² and a slope.",
+          "Enter the 6 pairs in aligned columns. Use Pearson correlation on the columns. The signed value is r ≈ −0.057. Its square is about 0.003. Keep both rows with x = 3. Take the square root of the unrounded R² and use the negative slope to choose the negative sign.",
+        ],
+      ],
+      149: [
+        [
+          "Time x in hours and distance y in km are paired in order. Use x = [1, 2, 3, 4, 5] and y = [8, 10, 15, 17, 19]. Use technology to fit a least-squares line for y from x. Round coefficients to three decimals. Identify the rate and its units.",
+          "Use x as the input column and y as the response column. Include an intercept. The line is ŷ ≈ 2.900x + 5.100. The coefficient of x is 2.900 km per hour.",
+        ],
+        [
+          "Time x in minutes and temperature y in °C are paired in order. Use x = [0, 2, 4, 5, 7, 10] and y = [58, 51, 49, 41, 39, 30]. Use technology to fit a least-squares line for y from x. Round coefficients to three decimals. Identify the starting value and the rate of change.",
+          "Use x as the input column and y as the response column. Include an intercept. The line is ŷ ≈ −2.758x + 57.537. The starting estimate is 57.537 °C. The rate is −2.758 °C per minute.",
+        ],
+        [
+          "Load x in kg and cost y in dollars are paired in order. Use x = [2, 2, 5, 6, 9, 12] and y = [14, 18, 28, 30, 39, 51]. Use technology to fit a least-squares line for y from x. Round coefficients to three decimals. Explain which coefficient multiplies x if the display gives the intercept first.",
+          "Use x as the input column and y as the response column. Include an intercept. The line is ŷ ≈ 3.423x + 9.462. Keep both loads of 2 kg. In a + bx, a = 9.462 is the intercept and b = 3.423 is the slope in dollars per kg.",
+        ],
+      ],
+      151: [
+        [
+          "A line has slope 3 and passes through (2, −1). Give one point and the slope of its inverse. Write the inverse equation.",
+          "Switch the coordinates to (−1, 2). The inverse slope is 1/3. Use y − 2 = (x + 1)/3. Accept equivalent equations.",
+        ],
+        [
+          "A linear function f has slope −2/5 and f(−3) = 4. Identify a point and the slope for f⁻¹. Find its equation.",
+          "Reverse (−3, 4) to get (4, −3). Swap rise and run to get slope −5/2. Thus f⁻¹(x) = (−5/2)(x − 4) − 3.",
+        ],
+        [
+          "A straight line has slope −4. Its inverse contains (6, 0). Name the corresponding point on the original line. Write the inverse rule and justify its slope.",
+          "The original point is (0, 6). The inverse uses (6, 0). Interchange rise and run to obtain −1/4. The inverse is y = −(x − 6)/4.",
+        ],
+      ],
+      152: [
+        [
+          "For f(x) = 2x + 6, find f⁻¹(4) and 1/f(4). Explain what each expression asks you to find.",
+          "Solve 2x + 6 = 4 for the input. It is −1, so f⁻¹(4) = −1. The output at 4 is 14. Its reciprocal is 1/14.",
+        ],
+        [
+          "For g(x) = 9 − 3x, evaluate g⁻¹(3) and 1/g(3) if possible. Explain any undefined value.",
+          "The input that gives 3 satisfies 9 − 3x = 3, so g⁻¹(3) = 2. Since g(3) = 0, its reciprocal is undefined. Division by zero has no value.",
+        ],
+        [
+          "A student claims h⁻¹(−2) = 1/h(−2) for h(x) = x/2 + 3. Evaluate both expressions and explain the claim.",
+          "The inverse gives the input that produces −2. Solve x/2 + 3 = −2 to get −10. Since h(−2) = 2, the reciprocal is 1/2. The claim is false.",
+        ],
+      ],
+      153: [
+        [
+          "For all real inputs, f(x) = 2x + 1 and g(x) = x − 2. A student sees f(1) = 3 and g(3) = 1 and concludes that the functions are inverses. Decide and justify.",
+          "One reversed pair cannot prove the claim on the whole domain. For example, f(0) = 1 but g(1) = −1. This counterexample disproves the claim.",
+        ],
+        [
+          "The complete graphs are F = {(−1, 4), (2, 7), (5, 3)} and G = {(7, 2), (3, 5), (4, −1)}. Does the pair (−1, 4) with (4, −1) settle whether they are inverses? Decide using all the evidence.",
+          "One pair checks only one input. Reversing all of F gives (4, −1), (7, 2) and (3, 5). These are exactly the points of G. The full lists prove the inverse relationship.",
+        ],
+        [
+          "Two nonconstant linear functions have domain all real numbers. You know f(0) = 5 and g(5) = 0. Is this sufficient to prove they are inverses? What if you also know f(2) = 9 and g(9) = 2? Explain.",
+          "One pair leaves the slopes unknown. For example, f(x) = 2x + 5 and g(x) = x − 5 meet the first condition but fail to undo each other at f(2) = 9. Two distinct reversed pairs determine the two lines. They give f(x) = 2x + 5 and g(x) = (x − 5)/2. These rules undo each other.",
+        ],
+      ],
+      154: [
+        [
+          "Write the inverse of {(−2, 3), (1, 0), (4, 3)}. Decide whether the inverse is a function.",
+          "Exchange each pair of coordinates to get {(3, −2), (0, 1), (3, 4)}. Input 3 has two outputs, so the inverse fails the function test.",
+        ],
+        [
+          "A relation consists of (0, −1), (3, 3), (−4, −1) and (2, 5). List every inverse pair. Can each new input have exactly one output?",
+          "Reverse the pairs to get (−1, 0), (3, 3), (−1, −4) and (5, 2). The point (3, 3) stays fixed. Input −1 gives 0 and −4, so the inverse is not a function.",
+        ],
+        [
+          "A student gives {(2, −3), (1, 5)} as the inverse of {(−3, 2), (4, 2), (5, 1)}. Write the complete inverse. Explain the effect of any missing pair.",
+          "Reversing every pair gives {(2, −3), (2, 4), (1, 5)}. The omitted pair (2, 4) gives a second output for input 2. Thus the inverse is not a function.",
+        ],
+      ],
+      155: [
+        [
+          "Write the inverse table. Inputs are −2, 0, 5. Outputs are 9, 4, −1 in order. Show which values stay paired.",
+          "Use each original output as the new input. Inverse inputs are 9, 4, −1. Inverse outputs are −2, 0, 5 in order. For example, 4 now gives 0.",
+        ],
+        [
+          "A table has inputs 1, 4, 7, 10 and outputs 6, 8, 6, 3 in order. Write an inverse table that keeps every row. Explain any repeated input.",
+          "Exchange the columns. Inverse inputs are 6, 8, 6, 3. Inverse outputs are 1, 4, 7, 10 in order. Both 1 and 7 originally gave 6, so keep both rows for 6.",
+        ],
+        [
+          "A table has inputs 2, −5, 0, 9 and outputs 8, 1, −3, 4 in order. Write the inverse table in increasing order of its inputs. Check one pair.",
+          "Reverse each row before sorting. Inverse inputs are −3, 1, 4, 8. Inverse outputs are 0, −5, 9, 2 in order. For example, 9 gave 4 and now 4 gives 9.",
+        ],
+      ],
+      158: [
+        [
+          "Fruit costs $4 per kilogram. P(k) gives the price in dollars for k kilograms. State the input and output units of P⁻¹. Interpret P⁻¹(14) in a sentence.",
+          "The inverse takes dollars and returns kilograms. Solve 4k = 14 to get k = 3.5. A price of $14 buys 3.5 kilograms of fruit.",
+        ],
+        [
+          "A booking fee is $8 plus $6 per seat. C(n) gives the total price in dollars for n seats. Describe the input and output of C⁻¹ with units. Interpret C⁻¹(38).",
+          "The inverse takes a valid total price in dollars and returns the number of seats. Subtract $8 and divide $30 by $6 per seat. A total of $38 pays for 5 seats.",
+        ],
+        [
+          "A dispenser charges $1.50 per liter. D(v) gives the charge in dollars for v liters. A student says D⁻¹(6) is the cost of 6 liters. Explain the input and output and correct the interpretation.",
+          "The inverse input is a charge of $6. The output is the volume in liters. Divide 6 by 1.50 to get 4. The statement D⁻¹(6) = 4 means $6 buys 4 liters.",
+        ],
+      ],
+      159: [
+        [
+          "Which line is the inverse of f(x) = 2x + 2? Use a reversed point and the slope to explain. @matchA",
+          "The solid line. Since f(0) = 2, the inverse includes (2, 0). Its slope is 1/2. Both candidates pass through that point, but the dashed line decreases.",
+        ],
+        [
+          "Match g(x) = 2 − 2x to its inverse graph. Use one reversed point and check the slope. @matchB",
+          "The dashed line. The inverse has slope −1/2 and contains (2, 0) because g(0) = 2. The solid line has the right slope but misses this point.",
+        ],
+        [
+          "One line represents the inverse of h(x) = x/2 + 1. Which one? Justify your choice using the slope and a pair of exchanged coordinates. @matchC",
+          "The solid line. The point (0, 1) on h becomes (1, 0). The inverse has slope 2 and equation y = 2x − 2. The dashed line has slope 1/2.",
+        ],
+      ],
+      160: [
+        [
+          "A one-to-one function has domain [−2, 4) and range (1, 13]. Give the domain and range of its inverse. Explain which endpoints are excluded.",
+          "Swap the sets. The inverse domain is (1, 13] and excludes 1. The inverse range is [−2, 4) and excludes 4. Each exclusion stays with its original set.",
+        ],
+        [
+          "For f(x) = 7 − 2x with 1 ≤ x and x is less than 5, find the inverse domain and range. Explain the boundary at each end of the inverse domain.",
+          "The function decreases from f(1) = 5 toward 7 − 2(5) = −3. The input 5 is excluded. The original range and inverse domain are (−3, 5]. The inverse range is [1, 5).",
+        ],
+        [
+          "A one-to-one rule accepts all real numbers except 0. Its outputs are all numbers greater than 2 except 6. Describe the domain and range of its inverse, including every exclusion.",
+          "The original outputs become the inverse domain. Use (2, 6) ∪ (6, ∞). The original inputs become the inverse range, all real numbers except 0.",
+        ],
+      ],
+      161: [
+        [
+          "A line crosses the axes at (0, 5) and (−2, 0). Give both intercepts of the inverse. Name the axis for each.",
+          "Reflect across y = x. The original y-intercept (0, 5) becomes the x-intercept (5, 0). The original x-intercept (−2, 0) becomes the y-intercept (0, −2).",
+        ],
+        [
+          "Find both intercepts of y = 3x − 6. Use them to predict both intercepts of the inverse without solving for the inverse equation.",
+          "Setting y = 0 gives x = 2. Setting x = 0 gives y = −6. Exchange coordinates. The inverse y-intercept is (0, 2) and its x-intercept is (−6, 0).",
+        ],
+        [
+          "The inverse of a line has x-intercept (−4, 0) and y-intercept (0, 7). Identify the original line’s x- and y-intercepts. Justify the labels.",
+          "Switch coordinates on the inverse points. The original y-intercept is (0, −4), where x is zero. The original x-intercept is (7, 0), where y is zero.",
+        ],
+      ],
+      162: [
+        [
+          "A line rises 5 units for a run of 2. Find the slopes of the line and its inverse. Explain how the rise and run change.",
+          "The original slope is 5/2. The inverse exchanges the changes in x and y. Its rise is 2 and its run is 5, so the slope is 2/5.",
+        ],
+        [
+          "A line passes through (−2, 4) and (4, 1). Use these points and their reflections across y = x to compare the two slopes.",
+          "The original slope is −3/6 = −1/2. The reflected points are (4, −2) and (1, 4). The rise is 6 and the run is −3, giving slope −2. The slopes are reciprocals.",
+        ],
+        [
+          "The inverse of a line has slope −4/7. Find the original slope. Explain whether the sign changes when the axes exchange roles.",
+          "Take an inverse run of 7 and rise of −4. The original run is −4 and rise is 7. Its slope is −7/4. Exchanging rise and run keeps the negative sign.",
+        ],
+      ],
+      163: [
+        [
+          "Let f(x) = 3x + b. If f⁻¹(2) = −4, find b. Write the condition as an equation for f and check the result.",
+          "The condition means f(−4) = 2. Solve −12 + b = 2 to get b = 14. Check 3(−4) + 14 = 2.",
+        ],
+        [
+          "For g(x) = ax − 7 with a ≠ 0, the inverse satisfies g⁻¹(5) = −3. Determine a from a forward equation. Verify the condition.",
+          "Write g(−3) = 5. Solve −3a − 7 = 5 to get a = −4. Check (−4)(−3) − 7 = 5. The slope is nonzero, so the inverse exists.",
+        ],
+        [
+          "Let h(x) = k(x − 2) + 1 with k ≠ 0. Find k if h⁻¹(−5) = 6. Show the equivalent condition on h and verify it.",
+          "The condition means h(6) = −5. Then 4k + 1 = −5, so k = −3/2. Check (−3/2)(6 − 2) + 1 = −5. The slope is nonzero.",
+        ],
+      ],
+      165: [
+        [
+          "Graph y = 2x − 2, y = x/2 + 1 and y = x on the same axes. Decide if the first two functions are inverses. Label two points and their reflections to justify your decision.",
+          "The first line passes through (0, −2) and (1, 0). Their reflections (−2, 0) and (0, 1) lie on the second line. Draw y = x through (0, 0) and (1, 1). Two distinct points determine each line, so the graphs are reflections and the functions are inverses.",
+        ],
+        [
+          "Graph y = 4 − x, y = 4 − 2x and y = x on one grid. A student says the first two rules are inverses because both lines contain (0, 4). Use a reflected point to decide.",
+          "Draw the first line through (0, 4) and (4, 0). The second passes through (0, 4) and (2, 0). Reflecting (0, 4) across y = x gives (4, 0). The second line misses this point. The functions are not inverses.",
+        ],
+        [
+          "On one grid, graph y = −3x + 6, y = 2 − x/3 and y = x. Use reflected points to decide whether the first two graphs represent inverse functions.",
+          "Plot (1, 3) and (2, 0) on the first line. Reflect across y = x to get (3, 1) and (0, 2). Both satisfy the second equation. Each line is determined by the two points, so the functions are inverses.",
+        ],
+      ],
+      167: [
+        [
+          "Write the inverse function for 2x + 3y = 6. Show the exchange of variables and solve for y. Check one point.",
+          "Exchange x and y to get 2y + 3x = 6. The inverse is y = (6 − 3x)/2. The original point (0, 2) reverses to (2, 0), which satisfies this rule.",
+        ],
+        [
+          "The line 4x − y = 8 defines a function of x. Find its inverse as an explicit rule. Check that the original x-intercept reverses correctly.",
+          "Swap the variables to get 4y − x = 8. Solve to obtain y = (x + 8)/4. The original x-intercept (2, 0) gives (0, 2) on the inverse.",
+        ],
+        [
+          "Find the inverse function for 5y − 3x = 15. Write the result with y alone. Check the image of the point (5, 6) under reflection across y = x.",
+          "Exchange variables to get 5x − 3y = 15. Solve −3y = 15 − 5x to get y = (5x − 15)/3. The point (5, 6) becomes (6, 5). Check (30 − 15)/3 = 5.",
+        ],
+      ],
       523: [
         [
           "Sketch two separate figures. A. M is the midpoint of AB. PM is perpendicular to AB. If PA = 13 cm and AM = 5 cm, find PB and AB. B. Ray OS bisects ∠ROT. If ∠ROS measures 34°, find ∠SOT and ∠ROT. Give reasons. The perpendicular distance from S to one side of the angle is 5 cm. Find the perpendicular distance to the other side.",
@@ -91422,6 +92345,384 @@
         [
           "In △ABC ∼ △KLM, internal angle bisectors AD and KN meet BC and LM at D and N. Sketch the segments. Use a similarity theorem on two smaller triangles to prove AD/KN = AC/KM. Explain each angle equality.",
           "The original similarity gives ∠BAC = ∠LKM and ∠ACB = ∠KML. Bisecting the first pair gives ∠DAC = ∠NKM. Since D lies on BC and N lies on LM, ∠ACD = ∠KMN. Thus △ACD ∼ △KMN by AA. Corresponding sides give AD/KN = AC/KM.",
+        ],
+      ],
+      569: [
+        [
+          "In △ABC, ∠C is a right angle. Altitude CD divides AB into AD = 4 cm and DB = 9 cm. Find the geometric mean of these lengths. Mark the shared acute angles. Write a similarity statement for all three triangles.",
+          "The positive mean is √(4 × 9) = 6 cm. This is CD. A is common to the large triangle and △ACD. B is common to the large triangle and △CBD. Match the right angles last. By angle-angle similarity, △ABC ∼ △ACD ∼ △CBD.",
+        ],
+        [
+          "Sketch △PQR with a right angle at Q. Draw QH perpendicular to PR with PH = 3 m and HR = 8 m. Find the exact geometric mean of PH and HR. Label the shared acute angles and name the three similar triangles in corresponding order.",
+          "QH = √(3 × 8) = 2√6 m. △PQH shares angle P with the whole triangle. △QRH shares angle R. The right angles are at Q and H. Thus △PRQ ∼ △PQH ∼ △QRH by angle-angle similarity.",
+        ],
+        [
+          "In △JKL, ∠J = 90°. Altitude JM meets KL at M. KM = 5 mm and KL = 25 mm. Find the geometric mean of KM and ML. Label the common acute angles. Explain the order of the vertices in your similarity statement for the three triangles.",
+          "ML = 25 − 5 = 20 mm. The mean is JM = √(5 × 20) = 10 mm. Match K with K in △KJM and L with L in △JLM. The right angles correspond. Thus △KLJ ∼ △KJM ∼ △JLM by angle-angle similarity.",
+        ],
+      ],
+      570: [
+        [
+          "In right triangle ABC, altitude CD meets hypotenuse AB at D. AD = 5 cm and DB = 15 cm. Use geometric mean relationships to find CD and AC exactly. Show which segments you multiply.",
+          "AB = 20 cm. The altitude uses the two parts. CD² = AD × DB = 75, so CD = 5√3 cm. Leg AC uses the whole hypotenuse and the adjacent part. AC² = AB × AD = 100, so AC = 10 cm.",
+        ],
+        [
+          "Right triangle PQR has hypotenuse PR. Altitude QD meets PR at D. QD = 6 m and PD = 4 m. Use geometric mean relationships to find DR and QR. Give exact lengths.",
+          "QD² = PD × DR gives 36 = 4 × DR, so DR = 9 m. PR = 4 + 9 = 13 m. The leg at R satisfies QR² = DR × PR = 9 × 13. Thus QR = 3√13 m.",
+        ],
+        [
+          "Right triangle XYZ has hypotenuse XY = 25 cm and leg XZ = 15 cm. Altitude ZH meets XY at H. Use geometric mean relationships to find XH, ZH and YZ.",
+          "XZ² = XY × XH gives XH = 225/25 = 9 cm. HY = 25 − 9 = 16 cm. ZH² = XH × HY = 144 gives ZH = 12 cm. YZ² = XY × HY = 400 gives YZ = 20 cm.",
+        ],
+      ],
+      571: [
+        [
+          "Mark the hypotenuse in each right triangle. A. In △ABC, ∠B = 90°, AB = 9 cm and BC = 12 cm. Find AC. B. In △RST, ∠S = 90°, RT = 13 cm and ST = 5 cm. Find RS. Show the Pythagorean equations.",
+          "A. AC is opposite B. AC² = 9² + 12² = 225, so AC = 15 cm. B. RT is opposite S. RS² + 5² = 13², so RS = √144 = 12 cm.",
+        ],
+        [
+          "A rectangular gate has a 17 m diagonal and a 15 m base. Find its height. A second gate has a 4 m base and a 7 m height. Find its exact diagonal. Sketch the right triangles. Use the Pythagorean Theorem.",
+          "Each diagonal is the hypotenuse. For the first gate, h² = 17² − 15² = 64, so h = 8 m. For the second, d² = 4² + 7² = 65, so d = √65 m.",
+        ],
+        [
+          "A right triangle has legs 5 cm and 12 cm. Its hypotenuse is a leg of a second right triangle with hypotenuse 15 cm. Mark the hypotenuse of each triangle. Use the Pythagorean Theorem to find the shared leg and the remaining leg exactly.",
+          "The first hypotenuse satisfies c² = 5² + 12² = 169, so c = 13 cm. The 15 cm side is opposite the second right angle. The other leg satisfies b² = 15² − 13² = 56, so b = 2√14 cm.",
+        ],
+      ],
+      572: [
+        [
+          "Classify each triangle as acute, right or obtuse. Use the converse of the Pythagorean Theorem and the related inequalities. Compare the squares for each set of side lengths in cm. A. 10, 8, 6. B. 7, 8, 9. C. 4, 7, 10.",
+          "A. 10² = 100 and 8² + 6² = 100. The triangle is right. B. 9² = 81 is less than 7² + 8² = 113. The triangle is acute. C. 10² = 100 exceeds 4² + 7² = 65. The triangle is obtuse.",
+        ],
+        [
+          "Three triangular frames have the following side lengths in m. A. 6, 11, 8. B. 13, 5, 12. C. 5, 6, 5. Decide whether each frame has an obtuse angle, a right angle or only acute angles. Show a squared length comparison for each.",
+          "Square the longest side first. A. 11² = 121 exceeds 6² + 8² = 100, so the frame is obtuse. B. 13² = 169 equals 5² + 12² = 169, so it is right. C. 6² = 36 is less than 5² + 5² = 50, so it is acute.",
+        ],
+        [
+          "Two sides of a triangle measure 9 mm and 12 mm. The third side measures 14 mm, 15 mm or 16 mm. For each length, classify the triangle as acute, right or obtuse. Justify all three results using the side lengths.",
+          "Each possible third side is the longest. Compare its square with 9² + 12² = 225. For 14 mm, 196 is smaller, so the triangle is acute. For 15 mm, 225 is equal, so it is right. For 16 mm, 256 is larger, so it is obtuse.",
+        ],
+      ],
+      573: [
+        [
+          "Graph a rectangular solid with edges parallel to the coordinate axes. Opposite vertices are A(0, 0, 0) and B(3, 4, 12) in cm. Label the axes and all vertices. Draw AB and use the three coordinate changes to find its length.",
+          "Use all eight combinations of x = 0 or 3, y = 0 or 4 and z = 0 or 12. Join vertices that differ in one coordinate. AB crosses the interior. The changes are 3, 4 and 12 cm. AB = √(3² + 4² + 12²) = 13 cm.",
+        ],
+        [
+          "In a coordinate system measured in m, P(−3, 5, 1) and Q(3, 2, 3) are opposite corners of a box. Each edge follows a coordinate axis direction. Graph and label the box. List the changes from P to Q and find the straight distance between them.",
+          "Plot all combinations of x in {−3, 3}, y in {2, 5} and z in {1, 3}. Join points that differ in one coordinate. Mark PQ inside the box. Q − P gives 6, −3 and 2 m. PQ = √(36 + 9 + 4) = 7 m.",
+        ],
+        [
+          "A rectangular solid has a vertex at S(4, −1, 6) in cm. From S its edges run 5 cm in the negative x direction, 7 cm in positive y and 4 cm in negative z. Graph the solid. Label the opposite vertex T. Find the exact length ST.",
+          "Plot the eight combinations of x = 4 or −1, y = −1 or 6 and z = 6 or 2. Join vertices that differ in one coordinate. T = (−1, 6, 2). The changes are −5, 7 and −4 cm. ST = √(25 + 49 + 16) = 3√10 cm.",
+        ],
+      ],
+      574: [
+        [
+          "A straight cable runs from A(2, 6, 3) to B(14, 2, 9). All coordinates are in m. A sensor clips halfway along the cable. Find its coordinates and its height above the plane z = 0.",
+          "Average the matching coordinates. The sensor is at ((2 + 14)/2, (6 + 2)/2, (3 + 9)/2) = (8, 4, 6) in m. The last coordinate gives a height of 6 m.",
+        ],
+        [
+          "A research vehicle travels straight from (−8, 5, −16) to (3, −7, −25). Coordinates are in m. The surface is z = 0. Find the location halfway along its path and the depth there.",
+          "Average each pair. The midpoint is ((−8 + 3)/2, (5 − 7)/2, (−16 − 25)/2) = (−2.5, −1, −20.5) in m. The vehicle is 20.5 m below the surface.",
+        ],
+        [
+          "A straight beam joins (−3, 1, 8) to (7, 9, 4) in m. A support runs vertically from the floor z = 0 to the beam's midpoint. Find both ends of the support and its length.",
+          "The beam midpoint is ((−3 + 7)/2, (1 + 9)/2, (8 + 4)/2) = (2, 5, 6) in m. The lower end has the same x and y coordinates at (2, 5, 0). The support measures 6 − 0 = 6 m.",
+        ],
+      ],
+      575: [
+        [
+          "Use special triangle ratios. Give exact lengths. A. A 45°-45°-90° triangle has a leg of 7 cm. Find the other two sides. B. A 30°-60°-90° triangle has a hypotenuse of 18 cm. Find the side opposite each acute angle.",
+          "A. The ratio is 1 to 1 to √2. The other leg is 7 cm and the hypotenuse is 7√2 cm. B. The short leg opposite 30° is 18/2 = 9 cm. The leg opposite 60° is 9√3 cm.",
+        ],
+        [
+          "Sketch two right triangles. A. The triangle with a 30° angle has a 12√3 m leg opposite 60°. B. The triangle with two equal angles has a 10 m hypotenuse. Use special ratios to label all missing side lengths exactly.",
+          "A. The long leg is √3 times the short leg. The short leg opposite 30° is 12 m. The hypotenuse is twice that, or 24 m. B. Each angle at the hypotenuse measures 45°. Each leg is 10/√2 = 5√2 m.",
+        ],
+        [
+          "A 45°-45°-90° triangle has a hypotenuse of 8√2 mm. One of its legs is the short leg of a 30°-60°-90° triangle. Use special ratios to find all the side lengths of both triangles. Label the angle opposite each side.",
+          "Each 45° angle faces a leg of length 8√2/√2 = 8 mm. The 90° angle faces 8√2 mm. In the second triangle the 30° angle faces 8 mm. The 60° angle faces 8√3 mm. The 90° angle faces 16 mm.",
+        ],
+      ],
+      576: [
+        [
+          "A square tile measures 18 cm across a diagonal. Sketch the triangle formed by that diagonal. Use special triangle ratios to find the exact side length and perimeter of the tile.",
+          "The diagonal is the hypotenuse of a 45°-45°-90° triangle. Each leg is 18/√2 = 9√2 cm. Four equal sides give a perimeter of 36√2 cm.",
+        ],
+        [
+          "A taut 16 m cable goes from level ground to the top of a vertical pole. It makes a 60° angle with the ground. Draw the triangle. Use a special triangle ratio to find the pole height and the horizontal distance to the pole. Give exact lengths.",
+          "The cable is the hypotenuse. The ground distance opposite 30° is half of 16 m, or 8 m. The pole height opposite 60° is √3 times the short leg, or 8√3 m.",
+        ],
+        [
+          "A roof has a symmetric triangular cross section. Its base is horizontal and 12 m wide. Each sloping edge makes a 30° angle with the base. Draw the height. Use special triangle ratios to find the rise and the length of one sloping edge exactly.",
+          "The height splits the base in half. Each long leg measures 6 m. The rise opposite 30° is the short leg, 6/√3 = 2√3 m. The sloping edge is the hypotenuse, twice the rise, or 4√3 m.",
+        ],
+      ],
+      580: [
+        [
+          "A. Two sides of a triangular garden measure 12 m and 15 m. They meet at 52°. Find its area. B. Two points on level ground lie on the same ray from the base of a vertical tower. They are 18 m apart. From ground level the angles of elevation to the top are 50° and 32°. Find the tower height. Round both answers to tenths.",
+          "A. The sides enclose 52°. Area = ½ × 12 × 15 × sin 52° ≈ 70.9 m². B. Let h be the height in m. The larger angle is nearer. The far distance minus the near distance gives h/tan 32° − h/tan 50° = 18. Thus h ≈ 23.6 m.",
+        ],
+        [
+          "A. A triangular sail has edges of 20 m and 17 m with an included angle of 115°. Find its area. B. A vertical mast stands between two points 25 m apart on a straight level path. From the two points at ground level, its top has angles of elevation of 27° and 58°. Find its height. Round both answers to tenths.",
+          "A. The included angle is 115°. Area = ½ × 20 × 17 × sin 115° ≈ 154.1 m². B. For mast height h in m, the distances to the base add to 25 m. Thus h/tan 27° + h/tan 58° = 25. The mast is about 9.7 m high.",
+        ],
+        [
+          "A. In triangular lot ABC, AB = 14 m, BC = 9 m and ∠ABC = 38°. Find its area. B. A surveyor sights the top of a vertical building at 34°. After moving 30 m straight toward its base on level ground, the angle is 51°. Both readings are from 1.5 m above ground. Find the building height. Round both answers to tenths.",
+          "A. AB and BC enclose angle B. Area = ½ × 14 × 9 × sin 38° ≈ 38.8 m². B. Let h be the rise above the instrument in m. The two horizontal distances differ by 30 m, so h/tan 34° − h/tan 51° = 30. The height is h + 1.5 ≈ 46.1 m.",
+        ],
+      ],
+      581: [
+        [
+          "In △ABC, ∠A = 48°, ∠B = 62° and BC = 14 cm. Find the remaining angle and sides. Show the Law of Sines proportion. Round lengths to tenths. In a second triangle, a 14 cm side faces 48°. Find the acute angle opposite a 9 cm side to the nearest tenth of a degree.",
+          "∠C = 180° − 48° − 62° = 70°. Pair each side with its opposite angle. AC/sin 62° = AB/sin 70° = 14/sin 48°. Thus AC ≈ 16.6 cm and AB ≈ 17.7 cm. In the second triangle, sin θ = 9 sin 48°/14, so θ ≈ 28.5°.",
+        ],
+        [
+          "In △PQR, PR = 22 m, ∠Q = 104° and PQ = 14 m. Use the Law of Sines to find both missing angles and QR. Keep full precision until the end. Round lengths and angles to tenths.",
+          "PR faces Q and PQ faces R. sin R = 14 sin 104°/22. Thus ∠R ≈ 38.1°. An obtuse value cannot fit with 104°. Then ∠P = 180° − 104° − ∠R ≈ 37.9°. QR = 22 sin P/sin 104° ≈ 13.9 m.",
+        ],
+        [
+          "Triangle KLM has ∠M = 37°, KL = 17 mm and KM = 11 mm. Use the Law of Sines to find both missing angles and LM. Explain your choice of angle. Round final answers to tenths.",
+          "KL faces M and KM faces L. sin L = 11 sin 37°/17 gives ∠L ≈ 22.9°. The supplement of about 157.1° leaves no room for 37°. Then ∠K = 180° − 37° − ∠L ≈ 120.1°. LM = 17 sin K/sin 37° ≈ 24.4 mm.",
+        ],
+      ],
+      582: [
+        [
+          "In △ABC, ∠A = 30° and AC = 12 cm. Consider BC = 8 cm, 5 cm and 12 cm separately. How many triangles are possible in each case? Check both candidates for ∠B when possible. Round angles to tenths.",
+          "sin B = 12 sin 30°/BC = 6/BC. With 8 cm, B ≈ 48.6° or 131.4°. Both leave a positive third angle, so there are two triangles. With 5 cm, sin B = 1.2 is impossible. With 12 cm, B = 30° works but 150° leaves 0°. There is one triangle.",
+        ],
+        [
+          "In △XYZ, ∠X = 45° and XY = 14 m. For each possible YZ of 9 m, 16 m and 11 m, determine how many triangles exist. Test the possible values of ∠Z against the angle sum. Round angles to tenths.",
+          "sin Z = 14 sin 45°/YZ. For 9 m, the ratio exceeds 1, so no triangle exists. For 16 m, Z ≈ 38.2° works but 141.8° exceeds the 135° available. One triangle exists. For 11 m, Z ≈ 64.2° or 115.8°. Both are below 135°, so two triangles exist.",
+        ],
+        [
+          "In △RST, ∠T = 40° and ST = 10 mm. Test RS = 16 mm, 8 mm and 6 mm separately. Find each possible measure of ∠R to the nearest tenth of a degree. Explain how many triangles each length permits.",
+          "sin R = 10 sin 40°/RS. For 16 mm, R ≈ 23.7° works. Its supplement 156.3° exceeds the available 140°, so only one triangle exists. For 8 mm, R ≈ 53.5° or 126.5°. Both fit, so there are two triangles. For 6 mm, the ratio exceeds 1, so no triangle exists.",
+        ],
+      ],
+      583: [
+        [
+          "Use the Law of Cosines in two separate triangles. A. AB = 11 cm, AC = 16 cm and ∠A = 53°. Find BC. B. PQ = 8 cm, QR = 11 cm and PR = 16 cm. Find ∠Q. Round the length and angle to tenths.",
+          "A. BC faces A. BC² = 11² + 16² − 2 × 11 × 16 × cos 53° = 377 − 352 cos 53°. BC ≈ 12.9 cm. B. PR faces Q. cos Q = (8² + 11² − 16²)/(2 × 8 × 11) = −71/176. Thus ∠Q ≈ 113.8°.",
+        ],
+        [
+          "Use the Law of Cosines. A. In △JKL, KL = 14 m, LJ = 19 m and ∠L = 114°. Find JK. B. In △XYZ, XY = 9 m, XZ = 12 m and YZ = 14 m. Find the largest angle. Round both answers to tenths.",
+          "A. JK faces L. JK² = 14² + 19² − 2 × 14 × 19 × cos 114° = 557 − 532 cos 114°. JK ≈ 27.8 m. B. The longest side YZ faces X. cos X = (9² + 12² − 14²)/(2 × 9 × 12) = 29/216. Thus ∠X ≈ 82.3°.",
+        ],
+        [
+          "Apply the Law of Cosines. A. Two sides of a triangle measure 9 mm and 15 mm. They meet at 71°. Find the opposite side. B. Another triangle has side lengths of 13 mm, 17 mm and 20 mm. Find the angle between the two shorter sides. Round both results to tenths.",
+          "A. The side s opposite 71° satisfies s² = 9² + 15² − 2 × 9 × 15 × cos 71° = 306 − 270 cos 71°. Thus s ≈ 14.8 mm. B. The angle θ faces the 20 mm side. cos θ = (13² + 17² − 20²)/(2 × 13 × 17) = 58/442. Thus θ ≈ 82.5°.",
+        ],
+      ],
+      584: [
+        [
+          "For each problem choose the Law of Sines or the Law of Cosines. Explain your choice. Round distances to tenths. A. Survey points A and B are 80 m apart. A tree at T makes ∠ATB = 65° and ∠TAB = 48°. Find BT. B. Two straight trails leave a junction at 110° to each other. They run 6 km and 9 km. Find the distance between their ends.",
+          "A. AB faces 65°, a known pair. Use the Law of Sines. BT = 80 sin 48°/sin 65° ≈ 65.6 m. B. Two sides enclose 110° with no known opposite pair. Use the Law of Cosines. The distance is √(6² + 9² − 2 × 6 × 9 × cos 110°) ≈ 12.4 km. Check each choice separately from the calculation.",
+        ],
+        [
+          "Choose the Law of Sines or the Law of Cosines for each task. Justify each choice. Round distances to tenths. A. Two straight paths from a gate to two posts measure 70 m and 95 m. They meet at 42° at the gate. Find the direct distance between the posts. B. Boats P and Q are 150 m apart. A buoy B forms ∠PBQ = 52° and ∠BQP = 77°. Find PB.",
+          "A. Two paths and their included angle give no opposite pair. The Law of Cosines gives √(70² + 95² − 2 × 70 × 95 × cos 42°) ≈ 63.6 m. B. PQ faces 52°. Use the Law of Sines with that known pair. PB = 150 sin 77°/sin 52° ≈ 185.5 m. Check the method and distance separately.",
+        ],
+        [
+          "Select the Law of Sines or the Law of Cosines for each case. Explain the choice. Round lengths to tenths. A. Two beams of 15 m and 23 m meet at 72°. Find the brace length between their free ends. B. A triangular park has corners J, K and L. JK = 26 m, ∠J = 102° and ∠K = 39°. Find KL.",
+          "A. The beams enclose the angle and no opposite pair is known. The Law of Cosines gives √(15² + 23² − 2 × 15 × 23 × cos 72°) ≈ 23.3 m. B. ∠L = 180° − 102° − 39° = 39°. JK faces L. The Law of Sines gives KL = 26 sin 102°/sin 39° ≈ 40.4 m. Assess each law choice and calculation separately.",
+        ],
+      ],
+      585: [
+        [
+          "Sketch a circle with center O. Points A, B and C are on the circle. Segment AB passes through O. Draw OC and AC. Name the circle, three radii, a diameter and a chord that misses O. If OC = 7 cm, find AB.",
+          "Circle O has radii OA, OB and OC. Chord AB passes through O, so it is a diameter. AC misses O. All radii have length 7 cm. Thus AB = OA + OB = 14 cm.",
+        ],
+        [
+          "Points D, E and F lie on a circle with center M. M is the midpoint of DF. Draw triangle DEF and segment ME. Name the circle, its three marked radii and all three chords. Which chord is a diameter? If DF = 19 m, find ME.",
+          "Circle M has radii MD, ME and MF. DE, EF and DF are chords. Only DF passes through M, so it is a diameter. ME = DF ÷ 2 = 9.5 m.",
+        ],
+        [
+          "A round dial has center P. The marks R and S lie directly opposite each other on the rim. A third mark T is between them along the rim. Sketch RS, ST and PT. Name the circle, three radii and both chords. Explain which chord is a diameter. If PR = 4.5 cm, find RS.",
+          "The dial is circle P. Its radii PR, PS and PT each measure 4.5 cm. ST and RS are chords. Only RS contains P, so RS is a diameter and RS = 2 × 4.5 = 9 cm.",
+        ],
+      ],
+      586: [
+        [
+          "Three different wheels have the following measurements. A has circumference 14π cm. B has diameter 11 cm. C has radius 4 cm. For each wheel find the other two measures exactly.",
+          "Use C = πd and d = 2r. A has d = 14π ÷ π = 14 cm and r = 7 cm. B has r = 11 ÷ 2 = 5.5 cm and circumference 11π cm. Wheel C has d = 8 cm and circumference 8π cm.",
+        ],
+        [
+          "Complete three rows of a table with columns for radius, diameter and circumference. All lengths are in meters. Row 1 gives radius 2.5. Row 2 gives circumference 9π. Row 3 gives diameter 16. Keep π in exact answers.",
+          "Use d = 2r and C = πd. Row 1 gives (2.5, 5, 5π). For row 2 divide 9π by π, then halve 9 to get (4.5, 9, 9π). Row 3 gives (8, 16, 16π). All entries are in meters.",
+        ],
+        [
+          "A small ring has diameter 7 mm. A medium ring has radius 6 mm. A large ring has circumference 19π mm. Calculate the two missing measures for each ring. Use exact values.",
+          "Halve the diameter for the radius. Multiply the diameter by π for circumference. Small ring, r = 3.5 mm and C = 7π mm. Medium ring, d = 12 mm and C = 12π mm. Large ring, d = 19π ÷ π = 19 mm and r = 9.5 mm.",
+        ],
+      ],
+      587: [
+        [
+          "Circles with centers A and B have positive radii r and s. Prove they are similar. Give a translation and dilation that carry the first circle onto the entire second circle. Explain why no point is missed.",
+          "Translate A to B. Each point on the translated circle is r units from B. Dilate about B by s/r to make each distance s. Every point at distance s from B maps back to distance r under the inverse factor r/s. Undo the translation. The map is onto and is a similarity.",
+        ],
+        [
+          "A student translates circle P of radius a to center Q, then dilates about Q by a/b to match circle Q of radius b. Test the factor for a = 2 and b = 6. Give a correct proof of similarity for all positive a and b.",
+          "The proposed factor 2/6 gives radius 2/3 instead of 6. Translate P to Q and dilate about Q by b/a. Every new radius is a(b/a) = b. For any point on circle Q, the ray from Q through it contains a point at distance a that maps to it. This similarity covers the whole circle.",
+        ],
+        [
+          "Let two circles have centers U and V and radii m and n, both positive. Dilate first and translate second. Prove that your transformation maps one circle exactly onto the other, even if their centers coincide.",
+          "Dilate about U by n/m. Distances from U change from m to n. Translate U to V, preserving those distances. For any point at distance n from V, reverse the translation and dilate about U by m/n to recover a point of the first circle. This is a similarity. If U = V, the translation has length zero.",
+        ],
+      ],
+      588: [
+        [
+          "In circle O, AB is a diameter. C lies on one semicircle from A to B. The minor arc AC measures 64°. Find ∠COB. Give the measure and type of arcs CB, CAB and ACB.",
+          "The semicircle ACB measures 180°. Arc CB measures 180° − 64° = 116°, so ∠COB = 116°. CB is minor. CAB is the major arc from C to B and measures 360° − 116° = 244°.",
+        ],
+        [
+          "In circle P, D and F are opposite ends of a diameter. E is another point on the circle. The arc DEF contains the minor arcs DE and EF in the ratio 2 to 3. Find ∠DPE. Classify and measure arcs DE, DFE and DEF.",
+          "DEF is a semicircle of 180°. Five equal parts give 36° per part. Minor arc DE measures 2 × 36° = 72°, so ∠DPE = 72°. Major arc DFE measures 360° − 72° = 288°.",
+        ],
+        [
+          "Circle M has diameter RS. T is another point on the circle. Arc RST measures 225°. Find ∠TMS. State the type and measure of arcs RT, RST and RTS.",
+          "Major arc RST measures 225°. Minor arc RT measures 360° − 225° = 135°. Arc RTS is a semicircle of 180°. The remaining arc TS on that semicircle measures 45°, so ∠TMS = 45°.",
+        ],
+      ],
+      590: [
+        [
+          "Circles O and P each have radius 10 cm. Chord AB in O has the same length as chord CD in P. The minor arc AB measures 60°. Find the measure of minor arc CD and ∠CPD. Compare the distances of the chords from their centers. If chord EF in P is the same distance from P as CD, find EF.",
+          "Equal radii give congruent circles. Equal chords intercept equal minor arcs, so arc CD and ∠CPD each measure 60°. Equal chords have equal perpendicular distances from the centers. Conversely, equal distances give EF = CD. Triangle CPD is equilateral because both radii are 10 cm and the included angle is 60°. Thus EF = 10 cm.",
+        ],
+        [
+          "Circle H has radius 8 cm. Circle K has diameter 16 cm. Chords AB in H and XY in K are each 4√2 cm from their centers. Given ∠AHB = 90°, find XY, minor arc XY and ∠XKY. Find the distance from K to a second chord equal to XY.",
+          "Both radii are 8 cm. The chords are equally distant from their centers, so AB = XY. A perpendicular bisects XY. Half of XY is √(64 − 32) = 4√2 cm, so XY = 8√2 cm. Equal chords have equal minor arcs. Arc XY and ∠XKY each measure 90°. The equal chord is also 4√2 cm from K.",
+        ],
+        [
+          "Circle U has circumference 24π cm. Circle V has radius 12 cm. Minor arc RS in U measures 120°. Chord RS equals chord JK in V. Find minor arc JK, ∠JVK and the perpendicular distance from V to JK. Find the distance from U to RS. If another chord in U is that distance from U, compare its length with JK.",
+          "The first radius is 24π ÷ (2π) = 12 cm. Equal chords in congruent circles give equal minor arcs. Both arc JK and ∠JVK measure 120°. The perpendicular from V bisects the chord and the central angle, so its length is 12 cos 60° = 6 cm. Equal chords have equal center distances, so RS is also 6 cm from U. Equal distances give equal lengths, so the other chord equals JK.",
+        ],
+      ],
+      592: [
+        [
+          "Points A, B and C lie on circle O. Prove that ∠ABC is half the measure of arc AC that excludes B. Draw the diameter from B. Explain how the proof works for every position of O. Then suppose AC is a diameter and ∠BAC = 31°. Find both remaining angles.",
+          "Draw diameter BD and radii OA and OC. For each endpoint X of AC other than D, OB = OX. The exterior angle ∠XOD equals twice ∠XBD by the equal base angles of triangle BOX. Thus each part at B is half its arc to D. Add the parts and arcs if BD is inside the angle. Subtract the smaller from the larger if BD is outside. If BD is a side, one part suffices. For diameter AC, ∠ABC = 180° ÷ 2 = 90°. Thus ∠ACB = 59°.",
+        ],
+        [
+          "In circle M, prove that inscribed angles ∠PQR and ∠PSR are equal when P, Q, R and S are distinct and Q and S lie on the same arc PR. Establish the half-arc rule from radii and a diameter. Do not assume it. If PR is a diameter and PQ = 6 cm and QR = 8 cm, find ∠PSR and PR.",
+          "For vertex V = Q or S, draw diameter VD and radii MP and MR. For endpoint X other than D, MV = MX makes ∠XMD an exterior angle equal to 2∠XVD. Add the two arc measures if VD lies inside the angle. Take their difference if it lies outside. Use one arc if VD is a side. Both angles are half the same arc PR. For diameter PR, both equal 90°. Right triangle PQR gives PR = √(36 + 64) = 10 cm.",
+        ],
+        [
+          "A, B, C and D occur in that order on circle O. Prove ∠ABC and ∠ADC are supplementary. Justify the inscribed angle rule with radii. If AC is a diameter and ∠CAD = 52°, find ∠ABC, ∠ADC and ∠ACD.",
+          "At vertex V = B or D, draw diameter VT and radii OA and OC. For X = A or C distinct from T, OV = OX. The exterior angle ∠XOT equals 2∠XVT. Add the half-arcs for VT inside the angle, subtract for VT outside, or use one for VT along a side. Thus ∠ABC and ∠ADC are half of arcs ADC and ABC. These arcs total 360°, so the angles total 180°. Diameter AC gives two 90° angles. Then ∠ACD = 180° − 90° − 52° = 38°.",
+        ],
+      ],
+      593: [
+        [
+          "Two circles have radii 3 cm and 7 cm. Their centers are 10 cm apart. How many common tangents are there? In a separate circle with center O, T is on the circle. OT = 5 cm, TP = 12 cm and OP = 13 cm. Decide whether PT is tangent at T.",
+          "The distance 10 cm equals the sum of the radii. The circles touch externally and have three common tangents. In the other figure, 5² + 12² = 13². The converse of the Pythagorean theorem gives ∠OTP = 90°, so PT is tangent at T.",
+        ],
+        [
+          "Two circles have radii 6 m and 4 m. Their centers are 8 m apart. Count the common tangents. Separately, R is on circle M. MR = 4 m, RS = 6 m and MS = 7 m. Is RS tangent at R? Show how you know.",
+          "The center distance 8 m is between 6 − 4 = 2 m and 6 + 4 = 10 m. The circles intersect twice and have two common tangents. A tangent at R would require MR² + RS² = MS². Since 16 + 36 = 52 and 7² = 49, the angle at R is not right. RS is not tangent.",
+        ],
+        [
+          "Circle A has radius 9 cm. Circle B has radius 4 cm. AB = 5 cm. Find the number of common tangents. In another circle with center C, D lies on the circle. CD = 8 cm and CE = 17 cm. A student says DE = 15 cm makes DE tangent at D. Check this claim.",
+          "The distance 5 cm equals the radius difference. The circles touch internally and have one common tangent. In triangle CDE, 8² + 15² = 289 = 17². Thus the angle at D is right by the converse of the Pythagorean theorem. DE is perpendicular to CD at D and is tangent there.",
+        ],
+      ],
+      594: [
+        [
+          "PA is tangent at A to circle O. If ∠AOP = 32°, find ∠OPA. Separately, a circle touches all three sides of triangle XYZ. From X, Y and Z the distances to the contact points along the sides are 3 cm, 4 cm and 6 cm, respectively. Find the perimeter.",
+          "Radius OA is perpendicular to PA. Thus ∠OPA = 180° − 90° − 32° = 58°. From each vertex the two tangent segments have equal lengths. Each given length occurs twice. The perimeter is 2(3 + 4 + 6) = 26 cm.",
+        ],
+        [
+          "From point S, draw tangents SU and SV to circle M at U and V. If ∠UMV = 136°, find ∠USV. In a separate triangle ABC, an inscribed circle touches AB at D. AD = 5 m, DB = 7 m and AC = 13 m. Find the perimeter.",
+          "Angles at U and V are right angles. Quadrilateral SUMV gives ∠USV = 360° − 180° − 136° = 44°. Equal tangent lengths from A give 5 m along AC. The remaining length from C is 13 − 5 = 8 m. From B the length is 7 m on either side. Perimeter = 2(5 + 7 + 8) = 40 m.",
+        ],
+        [
+          "R is outside circle H. RT and RU are tangent at T and U. If ∠TRU = 68°, find ∠THU. Separately, a circle touches all sides of a convex quadrilateral ABCD. AB = 9 cm, BC = 10 cm and CD = 13 cm. Find AD and the perimeter.",
+          "Radii to T and U give right angles. Thus ∠THU = 360° − 180° − 68° = 112°. Each pair of opposite sides includes one tangent length from each vertex. The two lengths from any one vertex are equal. So AB + CD = BC + AD. Then AD = 9 + 13 − 10 = 12 cm and the perimeter is 44 cm.",
+        ],
+      ],
+      595: [
+        [
+          "Use three separate circles. Locate each angle vertex relative to its circle and calculate the angle. A. Two chords cross. The angle and its vertical angle intercept arcs of 94° and 66°. B. A tangent and chord form an angle that intercepts a 124° arc at the contact point. C. Two secants from one point intercept a far arc of 154° and a near arc of 48°.",
+          "A. The vertex is inside. Half the sum gives (94° + 66°) ÷ 2 = 80°. B. The vertex is on the circle. Half the intercepted arc gives 124° ÷ 2 = 62°. C. The vertex is outside. Half the difference gives (154° − 48°) ÷ 2 = 53°.",
+        ],
+        [
+          "Sketch three separate figures. For each angle, state whether the vertex is inside, on or outside the circle. Find each angle. A. A tangent and a secant from an external point intercept arcs of 172° and 56°. B. Two chords meet at a point on the circle and intercept a 214° arc opposite that point. C. Two chords cross. The angle and its vertical angle cut off arcs of 118° and 86°.",
+          "A. Outside, take half the difference, (172° − 56°) ÷ 2 = 58°. B. On the circle, take half the intercepted arc, 214° ÷ 2 = 107°. C. Inside, take half the sum, (118° + 86°) ÷ 2 = 102°.",
+        ],
+        [
+          "Consider three separate circles. For each angle, classify the vertex position and compute the angle. A. At a point of tangency, a chord and the tangent form an angle that intercepts a 202° arc. B. Two secant rays start at the same exterior point and pass through the circle. Their far and near arcs measure 142° and 38°. C. Chords AC and BD cross at E. Arcs AB and CD facing ∠AEB and ∠CED measure 72° and 98°. Find ∠AEB.",
+          "A. On the circle, the intercepted major arc gives 202° ÷ 2 = 101°. B. Outside, use half the difference, (142° − 38°) ÷ 2 = 52°. C. Inside, use half the sum for the angle and its vertical angle, (72° + 98°) ÷ 2 = 85°.",
+        ],
+      ],
+      596: [
+        [
+          "Two straight paths cross inside a circular park. An angle between them measures 74° and cuts off an arc of 86° on the boundary. Write an equation for the arc cut off by its vertical angle. Find that arc and an adjacent angle at the crossing.",
+          "Let x be the opposite arc measure in degrees. The paths form chords, so 74 = (86 + x) ÷ 2. Thus x = 148 − 86 = 62. The arc measures 62°. The adjacent angle forms a linear pair and measures 180° − 74° = 106°.",
+        ],
+        [
+          "Two straight sight lines from a camera outside a round arena each cross its boundary twice. The viewing angle is 36°. The near arc measures 44°. Write an equation and find the far arc. A camera on the near arc looks at the two far endpoints. Find its viewing angle.",
+          "Let x be the far arc measure in degrees. The exterior angle gives 36 = (x − 44) ÷ 2. Hence x = 72 + 44 = 116. The far arc measures 116°. The second angle is inscribed and intercepts that far arc, so it measures 116° ÷ 2 = 58°.",
+        ],
+        [
+          "At point A on a circular track, a straight tangent rail and a chord AB form a 61° angle. Write an equation for the intercepted arc and find its measure. A spectator at point C on the major arc AB looks at A and B. Find ∠ACB.",
+          "Let x be the intercepted arc measure in degrees. The tangent and chord give 61 = x ÷ 2. Thus x = 122. The intercepted arc is the minor arc of 122°. The spectator also sees that arc, so ∠ACB = 122° ÷ 2 = 61°.",
+        ],
+      ],
+      597: [
+        [
+          "Write three circle equations in standard form. A. The center is (2, −3) and the radius is 4. B. The center is (−1, 5) and the diameter is 12. C. The center is (3, 2) and the circle passes through (6, −2).",
+          "Use (x − h)² + (y − k)² = r². A. Radius 4 gives (x − 2)² + (y + 3)² = 16. B. The radius is 12 ÷ 2 = 6, so (x + 1)² + (y − 5)² = 36. C. The squared distance is 3² + (−4)² = 25. Thus (x − 3)² + (y − 2)² = 25.",
+        ],
+        [
+          "Give the standard equation of each circle. A. Its center is (−4, −2) and (−2, 1) lies on it. B. Its center is (0, 7) and its radius is 3. C. Its center is (5, 0) and its diameter is 9.",
+          "A. The point is 2 units right and 3 up. Thus r² = 4 + 9 = 13 and (x + 4)² + (y + 2)² = 13. B. Square the radius to get x² + (y − 7)² = 9. C. The radius is 9/2. Therefore (x − 5)² + y² = 81/4.",
+        ],
+        [
+          "Three circles share center (−2, 4). The first has diameter 14. The second goes through (−7, 3). The third has radius 2. Write the standard equation of each. Which is smallest?",
+          "Each equation has left side (x + 2)² + (y − 4)². Set it equal to 49 for the first because r = 14 ÷ 2 = 7. For the second use r² = (−5)² + (−1)² = 26. For the third use r² = 2² = 4. The third circle has the smallest radius.",
+        ],
+      ],
+      598: [
+        [
+          "A circular garden has center (2, −1) and radius 5 m. Coordinates are in meters. A straight path follows y = 2. Write the boundary equation and find all points where the path meets the boundary. How far along the path is it between these points?",
+          "The boundary is (x − 2)² + (y + 1)² = 25. Substitute y = 2 to get (x − 2)² = 25 − 9 = 16. Thus x = 2 ± 4. The two points are (−2, 2) and (6, 2), separated by 6 − (−2) = 8 m.",
+        ],
+        [
+          "A circular tank has boundary (x + 3)² + (y − 4)² = 36 on a plan in meters. A pipe follows x = 3. A second pipe follows x = 4. Find all contact points with the boundary for each line. Explain whether either pipe crosses the interior.",
+          "At x = 3, 36 + (y − 4)² = 36, so y = 4. The first pipe is tangent at (3, 4). At x = 4, (y − 4)² = 36 − 49 = −13. There is no real intersection with the second pipe. Neither pipe crosses the interior.",
+        ],
+        [
+          "A round plaza has center (1, 2) and radius √18 m on a map in meters. A straight cycle lane runs along y = x + 1. Write the circle equation. Find where the lane meets the boundary. Does the lane pass through the plaza center?",
+          "Use (x − 1)² + (y − 2)² = 18. Substitution gives 2(x − 1)² = 18, so x − 1 = ±3. The two points are (−2, −1) and (4, 5). The center satisfies 2 = 1 + 1, so the lane passes through it.",
+        ],
+      ],
+      600: [
+        [
+          "A. A parabola has focus (2, 5) and directrix y = 1. Find the vertex and equation. B. A different parabola has equation (y + 1)² = −12(x − 4). Find its focus and directrix.",
+          "A. The midpoint of (2, 5) and (2, 1) is (2, 3). The signed distance p is 2, so (x − 2)² = 8(y − 3). B. The vertex is (4, −1). Since 4p = −12, p = −3. Move left 3 for the focus (1, −1). The directrix is x = 4 − (−3) = 7.",
+        ],
+        [
+          "A. Find the vertex and equation for focus (−5, 3) and directrix x = 3. B. Identify the focus and directrix of (x + 2)² = 20(y + 1).",
+          "A. The vertex is (−1, 3), halfway from (−5, 3) to (3, 3). The focus lies 4 units left, so p = −4 and (y − 3)² = −16(x + 1). B. The vertex is (−2, −1) and p = 20 ÷ 4 = 5. Move up 5 to (−2, 4) for the focus. The directrix is y = −1 − 5 = −6.",
+        ],
+        [
+          "A. The focus is (−3, −4) and the directrix is y = 2. Locate the vertex and write the parabola equation. B. For (y − 5)² = 6(x + 2), give the focus and directrix.",
+          "A. The vertex is halfway from (−3, −4) to (−3, 2), at (−3, −1). Thus p = −3 and (x + 3)² = −12(y + 1). B. The vertex is (−2, 5). Here p = 6 ÷ 4 = 1.5. The focus is (−0.5, 5) and the directrix is x = −3.5.",
+        ],
+      ],
+      601: [
+        [
+          "A tunnel roof follows y = 9 − x²/4 above a level road. Put the origin at the road center. Measure x across the road and y upward in meters. Find the roof height 4 m from the center. Find the full width at a height of 5 m. Can a centered rectangular load 8.2 m wide and 5 m high fit?",
+          "At x = 4, y = 9 − 16/4 = 5 m. At height 5 m, x² = 4(9 − 5) = 16. Both x = −4 and x = 4 occur, so the width is 8 m. The load is 0.2 m too wide at the top.",
+        ],
+        [
+          "A flashlight reflector has a parabolic cross section y² = 12x. The origin is at the back vertex. In centimeters, x points forward along the axis and y measures sideways displacement. Find the opening width at x = 12. A bulb sits at the focus. How far forward from the vertex is it?",
+          "At x = 12, y² = 144 gives y = −12 or 12 cm. The opening spans 12 − (−12) = 24 cm. Compare y² = 4px with y² = 12x to get p = 3 cm. The bulb is 3 cm forward at (3, 0).",
+        ],
+        [
+          "A bridge arch follows y = 16 − x²/9 above the water. The origin is at water level under the middle of the arch. Measure x horizontally and y upward in meters. Find the span at the waterline and the height 9 m from the middle.",
+          "The waterline has y = 0. Thus x² = 9 × 16 = 144 and x = ±12 m. The span is 12 − (−12) = 24 m. At x = 9 or −9, y = 16 − 81/9 = 7 m.",
         ],
       ],
       734: [
@@ -92334,7 +93635,8 @@
                 esc(objective) +
                 "</a>"
               : "") +
-            (written && target === "APPC" ? "<dl>" + written + "</dl>" : written);
+            (written && target === "APPC" ? "<dl>" + written + "</dl>" : written) +
+            objectiveLimit(skill, target);
           list.append(item);
         }
       }

@@ -5611,6 +5611,12 @@ test("route entry to the course checks and separate the standard from the operat
             direct = [],
             grouped = [],
             written = [];
+          const linked = new Set(
+            db.objectives
+              .filter((row) => row.Objective.startsWith(course + "-"))
+              .flatMap((row) => [row["Direct skill rows"], row["Other skill rows"]])
+              .flatMap((ids) => ids.split(" | ").filter(Boolean)),
+          );
           for (const panel of document.querySelectorAll("[data-entry-standard]")) {
             const code = panel.dataset.entryStandard;
             const guide = panel.querySelector("[data-core-check]");
@@ -5626,6 +5632,8 @@ test("route entry to the course checks and separate the standard from the operat
             }
             for (const node of panel.querySelectorAll("[data-entry-skill]")) {
               const id = Number(node.dataset.entrySkill);
+              if (node.textContent.includes("Record skill evidence only") === linked.has(String(id)))
+                throw Error(course + " incorrect objective guidance " + id);
               if (node.querySelector('a[href="#entry-' + id + '"],a[href="#shared-' + id + '"]'))
                 direct.push(id);
               const task = node.querySelector("[data-ap-written],[data-im3-written]");
@@ -5721,14 +5729,19 @@ for (const [course, ids] of [
     [
       1, 2, 5, 6, 8, 11, 12, 13, 14, 18, 20, 21, 22, 23, 24, 26, 27, 28, 31, 33, 35, 36, 38, 41, 43,
       44, 45, 46, 48, 51, 52, 53, 54, 56, 58, 59, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72,
-      73, 74, 76, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 89, 90, 91, 92, 93, 94, 95, 96,
+      73, 74, 76, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 89, 90, 91, 92, 93, 94, 95, 96, 98, 99,
+      100, 101, 102, 103, 104, 105, 109, 110, 111, 112, 116, 118, 119, 121, 122, 124, 125, 126, 127,
+      128, 130, 131, 134, 136, 137, 138, 141, 142, 144, 145, 146, 147, 148, 149, 151, 152, 153, 154,
+      155, 158, 159, 160, 161, 162, 163, 165, 167,
     ],
   ],
   [
     "IM2",
     [
       523, 524, 525, 526, 527, 528, 529, 530, 531, 532, 533, 535, 536, 537, 540, 541, 543, 544, 545,
-      547, 548, 549, 550, 551, 553, 555, 556, 557, 558, 559, 560, 563, 565, 566, 567, 568,
+      547, 548, 549, 550, 551, 553, 555, 556, 557, 558, 559, 560, 563, 565, 566, 567, 568, 569, 570,
+      571, 572, 573, 574, 575, 576, 580, 581, 582, 583, 584, 585, 586, 587, 588, 590, 592, 593, 594,
+      595, 596, 597, 598, 600, 601,
     ],
   ],
 ]) {
@@ -5753,14 +5766,23 @@ for (const [course, ids] of [
         assert.equal(await page.inputValue("#component"), "entry");
         const skill = await page.evaluate((id) => db.skills[id - 1], id);
         assert.ok((await page.innerText("#next")).includes(skill["Diagnostic check"]));
+        const hasObjective = skill.Objectives.split(" | ").some((code) =>
+          code.startsWith(course + "-"),
+        );
+        assert.equal(
+          (await page.innerText("#next")).includes("Record skill evidence only"),
+          !hasObjective,
+          id,
+        );
         for (const stage of ["entry", "return", "confirm"]) {
           await page.selectOption("#component", stage);
           const sheet = page.locator("#sheet");
           const prompt = await sheet.locator("article > p").first().innerText();
           assert.ok(prompt.length > 24 && !questions.has(prompt), id + " " + prompt);
+          assert.doesNotMatch(await sheet.innerText(), /Record skill evidence only/);
           questions.add(prompt);
           assert.equal(await sheet.locator(".key:visible").count(), 0);
-          const graphic = [22, 28, 35, 41, 43, 82, 85, 96].includes(id);
+          const graphic = [22, 28, 35, 41, 43, 82, 85, 96, 104, 121, 125, 131, 159].includes(id);
           assert.equal(
             await sheet.locator("svg[aria-label]").count(),
             Number(graphic),
