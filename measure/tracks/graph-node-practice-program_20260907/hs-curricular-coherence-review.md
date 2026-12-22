@@ -4,13 +4,13 @@ Audit on 15 December 2026 · Updated on 23 December 2026 · Graph Node Practice 
 
 ## Summary
 
-**Keep one graph for all four courses. The candidate cannot yet guide reliable remediation or acceleration across courses.** It records where students encounter skills. Most skills have no path to a specific earlier skill that a student can practice.
+**Use one graph for teacher decisions across the four courses.** The [current report](../../../outputs/hs-curriculum-review.html) links missed parts to earlier questions. All 112 AP Precalculus skills now have scored practice. Teachers must still check the earlier work before assigning remediation or acceleration. A missing score is not a failed attempt. Keep automatic placement and credit transfer off.
 
 A student can complete the square correctly and still omit the imaginary unit. The system should check the imaginary unit in that case. It should preserve evidence for completing the square. A final answer alone often cannot distinguish these errors.
 
 ## Implementation after the audit
 
-The [student practice guide](#student-practice-for-every-prerequisite-on-21-december) and [IM3 checks](#im3-module-5-on-22-december) cover 92 prerequisite links within courses and 38 that start in a prior course. The [inverse check](#im3-inverse-functions-on-21-december) uses the new IM2 composition placement. The [IM1 proof revision](#im1-proof-lessons-and-period-counts-on-20-december) supplies missing givens. Use the [teacher guide](#teacher-guide-to-the-38-cross-course-prerequisites) to distinguish checks from approved requirements. The student checks do not change graph status.
+The [student practice guide](#student-practice-for-every-prerequisite-on-21-december) and [IM3 checks](#im3-module-5-on-22-december) cover 93 prerequisite links within courses and 37 that start in a prior course. The [inverse check](#im3-inverse-functions-on-21-december) uses the new IM2 composition placement. The [IM1 proof revision](#im1-proof-lessons-and-period-counts-on-20-december) supplies missing givens. Use the [teacher guide](#teacher-guide-to-the-37-cross-course-prerequisites) to distinguish checks from approved requirements. The student checks do not change graph status.
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `aee9493` has 1,011 skills, 1,228 skill placements and 3,636 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
@@ -50,9 +50,41 @@ The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) cover
 
 Use the release tracks for deployment. Check sign-in, enrollment, assignments and the teacher gradebook on the school domain. Confirm that an IM3 Lesson 1.1 score survives a reload. Rehearse with 40 test accounts on one network. Verify export and deletion with test records. Get school data terms and Daniel's class approval before real students participate. The local checks below do not establish school readiness.
 
+### AP Unit 4 and all 112 skill checks on 23 December
+
+The [teacher report](../../../outputs/hs-curriculum-review.html) and [AP Precalculus practice](../../../apps/pre-calculus/convex/transferPractice.ts) now cover all 112 graph skills with an Advanced Placement (AP) Precalculus placement. Unit 4 adds 240 practice questions and 60 written tasks with keys. Unit 4 is part of this course. The [unit plan](../../../apps/pre-calculus/curriculum/units/unit-4.md) excludes it from the AP exam.
+
+**How to check a student.** Start with the target problem, even when a student has no earlier record. Check each missed part separately. Give the earlier question before assuming a gap. If the student needs help, review the step. Give the return problem, then a different target problem. Use the independent written confirmation on a later day. Review the complete drawing, rule or explanation before deciding if the student can skip instruction.
+
+| Topics and written tasks | Skill rows | Scored parts per set | What to check |
+|---|---|---:|---|
+| [4.1 to 4.4](../../../apps/pre-calculus/curriculum/skill-checks/motion.json) | 927 to 930 | 24 | Evaluate both components at the same time. Check direction and endpoint inclusion. Distinguish a vertical secant from two visits to the same point. Check the time and direction for an arc. |
+| [4.5 to 4.7](../../../apps/pre-calculus/curriculum/skill-checks/conics.json) | 931 to 933, 964 | 23 | Inspect both branches and the domain. Compare horizontal and vertical tangents. Check classification in row 932 and construction from geometric data in row 964. Verify each parametrization by substitution. |
+| [4.8 and 4.9](../../../apps/pre-calculus/curriculum/skill-checks/vectors.json) | 934 to 936, 965 to 967 | 32 | Use the Law of Cosines for row 934. Inspect the dot product and length of the sum in row 966. Check direction and length separately. In row 967, require a position rule and both distances. |
+| [4.10 to 4.14](../../../apps/pre-calculus/curriculum/skill-checks/matrices.json) | 937 to 941, 968 | 35 | Check dimensions, each entry, invertibility and area. Compare both orders of composition. Require a model in row 941. Check prediction, recovery and uniqueness separately in row 968. |
+
+**Examples after an error**
+
+- In [row 967](../../../outputs/hs-curriculum-review.html#skills-967), a cart can end one meter from zero after traveling six meters. Check the length of the final position vector for one error. Check speed and elapsed time for the other. The two return problems use different values.
+- In [row 968](../../../outputs/hs-curriculum-review.html#skills-968), a student can predict two states correctly and still fail to reverse the process. Check the determinant, recover one earlier volume, then reverse two steps. Reject negative amounts. If the columns are identical, check whether several starting states produce the same result.
+
+**Second review.** We clarified the exact range of inverse cosine, the instructions for rounding angles, the unit vector length test and the starting volumes in the feasibility question. We added the vertical tangent and both distance checks. We changed the first steady state question to check a row product. The return problem for a missed past volume now uses two tank updates.
+
+**Coverage and limits.** The four units have 1,344 practice questions with 6,492 scored parts and 336 written tasks with keys. Each skill has 12 practice versions. After that the sequence repeats for review. One set of 112 questions has 541 scored parts. Multiple misses can point to one earlier question. Of 344 different earlier questions, 336 have a related skill link. The other eight give the lesson and question. A short arithmetic step alone cannot establish a broader skill.
+
+Of the 114 Unit 4 parts, 32 refer to Integrated Math 1 (IM1), nine to IM2, four to IM3 and 69 to AP Precalculus. These counts include repeated references. Use the [dated comparison](#ap-practice-history-and-earlier-skills-on-22-december) to see changes within a strand. Across the full AP course, 36 skills have a direct Common Core content link. Another 67 have a component link only. Rows 854, 864, 865, 866, 912, 925, 927, 930 and 933 have no Common Core content link. Keep these nine in the AP report. Practice does not change mastery, placement or the MAP Growth comparison.
+
+**Local verification.** A student account on a 390-pixel screen missed each of the 114 parts. The student used 93 earlier checks and solved 20 new problems. The teacher account showed all 40 original attempts. The exported rows contained no student identifiers or answers. Corrected problems cleared earlier suggestions without changing mastery. All 60 written tasks and keys opened in the correct views.
+
+One earlier run stopped at a submission in Topic 4.12. We could not reproduce the failure. Both attempts succeeded in a separate check. All 40 requests then succeeded without retries in the full run. Verify this step again at school.
+
+All 553 focused tests, 8,925 AP tests and 109 [report tests](./hs-report.test.mjs) passed. One local source check skipped because the Passwater files were absent. Formatting, lint, type checks, builds and Measure Doctor passed in the isolated copy.
+
+**Before school use.** Review the difficulty and scoring of the written tasks with teachers. Verify publication, accounts, assignments, saved attempts and teacher decisions on the school deployment. Follow the [release plan](#school-release-on-22-december). Keep automatic transfer of credit off.
+
 ### AP trigonometry and polar coordinates on 23 December
 
-The [teacher report](../../../outputs/hs-curriculum-review.html) now covers 92 of 112 graph skills with Advanced Placement (AP) Precalculus placements. Topics 3.8 to 3.15 add nine skills, 108 practice questions and 27 written tasks. Give the target problem first. Use the missed part to select an earlier question. Check the method again on a different problem without help.
+The [teacher report](../../../outputs/hs-curriculum-review.html) covered 92 of 112 graph skills with Advanced Placement (AP) Precalculus placements after the Unit 3 review. Topics 3.8 to 3.15 add nine skills, 108 practice questions and 27 written tasks. Give the target problem first. Use the missed part to select an earlier question. Check the method again on a different problem without help.
 
 | Topics and written tasks | Skill rows | Parts per set | What to check |
 |---|---|---:|---|
@@ -74,7 +106,7 @@ The [teacher report](../../../outputs/hs-curriculum-review.html) now covers 92 o
 
 All 464 focused tests and all 109 [report tests](./hs-report.test.mjs) passed. The AP suite passed 8,714 tests. One test skipped because the local Passwater files were absent. The practice checks cover 5,124 scored parts across 12 versions per skill. Of 269 earlier questions, 261 link to graph skills. The other eight give a lesson and question. Formatting, lint, type checks, builds and Measure Doctor passed in the isolated copy.
 
-**Remaining work.** Verify the 20 Unit 4 skills. Start with parametric equations in Topic 4.1. Teachers still need to review drawings and reasoning. Verify all four courses on the school deployment before classroom use.
+**Next review.** The [Unit 4 review](#ap-unit-4-and-all-112-skill-checks-on-23-december) covers the remaining 20 skills. Teachers still need to review drawings and reasoning. Verify all four courses on the school deployment before classroom use.
 
 ### AP periodic functions and models on 23 December
 
@@ -573,7 +605,7 @@ We used temporary local classes and signed in to the four built apps at a screen
 
 ### Independent checks across courses on 22 December
 
-We compared the student questions and the teacher worksheets for all [34 cross-course prerequisites](#teacher-guide-to-the-38-cross-course-prerequisites). Seven lead to Integrated Math 2 (IM2), 15 to Integrated Math 3 (IM3) and 12 to Advanced Placement (AP) Precalculus. These links cover 30 target skills. Five links have a review decision. The other 29 still need teacher review.
+We compared the student questions and the teacher worksheets for all [34 cross-course prerequisites](#teacher-guide-to-the-37-cross-course-prerequisites). Seven lead to Integrated Math 2 (IM2), 15 to Integrated Math 3 (IM3) and 12 to Advanced Placement (AP) Precalculus. These links cover 30 target skills. Five links have a review decision. The other 29 still need teacher review.
 
 **Use the revised questions**
 
@@ -994,7 +1026,7 @@ The isolated IM3 run passed 8,288 tests before the final standard corrections. T
 
 ### AP practice history and earlier skills on 22 December
 
-The Advanced Placement (AP) Precalculus gradebook shows the last 100 practice submissions in the class view. Use the [skill history](../../../apps/pre-calculus/app/teacher/gradebook/%5Bstudent%5D/page.tsx) for older attempts on the 92 independent skill checks in Units 1 to 3. This history covers scored skill checks. It excludes optional review answers and written grades.
+The Advanced Placement (AP) Precalculus gradebook shows the last 100 practice submissions in the class view. Use the [skill history](../../../apps/pre-calculus/app/teacher/gradebook/%5Bstudent%5D/page.tsx) for older attempts on all 112 independent skill checks in Units 1 to 4. This history covers scored skill checks. It excludes optional review answers and written grades.
 
 1. Open **Gradebook**. Select the student. Under **Practice results**, select **Review all skill checks**. Verify the student and class against school records. Work can span classes.
 2. Copy the practice rows. Use **Older practice** until you have all relevant pages. Each page examines up to 50 submissions. A page can have no skill checks. If you use a [temporary key](#temporary-review-keys-on-21-december), enter the same key on each page. Keep all rows private.
@@ -1004,7 +1036,7 @@ The Advanced Placement (AP) Precalculus gradebook shows the last 100 practice su
 
 **Example.** On [skill 870](../../../outputs/hs-curriculum-review.html#skills-870), distinguish a sign error in the conjugate from an incorrect constant. Ask the student to identify the conjugate of 5 − 2i. If this step fails, check [skill 776](../../../outputs/hs-curriculum-review.html#skills-776) in Integrated Math 3 (IM3) Lesson 3.5. If only the product fails, check [complex multiplication](../../../outputs/hs-curriculum-review.html#skills-751) in IM3 Lesson 1.3. Preserve the correct conjugate. Then ask for a new factorization.
 
-**Evidence limits.** The [server](../../../apps/pre-calculus/convex/transferPractice.ts) checks the activity, submission time, original answers, marks and score. The copied rows omit names, school identifiers, answers and feedback. The report checks row consistency. It cannot establish the identity of a student from pasted text. The [updated practice review](#ap-trigonometry-and-polar-coordinates-on-23-december) covers 269 operations. Of these, 261 link to a related skill. The other eight give the lesson and question only. A check can use the same skill as the target. No practice row grants credit, changes placement or enters a MAP Growth comparison.
+**Evidence limits.** The [server](../../../apps/pre-calculus/convex/transferPractice.ts) checks the activity, submission time, original answers, marks and score. The copied rows omit names, school identifiers, answers and feedback. The report checks row consistency. It cannot establish the identity of a student from pasted text. The [updated practice review](#ap-unit-4-and-all-112-skill-checks-on-23-december) covers 344 operations. Of these, 336 link to a related skill. The other eight give the lesson and question only. A check can use the same skill as the target. No practice row grants credit, changes placement or enters a MAP Growth comparison.
 
 **Local verification.** The first tests found no history query, gradebook link or practice panel. Tests checked 216 attempts over five pages. The [question test](../../../apps/pre-calculus/__tests__/lib/practice/transfer-recovery.test.ts) checked the operation and earlier question for all 924 scored parts. In a disposable local class, a student submitted one question in the browser. The same signed-in session sent 107 more attempts through the scoring route. The first browser check failed to locate the populated export field by its label. The corrected check read 50, 50 and 8 rows from the three pages. The teacher report matched all 108 results and 55 review paths. The link to skill 776 opened the correct skill. We verified the view at 390 pixels.
 
@@ -2452,9 +2484,9 @@ Of the 976 skills, 108 have a prerequisite. Only 25 have a reviewed prerequisite
 
 Use the [direct entry and confirmation procedure](#direct-entry-and-confirmation-on-21-december). The entry problem now differs from the return problem.
 
-### Teacher guide to the 38 cross-course prerequisites
+### Teacher guide to the 37 cross-course prerequisites
 
-This table compares the first lesson for each skill. The 38 links connect 34 targets to a skill that starts in a prior course. Five links have a review decision. The other 33 remain drafts. This count excludes skills that first appear in the same course and recur in later courses. No link changes student placement. The IM2 placement for row 780 adds a cross-course connection to IM3 row 782. The link already had a review decision. Check IM2 composition work separately from the direct IM3 task.
+This table compares the first lesson for each skill. The 37 links connect 33 targets to a skill that starts in a prior course. Four links have a review decision. The other 33 remain drafts. This count excludes skills that first appear in the same course and recur in later courses. No link changes student placement. The IM2 placement for row 780 adds a cross-course connection to IM3 row 782. The link already had a review decision. Check IM2 composition work separately from the direct IM3 task.
 
 Open the target worksheet. In **Worksheet**, select the earlier row that matches the missed step. Ask the student to show the work. Use the check to confirm or rule out that explanation. Keep credit for any correct steps. After teaching the missed step, use a different problem to check independent work. APPC means AP Precalculus.
 
@@ -2487,13 +2519,14 @@ Open the target worksheet. In **Worksheet**, select the earlier row that matches
 | [APPC 1.5 · 870](../../../outputs/hs-curriculum-review.html#prerequisites-870) | IM3 3.5 · 776 | Reviewed | Check the real coefficient assumption and the conjugate pair. Count repeated real zeros separately when finding the least degree. |
 | [APPC 1.6 · 873](../../../outputs/hs-curriculum-review.html#prerequisites-873) | IM1 3.5 · 40 | Draft | Use Problems 4 and 5 in Topic 1.6. Ask the student to trace both tails before using limit notation. |
 | [APPC 1.7 · 878](../../../outputs/hs-curriculum-review.html#prerequisites-878) | IM3 2.1 · 868 | Draft | Check cancellation of like terms and the leading term of each polynomial before comparing degrees. |
-| [APPC 1.8 · 880](../../../outputs/hs-curriculum-review.html#prerequisites-880) | IM3 7.4 · 879 | Reviewed | Check the original denominator before cancellation. Mark the excluded inputs and genuine zeros before testing signs. |
 | [APPC 1.10 · 883](../../../outputs/hs-curriculum-review.html#prerequisites-883) | IM3 7.4 · 818 | Reviewed | Ask which factor cancels. Check the surviving denominator and the limiting height of the hole. |
 | [APPC 2.6 · 898](../../../outputs/hs-curriculum-review.html#prerequisites-898) | IM1 5.5 · 141 | Draft | Check observed value minus predicted value. Curvature alone cannot identify a unique model. |
 | [APPC 2.7 · 899](../../../outputs/hs-curriculum-review.html#prerequisites-899) | IM2 12.9 · 780 | Draft | Confirm the order in IM3 Lesson 4.1. Check the allowable times separately from the square root operation. |
 | [APPC 2.10 · 902](../../../outputs/hs-curriculum-review.html#prerequisites-902) | IM1 5.6 · 157 | Draft | Reflect two points across y = x. Check whether the student also reflects the horizontal asymptote. |
 | [APPC 3.8 · 919](../../../outputs/hs-curriculum-review.html#prerequisites-919) | IM3 9.3 · 942 | Draft | Ask for the ratio y/x on a ray. Ask why the tangent is undefined on a vertical ray before drawing the graph. |
 | [APPC 4.3 · 929](../../../outputs/hs-curriculum-review.html#prerequisites-929) | IM1 4.2 · 52 | Draft | Use 52 to check the slope of the line through the two points. A zero horizontal rate can give an undefined slope and a defined vertical rate. |
+
+**Correction on 23 December.** We compared all 1,011 first lessons and 130 prerequisite links with the [current candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md). We used the earliest placement, including lessons that cover only part of a skill. The earlier guide counted the location of the practice for one link. [Row 879](../../../outputs/hs-curriculum-review.html#skills-879) starts in IM3 Lesson 7.4. [Row 880](../../../outputs/hs-curriculum-review.html#prerequisites-880) starts in IM3 Lesson 7.6. Both have partial work in IM3. Count the reviewed link within IM3. Keep the later practice in AP Topic 1.8. Check the original denominator before cancellation. Mark excluded inputs and genuine zeros before testing signs. This correction does not change the student record.
 
 ### Student checks on 21 December
 
