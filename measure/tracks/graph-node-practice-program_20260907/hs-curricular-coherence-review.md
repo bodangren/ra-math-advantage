@@ -10,9 +10,9 @@ A student can complete the square correctly and still omit the imaginary unit. T
 
 ## Implementation after the audit
 
-The [student practice guide](#student-practice-for-every-prerequisite-on-21-december) and [IM3 checks](#im3-module-5-on-22-december) cover 93 prerequisite links within courses and 37 that start in a prior course. The [inverse check](#im3-inverse-functions-on-21-december) uses the new IM2 composition placement. The [IM1 proof revision](#im1-proof-lessons-and-period-counts-on-20-december) supplies missing givens. Use the [teacher guide](#teacher-guide-to-the-37-cross-course-prerequisites) to distinguish checks from approved requirements. The student checks do not change graph status.
+The [student practice guide](#student-practice-for-every-prerequisite-on-21-december) and [IM3 checks](#im3-long-division-and-distributions-on-23-december) cover 93 prerequisite links within courses and 40 that start in a prior course. The [inverse check](#im3-inverse-functions-on-21-december) uses the new IM2 composition placement. The [IM1 proof revision](#im1-proof-lessons-and-period-counts-on-20-december) supplies missing givens. Use the [teacher guide](#teacher-guide-to-the-37-cross-course-prerequisites) to distinguish checks from approved requirements. The student checks do not change graph status.
 
-The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `aee9493` has 1,011 skills, 1,228 skill placements and 3,636 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
+The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `a5a717a` has 1,011 skills, 1,228 skill placements and 3,636 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
 ### January 1 readiness on 22 December
 
@@ -39,7 +39,7 @@ Use the [combined objective worksheets](#independent-work-for-combined-objective
 
 1. Verify school accounts, enrollment, published editions and assignments in each course. Use a student account to submit a wrong answer. Check the earlier step, help and a new problem. Verify the first score and the new attempt in the teacher view.
 2. Review the [revised assessments](#tests-and-retakes-on-22-december), time limits, keys and scoring with teachers. Keep 84 IM3 mastery holds and four withdrawals in effect. Use the [exercise checks](#im3-exercise-checks-on-22-december) to check the missing work.
-3. Review the 103 draft prerequisites. Of these, 33 start in a prior course. Verify that each proposed skill match requires equivalent work. Check a student who enters a later course without an earlier record. A missing result gives no evidence of failure.
+3. Review the 106 draft prerequisites in the 23 December candidate. Of these, 36 start in a prior course. Verify that each proposed skill match requires equivalent work. Check a student who enters a later course without an earlier record. A missing result gives no evidence of failure.
 4. Confirm the current NWEA MAP Growth test names against the [spring 2025–26 school fields](#school-map-growth-results-on-22-december). Match each test with earlier independent work. Review area ranges separately. A school correlation still needs dated evidence and matched point scores.
 
 **Grading in January.** The server scores supported answers. Teachers use rubrics for work that requires judgment. The [artificial intelligence (AI) grading plan](../../archive/openrouter-sdk-ai-layer_20261114/spec.md#follow-up-work) requires a later evaluation with real work that teachers have scored. No AI score changes student mastery in these four courses.
@@ -49,6 +49,26 @@ Use the [combined objective worksheets](#independent-work-for-combined-objective
 The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) covers IM3 first and AP Precalculus second. IM1 and IM2 still require separate imports. The workspace has four separate apps. It lacks the unified `apps/math` release target. The [deployment runbook](../math-pilot-fastlane_20261126/deploy-runbook.md) still lists the production backend, Worker and domain as pending. Each current app requests Google Fonts. The pilot requires local or system fonts.
 
 Use the release tracks for deployment. Check sign-in, enrollment, assignments and the teacher gradebook on the school domain. Confirm that an IM3 Lesson 1.1 score survives a reload. Rehearse with 40 test accounts on one network. Verify export and deletion with test records. Get school data terms and Daniel's class approval before real students participate. The local checks below do not establish school readiness.
+
+### IM3 long division and distributions on 23 December
+
+Open **Prerequisites** in the [teacher report](../../../outputs/hs-curriculum-review.html). Start with the target question. A missing earlier record gives no evidence of failure. After an error, use the student’s work to select the earlier question. Check a new problem before making a decision.
+
+| IM3 lesson and examples | Report rows | Earlier work | Limit |
+|---|---|---|---|
+| 2.4, Examples 2 and 3 | 954 → 767 | In IM2 Lesson 11.2, multiply the whole divisor by one quotient term. | If the product is correct, check the subtraction. A synthetic division answer cannot establish long division. |
+| 8.3, Examples 1 to 3 | 311 → 831 | In IM1 Lesson 9.1, count each repeated observation in the sum and divisor. | With a correct mean, check the spread separately. |
+| 8.3, Examples 1 to 3 | 356 → 831 | In IM1 Lesson 9.4, use the population size as the divisor. Take the square root of the variance. | Supply the mean to isolate this step. Check the selected calculator output. Check the sample divisor separately. |
+
+**Student practice.** After a saved attempt, select **Practice this step**. The [lesson checks](../../../apps/integrated-math-3/lib/lesson-checks.ts) start with the product in Lesson 2.4. In Lesson 8.3, Example 1 starts with the mean. Examples 2 and 3 start with the spread. A wrong choice can change the earlier question. An optional answer gives no new grade. Keep the original attempt.
+
+**Local results.** A student demo in Chrome at 390 pixels retained all five original scores. The test used an incorrect product twice, an incorrect mean once and an incorrect standard deviation twice. Each test returned to the lesson. The teacher report offers earlier questions for 95 IM3 exercises across 51 targets. The test now checks each of the five added links and removes a recommendation after a correction.
+
+**Placement.** The report matches all 133 prerequisites in candidate `a5a717a`. Of the 40 links between courses, 36 remain drafts. All 1,011 skills gave the same decisions with reviewed links only. Including drafts would block two more targets without earlier records. It would infer three additional skills directly. It would also infer multiplication from a slant asymptote through long division. Exclude drafts from placement and credit.
+
+**Verification.** All 76 graph tests passed. The IM3 suite passed 8,588 tests and skipped five existing tests. The first report run passed 127 of 128 tests. One test still expected the previous worksheet totals. It passed after the count and link checks changed. The isolated format, lint, type, build and architecture checks passed. No school records or published releases changed.
+
+**Further review.** Check tolerance and absolute value in IM2 Lesson 9.2. Check elimination separately from the other methods in Lesson 9.5. In AP Precalculus Topics 2.7, 2.8 and 3.9, check verification, reflection and domain changes against the required method. Keep these proposals separate from the three draft links.
 
 ### Course checks from MAP Growth on 23 December
 
