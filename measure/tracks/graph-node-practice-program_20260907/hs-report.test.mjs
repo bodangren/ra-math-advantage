@@ -5806,7 +5806,7 @@ test("route entry to the course checks and separate the standard from the operat
       await page.fill("#series-scope", scope.join(" "));
       await page.getByRole("button", { name: "Compare course decisions" }).click();
       const result = await page.evaluate(
-        ({ course, skills }) => {
+        ({ course, skills, methods }) => {
           const covered = [],
             direct = [],
             grouped = [],
@@ -5820,6 +5820,19 @@ test("route entry to the course checks and separate the standard from the operat
           for (const panel of document.querySelectorAll("[data-entry-standard]")) {
             const code = panel.dataset.entryStandard;
             const guide = panel.querySelector("[data-core-check]");
+            const check = panel.querySelector("[data-check-method]");
+            const method = methods[code];
+            if (Boolean(check) !== Boolean(method)) throw Error(course + " missing method check " + code);
+            if (method) {
+              const skill = db.skills[method.row - 1];
+              const prefix = sharedIds.includes(String(method.row)) ? "#shared-" : "#entry-";
+              if (check.hash !== prefix + method.row ||
+                  check.textContent !== skill.Skill ||
+                  !skill["All lessons and evidence status"].split(" | ").some((place) =>
+                    place.startsWith(method.lesson.replace(" ", ".") + " ")) ||
+                  check.closest("[data-entry-skill]"))
+                throw Error(course + " wrong method for " + code + " " + check.outerHTML + " expected " + prefix + method.row + " in " + method.lesson);
+            }
             if (guide) {
               if (
                 !guide.textContent.includes(course + " teacher dashboard") ||
@@ -5863,7 +5876,7 @@ test("route entry to the course checks and separate the standard from the operat
           }
           return { covered, direct, grouped, written };
         },
-        { course, skills },
+        { course, skills, methods: standards },
       );
       result.covered.forEach((s) => covered.add(s));
       result.direct.forEach((s) => direct.add(s));
@@ -6439,6 +6452,19 @@ test("open the exact course check from MAP evidence without carrying the student
     assert.match(await panel.locator("summary").innerText(),new RegExp(c + " · " + code));
     assert.doesNotMatch(await copy.innerText("body"), /matched_X|gap_Y|2026-04-30|205 RIT/);
     assert.equal(await copy.evaluate(() => window.opener === null), true);
+    if (c === "IM3") {
+      const missing = new URL(copy.url());
+      missing.hash = "#standard-IM3-S-IC.B.5";
+      await copy.goto("about:blank");
+      await copy.goto(missing.href);
+      assert.equal(await copy.locator("[data-entry-skill]").count(), 0);
+      const check = copy.locator("[data-check-method]");
+      const [sheet] = await Promise.all([copy.context().waitForEvent("page"),check.press("Enter")]);
+      assert.equal(await sheet.inputValue("#target"), "830");
+      assert.equal(await sheet.inputValue("#component"), "entry");
+      assert.equal(await sheet.locator(".key:visible").count(), 0);
+      await sheet.close();
+    }
     if (c === "IM2") {
       const part = panel.locator('[data-entry-skill="39"]');
       assert.match(await part.innerText(), /Component of the standard.*IM2\.8\.2/s);
