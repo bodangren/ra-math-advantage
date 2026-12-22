@@ -10,9 +10,9 @@ A student can complete the square correctly and still omit the imaginary unit. T
 
 ## Implementation after the audit
 
-The [student practice guide](#student-practice-for-every-prerequisite-on-21-december) and [new IM3 checks](#im3-methods-in-modules-1-to-3-on-22-december) cover 92 prerequisite links within courses and 36 that start in a prior course. The [inverse check](#im3-inverse-functions-on-21-december) uses the new IM2 composition placement. The [IM1 proof revision](#im1-proof-lessons-and-period-counts-on-20-december) supplies missing givens. Use the [teacher guide](#teacher-guide-to-the-36-cross-course-prerequisites) to distinguish checks from approved requirements. The student checks do not change graph status.
+The [student practice guide](#student-practice-for-every-prerequisite-on-21-december) and [IM3 checks](#im3-module-5-on-22-december) cover 92 prerequisite links within courses and 38 that start in a prior course. The [inverse check](#im3-inverse-functions-on-21-december) uses the new IM2 composition placement. The [IM1 proof revision](#im1-proof-lessons-and-period-counts-on-20-december) supplies missing givens. Use the [teacher guide](#teacher-guide-to-the-38-cross-course-prerequisites) to distinguish checks from approved requirements. The student checks do not change graph status.
 
-The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `7224600` has 982 skills, 1,161 skill placements and 3,600 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
+The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `e47fcc1` has 988 skills, 1,172 skill placements and 3,608 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
 ### January 1 readiness on 22 December
 
@@ -39,10 +39,30 @@ Use the [combined objective worksheets](#independent-work-for-combined-objective
 
 1. Verify school accounts, enrollment, published editions and assignments in each course. Use a student account to submit a wrong answer. Check the earlier step, help and a new problem. Verify the first score and the new attempt in the teacher view.
 2. Review the [revised assessments](#tests-and-retakes-on-22-december), time limits, keys and scoring with teachers. Keep 84 IM3 mastery holds and four withdrawals in effect. Use the [exercise checks](#im3-exercise-checks-on-22-december) to check the missing work.
-3. Review the 101 draft prerequisites. Of these, 31 start in a prior course. Verify that each proposed skill match requires equivalent work. Check a student who enters a later course without an earlier record. A missing result gives no evidence of failure.
+3. Review the 103 draft prerequisites. Of these, 33 start in a prior course. Verify that each proposed skill match requires equivalent work. Check a student who enters a later course without an earlier record. A missing result gives no evidence of failure.
 4. Confirm the current NWEA MAP Growth test names against the [spring 2025–26 school fields](#school-map-growth-results-on-22-december). Match each test with earlier independent work. Review area ranges separately. A school correlation still needs dated evidence and matched point scores.
 
 **Grading in January.** The server scores supported answers. Teachers use rubrics for work that requires judgment. The [artificial intelligence (AI) grading plan](../../archive/openrouter-sdk-ai-layer_20261114/spec.md#follow-up-work) requires a later evaluation with real work that teachers have scored. No AI score changes student mastery in these four courses.
+
+### IM3 Module 5 on 22 December
+
+Use the [teacher report](../../../outputs/hs-curriculum-review.html) after a partial score. Select **Check this step separately**. Check the student's method before assigning earlier work. The link opens a worksheet. It cannot change a grade or transfer credit.
+
+| Exercise | Check | Decision |
+|---|---|---|
+| 5.3-2 | [Average rate](../../../outputs/hs-curriculum-review.html#prerequisites-741) | Reverse both differences together. Check the graph estimate separately. This is part of F-IF.B.6. |
+| 5.3-3 | [Continuous balance](../../../outputs/hs-curriculum-review.html#prerequisites-983) | Check the decimal rate and time in the exponent. Round only the final balance. |
+| 5.4-2 | [Sequence graph](../../../outputs/hs-curriculum-review.html#prerequisites-984) | Inspect the six separate points and the domain and range on paper. A selected answer cannot verify a drawing. |
+| 5.4-6 | [Real ratios](../../../outputs/hs-curriculum-review.html#prerequisites-985) | Count the steps. For an even power and a positive quotient, ask for both signs. |
+| 5.4-8 | [First term](../../../outputs/hs-curriculum-review.html#prerequisites-986) | Check the factor before division. A correct substitution does not establish the derivation. |
+| 5.4-9 | [Shifted sum](../../../outputs/hs-curriculum-review.html#prerequisites-987) | Check the term at the lower index. Count both endpoints. |
+| 5.5-2 | [Regression fits](../../../outputs/hs-curriculum-review.html#prerequisites-988) | Keep both repeated observations. Compare the fits on the original response scale. |
+
+A student can select a model from a table without regression. The practice test now checks the common ratio after an error on the table. An item that supplies the model gives no model selection credit. Check interpolation in Worked and Guided practice. An input within the observed interval does not guarantee an accurate prediction.
+
+**Verification.** The candidate passed 65 tests and structural validation. The decisions for all 982 earlier skills stayed the same in the test cases. The teacher report has 81 skills in more than one course. All 201 IM3 assignments retained their original skill. Keep all holds in effect. The original online Expand task for IM3-M05-O07 still needs review.
+
+**Local tests.** All 31 optional IM3 checks passed in the signed-in demo. The server saved 15 of 16 for a reversed numerator and 16 of 16 after both differences changed order. It saved 5 of 6 for an incorrect exponent and 6 of 6 after correction. Each receipt matched after reload. All 100 report tests passed across the full run and a focused rerun for the new F-IF.B.6 count. IM3 passed 8,383 tests. Two symbolic equivalence tests and three viewport tests were skipped. Root checks and the IM3 build passed. School verification remains open.
 
 ### IM3 methods in Modules 1 to 3 on 22 December
 
@@ -189,7 +209,7 @@ We used temporary local classes and signed in to the four built apps at a screen
 
 ### Independent checks across courses on 22 December
 
-We compared the student questions and the teacher worksheets for all [34 cross-course prerequisites](#teacher-guide-to-the-36-cross-course-prerequisites). Seven lead to Integrated Math 2 (IM2), 15 to Integrated Math 3 (IM3) and 12 to Advanced Placement (AP) Precalculus. These links cover 30 target skills. Five links have a review decision. The other 29 still need teacher review.
+We compared the student questions and the teacher worksheets for all [34 cross-course prerequisites](#teacher-guide-to-the-38-cross-course-prerequisites). Seven lead to Integrated Math 2 (IM2), 15 to Integrated Math 3 (IM3) and 12 to Advanced Placement (AP) Precalculus. These links cover 30 target skills. Five links have a review decision. The other 29 still need teacher review.
 
 **Use the revised questions**
 
@@ -2069,9 +2089,9 @@ Of the 976 skills, 108 have a prerequisite. Only 25 have a reviewed prerequisite
 
 Use the [direct entry and confirmation procedure](#direct-entry-and-confirmation-on-21-december). The entry problem now differs from the return problem.
 
-### Teacher guide to the 36 cross-course prerequisites
+### Teacher guide to the 38 cross-course prerequisites
 
-This table compares the first lesson for each skill. The 36 links connect 32 targets to a skill that starts in a prior course. Five links have a review decision. The other 31 remain drafts. This count excludes skills that first appear in the same course and recur in later courses. No link changes student placement. The IM2 placement for row 780 adds a cross-course connection to IM3 row 782. The link already had a review decision. Check IM2 composition work separately from the direct IM3 task.
+This table compares the first lesson for each skill. The 38 links connect 34 targets to a skill that starts in a prior course. Five links have a review decision. The other 33 remain drafts. This count excludes skills that first appear in the same course and recur in later courses. No link changes student placement. The IM2 placement for row 780 adds a cross-course connection to IM3 row 782. The link already had a review decision. Check IM2 composition work separately from the direct IM3 task.
 
 Open the target worksheet. In **Worksheet**, select the earlier row that matches the missed step. Ask the student to show the work. Use the check to confirm or rule out that explanation. Keep credit for any correct steps. After teaching the missed step, use a different problem to check independent work. APPC means AP Precalculus.
 
@@ -2094,6 +2114,8 @@ Open the target worksheet. In **Worksheet**, select the earlier row that matches
 | [IM3 4.2 · 782](../../../outputs/hs-curriculum-review.html#prerequisites-782) | IM2 12.9 · 780 | Reviewed | IM2 offers partial practice. Use IM3 Lesson 4.1 for direct work. Check both compositions and the domain of each identity. |
 | [IM3 4.3 · 783](../../../outputs/hs-curriculum-review.html#prerequisites-783) | IM2 10.4 · 675 and IM2 10.5 · 676 | Draft | Use 675 for the root index and the exponent. Use 676 for extracting square factors and preserving the sign of the principal root. |
 | [IM3 4.5 · 786](../../../outputs/hs-curriculum-review.html#prerequisites-786) | IM2 10.6 · 680 and IM2 10.6 · 681 | Draft | Use 680 for distribution. Use 681 for simplifying before combining like radicals. |
+| [IM3 5.3 · 983](../../../outputs/hs-curriculum-review.html#prerequisites-983) | IM1 3.2 · 32 | Draft | Check substitution at a numerical input before checking the rate. |
+| [IM3 5.4 · 987](../../../outputs/hs-curriculum-review.html#prerequisites-987) | IM1 8.5 · 298 | Draft | Evaluate the term at the lower index. If it is correct, check the number of terms. |
 | [IM3 7.3 · 814](../../../outputs/hs-curriculum-review.html#prerequisites-814) | IM1 3.2 · 32 | Draft | Ask the student to evaluate one valid input. Check the zero denominator and the separate graph branches next. |
 | [IM3 8.1 · 825](../../../outputs/hs-curriculum-review.html#prerequisites-825) | IM1 9.3 · 345 and IM1 9.3 · 347 | Draft | Use 345 for the survey wording. Use 347 for the sample. Fixing one problem can leave the other problem in place. |
 | [IM3 9.2 · 838](../../../outputs/hs-curriculum-review.html#prerequisites-838) | IM2 4.5 · 577 | Draft | Ask the student to name the opposite and adjacent legs for the specified angle. Check the three reciprocals separately. |
