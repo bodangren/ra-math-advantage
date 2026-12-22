@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   The [combined objective worksheets](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#independent-work-for-combined-objectives-on-22-december) cover all 11 objectives with 33 forms and 90 parts. Check the timing and scoring with teachers.
    The [IM3 report](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-checks-from-scored-work-on-22-december) uses missed parts to suggest questions for all 201 assigned tasks. Of these, 190 have a check in IM1 or IM2. Verify this process at school.
    The [optional skill checks](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#optional-skill-checks-on-22-december) cover all 197 graph supports. The report flags 15 skills that first occur later. Verify teacher use and school access.
    The [questions after an incorrect choice](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#questions-after-an-incorrect-choice-on-22-december) cover 1,027 choices. All four courses passed local classroom checks. The questions give no credit. Verify school access and teacher review.

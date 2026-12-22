@@ -28,7 +28,7 @@ The original audit tables describe baseline `af29a75`. The [updated review candi
 
 The 44 draft assessments and their retakes give 88 forms. The counts exclude the AP review in Topic 1.15 and seven IM2 topic labels. The last two columns overlap. IM3 objective M07-O08 has both links. It also requires algebraic and graphical solutions of rational equations and inequalities. Review all four operations. A link alone cannot establish mastery.
 
-In **Objectives**, check the following work before awarding credit.
+Use the [combined objective worksheets](#independent-work-for-combined-objectives-on-22-december) in **Objectives**. Check the following work before awarding credit.
 
 - In IM1, check absolute value (M01-O09), residual plots and fit (M05-O10), and equations of parallel or perpendicular lines (M07-O05).
 - In IM2, check both circle constructions (M05-A9), graph transformations (M08-A13), absolute value equations and inequalities (M09-A4), three methods for systems (M09-A6) and both angle identities (M13-A7).
@@ -43,6 +43,24 @@ In **Objectives**, check the following work before awarding credit.
 4. Verify the test version and instructional areas on the school's NWEA MAP Growth Integrated Math 1, 2 and 3 reports. Use the [matching guide](#match-student-evidence-to-map-growth-on-22-december) to compare each student's dated evidence with the same test and area. Local checks cover 12 areas. A school correlation still needs matched school results.
 
 **Grading in January.** The server scores supported answers. Teachers use rubrics for work that requires judgment. The [artificial intelligence (AI) grading plan](../../archive/openrouter-sdk-ai-layer_20261114/spec.md#follow-up-work) requires a later evaluation with real work that teachers have scored. No AI score changes student mastery in these four courses.
+
+### Independent work for combined objectives on 22 December
+
+**Check each operation.** The [teacher report](../../../outputs/hs-curriculum-review.html) has three worksheets for each of the 11 objectives in the readiness table. They cover 26 skill rows. A correct answer on one part does not establish mastery of the other parts.
+
+1. Select **Objectives**. Under **Review decision**, select **Verify the combined evidence before credit**. Open an objective. Select **Check all methods**.
+2. Review existing independent work first. If the evidence is incomplete, select **Direct entry**. Select **Print student copy**. Give the student the paper copy. Keep the report with the teacher.
+3. Select **Show teacher key**. Check each part separately. If an early error affects a later answer, check the later method with a correct input. Open the skill link for the missed part. Check the lesson scope. When the report offers an earlier check, use it to test the possible cause.
+4. Teach the step only if the student needs it. Give **Return after help**. Skip this step if the student already showed the skill independently.
+5. Give **Independent confirmation** on another day without hints. Use a new problem if the student has seen the form. Record a decision only for the work the student demonstrated. The worksheets do not record scores, award credit or change placement.
+
+**Example.** In [IM3 rational equations and inequalities](../../../outputs/hs-curriculum-review.html#objective-IM3-M07-O08), check algebra for the equation and inequality in Parts 1 and 2. Check intersections and graph comparisons in Parts 3 and 4. If the student includes a vertical asymptote in the answer to Part 4, check the excluded input. Preserve correct algebra in Parts 1 and 2.
+
+**Scope.** IM1 uses nine worksheets. IM2 uses 15. IM3 uses six. AP Precalculus uses three. IM1 objective M07-O05 draws on Lessons 5.2 and 12.8. For AP Precalculus objective 4.8.D, row 966 provides a direct task. Rows 934 and 935 give another method. This objective does not require the combined worksheet.
+
+**Verification.** The first browser test found no worksheet links. A second check found that the teacher key showed only the first lesson for expected value. The key now shows IM2 Lesson 7.6 with no matching school objective and IM3 Lesson 8.4 with partial coverage. The footer now identifies graph candidate `e6fc821`. The comparison covered all 976 skill rows, their lesson placements and their direct and component Common Core links.
+
+All 85 [report tests](./hs-report.test.mjs) passed. Chrome checked the 33 forms and 90 parts at phone width. Each student copy printed on one A4 page with the teacher key hidden. Formatting, lint, type checks, build and Measure Doctor passed. Teachers still need to verify difficulty, timing, drawings and written reasoning. School delivery remains open.
 
 ### IM3 checks from scored work on 22 December
 
