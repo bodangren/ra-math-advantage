@@ -10,9 +10,9 @@ A student can complete the square correctly and still omit the imaginary unit. T
 
 ## Implementation after the audit
 
-The [student practice guide](#student-practice-for-every-prerequisite-on-21-december) and [IM3 checks](#im3-long-division-and-distributions-on-23-december) cover 93 prerequisite links within courses and 40 that start in a prior course. The [inverse check](#im3-inverse-functions-on-21-december) uses the new IM2 composition placement. The [IM1 proof revision](#im1-proof-lessons-and-period-counts-on-20-december) supplies missing givens. Use the [teacher guide](#teacher-guide-to-the-37-cross-course-prerequisites) to distinguish checks from approved requirements. The student checks do not change graph status.
+The [student practice guide](#student-practice-for-every-prerequisite-on-21-december), [IM3 checks](#im3-long-division-and-distributions-on-23-december) and [IM2 and AP checks](#four-cross-course-checks-on-23-december) cover 93 prerequisite links within courses and 44 that start in a prior course. The [inverse check](#im3-inverse-functions-on-21-december) uses the new IM2 composition placement. The [IM1 proof revision](#im1-proof-lessons-and-period-counts-on-20-december) supplies missing givens. Use the [teacher guide](#teacher-guide-to-the-37-cross-course-prerequisites) to distinguish checks from approved requirements. The student checks do not change graph status.
 
-The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `a5a717a` has 1,011 skills, 1,228 skill placements and 3,636 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
+The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `3295a75` has 1,011 skills, 1,228 skill placements and 3,636 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
 ### January 1 readiness on 22 December
 
@@ -39,7 +39,7 @@ Use the [combined objective worksheets](#independent-work-for-combined-objective
 
 1. Verify school accounts, enrollment, published editions and assignments in each course. Use a student account to submit a wrong answer. Check the earlier step, help and a new problem. Verify the first score and the new attempt in the teacher view.
 2. Review the [revised assessments](#tests-and-retakes-on-22-december), time limits, keys and scoring with teachers. Keep 84 IM3 mastery holds and four withdrawals in effect. Use the [exercise checks](#im3-exercise-checks-on-22-december) to check the missing work.
-3. Review the 106 draft prerequisites in the 23 December candidate. Of these, 36 start in a prior course. Verify that each proposed skill match requires equivalent work. Check a student who enters a later course without an earlier record. A missing result gives no evidence of failure.
+3. Review the 110 draft prerequisites in the 23 December candidate. Of these, 40 start in a prior course. Verify that each proposed skill match requires equivalent work. Check a student who enters a later course without an earlier record. A missing result gives no evidence of failure.
 4. Confirm the current NWEA MAP Growth test names against the [spring 2025–26 school fields](#school-map-growth-results-on-22-december). Match each test with earlier independent work. Review area ranges separately. A school correlation still needs dated evidence and matched point scores.
 
 **Grading in January.** The server scores supported answers. Teachers use rubrics for work that requires judgment. The [artificial intelligence (AI) grading plan](../../archive/openrouter-sdk-ai-layer_20261114/spec.md#follow-up-work) requires a later evaluation with real work that teachers have scored. No AI score changes student mastery in these four courses.
@@ -49,6 +49,25 @@ Use the [combined objective worksheets](#independent-work-for-combined-objective
 The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) covers IM3 first and AP Precalculus second. IM1 and IM2 still require separate imports. The workspace has four separate apps. It lacks the unified `apps/math` release target. The [deployment runbook](../math-pilot-fastlane_20261126/deploy-runbook.md) still lists the production backend, Worker and domain as pending. Each current app requests Google Fonts. The pilot requires local or system fonts.
 
 Use the release tracks for deployment. Check sign-in, enrollment, assignments and the teacher gradebook on the school domain. Confirm that an IM3 Lesson 1.1 score survives a reload. Rehearse with 40 test accounts on one network. Verify export and deletion with test records. Get school data terms and Daniel's class approval before real students participate. The local checks below do not establish school readiness.
+
+### Four cross-course checks on 23 December
+
+The [review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `3295a75` adds four draft prerequisites. Check the work that could explain the error. Give help if needed. Ask the student to solve a different problem without help.
+
+| Target | Earlier IM1 lesson | What to check |
+|---|---|---|
+| IM2 1.2 | 11.1 | Did the student solve for equal angles but report only half the angle? Check the equation if the halves differ. |
+| IM2 4.3 | 10.7 | Check the midpoint of the first two coordinates. Then check the third coordinate separately. |
+| AP Precalculus 2.1 | 4.5 | Check the sign of the common difference. Count gaps between indices if the student used the full change. |
+| AP Precalculus 2.6 | 8.3 | Check that the factor is positive. Check the starting value. Substitute both endpoints. Check residuals separately. |
+
+**Teacher report.** The [report](../../../outputs/hs-curriculum-review.html) gives 137 prerequisites for 119 targets. It also gives 287 optional links. Seven of these are new. Use an optional link only if the method applies to the task. For IM3 Lesson 4.1 Example 1, check distribution of a minus sign after an error in negation or subtraction. A missed sum or a score without details does not select this check. The report links each of the 446 AP practice operations to a worksheet. Check the latest attempt before assigning help.
+
+**Placement.** All 77 graph tests passed. Both published versions passed release validation. Decisions for all 1,011 skills stayed the same with reviewed links alone. Including the four drafts would block four more targets without an earlier record. It would infer four earlier skills from success on those targets. Keep automatic placement and credit transfer off.
+
+**Local verification.** The browser tests used local demonstration accounts. The tests published both IM2 lessons and assigned them to a temporary class. The tests covered eight IM2 and twelve AP error paths at a screen width of 390 pixels. Each path included an earlier step, an explanation and a new problem. Optional practice sent no score. The local database timed out during the first class rehearsal and at AP Topic 2.6. Both courses passed on rerun. Repeat the checks on the school domain and test the expected class load before release.
+
+The IM2 suite passed 676 tests. The AP suite passed 8,951 tests. It skipped the local source check because the source files were unavailable. The first full report run passed 127 of 129 tests. The two failures concerned the IM3 subtraction link and the graph in the IM2 tank problem. Both passed on rerun with three related checks. Four checks passed after formatting. The 100 focused lesson tests covered all statements in the two lesson check files. Formatting, lint, type checks, builds and Measure Doctor passed in the isolated copy.
 
 ### IM3 entry and lesson scores on 23 December
 

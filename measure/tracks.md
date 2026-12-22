@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   The [four cross-course checks](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#four-cross-course-checks-on-23-december) passed locally. The candidate has 44 prerequisites across courses. Keep the 40 drafts out of placement and credit.
    The [IM3 lesson checks](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-entry-and-lesson-scores-on-23-december) passed locally. Teachers can assign a later lesson. The gradebook export shows phase progress. Review scores by standard separately.
    The [IM3 standards view](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-evidence-by-standard-on-23-december) links all 41 core checks. The report connects 34 IM3 evidence codes to earlier course checks. School verification remains open.
    The [IM3 prerequisite checks](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-long-division-and-distributions-on-23-december) cover five more exercises. The report matches 133 prerequisites. Keep all 106 drafts out of placement and credit.
