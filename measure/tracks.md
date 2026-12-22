@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   The [practice checks for specific wrong choices](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#practice-for-a-specific-wrong-choice-on-22-december) give 72 new questions for 80 choices across 26 lessons and topics. Local classroom checks covered all four apps. The checks give no credit.
    The [independent checks across courses](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#independent-checks-across-courses-on-22-december) cover 34 prerequisites. The review corrected 16 teacher questions and two IM2 hints. Teachers still need to review 29 draft links.
    The [course entry review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#course-entry-and-dated-evidence-on-22-december) shows lesson coverage before a student has a course record. It checks gaps in practice and repeated MAP evidence. It awards no credit.
    The [IM3 exercise checks](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-exercise-checks-on-22-december) provide separate evidence for 84 held exercises and four withdrawn skill links. The original scores and restrictions remain in effect.

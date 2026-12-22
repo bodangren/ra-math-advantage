@@ -44,6 +44,39 @@ Use the [combined objective worksheets](#independent-work-for-combined-objective
 
 **Grading in January.** The server scores supported answers. Teachers use rubrics for work that requires judgment. The [artificial intelligence (AI) grading plan](../../archive/openrouter-sdk-ai-layer_20261114/spec.md#follow-up-work) requires a later evaluation with real work that teachers have scored. No AI score changes student mastery in these four courses.
 
+### Practice for a specific wrong choice on 22 December
+
+**How to use the checks**
+
+Open **Optional practice** in the student lesson. Start with the target question. A student can also request an earlier step first. A correct first answer leads to a new target problem without showing either solution.
+
+The [practice panel](../../../packages/lesson-renderer/src/components/LessonChecks.tsx) uses the selected answer to choose the next question. For 80 choices, the panel now checks a different operation from the usual earlier step. Other choices keep their existing hints and checks.
+
+- If the student answers the earlier question correctly, inspect the original method. The wrong choice alone does not establish a weakness.
+- If the earlier answer is incorrect, the panel shows the steps and gives a fresh question on that operation. The student then reviews the original problem.
+- If the student misses a different operation on the new target problem, the panel can check that operation separately. If the same check would repeat, ask the student to show the method to a teacher. Use another problem for independent confirmation.
+
+| Course | Lessons or topics | Choices on entry | Choices on return | New pairs of questions |
+|---|---|---:|---:|---:|
+| [Integrated Math 1](../../../apps/integrated-math-1/lib/lesson-checks-1-5.ts) | 1.2, 1.5, 5.1, 5.3, 5.6 | 10 | 10 | 8 |
+| [Integrated Math 2](../../../apps/integrated-math-2/lib/lesson-checks.ts) | 4.6, 7.7, 9.1, 9.4, 9.5, 12.5 | 8 | 7 | 6 |
+| [Integrated Math 3](../../../apps/integrated-math-3/lib/lesson-checks.ts) | 1.1, 1.5, 1.6, 4.1, 4.3, 7.3, 8.1, 9.2 | 12 | 12 | 12 |
+| [AP Precalculus](../../../apps/pre-calculus/lib/lesson-checks.ts) | 1.5, 2.7, 2.10, 3.8, 3.15, 4.3, 4.14 | 9 | 12 | 10 |
+| Total | 26 | 39 | 41 | 36 |
+
+**Examples**
+
+- In Integrated Math 1 Lesson 1.2, a student evaluates 4x² − 7 at x = −3. The answer −43 leads to a check on the sign of a square. The answer 137 leads to a check on which factor to square.
+- In Integrated Math 2 Lesson 9.5, a student can select the correct multipliers and give the wrong ordered pair. Check substitution and the order of the coordinates.
+- In Integrated Math 3 Lesson 1.5, a student can obtain (x + 5)² = −4 and then give x = −5 ± 4i. Keep the squared equation. Ask for both roots of u² = −64.
+- In AP Precalculus Topic 4.3, check the change per second separately from the slope between two points. Check a vertical secant separately from a horizontal one.
+
+**Limits.** The original target questions, choices, hints, default steps and solutions remain unchanged. Optional practice saves no answers. It gives no grade, placement or mastery credit. Use independent evidence before reporting a standard or transferring credit.
+
+**Local verification.** First, five [practice panel tests](../../../packages/lesson-renderer/src/__tests__/lesson-checks.test.tsx) failed on the previous behavior. The new course tests also failed before implementation. All 29 renderer tests passed after the change. Panel coverage was 100% of lines and 97.34% of branches. The complete Integrated Math 1 and 2 suites passed 855 and 657 tests. The focused Integrated Math 3 and AP Precalculus suites passed 62 and 46 tests. Each app passed its type check and build. Formatting, lint, the shared type checks and build, and Measure Doctor passed.
+
+We used temporary local classes and signed in to the four built apps at a screen width of 390 pixels. We tested all 80 choices. We checked the hint, keyboard focus, earlier question, retry, target review and lesson link. We found no request to save a practice answer. In Integrated Math 1 Lesson 1.2, we also tested a different second error and a repeated error. The first led to a new check. The second led to teacher review. These tests do not verify access or editions at school.
+
 ### Independent checks across courses on 22 December
 
 We compared the student questions and the teacher worksheets for all [34 cross-course prerequisites](#teacher-guide-to-the-34-cross-course-prerequisites). Seven lead to Integrated Math 2 (IM2), 15 to Integrated Math 3 (IM3) and 12 to Advanced Placement (AP) Precalculus. These links cover 30 target skills. Five links have a review decision. The other 29 still need teacher review.
