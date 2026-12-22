@@ -1,5 +1,13 @@
 import { v } from "convex/values";
 
+// Optional answers after feedback are not part of a scored submission.
+export const sharedStepValidator = v.object({
+  step: v.string(),
+  prompt: v.string(),
+  first: v.array(v.string()),
+  retry: v.optional(v.array(v.string())),
+});
+
 export const practiceModeValidator = v.union(
   v.literal("worked_example"),
   v.literal("guided_practice"),

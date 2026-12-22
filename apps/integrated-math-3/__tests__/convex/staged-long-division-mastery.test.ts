@@ -30,10 +30,11 @@ vi.mock("@/lib/convex/server", async () => ({
   fetchInternalQuery: transport.query,
 }));
 
+import { POST as share } from "@/app/api/activities/steps/route";
 import { GET, POST } from "@/app/api/activities/submit/route";
 import type { Id } from "@/convex/_generated/dataModel";
 import type { MutationCtx, QueryCtx } from "@/convex/_generated/server";
-import { getLessonPracticeReceipt, submitActivity } from "@/convex/activities";
+import { shareLessonStep, getLessonPracticeReceipt, submitActivity } from "@/convex/activities";
 import { getCardByStudentAndVariantHandler } from "@/convex/srs/cards";
 import { processSubmissionSrsHandler } from "@/convex/srs/submissionSrs";
 import { getStudentKnowledgeStateHandler } from "@/convex/student/knowledge_state";
@@ -202,6 +203,11 @@ function fixture(linkedObjective?: string) {
       };
       return query;
     },
+    async patch(id: string, patch: Row) {
+      const target = await db.get(id);
+      if (!target) throw Error("No submission");
+      Object.assign(target, patch);
+    },
     async insert(table: string, value: Row) {
       const _id = `${table}:fixture-${rows(table).length + 1}`;
       rows(table).push({ ...value, _id });
@@ -240,6 +246,12 @@ function fixture(linkedObjective?: string) {
   };
   transport.mutate.mockImplementation(
     (reference: FunctionReference<"mutation", "internal">, args: SubmitArgs) => {
+      if (getFunctionName(reference) === "activities:shareLessonStep") {
+        const fn = shareLessonStep as unknown as {
+          _handler(ctx: MutationCtx, args: unknown): Promise<boolean>;
+        };
+        return fn._handler(ctx, args);
+      }
       expect(getFunctionName(reference)).toBe("activities:submitActivity");
       return submit._handler(ctx, args);
     },
@@ -300,7 +312,8 @@ describe("isolated staged long-division evidence", () => {
     task.stableActivityId = "math.im3.lesson.1.5.example-4.independent";
     const response = { half: "-9/2", constant: "81/4", binomial: "(x+9/2)^2" };
     const saved = await (await POST(submissionRequest(response))).json();
-    const { review, ...points } = saved.receipt;
+    const { review, share: source, ...points } = saved.receipt;
+    expect(source).toEqual({ submissionId: saved.submissionId, attempt: 1, steps: [] });
     expect(review).toBe("binomial");
     const previous = structuredClone(setup.rows("activity_submissions"));
     const old = structuredClone(task.props as { fields: { label: string }[] });
@@ -965,6 +978,113 @@ describe("isolated staged long-division evidence", () => {
     expect(stale.readOnly).toBe(true);
     expect(stale.comparison).toBeUndefined();
     expect(stale.followUp).toBeUndefined();
+  });
+
+  function sharingFixture() {
+    const setup = fixture();
+    const account = { role: "student", organizationId: "school", username: "fixture" };
+    setup.rows("profiles").push({ _id: learner, ...account });
+    setup.rows("auth_credentials").push({ profileId: learner, isActive: true, ...account });
+    return setup;
+  }
+
+  function shareStep(submissionId: string, check: unknown, extra = {}) {
+    return share(
+      new Request("http://localhost/api/activities/steps", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ submissionId, check, ...extra }),
+      }),
+    );
+  }
+
+  it("saves a missed step only by choice and keeps the source after a full correction", async () => {
+    const setup = sharingFixture();
+    const first = await (await POST(submissionRequest({ ...answers, restriction: "5" }))).json();
+    const { submissionId, receipt } = first;
+    expect(receipt.share).toEqual({ submissionId, attempt: 1, steps: [] });
+    const { partId, check } = receipt.writtenReview;
+    const other = check.choices.filter((c: string) => c !== check.answer);
+    const step = { step: partId, prompt: check.prompt, first: [other[0]], retry: [check.answer] };
+    const rows = setup.rows("activity_submissions");
+    const original = structuredClone(rows[0]);
+    expect(original.sharedSteps).toBeUndefined();
+    for (const bad of [
+      { ...step, retry: undefined },
+      { ...step, prompt: "Changed" },
+      { ...step, step: "quotient" },
+      { ...step, retry: step.first },
+    ]) {
+      expect((await shareStep(submissionId, bad)).ok).toBe(false);
+    }
+    expect((await shareStep(submissionId, step, { userId: learner })).status).toBe(400);
+    expect((await shareStep(submissionId, { ...step, firstCorrect: true })).status).toBe(400);
+    transport.auth.mockResolvedValueOnce(new Response(null, { status: 401 }));
+    expect((await shareStep(submissionId, step)).status).toBe(401);
+    transport.auth.mockResolvedValueOnce({ sub: otherLearner });
+    expect((await shareStep(submissionId, step)).ok).toBe(false);
+    setup.rows("auth_credentials")[0].isActive = false;
+    expect((await shareStep(submissionId, step)).ok).toBe(false);
+    setup.rows("auth_credentials")[0].isActive = true;
+    expect(rows).toEqual([original]);
+    const correction = submissionRequest();
+    correction.headers.set("Idempotency-Key", "corrected");
+    const second = await (await POST(correction)).json();
+    expect(second.receipt.share).toEqual(receipt.share);
+    expect((await shareStep(second.submissionId, step)).ok).toBe(false);
+    expect((await shareStep(submissionId, step)).ok).toBe(true);
+    const saved = structuredClone(rows);
+    expect(rows[0]).toEqual({ ...original, sharedSteps: [step], sharedStepAt: expect.any(Number) });
+    expect(rows[1].sharedSteps).toBeUndefined();
+    expect((await shareStep(submissionId, step)).ok).toBe(true);
+    expect((await shareStep(submissionId, { ...step, retry: [other[1]] })).ok).toBe(false);
+    expect(rows).toEqual(saved);
+    expect((await (await GET(receiptRequest())).json()).receipt.share).toEqual({
+      ...receipt.share,
+      steps: [step],
+    });
+    expect(setup.scheduled).toHaveLength(1);
+    expect(setup.rows("learning_evidence")).toEqual([]);
+    expect(setup.rows("student_competency")).toEqual([]);
+  });
+
+  it("shares only a current check and preserves both numeric checks when the grade changes", async () => {
+    const setup = sharingFixture();
+    setup.rows("activities")[0].stableActivityId = "math.im3.lesson.1.5.example-8.independent";
+    const wrong = {
+      normalized: "x^2+6x+19=0",
+      "square-term": "20",
+      "squared-form": "(x+3)^2=-10",
+      "real-part": "-3",
+      radicand: "10",
+      "positive-branch": "1",
+      "negative-branch": "20",
+    };
+    const first = await (await POST(submissionRequest(wrong))).json();
+    const next = submissionRequest(wrong);
+    next.headers.set("Idempotency-Key", "still-wrong");
+    const { submissionId, receipt } = await (await POST(next)).json();
+    expect(receipt.share).toEqual({ submissionId, attempt: 2, steps: [] });
+    const a = {
+      step: "constant",
+      prompt: reviewChecks.constant.prompt,
+      first: ["5"],
+      retry: ["25"],
+    };
+    const b = { step: "branches", prompt: reviewChecks.branches.prompt, first: ["4", "-4"] };
+    expect((await shareStep(first.submissionId, a)).ok).toBe(false);
+    for (const step of [a, b]) expect((await shareStep(submissionId, step)).ok).toBe(true);
+    const rows = setup.rows("activity_submissions");
+    expect(rows[0].sharedSteps).toBeUndefined();
+    expect(rows[1].sharedSteps).toEqual([a, b]);
+    expect((await (await GET(receiptRequest())).json()).receipt.share.steps).toEqual([a, b]);
+    const task = setup.rows("activities")[0];
+    setup.rows("activities")[0] = {
+      ...task,
+      props: { ...(task.props as object), prompt: "Other exercise" },
+    };
+    expect((await shareStep(submissionId, a)).ok).toBe(false);
+    expect((await (await GET(receiptRequest())).json()).receipt.share).toBeUndefined();
   });
 
   it("saves a corrected fixed task without giving a second review or mastery credit", async () => {

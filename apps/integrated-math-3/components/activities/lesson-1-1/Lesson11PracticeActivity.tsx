@@ -43,8 +43,7 @@ import {
 } from "@/lib/activities/trigonometric-plot";
 import { StandardPositionAngle } from "./StandardPositionAngle";
 import { AttemptComparison } from "./AttemptComparison";
-import { WrittenReview } from "./WrittenReview";
-import { LessonPracticeReview } from "./LessonPracticeReview";
+import { StudentReview } from "./StudentReview";
 import { PopulationStatisticsTool } from "./PopulationStatisticsTool";
 import { PracticeSimulation } from "./PracticeSimulation";
 import {
@@ -204,6 +203,8 @@ export function Lesson11PracticeActivity({
   const [calculatedNormal, setCalculatedNormal] = useState(false);
   const [calculatedLists, setCalculatedLists] = useState<Record<string, boolean>>({});
   const form = useRef<HTMLFormElement>(null);
+  const [sharing, setSharing] = useState(false);
+  const savingStep = useRef(false);
   const [correction, setCorrection] = useState<LessonPracticeReceipt>();
   const pending = useRef<PracticeSubmissionEnvelope | null>(null);
   const teaching = mode === "teaching";
@@ -858,7 +859,7 @@ export function Lesson11PracticeActivity({
   }
 
   function correctAnswers() {
-    if (!receipt) return;
+    if (!receipt || savingStep.current) return;
     // A restored grade can have no local draft. Copy only the student's work.
     setAnswers(answers);
     setOffsets(offsets);
@@ -1467,16 +1468,18 @@ export function Lesson11PracticeActivity({
                   : [];
 
   const review = receipt?.followUp ?? receipt;
-  const practiceReview = review?.writtenReview ? (
-    <WrittenReview key={activityId} task={review.writtenReview} />
-  ) : review?.review ? (
-    <LessonPracticeReview
-      key={activityId + ":" + review.review}
-      step={review.review}
-      otherReviews={review.otherReviews}
-      parts={review.parts}
-    />
-  ) : null;
+  const practiceReview =
+    review && (review.writtenReview || review.review) ? (
+      <StudentReview
+        key={receipt?.share?.submissionId ?? activityId}
+        review={review}
+        share={receipt?.share}
+        onSharing={(pending) => {
+          savingStep.current = pending;
+          setSharing(pending);
+        }}
+      />
+    ) : null;
 
   return (
     <form
@@ -1844,6 +1847,7 @@ export function Lesson11PracticeActivity({
             <button
               type="button"
               className="rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground"
+              disabled={sharing}
               onClick={correctAnswers}
             >
               Correct my answers

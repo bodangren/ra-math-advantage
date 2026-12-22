@@ -2,6 +2,7 @@ import { reviewChecks } from "../lib/activities/lesson-review";
 import {
   currentLessonPractice,
   lessonComparison,
+  stepSharing,
   lessonReview,
   type PracticeAttempt,
 } from "./lib/lesson_review";
@@ -14,7 +15,9 @@ import {
 import { internal } from "./_generated/api";
 import type { Doc, Id } from "./_generated/dataModel";
 import { ConvexError, convexToJson, v, type Value } from "convex/values";
-import { practiceSubmissionEnvelopeValidator } from "./practice_submission";
+import type { LessonPracticeReceipt } from "../lib/activities/submission";
+import { reviewSharedStep } from "../lib/activities/shared-step";
+import { practiceSubmissionEnvelopeValidator, sharedStepValidator } from "./practice_submission";
 import {
   normalizePracticeValue,
   practiceSubmissionEnvelopeSchema,
@@ -2653,7 +2656,7 @@ async function legacySubmitActivityHandler(ctx: MutationCtx, args: LegacySubmiss
 
   const receipt =
     activity.componentKey === LESSON11_COMPONENT
-      ? await lessonPracticeReceipt(ctx, activity, submission)
+      ? await lessonPracticeReceipt(ctx, activity, { ...submission, _id: submissionId })
       : null;
   return {
     ...(receipt ? { receipt } : {}),
@@ -2835,6 +2838,13 @@ const lessonReviewFields = {
 };
 const lessonPracticeReceiptValidator = v.object({
   ...lessonReviewFields,
+  share: v.optional(
+    v.object({
+      submissionId: v.id("activity_submissions"),
+      attempt: v.number(),
+      steps: v.array(sharedStepValidator),
+    }),
+  ),
   readOnly: v.optional(v.literal(true)),
   comparison: v.optional(
     v.object({
@@ -2863,7 +2873,7 @@ const lessonPracticeReceiptValidator = v.object({
 async function lessonPracticeReceipt(
   ctx: QueryCtx,
   activity: Doc<"activities">,
-  row: PracticeAttempt,
+  row: PracticeAttempt & Pick<Doc<"activity_submissions">, "_id" | "sharedSteps">,
 ) {
   const { submissionData, score, maxScore } = row;
   const stableActivityId = currentLessonPractice(activity) ? activity.stableActivityId : undefined;
@@ -2872,6 +2882,7 @@ async function lessonPracticeReceipt(
   const review = lessonReview(stableActivityId, submissionData, score, maxScore);
   return {
     ...review,
+    ...stepSharing(row, review),
     ...(await lessonComparison(ctx, activity, row)),
     ...(!stableActivityId ? { readOnly: true as const } : {}),
     answers: submissionData.answers,
@@ -2882,6 +2893,57 @@ async function lessonPracticeReceipt(
     maxScore,
   };
 }
+
+// Store only a completed check selected by its owner. Read the same review
+// as the student so a stale tab cannot attach answers to a different attempt.
+export const shareLessonStep = internalMutation({
+  args: {
+    userId: v.id("profiles"),
+    submissionId: v.id("activity_submissions"),
+    check: sharedStepValidator,
+  },
+  returns: v.boolean(),
+  handler: async (ctx, { userId, submissionId, check }) => {
+    const row = await ctx.db.get(submissionId);
+    if (!row || row.userId !== userId) return false;
+    try {
+      await requireActiveSubmissionStudent(ctx, userId);
+    } catch {
+      return false;
+    }
+    const activity = await ctx.db.get(row.activityId);
+    if (activity?.componentKey !== LESSON11_COMPONENT) return false;
+    const latest = await ctx.db
+      .query("activity_submissions")
+      .withIndex("by_user_and_activity", (q) =>
+        q.eq("userId", userId).eq("activityId", row.activityId),
+      )
+      .order("desc")
+      .first();
+    if (!latest) return false;
+    const receipt: LessonPracticeReceipt | null = await lessonPracticeReceipt(
+      ctx,
+      activity,
+      latest,
+    );
+    if (
+      !receipt ||
+      receipt.share?.submissionId !== submissionId ||
+      !reviewSharedStep(receipt.followUp ?? receipt, check)
+    )
+      return false;
+    const steps = receipt.share.steps;
+    const saved = steps.find((s) => s.step === check.step);
+    if (saved)
+      return (
+        saved.prompt === check.prompt &&
+        JSON.stringify(saved.first) === JSON.stringify(check.first) &&
+        JSON.stringify(saved.retry) === JSON.stringify(check.retry)
+      );
+    await ctx.db.patch(submissionId, { sharedSteps: [...steps, check], sharedStepAt: Date.now() });
+    return true;
+  },
+});
 
 export const getLessonPracticeReceipt = internalQuery({
   args: { userId: v.id("profiles"), activityId: v.id("activities") },

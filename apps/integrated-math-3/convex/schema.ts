@@ -1,3 +1,4 @@
+import { sharedStepValidator } from "./practice_submission";
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
 import {
@@ -891,6 +892,8 @@ export default defineSchema({
     userId: v.id("profiles"),
     activityId: v.id("activities"),
     submissionData: submissionDataValidator,
+    sharedSteps: v.optional(v.array(sharedStepValidator)),
+    sharedStepAt: v.optional(v.number()),
     masteryContractVersion: v.optional(v.literal("learning-evidence.v1")),
     // Server-owned attempt identity. Existing rows remain valid during rollout.
     attemptOrdinal: v.optional(v.number()),
@@ -911,6 +914,7 @@ export default defineSchema({
     .index("by_user", ["userId"])
     .index("by_activity", ["activityId"])
     .index("by_user_and_activity", ["userId", "activityId"])
+    .index("by_user_activity_shared_step", ["userId", "activityId", "sharedStepAt"])
     .index("by_user_activity_attempt_ordinal", ["userId", "activityId", "attemptOrdinal"])
     .index("by_user_activity_idempotency_key", ["userId", "activityId", "idempotencyKey"]),
 

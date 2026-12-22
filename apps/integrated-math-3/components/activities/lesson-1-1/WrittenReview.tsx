@@ -1,6 +1,6 @@
 "use client";
 import { useId, useState } from "react";
-import type { LessonPracticeReceipt } from "@/lib/activities/submission";
+import type { LessonPracticeReceipt, SharedStep } from "@/lib/activities/submission";
 
 type Task = NonNullable<LessonPracticeReceipt["writtenReview"]>;
 type Check = NonNullable<Task["check"]>;
@@ -8,10 +8,14 @@ type Check = NonNullable<Task["check"]>;
 // These questions are optional. A response here cannot modify the submitted work.
 function ShortCheck({
   check,
+  partId,
+  onChecked,
   teacher,
   otherChecks,
 }: {
   check: Check;
+  partId: string;
+  onChecked?: (check: SharedStep) => void;
   teacher?: boolean;
   otherChecks?: Task["otherChecks"];
 }) {
@@ -21,13 +25,24 @@ function ShortCheck({
   const [result, setResult] = useState("");
   function checkChoice() {
     if (!choice || result) return;
-    if (choice === check.answer)
-      setResult(miss ? "Correct after a hint." : "Correct on the first attempt.");
-    else if (miss) setResult("Review the solution.");
-    else {
+    if (choice !== check.answer && !miss) {
       setMiss(choice);
       setChoice("");
+      return;
     }
+    setResult(
+      choice !== check.answer
+        ? "Review the solution."
+        : miss
+          ? "Correct after a hint."
+          : "Correct on the first attempt.",
+    );
+    onChecked?.({
+      step: partId,
+      prompt: check.prompt,
+      first: [miss || choice],
+      ...(miss ? { retry: [choice] } : {}),
+    });
   }
   return (
     <div className="space-y-2 border-y py-3">
@@ -109,7 +124,7 @@ function ShortCheck({
               <summary className="cursor-pointer font-medium text-primary">
                 Check another step · {step}
               </summary>
-              <ShortCheck check={next} teacher={teacher} />
+              <ShortCheck partId={partId} check={next} teacher={teacher} onChecked={onChecked} />
             </details>
           ))}
         </>
@@ -118,7 +133,15 @@ function ShortCheck({
   );
 }
 
-export function WrittenReview({ task, teacher }: { task: Task; teacher?: boolean }) {
+export function WrittenReview({
+  task,
+  teacher,
+  onChecked,
+}: {
+  task: Task;
+  teacher?: boolean;
+  onChecked?: (check: SharedStep) => void;
+}) {
   return (
     <section
       aria-label="Written review"
@@ -136,6 +159,8 @@ export function WrittenReview({ task, teacher }: { task: Task; teacher?: boolean
       {task.check && (
         <ShortCheck
           key={task.partId + task.check.prompt + task.problem + (teacher ? "teacher" : "student")}
+          partId={task.partId}
+          onChecked={onChecked}
           check={task.check}
           teacher={teacher}
           otherChecks={task.otherChecks}

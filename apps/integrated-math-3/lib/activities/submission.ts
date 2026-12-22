@@ -174,7 +174,22 @@ interface WrittenStepCheck {
   explanation: string;
 }
 
+export interface SharedStep {
+  step: string;
+  prompt: string;
+  first: string[];
+  retry?: string[];
+}
+
+export interface ReviewedStep extends SharedStep {
+  source: string;
+  labels: string[];
+  firstCorrect: boolean;
+  retryCorrect?: boolean;
+}
+
 export interface LessonPracticeReceipt {
+  share?: { submissionId: string; attempt: number; steps: SharedStep[] };
   comparison?: {
     attempt: number;
     firstScore: number;

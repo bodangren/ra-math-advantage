@@ -2,7 +2,8 @@ import { ratioField } from "@/lib/activities/step-check";
 import { reviewChecks, extrema, rootTypes } from "@/lib/activities/lesson-review";
 import { useEffect, useId, useRef, useState } from "react";
 import { lesson11NumericInput } from "@/lib/activities/lesson-1-1-practice";
-import type { LessonPracticeReceipt } from "@/lib/activities/submission";
+import { reviewStepPrompt } from "@/lib/activities/shared-step";
+import type { LessonPracticeReceipt, SharedStep } from "@/lib/activities/submission";
 
 type Step = NonNullable<LessonPracticeReceipt["review"]>;
 
@@ -173,21 +174,23 @@ function quadraticRetry(parts: LessonPracticeReceipt["parts"]) {
   return squareRetry;
 }
 
-// This optional self-check has no submission or credit path.
+// Students can share a completed check. It never changes the exercise score.
 export function LessonPracticeReview({
   step,
   parts,
   otherReviews,
+  onChecked,
   checkOnly = false,
 }: {
   step: Step;
   otherReviews?: Step[];
   checkOnly?: boolean;
+  onChecked?: (check: SharedStep) => void;
   parts: LessonPracticeReceipt["parts"];
 }) {
   const probe = reviewChecks[step];
   const retry = "retry" in probe ? probe.retry : quadraticRetry(parts);
-  const nonreal = retry === nonrealRetry;
+  const firstAnswers = useRef<string[] | null>(null);
   const [stage, setStage] = useState<"half" | "check" | "retry" | "done">(
     !checkOnly && step === "constant" && retry !== squareRetry ? "half" : "check",
   );
@@ -209,20 +212,29 @@ export function LessonPracticeReview({
     previousStage.current = stage;
   }, [miss, stage]);
   const task = stage === "half" ? reviewChecks.half : stage === "check" ? probe : retry;
-  const prompt =
-    nonreal && stage === "check" && step === "radical"
-      ? "Write the principal square root √(−180) as mi√r. Use a positive square-free r."
-      : nonreal && stage === "check" && step === "rootCoefficients"
-        ? "Write (10 ± 6i√5)/8 as p + ki√5. Find both values of k."
-        : task.prompt;
+  const prompt = stage === "check" ? reviewStepPrompt(step, parts) : task.prompt;
   const complete = task.fields.every(([label]) => values[label]?.trim());
 
   function check() {
     if (!complete) return;
+    // Save only a complete, parseable answer to the marked step. A syntax error is not a miss.
+    const response =
+      stage === "check" && onChecked
+        ? probe.fields.map(([label]) => values[label].trim())
+        : undefined;
     for (const [index, [label, answer]] of task.fields.entries()) {
       const value =
         typeof answer === "number" ? lesson11NumericInput(values[label]) : values[label];
       if (value === answer) continue;
+      if (
+        response &&
+        !firstAnswers.current &&
+        probe.fields.every(
+          ([, expected], i) =>
+            typeof expected !== "number" || Number.isFinite(lesson11NumericInput(response[i])),
+        )
+      )
+        firstAnswers.current = response;
       const invalid = Number.isNaN(value);
       const previous = miss?.index === index ? miss : undefined;
       // A double click or an equivalent fraction is still the same attempt.
@@ -230,6 +242,14 @@ export function LessonPracticeReview({
       const show = !!previous?.show || (!invalid && first !== value);
       setMiss({ index, first, show, invalid });
       return;
+    }
+    if (response) {
+      onChecked?.({
+        step,
+        prompt,
+        first: firstAnswers.current ?? response,
+        ...(firstAnswers.current ? { retry: response } : {}),
+      });
     }
     setStage(stage === "half" ? "check" : stage === "check" && !checkOnly ? "retry" : "done");
     setValues({});
@@ -298,6 +318,7 @@ export function LessonPracticeReview({
                 </select>
               ) : (
                 <input
+                  maxLength={onChecked && stage === "check" ? 100 : undefined}
                   className="mt-1 block w-full max-w-xs rounded-md border bg-background p-2"
                   aria-describedby={miss?.index === index ? helpId : undefined}
                   value={values[label] ?? ""}
@@ -335,7 +356,7 @@ export function LessonPracticeReview({
               <summary className="cursor-pointer py-2 font-medium text-primary">
                 {reviewChecks[other].title}
               </summary>
-              <LessonPracticeReview step={other} parts={parts} checkOnly />
+              <LessonPracticeReview step={other} parts={parts} checkOnly onChecked={onChecked} />
             </details>
           ))}
         </div>

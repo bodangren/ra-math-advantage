@@ -21,7 +21,8 @@ import { AUTHORED_LESSON_EXAMPLES } from "../../lib/activities/server-grading";
 import type { QueryCtx } from "../_generated/server";
 import type { Doc } from "../_generated/dataModel";
 
-import type { LessonPracticeReceipt } from "../../lib/activities/submission";
+import { reviewSharedStep } from "../../lib/activities/shared-step";
+import type { ReviewedStep, LessonPracticeReceipt } from "../../lib/activities/submission";
 
 type Check = readonly [string, NonNullable<LessonPracticeReceipt["review"]>];
 
@@ -240,6 +241,48 @@ function answerText(value: unknown) {
     .join(", ");
 }
 
+// A perfect correction reopens the first attempt's review. Use its identity
+// for sharing too. Never attach a check to the corrected score.
+export function stepSharing(
+  row: PracticeAttempt & Pick<Doc<"activity_submissions">, "_id" | "sharedSteps">,
+  review: ReturnType<typeof lessonReview>,
+) {
+  if (
+    !(review?.review || review?.writtenReview?.check) ||
+    !row.attemptOrdinal ||
+    !validIndependentScore(row)
+  )
+    return;
+  return {
+    share: { submissionId: row._id, attempt: row.attemptOrdinal, steps: row.sharedSteps ?? [] },
+  };
+}
+
+export function sharedLessonSteps(
+  activity: Doc<"activities">,
+  row: Doc<"activity_submissions">,
+): ReviewedStep[] {
+  if (
+    !row.sharedSteps?.length ||
+    row.activityId !== activity._id ||
+    !validIndependentScore(row) ||
+    !currentLessonPractice(activity)
+  )
+    return [];
+  const review = lessonReview(
+    activity.stableActivityId,
+    row.submissionData,
+    row.score,
+    row.maxScore,
+  );
+  if (!review) return [];
+  const parts = row.submissionData.parts.map(({ partId, isCorrect }) => ({
+    partId,
+    isCorrect: isCorrect === true,
+  }));
+  return row.sharedSteps.flatMap((check) => reviewSharedStep({ ...review, parts }, check) ?? []);
+}
+
 // Compare the two recorded marks. A correction of the same problem gives
 // no new mastery evidence. Never reconstruct missing marks from today's key.
 export async function lessonComparison(
@@ -311,9 +354,10 @@ export async function lessonComparison(
     currentScore === maxScore
       ? lessonReview(activity.stableActivityId, first.submissionData, first.score, maxScore)
       : undefined;
-  if (!review) return { comparison };
+  if (!review) return { comparison, followUp: undefined };
   return {
     comparison,
+    ...stepSharing(first, review),
     followUp: {
       ...review,
       parts: first.submissionData.parts.map(({ partId, isCorrect }) => ({
