@@ -236,3 +236,77 @@ it.each(
   render(await StudentLessonPage({ params: Promise.resolve({ lessonSlug: "module-1-lesson-1" }) }));
   expect(screen.queryByRole("region", { name: "Optional practice" })).toBeNull();
 });
+
+it.each([
+  ["5.4.example-9.independent", "independent_practice", false, true],
+  ["5.4.example-9.independent", "independent_practice", true, false],
+  ["5.4.example-9.guided", "guided_practice", false, false],
+  ["5.4.example-8.independent", "independent_practice", false, false],
+  ["5.3.example-3.independent", "independent_practice", false, false],
+] as const)(
+  "offers matching practice after the saved %s score (%s, stale %s)",
+  async (id, phaseType, stale, matched) => {
+    const { fetchInternalQuery } = await import("@/lib/convex/server");
+    const activityId = "activities:series";
+    vi.mocked(fetchInternalQuery).mockResolvedValueOnce({
+      lessonTitle: "Geometric series",
+      unitNumber: 5,
+      lessonNumber: 4,
+      phases: [
+        {
+          phaseId: "p",
+          phaseNumber: 1,
+          phaseType,
+          status: "current",
+          sections: [
+            {
+              id: "s",
+              sequenceOrder: 1,
+              sectionType: "activity",
+              content: {
+                activityId,
+                stableActivityId: "math.im3.lesson." + id,
+                componentKey: "lesson-1-1-practice",
+                activityProps: {
+                  fields: [{ id: "sum", label: "Sum" }],
+                },
+              },
+            },
+          ],
+        },
+      ],
+    });
+    const read = vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+      Response.json({
+        receipt: {
+          score: 1,
+          maxScore: 1,
+          parts: [{ partId: "sum", isCorrect: true }],
+          answers: { sum: "36" },
+          ...(stale ? { readOnly: true } : {}),
+        },
+      }),
+    );
+    try {
+      render(
+        await StudentLessonPage({ params: Promise.resolve({ lessonSlug: "module-5-lesson-4" }) }),
+      );
+      await screen.findByText("Score 1 of 1", {}, { timeout: 10000 });
+      const button = screen.queryByRole("button", { name: /Practice this step/ });
+      expect(Boolean(button)).toBe(matched);
+      if (!matched) return;
+      const check = lessonChecks["5.4"][1];
+      expect(button).toHaveTextContent(check.title);
+      const summary = document.getElementById("optional-practice-2")!;
+      fireEvent.click(button!);
+      expect(summary).toHaveFocus();
+      expect(summary.closest("details")).toHaveAttribute("open");
+      expect(screen.getByText(check.entry.prompt)).toBeVisible();
+      expect(screen.queryByText(/Teacher recommendation/)).toBeNull();
+      expect(read).toHaveBeenCalledOnce();
+      expect(screen.getByLabelText("Sum")).toHaveValue("36");
+    } finally {
+      read.mockRestore();
+    }
+  },
+);

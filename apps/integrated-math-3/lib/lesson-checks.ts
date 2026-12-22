@@ -204,7 +204,7 @@ const reciprocalRatios = {
   },
 };
 
-export const lessonChecks: Record<string, LessonCheck[]> = {
+export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] })[]> = {
   "1.1": [
     {
       title: "Domain and range of a flight",
@@ -272,6 +272,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       },
     },
     {
+      examples: [6],
       title: "Average rate from a graph",
       earlierLesson: "Integrated Math 1, Lesson 4.2",
       entry: {
@@ -405,6 +406,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   ],
   "1.5": [
     {
+      examples: [8],
       title: "Solve a quadratic by completing the square",
       earlierLesson: "Integrated Math 2, Lesson 12.5",
       entry: {
@@ -546,6 +548,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   ],
   "1.6": [
     {
+      examples: [4],
       title: "Classify the roots of a quadratic",
       earlierLesson: "Integrated Math 2, Lesson 12.6",
       entry: {
@@ -611,6 +614,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
     },
     // 750 → 757
     {
+      examples: [3],
       title: "Simplify a negative discriminant in the quadratic formula",
       earlierLesson: "Integrated Math 3, Lesson 1.3",
       entry: {
@@ -672,6 +676,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   ],
   "3.4": [
     {
+      examples: [2],
       title: "Evaluate a polynomial by synthetic substitution",
       earlierLesson: "Integrated Math 1, Lesson 3.2",
       entry: {
@@ -726,6 +731,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   ],
   "4.1": [
     {
+      examples: [1, 2],
       title: "Four operations on functions",
       earlierLesson: "Integrated Math 2, Lesson 12.9",
       entry: {
@@ -809,6 +815,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   ],
   "4.2": [
     {
+      examples: [5, 6],
       title: "Verify inverses in both orders",
       earlierLesson: "Integrated Math 2, Lesson 12.9",
       entry: {
@@ -877,6 +884,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   ],
   "4.3": [
     {
+      examples: [5],
       title: "Evaluate a rational power",
       earlierLesson: "Integrated Math 2, Lesson 10.4",
       entry: {
@@ -928,6 +936,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       },
     },
     {
+      examples: [2],
       title: "Simplify a real square root",
       earlierLesson: "Integrated Math 2, Lesson 10.5",
       entry: {
@@ -978,6 +987,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   ],
   "4.5": [
     {
+      examples: [5],
       title: "Simplify a radical expression with parentheses",
       earlierLesson: "Integrated Math 2, Lesson 10.6",
       entry: {
@@ -1022,6 +1032,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       },
     },
     {
+      examples: [3],
       title: "Simplify a sum and difference of radicals",
       earlierLesson: "Integrated Math 2, Lesson 10.6",
       entry: {
@@ -1070,6 +1081,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   ],
   "7.3": [
     {
+      examples: [2, 4],
       title: "Sketch a reciprocal function",
       earlierLesson: "Integrated Math 1, Lesson 3.2",
       entry: {
@@ -1151,6 +1163,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   ],
   "8.1": [
     {
+      examples: [3],
       title: "Review a school survey",
       earlierLesson: "Integrated Math 1, Lesson 9.3",
       entry: {
@@ -1228,6 +1241,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       },
     },
     {
+      examples: [2],
       title: "Review a community survey",
       earlierLesson: "Integrated Math 1, Lesson 9.3",
       entry: {
@@ -1309,6 +1323,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   ],
   "9.2": [
     {
+      examples: [1, 2],
       title: "Six trigonometric ratios",
       earlierLesson: "Integrated Math 2, Lesson 4.5",
       entry: {
@@ -1388,6 +1403,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   ],
   "2.4": [
     {
+      examples: [1],
       title: "Divide a polynomial by a monomial",
       earlierLesson: "Integrated Math 2, Lesson 10.2",
       entry: {
@@ -1444,6 +1460,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   ],
   "3.2": [
     {
+      examples: [4],
       title: "Keep every zero when factoring",
       earlierLesson: "Integrated Math 3, Lesson 1.4",
       entry: {
@@ -1496,6 +1513,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       },
     },
     {
+      examples: [6, 7],
       title: "Write a polynomial in quadratic form",
       earlierLesson: "Integrated Math 2, Lesson 10.1",
       entry: {
@@ -1547,6 +1565,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   ],
   "3.5": [
     {
+      examples: [2],
       title: "Count possible zeros with Descartes’ Rule of Signs",
       earlierLesson: "Integrated Math 3, Lesson 3.5",
       entry: {
@@ -1608,6 +1627,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   ],
   "5.3": [
     {
+      examples: [3],
       title: "Calculate a continuously compounded balance",
       earlierLesson: "Integrated Math 1, Lesson 3.2",
       entry: {
@@ -1675,25 +1695,26 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   ],
   "5.4": [
     {
+      examples: [2],
       title: "Extend and graph a geometric sequence",
       earlierLesson: "Integrated Math 1, Lesson 8.5",
       entry: {
         prompt:
-          "A geometric sequence starts with 3, −6, 12. Find the next three terms. On paper, draw the graph of the first six terms starting at n = 1. Which description gives the last three points and shows how to plot them?",
+          "A geometric sequence starts with 5, −10, 20. Find the next three terms. On paper, draw the graph of the first six terms starting at n = 1. Which description gives the last three points and shows how to plot them?",
         choices: [
-          "(4, −24), (5, 48), (6, −96). Connected points.",
-          "(4, 24), (5, 48), (6, 96). Separate points.",
-          "(4, −24), (5, 48), (6, −96). Separate points.",
+          "(4, −40), (5, 80), (6, −160). Connected points.",
+          "(4, 40), (5, 80), (6, 160). Separate points.",
+          "(4, −40), (5, 80), (6, −160). Separate points.",
         ],
-        answer: "(4, −24), (5, 48), (6, −96). Separate points.",
+        answer: "(4, −40), (5, 80), (6, −160). Separate points.",
         choiceChecks: {
-          "(4, −24), (5, 48), (6, −96). Connected points.":
+          "(4, −40), (5, 80), (6, −160). Connected points.":
             "Is there a sequence term at n = 4.5? What would a line between terms suggest?",
-          "(4, 24), (5, 48), (6, 96). Separate points.":
-            "Divide −6 by 3. How does the sign of the ratio affect each new term?",
+          "(4, 40), (5, 80), (6, 160). Separate points.":
+            "Divide −10 by 5. How does the sign of the ratio affect each new term?",
         },
         explanation:
-          "The ratio is −6/3 = −2. Multiply by −2 each time to get −24, 48 and −96. Plot (1, 3), (2, −6), (3, 12), (4, −24), (5, 48) and (6, −96). Leave gaps because the indices are integers.",
+          "The ratio is −10/5 = −2. Multiply by −2 each time to get −40, 80 and −160. Plot (1, 5), (2, −10), (3, 20), (4, −40), (5, 80) and (6, −160). Leave gaps because the indices are integers.",
       },
       step: {
         prompt:
@@ -1742,6 +1763,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       },
     },
     {
+      examples: [9],
       title: "Sum a geometric series from a later index",
       earlierLesson: "Integrated Math 1, Lesson 8.5",
       entry: {
@@ -1795,6 +1817,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   ],
   "6.1": [
     {
+      examples: [4],
       title: "Switch between logarithms and powers to find an inverse",
       earlierLesson: "Integrated Math 3, Lesson 6.1",
       entry: {
@@ -1855,6 +1878,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   "1.3": [
     // 750 → 751
     {
+      examples: [6],
       title: "Use i² in a complex product and quotient",
       earlierLesson: "Integrated Math 3, Lesson 1.3",
       entry: {
@@ -2098,6 +2122,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   "7.4": [
     // 767 → 819
     {
+      examples: [4],
       title: "Use long division to justify a slant asymptote",
       earlierLesson: "Integrated Math 3, Lesson 2.4",
       entry: {

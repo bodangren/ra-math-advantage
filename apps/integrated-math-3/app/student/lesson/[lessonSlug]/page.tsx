@@ -51,12 +51,42 @@ export default async function StudentLessonPage({ params }: PageProps) {
     notFound();
   }
 
+  const lesson = `${result.unitNumber}.${result.lessonNumber}`;
+  const checks = lessonChecks[lesson];
   const phases: LessonPhase[] = result.phases.map((p) => ({
     phaseId: p.phaseId,
     phaseNumber: p.phaseNumber,
     phaseType: p.phaseType,
     title: getPhaseDisplayInfo(p.phaseType).label,
-    sections: p.sections,
+    sections: p.sections.map((section) => {
+      if (
+        !checks ||
+        p.phaseType !== "independent_practice" ||
+        p.status === "locked" ||
+        section.sectionType !== "activity" ||
+        section.content.componentKey !== "lesson-1-1-practice"
+      ) {
+        return section;
+      }
+      const index = checks.findIndex((check) =>
+        check.examples?.some(
+          (number) =>
+            section.content.stableActivityId ===
+            `math.im3.lesson.${lesson}.example-${number}.independent`,
+        ),
+      );
+      if (index < 0) return section;
+      return {
+        ...section,
+        content: {
+          ...section.content,
+          activityProps: {
+            ...section.content.activityProps,
+            optionalCheck: { number: index + 1, title: checks[index].title },
+          },
+        },
+      };
+    }),
     savedActivity: p.savedActivity,
     status: p.status,
     completed: p.status === "completed",
@@ -68,7 +98,7 @@ export default async function StudentLessonPage({ params }: PageProps) {
       lessonTitle={result.lessonTitle}
       moduleLabel={`Unit ${result.unitNumber}`}
       lessonNumber={result.lessonNumber}
-      checks={lessonChecks[`${result.unitNumber}.${result.lessonNumber}`]}
+      checks={checks}
       phases={phases}
       mode="practice"
     />

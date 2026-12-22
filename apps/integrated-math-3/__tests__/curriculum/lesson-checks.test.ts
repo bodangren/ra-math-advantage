@@ -403,10 +403,11 @@ it("evaluates three continuous models and rounds only the balance to cents", () 
 it("requires a paper plot and pairs each new term with its one-based index", () => {
   const [plot] = lessonChecks["5.4"];
   expect(plot.title).toBe("Extend and graph a geometric sequence");
+  expect(plot.entry.prompt).toContain("5, −10, 20");
   expect(plot.step.answer).toBe("−14, 28");
   expect(plot.retry.answer).toBe("18, 6");
   for (const [task, first, ratio] of [
-    [plot.entry, 3, -2],
+    [plot.entry, 5, -2],
     [plot.returnTask, 160, 0.5],
     [plot.confirmation!, -2, -3],
   ] as const) {
@@ -434,4 +435,14 @@ it("counts both endpoints and sums only the terms at the requested indices", () 
     const sum = terms.reduce((a, b) => a + b, 0);
     expect(task.answer).toBe([terms[0], terms.length, sum].join(", ").replaceAll("-", "−"));
   }
+});
+
+it("matches each independent operation to only one optional question in the same lesson", () => {
+  const links = Object.entries(lessonChecks).flatMap(([lesson, checks]) =>
+    checks.flatMap((check, index) =>
+      (check.examples ?? []).map((n) => [lesson + "-" + n, index + 1]),
+    ),
+  );
+  expect(links).toHaveLength(30);
+  expect(Object.fromEntries(links)).toEqual({"1.1-6":2,"1.3-6":1,"1.5-8":1,"1.6-3":2,"1.6-4":1,"2.4-1":1,"3.2-4":1,"3.2-6":2,"3.2-7":2,"3.4-2":1,"3.5-2":1,"4.1-1":1,"4.1-2":1,"4.2-5":1,"4.2-6":1,"4.3-2":2,"4.3-5":1,"4.5-3":2,"4.5-5":1,"5.3-3":1,"5.4-2":1,"5.4-9":2,"6.1-4":1,"7.3-2":1,"7.3-4":1,"7.4-4":1,"8.1-2":2,"8.1-3":1,"9.2-1":1,"9.2-2":1});
 });

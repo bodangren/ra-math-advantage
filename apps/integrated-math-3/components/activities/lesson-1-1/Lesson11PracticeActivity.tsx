@@ -78,6 +78,7 @@ import { parseLogarithmicFunction } from "@/lib/activities/logarithmic-function"
 import { parseRationalFunction } from "@/lib/activities/rational-function";
 
 type Props = Lesson11PublicProps & {
+  optionalCheck?: { number: number; title: string };
   activityId: string;
   mode: "teaching" | "guided" | "practice";
   onSubmit?: (payload: unknown) => LessonActivitySubmitResult | Promise<LessonActivitySubmitResult>;
@@ -149,6 +150,7 @@ function domainEndpoint(ray: DomainRay, expression: string): Point | null {
 }
 
 export function Lesson11PracticeActivity({
+  optionalCheck,
   activityId,
   mode,
   prompt,
@@ -1783,6 +1785,25 @@ export function Lesson11PracticeActivity({
           parts={receipt.parts}
         />
       )}
+      {optionalCheck &&
+        restoreSubmission &&
+        mode === "practice" &&
+        saved &&
+        receipt &&
+        !receipt.readOnly && (
+          <button
+            type="button"
+            className="block text-left underline"
+            onClick={() => {
+              const summary = document.getElementById("optional-practice-" + optionalCheck.number);
+              const panel = summary?.closest("details");
+              if (panel) panel.open = true;
+              summary?.focus();
+            }}
+          >
+            Practice this step · {optionalCheck.title}
+          </button>
+        )}
       {receipt?.readOnly && <p role="status">{LESSON_PRACTICE_CHANGED}</p>}
       {restoreSubmission &&
         onSubmit &&
