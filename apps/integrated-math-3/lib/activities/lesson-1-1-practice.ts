@@ -342,9 +342,22 @@ function normalize(value: string): string {
 export function lesson11NumericInput(value: unknown): number {
   if (typeof value === "number") return Number.isFinite(value) ? value : NaN;
   if (typeof value !== "string" || value.length > 240) return NaN;
-  const text = normalize(value)
-    .replace(/^x=/, "")
+  // Keep spaces between digits until we can distinguish a mixed number from a mistyped value.
+  const input = value
+    .trim()
+    .replace(/[−–]/g, "-")
+    .replace(/^x\s*=\s*/i, "")
+    .replace(/[.;]+$/, "")
+    .replace(/^(?:usd\b|\$)\s*|\s*\b(?:usd|dollars)$/gi, "")
     .replace(/(?<=\d),(?=\d{3}(?:\D|$))/g, "");
+  const mixed = /^([+-]?)(\d+)\s+(\d+)\s*\/\s*(\d+)$/.exec(input);
+  if (mixed) {
+    const [, sign, whole, top, bottom] = mixed;
+    if (Number(top) >= Number(bottom)) return NaN;
+    return (sign === "-" ? -1 : 1) * (Number(whole) + Number(top) / Number(bottom));
+  }
+  if (/[\d.]\s+[\d.]/.test(input)) return NaN;
+  const text = input.replace(/\s+/g, "");
   const numeric = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/;
   const [top, bottom, extra] = text.split("/");
   if (
@@ -368,10 +381,12 @@ export function rationalAsymptoteInput(
   axis = orientation === "vertical" ? "x" : "y",
 ) {
   if (typeof value !== "string") return lesson11NumericInput(value);
-  const text = normalize(value);
-  if (!text.includes("=")) return lesson11NumericInput(text);
-  const [name, number, extra] = text.split("=");
-  return name === axis.toLowerCase() && extra === undefined ? lesson11NumericInput(number) : NaN;
+  if (value.length > 240) return NaN;
+  if (!value.includes("=")) return lesson11NumericInput(value);
+  const [name, number, extra] = value.split("=");
+  return name.trim().toLowerCase() === axis.toLowerCase() && extra === undefined
+    ? lesson11NumericInput(number)
+    : NaN;
 }
 
 function bisectSignChange(
@@ -577,11 +592,10 @@ function matches(
     const key = normalize(answer);
     const expectedPolynomial = readPracticePolynomial(key);
     if (expectedPolynomial && /[\d.]\s+[\d.]/.test(raw)) return false;
-    if (
-      value === key ||
-      (key.startsWith("x=") && lesson11NumericInput(value) === lesson11NumericInput(key))
-    )
-      return true;
+    if (key.startsWith("x=") && Number.isFinite(lesson11NumericInput(key))) {
+      return lesson11NumericInput(raw) === lesson11NumericInput(key);
+    }
+    if (value === key) return true;
     if (key.includes("/") && value.includes("/")) {
       const expectedFraction = normalizeFraction(key);
       if (expectedFraction) return normalizeFraction(value) === expectedFraction;

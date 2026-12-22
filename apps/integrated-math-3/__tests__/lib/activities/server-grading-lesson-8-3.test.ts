@@ -2,7 +2,12 @@ import { readFileSync } from "node:fs";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core";
 import { describe, expect, it } from "vitest";
 import { lesson83Examples } from "@/curriculum/lesson-8-3-revised";
-import { LESSON11_COMPONENT, publicLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
+import {
+  LESSON11_COMPONENT,
+  lesson11NumericInput,
+  rationalAsymptoteInput,
+  publicLesson11Practice,
+} from "@/lib/activities/lesson-1-1-practice";
 import {
   calculatePopulationStatistics,
   readPopulationList,
@@ -54,6 +59,30 @@ describe("Lesson 8.3 population statistics", () => {
       }
     },
   );
+
+  it.each([
+    [1, "guided", "guided-1-mean", "$72 5/8", 0],
+    [1, "guided", "guided-1-mean", "58 1/8", 1],
+    [1, "independent", "independent-2-standard-deviation", "2 1/2", 0],
+    [1, "independent", "independent-2-standard-deviation", "1 5/6", 1],
+    [2, "independent", "independent-4-mean", "1 49", 1],
+  ] as const)("grades worksheet %i %s %s as entered (%s)", (number, mode, id, value, misses) => {
+    const { fields } = lesson83Examples[number - 1]![mode];
+    const answers = Object.fromEntries(fields.map((field) => [field.id, field.answer]));
+    expect(grade(number, mode, { ...answers, [id]: value }).score).toBe(fields.length - misses);
+  });
+
+  it("applies the sign to the whole mixed number and retains ordinary fractions", () => {
+    expect(lesson11NumericInput("x = −2  1 / 2")).toBe(-2.5);
+    expect(lesson11NumericInput("-0 1/2")).toBe(-0.5);
+    expect(lesson11NumericInput("5 / 2")).toBe(2.5);
+    expect(lesson11NumericInput("$1,234.50")).toBe(1234.5);
+    expect(rationalAsymptoteInput("y = 1 5/6", "horizontal")).toBeCloseTo(11 / 6);
+    expect(rationalAsymptoteInput("1 49", "vertical")).toBeNaN();
+    for (const invalid of ["1 2/0", "1 3/2", "2 1/2/3", "1 . 49", "2 3 4/5"]) {
+      expect(lesson11NumericInput(invalid)).toBeNaN();
+    }
+  });
 
   it("uses the population divisor and checks the list before calculating", () => {
     const values = readPopulationList("2, 2\n6, 6");
