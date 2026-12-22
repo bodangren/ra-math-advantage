@@ -4,7 +4,7 @@ import { lessonChecks } from "../../lib/lesson-checks";
 const stages = ["entry", "step", "retry", "returnTask"] as const;
 
 describe("Integrated Math 3 optional lesson checks", () => {
-  it("covers the 25 earlier steps at their first lesson, including both uses of function evaluation", () => {
+  it("covers the 28 earlier steps at their first lesson, including both uses of function evaluation", () => {
     const placements = Object.entries(lessonChecks).map(([lesson, checks]) => [
       lesson,
       checks.map((check) => check.earlierLesson),
@@ -15,7 +15,9 @@ describe("Integrated Math 3 optional lesson checks", () => {
         "Integrated Math 1, Lesson 4.2",
         "Integrated Math 3, Lesson 1.1",
       ],
-      "3.2": ["Integrated Math 3, Lesson 1.4"],
+      "2.4": ["Integrated Math 2, Lesson 10.2"],
+      "3.2": ["Integrated Math 3, Lesson 1.4", "Integrated Math 2, Lesson 10.1"],
+      "3.5": ["Integrated Math 3, Lesson 3.5"],
       "6.1": ["Integrated Math 3, Lesson 6.1"],
       "1.3": ["Integrated Math 3, Lesson 1.3"],
       "1.4": ["Integrated Math 3, Lesson 1.3"],
@@ -37,12 +39,12 @@ describe("Integrated Math 3 optional lesson checks", () => {
 
   it("offers five distinct problems per check with one selectable answer and worked feedback", () => {
     const checks = Object.values(lessonChecks).flat();
-    expect(new Set(checks.map((check) => check.title.trim())).size).toBe(25);
+    expect(new Set(checks.map((check) => check.title.trim())).size).toBe(28);
     const questions = checks.flatMap((check) => {
         if (!check.confirmation) throw Error("Missing final question for " + check.title);
         return [...stages.map((stage) => check[stage]),check.confirmation];
     });
-    expect(new Set(questions.map(({ prompt }) => prompt.trim())).size).toBe(125);
+    expect(new Set(questions.map(({ prompt }) => prompt.trim())).size).toBe(140);
     for (const { prompt, choices, answer, explanation } of questions) {
       expect(prompt).not.toMatch(/hint|integrated math|worksheet|see above/i);
       expect([3, 4]).toContain(choices.length);
@@ -202,8 +204,8 @@ it("checks the first subtraction, the quotient and the remainder limit for each 
 it("offers a distinct check for every incorrect entry and return choice only", () => {
   const checks = Object.values(lessonChecks).flat();
   for (const [stage, count] of [
-    ["entry", 54],
-    ["returnTask", 55],
+    ["entry", 60],
+    ["returnTask", 61],
   ] as const) {
     const prompts = new Set<string>();
     for (const check of checks) {
@@ -335,4 +337,48 @@ it("checks real roots, asymptotes and all reciprocal ratios with fresh values", 
   expect(confirmation("7.4")).toBe("y = 4x + 5, 17/(x − 2) tends to 0");
   const h = Math.hypot(12,35);
   expect(confirmation("9.2")).toBe(`12/${h}, 35/${h}, 12/35, ${h}/12, ${h}/35, 35/12`);
+});
+
+it("divides each term by the monomial and keeps the original denominator exclusions", () => {
+  expect(workedAnswers("2.4")).toEqual([
+    "4x³ − 3x² + 2, x ≠ 0",
+    "a⁴, a ≠ 0",
+    "1, b ≠ 0",
+    "3m² − 2n + 5, m ≠ 0 and n ≠ 0",
+  ]);
+  expect(confirmation("2.4")).toBe("2t⁴ + 3t − 7, t ≠ 0");
+});
+
+it("tests both powers before accepting a quadratic substitution", () => {
+  expect(workedAnswers("3.2", 1)).toEqual([
+    "u = x³, 4u² − 7u + 2",
+    "y¹⁰",
+    "z¹²",
+    "No. Twice 3 is 6, not 8.",
+  ]);
+  expect(confirmation("3.2", 1)).toBe("u = t⁵, 2u² + 9u − 4");
+});
+
+it("uses multiplicity and every even reduction in the two sign counts", () => {
+  const check = lessonChecks["3.5"][0];
+  expect(check.step.answer).toBe(String(3 + 2 + 1));
+  expect(check.retry.answer).toBe(String(7 - 2 - 3));
+  for (const [task, coefficients] of [
+    [check.entry, [1, -2, -5, 4]],
+    [check.returnTask, [1, 1, -1, 1, 3]],
+    [check.confirmation!, [1, 2, 0, 0, -1, -7]],
+  ] as const) {
+    const degree = coefficients.length - 1;
+    function changes(sign: number) {
+      const values = coefficients.map((a, i) => a * sign ** (degree - i)).filter(Boolean);
+      return values.filter((a, i) => i > 0 && a * values[i - 1] < 0).length;
+    }
+    const triples = [];
+    for (let p = changes(1); p >= 0; p -= 2) {
+      for (let n = changes(-1); n >= 0; n -= 2) {
+        triples.push(`(${p}, ${n}, ${degree - p - n})`);
+      }
+    }
+    expect(task.answer).toBe(triples.join(" or "));
+  }
 });

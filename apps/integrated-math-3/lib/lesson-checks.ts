@@ -1386,6 +1386,62 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       },
     },
   ],
+  "2.4": [
+    {
+      title: "Divide a polynomial by a monomial",
+      earlierLesson: "Integrated Math 2, Lesson 10.2",
+      entry: {
+        prompt:
+          "Divide (12x⁵ − 9x⁴ + 6x²) by 3x² term by term. Give the quotient and the restriction from the original divisor.",
+        choices: ["4x³ − 3x² + 2, all real x", "4x³ − 3x² + 2, x ≠ 0", "4x³ − 3x² + 2x², x ≠ 0"],
+        answer: "4x³ − 3x² + 2, x ≠ 0",
+        choiceChecks: {
+          "4x³ − 3x² + 2, all real x": "Which value makes the original divisor 3x² zero?",
+          "4x³ − 3x² + 2x², x ≠ 0": "When x is nonzero, what does x² divided by x² equal?",
+        },
+        explanation:
+          "The divisor 3x² cannot be zero. Divide the coefficients by 3 and subtract 2 from each exponent. The three quotients are 4x³, −3x² and 2. Keep x ≠ 0.",
+      },
+      step: {
+        prompt: "Simplify a⁷/a³. Which result keeps the original restriction?",
+        choices: ["a⁴, a ≠ 0", "a¹⁰, a ≠ 0", "a⁴, all real a"],
+        answer: "a⁴, a ≠ 0",
+        explanation:
+          "The denominator a³ must be nonzero. Cancel three factors of a. This leaves a raised to the power 7 − 3 = 4.",
+      },
+      retry: {
+        prompt: "Simplify b⁵/b⁵ and give the allowed values of b.",
+        choices: ["0, b ≠ 0", "1, all real b", "1, b ≠ 0"],
+        answer: "1, b ≠ 0",
+        explanation:
+          "The original denominator excludes b = 0. For any other b, the quotient is b raised to the power 5 − 5 = 0, which equals 1.",
+      },
+      returnTask: {
+        prompt:
+          "Divide (6m³n − 4mn² + 10mn) by 2mn. Give the three term quotients as a polynomial. Keep the original restrictions.",
+        choices: [
+          "3m² − 2n + 5, m ≠ 0 and n ≠ 0",
+          "3m² − 2n + 5, only n ≠ 0",
+          "3m²n − 2n² + 5n, m ≠ 0 and n ≠ 0",
+        ],
+        answer: "3m² − 2n + 5, m ≠ 0 and n ≠ 0",
+        choiceChecks: {
+          "3m² − 2n + 5, only n ≠ 0": "What happens to the divisor if m is zero and n is 1?",
+          "3m²n − 2n² + 5n, m ≠ 0 and n ≠ 0":
+            "After dividing each term by 2m, which factor of the divisor remains?",
+        },
+        explanation:
+          "Neither m nor n can be zero. Divide each term by 2mn. Cancel one m and one n in each term to get 3m², −2n and 5.",
+      },
+      confirmation: {
+        prompt: "Simplify (10t⁷ + 15t⁴ − 35t³)/(5t³) term by term. State the original restriction.",
+        choices: ["2t⁴ + 3t − 7, all real t", "2t⁴ + 3t − 35t³, t ≠ 0", "2t⁴ + 3t − 7, t ≠ 0"],
+        answer: "2t⁴ + 3t − 7, t ≠ 0",
+        explanation:
+          "Exclude zero because the denominator is 5t³. Divide all three coefficients by 5. The exponents become 4, 1 and 0, so the last term is −7.",
+      },
+    },
+  ],
   "3.2": [
     {
       title: "Keep every zero when factoring",
@@ -1437,6 +1493,116 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         },
         explanation:
           "Regroup as x²(x − 4) + 6x(x − 4) + 9(x − 4). This gives (x − 4)(x + 3)² = 0. Thus x = 4 or x = −3.",
+      },
+    },
+    {
+      title: "Write a polynomial in quadratic form",
+      earlierLesson: "Integrated Math 2, Lesson 10.1",
+      entry: {
+        prompt:
+          "Rewrite 4x⁶ − 7x³ + 2 as a quadratic in u. Use u = xᵏ for a positive integer k. Which substitution and expression work?",
+        choices: ["u = x², 4u² − 7u + 2", "u = x³, 4u² − 7u³ + 2", "u = x³, 4u² − 7u + 2"],
+        answer: "u = x³, 4u² − 7u + 2",
+        choiceChecks: {
+          "u = x², 4u² − 7u + 2": "Square x². Does its exponent match the leading exponent 6?",
+          "u = x³, 4u² − 7u³ + 2": "If u already represents x³, how many factors of u replace x³?",
+        },
+        explanation:
+          "Choose u = x³ for the middle power. Its square is (x³)² = x⁶. Replace x⁶ by u² and x³ by u to obtain 4u² − 7u + 2.",
+      },
+      step: {
+        prompt: "Write (y⁵)² as a single power of y.",
+        choices: ["y⁷", "y¹⁰", "y²⁵"],
+        answer: "y¹⁰",
+        explanation:
+          "The square is y⁵ times y⁵. Add the exponents 5 + 5, or multiply 5 by 2, to get 10.",
+      },
+      retry: {
+        prompt: "If v = z⁶, which power of z equals v²?",
+        choices: ["z¹²", "z⁸", "z³⁶"],
+        answer: "z¹²",
+        explanation: "Square both sides to get v² = (z⁶)². Multiply 6 by 2 to get the exponent 12.",
+      },
+      returnTask: {
+        prompt:
+          "Can 5x⁸ − 2x³ + 1 be written as au² + bu + c with constant coefficients, a ≠ 0 and u = xᵏ for a positive integer k?",
+        choices: ["Yes. Use u = x⁴.", "No. Twice 3 is 6, not 8.", "Yes. Use u = x³."],
+        answer: "No. Twice 3 is 6, not 8.",
+        choiceChecks: {
+          "Yes. Use u = x⁴.": "If the middle term is b times x⁴, can it match −2x³ for every x?",
+          "Yes. Use u = x³.": "What exponent do you get when you square x³? Compare it with 8.",
+        },
+        explanation:
+          "The two positive exponents must be k and 2k. The smaller exponent requires k = 3. Then u² = x⁶, so the leading term cannot have exponent 8.",
+      },
+      confirmation: {
+        prompt:
+          "Write 9t⁵ − 4 + 2t¹⁰ in quadratic form. Use u = tᵏ for a positive integer k. Which pair is correct?",
+        choices: ["u = t⁵, 2u² + 9u − 4", "u = t⁵, 9u² + 2u − 4", "u = t², 2u² + 9u − 4"],
+        answer: "u = t⁵, 2u² + 9u − 4",
+        explanation:
+          "Order the terms as 2t¹⁰ + 9t⁵ − 4. Choose u = t⁵ because (t⁵)² = t¹⁰. This gives 2u² + 9u − 4.",
+      },
+    },
+  ],
+  "3.5": [
+    {
+      title: "Count possible zeros with Descartes’ Rule of Signs",
+      earlierLesson: "Integrated Math 3, Lesson 3.5",
+      entry: {
+        prompt:
+          "For f(x) = x³ − 2x² − 5x + 4, use Descartes’ Rule of Signs. Which list gives all possible counts of (positive, negative, nonreal) zeros? Count multiplicity.",
+        choices: ["(2, 1, 0) only", "(2, 1, 0) or (0, 1, 2)", "(1, 2, 0) or (1, 0, 2)"],
+        answer: "(2, 1, 0) or (0, 1, 2)",
+        choiceChecks: {
+          "(2, 1, 0) only":
+            "If the signs change twice, which smaller count differs from two by an even number?",
+          "(1, 2, 0) or (1, 0, 2)": "Which polynomial gives the positive count, f(x) or f(−x)?",
+        },
+        explanation:
+          "The signs +, −, −, + change twice. This allows 2 or 0 positive zeros. For f(−x) the signs −, −, +, + change once, so there is 1 negative zero. Zero is not a root. The degree is 3, leaving 0 or 2 nonreal zeros.",
+      },
+      step: {
+        prompt:
+          "How many complex zeros does (x − 2)³(x + 1)²(x − 5) have in total? Include real zeros and count multiplicity.",
+        choices: ["3", "5", "6"],
+        answer: "6",
+        explanation:
+          "The zero 2 counts three times, −1 counts twice and 5 counts once. The total 3 + 2 + 1 = 6 equals the degree.",
+      },
+      retry: {
+        prompt:
+          "A real polynomial of degree 7 has exactly two positive and three negative zeros, counting multiplicity. Its constant term is 4. How many zeros are nonreal?",
+        choices: ["2", "5", "7"],
+        answer: "2",
+        explanation:
+          "The nonzero constant rules out zero as a root. The degree gives 7 complex zeros in total. Subtract the 2 positive and 3 negative zeros to get 2 nonreal zeros.",
+      },
+      returnTask: {
+        prompt:
+          "For g(x) = x⁴ + x³ − x² + x + 3, list all triples of (positive, negative, nonreal) zero counts allowed by Descartes’ Rule of Signs. Count multiplicity.",
+        choices: [
+          "(2, 2, 0) or (0, 0, 4)",
+          "(2, 2, 0) or (2, 0, 1) or (0, 2, 1) or (0, 0, 2)",
+          "(2, 2, 0) or (2, 0, 2) or (0, 2, 2) or (0, 0, 4)",
+        ],
+        answer: "(2, 2, 0) or (2, 0, 2) or (0, 2, 2) or (0, 0, 4)",
+        choiceChecks: {
+          "(2, 2, 0) or (0, 0, 4)":
+            "Can you reduce the positive count by two while leaving the negative count unchanged?",
+          "(2, 2, 0) or (2, 0, 1) or (0, 2, 1) or (0, 0, 2)":
+            "The last number counts individual zeros. How many zeros are in each conjugate pair?",
+        },
+        explanation:
+          "For g(x) the signs are +, +, −, +, +. For g(−x) they are +, −, −, −, +. Both lists have two changes. Choose 2 or 0 independently for each real count. Zero is not a root. Subtract both real counts from 4 to get the nonreal count.",
+      },
+      confirmation: {
+        prompt:
+          "For h(x) = x⁵ + 2x⁴ − x − 7, which list gives every (positive, negative, nonreal) zero count allowed by Descartes’ Rule of Signs? Count multiplicity.",
+        choices: ["(1, 2, 2) only", "(1, 2, 2) or (1, 0, 4)", "(1, 2, 0) or (1, 0, 2)"],
+        answer: "(1, 2, 2) or (1, 0, 4)",
+        explanation:
+          "Skip the missing powers. The signs +, +, −, − change once. For h(−x) the signs −, +, +, − change twice. This gives 1 positive zero and 2 or 0 negative zeros. Zero is not a root. Subtract from the degree 5 to get 2 or 4 nonreal zeros.",
       },
     },
   ],
