@@ -50,6 +50,12 @@ The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) cover
 
 Use the release tracks for deployment. Check sign-in, enrollment, assignments and the teacher gradebook on the school domain. Confirm that an IM3 Lesson 1.1 score survives a reload. Rehearse with 40 test accounts on one network. Verify export and deletion with test records. Get school data terms and Daniel's class approval before real students participate. The local checks below do not establish school readiness.
 
+### IM3 pilot checks on 23 December
+
+The [first local pilot phase](../math-pilot-fastlane_20261126/evidence.md#p1-results-on-23-december) passed at checkpoint `b5990865a`. The checks covered all 52 IM3 lesson seeds. The build passed. The test runner reported 8,565 passes and five existing skips. The type check passed before the first build. These checks used an isolated copy with the locked packages.
+
+The school still needs one app, the course imports and live checks with both roles. Two shared package tests use the current IM3 path. The [pilot plan](../math-pilot-fastlane_20261126/plan.md#gate-commands) requires comparison logs for those packages. The local D2 records contain only summaries. Keep school access, placement and credit transfer open for verification.
+
 ### IM3 corrections on 23 December
 
 **Student.** In [Independent practice](../../../apps/integrated-math-3/components/activities/lesson-1-1/Lesson11PracticeActivity.tsx), select **Correct my answers**. Submit the correction. Use **Compare attempts** to see each part that had an error on either attempt. If an error remains, review that step. After a full correction, open **Practice with a different problem**. Check the step from the first attempt. This optional practice gives no extra credit.

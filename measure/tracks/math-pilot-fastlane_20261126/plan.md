@@ -82,7 +82,7 @@ Commit the plan and registry update. Do not push until closeout.
 The P6 and P7 checkpoints follow their combined reviews.
 P9 acceptance verifies the whole track at immutable HEAD after the checkpoint and plan update.
 
-## Phase P1: IM3 master green
+## Phase P1: IM3 master green [checkpoint: b5990865a]
 
 - [x] Task: T1.1 — Resolve the quadratic-formula backend mismatch (Red then Green). Commit: `e74a71b6`.
     - Inspect seeded student lesson references to the quadratic-formula activity.
@@ -99,7 +99,7 @@ P9 acceptance verifies the whole track at immutable HEAD after the checkpoint an
     - Green commit: `e74a71b6`.
     - Green command: `npm test -- --run __tests__/convex/quadratic-formula-registered-functions.test.ts __tests__/lib/activities/registry.test.ts` (exit 0; 12 checks passed).
     - Green gates: `lint`, `test`, and `checks-all` each reported `NEWFAIL=0` against the S4 baseline.
-- [~] Task: T1.2 — Classify and fix IM3 test failures (Red then Green for sensitive changes).
+- [x] Task: T1.2 — Classify and fix IM3 test failures (Red then Green for sensitive changes). Commit: `c70c2c099`.
     - Start with `measure/runs/openrouter-sdk-ai-layer_20261114/gates/s4/test-integrated-math-3.log`.
     - Classify each failure key as pilot-path, non-pilot, or stale-test.
     - Pilot paths: login, session, student lessons, quiz, step solver, daily queue, teacher dashboard, gradebook, classes, lesson assignment, and CSV export.
@@ -111,15 +111,19 @@ P9 acceptance verifies the whole track at immutable HEAD after the checkpoint an
     - Done when all pilot-path tests pass and each remaining failure has a documented disposition.
     - T1.2c done `0633453b`.
     - T1.2a done `ab6fd19c`.
-- [ ] Task: T1.3 — Fix IM3 runtime type errors (Green, or Red then Green for sensitive behavior).
+    - All 37 files from the S4 failures passed. The three suites from T1.2c passed 67 checks. The validator checks both helpers and all 52 lessons.
+- [x] Task: T1.3 — Fix IM3 runtime type errors (Green, or Red then Green for sensitive behavior). Commit: `96aa23b87`.
     - Start with `measure/runs/openrouter-sdk-ai-layer_20261114/gates/s4/typecheck-integrated-math-3.log`.
+    - The Worker type check passed before the first build. No diagnostic remains.
     - Fix runtime errors in `app/`, `convex/`, `lib/`, and `components/`.
     - Done when the typecheck log has no runtime diagnostic. Record any remaining test-file keys as debt.
 - [x] Task: T1.4 — Fix the IM2 CI invocation (Green). Commit: `30981a80`.
     - Inspect `.github/workflows/ci.yml` and the IM2 `curriculum:check` script.
     - Use the workspace command if a one-line change suffices. Otherwise record the reason in debt.
     - Done when the CI step calls the IM2 script correctly or the evidence records why a one-line correction is insufficient.
-At the P1 checkpoint, record the accepted IM3 gate logs for later comparisons.
+
+See the [P1 logs and checks](./evidence.md#p1-verification-on-23-december). Set `GATES_IM3_BASE=measure/runs/math-pilot-fastlane_20261126/gates/p1-96aa23b87` for later comparisons.
+Resolve the missing D2 logs before changing the two shared package tests that use the IM3 path.
 
 ## Phase P2: Unified base
 
