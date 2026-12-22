@@ -45,6 +45,12 @@ it("checks proposals separately from the saved course files and the teacher revi
         saved.set(join(graph, file), original);
       }
       symlinkSync(join(base, "convex"), join(dir, "convex"), "dir");
+      if (app === "integrated-math-1") {
+        copyFileSync(
+          join(base, "curriculum/lesson-practice.json"),
+          join(dir, "curriculum/lesson-practice.json"),
+        );
+      }
       if (app === "pre-calculus")
         cpSync(
           join(base, "curriculum/source/college-board/ced-topic-index.json"),
@@ -60,8 +66,8 @@ it("checks proposals separately from the saved course files and the teacher revi
     expect(refused.status).toBe(1);
     expect(refused.stderr).toContain("--review-dir");
     const review = run("--all", "--review-dir", "proposals");
-    expect(review.status).toBe(1);
-    expect(review.stderr).toContain("MISSING_REQUIRED_ALIGNMENT");
+    expect(review.status).toBe(0);
+    expect(review.stderr).not.toContain("MISSING_REQUIRED_ALIGNMENT");
     expect(review.stderr).not.toContain("DUPLICATE_NODE_ID");
     expect(review.stderr).not.toContain("MISSING_GENERATOR");
     const report = readFileSync(join(root, "proposals", "skill-graph-standards-audit.md"), "utf8");
@@ -69,11 +75,16 @@ it("checks proposals separately from the saved course files and the teacher revi
     expect(report).toContain(
       "math.im1.skill.1.1.translate-verbal-descriptions-into-correct-numerical-express",
     );
-    expect(report).toContain("No remaining proposal after the earlier rejection.");
+    expect(report).toContain("6.EE.A.1");
+    expect(report).toContain("6.EE.A.2");
     expect(report).toContain("A lesson link alone cannot establish student mastery.");
     const readProposal = (course: string) =>
       JSON.parse(readFileSync(join(root, "proposals", course, "standard-edges.json"), "utf8")) as {
-        nodes: { id: string; reviewStatus: string }[];
+        nodes: {
+          id: string;
+          reviewStatus: string;
+          exceptions?: { type: string; reason: string }[];
+        }[];
         edges: { sourceId: string; targetId: string; reviewStatus: string }[];
         metadata: { alignmentStats: { missingStandards: number } };
       };
@@ -91,6 +102,35 @@ it("checks proposals separately from the saved course files and the teacher revi
       ).toBe(true);
     }
     const im1 = readProposal("im1");
+    const queue = JSON.parse(
+      readFileSync(join(root, "proposals", "im1", "standards-review-queue.json"), "utf8"),
+    ) as { skillId: string; standardId: string }[];
+    const example = "math.im1.example.12.1.001";
+    expect(queue).toContainEqual(
+      expect.objectContaining({ skillId: example, standardId: "math.standard.ccss.6-ee-a-2" }),
+    );
+    expect(im1.edges.some((edge) => edge.sourceId === example)).toBe(false);
+    expect(report).toContain(example + " — Lesson practice MP3.");
+    const unlinked = im1.nodes.filter((node) =>
+      node.exceptions?.some((item) => item.type === "alignment"),
+    );
+    expect(
+      unlinked.filter((n) =>
+        n.exceptions?.some((item) => item.reason.startsWith("Lesson practice MP")),
+      ),
+    ).toHaveLength(50);
+    for (const node of unlinked) {
+      expect(im1.edges.some((e) => e.sourceId === node.id)).toBe(false);
+    }
+    const translation = unlinked.find((node) =>
+      node.id.includes("translate-verbal-descriptions-into-correct-numerical-express"),
+    );
+    expect(translation?.exceptions).toContainEqual({
+      type: "alignment",
+      reason: expect.stringContaining("whole-number exponents"),
+    });
+    const pairs = new Set(im1.edges.map((edge) => [edge.sourceId, edge.targetId].join("/")));
+    expect(queue.some((item) => pairs.has([item.skillId, item.standardId].join("/")))).toBe(false);
     expect(
       im1.edges.some(
         (edge) =>
@@ -113,7 +153,31 @@ it("checks proposals separately from the saved course files and the teacher revi
     }
     expect(run("--course", "im2", "--review-dir", "proposals").status).toBe(1);
     expect(run("--course", "im2", "--review-dir", "valid").status).toBe(0);
-    expect(run("--all", "--audit-only").status).toBe(1);
+    expect(run("--all", "--audit-only").status).toBe(0);
+    const practicesFile = join(root, "apps/integrated-math-1/curriculum/lesson-practice.json");
+    const originalPractices = readFileSync(practicesFile, "utf8");
+    const practices = JSON.parse(originalPractices);
+    delete practices["module-12-lesson-1"].mathematicalPractice;
+    writeFileSync(practicesFile, JSON.stringify(practices));
+    const missingPractice = run("--course=im1", "--audit-only");
+    expect(missingPractice.status).toBe(1);
+    expect(missingPractice.stderr).toContain("MISSING_REQUIRED_ALIGNMENT");
+    expect(missingPractice.stderr).toContain(example);
+    writeFileSync(practicesFile, originalPractices);
+    const savedFile = join(
+      root,
+      "apps/integrated-math-1/curriculum/skill-graph/standard-edges.json",
+    );
+    const savedGraph = JSON.parse(readFileSync(savedFile, "utf8"));
+    const rejection = savedGraph.edges.find(
+      (edge: { sourceId: string }) => edge.sourceId === translation?.id,
+    );
+    delete rejection.rationale;
+    writeFileSync(savedFile, JSON.stringify(savedGraph));
+    const missingReason = run("--course=im1", "--audit-only");
+    expect(missingReason.status).toBe(1);
+    expect(missingReason.stderr).toContain(translation!.id);
+    writeFileSync(savedFile, saved.get(savedFile)!);
     expect(run("--course=im2", "--audit-only").status).toBe(0);
     const graphFile = join(root, "apps/integrated-math-3/curriculum/skill-graph/edges.json");
     const graph = JSON.parse(readFileSync(graphFile, "utf8"));

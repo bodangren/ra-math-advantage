@@ -406,11 +406,23 @@ function generateAlignment(
 
   // A lesson-level code cannot reinstate a link rejected for a particular skill.
   const savedPath = COURSE_CONFIGS[course].outputPath;
+  // This catalog decision applies only to the numerical translation task.
+  const translation =
+    "math.im1.skill.1.1.translate-verbal-descriptions-into-correct-numerical-express";
+  let translationReason: string | undefined;
   if (fs.existsSync(savedPath)) {
     const saved = JSON.parse(fs.readFileSync(savedPath, "utf8")) as { edges: KnowledgeSpaceEdge[] };
     const rejected = saved.edges.filter(
       (e) => e.type === "aligned_to_standard" && e.reviewStatus === "rejected",
     );
+    if (course === "im1") {
+      const reasons = ["math.standard.ccss.6-ee-a-1", "math.standard.ccss.6-ee-a-2"].map((id) =>
+        rejected
+          .find((edge) => edge.sourceId === translation && edge.targetId === id)
+          ?.rationale?.trim(),
+      );
+      if (reasons.every(Boolean)) translationReason = reasons.join(" ");
+    }
     const allowed = (source: string, target: string) =>
       !rejected.some((e) => e.sourceId === source && e.targetId === target);
     result.edges = result.edges.filter((e) => allowed(e.sourceId, e.targetId));
@@ -427,6 +439,49 @@ function generateAlignment(
           skillId: source,
           reason: "No remaining proposal after the earlier rejection.",
         });
+      }
+    }
+  }
+
+  // The fallback compares words in titles or partial lesson identifiers.
+  // Keep these suggestions available to reviewers without claiming coverage.
+  result.edges = result.edges.filter((edge) => edge.confidence !== "low");
+  const linked = new Set(result.edges.map((edge) => edge.sourceId));
+  for (const skillId of new Set(result.reviewQueue.map((item) => item.skillId))) {
+    if (!linked.has(skillId)) {
+      result.exceptions.push({
+        skillId,
+        reason:
+          "Only a suggested match in the review queue. Check the task before adding a content standard.",
+      });
+    }
+  }
+
+  // An explicit mathematical practice explains why the lesson has no
+  // content code. It never gives mastery of the practice or a content code.
+  if (course === "im1") {
+    const file = path.resolve(path.dirname(savedPath), "../lesson-practice.json");
+    const practices: Record<string, { mathematicalPractice?: string }> = fs.existsSync(file)
+      ? JSON.parse(fs.readFileSync(file, "utf8"))
+      : {};
+    const sources = new Map(alignableNodes.map((n) => [n.id, n]));
+    for (const item of result.exceptions) {
+      const node = sources.get(item.skillId);
+      if (!node || linked.has(node.id)) continue;
+      const slug = `module-${node.metadata.module}-lesson-${node.metadata.lesson}`;
+      const practice = practices[slug]?.mathematicalPractice;
+      let reason = node.id === translation ? translationReason : undefined;
+      if (
+        typeof practice === "string" &&
+        /^MP[1-8]\. \S/.test(practice) &&
+        !lessonStandards.some((link) => link.lessonSlug === slug)
+      ) {
+        reason = `Lesson practice ${practice} No content credit.`;
+      }
+      if (!reason) continue;
+      item.reason = reason;
+      if (!node.exceptions?.some((e) => e.type === "alignment")) {
+        node.exceptions = [...(node.exceptions ?? []), { type: "alignment", reason }];
       }
     }
   }
@@ -556,7 +611,7 @@ const proposals = courses.map((course) => {
 
 let auditContent = "# Proposed standards links\n\n";
 auditContent +=
-  "A lesson link alone cannot establish student mastery. Review each proposed link before using it.\n\n";
+  "A lesson link alone cannot establish student mastery. Review each proposed link before using it. The review queue lists suggestions only. These suggestions do not count as links.\n\n";
 auditContent +=
   "| Course | Skills | Worked examples | High confidence | Medium confidence | Low confidence | No match | Missing standards | Review queue |\n";
 auditContent += "|---|---:|---:|---:|---:|---:|---:|---:|---:|\n";
