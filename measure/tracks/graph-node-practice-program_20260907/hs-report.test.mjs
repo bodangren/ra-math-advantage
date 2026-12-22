@@ -6379,6 +6379,82 @@ test("open independent work from each marked step without losing the target", as
   assert.equal(await page.locator(".key:visible,[data-skip]:visible").count(), 0);
 });
 
+test("match abbreviated MAP school years against the test date and retained work", async (t) => {
+  const page = await comparisonPage(t);
+  await page.click("#match");
+  for (const kind of ["area", "range", "overall"]) {
+    await page.selectOption("#score-kind", kind);
+    await page.selectOption("#pick", "IM1 · " + (kind === "overall" ? "Overall" : "Functions"));
+    await page.fill("#scope", "F-IF.B.6");
+    await page.fill("#work", "A,2025-04-30,F-IF.B.6,M\nB,2025-04-30,F-IF.B.6,D");
+    const row = (key, date, term) =>
+      [key, date, "IM1", "1.1", term, kind === "overall" ? "RIT Score" : "Functions",
+        kind === "range" ? "200-210" : "205"].join(",");
+    const calculate = async (...rows) => {
+      await page.fill("#scores", rows.join("\n"));
+      await page.click("#calc");
+      return page.innerText("output");
+    };
+    for (const term of ["Spring 2025–26", "spring  2025/2026", "Spring 2025 — 2026", "Spring 2025-27", "Spring 2025-2", "Spring 25–26"]) {
+      assert.match(await calculate(row("A", "2025-05-01", term)), /test row 1/, term);
+      assert.equal(await page.innerText("#matches"), "");
+    }
+    assert.match(await calculate(row("A", "2026-05-01", "Spring 2025–26"), row("B", "2026-05-02", "spring  2025/2026")), /2 (pairs|ranges)/);
+    assert.match(await calculate(row("A", "2026-05-02", "Spring 2025-2026")), /1 (pair|range)/);
+    assert.match(await calculate(row("A", "2026-10-03", "Fall 2025–26")), /test row 1/);
+    assert.match(await calculate(row("A", "2026-10-03", "Fall 2026–27")), /term or year/i);
+    assert.equal(await page.innerText("#matches"), "");
+  }
+});
+
+test("open the exact course check from MAP evidence without carrying the student record", async (t) => {
+  const page = await comparisonPage(t);
+  page.setDefaultTimeout(4000);
+  await page.click("#match");
+  await page.selectOption("#score-kind", "overall");
+  for (const c of ["IM1", "IM2", "IM3"]) {
+    await page.selectOption("#pick", c + " · Overall");
+    const codes = (await page.inputValue("#scope")).split(/\s+/);
+    await page.fill("#scores", ["matched_X", "gap_Y"].map((key) =>
+      [key,"2026-05-01",c,"1.1","Spring","Overall",205].join(",")).join("\n"));
+    await page.fill("#work", codes.map((code, i) =>
+      ["matched_X","2026-04-30",code,i % 2 ? "D" : "M"].join(",")).join("\n"));
+    await page.click("#calc");
+    const summary = await page.innerText("output");
+    assert.match(summary, /1 excluded test .*1 pair/);
+    const rows = page.locator("#matches details");
+    for (const row of [rows.first(), rows.last()]) {
+      assert.deepEqual(await row.locator("dd a").evaluateAll((links) => links.map((a) => a.getAttribute("href"))),
+        codes.map((code) => "#standard-" + c + "-" + code));
+    }
+    const row = c === "IM2" ? rows.last() : rows.first();
+    await row.locator("summary").press("Enter");
+    const code = c === "IM3" ? "S-IC.A.1" : "F-IF.B.4";
+    const link = row.getByRole("link", { name: "Check " + c + " " + code + " in a new tab" });
+    const [copy] = await Promise.all([page.context().waitForEvent("page"),link.press("Enter")]);
+    await copy.waitForLoadState();
+    const panel = copy.locator('[data-entry-standard="' + code + '"]');
+    assert.equal(await panel.count(), 1);
+    assert.ok(await panel.locator("[data-core-check]").isVisible());
+    assert.match(await panel.locator("summary").innerText(),new RegExp(c + " · " + code));
+    assert.doesNotMatch(await copy.innerText("body"), /matched_X|gap_Y|2026-04-30|205 RIT/);
+    assert.equal(await copy.evaluate(() => window.opener === null), true);
+    if (c === "IM2") {
+      const part = panel.locator('[data-entry-skill="39"]');
+      assert.match(await part.innerText(), /Component of the standard.*IM2\.8\.2/s);
+      const [sheet] = await Promise.all([copy.context().waitForEvent("page"),part.locator('a[href="#shared-39"]').click()]);
+      assert.equal(await sheet.inputValue("#target"), "39");
+      assert.equal(await sheet.locator(".key:visible").count(), 0);
+      await sheet.close();
+    }
+    await copy.close();
+    assert.equal(await page.innerText("output"), summary);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.fill("#scope", code);
+    assert.equal(await page.locator("#matches a").count(), 0);
+  }
+});
+
 test("show the mathematical practice separately on imported lesson records in all four courses", async (t) => {
   const page = await comparisonPage(t);
   await page.getByRole("button", { name: "Student progress", exact: true }).click();

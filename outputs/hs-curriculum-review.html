@@ -101595,6 +101595,28 @@
         .map((r) => r["Common Core"]);
       return { courseId, area, overall, ranges, fullCourse, testName, field, codes };
     }
+    function comparisonTerm(raw, date) {
+      const term = raw.replace(/\s+/g, " ");
+      const match = /^(Fall|Spring|Winter|Summer) (\d{4})(?:\s*[-–—/]\s*(\d{2}|\d{4}))?$/i.exec(
+        term,
+      );
+      if (!match) {
+        if (/^(Fall|Spring|Winter|Summer)\b.*\d/i.test(term)) return "";
+        return /^(Fall|Spring|Winter|Summer)$/i.test(term)
+          ? term[0].toUpperCase() + term.slice(1).toLowerCase()
+          : term;
+      }
+      const season = match[1][0].toUpperCase() + match[1].slice(1).toLowerCase();
+      const year = date.slice(0, 4);
+      const first = match[2];
+      if (!match[3]) return year === first ? season + " " + first : "";
+      const last = String(Number(first) + 1);
+      if (last.slice(-match[3].length) !== match[3]) return "";
+      if (year !== first && year !== last) return "";
+      if (season === "Fall" && year !== first) return "";
+      if (season === "Spring" && year !== last) return "";
+      return season + " " + first + "-" + last;
+    }
     function matchRecords() {
       const { courseId, area, overall, ranges, fullCourse, testName, field, codes } = scoreScope();
       const allowed = codes.map(codeOf);
@@ -101613,8 +101635,8 @@
       for (const [i, line] of rows("#scores")) {
         if (!line.trim()) continue;
         const cells = split(line);
-        const [key, date, c, version, t, group, score] = cells;
-        const schoolTerm = /^(Fall|Spring) (\d{4})-(\d{4})$/i.exec(t);
+        const [key, date, c, version, rawTerm, group, score] = cells;
+        const t = comparisonTerm(rawTerm ?? "", date ?? "");
         const interval = ranges && /^(\d{3})[-–](\d{3})$/.exec(score);
         const validScore = ranges
           ? interval && +interval[1] > 0 && +interval[1] < +interval[2]
@@ -101626,9 +101648,6 @@
           (c !== courseId && c !== fullCourse) ||
           (version !== "1.1" && version !== testName) ||
           !t ||
-          (schoolTerm &&
-            (+schoolTerm[3] !== +schoolTerm[2] + 1 ||
-              date.slice(0, 4) !== schoolTerm[schoolTerm[1].toLowerCase() === "fall" ? 2 : 3])) ||
           (term && t !== term) ||
           (year && date.slice(0, 4) !== year) ||
           (group !== area && group !== field) ||
@@ -101731,6 +101750,12 @@
           result.textContent = entry
             ? labels[entry.status] + " · " + entry.date
             : "No earlier decision";
+          const check = document.createElement("a");
+          check.href = "#standard-" + courseId + "-" + term.textContent;
+          check.target = "_blank";
+          check.rel = "noopener noreferrer";
+          check.textContent = "Check " + courseId + " " + term.textContent + " in a new tab";
+          result.append(document.createElement("br"), check);
           records.append(term, result);
         }
         card.append(heading, records);
@@ -101801,7 +101826,7 @@
         const { courseId, area, overall, ranges, fullCourse, testName, field, codes } =
           scoreScope();
         inputs.innerHTML =
-          '<p>Confirm the Common Core 2010 version 1.1 test and the local standards before use. Choose the same assessed standards for everyone. The Grade Summary has no test date. Verify the date of the same test at school. Never estimate it from the term.</p><label>Core standards in scope<textarea rows="2" id="scope" spellcheck="false"></textarea></label><p>Paste rows without headers. Use commas or tabs between fields. Use YYYY-MM-DD dates. The report shows the test dates you enter and the decision dates it uses. Use the same key in both lists. Never reuse a key for another student. Select Clear before changing groups.</p><label>Test rows · Key, test date, course, version or test name, term, field, result<textarea id="scores" rows="4" autocomplete="off" spellcheck="false"></textarea></label><p class="small" id="format"></p><label>Reviewed independent evidence · Key, date, standard, decision<textarea id="work" rows="5" autocomplete="off" spellcheck="false"></textarea></label><p class="small">Use M for mastered, D for developing and U for unknown. Use a full standard decision. A single component cannot establish mastery. The latest decision before the test controls each standard. The report excludes tests with a blank score or incomplete evidence. Each standard has equal weight. Use codes from the Standards tab. The report ignores listed codes outside the scope.</p>';
+          '<p>Confirm the Common Core 2010 version 1.1 test and the local standards before use. Choose the same assessed standards for everyone. The Grade Summary has no test date. Verify the date of the same test at school. Never estimate it from the term. For a school year, use a label such as Fall 2025–26 or Spring 2025–26.</p><label>Core standards in scope<textarea rows="2" id="scope" spellcheck="false"></textarea></label><p>Paste rows without headers. Use commas or tabs between fields. Use YYYY-MM-DD dates. The report shows the test dates you enter and the decision dates it uses. Use the same key in both lists. Never reuse a key for another student. Select Clear before changing groups.</p><label>Test rows · Key, test date, course, version or test name, term, field, result<textarea id="scores" rows="4" autocomplete="off" spellcheck="false"></textarea></label><p class="small" id="format"></p><label>Reviewed independent evidence · Key, date, standard, decision<textarea id="work" rows="5" autocomplete="off" spellcheck="false"></textarea></label><p class="small">Use M for mastered, D for developing and U for unknown. Use a full standard decision. A single component cannot establish mastery. The latest decision before the test controls each standard. The report excludes tests with a blank score or incomplete evidence. Each standard has equal weight. Use codes from the Standards tab. The report ignores listed codes outside the scope.</p>';
         $("#scope").value = codes.join(" ");
         $("#format").textContent =
           "Use " +
@@ -101940,7 +101965,22 @@
     const lesson = /^#lessons-(IM[123]\.\d+\.\d+)$/.exec(location.hash)?.[1];
     const mp = location.hash.slice("#mp-".length);
     const objective = location.hash.slice("#objective-".length);
-    if (location.hash.startsWith("#objective-") && Object.hasOwn(objectiveQuestions, objective))
+    const standard = db.map.find(
+      (row) =>
+        row.Scope === "Core" &&
+        location.hash === "#standard-" + row.Course + "-" + row["Common Core"],
+    );
+    if (standard) {
+      main.innerHTML =
+        "<h2>Check the standard</h2><p>Use independent work to check the method. A MAP Growth result cannot identify a missed step. Missing evidence does not show a weakness. This page has no student results.</p>";
+      showCourseEntry(main, standard.Course, {
+        rec: reviewedStandard(codeOf(standard["Common Core"])),
+      });
+      main.querySelector("details").open = true;
+    } else if (
+      location.hash.startsWith("#objective-") &&
+      Object.hasOwn(objectiveQuestions, objective)
+    )
       combinedWork(objective);
     else if (location.hash.startsWith("#mp-") && Object.hasOwn(db.practiceTasks, mp))
       checkpointConfirmation(mp, true);
