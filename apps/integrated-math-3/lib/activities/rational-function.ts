@@ -25,19 +25,28 @@ function normalizeInput(raw: unknown, variable: string): string | undefined {
     .replace(/[²³]/g, (power) => (power === "²" ? "^2" : "^3"));
   const definition = source.match(/^([A-Za-z])\(([A-Za-z])\)\s*=/);
   if (definition) {
-    if (definition[2] !== variable) return;
+    if (definition[2] !== variable || definition[1] === variable) return;
     source = source.slice(definition[0].length);
   } else if (source.includes("=")) {
     const equalIndex = source.indexOf("=");
     if (equalIndex !== source.lastIndexOf("=")) return;
     const outputName = source.slice(0, equalIndex).trim();
-    if (!/^[A-Za-z]$/.test(outputName)) return;
+    if (!/^[A-Za-z]$/.test(outputName) || outputName === variable) return;
     source = source.slice(equalIndex + 1);
   }
-  if (!source || source.length > MAX_LENGTH) return;
+  source = source.trimStart();
+  if (!source || source.includes("=")) return;
   const identifiers = source.match(/[A-Za-z]+/g) ?? [];
   if (identifiers.some((identifier) => identifier !== variable)) return;
   return source.replace(new RegExp(`(^|[^A-Za-z])${variable}(?=$|[^A-Za-z])`, "g"), "$1x");
+}
+
+// The general polynomial parser also accepts equations set equal to zero.
+// An asymptote or a reduced line must give the output at x.
+export function rationalLineExpression(raw: unknown): string | undefined {
+  if (typeof raw !== "string" || raw.length > MAX_LENGTH) return;
+  if (raw.includes("=") && !/^\s*(?:[yY]|[a-zA-Z]\(x\))\s*=/.test(raw)) return;
+  return normalizeInput(raw, "x");
 }
 
 function splitSum(source: string): string[] | undefined {

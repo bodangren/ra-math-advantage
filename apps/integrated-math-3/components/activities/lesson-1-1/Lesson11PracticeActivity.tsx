@@ -75,7 +75,7 @@ import {
 import { parseRadicalFunction } from "@/lib/activities/radical-function";
 import { parseExponentialFunction } from "@/lib/activities/exponential-function";
 import { parseLogarithmicFunction } from "@/lib/activities/logarithmic-function";
-import { parseRationalFunction } from "@/lib/activities/rational-function";
+import { parseRationalFunction, rationalLineExpression } from "@/lib/activities/rational-function";
 
 type Props = Lesson11PublicProps & {
   optionalCheck?: { number: number; title: string };
@@ -518,7 +518,10 @@ export function Lesson11PracticeActivity({
     ? lesson11NumericInput(answers[graph.horizontalTargetField]?.replace(/^\s*y\s*=\s*/i, ""))
     : NaN;
   const typedFunctions: FunctionPlot[] = (graph?.functionFields ?? []).flatMap((fieldId, index) => {
-    const coefficients = expandedPolynomialCoefficients(answers[fieldId]);
+    const expression = rationalHoles.length
+      ? rationalLineExpression(answers[fieldId])
+      : answers[fieldId];
+    const coefficients = expandedPolynomialCoefficients(expression);
     if (!coefficients) return [];
     return [
       {
@@ -617,7 +620,9 @@ export function Lesson11PracticeActivity({
   const rationalLines: FunctionPlot[] = rationalAsymptotes.flatMap(
     ({ fieldId, orientation, axis }) => {
       if (orientation === "slant") {
-        const coefficients = expandedPolynomialCoefficients(answers[fieldId]);
+        const coefficients = expandedPolynomialCoefficients(
+          rationalLineExpression(answers[fieldId]),
+        );
         return coefficients?.length === 2
           ? [{ expression: polynomialPlotExpression(coefficients), dashed: true, color: "#64748b" }]
           : [];

@@ -175,18 +175,32 @@ export function matchesTrigonometricModel(
   expected: unknown,
   domain: [number, number],
 ): boolean {
-  if (typeof response !== "string" || response.length > 240 || typeof expected !== "string") {
+  if (
+    typeof response !== "string" ||
+    response.length > 240 ||
+    /[\d.]\s+[\d.]/.test(response) ||
+    typeof expected !== "string"
+  ) {
     return false;
   }
-  const normalize = (model: string) =>
+  // Check the output and input names before the graph evaluator treats x and t alike.
+  const parse = (model: string) =>
     model
       .toLowerCase()
-      .replaceAll("θ", "x")
-      .replace(/π|pi/g, "pi")
-      .replace(/pi(?=[xt])/g, "pi*")
-      .replace(/^\s*[a-z]\s*=\s*/, "");
-  const actual = normalize(response);
-  const key = normalize(expected);
+      .replace(/\s+/g, "")
+      .replaceAll("π", "pi")
+      .replace(/pi(?=[xtθ])/g, "pi*")
+      .match(/^(?:([a-z])(?:\(([xtθ])\))?[=≈])?([^=≈]+)$/);
+  const submitted = parse(response);
+  const authored = parse(expected);
+  if (!submitted || !authored) return false;
+  const [, output, input, expression] = submitted;
+  const variables = expression.match(/[a-zθ]+/g)?.filter((name) => /^[xtθ]$/.test(name));
+  if (!variables?.length || variables.some((name) => name !== (input ?? variables[0])))
+    return false;
+  if (output === (variables[0] === "θ" ? "x" : variables[0])) return false;
+  const actual = expression.replaceAll("θ", "x");
+  const key = authored[3].replaceAll("θ", "x");
   if (!/(sin|cos|tan)\s*\(/.test(actual)) return false;
   const [minimum, maximum] = domain;
   // A faster wave can match every point on an evenly spaced grid.

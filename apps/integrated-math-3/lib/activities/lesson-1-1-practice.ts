@@ -14,7 +14,7 @@ import type {
 } from "./statistical-display";
 import { matchesPopulationList, type PopulationStatisticsList } from "./population-statistics";
 import { matchesFactoredProduct } from "./factored-product-answer";
-import { matchesRationalFunction } from "./rational-function";
+import { matchesRationalFunction, rationalLineExpression } from "./rational-function";
 import { matchesExpandedPolynomial } from "./expanded-polynomial-answer";
 import type { ModelFamily } from "./model-family-regression";
 import type {
@@ -469,28 +469,45 @@ export function lesson11TableInputs(axis: unknown, rawOffsets: unknown): number[
 }
 
 export function practicePolynomial(value: unknown): [number, number, number] | undefined {
-  if (typeof value !== "string" || value.length > 240) return;
+  const polynomial = readPracticePolynomial(value);
+  if (!polynomial) return;
+  const { coefficients, scale } = polynomial;
+  const asNumber = (value: bigint) => Number(value) / Number(scale);
+  return [asNumber(coefficients[0]), asNumber(coefficients[1]), asNumber(coefficients[2])];
+}
+
+function readPracticePolynomial(value: unknown) {
+  if (typeof value !== "string" || value.length > 240 || /[\d.]\s+[\d.]/.test(value)) return;
   const text = normalize(value);
   if (text.indexOf("=") !== text.lastIndexOf("=")) return;
-  const rhs = text
-    .replace(/^(?:[a-z](?:\([xt]\))?|0)=|=0$/g, "")
+  // Identify the input before collecting terms. A function label must use the same input.
+  const label = /^(?:[a-z]\(([xt])\)|[yrh]|0)=/.exec(text);
+  const expression = label ? text.slice(label[0].length) : text.replace(/=0$/, "");
+  const variable = expression.match(/[xt]/)?.[0];
+  if (!variable || label?.[0][0] === variable || (label?.[1] && label[1] !== variable)) return;
+  if (expression.includes(variable === "x" ? "t" : "x")) return;
+  const rhs = expression
     .replace(/t/g, "x")
+    .replace(/(?<=^|[+-])\.(?=\d)/g, "0.")
     .replace(/(?<=\d),(?=\d{3}(?:\D|$))/g, "");
   if (
-    !rhs.includes("x") ||
     !/^[+-]?(?:(?:\d+(?:\.\d+)?\*?)?x(?:\^2)?|\d+(?:\.\d+)?)(?:[+-](?:(?:\d+(?:\.\d+)?\*?)?x(?:\^2)?|\d+(?:\.\d+)?))*$/.test(
       rhs,
     )
   )
     return;
-  const coefficients: [number, number, number] = [0, 0, 0];
+  // Keep decimal coefficients exact. Rounding can change the number of real roots.
+  const places = Math.max(0, ...(rhs.match(/\.\d+/g) ?? []).map((digits) => digits.length - 1));
+  const scale = BigInt("1" + "0".repeat(places));
+  const coefficients = [BigInt(0), BigInt(0), BigInt(0)];
   for (const term of rhs.match(/[+-]?[^+-]+/g) ?? []) {
     const degree = term.endsWith("^2") ? 2 : term.endsWith("x") ? 1 : 0;
     const scalar = term.split("x")[0].replace(/\*$/, "");
-    coefficients[degree] +=
-      scalar === "-" ? -1 : scalar === "+" || scalar === "" ? 1 : Number(scalar);
+    const [whole, fraction = ""] = scalar.split(".");
+    const integer = /^[+-]?$/.test(whole) ? whole + "1" : whole;
+    coefficients[degree] += BigInt(integer + fraction.padEnd(places, "0"));
   }
-  if (coefficients.every(Number.isFinite)) return coefficients;
+  return { variable, coefficients, scale };
 }
 
 export function lessonZeroEstimate(
@@ -542,7 +559,12 @@ function matchesClosedRay(raw: unknown, forms: string[]) {
   return matchesExpandedPolynomial(normalizeFraction(actual) ?? actual, expected);
 }
 
-function matches(raw: unknown, expected: ExpectedAnswer, functionForm = false): boolean {
+function matches(
+  raw: unknown,
+  expected: ExpectedAnswer,
+  functionForm = false,
+  positiveScale = false,
+): boolean {
   if (typeof expected === "number") return Math.abs(lesson11NumericInput(raw) - expected) <= 1e-8;
   if (!Array.isArray(expected) && typeof expected === "object") {
     if ("polynomial" in expected)
@@ -553,6 +575,8 @@ function matches(raw: unknown, expected: ExpectedAnswer, functionForm = false): 
   const value = normalize(raw);
   return [expected].flat().some((answer) => {
     const key = normalize(answer);
+    const expectedPolynomial = readPracticePolynomial(key);
+    if (expectedPolynomial && /[\d.]\s+[\d.]/.test(raw)) return false;
     if (
       value === key ||
       (key.startsWith("x=") && lesson11NumericInput(value) === lesson11NumericInput(key))
@@ -564,13 +588,19 @@ function matches(raw: unknown, expected: ExpectedAnswer, functionForm = false): 
     }
     const requiresZeroEquation = /^0=|=0$/.test(key);
     if (requiresZeroEquation !== /^0=|=0$/.test(value)) return false;
-    const expectedPolynomial = practicePolynomial(key);
-    const studentPolynomial = expectedPolynomial && practicePolynomial(value);
-    return (
-      !!studentPolynomial &&
-      expectedPolynomial.every(
-        (coefficient, index) => Math.abs(coefficient - studentPolynomial[index]) < 1e-8,
-      )
+    if (!expectedPolynomial) return false;
+    const actual = readPracticePolynomial(raw);
+    if (actual?.variable !== expectedPolynomial.variable) return false;
+    const coefficients = expectedPolynomial.coefficients;
+    if (positiveScale && requiresZeroEquation && coefficients[2] > 0) {
+      const lead = actual.coefficients[2];
+      return (
+        lead > 0 &&
+        coefficients.every((c, i) => c * lead === actual.coefficients[i] * coefficients[2])
+      );
+    }
+    return coefficients.every(
+      (c, i) => c * actual.scale === actual.coefficients[i] * expectedPolynomial.scale,
     );
   });
 }
@@ -865,6 +895,7 @@ export function gradeLesson11Practice(
       (typeof answer === "string" || typeof answer === "number" || Array.isArray(answer))
     ) {
       if (asymptote.orientation === "slant") {
+        const expression = rationalLineExpression(raw);
         return grade(
           id,
           [answer]
@@ -872,7 +903,7 @@ export function gradeLesson11Practice(
             .some(
               (value) =>
                 typeof value === "string" &&
-                matchesExpandedPolynomial(raw, value.replace(/^y=/, ""), true),
+                matchesExpandedPolynomial(expression, value.replace(/^y=/, "")),
             ),
         );
       }
@@ -952,7 +983,13 @@ export function gradeLesson11Practice(
         ),
       );
     }
-    return grade(id, pointChecks[id] ?? matches(raw, answer, functionFields.has(id)));
+    // The graphing tasks in Lesson 1.2 allow any positive leading coefficient
+    // in the zero equation. Their related function and table have fixed values.
+    const positiveScale = id === "zero-form" && !!practice.table;
+    return grade(
+      id,
+      pointChecks[id] ?? matches(raw, answer, functionFields.has(id), positiveScale),
+    );
   });
   if (practice.familyRegression && practice.familyRegression.families.length > 1) {
     parts.push(

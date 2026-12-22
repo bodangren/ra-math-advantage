@@ -44,6 +44,34 @@ function grade(number: number, mode: Mode, answers: Record<string, unknown>) {
 }
 
 describe("Lesson 7.3 server grading", () => {
+  it.each(["guided", "independent"] as const)(
+    "requires the %s rational rule to give an output",
+    (mode) => {
+      for (const example of lesson73Examples) {
+        const rule = example[mode].graph?.rationalFunctions?.[0];
+        if (!rule) continue;
+        const { fieldId, variable = "x" } = rule;
+        const answers = responses(example.number, mode);
+        const expression = answers[fieldId];
+        const result = (prefix: string) =>
+          grade(example.number, mode, { ...answers, [fieldId]: prefix + expression });
+        for (const prefix of ["f(" + variable + ") = ", "y = "]) {
+          const valid = result(prefix);
+          expect.soft(valid.score, fieldId).toBe(valid.maxScore);
+        }
+        for (const prefix of [variable + " = ", variable + "(" + variable + ") = "]) {
+          const wrong = result(prefix);
+          expect
+            .soft(
+              wrong.submissionData.parts.filter((p) => !p.isCorrect).map((p) => p.partId),
+              fieldId + " " + prefix,
+            )
+            .toEqual([fieldId]);
+        }
+      }
+    },
+  );
+
   it.each(["guided", "independent"] as const)("grades each complete %s activity", (mode) => {
     for (const example of lesson73Examples) {
       const practice = example[mode];

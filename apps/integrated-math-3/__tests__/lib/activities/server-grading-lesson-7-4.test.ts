@@ -45,6 +45,34 @@ function grade(number: number, mode: Mode, answers: Record<string, unknown>) {
 }
 
 describe("Lesson 7.4 server grading", () => {
+  it.each(["guided", "independent"] as const)(
+    "requires the %s rational rule to give an output",
+    (mode) => {
+      for (const example of lesson74Examples) {
+        const rule = example[mode].graph?.rationalFunctions?.[0];
+        if (!rule) continue;
+        const { fieldId, variable = "x" } = rule;
+        const answers = responses(example.number, mode);
+        const expression = answers[fieldId];
+        const result = (prefix: string) =>
+          grade(example.number, mode, { ...answers, [fieldId]: prefix + expression });
+        for (const prefix of ["f(" + variable + ") = ", "y = "]) {
+          const valid = result(prefix);
+          expect.soft(valid.score, fieldId).toBe(valid.maxScore);
+        }
+        for (const prefix of [variable + " = ", variable + "(" + variable + ") = "]) {
+          const wrong = result(prefix);
+          expect
+            .soft(
+              wrong.submissionData.parts.filter((p) => !p.isCorrect).map((p) => p.partId),
+              fieldId + " " + prefix,
+            )
+            .toEqual([fieldId]);
+        }
+      }
+    },
+  );
+
   it.each(["x=2/3", "12/18", "x = 12/18"])(
     "accepts the algebraic zero %s outside the physical domain",
     (zero) => {
@@ -101,6 +129,32 @@ describe("Lesson 7.4 server grading", () => {
       wrong.submissionData.parts.find((part) => part.partId === "independent-14-slant-asymptote")
         ?.isCorrect,
     ).toBe(false);
+  });
+
+  it.each([
+    ["guided", "guided-11-slant-asymptote", "x-10"],
+    ["independent", "independent-14-slant-asymptote", "2x+11"],
+  ] as const)("checks the equation of the %s slant line", (mode, id, rule) => {
+    const answers = responses(4, mode);
+    for (const value of [rule, "y = " + rule, "g(x) = " + rule]) {
+      const correct = grade(4, mode, { ...answers, [id]: value });
+      expect(correct.score, value).toBe(correct.maxScore);
+    }
+    for (const value of [
+      rule + "=0",
+      "g(t)=" + rule,
+      "g(x)=" + rule + "=0",
+      "x=" + rule,
+      "x(x)=" + rule,
+    ]) {
+      const wrong = grade(4, mode, { ...answers, [id]: value });
+      expect
+        .soft(
+          wrong.submissionData.parts.filter((p) => !p.isCorrect).map((p) => p.partId),
+          value,
+        )
+        .toEqual([id]);
+    }
   });
 
   it("requires both original holes", () => {

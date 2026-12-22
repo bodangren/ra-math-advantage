@@ -34,6 +34,10 @@ describe("rational graph construction", () => {
       />,
     );
 
+    fireEvent.change(screen.getByLabelText("Function rule"), {
+      target: { value: "x=1/(x-1/2)+2" },
+    });
+    expect(screen.getByTestId("graph-functions").textContent).toBe("[]");
     fireEvent.change(screen.getByLabelText("Function rule"), { target: { value: "1/(x-1/2)+2" } });
     fireEvent.change(screen.getByLabelText("Vertical asymptote"), { target: { value: "x=1" } });
     fireEvent.change(screen.getByLabelText("Horizontal asymptote"), { target: { value: "y=2" } });
@@ -86,6 +90,10 @@ describe("rational graph construction", () => {
       />,
     );
 
+    for (const value of ["2x+11=0", "x=2x+11", "g(t)=2x+11", "g(x)=2x+11=0"]) {
+      fireEvent.change(screen.getByLabelText("Slant asymptote"), { target: { value } });
+      expect.soft(screen.getByTestId("graph-functions").textContent, value).toBe("[]");
+    }
     fireEvent.change(screen.getByLabelText("Slant asymptote"), { target: { value: "y=2x+11" } });
     const curves = JSON.parse(screen.getByTestId("graph-functions").textContent ?? "[]");
     expect(curves).toEqual([expect.objectContaining({ expression: "(11)+(2)*x", dashed: true })]);
@@ -115,6 +123,8 @@ describe("rational graph construction", () => {
       />,
     );
 
+    fireEvent.change(screen.getByLabelText("Reduced rule"), { target: { value: "x-1=0" } });
+    expect(screen.getByTestId("graph-functions").textContent).toBe("[]");
     for (const [label, value] of [
       ["Reduced rule", "x-1"],
       ["Hole 1 x", "-5"],
@@ -124,6 +134,9 @@ describe("rational graph construction", () => {
     ]) {
       fireEvent.change(screen.getByLabelText(label), { target: { value } });
     }
+    expect(JSON.parse(screen.getByTestId("graph-functions").textContent ?? "[]")).toEqual([
+      expect.objectContaining({ expression: "(-1)+(1)*x" }),
+    ]);
     const points = JSON.parse(screen.getByTestId("graph-points").textContent ?? "[]");
     expect(points).toEqual([
       expect.objectContaining({ x: -5, y: -6, type: "openEndpoint" }),
