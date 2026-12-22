@@ -88,7 +88,7 @@ export default function LandingPage() {
               <span className="font-mono-num text-7xl font-bold text-primary">9</span>
               <span className="w-2 h-2 bg-primary rounded-full mt-2" />
             </div>
-            <h3 className="font-display text-2xl font-semibold text-foreground mb-2">Modules</h3>
+            <h2 className="font-display text-2xl font-semibold text-foreground mb-2">Modules</h2>
             <p className="text-muted-foreground">From quadratic functions to trigonometry</p>
           </div>
 
@@ -97,7 +97,7 @@ export default function LandingPage() {
               <span className="font-mono-num text-7xl font-bold text-primary">52</span>
               <span className="w-2 h-2 bg-primary rounded-full mt-2" />
             </div>
-            <h3 className="font-display text-2xl font-semibold text-foreground mb-2">Lessons</h3>
+            <h2 className="font-display text-2xl font-semibold text-foreground mb-2">Lessons</h2>
             <p className="text-muted-foreground">Interactive lessons with practice activities</p>
           </div>
 
@@ -106,9 +106,9 @@ export default function LandingPage() {
               <span className="font-mono-num text-7xl font-bold text-primary">100+</span>
               <span className="w-2 h-2 bg-primary rounded-full mt-2" />
             </div>
-            <h3 className="font-display text-2xl font-semibold text-foreground mb-2">
+            <h2 className="font-display text-2xl font-semibold text-foreground mb-2">
               Worked Examples
-            </h3>
+            </h2>
             <p className="text-muted-foreground">Step-by-step examples to build understanding</p>
           </div>
         </div>

@@ -91,20 +91,25 @@ describe("LessonPageLayout a11y (Task 9 Group C/D/E)", () => {
     expect(h1s.length).toBe(1);
   });
 
-  it('wraps main content in <main id="main"> so the skip link target exists', () => {
+  it("keeps one main landmark and a separate skip target inside the lesson", () => {
     render(
-      <LessonPageLayout
-        lessonTitle="Quadratics"
-        moduleLabel="Unit 3"
-        lessonNumber={2}
-        phases={samplePhases}
-      >
-        <p>Body</p>
-      </LessonPageLayout>,
+      <main id="main-content">
+        <LessonPageLayout
+          lessonTitle="Quadratics"
+          moduleLabel="Unit 3"
+          lessonNumber={2}
+          phases={samplePhases}
+        >
+          <nav aria-label="Lesson phases" />
+          <p>Body</p>
+        </LessonPageLayout>
+      </main>,
     );
 
-    const main = screen.getByRole("main");
-    expect(main.id).toBe("main");
+    expect(screen.getByRole("main")).toHaveAttribute("id", "main-content");
+    expect(screen.getByRole("region", { name: "Lesson content" })).toHaveAttribute("id", "main");
+    expect(screen.getByRole("navigation", { name: "Lesson outline" })).toBeInTheDocument();
+    expect(screen.getByRole("navigation", { name: "Lesson phases" })).toBeInTheDocument();
   });
 
   it('applies aria-current="step" to the current phase button in the stepper', () => {

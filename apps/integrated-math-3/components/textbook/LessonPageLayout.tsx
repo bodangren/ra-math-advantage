@@ -109,7 +109,7 @@ export function LessonPageLayout({
       <div className="mx-auto w-full max-w-7xl flex flex-1 gap-0 lg:gap-6 px-4 py-6">
         {/* Sidebar */}
         <nav
-          aria-label="Lesson phases"
+          aria-label="Lesson outline"
           data-sidebar
           data-sidebar-open={sidebarOpen}
           className={[
@@ -136,7 +136,7 @@ export function LessonPageLayout({
               className={[
                 "flex items-center gap-2 rounded-md px-3 py-2 text-sm transition-colors w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50",
                 phase.isCurrent
-                  ? "bg-primary/10 text-primary font-medium"
+                  ? "bg-primary/10 text-foreground font-medium"
                   : phase.completed
                     ? "text-muted-foreground"
                     : "text-foreground/70",
@@ -162,9 +162,14 @@ export function LessonPageLayout({
         )}
 
         {/* Main content */}
-        <main id="main" className="flex-1 min-w-0 max-w-3xl" tabIndex={-1}>
+        <section
+          id="main"
+          aria-label="Lesson content"
+          className="flex-1 min-w-0 max-w-3xl"
+          tabIndex={-1}
+        >
           {children}
-        </main>
+        </section>
       </div>
     </div>
   );

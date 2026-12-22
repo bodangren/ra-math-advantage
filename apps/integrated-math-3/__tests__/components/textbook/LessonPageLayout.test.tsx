@@ -244,14 +244,14 @@ describe("LessonPageLayout", () => {
           <div>content</div>
         </LessonPageLayout>,
       );
-      const main = container.querySelector("main");
+      const main = container.querySelector("#main");
       expect(main).toBeInTheDocument();
       expect(main?.className).toMatch(/max-w-/);
     });
   });
 
   describe("accessibility", () => {
-    it("has a main landmark", () => {
+    it("names the lesson content inside the app layout", () => {
       render(
         <LessonPageLayout
           lessonTitle="Linear Functions"
@@ -262,7 +262,7 @@ describe("LessonPageLayout", () => {
           <div>content</div>
         </LessonPageLayout>,
       );
-      expect(screen.getByRole("main")).toBeInTheDocument();
+      expect(screen.getByRole("region", { name: "Lesson content" })).toBeInTheDocument();
     });
 
     it("has a navigation landmark for phases", () => {
@@ -305,7 +305,7 @@ describe("LessonPageLayout", () => {
           <div>content</div>
         </LessonPageLayout>,
       );
-      const main = container.querySelector("main#main");
+      const main = container.querySelector("#main");
       expect(main).toBeInTheDocument();
       expect(main).toHaveAttribute("tabIndex", "-1");
     });

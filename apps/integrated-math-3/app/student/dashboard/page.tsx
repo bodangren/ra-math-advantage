@@ -130,7 +130,7 @@ export default async function StudentDashboardPage() {
       {/* Continue banner */}
       {vm.continueUrl && (
         <div className="rounded-xl border border-primary/30 bg-primary/5 p-6 space-y-3">
-          <span className="section-label">Continue</span>
+          <span className="section-label text-foreground!">Continue</span>
           <h2 className="font-display text-xl font-semibold text-foreground">
             {vm.nextLesson?.title ?? "Module 1"}
           </h2>

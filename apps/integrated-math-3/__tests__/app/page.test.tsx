@@ -13,8 +13,8 @@ describe("LandingPage", () => {
     const { default: LandingPage } = await import("@/app/page");
     render(<LandingPage />);
     expect(screen.getByText("9")).toBeInTheDocument();
-    expect(screen.getByText("Modules")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Modules", level: 2 })).toBeInTheDocument();
     expect(screen.getByText("52")).toBeInTheDocument();
-    expect(screen.getByText("Lessons")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Lessons", level: 2 })).toBeInTheDocument();
   });
 });
