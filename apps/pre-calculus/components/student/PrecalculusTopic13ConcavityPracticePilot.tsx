@@ -102,12 +102,14 @@ function validateCreateResult(value: unknown): {
 export function PrecalculusTopic13ConcavityPracticePilot({
   mode: requestedMode,
   knowledgeState,
+  startOnFormB = false,
 }: {
+  startOnFormB?: boolean;
   mode?: PrecalculusTopic13ConcavityPracticeMode;
   knowledgeState?: PrecalculusTopic13ConcavityKnowledgeState;
 }) {
   const mode = requestedMode ?? "guided_practice";
-  const [attemptKey, setAttemptKey] = useState(0);
+  const [attemptKey, setAttemptKey] = useState(startOnFormB ? 1 : 0);
   const alternate = mode === "independent_practice" && attemptKey % 2 === 1;
   const activityId =
     mode === "guided_practice"

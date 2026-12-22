@@ -50,12 +50,14 @@ async function readJson(response: Response): Promise<Record<string, unknown>> {
 export function PrecalculusTopic12GraphPracticePilot({
   mode: requestedMode,
   knowledgeState,
+  startOnFormB = false,
 }: {
+  startOnFormB?: boolean;
   mode?: PrecalculusTopic12GraphPracticeMode;
   knowledgeState?: PrecalculusTopic12GraphKnowledgeState;
 }) {
   const mode = requestedMode ?? "guided_practice";
-  const [attemptKey, setAttemptKey] = useState(0);
+  const [attemptKey, setAttemptKey] = useState(startOnFormB ? 1 : 0);
   const alternate = mode === "independent_practice" && attemptKey % 2 === 1;
   const activityId =
     mode === "guided_practice"

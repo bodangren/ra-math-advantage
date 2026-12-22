@@ -67,12 +67,14 @@ function hasExactCreateResult(body: Record<string, unknown>): boolean {
 export function PrecalculusTopic12PointwiseOrderingPracticePilot({
   mode: requestedMode,
   knowledgeState,
+  startOnFormB = false,
 }: {
+  startOnFormB?: boolean;
   mode?: PrecalculusTopic12PointwiseOrderingPracticeMode;
   knowledgeState?: PrecalculusTopic12PointwiseOrderingKnowledgeState;
 }) {
   const mode = requestedMode ?? "guided_practice";
-  const [attemptKey, setAttemptKey] = useState(0);
+  const [attemptKey, setAttemptKey] = useState(startOnFormB ? 1 : 0);
   const alternate = mode === "independent_practice" && attemptKey % 2 === 1;
   const activityId =
     mode === "guided_practice"

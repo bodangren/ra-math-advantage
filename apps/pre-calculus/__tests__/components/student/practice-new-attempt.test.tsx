@@ -657,3 +657,21 @@ it.each(dashboardChecks)(
     expect(await screen.findByRole("button", { name: "Retry evidence delivery" })).toBeVisible();
   },
 );
+
+it.each(dashboardChecks)(
+  "opens the other %s form after a saved miss and keeps a draft through refresh",
+  async (_, Pilot, _topic, _index, maxScore) => {
+    const request = respond(0, maxScore);
+    const { rerender } = render(<Pilot mode="independent_practice" startOnFormB />);
+    expect(screen.getByText("Form B · Practice only")).toBeVisible();
+    const draft = screen.getByText("Submit fixture");
+    rerender(<Pilot mode="independent_practice" startOnFormB={false} />);
+    expect(screen.getByText("Submit fixture")).toBe(draft);
+    expect(screen.getByText("Form B · Practice only")).toBeVisible();
+    fireEvent.click(draft);
+    fireEvent.click(await screen.findByRole("button", { name: "Start new attempt" }));
+    expect(new Headers(request.mock.calls[0][1].headers).get("X-Practice-Form")).toBe("B");
+    expect(screen.queryByText("Form B · Practice only")).toBeNull();
+    expect(screen.getByText("Submit fixture")).not.toBe(draft);
+  },
+);

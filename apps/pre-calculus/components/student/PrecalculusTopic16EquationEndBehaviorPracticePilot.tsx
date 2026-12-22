@@ -96,12 +96,14 @@ function validateCreateResult(value: unknown): {
 export function PrecalculusTopic16EquationEndBehaviorPracticePilot({
   mode: requestedMode = "guided_practice",
   knowledgeState,
+  startOnFormB = false,
 }: {
+  startOnFormB?: boolean;
   mode?: PracticeMode;
   knowledgeState?: PrecalculusTopic16PolynomialEquationEndBehaviorKnowledgeState;
 }) {
   const mode = requestedMode;
-  const [attemptKey, setAttemptKey] = useState(0);
+  const [attemptKey, setAttemptKey] = useState(startOnFormB ? 1 : 0);
   const alternate = mode === "independent_practice" && attemptKey % 2 === 1;
   const activityId =
     mode === "guided_practice"

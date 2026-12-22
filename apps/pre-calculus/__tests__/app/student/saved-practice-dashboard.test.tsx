@@ -2,57 +2,73 @@ import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   auth: vi.fn(async () => ({ sub: "learner", role: "student" })),
-  query: vi.fn(async (ref: string) =>
-    ref === "dashboard"
+  formB: true,
+  practiceOnly: true,
+  query: vi.fn(async (ref: string): Promise<unknown> =>
+    ref === "tableState" || ref === "graphState"
       ? {
-          assignments: [],
-          dueReviews: [],
-          independentMisses: [
-            {
-              nodeId: "math.precalc.skill.1.2.compare-rates-of-change-across-intervals",
-              attempt: 2,
-              score: 0,
-              maxScore: 1,
-              feedback: "Saved table result.",
-              alternate: true,
-            },
-          ],
+          nodeId:
+            ref === "tableState"
+              ? "math.precalc.skill.1.2.compare-rates-of-change-across-intervals"
+              : "graph-without-a-miss",
+          status: "in_progress",
+          readiness: "ready",
+          practiceOnly: mocks.practiceOnly,
+          title: "Rates",
         }
-      : ref === "pilot"
-        ? []
-        : ref === "lessons"
-          ? [{ id: "l1", topic: "1.1", title: "Change in Tandem" }]
-          : ref === "saved"
-            ? {
-                guidedPractice: {
-                  mode: "guided_practice",
-                  submissionId: "saved",
-                  attemptOrdinal: 4,
-                  submittedAt: 10,
-                  score: 2,
-                  maxScore: 3,
-                  feedback: "Stored feedback.",
-                  deliveryState: "needs_delivery",
-                },
-                independentPractice: {
-                  mode: "independent_practice",
-                  submissionId: "saved-independent",
-                  attemptOrdinal: 2,
-                  submittedAt: 12,
-                  score: 1,
-                  maxScore: 3,
-                  feedback: "Independent feedback.",
-                  deliveryState: "delivery_unavailable",
-                },
-              }
-            : null,
+      : ref === "dashboard"
+        ? {
+            assignments: [],
+            dueReviews: [],
+            independentMisses: [
+              {
+                nodeId: "math.precalc.skill.1.2.compare-rates-of-change-across-intervals",
+                attempt: 2,
+                score: 0,
+                maxScore: 1,
+                feedback: "Saved table result.",
+                alternate: mocks.formB,
+              },
+            ],
+          }
+        : ref === "pilot"
+          ? []
+          : ref === "lessons"
+            ? [{ id: "l1", topic: "1.1", title: "Change in Tandem" }]
+            : ref === "saved"
+              ? {
+                  guidedPractice: {
+                    mode: "guided_practice",
+                    submissionId: "saved",
+                    attemptOrdinal: 4,
+                    submittedAt: 10,
+                    score: 2,
+                    maxScore: 3,
+                    feedback: "Stored feedback.",
+                    deliveryState: "needs_delivery",
+                  },
+                  independentPractice: {
+                    mode: "independent_practice",
+                    submissionId: "saved-independent",
+                    attemptOrdinal: 2,
+                    submittedAt: 12,
+                    score: 1,
+                    maxScore: 3,
+                    feedback: "Independent feedback.",
+                    deliveryState: "delivery_unavailable",
+                  },
+                }
+              : null,
   ),
 }));
 vi.mock("@/lib/auth/server", () => ({ requireStudentSessionClaims: mocks.auth }));
 vi.mock("@/lib/convex/server", () => ({
   internal: {
     student: { getDashboardData: "dashboard" },
-    learningEvidence: {},
+    learningEvidence: {
+      getPrecalculusTopic12KnowledgeState: "tableState",
+      getPrecalculusTopic12GraphAverageRateKnowledgeState: "graphState",
+    },
     course: { getLessons: "lessons" },
     activities: { getApprovedPrecalculusPilot: "pilot", getSavedTopic11Practice: "saved" },
   },
@@ -95,6 +111,30 @@ describe("student saved-practice dashboard", () => {
       "href",
       "#math.precalc.skill.1.2.compare-rates-of-change-across-intervals-independent_practice",
     );
+  });
+  it.each([false, true])(
+    "switches only the missed independent table after Form B = %s",
+    async (alternate) => {
+      mocks.formB = alternate;
+      const Page = (await import("@/app/student/dashboard/page")).default;
+      render(await Page());
+      const review = screen.getByRole("region", { name: "Independent practice to review" });
+      const link = within(review).getByRole("link", { name: /Return to independent practice/ });
+      const section = document.getElementById(link.getAttribute("href")!.slice(1))!;
+      expect(section).toBeVisible();
+      expect(!!within(section).queryByText("Form B · Practice only")).toBe(!alternate);
+      expect(screen.getAllByText("Form B · Practice only")).toHaveLength(1);
+      mocks.formB = true;
+    },
+  );
+  it("preserves the original form for a skill that can earn credit", async () => {
+    mocks.formB = false;
+    mocks.practiceOnly = false;
+    const Page = (await import("@/app/student/dashboard/page")).default;
+    render(await Page());
+    expect(screen.queryByText("Form B · Practice only")).toBeNull();
+    mocks.formB = true;
+    mocks.practiceOnly = true;
   });
   it("does not query dashboard data when authentication fails", async () => {
     mocks.query.mockClear();

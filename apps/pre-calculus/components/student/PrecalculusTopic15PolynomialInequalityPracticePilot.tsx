@@ -102,12 +102,14 @@ function validateCreateResult(value: unknown): {
 export function PrecalculusTopic15PolynomialInequalityPracticePilot({
   mode: requestedMode,
   knowledgeState,
+  startOnFormB = false,
 }: {
+  startOnFormB?: boolean;
   mode?: PrecalculusTopic15PolynomialInequalityPracticeMode;
   knowledgeState?: PrecalculusTopic15PolynomialInequalityKnowledgeState;
 }) {
   const mode = requestedMode ?? "guided_practice";
-  const [attemptKey, setAttemptKey] = useState(0);
+  const [attemptKey, setAttemptKey] = useState(startOnFormB ? 1 : 0);
   const alternate = mode === "independent_practice" && attemptKey % 2 === 1;
   const activityId =
     mode === "guided_practice"
