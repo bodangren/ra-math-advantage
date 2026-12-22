@@ -1321,6 +1321,208 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
       },
     },
   ],
+  "8.3": [
+    {
+      title: "Find the mean and spread of book counts",
+      examples: [1],
+      earlierLesson: "Integrated Math 1, Lesson 9.1",
+      entry: {
+        prompt:
+          "The four members of a book club read 2, 4, 4 and 10 books. Find the mean and population standard deviation, in that order.",
+        choices: ["4 and 3", "5 and 3", "5 and 9"],
+        answer: "5 and 3",
+        explanation:
+          "The sum is 20. The mean is 20 ÷ 4 = 5. The squared deviations total 9 + 1 + 1 + 25 = 36. The population standard deviation is √(36 ÷ 4) = 3 books.",
+        choiceChecks: {
+          "4 and 3": "Does the middle value account for every book that the members read?",
+          "5 and 9": "What operation converts the variance in squared books to a spread in books?",
+        },
+        choicePractice: {
+          "5 and 9": {
+            earlierLesson: "Integrated Math 1, Lesson 9.4",
+            step: {
+              prompt:
+                "A population is 6, 6, 14, 14. Its mean is 10. Find the population standard deviation.",
+              choices: ["16", "4", "8"],
+              answer: "4",
+              explanation: "Each squared deviation is 16. Their mean is 16. Its square root is 4.",
+            },
+            retry: {
+              prompt:
+                "A population is 2, 2, 6, 6. The mean is 4. Find the population standard deviation.",
+              choices: ["2", "4", "16"],
+              answer: "2",
+              explanation:
+                "All four squared deviations equal 4. Divide their sum of 16 by 4 and take the square root to get 2.",
+            },
+          },
+        },
+      },
+      step: {
+        prompt:
+          "Five readers borrowed 2, 5, 5, 8 and 10 books. How many books did they borrow on average?",
+        choices: ["5", "7.5", "6"],
+        answer: "6",
+        explanation:
+          "Count both readers who borrowed 5 books. Divide the total of 30 books by 5 readers to get 6 books per reader.",
+      },
+      retry: {
+        prompt: "Four readers finished 3, 7, 7 and 11 books. Find the arithmetic mean.",
+        choices: ["7", "9.33", "28"],
+        answer: "7",
+        explanation:
+          "The four readers finished 28 books. Divide 28 by 4, even though the list contains only three distinct counts.",
+      },
+      returnTask: {
+        prompt:
+          "A class has four reading groups. They finished 3, 3, 6 and 8 books. Find the mean and population standard deviation of these counts, in that order. Round to the nearest hundredth.",
+        choices: ["5.00 and 2.45", "4.50 and 2.12", "5.00 and 2.12"],
+        answer: "5.00 and 2.12",
+        explanation:
+          "The mean is 20 ÷ 4 = 5. The squared deviations total 4 + 4 + 1 + 9 = 18. All four groups are included, so the standard deviation is √(18 ÷ 4) ≈ 2.12 books.",
+        choiceChecks: {
+          "5.00 and 2.45": "Do the counts describe every group or a sample of the groups?",
+          "4.50 and 2.12":
+            "Does averaging only the middle pair give the arithmetic mean of the whole list?",
+        },
+        choicePractice: {
+          "5.00 and 2.45": {
+            earlierLesson: "Integrated Math 1, Lesson 9.4",
+            step: {
+              prompt:
+                "The complete population is 3, 9, 9, 15. The mean is 9. Find the population standard deviation to the nearest hundredth.",
+              choices: ["4.90", "18.00", "4.24"],
+              answer: "4.24",
+              explanation:
+                "The squared deviations total 72. Divide by 4 for the full population. The square root of 18 is about 4.24.",
+            },
+            retry: {
+              prompt:
+                "A population has values 6, 12, 12, 18 and mean 12. Which expression gives its standard deviation?",
+              choices: ["√(72 ÷ 3)", "√(72 ÷ 4)", "72 ÷ 4"],
+              answer: "√(72 ÷ 4)",
+              explanation:
+                "The four squared deviations are 36, 0, 0 and 36. Use all four values in the divisor and take the square root.",
+            },
+          },
+        },
+      },
+      confirmation: {
+        prompt:
+          "Each of the five students in a group logs a book count. The counts are 2, 4, 6, 6 and 12. Find the mean and population standard deviation, in that order. Round to the nearest hundredth.",
+        choices: ["6.00 and 3.35", "6.00 and 3.74", "7.50 and 3.35"],
+        answer: "6.00 and 3.35",
+        explanation:
+          "The mean is 30 ÷ 5 = 6. The squared deviations total 16 + 4 + 0 + 0 + 36 = 56. The population standard deviation is √(56 ÷ 5) ≈ 3.35 books.",
+      },
+    },
+    {
+      title: "Compare population standard deviations",
+      examples: [2, 3],
+      earlierLesson: "Integrated Math 1, Lesson 9.4",
+      entry: {
+        prompt:
+          "Two teams record all four scores. Team A scores 11, 11, 11 and 23. Team B scores 9, 9, 15 and 15. Treat each list as a population. Find the means and standard deviations in A, B order. Which group varies less? Round to the nearest hundredth.",
+        choices: [
+          "Means 14, 12. Spreads 6.00, 3.46. B varies less.",
+          "Means 11, 12. Spreads 5.20, 3.00. B varies less.",
+          "Means 14, 12. Spreads 5.20, 3.00. B varies less.",
+        ],
+        answer: "Means 14, 12. Spreads 5.20, 3.00. B varies less.",
+        explanation:
+          "The totals are 56 and 48. Divide by 4 to get means of 14 and 12. The squared deviations total 108 and 36. The population standard deviations are √27 ≈ 5.20 and √9 = 3. Team B varies less.",
+        choiceChecks: {
+          "Means 14, 12. Spreads 6.00, 3.46. B varies less.":
+            "Which calculator output uses the full population size as the divisor?",
+          "Means 11, 12. Spreads 5.20, 3.00. B varies less.":
+            "How does the score of 23 affect the average of all four scores?",
+        },
+        choicePractice: {
+          "Means 11, 12. Spreads 5.20, 3.00. B varies less.": {
+            earlierLesson: "Integrated Math 1, Lesson 9.1",
+            step: {
+              prompt: "A team scores 3, 3, 3 and 15. Find its mean score.",
+              choices: ["3", "6", "9"],
+              answer: "6",
+              explanation:
+                "The total is 24. Divide by the four scores to get 6. Three scores are below that average.",
+            },
+            retry: {
+              prompt: "The scores are 6, 8, 8 and 18. What is their arithmetic mean?",
+              choices: ["10", "8", "12"],
+              answer: "10",
+              explanation: "Add all four scores to get 40. Divide by 4 to get a mean of 10.",
+            },
+          },
+        },
+      },
+      step: {
+        prompt:
+          "All four times for a relay team are 3, 3, 9 and 9 seconds. Their mean is 6 seconds. Find the population standard deviation.",
+        choices: ["3 seconds", "9 seconds", "6 seconds"],
+        answer: "3 seconds",
+        explanation:
+          "Each deviation has magnitude 3. Divide the sum of 36 squared seconds by 4 and take the square root. The result is 3 seconds.",
+      },
+      retry: {
+        prompt:
+          "A population contains 1, 5, 5 and 9. Its mean is 5. Find the population standard deviation to the nearest hundredth.",
+        choices: ["8.00", "3.27", "2.83"],
+        answer: "2.83",
+        explanation:
+          "The squared deviations total 16 + 0 + 0 + 16 = 32. Divide by 4. The square root of 8 is about 2.83.",
+      },
+      returnTask: {
+        prompt:
+          "Two groups take a quiz. All scores in group A are 10, 10, 10 and 18. All scores in group B are 14, 14, 18 and 18. Treat each list as a population. Find the means and standard deviations in A, B order. Which group varies less? Round to the nearest hundredth.",
+        choices: [
+          "Means 12, 16. Spreads 3.46, 2.00. B varies less.",
+          "Means 12, 16. Spreads 12.00, 4.00. B varies less.",
+          "Means 10, 16. Spreads 3.46, 2.00. B varies less.",
+        ],
+        answer: "Means 12, 16. Spreads 3.46, 2.00. B varies less.",
+        explanation:
+          "The sums are 48 and 64. The means are 12 and 16. The squared deviations total 48 and 16. Divide each by 4 and take square roots. The standard deviations are about 3.46 and exactly 2. Group B varies less.",
+        choiceChecks: {
+          "Means 12, 16. Spreads 12.00, 4.00. B varies less.":
+            "Are 12 and 4 variances or standard deviations?",
+          "Means 10, 16. Spreads 3.46, 2.00. B varies less.":
+            "Does the most common value in group A equal the balance point of all four scores?",
+        },
+        choicePractice: {
+          "Means 10, 16. Spreads 3.46, 2.00. B varies less.": {
+            earlierLesson: "Integrated Math 1, Lesson 9.1",
+            step: {
+              prompt:
+                "A student earns 2, 4, 4 and 18 points on four tasks. Find the mean points per task.",
+              choices: ["4", "9", "7"],
+              answer: "7",
+              explanation:
+                "The four scores total 28 points. The mean is 28 ÷ 4 = 7 points. The most common score is 4.",
+            },
+            retry: {
+              prompt: "A player earns 6, 6, 12 and 16 points. Find the mean score.",
+              choices: ["9", "10", "6"],
+              answer: "10",
+              explanation: "The total is 40. Divide by the four scores to get 10 points.",
+            },
+          },
+        },
+      },
+      confirmation: {
+        prompt:
+          "A contest has two groups of four players. The scores for A are 40, 40, 52 and 52. The scores for B are 41, 45, 45 and 49. Treat each list as a population. Find the means and standard deviations in A, B order. Which group varies less? Round to the nearest hundredth.",
+        choices: [
+          "Means 46, 45. Spreads 6.93, 3.27. B varies less.",
+          "Means 46, 45. Spreads 6.00, 2.83. B varies less.",
+          "Means 46, 45. Spreads 6.00, 2.83. A varies less.",
+        ],
+        answer: "Means 46, 45. Spreads 6.00, 2.83. B varies less.",
+        explanation:
+          "The means are 184 ÷ 4 = 46 and 180 ÷ 4 = 45. The squared deviations total 144 and 32. The standard deviations are √36 = 6 and √8 ≈ 2.83. Group B has less variation.",
+      },
+    },
+  ],
   "9.2": [
     {
       examples: [1, 2],
@@ -1455,6 +1657,60 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
         answer: "2t⁴ + 3t − 7, t ≠ 0",
         explanation:
           "Exclude zero because the denominator is 5t³. Divide all three coefficients by 5. The exponents become 4, 1 and 0, so the last term is −7.",
+      },
+    },
+
+    {
+      examples: [2, 3],
+      title: "Multiply the divisor in polynomial long division",
+      earlierLesson: "Integrated Math 2, Lesson 11.2",
+      entry: {
+        prompt:
+          "Use long division to divide 2x² + 7x + 5 by x + 2. Which first product do you subtract? What row remains after you bring down 5?",
+        choices: ["2x² + 2x, 5x + 5", "2x² + 4x, 3x + 5", "2x² − 4x, 11x + 5"],
+        answer: "2x² + 4x, 3x + 5",
+        choiceChecks: {
+          "2x² + 2x, 5x + 5":
+            "What is the product of the entire first quotient term 2x and the constant 2?",
+          "2x² − 4x, 11x + 5":
+            "Before you subtract the product, what sign does 2x times positive 2 have?",
+        },
+        explanation:
+          "Divide 2x² by x to get 2x. Multiply both terms of x + 2 by 2x to get 2x² + 4x. Subtract the product and bring down 5. The new row is 3x + 5.",
+      },
+      step: {
+        prompt: "Expand 3a(2a − 5).",
+        choices: ["6a² − 15a", "6a² − 5a", "6a² + 15a"],
+        answer: "6a² − 15a",
+        explanation:
+          "Multiply 3a by each term. The first product is 6a². The second is 3a times −5, which gives −15a.",
+      },
+      retry: {
+        prompt: "Multiply −2b by the polynomial b + 4.",
+        choices: ["−2b² + 8b", "−2b² − 4b", "−2b² − 8b"],
+        answer: "−2b² − 8b",
+        explanation:
+          "The factor −2b multiplies both b and 4. The first term is −2b². The second is −8b.",
+      },
+      returnTask: {
+        prompt:
+          "Use long division to divide 3t² − 14t + 8 by t − 4. Give the first product to subtract and the new row after you bring down 8.",
+        choices: ["3t² + 12t, −26t + 8", "3t² − 4t, −10t + 8", "3t² − 12t, −2t + 8"],
+        answer: "3t² − 12t, −2t + 8",
+        choiceChecks: {
+          "3t² + 12t, −26t + 8": "In the divisor t − 4, which signed constant multiplies 3t?",
+          "3t² − 4t, −10t + 8": "How does the coefficient of 3t affect the product with −4?",
+        },
+        explanation:
+          "The first quotient term is 3t. Multiply to get 3t(t − 4) = 3t² − 12t. Subtract the product. The linear term is −14t − (−12t) = −2t. Bring down 8. The new row is −2t + 8, so the quotient is 3t − 2 with no remainder.",
+      },
+      confirmation: {
+        prompt:
+          "Use long division to divide 4w² − 9w + 2 by w − 3. Write each product and subtraction. Which quotient and remainder do you obtain?",
+        choices: ["4w + 3, remainder 11", "4w + 3, remainder −7", "4w − 6, remainder −16"],
+        answer: "4w + 3, remainder 11",
+        explanation:
+          "The first product is 4w(w − 3) = 4w² − 12w. Subtract it to get 3w + 2. The next product is 3(w − 3) = 3w − 9. Subtract it to get 11. Check that (w − 3)(4w + 3) + 11 = 4w² − 9w + 2.",
       },
     },
   ],
