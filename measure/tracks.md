@@ -225,6 +225,7 @@ Dependencies:
 
 - [~] **Track: Math Pilot Fast Lane** — **IN PROGRESS** (PM 2026-11-26)
    *Prepare one math app for Integrated Math 3 and AP Precalculus classes on a live URL in a Chinese high school.*
+   The [move checks](./tracks/math-pilot-fastlane_20261126/evidence.md#im3-move-checks-on-23-december) cover 1,239 files and two split paths. The saved graph stays intact. The shared workspace logs remain open.
    *Link: [./tracks/math-pilot-fastlane_20261126/](./tracks/math-pilot-fastlane_20261126/)*
 
 - [x] **Track: Worktree Atomic Integration (2026-09-17)** — **SUPERSEDED / ARCHIVED** (2026-11-16)

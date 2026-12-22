@@ -195,7 +195,62 @@ The original per-workspace D2 logs are missing from `measure/runs/dependency-ref
 
 ## P2: Unified base
 
-Record the move references, preserved history, course schema, route map, graph mapping, and P1 gate comparison.
+### IM3 move checks on 23 December
+
+The [reference list](./im3-move-references.md) records the three Git searches at `52870dccc`. They found 1,239 distinct files. Two more files join separate folder names. No app or curriculum folder moved.
+
+**Stored matches.** The original generator would replace 4,787 saved drafts with 5,559 proposals. The lists share 2,528 endpoint pairs. The proposals omit 2,259 stored pairs and add 3,031. They assign 4,781 existing identifiers to other pairs. They also reuse all 28 identifiers in the [retired rate check](../../../packages/math-content/src/knowledge-space/__tests__/cross-course-rate-cleanup.test.ts). The earlier script did this before any change to the paths.
+
+Commit `32d67fb7e` stops the default command before it writes different links. The existing audit stays intact. The default command exited 1 on this checkout because of the differences. Resolve the graph differences separately. Do not count this as a successful regeneration of the saved file.
+
+Use a new directory to inspect the proposals. Run `node --import tsx scripts/generate-cross-course-edges.ts --review-dir <new-directory>` from the repo root. The review output contains drafts. Compare the source and target identifiers together. A row number cannot identify a match across two runs.
+
+**Path rehearsal.** The review command exited 0 with copies of all four node and edge files. A second copy used `apps/math/curriculum/im3/`. Only two generator paths and 1,570 source references changed. The two proposal files matched byte for byte. The two review reports also matched. This check covers the generator inputs. It does not verify an app move, the student interface or stored credit.
+
+**Practice.** Commit `72b9803d5` checks the course and Module 1 IM3 projections. The previous test requested a retired activity map. The tests now check the direct target against each course's skill nodes. They preserve the separate IM1, IM2 and AP lesson maps. A test fixture with a concept target failed before the change. The script now requires a new projection from the corrected source. It leaves linked teacher evidence intact. The command `node --import tsx scripts/remediate-concept-blueprints.ts --dry-run` checked 23 files. It found no direct concept targets.
+
+**Local checks.** The isolated copy used the existing locked packages. The pre-move checks started at `52870dccc`. Commit `a224ac174` restored the actual path to the archived tool tests. It removed four obsolete lint exceptions. The root format, lint, type check, build and doctor passed. Run lint separately from the script tests. One earlier concurrent run read a temporary test file during its removal.
+
+| Check | Result before the move |
+|---|---|
+| IM3 tests, type check and build | See [P1](#p1-verification-on-23-december). Only planning and verification documents changed between that build and the start of T2.1. |
+| Bundle, repo boundaries and workflow check | All exited 0. The bundle check reported the server rendering file only. |
+| Activity components and math content | 316 and 951 tests passed. |
+| Script tests | Before the fixes, 100 passed and 30 failed. After the fixes, 134 passed and two failed. Two cases remain marked for later work. Both failures flag a provider setting in the Business Math development guide. |
+| Focused script tests | 43 passed across the generator, practice scan and archived tool tests. The practice scan reached 91% line coverage. |
+| Audit tests | 187 passed and five failed. The expected workspace and dependency counts and the expected Vitest version differ from the current checkout. |
+| Business Math | 3,251 passed and three failed. Check schema expectations and the two rate preview tests separately. |
+
+**IM3 local server.** Both `npm run test:a11y --workspace=apps/integrated-math-3` and `npm run test:e2e --workspace=apps/integrated-math-3` reached the 120 second limit. The installed Convex command rejected `dev --local`. The front end used port 5173. Playwright expected 3000.
+
+Commit `647a80baa` checks the local settings and starts the installed tools. It requires port 3000 and reports an early exit. Playwright sends `SIGTERM` at shutdown. The local check used an anonymous backend. Ports 3000, 3210 and 3211 were free after the run.
+
+**IM3 public pages.** The installed Chrome browser ran the accessibility tests. The Playwright Chromium shell for revision 1255 was absent. A temporary configuration in the isolated app selected the Chrome channel. It kept the other project settings. The command was `../../node_modules/.bin/playwright test --config playwright.local-189.ts --project=chromium e2e/accessibility.spec.ts --retries=0 --reporter=line`.
+
+All three pages first failed the contrast check. The subtitle had a contrast ratio of 3.73 to 1. Two figures on the home page had a ratio of 1.36 to 1. Commit `237f0d7f8` changed the subtitle color in IM3 and the colors of the three course cards. The second run found no critical or serious issues on `/`, `/auth/login` or `/auth/forgot-password`. Seven checks skipped because the run lacked test account settings. The full browser suite and school accounts remain unverified.
+
+**IM3 checks after the server change.** The isolated checkout started at `a224ac174`. It included the IM3 files from the two commits above. Run these commands from the root. All commands exited 0. Each pilot check reported `NEWFAIL=0`.
+
+```bash
+export CI=true GATES_WORKSPACES=apps/integrated-math-3
+export GATES_IM3_BASE="$PWD/measure/runs/math-pilot-fastlane_20261126/gates/p1-96aa23b87"
+bash measure/tracks/math-pilot-fastlane_20261126/gates.sh test green
+bash measure/tracks/math-pilot-fastlane_20261126/gates.sh lint green
+bash measure/tracks/math-pilot-fastlane_20261126/gates.sh checks-all green
+npm run test --workspace=apps/integrated-math-3 -- __tests__/app/layout.test.tsx __tests__/app/page.test.tsx __tests__/a11y __tests__/setup/dev-stack-script.test.ts
+```
+
+The logs are under `measure/runs/math-pilot-fastlane_20261126/gates/green/`.
+
+| Run | Result |
+|---|---|
+| `test/run.FK6jbH8f` | Before the color change, 686 files passed. The suite passed 8,567 tests and skipped five. |
+| `lint/run.yzYTIHJq` | Lint passed after the color change. |
+| `checks-all/run.EBRX4EQE` | Format, type check and build passed after the color change. |
+
+All 56 focused tests passed after the color change. The root format, lint, type check, build and doctor also passed.
+
+**Next requirement.** The activity component tests, math content tests and Business Math preview use live IM3 paths. The pilot runner requires historical D2 logs for these workspaces. The local records contain only summaries. The original logs were absent from both working trees and Git history. These pre-move results do not replace the D2 logs.
 
 ## P3: Glossary
 

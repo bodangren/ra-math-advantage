@@ -131,7 +131,12 @@ Source: `math-app-base_20261114/plan.md`, stories S1, S4, S5, and S6.
 The task labels below identify the pulled work. The authentication migration stays out of scope.
 The light checkpoints replace the S1, S4, S5, and S6 user manual verification tasks.
 
-- [ ] Task: T2.1 — Record move references and move IM3 (Green; base S1 Contract, S1 Test, S1 Implement — move the app folder).
+- [~] Task: T2.1 — Record move references and move IM3 (Green; base S1 Contract, S1 Test, S1 Implement — move the app folder).
+    - [x] Record the [references and exceptions](./im3-move-references.md) at `52870dccc`. See the [check results](./evidence.md#im3-move-checks-on-23-december).
+    - [ ] Verify the live path guard and post-move checks. Resolve the D2 log requirement before working in the other workspaces.
+    - [x] Protect stored links during generation. Verify practice targets and the archived tool paths. `32d67fb7e` `72b9803d5` `a224ac174`
+    - [x] Repair the local IM3 test launcher. Reject cloud settings. Report early exits and release the test ports. `647a80baa`
+    - [x] Fix the contrast of the header and course figures. Check all three public IM3 pages in Chrome. `237f0d7f8`
     - Inventory live references and kept historical references. Use `git mv apps/integrated-math-3 apps/math`.
     - Update workspace scripts, CI, architecture manifest, audit fixtures, and live paths. Change only workspace paths in the lockfile.
     - Keep the JWT auth and existing data paths. Do not change lesson content.

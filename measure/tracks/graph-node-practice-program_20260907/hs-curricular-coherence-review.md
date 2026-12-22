@@ -50,9 +50,35 @@ The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) cover
 
 Use the release tracks for deployment. Check sign-in, enrollment, assignments and the teacher gradebook on the school domain. Confirm that an IM3 Lesson 1.1 score survives a reload. Rehearse with 40 test accounts on one network. Verify export and deletion with test records. Get school data terms and Daniel's class approval before real students participate. The local checks below do not establish school readiness.
 
+### Cross-course matches before the app move on 23 December
+
+**Keep automatic transfer off.** The stored file contains 4,787 draft links. Of these, 4,186 connect a worked example to a skill. An example shows a method. A student must still demonstrate the skill. The other 601 links connect two skills. None has approval for credit.
+
+I compared the stored pairs with the output of the current [generator](../../../scripts/generate-cross-course-edges.ts). The table counts only links with a skill at both ends. These are the course graph files. The separate teacher report also contains reviewed additions. Its count of 1,011 skills has a different scope.
+
+| Courses | Stored skill pairs | Proposed skill pairs |
+|---|---:|---:|
+| IM1 and IM2 | 445 | 400 |
+| IM1 and IM3 | 0 | 5 |
+| IM1 and AP Precalculus | 0 | 33 |
+| IM2 and IM3 | 156 | 62 |
+| IM2 and AP Precalculus | 0 | 22 |
+| IM3 and AP Precalculus | 0 | 416 |
+| Total | 601 | 938 |
+
+Only 397 skill pairs occur in both lists. The new list omits 204 stored pairs and adds 541. Every match still needs a check of the required operation, representation and conditions.
+
+**IM1 to IM2 example.** Both lists match an IM1 task about the difference between synthetic and analytic geometry to an IM2 task about the perimeter and area of parallelograms. Explaining the two approaches does not show that a student can choose a perpendicular height. Ask the student to find both measures. If the student uses a slanted side as the height, check perpendicular distance. Give a different parallelogram after instruction.
+
+**Another proposed match.** A student can calculate the midpoint of a segment and still need help with a perpendicular bisector. Check the equal distances and the equation separately. A correct midpoint alone cannot establish the second skill.
+
+The [pilot check](../math-pilot-fastlane_20261126/evidence.md#im3-move-checks-on-23-december) shows why the generated identifiers cannot replace the existing ones. Commit `32d67fb7e` protects the saved file during regeneration. Commit `72b9803d5` checks the direct skills in all four projection files. IM1 has 291 activity rows. IM3 has 211 and AP Precalculus has 181. The separate 51 IM3 Module 1 rows also reference skills. IM2 has an empty projection. Its 96 lesson checkpoints remain separate.
+
 ### IM3 pilot checks on 23 December
 
 The [first local pilot phase](../math-pilot-fastlane_20261126/evidence.md#p1-results-on-23-december) passed at checkpoint `b5990865a`. The checks covered all 52 IM3 lesson seeds. The build passed. The test runner reported 8,565 passes and five existing skips. The type check passed before the first build. These checks used an isolated copy with the locked packages.
+
+The [local server and public page checks](../math-pilot-fastlane_20261126/evidence.md#im3-move-checks-on-23-december) now run with the locked tools and installed Chrome. After the server repair, 8,567 tests passed and five skipped. After the contrast repair, 56 focused tests passed. The home, login and password reset pages passed the automated checks for critical and serious accessibility issues. Seven signed-in checks lacked test account settings.
 
 The school still needs one app, the course imports and live checks with both roles. Two shared package tests use the current IM3 path. The [pilot plan](../math-pilot-fastlane_20261126/plan.md#gate-commands) requires comparison logs for those packages. The local D2 records contain only summaries. Keep school access, placement and credit transfer open for verification.
 
