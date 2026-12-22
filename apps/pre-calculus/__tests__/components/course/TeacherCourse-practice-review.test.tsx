@@ -485,3 +485,24 @@ it("shows a teacher the graph for the submitted attempt", () => {
   expect(graph).toHaveAccessibleName(/0, 2/);
   expect(graph.querySelectorAll("polygon")).toHaveLength(2);
 });
+
+it("shows the teacher the submitted line segments and the coordinates in order", () => {
+  const result = cart(1, 10, []);
+  show([
+    {
+      ...result,
+      transferReview: {
+        ...result.transferReview!,
+        row: 853,
+        points: [
+          [-3, -2],
+          [-1, 5],
+          [4, 0],
+        ],
+      },
+    },
+  ]);
+  const graph = screen.getByRole("img", { name: /Output against input/ });
+  expect(graph.closest("figure")).toHaveTextContent("(-3, -2), (-1, 5), (4, 0)");
+  expect(graph.querySelectorAll("circle")).toHaveLength(3);
+});

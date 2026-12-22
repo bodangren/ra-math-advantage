@@ -194,11 +194,8 @@ export function transferReview(
     ...(question.curve ? { curve: question.curve } : {}),
     missed: missedParts(saved),
     attempt,
-    prompt:
-      question.prompt +
-      (question.points
-        ? " " + question.points.map((p) => "(" + p.join(", ") + ")").join(", ")
-        : ""),
+    prompt: question.prompt,
+    ...(question.points ? { points: question.points } : {}),
     parts: question.parts.map(({ label }, i) => ({
       label,
       rawAnswer: saved[i].rawAnswer,

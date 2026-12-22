@@ -28,7 +28,7 @@ export type TransferTask = Pick<TransferQuestion, "prompt" | "points" | "curve">
   last: TransferResult | null;
 };
 
-export type TransferReview = Pick<TransferQuestion, "curve"> & {
+export type TransferReview = Pick<TransferQuestion, "points" | "curve"> & {
   row: number;
   missed: string[];
   title: string;

@@ -326,6 +326,9 @@ it("uses each stored wrong answer for the same step on save, replay, reload and 
     expect(data.students[0].submissions).toHaveLength(parts.length);
     for (const { transferReview } of data.students[0].submissions) {
       expect(transferReview.row).toBe(row);
+      const original = transferTask(row, transferReview.attempt);
+      expect(transferReview.points).toEqual(original.points);
+      expect(transferReview.prompt).toBe(original.prompt);
       expect(transferReview.curve).toEqual(transferTask(row, transferReview.attempt).curve);
       expect(transferReview.missed).toEqual([parts[transferReview.attempt - 1].id]);
     }

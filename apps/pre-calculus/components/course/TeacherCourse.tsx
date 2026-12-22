@@ -1,4 +1,5 @@
 "use client";
+import { SegmentGraph } from "./SegmentGraph";
 import { PolynomialGraph } from "@math-platform/app-shell/components";
 import { recoveryChecks } from "@/lib/practice/transfer-recovery";
 import type { TransferReview } from "@/lib/practice/transfer-question";
@@ -355,6 +356,7 @@ function PracticeResults({ student }: { student: Student }) {
               </strong>
               <p>Practice only. This score gives no mastery credit.</p>
               <p>{transfer.prompt}</p>
+              {transfer.points && <SegmentGraph points={transfer.points} />}
               {transfer.curve && <PolynomialGraph graph={transfer.curve} />}
               <ul>
                 {transfer.parts.map(({ label, rawAnswer, isCorrect }) => (
