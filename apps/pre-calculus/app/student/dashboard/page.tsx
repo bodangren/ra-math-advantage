@@ -1,3 +1,7 @@
+import { OptionalPracticeLink } from "@/components/student/OptionalPracticeLink";
+import { dashboardChecks } from "@/lib/practice/dashboard-checks";
+import { formBLabel } from "@/lib/practice/independent-form";
+import nodes from "@/curriculum/skill-graph/nodes.json";
 import { DashboardExample } from "@/components/student/WorkedExampleLinks";
 import * as pilot from "@/lib/learning-evidence/precalc-pilot";
 import Link from "next/link";
@@ -50,6 +54,14 @@ export default async function StudentDashboard() {
   const dashboard = await fetchInternalQuery(internal.student.getDashboardData, {
     userId: claims.sub,
   });
+  const misses: {
+    nodeId: string;
+    score: number;
+    maxScore: number;
+    attempt: number;
+    alternate?: boolean;
+    feedback: string;
+  }[] = dashboard.independentMisses ?? [];
   const [approvedTopic11Pilot, topic11Worked, topic11DeliveryState, savedPractice] =
     await Promise.all([
       fetchInternalQuery(internal.activities.getApprovedPrecalculusPilot, {}) as Promise<
@@ -206,6 +218,44 @@ export default async function StudentDashboard() {
             ),
           )}
         </ul>
+        {misses.length > 0 && (
+          <section aria-labelledby="independent-review">
+            <h2 id="independent-review" className="mt-4">
+              Independent practice to review
+            </h2>
+            <p>
+              These results come from your last 100 submissions. Optional practice does not change
+              your score.
+            </p>
+            {misses.map((miss) => {
+              const route = dashboardChecks.find(([id]) => id === miss.nodeId);
+              if (!route) return null;
+              const [nodeId, , topic, index] = route;
+              return (
+                <article key={nodeId} className="mt-3 rounded border border-subtle p-3">
+                  <h3>{nodes.nodes.find((n) => n.id === nodeId)?.title}</h3>
+                  <p>
+                    Attempt {miss.attempt} · {miss.score}/{miss.maxScore}
+                  </p>
+                  {miss.alternate && <p>{formBLabel}</p>}
+                  <p>{miss.feedback}</p>
+                  <OptionalPracticeLink
+                    topic={topic}
+                    index={index}
+                    blocked={false}
+                    savedScore={miss}
+                  />
+                  <a
+                    className="inline-block mt-2 underline"
+                    href={`#${nodeId}-independent_practice`}
+                  >
+                    Return to independent practice
+                  </a>
+                </article>
+              );
+            })}
+          </section>
+        )}
         {savedRows.length > 0 && (
           <section aria-labelledby="saved-topic11">
             <h2 id="saved-topic11" className="mt-4">

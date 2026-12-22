@@ -1,0 +1,271 @@
+import { expect, it } from "vitest";
+import { generateTopic12TableAverageRateChoice } from "@math-platform/math-content/knowledge-space";
+import { getDashboardData } from "@/convex/student";
+import {
+  createTopic12TableAverageRateSubmission,
+  createTopic15RealZerosAndMultiplicitiesSubmission,
+} from "@/convex/activities";
+import { seedLesson1_1 } from "@/convex/seed/seed_lesson_1_1";
+import { seedLesson1_2 } from "@/convex/seed/seed_lesson_1_2";
+import { seedLesson1_3 } from "@/convex/seed/seed_lesson_1_3";
+import { seedLesson1_4 } from "@/convex/seed/seed_lesson_1_4";
+import { seedLesson1_5 } from "@/convex/seed/seed_lesson_1_5";
+import { seedLesson1_6 } from "@/convex/seed/seed_lesson_1_6";
+import projection from "@/curriculum/skill-graph/projection/practice-v1-activity-map.json";
+import {
+  PRECALCULUS_LEARNING_EVIDENCE_PILOT_NODE_IDS as nodes,
+  PRECALCULUS_PILOT_NODE_ID,
+  PRECALCULUS_TOPIC_12_NODE_ID as node,
+  PRECALCULUS_TOPIC_15_REAL_ZEROS_AND_MULTIPLICITIES_NODE_ID as zerosNode,
+} from "@/lib/learning-evidence/precalc-pilot";
+import { topic11Db } from "./topic11Db";
+import { createHarness } from "./seed/lesson-seed-harness";
+
+async function setup() {
+  const { ctx, rows } = topic11Db();
+  const seed = createHarness();
+  for (const lesson of [
+    seedLesson1_1,
+    seedLesson1_2,
+    seedLesson1_3,
+    seedLesson1_4,
+    seedLesson1_5,
+    seedLesson1_6,
+  ])
+    await Reflect.get(lesson, "_handler")({ db: seed.db }, {});
+  Object.assign(rows, seed.rows);
+  const read = () => Reflect.get(getDashboardData, "_handler")(ctx, { userId: "student" });
+  const independent = node + ".independent_practice";
+  const activity = rows.activities!.find((a) => a.stableActivityId === independent)!;
+  const submit = async (correct: boolean, mode = "independent_practice") => {
+    const activityId = node + "." + mode;
+    const answer = generateTopic12TableAverageRateChoice(
+      mode === "guided_practice" ? 1 : 2,
+    ).correctOptionId;
+    const option = correct ? answer : answer === "A" ? "B" : "A";
+    const answers = { selectedOptionId: option };
+    return Reflect.get(createTopic12TableAverageRateSubmission, "_handler")(ctx, {
+      userId: "student",
+      activityId,
+      idempotencyKey: mode + "-" + option,
+      submissionData: {
+        activityId,
+        mode,
+        contractVersion: "practice.v1",
+        attemptNumber: 1,
+        status: "submitted",
+        submittedAt: new Date().toISOString(),
+        answers,
+        parts: [{ partId: "selectedOptionId", rawAnswer: option }],
+      },
+    });
+  };
+  return { read, rows, activity, submit, ctx };
+}
+
+it("uses the latest Independent submission time and suppresses ties", async () => {
+  const { rows, read, submit } = await setup();
+  await submit(false);
+  await submit(true);
+  const [miss, correct] = rows.activity_submissions!;
+  const setTime = (row: typeof miss, at: number) => {
+    row!.submittedAt = at;
+    row!.gradedAt = at;
+    row!.submissionData.submittedAt = new Date(at).toISOString();
+  };
+  setTime(miss, 1000);
+  setTime(correct, 2000);
+  rows.activity_submissions!.reverse();
+  expect((await read()).independentMisses).toEqual([]);
+  setTime(correct, 1000);
+  expect((await read()).independentMisses).toEqual([]);
+  setTime(correct, 500);
+  expect((await read()).independentMisses).toHaveLength(1);
+  correct!.submittedAt = 0;
+  expect((await read()).independentMisses).toEqual([]);
+});
+
+it("checks every raw answer against the saved response before restoring a miss", async () => {
+  const { rows, read, submit } = await setup();
+  await submit(false);
+  const data = rows.activity_submissions![0]!.submissionData;
+  const answers = data.answers;
+  for (const bad of [undefined, {}, { selectedOptionId: "other" }, { ...answers, extra: "A" }]) {
+    data.answers = bad;
+    expect((await read()).independentMisses).toEqual([]);
+  }
+  data.answers = answers;
+  delete data.parts[0].rawAnswer;
+  expect((await read()).independentMisses).toEqual([]);
+});
+
+it("matches stored zero and multiplicity pairs by value and preserves their order", async () => {
+  const { ctx, rows, read } = await setup();
+  const activityId = zerosNode + ".independent_practice";
+  const answers = {
+    a: [
+      { zero: 98, multiplicity: 1 },
+      { zero: 99, multiplicity: 2 },
+    ],
+    b: [
+      { zero: 96, multiplicity: 1 },
+      { zero: 97, multiplicity: 2 },
+    ],
+  };
+  await Reflect.get(createTopic15RealZerosAndMultiplicitiesSubmission, "_handler")(ctx, {
+    userId: "student",
+    activityId,
+    idempotencyKey: "zero-pairs",
+    submissionData: {
+      activityId,
+      mode: "independent_practice",
+      contractVersion: "practice.v1",
+      attemptNumber: 1,
+      status: "submitted",
+      submittedAt: new Date().toISOString(),
+      answers,
+      parts: Object.entries(answers).map(([partId, rawAnswer]) => ({ partId, rawAnswer })),
+    },
+  });
+  const data = rows.activity_submissions![0]!.submissionData;
+  data.answers = structuredClone(data.answers);
+  expect((await read()).independentMisses).toHaveLength(1);
+  data.answers.a.reverse();
+  expect((await read()).independentMisses).toEqual([]);
+});
+
+it("restores the latest independent miss without treating guided success as a correction", async () => {
+  const { read, submit, rows } = await setup();
+  const result = await submit(false);
+  expect(result.score).toBe(0);
+  const wrong = rows.activity_submissions![0]!;
+  rows.activity_submissions!.push({
+    ...wrong,
+    _id: "different learner",
+    userId: "other",
+    score: 1,
+  });
+  const guided = await submit(true, "guided_practice");
+  expect(guided.score).toBe(1);
+  const { independentMisses } = await read();
+  expect(independentMisses).toEqual([
+    { nodeId: node, attempt: 1, score: 0, maxScore: 1, feedback: result.feedback },
+  ]);
+  expect((await read()).independentMisses).toEqual(independentMisses);
+  expect((await submit(true)).score).toBe(1);
+  expect((await read()).independentMisses).toEqual([]);
+  expect(rows.learning_evidence).toHaveLength(0);
+});
+
+it("accepts only active learners and current, unambiguous published practice", async () => {
+  const { read, submit, rows, activity } = await setup();
+  await submit(false);
+  const attempt = rows.activity_submissions![0]!;
+  const version = rows.lesson_versions!.find(
+    (v) => v.lessonId === rows.lessons!.find((l) => l.orderIndex === 2)!._id,
+  )!;
+  for (const [item, changes] of [
+    [attempt, { score: -1 }],
+    [attempt, { score: 0.5 }],
+    [
+      attempt,
+      {
+        submissionData: {
+          ...(attempt.submissionData as object),
+          parts: [{ partId: "selectedOptionId", isCorrect: true, score: 1, maxScore: 1 }],
+        },
+      },
+    ],
+    [attempt, { attemptOrdinal: 3 }],
+    [attempt, { maxScore: 2 }],
+    [attempt, { userId: "other" }],
+    [attempt, { activityId: "other" }],
+    [attempt, { gradedAt: undefined }],
+    [attempt, { submissionData: {} }],
+    [activity, { componentKey: "other" }],
+    [activity, { gradingConfig: { variantSeed: 99 } }],
+    [activity, { approval: { status: "rejected" } }],
+    [version, { status: "draft" }],
+  ] as const) {
+    const before = { ...item };
+    Object.assign(item, changes);
+    expect((await read()).independentMisses, JSON.stringify(changes)).toEqual([]);
+    Object.assign(item, before);
+    if (!("approval" in before)) delete item.approval;
+  }
+  expect((await read()).independentMisses).toHaveLength(1);
+  rows.activities!.push({ ...activity, _id: "duplicate" });
+  expect((await read()).independentMisses).toEqual([]);
+  rows.auth_credentials!.find((c) => c.profileId === "student")!.isActive = false;
+  await expect(read()).rejects.toThrow("Forbidden");
+});
+
+it("recognizes every seeded dashboard skill and leaves the selected Topic 1.1 path separate", async () => {
+  const { rows, read } = await setup();
+  const at = Date.now();
+  for (const nodeId of nodes) {
+    const stableActivityId = nodeId + ".independent_practice";
+    const activity = rows.activities!.find((a) => a.stableActivityId === stableActivityId)!;
+    const ids = projection.activities.find((a) => a.stableActivityId === stableActivityId)!
+      .gradingConfig.partIds!;
+    rows.activity_submissions!.push({
+      _id: stableActivityId,
+      userId: "student",
+      activityId: activity._id,
+      stableActivityId,
+      attemptOrdinal: 1,
+      score: 0,
+      maxScore: ids.length,
+      masteryContractVersion: "learning-evidence.v1",
+      gradedAt: at,
+      submittedAt: at,
+      createdAt: at,
+      updatedAt: at,
+      feedback: "Try again.",
+      submissionData: {
+        contractVersion: "practice.v1",
+        mode: "independent_practice",
+        status: "graded",
+        attemptNumber: 1,
+        submittedAt: new Date(at).toISOString(),
+        activityId: stableActivityId,
+        answers: Object.fromEntries(ids.map((partId) => [partId, "response"])),
+        parts: ids.map((partId) => ({
+          partId,
+          rawAnswer: "response",
+          isCorrect: false,
+          score: 0,
+          maxScore: 1,
+        })),
+      },
+    });
+  }
+  const result = await read();
+  expect(result.independentMisses.map((m: { nodeId: string }) => m.nodeId).sort()).toEqual(
+    nodes.filter((id) => id !== PRECALCULUS_PILOT_NODE_ID).sort(),
+  );
+  // Topic 1.6 returns to the earlier check in 1.4.
+  const earlier = rows.lessons!.find((l) => l.orderIndex === 4)!;
+  rows.lesson_versions!.find((v) => v.lessonId === earlier._id)!.status = "draft";
+  const misses = (await read()).independentMisses;
+  expect(
+    misses.some((m: { nodeId: string }) => m.nodeId.startsWith("math.precalc.skill.1.6.")),
+  ).toBe(false);
+  expect(
+    misses.some((m: { nodeId: string }) => m.nodeId.startsWith("math.precalc.skill.1.5.")),
+  ).toBe(true);
+});
+
+it("uses the teacher's 100 most recent submissions without reviving an older miss", async () => {
+  const { rows, read, submit } = await setup();
+  await submit(false);
+  for (let i = 0; i < 99; i++)
+    rows.activity_submissions!.push({
+      _id: "other" + i,
+      userId: "student",
+      stableActivityId: "other",
+    });
+  expect((await read()).independentMisses).toHaveLength(1);
+  rows.activity_submissions!.push({ _id: "new", userId: "student", stableActivityId: "another" });
+  expect((await read()).independentMisses).toEqual([]);
+});

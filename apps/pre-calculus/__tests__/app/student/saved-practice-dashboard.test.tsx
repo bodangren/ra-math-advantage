@@ -4,7 +4,20 @@ const mocks = vi.hoisted(() => ({
   auth: vi.fn(async () => ({ sub: "learner", role: "student" })),
   query: vi.fn(async (ref: string) =>
     ref === "dashboard"
-      ? { assignments: [], dueReviews: [] }
+      ? {
+          assignments: [],
+          dueReviews: [],
+          independentMisses: [
+            {
+              nodeId: "math.precalc.skill.1.2.compare-rates-of-change-across-intervals",
+              attempt: 2,
+              score: 0,
+              maxScore: 1,
+              feedback: "Saved table result.",
+              alternate: true,
+            },
+          ],
+        }
       : ref === "pilot"
         ? []
         : ref === "lessons"
@@ -66,6 +79,22 @@ describe("student saved-practice dashboard", () => {
       history.getByText("Evidence delivery is unavailable for this saved attempt."),
     ).toBeInTheDocument();
     expect(document.body).not.toHaveTextContent(/mastered|completed/i);
+  });
+  it("restores the earlier check and returns to independent practice without granting credit", async () => {
+    const Page = (await import("@/app/student/dashboard/page")).default;
+    render(await Page());
+    const review = within(screen.getByRole("region", { name: "Independent practice to review" }));
+    expect(review.getByText("Saved table result.")).toBeInTheDocument();
+    expect(review.getByText(/Attempt 2.*0\/1/)).toBeInTheDocument();
+    expect(review.getByText(/Form B/i)).toBeInTheDocument();
+    expect(review.getByRole("link", { name: /Optional practice/ })).toHaveAttribute(
+      "href",
+      "/student/lessons/1.2#optional-practice-1",
+    );
+    expect(review.getByRole("link", { name: /Return to independent practice/i })).toHaveAttribute(
+      "href",
+      "#math.precalc.skill.1.2.compare-rates-of-change-across-intervals-independent_practice",
+    );
   });
   it("does not query dashboard data when authentication fails", async () => {
     mocks.query.mockClear();

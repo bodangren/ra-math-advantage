@@ -238,7 +238,7 @@ async function roster(ctx: QueryCtx | MutationCtx, teacherId: Id<"profiles">) {
     .filter((e) => e.status === "active");
   return { classes, enrollments };
 }
-async function publishedVersion(ctx: QueryCtx | MutationCtx, lessonId: Id<"lessons">) {
+export async function publishedVersion(ctx: QueryCtx | MutationCtx, lessonId: Id<"lessons">) {
   const versions = await ctx.db
     .query("lesson_versions")
     .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lessonId))
