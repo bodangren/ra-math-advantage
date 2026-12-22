@@ -50,6 +50,20 @@ The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) cover
 
 Use the release tracks for deployment. Check sign-in, enrollment, assignments and the teacher gradebook on the school domain. Confirm that an IM3 Lesson 1.1 score survives a reload. Rehearse with 40 test accounts on one network. Verify export and deletion with test records. Get school data terms and Daniel's class approval before real students participate. The local checks below do not establish school readiness.
 
+### Integrated Math entry checks on 23 December
+
+Open **Skills**, **Lessons** or **Student progress** in the [teacher report](../../../outputs/hs-curriculum-review.html). The report adds 69 sets for IM1 Modules 1 to 4 and 36 sets for IM2 Modules 1 to 3. Each set has three questions with worked keys. Give the first question before help. Use the second after instruction. Reserve the third for independent work on another day.
+
+- In [IM1 Lesson 3.1](../../../outputs/hs-curriculum-review.html#entry-28), ask the student to read both scales before interpreting the distance at six minutes. Check the units separately from the point. The graph descriptions include the axis names and tick values.
+- In [IM1 Lesson 4.6](../../../outputs/hs-curriculum-review.html#entry-85), check which endpoint belongs to each step. A filled point gives the value at a jump.
+- In [IM2 row 523](../../../outputs/hs-curriculum-review.html#entry-523), use part A for Lesson 1.1. Check the perpendicular bisector of a segment. Use part B for Lesson 1.2. Check the angle bisector and the distances to the sides. Keep the results separate.
+
+**Remaining work.** The [course table](#course-entry-and-teacher-decisions-on-23-december) counts each skill once per course. Of the 515 previously listed references, 410 still need individual checks. Start with IM1 Module 5 and IM2 Modules 4 and 5. A part of a combined task gives evidence for that operation only. The teacher must check the other requirements before awarding mastery.
+
+**Prerequisites.** The summary previously listed 38 prerequisites across courses. The first lessons for the two skills differ by course in 37 of 130 links. Of those 37, teachers still need to review 33. The change corrects the count. It leaves the graph links in place.
+
+**Local verification for `92e3699be`.** All 315 student worksheets fit at 390 pixels. Each printed on one A4 page with the teacher key hidden. All 24 figures have text descriptions. The Student progress comparison showed all 105 new links in the correct course. The [report suite](./hs-report.test.mjs) passed 116 tests. Nine focused tests passed after the key revision. Formatting, lint, type checks, the build and the Measure project check passed in the isolated copy. School verification remains open.
+
 ### Course entry and teacher decisions on 23 December
 
 Open **Student progress** in the [teacher report](../../../outputs/hs-curriculum-review.html). Select **Compare decisions across courses**. Enter the Common Core codes. Select **Course to check**. Leave the decision fields blank if the student has no record. Select **Compare course decisions**.
@@ -64,8 +78,8 @@ Open **Student progress** in the [teacher report](../../../outputs/hs-curriculum
 
 | Course | Skills | Three forms in the report | Three forms in the app only | Matching part in three combined tasks | Skill reference only |
 |---|---:|---:|---:|---:|---:|
-| IM1 | 500 | 137 | 0 | 5 | 358 |
-| IM2 | 245 | 82 | 0 | 6 | 157 |
+| IM1 | 500 | 206 | 0 | 5 | 289 |
+| IM2 | 245 | 118 | 0 | 6 | 121 |
 | IM3 | 231 | 226 | 5 | 0 | 0 |
 | AP Precalculus | 103 | 83 | 20 | 0 | 0 |
 
