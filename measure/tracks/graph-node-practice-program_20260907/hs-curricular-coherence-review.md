@@ -12,7 +12,7 @@ A student can complete the square correctly and still omit the imaginary unit. T
 
 The [student practice guide](#student-practice-for-every-prerequisite-on-21-december) and [IM3 checks](#im3-module-5-on-22-december) cover 92 prerequisite links within courses and 38 that start in a prior course. The [inverse check](#im3-inverse-functions-on-21-december) uses the new IM2 composition placement. The [IM1 proof revision](#im1-proof-lessons-and-period-counts-on-20-december) supplies missing givens. Use the [teacher guide](#teacher-guide-to-the-38-cross-course-prerequisites) to distinguish checks from approved requirements. The student checks do not change graph status.
 
-The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `5e374b3` has 991 skills, 1,181 skill placements and 3,613 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
+The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `95a4aaf` has 996 skills, 1,192 skill placements and 3,618 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
 ### January 1 readiness on 22 December
 
@@ -43,6 +43,23 @@ Use the [combined objective worksheets](#independent-work-for-combined-objective
 4. Confirm the current NWEA MAP Growth test names against the [spring 2025–26 school fields](#school-map-growth-results-on-22-december). Match each test with earlier independent work. Review area ranges separately. A school correlation still needs dated evidence and matched point scores.
 
 **Grading in January.** The server scores supported answers. Teachers use rubrics for work that requires judgment. The [artificial intelligence (AI) grading plan](../../archive/openrouter-sdk-ai-layer_20261114/spec.md#follow-up-work) requires a later evaluation with real work that teachers have scored. No AI score changes student mastery in these four courses.
+
+### IM3 Module 7 on 22 December
+
+In the [teacher report](../../../outputs/hs-curriculum-review.html), open **Student progress**. Select **Review IM3 work**. Check the missed field in the latest attempt. Ask the student to complete the suggested check. After help, use a new problem to confirm the method.
+
+| Lesson | Check after a missed step | Evidence limit |
+|---|---|---|
+| 7.1 | Check [original exclusions](../../../outputs/hs-curriculum-review.html#prerequisites-992) before cancellation. In Exercise 23, check when the divisor is zero or undefined. | A positive radius is a physical condition. Check the meaning of the radius separately. |
+| 7.2 | Ask for a common denominator and the sign of each term after subtraction. Use [both operations](../../../outputs/hs-curriculum-review.html#prerequisites-813). | Example 2 asks for subtraction. Example 3 asks for addition. Keep both holds. |
+| 7.3 | Ask the student to make a table on both sides of the asymptote. Check the number of points and the allowed inputs in context. | Keep Example 1 on hold. It checks excluded values alone. |
+| 7.4 | Ask which denominator factors remain. Check [vertical asymptotes](../../../outputs/hs-curriculum-review.html#shared-881) separately from [hole coordinates](../../../outputs/hs-curriculum-review.html#prerequisites-993). | Example 5 identifies both holes. Keep the classification withdrawal. For a slant asymptote, check the long division steps. |
+| 7.5 | Check the constant for [direct](../../../outputs/hs-curriculum-review.html#prerequisites-994), [joint](../../../outputs/hs-curriculum-review.html#prerequisites-995) and [inverse](../../../outputs/hs-curriculum-review.html#prerequisites-972) variation. Then check [combined variation](../../../outputs/hs-curriculum-review.html#prerequisites-996). | Example 4 uses direct and inverse factors. Example 5 uses joint and inverse factors. Keep all five holds. |
+| 7.6 | Check the [equation](../../../outputs/hs-curriculum-review.html#prerequisites-822) in its original form. Check the [sign intervals](../../../outputs/hs-curriculum-review.html#shared-880) in Exercise 24. | Use Exercise 40 to check graphical solutions. Require algebraic and graphical work for both equations and inequalities for M07-O08. |
+
+**Credit.** The [32 examples](./im3-independent-mastery-audit.md#module-7-review-on-22-december) retain 23 assignments, eight holds and one withdrawal. The candidate adds five skills and twelve optional checks. Recheck sign intervals in AP Precalculus Topic 1.8. Check for a remaining denominator factor in Topic 1.9. The 130 prerequisites stay the same. Tests with full and empty evidence preserved readiness and inferred credit for all 991 earlier skills.
+
+**Local verification.** A signed-in demo student used the wrong variable in 7.6-1 and an equality in 7.6-2. The server gave 6 of 7 and 5 of 6. The teacher export identified both missed fields. The report opened skill 992 at widths of 390 and 1,280 pixels. Corrected exclusions earned 7 of 7 and 6 of 6. The grader accepts the tested forms of `≠`, `!=` and `∉`. Review other valid forms manually. All 69 graph tests and all 104 teacher report tests passed. The IM3 suite passed 8,430 tests and skipped five. The school deployment still needs verification.
 
 ### IM3 Module 6 on 22 December
 
@@ -299,16 +316,16 @@ All 95 [teacher report tests](./hs-report.test.mjs) passed. They included the re
 
 **Example.** For F-IF.B.4, compare IM1 Lesson 3.5 with IM2 Lesson 8.2. IM1 links [skill 39](../../../outputs/hs-curriculum-review.html#shared-39) directly to the standard. In IM2, this skill covers only part of the standard. Check the intervals of increase, decrease and constant value. Check line symmetry separately. Missing evidence gives no reason to repeat a course.
 
-**Coverage.** Each row counts distinct skills with a standard link in that course. A shared skill occurs in two courses. Of the 81 shared skills, 20 have a direct lesson placement in both courses. A placement identifies curriculum coverage. It gives no student credit.
+**Coverage.** Each row counts distinct skills with a standard link in that course. A shared skill occurs in two courses. Of the 83 shared skills, 20 have a direct lesson placement in both courses. A placement identifies curriculum coverage. It gives no student credit.
 
 | Course | Skills with a standard link | Entry worksheet available | Skill reference only |
 |---|---:|---:|---:|
 | IM1 | 500 | 130 | 370 |
 | IM2 | 245 | 76 | 169 |
-| IM3 | 189 | 110 | 79 |
+| IM3 | 196 | 122 | 74 |
 | AP Precalculus | 103 | 83 | 20 |
 
-The entry view links to worksheets for 318 distinct skills. It adds no decisions to the student record or to the MAP Growth comparison. A teacher must check independent work.
+The entry view links to worksheets for 328 distinct skills. It adds no decisions to the student record or to the MAP Growth comparison. A teacher must check independent work.
 
 **Check the dates**
 
@@ -1255,7 +1272,7 @@ The full IM3 run passed 8,222 tests in 669 files. Two algebraic equivalence test
 
 ### Shared skills on 22 December
 
-Use **Shared skills** in the [teacher report](../../../outputs/hs-curriculum-review.html#shared-39) to check work across courses. The candidate has 81 skills that appear in two courses. Only 20 have a direct placement in both courses. At least one course has a more limited role for each of the other 61 skills. A placement describes the curriculum. Check the actual work before you recommend acceleration.
+Use **Shared skills** in the [teacher report](../../../outputs/hs-curriculum-review.html#shared-39) to check work across courses. The candidate has 83 skills that appear in two courses. Only 20 have a direct placement in both courses. At least one course has a more limited role for each of the other 63 skills. A placement describes the curriculum. Check the actual work before you recommend acceleration.
 
 | Courses | Shared skills |
 |---|---:|
@@ -1264,7 +1281,7 @@ Use **Shared skills** in the [teacher report](../../../outputs/hs-curriculum-rev
 | Integrated Math 1 and AP Precalculus | 2 |
 | Integrated Math 2 and Integrated Math 3 | 20 |
 | Integrated Math 2 and AP Precalculus | 1 |
-| Integrated Math 3 and AP Precalculus | 19 |
+| Integrated Math 3 and AP Precalculus | 21 |
 
 1. Verify the student and the class. Use the [course comparison](#common-core-decisions-across-courses-on-21-december) to check the latest decision for the standard. A later developing result after mastery requires a review of the missed step. A dated unknown result means the teacher lacks evidence. A gap means there was no new decision in the period.
 2. Inspect the original work. Select **Check this skill across courses** when the work involves that operation. You can also select a target under **Shared skills** without a previous result. Read the lesson roles before using evidence. A student can use a method as one step without demonstrating the full skill.
@@ -1273,7 +1290,7 @@ Use **Shared skills** in the [teacher report](../../../outputs/hs-curriculum-rev
 
 **Example.** In [skill 39](../../../outputs/hs-curriculum-review.html#shared-39), Integrated Math 1 Lesson 3.5 covers symmetry and intervals of change. Integrated Math 2 Lesson 8.2 uses part of this skill. Ask the student to identify the line of symmetry and justify the intervals separately. Correct intervals alone cannot confirm symmetry.
 
-**Coverage.** The 182 placements include 83 direct placements, 48 partial operations and 40 supporting steps. The other 11 cover reverse operations, another method or missing objective references. The 81 shared skills have 243 distinct questions with teacher keys.
+**Coverage.** The 186 placements include 84 direct placements, 50 partial operations and 41 supporting steps. The other 11 cover reverse operations, another method or missing objective references. The 83 shared skills have 249 distinct questions with teacher keys.
 
 **Local verification.** The tests initially found no shared worksheets and no link from Integrated Math 3 errors or AP teacher recommendations. They also detected the first course name on a shared worksheet. The corrected report passed all 60 [tests](./hs-report.test.mjs). All 231 shared student copies printed on one A4 page each. They omitted the teacher key and diagnostic advice. The checks covered all 77 lesson histories, 378 Integrated Math 1 and 2 question choices, 201 Integrated Math 3 assignments and 57 AP recommendation paths.
 
