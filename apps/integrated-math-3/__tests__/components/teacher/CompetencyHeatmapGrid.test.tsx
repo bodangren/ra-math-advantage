@@ -1,5 +1,6 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
+import CompetencyHeatmapClient from "@/app/teacher/competency/CompetencyHeatmapClient";
 import { CompetencyHeatmapGrid } from "@/components/teacher/CompetencyHeatmapGrid";
 import type {
   CompetencyHeatmapRow,
@@ -80,8 +81,24 @@ const createMockHeatmapData = (
 });
 
 describe("CompetencyHeatmapGrid", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
+  it("opens the selected student and standard for both recorded scores and missing data", () => {
+    render(<CompetencyHeatmapClient heatmapData={createMockHeatmapData()} />);
+    expect(screen.getByRole("link", { name: "Teacher Dashboard" })).toHaveAttribute(
+      "href",
+      "/teacher/dashboard",
+    );
+    expect(screen.getByRole("link", { name: "Alice Johnson, A-SSE.2, 95%" })).toHaveAttribute(
+      "href",
+      "/teacher/students/s1/competency#standard-std1",
+    );
+    expect(screen.getByRole("link", { name: "Bob Smith, A-APR.1, no score" })).toHaveAttribute(
+      "href",
+      "/teacher/students/s2/competency#standard-std2",
+    );
+    expect(screen.getByRole("link", { name: /Bob Smith @bob/ })).toHaveAttribute(
+      "href",
+      "/teacher/students/s2/competency",
+    );
   });
 
   describe("Rendering", () => {
@@ -134,34 +151,25 @@ describe("CompetencyHeatmapGrid", () => {
   });
 
   describe("Interactions", () => {
-    it("calls onStudentClick when student name is clicked", () => {
-      const data = createMockHeatmapData();
-      const handleStudentClick = vi.fn();
-      render(
-        <CompetencyHeatmapGrid
-          rows={data.rows}
-          standards={data.standards}
-          onStudentClick={handleStudentClick}
-        />,
+    it("links each name to the student report", () => {
+      render(<CompetencyHeatmapGrid {...createMockHeatmapData()} />);
+      expect(screen.getByRole("link", { name: /Alice Johnson @alice/ })).toHaveAttribute(
+        "href",
+        "/teacher/students/s1/competency",
       );
-
-      fireEvent.click(screen.getByText("Alice Johnson"));
-      expect(handleStudentClick).toHaveBeenCalledWith("s1");
     });
 
-    it("calls onCellClick when cell is clicked", () => {
-      const data = createMockHeatmapData();
-      const handleCellClick = vi.fn();
-      render(
-        <CompetencyHeatmapGrid
-          rows={data.rows}
-          standards={data.standards}
-          onCellClick={handleCellClick}
-        />,
+    it("keeps the student and standard together after sorting", () => {
+      render(<CompetencyHeatmapGrid {...createMockHeatmapData()} />);
+      fireEvent.click(screen.getByRole("button", { name: /sort by student name/i }));
+      expect(screen.getByText("45%").closest("a")).toHaveAttribute(
+        "href",
+        "/teacher/students/s2/competency#standard-std1",
       );
-
-      fireEvent.click(screen.getByText("95%"));
-      expect(handleCellClick).toHaveBeenCalledWith("s1", "std1");
+      expect(screen.getByText("70%").closest("a")).toHaveAttribute(
+        "href",
+        "/teacher/students/s1/competency#standard-std2",
+      );
     });
   });
 

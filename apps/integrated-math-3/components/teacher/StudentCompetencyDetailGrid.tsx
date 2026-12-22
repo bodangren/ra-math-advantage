@@ -81,7 +81,12 @@ export function StudentCompetencyDetailGrid({ detail }: StudentCompetencyDetailG
 
             <tbody className="divide-y divide-border">
               {competencies.map((comp) => (
-                <tr key={comp.standardId} className="hover:bg-muted/10 transition-colors">
+                <tr
+                  key={comp.standardId}
+                  id={`standard-${comp.standardId}`}
+                  tabIndex={-1}
+                  className="scroll-mt-24 target:outline-2 target:outline-primary target:-outline-offset-2 hover:bg-muted/10 transition-colors"
+                >
                   <td className="px-4 py-2 font-medium">
                     <div>{comp.standardCode}</div>
                     {comp.category && (

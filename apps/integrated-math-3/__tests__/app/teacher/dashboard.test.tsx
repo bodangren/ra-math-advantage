@@ -62,6 +62,10 @@ describe("TeacherDashboardPage", () => {
     const jsx = await TeacherDashboard();
     render(jsx);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/dashboard/i);
+    expect(screen.getByRole("link", { name: "Scores by standard" })).toHaveAttribute(
+      "href",
+      "/teacher/competency",
+    );
   });
 
   it("renders student list with names", async () => {

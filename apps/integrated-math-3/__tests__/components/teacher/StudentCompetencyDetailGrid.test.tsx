@@ -64,6 +64,11 @@ describe("StudentCompetencyDetailGrid", () => {
       render(<StudentCompetencyDetailGrid detail={detail} />);
 
       expect(screen.getByText("A-SSE.2")).toBeInTheDocument();
+      for (const item of detail.competencies) {
+        const row = screen.getByText(item.standardCode).closest("tr");
+        expect(row).toHaveAttribute("id", "standard-" + item.standardId);
+        expect(row).toHaveAttribute("tabindex", "-1");
+      }
       expect(screen.getByText("Use structure of expressions")).toBeInTheDocument();
       expect(screen.getByText("A-APR.1")).toBeInTheDocument();
       expect(screen.getByText("F-IF.7")).toBeInTheDocument();

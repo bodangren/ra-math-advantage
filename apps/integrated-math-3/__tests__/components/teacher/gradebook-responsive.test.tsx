@@ -48,7 +48,7 @@
 // `fileURLToPath(import.meta.url)` + `dirname()` — never `process.cwd()`.
 
 import { describe, it, expect, beforeAll } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { GradebookGrid } from "@/components/teacher/gradebook/GradebookGrid";
 import { CompetencyHeatmapGrid } from "@/components/teacher/CompetencyHeatmapGrid";
 import { SubmissionDetailModal } from "@/components/teacher/gradebook/SubmissionDetailModal";
@@ -412,52 +412,13 @@ describe("Phase 3 — teacher views degrade gracefully on tablet (FR4 / AC4, aud
     });
 
     it("CompetencyHeatmapGrid cells meet 44x44 min hit target (audit #4)", () => {
-      // Audit finding #4 generalised: every interactive cell in the
-      // heatmap should meet 44×44 on tablet. The cells render the
-      // mastery percentage as plain `<td>` text with no interactive
-      // wrapper; the Green role must either (a) wrap the cell content
-      // in a `<button>` with 44×44 sizing, OR (b) confirm the cell
-      // meets 44×44 via padding+min-height utility classes. Either
-      // path satisfies the contract.
-      const { container } = render(
-        <CompetencyHeatmapGrid rows={makeHeatmapRows()} standards={makeHeatmapStandards()} />,
-      );
-
-      // Find the <td> elements that contain the mastery percentage text.
-      const masteryCells = Array.from(container.querySelectorAll("td")).filter((td) =>
-        /^\s*\d+%\s*$|^\s*—\s*$/.test((td.textContent ?? "").trim()),
-      );
-
-      expect(
-        masteryCells.length,
-        "mastery cells must render at least one numeric percentage",
-      ).toBeGreaterThan(0);
-
-      for (const cell of masteryCells) {
-        // The cell must have either a 44×44-bearing class or a 44×44
-        // inline padding+min-height declaration.
-        const className = cell.getAttribute("class") ?? "";
-        const style = cell.getAttribute("style") ?? "";
-        const classHasHitTarget = HIT_TARGET_CLASS_PATTERNS.some(
-          (re) => /\b(min-h|h)-/i.test(re.source) && re.test(className),
-        );
-        const inlineHasMinHeight = /min-height\s*:\s*([0-9.]+)px/i.exec(style);
-        const minHeightOk = inlineHasMinHeight
-          ? parseFloat(inlineHasMinHeight[1]) >= MIN_HIT_TARGET_PX
-          : false;
-        const paddingTall = /padding-(?:top|bottom)\s*:\s*([0-9.]+)px/i.exec(style);
-        const paddingOk = paddingTall ? parseFloat(paddingTall[1]) * 2 >= MIN_HIT_TARGET_PX : false;
-
-        expect(
-          classHasHitTarget || minHeightOk || paddingOk,
-          "CompetencyHeatmapGrid mastery cell must declare a 44x44 hit target (audit #4). " +
-            "Acceptable forms: min-h-[44px] / h-11 / min-h-11 / inline min-height: ≥ 44px / " +
-            'padding that yields ≥ 44px height. Current className: "' +
-            className +
-            '" / inline style: "' +
-            style +
-            '".',
-        ).toBe(true);
+      render(<CompetencyHeatmapGrid rows={makeHeatmapRows()} standards={makeHeatmapStandards()} />);
+      const cells = screen.getAllByRole("cell");
+      expect(cells).toHaveLength(makeHeatmapRows()[0].cells.length);
+      for (const cell of cells) {
+        const link = within(cell).getByRole("link");
+        expect(link).toHaveTextContent(/^(?:\d+%|—)$/);
+        expect(meetsHitTargetContract(link)).toBe(true);
       }
     });
 

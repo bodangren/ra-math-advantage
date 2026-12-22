@@ -1,5 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { SEL } from "./selectors";
 
 /**
  * WCAG 2.1 AA Accessibility Audit — Phase 1 Baseline
@@ -7,7 +8,7 @@ import AxeBuilder from "@axe-core/playwright";
  * Runs axe-core against key routes and logs all violations by severity.
  * Tests FAIL if any critical or serious violations are found.
  *
- * Authenticated routes use a stored auth state (see auth.setup.ts).
+ * The signed-in checks use the login form and verify the destination before each scan.
  */
 
 // ── Types ──────────────────────────────────────────────────────────────────────
@@ -115,183 +116,148 @@ async function runAxeAudit(page: Page, route: string) {
 
 test.describe("Accessibility Audit — Unauthenticated Routes", () => {
   test("/auth/login — zero critical/serious violations", async ({ page }) => {
-    await page.goto("/auth/login");
-    await page.waitForLoadState("networkidle");
-
-    const { violations, criticalOrSerious } = await runAxeAudit(page, "/auth/login");
-
-    expect(
-      criticalOrSerious,
-      `${criticalOrSerious.length} critical/serious a11y violations on /auth/login`,
-    ).toHaveLength(0);
-
-    // Store full results as test attachment for the audit report
-    expect.soft(violations).toEqual(expect.arrayContaining([]));
+    await openPage(page, "/auth/login", "Sign In");
+    await checkPage(page);
   });
 
   test("/auth/forgot-password — zero critical/serious violations", async ({ page }) => {
-    await page.goto("/auth/forgot-password");
-    await page.waitForLoadState("networkidle");
-
-    const { criticalOrSerious } = await runAxeAudit(page, "/auth/forgot-password");
-
-    expect(
-      criticalOrSerious,
-      `${criticalOrSerious.length} critical/serious a11y violations on /auth/forgot-password`,
-    ).toHaveLength(0);
+    await openPage(page, "/auth/forgot-password", "Forgot Password?");
+    await checkPage(page);
   });
 
   test("/ — landing page zero critical/serious violations", async ({ page }) => {
-    await page.goto("/");
-    await page.waitForLoadState("networkidle");
-
-    const { criticalOrSerious } = await runAxeAudit(page, "/");
-
-    expect(
-      criticalOrSerious,
-      `${criticalOrSerious.length} critical/serious a11y violations on /`,
-    ).toHaveLength(0);
+    await openPage(page, "/");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("IM3");
+    await checkPage(page);
   });
 });
 
-// ── Authenticated Student Routes ───────────────────────────────────────────────
+async function openPage(page: Page, path: string, heading?: string) {
+  const response = await page.goto(path);
+  expect(response?.ok(), path).toBe(true);
+  await page.waitForLoadState("networkidle");
+  await expect(page).toHaveURL((url) => url.pathname === path);
+  if (heading) {
+    await expect(page.getByRole("heading", { level: 1, name: heading, exact: true })).toBeVisible();
+  }
+}
+
+async function signIn(page: Page, role: "student" | "teacher") {
+  const prefix = `TEST_${role.toUpperCase()}`;
+  const username = process.env[`${prefix}_USERNAME`];
+  const password = process.env[`${prefix}_PASSWORD`];
+  if (!username || !password) {
+    test.skip(true, `Set the ${role} test account variables.`);
+    return;
+  }
+  await openPage(page, "/auth/login", "Sign In");
+  await page.getByTestId(SEL.loginUsername).fill(username);
+  await page.getByTestId(SEL.loginPassword).fill(password);
+  await page.getByTestId(SEL.loginSubmit).click();
+  await expect(page).toHaveURL((url) => url.pathname === `/${role}/dashboard`, { timeout: 15000 });
+  const heading = role === "student" ? "Dashboard" : "Teacher Dashboard";
+  await expect(page.getByRole("heading", { level: 1, name: heading, exact: true })).toBeVisible();
+}
+
+async function checkPage(page: Page) {
+  const path = new URL(page.url()).pathname;
+  const { criticalOrSerious } = await runAxeAudit(page, path);
+  expect(criticalOrSerious, `Critical or serious accessibility issues on ${path}`).toHaveLength(0);
+}
 
 test.describe("Accessibility Audit — Student Routes", () => {
-  // NOTE: These tests require authentication. Set up credentials in .env.local:
-  //   TEST_STUDENT_USERNAME=<username>
-  //   TEST_STUDENT_PASSWORD=<password>
-  //
-  // The tests will log in via the UI before scanning.
+  let page: Page;
+  test.beforeAll(async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ baseURL });
+    page = await context.newPage();
+    await signIn(page, "student");
+  });
+  test.afterAll(async () => page?.context().close());
 
-  test.beforeEach(async ({ page }) => {
-    const username = process.env.TEST_STUDENT_USERNAME;
-    const password = process.env.TEST_STUDENT_PASSWORD;
-
-    if (!username || !password) {
-      test.skip(true, "TEST_STUDENT_USERNAME / TEST_STUDENT_PASSWORD not set");
-    }
-
-    await page.goto("/auth/login");
-    await page.waitForLoadState("networkidle");
-    await page.fill("#username", username!);
-    await page.fill("#password", password!);
-    await page.click('button[type="submit"]');
-    await page.waitForURL("**/student/**", { timeout: 15000 });
+  test("/student/dashboard — zero critical/serious violations", async () => {
+    await openPage(page, "/student/dashboard", "Dashboard");
+    await expect(page.getByTestId(SEL.studentDashboardLessonList)).toBeVisible();
+    await checkPage(page);
   });
 
-  test("/student/dashboard — zero critical/serious violations", async ({ page }) => {
-    await page.goto("/student/dashboard");
-    await page.waitForLoadState("networkidle");
-
-    const { criticalOrSerious } = await runAxeAudit(page, "/student/dashboard");
-
-    expect(
-      criticalOrSerious,
-      `${criticalOrSerious.length} critical/serious a11y violations on /student/dashboard`,
-    ).toHaveLength(0);
+  test("/student/practice — zero critical/serious violations", async () => {
+    await openPage(page, "/student/practice");
+    const card = page.getByRole("progressbar", { name: /^Card \d+ of \d+$/ });
+    const empty = page.getByText("No practice due today. Come back tomorrow!", { exact: true });
+    const complete = page.getByRole("heading", { name: "Session complete", exact: true });
+    await expect(card.or(empty).or(complete)).toBeVisible();
+    await checkPage(page);
   });
 
-  test("/student/practice — zero critical/serious violations", async ({ page }) => {
-    await page.goto("/student/practice");
-    await page.waitForLoadState("networkidle");
-
-    const { criticalOrSerious } = await runAxeAudit(page, "/student/practice");
-
-    expect(
-      criticalOrSerious,
-      `${criticalOrSerious.length} critical/serious a11y violations on /student/practice`,
-    ).toHaveLength(0);
+  test("/student/study — zero critical/serious violations", async () => {
+    await openPage(page, "/student/study", "Study Hub");
+    await checkPage(page);
   });
 
-  test("/student/study — zero critical/serious violations", async ({ page }) => {
-    await page.goto("/student/study");
-    await page.waitForLoadState("networkidle");
-
-    const { criticalOrSerious } = await runAxeAudit(page, "/student/study");
-
-    expect(
-      criticalOrSerious,
-      `${criticalOrSerious.length} critical/serious a11y violations on /student/study`,
-    ).toHaveLength(0);
-  });
-
-  test("/student/lesson/[slug] — zero critical/serious violations", async ({ page }) => {
-    // Navigate to dashboard first to find an available lesson link
-    await page.goto("/student/dashboard");
-    await page.waitForLoadState("networkidle");
-
-    const lessonLink = page.locator('a[href*="/student/lesson/"]').first();
-    const hasLesson = await lessonLink.isVisible().catch(() => false);
-
-    if (!hasLesson) {
-      test.skip(true, "No lesson links found on dashboard");
-    }
-
-    const href = await lessonLink.getAttribute("href");
-    await page.goto(href!);
-    await page.waitForLoadState("networkidle");
-
-    const { criticalOrSerious } = await runAxeAudit(page, `/student/lesson/[slug]`);
-
-    expect(
-      criticalOrSerious,
-      `${criticalOrSerious.length} critical/serious a11y violations on /student/lesson/[slug]`,
-    ).toHaveLength(0);
+  test("/student/lesson/[slug] — zero critical/serious violations", async () => {
+    await openPage(page, "/student/dashboard", "Dashboard");
+    const lesson = page
+      .getByTestId(SEL.studentDashboardLessonList)
+      .locator('a[href^="/student/lesson/"]')
+      .first();
+    await expect(lesson).toBeVisible();
+    const href = await lesson.getAttribute("href");
+    if (!href) throw new Error("Missing lesson path");
+    await openPage(page, href);
+    await expect(page.locator("#lesson-work")).toBeVisible();
+    await expect(page.getByRole("main")).toHaveCount(1);
+    await checkPage(page);
   });
 });
 
-// ── Authenticated Teacher Routes ───────────────────────────────────────────────
-
 test.describe("Accessibility Audit — Teacher Routes", () => {
-  test.beforeEach(async ({ page }) => {
-    const username = process.env.TEST_TEACHER_USERNAME;
-    const password = process.env.TEST_TEACHER_PASSWORD;
+  let page: Page;
+  test.beforeAll(async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ baseURL });
+    page = await context.newPage();
+    await signIn(page, "teacher");
+  });
+  test.afterAll(async () => page?.context().close());
 
-    if (!username || !password) {
-      test.skip(true, "TEST_TEACHER_USERNAME / TEST_TEACHER_PASSWORD not set");
-    }
-
-    await page.goto("/auth/login");
-    await page.waitForLoadState("networkidle");
-    await page.fill("#username", username!);
-    await page.fill("#password", password!);
-    await page.click('button[type="submit"]');
-    await page.waitForURL("**/teacher/**", { timeout: 15000 });
+  test("/teacher/dashboard — zero critical/serious violations", async () => {
+    await openPage(page, "/teacher/dashboard", "Teacher Dashboard");
+    await checkPage(page);
   });
 
-  test("/teacher/dashboard — zero critical/serious violations", async ({ page }) => {
-    await page.goto("/teacher/dashboard");
-    await page.waitForLoadState("networkidle");
-
-    const { criticalOrSerious } = await runAxeAudit(page, "/teacher/dashboard");
-
-    expect(
-      criticalOrSerious,
-      `${criticalOrSerious.length} critical/serious a11y violations on /teacher/dashboard`,
-    ).toHaveLength(0);
+  test("/teacher/competency — zero critical/serious violations", async () => {
+    await openPage(page, "/teacher/dashboard", "Teacher Dashboard");
+    await page.getByRole("link", { name: "Scores by standard" }).click();
+    await expect(page).toHaveURL((url) => url.pathname === "/teacher/competency");
+    await expect(page.getByRole("heading", { level: 1, name: "Competency Heatmap" })).toBeVisible();
+    await expect(page.getByRole("table", { name: /recorded scores by standard/i })).toBeVisible();
+    await checkPage(page);
   });
 
-  test("/teacher/competency — zero critical/serious violations", async ({ page }) => {
-    await page.goto("/teacher/competency");
-    await page.waitForLoadState("networkidle");
-
-    const { criticalOrSerious } = await runAxeAudit(page, "/teacher/competency");
-
-    expect(
-      criticalOrSerious,
-      `${criticalOrSerious.length} critical/serious a11y violations on /teacher/competency`,
-    ).toHaveLength(0);
+  test("/teacher/gradebook — zero critical/serious violations", async () => {
+    await openPage(page, "/teacher/gradebook", "Gradebook");
+    await expect(page.locator('tbody a[href*="reviewLesson="]').first()).toBeVisible();
+    await checkPage(page);
   });
 
-  test("/teacher/gradebook — zero critical/serious violations", async ({ page }) => {
-    await page.goto("/teacher/gradebook");
-    await page.waitForLoadState("networkidle");
-
-    const { criticalOrSerious } = await runAxeAudit(page, "/teacher/gradebook");
-
-    expect(
-      criticalOrSerious,
-      `${criticalOrSerious.length} critical/serious a11y violations on /teacher/gradebook`,
-    ).toHaveLength(0);
+  test("the keyboard opens the selected student's standard", async () => {
+    await openPage(page, "/teacher/competency", "Competency Heatmap");
+    const table = page.getByRole("table", { name: /recorded scores by standard/i });
+    const row = table.locator("tbody tr").first();
+    const student = await row.getByRole("rowheader").innerText();
+    const heading = await table.getByRole("columnheader").nth(2).innerText();
+    const code = heading.split("\n")[0];
+    const link = row.getByRole("cell").nth(1).getByRole("link");
+    await link.focus();
+    await link.press("Enter");
+    await expect(page).toHaveURL(
+      (url) => url.pathname.endsWith("/competency") && url.hash.startsWith("#standard-"),
+    );
+    const detail = page.getByRole("table", { name: "Student competency detail" });
+    const target = detail.locator("tr:target");
+    await expect(target.getByRole("cell").first()).toContainText(code);
+    await expect(target).toBeInViewport();
+    await expect(page.getByRole("heading", { level: 2 }).first()).toContainText(
+      student.split("\n")[0],
+    );
   });
 });

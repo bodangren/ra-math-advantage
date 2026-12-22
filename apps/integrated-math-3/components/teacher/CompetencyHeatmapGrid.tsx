@@ -10,8 +10,6 @@ import {
 interface CompetencyHeatmapGridProps {
   rows: CompetencyHeatmapRow[];
   standards: CompetencyStandard[];
-  onStudentClick?: (studentId: string) => void;
-  onCellClick?: (studentId: string, standardId: string) => void;
 }
 
 /**
@@ -32,12 +30,7 @@ function sortRowsByName(rows: CompetencyHeatmapRow[]): CompetencyHeatmapRow[] {
  * @param {CompetencyHeatmapGridProps} props - Competency heatmap grid configuration.
  * @returns {JSX.Element} A styled heatmap grid.
  */
-export function CompetencyHeatmapGrid({
-  rows,
-  standards,
-  onStudentClick,
-  onCellClick,
-}: CompetencyHeatmapGridProps) {
+export function CompetencyHeatmapGrid({ rows, standards }: CompetencyHeatmapGridProps) {
   const [sortDir, setSortDir] = useState<"asc" | "desc">("asc");
 
   if (rows.length === 0 || standards.length === 0) {
@@ -97,7 +90,7 @@ export function CompetencyHeatmapGrid({
                 <div className="space-y-0.5">
                   <div className="font-semibold">{standard.code}</div>
                   {standard.category && (
-                    <div className="text-[10px] font-normal opacity-80">{standard.category}</div>
+                    <div className="text-xs font-normal">{standard.category}</div>
                   )}
                 </div>
               </th>
@@ -112,34 +105,32 @@ export function CompetencyHeatmapGrid({
                 scope="row"
                 className="text-left px-4 py-2 font-medium text-foreground sticky left-0 bg-card"
               >
-                {onStudentClick ? (
-                  <button
-                    type="button"
-                    onClick={() => onStudentClick(row.studentId)}
-                    className="hover:text-primary transition-colors text-left w-full"
-                  >
-                    <div>{row.displayName}</div>
-                    <div className="text-xs text-muted-foreground font-normal">@{row.username}</div>
-                  </button>
-                ) : (
-                  <div>
-                    <div>{row.displayName}</div>
-                    <div className="text-xs text-muted-foreground font-normal">@{row.username}</div>
-                  </div>
-                )}
+                <a
+                  href={`/teacher/students/${row.studentId}/competency`}
+                  className="flex min-h-[44px] flex-col justify-center hover:text-primary hover:underline transition-colors text-left w-full"
+                >
+                  <div>{row.displayName}</div>
+                  <div className="text-xs text-muted-foreground font-normal">@{row.username}</div>
+                </a>
               </th>
 
-              {row.cells.map((cell) => (
-                <td
-                  key={cell.standardId}
-                  className={`text-center px-2 py-2 font-medium tabular-nums min-h-[44px] ${cellBgClass(cell.color)} ${
-                    onCellClick ? "cursor-pointer hover:opacity-80" : ""
-                  }`}
-                  onClick={() => onCellClick?.(row.studentId, cell.standardId)}
-                >
-                  {cell.masteryLevel !== null ? `${cell.masteryLevel}%` : "—"}
-                </td>
-              ))}
+              {row.cells.map((cell) => {
+                const score = cell.masteryLevel === null ? "—" : `${cell.masteryLevel}%`;
+                return (
+                  <td
+                    key={cell.standardId}
+                    className={`text-center font-medium tabular-nums ${cellBgClass(cell.color)}`}
+                  >
+                    <a
+                      href={`/teacher/students/${row.studentId}/competency#standard-${cell.standardId}`}
+                      aria-label={`${row.displayName}, ${cell.standardCode}, ${cell.masteryLevel === null ? "no score" : score}`}
+                      className="flex items-center justify-center w-full min-w-[44px] min-h-[44px] px-2 py-2 hover:underline focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                    >
+                      {score}
+                    </a>
+                  </td>
+                );
+              })}
             </tr>
           ))}
         </tbody>

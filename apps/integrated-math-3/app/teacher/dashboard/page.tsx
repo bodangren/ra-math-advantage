@@ -107,6 +107,12 @@ export default async function TeacherDashboardPage() {
           Gradebook
         </Link>
         <Link
+          href="/teacher/competency"
+          className="rounded-md border border-border px-4 py-2 text-sm font-medium text-foreground hover:bg-muted/40 transition-colors"
+        >
+          Scores by standard
+        </Link>
+        <Link
           href="/teacher/assessments"
           className="rounded-md border border-border px-4 py-2 text-sm font-medium text-foreground hover:bg-muted/40 transition-colors"
         >

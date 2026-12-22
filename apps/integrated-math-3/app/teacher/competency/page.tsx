@@ -20,7 +20,7 @@ export default async function TeacherCompetencyPage() {
     },
   );
 
-  if (!competencyHeatmap) redirect("/teacher");
+  if (!competencyHeatmap) redirect("/teacher/dashboard");
 
   const heatmapData = competencyHeatmap as CompetencyHeatmapResponse;
 
