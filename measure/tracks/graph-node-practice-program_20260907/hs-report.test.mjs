@@ -5730,12 +5730,16 @@ for (const [course, ids] of [
       1, 2, 5, 6, 8, 9, 11, 12, 13, 14, 18, 20, 21, 22, 23, 24, 26, 27, 28, 31, 33, 35, 36, 38, 41,
       43, 44, 45, 46, 48, 51, 52, 53, 54, 56, 58, 59, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71,
       72, 73, 74, 76, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 89, 90, 91, 92, 93, 94, 95, 96, 98,
-      99, 100, 101, 102, 103, 104, 105, 109, 110, 111, 112, 116, 118, 119, 121, 122, 124, 125, 126,
-      127, 128, 130, 131, 134, 136, 137, 138, 141, 142, 144, 145, 146, 147, 148, 149, 151, 152, 153,
-      154, 155, 158, 159, 160, 161, 162, 163, 165, 167, 169, 170, 171, 173, 174, 175, 176, 177, 178,
-      179, 180, 181, 183, 185, 186, 187, 188, 189, 190, 191, 193, 194, 195, 196, 197, 198, 199, 200,
-      201, 202, 204, 205, 206, 207, 208, 209, 212, 213, 214, 216, 217, 218, 219, 220, 222, 223, 451,
-      455, 457, 459, 504,
+      99, 100, 101, 102, 103, 104, 105, 109, 110, 111, 112, 115, 116, 118, 119, 121, 122, 124, 125,
+      126, 127, 128, 130, 131, 134, 136, 137, 138, 141, 142, 144, 145, 146, 147, 148, 149, 151, 152,
+      153, 154, 155, 158, 159, 160, 161, 162, 163, 165, 167, 169, 170, 171, 173, 174, 175, 176, 177,
+      178, 179, 180, 181, 183, 185, 186, 187, 188, 189, 190, 191, 193, 194, 195, 196, 197, 198, 199,
+      200, 201, 202, 204, 205, 206, 207, 208, 209, 212, 213, 214, 216, 217, 218, 219, 220, 222, 223,
+      228, 229, 231, 232, 233, 234, 235, 236, 238, 239, 240, 241, 242, 243, 244, 245, 248, 251, 252,
+      253, 254, 255, 258, 259, 260, 261, 262, 264, 267, 268, 269, 270, 273, 275, 276, 277, 278, 279,
+      280, 283, 288, 306, 312, 324, 357, 364, 377, 379, 399, 401, 402, 410, 414, 415, 416, 417, 418,
+      422, 425, 429, 431, 434, 435, 436, 440, 443, 445, 447, 448, 450, 451, 453, 454, 455, 456, 457,
+      459, 470, 474, 486, 489, 493, 504, 506, 508,
     ],
   ],
   [
@@ -5745,7 +5749,8 @@ for (const [course, ids] of [
       547, 548, 549, 550, 551, 553, 555, 556, 557, 558, 559, 560, 563, 565, 566, 567, 568, 569, 570,
       571, 572, 573, 574, 575, 576, 580, 581, 582, 583, 584, 585, 586, 587, 588, 590, 592, 593, 594,
       595, 596, 597, 598, 600, 601, 602, 603, 605, 606, 607, 608, 609, 610, 611, 612, 614, 616, 617,
-      618, 619, 948,
+      618, 619, 620, 621, 622, 623, 624, 625, 626, 629, 630, 632, 633, 634, 635, 643, 644, 646, 647,
+      670, 673, 680, 686, 693, 694, 696, 698, 699, 700, 722, 727, 729, 730, 732, 948, 949, 950, 951,
     ],
   ],
 ]) {
@@ -5782,13 +5787,20 @@ for (const [course, ids] of [
           await page.selectOption("#component", stage);
           const sheet = page.locator("#sheet");
           const prompt = await sheet.locator("article > p").first().innerText();
+          if (id === 632)
+            assert.match(await page.innerText("#targetName"), /P\(B \| A\) = P\(A ∩ B\) \/ P\(A\)/);
+          if ([416, 417, 635].includes(id)) {
+            assert.equal(await sheet.locator("table th[scope=col]").count(), 3);
+            assert.equal(await sheet.locator("table th[scope=row]").count(), 3);
+            assert.equal(await sheet.locator("table td").count(), 9);
+          }
           assert.ok(prompt.length > 24 && !questions.has(prompt), id + " " + prompt);
           assert.doesNotMatch(await sheet.innerText(), /Record skill evidence only/);
           questions.add(prompt);
           assert.equal(await sheet.locator(".key:visible").count(), 0);
           const graphic = [
             22, 28, 35, 41, 43, 82, 85, 96, 104, 121, 125, 131, 159, 183, 194, 202, 213, 214, 217,
-            451, 459,
+            451, 459, 231, 233, 234, 236, 262, 264, 377, 379, 425, 429, 453, 699,
           ].includes(id);
           assert.equal(
             await sheet.locator("svg[aria-label]").count(),
@@ -5898,7 +5910,7 @@ test("check the suspected operation and return to a fresh problem without transf
     await page.emulateMedia({ media: "screen" });
   }
 });
-test("give every suggested step in the new Module 6 sets an independent question", async (t) => {
+test("give each suggested step a separate question or an existing IM3 written check", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
   const page = await browser.newPage();
@@ -5906,19 +5918,59 @@ test("give every suggested step in the new Module 6 sets an independent question
   const result = await page.evaluate(() => {
     const found = [],
       missing = [];
-    for (const id of Object.keys(independentQuestions)) {
-      if (!/^IM[12]\.6\./.test(db.skills[id - 1]["First lesson"])) continue;
+    for (const id of [...Object.keys(independentQuestions), ...sharedIds]) {
       const node = document.createElement("div");
       node.innerHTML = conditionalAdvice(Number(id), true);
       for (const a of node.querySelectorAll("a")) {
         found.push(a.hash);
-        if (!/^#(entry|shared)-/.test(a.hash)) missing.push(a.hash);
+        if (/^#(entry|shared)-/.test(a.hash)) continue;
+        const code = a.closest(".advice").querySelector("[data-im3-written]");
+        if (
+          !code ||
+          a.hash !== "#skills-" + code.dataset.im3Written ||
+          !code.textContent.includes("IM3 teacher dashboard")
+        )
+          missing.push(a.hash);
       }
     }
     return { count: found.length, missing };
   });
   assert.deepEqual(result.missing, []);
-  assert.ok(result.count >= 119);
+  assert.ok(result.count >= 938);
+});
+
+test("distinguish reversing a condition from copying a probability and keep IM1 help separate", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 810 } });
+  const url = new URL("../../../outputs/hs-curriculum-review.html#entry-632", import.meta.url);
+  await page.goto(url.href);
+  const prompt = await page.innerText("#sheet article > p");
+  assert.match(prompt, /P\(fragile \| large\)/);
+  assert.match(await page.innerText("#targetName"), /P\(A\) > 0/);
+  const [large, fragile, both] = prompt.match(/0\.\d+/g).map(Number);
+  const correct = (both / large).toFixed(2),
+    reverse = (both / fragile).toFixed(2);
+  assert.equal(new Set([large, fragile, both, Number(correct), Number(reverse)]).size, 5);
+  await page.click("#showKey");
+  const key = await page.innerText("#sheet .key");
+  assert.ok(key.includes("= " + correct));
+  assert.ok(key.includes("= " + reverse));
+  await page.locator("#next details summary").click();
+  const [earlier] = await Promise.all([
+    page.waitForEvent("popup"),
+    page.locator('#next [data-from="410"] a').click(),
+  ]);
+  await earlier.waitForLoadState();
+  assert.equal(await earlier.inputValue("#target"), "410");
+  assert.match(await earlier.innerText("#sheet h2"), /IM1\.9\.7/);
+  assert.equal(await earlier.locator(".key:visible").count(), 0);
+  await earlier.close();
+  await page.click("#next [data-retry]");
+  assert.equal(await page.inputValue("#target"), "632");
+  assert.equal(await page.inputValue("#component"), "return");
+  assert.equal(await page.locator(".key:visible").count(), 0);
+  assert.notEqual(await page.innerText("#sheet article > p"), prompt);
 });
 
 test("report cross-course prerequisites by first lesson", async (t) => {

@@ -26018,7 +26018,7 @@
         {
           "Review row": "632",
           "First lesson": "IM2.7.7",
-          "Skill": "Calculate conditional probabilities using the definition $P(B | A) = \\frac{P(A \\cap B)}{P(A)}$.",
+          "Skill": "Calculate conditional probabilities using the definition P(B | A) = P(A ∩ B) / P(A) for P(A) > 0.",
           "Proposed decision": "Check method or prior skill",
           "Diagnostic check": "Write the intersection and the positive probability in the denominator.",
           "Reason or limit": "Reversing the condition can change the denominator.",
@@ -70099,6 +70099,9 @@
             (kind === "remove"
               ? ""
               : '<p class="small">Skill check · ' + esc(row["Diagnostic check"]) + "</p>") +
+            (worksheet && !entryWorksheet(from) && !sharedIds.includes(String(from))
+              ? im3WrittenCheck(from)
+              : "") +
             "</div>"
           );
         })
@@ -84483,6 +84486,49 @@
       ],
     };
     function picture(name) {
+      if (/^plane[ABC]$/.test(name)) {
+        const [a, b, c, d] = { planeA: "ABCD", planeB: "PQRS", planeC: "WXYZ" }[name];
+        const dots = [
+          [100, 91, a],
+          [170, 91, b],
+          [240, 91, c],
+          [name === "planeA" ? 205 : 126, name === "planeC" ? 128 : 48, d],
+        ];
+        const desc =
+          "One plane contains a line through " +
+          a +
+          ", " +
+          b +
+          " and " +
+          c +
+          ". Point " +
+          d +
+          " lies in the plane but off the line.";
+        return `<svg role="img" aria-label="${desc}" viewBox="0 0 360 184" width="360" style="height:auto">
+           <polygon points="68,15 346,15 292,170 14,170" fill="#e6f1ee" stroke="#145e58"/>
+           <path d="M53 91H307M63 86L53 91L63 96M297 86L307 91L297 96" fill="none" stroke="currentColor" stroke-width="2"/>
+           ${dots.map(([x, y, label]) => `<circle cx="${x}" cy="${y}" r="4" fill="#145e58"/><text x="${x + 6}" y="${y - 7}" fill="currentColor" font-size="15">${label}</text>`).join("")}</svg>`;
+      }
+      if (/^box37[79][ABC]$/.test(name)) {
+        const [step, lo, q1, median, q3, hi] = {
+          box377A: [2, 2, 4, 8, 14, 18],
+          box377B: [5, 5, 10, 12, 20, 35],
+          box377C: [5, 5, 15, 22.5, 35, 45],
+          box379A: [2, 2, 6, 8, 12, 18],
+          box379B: [5, 5, 15, 30, 35, 45],
+          box379C: [2, 6, 8, 10, 14, 24],
+        }[name];
+        const x = (v) => 24 + (26 * v) / step;
+        const desc = `Scale from 0 to ${12 * step} by ${step}. The whisker tips are at ${lo} and ${hi}. Box edges at ${q1} and ${q3}. The interior line is ${name === "box377C" ? "halfway between 20 and 25" : "at " + median}.`;
+        return `<svg role="img" aria-label="${desc}" viewBox="0 0 360 112" width="360" style="height:auto">
+          <path d="M24 78H336" stroke="currentColor"/>
+          ${Array.from({ length: 13 }, (_, i) => `<path d="M${x(i * step)} 73v10" stroke="currentColor"/><text x="${x(i * step)}" y="100" text-anchor="middle" fill="currentColor" font-size="12">${i * step}</text>`).join("")}
+          <g stroke="#145e58" stroke-width="2" fill="none">
+            <path d="M${x(lo)} 23v28M${x(hi)} 23v28M${x(lo)} 37H${x(hi)}"/>
+            <rect x="${x(q1)}" y="14" width="${x(q3) - x(q1)}" height="46" fill="#e6f1ee"/>
+            <path d="M${x(median)} 14v46" stroke-width="3"/>
+          </g></svg>`;
+      }
       if (/^measure[ABC]$/.test(name)) {
         const [vertices, dimension, diameter] = {
           measureA: [
@@ -84659,8 +84705,15 @@
           .join("");
         return `<svg role="img" aria-label="${descriptions.join(" ")}" viewBox="0 0 360 ${60 * lines.length}" width="360" style="height:auto">${rows}</svg>`;
       }
-      if (/^dots[ABC]$/.test(name)) {
-        const [a, b] = { dotsA: [-5, 3], dotsB: [-3, 9], dotsC: [-9, -1] }[name];
+      if (/^(dots|length)[ABC]$/.test(name)) {
+        const [a, b] = {
+          dotsA: [-5, 3],
+          dotsB: [-3, 9],
+          dotsC: [-9, -1],
+          lengthA: [-4, 5],
+          lengthB: [-8, -2],
+          lengthC: [2, 9],
+        }[name];
         const min = Math.min(0, a) - 1,
           max = Math.max(0, b) + 1;
         const x = (n) => 20 + (320 * (n - min)) / (max - min);
@@ -84673,22 +84726,44 @@
           <path d="M8 30H352" stroke="currentColor"/>${marks}<circle cx="${x(a)}" cy="30" r="5" fill="#145e58"/><circle cx="${x(b)}" cy="30" r="5" fill="#145e58"/>
         </svg>`;
       }
-      if (/^s413[abc]$/.test(name)) {
+      if (/^s(?:41[367]|635)[abc]$/.test(name)) {
         const [left, right, first, second] = {
+          s635a: ["Pass", "Fail", ["Day", 24, 6], ["Night", 16, 4]],
+          s635b: ["Bicycle", "Walk", ["East", 12, 18], ["West", 18, 12]],
+          s635c: ["Returned", "Kept", ["Small", 8, 32], ["Large", 12, 48]],
+          s416a: ["Red", "Blue", ["Small", 7, 11], ["Large", 13, 9]],
+          s416b: ["Sealed", "Open", ["Small", 14, 6], ["Large", 12, 8]],
+          s416c: ["On time", "Late", ["Road", 16, 9], ["Rail", 18, 7]],
+          s417a: ["A", "B", ["Light", 16, 8], ["Heavy", 5, 11]],
+          s417b: ["Black", "White", ["Metal", 14, 9], ["Wood", 17, 8]],
+          s417c: ["Early", "Late", ["Air", 13, 19], ["Sea", 9, 9]],
           s413a: ["Bus", "Walk", ["Grade 9", 12, 8], ["Grade 10", 3, 7]],
           s413b: ["Pass", "Fail", ["Tutored", 18, 6], ["Untutored", 12, 14]],
           s413c: ["Red", "Blue", ["Large", 4, 8], ["Small", 6, 2]],
         }[name];
+        const margins = !name.startsWith("s413");
+        const rows = [first, second];
+        if (margins) rows.push(["Total", first[1] + second[1], first[2] + second[2]]);
         return (
           '<table><tr><th>Group</th><th scope="col">' +
           left +
           '</th><th scope="col">' +
           right +
-          "</th></tr>" +
-          [first, second]
+          "</th>" +
+          (margins ? '<th scope="col">Total</th>' : "") +
+          "</tr>" +
+          rows
             .map(
               ([label, a, b]) =>
-                '<tr><th scope="row">' + label + "</th><td>" + a + "</td><td>" + b + "</td></tr>",
+                '<tr><th scope="row">' +
+                label +
+                "</th><td>" +
+                a +
+                "</td><td>" +
+                b +
+                "</td>" +
+                (margins ? "<td>" + (a + b) + "</td>" : "") +
+                "</tr>",
             )
             .join("") +
           "</table>"
@@ -84777,11 +84852,437 @@
       }
 
       if (
-        /^(?:s(?:37|39|230|284|850)[abc]|(?:peak|range|axes|linear|turn|money|branch|step|abs|read|trend|sketch|select|match|shade)[ABC]|verify49|verify129|verify265|verify640|verify704|verify741|verify862|axis37|entry704|entry49|entry129|entry265|entry640|entry741|entry862|c41|c49|r49|c121|r129|c230|r640|r741|c853|r866)$/.test(
+        /^(?:s(?:37|39|230|284|850)[abc]|(?:peak|range|axes|linear|turn|money|branch|step|abs|read|trend|sketch|select|match|shade|plot(?:231|233|234|236|262|264|453|699))[ABC]|verify49|verify129|verify265|verify640|verify704|verify741|verify862|axis37|entry704|entry49|entry129|entry265|entry640|entry741|entry862|c41|c49|r49|c121|r129|c230|r640|r741|c853|r866)$/.test(
           name,
         )
       ) {
         const figures = {
+          plot231A: {
+            bounds: [0, 6, 0, 6],
+            description:
+              "The solid line passes through (0, 0) and (6, 6). The dashed line passes through (0, 6) and (6, 0).",
+            lines: [
+              [
+                [0, 0],
+                [6, 6],
+              ],
+              [
+                [0, 6],
+                [6, 0],
+              ],
+            ],
+          },
+          plot231B: {
+            bounds: [0, 6, 0, 6],
+            description:
+              "The solid line passes through (0, 1) and (6, 4). The dashed line passes through (0, 3) and (6, 6).",
+            lines: [
+              [
+                [0, 1],
+                [6, 4],
+              ],
+              [
+                [0, 3],
+                [6, 6],
+              ],
+            ],
+          },
+          plot231C: {
+            bounds: [0, 6, 0, 6],
+            description: "The solid and dashed lines both pass through (0, 5) and (5, 0).",
+            lines: [
+              [
+                [0, 5],
+                [5, 0],
+              ],
+              [
+                [0, 5],
+                [5, 0],
+              ],
+            ],
+          },
+          plot233A: {
+            bounds: [0, 6, 0, 6],
+            description:
+              "Window from 0 to 6 on both axes. The solid line passes through (0, 0) and (6, 3). The dashed line passes through (0, 2) and (6, 4).",
+            lines: [
+              [
+                [0, 0],
+                [6, 3],
+              ],
+              [
+                [0, 2],
+                [6, 4],
+              ],
+            ],
+          },
+          plot233B: {
+            bounds: [0, 6, 0, 6],
+            description:
+              "Both axes run from 0 to 6. The solid line passes through (0, 3) and (6, 6). The dashed line passes through (0, 2) and (6, 4).",
+            lines: [
+              [
+                [0, 3],
+                [6, 6],
+              ],
+              [
+                [0, 2],
+                [6, 4],
+              ],
+            ],
+          },
+          plot233C: {
+            bounds: [0, 6, 0, 6],
+            description:
+              "The solid line passes through (0, 2) and (4, 6). The dashed line passes through (0, 4) and (3, 6). Both axes end at 6.",
+            lines: [
+              [
+                [0, 2],
+                [4, 6],
+              ],
+              [
+                [0, 4],
+                [3, 6],
+              ],
+            ],
+          },
+          plot234A: {
+            bounds: [0, 6, 0, 6],
+            description:
+              "Unit grid. The solid line goes through (0, 1) and (6, 4). The dashed line goes through (0, 5) and (5, 0).",
+            lines: [
+              [
+                [0, 1],
+                [6, 4],
+              ],
+              [
+                [0, 5],
+                [5, 0],
+              ],
+            ],
+          },
+          plot234B: {
+            bounds: [0, 6, 0, 6],
+            description:
+              "Unit grid from 0 to 6. The solid line passes through (0, 1) and (6, 4). The dashed line passes through (0, 1.2) and (6, 4.26).",
+            lines: [
+              [
+                [0, 1],
+                [6, 4],
+              ],
+              [
+                [0, 1.2],
+                [6, 4.26],
+              ],
+            ],
+          },
+          plot234C: {
+            bounds: [0, 6, 0, 6],
+            description:
+              "The solid line goes through (0, 0) and (6, 3). The dashed line goes through (2, 2) and (5, 1). Grid spacing is 1.",
+            lines: [
+              [
+                [0, 0],
+                [6, 3],
+              ],
+              [
+                [0, 2.6666666666666665],
+                [6, 0.6666666666666666],
+              ],
+            ],
+          },
+          plot236A: {
+            bounds: [0, 6, 0, 6],
+            description:
+              "The grid marks whole units. The solid line joins (0, 0) and (6, 6). The dashed line joins (0, 4) and (2, 0).",
+            lines: [
+              [
+                [0, 0],
+                [6, 6],
+              ],
+              [
+                [0, 4],
+                [2, 0],
+              ],
+            ],
+          },
+          plot236B: {
+            bounds: [0, 12, 0, 12],
+            description:
+              "Grid step 2 on both axes. The solid line passes through (0, 2) and (10, 12). The dashed line passes through (0, 10) and (12, 4).",
+            xStep: 2,
+            yStep: 2,
+            lines: [
+              [
+                [0, 2],
+                [10, 12],
+              ],
+              [
+                [0, 10],
+                [12, 4],
+              ],
+            ],
+          },
+          plot236C: {
+            bounds: [0, 6, 0, 6],
+            description:
+              "Unit grid. The solid line passes through (1, 1) and (3, 5). The dashed line passes through (0, 4) and (6, 2).",
+            lines: [
+              [
+                [0.5, 0],
+                [3.5, 6],
+              ],
+              [
+                [0, 4],
+                [6, 2],
+              ],
+            ],
+          },
+          plot262A: {
+            bounds: [0, 6, 0, 5],
+            description:
+              "The shaded region has vertices (1, 1), (5, 1), (1, 4). Grid step 1 on both axes.",
+            shade: [
+              [1, 1],
+              [5, 1],
+              [1, 4],
+            ],
+            points: [
+              [1, 1],
+              [5, 1],
+              [1, 4],
+            ],
+            xStep: 1,
+            yStep: 1,
+            lines: [
+              [
+                [1, 1],
+                [5, 1],
+                [1, 4],
+                [1, 1],
+              ],
+            ],
+          },
+          plot262B: {
+            bounds: [0, 12, 0, 10],
+            description:
+              "The shaded region has vertices (2, 2), (10, 2), (6, 8), (2, 8). Grid step 2 on both axes.",
+            shade: [
+              [2, 2],
+              [10, 2],
+              [6, 8],
+              [2, 8],
+            ],
+            points: [
+              [2, 2],
+              [10, 2],
+              [6, 8],
+              [2, 8],
+            ],
+            xStep: 2,
+            yStep: 2,
+            lines: [
+              [
+                [2, 2],
+                [10, 2],
+                [6, 8],
+                [2, 8],
+                [2, 2],
+              ],
+            ],
+          },
+          plot262C: {
+            bounds: [-4, 4, -3, 5],
+            description:
+              "The shaded region has vertices (−3, 0), (0, −2), (3, 0), (0, 4). Grid step 1 on both axes.",
+            shade: [
+              [-3, 0],
+              [0, -2],
+              [3, 0],
+              [0, 4],
+            ],
+            points: [
+              [-3, 0],
+              [0, -2],
+              [3, 0],
+              [0, 4],
+            ],
+            xStep: 1,
+            yStep: 1,
+            lines: [
+              [
+                [-3, 0],
+                [0, -2],
+                [3, 0],
+                [0, 4],
+                [-3, 0],
+              ],
+            ],
+          },
+          plot264A: {
+            bounds: [0, 6, 0, 6],
+            description:
+              "A solid horizontal line at y = 2 and a dashed vertical line at x = 4. Shading lies above the horizontal and left of the vertical.",
+            shade: [
+              [0, 2],
+              [4, 2],
+              [4, 6],
+              [0, 6],
+            ],
+            lines: [
+              [
+                [0, 2],
+                [6, 2],
+              ],
+              [
+                [4, 0],
+                [4, 6],
+              ],
+            ],
+          },
+          plot264B: {
+            bounds: [0, 6, 0, 6],
+            description:
+              "A solid line passes through (0, 0) and (6, 6). A dashed line passes through (0, 6) and (6, 0). The region above the solid line and below the dashed one is shaded.",
+            shade: [
+              [0, 0],
+              [3, 3],
+              [0, 6],
+            ],
+            lines: [
+              [
+                [0, 0],
+                [6, 6],
+              ],
+              [
+                [0, 6],
+                [6, 0],
+              ],
+            ],
+          },
+          plot264C: {
+            bounds: [0, 6, 0, 6],
+            description:
+              "A solid line passes through (0, 5) and (5, 0). A dashed line passes through (0, 2) and (6, 5). Shading is above the solid line and below the dashed line.",
+            shade: [
+              [2, 3],
+              [6, 5],
+              [6, 0],
+              [5, 0],
+            ],
+            lines: [
+              [
+                [0, 5],
+                [5, 0],
+              ],
+              [
+                [0, 2],
+                [6, 5],
+              ],
+            ],
+          },
+          plot453A: {
+            bounds: [-5, 5, -5, 5],
+            description:
+              "Solid triangle with vertices (1, 1), (3, 1), (1, 4). Dashed image with vertices (−1, 1), (−3, 1), (−1, 4).",
+            lines: [
+              [
+                [1, 1],
+                [3, 1],
+                [1, 4],
+                [1, 1],
+              ],
+              [
+                [-1, 1],
+                [-3, 1],
+                [-1, 4],
+                [-1, 1],
+              ],
+            ],
+          },
+          plot453B: {
+            bounds: [-5, 5, -5, 5],
+            description:
+              "Solid triangle with vertices (−4, 1), (−1, 1), (−4, 3). Dashed image with vertices (1, −3), (4, −3), (1, −1).",
+            lines: [
+              [
+                [-4, 1],
+                [-1, 1],
+                [-4, 3],
+                [-4, 1],
+              ],
+              [
+                [1, -3],
+                [4, -3],
+                [1, -1],
+                [1, -3],
+              ],
+            ],
+          },
+          plot453C: {
+            bounds: [-5, 5, -5, 5],
+            description:
+              "Solid triangle with vertices (1, 1), (4, 1), (1, 3). Dashed image with vertices (−1, 1), (−1, 4), (−3, 1).",
+            lines: [
+              [
+                [1, 1],
+                [4, 1],
+                [1, 3],
+                [1, 1],
+              ],
+              [
+                [-1, 1],
+                [-1, 4],
+                [-3, 1],
+                [-1, 1],
+              ],
+            ],
+          },
+          plot699A: {
+            bounds: [-5, 3, -4, 6],
+            description:
+              "A parabola continues beyond the grid. Marked points are (−3, 1), (−1, −3) and (1, 1).",
+            points: [
+              [-3, 1],
+              [-1, -3],
+              [1, 1],
+            ],
+            quadratic: [
+              [-4, 6],
+              [-1, -12],
+              [2, 6],
+            ],
+          },
+          plot699B: {
+            bounds: [-2, 6, -5, 5],
+            description:
+              "A parabola continues beyond the grid. Marked points are (0, 0), (2, 4) and (4, 0).",
+            points: [
+              [0, 0],
+              [2, 4],
+              [4, 0],
+            ],
+            quadratic: [
+              [-1, -5],
+              [2, 13],
+              [5, -5],
+            ],
+          },
+          plot699C: {
+            bounds: [-6, 2, -8, 2],
+            description:
+              "A parabola continues beyond the grid. Marked points are (−4, −3), (−2, 1) and (0, −3).",
+            points: [
+              [-4, -3],
+              [-2, 1],
+              [0, -3],
+            ],
+            quadratic: [
+              [-5, -8],
+              [-2, 10],
+              [1, -8],
+            ],
+          },
           shadeA: {
             bounds: [-4, 4, -4, 4],
             description: "A solid line through (0, 1) and (2, 3). The region above it is shaded.",
@@ -86203,8 +86704,9 @@
         const figure = figures[name];
         const [minX, maxX, minY, maxY] = figure.bounds;
         const [xLabel, yLabel] = figure.labels || ["x", "y"];
-        const left = 55;
-        const right = 337;
+        const rigid = name.startsWith("plot453");
+        const left = rigid ? 85 : 55;
+        const right = rigid ? 306 : 337;
         const top = 14;
         const bottom = 235;
         const x = (value) => left + ((value - minX) / (maxX - minX)) * (right - left);
@@ -91594,6 +92096,20 @@
           "Plot (3, −2). Use a run of −2 and a rise of 3 to reach (1, 1). The ratio 3/(−2) gives the slope. Draw the line in both directions.",
         ],
       ],
+      115: [
+        [
+          "Through (3, −2), write one line perpendicular to y = (2/3)x + 5 and another perpendicular to x = 7. Justify both slopes.",
+          "The negative reciprocal of 2/3 is −3/2. Use y + 2 = (−3/2)(x − 3). A perpendicular to a vertical line is horizontal, so the second line is y = −2 with slope zero.",
+        ],
+        [
+          "Write a line through (−4, 6) perpendicular to 3x + 5y = 10. Then write a line through the same point perpendicular to y = 1. Explain.",
+          "The given slope is −3/5. The perpendicular slope is 5/3, so y − 6 = (5/3)(x + 4). A perpendicular to a horizontal line is vertical. Its equation is x = −4.",
+        ],
+        [
+          "Find the two lines through (2, 5) perpendicular to the following lines. A. The line through (0, 2) and (3, 8). B. The line through (1, 4) and (1, −6).",
+          "A. The given slope is 6/3 = 2. Use the negative reciprocal to get y − 5 = (−1/2)(x − 2). B. The two points have equal x values. The perpendicular is horizontal, so y = 5.",
+        ],
+      ],
       116: [
         [
           "Write an equation in point-slope form for the line through (−2, 3) with slope 4. Show how you used both coordinates.",
@@ -92756,6 +93272,986 @@
           "Let t and f be the masses of tea and fruit in kg. Use 20t + 12f \u003c 48. Both variables are positive real numbers because each ingredient is required and fractions are allowed. The budget also gives t \u003c 2.4 and f \u003c 4.",
         ],
       ],
+      228: [
+        [
+          "Classify each pair of lines by consistency and, when consistent, by dependence. A. Only (2, 1) is shared. B. No point is shared. C. Every point of one line is on the other.",
+          "A. One shared point means consistent and independent. B. No solution means inconsistent. C. The same line gives infinitely many solutions, so the system is consistent and dependent.",
+        ],
+        [
+          "Three systems of two linear equations in two variables have these solution sets. A. All points (t, 4t − 3) for real t. B. Only (0, 0). C. The empty set. Classify each system and explain.",
+          "A. Infinitely many points give a consistent, dependent system. B. The origin is one solution, so the system is consistent and independent. C. No solution means inconsistent.",
+        ],
+        [
+          "Classify each system of two lines. Explain the solution count. A. The lines are distinct and parallel. B. Two different points satisfy both equations. C. The lines cross only on the y-axis at (0, −5).",
+          "A. Parallel distinct lines never meet, so the system is inconsistent. B. Two shared points determine a common line. Infinitely many solutions make it consistent and dependent. C. One crossing makes it consistent and independent.",
+        ],
+      ],
+      229: [
+        [
+          "Start with y = 3x + 2. Write three different second equations. Make one system with no solution, one with exactly one solution and one with infinitely many solutions. Justify each.",
+          "Examples. Use y = 3x − 1 for distinct parallel lines. Use y = x for a single crossing because the slopes differ. Use 2y = 6x + 4 for the same line because every term doubles.",
+        ],
+        [
+          "Pair 2x − y = 5 with a different equation for each case. A. Infinitely many solutions. B. One solution. C. No solution. Explain why each pair works.",
+          "A. Use 4x − 2y = 10, twice the original. B. Use x = 1. The original gives only y = −3 there. C. Use 2x − y = 7. The same expression cannot equal both 5 and 7.",
+        ],
+        [
+          "Each system must include x = −2. Write one more equation for each desired solution count of zero, one and infinitely many. Use a different equation each time. Explain.",
+          "Examples. Use x = 1 for another vertical line with no intersection. Use y = 3 for one intersection at (−2, 3). Use 3x = −6 for the same vertical line and infinitely many solutions.",
+        ],
+      ],
+      231: [
+        [
+          "A solid line and a dashed line represent a system of two equations. How many ordered pairs solve it? Explain from the graph. @plot231A",
+          "The two distinct lines meet once at (3, 3). This point belongs to both lines. There is one solution.",
+        ],
+        [
+          "Count the solutions to the two equations shown. Explain how the graph lets you rule out an intersection beyond the window. @plot231B",
+          "Each line rises 3 units over a run of 6. Their intercepts are 1 and 3, so these distinct parallel lines never meet. There is no solution.",
+        ],
+        [
+          "The dashed graph is drawn over the solid graph. How many solutions are there? Name two common points if possible. @plot231C",
+          "Both lines pass through (0, 5) and (5, 0). Two distinct points determine one line. The graphs coincide. All points on the line solve the system, so there are infinitely many solutions.",
+        ],
+      ],
+      232: [
+        [
+          "Compare each equation with 3x − 2y = 7. Use the coefficients and constants to count solutions without graphing. A. 6x − 4y = 14. B. 6x − 4y = 10. C. 6x + 4y = 14.",
+          "A. Every term doubles, so there are infinitely many solutions. B. Only the variable coefficients double, so there is no solution. C. The x and y factors differ, so the lines meet once.",
+        ],
+        [
+          "A system starts with 4x + 6y = −8. Count the solutions for each second equation. Explain without graphing. A. 2x − 3y = −4. B. −2x − 3y = 4. C. −2x − 3y = −4.",
+          "A. The coefficient factors 1/2 and −1/2 differ, so there is one solution. B. Every term changes by a factor of −1/2, so there are infinitely many. C. That factor would give 4 instead of −4. There is no solution.",
+        ],
+        [
+          "How many solutions does 5x + y = 9 have in common with each line? Justify using equation structure. A. 15x + 3y = 9. B. 15x + 2y = 27. C. −5x − y = −9.",
+          "A. Tripling the first left side requires 27 on the right. There is no solution. B. The coefficient ratios 3 and 2 differ, so there is one solution. C. Multiplying by −1 gives the same line and infinitely many solutions.",
+        ],
+      ],
+      233: [
+        [
+          "A student says the two lines never meet because the graph shows no crossing. Test the claim using slopes. Find any intersection and suggest a wider window. @plot233A",
+          "The solid line is y = x/2. The dashed line is y = x/3 + 2. The slopes differ. Solving x/2 = x/3 + 2 gives x = 12 and y = 6. A window from 0 to 14 on x and 0 to 8 on y includes it.",
+        ],
+        [
+          "A viewer calls these lines parallel. Decide whether this is correct. State where an intersection would appear relative to the window. @plot233B",
+          "The solid line is y = x/2 + 3. The dashed line is y = x/3 + 2. Their slopes differ. Set x/2 + 3 = x/3 + 2 to get x = −6. The crossing (−6, 0) is left of the window.",
+        ],
+        [
+          "One student predicts a crossing at x = 6. Another says the system has no solution. Use the lines to evaluate both claims. What change of window would help? @plot233C",
+          "The solid line is y = x + 2 and the dashed line is y = 2x/3 + 4. At x = 6 both give 8. The first student is correct. Increase the upper y limit past 8 and the upper x limit past 6.",
+        ],
+      ],
+      234: [
+        [
+          "A graph of y = x/2 + 1 and y = 5 − x suggests (2.7, 2.3). Is this exact? Explain one limitation of this grid and give a way to find the exact solution. @plot234A",
+          "At x = 2.7 the outputs are 2.35 and 2.3. The grid cannot show every fraction exactly. Solving x/2 + 1 = 5 − x gives (8/3, 7/3).",
+        ],
+        [
+          "The lines y = x/2 + 1 and y = 0.51x + 1.2 look almost parallel. Does this image prove there is no solution? Explain how the graph scale and window affect the conclusion. @plot234B",
+          "A one-unit grid makes a slope difference of 0.01 hard to see. The window also omits negative inputs. Algebra gives −0.01x = 0.2, so x = −20 and y = −9. The lines meet outside the graph.",
+        ],
+        [
+          "The lines 2y = x and x + 3y = 8 appear to cross near (3, 2). Explain why rounding to a grid point can fail. Verify the exact solution. @plot234C",
+          "At (3, 2), twice the second coordinate is 4, not 3. A grid point near a crossing need not lie on either line. Substitute x = 2y to get 5y = 8. Thus (3.2, 1.6) satisfies both equations.",
+        ],
+      ],
+      235: [
+        [
+          "Do x + y = 7, x − y = 1 and 3x + 2y = 18 have a common solution? Explain why there cannot be another one.",
+          "Adding the first two gives 2x = 8, so x = 4 and y = 3. The third gives 12 + 6 = 18. Thus (4, 3) satisfies all three. The first pair fixes both coordinates.",
+        ],
+        [
+          "A student says the three lines y = x + 3, y = 2x − 1 and y = 10 − x must have a common point because every pair intersects. Decide and justify.",
+          "The first two require x + 3 = 2x − 1, giving (4, 7). At x = 4 the third line has y = 6. The only candidate fails, so there is no common point.",
+        ],
+        [
+          "For what value of k do x + 2y = 8, y = x − 2 and 4x − y = k share a point? Give the point and check it.",
+          "Substitute to get x + 2(x − 2) = 8. Then x = 4 and y = 2. Check 4 + 4 = 8 and 2 = 4 − 2. The third equation requires k = 16 − 2 = 14.",
+        ],
+      ],
+      236: [
+        [
+          "State the grid spacing. Estimate the crossing of y = x and y = 4 − 2x. Use the equations to report both coordinates to the nearest tenth. @plot236A",
+          "Each interval is 1 unit. The lines meet a little beyond 1 on each axis. Solving 3x = 4 gives (4/3, 4/3), about (1.3, 1.3).",
+        ],
+        [
+          "Estimate the intersection of y = x + 2 and y = 10 − x/2. State the value of one grid step. Check the coordinates and report them to the nearest tenth. @plot236B",
+          "Each grid step is 2 units. The crossing is between 4 and 6 horizontally and between 6 and 8 vertically. Solve 3x/2 = 8 to get (16/3, 22/3), about (5.3, 7.3).",
+        ],
+        [
+          "Read the approximate crossing. State the grid scale. Use y = 2x − 1 and x + 3y = 12 to refine both coordinates to the nearest hundredth. @plot236C",
+          "One grid step is 1 unit. The crossing is near (2, 3). Substitute to get 7x = 15, then y = 23/7. Rounding (15/7, 23/7) gives (2.14, 3.29).",
+        ],
+      ],
+      238: [
+        [
+          "A theater sells 32 tickets for $244. Adult tickets cost $9 and child tickets cost $5. Solve a system for the number of each type. Explain why the result fits the sale.",
+          "Adult count a and child count c satisfy a + c = 32 and 9a + 5c = 244. Subtract five times the first to get 4a = 84. Thus 21 adults and 11 children give 32 tickets and $189 + $55 = $244.",
+        ],
+        [
+          "Tank A starts with 50 L and drains at 3 L per minute. Tank B starts with 10 L and fills at 2 L per minute. Both hold 60 L. When do the volumes agree? Use a system and check feasibility.",
+          "At minute t, V = 50 − 3t and V = 10 + 2t. Equality gives 5t = 40, so t = 8 and V = 26. Both tanks contain 26 L at 8 minutes, before A empties or B reaches capacity.",
+        ],
+        [
+          "A courier packs only 2 kg and 5 kg parcels. A load has 17 parcels with a mass of 58 kg. Write and solve a system. Interpret and check the result.",
+          "Let a and b count 2 kg and 5 kg parcels. Then a + b = 17 and 2a + 5b = 58. Subtract twice the first to get 3b = 24. The load has 9 light and 8 heavy parcels. The counts sum to 17 and 18 + 40 = 58 kg.",
+        ],
+      ],
+      239: [
+        [
+          "A café sells 45 cups of tea and coffee in total. Tea costs $3 per cup and coffee costs $4 per cup. Sales total $159. Define the unknowns and write two equations. Explain their units.",
+          "Let t count tea cups and c count coffee cups. The count gives t + c = 45. The revenue in dollars gives 3t + 4c = 159. Both variables are nonnegative whole numbers.",
+        ],
+        [
+          "A rectangle has perimeter 54 cm. Its length is 3 cm more than twice its width. Define two variables and write a system modeling the dimensions.",
+          "Let L and w be the positive length and width in cm. Perimeter gives 2L + 2w = 54. The stated comparison gives L = 2w + 3.",
+        ],
+        [
+          "Two rental companies charge $12 plus $3 per hour and $4 plus $5 per hour. Time can be fractional. Define variables and write a system whose solution gives the time and cost when the prices match.",
+          "Let t be time in hours and C be the common cost in dollars. Use C = 12 + 3t and C = 4 + 5t for the same nonnegative t. Each equation gives the charge for one company.",
+        ],
+      ],
+      240: [
+        [
+          "Solve each system by substitution. Give all solutions. A. y = 2x − 3 and 3x + y = 12. B. y = 4 − x and 2x + 2y = 10.",
+          "A. Substitute to get 3x + 2x − 3 = 12, so x = 3 and y = 3. Check 9 + 3 = 12. B. Substitution gives 2x + 8 − 2x = 10, or 8 = 10. There is no solution.",
+        ],
+        [
+          "Use substitution to solve both systems. Explain any cancellation. A. x = 3y + 1 and 2x − y = −8. B. x = 5 − 2y and 3x + 6y = 15.",
+          "A. Use 2(3y + 1) − y = −8. Then 5y = −10, so y = −2 and x = −5. Check −10 + 2 = −8. B. The result 15 − 6y + 6y = 15 holds for all y. All points (5 − 2t, t) for real t work.",
+        ],
+        [
+          "Solve by substitution. State whether each system has one, no or infinitely many solutions. A. y = x/2 + 4 and y = 3x − 1. B. y = 0.5x + 3 and x − 2y = −7.",
+          "A. Set x/2 + 4 = 3x − 1. Then 5 = 5x/2 gives x = 2 and both rules give y = 5. The unique solution is (2, 5). B. Substitution gives x − x − 6 = −7. The contradiction means no solution.",
+        ],
+      ],
+      241: [
+        [
+          "For 5x + y = 13 and 3x − 4y = 17, choose an expression for efficient substitution. Justify your choice and write the resulting one-variable equation.",
+          "Use y = 13 − 5x. Its coefficient is 1, so isolation needs no division. Substitution gives 3x − 4(13 − 5x) = 17.",
+        ],
+        [
+          "In 4x + 7y = 6 and −x + 2y = 3, choose the variable and equation you would use first for substitution. Explain and show the next equation.",
+          "In the second equation the coefficient −1 makes x easy to isolate. Use x = 2y − 3. The first equation becomes 4(2y − 3) + 7y = 6 without fractions.",
+        ],
+        [
+          "Given x = 9 − 2y and 5x + 3y = 24, which expression should replace which variable? Explain the advantage and show the substitution.",
+          "Use 9 − 2y in place of x in the second equation. The first equation already isolates x. This gives 5(9 − 2y) + 3y = 24 without rearranging either equation.",
+        ],
+      ],
+      242: [
+        [
+          "For y = x + 4 and 2x + 3y = 22, a student writes 2x + 3x + 4 = 22. Identify the first error. Correct it and solve the system.",
+          "The factor 3 must multiply the whole expression for y. Use 2x + 3(x + 4) = 22. Then 5x = 10, so x = 2 and y = 6. Check 4 + 18 = 22.",
+        ],
+        [
+          "A student substitutes x = 2y − 1 into y − 4x = −17 and writes y − 8y − 4 = −17. Explain the error and find the correct pair.",
+          "The product (−4)(−1) is 4. Use y − 4(2y − 1) = −17, so −7y + 4 = −17. Then y = 3 and x = 5. Check 3 − 20 = −17.",
+        ],
+        [
+          "For y = 6 − 2x and x − y = 3, a solution starts x − 6 − 2x = 3. Diagnose the mistake. Solve and verify.",
+          "Subtract the entire replacement for y. Write x − (6 − 2x) = 3, so 3x − 6 = 3. Thus x = 3 and y = 0. Both 6 − 6 = 0 and 3 − 0 = 3 hold.",
+        ],
+      ],
+      243: [
+        [
+          "Two positive complementary angles differ by d degrees, where d ≥ 0. Express the measures L and S, with L ≥ S, in terms of d. Find both when d = 26. State the possible values of d.",
+          "Use L + S = 90 and L − S = d. Adding gives L = (90 + d)/2 and then S = (90 − d)/2. At d = 26 the measures are 58° and 32°. Positivity requires 0 ≤ d \u003c 90.",
+        ],
+        [
+          "Angles A and B are positive and complementary. B exceeds A by k degrees. Derive a formula for each angle. Test k = 35. Can k = 95 work?",
+          "Use A + B = 90 and B − A = k. Substitute B = A + k to get A = (90 − k)/2 and B = (90 + k)/2. At 35 the angles are 27.5° and 62.5°. At 95 the smaller angle would be negative.",
+        ],
+        [
+          "A right angle splits into two positive angles with an absolute difference of h degrees. A student gives their measures as 45 + h and 45 − h. Assess the rule, derive the correct one and apply it for h = 18.",
+          "The stated difference is 2h, so the rule works only at zero. Solve u + v = 90 and u − v = h for u ≥ v. Adding gives u = 45 + h/2 and v = 45 − h/2. At 18 the measures are 54° and 36°.",
+        ],
+      ],
+      244: [
+        [
+          "Substitute y = 2x + 5 into each second equation. Classify both systems and explain. A. 2y − 4x = 10. B. 2y − 4x = 15.",
+          "Both left sides become 2(2x + 5) − 4x = 10. A gives 10 = 10, so every point on the first line works. B gives 10 = 15, so no point works.",
+        ],
+        [
+          "Start with x = 6 − 3y. Decide by substitution how many solutions result with each second equation. A. x + 3y = 0. B. 4x + 12y = 24.",
+          "A. Substitution gives 6 − 3y + 3y = 0, or 6 = 0. There is no solution. B. It gives 24 − 12y + 12y = 24. All real y work with x = 6 − 3y, so there are infinitely many.",
+        ],
+        [
+          "A student says that losing both variables during substitution always means no solution. Use y = 1 − x/2 with each second equation to evaluate the claim. A. x + 2y = 2. B. 3x + 6y = 5.",
+          "A gives x + 2 − x = 2, a true statement. Every point on the line works, so the claim fails. B gives 3x + 6 − 3x = 5, a false statement. Only B has no solution.",
+        ],
+      ],
+      245: [
+        [
+          "A two-digit number has digit sum 11. Its reversal is 27 less than the number. Define the digits, write both numbers and use a system to find the original number.",
+          "Let t and u be the tens and units digits. Use 10t + u and 10u + t. Then t + u = 11 and 9(t − u) = 27. Thus t − u = 3, giving t = 7 and u = 4. The number is 74 and 74 − 47 = 27.",
+        ],
+        [
+          "Reversing the digits of a two-digit number increases it by 36. Its units digit is twice the tens digit. Write a system using place value and find the number.",
+          "Let t be tens and u units. Use (10u + t) − (10t + u) = 36 and u = 2t. Then 9(u − t) = 36, so t = 4 and u = 8. The number is 48. Check 84 − 48 = 36.",
+        ],
+        [
+          "A two-digit number and its reversal total 121. The original tens digit is 5 greater than the units digit. Model both numbers with a system and solve.",
+          "Let t and u be tens and units. Use (10t + u) + (10u + t) = 121 and t − u = 5. Then t + u = 11. Adding the digit equations gives t = 8 and u = 3. Check 83 + 38 = 121.",
+        ],
+      ],
+      248: [
+        [
+          "Use 2x + 3y = 13 as the first equation. Choose addition or subtraction to eliminate y with each second equation. Write the resulting equation. A. 5x − 3y = 1. B. 5x + 3y = 19.",
+          "A. Opposite coefficients cancel by addition, giving 7x = 14. B. Equal coefficients cancel by subtraction. Subtract the first equation from the second to get 3x = 6.",
+        ],
+        [
+          "Start with −4x + y = −6. To eliminate x, what operation works with each second equation? Show the result. A. −4x + 5y = 2. B. 4x + 5y = 18.",
+          "A. Both x coefficients are −4. Subtract the first from the second to get 4y = 8. B. The coefficients −4 and 4 are opposites. Add to get 6y = 12.",
+        ],
+        [
+          "A student always adds equations to remove y. Test this strategy with 3x − 2y = 7 and each second equation. State the correct operation and resulting equation. A. x − 2y = 1. B. x + 2y = 5.",
+          "A. Adding gives −4y instead of zero. Subtract the second equation from the first to get 2x = 6. B. Add the equations because −2y + 2y = 0. This gives 4x = 12.",
+        ],
+      ],
+      251: [
+        [
+          "Choose substitution or elimination for each system. Justify the choice and show the first reduction. A. y = 2x + 7 and 5x + 3y = 32. B. 4x + 3y = 2 and 7x − 3y = 20.",
+          "A. Since y is isolated, substitute to get 5x + 3(2x + 7) = 32. B. Opposite y coefficients allow immediate addition. This gives 11x = 22.",
+        ],
+        [
+          "Which method would you use first for each system? Choose between substitution and elimination. Explain and show the reduction. A. 6x + 5y = 21 and 6x − 2y = 0. B. x = 10 − y and 3x + 4y = 35.",
+          "A. Subtract the second equation from the first to eliminate the equal x terms. This gives 7y = 21. B. Use the given expression for x directly in 3(10 − y) + 4y = 35.",
+        ],
+        [
+          "For each system, choose an efficient method and write the next one-variable equation. Justify your choice. A. y = 5x − 2 and y = x + 10. B. 3x + 4y = 22 and −3x + 7y = 11.",
+          "A. Both rules already give y. Substitution gives 5x − 2 = x + 10. B. Eliminate the opposite x terms by adding to obtain 11y = 33. Accept another efficient method with justification.",
+        ],
+      ],
+      252: [
+        [
+          "The first equation is 2x + y = 7. Write a second equation so that multiplying the first by 3 and then adding eliminates x. Require a unique solution. Demonstrate the elimination.",
+          "One choice is −6x + y = −9. Triple the first to get 6x + 3y = 21. Addition gives 4y = 12, so y = 3 and x = 2. Both values are fixed.",
+        ],
+        [
+          "Use 3x − 2y = 8 as the first equation. Create a second equation so that subtracting twice the second from the first eliminates y and leaves an x term. Show the result.",
+          "Choose x − y = 2. Twice this equation is 2x − 2y = 4. Subtract it from the first to get x = 4. Accept other equations with y coefficient −1 and x coefficient different from 3/2.",
+        ],
+        [
+          "Write a system with solution (1, 2). Require the first y coefficient to be 3. Multiplying the first equation by 2 and the second by 3 must allow elimination of y by addition. Verify.",
+          "One system is x + 3y = 7 and x − 2y = −3. Both hold at (1, 2). Scaling gives 2x + 6y = 14 and 3x − 6y = −9. Add to get 5x = 5, so x = 1 and y = 2.",
+        ],
+      ],
+      253: [
+        [
+          "The point (3, b) solves 2x + y = 10 and kx − 2y = 7. Find b and k. Check both equations.",
+          "The first equation gives 6 + b = 10, so b = 4. The second gives 3k − 8 = 7, so k = 5. Check 6 + 4 = 10 and 15 − 8 = 7.",
+        ],
+        [
+          "A system has solution (a, −2). Its equations are 3x − y = 14 and x + my = −6. Recover a and m. Verify the pair.",
+          "Use 3a + 2 = 14 to get a = 4. Then 4 − 2m = −6 gives m = 5. At (4, −2) the left sides are 12 + 2 = 14 and 4 − 10 = −6.",
+        ],
+        [
+          "The equations px + 3y = 19 and x − 2y = −8 share (−2, q). Determine q and p. Show that the point satisfies both equations.",
+          "The second gives −2 − 2q = −8, so q = 3. The first gives −2p + 9 = 19, so p = −5. Check 10 + 9 = 19 and −2 − 6 = −8.",
+        ],
+      ],
+      254: [
+        [
+          "For 5x + 2y = 19 and 3x + 2y = 13, a student subtracts the second equation and gets 2x = 32. Explain the error, correct it and solve.",
+          "The student added the constants. Subtract both sides to get 2x = 19 − 13 = 6. Thus x = 3 and 9 + 2y = 13 gives y = 2. Check 15 + 4 = 19.",
+        ],
+        [
+          "For 4x + 3y = 17 and 4x − 2y = 2, the first equation minus the second is reported as y = 15. Find the error and the actual solution.",
+          "The subtraction changes −2y to +2y. Thus 3y − (−2y) = 5y = 15, so y = 3. Then 4x − 6 = 2 gives x = 2. Check 8 + 9 = 17.",
+        ],
+        [
+          "A student solves x − 2y = −1 and 3x + 4y = 17. They double the first to get 2x − 4y = −2, then add and write 5x = 19. Identify the first error and finish correctly.",
+          "Doubling is correct. Addition gives −2 + 17 = 15 on the right, so 5x = 15. Then x = 3 and 3 − 2y = −1 gives y = 2. Check 9 + 8 = 17.",
+        ],
+      ],
+      255: [
+        [
+          "For 6x + 5y = 7 and 9x − 2y = 20, choose the smallest positive integer multipliers that allow subtraction to eliminate x. Write both scaled equations.",
+          "The least common multiple of 6 and 9 is 18. Multiply by 3 and 2 respectively to get 18x + 15y = 21 and 18x − 4y = 40. Subtraction cancels x.",
+        ],
+        [
+          "For 3x − 4y = 5 and 5x + 12y = 17, choose positive integer factors that eliminate y by addition. Change only one equation. Show the new coefficients.",
+          "Multiply the first equation by 3 and leave the second unchanged. The equations become 9x − 12y = 15 and 5x + 12y = 17. The y coefficients −12 and 12 cancel.",
+        ],
+        [
+          "Scale 8x − 3y = 13 and 5x − 7y = 3 so that adding eliminates y. Use integer multipliers of smallest nonzero absolute value. Show your work.",
+          "Use the common magnitude 21. Multiply the first equation by 7 and the second by −3. This gives 56x − 21y = 91 and −15x + 21y = −9. Opposite signs cancel y. Reversing both signs also works.",
+        ],
+      ],
+      258: [
+        [
+          "For each pair of parallel boundaries, describe the entire feasible set and its edges. A. y ≥ 2x + 1 and y \u003c 2x + 5. B. y ≤ 2x + 1 and y > 2x + 5.",
+          "A. The half-planes overlap in a strip. The lower edge belongs and the upper edge does not. B. The shading points away from the gap. No y can be below or on the lower line and above the higher line.",
+        ],
+        [
+          "Describe each region. Explain the effect of shading on the solution set. A. x > −2 and x ≤ 4. B. x \u003c −2 and x ≥ 4. C. x ≥ −2 and x ≤ −2.",
+          "A. The vertical strip excludes x = −2 and includes x = 4. B. The two outer half-planes have no overlap. C. Both bounds require equality. The entire line x = −2 remains.",
+        ],
+        [
+          "Classify each system as a strip, a half-plane, a line or empty. Explain the boundary inclusion. A. x + y ≥ 1 and x + y ≤ 6. B. x + y ≥ 1 and x + y > 6. C. x + y \u003c 1 and x + y ≥ 6.",
+          "A. A strip includes both parallel edges. B. The stricter bound x + y > 6 already satisfies the other bound. Its half-plane excludes the line x + y = 6. C. The outer regions are disjoint, so the set is empty.",
+        ],
+      ],
+      259: [
+        [
+          "Start with y ≥ 3x − 4. Write a second inequality with a different boundary that makes the solution set empty. Explain.",
+          "One choice is y ≤ 3x − 6. At each x, the proposed upper bound is 2 less than the required lower bound. No y satisfies both.",
+        ],
+        [
+          "Construct two linear inequalities with the same boundary line x + 2y = 8 and no common solution. Explain why the line itself gives no solution.",
+          "Use x + 2y ≥ 8 and x + 2y \u003c 8. The expression cannot satisfy both comparisons. The strict second inequality excludes every point on the boundary.",
+        ],
+        [
+          "Write a pair of inequalities with distinct vertical boundaries that has no common point. Then change only the boundary value in one inequality to give a nonempty strip.",
+          "One pair is x \u003c −1 and x ≥ 4. No x is both. Change x \u003c −1 to x \u003c 7. The overlap is now the strip 4 ≤ x \u003c 7.",
+        ],
+      ],
+      260: [
+        [
+          "A club orders at least 12 shirts and at least 4 hats. Shirts cost $8 and hats cost $5. The budget is $180. The shipment can contain at most 24 items. Define variables and write all constraints.",
+          "Let s and h be whole numbers of shirts and hats. Minimum counts give s ≥ 12 and h ≥ 4. The budget gives 8s + 5h ≤ 180. The shipment gives s + h ≤ 24.",
+        ],
+        [
+          "A blender uses two juices in any nonnegative amounts. The first costs $3 per liter and the second costs $4 per liter. The blend must contain at least 5 L and cost less than $24. At most 2 L may be the first juice. Define variables and model all limits.",
+          "Let x and y be real liters of the first and second juices. Use x ≥ 0 and y ≥ 0. The other limits give x + y ≥ 5, 3x + 4y \u003c 24 and x ≤ 2.",
+        ],
+        [
+          "A shop makes stools and benches. A stool needs 2 hours and 3 boards. A bench needs 5 hours and 4 boards. The shop has 45 hours and 48 boards. It must make at least twice as many stools as benches. Define variables and write a system.",
+          "Let s and b be nonnegative integer counts of stools and benches. Time requires 2s + 5b ≤ 45. Boards require 3s + 4b ≤ 48. The count comparison gives s ≥ 2b.",
+        ],
+      ],
+      261: [
+        [
+          "A stand sells whole baskets of apples x and pears y. The basket count and cost in dollars must satisfy x + y ≤ 12, 3x + 2y ≤ 30 and y ≥ 2. Test (8, 4), (6, 5) and (4.5, 3). Give another feasible order and interpret it.",
+          "The costs are 32, 28 and 19.5. The first exceeds 30. The second meets all limits with 11 baskets and 5 pear baskets. The third fails the whole count. Another choice is (4, 6), or 4 apple and 6 pear baskets. It uses 10 baskets and costs 24.",
+        ],
+        [
+          "A tank takes x liters of broth and y liters of water. Both amounts are nonnegative. Require 5 ≤ x + y ≤ 8 and x ≥ 2y. Test (4, 2), (3, 3) and (5.5, 3). Find a different feasible mixture and explain.",
+          "The first has 6 L with 4 = 2 × 2. The second has 6 L but 3 \u003c 6. The third exceeds 8 L and fails 5.5 ≥ 6. Another choice is 5 L of broth and 2.5 L of water. The total is 7.5 L and 5 = 2 × 2.5.",
+        ],
+        [
+          "A shop packs whole boxes of pens x and pencils y. Require x ≥ 1, y ≥ 1, x + y ≥ 7 and 2x + 5y \u003c 23. Test (4, 3), (6, 1) and (7, 0). Give another valid order and interpret it.",
+          "The first gives 23, which fails the strict bound. The second gives 7 boxes and 17, so it works. The third fails y ≥ 1. For example, 5 boxes of pens and 2 of pencils give 7 boxes and 20 below 23.",
+        ],
+      ],
+      262: [
+        [
+          "Read the vertices of the shaded feasible region and find its area in square units. @plot262A",
+          "The vertices are (1, 1), (5, 1) and (1, 4). The horizontal leg is 4 and the vertical leg is 3. The area is 4 × 3 ÷ 2 = 6 square units.",
+        ],
+        [
+          "List the corner points of the shaded region. Find its area. Explain how the axis scale affects your result. @plot262B",
+          "The corners are (2, 2), (10, 2), (6, 8) and (2, 8). Parallel sides are 8 and 4 units long. The height is 6. The area is (8 + 4) × 6 ÷ 2 = 36 square units. Each grid square covers 4 square units.",
+        ],
+        [
+          "Use the axes to divide the shaded feasible region into simpler shapes. Identify the vertices and compute the total area. @plot262C",
+          "The vertices are (−3, 0), (0, −2), (3, 0) and (0, 4). The horizontal diagonal has length 6. The two heights are 2 and 4. The area is 6 × (2 + 4) ÷ 2 = 18 square units.",
+        ],
+      ],
+      264: [
+        [
+          "Write the two inequalities whose overlap is shaded. Test an interior point. Explain the difference between the boundaries. @plot264A",
+          "The solid horizontal boundary includes y = 2. The dashed vertical excludes x = 4. The shaded point (2, 3) gives y ≥ 2 and x \u003c 4. The edges of the window add no restrictions.",
+        ],
+        [
+          "Write the pair of inequalities for the shaded overlap. State whether the crossing is a solution. Verify using one point inside the region. @plot264B",
+          "The solid line gives y ≥ x and the dashed line gives y \u003c 6 − x. The point (1, 3) satisfies both. At (3, 3) the strict inequality fails. The window is not a constraint.",
+        ],
+        [
+          "Model the region with two linear inequalities. Use the boundary styles and test one point strictly inside the region. Ignore the frame. @plot264C",
+          "The solid line has slope −1 and intercept 5. The dashed line has slope 1/2 and intercept 2. Point (5, 2) is above the solid line and below the dashed line. Use y ≥ 5 − x and y \u003c x/2 + 2.",
+        ],
+      ],
+      267: [
+        [
+          "A game awards P(n) = 15·2ⁿ points for the single round numbered n. There are four rounds numbered 1 through 4. State and interpret the domain and range for this game.",
+          "Valid round numbers are {1, 2, 3, 4}. The corresponding single-round awards are {30, 60, 120, 240} points. Neither a round zero nor a partial round occurs.",
+        ],
+        [
+          "A tank holds V(t) = 80(1/2)ᵗ liters for the first three hours starting at t = 0. The amount changes continuously. Give the domain and range with units. Explain the endpoints.",
+          "The times run from 0 through 3 hours. Volume decreases continuously from V(0) = 80 to V(3) = 10. Every amount from 10 through 80 liters occurs. Include both endpoints.",
+        ],
+        [
+          "A machine triples the number of copies after each complete cycle. The count is C(n) = 4·3ⁿ. Record counts before the first cycle and after each of three cycles. Find the domain and range for these records. Does 20 belong to the range?",
+          "The cycle counts are {0, 1, 2, 3}. The corresponding numbers of copies are {4, 12, 36, 108}. The records skip 20 because they cover completed cycles only.",
+        ],
+      ],
+      268: [
+        [
+          "A display shows L(t) = 120(0.8)ᵗ lumens after t hours. Find the vertical intercept and explain it. How does the output after one hour differ?",
+          "At t = 0 the power is 1. The intercept (0, 120) means a starting output of 120 lumens. At one hour it gives 96 lumens, a drop of 24 lumens.",
+        ],
+        [
+          "The value of a toy after t years is modeled by V(t) = 50(1.1)ᵗ + 8 dollars. A collector calls $50 the initial value. Evaluate the claim. Compare the values at years zero and one.",
+          "The intercept is (0, 58) because 50 × 1 + 8 = 58. The initial value includes the extra $8. The model gives $63 at year one, which is $5 more.",
+        ],
+        [
+          "An exponential model gives a tree height of 2.4 m at year one and 3.6 m at year two. It has the form H(t) = abᵗ. Find and interpret the vertical intercept.",
+          "The yearly factor is 3.6/2.4 = 1.5. The initial height is 2.4/1.5 = 1.6 m. The intercept (0, 1.6) gives the height at the start. After one year it reaches 2.4 m.",
+        ],
+      ],
+      269: [
+        [
+          "State the real domain and range of y = 3ˣ − 5. Explain whether −5 can be an output.",
+          "Every real input is allowed. Since 3ˣ takes all positive values and never equals zero, the range is y > −5. The limiting value −5 is excluded.",
+        ],
+        [
+          "For f(x) = 7 − 2(1/3)ˣ, give the domain and range. Can the graph include a point with y = 7? Explain.",
+          "The domain is all real x. The subtracted quantity takes every positive value. The range is y \u003c 7. The upper limit 7 is never attained.",
+        ],
+        [
+          "A student gives x > 2 as the domain of g(x) = 4·5^(x − 2) + 1. Correct the domain and determine the full range. Explain which boundary values are possible.",
+          "Exponents may be zero or negative. The domain is all real numbers, including 2, where g(2) = 5. The exponential term takes all positive values. The range is y > 1 and excludes 1.",
+        ],
+      ],
+      270: [
+        [
+          "Find the horizontal asymptote of f(x) = 5·2ˣ − 3. At which end does the graph approach it? Explain.",
+          "As x goes to negative infinity, 2ˣ tends to zero. Thus the graph approaches the horizontal line y = −3 at the left end.",
+        ],
+        [
+          "For g(x) = 8 + 4(1/2)ˣ, one student names y = 12 as the horizontal asymptote. Decide and explain which end of the curve flattens.",
+          "The value 12 is g(0). As x increases without bound, the power tends to zero. The graph approaches y = 8 at the right end.",
+        ],
+        [
+          "Name the horizontal asymptote of h(x) = 6 − 3^(x + 2). On which side of this line is the graph? Describe the approaching end.",
+          "The power stays positive, so the graph lies below y = 6. The power approaches zero as x goes to negative infinity. The left end approaches the asymptote y = 6.",
+        ],
+      ],
+      273: [
+        [
+          "For inputs 0, 1, 2 and 3, table A gives 5, 10, 20 and 40. Table B gives 5, 10, 15 and 20. Which data follow a nonconstant exponential pattern? Compare ratios and differences.",
+          "A has ratios 2, 2, 2 and differences 5, 10, 20. It fits exponential growth. B has changing ratios 2, 1.5 and 4/3 but constant difference 5, so it is linear.",
+        ],
+        [
+          "For inputs 1, 3, 5 and 7, outputs are 81, 27, 9 and 3 in order. Is the pattern linear or exponential? Justify and give the factor for each listed input step.",
+          "Differences are −54, −18 and −6. Ratios are all 1/3. The pattern is exponential decay with factor 1/3 for every increase of 2 in x.",
+        ],
+        [
+          "Inputs −2, −1, 0 and 1 give outputs 4, 6, 9 and 12. Check the claim of a common exponential ratio. Compare the differences too. What last value would give an exponential pattern?",
+          "Ratios are 1.5, 1.5 and 4/3. Differences are 2, 3 and 3. Neither is constant. The final output must be 9 × 1.5 = 13.5 to keep the ratio 1.5.",
+        ],
+      ],
+      275: [
+        [
+          "Let f(x) = 3ˣ and g(x) = f(2x). Describe the horizontal dilation. Where does the point (1, 3) move?",
+          "The parent input 1 occurs when 2x = 1, so x = 1/2. Horizontal distances from the y-axis scale by 1/2. The point moves to (1/2, 3).",
+        ],
+        [
+          "For f(x) = 2ˣ, compare h(x) = f(x/4) with f. Give the horizontal scale factor and the new location of (−1, 1/2).",
+          "Solve x/4 = −1 to obtain x = −4. The graph stretches horizontally by a factor of 4. The image is (−4, 1/2).",
+        ],
+        [
+          "Let f(x) = (1/2)ˣ. A student says g(x) = f(3x/2) stretches the graph horizontally by 3/2. Evaluate the claim using the point (3, 1/8).",
+          "Set 3x/2 = 3 to get x = 2. The point moves to (2, 1/8). The horizontal factor is 2/3, a compression.",
+        ],
+      ],
+      276: [
+        [
+          "For f(x) = 4ˣ, describe the horizontal shift to g(x) = f(x − 5). Give the new location of (0, 1).",
+          "The input x − 5 equals zero at x = 5. Every point moves 5 units right. The image of (0, 1) is (5, 1).",
+        ],
+        [
+          "For f(x) = (1/3)ˣ and h(x) = f(x + 2), which way does the graph move? Find the image of (−1, 3).",
+          "The equation x + 2 = −1 gives x = −3. All points shift left 2 units. The image is (−3, 3).",
+        ],
+        [
+          "Let f(x) = 5ˣ. Compare f(x − 1/2) and f(x + 1/2) with f. State both horizontal shifts and locate the input giving output 1 for each.",
+          "For x − 1/2 = 0, the input is 1/2 and the shift is right 1/2 unit. For x + 1/2 = 0, the input is −1/2 and the shift is left 1/2 unit.",
+        ],
+      ],
+      277: [
+        [
+          "For f(x) = 2ˣ, name the reflection axis for f(−x) and for −f(x). Track (2, 4) in both cases.",
+          "Negating the input reflects across the y-axis and sends (2, 4) to (−2, 4). Negating the output reflects across the x-axis and gives (2, −4).",
+        ],
+        [
+          "Take g(x) = (1/4)ˣ. Describe the reflections in −g(x) and g(−x). Where does (−1, 4) go under each transformation?",
+          "The negative output reflects in the x-axis, giving (−1, −4). The negative input reflects in the y-axis, giving (1, 4).",
+        ],
+        [
+          "Let f(x) = 3ˣ. Describe the two reflections that produce −f(−x). Show the image of (1, 3) after each reflection.",
+          "First reflect in the y-axis for f(−x). The point becomes (−1, 3). Reflect in the x-axis for the outer minus to obtain (−1, −3). The reverse order also works.",
+        ],
+      ],
+      278: [
+        [
+          "Let f(x) = 2ˣ and g(x) = 3·2^(x − 4) + 1. Write g using f. Describe the steps in order and give the image of (0, 1).",
+          "Use g(x) = 3f(x − 4) + 1. Shift right 4, stretch vertically by 3 and move up 1. The point becomes (4, 4).",
+        ],
+        [
+          "Given f(x) = 5ˣ and h(x) = −5^(x + 2) − 3, express h in terms of f. Describe the transformations and track (0, 1).",
+          "Use h(x) = −f(x + 2) − 3. Shift left 2, reflect in the x-axis and move down 3. This sends (0, 1) to (−2, −4).",
+        ],
+        [
+          "For f(x) = 3ˣ, a transformation sends each (a, b) to (2a, b/2 + 4). Describe the changes, write the new rule using f and locate the image of (1, 3).",
+          "Stretch horizontally by 2. Compress vertically by a factor of 1/2, then shift up 4. Use g(x) = f(x/2)/2 + 4. The point becomes (2, 5.5).",
+        ],
+      ],
+      279: [
+        [
+          "Compare g(x) = 4f(x) with f(x) = 2ˣ as a vertical dilation. Find both values at x = 3.",
+          "The vertical stretch multiplies all heights by 4 at the same input. The values are f(3) = 8 and g(3) = 32.",
+        ],
+        [
+          "For f(x) = 5ˣ and h(x) = f(x)/5, describe the vertical scale. Check it at x = 2.",
+          "Each height becomes one fifth as large. This is a vertical compression by a factor of 1/5. The values are f(2) = 25 and h(2) = 5.",
+        ],
+        [
+          "Let f(x) = (1/2)ˣ. A student says g(x) = 1.5f(x) adds 1.5 to every height. Evaluate the claim at x = 0 and x = 1. Describe the dilation.",
+          "At 0 the output goes from 1 to 1.5. At 1 it goes from 0.5 to 0.75. The differences vary. The vertical stretch has constant factor 1.5.",
+        ],
+      ],
+      280: [
+        [
+          "For f(x) = 3ˣ and g(x) = f(x) + 6, describe the vertical shift. Give both horizontal asymptotes and the new vertical intercept.",
+          "Every height increases by 6. The asymptote moves from y = 0 to y = 6. The new intercept is (0, 7).",
+        ],
+        [
+          "Compare h(x) = (1/2)ˣ − 4 to f(x) = (1/2)ˣ. Describe the vertical translation. What happens to the asymptote and the point (1, 1/2)?",
+          "The output decreases by 4 at every input. The asymptote moves from y = 0 to y = −4. The point becomes (1, −3.5).",
+        ],
+        [
+          "Let f(x) = 2ˣ − 3 and g(x) = f(x) + 5. Describe the vertical shift from f to g. Give each asymptote and compare the values at x = 2.",
+          "The graph shifts up 5 units. The asymptote moves from y = −3 to y = 2. At x = 2 the values are f(2) = 1 and g(2) = 6.",
+        ],
+      ],
+      283: [
+        [
+          "Start with y = 2ˣ. Move the graph left 3 units, stretch vertically by a factor of 2 and move it down 5 units. Write the transformed equation and check the image of (0, 1).",
+          "Use y = 2·2^(x + 3) − 5. The shift changes the input and the other steps change the output. At x = −3 the value is 2 − 5 = −3, so the image is (−3, −3).",
+        ],
+        [
+          "Reflect y = 4ˣ in the y-axis. Then shift the result right 2 units and up 1 unit. Write the equation. Check the image of (1, 4).",
+          "Reflection gives 4^(−x). Replace x with x − 2 and add 1 to get y = 4^(−(x − 2)) + 1. The image is (1, 5), which satisfies the new equation.",
+        ],
+        [
+          "Compress y = 3ˣ horizontally by a factor of 1/2. Reflect it in the x-axis and then move it up 8 units. Write the equation and check where (2, 9) goes.",
+          "The input becomes 2x. Negate the output before adding 8. This gives y = −3^(2x) + 8. At x = 1 the value is −9 + 8 = −1, so the image is (1, −1).",
+        ],
+      ],
+      288: [
+        [
+          "An account starts with $600 and pays a nominal annual rate of 8% compounded quarterly. No deposits or withdrawals occur. Write the balance after t years for whole quarters. Explain each part.",
+          "The quarterly rate is 0.08/4 = 0.02. There are 4t quarters. Multiply the initial $600 by 1.02 each quarter to get A(t) = 600(1.02)^(4t).",
+        ],
+        [
+          "A deposit of $1,250 earns a nominal 6% annual rate compounded monthly. No other transactions occur. Model the balance after t whole years. Explain why 6% is not the monthly rate.",
+          "The quoted rate covers a year. Divide 0.06 by 12 to get 0.005 per month. Each year has 12 periods. The balance in dollars is A(t) = 1250(1.005)^(12t).",
+        ],
+        [
+          "A fund starts with $800 at a nominal annual rate of 5% compounded twice per year. There are no other transactions. Write a model in years and use it to find the balance after 18 months. Round to cents.",
+          "Each half year has rate 0.05/2 = 0.025. Use A(t) = 800(1.025)^(2t) for completed periods. At t = 1.5 the exponent is 3. The balance is $861.51 to the nearest cent.",
+        ],
+      ],
+      306: [
+        [
+          "A sequence starts at a₁ = 3. For n ≥ 2, aₙ = −2aₙ₋₁ + 5. List the first five terms and show each update.",
+          "Start with 3. Compute −2(3) + 5 = −1, −2(−1) + 5 = 7, −2(7) + 5 = −9 and −2(−9) + 5 = 23. The terms are 3, −1, 7, −9, 23.",
+        ],
+        [
+          "For b₀ = 20 and bₙ = −bₙ₋₁/2 + 4 for n ≥ 1, find b₀ through b₄. Show the substitutions.",
+          "Start at index zero with 20. The updates give −10 + 4 = −6, 3 + 4 = 7, −3.5 + 4 = 0.5 and −0.25 + 4 = 3.75. The terms are 20, −6, 7, 0.5, 3.75.",
+        ],
+        [
+          "A rule gives c₁ = −2 and cₙ = 3 − 3cₙ₋₁ for n ≥ 2. Write the first five terms. Explain how the previous term enters each calculation.",
+          "Use the last result in the next step. The terms are −2, 9, −24, 75 and −222. The updates are 3 + 6, 3 − 27, 3 + 72 and 3 − 225.",
+        ],
+      ],
+      312: [
+        [
+          "Find the median of 18, 6, 9, 22, 12 and 8. Show which positions determine it.",
+          "In order the values are 6, 8, 9, 12, 18, 22. The third and fourth values give (9 + 12)/2 = 10.5.",
+        ],
+        [
+          "Seven deliveries took 42, 31, 38, 31, 26, 55 and 34 minutes. Find the median. Explain how you treated the repeated time.",
+          "Keep both observations of 31. The ordered times are 26, 31, 31, 34, 38, 42, 55. The fourth value gives a median of 34 minutes.",
+        ],
+        [
+          "Find the median of these changes in depth in centimeters. The changes are −3, 5, −8, 2, −1, 4, −6 and −2. Show the ordered list.",
+          "Order the changes as −8, −6, −3, −2, −1, 2, 4, 5. Average the two central values to get (−2 − 1)/2 = −1.5 cm.",
+        ],
+      ],
+      324: [
+        [
+          "A machine recorded lengths of 11, 9, 12, 8, 10, 11, 7 and 13 cm. How many lengths are below 11 cm? Explain how you treated 11.",
+          "The lengths below 11 cm are 9, 8, 10 and 7 cm. There are four. Neither observation of 11 is below 11.",
+        ],
+        [
+          "The temperature readings in °C were −2, −5, 3, −3, 0, −2, −7, −1 and −3. Count the readings below −2 °C. List the ones you counted.",
+          "The qualifying readings are −5, −3, −7 and −3 °C. Count both occurrences of −3 and exclude −2. The count is four.",
+        ],
+        [
+          "A log lists 3 waits of 1.5 minutes, 2 of 1.9 minutes, 6 of 2 minutes and 4 of 2.1 minutes. How many waits lasted less than 2 minutes?",
+          "Only 1.5 and 1.9 are below 2. Add their counts to get 3 + 2 = 5 waits. The six waits of exactly 2 minutes do not qualify.",
+        ],
+      ],
+      357: [
+        [
+          "Find the interquartile range of 16, 4, 12, 7, 20, 8, 14 and 5. Use the median of each half for its quartile.",
+          "Order the data as 4, 5, 7, 8, 12, 14, 16, 20. Q₁ = (5 + 7)/2 = 6 and Q₃ = (14 + 16)/2 = 15. The interquartile range is 15 − 6 = 9.",
+        ],
+        [
+          "The masses in grams are 25, 17, 23, 14, 19, 20, 22, 18 and 29. Find the interquartile range. Omit the median before finding the medians of the lower and upper halves.",
+          "Sort to get 14, 17, 18, 19, 20, 22, 23, 25, 29. Omit 20. The quartiles are (17 + 18)/2 = 17.5 g and (23 + 25)/2 = 24 g. The difference is 6.5 g.",
+        ],
+        [
+          "The daily changes in tank level in liters are −7, 6, −2, −9, 2, 6, 0, −4, 8 and 3. Use the medians of the two ordered halves. Calculate the interquartile range.",
+          "The ordered halves are −9, −7, −4, −2, 0 and 2, 3, 6, 6, 8. Their medians are −4 and 6 L. The interquartile range is 6 − (−4) = 10 L.",
+        ],
+      ],
+      364: [
+        [
+          "Delivery times have first and third quartiles of 16 and 27 minutes. Explain what the interquartile range measures. Does it tell you the full range?",
+          "The central half of the ordered delivery times spans 27 − 16 = 11 minutes, from 16 to 27 minutes. The full range depends on the shortest and longest times, which are unknown.",
+        ],
+        [
+          "For two packing lines, the quartile intervals for box mass are 41 to 46 kg and 35 to 44 kg. Compare the spread of the middle half on each line. Explain your conclusion.",
+          "The central half spans 5 kg on the first line and 9 kg on the second. The smaller interquartile range means the middle half of the masses is more tightly grouped on the first line.",
+        ],
+        [
+          "The first quartile of plant heights is 12 cm. The interquartile range is 7 cm. A gardener says the tallest plant is 19 cm. Explain what 19 cm actually represents and which heights the 7 cm describes.",
+          "The third quartile is 12 + 7 = 19 cm. The middle half of the ordered heights spans 7 cm from 12 to 19 cm. The tallest plant could be above 19 cm.",
+        ],
+      ],
+      377: [
+        [
+          "Use the box plot to report the median time in minutes. Explain how you found the center of the distribution. @box377A",
+          "The line inside the box is at 8 minutes. At least half the times are at or below 8 minutes and at least half are at or above it.",
+        ],
+        [
+          "A viewer calls the center 15 because the two edges of the box lie at 10 and 20. Estimate the plotted median to the nearest whole unit and assess the claim. @box377B",
+          "The median line lies between 10 and 15, near 12. The midpoint of the quartiles is 15, but it need not be the median. The plotted median is about 12.",
+        ],
+        [
+          "Estimate the median from this box plot. Give the two adjacent labeled ticks that enclose it. Which mark did you read? @box377C",
+          "The line inside the box lies halfway between 20 and 25. The median is about 22.5. The whisker tips show extremes.",
+        ],
+      ],
+      379: [
+        [
+          "The whiskers reach the smallest and largest values. Find the range and interquartile range. Describe the spread of the middle half. @box379A",
+          "The extremes are 2 and 18. The range is 16. The box runs from 6 to 12, so the middle half spans 6 units.",
+        ],
+        [
+          "The whiskers end at the extreme values. Compare the full span with the spread of the middle half. Give both differences and their ratio. @box379B",
+          "The range is 45 − 5 = 40. The interquartile range is 35 − 15 = 20. The full span is twice the width of the box.",
+        ],
+        [
+          "Read the box and both whiskers. Compute the interquartile range and the full range. Which outer quarter spans more units? The whisker tips give the extremes. @box379C",
+          "The box spans 14 − 8 = 6. The range is 24 − 6 = 18. The lower quarter spans 2 units and the upper quarter spans 10. The upper quarter is more spread out.",
+        ],
+      ],
+      399: [
+        [
+          "A survey records 120 visitors. Of 45 visitors who arrived by bus, 18 bought a guide. Find the relative frequency of buying a guide among bus arrivals. Give a percent and explain the denominator.",
+          "The bus arrivals form the group of 45. Of these, 18 bought a guide. The conditional relative frequency is 18/45 = 40%.",
+        ],
+        [
+          "A store sold 160 lamps. Of the 64 rechargeable lamps, 24 had a clip. A total of 60 lamps had a clip. Among lamps with a clip, what fraction were rechargeable? Explain.",
+          "Restrict the group to the 60 lamps with a clip. Of these, 24 were rechargeable, so the fraction is 24/60 = 2/5.",
+        ],
+        [
+          "Of 90 bookings, 36 were for weekends and 54 for weekdays. Of the weekend bookings, 9 were canceled. Among weekend bookings, find the relative frequency of keeping the booking. Explain the group you used.",
+          "There were 36 weekend bookings. Of these, 36 − 9 = 27 were kept. The relative frequency is 27/36 = 0.75.",
+        ],
+      ],
+      401: [
+        [
+          "A shelter counted 150 animals. Of 60 cats, 21 had a microchip. Find the relative frequency of being both a cat and microchipped among all animals. Explain your denominator.",
+          "Use the count that meets both conditions, 21. The total is all 150 animals. The joint relative frequency is 21/150 = 0.14.",
+        ],
+        [
+          "A market sampled 240 bags of fruit. Of the 90 bags packed locally, 36 contained pears. Find the percent of all sampled bags that contained pears and were packed locally.",
+          "Both conditions apply to 36 bags. Divide by the full sample to get 36/240 = 0.15, or 15%.",
+        ],
+        [
+          "A workshop made 80 bowls and 120 plates. Of the plates, 34 were blue. These are the only two products. What fraction of all pieces were blue plates? Show how you chose the total.",
+          "There were 80 + 120 = 200 pieces. The blue plates form one group of 34 pieces. Their joint relative frequency is 34/200 = 17/100.",
+        ],
+      ],
+      402: [
+        [
+          "A shop sold 200 notebooks. Of these, 84 were lined. Of the lined notebooks, 31 had a hard cover. What percent of all notebooks were lined, regardless of cover?",
+          "Combine all cover types by using the total of 84 lined notebooks. The marginal relative frequency is 84/200 = 42%.",
+        ],
+        [
+          "A ferry carried 48 cyclists and 72 walkers. Of these, 18 cyclists and 12 walkers used a day pass. Each passenger appears in exactly one group. Find the relative frequency of day passes among all passengers.",
+          "The day pass total is 18 + 12 = 30. There are 48 + 72 = 120 passengers. The marginal relative frequency is 30/120 = 0.25.",
+        ],
+        [
+          "A farm packed 250 boxes in two sizes. There were 95 small boxes. Of all boxes, 40 large ones went to cafés. Find the fraction of all boxes that were large, regardless of destination.",
+          "The two sizes give 250 − 95 = 155 large boxes. Use all destinations. The fraction is 155/250 = 31/50.",
+        ],
+      ],
+      410: [
+        [
+          "Of 100 tickets, 40 were for evening shows and 25 were discounted. Ten met both conditions. Compare the fraction discounted among evening tickets with the fraction for evening shows among discounted tickets.",
+          "The first condition selects 40 evening tickets and gives 10/40 = 25%. The reverse selects 25 discounted tickets and gives 10/25 = 40%. The shared count is the same, but the groups differ.",
+        ],
+        [
+          "A library has 80 new books. Of these, 30 are fiction and 24 are illustrated. Eighteen are both. One reader reports 18/24 for the fraction illustrated among fiction books. Explain what the ratio answers and give the correct ratio.",
+          "The denominator 24 selects illustrated books. Of those, 18/24 = 75% are fiction. Among the 30 fiction books, 18/30 = 60% are illustrated.",
+        ],
+        [
+          "A studio made 60 mugs. Twenty are tall, 20 are green and 8 are both. Compare the fraction green among tall mugs with the fraction tall among green mugs. Are the questions equivalent?",
+          "The first uses the 20 tall mugs. The second uses the 20 green mugs. Both ratios are 8/20 = 40% because the group sizes match. They describe different groups.",
+        ],
+      ],
+      414: [
+        [
+          "Among parcels sent by air, the relative frequency of arriving early is 0.28. Interpret this result in words. Does it give the fraction of early arrivals sent by air?",
+          "Of the parcels sent by air, 28% arrived early. The reversed question uses all early arrivals as its group. This result alone cannot answer it.",
+        ],
+        [
+          "A museum reports that 3/5 of visitors who booked online selected a morning tour. Explain the proportion in words. Can you infer that 60% of all visitors selected morning tours?",
+          "Of visitors who booked online, 60% chose a morning tour. The result does not cover visitors who booked another way. The overall proportion could differ.",
+        ],
+        [
+          "A table lists 17% in the damaged column for shipments by rail. Each row sums to 100% within one shipping method. Interpret the entry. State which shipments form the reference group.",
+          "The reference group is all shipments by rail. Within that group, 17% were damaged.",
+        ],
+      ],
+      415: [
+        [
+          "A table uses percentages of all bicycles at a store. The cell for red mountain bikes shows 12%. The mountain bike row total is 35%. Explain each percent. Identify the joint and marginal frequencies.",
+          "Of all bicycles, 12% are both red and mountain bikes. This is the joint relative frequency. Of all bicycles, 35% are mountain bikes of any color. This is the marginal relative frequency.",
+        ],
+        [
+          "Of all meal orders, 26% were takeaway orders and 9% were takeaway orders with soup. A server says 9% of takeaway orders included soup. Explain both percentages and assess the claim.",
+          "The 26% is the marginal relative frequency of takeaway orders across all meal types. The 9% is the joint relative frequency of takeaway orders with soup among all orders. Among takeaway orders the fraction is 9/26, about 35%.",
+        ],
+        [
+          "A park groups visits by day type and travel method. Percentages use all visits. The weekend and bicycle cell is 8%. The bicycle column total is 20%. Explain each entry and the difference between them.",
+          "The joint 8% describes visits that occurred on a weekend and involved a bicycle. The marginal 20% describes bicycle visits on all days. The difference of 12 percentage points represents weekday bicycle visits as a share of all visits.",
+        ],
+      ],
+      416: [
+        [
+          "How many blue items are large? Identify the two labels you used. @s416a",
+          "Use the Large row and the Blue column. The joint count at their intersection is 9.",
+        ],
+        [
+          "Read the count for bags that are both small and sealed. How many small bags are open? @s416b",
+          "In the Small row, the Sealed column gives 14. The Open column gives 6. Both are interior counts.",
+        ],
+        [
+          "How many orders arrived late by rail? Is this the total number sent by rail? Justify your answer. @s416c",
+          "The Rail row and Late column meet at 7. The row total is 25 because it includes 18 on-time orders as well.",
+        ],
+      ],
+      417: [
+        [
+          "How many packages are light, regardless of route? How many used route B, regardless of weight? Show which totals you read. @s417a",
+          "Read 24 at the end of the Light row and 19 at the bottom of column B. Both totals include the other category.",
+        ],
+        [
+          "Read the number of metal parts of any color and the number of white parts of either material. Check each margin by addition. @s417b",
+          "The Metal row totals 23 = 14 + 9. The White column totals 17 = 9 + 8. Neither number is the grand total.",
+        ],
+        [
+          "How many shipments came by air? How many arrived early across both methods? Explain why the grand total cannot answer either question. @s417c",
+          "The Air row total is 32. The Early column total is 22. The grand total of 50 includes both methods and both arrival categories.",
+        ],
+      ],
+      418: [
+        [
+          "A game accepts the rule that each completed lap earns two points. A rider completes four laps. A judge states that the rider earns eight lap points. Identify the axiom, the given fact and the conclusion. Explain the deduction.",
+          "The axiom is the accepted two-point rule. Four completed laps are given. Multiplication gives 4 × 2 = 8 lap points. This result follows from the rule and the fact.",
+        ],
+        [
+          "A geometry system starts with the statement that exactly one line passes through any two distinct points. Points A and B are distinct. Lines ℓ and m both pass through A and B. Classify the starting statement and the claim ℓ = m. Justify the claim.",
+          "The system accepts the first statement as an axiom. The two distinct points and the lines through them are given. Uniqueness forces ℓ and m to be the same line. Their equality is a conclusion.",
+        ],
+        [
+          "A design code accepts two rules. Every badge is round or square, never both. Every square badge has a border. A badge has no border. Which statements are axioms? Which statement about its shape follows by reasoning? Explain.",
+          "The code accepts both rules as axioms. The absent border is a fact about this badge. A square would require a border, so this badge cannot be square. The first rule then implies that it is round.",
+        ],
+      ],
+      422: [
+        [
+          "A system states that any two distinct points determine one line. Points R and S are distinct and lie on plane P. The system also states that a line through two distinct points of a plane lies in that plane. What follows about the line RS? Cite both rules.",
+          "The first rule gives a unique line through R and S. Both points are in P, so the second rule places the entire line RS in P.",
+        ],
+        [
+          "In a puzzle, each tile has exactly one symbol. Every tile with a star is gold. Every gold tile carries an even number. Tile T shows a star. Derive two facts about T. Does the information force every even tile to have a star?",
+          "The star rule gives a gold tile. The gold rule then gives an even number. Neither rule requires an even tile to be gold or to have a star. An even tile with a different symbol and color is possible.",
+        ],
+        [
+          "A route system accepts two rules. Every express route stops at Central. No route that stops at Central stops at West. Route H is express. Route J stops at West. What must follow about the two routes? Give reasons.",
+          "H stops at Central by the first rule. The second excludes West from H. Since J stops at West, J cannot stop at Central. The first rule then excludes J from the express routes.",
+        ],
+      ],
+      425: [
+        [
+          "Name the labeled points. Give two names for the drawn line. Name the plane using three points. Explain why A, B and C alone cannot name a unique plane. @planeA",
+          "The points are A, B, C and D. Line AB is also line AC. The plane can be named ABD. The three collinear points lie on one line. Many planes contain that line. Accept any three noncollinear labels on the plane.",
+        ],
+        [
+          "Identify the marked points. A student names the plane PQR. Is that name sufficient? Give two names for the drawn line and a valid name for the plane. @planeB",
+          "The points are P, Q, R and S. The line is PQ or QR. Since P, Q and R lie on one line, they cannot identify a unique plane. Use plane PQS.",
+        ],
+        [
+          "Name each point. Name the drawn line without using X. Pick three labels that identify one plane. Explain why the other three labels left after removing Z would fail. @planeC",
+          "The points are W, X, Y and Z. Line WY passes through X. Name the plane WXZ. Without Z, the points W, X and Y are collinear and lie in many planes.",
+        ],
+      ],
+      429: [
+        [
+          "Read the two coordinates. Find the length of the segment between them. Reverse the order of subtraction to check. @lengthA",
+          "The points are at −4 and 5. The length is |5 − (−4)| = 9 units. Reversing gives |−4 − 5| = 9.",
+        ],
+        [
+          "Use the marked points to find the segment length. Explain why a negative coordinate does not imply negative length. @lengthB",
+          "The coordinates are −8 and −2. The length is |−2 − (−8)| = 6 units. The absolute difference is nonnegative in either order.",
+        ],
+        [
+          "Read both endpoints of the segment. Measure its length in units. Would starting at the right endpoint change the length? Show your check. @lengthC",
+          "The endpoints are 2 and 9. The distance is |9 − 2| = 7 units. Moving left gives |2 − 9| = 7 units as well.",
+        ],
+      ],
+      431: [
+        [
+          "Point M lies strictly between A and B. Decide whether AM \u003c AB is always, sometimes or never true. Explain your reasoning.",
+          "Always. AB = AM + MB. Since M and B are distinct, MB > 0. Adding that positive length makes AB greater than AM.",
+        ],
+        [
+          "Distinct points P, Q, R and S lie on one line in that order. Classify QR ≥ PS as always, sometimes or never true. Explain using the adjacent lengths.",
+          "Never. PS = PQ + QR + RS. Both PQ and RS are positive, so PS exceeds QR.",
+        ],
+        [
+          "Point V lies strictly between U and W. Classify UV \u003c UW and UV \u003c VW separately as always, sometimes or never true. Justify both.",
+          "UV \u003c UW always holds because UW = UV + VW and VW is positive. UV \u003c VW sometimes holds. On a segment of length 10, UV could be 3 with VW = 7 or UV could be 6 with VW = 4.",
+        ],
+      ],
+      434: [
+        [
+          "A, B, C, D and E are equally spaced on a line in that order. AE = 36 cm. Find BC and BD. Explain how many equal segments you used.",
+          "Four equal segments make AE. Each is 36 ÷ 4 = 9 cm. Thus BC = 9 cm and BD = 2 × 9 = 18 cm.",
+        ],
+        [
+          "M is the midpoint of segment PQ. The lengths in meters are PM = 3x + 2 and MQ = 5x − 8. Find x, PM and PQ.",
+          "The midpoint gives 3x + 2 = 5x − 8. Thus 2x = 10 and x = 5. Both halves are 17 m, so PQ = 34 m.",
+        ],
+        [
+          "Distinct points J, K, L and M lie in order on a segment. JK and LM are congruent. KL = 7 mm and JM = 31 mm. Find each outer length and JL.",
+          "The outer lengths total 31 − 7 = 24 mm. Congruence gives JK = LM = 12 mm. Add KL to get JL = 19 mm.",
+        ],
+      ],
+      435: [
+        [
+          "Point K is between J and L. Write the segment addition equation. If JK = 8 cm and JL = 21 cm, find KL.",
+          "K splits JL into two adjacent lengths. JK + KL = JL. Thus 8 + KL = 21 and KL = 13 cm.",
+        ],
+        [
+          "A road runs straight from R through S to T. Distances in kilometers are RS = 2x, ST = x + 3 and RT = 24. Write a segment addition equation. Find x and ST.",
+          "S is between R and T, so RS + ST = RT. Then 2x + x + 3 = 24, giving x = 7. Thus ST = 10 km.",
+        ],
+        [
+          "Points F, E, D and C lie on one line in that order. Write two different sums for FC using E and D as the respective dividing points. Expand each sum into adjacent lengths.",
+          "At E, FC = FE + EC. At D, FC = FD + DC. Use EC = ED + DC and FD = FE + ED. Both sums give FC = FE + ED + DC.",
+        ],
+      ],
+      436: [
+        [
+          "Find the distance between A(−4, 2) and B(2, −6). Show each coordinate change and give the exact length.",
+          "From A to B the changes are 2 − (−4) = 6 and −6 − 2 = −8. The distance is √(6² + (−8)²) = √100 = 10 units.",
+        ],
+        [
+          "On a map, each grid unit represents 2 km. Two camps lie at (5, −2) and (−1, 1). Use the distance formula to find the exact straight-line distance in kilometers.",
+          "The changes are −6 and 3. The distance is √(36 + 9) = 3√5 grid units. Multiply by 2 km per unit to get 6√5 km.",
+        ],
+        [
+          "A segment joins (−3.5, −1) to (−0.5, 3). Calculate its length. Explain why reversing the endpoints gives the same result.",
+          "The changes are 3 and 4. The distance is √(3² + 4²) = 5 units. Reversing the endpoints gives −3 and −4, whose squares stay the same.",
+        ],
+      ],
+      440: [
+        [
+          "Are AB and CD congruent for A(−3, 1), B(1, 4), C(6, 2) and D(3, 6)? Justify with lengths.",
+          "AB² = 4² + 3² = 25. CD² = (−3)² + 4² = 25. Each length is 5 units, so the segments are congruent.",
+        ],
+        [
+          "Segment PQ runs from (1, −4) to (3, 2). Segment RS runs from (−2, 5) to (2, 1). Their absolute coordinate changes both sum to 8. Does this prove congruence? Decide by calculation.",
+          "PQ² = 2² + 6² = 40. RS² = 4² + (−4)² = 32. The unequal squared distances show that the segments have different lengths despite the equal sums.",
+        ],
+        [
+          "A segment from (−2, 5) to (4, −3) is compared with a horizontal segment from (−7, −1) to (3, −1). Determine whether the segments are congruent. Show your comparison.",
+          "The first squared length is 6² + (−8)² = 100. The second is 10² + 0² = 100. Both lengths are 10 units, so the segments are congruent.",
+        ],
+      ],
+      443: [
+        [
+          "A is at −8 and B is at 12 on a number line. Find the coordinate three fifths of the way from A to B. Show your direction of travel.",
+          "The signed change is 12 − (−8) = 20. Move 3/5 × 20 = 12 units right from −8. The coordinate is 4.",
+        ],
+        [
+          "On a number line, P has coordinate 17 and Q has coordinate −7. Find the coordinate of the point one quarter of the way from P to Q.",
+          "The displacement is −7 − 17 = −24. One quarter is −6. Start at 17 and move left 6 to reach 11.",
+        ],
+        [
+          "A marker is at −2.5 and a gate at −10 on a number line. Locate the point two thirds of the way from the marker to the gate. Check the remaining distance.",
+          "The displacement is −10 − (−2.5) = −7.5. Add two thirds of this to −2.5 to get −7.5. The remaining distance to −10 is 2.5, one third of the total.",
+        ],
+      ],
+      445: [
+        [
+          "Find the midpoint of A(−6, 9) and B(4, −3). Check both displacements.",
+          "Average each pair of coordinates. The midpoint is ((−6 + 4)/2, (9 − 3)/2) = (−1, 3). Each half moves 5 units right and 6 down.",
+        ],
+        [
+          "Find the midpoint of the segment from (−7, −2) to (−2, 5). Give exact coordinates and check the two halves.",
+          "The averages are −9/2 and 3/2. The midpoint is (−4.5, 1.5). Both halves have the same displacement (2.5, 3.5).",
+        ],
+        [
+          "A straight cable has endpoints at (2.4, −1.6) and (8.2, −1.6) in meters. Where is the halfway mark? Verify the two lengths.",
+          "Average the x values to get 10.6/2 = 5.3. The common y value is −1.6. The halfway mark is (5.3, −1.6). Each horizontal half measures 2.9 m.",
+        ],
+      ],
+      447: [
+        [
+          "Sketch ∠RPS. Identify the vertex and name both sides as rays. Give a second three-letter name for the same angle.",
+          "P is the vertex. Both sides start at P. They are rays PR and PS. Reversing the outer letters gives ∠SPR.",
+        ],
+        [
+          "Two rays start at W. One passes through J and one through K. The rays form a right angle. Draw and name the angle in both orders. Identify its vertex and sides.",
+          "The vertex is W. Rays WJ and WK are the two sides. Both ∠JWK and ∠KWJ name the angle. The common endpoint comes second.",
+        ],
+        [
+          "Points N, O and P lie in order on a line. Point Q is off the line. Sketch the two adjacent angles made by ray OQ and the line. Name the angles, each pair of sides and the shared vertex.",
+          "The common vertex is O. Rays ON and OQ form ∠NOQ. Rays OQ and OP form ∠QOP. Ray OQ is the common side. Accept reversed outer letters.",
+        ],
+      ],
+      448: [
+        [
+          "Ray BD bisects ∠ABC. Ray BE lies inside ∠DBC. If ∠ABE measures 68° and ∠EBC measures 22°, find the measures of ∠ABD and ∠DBE.",
+          "Add 68° and 22° to get 90° for ∠ABC. The bisector makes ∠ABD and ∠DBC each 45°. Subtract 22° from 45° to get ∠DBE = 23°.",
+        ],
+        [
+          "Ray QT lies inside ∠PQR. Ray QS bisects ∠PQT. If ∠PQS measures 27° and ∠TQR measures 38°, find the measures of ∠PQR and ∠SQR.",
+          "The two halves of ∠PQT are 27° each. Thus ∠PQT = 54°. Add 38° to get ∠PQR = 92°. The angle ∠SQR measures 27° + 38° = 65°.",
+        ],
+        [
+          "Ray VX bisects ∠UVW. The two halves measure (3x + 4)° and (5x − 12)°. Find x and the whole angle. Would an interior ray alone justify your equation?",
+          "The bisector gives 3x + 4 = 5x − 12. Thus x = 8 and each half is 28°. Their sum is 56°. An interior ray alone permits addition but does not guarantee equal parts.",
+        ],
+      ],
+      450: [
+        [
+          "Lines AB and CD are perpendicular at O. Ray OE lies inside ∠AOC. The angles ∠AOE and ∠EOC measure (2x + 5)° and (3x + 10)°. Write and solve an equation. Find both measures.",
+          "The perpendicular lines give a 90° angle. Solve 2x + 5 + 3x + 10 = 90 to get x = 15. The angles are 35° and 55°.",
+        ],
+        [
+          "Rays JK and JL are perpendicular. Ray JM splits ∠KJL into two angles. The larger is twice the smaller plus 6°. Find the measures. Show the equation.",
+          "Let x be the smaller measure in degrees. The two angles form a right angle, so x + 2x + 6 = 90. Then x = 28. The larger angle is 62°.",
+        ],
+        [
+          "Two perpendicular paths meet at P. Three adjacent angles fill one corner. Their measures are 21°, (4t − 1)° and (t + 5)°. Find t and all three angles. State why your total is valid.",
+          "The paths form a right angle, so 21 + 4t − 1 + t + 5 = 90. Thus 5t = 65 and t = 13. The measures are 21°, 51° and 18°.",
+        ],
+      ],
       451: [
         [
           "Each grid unit is 1 cm. Find the perimeter and area of the rectangle. Find the circumference and area of the separate circle. Use exact values. @measureA",
@@ -92770,6 +94266,34 @@
           "The six sides total 6 + 2 + 3 + 2 + 3 + 4 = 20 cm. Subtract a 3 by 2 corner from a 6 by 4 rectangle to get 18 cm². Radius 2.5 cm gives circumference 5π cm and area 6.25π cm². Length uses cm and area uses cm².",
         ],
       ],
+      453: [
+        [
+          "Identify the rigid motion that takes the solid triangle to the dashed one. Specify its line, vector or center and angle. Check two vertices. @plot453A",
+          "Reflect in the y-axis. The rule (x, y) ↦ (−x, y) sends (1, 1) to (−1, 1) and (3, 1) to (−3, 1). The vertical side keeps its direction. The horizontal side reverses.",
+        ],
+        [
+          "Compare the solid triangle with its dashed image. Name the rigid motion and give its rule. Explain how the vertices support your choice. @plot453B",
+          "Translate 5 right and 4 down. The rule is (x, y) ↦ (x + 5, y − 4). For example, (−4, 1) moves to (1, −3) and (−1, 1) moves to (4, −3). All three displacements agree.",
+        ],
+        [
+          "Name the rigid motion from the solid outline to the dashed image. Give a precise description and verify the long leg under your motion. @plot453C",
+          "Rotate 90° counterclockwise about the origin. The rule (x, y) ↦ (−y, x) sends (1, 1) to (−1, 1) and (4, 1) to (−1, 4). The long leg turns from rightward to upward.",
+        ],
+      ],
+      454: [
+        [
+          "Graph triangle A(1, 2), B(4, 2), C(1, 5). Reflect it across the x-axis. Translate that image by (−2, 1). Then rotate the result 90° counterclockwise about the origin. List the vertices after each motion.",
+          "In A, B, C order, reflection gives (1, −2), (4, −2), (1, −5). Adding (−2, 1) gives (−1, −1), (2, −1), (−1, −4). The rule (−y, x) gives (1, −1), (1, 2), (4, −1).",
+        ],
+        [
+          "Plot the triangle with vertices P(−3, 1), Q(−1, 1) and R(−2, 4). Draw three separate images of the original. Translate by (2, −3), reflect across the y-axis and rotate 180° about the origin. Give each image in vertex order.",
+          "In P, Q, R order, add the vector to get (−1, −2), (1, −2), (0, 1). Negate only x for (3, 1), (1, 1), (2, 4). Negate both coordinates for (3, −1), (1, −1), (2, −4).",
+        ],
+        [
+          "Graph the triangle with vertices (1, −2), (3, −1) and (2, 1). Rotate it 90° clockwise about the origin. Reflect the result across y = x. Then translate by (1, 2). Label the vertices after each step.",
+          "In the given order, (y, −x) gives (−2, −1), (−1, −3), (1, −2). Swap coordinates to get (−1, −2), (−3, −1), (−2, 1). Add the vector for (0, 0), (−2, 1), (−1, 3).",
+        ],
+      ],
       455: [
         [
           "Name and classify each solid as a polyhedron or a non-polyhedron. Explain which surfaces decide. A. Two parallel congruent triangular bases joined by three rectangular faces. B. Two parallel congruent circular bases joined by a curved side.",
@@ -92782,6 +94306,20 @@
         [
           "Name both solids. Decide whether each is a polyhedron and justify your answer. A. A solid bounded by six congruent square faces. B. A ball whose surface points are all the same distance from its center.",
           "A. A cube is a polyhedron because all six faces are polygons. B. A sphere has a curved surface and no polygonal faces, so it is a non-polyhedron.",
+        ],
+      ],
+      456: [
+        [
+          "Find total surface area and volume for each closed solid. Use exact values. All lengths are in cm. A. A 2 by 3 by 5 rectangular prism. B. A right circular cylinder of radius 2 and height 6. C. A regular square pyramid with base side 6 and height 4. D. A right circular cone of radius 3 and height 4.",
+          "Give areas in cm² and volumes in cm³. A. Area = 2(6 + 10 + 15) = 62. Volume = 6 × 5 = 30. B. Area = 2π(4 + 12) = 32π. Volume = 4π × 6 = 24π. C. Slant height = √(3² + 4²) = 5. Area = 36 + 4 × 6 × 5/2 = 96. Volume = 36 × 4/3 = 48. D. Slant height = 5. Area = 9π + 15π = 24π. Volume = 9π × 4/3 = 12π.",
+        ],
+        [
+          "All lengths are in meters. Find the exact volume and total surface area of each closed solid. A. A right prism of length 8 with right triangle bases of legs 3 and 4. B. A right circular cylinder of diameter 6 and height 5. C. A regular square pyramid of base side 10 and slant height 13. D. A right circular cone of radius 5 and slant height 13.",
+          "Use m³ for volumes and m² for areas. A. The hypotenuse is 5. Volume = 6 × 8 = 48. Area = 2 × 6 + 12 × 8 = 108. B. Radius = 3. Volume = 9π × 5 = 45π. Area = 18π + 30π = 48π. C and D have height √(13² − 5²) = 12. C. Volume = 100 × 12/3 = 400. Area = 100 + 4 × 10 × 13/2 = 360. D. Volume = 25π × 12/3 = 100π. Area = 25π + 65π = 90π.",
+        ],
+        [
+          "Four closed solids have perpendicular height 3 cm. A right square prism and a regular square pyramid have base side 8 cm. A right circular cylinder and a right circular cone have diameter 8 cm. Compute each total surface area and volume. Give exact answers.",
+          "Use cm² for areas and cm³ for volumes. Prism area = 2 × 64 + 32 × 3 = 224. Volume = 64 × 3 = 192. The pyramid and cone have slant height √(4² + 3²) = 5. Pyramid area = 64 + 32 × 5/2 = 144. Volume = 64 × 3/3 = 64. Radius = 4 cm. Cylinder area = 32π + 24π = 56π. Volume = 16π × 3 = 48π. Cone area = 16π + 20π = 36π. Volume = 16π × 3/3 = 16π.",
         ],
       ],
       457: [
@@ -92812,6 +94350,76 @@
           "The net forms a 3 cm by 2 cm by 5 cm rectangular prism. The strip covers 5(3 + 2 + 3 + 2) = 50 cm². Add both ends for 50 + 2 × 6 = 62 cm². Fold the strip to meet the two outside edges. The opposite pairs are A and C, B and D, E and F.",
         ],
       ],
+      470: [
+        [
+          "For integers, consider the statement “If n is divisible by 6, then n is even.” Identify the hypothesis and conclusion. Write the converse, inverse and contrapositive.",
+          "The hypothesis is that n is divisible by 6. The conclusion is that n is even. Converse. If n is even, then 6 divides n. Inverse. If 6 does not divide n, then n is odd. Contrapositive. If n is odd, then 6 does not divide n.",
+        ],
+        [
+          "Consider “If a quadrilateral is a square, then its diagonals are congruent.” Name the hypothesis and conclusion. Write the converse, inverse and contrapositive about quadrilaterals.",
+          "The hypothesis is that the quadrilateral is a square. The conclusion is that its diagonals are congruent. Converse. If the diagonals are congruent, then it is a square. Inverse. If it is not a square, then its diagonals are not congruent. Contrapositive. If its diagonals are not congruent, then it is not a square.",
+        ],
+        [
+          "Let x be real. Identify the hypothesis and conclusion of “If x > 3, then x² > 9.” Give the converse, inverse and contrapositive. Include all boundary cases in the negations.",
+          "The hypothesis is x > 3. The conclusion is x² > 9. The converse is x² > 9 ⇒ x > 3. The inverse is x ≤ 3 ⇒ x² ≤ 9. The contrapositive is x² ≤ 9 ⇒ x ≤ 3. Negating a strict greater-than comparison includes equality.",
+        ],
+      ],
+      474: [
+        [
+          "M is the midpoint of AB. The lengths in cm are AM = 3x + 1 and MB = x + 9. Prove AB = 26 cm. Write a two-column proof with a reason for each statement.",
+          "One proof, with each statement followed by its reason. M is the midpoint and the expressions give AM and MB | Given. AM = MB | Definition of midpoint. 3x + 1 = x + 9 | Substitution. 2x = 8 | Subtraction. x = 4 | Division. AM = MB = 13 cm | Substitution. AB = AM + MB | Segment addition. AB = 26 cm | Substitution and addition.",
+        ],
+        [
+          "Ray BD bisects ∠ABC and ray EG bisects ∠DEF. Angles ABC and DEF are congruent. Write a two-column proof that ∠ABD and ∠DEG are congruent.",
+          "Accept equivalent statement and reason pairs. Both given rays bisect their angles and ∠ABC ≅ ∠DEF | Given. m∠ABC = m∠DEF | Definition of congruent angles. m∠ABD = m∠ABC/2 and m∠DEG = m∠DEF/2 | Angle bisectors and angle addition. m∠ABD = m∠DEG | Substitution. ∠ABD ≅ ∠DEG | Definition of congruent angles.",
+        ],
+        [
+          "Distinct points A, B, C and D occur in that order on a line. Segments AC and BD are congruent. Write a two-column proof that segments AB and CD are congruent. Give a reason at each step.",
+          "One sequence of statement and reason pairs. Points occur in order and AC ≅ BD | Given. AC = BD | Definition of congruent segments. AC = AB + BC and BD = BC + CD | Segment addition. AB + BC = BC + CD | Substitution. AB = CD | Subtraction of BC. AB ≅ CD | Definition of congruent segments.",
+        ],
+      ],
+      486: [
+        [
+          "Find the distance from P(4, 1) to the line y = x + 1. Give the perpendicular foot and verify that it lies on the line.",
+          "A perpendicular has slope −1 and equation y = −x + 5. Equating the two expressions gives x = 2, y = 3. The foot (2, 3) satisfies 3 = 2 + 1. The distance is √(2² + 2²) = 2√2 units.",
+        ],
+        [
+          "Find the shortest distance from (−2, 6) to the line x = 3. Give the nearest point and explain why it is nearest.",
+          "The given line is vertical. The horizontal through (−2, 6) meets it at (3, 6). The perpendicular length is 3 − (−2) = 5 units. Any other point adds a nonzero vertical change.",
+        ],
+        [
+          "Find the exact distance from (5, 7) to the line y = −2x + 2. Identify the foot of the perpendicular. Show how you found it.",
+          "The perpendicular slope is 1/2. Solve y = (x − 5)/2 + 7 and y = −2x + 2 to get x = −1, y = 4. The foot is (−1, 4). The distance is √(6² + 3²) = 3√5 units.",
+        ],
+      ],
+      489: [
+        [
+          "Plot triangle A(−2, 1), B(1, 3), C(2, 1). Graph its reflection across the x-axis. Name the image points and check the mirror line using B and its image.",
+          "Negate each y value to get A′(−2, −1), B′(1, −3), C′(2, −1). Connect them. BB′ is vertical and has midpoint (1, 0), so the x-axis bisects it at a right angle.",
+        ],
+        [
+          "Graph the rectangle with successive vertices (−3, 1), (0, 1), (0, 3), (−3, 3). Reflect it across x = 1. Graph and list the new vertices. Check one pair.",
+          "The rule is (2 − x, y). Join (5, 1), (2, 1), (2, 3), (5, 3) in order and close the rectangle. For the first pair the midpoint is (1, 1). The joining segment is perpendicular to x = 1.",
+        ],
+        [
+          "Graph triangle P(−3, 2), Q(1, 1), R(−2, −1) and its reflection across y = x. Label the image coordinates. Explain which vertex stays fixed.",
+          "Swap the coordinates. Join P′(2, −3), Q′(1, 1) and R′(−1, −2). Q stays fixed because it lies on y = x. The segment PP′ has slope −1 and midpoint (−0.5, −0.5) on the mirror.",
+        ],
+      ],
+      493: [
+        [
+          "Translate triangle K(−4, 2), L(0, 1), M(−1, 5) by vector (3, −2). Give all three image points and check the displacement of L.",
+          "Add 3 to each x and subtract 2 from each y. The images are K′(−1, 0), L′(3, −1), M′(2, 3). L moves by (3 − 0, −1 − 1) = (3, −2).",
+        ],
+        [
+          "A robot follows the vector from A(2, −1) to B(−3, 3). Apply this translation to the segment joining (1, 0) to (5, −2). Find both image endpoints.",
+          "The vector is (−3 − 2, 3 − (−1)) = (−5, 4). Add it to each endpoint to get (−4, 4) and (0, 2).",
+        ],
+        [
+          "A translation has vector (−1.5, −2). Find the images of P(−2, 4.5) and Q(3.5, 0). Show that both points move by the stated vector.",
+          "Subtract 1.5 from x and 2 from y. The images are P′(−3.5, 2.5) and Q′(2, −2). In both pairs, image minus original gives (−1.5, −2).",
+        ],
+      ],
       504: [
         [
           "Sketch a rectangle 6 cm long and 3 cm wide. Draw every line of symmetry. Give the number of lines and explain why a diagonal does or does not qualify.",
@@ -92824,6 +94432,34 @@
         [
           "Sketch a regular hexagon. Draw every line of symmetry. Count the lines and explain how they act on the vertices.",
           "Draw three lines through opposite vertices and three through the midpoints of opposite sides. Each first type fixes two vertices and exchanges the others in pairs. Each second type exchanges all six vertices in pairs. There are six lines.",
+        ],
+      ],
+      506: [
+        [
+          "Two interior angles of a triangle measure 48° and 73°. Find the third interior angle. Explain why the three measures fit a triangle.",
+          "The three interior angles total 180°. The third is 180° − 48° − 73° = 59°. All three are positive and total 180°.",
+        ],
+        [
+          "The interior angles of a triangle measure (2x + 5)°, (3x − 10)° and 65°. Find x and all three measures. Check the sum.",
+          "Angle addition gives 2x + 5 + 3x − 10 + 65 = 180. Thus 5x = 120 and x = 24. The measures are 53°, 62° and 65°, which total 180°.",
+        ],
+        [
+          "An exterior angle at vertex A of triangle ABC forms a straight angle with the interior angle at A. It measures 124°. Angle B measures 47°. Find the interior angles at A and C. Use the triangle angle sum.",
+          "The interior angle at A measures 180° − 124° = 56°. The interior angle at C then measures 180° − 56° − 47° = 77°. The three interior angles total 180°.",
+        ],
+      ],
+      508: [
+        [
+          "A rigid motion takes triangle ABC to a triangle with A landing on R, B on P and C on Q. Write a congruence statement starting with ABC. List every corresponding pair of sides and angles.",
+          "The vertex order gives △ABC ≅ △RPQ. Corresponding sides are AB ≅ RP, BC ≅ PQ and CA ≅ QR. Corresponding angles are ∠A ≅ ∠R, ∠B ≅ ∠P and ∠C ≅ ∠Q.",
+        ],
+        [
+          "A reflection maps quadrilateral JKLM onto another quadrilateral. The pairs are K with W, M with Y, J with Z and L with X. Write the congruence statement in JKLM order. Name all corresponding sides and angles.",
+          "Track J, K, L, M in order to get JKLM ≅ ZWXY. The sides are JK ≅ ZW, KL ≅ WX, LM ≅ XY and MJ ≅ YZ. The angles are ∠J ≅ ∠Z, ∠K ≅ ∠W, ∠L ≅ ∠X and ∠M ≅ ∠Y.",
+        ],
+        [
+          "Two congruent triangles have lengths AB = 5, BC = 7, CA = 8, XY = 8, YZ = 5 and ZX = 7 in centimeters. Match the vertices using the side lengths. Write the congruence statement starting with ABC. Name every matching side and angle pair.",
+          "The 5 cm and 8 cm sides meet at A and Y. The 5 cm and 7 cm sides meet at B and Z. Thus △ABC ≅ △YZX. The sides are AB ≅ YZ, BC ≅ ZX and CA ≅ XY. The angles are ∠A ≅ ∠Y, ∠B ≅ ∠Z and ∠C ≅ ∠X.",
         ],
       ],
       523: [
@@ -93918,6 +95554,454 @@
           "A. The density is 540 ÷ 18 = 30 deer/km². The extra area supports 4 × 30 = 120 more deer at that density. B. The cube volume is 125 cm³. Its density is 100 ÷ 125 = 0.8 g/cm³. The other piece has mass 300 × 0.8 = 240 g, below 0.25 kg = 250 g.",
         ],
       ],
+      620: [
+        [
+          "A coin is tossed twice. Record the faces in order. A separate experiment records the exact length of a ribbon from 1 through 3 m. Describe each sample space. Which is finite?",
+          "Use H for heads and T for tails. The ordered outcomes are {HH, HT, TH, TT}. This space has four members. Every real length L with 1 ≤ L ≤ 3 is possible, so the length space is infinite.",
+        ],
+        [
+          "A spinner lands on red or blue. Then a die shows 1, 2 or 3. List all possible ordered outcomes. Compare this space with the possible exact waiting times from zero up to but excluding 5 minutes.",
+          "Write R and B for the colors. The finite space is {(R,1), (R,2), (R,3), (B,1), (B,2), (B,3)}. The time space is all real t with 0 ≤ t \u003c 5. It contains infinitely many values.",
+        ],
+        [
+          "A bag contains one card each marked A, B and C. Draw two cards in order without replacement. List the sample space. Also describe the possible exact positions of a point on a closed 8 cm segment, measured from the left end. Classify both spaces.",
+          "A card cannot repeat. The six possible orders are AB, AC, BA, BC, CA and CB, so this space is finite. A position can be any real distance d from 0 through 8 cm, including both ends. The position space is infinite.",
+        ],
+      ],
+      621: [
+        [
+          "A meal has one of 4 soups, one of 5 main dishes and one of 3 drinks. Any combination is possible. How many meals are there? Explain your count.",
+          "Each soup allows 5 main dishes. Each of those 4 × 5 pairs allows 3 drinks. There are 4 × 5 × 3 = 60 meals.",
+        ],
+        [
+          "A tag uses one letter from A, B, C and D followed by two different digits from 0 through 9. How many tags can the printer produce? Show each stage.",
+          "Choose the letter in 4 ways and the first digit in 10 ways. Only 9 digits remain for the last place. The count is 4 × 10 × 9 = 360.",
+        ],
+        [
+          "Three trails lead from camp to a lake. Four paths lead from the lake to a lookout. A hiker travels out and back along these sections and cannot reuse any trail or path. Count the round trips.",
+          "There are 3 choices and then 4 on the way out. Returning leaves 3 paths and then 2 trails. Multiply to get 3 × 4 × 3 × 2 = 72 trips.",
+        ],
+      ],
+      622: [
+        [
+          "A delivery arrives early, on time or late. The probabilities of early and on time are 0.18 and 0.73. State the complement of arriving late. Find the probability of arriving late.",
+          "The complement is early or on time. These outcomes are disjoint. Their probability is 0.18 + 0.73 = 0.91. The probability of late arrival is 1 − 0.91 = 0.09.",
+        ],
+        [
+          "The probability that a package contains at least one cracked tile is 3/20. Name the complementary event. Find its probability.",
+          "The complement is no cracked tiles. Exactly one of the two events occurs. Subtract from 1 to get 1 − 3/20 = 17/20.",
+        ],
+        [
+          "The probability of fewer than three calls in an hour is 0.42. Find the probability of at least three calls. Explain where exactly three calls belong.",
+          "The counts 0, 1 and 2 form the complement of at least three calls. The requested probability is 1 − 0.42 = 0.58. Exactly three is included in the requested event.",
+        ],
+      ],
+      623: [
+        [
+          "A point is chosen uniformly on a 15 cm segment. Find the probability that it lies within 2 cm of either endpoint. A second point is chosen uniformly in a disk of radius 6 cm. Find the probability that it is within 2 cm of the center. Explain the measures used.",
+          "The disjoint end pieces have total length 4 cm. The first probability is 4/15. The inner disk has area 4π and the full disk has area 36π in cm². The second probability is 4π/36π = 1/9. Uniform choice gives equal probability to equal measures.",
+        ],
+        [
+          "One point is chosen uniformly on the perimeter of a square of side 8 m. What is the chance it lies on a specified side? Another is chosen uniformly inside the square. What is the chance it lies inside a centered square of side 4 m? Explain.",
+          "Uniform selection on the boundary uses lengths, so the probability is 8/32 = 1/4. Uniform selection inside uses areas, so the probability is 4²/8² = 1/4. The ratios agree here despite different measures.",
+        ],
+        [
+          "A point is chosen uniformly along a radius of a circular target of radius 10 cm. What is the chance it lies more than 6 cm from the center? Answer again for a point chosen uniformly over the entire target. Explain the difference.",
+          "The outer part of the radius gives length ratio (10 − 6)/10 = 2/5. On the full disk the outer ring has area (100 − 36)π. The area ratio is 64π/100π = 16/25. More area lies near the rim.",
+        ],
+      ],
+      624: [
+        [
+          "Nine different runners finish a race without ties. Count the possible first, second and third places in order. Write a permutation expression and interpret it.",
+          "There are 9 choices for first, 8 for second and 7 for third. Thus 9P3 = 9 × 8 × 7 = 504 ordered finishes. Exchanging two runners changes their ranks.",
+        ],
+        [
+          "A display has four numbered spaces. Choose from seven distinct sculptures with no repeats. How many arrangements are possible? Use permutation notation and explain why it applies.",
+          "Each sculpture occupies a particular space. Switching two changes the display. The count is 7P4 = 7! / 3! = 7 × 6 × 5 × 4 = 840.",
+        ],
+        [
+          "A group of 12 volunteers needs a chair and a recorder. No one may hold both positions. Write and evaluate a permutation for the assignments. Explain the roles of 12 and 2.",
+          "There are 12 eligible people and 2 distinct jobs. Each chair leaves 11 possible recorders. Thus 12P2 = 12 × 11 = 132 assignments. Reversing the jobs changes the outcome.",
+        ],
+      ],
+      625: [
+        [
+          "How many groups of three books can you choose from eight distinct books? Write a combination and explain how it avoids counting a group twice.",
+          "Each group occurs in 3! orders. Divide the count of ordered lists by 6. Thus 8C3 = (8 × 7 × 6)/6 = 56 groups.",
+        ],
+        [
+          "A garden has ten varieties of bulbs. A grower selects four different varieties for one mixture. How many mixtures are possible if only the set of varieties matters? Use combination notation and explain.",
+          "Reordering the same four varieties gives the same mixture. Thus 10C4 = (10 × 9 × 8 × 7)/(4 × 3 × 2 × 1) = 210.",
+        ],
+        [
+          "A curator selects five of seven different prints for a loan. Count the possible selections. Use combinations and explain why choosing the prints that stay gives the same count.",
+          "Every set of five sent has exactly one complementary pair left behind. Order has no effect. Thus 7C5 = 7C2 = 7 × 6/2 = 21 selections.",
+        ],
+      ],
+      626: [
+        [
+          "From six musicians, count the ways to select a trio. Then count the ways to choose three musicians and assign them distinct solo times. Why do the counts differ?",
+          "A trio ignores order, so 6C3 = (6 × 5 × 4)/6 = 20. Solo times distinguish the roles, so 6P3 = 6 × 5 × 4 = 120. Each trio has six possible orders.",
+        ],
+        [
+          "A manager selects two of nine employees for different jobs, one at the door and one at the desk. Then the manager selects a team of three from the remaining employees with no assigned roles. Count the complete assignments and justify both counting rules.",
+          "Door and desk are distinct, so there are 9P2 = 72 assignments. From the remaining seven choose an unordered team in 7C3 = 35 ways. Multiply to get 72 × 35 = 2,520.",
+        ],
+        [
+          "A bakery offers eight distinct cake designs. Choose four for a catalog. From those four, place one on the front cover and a different one on the back. Count the possible results. The two remaining designs have no assigned order.",
+          "Choosing a set gives 8C4 = 70. The two different cover positions give 4P2 = 12 choices per set. Thus there are 70 × 12 = 840 results.",
+        ],
+      ],
+      629: [
+        [
+          "A raffle sells 100 tickets for $3 each. One ticket wins $150, another wins $50 and the rest win nothing. All tickets have the same chance for each prize. Find the expected net gain per ticket. Compare it with keeping the $3.",
+          "The expected prize is (150 + 50)/100 = $2. Subtract the $3 cost to get an expected net gain of −$1. Keeping the money gives a net change of $0 and is better by expected value.",
+        ],
+        [
+          "A device has a 4% chance of needing one $300 repair this year. Otherwise it needs no repair. Coverage costs $15 and pays the entire repair bill. Compare the two expected costs. Which option gives the lower expected cost and by how much?",
+          "Without coverage the expected cost is 0.04 × $300 + 0.96 × $0 = $12. With coverage the fixed cost is $15. By expected cost alone, going without coverage saves $3 on average.",
+        ],
+        [
+          "A club can keep a guaranteed $40 or pay $10 to run a game instead. The game pays $200 with probability 0.2 and $30 otherwise. Which option has the higher expected net return? State whether that option guarantees the larger return.",
+          "The expected game payout is 0.2 × $200 + 0.8 × $30 = $64. After the fee the expected net is $54, which exceeds $40 by $14. The game can net only $20, so the larger return is not guaranteed.",
+        ],
+      ],
+      630: [
+        [
+          "Of 80 visitors, 36 used the map, 29 took a tour and 12 did both. Select one visitor uniformly. Find the probability of using the map or taking the tour, including both. Explain the overlap.",
+          "Adding 36 and 29 counts each of the 12 in both groups twice. Subtract once. The probability is (36 + 29 − 12)/80 = 53/80.",
+        ],
+        [
+          "On one spin, a pointer lands in exactly one color. Red has probability 0.24 and blue has probability 0.31. Use the addition rule to find the probability of red or blue. Justify the intersection term.",
+          "The colors cannot occur together on this spin. The intersection has probability 0. Thus P(red or blue) = 0.24 + 0.31 − 0 = 0.55.",
+        ],
+        [
+          "A fair die shows 1 through 6. Find the probability of an even number or a number greater than 3. Identify the outcomes counted twice before the correction.",
+          "The sets are {2, 4, 6} and {4, 5, 6}. Both include 4 and 6. The probability is 3/6 + 3/6 − 2/6 = 4/6 = 2/3.",
+        ],
+      ],
+      632: [
+        [
+          "A package has probability 0.40 of being large, 0.60 of being fragile and 0.12 of being both. Use the definition to find P(fragile | large). Explain the denominator.",
+          "Restrict the sample to large packages. P(large) is positive. The ratio is 0.12/0.40 = 0.30. If the student gives 0.12/0.60 = 0.20, ask which group the question specifies. This answers the reverse question. Ask for the calculation if the student copies a given probability.",
+        ],
+        [
+          "For two events, P(A) = 3/5, P(B) = 1/2 and P(A ∩ B) = 1/5. Compute P(A | B) and P(B | A) from the definition. Why do the answers differ?",
+          "The numerator is 1/5 in both. The given events have different positive probabilities. P(A | B) = (1/5)/(1/2) = 2/5. P(B | A) = (1/5)/(3/5) = 1/3.",
+        ],
+        [
+          "Of 60 routes, 24 cross a river and 9 cross both a river and a railway. Choose one route uniformly. Use a ratio of probabilities to find the chance of a railway crossing given a river crossing. What if no route crossed a river?",
+          "The ratio is P(both)/P(river) = (9/60)/(24/60) = 9/24 = 3/8. With no river crossings the denominator would be zero and the conditional probability would be undefined.",
+        ],
+      ],
+      633: [
+        [
+          "A randomly selected day is rainy with probability 0.3. The chance of a bus delay is 0.2 overall and 0.5 given rain. Are rain and delay independent? Explain.",
+          "The rain group has positive probability. P(delay | rain) = 0.5 differs from P(delay) = 0.2. The events are dependent.",
+        ],
+        [
+          "A parcel is express with probability 1/4. The chance of a tracking scan is 9/10 for express parcels and 9/10 for all parcels. Decide whether express service and a tracking scan are independent. Explain.",
+          "The conditioning event has positive probability. P(scan | express) = 9/10 = P(scan), so express service and a tracking scan are independent.",
+        ],
+        [
+          "P(A) = 0.6, P(B) = 0.4 and P(A ∩ B) = 0.18. Use a conditional probability to test independence. State which probabilities you compare.",
+          "P(A | B) = 0.18/0.4 = 0.45. This differs from P(A) = 0.6, so the events are dependent. Also accept P(B | A) = 0.3 compared with 0.4.",
+        ],
+      ],
+      634: [
+        [
+          "Pick one of the integers 1 through 12 uniformly. You learn that the result is even. List the remaining outcomes. What is the probability that the result exceeds 7?",
+          "The remaining equally likely outcomes are 2, 4, 6, 8, 10 and 12. Three exceed 7, so the conditional probability is 3/6 = 1/2.",
+        ],
+        [
+          "Two fair coins are tossed independently. At least one shows heads. List the possible ordered results. Given this information, find the probability of two heads.",
+          "The original ordered results were equally likely. The information removes TT. Of HH, HT and TH, only HH has two heads. The probability is 1/3.",
+        ],
+        [
+          "Two fair dice of different colors roll independently. The sum is 8. List the remaining ordered outcomes and find the probability that exactly one die shows 3.",
+          "Keep (2,6), (3,5), (4,4), (5,3) and (6,2). These five pairs are equally likely. The two pairs (3,5) and (5,3) give probability 2/5.",
+        ],
+      ],
+      635: [
+        [
+          "Select one test uniformly. Are a day test and a pass independent? Compare proportions. @s635a",
+          "Of 30 day tests, 24 passed. Of 50 tests, 40 passed. P(pass | day) = 24/30 = 4/5 and P(pass) = 40/50 = 4/5. The events are independent.",
+        ],
+        [
+          "Choose one commuter uniformly. Is cycling independent of living in the west? Use the table to justify your answer. @s635b",
+          "In the west, 18/30 = 3/5 cycle. Overall, 30/60 = 1/2 cycle. Since P(cycle | west) differs from P(cycle), the events are dependent.",
+        ],
+        [
+          "Choose one order uniformly. Are size Large and a return independent? Use the return group in your comparison. @s635c",
+          "Among returns, 12 of 20 are large. Overall, 60 of 100 are large. Since P(large | return) = 12/20 = 3/5 = P(large), the events are independent.",
+        ],
+      ],
+      643: [
+        [
+          "Sketch y = |x| and y = |x − 3| + 2 on the same grid. Label each vertex and a point on each arm of each graph.",
+          "Translate the V right 3 and up 2. The parent points (−1, 1), (0, 0), (1, 1) become (2, 3), (3, 2), (4, 3). Draw straight rays from each vertex.",
+        ],
+        [
+          "Graph y = x² and y = (x + 2)² − 4 on one grid. Mark where the vertex and the points with parent inputs −2 and 2 move.",
+          "Shift left 2 and down 4. The parent vertex (0, 0) moves to (−2, −4). The points (−2, 4) and (2, 4) move to (−4, 0) and (0, 0). Draw matching upward parabolas.",
+        ],
+        [
+          "Sketch the square root parent and y = √(x − 1) − 3 together. Label each endpoint and two other points on each curve. Show the permitted inputs.",
+          "The parent starts at (0, 0) and passes through (1, 1) and (4, 2). Shift right 1 and down 3 to (1, −3), (2, −2), (5, −1). Both curves rise to the right. Use x ≥ 0 and x ≥ 1 respectively.",
+        ],
+      ],
+      644: [
+        [
+          "On one grid graph f(x) = |x|, g(x) = −2f(x) and h(x) = f(x)/2. Label two nonzero points on each graph. Identify each reflection or change of scale.",
+          "All vertices are (0, 0). At x = ±2 the heights are 2, −4 and 1. Draw the three V shapes. For g, reflect across the x-axis and stretch vertically by 2. For h, compress vertically by 1/2.",
+        ],
+        [
+          "Draw f(x) = √x, g(x) = f(−x) and h(x) = 3f(x/2) on one grid. Show the endpoint and two other points of each graph. Also graph k(x) = f(2x). Name each change.",
+          "All start at (0, 0). The parent points (1, 1) and (4, 2) become (−1, 1) and (−4, 2) for g, a reflection across the y-axis. For h, stretch horizontally by 2 and vertically by 3 to (2, 3) and (8, 6). For k, compress horizontally by 1/2 to (1/2, 1) and (2, 2). Draw smooth square root curves.",
+        ],
+        [
+          "Graph y = x², y = 3x² and y = −x²/4 on the same axes. Label the vertex and one point on each side for every curve. Describe changes in size and direction.",
+          "All vertices are at the origin. At x = ±2 the heights are 4, 12 and −1. Draw upward parabolas for the parent and the vertical stretch by 3. The third parabola reflects across the x-axis and compresses vertically by 1/4.",
+        ],
+      ],
+      646: [
+        [
+          "For f(x) = √x, compare g(x) = −3f(x) with h(x) = f(−3x). Describe the transformations and track the parent point (9, 3) on each graph.",
+          "The output factor −3 reflects across the x-axis and stretches vertically by 3. The point becomes (9, −9). In h, solve −3x = 9. Reflection across the y-axis and horizontal compression by 1/3 give (−3, 3).",
+        ],
+        [
+          "A graph of y = f(x) contains (2, −6). Describe the changes for −f(x)/2 and f(−x/2). Where does the point go in each case?",
+          "The first reflects across the x-axis and compresses vertically by 1/2. It sends (2, −6) to (2, 3). For the second, solve −x/2 = 2. The point becomes (−4, −6) after reflection across the y-axis and horizontal stretch by 2.",
+        ],
+        [
+          "Let f(x) = x². Describe the transformations in f(−2x) and −2f(x). Track (4, 16) under each rule. Why is one reflection invisible in the resulting graph?",
+          "For f(−2x), divide the input coordinate by −2 to get (−2, 16). This reflects across the y-axis and compresses horizontally by 1/2. Symmetry hides the reflection. For −2f(x), reflect across the x-axis and stretch vertically by 2 to get (4, −32).",
+        ],
+      ],
+      647: [
+        [
+          "A graph of f contains the point (−2, 5). Describe how g(x) = f(x + 4) − 3 moves the graph. Find the new point and explain the horizontal direction.",
+          "To use the original input −2, solve x + 4 = −2. Thus x = −6. Move left 4 and down 3 to (−6, 2).",
+        ],
+        [
+          "The graph of f moves so that the point (3, −1) goes to (8, 1). The only changes are translations. Describe them and write the new function in terms of f.",
+          "The changes are 8 − 3 = 5 to the right and 1 − (−1) = 2 up. Use g(x) = f(x − 5) + 2 because x = 8 must use the old input 3.",
+        ],
+        [
+          "Compare y = √(x − 6) + 1 and y = √(x + 1) − 6 with y = √x. Describe both shifts and locate the new endpoints.",
+          "The parent endpoint is (0, 0). The first radicand vanishes at 6, so move right 6 and up 1 to (6, 1). The second vanishes at −1, so move left 1 and down 6 to (−1, −6).",
+        ],
+      ],
+      670: [
+        [
+          "Simplify (x³)²x⁵/x⁴. State the original restriction. Explain each exponent change.",
+          "Require x ≠ 0 because of x⁴ in the denominator. Multiply exponents to get x⁶, add 5 to get x¹¹, then subtract 4 to get x⁷.",
+        ],
+        [
+          "Simplify (2a²b³)²(a³b)/(4a⁵b²). Give all restrictions. Show how each exponent changes.",
+          "Require a ≠ 0 and b ≠ 0. Squaring gives 4a⁴b⁶. Multiplication gives 4a⁷b⁷. Cancel the 4 and subtract exponents to get a²b⁵.",
+        ],
+        [
+          "A student says (m²n)³(mn⁴)/(m⁷n²) = n⁵ for all real m and n. Check the simplification and the domain.",
+          "The power gives m⁶n³. The product gives m⁷n⁷. Dividing gives m⁰n⁵ = n⁵, but only for m ≠ 0 and n ≠ 0. The original denominator rules out both zeros.",
+        ],
+      ],
+      673: [
+        [
+          "Write 5x⁻³y² using only positive exponents. State the restrictions on x and y and explain them.",
+          "The factor x⁻³ equals 1/x³, so the result is 5y²/x³. Require x ≠ 0. Any real y, including zero, is allowed.",
+        ],
+        [
+          "Rewrite 3a⁻²/(2b⁻⁴) with positive exponents. Can either variable be zero in the original expression? Explain.",
+          "The negative powers require a ≠ 0 and b ≠ 0. Replace them by 1/a² and 1/b⁴. Division by 1/b⁴ multiplies by b⁴, giving 3b⁴/(2a²).",
+        ],
+        [
+          "A student rewrites (2p/q)⁻² as −4p²/q². Correct the expression using positive exponents. Keep all original exclusions.",
+          "The base must be defined and nonzero, so q ≠ 0 and p ≠ 0. Invert the base before squaring. The result is (q/(2p))² = q²/(4p²).",
+        ],
+      ],
+      680: [
+        [
+          "Multiply and simplify √6(√24 + √15). Show both products.",
+          "Distribute to get √144 + √90. The first term is 12 and the second is 3√10. The sum is 12 + 3√10.",
+        ],
+        [
+          "Expand 2√3(√12 − 3√6). Simplify each term completely.",
+          "The products are 2√36 and −6√18. Use √36 = 6 and √18 = 3√2. The result is 12 − 18√2.",
+        ],
+        [
+          "A student finds √8(3√2 + √10) = 12 + √10. Locate the error and simplify.",
+          "The outside radical must multiply both terms. The sum is 3√16 + √80 = 12 + 4√5. The second product was missing.",
+        ],
+      ],
+      686: [
+        [
+          "Write 7 − 2x³ + 5x + 4x³ − 5x in standard form. Classify the result by degree and number of terms.",
+          "Combine the cubic terms to get 2x³. The linear terms cancel. The result 2x³ + 7 has degree 3 and two terms, a cubic binomial.",
+        ],
+        [
+          "Classify 4y⁴ + 2y − 3y² − 4y⁴ + 8 by degree and number of terms after writing it in standard form.",
+          "The fourth powers cancel. The remaining polynomial in descending order is −3y² + 2y + 8. It has degree 2 and three terms, a quadratic trinomial.",
+        ],
+        [
+          "Put 2z² − 5z⁵ + 3z⁵ − 2z² in standard form. State its degree, leading coefficient and number of terms.",
+          "The quadratic terms cancel. The fifth powers combine to −2z⁵. This is a degree 5 monomial with leading coefficient −2 and one term.",
+        ],
+      ],
+      693: [
+        [
+          "Factor each polynomial completely over the integers. Show the greatest common factor in A and the groups in B. A. 12x³ − 18x². B. x³ + 2x² + 3x + 6. C. x² − x − 12. D. 9x² − 25.",
+          "A. Take out 6x² to get 6x²(2x − 3). B. Use x²(x + 2) + 3(x + 2) = (x + 2)(x² + 3). C. The product −12 and sum −1 give (x − 4)(x + 3). D. The squares give (3x − 5)(3x + 5).",
+        ],
+        [
+          "Factor over the integers. For A identify the greatest common factor. For B show the grouping. A. 15a²b + 10ab². B. 2y³ − 6y² + y − 3. C. 2t² + 7t + 3. D. 16m² − n².",
+          "A. Pull out 5ab to get 5ab(3a + 2b). B. Write 2y²(y − 3) + (y − 3) = (2y² + 1)(y − 3). C. Split 7t into 6t + t to get (2t + 1)(t + 3). D. Use (4m − n)(4m + n).",
+        ],
+        [
+          "Show a complete integer factorization for each expression. State the greatest common factor for A. Show two groups for B. A. 14p⁴ − 21p. B. x³ + 4x² − 2x − 8. C. u² + 11u + 28. D. 49r² − 36.",
+          "A. The factor 7p gives 7p(2p³ − 3). B. Group as x²(x + 4) − 2(x + 4) = (x² − 2)(x + 4). C. The product 28 and sum 11 give (u + 4)(u + 7). D. Factor as (7r − 6)(7r + 6).",
+        ],
+      ],
+      694: [
+        [
+          "Factor 6x² + x − 2 over the integers. Verify the middle coefficient by multiplication.",
+          "Use (3x + 2)(2x − 1). The middle terms are −3x and 4x, giving x. The leading product is 6x² and the constant product is −2.",
+        ],
+        [
+          "Factor 2t² − 14t + 20 completely over the integers. Check the linear term.",
+          "Remove 2 to get 2(t² − 7t + 10). The numbers −5 and −2 multiply to 10 and add to −7. Thus 2(t − 5)(t − 2) gives 2(−7t) = −14t.",
+        ],
+        [
+          "Determine whether x² − 8x + 12 and x² − 8x + 13 factor into integer linear factors. Give all factors or justify why none exist.",
+          "For 12, −2 and −6 have sum −8, giving (x − 2)(x − 6). For 13 the only negative pair is −1 and −13. Its sum is −14. The positive pair also fails, so the second is irreducible over the integers.",
+        ],
+      ],
+      696: [
+        [
+          "Factor completely over the integers. A. x⁴ − 81. B. y³ + 5y² − 4y − 20. Show how grouping in B exposes a difference of squares.",
+          "A. Write (x² − 9)(x² + 9) = (x − 3)(x + 3)(x² + 9). B. Use y²(y + 5) − 4(y + 5) = (y + 5)(y − 2)(y + 2).",
+        ],
+        [
+          "Use repeated square differences in A and grouping in B. Factor fully over the integers. A. 16a⁴ − b⁴. B. 9t³ − 18t² − t + 2.",
+          "A. Factor (4a² − b²)(4a² + b²) into (2a − b)(2a + b)(4a² + b²). B. Use 9t²(t − 2) − (t − 2) = (t − 2)(3t − 1)(3t + 1).",
+        ],
+        [
+          "Factor both expressions over the integers. Show each use of the difference of squares and the common group in B. A. 2x⁴ − 32. B. m³ + m² − 25m − 25.",
+          "A. Take out 2. Then 2(x² − 4)(x² + 4) = 2(x − 2)(x + 2)(x² + 4). B. Group m²(m + 1) − 25(m + 1) = (m + 1)(m − 5)(m + 5).",
+        ],
+      ],
+      698: [
+        [
+          "Which is a perfect square trinomial, 9x² − 24x + 16 or 9x² − 12x + 16? Check the middle term and factor the square.",
+          "The roots of the outer terms can be taken as 3x and 4. The negative middle term must be −2(3x)(4) = −24x. Only the first is a square, (3x − 4)².",
+        ],
+        [
+          "Find both values of k that make 25t² + kt + 9 a perfect square. Factor each result and justify both signs.",
+          "The outer squares are (5t)² and 3². The cross term must be ±2(5t)(3) = ±30t. Thus k = 30 gives (5t + 3)² and k = −30 gives (5t − 3)².",
+        ],
+        [
+          "Decide whether 4a² + 28ab + 49b² and 4a² + 14ab + 49b² are perfect squares of linear expressions. Show the cross term. Factor each square.",
+          "The outer terms are (2a)² and (7b)². Their positive double product is 2(2a)(7b) = 28ab, so the first equals (2a + 7b)². The second has only half the required middle term.",
+        ],
+      ],
+      699: [
+        [
+          "Read the vertex and give the equation of the axis of symmetry. Describe what happens to y on each end of the parabola. @plot699A",
+          "The vertex is (−1, −3). The axis is x = −1. The graph opens upward. As x tends to either −∞ or +∞, y tends to +∞. Points (−3, 1) and (1, 1) are reflections across this axis.",
+        ],
+        [
+          "State the turning point and the vertical line that divides this parabola into reflected halves. Describe both ends as x moves away from the vertex. @plot699B",
+          "The vertex is (2, 4). The axis is x = 2. The graph opens downward. As x tends to either −∞ or +∞, y tends to −∞. Points (0, 0) and (4, 0) are reflections across this axis.",
+        ],
+        [
+          "Find the vertex and axis of symmetry of this quadratic graph. Describe y as x approaches each infinity. Give a pair of marked points that confirm the symmetry. @plot699C",
+          "The vertex is (−2, 1). The axis is x = −2. The graph opens downward. As x tends to either −∞ or +∞, y tends to −∞. Points (−4, −3) and (0, −3) are reflections across this axis.",
+        ],
+      ],
+      700: [
+        [
+          "Graph y = x² − 4x + 3. Label the vertex and axis of symmetry. Show two pairs of points equally spaced from that axis.",
+          "Write y = (x − 2)² − 1. The vertex is (2, −1) and the axis is x = 2. Plot (1, 0), (3, 0), (0, 3) and (4, 3). Draw a smooth upward parabola.",
+        ],
+        [
+          "Draw the graph of y = 4 − (x + 1)². Identify the maximum, the axis and both horizontal intercepts. Show a second symmetric pair.",
+          "The maximum is 4 at (−1, 4). The axis is x = −1. The roots are −3 and 1. Plot (−3, 0), (1, 0), (−2, 3) and (0, 3). Draw a smooth downward parabola.",
+        ],
+        [
+          "Make a table and graph y = 2x² + 4x − 1 for the five integer inputs −3 through 1. Extend the graph to all real inputs. Identify the vertex and symmetry.",
+          "The outputs in order are 5, −1, −3, −1 and 5. Plot these points. The equal pairs straddle x = −1. Draw the upward parabola with vertex (−1, −3) and axis x = −1.",
+        ],
+      ],
+      722: [
+        [
+          "Let f(x) = √(x − 1) and g(x) = x − 3. Give the real domains of f + g, f − g, fg, f/g and f(g(x)). Explain each change.",
+          "The sum, difference and product require x ≥ 1 for the square root. The quotient also excludes x = 3, where g vanishes. The composition is √(x − 4), so its domain is x ≥ 4.",
+        ],
+        [
+          "For f(x) = 1/(x − 2) and g(x) = √(5 − x), find the real domains of f + g, f − g, fg, f/g and f(g(x)). Identify each excluded input within the square root domain.",
+          "The first three require x ≤ 5 and x ≠ 2. For f/g also exclude x = 5, so x \u003c 5 and x ≠ 2. For f(g(x)), require x ≤ 5 and √(5 − x) ≠ 2. Exclude x = 1. The input 2 itself is allowed in the composition.",
+        ],
+        [
+          "Suppose f(x) = √x and g(x) = x² − 4. Compare the real domains of f + g, f − g, fg, f/g, f(g(x)) and g(f(x)). Explain why the order of composition matters.",
+          "The first three domains are x ≥ 0. Division also excludes 2. The zero −2 already lies outside the common domain. For f(g(x)), require x² − 4 ≥ 0, so x ≤ −2 or x ≥ 2. For g(f(x)), x ≥ 0 remains necessary even though the expression simplifies to x − 4.",
+        ],
+      ],
+      727: [
+        [
+          "Given sin θ = 3/5 in quadrant II, find cos θ, sec²θ and csc²θ. Derive the tangent and cotangent forms of the Pythagorean identity. State when each is valid and use both to check your answers.",
+          "From sin²θ + cos²θ = 1, cos θ = −4/5. Divide by cos²θ when cos θ ≠ 0 to get 1 + tan²θ = sec²θ = 1 + 9/16 = 25/16. Divide by sin²θ when sin θ ≠ 0 to get 1 + cot²θ = csc²θ = 1 + 16/9 = 25/9.",
+        ],
+        [
+          "In quadrant IV, cos θ = 5/13. Find sin θ, tan²θ and cot²θ. Show how to obtain the two needed Pythagorean variants from the basic identity and state their restrictions.",
+          "The basic identity gives sin²θ = 1 − 25/169. The sign gives sin θ = −12/13. Divide sin²θ + cos²θ = 1 by cos²θ for cos θ ≠ 0. Thus tan²θ = sec²θ − 1 = 144/25. Divide by sin²θ for sin θ ≠ 0 to get cot²θ = csc²θ − 1 = 25/144.",
+        ],
+        [
+          "For θ in quadrant III, tan θ = 2. Derive both Pythagorean identities involving reciprocal functions. State when each division is valid. Find sec²θ, csc²θ, sin θ and cos θ. Check the basic identity.",
+          "Divide sin²θ + cos²θ = 1 by nonzero cos²θ to get sec²θ = 1 + tan²θ = 5. Divide by nonzero sin²θ to get csc²θ = 1 + cot²θ = 5/4. Both signs are negative, so sin θ = −2/√5 and cos θ = −1/√5. The squares sum to 4/5 + 1/5 = 1.",
+        ],
+      ],
+      729: [
+        [
+          "Use sum and difference identities to find the exact sine, cosine and tangent of both 75° and 15°. Show the signs in the expansions.",
+          "Write 45° ± 30°. The upper signs give 75°. Sine is (√6 ± √2)/4. Cosine is (√6 ∓ √2)/4. Tangent is (1 ± 1/√3)/(1 ∓ 1/√3) = 2 ± √3. Neither denominator is zero.",
+        ],
+        [
+          "Find exact values of sin, cos and tan for 105° and −15° by expanding 45° + 60° and 45° − 60°. Show how the signs differ.",
+          "Use upper signs for the sum. Sine is (√2 ± √6)/4. Cosine is (√2 ∓ √6)/4. Tangent is (1 ± √3)/(1 ∓ √3). This gives −2 − √3 for 105° and −2 + √3 for −15°. Both denominators are nonzero.",
+        ],
+        [
+          "Angles A and B are acute with sin A = 3/5 and cos B = 12/13. Apply addition and subtraction identities to find the sine, cosine and tangent of A + B and A − B. Give exact values.",
+          "Use cos A = 4/5 and sin B = 5/13. Upper signs give the sum. Sine is (36 ± 20)/65, giving 56/65 and 16/65. Cosine is (48 ∓ 15)/65, giving 33/65 and 63/65. Tangent is (3/4 ± 5/12)/(1 ∓ 15/48), giving 56/33 and 16/63.",
+        ],
+      ],
+      730: [
+        [
+          "Given sin θ = 3/5 in quadrant II, find sin(2θ), cos(2θ) and tan(2θ) with double-angle formulas. Show all three cosine forms and check the tangent denominator.",
+          "Use cos θ = −4/5 and tan θ = −3/4. Double the product of sine and cosine to get −24/25. For cosine, 16/25 − 9/25 = 2(16/25) − 1 = 1 − 2(9/25) = 7/25. Tangent is 2(−3/4)/(1 − 9/16) = −24/7. The denominator is 7/16.",
+        ],
+        [
+          "In quadrant III, cos θ = −5/13. Use the double-angle formulas to compute sin(2θ), cos(2θ) and tan(2θ). Evaluate all three expressions for cos(2θ). Explain whether the tangent exists.",
+          "Use sin θ = −12/13 and tan θ = 12/5. Sine is 2(−12/13)(−5/13) = 120/169. Cosine is 25/169 − 144/169 = 2(25/169) − 1 = 1 − 2(144/169) = −119/169. Tangent is 2(12/5)/(1 − 144/25) = −120/119 since the denominator is nonzero.",
+        ],
+        [
+          "For θ = 135°, apply double-angle identities to evaluate sin(2θ), cos(2θ) and tan(2θ) where defined. Use all three cosine forms. Explain any undefined value.",
+          "Sine is 2(√2/2)(−√2/2) = −1. Cosine is 1/2 − 1/2 = 2(1/2) − 1 = 1 − 2(1/2) = 0. Since tan θ = −1, the tangent formula gives −2/(1 − 1). The denominator is zero, consistent with cos(2θ) = 0, so tan(2θ) is undefined.",
+        ],
+      ],
+      732: [
+        [
+          "Solve sin(2x) = sin x on 0 ≤ x \u003c 2π. Use an identity and show how you keep all possible roots. Check the endpoints and the solutions.",
+          "Write sin x(2 cos x − 1) = 0. The sine factor gives 0 and π. The cosine factor gives π/3 and 5π/3. The first pair gives zero on both sides. For the other pair, 2 cos x = 1 so sin(2x) = sin x. The endpoint 2π is excluded.",
+        ],
+        [
+          "Solve 2sin²x = 1 + cos x for −π ≤ x ≤ π. Use an identity. Check every candidate and both endpoints.",
+          "Use sin²x = 1 − cos²x to get (2 cos x − 1)(cos x + 1) = 0. The roots are −π, −π/3, π/3 and π. Both endpoints give 0 = 0. At ±π/3, both sides are 3/2.",
+        ],
+        [
+          "Solve cos(2x) = sin x for 0° \u003c x ≤ 360°. Give the algebraic steps and check the interval and original equation.",
+          "Use 1 − 2sin²x = sin x. Factor (2 sin x − 1)(sin x + 1) = 0. At 30° and 150° both sides equal 1/2. At 270° both equal −1. The endpoint 360° gives 1 ≠ 0. Zero is excluded.",
+        ],
+      ],
       948: [
         [
           "A plane parallel to the base cuts a solid right circular cone 6 cm from the vertex along the axis. The cone has height 15 cm and radius 10 cm. Describe the whole section, name its boundary and find its radius.",
@@ -94700,6 +96784,48 @@
         [
           "Graph one cycle of y = 3 sin θ + 1 from 0° to 360°. Give the amplitude, period, horizontal shift, vertical shift, midline, domain and range. Plot five key points. Compare the value at 90° with the value of 3 sin θ at the same angle.",
           "The amplitude is 3 and the period is 360°. There is no horizontal shift. Adding 1 moves the graph up 1 unit. The midline is y = 1. The domain is all real angles and the range is [−2, 4]. Draw a smooth sine curve through (0°, 1), (90°, 4), (180°, 1), (270°, −2) and (360°, 1). At 90°, the output increases from 3 to 4. The vertical shift leaves the period unchanged.",
+        ],
+      ],
+      949: [
+        [
+          "Roll a die numbered 1 through 6. Write the sample space and the event that the number is prime. Is the event the whole space?",
+          "The sample space is {1, 2, 3, 4, 5, 6}. Only 2, 3 and 5 are prime. The event {2, 3, 5} is a proper subset because it excludes 1, 4 and 6.",
+        ],
+        [
+          "Toss three coins. Write the ordered sample space using H and T. List the event that exactly two tosses show tails. Explain the inclusion of each result.",
+          "The sample space is {HHH, HHT, HTH, HTT, THH, THT, TTH, TTT}. Exactly two tails leaves one H in any of three positions. The subset is {HTT, THT, TTH}.",
+        ],
+        [
+          "A spinner shows A or B. A card then shows 1, 2 or 3. List the sample space as ordered pairs. Write the event that the spinner shows B or the card shows 1, including both.",
+          "The sample space is {(A,1), (A,2), (A,3), (B,1), (B,2), (B,3)}. All B pairs qualify, as does (A,1). The subset is {(A,1), (B,1), (B,2), (B,3)}.",
+        ],
+      ],
+      950: [
+        [
+          "A bag contains 4 green and 3 yellow counters. Draw uniformly, replace and mix, then draw again. Find the chance of two green counters. Explain whether the first result changes the second probability.",
+          "Replacement restores all seven counters and each draw uses a fresh random choice. The green probability remains 4/7. The probability of both is (4/7)(4/7) = 16/49.",
+        ],
+        [
+          "A fair six-sided die and a fair coin are used independently. Find the probability of a die result above 4 and tails. Explain the multiplication.",
+          "The die has 2 favorable faces out of 6. Tails has probability 1/2 regardless of the die result. Independence gives (2/6)(1/2) = 1/6.",
+        ],
+        [
+          "Three machines start independently. Their probabilities of starting on the first try are 0.9, 0.8 and 0.95. What is the probability that all three start on the first try? Justify the rule.",
+          "All three successes must occur. Independence leaves each chance unchanged by the other outcomes. Their product is 0.9 × 0.8 × 0.95 = 0.684.",
+        ],
+      ],
+      951: [
+        [
+          "A jar contains 5 red and 4 blue beads. Draw twice uniformly without replacement. Find the probability of red first and blue second. Explain the second denominator.",
+          "Red first has probability 5/9. That leaves 4 blue among 8 beads. The ordered probability is (5/9)(4/8) = 5/18.",
+        ],
+        [
+          "Seven of 12 tickets are winners. Two are drawn uniformly without replacement. Find the probability both win. Show how a win on the first draw affects the next draw.",
+          "The first chance is 7/12. After a win, 6 of 11 remaining tickets win. The probability of two wins is (7/12)(6/11) = 7/22.",
+        ],
+        [
+          "A route includes a transfer with probability 0.6. Given a transfer, the probability of arriving late is 0.15. Find the probability that the route includes a transfer and arrives late. Is independence required?",
+          "Multiply P(transfer) by P(late | transfer). The joint probability is 0.6 × 0.15 = 0.09. The conditional product rule applies without an independence assumption.",
         ],
       ],
     };
