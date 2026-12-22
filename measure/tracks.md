@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   The [AP diagnostic review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-earlier-questions-and-response-review-on-23-december) links all 344 checks to related skills. Students can show the teacher their first answer, any retry and the return question before leaving the page.
    The [AP Unit 4 review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-unit-4-and-all-112-skill-checks-on-23-december) covers the last 20 skills. All 112 AP skills have scored practice and separate written checks. Verify difficulty, publication and teacher decisions at school.
    The [AP trigonometry and polar review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-trigonometry-and-polar-coordinates-on-23-december) covers AP Topics 3.8 to 3.15. Keep the coordinate evidence separate from the additional work in Topic 3.13.
    The [periodic functions and models review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-periodic-functions-and-models-on-23-december) covers AP Topics 3.1 to 3.7. Use the same coordinate check for Topics 3.3 and 3.13.

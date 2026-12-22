@@ -50,6 +50,29 @@ The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) cover
 
 Use the release tracks for deployment. Check sign-in, enrollment, assignments and the teacher gradebook on the school domain. Confirm that an IM3 Lesson 1.1 score survives a reload. Rehearse with 40 test accounts on one network. Verify export and deletion with test records. Get school data terms and Daniel's class approval before real students participate. The local checks below do not establish school readiness.
 
+### AP earlier questions and response review on 23 December
+
+**Student and teacher review.** After a missed part, open **Earlier steps to check**. Answer the question. If necessary, try the step again. Complete the return problem. Open **Review your steps** before leaving the page. The [student view](../../../apps/pre-calculus/components/student/TransferPractice.tsx) shows the first answer, any retry and the answer to the return problem. Reloading the page clears these answers.
+
+The [teacher view](../../../apps/pre-calculus/components/course/TeacherCourse.tsx) shows the saved practice attempt and the questions for the latest miss. Compare the student's first answer with any retry on the student screen. If both are wrong, check the method even if the student answered the return problem correctly. Use a different problem to confirm independent work. The step answers do not enter the gradebook or the [teacher report](../../../outputs/hs-curriculum-review.html).
+
+**What changed.** Eight checks for 11 parts now have related skill links. Each check gives evidence about one operation. A missed part alone cannot establish a missing prerequisite.
+
+| AP skill row | Related skill row | What to check |
+|---|---|---|
+| 857 | 15 and 16 | Solve for the rise from the initial water level. Write an equation for the time. Check each stage before adding the times. |
+| 858 | 1 | Write the expression for the total rise. Compare changes and rates separately. |
+| 860 | 1 and 9 | Subtract the starting position for displacement. Add the absolute changes for distance. Divide by elapsed time for average speed. |
+| 861 | 853 | Determine where the rate is negative. Check the vertex and the limit of the domain separately. |
+| 866 | 860 | Use the signed displacement and the elapsed time. A change of −12 meters in 3 seconds gives −4 meters per second. |
+| 867 | 31 | Substitute −x into odd and even powers. If the sign is correct, check the highest remaining power and its coefficient on row 868. |
+
+**Coverage.** All 344 named checks link to 189 graph skills. Three pairs of checks share a first question. This gives 341 distinct first questions. One set of 112 problems has 541 scored parts. These can lead to 446 checks after grouping repeated suggestions within each problem. Of those 446 checks, 65 use the target skill itself. No link changes a prerequisite decision, mastery or placement.
+
+**Local verification.** At a width of 390 pixels, a local student account missed all 26 parts across six skills. The student checked 20 operations and answered six new problems correctly. The gradebook showed the 12 scored attempts. The report removed the earlier suggestions after the corrections. A second run stopped after the misses. The teacher could open all 20 suggested checks and their keys. We also opened 18 written questions and their keys. Reloading cleared the step answers. The browser reported no errors.
+
+The [AP tests](../../../apps/pre-calculus/__tests__/lib/practice/transfer-recovery.test.ts) checked the lesson and skill for every operation. The AP suite passed 8,926 tests. One source inventory test skipped because the local Passwater files were absent. All 38 shared lesson tests and all 109 [report tests](./hs-report.test.mjs) passed. Formatting, lint, type checks, builds and the Measure project check passed in the isolated copy. Verify school accounts, publication and teacher decisions separately.
+
 ### AP Unit 4 and all 112 skill checks on 23 December
 
 The [teacher report](../../../outputs/hs-curriculum-review.html) and [AP Precalculus practice](../../../apps/pre-calculus/convex/transferPractice.ts) now cover all 112 graph skills with an Advanced Placement (AP) Precalculus placement. Unit 4 adds 240 practice questions and 60 written tasks with keys. Unit 4 is part of this course. The [unit plan](../../../apps/pre-calculus/curriculum/units/unit-4.md) excludes it from the AP exam.
@@ -70,7 +93,7 @@ The [teacher report](../../../outputs/hs-curriculum-review.html) and [AP Precalc
 
 **Second review.** We clarified the exact range of inverse cosine, the instructions for rounding angles, the unit vector length test and the starting volumes in the feasibility question. We added the vertical tangent and both distance checks. We changed the first steady state question to check a row product. The return problem for a missed past volume now uses two tank updates.
 
-**Coverage and limits.** The four units have 1,344 practice questions with 6,492 scored parts and 336 written tasks with keys. Each skill has 12 practice versions. After that the sequence repeats for review. One set of 112 questions has 541 scored parts. Multiple misses can point to one earlier question. Of 344 different earlier questions, 336 have a related skill link. The other eight give the lesson and question. A short arithmetic step alone cannot establish a broader skill.
+**Coverage and limits.** The four units have 1,344 practice questions with 6,492 scored parts and 336 written tasks with keys. Each skill has 12 practice versions. After that the sequence repeats for review. One set of 112 questions has 541 scored parts. Multiple misses can point to one earlier question. All [344 named checks](#ap-earlier-questions-and-response-review-on-23-december) have a related skill link. A short arithmetic step alone cannot establish a broader skill.
 
 Of the 114 Unit 4 parts, 32 refer to Integrated Math 1 (IM1), nine to IM2, four to IM3 and 69 to AP Precalculus. These counts include repeated references. Use the [dated comparison](#ap-practice-history-and-earlier-skills-on-22-december) to see changes within a strand. Across the full AP course, 36 skills have a direct Common Core content link. Another 67 have a component link only. Rows 854, 864, 865, 866, 912, 925, 927, 930 and 933 have no Common Core content link. Keep these nine in the AP report. Practice does not change mastery, placement or the MAP Growth comparison.
 
@@ -1036,7 +1059,7 @@ The Advanced Placement (AP) Precalculus gradebook shows the last 100 practice su
 
 **Example.** On [skill 870](../../../outputs/hs-curriculum-review.html#skills-870), distinguish a sign error in the conjugate from an incorrect constant. Ask the student to identify the conjugate of 5 − 2i. If this step fails, check [skill 776](../../../outputs/hs-curriculum-review.html#skills-776) in Integrated Math 3 (IM3) Lesson 3.5. If only the product fails, check [complex multiplication](../../../outputs/hs-curriculum-review.html#skills-751) in IM3 Lesson 1.3. Preserve the correct conjugate. Then ask for a new factorization.
 
-**Evidence limits.** The [server](../../../apps/pre-calculus/convex/transferPractice.ts) checks the activity, submission time, original answers, marks and score. The copied rows omit names, school identifiers, answers and feedback. The report checks row consistency. It cannot establish the identity of a student from pasted text. The [updated practice review](#ap-unit-4-and-all-112-skill-checks-on-23-december) covers 344 operations. Of these, 336 link to a related skill. The other eight give the lesson and question only. A check can use the same skill as the target. No practice row grants credit, changes placement or enters a MAP Growth comparison.
+**Evidence limits.** The [server](../../../apps/pre-calculus/convex/transferPractice.ts) checks the activity, submission time, original answers, marks and score. The copied rows omit names, school identifiers, answers and feedback. The report checks row consistency. It cannot establish the identity of a student from pasted text. The [updated practice review](#ap-earlier-questions-and-response-review-on-23-december) links all 344 checks to related skills. A check can use the same skill as the target. No practice row grants credit, changes placement or enters a MAP Growth comparison.
 
 **Local verification.** The first tests found no history query, gradebook link or practice panel. Tests checked 216 attempts over five pages. The [question test](../../../apps/pre-calculus/__tests__/lib/practice/transfer-recovery.test.ts) checked the operation and earlier question for all 924 scored parts. In a disposable local class, a student submitted one question in the browser. The same signed-in session sent 107 more attempts through the scoring route. The first browser check failed to locate the populated export field by its label. The corrected check read 50, 50 and 8 rows from the three pages. The teacher report matched all 108 results and 55 review paths. The link to skill 776 opened the correct skill. We verified the view at 390 pixels.
 
