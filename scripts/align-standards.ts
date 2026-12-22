@@ -3,15 +3,16 @@
 // to produce per-course standard-edges.json files.
 //
 // Usage:
-//   npx tsx scripts/align-standards.ts --all
+//   npx tsx scripts/align-standards.ts --all --review-dir <new-directory>
 //   npx tsx scripts/align-standards.ts --course im3
 //   npx tsx scripts/align-standards.ts --all --audit-only
 
-import * as fs from "fs";
-import * as path from "path";
+import { parseArgs } from "node:util";
+import * as fs from "node:fs";
+import * as path from "node:path";
 
 import type { KnowledgeSpaceNode, KnowledgeSpaceEdge } from "@math-platform/knowledge-space-core";
-import { validateKnowledgeSpace, knowledgeSpaceSchema } from "@math-platform/knowledge-space-core";
+import { validateKnowledgeSpace } from "@math-platform/knowledge-space-core";
 import { alignSkillsToStandards } from "@math-platform/math-content/knowledge-space";
 import type {
   StandardDefinition,
@@ -48,7 +49,7 @@ const COURSE_CONFIGS: Record<
       REPO_ROOT,
       "apps/integrated-math-1/curriculum/skill-graph/standard-edges.json",
     ),
-    standardsPaths: [path.join(REPO_ROOT, "apps/integrated-math-1/convex/seed/standards.ts")],
+    standardsPaths: [path.join(REPO_ROOT, "apps/integrated-math-1/convex/seed/seed_standards.ts")],
     lessonStandardsDir: path.join(REPO_ROOT, "apps/integrated-math-1/convex/seed"),
     lessonStandardsGlob: "seed_im1_module_*_standards.ts",
     problemFamiliesModule: "",
@@ -289,7 +290,9 @@ function loadDraftNodes(course: string): KnowledgeSpaceNode[] {
 
   const raw = fs.readFileSync(config.draftNodesPath, "utf-8");
   const data = JSON.parse(raw);
-  return data.nodes ?? [];
+  if (!Array.isArray(data.nodes) || !data.nodes.length)
+    throw new Error(`Missing inventory for ${course}`);
+  return data.nodes.filter((node: KnowledgeSpaceNode) => node.reviewStatus !== "rejected");
 }
 
 function loadStandardDefinitions(course: string): StandardDefinition[] {
@@ -348,16 +351,19 @@ function loadLessonStandards(course: string): LessonStandardMapping[] {
 
 function generateAlignment(
   course: string,
+  nodes: KnowledgeSpaceNode[],
 ): AlignmentResult & { standardNodes: KnowledgeSpaceNode[] } {
-  const nodes = loadDraftNodes(course);
   const standardDefinitions = loadStandardDefinitions(course);
-  const lessonStandards = loadLessonStandards(course);
+  const lessonStandards = loadLessonStandards(course).map((link) => {
+    if (course !== "precalc") return link;
+    const topic = /^(\d+-\d+)(?:-|$)/.exec(link.lessonSlug);
+    return topic ? { ...link, lessonSlug: topic[1] } : link;
+  });
   const familyObjectives = loadProblemFamilies(course);
   const cedTopics = course === "precalc" ? loadCEDTopics() : [];
 
   const skillNodes = nodes.filter((n) => n.kind === "skill");
   const exampleNodes = nodes.filter((n) => n.kind === "worked_example");
-  const conceptNodes = nodes.filter((n) => n.kind === "concept");
 
   // Only align skills, worked_examples, and task_blueprints (concepts optional)
   const alignableNodes = nodes.filter(
@@ -384,8 +390,13 @@ function generateAlignment(
     `  Aligning ${alignableNodes.length} nodes (${skillNodes.length} skills, ${exampleNodes.length} examples) for ${course}...`,
   );
 
+  // AP skills store the unit number in "unit". Examples use "module".
   const result = alignSkillsToStandards({
-    nodes: alignableNodes,
+    nodes: alignableNodes.map((node) =>
+      course === "precalc" && node.metadata.module == null
+        ? { ...node, metadata: { ...node.metadata, module: node.metadata.unit } }
+        : node,
+    ),
     lessonStandards,
     standardDefinitions,
     familyObjectives,
@@ -393,37 +404,73 @@ function generateAlignment(
     cedTopics,
   });
 
-  const highCount = result.edges.filter((e) => e.confidence === "high").length;
-  const medCount = result.edges.filter((e) => e.confidence === "medium").length;
-  const lowCount = result.edges.filter((e) => e.confidence === "low").length;
-
-  console.log(
-    `  Generated ${result.edges.length} edges (high: ${highCount}, medium: ${medCount}, low: ${lowCount})`,
-  );
-  console.log(`  ${result.exceptions.length} exceptions (no alignment found)`);
-  console.log(`  ${result.missingStandards.length} missing standard definitions`);
-  console.log(`  ${result.reviewQueue.length} items in review queue`);
+  // A lesson-level code cannot reinstate a link rejected for a particular skill.
+  const savedPath = COURSE_CONFIGS[course].outputPath;
+  if (fs.existsSync(savedPath)) {
+    const saved = JSON.parse(fs.readFileSync(savedPath, "utf8")) as { edges: KnowledgeSpaceEdge[] };
+    const rejected = saved.edges.filter(
+      (e) => e.type === "aligned_to_standard" && e.reviewStatus === "rejected",
+    );
+    const allowed = (source: string, target: string) =>
+      !rejected.some((e) => e.sourceId === source && e.targetId === target);
+    result.edges = result.edges.filter((e) => allowed(e.sourceId, e.targetId));
+    result.reviewQueue = result.reviewQueue.filter((item) =>
+      allowed(item.skillId, item.standardId),
+    );
+    for (const source of new Set(rejected.map((e) => e.sourceId))) {
+      if (
+        alignableNodes.some((n) => n.id === source) &&
+        !result.edges.some((e) => e.sourceId === source) &&
+        !result.exceptions.some((e) => e.skillId === source)
+      ) {
+        result.exceptions.push({
+          skillId: source,
+          reason: "No remaining proposal after the earlier rejection.",
+        });
+      }
+    }
+  }
 
   return result;
 }
 
-function writeOutput(
+function prepareOutput(
   course: string,
+  draftNodes: KnowledgeSpaceNode[],
   result: AlignmentResult & { standardNodes: KnowledgeSpaceNode[] },
-): void {
+) {
   const config = COURSE_CONFIGS[course];
-  const outputDir = path.dirname(config.outputPath);
-  if (!fs.existsSync(outputDir)) {
-    fs.mkdirSync(outputDir, { recursive: true });
+  // Keep the reviewed standard when the AP inventory already contains it.
+  const standards = new Set(draftNodes.filter((n) => n.kind === "standard").map((n) => n.id));
+  const allNodes = [...draftNodes, ...result.standardNodes.filter((n) => !standards.has(n.id))];
+
+  // Validate practice readiness with the course generators. They do not belong
+  // in the standards file. A missing generator must still fail validation.
+  const graphPath = path.join(path.dirname(config.outputPath), "edges.json");
+  const nodes = [...allNodes];
+  const edges = [...result.edges];
+  if (fs.existsSync(graphPath)) {
+    const saved = JSON.parse(fs.readFileSync(graphPath, "utf8")) as {
+      nodes: KnowledgeSpaceNode[];
+      edges: KnowledgeSpaceEdge[];
+    };
+    const ids = new Set(nodes.map((n) => n.id));
+    for (const edge of saved.edges) {
+      if (
+        edge.type === "generated_by" &&
+        edge.reviewStatus !== "rejected" &&
+        ids.has(edge.sourceId)
+      ) {
+        edges.push(edge);
+      }
+    }
+    nodes.push(
+      ...saved.nodes.filter(
+        (n) => n.kind === "generator" && n.reviewStatus !== "rejected" && !ids.has(n.id),
+      ),
+    );
   }
-
-  // Combine draft nodes (from T3) with new standard nodes and edges
-  const draftNodes = loadDraftNodes(course);
-  const allNodes = [...draftNodes, ...result.standardNodes];
-
-  // Validate
-  const graph = { nodes: allNodes, edges: result.edges };
-  const validation = validateKnowledgeSpace(graph);
+  const validation = validateKnowledgeSpace({ nodes, edges });
   if (!validation.valid) {
     console.error(`  ❌ Validation errors for ${course}:`);
     for (const error of validation.errors.slice(0, 10)) {
@@ -455,139 +502,109 @@ function writeOutput(
     },
   };
 
-  fs.writeFileSync(config.outputPath, JSON.stringify(output, null, 2));
-
-  // Write review queue
-  const reviewQueuePath = path.join(outputDir, "standards-review-queue.json");
-  fs.writeFileSync(reviewQueuePath, JSON.stringify(result.reviewQueue, null, 2));
-
-  console.log(`  Written: ${config.outputPath}`);
-  console.log(`  Written: ${reviewQueuePath}`);
-}
-
-// ---------------------------------------------------------------------------
-// CLI
-// ---------------------------------------------------------------------------
-
-const args = process.argv.slice(2);
-const isAll = args.includes("--all");
-const isAuditOnly = args.includes("--audit-only");
-const courseArg = args.find((a) => a.startsWith("--course="))?.split("=")[1];
-
-let courses: string[];
-if (isAll) {
-  courses = ["im1", "im2", "im3", "precalc"];
-} else if (courseArg) {
-  courses = [courseArg];
-} else {
-  console.error(
-    "Usage: npx tsx scripts/align-standards.ts --all | --course=<im1|im2|im3|precalc> [--audit-only]",
-  );
-  process.exit(1);
-}
-
-console.log("=== Standards Alignment Generator ===\n");
-
-const auditResults: Array<{
-  course: string;
-  totalSkills: number;
-  totalExamples: number;
-  highConfidence: number;
-  mediumConfidence: number;
-  lowConfidence: number;
-  exceptions: number;
-  missingStandards: number;
-  reviewQueue: number;
-}> = [];
-
-for (const course of courses) {
-  console.log(`\n--- Processing ${course} ---`);
-
-  if (!fs.existsSync(COURSE_CONFIGS[course].draftNodesPath)) {
-    console.log(`  ⚠ No draft-nodes.json found for ${course}. Skipping.`);
-    auditResults.push({
-      course,
-      totalSkills: 0,
-      totalExamples: 0,
-      highConfidence: 0,
-      mediumConfidence: 0,
-      lowConfidence: 0,
-      exceptions: 0,
-      missingStandards: 0,
-      reviewQueue: 0,
-    });
-    continue;
-  }
-
-  const result = generateAlignment(course);
-
-  if (!isAuditOnly) {
-    writeOutput(course, result);
-  }
-
-  const nodes = loadDraftNodes(course);
-  auditResults.push({
+  return {
     course,
-    totalSkills: nodes.filter((n) => n.kind === "skill").length,
-    totalExamples: nodes.filter((n) => n.kind === "worked_example").length,
-    highConfidence: result.edges.filter((e) => e.confidence === "high").length,
-    mediumConfidence: result.edges.filter((e) => e.confidence === "medium").length,
-    lowConfidence: result.edges.filter((e) => e.confidence === "low").length,
-    exceptions: result.exceptions.length,
-    missingStandards: result.missingStandards.length,
-    reviewQueue: result.reviewQueue.length,
-  });
+    output,
+    queue: result.reviewQueue,
+    exceptions: result.exceptions,
+    missing: result.missingStandards,
+    errors: validation.errors,
+    valid: validation.valid && result.missingStandards.length === 0 && result.edges.length > 0,
+  };
+}
 
-  // Print exceptions
-  if (result.exceptions.length > 0 && result.exceptions.length <= 20) {
-    console.log(`\n  Exceptions:`);
-    for (const ex of result.exceptions) {
-      console.log(`    - ${ex.skillId}: ${ex.reason}`);
-    }
-  } else if (result.exceptions.length > 20) {
-    console.log(`\n  Exceptions (showing first 10 of ${result.exceptions.length}):`);
-    for (const ex of result.exceptions.slice(0, 10)) {
-      console.log(`    - ${ex.skillId}: ${ex.reason}`);
-    }
-  }
-
-  // Print missing standards
-  if (result.missingStandards.length > 0) {
-    console.log(`\n  Missing standards:`);
-    for (const ms of result.missingStandards) {
-      console.log(
-        `    - ${ms.code}: referenced in ${ms.referencedInLessonStandards.length} lesson(s), ${ms.referencedInFamilyObjectives.length} family/families`,
+const { values } = parseArgs({
+  options: {
+    all: { type: "boolean" },
+    course: { type: "string" },
+    "audit-only": { type: "boolean" },
+    "review-dir": { type: "string" },
+  },
+});
+const isAuditOnly = values["audit-only"];
+const reviewDir = values["review-dir"];
+if (
+  Boolean(values.all) === Boolean(values.course) ||
+  (values.course && !Object.hasOwn(COURSE_CONFIGS, values.course)) ||
+  reviewDir === ""
+) {
+  throw new Error(
+    "Select --all or --course <im1|im2|im3|precalc> and an optional --review-dir <new directory>.",
+  );
+}
+const courses = values.course ? [values.course] : Object.keys(COURSE_CONFIGS);
+if (reviewDir) {
+  fs.mkdirSync(reviewDir);
+} else if (!isAuditOnly) {
+  for (const course of courses) {
+    const file = COURSE_CONFIGS[course].outputPath;
+    if (
+      fs.existsSync(file) ||
+      fs.existsSync(path.join(path.dirname(file), "standards-review-queue.json"))
+    ) {
+      throw new Error(
+        `Keep the saved ${course} links and review queue. Use --review-dir <new directory> for proposals.`,
       );
     }
   }
 }
 
-// ---------------------------------------------------------------------------
-// Audit report
-// ---------------------------------------------------------------------------
+const proposals = courses.map((course) => {
+  const nodes = loadDraftNodes(course);
+  return prepareOutput(course, nodes, generateAlignment(course, nodes));
+});
 
-const auditPath = path.join(REPO_ROOT, "measure/skill-graph-standards-audit.md");
-let auditContent = `# Skill Graph Standards Alignment Audit\n\n`;
-auditContent += `Generated: ${new Date().toISOString()}\n\n`;
-auditContent += `| Course | Skills | Worked Examples | High Conf | Medium Conf | Low Conf | Exceptions | Missing Stds | Review Queue |\n`;
-auditContent += `|--------|--------|-----------------|-----------|-------------|----------|------------|--------------|---------------|\n`;
-
-for (const r of auditResults) {
-  auditContent += `| ${r.course} | ${r.totalSkills} | ${r.totalExamples} | ${r.highConfidence} | ${r.mediumConfidence} | ${r.lowConfidence} | ${r.exceptions} | ${r.missingStandards} | ${r.reviewQueue} |\n`;
+let auditContent = "# Proposed standards links\n\n";
+auditContent +=
+  "A lesson link alone cannot establish student mastery. Review each proposed link before using it.\n\n";
+auditContent +=
+  "| Course | Skills | Worked examples | High confidence | Medium confidence | Low confidence | No match | Missing standards | Review queue |\n";
+auditContent += "|---|---:|---:|---:|---:|---:|---:|---:|---:|\n";
+for (const { course, output } of proposals) {
+  const skills = output.nodes.filter((n) => n.kind === "skill").length;
+  const examples = output.nodes.filter((n) => n.kind === "worked_example").length;
+  const stats = output.metadata.alignmentStats;
+  auditContent += `| ${course} | ${skills} | ${examples} | ${stats.highConfidence} | ${stats.mediumConfidence} | ${stats.lowConfidence} | ${stats.exceptions} | ${stats.missingStandards} | ${stats.reviewQueue} |\n`;
+}
+for (const { course, exceptions, missing, errors } of proposals) {
+  if (!exceptions.length && !missing.length && !errors.length) continue;
+  auditContent += `\n## Review ${course}\n\n`;
+  for (const { skillId, reason } of exceptions) auditContent += `- ${skillId} — ${reason}\n`;
+  for (const { code } of missing) auditContent += `- Missing definition for ${code}.\n`;
+  for (const { nodeId, code, message } of errors) {
+    if (code === "MISSING_REQUIRED_ALIGNMENT" && exceptions.some((item) => item.skillId === nodeId))
+      continue;
+    auditContent += `- ${code} — ${message}\n`;
+  }
 }
 
-auditContent += `\n## Acceptance Criteria Status\n\n`;
-auditContent += `- [ ] Standard node inventories exist or are referenced for each course\n`;
-auditContent += `- [ ] Every skill has at least one standard edge or exception\n`;
-auditContent += `- [ ] Low-confidence mappings are listed in a review queue\n`;
-auditContent += `- [ ] Missing standards are listed in an audit report\n`;
-auditContent += `- [ ] Existing lesson-level mappings remain intact\n`;
-auditContent += `- [ ] Validation catches dangling standard IDs and missing skill IDs\n`;
-
-if (!fs.existsSync(path.dirname(auditPath))) {
-  fs.mkdirSync(path.dirname(auditPath), { recursive: true });
+const invalid = proposals.filter((p) => !p.valid).map((p) => p.course);
+if (invalid.length) {
+  const message = `Validation failed for ${invalid.join(", ")}. Keep these proposals out of student reports.`;
+  console.error(message);
+  auditContent += `\n${message}\n`;
+  process.exitCode = 1;
 }
-fs.writeFileSync(auditPath, auditContent);
-console.log(`\nWritten audit report: ${auditPath}`);
-
-console.log("\n=== Done ===");
+if (!isAuditOnly && (reviewDir || !invalid.length)) {
+  for (const { course, output, queue } of proposals) {
+    const dir = reviewDir
+      ? path.join(reviewDir, course)
+      : path.dirname(COURSE_CONFIGS[course].outputPath);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, "standard-edges.json"), JSON.stringify(output, null, 2), {
+      flag: "wx",
+    });
+    fs.writeFileSync(
+      path.join(dir, "standards-review-queue.json"),
+      JSON.stringify(queue, null, 2),
+      { flag: "wx" },
+    );
+  }
+}
+if (reviewDir) {
+  const auditPath = path.join(reviewDir, "skill-graph-standards-audit.md");
+  fs.writeFileSync(auditPath, auditContent, { flag: "wx" });
+  console.log(`Written audit report: ${auditPath}`);
+} else {
+  console.log(auditContent);
+}

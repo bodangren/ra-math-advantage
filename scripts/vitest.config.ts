@@ -9,6 +9,7 @@ export default defineConfig({
     globals: true,
     environment: "node",
     include: [
+      "__tests__/align-standards.test.ts",
       "__tests__/openrouter-only.test.ts",
       "__tests__/openrouter-s4-adversarial.test.ts",
       "__tests__/remediate-concept-blueprints.test.ts",
