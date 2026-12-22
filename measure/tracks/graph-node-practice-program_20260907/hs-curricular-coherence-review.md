@@ -50,6 +50,34 @@ The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) cover
 
 Use the release tracks for deployment. Check sign-in, enrollment, assignments and the teacher gradebook on the school domain. Confirm that an IM3 Lesson 1.1 score survives a reload. Rehearse with 40 test accounts on one network. Verify export and deletion with test records. Get school data terms and Daniel's class approval before real students participate. The local checks below do not establish school readiness.
 
+### AP transformations and models on 22 December
+
+Each of the 14 instructional topics in Unit 1 now offers a scored skill check. The [teacher report](../../../outputs/hs-curriculum-review.html) also covers Topic 3.8. The 36 checks have 12 variants each. One set has 147 scored parts. Teachers can follow 88 of 96 earlier steps to a related graph skill. The [eight remaining steps](#ap-rational-functions-on-22-december) have a lesson reference. A prompt can test only part of the skill.
+
+| Topic and written questions | Skill rows | Parts per set | What to check |
+|---|---|---:|---|
+| [1.12](../../../apps/pre-calculus/curriculum/skill-checks/transformations.json) | 886, 887 | 8 | Construct the rule. Map a point. Check the input and output intervals separately. Keep the exclusion after a horizontal reflection. |
+| [1.13](../../../apps/pre-calculus/curriculum/skill-checks/selection.json) | 888, 889 | 7 | Compare the input with the observed interval. Check the operating limits separately. Use equal input steps for successive differences. |
+| [1.14](../../../apps/pre-calculus/curriculum/skill-checks/modeling.json) | 821, 890, 962 | 13 | Separate inverse and combined variation. Check a fitted line, its residual and its prediction. Compare the solution of a rational equation with the physical limits. |
+
+**Repeated errors.** Follow the [practice history instructions](#ap-practice-history-and-earlier-skills-on-22-december). If two current results point to the same earlier question, the report identifies the other skill. It also identifies the previous attempt on the same skill if the two consecutive attempts suggest that question. Two errors on one attempt do not count as a repeat. A subsequent full score removes that suggestion. A gap across the cutoff prevents a suggestion when the latest result is uncertain.
+
+For example, a student might select a model correctly in [889](../../../outputs/hs-curriculum-review.html#skills-889) and calculate a regression line correctly in [890](../../../outputs/hs-curriculum-review.html#skills-890). If both residuals are wrong, check [IM1 Lesson 5.5](../../../outputs/hs-curriculum-review.html#skills-141). Ask for the residual when the observation is 23 and the prediction is 27. The residual is 23 − 27 = −4. Ask what the negative sign means. The model overestimates by 4. Preserve the correct work. Use a different problem to confirm the method.
+
+**Teacher materials.** In [Topic 1.12](../../../apps/pre-calculus/curriculum/topics/unit-1-topic-1.12.md), Example 7 now gives the vertical asymptote at x = 8 and the hole at x = −6. In Example 9 the original range excludes 10. The student lesson includes 10. Only the lesson includes −16 in the new range. Five guides now put graph interpretation under function concepts in accordance with the [course specification](../../../apps/pre-calculus/curriculum/course-spec.md). Teachers still check sketches, reasoning, assumptions and the use of technology.
+
+**Coverage limits.** The candidate includes 112 distinct skill rows with at least one AP placement. The 36 checks cover 27 rows with a direct placement and nine with narrower evidence. Row 821 checks part of the rational modeling objective. The check for 890 uses a line. Use the separate written tasks to check quadratic and cubic fits. No practice score grants credit in another course.
+
+Of the 47 distinct rows in Unit 1, the following 12 lack a separate check in this practice flow. Some have other lesson exercises or written checks.
+
+- Topic 1.1 has rows 42, 853, 854 and 855. Check graph construction, the sign of the rate, its change and the sign of the function.
+- Topic 1.5 has rows 753, 776, 869 and 871. Check real zeros, conjugate zeros, parity and multiplicity.
+- Topic 1.6 has rows 873, 875, 876 and 877. Check the two ends on a graph, calculator use, sketching and limit notation.
+
+**Local verification.** Eight integration tests and two report tests failed before integration. The test for repeated errors also failed before the report change. In a disposable class at a screen width of 390 pixels, a student missed all 28 new parts. The student used the earlier checks and answered seven different questions correctly. The teacher saw 14 attempts and reviewed all 21 written problems and keys. A separate run linked two residual errors to row 141 and a tank capacity error to row 638. The other marks remained correct.
+
+The AP suite passed 7,956 tests. One source inventory check skipped the unavailable Passwater files. The 106 report tests passed. Three focused report tests passed after the change for repeated errors, including the new test. The focused AP run covered 283 of 287 lines. Formatting, lint, type checks, builds and Measure Doctor passed in the isolated copy. Verify the school editions and accounts before classroom use.
+
 ### AP rational functions on 22 December
 
 Students can start [independent skill checks](../../../apps/pre-calculus/components/student/TransferPractice.tsx) in Advanced Placement (AP) Precalculus Topics 1.7 through 1.11 without an earlier course record. Each skill has 12 questions. The sequence repeats after the twelfth attempt. Each score covers the answers the student submits. Check sketches, written calculations and explanations separately.
@@ -848,7 +876,7 @@ The isolated IM3 run passed 8,288 tests before the final standard corrections. T
 
 ### AP practice history and earlier skills on 22 December
 
-The Advanced Placement (AP) Precalculus gradebook shows the last 100 practice submissions in the class view. Use the [skill history](../../../apps/pre-calculus/app/teacher/gradebook/%5Bstudent%5D/page.tsx) for older attempts on the 29 independent skill checks in Topics 1.1–1.11 and 3.8. This history covers scored skill checks. It excludes optional review answers and written grades.
+The Advanced Placement (AP) Precalculus gradebook shows the last 100 practice submissions in the class view. Use the [skill history](../../../apps/pre-calculus/app/teacher/gradebook/%5Bstudent%5D/page.tsx) for older attempts on the 36 independent skill checks in Topics 1.1–1.14 and 3.8. This history covers scored skill checks. It excludes optional review answers and written grades.
 
 1. Open **Gradebook**. Select the student. Under **Practice results**, select **Review all skill checks**. Verify the student and class against school records. Work can span classes.
 2. Copy the practice rows. Use **Older practice** until you have all relevant pages. Each page examines up to 50 submissions. A page can have no skill checks. If you use a [temporary key](#temporary-review-keys-on-21-december), enter the same key on each page. Keep all rows private.
@@ -858,7 +886,7 @@ The Advanced Placement (AP) Precalculus gradebook shows the last 100 practice su
 
 **Example.** On [skill 870](../../../outputs/hs-curriculum-review.html#skills-870), distinguish a sign error in the conjugate from an incorrect constant. Ask the student to identify the conjugate of 5 − 2i. If this step fails, check [skill 776](../../../outputs/hs-curriculum-review.html#skills-776) in Integrated Math 3 (IM3) Lesson 3.5. If only the product fails, check [complex multiplication](../../../outputs/hs-curriculum-review.html#skills-751) in IM3 Lesson 1.3. Preserve the correct conjugate. Then ask for a new factorization.
 
-**Evidence limits.** The [server](../../../apps/pre-calculus/convex/transferPractice.ts) checks the activity, submission time, original answers, marks and score. The copied rows omit names, school identifiers, answers and feedback. The report checks row consistency. It cannot establish the identity of a student from pasted text. The [updated practice review](#ap-rational-functions-on-22-december) covers 74 operations. Of these, 66 link to a related skill. The other eight give the lesson and question only. A check can use the same skill as the target. No practice row grants credit, changes placement or enters a MAP Growth comparison.
+**Evidence limits.** The [server](../../../apps/pre-calculus/convex/transferPractice.ts) checks the activity, submission time, original answers, marks and score. The copied rows omit names, school identifiers, answers and feedback. The report checks row consistency. It cannot establish the identity of a student from pasted text. The [updated practice review](#ap-transformations-and-models-on-22-december) covers 96 operations. Of these, 88 link to a related skill. The other eight give the lesson and question only. A check can use the same skill as the target. No practice row grants credit, changes placement or enters a MAP Growth comparison.
 
 **Local verification.** The first tests found no history query, gradebook link or practice panel. Tests checked 216 attempts over five pages. The [question test](../../../apps/pre-calculus/__tests__/lib/practice/transfer-recovery.test.ts) checked the operation and earlier question for all 924 scored parts. In a disposable local class, a student submitted one question in the browser. The same signed-in session sent 107 more attempts through the scoring route. The first browser check failed to locate the populated export field by its label. The corrected check read 50, 50 and 8 rows from the three pages. The teacher report matched all 108 results and 55 review paths. The link to skill 776 opened the correct skill. We verified the view at 390 pixels.
 
