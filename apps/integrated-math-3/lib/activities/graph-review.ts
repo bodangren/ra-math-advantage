@@ -138,6 +138,7 @@ const tangentCheck = {
 } as const;
 
 const cosecantCheck = {
+  earlierLesson: "IM2 Lesson 13.1",
   teacher: "Check whether the student reverses the sine ratio.",
   title: "Find cosecant from sine",
   prompt: "For an acute angle θ, sin θ = 7/25. Find csc θ as a fraction.",
@@ -146,6 +147,7 @@ const cosecantCheck = {
 } as const;
 
 const secantCheck = {
+  earlierLesson: "IM2 Lesson 13.1",
   teacher: "Check whether the student uses the reciprocal of cosine.",
   title: "Find secant from cosine",
   prompt: "For an acute angle θ, cos θ = 15/17. Find sec θ as a fraction.",
@@ -154,6 +156,7 @@ const secantCheck = {
 } as const;
 
 const cotangentCheck = {
+  earlierLesson: "IM2 Lesson 13.1",
   teacher: "Check whether the student reverses the tangent ratio.",
   title: "Find cotangent from tangent",
   prompt: "For an acute angle θ, tan θ = 20/21. Find cot θ as a fraction.",
@@ -163,6 +166,7 @@ const cotangentCheck = {
 
 export const graphChecks = {
   graphDivideInitial: {
+    earlierLesson: "IM1 Lesson 2.7",
     teacher: "Check how the student isolates the power before using a logarithm.",
     title: "Isolate the power",
     prompt: "The model P = 320(1.15)ˣ gives P after x years. Which equation isolates the power?",
@@ -171,6 +175,7 @@ export const graphChecks = {
     retry: inverseRetry,
   },
   graphIdentifyExponentialBase: {
+    earlierLesson: "IM3 Lesson 5.1",
     teacher: "Check the growth factor from the exponential models in Lesson 5.1.",
     title: "Find the exponential base",
     prompt: "In B = 900(1.08)ᵘ, which number is raised to the power u?",
@@ -179,6 +184,7 @@ export const graphChecks = {
     retry: inverseRetry,
   },
   graphIdentifyUnknownExponent: {
+    earlierLesson: "IM3 Lesson 5.1",
     teacher: "Ask the student to point to the time variable in the exponent before changing forms.",
     title: "Find the unknown exponent",
     prompt: "A model uses C = 70(0.8)ˢ. Which variable is the unknown exponent?",
@@ -204,6 +210,7 @@ export const graphChecks = {
     retry: inverseRetry,
   },
   graphReciprocalCoefficient: {
+    earlierLesson: "IM2 Lesson 8.7",
     teacher: "Check the numerator coefficient separately from the two shifts in Lesson 7.3.",
     title: "Find the reciprocal coefficient",
     prompt: "Compare g(x) = −6/(x + 4) + 2 with g(x) = a/(x − h) + k. What is a?",
@@ -212,6 +219,7 @@ export const graphChecks = {
     retry: reciprocalRetry,
   },
   graphReciprocalLeftRight: {
+    earlierLesson: "IM2 Lesson 8.7",
     teacher: "Check the horizontal shift. Test the input that makes the denominator zero.",
     title: "Find the horizontal shift",
     prompt: "Find h if −4/(x + 3) + 5 has the form a/(x − h) + k.",
@@ -220,6 +228,7 @@ export const graphChecks = {
     retry: reciprocalRetry,
   },
   graphReciprocalUpDown: {
+    earlierLesson: "IM2 Lesson 8.7",
     teacher: "Check the vertical shift. Ask what is added after the division.",
     title: "Find the vertical shift",
     prompt: "Find k if 5/(x − 4) − 6 has the form a/(x − h) + k.",
@@ -228,6 +237,7 @@ export const graphChecks = {
     retry: reciprocalRetry,
   },
   graphReciprocalRule: {
+    earlierLesson: "IM1 Lesson 1.2",
     teacher: "Ask the student to write the denominator first and check where it is zero.",
     title: "Write the reciprocal rule",
     prompt: "Write g(x) = a/(x − h) + k for a = −2, h = 3 and k = 4.",
@@ -259,6 +269,7 @@ export const graphChecks = {
     retry: reciprocalRetry,
   },
   graphReciprocalDomain: {
+    earlierLesson: "IM3 Lesson 7.1",
     teacher: "Check the denominator restriction from Lesson 7.1 before writing the domain.",
     title: "Exclude an input",
     prompt: "Which x-value must be excluded from the domain of f(x) = 2/(x − 4) + 8?",
@@ -275,6 +286,7 @@ export const graphChecks = {
     retry: reciprocalRetry,
   },
   graphReciprocalXIntercept: {
+    earlierLesson: "IM1 Lesson 2.6",
     teacher: "Check the zero of the output. Keep denominator restrictions separate.",
     title: "Find the x-intercept",
     prompt: "Find the x-intercept of f(x) = −3/x + 6. Give its x-coordinate as a fraction.",
@@ -283,6 +295,7 @@ export const graphChecks = {
     retry: reciprocalRetry,
   },
   graphReciprocalYIntercept: {
+    earlierLesson: "IM3 Lesson 7.1",
     teacher: "Check whether the function accepts x = 0 before evaluating an intercept.",
     title: "Check for a y-intercept",
     prompt: "Does the graph of f(x) = 3/x − 2 have a y-intercept?",
@@ -303,6 +316,7 @@ export const graphChecks = {
     retry: reciprocalRetry,
   },
   graphReciprocalPlot: {
+    earlierLesson: "IM1 Lesson 3.1",
     teacher:
       "Compare the plotted coordinates with the student's table. Check branch position separately from substitution.",
     title: "Place a point on each branch",
@@ -348,6 +362,7 @@ export const graphChecks = {
     retry: costRetry,
   },
   graphCostDomain: {
+    earlierLesson: "IM2 Lesson 8.1",
     teacher: "Check that the count is a whole number and that at least one item is needed.",
     title: "Choose the possible counts",
     prompt:
@@ -359,6 +374,7 @@ export const graphChecks = {
     retry: costRetry,
   },
   graphCostRange: {
+    earlierLesson: "IM2 Lesson 8.1",
     teacher: "Check whether the student treats costs from separate counts as an interval.",
     title: "Describe the possible costs",
     prompt:
@@ -368,6 +384,7 @@ export const graphChecks = {
     retry: costRetry,
   },
   graphCostMaximum: {
+    earlierLesson: "IM1 Lesson 6.1",
     teacher: "Ask which permitted count spreads the fixed cost over the fewest items.",
     title: "Find the largest average cost",
     prompt:
@@ -386,6 +403,7 @@ export const graphChecks = {
     retry: costRetry,
   },
   graphCostIntercepts: {
+    earlierLesson: "IM2 Lesson 8.2",
     teacher: "Check C = 0 and n = 0 separately using the permitted counts and costs.",
     title: "Check both axes",
     prompt:
@@ -411,6 +429,7 @@ export const graphChecks = {
     retry: costRetry,
   },
   graphCostPlot: {
+    earlierLesson: "IM1 Lesson 3.3",
     teacher: "Check input and output order. Ask why the context uses separate dots.",
     title: "Plot a cost observation",
     prompt:
@@ -423,6 +442,7 @@ export const graphChecks = {
     retry: costRetry,
   },
   graphAdjacentFromLengths: {
+    earlierLesson: "IM2 Lesson 4.2",
     teacher: "Check the Pythagorean theorem. First identify which length is the hypotenuse.",
     title: "Find a missing leg",
     prompt:
@@ -449,7 +469,7 @@ export const graphChecks = {
   graphCotangentFromLengths: { ...cotangentCheck, retry: triangleLengthsRetry },
   graphAdjacentFromRatio: {
     teacher:
-      "The earlier question gave only a ratio. Accept any consistent scale for that version. Use Lesson 9.2 Example 1 to check how the given hypotenuse sets the lengths.",
+      "The earlier question gave only a ratio. Accept any consistent scale for that version. For the given hypotenuse, check the opposite leg with IM2 Lesson 4.5. Check the squared length of the adjacent leg with IM2 Lesson 4.2.",
     title: "Use sine and a known hypotenuse",
     prompt:
       "In a right triangle with acute angle θ, sin θ = 2/5 and the hypotenuse is 15 units long. Find the opposite leg. Then give the square of the adjacent leg.",

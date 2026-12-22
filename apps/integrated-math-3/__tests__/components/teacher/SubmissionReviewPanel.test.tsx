@@ -164,8 +164,8 @@ describe("SubmissionReviewPanel", () => {
         isOpen
       />,
     );
-    const advice = screen.getByText(/IM3 Lesson 1\.3/);
-    expect(screen.getByText(reviewChecks.branches.teacher)).not.toBeVisible();
+    const advice = screen.getByText(/IM3 Lesson 1\.3.*If i² is correct/i);
+    expect(screen.getByText(reviewChecks.branches.teacher, { exact: false })).not.toBeVisible();
     expect(screen.getByText("Other steps to check")).toBeVisible();
     expect(advice).toHaveTextContent(/If i² is correct/i);
     expect(advice).toHaveTextContent(/square factor of 12/);

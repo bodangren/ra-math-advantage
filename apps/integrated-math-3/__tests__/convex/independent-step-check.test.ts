@@ -63,13 +63,7 @@ it("matches the offline IM3 teacher questions to each assigned single error", ()
       if (receipt?.review) {
         const check = reviewChecks[receipt.review];
         prompts[receipt.review] = [
-          "earlierLesson" in check
-            ? check.earlierLesson
-            : receipt.review === "imaginary"
-              ? "IM3 Lesson 1.3"
-              : receipt.review === "realBranches"
-                ? "IM3 Lesson 1.5"
-                : "Current step",
+          "earlierLesson" in check ? check.earlierLesson : "Current step",
           check.prompt,
           check.fields.map(([label, , options]) =>
             options ? label + " · " + options.join(" / ") : label,
@@ -242,6 +236,40 @@ function reviewErrors(key: string, errors: string[], audience: "student" | "teac
     audience,
   );
 }
+
+it("uses earlier operations where they match the scored field and keeps new ideas local", () => {
+  const sources = Object.fromEntries(
+    Object.entries(reviewChecks).map(([id, check]) => [
+      id,
+      "earlierLesson" in check ? check.earlierLesson : undefined,
+    ]),
+  );
+  expect(sources).toMatchObject({
+    realBranches: "IM2 Lesson 12.5",
+    imaginary: "IM3 Lesson 1.3",
+    branches: "IM3 Lesson 1.3",
+    polyMonomialRow: "IM2 Lesson 11.2",
+    polyLinearFactors: "IM3 Lesson 1.4",
+    polyCubeFactors: undefined,
+    graphIdentifyExponentialBase: "IM3 Lesson 5.1",
+    graphConvertToLog: undefined,
+    graphReciprocalVertical: undefined,
+    graphCosecantFromLengths: "IM2 Lesson 13.1",
+    graphCosecantFromRatio: "IM2 Lesson 13.1",
+    fnSwap: "IM1 Lesson 5.6",
+    rationalFactorNumerator: "IM2 Lesson 11.6",
+  });
+  for (const [id, part, source] of [
+    ["7.6-5", "independent-18-rate-equation", "IM3 Lesson 7.2"],
+    ["7.6-5", "independent-18-42-rate", "Entry skill"],
+    ["8.1-4", "independent-11-population", "IM1 Lesson 9.3"],
+    ["8.1-7", "independent-20-conclusion-limit", "IM1 Lesson 5.4"],
+    ["8.1-7", "independent-20-confound", "IM1 Lesson 5.4"],
+    ["9.7-3", "independent-22-angle", "Current step"],
+  ]) {
+    expect.soft(reviewErrors(id, [part])?.writtenReview?.check?.source, part).toBe(source);
+  }
+});
 
 it("suggests distinct operations in dependency order and skips correct steps", () => {
   expect(

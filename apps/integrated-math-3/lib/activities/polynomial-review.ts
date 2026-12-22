@@ -127,6 +127,7 @@ const volumeRetry = {
 
 export const polynomialChecks = {
   polyZeroForm: {
+    earlierLesson: "IM2 Lesson 12.4",
     teacher: "Ask which operation puts zero on the right while keeping the same solutions.",
     title: "Move the constant",
     prompt: "Rewrite z² = −36 as z² + c = 0. Find c.",
@@ -135,6 +136,7 @@ export const polynomialChecks = {
     retry: complexRetry,
   },
   polyImagFactors: {
+    earlierLesson: "IM3 Lesson 1.3",
     teacher:
       "Use IM3 Lesson 1.3 to check the sign of i². Then ask the student to expand the proposed factors.",
     title: "Factor a sum of squares",
@@ -144,6 +146,7 @@ export const polynomialChecks = {
     retry: complexRetry,
   },
   polyImagRoots: {
+    earlierLesson: "IM2 Lesson 12.4",
     teacher:
       "Ask the student to set each complex factor equal to zero and order the roots by the coefficient of i.",
     title: "Read roots from complex factors",
@@ -156,6 +159,7 @@ export const polynomialChecks = {
     retry: complexRetry,
   },
   polyImagCheck: {
+    earlierLesson: "IM3 Lesson 1.3",
     teacher:
       "Ask the student to square the coefficient and the imaginary unit separately. Revisit IM3 Lesson 1.3 if the sign of i² is unclear.",
     title: "Square an imaginary number",
@@ -168,6 +172,7 @@ export const polynomialChecks = {
     retry: complexRetry,
   },
   polyLeading: {
+    earlierLesson: "IM2 Lesson 11.1",
     teacher: "Point to the term with the greatest exponent and ask for its signed coefficient.",
     title: "Identify the leading coefficient",
     prompt: "Find the leading coefficient of 4x − 7x⁵.",
@@ -176,6 +181,7 @@ export const polynomialChecks = {
     retry: behaviorRetry,
   },
   polyDegree: {
+    earlierLesson: "IM2 Lesson 11.1",
     teacher:
       "Ask which exponent determines the degree. Check that the student reads the exponent separately from its coefficient.",
     title: "Find the degree",
@@ -185,6 +191,7 @@ export const polynomialChecks = {
     retry: behaviorRetry,
   },
   polyEnd: {
+    earlierLesson: "IM2 Lesson 8.3",
     teacher:
       "Ask how a negative input and a positive input change under the power. Then apply the leading coefficient.",
     title: "Trace both ends",
@@ -206,6 +213,7 @@ export const polynomialChecks = {
     retry: behaviorRetry,
   },
   polyRange: {
+    earlierLesson: "IM3 Lesson 1.1",
     teacher:
       "Ask for the value at zero and the sign of every other output. Check how large the output magnitude can become.",
     title: "Check possible outputs",
@@ -215,6 +223,7 @@ export const polynomialChecks = {
     retry: behaviorRetry,
   },
   polyPlot: {
+    earlierLesson: "IM3 Lesson 1.1",
     teacher:
       "Check one ordered pair against the axis labels. Ask how the year was converted to elapsed time.",
     title: "Plot a value from a table",
@@ -269,6 +278,7 @@ export const polynomialChecks = {
     retry: rateRetry,
   },
   polyDirection: {
+    earlierLesson: "IM3 Lesson 1.1",
     teacher:
       "Ask what a negative or positive average rate says about the last output compared with the first.",
     title: "Interpret the sign",
@@ -279,8 +289,9 @@ export const polynomialChecks = {
     retry: rateRetry,
   },
   polyMonomialRow: {
+    earlierLesson: "IM2 Lesson 11.2",
     teacher:
-      "Use IM1 Lesson 1.4 to check distribution to every term. Then check the product of coefficients and the sum of exponents.",
+      "Check that the monomial multiplies every term. Then check the product of coefficients and the sum of exponents.",
     title: "Distribute a monomial",
     prompt: "Expand 2x²(x² − 4x + 3). Give the coefficients in descending powers.",
     fields: [
@@ -292,6 +303,7 @@ export const polynomialChecks = {
     retry: productRetry,
   },
   polyNegativeRow: {
+    earlierLesson: "IM2 Lesson 11.2",
     teacher: "Check the signs when the student distributes a negative term across all three terms.",
     title: "Distribute a negative term",
     prompt: "Expand −3x(x² + x − 4). Give the three coefficients.",
@@ -304,6 +316,7 @@ export const polynomialChecks = {
     retry: productRetry,
   },
   polyConstantRow: {
+    earlierLesson: "IM2 Lesson 11.2",
     teacher:
       "Ask which terms the constant multiplies and whether a constant changes the degree of any term.",
     title: "Multiply each term by a constant",
@@ -317,6 +330,7 @@ export const polynomialChecks = {
     retry: productRetry,
   },
   polyCombine: {
+    earlierLesson: "IM2 Lesson 11.3",
     teacher:
       "Align terms with the same power in the partial products. Ask which coefficients can be added.",
     title: "Combine the partial products",
@@ -332,6 +346,7 @@ export const polynomialChecks = {
     retry: productRetry,
   },
   polyCommonPower: {
+    earlierLesson: "IM2 Lesson 11.5",
     teacher:
       "Ask which power divides every term. Compare the smallest exponent with the largest common power.",
     title: "Find the common power",
@@ -341,6 +356,7 @@ export const polynomialChecks = {
     retry: zeroRetry,
   },
   polyLinearFactors: {
+    earlierLesson: "IM3 Lesson 1.4",
     teacher:
       "Ask for two integers with the required sum and product. Then check which factor gives the requested sign of root.",
     title: "Assign each linear factor",
@@ -353,6 +369,7 @@ export const polynomialChecks = {
     retry: zeroRetry,
   },
   polyFactorRoots: {
+    earlierLesson: "IM3 Lesson 1.4",
     teacher:
       "Ask which factor equals zero at each proposed root. Check the root of the common power as well.",
     title: "Find all distinct zeros",
@@ -366,6 +383,7 @@ export const polynomialChecks = {
     retry: zeroRetry,
   },
   polyMultiplicity: {
+    earlierLesson: "IM3 Lesson 1.4",
     teacher:
       "Ask how many times the factor x occurs. Keep the number of distinct roots separate from multiplicity.",
     title: "Count repeated factors",
@@ -375,6 +393,7 @@ export const polynomialChecks = {
     retry: zeroRetry,
   },
   polySideRatio: {
+    earlierLesson: "IM1 Lesson 2.6",
     teacher: "Ask the student to express a percentage of the larger length as a multiplier.",
     title: "Scale a side length",
     prompt:
@@ -384,6 +403,7 @@ export const polynomialChecks = {
     retry: volumeRetry,
   },
   polyVolumeDifference: {
+    earlierLesson: "IM2 Lesson 6.8",
     teacher: "Ask the student to cube the side multiplier before subtracting the smaller volume.",
     title: "Compare cube volumes",
     prompt:
@@ -393,6 +413,7 @@ export const polynomialChecks = {
     retry: volumeRetry,
   },
   polyVolumeEquation: {
+    earlierLesson: "IM2 Lesson 6.8",
     teacher:
       "Check which quantity the stated difference measures. Ask the student to set the difference of the volumes equal to that quantity.",
     title: "Write the volume equation",
@@ -403,6 +424,7 @@ export const polynomialChecks = {
     retry: volumeRetry,
   },
   polyIsolateCube: {
+    earlierLesson: "IM1 Lesson 2.2",
     teacher:
       "Ask which number multiplies the cubic term. Divide both sides by that number before taking a cube root.",
     title: "Isolate a cube",
@@ -424,6 +446,7 @@ export const polynomialChecks = {
     retry: volumeRetry,
   },
   polyConjugates: {
+    earlierLesson: "IM3 Lesson 1.6",
     teacher:
       "Use IM3 Lesson 1.6 to check −b, the negative discriminant and division by 2a. Ask for the real part and the positive imaginary multiplier.",
     title: "Solve the remaining quadratic",
@@ -436,6 +459,7 @@ export const polynomialChecks = {
     retry: volumeRetry,
   },
   polyPhysicalRoot: {
+    earlierLesson: "IM3 Lesson 3.1",
     teacher:
       "Ask which algebraic root can measure a side. Check the positive real root by cubing it.",
     title: "Choose the physical length",
@@ -449,6 +473,7 @@ export const polynomialChecks = {
     retry: volumeRetry,
   },
   polySmallerSide: {
+    earlierLesson: "IM2 Lesson 3.1",
     teacher:
       "Ask the student to apply the original length ratio to the real larger side. Check that both units are lengths.",
     title: "Find the smaller length",

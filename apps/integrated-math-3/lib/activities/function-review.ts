@@ -163,6 +163,7 @@ export const functionChecks = {
     retry: polynomialRetry,
   },
   fnCoefficients: {
+    earlierLesson: "IM3 Lesson 2.4",
     teacher: "Check the missing power and the sign of each coefficient.",
     title: "Include each power",
     prompt: "List the coefficients of 4x³ − x + 7 in descending order.",
@@ -176,6 +177,7 @@ export const functionChecks = {
     retry: polynomialRetry,
   },
   fnBringDown: {
+    earlierLesson: "IM3 Lesson 2.4",
     teacher: "Ask which coefficient starts the bottom row before multiplication.",
     title: "Start the bottom row",
     prompt:
@@ -185,6 +187,7 @@ export const functionChecks = {
     retry: polynomialRetry,
   },
   fnMultiply: {
+    earlierLesson: "IM3 Lesson 2.4",
     teacher: "Check the multiplier and the sign of the previous bottom entry.",
     title: "Find the next product",
     prompt:
@@ -194,6 +197,7 @@ export const functionChecks = {
     retry: polynomialRetry,
   },
   fnAdd: {
+    earlierLesson: "IM3 Lesson 2.4",
     teacher: "Ask the student to add down one column after multiplication.",
     title: "Finish one column",
     prompt: "The coefficient is −6. The product below it is 10. Find the bottom entry.",
@@ -240,6 +244,7 @@ export const functionChecks = {
     retry: modelRetry,
   },
   fnModelCoefficients: {
+    earlierLesson: "IM3 Lesson 2.4",
     teacher: "Check the decimal places and the coefficient of the term t.",
     title: "Read the model coefficients",
     prompt: "List the coefficients of 0.03t³ + 0.5t² + t + 9.",
@@ -253,6 +258,7 @@ export const functionChecks = {
     retry: modelRetry,
   },
   fnModelStart: {
+    earlierLesson: "IM3 Lesson 2.4",
     teacher: "Check that the first decimal coefficient enters the bottom row unchanged.",
     title: "Start with a decimal",
     prompt:
@@ -262,6 +268,7 @@ export const functionChecks = {
     retry: modelRetry,
   },
   fnModelMultiply: {
+    earlierLesson: "IM3 Lesson 2.4",
     teacher: "Check decimal multiplication with the elapsed years as the multiplier.",
     title: "Multiply a decimal entry",
     prompt: "The input is 12 years. The last bottom entry is 0.23. Find the next product.",
@@ -270,6 +277,7 @@ export const functionChecks = {
     retry: modelRetry,
   },
   fnModelAdd: {
+    earlierLesson: "IM3 Lesson 2.4",
     teacher: "Check decimal alignment in the sum of a coefficient and a product.",
     title: "Add the model terms",
     prompt: "One column has coefficient 0.07 and product 1.4. Find its bottom entry.",
@@ -287,6 +295,7 @@ export const functionChecks = {
     retry: modelRetry,
   },
   fnPrediction: {
+    earlierLesson: "IM1 Lesson 5.3",
     teacher:
       "Compare the requested date with the data period separately from evaluating the model.",
     title: "Check the prediction date",
@@ -299,7 +308,8 @@ export const functionChecks = {
     retry: modelRetry,
   },
   fnSwap: {
-    teacher: "Use IM1 Lesson 5.6. Identify the original input and output before exchanging them.",
+    earlierLesson: "IM1 Lesson 5.6",
+    teacher: "Identify the original input and output before exchanging them.",
     title: "Reverse the input and output",
     prompt: "Start with y = 5x + 4. Exchange x and y before solving.",
     fields: [["New equation", "x = 5y + 4", ["x = 5y − 4", "y = 5x + 4", "x = 5y + 4"]]],
@@ -307,6 +317,7 @@ export const functionChecks = {
     retry: codeRetry,
   },
   fnSolve: {
+    earlierLesson: "IM1 Lesson 5.6",
     teacher: "Check that division applies to both terms after the student moves the constant.",
     title: "Solve for the letter number",
     prompt: "Solve x = 5y − 2 for y. Write y = mx + b. Use fractions.",
@@ -315,7 +326,8 @@ export const functionChecks = {
     retry: codeRetry,
   },
   fnDecode: {
-    teacher: "Use IM1 Lesson 5.6. Ask which rule takes a code as input.",
+    earlierLesson: "IM1 Lesson 5.6",
+    teacher: "Ask which rule takes a code as input.",
     title: "Decode one value",
     prompt: "The inverse rule d(c) = (c + 3)/5 returns the letter number for code c. Decode 42.",
     fields: [["Letter number", 9]],
@@ -323,8 +335,8 @@ export const functionChecks = {
     retry: codeRetry,
   },
   fnEncode: {
-    teacher:
-      "Use IM1 Lesson 5.6. Check that the student verifies a decoded number with the original rule.",
+    earlierLesson: "IM1 Lesson 3.2",
+    teacher: "Check that the student verifies a decoded number with the original rule.",
     title: "Check a decoded letter",
     prompt:
       "A student decodes a letter as number 8. Use the original rule c(n) = 5n − 3 to recover the code.",
@@ -341,7 +353,8 @@ export const functionChecks = {
     retry: codeRetry,
   },
   fnDirection: {
-    teacher: "Use IM1 Lesson 5.6. Ask what the inverse receives and returns.",
+    earlierLesson: "IM1 Lesson 5.6",
+    teacher: "Ask what the inverse receives and returns.",
     title: "Interpret the inverse",
     prompt:
       "A machine assigns a different code to each letter number. Which direction does the inverse rule use?",
@@ -369,6 +382,7 @@ export const functionChecks = {
     retry: linearRetry,
   },
   fnLinearDomain: {
+    earlierLesson: "IM3 Lesson 4.1",
     teacher: "Check whether the denominator depends on the input before restricting the domain.",
     title: "Find the allowed inputs",
     prompt: "Give the real domain of each function. No physical limits apply.",
@@ -392,6 +406,7 @@ export const functionChecks = {
     retry: linearRetry,
   },
   fnAreaComposition: {
+    earlierLesson: "IM3 Lesson 4.1",
     teacher:
       "Use IM3 Lesson 4.1. Keep the base fixed. Substitute the full height or area expression.",
     title: "Compose two measurement rules",
@@ -407,6 +422,7 @@ export const functionChecks = {
     retry: volumeRetry,
   },
   fnZero: {
+    earlierLesson: "IM1 Lesson 3.2",
     teacher: "Test the proposed rule at zero before deciding if its output is a physical length.",
     title: "Check zero area",
     prompt: "A proposed height rule is H(a) = 3a − 5. Evaluate it at zero area.",
@@ -418,6 +434,7 @@ export const functionChecks = {
     retry: volumeRetry,
   },
   fnHeightDomain: {
+    earlierLesson: "IM3 Lesson 2.1",
     teacher: "Ask about zero height and negative height separately.",
     title: "Check the height limit",
     prompt: "A model allows a height of zero and every greater height. What is its domain?",
@@ -426,8 +443,8 @@ export const functionChecks = {
     retry: volumeRetry,
   },
   fnAreaDomain: {
-    teacher:
-      "Use IM1 Lesson 5.6. Ask which areas the original rule produces and the inverse can accept.",
+    earlierLesson: "IM1 Lesson 5.6",
+    teacher: "Ask which areas the original rule produces and the inverse can accept.",
     title: "Find the domain of an inverse",
     prompt: "The area is A(h) = 4h for h ≥ 0. Which areas can the inverse accept?",
     fields: [
@@ -438,6 +455,7 @@ export const functionChecks = {
     retry: volumeRetry,
   },
   fnAreaConclusion: {
+    earlierLesson: "IM1 Lesson 5.6",
     teacher: "Ask for one allowed input where the proposed inverse fails to recover a height.",
     title: "Test a proposed inverse",
     prompt: "Let A(h) = 5h for h ≥ 0. A student proposes H(a) = a/5 + 2. Start with height 3.",
@@ -450,6 +468,7 @@ export const functionChecks = {
     retry: volumeRetry,
   },
   fnHeightFormula: {
+    earlierLesson: "IM1 Lesson 2.7",
     teacher: "Check multiplication by the denominator and division by the fixed base.",
     title: "Recover a height",
     prompt:
@@ -462,6 +481,7 @@ export const functionChecks = {
     retry: volumeRetry,
   },
   fnReciprocal: {
+    earlierLesson: "IM2 Lesson 10.4",
     teacher: "Check the effect of the negative exponent before converting to a radical.",
     title: "Use a positive exponent",
     prompt: "Rewrite 7^(−2/3) using a positive exponent.",
@@ -494,6 +514,7 @@ export const functionChecks = {
     retry: powerRetry,
   },
   fnFraction: {
+    earlierLesson: "IM1 Lesson 1.1",
     teacher: "Check the final power and keep the reciprocal in the answer.",
     title: "Finish the fraction",
     prompt: "Evaluate 1/(3⁵). Give the exact fraction.",
@@ -502,6 +523,7 @@ export const functionChecks = {
     retry: powerRetry,
   },
   fnCommon: {
+    earlierLesson: "IM1 Lesson 2.2",
     teacher: "Check equivalent fractions before testing the exponent law.",
     title: "Use a common denominator",
     prompt: "Rewrite 2/7 and 1/3 with denominator 21.",
@@ -513,6 +535,7 @@ export const functionChecks = {
     retry: variableRetry,
   },
   fnSum: {
+    earlierLesson: "IM1 Lesson 2.2",
     teacher: "Check fraction addition separately from the choice of exponent law.",
     title: "Add the exponents",
     prompt: "Find 8/15 + 3/15.",
@@ -521,6 +544,7 @@ export const functionChecks = {
     retry: variableRetry,
   },
   fnProduct: {
+    earlierLesson: "IM2 Lesson 10.1",
     teacher:
       "Check how the student combines powers of one base. No radical conversion is necessary.",
     title: "Combine powers of one base",
@@ -548,6 +572,7 @@ export const functionChecks = {
     retry: variableRetry,
   },
   fnRewrite: {
+    earlierLesson: "IM2 Lesson 10.4",
     teacher: "Check the quotient law. The denominator y contributes an exponent of 1.",
     title: "Rewrite a negative power",
     prompt: "For y ≠ 0, write y^(−3/7) as y^p divided by y. Find p.",
@@ -556,6 +581,7 @@ export const functionChecks = {
     retry: variableRetry,
   },
   fnNegativeDomain: {
+    earlierLesson: "IM2 Lesson 10.4",
     teacher: "Check the odd root and the zero denominator separately.",
     title: "Test a negative input and zero",
     prompt: "Find the real domain of y^(−1/3).",

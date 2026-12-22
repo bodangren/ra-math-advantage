@@ -335,9 +335,9 @@ it("shows dated evidence even without a whole-standard score and filters by stra
     history: [{ ...detail.history[0], score: 5, otherReviews: ["branches" as const] }],
   };
   rerender(<StudentCompetencyDetailGrid detail={multiple} />);
-  expect(screen.getByText(reviewChecks.branches.teacher)).not.toBeVisible();
+  expect(screen.getByText(reviewChecks.branches.teacher, { exact: false })).not.toBeVisible();
   fireEvent.click(screen.getByText("Other steps to check"));
-  expect(screen.getByText(reviewChecks.branches.teacher)).toBeVisible();
+  expect(screen.getByText(reviewChecks.branches.teacher, { exact: false })).toBeVisible();
   rerender(<StudentCompetencyDetailGrid detail={detail} />);
   expect(screen.queryByText("Other steps to check")).toBeNull();
   expect(screen.getByText("2026-12-19", { selector: "time" })).toBeVisible();

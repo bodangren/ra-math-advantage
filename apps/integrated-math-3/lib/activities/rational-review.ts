@@ -70,6 +70,7 @@ const modelAgain = {
 
 export const rationalChecks = {
   rationalFactorNumerator: {
+    earlierLesson: "IM2 Lesson 11.6",
     teacher: "Ask for two signed numbers whose sum and product match the numerator quadratic.",
     title: "Factor a quadratic with a negative constant",
     prompt: "Write x² + 5x − 14 as (x + a)(x + b), with a < b. Find a and b.",
@@ -81,6 +82,7 @@ export const rationalChecks = {
     retry: simplifyAgain,
   },
   rationalFactorDenominator: {
+    earlierLesson: "IM2 Lesson 11.6",
     teacher: "Check both signs in the denominator factors. Ask the student to expand the product.",
     title: "Factor a quadratic denominator",
     prompt: "Write x² − 11x + 24 as (x + a)(x + b), with a < b. Find a and b.",
@@ -92,6 +94,7 @@ export const rationalChecks = {
     retry: simplifyAgain,
   },
   rationalOriginalRestrictions: {
+    earlierLesson: "IM3 Lesson 4.1",
     teacher:
       "Ask for the zeros of every original denominator factor, including factors that cancel.",
     title: "Keep the original restrictions",
@@ -106,6 +109,7 @@ export const rationalChecks = {
     retry: simplifyAgain,
   },
   rationalFullCommonFactor: {
+    earlierLesson: "IM2 Lesson 11.5",
     teacher: "Check the common number factor and the smaller power of each shared factor.",
     title: "Find the full common factor",
     prompt:
@@ -117,6 +121,7 @@ export const rationalChecks = {
     retry: simplifyAgain,
   },
   rationalRemainingNumerator: {
+    earlierLesson: "IM2 Lesson 11.5",
     teacher: "Ask which numerator factors remain after division by the full common factor.",
     title: "Divide the numerator by a common factor",
     prompt:
@@ -126,6 +131,7 @@ export const rationalChecks = {
     retry: simplifyAgain,
   },
   rationalRemainingDenominator: {
+    earlierLesson: "IM3 Lesson 2.4",
     teacher: "Check which number and variable power remain in the denominator after division.",
     title: "Divide the denominator by a common factor",
     prompt:
@@ -138,6 +144,7 @@ export const rationalChecks = {
     retry: simplifyAgain,
   },
   rationalCostRule: {
+    earlierLesson: "IM3 Lesson 2.4",
     teacher:
       "Check the grouping of the numerator. Ask the student to divide both terms by the denominator.",
     title: "Rewrite the complete quotient",
@@ -150,6 +157,7 @@ export const rationalChecks = {
     retry: modelAgain,
   },
   rationalAlgebraicDomain: {
+    earlierLesson: "IM3 Lesson 7.3",
     teacher:
       "Ask for all real inputs that make the algebraic denominator zero before applying the context.",
     title: "Find an excluded input",
@@ -159,6 +167,7 @@ export const rationalChecks = {
     retry: modelAgain,
   },
   rationalCountDomain: {
+    earlierLesson: "IM2 Lesson 8.1",
     teacher: "Ask which inputs count whole objects and keep the cost per object defined.",
     title: "Choose possible production counts",
     prompt:
@@ -188,6 +197,7 @@ export const rationalChecks = {
     retry: modelAgain,
   },
   rationalVerticalIntercept: {
+    earlierLesson: "IM3 Lesson 7.3",
     teacher: "Check that the student tests input zero before naming a vertical-axis intercept.",
     title: "Test the vertical-axis intercept",
     prompt:
@@ -221,6 +231,7 @@ export const rationalChecks = {
     retry: modelAgain,
   },
   rationalLeftLimit: {
+    earlierLesson: "IM3 Lesson 7.3",
     teacher:
       "Use the full algebraic rule for negative inputs. Ask how the reciprocal term changes as the input decreases.",
     title: "Follow the algebraic graph to the left",
@@ -234,6 +245,7 @@ export const rationalChecks = {
     retry: modelAgain,
   },
   rationalRightLimit: {
+    earlierLesson: "IM3 Lesson 7.3",
     teacher: "Ask what happens to the reciprocal term at large positive inputs.",
     title: "Follow the algebraic graph to the right",
     prompt:
@@ -246,6 +258,7 @@ export const rationalChecks = {
     retry: modelAgain,
   },
   rationalEvaluateCost: {
+    earlierLesson: "IM3 Lesson 7.3",
     teacher:
       "Ask the student to substitute the same part count in both numerator and denominator and retain the cost units.",
     title: "Evaluate cost at one count",
@@ -260,6 +273,7 @@ export const rationalChecks = {
     retry: modelAgain,
   },
   rationalPlotCounts: {
+    earlierLesson: "IM1 Lesson 3.3",
     teacher:
       "Check the axis order and that the student plots separate points for whole production counts.",
     title: "Plot a count and its cost",

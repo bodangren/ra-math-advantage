@@ -49,6 +49,7 @@ export const reviewChecks = {
     hint: "Subtract the constant from both sides.",
   },
   realBranches: {
+    earlierLesson: "IM2 Lesson 12.5",
     teacher:
       "IM3 Lesson 1.5 Example 1. Check both signs after taking square roots. Isolate x and check which root each field requests.",
     title: "Check both square roots",
@@ -137,6 +138,7 @@ export const reviewChecks = {
     hint: "Square the entire value of b. Keep the sign of c in 4ac. Subtract that product.",
   },
   negate: {
+    earlierLesson: "IM2 Lesson 12.6",
     teacher: "Ask for the opposite of b. Check the sign when b is negative.",
     title: "Check the sign of −b",
     prompt: "Find −b when b = −7.",
@@ -168,6 +170,7 @@ export const reviewChecks = {
     hint: "Find the largest perfect square that divides 180. Its square root is m. The remaining factor is r.",
   },
   quotient: {
+    earlierLesson: "IM2 Lesson 12.6",
     teacher: "Ask the student to divide −b by 2a. Check the sign and the reduced fraction.",
     title: "Divide the first term",
     prompt: "The formula gives −b = −14 and 2a = 8. Find p = (−b)/(2a).",
@@ -240,6 +243,7 @@ export const reviewChecks = {
     hint: "Expand the square. Check that you added 16 to the right side too.",
   },
   shift: {
+    earlierLesson: "IM3 Lesson 1.3",
     teacher:
       "Ask the student to isolate x after taking square roots. Check the sign of the real part.",
     title: "Check the real part",
@@ -248,8 +252,9 @@ export const reviewChecks = {
     hint: "Isolate x after you take both square roots. Subtract 6 from each side.",
   },
   imaginary: {
+    earlierLesson: "IM3 Lesson 1.3",
     teacher:
-      "Ask for i². If the student misses this step, review IM3 Lesson 1.3. If i² is correct, ask for the largest square factor of 12. Check that √(−12) = 2i√3.",
+      "Ask for i². If i² is correct, ask for the largest square factor of 12. Check that √(−12) = 2i√3.",
     title: "Check the imaginary unit and the radical",
     prompt:
       "Give i². Write the principal square root of −12 as ki√r. Use a positive square-free r.",
@@ -262,6 +267,7 @@ export const reviewChecks = {
     hint: "Find the largest square factor of 12. Its positive square root gives k. The remaining factor gives r.",
   },
   branches: {
+    earlierLesson: "IM3 Lesson 1.3",
     teacher: "Ask for both square roots of a negative number. Check each root by squaring it.",
     title: "Check both roots",
     prompt: "Solve u² = −16. Write each root as ki.",

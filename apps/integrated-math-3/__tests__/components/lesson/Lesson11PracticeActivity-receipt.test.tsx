@@ -48,6 +48,10 @@ describe("lesson practice receipt", () => {
     ["fnConvert", "IM2 Lesson 10.4"],
     ["fnEvenDomain", "IM2 Lesson 10.4"],
     ["fnRoot", "IM2 Lesson 10.4"],
+    ["graphCosecantFromRatio", "IM2 Lesson 13.1"],
+    ["graphSecantFromLengths", "IM2 Lesson 13.1"],
+    ["graphCostPlot", "IM1 Lesson 3.3"],
+    ["fnRewrite", "IM2 Lesson 10.4"],
     ["graphReciprocalSubstitute", "IM1 Lesson 3.2"],
     ["graphCostTable", "IM1 Lesson 3.2"],
     ["graphSine", "IM2 Lesson 4.5"],
@@ -73,12 +77,8 @@ describe("lesson practice receipt", () => {
     "polyDirection",
     "rootType",
     "fnMultiply",
-    "fnRewrite",
-    "graphCostPlot",
     "graphReciprocalVertical",
     "graphAdjacentFromRatio",
-    "graphSecantFromLengths",
-    "graphCosecantFromRatio",
   ] as const)("does not infer a prior course from a different operation in %s", (step) => {
     render(<LessonPracticeReview step={step} parts={receipt.parts} />);
     expect(screen.queryByText(/IM[12] Lesson/)).toBeNull();

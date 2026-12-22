@@ -1450,7 +1450,7 @@ const subtractTime: StepCheck = [
   "7/2 = 14/4. Subtract 9/4 to get 5/4 hours.",
 ];
 const workTogether: StepCheck = [
-  "Current step",
+  "IM3 Lesson 7.2",
   "Two workers take a and b hours alone to finish one job. What is their combined rate in jobs per hour?",
   "1/a + 1/b",
   "1/(a + b)",

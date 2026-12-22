@@ -1084,6 +1084,8 @@ test("carry IM3 scored checks to their source lessons without changing standards
   const coverage = await page.evaluate((lines) => {
     const { attempts } = readIm3Evidence(lines);
     const sources = new Set();
+    const earlier = new Set();
+    const priorCourse = new Set();
     const item = document.createElement("ol");
     for (const { task, checks } of attempts) {
       const question = im3Checks[task][1][checks];
@@ -1093,6 +1095,15 @@ test("carry IM3 scored checks to their source lessons without changing standards
       if (source.includes(" Lesson ")) {
         const lesson = source.replace(" Lesson ", ".");
         if (link?.hash !== "#lessons-" + lesson) throw Error("No source lesson for " + task);
+        const [course, unit, number] = lesson.split(".");
+        if (course === "IM3") {
+          const [targetUnit, targetLesson] = task.split("-")[0].split(".").map(Number);
+          if (!(+unit < targetUnit || (+unit === targetUnit && +number < targetLesson))) {
+            throw Error(lesson + " must precede " + task);
+          }
+        } else if (course === "IM1" || course === "IM2") priorCourse.add(task);
+        else throw Error("Unexpected source course for " + task);
+        earlier.add(task);
         sources.add(lesson);
       } else if (link) throw Error("Unexpected lesson for " + task);
       if (item.querySelector("p").textContent !== prompt ||
@@ -1101,9 +1112,9 @@ test("carry IM3 scored checks to their source lessons without changing standards
           [...item.querySelectorAll("ul li")].some((li, i) => li.textContent !== fields[i]) ||
           item.querySelectorAll("ul li").length !== fields.length) throw Error("Wrong question for " + task);
     }
-    return [attempts.length, sources.size];
+    return [attempts.length, sources.size, earlier.size, priorCourse.size];
   }, cases.join("\n"));
-  assert.deepEqual(coverage, [1528, 103]);
+  assert.deepEqual(coverage, [1528, 113, 199, 190]);
   const part = (ids) => row("1.5-8", 1, 5, 7, ids);
   const old = part();
   const latest = part("constant,imaginary");

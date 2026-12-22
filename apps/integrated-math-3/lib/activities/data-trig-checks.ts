@@ -1,7 +1,7 @@
 import type { StepCheck } from "./step-check";
 
 const sample: StepCheck = [
-  "Current step",
+  "IM1 Lesson 9.3",
   "Of 300 students, 24 answer a poll. Who is in the sample?",
   "The 24 respondents",
   "All 300 students",
@@ -10,7 +10,7 @@ const sample: StepCheck = [
   "The sample consists of the 24 students whose responses were recorded.",
 ];
 const population: StepCheck = [
-  "Current step",
+  "IM1 Lesson 9.3",
   "A poll of 40 riders estimates the opinions of all city bus riders. Who is the target population?",
   "All city bus riders",
   "Only the 40 respondents",
@@ -118,7 +118,7 @@ const higher: StepCheck = [
   "The means are 6 for A and 5 for B. The larger total does not give the larger mean.",
 ];
 const association: StepCheck = [
-  "Current step",
+  "IM1 Lesson 5.4",
   "An observational study finds that taller plants get more light. What does this show?",
   "An association in the data",
   "Light alone explained all height differences",
@@ -127,7 +127,7 @@ const association: StepCheck = [
   "Other differences such as water supply may explain the pattern. The study alone cannot prove cause.",
 ];
 const confound: StepCheck = [
-  "Current step",
+  "IM1 Lesson 5.4",
   "One team trains outdoors for 20 minutes and another indoors for 40. What else changes with location?",
   "Training duration",
   "Only the location",
