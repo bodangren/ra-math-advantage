@@ -23,8 +23,9 @@ async function loadPlugins() {
   return plugins;
 }
 
-export default defineConfig(async () => ({
-  plugins: await loadPlugins(),
+export default defineConfig(async ({ command, mode }) => ({
+  // The local stack uses Node to read its local Convex configuration.
+  plugins: command === "serve" && mode === "im3-local" ? [vinext()] : await loadPlugins(),
   // Use the same KaTeX classes in the rendered formulas and the stylesheet.
   resolve: { dedupe: ["katex"] },
   build: {

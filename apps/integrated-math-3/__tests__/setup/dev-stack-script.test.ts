@@ -27,7 +27,16 @@ describe("dev-stack script", () => {
       {
         name: "frontend",
         command: "npx",
-        args: ["--no-install", "vinext", "dev", "--port", "3000", "--strictPort"],
+        args: [
+          "--no-install",
+          "vinext",
+          "dev",
+          "--port",
+          "3000",
+          "--strictPort",
+          "--mode",
+          "im3-local",
+        ],
         cwd: process.cwd(),
       },
     ]);

@@ -44,7 +44,16 @@ export function createProcesses(appRoot = APP_ROOT) {
     {
       name: "frontend",
       command: "npx",
-      args: ["--no-install", "vinext", "dev", "--port", String(DEV_PORT), "--strictPort"],
+      args: [
+        "--no-install",
+        "vinext",
+        "dev",
+        "--port",
+        String(DEV_PORT),
+        "--strictPort",
+        "--mode",
+        "im3-local",
+      ],
       cwd: appRoot,
     },
   ];
