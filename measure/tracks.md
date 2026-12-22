@@ -1,7 +1,8 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
-   The [AP sequence and model review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-sequences-and-exponential-models-on-22-december) covers Topics 2.1 to 2.6. Teachers can compare individual parts by date and check Common Core links on 58 AP skills. Continue with composition and inverses.
+   The [AP composition and logarithms review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-composition-and-logarithms-on-23-december) covers Topics 2.7 to 2.15. Teachers can check 72 of 112 AP skills. Each of Units 3 and 4 has 20 skills that still need independent checks.
+   The [AP sequence and model review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-sequences-and-exponential-models-on-22-december) covers Topics 2.1 to 2.6. Teachers can compare individual parts by date and check Common Core links on 58 AP skills.
    The [AP Unit 1 graph review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-unit-1-graph-skills-on-22-december) covers the last 12 of 47 skills. Teachers can review the original graphs and 36 more written tasks.
    The [AP modeling review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-transformations-and-models-on-22-december) covers seven more skills and 21 written problems. All 14 Unit 1 topics have scored checks. Check repeated errors with a new question.
    The [AP rational function review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-rational-functions-on-22-december) adds ten scored checks and 30 written problems. Teachers can trace 66 of 74 earlier steps to a graph skill. Verify student work before a decision.

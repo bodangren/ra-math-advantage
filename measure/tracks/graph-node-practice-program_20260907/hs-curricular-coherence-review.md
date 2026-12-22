@@ -1,6 +1,6 @@
 # Review report for the continuous math knowledge graph
 
-Audit on 15 December 2026 · Updated on 22 December 2026 · Graph Node Practice Program · Tasks 3.3, 3.4 and 3.6
+Audit on 15 December 2026 · Updated on 23 December 2026 · Graph Node Practice Program · Tasks 3.3, 3.4 and 3.6
 
 ## Summary
 
@@ -50,9 +50,31 @@ The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) cover
 
 Use the release tracks for deployment. Check sign-in, enrollment, assignments and the teacher gradebook on the school domain. Confirm that an IM3 Lesson 1.1 score survives a reload. Rehearse with 40 test accounts on one network. Verify export and deletion with test records. Get school data terms and Daniel's class approval before real students participate. The local checks below do not establish school readiness.
 
+### AP composition and logarithms on 23 December
+
+The [teacher report](../../../outputs/hs-curriculum-review.html) covers 72 of 112 graph skills with AP placements. All instructional topics in Units 1 and 2 have scored practice. Unit 3 and Unit 4 each have 20 skills that still need this practice. A check can cover one part of a topic. Start Unit 3 with [periodic functions](../../../outputs/hs-curriculum-review.html#skills-843) and [sketches from a description](../../../outputs/hs-curriculum-review.html#skills-910). Row 843 also occurs in IM3 Lesson 9.3. Inspect the original work before a decision.
+
+Topics 2.7 to 2.15 add 14 skills. They add 168 practice questions and 42 written tasks. For each skill, give a direct entry task. After help, use a different task. Confirm the method on a later day without hints. Keep sketches, explanations and calculator work for teacher review.
+
+| Topics and written tasks | Skill rows | Parts per set | What to check |
+|---|---|---:|---|
+| [2.7 and 2.8](../../../apps/pre-calculus/curriculum/skill-checks/composition.json) | 899–901 | 15 | Check both orders of composition and the domain of each. Verify the decomposition. Check the restricted inverse in both directions. |
+| [2.9 to 2.12](../../../apps/pre-calculus/curriculum/skill-checks/logarithms.json) | 805, 902, 903, 801, 803 | 25 | Check conversion and evaluation separately. Compare the graph and table. Check limits and the original domain after each log rule. |
+| [2.13](../../../apps/pre-calculus/curriculum/skill-checks/logsolve.json) | 904–906 | 14 | Verify the inverse. Check the domain, inequality direction and endpoint. Use the [four methods for objective 2.13.A](../../../outputs/hs-curriculum-review.html#objective-APPC-2.13.A) after either practice check. Neither score establishes the full objective. |
+| [2.14](../../../apps/pre-calculus/curriculum/skill-checks/logsolve.json) | 907 | 6 | Distinguish a fit through two points from regression. Check the constant, output prediction and input prediction separately. |
+| [2.15](../../../apps/pre-calculus/curriculum/skill-checks/semilog.json) | 908, 909 | 9 | Read equal factors on the vertical scale. Check the line that the student constructs and the model in the original units. |
+
+**Follow an error.** If a student misses the constant in Topic 2.14, check the [intercept in IM1 Lesson 5.1](../../../outputs/hs-curriculum-review.html#skills-106). If the student misses the output, check [logarithm evaluation in IM3 Lesson 6.3](../../../outputs/hs-curriculum-review.html#skills-805). A missed part suggests a question. It does not prove a weakness. Rows 801 and 805 have direct IM3 placements. Rows 803 and 904 cover only part of the work in IM3. Keep credit separate.
+
+**Teacher notes.** The order of composition can change the result. The position of a logarithmic asymptote depends on the argument. For nonzero real x, log(x²) equals 2 log|x|. The graph of 2 + 2^t on a semi-log plot approaches a line as t increases. It does not lie on that line.
+
+**Local verification.** In a disposable class at a width of 390 pixels, the student missed all 69 parts. The student used the earlier questions, tried again and solved 14 new problems. The teacher saw all 28 original attempts and the same semi-log plots. The export omitted student identifiers and answers. The report cleared the suggestions after correction. All 42 written tasks and keys opened. Six more attempts verified the two different earlier questions and both links to the four methods.
+
+The full AP run passed 8,434 tests. One source inventory test skipped because the local Passwater files were absent. After the last correction, all 318 focused tests passed. They checked 3,792 scored parts across 12 versions of each of the 72 skills. Of 196 distinct earlier checks, 188 link to graph skills. The other eight identify a lesson and a question. All 66 related Integrated Math tests and two shared component tests passed. All 109 [report tests](./hs-report.test.mjs) passed. Formatting, lint, type checks, builds and Measure Doctor passed in the isolated copy. School use remains unverified.
+
 ### AP sequences and exponential models on 22 December
 
-The [teacher report](../../../outputs/hs-curriculum-review.html) now covers 58 of the 112 distinct graph skills with AP placements. Each has 12 practice questions. One set has 247 scored parts. Teachers can follow 144 of 152 earlier steps to a graph skill. The [other eight](#ap-rational-functions-on-22-december) give a lesson and a question. Review 54 more skills for this type of practice. Unit 2 has 14. Units 3 and 4 each have 20. Start with composition and inverses.
+The [teacher report](../../../outputs/hs-curriculum-review.html) covered 58 of the 112 distinct graph skills with AP placements on 22 December. Each has 12 practice questions. One set has 247 scored parts. Teachers can follow 144 of 152 earlier steps to a graph skill. The [other eight](#ap-rational-functions-on-22-december) give a lesson and a question. See the [23 December update](#ap-composition-and-logarithms-on-23-december) for the rest of Unit 2.
 
 | Topic and written tasks | Skill rows | Parts per set | What to check |
 |---|---|---:|---|
@@ -917,7 +939,7 @@ The isolated IM3 run passed 8,288 tests before the final standard corrections. T
 
 ### AP practice history and earlier skills on 22 December
 
-The Advanced Placement (AP) Precalculus gradebook shows the last 100 practice submissions in the class view. Use the [skill history](../../../apps/pre-calculus/app/teacher/gradebook/%5Bstudent%5D/page.tsx) for older attempts on the 58 independent skill checks in Topics 1.1–1.14, 2.1–2.6 and 3.8. This history covers scored skill checks. It excludes optional review answers and written grades.
+The Advanced Placement (AP) Precalculus gradebook shows the last 100 practice submissions in the class view. Use the [skill history](../../../apps/pre-calculus/app/teacher/gradebook/%5Bstudent%5D/page.tsx) for older attempts on the 72 independent skill checks in Topics 1.1–1.14, 2.1–2.15 and 3.8. This history covers scored skill checks. It excludes optional review answers and written grades.
 
 1. Open **Gradebook**. Select the student. Under **Practice results**, select **Review all skill checks**. Verify the student and class against school records. Work can span classes.
 2. Copy the practice rows. Use **Older practice** until you have all relevant pages. Each page examines up to 50 submissions. A page can have no skill checks. If you use a [temporary key](#temporary-review-keys-on-21-december), enter the same key on each page. Keep all rows private.
@@ -927,7 +949,7 @@ The Advanced Placement (AP) Precalculus gradebook shows the last 100 practice su
 
 **Example.** On [skill 870](../../../outputs/hs-curriculum-review.html#skills-870), distinguish a sign error in the conjugate from an incorrect constant. Ask the student to identify the conjugate of 5 − 2i. If this step fails, check [skill 776](../../../outputs/hs-curriculum-review.html#skills-776) in Integrated Math 3 (IM3) Lesson 3.5. If only the product fails, check [complex multiplication](../../../outputs/hs-curriculum-review.html#skills-751) in IM3 Lesson 1.3. Preserve the correct conjugate. Then ask for a new factorization.
 
-**Evidence limits.** The [server](../../../apps/pre-calculus/convex/transferPractice.ts) checks the activity, submission time, original answers, marks and score. The copied rows omit names, school identifiers, answers and feedback. The report checks row consistency. It cannot establish the identity of a student from pasted text. The [updated practice review](#ap-sequences-and-exponential-models-on-22-december) covers 152 operations. Of these, 144 link to a related skill. The other eight give the lesson and question only. A check can use the same skill as the target. No practice row grants credit, changes placement or enters a MAP Growth comparison.
+**Evidence limits.** The [server](../../../apps/pre-calculus/convex/transferPractice.ts) checks the activity, submission time, original answers, marks and score. The copied rows omit names, school identifiers, answers and feedback. The report checks row consistency. It cannot establish the identity of a student from pasted text. The [updated practice review](#ap-composition-and-logarithms-on-23-december) covers 196 operations. Of these, 188 link to a related skill. The other eight give the lesson and question only. A check can use the same skill as the target. No practice row grants credit, changes placement or enters a MAP Growth comparison.
 
 **Local verification.** The first tests found no history query, gradebook link or practice panel. Tests checked 216 attempts over five pages. The [question test](../../../apps/pre-calculus/__tests__/lib/practice/transfer-recovery.test.ts) checked the operation and earlier question for all 924 scored parts. In a disposable local class, a student submitted one question in the browser. The same signed-in session sent 107 more attempts through the scoring route. The first browser check failed to locate the populated export field by its label. The corrected check read 50, 50 and 8 rows from the three pages. The teacher report matched all 108 results and 55 review paths. The link to skill 776 opened the correct skill. We verified the view at 390 pixels.
 
