@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   The [course entry review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#course-entry-and-dated-evidence-on-22-december) shows lesson coverage before a student has a course record. It checks gaps in practice and repeated MAP evidence. It awards no credit.
    The [IM3 exercise checks](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-exercise-checks-on-22-december) provide separate evidence for 84 held exercises and four withdrawn skill links. The original scores and restrictions remain in effect.
    The [scored practice review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#practice-after-a-scored-error-on-22-december) corrects equivalent answers in IM3. It separates IM2 graph and angle evidence and clears obsolete AP recommendations. Check the school editions before use.
    The [school MAP Growth guide](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#school-map-growth-results-on-22-december) separates 12 area ranges from three overall scores. Confirm current versions and match dated school evidence before reporting a correlation.

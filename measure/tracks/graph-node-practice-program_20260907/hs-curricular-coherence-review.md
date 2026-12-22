@@ -44,6 +44,37 @@ Use the [combined objective worksheets](#independent-work-for-combined-objective
 
 **Grading in January.** The server scores supported answers. Teachers use rubrics for work that requires judgment. The [artificial intelligence (AI) grading plan](../../archive/openrouter-sdk-ai-layer_20261114/spec.md#follow-up-work) requires a later evaluation with real work that teachers have scored. No AI score changes student mastery in these four courses.
 
+### Course entry and dated evidence on 22 December
+
+**Plan entry into a course**
+
+1. Open **Student progress** in the [teacher report](../../../outputs/hs-curriculum-review.html). Expand **Compare decisions across courses**.
+2. List the Common Core codes. Select **Course to check**. For a curriculum review, leave the decision boxes blank. Select **Compare course decisions**. You do not need a student key or dates for this review.
+3. To review a student, verify the student identity at school. Enter the key, both dates and the dated decisions. Select **Compare course decisions** again. Check the decision in the selected course separately from the latest decision across courses.
+4. Open the course and standard. Check the lesson and the required operation. A direct link to a standard can cover only part of a lesson task. A component covers part of a standard.
+5. Give **Direct entry** without hints. If the report has no entry worksheet, open the skill reference. Select a new problem from the lesson. Check the student's method.
+6. If the student makes an error, check the suspected step. Teach that step if necessary. Return to the target. Use a different problem for independent confirmation before you advance the student.
+
+**Example.** For F-IF.B.4, compare IM1 Lesson 3.5 with IM2 Lesson 8.2. Both courses link [skill 39](../../../outputs/hs-curriculum-review.html#shared-39) directly to the standard. The IM2 lesson checks only part of the operation. Check the intervals of increase, decrease and constant value. Check line symmetry separately. Missing evidence gives no reason to repeat a course.
+
+**Coverage.** Each row counts distinct skills with a standard link in that course. A shared skill occurs in two courses. Of the 77 shared skills, 21 have a direct lesson placement in both courses. A placement identifies curriculum coverage. It gives no student credit.
+
+| Course | Skills with a standard link | Entry worksheet available | Skill reference only |
+|---|---:|---:|---:|
+| IM1 | 500 | 128 | 372 |
+| IM2 | 245 | 75 | 170 |
+| IM3 | 170 | 89 | 81 |
+| AP Precalculus | 103 | 82 | 21 |
+
+The entry view links to worksheets for 297 distinct skills. It adds no decisions to the student record or to the MAP Growth comparison. A teacher must check independent work.
+
+**Check the dates**
+
+- For IM3 and AP Precalculus, check missing attempts near the cutoff. For example, attempt 1 precedes the cutoff and attempt 3 follows it. The report keeps the recorded scores. It withholds the specific practice question until you check attempt 2. Correct conflicting dates before you review the results.
+- For MAP Growth, check the term and calendar year. Removing a row from the current comparison does not release that decision for a different term. Select **Clear** to start a separate comparison after you verify the keys. The report keeps this check in the open comparison only.
+
+**Local verification.** All 90 [report tests](./hs-report.test.mjs) passed. They checked the course links across 232 standard records. They covered missing work, later success, conflicting dates and repeated evidence. Formatting, lint, type checks, the package build and Measure Doctor passed in the isolated copy. The tests used local cases. They did not verify school identity, live course access or a school correlation.
+
 ### IM3 exercise checks on 22 December
 
 **What a score shows**
