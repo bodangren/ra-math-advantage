@@ -9,7 +9,7 @@ import { afterEach, describe, expect, it } from "vitest";
 // and never write under the real repository (no measure/runs/ writes from these tests).
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const TRACK_SLUG = "vinext-oxc-toolchain_20261114";
-const GATES_SH = path.join(REPO_ROOT, "measure", "tracks", TRACK_SLUG, "gates.sh");
+const GATES_SH = path.join(REPO_ROOT, "measure", "archive", TRACK_SLUG, "gates.sh");
 const BASELINE = "critical=2 high=17 moderate=18 low=5";
 
 const tempDirs: string[] = [];

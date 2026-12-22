@@ -171,14 +171,6 @@
       "reason": "pre-existing at the oxlint move; tracked in measure/tech-debt.md (vinext-oxc S2, 2026-11-19)"
     },
     {
-      "path": "apps/bus-math-v2/convex/seed.ts",
-      "kinds": ["next-line"],
-      "directiveCount": 1,
-      "blanketBlocks": 0,
-      "hiddenRules": ["typescript(no-explicit-any)"],
-      "reason": "pre-existing at the oxlint move; tracked in measure/tech-debt.md (vinext-oxc S2, 2026-11-19)"
-    },
-    {
       "path": "apps/bus-math-v2/convex/srs.ts",
       "kinds": ["next-line"],
       "directiveCount": 2,
@@ -211,23 +203,7 @@
       "reason": "pre-existing at the oxlint move; tracked in measure/tech-debt.md (vinext-oxc S2, 2026-11-19)"
     },
     {
-      "path": "apps/integrated-math-1/convex/seed.ts",
-      "kinds": ["next-line"],
-      "directiveCount": 1,
-      "blanketBlocks": 0,
-      "hiddenRules": ["typescript(no-explicit-any)"],
-      "reason": "pre-existing at the oxlint move; tracked in measure/tech-debt.md (vinext-oxc S2, 2026-11-19)"
-    },
-    {
       "path": "apps/integrated-math-1/convex/student.ts",
-      "kinds": ["next-line"],
-      "directiveCount": 1,
-      "blanketBlocks": 0,
-      "hiddenRules": [],
-      "reason": "pre-existing at the oxlint move; tracked in measure/tech-debt.md (vinext-oxc S2, 2026-11-19)"
-    },
-    {
-      "path": "apps/integrated-math-1/convex/teacher.ts",
       "kinds": ["next-line"],
       "directiveCount": 1,
       "blanketBlocks": 0,
@@ -256,14 +232,6 @@
       "directiveCount": 1,
       "blanketBlocks": 0,
       "hiddenRules": [],
-      "reason": "pre-existing at the oxlint move; tracked in measure/tech-debt.md (vinext-oxc S2, 2026-11-19)"
-    },
-    {
-      "path": "apps/integrated-math-3/app/teacher/lessons/page.tsx",
-      "kinds": ["next-line"],
-      "directiveCount": 1,
-      "blanketBlocks": 0,
-      "hiddenRules": ["typescript(no-explicit-any)"],
       "reason": "pre-existing at the oxlint move; tracked in measure/tech-debt.md (vinext-oxc S2, 2026-11-19)"
     },
     {
