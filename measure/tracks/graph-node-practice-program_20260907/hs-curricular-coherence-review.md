@@ -12,7 +12,7 @@ A student can complete the square correctly and still omit the imaginary unit. T
 
 The [student practice guide](#student-practice-for-every-prerequisite-on-21-december) and [IM3 checks](#im3-module-5-on-22-december) cover 92 prerequisite links within courses and 38 that start in a prior course. The [inverse check](#im3-inverse-functions-on-21-december) uses the new IM2 composition placement. The [IM1 proof revision](#im1-proof-lessons-and-period-counts-on-20-december) supplies missing givens. Use the [teacher guide](#teacher-guide-to-the-38-cross-course-prerequisites) to distinguish checks from approved requirements. The student checks do not change graph status.
 
-The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `95a4aaf` has 996 skills, 1,192 skill placements and 3,618 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
+The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `df8675b` has 1,002 skills, 1,206 skill placements and 3,624 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
 ### January 1 readiness on 22 December
 
@@ -43,6 +43,26 @@ Use the [combined objective worksheets](#independent-work-for-combined-objective
 4. Confirm the current NWEA MAP Growth test names against the [spring 2025–26 school fields](#school-map-growth-results-on-22-december). Match each test with earlier independent work. Review area ranges separately. A school correlation still needs dated evidence and matched point scores.
 
 **Grading in January.** The server scores supported answers. Teachers use rubrics for work that requires judgment. The [artificial intelligence (AI) grading plan](../../archive/openrouter-sdk-ai-layer_20261114/spec.md#follow-up-work) requires a later evaluation with real work that teachers have scored. No AI score changes student mastery in these four courses.
+
+### IM3 Module 8 on 22 December
+
+The [25 examples](./im3-independent-mastery-audit.md#module-8-review-on-22-december) retain 17 assignments, seven holds and one withdrawal. The candidate adds six skills and 18 optional checks. Eight earlier skills now have IM3 placements. The teacher report links all eight exercises without automatic credit to separate questions.
+
+**Probability comparison.** In Lesson 8.2 Example 1, check the two rates before the comparison. For Exercise 3 the model predicts 1/6 and the observed rate is 27/150. The experiment gives the higher rate. The absolute difference is about 1.3 percentage points. The revised task checks all four responses. The student can miss either comparison step even if both rates are correct. Review each missed step. Use a fresh question to confirm the method.
+
+| Lesson | Evidence to check | Limit |
+|---|---|---|
+| 8.1 | Check the [selection interval](../../../outputs/hs-curriculum-review.html#prerequisites-997), the intended population and who could be excluded. Read both questions and response sets in Example 5. | Small random samples can give imprecise estimates. Size alone does not show selection bias. Random selection differs from random assignment. |
+| 8.2 | Check [model and observed rates](../../../outputs/hs-curriculum-review.html#prerequisites-829). For Exercise 15, check [draws without replacement](../../../outputs/hs-curriculum-review.html#shared-627). | A difference in a single run cannot establish that the model is wrong. Check the simulation and the role of chance. |
+| 8.3 | Check the [mean](../../../outputs/hs-curriculum-review.html#shared-311), the [divisor](../../../outputs/hs-curriculum-review.html#shared-356) and the [meaning of the spread](../../../outputs/hs-curriculum-review.html#shared-365) separately. | The exercises use whole populations. Check sample standard deviation separately before transfer. Only Example 3 asks for both comparisons. |
+| 8.4 | Check [variable type](../../../outputs/hs-curriculum-review.html#prerequisites-998) and the distribution before the expected value. Check [standardization](../../../outputs/hs-curriculum-review.html#prerequisites-999) separately from [table areas](../../../outputs/hs-curriculum-review.html#prerequisites-1000). | A histogram fit requires a shape judgment. A correct bin count alone is insufficient. A calculator probability does not demonstrate table use. |
+| 8.5 | Check the [margin for a mean](../../../outputs/hs-curriculum-review.html#prerequisites-1001) and the [counts for a proportion](../../../outputs/hs-curriculum-review.html#prerequisites-1002). Ask students what each interval estimates. | A midpoint of 0.875 from 15 people implies 13.125 successes. Use this test only for exact symmetric bounds about the sample proportion. Rounding can change the implied count. |
+
+**Teacher materials.** Use the revised notes for all five lessons. The class plan now calls the opening task **Classify a Sampling Method**. Check the population values in Lesson 8.3. In Lesson 8.5 the parks interval is 0.418 to 0.542. Use the stated assumptions for each interval. Percent fields accept one optional percent sign. Probability fields that request a decimal still require the probability scale.
+
+**Local verification.** A signed-in demo student received 2 of 4 on Exercise 3. The receipt showed separate checks for the order and the gap. The retry earned 4 of 4. The teacher export excluded this withdrawn assignment. Two errors in Lesson 8.3 led to different IM1 questions at widths of 390 and 1,280 pixels. The retries earned 6 of 6 and 3 of 3. The server checks the activity against the current public fields. Verify the published editions before assigning the new work at school.
+
+All 71 graph tests passed. All 130 prerequisites stayed the same. Readiness and inferred credit matched for all 996 earlier skills in the test cases. The IM3 suite passed 8,450 tests with five skips. The report passed 104 of 105 tests on the first full run. After the placement count changed from 186 to 204, all four retests passed. A separate run of 372 tests covered 93.02% of lines in the measured grading and review files. These checks used a local database and the draft graph. The four school applications still require release verification.
 
 ### IM3 Module 7 on 22 December
 
@@ -316,16 +336,16 @@ All 95 [teacher report tests](./hs-report.test.mjs) passed. They included the re
 
 **Example.** For F-IF.B.4, compare IM1 Lesson 3.5 with IM2 Lesson 8.2. IM1 links [skill 39](../../../outputs/hs-curriculum-review.html#shared-39) directly to the standard. In IM2, this skill covers only part of the standard. Check the intervals of increase, decrease and constant value. Check line symmetry separately. Missing evidence gives no reason to repeat a course.
 
-**Coverage.** Each row counts distinct skills with a standard link in that course. A shared skill occurs in two courses. Of the 83 shared skills, 20 have a direct lesson placement in both courses. A placement identifies curriculum coverage. It gives no student credit.
+**Coverage.** Each row counts distinct skills with a standard link in that course. A shared skill occurs in two courses. Of the 91 shared skills, 20 have a direct lesson placement in both courses. A placement identifies curriculum coverage. It gives no student credit.
 
 | Course | Skills with a standard link | Entry worksheet available | Skill reference only |
 |---|---:|---:|---:|
-| IM1 | 500 | 130 | 370 |
-| IM2 | 245 | 76 | 169 |
-| IM3 | 196 | 122 | 74 |
+| IM1 | 500 | 137 | 363 |
+| IM2 | 245 | 77 | 168 |
+| IM3 | 210 | 144 | 66 |
 | AP Precalculus | 103 | 83 | 20 |
 
-The entry view links to worksheets for 328 distinct skills. It adds no decisions to the student record or to the MAP Growth comparison. A teacher must check independent work.
+The entry view links to worksheets for 350 distinct skills. It adds no decisions to the student record or to the MAP Growth comparison. A teacher must check independent work.
 
 **Check the dates**
 
@@ -355,9 +375,9 @@ The four withdrawn links remain inactive. The new questions ask for the missing 
 | 7.4, Example 5 | Coordinates of two known holes | Classify every excluded input. Distinguish a hole from a vertical asymptote. |
 | 8.2, Example 1 | Theoretical and experimental percentages | Identify the larger probability. Give the difference in percentage points. |
 
-For example, a correct 2/2 on Lesson 8.2 Example 1 shows both calculations. The new question gives 26 successes in 120 trials with a fair die. The observed rate exceeds the model by five percentage points. Check both the direction and the difference. On the confirmation question, the direction changes.
+An earlier 2/2 on Lesson 8.2 Example 1 shows both calculations. The revised exercise has four parts. The new question gives 26 successes in 120 trials with a fair die. The observed rate exceeds the model by five percentage points. Check both the direction and the difference. On the confirmation question, the direction changes.
 
-The [teacher view](../../../apps/integrated-math-3/components/teacher/SubmissionReviewPanel.tsx) uses the exercise number only after the server checks the current activity and the recorded parts. The link opens a question. It changes no grades, standards, mastery decisions, prerequisite links or placement. Students receive no teacher links. The app keeps the withdrawn assignments out of error recommendations.
+The [teacher view](../../../apps/integrated-math-3/components/teacher/SubmissionReviewPanel.tsx) uses the exercise number only after the server checks the current activity and the recorded parts. The link opens a question. It changes no grades, standards, mastery decisions, prerequisite links or placement. Students receive no teacher links. The revised four-part probability task gives feedback on missed steps. The other withdrawn tasks have teacher checks only. None of the withdrawals can change mastery.
 
 **Find an exercise in the [teacher report](../../../outputs/hs-curriculum-review.html)**
 
@@ -1272,14 +1292,14 @@ The full IM3 run passed 8,222 tests in 669 files. Two algebraic equivalence test
 
 ### Shared skills on 22 December
 
-Use **Shared skills** in the [teacher report](../../../outputs/hs-curriculum-review.html#shared-39) to check work across courses. The candidate has 83 skills that appear in two courses. Only 20 have a direct placement in both courses. At least one course has a more limited role for each of the other 63 skills. A placement describes the curriculum. Check the actual work before you recommend acceleration.
+Use **Shared skills** in the [teacher report](../../../outputs/hs-curriculum-review.html#shared-39) to check work across courses. The candidate has 91 skills that appear in two courses. Only 20 have a direct placement in both courses. At least one course has a more limited role for each of the other 71 skills. A placement describes the curriculum. Check the actual work before you recommend acceleration.
 
 | Courses | Shared skills |
 |---|---:|
 | Integrated Math 1 and Integrated Math 2 | 18 |
-| Integrated Math 1 and Integrated Math 3 | 21 |
+| Integrated Math 1 and Integrated Math 3 | 28 |
 | Integrated Math 1 and AP Precalculus | 2 |
-| Integrated Math 2 and Integrated Math 3 | 20 |
+| Integrated Math 2 and Integrated Math 3 | 21 |
 | Integrated Math 2 and AP Precalculus | 1 |
 | Integrated Math 3 and AP Precalculus | 21 |
 
@@ -1290,7 +1310,7 @@ Use **Shared skills** in the [teacher report](../../../outputs/hs-curriculum-rev
 
 **Example.** In [skill 39](../../../outputs/hs-curriculum-review.html#shared-39), Integrated Math 1 Lesson 3.5 covers symmetry and intervals of change. Integrated Math 2 Lesson 8.2 uses part of this skill. Ask the student to identify the line of symmetry and justify the intervals separately. Correct intervals alone cannot confirm symmetry.
 
-**Coverage.** The 186 placements include 84 direct placements, 50 partial operations and 41 supporting steps. The other 11 cover reverse operations, another method or missing objective references. The 83 shared skills have 249 distinct questions with teacher keys.
+**Coverage.** The 204 placements include 90 direct placements, 56 partial operations and 47 supporting steps. The other 11 cover reverse operations, another method or missing objective references. The 91 shared skills have 273 distinct questions with teacher keys.
 
 **Local verification.** The tests initially found no shared worksheets and no link from Integrated Math 3 errors or AP teacher recommendations. They also detected the first course name on a shared worksheet. The corrected report passed all 60 [tests](./hs-report.test.mjs). All 231 shared student copies printed on one A4 page each. They omitted the teacher key and diagnostic advice. The checks covered all 77 lesson histories, 378 Integrated Math 1 and 2 question choices, 201 Integrated Math 3 assignments and 57 AP recommendation paths.
 

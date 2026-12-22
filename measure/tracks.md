@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   The [IM3 Module 8 review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-module-8-on-22-december) covers all 25 examples. Check the direction and the difference between probabilities. The candidate has 1,002 skills. Verify the revised editions before school use.
    The [IM3 Module 7 review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-module-7-on-22-december) checks all 32 examples. The candidate separates exclusions, hole coordinates and variation. It has 996 skills. Keep the eight holds and one withdrawal in this module.
    The [IM3 Module 6 review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-module-6-on-22-december) separates graph intersections, continuous rates and strict comparisons. The candidate has 991 skills. The report uses missed steps to select checks.
    The [IM1 and IM2 review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im1-and-im2-written-work-on-22-december) adds five written questions and teacher keys. Three shared skills cover only part of a standard in these courses. No score changed.

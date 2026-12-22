@@ -29,6 +29,10 @@ The attached skills have six incoming hard prerequisites in the pinned graph. Ea
 | Understand and use the imaginary unit | Solve quadratics with nonreal roots by using the quadratic formula | Keep. The negative discriminant requires the imaginary unit to write the two roots. Reveal pp. 21 and 44. Word extra practice Int3_0106, items 9–13. |
 | Find compositions of functions | Verify inverse relations with compositions | Keep. The student calculates both compositions before testing for the identity function. Reveal pp. 161 and 170. Int3_0401 and Int3_0402 Word practice, Examples 4–6. |
 
+## Module 8 review on 22 December
+
+The [candidate review](./hs-curricular-coherence-review.md#im3-module-8-on-22-december) retains 17 assignments, seven holds and one withdrawal. Grade the revised 8.2-1 comparison only when the current edition and all four fields match. Never treat an earlier two-part score as a comparison. The new checks give feedback. They do not restore automatic mastery.
+
 ## Module 7 review on 22 December
 
 The [candidate review](./hs-curricular-coherence-review.md#im3-module-7-on-22-december) keeps 23 assignments, eight holds and one withdrawal across 32 examples. Use the new checks to identify missed steps. Keep the original credit decisions below.
@@ -46,7 +50,6 @@ The 30 examples retain 18 assignments, 11 holds and one withdrawal. Check graph 
 - Split the combined Lesson 9-1 drawing and coterminal skill. Reveal p. 418 and Word items 4, 9, and 22 assess different products. Use one skill for drawing a standard-position angle and one for finding coterminal angles.
 - Split the Lesson 9-1 conversion and arc-length skill. Reveal p. 420 and Word items 36, 50, and 53 separate the operations. The clock arc-length task supplies a fraction of one revolution. It can be solved directly in radians. Keep the conversion and arc-length skills independently creditable.
 - Add a narrow square-root domain and range skill for 4-4 Example 1. Reveal p. 184 and Word exercise 6 require algebraic domain and range. The graph construction starts in Example 2.
-- For 8-2 Example 1, add a scored comparison of the two probabilities or use an objective that covers only their calculation. Reveal pp. 379–380 and Word exercises 1 and 3 support the two calculations.
 
 ## All example decisions
 
@@ -282,22 +285,22 @@ The 30 examples retain 18 assignments, 11 holds and one withdrawal. Check graph 
 | 8.1-2 | `math.us-hs.skill.identify-sample-bias-in-a-sampling-method` | 372 | 5 and 6 | Grades sampling method, population, sample, and whether selection is biased for the stated band-camp target. |
 | 8.1-3 | `math.us-hs.skill.identify-bias-in-survey-wording` | 372 | 7 and 10 | Two scored parts identify leading words and explain why. A teacher must review the neutral rewrite and balanced choices. The narrow skill claims only wording diagnosis. |
 | 8.1-4 | `math.us-hs.skill.distinguish-among-sample-surveys-experiments-and-observation` | 373 | 11 and 12 | Existing. Classifies the study, explains why and identifies its purpose, population and sample. |
-| 8.1-5 | Hold | 373 | 15 and 16 | Two neutral survey questions and two balanced response sets are teacher-review fields. The three selection tasks alone cannot establish design credit. |
+| 8.1-5 | Hold | 373 | 15 and 16 | Two neutral survey questions and two balanced response sets are teacher-review fields. The four selections alone cannot establish design credit. |
 | 8.1-6 | `math.us-hs.skill.evaluate-conclusions-from-a-study` | 374 | 17 and 18 | Existing. Uses group means to choose a supported conclusion and a limit on causation/generalization. |
 | 8.1-7 | `math.us-hs.skill.evaluate-conclusions-from-a-study` | 374 | 19 and 20 | Grades identification of a confound, controlled comparison, random assignment and causal limit. |
-| 8.2-1 | Withdrawn from `math.us-hs.skill.compare-theoretical-and-experimental-probabilities` | 379–380 | 1 and 3 | The task grades two percentages only. It has no relative-order, difference or comparison response. The canonical title promises comparison. The crosswalk rationale accepts both calculations. Add a scored comparison to remove ambiguity. |
+| 8.2-1 | Withdrawn from `math.us-hs.skill.compare-theoretical-and-experimental-probabilities` | 379–380 | 1 and 3 | The revised task scores both rates, their order and the absolute difference in percentage points. Keep the withdrawal until review. The original pair of calculations cannot establish comparison. |
 | 8.2-2 | `math.us-hs.skill.determine-whether-models-are-consistent-with-results-from-si` | 380–381 | 4 and 17 | Existing. Simulation events, trial generation, observed frequency, comparison and chance explanation. |
 | 8.2-3 | `math.us-hs.skill.determine-whether-models-are-consistent-with-results-from-si` | 382 | 5 and Mixed 15 | Existing. Uses sampling without replacement, simulated and theoretical chances and resulting conclusion. |
 | 8.3-1 | `math.us-hs.skill.describe-distributions-by-finding-their-mean-and-standard-de` | 388 | 1 and 2 | Mean and population SD, squared deviations, count within one SD and interpretation. |
 | 8.3-2 | `math.us-hs.skill.describe-distributions-by-finding-their-mean-and-standard-de` | 389 | 3 and 4 | Both mean and population SD from the full calculator list. |
 | 8.3-3 | `math.us-hs.skill.describe-distributions-by-finding-their-mean-and-standard-de` | 390 | 7 and 8 | Both lists, both means and SDs, and comparison of center and spread. |
-| 8.4-1 | Hold | 394 | 1 and 3 | Classifies one random variable and gives its units. No probability distribution. |
+| 8.4-1 | Hold | 394 | 1 and 3 | Names the variable, classifies it and gives a reason. Check units and the distribution separately. |
 | 8.4-2 | `math.us-hs.skill.calculate-expected-value-to-evaluate-outcomes-of-random-proc` | 394–395 | 4 and fresh practice | Constructs the discrete distribution and computes the probability-weighted mean for tokens. |
 | 8.4-3 | `math.us-hs.skill.explain-how-axis-scale-affects-a-data-display` | 395 | 5 and fresh practice | Scores the earnings threshold comparison, nonzero axis baseline, visual effect and display correction. |
 | 8.4-4 | `math.us-hs.skill.group-raw-values-into-stated-histogram-intervals` | 397 | 6 and fresh construction | Scores all six bin frequencies from raw measurements and uses the histogram to judge a normal fit. |
 | 8.4-5 | `math.us-hs.skill.analyze-normally-distributed-variables-by-using-the-empirica` | 397–398 | 7(a)–(c) | Empirical Rule upper-tail cutoff and interval for a stated normal distribution. |
-| 8.4-6 | Hold | 399 | 8–10 | Standardizes two values but does not analyze a normal distribution or area. Split z-score computation from area. |
-| 8.4-7 | Hold | 399 | 11 and 13 | Looks up two supplied z-scores and subtracts areas, without standardizing original measurements. Split normal-table area from z-score computation. |
+| 8.4-6 | Hold | 399 | 8–10 | Standardizes two values but does not analyze a normal distribution or area. Use the separate signed z-score check (999). |
+| 8.4-7 | Hold | 399 | 11 and 13 | Looks up two supplied z-scores and subtracts areas, without standardizing original measurements. Use the separate normal table check (1000). |
 | 8.4-8 | `math.us-hs.skill.analyze-standardized-data-and-distributions-by-using-z-value` | 400 | 14(a) and 14(b) | Computes z, chooses the appropriate tail and uses normalcdf to evaluate the probability. |
 | 8.5-1 | Hold | 403 | 1 and 2 | Only critical z and margin of error. No population mean interval bounds or interpretation. |
 | 8.5-2 | `math.us-hs.skill.use-sample-data-to-infer-a-population-mean-by-using-confiden` | 403–404 | 4 and 5 | Critical z, error margin and both bounds for the population mean. |
@@ -349,7 +352,7 @@ The 30 examples retain 18 assignments, 11 holds and one withdrawal. Check graph 
 | 4.4-1 | `math.us-hs.skill.graph-and-analyze-square-root-functions` | Reveal p. 184 and Word #5–6 ask for algebraic domain and range. They do not ask the learner to construct a graph. |
 | 6.4-7 | `math.us-hs.skill.construct-logarithmic-models-from-data` | Word #42–43 and the authored fields fit many observations and report regression output. They do not construct a model from two points as the objective requires. |
 | 7.4-5 | `math.us-hs.skill.distinguish-holes-from-vertical-asymptotes` | Word #17 and #22 and the authored fields identify two holes. They do not classify holes against vertical asymptotes. All denominator factors cancel. |
-| 8.2-1 | `math.us-hs.skill.compare-theoretical-and-experimental-probabilities` | Word #1 and #3 and the authored fields calculate two percentages. They do not compare them or evaluate the claim. |
+| 8.2-1 | `math.us-hs.skill.compare-theoretical-and-experimental-probabilities` | The earlier edition scored only two rates. The revision adds direction and difference. A separate task must check model consistency. |
 
 ## Assignment totals
 
