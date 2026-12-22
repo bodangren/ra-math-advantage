@@ -38,11 +38,50 @@ Use the [combined objective worksheets](#independent-work-for-combined-objective
 **Before the first class**
 
 1. Verify school accounts, enrollment, published editions and assignments in each course. Use a student account to submit a wrong answer. Check the earlier step, help and a new problem. Verify the first score and the new attempt in the teacher view.
-2. Review the [revised assessments](#tests-and-retakes-on-22-december), time limits, keys and scoring with teachers. Keep 84 IM3 mastery holds and four withdrawals in effect.
+2. Review the [revised assessments](#tests-and-retakes-on-22-december), time limits, keys and scoring with teachers. Keep 84 IM3 mastery holds and four withdrawals in effect. Use the [exercise checks](#im3-exercise-checks-on-22-december) to check the missing work.
 3. Review the 98 draft prerequisites. Of these, 29 start in a prior course. Verify that each proposed skill match requires equivalent work. Check a student who enters a later course without an earlier record. A missing result gives no evidence of failure.
 4. Confirm the current NWEA MAP Growth test names against the [spring 2025–26 school fields](#school-map-growth-results-on-22-december). Match each test with earlier independent work. Review area ranges separately. A school correlation still needs dated evidence and matched point scores.
 
 **Grading in January.** The server scores supported answers. Teachers use rubrics for work that requires judgment. The [artificial intelligence (AI) grading plan](../../archive/openrouter-sdk-ai-layer_20261114/spec.md#follow-up-work) requires a later evaluation with real work that teachers have scored. No AI score changes student mastery in these four courses.
+
+### IM3 exercise checks on 22 December
+
+**What a score shows**
+
+The [assignment review](./im3-independent-mastery-audit.md) identifies 84 exercises on hold and four withdrawn skill links. A complete response to one of these exercises can leave part of the skill untested. A hold or a withdrawal applies to the link. It does not mean that the student failed.
+
+1. Open the student's **Review responses** link in Integrated Math 3 (IM3). Check the original answers and score. Use **Open exercise check** to inspect the corresponding draft question. The link can appear with a full score. It does not identify an error.
+2. For direct entry without a previous result, open **Common Core checks**. Select **Go to exercise checks**. Find the lesson and example. The [88 exercise checks](../../../apps/integrated-math-3/curriculum/exercise-checks.json) are separate from the 41 Common Core checks and 12 independent skill checks.
+3. Print **Direct entry**. Keep the teacher key private. For Lesson 1.1 Example 6, collect the graph estimate before giving the exact measurements from the key.
+4. Compare the student's method with **Evidence to check**. If a step fails, use **Check one step**. Teach only the part the student needs. Use **Return after help** for practice. On the 84 holds this reuses the paper problem from the lesson. It can cover only part of the skill.
+5. Give **Independent confirmation** on a different day without hints. Use another question if the student has seen it. Keep correct work on each part. Do not award a standard from the exercise score alone.
+
+The four withdrawn links remain inactive. The new questions ask for the missing work.
+
+| Lesson and example | What the original question can show | Additional evidence to check |
+|---|---|---|
+| 4.4, Example 1 | Algebraic domain and range | Draw a square root graph. Check the endpoint, direction and two other points. |
+| 6.4, Example 7 | A logarithmic regression | Construct the model from two specified points. Compare it with the regression. Check the fit and prediction. |
+| 7.4, Example 5 | Coordinates of two known holes | Classify every excluded input. Distinguish a hole from a vertical asymptote. |
+| 8.2, Example 1 | Theoretical and experimental percentages | Identify the larger probability. Give the difference in percentage points. |
+
+For example, a correct 2/2 on Lesson 8.2 Example 1 shows both calculations. The new question gives 26 successes in 120 trials with a fair die. The observed rate exceeds the model by five percentage points. Check both the direction and the difference. On the confirmation question, the direction changes.
+
+The [teacher view](../../../apps/integrated-math-3/components/teacher/SubmissionReviewPanel.tsx) uses the exercise number only after the server checks the current activity and the recorded parts. The link opens a question. It changes no grades, standards, mastery decisions, prerequisite links or placement. Students receive no teacher links. The app keeps the withdrawn assignments out of error recommendations.
+
+**Find an exercise in the [teacher report](../../../outputs/hs-curriculum-review.html)**
+
+Select **Lessons**. Search for **IM3 8.2-1**. Open the lesson. Read **IM3 exercise checks** and **IM3 Independent assignments** separately. The report gives the status and title for all 88 exercises in 39 lessons. Use the actual example number. The number of worked examples in the graph can differ from the last example number in the app.
+
+**Local verification**
+
+The new tests first found no exercise questions, no links in teacher responses and no entries in the report. A second review corrected a radical area, the scope of real solutions and the graph instructions. Eight questions now use plotted data or curves. Test cases check that the reference points agree with their labeled axes. The student copy omits the exact readings needed for the second step in Lesson 1.1 Example 6.
+
+The IM3 suite passed 8,353 tests. Two algebra tests and three screen width tests remained skipped. After the cube root graph change, all 105 focused IM3 tests passed. The other three courses and the shared assessment package passed 100 related tests. Five report tests covered the lesson references, private keys and unchanged reporting rules.
+
+A local student scored 7/8 on Lesson 1.6 Example 1 and 2/2 on Lesson 8.2 Example 1. The teacher opened the separate questions and keys from those responses. Both grades stayed the same. Guest and student sessions could not open the teacher key. The browser printed 264 questions and 264 keys on one A4 page each. The student copies excluded the solutions and teacher criteria. We repeated 30 views with the final build and inspected all eight graphs at phone width. Formatting, lint, type checks, builds and Measure Doctor passed.
+
+These checks used a temporary class. Teachers still need to review the difficulty and scoring. Check the school edition, permissions and independent work before a placement decision. The exercises do not change the 98 draft prerequisites.
 
 ### Practice after a scored error on 22 December
 
