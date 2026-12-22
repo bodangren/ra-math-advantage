@@ -234,3 +234,10 @@ it("checks the vertical drop, the reference line and the role of the horizontal 
   expect(angle["54.5°"]).toContain("horizontal");
   expect(angle["45.6°"]).toContain("hypotenuse");
 });
+
+it("asks whether the proposed multiples cancel and includes zero for absolute value", () => {
+  const elimination = lessonChecks["module-9-lesson-5"][1].returnTask;
+  expect(elimination.choiceChecks!["3 and 2. (1, −1)"]).toMatch(/does either variable cancel/i);
+  const absolute = lessonChecks["module-9-lesson-9"][0].entry;
+  expect(absolute.choiceChecks!["x ≤ −5 or x ≥ −1"]).toMatch(/can an absolute value be negative/i);
+});

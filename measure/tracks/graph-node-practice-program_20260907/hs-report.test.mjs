@@ -4539,3 +4539,91 @@ test("plan course entry without earlier records or transfer of credit", async (t
   await out.locator("summary").click();
   await open(out.locator('a[href="#entry-' + example.id + '"]'), example.id);
 });
+
+test("separate the cross-course operation from the target and use fresh confirmation problems", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  page.setDefaultTimeout(3500);
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html#prerequisites-655", import.meta.url).href);
+  const read = async (to, from) => {
+    await page.selectOption("#target", String(to));
+    await page.selectOption("#component", String(from));
+    const item = page.locator(Number.isInteger(from) ? '[data-check="' + from + '"]' : "#return");
+    assert.equal(await page.locator(".key:visible").count(), 0);
+    const prompt = await item.locator("> p").innerText();
+    const graphic = await item.locator("svg").first().evaluateAll((images) => images[0]?.getAttribute("aria-label"));
+    await page.click("#showKey");
+    const key = await item.locator(".key p").innerText();
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    return { prompt, key, graphic };
+  };
+  await t.test("check coordinate order, grouping and boundary cases in IM2", async () => {
+    const graph = await read(655,230);
+    assert.match(graph.graphic, /\(−1, 1\).*\(5, 7\).*\(0, 6\).*\(4, 2\)/);
+    assert.match(graph.key, /\(2, 4\)/);
+    const substitution = await read(655,246);
+    assert.match(substitution.prompt, /3x − 2y = 10/);
+    assert.match(substitution.key, /3x − 2\(5 − x\) = 10.*\(4, 1\)/);
+    const boundary = await read(658,218);
+    assert.match(boundary.prompt, /3x \+ 2y < 8.*3x \+ 2y ≤ 8/);
+    assert.match(boundary.key, /Only the ≤.*both inequalities/);
+    const negative = await read(667,205);
+    assert.match(negative.prompt, /≤ −0\.2.*> −0\.2/);
+    assert.match(negative.key, /no real.*all real/i);
+  });
+  await t.test("check variable signs, reciprocals, sample wording and a fresh flight and triangle in IM3", async () => {
+    const flight = await read(740,"confirm");
+    assert.match(flight.prompt, /125 − 5\(t − 4\)²/);
+    assert.match(flight.key, /−1 and 9.*\[0, 9\].*125 m at 4 s.*\[0, 125\]/);
+    for (const [mode, value, radical] of [["entry","1/4","6|v|√2"],["return","1/9","4|w|√3"],["confirm","1/27","10|u|√2"]]) {
+      const roots = await read(783,mode);
+      assert.match(roots.prompt, /\^\(−\d\/\d\)/);
+      assert.match(roots.prompt, /√\(\d+[uvw]²\)/);
+      assert.ok(roots.key.includes(value) && roots.key.includes(radical), mode);
+    }
+    const wording = await read(825,"confirm");
+    assert.match(wording.prompt, /which words/i);
+    assert.match(wording.key, /finally.*terrible.*support/i);
+    const triangle = await read(838,"confirm");
+    assert.match(triangle.prompt, /DF = 65.*EF = 33/);
+    assert.match(triangle.key, /56\/65.*33\/65.*56\/33.*65\/56.*65\/33.*33\/56/);
+  });
+  await t.test("check AP reflection, factor cancellation and all conjugate pairs independently", async () => {
+    const inverse = await read(902,157);
+    assert.match(inverse.prompt, /y = −3/);
+    assert.match(inverse.key, /x = −3/);
+    const hole = await read(883,818);
+    assert.match(hole.key, /\(−7, −1\/12\).*x = 5/);
+    const polynomial = await read(870,"confirm");
+    assert.match(polynomial.prompt, /quadruple.*4 \+ 2i.*7i/);
+    assert.match(polynomial.key, /4 − 2i.*−7i.*degree.*8.*\(x \+ 1\)⁴.*\(x − 4\)² \+ 4.*x² \+ 49/i);
+  });
+  await t.test("keep the seven graphs for IM1 end behavior and AP polynomial work distinct", async () => {
+    const paths = new Set();
+    const record = async (id) => {
+      const svg = page.locator(id + " svg");
+      const curve = await svg.locator("path").last().getAttribute("d");
+      const transform = await svg.locator("path").last().evaluate((el) => el.closest("[transform]")?.getAttribute("transform"));
+      paths.add([curve,transform].join("|"));
+    };
+    await read(873,40);
+    await record("[data-check='40']");
+    for (const stage of ["entry","return","confirm"]) {
+      await read(873,stage);
+      await record("#return");
+    }
+    await page.goto("about:blank");
+    await page.goto(new URL("../../../outputs/hs-curriculum-review.html#shared-40", import.meta.url).href);
+    for (const [stage, limits] of [
+      ["entry", /x → −∞, y → −∞.*x → \+∞, y → −∞/],
+      ["return", /x → −∞, y → \+∞.*x → \+∞, y → −∞/],
+      ["confirm", /x → −∞, y → −∞.*x → \+∞, y → \+∞/],
+    ]) {
+      const sheet = await read(40,stage);
+      assert.match(sheet.key, limits);
+      await record("#return");
+    }
+    assert.equal(paths.size,7);
+  });
+});

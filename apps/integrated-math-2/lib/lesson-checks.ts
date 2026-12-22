@@ -267,7 +267,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "3 and 2. (−1, 2)":
             "Compare 3 times the first y-coefficient with 2 times the second. Would subtraction cancel y?",
           "3 and 2. (1, −1)":
-            "Which variable cancels with these multipliers? Test the proposed pair in 4x + 3y = 2.",
+            "Subtract the proposed multiples. Does either variable cancel? Test the proposed pair in 4x + 3y = 2.",
           "2 and 3. (1, −1)":
             "Subtract the scaled equations in the same order on both sides. What sign does x have?",
         },
@@ -360,7 +360,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "All real numbers":
             "Try a value far from −3, such as 10. Does it satisfy the proposed rule?",
           "x ≤ −5 or x ≥ −1":
-            "Check x = −5 in the original inequality. What sign must an absolute value have?",
+            "Check x = −5 in the original inequality. Can an absolute value be negative?",
         },
         explanation:
           "Subtract 5 and divide by 2 to get |x + 3| ≤ −2. The graph of y = |x + 3| never falls below zero. No point lies at or below height −2.",
