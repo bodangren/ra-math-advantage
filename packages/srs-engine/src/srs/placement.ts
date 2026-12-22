@@ -1,5 +1,6 @@
 import { isPlacementEstimate, isPlacementSeededCard } from "./contract";
 import type { PlacementConfidence, PlacementEstimate, PlacementSeededCard } from "./contract";
+import { placementGraphEdgeSchema } from "./placement-contract";
 import { createCard, reviewCard } from "./scheduler";
 
 export {
@@ -64,7 +65,7 @@ export interface PlacementGraphEdge {
   weight: number;
 }
 
-/** Domain/app adapter supplies graph topology to the SRS-owned placement engine. */
+/** Send only eligible prerequisites. Raw curriculum links cannot establish placement credit. */
 export interface PlacementGraphAdapter {
   prerequisiteEdges: readonly PlacementGraphEdge[];
 }
@@ -82,17 +83,6 @@ function downgradeConfidence(confidence: PlacementConfidence): PlacementConfiden
   return "low";
 }
 
-function validateGraph(graph: PlacementGraphAdapter, hardGateThreshold: number): void {
-  if (!Number.isFinite(hardGateThreshold) || hardGateThreshold < 0) {
-    throw new Error("hardGateThreshold must be a finite non-negative number");
-  }
-  for (const edge of graph.prerequisiteEdges) {
-    if (!edge.sourceId || !edge.targetId || !Number.isFinite(edge.weight) || edge.weight < 0) {
-      throw new Error("Placement graph contains an invalid prerequisite edge");
-    }
-  }
-}
-
 /**
  * Apply the v3 hard-edge-only evidence closure to direct placement estimates.
  * Direct evidence always wins; inferred evidence takes the shortest available path.
@@ -102,7 +92,10 @@ export function expandPlacementEvidence(
   graph: PlacementGraphAdapter,
   hardGateThreshold: number,
 ): PlacementEstimate[] {
-  validateGraph(graph, hardGateThreshold);
+  if (!Number.isFinite(hardGateThreshold) || hardGateThreshold < 0 || hardGateThreshold > 1) {
+    throw new Error("hardGateThreshold must be a finite number in [0, 1]");
+  }
+  const prerequisiteEdges = placementGraphEdgeSchema.array().parse(graph.prerequisiteEdges);
 
   const directByNode = new Map<string, PlacementEstimate>();
   for (const estimate of estimates) {
@@ -123,7 +116,7 @@ export function expandPlacementEvidence(
     return estimate && estimate.masteryEstimate > 0 ? [estimate] : [];
   });
   const hardParents = new Map<string, PlacementGraphEdge[]>();
-  for (const edge of graph.prerequisiteEdges) {
+  for (const edge of prerequisiteEdges) {
     if (edge.weight < hardGateThreshold) continue;
     const parents = hardParents.get(edge.targetId) ?? [];
     parents.push(edge);

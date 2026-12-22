@@ -13,6 +13,41 @@ const directB: PlacementEstimate = {
 };
 
 describe("v3 placement evidence closure", () => {
+  it.each([
+    { type: "prerequisite_for", reviewStatus: "draft" },
+    { type: "prerequisite_for", reviewStatus: "rejected" },
+    { type: "supports", reviewStatus: "approved" },
+    { type: "equivalent_to", reviewStatus: "approved" },
+    { reviewStatus: "reviewed" },
+  ])("rejects unfiltered graph data before inferring placement credit: %j", (metadata) => {
+    const rawEdge = { sourceId: "math.im2.a", targetId: directB.nodeId, weight: 1, ...metadata };
+    const graph = { prerequisiteEdges: [rawEdge] };
+    expect(() => expandPlacementEvidence([directB], graph, 1)).toThrow(/unrecognized/i);
+    expect(() =>
+      synthesizePlacementCards([directB], graph, {
+        studentId: "student-1",
+        placedAt,
+        hardGateThreshold: 1,
+      }),
+    ).toThrow(/unrecognized/i);
+  });
+
+  it("rejects invalid prerequisite weights and blank skill IDs", () => {
+    const edge = { sourceId: "math.im2.a", targetId: directB.nodeId, weight: 1 };
+    for (const invalid of [{ weight: 2 }, { sourceId: " " }, { targetId: " " }]) {
+      const graph = { prerequisiteEdges: [{ ...edge, ...invalid }] };
+      expect(() => expandPlacementEvidence([directB], graph, 1)).toThrow();
+    }
+  });
+
+  it("uses a hard gate threshold in the same range as the edge weights", () => {
+    for (const threshold of [-1, 1.1, NaN]) {
+      expect(() =>
+        expandPlacementEvidence([directB], { prerequisiteEdges: [] }, threshold),
+      ).toThrow(/hardGateThreshold/);
+    }
+  });
+
   it("propagates only through transitive hard prerequisite edges", () => {
     const expanded = expandPlacementEvidence(
       [directB],

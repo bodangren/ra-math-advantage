@@ -27,6 +27,13 @@ export const PLACEMENT_STOPPING_REASONS = [
   "frontier_resolved",
 ] as const;
 
+/** The course must select eligible prerequisites before it sends edges to placement. */
+export const placementGraphEdgeSchema = z.strictObject({
+  sourceId: z.string().trim().min(1),
+  targetId: z.string().trim().min(1),
+  weight: z.number().finite().min(0).max(1),
+});
+
 export const placementProbeOutcomeSchema = z.enum(PLACEMENT_PROBE_OUTCOMES);
 export const placementDecisionDirectionSchema = z.enum(PLACEMENT_DECISIONS);
 export const placementFrontierStatusSchema = z.enum(PLACEMENT_FRONTIER_STATUSES);

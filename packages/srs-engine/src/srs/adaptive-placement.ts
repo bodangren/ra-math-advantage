@@ -6,6 +6,7 @@ import {
   DEFAULT_PLACEMENT_STAGNATION_LIMIT,
   PLACEMENT_POLICY_VERSION,
   placementFrontierStateSchema,
+  placementGraphEdgeSchema,
   placementProbeDecisionSchema,
   placementProbeEvidenceSchema,
   placementProbeInstrumentSnapshotSchema,
@@ -29,12 +30,6 @@ const adaptivePlacementNodeSchema = z.strictObject({
   nodeId: z.string().trim().min(1),
   contentGroup: z.string().trim().min(1),
   unlockValue: z.number().finite(),
-});
-
-const adaptivePlacementEdgeSchema = z.strictObject({
-  sourceId: z.string().trim().min(1),
-  targetId: z.string().trim().min(1),
-  weight: z.number().finite().min(0).max(1),
 });
 
 const rawProbeResultSchema = z.strictObject({
@@ -171,7 +166,7 @@ function validateConfig(config: AdaptivePlacementConfig): ValidatedConfig {
   }
 
   const nodes = z.array(adaptivePlacementNodeSchema).parse(config.nodes);
-  const prerequisiteEdges = z.array(adaptivePlacementEdgeSchema).parse(config.prerequisiteEdges);
+  const prerequisiteEdges = z.array(placementGraphEdgeSchema).parse(config.prerequisiteEdges);
   const nodeById = new Map<string, AdaptivePlacementNode>();
   for (const node of nodes) {
     if (nodeById.has(node.nodeId)) {
