@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   The [AP prerequisite review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#prerequisite-decisions-on-23-december) now matches all 80 shared links. Three separate checks passed in a local class. Automatic placement remains off.
    The [prerequisite review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#prerequisite-decisions-on-23-december) separates skill status from link status. Check eight AP pilot targets before using readiness for placement.
    Teachers can print [189 independent checkpoint questions](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#independent-checkpoint-questions-in-im1-and-im2-on-23-december) from IM1 and IM2 assessments or saved answers. Check the method separately after a correction.
    The [four cross-course checks](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#four-cross-course-checks-on-23-december) passed locally. The candidate has 44 prerequisites across courses. Keep the 40 drafts out of placement and credit.
