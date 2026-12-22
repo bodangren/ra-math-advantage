@@ -82,11 +82,11 @@ Table A has a constant output change of 3 for each input increase of 1. It is co
 
 ### Problem
 
-A line crosses the y-axis at (0, 6) and passes through (2, 2). Find its x-intercept and y-intercept.
+A line crosses the y-axis at (0, 12) and passes through (2, 6). Find its x-intercept and y-intercept.
 
 ### Solution
 
-The slope is (2 - 6)/(2 - 0) = -2, so the equation is y = -2x + 6. For the x-intercept, set y = 0 to obtain x = 3. The intercepts are (3, 0) and (0, 6).
+The slope is (6 - 12)/(2 - 0) = -3. The equation is y = -3x + 12. For the x-intercept, set y = 0. Solve 0 = -3x + 12 to get x = 4. The intercepts are (4, 0) and (0, 12).
 
 ## Example 6 — Interpret Intercepts in Context
 

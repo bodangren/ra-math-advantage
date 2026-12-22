@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import lessons from "../../curriculum/lessons.json";
+import questions from "../../curriculum/questions.json";
 import review from "../../curriculum/checkpoint-review.json";
 import paper from "../../curriculum/independent-paper.json";
 
@@ -171,7 +172,10 @@ it("distinguishes the solid cone section from its boundary", () => {
   );
   expect(phase?.markdown).toContain("disk");
   expect(phase?.markdown).toContain("boundary is a circle");
-  expect(phase?.markdown).toContain("3 cm");
+  expect(phase?.markdown).toContain("base radius 15 cm and height 12 cm");
+  expect(phase?.markdown).toContain("4 cm from the vertex");
+  expect(phase?.markdown).toContain(`radius is ${(15 * 4) / 12} cm`);
+  expect(paper["module-6-lesson-5"].solution).toContain("radius is 3 cm");
 });
 
 it("teaches substitution with fractions and requires a separate elimination solution", () => {
@@ -218,4 +222,33 @@ it("distinguishes a product from a composition and models a sum and difference i
   expect(task).toContain("whole numbers from 0 to 40");
   expect(task).toContain("f(g(x)) = √(2x − 8)");
   expect(task).toContain("x ≥ 4");
+});
+
+it("keeps the worked rhombus distinct from the independent retry", () => {
+  const slug = "module-2-lesson-5";
+  const example = lessons.find((l) => l.slug === slug)!.phases[7].markdown;
+  expect(example).toContain("diagonals 16 cm and 30 cm");
+  const side = Math.hypot(16 / 2, 30 / 2);
+  expect(example).toContain(`=${side}$ cm`);
+  expect(side).not.toBe(review[slug].retry.answer);
+});
+
+it("uses a different cylinder radius in the worked example and checkpoint", () => {
+  const slug = "module-6-lesson-5";
+  const example = lessons.find((l) => l.slug === slug)!.phases[6].markdown;
+  expect(example).toContain("4 cm by 9 cm");
+  expect(example).toContain("radius 4 cm and height 9 cm");
+  expect(questions[slug].answer).not.toBe(4);
+});
+
+it("requires a new zero of a line after the worked intercepts", () => {
+  const slug = "module-8-lesson-2";
+  const example = lessons.find((l) => l.slug === slug)!.phases[7].markdown;
+  const slope = (6 - 12) / (2 - 0);
+  const zero = -12 / slope;
+  expect(example).toContain("(0, 12) and passes through (2, 6)");
+  expect(example).toContain(`y = ${slope}x + 12`);
+  expect(example).toContain(`(${zero}, 0) and (0, 12)`);
+  expect(questions[slug].answer).not.toBe(zero);
+  expect(review[slug].retry.answer).not.toBe(zero);
 });

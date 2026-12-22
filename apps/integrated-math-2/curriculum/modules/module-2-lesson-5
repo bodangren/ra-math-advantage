@@ -81,11 +81,11 @@ A parallelogram with perpendicular diagonals is a rhombus. A parallelogram with 
 
 ### Problem
 
-An ideal rhombus-shaped tile has diagonals 10 cm and 24 cm. Find the side length. State why measurements of a real tile alone cannot prove an exact rhombus.
+An ideal rhombus-shaped tile has diagonals 16 cm and 30 cm. Find the side length. State why measurements of a real tile alone cannot prove an exact rhombus.
 
 ### Solution
 
-The half-diagonals are 5 cm and 12 cm. The side length is $\sqrt{5^2+12^2}=13$ cm. Measurements have limited precision. They can support a classification within a stated tolerance, but they do not establish exact equality of all four sides.
+The diagonals bisect each other at right angles. Each side is the hypotenuse of a right triangle with legs of 8 cm and 15 cm. The side length is $\sqrt{8^2+15^2}=17$ cm. Measurements have limited precision. They can support a classification within a stated tolerance, but they do not establish exact equality of all four sides.
 
 ## Example 5 — Classify Quadrilaterals Using Coordinates
 

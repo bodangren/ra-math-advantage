@@ -52,21 +52,21 @@ Describe all planes of reflection symmetry of (a) a rectangular prism with three
 
 ### Problem
 
-A solid right circular cone has base radius 6 cm and height 12 cm. A plane parallel to its base cuts the cone halfway between the vertex and the base. Identify the cross section and its radius.
+A solid right circular cone has base radius 15 cm and height 12 cm. A plane parallel to the base cuts the axis 4 cm from the vertex. Identify the cross section and its radius.
 
 ### Solution
 
-The plane cuts a disk from the solid cone. The boundary is a circle. At half the height from the vertex, all linear dimensions are half the base dimensions by similarity. The cross-section radius is 3 cm.
+The plane cuts a disk from the solid cone. The boundary is a circle. The smaller cone and the full cone are similar. The ratio of their heights is $4/12=1/3$. The radius of the disk is one third of the base radius. Since $15/3=5$, the radius is 5 cm.
 
 ## Example 3 — Identify Solids of Revolution
 
 ### Problem
 
-Rotate a 3 cm by 5 cm rectangle through one full turn about one of its 5 cm sides. Identify the solid and its dimensions.
+Rotate a 4 cm by 9 cm rectangle through one full turn about one of its 9 cm sides. Identify the solid and its dimensions.
 
 ### Solution
 
-The fixed 5 cm side becomes the axis. The opposite side moves in a circle of radius 3 cm. The solid is a right circular cylinder with radius 3 cm and height 5 cm.
+The fixed 9 cm side is the axis. Each point on the opposite side travels in a circle of radius 4 cm. The solid is a right circular cylinder with radius 4 cm and height 9 cm.
 
 ## Example 4 — Axis Symmetry
 
