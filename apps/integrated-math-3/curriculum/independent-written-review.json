@@ -8,7 +8,7 @@
   "1.1-2": [
     "A parabola opens down. Its vertex is (−4, 7). Which coordinate gives the maximum value?",
     "The maximum is the output 7. The input −4 tells where the graph reaches that height.",
-    "Graph r(x) = 3 − x². Parabola s has vertex (1, 5) and passes through (0, 2). Reflect this point to sketch s. Compare the maxima.",
+    "Graph r(x) = 3 − x². The graph of a quadratic function s has vertex (1, 5) and passes through (0, 2). Reflect this point to sketch s. Compare the maxima.",
     "Reflect (0, 2) across x = 1 to get (2, 2). Check that both curves open down. The maximum of s is 5, which exceeds the maximum of r by 5 − 3 = 2."
   ],
   "1.1-4": [
@@ -270,8 +270,8 @@
     "Expand to get 9x² − 6xy + 6xy − 4y². The middle terms cancel. Check that the argument also shows both sides are positive. The shorter side is greater than 3y − 2y = y."
   ],
   "3.4-3": [
-    "A polynomial gives a remainder of 0 when you divide by x − 5. What is its value at 5? Is x − 5 a factor?",
-    "The value equals the remainder, 0. The division is exact, so x − 5 is a factor.",
+    "A polynomial P gives a remainder of 7 when divided by x − 5. Find P(5). Is x − 5 a factor?",
+    "The remainder theorem gives P(5) = 7. Since this value is nonzero, x − 5 is not a factor.",
     "Use synthetic division to test x + 2 as a factor of 2x³ − 3x² − 18x − 8. Show the remainder and factor the quotient.",
     "Use −2 with 2, −3, −18, −8. The products −4, 14, 8 give 2, −7, −4, 0. The zero remainder confirms the factor. The quotient is 2x² − 7x − 4 = (x − 4)(2x + 1)."
   ],
@@ -294,8 +294,8 @@
     "Use a(x + 3)(x + 1)(x − 2). The vertical intercept gives −6a = 12, so a = −2. Expand to get −2x³ − 4x² + 10x + 12. Check the three crossings and (0, 12). The right end falls."
   ],
   "3.5-5": [
-    "A profit rule is P(p) = a(p − 3)(p − 11). What sign must a have if P(0) is negative?",
-    "The two negative factors give P(0) = 33a. A loss at zero requires a negative coefficient.",
+    "A quadratic model is P(p) = a(p − 3)(p − 11). What sign must a have if P(0) is positive?",
+    "At p = 0 the two factors give (−3)(−11) = 33. Since 33a > 0, a > 0.",
     "A store breaks even at prices of 4 and 18 dollars. It loses money at price zero. Graph the monic quadratic and its reflection across the x-axis. Choose the model and give the prices with positive profit.",
     "Expand (p − 4)(p − 18) to get p² − 22p + 72. Reflect to get −p² + 22p − 72. Check both crossings and vertical intercepts 72 and −72. Only the reflected curve gives a loss at zero. It gives profit for prices in (4, 18) dollars."
   ],
@@ -384,8 +384,8 @@
     "The radicand is (−3mn²)³mn². Take the cube root of that cube to obtain −3mn²∛(mn²). An odd root preserves the sign."
   ],
   "4.5-2": [
-    "Find ∛(125b⁹). When can you use it as a denominator?",
-    "The root is 5b³. A denominator cannot be zero, so b ≠ 0.",
+    "Find ∛(64b⁶) for real b. When can you use the result as a denominator?",
+    "Since (4b²)³ = 64b⁶, the cube root is 4b². A denominator must be nonzero, so b ≠ 0.",
     "Simplify ∛(54u⁶/(125v⁹)). State the restriction on v.",
     "Use 54 = 27 × 2 and 125v⁹ = (5v³)³. The result is 3u²∛2/(5v³) for v ≠ 0."
   ],
@@ -396,8 +396,8 @@
     "Multiply the coefficients to get 12. The radicand is −64a⁷b⁵ = (−2ab)⁵·2a². The product is −24ab·⁵√(2a²)."
   ],
   "4.5-6": [
-    "For which real t is √(3t³) a valid denominator?",
-    "The radicand must be strictly positive. Thus 3t³ > 0, so t > 0.",
+    "For which real inputs u is √(12 − 3u) a valid denominator?",
+    "A real square root in a denominator requires 12 − 3u > 0. Divide by −3 and reverse the inequality to get u < 4.",
     "Rationalize √(2t)/√(5t³). Give the original domain.",
     "Use t > 0. Multiply the numerator and denominator by √(5t³). Then √(10t⁴)/(5t³) = t²√10/(5t³) = √10/(5t)."
   ],
@@ -494,7 +494,7 @@
   "5.2-2": [
     "If a battery loses 15% of its capacity each year, what fraction remains after two years?",
     "The annual factor is 0.85. Apply it twice to get 0.85² = 0.7225 of the original capacity.",
-    "A battery lasts 12 hours when new. Its run time decreases by 20% each year. Graph the model with y = 6. Find the crossing to hundredths. Check the adjacent whole years. Give time to tenths.",
+    "A battery lasts 12 hours when new. Its run time decreases by 20% each year. Assume exponential decay for all real times t ≥ 0 in years. Graph the model with y = 6. Find the crossing to hundredths. Check the adjacent whole years. Give time to tenths.",
     "Use B(t) = 12(0.8)^t. Check the intersection near (3.11,6). After 3 years the run time is 6.144 hours. After 4 years it is 4.9152 hours. The target occurs at about 3.1 years."
   ],
   "5.2-3": [
@@ -692,7 +692,7 @@
   "6.5-2": [
     "For Q(t) = Q₀e^(−kt), the half-life is 6 hours. What equation gives k?",
     "Divide the remaining amount by Q₀. Use 1/2 = e^(−6k), so k = (ln 2)/6 per hour.",
-    "A signal starts at 64 units and decays continuously. Its half-life is 4 hours. Find the model and the amount after 90 minutes to four decimal places.",
+    "A signal starts at 64 units and decays exponentially. Its half-life is 4 hours. Find the model and the amount after 90 minutes to four decimal places.",
     "Use k = (ln 2)/4 per hour. The model is Q(t) = 64e^(−kt). Convert 90 minutes to 1.5 hours. The value is 64e^(−1.5k) ≈ 49.3507 units."
   ],
   "6.5-3": [
@@ -810,9 +810,9 @@
     "Require x ≠ 3. Clearing the fractions gives x + 1 = 4. The only candidate is 3. Both original fractions are undefined at 3, so the solution set is empty."
   ],
   "7.6-3": [
-    "How many milliliters of active ingredient are in 150 mL of a 12% solution?",
+    "How many milliliters of active ingredient are in 150 mL of a 12% solution by volume?",
     "Convert 12% to 0.12. Multiply 0.12 by 150 mL to get 18 mL.",
-    "Add x milliliters (mL) of a 70% solution to 120 mL of a 10% solution. Assume the volumes add. How much makes a 30% solution? State the physical domain and check the result.",
+    "Add x milliliters (mL) of a 70% solution to 120 mL of a 10% solution. All concentrations are by volume. Assume the volumes add. How much makes a 30% solution? State the physical domain and check the result.",
     "Use (12 + 0.70x)/(120 + x) = 0.30 for x ≥ 0. The denominator excludes −120. Clear it to get 0.40x = 24. Add 60 mL. The final concentration is 54/180 = 0.30."
   ],
   "7.6-4": [
@@ -984,8 +984,8 @@
     "Check the ray in quadrant IV. Get r = √(25 + 144) = 13. Use sin θ = −12/13, cos θ = 5/13 and tan θ = −12/5. Take reciprocals to get csc θ = −13/12, sec θ = 13/5 and cot θ = −5/12."
   ],
   "9.2-4": [
-    "The terminal ray of θ passes through (0, 8). Why is tan θ undefined?",
-    "Tangent is y/x. Here x = 0, so the ratio would require division by zero.",
+    "The terminal ray of θ passes through (8, 0). Why is cot θ undefined?",
+    "Cotangent is x/y. Here y = 0, so the quotient requires division by zero.",
     "The terminal ray of θ passes through (0, −7). Find r and all six trigonometric values. Explain any undefined values.",
     "The distance is r = 7. Thus sin θ = −1, cos θ = 0, csc θ = −1 and cot θ = 0. Both tan θ = y/x and sec θ = r/x are undefined because x = 0."
   ],
@@ -1008,8 +1008,8 @@
     "The angle lies in quadrant IV with reference angle π/3. The point is (1/2, −√3/2). Thus sin θ = −√3/2, cos θ = 1/2 and tan θ = −√3. Take reciprocals to get csc θ = −2√3/3, sec θ = 2 and cot θ = −√3/3."
   ],
   "9.4-3": [
-    "For y = 5 sin θ, how far is the maximum from the midline? Does the factor 5 change the period?",
-    "The maximum is 5 units above y = 0. The factor scales the output. The period stays 360°.",
+    "For y = 5 sin(2θ) + 1, find the midline and the period in degrees. How far is the maximum above the midline?",
+    "The vertical shift gives y = 1. The argument advances 360° when θ advances 180°. The amplitude is 5, so the maximum lies 5 units above the midline.",
     "Graph y = 3 sin θ from 0° through 360°. Give the amplitude, midline and period. Mark five points one quarter of a cycle apart.",
     "The amplitude is 3, the midline is y = 0 and the period is 360°. Check a smooth curve through (0°, 0), (90°, 3), (180°, 0), (270°, −3) and (360°, 0)."
   ],
@@ -1038,14 +1038,14 @@
     "The signed vertical factor is −3. The horizontal factor is 3. The period is 540° and the midline is y = 0. Check asymptotes at −270° and 270°. Check a decreasing branch through (−135°, 3), (0°, 0) and (135°, −3)."
   ],
   "9.5-3": [
-    "Which inputs from 0 through 2π make 1/sin x undefined? Use radians.",
-    "At 0, π and 2π the sine is zero. Its reciprocal has vertical asymptotes at those inputs.",
+    "Which inputs from 0 through 2π make 1/cos x undefined? Use radians.",
+    "Cosine is zero at π/2 and 3π/2. The reciprocal has vertical asymptotes at both inputs.",
     "Graph y = 3 csc x from 0 through 2π. Find the period, midline, asymptotes and both branch extrema.",
     "The period is 2π and the midline is y = 0. Draw asymptotes at x = 0, π and 2π. Check a minimum at (π/2, 3) on the upper branch and a maximum at (3π/2, −3) on the lower branch."
   ],
   "9.5-4": [
-    "Use cot x = cos x/sin x. Find the zero between 0° and 180°. What happens at the endpoints?",
-    "At 90° the numerator is zero. At 0° and 180° the denominator is zero. These endpoints give vertical asymptotes.",
+    "Use cot x = cos x/sin x. Find the zero between 180° and 360°. What happens at the endpoints?",
+    "At 270° the numerator is zero and the denominator is −1. At 180° and 360° the denominator is zero. Both endpoints give vertical asymptotes.",
     "Graph one period of y = −3 cot x for 0° < x < 180°. State the period, midline, asymptotes and three points.",
     "The period is 180° and the midline is y = 0. The asymptotes are x = 0° and x = 180°. Check an increasing branch through (45°, −3), (90°, 0) and (135°, 3)."
   ],
@@ -1116,8 +1116,8 @@
     "f(±1) = −2 and f(±2) = 1. The roots lie in (−2,−1) and (1,2). At ±1.73 the value is −0.0071. At ±1.74 it is 0.0276. At ±1.735 it is 0.010225. The magnitudes lie between 1.73 and 1.735, giving −1.73 and 1.73."
   ],
   "1.2-5": [
-    "A ball has heights of 9 ft and −4 ft at 2 s and 3 s in a continuous model. Where should a calculator search for impact?",
-    "Set height to zero. The opposite signs bracket impact between 2 s and 3 s.",
+    "A continuous model gives a height of 9 ft at 1 s and −4 ft at 2 s. Which time interval contains a zero? Explain.",
+    "The height changes sign. The model must reach zero between 1 s and 2 s.",
     "A ball starts 8 ft above ground at upward speed 32 ft/s. Use h(t) = −16t² + vt + c. Write the model. Graph it, bracket both zeros and estimate each to the nearest tenth. Interpret impact.",
     "h = −16t² + 32t + 8. At −1, 0, 2 and 3 seconds the heights are −40, 8, 8 and −40 ft. The zeros in (−1,0) and (2,3) are 1 ± √1.5, about −0.2 and 2.2 s. Only 2.2 s is after launch."
   ],
@@ -1152,8 +1152,8 @@
     "Multiply both parts by 2 − i. The numerator becomes 12i − 6i² = 6 + 12i. The denominator is 4 − i² = 5. The quotient is 6/5 + (12/5)i. Multiplying by 2 + i gives 6i."
   ],
   "1.4-3": [
-    "Convert 15 miles per hour to feet per second. Use 5280 ft per mile and 3600 s per hour.",
-    "15 × 5280/3600 = 22 ft/s.",
+    "Convert 30 miles per hour to feet per second. Use 5280 ft per mile and 3600 s per hour.",
+    "30 × 5280/3600 = 44 ft/s. The units of miles and hours cancel.",
     "A cart starts at 15 miles per hour. Its acceleration is 4 ft/s². Use d = vt + at²/2 to find when it travels 120 ft. Convert units, factor the equation, give both roots and interpret.",
     "Use 22 ft/s. Then 120 = 22t + 2t², so 2t² + 22t − 120 = 2(t + 15)(t − 4) = 0. The candidate times are −15 and 4 s. Only 4 s is elapsed time. Check 88 + 32 = 120 ft."
   ],
@@ -1170,20 +1170,20 @@
     "Start with −2(x² − 6x) − 5. Add 9 inside and 18 outside. Then y = −2(x − 3)² + 13. The constant is −18 + 13 = −5."
   ],
   "1.5-11": [
-    "The axis of a height model is t = 5 s. Find the time paired with t = 1 s at the same height.",
+    "The axis of a downward-opening quadratic height model is t = 5 s. Find the time paired with t = 1 s at the same height.",
     "The first time is 4 s before the peak. Its partner is 4 s after the peak, at 9 s.",
     "A flare starts 9 ft high and rises at 96 ft/s initially. Use h = −16t² + vt + c. Give standard and vertex forms, the square term and axis. When does it repeat its height at t = 2 s? Give the peak.",
     "h = −16t² + 96t + 9. Add 9 inside −16(t² − 6t) and 144 outside. Then h = −16(t − 3)² + 153. The axis is t = 3. The height at 2 s repeats at 4 s. The peak is 153 ft at 3 s."
   ],
   "1.6-1": [
-    "A ball is in the air from 0 to 5 seconds. A height calculation gives −1 and 4 seconds. How many values describe the flight? Why?",
-    "Check each time in [0,5]. Only 4 seconds fits. The other solution precedes the launch.",
+    "A ball is in flight from 0 s through 5 s. A height equation gives times of −2 s and 3 s. Which time fits the flight? Explain.",
+    "Check each time in [0, 5]. Only 3 s is feasible. The other time precedes the launch.",
     "For t ≥ 0, h = −16t² + 48t + 80 feet. Use the Quadratic Formula to find when h = 16. Give the equation, discriminant, numerator terms, denominator, candidates and feasible count.",
     "Set −16t² + 48t + 64 = 0. The discriminant is 48² − 4(−16)(64) = 6400. Thus t = (−48 ± 80)/(−32) gives −1 or 4 s. Time starts at 0. Only 4 s is feasible. Check h(4) = −256 + 192 + 80 = 16 ft."
   ],
   "1.6-5": [
-    "If b² is less than 4ac, what sign does b² − 4ac have? What does that imply for real roots?",
-    "The difference is negative. No real number squares to that value, so there are no real roots.",
+    "For a real quadratic equation, suppose b² > 4ac. What sign does the discriminant have? How many distinct real roots follow?",
+    "The discriminant b² − 4ac is positive. The two signs of its square root give two distinct real roots.",
     "Classify the roots of 3x² + 2x + 6 = 0. Give the discriminant, its sign, the number of distinct real roots and the type of pair. Explain each conclusion.",
     "D = 2² − 4(3)(6) = −68. Its sign is negative, so there are zero real roots. The formula gives (−1 ± i√17)/3, two nonreal conjugates."
   ],
@@ -1284,8 +1284,8 @@
     "The products are 8m³ + 4m²n + 2mn² and −4m²n − 2mn² − n³. The terms 4m²n and −4m²n cancel. The terms 2mn² and −2mn² also cancel. This leaves 8m³ − n³. Distribution and addition hold for every real m and n."
   ],
   "3.5-2": [
-    "Use Descartes’ Rule to list the possible positive root counts of x³ − 2x² + 5. Show the signs.",
-    "The nonzero coefficients have signs +, −, +. Two changes permit 2 or 0 positive roots.",
+    "Use Descartes’ Rule to list the possible positive root counts of x⁴ − x³ + x² − x + 1. Show the signs.",
+    "The signs +, −, +, −, + change four times. Subtract even numbers from 4. The possible counts are 4, 2 or 0.",
     "Apply Descartes’ Rule to f(x) = x⁵ − x⁴ − 2x³ − x² − 2x + 3. Give the signs and change counts for f(x) and f(−x). Give the possible counts of positive and negative roots of f. List triples of positive, negative and nonreal root counts in ascending order by the first two counts. Count multiplicities.",
     "For f(x), the signs +, −, −, −, −, + give 2 changes. The positive count can be 2 or 0. For f(−x), the signs −, −, +, −, +, + give 3 changes. The negative count can be 3 or 1. Zero is not a root. Subtract both real counts from 5. The possible triples are (0, 1, 4), (0, 3, 2), (2, 1, 2) and (2, 3, 0)."
   ],
@@ -1317,13 +1317,13 @@
     "For y < √(x + 2), does (2, 2) belong to the solution? Which boundary style follows?",
     "At x = 2 the boundary height is √4 = 2. The comparison 2 < 2 is false. Draw a dashed boundary.",
     "Graph y ≤ 3√(x − 1) − 2. Give the boundary and domain. Plot the boundary at x = 1, 2 and 5. Choose a line style and shading. Test (5, 3).",
-    "The boundary is y = 3√(x − 1) − 2 for x ≥ 1. Plot (1, −2), (2, 1) and (5, 4). Draw a solid curve through them. Shade below the curve only for x ≥ 1. At x = 5 the boundary height is 4. The point (5, 3) satisfies 3 ≤ 4."
+    "The curved boundary is y = 3√(x − 1) − 2 for x ≥ 1. Plot (1, −2), (2, 1) and (5, 4). Draw a solid curve through them. Include the solid vertical ray at x = 1 for y ≤ −2. Shade below the curve only for x ≥ 1. At x = 5 the boundary height is 4. The point (5, 3) satisfies 3 ≤ 4."
   ],
   "4.4-7": [
-    "A root graph extends left and right from its center. Which parent fits, square root or cube root? Why?",
-    "Choose the cube root. Its domain is all real numbers. A square root graph has an endpoint.",
+    "For y = √(x − 5), which real inputs are allowed? Explain where the graph starts.",
+    "Require x − 5 ≥ 0. Thus x ≥ 5, and the graph starts at (5, 0).",
     "A translated and vertically scaled root graph extends in both horizontal directions. It has center (2, −1) and passes through (3, 2). Choose between square root and cube root. Justify the index. Plot both points. Find the scale and rule. Sketch the curve.",
-    "The domain is all real numbers, so use index 3. Plot the center (2, −1) and the point (3, 2). In y = a∛(x − 2) − 1, the second point gives 2 = a − 1. Thus a = 3 and y = 3∛(x − 2) − 1. Draw an increasing curve through (1, −4), the center and (3, 2). It is steepest at the center."
+    "The domain is all real numbers, so use the cube root with index 3. Plot the center (2, −1) and the point (3, 2). In y = a∛(x − 2) − 1, the second point gives 2 = a − 1. Thus a = 3 and y = 3∛(x − 2) − 1. Draw an increasing curve through (1, −4), the center and (3, 2). It is steepest at the center."
   ],
   "4.5-3": [
     "Simplify √45 − √20. Which radical remains in each term?",
@@ -1422,8 +1422,8 @@
     "Factor as (x − 2)(x + 5) and (x + 1)(x + 5). The least common denominator is D = (x − 2)(x + 5)(x + 1). The numerators are 5(x + 1) and −2(x − 2). Their sum is 3x + 9. The result is 3(x + 3)/D. Exclude 2, −5 and −1."
   ],
   "7.2-3": [
-    "Two workers each complete one task in a and b hours respectively. Write their separate hourly rates using the same denominator.",
-    "The rates are 1/a and 1/b. Multiply the first by b/b and the second by a/a to get b/(ab) and a/(ab) tasks per hour.",
+    "Two workers can each complete a job alone in 4 hours and 6 hours, respectively. Write both hourly rates with the least common denominator.",
+    "The hourly rates are 1/4 and 1/6. The least common denominator is 12. The rates are 3/12 and 2/12 of the job per hour.",
     "Two pumps fill one tank in r minutes and s minutes respectively when used alone. With both pumps running, write the sum of their rates as one fraction. Show the least common denominator and both numerators. State the units and physical restrictions.",
     "The rates are 1/r and 1/s tanks per minute. With denominator rs they become s/(rs) and r/(rs). Add to get (r + s)/(rs) tanks per minute. Filling times must satisfy r > 0 and s > 0."
   ],
@@ -1466,13 +1466,13 @@
   "8.5-1": [
     "For a central 90% interval under a standard normal curve, what area lies to the left of the upper cutoff?",
     "The two tails total 0.10. The upper tail contains 0.05, leaving 0.95 to the left of its boundary.",
-    "A random sample of 400 packages has mean mass 56 g and standard deviation 4.2 g. Use the course normal approximation for a 99% confidence level. Find the positive critical z-value and the margin of error for the mean to the nearest hundredth of a gram.",
+    "An independent random sample of 400 packages from a large population has mean mass 56 g and standard deviation 4.2 g. Use the course normal approximation for a 99% confidence level. Find the positive critical z-value and the margin of error for the mean to the nearest hundredth of a gram.",
     "The upper tail is 0.005. The cumulative area of 0.995 gives z ≈ 2.576. The estimated standard error is 4.2/√400 = 0.21 g. The margin is about 2.576 × 0.21 = 0.54096 g, or 0.54 g."
   ],
   "8.5-4": [
     "Could an exact sample proportion of 0.60 come from a sample of 12? Show how you know.",
     "Multiply the sample size by the proportion. The result 12 × 0.60 = 7.2 cannot count people.",
-    "A report gives an exact symmetric proportion interval from 0.70 to 0.84 for 20 customers. Find the center and margin. Check the implied counts of successes and failures. Can this sample have that exact proportion? Do both counts meet the course minimum of 5? Explain each decision.",
+    "A report gives an exact symmetric proportion interval from 0.70 to 0.84 for 20 customers. The report claims that the observed sample proportion is the midpoint. Find the center and margin. Check the implied counts of successes and failures. Can this sample have that exact proportion? Do both counts meet the course minimum of 5? Explain each decision.",
     "The midpoint is 0.77. The margin is 0.07. The implied counts are 20(0.77) = 15.4 and 20(0.23) = 4.6. Neither is a whole number. The exact midpoint cannot come from this sample. The failure count also falls below 5, so the course condition fails."
   ],
   "9.2-5": [
@@ -1488,8 +1488,8 @@
     "For cable length d, the pole is adjacent to 30° and d is the hypotenuse. Thus cos 30° = 18/d and d ≈ 20.8 m. For shadow length s, the pole is opposite 40° and the shadow is adjacent. Thus tan 40° = 18/s and s ≈ 21.5 m."
   ],
   "9.3-3": [
-    "A graph of a sinusoid has peaks at (−2, 4) and (6, 4) with no peak between them. Which coordinates measure the length of a cycle?",
-    "Use the horizontal coordinates. Their difference is 6 − (−2) = 8. The equal heights show that both peaks reach the same level.",
+    "A sinusoid has consecutive peaks at (−2, 4) and (4, 4). Which coordinates measure the length of a cycle? Find the period.",
+    "Use the horizontal coordinates. The period is 4 − (−2) = 6 input units.",
     "A cosine curve passes through these successive landmarks with no other turn between them. The points are (0, 2), (2, 5), (4, 2), (6, −1), (8, 2), (10, 5) and (12, 2). Sketch the curve. Give the first two maximum inputs shown and use them to find the period.",
     "Draw a smooth curve through the points. It rises to the first maximum at x = 2, falls to the minimum at x = 6 and rises to the next maximum at x = 10. The period is 10 − 2 = 8 input units."
   ],
@@ -1526,12 +1526,12 @@
   "9.5-5": [
     "A kite is 24 m above an observer. Its angle of elevation is θ and its distance from the observer is d. What equation relates the height and distance? Why does the distance have a lower bound?",
     "The height is opposite θ and the distance is the hypotenuse. Thus sin θ = 24/d. The hypotenuse cannot be shorter than the vertical height. The distance reaches 24 m directly overhead.",
-    "A drone flies at height 60 m toward a ground sensor and reaches the point overhead. Let x be the angle of elevation in degrees. Derive a distance model. Give its physical domain, range, minimum and the angle at that minimum. Extend the formula to directed angles and sketch a complete mathematical cycle from 0° to 360°. Mark the period, midline, vertical asymptotes and branch extrema. Explain which branch cannot represent distance.",
+    "A drone flies at height 60 m toward a ground sensor and reaches the point overhead. Let x be the angle of elevation in degrees. Allow any nonnegative horizontal distance from the sensor. Derive a distance model. Give its physical domain, range, minimum and the angle at that minimum. Extend the formula to directed angles and sketch a complete mathematical cycle from 0° to 360°. Mark the period, midline, vertical asymptotes and branch extrema. Explain which branch cannot represent distance.",
     "The height is opposite x. Thus sin x = 60/d and d = 60 csc x. For approach through overhead, 0° < x ≤ 90°. The range is d ≥ 60 m. The minimum is 60 m at 90°. The mathematical period is 360°. The midline is y = 0. Sine vanishes at 0°, 180° and 360°, giving the three asymptotes. Draw the upper branch with minimum (90°,60) and the lower branch with maximum (270°,−60). Both approach their bounding asymptotes. The lower branch gives negative outputs, so it cannot model distance."
   ],
   "9.6-4": [
-    "A tide ranges from 4 m to 10 m. At time 0 the water is at its highest. What amplitude and midline would you use? Which sign of cosine starts at the correct height?",
-    "The amplitude is (10 − 4)/2 = 3 m. The midline is 7 m. A positive cosine term starts at the maximum because cos 0 = 1.",
+    "A sinusoidal tide ranges from 2 m to 10 m. It starts at low tide. Find the amplitude and midline. Which sign of cosine gives this start with no phase shift?",
+    "The amplitude is (10 − 2)/2 = 4 m. The midline is 6 m. At time zero, cosine equals 1. A negative cosine term gives 6 − 4 = 2 m.",
     "A tide falls from 14 m to 8 m in 5 hours and rises to 14 m in the next 5 hours. It follows a sinusoid that starts at high tide. Give the amplitude, midline and period. Write and justify a cosine rule with t in hours. Plot one cycle with five landmarks. Estimate the depth after 7 hours to the nearest tenth of a meter.",
     "The amplitude is 3 m and the midline is 11 m. The period is 10 h. Use d(t) = 11 + 3 cos(πt/5) with radians. At zero the cosine is 1, so the initial depth is 14 m. Join (0,14), (2.5,11), (5,8), (7.5,11) and (10,14) with a smooth curve. At t = 7, d ≈ 10.1 m."
   ]
