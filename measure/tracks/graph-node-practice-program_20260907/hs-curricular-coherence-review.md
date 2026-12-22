@@ -10,9 +10,9 @@ A student can complete the square correctly and still omit the imaginary unit. T
 
 ## Implementation after the audit
 
-The [student practice guide](#student-practice-for-every-prerequisite-on-21-december) covers the 91 prerequisite links within courses and the 34 that start in a prior course. The [inverse check](#im3-inverse-functions-on-21-december) uses the new IM2 composition placement. The [IM1 proof revision](#im1-proof-lessons-and-period-counts-on-20-december) supplies missing givens. Use the [teacher guide](#teacher-guide-to-the-34-cross-course-prerequisites) to distinguish checks from approved requirements. The student checks do not change graph status.
+The [student practice guide](#student-practice-for-every-prerequisite-on-21-december) and [new IM3 checks](#im3-methods-in-modules-1-to-3-on-22-december) cover 92 prerequisite links within courses and 36 that start in a prior course. The [inverse check](#im3-inverse-functions-on-21-december) uses the new IM2 composition placement. The [IM1 proof revision](#im1-proof-lessons-and-period-counts-on-20-december) supplies missing givens. Use the [teacher guide](#teacher-guide-to-the-36-cross-course-prerequisites) to distinguish checks from approved requirements. The student checks do not change graph status.
 
-The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `e6fc821` has 976 skills, 1,155 skill placements and 3,592 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
+The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `7224600` has 982 skills, 1,161 skill placements and 3,600 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
 ### January 1 readiness on 22 December
 
@@ -39,10 +39,29 @@ Use the [combined objective worksheets](#independent-work-for-combined-objective
 
 1. Verify school accounts, enrollment, published editions and assignments in each course. Use a student account to submit a wrong answer. Check the earlier step, help and a new problem. Verify the first score and the new attempt in the teacher view.
 2. Review the [revised assessments](#tests-and-retakes-on-22-december), time limits, keys and scoring with teachers. Keep 84 IM3 mastery holds and four withdrawals in effect. Use the [exercise checks](#im3-exercise-checks-on-22-december) to check the missing work.
-3. Review the 98 draft prerequisites. Of these, 29 start in a prior course. Verify that each proposed skill match requires equivalent work. Check a student who enters a later course without an earlier record. A missing result gives no evidence of failure.
+3. Review the 101 draft prerequisites. Of these, 31 start in a prior course. Verify that each proposed skill match requires equivalent work. Check a student who enters a later course without an earlier record. A missing result gives no evidence of failure.
 4. Confirm the current NWEA MAP Growth test names against the [spring 2025–26 school fields](#school-map-growth-results-on-22-december). Match each test with earlier independent work. Review area ranges separately. A school correlation still needs dated evidence and matched point scores.
 
 **Grading in January.** The server scores supported answers. Teachers use rubrics for work that requires judgment. The [artificial intelligence (AI) grading plan](../../archive/openrouter-sdk-ai-layer_20261114/spec.md#follow-up-work) requires a later evaluation with real work that teachers have scored. No AI score changes student mastery in these four courses.
+
+### IM3 methods in Modules 1 to 3 on 22 December
+
+Open **Lessons** in the [teacher report](../../../outputs/hs-curriculum-review.html). Select **IM3** and search for the exercise. Seven exercises on hold have a **Check earlier steps** link. The link opens a worksheet for one method. The worksheet does not replace the full exercise.
+
+| Exercise on hold | Worksheet | What to check |
+|---|---|---|
+| 1.7-5 | [Area limit](../../../outputs/hs-curriculum-review.html#prerequisites-977) | Ask for the model, boundaries and signs. Require a positive increase. Check the greatest permitted increase. Accept another valid way to find the boundaries. |
+| 2.4-1 | [Division by a monomial](../../../outputs/hs-curriculum-review.html#prerequisites-978) | Check each quotient. Ask which values make the original divisor zero. Check division by a binomial separately. |
+| 2.5-2 | [Probability from an expansion](../../../outputs/hs-curriculum-review.html#prerequisites-979) | Check independence and equal chances. Ask which coefficient counts the desired sequences and why the total is 2ⁿ. A count alone gives no probability. |
+| 3.2-1 and 3.2-3 | [Cubes](../../../outputs/hs-curriculum-review.html#prerequisites-980) | Check the common factor and both cube identities. Check the difference of squares only if it applies. Ask for real zeros separately. |
+| 3.2-6 | [Quadratic form](../../../outputs/hs-curriculum-review.html#prerequisites-981) | Ask the student to write a valid substitution and reject an invalid one. Use [a separate equation](../../../outputs/hs-curriculum-review.html#prerequisites-772) to check factoring and recovery of the original variable. |
+| 3.5-2 | [Descartes’ Rule of Signs](../../../outputs/hs-curriculum-review.html#prerequisites-982) | Skip zero coefficients. Check the signs for both inputs. Use the degree and multiplicities to get each nonreal remainder. The possible counts do not determine the actual roots. |
+
+Three new **Optional practice** checks start in IM3 Lessons 2.4, 3.2 and 3.5. Ask for the target first. In 2.4, check division of powers from IM2 Lesson 10.2. In 3.2, check a power of a power from IM2 Lesson 10.1. In 3.5, check the total root count from the same lesson if the nonreal remainder is wrong. Preserve correct sign counts. After help, give the return question. For an independent decision, use the separate teacher worksheet. The four apps now include 145 optional checks across 90 lessons and topics.
+
+**Standards.** The area model gives direct evidence for A-CED.A.1 and A-CED.A.3. The module objective specifies graphing in two variables. Check this difference before awarding credit. In the IM3 MAP Growth area **Algebra and number**, A-CED.A.3 now requires an objective check. Division by a monomial gives component evidence for A-APR.D.6. Descartes’ Rule uses part of N-CN.C.9. The probability task uses A-APR.C.5 and S-CP.B.9. Both factoring and substitution use A-SSE.A.2. These links do not supply student results.
+
+**Verification.** The [candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) passed 63 tests and the structure check. Two runs gave identical files. The placement tests checked all 128 prerequisites. For the previous 976 skills, readiness with no evidence and full evidence stayed the same. Inference after success and failure also stayed the same. No new link changed reviewed credit. A signed-in local student tried all 28 IM3 checks, including the earlier step, retry and return. All 148 selected course tests passed. The 99 teacher report tests passed. They checked the 342 worksheet links, the 201 original assignments and the seven new exercise links. The new work leaves 84 mastery holds and four withdrawals in force. Verify the school accounts, course editions and the 101 draft prerequisites before automatic placement.
 
 ### Review of follow-up questions on 22 December
 
@@ -170,7 +189,7 @@ We used temporary local classes and signed in to the four built apps at a screen
 
 ### Independent checks across courses on 22 December
 
-We compared the student questions and the teacher worksheets for all [34 cross-course prerequisites](#teacher-guide-to-the-34-cross-course-prerequisites). Seven lead to Integrated Math 2 (IM2), 15 to Integrated Math 3 (IM3) and 12 to Advanced Placement (AP) Precalculus. These links cover 30 target skills. Five links have a review decision. The other 29 still need teacher review.
+We compared the student questions and the teacher worksheets for all [34 cross-course prerequisites](#teacher-guide-to-the-36-cross-course-prerequisites). Seven lead to Integrated Math 2 (IM2), 15 to Integrated Math 3 (IM3) and 12 to Advanced Placement (AP) Precalculus. These links cover 30 target skills. Five links have a review decision. The other 29 still need teacher review.
 
 **Use the revised questions**
 
@@ -2050,9 +2069,9 @@ Of the 976 skills, 108 have a prerequisite. Only 25 have a reviewed prerequisite
 
 Use the [direct entry and confirmation procedure](#direct-entry-and-confirmation-on-21-december). The entry problem now differs from the return problem.
 
-### Teacher guide to the 34 cross-course prerequisites
+### Teacher guide to the 36 cross-course prerequisites
 
-This table compares the first lesson for each skill. The 34 links connect 30 targets to a skill that starts in a prior course. Five links have a review decision. The other 29 remain drafts. This count excludes skills that first appear in the same course and recur in later courses. No link changes student placement. The IM2 placement for row 780 adds a cross-course connection to IM3 row 782. The link already had a review decision. Check IM2 composition work separately from the direct IM3 task.
+This table compares the first lesson for each skill. The 36 links connect 32 targets to a skill that starts in a prior course. Five links have a review decision. The other 31 remain drafts. This count excludes skills that first appear in the same course and recur in later courses. No link changes student placement. The IM2 placement for row 780 adds a cross-course connection to IM3 row 782. The link already had a review decision. Check IM2 composition work separately from the direct IM3 task.
 
 Open the target worksheet. In **Worksheet**, select the earlier row that matches the missed step. Ask the student to show the work. Use the check to confirm or rule out that explanation. Keep credit for any correct steps. After teaching the missed step, use a different problem to check independent work. APPC means AP Precalculus.
 
@@ -2068,6 +2087,8 @@ Open the target worksheet. In **Worksheet**, select the earlier row that matches
 | [IM3 1.1 · 740](../../../outputs/hs-curriculum-review.html#prerequisites-740) | IM2 8.1 · 638 | Draft | Ask which inputs the situation permits. For the flight, stop at the landing time before determining the range. |
 | [IM3 1.5 · 755](../../../outputs/hs-curriculum-review.html#prerequisites-755) | IM2 12.5 · 708 | Reviewed | Check the constant after the student divides by the leading coefficient. If the constant is correct, inspect the imaginary unit separately. |
 | [IM3 1.6 · 756](../../../outputs/hs-curriculum-review.html#prerequisites-756) | IM2 12.6 · 714 | Draft | Check the sign of the discriminant first. For a positive discriminant, ask whether its square root is rational. |
+| [IM3 2.4 · 978](../../../outputs/hs-curriculum-review.html#prerequisites-978) | IM2 10.2 · 946 | Draft | Check division of like bases. A correct quotient can still omit an excluded value. |
+| [IM3 3.2 · 981](../../../outputs/hs-curriculum-review.html#prerequisites-981) | IM2 10.1 · 944 | Draft | Check the square of the proposed power. Ask which term fails if the exponents do not match. |
 | [IM3 3.4 · 774](../../../outputs/hs-curriculum-review.html#prerequisites-774) | IM1 3.2 · 32 | Draft | Compare direct evaluation with the synthetic result. If only synthetic substitution fails, check the missing coefficient and the row of products. |
 | [IM3 4.1 · 779](../../../outputs/hs-curriculum-review.html#prerequisites-779) | IM2 12.9 · 721 | Draft | Check the signs in a difference. If addition and subtraction work, examine the quotient and the excluded inputs. |
 | [IM3 4.2 · 782](../../../outputs/hs-curriculum-review.html#prerequisites-782) | IM2 12.9 · 780 | Reviewed | IM2 offers partial practice. Use IM3 Lesson 4.1 for direct work. Check both compositions and the domain of each identity. |
