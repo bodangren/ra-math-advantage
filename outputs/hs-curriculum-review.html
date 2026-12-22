@@ -69900,11 +69900,9 @@
                                 const route =
                                   sharedLink(row) ||
                                   (step
-                                    ? entryWorksheet(row)
-                                      ? '<a target="_blank" rel="noopener noreferrer" href="#entry-' +
-                                        row +
-                                        '">Open a separate problem</a>'
-                                      : im3WrittenCheck(row, "step")
+                                    ? '<a target="_blank" rel="noopener noreferrer" href="#entry-' +
+                                      row +
+                                      '">Open a separate problem</a>'
                                     : methodLinks(row));
                                 const check =
                                   "<br>" +
@@ -70019,7 +70017,7 @@
         '" target="_blank" rel="noopener">Teacher key</a></dd>'
       );
     }
-    function im3WrittenCheck(n, mode) {
+    function im3WrittenCheck(n) {
       const code = {
         779: "4a",
         786: "4j",
@@ -70039,7 +70037,6 @@
         "Open Common Core checks on the IM3 teacher dashboard. Select Go to independent skill checks. Choose " +
         code +
         ".";
-      if (mode === "step") return '<span data-im3-operation="' + n + '">' + directions + "</span>";
       const row = db.skills[n - 1];
       const lesson = row["All lessons and evidence status"].match(/IM3\.(\d+\.\d+) /)?.[1];
       if (!lesson) return "";
@@ -70060,6 +70057,7 @@
     function writtenWork(ids, course) {
       const work = ids
         .map((id) => {
+          const guide = course === "All courses" || course === "IM3" ? im3WrittenCheck(id) : "";
           if (Object.hasOwn(independentQuestions, id)) {
             const source = db.skills[id - 1]["First lesson"].split(".")[0];
             if (course !== "All courses" && course !== source) return "";
@@ -70074,10 +70072,11 @@
               id +
               " · " +
               esc(db.skills[id - 1].Skill) +
-              "</a></p>"
+              "</a></p>" +
+              guide
             );
           }
-          return course === "All courses" || course === "IM3" ? im3WrittenCheck(id) : "";
+          return guide;
         })
         .join("");
       return work ? "<dt>Written skill checks</dt><dd>" + work + "</dd>" : "";
@@ -70183,18 +70182,14 @@
               ? esc(from + " · " + row.Skill)
               : link(from) + " · " + esc(row["First lesson"]);
           if (worksheet) {
-            const check = sharedIds.includes(String(from))
-              ? "shared"
-              : entryWorksheet(from)
-                ? "entry"
-                : "skills";
+            const check = sharedIds.includes(String(from)) ? "shared" : "entry";
             reference =
               '<a target="_blank" rel="noopener noreferrer" href="#' +
               check +
               "-" +
               from +
               '">' +
-              (check === "skills" ? "Review skill " : "Open check ") +
+              "Open check " +
               from +
               " · " +
               esc(row["First lesson"] + " · " + row.Skill) +
@@ -70216,9 +70211,6 @@
             (kind === "remove"
               ? ""
               : '<p class="small">Skill check · ' + esc(row["Diagnostic check"]) + "</p>") +
-            (worksheet && !entryWorksheet(from) && !sharedIds.includes(String(from))
-              ? im3WrittenCheck(from)
-              : "") +
             "</div>"
           );
         })
@@ -85098,11 +85090,357 @@
       }
 
       if (
-        /^(?:s(?:37|39|230|284|850)[abc]|(?:peak|range|axes|linear|turn|money|branch|step|abs|read|trend|sketch|select|match|shade|plot(?:140|307|641|648|668|701|702|717|733|953|231|233|234|236|262|264|453|699))[ABC]|verify49|verify129|verify265|verify640|verify704|verify741|verify862|axis37|entry704|entry49|entry129|entry265|entry640|entry741|entry862|c41|c49|r49|c121|r129|c230|r640|r741|c853|r866)$/.test(
+        /^(?:s(?:37|39|230|284|850)[abc]|(?:peak|range|axes|linear|turn|money|branch|step|abs|read|trend|sketch|select|match|shade|plot(?:908|140|307|641|648|668|701|702|717|733|953|231|233|234|236|262|264|453|699))[ABC]|verify49|verify129|verify265|verify640|verify704|verify741|verify862|axis37|entry704|entry49|entry129|entry265|entry640|entry741|entry862|c41|c49|r49|c121|r129|c230|r640|r741|c853|r866|ap85[34579][ABC])$/.test(
           name,
         )
       ) {
         const figures = {
+          ap853A: {
+            description:
+              "Straight segments connect (−4, −5), (−2, −1), (0, −1), (2, −4) and (4, −2).",
+            bounds: [-5, 5, -6, 1],
+            lines: [
+              [
+                [-4, -5],
+                [-2, -1],
+                [0, -1],
+                [2, -4],
+                [4, -2],
+              ],
+            ],
+            points: [
+              [-4, -5],
+              [-2, -1],
+              [0, -1],
+              [2, -4],
+              [4, -2],
+            ],
+          },
+          ap853B: {
+            description: "Straight segments connect (0, 2), (2, −2), (4, −4), (6, −4) and (8, 4).",
+            bounds: [-1, 9, -5, 5],
+            lines: [
+              [
+                [0, 2],
+                [2, -2],
+                [4, -4],
+                [6, -4],
+                [8, 4],
+              ],
+            ],
+            points: [
+              [0, 2],
+              [2, -2],
+              [4, -4],
+              [6, -4],
+              [8, 4],
+            ],
+          },
+          ap853C: {
+            description:
+              "Time in seconds and height in meters. Straight segments connect (0, 0), (2, −6), (4, −2), (6, −2) and (8, −5).",
+            bounds: [-1, 9, -7, 1],
+            lines: [
+              [
+                [0, 0],
+                [2, -6],
+                [4, -2],
+                [6, -2],
+                [8, -5],
+              ],
+            ],
+            points: [
+              [0, 0],
+              [2, -6],
+              [4, -2],
+              [6, -2],
+              [8, -5],
+            ],
+            labels: ["Time (s)", "Height relative to surface (m)"],
+          },
+          ap854A: {
+            description:
+              "A parabola from (0, 6) to (3, −3) with marked points (1, 1) and (2, −2). The right endpoint is the vertex.",
+            bounds: [-1, 4, -4, 7],
+            quadratic: [
+              [0, 6],
+              [1.5, -3],
+              [3, -3],
+            ],
+            points: [
+              [0, 6],
+              [1, 1],
+              [2, -2],
+              [3, -3],
+            ],
+          },
+          ap854B: {
+            description:
+              "A parabola connects the points (−2, 0), (−1, 3), (0, 4), (1, 3) and (2, 0).",
+            bounds: [-3, 3, -1, 5],
+            quadratic: [
+              [-2, 0],
+              [0, 8],
+              [2, 0],
+            ],
+            points: [
+              [-2, 0],
+              [-1, 3],
+              [0, 4],
+              [1, 3],
+              [2, 0],
+            ],
+          },
+          ap854C: {
+            description:
+              "A smooth cubic passes through (−2, −8), (−1, −1), (0, 0), (1, 1) and (2, 8). The tangent at the origin is horizontal.",
+            bounds: [-2, 2, -9, 9],
+            yStep: 3,
+            formula: (x) => x ** 3,
+            points: [
+              [-2, -8],
+              [-1, -1],
+              [0, 0],
+              [1, 1],
+              [2, 8],
+            ],
+          },
+          ap855A: {
+            description:
+              "Straight segments connect (−5, −2), (−1, 2), (3, −2) and (5, 0). Both endpoints are filled.",
+            bounds: [-6, 6, -3, 3],
+            lines: [
+              [
+                [-5, -2],
+                [-1, 2],
+                [3, -2],
+                [5, 0],
+              ],
+            ],
+            points: [
+              [-5, -2],
+              [-1, 2],
+              [3, -2],
+              [5, 0],
+            ],
+          },
+          ap855B: {
+            description:
+              "Straight segments connect (−4, 4), (−2, 0), (0, 2), (2, −2) and (4, −2). Both endpoints are filled.",
+            bounds: [-5, 5, -3, 5],
+            lines: [
+              [
+                [-4, 4],
+                [-2, 0],
+                [0, 2],
+                [2, -2],
+                [4, -2],
+              ],
+            ],
+            points: [
+              [-4, 4],
+              [-2, 0],
+              [0, 2],
+              [2, -2],
+              [4, -2],
+            ],
+          },
+          ap855C: {
+            description:
+              "Straight segments connect an open point at (−4, −2) to filled points at (−2, 0), (1, 0), (3, 4) and (5, −4).",
+            bounds: [-5, 6, -5, 5],
+            lines: [
+              [
+                [-4, -2],
+                [-2, 0],
+                [1, 0],
+                [3, 4],
+                [5, -4],
+              ],
+            ],
+            points: [
+              [-2, 0],
+              [1, 0],
+              [3, 4],
+              [5, -4],
+            ],
+            open: [[-4, -2]],
+          },
+          ap857A: {
+            description:
+              "Time in seconds on the horizontal axis. Height in centimeters on the vertical axis. The solid segments join (0, 0), (4, 4), (6, 10). The dashed segments join (0, 0), (2, 6), (6, 10).",
+            bounds: [0, 7, 0, 12],
+            labels: ["Time (s)", "Water height (cm)"],
+            yStep: 2,
+            lines: [
+              [
+                [0, 0],
+                [4, 4],
+                [6, 10],
+              ],
+              [
+                [0, 0],
+                [2, 6],
+                [6, 10],
+              ],
+            ],
+            points: [
+              [0, 0],
+              [4, 4],
+              [6, 10],
+              [2, 6],
+            ],
+          },
+          ap857B: {
+            description:
+              "Time in seconds on the horizontal axis. Height in centimeters on the vertical axis. The solid segments join (0, 2), (4, 6), (6, 12). The dashed segments join (0, 2), (2, 8), (6, 12).",
+            bounds: [0, 7, 0, 12],
+            labels: ["Time (s)", "Water height (cm)"],
+            yStep: 2,
+            lines: [
+              [
+                [0, 2],
+                [4, 6],
+                [6, 12],
+              ],
+              [
+                [0, 2],
+                [2, 8],
+                [6, 12],
+              ],
+            ],
+            points: [
+              [0, 2],
+              [4, 6],
+              [6, 12],
+              [2, 8],
+            ],
+          },
+          ap857C: {
+            description:
+              "Time in seconds on the horizontal axis. Height in centimeters on the vertical axis. The solid segments join (0, 12), (4, 8), (8, 0). The dashed segments join (0, 12), (4, 4), (8, 0).",
+            bounds: [0, 9, 0, 12],
+            labels: ["Time (s)", "Water height (cm)"],
+            yStep: 2,
+            lines: [
+              [
+                [0, 12],
+                [4, 8],
+                [8, 0],
+              ],
+              [
+                [0, 12],
+                [4, 4],
+                [8, 0],
+              ],
+            ],
+            points: [
+              [0, 12],
+              [4, 8],
+              [8, 0],
+              [4, 4],
+            ],
+          },
+          ap859A: {
+            description: "Straight segments join (−4, −1), (−2, −5), (2, −3) and (4, −3).",
+            bounds: [-5, 5, -6, 1],
+            lines: [
+              [
+                [-4, -1],
+                [-2, -5],
+                [2, -3],
+                [4, -3],
+              ],
+            ],
+            points: [
+              [-4, -1],
+              [-2, -5],
+              [2, -3],
+              [4, -3],
+            ],
+          },
+          ap859B: {
+            description:
+              "A parabola with maximum (0, 4). At (−2, 0) its dashed tangent joins (−3, −4) to (−1, 4). At (1, 3) its dashed tangent joins (0, 5) to (2, 1).",
+            bounds: [-3, 3, -6, 6],
+            formula: (x) => 4 - x ** 2,
+            lines: [
+              [
+                [-3, -4],
+                [-1, 4],
+              ],
+              [
+                [0, 5],
+                [2, 1],
+              ],
+            ],
+            points: [
+              [-3, -4],
+              [-1, 4],
+              [0, 5],
+              [2, 1],
+              [-2, 0],
+              [1, 3],
+              [0, 4],
+            ],
+          },
+          ap859C: {
+            description: "Straight segments join (0, 5), (2, 3), (6, 1) and (8, −3).",
+            bounds: [-1, 9, -4, 6],
+            lines: [
+              [
+                [0, 5],
+                [2, 3],
+                [6, 1],
+                [8, -3],
+              ],
+            ],
+            points: [
+              [0, 5],
+              [2, 3],
+              [6, 1],
+              [8, -3],
+            ],
+          },
+          plot908A: {
+            description:
+              "The horizontal axis shows x. For x from 0 through 4, the vertical values of log base 2 of y are −1, 0, 1, 2 and 3.",
+            bounds: [-1, 5, -2, 4],
+            labels: ["x", "log₂ y"],
+            points: [
+              [0, -1],
+              [1, 0],
+              [2, 1],
+              [3, 2],
+              [4, 3],
+            ],
+          },
+          plot908B: {
+            description:
+              "The horizontal axis shows x. For x from 0 through 4, the vertical values of log base 2 of y are 0, 1, 2, 4 and 6.",
+            bounds: [-1, 5, -1, 7],
+            labels: ["x", "log₂ y"],
+            points: [
+              [0, 0],
+              [1, 1],
+              [2, 2],
+              [3, 4],
+              [4, 6],
+            ],
+          },
+          plot908C: {
+            description:
+              "Time in hours on the horizontal axis. At hours 0, 2, 4, 6 and 8, the vertical values of log base 3 of y are 4, 3, 2, 1 and 0.",
+            bounds: [-1, 9, -1, 5],
+            labels: ["Time (hours)", "log₃ y"],
+            points: [
+              [0, 4],
+              [2, 3],
+              [4, 2],
+              [6, 1],
+              [8, 0],
+            ],
+          },
           plot140A: {
             description: "Inputs 1 through 7 have residuals 3, 0, −2, −2, −2, 0, 3 in order.",
             bounds: [0, 8, -4, 4],
@@ -87389,7 +87727,7 @@
         const paths = (figure.lines || [])
           .map(
             (points, index) =>
-              `<polyline points="${points.map(position).join(" ")}"${name === "shadeC" ? ' stroke-dasharray="7 4"' : (index === 1 || /^plot(?:717|733)/.test(name)) && !figure.open ? (name.startsWith("s230") ? ' stroke="#764321"' : ' stroke="#764321" stroke-dasharray="7 4"') : ""}/>`,
+              `<polyline points="${points.map(position).join(" ")}"${name === "shadeC" ? ' stroke-dasharray="7 4"' : (index === 1 || name === "ap859B" || /^plot(?:717|733)/.test(name)) && !figure.open ? (name.startsWith("s230") ? ' stroke="#764321"' : ' stroke="#764321" stroke-dasharray="7 4"') : ""}/>`,
           )
           .join("");
         if (figure.formula) {
@@ -89547,7 +89885,21 @@
             '<div class="key" hidden><strong>Teacher key</strong><p>' +
             esc(answer) +
             "</p>" +
-            (id === "retry" ? "" : link(id)) +
+            (id === "retry"
+              ? ""
+              : link(id) +
+                '<br><a target="_blank" rel="noopener noreferrer" href="#' +
+                (sharedIds.includes(id) ? "shared" : "entry") +
+                "-" +
+                id +
+                '">Open a different problem for skill ' +
+                id +
+                " in a new tab</a>") +
+            (confirm
+              ? '<div data-skip="' +
+                n +
+                '"><strong>Teacher decision</strong> · Check that the student solved a new problem without help on another day. Compare the method with earlier work. If the results conflict, check the step again. Decide which practice the student may skip in this course. Record the date, the skill and the work that remains. This check gives no automatic credit.</div>'
+              : "") +
             "</div></article>"
           );
         }
@@ -99120,6 +99472,328 @@
           "The line touches the maximum at 90° only. At 270° the output is −1. Although sin 450° = 1, this angle is outside the interval. Use degree mode.",
         ],
       ],
+      796: [
+        [
+          "A voltage in volts follows V(t) = 2 + 12e^(t/2) ÷ e^(3t/4) for t ≥ 0 seconds. Simplify the model. Sketch the curve and label its asymptote. Find V(0) and V(4). When does the voltage reach 8 volts? Explain what happens to the difference V(t) − 2.",
+          "Subtract the exponents to get V(t) = 2 + 12e^(−t/4). The curve starts at 14 and falls toward V = 2 from above. V(4) = 2 + 12/e ≈ 6.41 volts. At 8 volts, e^(−t/4) = 1/2. Thus t = 4 ln 2 ≈ 2.77 seconds. The difference falls continuously by a factor of 1/e every 4 seconds.",
+        ],
+        [
+          "A model gives the mass in grams as m(t) = 10(e^(t/6))³ for t ≥ 0 days. Simplify the rule. Find the mass at the start and after two days. Sketch the curve for t ≥ 0. When does the mass first reach 30 grams? Describe the change during each day.",
+          "Multiply the exponents to get m(t) = 10e^(t/2). Start at 10 grams. At t = 2 the mass is 10e ≈ 27.18 grams. The curve rises at an increasing rate. Solve e^(t/2) = 3 to get 2 ln 3 ≈ 2.20 days. Growth is continuous. Each day multiplies the mass by e^(1/2).",
+        ],
+        [
+          "The temperature in °C after t minutes is T(t) = 36 − 30e^(t/4) · e^(−t/2), t ≥ 0. A student predicts cooling because one exponent is negative. Simplify the model. Find T(0) and T(4). Sketch the curve and label its asymptote. When does the temperature reach 26°C? Check the prediction.",
+          "Add the exponents to get T(t) = 36 − 30e^(−t/4). The curve starts at 6°C and rises toward T = 36. The gap below 36°C shrinks continuously. T(4) = 36 − 30/e ≈ 24.96°C. To reach 26°C, solve 30e^(−t/4) = 10. This gives t = 4 ln 3 ≈ 4.39 minutes. The prediction is incorrect.",
+        ],
+      ],
+      800: [
+        [
+          "Write log₄(1/8) = −3/2 as a power equation. Write 5⁰ = 1 as a logarithmic equation. Explain what each logarithm measures. Check the bases and arguments.",
+          "Write 4^(−3/2) = 1/8 and log₅(1) = 0. Each logarithm gives the exponent on the base that produces the argument. The bases 4 and 5 are positive and different from 1. The arguments 1/8 and 1 are positive. An argument of 1 is valid.",
+        ],
+        [
+          "A light filter transmits one third of the incoming light. Write (1/3)³ = 1/27 in logarithmic form and interpret the result for identical filters in a row. Write log₂₅(5) = 1/2 in exponential form. Explain why both logarithms exist.",
+          "log₍₁⁄₃₎(1/27) = 3. The exponent 3 counts the filters needed to transmit 1/27 of the original light. Write 25^(1/2) = 5. Each base is positive and different from 1. A base below 1 is allowed. Both arguments are positive.",
+        ],
+        [
+          "A student rewrites log₇(49) = 2 as 49² = 7. Correct the equation. Then express 27^(−2/3) = 1/9 in logarithmic form. Identify the exponents. Explain whether 1 could replace either logarithm base.",
+          "Keep 7 as the base. The log value 2 is the exponent, so 7² = 49. Write log₂₇(1/9) = −2/3. This exponent gives 1/(∛27)². The arguments 49 and 1/9 are positive. A base must be positive and different from 1. Every real power of 1 is 1, so it cannot give either argument.",
+        ],
+      ],
+      820: [
+        [
+          "Assume one rule gives direct variation and the other gives joint variation. Rule A gives (u, v, y) = (2, 5, 15) and (4, 3, 18). Rule B gives (x, y) = (6, −4) and (9, −6). Classify the rules. Verify each constant. Find A at (6, 7) and B at x = 15.",
+          "A varies jointly. The ratios y/(uv) are 15/10 and 18/12. Both give 3/2, so y = 3uv/2. At (6, 7), y = 63. B varies directly. The ratios y/x are −4/6 and −6/9. Both give −2/3, so y = −2x/3 and y = −10 at x = 15.",
+        ],
+        [
+          "A machine fills 24 bottles in 3 minutes. Identical machines work at a constant rate. Write rules for the output of one machine and for the output of n machines in t minutes. Identify each type of variation and its constant. How long does one machine take to fill 120 bottles? How many machines fill 480 bottles in 10 minutes?",
+          "One machine fills 24/3 = 8 bottles per minute. Output B = 8t varies directly with time. For n machines, B = 8nt varies jointly with n and t. Both constants are 8 with time in minutes. Solve 8t = 120 to get 15 minutes. Solve 80n = 480 to get 6 machines.",
+        ],
+        [
+          "A rule gives y/(ab) = −4 when a and b are nonzero. A second rule gives w/x = 0.6 for x ≠ 0. Write each equation and name its variation. Find b if a = −3 and y = 42. Find x if w = 27. What happens to y if a doubles and b halves?",
+          "The first rule gives joint variation y = −4ab. With a = −3, solve 12b = 42 to get b = 3.5. The second gives direct variation w = 0.6x. Thus x = 27/0.6 = 45. The product (2a)(b/2) equals ab, so y stays the same.",
+        ],
+      ],
+      837: [
+        [
+          "Draw the rotation through −420° in standard position. Show the initial ray and all turns. Mark the quadrant of the terminal ray. Give one positive and one other negative coterminal angle. Explain why they work.",
+          "Place the vertex at the origin and start on the positive x-axis. Turn clockwise once and then 60° more into Quadrant IV. Adding 360° gives −60°. Adding another 360° gives 300°. Full turns leave the same terminal ray.",
+        ],
+        [
+          "Sketch 13π/4 in standard position. Show all turns with arrows. Mark the terminal quadrant. Which of −3π/4 and 5π/4 share its terminal ray? Explain. Give the rule for all coterminal angles.",
+          "Start at the origin on the positive x-axis. Turn counterclockwise by 2π and then 5π/4. The terminal ray is in Quadrant III. Subtract 2π to get 5π/4 and 4π to get −3π/4. Both work. All answers have the form 13π/4 + 2πk for integer k.",
+        ],
+        [
+          "A dial starts on the positive x-axis at the origin. It turns clockwise by 990°. Draw the signed angle in standard position. Show all complete turns. Does the ray end in a quadrant? Give the least positive and the negative coterminal angle nearest zero. Explain.",
+          "Use clockwise arrows for two complete turns and another 270°. The angle is −990°. Adding two full turns gives −270°. Adding a third gives 90°. The ray ends on the positive y-axis, outside the quadrants. Coterminal angles differ by whole multiples of 360°.",
+        ],
+      ],
+      842: [
+        [
+          "A buoy has height h(t) = 9 + 3 cos(πt/5) meters above the seabed. Time t is in seconds. Use radians. Find the period. At 35 seconds, identify the fraction of a cycle after the last maximum. Find the height and explain the buoy’s position.",
+          "The period is 2π/(π/5) = 10 seconds. At 35 seconds the buoy is 5 seconds past the maximum at 30 seconds. This is half a cycle. The reduced angle is π. Since cos π = −1, the buoy is at its minimum of 9 − 3 = 6 meters above the seabed.",
+        ],
+        [
+          "A ride has height H(t) = 12 + 8 sin(π(t − 3)/15) meters at t seconds. Use radians. Find the period. At t = 38, how far through the cycle from the last upward midline crossing is the ride? Is its height above 18 meters? Give an exact height.",
+          "The period is 30 seconds. Upward midline crossings occur at 3 and 33 seconds. At 38 seconds the ride is 5/30 = 1/6 of a cycle past the crossing. The reduced angle is π/3. H = 12 + 8(√3/2) = 12 + 4√3 meters. This is about 18.93 meters, above 18.",
+        ],
+        [
+          "The temperature in a chamber follows T(t) = 22 − 6 cos(π(t − 1)/6) °C at t hours. Use radians. A cycle starts at the minimum at t = 1. Find the period. Compare the temperatures at t = 17 and t = 21. Give the fraction of each cycle and explain whether the temperature is rising or falling at each time.",
+          "The period is 12 hours. Measure from the minimum at hour 13. At hour 17 the fraction is 4/12 = 1/3. At hour 21 it is 8/12 = 2/3. The cosines at 2π/3 and 4π/3 are both −1/2. Both temperatures are 25°C. The temperature rises to the maximum at hour 19 and then falls.",
+        ],
+      ],
+      853: [
+        [
+          "Read the graph from left to right. Where is the rate positive, negative or zero inside each segment? A student says the rate must be negative at x = −3. Explain your decision. @ap853A",
+          "The rate is positive on (−4, −2) and (2, 4). It is zero on (−2, 0) and negative on (0, 2). At x = −3 the height is negative, but the output rises from −5 to −1 as x moves from −4 to −2.",
+        ],
+        [
+          "State the sign of the rate at x = 1, 3, 5 and 7. At which of these inputs is the output zero? Explain the difference between the two tests. @ap853B",
+          "The rate is negative at 1 and 3, zero at 5 and positive at 7. The output is zero at 1 and 7. Read height from the horizontal axis. Read the rate sign from the direction along the segment.",
+        ],
+        [
+          "A diver moves relative to the water surface. At what times inside the segments does the diver rise, stop or descend? Give the rate sign each time. Does the diver descend during the entire last four seconds? @ap853C",
+          "On (0, 2) the diver descends and the rate is negative. On (2, 4) the diver rises and the rate is positive. On (4, 6) the height stays fixed and the rate is zero. On (6, 8) the diver descends again. Only the last two seconds of the final four have a negative rate.",
+        ],
+      ],
+      854: [
+        [
+          "The curve is part of a parabola. Read the outputs at integer inputs. Compare the signed changes for equal steps. Does the rate increase or decrease? State the concavity and explain the direction of motion along the graph. @ap854A",
+          "The outputs are 6, 1, −2 and −3. The changes are −5, −3 and −1 in order. The graph falls. The rates increase toward zero as the curve becomes less steep. The parabola is concave up.",
+        ],
+        [
+          "Use this parabola on [−2, 2]. A student says the rate starts increasing at the highest point because the direction changes there. Test the claim with signed changes over consecutive unit intervals. Identify the concavity on each side. @ap854B",
+          "The heights are 0, 3, 4, 3, 0. The signed changes are 3, 1, −1, −3. The graph switches from rising to falling at x = 0. The rates keep decreasing, so the graph is concave down on both sides.",
+        ],
+        [
+          "The graph shows a cubic. The marked points are (−2, −8), (−1, −1), (0, 0), (1, 1) and (2, 8). Compare its changes over the four unit intervals from −2 to 2. Locate the change in concavity. Does the function change from increasing to decreasing there? Use the shape between the marked points. @ap854C",
+          "The outputs −8, −1, 0, 1, 8 give changes 7, 1, 1, 7. The rising curve flattens on (−2, 0) and steepens on (0, 2). It changes from concave down to concave up at x = 0. It keeps increasing through that point.",
+        ],
+      ],
+      855: [
+        [
+          "The graph includes both endpoints. Find every zero. Write the sets of inputs where f(x) > 0 and where f(x) < 0. Explain which endpoints belong to these sets. @ap855A",
+          "The graph meets the horizontal axis at −3, 1 and 5. It is positive on (−3, 1) and negative on [−5, −3) ∪ (1, 5). Include −5 because its value is −2. The right endpoint has value zero.",
+        ],
+        [
+          "A student lists only the zeros where the sign changes. Find the missing zero. Give all zeros and the intervals of positive and negative values on the displayed domain. @ap855B",
+          "The graph touches the axis at −2 and crosses at 1. The student missed −2. The function is positive on [−4, −2) ∪ (−2, 1) and negative on (1, 4]. Both endpoints of the graph are filled.",
+        ],
+        [
+          "The hollow circle marks an excluded input. Give all inputs with zero, positive or negative output. Explain how the horizontal segment affects the answer. @ap855C",
+          "The graph lies on the axis throughout [−2, 1] and crosses it at 4. These inputs give zero. Values are positive on (1, 4) and negative on (−4, −2) ∪ (4, 5]. The input −4 is outside the domain.",
+        ],
+      ],
+      857: [
+        [
+          "An empty tank fills at 48 cm³/s. Its lower section is 6 cm high with a horizontal area of 16 cm². Its upper section is 4 cm high with an area of 48 cm². Choose the solid or dashed graph. Calculate both slopes. Sketch and label the correct graph. @ap857A",
+          "Choose the dashed graph. The lower section fills at 48/16 = 3 cm/s for 6/3 = 2 s. The upper section fills at 48/48 = 1 cm/s for 4 s. With time in seconds and height in centimeters, join (0, 0), (2, 6) and (6, 10).",
+        ],
+        [
+          "Water already stands 2 cm deep in a tank. The horizontal area is 60 cm² up to a height of 6 cm, then 20 cm² up to 12 cm. Water enters at 60 cm³/s. Which graph fits? Calculate both rates. Draw the graph with the transition and final time labeled. @ap857B",
+          "Choose the solid graph. The rate starts at 60/60 = 1 cm/s. The level needs only 6 − 2 = 4 cm to reach the join, so it takes 4 s. The next 6 cm take 2 s at 60/20 = 3 cm/s. Plot (0, 2), (4, 6) and (6, 12) in seconds and centimeters.",
+        ],
+        [
+          "A full tank is 12 cm tall. Its top 4 cm have a horizontal area of 40 cm². The bottom 8 cm have an area of 20 cm². A pump removes 40 cm³/s. Choose the graph that shows the water height. Use both rates and draw a labeled sketch. @ap857C",
+          "Choose the solid graph. The top drains first at −40/40 = −1 cm/s. The first 4 cm take 4 s. The rate then becomes −40/20 = −2 cm/s. The last 8 cm take another 4 s. Use seconds and centimeters. Join (0, 12), (4, 8) and (8, 0).",
+        ],
+      ],
+      859: [
+        [
+          "Rank the local rates at x = −3, 0 and 3 from least to greatest. Use the segment through each point to compute the rate. Explain why the heights at −3 and 3 do not settle the comparison. @ap859A",
+          "At −3 the slope is (−5 + 1)/2 = −2. At 0 it is (−3 + 5)/4 = 1/2. At 3 it is 0. The order of inputs by rate is −3, 3, 0. The equal heights at −3 and 3 occur on a falling segment and a flat segment.",
+        ],
+        [
+          "The dashed segments are tangent to the parabola at x = −2 and x = 1. Use their slopes and the shape at the vertex to rank the rates at x = −2, 0 and 1. Give all three values. @ap859B",
+          "At −2 use (−3, −4) and (−1, 4). The rate is 8/2 = 4. At 1 use (0, 5) and (2, 1) to get −4/2 = −2. The tangent at the maximum is horizontal, so the rate there is 0. In increasing order the rates are −2, 0, 4 at inputs 1, 0, −2.",
+        ],
+        [
+          "Which input among 1, 4 and 7 gives the greatest signed rate? Which gives the fastest decrease? Calculate all three local rates and justify the order. @ap859C",
+          "At 1 the rate is (3 − 5)/2 = −1. At 4 it is (1 − 3)/4 = −1/2. At 7 it is (−3 − 1)/2 = −2. Since −2 < −1 < −1/2, the greatest rate occurs at 4. The fastest decrease occurs at 7.",
+        ],
+      ],
+      861: [
+        [
+          "For −4 ≤ x ≤ 7, let f(x) = 15 − 3(x − 2)². Find the longest closed interval where every pair of inputs a < b gives a negative average rate. Explain why the interval cannot extend farther.",
+          "The graph opens down and has a maximum at x = 2. On [2, 7], b − 2 > a − 2 ≥ 0. Squaring and multiplying by −3 makes f(b) < f(a). The denominator b − a is positive. To the left of 2 the graph rises, so the interval cannot extend there.",
+        ],
+        [
+          "A curve has equation y = (x + 6)(x − 1) on [−5, 3]. A student marks the entire part below the x-axis as decreasing. Correct the claim. Give the largest closed interval where every secant has negative slope.",
+          "The roots have midpoint (−6 + 1)/2 = −5/2. The graph opens up. On [−5, −5/2], increasing x reduces the distance to the vertex, so each secant slopes down. The curve rises to the right of −5/2, even where y remains negative.",
+        ],
+        [
+          "For 0 ≤ t ≤ 8, a ball has height h(t) = 32t − 4t² in meters. Find the longest closed time interval where the average rate of change is negative between any two different times. Use the equation to justify both endpoints.",
+          "Write h(t) = 64 − 4(t − 4)². The ball rises to its highest point at t = 4. From 4 to 8 the squared distance from 4 increases. Thus each later time gives a lower height and each average rate is negative. The interval is [4, 8]. The model stops at 8.",
+        ],
+      ],
+      863: [
+        [
+          "A tank can hold 95 L. It contains 23 L when a pump starts. The pump adds 6 L per minute until the tank is full. Choose the volume of water or the space left as the decreasing output. Define both variables. Give the rule, domain and both rates with units.",
+          "Let t be minutes since the pump started and y be the unused volume in liters. At first 95 − 23 = 72 L is available. Use y = 72 − 6t for 0 ≤ t ≤ 12 because 72/6 = 12. Each liter added uses one liter of space. The rates are +6 L/min for water and −6 L/min for space.",
+        ],
+        [
+          "A lift descends from 44 m above the street to a stop 4 m below the street. It moves at 2 m/s. Compare the rates for height relative to the street and total distance traveled. Model the decreasing quantity. Define the variables, units and time interval.",
+          "Use t seconds from the start and height h in meters, positive above the street. Each second subtracts 2 m from h and adds 2 m to distance. The rates are −2 m/s and +2 m/s. Use h = 44 − 2t on [0, 24] because (44 + 4)/2 = 24. Passing street level does not change either rate.",
+        ],
+        [
+          "A print card holds $18. A printer deducts $0.12 for each page. A student uses total cost as the output for a negative rate. Assess this choice. Define variables for a decreasing model. Give its rule and precise domain. Explain both rates with units.",
+          "Cost increases by $0.12 per page. Choose n completed pages and balance B in dollars. B = 18 − 0.12n because each charge reduces the balance. Its rate is −$0.12 per page. The card pays for 18/0.12 = 150 pages. Allow only integer n from 0 through 150.",
+        ],
+      ],
+      864: [
+        [
+          "Inputs increase from −6 to 6 in steps of 3. The output lists are A = (12, 3, 0, 3, 12), B = (−8, −2, 4, 10, 16) and C = (0, 3, 12, 27, 51). Find the four successive average rates for each list. Which lists fit a line, a quadratic of degree 2 or neither?",
+          "Divide differences by 3. A gives −3, −1, 1, 3. The rates rise by 2 each time, so A fits a quadratic. B gives 2, 2, 2, 2 and fits a line. C gives 1, 3, 5, 8. Its rate changes are 2, 2, 3, so neither model fits every sample.",
+        ],
+        [
+          "A sensor samples at times 0, 4, 8, 12 and 16. Its channels give A = (90, 82, 74, 66, 58), B = (40, 36, 24, 4, −24) and C = (20, 16, 12, 4, −4). Can all three decreasing lists fit lines? Use four rates per list to classify each as linear, quadratic of degree 2 or neither.",
+          "Divide each change by 4. A has rates −2, −2, −2, −2 and fits a line. B has rates −1, −3, −5, −7. The constant change of −2 gives a quadratic pattern. C has rates −1, −1, −2, −2. The rate changes are 0, −1, 0. Neither model fits C.",
+        ],
+        [
+          "Inputs are 1, 1.5, 2, 2.5 and 3. Each list gives outputs in that order. A = (2, 3, 5, 8, 13), B = (7, 8.5, 10, 11.5, 13) and C = (7, 10, 12, 13, 13). Use all four rates to decide which lists fit a line, a quadratic of degree 2 or neither. Can these samples establish behavior beyond 3?",
+          "Each input step is 0.5. Divide by 0.5. A gives 2, 4, 6, 10. Unequal rate changes exclude both models. B gives 3, 3, 3, 3 and fits a line. C gives 6, 4, 2, 0. Each change is −2, so C fits a quadratic. Different functions can agree at these five inputs and differ beyond 3.",
+        ],
+      ],
+      869: [
+        [
+          "For f(x) = x(x − 5)² + x(x + 5)², decide whether f is even, odd or neither. Use an identity valid for every real x. Describe the symmetry. Find the point paired with (1, 52).",
+          "Substitution gives f(−x) = −x(x + 5)² − x(x − 5)² = −f(x). The polynomial is odd. A half turn about the origin maps the graph to itself. The paired point is (−1, −52).",
+        ],
+        [
+          "Let g(x) = (x + 2)³ − (x − 2)³. A student uses the two cubes to predict odd symmetry. Test the prediction for all real x. Classify g and describe the graph symmetry.",
+          "Expand to get g(x) = 12x² + 16. The x³ and x terms cancel. Thus g(−x) = 12x² + 16 = g(x). The function is even and its graph is symmetric about the y-axis. At zero it equals 16, which also rules out odd symmetry.",
+        ],
+        [
+          "The graph of p(x) = (x + 1)³ − (x + 1) passes through the origin. Does that establish odd symmetry? Compare p(−x) with p(x) and −p(x). Classify the function and describe any y-axis or origin symmetry.",
+          "Expand p(x) = x³ + 3x² + 2x. Then p(−x) = −x³ + 3x² − 2x. The cubic term changes sign and the quadratic term keeps its sign. Neither identity holds for all x. The graph has neither y-axis nor origin symmetry. One point cannot prove symmetry.",
+        ],
+      ],
+      871: [
+        [
+          "Let p(x) = 3x(x − 3)²(x + 1). Give all real zeros and their multiplicities. Draw a sign chart. Sketch the graph near each zero. Label the side of the x-axis on each interval.",
+          "In increasing order the zeros are −1, 0, 3 with multiplicities 1, 1, 2. For x > 3 each factor is positive. Only the two simple factors change sign. From left to right the signs are +, −, +, +. Cross down at −1 and up at 0. Touch from above at 3.",
+        ],
+        [
+          "A student reads q(x) = −(x² − 4)(x + 2)(x − 2)² and predicts a bounce at 2. Check this claim. Give every zero and multiplicity. Draw a sign chart and sketch near each intercept.",
+          "Factor q(x) = −(x + 2)²(x − 2)³. The zeros are −2 of multiplicity 2 and 2 of multiplicity 3. The signs from left to right are +, +, − because only the cube changes sign. Touch from above at −2. Flatten and cross downward at 2.",
+        ],
+        [
+          "For r(x) = (x² + x)²(x + 1)²(2x − 3), list the zeros with multiplicities. Make a sign chart and sketch each intercept. Which exact multiplicities could you infer just from whether the graph changes sign?",
+          "Write r(x) = x²(x + 1)⁴(2x − 3). The zeros −1, 0, 3/2 have multiplicities 4, 2, 1. Only the linear factor changes sign. The interval signs are −, −, −, +. Touch from below at −1 and 0, flatter at −1. Cross up at 3/2. Sign changes determine parity alone.",
+        ],
+      ],
+      875: [
+        [
+          "Graph f(x) = x³ − 6x² on a calculator. Use x from 0 to 4 and y from −40 to 10. Then use x from −8 to 10. Choose a new vertical range to show both tails. Record both windows, sketch each display and read the endpoint values. Does the first trend continue? Justify both end limits.",
+          "The first view falls from (0, 0) to (4, −32). For the second, y from −950 to 450 shows (−8, −896) and (10, 400). The curve rises to (0, 0), falls to (4, −32), then rises through x = 6. The leading term x³ gives f(x) → −∞ as x → −∞ and f(x) → +∞ as x → +∞.",
+        ],
+        [
+          "A student predicts two falling ends for h(x) = x⁴ − 18x² + 5. Use a graphing calculator with x in [−2, 2] and then [−6, 6]. Choose and record both vertical ranges. Sketch the displays. Label each boundary value. Explain how the windows affect the prediction. Check both limits algebraically.",
+          "Use y from −60 to 10 first. Both boundaries have height −51 and the center has height 5. Next use y from −100 to 700. Both boundary values are 653. The graph turns at (−3, −76) and (3, −76) outside the first window. The x⁴ term makes both ends tend to +∞.",
+        ],
+        [
+          "On a graphing calculator, compare k(x) = 16x³ − x⁵ in the windows [−2, 2] × [−110, 110] and [−5, 5] × [−1200, 1200]. Record the settings and sketch each view. Read the four boundary outputs. Where does the wider graph cross the axis? Verify the two end limits.",
+          "The first graph rises from (−2, −96) through the origin to (2, 96). The wider graph starts at (−5, 1125), falls, rises through the origin, then falls to (5, −1125). The form x³(4 − x)(4 + x) gives crossings at −4, 0 and 4. The leading term −x⁵ gives +∞ on the left and −∞ on the right.",
+        ],
+      ],
+      876: [
+        [
+          "Sketch a polynomial with both ends rising. It crosses at −3 and 4 and touches the x-axis at 1. These are the only zeros. The vertical intercept is −24. Give a rule of least degree. Label both end arrows and all intercepts.",
+          "The least multiplicities are 1, 1 and 2, so use a(x + 3)(x − 4)(x − 1)². At zero, −12a = −24 gives a = 2. Draw both arrows up. Cross downward at −3, pass through (0, −24), touch from below at 1 and cross upward at 4.",
+        ],
+        [
+          "A polynomial approaches −∞ on the left and +∞ on the right. It has a double zero at −2 and a simple zero at 5. It passes through (0, −10). Sketch the least-degree solution. Mark the intercepts, add end arrows and find its equation.",
+          "Use y = a(x + 2)²(x − 5). Substitution gives −20a = −10, so a = 1/2. The positive cubic term gives a downward left arrow and an upward right arrow. Touch from below at −2. Pass through (0, −10), then cross upward at 5.",
+        ],
+        [
+          "A polynomial has both ends falling. Its only real zeros are −4 and 4. Both are simple. Its graph contains (0, 16). Sketch two different examples with equations. Mark all intercepts and both tails. Explain how both sketches meet the same conditions.",
+          "Use f(x) = 16 − x² and g(x) = (16 − x²)(x² + 1). The extra factor stays positive and equals 1 at zero. Each graph crosses upward at −4, passes through (0, 16) and crosses downward at 4. Both even degrees have negative leading coefficients. Draw both end arrows down. Distinguish the sketches at x = 1 with heights 15 and 30.",
+        ],
+      ],
+      884: [
+        [
+          "Expand (3x − y)⁴ using Pascal’s triangle and the binomial theorem. Explain how choices from four factors give the coefficient of x³y. Use a substitution to show why the sum of the coefficients is 16.",
+          "Row 4 is 1, 4, 6, 4, 1. The expansion is 81x⁴ − 108x³y + 54x²y² − 12xy³ + y⁴. Choose −y from one of four factors and 3x from the other three. This gives −4 · 3³ = −108. Set x = y = 1. The sum equals (3 − 1)⁴ = 16.",
+        ],
+        [
+          "Use Pascal’s triangle to expand (a + 2b)⁵. Explain how many selections contribute to a²b³ and find its coefficient. Show why the sum of the coefficients of even powers of b is one less than the sum for odd powers.",
+          "Row 5 is 1, 5, 10, 10, 5, 1. The expansion is a⁵ + 10a⁴b + 40a³b² + 80a²b³ + 80ab⁴ + 32b⁵. Choose three of five factors for 2b in 10 ways. This gives 10 · 2³ = 80. With a = 1 and b = −1 the even sum minus the odd sum equals (1 − 2)⁵ = −1.",
+        ],
+        [
+          "Expand (1 − 2z)⁶. Use Pascal’s triangle and explain how choosing factors gives the coefficient of z⁴. Use your expansion to prove that the entries with even indices in row 6 sum to the same value as the entries with odd indices. Start the indices at 0.",
+          "Row 6 is 1, 6, 15, 20, 15, 6, 1. Expand to get 1 − 12z + 60z² − 160z³ + 240z⁴ − 192z⁵ + 64z⁶. Choose four of six factors for −2z in 15 ways. Thus 15 · 16 = 240. Set z = 1/2 to obtain 0 = 1 − 6 + 15 − 20 + 15 − 6 + 1. Both index groups sum to 32.",
+        ],
+      ],
+      886: [
+        [
+          "Let f(x) = x² − 4x − 5. Map every point (p, q) to (3 − 2p, q/3 + 2). Write the new rule in terms of f. Sketch the graph. Mark the images of the vertex and both original x-intercepts. Explain the order of the horizontal operations.",
+          "Solve x = 3 − 2p for p. The rule is y = f((3 − x)/2)/3 + 2. Reflect across the y-axis and double horizontal distances before moving right 3. The vertex (2, −9) maps to (−1, −1). The points (−1, 0) and (5, 0) map to (5, 2) and (−7, 2). Draw an upward parabola.",
+        ],
+        [
+          "Start with r(x) = 2/(x − 3) − 1. Halve every horizontal coordinate and multiply each vertical coordinate by −3. Then move the graph right 1 and up 2. Write the new rule and sketch the graph. Label both asymptotes and the images of the points at inputs 2 and 4.",
+          "The map is (p, q) → (p/2 + 1, −3q + 2). Use y = −3r(2(x − 1)) + 2 = 5 − 6/(2x − 5). The asymptotes are x = 5/2 and y = 5. The point (2, −3) maps to (2, 11) above the horizontal asymptote. The point (4, 1) maps to (3, −1) below it.",
+        ],
+        [
+          "For r(x) = (x² − 1)/(x − 1), a transformation scales and shifts each axis separately. It sends (−1, 0) to (−4, 2) and (2, 3) to (5, −4). Recover the point map and the rule in terms of r. Sketch the image. Mark both given images and any missing point.",
+          "The horizontal scale is 9/3 = 3. The vertical scale is −6/3 = −2. The shifts give (p, q) → (3p − 1, 2 − 2q). Thus y = 2 − 2r((x + 1)/3). Draw the line through (−4, 2) and (5, −4). The original rule equals x + 1 except at 1. Mark the image of the hole at (2, −2) with an open circle.",
+        ],
+      ],
+      893: [
+        [
+          "At x = 1, 3, 5, 7, the values of P are 320, 80, 20, 5. The values of Q are 18, 10, 2, −6. One model is linear. The other is exponential with a positive base. Identify each. Compare the changes per table step and per unit. Find P(4) and Q(4).",
+          "Each step covers two units. P has ratios 80/320 = 20/80 = 5/20 = 1/4. It is exponential with factor √(1/4) = 1/2 per unit. Q has differences −8, −8, −8. It is linear with rate −8/2 = −4 per unit. From x = 3 to 4, P becomes 80/2 = 40 and Q becomes 10 − 4 = 6.",
+        ],
+        [
+          "On days 0, 3, 6 and 9, two counters show A = 2, 16, 30, 44 and B = 2, 16, 128, 1024. Assume one linear rule and one exponential rule. Explain why the first two readings alone cannot identify the rules. Write both rules in days. Compare each three-day change with one day's change.",
+          "Both rise by 14 and both multiply by 8 in the first three days. A keeps adding 14 for both later steps. Its daily rate is 14/3, so A(t) = 2 + 14t/3. B keeps multiplying by 8. The daily factor satisfies b³ = 8, so B(t) = 2 · 2^t. Its daily increase equals the previous value.",
+        ],
+        [
+          "At x = 0, 2, 5, 7, R gives 4, 16, 128, 512 and S gives −1, 5, 14, 20. A student rejects both a linear and an exponential model because the middle step differs. Check the claim. Compare both changes over equal two-unit intervals. Assume a positive exponential base. Predict both values at x = 4.",
+          "The gaps are 2, 3, 2. R has factors 4, 8, 4. Each equals 2 raised to the gap. R is exponential with factor 2 per unit and 4 per two units. S has changes 6, 9, 6. It is linear with rate 3 per unit and change 6 per two units. From x = 2 to 4, R reaches 16 · 4 = 64 and S reaches 5 + 6 = 11.",
+        ],
+      ],
+      908: [
+        [
+          "The vertical axis shows log₂ y. Does one exponential model fit all the points exactly? Use the plotted values to find y at x = 0 and x = 4. Determine the factor per unit of x or show why it cannot be constant. @plot908A",
+          "The vertical values rise by 1 for each unit of x. They lie on log₂ y = x − 1. Thus y = 2^(x − 1), with y = 1/2 at x = 0 and y = 8 at x = 4. A unit step doubles y. This is an exact exponential fit.",
+        ],
+        [
+          "A student sees increasing data on this semi-log plot and proposes exponential growth. Compare the original output ratios over the first and last unit intervals. Can one exponential rule fit all five points exactly? @plot908B",
+          "The vertical values log₂ y are 0, 1, 2, 4 and 6. The first ratio is 2¹/2⁰ = 2. The last is 2⁶/2⁴ = 4. Equal input steps give different log changes. The points do not lie on one line, so no single exponential rule fits all five.",
+        ],
+        [
+          "A sensor gives a positive reading y every two hours. The graph uses a logarithmic vertical scale. Check whether one exponential model fits the readings exactly. Find the initial reading and the factor per hour. Explain why the time scale matters. @plot908C",
+          "The plotted log₃ y starts at 4, so the initial reading is 3⁴ = 81. Each two-hour step decreases log₃ y by 1. The points lie on a line. The two-hour factor is 1/3. The hourly factor is √(1/3), so y = 81(1/√3)^t. Using 1/3 per hour would double the decay rate on the log scale.",
+        ],
+      ],
+      910: [
+        [
+          "A light starts at 20% brightness. Its brightness rises at a constant rate to 80% in 3 seconds. It stays there for 1 second. It falls at a constant rate to 20% in 2 seconds. This pattern repeats. Sketch two cycles. Label the axes, corners and period. Compare the two nonzero slopes.",
+          "Plot time in seconds horizontally and brightness in percent vertically. Join (0, 20), (3, 80), (4, 80), (6, 20) with straight segments. Continue to (9, 80), (10, 80), (12, 20). The period is 6 seconds. The slopes are 60/3 = 20 and −60/2 = −30 percentage points per second. The fall is steeper.",
+        ],
+        [
+          "A point on a rotating disk starts at the right edge and moves downward. The disk has radius 4 cm. Its center is 7 cm above a table. It turns at constant speed in a vertical plane. Each turn takes 8 seconds. Sketch the height above the table for two turns. Label the axes, quarter turns and period.",
+          "Use time in seconds and height in centimeters. The point starts at the center height and descends. Each quarter turn takes 2 seconds. Plot (0, 7), (2, 3), (4, 7), (6, 11), (8, 7), (10, 3), (12, 7), (14, 11), (16, 7). Draw a smooth sinusoidal curve with horizontal tangents at heights 3 and 11. The period is 8 seconds.",
+        ],
+        [
+          "A display starts at 2 watts. After 4 seconds it switches instantly to 7 watts. After 3 more seconds it switches to 5 watts. After 1 more second the pattern starts again. Each switch takes effect at the indicated time. Sketch power against time from 0 through 16 seconds. Mark endpoint types and the least period.",
+          "Label seconds horizontally and watts vertically. Draw horizontal segments at 2 on [0, 4), 7 on [4, 7) and 5 on [7, 8). Repeat at 2 on [8, 12), 7 on [12, 15) and 5 on [15, 16). Close each left endpoint. Leave each right endpoint open. Include (16, 2). The four-second low segment starts every 8 seconds, so the least period is 8 seconds.",
+        ],
+      ],
+      924: [
+        [
+          "Solve cos(2x) = sin x for 0 ≤ x < 2π. Use an identity to obtain a polynomial equation. Give all angles in radians. Check both possible sine values in the original equation.",
+          "Use cos(2x) = 1 − 2 sin² x. With s = sin x, solve 2s² + s − 1 = (2s − 1)(s + 1) = 0. For s = 1/2, x = π/6 or 5π/6. For s = −1, x = 3π/2. The double angles have cosines 1/2, 1/2 and −1, respectively. The included endpoint 0 fails.",
+        ],
+        [
+          "On [−π, π], solve (sin(2t) + cos t)/cos t = 0. Show an equivalent rewrite on the original domain. Explain which values a solver could include by mistake if it checked only the numerator.",
+          "Exclude t = −π/2 and π/2 because cos t = 0. The numerator is cos t(2 sin t + 1). On the allowed domain the quotient is 2 sin t + 1. Thus sin t = −1/2, giving −5π/6 and −π/6. Both have nonzero cosine. At ±π the quotient is 1. The excluded angles make the numerator and denominator zero.",
+        ],
+        [
+          "Solve cos(x + π/3) − cos(x − π/3) = sin(2x) on [0, 2π]. Expand both terms on the left. A student divides by sin x. Determine which solutions this step loses.",
+          "The left side is (cos x)/2 − (√3 sin x)/2 − (cos x)/2 − (√3 sin x)/2 = −√3 sin x. The right side is 2 sin x cos x. Thus sin x(√3 + 2 cos x) = 0. Division loses 0, π and 2π, where both sides vanish. The other factor gives cos x = −√3/2, so 5π/6 and 7π/6 also work. Both endpoints count.",
+        ],
+      ],
       943: [
         [
           "Write a³ · a⁴ as one power. Use factors to explain the exponent.",
@@ -100098,6 +100772,62 @@
         [
           "A solid cube has volume V cubic millimeters. Model the area to paint all six faces with a fractional exponent. Find it when V = 343.",
           "Take the cube root of V for the edge and square it for a face. Thus A = 6(V^(1/3))² = 6V^(2/3) square millimeters. At V = 343 the edge is 7 mm. The area is 6 · 49 = 294 mm².",
+        ],
+      ],
+      962: [
+        [
+          "A cyclist rides 24 km in 1 hour. The cyclist then rides at 12 km/h for x more hours, up to 2 more hours. Model the average speed for the whole trip. State the units and feasible domain. Can the average be 18 km/h? Can it be 15 km/h? Check both results.",
+          "Total distance is 24 + 12x km. Total time is 1 + x hours. Thus v(x) = (24 + 12x)/(1 + x) km/h for 0 ≤ x ≤ 2. For 18, solve 24 + 12x = 18 + 18x to get x = 1. Check 36/2 = 18. For 15, solve 9 = 3x to get x = 3. This exceeds 2 hours. At x = 2 the average is 48/3 = 16 km/h.",
+        ],
+        [
+          "A player has made 15 of 24 shots. The player can take up to 12 more shots. Suppose every additional shot goes in. Model the overall success percentage after n more shots. State the feasible domain. Can the percentage equal exactly 70%? Can it equal exactly 72%? Show why.",
+          "The player makes 15 + n shots out of 24 + n. The percentage is P(n) = 100(15 + n)/(24 + n) for integers 0 ≤ n ≤ 12. For 70%, solve 30n = 180 to get n = 6. Check 21/30 = 0.70. For 72%, solve 28n = 228 to get n = 57/7. A fractional shot is impossible. The endpoint percentages are 62.5% and 75%.",
+        ],
+        [
+          "A rectangular garden must have area 180 m². Its length x can vary from 9 m to 30 m. Model the total fence length for all four sides as one rational expression in x. Give its units and domain. Find every feasible length for 54 m of fence and for 58 m of fence. Use all the fence.",
+          "Width is 180/x m. Perimeter is (2x² + 360)/x m for 9 ≤ x ≤ 30. For 54 m, divide by 2 and multiply by x to get x² − 27x + 180 = (x − 12)(x − 15) = 0. Both 12 and 15 m work. For 58 m, x² − 29x + 180 = (x − 9)(x − 20) = 0. Both 9 and 20 m work. Each pair has product 180 and the required half-perimeter.",
+        ],
+      ],
+      963: [
+        [
+          "At x = 2, 3, 4, the outputs are 3, 8, 27. Fit a line and an exponential function through the first and last points. Fit a quadratic through all three points. Check the three predictions from each rule. A separate reading gives 60 at x = 5. Which rule fits that reading exactly?",
+          "Put u = x − 2. The slope is 24/2 = 12, so L = 3 + 12u. The factor satisfies b² = 27/3 = 9, so E = 3 · 3^u. For Q = 3 + au² + bu, use a + b = 5 and 4a + 2b = 24. Thus Q = 3 + 7u² − 2u. The predictions at x = 2, 3, 4 are L (3, 15, 27), E (3, 9, 27) and Q (3, 8, 27). At 5 they give 39, 81 and 60. Only Q fits that reading.",
+        ],
+        [
+          "A sensor reads 96, 21 and 6 units at 0, 2 and 4 seconds. Use time t in seconds. Construct a linear and an exponential model through the endpoints. Construct a quadratic through all three readings. Check each rule at the three times. At 1 second an independent reading is 48 units. Compare absolute errors.",
+          "The slope is −90/4, so L = 96 − 22.5t. The one-second factor is (6/96)^(1/4) = 1/2, so E = 96(1/2)^t. For Q = 96 + at² + bt, solve 4a + 2b = −75 and 16a + 4b = −90. This gives Q = 96 + 7.5t² − 52.5t. At 0, 2, 4 the predictions are L (96, 51, 6), E (96, 24, 6) and Q (96, 21, 6). At 1 they give 73.5, 48 and 51. The errors are 25.5, 0 and 3 units.",
+        ],
+        [
+          "At x = 4, 8, 12, a table gives y = 5, 13, 20. Use u = (x − 4)/4. Write a linear model and an exponential model through the endpoints. Write a quadratic model through all three points. Verify each model at each input. Which prediction is closest to a new observation of 28 at x = 16?",
+          "The u values are 0, 1 and 2. The change per step for the line is 15/2, so L = 5 + 7.5u. The exponential factor is √(20/5) = 2, so E = 5 · 2^u. The differences 8 and 7 give second difference −1. Thus Q = 5 − 0.5u² + 8.5u. The predictions are L (5, 12.5, 20), E (5, 10, 20) and Q (5, 13, 20). At u = 3 the models give 27.5, 40 and 26. The line is closest by an absolute error of 0.5.",
+        ],
+      ],
+      964: [
+        [
+          "A parabola has vertex (−3, 2) and horizontal axis. It passes through (5, 6). Construct its equation. Sketch the axis, vertex and two symmetric points. Check the given point. Is (−1, 0) on the curve?",
+          "Use x + 3 = a(y − 2)². The given point yields 8 = 16a, so (y − 2)² = 2(x + 3). It opens right from (−3, 2) along y = 2. Reflect (5, 6) to (5, −2). Each gives 16 = 2 · 8. At (−1, 0), 4 = 2 · 2, so this point also lies on the curve.",
+        ],
+        [
+          "An ellipse has vertical major axis endpoints (3, 8) and (3, −4). Its minor axis has length 6. Write its equation. Sketch and label its center and four axis endpoints. Check one endpoint of each axis. Determine whether (5, 6) lies inside, outside or on the ellipse.",
+          "The midpoint is (3, 2). The vertical radius is 6 and the horizontal radius is 3. Use (x − 3)²/9 + (y − 2)²/36 = 1. Sketch the given endpoints and (0, 2), (6, 2). At (3, 8) the sum is 0 + 36/36. At (6, 2) it is 9/9 + 0. At (5, 6) the sum is 4/9 + 16/36 = 8/9, so the point is inside.",
+        ],
+        [
+          "A vertical parabola has zeros −4 and 2. Its highest point has height 9. Find the vertex and construct its equation. Verify both zeros and sketch the curve. Construct a circle centered at that vertex through the right intercept. Does the left intercept also lie on the circle?",
+          "The axis is halfway between the zeros at x = −1. The vertex is (−1, 9). Use y = a(x + 1)² + 9. At (2, 0), 0 = 9a + 9 gives a = −1. Sketch y = 9 − (x + 1)² opening down. Both x = −4 and x = 2 give 9 − 9 = 0. The circle is (x + 1)² + (y − 9)² = 3² + 9² = 90. The left intercept gives (−3)² + (−9)² = 90, so it also lies on the circle.",
+        ],
+      ],
+      967: [
+        [
+          "A boat starts at (5, −8) km. East and north are positive. For 2 hours it moves at constant velocity 3 km/h west and 4 km/h north. Write its position vector as a function of time. Give the interval. Check both endpoints. Find the speed, total distance and final distance from the origin.",
+          "West gives −3 and north gives +4. For 0 ≤ t ≤ 2 hours, r(t) = ⟨5 − 3t, −8 + 4t⟩ km. It starts at (5, −8) and ends at (−1, 0). Speed is √(9 + 16) = 5 km/h. The boat travels 5 · 2 = 10 km. It ends 1 km from the origin.",
+        ],
+        [
+          "A robot moves at constant velocity from t = 0 to 7 seconds. Its positions at 2 and 5 seconds are (−4, 9) and (8, 0) meters. Write its position vector for the full interval. Check both readings and endpoints. Give the directions, speed, total distance and final distance from the origin.",
+          "Divide the change ⟨12, −9⟩ by 3 seconds. The velocity is ⟨4, −3⟩ m/s, right and down. Subtract two seconds of motion from (−4, 9) to get (−12, 15). Thus r(t) = ⟨4t − 12, 15 − 3t⟩ m for 0 ≤ t ≤ 7. At t = 0, 2, 5, 7 it gives (−12, 15), (−4, 9), (8, 0), (16, −6). Speed is 5 m/s. Travel is 35 m. The final distance from the origin is √292 = 2√73 m.",
+        ],
+        [
+          "A balloon starts at (16, 4) m. It moves left and rises at 5 m/min. Its speed is 13 m/min. Assume constant velocity for 2 minutes. Let i point right and j point up. Write its position in terms of time. Check both endpoints. Find the distance traveled and the final distance from the origin. Explain the horizontal sign.",
+          "The horizontal rate v satisfies v² + 5² = 13². Motion to the left requires v = −12 m/min. For t in minutes with 0 ≤ t ≤ 2, r(t) = (16 − 12t)i + (4 + 5t)j in meters. At 0 and 2 it gives (16, 4) and (−8, 14). The balloon travels 13 · 2 = 26 m. The final distance from the origin is √260 = 2√65 m.",
         ],
       ],
     };

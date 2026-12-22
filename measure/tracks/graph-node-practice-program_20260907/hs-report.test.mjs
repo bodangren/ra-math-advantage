@@ -4808,9 +4808,8 @@ test("find every IM3 exercise check by lesson without restoring credit or showin
   assert.deepEqual(Object.keys(expected).sort(), Object.keys(tasks).sort());
   const links = await guides.locator("li").evaluateAll((items) => items.map(item => {
     const link = item.querySelector("a");
-    const written = item.querySelector("[data-im3-operation]");
     const task = item.textContent.split(" · ")[0].slice(4);
-    const id = link?.hash.split("-").at(-1) ?? written?.dataset.im3Operation;
+    const id = link?.hash.split("-").at(-1);
     if (!id) throw Error("Missing operation for " + task);
     const skill = db.skills[id-1];
     const [unit, lesson] = task.split("-")[0].split(".").map(Number);
@@ -4822,7 +4821,7 @@ test("find every IM3 exercise check by lesson without restoring credit or showin
       const prefix = mode === "shared" ? "shared" : mode === "prerequisites" && !item.textContent.includes("Check only") ? "prerequisites" : "entry";
       if (link.hash !== "#" + prefix + "-" + id || link.rel !== "noopener noreferrer" || link.target !== "_blank")
         throw Error("Invalid worksheet for " + task);
-    } else if (!written?.textContent.includes("Choose 6a.")) throw Error("Missing written directions " + task);
+    }
     return [task, Number(id)];
   }));
   assert.deepEqual(Object.fromEntries(links),expected);
@@ -4831,7 +4830,7 @@ test("find every IM3 exercise check by lesson without restoring credit or showin
   for (const [task, id] of Object.entries(operations)) {
     const item = guides.locator("li").filter({ hasText: "IM3 " + task + " · " });
     assert.match(await item.textContent(), /On hold.*Check only/);
-    assert.equal(await item.locator("a").count(), id === 800 ? 0 : 1);
+    assert.equal(await item.locator("a").count(), 1);
   }
   const held = guides.locator("li").filter({hasText:"IM3 1.3-5 · "});
   assert.match(await held.textContent(),/distribut/i);
@@ -5818,8 +5817,11 @@ test("route entry to the course checks and separate the standard from the operat
     assert.deepEqual([...covered].sort(), Object.keys(standards).sort());
     if (course === "IM1") assert.equal(direct.size, 500);
     if (course === "IM2") assert.equal(direct.size, 245);
-    if (course === "IM3") assert.equal(new Set([...direct, ...written]).size, 231);
-    if (course === "APPC") assert.equal(written.size, 103);
+    if (course === "IM3") assert.equal(direct.size, 231);
+    if (course === "APPC") {
+      assert.equal(direct.size, 103);
+      assert.equal(written.size, 103);
+    }
     if (course === "IM1") for (const id of [9, 140, 143, 114, 115]) assert.ok(grouped.has(id), id);
     if (course === "IM2")
       for (const id of [599, 959, 643, 644, 730, 731]) assert.ok(grouped.has(id), id);
@@ -5909,6 +5911,11 @@ for (const [course, ids] of [
       944, 945, 947, 948, 949, 950, 951, 952, 953, 955, 957, 958, 959, 961,
     ],
   ],
+  ["IM3", [796, 800, 820, 837, 842]],
+  [
+    "APPC",
+    [853, 854, 855, 857, 859, 861, 863, 864, 869, 871, 875, 876, 884, 886, 893, 908, 910, 924, 962, 963, 964, 967],
+  ],
 ]) {
   test("cover the remaining " + course + " skills with independent questions", async (t) => {
     const browser = await chromium.launch({ channel: "chrome" });
@@ -5956,7 +5963,7 @@ for (const [course, ids] of [
           22, 28, 35, 41, 43, 82, 85, 96, 104, 121, 125, 131, 159, 183, 194, 202, 213, 214, 217,
           451, 459, 231, 233, 234, 236, 262, 264, 377, 379, 425, 429, 453, 699, 140, 307, 315, 318,
           323, 325, 328, 329, 340, 341, 371, 375, 388, 479, 641, 648, 668, 701, 702, 717, 733, 953,
-          384,
+          384, 853, 854, 855, 857, 859, 908,
         ].includes(id);
         assert.equal(
           await sheet.locator("svg[aria-label]").count(),
@@ -6030,14 +6037,12 @@ test("provide three distinct problems for every graph skill including those with
   await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
   const results = await page.evaluate(() => {
     const missing = [],
-      app = [],
       seen = new Map();
     for (const row of db.skills) {
       const id = row["Review row"];
       const route = sharedLink(id) ? "shared" : entryWorksheet(id);
       if (!route) {
-        if (im3WrittenCheck(id) || apWrittenCheck(row)) app.push(id);
-        else missing.push(id);
+        missing.push(id);
         continue;
       }
       go(route, id);
@@ -6050,17 +6055,22 @@ test("provide three distinct problems for every graph skill including those with
         const key = document.querySelector("#sheet article .key");
         if (!prompt || !key.hidden || !key.querySelector("p").textContent.trim())
           throw Error("Incomplete question " + id + " " + stage);
+        const decision = key.querySelector("[data-skip]");
+        if (stage === "confirm") {
+          if (decision?.dataset.skip !== id ||
+              !/another day.*conflict.*skip.*no automatic credit/i.test(decision.textContent))
+            throw Error("Missing teacher decision " + id);
+        } else if (decision) throw Error("Early decision " + id);
         if (seen.has(prompt))
           throw Error("Repeated question for " + seen.get(prompt) + " and " + id);
         seen.set(prompt, id);
       }
     }
-    return { missing, written: app.length, questions: seen.size, total: db.skills.length };
+    return { missing, questions: seen.size, total: db.skills.length };
   });
   assert.deepEqual(results.missing, []);
   assert.equal(results.total, 1011);
-  assert.equal(results.written, 27);
-  assert.equal(results.questions, (results.total - results.written) * 3);
+  assert.equal(results.questions, results.total * 3);
 });
 test("check the suspected operation and return to a fresh problem without transferring credit", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
@@ -6134,7 +6144,7 @@ test("check the suspected operation and return to a fresh problem without transf
     await page.emulateMedia({ media: "screen" });
   }
 });
-test("give each suggested step a separate question or an existing IM3 written check", async (t) => {
+test("give every suggested step a separate worksheet in the report", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
   const page = await browser.newPage();
@@ -6147,13 +6157,7 @@ test("give each suggested step a separate question or an existing IM3 written ch
       node.innerHTML = conditionalAdvice(Number(id), true);
       for (const a of node.querySelectorAll("a")) {
         found.push(a.hash);
-        if (/^#(entry|shared)-/.test(a.hash)) continue;
-        const code = a.closest(".advice").querySelector("[data-im3-written]");
-        if (
-          !code ||
-          a.hash !== "#skills-" + code.dataset.im3Written ||
-          !code.textContent.includes("IM3 teacher dashboard")
-        )
+        if (!/^#(entry|shared)-/.test(a.hash))
           missing.push(a.hash);
       }
     }
@@ -6258,4 +6262,62 @@ test("give the axes and scale in graph descriptions and distinguish both bisecto
     assert.match(key, /perpendicular bisector/i);
     assert.match(key, /perpendicular distances/i);
   }
+});
+
+test("open independent work from each marked step without losing the target", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  const url = new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href;
+  await page.goto(url);
+  const checked = await page.evaluate(() => {
+    const totals = {};
+    for (const mode of ["checks", "prerequisites"]) {
+      go(mode);
+      const target = document.querySelector("#target");
+      let count = 0;
+      for (const option of target.options) {
+        target.value = option.value;
+        target.dispatchEvent(new Event("change"));
+        for (const item of document.querySelectorAll("#sheet [data-check]")) {
+          const id = item.dataset.check;
+          const key = item.querySelector(".key");
+          const next = key.querySelector("a");
+          const shared = sharedIds.includes(id);
+          const where = shared ? "shared" : "entry";
+          const task = (shared && sharedTasks[id]?.[0]) || entryTasks[id] || independentQuestions[id][0];
+          if (!key.hidden || next?.hash !== "#" + where + "-" + id || next.target !== "_blank" ||
+              next.rel !== "noopener noreferrer" || item.querySelector("p").textContent === task[0].split(" @")[0])
+            throw Error("Check the earlier task " + id + " for " + target.value);
+          count++;
+        }
+      }
+      totals[mode] = count;
+    }
+    return totals;
+  });
+  assert.equal(checked.prerequisites, 421);
+  assert.ok(checked.checks >= 32);
+  await page.goto(url + "#prerequisites-904");
+  await page.reload();
+  await page.selectOption("#component", "800");
+  const target = await page.innerText("#return > p");
+  await page.click("#showKey");
+  const link = page.locator('[data-check="800"] .key a');
+  const [earlier] = await Promise.all([page.waitForEvent("popup"), link.press("Enter")]);
+  await earlier.waitForLoadState();
+  assert.equal(await earlier.inputValue("#target"), "800");
+  assert.equal(await earlier.inputValue("#component"), "entry");
+  assert.equal(await earlier.locator(".key:visible").count(), 0);
+  await earlier.close();
+  assert.equal(await page.inputValue("#target"), "904");
+  await page.selectOption("#component", "return");
+  assert.equal(await page.innerText("#return > p"), target);
+  assert.equal(await page.locator(".key:visible,[data-check]").count(), 0);
+  await page.selectOption("#component", "confirm");
+  assert.notEqual(await page.innerText("#return > p"), target);
+  await page.click("#showKey");
+  assert.ok(await page.locator('[data-skip="904"]').isVisible());
+  await page.emulateMedia({ media: "print" });
+  assert.equal(await page.locator(".key:visible,[data-skip]:visible").count(), 0);
 });
