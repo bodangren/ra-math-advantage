@@ -44,6 +44,32 @@ Use the [combined objective worksheets](#independent-work-for-combined-objective
 
 **Grading in January.** The server scores supported answers. Teachers use rubrics for work that requires judgment. The [artificial intelligence (AI) grading plan](../../archive/openrouter-sdk-ai-layer_20261114/spec.md#follow-up-work) requires a later evaluation with real work that teachers have scored. No AI score changes student mastery in these four courses.
 
+### Independent checks across courses on 22 December
+
+We compared the student questions and the teacher worksheets for all [34 cross-course prerequisites](#teacher-guide-to-the-34-cross-course-prerequisites). Seven lead to Integrated Math 2 (IM2), 15 to Integrated Math 3 (IM3) and 12 to Advanced Placement (AP) Precalculus. These links cover 30 target skills. Five links have a review decision. The other 29 still need teacher review.
+
+**Use the revised questions**
+
+Give **Direct entry** before help. If a student misses a step, select the earlier skill in **Worksheet**. Keep the correct steps. Give **Return to the target** after practice. Use **Independent confirmation** on a different day. Use a new example if the student has seen the question.
+
+| Target | What to check |
+|---|---|
+| [IM2 systems](../../../outputs/hs-curriculum-review.html#prerequisites-655) | Use row 230 to check the order of the coordinates. The lines cross at (2, 4). Use row 246 to check whether the student multiplies the whole expression by −2. |
+| [IM2 inequalities](../../../outputs/hs-curriculum-review.html#prerequisites-658) | Row 218 uses the same point with a strict and an inclusive inequality. Check the boundary separately from substitution. |
+| [IM2 absolute value](../../../outputs/hs-curriculum-review.html#prerequisites-667) | Row 205 uses the same negative bound twice. The comparison sign determines whether the solution set is empty or includes all real numbers. |
+| [IM3 flight](../../../outputs/hs-curriculum-review.html#prerequisites-740) | The new flight has different times and heights from the practice problem. Ask why the negative time falls outside the domain. |
+| [IM3 radicals](../../../outputs/hs-curriculum-review.html#prerequisites-783) | Check the root index, the reciprocal and the sign separately. Test the result with a negative variable. The principal square root of a square is the absolute value. |
+| [IM3 survey](../../../outputs/hs-curriculum-review.html#prerequisites-825) | Ask which words favor a response and why. A neutral question cannot repair a biased sample. |
+| [IM3 ratios](../../../outputs/hs-curriculum-review.html#prerequisites-838) | Check the legs relative to angle F. The confirmation triangle has different ratios from the practice triangle. |
+| [AP end behavior](../../../outputs/hs-curriculum-review.html#prerequisites-873) | Use a different graph for each check of [the shared skill](../../../outputs/hs-curriculum-review.html#shared-40). Check both limits before asking about the leading coefficient and degree. |
+| [AP polynomial degree](../../../outputs/hs-curriculum-review.html#prerequisites-870) | Check the multiplicity of the real zero and the two conjugate pairs. Ask for a polynomial that attains the least degree. |
+| [AP rational functions](../../../outputs/hs-curriculum-review.html#prerequisites-883) | Check the hole and the vertical asymptote with different factors before the student constructs a function. |
+| [AP inverse graph](../../../outputs/hs-curriculum-review.html#prerequisites-902) | Check reflection of an entire line as well as two points. Then ask for the inverse asymptote. |
+
+**Local verification.** The [IM2 practice questions](../../../apps/integrated-math-2/lib/lesson-checks.ts) now ask whether either variable cancels and whether an absolute value can be negative. All 656 IM2 tests passed. The IM2 type check and build passed. In two local classroom rehearsals, a student tried substitution, elimination and absolute value on a 390-pixel screen. The selected hint appeared after the error. The student tried the earlier step, a retry and a new problem. The teacher record stayed empty after optional practice.
+
+All 95 [teacher report tests](./hs-report.test.mjs) passed. They included the revised questions and keys. Formatting, lint, type checks, the package build and Measure Doctor passed in the isolated copy. Local print checks covered 34 earlier checks, three target forms for each of 30 targets and three shared graphs. All 127 student copies fit on one A4 page each. The print view hid the teacher keys. School accounts, identity matching, published editions and teacher review remain open. These questions do not transfer credit.
+
 ### Course entry and dated evidence on 22 December
 
 **Plan entry into a course**
