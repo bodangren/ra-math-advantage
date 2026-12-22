@@ -1,6 +1,11 @@
 import { independentHistory } from "./lib/independent_history";
-import { currentLessonPractice, lessonComparison, lessonReview } from "./lib/lesson_review";
-import type { LessonPracticeReceipt } from "../lib/activities/submission";
+import {
+  currentLessonPractice,
+  lessonComparison,
+  lessonReview,
+  sharedLessonSteps,
+} from "./lib/lesson_review";
+import type { LessonPracticeReceipt, ReviewedStep } from "../lib/activities/submission";
 import { LESSON11_COMPONENT } from "../lib/activities/lesson-1-1-practice";
 import { internalQuery, type QueryCtx } from "./_generated/server";
 import type { Id } from "./_generated/dataModel";
@@ -95,8 +100,14 @@ interface PracticeSubmissionEvidence {
   teacherSummary?: string;
 }
 
+export interface SharedCheckHistory {
+  attempts: { attempt: number; steps: ReviewedStep[] }[];
+  hasOlder: boolean;
+}
+
 interface SubmissionEvidence extends NonNullable<ReturnType<typeof lessonReview>> {
   comparison?: LessonPracticeReceipt["comparison"];
+  sharedChecks?: SharedCheckHistory;
   kind: "spreadsheet" | "practice";
   activityId: string;
   activityTitle: string;
@@ -961,6 +972,19 @@ export const getTeacherLessonMonitoringData = internalQuery({
   },
 });
 
+// A shared answer is for the student's current class teacher only.
+async function teachesStudent(ctx: QueryCtx, teacherId: Id<"profiles">, studentId: Id<"profiles">) {
+  const enrollments = ctx.db
+    .query("class_enrollments")
+    .withIndex("by_student", (q) => q.eq("studentId", studentId));
+  for await (const enrollment of enrollments) {
+    if (enrollment.status !== "active") continue;
+    const classroom = await ctx.db.get(enrollment.classId);
+    if (classroom?.teacherId === teacherId && !classroom.archived) return true;
+  }
+  return false;
+}
+
 /**
  * Retrieves submission evidence detail for a student's lesson work.
  * @param {QueryCtx} ctx - The query context
@@ -1090,6 +1114,10 @@ export async function getSubmissionDetailHandler(
     }
   }
 
+  const mayReadChecks =
+    teacher.role === "teacher" &&
+    practicePhaseByActivityId.size > 0 &&
+    (await teachesStudent(ctx, teacher._id, args.studentId));
   const practiceRows = await Promise.all(
     [...practicePhaseByActivityId].map(async ([activityId, phaseNumber]) => {
       const row = await ctx.db
@@ -1106,7 +1134,29 @@ export async function getSubmissionDetailHandler(
         activity?.componentKey === LESSON11_COMPONENT
           ? (await lessonComparison(ctx, activity, row))?.comparison
           : undefined;
-      return { activityId, phaseNumber, row, activity, comparison };
+      let sharedChecks: SharedCheckHistory | undefined;
+      if (
+        mayReadChecks &&
+        activity?.componentKey === LESSON11_COMPONENT &&
+        activity.stableActivityId?.endsWith(".independent")
+      ) {
+        // A successful correction can follow a shared check on any earlier attempt.
+        const shared = await ctx.db
+          .query("activity_submissions")
+          .withIndex("by_user_activity_shared_step", (q) =>
+            q.eq("userId", args.studentId).eq("activityId", activityId).gt("sharedStepAt", 0),
+          )
+          .order("desc")
+          .take(6);
+        const attempts = shared.slice(0, 5).flatMap((source) => {
+          const steps = sharedLessonSteps(activity, source);
+          return source.attemptOrdinal && steps.length
+            ? [{ attempt: source.attemptOrdinal, steps }]
+            : [];
+        });
+        if (attempts.length) sharedChecks = { attempts, hasOlder: shared.length > 5 };
+      }
+      return { activityId, phaseNumber, row, activity, comparison, sharedChecks };
     }),
   );
 
@@ -1130,6 +1180,7 @@ export async function getSubmissionDetailHandler(
       kind: "practice",
       ...review,
       ...(entry.comparison && { comparison: entry.comparison }),
+      ...(entry.sharedChecks && { sharedChecks: entry.sharedChecks }),
       activityId,
       activityTitle: activity?.displayName ?? "Practice submission",
       componentKey: activity?.componentKey ?? "practice",

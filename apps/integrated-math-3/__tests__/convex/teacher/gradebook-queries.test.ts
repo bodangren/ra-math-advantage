@@ -43,6 +43,10 @@ function createMockDb(documents: Record<string, Record<string, unknown>[]>) {
       ) => {
         let filtered = [...data];
         const eqChain = {
+          gt: (field: string, value: number) => {
+            filtered = filtered.filter((d) => Number(d[field]) > value);
+            return eqChain;
+          },
           eq: (field: string, value: unknown) => {
             filtered = filtered.filter((d) => d[field] === value);
             return eqChain;
@@ -51,12 +55,16 @@ function createMockDb(documents: Record<string, Record<string, unknown>[]>) {
         builder(eqChain);
         data = filtered;
         return {
+          async *[Symbol.asyncIterator]() {
+            yield* data;
+          },
           unique: () => Promise.resolve(data[0] ?? null),
           collect: () => Promise.resolve([...data]),
           take: (n: number) => Promise.resolve(data.slice(0, n)),
           order: (direction: "asc" | "desc") => {
             const ordered = direction === "desc" ? [...data].reverse() : [...data];
             return {
+              take: async (n: number) => ordered.slice(0, n),
               paginate: async ({
                 cursor,
                 numItems,
@@ -1036,6 +1044,133 @@ describe("getSubmissionDetailHandler", () => {
     });
     expect(JSON.stringify(result)).not.toContain("PRIVATE_VARIANT");
   });
+
+  it.each([
+    ["active", false, mockTeacherId, "teacher", 1],
+    ["active", false, mockTeacherId, "teacher", 6],
+    ["active", true, mockTeacherId, "teacher", 0],
+    ["withdrawn", false, mockTeacherId, "teacher", 0],
+    ["completed", false, mockTeacherId, "teacher", 0],
+    ["active", false, "another-teacher", "teacher", 0],
+    ["active", false, mockTeacherId, "admin", 0],
+  ] as const)(
+    "checks shared practice after correction for %s enrollment, archived %s, class owner %s, viewer %s and %i visible attempts before the limit",
+    async (status, archived, teacherId, role, count) => {
+      const practice = AUTHORED_LESSON_EXAMPLES["1.5"].find((e) => e.number === 8)!.independent;
+      const step = {
+        step: "constant",
+        prompt: "Find c so that x² − 10x + c is a perfect square.",
+        first: ["5"],
+        retry: ["25"],
+      };
+      const submission = (attempt: number, corrected = false) => {
+        const answers = {
+          normalized: "x²+6x+19=0",
+          "square-term": corrected ? "9" : "3",
+          "squared-form": "(x+3)^2=-10",
+          "real-part": "-3",
+          radicand: "10",
+          "positive-branch": "1",
+          "negative-branch": "-1",
+        };
+        return {
+          userId: mockStudentId,
+          activityId: mockActivityId,
+          attemptOrdinal: attempt,
+          submittedAt: attempt,
+          gradedAt: attempt,
+          score: corrected ? 7 : 6,
+          maxScore: 7,
+          submissionData: {
+            contractVersion: "practice.v1",
+            activityId: mockActivityId,
+            attemptNumber: attempt,
+            status: "graded",
+            mode: "independent_practice",
+            answers,
+            parts: gradeLesson11Practice(practice, answers),
+          },
+        };
+      };
+      const shares = Array.from({ length: count || 1 }, (_, i) => ({
+        ...submission(i + 2),
+        sharedStepAt: i + 2,
+        sharedSteps: [step],
+      }));
+      const db = createMockDb({
+        profiles: [{ ...teacherProfile, role }, studentProfile],
+        classes: [{ _id: "c", teacherId, archived }],
+        class_enrollments: [
+          { classId: "c", studentId: mockOtherStudentId, status: "active" },
+          { classId: "c", studentId: mockStudentId, status },
+        ],
+        lessons: [{ _id: mockLessonId, title: "Completing the square" }],
+        lesson_versions: [
+          { _id: mockLessonVersionId, lessonId: mockLessonId, version: 1, status: "published" },
+        ],
+        phase_versions: [
+          { _id: mockPhaseVersionId, lessonVersionId: mockLessonVersionId, phaseNumber: 1 },
+        ],
+        phase_sections: [
+          {
+            phaseVersionId: mockPhaseVersionId,
+            sectionType: "activity",
+            content: { activityId: mockActivityId },
+          },
+        ],
+        activities: [
+          {
+            _id: mockActivityId,
+            componentKey: "lesson-1-1-practice",
+            stableActivityId: "math.im3.lesson.1.5.example-8.independent",
+            props: publicLesson11Practice(practice),
+          },
+        ],
+        activity_submissions: [
+          submission(1),
+          ...shares,
+          { ...shares[0], userId: mockOtherStudentId },
+          { ...shares[0], activityId: "different" },
+          submission(shares.length + 2, true),
+        ],
+      });
+      const detail = await getSubmissionDetailHandler({ db } as unknown as QueryCtx, {
+        userId: mockTeacherId,
+        studentId: mockStudentId,
+        lessonId: mockLessonId,
+        studentName: "Student One",
+      });
+      const evidence = detail?.phases[0].evidence[0];
+      expect(evidence).toMatchObject({ score: 7, maxScore: 7, attemptNumber: shares.length + 2 });
+      expect(evidence?.submissionData).not.toHaveProperty("sharedSteps");
+      expect(JSON.stringify(detail?.studentErrorSummary)).not.toContain(step.prompt);
+      if (!count) {
+        expect(evidence).not.toHaveProperty("sharedChecks");
+        expect(JSON.stringify(detail)).not.toContain(step.prompt);
+        return;
+      }
+      expect(evidence?.sharedChecks).toEqual({
+        hasOlder: count > 5,
+        attempts: shares
+          .reverse()
+          .slice(0, 5)
+          .map(({ attemptOrdinal }) => ({
+            attempt: attemptOrdinal,
+            steps: [
+              expect.objectContaining({
+                prompt: step.prompt,
+                first: step.first,
+                retry: step.retry,
+                firstCorrect: false,
+                retryCorrect: true,
+                source: "IM2 Lesson 12.5",
+                labels: ["Value of c"],
+              }),
+            ],
+          })),
+      });
+    },
+  );
 
   it.each([
     ["example-8", "independent_practice", "graded", true, "constant"],

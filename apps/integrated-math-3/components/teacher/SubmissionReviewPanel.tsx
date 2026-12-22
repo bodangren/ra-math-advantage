@@ -1,5 +1,6 @@
 "use client";
 
+import type { SharedCheckHistory } from "@/convex/teacher";
 import type { LessonPracticeReceipt } from "@/lib/activities/submission";
 import { AttemptComparison } from "@/components/activities/lesson-1-1/AttemptComparison";
 import { WrittenReview } from "@/components/activities/lesson-1-1/WrittenReview";
@@ -29,9 +30,62 @@ function displayAnswer(partId: string, answer: unknown) {
     .join(", ");
 }
 
+function SharedChecks({ history }: { history: SharedCheckHistory }) {
+  return (
+    <section
+      aria-label="Shared practice checks"
+      className="space-y-2 text-sm [overflow-wrap:anywhere]"
+    >
+      <p>
+        These checks do not change the grade. Check independent work on a different problem before
+        you decide on mastery.
+      </p>
+      {history.hasOlder && <p>Only the five most recent shared attempts appear here.</p>}
+      {history.attempts.map(({ attempt, steps }) => (
+        <details key={attempt} className="rounded-lg border p-3">
+          <summary className="cursor-pointer font-medium">
+            Shared checks · Attempt {attempt}
+          </summary>
+          {steps.map(
+            ({ step, source, prompt, labels, first, firstCorrect, retry, retryCorrect }) => (
+              <div key={step} className="mt-2 space-y-1 border-t pt-2">
+                <p className="font-medium">{source}</p>
+                <p>{prompt}</p>
+                <p className="font-medium">
+                  First answer · {firstCorrect ? "Correct" : "Incorrect"}
+                </p>
+                {labels.map((label, i) => (
+                  <p key={label}>
+                    {label} · {first[i]}
+                  </p>
+                ))}
+                {retry && (
+                  <>
+                    <p className="font-medium">
+                      Retry after help · {retryCorrect ? "Correct" : "Incorrect"}
+                    </p>
+                    {labels.map((label, i) => (
+                      <p key={label}>
+                        {label} · {retry[i]}
+                      </p>
+                    ))}
+                    {retryCorrect === false && (
+                      <p className="font-medium">Check this step with the student.</p>
+                    )}
+                  </>
+                )}
+              </div>
+            ),
+          )}
+        </details>
+      ))}
+    </section>
+  );
+}
+
 interface SubmissionReviewPanelProps {
   evidence:
-    | (SubmissionEvidence & { exerciseCheck?: string } & Pick<
+    | (SubmissionEvidence & { exerciseCheck?: string; sharedChecks?: SharedCheckHistory } & Pick<
           LessonPracticeReceipt,
           "review" | "otherReviews" | "writtenReview" | "comparison"
         >)
@@ -95,6 +149,7 @@ export function SubmissionReviewPanel({
           <div className="space-y-2">
             <h4 className="text-sm font-medium text-foreground">Student Answers</h4>
             {evidence.comparison && <AttemptComparison comparison={evidence.comparison} />}
+            {evidence.sharedChecks && <SharedChecks history={evidence.sharedChecks} />}
             {evidence.exerciseCheck && (
               <p className="text-sm">
                 This exercise gives no automatic mastery credit. Check the student&apos;s work

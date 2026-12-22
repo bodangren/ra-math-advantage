@@ -99,6 +99,69 @@ describe("SubmissionReviewPanel", () => {
     vi.clearAllMocks();
   });
 
+  it("shows shared answers from earlier attempts separately from the latest grade", () => {
+    const step = {
+      step: "balance",
+      source: "IM2 Lesson 12.5",
+      prompt: reviewChecks.balance.prompt,
+      labels: ["Value of a", "Value of b"],
+      first: ["8", "-21"],
+      firstCorrect: false,
+      retry: ["4", "-5"],
+      retryCorrect: true,
+    };
+    render(
+      <SubmissionReviewPanel
+        evidence={{
+          ...mockPracticeEvidence,
+          attemptNumber: 8,
+          score: 2,
+          sharedChecks: {
+            hasOlder: true,
+            attempts: [
+              { attempt: 7, steps: [step] },
+              { attempt: 6, steps: [{ ...step, retry: ["4", "-21"], retryCorrect: false }] },
+              {
+                attempt: 5,
+                steps: [
+                  {
+                    ...step,
+                    first: ["4", "-5"],
+                    firstCorrect: true,
+                    retry: undefined,
+                    retryCorrect: undefined,
+                  },
+                ],
+              },
+              { attempt: 4, steps: [step] },
+              { attempt: 3, steps: [step] },
+            ],
+          },
+        }}
+        errorSummary={null}
+        isOpen
+      />,
+    );
+    expect(screen.getByText("Score: 2/2")).toBeVisible();
+    expect(screen.getByText(/Only the five most recent shared attempts/)).toBeVisible();
+    const latest = screen.getByText("Shared checks · Attempt 7").closest("details")!;
+    expect(latest).toHaveTextContent("IM2 Lesson 12.5");
+    expect(latest).toHaveTextContent(step.prompt);
+    expect(latest).toHaveTextContent("First answer · Incorrect");
+    expect(latest).toHaveTextContent("Value of a · 8");
+    expect(latest).toHaveTextContent("Value of b · -21");
+    expect(latest).toHaveTextContent("Retry after help · Correct");
+    expect(latest).toHaveTextContent("Value of b · -5");
+    expect(screen.getByText("Shared checks · Attempt 6").closest("details")).toHaveTextContent(
+      "Check this step with the student.",
+    );
+    expect(screen.getByText("Shared checks · Attempt 5").closest("details")).not.toHaveTextContent(
+      "Retry",
+    );
+    expect(screen.getByText(/independent work on a different problem/i)).toBeVisible();
+    expect(screen.queryByText(/Suggested prerequisite check/)).toBeNull();
+  });
+
   it("compares the recorded answers even when the same score hides a new error", () => {
     render(
       <SubmissionReviewPanel
