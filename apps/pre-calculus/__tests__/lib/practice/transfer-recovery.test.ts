@@ -1,17 +1,16 @@
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { recoveryChecks } from "@/lib/practice/transfer-recovery";
-import { changeTransfer } from "@/lib/practice/change-transfer";
-import { ratesTransfer } from "@/lib/practice/rates-transfer";
-import { polynomialsTransfer } from "@/lib/practice/polynomials-transfer";
+import { transferTask } from "@/convex/transferPractice";
 import { tangentTransfer } from "@/lib/practice/tangent-transfer";
-import { rationalTransfer } from "@/lib/practice/rational-transfer";
-import { representationsTransfer } from "@/lib/practice/representations-transfer";
 import change from "@/curriculum/skill-checks/change.json";
 import rates from "@/curriculum/skill-checks/rates.json";
 import polynomials from "@/curriculum/skill-checks/polynomials.json";
 import tangent from "@/curriculum/skill-checks/tangent.json";
 import rational from "@/curriculum/skill-checks/rational.json";
+import transformations from "@/curriculum/skill-checks/transformations.json";
+import selection from "@/curriculum/skill-checks/selection.json";
+import modeling from "@/curriculum/skill-checks/modeling.json";
 it("routes all scored parts to a specific earlier step, retry and return with one copy per operation", () => {
   let count = 0;
   const returns = new Set<string>();
@@ -21,15 +20,12 @@ it("routes all scored parts to a specific earlier step, retry and return with on
     ...polynomials,
     ...tangent,
     ...rational,
+    ...transformations,
+    ...selection,
+    ...modeling,
   })) {
     for (let seed = 0; seed < 12; seed++) {
-      const q =
-        changeTransfer(row, seed) ??
-        ratesTransfer(row, seed) ??
-        polynomialsTransfer(row, seed) ??
-        rationalTransfer(row, seed) ??
-        representationsTransfer(row, seed) ??
-        tangentTransfer(row, seed)!;
+      const q = transferTask(row, seed + 1);
       const ids = q.parts.map((p) => p.id);
       const individual = ids.map((id) => {
         const checks = recoveryChecks(row, [id]);
@@ -71,8 +67,8 @@ it("routes all scored parts to a specific earlier step, retry and return with on
       expect(recoveryChecks(row, ["unrelated"])).toEqual([]);
     }
   }
-  expect(count).toBe(1428);
-  expect(returns.size).toBe(74);
+  expect(count).toBe(1764);
+  expect(returns.size).toBe(96);
 });
 it("uses separate checks for a missed conjugate, a product, and the total degree", () => {
   expect(recoveryChecks(870, ["imaginary", "constant", "degree"])).toHaveLength(3);
@@ -92,7 +88,7 @@ it("matches the teacher report to every scored part and its actual earlier quest
     apOperations: Record<string, { earlierLesson: string; step: unknown; skill: number | null }>;
     skills: { "All lessons and evidence status": string }[];
   };
-  expect(Object.keys(report.apPractice)).toHaveLength(29);
+  expect(Object.keys(report.apPractice)).toHaveLength(36);
   // This step supplies the rate. It only checks its interpretation in context.
   for (const [row, part, skill] of [
     [860, "velocity", 745],
@@ -137,6 +133,34 @@ it("matches the teacher report to every scored part and its actual earlier quest
     [767, "subtraction", 688],
     [884, "pascal", 769],
     [885, "remainder", 767],
+    [886, "b", 646],
+    [886, "c", 647],
+    [886, "a", 644],
+    [886, "x", 17],
+    [886, "y", 32],
+    [887, "domain", 201],
+    [887, "range", 636],
+    [887, "excluded", 992],
+    [888, "prediction", 130],
+    [888, "location", 888],
+    [888, "validity", 145],
+    [889, "rate", 50],
+    [889, "spacing", 864],
+    [889, "family", 864],
+    [889, "residual", 141],
+    [821, "constant", 972],
+    [821, "inverse", 972],
+    [821, "rule", 996],
+    [821, "combined", 996],
+    [890, "slope", 149],
+    [890, "intercept", 149],
+    [890, "prediction", 130],
+    [890, "residual", 141],
+    [890, "reliability", 888],
+    [962, "formula", 101],
+    [962, "capacity", 638],
+    [962, "value", 822],
+    [962, "allowed", 638],
   ] as const) {
     expect.soft(report.apOperations[report.apPractice[row].parts[part]].skill, part).toBe(skill);
   }
@@ -166,17 +190,14 @@ it("matches the teacher report to every scored part and its actual earlier quest
     ...polynomials,
     ...tangent,
     ...rational,
+    ...transformations,
+    ...selection,
+    ...modeling,
   })) {
     const task = report.apPractice[row];
     expect(task.title).toBe(title);
     for (let seed = 0; seed < 12; seed++) {
-      const question =
-        changeTransfer(row, seed) ??
-        ratesTransfer(row, seed) ??
-        polynomialsTransfer(row, seed) ??
-        rationalTransfer(row, seed) ??
-        representationsTransfer(row, seed) ??
-        tangentTransfer(row, seed)!;
+      const question = transferTask(row, seed + 1);
       expect(Object.keys(task.parts)).toEqual(question.parts.map(({ id }) => id));
       for (const { id } of question.parts) {
         const [check] = recoveryChecks(row, [id]);

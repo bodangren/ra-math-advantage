@@ -6,6 +6,9 @@ import { changeTransfer } from "../lib/practice/change-transfer";
 import { polynomialsTransfer } from "../lib/practice/polynomials-transfer";
 import { tangentTransfer } from "../lib/practice/tangent-transfer";
 import { rationalTransfer } from "../lib/practice/rational-transfer";
+import { transformationsTransfer } from "../lib/practice/transformations-transfer";
+import { selectionTransfer } from "../lib/practice/selection-transfer";
+import { modelingTransfer } from "../lib/practice/modeling-transfer";
 import { representationsTransfer } from "../lib/practice/representations-transfer";
 import { ratesTransfer } from "../lib/practice/rates-transfer";
 import type {
@@ -18,16 +21,26 @@ import rates from "../curriculum/skill-checks/rates.json";
 import polynomials from "../curriculum/skill-checks/polynomials.json";
 import tangent from "../curriculum/skill-checks/tangent.json";
 import rational from "../curriculum/skill-checks/rational.json";
+import transformations from "../curriculum/skill-checks/transformations.json";
+import selection from "../curriculum/skill-checks/selection.json";
+import modeling from "../curriculum/skill-checks/modeling.json";
 
 // Reuse the written checks' exact node and lesson. No teacher content leaves the server.
-const skills = Object.entries({ ...change, ...rates, ...polynomials, ...tangent, ...rational }).map(
-  ([nodeId, { row, title, lesson }]) => ({
-    nodeId,
-    row,
-    title,
-    topic: lesson.slice(6),
-  }),
-);
+const skills = Object.entries({
+  ...change,
+  ...rates,
+  ...polynomials,
+  ...tangent,
+  ...rational,
+  ...transformations,
+  ...selection,
+  ...modeling,
+}).map(([nodeId, { row, title, lesson }]) => ({
+  nodeId,
+  row,
+  title,
+  topic: lesson.slice(6),
+}));
 type Skill = (typeof skills)[number];
 const stableId = (skill: Skill) => skill.nodeId + ".transfer.v1";
 const componentKey = "precalculus-transfer";
@@ -95,6 +108,9 @@ export function transferTask(row: number, attempt: number) {
     polynomialsTransfer(row, seed) ??
     rationalTransfer(row, seed) ??
     representationsTransfer(row, seed) ??
+    transformationsTransfer(row, seed) ??
+    selectionTransfer(row, seed) ??
+    modelingTransfer(row, seed) ??
     tangentTransfer(row, seed);
   if (!task) throw new Error("Unknown transfer question");
   return task;

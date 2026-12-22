@@ -5,6 +5,9 @@ import rates from "@/curriculum/skill-checks/rates.json";
 import polynomials from "@/curriculum/skill-checks/polynomials.json";
 import tangent from "@/curriculum/skill-checks/tangent.json";
 import rational from "@/curriculum/skill-checks/rational.json";
+import transformations from "@/curriculum/skill-checks/transformations.json";
+import selection from "@/curriculum/skill-checks/selection.json";
+import modeling from "@/curriculum/skill-checks/modeling.json";
 import {
   renderStandardCheck,
   renderAssessmentForms,
@@ -23,6 +26,9 @@ const checks = Object.entries({
   ...polynomials,
   ...tangent,
   ...rational,
+  ...transformations,
+  ...selection,
+  ...modeling,
 }).sort(
   ([, a], [, b]) => a.lesson.localeCompare(b.lesson, "en", { numeric: true }) || a.row - b.row,
 );

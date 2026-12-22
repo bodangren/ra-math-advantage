@@ -1,0 +1,42 @@
+{
+  "math.us-hs.skill.apply-function-transformations-to-polynomial-functions": {
+    "title": "Construct a transformed function and map a point",
+    "lesson": "Topic 1.12",
+    "row": 886,
+    "criteria": "Require a function rule and a sketch with labeled points. Verify both coordinates of each point. Check the order of each scale change and translation.",
+    "check": "Ask where the input 10 moves on y = f(2x − 6). The student should solve 2x − 6 = 10 to get x = 8.",
+    "help": "Use Integrated Math 2 Lesson 8.7. Start with an original point (p, q). Solve for the input that gives p inside the function. Apply the outside operations to q.",
+    "entry": {
+      "prompt": "Let f(x) = (x − 1)² + 2. Halve the x-coordinates. Reflect the graph across the x-axis and stretch it vertically by a factor of 3. Then move the graph 4 units right and 7 units up. Write the new function. Sketch it and label the images of the vertex and (3, 6).",
+      "solution": "Each point (p, q) maps to (p/2 + 4, −3q + 7). Solve x = p/2 + 4 for p to get p = 2(x − 4). Thus g(x) = −3f(2(x − 4)) + 7 = −3(2x − 9)² + 1. Sketch a downward parabola with vertex (9/2, 1). The point (3, 6) maps to (11/2, −11)."
+    },
+    "return": {
+      "prompt": "Let r(x) = 6/(x + 2) + 3. Map each point (p, q) to (−p/3 − 1, 2q + 1). Write the transformed rule in terms of r. Sketch the graph. Label both asymptotes and the image of (1, 5). Explain the effect of the negative scale.",
+      "solution": "Solve x = −p/3 − 1 for p to get p = −3(x + 1). Use g(x) = 2r(−3(x + 1)) + 1 = 12/(−3x − 1) + 7. The asymptotes move from x = −2 and y = 3 to x = −1/3 and y = 7. The horizontal reflection puts the left branch above 7 and the right branch below 7. Mark (−4/3, 11) on the left branch."
+    },
+    "confirmation": {
+      "prompt": "Let f(x) = x³ − 3x + 2. A transformation scales and shifts each axis separately. It maps (−2, 0) to (7, −5) and (2, 4) to (−1, −3). Recover the rule in terms of f. Use the images of the turning points (−1, 4) and (1, 0) to sketch and check the result.",
+      "solution": "The horizontal scale is (−1 − 7)/(2 + 2) = −2. The vertical scale is (−3 + 5)/(4 − 0) = 1/2. Substitution gives x = −2p + 3 and y = q/2 − 5. Thus g(x) = f((3 − x)/2)/2 − 5. Mark the maximum at (5, −3) and the minimum at (1, −5). Draw a cubic that rises at the left end and falls at the right end. It passes through both given image points."
+    }
+  },
+  "math.us-hs.skill.determine-domain-and-range-under-transformations": {
+    "title": "Find the new domain, range and excluded input",
+    "lesson": "Topic 1.12",
+    "row": 887,
+    "criteria": "Require both sets and a reason for every inclusion or exclusion. Check the input condition and the output transformation separately. Verify any change in endpoint order.",
+    "check": "Ask which numbers can equal −2y when 1 < y ≤ 3. The interval is [−6, −2). Check that −6 is included.",
+    "help": "Review three-part inequalities in Integrated Math 1 Lesson 6.3. Reverse both comparisons when dividing by a negative number. Keep the open or closed mark with the endpoint it describes.",
+    "entry": {
+      "prompt": "The domain of f is (−9, 3] and its range is [−2, 7). Find the domain and range of g(x) = −3f(6 − 3x) + 5. Show the new position of every endpoint. Give a reason for each open endpoint.",
+      "solution": "Solve −9 < 6 − 3x ≤ 3. The excluded −9 corresponds to x = 5 and the included 3 to x = 1. The domain is [1, 5). For outputs, −2 maps to 11 and 7 maps to −16. The original range excludes 7. The new range is (−16, 11]."
+    },
+    "return": {
+      "prompt": "For r(x) = 1/(x − 5)², consider h(x) = 8 − 2r(1 − 2x). A student excludes 5 from the new domain and includes 8 in the new range. Check both claims. Find the full domain and range. Explain how to obtain any permitted output.",
+      "solution": "The input 1 − 2x must differ from 5, so x cannot equal −2. The domain is all real numbers except −2. The function r takes every positive value and never takes zero. Thus the range of h is (−∞, 8). For any y < 8, set (−4 − 2x)² = 2/(8 − y). This positive right side gives two permitted inputs."
+    },
+    "confirmation": {
+      "prompt": "A transformed function g(x) = 4 − f(2 − 4x)/2 has domain (−1, 3] and range [−2, 5). Recover the original domain and range of f. Show how to check your answer in the forward direction.",
+      "solution": "The original input is 2 − 4x. The excluded −1 maps to 6 and the included 3 maps to −10. The domain of f is [−10, 6). For each output y of g, the original output is 8 − 2y. The included −2 maps to 12 and the excluded 5 maps to −2. The range of f is (−2, 12]. Check that −10 ≤ 2 − 4x < 6 gives −1 < x ≤ 3. Applying 4 − q/2 to −2 < q ≤ 12 gives [−2, 5)."
+    }
+  }
+}

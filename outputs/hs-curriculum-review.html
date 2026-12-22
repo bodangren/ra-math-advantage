@@ -587,6 +587,69 @@
         ]
       },
       "apPractice": {
+        "821": {
+          "title": "Distinguish inverse and combined variation",
+          "parts": {
+            "constant": "Find the constant of inverse variation",
+            "inverse": "Find the constant of inverse variation",
+            "rule": "Place direct and inverse factors in a combined model",
+            "combined": "Place direct and inverse factors in a combined model"
+          }
+        },
+        "886": {
+          "title": "Construct a transformed function and map a point",
+          "parts": {
+            "b": "Use the reciprocal horizontal scale",
+            "c": "Locate the horizontal shift",
+            "a": "Check the sign of the vertical scale",
+            "x": "Solve for the new input",
+            "y": "Scale the output before the translation"
+          }
+        },
+        "887": {
+          "title": "Find the new domain, range and excluded input",
+          "parts": {
+            "domain": "Transform a bounded input interval",
+            "range": "Track the included output endpoint",
+            "excluded": "Find the excluded input in the transformed denominator"
+          }
+        },
+        "888": {
+          "title": "Check a prediction against the observed interval",
+          "parts": {
+            "prediction": "Evaluate the line of fit at the given time",
+            "location": "Compare the input with the observed interval",
+            "validity": "Check the operating limits of a model"
+          }
+        },
+        "889": {
+          "title": "Use differences to choose a model",
+          "parts": {
+            "rate": "Calculate a rate from a table",
+            "spacing": "Find equal input steps before using differences",
+            "family": "Choose the degree from successive differences",
+            "residual": "Subtract the prediction from the observation"
+          }
+        },
+        "890": {
+          "title": "Fit a regression model and check the prediction",
+          "parts": {
+            "slope": "Fit a line to paired data",
+            "intercept": "Fit a line to paired data",
+            "prediction": "Evaluate the line of fit at the given time",
+            "residual": "Subtract the prediction from the observation",
+            "reliability": "Compare a prediction input with the data interval"
+          }
+        },
+        "962": {
+          "title": "Build a rational model and test the input",
+          "parts": {
+            "formula": "Build a total from a starting amount and a rate",
+            "capacity": "Check the domain against a capacity limit",
+            "value": "Solve a rational equation and check its denominator",
+            "allowed": "Check the domain against a capacity limit"
+          }
+        },
         "767": {
           "title": "Divide polynomials by long division",
           "parts": {
@@ -853,6 +916,230 @@
         }
       },
       "apOperations": {
+        "Find the constant of inverse variation": {
+          "earlierLesson": "Integrated Math 3, Lesson 7.5",
+          "step": {
+            "prompt": "If y varies inversely with x and y = 7 at x = 3, what is the constant?",
+            "choices": ["7/3", "21", "4"],
+            "answer": "21",
+            "explanation": "The product xy stays constant. Multiply 3 by 7 to get 21."
+          },
+          "skill": 972
+        },
+        "Place direct and inverse factors in a combined model": {
+          "earlierLesson": "Integrated Math 3, Lesson 7.5",
+          "step": {
+            "prompt": "Which rule makes y vary directly with a and inversely with b?",
+            "choices": ["y = kab", "y = kb/a", "y = ka/b"],
+            "answer": "y = ka/b",
+            "explanation": "Put a in the numerator and b in the denominator. Doubling b alone halves y."
+          },
+          "skill": 996
+        },
+        "Use the reciprocal horizontal scale": {
+          "earlierLesson": "Integrated Math 2, Lesson 8.7",
+          "step": {
+            "prompt": "For g(x) = f(3x), what happens to each x-coordinate?",
+            "choices": ["Multiply by 3", "Divide by 3", "Subtract 3"],
+            "answer": "Divide by 3",
+            "explanation": "To reach the old input p, solve 3x = p. This gives x = p/3."
+          },
+          "skill": 646
+        },
+        "Locate the horizontal shift": {
+          "earlierLesson": "Integrated Math 2, Lesson 8.7",
+          "step": {
+            "prompt": "Which translation takes f(x) to f(x + 6)?",
+            "choices": ["Right 6", "Up 6", "Left 6"],
+            "answer": "Left 6",
+            "explanation": "The old input 0 now occurs at x = −6. Each input moves left 6 units."
+          },
+          "skill": 647
+        },
+        "Check the sign of the vertical scale": {
+          "earlierLesson": "Integrated Math 2, Lesson 8.7",
+          "step": {
+            "prompt": "On y = x², the point (2, 4) lies above the x-axis. Where does it move on y = −2x²?",
+            "choices": ["(2, −8)", "(−2, 8)", "(2, −2)"],
+            "answer": "(2, −8)",
+            "explanation": "Keep x = 2. Reflect the point across the x-axis and double its distance from that axis."
+          },
+          "skill": 644
+        },
+        "Solve for the new input": {
+          "earlierLesson": "Integrated Math 1, Lesson 2.3",
+          "step": {
+            "prompt": "Solve 2x − 5 = 9.",
+            "choices": ["2", "7", "14"],
+            "answer": "7",
+            "explanation": "Add 5 to get 2x = 14. Divide by 2. Check that 2(7) − 5 = 9."
+          },
+          "skill": 17
+        },
+        "Scale the output before the translation": {
+          "earlierLesson": "Integrated Math 1, Lesson 3.2",
+          "step": {
+            "prompt": "For v(t) = −3t + 5, what is v(−2)?",
+            "choices": ["−1", "−9", "11"],
+            "answer": "11",
+            "explanation": "Substitute −2. Multiply first to get 6. Add 5 to get 11."
+          },
+          "skill": 32
+        },
+        "Transform a bounded input interval": {
+          "earlierLesson": "Integrated Math 1, Lesson 6.3",
+          "step": {
+            "prompt": "Solve −2 < 2x + 4 ≤ 8.",
+            "choices": ["−3 < x ≤ 2", "−1 < x ≤ 4", "−3 ≤ x < 2"],
+            "answer": "−3 < x ≤ 2",
+            "explanation": "Subtract 4 from all three parts. Divide by 2 to get −3 < x ≤ 2."
+          },
+          "skill": 201
+        },
+        "Track the included output endpoint": {
+          "earlierLesson": "Integrated Math 2, Lesson 8.1",
+          "step": {
+            "prompt": "A line segment runs from an open circle at (1, 5) to a filled circle at (3, −2). What is its range?",
+            "choices": ["(1, 3]", "[−2, 5)", "(−2, 5]"],
+            "answer": "[−2, 5)",
+            "explanation": "Read the y-coordinates. The segment includes −2 and excludes 5."
+          },
+          "skill": 636
+        },
+        "Find the excluded input in the transformed denominator": {
+          "earlierLesson": "Integrated Math 3, Lesson 7.1",
+          "step": {
+            "prompt": "Which input must you exclude from the domain of 5/(2x + 8)?",
+            "choices": ["4", "−8", "−4"],
+            "answer": "−4",
+            "explanation": "Set 2x + 8 equal to zero. Divide −8 by 2 to get −4."
+          },
+          "skill": 992
+        },
+        "Evaluate the line of fit at the given time": {
+          "earlierLesson": "Integrated Math 1, Lesson 5.3",
+          "step": {
+            "prompt": "A line of fit predicts height in centimeters as H(t) = 6 + 2t. What is the predicted height after 5 weeks?",
+            "choices": ["10 cm", "16 cm", "40 cm"],
+            "answer": "16 cm",
+            "explanation": "Use 5 for t. The height is 6 + 2 × 5 = 16 cm."
+          },
+          "skill": 130
+        },
+        "Compare the input with the observed interval": {
+          "earlierLesson": "Integrated Math 3, Lesson 6.4",
+          "step": {
+            "prompt": "A model uses observations at ages 4, 7 and 11. Which age requires interpolation?",
+            "choices": ["2", "12", "8"],
+            "answer": "8",
+            "explanation": "Only 8 is between the first and last observed ages."
+          },
+          "skill": 888
+        },
+        "Check the operating limits of a model": {
+          "earlierLesson": "Integrated Math 1, Lesson 5.5",
+          "step": {
+            "prompt": "A fitted line describes a freezer while it runs from minute 2 through minute 9. Which time is outside its operating interval?",
+            "choices": ["Minute 3", "Minute 11", "Minute 6"],
+            "answer": "Minute 11",
+            "explanation": "The freezer stops at minute 9. A model that assumes it is running cannot justify a prediction at minute 11."
+          },
+          "skill": 145
+        },
+        "Calculate a rate from a table": {
+          "earlierLesson": "Integrated Math 1, Lesson 4.2",
+          "step": {
+            "prompt": "The inputs are 2 and 6. The outputs are 8 and 20. What is the average rate of change?",
+            "choices": ["12", "3", "4"],
+            "answer": "3",
+            "explanation": "Divide the output change of 12 by the input change of 4 to get 3."
+          },
+          "skill": 50
+        },
+        "Find equal input steps before using differences": {
+          "earlierLesson": "AP Precalculus, Topic 1.3",
+          "step": {
+            "prompt": "At inputs 0, 2 and 6, a function has outputs 11, 17 and 29 in order. Can a line pass through all three points?",
+            "choices": [
+              "No. The output changes differ.",
+              "Yes. Both slopes are 3.",
+              "Yes. Both slopes are 6."
+            ],
+            "answer": "Yes. Both slopes are 3.",
+            "explanation": "The slopes are (17 − 11)/(2 − 0) = 3 and (29 − 17)/(6 − 2) = 3. Equal slopes place the three points on one line."
+          },
+          "skill": 864
+        },
+        "Choose the degree from successive differences": {
+          "earlierLesson": "AP Precalculus, Topic 1.3",
+          "step": {
+            "prompt": "Inputs 2, 4, 6 and 8 give outputs 13, 9, 5 and 1. Which model has the least degree?",
+            "choices": ["Quadratic", "Linear", "Cubic"],
+            "answer": "Linear",
+            "explanation": "Each input step is 2. Each output change is −4, so the rate stays at −2. A line fits."
+          },
+          "skill": 864
+        },
+        "Subtract the prediction from the observation": {
+          "earlierLesson": "Integrated Math 1, Lesson 5.5",
+          "step": {
+            "prompt": "A model predicts 25 visitors. The observed count is 22. What is the signed residual?",
+            "choices": ["−3", "3", "22"],
+            "answer": "−3",
+            "explanation": "The residual is the observation minus the prediction. Here 22 − 25 = −3. The model predicted too many visitors."
+          },
+          "skill": 141
+        },
+        "Fit a line to paired data": {
+          "earlierLesson": "Integrated Math 1, Lesson 5.5",
+          "step": {
+            "prompt": "Use linear regression for inputs 0, 1, 2 and outputs 3, 3, 9. Which line fits by least squares?",
+            "choices": ["y = 3x + 3", "y = 3x + 2", "y = 2x + 3"],
+            "answer": "y = 3x + 2",
+            "explanation": "Enter the inputs first and outputs second. The slope is 3. The line must pass through the means (1, 5), so the intercept is 2."
+          },
+          "skill": 149
+        },
+        "Compare a prediction input with the data interval": {
+          "earlierLesson": "AP Precalculus, Topic 1.13",
+          "step": {
+            "prompt": "You measured percentages between weeks 4 and 12. What kind of estimate is a prediction of 60% at week 14?",
+            "choices": ["Interpolation", "Extrapolation", "Impossible percentage"],
+            "answer": "Extrapolation",
+            "explanation": "The input 14 exceeds 12. A percentage within bounds can still come from extrapolation."
+          },
+          "skill": 888
+        },
+        "Build a total from a starting amount and a rate": {
+          "earlierLesson": "Integrated Math 1, Lesson 5.1",
+          "step": {
+            "prompt": "A tank contains 30 grams of salt. Each liter you add brings 4 grams. How many grams are present after you add x liters?",
+            "choices": ["30x + 4", "30 + 4x", "(30 + 4)x"],
+            "answer": "30 + 4x",
+            "explanation": "At x = 0 the mass is 30 grams. Multiply 4 grams per liter by x liters and add the initial mass."
+          },
+          "skill": 101
+        },
+        "Check the domain against a capacity limit": {
+          "earlierLesson": "Integrated Math 2, Lesson 8.1",
+          "step": {
+            "prompt": "A 12-liter tank holds 5 liters. You may add x liters without spilling. Which domain applies?",
+            "choices": ["0 ≤ x ≤ 12", "0 ≤ x ≤ 7", "5 ≤ x ≤ 12"],
+            "answer": "0 ≤ x ≤ 7",
+            "explanation": "The available space is 12 − 5 = 7 liters. The added amount can start at zero."
+          },
+          "skill": 638
+        },
+        "Solve a rational equation and check its denominator": {
+          "earlierLesson": "Integrated Math 3, Lesson 7.6",
+          "step": {
+            "prompt": "Solve 18/(x + 2) = 3. Which value is allowed?",
+            "choices": ["6", "−2", "4"],
+            "answer": "4",
+            "explanation": "Exclude −2. Multiply by x + 2 to get 18 = 3x + 6. The solution 4 gives a denominator of 6."
+          },
+          "skill": 822
+        },
         "Divide the leading terms at each step": {
           "earlierLesson": "Integrated Math 3, Lesson 2.4",
           "step": {
@@ -85022,6 +85309,7 @@
           return;
         }
         const results = document.createDocumentFragment();
+        const currentChecks = new Map();
         for (const [id, attempts] of bySkill) {
           const sorted = [...attempts.values()].sort((a, b) => a.n - b.n);
           if (sorted.some((item, i) => i && item.time < sorted[i - 1].time)) {
@@ -85080,6 +85368,10 @@
               const { earlierLesson, skill, step } = db.apOperations[title];
               const check = document.createElement("section");
               check.dataset.operation = title;
+              const previous = attempts.get(last.n - 1);
+              const repeated = previous?.missed.some((part) => task.parts[part] === title);
+              if (!currentChecks.has(title)) currentChecks.set(title, []);
+              currentChecks.get(title).push({ id, check, previous: repeated ? previous.n : null });
               const numbers = Object.keys(task.parts).flatMap((part, i) =>
                 task.parts[part] === title && last.missed.includes(part) ? [i + 1] : [],
               );
@@ -85117,6 +85409,22 @@
           }
           article.insertAdjacentHTML("beforeend", "<dl>" + apWrittenCheck(target) + "</dl>");
           results.append(article);
+        }
+        for (const group of currentChecks.values()) {
+          for (const { id, check, previous } of group) {
+            if (!previous && group.length === 1) continue;
+            const matches = group
+              .filter((item) => item.id !== id)
+              .map((item) => "skill " + item.id + " (" + db.apPractice[item.id].title + ")");
+            if (previous) matches.unshift("attempt " + previous);
+            const note = document.createElement("p");
+            note.dataset.repeat = "";
+            note.textContent =
+              "Compare the same step in " +
+              matches.join(" and ") +
+              ". Ask the student to try it on a new problem.";
+            check.querySelector("h5").after(note);
+          }
         }
         $("#review-key").readOnly = true;
         message.textContent =

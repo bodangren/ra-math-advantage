@@ -3598,7 +3598,7 @@ test("keep a gap out of dated rows and clear exported work when dates change", a
 });
 
 test("match AP written checks to the actual high school skill and AP placement", async (t) => {
-  const checks = ["change", "rates", "polynomials", "tangent", "rational"].flatMap((file) =>
+  const checks = ["change", "rates", "polynomials", "tangent", "rational", "transformations", "selection", "modeling"].flatMap((file) =>
     Object.entries(
       JSON.parse(
         readFileSync(
@@ -3608,7 +3608,7 @@ test("match AP written checks to the actual high school skill and AP placement",
       ),
     ),
   );
-  assert.equal(checks.length, 29);
+  assert.equal(checks.length, 36);
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 390, height: 820 } });
@@ -3636,7 +3636,7 @@ test("match AP written checks to the actual high school skill and AP placement",
     assert.ok(!text.includes(item.entry.solution));
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
-  assert.deepEqual(shared.sort(), [640, 760, 767, 818, 867, 868, 879, 880, 881]);
+  assert.deepEqual(shared.sort(), [640, 760, 767, 818, 821, 867, 868, 879, 880, 881, 888]);
   for (const row of [869, 871, 873, 875]) {
     await page.fill("#search", String(row));
     assert.equal(await links.count(), 0);
@@ -3862,6 +3862,61 @@ test("offer checkpoint confirmation after help or a correct answer without expor
   }
 });
 
+test("connect current AP misses only when the same earlier operation needs a check", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  const panel = page.locator("#transfer-review");
+  await panel.locator("summary").click();
+  await page.fill("#transfer-earlier", "2026-12-01");
+  await page.fill("#transfer-current", "2026-12-15");
+  const report = page.locator("#transfer-list");
+  const run = async (...rows) => {
+    await page.fill("#transfer-evidence", rows.join("\n"));
+    await panel.locator('button[type="submit"]').click();
+    assert.ok(await report.locator("article").count(), await page.innerText("#transfer-message"));
+  };
+  const row = (id, n, day, errors) => {
+    const max = id === 890 ? 5 : id === 888 ? 3 : 4;
+    return ["APPC", "transfer.v1", "2026-12-" + day + "T12:00:00.000Z", id, n,
+      max - errors.length, max, errors.join(",") || "-"].join("\t");
+  };
+  const line = row(888, 1, "02", ["prediction"]);
+  const table = row(889, 1, "03", ["residual"]);
+  const model = row(890, 1, "04", ["prediction", "residual"]);
+  const again = row(890, 2, "05", ["residual"]);
+  const note = (id) => report.locator('[data-practice-row="' + id + '"] [data-repeat]');
+  await run(model, table, line, model);
+  assert.equal(await note(890).count(), 2);
+  assert.match(await note(890).first().innerText(), /skill 888/i);
+  assert.match(await note(890).last().innerText(), /skill 889/i);
+  assert.match(await note(889).innerText(), /skill 890/i);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await run(again, table, line, model);
+  assert.equal(await note(888).count(), 0);
+  assert.match(await note(890).innerText(), /attempt 1.*skill 889/is);
+  await run(model, again, row(890, 3, "06", []), table);
+  assert.equal(await report.locator("[data-repeat]").count(), 0);
+  for (const other of [
+    table, row(890, 1, "01", ["residual"]), row(890, 1, "16", ["residual"]),
+    row(890, 1, "04", ["reliability"]), row(889, 3, "05", ["residual"]),
+  ]) {
+    await run(table, other);
+    assert.equal(await report.locator("[data-repeat]").count(), 0);
+  }
+  await run(table, model, row(890, 3, "16", []));
+  assert.equal(await report.locator("[data-repeat]").count(), 0);
+  // Two wrong parts on a single attempt can point to the same earlier check.
+  await run(row(821, 1, "02", ["constant", "inverse"]));
+  assert.equal(await report.locator("[data-repeat]").count(), 0);
+  await run(row(821, 1, "02", ["constant"]), row(821, 2, "03", ["inverse"]));
+  assert.match(await note(821).innerText(), /attempt 1/i);
+  assert.equal(await page.inputValue("#standard-results"), "");
+  assert.equal(await page.inputValue("#appc-evidence"), "");
+});
+
 test("AP practice history separates the latest missed operations from written work and credit", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
@@ -3936,15 +3991,15 @@ test("AP practice history separates the latest missed operations from written wo
     assert.equal(await list.innerText(),"");
   }
   const tasks = await page.evaluate(() => db.apPractice);
-  assert.equal(Object.keys(tasks).length,29);
+  assert.equal(Object.keys(tasks).length,36);
   const all = Object.entries(tasks).map(([id,task]) => {
     const ids = Object.keys(task.parts);
     return row(current,id,1,0,ids.length,ids.join(","));
   });
   await run(...all);
-  assert.equal(await list.locator("article").count(),29);
-  assert.equal(await list.locator("[data-operation]").count(),85);
-  assert.equal(await list.locator("[data-ap-written]").count(),29);
+  assert.equal(await list.locator("article").count(),36);
+  assert.equal(await list.locator("[data-operation]").count(),109);
+  assert.equal(await list.locator("[data-ap-written]").count(),36);
   assert.equal(await list.locator(".key:visible").count(),0);
   const operations = await page.evaluate(() => db.apOperations);
   for (const [id, task] of Object.entries(tasks)) {

@@ -1,0 +1,42 @@
+{
+  "math.us-hs.skill.distinguish-interpolation-from-extrapolation": {
+    "title": "Check a prediction against the observed interval",
+    "lesson": "Topic 1.13",
+    "row": 888,
+    "criteria": "Require the observed input interval and a classification of each prediction. Check the operating limits separately. Ask why an estimate inside the interval can still be inaccurate.",
+    "check": "Ask whether hour 3 lies within a study that ran from hour 5 to hour 10. It comes before the first observation. A prediction at hour 3 is extrapolation.",
+    "help": "Use Integrated Math 3, Lesson 6.4. Mark the observation times on a number line. Mark the interval in which the model assumptions hold on a second line.",
+    "entry": {
+      "prompt": "A team measured plant height at weeks 3, 6 and 9. A line of fit gives H(t) = 5 + 2t centimeters. The team changed the light schedule after week 10. Predict the heights at weeks 1, 7 and 12. Classify each prediction. Explain which assumption the change affects.",
+      "solution": "The observations span [3, 9]. The formula gives 7 cm at week 1, 19 cm at week 7 and 29 cm at week 12. Weeks 1 and 12 require extrapolation. Week 7 requires interpolation. The model assumes the same growth rate. A new light schedule can change that rate. Check week 12 with new data. An estimate at week 7 can also have error."
+    },
+    "return": {
+      "prompt": "A pump removes water at a steady rate until a tank is empty. Measurements at minutes 2, 4 and 6 give a model V(t) = 60 − 5t liters. Compare the formula values at minutes 5, 9 and 15. Classify each estimate. State the model domain from the start of pumping. Reject any impossible value.",
+      "solution": "The observed interval is [2, 6]. At minute 5 the estimate is 35 liters by interpolation. At minutes 9 and 15 the estimates are 15 and −15 liters by extrapolation. The tank reaches zero at minute 12. Use [0, 12] if the rate stays constant. The estimate at minute 9 is possible. Reject the negative volume at minute 15."
+    },
+    "confirmation": {
+      "prompt": "A bakery recorded sales at prices of 2, 4 and 6 dollars. The model S(p) = 120 − 10p predicts daily sales. Solve for the prices that give sales of 90 and 50 items. Classify both estimates by the price interval. Give a reason to check the model even for a price inside that interval.",
+      "solution": "Solving 120 − 10p = 90 gives p = 3. This price lies inside [2, 6], so it requires interpolation. Solving 120 − 10p = 50 gives p = 7. This price requires extrapolation. The model assumes similar demand at each price. A holiday or a change in supply can affect sales even at 3 dollars."
+    }
+  },
+  "math.us-hs.skill.select-function-models-using-successive-differences": {
+    "title": "Use differences to choose a model",
+    "lesson": "Topic 1.13",
+    "row": 889,
+    "criteria": "Check the input steps before the output differences. Require evidence for the model choice. Check the sign and size of each requested residual. Ask when the assumed pattern could change.",
+    "check": "At times 1, 3 and 7 the outputs are 4, 10 and 22. Ask why a line fits. Both rates are 3 even though the changes are 6 and 12.",
+    "help": "Use Topic 1.3 to compare changes over equal input steps. Divide by each interval width when the steps differ. Use Integrated Math 1, Lesson 5.5 to check the signed residual.",
+    "entry": {
+      "prompt": "A cart travels 1, 5, 17, 37 and 65 meters at times 0, 2, 4, 6 and 8 seconds. Use differences to choose the polynomial of least degree and give a rule. A second model predicts 39 meters at 6 seconds. Calculate and interpret its residual. State an assumption for the next two seconds.",
+      "solution": "The step is 2 seconds. The changes are 4, 12, 20 and 28 meters. All second differences are 8, so a quadratic fits. The rule d(t) = 1 + t² gives each observation. The residual is 37 − 39 = −2 meters. The second model overestimates by 2 meters. A prediction at 10 seconds assumes the acceleration stays constant."
+    },
+    "return": {
+      "prompt": "A pump starts at minute zero and changes speed at minute 4. At minutes 0, 1, 4, 6 and 9 the tank holds 8, 11, 20, 24 and 30 liters. Compare the rates. Give a continuous piecewise model on disjoint intervals. Estimate the volume at minute 7. State an assumption.",
+      "solution": "The input steps are 1, 3, 2 and 3. Divide changes of 3, 9, 4 and 6 liters by those widths. The rates are 3, 3, 2 and 2 liters per minute. Use 8 + 3t for 0 ≤ t ≤ 4 and 20 + 2(t − 4) for 4 < t ≤ 9. Both rules give 20 at the change. The estimate at minute 7 is 26 liters. Assume a constant net rate in each interval."
+    },
+    "confirmation": {
+      "prompt": "An open box has a square base of side x centimeters. For x equal to 1, 2, 3, 4 and 5, the volumes are 2, 16, 54, 128 and 250 cubic centimeters. Choose the polynomial of least degree using differences. Give a rule. Explain how the height must vary for this rule to hold. A separate model predicts 120 at x = 4. Find its signed residual.",
+      "solution": "The inputs have step 1. First differences are 14, 38, 74 and 122. Second differences are 24, 36 and 48. Both third differences are 12. The cubic V(x) = 2x³ fits all observations. For x > 0, divide by the base area x² to get height 2x. The other model underestimates by 128 − 120 = 8 cubic centimeters."
+    }
+  }
+}

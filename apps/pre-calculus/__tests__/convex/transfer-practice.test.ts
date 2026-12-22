@@ -14,7 +14,7 @@ import { topic11Db } from "./topic11Db";
 
 function setup() {
   const { ctx, rows } = topic11Db();
-  for (let i = 2; i <= 11; i++) {
+  for (let i = 2; i <= 14; i++) {
     if (i === 8) continue;
     rows.lessons!.push({ _id: "lesson" + i, unitNumber: 1, orderIndex: i });
     rows.lesson_versions!.push({
@@ -50,7 +50,7 @@ function setup() {
 it("provisions a separate family per exact dashboard skill and grades all forms on the server", async () => {
   const { rows, seed, run, read, submit, history } = setup();
   expect(await read(856)).toBeNull();
-  expect(await seed()).toBe(29);
+  expect(await seed()).toBe(36);
   expect(await seed()).toBe(0);
   const ids = new Set<string>();
   const covered = new Set<string>();
@@ -127,15 +127,18 @@ it("provisions a separate family per exact dashboard skill and grades all forms 
   expect(rows.srs_cards).toEqual([]);
 });
 
-const rationalTopics = [
+const laterTopics = [
   [7, [878]],
   [8, [879, 880]],
   [9, [881, 882]],
   [10, [818, 883]],
   [11, [767, 884, 885]],
+  [12, [886, 887]],
+  [13, [888, 889]],
+  [14, [821, 890, 962]],
 ] as const;
 
-it.each(rationalTopics)(
+it.each(laterTopics)(
   "opens Topic 1.%i directly and records separate attempts without credit",
   async (topic, expected) => {
     const { rows, run, seed, read, submit, history } = setup();
@@ -279,7 +282,7 @@ it("uses each stored wrong answer for the same step on save, replay, reload and 
     760,
     874,
     919,
-    ...rationalTopics.flatMap(([, ids]) => ids),
+    ...laterTopics.flatMap(([, ids]) => ids),
   ]) {
     const { seed, rows, submit, run, read } = setup();
     await seed();
@@ -309,7 +312,7 @@ it("uses each stored wrong answer for the same step on save, replay, reload and 
     expect(rows.learning_evidence).toEqual([]);
     expect(rows.srs_cards).toEqual([]);
   }
-  expect(count).toBe(119);
+  expect(count).toBe(147);
 });
 
 it("clears earlier help after success without changing the original multi-part review", async () => {

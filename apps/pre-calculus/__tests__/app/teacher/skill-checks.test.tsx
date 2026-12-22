@@ -7,6 +7,9 @@ import rates from "@/curriculum/skill-checks/rates.json";
 import polynomials from "@/curriculum/skill-checks/polynomials.json";
 import tangent from "@/curriculum/skill-checks/tangent.json";
 import rational from "@/curriculum/skill-checks/rational.json";
+import transformations from "@/curriculum/skill-checks/transformations.json";
+import selection from "@/curriculum/skill-checks/selection.json";
+import modeling from "@/curriculum/skill-checks/modeling.json";
 import items from "@/curriculum/assessment-forms.json";
 
 const auth = vi.hoisted(() => vi.fn());
@@ -60,15 +63,34 @@ it("lists each skill once and keeps the questions out of the schedule", async ()
   render(await page());
   const list = within(screen.getByRole("region", { name: "Written skill checks" }));
   const links = list.getAllByRole("link");
-  expect(links).toHaveLength(29);
+  expect(links).toHaveLength(36);
   const topics = links.map((link) => link.textContent?.split(" · ")[0]);
   expect([...new Set(topics)]).toEqual([
-    ...Array.from({ length: 11 }, (_, i) => "Topic 1." + (i + 1)),
+    ...Array.from({ length: 14 }, (_, i) => "Topic 1." + (i + 1)),
     "Topic 3.8",
   ]);
   expect(screen.getAllByRole("link", { name: /Retake for Block/ })).toHaveLength(17);
   expect(list.getByText(/do not change grades or placement/)).toBeVisible();
-  for (const row of [...rows, 878, 879, 880, 881, 882, 818, 883, 767, 884, 885])
+  for (const row of [
+    ...rows,
+    878,
+    879,
+    880,
+    881,
+    882,
+    818,
+    883,
+    767,
+    884,
+    885,
+    886,
+    887,
+    888,
+    889,
+    821,
+    890,
+    962,
+  ])
     expect(
       list.getByRole("link", { name: new RegExp("Skill row " + row + "\\b") }),
     ).toHaveAttribute("href", "/teacher/assessments?standard=" + row);
@@ -90,12 +112,28 @@ it.each(nodes.map((node, i) => [node, rows[i]] as const))(
   },
 );
 
-const tasks = { ...change, ...rates, ...polynomials, ...tangent, ...rational };
+const tasks = {
+  ...change,
+  ...rates,
+  ...polynomials,
+  ...tangent,
+  ...rational,
+  ...transformations,
+  ...selection,
+  ...modeling,
+};
 const stages = ["entry", "return", "confirmation"] as const;
 
 it("covers all dashboard nodes with separate tasks and leaves the test questions private", async () => {
   expect(Object.keys(tasks).sort()).toEqual(
-    [...nodes, ...Object.keys(tangent), ...Object.keys(rational)].sort(),
+    [
+      ...nodes,
+      ...Object.keys(tangent),
+      ...Object.keys(rational),
+      ...Object.keys(transformations),
+      ...Object.keys(selection),
+      ...Object.keys(modeling),
+    ].sort(),
   );
   const prompts = new Set(
     Object.values(items).flatMap(({ initial, retake }) => [initial.prompt, retake.prompt]),
