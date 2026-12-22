@@ -545,14 +545,6 @@ export async function getTeacherGradebookDataHandler(
       phaseType: phase.phaseType,
     }));
 
-  const rawPrimaryStandards = (await ctx.db.query("lesson_standards").collect())
-    .filter((standard) => standard.isPrimary && lessonVersionIds.has(standard.lessonVersionId))
-    .map((standard) => ({
-      lessonVersionId: standard.lessonVersionId,
-      standardId: standard.standardId,
-      isPrimary: standard.isPrimary,
-    }));
-
   const students = await listOrganizationStudents(ctx, teacher.organizationId);
   const rawStudents = students.map((student) => ({
     id: student._id,
@@ -560,21 +552,7 @@ export async function getTeacherGradebookDataHandler(
     displayName: student.displayName ?? null,
   }));
 
-  if (students.length === 0) {
-    return assembleGradebookRows(
-      [],
-      rawLessons,
-      rawLessonVersions,
-      rawPhaseVersions,
-      rawPrimaryStandards,
-      [],
-      [],
-    );
-  }
-
   const phaseTypes = new Map(rawPhaseVersions.map((phase) => [phase.id, phase.phaseType]));
-  const standardIds = new Set(rawPrimaryStandards.map((standard) => standard.standardId));
-
   const progressRows = (
     await Promise.all(
       students.map((student) =>
@@ -599,32 +577,15 @@ export async function getTeacherGradebookDataHandler(
       status: row.status,
     }));
 
-  const competencyRows = (
-    await Promise.all(
-      students.map((student) =>
-        ctx.db
-          .query("student_competency")
-          .withIndex("by_student", (q) => q.eq("studentId", student._id))
-          .collect(),
-      ),
-    )
-  )
-    .flat()
-    .filter((row) => standardIds.has(row.standardId))
-    .map((row) => ({
-      studentId: row.studentId,
-      standardId: row.standardId,
-      masteryLevel: row.masteryLevel,
-    }));
-
+  // One standard can span several lessons. Only phase records establish lesson progress.
   return assembleGradebookRows(
     rawStudents,
     rawLessons,
     rawLessonVersions,
     rawPhaseVersions,
-    rawPrimaryStandards,
+    [],
     progressRows,
-    competencyRows,
+    [],
   );
 }
 

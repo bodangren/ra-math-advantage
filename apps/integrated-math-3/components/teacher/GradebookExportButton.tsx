@@ -20,7 +20,10 @@ interface GradebookExportButtonProps {
  */
 export function GradebookExportButton({ rows, lessons }: GradebookExportButtonProps) {
   const handleExport = useCallback(() => {
-    const csv = buildGradebookCsv(rows, lessons);
+    const csv = buildGradebookCsv(rows, lessons, {
+      includeMasteryLevel: false,
+      includeColorCoding: true,
+    });
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");

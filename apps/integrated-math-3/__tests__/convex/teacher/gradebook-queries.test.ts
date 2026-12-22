@@ -449,7 +449,7 @@ describe("getTeacherGradebookDataHandler", () => {
     expect(result).toEqual({ rows: [], lessons: [] });
   });
 
-  it("returns gradebook with per-lesson status and mastery badges", async () => {
+  it("keeps the same standard score out of a completed and an untouched lesson", async () => {
     const mockDb = createMockDb({
       profiles: [teacherProfile, studentProfile],
       lessons: [
@@ -462,6 +462,7 @@ describe("getTeacherGradebookDataHandler", () => {
           createdAt: 1,
           updatedAt: 1,
         },
+        { _id: "lesson2", unitNumber: 1, orderIndex: 2, title: "Lesson 2", slug: "l2" },
       ],
       lesson_versions: [
         {
@@ -471,6 +472,7 @@ describe("getTeacherGradebookDataHandler", () => {
           status: "published",
           createdAt: 1,
         },
+        { _id: "version2", lessonId: "lesson2", version: 1, status: "published" },
       ],
       phase_versions: [
         {
@@ -480,6 +482,7 @@ describe("getTeacherGradebookDataHandler", () => {
           phaseType: "learn",
           createdAt: 1,
         },
+        { _id: "phase2", lessonVersionId: "version2", phaseNumber: 1, phaseType: "learn" },
       ],
       lesson_standards: [
         {
@@ -489,6 +492,7 @@ describe("getTeacherGradebookDataHandler", () => {
           isPrimary: true,
           createdAt: 1,
         },
+        { _id: "ls2", lessonVersionId: "version2", standardId: mockStandardId, isPrimary: true },
       ],
       competency_standards: [
         {
@@ -528,12 +532,17 @@ describe("getTeacherGradebookDataHandler", () => {
     });
 
     expect(result).not.toBeNull();
-    expect(result?.lessons).toHaveLength(1);
+    expect(result?.lessons).toHaveLength(2);
     expect(result?.rows).toHaveLength(1);
 
     const cell = result?.rows[0].cells[0];
     expect(cell?.completionStatus).toBe("completed");
-    expect(cell?.masteryLevel).toBe(92);
+    expect(cell?.masteryLevel).toBeNull();
+    expect(result?.rows[0].cells[1]).toMatchObject({
+      completionStatus: "not_started",
+      masteryLevel: null,
+      color: "gray",
+    });
     expect(cell?.color).toBe("green");
   });
 

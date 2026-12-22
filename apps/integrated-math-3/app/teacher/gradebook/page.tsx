@@ -9,14 +9,18 @@ import {
 import { GradebookExportButton } from "@/components/teacher/GradebookExportButton";
 
 const UNIT_COUNT = 9;
+const phaseStatus = {
+  completed: "Completed",
+  in_progress: "In Progress",
+  not_started: "Not Started",
+};
 
 interface PageProps {
   searchParams: Promise<{ unit?: string }>;
 }
 
 /**
- * Renders the teacher gradebook page, displaying per-lesson completion and
- * performance data for all students in a given unit.
+ * Shows phase progress for each lesson in the selected unit.
  *
  * @returns {JSX.Element} The rendered GradebookPage JSX.
  */
@@ -36,9 +40,15 @@ export default async function GradebookPage({ searchParams }: PageProps) {
 
   return (
     <div className="max-w-6xl mx-auto space-y-8 py-8" data-testid="teacher-gradebook">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="space-y-1">
           <h1 className="text-3xl font-display font-bold text-foreground">Gradebook</h1>
+          <p className="text-sm text-muted-foreground">
+            The table shows phase progress. Select a status to review answers and scores.
+          </p>
+          <Link href="/teacher/competency" className="text-sm text-primary underline">
+            View scores by standard
+          </Link>
         </div>
         <GradebookExportButton rows={rows} lessons={lessons} />
       </div>
@@ -108,12 +118,12 @@ export default async function GradebookPage({ searchParams }: PageProps) {
                     >
                       <Link
                         href={`/teacher/students?${new URLSearchParams({ id: row.studentId, reviewLesson: cell.lesson.lessonId })}#lesson-responses`}
-                        aria-label={`Review ${cell.lesson.lessonTitle} for ${row.displayName}, ${cell.masteryLevel === null ? "no score" : `${cell.masteryLevel}%`}`}
-                        className="block hover:opacity-80 transition-opacity"
-                        title={`${cell.lesson.lessonTitle} - ${cell.completionStatus}`}
+                        aria-label={`Review ${cell.lesson.lessonTitle} for ${row.displayName}, ${phaseStatus[cell.completionStatus]}`}
+                        className="flex min-h-11 items-center justify-center hover:underline"
+                        title={`${cell.lesson.lessonTitle} - ${phaseStatus[cell.completionStatus]}`}
                         data-testid="teacher-gradebook-cell"
                       >
-                        {cell.masteryLevel !== null ? `${cell.masteryLevel}%` : "—"}
+                        {phaseStatus[cell.completionStatus]}
                       </Link>
                     </td>
                   ))}
@@ -124,7 +134,7 @@ export default async function GradebookPage({ searchParams }: PageProps) {
         </table>
       </div>
 
-      <div className="flex items-center gap-4 text-xs text-muted-foreground pt-2">
+      <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground pt-2">
         <span className="flex items-center gap-1.5">
           <span className="w-3 h-3 rounded bg-green-100 inline-block" />
           Completed
@@ -132,10 +142,6 @@ export default async function GradebookPage({ searchParams }: PageProps) {
         <span className="flex items-center gap-1.5">
           <span className="w-3 h-3 rounded bg-yellow-100 inline-block" />
           In Progress
-        </span>
-        <span className="flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded bg-red-100 inline-block" />
-          Needs Attention
         </span>
         <span className="flex items-center gap-1.5">
           <span className="w-3 h-3 rounded bg-muted/30 inline-block" />

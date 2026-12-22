@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 
 const mockClaims = {
   sub: "p1",
@@ -236,7 +236,7 @@ describe("GradebookPage", () => {
     expect(screen.getByText("Unit Test")).toBeInTheDocument();
   });
 
-  it("opens the selected student's lesson responses for each score and empty cell", async () => {
+  it("opens the selected student's lesson responses for each phase status", async () => {
     const { fetchInternalQuery } = await import("@/lib/convex/server");
     const data = createMockGradebookData();
     vi.mocked(fetchInternalQuery).mockResolvedValue(data);
@@ -245,9 +245,11 @@ describe("GradebookPage", () => {
     render(await GradebookPage({ searchParams: Promise.resolve({ unit: "5" }) }));
 
     const links = screen.getAllByTestId("teacher-gradebook-cell");
-    expect(links[0]).toHaveAccessibleName("Review Intro to Quadratics for Alice Johnson, 95%");
+    expect(links[0]).toHaveAccessibleName(
+      "Review Intro to Quadratics for Alice Johnson, Completed",
+    );
     expect(links[2]).toHaveAccessibleName(
-      "Review Factoring Quadratics for Alice Johnson, no score",
+      "Review Factoring Quadratics for Alice Johnson, Not Started",
     );
     expect(links.map((link) => link.getAttribute("href"))).toEqual(
       data.rows.flatMap((row) =>
@@ -259,31 +261,52 @@ describe("GradebookPage", () => {
     );
   });
 
-  it("renders mastery percentages in cells", async () => {
+  it("shows progress and links to separate scores by standard", async () => {
     const { fetchInternalQuery } = await import("@/lib/convex/server");
-    const data = createMockGradebookData();
-    vi.mocked(fetchInternalQuery).mockResolvedValue(data);
-
+    vi.mocked(fetchInternalQuery).mockResolvedValue(createMockGradebookData());
     const { default: GradebookPage } = await import("@/app/teacher/gradebook/page");
-    const jsx = await GradebookPage({ searchParams: Promise.resolve({ unit: "1" }) });
-    render(jsx);
-
-    expect(screen.getByText("95%")).toBeInTheDocument();
-    expect(screen.getByText("70%")).toBeInTheDocument();
-    expect(screen.getByText("80%")).toBeInTheDocument();
+    render(await GradebookPage({ searchParams: Promise.resolve({ unit: "1" }) }));
+    const links = screen.getAllByTestId("teacher-gradebook-cell");
+    expect(links[0]).toHaveTextContent("Completed");
+    expect(links[1]).toHaveTextContent("In Progress");
+    expect(links[4]).toHaveTextContent("Not Started");
+    expect(screen.queryByText(/\d+%/)).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "View scores by standard" })).toHaveAttribute(
+      "href",
+      "/teacher/competency",
+    );
   });
 
-  it("renders dash for not_started cells without mastery", async () => {
+  it("exports phase status for each lesson without copying a standard score", async () => {
     const { fetchInternalQuery } = await import("@/lib/convex/server");
-    const data = createMockGradebookData();
-    vi.mocked(fetchInternalQuery).mockResolvedValue(data);
-
+    vi.mocked(fetchInternalQuery).mockResolvedValue(createMockGradebookData());
     const { default: GradebookPage } = await import("@/app/teacher/gradebook/page");
-    const jsx = await GradebookPage({ searchParams: Promise.resolve({ unit: "1" }) });
-    render(jsx);
-
-    const dashElements = screen.getAllByText("—");
-    expect(dashElements.length).toBeGreaterThan(0);
+    render(await GradebookPage({ searchParams: Promise.resolve({ unit: "1" }) }));
+    const download = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+    const create = vi.fn((_blob: Blob) => "blob:gradebook");
+    vi.stubGlobal(
+      "URL",
+      class extends URL {
+        static createObjectURL = create;
+        static revokeObjectURL = vi.fn();
+      },
+    );
+    try {
+      fireEvent.click(screen.getByRole("button", { name: /export csv/i }));
+      const reader = new FileReader();
+      const contents = new Promise<string>((resolve, reject) => {
+        reader.onload = () => resolve(String(reader.result));
+        reader.onerror = () => reject(reader.error);
+      });
+      reader.readAsText(create.mock.calls[0]![0]);
+      const [head, row] = (await contents).split("\n");
+      expect(head).toContain("Intro to Quadratics (Status)");
+      expect(row).toContain("Alice Johnson,alice,Completed,In Progress,Not Started");
+      expect(row).not.toContain("95");
+    } finally {
+      download.mockRestore();
+      vi.unstubAllGlobals();
+    }
   });
 
   it("renders color-coded cells using cellBgClass", async () => {
