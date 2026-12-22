@@ -80201,7 +80201,7 @@
       };
       component.onchange = draw;
       bindWorksheetControls(key);
-      selectTarget();
+      selectTarget(start && location.hash === "#entry-" + start ? "entry" : undefined);
     }
 
     const codeOf = (s) => s.toUpperCase().replace(/^HS(?=[A-Z]-)/, "");
@@ -80407,10 +80407,20 @@
         else attempt.links.set(code, scope);
       }
       if (!attempts.size) throw Error("Paste at least one IM3 evidence row.");
-      return {
-        attempts: [...attempts.values()].sort((a, b) => a.time - b.time || a.ordinal - b.ordinal),
-        duplicates,
-      };
+      const ordered = [...attempts.values()].sort(
+        (a, b) => a.time - b.time || a.ordinal - b.ordinal,
+      );
+      const previous = new Map();
+      for (const { task, ordinal } of ordered) {
+        if (Number(ordinal) < previous.get(task))
+          throw Error(
+            "Conflicting attempt dates for IM3 " +
+              task +
+              ". Check the student and submission times.",
+          );
+        previous.set(task, Number(ordinal));
+      }
+      return { attempts: ordered, duplicates };
     }
 
     function checkpointReviewPanel(expectedCourse) {
@@ -81320,6 +81330,7 @@
           const task = db.apPractice[id];
           const target = db.skills[Number(id) - 1];
           const last = work.at(-1);
+          const uncertain = sorted[work.length]?.n > last.n + 1;
           const article = document.createElement("article");
           article.className = "panel";
           article.dataset.practiceRow = id;
@@ -81333,9 +81344,11 @@
             esc(target.Skill) +
             "</a></p>" +
             sharedLink(id) +
-            (last.n > work.length
-              ? "<p>Missing attempts. Check earlier pages before you compare results.</p>"
-              : "") +
+            (uncertain
+              ? "<p>Missing attempt. Check the dates to confirm the last attempt before you select practice.</p>"
+              : last.n > work.length
+                ? "<p>Missing attempts. Check earlier pages before you compare results.</p>"
+                : "") +
             "<ul>" +
             work
               .map(
@@ -81357,7 +81370,7 @@
               )
               .join("") +
             "</ul>";
-          if (last.time >= earlierEnd && last.missed.length) {
+          if (!uncertain && last.time >= earlierEnd && last.missed.length) {
             const titles = new Set(last.missed.map((part) => task.parts[part]));
             for (const title of titles) {
               const { earlierLesson, skill, step } = db.apOperations[title];
@@ -81738,6 +81751,17 @@
             linkCount++;
           }
         }
+        // Only the first later submission can reveal a gap across the cutoff.
+        const uncertain = [];
+        const seenLater = new Set();
+        for (const { task, ordinal } of data.attempts.slice(inScope.length)) {
+          if (!latest.has(task) || seenLater.has(task)) continue;
+          seenLater.add(task);
+          if (Number(ordinal) > Number(latest.get(task).ordinal) + 1) {
+            uncertain.push(task);
+            latest.delete(task);
+          }
+        }
         const ignored = data.attempts.length - inScope.length;
         message.textContent =
           quantity(new Set(inScope.map((entry) => entry.task)).size, "task") +
@@ -81750,6 +81774,11 @@
           " skipped. " +
           quantity(ignored, "attempt") +
           " after the current cutoff.";
+        if (uncertain.length)
+          message.textContent +=
+            " Check the dates of missing attempts for IM3 " +
+            uncertain.join(", ") +
+            ". Confirm the last attempt before you select practice.";
         const parents = new Set(
           [...byCode.keys()].map((code) => codeOf(standardsByCode.get(code)["Broader code"] || "")),
         );
@@ -81907,6 +81936,71 @@
       groups.get(group).push([rec["Common Core"], start, end]);
     }
 
+    function entryWorksheet(id) {
+      if (checkLinks.some(([, to]) => to === Number(id))) return "prerequisites";
+      if (checks[id]) return "checks";
+    }
+
+    function showCourseEntry(out, target, { rec, current }) {
+      const panel = document.createElement("details");
+      const code = rec["Common Core"];
+      panel.dataset.entryStandard = code;
+      const title = document.createElement("summary");
+      title.textContent =
+        target +
+        " · " +
+        code +
+        " · " +
+        (rec[target + " status"] || "Prior grade. No graph or MAP link.");
+      panel.append(title);
+      if (current) {
+        const decision = current.findLast(([, d]) => d.sources.has(target));
+        const note = document.createElement("p");
+        note.textContent = decision
+          ? target + " · " + decision[0] + " · " + decision[1].status
+          : "No current " + target + " decision. Missing work does not show a weakness.";
+        panel.append(note);
+      }
+      const list = document.createElement("ul");
+      for (const kind of ["direct", "component"]) {
+        const ids = rec[target + " " + kind + " rows"];
+        if (!ids) continue;
+        for (const id of ids.split(" | ")) {
+          const skill = db.skills[Number(id) - 1];
+          const placements = skill["All lessons and evidence status"]
+            .split(" | ")
+            .filter((item) => item.startsWith(target + "."));
+          const item = document.createElement("li");
+          item.dataset.entrySkill = id;
+          const limit = skill["Cross-course credit check"] || skill["Reason or limit"];
+          const shared = sharedLink(id);
+          const sheet = !shared && entryWorksheet(id);
+          item.innerHTML =
+            "<strong>" +
+            esc(id + " · " + skill.Skill) +
+            "</strong><br>" +
+            (kind === "direct" ? "Direct standard link" : "Component of the standard") +
+            " · " +
+            esc(placements.join(" / ").replaceAll("_", " ")) +
+            "<br>Skill status · " +
+            esc(skill["Review status"]) +
+            (limit ? "<br>" + esc(limit) : "") +
+            "<br>" +
+            (shared ||
+              '<a target="_blank" rel="noopener noreferrer" href="#' +
+                (sheet
+                  ? "entry-" + id + '">Direct entry'
+                  : "skills-" + id + '">Review the skill. No entry worksheet here.') +
+                "</a>");
+          list.append(item);
+        }
+      }
+      panel.append(
+        list.children.length ? list : "No listed skill in this course. Check the course materials.",
+      );
+      out.append(panel);
+    }
+
     function seriesReviewPanel() {
       const form = $("#series-review form");
       const summary = $("#series-summary");
@@ -81925,15 +82019,17 @@
         event.preventDefault();
         clear();
         if (!reviewKeyValid(message)) return;
+        const target = $("#series-target").value;
+        const preview = target && course.every((source) => !$("#series-" + source).value.trim());
         const expected = $("#series-key").value.trim();
         const first = $("#series-first").value;
         const last = $("#series-last").value;
-        if (!validKey(expected)) {
+        if (!preview && !validKey(expected)) {
           message.textContent =
             "Enter the expected anonymous key. Use letters, numbers, underscores or hyphens.";
           return;
         }
-        if (!validDate(first) || !validDate(last) || first >= last) {
+        if (!preview && (!validDate(first) || !validDate(last) || first >= last)) {
           message.textContent = "Enter two review dates. The first date must precede the second.";
           return;
         }
@@ -81961,6 +82057,13 @@
           }
         }
 
+        if (preview) {
+          message.textContent =
+            "Course content only. This view gives no credit and has no student results.";
+          for (const code of scope.keys())
+            showCourseEntry(summary, target, { rec: reviewedStandard(code) });
+          return;
+        }
         let duplicates = 0,
           ignored = 0;
         try {
@@ -82011,13 +82114,15 @@
             earlier.at(-1)?.[1].status ?? "-",
             current.at(-1)?.[1].status ?? "-",
           );
-          history.set(rec["Common Core"], { rec, earlier, current });
+          history.set(rec["Common Core"], { rec, earlier, current, target });
           // Only actual dated decisions belong in the score comparison.
           for (const [date, decision] of entries)
             exported.push([expected, date, rec["Common Core"], decision.status].join("\t"));
         }
         if (!exported.length) {
           message.textContent = "No decisions in scope through the second review date.";
+          if (target)
+            for (const { rec } of history.values()) showCourseEntry(summary, target, { rec });
           return;
         }
         if (!useDecisionKey(expected, message)) return;
@@ -82034,7 +82139,7 @@
       };
     }
 
-    function showHistory(out, { rec, earlier, current }) {
+    function showHistory(out, { rec, earlier, current, target }) {
       const sources = new Set();
       const block = document.createElement("div");
       block.className = "small";
@@ -82125,6 +82230,7 @@
         block.append(note);
       }
       out.append(block);
+      if (target) showCourseEntry(out, target, { rec, current });
     }
 
     function student() {
@@ -82169,6 +82275,9 @@
               <p><label>First review date (UTC) <input type="date" id="series-first"></label></p>
               <p><label>Second review date (UTC) <input type="date" id="series-last"></label></p>
               <label>Standards to compare<textarea id="series-scope" rows="2" spellcheck="false" placeholder="F-IF.B.6 A-REI.B.3"></textarea></label>
+              <p><label>Course to check (optional) <select id="series-target"><option value="">Compare decisions only</option>${options(course)}</select></label></p>
+              <p>To plan entry without student records, list the standards and select a course. Leave the decision boxes blank. Select Compare course decisions.</p>
+              <p>Give the target problem without help. Check the method. If a step fails, check that step and return to the target. Confirm success on a new problem. A course selection adds no decision or credit.</p>
               <p>Copy the dated rows from a manual review or a reviewed IM3 report. Use one decision per line. Enter the key, date (YYYY-MM-DD), code and status. Separate them with tabs or commas. Leave unused courses blank.</p>
               <div class="grid series-courses">
                 ${course
@@ -82538,15 +82647,12 @@
       }
       const work = $("#work");
       const period = year + " " + term;
-      if (
-        work.previous &&
-        work.previous.period !== period &&
-        [...evidence].some((id) => work.previous.evidence.has(id))
-      )
+      work.previous ??= new Map();
+      if ([...evidence].some((id) => work.previous.has(id) && work.previous.get(id) !== period))
         throw Error(
           "The test term or year changed. Check the student keys. Select Clear before you reuse evidence for a different term.",
         );
-      work.previous = { period, evidence };
+      for (const id of evidence) work.previous.set(id, period);
       let included = 0;
       const pairs = [],
         testDates = [],
@@ -82797,6 +82903,7 @@
       b.onclick = () => go(id);
       $("nav").append(b);
     }
+    const entryTarget = /^#entry-([1-9]\d*)$/.exec(location.hash)?.[1];
     const sheetTarget = /^#prerequisites-([1-9]\d*)$/.exec(location.hash)?.[1];
     const sharedTarget = /^#shared-([1-9]\d*)$/.exec(location.hash)?.[1];
     const componentTarget = /^#checks-([1-9]\d*)$/.exec(location.hash)?.[1];
@@ -82808,6 +82915,8 @@
     else if (lesson && db.lessons.some((r) => r.Lesson === lesson)) go("lessons", lesson);
     else if (confirmation && Object.hasOwn(checkpointQuestions, confirmation))
       checkpointConfirmation(confirmation);
+    else if (entryTarget && entryWorksheet(entryTarget))
+      go(entryWorksheet(entryTarget), entryTarget);
     else if (sharedIds.includes(sharedTarget)) go("shared", sharedTarget);
     else if (componentTarget && checks[componentTarget]) go("checks", componentTarget);
     else if (sheetTarget && checkLinks.some(([, to]) => String(to) === sheetTarget))

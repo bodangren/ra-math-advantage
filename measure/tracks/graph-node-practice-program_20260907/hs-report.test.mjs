@@ -1141,6 +1141,20 @@ test("carry IM3 scored checks to their source lessons without changing standards
   await copy.close();
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   assert.equal(await page.locator('#im3-review-list select:enabled:not(:has(option[value="U"]:checked))').count(), 0);
+  const later = row("1.5-8", 3, 7, 7, undefined, 0, 16);
+  await submit(later, latest, sample);
+  assert.match(await message.innerText(), /missing attempt.*1\.5-8/i);
+  assert.equal(await probes.count(), 1);
+  assert.match(await probes.innerText(), /9\.3/);
+  assert.match(await page.innerText("#im3-review-list"), /1\.5-8 · Attempt 1 · 5\/7/);
+  await submit(later, latest, row("1.5-8", 2, 7, 7, undefined, 0, 10));
+  assert.equal(await probes.count(), 0);
+  assert.doesNotMatch(await message.innerText(), /missing attempt/i);
+  await submit(row("1.5-8", 2, 6, 7, "imaginary", 0, 10), row("1.5-8", 3, 7, 7, undefined, 0, 9));
+  assert.match(await message.innerText(), /conflicting attempt dates/i);
+  assert.equal(await page.innerText("#im3-review-list"), "");
+  await submit(row("1.5-8", 2, 7, 7), latest);
+  assert.equal(await probes.count(), 0);
   await submit(old, latest);
   assert.equal(await probes.count(), 2);
   await submit(latest, old);
@@ -3526,6 +3540,14 @@ test("check retained MAP evidence before matching a different term or year", asy
     assert.equal(await page.innerText("#matches"), "");
     assert.equal(await page.inputValue("#work"), work);
   }
+  for (const other of ["", "A,2026-11-01,F-IF.B.6,D"]) {
+    await page.fill("#work", other);
+    assert.match(await check("2026-12-20", "Winter"), other ? /1 pair/ : /0 pair/);
+    await page.fill("#work", work.replace(",M",",D"));
+    assert.match(await check("2026-12-20", "Winter"), /term or year/i);
+    assert.equal(await page.innerText("#matches"), "");
+    assert.match(await check("2026-10-02", "Fall"), /1 pair/);
+  }
   await page.fill("#work", "A,2027-09-01,F-IF.B.6,D");
   assert.match(await check("2027-10-02", "Fall"), /1 pair/);
   await page.click("#clear");
@@ -3672,6 +3694,14 @@ test("AP practice history separates the latest missed operations from written wo
   await run(prior);
   assert.match(await message.innerText(), /earlier date/i);
   await page.fill("#transfer-current","2026-12-15");
+  const firstMiss = row(current,870,1,4,5,"constant");
+  await run(success,firstMiss);
+  assert.match(await list.innerText(), /missing attempt.*date/i);
+  assert.equal(await list.locator("[data-operation]").count(),0);
+  assert.match(await list.innerText(),/Attempt 1.*4\/5/);
+  await run(firstMiss,success,row("2026-12-10T00:00:00.000Z",870,2,5,5,"-"));
+  assert.equal(await list.locator("[data-operation]").count(),0);
+  assert.doesNotMatch(await list.innerText(), /missing attempt/i);
   await run(success, miss, prior, miss);
   assert.match(await message.innerText(),/2 attempts.*1 duplicate.*1 after/);
   assert.match(await list.innerText(),/Earlier.*Attempt 1.*4\/5.*Current.*Attempt 2.*3\/5/s);
@@ -4395,4 +4425,117 @@ test("find every IM3 exercise check by lesson without restoring credit or showin
   }
   await page.selectOption("#course","IM2");
   assert.equal(await guides.count(),0);
+});
+
+test("plan course entry without earlier records or transfer of credit", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 810 } });
+  page.setDefaultTimeout(3500);
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  await page.click("#series-review summary");
+  const target = page.getByLabel("Course to check");
+  assert.equal(await target.count(), 1);
+  const compare = () => page.getByRole("button", { name: "Compare course decisions" }).click();
+  const out = page.locator("#series-summary");
+  const rows = page.locator("#series-export");
+  await target.selectOption("IM2");
+  await page.fill("#series-scope", "F-IF.B.4 7.G.A.2 F-IF.B.6");
+  await compare();
+  assert.match(await page.innerText("#series-message"), /course content only/i);
+  assert.equal(await rows.isVisible(), false);
+  assert.equal(await page.locator("#review-key").isEditable(), true);
+  assert.match(await out.textContent(), /Prior grade.*No graph/i);
+  const panel = out.locator('[data-entry-standard="F-IF.B.4"]');
+  await panel.locator("summary").press("Enter");
+  const check = panel.locator('[data-entry-skill="39"]');
+  assert.match(await check.innerText(), /Direct standard link.*IM2\.8\.2 partial operation.*monotonicity and symmetry separately/s);
+  assert.doesNotMatch(await check.innerText(), /IM1\.3\.5/);
+  assert.equal(await panel.locator('[data-entry-skill="42"]').count(), 0);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.fill("#series-IM1", "Key_17,2026-09-15,F-IF.B.4,M");
+  assert.equal(await out.textContent(), "");
+  await compare();
+  assert.match(await page.innerText("#series-message"), /expected anonymous key/i);
+  await page.fill("#series-key", "Key_17");
+  await page.fill("#series-first", "2026-10-01");
+  await page.fill("#series-last", "2026-12-15");
+  await compare();
+  assert.match(await panel.textContent(), /No current IM2 decision/i);
+  assert.equal(await out.locator("[data-shared-skill]").count(), 0);
+  assert.equal(await rows.inputValue(), "Key_17\t2026-09-15\tF-IF.B.4\tM");
+  await panel.locator("summary").click();
+  const open = async (link, id) => {
+    const [copy] = await Promise.all([page.context().waitForEvent("page"), link.click()]);
+    await copy.waitForLoadState();
+    assert.equal(await copy.inputValue("#target"), id);
+    assert.equal(await copy.inputValue("#component"), "entry");
+    assert.doesNotMatch(await copy.innerText("body"), /Key_17|2026-09-15/);
+    assert.equal(await copy.locator(".key:visible").count(), 0);
+    await copy.selectOption("#component", "confirm");
+    assert.equal(await copy.inputValue("#component"), "confirm");
+    await copy.close();
+  };
+  await open(check.locator('a[href="#shared-39"]'), "39");
+  await page.fill("#series-IM2", "Key_17,2026-09-15,F-IF.B.4,D");
+  await compare();
+  assert.match(await page.innerText("#series-message"), /conflicting/i);
+  assert.equal(await out.textContent(), "");
+  await page.fill("#series-IM2", "Key_17,2026-11-01,F-IF.B.4,D\nKey_17,2026-12-20,F-IF.B.4,M");
+  await compare();
+  assert.match(await panel.textContent(), /IM2 · 2026-11-01 · D/);
+  assert.equal((await rows.inputValue()).split("\n").length, 2);
+  await target.selectOption("APPC");
+  assert.equal(await rows.inputValue(), "");
+  assert.equal(await out.textContent(), "");
+  await compare();
+  assert.match(await panel.textContent(), /No current APPC decision/);
+  await page.getByRole("button", { name: "Clear course comparison" }).click();
+  assert.equal(await target.inputValue(), "");
+  const shared = new Set();
+  let example;
+  for (const course of ["IM1","IM2","IM3","APPC"]) {
+    await target.selectOption(course);
+    for (const parent of [false,true]) {
+      const codes = await page.evaluate((parent) => db.standards
+        .filter((r) => Boolean(r["More specific codes"]) === parent)
+        .map((r) => r["Common Core"]), parent);
+      await page.fill("#series-scope", codes.join(" "));
+      await compare();
+      const result = await page.evaluate(({ course, codes }) => {
+        const found = [];
+        let example;
+        for (const code of codes) {
+          const panel = document.querySelector('[data-entry-standard="' + code + '"]');
+          const nodes = [...panel.querySelectorAll("[data-entry-skill]")];
+          const expected = db.skills.filter((s) =>
+            ["Direct Common Core","Component Common Core"].some((field) => s[field].split(" | ").includes(code)) &&
+            s["All lessons and evidence status"].split(" | ").some((v) => v.startsWith(course+".")));
+          if (nodes.length !== expected.length) throw Error(course+" "+code+" count");
+          for (const s of expected) {
+            const id = s["Review row"];
+            const node = nodes.find((n) => n.dataset.entrySkill === id);
+            const placements = s["All lessons and evidence status"].split(" | ");
+            for (const v of placements.filter((p) => p.startsWith(course+".")))
+              if (!node.textContent.includes(v.replaceAll("_"," "))) throw Error(id+" "+v);
+            if (new Set(placements.map((v) => v.split(".")[0])).size > 1) {
+              if (!node.querySelector('a[href="#shared-'+id+'"]')) throw Error("Missing shared "+id);
+              found.push(id);
+            } else if (node.querySelector('a[href="#entry-'+id+'"]')) example = { code, course, id };
+            else if (!node.querySelector('a[href="#skills-'+id+'"]')) throw Error("No reference "+id);
+          }
+        }
+        return { found, example };
+      }, {course,codes});
+      result.found.forEach((id) => shared.add(id));
+      example ??= result.example;
+    }
+  }
+  assert.equal(shared.size, 77);
+  await target.selectOption(example.course);
+  await page.fill("#series-scope", example.code);
+  await compare();
+  await out.locator("summary").click();
+  await open(out.locator('a[href="#entry-' + example.id + '"]'), example.id);
 });
