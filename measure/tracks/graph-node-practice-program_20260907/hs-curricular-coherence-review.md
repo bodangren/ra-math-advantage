@@ -44,6 +44,23 @@ Use the [combined objective worksheets](#independent-work-for-combined-objective
 
 **Grading in January.** The server scores supported answers. Teachers use rubrics for work that requires judgment. The [artificial intelligence (AI) grading plan](../../archive/openrouter-sdk-ai-layer_20261114/spec.md#follow-up-work) requires a later evaluation with real work that teachers have scored. No AI score changes student mastery in these four courses.
 
+### IM3 Module 9 grading on 22 December
+
+The [exercise review](./im3-independent-mastery-audit.md) covers all 38 examples. Of these, 22 have an existing skill assignment and 16 stay on hold. The 76 Guided and Independent activities have 343 scored parts. The [server](../../../apps/integrated-math-3/lib/activities/server-grading.ts) saves nine additional written responses in seven activities. It excludes them from the score.
+
+**Teacher review.** Check the subtraction in Guided 9.2-5. In both practice modes, check the interpretation in 9.4-5, the equation and physical domain in 9.5-5 and the explanation in 9.6-4. A student can earn all automatic points and still need help with the explanation. Keep each decision separate from the numeric score.
+
+- In Lessons 9.1 and 9.2, check the signed angle, the number of turns and the terminal ray separately. For [Worksheet 68](../../../apps/integrated-math-3/curriculum/lesson-9-2-revised.ts), both angles are at the top of the tree. The slant distance is 15.7 feet. The shadow is 24.5 feet. The earlier prompt placed the second angle at ground level. It gave 9.6 feet. Check the edition before interpreting old work. Use a new problem if the edition is unclear.
+- In Lessons 9.3 and 9.4, distinguish period from frequency. The [model check](../../../apps/integrated-math-3/lib/activities/trigonometric-plot.ts) includes three extra points between grid points. It rejects a 25-cycle curve that matched all 25 original samples of a single cycle. A numerical check cannot prove equivalence at every point.
+- In Lessons 9.5 and 9.6, check the units of the horizontal axis. A vertical asymptote uses x. A horizontal midline uses y. Use the vertical multiplier for unbounded reciprocal functions. Check the physical domain separately.
+- In Lesson 9.7, check the principal range before accepting an inverse value. For a bearing, check both the angle and the direction.
+
+**Local checks.** The [seed tests](../../../apps/integrated-math-3/__tests__/convex/seed/all-lesson-contracts.test.ts) check previous editions, saved grades and conflicting edits. The update recognizes 42 prior prompts and seven prior worked sections. All 126 focused tests passed. The full run had 8,487 passes and five skips. The seven failures came from the update tests before the correction. All 54 tests in that file passed on rerun. Formatting, lint, type checks, builds and Measure checks passed.
+
+A disposable student account scored 2/4 on the tree problem and 5/6 on each of two Lesson 9.3 tasks. The checks separated the equation from the shadow length. They identified the tangent error and the wrong model. All three retries earned full points. The Lesson 9.4 interpretation earned no automatic points. The signed-in teacher saw 14 exported rows. The export excluded all three held exercises and the written answer. The teacher view fit widths of 390 and 1,280 pixels.
+
+Check the school editions before use. The separate skill links to AP Precalculus still need review. This change does not release new mastery credit.
+
 ### IM3 Module 8 on 22 December
 
 The [25 examples](./im3-independent-mastery-audit.md#module-8-review-on-22-december) retain 17 assignments, seven holds and one withdrawal. The candidate adds six skills and 18 optional checks. Eight earlier skills now have IM3 placements. The teacher report links all eight exercises without automatic credit to separate questions.

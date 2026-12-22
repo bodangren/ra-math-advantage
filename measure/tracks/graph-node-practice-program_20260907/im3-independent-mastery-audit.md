@@ -6,7 +6,7 @@ This table covers all 289 revised Integrated Math 3 examples in Modules 1–9. I
 
 An exact assignment names one objective ID. The evidence column lists the student responses that support that objective. A hold means the response does not show the full skill or has no exact current skill. A withdrawn row had an earlier assignment that did not match the response.
 
-The source references use the Reveal printed page and the student worksheet item. Fresh authored values are acceptable when the method and response scope match. The Module 9 source metadata comes from `IM3-reveal-module-9.md`, `module-9-class-period-plan.md`, the Module 9 skill nodes and the actual Word bundle.
+The source references use the Reveal printed page and the student worksheet item. Fresh authored values are acceptable when the method and response scope match. The Module 9 worksheet numbers give the Guided item first and the Independent item second. The Module 9 source metadata comes from `IM3-reveal-module-9.md`, `module-9-class-period-plan.md`, the Module 9 skill nodes and the actual Word bundle.
 
 ## Verification
 
@@ -306,44 +306,44 @@ The 30 examples retain 18 assignments, 11 holds and one withdrawal. Check graph 
 | 8.5-2 | `math.us-hs.skill.use-sample-data-to-infer-a-population-mean-by-using-confiden` | 403–404 | 4 and 5 | Critical z, error margin and both bounds for the population mean. |
 | 8.5-3 | `math.us-hs.skill.use-sample-data-to-infer-a-population-proportion-by-using-co` | 406 | 7 and 8 | Sample fraction, success/failure counts, error margin, both bounds and sampling assumption. |
 | 8.5-4 | Hold | 407 | 10 and 11 | Validates a supplied interval by its impossible implied count and failed large-count condition. It deliberately does not estimate a population proportion. |
-| 9.1-1 | Hold | 417–418 | Int3_0901 #1–15 | Draws one standard-position angle. The combined node also requires coterminal values. |
-| 9.1-2 | Hold | 418 | Int3_0901 #1–15 | Draws a multi-rotation angle. The combined node also requires coterminal values. |
-| 9.1-3 | Hold | 418 | Int3_0901 #16–33 | Finds coterminal measures only. The combined node also requires drawing. |
-| 9.1-4 | Hold | 419 | Int3_0901 #34–42 | Converts degrees to radians only. The placed skill also requires the reverse conversion and arc length. |
-| 9.1-5 | Hold | 419 | Int3_0901 #43–51 | Converts radians to degrees only. The placed skill also requires the reverse conversion and arc length. |
-| 9.1-6 | Hold | 420 | Int3_0901 #52–53 | Finds arc length only. The combined skill also requires degree-radian conversion. |
-| 9.2-1 | `math.us-hs.skill.find-values-of-trigonometric-functions-for-acute-angles` | 425 | Int3_0902 #1–6 | Missing side and all six trigonometric ratios. |
-| 9.2-2 | `math.us-hs.skill.find-values-of-trigonometric-functions-for-acute-angles` | 426 | Int3_0902 #7–12 | Given one ratio, finds the missing side and five other ratios. |
-| 9.2-3 | `math.us-hs.skill.find-values-of-trigonometric-functions-of-general-angles` | 427 | Int3_0902 #13–24 | Point, radius and all six exact ratios. |
-| 9.2-4 | `math.us-hs.skill.find-values-of-trigonometric-functions-of-general-angles` | 428 | Int3_0902 #25–27 | Quadrantal values, including undefined-ratio reasoning. |
-| 9.2-5 | Hold | 429 | Int3_0902 #28–39 | Finds reference angles only. The current trig-value skill also requires a function value. |
-| 9.2-6 | `math.us-hs.skill.find-values-of-trigonometric-functions-by-using-reference-an` | 430 | Int3_0902 #40–45 | Finds reference angle, quadrant sign and exact trig value. |
-| 9.2-7 | Hold | 430–431 | Int3_0902 #46–47 | Contextual trig application without a narrow current skill match. |
-| 9.3-1 | `math.us-hs.skill.find-values-of-trigonometric-functions-given-a-point-on-a-un` | 435 | Int3_0903 #1–6 | Uses unit-circle coordinates to give sine and cosine. |
-| 9.3-2 | `math.us-hs.skill.find-values-of-trigonometric-functions-given-a-point-on-a-un` | 436 | Int3_0903 #7–12 | Finds exact ratios at special angles. |
-| 9.3-3 | Hold | 437 | Int3_0903 #13–18 | Reads period from a function. No exact current period-identification skill. |
-| 9.3-4 | Hold | 439 | Int3_0903 #19–20 | Models periodic motion and graphs the result. The existing candidate targets evaluating values in periodic events. |
-| 9.3-5 | Hold | 440–441 | Int3_0903 #21–26 | Evaluates periodic expressions. No exact current periodicity skill. |
-| 9.4-1 | Hold | 445 | Int3_0904 #24–26 | Reads graph parameters. No graph construction response. |
-| 9.4-2 | Hold | 446 | Int3_0904 #5–10 | Finds amplitude and period from equations. The graph-analysis skill is broader. |
-| 9.4-3 | `math.us-hs.skill.graph-and-analyze-sine-and-cosine-functions` | 447 | Int3_0904 #11–16 | Graphs a sine function with midline and five quarter-cycle points. |
-| 9.4-4 | `math.us-hs.skill.graph-and-analyze-sine-and-cosine-functions` | 448 | Int3_0904 #11–16 | Graphs a cosine function with midline and five quarter-cycle points. |
-| 9.4-5 | Hold | 449 | Int3_0904 #17–18 | Finds period, frequency, domain and range from an equation. It does not construct a curve. |
-| 9.4-6 | `math.us-hs.skill.model-periodic-real-world-situations-with-sine-and-cosine-fu` | 450 | Int3_0904 #19–20 | Builds and graphs a periodic model from a real context. |
-| 9.5-1 | `math.us-hs.skill.graph-and-analyze-tangent-functions` | 455 | Int3_0905 #1–6 | Graphs tangent transformations, period, asymptotes and landmarks. |
-| 9.5-2 | `math.us-hs.skill.graph-and-analyze-tangent-functions` | 457 | Int3_0905 #1–6 | Graphs reflected and dilated tangent branches and key features. |
-| 9.5-3 | `math.us-hs.skill.graph-and-analyze-reciprocal-trigonometric-functions` | 459 | Int3_0905 #7–9 | Graphs cosecant branches, poles and extrema. |
-| 9.5-4 | `math.us-hs.skill.graph-and-analyze-reciprocal-trigonometric-functions` | 459 | Int3_0905 #10–12 | Graphs cotangent branches, poles and intercepts. |
-| 9.5-5 | Hold | 460–461 | Int3_0905 #16–17 | The authored model and physical domain remain for teacher review. Do not award compound reciprocal-model credit. |
-| 9.6-1 | `math.us-hs.skill.graph-horizontal-translations-of-trigonometric-functions` | 463 | Int3_0906 #1–6 | Graph and analyze a horizontal phase shift. |
-| 9.6-2 | `math.us-hs.skill.graph-horizontal-translations-of-trigonometric-functions` | 464 | Int3_0906 #7–12 | Graph and analyze a shifted, dilated sine curve. |
-| 9.6-3 | `math.us-hs.skill.graph-vertical-translations-of-trigonometric-functions` | 465 | Int3_0906 #13–18 | Graph a vertical translation and give its midline. |
-| 9.6-4 | Hold | 466–467 | Int3_0906 #19–20 | Models a translated periodic situation. No exact matching skill in this batch. |
-| 9.6-5 | `math.us-hs.skill.write-a-sinusoidal-function-from-its-graph` | 468 | Int3_0906 #21–22 | Identifies four graph features and writes the sinusoidal rule. Check a separate graph from a given rule. |
-| 9.7-1 | `math.us-hs.skill.find-values-of-angle-measures-by-using-inverse-trigonometric` | 473 | Int3_0907 #1–9 | Evaluates inverse trig functions and gives exact principal angles. |
-| 9.7-2 | `math.us-hs.skill.evaluate-inverse-trigonometric-functions` | 473–474 | Int3_0907 #10–18 | Evaluates a composite inverse-trig expression. The inverse-angle skill does not cover composition. |
-| 9.7-3 | `math.us-hs.skill.find-values-of-angle-measures-by-using-inverse-trigonometric` | 474 | Int3_0907 #19–30 | Finds and rounds an angle with inverse trig. |
-| 9.7-4 | `math.us-hs.skill.find-values-of-angle-measures-by-using-inverse-trigonometric` | 474 | Int3_0907 #31–32 | Applies inverse trig to a contextual angle and direction. |
+| 9.1-1 | Hold | 417–418 | 1 and 4 | Draws one standard-position angle. The combined node also requires coterminal values. |
+| 9.1-2 | Hold | 418 | 7 and 9 | Draws a multi-rotation angle. The combined node also requires coterminal values. |
+| 9.1-3 | Hold | 418 | 16 and 22 | Finds coterminal measures only. The combined node also requires drawing. |
+| 9.1-4 | Hold | 419 | 34 and 36 | Converts degrees to radians only. The placed skill also requires the reverse conversion and arc length. |
+| 9.1-5 | Hold | 419 | 49 and 50 | Converts radians to degrees only. The placed skill also requires the reverse conversion and arc length. |
+| 9.1-6 | Hold | 420 | 52 and 53 | Finds arc length only. The combined skill also requires degree-radian conversion. |
+| 9.2-1 | `math.us-hs.skill.find-values-of-trigonometric-functions-for-acute-angles` | 425 | 4 and 5 | Missing side and all six trigonometric ratios. |
+| 9.2-2 | `math.us-hs.skill.find-values-of-trigonometric-functions-for-acute-angles` | 426 | 7 and 10 | Given one ratio, finds the missing side and five other ratios. |
+| 9.2-3 | `math.us-hs.skill.find-values-of-trigonometric-functions-of-general-angles` | 427 | 16 and 17 | Point, radius and all six exact ratios. |
+| 9.2-4 | `math.us-hs.skill.find-values-of-trigonometric-functions-of-general-angles` | 428 | 26 and 25 | Quadrantal values, including undefined-ratio reasoning. |
+| 9.2-5 | Hold | 429 | 34 and 38 | Finds reference angles only. The current trig-value skill also requires a function value. |
+| 9.2-6 | `math.us-hs.skill.find-values-of-trigonometric-functions-by-using-reference-an` | 430 | 44 and 41 | Finds reference angle, quadrant sign and exact trig value. |
+| 9.2-7 | Hold | 430–431 | 47 and 68 | For 68, both angles are at the top. Check the cosine equation and the tangent equation separately. Keep the contextual task on hold. |
+| 9.3-1 | `math.us-hs.skill.find-values-of-trigonometric-functions-given-a-point-on-a-un` | 435 | 1 and 5 | Uses unit-circle coordinates to give sine and cosine. |
+| 9.3-2 | `math.us-hs.skill.find-values-of-trigonometric-functions-given-a-point-on-a-un` | 436 | 8 and 12 | Finds exact ratios at special angles. |
+| 9.3-3 | Hold | 437 | Adapted from 16 and 14 | Reads a period from consecutive maxima on a graph. It does not construct a model. |
+| 9.3-4 | Hold | 439 | 20 and 19 | Models periodic motion and graphs the result. The existing candidate targets evaluating values in periodic events. |
+| 9.3-5 | Hold | 440–441 | 21 and 22 | Evaluates periodic expressions. No exact current periodicity skill. |
+| 9.4-1 | Hold | 445 | 1 and 4 | Reads amplitude, midline and period from a graph. It does not construct a curve. |
+| 9.4-2 | Hold | 446 | 5 and 10 | Finds amplitude and period from equations. The graph-analysis skill is broader. |
+| 9.4-3 | `math.us-hs.skill.graph-and-analyze-sine-and-cosine-functions` | 447 | 11 and 14 | Graphs a sine function with midline and five quarter-cycle points. |
+| 9.4-4 | `math.us-hs.skill.graph-and-analyze-sine-and-cosine-functions` | 448 | 12 and 15 | Graphs a cosine function with midline and five quarter-cycle points. |
+| 9.4-5 | Hold | 449 | 17 and 18 | Finds angular frequency, period, cycle frequency, domain and range. A teacher checks the interpretation. |
+| 9.4-6 | `math.us-hs.skill.model-periodic-real-world-situations-with-sine-and-cosine-fu` | 450 | 19 and 20 | Builds and graphs a periodic model from a real context. |
+| 9.5-1 | `math.us-hs.skill.graph-and-analyze-tangent-functions` | 455 | 1 and 5 | Graphs tangent transformations, period, asymptotes and landmarks. |
+| 9.5-2 | `math.us-hs.skill.graph-and-analyze-tangent-functions` | 457 | 6 and reflected Mixed Exercise 18 | Graphs reflected and dilated tangent branches and key features. |
+| 9.5-3 | `math.us-hs.skill.graph-and-analyze-reciprocal-trigonometric-functions` | 459 | 8 and 9 | Graphs cosecant branches, poles and extrema. |
+| 9.5-4 | `math.us-hs.skill.graph-and-analyze-reciprocal-trigonometric-functions` | 459 | 10 and 12 | Graphs cotangent branches, poles and intercepts. |
+| 9.5-5 | Hold | 460–461 | 17 and 16 | The authored model and physical domain remain for teacher review. Do not award compound reciprocal-model credit. |
+| 9.6-1 | `math.us-hs.skill.graph-horizontal-translations-of-trigonometric-functions` | 463 | 4 and 6 | Graph and analyze a horizontal phase shift. |
+| 9.6-2 | `math.us-hs.skill.graph-horizontal-translations-of-trigonometric-functions` | 464 | 7 and 8 | Graph and analyze a shifted, dilated sine curve. |
+| 9.6-3 | `math.us-hs.skill.graph-vertical-translations-of-trigonometric-functions` | 465 | 14 and 17 | Graph a vertical translation and give its midline. |
+| 9.6-4 | Hold | 466–467 | 19 and 20 | Models a translated periodic situation. A teacher checks the explanation for the initial depth. |
+| 9.6-5 | `math.us-hs.skill.write-a-sinusoidal-function-from-its-graph` | 468 | 21 and 22 | Identifies four graph features and writes the sinusoidal rule. Check a separate graph from a given rule. |
+| 9.7-1 | `math.us-hs.skill.find-values-of-angle-measures-by-using-inverse-trigonometric` | 473 | 1 and 2 | Evaluates inverse trig functions and gives exact principal angles. |
+| 9.7-2 | `math.us-hs.skill.evaluate-inverse-trigonometric-functions` | 473–474 | 13 and 14 | Evaluates a composite inverse-trig expression. The inverse-angle skill does not cover composition. |
+| 9.7-3 | `math.us-hs.skill.find-values-of-angle-measures-by-using-inverse-trigonometric` | 474 | 19 and 22 | Finds and rounds an angle with inverse trig. |
+| 9.7-4 | `math.us-hs.skill.find-values-of-angle-measures-by-using-inverse-trigonometric` | 474 | 31 and 32 | Applies inverse trig to a contextual angle and direction. |
 
 ## Withdrawn assignments
 
