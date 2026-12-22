@@ -1144,6 +1144,37 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   }
   assert.equal(await list.locator('select:enabled:not(:has(option[value="U"]:checked))').count(), 0);
   assert.equal(await list.locator('select:disabled:not(:has(option[value="-"]:checked))').count(), 0);
+  const rechecks = list.locator("[data-im3-confirm]");
+  {
+    assert.equal(await rechecks.count(), 0);
+    const repeats = Object.keys(credit.assigned).flatMap(task =>
+      taskRows(task, "2026-12-12T00:00:00.000Z", 2),
+    );
+    await evidence.fill(repeats.join("\n"));
+    await inspect.click();
+    const entries = await rechecks.evaluateAll(nodes => nodes.map(node => ({
+      task: node.dataset.im3Confirm,
+      hash: node.querySelector("a")?.hash,
+    })));
+    assert.equal(entries.length, 201);
+    const ids = new Set();
+    for (const {task, hash} of entries) {
+      assert.match(hash, /^#im3-confirm-\d+$/, task);
+      const id = hash.split("-").at(-1);
+      assert.equal(skills[Number(id) - 1], credit.assigned[task], task);
+      ids.add(id);
+    }
+    assert.equal(ids.size, 126);
+    const tasks = await page.evaluate(rows => rows.map(id => {
+      const [prompt, key] = im3Confirmation(id);
+      const [text, graphic] = prompt.split(" @");
+      return { text, key, graphic: graphic && picture(graphic) };
+    }), [...ids]);
+    assert.equal(new Set(tasks.map(t => t.text)).size, ids.size);
+    assert.ok(tasks.every(t => t.text.trim() && t.key.trim() && (t.graphic ?? true)));
+    assert.equal(await sheets.count(), 0);
+    assert.equal(await list.getByRole("checkbox").count(), 0);
+  }
   const corrected = taskRows("6.1-5", "2026-12-12T00:00:00.000Z", 2);
   await evidence.fill([...partial, ...corrected].join("\n"));
   await inspect.click();
@@ -1155,6 +1186,24 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   await evidence.fill([...recovered, ...current, ...earlier].join("\n"));
   await inspect.click();
   assert.equal(await sheets.count(), 0);
+  assert.equal(await rechecks.count(), 1);
+  const confirm = rechecks.locator("a");
+  assert.equal(await confirm.getAttribute("href"), "#im3-confirm-755");
+  assert.equal(await confirm.getAttribute("rel"), "noopener noreferrer");
+  const [question] = await Promise.all([page.context().waitForEvent("page"), confirm.click()]);
+  await question.waitForLoadState();
+  assert.match(await question.locator("#sheet h2").innerText(), /IM3 · 755/);
+  assert.equal(await question.locator(".key:visible, [data-check]").count(), 0);
+  assert.doesNotMatch(await question.innerText("body"), /case_1|2026-12-12T|Attempt 3/);
+  await question.locator("#showKey").click();
+  assert.equal(await question.locator(".key:visible").count(), 1);
+  await question.emulateMedia({ media: "print" });
+  assert.equal(await question.locator(".key:visible, .tools:visible").count(), 0);
+  assert.equal(await question.locator("#sheet article p:visible").count(), 1);
+  await question.close();
+  await evidence.fill([...recovered, ...taskRows("1.5-8", "2026-12-16T00:00:00.000Z", 5)].join("\n"));
+  await inspect.click();
+  assert.equal(await rechecks.count(), 0);
   await evidence.fill(taskRows("1.5-8", "2026-12-01T12:00:00.000Z", 1, 1).join("\n"));
   await inspect.click();
   assert.equal(await sheets.count(), 0);
