@@ -13,6 +13,19 @@ const numberField = (id: string, label: string, value: number, tolerance?: numbe
   answer: tolerance === undefined ? value : { value, tolerance },
 });
 
+const cultureA = [
+  "80e^(0.071089535t)",
+  "80e^(0.071089535*t)",
+  "80e^(ln(675/80)*t/30)",
+  "80e^((ln(675/80)/30)t)",
+  "80e^((ln(675/80)/30)*t)",
+  "80e^(ln(675/80)/30*t)",
+];
+const crossingTimes = ["0.071089535", "ln(675/80)/30"].flatMap((rate) => [
+  `ln(80/35)/(0.0978-${rate})`,
+  `ln(35/80)/(${rate}-0.0978)`,
+]);
+
 export const lesson65Examples: Lesson11Example[] = [
   {
     number: 1,
@@ -70,20 +83,30 @@ Use the models for continuous time. Find when the television price reaches 3,000
           "2200e^(0.047t)",
           "2200e^(0.047*t)",
         ]),
-        field("guided-2a-equation", "#2a set the television price to $3000", "3000=2500(1.04)^t"),
+        field("guided-2a-equation", "#2a set the television price to $3000", [
+          "3000=2500(1.04)^t",
+          "3000=2500e^(ln(1.04)*t)",
+        ]),
         field("guided-2a-time-equation", "#2a solve for time", "t=ln(3000/2500)/ln(1.04)"),
         numberField("guided-2a-time", "#2a time in years", 4.6486),
-        field(
-          "guided-2c-compare",
-          "#2c set up the strict comparison",
+        field("guided-2c-compare", "#2c set up the strict comparison", [
           "2200e^(0.047t)>2500(1.04)^t",
-        ),
-        field(
-          "guided-2c-log-steps",
-          "#2c collect terms after taking natural logs",
+          "2500(1.04)^t<2200e^(0.047t)",
+          "2200e^(0.047t)>2500e^(ln(1.04)*t)",
+          "2500e^(ln(1.04)*t)<2200e^(0.047t)",
+        ]),
+        field("guided-2c-log-steps", "#2c collect terms after taking natural logs", [
           "t(0.047-ln(1.04))>ln(2500/2200)",
-        ),
-        field("guided-2c-rate-check", "#2c sign of the coefficient of t", "0.047-ln(1.04)>0"),
+          "ln(2500/2200)<t(0.047-ln(1.04))",
+          "t(ln(1.04)-0.047)<ln(2200/2500)",
+          "ln(2200/2500)>t(ln(1.04)-0.047)",
+        ]),
+        field("guided-2c-rate-check", "#2c sign of the coefficient of t", [
+          "0.047-ln(1.04)>0",
+          "0<0.047-ln(1.04)",
+          "ln(1.04)-0.047<0",
+          "0>ln(1.04)-0.047",
+        ]),
         numberField(
           "guided-2c-threshold",
           "#2c savings exceed price after this threshold",
@@ -91,6 +114,11 @@ Use the models for continuous time. Find when the television price reaches 3,000
         ),
         field("guided-comparison-direction", "When savings are greater", [
           "t>16.4325",
+          "16.4325<t",
+          "t>ln(2500/2200)/(0.047-ln(1.04))",
+          "ln(2500/2200)/(0.047-ln(1.04))<t",
+          "t>ln(2200/2500)/(ln(1.04)-0.047)",
+          "ln(2200/2500)/(ln(1.04)-0.047)<t",
           "after 16.4325 years",
         ]),
         numberField("guided-16-savings", "Savings after 16 years, in dollars", 4666.72),
@@ -105,18 +133,26 @@ Use the models for continuous time. Find when the television price reaches 3,000
         field("independent-7a-rate-equation", "#7a use the 30-minute count", "675=80e^(30k)"),
         field("independent-7a-rate", "#7a solve for k", "k=ln(675/80)/30"),
         numberField("independent-7a-k", "#7a k to nine decimal places", 0.071089535, 5e-10),
-        field("independent-7a-model", "#7a bacteria A model", "A(t)=80e^(0.071089535t)"),
-        field("independent-7b-equation", "#7b set A(t) to 6000", "6000=80e^(0.071089535t)"),
+        field(
+          "independent-7a-model",
+          "#7a bacteria A model",
+          cultureA.map((model) => `A(t)=${model}`),
+        ),
+        field(
+          "independent-7b-equation",
+          "#7b set A(t) to 6000",
+          cultureA.flatMap((model) => [`6000=${model}`, `${model}=6000`]),
+        ),
         numberField("independent-7b-time", "#7b time to four decimal places", 60.7331),
         field(
           "independent-7c-inequality",
           "#7c write the comparison B(t)>A(t)",
-          "35e^(0.0978t)>80e^(0.071089535t)",
+          cultureA.flatMap((model) => [`35e^(0.0978t)>${model}`, `${model}<35e^(0.0978t)`]),
         ),
         field(
           "independent-7c-threshold-equation",
           "#7c isolate t after taking natural logarithms",
-          "t>ln(80/35)/(0.0978-0.071089535)",
+          crossingTimes.flatMap((time) => [`t>${time}`, `${time}<t`]),
         ),
         numberField(
           "independent-7c-threshold",
@@ -171,9 +207,18 @@ About 1.97 grams remain. The amount is below 2 grams and above 1 gram. The elaps
           "Divide by the initial amount. Half of that amount remains after 32 years.",
         ),
         field("guided-3-rate", "#3 solve for k", "k=ln(2)/32"),
-        numberField("guided-3-k", "#3 k", 0.0216608494),
-        field("guided-3-model", "#3 decay model for 5 grams", "y=5e^(-0.0216608494t)"),
-        field("guided-3-amount-equation", "#3 substitute t = 100", "y=5e^(-0.0216608494*100)"),
+        numberField("guided-3-k", "#3 k to 10 decimal places", 0.0216608494, 5e-11),
+        field("guided-3-model", "#3 decay model for 5 grams", [
+          "y=5e^(-0.0216608494t)",
+          "y=5e^(-ln(2)*t/32)",
+          "y=5e^(-(ln(2)/32)t)",
+          "y=5e^(-(ln(2)/32)*t)",
+        ]),
+        field("guided-3-amount-equation", "#3 substitute t = 100", [
+          "y=5e^(-0.0216608494*100)",
+          "y=5e^(-ln(2)*100/32)",
+          "y=5e^(-(ln(2)/32)*100)",
+        ]),
         numberField("guided-3-amount", "#3 amount after 100 years, grams", 0.5731),
       ],
     },
@@ -183,20 +228,27 @@ About 1.97 grams remain. The amount is below 2 grams and above 1 gram. The elaps
         field(
           "independent-6a-half-life-equation",
           "#6a set the remaining amount after 48.8 billion years",
-          "0.5=e^(-48.8k)",
+          ["0.5=e^(-48.8k)", "1/2=e^(-48.8k)"],
         ),
         field("independent-6a-rate", "#6a solve for k", "k=ln(2)/48.8"),
-        numberField("independent-6a-k", "#6a k per billion years", 0.01420383567),
+        numberField(
+          "independent-6a-k",
+          "#6a k per billion years to 11 decimal places",
+          0.01420383567,
+          5e-12,
+        ),
         field("independent-6a-model", "#6a model for 50 mg", [
           "y=50e^(-0.01420383567t)",
           "y=50e^(-ln(2)*t/48.8)",
+          "y=50e^(-(ln(2)/48.8)t)",
+          "y=50e^(-(ln(2)/48.8)*t)",
         ]),
         field("independent-6c-time", "#6c convert 800 million years to billions of years", "t=0.8"),
-        field(
-          "independent-6c-substitution",
-          "#6c substitute the time",
+        field("independent-6c-substitution", "#6c substitute the time", [
           "y=50e^(-0.01420383567*0.8)",
-        ),
+          "y=50e^(-ln(2)*0.8/48.8)",
+          "y=50e^(-(ln(2)/48.8)*0.8)",
+        ]),
         numberField("independent-6c-amount", "#6c amount remaining, milligrams", 49.4351),
       ],
     },

@@ -64,10 +64,84 @@ describe("Lesson 6.5 server grading", () => {
     }
   });
 
+  it("keeps the exact continuous rate through the model, target and strict comparison", () => {
+    const k = Math.log(675 / 80) / 30;
+    const result = grade(1, "independent", {
+      ...responses(1, "independent"),
+      "independent-7a-k": k,
+      "independent-7a-model": "A(t)=80e^(ln(675/80)*t/30)",
+      "independent-7b-equation": "6000=80e^((ln(675/80)/30)t)",
+      "independent-7b-time": (Math.log(6000 / 80) / k).toFixed(4),
+      "independent-7c-inequality": "80e^(ln(675/80)*t/30)<35e^(0.0978t)",
+      "independent-7c-threshold-equation": "t>ln(80/35)/(0.0978-ln(675/80)/30)",
+      "independent-7c-threshold": (Math.log(80 / 35) / (0.0978 - k)).toFixed(4),
+    });
+    expect(result.score).toBe(result.maxScore);
+  });
+
+  it("accepts either order for a strict comparison when the sign also changes", () => {
+    const guided = grade(1, "guided", {
+      ...responses(1, "guided"),
+      "guided-2c-compare": "2500(1.04)^t < 2200e^(0.047t)",
+      "guided-2c-log-steps": "t(ln(1.04)-0.047)<ln(2200/2500)",
+      "guided-2c-rate-check": "ln(1.04)-0.047<0",
+      "guided-comparison-direction": "16.4325<t",
+    });
+    expect(guided.score).toBe(guided.maxScore);
+    const independent = grade(1, "independent", {
+      ...responses(1, "independent"),
+      "independent-7c-inequality": "35e^(0.0978t)>80e^((ln(675/80)/30)t)",
+      "independent-7c-threshold-equation": "ln(80/35)/(0.0978-ln(675/80)/30)<t",
+    });
+    expect(independent.score).toBe(independent.maxScore);
+  });
+
+  it("accepts exact half-life equations and substitutions in both modes", () => {
+    const guided = grade(2, "guided", {
+      ...responses(2, "guided"),
+      "guided-3-k": Math.log(2) / 32,
+      "guided-3-model": "y=5e^(-ln(2)*t/32)",
+      "guided-3-amount-equation": "y=5e^(-ln(2)*100/32)",
+      "guided-3-amount": (5 * 0.5 ** (100 / 32)).toFixed(4),
+    });
+    expect(guided.score).toBe(guided.maxScore);
+    const independent = grade(2, "independent", {
+      ...responses(2, "independent"),
+      "independent-6a-half-life-equation": "1/2=e^(-48.8k)",
+      "independent-6a-k": Math.log(2) / 48.8,
+      "independent-6a-model": "y=50e^(-ln(2)*t/48.8)",
+      "independent-6c-substitution": "y=50e^(-ln(2)*0.8/48.8)",
+      "independent-6c-amount": (50 * 0.5 ** (0.8 / 48.8)).toFixed(4),
+    });
+    expect(independent.score).toBe(independent.maxScore);
+  });
+
+  it("states the precision for each half-life rate and checks the last digit", () => {
+    for (const [mode, part, places, wrong] of [
+      ["guided", "guided-3-k", 10, "0.0216608495"],
+      ["independent", "independent-6a-k", 11, "0.01420383568"],
+    ] as const) {
+      expect(lesson65Examples[1][mode].fields.find((f) => f.id === part)?.label).toContain(
+        places + " decimal places",
+      );
+      const result = grade(2, mode, { ...responses(2, mode), [part]: wrong });
+      expect(result.score).toBe(lesson65Examples[1][mode].fields.length - 1);
+    }
+  });
+
   it("distinguishes strict growth comparison, rate units, and loss from retention", () => {
     for (const [number, mode, part, answer] of [
       [1, "guided", "guided-comparison-direction", "t<16.4325"],
+      [1, "guided", "guided-2c-compare", "2500(1.04)^t <= 2200e^(0.047t)"],
+      [1, "guided", "guided-2c-rate-check", "ln(1.04)-0.047>0"],
       [1, "independent", "independent-7a-k", "0.071089536"],
+      [1, "independent", "independent-7c-inequality", "80e^(ln(675/80)*t/30)>35e^(0.0978t)"],
+      [
+        1,
+        "independent",
+        "independent-7c-threshold-equation",
+        "t>=ln(80/35)/(0.0978-ln(675/80)/30)",
+      ],
       [2, "independent", "independent-6c-time", "t=8"],
       [3, "guided", "guided-4a-remaining", "0.95"],
     ] as const) {
