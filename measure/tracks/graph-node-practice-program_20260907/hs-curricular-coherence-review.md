@@ -50,6 +50,28 @@ The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) cover
 
 Use the release tracks for deployment. Check sign-in, enrollment, assignments and the teacher gradebook on the school domain. Confirm that an IM3 Lesson 1.1 score survives a reload. Rehearse with 40 test accounts on one network. Verify export and deletion with test records. Get school data terms and Daniel's class approval before real students participate. The local checks below do not establish school readiness.
 
+### Inequalities, measurement and earlier checks on 23 December
+
+The [teacher report](../../../outputs/hs-curriculum-review.html) adds 46 sets for IM1 Module 6 and 16 for IM2 Module 6. Six more IM1 sets cover earlier skills. Row 9 previously had a matching part in three combined tasks. It now has a separate question at each stage. The other 67 sets replace skill references.
+
+**After an error**
+
+1. Review the first attempt. Select **Check a possible cause** on an independent or shared worksheet. Select only an operation that could explain the error. A method that the student did not use may be irrelevant.
+2. Select **Open check** to give the earlier question without hints. It opens in a new tab. If the student demonstrates that skill, check a different cause. If the error repeats, teach that step.
+3. Return to the original tab. Select **Return to the target after help**. Give the new problem without the earlier steps. Select **Independent confirmation** on another day. Replace a problem if the student has seen it. The teacher decides which practice the student may skip.
+
+**Examples**
+
+- In [IM1 row 191](../../../outputs/hs-curriculum-review.html#entry-191), check the collected coefficient. If it is correct and the student kept the original direction after division by −4, use [row 179](../../../outputs/hs-curriculum-review.html#entry-179). Check the sign change before giving the next multi-step problem.
+- In [IM2 row 619](../../../outputs/hs-curriculum-review.html#entry-619), the mass is 0.162 kg. If the student divides this number by 60 cm³ and reports grams per cubic centimeter, use [IM1 row 26](../../../outputs/hs-curriculum-review.html#entry-26) to check unit conversion. If the volume is wrong, check the prism calculation separately.
+- In [IM2 row 609](../../../outputs/hs-curriculum-review.html#entry-609), use [IM1 row 459](../../../outputs/hs-curriculum-review.html#entry-459) if the student missed a face. If the student counted the faces correctly, check the slant height instead.
+
+**Coverage.** The 62 Module 6 sets have 119 suggested steps for 57 target skills. Fourteen links cross from IM2 to IM1. All 119 open questions. The other five targets have a diagnostic prompt without a separate suggested step.
+
+Across the 407 independent and shared sets, 368 targets have suggestions. Of the 755 suggestions, 644 open a question. The other 111 say **Review skill** and open a description. Use the diagnostic prompt to check the operation. Do not assign credit from a description. The teacher panel omits seven excluded links. These suggestions do not add prerequisites to the graph.
+
+**Local verification for `e2c1577a7`.** All 204 worksheets fit at 390 pixels. Each printed on one A4 page with the key hidden. The 24 diagrams include text descriptions. Reviewers checked the mathematics. The browser opened all 59 distinct earlier questions and verified 57 returns. The [report suite](./hs-report.test.mjs) passed 117 tests. Seven focused tests passed with the six extra sets and the additional link check. Formatting, lint, type checks, build and the Measure project check passed in the isolated copy. The tests did not verify school accounts or live grades.
+
 ### Linear models, triangles and circles on 23 December
 
 The [teacher report](../../../outputs/hs-curriculum-review.html) adds 49 sets for IM1 Module 5 and 27 sets for IM2 Modules 4 and 5. Each set has three independent tasks with worked keys. Use the first task before instruction. Give the second after help. Use the third on another day to confirm the skill.
@@ -82,7 +104,7 @@ Open **Skills**, **Lessons** or **Student progress** in the [teacher report](../
 - In [IM1 Lesson 4.6](../../../outputs/hs-curriculum-review.html#entry-85), check which endpoint belongs to each step. A filled point gives the value at a jump.
 - In [IM2 row 523](../../../outputs/hs-curriculum-review.html#entry-523), use part A for Lesson 1.1. Check the perpendicular bisector of a segment. Use part B for Lesson 1.2. Check the angle bisector and the distances to the sides. Keep the results separate.
 
-**Remaining work.** The [course table](#course-entry-and-teacher-decisions-on-23-december) counts each skill once per course. Of the 515 previously listed references, 334 still need individual checks. Start with Module 6 in IM1 and IM2. A part of a combined task gives evidence for that operation only. The teacher must check the other requirements before awarding mastery.
+**Remaining work.** The [course table](#course-entry-and-teacher-decisions-on-23-december) counts each skill once per course. Of the 515 previously listed references, 267 still need individual checks. Start with Module 7 in IM1 and IM2. A part of a combined task gives evidence for that operation only. The teacher must check the other requirements before awarding mastery.
 
 **Prerequisites.** The summary previously listed 38 prerequisites across courses. The first lessons for the two skills differ by course in 37 of 130 links. Of those 37, teachers still need to review 33. The change corrects the count. It leaves the graph links in place.
 
@@ -102,8 +124,8 @@ Open **Student progress** in the [teacher report](../../../outputs/hs-curriculum
 
 | Course | Skills | Three forms in the report | Three forms in the app only | Matching part in three combined tasks | Skill reference only |
 |---|---:|---:|---:|---:|---:|
-| IM1 | 500 | 255 | 0 | 5 | 240 |
-| IM2 | 245 | 145 | 0 | 6 | 94 |
+| IM1 | 500 | 307 | 0 | 4 | 189 |
+| IM2 | 245 | 161 | 0 | 6 | 78 |
 | IM3 | 231 | 226 | 5 | 0 | 0 |
 | AP Precalculus | 103 | 83 | 20 | 0 | 0 |
 
