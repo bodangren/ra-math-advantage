@@ -237,6 +237,10 @@ This is in-scope implementation. Use the existing graph repair plans as detailed
   - [x] Preserve existing AP Precalculus plans when the planning script creates missing files. Reproduce the data loss only on a disposable copy. `11acc78`.
   - [x] Repair AP Precalculus 2.6. Separate constructing models in 2.6.A from validating them in 2.6.B. Check the source, examples, calendar and actual app references. `4fa4f38`.
   - [~] Trace student evidence to Common Core and course-specific MAP Growth areas. Test strand progress and standard mastery. Compare matched results without cross-course score subtraction.
+  - [x] Check the MAP Growth term against the date. Link matched and excluded results to [course checks](./hs-curricular-coherence-review.md#course-checks-from-map-growth-on-23-december) without student data. `f4b9a9e8f`
+  - [x] Reject an incorrect maximum score for all 201 IM3 exercises. Verify strand decisions and course entry with missing or conflicting evidence. `72c36a38a`
+  - [x] Show mathematical practice tasks with lesson work. Apply the report date to AP Precalculus recommendations. Link the return task and independent confirmation. `17c0efe41`
+  - [x] Link all 161 course and standard pairs to 109 method checks. Verify the 51 links to earlier courses. Keep method checks separate from credit. `9550301b5`
   - [x] Match anonymous test and evidence rows in the local report. Require a common standard set, a verified course, test version, term, area and earlier evidence. Test repeated, missing and ambiguous records. `842784a`.
   - [x] Prepare source-based supplements for circle constructions, rational and irrational operations and conditional probability. Require teacher review for explanations and constructions. Verify the mathematical tasks in a separate review. `d7cf7ca`.
   - [x] Reconcile four Integrated Math 2 Lesson 4.7 and 4.8 skills and six Worked example alignments with the lesson source. Check graph, review queue and teacher views. Keep them in review. `8f90672`.

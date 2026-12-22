@@ -2,6 +2,7 @@
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
    The [first IM3 pilot checks](./tracks/math-pilot-fastlane_20261126/evidence.md#p1-results-on-23-december) passed locally at checkpoint `b5990865a`. The course move and school checks remain open.
+   The [teacher report](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#course-checks-from-map-growth-on-23-december) links all 161 Integrated Math course and standard pairs to method checks. School correlations still require matched records.
    Teachers can now use [all 1,011 skills](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#independent-work-for-all-1011-skills-on-23-december) in the same report. Each skill has a direct entry question, a return problem and an independent confirmation. The teacher decides which practice a student may skip.
    Students and teachers can [compare IM3 answers](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-corrections-on-23-december) from the first and current attempts. After a full correction, the student can practice the first missed step on a different problem. The practice gives no extra credit.
    The [AP Precalculus review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-precalculus-shared-step-answers-on-23-december) lets students share completed steps for a specific practice attempt. Teachers can compare the first answer, retry and return. The evidence export excludes step answers.

@@ -50,6 +50,39 @@ The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) cover
 
 Use the release tracks for deployment. Check sign-in, enrollment, assignments and the teacher gradebook on the school domain. Confirm that an IM3 Lesson 1.1 score survives a reload. Rehearse with 40 test accounts on one network. Verify export and deletion with test records. Get school data terms and Daniel's class approval before real students participate. The local checks below do not establish school readiness.
 
+### Course checks from MAP Growth on 23 December
+
+Open the [teacher report](../../../outputs/hs-curriculum-review.html). Under **Score comparison**, select **Match dated records**. Use the [matching instructions](#match-student-evidence-to-map-growth-on-22-december). Check the term against the date. For example, Spring 2025–26 includes May 2026. It excludes May 2025. Use the first year for fall and the last year for spring. Correct an incomplete year or a range that skips a year.
+
+1. Open the standard from a matched or excluded result. The link contains only the course and standard. A link from an excluded result does not put the score in the comparison.
+2. Read **Check the standard**. Compare the student's steps with the required work. Check for a different method before you infer an error.
+3. Use **Optional method check** only when the problem tests the step in question. A student who enters a later course can show the skill directly. A missing record cannot establish a weakness.
+4. If the student misses that step, teach it. Return to the target with a new problem. Record the help. Check independent work on another day before you advance the student.
+5. Review the full standard before you award credit. A correct method alone cannot establish mastery.
+
+| Course | Core standards in the course | Standards without a listed direct or component skill | Checks from an earlier course |
+|---|---:|---:|---:|
+| IM1 | 58 | 7 | 0 |
+| IM2 | 62 | 13 | 20 |
+| IM3 | 41 | 8 | 31 |
+| Total | 161 | 28 | 51 |
+
+The count includes a standard once in each course that uses it. All 161 pairs have a method check. They use 109 different problems. The 28 pairs without a listed skill still require the full standard check.
+
+For example, open [A-APR.A.1 in IM2](../../../outputs/hs-curriculum-review.html#standard-IM2-A-APR.A.1). Check distribution and signs in IM1 Lesson 1.4. For [A-APR.A.1 in IM3](../../../outputs/hs-curriculum-review.html#standard-IM3-A-APR.A.1), check polynomial subtraction in IM2 Lesson 11.1. For [S-IC.B.5 in IM3](../../../outputs/hs-curriculum-review.html#standard-IM3-S-IC.B.5), check simulations in Lesson 8.2. Use this last standard only in the overall comparison. It has no verified instructional area.
+
+**Grading and follow-up**
+
+- The report checks the maximum score for each of the 201 IM3 exercises. This check also applies when the teacher omits optional codes. The report rejects a wrong maximum. It does not change a saved grade.
+- The evidence view links 35 mathematical practice tasks to lesson work. Use **Lessons** for all 37 tasks. IM3 Lessons 7.5 and 9.1 have no imported independent task for this view. Keep practice evidence separate from content credit.
+- For AP Precalculus, a new submission after the report date no longer hides an earlier recommendation. A correction to the same response replaces its score. A new submission in the same phase by the report date replaces the previous recommendation. The 60 recommendations use 57 different return targets. Check independent work separately after help.
+
+**Verification and limits**
+
+All 128 report tests passed in three groups. The isolated copy initially lacked two required PDF files. The tests passed with the existing files available. At a width of 390 pixels, Chrome opened all 161 course checks. The review verified 893 skill references, 109 method problems and 57 AP return targets. The answer keys stayed closed. The pages fit the screen. Formatting, lint, type checks, build and project checks passed in the isolated copy.
+
+The links do not change the graph or award credit. They do not establish NWEA test weights. Verify the school's current course test names. A school correlation still requires matched point scores and dated independent work. This check used no student records.
+
 ### Standards proposals before the app move on 23 December
 
 **Keep the saved links.** Commit `3abf12d92` protects the four standards files and their review queues. The old command could overwrite the 96 approved IM2 lesson placements in the standards file. It also proposed a rejected IM1 link again. Neither event occurred in the course files.
