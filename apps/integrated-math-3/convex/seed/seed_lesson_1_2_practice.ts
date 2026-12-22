@@ -191,6 +191,18 @@ async function upsertActivity(
     }
     if (previous !== props.prompt) previousProps = { ...props, prompt: previous };
   }
+  if (
+    lessonKey === "2.4" &&
+    example.number === 2 &&
+    mode !== "worked" &&
+    typeof props.prompt === "string"
+  ) {
+    const previous = props.prompt.replace(
+      "Enter the first quotient term and the first product to subtract. Enter the row after you subtract and bring down the constant. Enter the second quotient term and the second product to subtract. Give the remainder, the expanded quotient and the excluded value of the variable.",
+      "Enter the first quotient term, the product you subtract, the new row after subtraction, and the second quotient term. Then enter the expanded quotient, remainder, and restriction from the original divisor.",
+    );
+    if (previous !== props.prompt) previousProps = { ...props, prompt: previous };
+  }
   if (lessonKey === "9.2" && example.number === 2 && mode !== "worked") {
     const { previous, clarified } = lesson92SideLengths[mode];
     if (props.prompt === clarified) previousProps = { ...props, prompt: previous };

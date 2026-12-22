@@ -166,7 +166,7 @@ $$x^2-5x-36=(x+4)(x-9)+0$$
 
 This identity confirms the quotient and remainder for every allowed input.`,
     guided: {
-      prompt: String.raw`Use polynomial long division to simplify $(x^2+6x-112)\div(x-8)$. Enter the first quotient term, the product you subtract, the new row after subtraction, and the second quotient term. Then enter the expanded quotient, remainder, and restriction from the original divisor.`,
+      prompt: String.raw`Use polynomial long division to simplify $(x^2+6x-112)\div(x-8)$. Enter the first quotient term and the first product to subtract. Enter the row after you subtract and bring down the constant. Enter the second quotient term and the second product to subtract. Give the remainder, the expanded quotient and the excluded value of the variable.`,
       fields: [
         {
           id: "first-term",
@@ -184,7 +184,7 @@ This identity confirms the quotient and remainder for every allowed input.`,
       ],
     },
     independent: {
-      prompt: String.raw`Use polynomial long division to simplify $(n^2+7n+10)\div(n+5)$. Enter the first quotient term, the product you subtract, the new row after subtraction, and the second quotient term. Then enter the expanded quotient, remainder, and restriction from the original divisor.`,
+      prompt: String.raw`Use polynomial long division to simplify $(n^2+7n+10)\div(n+5)$. Enter the first quotient term and the first product to subtract. Enter the row after you subtract and bring down the constant. Enter the second quotient term and the second product to subtract. Give the remainder, the expanded quotient and the excluded value of the variable.`,
       fields: [
         { id: "first-term", label: "First quotient term", answer: polynomial("n") },
         { id: "first-product", label: "First product to subtract", answer: polynomial("n^2+5n") },

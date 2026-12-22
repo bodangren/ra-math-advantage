@@ -56,6 +56,23 @@ describe("Lesson 2.4 server grading", () => {
     }
   });
 
+  it.each(["guided", "independent"] as const)(
+    "asks for both scored products in %s Example 2",
+    (mode) => {
+      const prompt = lesson24Examples[1][mode].prompt;
+      expect(prompt).toContain("first product to subtract");
+      expect(prompt).toContain("second product to subtract");
+      const answers = responses(2, mode);
+      for (const field of ["first-product", "second-product"]) {
+        const result = grade(2, mode, { ...answers, [field]: "0" });
+        expect([result.score, result.maxScore]).toEqual([7, 8]);
+        expect(
+          result.submissionData.parts.filter((p) => !p.isCorrect).map((p) => p.partId),
+        ).toEqual([field]);
+      }
+    },
+  );
+
   it("uses the original remainder for a nonmonic divisor", () => {
     const independent = responses(5, "independent");
     const correct = grade(5, "independent", {

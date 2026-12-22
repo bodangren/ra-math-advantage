@@ -4,6 +4,7 @@ import { lesson54Examples } from "@/curriculum/lesson-5-4-revised";
 import { lesson76Examples } from "@/curriculum/lesson-7-6-revised";
 import { lesson84Examples } from "@/curriculum/lesson-8-4-revised";
 import { lesson97Examples } from "@/curriculum/lesson-9-7-revised";
+import { lesson24Examples } from "@/curriculum/lesson-2-4-revised";
 import { lesson92Examples } from "@/curriculum/lesson-9-2-revised";
 import { lesson14Examples } from "@/curriculum/lesson-1-4-revised";
 import {
@@ -13,12 +14,13 @@ import {
   seedLesson76PracticeV2,
   seedLesson97PracticeV2,
   seedLesson84PracticeV2,
+  seedLesson24PracticeV2,
   seedLesson92PracticeV2,
 } from "@/convex/seed/seed_lesson_1_2_practice";
 
 type Row = Record<string, any> & { _id: string };
 
-function makeContext(lesson = 4) {
+function makeContext(lesson = 4, worked?: number[]) {
   let nextId = 0;
   const rows: Record<string, Row[]> = {
     lesson_versions: [
@@ -30,7 +32,7 @@ function makeContext(lesson = 4) {
     lesson_standards: [],
   };
   const workedNumbers =
-    lesson === 4 ? [4, 5, 6, 7, 9, 10, 11] : [4, 5, 6, 8, 9, 10, 11, 12, 14, 15, 16];
+    worked ?? (lesson === 4 ? [4, 5, 6, 7, 9, 10, 11] : [4, 5, 6, 8, 9, 10, 11, 12, 14, 15, 16]);
   const workedSlots = new Map(workedNumbers.map((phaseNumber, index) => [phaseNumber, index + 1]));
   for (let phaseNumber = 1; phaseNumber <= (lesson === 4 ? 13 : 18); phaseNumber += 1) {
     const exampleNumber = workedSlots.get(phaseNumber);
@@ -294,95 +296,118 @@ describe("Teacher checks after an authored activity", () => {
   );
 });
 
-describe("Lesson 9.2 Example 2 side lengths", () => {
-  const oldPrompts = {
-    guided: String.raw`Use Worksheet #7. In a right triangle, angle $A$ is acute and $\tan A=\frac{8}{15}$. Identify the opposite and adjacent leg lengths from the ratio. Find the hypotenuse. Then find the five remaining trigonometric functions.`,
-    independent: String.raw`Use Worksheet #10. In a right triangle, angle $B$ is acute and $\sin B=\frac{4}{9}$. Find the other leg. Then find the five remaining trigonometric functions. Give exact values.`,
-  };
-  async function seeded() {
-    const { ctx, rows } = makeContext();
-    const seed = (time: number) => seedLesson92PracticeV2(ctx as never, "lessons:1" as never, time);
-    await seed(100);
-    const activity = (mode: keyof typeof oldPrompts) =>
-      rows.activities.find(
-        (row) => row.stableActivityId === "math.im3.lesson.9.2.example-2." + mode,
-      )!;
-    return { seed, rows, activity };
-  }
-
-  it("updates the exact previous wording on both original activities and preserves all saved work", async () => {
-    const { rows, seed, activity } = await seeded();
-    const guided = activity("guided");
-    const independent = activity("independent");
-    expect(guided.props.prompt).toContain("The adjacent leg is $15$ units long.");
-    expect(independent.props.prompt).toContain("The hypotenuse is $9$ units long.");
-    rows.activity_submissions = (["guided", "independent"] as const).map((mode) => {
-      const activityId = activity(mode)._id;
-      const practice = lesson92Examples[1]![mode];
-      const answers = Object.fromEntries(practice.fields.map((field) => [field.id, "8"]));
-      const parts = gradeLesson11Practice(practice, answers, true);
-      return {
-        _id: "activity_submissions:" + mode,
-        activityId,
-        userId: "profiles:test",
-        score: parts.filter((part) => part.isCorrect).length,
-        maxScore: parts.length,
-        attemptOrdinal: 1,
-        createdAt: 125,
-        updatedAt: 125,
-        submittedAt: 125,
-        gradedAt: 125,
-        submissionData: {
-          contractVersion: "practice.v1",
-          activityId,
-          mode: mode + "_practice",
-          status: "graded",
-          attemptNumber: 1,
-          submittedAt: new Date(125).toISOString(),
-          answers,
-          parts,
-        },
-      };
-    });
-    const expected = structuredClone(rows);
-    for (const mode of ["guided", "independent"] as const) {
-      const current = activity(mode);
-      expected.activities.find((row) => row._id === current._id)!.updatedAt = 200;
-      current.props = { ...current.props, prompt: oldPrompts[mode] };
+describe.each([
+  {
+    lesson: "2.4",
+    examples: lesson24Examples,
+    load: seedLesson24PracticeV2,
+    guidedText: "second product to subtract",
+    independentText: "second product to subtract",
+    oldPrompts: {
+      guided: String.raw`Use polynomial long division to simplify $(x^2+6x-112)\div(x-8)$. Enter the first quotient term, the product you subtract, the new row after subtraction, and the second quotient term. Then enter the expanded quotient, remainder, and restriction from the original divisor.`,
+      independent: String.raw`Use polynomial long division to simplify $(n^2+7n+10)\div(n+5)$. Enter the first quotient term, the product you subtract, the new row after subtraction, and the second quotient term. Then enter the expanded quotient, remainder, and restriction from the original divisor.`,
+    },
+  },
+  {
+    lesson: "9.2",
+    examples: lesson92Examples,
+    load: seedLesson92PracticeV2,
+    guidedText: "The adjacent leg is $15$ units long.",
+    independentText: "The hypotenuse is $9$ units long.",
+    oldPrompts: {
+      guided: String.raw`Use Worksheet #7. In a right triangle, angle $A$ is acute and $\tan A=\frac{8}{15}$. Identify the opposite and adjacent leg lengths from the ratio. Find the hypotenuse. Then find the five remaining trigonometric functions.`,
+      independent: String.raw`Use Worksheet #10. In a right triangle, angle $B$ is acute and $\sin B=\frac{4}{9}$. Find the other leg. Then find the five remaining trigonometric functions. Give exact values.`,
+    },
+  },
+])(
+  "Lesson $lesson Example 2 directions",
+  ({ lesson, examples, load, oldPrompts, guidedText, independentText }) => {
+    async function seeded() {
+      const { ctx, rows } = makeContext(4, lesson === "2.4" ? [4, 5, 6, 8, 9] : undefined);
+      const seed = (time: number) => load(ctx as never, "lessons:1" as never, time);
+      await seed(100);
+      const activity = (mode: keyof typeof oldPrompts) =>
+        rows.activities.find(
+          (row) => row.stableActivityId === "math.im3.lesson." + lesson + ".example-2." + mode,
+        )!;
+      return { seed, rows, activity };
     }
-    await seed(200);
-    expect(rows).toEqual(expected);
-    await seed(300);
-    expect(rows).toEqual(expected);
-  });
 
-  it.each([
-    "prompt",
-    "stored field",
-    "component",
-    "SRS flag",
-    "grading",
-    "approval",
-    "duplicate",
-    "other example",
-  ])("rejects conflicting %s data without replacing it", async (conflict) => {
-    const { seed, rows, activity } = await seeded();
-    const row =
-      conflict === "other example"
-        ? rows.activities.find(
-            (candidate) => candidate.stableActivityId === "math.im3.lesson.9.2.example-1.guided",
-          )!
-        : activity("guided");
-    row.props = { ...row.props, prompt: oldPrompts.guided };
-    if (conflict === "prompt") row.props.prompt += " Teacher revision.";
-    if (conflict === "stored field") row.props.fields = row.props.fields.slice(1);
-    if (conflict === "component") row.componentKey = "fill-in-the-blank";
-    if (conflict === "SRS flag") row.srsEligible = true;
-    if (conflict === "grading") row.gradingConfig.partialCredit = false;
-    if (conflict === "approval") row.approval = { status: "approved" };
-    if (conflict === "duplicate") rows.activities.push({ ...row, _id: "activities:duplicate" });
-    const expected = structuredClone(rows);
-    await expect(seed(200)).rejects.toThrow(/conflicts|duplicate/i);
-    expect(rows).toEqual(expected);
-  });
-});
+    it("updates the exact previous wording on both original activities and preserves all saved work", async () => {
+      const { rows, seed, activity } = await seeded();
+      const guided = activity("guided");
+      const independent = activity("independent");
+      expect(guided.props.prompt).toContain(guidedText);
+      expect(independent.props.prompt).toContain(independentText);
+      rows.activity_submissions = (["guided", "independent"] as const).map((mode) => {
+        const activityId = activity(mode)._id;
+        const practice = examples[1]![mode];
+        const answers = Object.fromEntries(practice.fields.map((field) => [field.id, "8"]));
+        const parts = gradeLesson11Practice(practice, answers, true);
+        return {
+          _id: "activity_submissions:" + mode,
+          activityId,
+          userId: "profiles:test",
+          score: parts.filter((part) => part.isCorrect).length,
+          maxScore: parts.length,
+          attemptOrdinal: 1,
+          createdAt: 125,
+          updatedAt: 125,
+          submittedAt: 125,
+          gradedAt: 125,
+          submissionData: {
+            contractVersion: "practice.v1",
+            activityId,
+            mode: mode + "_practice",
+            status: "graded",
+            attemptNumber: 1,
+            submittedAt: new Date(125).toISOString(),
+            answers,
+            parts,
+          },
+        };
+      });
+      const expected = structuredClone(rows);
+      for (const mode of ["guided", "independent"] as const) {
+        const current = activity(mode);
+        expected.activities.find((row) => row._id === current._id)!.updatedAt = 200;
+        current.props = { ...current.props, prompt: oldPrompts[mode] };
+      }
+      await seed(200);
+      expect(rows).toEqual(expected);
+      await seed(300);
+      expect(rows).toEqual(expected);
+    });
+
+    it.each([
+      "prompt",
+      "stored field",
+      "component",
+      "SRS flag",
+      "grading",
+      "approval",
+      "duplicate",
+      "other example",
+    ])("rejects conflicting %s data without replacing it", async (conflict) => {
+      const { seed, rows, activity } = await seeded();
+      const row =
+        conflict === "other example"
+          ? rows.activities.find(
+              (candidate) =>
+                candidate.stableActivityId === "math.im3.lesson." + lesson + ".example-1.guided",
+            )!
+          : activity("guided");
+      row.props = { ...row.props, prompt: oldPrompts.guided };
+      if (conflict === "prompt") row.props.prompt += " Teacher revision.";
+      if (conflict === "stored field") row.props.fields = row.props.fields.slice(1);
+      if (conflict === "component") row.componentKey = "fill-in-the-blank";
+      if (conflict === "SRS flag") row.srsEligible = true;
+      if (conflict === "grading") row.gradingConfig.partialCredit = false;
+      if (conflict === "approval") row.approval = { status: "approved" };
+      if (conflict === "duplicate") rows.activities.push({ ...row, _id: "activities:duplicate" });
+      const expected = structuredClone(rows);
+      await expect(seed(200)).rejects.toThrow(/conflicts|duplicate/i);
+      expect(rows).toEqual(expected);
+    });
+  },
+);
