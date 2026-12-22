@@ -38,11 +38,32 @@ Use the [combined objective worksheets](#independent-work-for-combined-objective
 **Before the first class**
 
 1. Verify school accounts, enrollment, published editions and assignments in each course. Use a student account to submit a wrong answer. Check the earlier step, help and a new problem. Verify the first score and the new attempt in the teacher view.
-2. Review the assessment questions, time limits, keys and scoring with teachers. Keep 84 IM3 mastery holds and four withdrawals in effect.
+2. Review the [revised assessments](#tests-and-retakes-on-22-december), time limits, keys and scoring with teachers. Keep 84 IM3 mastery holds and four withdrawals in effect.
 3. Review the 98 draft prerequisites. Of these, 29 start in a prior course. Verify that each proposed skill match requires equivalent work. Check a student who enters a later course without an earlier record. A missing result gives no evidence of failure.
 4. Verify the test version and instructional areas on the school's NWEA MAP Growth Integrated Math 1, 2 and 3 reports. Use the [matching guide](#match-student-evidence-to-map-growth-on-22-december) to compare each student's dated evidence with the same test and area. Local checks cover 12 areas. A school correlation still needs matched school results.
 
 **Grading in January.** The server scores supported answers. Teachers use rubrics for work that requires judgment. The [artificial intelligence (AI) grading plan](../../archive/openrouter-sdk-ai-layer_20261114/spec.md#follow-up-work) requires a later evaluation with real work that teachers have scored. No AI score changes student mastery in these four courses.
+
+### Tests and retakes on 22 December
+
+**Use the current forms.** Open **Tests and retakes** on the teacher dashboard. Select the block. Check the time, materials and methods before you print. The [assessment schedule](#classroom-assessments-on-20-december) still has 44 tests or quizzes and 44 retakes. Print each student copy separately. Keep scoring guides and unused retakes private. Replace earlier local copies before use.
+
+The review covered 734 questions. It changed the wording, solution or scoring criteria for 49 questions. Each question still has two points. Check each part before assigning either point. Keep the original score and retake score separate. Use the individual work to identify a step to check. A score alone cannot establish the cause of an error.
+
+| Course | Questions reviewed | Questions changed | Example of the correction |
+|---|---:|---:|---|
+| [IM1](../../../apps/integrated-math-1/curriculum/assessment-forms.json) | 186 | 11 | In Lesson 5.5, a strong linear association can coexist with a curve in the residual plot. Check the interpretation of the correlation. |
+| [IM2](../../../apps/integrated-math-2/curriculum/assessment-forms.json) | 192 | 9 | In Lesson 12.6, dividing the equation by 2 divides its discriminant by 4. Accept a consistent substitution and the same roots. |
+| [IM3](../../../apps/integrated-math-3/curriculum/assessment-forms.json) | 134 | 15 | In Lesson 2.2, require an estimate from a graph. In Lesson 9.5, check the three secant branches and the asymptotes. |
+| [AP Precalculus](../../../apps/pre-calculus/curriculum/assessment-forms.json) | 222 | 14 | In Topic 3.8, accept an explanation from the period of the transformed tangent. In Topic 4.9, accept displacement magnitude for the straight motion at constant velocity. |
+
+**After an error.** In IM3 Lesson 8.4, a student can classify the count and the time correctly but omit a weight from the mean. Use [the variable and distribution questions](../../../outputs/hs-curriculum-review.html#objective-IM3-M08-O05) to check the table and the weighted sum separately. Keep evidence for the classification. Use a different example after instruction.
+
+**Verification.** The new checks first failed on the earlier forms. After the changes, 141 related tests passed. Each app passed its type check and build. Formatting, lint, project type checks, the package build and Measure Doctor passed. A second reader checked the revisions.
+
+In disposable local classes, the guest and student accounts could not open the selected teacher pages. Teachers opened all 88 student copies and 88 keys. Chrome printed 318 A4 pages. The first comparison flagged ten copies because the PDF reader returned a different apostrophe. A visual check and a second comparison confirmed the text. Each question stayed with its solution and point rules on the teacher copy. Student copies omitted the answers.
+
+**Release limits.** Teachers must still check the time limit, difficulty and scoring in class. These checks did not publish a form, change a grade or verify a school account.
 
 ### Independent work for combined objectives on 22 December
 
