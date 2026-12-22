@@ -29,6 +29,14 @@ The attached skills have six incoming hard prerequisites in the pinned graph. Ea
 | Understand and use the imaginary unit | Solve quadratics with nonreal roots by using the quadratic formula | Keep. The negative discriminant requires the imaginary unit to write the two roots. Reveal pp. 21 and 44. Word extra practice Int3_0106, items 9–13. |
 | Find compositions of functions | Verify inverse relations with compositions | Keep. The student calculates both compositions before testing for the identity function. Reveal pp. 161 and 170. Int3_0401 and Int3_0402 Word practice, Examples 4–6. |
 
+## Module 9 review on 22 December
+
+The [candidate review](./hs-curricular-coherence-review.md#im3-module-9-graph-on-22-december) retains 22 assignments and 16 holds. The table below records the original credit decisions. The eight new skills give teachers separate checks. They carry no new automatic credit.
+
+Reveal p. 418 and Word exercises 4, 9 and 22 distinguish a directed drawing (974) from coterminal measures (1003). Reveal p. 420 and Word exercises 36, 50 and 53 distinguish angle conversion (975) from arc length (1004). A student can find the clock angle as a fraction of a turn. Converting from degrees is optional.
+
+Check the [period](../../../outputs/hs-curriculum-review.html#prerequisites-1006) in 9.3-3. Check the [angle reduction and value](../../../outputs/hs-curriculum-review.html#prerequisites-1007) in 9.3-5. For 9.3-4, the periodic evaluation question checks one part only. Use a new [sinusoidal model](../../../outputs/hs-curriculum-review.html#prerequisites-845) to check the starting height, rule and graph.
+
 ## Module 8 review on 22 December
 
 The [candidate review](./hs-curricular-coherence-review.md#im3-module-8-on-22-december) retains 17 assignments, seven holds and one withdrawal. Grade the revised 8.2-1 comparison only when the current edition and all four fields match. Never treat an earlier two-part score as a comparison. The new checks give feedback. They do not restore automatic mastery.
@@ -47,8 +55,6 @@ The 30 examples retain 18 assignments, 11 holds and one withdrawal. Check graph 
 
 ## Graph changes still open
 
-- Split the combined Lesson 9-1 drawing and coterminal skill. Reveal p. 418 and Word items 4, 9, and 22 assess different products. Use one skill for drawing a standard-position angle and one for finding coterminal angles.
-- Split the Lesson 9-1 conversion and arc-length skill. Reveal p. 420 and Word items 36, 50, and 53 separate the operations. The clock arc-length task supplies a fraction of one revolution. It can be solved directly in radians. Keep the conversion and arc-length skills independently creditable.
 - Add a narrow square-root domain and range skill for 4-4 Example 1. Reveal p. 184 and Word exercise 6 require algebraic domain and range. The graph construction starts in Example 2.
 
 ## All example decisions
