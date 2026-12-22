@@ -101,12 +101,15 @@ function main() {
 
   // Check each seed file
   for (const lesson of seedLessons) {
-    if (!lesson.lessonSlug) {
+    // A practice helper shares its parent lesson. Check its component keys under its own name.
+    if (lesson.lessonSlug) {
+      seededSlugs.add(lesson.lessonSlug);
+    } else if (
+      !lesson.filename.endsWith("_practice.ts") ||
+      !seedLessons.some((seed) => seed.filename === lesson.filename.replace("_practice.ts", ".ts"))
+    ) {
       errors.push(`${lesson.filename}: could not extract lessonSlug`);
-      continue;
     }
-
-    seededSlugs.add(lesson.lessonSlug);
 
     // Check component keys against registry
     for (const key of lesson.componentKeys) {
@@ -144,7 +147,7 @@ function main() {
 
   console.log("\n🔍 Seed Lesson Data Integrity Validator\n");
 
-  console.log(`   Seed files scanned:         ${seedLessons.length}`);
+  console.log(`   Lesson seeds scanned:       ${seededSlugs.size}`);
   console.log(`   Curriculum lesson dirs:     ${curriculumSlugs.size}`);
   console.log(`   Registered component keys:  ${registeredKeys.size}`);
   console.log();
