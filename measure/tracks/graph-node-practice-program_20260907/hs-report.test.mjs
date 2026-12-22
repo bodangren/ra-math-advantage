@@ -4051,6 +4051,10 @@ test("AP practice history separates the latest missed operations from written wo
   assert.equal(await panel.count(), 1);
   await panel.locator("summary").click();
   assert.match(await panel.innerText(), /Review your steps/);
+  assert.match(await panel.innerText(), /Share these steps/);
+  assert.match(await panel.innerText(), /Unshared answers stay private/);
+  assert.match(await panel.innerText(), /export excludes step answers/);
+  assert.doesNotMatch(await panel.innerText(), /Only the student screen shows/);
   const box = page.locator("#transfer-evidence");
   const message = page.locator("#transfer-message");
   const list = page.locator("#transfer-list");
