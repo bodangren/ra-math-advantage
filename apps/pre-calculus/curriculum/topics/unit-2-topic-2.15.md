@@ -39,9 +39,9 @@ Passwater introduces semi-log plots as a tool for visualizing exponential data t
 **Example 1:** English American population on semi-log plot — justify why exponential model is appropriate.
 - The plot appears linear on the semi-log scale, which is the signature of exponential data.
 
-**Example 2:** Mr. Passwater's joke spreading — P(t) graphed on semi-log. Which function could model P?
+**Example 2.** Which function gives an exact straight line with a positive slope when the output axis uses a logarithmic scale?
 - (A) P(t) = 2 + 2t (linear) — would NOT appear linear on semi-log
-- (B) P(t) = 2 + 2^t (exponential with translation) — would appear approximately linear
+- (B) P(t) = 2 + 2^t (exponential with translation) gives 3, 4 and 6 at inputs 0, 1 and 2. The ratios 4/3 and 6/4 differ. The points approach a line at large inputs, but the full plot curves.
 - (C) P(t) = 2 + 2 log(t) (logarithmic) — would curve on semi-log
 - (D) P(t) = 2 · 2^t (exponential) — would appear perfectly linear on semi-log ✓
 

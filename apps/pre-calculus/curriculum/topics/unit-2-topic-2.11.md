@@ -31,7 +31,9 @@ Use the example and problem numbers from the student lesson. The worksheet numbe
 
 ## Passwater Scaffolding Notes
 
-Passwater presents logarithmic functions as having inverse relationships with exponential functions for their key characteristics. Scaffolding: (1) write limit statements for basic log functions like f(x) = log(x), then more complex forms like g(x) = 3 − 2 log(x), (2) determine increasing/decreasing and concave up/down for functions like f(x) = log₃(2x) and h(x) = log₆(4 − x), (3) find constant k from logarithmic function tables (e.g., f: x: 1,2,k,8,16 → f(x): 1,2,3,4,5 where k = 4 since inputs double), (4) find domain and range including transformed functions like g(x) = 5 log(3x − 1) − 2. Misconception: left end behavior is at x → 0⁺ (not x → −∞); domain of log is always restricted.
+Passwater presents logarithmic functions as having inverse relationships with exponential functions for their key characteristics. Scaffolding: (1) write limit statements for basic log functions like f(x) = log(x), then more complex forms like g(x) = 3 − 2 log(x), (2) determine increasing/decreasing and concave up/down for functions like f(x) = log₃(2x) and h(x) = log₆(4 − x), (3) find constant k from logarithmic function tables (e.g., f: x: 1,2,k,8,16 → f(x): 1,2,3,4,5 where k = 4 since inputs double), (4) find domain and range including transformed functions like g(x) = 5 log(3x − 1) − 2.
+
+Find the domain before you describe the ends of the graph. For log(x), the domain is x > 0. Approach 0 from the right. For log₆(4 − x), the domain is x < 4. As x → 4⁻, log₆(4 − x) → −∞. As x → −∞, log₆(4 − x) → +∞.
 
 ## Guided Practice
 
@@ -84,7 +86,7 @@ Students write limit statements for functions like f(x) = 2 log₃(x), g(x) = �
   - Guided Practice: Students find domain/range of g(x) = 5 log(3x − 1) − 2 and find k from tables.
   - Independent Practice: Worksheet A problems 1–16 (limit statements, MC, table problems, domain/range).
   - Exit Evidence: "Write the limit statements for f(x) = −log(x). State the domain."
-  - CAP Reflection: "Why is the left end behavior of a log function at x → 0⁺ rather than x → −∞?"
+  - CAP Reflection: "Which end of the graph approaches the vertical asymptote for log(x)? What changes for log₆(4 − x)?"
 
 ## Lesson answers
 

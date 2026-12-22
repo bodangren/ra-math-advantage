@@ -171,3 +171,28 @@ it("checks the four-unit shift separately from the three-unit shift in Topic 2.4
     expect(f / g).toBe(2);
   }
 });
+
+const topicGuide = (n: number) => read("curriculum/topics/unit-2-topic-2." + n + ".md");
+it("checks both possible outcomes when a student reverses a composition", () => {
+  const guide = topicGuide(7);
+  expect(guide).not.toContain("Misconception: f(g(x)) ≠ g(f(x))");
+  expect(guide).toContain("f(g(x)) = g(f(x)) = x + 5");
+  expect(guide).toContain("2x + 4");
+});
+it("uses the right domain endpoint for a logarithm of a decreasing input", () => {
+  const guide = topicGuide(11);
+  expect(guide).not.toContain("the left end behavior of a log function at x → 0⁺");
+  expect(guide).toContain("As x → 4⁻, log₆(4 − x) → −∞");
+  expect(guide).toContain("As x → −∞, log₆(4 − x) → +∞");
+});
+it("keeps negative inputs in the domain of the logarithm of a square", () => {
+  const notes = topicGuide(12).split("## Passwater Scaffolding Notes")[1].split("## Guided Practice")[0];
+  expect(notes).toContain("For x ≠ 0, log(x²) = 2 log|x|");
+  expect(notes).toContain("For x > 0");
+});
+it("checks the shifted model against the exact semi-log line", () => {
+  const guide = topicGuide(15);
+  const y = [0, 1, 2].map((x) => 2 + 2 ** x);
+  expect(guide).toContain(y[1] + "/" + y[0] + " and " + y[2] + "/" + y[1]);
+  expect(guide).not.toContain("would appear approximately linear");
+});

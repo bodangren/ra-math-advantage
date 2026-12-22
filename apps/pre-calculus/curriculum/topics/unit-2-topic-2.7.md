@@ -39,7 +39,9 @@ Use the example and problem numbers from the student lesson. The worksheet numbe
 
 ## Passwater Scaffolding Notes
 
-Passwater introduces composition by "plugging an output of one function back into another." The key scaffold: always start on the inside (right). If given f(g(x)): (1) evaluate g(x) first, (2) use the answer and plug it into f. Two notations are presented: f(g(x)) and (f∘g)(x), both read as "f composed with g of x" or "f of g of x." Scaffolding progresses from simple numerical evaluation (f(g(3))) to algebraic expressions (f(g(x)) = 6x − 2) to mixed representations (graphs, tables, piecewise, verbal descriptions). Worksheet A uses f(x) = 4x − 5, g(x) = x² − 2x + 4, h(x) = 3(2)^x, k(x) = 3 − 2x. Misconception: f(g(x)) ≠ g(f(x)) — order matters.
+Passwater introduces composition by "plugging an output of one function back into another." The key scaffold: always start on the inside (right). If given f(g(x)): (1) evaluate g(x) first, (2) use the answer and plug it into f. Two notations are presented: f(g(x)) and (f∘g)(x), both read as "f composed with g of x" or "f of g of x." Scaffolding progresses from simple numerical evaluation (f(g(3))) to algebraic expressions (f(g(x)) = 6x − 2) to mixed representations (graphs, tables, piecewise, verbal descriptions). Worksheet A uses f(x) = 4x − 5, g(x) = x² − 2x + 4, h(x) = 3(2)^x, k(x) = 3 − 2x.
+
+Check both orders. With f(x) = x + 2 and g(x) = x + 3, f(g(x)) = g(f(x)) = x + 5. Now change g to g(x) = 2x. Then f(g(x)) = 2x + 2 and g(f(x)) = 2x + 4. Ask the student to identify the inner function in each order.
 
 ## Guided Practice
 

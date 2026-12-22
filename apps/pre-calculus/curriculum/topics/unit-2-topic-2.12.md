@@ -31,7 +31,9 @@ Use the example and problem numbers from the student lesson. The worksheet numbe
 
 ## Passwater Scaffolding Notes
 
-Passwater derives log properties from exponent properties, since log expressions can be written in exponential form. Scaffolding: (1) condense sums/differences of logs into single expressions using product, quotient, and power properties, (2) identify equivalent forms in MC (e.g., which is equivalent to log₃(x²/y)?), (3) show that horizontal dilation ↔ vertical translation for logs: log(6x) = log(6) + log(x) = g(x) + log(6), so k = log 6, (4) show all log bases are vertical dilations of each other using change of base. Key misconceptions: log(a + b) ≠ log(a) + log(b) — you can only split products, not sums; log(x²) = 2 log(x), NOT (log x)².
+Passwater derives log properties from exponent properties, since log expressions can be written in exponential form. Scaffolding: (1) condense sums/differences of logs into single expressions using product, quotient, and power properties, (2) identify equivalent forms in MC (e.g., which is equivalent to log₃(x²/y)?), (3) show that horizontal dilation ↔ vertical translation for logs: log(6x) = log(6) + log(x) = g(x) + log(6), so k = log 6, (4) show all log bases are vertical dilations of each other using change of base.
+
+Check the original domain. For x ≠ 0, log(x²) = 2 log|x|. For x > 0, this is 2 log(x). For example, x = −10 gives log(100) = 2 in base 10. The expression 2 log(−10) has no real value. The product rule does not apply to a sum. Check that log(10 + 100) differs from log(10) + log(100).
 
 ## Guided Practice
 
