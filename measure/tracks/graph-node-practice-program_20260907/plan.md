@@ -558,7 +558,11 @@ This is in-scope implementation. Use the existing graph repair plans as detailed
     - [x] Correct the Unit 2 teacher notes on composition order, logarithm domains and exact fit. Verify the examples and reflection prompts. `5567d9d39`
     - [x] Check [AP Topics 2.7 to 2.15](./hs-curricular-coherence-review.md#ap-composition-and-logarithms-on-23-december). Verify the last 14 Unit 2 skills, 69 scored parts per set, 42 written tasks and teacher keys. Compare the original graphs in student and teacher views. `9ed0b1372`
     - [x] Check the intercept and output separately in Topic 2.14. Link the two scores for objective 2.13.A to the four methods on the worksheet. `7dd452b81`
-    - [ ] Continue independent checks in Units 3 and 4. Start with periodic functions and sketches in Topic 3.1. Check each response and link to earlier work.
+    - [x] Check [AP periodic functions and sketches](./hs-curricular-coherence-review.md#ap-periodic-functions-and-models-on-23-december). Separate period, equivalent input, output and sketch in Topic 3.1. `64b3b45f4`
+    - [x] Check unit circle values, terminal slopes, reference angles and coordinates in Topics 3.2 and 3.3. Use exact fractions. Keep Topic 3.13 extensions separate. `64b3b45f4`
+    - [x] Check parent graphs, parameters, transformations and models in Topics 3.4 to 3.7. Verify all 22 attempts, 33 written tasks and links to earlier questions across seven topics. `64b3b45f4`
+    - [x] Verify the two equivalent sine rules on the Topic 3.6 key at all five points. Keep the solutions off the student copy. `64b3b45f4`
+    - [ ] Continue independent checks in Topics 3.8 to 3.15 and Unit 4. Check tangent transformations separately from construction. Check each response and link to earlier work.
     - [ ] Verify the return to a different independent problem in each school course. Test a student who enters a later course without earlier results. Confirm the teacher decision before the student skips work.
     - [ ] Verify the [school release path](./hs-curricular-coherence-review.md#school-release-on-22-december) in the release tracks. Check the IM3 and AP Precalculus pilot. Verify both later imports before reporting four courses live.
     - [x] Verify the [IM3 Module 9 graph and teacher checks](./hs-curricular-coherence-review.md#im3-module-9-graph-on-22-december). Separate 23 optional links from the 130 prerequisites. Match the exported codes to the IM2 reciprocal, IM3 reference angle and AP unit circle checks. See `92fc42b` and `f60d427d5`.
