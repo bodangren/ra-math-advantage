@@ -1,6 +1,8 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import { lessonChecks } from "../../lib/lesson-checks-6-9";
+import { lessonChecks as early } from "../../lib/lesson-checks-1-5";
+import { lessonChecks as geometry } from "../../lib/lesson-checks-10-14";
 import practice from "../../curriculum/lesson-practice.json";
 
 function answers(lesson: string, index = 0) {
@@ -247,4 +249,69 @@ it("separates direction, inclusion, elimination, repeated growth and table denom
   const column = lessonChecks["module-9-lesson-7"][2].returnTask.choiceChecks!;
   expect(column["60% of B ride"]).toMatch(/denominator|column total/i);
   expect(column["40% of riders are in B"]).toMatch(/numerator|count.*B/i);
+});
+
+it("gives all 61 checks a fresh final problem with one selectable answer", () => {
+  const checks = [early, lessonChecks, geometry].flatMap((bank) => Object.values(bank).flat());
+  expect(checks).toHaveLength(61);
+  const used = new Set(
+    Object.values(practice).flatMap(({ checkpoint, review, paper }) => [
+      checkpoint.prompt,
+      review.step.prompt,
+      review.retry.prompt,
+      review.specific.prompt,
+      paper.prompt,
+    ]),
+  );
+  for (const check of checks) {
+    for (const target of [check.entry, check.returnTask]) {
+      used.add(target.prompt);
+      for (const pair of [check, ...Object.values(target.choicePractice ?? {})]) {
+        used.add(pair.step.prompt);
+        used.add(pair.retry.prompt);
+      }
+    }
+  }
+  for (const { title, confirmation: q } of checks) {
+    expect(q, title).toBeDefined();
+    if (!q) continue;
+    expect(used.has(q.prompt), title).toBe(false);
+    used.add(q.prompt);
+    expect(q.choices).toContain(q.answer);
+    expect([3, 4]).toContain(q.choices.length);
+    expect(new Set(q.choices).size).toBe(q.choices.length);
+    expect(q.explanation.trim().length).toBeGreaterThan(25);
+  }
+});
+it("checks the final bounds, systems, factors and table denominators", () => {
+  const keys = (id: string) =>
+    lessonChecks["module-" + id.replace(".", "-lesson-")].map((c) => c.confirmation?.answer);
+  expect(keys("6.1")).toEqual(["Open at 7, right", "13 + 4n ≤ 65"]);
+  expect(keys("6.4")).toEqual([
+    "x < −1 or x > 7",
+    "−6 ≤ x ≤ 2",
+    "x ≤ −5 or x ≥ 3, then −5 < x < 3",
+  ]);
+  expect(keys("6.5")).toEqual([
+    String(Math.floor((92 - 3 * 9) / 7)),
+    "y ≥ 4x − 6, solid, above",
+    "y < −2x + 7, below",
+    "Solid, away from (2, 1)",
+  ]);
+  expect(keys("7.1")).toEqual(["(5, 8), x = 5", "None, one, infinitely many"]);
+  expect(keys("7.3")).toEqual(["5x = 15, (3, −2)"]);
+  expect(keys("7.4")).toEqual(["2 and 3, 17x = 34, (2, 1)", "14x = 42, (3, −1)"]);
+  expect(keys("7.5")).toEqual(["Only (4, 3)"]);
+  expect(keys("8.1")).toEqual([5 * 3 ** 3 + " plants after 3 weeks"]);
+  expect(keys("8.4")).toEqual([((1.1 ** 3 - 1) * 100).toFixed(1) + "% growth"]);
+  expect(keys("9.4")).toEqual([String(9 - -17), "−8, −3, 3, 9, 13"]);
+  expect(keys("9.7")).toEqual([
+    "40%, 60% / 75%, 25%",
+    "15%, 35% / 30%, 20%",
+    "70% of swimmers are in A",
+    "35% are red pens, 60% are red",
+    String(31 - (42 - 23)),
+    String(87 - 26 - 14),
+    "A by " + ((27 / 36) * 100 - (24 / 40) * 100) + " percentage points",
+  ]);
 });

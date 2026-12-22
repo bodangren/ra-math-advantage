@@ -164,6 +164,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "The exponent applies to (−2) only. Its square is 4. Calculate 5 × 4 − 6 = 14.",
       },
+      confirmation: {
+        prompt: "Evaluate 2a² − 11 when a = −6.",
+        choices: ["−83", "61", "133"],
+        answer: "61",
+        explanation:
+          "Square the input before multiplying by 2. The square of −6 is 36, so 2(36) − 11 = 61.",
+      },
       returnTask: {
         prompt: "When t = −4, what is 8 − 3t²?",
         choices: ["56", "−40", "80", "−136"],
@@ -205,6 +212,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         choices: ["0.3", "5.7", "4.5"],
         answer: "4.5",
         explanation: "Compute 3 × 2 = 6 and 5 × 0.3 = 1.5. Subtract to obtain 4.5.",
+      },
+      confirmation: {
+        prompt: "Write 8.6 as 8 + 0.6. Which sum gives 3 × 8.6 by distribution?",
+        choices: ["24 + 18 = 42", "24 + 0.6 = 24.6", "24 + 1.8 = 25.8"],
+        answer: "24 + 1.8 = 25.8",
+        explanation:
+          "Multiply both terms by 3. Three groups of six tenths give 18 tenths. Add 1.8 to 24 to get 25.8.",
       },
       returnTask: {
         prompt: "Use 4.6 = 5 − 0.4. Which difference gives 3 × 4.6 after distribution?",
@@ -249,6 +263,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         choices: ["−6", "6", "18", "−30"],
         answer: "−6",
         explanation: "Squaring (−2) gives 4. Then 6 − 3 × 4 = −6.",
+      },
+      confirmation: {
+        prompt: "Find 3|4r + 7| − 5 when r = −4.",
+        choices: ["64", "−32", "22"],
+        answer: "22",
+        explanation:
+          "The expression inside the bars is −16 + 7 = −9. Its absolute value is 9. Multiply by 3 and subtract 5 to get 22.",
       },
       returnTask: {
         prompt: "Find 4 + 2|5p + 8| when p = −3.",
@@ -295,6 +316,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         choices: ["−17", "17", "7", "−7"],
         answer: "7",
         explanation: "Add 12 to both sides. Then w = 7. Check that 7 − 12 = −5.",
+      },
+      confirmation: {
+        prompt:
+          "Six identical lamps cost $102 in all. Let p be the price of one lamp in dollars. Which equation and price fit?",
+        choices: ["p + 6 = 102, p = $96", "6p = 102, p = $17", "p/6 = 102, p = $612"],
+        answer: "6p = 102, p = $17",
+        explanation:
+          "The total is six times the price of one lamp. Divide 102 by 6 to get 17. Check that 6 × 17 = 102.",
       },
       returnTask: {
         prompt:
@@ -346,6 +375,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "Substitute 5 for t. Find the difference inside the parentheses. Then 7(5 − 2) = 7 × 3 = 21.",
       },
+      confirmation: {
+        prompt: "Solve 7x + 9 = −19. Which solution and substitution are correct?",
+        choices: ["x = −2, 7(−2) + 9 = −19", "x = −4, 7(−4) + 9 = −19", "x = 4, 7(4) + 9 = −19"],
+        answer: "x = −4, 7(−4) + 9 = −19",
+        explanation:
+          "Subtract 9 to get 7x = −28. Divide by 7 to get x = −4. The original left side is −28 + 9 = −19.",
+      },
       returnTask: {
         prompt: "Solve 3(x − 4) = 6. Which substitution confirms the solution?",
         choices: ["x = −2, 3(−2 − 4) = 6", "x = 10, 3(10 − 4) = 6", "x = 6, 3(6 − 4) = 6"],
@@ -388,6 +424,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "Multiply by 6, t = −24",
         explanation:
           "Multiply both sides by 6 to undo division by 6. Then t = 6(−4) = −24. Check that −24/6 = −4.",
+      },
+      confirmation: {
+        prompt: "Solve −5(x − 7) = 20. Which solution and check are correct?",
+        choices: ["x = 11, −5(11 − 7) = 20", "x = 3, −5(3 − 7) = 20", "x = −11, −5(−11 − 7) = 20"],
+        answer: "x = 3, −5(3 − 7) = 20",
+        explanation:
+          "Divide by −5 first. This gives x − 7 = −4. Add 7 to get 3. Substitution gives −5(−4) = 20.",
       },
       returnTask: {
         prompt: "Solve 3(x + 1) = −21. Which solution and check are correct?",
@@ -436,6 +479,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "Subtract 11 from both sides to obtain 4x = −8. Divide both sides by 4 to get x = −2. Check that 4(−2) + 11 = 3.",
       },
+      confirmation: {
+        prompt: "Solve 5(x + 3) = 2x − 9. Which expanded equation and solution fit?",
+        choices: ["5x + 15 = 2x − 9, x = 2", "5x + 3 = 2x − 9, x = −4", "5x + 15 = 2x − 9, x = −8"],
+        answer: "5x + 15 = 2x − 9, x = −8",
+        explanation:
+          "Multiply both x and 3 by 5. Subtract 2x and then 15 to get 3x = −24. Divide by 3 to get −8.",
+      },
       returnTask: {
         prompt:
           "Solve (x + 4)/3 = (x − 1)/2. Which equation after clearing the fractions and which solution are correct?",
@@ -480,6 +530,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         choices: ["78", "−78", "138", "66"],
         answer: "66",
         explanation: "Square (−6) to get 36. Then 2 × 36 + (−6) = 66.",
+      },
+      confirmation: {
+        prompt: "Let h(n) = 3n² + 6n − 8. Find h(−5).",
+        choices: ["97", "37", "−113"],
+        answer: "37",
+        explanation:
+          "The square is 25, but the linear term is 6(−5) = −30. Combine 75 − 30 − 8 to get 37.",
       },
       returnTask: {
         prompt: "For g(s) = 7 − s² + 4s, what is g(−3)?",
@@ -527,6 +584,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "y = 4x − 9",
         explanation:
           "Write the slope as the coefficient of x. Add the initial value −9 to get y = 4x − 9.",
+      },
+      confirmation: {
+        prompt:
+          "A tank starts with 136 L of water. It drains at 8 L per minute. Which model gives the volume V in liters after t minutes until the tank is empty?",
+        choices: ["V = 8 − 136t", "V = 136 − 8t", "V = 136 + 8t"],
+        answer: "V = 136 − 8t",
+        explanation:
+          "At t = 0 the volume is 136 L. Every minute removes 8 L, so the coefficient of t must be −8.",
       },
       returnTask: {
         prompt:
@@ -576,6 +641,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "Use −2 for the coefficient of x and −8 for the constant term. The equation is y = −2x − 8.",
       },
+      confirmation: {
+        prompt:
+          "A line has slope 5 and passes through (−3, −2). Choose its slope-intercept equation.",
+        choices: ["y = 5x − 2", "y = 5x + 13", "y = 5x − 17"],
+        answer: "y = 5x + 13",
+        explanation:
+          "Substitute into y = 5x + b. The equation −2 = −15 + b gives b = 13. The point has x = −3, so it is not the intercept.",
+      },
       returnTask: {
         prompt: "The slope is −3. The line contains (5, −8). Choose its slope-intercept equation.",
         choices: ["y = −3x − 23", "y = −3x + 7", "y = −3x − 8"],
@@ -619,6 +692,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "1/2",
         explanation:
           "Subtract in the same point order. The slope is (−1 − 3)/(−2 − 6) = (−4)/(−8) = 1/2.",
+      },
+      confirmation: {
+        prompt: "Which line in slope-intercept form passes through (−2, 8) and (4, −10)?",
+        choices: ["y = −3x + 8", "y = 3x + 14", "y = −3x + 2"],
+        answer: "y = −3x + 2",
+        explanation:
+          "The slope is (−10 − 8)/(4 + 2) = −3. Use 8 = (−3)(−2) + b to get b = 2. At x = 4 the line gives −10.",
       },
       returnTask: {
         prompt:
@@ -668,6 +748,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "y + 1 = −4(x − 5)",
         explanation: "Write y − (−1) = −4(x − 5). The left side is y + 1.",
       },
+      confirmation: {
+        prompt:
+          "At minute 5 a swimmer has 56 m left. The remaining distance falls by 7 m each minute. Which point-slope equation gives the distance D in meters at minute t until the finish?",
+        choices: ["D − 5 = −7(t − 56)", "D − 56 = 7(t − 5)", "D − 56 = −7(t − 5)"],
+        answer: "D − 56 = −7(t − 5)",
+        explanation:
+          "Use the point (5, 56) with time first. The distance decreases, so the rate is −7. The change in distance is −7 times the change in time.",
+      },
       returnTask: {
         prompt:
           "After 4 weeks a club has saved $70. It saves another $9 per week. Which model gives savings S in dollars after w weeks in point-slope form?",
@@ -711,6 +799,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         choices: ["1/2", "−2", "−1/2"],
         answer: "−1/2",
         explanation: "Use (1 + 4)/(−2 − 8). The ratio is 5/(−10) = −1/2.",
+      },
+      confirmation: {
+        prompt: "Which point-slope equation fits (2, 3) and (5, 18)?",
+        choices: ["y − 3 = 5(x − 2)", "y − 3 = (x − 2)/5", "y + 3 = 5(x + 2)"],
+        answer: "y − 3 = 5(x − 2)",
+        explanation:
+          "Divide the change in y by the change in x. The slope is 15/3 = 5. Subtract 3 from y and 2 from x to use the first point.",
       },
       returnTask: {
         prompt: "Which line in point-slope form passes through (1, −5) and (4, 7)?",
@@ -758,6 +853,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "y − 9 = −3(x − 7)",
         explanation:
           "The point gives y − 9 and x − 7. The negative sign of the slope stays with the factor −3.",
+      },
+      confirmation: {
+        prompt: "Write a point-slope equation through (−3, −4) and (2, −14).",
+        choices: ["y + 4 = 2(x + 3)", "y + 4 = −2(x + 3)", "y − 4 = −2(x − 3)"],
+        answer: "y + 4 = −2(x + 3)",
+        explanation:
+          "The slope is (−14 + 4)/(2 + 3) = −2. Subtracting the negative coordinates of the first point gives y + 4 and x + 3.",
       },
       returnTask: {
         prompt: "Use (−1, 6) and (2, −9). Which point-slope equation fits both points?",
@@ -814,6 +916,18 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "The points generally rise from left to right. The dip at x = 6 is an exception.",
       },
+      confirmation: {
+        prompt:
+          "A plot shows elevation in hundreds of meters and temperature in °C. The points are (1, 23), (3, 19), (5, 20), (7, 14) and (9, 12). Which statement describes the trend?",
+        choices: [
+          "Higher elevations tend to have lower temperatures.",
+          "Temperature decreases at every step.",
+          "Higher elevations tend to have higher temperatures.",
+        ],
+        answer: "Higher elevations tend to have lower temperatures.",
+        explanation:
+          "The temperature falls from 23 °C to 12 °C overall. The increase from 19 °C to 20 °C rules out a decrease at every step.",
+      },
       returnTask: {
         prompt:
           "An electric bike starts each trip fully charged. The plot of trip length in kilometers and percent charge left shows (4, 88), (8, 77), (12, 80), (16, 59) and (20, 47). What trend do the points show?",
@@ -866,6 +980,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "y = 5x − 1",
         explanation:
           "The slope is (14 + 6)/(3 + 1) = 5. Solve −6 = −5 + b to obtain b = −1. The line gives 14 at x = 3.",
+      },
+      confirmation: {
+        prompt:
+          "A scatter plot contains (1, 2), (3, 8) and (6, 22). Use the marked points (2, 5) and (7, 25) on a line of fit. Which slope-intercept equation gives that line?",
+        choices: ["y = 4x − 2", "y = 5x − 5", "y = 4x − 3"],
+        answer: "y = 4x − 3",
+        explanation:
+          "Use the marked points. The slope is (25 − 5)/(7 − 2) = 4. The equation 5 = 4(2) + b gives b = −3.",
       },
       returnTask: {
         prompt:
@@ -931,6 +1053,18 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "A larger population can increase demand for both schools and stores. Neither count must cause the other to increase.",
       },
+      confirmation: {
+        prompt:
+          "A museum records more map requests on days with more gift sales. A manager says that asking for a map causes a purchase. What does the evidence allow?",
+        choices: [
+          "Gift sales must cause map requests.",
+          "A larger crowd could increase both counts.",
+          "Map requests must cause sales.",
+        ],
+        answer: "A larger crowd could increase both counts.",
+        explanation:
+          "The data show an association. A larger crowd could lead to more map requests and more sales. The counts alone cannot establish either causal direction.",
+      },
       returnTask: {
         prompt:
           "A city records more taxi trips on days with more raincoat sales. A shop owner claims that selling raincoats causes people to take taxis. Which conclusion is justified?",
@@ -991,6 +1125,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "The original input is mass in kilograms. The inverse takes a cost in dollars and returns that mass.",
       },
+      confirmation: {
+        prompt:
+          "A pump fills a pool. The volume after t minutes is V(t) = 23 + 12t liters. Find V⁻¹(131).",
+        choices: ["9 minutes", "1595 liters", "9 liters"],
+        answer: "9 minutes",
+        explanation:
+          "The inverse gives time from volume. Solve 23 + 12t = 131. Subtract 23 and divide 108 by 12 to get 9 minutes.",
+      },
       returnTask: {
         prompt:
           "A diver rises from a depth of 42 meters. The depth after t minutes is D(t) = 42 − 5t until the diver reaches the surface. Find D⁻¹(12).",
@@ -1037,6 +1179,18 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "{(−2, 7), (4, 0), (4, 1)}",
         explanation:
           "Keep the negative sign when reversing (7, −2). Both pairs with output 4 give a pair with input 4.",
+      },
+      confirmation: {
+        prompt:
+          "A relation is {(1, 7), (−2, 7), (5, 0)}. Is {(7, 1), (−2, 7), (0, 5)} its inverse?",
+        choices: [
+          "No. Replace (−2, 7) with (7, −2).",
+          "Yes. All the pairs match.",
+          "No. Remove (−2, 7) and keep only two pairs.",
+        ],
+        answer: "No. Replace (−2, 7) with (7, −2).",
+        explanation:
+          "Exchange the coordinates in every pair. Both 1 and −2 have output 7, so the inverse relation needs both (7, 1) and (7, −2).",
       },
       returnTask: {
         prompt:

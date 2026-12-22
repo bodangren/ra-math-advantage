@@ -147,6 +147,13 @@ const substitution: LessonCheck = {
     explanation:
       "Replace the whole variable y with 4 − x. The term 3y becomes 3(4 − x). Both terms inside the parentheses have a factor of 3 after distribution.",
   },
+  confirmation: {
+    prompt: "Use substitution to solve y = 2x − 1 and 3x − 2y = −4. Find (x, y).",
+    choices: ["(2, 3)", "(6, 11)", "(11, 6)", "(3, 5)"],
+    answer: "(6, 11)",
+    explanation:
+      "Substitute the whole expression. Then 3x − 2(2x − 1) = −4 gives −x + 2 = −4. So x = 6 and y = 2(6) − 1 = 11.",
+  },
   returnTask: {
     prompt:
       "Use substitution to solve y = 2 − 3x and 4x + 2y = 12. Which ordered pair is the solution?",
@@ -197,6 +204,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "5",
         explanation:
           "The graph rises from (−3, −4) to (0, 5) and falls from there to (3, 2). The peak has value 5. The higher point at the left endpoint is not an interior turn.",
+      },
+      confirmation: {
+        prompt:
+          "Join (−7, 1), (−3, 8), (2, −6) and (6, 11) in order with line segments. Give the interior local maximum value first and the absolute maximum value second.",
+        choices: ["−3 and 6", "11 and 8", "8 and 11"],
+        answer: "8 and 11",
+        explanation:
+          "At x = −3 the graph turns from rising to falling. Its value is 8. The right endpoint has the greatest value, 11. Compare heights, not inputs.",
       },
       returnTask: {
         prompt:
@@ -263,6 +278,18 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "The sign ≥ includes 7. Draw a closed circle there. Larger numbers, such as 8, lie to the right.",
       },
+      confirmation: {
+        prompt: "Which number line gives the solution of 8 − 5x ≥ 23?",
+        choices: [
+          "Closed circle at −3, shade left",
+          "Open circle at −3, shade left",
+          "Closed circle at −3, shade right",
+          "Closed circle at 3, shade right",
+        ],
+        answer: "Closed circle at −3, shade left",
+        explanation:
+          "Subtract 8 to get −5x ≥ 15. Divide by −5 and reverse the sign to get x ≤ −3. Include −3 and shade smaller numbers.",
+      },
       returnTask: {
         prompt: "Solve −3x + 5 > −13. Which number line shows the solution?",
         choices: [
@@ -321,6 +348,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "The crossing is the common solution. Moving right gives x = 2. Moving down gives y = −5. Write the coordinates as (2, −5).",
       },
+      confirmation: {
+        prompt: "Graph y = 2x + 9 and y = 3 − x. At which point do the lines meet?",
+        choices: ["(2, 5)", "(−2, 5)", "(5, −2)", "(−3, 3)"],
+        answer: "(−2, 5)",
+        explanation:
+          "Plot (0, 9) and (−2, 5) for the first line. Plot (0, 3) and (−2, 5) for the second. Both outputs equal 5 when x = −2.",
+      },
       returnTask: {
         prompt: "Graph y = x − 2 and y = −2x + 10 on the same grid. Which point solves the system?",
         choices: ["(2, 4)", "(0, −2)", "(4, 2)", "(5, 0)"],
@@ -373,6 +407,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "−11x = 44",
         explanation:
           "Multiply every term on both sides. The equations become 4x + 6y = 14 and −15x − 6y = 30. The product of −3 and −10 is positive. Add to get −11x = 44.",
+      },
+      confirmation: {
+        prompt:
+          "Solve 2x + 4y = 4 and 5x − 6y = 26. Eliminate y by addition. Choose the least positive integer multipliers in equation order and the solution (x, y).",
+        choices: ["2 and 3. (4, −1)", "3 and 2. (−1, 4)", "3 and 2. (4, 1)", "3 and 2. (4, −1)"],
+        answer: "3 and 2. (4, −1)",
+        explanation:
+          "Multiply the first equation by 3 and the second by 2. The y terms are 12y and −12y. Addition gives 16x = 64. Then x = 4 and 8 + 4y = 4 gives y = −1.",
       },
       returnTask: {
         prompt:
@@ -441,6 +483,18 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "At x = −1, the boundary height is −2(−1) + 5 = 7. The point lies on this line. The strict sign < excludes it because 7 < 7 is false.",
       },
+      confirmation: {
+        prompt: "Does (3, −2) satisfy both x − 2y ≥ 7 and x + y > 1?",
+        choices: [
+          "Yes. Both inequalities hold.",
+          "No. Neither inequality holds.",
+          "No. Only the first inequality holds.",
+          "No. Only the second inequality holds.",
+        ],
+        answer: "No. Only the first inequality holds.",
+        explanation:
+          "The first left side is 3 − 2(−2) = 7, which meets the inclusive bound. The second is 3 + (−2) = 1. The strict inequality excludes 1.",
+      },
       returnTask: {
         prompt: "Does (−2, 3) satisfy the system 3x + y ≥ −3 and y − x < 6?",
         choices: [
@@ -495,6 +549,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "No real numbers",
         explanation: "The distance from x to −2 cannot be negative. No distance is less than −3.",
       },
+      confirmation: {
+        prompt: "Which real numbers satisfy 7 − 3|x + 8| ≥ 10?",
+        choices: ["No real numbers", "All real numbers", "Only −8", "x ≤ −9 or x ≥ −7"],
+        answer: "No real numbers",
+        explanation:
+          "Subtract 7 and divide by −3. Reverse the inequality to get |x + 8| ≤ −1. An absolute value is at least zero, so no input works.",
+      },
       returnTask: {
         prompt: "Which real numbers solve 6 − 2|x − 4| < 10?",
         choices: ["x < 2 or x > 6", "No real numbers", "All real numbers", "2 < x < 6"],
@@ -544,6 +605,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "The bases are the same. Count the factors of a. There are 2 + 6 = 8, so the product is a⁸.",
       },
+      confirmation: {
+        prompt: "For r ≠ 0, simplify 45r⁴ ÷ (9r⁷). Use positive exponents.",
+        choices: ["5r³", "5/r³", "1/(5r³)", "5/r¹¹"],
+        answer: "5/r³",
+        explanation:
+          "Divide the coefficients to get 5. Subtract the exponents in order. Since 4 − 7 = −3, the result is 5r⁻³ = 5/r³.",
+      },
       returnTask: {
         prompt: "For p ≠ 0, simplify 28p³ ÷ (7p⁵). Use positive exponents.",
         choices: ["4p²", "4p⁸", "21/p²", "4/p²"],
@@ -590,6 +658,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "Distribute −2 to get −10m − 8 + 3m. Combine the m terms. Their coefficient is −10 + 3 = −7, so the result is −7m − 8.",
       },
+      confirmation: {
+        prompt: "Find the product −5a³(2a² − 3a + 4).",
+        choices: ["−10a⁵ − 15a⁴ − 20a³", "−10a⁶ + 15a³ − 20a³", "−10a⁵ + 15a⁴ − 20a³"],
+        answer: "−10a⁵ + 15a⁴ − 20a³",
+        explanation:
+          "Multiply every term by −5a³. Add the exponents of a in each product. The middle term is positive because (−5)(−3) = 15.",
+      },
       returnTask: {
         prompt: "Expand −2t²(4t² + 3t − 6). Which polynomial is the product?",
         choices: ["−8t⁴ − 6t³ − 12t²", "−8t⁴ − 6t² + 12", "−8t⁴ − 6t³ + 12t²", "−8t⁴ + 3t − 6"],
@@ -634,6 +709,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "Distribute 3m to both terms. The first product is 6m². The second product is 3m · 7 = 21m. Add the two products to get 6m² + 21m.",
       },
+      confirmation: {
+        prompt: "Expand the product and solve x(6x + 7) − 11 = 6x² + 38. Find x.",
+        choices: ["7", "−7", "27/7", "49"],
+        answer: "7",
+        explanation:
+          "Expand to get 6x² + 7x − 11 = 6x² + 38. Subtract 6x² from both sides and add 11. Then 7x = 49 and x = 7.",
+      },
       returnTask: {
         prompt: "Solve y(4y − 5) + 3 = 4y² + 18. What is y?",
         choices: ["3", "−3", "−15", "15"],
@@ -676,6 +758,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "−2",
         explanation:
           "Subtract 3b from both sides to get 5 = 5b + 15. Subtract 15 to get −10 = 5b. Divide by 5 to get b = −2.",
+      },
+      confirmation: {
+        prompt: "Solve y(3y + 2) + 8 = 3y² + 7y − 22. Find y.",
+        choices: ["−6", "6", "10/3", "14/5"],
+        answer: "6",
+        explanation:
+          "Both sides have 3y² after expansion. Subtract it to get 2y + 8 = 7y − 22. Subtract 2y and add 22. Then 30 = 5y, so y = 6.",
       },
       returnTask: {
         prompt: "Solve v(5v − 4) + 7 = 5v² + 2v + 31. What is v?",
@@ -724,6 +813,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "(5a + 3)(a − 2)",
         explanation:
           "The two terms share the factor a − 2. The remaining factors are 5a and 3. Add them to obtain (5a + 3)(a − 2).",
+      },
+      confirmation: {
+        prompt: "Factor 8x² − 14x − 15 by grouping. Which product is correct?",
+        choices: ["(4x − 3)(2x + 5)", "(4x + 5)(2x − 3)", "(4x + 3)(2x − 5)", "(8x + 3)(x − 5)"],
+        answer: "(4x + 3)(2x − 5)",
+        explanation:
+          "Split −14x into −20x + 6x. Group to obtain 4x(2x − 5) + 3(2x − 5). Both groups have the factor 2x − 5.",
       },
       returnTask: {
         prompt: "Which product gives the factorization of 6x² − 13x + 5 by grouping?",
@@ -778,6 +874,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "The condition leaves nine cubes. Five of them are green. The denominator is 9, even though there are 8 green blocks.",
       },
+      confirmation: {
+        prompt:
+          "A club has 17 adults and 13 children. Of these, 10 adults and 5 children cycle. Make a two-way table. Choose one member at random with equal chances. Given that the member cycles, what is the probability that the member is an adult?",
+        choices: ["10/17", "1/3", "17/30", "2/3"],
+        answer: "2/3",
+        explanation:
+          "The cycling group contains 10 adults and 5 children. Use the 15 cyclists as the denominator. Of these, 10 are adults, so the probability is 10/15 = 2/3.",
+      },
       returnTask: {
         prompt:
           "Make a two-way table for a class of 30 students. Of 12 walkers, 8 carry lunch. Of 18 bus riders, 6 carry lunch. Choose one student at random. Given that the student carries lunch, what is the probability that the student walks?",
@@ -829,6 +933,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "Divide −2y < 6 − x by −2 and reverse the inequality. Then y > x/2 − 3. Shade above the dashed line and on or below the solid line y = 4.",
       },
+      confirmation: {
+        prompt:
+          "Graph x ≥ 0, y ≥ 0, y ≤ 5 and 2x + y ≤ 13. Which vertex of the feasible region lies off both axes?",
+        choices: ["(4, 5)", "(5, 4)", "(8, 5)", "(0, 5)"],
+        answer: "(4, 5)",
+        explanation:
+          "The corner off the axes lies on y = 5 and 2x + y = 13. Substitution gives 2x = 8, so x = 4. The point (4, 5) meets all four inequalities.",
+      },
       returnTask: {
         prompt:
           "Graph x ≥ 0, y ≥ 0, x ≤ 5 and x + 2y ≤ 11. Which feasible vertex lies off both axes?",
@@ -875,6 +987,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "−3√2",
         explanation: "Add the signed coefficients. Since −8 + 5 = −3, the result is −3√2.",
       },
+      confirmation: {
+        prompt: "Simplify (4√5 + 3√7) − (6√5 − 4√7).",
+        choices: ["−2√5 − √7", "−2√5 + 7√7", "10√5 + 7√7"],
+        answer: "−2√5 + 7√7",
+        explanation:
+          "Subtract both terms in the second group. Combine like radicals to get (4 − 6)√5 + (3 + 4)√7 = −2√5 + 7√7.",
+      },
       returnTask: {
         prompt: "Simplify (5√2 − 4√3) − (3√2 − 3√3).",
         choices: ["2√2 − 7√3", "8√2 − √3", "2√2 + √3", "2√2 − √3"],
@@ -919,6 +1038,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "7 − 2√7",
         explanation: "The product √7 × √7 is 7. Multiply −2 by √7 as well to get −2√7.",
       },
+      confirmation: {
+        prompt: "Simplify 3√7(√7 + 2√2).",
+        choices: ["21 + 2√2", "3√7 + 6√14", "21 + 6√14", "21 + 6√9"],
+        answer: "21 + 6√14",
+        explanation:
+          "Distribute 3√7 to both terms. The first product is 3 × 7 = 21. The second product is 6√(7 × 2) = 6√14.",
+      },
       returnTask: {
         prompt: "Simplify 2√5(√5 − 2√3).",
         choices: ["10 − 2√3", "10 − 4√15", "5 − 4√15", "10 + 4√15"],
@@ -959,6 +1085,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         choices: ["9√5", "9√10", "14√5"],
         answer: "9√5",
         explanation: "Factor out √5. Add 2 and 7 to obtain the coefficient 9.",
+      },
+      confirmation: {
+        prompt: "Simplify √72 + √8.",
+        choices: ["8√2", "√80", "4√2", "8√4"],
+        answer: "8√2",
+        explanation:
+          "Use 72 = 36 × 2 and 8 = 4 × 2. The sum is 6√2 + 2√2 = 8√2. Add the coefficients only after the radicals match.",
       },
       returnTask: {
         prompt: "Simplify √75 − √12.",
@@ -1006,6 +1139,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "49",
         explanation: "Half of 14 is 7. Square 7 to obtain 49. The trinomial equals (x + 7)².",
       },
+      confirmation: {
+        prompt:
+          "A ball has height h(t) = −5t² + 30t + 2 meters during flight. Time t is in seconds after launch. Complete the square. When does the ball reach its maximum height and what is that height?",
+        choices: ["6 s, 2 m", "3 s, 47 m", "3 s, 11 m", "3 s, 45 m"],
+        answer: "3 s, 47 m",
+        explanation:
+          "Write h(t) = −5[(t − 3)² − 9] + 2 = −5(t − 3)² + 47. The squared term is zero at 3 s. The height cannot exceed 47 m.",
+      },
       returnTask: {
         prompt:
           "A rectangle has perimeter 24 m. Let its width be w meters. Complete the square in the area formula. Which width gives the greatest area and what is that area?",
@@ -1052,6 +1193,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "40",
         explanation: "Half of −12 is −6. Add 36 to both sides. The equation becomes (t − 6)² = 40.",
       },
+      confirmation: {
+        prompt: "Complete the square in t² − 14t = −24. Which pair gives both roots?",
+        choices: ["−12 and −2", "−5 and 5", "2 and 12"],
+        answer: "2 and 12",
+        explanation:
+          "Add 49 to both sides to get (t − 7)² = 25. Then t − 7 = ±5. Add 7 to both values to get 2 and 12.",
+      },
       returnTask: {
         prompt: "Complete the square to solve x² + 8x = 9. What are both roots?",
         choices: ["−1 and 9", "−9 and 1", "−7 and −1"],
@@ -1096,6 +1244,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "The numbers 6 and −6 both give 36 when squared. Subtract 2 from each to get 4 and −8.",
       },
+      confirmation: {
+        prompt: "Solve p² + 12p = −20 by completing the square. Give every solution.",
+        choices: ["−10 and −2", "−2 only", "2 and 10", "−4 and 4"],
+        answer: "−10 and −2",
+        explanation:
+          "Add 36 to both sides. Then (p + 6)² = 16. Both 4 and −4 square to 16, so p = −6 ± 4.",
+      },
       returnTask: {
         prompt: "Use completing the square to solve z² − 4z = 21. Which list is complete?",
         choices: ["7 only", "−7 and 3", "−3 only", "−3 and 7"],
@@ -1137,6 +1292,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         choices: ["(x + 8)² + 64", "(x + 8)² − 8", "(x + 8)² − 64"],
         answer: "(x + 8)² − 64",
         explanation: "Squaring x + 8 adds 64 to x² + 16x. Subtract 64 to preserve the expression.",
+      },
+      confirmation: {
+        prompt: "Complete the square for y = x² − 14x + 45. Give the vertex and axis of symmetry.",
+        choices: ["(−7, −4), x = −7", "(7, 45), x = 7", "(7, −4), y = −4", "(7, −4), x = 7"],
+        answer: "(7, −4), x = 7",
+        explanation:
+          "Write y = (x − 7)² − 49 + 45 = (x − 7)² − 4. The square is zero at x = 7. The vertex is (7, −4) and the axis is vertical.",
       },
       returnTask: {
         prompt:
@@ -1182,6 +1344,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "2x² − 3x + 2",
         explanation:
           "Add the rules at the same input. Combine x − 4x = −3x and −1 + 3 = 2. Keep the quadratic term.",
+      },
+      confirmation: {
+        prompt:
+          "A shop sells n posters for $15 each. Printing costs $52 plus $6 per poster. For whole numbers n from 0 to 40, which rule gives the profit in dollars?",
+        choices: ["21n + 52", "9n − 52", "9n + 52", "15n − 52"],
+        answer: "9n − 52",
+        explanation:
+          "Subtract the entire cost from revenue. Profit is 15n − (52 + 6n) = 9n − 52. The fixed cost reduces profit even when no posters sell.",
       },
       returnTask: {
         prompt:
@@ -1235,6 +1405,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "25.0°",
         explanation:
           "Divide the opposite length by the adjacent length. Use inverse tangent in degree mode. The angle is arctan(7/15), about 25.0°.",
+      },
+      confirmation: {
+        prompt:
+          "A window is 21 m above level ground. A sign is 3 m above the same ground and 31 m away horizontally. Draw the horizontal at the window. Find the angle of depression to the sign to the nearest tenth of a degree.",
+        choices: ["59.9°", "34.1°", "30.1°", "35.5°"],
+        answer: "30.1°",
+        explanation:
+          "The vertical drop is 21 − 3 = 18 m. Measure from the horizontal. The tangent of the angle is 18/31. Use inverse tangent in degree mode to get 30.1°.",
       },
       returnTask: {
         prompt:

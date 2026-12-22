@@ -206,3 +206,28 @@ it("checks matching vertices separately from the choice of congruence theorem", 
   expect(angles?.["△FGH ≅ △JKL by ASA"]).toMatch(/∠F|vertex F/);
   expect(angles?.["△FGH ≅ △KJL by AAS"]).toMatch(/between|join/i);
 });
+
+it("checks the final geometry calculations and the reasons for congruence", () => {
+  const answers = (id: string) =>
+    lessonChecks["module-" + id.replace(".", "-lesson-")].map((c) => c.confirmation?.answer);
+  expect(answers("10.2")).toEqual(["Line UV"]);
+  expect(answers("10.3")).toEqual(["5 only"]);
+  const units = Math.hypot(15, 8);
+  expect(answers("10.4")).toEqual([units + " units and " + units * 6 + " m"]);
+  expect(answers("11.7")).toEqual([3.5 * 7.5 + " ≤ A < " + 4.5 * 8.5 + " cm²"]);
+  expect(answers("12.6")).toEqual(["Substitute equal measures, then subtract the common measure"]);
+  expect(answers("12.8")).toEqual([
+    String((24 - 54) / (9 - 3)).replace("-", "−") + " L per hour",
+    "y = 2x + 9 and y = −x/2 − 1",
+  ]);
+  expect(answers("13.2")).toEqual(["⟨−7, 4⟩ and (−5, −5)"]);
+  expect(answers("14.2")).toEqual(["∠B ≅ ∠Z and △ABC ≅ △YZX"]);
+  expect(answers("14.3")).toEqual([
+    "△PLS ≅ △QLS by SSS",
+    "Vertical angles, then SAS",
+    "∠HJK ≅ ∠RTS",
+  ]);
+  expect(answers("14.4")).toEqual(["△ABC ≅ △QPR by ASA", "AAS with a side outside the two angles"]);
+  expect(answers("14.5")).toEqual(["Hypotenuse-leg"]);
+  expect(answers("14.6")).toEqual(["Theorem, then converse"]);
+});

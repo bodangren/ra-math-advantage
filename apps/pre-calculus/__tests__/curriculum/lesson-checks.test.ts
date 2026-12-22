@@ -435,3 +435,82 @@ it("binds each AP practice pair to a listed wrong answer with one key per new qu
   }
   expect(practices.size).toBeGreaterThanOrEqual(10);
 });
+
+it("gives each AP lesson check a fresh confirmation with a worked solution", () => {
+  const checks = Object.values(lessonChecks).flat();
+  const used = new Set(checks.flatMap((check) => stages.map((stage) => check[stage].prompt)));
+  for (const check of checks) {
+    for (const challenge of [check.entry, check.returnTask]) {
+      for (const route of Object.values(challenge.choicePractice ?? {})) {
+        used.add(route.step.prompt);
+        used.add(route.retry.prompt);
+      }
+    }
+  }
+  for (const check of checks) {
+    const task = check.confirmation;
+    expect(task, check.title).toBeDefined();
+    if (!task) continue;
+    expect(used.has(task.prompt.trim())).toBe(false);
+    used.add(task.prompt.trim());
+    expect([3, 4]).toContain(task.choices.length);
+    expect(new Set(task.choices.map((c) => c.trim())).size).toBe(task.choices.length);
+    expect(task.choices).toContain(task.answer);
+    expect(task.explanation.length).toBeGreaterThan(40);
+    expect([task.prompt, task.explanation, ...task.choices].join(" ")).not.toMatch(
+      /[;:$]|<script|mastery/i,
+    );
+  }
+});
+
+function confirmKey(topic: string, index = 0) {
+  return lessonChecks[topic][index].confirmation?.answer;
+}
+
+it("checks the new extrema, signed rates, differences and flow rates", () => {
+  expect(confirmKey("1.1")).toBe("[1, 6], [−7, −4], [−4, 1]");
+  expect(confirmKey("1.1", 1)).toBe([144 / 36, 144 / 24].join(" then "));
+  expect(confirmKey("1.2")).toBe((157 - 67) / (19 - 4) + " m/s, ascending");
+  expect(confirmKey("1.2", 1)).toBe("N");
+  expect(confirmKey("1.2", 2)).toBe("Z, X, Y");
+  expect(confirmKey("1.2", 3)).toBe("[" + -12 / (2 * -3) + ", 9]");
+  expect(confirmKey("1.2", 4)).toBe("Length left on the roll");
+  expect(confirmKey("1.2", 5)).toBe("V, W, U");
+  expect(confirmKey("1.3")).toBe("Quadratic of degree 2");
+  expect(confirmKey("1.3", 1)).toBe("Concave up because the rates increase");
+  expect(confirmKey("1.4")).toBe("3 and −6");
+  expect(confirmKey("1.4", 1)).toBe("Left down and right up.");
+  expect(confirmKey("1.4", 2)).toBe("2 and −5");
+  expect(confirmKey("1.4", 3)).toBe("Negative and decreasing");
+  expect(confirmKey("1.4", 4)).toBe("Positive and increasing");
+});
+
+it("retains double zeros, excluded inputs and asymptotes in confirmation questions", () => {
+  expect(confirmKey("1.5")).toBe("−6 touches (2), 3 crosses (3)");
+  expect(confirmKey("1.5", 1)).toBe(String(4 + 1 + 2));
+  expect(confirmKey("1.5", 2)).toBe("{−3} ∪ [5, ∞)");
+  expect(confirmKey("1.6")).toBe("Left +∞, right −∞");
+  expect(confirmKey("1.7")).toBe("y = −2 and y = 3x − 5");
+  expect(confirmKey("1.8")).toBe("(−∞, −5) ∪ (−5, 2) ∪ {7}");
+  expect(confirmKey("1.10")).toBe(3 * (5 + 3) + "(x − 5)/[(x − 5)(x + 3)]");
+});
+
+it("compares signed residuals and checks domains, inverse points and shifts", () => {
+  const residuals = [6, 9, 16].map((y, x) => y - (2 * x * x + x + 5));
+  expect(confirmKey("2.6")).toBe("Q with " + residuals.join(", "));
+  expect(confirmKey("2.7")).toBe("18/√(54 − 6t), 0 ≤ t < 9, " + 18 / Math.sqrt(54 - 6 * 3));
+  expect(confirmKey("2.10")).toBe("(1, 0) and (6, 1), x = 0, x > 0");
+  expect(confirmKey("2.13")).toBe("4^(x + 3) + 5, all real x");
+});
+
+it("checks transformed tangent, polar distances, secants and matrix order", () => {
+  expect(confirmKey("3.3")).toBe("−1/2, √3/2, −√3/3");
+  expect(confirmKey("3.8")).toBe("−5, −2, 1. Increasing. Asymptotes ±π/6. Period π/3.");
+  expect(confirmKey("3.15")).toBe("−" + (7 + 3) + "/π and " + (7 - 3) + "/π");
+  expect(confirmKey("4.3")).toBe(
+    [(-12 - -4) / 4, (25 - 9) / 4, (25 - 9) / (-12 - -4)].join(", ").replaceAll("-", "−"),
+  );
+  expect(confirmKey("4.3", 1)).toBe("0, 7, undefined");
+  expect(confirmKey("4.13")).toBe("[[−1, −3], [0, 1]], (−8, 2), (4, 2)");
+  expect(confirmKey("4.14")).toBe("(12, 8)");
+});

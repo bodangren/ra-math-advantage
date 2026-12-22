@@ -37,6 +37,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "Both U and V lie in M. The rule applies to the line through them, including its points beyond the segment.",
       },
+      confirmation: {
+        prompt:
+          "Noncollinear points U, V and W determine a plane. A second plane contains U and V. Point W lies outside the second plane. Identify the intersection of the planes and justify your answer.",
+        choices: ["Segment UV", "Line UV", "Point U"],
+        answer: "Line UV",
+        explanation:
+          "The planes are distinct because only one contains W. Two intersecting planes share a line. Since both contain U and V, they share the entire line UV.",
+      },
       returnTask: {
         prompt:
           "Points Q, R and S are noncollinear. Plane W contains Q and R but excludes S. What is the intersection of W and the plane determined by Q, R and S? Justify each step.",
@@ -87,6 +95,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "x² + 3x = 28",
         explanation:
           "T splits RS into RT and TS. Substitute the lengths into RT + TS = RS to get x² + 3x = 28.",
+      },
+      confirmation: {
+        prompt:
+          "Point M lies between L and N. The lengths are LM = x², MN = x + 1 and LN = 31. Write and factor the segment equation. Test each root. Which x values fit?",
+        choices: ["5 only", "−6 and 5", "−6 only"],
+        answer: "5 only",
+        explanation:
+          "Segment addition gives x² + x − 30 = 0. Factor as (x + 6)(x − 5) = 0. At −6, MN would be −5. At 5, the lengths 25 and 6 add to 31.",
       },
       returnTask: {
         prompt:
@@ -154,6 +170,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "The changes are 5 − (−7) = 12 and −7 − 9 = −16. The distance is √(12² + (−16)²) = √400 = 20.",
       },
+      confirmation: {
+        prompt:
+          "A plan shows a straight walkway from (−9, 7) to (6, −1). Each grid unit represents 6 m. Find the distance in grid units and meters.",
+        choices: ["23 units and 138 m", "17 units and 102 m", "289 units and 1734 m"],
+        answer: "17 units and 102 m",
+        explanation:
+          "The changes are 15 and −8. The distance is √(225 + 64) = 17 units. Multiply by 6 to get 102 m.",
+      },
       returnTask: {
         prompt:
           "A survey map places two towers at (−12, 8) and (8, −13). One grid unit represents 3 km. Find their straight distance in grid units and kilometers.",
@@ -211,6 +235,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "2.35 ≤ w < 2.45 m",
         explanation:
           "Half a tenth of a meter is 0.05 m. Subtract and add 0.05 to get 2.35 and 2.45. The lower endpoint rounds up to 2.4 m. The upper one rounds up to 2.5 m.",
+      },
+      confirmation: {
+        prompt:
+          "A rectangular card measures 4 cm by 8 cm to the nearest centimeter. Round halfway values up. Write the side intervals. Which bounds for area A are tightest?",
+        choices: ["26.25 < A ≤ 38.25 cm²", "31.5 ≤ A < 32.5 cm²", "26.25 ≤ A < 38.25 cm²"],
+        answer: "26.25 ≤ A < 38.25 cm²",
+        explanation:
+          "The side intervals are [3.5, 4.5) and [7.5, 8.5) in centimeters. Multiply the lower limits to get 26.25. The product of the upper limits is 38.25. Only the lower bound is included.",
       },
       returnTask: {
         prompt:
@@ -277,6 +309,18 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "Subtraction property of equality",
         explanation: "Subtract w from both sides. The common term cancels. This leaves u = v.",
       },
+      confirmation: {
+        prompt:
+          "Angles A and B are complementary. Angles C and D are complementary. Also ∠B ≅ ∠D. Write a two-column proof that ∠A ≅ ∠C. After setting the sums equal, how do you show that A and C have equal measures?",
+        choices: [
+          "Add both sums and divide by two",
+          "Use the Vertical Angles Theorem",
+          "Substitute equal measures, then subtract the common measure",
+        ],
+        answer: "Substitute equal measures, then subtract the common measure",
+        explanation:
+          "Each sum is 90°. Replace the measure of D with the measure of B. Subtract the measure of B on both sides. The remaining measures are equal.",
+      },
       returnTask: {
         prompt:
           "Angles P and Q are complementary. Angles S and T are complementary. P and S are congruent. Ray BD lies inside ∠ABC. Its two parts ∠ABD and ∠DBC have the measures of P and T, respectively. Write a two-column proof that ∠ABC is right. Which reasons finish the proof?",
@@ -335,6 +379,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "The rise is zero and the run is 13 or −13. Both quotients are zero because the line is horizontal.",
       },
+      confirmation: {
+        prompt:
+          "A tank drains at a constant rate. It contains 54 L after 3 hours and 24 L after 9 hours. Find the slope of volume against time. Explain its sign.",
+        choices: ["−5 L per hour", "5 L per hour", "−30 L per hour"],
+        answer: "−5 L per hour",
+        explanation:
+          "The volume changes by 24 − 54 = −30 L in 9 − 3 = 6 hours. Divide to get −5 L per hour. The negative sign indicates a loss.",
+      },
       returnTask: {
         prompt:
           "A vine grows at a constant rate. Its length goes from 34 cm in week 3 to 74 cm in week 8. What slope describes length against time? Explain its meaning.",
@@ -391,6 +443,18 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "y = x/4 − 7",
         explanation:
           "Substitution gives −9 = −8/4 + b. Add 2 to get b = −7. The line is y = x/4 − 7.",
+      },
+      confirmation: {
+        prompt:
+          "Start with y = 2x − 7. Through (−4, 1), write the parallel line and then the perpendicular line. Check both intercepts.",
+        choices: [
+          "y = 2x + 9 and y = x/2 + 3",
+          "y = 2x − 7 and y = −x/2 − 1",
+          "y = 2x + 9 and y = −x/2 − 1",
+        ],
+        answer: "y = 2x + 9 and y = −x/2 − 1",
+        explanation:
+          "Use slopes 2 and −1/2. The intercepts are 1 − 2(−4) = 9 and 1 − (−1/2)(−4) = −1. The first line is distinct from the given line.",
       },
       returnTask: {
         prompt:
@@ -453,6 +517,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "(2, −7)",
         explanation:
           "The translation goes right 6 and down 5. Add each component to its coordinate to get (−4 + 6, −2 − 5) = (2, −7).",
+      },
+      confirmation: {
+        prompt:
+          "A translation moves (4, −3) to (−3, 1). Find its vector and use it to move (2, −9). Which pair gives both results?",
+        choices: ["⟨−7, 4⟩ and (−5, −13)", "⟨−7, 4⟩ and (−5, −5)", "⟨7, −4⟩ and (9, −13)"],
+        answer: "⟨−7, 4⟩ and (−5, −5)",
+        explanation:
+          "Subtract each starting coordinate from its image coordinate to get ⟨−7, 4⟩. Add this vector to (2, −9). The result is (−5, −5).",
       },
       returnTask: {
         prompt:
@@ -520,6 +592,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "Both lengths equal PQ. The transitive property links the two equalities through PQ to give JK = RS.",
       },
+      confirmation: {
+        prompt:
+          "Triangles ABC and XYZ have AB = YZ, BC = ZX and AC = YX. Also ∠A ≅ ∠Y and ∠C ≅ ∠X. Write a paragraph proof of congruence by definition. Which final pair of statements matches the given correspondence?",
+        choices: ["∠B ≅ ∠Z and △ABC ≅ △XZY", "∠B ≅ ∠Z and △ABC ≅ △YZX", "∠B ≅ ∠Y and △ABC ≅ △ZXY"],
+        answer: "∠B ≅ ∠Z and △ABC ≅ △YZX",
+        explanation:
+          "The angle sums are 180°, so the third angles B and Z are congruent. Match A to Y, B to Z and C to X. All three side pairs and all three angle pairs agree.",
+      },
       returnTask: {
         prompt:
           "In triangles STU and HJK, ST = JK, TU = KH and SU = JH. Also ∠S ≅ ∠J and ∠U ≅ ∠H. Write a paragraph proof by definition. Pair each statement with its reason. Which ending matches the givens?",
@@ -579,6 +659,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "Perpendicular lines form right angles where they meet. KL and LM meet at L, so ∠KLM is right.",
       },
+      confirmation: {
+        prompt:
+          "L is the midpoint of PQ. Point S lies off line PQ. Also PS = QS. Write a two-column proof of congruence from three side pairs. Which final row matches the givens?",
+        choices: ["△PLS ≅ △QLS by SSS", "△PLS ≅ △QLS by SAS", "△PLS ≅ △QSL by SSS"],
+        answer: "△PLS ≅ △QLS by SSS",
+        explanation:
+          "The midpoint gives PL = QL. The triangles share LS and have PS = QS. These three side pairs give SSS with P matched to Q.",
+      },
       returnTask: {
         prompt:
           "In triangles WXY and RXS, WX = RX and XY = XS. The rays XW and XR are opposite. The rays XY and XS are opposite. Write a two-column proof using the angles at X. Which conclusion fits?",
@@ -630,6 +718,18 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "The interior ray divides ∠WXZ into adjacent parts. The angle addition postulate gives the whole measure as 28° + 37° = 65°.",
       },
+      confirmation: {
+        prompt:
+          "Segments AC and BD cross at E. Also AE = CE and BE = DE. Draw a flow proof of △AEB ≅ △CED. Which fact about the angles at E and which reason finish it?",
+        choices: [
+          "Vertical angles, then SAS",
+          "Adjacent angles, then SAS",
+          "Vertical angles, then ASA",
+        ],
+        answer: "Vertical angles, then SAS",
+        explanation:
+          "Angles AEB and CED are vertical angles and are congruent. Each lies between the two given sides. This gives side-angle-side.",
+      },
       returnTask: {
         prompt:
           "H and K are on opposite sides of line LM. LH = LK and MH = MK. Draw a flow proof of △LHM ≅ △LKM. Use the two given equalities and LM = LM directly. What enters the last box and what reason finishes it?",
@@ -678,6 +778,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "∠D and ∠H",
         explanation:
           "The common endpoint of CD and DE is D. The common endpoint of GH and HI is H. These are the vertices of the included angles.",
+      },
+      confirmation: {
+        prompt:
+          "In triangles HJK and RTS, HJ = RT and JK = TS. Which angle pair completes a direct SAS proof of △HJK ≅ △RTS? Write a paragraph proof.",
+        choices: ["∠HJK ≅ ∠RTS", "∠HKJ ≅ ∠RST", "∠JHK ≅ ∠TRS"],
+        answer: "∠HJK ≅ ∠RTS",
+        explanation:
+          "The given sides meet at J and T. The included angles have J and T as their middle letters. Their congruence gives SAS with the two side pairs.",
       },
       returnTask: {
         prompt:
@@ -731,6 +839,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "Substitution",
         explanation:
           "Replace m∠P in the sum with the equal quantity m∠Q. This substitution leaves the sum equal to 90°.",
+      },
+      confirmation: {
+        prompt:
+          "In triangles ABC and PQR, ∠A ≅ ∠Q, ∠B ≅ ∠P and AB = QP. Write a two-column proof with these facts. Which final row uses the given angle pairs directly?",
+        choices: ["△ABC ≅ △QPR by AAS", "△ABC ≅ △QPR by ASA", "△ABC ≅ △PQR by ASA"],
+        answer: "△ABC ≅ △QPR by ASA",
+        explanation:
+          "The side AB joins the vertices of the two given angles. It corresponds to QP, with A matched to Q and B to P. The included side gives ASA.",
       },
       returnTask: {
         prompt:
@@ -786,6 +902,18 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "Vertical angles are congruent.",
         explanation:
           "The sides of one angle are opposite rays to the sides of the other. This makes the angles vertical. Vertical angles are congruent.",
+      },
+      confirmation: {
+        prompt:
+          "Triangles GHK and LMN have right angles at H and M. Also ∠G ≅ ∠L and HK = MN. Draw a flow proof of △GHK ≅ △LMN. Without finding more angles, which reason finishes the proof?",
+        choices: [
+          "AAS with a side outside the two angles",
+          "SAS with two given sides",
+          "ASA with the included side",
+        ],
+        answer: "AAS with a side outside the two angles",
+        explanation:
+          "The right angles are congruent. The other angle pair is given. The included sides would be GH and LM. The given pair HK and MN is nonincluded, so use AAS.",
       },
       returnTask: {
         prompt:
@@ -849,6 +977,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "Both triangles use the very same brace. Its length equals itself by reflexivity.",
       },
+      confirmation: {
+        prompt:
+          "Two right triangular frames each have a 25 cm hypotenuse and a 7 cm leg. Write a proof that the frames are congruent. Which right triangle theorem uses these lengths directly?",
+        choices: ["Leg-leg", "Hypotenuse-angle", "Hypotenuse-leg"],
+        answer: "Hypotenuse-leg",
+        explanation:
+          "Both frames form right triangles. Their hypotenuses match and one pair of legs matches. This gives hypotenuse-leg without calculating the other leg.",
+      },
       returnTask: {
         prompt:
           "Two triangular shelf brackets each have a 26 cm wall arm and a 40 cm shelf arm. Each pair of arms meets at a right angle. Write a paragraph proof that the brackets form congruent triangles. Which right triangle theorem uses the given lengths directly?",
@@ -905,6 +1041,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "Transitive property of congruence",
         explanation:
           "Both rows use the same middle angle K. Transitivity links the first angle to the last.",
+      },
+      confirmation: {
+        prompt:
+          "In △RST, RS = RT. In △XYZ, ∠X ≅ ∠S and ∠Z ≅ ∠T. Write a two-column proof that XY = YZ. In which order do you use the Isosceles Triangle Theorem and its converse?",
+        choices: ["Theorem, then converse", "Theorem twice", "Converse, then theorem"],
+        answer: "Theorem, then converse",
+        explanation:
+          "Use the theorem on the equal sides to get ∠S ≅ ∠T. The angle matches give ∠X ≅ ∠Z. Use the converse to show that the opposite sides YZ and XY are equal.",
       },
       returnTask: {
         prompt:

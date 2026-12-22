@@ -35,11 +35,14 @@ describe("Integrated Math 3 optional lesson checks", () => {
     });
   });
 
-  it("offers four distinct problems per check with one selectable answer and worked feedback", () => {
+  it("offers five distinct problems per check with one selectable answer and worked feedback", () => {
     const checks = Object.values(lessonChecks).flat();
     expect(new Set(checks.map((check) => check.title.trim())).size).toBe(25);
-    const questions = checks.flatMap((check) => stages.map((stage) => check[stage]));
-    expect(new Set(questions.map(({ prompt }) => prompt.trim())).size).toBe(100);
+    const questions = checks.flatMap((check) => {
+        if (!check.confirmation) throw Error("Missing final question for " + check.title);
+        return [...stages.map((stage) => check[stage]),check.confirmation];
+    });
+    expect(new Set(questions.map(({ prompt }) => prompt.trim())).size).toBe(125);
     for (const { prompt, choices, answer, explanation } of questions) {
       expect(prompt).not.toMatch(/hint|integrated math|worksheet|see above/i);
       expect([3, 4]).toContain(choices.length);
@@ -285,4 +288,49 @@ it("reserves every alternate step for a real wrong choice and uses fresh questio
     }
   }
   expect(branches.size).toBe(12);
+});
+
+function confirmation(id: string,index = 0) {
+  const check = lessonChecks[id][index];
+  if (!check.confirmation) throw Error("Missing final question for " + check.title);
+  return check.confirmation.answer;
+}
+
+it("confirms flight limits, signed average rates and both survey decisions", () => {
+  expect(confirmation("1.1")).toBe("[0, 6] and [0, 64]");
+  expect(confirmation("1.1",1)).toBe("−6 and −6.2");
+  expect(confirmation("1.1",2)).toBe("Loses 8 L per minute on average");
+  expect(confirmation("8.1")).toBe("Simple random sample. Should the school start earlier, later or at the same time?");
+  expect(confirmation("8.1",1)).toBe("Convenience sample. People who do not use the park are missing.");
+});
+
+it("confirms complex division, nonreal pairs, real discriminants and the sign chart", () => {
+  expect(confirmation("1.3")).toBe("2 + 3i");
+  expect(confirmation("1.4")).toBe("(3x − 4i)(3x + 4i) = 0, x = ±4i/3");
+  expect(confirmation("1.5")).toBe("(x − 3)² = −16, x = 3 ± 4i");
+  expect(confirmation("1.5",1)).toBe("(x + 8)² = −9, x = −8 ± 3i");
+  expect(confirmation("1.6")).toBe(((-2)**2 - 4*5*(-3)) + ", two rational real roots");
+  expect(confirmation("1.6",1)).toBe("−56, x = 2 ± i√14/2");
+  expect(confirmation("1.7")).toBe("+, −, + and −5 ≤ x ≤ 9");
+});
+
+it("confirms polynomial cancellations, zeros, synthetic substitution, domains and inverse rules", () => {
+  expect(confirmation("2.1")).toBe("−5x³, up and down");
+  expect(confirmation("3.2")).toBe("−6, 0 and 2");
+  const row = confirmation("3.4").replaceAll("−","-").split(", ").map(Number);
+  expect(row).toEqual([3,-9,22,3*(-3)**3-5*(-3)+8]);
+  expect(confirmation("4.1")).toBe("3x − 11, x + 1, 2x² − 17x + 30, (2x − 5)/(x − 6) with x ≠ 6");
+  expect(confirmation("4.2")).toBe("s for s ≥ 4, t for t ≤ 0. Yes.");
+  expect(confirmation("6.1")).toBe("log₅(x + 7), x > −7");
+});
+
+it("checks real roots, asymptotes and all reciprocal ratios with fresh values", () => {
+  expect(confirmation("4.3")).toBe("1/(∛216)² = 1/36");
+  expect(confirmation("4.3",1)).toBe("6|v|√5 and 30√5");
+  expect(confirmation("4.5")).toBe("12 − √2");
+  expect(confirmation("4.5",1)).toBe("6√3");
+  expect(confirmation("7.3")).toBe("1, −8, undefined, 16, 7 with x = 5 and y = 4");
+  expect(confirmation("7.4")).toBe("y = 4x + 5, 17/(x − 2) tends to 0");
+  const h = Math.hypot(12,35);
+  expect(confirmation("9.2")).toBe(`12/${h}, 35/${h}, 12/35, ${h}/12, ${h}/35, 35/12`);
 });

@@ -388,3 +388,136 @@ it("can use the default step on return after a different earlier check", () => {
   submit("B");
   expect(screen.queryByRole("button")).toBeNull();
 });
+
+const fresh = question("Read a third graph");
+const withConfirmation = { ...routed, confirmation: fresh };
+
+function startWithConfirmation() {
+  render(<LessonChecks checks={[withConfirmation]} returnId="lesson" />);
+  fireEvent.click(screen.getByText(routed.title));
+  expect(screen.queryByText(fresh.prompt)).toBeNull();
+}
+
+it("ends after two direct successes without a third problem or an earlier explanation", () => {
+  startWithConfirmation();
+  submit("B");
+  next(check.returnTask.prompt);
+  submit("B");
+  expect(screen.queryByRole("button")).toBeNull();
+  expect(screen.queryByText(fresh.prompt)).toBeNull();
+  expect(screen.queryByText(/review your steps/i)).toBeNull();
+});
+
+it.each(["B", "C"])(
+  "returns to a fresh target after checking a different operation and stops after %s",
+  (last) => {
+    const network = vi.spyOn(globalThis, "fetch");
+    const storage = vi.spyOn(Storage.prototype, "setItem");
+    startWithConfirmation();
+    submit("A");
+    next(signPractice.step.prompt);
+    submit("B");
+    next(check.returnTask.prompt);
+    submit("A");
+    expect(screen.queryByText(check.returnTask.explanation)).toBeNull();
+    next(unitsPractice.step.prompt);
+    submit("A");
+    next(unitsPractice.retry.prompt);
+    submit("B");
+    expect(screen.getByText(check.returnTask.explanation)).toBeTruthy();
+    expect(screen.queryByText(fresh.explanation)).toBeNull();
+    next(fresh.prompt);
+    expect(screen.queryByText(check.returnTask.explanation)).toBeNull();
+    expect(screen.queryByText(/review your steps/i)).toBeNull();
+    expect(screen.queryByText(fresh.explanation)).toBeNull();
+    expect(screen.queryByRole("radio", { checked: true })).toBeNull();
+    submit(last);
+    expect(screen.getByText(fresh.explanation)).toBeTruthy();
+    expect(screen.queryByRole("button")).toBeNull();
+    if (last === "C") expect(screen.getByText(/ask your teacher/i)).toBeTruthy();
+    const recap = screen.getByText("Review your steps");
+    fireEvent.click(recap);
+    const steps = within(recap.closest("details")!)
+      .getAllByRole("listitem")
+      .map((item) => item.textContent);
+    expect(steps).toHaveLength(6);
+    expect(steps[0]).toContain("First graph");
+    expect(steps[0]).toContain("You chose A");
+    expect(steps[1]).toContain(signPractice.earlierLesson);
+    expect(steps[2]).toContain("New graph");
+    expect(steps[3]).toContain(unitsPractice.earlierLesson);
+    expect(steps[4]).toContain(unitsPractice.retry.prompt);
+    expect(steps[5]).toContain(fresh.prompt);
+    expect(steps[5]).toContain(last === "C" ? "Incorrect" : "Correct");
+    expect(network).not.toHaveBeenCalled();
+    expect(storage).not.toHaveBeenCalled();
+  },
+);
+
+it("gives a fresh target instead of repeating the same earlier question on a second miss", () => {
+  startWithConfirmation();
+  submit("A");
+  next(signPractice.step.prompt);
+  submit("B");
+  next(check.returnTask.prompt);
+  submit("C");
+  expect(screen.getByText(check.returnTask.explanation)).toBeTruthy();
+  next(fresh.prompt);
+  submit("C");
+  expect(screen.queryByRole("button")).toBeNull();
+  expect(screen.getByText(/ask your teacher/i)).toBeTruthy();
+});
+
+it("checks a miss after direct success and preserves a failed earlier retry in the review", () => {
+  startWithConfirmation();
+  submit("B");
+  next(check.returnTask.prompt);
+  submit("C");
+  next(signPractice.step.prompt);
+  submit("C");
+  next(signPractice.retry.prompt);
+  submit("A");
+  expect(screen.getByText(/ask your teacher/i)).toBeTruthy();
+  next(fresh.prompt);
+  submit("B");
+  expect(screen.queryByRole("button")).toBeNull();
+  const recap = screen.getByText("Review your steps");
+  expect(recap.closest("details")?.textContent).toMatch(
+    /Subtract the initial balance.*Incorrect.*Read a third graph.*Correct/,
+  );
+});
+
+it("keeps a teacher request and returns to the assigned phase after a missed return", () => {
+  render(
+    <LessonChecks
+      checks={[withConfirmation]}
+      returnId="lesson"
+      recommendation={{ index: 0, target: "exit ticket", returnId: "phase-exit" }}
+    />,
+  );
+  submit("B");
+  next(check.returnTask.prompt);
+  submit("A");
+  next(unitsPractice.step.prompt);
+  submit("B");
+  next(fresh.prompt);
+  submit("B");
+  expect(screen.getByRole("link").getAttribute("href")).toBe("#phase-exit");
+  const recap = screen.getByText("Review your steps").closest("details");
+  expect(recap?.textContent).not.toContain(check.entry.prompt);
+  expect(recap?.textContent).toContain(check.earlierLesson);
+});
+
+it("shows a temporary review after supported success without requiring a third target", () => {
+  startWithConfirmation();
+  submit("C");
+  next(check.step.prompt);
+  submit("B");
+  next(check.returnTask.prompt);
+  submit("B");
+  expect(screen.queryByRole("button")).toBeNull();
+  expect(screen.queryByText(fresh.prompt)).toBeNull();
+  expect(screen.getByText("Review your steps").closest("details")?.textContent).toContain(
+    check.step.prompt,
+  );
+});

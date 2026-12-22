@@ -21,6 +21,7 @@ export type LessonCheck = EarlierPractice & {
   title: string;
   entry: Question;
   returnTask: Question;
+  confirmation?: Question;
 };
 
 const stages = {
@@ -28,6 +29,7 @@ const stages = {
   step: "Check an earlier step",
   retry: "Try the step again",
   returnTask: "Try a new problem",
+  confirmation: "Check the method on a fresh problem",
 };
 
 export function LessonCheckPanel({
@@ -63,15 +65,28 @@ export function LessonCheckPanel({
   const nextPractice = question.choicePractice?.[choice];
   const newOperation =
     stage === "returnTask" && (nextPractice ?? check).step.prompt !== practice.step.prompt;
-  const needsStep = !correct && !earlier && (!review || newOperation);
+  const needsStep =
+    !correct && (stage === "entry" || (stage === "returnTask" && (!review || newOperation)));
   const needsRetry = stage === "step" && !correct;
-  const next = needsStep
-    ? "step"
-    : needsRetry
-      ? "retry"
-      : stage !== "returnTask" && review !== "returnTask"
-        ? "returnTask"
-        : null;
+  function nextStage() {
+    if (stage === "confirmation") return null;
+    if (needsStep) return "step";
+    if (needsRetry) return "retry";
+    if (stage === "returnTask" && correct) return null;
+    if (stage === "returnTask" || review === "returnTask") {
+      return check.confirmation ? "confirmation" : null;
+    }
+    return "returnTask";
+  }
+  const next = nextStage();
+  const response = {
+    stage,
+    lesson: earlier ? practice.earlierLesson : undefined,
+    prompt: question.prompt,
+    choice,
+    correct,
+  };
+  const [previous, setPrevious] = useState<(typeof response)[]>([]);
 
   function requestStep() {
     setReview("requested");
@@ -93,7 +108,8 @@ export function LessonCheckPanel({
 
   function advance() {
     if (!next) return;
-    if (needsStep && !earlier) {
+    if (check.confirmation) setPrevious([...previous, response]);
+    if (needsStep) {
       setReview(stage);
       setSelectedPractice(nextPractice);
     }
@@ -167,6 +183,26 @@ export function LessonCheckPanel({
             </>
           )}
         </div>
+        {checked && !next && review && check.confirmation && (
+          <details className="rounded-md border p-3">
+            <summary className="cursor-pointer py-2 font-semibold">Review your steps</summary>
+            <p>
+              Show your teacher which step you tried. This review clears when you reload the page.
+            </p>
+            <ol className="list-decimal space-y-2 pl-5">
+              {[...previous, response].map((item, index) => (
+                <li key={index}>
+                  <p className="font-semibold">{stages[item.stage]}</p>
+                  {item.lesson && <p>{item.lesson}</p>}
+                  <p>{item.prompt}</p>
+                  <p>
+                    You chose {item.choice} · {item.correct ? "Correct" : "Incorrect"}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </details>
+        )}
         <div className="flex flex-wrap items-center gap-4">
           {(!checked || next) && (
             <button

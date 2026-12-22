@@ -52,7 +52,8 @@ it("gives a fresh earlier check and a new target without repeating a checkpoint 
   ]);
   for (const check of checks) {
     expect(check.title.trim()).not.toBe("");
-    for (const task of [check.entry, check.step, check.retry, check.returnTask]) {
+    if (!check.confirmation) throw Error("Missing final question for " + check.title);
+    for (const task of [check.entry, check.step, check.retry, check.returnTask, check.confirmation]) {
       expect(prompts.has(task.prompt)).toBe(false);
       prompts.add(task.prompt);
       expect(task.prompt.trim()).not.toBe("");
@@ -324,4 +325,47 @@ it("checks the missed operation without repeating a correct part of the answer",
       expect(question.explanation.length).toBeGreaterThan(20);
     }
   }
+});
+
+function confirmation(id: string, index = 0) {
+  const check = lessonChecks["module-" + id.replace(".", "-lesson-")][index];
+  const question = check.confirmation;
+  if (!question) throw Error("Missing final question for " + check.title);
+  return question.answer;
+}
+
+it("checks conditional counts, the horizontal reference and interior turns on new data", () => {
+  const angle = Math.atan((21 - 3) / 31) * 180 / Math.PI;
+  expect(confirmation("4.6")).toBe(angle.toFixed(1) + "°");
+  expect(confirmation("7.7")).toBe("2/3");
+  expect(confirmation("8.3")).toBe("8 and 11");
+});
+
+it("confirms the graph, substitution and elimination with a fresh system each", () => {
+  expect(confirmation("9.1")).toBe("Closed circle at −3, shade left");
+  expect(confirmation("9.4")).toBe("(−2, 5)");
+  expect(confirmation("9.5")).toBe("(6, 11)");
+  expect(confirmation("9.5",1)).toBe("3 and 2. (4, −1)");
+  expect(confirmation("9.6")).toBe("No. Only the first inequality holds.");
+  expect(confirmation("9.7")).toBe("(4, 5)");
+  expect(confirmation("9.9")).toBe("No real numbers");
+});
+
+it("confirms powers, radicals, polynomial operations and factoring with new coefficients", () => {
+  expect(confirmation("10.2")).toBe("5/r³");
+  expect([0,1,2].map(i=>confirmation("10.6",i))).toEqual(["−2√5 + 7√7","21 + 6√14","8√2"]);
+  expect(confirmation("11.2")).toBe("−10a⁵ + 15a⁴ − 20a³");
+  const x = Number(confirmation("11.2",1));
+  expect(x*(6*x+7)-11).toBe(6*x*x+38);
+  const y = Number(confirmation("11.2",2));
+  expect(y*(3*y+2)+8).toBe(3*y*y+7*y-22);
+  expect(confirmation("11.6")).toBe("(4x + 3)(2x − 5)");
+});
+
+it("checks the maximum, both root pairs, the axis and the model on new data", () => {
+  expect(confirmation("12.5")).toBe("3 s, 47 m");
+  expect(confirmation("12.5",1)).toBe("2 and 12");
+  expect(confirmation("12.5",2)).toBe("−10 and −2");
+  expect(confirmation("12.5",3)).toBe("(7, −4), x = 7");
+  expect(confirmation("12.9")).toBe("9n − 52");
 });

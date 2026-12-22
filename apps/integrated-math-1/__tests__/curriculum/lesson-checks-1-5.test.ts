@@ -214,3 +214,27 @@ it("binds each alternate pair to an incorrect choice with a matching hint", () =
   }
   expect(seen.size).toBe(16);
 });
+
+it("checks the signs, equations, linear models and inverse relations on fresh targets", () => {
+  const answers = (id: string) =>
+    lessonChecks["module-" + id.replace(".", "-lesson-")].map((c) => c.confirmation?.answer);
+  expect(answers("1.2")).toEqual([String(2 * (-6) ** 2 - 11)]);
+  expect(answers("1.4")).toEqual(["24 + 1.8 = 25.8"]);
+  expect(answers("1.5")).toEqual([String(3 * Math.abs(4 * -4 + 7) - 5)]);
+  expect(answers("2.2")).toEqual(["6p = 102, p = $17"]);
+  expect(answers("2.3")).toEqual(["x = −4, 7(−4) + 9 = −19", "x = 3, −5(3 − 7) = 20"]);
+  expect(answers("2.4")).toEqual(["5x + 15 = 2x − 9, x = −8"]);
+  expect(answers("3.2")).toEqual([String(3 * (-5) ** 2 + 6 * -5 - 8)]);
+  expect(answers("4.3")).toEqual(["V = 136 − 8t"]);
+  expect(answers("5.1")).toEqual(["y = 5x + 13", "y = −3x + 2"]);
+  expect(answers("5.2")).toEqual(["D − 56 = −7(t − 5)", "y − 3 = 5(x − 2)", "y + 4 = −2(x + 3)"]);
+  expect(answers("5.3")).toEqual([
+    "Higher elevations tend to have lower temperatures.",
+    "y = 4x − 3",
+  ]);
+  expect(answers("5.4")).toEqual(["A larger crowd could increase both counts."]);
+  expect(answers("5.6")).toEqual([
+    (131 - 23) / 12 + " minutes",
+    "No. Replace (−2, 7) with (7, −2).",
+  ]);
+});

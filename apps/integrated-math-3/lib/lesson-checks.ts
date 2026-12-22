@@ -243,6 +243,19 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "The candle loses 18 − 6 = 12 cm. That takes 12 ÷ 2 = 6 hours. The height stays between 6 and 18 cm.",
       },
+      confirmation: {
+        prompt:
+          "A ball leaves a ledge at time t = 0 seconds. Its height is h(t) = 64 − 4(t − 2)² meters until it lands at ground level. Give the time interval and the height interval in order.",
+        choices: [
+          "[−2, 6] and [0, 64]",
+          "[0, 6] and [0, 64]",
+          "[0, 6] and [0, 48]",
+          "[0, 4] and [0, 64]",
+        ],
+        answer: "[0, 6] and [0, 64]",
+        explanation:
+          "Set h(t) = 0. Then (t − 2)² = 16 gives −2 and 6. Discard the time before launch. The ball rises from 48 m to 64 m at 2 s and falls to 0 m at 6 s.",
+      },
       returnTask: {
         prompt:
           "A stone flies upward from a cliff at t = 0. Its height above the water is h(t) = 80 − 5(t − 3)² meters until water contact. Find the time interval in seconds and the height interval in meters, in that order.",
@@ -288,6 +301,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         choices: ["14, 3, 14/3", "24, 3, 1/8", "24, 3, 8"],
         answer: "24, 3, 8",
         explanation: "The changes are 19 − (−5) = 24 and 7 − 4 = 3. Divide 24 by 3 to get 8.",
+      },
+      confirmation: {
+        prompt:
+          "A graph of water volume in liters against time in minutes shows about (4, 92) and (9, 61). Estimate the average rate to the nearest whole liter per minute. The exact readings are 92.4 and 61.4 liters. Give the estimate and the exact rate.",
+        choices: ["−31 and −31", "6 and 6.2", "−6 and −6.2"],
+        answer: "−6 and −6.2",
+        explanation:
+          "The interval lasts 9 − 4 = 5 minutes. The graph gives (61 − 92)/5 ≈ −6. The exact rate is (61.4 − 92.4)/5 = −6.2 liters per minute.",
       },
       returnTask: {
         prompt:
@@ -347,6 +368,19 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "Multiply the positive rate by the time. The volume increases by 3 × 5 = 15 liters.",
       },
+      confirmation: {
+        prompt:
+          "A tank contains 103 L at minute 5 and 47 L at minute 12. What can you conclude about the volume between the readings?",
+        choices: [
+          "Loses 8 L per minute on average",
+          "Loses exactly 8 L in every minute",
+          "Gains 8 L per minute on average",
+          "Loses 56 L per minute on average",
+        ],
+        answer: "Loses 8 L per minute on average",
+        explanation:
+          "The change is 47 − 103 = −56 L in 7 minutes. The average is −8 L per minute. Two readings do not establish how much the tank lost in each minute.",
+      },
       returnTask: {
         prompt:
           "At minute 4, a tank contains 22 L. At minute 10, it contains 64 L. How does the volume change between those times?",
@@ -403,6 +437,19 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         choices: ["81", "−9", "−81"],
         answer: "81",
         explanation: "Half of −18 is −9. The constant is (−9)² = 81. The trinomial is (x − 9)².",
+      },
+      confirmation: {
+        prompt:
+          "Solve 4x² − 24x + 100 = 0 by completing the square. Which squared equation and solutions follow?",
+        choices: [
+          "(x + 3)² = −16, x = −3 ± 4i",
+          "(x − 3)² = 16, x = 3 ± 4",
+          "(x − 3)² = −16, x = 3 ± 4i",
+          "(x − 6)² = 11, x = 6 ± √11",
+        ],
+        answer: "(x − 3)² = −16, x = 3 ± 4i",
+        explanation:
+          "Divide by 4 to get x² − 6x = −25. Half of −6 is −3. Add 9 to both sides to get (x − 3)² = −16. Therefore x − 3 = ±4i.",
       },
       returnTask: {
         prompt:
@@ -463,6 +510,19 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "Both 7i and −7i square to −49 because i² = −1. The equation asks for both solutions.",
       },
+      confirmation: {
+        prompt:
+          "Complete the square in 2x² + 32x + 146 = 0. Which equation and complete solution set are correct?",
+        choices: [
+          "(x + 8)² = −9, x = −8 + 3i only",
+          "(x + 8)² = −9, x = −8 ± 3i",
+          "(x + 8)² = −9, x = −8 ± 9i",
+          "(x + 8)² = −9, x = −8 ± 3",
+        ],
+        answer: "(x + 8)² = −9, x = −8 ± 3i",
+        explanation:
+          "Divide by 2 and subtract 73. Add 64 to each side to get (x + 8)² = −9. Both 3i and −3i square to −9. Subtract 8 from each value.",
+      },
       returnTask: {
         prompt:
           "Solve 3x² − 42x + 222 = 0 by completing the square. Choose the squared equation and both roots.",
@@ -520,6 +580,18 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "D = 3² − 4(1)(−10) = 49. A positive discriminant gives two distinct real roots.",
       },
+      confirmation: {
+        prompt: "Find the discriminant of 5x² − 2x − 3 = 0. Classify the two roots.",
+        choices: [
+          "−56, two nonreal roots",
+          "64, two irrational real roots",
+          "56, two irrational real roots",
+          "64, two rational real roots",
+        ],
+        answer: "64, two rational real roots",
+        explanation:
+          "Use b² − 4ac = (−2)² − 4(5)(−3) = 64. This positive number is a perfect square. The formula gives (2 ± 8)/10, so both roots are rational.",
+      },
       returnTask: {
         prompt: "Find the discriminant of 2x² + 7x + 8 = 0. What types of roots does it have?",
         choices: [
@@ -570,6 +642,19 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "Use 72 = 36 × 2. The principal root is i times the positive square root of 72, which gives 6i√2.",
       },
+      confirmation: {
+        prompt:
+          "Use the quadratic formula for 2x² − 8x + 15 = 0. Find the discriminant and both roots.",
+        choices: [
+          "−56, x = 2 ± i√14/2",
+          "−56, x = 2 ± i√14",
+          "−56, x = −2 ± i√14/2",
+          "−56, x = 2 ± √14/2",
+        ],
+        answer: "−56, x = 2 ± i√14/2",
+        explanation:
+          "The discriminant is 64 − 120 = −56. Use √(−56) = 2i√14. Divide both terms of 8 ± 2i√14 by 4 to get 2 ± i√14/2.",
+      },
       returnTask: {
         prompt:
           "Use the quadratic formula for 3x² + 12x + 17 = 0. Select the discriminant and both solutions.",
@@ -614,6 +699,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         choices: ["−33", "−9", "39"],
         answer: "−33",
         explanation: "First calculate (−3)² = 9. Then g(−3) = 3 − 4(9) = −33.",
+      },
+      confirmation: {
+        prompt:
+          "Use synthetic substitution at x = −3 for f(x) = 3x³ − 5x + 8. Choose the bottom row ending with f(−3).",
+        choices: ["3, 9, 22, 74", "3, −9, 22, −58", "3, −14, 50", "3, −9, −32, 104"],
+        answer: "3, −9, 22, −58",
+        explanation:
+          "Use coefficients 3, 0, −5, 8. The zero holds the place for x². Bring down 3. Multiply by −3 and add at each step to obtain −9, 22 and −58.",
       },
       returnTask: {
         prompt:
@@ -673,6 +766,19 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "7x − 6 and 3x + 10",
         explanation:
           "The sum is 7x + 2 − 8 = 7x − 6. Subtracting q gives 5x + 2 − 2x + 8 = 3x + 10.",
+      },
+      confirmation: {
+        prompt:
+          "Let f(x) = 2x − 5 and g(x) = x − 6. Give f + g, f − g, f · g and f/g in order. Include the quotient restriction.",
+        choices: [
+          "3x − 11, x − 11, 2x² − 17x + 30, (2x − 5)/(x − 6) with x ≠ 6",
+          "3x − 11, x + 1, 2x² − 17x + 30, (2x − 5)/(x − 6) with x ≠ −6",
+          "3x − 11, x + 1, 2x² − 17x + 30, (2x − 5)/(x − 6) with x ≠ 6",
+          "3x − 11, x + 1, 2x² + 30, (2x − 5)/(x − 6) with x ≠ 6",
+        ],
+        answer: "3x − 11, x + 1, 2x² − 17x + 30, (2x − 5)/(x − 6) with x ≠ 6",
+        explanation:
+          "Add to get 3x − 11. Subtract all of x − 6 to get x + 1. In the product, −12x − 5x gives −17x. For the quotient, exclude 6 because x − 6 must be nonzero.",
       },
       returnTask: {
         prompt:
@@ -737,6 +843,18 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "First b(2) = 6, so a(6) = 7. In the other order, a(2) = 3, so b(3) = 9. Multiplying the two outputs gives a different result.",
       },
+      confirmation: {
+        prompt:
+          "Let p(t) = t² + 4 for t ≤ 0. Let q(s) = −√(s − 4) for s ≥ 4. Give p(q(s)) and q(p(t)) with their domains. Are p and q inverses?",
+        choices: [
+          "s for s ≥ 4, t for t ≤ 0. Yes.",
+          "s for s ≥ 4, −t for t ≤ 0. No.",
+          "s for all real s, t for all real t. Yes.",
+        ],
+        answer: "s for s ≥ 4, t for t ≤ 0. Yes.",
+        explanation:
+          "For s ≥ 4, squaring −√(s − 4) and adding 4 gives s. For t ≤ 0, −√(t²) = −|t| = t. Each composition returns the original input on its domain.",
+      },
       returnTask: {
         prompt:
           "Let p(t) = t² + 1 for t ≥ 0. Let q(s) = √(s − 1) for s ≥ 1. Find p(q(s)) and q(p(t)) in order. Give each domain. Are p and q inverses?",
@@ -788,6 +906,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "The cube root raises 11² to the power 1/3. Multiply the exponents to get 2/3.",
       },
+      confirmation: {
+        prompt: "Express 216^(−2/3) with a radical and find its exact value.",
+        choices: ["(∛216)² = 36", "1/∛216 = 1/6", "−1/(∛216)² = −1/36", "1/(∛216)² = 1/36"],
+        answer: "1/(∛216)² = 1/36",
+        explanation:
+          "A negative exponent calls for a reciprocal. The denominator 3 gives a cube root and the numerator 2 gives a square. Since ∛216 = 6, the value is 1/36.",
+      },
       returnTask: {
         prompt: "Write 16^(−3/4) with a radical and evaluate it exactly.",
         choices: ["1/(⁴√16)³ = 1/8", "−(⁴√16)³ = −8", "1/(∛16)⁴ = 1/(32∛2)"],
@@ -830,6 +955,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "The largest square factor of 112 is 16. The square root of 16b² is 4|b|. Keep 7 under the radical.",
       },
+      confirmation: {
+        prompt: "Simplify (180v²)^(1/2) for every real v. Then evaluate at v = −5.",
+        choices: ["6v√5 and −30√5", "6|v|√5 and 30√5", "36|v|√5 and 180√5"],
+        answer: "6|v|√5 and 30√5",
+        explanation:
+          "Use 180 = 36 × 5. The principal square root of v² is |v|. Thus the expression is 6|v|√5. At −5 the absolute value is 5.",
+      },
       returnTask: {
         prompt: "Simplify (75t²)^(1/2) for all real t. Evaluate the result at t = −4.",
         choices: ["5|t|√3 and 20√3", "5t√3 and −20√3", "25|t|√3 and 100√3"],
@@ -871,6 +1003,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "2√15 − 6",
         explanation: "The first product is 2√15. Multiply 2√3 by −√3 to get −2 × 3 = −6.",
       },
+      confirmation: {
+        prompt: "Simplify √3 × (√48 − √6) + √8.",
+        choices: ["12 + √2", "12 − 5√2", "12 − √2", "12 − √6 + 2√2"],
+        answer: "12 − √2",
+        explanation:
+          "Multiply both terms by √3. The result is √144 − √18 + √8 = 12 − 3√2 + 2√2. Combine the last two terms to get 12 − √2.",
+      },
       returnTask: {
         prompt: "Find the exact simplified form of √2 × (√32 − √10) + √45.",
         choices: ["8 + 5√5", "8 − √5", "8 + √5"],
@@ -908,6 +1047,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         choices: ["√82", "9√2", "9√4"],
         answer: "9√2",
         explanation: "Since 50 = 25 × 2 and 32 = 16 × 2, the sum is 5√2 + 4√2 = 9√2.",
+      },
+      confirmation: {
+        prompt: "Find the exact simplified value of √147 + √2 × √6 − √27.",
+        choices: ["6√3", "12√3", "4√3", "8√3"],
+        answer: "6√3",
+        explanation:
+          "Multiply first to get √12. Simplify the three radicals to 7√3 + 2√3 − 3√3. Combine coefficients to get 6√3.",
       },
       returnTask: {
         prompt: "Simplify √125 + √3 × √15 − √80.",
@@ -962,6 +1108,19 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         choices: ["5", "13/3", "4"],
         answer: "5",
         explanation: "The denominator at 5 is 5 − 2 = 3. Divide 12 by 3 and then add 1.",
+      },
+      confirmation: {
+        prompt:
+          "Make a table for h(x) = 12/(x − 5) + 4 at x = 1, 4, 5, 6, 9. Sketch the branches on paper. Choose the outputs in order and both asymptotes.",
+        choices: [
+          "1, −8, 4, 16, 7 with x = 5 and y = 4",
+          "1, −8, undefined, 16, 7 with x = −5 and y = 4",
+          "1, −8, undefined, 16, 7 with x = 5 and y = 0",
+          "1, −8, undefined, 16, 7 with x = 5 and y = 4",
+        ],
+        answer: "1, −8, undefined, 16, 7 with x = 5 and y = 4",
+        explanation:
+          "The denominators are −4, −1, 0, 1 and 4. Divide 12 by each nonzero value and add 4. The graph approaches x = 5 vertically. The fraction approaches zero at both ends, so y = 4 is the horizontal asymptote.",
       },
       returnTask: {
         prompt:
@@ -1034,6 +1193,18 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "“Waste” encourages a negative response. Ask whether residents support or oppose funding the park.",
       },
+      confirmation: {
+        prompt:
+          "A school draws 25 students from its full roster. Each group of 25 has the same chance. All respond to “Should we fix our terrible start time?” Identify the sample and choose neutral wording.",
+        choices: [
+          "Stratified sample. Should the school start earlier, later or at the same time?",
+          "Simple random sample. Should the school start earlier, later or at the same time?",
+          "Simple random sample. Should the school improve its start time?",
+        ],
+        answer: "Simple random sample. Should the school start earlier, later or at the same time?",
+        explanation:
+          "All groups of 25 have equal chances, so this is a simple random sample. Both terrible and improve suggest a change is necessary. Give all three options without judging the current time.",
+      },
       returnTask: {
         prompt:
           "A school randomly selects 15 students from each grade. Every selected student answers “Should we end the unfair locker fee?” Identify the sampling method and choose a neutral replacement.",
@@ -1099,6 +1270,18 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "Customers who buy only in stores",
         explanation:
           "Customers who never order online cannot enter the sample. Their views may differ from online buyers’ views.",
+      },
+      confirmation: {
+        prompt:
+          "A town wants all residents’ views on a park expansion. An interviewer asks the first 80 residents leaving the park whether they favor or oppose expansion. Which sampling method and risk apply?",
+        choices: [
+          "Voluntary response sample. Only people who chose to join a public poll respond.",
+          "Simple random sample. The only risk is the small sample size.",
+          "Convenience sample. People who do not use the park are missing.",
+        ],
+        answer: "Convenience sample. People who do not use the park are missing.",
+        explanation:
+          "The interviewer chooses people who are easy to reach at one location. Residents who never use the park cannot enter this sample. They may have different views on expansion.",
       },
       returnTask: {
         prompt:
@@ -1170,6 +1353,18 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "XY lies opposite Z. YZ is adjacent. Use the hypotenuse 37 for sine and cosine. Divide the opposite leg by the adjacent leg to get 12/35.",
       },
+      confirmation: {
+        prompt:
+          "In triangle PQR, angle R is a right angle. PR = 35 and QR = 12. For angle P, find sin, cos, tan, csc, sec and cot in order.",
+        choices: [
+          "12/37, 35/37, 12/35, 37/12, 37/35, 35/12",
+          "35/37, 12/37, 35/12, 37/35, 37/12, 12/35",
+          "12/37, 35/37, 12/35, 37/35, 37/12, 35/12",
+        ],
+        answer: "12/37, 35/37, 12/35, 37/12, 37/35, 35/12",
+        explanation:
+          "The hypotenuse is √(35² + 12²) = 37. For angle P, the opposite leg is 12 and the adjacent leg is 35. Form the first three ratios, then take each reciprocal in the same order.",
+      },
       returnTask: {
         prompt:
           "In triangle JKL, angle J is a right angle. JK = 28 and JL = 45. For angle K, give sin, cos, tan, csc, sec and cot in order.",
@@ -1223,6 +1418,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "The constant 3 cannot be zero. The factor t² gives zero. The factor t + 7 gives −7.",
       },
+      confirmation: {
+        prompt: "Factor x³ + 4x² − 12x = 0. Give all distinct real roots.",
+        choices: ["−6 and 2", "−6, 0 and 2", "−2, 0 and 6", "−4, 0 and 3"],
+        answer: "−6, 0 and 2",
+        explanation:
+          "Factor out x to get x(x² + 4x − 12) = x(x + 6)(x − 2). Set each factor equal to zero. Dividing by x would discard the solution 0.",
+      },
       returnTask: {
         prompt:
           "Factor and solve x³ + 2x² − 15x − 36 = 0. Which list gives all distinct real solutions?",
@@ -1267,6 +1469,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "log₅(1/25) = −2",
         explanation:
           "Keep the base 5. The power gives the argument 1/25. The exponent −2 gives the logarithm.",
+      },
+      confirmation: {
+        prompt: "Find the inverse rule and its domain for h(x) = 5^x − 7.",
+        choices: ["log₅(x − 7), x > 7", "log₅(x + 7), all real x", "log₅(x + 7), x > −7"],
+        answer: "log₅(x + 7), x > −7",
+        explanation:
+          "Exchange input and output to get x = 5^y − 7. Then x + 7 = 5^y and y = log₅(x + 7). The logarithm requires x + 7 > 0.",
       },
       returnTask: {
         prompt: "Find the inverse rule and its domain for g(x) = log₃(x − 4).",
@@ -1321,6 +1530,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "Multiply the coefficients and then the imaginary units. The result is 28i² = 28(−1) = −28.",
       },
+      confirmation: {
+        prompt: "Divide 7 + 4i by 2 − i. Use the conjugate and give the result in the form a + bi.",
+        choices: ["2 + 3i", "2 − 3i", "6 + i", "10 + 15i"],
+        answer: "2 + 3i",
+        explanation:
+          "Multiply both parts by 2 + i. The numerator is 14 + 15i + 4i² = 10 + 15i. The denominator is 4 − i² = 5. Divide both terms by 5.",
+      },
       returnTask: {
         prompt:
           "Divide (7 + 9i) by (1 + 2i). Use the conjugate of the denominator. Write the result in the form a + bi.",
@@ -1370,6 +1586,18 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         choices: ["−169", "169", "−169i"],
         answer: "−169",
         explanation: "The square of −13 is 169. Multiply by i² = −1 to get −169.",
+      },
+      confirmation: {
+        prompt:
+          "Factor 9x² + 16 = 0 over the complex numbers. Which factorization gives the complete solution set?",
+        choices: [
+          "(3x − 4)(3x + 4) = 0, x = ±4/3",
+          "(3x − 4i)(3x + 4i) = 0, x = 4i/3 only",
+          "(3x − 4i)(3x + 4i) = 0, x = ±4i/3",
+        ],
+        answer: "(3x − 4i)(3x + 4i) = 0, x = ±4i/3",
+        explanation:
+          "Use 9x² − (4i)² because (4i)² = −16. The factors are 3x − 4i and 3x + 4i. Setting each to zero gives 3x = ±4i.",
       },
       returnTask: {
         prompt:
@@ -1428,6 +1656,18 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "The constant −2 is nonzero. The product vanishes when x = 0 or x + 5 = 0. Both 0 and −5 are zeros.",
       },
+      confirmation: {
+        prompt:
+          "Use a sign chart to solve (x + 5)(x − 9) ≤ 0. Give the signs on the open intervals from left to right and the solution set.",
+        choices: [
+          "+, −, + and −5 < x < 9",
+          "+, −, + and −5 ≤ x ≤ 9",
+          "−, +, − and x ≤ −5 or x ≥ 9",
+        ],
+        answer: "+, −, + and −5 ≤ x ≤ 9",
+        explanation:
+          "The zeros are −5 and 9. Outside them the factors have the same sign. Between them they have opposite signs. Include both zeros because equality is allowed.",
+      },
       returnTask: {
         prompt:
           "Solve −(x + 2)(x − 7) ≤ 0 with a sign chart. Which signs from left to right and solution set are correct?",
@@ -1478,6 +1718,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "6 and 4",
         explanation:
           "The seventh powers cancel. Combine 9x⁶ − 5x⁶ to get 4x⁶. Its exponent is 6 and its coefficient is 4.",
+      },
+      confirmation: {
+        prompt:
+          "For f(x) = 6x⁴ − 7x³ − 6x⁴ + 2x³ + 10x, find the leading term. Describe the left and right ends in order.",
+        choices: ["6x⁴, up and up", "−5x³, down and up", "−5x³, up and down"],
+        answer: "−5x³, up and down",
+        explanation:
+          "The fourth powers cancel. The cubic terms give −5x³. The degree is odd and the leading coefficient is negative. The graph rises on the left and falls on the right.",
       },
       returnTask: {
         prompt:
@@ -1532,6 +1780,18 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "3x, 6x − 5",
         explanation:
           "Write 3x² + 0x − 5. Multiply the first quotient term 3x by x − 2 to get 3x² − 6x. Subtract this product and bring down −5 to get 6x − 5.",
+      },
+      confirmation: {
+        prompt:
+          "Use long division on (4x² − 3x + 7)/(x − 2). Find the slant asymptote and describe the remainder term as x tends to either infinity.",
+        choices: [
+          "y = 4x + 5, 17/(x − 2) tends to 0",
+          "y = 4x − 3, 1/(x − 2) tends to 0",
+          "y = 4x + 5, 17/(x − 2) tends to 17",
+        ],
+        answer: "y = 4x + 5, 17/(x − 2) tends to 0",
+        explanation:
+          "Subtract 4x(x − 2) to get 5x + 7. Subtract 5(x − 2) to leave 17. As |x| grows, 17/(x − 2) approaches zero. The graph approaches the line y = 4x + 5.",
       },
       returnTask: {
         prompt:

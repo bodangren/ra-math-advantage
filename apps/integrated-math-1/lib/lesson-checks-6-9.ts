@@ -29,6 +29,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "Open at 2, right",
         explanation: "The solution excludes 2. Shade right from an open circle at 2.",
       },
+      confirmation: {
+        prompt: "Solve −4x < −28. Which number line shows the solution?",
+        choices: ["Open at 7, left", "Closed at 7, right", "Open at 7, right"],
+        answer: "Open at 7, right",
+        explanation:
+          "Divide by −4 and reverse the inequality to get x > 7. Exclude 7 with an open circle. Shade to the right.",
+      },
       returnTask: {
         prompt: "Solve −3x ≥ 12. Which number line shows the solution?",
         choices: ["Closed at −4, right", "Closed at −4, left", "Open at −4, left"],
@@ -69,6 +76,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         choices: ["d < 12", "d ≤ 12", "d > 12"],
         answer: "d < 12",
         explanation: "The word “fewer” excludes 12 and allows smaller values.",
+      },
+      confirmation: {
+        prompt:
+          "A trip costs $13 for entry and $4 per ride. You can spend up to $65. Which inequality models the number n of rides?",
+        choices: ["13n + 4 ≤ 65", "13 + 4n < 65", "13 + 4n ≤ 65"],
+        answer: "13 + 4n ≤ 65",
+        explanation:
+          "Pay the entry fee once. Multiply 4 by the ride count. The words up to allow the total to equal $65.",
       },
       returnTask: {
         prompt:
@@ -113,6 +128,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "x < 1 or x ≥ 9",
         explanation: "Divide by 5 to get x < 1. Add 4 to get x ≥ 9. Combine the two exterior rays.",
       },
+      confirmation: {
+        prompt: "Solve |2x − 6| > 8.",
+        choices: ["x < −1 or x > 7", "−1 < x < 7", "x ≤ −1 or x ≥ 7"],
+        answer: "x < −1 or x > 7",
+        explanation:
+          "Use 2x − 6 < −8 or 2x − 6 > 8. Add 6 and divide by 2 in each case. The strict sign excludes both endpoints.",
+      },
       returnTask: {
         prompt: "Solve |2x + 4| ≥ 8.",
         choices: ["x ≤ −6 or x ≥ 2", "x < −6 or x > 2", "−6 ≤ x ≤ 2"],
@@ -156,6 +178,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "3 ≤ x < 8",
         explanation:
           "Add 7 to the first inequality. Divide the second by 2. The common interval includes 3 and excludes 8.",
+      },
+      confirmation: {
+        prompt: "Solve |4x + 8| ≤ 16.",
+        choices: ["x ≤ −6 or x ≥ 2", "−6 < x < 2", "−6 ≤ x ≤ 2"],
+        answer: "−6 ≤ x ≤ 2",
+        explanation:
+          "Both bounds must hold. Start with −16 ≤ 4x + 8 ≤ 16. Subtract 8 throughout. Divide by 4 to get the closed interval from −6 to 2.",
       },
       returnTask: {
         prompt: "Solve |3x − 6| < 9.",
@@ -203,6 +232,17 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "x < −1 or x ≥ 3",
         explanation:
           "Subtract 2 to get x < −1. Divide by 4 to get x ≥ 3. The word “or” includes both rays. Include 3 and exclude −1.",
+      },
+      confirmation: {
+        prompt: "Solve |2x + 2| ≥ 8 and |2x + 2| < 8 separately. Which answers fit in order?",
+        choices: [
+          "x < −5 or x > 3, then −5 ≤ x ≤ 3",
+          "−5 ≤ x ≤ 3, then x < −5 or x > 3",
+          "x ≤ −5 or x ≥ 3, then −5 < x < 3",
+        ],
+        answer: "x ≤ −5 or x ≥ 3, then −5 < x < 3",
+        explanation:
+          "The endpoints come from 2x + 2 = ±8. The first condition takes the exterior and both endpoints. The second takes only the interior.",
       },
       returnTask: {
         prompt: "Solve |3x + 3| > 9 and |3x + 3| ≤ 9 separately. Which solutions match in order?",
@@ -253,6 +293,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "No, $52",
         explanation:
           "The balls cost $28 and the nets cost $24. The total is $52. The team needs $2 more.",
+      },
+      confirmation: {
+        prompt:
+          "A crate holds at most 92 kg. Three 9 kg bags are inside. How many more bags of 7 kg each fit at most?",
+        choices: ["9", "10", "13"],
+        answer: "9",
+        explanation:
+          "The three bags weigh 27 kg. Divide the remaining 65 kg by 7. Nine bags weigh 63 kg. Ten would weigh 70 kg and exceed the limit.",
       },
       returnTask: {
         prompt:
@@ -305,6 +353,18 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "Points on y = −x + 2 qualify. Draw a solid line. Smaller outputs lie below it.",
       },
+      confirmation: {
+        prompt: "Rewrite −8x + 2y ≥ −12 and graph the solution. Which description fits?",
+        choices: [
+          "y ≥ 4x − 6, dashed, above",
+          "y ≥ −4x − 6, solid, above",
+          "y ≥ 4x − 6, solid, above",
+          "y ≤ 4x − 6, solid, below",
+        ],
+        answer: "y ≥ 4x − 6, solid, above",
+        explanation:
+          "Add 8x and divide by positive 2 to get y ≥ 4x − 6. Equality includes the line. Larger y values are above it.",
+      },
       returnTask: {
         prompt: "Rewrite −12x + 4y < −16 and graph it. Which description fits?",
         choices: [
@@ -354,6 +414,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "t ≤ 7",
         explanation: "Divide by 8. Keep the direction and include 7. Substituting 7 gives 56 ≤ 56.",
       },
+      confirmation: {
+        prompt: "Solve 8x + 4y < 28 for y. Which inequality and shaded side fit?",
+        choices: ["y > −2x + 7, above", "y < 2x + 7, below", "y < −2x + 7, below"],
+        answer: "y < −2x + 7, below",
+        explanation:
+          "Subtract 8x to get 4y < −8x + 28. Division by positive 4 keeps the sign. Shade below the dashed line.",
+      },
       returnTask: {
         prompt: "Solve 6x + 2y > −4 for y. Which inequality and shaded side should you use?",
         choices: ["y > −3x − 2, above", "y < −3x − 2, below", "y > −6x − 2, above"],
@@ -394,6 +461,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         choices: ["No, −9 ≥ −5 is false", "No, −3 ≤ −5 is false", "Yes, −3 ≥ −5 is true"],
         answer: "Yes, −3 ≥ −5 is true",
         explanation: "The left side is 3(−2) + 3 = −3. This value exceeds −5. The point qualifies.",
+      },
+      confirmation: {
+        prompt: "Graph 2x + 3y ≤ 5. Test (2, 1). Which boundary and shading fit?",
+        choices: ["Solid, toward (2, 1)", "Dashed, away from (2, 1)", "Solid, away from (2, 1)"],
+        answer: "Solid, away from (2, 1)",
+        explanation:
+          "Equality calls for a solid line. At (2, 1) the sum is 4 + 3 = 7. This exceeds 5, so shade the side opposite the point.",
       },
       returnTask: {
         prompt: "Graph x + 4y < 6. Test (1, 0). Which line and shaded side do you need?",
@@ -441,6 +515,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "(3, −4)",
         explanation:
           "Draw the first line through (2, −6) and (5, 0). Draw the second through (0, 2) and (1, 0). They cross at (3, −4). Both 2(3) − 10 and 2 − 2(3) give −4.",
+      },
+      confirmation: {
+        prompt: "Graph both sides of 3x − 7 = 18 − 2x. Which crossing and solution do you find?",
+        choices: ["(8, 5), x = 8", "(5, 8), x = 5", "(5, 8), x = 8"],
+        answer: "(5, 8), x = 5",
+        explanation:
+          "The lines pass through (0, −7) and (1, −4) for the left side and (0, 18) and (1, 16) for the right. They meet at (5, 8). The input 5 gives 8 on both sides.",
       },
       returnTask: {
         prompt: "Graph both sides of x + 5 = −2x − 4. Which crossing and solution do you find?",
@@ -490,6 +571,18 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "(0, 4) and (6, 0)",
         explanation:
           "Set x = 0. Then 3y = 12 gives y = 4. Set y = 0. Then 2x = 12 gives x = 6. Draw the line through the two intercepts.",
+      },
+      confirmation: {
+        prompt:
+          "Graph y = 3x + 1 with each line on separate grids. Use y = 3x − 5, y = x + 5 and 6x − 2y = −2 in order. How many solutions does each system have?",
+        choices: [
+          "None, infinitely many, one",
+          "None, one, infinitely many",
+          "Infinitely many, one, none",
+        ],
+        answer: "None, one, infinitely many",
+        explanation:
+          "The first pair has equal slopes and different intercepts. The second pair crosses at (2, 7). The last equation reduces to y = 3x + 1, so the two lines coincide.",
       },
       returnTask: {
         prompt:
@@ -542,6 +635,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "Add to cancel x",
         explanation:
           "The x coefficients are opposites. Addition gives 6x + (−6x) = 0. The resulting equation is 5y = 15.",
+      },
+      confirmation: {
+        prompt:
+          "Use elimination on 2x + 4y = −2 and 3x − 4y = 17. Which equation and ordered pair follow?",
+        choices: ["5x = 19, (3.8, −2.4)", "5x = 15, (3, −2)", "5x = 15, (−2, 3)"],
+        answer: "5x = 15, (3, −2)",
+        explanation:
+          "Add to cancel 4y and −4y. Then 5x = 15 gives x = 3. Substitute to get 6 + 4y = −2, so y = −2.",
       },
       returnTask: {
         prompt:
@@ -597,6 +698,18 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "Multiply the first equation by 4 and the second by 3. Each y term becomes 12y. Their difference is zero.",
       },
+      confirmation: {
+        prompt:
+          "Solve 4x + 3y = 11 and 3x − 2y = 4. Use positive integer multipliers to eliminate y by addition. Which multipliers in order, sum and solution fit?",
+        choices: [
+          "2 and 3, 17x = 34, (1, 2)",
+          "3 and 2, 18x = 41, (2, 1)",
+          "2 and 3, 17x = 34, (2, 1)",
+        ],
+        answer: "2 and 3, 17x = 34, (2, 1)",
+        explanation:
+          "Use 2 and 3 to make opposite y terms. Add 8x + 6y = 22 and 9x − 6y = 12. This gives 17x = 34. With x = 2, the first equation gives y = 1.",
+      },
       returnTask: {
         prompt:
           "Solve 4x + 5y = 11 and 6x − y = −9. Scale both equations with positive integers. Subtract the second from the first to cancel x. Which multipliers in order, combined equation and solution fit?",
@@ -648,6 +761,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "The x terms cancel. Subtract to get y − (−2y) = −2 − (−8), so 3y = 6. Then y = 2 and 4x + 2 = −2 gives x = −1. Check that −4 − 4 = −8.",
       },
+      confirmation: {
+        prompt:
+          "Solve 2x + y = 5 and 8x − 3y = 27. Scale the first equation to cancel y by addition. Which sum and solution follow?",
+        choices: ["14x = 32, (3, −1)", "14x = 42, (−1, 3)", "14x = 42, (3, −1)"],
+        answer: "14x = 42, (3, −1)",
+        explanation:
+          "Triple every term in the first equation to get 6x + 3y = 15. Adding gives 14x = 42. Thus x = 3 and y = 5 − 6 = −1.",
+      },
       returnTask: {
         prompt:
           "Solve 3x + 2y = 2 and x − 3y = −14. Scale the second equation. Subtract it from the first to cancel x. Which difference and solution follow?",
@@ -692,6 +813,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "Yes, −1 ≥ −1 is true",
         explanation:
           "The sum is 2(−3) + 5 = −1. The sign ≥ includes equality, so the point satisfies the inequality.",
+      },
+      confirmation: {
+        prompt:
+          "Test (4, 3) and (5, 2) in both x + y ≤ 7 and y > 2. Which points satisfy the system?",
+        choices: ["Both points", "Neither point", "Only (4, 3)", "Only (5, 2)"],
+        answer: "Only (4, 3)",
+        explanation:
+          "Both sums equal 7, which satisfies the first inequality. Only 3 is greater than 2. A point must pass both tests.",
       },
       returnTask: {
         prompt:
@@ -741,6 +870,18 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "The input is 3 days and the output is 12 grams. The value gives the mass at that time.",
       },
+      confirmation: {
+        prompt:
+          "A greenhouse has P(t) = 5 · 3ᵗ plants after t whole weeks. What does P(3) represent?",
+        choices: [
+          "3 plants after 135 weeks",
+          "135 plants after 3 weeks",
+          "45 plants after 3 weeks",
+        ],
+        answer: "135 plants after 3 weeks",
+        explanation:
+          "The input 3 counts weeks. Multiply the starting count of 5 by 3 three times. The output is 5 × 27 = 135 plants.",
+      },
       returnTask: {
         prompt:
           "A sample contains A(t) = 160 · (0.5)ᵗ mg of a substance after t hours. What does A(3) tell you?",
@@ -786,6 +927,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         choices: ["1.6% growth", "16% growth", "116% growth"],
         answer: "16% growth",
         explanation: "Subtract the original fraction 1. The extra fraction is 0.16, which is 16%.",
+      },
+      confirmation: {
+        prompt: "A fund increases by 10% each year. What is the effective change over three years?",
+        choices: ["33.1% growth", "133.1% growth", "30% growth"],
+        answer: "33.1% growth",
+        explanation:
+          "The balance is multiplied by 1.1 each year. The factor is 1.1³ = 1.331. Subtract 1 to get an increase of 0.331, or 33.1%.",
       },
       returnTask: {
         prompt:
@@ -833,6 +981,13 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "In order the data are 1, 4, 4, 7, 9. The greatest value is 9, even though 4 occurs twice.",
       },
+      confirmation: {
+        prompt: "Find the range of 3, −17, −12, 9, −1 and 7.",
+        choices: ["26", "8", "16"],
+        answer: "26",
+        explanation:
+          "The maximum is 9 and the minimum is −17. Subtract the minimum to get 9 − (−17) = 26.",
+      },
       returnTask: {
         prompt: "Find the range of −13, −4, −11, −9.",
         choices: ["17", "−9", "9"],
@@ -874,6 +1029,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "5.5",
         explanation:
           "In order the data are 1, 2, 4, 7, 9, 10. Average the middle pair to get (4 + 7)/2 = 5.5.",
+      },
+      confirmation: {
+        prompt:
+          "Give the five-number summary of 7, −8, 11, −5, 4, 2, 13 and −1. Use the median of each half for the quartiles.",
+        choices: ["−8, −5, 2, 7, 13", "−8, −1, 3, 7, 13", "−8, −3, 3, 9, 13"],
+        answer: "−8, −3, 3, 9, 13",
+        explanation:
+          "Order the values as −8, −5, −1, 2, 4, 7, 11, 13. The median is 3. The lower middle pair averages −3. The upper middle pair averages 9.",
       },
       returnTask: {
         prompt:
@@ -925,6 +1088,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "35%",
         explanation: "Divide 7 by the 20 children. The result is 0.35, or 35%.",
       },
+      confirmation: {
+        prompt:
+          "A table lists yes then no votes. Class A has 12 and 18. Class B has 15 and 5. Use each class total. Which percentages give A then B? A slash separates rows.",
+        choices: ["24%, 36% / 30%, 10%", "40%, 60% / 75%, 25%", "60%, 40% / 25%, 75%"],
+        answer: "40%, 60% / 75%, 25%",
+        explanation:
+          "Divide the counts in A by 30 and those in B by 20. The yes rates are 40% and 75%. Each row must total 100%.",
+      },
       returnTask: {
         prompt:
           "A table lists pass then fail. Class A has 6 and 18. Class B has 12 and 3. Use each class total. Which rows give the percentages for A then B? A slash separates rows.",
@@ -973,6 +1144,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "18%",
         explanation:
           "Nine lamps meet both conditions. Use 50 for the full sample. The fraction 9/50 equals 18%.",
+      },
+      confirmation: {
+        prompt:
+          "A table lists small then large cups. Stand A has 6 and 14. Stand B has 12 and 8. Use all cups as the denominator. Which percentages give A then B? A slash separates rows.",
+        choices: ["30%, 70% / 60%, 40%", "15%, 30% / 35%, 20%", "15%, 35% / 30%, 20%"],
+        answer: "15%, 35% / 30%, 20%",
+        explanation:
+          "There are 40 cups in all. Divide each count by 40 in row order. The four percentages sum to 100%.",
       },
       returnTask: {
         prompt:
@@ -1028,6 +1207,18 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "Of the campers, 55% hike",
         explanation:
           "The column total counts all campers. The cell gives the fraction of campers who hike.",
+      },
+      confirmation: {
+        prompt:
+          "A table lists swimmers then runners. Group A has 21 and 14. Group B has 9 and 6. Make a column percentage table. What does the first cell mean?",
+        choices: [
+          "42% of all athletes are swimmers in A",
+          "70% of swimmers are in A",
+          "60% of A are swimmers",
+        ],
+        answer: "70% of swimmers are in A",
+        explanation:
+          "The first column has 21 + 9 = 30 swimmers. Of these, 21 are in A. Use the column total of 30 instead of the group total of 35.",
       },
       returnTask: {
         prompt:
@@ -1090,6 +1281,18 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "The column includes every color of star. Its total uses all cards as the denominator.",
       },
+      confirmation: {
+        prompt:
+          "A table lists pens then markers. The red row has 14 and 10. The blue row has 4 and 12. Make an overall percentage table. What do the first cell and the red row total mean?",
+        choices: [
+          "35% are red pens, 60% are red",
+          "60% are red pens, 35% are red",
+          "35% are red pens, 45% are pens",
+        ],
+        answer: "35% are red pens, 60% are red",
+        explanation:
+          "There are 40 items. The first cell contains 14 red pens, or 35% of all items. The red row includes 10 markers, so 24/40 = 60% are red.",
+      },
       returnTask: {
         prompt:
           "A table lists squares then circles. Green has 3 and 5. Yellow has 8 and 4. Make an overall percentage table. What do the first cell and the square column total mean?",
@@ -1141,6 +1344,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation:
           "Read the first entry in the row for Q. This cell counts 9 songs. The column total of 13 includes Band P.",
       },
+      confirmation: {
+        prompt:
+          "A library has 31 novels and 28 atlases. Of the atlases, 23 are on loan. There are 42 books on loan in all. Complete a two-way table. How many novels are available if every book is either on loan or available?",
+        choices: ["17", "12", "19"],
+        answer: "12",
+        explanation:
+          "Subtract the 23 atlases from 42 loans to get 19 novels on loan. Of the 31 novels, 31 − 19 = 12 are available.",
+      },
       returnTask: {
         prompt:
           "A store has 34 pens and 26 pencils. Of the pens, 25 are blue. There are 35 blue items in all. The others are black. Make a two-way table. How many black pencils are there?",
@@ -1183,6 +1394,14 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         choices: ["27", "32", "20"],
         answer: "32",
         explanation: "Add the entries in the car column. The total is 17 + 15 = 32 cars.",
+      },
+      confirmation: {
+        prompt:
+          "A store sold 87 hats in two sizes. It sold 26 black and 14 gray small hats. It sold 21 black large hats. All remaining hats were gray and large. Complete the table. How many large hats did the store sell?",
+        choices: ["47", "40", "26"],
+        answer: "47",
+        explanation:
+          "The small hats total 26 + 14 = 40. Subtract 40 from 87 to get 47 large hats. This includes both colors.",
       },
       returnTask: {
         prompt:
@@ -1242,6 +1461,18 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         answer: "Of the swimmers, 70% compete",
         explanation:
           "Use all swimmers as the denominator. The numerator counts swimmers who compete.",
+      },
+      confirmation: {
+        prompt:
+          "Team A has 27 returning players out of 36. Team B has 24 out of 40. Which team has a higher rate and by how many percentage points?",
+        choices: [
+          "A by 15 percentage points",
+          "A by 3 percentage points",
+          "B by 15 percentage points",
+        ],
+        answer: "A by 15 percentage points",
+        explanation:
+          "Use each team total. A has 27/36 = 75% and B has 24/40 = 60%. Subtract the two rates to get 15 percentage points.",
       },
       returnTask: {
         prompt:
