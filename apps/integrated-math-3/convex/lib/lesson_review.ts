@@ -1,4 +1,5 @@
 import { convexToJson, type Value } from "convex/values";
+import exercises from "../../curriculum/exercise-checks.json";
 import written from "../../curriculum/independent-written-review.json";
 import credit from "../../curriculum/skill-graph/im3-independent-practice-credit.json";
 import {
@@ -311,7 +312,9 @@ export function lessonReview(
   const key = lesson + "-" + example;
   const assigned = Object.hasOwn(credit.assigned, key);
   const withdrawn = Object.hasOwn(credit.withdrawn, key);
-  if (withdrawn && audience !== "teacher") return;
+  // The revised probability exercise checks the comparison. Its credit is still withdrawn.
+  const comparison = key === "8.2-1" ? exercises[key] : undefined;
+  if (withdrawn && !comparison && audience !== "teacher") return;
   if (!assigned && !withdrawn && !Object.hasOwn(written, key)) return;
   const fields = steps[key];
   const checks = fields ? Object.entries(fields) : quadraticChecks(stableActivityId);
@@ -342,14 +345,16 @@ export function lessonReview(
   // Even a full score on a partial task can leave a step untested. The separate
   // teacher question gives no credit and never restores a withdrawn assignment.
   const extra = audience === "teacher" && !assigned ? { exerciseCheck: key } : undefined;
-  if (withdrawn || score === maxScore) return extra;
-  if (!Object.hasOwn(written, key)) return;
+  if ((withdrawn && !comparison) || score === maxScore) return extra;
+  if (!comparison && !Object.hasOwn(written, key)) return;
   const [missed, ...later] = rubric.filter((p) => grades.get(p.partId) === false);
   if (!missed) return;
   const label = (id: string) => practice.fields.find((f) => f.id === id)?.label ?? extraLabels[id];
   const step = label(missed.partId);
   if (!step) return;
-  const [question, explanation, problem, solution] = written[key as keyof typeof written];
+  const [question, explanation, problem, solution] = comparison
+    ? [comparison.check, comparison.help, comparison.return.prompt, comparison.return.solution]
+    : written[key as keyof typeof written];
   const task: NonNullable<LessonPracticeReceipt["writtenReview"]> = {
     partId: missed.partId,
     step,

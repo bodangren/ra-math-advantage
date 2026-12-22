@@ -3,9 +3,12 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { reviewChecks } from "@/lib/activities/lesson-review";
 import { expect, it } from "vitest";
-import { lessonReview } from "@/convex/lib/lesson_review";
+import { currentLessonPractice, lessonReview } from "@/convex/lib/lesson_review";
 import { AUTHORED_LESSON_EXAMPLES } from "@/lib/activities/server-grading";
-import { gradeLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
+import {
+  gradeLesson11Practice,
+  publicLesson11Practice,
+} from "@/lib/activities/lesson-1-1-practice";
 import credit from "@/curriculum/skill-graph/im3-independent-practice-credit.json";
 import bank from "@/curriculum/independent-skill-checks.json";
 import written from "@/curriculum/independent-written-review.json";
@@ -313,10 +316,52 @@ it("uses the first missed field for each written question", () => {
   ]);
 });
 
-it("keeps compound modeling tasks separate from mastery and excludes withdrawn tasks", () => {
+it("checks all four revised probability steps without credit or feedback on the older edition", () => {
+  const key = "8.2-1";
+  const { stable, cases, rubric } = singleMisses(key);
+  const props = publicLesson11Practice(AUTHORED_LESSON_EXAMPLES["8.2"][0].independent);
+  expect(rubric.map((p) => p.partId)).toEqual([
+    "independent-3-theoretical",
+    "independent-3-experimental",
+    "independent-3-compare",
+    "independent-3-gap",
+  ]);
+  expect(
+    currentLessonPractice({
+      stableActivityId: stable,
+      props: { ...props, fields: props.fields!.slice(0, 2) },
+    }),
+  ).toBeUndefined();
+  expect(Object.hasOwn(credit.assigned, key)).toBe(false);
+  expect(Object.hasOwn(credit.withdrawn, key)).toBe(true);
+  const questions = new Set();
+  for (const { data, missed } of cases) {
+    const student = lessonReview(stable, data, 3, 4);
+    expect(student?.writtenReview?.partId).toBe(missed.partId);
+    expect(student?.writtenReview?.check?.prompt).toBeTruthy();
+    questions.add(student?.writtenReview?.check?.prompt);
+    expect(student?.writtenReview?.problem).toMatch(/percentage points/);
+    expect(student?.writtenReview?.teacherCheck).toBeUndefined();
+    expect(student?.exerciseCheck).toBeUndefined();
+    expect(lessonReview(stable, data, 3, 4, "teacher")?.exerciseCheck).toBe(key);
+    const old = {
+      ...data,
+      parts: data.parts.filter((p) => /theoretical|experimental/.test(p.partId)),
+    };
+    const n = old.parts.filter((p) => p.isCorrect).length;
+    for (const audience of ["student", "teacher"] as const)
+      expect(lessonReview(stable, old, n, 2, audience)).toBeUndefined();
+  }
+  expect(questions.size).toBe(4);
+  expect(reviewErrors(key, ["independent-3-gap"])?.writtenReview?.check?.answer).toMatch(/points/);
+  expect(reviewErrors(key, [])).toBeUndefined();
+});
+
+it("keeps compound modeling tasks separate from mastery and excludes unrevised withdrawals", () => {
   expect(reviewErrors("1.6-1", ["feasible-count"])?.writtenReview?.check?.prompt).toBeTruthy();
   expect(reviewErrors("1.6-1", [])).toBeUndefined();
   for (const key of Object.keys(credit.withdrawn)) {
+    if (key === "8.2-1") continue;
     const [lesson, number] = key.split("-");
     const practice = AUTHORED_LESSON_EXAMPLES[lesson].find(
       (e) => e.number === Number(number),
@@ -400,7 +445,7 @@ it("offers a separate teacher question for verified held and withdrawn exercises
     } as typeof data;
     const teacher = lessonReview(stable, data, n - 1, n, "teacher");
     expect(teacher?.exerciseCheck, key).toBe(key);
-    if (Object.hasOwn(credit.withdrawn, key)) {
+    if (Object.hasOwn(credit.withdrawn, key) && key !== "8.2-1") {
       expect(teacher).toEqual({ exerciseCheck: key });
       expect(lessonReview(stable, data, n - 1, n)).toBeUndefined();
     } else {

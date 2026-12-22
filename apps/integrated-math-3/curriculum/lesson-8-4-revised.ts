@@ -2,6 +2,12 @@ import type { Lesson11Example } from "../lib/activities/lesson-1-1-practice";
 
 const field = (id: string, label: string, answer: string | string[]) => ({ id, label, answer });
 const numberField = (id: string, label: string, answer: number) => ({ id, label, answer });
+const percentField = (id: string, label: string, answer: number) => ({
+  id,
+  label,
+  answer,
+  answerFormat: "percent" as const,
+});
 const choiceField = (id: string, label: string, answer: string, options: string[]) => ({
   id,
   label,
@@ -94,7 +100,7 @@ The prizes total 157,250 dollars for 4,000 winning wrappers. Their mean is 39.31
 Use the 200 plates. What probability belongs to the 100-dollar prize? Multiply that probability by 100. Explain how this product contributes to the mean. Add the contributions for all four prizes. Check this sum by dividing the value of all prizes by 200. If the two results differ, check which count you used as the denominator. Show the calculation and interpretation to your teacher.`,
       independent: String.raw`### Interpret the token game
 
-All 500 tokens are equally likely. Return each token before the next draw. The word fair in the activity describes the random draw. No entry fee has been set.
+All 500 tokens are equally likely. Return each token before the next draw. No entry fee has been set.
 
 On paper, identify the break-even entry fee for one draw. Justify it with the expected prize amount. If the fee is one dollar, find the mean net gain or loss per draw. Explain why a single draw can differ from that mean. Give your explanation to your teacher. The activity score checks the probabilities and expected prize only.`,
     },
@@ -176,7 +182,7 @@ Construct the probability distribution. Enter one probability for each prize to 
       },
     },
     independent: {
-      prompt: String.raw`Fresh practice data. A fair game has 500 tokens. The table gives the prize counts.
+      prompt: String.raw`Fresh practice data. Select one of 500 tokens at random. Each token is equally likely. The table gives the prize counts.
 
 | Prize in dollars | Number of tokens |
 | ---: | ---: |
@@ -361,9 +367,9 @@ The report says that most employees earn more than $30,000. Check the claim from
       binEdges: [-0.5, 0.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5, 8.5, 9.5, 10.5, 11.5, 12.5],
       heights: [14, 7, 5, 2, 0, 1, 0, 0, 1, 1, 0, 1, 0],
     },
-    worked: String.raw`The goals scored by each player on a soccer team during one season are shown below.
+    worked: String.raw`Each entry shows the number of goals one player scored during a season. The table lists all 32 players.
 
-| Player 1 | Player 2 | Player 3 | Player 4 |
+| Players 1–8 | Players 9–16 | Players 17–24 | Players 25–32 |
 | ---: | ---: | ---: | ---: |
 | 0 | 2 | 0 | 0 |
 | 0 | 0 | 1 | 1 |
@@ -498,7 +504,7 @@ Create a histogram using bin edges 0, 2, 4, 6, 8, 10, and 12. Decide whether a n
 
 ### Step 1. Find the interval for the middle 95%.
 
-The Empirical Rule places the middle 95% within two standard deviations of the mean.
+The Empirical Rule places about 95% of the data within two standard deviations of the mean.
 
 $$
 \begin{aligned}
@@ -527,7 +533,7 @@ Use the Empirical Rule. Enter the lower and upper bounds for the range, then ent
       fields: [
         numberField("guided-7-middle-99-lower", "#7 middle 99.7% lower bound", 39.7),
         numberField("guided-7-middle-99-upper", "#7 middle 99.7% upper bound", 333.1),
-        numberField("guided-7-greater-235-percent", "#7 percent greater than 235.3", 16),
+        percentField("guided-7-greater-235-percent", "#7 percent greater than 235.3", 16),
       ],
     },
     independent: {
@@ -624,7 +630,7 @@ Enter the table value and the requested probability. Round each to four decimal 
       standardNormalTable: true,
     },
     independent: {
-      prompt: String.raw`Use Worksheet #13. Use a standard normal table to find the area between $z=-2.29$ and $z=2.76$.`,
+      prompt: String.raw`Use Worksheet #13. Use a standard normal table to find the area between $z=-2.29$ and $z=2.76$. Enter both left-tail areas and the area between the bounds. Give all three areas to four decimal places.`,
       fields: [
         numberField(
           "independent-13-lower-table-area",
@@ -657,14 +663,14 @@ z&=\frac{X-\mu}{\sigma} \\
 \end{aligned}
 $$
 
-### Step 2. Set up a normal CDF for the right tail.
+### Step 2. Find the right-tail area with the normal cumulative distribution function.
 
-The area to the right of 100,000 is the area to the right of z = 0.150. Enter 0.150 as the lower bound and 4 as the upper bound in normalcdf. The standard normal distribution has mean 0 and standard deviation 1.
+Keep the exact lower bound $1548/10325$. The right tail extends to $+\infty$. If the calculator requires a finite upper bound, use $10^{99}$. The standard normal distribution has mean 0 and standard deviation 1.
 
 $$
 \begin{aligned}
-P(X\ge100{,}000)&=P(Z\ge0.150) \\
- &\approx\operatorname{normalcdf}(0.150,4,0,1) \\
+P(X\ge100{,}000)&=P(Z\ge1548/10325) \\
+ &\approx\operatorname{normalcdf}(1548/10325,10^{99},0,1) \\
  &\approx0.4404
 \end{aligned}
 $$
@@ -673,7 +679,7 @@ $$
 
 The probability is about 0.4404, or 44.0%.`,
     guided: {
-      prompt: String.raw`Use Worksheet #14(a). Test scores are normally distributed with mean 100 and standard deviation 12.3. Use a graphing calculator's normalcdf function to find the probability that a score is between 70 and 80. Enter the calculator bounds in score units. Give the z-values to three decimal places. Select the shaded region. Give the probability to five decimal places and the percent to the nearest tenth.`,
+      prompt: String.raw`Use Worksheet #14(a). Test scores are normally distributed with mean 100 and standard deviation 12.3. Use a graphing calculator's normalcdf function to find the probability that a score is between 70 and 80. Enter the calculator bounds in score units. Give the z-values to three decimal places. Use the original scores for the probability calculation. Select the shaded region. Give the probability to five decimal places and the percent to the nearest tenth.`,
       fields: [
         numberField("guided-14a-lower", "#14(a) lower score bound", 70),
         numberField("guided-14a-upper", "#14(a) upper score bound", 80),
@@ -681,7 +687,7 @@ The probability is about 0.4404, or 44.0%.`,
         numberField("guided-14a-lower-z", "#14(a) z-value for 70", -2.439),
         numberField("guided-14a-upper-z", "#14(a) z-value for 80", -1.626),
         numberField("guided-14a-probability", "#14(a) probability as a decimal", 0.04461),
-        numberField("guided-14a-percent", "#14(a) probability as a percent", 4.5),
+        percentField("guided-14a-percent", "#14(a) probability as a percent", 4.5),
       ],
       normalCdf: {
         mean: 100,
@@ -692,7 +698,7 @@ The probability is about 0.4404, or 44.0%.`,
       },
     },
     independent: {
-      prompt: String.raw`Use Worksheet #14(b). Test scores are normally distributed with mean 100 and standard deviation 12.3. Use a graphing calculator's normalcdf function to find the probability that a score is greater than 115. Enter the calculator cutoff in score units. Give its z-value to three decimal places. Select the shaded region. Give the probability to five decimal places and the percent to the nearest tenth.`,
+      prompt: String.raw`Use Worksheet #14(b). Test scores are normally distributed with mean 100 and standard deviation 12.3. Use a graphing calculator's normalcdf function to find the probability that a score is greater than 115. Enter the calculator cutoff in score units. Give its z-value to three decimal places. Use the original score for the probability calculation. Select the shaded region. Give the probability to five decimal places and the percent to the nearest tenth.`,
       fields: [
         numberField("independent-14b-lower", "#14(b) score cutoff", 115),
         choiceField(
@@ -703,7 +709,7 @@ The probability is about 0.4404, or 44.0%.`,
         ),
         numberField("independent-14b-z", "#14(b) z-value for 115", 1.22),
         numberField("independent-14b-probability", "#14(b) probability as a decimal", 0.11132),
-        numberField("independent-14b-percent", "#14(b) probability as a percent", 11.1),
+        percentField("independent-14b-percent", "#14(b) probability as a percent", 11.1),
       ],
       normalCdf: {
         mean: 100,

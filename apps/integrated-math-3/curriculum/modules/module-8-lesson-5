@@ -10,10 +10,10 @@ Source: (Module 8, Lesson 8-5, Int3_0805_practice.docx)
 ## Vocabulary
 
 * **Inferential Statistics** — Using data from a sample to make inferences about the corresponding population.
-* **Sampling Error** — The variation between samples of the same population due to randomness.
+* **Sampling Error** — The difference between a sample estimate and a population parameter due to random sampling.
 * **Standard Error of the Mean** — The standard deviation of the sampling distribution of the mean.
-* **Confidence Interval** — An estimate of the population parameter using a sample statistic, stated as a range with a specific degree of certainty.
-* **Maximum Error of the Estimate** — The maximum difference between the estimate of the population parameter and its actual value.
+* **Confidence Interval** — A range that estimates a population parameter. In repeated sampling, a valid 95% procedure captures the parameter in about 95% of its intervals.
+* **Maximum Error of the Estimate** — The margin of error at the stated confidence level. This margin does not guarantee a bound on the actual error.
 * **Population Proportion** — The number of members in the population with a particular characteristic divided by the total number of members.
 
 ## Explore: How Accurate Are Our Estimates?
@@ -25,29 +25,21 @@ When we use sample data to estimate population parameters, how confident should 
 
 ### Key Concept: Maximum Error for Means
 
-For a sample mean [x̄] with sample standard deviation [s] and sample size [n], the maximum error of estimate at confidence level [c] is:
+Assume a random sample and independent observations. The course uses a normal approximation with sample standard deviation s and sample size n. For a small sample with unknown population standard deviation, consider whether a t interval fits the data. Extra precision cannot correct a biased sample.
 
-[E = z_c · s / √n]
+Use the positive critical value z for the central confidence level. Use 1.645 for 90%, 1.960 for 95% and 2.576 for 99%. Keep full precision until the final step.
 
-Where [z_c] is the z-value corresponding to the confidence level.
+* Margin for a mean: E = z · s / √n.
+* Interval for the population mean: x̄ − E ≤ μ ≤ x̄ + E.
 
-### Key Concept: Confidence Interval for Means
+### Key concept — Confidence intervals for proportions
 
-A confidence interval for the population mean is:
+Set p̂ = x/n and q̂ = 1 − p̂. Check that the success count x and failure count n − x are integers. The course requires at least five of each. If either count is too small, do not use this normal approximation.
 
-[x̄ - E < μ < x̄ + E]
+* Margin for a proportion: E = z · √(p̂q̂ / n).
+* Interval for the population proportion: p̂ − E ≤ p ≤ p̂ + E.
 
-### Key Concept: Maximum Error for Proportions
-
-For a sample proportion [p̂], the maximum error of estimate at confidence level [c] is:
-
-[E = z_c · √(p̂(1 - p̂) / n)]
-
-### Key Concept: Confidence Interval for Proportions
-
-A confidence interval for the population proportion is:
-
-[p̂ - E < p < p̂ + E]
+The exercises omit the finite-population correction. For sampling without replacement, flag this approximation when the sample exceeds 10% of the population.
 
 ## Example 1 — Find Maximum Error for Means
 
@@ -59,7 +51,7 @@ A poll of 225 randomly selected high school students showed they spent an averag
 [z_0.90 ≈ 1.645]
 [E = 1.645 · 1.5 / √225]
 [E = 1.645 · 1.5 / 15]
-[E ≈ 0.165 hours]
+[E = 0.1645 hours ≈ 0.16 hours to the nearest hundredth]
 
 ### Step 2: Athletes Problem
 
@@ -86,6 +78,7 @@ A sample of 200 packages is weighed. The sample mean is 5.8 pounds, and the samp
 [E = 1.645 · 2.7 / √200 ≈ 0.314 pounds]
 [5.8 - 0.314 < μ < 5.8 + 0.314]
 [5.486 < μ < 6.114]
+Report 5.49 to 6.11 pounds to the nearest hundredth.
 
 ### Step 2: Airline Passengers Problem
 
@@ -94,6 +87,7 @@ A survey of 700 airline passengers rates the airline 1 to 10. Sample mean is 5.5
 [E = 2.576 · 1.5 / √700 ≈ 0.146]
 [5.5 - 0.146 < μ < 5.5 + 0.146]
 [5.354 < μ < 5.646]
+Report 5.35 to 5.65 rating points to the nearest hundredth.
 
 ### Step 3: Credit Hours Problem
 
@@ -109,6 +103,7 @@ A sample of 650 college students is surveyed about credit hours. Sample mean is 
 
 A survey of 120 students asked if they agree high school students should have part-time jobs. 93 respondents agreed. Use a 90% confidence level to estimate the population proportion for all 1532 students.
 
+The counts are 93 and 27. Both pass the course check.
 [p̂ = 93/120 = 0.775]
 [E = 1.645 · √(0.775(0.225) / 120) ≈ 0.063]
 [0.775 - 0.063 < p < 0.775 + 0.063]
@@ -118,8 +113,9 @@ A survey of 120 students asked if they agree high school students should have pa
 
 A survey of 215 students at Landry High School asked if they ride the bus. 46 respondents said yes. Use a 95% confidence level to estimate for all 1109 students.
 
+The counts are 46 and 169. Both pass the course check. The sample covers 19.4% of the school. The exercise omits the finite-population correction. State this assumption.
 [p̂ = 46/215 ≈ 0.214]
-[E = 1.96 · √(0.214(0.786) / 215) ≈ 0.055]
+[E = 1.96 · √((46/215)(169/215) / 215) ≈ 0.055]
 [0.214 - 0.055 < p < 0.214 + 0.055]
 [0.159 < p < 0.269]
 
@@ -127,8 +123,9 @@ A survey of 215 students at Landry High School asked if they ride the bus. 46 re
 
 A survey of 245 students asked if they agree with the principal's decision about packing lunches. 102 agreed. Use a 99% confidence level to estimate for all 973 students.
 
+The counts are 102 and 143. Both pass the course check. The sample covers about 25.2% of the school. The exercise omits the finite-population correction.
 [p̂ = 102/245 ≈ 0.416]
-[E = 2.576 · √(0.416(0.584) / 245) ≈ 0.081]
+[E = 2.576 · √((102/245)(143/245) / 245) ≈ 0.081]
 [0.416 - 0.081 < p < 0.416 + 0.081]
 [0.335 < p < 0.497]
 
@@ -138,49 +135,50 @@ A survey of 245 students asked if they agree with the principal's decision about
 
 A report claims with 80% confidence that the proportion of people satisfied with the lunch menu is between 85% and 90%. The sample size was 15. Identify any misleading representation.
 
-With a sample size of only 15, the margin of error would be very large. A small sample is unlikely to produce a reliable confidence interval. The claim of 80% confidence with such a small sample is misleading because the estimate has high variability.
+Assume exact endpoints and a symmetric interval centered on the sample proportion. The midpoint is 0.875. The margin is 0.025. The implied success count is 15 × 0.875 = 13.125. A count must be a whole number. The implied failure count is 15 − 13.125 = 1.875. This is below five. Stop before applying the course formula.
 
 ### Step 2: Parks Poll
 
-A poll showed 120 citizens favor building parks. With 95% confidence, the proportion is claimed to be 51% with a margin of error of 3%. Sample size was 250. Identify misleading representation.
+The poll reports support as high as 51% and as low as 45% at 95% confidence. It claims a margin of three percentage points. Of 250 citizens, 120 support the parks.
 
-If the claim is 51% with margin of error 3%, the interval is [48%, 54%]. Verify whether this interval is consistent with the sample size and confidence level. Also check whether the claim of exactly 51% is precise given the sample data.
+* The claimed range from 45% to 51% has midpoint 48% and margin 3 percentage points. The upper endpoint is not the sample estimate.
+* The counts are 120 and 130. Both pass the course check. The sample proportion is 120/250 = 0.48.
+* The model margin is 1.96 × √(0.48 × 0.52 / 250) ≈ 0.0619. The interval is approximately 0.418 to 0.542. The claimed margin is too small.
 
 ## Mixed Exercises
 
 12. Enrique assesses morning commute times for the first two weeks. For 10 commutes, [x̄ = 30.8 minutes] and [s ≈ 4.83 minutes].
 a. Find 90%, 95%, and 99% confidence intervals for the mean commute time.
-For 90%: [z ≈ 1.645], [E = 1.645 · 4.83 / √10 ≈ 2.52]. Interval: [28.3, 33.3] minutes.
-For 95%: [z ≈ 1.96], [E = 1.96 · 4.83 / √10 ≈ 3.00]. Interval: [27.8, 33.8] minutes.
-For 99%: [z ≈ 2.576], [E = 2.576 · 4.83 / √10 ≈ 3.94]. Interval: [26.9, 34.7] minutes.
+These results use the course normal approximation. Check whether consecutive commutes can represent independent observations.
+For 90%: [z ≈ 1.645], [E = 1.645 · 4.83 / √10 ≈ 2.51]. Interval: [28.3, 33.3] minutes.
+For 95%: [z ≈ 1.96], [E = 1.96 · 4.83 / √10 ≈ 2.99]. Interval: [27.8, 33.8] minutes.
+For 99%: [z ≈ 2.576], [E = 2.576 · 4.83 / √10 ≈ 3.93]. Interval: [26.9, 34.7] minutes.
 
 b. With new data over 20 workdays: [x̄ = 31.1 min] and [s ≈ 6.40 min]. Enrique is late twice. Which confidence level should he pick to avoid being late?
 Using the lesson’s normal approximation, the 99% confidence interval for the mean is about [27.4, 34.8] minutes. This interval estimates the mean commute time. It does not give a maximum for a single commute. To plan for an individual day, use the spread of individual times and a suitable upper prediction bound or a well-estimated upper percentile.
 
 13. Karen's kiln concern: She finds it acceptable to discard no more than 10% of fired pieces, but recently discarded 32 out of 205.
-[p̂ = 32/205 ≈ 0.156]
-[E = 1.96 · √(0.156(0.844) / 205) ≈ 0.049]
-[0.156 - 0.049 < p < 0.156 + 0.049]
-[0.107 < p < 0.205]
-Since the lower bound (10.7%) exceeds 10%, Karen should consider purchasing a new kiln.
+The counts are 32 discards and 173 other pieces. Both pass the course check.
+At 95% confidence, p̂ = 32/205 ≈ 0.156. The margin is 1.96 × √((32/205)(173/205) / 205) ≈ 0.050. The interval is approximately 0.106 to 0.206.
+The lower bound exceeds 10%. Investigate the cause of the discards. These data alone do not identify the kiln as the cause.
 
 14. Pharmaceutical medication test: 45 patients, average 5.3 days until symptoms cleared, standard deviation 1.1 days.
-a. Maximum error at 99% confidence: [E = 2.576 · 1.1 / √45 ≈ 0.42 days]. Interpretation: The estimate of the mean recovery time is accurate within 0.42 days.
+a. Maximum error at 99% confidence: [E = 2.576 · 1.1 / √45 ≈ 0.42 days]. Interpretation: The interval extends about 0.42 days on each side of the sample mean.
 b. 99% confidence interval: [5.3 - 0.42 < μ < 5.3 + 0.42] → [4.88 < μ < 5.72 days].
-c. The company claims recovery can be as low as 4 days. Since 4 is below the interval [4.88, 5.72], this claim is not supported by the 99% confidence interval.
+c. The company claims the mean recovery time can be as low as 4 days. Since 4 is below the interval [4.88, 5.72], this claim is not supported by the 99% confidence interval.
 
 15. How does sample size affect maximum error?
-Maximum error decreases as sample size increases because [E ∝ 1/√n]. Larger samples produce more precise estimates.
+For fixed confidence and spread, the margin decreases as sample size increases because [E ∝ 1/√n]. Larger samples produce more precise estimates.
 
 16. Explain how to estimate the population proportion.
 1. Collect a random sample from the population.
 2. Calculate the sample proportion [p̂ = x/n] where x is the number of successes and n is the sample size.
-3. Choose a confidence level and find the corresponding z-value.
+3. Check that at least five observations fall in each category. If this condition fails, stop. Choose a confidence level and find the corresponding z-value.
 4. Calculate the maximum error: [E = z_c · √(p̂(1 - p̂) / n)].
 5. Construct the confidence interval: [p̂ - E < p < p̂ + E].
 
 17. Survey students in your class about weekly television hours. Find the sample mean and sample standard deviation. Use a 90% confidence level to estimate the mean for all students.
-Collect the data, calculate [x̄] and [s], then use the 90% confidence interval formula to estimate the population mean.
+Calculate the mean and sample standard deviation. A single class may not represent the school. For schoolwide inference, draw a random sample across the school and check independence before using the formula.
 
 
 ## Objective Alignment
@@ -189,7 +187,6 @@ Collect the data, calculate [x̄] and [s], then use the 90% confidence interval 
 - **8j.** Use sample data to infer a population proportion by using confidence intervals. Proficiency means a student can interpret a confidence interval for a population proportion and relate the interval to a statistical claim about the population.
 ## Review Notes
 
-* Image references in this lesson:
-  * ![](media/image1.wmf) — Enrique commute time formula (Mixed Exercises, Question 12)
-  * ![](media/image2.wmf) — Enrique's second data set formula (Mixed Exercises, Question 12)
+* Keep the confidence interval for a mean separate from a prediction for a single observation.
+
 * This lesson covers confidence intervals, maximum error of estimate, and how to estimate population parameters using sample statistics.

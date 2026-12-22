@@ -29,7 +29,7 @@ const numberField = (id: string, label: string, answer: number) => ({ id, label,
 export const lesson81Examples: Lesson11Example[] = [
   {
     number: 1,
-    title: "Classify a Random Sample",
+    title: "Classify a Sampling Method",
     worked: String.raw`The administration of Jefferson High School developed a free app for studying and organization. At the end of the school year, the school asks students to complete an online questionnaire about their satisfaction with the app.
 
 ### Step 1. Identify the population.
@@ -42,7 +42,7 @@ The sample is the students who respond to the online questionnaire.
 
 ### Step 3. Classify the sample.
 
-The sample is self-selected because students volunteer by choosing to complete the questionnaire. Students who do not respond are not in the sample.
+The sample is self-selected because students volunteer by choosing to complete the questionnaire. The school did not select respondents at random. Students who do not respond are not in the sample.
 
 ### Step 4. Consider possible bias.
 
@@ -190,7 +190,7 @@ Road contractors may benefit if the commission expands the road. This is a possi
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #5. Every tenth student at band camp is asked to name a favorite band. The survey aims to describe the campers. Identify the sample and target population. Classify the sampling method. State whether the setup shows a clear source of bias. Assume students respond and the roster order has no repeating pattern related to favorite bands.`,
+      prompt: String.raw`Use Worksheet #5. Every tenth student at band camp is asked to name a favorite band. The survey aims to describe the campers. Identify the sample and target population. Classify the sampling method. State whether the setup shows a clear source of bias. Use the full camp roster. Assume a random start, full response and no repeating pattern related to favorite bands.`,
       fields: [
         choiceField("independent-5-sample", "#5 sample", "Every tenth student at band camp", [
           "Every tenth student at band camp",
@@ -389,7 +389,7 @@ Identify the purpose, study type, sample, and a suitable population.`,
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #11. An Internet service provider randomly selects some customers for an online study. It asks them to give feedback on customer service. State the purpose, classify the study, and identify the sample and population.`,
+      prompt: String.raw`Use Worksheet #11. An Internet service provider randomly selects some customers for an online study. It asks them to give feedback on customer service. Assume each selected customer responds. State the purpose, classify the study, and identify the sample and population.`,
       fields: [
         choiceField(
           "independent-11-purpose",
@@ -468,7 +468,7 @@ Use “Yes,” “No,” and “Not sure.” Each employee can select one respon
 
 Ask, “If the room opens, on how many days in a usual workweek would you expect to use it?” Use “0 days,” “1 day,” “2 or 3 days,” “4 or more days,” and “Not sure.” The choices cover every possible number of days without overlap.`,
     guided: {
-      prompt: String.raw`Use Worksheet #15. A prom committee wants to estimate how many juniors and seniors plan to attend prom. Select the objective, population, and measure for each item. Then write two survey questions and response sets in the review fields.
+      prompt: String.raw`Use Worksheet #15. A prom committee wants to estimate how many juniors and seniors plan to attend prom. Select the objective, population, and measure for each item. Then write two survey questions and response sets in the review fields. Your teacher will check the drafts. The score covers only the selections.
 
 **Check your draft**
 
@@ -527,7 +527,7 @@ Ask, “If the room opens, on how many days in a usual workweek would you expect
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #16. A restaurant manager wants to learn which new food items customers want on the menu. Select the objective, population, and measure for each item. Then write two survey questions and response sets in the review fields.
+      prompt: String.raw`Use Worksheet #16. A restaurant manager wants to learn which new food items customers want on the menu. Select the objective, population, and measure for each item. Then write two survey questions and response sets in the review fields. Your teacher will check the drafts. The score covers only the selections.
 
 **Check your draft**
 
@@ -656,23 +656,23 @@ Participants chose their own goggles. The study does not show that a goggle type
 | Difficult | Not engaged | 60% |
 | Easy | Not engaged | 55% |
 
-Identify the study type. Enter the mean effectiveness rating for engaged periods and for periods marked not engaged. Round each mean to the nearest tenth. Compare the means. Give a conclusion and a limit on the conclusion.`,
+Identify the study type. Enter the mean effectiveness rating for engaged periods and for periods marked not engaged. Enter each mean as a percentage to the nearest tenth of a percentage point. Compare the means. Give a conclusion and a limit on the conclusion.`,
       fields: [
         choiceField("independent-18-study-type", "#18 study type", "Observational study", [
           "Observational study",
           "Experiment",
           "Survey",
         ]),
-        numberField(
+        { ...numberField(
           "independent-18-engaged-mean",
           "#18 mean effectiveness for engaged periods (%)",
           93.7,
-        ),
-        numberField(
+        ), answerFormat: "percent" },
+        { ...numberField(
           "independent-18-not-engaged-mean",
           "#18 mean effectiveness for not-engaged periods (%)",
           57.5,
-        ),
+        ), answerFormat: "percent" },
         choiceField(
           "independent-18-higher-group",
           "#18 group with the higher mean effectiveness",
@@ -789,7 +789,7 @@ Select students from both courses. Randomly assign students within each course t
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #20. A team plays three away games in old uniforms. It then plays one home game in new uniforms. The owner compares ticket sales. Identify the confounding variable. Design a comparison that tests the uniform condition while controlling the game location. State how to assign the uniform condition and what to keep the same.`,
+      prompt: String.raw`Use Worksheet #20. A team plays three away games in old uniforms. It then plays one home game in new uniforms. The owner compares ticket sales. Assume the team announces the uniform for each game before tickets go on sale. Identify the confounding variable. Design a comparison that tests the uniform condition while controlling the game location. State how to assign the uniform condition and what to keep the same.`,
       fields: [
         choiceField(
           "independent-20-confound",

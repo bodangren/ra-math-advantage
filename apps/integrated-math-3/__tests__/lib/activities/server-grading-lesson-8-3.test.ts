@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core";
 import { describe, expect, it } from "vitest";
 import { lesson83Examples } from "@/curriculum/lesson-8-3-revised";
@@ -59,5 +60,46 @@ describe("Lesson 8.3 population statistics", () => {
     if (!values) throw new Error("Missing population list.");
     expect(calculatePopulationStatistics(values)).toEqual({ size: 4, mean: 4, deviation: 2 });
     expect(readPopulationList("2, 2, #, 6")).toBeUndefined();
+  });
+});
+
+describe("Lesson 8.3 population evidence", () => {
+  it("uses population statistics for each teacher list and the matching student lists", () => {
+    const notes = readFileSync("curriculum/modules/module-8-lesson-3", "utf8");
+    const lists = [...notes.matchAll(/Data set (\d): ([\d., ]+)\n\[(.+)\]/g)];
+    expect(lists).toHaveLength(4);
+    for (const [, number, text, key] of lists) {
+      const values = readPopulationList(text)!;
+      const { mean, deviation } = calculatePopulationStatistics(values);
+      expect(key).toBe(
+        `Mean ≈ ${mean.toFixed(1)}, Population standard deviation ≈ ${deviation.toFixed(1)}`,
+      );
+      if (number === "1" || number === "2") {
+        const mode = number === "1" ? "guided" : "independent";
+        const prefix = mode + (number === "1" ? "-3" : "-4");
+        const submission = grade(2, mode, {
+          [prefix + "-list"]: text,
+          [prefix + "-mean"]: mean.toFixed(1),
+          [prefix + "-standard-deviation"]: deviation.toFixed(1),
+        });
+        expect(submission).toMatchObject({ score: 3, maxScore: 3 });
+      }
+    }
+  });
+
+  it("distinguishes population and sample divisors before calculating spread", () => {
+    expect(lesson83Examples[0].worked).toMatch(/sample variance.*N-1/i);
+    expect(lesson83Examples[0].guided.prompt).toMatch(/select.*meaning/i);
+    const result = grade(1, "independent", {
+      "independent-2-mean": 9.8889,
+      "independent-2-squared-deviation-sum": 54.8889,
+      "independent-2-variance": 6.8611,
+      "independent-2-standard-deviation": 2.5,
+      "independent-2-within-one-sigma": 6,
+      "independent-2-meaning": "It describes how spread out the book counts are around the mean.",
+    });
+    expect(result.submissionData.parts.filter((p) => !p.isCorrect).map((p) => p.partId)).toEqual([
+      "independent-2-variance",
+    ]);
   });
 });

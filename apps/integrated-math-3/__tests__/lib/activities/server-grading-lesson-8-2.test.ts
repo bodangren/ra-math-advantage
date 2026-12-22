@@ -29,6 +29,61 @@ function grade(number: number, mode: Mode, answers: Record<string, unknown>) {
   );
 }
 
+describe("Lesson 8.2 probability comparison", () => {
+  it.each([
+    ["guided", "guided-1", "25%", "38%", 13],
+    ["independent", "independent-3", "16.7%", "18.0 %", 1.3],
+  ] as const)(
+    "scores the %s comparison separately from both percentages",
+    (mode, prefix, predicted, observed, gap) => {
+      const field = prefix + "-compare";
+      const practice = publicLesson11Practice(lesson82Examples[0][mode]);
+      expect(practice.prompt).toMatch(/compare/i);
+      expect(practice.prompt).toMatch(/percentage points/i);
+      expect(practice.fields?.find(({ id }) => id === field)).toEqual({
+        id: field,
+        label: expect.stringMatching(/experimental.*theoretical/i),
+        options: ["Below the model", "Equal to the model", "Above the model"],
+      });
+      const answers = {
+        [prefix + "-theoretical"]: predicted,
+        [prefix + "-experimental"]: observed,
+        [field]: "Above the model",
+        [prefix + "-gap"]: gap,
+      };
+      expect(grade(1, mode, answers)).toMatchObject({ score: 4, maxScore: 4 });
+      const missedGap = grade(1, mode, { ...answers, [prefix + "-gap"]: gap / 100 });
+      expect(missedGap).toMatchObject({ score: 3, maxScore: 4 });
+      expect(
+        missedGap.submissionData.parts.find((part) => part.partId === prefix + "-gap")?.isCorrect,
+      ).toBe(false);
+      for (const wrong of ["Below the model", "Equal to the model", ""]) {
+        const result = grade(1, mode, { ...answers, [field]: wrong });
+        expect(result).toMatchObject({ score: 3, maxScore: 4 });
+        expect(
+          result.submissionData.parts.filter((part) => !part.isCorrect).map((part) => part.partId),
+        ).toEqual([field]);
+      }
+    },
+  );
+
+  it("requires percentages rounded to tenths even with a correct comparison", () => {
+    for (const wrong of ["1/6", "0.167", "16.7%%", "16.6%", "50/3%", "16.67%"]) {
+      const result = grade(1, "independent", {
+        "independent-3-theoretical": wrong,
+        "independent-3-experimental": 18,
+        "independent-3-compare": "Above the model",
+        "independent-3-gap": 1.3,
+      });
+      expect(result, wrong).toMatchObject({ score: 3, maxScore: 4 });
+      expect(
+        result.submissionData.parts.find((part) => part.partId === "independent-3-theoretical")
+          ?.isCorrect,
+      ).toBe(false);
+    }
+  });
+});
+
 describe("Lesson 8.2 simulation grading", () => {
   it("runs the submitted model and grades a wrong model separately from the outcome", () => {
     const practice = lesson82Examples[1].guided;
@@ -83,6 +138,19 @@ describe("Lesson 8.2 simulation grading", () => {
         }
         const graded = grade(example.number, mode, answers);
         expect(graded.score).toBe(activity.fields.length);
+        if (example.number === 3 && mode === "independent") {
+          const raffle = {
+            ...answers,
+            "independent-15-first-draw": "5/14",
+            "independent-15-second-draw": "14/41",
+            "independent-15-third-draw": "13/40",
+            "independent-15-theoretical-probability": "3.963%",
+          };
+          expect(grade(3, mode, raffle).score).toBe(activity.fields.length);
+          expect(grade(3, mode, { ...raffle, "independent-15-second-draw": "15/42" }).score).toBe(
+            activity.fields.length - 1,
+          );
+        }
         expect(graded.submissionData.answers[PROBABILITY_SIMULATION_SEED]).toBe(seed);
         const countId = simulation.resultBindings[0].fieldId;
         const wrong = grade(example.number, mode, {

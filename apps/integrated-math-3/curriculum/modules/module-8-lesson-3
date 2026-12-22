@@ -9,7 +9,7 @@ Source: (Module 8, Lesson 8-3, Int3_0803_practice.docx)
 ## Vocabulary
 
 * **Descriptive Statistics** — Measures of center and measures of spread or variation.
-* **Distribution** — A graph or table that shows the theoretical frequency of each possible data value.
+* **Distribution** — The pattern of values in a data set and how often each value occurs.
 * **Symmetric Distribution** — A distribution where the data are distributed symmetrically about the center.
 * **Outlier** — An extremely high or low value when compared to the rest of the values in a data set.
 * **Variance** — The average of the squared differences from the mean.
@@ -61,19 +61,19 @@ Interpretation: A higher standard deviation indicates more variation in the numb
 
 ### Step 1: Technology Calculation
 
-Use a graphing calculator to find the mean and standard deviation of each data set. Round to the nearest tenth.
+Treat each list as a full population. Use the population standard deviation σx on the calculator. Use Sx only for a sample standard deviation. Round the results to the nearest tenth.
 
 Data set 1: 20, 23, 24, 23, 22, 25, 21, 23, 24, 22, 21, 23, 22, 24
-[Mean ≈ 22.9, Standard Deviation ≈ 1.3]
+[Mean ≈ 22.6, Population standard deviation ≈ 1.3]
 
 Data set 2: 150, 153, 125, 136, 143, 150, 166, 148, 150, 173, 150, 153, 143, 142, 153
-[Mean ≈ 150.4, Standard Deviation ≈ 11.0]
+[Mean ≈ 149.0, Population standard deviation ≈ 10.9]
 
 Data set 3: 9.0, 3.8, 6.2, 7.1, 5.3, 6.2, 7.1, 8.2, 7.1, 4.5, 9.9, 8.2
-[Mean ≈ 6.8, Standard Deviation ≈ 1.9]
+[Mean ≈ 6.9, Population standard deviation ≈ 1.7]
 
 Data set 4: 3350, 2800, 4525, 2150, 2800, 2150, 3350, 1800, 5250, 3975, 580, 2800
-[Mean ≈ 2977.5, Standard Deviation ≈ 1293.3]
+[Mean ≈ 2960.8, Population standard deviation ≈ 1205.1]
 
 ## Example 3 — Compare Distributions Using Mean and Standard Deviation
 
@@ -81,15 +81,13 @@ Data set 4: 3350, 2800, 4525, 2150, 2800, 2150, 3350, 1800, 5250, 3975, 580, 280
 
 Twenty track members were timed on a one-mile run before their season began and again after their season was completed. Use the mean and standard deviation to compare the distributions. ![](media/image3.JPG)
 
-Compare the means: A higher or lower mean indicates faster or slower average times.
-Compare the standard deviations: A smaller standard deviation indicates more consistent times across team members.
+The mean time fell from 9.16 to 7.04 minutes. The team ran faster on average. The population standard deviation fell from 1.03 to 0.95 minutes. The times had less spread after the season.
 
 ### Step 2: Geometry Class Test Score Comparison
 
 Mr. Williams recorded students' test scores of his two Geometry classes. Use the mean and standard deviation to compare the distributions. ![](media/image4.JPG)
 
-Higher mean: Better average performance.
-Smaller standard deviation: More consistent scores within that class.
+Class 1 has the higher mean score (86.45 versus 77.50). Class 2 has the larger population standard deviation (13.74 versus 11.01). Scores in Class 2 have more spread.
 
 ## Mixed Exercises
 

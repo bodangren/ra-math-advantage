@@ -12,10 +12,10 @@ Source: (Module 8, Lesson 8-1, Int3_0801_practice.docx)
 * **Parameter** — A characteristic of a population.
 * **Statistic** — A characteristic of a sample.
 * **Population** — All the members of a group of interest.
-* **Bias** — An error that results in a misrepresentation of a population.
-* **Survey** — A study that collects data from responses about opinions, behaviors, or characteristics.
-* **Experiment** — A study in which participants are divided into groups and the effect of a treatment is compared.
-* **Observational Study** — A study in which participants are observed without being affected by the study.
+* **Bias** — A systematic error in an estimate.
+* **Survey** — Researchers collect responses to questions.
+* **Experiment** — Researchers assign treatments and compare outcomes.
+* **Observational study** — Researchers record outcomes without assigning a treatment.
 
 ## Explore: What Makes a Good Sample?
 
@@ -26,21 +26,17 @@ How can you determine if a sample truly represents the population it is drawn fr
 
 ### Key Concept: Types of Samples
 
-* **Simple Random Sample** — Each member of the population has an equal chance of selection.
-* **Systematic Sample** — Members are selected at a regular interval.
-* **Self-Selected Sample** — Members volunteer to participate.
-* **Convenience Sample** — Readily available members are selected.
-* **Stratified Sample** — Members are selected from similar, nonoverlapping groups (strata).
+* **Simple random sample** — Every possible sample of the same size has the same chance of selection.
+* **Systematic sample** — Select members at a regular interval. For random sampling, select a starting position at random.
+* **Self-selected sample** — Members volunteer to participate.
+* **Convenience sample** — Select members who are easy to reach.
+* **Stratified random sample** — Divide the population into groups that do not overlap. Select a random sample from each group.
 
-### Key Concept: Biased vs. Unbiased Samples
+### Key concept — Bias and precision
 
-An **unbiased sample** is one that fairly represents the population. A **biased sample** systematically favors certain outcomes.
+Bias can result from undercoverage, self-selection, nonresponse or leading questions. Check who can enter the sample. Check how the question affects each response.
 
-Sources of bias include:
-* Small sample size
-* Leading question wording
-* Non-random selection methods
-* Self-selection (volunteers may differ from non-volunteers)
+Small random samples usually give less precise estimates. A larger sample from the same incomplete list can still miss an entire group.
 
 ## Example 1 — Identify and Classify Samples
 
@@ -78,32 +74,30 @@ Identify each sample as *biased* or *unbiased*. Explain your reasoning.
 
 A random sample of eight people is asked to select their favorite food for a survey about Americans' food preferences.
 
-* Sample size of eight is very small relative to the entire U.S. population.
-* Classification: The sample is **biased** due to its small size — it cannot adequately represent all Americans.
+* A random sample of eight can give an imprecise estimate. Size alone does not prove bias. Check whether the selection includes the entire target population.
 
 ### Step 2: Analyze Question 5
 
 Every tenth student at band camp is asked to name his or her favorite band for a survey about the campers.
 
-* Every tenth student selected systematically.
-* Classification: **Unbiased** — The systematic selection at regular intervals produces a representative sample.
+* This is a systematic sample. Assume a random start on a complete list, full response and no repeating pattern related to favorite bands. These conditions show no clear source of bias. A fixed interval alone does not guarantee a representative sample.
 
 ### Step 3: Analyze Question 6
 
 Every fifth person entering a museum is asked to name his or her favorite type of book to read for a survey about reading interests of people in the city.
 
-* Classification: **Unbiased** — Systematic selection of museum visitors provides a reasonably representative sample of the city's people.
+* The method is systematic. The museum survey has **undercoverage**. City residents who do not enter the museum have no chance of selection.
 
-### Step 4: Analyze Questions 7–10
+## Example 3 — Identify Bias in Questions
 
 Identify whether each question is biased. Explain your reasoning.
 
-* Question 7: "Do you think that the workout facility needs a new treadmill and racquetball court?" — **Biased** — The question assumes the respondent agrees that something needs to be added.
-* Question 8: "Which is your favorite type of music, pop or country?" — **Biased** — The question limits choices to two options and assumes one is correct.
+* Question 7: "Do you think that the workout facility needs a new treadmill and racquetball court?" — **Biased** — This double-barreled question asks for two decisions. Ask separately about the treadmill and the court.
+* Question 8: "Which is your favorite type of music, pop or country?" — **Biased** — The question leaves out other types of music.
 * Question 9: "Are you a member of any after-school clubs?" — **Unbiased** — This is a neutral, factual question.
 * Question 10: "Don't you agree that employees should pack their lunch?" — **Biased** — The wording implies agreement and uses loaded language.
 
-## Example 3 — Classify Study Types
+## Example 4 — Classify Study Types
 
 Determine whether each situation describes a *survey*, an *experiment*, or an *observational study*. Identify the sample and suggest a population.
 
@@ -112,7 +106,7 @@ Determine whether each situation describes a *survey*, an *experiment*, or an *o
 An Internet service provider conducts an online study in which customers are randomly selected and asked to provide feedback on their customer service.
 
 * Type: **Survey** — Data are collected from responses about customer service.
-* Sample: Randomly selected customers.
+* Sample: The selected customers who respond. Check for nonresponse bias if some customers do not reply.
 * Population: All customers of the Internet service provider.
 
 ### Step 2: Analyze Question 12
@@ -121,25 +115,25 @@ A research group randomly selects 100 business owners, half of whom started thei
 
 * Type: **Observational Study** — The group observes and compares without applying a treatment.
 * Sample: 100 business owners.
-* Population: All business owners.
+* Population: The business owners eligible for selection.
 
 ### Step 3: Analyze Question 13
 
 A research group randomly chooses 50 people to participate in a study to determine whether exercising regularly reduces the risk of diabetes in adults.
 
-* Type: **Experiment** — Participants are divided into groups and a treatment (exercise) is introduced to measure its effect.
-* Sample: 50 people.
-* Population: All adults.
+* Random selection alone does not establish the study type. Ask whether researchers assign an exercise program. If they do, the study is an experiment. If they record existing exercise habits and outcomes, the study is observational.
+* Sample: The 50 participants.
+* Possible population: Adults eligible for selection.
 
 ### Step 4: Analyze Question 14
 
 An online video streaming service mails a questionnaire to randomly selected people across the country to determine whether they prefer streaming movies or sports.
 
 * Type: **Survey** — Data are collected from responses about streaming preferences.
-* Sample: Randomly selected people who receive the questionnaire.
-* Population: All subscribers or people in the country.
+* Sample: The selected people who return the questionnaire.
+* Population: People across the country on the list used for selection.
 
-## Example 4 — Design an Unbiased Survey
+## Example 5 — Design an Unbiased Survey
 
 State the objective of the survey, suggest a population, and write two unbiased survey questions.
 
@@ -148,18 +142,19 @@ State the objective of the survey, suggest a population, and write two unbiased 
 Objective: Determine how many juniors and seniors are planning to attend prom.
 
 * Population: All juniors and seniors at the school.
-* Unbiased question 1: "Do you plan to attend the prom this year?"
-* Unbiased question 2: "How many guests will you bring to the prom?"
+* Ask each student, “Do you plan to attend prom?” Offer “Yes,” “No” and “Undecided.”
+* Ask, “How likely are you to attend?” Offer “Very likely,” “Somewhat likely,” “Neither likely nor unlikely,” “Somewhat unlikely,” “Very unlikely” and “Unsure.”
 
 ### Step 2: Restaurant Survey
 
 Objective: Determine what new food items to include on the restaurant's menu.
 
 * Population: All restaurant customers.
-* Unbiased question 1: "What type of cuisine would you like to see added to our menu?"
-* Unbiased question 2: "How often do you dine at our restaurant?"
+* Ask, “Which new item would you most like on the menu?” Offer “A soup,” “A salad,” “A different item (please specify),” “No change” and “No preference.”
+* Ask, “Which factor matters most when choosing a new menu item?” Offer “Taste,” “Price,” “Another factor (please specify),” “No single factor” and “No preference.”
+* Check each written draft for neutral wording and balanced choices. The score covers the selected objective, population and measures only.
 
-## Example 5 — Draw Conclusions from a Study
+## Example 6 — Draw Conclusions from a Study
 
 ### Step 1: Analyze Sports Drink Study
 
@@ -173,10 +168,11 @@ A sports drink company gives out free samples at the mall. The percent of teens 
 Researchers observe five class periods and record the difficulty of the lesson, students' reactions, and the overall effectiveness of the lesson.
 
 * Type of study: **Observational Study** — Researchers observe without intervening or applying a treatment.
-* Conclusion: The table data would need to be examined to draw further conclusions. ![](media/image1.png)
-* Note: Observational studies can identify correlations but cannot establish causation.
+* Engaged periods had ratings of 91%, 97% and 93%. The mean is 281/3 ≈ 93.7%.
+* The other periods had ratings of 60% and 55%. The mean is 115/2 = 57.5%.
+* The engaged periods had the higher mean in these five observations. The observations do not show that engagement caused the higher rating or that the pattern holds in all classes.
 
-## Example 6 — Identify Control and Experimental Groups
+## Example 7 — Identify Control and Experimental Groups
 
 Identify the control and experimental groups in the experiments. Identify and correct any flaws in the design.
 
@@ -185,7 +181,7 @@ Identify the control and experimental groups in the experiments. Identify and co
 A school principal hopes to increase student morale. The principal selects some students at random and gives each a gift card to a local restaurant. The principal compares the morale of the students in each group.
 
 * Flaw: There is no control group that receives no gift card. The design compares nothing to the treatment group.
-* Improved design: Randomly select students into two groups — one receiving gift cards (experimental) and one receiving nothing (control). Measure morale in both groups.
+* Improved design: Randomly assign the selected students to two groups — one receiving gift cards (experimental) and one receiving nothing (control). Use the same survey at the same time in both groups.
 
 ### Step 2: SPORTS Study
 
@@ -195,20 +191,20 @@ The owner of a professional sports team wants to see if new uniforms will improv
   * The comparison is confounded — home vs. away games affect attendance.
   * There is no control group.
   * The new uniforms coincide with a home game, so the effect cannot be isolated.
-* Improved design: Play the same number of home games with and without new uniforms, or use two comparable teams.
+* Improved design: Randomly assign old and new uniforms to comparable home games. Announce the uniform for each game before tickets go on sale. Keep opponents, promotions and sales periods comparable.
 
 ## Mixed Exercises
 
 1. A music store manager selects 10 customers in the store to participate in an interview about music preferences.
-   * Classification: **Convenience** — Readily available customers are selected.
+   * Classification: The selection method is unclear. Choosing the ten easiest customers to reach would give a convenience sample.
    * Type of study: **Survey** — Data are collected from interview responses.
 
 2. Every Friday, a community library records the type of media each patron uses.
-   * Classification: **Systematic** — Data are collected at regular intervals (every Friday).
+   * Classification: **Systematic** — The schedule uses a regular interval. Patrons who come only on other days cannot enter the sample.
    * Type of study: **Observational Study** — Patrons are observed without intervention.
 
 3. A technology team divides 50 students into two groups by age. Half from each age group use current software, and half use new software. Students' actions are recorded.
-   * Classification: **Stratified** — Students are divided by age, then randomly assigned to groups.
+   * Classification: Age groups act as blocks for treatment assignment. The question does not specify random selection or random assignment.
    * Type of study: **Experiment** — A treatment (new software) is applied and compared.
 
 4. A behavioral scientist studies the influence of video games on students' academic performance.
@@ -222,17 +218,17 @@ The owner of a professional sports team wants to see if new uniforms will improv
    * a. Simulation: Model the raffle by randomly assigning winners from the pool of participants and repeating many trials.
    * b. A fair raffle would have each participant equally likely to win.
 
-7. Mia and Esteban describe ways to improve a survey. ![](media/image3.png)
+7. In Exercise 30, Mia recommends a large sample. Esteban recommends several random samples. A larger sample can improve precision. Random selection from the whole group can reduce selection bias. Repeated random samples help show variability. They cannot fix a leading question.
 
 8. Aaliyah selects 10 students at random from each class and asks: "How do students feel about the new dress code?"
    * Strength: Random selection from each class provides stratified representation.
-   * Weakness: The question is leading and assumes students have feelings about the dress code.
+   * Weakness: The question asks each student to speak for others. Ask how the respondent feels. Allow a neutral answer.
 
 9. True or false: Population parameters are used to estimate sample statistics.
    * **False** — Sample statistics are used to estimate population parameters, not the other way around.
 
 10. True or false: Observational studies and experiments can both be used to study cause-and-effect relationships.
-    * **False** — Only experiments can establish cause-and-effect relationships. Observational studies can only identify correlations.
+    * Both can investigate a possible cause. An association alone does not establish cause. A well-controlled randomized experiment can support a causal conclusion.
 
 
 ## Objective Alignment
@@ -241,8 +237,6 @@ The owner of a professional sports team wants to see if new uniforms will improv
 - **8b.** Distinguish among sample surveys, experiments, and observational studies. Proficiency means a student can classify a study design accurately and explain what types of conclusions each design can reasonably support.
 ## Review Notes
 
-* Image references in this lesson:
-  * ![](media/image1.png) — Education study table (Example 5, Step 2)
-  * ![](media/image2.JPG) — Cat rescue group weight gain table (Mixed Exercises, Question 29)
-  * ![](media/image3.png) — Mia and Esteban's survey improvement description (Mixed Exercises, Question 30)
+* Use the observed ratings from Exercise 18 to check both group means.
+
 * This lesson covers identifying and classifying sampling methods, recognizing bias, and distinguishing among surveys, experiments, and observational studies.

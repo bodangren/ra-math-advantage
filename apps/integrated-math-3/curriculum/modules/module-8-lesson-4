@@ -17,7 +17,7 @@ Source: (Module 8, Lesson 8-4, Int3_0804_practice.docx)
 * **Outcome** — The result of a single event.
 * **Sample Space** — The set of all possible outcomes in a distribution.
 * **Normal Distribution** — A symmetric, bell-shaped distribution where data values cluster around the mean.
-* **z-Value** — The number of standard deviations a given data value is from the mean.
+* **z-Value** — The signed distance from the mean in standard deviations. A negative value indicates a result below the mean.
 * **Standard Normal Distribution** — A normal distribution with mean 0 and standard deviation 1.
 
 ## Explore: What Makes a Distribution Normal?
@@ -95,10 +95,7 @@ Ask the student to explain why equal chances for the tokens do not give equal ch
 
 An athletic director made a probability distribution of basketball player heights and claimed that the majority of players are 71 inches or taller. Identify any flaws in the representation. ![](media/image3.png)
 
-Flaws might include:
-* Misleading scale on the histogram
-* Categories that don't evenly distribute the data
-* The claim may not accurately reflect the actual distribution
+Add the probabilities for the two groups at or above 71 inches. The sum is 0.26 + 0.26 = 0.52. The data support a small majority. The vertical axis starts at 0.24. This exaggerates the difference in bar heights. Start the axis at zero to show the correct proportions.
 
 ## Example 3 — Determine if Data Follow a Normal Distribution
 
@@ -107,6 +104,8 @@ Flaws might include:
 Create a histogram of the 110-meter hurdles preliminary times. Determine whether the data can be approximated with a normal distribution.
 
 A normal distribution is symmetric and bell-shaped. If the histogram is approximately symmetric with a central peak and tails that diminish on both sides, the data can be approximated as normally distributed. ![](media/image4.JPG)
+
+Use the bin edges 14.2, 14.4, 14.6, 14.8 and 15.0 seconds. The frequencies are 3, 0, 5, 4. The gap and the concentration at the high end give little support for a normal model.
 
 ## Example 4 — The Empirical Rule
 
@@ -129,29 +128,29 @@ So the upper 2.5% is greater than approximately 284.2.
 
 ## Example 5 — Calculate z-Values
 
-Find the z-value for each standard normal distribution.
+Standardize each measurement with z = (X − μ)/σ. Give each z-value to three decimal places.
 
 8. [σ = 9.8, X = 55.4, μ = 68.34]
-[z = (55.4 - 68.34) / 9.8 = -12.94 / 9.8 ≈ -1.32]
+[z = (55.4 - 68.34) / 9.8 = -12.94 / 9.8 ≈ -1.320]
 
 9. [σ = 11.6, X = 42.80, μ = 68.2]
-[z = (42.80 - 68.2) / 11.6 = -25.4 / 11.6 ≈ -2.19]
+[z = (42.80 - 68.2) / 11.6 = -25.4 / 11.6 ≈ -2.190]
 
 10. [σ = 11.6, X = 119.2, μ = 112.4]
-[z = (119.2 - 112.4) / 11.6 = 6.8 / 11.6 ≈ 0.59]
+[z = (119.2 - 112.4) / 11.6 = 6.8 / 11.6 ≈ 0.586]
 
 ## Example 6 — Find Areas Under the Normal Curve
 
 Use a z-table to find the area under the normal curve for each interval.
 
 11. [z > 0.58]
-Area to the right of [z = 0.58] under the standard normal curve.
+Subtract the left-tail area from one. The right-tail area is 1 − 0.7190 = 0.2810.
 
 12. [z < -1.56]
 Area to the left of [z = -1.56] under the standard normal curve.
 
 13. [-2.29 < z < 2.76]
-Area between [z = -2.29] and [z = 2.76] under the standard normal curve.
+Subtract the two left-tail areas. The interval area is 0.9971 − 0.0110 = 0.9861.
 
 ## Example 7 — Apply Normal Distribution to Real Data
 
@@ -160,13 +159,13 @@ Area between [z = -2.29] and [z = 2.76] under the standard normal curve.
 Test scores are normally distributed with a mean of [μ = 100] and a standard deviation of [σ = 12.3].
 
 a. What percent of scores are between 70 and 80?
-[z for 70: (70 - 100) / 12.3 ≈ -2.44]
-[z for 80: (80 - 100) / 12.3 ≈ -1.63]
-Use the z-table to find the area between these z-values.
+[z for 70: (70 - 100) / 12.3 ≈ -2.439]
+[z for 80: (80 - 100) / 12.3 ≈ -1.626]
+Use the original scores in normalcdf(70, 80, 100, 12.3). The probability is about 0.04461, or 4.5%.
 
 b. What percent of scores are over 115?
-[z for 115: (115 - 100) / 12.3 ≈ 1.22]
-Area to the right of [z = 1.22] from the z-table.
+[z for 115: (115 - 100) / 12.3 ≈ 1.220]
+Use the right tail above 115. The probability is about 0.11132, or 11.1%. Use the original score in the calculator to avoid rounding the z-value too early.
 
 c. If 75 people take the test, how many would you expect to score lower than 75?
 First find the area to the left of [z = (75 - 100) / 12.3 ≈ -2.03].
@@ -189,7 +188,7 @@ Solving gives approximate values for [μ] and [σ].
 Each score can range from 0 to 20, and the distribution would show the probability of each possible score.
 
 19. Tree diameters: Mean 11.5 cm, standard deviation 2.5, range 3.6 to 19.8. Monica and Hiroko find the range for the middle 68%. Is either correct?
-The middle 68% is within [μ - σ, μ + σ] = [9.0, 14.0]. The actual range 3.6 to 19.8 spans more than 3 standard deviations, so the middle 68% would fall within [9.0, 14.0].
+If the distribution is approximately normal, about 68% of the diameters lie within one standard deviation of the mean. This gives 9.0 to 14.0 cm. The range alone cannot establish a normal shape.
 
 20. Cell phone shipment: Average battery life 8.2 hours with standard deviation 0.7 hour. Eight phones have battery life greater than 9.3 hours. If normally distributed, how many phones are in the shipment?
 [9.3 = 8.2 + 1.1 = 8.2 + (1.57)(0.7) ≈ μ + 1.57σ]

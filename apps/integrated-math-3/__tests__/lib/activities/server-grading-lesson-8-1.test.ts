@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core";
 import { describe, expect, it } from "vitest";
 import { lesson81Examples } from "@/curriculum/lesson-8-1-revised";
@@ -24,6 +25,37 @@ function grade(number: number, mode: Mode, answers: Record<string, unknown>) {
 }
 
 describe("Lesson 8.1 server grading", () => {
+  it("distinguishes sampling error, undercoverage and assignment in the teacher examples", () => {
+    const notes = readFileSync("curriculum/modules/module-8-lesson-1", "utf8");
+    expect(notes).toMatch(/every possible sample of the same size/i);
+    expect(notes).toMatch(/eight[\s\S]{0,150}size alone does not (show|prove) bias/i);
+    expect(notes).toMatch(/museum[\s\S]{0,250}undercoverage/i);
+    expect(notes).toMatch(/random selection alone does not establish/i);
+    expect(notes).toContain("93.7%");
+    expect(notes).toContain("57.5%");
+    expect(notes).not.toContain("media/");
+    expect(lesson81Examples[6].independent.prompt).toMatch(/before tickets go on sale/i);
+  });
+
+  it("scores the two observed means as percentages separately from causal claims", () => {
+    const fields = lesson81Examples[5].independent.fields;
+    const answers = Object.fromEntries(fields.map(({ id, answer }) => [id, answer]));
+    const submitted = {
+      ...answers,
+      "independent-18-engaged-mean": "93.7%",
+      "independent-18-not-engaged-mean": "57.50%",
+    };
+    expect(grade(6, "independent", submitted).score).toBe(6);
+    const result = grade(6, "independent", {
+      ...submitted,
+      "independent-18-engaged-mean": "0.937%",
+    });
+    expect(result.score).toBe(5);
+    expect(result.submissionData.parts.filter((p) => !p.isCorrect).map((p) => p.partId)).toEqual([
+      "independent-18-engaged-mean",
+    ]);
+  });
+
   it.each(["guided", "independent"] as const)(
     "grades the closed responses and preserves the %s drafts",
     (mode) => {

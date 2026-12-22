@@ -33,7 +33,7 @@ It follows the planning model in `curriculum/course-spec.md`:
 
 | Period | Day Type | Source Textbook Lesson | Primary Objective | Worked Examples | Embedded Objectives | Notes |
 |--------|----------|------------------------|-------------------|-----------------|---------------------|-------|
-| 1 | `instruction` | `8-1` | `8a. Classify sampling methods and identify bias in samples and survey questions.` | `8-1, Examples 1-3 — Classify a Random Sample; Identify Sample Bias; Identify Biased Questions` | — | Sampling methods, bias, and survey-question quality. |
+| 1 | `instruction` | `8-1` | `8a. Classify sampling methods and identify bias in samples and survey questions.` | `8-1, Examples 1-3 — Classify a Sampling Method; Identify Sample Bias; Identify Biased Questions` | — | Sampling methods, bias, and survey-question quality. |
 | 2 | `instruction` | `8-1` | `8b. Distinguish among sample surveys, experiments, and observational studies.` | `8-1, Examples 4-7 — Classify Study Types; Design a Neutral Survey; Draw Conclusions from Study Data; Identify and Correct Experiment Design Flaws` | `8a` | Study-type classification, conclusions, and design critique. |
 | 3 | `mastery` | — | — | — | — | Mastery cycle on `8a-8b`. |
 | 4 | `instruction` | `8-2` | `8c. Compare theoretical and experimental probabilities.` | `8-2, Example 1 — Find Theoretical and Experimental Probabilities` | — | Theoretical vs. experimental probability in a direct comparison setting. |

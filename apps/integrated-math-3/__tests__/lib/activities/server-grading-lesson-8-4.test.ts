@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core";
 import { describe, expect, it } from "vitest";
 import { lesson84Examples } from "@/curriculum/lesson-8-4-revised";
@@ -61,5 +62,49 @@ describe("Lesson 8.4 distributions", () => {
     expect(areaBetweenNormalBounds(middle).toFixed(5)).toBe("0.04461");
     expect(areaBetweenNormalBounds(tail).toFixed(5)).toBe("0.11132");
     expect(normalRegionFromInputs(80, 70, "Between the bounds", 100, 12.3)).toBeUndefined();
+  });
+});
+
+describe("Lesson 8.4 normal probabilities", () => {
+  it.each([
+    [5, "guided", "guided-7-greater-235-percent", "16%", "0.16"],
+    [8, "guided", "guided-14a-percent", "4.5%", "0.04461"],
+    [8, "independent", "independent-14b-percent", "11.1%", "0.11132"],
+  ] as const)(
+    "accepts a percent sign only in the percent field for %s %s",
+    (number, mode, id, percent, decimal) => {
+      const correct = grade(number, mode, { [id]: percent });
+      expect(correct.score).toBe(1);
+      expect(grade(number, mode, { [id]: decimal }).score).toBe(0);
+      if (number === 8) {
+        const probabilityId = id.replace("-percent", "-probability");
+        expect(grade(number, mode, { [probabilityId]: percent }).score).toBe(0);
+        expect(grade(number, mode, { [probabilityId]: decimal }).score).toBe(1);
+      }
+    },
+  );
+
+  it("uses the whole right tail and rounds the final area", () => {
+    const { worked, workedNormalRegion } = lesson84Examples[7];
+    expect(workedNormalRegion).toEqual({ lower: 1548 / 10325 });
+    expect(worked).toContain(areaBetweenNormalBounds(workedNormalRegion!).toFixed(4));
+    expect(worked).toContain("1548/10325");
+    expect(worked).toContain("+\\infty");
+    expect(lesson84Examples[6].independent.prompt).toMatch(/four decimal places/);
+  });
+
+  it("matches teacher values to the observed bars, z-values and calculator areas", () => {
+    const notes = readFileSync("curriculum/modules/module-8-lesson-4", "utf8");
+    expect(notes).toContain("0.26 + 0.26 = 0.52");
+    expect(notes).toContain("3, 0, 5, 4");
+    for (const [value, mean, sd] of [
+      [55.4, 68.34, 9.8],
+      [42.8, 68.2, 11.6],
+      [119.2, 112.4, 11.6],
+    ]) {
+      expect(notes).toContain(((value - mean) / sd).toFixed(3));
+    }
+    expect(notes).toContain("0.04461");
+    expect(notes).toContain("0.11132");
   });
 });

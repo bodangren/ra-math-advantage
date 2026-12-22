@@ -1759,6 +1759,20 @@ export const dataAndTrigChecks: Record<string, Record<string, StepCheck>> = {
     "independent-20-controls": hold,
     "independent-20-conclusion-limit": association,
   },
+  "8.2-1": {
+    "independent-3-theoretical": firstDraw,
+    "independent-3-experimental": relative,
+    "independent-3-compare": compare,
+    "independent-3-gap": [
+      "Entry skill",
+      "A model predicts 35%. The observed rate is 0.41. How far apart are the rates in percentage points?",
+      "6 percentage points",
+      "0.06 percentage points",
+      "41 percentage points",
+      "Write both rates as percentages before subtracting.",
+      "The observed rate is 41%. The difference is 41 − 35 = 6 percentage points.",
+    ],
+  },
   "8.2-2": {
     "independent-17-ace-probability": decimal,
     "independent-17-random-cutoff": cutoff,

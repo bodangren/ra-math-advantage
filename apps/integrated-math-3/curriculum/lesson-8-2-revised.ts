@@ -6,6 +6,10 @@ const numberField = (id: string, label: string, answer: number, hint?: string) =
   answer,
   ...(hint ? { hint } : {}),
 });
+const percentField = (id: string, label: string, answer: number, hint?: string) => ({
+  ...numberField(id, label, answer, hint),
+  answerFormat: "percent" as const,
+});
 const choiceField = (id: string, label: string, answer: string, options: string[]) => ({
   id,
   label,
@@ -32,7 +36,7 @@ export const lesson82Examples: Lesson11Example[] = [
 | 7 | 26 |
 | 8 | 42 |
 
-Find the theoretical and experimental probabilities of rolling an 8.
+Find and compare the theoretical and experimental probabilities of rolling an 8.
 
 ### Step 1. Find the theoretical probability.
 
@@ -46,7 +50,9 @@ The die landed on 8 a total of 42 times in 200 tosses.
 
 $$\frac{42}{200}=0.21=21\%$$
 
-The theoretical probability is 12.5%. The experimental probability is 21%.`,
+### Step 3. Compare the percentages.
+
+The experimental probability is above the theoretical probability. Subtract the smaller percentage from the larger one. The difference is 21 − 12.5 = 8.5 percentage points.`,
     guided: {
       prompt: String.raw`Use Worksheet #1. A student spins a spinner with four equal sections 100 times. The recorded frequencies are 35 red, 38 blue, 13 green, and 14 yellow. Find the theoretical and experimental probabilities of spinning blue. Give both as percentages rounded to the nearest tenth when needed.
 
@@ -54,34 +60,50 @@ The theoretical probability is 12.5%. The experimental probability is 21%.`,
 
 ### Step 2. Divide the blue frequency by the total number of spins.
 
-### Step 3. Convert both probabilities to percentages.`,
+### Step 3. Compare the two percentages.
+
+Decide whether the experimental probability is below, equal to or above the theoretical model. Subtract the smaller percentage from the larger one to find the difference in percentage points.`,
       fields: [
-        numberField(
+        percentField(
           "guided-1-theoretical",
           "#1 theoretical probability of blue, as a percent",
           25,
           "Count the equal sections that are blue. Divide by the total number of equal sections.",
         ),
-        numberField(
+        percentField(
           "guided-1-experimental",
           "#1 experimental probability of blue, as a percent",
           38,
         ),
+        choiceField(
+          "guided-1-compare",
+          "#1 experimental probability compared with the theoretical model",
+          "Above the model",
+          compareToModel,
+        ),
+        numberField("guided-1-gap", "#1 absolute difference in percentage points", 13),
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #3. A fair six-sided die is rolled 150 times. The recorded frequencies for die results 1 through 6 are 32, 18, 27, 16, 33, and 24. Find the theoretical and experimental probabilities of rolling a 3. Give both as percentages rounded to the nearest tenth.`,
+      prompt: String.raw`Use Worksheet #3. A fair six-sided die is rolled 150 times. The recorded frequencies for die results 1 through 6 are 32, 18, 27, 16, 33, and 24. Find the theoretical and experimental probabilities of rolling a 3. Compare the experimental probability with the theoretical model. Find the absolute difference in percentage points. Round each percentage and the difference to the nearest tenth.`,
       fields: [
-        numberField(
+        percentField(
           "independent-3-theoretical",
           "#3 theoretical probability of rolling 3, percent",
           16.7,
         ),
-        numberField(
+        percentField(
           "independent-3-experimental",
           "#3 experimental probability of rolling 3, percent",
           18,
         ),
+        choiceField(
+          "independent-3-compare",
+          "#3 experimental probability compared with the theoretical model",
+          "Above the model",
+          compareToModel,
+        ),
+        numberField("independent-3-gap", "#3 absolute difference in percentage points", 1.3),
       ],
     },
   },
@@ -338,7 +360,7 @@ Find the probability that all three winners are basketball team members. Use fra
           "#15 probability the third winner is on the team if the first two are on the team",
           13 / 40,
         ),
-        numberField(
+        percentField(
           "independent-15-theoretical-probability",
           "#15 theoretical probability, as a percent",
           3.963,

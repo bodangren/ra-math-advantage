@@ -62,6 +62,8 @@ $$
 
 ### Step 3. Divide by the population size to find the variance.
 
+The team is the whole population. Divide by $N=8$. The usual sample variance uses $n-1$ when a sample of size $n$ estimates the population variance.
+
 $$\sigma^2=\frac{48.18}{8}=6.0225$$
 
 ### Step 4. Find the square root of the variance.
@@ -70,18 +72,18 @@ $$\sigma=\sqrt{6.0225}\approx2.45$$
 
 ### Step 5. Interpret the standard deviation.
 
-Use the mean and the unrounded standard deviation to estimate the interval of times within one standard deviation.
+Use the mean and standard deviation to estimate the interval of times within one standard deviation. Keep the square root until the last step.
 
 $$
 \begin{aligned}
-55.1-2.454 &\approx 52.65 \\
-55.1+2.454 &\approx 57.55
+55.1-\sqrt{6.0225} &\approx 52.65 \\
+55.1+\sqrt{6.0225} &\approx 57.55
 \end{aligned}
 $$
 
 Six of the eight times are between 52.65 and 57.55 seconds. All eight times are within two standard deviations of the mean.`,
     guided: {
-      prompt: String.raw`Use Worksheet #1. The table gives the prices of all eight shears on a website. Find the population mean, the sum of the squared deviations, the population variance, and the population standard deviation. Use the exact mean, sum, and variance. Round the standard deviation to the nearest cent. Count how many prices are within one standard deviation of the mean. Explain what the standard deviation describes. Use $\sigma$, and divide the sum of squared deviations by $N=8$.
+      prompt: String.raw`Use Worksheet #1. The table gives the prices of all eight shears on a website. Find the population mean, the sum of the squared deviations, the population variance, and the population standard deviation. Use the exact mean, sum, and variance. Round the standard deviation to the nearest cent. Count how many prices are within one standard deviation of the mean. Use $\sigma$, and divide the sum of squared deviations by $N=8$.
 
 | Item | Price in dollars |
 | ---: | ---: |
@@ -104,7 +106,7 @@ Six of the eight times are between 52.65 and 57.55 seconds. All eight times are 
 
 ### Step 5. Count prices in the interval $[\mu-\sigma,\mu+\sigma]$.
 
-Enter a number in each field.`,
+Enter each numerical result. Select the meaning of the standard deviation.`,
       fields: [
         numberField(
           "guided-1-mean",
@@ -129,7 +131,7 @@ Enter a number in each field.`,
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #2. The table gives the number of books read by every student in the book club. Find the population mean, the sum of the squared deviations, the population variance, and the population standard deviation. Round the mean, the sum of squared deviations, and the variance to four decimal places. Round the standard deviation to the nearest tenth. Use unrounded values to count how many book counts are within one standard deviation of the mean. Explain what the standard deviation describes.
+      prompt: String.raw`Use Worksheet #2. The table gives the number of books read by every student in the book club. Find the population mean, the sum of the squared deviations, the population variance, and the population standard deviation. Round the mean, the sum of squared deviations, and the variance to four decimal places. Round the standard deviation to the nearest tenth. Use unrounded values to count how many book counts are within one standard deviation of the mean. Select the statement that explains the standard deviation.
 
 | Student | Books read |
 | ---: | ---: |

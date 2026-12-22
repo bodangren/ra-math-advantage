@@ -56,6 +56,7 @@ type Lesson11Field = {
   options?: string[];
   reviewText?: true;
   answerFormat?:
+    | "percent"
     | "numberSet"
     | `excluded${"X" | "Y" | "A" | "W" | "R" | "N"}`
     | "factoredProduct"
@@ -780,6 +781,9 @@ export function gradeLesson11Practice(
         typeof raw === "string" ? raw.trim().replace(/°$/, "") : raw,
       );
       return grade(id, coterminalInDirection(actual, answer - direction * 360, direction));
+    }
+    if (answerFormat === "percent" && typeof raw === "string") {
+      return grade(id, raw.length <= 240 && matches(raw.trim().replace(/%$/, ""), answer));
     }
     if (answerFormat === "numberList") return grade(id, matchesPopulationList(raw, answer));
     if (answerFormat === "numberSet" || answerFormat?.startsWith("excluded")) {
