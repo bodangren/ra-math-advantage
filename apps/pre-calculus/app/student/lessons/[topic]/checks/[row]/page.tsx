@@ -19,12 +19,12 @@ export default async function TransferPage({
   });
   if (!task || task.topic !== topic) notFound();
   return (
-    <main className="mx-auto max-w-2xl p-5">
+    <div className="mx-auto max-w-2xl p-5">
       <Link className="underline" href={`/student/lessons/${topic}#independent-checks`}>
         Return to Topic {topic}
       </Link>
       <h1 className="mt-5">{task.title}</h1>
       <TransferPractice key={task.nodeId + ":" + task.attempt} task={task} />
-    </main>
+    </div>
   );
 }

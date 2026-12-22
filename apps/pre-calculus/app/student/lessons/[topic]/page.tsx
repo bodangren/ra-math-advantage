@@ -105,7 +105,7 @@ export default async function LessonPage({ params }: { params: Promise<{ topic: 
       ? { index: optional.length, target: check.target, returnId: "phase-" + phase._id }
       : undefined;
   return (
-    <main className="max-w-4xl mx-auto p-6">
+    <div className="max-w-4xl mx-auto p-6">
       <Link href="/student/lessons" className="underline">
         All lessons
       </Link>
@@ -298,6 +298,6 @@ export default async function LessonPage({ params }: { params: Promise<{ topic: 
               result={item}
             />
           ))}
-    </main>
+    </div>
   );
 }

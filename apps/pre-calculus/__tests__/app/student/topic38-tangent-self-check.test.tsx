@@ -27,7 +27,7 @@ vi.mock("@/components/student/PrecalculusMasteryAdvantagePilot", () => ({
 }));
 
 async function renderLesson(topic = "3.8") {
-  return render(await LessonPage({ params: Promise.resolve({ topic }) }));
+  return render(<main>{await LessonPage({ params: Promise.resolve({ topic }) })}</main>);
 }
 
 function answer(group: string, choice: string | RegExp) {
@@ -85,6 +85,7 @@ describe("Topic 3.8 tangent self-check", () => {
 
   it("checks signed ratios and both axes, then applies them to the graph", async () => {
     await renderLesson();
+    expect(screen.getAllByRole("main")).toHaveLength(1);
     expect(mocks.auth).toHaveBeenCalledWith("/student/lessons/3.8");
     expect(mocks.query).toHaveBeenCalledExactlyOnceWith("getLesson", {
       learnerId: "profiles:direct-entry",
@@ -207,7 +208,8 @@ it("opens the scored check in Topic 3.8 only with a matching question", async ()
     prompt: "Draw the branch.",
     last: null,
   });
-  render(await open("3.8"));
+  render(<main>{await open("3.8")}</main>);
+  expect(screen.getAllByRole("main")).toHaveLength(1);
   expect(screen.getByRole("link", { name: "Return to Topic 3.8" })).toHaveAttribute(
     "href",
     "/student/lessons/3.8#independent-checks",
