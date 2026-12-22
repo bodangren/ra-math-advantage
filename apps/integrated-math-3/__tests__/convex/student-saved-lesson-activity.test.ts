@@ -110,6 +110,9 @@ function setup(example: (typeof examples)[number]) {
       },
     ],
     activities: [activity],
+    class_enrollments: [],
+    classes: [],
+    class_lessons: [],
     student_progress: [],
     activity_submissions: [row],
   };
@@ -155,16 +158,70 @@ function setup(example: (typeof examples)[number]) {
     }),
   };
   const load = () => loadProgress({ db }, { userId: learnerId, lessonIdentifier: lessonId });
-  const dashboard = async () => {
+  const dashboardRows = () => {
     const loadDashboard = (
       getDashboardData as unknown as {
         _handler: (ctx: unknown, args: { userId: string }) => Promise<StudentDashboardUnit[]>;
       }
     )._handler;
-    return buildStudentDashboardViewModel(await loadDashboard({ db }, { userId: learnerId }));
+    return loadDashboard({ db }, { userId: learnerId });
   };
-  return { activity, attempt, row, rows, reads, load, dashboard };
+  const dashboard = async () => buildStudentDashboardViewModel(await dashboardRows());
+  return { activity, attempt, row, rows, reads, load, dashboard, dashboardRows };
 }
+
+describe("dashboard lesson assignments", () => {
+  it("marks only published lessons assigned in a current class without adding progress", async () => {
+    const { rows, reads, dashboardRows } = setup(examples[1]);
+    const classId = "classes:current";
+    rows.classes.push({ _id: classId, archived: false });
+    rows.class_enrollments.push({ studentId: learnerId, classId, status: "active" });
+    rows.class_lessons.push({ classId, lessonId });
+    rows.lessons.push({ _id: "lessons:other", slug: "module-7-lesson-4", title: "Other lesson" });
+    rows.lesson_versions.push(
+      { _id: "versions:other", lessonId: "lessons:other", version: 1, status: "published" },
+      { _id: "versions:draft", lessonId, version: 2, status: "draft" },
+    );
+    const [current, other] = (await dashboardRows()).flatMap((unit) => unit.lessons);
+    expect(current).toMatchObject({
+      id: lessonId,
+      isAssigned: true,
+      completedPhases: 0,
+      hasSavedWork: false,
+    });
+    expect(other).not.toHaveProperty("isAssigned");
+    expect(reads).toHaveBeenCalledWith(
+      "class_enrollments",
+      "by_student",
+      new Map([["studentId", learnerId]]),
+    );
+    expect(reads).toHaveBeenCalledWith(
+      "class_lessons",
+      "by_class_and_lesson",
+      new Map([["classId", classId]]),
+    );
+    rows.lesson_versions[0].status = "draft";
+    expect((await dashboardRows())[0].lessons[0]).not.toHaveProperty("isAssigned");
+    rows.lesson_versions[0].status = "published";
+    rows.class_lessons = [];
+    expect((await dashboardRows())[0].lessons[0]).not.toHaveProperty("isAssigned");
+  });
+
+  it("ignores other students, inactive enrollments, archived classes and missing classes", async () => {
+    const { rows, dashboardRows } = setup(examples[1]);
+    for (const key of ["other", "withdrawn", "completed", "archived", "missing"]) {
+      const classId = "classes:" + key;
+      if (key !== "missing") rows.classes.push({ _id: classId, archived: key === "archived" });
+      rows.class_enrollments.push({
+        classId,
+        studentId: key === "other" ? "profiles:other" : learnerId,
+        status: key === "withdrawn" || key === "completed" ? key : "active",
+      });
+      rows.class_lessons.push({ classId, lessonId });
+    }
+    expect((await dashboardRows())[0].lessons[0]).not.toHaveProperty("isAssigned");
+  });
+});
 
 describe("saved work before an optional lesson phase is finished", () => {
   it("offers the first solver again without completing the phase or using another learner's grade", async () => {

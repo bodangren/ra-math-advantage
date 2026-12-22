@@ -198,6 +198,9 @@ export default async function StudentDashboardPage() {
                         </svg>
                       )}
                       {lesson.title}
+                      {lesson.isAssigned && (
+                        <span className="text-xs font-medium text-primary">Assigned</span>
+                      )}
                     </span>
                     <span className="flex items-center gap-3 font-mono-num text-xs text-muted-foreground">
                       {lesson.estimatedMinutes != null && (

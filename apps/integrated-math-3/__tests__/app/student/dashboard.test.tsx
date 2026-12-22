@@ -61,6 +61,16 @@ vi.mock("@/lib/convex/server", () => ({
             progressPercentage: 0,
             estimatedMinutes: 25,
           },
+          {
+            id: "l3",
+            unitNumber: 1,
+            title: "Solve quadratic equations",
+            slug: "solve-quadratics",
+            isAssigned: true,
+            completedPhases: 0,
+            totalPhases: 5,
+            progressPercentage: 0,
+          },
         ],
       },
     ]);
@@ -102,6 +112,19 @@ describe("StudentDashboardPage", () => {
     expect(locked.tabIndex).toBe(-1);
     expect(locked).toHaveTextContent("25 min");
     expect(locked).toHaveTextContent("0/4");
+  });
+
+  it("identifies an assigned later lesson and links to it without credit", async () => {
+    const { default: DashboardPage } = await import("@/app/student/dashboard/page");
+    render(await DashboardPage());
+    const list = within(screen.getByTestId("student-dashboard-lesson-list"));
+    const assigned = list.getByRole("link", { name: /solve quadratic equations/i });
+    expect(assigned).toHaveTextContent("Assigned");
+    expect(assigned).toHaveTextContent("0/5");
+    expect(assigned).toHaveAttribute("href", "/student/lesson/solve-quadratics");
+    expect(list.getByRole("link", { name: /graph quadratic functions/i })).not.toHaveAttribute(
+      "href",
+    );
   });
 
   it("renders daily practice card", async () => {

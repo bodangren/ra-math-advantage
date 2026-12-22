@@ -5,6 +5,7 @@ export interface StudentDashboardLesson {
   slug: string;
   description?: string | null;
   completedPhases: number;
+  isAssigned?: boolean;
   hasSavedWork?: boolean;
   nextPhaseNumber?: number;
   totalPhases: number;
@@ -114,31 +115,22 @@ export function buildStudentDashboardViewModel(
   let completedLessons = 0;
   let inProgressLessons = 0;
 
-  const allLessonsFlat: StudentDashboardLesson[] = [];
-  for (const unit of units) {
+  let previousCourseLessonComplete = true;
+  const unitViews = units.flatMap<StudentDashboardUnitView>((unit) => {
+    const lessonsWithLock: StudentDashboardLesson[] = [];
     for (const lesson of unit.lessons) {
-      allLessonsFlat.push(lesson);
-    }
-  }
-
-  const isLessonUnlocked = (lessonIndex: number): boolean => {
-    const lesson = allLessonsFlat[lessonIndex];
-    if (lesson.totalPhases <= 0) return false;
-    if (lessonIndex === 0 || (lesson.hasSavedWork ?? lesson.completedPhases > 0)) return true;
-    const previousLesson = allLessonsFlat[lessonIndex - 1];
-    return (
-      previousLesson.totalPhases > 0 && previousLesson.completedPhases >= previousLesson.totalPhases
-    );
-  };
-
-  const unitViews = units.map<StudentDashboardUnitView>((unit) => {
-    const lessonsWithLock: StudentDashboardLesson[] = unit.lessons.map((lesson) => {
-      const globalIndex = allLessonsFlat.findIndex((l) => l.id === lesson.id);
-      return {
+      // Unit 0 contains teacher assignments outside the course sequence.
+      if (lesson.totalPhases <= 0 || (lesson.unitNumber === 0 && !lesson.isAssigned)) continue;
+      const started = lesson.hasSavedWork ?? lesson.completedPhases > 0;
+      lessonsWithLock.push({
         ...lesson,
-        isLocked: !isLessonUnlocked(globalIndex),
-      };
-    });
+        isLocked: !lesson.isAssigned && !started && !previousCourseLessonComplete,
+      });
+      if (lesson.unitNumber !== 0) {
+        previousCourseLessonComplete = lesson.completedPhases >= lesson.totalPhases;
+      }
+    }
+    if (lessonsWithLock.length === 0) return [];
 
     for (const lesson of lessonsWithLock) {
       completedPhases += lesson.completedPhases;
@@ -179,20 +171,15 @@ export function buildStudentDashboardViewModel(
     };
   });
 
+  const actions = unitViews.map((unit) => unit.nextLesson);
   const nextLesson =
-    unitViews
-      .map((unit) => unit.nextLesson)
-      .find((lesson): lesson is DashboardLessonAction => lesson?.status === "in_progress") ??
-    unitViews
-      .map((unit) => unit.nextLesson)
-      .find((lesson): lesson is DashboardLessonAction => lesson?.status === "not_started") ??
+    actions.find((lesson) => lesson?.status === "in_progress") ??
+    actions.find((lesson) => lesson && lesson.unitNumber !== 0) ??
+    actions.find((lesson) => lesson) ??
     null;
 
-  const allComplete =
-    allLessonsFlat.length > 0 &&
-    allLessonsFlat.every(
-      (lesson) => lesson.totalPhases > 0 && lesson.completedPhases >= lesson.totalPhases,
-    );
+  const totalLessons = unitViews.reduce((sum, unit) => sum + unit.lessons.length, 0);
+  const allComplete = totalLessons > 0 && completedLessons === totalLessons;
 
   let continueUrl: string | null = null;
   if (allComplete) {
@@ -206,7 +193,7 @@ export function buildStudentDashboardViewModel(
     summary: {
       totalUnits: unitViews.length,
       completedUnits: unitViews.filter((unit) => unit.status === "completed").length,
-      totalLessons: unitViews.reduce((sum, unit) => sum + unit.lessons.length, 0),
+      totalLessons,
       completedLessons,
       inProgressLessons,
       progressPercentage:

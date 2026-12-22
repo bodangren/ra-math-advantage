@@ -19,9 +19,10 @@ describe("direct lesson entry", () => {
     ]);
     expect(vm.nextLesson).toBeNull();
     expect(vm.continueUrl).toBeNull();
-    expect(vm.units[0].lessons[0].isLocked).toBe(true);
+    expect(vm.units).toEqual([]);
+    expect(vm.summary.totalLessons).toBe(0);
   });
-  function dashboard(
+  function publishedUnits(
     progressRows: Parameters<typeof buildPublishedUnitProgressRows>[0]["progressRows"],
   ) {
     const lessons = ["first", "other", "selected", "later"].map((slug, index) => ({
@@ -54,13 +55,75 @@ describe("direct lesson entry", () => {
       ),
       progressRows,
     });
-    return buildStudentDashboardViewModel(
-      units.map((unit) => ({
-        ...unit,
-        lessons: unit.lessons.map((lesson) => ({ ...lesson, isLocked: false })),
-      })),
-    );
+    return units.map((unit): StudentDashboardUnit => ({
+      ...unit,
+      lessons: unit.lessons.map((lesson) => ({ ...lesson, isLocked: false })),
+    }));
   }
+
+  function dashboard(
+    progressRows: Parameters<typeof buildPublishedUnitProgressRows>[0]["progressRows"],
+  ) {
+    return buildStudentDashboardViewModel(publishedUnits(progressRows));
+  }
+
+  it("opens an assigned later lesson without passing earlier lessons or unlocking the next", () => {
+    const units = publishedUnits([]);
+    units[1].lessons[0].isAssigned = true;
+    const vm = buildStudentDashboardViewModel(units);
+    expect(vm.units[1].nextLesson).toMatchObject({
+      slug: "selected",
+      isAssigned: true,
+      actionLabel: "Start Lesson",
+    });
+    expect(vm.units.flatMap((unit) => unit.lessons.map((lesson) => lesson.isLocked))).toEqual([
+      false,
+      true,
+      false,
+      true,
+    ]);
+    expect(vm.continueUrl).toBe("/student/lesson/first?phase=1");
+    expect(vm.summary).toMatchObject({
+      completedLessons: 0,
+      inProgressLessons: 0,
+      progressPercentage: 0,
+    });
+    units[1].lessons[0].isAssigned = false;
+    expect(buildStudentDashboardViewModel(units).units[1].lessons[0].isLocked).toBe(true);
+  });
+
+  it("keeps custom assignments separate from the first required lesson", () => {
+    const units = publishedUnits([]);
+    const custom = { ...units[0].lessons[0], unitNumber: 0, slug: "custom", id: "custom" };
+    units.unshift({
+      unitNumber: 0,
+      unitTitle: "Class lessons",
+      lessons: [
+        { ...custom, id: "draft", totalPhases: 0, isAssigned: true },
+        { ...custom, id: "unassigned", hasSavedWork: true },
+        { ...custom, isAssigned: true },
+      ],
+    });
+    const vm = buildStudentDashboardViewModel(units);
+    expect(vm.units[0].lessons).toEqual([{ ...custom, isAssigned: true, isLocked: false }]);
+    expect(vm.units[1].lessons.map((lesson) => lesson.isLocked)).toEqual([false, true]);
+    expect(vm.continueUrl).toBe("/student/lesson/first?phase=1");
+    expect(vm.summary.progressPercentage).toBe(0);
+  });
+
+  it("skips zero-phase rows between published lessons without advancing past unfinished work", () => {
+    const units = publishedUnits([]);
+    const first = units[0].lessons[0];
+    units[0].lessons.splice(1, 0, { ...first, id: "draft", totalPhases: 0, isAssigned: true });
+    expect(buildStudentDashboardViewModel(units).units[0].lessons.map((l) => l.isLocked)).toEqual([
+      false,
+      true,
+    ]);
+    first.completedPhases = first.totalPhases;
+    const vm = buildStudentDashboardViewModel(units);
+    expect(vm.continueUrl).toBe("/student/lesson/other?phase=1");
+    expect(vm.summary).toMatchObject({ totalLessons: 4, completedLessons: 1 });
+  });
 
   it("resumes the first gap in the selected lesson without credit for a required skip or earlier lessons", () => {
     const vm = dashboard([

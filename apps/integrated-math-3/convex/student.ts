@@ -6,6 +6,7 @@ import type { Doc, Id } from "./_generated/dataModel";
 import { isSkippable } from "@math-platform/activity-runtime/phase-types";
 import { coerceNullableString } from "./dashboardHelpers";
 import {
+  buildLatestPublishedLessonVersionMap,
   buildLessonPhaseProgress,
   buildPublishedUnitProgressRows,
   phaseAllowsProgress,
@@ -149,12 +150,33 @@ export const getDashboardData = internalQuery({
 
     if (allLessons.length === 0) return [];
 
-    const lessonVersions = await ctx.db.query("lesson_versions").collect();
-    const phaseVersions = await ctx.db.query("phase_versions").collect();
-    const userProgress = await ctx.db
-      .query("student_progress")
-      .withIndex("by_user", (q) => q.eq("userId", args.userId))
-      .collect();
+    const [lessonVersions, phaseVersions, userProgress, enrollments] = await Promise.all([
+      ctx.db.query("lesson_versions").collect(),
+      ctx.db.query("phase_versions").collect(),
+      ctx.db
+        .query("student_progress")
+        .withIndex("by_user", (q) => q.eq("userId", args.userId))
+        .collect(),
+      ctx.db
+        .query("class_enrollments")
+        .withIndex("by_student", (q) => q.eq("studentId", args.userId))
+        .collect(),
+    ]);
+    const published = buildLatestPublishedLessonVersionMap(lessonVersions);
+    const activeClasses = new Set(
+      enrollments.filter((e) => e.status === "active").map((e) => e.classId),
+    );
+    const assignments = await Promise.all(
+      [...activeClasses].map(async (classId) => {
+        const classroom = await ctx.db.get(classId);
+        if (!classroom || classroom.archived) return [];
+        return ctx.db
+          .query("class_lessons")
+          .withIndex("by_class_and_lesson", (q) => q.eq("classId", classId))
+          .collect();
+      }),
+    );
+    const assigned = new Set<string>(assignments.flat().map((row) => row.lessonId));
 
     const units = buildPublishedUnitProgressRows({
       lessons: allLessons.map((lesson) => ({
@@ -171,9 +193,7 @@ export const getDashboardData = internalQuery({
       .flatMap((unit) => unit.lessons)
       .find((lesson) => lesson.slug === "module-1-lesson-4");
     if (solver && !solver.hasSavedWork && solver.nextPhaseNumber === 1) {
-      const version = resolveLatestPublishedLessonVersion(
-        lessonVersions.filter((v) => v.lessonId === solver.id),
-      );
+      const version = published.get(solver.id);
       const first = phaseVersions.find(
         (p) => p.lessonVersionId === version?._id && p.phaseNumber === 1,
       );
@@ -207,7 +227,15 @@ export const getDashboardData = internalQuery({
         }
       }
     }
-    return units;
+    return units.map((unit) => ({
+      ...unit,
+      lessons: unit.lessons.map((lesson) => ({
+        ...lesson,
+        ...(assigned.has(lesson.id) && published.has(lesson.id)
+          ? { isAssigned: true as const }
+          : {}),
+      })),
+    }));
   },
 });
 
