@@ -1,23 +1,6 @@
-// Concept blueprint remediation script.
-// Reads all blueprint artifacts in the repo (`activity-map.json` files
-// under `curriculum/implementation/practice-v1/` AND legacy
-// `blueprints.json` files under `curriculum/skill-graph/`), filters out
-// `nodeId`s/`activityId`s matching `/\.concept\./` (i.e., blueprint
-// targets pointing at a concept node), and rewrites the JSON files.
-//
-// Concept nodes are aggregators that bundle multiple child skills. They
-// are not valid direct blueprint targets — projections resolve them via
-// `findChildSkills` / `selectSkill` in
-// `@math-platform/knowledge-space-practice/projections/activity-map`.
-//
-// FR-12 fix: the original script only walked `apps/integrated-math-3/`
-// and only matched files literally named `blueprints.json`. The real
-// blueprint artifact (per the original
-// `precalc-alignment-concept-taxonomy_20260510` track) is the
-// `activity-map.json` files under `curriculum/implementation/practice-v1/`
-// across all apps. The new `findBlueprintFiles` walks the configured
-// `scanRoots` and matches the activity-map shape (with `activities[]`)
-// AND the legacy blueprints shape (with `blueprints[]`).
+// Check activity maps and blueprint targets. A concept groups skills.
+// Students practice a skill. A concept cannot serve as the direct target.
+// Regenerate projections from their source to keep evidence and practice together.
 //
 // Usage:
 //   npx tsx scripts/remediate-concept-blueprints.ts --dry-run   # show changes
@@ -39,7 +22,9 @@ export interface Blueprint {
 }
 
 export interface ActivityRow {
-  activityId: string;
+  activityId?: string;
+  stableActivityId?: string;
+  nodeId?: string;
   [k: string]: unknown;
 }
 
@@ -65,15 +50,14 @@ const dryRun = args.includes("--dry-run");
  */
 export const DEFAULT_INCLUDE_GLOBS = [
   "**/curriculum/implementation/practice-v1/activity-map.json",
+  "**/curriculum/skill-graph/**/projection/practice-v1-activity-map.json",
   "**/curriculum/skill-graph/blueprints.json",
   "**/curriculum/skill-graph/**/blueprints.json",
 ];
 
 /**
  * Find all blueprint artifact files under the given scan roots. The
- * scan covers both the practice-v1 `activity-map.json` shape (which
- * holds the per-period activity rows) and the legacy
- * `curriculum/skill-graph/blueprints.json` files (and module-N shards).
+ * scan covers lesson maps, skill projections and blueprint files.
  */
 export function findBlueprintFiles(opts: ScanOptions): string[] {
   const out: string[] = [];
@@ -98,16 +82,16 @@ function walk(dir: string, out: string[]): void {
 }
 
 function isBlueprintArtifact(name: string): boolean {
-  if (name === "blueprints.json") return true;
-  if (name === "activity-map.json") return true;
-  return false;
+  return ["blueprints.json", "activity-map.json", "practice-v1-activity-map.json"].includes(name);
+}
+
+function targetsConcept(row: ActivityRow): boolean {
+  return CONCEPT_NODE_ID_PATTERN.test(row.nodeId ?? row.activityId ?? row.stableActivityId ?? "");
 }
 
 /**
  * Count how many rows in a parsed blueprint file target a concept
- * node (per the `CONCEPT_NODE_ID_PATTERN`). Inspects both the legacy
- * `blueprints[].nodeId` shape and the activity-map
- * `activities[].activityId` shape.
+ * node. Use the direct target when present, then the activity identifier.
  */
 export function countConceptBlueprints(parsed: BlueprintFile): number {
   let n = 0;
@@ -115,7 +99,7 @@ export function countConceptBlueprints(parsed: BlueprintFile): number {
     if (CONCEPT_NODE_ID_PATTERN.test(bp.nodeId)) n += 1;
   }
   for (const act of parsed.activities ?? []) {
-    if (CONCEPT_NODE_ID_PATTERN.test(act.activityId)) n += 1;
+    if (targetsConcept(act)) n += 1;
   }
   return n;
 }
@@ -144,7 +128,7 @@ export function removeConceptBlueprints(parsed: BlueprintFile): {
 
   if (Array.isArray(parsed.activities)) {
     const before = parsed.activities.length;
-    const kept = parsed.activities.filter((act) => !CONCEPT_NODE_ID_PATTERN.test(act.activityId));
+    const kept = parsed.activities.filter((act) => !targetsConcept(act));
     removed += before - kept.length;
     keptActivities = kept.length;
     parsed.activities = kept;
@@ -189,6 +173,9 @@ export function remediate(opts: {
       summary.totalRemoved += removed;
       summary.artifacts.push({ path: file, removed });
       if (!opts.dryRun) {
+        if (path.basename(file) === "practice-v1-activity-map.json") {
+          throw new Error(`Correct the source skill and regenerate ${file}.`);
+        }
         fs.writeFileSync(file, `${JSON.stringify(parsed, null, 2)}\n`, "utf-8");
       }
     }

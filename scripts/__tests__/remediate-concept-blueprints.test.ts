@@ -210,7 +210,59 @@ describe("remediate-concept-blueprints: integration on a temp fixture (FR-12 + F
   });
 });
 
+it("reports a projected concept target without rewriting its teacher or review evidence", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "projection-"));
+  try {
+    const file = path.join(root, "practice-v1-activity-map.json");
+    const source = JSON.stringify({
+      activities: [
+        { stableActivityId: "item-1", nodeId: "math.im3.concept.functions" },
+        {
+          stableActivityId: "item-2",
+          nodeId: "math.im3.skill.solve",
+          sourceNodeIds: ["math.im3.concept.functions"],
+        },
+      ],
+      teacherEvidence: { "item-1": "pending" },
+    });
+    fs.writeFileSync(file, source);
+    const opts = { repoRoot: root, scanRoots: ["."] };
+    expect(remediate({ ...opts, dryRun: true }).totalRemoved).toBe(1);
+    expect(() => remediate({ ...opts, dryRun: false })).toThrow(/regenerate/i);
+    expect(fs.readFileSync(file, "utf8")).toBe(source);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
 describe("remediate-concept-blueprints: production-scan true count (FR-12 closeout)", () => {
+  it.each(["integrated-math-1", "integrated-math-2", "integrated-math-3", "pre-calculus"])(
+    "checks each projected activity against the skills for %s",
+    (app) => {
+      const graph = path.join(REPO_ROOT, "apps", app, "curriculum", "skill-graph");
+      const nodes = JSON.parse(fs.readFileSync(path.join(graph, "nodes.json"), "utf8")).nodes as {
+        id: string;
+        kind: string;
+      }[];
+      const skills = new Set(nodes.filter((node) => node.kind === "skill").map((node) => node.id));
+      const projection = path.join(graph, "projection/practice-v1-activity-map.json");
+      const files = findBlueprintFiles({ repoRoot: graph, scanRoots: ["."] }).filter(
+        (file) => path.basename(file) === "practice-v1-activity-map.json",
+      );
+      expect(files).toContain(projection);
+      for (const file of files) {
+        const { activities } = JSON.parse(fs.readFileSync(file, "utf8")) as BlueprintFile;
+        expect(Array.isArray(activities), file).toBe(true);
+        // IM2 serves lesson checkpoints. Its course projection is intentionally empty.
+        if (app !== "integrated-math-2") expect(activities?.length, file).toBeGreaterThan(0);
+        expect(
+          activities?.filter((row) => !row.nodeId || !skills.has(row.nodeId)),
+          file,
+        ).toEqual([]);
+      }
+    },
+  );
+
   it("production scan reports the honest count for the current repo state", () => {
     // This is the FR-12 closeout: the script reaches the real artifact(s)
     // and reports 0 because the data is genuinely clean. The point of the
@@ -222,7 +274,10 @@ describe("remediate-concept-blueprints: production-scan true count (FR-12 closeo
     // Pin the minimum set of artifacts the scan MUST cover.
     const requiredArtifacts = [
       "apps/pre-calculus/curriculum/implementation/practice-v1/activity-map.json",
-      "apps/integrated-math-3/curriculum/implementation/practice-v1/activity-map.json",
+      "apps/integrated-math-1/curriculum/implementation/practice-v1/activity-map.json",
+      "apps/integrated-math-2/curriculum/implementation/practice-v1/activity-map.json",
+      "apps/integrated-math-3/curriculum/skill-graph/projection/practice-v1-activity-map.json",
+      "apps/integrated-math-3/curriculum/skill-graph/module-1/projection/practice-v1-activity-map.json",
       "apps/integrated-math-3/curriculum/skill-graph/blueprints.json",
     ];
     for (const required of requiredArtifacts) {
