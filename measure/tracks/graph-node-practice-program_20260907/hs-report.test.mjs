@@ -4771,6 +4771,21 @@ test("plan course entry without earlier records or transfer of credit", async (t
   await compare();
   assert.match(await panel.textContent(), /IM2 · 2026-11-01 · D/);
   assert.equal((await rows.inputValue()).split("\n").length, 2);
+  await page.fill("#series-IM2", "Key_17,2026-11-01,F-IF.B.4,M");
+  for (const [status, action] of [["D", /missed step/i], ["U", /unknown/i], ["M", /same operation/i]]) {
+    await page.fill("#series-IM3", "Key_17,2026-12-02,F-IF.B.4,"+status);
+    await compare();
+    assert.match(await panel.textContent(), /IM2 · 2026-11-01 · M/);
+    const latest = panel.locator("[data-later-decision]");
+    assert.equal(await latest.count(),1);
+    assert.ok((await latest.textContent()).includes("IM3 · 2026-12-02 · "+status));
+    assert.match(await latest.textContent(),action);
+    assert.equal((await rows.inputValue()).split("\n").length,3);
+  }
+  await page.fill("#series-IM3", "Key_17,2026-12-20,F-IF.B.4,D");
+  await compare();
+  assert.equal(await panel.locator("[data-later-decision]").count(),0);
+  assert.equal((await rows.inputValue()).split("\n").length,2);
   await target.selectOption("APPC");
   assert.equal(await rows.inputValue(), "");
   assert.equal(await out.textContent(), "");
@@ -5506,4 +5521,196 @@ test("connect AP equations and inequalities to all four methods without giving c
   assert.equal(await sheet.locator("#sheet article").count(),4);
   assert.equal(await sheet.locator("#sheet .key:visible").count(),0);
   assert.ok(await sheet.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+});
+
+test("give every IM3 skill a direct entry, a return and a separate confirmation", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  const report = new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href;
+  await page.goto(report);
+  const ids = await page.evaluate(() =>
+    db.skills
+      .filter(
+        (s) =>
+          s["All lessons and evidence status"].split(" | ").some((p) => p.startsWith("IM3.")) &&
+          !sharedLink(s["Review row"]) &&
+          !im3WrittenCheck(s["Review row"]) &&
+          !["checks", "prerequisites"].includes(entryWorksheet(s["Review row"])),
+      )
+      .map((s) => s["Review row"]),
+  );
+  assert.equal(ids.length, 55);
+  const prompts = new Set();
+  for (const id of ids) {
+    await page.goto(report + "#entry-" + id);
+    await page.reload();
+    assert.equal(await page.locator("#component").count(), 1, id);
+    assert.equal(await page.inputValue("#component"), "entry");
+    for (const stage of ["entry", "return", "confirm"]) {
+      await page.selectOption("#component", stage);
+      const sheet = page.locator("#sheet");
+      assert.equal(await sheet.locator("article").count(), 1);
+      const prompt = await sheet.locator("article > p").first().innerText();
+      assert.ok(prompt.length > 26 && !prompts.has(prompt), id + " " + prompt);
+      prompts.add(prompt);
+      assert.equal(await sheet.locator(".key:visible").count(), 0);
+      assert.equal(await sheet.locator("svg").count(), ["744", "746"].includes(id) ? 1 : 0, id);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), id);
+      await page.click("#showKey");
+      assert.ok((await sheet.locator(".key").innerText()).length > 45, id);
+      if (stage === "confirm") {
+        const old = await page.evaluate((id) => im3Confirmation(id)?.[0], id);
+        if (old) assert.equal(prompt, old.split(" @")[0], id);
+      }
+    }
+  }
+  assert.equal(prompts.size, 165);
+});
+
+test("route entry to the course checks and separate the standard from the operation", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 810 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  await page.click("#series-review summary");
+  const courses = ["IM1", "IM2", "IM3", "APPC"];
+  for (const course of courses) {
+    const files = (name) =>
+      JSON.parse(
+        readFileSync(
+          new URL(
+            "../../../apps/integrated-math-" + course.at(-1) + "/curriculum/" + name + ".json",
+            import.meta.url,
+          ),
+          "utf8",
+        ),
+      );
+    const standards = course === "APPC" ? {} : files("standard-checks");
+    const skills =
+      course === "IM3" ? Object.values(files("independent-skill-checks")).map((s) => s.row) : [];
+    await page.selectOption("#series-target", course);
+    const covered = new Set(),
+      direct = new Set(),
+      grouped = new Set(),
+      written = new Set();
+    for (const parent of [false, true]) {
+      const scope = await page.evaluate(
+        (parent) =>
+          db.standards
+            .filter((r) => !!r["More specific codes"] === parent)
+            .map((r) => r["Common Core"]),
+        parent,
+      );
+      await page.fill("#series-scope", scope.join(" "));
+      await page.getByRole("button", { name: "Compare course decisions" }).click();
+      const result = await page.evaluate(
+        ({ course, skills }) => {
+          const covered = [],
+            direct = [],
+            grouped = [],
+            written = [];
+          for (const panel of document.querySelectorAll("[data-entry-standard]")) {
+            const code = panel.dataset.entryStandard;
+            const guide = panel.querySelector("[data-core-check]");
+            if (guide) {
+              if (
+                !guide.textContent.includes(course + " teacher dashboard") ||
+                !guide.textContent.includes(code) ||
+                !guide.textContent.includes("Return after help") ||
+                !guide.textContent.includes("Independent confirmation")
+              )
+                throw Error("Bad core check " + code);
+              covered.push(code);
+            }
+            for (const node of panel.querySelectorAll("[data-entry-skill]")) {
+              const id = Number(node.dataset.entrySkill);
+              if (node.querySelector('a[href="#entry-' + id + '"],a[href="#shared-' + id + '"]'))
+                direct.push(id);
+              const task = node.querySelector("[data-ap-written],[data-im3-written]");
+              if (Boolean(task) !== (course === "APPC" || skills.includes(id)))
+                throw Error(course + " wrong written route " + id);
+              if (task) {
+                if (
+                  !task.textContent.includes("Independent confirmation") ||
+                  node.textContent.includes("No entry worksheet")
+                )
+                  throw Error(course + " wrong guidance " + id);
+                written.push(id);
+              }
+              const combo = node.querySelector("a[data-entry-objective]");
+              if (combo) {
+                const name = combo.hash.slice("#objective-".length);
+                if (
+                  !name.startsWith(course + "-") ||
+                  !objectiveQuestions[name].every(([, ...parts]) =>
+                    parts.some((part) => part[2] === id),
+                  )
+                )
+                  throw Error("Wrong objective " + id);
+                grouped.push(id);
+              }
+            }
+          }
+          return { covered, direct, grouped, written };
+        },
+        { course, skills },
+      );
+      result.covered.forEach((s) => covered.add(s));
+      result.direct.forEach((s) => direct.add(s));
+      result.grouped.forEach((s) => grouped.add(s));
+      result.written.forEach((s) => written.add(s));
+      assert.equal(await page.inputValue("#series-export"), "");
+    }
+    assert.deepEqual([...covered].sort(), Object.keys(standards).sort());
+    if (course === "IM3") assert.equal(new Set([...direct, ...written]).size, 231);
+    if (course === "APPC") assert.equal(written.size, 103);
+    if (course === "IM1") for (const id of [9, 140, 143, 114, 115]) assert.ok(grouped.has(id), id);
+    if (course === "IM2")
+      for (const id of [599, 959, 643, 644, 730, 731]) assert.ok(grouped.has(id), id);
+  }
+  assert.match(await page.innerText("#series-review"), /teacher decides which practice/i);
+  assert.equal(await page.inputValue("#standard-results"), "");
+});
+
+test("open the new IM3 entry problems from the skill and lesson lists", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  const ids = await page.evaluate(() => Object.keys(im3Questions));
+  for (const name of ["Skills", "Lessons"]) {
+    await page.getByRole("button", { name, exact: true }).click();
+    await page.selectOption("#course", "IM3");
+    while (await page.locator("#more").count()) await page.click("#more");
+    const found = await page.evaluate(
+      (name) =>
+        [...document.querySelectorAll("#list a[data-im3-entry]")].map((a) => {
+          const id = a.dataset.im3Entry;
+          const title = a.closest("details").querySelector("summary").textContent;
+          const matches =
+            name === "Skills"
+              ? title.startsWith(id + " · ")
+              : db.skills[id - 1]["All lessons and evidence status"]
+                  .split(" | ")
+                  .some((placement) => title.startsWith(placement.split(" ")[0] + " · "));
+          if (a.hash !== "#entry-" + id || !matches) throw Error(id + " " + title);
+          return id;
+        }),
+      name,
+    );
+    assert.deepEqual([...new Set(found)].sort(), ids.sort());
+    await page.fill("#search", name === "Skills" ? "746" : "IM3.1.1");
+    await page.locator("#list summary").click();
+    const link = page.locator('#list a[data-im3-entry="746"]');
+    const [copy] = await Promise.all([page.waitForEvent("popup"), link.click()]);
+    await copy.waitForLoadState();
+    assert.equal(await copy.inputValue("#target"), "746");
+    assert.equal(await copy.inputValue("#component"), "entry");
+    assert.equal(await copy.locator(".key:visible").count(), 0);
+    await copy.close();
+    await page.selectOption("#course", "IM2");
+    assert.equal(await page.locator("[data-im3-entry]").count(), 0);
+  }
 });

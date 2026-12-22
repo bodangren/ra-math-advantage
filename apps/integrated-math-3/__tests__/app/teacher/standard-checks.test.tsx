@@ -27,6 +27,16 @@ function checks(): Record<string, Task> {
   return JSON.parse(readFileSync("curriculum/standard-checks.json", "utf8"));
 }
 
+function checkTeacherDecision(text: string, confirmationKey: boolean, held = false) {
+  expect(text.includes("Teacher decision")).toBe(confirmationKey);
+  expect(text.includes("new problem without help on another day")).toBe(confirmationKey);
+  expect(text.includes("later work that conflicts")).toBe(confirmationKey);
+  expect(text.includes("which practice the student may skip")).toBe(confirmationKey && !held);
+  expect(text.includes("which work remains")).toBe(confirmationKey && !held);
+  expect(text.includes("no automatic credit")).toBe(confirmationKey && !held);
+  expect(text.includes("hold or withdrawal in effect")).toBe(confirmationKey && held);
+}
+
 it("requires a teacher before showing a standard question or its key", async () => {
   for (const view of ["questions", "key"]) {
     session.mockRejectedValueOnce(Error("staff only"));
@@ -146,6 +156,7 @@ it("shows the selected problem only and keeps the supporting step on its teacher
         const text = article.textContent!;
         expect(text).toContain(standard);
         expect(text).toContain(item[form].prompt);
+        checkTeacherDecision(text, form === "confirmation" && view === "key");
         for (const stage of stages)
           if (stage !== form) expect(text).not.toContain(item[stage].prompt);
         for (const part of [
@@ -289,6 +300,7 @@ it("protects each skill key and keeps the missed step out of all student copies"
         const { container, unmount } = render(await page({ standard, form, view }));
         const text = container.querySelector("article")!.textContent!;
         expect(text).toContain(item[form].prompt);
+        checkTeacherDecision(text, form === "confirmation" && view === "key");
         for (const other of stages)
           if (other !== form) expect(text).not.toContain(item[other].prompt);
         for (const part of [
@@ -381,6 +393,7 @@ it("offers a teacher check for each hold and withdrawal without giving students 
         const article = container.querySelector("article")!;
         const text = article.textContent!;
         expect(text).toContain(item[form].prompt);
+        checkTeacherDecision(text, form === "confirmation" && view === "key", true);
         for (const stage of stages)
           if (stage !== form) expect(text).not.toContain(item[stage].prompt);
         for (const part of [

@@ -69600,7 +69600,7 @@
           .querySelectorAll(".area")
           .forEach((b) => (b.onclick = () => go("map", "", b.dataset.c, b.dataset.a)));
       } else if (id === "student") student();
-      else if (id === "checks" || id === "prerequisites" || id === "shared")
+      else if (id === "checks" || id === "prerequisites" || id === "shared" || id === "im3")
         practiceChecks(query, id);
       else if (id === "compare") compare();
       else {
@@ -69735,10 +69735,8 @@
                   apLessonReview(id, r) +
                   (id === "map" && r.Scope === "Core"
                     ? "<dt>Independent work</dt><dd>" +
-                      esc(r.Course) +
-                      " teacher dashboard · Open Common Core checks. Select " +
-                      esc(r["Common Core"]) +
-                      ". Review existing work first. Use Direct entry if you need more evidence. After instruction, use Return after help. Give Independent confirmation on another day. Check the whole standard before recording mastery in Student progress.</dd>"
+                      coreCheck(r.Course, r["Common Core"]) +
+                      "</dd>"
                     : "") +
                   (id === "skills" ? skillPrerequisites(Number(r["Review row"])) : "") +
                   Object.entries(r)
@@ -69945,7 +69943,21 @@
       );
     }
     function im3WrittenWork(ids) {
-      const work = ids.map(im3WrittenCheck).join("");
+      const work = ids
+        .map((id) =>
+          Object.hasOwn(im3Questions, id)
+            ? '<p><a target="_blank" rel="noopener noreferrer" data-im3-entry="' +
+              id +
+              '" href="#entry-' +
+              id +
+              '">Direct entry · ' +
+              id +
+              " · " +
+              esc(db.skills[id - 1].Skill) +
+              "</a></p>"
+            : im3WrittenCheck(id),
+        )
+        .join("");
       return work ? "<dt>IM3 written work</dt><dd>" + work + "</dd>" : "";
     }
     function apWrittenCheck(row) {
@@ -84552,7 +84564,7 @@
       }
 
       if (
-        /^(?:s(?:37|39|230|284|850)[abc]|verify49|verify129|verify265|verify640|verify704|verify741|verify862|axis37|entry704|entry49|entry129|entry265|entry640|entry741|entry862|c41|c49|r49|c121|r129|c230|r640|r741|c853|r866)$/.test(
+        /^(?:s(?:37|39|230|284|850)[abc]|(?:peak|range)[ABC]|verify49|verify129|verify265|verify640|verify704|verify741|verify862|axis37|entry704|entry49|entry129|entry265|entry640|entry741|entry862|c41|c49|r49|c121|r129|c230|r640|r741|c853|r866)$/.test(
           name,
         )
       ) {
@@ -84859,6 +84871,70 @@
               [2, 4],
               [5, 0],
             ],
+          },
+          peakA: {
+            bounds: [-5, 3, -5, 6],
+            description: "The arc runs from (−4, −4) through (−1, 5) to (2, −4).",
+            quadratic: [
+              [-4, -4],
+              [-1.0, 14],
+              [2, -4],
+            ],
+            points: [[-1, 5]],
+          },
+          peakB: {
+            bounds: [-2, 6, -6, 5],
+            description: "The arc runs from (−1, −5) through (2, 4) to (5, −5).",
+            quadratic: [
+              [-1, -5],
+              [2.0, 13],
+              [5, -5],
+            ],
+            points: [[2, 4]],
+          },
+          peakC: {
+            bounds: [-3, 5, -11, 0],
+            description: "The arc runs from (−2, −10) through (1, −1) to (4, −10).",
+            quadratic: [
+              [-2, -10],
+              [1.0, 8],
+              [4, -10],
+            ],
+            points: [[1, -1]],
+          },
+          rangeA: {
+            bounds: [-6, 2, -4, 7],
+            description: "The arc runs from (−5, 6) through (−2, −3) to (1, 6).",
+            quadratic: [
+              [-5, 6],
+              [-2.0, -12],
+              [1, 6],
+            ],
+            points: [[-2, -3]],
+          },
+          rangeB: {
+            bounds: [-3, 4, -5, 6],
+            description: "The arc runs from (−2, −4) through (1, 5) to (3, 1).",
+            quadratic: [
+              [-2, -4],
+              [0.5, 11],
+              [3, 1],
+            ],
+            points: [
+              [-2, -4],
+              [1, 5],
+              [3, 1],
+            ],
+          },
+          rangeC: {
+            bounds: [-2, 6, 0, 11],
+            description: "The arc runs from (−1, 10) through (2, 1) to (5, 10).",
+            quadratic: [
+              [-1, 10],
+              [2.0, -8],
+              [5, 10],
+            ],
+            points: [[2, 1]],
           },
           verify704: {
             bounds: [-3, 5, -6, 5],
@@ -87179,13 +87255,17 @@
     function practiceChecks(start, mode) {
       const prerequisites = mode === "prerequisites";
       const shared = mode === "shared";
+      const independent = mode === "im3";
+      const targetForms = independent ? im3Questions : sharedTasks;
       const returnTargets = [];
       const skill = (n) => db.skills[n - 1];
-      const targets = shared
-        ? sharedIds
-        : prerequisites
-          ? [...new Set(checkLinks.map(([, to]) => to))]
-          : Object.keys(checks);
+      const targets = independent
+        ? Object.keys(im3Questions)
+        : shared
+          ? sharedIds
+          : prerequisites
+            ? [...new Set(checkLinks.map(([, to]) => to))]
+            : Object.keys(checks);
       const earlier = (n) =>
         prerequisites
           ? checkLinks.filter(([, to]) => to === Number(n)).map(([from]) => String(from))
@@ -87198,14 +87278,16 @@
         "</option>";
       main.innerHTML =
         '<div class="tools"><h2>' +
-        tabs[mode] +
+        (independent ? "IM3 independent skill checks" : tabs[mode]) +
         "</h2>" +
         (prerequisites
           ? "<p>The candidate has 130 prerequisites for 113 target skills. The report covers 280 optional supports and 13 AP method checks. Two methods also appear as supports. Use a method check only if it matches the student’s work. A draft needs review. Weight 0.5 marks a weaker link. A lesson can cover only part of a skill. No link here can block a student or grant credit.</p>"
           : "") +
-        (shared
-          ? "<p>Check the same operation in each course. A direct placement describes the lesson. A supporting step, reverse operation or partial task cannot establish the full skill. Start with Direct entry. If a step fails, check it separately before using Return to the target. Give Independent confirmation without help.</p>"
-          : "<p>Start with Direct entry. If the student succeeds, select Independent confirmation. If a step fails, select the skill that could explain the error. Ask the student to show the steps. If the error repeats, teach that step. Then select Return to the target. Give Independent confirmation later without help. Use a different problem if the student has seen it.</p>") +
+        (independent
+          ? "<p>Start with Direct entry. If a step fails, ask the student to show that step. Teach it if needed. Use Return to the target after help. Give Independent confirmation on another day. Use a different question if the student has seen it. These checks give no automatic credit.</p>"
+          : shared
+            ? "<p>Check the same operation in each course. A direct placement describes the lesson. A supporting step, reverse operation or partial task cannot establish the full skill. Start with Direct entry. If a step fails, check it separately before using Return to the target. Give Independent confirmation without help.</p>"
+            : "<p>Start with Direct entry. If the student succeeds, select Independent confirmation. If a step fails, select the skill that could explain the error. Ask the student to show the steps. If the error repeats, teach that step. Then select Return to the target. Give Independent confirmation later without help. Use a different problem if the student has seen it.</p>") +
         '<label>Target skill<select id="target">' +
         targets.map(option).join("") +
         '</select></label><p id="targetName" class="small"></p><label>Worksheet<select id="component"></select></label><div id="relation" class="small"></div><div id="next" class="small"></div>' +
@@ -87224,7 +87306,7 @@
         const targetOnly = entry || returning || confirm;
         const ids = targetOnly ? [] : component.value ? [component.value] : earlier(n);
         $("#relation").textContent =
-          entry && shared
+          entry && (shared || independent)
             ? "Give this problem without help. Check the method. If the student has seen this task in another course, choose a new one."
             : entry
               ? "Give this problem without help. Check the reasoning. Use Independent confirmation for a different problem before you advance. If a step fails, select an earlier check."
@@ -87233,7 +87315,7 @@
                 : returning
                   ? "Ask the student to solve this problem without the earlier steps. Check the method. Use Independent confirmation later."
                   : "Use the earlier question to check the suspected error. Select Return to the target to print the target problem alone.";
-        if (shared) {
+        if (shared || independent) {
           $("#targetName").textContent =
             row.Skill +
             " · Graph review · " +
@@ -87328,8 +87410,8 @@
         }
         function item(id) {
           const [prompt, answer] =
-            (shared || (prerequisites && id === "retry")) && sharedTasks[n]
-              ? sharedTasks[n][entry ? 0 : confirm ? 2 : 1]
+            (independent || shared || (prerequisites && id === "retry")) && targetForms[n]
+              ? targetForms[n][entry ? 0 : confirm ? 2 : 1]
               : entry
                 ? entryTasks[n]
                 : confirm
@@ -87373,11 +87455,11 @@
           ids.map(item).join("") +
           item("retry");
       }
-      function selectTarget(worksheet = shared ? "entry" : "") {
+      function selectTarget(worksheet = shared || independent ? "entry" : "") {
         component.innerHTML =
-          (shared ? "" : '<option value="">All checks for this target</option>') +
+          (shared || independent ? "" : '<option value="">All checks for this target</option>') +
           '<option value="entry">Direct entry · Target only</option><option value="return">Return to the target · Target only</option><option value="confirm">Independent confirmation · Target only</option>' +
-          (shared ? "" : earlier(target.value).map(option).join(""));
+          (shared || independent ? "" : earlier(target.value).map(option).join(""));
         component.value = worksheet;
         draw();
       }
@@ -89406,202 +89488,780 @@
 
     const im3Questions = {
       734: [
-        "Make a table for y = 2x² + 8x + 3 at x = −4, −3, −2, −1 and 0. Show how you substitute −3. Plot the points and draw the parabola. Give its axis, vertex, domain and range.",
-        "At x = −3, compute 2(−3)² + 8(−3) + 3 = 18 − 24 + 3 = −3. Plot (−4, 3), (−3, −3), (−2, −5), (−1, −3) and (0, 3). Draw a smooth upward parabola with vertex (−2, −5) and axis x = −2. All real inputs work. The range is y ≥ −5.",
+        [
+          "Make a table for y = −x² + 2x + 3 at the integers from −1 to 3. Show the substitution for −1. Draw the parabola. State its vertex, axis of symmetry, domain and range.",
+          "At −1 the output is −(−1)² + 2(−1) + 3 = 0. Plot (−1, 0), (0, 3), (1, 4), (2, 3) and (3, 0). Draw a smooth downward parabola. The vertex is (1, 4) and the axis is x = 1. The domain is all real numbers. The range is y ≤ 4.",
+        ],
+        [
+          "Graph y = x² + 6x + 4. Make a table for every integer from −5 to −1. Show how you calculate the value at −4. Locate the vertex and axis. Give the domain and range.",
+          "At −4 the output is (−4)² + 6(−4) + 4 = −4. Plot (−5, −1), (−4, −4), (−3, −5), (−2, −4) and (−1, −1). Draw a smooth upward parabola with vertex (−3, −5) and axis x = −3. All real inputs work. The range is y ≥ −5.",
+        ],
+        [
+          "Make a table for y = 2x² + 8x + 3 at x = −4, −3, −2, −1 and 0. Show how you substitute −3. Plot the points and draw the parabola. Give its axis, vertex, domain and range.",
+          "At x = −3, compute 2(−3)² + 8(−3) + 3 = 18 − 24 + 3 = −3. Plot (−4, 3), (−3, −3), (−2, −5), (−1, −3) and (0, 3). Draw a smooth upward parabola with vertex (−2, −5) and axis x = −2. All real inputs work. The range is y ≥ −5.",
+        ],
+      ],
+      736: [
+        [
+          "A shop sells 40 kits at $12 each. For each $1 increase, it sells two fewer kits. Each kit costs the shop $5. The shop also pays $60 per day. Write and simplify daily profit in dollars after x increases. Give the possible whole values of x.",
+          "Revenue is (12 + x)(40 − 2x). Cost is 5(40 − 2x) + 60. Subtract to get P(x) = (7 + x)(40 − 2x) − 60 = −2x² + 26x + 220. The number of kits cannot be negative. Use integers from 0 through 20.",
+        ],
+        [
+          "A club sells 30 bags at $16 each. Each $2 price cut adds five sales. Bags cost $4 each and the stall costs $50. Model profit after n cuts. Simplify and give the values of n that keep the price positive.",
+          "The club earns 16 − 2n dollars per bag before costs and sells 30 + 5n bags. Profit is (16 − 2n − 4)(30 + 5n) − 50 = 310 − 10n² dollars. Since 16 − 2n > 0, use whole numbers 0 through 7.",
+        ],
+        [
+          "At $9 per seat a theater sells 80 seats. Each $1 price increase reduces sales by four seats. Costs are $2 per occupied seat and $150 per show. Write and simplify profit per show for k increases. Include the feasible whole values of k.",
+          "Revenue is (9 + k)(80 − 4k). Subtract 2(80 − 4k) + 150 to get (7 + k)(80 − 4k) − 150 = −4k² + 52k + 410 dollars. Require 80 − 4k ≥ 0 and k ≥ 0. Use integers 0 through 20.",
+        ],
       ],
       738: [
-        "Let f(x) = −2x² + 5x + 7. Calculate both endpoint values on [−3, 4]. Use them to find the average rate of change on this interval.",
-        "The values are f(−3) = −18 − 15 + 7 = −26 and f(4) = −32 + 20 + 7 = −5. Divide the output change by the input change. The rate is (−5 − (−26))/(4 − (−3)) = 21/7 = 3.",
+        [
+          "For f(x) = 3x² − 4x + 1, find the outputs at both ends of [−2, 3]. Calculate the average rate of change over this interval.",
+          "Compute f(−2) = 12 + 8 + 1 = 21 and f(3) = 27 − 12 + 1 = 16. Divide the change in output by the change in input. The rate is (16 − 21)/(3 − (−2)) = −5/5 = −1.",
+        ],
+        [
+          "Let g(t) = 2t² + 5t − 3. What is its average rate of change from t = −1 to t = 4? Show the two function values and the quotient.",
+          "Compute g(−1) = 2 − 5 − 3 = −6 and g(4) = 32 + 20 − 3 = 49. Subtract in the same order in both parts of the quotient. The rate is (49 − (−6))/(4 − (−1)) = 55/5 = 11.",
+        ],
+        [
+          "Let f(x) = −2x² + 5x + 7. Calculate both endpoint values on [−3, 4]. Use them to find the average rate of change on this interval.",
+          "The values are f(−3) = −18 − 15 + 7 = −26 and f(4) = −32 + 20 + 7 = −5. Divide the output change by the input change. The rate is (−5 − (−26))/(4 − (−3)) = 21/7 = 3.",
+        ],
+      ],
+      739: [
+        [
+          "Two fountains have heights A(t) = 12 − 3(t − 2)² and B(t) = −2t² + 12t in meters for 0 ≤ t ≤ 4 seconds. Which reaches a greater height? Compare the peak heights and the times.",
+          "A peaks at 12 m after 2 s. Write B(t) = 18 − 2(t − 3)². It peaks at 18 m after 3 s. Both times are feasible. B rises 6 m higher and peaks 1 s later.",
+        ],
+        [
+          "On [0, 5], compare the maxima of f(x) = 24 − (x − 3)² and the quadratic g through (0, 17), (1, 23) and (2, 25). Which is greater and by how much? Justify both locations.",
+          "The maximum of f is 24 at x = 3. The first differences for g are 6 and 2. The second difference −4 gives leading coefficient −2. The points fit g(x) = 25 − 2(x − 2)². Its maximum is 25 at x = 2, greater by 1.",
+        ],
+        [
+          "Compare the largest values of y = −x² + 4x + 5 and y = 9 − 2(x + 1)² for real x. Explain whether the two graphs reach their peaks at the same input.",
+          "The first rule is 9 − (x − 2)². Both squares have negative coefficients. The largest output is 9 for both functions. The inputs are 2 and −1, respectively.",
+        ],
+      ],
+      742: [
+        [
+          "A workshop earns P(q) = −2q² + 48q − 80 dollars from selling q benches. It can sell 0 through 20 whole benches. Find the greatest profit and the sales quantity. Explain why.",
+          "P(q) = 208 − 2(q − 12)². The square is smallest at the feasible value q = 12. Selling 12 benches gives the highest profit of $208.",
+        ],
+        [
+          "A florist earns P(n) = −n² + 17n − 20 dollars from n bouquets, where n is a whole number from 0 through 15. Find all quantities that give the greatest profit. Interpret the result.",
+          "P(n) = 52.25 − (n − 8.5)². The two nearest feasible integers are 8 and 9. Both give $52. No other integer is as close to the vertex.",
+        ],
+        [
+          "A stand earns P(x) = 180 − 3(x − 10)² dollars from x trays. The stand can sell at most eight whole trays. Find the best sales quantity and greatest feasible profit. Explain the role of the limit.",
+          "The unrestricted vertex occurs at 10 trays. On 0 ≤ x ≤ 8 the square decreases as x approaches 10. Selling 8 trays gives the largest feasible profit, 180 − 3(8 − 10)² = $168.",
+        ],
       ],
       743: [
-        "A parabola has a vertical axis, vertex (−3, 7) and y-intercept (0, −2). Use symmetry to find a third point. Draw the graph. Compare its maximum with the maximum of g(x) = 6 − x².",
-        "The axis is x = −3. The intercept lies 3 units to its right. Reflect it to (−6, −2). Draw a smooth downward parabola through the three points. The vertex gives a maximum of 7. Since x² ≥ 0, the maximum of g is 6. Thus 7 > 6.",
+        [
+          "A parabola has a vertical axis, vertex (2, 5) and y-intercept (0, −3). Use symmetry to locate another point. Draw the parabola and its axis. Compare its maximum with that of y = 8 − x².",
+          "The axis is x = 2. The intercept is 2 units left of the axis. Its reflection is (4, −3). Draw a downward parabola through both points with vertex (2, 5). Its maximum is 5. The other maximum is 8 at x = 0, which is 3 higher.",
+        ],
+        [
+          "A parabola has a vertical axis. Its vertex is (−4, −1) and its y-intercept is (0, −5). Reflect the intercept across the axis and draw the curve. Which maximum is greater, this one or that of h(x) = −3 − (x − 1)²?",
+          "The intercept is 4 units to the right of x = −4. Plot its reflection at (−8, −5). Draw a smooth downward curve through both points with vertex (−4, −1). Its maximum is −1. The maximum of h is −3 at x = 1. The first maximum is greater by 2.",
+        ],
+        [
+          "A parabola has a vertical axis, vertex (−3, 7) and y-intercept (0, −2). Use symmetry to find a third point. Draw the graph. Compare its maximum with the maximum of g(x) = 6 − x².",
+          "The axis is x = −3. The intercept lies 3 units to its right. Reflect it to (−6, −2). Draw a smooth downward parabola through the three points. The vertex gives a maximum of 7. Since x² ≥ 0, the maximum of g is 6. Thus 7 > 6.",
+        ],
+      ],
+      744: [
+        [
+          "Read the graph. Give the maximum output and the input where it occurs. Explain how the graph supports your answer. @peakA",
+          "The highest point is (−1, 5). The maximum output is 5, at input −1. Both branches fall away from this point.",
+        ],
+        [
+          "A student says the maximum value is 2. Use the graph to check this claim. State the input and the maximum output. @peakB",
+          "The graph rises to (2, 4) and then falls. The input is 2. The maximum output is 4. The claim gives the input instead of the output.",
+        ],
+        [
+          "Use the graph to decide whether the maximum is positive, zero or negative. Give its value and location. @peakC",
+          "The highest point is (1, −1). The maximum value is −1 at input 1. Even the highest point is below the horizontal axis.",
+        ],
+      ],
+      745: [
+        [
+          "A tank holds 95 liters at minute 3 and 55 liters at minute 11. Find and interpret the average rate of change. Must the flow be constant?",
+          "The rate is (55 − 95)/(11 − 3) = −5 liters per minute. The tank lost an average of 5 liters per minute over these 8 minutes. Two readings cannot establish constant flow.",
+        ],
+        [
+          "A hiker starts the second hour at 340 meters above sea level. At the end of the fourth hour the elevation is 610 meters. Interpret the average rate of change. Did the hiker have to climb the entire time?",
+          "The second hour starts at time 1. The elapsed time is 4 − 1 = 3 hours. The rate is (610 − 340)/3 = 90 meters per hour. The average elevation gain allows descents along the way.",
+        ],
+        [
+          "A freezer is at 6 °C after 2 hours and −12 °C after 8 hours. Explain the sign and size of the average rate of change. Can you infer the temperature after 5 hours?",
+          "The rate is (−12 − 6)/(8 − 2) = −3 °C per hour. The temperature fell by 3 °C per hour on average. The data give no exact temperature at hour 5 because the rate can vary.",
+        ],
+      ],
+      746: [
+        [
+          "The parabola continues beyond the graph on both sides. State its domain and range. Explain the role of the vertex. @rangeA",
+          "The graph continues left and right without a limit. The domain is all real numbers. The vertex at (−2, −3) belongs to the graph. The range is [−3, ∞).",
+        ],
+        [
+          "The graph shows the entire allowed part of a parabola. Both endpoints are included. Give the domain and range. Identify the points that determine each boundary. @rangeB",
+          "The endpoints (−2, −4) and (3, 1) give the domain [−2, 3]. The left endpoint gives the minimum output −4. The vertex (1, 5) gives the maximum 5. The range is [−4, 5].",
+        ],
+        [
+          "Both arms of this parabola continue beyond the window. Give the domain and range in interval notation. Explain whether y = 0 is possible. @rangeC",
+          "The graph extends in both horizontal directions. The domain is (−∞, ∞). The vertex (2, 1) gives the least output, so the range is [1, ∞). The graph stays above y = 0.",
+        ],
       ],
       747: [
-        "Make a table at each integer from −1 to 5 for y = x² − 4x − 2. Plot the points and sketch the graph. Bracket each root between consecutive integers. Use the graph to estimate both roots to the nearest hundredth.",
-        "The outputs in order are 3, −2, −5, −6, −5, −2 and 3. Draw an upward parabola through the points with vertex (2, −6). The signs change on (−1, 0) and (4, 5). Zoom in at each crossing. Read x ≈ −0.45 and x ≈ 4.45.",
+        [
+          "Graph y = x² + 2x − 4 using a table for the integers from −4 to 2. Locate each zero between consecutive integers. Use the graph to estimate the zeros to the nearest hundredth.",
+          "The outputs in order are 4, −1, −4, −5, −4, −1 and 4. Draw an upward parabola with vertex (−1, −5). The graph crosses the axis on (−4, −3) and (1, 2). Zoom in to read x ≈ −3.24 and x ≈ 1.24.",
+        ],
+        [
+          "Solve −x² + 6x − 3 = 0 by graphing. Tabulate the left side at the integers from 0 to 6. Give an interval of length 1 with integer endpoints for each root. Estimate the roots to the nearest hundredth.",
+          "The outputs are −3, 2, 5, 6, 5, 2 and −3. Plot them and draw a downward parabola with vertex (3, 6). The signs change on (0, 1) and (5, 6). Read the crossings at x ≈ 0.55 and x ≈ 5.45.",
+        ],
+        [
+          "Make a table at each integer from −1 to 5 for y = x² − 4x − 2. Plot the points and sketch the graph. Bracket each root between consecutive integers. Use the graph to estimate both roots to the nearest hundredth.",
+          "The outputs in order are 3, −2, −5, −6, −5, −2 and 3. Draw an upward parabola through the points with vertex (2, −6). The signs change on (−1, 0) and (4, 5). Zoom in at each crossing. Read x ≈ −0.45 and x ≈ 4.45.",
+        ],
       ],
       748: [
-        "Two real numbers have sum −3 and product −28. Let x be one number. Write the other number and the product equation. Graph the related quadratic with a positive leading coefficient. Use its intercepts to find the numbers. Check both conditions.",
-        "The other number is −3 − x. Set x(−3 − x) = −28. Graph y = x² + 3x − 28. Plot (−8, 12), (−7, 0), (−2, −30), (−1, −30), (4, 0) and (5, 12). Draw an upward parabola through them. The intercepts give −7 and 4. Their sum is −3 and their product is −28.",
+        [
+          "Two real numbers have sum 8 and product 12. Write both numbers in terms of x and form a quadratic equation. Graph the related parabola. Read the numbers from its intercepts and check both conditions.",
+          "Use x and 8 − x. Set x(8 − x) = 12. Graph y = x² − 8x + 12 through (0, 12), (2, 0), (4, −4), (6, 0) and (8, 12). The upward parabola crosses at 2 and 6. Check 2 + 6 = 8 and 2 × 6 = 12.",
+        ],
+        [
+          "Find two real numbers with sum −4 and product −21. Let t be one number. Use the other number to form a quadratic equation. Solve it by graphing and verify your pair.",
+          "The other number is −4 − t. Set t(−4 − t) = −21. Graph y = t² + 4t − 21 through (−8, 11), (−7, 0), (−2, −25), (3, 0) and (4, 11). The zeros are −7 and 3. Check −7 + 3 = −4 and (−7)(3) = −21.",
+        ],
+        [
+          "Two real numbers have sum −3 and product −28. Let x be one number. Write the other number and the product equation. Graph the related quadratic with a positive leading coefficient. Use its intercepts to find the numbers. Check both conditions.",
+          "The other number is −3 − x. Set x(−3 − x) = −28. Graph y = x² + 3x − 28. Plot (−8, 12), (−7, 0), (−2, −30), (−1, −30), (4, 0) and (5, 12). Draw an upward parabola through them. The intercepts give −7 and 4. Their sum is −3 and their product is −28.",
+        ],
       ],
       749: [
-        "Solve 2x² + 3x = −9x − 18 by graphing. Write the equation with zero on one side. Make a table and draw the related parabola. Explain how the graph shows the number of distinct real solutions.",
-        "Combine terms to get 2x² + 12x + 18 = 0. Graph y = 2x² + 12x + 18 through (−5, 8), (−4, 2), (−3, 0), (−2, 2) and (−1, 8). The upward parabola touches the x-axis at its vertex. Its only distinct real solution is x = −3.",
+        [
+          "Solve x² + 8 = 6x − 1 by graphing. Put zero on one side and graph the other side using a table. Explain how many distinct real solutions the equation has.",
+          "Graph y = x² − 6x + 9. Plot (1, 4), (2, 1), (3, 0), (4, 1) and (5, 4). The upward parabola touches the x-axis at its vertex. Its only distinct real solution is x = 3.",
+        ],
+        [
+          "Graph a quadratic with zeros that solve −x² − 4x = 4. Show your table. Give all real solutions and explain the number of distinct solutions.",
+          "Subtract 4 and graph y = −x² − 4x − 4. Plot (−4, −4), (−3, −1), (−2, 0), (−1, −1) and (0, −4). The maximum is zero at x = −2. The parabola touches the axis there and lies below it elsewhere. Thus −2 is the only real solution.",
+        ],
+        [
+          "Solve 2x² + 3x = −9x − 18 by graphing. Write the equation with zero on one side. Make a table and draw the related parabola. Explain how the graph shows the number of distinct real solutions.",
+          "Combine terms to get 2x² + 12x + 18 = 0. Graph y = 2x² + 12x + 18 through (−5, 8), (−4, 2), (−3, 0), (−2, 2) and (−1, 8). The upward parabola touches the x-axis at its vertex. Its only distinct real solution is x = −3.",
+        ],
       ],
       750: [
-        "State i². Find the principal square roots of 147 and −147. Show the largest perfect square factor of 147. Check the nonreal result by squaring it.",
-        "Use i² = −1. Since 147 = 49 × 3, its largest square factor is 49. The principal roots are √147 = 7√3 and √(−147) = 7i√3. The check gives (7i√3)² = 49(−1)(3) = −147.",
+        [
+          "State i². Simplify the principal square roots of 72 and −72. Show the largest perfect square factor. Verify the nonreal root by squaring.",
+          "Use i² = −1. Write 72 = 36 × 2. Its largest square factor is 36. The principal roots are √72 = 6√2 and √(−72) = 6i√2. Check (6i√2)² = 36(−1)(2) = −72.",
+        ],
+        [
+          "Give the value of i². Find √180 and the principal value of √(−180) in simplest form. Show a square factor and check the second result.",
+          "Since i² = −1 and 180 = 36 × 5, the principal roots are 6√5 and 6i√5. Squaring the second gives 36i² × 5 = −180.",
+        ],
+        [
+          "State i². Find the principal square roots of 147 and −147. Show the largest perfect square factor of 147. Check the nonreal result by squaring it.",
+          "Use i² = −1. Since 147 = 49 × 3, its largest square factor is 49. The principal roots are √147 = 7√3 and √(−147) = 7i√3. The check gives (7i√3)² = 49(−1)(3) = −147.",
+        ],
+      ],
+      752: [
+        [
+          "Identify the first factoring method for each expression. Factor completely over the integers. Explain how you recognize each pattern. Use 6x² − 18x, x² − 49 and x² + 12x + 36.",
+          "The common factor is 6x, giving 6x(x − 3). The difference of squares gives (x − 7)(x + 7). The middle term is 2·x·6, so the perfect square is (x + 6)².",
+        ],
+        [
+          "Factor 3x³ − 75x and x² − 11x + 24 over the integers. Name each pattern. Explain whether the trinomial is a perfect square.",
+          "Remove 3x first. Then use a difference of squares to obtain 3x(x − 5)(x + 5). The numbers −3 and −8 have sum −11 and product 24. The trinomial is (x − 3)(x − 8). The factors differ, so it is not a perfect square.",
+        ],
+        [
+          "Factor 8x² − 24x + 18, 9x² − 16 and x² + x − 20 completely over the integers. Explain how the coefficients determine your method.",
+          "Remove 2 to get 2(4x² − 12x + 9). The middle term is −2·2x·3, so this is 2(2x − 3)². The difference of squares is (3x − 4)(3x + 4). The numbers 5 and −4 have product −20 and sum 1, giving (x + 5)(x − 4).",
+        ],
       ],
       763: [
-        "The kinetic energy of a 3 kg object is E(v) = 1.5v² joules for speed v in meters per second. Graph the power function first for all real inputs. Plot its values at −2, −1, 0, 1 and 2. Describe the symmetry and range. Mark the part that models speed.",
-        "Plot (−2, 6), (−1, 1.5), (0, 0), (1, 1.5) and (2, 6). Draw a smooth upward parabola. Opposite inputs give equal outputs, so the graph is symmetric about the vertical axis. The full domain is all real numbers. The minimum is 0 at v = 0. The range is E ≥ 0. Speed requires v ≥ 0. Mark the origin and the increasing right branch.",
+        [
+          "Graph f(x) = −2x³ at the integers from −2 to 2 and extend the curve. State the domain, range and direction of change. Explain its symmetry using opposite inputs.",
+          "Plot (−2, 16), (−1, 2), (0, 0), (1, −2) and (2, −16). Draw a smooth decreasing cubic that flattens at the origin. Since f(−x) = −f(x), the graph has symmetry about the origin. The domain and range are both all real numbers.",
+        ],
+        [
+          "Plot y = 0.5x⁴ for x = −2, −1, 0, 1 and 2. Draw the full curve. Give the domain, range and intervals of increase and decrease. Explain the symmetry.",
+          "Plot (−2, 8), (−1, 0.5), (0, 0), (1, 0.5) and (2, 8). The curve falls for x \u003c 0, flattens at (0, 0) and rises for x > 0. Opposite inputs give the same fourth power, so the y-axis is the axis of symmetry. The domain is all real numbers and the range is y ≥ 0.",
+        ],
+        [
+          "The kinetic energy of a 3 kg object is E(v) = 1.5v² joules for speed v in meters per second. Graph the power function first for all real inputs. Plot its values at −2, −1, 0, 1 and 2. Describe the symmetry and range. Mark the part that models speed.",
+          "Plot (−2, 6), (−1, 1.5), (0, 0), (1, 1.5) and (2, 6). Draw a smooth upward parabola. Opposite inputs give equal outputs, so the graph is symmetric about the vertical axis. The full domain is all real numbers. The minimum is 0 at v = 0. The range is E ≥ 0. Speed requires v ≥ 0. Mark the origin and the increasing right branch.",
+        ],
       ],
       764: [
-        "Graph f(x) = x³ − 3x + 1. Make a table for the integers from −3 to 3. Identify each relative turning point. Explain how the leading term determines the two end directions.",
-        "The outputs in order are −17, −1, 3, 1, −1, 3 and 19. Draw a smooth cubic through the points. It rises to a relative maximum at (−1, 3), falls to a relative minimum at (1, −1) and rises again. The leading term x³ has odd degree and a positive coefficient. The left end falls and the right end rises.",
+        [
+          "Graph p(x) = −x³ + 3x² + 1. Make a table at the integers from −1 to 3. Identify each relative maximum and minimum. Use the leading term to explain both ends.",
+          "The outputs are 5, 1, 3, 5 and 1. Draw a smooth cubic that falls to the relative minimum (0, 1), rises to the relative maximum (2, 5) and then falls. The leading term −x³ has odd degree and negative coefficient. The left end rises and the right end falls.",
+        ],
+        [
+          "Use the integers from −3 to 3 to make a table for q(x) = x³ − 12x − 1. Sketch the graph. Give the coordinates of the relative extrema. Explain the end behavior.",
+          "The outputs are 8, 15, 10, −1, −12, −17 and −10. Draw a smooth curve that rises to the relative maximum (−2, 15), falls to the relative minimum (2, −17) and rises again. The positive cubic term makes the left end fall and the right end rise.",
+        ],
+        [
+          "Graph f(x) = x³ − 3x + 1. Make a table for the integers from −3 to 3. Identify each relative turning point. Explain how the leading term determines the two end directions.",
+          "The outputs in order are −17, −1, 3, 1, −1, 3 and 19. Draw a smooth cubic through the points. It rises to a relative maximum at (−1, 3), falls to a relative minimum at (1, −1) and rises again. The leading term x³ has odd degree and a positive coefficient. The left end falls and the right end rises.",
+        ],
       ],
       765: [
-        "Graph y = x⁴ − 13x² + 22 first for −2 ≤ x ≤ 2, then for −4 ≤ x ≤ 4. Use −25 ≤ y ≤ 75 in both views. Use a table to bracket each real zero between consecutive integers. Estimate all zeros to the nearest hundredth from the graph. Which zeros did the first view miss?",
-        "At x = 0, 1, 2, 3 and 4 the outputs are 22, 10, −14, −14 and 70. Opposite inputs give equal outputs. Draw a symmetric curve with both ends rising. The signs change on (−4, −3), (−2, −1), (1, 2) and (3, 4). Zoom in at the crossings to read −3.32, −1.41, 1.41 and 3.32. The first view missed −3.32 and 3.32.",
+        [
+          "Graph y = x⁴ − 8x² + 15 first for −2 ≤ x ≤ 2 and then for −3 ≤ x ≤ 3. Use −3 ≤ y ≤ 26. Use integer inputs to bracket each real zero. Estimate each zero to the nearest hundredth. Which zeros did the first view omit?",
+          "At x = 0, 1, 2 and 3 the outputs are 15, 8, −1 and 24. Symmetry about the y-axis gives the other half of the graph. The signs change on (−3, −2), (−2, −1), (1, 2) and (2, 3). Zoom in to read −2.24, −1.73, 1.73 and 2.24. The narrow view omits the outer two.",
+        ],
+        [
+          "Graph y = x⁴ − 22x² + 85 using −3 ≤ x ≤ 3. Widen the interval to [−5, 5]. Use −45 ≤ y ≤ 170. Bracket every real zero between consecutive integers. Estimate each to the nearest hundredth and identify any missing from the first graph.",
+          "For x = 0 through 5 the outputs are 85, 64, 13, −32, −11 and 160. The graph is even. The crossings lie in (−5, −4), (−3, −2), (2, 3) and (4, 5). Zoom in to read −4.12, −2.24, 2.24 and 4.12. The first graph misses −4.12 and 4.12.",
+        ],
+        [
+          "Graph y = x⁴ − 13x² + 22 first for −2 ≤ x ≤ 2, then for −4 ≤ x ≤ 4. Use −25 ≤ y ≤ 75 in both views. Use a table to bracket each real zero between consecutive integers. Estimate all zeros to the nearest hundredth from the graph. Which zeros did the first view miss?",
+          "At x = 0, 1, 2, 3 and 4 the outputs are 22, 10, −14, −14 and 70. Opposite inputs give equal outputs. Draw a symmetric curve with both ends rising. The signs change on (−4, −3), (−2, −1), (1, 2) and (3, 4). Zoom in at the crossings to read −3.32, −1.41, 1.41 and 3.32. The first view missed −3.32 and 3.32.",
+        ],
       ],
       766: [
-        "Graph f(x) = −x³ + 3x + 4 on [−3, 3]. Use a table at integer inputs. Find the interior relative maximum and minimum. Compare these with both endpoints to find the absolute extrema.",
-        "The outputs from x = −3 through x = 3 are 22, 6, 2, 4, 6, 2 and −14. Draw a smooth cubic through the points. It falls to a relative minimum at (−1, 2), rises to a relative maximum at (1, 6) and falls again. The absolute maximum is 22 at −3. The absolute minimum is −14 at 3.",
+        [
+          "Graph f(x) = x³ − 3x² + 1 on [−2, 4]. Use a table at integer inputs. Locate the interior relative extrema. Compare their values with the endpoint values to find both absolute extrema.",
+          "The outputs are −19, −3, 1, −1, −3, 1 and 17. The curve rises to a relative maximum at (0, 1), falls to a relative minimum at (2, −3) and rises again. Since −19 \u003c −3 and 17 > 1, the absolute minimum is −19 at −2 and the absolute maximum is 17 at 4.",
+        ],
+        [
+          "Graph g(x) = −x³ + 12x + 2 on [−5, 3]. Tabulate the integer inputs. Identify the interior relative extrema. Determine the absolute extrema by comparing the turning points and the endpoints.",
+          "The outputs are 67, 18, −7, −14, −9, 2, 13, 18 and 11. The curve falls to the relative minimum (−2, −14), rises to the relative maximum (2, 18) and falls again. Compare −14 and 18 with 67 and 11. The absolute minimum is −14 at −2. The absolute maximum is 67 at −5.",
+        ],
+        [
+          "Graph f(x) = −x³ + 3x + 4 on [−3, 3]. Use a table at integer inputs. Find the interior relative maximum and minimum. Compare these with both endpoints to find the absolute extrema.",
+          "The outputs from x = −3 through x = 3 are 22, 6, 2, 4, 6, 2 and −14. Draw a smooth cubic through the points. It falls to a relative minimum at (−1, 2), rises to a relative maximum at (1, 6) and falls again. The absolute maximum is 22 at −3. The absolute minimum is −14 at 3.",
+        ],
       ],
       768: [
-        "Use synthetic division to divide 6x³ − x² + 5 by 2x + 1. Show the synthetic value, coefficient row, products and bottom row. Adjust the quotient for the original divisor. Give the remainder and check by multiplication.",
-        "Write 2x + 1 = 2(x + 1/2). Use −1/2 and coefficients 6, −1, 0, 5. Bring down 6. The products are −3, 2, −1. The bottom row is 6, −4, 2, 4. Divide the first three entries by 2. The quotient is 3x² − 2x + 1. The remainder stays 4. Check (2x + 1)(3x² − 2x + 1) + 4 = 6x³ − x² + 5.",
+        [
+          "Use synthetic division to divide x³ − 7x + 4 by x − 2. Show the divisor zero, coefficients, products and bottom row. State the quotient and remainder. Verify your result.",
+          "Use 2 with coefficients 1, 0, −7, 4. Bring down 1. The products are 2, 4, −6. The bottom row is 1, 2, −3, −2. The quotient is x² + 2x − 3 and the remainder is −2. Check (x − 2)(x² + 2x − 3) − 2 = x³ − 7x + 4.",
+        ],
+        [
+          "Divide 6x³ + 7x² − 4 by 3x − 1 using synthetic division. Show the input and all rows. Explain how you obtain the quotient and remainder for the given divisor. Check by multiplication.",
+          "Write 3x − 1 = 3(x − 1/3). Use 1/3 with coefficients 6, 7, 0, −4. The products are 2, 3, 1. The bottom row is 6, 9, 3, −3. Divide the first three entries by 3 to get 2x² + 3x + 1. The remainder stays −3. Check (3x − 1)(2x² + 3x + 1) − 3 = 6x³ + 7x² − 4.",
+        ],
+        [
+          "Use synthetic division to divide 6x³ − x² + 5 by 2x + 1. Show the synthetic value, coefficient row, products and bottom row. Adjust the quotient for the original divisor. Give the remainder and check by multiplication.",
+          "Write 2x + 1 = 2(x + 1/2). Use −1/2 and coefficients 6, −1, 0, 5. Bring down 6. The products are −3, 2, −1. The bottom row is 6, −4, 2, 4. Divide the first three entries by 2. The quotient is 3x² − 2x + 1. The remainder stays 4. Check (2x + 1)(3x² − 2x + 1) + 4 = 6x³ − x² + 5.",
+        ],
       ],
       769: [
-        "Use Pascal’s triangle and the Binomial Theorem to expand (2x − 3)⁴. Write the coefficient row and show how to obtain the x² term.",
-        "Start at row 0. Row 4 is 1, 4, 6, 4, 1. Pair descending powers of 2x with ascending powers of −3. The middle term is 6(2x)²(−3)² = 216x². The expansion is 16x⁴ − 96x³ + 216x² − 216x + 81.",
+        [
+          "Use Pascal’s triangle and the Binomial Theorem to expand (x − 2)⁵. Write the coefficient row and show how you obtain the x² term.",
+          "Count from row 0. Row 5 is 1, 5, 10, 10, 5, 1. Decrease the power of x as the power of −2 increases. The x² term is 10x²(−2)³ = −80x². The expansion is x⁵ − 10x⁴ + 40x³ − 80x² + 80x − 32.",
+        ],
+        [
+          "Expand (3t + 1)⁴ by the Binomial Theorem. Show the row of Pascal’s triangle and the calculation for the t³ term.",
+          "Row 4 is 1, 4, 6, 4, 1 when the top is row 0. Pair descending powers of 3t with ascending powers of 1. The t³ term is 4(3t)³(1) = 108t³. The expansion is 81t⁴ + 108t³ + 54t² + 12t + 1.",
+        ],
+        [
+          "Use Pascal’s triangle and the Binomial Theorem to expand (2x − 3)⁴. Write the coefficient row and show how to obtain the x² term.",
+          "Start at row 0. Row 4 is 1, 4, 6, 4, 1. Pair descending powers of 2x with ascending powers of −3. The middle term is 6(2x)²(−3)² = 216x². The expansion is 16x⁴ − 96x³ + 216x² − 216x + 81.",
+        ],
       ],
       770: [
-        "Solve x³ + 2 = 5x by graphing both sides on the same axes. Use −3 ≤ x ≤ 3 and −15 ≤ y ≤ 15. Mark every intersection. Report the solutions to the nearest hundredth. Write a related polynomial whose zeros would check the result.",
-        "Draw the cubic y = x³ + 2 and the line y = 5x. The curves meet near (−2.41, −12.07), (0.41, 2.07) and (2, 10). Read the horizontal coordinates to get x ≈ −2.41, 0.41 and 2.00. The graph of y = x³ − 5x + 2 crosses the x-axis at those inputs.",
+        [
+          "Solve x³ = 6x + 4 by graphing both sides. Use −3 ≤ x ≤ 3 and −25 ≤ y ≤ 25. Label each intersection. Give the solutions to the nearest hundredth. Write one polynomial whose zeros give the same solutions.",
+          "Plot y = x³ and y = 6x + 4. The intersections are approximately (−2, −8), (−0.73, −0.39) and (2.73, 20.39). Read x ≈ −2.00, −0.73 and 2.73. Subtract the line from the cubic to get x³ − 6x − 4.",
+        ],
+        [
+          "Graph both sides of x³ − 3 = 4x on the same axes. Use −3 ≤ x ≤ 3 and −12 ≤ y ≤ 12. Zoom in if necessary. Label each intersection and give the solutions to the nearest hundredth. Write the corresponding equation with zero on one side.",
+          "Plot y = x³ − 3 and y = 4x. The graphs meet near (−1.30, −5.21), (−1, −4) and (2.30, 9.21). The solutions are x ≈ −1.30, −1.00 and 2.30. The equivalent equation is x³ − 4x − 3 = 0.",
+        ],
+        [
+          "Solve x³ + 2 = 5x by graphing both sides on the same axes. Use −3 ≤ x ≤ 3 and −15 ≤ y ≤ 15. Mark every intersection. Report the solutions to the nearest hundredth. Write a related polynomial whose zeros would check the result.",
+          "Draw the cubic y = x³ + 2 and the line y = 5x. The curves meet near (−2.41, −12.07), (0.41, 2.07) and (2, 10). Read the horizontal coordinates to get x ≈ −2.41, 0.41 and 2.00. The graph of y = x³ − 5x + 2 crosses the x-axis at those inputs.",
+        ],
       ],
       773: [
-        "Prove (3n − 2)(3n + 2) = 9n² − 4 for every real n by expanding. Use the identity to calculate 49 × 53. Explain why checking two numerical examples alone cannot prove the identity.",
-        "Expand to get 9n² + 6n − 6n − 4. The middle terms cancel for every real n. For n = 17 the factors are 51 − 2 and 51 + 2. Their product is 51² − 4 = 2601 − 4 = 2597. Two examples test only two inputs. The expansion covers all inputs.",
+        [
+          "Prove (2n − 3)(2n + 3) = 4n² − 9 for all real n. Use the identity to calculate 37 × 43. Why would checking the product alone be insufficient?",
+          "Multiply to get 4n² + 6n − 6n − 9 = 4n² − 9. The middle terms cancel for every real n. For n = 20 the product is 40² − 9 = 1591. This calculation alone tests only one input.",
+        ],
+        [
+          "Prove n(n + 2) + 1 = (n + 1)² for every real n. Use the identity to calculate 99 × 101. Explain why the proof applies to more than this example.",
+          "Expanding either side gives n² + 2n + 1. The distributive law applies to every real n. Set n = 99 and subtract 1 to find 99 × 101 = 100² − 1 = 9999.",
+        ],
+        [
+          "Prove (3n − 2)(3n + 2) = 9n² − 4 for every real n by expanding. Use the identity to calculate 49 × 53. Explain why checking two numerical examples alone cannot prove the identity.",
+          "Expand to get 9n² + 6n − 6n − 4. The middle terms cancel for every real n. For n = 17 the factors are 51 − 2 and 51 + 2. Their product is 51² − 4 = 2601 − 4 = 2597. Two examples test only two inputs. The expansion covers all inputs.",
+        ],
       ],
       775: [
-        "Use the Factor Theorem and synthetic division to decide whether x + 4 is a factor of P(x) = x³ + 3x² − 6x − 8. State the test input and remainder. If it is a factor, factor P completely.",
-        "The zero of x + 4 is −4. Use coefficients 1, 3, −6, −8. The synthetic products are −4, 4, 8. The bottom row is 1, −1, −2, 0. The remainder is P(−4) = 0, so x + 4 is a factor. The quotient x² − x − 2 factors as (x − 2)(x + 1). Thus P(x) = (x + 4)(x − 2)(x + 1).",
+        [
+          "Use the Factor Theorem and synthetic division to test x − 2 as a factor of P(x) = x³ + 2x² − 13x + 10. Give the test input and remainder. If the test succeeds, factor P completely.",
+          "Use 2 and coefficients 1, 2, −13, 10. The products are 2, 8, −10. The bottom row is 1, 4, −5, 0. The remainder P(2) is zero, so x − 2 is a factor. Factor x² + 4x − 5 to get P(x) = (x − 2)(x + 5)(x − 1).",
+        ],
+        [
+          "Is x + 3 a factor of Q(x) = x³ + 4x² − x − 13? Use synthetic division. State the test input, quotient and remainder. Explain your decision using the Factor Theorem.",
+          "The divisor is zero at −3. Use coefficients 1, 4, −1, −13. The products are −3, −3, 12. The bottom row is 1, 1, −4, −1. The quotient is x² + x − 4. The remainder Q(−3) = −1 is nonzero, so x + 3 is not a factor.",
+        ],
+        [
+          "Use the Factor Theorem and synthetic division to decide whether x + 4 is a factor of P(x) = x³ + 3x² − 6x − 8. State the test input and remainder. If it is a factor, factor P completely.",
+          "The zero of x + 4 is −4. Use coefficients 1, 3, −6, −8. The synthetic products are −4, 4, 8. The bottom row is 1, −1, −2, 0. The remainder is P(−4) = 0, so x + 4 is a factor. The quotient x² − x − 2 factors as (x − 2)(x + 1). Thus P(x) = (x + 4)(x − 2)(x + 1).",
+        ],
       ],
       777: [
-        "Let P(x) = (x + 3)²(x − 4)(x² + 9)². Use the Fundamental Theorem of Algebra to predict the total number of roots. List each root with its multiplicity. Count the distinct roots. Count the real and nonreal roots with multiplicity.",
-        "The degree is 2 + 1 + 4 = 7. The theorem gives seven complex roots with multiplicity. The real roots are −3 twice and 4 once. Since x² + 9 = (x − 3i)(x + 3i), the nonreal roots are 3i twice and −3i twice. There are four distinct roots. With multiplicity, three roots are real and four are nonreal.",
+        [
+          "Let P(x) = (x − 2)³(x² + 4)(x + 1). Use the Fundamental Theorem of Algebra to count the roots with multiplicity. List the roots and their multiplicities. Count the distinct roots and give the real and nonreal totals with multiplicity.",
+          "The degree is 3 + 2 + 1 = 6. The theorem gives six complex roots with multiplicity. The real roots are 2 three times and −1 once. Solving x² = −4 gives 2i and −2i once each. There are four distinct roots. Counting repetitions gives four real and two nonreal roots.",
+        ],
+        [
+          "Consider Q(x) = x²(x² + 1)³. Predict the total root count from the Fundamental Theorem of Algebra. Give every root with its multiplicity. How many distinct roots are there? Count real and nonreal roots with multiplicity.",
+          "The degree is 2 + 2 × 3 = 8. The theorem gives eight roots with multiplicity. The root 0 occurs twice. Factor x² + 1 as (x − i)(x + i). Each of i and −i occurs three times. There are three distinct roots. Two roots are real and six are nonreal with multiplicity.",
+        ],
+        [
+          "Let P(x) = (x + 3)²(x − 4)(x² + 9)². Use the Fundamental Theorem of Algebra to predict the total number of roots. List each root with its multiplicity. Count the distinct roots. Count the real and nonreal roots with multiplicity.",
+          "The degree is 2 + 1 + 4 = 7. The theorem gives seven complex roots with multiplicity. The real roots are −3 twice and 4 once. Since x² + 9 = (x − 3i)(x + 3i), the nonreal roots are 3i twice and −3i twice. There are four distinct roots. With multiplicity, three roots are real and four are nonreal.",
+        ],
       ],
       778: [
-        "Find all zeros of f(x) = x³ − 3x² + 4. Show the factorization. Sketch the graph. Label both intercepts on the x-axis and the intercept on the y-axis. Explain where the graph crosses or touches the x-axis. Show both ends.",
-        "Since f(−1) = 0, divide by x + 1 to get x² − 4x + 4. Thus f(x) = (x + 1)(x − 2)². The simple zero at −1 gives a crossing. The double zero at 2 gives a touch without a sign change. Draw a smooth curve from the lower left through (−1, 0). Turn down at (0, 4), touch (2, 0) and rise to the upper right. The leading term x³ determines the two ends.",
+        [
+          "Find all zeros of f(x) = x³ − 3x − 2 by factoring. Use the zeros to sketch the graph. Label both axes and all intercepts. Explain where the graph crosses or touches the x-axis and show the end behavior.",
+          "Since f(2) = 0, divide by x − 2 to get x² + 2x + 1. Thus f(x) = (x − 2)(x + 1)². Draw a smooth curve rising from the lower left. It touches at (−1, 0) because the zero is double. It falls through (0, −2) to (1, −4), then crosses at the simple zero (2, 0) and rises to the right.",
+        ],
+        [
+          "Factor g(x) = −x³ − 3x² + 4. Find the zeros and their multiplicities. Sketch the curve, label all intercepts and explain the behavior at each zero and at both ends.",
+          "Since g(1) = 0, divide by x − 1 to get −x² − 4x − 4. Thus g(x) = −(x − 1)(x + 2)². The leading term −x³ makes the left end rise and the right end fall. Draw the curve down to the double zero (−2, 0), where it touches and turns up. Turn down at (0, 4) and cross at the simple zero (1, 0).",
+        ],
+        [
+          "Find all zeros of f(x) = x³ − 3x² + 4. Show the factorization. Sketch the graph. Label both intercepts on the x-axis and the intercept on the y-axis. Explain where the graph crosses or touches the x-axis. Show both ends.",
+          "Since f(−1) = 0, divide by x + 1 to get x² − 4x + 4. Thus f(x) = (x + 1)(x − 2)². The simple zero at −1 gives a crossing. The double zero at 2 gives a touch without a sign change. Draw a smooth curve from the lower left through (−1, 0). Turn down at (0, 4), touch (2, 0) and rise to the upper right. The leading term x³ determines the two ends.",
+        ],
       ],
       781: [
-        "Find the inverse relation of y = (x − 3)² − 5. Reverse two points to show whether the inverse is a function. Then restrict the original function to x ≤ 3. Find its inverse function and state both domains.",
-        "Swap x and y to get x = (y − 3)² − 5. Solving gives y = 3 ± √(x + 5). The points (1, −1) and (5, −1) become (−1, 1) and (−1, 5). One input has two outputs, so the full inverse is not a function. The restricted original has domain (−∞, 3]. Use the minus sign to keep inverse outputs at or below 3. The inverse function is y = 3 − √(x + 5) with domain [−5, ∞).",
+        [
+          "Find the inverse relation of y = (x + 2)² + 3. Reverse two points to show whether the inverse is a function. Restrict the original domain to x ≥ −2. Give the inverse function and its domain.",
+          "Exchange the variables to get x = (y + 2)² + 3. Then y = −2 ± √(x − 3). The points (−3, 4) and (−1, 4) become (4, −3) and (4, −1). Two outputs at 4 rule out a function. The restriction requires inverse outputs at least −2. Use y = −2 + √(x − 3) for x ≥ 3.",
+        ],
+        [
+          "Find the inverse relation of y = 7 − (x − 1)². Use two reversed pairs to decide whether it is a function. Now restrict the original domain to x ≤ 1. Give the inverse function and its domain.",
+          "Swap variables to get x = 7 − (y − 1)². Then y = 1 ± √(7 − x). The original points (−1, 3) and (3, 3) give (3, −1) and (3, 3). The full inverse has two outputs at 3. For the restriction, choose the branch with outputs at most 1. It is y = 1 − √(7 − x) for x ≤ 7.",
+        ],
+        [
+          "Find the inverse relation of y = (x − 3)² − 5. Reverse two points to show whether the inverse is a function. Then restrict the original function to x ≤ 3. Find its inverse function and state both domains.",
+          "Swap x and y to get x = (y − 3)² − 5. Solving gives y = 3 ± √(x + 5). The points (1, −1) and (5, −1) become (−1, 1) and (−1, 5). One input has two outputs, so the full inverse is not a function. The restricted original has domain (−∞, 3]. Use the minus sign to keep inverse outputs at or below 3. The inverse function is y = 3 − √(x + 5) with domain [−5, ∞).",
+        ],
       ],
       785: [
-        "Graph f(x) = 4 − 2∛(x + 1). Plot the points for x = −9, −2, −1, 0 and 7. Label the center. Explain why the first input is allowed. State the domain, range and direction of change.",
-        "The radicands are −8, −1, 0, 1 and 8. The first cube root is −2 because (−2)³ = −8. Plot (−9, 8), (−2, 6), (−1, 4), (0, 2) and (7, 0). Draw a decreasing cube root curve through them. It is steepest at the center (−1, 4). The factor −2 reverses the direction of change. The domain and range are both all real numbers.",
+        [
+          "Graph f(x) = 2∛(x − 3) − 1 for inputs −5, 2, 3, 4 and 11. Extend the curve and label the center. Explain why −5 is allowed. State the domain, range and direction of change.",
+          "The radicands are −8, −1, 0, 1 and 8. Since (−2)³ = −8, the first cube root is −2. Plot (−5, −5), (2, −3), (3, −1), (4, 1) and (11, 3). Draw an increasing cube root curve with center (3, −1). The domain and range are both all real numbers.",
+        ],
+        [
+          "Plot y = 2 − 3∛(x + 4) for x = −12, −5, −4, −3 and 4. Draw the full curve. Identify the center and direction of change. Explain why the first point exists. Give the domain and range.",
+          "The cube roots are −2, −1, 0, 1 and 2. For x = −12 the radicand is −8 and (−2)³ = −8. Plot (−12, 8), (−5, 5), (−4, 2), (−3, −1) and (4, −4). The factor −3 gives a decreasing curve with center (−4, 2). The domain and range are all real numbers.",
+        ],
+        [
+          "Graph f(x) = 4 − 2∛(x + 1). Plot the points for x = −9, −2, −1, 0 and 7. Label the center. Explain why the first input is allowed. State the domain, range and direction of change.",
+          "The radicands are −8, −1, 0, 1 and 8. The first cube root is −2 because (−2)³ = −8. Plot (−9, 8), (−2, 6), (−1, 4), (0, 2) and (7, 0). Draw a decreasing cube root curve through them. It is steepest at the center (−1, 4). The factor −2 reverses the direction of change. The domain and range are both all real numbers.",
+        ],
       ],
       787: [
-        "For t > 0, simplify √(27t) / √(8t³). Then simplify 14 / (5 + √11). Rationalize both denominators. Show each multiplier and explain why it works.",
-        "The first quotient is 3√(3t) / (2t√(2t)) = 3√3 / (2t√2) because t > 0. Multiply by √2 / √2 to get 3√6 / (4t). The two factors of √2 give 2. For the second quotient, multiply by (5 − √11) / (5 − √11). The denominator becomes 25 − 11 = 14. Cancel the factor 14 to get 5 − √11.",
+        [
+          "Simplify √18 / √5 and 7 / (4 − √2). Show how to remove each radical from the denominator. Explain why each multiplier preserves the value.",
+          "Since √18 = 3√2, multiply the first quotient by √5 / √5. This gives 3√10 / 5. Multiply the second quotient by (4 + √2) / (4 + √2). The denominator becomes 16 − 2 = 14. The result is (4 + √2) / 2. Each multiplier equals 1.",
+        ],
+        [
+          "For x > 0, simplify √(32x³) / √(3x). Then simplify 6 / (√13 + √7). Give exact answers with rational denominators. Show the factors you use.",
+          "Cancel √x in the first quotient. Since x > 0, √(32x²) = 4x√2. Multiply 4x√2 / √3 by √3 / √3 to get 4x√6 / 3. Multiply the second quotient by (√13 − √7) / (√13 − √7). The denominator is 13 − 7 = 6. The result is √13 − √7.",
+        ],
+        [
+          "For t > 0, simplify √(27t) / √(8t³). Then simplify 14 / (5 + √11). Rationalize both denominators. Show each multiplier and explain why it works.",
+          "The first quotient is 3√(3t) / (2t√(2t)) = 3√3 / (2t√2) because t > 0. Multiply by √2 / √2 to get 3√6 / (4t). The two factors of √2 give 2. For the second quotient, multiply by (5 − √11) / (5 − √11). The denominator becomes 25 − 11 = 14. Cancel the factor 14 to get 5 − √11.",
+        ],
       ],
       788: [
-        "Solve √(2x + 3) = x over the real numbers. Find both candidates from the squared equation. Test each in the original equation. Identify any extraneous solution and explain why it fails.",
-        "Squaring gives 2x + 3 = x². Factor x² − 2x − 3 = (x − 3)(x + 1). At 3 the equation gives √9 = 3. At −1 it gives √1 = −1, which is false. Squaring removed the sign requirement on x. The root −1 is extraneous. The solution set is {3}.",
+        [
+          "Solve √(x + 5) = x − 1 over the real numbers. Test every candidate in the original equation. Explain any rejection.",
+          "Squaring gives x + 5 = x² − 2x + 1. Factor to get (x − 4)(x + 1) = 0. At x = 4, both sides equal 3. At x = −1, the left side is 2 and the right side is −2. The principal square root cannot be negative. Reject −1 as extraneous. Only x = 4 works.",
+        ],
+        [
+          "Find all real solutions of 2 + √(3x + 4) = x. Show the equation after squaring. Identify any extraneous result by substitution.",
+          "Isolate the radical to get √(3x + 4) = x − 2. Squaring gives 3x + 4 = x² − 4x + 4, so x(x − 7) = 0. At x = 0 the left side is 4 and the right side is 0. Squaring removed the requirement x − 2 ≥ 0. Reject 0. At x = 7, the left side is 2 + 5 = 7. The solution is x = 7.",
+        ],
+        [
+          "Solve √(2x + 3) = x over the real numbers. Find both candidates from the squared equation. Test each in the original equation. Identify any extraneous solution and explain why it fails.",
+          "Squaring gives 2x + 3 = x². Factor x² − 2x − 3 = (x − 3)(x + 1). At 3 the equation gives √9 = 3. At −1 it gives √1 = −1, which is false. Squaring removed the sign requirement on x. The root −1 is extraneous. The solution set is {3}.",
+        ],
       ],
       789: [
-        "Solve √(x + 11) = √(3x + 1) by graphing a system. Write the two rules. Mark the starting point of each curve and their intersection. Read the solution from the graph and verify it exactly.",
-        "Graph y = √(x + 11) from (−11, 0) through (−2, 3) and (5, 4). Graph y = √(3x + 1) from (−1/3, 0) through (1, 2) and (5, 4). Draw both curves increasing and bending down. The intersection is (5, 4), so the solution is x = 5. Both sides give √16 = 4. Equal square roots require x + 11 = 3x + 1, which has only this solution.",
+        [
+          "Solve √(x + 2) = 4 − x by graphing a system. Write both rules. Plot at least three points on each graph. Mark every intersection and verify each solution.",
+          "Graph y = √(x + 2) from (−2, 0) through (−1, 1) and (2, 2). Draw the line y = 4 − x through (0, 4), (2, 2) and (4, 0). The curve increases and the line decreases, so they meet only at (2, 2). The solution is x = 2. Check that √4 = 4 − 2.",
+        ],
+        [
+          "Use the graphs of two functions to solve ∛(x − 2) = −x. Write both equations and plot enough points to show the shape of each graph. Label each intersection. Check the solution in the original equation.",
+          "Draw the increasing cube root graph y = ∛(x − 2) through (−6, −2), (1, −1), (2, 0), (3, 1) and (10, 2). Draw y = −x through (0, 0) and (1, −1). The decreasing line meets the increasing curve only at (1, −1). Read the input x = 1. Both sides equal −1.",
+        ],
+        [
+          "Solve √(x + 11) = √(3x + 1) by graphing a system. Write the two rules. Mark the starting point of each curve and their intersection. Read the solution from the graph and verify it exactly.",
+          "Graph y = √(x + 11) from (−11, 0) through (−2, 3) and (5, 4). Graph y = √(3x + 1) from (−1/3, 0) through (1, 2) and (5, 4). Draw both curves increasing and bending down. The intersection is (5, 4), so the solution is x = 5. Both sides give √16 = 4. Equal square roots require x + 11 = 3x + 1, which has only this solution.",
+        ],
       ],
       790: [
-        "A 17 m ladder rests against a vertical wall on level ground. Its top is 15 m above the ground. Let d be the horizontal distance in meters from the wall to the foot of the ladder. Write a radical equation for the height. Graph both sides, solve and explain which distance is possible.",
-        "The right triangle gives √(289 − d²) = 15. Plot h = √(289 − d²) as the upper half of a circle of radius 17 centered at (0, 0). Draw h = 15. Squaring gives d² = 289 − 225 = 64. The intersections are (−8, 15) and (8, 15). Both satisfy the equation. Distance requires 0 ≤ d ≤ 17, so only 8 m is possible. The height checks because √(289 − 64) = 15.",
+        [
+          "A rectangular screen has a height of 24 cm and a diagonal of 40 cm. Let w be its width in centimeters. Write a radical equation for the diagonal. Solve it and explain which width is possible.",
+          "The Pythagorean theorem gives √(w² + 24²) = 40. Squaring gives w² = 1600 − 576 = 1024. Both −32 and 32 give a diagonal of 40 cm. Width must be positive, so the screen is 32 cm wide.",
+        ],
+        [
+          "A taut cable of length 26 m runs from the top of a vertical pole to an anchor on level ground. The anchor is 10 m from the base. Let h be the pole height in meters. Write a radical equation that gives the horizontal distance in terms of h. Solve for h and check the physical limits.",
+          "The pole and ground form a right angle. The horizontal distance gives √(26² − h²) = 10. Squaring gives h² = 676 − 100 = 576. The algebraic values are ±24. The height must satisfy 0 \u003c h \u003c 26. Thus h = 24 m. Check that √(676 − 576) = 10.",
+        ],
+        [
+          "A 17 m ladder rests against a vertical wall on level ground. Its top is 15 m above the ground. Let d be the horizontal distance in meters from the wall to the foot of the ladder. Write a radical equation for the height. Graph both sides, solve and explain which distance is possible.",
+          "The right triangle gives √(289 − d²) = 15. Plot h = √(289 − d²) as the upper half of a circle of radius 17 centered at (0, 0). Draw h = 15. Squaring gives d² = 289 − 225 = 64. The intersections are (−8, 15) and (8, 15). Both satisfy the equation. Distance requires 0 ≤ d ≤ 17, so only 8 m is possible. The height checks because √(289 − 64) = 15.",
+        ],
       ],
       791: [
-        "Solve √(4n − 3) + 2 = 9 by isolating the square root and squaring. Check the result. Then decide whether √(4n − 3) + 2 = 1 has a real solution. Explain your decision before squaring.",
-        "Subtract 2 to get √(4n − 3) = 7. Squaring gives 4n − 3 = 49, so n = 13. Check that √(52 − 3) + 2 = 7 + 2 = 9. In the second equation, subtraction gives √(4n − 3) = −1. A real principal square root cannot be negative. The second equation has no real solution.",
+        [
+          "Solve 3√(2x + 1) − 4 = 11 by isolating the radical and squaring. Check your answer. Would a right side of −7 give a real solution? Explain.",
+          "Add 4 and divide by 3 to get √(2x + 1) = 5. Then 2x + 1 = 25, so x = 12. Check that 3√25 − 4 = 11. With −7 on the right, the isolated square root would equal −1. No real solution exists in that case.",
+        ],
+        [
+          "For each value b = 13 and b = 1, solve 9 − 2√(5x − 1) = b over the real numbers. Isolate the radical before deciding whether to square. Check each solution.",
+          "The isolated radical is √(5x − 1) = (9 − b)/2. For b = 13 the right side is −2, so no real solution exists. For b = 1 it is 4. Squaring gives 5x − 1 = 16, so x = 17/5. Check that 9 − 2√16 = 1.",
+        ],
+        [
+          "Solve √(4n − 3) + 2 = 9 by isolating the square root and squaring. Check the result. Then decide whether √(4n − 3) + 2 = 1 has a real solution. Explain your decision before squaring.",
+          "Subtract 2 to get √(4n − 3) = 7. Squaring gives 4n − 3 = 49, so n = 13. Check that √(52 − 3) + 2 = 7 + 2 = 9. In the second equation, subtraction gives √(4n − 3) = −1. A real principal square root cannot be negative. The second equation has no real solution.",
+        ],
       ],
       792: [
-        "Graph f(x) = 2·3ˣ − 4. Make a table from x = −2 through x = 2 in steps of 1. Plot all five points. Label the y-intercept and horizontal asymptote. Use two consecutive values to verify the growth factor. State the domain, range and both end behaviors.",
-        "Plot (−2, −34/9), (−1, −10/3), (0, −2), (1, 2) and (2, 14). Draw a smooth increasing curve through them. The y-intercept is (0, −2). Draw the asymptote y = −4. The heights above this line at 0 and 1 are 2 and 6, so the growth factor is 6/2 = 3. The domain is all real numbers. The range is y > −4. As x → −∞, f(x) approaches −4 from above. As x → ∞, f(x) → ∞.",
+        [
+          "Graph y = 3·2ˣ + 1 for real x. Plot five points from x = −2 through x = 2. Identify the y-intercept, asymptote, range and growth factor. Explain how the graph behaves in both directions.",
+          "Plot (−2, 7/4), (−1, 5/2), (0, 4), (1, 7) and (2, 13). Draw a smooth increasing curve. The y-intercept is (0, 4). The height above the asymptote y = 1 doubles each step, from 3 at x = 0 to 6 at x = 1. The range is y > 1. The graph approaches 1 from above to the left and rises without bound to the right.",
+        ],
+        [
+          "Sketch g(x) = 4^(x − 1) − 2. Plot the points for x = −1, 0, 1, 2 and 3. Label the y-intercept and horizontal asymptote. State the domain and range. Show how two points establish the growth factor.",
+          "Draw a smooth increasing curve through (−1, −31/16), (0, −7/4), (1, −1), (2, 2) and (3, 14). The y-intercept is (0, −7/4). The curve approaches y = −2 from above on the left. At 1 and 2 the heights above that line are 1 and 4. Their ratio is 4. The domain is all real numbers. The range is y > −2.",
+        ],
+        [
+          "Graph f(x) = 2·3ˣ − 4. Make a table from x = −2 through x = 2 in steps of 1. Plot all five points. Label the y-intercept and horizontal asymptote. Use two consecutive values to verify the growth factor. State the domain, range and both end behaviors.",
+          "Plot (−2, −34/9), (−1, −10/3), (0, −2), (1, 2) and (2, 14). Draw a smooth increasing curve through them. The y-intercept is (0, −2). Draw the asymptote y = −4. The heights above this line at 0 and 1 are 2 and 6, so the growth factor is 6/2 = 3. The domain is all real numbers. The range is y > −4. As x → −∞, f(x) approaches −4 from above. As x → ∞, f(x) → ∞.",
+        ],
       ],
       793: [
-        "Graph g(x) = 6(1/3)ˣ + 1. Make a table for x = −2, −1, 0, 1 and 2. Plot the points and label the y-intercept and horizontal asymptote. Explain why this model shows decay. State the domain, range and both end behaviors.",
-        "Plot (−2, 55), (−1, 19), (0, 7), (1, 3) and (2, 5/3). Draw a smooth decreasing curve. The y-intercept is (0, 7) and the asymptote is y = 1. Each unit increase in x multiplies the height above 1 by 1/3. This factor is between 0 and 1. The domain is all real numbers and the range is y > 1. As x → −∞, g(x) → ∞. As x → ∞, g(x) approaches 1 from above.",
+        [
+          "Sketch y = 4(1/2)ˣ − 3. Plot five points for integer inputs from −2 through 2. Label the y-intercept and horizontal asymptote. State the domain and range. Explain the decay.",
+          "Plot (−2, 13), (−1, 5), (0, 1), (1, −1) and (2, −2). Draw a smooth decreasing curve with y-intercept (0, 1). The height above the asymptote y = −3 halves at each step. The graph grows without bound to the left and approaches −3 from above to the right. The domain is all real numbers. The range is y > −3.",
+        ],
+        [
+          "Graph f(x) = 9(1/3)^(x + 1) + 2. Mark the values at x = −2, −1, 0, 1 and 2. Explain how the table shows decay. Label the y-intercept and asymptote. State the domain, range and end behavior.",
+          "Draw a smooth decreasing curve through (−2, 29), (−1, 11), (0, 5), (1, 3) and (2, 7/3). The y-intercept is (0, 5). Each step multiplies the height above y = 2 by 1/3. The domain is all real numbers and the range is y > 2. The curve rises without bound to the left and approaches the asymptote y = 2 from above to the right.",
+        ],
+        [
+          "Graph g(x) = 6(1/3)ˣ + 1. Make a table for x = −2, −1, 0, 1 and 2. Plot the points and label the y-intercept and horizontal asymptote. Explain why this model shows decay. State the domain, range and both end behaviors.",
+          "Plot (−2, 55), (−1, 19), (0, 7), (1, 3) and (2, 5/3). Draw a smooth decreasing curve. The y-intercept is (0, 7) and the asymptote is y = 1. Each unit increase in x multiplies the height above 1 by 1/3. This factor is between 0 and 1. The domain is all real numbers and the range is y > 1. As x → −∞, g(x) → ∞. As x → ∞, g(x) approaches 1 from above.",
+        ],
       ],
       794: [
-        "Solve 27^(2x − 1) = 9^(x + 3) and 16ˣ = 1/8. Use the smallest whole-number base greater than 1 that works for each pair. Show the exponent equations and check each result.",
-        "Use base 3 in the first equation. The exponents must satisfy 3(2x − 1) = 2(x + 3). Thus 6x − 3 = 2x + 6 and x = 9/4. Substitution gives 27^(7/2) = 9^(21/4) because both equal 3^(21/2). Use base 2 in the second equation. Then 2^(4x) = 2^(−3), so x = −3/4. Substitution gives 16^(−3/4) = 1/8.",
+        [
+          "Solve each equation separately. Use 8^(x + 1) = 4^(2x − 1) and 9ˣ = 1/27. Express both sides of each equation with the same base. Check both answers.",
+          "With base 2, equate the exponents to get 3(x + 1) = 2(2x − 1). Thus x = 5. Both sides then equal 2¹⁸. With base 3, the second equation gives 2x = −3. Thus x = −3/2. Check that 9^(−3/2) = 1/27.",
+        ],
+        [
+          "Solve each equation separately. Use 25^(2t − 1) = 125^(t − 2) and (1/4)ᵗ = 32. Show the exponent equations. Verify both values.",
+          "Rewrite 25 and 125 as powers of 5. The exponents give 4t − 2 = 3t − 6, so t = −4. Both sides are 5^(−18). Rewrite 1/4 as 2⁻² and 32 as 2⁵. Then −2t = 5 gives t = −5/2. Substitution gives 2⁵ = 32.",
+        ],
+        [
+          "Solve 27^(2x − 1) = 9^(x + 3) and 16ˣ = 1/8. Use the smallest whole-number base greater than 1 that works for each pair. Show the exponent equations and check each result.",
+          "Use base 3 in the first equation. The exponents must satisfy 3(2x − 1) = 2(x + 3). Thus 6x − 3 = 2x + 6 and x = 9/4. Substitution gives 27^(7/2) = 9^(21/4) because both equal 3^(21/2). Use base 2 in the second equation. Then 2^(4x) = 2^(−3), so x = −3/4. Substitution gives 16^(−3/4) = 1/8.",
+        ],
       ],
       795: [
-        "Solve (1/3)^(2x − 1) ≥ 27^(x − 2) using base 1/3 on both sides. Explain the direction of the exponent comparison. Test the boundary and one value on each side. Give the answer as an inequality and an interval.",
-        "Since 27 = (1/3)^(−3), the right exponent is −3(x − 2). Powers of 1/3 decrease as the exponent increases. Thus 2x − 1 ≤ −3x + 6, so 5x ≤ 7. At x = 7/5 both exponents are 9/5. At x = 1 the comparison 1/3 ≥ 1/27 is true. At x = 2 the comparison 1/27 ≥ 1 is false. The solution is x ≤ 7/5, or (−∞, 7/5].",
+        [
+          "Solve 4^(x − 1) > 8^(2 − x). Explain the direction of the comparison. Check the boundary and a value on each side. Write the solution as an interval.",
+          "Use base 2. Its powers increase, so 2x − 2 > 6 − 3x. This gives x > 8/5. At 8/5 both exponents equal 6/5. Exclude equality. At 1 the comparison 1 > 8 fails. At 2 the comparison 4 > 1 holds. The solution is (8/5, ∞).",
+        ],
+        [
+          "Solve (1/2)^(3x + 1) ≤ (1/4)^(x + 2) by comparing exponents with base 1/2. Explain the direction. Test the boundary and one value on each side. Give the interval.",
+          "Powers of 1/2 decrease as the exponent increases. Thus 3x + 1 ≥ 2x + 4, so x ≥ 3. At 3 both exponents with base 1/2 are 10. At 2 the comparison 1/128 ≤ 1/256 fails. At 4 the comparison 1/8192 ≤ 1/4096 holds. The solution is [3, ∞).",
+        ],
+        [
+          "Solve (1/3)^(2x − 1) ≥ 27^(x − 2) using base 1/3 on both sides. Explain the direction of the exponent comparison. Test the boundary and one value on each side. Give the answer as an inequality and an interval.",
+          "Since 27 = (1/3)^(−3), the right exponent is −3(x − 2). Powers of 1/3 decrease as the exponent increases. Thus 2x − 1 ≤ −3x + 6, so 5x ≤ 7. At x = 7/5 both exponents are 9/5. At x = 1 the comparison 1/3 ≥ 1/27 is true. At x = 2 the comparison 1/27 ≥ 1 is false. The solution is x ≤ 7/5, or (−∞, 7/5].",
+        ],
       ],
       797: [
-        "A real geometric sequence has first term −7 and fifth term −112. Find every possible common ratio. Generate the three terms between them for each ratio. Give a recurrence and the sixth term for each sequence.",
-        "The fifth term gives −7r⁴ = −112, so r⁴ = 16. The real ratios are 2 and −2. Start each sequence at −7. For n ≥ 2, use aₙ = 2aₙ₋₁ to obtain −7, −14, −28, −56, −112, −224. Use aₙ = −2aₙ₋₁ to obtain −7, 14, −28, 56, −112, 224. The sixth terms are −224 and 224, respectively.",
+        [
+          "A real geometric sequence starts at 81. Its fourth term is −3. Find the common ratio. Generate terms 2 through 6. Write a recurrence.",
+          "Three multiplications give 81r³ = −3. Thus r³ = −1/27, so r = −1/3. Start with a₁ = 81. For n ≥ 2 use aₙ = (−1/3)aₙ₋₁. Terms 2 through 6 are −27, 9, −3, 1 and −1/3.",
+        ],
+        [
+          "The second term of a real geometric sequence is 6. The fourth term is 54. Find all possible ratios. For each, generate the first five terms and write a rule for term n, starting at n = 1.",
+          "From the second to the fourth term, 6r² = 54. Thus r = 3 or r = −3. Divide 6 by each ratio to find the first term. For r = 3 the terms are 2, 6, 18, 54, 162 and aₙ = 2·3^(n − 1). For r = −3 they are −2, 6, −18, 54, −162 and aₙ = −2(−3)^(n − 1).",
+        ],
+        [
+          "A real geometric sequence has first term −7 and fifth term −112. Find every possible common ratio. Generate the three terms between them for each ratio. Give a recurrence and the sixth term for each sequence.",
+          "The fifth term gives −7r⁴ = −112, so r⁴ = 16. The real ratios are 2 and −2. Start each sequence at −7. For n ≥ 2, use aₙ = 2aₙ₋₁ to obtain −7, −14, −28, −56, −112, −224. Use aₙ = −2aₙ₋₁ to obtain −7, 14, −28, 56, −112, 224. The sixth terms are −224 and 224, respectively.",
+        ],
       ],
       798: [
-        "Find the sum of 3(−2)^(k − 1) for integers k from 2 through 6. Identify the first term, ratio and number of terms. Show how subtracting the ratio times the sum gives the result. Then find the sum for the same indices if the ratio changes to 1 and the term at k = 2 stays the same.",
-        "At k = 2 the first term is −6. The ratio is −2 and there are 6 − 2 + 1 = 5 terms. Write S = −6 + 12 − 24 + 48 − 96. Then −2S = 12 − 24 + 48 − 96 + 192. Subtract to cancel the four shared terms. This gives 3S = −6 − 192 = −198, so S = −66. For ratio 1 all five terms equal −6. The sum is 5(−6) = −30.",
+        [
+          "Find the sum of 48(1/2)ᵏ for integers k from 1 through 5. Identify the first term, ratio and term count. Show how multiplying and subtracting cancels terms. What would the sum be with the same first term and count but ratio 1?",
+          "The first term is 24. The ratio is 1/2. There are five terms. Write S = 24 + 12 + 6 + 3 + 3/2. Then S/2 = 12 + 6 + 3 + 3/2 + 3/4. Subtract to get S/2 = 24 − 3/4, so S = 93/2. For ratio 1 all five terms equal 24. The sum is 120.",
+        ],
+        [
+          "A geometric series begins 5 − 15 + 45 − 135 + ⋯. Find the sum of the first six terms. Identify the ratio and show which terms cancel when you subtract the scaled sum. Compare with six terms of value 5.",
+          "The ratio is −3. Write S = 5 − 15 + 45 − 135 + 405 − 1215. Then −3S = −15 + 45 − 135 + 405 − 1215 + 3645. Subtract to cancel the five terms from −15 to −1215. Thus 4S = 5 − 3645 and S = −910. With ratio 1 the sum would be 6·5 = 30.",
+        ],
+        [
+          "Find the sum of 3(−2)^(k − 1) for integers k from 2 through 6. Identify the first term, ratio and number of terms. Show how subtracting the ratio times the sum gives the result. Then find the sum for the same indices if the ratio changes to 1 and the term at k = 2 stays the same.",
+          "At k = 2 the first term is −6. The ratio is −2 and there are 6 − 2 + 1 = 5 terms. Write S = −6 + 12 − 24 + 48 − 96. Then −2S = 12 − 24 + 48 − 96 + 192. Subtract to cancel the four shared terms. This gives 3S = −6 − 192 = −198, so S = −66. For ratio 1 all five terms equal −6. The sum is 5(−6) = −30.",
+        ],
       ],
       802: [
-        "Solve log₇(x − 2) + log₇(x + 4) = log₇(4x + 7). State the domain. Use a logarithm law and equality of logarithms to find the candidates. Check every original argument for each candidate.",
-        "All three arguments must be positive, so x > 2. The product law gives log₇((x − 2)(x + 4)) = log₇(4x + 7). Equal logarithms with base 7 have equal arguments. Thus x² − 2x − 15 = (x − 5)(x + 3) = 0. At x = −3 the arguments are −5, 1 and −5. Reject −3. At x = 5 they are 3, 9 and 27. Since 3·9 = 27, the solution is x = 5.",
+        [
+          "Solve log₃(x − 1) + log₃(x + 2) = log₃(10). State the real domain, show how you combine the logarithms and check all candidates.",
+          "The original arguments require x > 1. The product law and equality of logarithms give (x − 1)(x + 2) = 10. Then (x + 4)(x − 3) = 0. At −4 the arguments −5 and −2 are invalid. At 3 the arguments 2 and 5 have product 10. The only solution is x = 3.",
+        ],
+        [
+          "Solve log₅(x + 4) − log₅(x − 2) = log₅(x). State the domain. Use a logarithm law and check each candidate against the original arguments.",
+          "All three arguments must be positive, so x > 2. The quotient law gives (x + 4)/(x − 2) = x. Thus x² − 3x − 4 = (x − 4)(x + 1) = 0. At −1 the arguments are 3, −3 and −1. Reject −1. At 4 they are 8, 2 and 4. Since 8/2 = 4, the solution is x = 4.",
+        ],
+        [
+          "Solve log₇(x − 2) + log₇(x + 4) = log₇(4x + 7). State the domain. Use a logarithm law and equality of logarithms to find the candidates. Check every original argument for each candidate.",
+          "All three arguments must be positive, so x > 2. The product law gives log₇((x − 2)(x + 4)) = log₇(4x + 7). Equal logarithms with base 7 have equal arguments. Thus x² − 2x − 15 = (x − 5)(x + 3) = 0. At x = −3 the arguments are −5, 1 and −5. Reject −3. At x = 5 they are 3, 9 and 27. Since 3·9 = 27, the solution is x = 5.",
+        ],
       ],
       804: [
-        "Solve 4^(2x − 1) = 29 with common logarithms. Show the power rule. Give the exact value of x and round it to four decimal places.",
-        "Take the base-ten logarithm of each side. The power rule gives (2x − 1) log 4 = log 29. Divide by log 4. Then 2x − 1 = (log 29)/(log 4). Thus x = [1 + (log 29)/(log 4)]/2 ≈ 1.7145.",
+        [
+          "Use common logarithms to solve 5^(3x − 2) = 17. Show the power rule. Give an exact answer and a value rounded to four decimal places.",
+          "Take base-ten logarithms. The power rule gives (3x − 2) log 5 = log 17. Divide by log 5 and add 2. Then x = [2 + (log 17)/(log 5)]/3 ≈ 1.2535.",
+        ],
+        [
+          "Solve 2·3^(4 − 2t) = 26 with base-ten logarithms. Show how you isolate the exponent. Give the exact answer and round it to four decimal places.",
+          "Divide by 2 to obtain 3^(4 − 2t) = 13. Taking common logarithms gives (4 − 2t) log 3 = log 13. Thus 4 − 2t = (log 13)/(log 3), so t = [4 − (log 13)/(log 3)]/2 ≈ 0.8326.",
+        ],
+        [
+          "Solve 4^(2x − 1) = 29 with common logarithms. Show the power rule. Give the exact value of x and round it to four decimal places.",
+          "Take the base-ten logarithm of each side. The power rule gives (2x − 1) log 4 = log 29. Divide by log 4. Then 2x − 1 = (log 29)/(log 4). Thus x = [1 + (log 29)/(log 4)]/2 ≈ 1.7145.",
+        ],
       ],
       806: [
-        "Write 3 ln 6 + ln 2 − 2 ln 3 as one natural logarithm. Show each log law. Then simplify ln(e⁻⁴) + e^(ln 9) without a calculator.",
-        "The power rule gives ln 216 + ln 2 − ln 9. The product rule gives ln 432 − ln 9. The quotient rule gives ln(432/9) = ln 48. Natural logarithms and powers of e are inverse operations. The second expression is −4 + 9 = 5.",
+        [
+          "Combine 2 ln 5 + ln 8 − ln 10 into one natural logarithm. Then evaluate ln(e⁷) − e^(ln 3) exactly. Name the laws you use.",
+          "The power rule gives ln 25 + ln 8 − ln 10. The product and quotient rules give ln(25·8/10) = ln 20. The inverse identities give ln(e⁷) = 7 and e^(ln 3) = 3. The difference is 4.",
+        ],
+        [
+          "For u > 0, express ln(12u³) − 2 ln u − ln 4 as one natural logarithm. Then simplify e^(ln 5 + ln 2) + ln(1/e²) exactly. Show the rules you use.",
+          "The power rule changes 2 ln u to ln(u²). The quotient rule gives ln(12u³/(4u²)) = ln(3u). The product rule gives ln 5 + ln 2 = ln 10. By the inverse identities, e^(ln 10) = 10 and ln(e⁻²) = −2. The sum is 8.",
+        ],
+        [
+          "Write 3 ln 6 + ln 2 − 2 ln 3 as one natural logarithm. Show each log law. Then simplify ln(e⁻⁴) + e^(ln 9) without a calculator.",
+          "The power rule gives ln 216 + ln 2 − ln 9. The product rule gives ln 432 − ln 9. The quotient rule gives ln(432/9) = ln 48. Natural logarithms and powers of e are inverse operations. The second expression is −4 + 9 = 5.",
+        ],
       ],
       807: [
-        "A collection grows according to N(t) = 80e^(0.19t), where t is time in years. Use natural logarithms to find when N(t) = 210. Give the exact time and round it to four decimal places.",
-        "Divide 80e^(0.19t) = 210 by 80. Then e^(0.19t) = 21/8. Take the natural logarithm of each side to get 0.19t = ln(21/8). Divide by 0.19. The time is ln(21/8)/0.19 ≈ 5.0794 years.",
+        [
+          "A crystal has mass M(t) = 40e^(0.14t) grams at time t ≥ 0 hours. Use natural logarithms to find when the mass reaches 140 grams. Give the exact time and round it to four decimal places.",
+          "Divide 40e^(0.14t) = 140 by 40. This gives e^(0.14t) = 7/2. Taking natural logarithms gives 0.14t = ln(7/2). The time is ln(7/2)/0.14 ≈ 8.9483 hours.",
+        ],
+        [
+          "A sensor reads T(t) = 20 + 80e^(−0.25t) degrees Celsius at time t ≥ 0 minutes. Use natural logarithms to find when the reading is 50 degrees Celsius. Give the exact time and round it to four decimal places.",
+          "Subtract 20 and divide by 80. The equation becomes e^(−0.25t) = 3/8. Take natural logarithms to obtain −0.25t = ln(3/8). The time is −4 ln(3/8) ≈ 3.9233 minutes. The logarithm is negative, so the time is positive.",
+        ],
+        [
+          "A collection grows according to N(t) = 80e^(0.19t), where t is time in years. Use natural logarithms to find when N(t) = 210. Give the exact time and round it to four decimal places.",
+          "Divide 80e^(0.19t) = 210 by 80. Then e^(0.19t) = 21/8. Take the natural logarithm of each side to get 0.19t = ln(21/8). Divide by 0.19. The time is ln(21/8)/0.19 ≈ 5.0794 years.",
+        ],
       ],
       808: [
-        "Two digital archives grow continuously. Archive A holds 120 gigabytes on day 0 and 180 on day 5. Use A(t) = 120e^(kt), where t is measured in days from day 0. Archive B holds B(t) = 240e^(0.03t) gigabytes. Find k and write the model for A. When does A reach 405 gigabytes? Solve A(t) > B(t) for real t ≥ 0. Give the first whole day when A is larger.",
-        "Divide 180 = 120e^(5k) by 120. Thus k = ln(1.5)/5 ≈ 0.081093 per day and A(t) = 120(1.5)^(t/5). Since 405/120 = 1.5³, A reaches 405 gigabytes on day 15. Divide A(t) > B(t) by 120e^(0.03t). This gives e^((k − 0.03)t) > 2. Since k − 0.03 is positive, t > ln 2/(k − 0.03). The archives are equal at about 13.5664 days. Exclude that instant. Day 14 is the first whole day when A is larger.",
+        [
+          "A patch of algae covers 30 m² at day 0 and 60 m² at day 4. Its area grows exponentially. Write A(t) = A₀e^(kt) for real t ≥ 0 in days. When does the area reach 120 m²? A second patch has area B(t) = 45e^(0.04t) m². Solve A(t) > B(t) exactly. Give the first whole day when A is larger.",
+          "From 60/30 = e^(4k), obtain k = (ln 2)/4 per day. The model is A(t) = 30e^(t ln 2/4). The area doubles twice to reach 120 m² at day 8. Divide both sides of the inequality by 30e^(0.04t). Then e^((k − 0.04)t) > 1.5. Since k > 0.04, the solution is t > ln(1.5)/(k − 0.04). Equality occurs at about 3.0421 days. Exclude that instant. Day 4 is the first whole day.",
+        ],
+        [
+          "A data file grows exponentially from 200 megabytes (MB) at hour 0 to 250 MB at hour 3. Write its size F(t) as F₀e^(kt) for real t ≥ 0 in hours. When does it reach 312.5 MB? Another file has size G(t) = 280e^(0.025t) MB. Solve F(t) ≥ G(t) exactly. Give the first whole hour that satisfies the inequality.",
+          "Divide 250 by 200 to get e^(3k) = 1.25. Thus k = ln(1.25)/3 per hour and F(t) = 200e^(t ln(1.25)/3). Two intervals of 3 hours give 200(1.25)² = 312.5 MB at hour 6. Division by 200e^(0.025t) gives e^((k − 0.025)t) ≥ 1.4. Since k > 0.025, the solution is t ≥ ln(1.4)/(k − 0.025). Include equality at about 6.8138 hours. The first whole hour is 7.",
+        ],
+        [
+          "Two digital archives grow continuously. Archive A holds 120 gigabytes on day 0 and 180 on day 5. Use A(t) = 120e^(kt), where t is measured in days from day 0. Archive B holds B(t) = 240e^(0.03t) gigabytes. Find k and write the model for A. When does A reach 405 gigabytes? Solve A(t) > B(t) for real t ≥ 0. Give the first whole day when A is larger.",
+          "Divide 180 = 120e^(5k) by 120. Thus k = ln(1.5)/5 ≈ 0.081093 per day and A(t) = 120(1.5)^(t/5). Since 405/120 = 1.5³, A reaches 405 gigabytes on day 15. Divide A(t) > B(t) by 120e^(0.03t). This gives e^((k − 0.03)t) > 2. Since k − 0.03 is positive, t > ln 2/(k − 0.03). The archives are equal at about 13.5664 days. Exclude that instant. Day 14 is the first whole day when A is larger.",
+        ],
       ],
       809: [
-        "A dye fades continuously at a constant percentage rate. A test starts with 640 milligrams of dye. After one hour, 88% remains. Write the amount D(t) after t hours in the form D(t) = 640e^(kt). Find the amount after two hours. When will 256 milligrams remain? Round the time to two decimal places.",
-        "The fraction retained each hour is 0.88. Thus e^k = 0.88 and k = ln(0.88) ≈ −0.127833 per hour. The model is D(t) = 640e^(t ln(0.88)). After two hours, 640(0.88)² = 495.616 milligrams remain. Solve (0.88)^t = 256/640 = 0.4. The time is ln(0.4)/ln(0.88) ≈ 7.17 hours.",
+        [
+          "A solution contains 500 mg of dye. The dye loses 20% of its remaining mass each hour. Assume continuous exponential decay. Write D(t) = D₀e^(kt) for real t ≥ 0 in hours. Find the mass after 3 hours. When does the dye mass reach 200 mg? Round the time to two decimal places.",
+          "The hourly fraction retained is 1 − 0.20 = 0.80. Thus e^k = 0.8 and D(t) = 500e^(t ln(0.8)). After 3 hours, 500(0.8)³ = 256 mg remain. Divide by 500 and take natural logarithms. The time is ln(0.4)/ln(0.8) ≈ 4.11 hours.",
+        ],
+        [
+          "A tracer decays exponentially from 90 mg to 45 mg in 6 hours. Write M(t) = M₀e^(kt) for real t ≥ 0 in hours. How much remains after 12 hours? When does the mass reach 27 mg? Round that time to two decimal places.",
+          "Since e^(6k) = 45/90 = 1/2, the continuous rate is k = ln(1/2)/6 per hour. Thus M(t) = 90e^(t ln(1/2)/6). After 12 hours the mass is 90(1/2)² = 22.5 mg. For 27 mg, solve e^(kt) = 0.3. The time is 6 ln(0.3)/ln(0.5) ≈ 10.42 hours.",
+        ],
+        [
+          "A dye fades continuously at a constant percentage rate. A test starts with 640 milligrams of dye. After one hour, 88% remains. Write the amount D(t) after t hours in the form D(t) = 640e^(kt). Find the amount after two hours. When will 256 milligrams remain? Round the time to two decimal places.",
+          "The fraction retained each hour is 0.88. Thus e^k = 0.88 and k = ln(0.88) ≈ −0.127833 per hour. The model is D(t) = 640e^(t ln(0.88)). After two hours, 640(0.88)² = 495.616 milligrams remain. Solve (0.88)^t = 256/640 = 0.4. The time is ln(0.4)/ln(0.88) ≈ 7.17 hours.",
+        ],
       ],
       815: [
-        "A transformed graph of y = 1/x has asymptotes x = −3 and y = 4. It passes through (−1, 1). Write the rule as y = a/(x − h) + k. Describe the transformations. Sketch both branches with two points on each. Give the domain and range.",
-        "The asymptotes give h = −3 and k = 4. Substitute (−1, 1) to get 1 = a/2 + 4, so a = −6. The rule is y = −6/(x + 3) + 4. Reflect the parent graph across the x-axis. Stretch it vertically by 6. Shift it left 3 and up 4. Draw both asymptotes. Plot (−6, 6) and (−5, 7) above y = 4 on the left. Plot (−1, 1) and (0, 2) below y = 4 on the right. Draw each branch toward both asymptotes. The domain excludes −3 and the range excludes 4.",
+        [
+          "A transformation of y = 1/x has asymptotes x = 2 and y = −1. Its graph contains (4, 1). Find the rule in the form y = a/(x − h) + k. Describe the transformations. Sketch both branches with two points on each. State the domain and range.",
+          "The asymptotes give h = 2 and k = −1. Substitution gives 1 = a/2 − 1, so a = 4. The rule is y = 4/(x − 2) − 1. Stretch vertically by 4. Move right 2 and down 1. Plot (0, −3) and (1, −5) on the left and (3, 3) and (4, 1) on the right. Draw the left branch below y = −1 and the right branch above it. Each branch approaches both asymptotes. The domain excludes 2 and the range excludes −1.",
+        ],
+        [
+          "A graph of y = a/(x − h) + k has vertical asymptote x = −4 and horizontal asymptote y = −2. It passes through (−5, 1). Determine its equation and the transformations of y = 1/x. Sketch the asymptotes and both branches. Label two points per branch. State the domain and range.",
+          "Set h = −4 and k = −2. The point gives 1 = a/(−1) − 2, so a = −3. The rule is y = −3/(x + 4) − 2. Reflect across the x-axis and stretch vertically by 3. Move left 4 and down 2. Plot (−7, −1) and (−5, 1) on the left above y = −2. Plot (−3, −5) and (−1, −3) on the right below y = −2. Draw both branches toward the asymptotes. The domain excludes −4 and the range excludes −2.",
+        ],
+        [
+          "A transformed graph of y = 1/x has asymptotes x = −3 and y = 4. It passes through (−1, 1). Write the rule as y = a/(x − h) + k. Describe the transformations. Sketch both branches with two points on each. Give the domain and range.",
+          "The asymptotes give h = −3 and k = 4. Substitute (−1, 1) to get 1 = a/2 + 4, so a = −6. The rule is y = −6/(x + 3) + 4. Reflect the parent graph across the x-axis. Stretch it vertically by 6. Shift it left 3 and up 4. Draw both asymptotes. Plot (−6, 6) and (−5, 7) above y = 4 on the left. Plot (−1, 1) and (0, 2) below y = 4 on the right. Draw each branch toward both asymptotes. The domain excludes −3 and the range excludes 4.",
+        ],
       ],
       816: [
-        "Graph f(x) = [(x − 2)(2x + 2)]/[(x − 2)(x − 3)]. Identify all excluded inputs, holes, intercepts and asymptotes. Show how the end behavior gives the horizontal asymptote. State the range.",
-        "The original denominator excludes 2 and 3. Cancel x − 2 to get f(x) = 2 + 8/(x − 3) for the allowed inputs. Mark an open circle at (2, −6). The vertical asymptote is x = 3. As x tends to either infinity, 8/(x − 3) tends to 0. The horizontal asymptote is y = 2. The intercepts are (−1, 0) and (0, −2/3). Draw the left branch below y = 2 through both intercepts and (1, −2). Leave the hole open. Draw the right branch above y = 2 through (4, 10) and (7, 4). The range excludes 2 and −6 because only the excluded input 2 would give −6.",
+        [
+          "Sketch f(x) = [(x + 1)(3x − 6)]/[(x + 1)(x + 2)]. State the domain and range. Mark all holes, intercepts and asymptotes. Explain the end behavior.",
+          "Exclude −1 and −2 before canceling x + 1. For the remaining inputs, f(x) = 3 − 12/(x + 2). Mark the hole at (−1, −9) and the vertical asymptote x = −2. The fraction tends to 0 at both ends, so y = 3 is the horizontal asymptote. Draw the left branch above it through (−5, 7) and (−4, 9). Draw the right branch below it through the intercepts (0, −3) and (2, 0). The range excludes 3 and −9. Only the excluded input −1 would give −9.",
+        ],
+        [
+          "Graph g(x) = [(x − 5)(4 − x)]/[(x − 2)(x − 5)]. Give the domain and range. Label each intercept and each break. Explain how the graph approaches its asymptotes.",
+          "Exclude 2 and 5. Cancel x − 5 to get g(x) = −1 + 2/(x − 2). Mark an open circle at (5, −1/3). At x = 2, the left branch falls to −∞ and the right branch rises to +∞ as each approaches the line. At the far left, the graph approaches y = −1 from below. At the far right, it approaches from above. Plot (0, −2) and (1, −3) on the left and (3, 1) and (4, 0) on the right. The intercepts are (0, −2) and (4, 0). The range excludes −1 and −1/3. Only x = 5 would give −1/3.",
+        ],
+        [
+          "Graph f(x) = [(x − 2)(2x + 2)]/[(x − 2)(x − 3)]. Identify all excluded inputs, holes, intercepts and asymptotes. Show how the end behavior gives the horizontal asymptote. State the range.",
+          "The original denominator excludes 2 and 3. Cancel x − 2 to get f(x) = 2 + 8/(x − 3) for the allowed inputs. Mark an open circle at (2, −6). The vertical asymptote is x = 3. As x tends to either infinity, 8/(x − 3) tends to 0. The horizontal asymptote is y = 2. The intercepts are (−1, 0) and (0, −2/3). Draw the left branch below y = 2 through both intercepts and (1, −2). Leave the hole open. Draw the right branch above y = 2 through (4, 10) and (7, 4). The range excludes 2 and −6 because only the excluded input 2 would give −6.",
+        ],
       ],
       817: [
-        "Use long division to find the oblique asymptote of f(x) = (x² + 3x − 4)/(x + 2). Give the quotient and remainder. Find the vertical asymptote and both types of intercept. Graph both branches. Explain which branch lies above the oblique asymptote.",
-        "Subtract x(x + 2) to leave x − 4. Subtract 1(x + 2) to leave −6. Thus f(x) = x + 1 − 6/(x + 2). The quotient is x + 1 and the remainder is −6. Draw y = x + 1 and x = −2 as asymptotes. Factor the numerator as (x + 4)(x − 1). The x-intercepts are (−4, 0) and (1, 0). The y-intercept is (0, −2). On the left of −2 the remainder term is positive. Draw that branch above the line through (−4, 0) and (−3, 4). Draw the right branch below the line through (−1, −6), (0, −2) and (1, 0). Both branches approach the line as |x| increases.",
+        [
+          "Use long division to graph y = (x² + x − 2)/(x − 2). Give the domain, quotient, remainder, intercepts and asymptotes. Explain where each branch lies relative to the sloping line.",
+          "Exclude 2. Subtract x(x − 2) to get 3x − 2. Subtract 3(x − 2) to get 4. The quotient is x + 3 and the remainder is 4. Draw x = 2 and y = x + 3. The difference 4/(x − 2) tends to 0 at both ends. Factor the numerator as (x + 2)(x − 1). Draw the left branch through (−2, 0), (0, 1) and (1, 0). Keep it below y = x + 3. Draw the right branch through (3, 10), (4, 9) and (6, 10) above this line.",
+        ],
+        [
+          "Graph f(x) = (2x² − 5x − 3)/(x − 1). Show the division. Mark both asymptotes and all intercepts. Give the domain and use the remainder term to justify the position of each branch.",
+          "The domain excludes 1. Subtract 2x(x − 1) to leave −3x − 3. Subtract −3(x − 1) to leave −6. Thus f(x) = 2x − 3 − 6/(x − 1). Draw the vertical line x = 1 and the oblique line y = 2x − 3. The last term approaches 0 as |x| increases. It is positive on the left and negative on the right. Factor the numerator as (2x + 1)(x − 3). Plot (−1/2, 0) and (0, 3) on the left branch above y = 2x − 3. Plot (2, −5) and (3, 0) on the right branch below it.",
+        ],
+        [
+          "Use long division to find the oblique asymptote of f(x) = (x² + 3x − 4)/(x + 2). Give the quotient and remainder. Find the vertical asymptote and both types of intercept. Graph both branches. Explain which branch lies above the oblique asymptote.",
+          "Subtract x(x + 2) to leave x − 4. Subtract 1(x + 2) to leave −6. Thus f(x) = x + 1 − 6/(x + 2). The quotient is x + 1 and the remainder is −6. Draw y = x + 1 and x = −2 as asymptotes. Factor the numerator as (x + 4)(x − 1). The x-intercepts are (−4, 0) and (1, 0). The y-intercept is (0, −2). On the left of −2 the remainder term is positive. Draw that branch above the line through (−4, 0) and (−3, 4). Draw the right branch below the line through (−1, −6), (0, −2) and (1, 0). Both branches approach the line as |x| increases.",
+        ],
       ],
       823: [
-        "Solve (x − 1)/(x + 2) ≤ 1/(x − 2) with a sign chart. State the excluded inputs, the zeros and the sign on every open interval. Give the solution in interval notation.",
-        "Exclude −2 and 2. Subtract the right side to get [(x − 1)(x − 2) − (x + 2)]/[(x + 2)(x − 2)] = x(x − 4)/[(x + 2)(x − 2)]. The zeros are 0 and 4. Use the ordered boundaries −2, 0, 2 and 4. Testing −3, −1, 1, 3 and 5 gives signs +, −, +, −, + from left to right. Include the zeros and exclude the poles. The solution is (−2, 0] ∪ (2, 4].",
+        [
+          "Solve [(x + 3)(x − 1)]/(x − 4) ≥ 0. Show the sign on each open interval. Explain which endpoints you include. Give the solution in interval notation.",
+          "The zeros are −3 and 1. The denominator excludes 4. Test −4, 0, 2 and 5 in the four intervals from left to right. The signs are −, +, −, +. Include both zeros because equality is allowed. Exclude 4 because the quotient is undefined. The solution is [−3, 1] ∪ (4, ∞).",
+        ],
+        [
+          "Solve (x + 1)/(x − 3) \u003c −3/(x + 2). Identify the excluded inputs and zeros of the difference. Show how the signs determine the solution in interval notation.",
+          "Exclude −2 and 3. Add 3/(x + 2) to the left side and compare the result with 0. The numerator is (x + 1)(x + 2) + 3(x − 3) = (x + 7)(x − 1). The denominator is (x − 3)(x + 2). The zeros are −7 and 1. Test −8, −4, 0, 2 and 4 to get +, −, +, −, +. Use only negative intervals. Exclude all four endpoints. The solution is (−7, −2) ∪ (1, 3).",
+        ],
+        [
+          "Solve (x − 1)/(x + 2) ≤ 1/(x − 2) with a sign chart. State the excluded inputs, the zeros and the sign on every open interval. Give the solution in interval notation.",
+          "Exclude −2 and 2. Subtract the right side to get [(x − 1)(x − 2) − (x + 2)]/[(x + 2)(x − 2)] = x(x − 4)/[(x + 2)(x − 2)]. The zeros are 0 and 4. Use the ordered boundaries −2, 0, 2 and 4. Testing −3, −1, 1, 3 and 5 gives signs +, −, +, −, + from left to right. Include the zeros and exclude the poles. The solution is (−2, 0] ∪ (2, 4].",
+        ],
       ],
       826: [
-        "A library studies how visitors find books. In study A, staff ask a random sample of visitors how long the search took. In study B, staff time searches without changing the signs or asking questions. In study C, staff randomly assign visitors to use one of two signs and time their searches. Classify each as a sample survey, an observational study without a survey, or an experiment. Explain the role of treatment assignment.",
-        "A is a sample survey because visitors report their search times. It is also observational because staff assign no treatment. B is an observational study without a survey. Staff observe normal searches directly. C is an experiment because staff assign the sign that each visitor uses. Random selection in A chooses whom to ask. Random assignment in C determines the treatment.",
+        [
+          "A school studies lunch waste. In A, staff weigh leftovers from meals students choose. In B, staff randomly assign consenting students to large or small trays and weigh the leftovers. In C, staff ask a random sample of students how much food they usually leave. Identify the sample survey, the experiment and the observational study without a survey. Explain each choice.",
+          "A is an observational study without a survey. Staff measure waste without assigning meals or trays. B is an experiment because staff assign the tray size. C is a sample survey because selected students report their own waste. It is also observational. Random selection determines whom to ask. It does not assign a treatment.",
+        ],
+        [
+          "A music school studies practice. In A, teachers randomly assign volunteers to two practice routines and compare recital scores. In B, they ask a random sample of students which routine they prefer. In C, they compare past scores of students who chose different routines. Classify each study. Explain which study is a sample survey and which studies are observational.",
+          "A is an experiment. Teachers assign the routine that each volunteer follows. B is a sample survey. It is observational because teachers ask about preferences without assigning a routine. C is an observational study without a survey. Teachers use records of choices the students made. Only A assigns a treatment.",
+        ],
+        [
+          "A library studies how visitors find books. In study A, staff ask a random sample of visitors how long the search took. In study B, staff time searches without changing the signs or asking questions. In study C, staff randomly assign visitors to use one of two signs and time their searches. Classify each as a sample survey, an observational study without a survey, or an experiment. Explain the role of treatment assignment.",
+          "A is a sample survey because visitors report their search times. It is also observational because staff assign no treatment. B is an observational study without a survey. Staff observe normal searches directly. C is an experiment because staff assign the sign that each visitor uses. Random selection in A chooses whom to ask. Random assignment in C determines the treatment.",
+        ],
       ],
       827: [
-        "Researchers randomly select 240 households from all households in one town. Every selected household responds. The households that chose to use a water meter display used 12% less water on average than those without a display. A report claims that installing a display will cut water use by 12% in every town. Evaluate the population claim and the causal claim. Give one possible confounding factor and a way to test cause and effect.",
-        "The random sample supports an estimate of the association for households in the sampled town. It does not represent all towns. The households chose whether to use a display. Households that already conserve water may be more likely to choose one. The 12% difference cannot establish a causal effect. Randomly assign comparable households to receive a display or no display. Compare changes in water use over the same period.",
+        [
+          "Researchers randomly select 180 students from one school. All respond. Students who choose to attend a homework club average 6 points more on a common test than other students. A newsletter says the club raises every district student's score by 6 points. Evaluate the claim. Identify a possible confounding factor and propose a test of cause and effect.",
+          "Random selection supports an estimate of the association at this school. The sample does not represent the entire district. A group mean difference cannot predict each student's gain. Students chose whether to attend. Prior motivation could affect attendance and scores. Randomly assign consenting students to attend the club or to follow their usual routine. Compare changes in scores on the same tests.",
+        ],
+        [
+          "A coach recruits 60 volunteers from one running team. She randomly assigns them to two warmups. All follow their instructions and run the same course under the same conditions. Group A averages 4 seconds less than group B. A report says warmup A makes all high school runners faster. Evaluate the causal claim, the population claim and the role of chance.",
+          "Random assignment supports a test of whether the warmup caused a difference for the volunteers. A 4 second difference alone does not rule out chance. Compare it with differences from repeatedly shuffling the group labels while keeping group sizes fixed. An unusually large difference supports a causal effect for these volunteers. They do not represent all high school runners. An average effect need not apply to each runner.",
+        ],
+        [
+          "Researchers randomly select 240 households from all households in one town. Every selected household responds. The households that chose to use a water meter display used 12% less water on average than those without a display. A report claims that installing a display will cut water use by 12% in every town. Evaluate the population claim and the causal claim. Give one possible confounding factor and a way to test cause and effect.",
+          "The random sample supports an estimate of the association for households in the sampled town. It does not represent all towns. The households chose whether to use a display. Households that already conserve water may be more likely to choose one. The 12% difference cannot establish a causal effect. Randomly assign comparable households to receive a display or no display. Compare changes in water use over the same period.",
+        ],
       ],
       841: [
-        "The terminal side of angle θ meets the unit circle at (−7/25, 24/25). Find sin θ, cos θ and tan θ. Then find all six trigonometric function values at 5π/3. Explain why tangent is undefined at π/2.",
-        "Read cosine from x and sine from y. Thus sin θ = 24/25, cos θ = −7/25 and tan θ = −24/7. The angle 5π/3 has reference angle π/3 in quadrant IV. Its point is (1/2, −√3/2). Thus sin = −√3/2, cos = 1/2 and tan = −√3. The reciprocal values are csc = −2√3/3, sec = 2 and cot = −√3/3. At π/2, cos = 0. The quotient sin/cos is undefined.",
+        [
+          "The terminal ray of θ meets the unit circle at (5/13, −12/13). Find sin θ, cos θ and tan θ. Give all six exact trigonometric values at 135°. Explain whether tan 270° exists.",
+          "Read sine from y and cosine from x. Then sin θ = −12/13, cos θ = 5/13 and tan θ = −12/5. The reference angle for 135° is 45°. In quadrant II the point is (−√2/2, √2/2). Thus sin = √2/2, cos = −√2/2 and tan = −1. The reciprocals give csc = √2, sec = −√2 and cot = −1. At 270° the point is (0, −1). The quotient y/x is undefined.",
+        ],
+        [
+          "A unit circle point (−8/17, −15/17) lies on the terminal ray of θ. Give sin θ, cos θ and tan θ. Find all six exact trigonometric values at 7π/6 radians. Is tangent defined at 3π/2 radians? Explain.",
+          "The coordinates give sin θ = −15/17 and cos θ = −8/17. Divide y by x to get tan θ = 15/8. The angle 7π/6 has reference angle π/6 in quadrant III. Its point is (−√3/2, −1/2). Thus sin = −1/2, cos = −√3/2 and tan = √3/3. Invert these values to get csc = −2, sec = −2√3/3 and cot = √3. At 3π/2 cosine is zero, so tangent is undefined.",
+        ],
+        [
+          "The terminal side of angle θ meets the unit circle at (−7/25, 24/25). Find sin θ, cos θ and tan θ. Then find all six trigonometric function values at 5π/3. Explain why tangent is undefined at π/2.",
+          "Read cosine from x and sine from y. Thus sin θ = 24/25, cos θ = −7/25 and tan θ = −24/7. The angle 5π/3 has reference angle π/3 in quadrant IV. Its point is (1/2, −√3/2). Thus sin = −√3/2, cos = 1/2 and tan = −√3. The reciprocal values are csc = −2√3/3, sec = 2 and cot = −√3/3. At π/2, cos = 0. The quotient sin/cos is undefined.",
+        ],
       ],
       846: [
-        "Graph one complete branch of y = −3 tan(2x) centered at x = 0. Use radians. Find the period, midline, all vertical asymptotes and all zeros. Plot the center and two quarter-period points. Describe the transformations and the direction of the branch.",
-        "The factor 2 compresses the graph horizontally by a factor of 1/2. The factor −3 reflects it across the x-axis and stretches it vertically by 3. The period is π/2 and the midline is y = 0. Set 2x = π/2 + nπ to get asymptotes x = π/4 + nπ/2. The zeros are x = nπ/2. Here n is any integer. Draw the asymptotes at −π/4 and π/4. Plot (−π/8, 3), (0, 0) and (π/8, −3). Draw a decreasing branch from positive infinity to negative infinity.",
+        [
+          "Sketch the branch of y = 2 tan(x/2) through the origin. Use radians. Describe the transformations. Give the period, midline, zeros and vertical asymptotes for the full graph. Mark three points and show the direction of the branch.",
+          "Stretch the parent graph horizontally by 2 and vertically by 2. The period is π ÷ (1/2) = 2π. The midline is y = 0. The zeros occur at x = 2nπ. Cosine vanishes when x/2 = π/2 + nπ, so the asymptotes are x = π + 2nπ for integers n. Between −π and π, draw an increasing branch from −∞ to +∞ through (−π/2, −2), (0, 0) and (π/2, 2).",
+        ],
+        [
+          "Graph one full branch of y = −2 tan(3θ/2) centered at θ = 0°. Use degrees. Mark three points. State the transformations, period, midline, all zeros and all vertical asymptotes. Explain the direction of the curve.",
+          "Compress horizontally by a factor of 2/3, stretch vertically by 2 and reflect across the horizontal axis. The period is 180° ÷ (3/2) = 120°. The midline is y = 0. Set 3θ/2 equal to 180°n for zeros and 90° + 180°n for undefined inputs. For integers n, the zeros are θ = 120°n and the asymptotes are θ = 60° + 120°n. Between −60° and 60°, draw a decreasing branch from +∞ to −∞ through (−30°, 2), (0°, 0) and (30°, −2).",
+        ],
+        [
+          "Graph one complete branch of y = −3 tan(2x) centered at x = 0. Use radians. Find the period, midline, all vertical asymptotes and all zeros. Plot the center and two quarter-period points. Describe the transformations and the direction of the branch.",
+          "The factor 2 compresses the graph horizontally by a factor of 1/2. The factor −3 reflects it across the x-axis and stretches it vertically by 3. The period is π/2 and the midline is y = 0. Set 2x = π/2 + nπ to get asymptotes x = π/4 + nπ/2. The zeros are x = nπ/2. Here n is any integer. Draw the asymptotes at −π/4 and π/4. Plot (−π/8, 3), (0, 0) and (π/8, −3). Draw a decreasing branch from positive infinity to negative infinity.",
+        ],
       ],
       847: [
-        "Graph y = 2 csc(2x) and y = 3 cot x on separate axes for 0 ≤ x ≤ π. Use radians. For each function, give its period, midline, vertical asymptotes, zeros and range. Use the zeros of the denominator to locate each break.",
-        "For 2/sin(2x), the period is π and the midline is y = 0. Draw vertical asymptotes at 0, π/2 and π. Draw an upward branch with minimum (π/4, 2) and a downward branch with maximum (3π/4, −2). There are no zeros. The range is (−∞, −2] ∪ [2, ∞). For 3 cos x/sin x, the period is π and the midline is y = 0. Draw vertical asymptotes at 0 and π. Sketch a decreasing branch through (π/4, 3), (π/2, 0) and (3π/4, −3). The only zero on this interval is π/2. The range is all real numbers.",
+        [
+          "Sketch y = 3 sec x on −π/2 ≤ x ≤ 3π/2. Use radians. Find the vertical asymptotes from the denominator. Mark the turning points. Give the period, midline, zeros and range.",
+          "Write 3/cos x. On the given interval, cosine vanishes at −π/2, π/2 and 3π/2. Draw vertical asymptotes there. Sketch an upward branch with minimum (0, 3) between the first two lines. Sketch a downward branch with maximum (π, −3) between the last two. The period is 2π and the midline is y = 0. There are no zeros. The range is (−∞, −3] ∪ [3, ∞).",
+        ],
+        [
+          "On separate axes, graph y = −2 csc θ and y = 2 cot(θ/2) for 0° ≤ θ ≤ 360°. Use the denominator of each function to find its vertical asymptotes. Label the period, midline, zeros in the interval and range for each graph.",
+          "For −2/sin θ, draw asymptotes at 0°, 180° and 360°. Draw a downward branch with maximum (90°, −2) and an upward branch with minimum (270°, 2). There are no zeros. The range is (−∞, −2] ∪ [2, ∞). For 2 cos(θ/2)/sin(θ/2), draw asymptotes at 0° and 360°. Sketch a decreasing branch through (90°, 2), (180°, 0) and (270°, −2). The only zero is 180°. The range is all real numbers. Both graphs have period 360° and midline y = 0.",
+        ],
+        [
+          "Graph y = 2 csc(2x) and y = 3 cot x on separate axes for 0 ≤ x ≤ π. Use radians. For each function, give its period, midline, vertical asymptotes, zeros and range. Use the zeros of the denominator to locate each break.",
+          "For 2/sin(2x), the period is π and the midline is y = 0. Draw vertical asymptotes at 0, π/2 and π. Draw an upward branch with minimum (π/4, 2) and a downward branch with maximum (3π/4, −2). There are no zeros. The range is (−∞, −2] ∪ [2, ∞). For 3 cos x/sin x, the period is π and the midline is y = 0. Draw vertical asymptotes at 0 and π. Sketch a decreasing branch through (π/4, 3), (π/2, 0) and (3π/4, −3). The only zero on this interval is π/2. The range is all real numbers.",
+        ],
       ],
       848: [
-        "Graph one cycle of y = 2 cos(2θ − 60°). Use degrees. Factor the angle before you give the horizontal shift. State the amplitude, period, midline, domain and range. Start at the shift and plot five equally spaced key points.",
-        "Write 2θ − 60° = 2(θ − 30°). Shift the compressed cosine graph 30° right. The amplitude is 2 and the period is 360°/2 = 180°. The midline is y = 0. The domain is all real angles and the range is [−2, 2]. Each quarter period is 45°. Draw a smooth cosine curve through (30°, 2), (75°, 0), (120°, −2), (165°, 0) and (210°, 2).",
+        [
+          "Graph one cycle of y = 3 sin(2x + π/3) in radians. Factor the angle and state the horizontal shift. Give the amplitude, period, midline, domain and range. Start at the shift and plot five equally spaced key points.",
+          "Write 2x + π/3 = 2(x + π/6). Shift the compressed sine graph left π/6. The amplitude is 3, the period is π and the midline is y = 0. The domain is all real numbers and the range is [−3, 3]. Use steps of π/4. Draw a smooth curve through (−π/6, 0), (π/12, 3), (π/3, 0), (7π/12, −3) and (5π/6, 0).",
+        ],
+        [
+          "Sketch one period of y = −4 cos(3θ − 120°). Use degrees. Factor the angle. Give the horizontal shift, amplitude, period, midline, domain and range. Plot five key points starting at the shift.",
+          "Write 3θ − 120° = 3(θ − 40°). Shift the compressed cosine graph right 40°. The negative sign reflects the graph across the horizontal axis. The amplitude is 4, the period is 120° and the midline is y = 0. The domain is all real angles and the range is [−4, 4]. Use steps of 30°. Draw a smooth curve through (40°, −4), (70°, 0), (100°, 4), (130°, 0) and (160°, −4).",
+        ],
+        [
+          "Graph one cycle of y = 2 cos(2θ − 60°). Use degrees. Factor the angle before you give the horizontal shift. State the amplitude, period, midline, domain and range. Start at the shift and plot five equally spaced key points.",
+          "Write 2θ − 60° = 2(θ − 30°). Shift the compressed cosine graph 30° right. The amplitude is 2 and the period is 360°/2 = 180°. The midline is y = 0. The domain is all real angles and the range is [−2, 2]. Each quarter period is 45°. Draw a smooth cosine curve through (30°, 2), (75°, 0), (120°, −2), (165°, 0) and (210°, 2).",
+        ],
       ],
       849: [
-        "Graph one cycle of y = 3 sin θ + 1 from 0° to 360°. Give the amplitude, period, horizontal shift, vertical shift, midline, domain and range. Plot five key points. Compare the value at 90° with the value of 3 sin θ at the same angle.",
-        "The amplitude is 3 and the period is 360°. There is no horizontal shift. Adding 1 moves the graph up 1 unit. The midline is y = 1. The domain is all real angles and the range is [−2, 4]. Draw a smooth sine curve through (0°, 1), (90°, 4), (180°, 1), (270°, −2) and (360°, 1). At 90°, the output increases from 3 to 4. The vertical shift leaves the period unchanged.",
+        [
+          "Graph y = 2 cos x − 3 from 0 to 2π radians. Plot five key points. State the shifts, amplitude, period, midline, domain and range of the full function. Compare the output at x = π with that of y = 2 cos x.",
+          "Subtracting 3 shifts the graph down 3 with no horizontal shift. The amplitude is 2 and the period stays 2π. The midline is y = −3. The domain is all real numbers and the range is [−5, −1]. Draw a smooth curve through (0, −1), (π/2, −3), (π, −5), (3π/2, −3) and (2π, −1). At π the output decreases from −2 to −5.",
+        ],
+        [
+          "Sketch one cycle of y = −sin(2θ) + 4 starting at 0°. Use degrees and mark five key points. Give the shifts, amplitude, period, midline, domain and range. Compare the output at 45° with that of y = −sin(2θ).",
+          "Add 4 to shift the reflected sine graph up 4. There is no horizontal shift. The amplitude is 1 and the period stays 360°/2 = 180°. The midline is y = 4. The domain is all real angles and the range is [3, 5]. Use steps of 45°. Draw a smooth curve through (0°, 4), (45°, 3), (90°, 4), (135°, 5) and (180°, 4). At 45° the output increases from −1 to 3.",
+        ],
+        [
+          "Graph one cycle of y = 3 sin θ + 1 from 0° to 360°. Give the amplitude, period, horizontal shift, vertical shift, midline, domain and range. Plot five key points. Compare the value at 90° with the value of 3 sin θ at the same angle.",
+          "The amplitude is 3 and the period is 360°. There is no horizontal shift. Adding 1 moves the graph up 1 unit. The midline is y = 1. The domain is all real angles and the range is [−2, 4]. Draw a smooth sine curve through (0°, 1), (90°, 4), (180°, 1), (270°, −2) and (360°, 1). At 90°, the output increases from 3 to 4. The vertical shift leaves the period unchanged.",
+        ],
       ],
     };
 
     function im3Confirmation(id) {
       if (!db.skills[id - 1]?.["IM3 Independent examples"]) return;
-      return sharedTasks[id]?.[2] ?? confirmationTasks[id] ?? im3Questions[id];
+      return sharedTasks[id]?.[2] ?? confirmationTasks[id] ?? im3Questions[id]?.[2];
     }
 
     function showIm3Confirmation(id) {
@@ -89629,9 +90289,19 @@
     function entryWorksheet(id) {
       if (checkLinks.some(([, to]) => to === Number(id))) return "prerequisites";
       if (checks[id]) return "checks";
+      if (Object.hasOwn(im3Questions, id)) return "im3";
     }
 
-    function showCourseEntry(out, target, { rec, current }) {
+    function coreCheck(course, code) {
+      return (
+        esc(course) +
+        " teacher dashboard · Open Common Core checks. Select " +
+        esc(code) +
+        (course === "IM3" ? "" : ". Open Extra checks") +
+        ". Review existing work first. Use Direct entry if you need more evidence. After instruction, use Return after help. Give Independent confirmation on another day. Check the whole standard before recording mastery in Student progress."
+      );
+    }
+    function showCourseEntry(out, target, { rec, current }, guidance) {
       const panel = document.createElement("details");
       const code = rec["Common Core"];
       panel.dataset.entryStandard = code;
@@ -89650,7 +90320,32 @@
           ? target + " · " + decision[0] + " · " + decision[1].status
           : "No current " + target + " decision. Missing work does not show a weakness.";
         panel.append(note);
+        const latest = current.at(-1);
+        if (latest && latest !== decision) {
+          const later = document.createElement("p");
+          later.dataset.laterDecision = code;
+          later.textContent =
+            "Latest in another course · " +
+            [...latest[1].sources].join(" and ") +
+            " · " +
+            latest[0] +
+            " · " +
+            latest[1].status +
+            ". " +
+            guidance;
+          panel.append(later);
+        }
       }
+      const core = db.map.some(
+        (row) => row.Course === target && row.Scope === "Core" && row["Common Core"] === code,
+      );
+      if (core)
+        panel.insertAdjacentHTML(
+          "beforeend",
+          "<p data-core-check><strong>Check the standard</strong> · " +
+            coreCheck(target, code) +
+            "</p>",
+        );
       const list = document.createElement("ul");
       for (const kind of ["direct", "component"]) {
         const ids = rec[target + " " + kind + " rows"];
@@ -89665,6 +90360,16 @@
           const limit = skill["Cross-course credit check"] || skill["Reason or limit"];
           const shared = sharedLink(id);
           const sheet = !shared && entryWorksheet(id);
+          const written =
+            target === "APPC" ? apWrittenCheck(skill) : target === "IM3" ? im3WrittenCheck(id) : "";
+          const objective = Object.keys(objectiveQuestions).find(
+            (name) =>
+              name.startsWith(target + "-") &&
+              objectiveQuestions[name].every(([, ...parts]) =>
+                parts.some(([, , row]) => row === Number(id)),
+              ),
+          );
+
           item.innerHTML =
             "<strong>" +
             esc(id + " · " + skill.Skill) +
@@ -89680,13 +90385,28 @@
               '<a target="_blank" rel="noopener noreferrer" href="#' +
                 (sheet
                   ? "entry-" + id + '">Direct entry'
-                  : "skills-" + id + '">Review the skill. No entry worksheet here.') +
-                "</a>");
+                  : "skills-" +
+                    id +
+                    '">Review the skill.' +
+                    (written || objective ? "" : " No entry worksheet here.")) +
+                "</a>") +
+            (objective
+              ? '<br><a data-entry-objective target="_blank" rel="noopener noreferrer" href="#objective-' +
+                esc(objective) +
+                '">Check this part in all three forms · ' +
+                esc(objective) +
+                "</a>"
+              : "") +
+            (written && target === "APPC" ? "<dl>" + written + "</dl>" : written);
           list.append(item);
         }
       }
       panel.append(
-        list.children.length ? list : "No listed skill in this course. Check the course materials.",
+        list.children.length
+          ? list
+          : core
+            ? "No listed skill in this course. Use the standard check above."
+            : "No listed skill in this course. Check the course materials.",
       );
       out.append(panel);
     }
@@ -89920,7 +90640,7 @@
         block.append(note);
       }
       out.append(block);
-      if (target) showCourseEntry(out, target, { rec, current });
+      if (target) showCourseEntry(out, target, { rec, current }, guidance.textContent);
     }
 
     function student() {
@@ -89987,6 +90707,7 @@
               <p><label>Course to check (optional) <select id="series-target"><option value="">Compare decisions only</option>${options(course)}</select></label></p>
               <p>To plan entry without student records, list the standards and select a course. Leave the decision boxes blank. Select Compare course decisions.</p>
               <p>Give the target problem without help. Check the method. If a step fails, check that step and return to the target. Confirm success on a new problem. A course selection adds no decision or credit.</p>
+              <p>The teacher decides which practice the student may skip. Check the same operation on a new problem without help on another day. Review any later errors. Keep the other lesson requirements in place.</p>
               <p>Copy the dated rows from a manual review or a reviewed IM3 report. Use one decision per line. Enter the key, date (YYYY-MM-DD), code and status. Separate them with tabs or commas. Leave unused courses blank.</p>
               <div class="grid series-courses">
                 ${course

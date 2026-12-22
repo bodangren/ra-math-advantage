@@ -221,8 +221,17 @@ export function renderStandardCheck(
           <p>{item.help}</p>
           <p>
             Keep correct work. Review only the missed operation. Check a new problem without help
-            before you record a decision.
+            {form === "confirmation" && " on another day"} before you record a decision.
           </p>
+          {form === "confirmation" && (
+            <p>
+              <strong>Teacher decision</strong> · Review any later work that conflicts with this
+              result.{" "}
+              {item.row === null
+                ? "Keep the hold or withdrawal in effect."
+                : "Decide which practice the student may skip and which work remains. This check gives no automatic credit."}
+            </p>
+          )}
         </>
       )}
     </article>
