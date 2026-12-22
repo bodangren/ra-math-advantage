@@ -185,14 +185,14 @@
     "section": "Conceptual reasoning",
     "objective": "2c",
     "initial": {
-      "prompt": "A polynomial graph passes through (1, −4), (2, −1), (3, 5) and (4, 8). Plot these points. Which consecutive inputs guarantee a zero between them? Explain.",
-      "solution": "Plot the four given pairs. The output changes from −1 to 5 between 2 and 3. A polynomial graph is continuous, so it crosses the x-axis at least once in (2, 3).",
-      "criteria": "1 point for plotting the four points and locating the interval (2, 3). 1 point for using continuity and opposite signs to justify a zero."
+      "prompt": "Graph y = x² − 5 for 2 ≤ x ≤ 3. Include points at x = 2.2 and 2.3. Use the graph to estimate the zero to the nearest tenth. Explain how you read it.",
+      "solution": "Plot (2, −1), (2.2, −0.16), (2.3, 0.29) and (3, 4). Draw a smooth increasing curve. It crosses the x-axis between 2.2 and 2.3, closer to 2.2. The zero is about 2.2.",
+      "criteria": "1 point for the curve with the requested points on opposite sides of the axis. 1 point for reading the x-intercept as about 2.2 and explaining the estimate."
     },
     "retake": {
-      "prompt": "A polynomial graph passes through (−3, 8), (−2, 2), (−1, −3) and (0, −5). Plot these points. Which consecutive inputs guarantee a zero between them? Explain.",
-      "solution": "Plot the four given pairs. The output changes from 2 to −3 between −2 and −1. A polynomial graph is continuous, so it crosses the x-axis at least once in (−2, −1).",
-      "criteria": "1 point for plotting the four points and locating the interval (−2, −1). 1 point for using continuity and opposite signs to justify a zero."
+      "prompt": "Graph y = x² − 8 for −3 ≤ x ≤ −2. Include points at x = −2.9 and −2.8. Use the graph to estimate the zero to the nearest tenth. Explain how you read it.",
+      "solution": "Plot (−3, 1), (−2.9, 0.41), (−2.8, −0.16) and (−2, −4). Draw a smooth decreasing curve. It crosses the x-axis between −2.9 and −2.8, closer to −2.8. The zero is about −2.8.",
+      "criteria": "1 point for the curve with the requested points on opposite sides of the axis. 1 point for reading the x-intercept as about −2.8 and explaining the estimate."
     }
   },
   "module-2-lesson-2-2d": {
@@ -241,14 +241,14 @@
     "section": "Fluency",
     "objective": "2i",
     "initial": {
-      "prompt": "Use the Binomial Theorem to expand (2x − 3)³. Show the binomial coefficients and simplify.",
+      "prompt": "Use the Binomial Theorem to expand (2x − 3)³. Use Pascal’s triangle to show the binomial coefficients. Simplify the result.",
       "solution": "Use 1, 3, 3, 1. The expansion is (2x)³ + 3(2x)²(−3) + 3(2x)(−3)² + (−3)³ = 8x³ − 36x² + 54x − 27.",
-      "criteria": "1 point for applying the coefficients 1, 3, 3, 1 to the four powers. 1 point for simplifying to 8x³ − 36x² + 54x − 27."
+      "criteria": "1 point for using the row 1, 3, 3, 1 of Pascal’s triangle for the four terms. 1 point for simplifying to 8x³ − 36x² + 54x − 27."
     },
     "retake": {
-      "prompt": "Use the Binomial Theorem to expand (3x − 2)³. Show the binomial coefficients and simplify.",
+      "prompt": "Use the Binomial Theorem to expand (3x − 2)³. Use Pascal’s triangle to show the binomial coefficients. Simplify the result.",
       "solution": "Use 1, 3, 3, 1. The expansion is (3x)³ + 3(3x)²(−2) + 3(3x)(−2)² + (−2)³ = 27x³ − 54x² + 36x − 8.",
-      "criteria": "1 point for applying the coefficients 1, 3, 3, 1 to the four powers. 1 point for simplifying to 27x³ − 54x² + 36x − 8."
+      "criteria": "1 point for using the row 1, 3, 3, 1 of Pascal’s triangle for the four terms. 1 point for simplifying to 27x³ − 54x² + 36x − 8."
     }
   },
   "module-3-lesson-1": {
@@ -269,12 +269,12 @@
     "section": "Fluency",
     "objective": "3c",
     "initial": {
-      "prompt": "Solve x⁴ − 29x² + 100 = 0 over the real numbers. Show the quadratic form and give every solution.",
+      "prompt": "Solve x⁴ − 29x² + 100 = 0 over the real numbers. Write the equation in quadratic form. Factor it and give every solution.",
       "solution": "Let u = x². Then u² − 29u + 100 = (u − 4)(u − 25) = 0. Thus x² = 4 or 25. The solutions are −5, −2, 2 and 5.",
       "criteria": "1 point for factoring the quadratic in x² to find 4 and 25. 1 point for giving all four solutions ±2 and ±5."
     },
     "retake": {
-      "prompt": "Solve x⁴ − 25x² + 144 = 0 over the real numbers. Show the quadratic form and give every solution.",
+      "prompt": "Solve x⁴ − 25x² + 144 = 0 over the real numbers. Write the equation in quadratic form. Factor it and give every solution.",
       "solution": "Let u = x². Then u² − 25u + 144 = (u − 9)(u − 16) = 0. Thus x² = 9 or 16. The solutions are −4, −3, 3 and 4.",
       "criteria": "1 point for factoring the quadratic in x² to find 9 and 16. 1 point for giving all four solutions ±3 and ±4."
     }
@@ -453,12 +453,12 @@
     "initial": {
       "prompt": "Solve (1/3)^(2x − 1) ≥ 1/243. Explain how the base affects the inequality.",
       "solution": "Write 1/243 as (1/3)⁵. The exponential decreases, so 2x − 1 ≤ 5. Thus x ≤ 3.",
-      "criteria": "1 point for rewriting the right side with exponent 5 and base 1/3. 1 point for reversing the comparison for a decreasing function to get x ≤ 3."
+      "criteria": "1 point for writing both sides with base 1/3 or using an equivalent comparison. 1 point for explaining the direction of the comparison and obtaining x ≤ 3."
     },
     "retake": {
       "prompt": "Solve (1/2)^(3x + 1) ≥ 1/128. Explain how the base affects the inequality.",
       "solution": "Write 1/128 as (1/2)⁷. The exponential decreases, so 3x + 1 ≤ 7. Thus x ≤ 2.",
-      "criteria": "1 point for rewriting the right side with exponent 7 and base 1/2. 1 point for reversing the comparison for a decreasing function to get x ≤ 2."
+      "criteria": "1 point for writing both sides with base 1/2 or using an equivalent comparison. 1 point for explaining the direction of the comparison and obtaining x ≤ 2."
     }
   },
   "module-5-lesson-3": {
@@ -731,14 +731,14 @@
     "section": "Conceptual reasoning",
     "objective": "8b",
     "initial": {
-      "prompt": "Classify each study and explain which one assigns a treatment. A asks a random sample of cyclists about route preferences. B records speeds on routes cyclists choose. C randomly assigns riders to two routes and compares speeds.",
-      "solution": "A is a sample survey because it collects answers. B is an observational study because riders choose their routes. C is an experiment because the researchers assign the routes.",
-      "criteria": "1 point for classifying A as a sample survey and B as an observational study. 1 point for identifying C as an experiment because researchers assign routes."
+      "prompt": "Identify the sample survey, the observational study and the experiment. Which design supports a causal comparison? Explain. A asks a random sample of cyclists about route preferences. B records speeds on routes cyclists choose. C randomly assigns riders to two routes and compares speeds.",
+      "solution": "A is a sample survey because it collects answers. B is an observational study because riders choose their routes. C is an experiment because the researchers assign the routes. Random assignment supports a causal comparison of speeds.",
+      "criteria": "1 point for classifying A as a sample survey and B as an observational study. 1 point for identifying C as an experiment and linking random assignment to a causal comparison."
     },
     "retake": {
-      "prompt": "Classify each study and explain which one assigns a treatment. A randomly assigns shoppers to see one of two package designs and compares sales. B asks a random sample of shoppers about design preferences. C records purchases from existing store displays.",
-      "solution": "A is an experiment because researchers assign package designs. B is a sample survey because it collects answers. C is an observational study because researchers record purchases without changing the displays.",
-      "criteria": "1 point for classifying B as a sample survey and C as an observational study. 1 point for identifying A as an experiment because researchers assign designs."
+      "prompt": "Identify the sample survey, the observational study and the experiment. Which design supports a causal comparison? Explain. A randomly assigns shoppers to see one of two package designs and compares sales. B asks a random sample of shoppers about design preferences. C records purchases from existing store displays.",
+      "solution": "A is an experiment because researchers assign package designs. Random assignment supports a causal comparison of sales. B is a sample survey because it collects answers. C is an observational study because researchers record purchases without changing the displays.",
+      "criteria": "1 point for classifying B as a sample survey and C as an observational study. 1 point for identifying A as an experiment and linking random assignment to a causal comparison."
     }
   },
   "module-8-lesson-2": {
@@ -787,14 +787,14 @@
     "section": "Modeling and application",
     "objective": "8f",
     "initial": {
-      "prompt": "A game awards 0, 2 or 5 tickets with probabilities 0.50, 0.30 and 0.20, respectively. Classify the ticket count as discrete or continuous. Find and interpret its expected value.",
-      "solution": "The count is discrete because it has three possible values. The mean is 0(0.50) + 2(0.30) + 5(0.20) = 1.6 tickets per play. This is a long-run average.",
-      "criteria": "1 point for identifying a discrete count. 1 point for calculating 1.6 and interpreting it as the long-run average tickets per play."
+      "prompt": "A game awards 0, 2 or 5 tickets with probabilities 0.50, 0.30 and 0.20, respectively. Play time can vary over an interval. Classify the ticket count and exact play time as discrete or continuous. Explain. Find and interpret the expected ticket count.",
+      "solution": "The count is discrete because it has three possible values. Exact play time is continuous because it can take any value in the interval. The mean is 0(0.50) + 2(0.30) + 5(0.20) = 1.6 tickets per play. This is a long-run average.",
+      "criteria": "1 point for explaining why the count is discrete and the time is continuous. 1 point for calculating 1.6 and interpreting it as the long-run average tickets per play."
     },
     "retake": {
-      "prompt": "A game awards 0, 3 or 4 tokens with probabilities 0.60, 0.30 and 0.10, respectively. Classify the token count as discrete or continuous. Find and interpret its expected value.",
-      "solution": "The count is discrete because it has three possible values. The mean is 0(0.60) + 3(0.30) + 4(0.10) = 1.3 tokens per play. This is a long-run average.",
-      "criteria": "1 point for identifying a discrete count. 1 point for calculating 1.3 and interpreting it as the long-run average tokens per play."
+      "prompt": "A game awards 0, 3 or 4 tokens with probabilities 0.60, 0.30 and 0.10, respectively. Play time can vary over an interval. Classify the token count and exact play time as discrete or continuous. Explain. Find and interpret the expected token count.",
+      "solution": "The count is discrete because it has three possible values. Exact play time is continuous because it can take any value in the interval. The mean is 0(0.60) + 3(0.30) + 4(0.10) = 1.3 tokens per play. This is a long-run average.",
+      "criteria": "1 point for explaining why the count is discrete and the time is continuous. 1 point for calculating 1.3 and interpreting it as the long-run average tokens per play."
     }
   },
   "module-8-lesson-5": {
@@ -806,9 +806,9 @@
       "criteria": "1 point for finding the sample proportion and margin of error. 1 point for giving both interval bounds and excluding 65%."
     },
     "retake": {
-      "prompt": "In a random sample of 400 homes from a large city, 80 have solar panels. Use z = 1.96 to find a 95% confidence interval for the city proportion. Is 18% inside it?",
-      "solution": "The sample proportion is 80/400 = 0.20. The margin is 1.96√(0.20·0.80/400) = 0.0392. The interval is 16.08% to 23.92%. The value 18% lies inside it.",
-      "criteria": "1 point for finding the sample proportion and margin of error. 1 point for giving both interval bounds and including 18%."
+      "prompt": "In a random sample of 1,600 homes from a large city, 320 have solar panels. Use z = 1.96 to find a 95% confidence interval for the city proportion. Is 19% inside it?",
+      "solution": "The sample proportion is 320/1600 = 0.20. The margin is 1.96√(0.20·0.80/1600) = 0.0196. The interval is 18.04% to 21.96%. The value 19% lies inside it.",
+      "criteria": "1 point for finding the sample proportion and margin of error. 1 point for giving both interval bounds and including 19%."
     }
   },
   "module-8-lesson-5-8i": {
@@ -899,14 +899,14 @@
     "section": "Conceptual reasoning",
     "objective": "9k",
     "initial": {
-      "prompt": "For y = sec(2x), find the period and all vertical asymptotes on 0 ≤ x ≤ π. Explain using cosine.",
-      "solution": "The period is 2π/2 = π. The denominator cos(2x) vanishes when 2x = π/2 or 3π/2 in the given range. The asymptotes are x = π/4 and x = 3π/4.",
-      "criteria": "1 point for finding the period π. 1 point for using the zeros of cos(2x) to obtain both asymptotes."
+      "prompt": "For y = sec(2x), find the period and all vertical asymptotes on 0 ≤ x ≤ π. Use cosine to explain the asymptotes. Sketch all branches on this interval.",
+      "solution": "The period is 2π/2 = π. The denominator cos(2x) vanishes when 2x = π/2 or 3π/2 in the given range. The asymptotes are x = π/4 and x = 3π/4. Sketch positive outer branches through (0, 1) and (π, 1). The negative middle branch has a maximum at (π/2, −1).",
+      "criteria": "1 point for the period π and three correct branches. 1 point for using the zeros of cos(2x) to obtain both asymptotes."
     },
     "retake": {
-      "prompt": "For y = sec(3x), find the period and all vertical asymptotes on 0 ≤ x ≤ 2π/3. Explain using cosine.",
-      "solution": "The period is 2π/3. The denominator cos(3x) vanishes when 3x = π/2 or 3π/2 in the given range. The asymptotes are x = π/6 and x = π/2.",
-      "criteria": "1 point for finding the period 2π/3. 1 point for using the zeros of cos(3x) to obtain both asymptotes."
+      "prompt": "For y = sec(3x), find the period and all vertical asymptotes on 0 ≤ x ≤ 2π/3. Use cosine to explain the asymptotes. Sketch all branches on this interval.",
+      "solution": "The period is 2π/3. The denominator cos(3x) vanishes when 3x = π/2 or 3π/2 in the given range. The asymptotes are x = π/6 and x = π/2. Sketch positive outer branches through (0, 1) and (2π/3, 1). The negative middle branch has a maximum at (π/3, −1).",
+      "criteria": "1 point for the period 2π/3 and three correct branches. 1 point for using the zeros of cos(3x) to obtain both asymptotes."
     }
   },
   "module-9-lesson-6": {

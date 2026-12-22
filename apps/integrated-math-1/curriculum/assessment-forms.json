@@ -217,12 +217,12 @@
   },
   "module-3-lesson-6": {
     "initial": {
-      "prompt": "Two carts start together at 0 m on one straight track. A moves at 4 m/s for 3 s and stops for 2 s. B moves at 2 m/s for 5 s in the same direction. Sketch and label both distance graphs. Who leads at 5 s and by how far?",
+      "prompt": "Two carts start at the same time at 0 m on parallel straight tracks. A moves at 4 m/s for 3 s and stops for 2 s. B moves at 2 m/s for 5 s in the same direction. Sketch and label both distance graphs. Who leads at 5 s and by how far?",
       "solution": "Join (0, 0), (3, 12) and (5, 12) for A. Join (0, 0) and (5, 10) for B. At 5 s, A leads by 12 − 10 = 2 m.",
       "criteria": "1 point for both labeled graphs including the stop. 1 point for identifying A and the 2 m lead."
     },
     "retake": {
-      "prompt": "Two carts start together at 0 m on one straight track. A moves at 3 m/s for 6 s. B moves at 7 m/s in the same direction for 2 s and stops for 4 s. Sketch and label both distance graphs. Who leads at 6 s and by how far?",
+      "prompt": "Two carts start at the same time at 0 m on parallel straight tracks. A moves at 3 m/s for 6 s. B moves at 7 m/s in the same direction for 2 s and stops for 4 s. Sketch and label both distance graphs. Who leads at 6 s and by how far?",
       "solution": "Join (0, 0) and (6, 18) for A. Join (0, 0), (2, 14) and (6, 14) for B. At 6 s, A leads by 18 − 14 = 4 m.",
       "criteria": "1 point for both labeled graphs including the stop. 1 point for identifying A and the 4 m lead."
     }
@@ -361,13 +361,13 @@
   },
   "module-5-lesson-5": {
     "initial": {
-      "prompt": "Use a calculator to fit a least-squares line to (0, 5), (1, 5), (2, 7) and (3, 11). Give the equation. Round r to the nearest hundredth and describe the association.",
-      "solution": "The regression gives slope 2 and intercept 4. The line is y = 2x + 4. The correlation rounds to r ≈ 0.91, which indicates a strong positive linear association.",
+      "prompt": "Use a calculator to fit a least-squares line to (0, 5), (1, 5), (2, 7) and (3, 11). Give the equation. Round r to the nearest hundredth and describe the strength and direction of the linear association indicated by r.",
+      "solution": "The regression gives slope 2 and intercept 4. The line is y = 2x + 4. The correlation rounds to r ≈ 0.91, which indicates a strong positive linear association. The residuals 1, −1, −1, 1 show curvature. Accept a comment about this pattern.",
       "criteria": "1 point for the regression equation y = 2x + 4. 1 point for r ≈ 0.91 and a strong positive linear association."
     },
     "retake": {
-      "prompt": "Use a calculator to fit a least-squares line to (0, 13), (1, 12), (2, 9) and (3, 4). Give the equation. Round r to the nearest hundredth and describe the association.",
-      "solution": "The regression gives slope −3 and intercept 14. The line is y = −3x + 14. The correlation rounds to r ≈ −0.96, which indicates a strong negative linear association.",
+      "prompt": "Use a calculator to fit a least-squares line to (0, 13), (1, 12), (2, 9) and (3, 4). Give the equation. Round r to the nearest hundredth and describe the strength and direction of the linear association indicated by r.",
+      "solution": "The regression gives slope −3 and intercept 14. The line is y = −3x + 14. The correlation rounds to r ≈ −0.96, which indicates a strong negative linear association. The residuals −1, 1, 1, −1 show curvature. Accept a comment about this pattern.",
       "criteria": "1 point for the regression equation y = −3x + 14. 1 point for r ≈ −0.96 and a strong negative linear association."
     }
   },
@@ -493,12 +493,12 @@
   },
   "module-7-lesson-5": {
     "initial": {
-      "prompt": "A backpack holds x kg of tools and y kg of supplies. The total cannot exceed 8 kg. Supplies must weigh more than the tools. Write and graph all constraints.",
+      "prompt": "A backpack holds x kg of tools and y kg of supplies. Tools are optional. The total cannot exceed 8 kg. Supplies must weigh more than the tools. Write and graph all constraints.",
       "solution": "Use x ≥ 0, y ≥ 0, x + y ≤ 8 and y > x. In the first quadrant, shade above the dashed line y = x and on or below the solid line y = 8 − x. Include the allowed points on the y-axis.",
       "criteria": "1 point for constraints that define the same feasible region. 1 point for the common region with correct boundary types."
     },
     "retake": {
-      "prompt": "A box holds x kg of grain and y kg of beans. The total cannot exceed 10 kg. Grain must weigh more than beans. Write and graph all constraints.",
+      "prompt": "A box holds x kg of grain and y kg of beans. Beans are optional. The total cannot exceed 10 kg. Grain must weigh more than beans. Write and graph all constraints.",
       "solution": "Use x ≥ 0, y ≥ 0, x + y ≤ 10 and x > y. In the first quadrant, shade below the dashed line y = x and on or below the solid line y = 10 − x. Include the allowed points on the x-axis.",
       "criteria": "1 point for constraints that define the same feasible region. 1 point for the common region with correct boundary types."
     }
@@ -903,12 +903,12 @@
     "initial": {
       "prompt": "Angles A and B are each complementary to angle C. Prove A and B are congruent. Use the definition of complementary angles and equations in a two-column proof.",
       "solution": "Statements and reasons follow. Let a, b and c be the angle measures in degrees. By the definition of complementary angles, a + c = b + c = 90. Subtract c to get a = b. Equal measures give congruent angles.",
-      "criteria": "1 point for both equations using the 90° sum. 1 point for subtracting the shared measure and concluding congruence."
+      "criteria": "1 point for a two-column proof that justifies both equations with the 90° sum. 1 point for subtracting the shared measure and concluding congruence."
     },
     "retake": {
       "prompt": "Angles J and K are each supplementary to angle L. Prove J and K are congruent. Use the definition of supplementary angles and equations in a two-column proof.",
       "solution": "Statements and reasons follow. Let j, k and l be the angle measures in degrees. By the definition of supplementary angles, j + l = k + l = 180. Subtract l to get j = k. Equal measures give congruent angles.",
-      "criteria": "1 point for both equations using the 180° sum. 1 point for subtracting the shared measure and concluding congruence."
+      "criteria": "1 point for a two-column proof that justifies both equations with the 180° sum. 1 point for subtracting the shared measure and concluding congruence."
     }
   },
   "module-12-lesson-7": {
@@ -949,12 +949,12 @@
   },
   "module-12-lesson-10": {
     "initial": {
-      "prompt": "A straight road follows y = x. A house is at (2, 8). Each unit is 1 km. Find the nearest point on the road and the exact distance to the house. Justify your choice.",
+      "prompt": "A straight road follows y = x. A house is at (2, 8). Each unit is 1 km. Use a perpendicular line to find the nearest point on the road and the exact distance to the house. Justify your choice.",
       "solution": "The perpendicular slope is −1. The line y = −x + 10 through the house meets y = x at (5, 5). This gives the shortest distance √(3² + 3²) = 3√2 km.",
       "criteria": "1 point for justifying the foot (5, 5) with a perpendicular. 1 point for the exact distance 3√2 km or equivalent."
     },
     "retake": {
-      "prompt": "A straight trail follows y = −x. A shelter is at (2, 6). Each unit is 1 km. Find the nearest point on the trail and the exact distance to the shelter. Justify your choice.",
+      "prompt": "A straight trail follows y = −x. A shelter is at (2, 6). Each unit is 1 km. Use a perpendicular line to find the nearest point on the trail and the exact distance to the shelter. Justify your choice.",
       "solution": "The perpendicular slope is 1. The line y = x + 4 through the shelter meets y = −x at (−2, 2). This gives the shortest distance √(4² + 4²) = 4√2 km.",
       "criteria": "1 point for justifying the foot (−2, 2) with a perpendicular. 1 point for the exact distance 4√2 km or equivalent."
     }
@@ -978,7 +978,7 @@
       "criteria": "1 point for calculating both changes. 1 point for justifying a single translation with the matching changes."
     },
     "retake": {
-      "prompt": "A sign moves P(3, −2) to P′(−2, 1) and Q(1, 4) to Q′(−4, 6). Can a single translation do this? Compare the changes to justify your answer.",
+      "prompt": "A proposed design moves P(3, −2) to P′(−2, 1) and Q(1, 4) to Q′(−4, 6). Can a single translation do this? Compare the changes to justify your answer.",
       "solution": "The displacement from P to P′ is (−5, 3). From Q to Q′ it is (−5, 2). The vertical changes differ, so one translation cannot move both points as shown.",
       "criteria": "1 point for calculating both changes. 1 point for ruling out a single translation using the unequal changes."
     }

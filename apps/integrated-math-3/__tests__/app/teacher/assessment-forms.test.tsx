@@ -131,3 +131,29 @@ it.each(days.map((d, i) => [i + 1, d]))(
     }
   },
 );
+
+it("asks for the actual graph and factoring evidence on both forms", () => {
+  for (const form of ["initial", "retake"] as const) {
+    const graph = items["module-2-lesson-2"][form];
+    expect(graph.prompt).toMatch(/graph.*estimate.*zero/i);
+    expect(graph.criteria).toContain(form === "initial" ? "2.2" : "−2.8");
+    expect(items["module-3-lesson-2"][form].prompt).toMatch(/factor/i);
+    expect(items["module-5-lesson-2"][form].criteria).toMatch(/equivalent/);
+    expect(items["module-9-lesson-5"][form].prompt).toMatch(/sketch/i);
+    expect(items["module-9-lesson-5"][form].criteria).toContain("branches");
+  }
+});
+
+it("distinguishes counts from measurements and requires a fresh margin on the retake", () => {
+  for (const form of ["initial", "retake"] as const) {
+    const classification = items["module-8-lesson-4-8f"][form];
+    expect(classification.criteria).toMatch(/discrete.*continuous/);
+    expect(items["module-8-lesson-1-8b"][form].criteria).toMatch(/causal/);
+  }
+  const { initial, retake } = items["module-8-lesson-5"];
+  expect(initial.solution).toContain("0.0392");
+  const margin = 1.96 * Math.sqrt((0.2 * 0.8) / 1600);
+  expect(retake.solution).toContain(margin.toFixed(4));
+  for (const value of [0.2 - margin, 0.2 + margin])
+    expect(retake.solution).toContain((100 * value).toFixed(2) + "%");
+});

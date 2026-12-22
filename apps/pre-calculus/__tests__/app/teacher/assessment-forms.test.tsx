@@ -133,3 +133,17 @@ it.each(days.map((day, i) => [i + 1, ...day]))(
     }
   },
 );
+
+it("accepts alternate bases and displacement and states the model conditions", () => {
+  for (const form of ["initial", "retake"] as const) {
+    expect(items["unit-2-topic-4-day-47"][form].criteria).toContain("relate the multiplier");
+    expect(items["unit-3-topic-8-day-47"][form].criteria).toContain("transformed period");
+    expect(items["unit-2-topic-12-day-47"][form].criteria).toContain("valid change of base");
+    expect(items["unit-2-topic-13-day-34"][form].prompt).toMatch(/log base 1\/[34]/);
+    expect(items["unit-3-topic-7-day-22"][form].prompt).toMatch(/after (hour|second) 0/);
+    expect(items["unit-4-topic-9-day-34"][form].criteria).toContain(
+      "magnitude of the displacement",
+    );
+    expect(items["unit-4-topic-14-day-34"][form].prompt).toContain("start of the hour");
+  }
+});

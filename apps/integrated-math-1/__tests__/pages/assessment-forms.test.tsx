@@ -348,3 +348,14 @@ it("includes the shared assessment print layout in the IM1 stylesheet", () => {
     /@source "\.\.\/\.\.\/\.\.\/packages\/app-shell\/src(?:\/components(?:\/StandardCheck\.tsx)?)?";/,
   );
 });
+
+it("states the regression question, feasible boundaries and proof method on both forms", () => {
+  for (const form of ["initial", "retake"] as const) {
+    const fit = items["module-5-lesson-5"][form];
+    expect(fit.prompt).toContain("linear association");
+    expect(fit.solution).toContain(form === "initial" ? "1, −1, −1, 1" : "−1, 1, 1, −1");
+    expect(items["module-7-lesson-5"][form].prompt).toContain("optional");
+    expect(items["module-12-lesson-6"][form].criteria).toContain("two-column");
+    expect(items["module-12-lesson-10"][form].prompt).toContain("perpendicular");
+  }
+});

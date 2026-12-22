@@ -296,3 +296,15 @@ it("plots the rate estimates on labeled axes and keeps exact rates separate", as
     key.unmount();
   }
 });
+
+it("checks the same bisector implication and accepts equivalent algebra on both forms", () => {
+  const repeat = items["module-1-lesson-1"].retake;
+  expect(repeat.prompt).toMatch(/perpendicular bisector.*every point/i);
+  expect(repeat.solution).toContain("PC = PD");
+  expect(repeat.solution).not.toContain("converse");
+  for (const form of ["initial", "retake"] as const) {
+    expect(items["module-7-lesson-4"][form].prompt).toContain("exactly");
+    expect(items["module-9-lesson-2"][form].criteria).toMatch(/distance greater than 5/);
+    expect(items["module-12-lesson-6"][form].criteria).toMatch(/rescal/);
+  }
+});

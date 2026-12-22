@@ -6,8 +6,8 @@
       "criteria": "1 point for two intersections of equal-radius arcs and the line through them. 1 point for justifying PA = PB with the perpendicular bisector theorem."
     },
     "retake": {
-      "prompt": "Mark two points C and D for gates. Use a compass and straightedge to construct the line of points equally far from C and D. Keep the arcs. Justify the construction.",
-      "solution": "Use equal radii greater than half of CD. Draw arcs from C and D. Join the intersections. This perpendicular bisector contains exactly the equidistant points by the theorem and its converse.",
+      "prompt": "Mark two points C and D for gates. Use a compass and straightedge to construct the perpendicular bisector of CD. Keep the arcs. Explain why every point on this line is equally far from the gates.",
+      "solution": "Use equal radii greater than half of CD. Draw arcs from C and D. Join the intersections. This line is the perpendicular bisector of CD. By the perpendicular bisector theorem, every point P on it satisfies PC = PD.",
       "criteria": "1 point for joining the two intersections of equal-radius arcs. 1 point for connecting the perpendicular bisector to equal distances from the gates."
     }
   },
@@ -493,12 +493,12 @@
   },
   "module-6-lesson-7": {
     "initial": {
-      "prompt": "A tank has a cylinder of radius 3 m and height 8 m. A hemisphere of radius 3 m covers the circular top. Find the hemisphere volume and total capacity. Give exact values.",
+      "prompt": "A tank has a cylinder of radius 3 m and height 8 m. A hemisphere of radius 3 m covers the circular top. Use the inside dimensions given above. Find the hemisphere volume and total capacity. Give exact values.",
       "solution": "The hemisphere holds (2/3)π × 3³ = 18π m³. The cylinder holds π × 3² × 8 = 72π m³. The total is 90π m³.",
       "criteria": "1 point for 18π m³ in the hemisphere. 1 point for the combined volume of 90π m³."
     },
     "retake": {
-      "prompt": "A silo has a cylinder of radius 6 m and height 5 m. A hemisphere of radius 6 m covers the circular top. Find the hemisphere volume and total capacity. Give exact values.",
+      "prompt": "A silo has a cylinder of radius 6 m and height 5 m. A hemisphere of radius 6 m covers the circular top. Use the inside dimensions given above. Find the hemisphere volume and total capacity. Give exact values.",
       "solution": "The hemisphere holds (2/3)π × 6³ = 144π m³. The cylinder holds π × 6² × 5 = 180π m³. The total is 324π m³.",
       "criteria": "1 point for 144π m³ in the hemisphere. 1 point for the combined volume of 324π m³."
     }
@@ -565,12 +565,12 @@
   },
   "module-7-lesson-4": {
     "initial": {
-      "prompt": "Nine runners include three from one club. All finishing orders are equally likely. No one ties. Count the possible ordered pairs for first and second place. Find the probability that this club wins both places.",
+      "prompt": "Nine runners include exactly three from one club. All finishing orders are equally likely. No one ties. Count the possible ordered pairs for first and second place. Find the probability that this club wins both places.",
       "solution": "Order matters. There are 9 × 8 = 72 pairs. The club has 3 × 2 = 6 favorable pairs. The probability is 6/72 = 1/12.",
       "criteria": "1 point for 72 ordered pairs. 1 point for 1/12 from the favorable pairs."
     },
     "retake": {
-      "prompt": "Ten racers include four from one team. All finishing orders are equally likely. No one ties. Count the possible ordered pairs for first and second place. Find the probability that this team wins both places.",
+      "prompt": "Ten racers include exactly four from one team. All finishing orders are equally likely. No one ties. Count the possible ordered pairs for first and second place. Find the probability that this team wins both places.",
       "solution": "Order matters. There are 10 × 9 = 90 pairs. The team has 4 × 3 = 12 favorable pairs. The probability is 12/90 = 2/15.",
       "criteria": "1 point for 90 ordered pairs. 1 point for 2/15 from the favorable pairs."
     }
@@ -723,12 +723,12 @@
     "initial": {
       "prompt": "Solve |2x − 6| > 10. Show both cases. Graph the solution on a number line.",
       "solution": "Either 2x − 6 < −10 or 2x − 6 > 10. Thus x < −2 or x > 8. Draw open circles at −2 and 8. Shade outward.",
-      "criteria": "1 point for both strict inequalities before solving. 1 point for the two outward rays with open endpoints at −2 and 8."
+      "criteria": "1 point for both strict cases or a valid explanation using distance greater than 5 from 3. 1 point for the two outward rays with open endpoints at −2 and 8."
     },
     "retake": {
       "prompt": "Solve |3x + 6| > 15. Show both cases. Graph the solution on a number line.",
       "solution": "Either 3x + 6 < −15 or 3x + 6 > 15. Thus x < −7 or x > 3. Draw open circles at −7 and 3. Shade outward.",
-      "criteria": "1 point for both strict inequalities before solving. 1 point for the two outward rays with open endpoints at −7 and 3."
+      "criteria": "1 point for both strict cases or a valid explanation using distance greater than 5 from −2. 1 point for the two outward rays with open endpoints at −7 and 3."
     }
   },
   "module-9-lesson-3": {
@@ -1047,12 +1047,12 @@
     "initial": {
       "prompt": "Use the quadratic formula to solve 2x² + 2x − 3 = 0. Show the discriminant and give both exact roots.",
       "solution": "The discriminant is 2² − 4(2)(−3) = 28. Then x = (−2 ± √28)/4 = (−1 ± √7)/2.",
-      "criteria": "1 point for the discriminant 28 and correct formula substitution. 1 point for both exact roots (−1 ± √7)/2 or equivalents."
+      "criteria": "1 point for correct formula substitution and the matching discriminant (28 for the equation as given). Accept a consistent rescaling. 1 point for both exact roots (−1 ± √7)/2 or equivalents."
     },
     "retake": {
       "prompt": "Use the quadratic formula to solve 2x² − 2x − 5 = 0. Show the discriminant and give both exact roots.",
       "solution": "The discriminant is (−2)² − 4(2)(−5) = 44. Then x = (2 ± √44)/4 = (1 ± √11)/2.",
-      "criteria": "1 point for the discriminant 44 and correct formula substitution. 1 point for both exact roots (1 ± √11)/2 or equivalents."
+      "criteria": "1 point for correct formula substitution and the matching discriminant (44 for the equation as given). Accept a consistent rescaling. 1 point for both exact roots (1 ± √11)/2 or equivalents."
     }
   },
   "module-12-lesson-7": {

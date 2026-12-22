@@ -481,12 +481,12 @@
   },
   "unit-2-topic-13-day-34": {
     "initial": {
-      "prompt": "Solve log_(1/3)(x − 6) > −2. Show the domain restriction and explain the inequality direction.",
+      "prompt": "Solve log base 1/3 of (x − 6) > −2. Show the domain restriction and explain the inequality direction.",
       "solution": "Require x > 6. The logarithm decreases, so x − 6 < (1/3)^(−2) = 9. Thus 6 < x < 15.",
       "criteria": "1 point for requiring x > 6. 1 point for reversing the comparison because the logarithmic function decreases and obtaining 6 < x < 15."
     },
     "retake": {
-      "prompt": "Solve log_(1/4)(x − 3) > −2. Show the domain restriction and explain the inequality direction.",
+      "prompt": "Solve log base 1/4 of (x − 3) > −2. Show the domain restriction and explain the inequality direction.",
       "solution": "Require x > 3. The logarithm decreases, so x − 3 < (1/4)^(−2) = 16. Thus 3 < x < 19.",
       "criteria": "1 point for requiring x > 3. 1 point for reversing the comparison because the logarithmic function decreases and obtaining 3 < x < 19."
     }
@@ -531,12 +531,12 @@
     "initial": {
       "prompt": "Find h so that 32·4^x = 4^(x + h) for all real x. Justify your answer with exponent rules.",
       "solution": "Since 4^(x + h) = 4^x·4^h, require 4^h = 32. Then 2^(2h) = 2⁵ gives h = 5/2.",
-      "criteria": "1 point for using the shift rule to obtain 4^h = 32. 1 point for comparing powers of 2 to obtain h = 5/2."
+      "criteria": "1 point for using exponent rules to relate the multiplier to the horizontal shift. 1 point for finding h = 5/2."
     },
     "retake": {
       "prompt": "Find h so that 27·9^x = 9^(x + h) for all real x. Justify your answer with exponent rules.",
       "solution": "Since 9^(x + h) = 9^x·9^h, require 9^h = 27. Then 3^(2h) = 3³ gives h = 3/2.",
-      "criteria": "1 point for using the shift rule to obtain 9^h = 27. 1 point for comparing powers of 3 to obtain h = 3/2."
+      "criteria": "1 point for using exponent rules to relate the multiplier to the horizontal shift. 1 point for finding h = 3/2."
     }
   },
   "unit-2-topic-5-day-47": {
@@ -627,12 +627,12 @@
     "initial": {
       "prompt": "For x > 0, write log₂₇(x) as k·log₉(x). Use change of base to find k. Explain the vertical scale factor.",
       "solution": "Change of base gives k = ln(9)/ln(27) = 2/3. The output of log₂₇ is two thirds of the output of log₉ at each input.",
-      "criteria": "1 point for using the ratio ln(9)/ln(27). 1 point for simplifying to 2/3 and interpreting the vertical scaling."
+      "criteria": "1 point for using a valid change of base, such as log base 3 for both functions. 1 point for simplifying to 2/3 and interpreting the vertical scaling."
     },
     "retake": {
       "prompt": "For x > 0, write log₁₆(x) as k·log₈(x). Use change of base to find k. Explain the vertical scale factor.",
       "solution": "Change of base gives k = ln(8)/ln(16) = 3/4. The output of log₁₆ is three fourths of the output of log₈ at each input.",
-      "criteria": "1 point for using the ratio ln(8)/ln(16). 1 point for simplifying to 3/4 and interpreting the vertical scaling."
+      "criteria": "1 point for using a valid change of base, such as log base 2 for both functions. 1 point for simplifying to 3/4 and interpreting the vertical scaling."
     }
   },
   "unit-2-topic-13-day-47": {
@@ -745,12 +745,12 @@
   },
   "unit-3-topic-7-day-22": {
     "initial": {
-      "prompt": "A tide gauge reads 4 meters at the midline as the water rises at hour 0. The tide is sinusoidal with a 10-hour period and a 7-meter maximum. Write a height model. When does the water first reach 1 meter?",
+      "prompt": "A tide gauge reads 4 meters at the midline as the water rises at hour 0. The tide is sinusoidal with a 10-hour period and a 7-meter maximum. Write a height model. When does the water first reach 1 meter after hour 0?",
       "solution": "The amplitude is 7 − 4 = 3 meters. Use h(t) = 4 + 3 sin(πt/5) in meters. The first low tide occurs three quarters of a cycle later, at 7.5 hours.",
       "criteria": "1 point for a model with an upward midline crossing and the given period and maximum. 1 point for identifying 1 meter as the minimum and locating it at 7 hours and 30 minutes."
     },
     "retake": {
-      "prompt": "A platform moves sinusoidally. It passes its midline of 6 meters going down at second 0. It has a 14-second period and a 2-meter minimum. Write a height model. When does it first reach 10 meters?",
+      "prompt": "A platform moves sinusoidally. It passes its midline of 6 meters going down at second 0. It has a 14-second period and a 2-meter minimum. Write a height model. When does it first reach 10 meters after second 0?",
       "solution": "The amplitude is 6 − 2 = 4 meters. Use h(t) = 6 − 4 sin(πt/7) in meters. The first maximum occurs three quarters of a cycle later, at 10.5 seconds.",
       "criteria": "1 point for a model with a downward midline crossing and the given period and minimum. 1 point for identifying 10 meters as the maximum and locating it at 10 and a half seconds."
     }
@@ -939,12 +939,12 @@
     "initial": {
       "prompt": "For y = tan(x/3), give the vertical asymptotes nearest zero on both sides. Explain how you found them.",
       "solution": "Tangent is undefined when cosine is zero. The nearest such arguments are ±π/2. Solve x/3 = ±π/2 to get x = −3π/2 and x = 3π/2.",
-      "criteria": "1 point for using the nearest zeros of cosine at ±π/2. 1 point for both vertical lines x = ±3π/2."
+      "criteria": "1 point for explaining the nearest asymptotes using the parent tangent, the transformed period or equivalent reasoning. 1 point for both vertical lines x = ±3π/2."
     },
     "retake": {
       "prompt": "For y = tan(2x/5), give the vertical asymptotes nearest zero on both sides. Explain how you found them.",
       "solution": "Tangent is undefined when cosine is zero. The nearest such arguments are ±π/2. Solve 2x/5 = ±π/2 to get x = −5π/4 and x = 5π/4.",
-      "criteria": "1 point for using the nearest zeros of cosine at ±π/2. 1 point for both vertical lines x = ±5π/4."
+      "criteria": "1 point for explaining the nearest asymptotes using the parent tangent, the transformed period or equivalent reasoning. 1 point for both vertical lines x = ±5π/4."
     }
   },
   "unit-3-topic-9-day-47": {
@@ -1263,12 +1263,12 @@
     "initial": {
       "prompt": "A robot starts at (−8, 6) meters. Its constant velocity is (4, −3) meters per second. Find the distance traveled in 3 seconds. Give the final position and its distance from the origin.",
       "solution": "Speed is √(16 + 9) = 5 m/s. It travels 15 m. Its final position is (4, −3), which is 5 m from the origin.",
-      "criteria": "1 point for the travel distance using speed. 1 point for the final position and distance from the origin."
+      "criteria": "1 point for the travel distance using speed and time or the magnitude of the displacement. 1 point for the final position and distance from the origin."
     },
     "retake": {
       "prompt": "A robot starts at (9, −12) meters. Its constant velocity is (−3, 4) meters per second. Find the distance traveled in 5 seconds. Give the final position and its distance from the origin.",
       "solution": "Speed is 5 m/s, so it travels 25 m. Its final position is (−6, 8), which is 10 m from the origin.",
-      "criteria": "1 point for the travel distance using speed. 1 point for the final position and distance from the origin."
+      "criteria": "1 point for the travel distance using speed and time or the magnitude of the displacement. 1 point for the final position and distance from the origin."
     }
   },
   "unit-4-topic-10-day-34": {
@@ -1321,12 +1321,12 @@
   },
   "unit-4-topic-14-day-34": {
     "initial": {
-      "prompt": "Tanks A and B share 100 L. Each hour A sends 20% to B and B sends 30% to A at the same time. Use a column vector with A first. Write the transition matrix. The current state is (50, 50). Find the previous and next states. Verify a steady state. If the percentages changed, when would the inverse fail?",
+      "prompt": "Tanks A and B share 100 L. Each hour A sends 20% of its water to B. At the same time B sends 30% of its water to A. Use the volumes at the start of the hour. Use a column vector with A first. Write the transition matrix. The current state is (50, 50). Find the previous and next states. Verify a steady state. If the percentages changed, when would the inverse fail?",
       "solution": "Use rows (0.8, 0.3) and (0.2, 0.7). The states are (40, 60), (50, 50), (55, 45) L. At (60, 40) each sends 12 L. When the transfer percentages sum to 100%, the columns coincide. The determinant is zero and the inverse fails.",
       "criteria": "1 point for the matrix and both adjacent states. 1 point for the verified steady state and zero determinant condition."
     },
     "retake": {
-      "prompt": "Tanks A and B share 100 L. Each hour A sends 40% to B and B sends 10% to A at the same time. Use a column vector with A first. Write the transition matrix. The current state is (40, 60). Find the previous and next states. Verify a steady state. If the percentages changed, when would the inverse fail?",
+      "prompt": "Tanks A and B share 100 L. Each hour A sends 40% of its water to B. At the same time B sends 10% of its water to A. Use the volumes at the start of the hour. Use a column vector with A first. Write the transition matrix. The current state is (40, 60). Find the previous and next states. Verify a steady state. If the percentages changed, when would the inverse fail?",
       "solution": "Use rows (0.6, 0.1) and (0.4, 0.9). The states are (60, 40), (40, 60), (30, 70) L. At (20, 80) each sends 8 L. When the transfer percentages sum to 100%, the columns coincide. The determinant is zero and the inverse fails.",
       "criteria": "1 point for the matrix and both adjacent states. 1 point for the verified steady state and zero determinant condition."
     }
