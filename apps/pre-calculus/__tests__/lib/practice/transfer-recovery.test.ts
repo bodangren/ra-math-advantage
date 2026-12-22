@@ -336,7 +336,7 @@ it("matches the teacher report to every scored part and its actual earlier quest
     [906, "endpoint", 805],
     [906, "logarithmic", 906],
     [907, "rate", 803],
-    [907, "initial", 805],
+    [907, "initial", 106],
     [907, "output", 805],
     [907, "input", 802],
     [907, "fitA", 149],

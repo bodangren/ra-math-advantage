@@ -1,6 +1,33 @@
+import { logarithmsRecovery } from "./logarithms-recovery";
 import type { LessonCheck } from "@math-platform/lesson-renderer/components";
 import { modelingRecovery } from "./modeling-recovery";
 type Recovery = Omit<LessonCheck, "entry">;
+const intercept: Recovery = {
+  title: "Recover an intercept from a point and a slope",
+  earlierLesson: "Integrated Math 1, Lesson 5.1",
+  step: {
+    prompt: "A line has slope 3 and passes through (2, 11). Which equation fits?",
+    choices: ["y = 3x + 11", "y = 3x + 5", "y = 3x − 5"],
+    answer: "y = 3x + 5",
+    explanation: "Use 11 = 3 × 2 + c. Subtract 6 to obtain 5.",
+  },
+  retry: {
+    prompt: "A line passes through (4, 3) with slope −2. What is the vertical intercept?",
+    choices: ["11", "−5", "3"],
+    answer: "11",
+    explanation: "Subtract the product of slope and input from the output. Use 3 − (−8) = 11.",
+  },
+  returnTask: {
+    prompt: "The line z = 0.5x + c passes through (6, 2). Find c.",
+    choices: ["2", "5", "−1"],
+    answer: "−1",
+    explanation: "Subtract 0.5 × 6 from 2. This gives −1.",
+    choiceChecks: {
+      "2": "Which input belongs to the vertical intercept?",
+      "5": "Do you add or subtract the rise to move back to zero?",
+    },
+  },
+};
 const undo: Recovery = {
   title: "Exchange a power and its logarithm",
   earlierLesson: "Integrated Math 3, Lesson 6.1",
@@ -338,7 +365,8 @@ export function logsolveRecovery(row: number, part: string): Recovery | undefine
   }
   if (row === 907) {
     if (part === "rate") return quotient;
-    if (part === "initial" || part === "output") return value;
+    if (part === "initial") return intercept;
+    if (part === "output") return logarithmsRecovery(903, "check");
     if (part === "input") return predict;
     if (part === "fitA" || part === "fitB") return modelingRecovery(890, "slope");
   }

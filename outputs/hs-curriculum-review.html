@@ -700,8 +700,8 @@
           "title": "Construct and test logarithmic models",
           "parts": {
             "rate": "Subtract log inputs with the quotient rule",
-            "initial": "Convert a logarithmic value to a positive argument",
-            "output": "Convert a logarithmic value to a positive argument",
+            "initial": "Recover an intercept from a point and a slope",
+            "output": "Find the exponent that produces the argument",
             "input": "Recover a positive input from a logarithmic model",
             "fitA": "Fit a line to paired data",
             "fitB": "Fit a line to paired data"
@@ -68056,7 +68056,11 @@
         topic +
         " · Skill row " +
         n +
-        ". Give Direct entry before instruction. Review the missed step. Use Return after help. Give Independent confirmation without hints on a later day. Check the scope in each course. This work gives no automatic credit.</dd>"
+        ". Give Direct entry before instruction. Review the missed step. Use Return after help. Give Independent confirmation without hints on a later day. Check the scope in each course. This work gives no automatic credit." +
+        (row.Objectives === "APPC-2.13.A"
+          ? ' Check all four methods. <a target="_blank" rel="noopener noreferrer" href="#objective-APPC-2.13.A">Review exponential and logarithmic equations and inequalities together</a>.'
+          : "") +
+        "</dd>"
       );
     }
     function apLessonReview(id, row) {

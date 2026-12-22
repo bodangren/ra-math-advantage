@@ -1,3 +1,4 @@
+import { logsolveRecovery } from "./logsolve-recovery";
 import type { LessonCheck } from "@math-platform/lesson-renderer/components";
 import { sequencesRecovery } from "./sequences-recovery";
 type Recovery = Omit<LessonCheck, "entry">;
@@ -107,32 +108,6 @@ const log: Recovery = {
     },
   },
 };
-const intercept: Recovery = {
-  title: "Recover an intercept from a point and a slope",
-  earlierLesson: "Integrated Math 1, Lesson 5.1",
-  step: {
-    prompt: "A line has slope 3 and passes through (2, 11). Which equation fits?",
-    choices: ["y = 3x + 11", "y = 3x + 5", "y = 3x − 5"],
-    answer: "y = 3x + 5",
-    explanation: "Use 11 = 3 × 2 + c. Subtract 6 to obtain 5.",
-  },
-  retry: {
-    prompt: "A line passes through (4, 3) with slope −2. What is the vertical intercept?",
-    choices: ["11", "−5", "3"],
-    answer: "11",
-    explanation: "Subtract the product of slope and input from the output. Use 3 − (−8) = 11.",
-  },
-  returnTask: {
-    prompt: "The line z = 0.5x + c passes through (6, 2). Find c.",
-    choices: ["2", "5", "−1"],
-    answer: "−1",
-    explanation: "Subtract 0.5 × 6 from 2. This gives −1.",
-    choiceChecks: {
-      "2": "Which input belongs to the vertical intercept?",
-      "5": "Do you add or subtract the rise to move back to zero?",
-    },
-  },
-};
 const undo: Recovery = {
   title: "Convert an exponent back to the original value",
   earlierLesson: "AP Precalculus, Topic 2.9",
@@ -168,7 +143,7 @@ export function semilogRecovery(row: number, part: string): Recovery | undefined
   if (row === 909) {
     if (part === "first") return log;
     if (part === "slope") return sequencesRecovery(891, "difference");
-    if (part === "intercept") return intercept;
+    if (part === "intercept") return logsolveRecovery(907, "initial");
     if (part === "initial" || part === "base") return undo;
   }
   return undefined;

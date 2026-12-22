@@ -129,3 +129,14 @@ it("preserves the four skills, every part and the written checks", () => {
   expect(logsolveTransfer(903, 0)).toBeUndefined();
   expect(logsolveRecovery(903, "domain")).toBeUndefined();
 });
+
+it("separates solving for a constant, evaluating a log and undoing a log", () => {
+  const initial = logsolveRecovery(907, "initial")!;
+  const output = logsolveRecovery(907, "output")!;
+  const inverse = logsolveRecovery(906, "endpoint")!;
+  expect(initial.earlierLesson).toBe("Integrated Math 1, Lesson 5.1");
+  expect(initial.step.prompt).toMatch(/slope/);
+  expect(output.earlierLesson).toBe("Integrated Math 3, Lesson 6.3");
+  expect(output.step.prompt).toMatch(/log_2\(32\)/);
+  expect(new Set([initial.title, output.title, inverse.title]).size).toBe(3);
+});

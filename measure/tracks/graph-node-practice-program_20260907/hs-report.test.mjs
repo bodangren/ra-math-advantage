@@ -3998,7 +3998,7 @@ test("AP practice history separates the latest missed operations from written wo
   });
   await run(...all);
   assert.equal(await list.locator("article").count(),72);
-  assert.equal(await list.locator("[data-operation]").count(),247);
+  assert.equal(await list.locator("[data-operation]").count(),248);
   assert.equal(await list.locator("[data-ap-written]").count(),72);
   assert.equal(await list.locator(".key:visible").count(),0);
   const model = list.locator('[data-practice-row="271"]');
@@ -5452,4 +5452,47 @@ test("compare AP practice parts by strand without converting links to credit", a
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await page.fill("#transfer-earlier", "2026-12-02");
   assert.equal(await panel.locator("[data-comparison]").count(), 0);
+});
+
+test("connect AP equations and inequalities to all four methods without giving combined credit", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({viewport: {width: 390, height: 850}});
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Student progress" }).click();
+  const panel = page.locator("#transfer-review");
+  await panel.locator("summary").first().click();
+  await page.fill("#transfer-earlier", "2026-12-01");
+  await page.fill("#transfer-current", "2026-12-15");
+  const work = (id, total, misses) => ["APPC", "transfer.v1", "2026-12-03T12:00:00.000Z", id, 1,
+    total - misses.length, total, misses.join(",") || "-"].join("\t");
+  const run = async (...rows) => {
+    await page.fill("#transfer-evidence", rows.join("\n"));
+    await panel.getByRole("button", { name: "Review skill checks" }).click();
+  };
+  const equations = work(905,5,[]);
+  const inequalities = work(906,5,[]);
+  const models = work(907,6,["initial","output"]);
+  for (const r of [equations, inequalities]) {
+    await run(r);
+    const link = panel.locator('a[href="#objective-APPC-2.13.A"]');
+    assert.equal(await link.count(),1);
+    assert.match(await link.innerText(),/equations and inequalities/);
+    assert.match(await panel.locator("#transfer-list").innerText(), /four methods/);
+  }
+  await run(equations, inequalities, models);
+  const steps = panel.locator('[data-practice-row="907"] [data-operation]');
+  assert.equal(await steps.count(), 2);
+  assert.equal(await steps.nth(0).locator('a[href="#skills-106"]').count(), 1);
+  assert.equal(await steps.nth(1).locator('a[href="#skills-805"]').count(), 1);
+  assert.equal(await page.locator("#standard-results").inputValue(),"");
+  assert.equal(await page.locator("#appc-evidence").inputValue(),"");
+  const [sheet] = await Promise.all([
+    page.waitForEvent("popup"),
+    panel.locator('a[href="#objective-APPC-2.13.A"]').first().click(),
+  ]);
+  await sheet.waitForLoadState();
+  assert.equal(await sheet.locator("#sheet article").count(),4);
+  assert.equal(await sheet.locator("#sheet .key:visible").count(),0);
+  assert.ok(await sheet.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 });
