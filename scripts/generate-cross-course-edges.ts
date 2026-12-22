@@ -1,13 +1,15 @@
 #!/usr/bin/env tsx
 // Generate cross-course equivalent_to edges across IM1, IM2, IM3, and PreCalc.
 //
-// Usage:  npx tsx scripts/generate-cross-course-edges.ts
+// Use --review-dir <new directory> to inspect proposals without changing the saved graph.
+// Usage:  npx tsx scripts/generate-cross-course-edges.ts [--review-dir <directory>]
 //
 // Output:
 //   packages/math-content/src/knowledge-space/cross-course-edges.json
 //   measure/skill-graph-cross-course-equivalence-audit.md
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { isDeepStrictEqual, parseArgs } from "node:util";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -45,7 +47,7 @@ function loadEdges(filePath: string): KnowledgeSpaceEdge[] {
 }
 
 function writeJson(filePath: string, data: unknown): void {
-  writeFileSync(filePath, JSON.stringify(data, null, 2) + "\n", "utf-8");
+  writeFileSync(filePath, JSON.stringify(data, null, 2) + "\n", { flag: "wx" });
 }
 
 // ---------------------------------------------------------------------------
@@ -84,6 +86,9 @@ const COURSES = [
 // ---------------------------------------------------------------------------
 
 function main(): void {
+  const { values } = parseArgs({ options: { "review-dir": { type: "string" } } });
+  const reviewDir = values["review-dir"];
+  if (reviewDir === "") throw new Error("Specify a new directory for the proposals.");
   const courses = COURSES.map((cfg) => {
     const nodes = loadNodes(resolve(ROOT, cfg.nodesPath));
     const edges = loadEdges(resolve(ROOT, cfg.edgesPath));
@@ -121,6 +126,7 @@ function main(): void {
   if (validationErrors > 0) {
     console.error(`\n${validationErrors} validation errors found!`);
     process.exitCode = 1;
+    return;
   } else {
     console.log("All edges pass endpoint validation");
   }
@@ -180,18 +186,36 @@ function main(): void {
   // Write cross-course-edges.json
   // ---------------------------------------------------------------------------
 
-  const outputPath = resolve(
-    ROOT,
-    "packages/math-content/src/knowledge-space/cross-course-edges.json",
+  const outputPath = reviewDir
+    ? resolve(reviewDir, "cross-course-edges.json")
+    : resolve(ROOT, "packages/math-content/src/knowledge-space/cross-course-edges.json");
+  const auditPath = resolve(
+    reviewDir || resolve(ROOT, "measure"),
+    "skill-graph-cross-course-equivalence-audit.md",
   );
-  writeJson(outputPath, equivEdges);
-  console.log(`\nWrote ${equivEdges.length} edges to cross-course-edges.json`);
 
-  // ---------------------------------------------------------------------------
-  // Write audit report
-  // ---------------------------------------------------------------------------
-
-  const auditPath = resolve(ROOT, "measure/skill-graph-cross-course-equivalence-audit.md");
+  // IDs depend on sort order. A new pair can give an existing ID a different meaning.
+  if (reviewDir) {
+    if (existsSync(reviewDir)) {
+      console.error("The review directory already exists. Specify a new directory.");
+      process.exitCode = 1;
+      return;
+    }
+    mkdirSync(reviewDir);
+  }
+  if (existsSync(outputPath)) {
+    if (!isDeepStrictEqual(loadJson(outputPath), equivEdges)) {
+      console.error(
+        "The proposals differ from the saved graph. Use --review-dir <new directory> to compare them.",
+      );
+      process.exitCode = 1;
+      return;
+    }
+    console.log("The saved graph matches the proposals.");
+  } else {
+    writeJson(outputPath, equivEdges);
+    console.log(`Wrote ${equivEdges.length} proposals to ${outputPath}`);
+  }
 
   const lines: string[] = [
     "# Cross-Course Equivalence Audit",
@@ -289,7 +313,7 @@ function main(): void {
   lines.push("---");
   lines.push("");
   lines.push(
-    "_This audit is machine-generated. Review low-confidence edges before promoting to source truth. High-confidence components should be spot-checked manually before SRS projection integration._",
+    "_These links are proposals. Check both skills and the required work before transferring credit. A shared standard or title alone cannot establish mastery._",
   );
   lines.push("");
 

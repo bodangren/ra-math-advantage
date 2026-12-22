@@ -12,6 +12,7 @@ export default defineConfig({
       "__tests__/openrouter-only.test.ts",
       "__tests__/openrouter-s4-adversarial.test.ts",
       "__tests__/remediate-concept-blueprints.test.ts",
+      "__tests__/generate-cross-course-edges.test.ts",
       "__tests__/oxc-toolchain-gates.test.ts",
       "__tests__/vinext-oxc-gates-script.test.ts",
     ],
