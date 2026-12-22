@@ -1,7 +1,8 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
-   The [AP modeling review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-transformations-and-models-on-22-december) covers seven more skills and 21 written problems. All 14 Unit 1 topics have scored checks. Twelve Unit 1 graph skills still need a separate review. Check repeated errors with a new question.
+   The [AP Unit 1 graph review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-unit-1-graph-skills-on-22-december) covers the last 12 of 47 skills. Teachers can review the original graphs and 36 more written tasks. Continue with Topics 2.1 and 2.2.
+   The [AP modeling review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-transformations-and-models-on-22-december) covers seven more skills and 21 written problems. All 14 Unit 1 topics have scored checks. Check repeated errors with a new question.
    The [AP rational function review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-rational-functions-on-22-december) adds ten scored checks and 30 written problems. Teachers can trace 66 of 74 earlier steps to a graph skill. Verify student work before a decision.
    The [practice review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#different-problems-after-a-correction-on-22-december) covers all four local apps. Teachers can check 126 skills after a full correction on 201 assigned IM3 tasks. Verify the school editions before use.
    The [student correction review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#student-corrections-on-22-december) covers three IM2 checks, saved IM3 scores and 17 AP skills. A correction alone cannot establish mastery. School verification remains open.

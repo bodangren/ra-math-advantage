@@ -550,7 +550,8 @@ This is in-scope implementation. Use the existing graph repair plans as detailed
     - [x] Correct the sign of the transformed asymptote and explain the two output intervals in Topic 1.12. Correct five Unit 1 guides that label function graphs as periodic modeling. `ecf3d90ff`
     - [x] Verify [AP Topics 1.12 to 1.14](./hs-curricular-coherence-review.md#ap-transformations-and-models-on-22-december). Check the model choice, restrictions, earlier steps and a separate attempt. Keep Topic 3.8. `7848dd569`
     - [x] Show when two AP attempts or skills suggest the same earlier question. Verify related residual errors and a separate capacity error. Check corrections and missing attempts. `7848dd569`
-    - [ ] Review the 12 Unit 1 skills without a separate scored check. Start with graph construction, signs and rates in Topic 1.1. Distinguish drawing a graph from selecting one.
+    - [x] Verify the last 12 [AP Unit 1 skill checks](./hs-curricular-coherence-review.md#ap-unit-1-graph-skills-on-22-december). Check signs, rates, zeros and end behavior. Keep the drawing and calculator work for teacher review. `3968a9706`
+    - [x] Show teachers the same curves and straight segments that students saw. Include the coordinates for straight segments. Check eight attempts in both views. `7441c3dfb`
     - [ ] Continue independent checks in Units 2 to 4. Start with sequences, equal intervals and extension to real inputs in Topics 2.1 and 2.2. Verify each scoring decision and the link to earlier work.
     - [ ] Verify the return to a different independent problem in each school course. Test a student who enters a later course without earlier results. Confirm the teacher decision before the student skips work.
     - [ ] Verify the [school release path](./hs-curricular-coherence-review.md#school-release-on-22-december) in the release tracks. Check the IM3 and AP Precalculus pilot. Verify both later imports before reporting four courses live.

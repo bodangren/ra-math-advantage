@@ -50,6 +50,24 @@ The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) cover
 
 Use the release tracks for deployment. Check sign-in, enrollment, assignments and the teacher gradebook on the school domain. Confirm that an IM3 Lesson 1.1 score survives a reload. Rehearse with 40 test accounts on one network. Verify export and deletion with test records. Get school data terms and Daniel's class approval before real students participate. The local checks below do not establish school readiness.
 
+### AP Unit 1 graph skills on 22 December
+
+All 47 distinct Unit 1 skills now have separate scored practice. Unit 1 has 48 placements. Row 860 occurs in Topics 1.2 and 1.3. A result from Topic 1.2 does not establish mastery of both tasks. With Topic 3.8, the [teacher report](../../../outputs/hs-curriculum-review.html) covers 48 of the 112 distinct AP skill rows. The other 64 rows in Units 2 to 4 still need review for this type of practice. Some already have lesson activities.
+
+Each of the 12 new skills has 12 question variants and three written tasks with keys. A set of 48 questions has 197 scored parts. A wrong answer suggests an earlier step. Of 117 different earlier steps, 109 link to a graph skill. The [other eight](#ap-rational-functions-on-22-december) identify a lesson and a question.
+
+| Topic and written tasks | Skill rows | New parts per set | What the teacher checks |
+|---|---|---:|---|
+| [1.1](../../../apps/pre-calculus/curriculum/skill-checks/graphs.json) | 42, 853, 854, 855 | 16 | Check the complete drawing. Distinguish the sign of the output from the sign of the rate. Compare changes over equal intervals. |
+| [1.5](../../../apps/pre-calculus/curriculum/skill-checks/zeros.json) | 753, 776, 869, 871 | 18 | Check real zeros. Verify the real coefficient assumption before using conjugate pairs. Relate multiplicity to the sign on each side of a zero. |
+| [1.6](../../../apps/pre-calculus/curriculum/skill-checks/tails.json) | 873, 875, 876, 877 | 16 | Check both ends. Ask for the calculator settings and the sketch. Compare the sketch with both limits. |
+
+For example, a student can find the turning point in [row 42](../../../outputs/hs-curriculum-review.html#skills-42) and miss the first zero. Keep the correct mark. Use IM1 Lesson 3.4 to check where a line meets the time axis. Ask the student to solve a second example. Return to the graph and give a different problem. Check the axes and both segments on paper. A correct response does not award IM1 credit.
+
+**Local verification.** The student route now accepts row 42. It rejects 042 and a row from the wrong topic. In a disposable class at a screen width of 390 pixels, a student missed all 50 new parts. The student used the earlier steps and answered 12 different questions correctly. The teacher saw all 24 attempts. The report removed the earlier suggestions and retained the written checks. All 36 written tasks and keys opened. A second test matched the plots in the student and teacher views for eight attempts. Both views include coordinates for straight segments.
+
+The AP suite passed 8,109 tests before the final change to the teacher view. One source check skipped the unavailable Passwater files. The 107 report tests, 66 Integrated Math assessment tests and two shared component tests passed. After the change, 275 focused tests passed. They covered 348 of 354 measured lines. Formatting, lint, type checks, builds and Measure Doctor passed in the isolated copy. School verification remains open.
+
 ### AP transformations and models on 22 December
 
 Each of the 14 instructional topics in Unit 1 now offers a scored skill check. The [teacher report](../../../outputs/hs-curriculum-review.html) also covers Topic 3.8. The 36 checks have 12 variants each. One set has 147 scored parts. Teachers can follow 88 of 96 earlier steps to a related graph skill. The [eight remaining steps](#ap-rational-functions-on-22-december) have a lesson reference. A prompt can test only part of the skill.
@@ -68,7 +86,7 @@ For example, a student might select a model correctly in [889](../../../outputs/
 
 **Coverage limits.** The candidate includes 112 distinct skill rows with at least one AP placement. The 36 checks cover 27 rows with a direct placement and nine with narrower evidence. Row 821 checks part of the rational modeling objective. The check for 890 uses a line. Use the separate written tasks to check quadratic and cubic fits. No practice score grants credit in another course.
 
-Of the 47 distinct rows in Unit 1, the following 12 lack a separate check in this practice flow. Some have other lesson exercises or written checks.
+At this stage, 12 of the 47 distinct Unit 1 rows lacked a separate check. The [next review](#ap-unit-1-graph-skills-on-22-december) covered these rows.
 
 - Topic 1.1 has rows 42, 853, 854 and 855. Check graph construction, the sign of the rate, its change and the sign of the function.
 - Topic 1.5 has rows 753, 776, 869 and 871. Check real zeros, conjugate zeros, parity and multiplicity.
@@ -876,7 +894,7 @@ The isolated IM3 run passed 8,288 tests before the final standard corrections. T
 
 ### AP practice history and earlier skills on 22 December
 
-The Advanced Placement (AP) Precalculus gradebook shows the last 100 practice submissions in the class view. Use the [skill history](../../../apps/pre-calculus/app/teacher/gradebook/%5Bstudent%5D/page.tsx) for older attempts on the 36 independent skill checks in Topics 1.1–1.14 and 3.8. This history covers scored skill checks. It excludes optional review answers and written grades.
+The Advanced Placement (AP) Precalculus gradebook shows the last 100 practice submissions in the class view. Use the [skill history](../../../apps/pre-calculus/app/teacher/gradebook/%5Bstudent%5D/page.tsx) for older attempts on the 48 independent skill checks in Topics 1.1–1.14 and 3.8. This history covers scored skill checks. It excludes optional review answers and written grades.
 
 1. Open **Gradebook**. Select the student. Under **Practice results**, select **Review all skill checks**. Verify the student and class against school records. Work can span classes.
 2. Copy the practice rows. Use **Older practice** until you have all relevant pages. Each page examines up to 50 submissions. A page can have no skill checks. If you use a [temporary key](#temporary-review-keys-on-21-december), enter the same key on each page. Keep all rows private.
@@ -886,7 +904,7 @@ The Advanced Placement (AP) Precalculus gradebook shows the last 100 practice su
 
 **Example.** On [skill 870](../../../outputs/hs-curriculum-review.html#skills-870), distinguish a sign error in the conjugate from an incorrect constant. Ask the student to identify the conjugate of 5 − 2i. If this step fails, check [skill 776](../../../outputs/hs-curriculum-review.html#skills-776) in Integrated Math 3 (IM3) Lesson 3.5. If only the product fails, check [complex multiplication](../../../outputs/hs-curriculum-review.html#skills-751) in IM3 Lesson 1.3. Preserve the correct conjugate. Then ask for a new factorization.
 
-**Evidence limits.** The [server](../../../apps/pre-calculus/convex/transferPractice.ts) checks the activity, submission time, original answers, marks and score. The copied rows omit names, school identifiers, answers and feedback. The report checks row consistency. It cannot establish the identity of a student from pasted text. The [updated practice review](#ap-transformations-and-models-on-22-december) covers 96 operations. Of these, 88 link to a related skill. The other eight give the lesson and question only. A check can use the same skill as the target. No practice row grants credit, changes placement or enters a MAP Growth comparison.
+**Evidence limits.** The [server](../../../apps/pre-calculus/convex/transferPractice.ts) checks the activity, submission time, original answers, marks and score. The copied rows omit names, school identifiers, answers and feedback. The report checks row consistency. It cannot establish the identity of a student from pasted text. The [updated practice review](#ap-unit-1-graph-skills-on-22-december) covers 117 operations. Of these, 109 link to a related skill. The other eight give the lesson and question only. A check can use the same skill as the target. No practice row grants credit, changes placement or enters a MAP Growth comparison.
 
 **Local verification.** The first tests found no history query, gradebook link or practice panel. Tests checked 216 attempts over five pages. The [question test](../../../apps/pre-calculus/__tests__/lib/practice/transfer-recovery.test.ts) checked the operation and earlier question for all 924 scored parts. In a disposable local class, a student submitted one question in the browser. The same signed-in session sent 107 more attempts through the scoring route. The first browser check failed to locate the populated export field by its label. The corrected check read 50, 50 and 8 rows from the three pages. The teacher report matched all 108 results and 55 review paths. The link to skill 776 opened the correct skill. We verified the view at 390 pixels.
 
