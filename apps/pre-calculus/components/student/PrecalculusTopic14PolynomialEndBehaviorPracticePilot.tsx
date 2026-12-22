@@ -18,6 +18,7 @@ import { generateTopic14PolynomialEndBehaviorOutput } from "@math-platform/math-
 
 import {
   PRECALCULUS_TOPIC_14_POLYNOMIAL_END_BEHAVIOR_GUIDED_ACTIVITY_ID,
+  PRECALCULUS_TOPIC_14_POLYNOMIAL_END_BEHAVIOR_NODE_ID,
   PRECALCULUS_TOPIC_14_POLYNOMIAL_END_BEHAVIOR_INDEPENDENT_ACTIVITY_ID,
 } from "@/lib/learning-evidence/precalc-pilot";
 
@@ -98,8 +99,10 @@ export function PrecalculusTopic14PolynomialEndBehaviorPracticePilot({
   mode: requestedMode,
   knowledgeState,
   startOnFormB = false,
+  earlierCheckRows,
 }: {
   startOnFormB?: boolean;
+  earlierCheckRows?: readonly number[];
   mode?: PrecalculusTopic14PolynomialEndBehaviorPracticeMode;
   knowledgeState?: PrecalculusTopic14PolynomialEndBehaviorKnowledgeState;
 }) {
@@ -255,6 +258,8 @@ export function PrecalculusTopic14PolynomialEndBehaviorPracticePilot({
         </p>
       )}
       <OptionalPracticeLink
+        earlierCheckRows={earlierCheckRows}
+        targetNodeId={PRECALCULUS_TOPIC_14_POLYNOMIAL_END_BEHAVIOR_NODE_ID}
         topic="1.4"
         index={1}
         blocked={status === "idle" && knowledgeState?.readiness === "blocked"}

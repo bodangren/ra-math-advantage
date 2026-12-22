@@ -221,7 +221,7 @@ function respond(score: number, maxScore: number, receipt: unknown = saved) {
 }
 
 function expectPracticeLink(topic: string, index: number) {
-  const link = screen.getByRole("link");
+  const link = screen.getByRole("link", { name: /Optional practice/ });
   expect(link).toHaveTextContent(/optional practice/i);
   expect(link).toHaveTextContent(lessonChecks[topic][index].title);
   expect(link).toHaveTextContent(/opens in a new tab/i);
@@ -276,17 +276,41 @@ it.each(checks)(
       expect(screen.queryByRole("link")).toBeNull();
     }
     rerender(<Pilot knowledgeState={blocked} />);
+    expect(screen.queryByRole("link", { name: /Independent check/ })).toBeNull();
+    rerender(<Pilot knowledgeState={blocked} earlierCheckRows={[776, 859, 868]} />);
     expect(screen.getByText(/you can try this problem/i)).toBeVisible();
     expect(screen.queryByText(/Review prerequisite skills/i)).toBeNull();
     if (Pilot !== PrecalculusTopic15LeastPolynomialDegreePracticePilot) {
       expect(screen.getByText(/the app cannot confirm the earlier skill/i)).toBeVisible();
     }
-    expectPracticeLink(topic, index);
+    const earlierRow =
+      Pilot === PrecalculusTopic12PointwisePracticePilot
+        ? 859
+        : Pilot === PrecalculusTopic14PolynomialEndBehaviorPracticePilot
+          ? 868
+          : Pilot === PrecalculusTopic15LeastPolynomialDegreePracticePilot
+            ? 776
+            : undefined;
+    function expectEarlierCheck() {
+      expectPracticeLink(topic, index);
+      const check = screen.queryByRole("link", { name: /Independent check/ });
+      if (!earlierRow) {
+        expect(check).toBeNull();
+        return;
+      }
+      expect(check).toHaveAttribute("href", "/student/lessons/" + topic + "/checks/" + earlierRow);
+      expect(check).toHaveAttribute("target", "_blank");
+      expect(check).toHaveAttribute("rel", "noopener noreferrer");
+      expect(screen.getByText(/your teacher can see this result/i)).toHaveTextContent(
+        /no mastery credit/i,
+      );
+    }
+    expectEarlierCheck();
     respond(maxScore - 1, maxScore);
     fireEvent.click(screen.getByText("Submit fixture"));
     expect(screen.queryByRole("link")).toBeNull();
     await screen.findByRole("button", { name: "Start new attempt" });
-    expectPracticeLink(topic, index);
+    expectEarlierCheck();
   },
 );
 

@@ -18,6 +18,7 @@ import { generateTopic15LeastPolynomialDegreeOutput } from "@math-platform/math-
 
 import {
   PRECALCULUS_TOPIC_15_LEAST_POLYNOMIAL_DEGREE_GUIDED_ACTIVITY_ID,
+  PRECALCULUS_TOPIC_15_LEAST_POLYNOMIAL_DEGREE_NODE_ID,
   PRECALCULUS_TOPIC_15_LEAST_POLYNOMIAL_DEGREE_INDEPENDENT_ACTIVITY_ID,
 } from "@/lib/learning-evidence/precalc-pilot";
 
@@ -92,8 +93,10 @@ export function PrecalculusTopic15LeastPolynomialDegreePracticePilot({
   mode: requestedMode,
   knowledgeState,
   startOnFormB = false,
+  earlierCheckRows,
 }: {
   startOnFormB?: boolean;
+  earlierCheckRows?: readonly number[];
   mode?: PrecalculusTopic15LeastPolynomialDegreePracticeMode;
   knowledgeState?: PrecalculusTopic15LeastPolynomialDegreeKnowledgeState;
 }) {
@@ -255,6 +258,8 @@ export function PrecalculusTopic15LeastPolynomialDegreePracticePilot({
         </p>
       )}
       <OptionalPracticeLink
+        earlierCheckRows={earlierCheckRows}
+        targetNodeId={PRECALCULUS_TOPIC_15_LEAST_POLYNOMIAL_DEGREE_NODE_ID}
         topic="1.5"
         index={1}
         blocked={status === "idle" && knowledgeState?.readiness === "blocked"}

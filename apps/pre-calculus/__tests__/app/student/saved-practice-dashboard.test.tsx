@@ -112,6 +112,53 @@ describe("student saved-practice dashboard", () => {
       "#math.precalc.skill.1.2.compare-rates-of-change-across-intervals-independent_practice",
     );
   });
+  it("restores separate prerequisite checks for the three matching saved misses", async () => {
+    const Page = (await import("@/app/student/dashboard/page")).default;
+    const {
+      PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_NODE_ID,
+      PRECALCULUS_TOPIC_14_POLYNOMIAL_END_BEHAVIOR_NODE_ID,
+      PRECALCULUS_TOPIC_15_LEAST_POLYNOMIAL_DEGREE_NODE_ID,
+    } = await import("@/lib/learning-evidence/precalc-pilot");
+    const cases = [
+      [PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_NODE_ID, 1, "1.2/checks/859"],
+      [PRECALCULUS_TOPIC_14_POLYNOMIAL_END_BEHAVIOR_NODE_ID, 2, "1.4/checks/868"],
+      [PRECALCULUS_TOPIC_15_LEAST_POLYNOMIAL_DEGREE_NODE_ID, 1, "1.5/checks/776"],
+    ] as const;
+    const saved = {
+      assignments: [],
+      dueReviews: [],
+      independentMisses: cases.map(([nodeId, maxScore]) => ({
+        nodeId,
+        score: 0,
+        maxScore,
+        attempt: 2,
+        feedback: "Saved score.",
+        alternate: true,
+      })),
+    };
+    mocks.query.mockResolvedValueOnce({ ...saved, earlierCheckRows: [] });
+    const first = render(await Page());
+    const limited = within(screen.getByRole("region", { name: "Independent practice to review" }));
+    expect(limited.queryByRole("link", { name: /Independent check/ })).toBeNull();
+    expect(limited.getAllByRole("link", { name: /Optional practice/ })).toHaveLength(3);
+    first.unmount();
+    mocks.query.mockResolvedValueOnce({ ...saved, earlierCheckRows: [776, 859, 868] });
+    render(await Page());
+    const review = within(screen.getByRole("region", { name: "Independent practice to review" }));
+    const articles = review.getAllByRole("article");
+    expect(articles).toHaveLength(3);
+    cases.forEach(([id, , path], i) => {
+      const card = within(articles[i]);
+      expect(card.getByRole("link", { name: /Independent check/ })).toHaveAttribute(
+        "href",
+        "/student/lessons/" + path,
+      );
+      expect(card.getByRole("link", { name: /Return to independent practice/ })).toHaveAttribute(
+        "href",
+        "#" + id + "-independent_practice",
+      );
+    });
+  });
   it.each([false, true])(
     "switches only the missed independent table after Form B = %s",
     async (alternate) => {

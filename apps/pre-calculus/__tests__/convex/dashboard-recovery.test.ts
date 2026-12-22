@@ -1,5 +1,6 @@
 import { expect, it } from "vitest";
 import { generateTopic12TableAverageRateChoice } from "@math-platform/math-content/knowledge-space";
+import { seedTransferPractice } from "@/convex/seed";
 import { getDashboardData } from "@/convex/student";
 import {
   createTopic12TableAverageRateSubmission,
@@ -268,4 +269,23 @@ it("uses the teacher's 100 most recent submissions without reviving an older mis
   expect((await read()).independentMisses).toHaveLength(1);
   rows.activity_submissions!.push({ _id: "new", userId: "student", stableActivityId: "another" });
   expect((await read()).independentMisses).toEqual([]);
+});
+
+it("offers only published checks with a single usable earlier activity", async () => {
+  const { rows, read, ctx } = await setup();
+  expect((await read()).earlierCheckRows).toEqual([]);
+  await Reflect.get(seedTransferPractice, "_handler")(ctx, {});
+  expect((await read()).earlierCheckRows.sort()).toEqual([776, 859, 868]);
+  const first = rows.activities!.find((a) => a.props?.row === 859)!;
+  const second = rows.activities!.find((a) => a.props?.row === 868)!;
+  rows.activities!.push({ ...second, _id: "duplicate" });
+  for (const status of ["rejected", "needs_changes"]) {
+    first.approval = { status };
+    expect((await read()).earlierCheckRows).toEqual([776]);
+  }
+  const lesson = rows.lessons!.find((l) => l.unitNumber === 1 && l.orderIndex === 5)!;
+  for (const version of rows.lesson_versions!) {
+    if (version.lessonId === lesson._id) version.status = "draft";
+  }
+  expect((await read()).earlierCheckRows).toEqual([]);
 });

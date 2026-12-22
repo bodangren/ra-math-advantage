@@ -3,6 +3,7 @@ import { v } from "convex/values";
 import nodes from "../curriculum/skill-graph/nodes.json";
 import type { Id } from "./_generated/dataModel";
 import { activeProfile, dashboardSource } from "./dashboardIntroduction";
+import { transferState } from "./transferPractice";
 import { publishedVersion } from "./course";
 import { sameActivityJson } from "./activities";
 import { dashboardChecks } from "../lib/practice/dashboard-checks";
@@ -143,7 +144,7 @@ export const getDashboardData = internalQuery({
   handler: async (ctx, { userId }) => {
     if (!(await activeProfile(ctx, userId, "student"))) throw new Error("Forbidden");
     const now = new Date();
-    const [independentMisses, dueCards, enrollments] = await Promise.all([
+    const [independentMisses, dueCards, enrollments, earlierCheckRows] = await Promise.all([
       recentIndependentMisses(ctx, userId, now.getTime()),
       ctx.db
         .query("srs_cards")
@@ -155,6 +156,13 @@ export const getDashboardData = internalQuery({
         .query("class_enrollments")
         .withIndex("by_student", (q) => q.eq("studentId", userId))
         .take(100),
+      Promise.all(
+        dashboardChecks.map(async ([, , topic, , check]) => {
+          if (!check) return null;
+          const state = await transferState(ctx, userId, check.row);
+          return state?.skill.topic === topic && (await published(ctx, topic)) ? check.row : null;
+        }),
+      ),
     ]);
     const assignments = [];
     for (const enrollment of enrollments.filter((e) => e.status === "active")) {
@@ -178,6 +186,7 @@ export const getDashboardData = internalQuery({
     return {
       assignments,
       independentMisses,
+      earlierCheckRows: earlierCheckRows.filter((row) => row !== null),
       dueReviews: dueCards.map((card) => ({
         id: card._id,
         title: nodes.nodes.find((n) => n.id === card.objectiveId)?.title ?? card.objectiveId,

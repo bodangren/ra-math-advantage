@@ -246,6 +246,8 @@ export default async function StudentDashboard() {
                   {miss.alternate && <p>{formBLabel}</p>}
                   <p>{miss.feedback}</p>
                   <OptionalPracticeLink
+                    earlierCheckRows={dashboard.earlierCheckRows}
+                    targetNodeId={nodeId}
                     topic={topic}
                     index={index}
                     blocked={false}
@@ -390,10 +392,12 @@ export default async function StudentDashboard() {
         <PrecalculusTopic12PointwiseWorkedPilot />
       </DashboardExample>
       <PrecalculusTopic12PointwisePracticePilot
+        earlierCheckRows={dashboard.earlierCheckRows}
         knowledgeState={pointwiseKnowledgeState}
         mode="guided_practice"
       />
       <PrecalculusTopic12PointwisePracticePilot
+        earlierCheckRows={dashboard.earlierCheckRows}
         knowledgeState={pointwiseKnowledgeState}
         mode="independent_practice"
         {...resumePractice(pointwiseKnowledgeState)}
@@ -528,10 +532,12 @@ export default async function StudentDashboard() {
         <PrecalculusTopic14PolynomialEndBehaviorWorkedPilot />
       </DashboardExample>
       <PrecalculusTopic14PolynomialEndBehaviorPracticePilot
+        earlierCheckRows={dashboard.earlierCheckRows}
         knowledgeState={polynomialEndBehaviorKnowledgeState}
         mode="guided_practice"
       />
       <PrecalculusTopic14PolynomialEndBehaviorPracticePilot
+        earlierCheckRows={dashboard.earlierCheckRows}
         knowledgeState={polynomialEndBehaviorKnowledgeState}
         mode="independent_practice"
         {...resumePractice(polynomialEndBehaviorKnowledgeState)}
@@ -556,10 +562,12 @@ export default async function StudentDashboard() {
         <PrecalculusTopic15LeastPolynomialDegreeWorkedPilot />
       </DashboardExample>
       <PrecalculusTopic15LeastPolynomialDegreePracticePilot
+        earlierCheckRows={dashboard.earlierCheckRows}
         knowledgeState={leastPolynomialDegreeKnowledgeState}
         mode="guided_practice"
       />
       <PrecalculusTopic15LeastPolynomialDegreePracticePilot
+        earlierCheckRows={dashboard.earlierCheckRows}
         knowledgeState={leastPolynomialDegreeKnowledgeState}
         mode="independent_practice"
         {...resumePractice(leastPolynomialDegreeKnowledgeState)}

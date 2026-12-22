@@ -12,6 +12,7 @@ import { generateTopic12PointwiseLeastRateChoice } from "@math-platform/math-con
 
 import {
   PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_GUIDED_ACTIVITY_ID,
+  PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_NODE_ID,
   PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_INDEPENDENT_ACTIVITY_ID,
 } from "@/lib/learning-evidence/precalc-pilot";
 import {
@@ -52,8 +53,10 @@ export function PrecalculusTopic12PointwisePracticePilot({
   mode: requestedMode,
   knowledgeState,
   startOnFormB = false,
+  earlierCheckRows,
 }: {
   startOnFormB?: boolean;
+  earlierCheckRows?: readonly number[];
   mode?: PrecalculusTopic12PointwisePracticeMode;
   knowledgeState?: PrecalculusTopic12PointwiseKnowledgeState;
 }) {
@@ -245,6 +248,8 @@ export function PrecalculusTopic12PointwisePracticePilot({
         </p>
       )}
       <OptionalPracticeLink
+        earlierCheckRows={earlierCheckRows}
+        targetNodeId={PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_NODE_ID}
         topic="1.2"
         index={5}
         blocked={status === "idle" && knowledgeState?.readiness === "blocked"}
