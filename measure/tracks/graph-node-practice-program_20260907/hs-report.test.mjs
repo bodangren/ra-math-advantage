@@ -761,7 +761,8 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
       "utf8",
     ),
   );
-  const taskRows = (task, at, attempt = 1, score = 3, max = 3) => {
+  const bank = JSON.parse(await page.locator("#im3-checks").textContent());
+  const taskRows = (task, at, attempt = 1, score = bank[task][0], max = bank[task][0]) => {
     const [lesson, example] = task.split("-");
     return credit.standards[credit.assigned[task]].map(({ code, scope, plus }) =>
       [at, lesson, example, attempt, score, max, code, scope, plus ? 1 : 0].join("\t"),
@@ -795,11 +796,11 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   assert.match(await message.innerText(), /4 tasks · 5 attempts/);
   assert.match(await message.innerText(), /2 duplicate rows/);
   assert.match(await message.innerText(), /1 attempt after the current cutoff/);
-  assert.match(await standard("N-CN.C.7").innerText(), /Attempt 1.*3\/3.*Direct/s);
-  assert.match(await standard("N-CN.C.7").innerText(), /Attempt 2.*2\/3.*Direct/s);
+  assert.match(await standard("N-CN.C.7").innerText(), /Attempt 1.*7\/7.*Direct/s);
+  assert.match(await standard("N-CN.C.7").innerText(), /Attempt 2.*2\/7.*Direct/s);
   assert.doesNotMatch(await standard("N-CN.C.7").innerText(), /Attempt 3/);
   assert.match(await standard("A-REI.B.4b").innerText(), /Component/);
-  assert.match(await standard("A-REI.B.4b").innerText(), /0\/3.*Direct/s);
+  assert.match(await standard("A-REI.B.4b").innerText(), /0\/8.*Direct/s);
   assert.equal(await decide("S-ID.B.6", "Earlier").count(), 0);
   assert.match(await standard("S-ID.B.6").innerText(), /subpart/);
   assert.equal(await decide("S-ID.B.6a", "Earlier").count(), 1);
@@ -823,7 +824,7 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   assert.equal(await decide("N-CN.C.7", "Current").locator('option[value="M"]').count(), 0);
   assert.doesNotMatch(await standard("N-CN.C.7").innerText(), /Common Core checks/);
   assert.equal(await full("N-CN.C.7", "Current").count(), 0);
-  assert.match(await standard("N-CN.C.7").innerText(), /Attempt 2 · 2\/3 · Correction/);
+  assert.match(await standard("N-CN.C.7").innerText(), /Attempt 2 · 2\/7 · Correction/);
   assert.equal(await full("N-CN.C.7", "Earlier").count(), 1);
   // A different exercise can supply independent work in the current period.
   const fresh = taskRows("1.4-7", "2026-12-03T00:00:00.000Z");
@@ -996,11 +997,32 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
     taskRows(task, "2026-01-01T00:00:00.000Z"),
   );
   assert.equal(fixtureAll.length, 289);
+  // A nine-field row still needs the correct maximum, even when no part codes are available.
+  const rejected = await page.evaluate((lines) => {
+    const tasks = new Set();
+    for (const line of lines) {
+      const cells = line.split("\t");
+      const task = cells[1] + "-" + cells[2];
+      if (tasks.has(task)) continue;
+      const wrongMax = Number(cells[5]) === 1 ? 2 : 1;
+      cells[4] = cells[5] = String(wrongMax);
+      try {
+        readIm3Evidence(cells.join("\t"));
+      } catch (error) {
+        if (!error.message.includes("Check evidence row 1")) throw error;
+        tasks.add(task);
+        continue;
+      }
+      throw Error("Accepted a false full score for IM3 " + task);
+    }
+    return tasks.size;
+  }, fixtureAll);
+  assert.equal(rejected, 201);
   await pull("Earlier cutoff (UTC)").fill("2026-12-01");
   await pull("Current cutoff (UTC)").fill("2026-12-15");
   await evidence.fill(taskRows("2.1-3", "2026-12-05T00:00:00.000Z").join("\n"));
   await inspect.click();
-  assert.match(await standard("A-SSE.A.1a").innerText(), /3\/3.*Component/);
+  assert.match(await standard("A-SSE.A.1a").innerText(), /8\/8.*Component/);
   assert.equal(await decide("A-SSE.A.1a", "Current").locator('option[value="M"]').count(), 0);
   assert.equal(await decide("A-SSE.A.1a", "Current").inputValue(), "U");
   const exercise = (key) => taskRows(key, "2026-12-05T00:00:00.000Z");
@@ -1094,7 +1116,7 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   assert.match(await message.innerText(), /1 task · 2 attempts/);
   assert.equal(await full("S-IC.B.6", "Earlier").isChecked(), false);
   assert.equal(await full("S-IC.B.6", "Current").count(), 0);
-  assert.match(await standard("S-IC.B.6").innerText(), /Attempt 2 · 3\/3 · Correction/);
+  assert.match(await standard("S-IC.B.6").innerText(), /Attempt 2 · 8\/8 · Correction/);
   await decide("S-IC.B.6", "Earlier").selectOption("D");
   await full("S-IC.B.6", "Earlier").check();
   assert.equal(await mastery("S-IC.B.6"), 0);
@@ -1112,7 +1134,7 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   assert.equal(await sheets.count(), 0);
   assert.equal(await shared.count(), 0);
   const partial = Object.keys(credit.assigned).flatMap((task) =>
-    taskRows(task, "2026-12-05T00:00:00.000Z", 1, 1),
+    taskRows(task, "2026-12-05T00:00:00.000Z", 1, bank[task][0] - 1),
   );
   await evidence.fill(partial.join("\n"));
   await inspect.click();
@@ -1486,7 +1508,7 @@ test("reject invalid IM3 fields and conflicting attempts before showing decision
   const inspect = page.getByRole("button", { name: "Review pasted evidence", exact: true });
   await pull("Earlier cutoff (UTC)").fill("2026-12-01");
   await pull("Current cutoff (UTC)").fill("2026-12-15");
-  const valid = "2026-12-01T23:59:59.999Z\t1.5\t8\t1\t3\t3\tN-CN.C.7\tdirect\t0";
+  const valid = "2026-12-01T23:59:59.999Z\t1.5\t8\t1\t7\t7\tN-CN.C.7\tdirect\t0";
   const replace = (column, replacement) =>
     valid
       .split("\t")
@@ -1503,9 +1525,11 @@ test("reject invalid IM3 fields and conflicting attempts before showing decision
     replace(3, "0"),
     replace(3, "9007199254740992"),
     replace(4, "-1"),
-    replace(4, "4"),
+    replace(4, "8"),
     replace(4, "3.0"),
     replace(5, "0"),
+    replace(5, "8"),
+    valid.replace("\t7\t7\t", "\t1\t1\t"),
     replace(6, "missing"),
     replace(6, "F-BF.B.3"),
     replace(7, "component"),
@@ -3178,7 +3202,7 @@ test("keep one temporary review key across the four courses and clear the studen
   const cases = {
     im1: "IM1\t2026-12-01T23:59:59.999Z\tmodule-3-lesson-3\t1\tspecific\tassisted\tsolution",
     im2: "IM2\t2026-12-01T23:59:59.999Z\tmodule-2-lesson-5\t1\t1",
-    im3: "2026-12-01T23:59:59.999Z\t1.5\t8\t1\t3\t3\tN-CN.C.7\tdirect\t0",
+    im3: "2026-12-01T23:59:59.999Z\t1.5\t8\t1\t7\t7\tN-CN.C.7\tdirect\t0",
     appc: "APPC\t1.8\t3\tIndependent Practice\t2026-12-01T12:00:00.000Z\t2026-12-01T23:59:59.999Z\t1\t2\tzeros",
     transfer: "APPC\ttransfer.v1\t2026-12-02T00:00:00.000Z\t870\t1\t4\t5\tconstant",
   };
@@ -4285,7 +4309,7 @@ test("follow an IM3 inverse error to the log conversion check and retire the sug
   await page.fill("#im3-earlier", "2026-12-01");
   await page.fill("#im3-current", "2026-12-15");
   const lines = (attempt, score) => credit.standards[credit.assigned["6.1-4"]].map(({code, scope, plus}) =>
-    ["2026-12-0" + (attempt + 1) + "T10:30:00.000Z", "6.1", "4", attempt, score, 3, code, scope, plus ? 1 : 0].join("\t"));
+    ["2026-12-0" + (attempt + 1) + "T10:30:00.000Z", "6.1", "4", attempt, score, 5, code, scope, plus ? 1 : 0].join("\t"));
   const review = page.getByRole("button", { name: "Review pasted evidence", exact: true });
   const list = page.locator("#im3-review-list");
   const worksheet = list.locator('a[href="#prerequisites-904"]');
@@ -4299,7 +4323,7 @@ test("follow an IM3 inverse error to the log conversion check and retire the sug
   assert.match(await sheet.innerText("#relation"), /800 → 904 · Draft/);
   assert.match(await sheet.innerText("#next"), /IM3 6\.1 · 6a/);
   await sheet.close();
-  await page.fill("#im3-evidence", [...lines(2, 3), ...lines(1, 2)].join("\n"));
+  await page.fill("#im3-evidence", [...lines(2, 5), ...lines(1, 2)].join("\n"));
   await review.click();
   assert.equal(await worksheet.count(), 0);
   assert.equal(await list.locator('option[value="M"]').count(), 0);

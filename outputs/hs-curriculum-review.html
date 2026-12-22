@@ -90147,9 +90147,9 @@
         const standard = standardsByCode.get(code);
         if (
           (cells.length !== 9 && cells.length !== 10) ||
+          questions?.[0] !== Number(max) ||
           (checks !== undefined &&
-            (questions?.[0] !== Number(max) ||
-              ids.length > Number(max) - Number(score) ||
+            (ids.length > Number(max) - Number(score) ||
               new Set(ids).size !== ids.length ||
               ids.some((id) => !Object.hasOwn(questions[1], id)))) ||
           !Number.isFinite(time) ||
@@ -90168,7 +90168,7 @@
           throw Error(
             "Check evidence row " +
               (index + 1) +
-              ". Copy the complete row from IM3. Use nine fields and the optional check codes.",
+              ". Check the exercise and maximum points. Copy all nine fields and any check codes from IM3.",
           );
         const key = task + "|" + ordinal;
         let attempt = attempts.get(key);
