@@ -50,6 +50,30 @@ The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) cover
 
 Use the release tracks for deployment. Check sign-in, enrollment, assignments and the teacher gradebook on the school domain. Confirm that an IM3 Lesson 1.1 score survives a reload. Rehearse with 40 test accounts on one network. Verify export and deletion with test records. Get school data terms and Daniel's class approval before real students participate. The local checks below do not establish school readiness.
 
+### Linear models, triangles and circles on 23 December
+
+The [teacher report](../../../outputs/hs-curriculum-review.html) adds 49 sets for IM1 Module 5 and 27 sets for IM2 Modules 4 and 5. Each set has three independent tasks with worked keys. Use the first task before instruction. Give the second after help. Use the third on another day to confirm the skill.
+
+**Use the error to choose the next step.**
+
+- In [IM1 row 131](../../../outputs/hs-curriculum-review.html#entry-131), check the selected points before checking the equation. If the student used points off the fitted line, ask the student to mark two points on the line. If the student chose valid points, check the slope and intercept instead.
+- In [IM1 row 148](../../../outputs/hs-curriculum-review.html#entry-148), check that the student kept each pair together. Check the sign of the correlation coefficient separately. Squaring the coefficient removes the sign. Round each result after the calculation.
+- In [IM2 row 582](../../../outputs/hs-curriculum-review.html#entry-582), check the second possible angle. If the student found it, ask whether it leaves a positive third angle. A correct sine value alone does not establish the number of triangles.
+- In [IM2 row 600](../../../outputs/hs-curriculum-review.html#entry-600), check the midpoint and the direction to the focus. For Common Core G-GPE.A.2, use the [IM2 standard check](../../../apps/integrated-math-2/curriculum/standard-checks.json). It requires a derivation from equal distances. If the student confuses the two distances, use the IM2 Lesson 4.2 question in that check.
+
+**Credit by course.** Open **Student progress** and compare course decisions. Count each skill with a Common Core link once per course. The first column of counts includes skills with at least one direct link to an objective. The next column includes only partial or supporting links and other indirect links.
+
+| Course | Direct objective link | Other links only | No objective in this course | Of these, linked in another course |
+|---|---:|---:|---:|---:|
+| IM1 | 275 | 219 | 6 | 0 |
+| IM2 | 161 | 76 | 8 | 4 |
+| IM3 | 104 | 114 | 13 | 2 |
+| AP Precalculus | 80 | 23 | 0 | 0 |
+
+The report flags the 27 placements without a linked objective. Six have a link in another course. Keep the evidence with the skill. In these modules, the IM1 textbook lists no separate objective for rows 111, 144 and 152. The IM2 school planner lists none for rows 600 and 601. The [IM2 course](../../../apps/integrated-math-2/curriculum/module-5-circles.md) includes parabolas in Lesson 5.8.
+
+**Local verification for `ab26771fe`.** Reviewers checked the 228 questions and keys. They checked the plotted coordinates, recalculated correlations and regression equations, and verified triangle cases and circle proofs. All 228 student copies fit at 390 pixels. Each printed on one A4 page with the key hidden. All 15 graphs have text descriptions. Student progress showed all 76 new checks in the correct course. The [report suite](./hs-report.test.mjs) passed 116 tests. Focused checks also compared the teacher guidance with the objective table across all four courses. Formatting, lint, type checks, the build and the Measure project check passed in the isolated copy. These checks used no school records.
+
 ### Integrated Math entry checks on 23 December
 
 Open **Skills**, **Lessons** or **Student progress** in the [teacher report](../../../outputs/hs-curriculum-review.html). The report adds 69 sets for IM1 Modules 1 to 4 and 36 sets for IM2 Modules 1 to 3. Each set has three questions with worked keys. Give the first question before help. Use the second after instruction. Reserve the third for independent work on another day.
@@ -58,7 +82,7 @@ Open **Skills**, **Lessons** or **Student progress** in the [teacher report](../
 - In [IM1 Lesson 4.6](../../../outputs/hs-curriculum-review.html#entry-85), check which endpoint belongs to each step. A filled point gives the value at a jump.
 - In [IM2 row 523](../../../outputs/hs-curriculum-review.html#entry-523), use part A for Lesson 1.1. Check the perpendicular bisector of a segment. Use part B for Lesson 1.2. Check the angle bisector and the distances to the sides. Keep the results separate.
 
-**Remaining work.** The [course table](#course-entry-and-teacher-decisions-on-23-december) counts each skill once per course. Of the 515 previously listed references, 410 still need individual checks. Start with IM1 Module 5 and IM2 Modules 4 and 5. A part of a combined task gives evidence for that operation only. The teacher must check the other requirements before awarding mastery.
+**Remaining work.** The [course table](#course-entry-and-teacher-decisions-on-23-december) counts each skill once per course. Of the 515 previously listed references, 334 still need individual checks. Start with Module 6 in IM1 and IM2. A part of a combined task gives evidence for that operation only. The teacher must check the other requirements before awarding mastery.
 
 **Prerequisites.** The summary previously listed 38 prerequisites across courses. The first lessons for the two skills differ by course in 37 of 130 links. Of those 37, teachers still need to review 33. The change corrects the count. It leaves the graph links in place.
 
@@ -78,8 +102,8 @@ Open **Student progress** in the [teacher report](../../../outputs/hs-curriculum
 
 | Course | Skills | Three forms in the report | Three forms in the app only | Matching part in three combined tasks | Skill reference only |
 |---|---:|---:|---:|---:|---:|
-| IM1 | 500 | 206 | 0 | 5 | 289 |
-| IM2 | 245 | 118 | 0 | 6 | 121 |
+| IM1 | 500 | 255 | 0 | 5 | 240 |
+| IM2 | 245 | 145 | 0 | 6 | 94 |
 | IM3 | 231 | 226 | 5 | 0 | 0 |
 | AP Precalculus | 103 | 83 | 20 | 0 | 0 |
 
