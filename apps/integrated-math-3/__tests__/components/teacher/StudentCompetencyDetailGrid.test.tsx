@@ -243,10 +243,59 @@ it("keeps the missed step with its original score and standard", () => {
       },
     ],
   };
-  render(<StudentCompetencyDetailGrid detail={detail} />);
+  const { rerender } = render(<StudentCompetencyDetailGrid detail={detail} />);
   expect(screen.getByText(writtenReview.step)).toBeVisible();
   expect(screen.getByText(writtenReview.question)).toBeVisible();
   expect(screen.getByText("7/8")).toBeVisible();
+  fireEvent.click(screen.getByText("Copy Common Core evidence"));
+  const rows = screen.getByLabelText("Common Core evidence text");
+  const original = "2026-12-20T00:00:00.000Z\t1.1\t1\t1\t7\t8\tF-IF.C.7a\tcomponent\t0";
+  expect(rows).toHaveValue(original);
+  const check = {
+    source: "IM2 Lesson 12.1",
+    prompt: "Find the axis of y = 2x² − 12x + 7.",
+    choices: ["3", "−3", "6"],
+    answer: "3",
+    hint: "Use the signed coefficient.",
+    explanation: "The axis is x = 12/4 = 3.",
+  };
+  const withChecks = {
+    ...detail.history[0],
+    score: 6,
+    rawAnswer: "Private answer",
+    writtenReview: {
+      ...writtenReview,
+      check,
+      otherChecks: [
+        {
+          partId: "vertex",
+          step: "Vertex",
+          check: {
+            ...check,
+            prompt: "Find the vertex of y = (x − 4)² − 7.",
+            choices: ["(4, −7)", "(−4, −7)", "(4, 7)"],
+            answer: "(4, −7)",
+            hint: "Check when the square is zero.",
+            explanation: "When x = 4, the output is −7.",
+          },
+        },
+      ],
+    },
+  };
+  rerender(<StudentCompetencyDetailGrid detail={{ ...detail, history: [withChecks] }} />);
+  expect(rows).toHaveValue(
+    "2026-12-20T00:00:00.000Z\t1.1\t1\t1\t6\t8\tF-IF.C.7a\tcomponent\t0\taxis,vertex",
+  );
+  const invalid = {
+    ...withChecks,
+    writtenReview: { ...withChecks.writtenReview, partId: "axis\tPrivate text" },
+  };
+  rerender(<StudentCompetencyDetailGrid detail={{ ...detail, history: [invalid] }} />);
+  expect(rows).toHaveValue("2026-12-20T00:00:00.000Z\t1.1\t1\t1\t6\t8\tF-IF.C.7a\tcomponent\t0");
+  rerender(
+    <StudentCompetencyDetailGrid detail={{ ...detail, history: [{ ...withChecks, score: 8 }] }} />,
+  );
+  expect(rows).toHaveValue("2026-12-20T00:00:00.000Z\t1.1\t1\t1\t8\t8\tF-IF.C.7a\tcomponent\t0");
 });
 
 it("shows dated evidence even without a whole-standard score and filters by strand", () => {
@@ -307,11 +356,12 @@ it("shows dated evidence even without a whole-standard score and filters by stra
   expect(transfer).toHaveAttribute("readonly");
   expect(screen.getByText(/only this page and the current strand filter/i)).toBeVisible();
   const expected = [
-    "2026-12-19T00:00:00.000Z\t1.5\t8\t1\t6\t7\tN-CN.C.7\tdirect\t0",
-    "2026-12-19T00:00:00.000Z\t1.5\t8\t1\t6\t7\tA-REI.B.4b\tcomponent\t0",
+    "2026-12-19T00:00:00.000Z\t1.5\t8\t1\t6\t7\tN-CN.C.7\tdirect\t0\tconstant",
+    "2026-12-19T00:00:00.000Z\t1.5\t8\t1\t6\t7\tA-REI.B.4b\tcomponent\t0\tconstant",
     "2026-12-18T00:00:00.000Z\t4.5\t2\t1\t2\t2\tF-TF.B.6\tdirect\t1",
   ];
   expect(transfer).toHaveValue(expected.join("\n"));
+  expect(screen.getByText(/review check codes/i)).toBeVisible();
   fireEvent.change(screen.getByLabelText("Strand on this page"), { target: { value: "Algebra" } });
   expect(screen.queryByText("Interpret the graph")).toBeNull();
   expect(screen.getByText("Solve a nonreal quadratic")).toBeVisible();
@@ -367,7 +417,7 @@ it("omits the transfer control when this page has no linked work", () => {
   expect(screen.getByRole("link", { name: "Older work" })).toBeVisible();
 });
 
-it("copies the review key on every visible row and clears it on a student or page change", async () => {
+it("copies the review key and ordered checks on each visible row and clears the key on a student or page change", async () => {
   const writeText = vi.fn<(value: string) => Promise<void>>().mockResolvedValue(undefined);
   vi.stubGlobal("navigator", Object.create(navigator, { clipboard: { value: { writeText } } }));
   try {
@@ -379,8 +429,10 @@ it("copies the review key on every visible row and clears it on a student or pag
           lesson: "1.5",
           example: 8,
           attempt: 1,
-          score: 6,
+          score: 5,
           maxScore: 7,
+          review: "constant" as const,
+          otherReviews: ["branches" as const],
           at: Date.UTC(2026, 11, 19),
           skill: "Solve a nonreal quadratic",
           standards: [
@@ -399,8 +451,8 @@ it("copies the review key on every visible row and clears it on a student or pag
     };
     open();
     const original = [
-      "2026-12-19T00:00:00.000Z\t1.5\t8\t1\t6\t7\tN-CN.C.7\tdirect\t0",
-      "2026-12-19T00:00:00.000Z\t1.5\t8\t1\t6\t7\tA-REI.B.4b\tcomponent\t0",
+      "2026-12-19T00:00:00.000Z\t1.5\t8\t1\t5\t7\tN-CN.C.7\tdirect\t0\tconstant,branches",
+      "2026-12-19T00:00:00.000Z\t1.5\t8\t1\t5\t7\tA-REI.B.4b\tcomponent\t0\tconstant,branches",
     ];
     const prefixed = original.map((row) => "@A_12\t" + row);
     fireEvent.change(key(), { target: { value: "A_12" } });
@@ -413,6 +465,9 @@ it("copies the review key on every visible row and clears it on a student or pag
     });
     expect(rows()).toHaveValue(prefixed[1]);
     expect(screen.queryByText("Evidence text copied.")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Copy evidence text" }));
+    expect(await screen.findByText("Evidence text copied.")).toBeVisible();
+    expect(writeText).toHaveBeenLastCalledWith(prefixed[1]);
     fireEvent.change(key(), { target: { value: "A 12" } });
     expect(rows()).toHaveValue("");
     fireEvent.change(key(), { target: { value: "A_12" } });

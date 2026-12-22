@@ -1053,6 +1053,109 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   );
 });
 
+test("carry IM3 scored checks to their source lessons without changing standards or copying student work", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 810 } });
+  page.setDefaultTimeout(3500);
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  await page.getByText("Review IM3 work", { exact: true }).click();
+  await page.fill("#im3-earlier", "2026-12-01");
+  await page.fill("#im3-current", "2026-12-15");
+  const submit = async (...rows) => {
+    await page.fill("#im3-evidence", rows.join("\n"));
+    await page.getByRole("button", { name: "Review pasted evidence", exact: true }).click();
+  };
+  const credit = JSON.parse(readFileSync(new URL(
+    "../../../apps/integrated-math-3/curriculum/skill-graph/im3-independent-practice-credit.json",
+    import.meta.url), "utf8"));
+  const row = (task, attempt, score, max, steps, index = 0, day = 5) => {
+    const { code, scope, plus } = credit.standards[credit.assigned[task]][index];
+    return ["2026-12-" + String(day).padStart(2, "0") + "T00:00:00.000Z", ...task.split("-"),
+      attempt, score, max, code, scope, Number(Boolean(plus)), ...(steps === undefined ? [] : [steps])].join("\t");
+  };
+  // Replay a single error for every exported check. The app test verifies the content against the grader.
+  const bank = JSON.parse(await page.locator("#im3-checks").textContent());
+  const cases = Object.entries(bank).flatMap(([task, [max, questions]]) =>
+    Object.keys(questions).map((id, i) => row(task, i + 1, max - 1, max, id)),
+  );
+  assert.equal(cases.length, 1528);
+  const coverage = await page.evaluate((lines) => {
+    const { attempts } = readIm3Evidence(lines);
+    const sources = new Set();
+    const item = document.createElement("ol");
+    for (const { task, checks } of attempts) {
+      const question = im3Checks[task][1][checks];
+      const [source, prompt, fields, key] = question;
+      item.innerHTML = im3Probe(question);
+      const link = item.querySelector("a");
+      if (source.includes(" Lesson ")) {
+        const lesson = source.replace(" Lesson ", ".");
+        if (link?.hash !== "#lessons-" + lesson) throw Error("No source lesson for " + task);
+        sources.add(lesson);
+      } else if (link) throw Error("Unexpected lesson for " + task);
+      if (item.querySelector("p").textContent !== prompt ||
+          item.querySelector("details p").textContent !== key ||
+          item.querySelector("details").open ||
+          [...item.querySelectorAll("ul li")].some((li, i) => li.textContent !== fields[i]) ||
+          item.querySelectorAll("ul li").length !== fields.length) throw Error("Wrong question for " + task);
+    }
+    return [attempts.length, sources.size];
+  }, cases.join("\n"));
+  assert.deepEqual(coverage, [1528, 103]);
+  const part = (ids) => row("1.5-8", 1, 5, 7, ids);
+  const old = part();
+  const latest = part("constant,imaginary");
+  const second = row("1.5-8", 1, 5, 7, "constant,imaginary", 1);
+  const sample = row("8.1-2", 1, 4, 5, "independent-5-bias");
+  const message = page.locator("#im3-message");
+  const probes = page.locator("[data-im3-probe]");
+  await submit(latest, latest, second, sample);
+  assert.match(await message.innerText(), /2 tasks · 2 attempts · 3 standard links/);
+  assert.equal(await probes.count(), 3);
+  assert.match(await probes.nth(0).innerText(), /IM2 Lesson 12.5.*Find c.*Value of c/s);
+  assert.match(await probes.nth(1).innerText(), /IM3 Lesson 1.3.*Give i²/s);
+  assert.match(await probes.nth(2).innerText(), /IM1 Lesson 9.3.*interest in chess.*Chess club members only/s);
+  assert.equal(await probes.locator("details[open]").count(), 0);
+  await probes.first().locator("summary").click();
+  assert.match(await probes.first().innerText(), /Value of c → 25/);
+  const source = probes.last().locator("a");
+  assert.equal(await source.getAttribute("href"), "#lessons-IM1.9.3");
+  const [copy] = await Promise.all([page.context().waitForEvent("page"), source.click()]);
+  await copy.waitForLoadState();
+  assert.match(await copy.innerText("#list details[open] summary"), /^IM1\.9\.3 /);
+  assert.equal(await copy.locator("#list summary").count(), 1);
+  assert.doesNotMatch(await copy.innerText("body"), /2026-12-05T/);
+  await copy.close();
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  assert.equal(await page.locator('#im3-review-list select:enabled:not(:has(option[value="U"]:checked))').count(), 0);
+  await submit(old, latest);
+  assert.equal(await probes.count(), 2);
+  await submit(latest, old);
+  assert.equal(await probes.count(), 2);
+  await submit(old);
+  assert.equal(await probes.count(), 0);
+  await submit(latest, row("1.5-8", 2, 6, 7, "branches", 0, 9),
+    row("1.5-8", 3, 7, 7, undefined, 0, 16), row("8.1-2", 1, 4, 5, "independent-5-bias", 0, 1));
+  assert.equal(await probes.count(), 1);
+  assert.match(await probes.innerText(), /Solve u² = −16/);
+  await submit(latest, row("1.5-8", 2, 7, 7, undefined, 0, 10));
+  assert.equal(await probes.count(), 0);
+  for (const invalid of [
+    part(""), part("constant,constant"), part("constant,branches,imaginary"), part("constructor"),
+    part("independent-5-bias"), part("constant\tbranches"), part("constant,<b>"),
+    row("1.5-8", 1, 7, 7, "constant"), row("1.5-8", 1, 2, 3, "constant"),
+  ]) {
+    await submit(sample, invalid);
+    assert.match(await message.innerText(), /Check evidence row 2/);
+    assert.equal(await page.locator("#im3-review-list").innerText(), "");
+  }
+  await submit(latest, part("branches"));
+  assert.match(await message.innerText(), /Conflicting attempt/);
+  assert.equal(await probes.count(), 0);
+});
+
 test("reject invalid IM3 fields and conflicting attempts before showing decisions", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());

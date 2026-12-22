@@ -1,4 +1,7 @@
 // @vitest-environment node
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { reviewChecks } from "@/lib/activities/lesson-review";
 import { expect, it } from "vitest";
 import { lessonReview } from "@/convex/lib/lesson_review";
 import { AUTHORED_LESSON_EXAMPLES } from "@/lib/activities/server-grading";
@@ -6,6 +9,104 @@ import { gradeLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
 import credit from "@/curriculum/skill-graph/im3-independent-practice-credit.json";
 import bank from "@/curriculum/independent-skill-checks.json";
 import written from "@/curriculum/independent-written-review.json";
+
+function singleMisses(key: string) {
+  const [lesson, example] = key.split("-");
+  const practice = AUTHORED_LESSON_EXAMPLES[lesson].find(
+    (e) => e.number === Number(example),
+  )!.independent;
+  const stable = "math.im3.lesson." + lesson + ".example-" + example + ".independent";
+  const rubric = gradeLesson11Practice(practice, {}, true);
+  const answers = Object.fromEntries(
+    rubric.map(({ partId }) => [
+      partId,
+      partId === "plot"
+        ? (practice.graph?.expectedPoints ?? Array.from({ length: 5 }, (_, x) => ({ x, y: 1 })))
+        : partId === "offsets"
+          ? ["1", "2"]
+          : partId === "inputs" || partId === "table"
+            ? ["1", "2", "3", "4", "5"]
+            : "response",
+    ]),
+  );
+  // Exercise each possible error position independently of the order in storage.
+  const cases = rubric.map((missed) => {
+    const parts = rubric
+      .map(({ partId }) => ({
+        partId,
+        rawAnswer: answers[partId],
+        isCorrect: partId !== missed.partId,
+        score: Number(partId !== missed.partId),
+        maxScore: 1,
+      }))
+      .reverse();
+    const data = {
+      contractVersion: "practice.v1",
+      status: "graded",
+      mode: "independent_practice",
+      answers,
+      parts,
+    } as Parameters<typeof lessonReview>[1];
+    return { missed, parts, data };
+  });
+  return { lesson, stable, rubric, answers, cases };
+}
+
+it("matches the offline IM3 teacher questions to each assigned single error", () => {
+  type Question = [source: string, prompt: string, fieldsOrChoices: string[], key: string];
+  const expected: Record<string, [number, Record<string, Question>]> = {};
+  for (const key of Object.keys(credit.assigned)) {
+    const { stable, rubric, cases } = singleMisses(key);
+    const prompts: Record<string, Question> = {};
+    for (const { missed, data } of cases) {
+      const receipt = lessonReview(stable, data, rubric.length - 1, rubric.length, "teacher");
+      if (receipt?.review) {
+        const check = reviewChecks[receipt.review];
+        prompts[receipt.review] = [
+          "earlierLesson" in check
+            ? check.earlierLesson
+            : receipt.review === "imaginary"
+              ? "IM3 Lesson 1.3"
+              : receipt.review === "realBranches"
+                ? "IM3 Lesson 1.5"
+                : "Current step",
+          check.prompt,
+          check.fields.map(([label, , options]) =>
+            options ? label + " · " + options.join(" / ") : label,
+          ),
+          check.fields
+            .map(
+              ([label, answer, , exact]) =>
+                `${label} → ${exact ?? String(answer).replace(/^-/, "−")}`,
+            )
+            .join(". "),
+        ];
+      } else {
+        const task = receipt?.writtenReview;
+        if (!task?.check || task.partId !== missed.partId)
+          throw new Error(key + " / " + missed.partId);
+        const { source, prompt, choices, answer, explanation } = task.check;
+        prompts[task.partId] = [
+          source,
+          prompt,
+          choices,
+          answer + (/[.!?]$/.test(answer) ? " " : ". ") + explanation,
+        ];
+      }
+    }
+    expected[key] = [rubric.length, prompts];
+  }
+  expect(Object.keys(expected)).toHaveLength(201);
+  const report = readFileSync(
+    resolve(__dirname, "../../../../outputs/hs-curriculum-review.html"),
+    "utf8",
+  );
+  const block = report.match(
+    /<script id="im3-checks" type="application\/json">([\s\S]*?)<\/script>/,
+  );
+  expect(block).toBeTruthy();
+  expect(JSON.parse(block![1])).toEqual(expected);
+});
 
 it("selects a short check for each scored field on every assigned or held paper review", () => {
   const selected = new Set<string>();
@@ -20,43 +121,9 @@ it("selects a short check for each scored field on every assigned or held paper 
   for (const key of Object.keys(written)) {
     expect(Object.hasOwn(credit.withdrawn, key), key).toBe(false);
     tasks++;
-    const [lesson, example] = key.split("-");
-    const practice = AUTHORED_LESSON_EXAMPLES[lesson].find(
-      (e) => e.number === Number(example),
-    )!.independent;
-    const stable = "math.im3.lesson." + lesson + ".example-" + example + ".independent";
-    const rubric = gradeLesson11Practice(practice, {}, true);
-    const answers = Object.fromEntries(
-      rubric.map(({ partId }) => [
-        partId,
-        partId === "plot"
-          ? (practice.graph?.expectedPoints ?? Array.from({ length: 5 }, (_, x) => ({ x, y: 1 })))
-          : partId === "offsets"
-            ? ["1", "2"]
-            : partId === "inputs" || partId === "table"
-              ? ["1", "2", "3", "4", "5"]
-              : "response",
-      ]),
-    );
-    // Exercise each possible error position independently of the order in storage.
+    const { lesson, stable, rubric, answers, cases } = singleMisses(key);
     const distinct = new Map<string, string>();
-    for (const missed of rubric) {
-      const parts = rubric
-        .map(({ partId }) => ({
-          partId,
-          rawAnswer: answers[partId],
-          isCorrect: partId !== missed.partId,
-          score: Number(partId !== missed.partId),
-          maxScore: 1,
-        }))
-        .reverse();
-      const data = {
-        contractVersion: "practice.v1",
-        status: "graded",
-        mode: "independent_practice",
-        answers,
-        parts,
-      } as Parameters<typeof lessonReview>[1];
+    for (const { missed, parts, data } of cases) {
       const receipt = lessonReview(stable, data, parts.length - 1, parts.length)?.writtenReview;
       expect(receipt).not.toHaveProperty("teacherCheck");
       const teacher = lessonReview(

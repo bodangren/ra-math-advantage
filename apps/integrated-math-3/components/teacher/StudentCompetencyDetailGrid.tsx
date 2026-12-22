@@ -147,9 +147,23 @@ function IndependentWork({ detail }: StudentCompetencyDetailGridProps) {
         entry.score,
         entry.maxScore,
       ];
+      const { review, otherReviews = [], writtenReview } = entry;
+      const checks = review
+        ? [review, ...otherReviews]
+        : writtenReview?.check
+          ? [writtenReview.partId, ...(writtenReview.otherChecks ?? []).map(({ partId }) => partId)]
+          : [];
+      const extra =
+        entry.score < entry.maxScore &&
+        checks.length &&
+        checks.every((id) => /^[A-Za-z][A-Za-z0-9_-]{0,63}$/.test(id))
+          ? [checks.join(",")]
+          : [];
       return entry.standards
         .filter(({ code }) => !current || strand(code) === current)
-        .map(({ code, scope, plus }) => [...fields, code, scope, plus ? 1 : 0].join("\t"));
+        .map(({ code, scope, plus }) =>
+          [...fields, code, scope, plus ? 1 : 0, ...extra].join("\t"),
+        );
     })
     .join("\n");
 
@@ -186,7 +200,8 @@ function IndependentWork({ detail }: StudentCompetencyDetailGridProps) {
           <summary className="cursor-pointer font-medium">Copy Common Core evidence</summary>
           <p className="text-sm text-muted-foreground">
             This export uses only this page and the current strand filter. Open older work to copy
-            evidence from another page.
+            evidence from another page. For missed steps, the last field lists available review
+            check codes. The export omits student answers.
           </p>
           <EvidenceRows
             label="Common Core evidence text"
