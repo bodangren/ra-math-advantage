@@ -1,9 +1,11 @@
 import {
   renderAssessmentForms,
+  renderCheckpointConfirmation,
   renderStandardReview,
   type AssessmentParams,
 } from "@math-platform/app-shell/components";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
+import confirmations from "@/curriculum/checkpoint-confirmations.json";
 import review from "../../../curriculum/standard-review.json";
 import checks from "../../../curriculum/standard-checks.json";
 import work from "../../../curriculum/lesson-practice.json";
@@ -32,7 +34,7 @@ const tests = [
 export default async function AssessmentForms({
   searchParams,
 }: {
-  searchParams: Promise<AssessmentParams & { standard?: string }>;
+  searchParams: Promise<AssessmentParams & { standard?: string; checkpoint?: string }>;
 }) {
   const { sub, username, organizationId, role } =
     await requireTeacherSessionClaims("/teacher/assessments");
@@ -48,6 +50,12 @@ export default async function AssessmentForms({
     notFound();
   const params = await searchParams;
   const course = "Integrated Math 1";
+  const independent = () =>
+    renderCheckpointConfirmation(params, course, confirmations, (slug) => {
+      const item = work[slug as keyof typeof work];
+      return { prompt: item.checkpoint.prompt, review: item.review };
+    });
+  if (params.checkpoint !== undefined) return independent();
   const standards = () =>
     renderStandardReview(
       params,
@@ -71,6 +79,7 @@ export default async function AssessmentForms({
   return (
     <>
       {scheduled}
+      {independent()}
       {standards()}
     </>
   );

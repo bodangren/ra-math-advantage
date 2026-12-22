@@ -17,8 +17,15 @@ vi.mock("next/navigation", () => ({
     throw Error("not found");
   },
 }));
-const page = (params: { standard?: string; block?: string; form?: string; view?: string } = {}) =>
-  Page({ searchParams: Promise.resolve(params) });
+const page = (
+  params: {
+    checkpoint?: string;
+    standard?: string;
+    block?: string;
+    form?: string;
+    view?: string;
+  } = {},
+) => Page({ searchParams: Promise.resolve(params) });
 beforeEach(() => {
   vi.resetAllMocks();
   session.mockResolvedValue({ role: "teacher" });
@@ -306,5 +313,91 @@ it("checks the same bisector implication and accepts equivalent algebra on both 
     expect(items["module-7-lesson-4"][form].prompt).toContain("exactly");
     expect(items["module-9-lesson-2"][form].criteria).toMatch(/distance greater than 5/);
     expect(items["module-12-lesson-6"][form].criteria).toMatch(/rescal/);
+  }
+});
+
+it("protects checkpoint questions and keys and rejects mixed page requests", async () => {
+  const checkpoint = "module-1-lesson-1";
+  for (const view of ["questions", "key"]) {
+    session.mockRejectedValueOnce(Error("teacher required"));
+    await expect(page({ checkpoint, view })).rejects.toThrow("teacher required");
+  }
+  for (const params of [
+    { checkpoint: "constructor" },
+    { checkpoint: "__proto__" },
+    { checkpoint: "" },
+    { checkpoint: "module-1-lesson-99" },
+    { checkpoint, standard: "A-CED.A.1" },
+    { checkpoint, block: "1", form: "initial" },
+    { checkpoint, form: "return" },
+    { checkpoint, view: "answers" },
+    { checkpoint: [checkpoint] as unknown as string },
+  ])
+    await expect(page(params)).rejects.toThrow("not found");
+});
+it("offers an independent checkpoint question for every lesson and keeps both earlier checks on the teacher key", async () => {
+  const index = render(await page());
+  const selector = screen.getByLabelText("Checkpoint lesson") as HTMLSelectElement;
+  const slugs = Object.keys(questions) as Key[];
+  expect(Array.from(selector.options, (option) => option.value)).toEqual(slugs);
+  expect(selector.name).toBe("checkpoint");
+  expect(selector.form).toHaveAttribute("action", "/teacher/assessments");
+  index.unmount();
+  const bank = JSON.parse(
+    readFileSync(resolve(__dirname, "../../../curriculum/checkpoint-confirmations.json"), "utf8"),
+  );
+  expect(Object.keys(bank)).toEqual(slugs);
+  for (const checkpoint of slugs) {
+    const { prompt, solution } = bank[checkpoint];
+    const guide = review[checkpoint];
+    const url = "/teacher/assessments?checkpoint=" + checkpoint;
+    const copy = render(await page({ checkpoint }));
+    const text = copy.container.textContent;
+    const original = questions[checkpoint].prompt;
+    expect(text).not.toContain(original);
+    expect(text).toContain(prompt);
+    for (const hidden of [
+      solution,
+      guide.step.prompt,
+      guide.specific.prompt,
+      guide.teacher,
+      guide.specific.teacher,
+    ])
+      expect(text).not.toContain(hidden);
+    expect(copy.container.querySelector("a[href$='view=key']")).toHaveAttribute(
+      "href",
+      url + "&view=key",
+    );
+    copy.unmount();
+    const key = render(await page({ checkpoint, view: "key" }));
+    const article = key.container.querySelector("article");
+    expect(article?.querySelector("section")?.textContent).toContain("Original checkpoint only");
+    expect(article?.querySelector("section")?.textContent).toContain(original);
+    for (const expected of [
+      prompt,
+      solution,
+      guide.step.prompt,
+      guide.specific.prompt,
+      guide.step.explanation,
+      guide.specific.explanation,
+      guide.teacher,
+      guide.specific.teacher,
+    ])
+      expect(article?.textContent, checkpoint).toContain(expected);
+    expect(article?.querySelector("a[href*='?checkpoint=']")).toHaveAttribute("href", url);
+    key.unmount();
+  }
+});
+
+it("keeps both checks when they have the same title", async () => {
+  const checkpoint = "module-6-lesson-6";
+  expect(review[checkpoint].specific.title).toBe(review[checkpoint].title);
+  const errors = vi.spyOn(console, "error");
+  try {
+    render(await page({ checkpoint, view: "key" }));
+    expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(2);
+    expect(errors).not.toHaveBeenCalled();
+  } finally {
+    errors.mockRestore();
   }
 });

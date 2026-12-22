@@ -143,3 +143,129 @@ export function renderAssessmentForms(
     </article>
   );
 }
+
+type EarlierStep = { prompt: string; explanation: string };
+type Guidance = { title: string; teacher: string; source?: string; skillId?: string };
+type OriginalCheckpoint = {
+  prompt: string;
+  review: Guidance & { step: EarlierStep; specific: Guidance & EarlierStep };
+};
+
+export function renderCheckpointConfirmation(
+  {
+    checkpoint,
+    view = "questions",
+    block,
+    standard,
+    form,
+  }: AssessmentParams & { checkpoint?: string; standard?: string },
+  course: string,
+  questions: Record<string, { prompt: string; solution: string }>,
+  original: (slug: string) => OriginalCheckpoint,
+) {
+  const lesson = (slug: string) => slug.replace("module-", "").replace("-lesson-", ".");
+  if (checkpoint === undefined) {
+    return (
+      <section id="checkpoints" className="mx-auto max-w-4xl space-y-3 px-6 py-6">
+        <h2 className="font-display text-2xl">Independent checkpoint questions</h2>
+        <p>
+          Check the method on a different problem. After a correction, use it on another day. Choose
+          another question if the student has seen this one.
+        </p>
+        <form action={root} method="get" className="flex flex-wrap items-center gap-3">
+          <label htmlFor="checkpoint">Checkpoint lesson</label>
+          <select id="checkpoint" name="checkpoint" className="rounded border p-2">
+            {Object.keys(questions).map((slug) => (
+              <option key={slug} value={slug}>
+                Lesson {lesson(slug)}
+              </option>
+            ))}
+          </select>
+          <button type="submit" className="font-semibold underline">
+            Open student copy
+          </button>
+        </form>
+      </section>
+    );
+  }
+  if (
+    typeof checkpoint !== "string" ||
+    !Object.prototype.hasOwnProperty.call(questions, checkpoint) ||
+    block !== undefined ||
+    standard !== undefined ||
+    form !== undefined ||
+    (view !== "questions" && view !== "key")
+  )
+    notFound();
+  const key = view === "key";
+  const url = root + "?checkpoint=" + encodeURIComponent(checkpoint);
+  const question = questions[checkpoint];
+  const prior = key ? original(checkpoint) : undefined;
+  return (
+    <article className="mx-auto max-w-3xl space-y-5 px-6 py-10 leading-relaxed [overflow-wrap:anywhere] print:p-0 print:space-y-3">
+      <nav className="print:hidden flex flex-wrap gap-5 underline" aria-label="Checkpoint copies">
+        <Link href={root + "#checkpoints"}>All checkpoint questions</Link>
+        <Link prefetch={false} href={url + (key ? "" : "&view=key")}>
+          {key ? "Open student copy" : "Open teacher key"}
+        </Link>
+      </nav>
+      <p className="print:hidden">
+        Draft for teacher review.{" "}
+        {key
+          ? "Keep this key private."
+          : "Print this copy for the student. Give the question without help."}
+      </p>
+      <p className="font-semibold">
+        {course} · Lesson {lesson(checkpoint)} · {key ? "Teacher key" : "Student copy"}
+      </p>
+      <h1 className="font-display text-2xl">Independent work</h1>
+      {!key && (
+        <>
+          <p>Name ________________________ &nbsp; Date ____________</p>
+          <p>
+            Show your reasoning. Include units where applicable. Use extra paper if you need it.
+          </p>
+        </>
+      )}
+      <p>{question.prompt}</p>
+      {prior && (
+        <>
+          <h2 className="font-display text-xl">Solution</h2>
+          <p>{question.solution}</p>
+          <p>
+            Check the method and the answer. This question alone does not establish mastery of a
+            standard.
+          </p>
+          <section className="space-y-3 border-t pt-4">
+            <h2 className="font-display text-xl">Original checkpoint only</h2>
+            <p>{prior.prompt}</p>
+            <p>
+              Compare the original answer with the student's work. Use a check only if the same step
+              caused difficulty. A number can be correct in one problem and incorrect in another.
+            </p>
+            {[prior.review, prior.review.specific].map((guide, i) => {
+              const step = "step" in guide ? guide.step : guide;
+              return (
+                <div key={i ? "specific" : "general"} className="space-y-1 break-inside-avoid">
+                  <h3 className="font-semibold">
+                    {i ? "Specific check" : "General check"} · {guide.title}
+                  </h3>
+                  <p>{guide.teacher}</p>
+                  <p>
+                    {guide.source ?? "This lesson"} · {step.prompt}
+                  </p>
+                  <p>{step.explanation}</p>
+                  {guide.skillId && (
+                    <p className="text-sm">
+                      Skill in the high school report · <code>{guide.skillId}</code>
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+          </section>
+        </>
+      )}
+    </article>
+  );
+}

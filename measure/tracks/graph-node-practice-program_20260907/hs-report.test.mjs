@@ -3998,6 +3998,8 @@ test("print a fresh checkpoint confirmation for every IM1 and IM2 lesson without
     const tasks = bank(c === 1 ? "lesson-practice" : "questions");
     const reviews = c === 1 ? null : bank("checkpoint-review");
     const paper = c === 1 ? null : bank("independent-paper");
+    const confirmations = bank("checkpoint-confirmations");
+    assert.deepEqual(Object.keys(confirmations), Object.keys(tasks));
     for (const [slug, task] of Object.entries(tasks)) {
       const id = "IM" + c + "." + slug.match(/\d+/g).join(".");
       const review = task.review ?? reviews[slug];
@@ -4011,6 +4013,7 @@ test("print a fresh checkpoint confirmation for every IM1 and IM2 lesson without
         task.paper ?? paper[slug]]) assert.notEqual(text, other.prompt, id);
       await sheet.locator("#showKey").press("Enter");
       const answer = await sheet.locator(".key:visible > p").first().innerText();
+      assert.deepEqual(confirmations[slug], { prompt: text, solution: answer }, id);
       const steps = sheet.locator(".key li");
       assert.equal(await steps.count(), 2, id);
       assert.equal(new URL(sheet.url()).hash, "#confirm-" + id);
