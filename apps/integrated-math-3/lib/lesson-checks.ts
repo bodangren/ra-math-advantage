@@ -1367,11 +1367,11 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
           "Count both readers who borrowed 5 books. Divide the total of 30 books by 5 readers to get 6 books per reader.",
       },
       retry: {
-        prompt: "Four readers finished 3, 7, 7 and 11 books. Find the arithmetic mean.",
-        choices: ["7", "9.33", "28"],
-        answer: "7",
+        prompt: "Four readers finished 3, 7, 7 and 15 books. Find the arithmetic mean.",
+        choices: ["7", "8", "32"],
+        answer: "8",
         explanation:
-          "The four readers finished 28 books. Divide 28 by 4, even though the list contains only three distinct counts.",
+          "The middle two counts are both 7, so the median is 7. The four readers finished 32 books. The mean is 32 ÷ 4 = 8 books.",
       },
       returnTask: {
         prompt:
@@ -1409,11 +1409,11 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
       },
       confirmation: {
         prompt:
-          "Each of the five students in a group logs a book count. The counts are 2, 4, 6, 6 and 12. Find the mean and population standard deviation, in that order. Round to the nearest hundredth.",
-        choices: ["6.00 and 3.35", "6.00 and 3.74", "7.50 and 3.35"],
-        answer: "6.00 and 3.35",
+          "Each of the five students in a group logs a book count. The counts are 2, 4, 4, 8 and 12. Find the mean and population standard deviation, in that order. Round to the nearest hundredth.",
+        choices: ["6.00 and 3.58", "6.00 and 4.00", "4.00 and 3.58"],
+        answer: "6.00 and 3.58",
         explanation:
-          "The mean is 30 ÷ 5 = 6. The squared deviations total 16 + 4 + 0 + 0 + 36 = 56. The population standard deviation is √(56 ÷ 5) ≈ 3.35 books.",
+          "The mean is 30 ÷ 5 = 6. The squared deviations total 16 + 4 + 4 + 4 + 36 = 64. The population standard deviation is √(64 ÷ 5) ≈ 3.58 books.",
       },
     },
     {
@@ -1427,6 +1427,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
           "Means 14, 12. Spreads 6.00, 3.46. B varies less.",
           "Means 11, 12. Spreads 5.20, 3.00. B varies less.",
           "Means 14, 12. Spreads 5.20, 3.00. B varies less.",
+          "Means 14, 12. Spreads 5.20, 3.00. A varies less.",
         ],
         answer: "Means 14, 12. Spreads 5.20, 3.00. B varies less.",
         explanation:
@@ -1436,8 +1437,29 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
             "Which calculator output uses the full population size as the divisor?",
           "Means 11, 12. Spreads 5.20, 3.00. B varies less.":
             "How does the score of 23 affect the average of all four scores?",
+          "Means 14, 12. Spreads 5.20, 3.00. A varies less.":
+            "Which standard deviation indicates scores closer to their mean?",
         },
         choicePractice: {
+          "Means 14, 12. Spreads 5.20, 3.00. A varies less.": {
+            earlierLesson: "Integrated Math 1, Lesson 9.6",
+            step: {
+              prompt:
+                "Two teams have the same mean score. The standard deviations are 2 points for A and 6 points for B. Which team has less spread?",
+              choices: ["B", "Equal spread", "A"],
+              answer: "A",
+              explanation:
+                "Compare the standard deviations. Team A has less spread because 2 points is less than 6 points.",
+            },
+            retry: {
+              prompt:
+                "Group A has a mean of 20 points and a standard deviation of 5 points. Group B has a mean of 25 points and a standard deviation of 3 points. Which group has less spread?",
+              choices: ["A", "B", "Equal spread"],
+              answer: "B",
+              explanation:
+                "The means give the centers of the groups. Group B has less spread because its standard deviation is smaller. Compare 3 points with 5 points.",
+            },
+          },
           "Means 11, 12. Spreads 5.20, 3.00. B varies less.": {
             earlierLesson: "Integrated Math 1, Lesson 9.1",
             step: {
@@ -1458,11 +1480,11 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
       },
       step: {
         prompt:
-          "All four times for a relay team are 3, 3, 9 and 9 seconds. Their mean is 6 seconds. Find the population standard deviation.",
-        choices: ["3 seconds", "9 seconds", "6 seconds"],
-        answer: "3 seconds",
+          "All four scores for a team are 4, 4, 14 and 14 points. Which 1-Var Stats output gives the population standard deviation?",
+        choices: ["Sx = 5.77", "σx = 5.00", "x̄ = 9.00"],
+        answer: "σx = 5.00",
         explanation:
-          "Each deviation has magnitude 3. Divide the sum of 36 squared seconds by 4 and take the square root. The result is 3 seconds.",
+          "The mean is 9. The squared deviations total 100. For the full population, use σx = √(100 ÷ 4) = 5 points. The sample standard deviation uses Sx = √(100 ÷ 3) ≈ 5.77 points.",
       },
       retry: {
         prompt:
@@ -1474,23 +1496,45 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
       },
       returnTask: {
         prompt:
-          "Two groups take a quiz. All scores in group A are 10, 10, 10 and 18. All scores in group B are 14, 14, 18 and 18. Treat each list as a population. Find the means and standard deviations in A, B order. Which group varies less? Round to the nearest hundredth.",
+          "Two groups take a quiz. All scores in group A are 14, 14, 18 and 18. All scores in group B are 10, 10, 10 and 18. Treat each list as a population. Find the means and standard deviations in A, B order. Which group varies less? Round to the nearest hundredth.",
         choices: [
-          "Means 12, 16. Spreads 3.46, 2.00. B varies less.",
-          "Means 12, 16. Spreads 12.00, 4.00. B varies less.",
-          "Means 10, 16. Spreads 3.46, 2.00. B varies less.",
+          "Means 16, 12. Spreads 2.00, 3.46. B varies less.",
+          "Means 16, 12. Spreads 4.00, 12.00. A varies less.",
+          "Means 16, 10. Spreads 2.00, 3.46. A varies less.",
+          "Means 16, 12. Spreads 2.00, 3.46. A varies less.",
         ],
-        answer: "Means 12, 16. Spreads 3.46, 2.00. B varies less.",
+        answer: "Means 16, 12. Spreads 2.00, 3.46. A varies less.",
         explanation:
-          "The sums are 48 and 64. The means are 12 and 16. The squared deviations total 48 and 16. Divide each by 4 and take square roots. The standard deviations are about 3.46 and exactly 2. Group B varies less.",
+          "The sums are 64 and 48. The means are 16 and 12. The squared deviations total 16 and 48. Divide each by 4 and take square roots. The standard deviations are 2 and about 3.46. Group A varies less.",
         choiceChecks: {
-          "Means 12, 16. Spreads 12.00, 4.00. B varies less.":
-            "Are 12 and 4 variances or standard deviations?",
-          "Means 10, 16. Spreads 3.46, 2.00. B varies less.":
-            "Does the most common value in group A equal the balance point of all four scores?",
+          "Means 16, 12. Spreads 2.00, 3.46. B varies less.":
+            "Which group has the smaller standard deviation?",
+          "Means 16, 12. Spreads 4.00, 12.00. A varies less.":
+            "Are 4 and 12 variances or standard deviations?",
+          "Means 16, 10. Spreads 2.00, 3.46. A varies less.":
+            "Does the most common value in group B equal the balance point of all four scores?",
         },
         choicePractice: {
-          "Means 10, 16. Spreads 3.46, 2.00. B varies less.": {
+          "Means 16, 12. Spreads 2.00, 3.46. B varies less.": {
+            earlierLesson: "Integrated Math 1, Lesson 9.6",
+            step: {
+              prompt:
+                "Two classes take the same test. The standard deviation is 4.5 points for A and 4.2 points for B. Which class has less spread?",
+              choices: ["B", "A", "Equal spread"],
+              answer: "B",
+              explanation:
+                "Class B has the smaller standard deviation. Its scores vary less because 4.2 is less than 4.5.",
+            },
+            retry: {
+              prompt:
+                "Class A has a mean of 80 points and a standard deviation of 7 points. Class B has a mean of 75 points and a standard deviation of 9 points. Which class has less spread?",
+              choices: ["Equal spread", "A", "B"],
+              answer: "A",
+              explanation:
+                "Class A has the higher mean. Its standard deviation is only 7 points compared with 9 points for B. Class A has less spread.",
+            },
+          },
+          "Means 16, 10. Spreads 2.00, 3.46. A varies less.": {
             earlierLesson: "Integrated Math 1, Lesson 9.1",
             step: {
               prompt:

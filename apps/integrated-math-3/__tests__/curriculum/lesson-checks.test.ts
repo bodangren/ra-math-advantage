@@ -207,8 +207,8 @@ it("checks the first subtraction, the quotient and the remainder limit for each 
 it("offers a distinct check for every incorrect entry and return choice only", () => {
   const checks = Object.values(lessonChecks).flat();
   for (const [stage, count] of [
-    ["entry", 72],
-    ["returnTask", 73],
+    ["entry", 73],
+    ["returnTask", 74],
   ] as const) {
     const prompts = new Set<string>();
     for (const check of checks) {
@@ -292,7 +292,51 @@ it("reserves every alternate step for a real wrong choice and uses fresh questio
       }
     }
   }
-  expect(branches.size).toBe(16);
+  expect(branches.size).toBe(18);
+});
+
+it("distinguishes the mean from the median on the book count retry and confirmation", () => {
+  const [books] = lessonChecks["8.3"];
+  expect(books.retry.prompt).toContain("3, 7, 7 and 15");
+  expect(books.retry.choices).toContain("7");
+  expect(books.retry.answer).toBe(String((3 + 7 + 7 + 15) / 4));
+  expect(books.confirmation?.prompt).toContain("2, 4, 4, 8 and 12");
+  expect(books.confirmation?.choices).toContain("4.00 and 3.58");
+  expect(books.confirmation?.answer).toBe("6.00 and " + Math.sqrt(64 / 5).toFixed(2));
+});
+
+it("uses a fresh population to distinguish the calculator outputs for spread", () => {
+  const [, groups] = lessonChecks["8.3"];
+  // The Module 8 practice test uses 3, 3, 9, 9 in m8-l3-q3-v2.
+  expect(groups.step.prompt).not.toMatch(/3, 3, 9(?:,| and) 9/);
+  expect(groups.step.prompt).toContain("4, 4, 14 and 14");
+  expect(groups.step.choices).toContain("Sx = " + Math.sqrt(100 / 3).toFixed(2));
+  expect(groups.step.answer).toBe("σx = " + Math.sqrt(100 / 4).toFixed(2));
+  expect(groups.retry.choices).toContain(Math.sqrt(32 / 3).toFixed(2));
+  expect(groups.retry.answer).toBe(Math.sqrt(32 / 4).toFixed(2));
+});
+
+it("checks comparison alone when both means and both standard deviations are correct", () => {
+  const [, groups] = lessonChecks["8.3"];
+  for (const [task, values, less, more] of [
+    [groups.entry, "Means 14, 12. Spreads 5.20, 3.00.", "B", "A"],
+    [groups.returnTask, "Means 16, 12. Spreads 2.00, 3.46.", "A", "B"],
+  ] as const) {
+    expect(task.answer).toBe(values + " " + less + " varies less.");
+    const wrong = values + " " + more + " varies less.";
+    expect(task.choices).toContain(wrong);
+    expect(task.choiceChecks?.[wrong]).toMatch(/standard deviation/);
+    const compare = task.choicePractice?.[wrong];
+    expect(compare?.earlierLesson).toBe("Integrated Math 1, Lesson 9.6");
+    expect(compare?.step.answer).toBe(more);
+    expect(compare?.retry.answer).toBe(less);
+    for (const choice of task.choices) {
+      if (choice === task.answer || choice === wrong) continue;
+      const practice = task.choicePractice?.[choice] ?? groups;
+      const sameMeans = choice.split(".")[0] === values.split(".")[0];
+      expect(practice.earlierLesson).toBe("Integrated Math 1, Lesson " + (sameMeans ? "9.4" : "9.1"));
+    }
+  }
 });
 
 function confirmation(id: string,index = 0) {
