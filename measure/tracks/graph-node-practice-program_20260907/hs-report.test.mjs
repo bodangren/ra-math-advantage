@@ -318,6 +318,28 @@ test("offer each graph support once with its review status and no placement weig
   }
 });
 
+test("distinguish a reviewed prerequisite link from the review of each skill", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html#prerequisites-227-56", import.meta.url).href);
+  assert.match(await page.innerText("#targetName"), /Skill status · draft/);
+  assert.match(await page.innerText("#relation"), /56 → 227 · Reviewed.*Skill status · draft/);
+  await page.selectOption("#target", "755");
+  await page.selectOption("#component", "708");
+  assert.match(await page.innerText("#relation"), /708 → 755 · Reviewed.*Skill status · approved/);
+  assert.match(await page.innerText("#targetName"), /Skill status · draft/);
+  await page.selectOption("#component", "confirm");
+  assert.match(await page.innerText("#targetName"), /Skill status · draft/);
+  assert.match(await page.innerText("[data-skip]"), /no automatic credit/);
+  await page.selectOption("#target", "249");
+  assert.match(await page.innerText('[data-next="256"]'), /Reviewed.*Skill status · draft/);
+  await page.getByRole("button", { name: "Skills", exact: true }).click();
+  await page.fill("#search", "755");
+  await page.locator("summary").click();
+  assert.match(await page.innerText("#list"), /Reviewed prerequisite.*708 .*Skill status · approved/s);
+});
+
 test("show the candidate prerequisite and a separate return task without granting credit", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
@@ -796,6 +818,7 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   assert.match(await message.innerText(), /4 tasks · 5 attempts/);
   assert.match(await message.innerText(), /2 duplicate rows/);
   assert.match(await message.innerText(), /1 attempt after the current cutoff/);
+  assert.match(await standard("N-CN.C.7").innerText(), /1\.5-8.*Skill 755 · draft.*Direct skill and lesson/s);
   assert.match(await standard("N-CN.C.7").innerText(), /Attempt 1.*7\/7.*Direct/s);
   assert.match(await standard("N-CN.C.7").innerText(), /Attempt 2.*2\/7.*Direct/s);
   assert.doesNotMatch(await standard("N-CN.C.7").innerText(), /Attempt 3/);
@@ -1070,6 +1093,7 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   await inspect.click();
   assert.match(await message.innerText(), /201 tasks · 201 attempts · 289 standard links/);
   const labels = await list.locator("[data-im3-code] li").allTextContents();
+  assert.ok(labels.every(text => /Skill \d+ · (draft|reviewed|approved) · /.test(text)));
   assert.equal(labels.filter(text => text.endsWith("Direct skill and lesson")).length, 72);
   assert.equal(labels.filter(text => text.endsWith("IM3 component only")).length, 20);
   assert.equal(await list.locator("[data-im3-code]").count(), 66);

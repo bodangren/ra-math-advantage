@@ -70388,6 +70388,8 @@
             weight +
             "</dt><dd>" +
             link(from) +
+            " · Skill status · " +
+            esc(db.skills[from - 1]["Review status"]) +
             "</dd>",
         )
         .join("");
@@ -89833,15 +89835,17 @@
       ],
     };
     function skillLessons(id) {
-      const entries = db.skills[id - 1]["All lessons and evidence status"].split(" | ");
+      const row = db.skills[id - 1];
+      const entries = row["All lessons and evidence status"].split(" | ");
       const showScope = entries.some((entry) => !entry.endsWith(" direct"));
-      return entries
+      const lessons = entries
         .map((entry) => {
           const [lesson, status] = entry.split(" ");
           const title = lesson.replace(".", " ");
           return showScope ? title + " (" + status.replaceAll("_", " ") + ")" : title;
         })
         .join(" · ");
+      return lessons + " · Skill status · " + row["Review status"];
     }
 
     function methodLinks(n) {
@@ -89953,7 +89957,7 @@
         (independent ? source + " independent skill checks" : tabs[mode]) +
         "</h2>" +
         (prerequisites
-          ? "<p>The candidate has 137 prerequisites for 119 target skills. The report covers 287 optional supports and 13 AP method checks. Two methods also appear as supports. Use a method check only if it matches the student’s work. A draft needs review. Weight 0.5 marks a weaker link. A lesson can cover only part of a skill. No link here can block a student or grant credit.</p>"
+          ? "<p>The candidate has 137 prerequisites for 119 target skills. The report covers 287 optional supports and 13 AP method checks. Two methods also appear as supports. Use a method check only if it matches the student’s work. A reviewed link can connect draft skills. Check each skill separately. Weight 0.5 marks a weaker link. A lesson can cover only part of a skill. No link here can block a student or grant credit.</p>"
           : "") +
         (independent
           ? "<p>Start with Direct entry. If a step fails, ask the student to show that step. Teach it if needed. Use Return to the target after help. Give Independent confirmation on another day. Use a different question if the student has seen it. These checks give no automatic credit.</p>"
@@ -92005,6 +92009,11 @@
                       esc(attempt.score + "/" + attempt.max) +
                       " · " +
                       (attempt.ordinal === "1" ? "" : "Correction · ") +
+                      "Skill " +
+                      attempt.target +
+                      " · " +
+                      esc(db.skills[attempt.target - 1]["Review status"]) +
+                      " · " +
                       (scope !== "direct"
                         ? "Component"
                         : direct({ scope, attempt })
