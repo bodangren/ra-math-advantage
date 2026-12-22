@@ -233,6 +233,13 @@ it("starts scored recovery at the missed operation and returns without a teacher
     "#attempt",
   );
   expect(screen.queryByText(/Return to the lesson/)).toBeNull();
+  fireEvent.click(screen.getByText("Review your steps"));
+  const answers = screen.getAllByRole("listitem");
+  expect(answers.map((item) => item.textContent)).toEqual([
+    expect.stringContaining("You chose A · Incorrect"),
+    expect.stringContaining("You chose B · Correct"),
+    expect.stringContaining("You chose B · Correct"),
+  ]);
   expect(network).not.toHaveBeenCalled();
 });
 
@@ -520,4 +527,29 @@ it("shows a temporary review after supported success without requiring a third t
   expect(screen.getByText("Review your steps").closest("details")?.textContent).toContain(
     check.step.prompt,
   );
+});
+
+it.each([
+  ["B", "A", 2],
+  ["A", "B", 3],
+] as const)("separates earlier answers from the return answer %s then %s", (first, last, count) => {
+  const { entry, ...step } = check;
+  render(<LessonCheckPanel check={step} returnId="attempt" number={1} />);
+  fireEvent.click(screen.getByText(check.title));
+  expect(screen.queryByText(entry.prompt)).toBeNull();
+  submit(first);
+  if (first === "A") {
+    next(check.retry.prompt);
+    submit("C");
+  }
+  next(check.returnTask.prompt);
+  expect(screen.queryByText("Review your steps")).toBeNull();
+  submit(last);
+  if (first === "A")
+    expect(screen.getByText(/Show your teacher both earlier answers/)).toBeTruthy();
+  fireEvent.click(screen.getByText("Review your steps"));
+  const items = screen.getAllByRole("listitem");
+  expect(items).toHaveLength(count);
+  expect(items[0].textContent).toContain("You chose " + first);
+  expect(items[count - 1].textContent).toContain("You chose " + last);
 });

@@ -4751,24 +4751,24 @@
           "skill": 25
         },
         "Find the time to a change of rate": {
-          "earlierLesson": "Integrated Math 1, Lesson 2.3",
+          "earlierLesson": "Integrated Math 1, Lesson 2.2",
           "step": {
-            "prompt": "The water starts at 5 cm. It reaches a joint at 13 cm. How far does it rise?",
+            "prompt": "Water starts at 5 cm and reaches a joint at 13 cm. Solve 5 + h = 13 for the rise h in centimeters.",
             "choices": ["13 cm", "8 cm", "18 cm"],
             "answer": "8 cm",
-            "explanation": "Subtract the starting height. The rise is 13 − 5 = 8 cm."
+            "explanation": "Subtract 5 from both sides. The rise is h = 13 − 5 = 8 cm. Check that 5 + 8 = 13."
           },
-          "skill": null
+          "skill": 15
         },
         "Combine the times for two stages": {
-          "earlierLesson": "Integrated Math 1, Lesson 2.3",
+          "earlierLesson": "Integrated Math 1, Lesson 2.2",
           "step": {
-            "prompt": "The last section is 20 cm tall. Water rises through it at 5 cm/s. How long does this section take?",
-            "choices": ["15 s", "4 s", "25 s"],
-            "answer": "4 s",
-            "explanation": "The time for this section is 20 ÷ 5 = 4 seconds."
+            "prompt": "Water rises 20 cm at 5 cm/s. Let t be the time in seconds. Which equation and time fit the rise?",
+            "choices": ["5 + t = 20, t = 15", "5t = 20, t = 4", "t ÷ 5 = 20, t = 100"],
+            "answer": "5t = 20, t = 4",
+            "explanation": "Multiply the rate by the time to get the rise. Divide both sides of 5t = 20 by 5. Check that 5 × 4 = 20 cm."
           },
-          "skill": null
+          "skill": 16
         },
         "Place the bend and endpoint on a height graph": {
           "earlierLesson": "Integrated Math 1, Lesson 4.2",
@@ -4806,14 +4806,14 @@
           "skill": 735
         },
         "Compare total rises without dividing by time": {
-          "earlierLesson": "Integrated Math 3, Lesson 1.1",
+          "earlierLesson": "Integrated Math 1, Lesson 1.1",
           "step": {
-            "prompt": "The water level rises from 4 cm to 13 cm in 3 minutes. Find the total rise.",
-            "choices": ["3 cm", "9 cm", "13 cm"],
-            "answer": "9 cm",
-            "explanation": "Subtract 4 from 13. Division by time would give a rate."
+            "prompt": "The water level rises from 4 cm to 13 cm in 3 minutes. Which expression gives the total rise in centimeters?",
+            "choices": ["(13 − 4) ÷ 3", "13 − 4", "13 + 4"],
+            "answer": "13 − 4",
+            "explanation": "Subtract the starting level from the final level. The rise is 13 − 4 = 9 cm. Dividing by 3 minutes gives a rate."
           },
-          "skill": null
+          "skill": 1
         },
         "Calculate the slope inside a straight segment": {
           "earlierLesson": "Integrated Math 1, Lesson 4.2",
@@ -4836,14 +4836,14 @@
           "skill": 859
         },
         "Use the signed difference of endpoint positions": {
-          "earlierLesson": "Integrated Math 3, Lesson 1.1",
+          "earlierLesson": "Integrated Math 1, Lesson 1.1",
           "step": {
-            "prompt": "A cart moves from position 10 m to position 3 m. What is its signed displacement?",
-            "choices": ["7 m", "−7 m", "13 m"],
-            "answer": "−7 m",
+            "prompt": "A cart moves from position 10 m to position 3 m. Which expression gives its signed displacement in meters?",
+            "choices": ["10 − 3", "3 − 10", "10 + 3"],
+            "answer": "3 − 10",
             "explanation": "Subtract the starting position from the ending position. The result is 3 − 10 = −7 m."
           },
-          "skill": null
+          "skill": 1
         },
         "Use signed displacement for average velocity": {
           "earlierLesson": "Integrated Math 3, Lesson 1.1",
@@ -4861,14 +4861,14 @@
           "skill": 745
         },
         "Use total distance for average speed": {
-          "earlierLesson": "Integrated Math 1, Lesson 2.7",
+          "earlierLesson": "Integrated Math 1, Lesson 1.5",
           "step": {
-            "prompt": "A cart moves 7 m east, then 4 m west. How far does it travel?",
-            "choices": ["3 m", "−3 m", "11 m"],
-            "answer": "11 m",
-            "explanation": "Add the lengths of both movements. The change in direction does not cancel distance."
+            "prompt": "A cart moves along a straight track from 0 m to 7 m and back to 3 m. It turns only at 7 m. Which expression gives the total distance in meters?",
+            "choices": ["|3 − 0|", "|7 − 0| + |3 − 0|", "|7 − 0| + |3 − 7|"],
+            "answer": "|7 − 0| + |3 − 7|",
+            "explanation": "Use the absolute value of each change in position. The return trip starts at 7 m. Add the distances to get 7 + 4 = 11 m."
           },
-          "skill": null
+          "skill": 9
         },
         "Negative rates on a parabola": {
           "earlierLesson": "Integrated Math 2, Lesson 12.1",
@@ -4881,14 +4881,14 @@
           "skill": 699
         },
         "Select the falling branch and restrict its domain": {
-          "earlierLesson": "Integrated Math 2, Lesson 12.1",
+          "earlierLesson": "AP Precalculus, Topic 1.1",
           "step": {
-            "prompt": "An upward-opening parabola has its vertex at x = 3. On which side of the vertex does the graph fall as x increases?",
+            "prompt": "A parabola opens upward. Its vertex is (3, −5). On which side of the vertex is the average rate of change negative for every pair of distinct inputs on that side?",
             "choices": ["Left", "Right", "Both"],
             "answer": "Left",
-            "explanation": "The vertex is a minimum. The graph falls toward it from the left."
+            "explanation": "To the left of the vertex, the output falls as the input increases. This gives a negative rate. The height of the vertex does not determine the sign of the rate."
           },
-          "skill": null
+          "skill": 853
         },
         "Evaluate a factored quadratic before finding a rate": {
           "earlierLesson": "Integrated Math 3, Lesson 1.1",
@@ -4991,12 +4991,12 @@
         "Calculate signed displacement per second": {
           "earlierLesson": "AP Precalculus, Topic 1.2",
           "step": {
-            "prompt": "A cart moves from position 2 m to position −7 m. What is its signed displacement?",
-            "choices": ["9 m", "−5 m", "−9 m"],
-            "answer": "−9 m",
-            "explanation": "Subtract the initial position from the final position. The change is −7 − 2 = −9 m."
+            "prompt": "A cart is at 5 m at 2 s and at −7 m at 5 s. Find its average velocity.",
+            "choices": ["4 m/s", "−12 m/s", "−4 m/s"],
+            "answer": "−4 m/s",
+            "explanation": "The displacement is −7 − 5 = −12 m. Divide by the elapsed time of 5 − 2 = 3 s to get −4 m/s."
           },
-          "skill": null
+          "skill": 860
         },
         "Use the direction of position change": {
           "earlierLesson": "AP Precalculus, Topic 1.1",
@@ -5029,14 +5029,14 @@
           "skill": 10
         },
         "Substitute a negative input into a power": {
-          "earlierLesson": "Integrated Math 3, Lesson 3.5",
+          "earlierLesson": "Integrated Math 1, Lesson 3.2",
           "step": {
-            "prompt": "What is (−2)³?",
-            "choices": ["8", "−6", "−8"],
-            "answer": "−8",
-            "explanation": "Three negative factors give a negative product. Its magnitude is 2 × 2 × 2 = 8."
+            "prompt": "If f(x) = 4x³, what is f(−x)?",
+            "choices": ["4x³", "−64x³", "−4x³"],
+            "answer": "−4x³",
+            "explanation": "Replace x with (−x). The cube of −x is −x³. Multiply by 4 to get −4x³."
           },
-          "skill": null
+          "skill": 31
         },
         "Use the sign of a power on the left": {
           "earlierLesson": "Integrated Math 3, Lesson 2.1",
@@ -88709,14 +88709,12 @@
                 "</p>" +
                 (skill === Number(id)
                   ? "<p>This checks the same skill.</p>"
-                  : skill
-                    ? '<p><a target="_blank" rel="noopener noreferrer" href="#skills-' +
-                      skill +
-                      '">Related skill · ' +
-                      esc(db.skills[skill - 1].Skill) +
-                      "</a></p>" +
-                      sharedLink(String(skill))
-                    : "<p>Check this step in the lesson. It has no separate skill link here.</p>") +
+                  : '<p><a target="_blank" rel="noopener noreferrer" href="#skills-' +
+                    skill +
+                    '">Related skill · ' +
+                    esc(db.skills[skill - 1].Skill) +
+                    "</a></p>" +
+                    sharedLink(String(skill))) +
                 "<p>" +
                 esc(step.prompt) +
                 "</p><ul>" +
@@ -90079,6 +90077,7 @@
             <p>Open AP Precalculus skill checks in the gradebook. Copy all relevant pages for one student. Check the student and class. The history can include several classes. Use Coordinated Universal Time (UTC). Both dates include the full day.</p>
             <p>The report compares the last attempt by each date for the same skill. It lists part numbers in question order. A gap between attempts or a repeated question can prevent comparison.</p>
             <p>The strand and Common Core links describe the skill. A partial link covers only part of a standard. The questions below repeat the optional review from practice. Ask for the method before you teach a step. If the student has seen the question, use a fresh example. A missed part suggests a check. It cannot establish a weakness.</p>
+            <p>Ask the student to open <strong>Review your steps</strong> after the last question in each check. Compare the first answer with any retry before the student leaves the page. Only the student screen shows these answers. Check the full skill on a different problem.</p>
             <p>These practice scores do not change grades, mastery, placement or MAP Growth results. Use separate written work to confirm readiness.</p>
             <form>
               <p><label>Earlier AP practice cutoff (UTC) <input type="date" id="transfer-earlier"></label></p>

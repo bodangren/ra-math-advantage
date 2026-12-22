@@ -368,10 +368,18 @@ function PracticeResults({ student }: { student: Student }) {
                 ))}
               </ul>
               <p className="whitespace-pre-line">{s.feedback}</p>
-              {currentTransferMiss(s, submissions) &&
-                recoveryChecks(transfer.row, transfer.missed).map((check) => (
-                  <PracticeReview key={check.title} check={check} />
-                ))}
+              {currentTransferMiss(s, submissions) && (
+                <>
+                  <p>
+                    Ask the student to open Review your steps after the last question in each check.
+                    Compare the first answer with any retry before the student leaves the page. The
+                    gradebook does not save these steps.
+                  </p>
+                  {recoveryChecks(transfer.row, transfer.missed).map((check) => (
+                    <PracticeReview key={check.title} check={check} />
+                  ))}
+                </>
+              )}
               <Link
                 href={"/teacher/assessments?skill=" + skill}
                 className="underline block my-2"

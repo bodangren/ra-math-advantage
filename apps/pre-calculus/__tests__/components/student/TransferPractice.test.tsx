@@ -57,6 +57,8 @@ it("keeps the work after an error, submits the exact answers, and offers help af
     screen.getByRole("region", { name: "Earlier steps to check" }).querySelectorAll("details"),
   ).toHaveLength(1);
   expect(screen.queryByRole("button", { name: "Check my work" })).toBeNull();
+  expect(screen.getByText(/Only you can see these step answers/)).toBeTruthy();
+  expect(post).toHaveBeenCalledTimes(2);
 });
 it("shows the previous result and labels a repeated question", () => {
   render(

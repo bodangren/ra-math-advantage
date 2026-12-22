@@ -45,6 +45,7 @@ export function LessonCheckPanel({
 }) {
   const name = useId();
   const recovery = !check.entry;
+  const showHistory = recovery || !!check.confirmation;
   const anchor = recovery ? `earlier-step-${number}` : `optional-practice-${number}`;
   const panel = useRef<HTMLDetailsElement>(null);
   const prompt = useRef<HTMLLegendElement>(null);
@@ -108,7 +109,7 @@ export function LessonCheckPanel({
 
   function advance() {
     if (!next) return;
-    if (check.confirmation) setPrevious([...previous, response]);
+    if (showHistory) setPrevious([...previous, response]);
     if (needsStep) {
       setReview(stage);
       setSelectedPractice(nextPractice);
@@ -177,13 +178,18 @@ export function LessonCheckPanel({
               {!correct && !needsStep && !needsRetry && (
                 <p>Ask your teacher to check your work on this problem.</p>
               )}
+              {!next &&
+                recovery &&
+                previous.some((item) => item.stage === "retry" && !item.correct) && (
+                  <p>Show your teacher both earlier answers. Ask for help with that step.</p>
+                )}
               {!next && !recovery && (
                 <p>Return to the lesson. Show your work on a different problem.</p>
               )}
             </>
           )}
         </div>
-        {checked && !next && review && check.confirmation && (
+        {checked && !next && review && showHistory && (
           <details className="rounded-md border p-3">
             <summary className="cursor-pointer py-2 font-semibold">Review your steps</summary>
             <p>

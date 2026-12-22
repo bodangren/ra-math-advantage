@@ -71,7 +71,8 @@ export function TransferPractice({ task, children }: { task: TransferTask; child
               <h3>Earlier steps to check</h3>
               <p>
                 Open a check for a part you missed. If you can do that step, try the new problem.
-                These checks do not change your score.
+                Only you can see these step answers until you show them to your teacher. These
+                checks do not change your score.
               </p>
               {checks.map((check, index) => (
                 <LessonCheckPanel

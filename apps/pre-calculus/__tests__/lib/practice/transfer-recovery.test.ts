@@ -125,7 +125,7 @@ it("matches the teacher report to every scored part and its actual earlier quest
       .split("</script>")[0],
   ) as {
     apPractice: Record<string, { title: string; parts: Record<string, string> }>;
-    apOperations: Record<string, { earlierLesson: string; step: unknown; skill: number | null }>;
+    apOperations: Record<string, { earlierLesson: string; step: unknown; skill: number }>;
     skills: { "Skill ID": string; "All lessons and evidence status": string }[];
   };
   expect(Object.keys(report.apPractice)).toHaveLength(112);
@@ -614,22 +614,19 @@ it("matches the teacher report to every scored part and its actual earlier quest
     [968, "total", 941],
     [968, "possible", 968],
     [968, "unique", 938],
+    [857, "joinTime", 15],
+    [857, "fillTime", 16],
+    [858, "largest", 1],
+    [860, "displacement", 1],
+    [860, "speed", 9],
+    [861, "left", 853],
+    [861, "right", 853],
+    [866, "velocity1", 860],
+    [866, "velocity2", 860],
+    [866, "velocity3", 860],
+    [867, "coefficient", 31],
   ] as const) {
     expect.soft(report.apOperations[report.apPractice[row].parts[part]].skill, part).toBe(skill);
-  }
-  // A subtraction alone cannot demonstrate an average rate. Keep the simpler
-  // questions available even when there is no corresponding skill in that lesson.
-  for (const [row, part] of [
-    [857, "joinTime"],
-    [857, "fillTime"],
-    [858, "largest"],
-    [860, "displacement"],
-    [860, "speed"],
-    [861, "left"],
-    [866, "velocity1"],
-    [867, "coefficient"],
-  ] as const) {
-    expect(report.apOperations[report.apPractice[row].parts[part]].skill).toBeNull();
   }
   expect(recoveryChecks(870, ["linear"])[0].earlierLesson).toBe("Integrated Math 3, Lesson 1.3");
   expect(recoveryChecks(863, ["intercept"])[0].step.prompt).toMatch(/balance/i);
@@ -679,20 +676,20 @@ it("matches the teacher report to every scored part and its actual earlier quest
         const op = report.apOperations[check.title];
         expect(op.earlierLesson).toBe(check.earlierLesson);
         expect(op.step).toEqual(check.step);
-        if (op.skill !== null) {
-          const lesson = op.earlierLesson
-            .replace(/^Integrated Math (\d), Lesson /, "IM$1.")
-            .replace(/^AP Precalculus, Topic /, "APPC.");
-          const placements =
-            report.skills[op.skill - 1]["All lessons and evidence status"].split(" | ");
-          expect(
-            placements.some((text) => text.startsWith(lesson + " ")),
-            check.title,
-          ).toBe(true);
-        }
+        expect(Number.isSafeInteger(op.skill), check.title).toBe(true);
+        const lesson = op.earlierLesson
+          .replace(/^Integrated Math (\d), Lesson /, "IM$1.")
+          .replace(/^AP Precalculus, Topic /, "APPC.");
+        const placements =
+          report.skills[op.skill - 1]["All lessons and evidence status"].split(" | ");
+        expect(
+          placements.some((text) => text.startsWith(lesson + " ")),
+          check.title,
+        ).toBe(true);
       }
     }
   }
+  expect(titles.size).toBe(344);
   expect(Object.keys(report.apOperations).sort()).toEqual([...titles].sort());
 });
 
@@ -759,4 +756,16 @@ it("does not reuse any scored unit-circle point or its revealed slope for the re
   }
   expect(task.prompt).toContain("(−5/13, −12/13)");
   expect(task.answer).toBe("12/5");
+});
+
+it("checks the operation behind a missed part before asking for the whole method", () => {
+  const first = (row: number, part: string) => recoveryChecks(row, [part])[0].step;
+  expect(first(857, "joinTime").prompt).toMatch(/=/);
+  expect(first(857, "fillTime").answer).toMatch(/=/);
+  expect(first(858, "largest").answer).toMatch(/−/);
+  expect(first(860, "displacement").answer).toMatch(/−/);
+  expect(first(860, "speed").answer).toMatch(/\|.*\|.*\+.*\|.*\|/);
+  expect(first(861, "right").prompt).toMatch(/negative.*rate|rate.*negative/i);
+  expect(first(866, "velocity2").answer).toMatch(/^−.*m\/s/);
+  expect(first(867, "coefficient").prompt).toContain("(−x)");
 });

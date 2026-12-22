@@ -407,6 +407,7 @@ it("isolates the second problem family and gives teachers the exact missed step"
   };
   show([submission]);
   expect(screen.getByText(/Rates over unequal intervals/)).toBeTruthy();
+  expect(screen.getByText(/Review your steps/)).toBeTruthy();
   const earlier = screen.getByText(/Check one possible earlier step/).closest("details")!;
   fireEvent.click(earlier.querySelector("summary")!);
   expect(within(earlier).getAllByText("Answer")).toHaveLength(3);

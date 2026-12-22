@@ -7,8 +7,8 @@ const cases = [
   [856, "decreasing", "1, Lesson 3.5", "It decreases.", "[−6, −2]", "[1, 8]"],
   [856, "constant", "1, Lesson 3.5", "Equal outputs", "[−4, 1]", "[2, 9]"],
   [857, "lowerRate upperRate", "1, Lesson 2.7", "3 cm", "4 cm/s", "3 then 6"],
-  [857, "joinTime", "1, Lesson 2.3", "8 cm", "3 s", "5 s"],
-  [857, "fillTime", "1, Lesson 2.3", "4 s", "7 s", "9 s"],
+  [857, "joinTime", "1, Lesson 2.2", "8 cm", "3 s", "5 s"],
+  [857, "fillTime", "1, Lesson 2.2", "5t = 20, t = 4", "7 s", "9 s"],
   [
     857,
     "graph",
@@ -19,8 +19,8 @@ const cases = [
   ],
   [858, "rate1 rate2 rate3", "3, Lesson 1.1", "−3", "4", "−5 cm/min"],
   [858, "fastest", "3, Lesson 1.1", "4", "B", "C"],
-  [858, "largest", "3, Lesson 1.1", "9 cm", "B", "A"],
-  [860, "displacement", "3, Lesson 1.1", "−7 m", "8 m", "−5 m"],
+  [858, "largest", "1, Lesson 1.1", "13 − 4", "B", "A"],
+  [860, "displacement", "1, Lesson 1.1", "3 − 10", "8 m", "−5 m"],
   [
     860,
     "velocity",
@@ -29,9 +29,9 @@ const cases = [
     "The height increases by 5 cm per second on average.",
     "−3 m/s",
   ],
-  [860, "speed", "1, Lesson 2.7", "11 m", "3 m/s", "4 m/s"],
+  [860, "speed", "1, Lesson 1.5", "|7 − 0| + |3 − 7|", "3 m/s", "4 m/s"],
   [861, "axis", "2, Lesson 12.1", "3", "x = −4", "[−2, 5]"],
-  [861, "left right", "2, Lesson 12.1", "Left", "Right", "[−2, 6]"],
+  [861, "left right", "AP Precalculus, Topic 1.1", "Left", "Right", "[−2, 6]"],
   [861, "rate", "3, Lesson 1.1", "−9", "−4", "−5"],
   [
     863,
@@ -48,7 +48,7 @@ const cases = [
 it.each(cases)("checks row %i parts %s", (row, ids, lesson, ...answers) => {
   const parts = ids.split(" ");
   const check = changeRecovery(row, parts[0])!;
-  expect(check.earlierLesson).toBe("Integrated Math " + lesson);
+  expect(check.earlierLesson).toBe(lesson.startsWith("AP") ? lesson : "Integrated Math " + lesson);
   for (const id of parts) expect(changeRecovery(row, id)).toBe(check);
   const questions = [check.step, check.retry, check.returnTask];
   expect(new Set(questions.map((q) => q.prompt)).size).toBe(3);

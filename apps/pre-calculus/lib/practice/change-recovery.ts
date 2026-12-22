@@ -16,7 +16,8 @@ const [interval, tank] = lessonChecks["1.1"];
 const [average, , , axis, quantity] = lessonChecks["1.2"];
 const [, sample] = lessonChecks["1.3"];
 const formula = "Integrated Math 1, Lesson 2.7";
-const time = "Integrated Math 1, Lesson 2.3";
+const time = "Integrated Math 1, Lesson 2.2";
+const expression = "Integrated Math 1, Lesson 1.1";
 
 const increasing: Check = {
   title: "Join consecutive rising segments",
@@ -119,10 +120,10 @@ const joinTime: Check = {
   title: "Find the time to a change of rate",
   earlierLesson: time,
   step: question(
-    "The water starts at 5 cm. It reaches a joint at 13 cm. How far does it rise?",
+    "Water starts at 5 cm and reaches a joint at 13 cm. Solve 5 + h = 13 for the rise h in centimeters.",
     ["13 cm", "8 cm", "18 cm"],
     "8 cm",
-    "Subtract the starting height. The rise is 13 − 5 = 8 cm.",
+    "Subtract 5 from both sides. The rise is h = 13 − 5 = 8 cm. Check that 5 + 8 = 13.",
   ),
   retry: question(
     "A lift rises 12 cm at 4 cm/s. How long does this take?",
@@ -145,16 +146,16 @@ const fillTime: Check = {
   title: "Combine the times for two stages",
   earlierLesson: time,
   step: question(
-    "The last section is 20 cm tall. Water rises through it at 5 cm/s. How long does this section take?",
-    ["15 s", "4 s", "25 s"],
-    "4 s",
-    "The time for this section is 20 ÷ 5 = 4 seconds.",
+    "Water rises 20 cm at 5 cm/s. Let t be the time in seconds. Which equation and time fit the rise?",
+    ["5 + t = 20, t = 15", "5t = 20, t = 4", "t ÷ 5 = 20, t = 100"],
+    "5t = 20, t = 4",
+    "Multiply the rate by the time to get the rise. Divide both sides of 5t = 20 by 5. Check that 5 × 4 = 20 cm.",
   ),
   retry: question(
-    "A pump fills the lower section in 2 seconds. The upper section takes 5 more seconds. How long does filling both sections take?",
+    "A pump fills the lower section in 2 seconds. Water then rises 15 cm at 3 cm/s. How long does filling both sections take?",
     ["3 s", "5 s", "7 s"],
     "7 s",
-    "The second duration starts after the first. Add 2 + 5 = 7 seconds.",
+    "Solve 3t = 15 for the second stage. It takes 5 seconds. Add the two times to get 2 + 5 = 7 seconds.",
   ),
   returnTask: question(
     "A water level rises from 3 to 15 cm at 4 cm/s. It then rises to 27 cm at 2 cm/s. Find the total time.",
@@ -230,12 +231,12 @@ const fastest: Check = {
 };
 const largest: Check = {
   title: "Compare total rises without dividing by time",
-  earlierLesson: average.earlierLesson,
+  earlierLesson: expression,
   step: question(
-    "The water level rises from 4 cm to 13 cm in 3 minutes. Find the total rise.",
-    ["3 cm", "9 cm", "13 cm"],
-    "9 cm",
-    "Subtract 4 from 13. Division by time would give a rate.",
+    "The water level rises from 4 cm to 13 cm in 3 minutes. Which expression gives the total rise in centimeters?",
+    ["(13 − 4) ÷ 3", "13 − 4", "13 + 4"],
+    "13 − 4",
+    "Subtract the starting level from the final level. The rise is 13 − 4 = 9 cm. Dividing by 3 minutes gives a rate.",
   ),
   retry: question(
     "A rises from 3 cm to 14 cm. B rises from 20 cm to 33 cm. Which has the greater rise?",
@@ -256,11 +257,11 @@ const largest: Check = {
 };
 const displacement: Check = {
   title: "Use the signed difference of endpoint positions",
-  earlierLesson: average.earlierLesson,
+  earlierLesson: expression,
   step: question(
-    "A cart moves from position 10 m to position 3 m. What is its signed displacement?",
-    ["7 m", "−7 m", "13 m"],
-    "−7 m",
+    "A cart moves from position 10 m to position 3 m. Which expression gives its signed displacement in meters?",
+    ["10 − 3", "3 − 10", "10 + 3"],
+    "3 − 10",
     "Subtract the starting position from the ending position. The result is 3 − 10 = −7 m.",
   ),
   retry: question(
@@ -301,18 +302,18 @@ const velocity: Check = {
 };
 const speed: Check = {
   title: "Use total distance for average speed",
-  earlierLesson: formula,
+  earlierLesson: "Integrated Math 1, Lesson 1.5",
   step: question(
-    "A cart moves 7 m east, then 4 m west. How far does it travel?",
-    ["3 m", "−3 m", "11 m"],
-    "11 m",
-    "Add the lengths of both movements. The change in direction does not cancel distance.",
+    "A cart moves along a straight track from 0 m to 7 m and back to 3 m. It turns only at 7 m. Which expression gives the total distance in meters?",
+    ["|3 − 0|", "|7 − 0| + |3 − 0|", "|7 − 0| + |3 − 7|"],
+    "|7 − 0| + |3 − 7|",
+    "Use the absolute value of each change in position. The return trip starts at 7 m. Add the distances to get 7 + 4 = 11 m.",
   ),
   retry: question(
-    "The total distance is 18 m in 6 seconds. Find the average speed.",
-    ["3 m/s", "12 m/s", "108 m/s"],
+    "A cart travels 12 m forward and 6 m back in 6 seconds in total. Find the average speed.",
+    ["3 m/s", "1 m/s", "2 m/s"],
     "3 m/s",
-    "Use distance = average speed × time. Divide 18 m by 6 seconds.",
+    "Add the distances to get 12 + 6 = 18 m. Divide 18 m by 6 seconds to get 3 m/s.",
   ),
   returnTask: question(
     "A cart moves from 2 m to 11 m and then to 4 m in 4 seconds in total. It turns only at 11 m. Find the average speed.",
@@ -329,12 +330,12 @@ const speed: Check = {
 };
 const branch: Check = {
   title: "Select the falling branch and restrict its domain",
-  earlierLesson: axis.earlierLesson,
+  earlierLesson: "AP Precalculus, Topic 1.1",
   step: question(
-    "An upward-opening parabola has its vertex at x = 3. On which side of the vertex does the graph fall as x increases?",
+    "A parabola opens upward. Its vertex is (3, −5). On which side of the vertex is the average rate of change negative for every pair of distinct inputs on that side?",
     ["Left", "Right", "Both"],
     "Left",
-    "The vertex is a minimum. The graph falls toward it from the left.",
+    "To the left of the vertex, the output falls as the input increases. This gives a negative rate. The height of the vertex does not determine the sign of the rate.",
   ),
   retry: question(
     "A downward-opening parabola has its vertex at x = −6. On which side of the vertex does it fall as x increases?",
@@ -346,7 +347,7 @@ const branch: Check = {
     "For f(x) = 9 − (x + 2)² on [−7, 6], give the longest closed interval of decrease.",
     ["[−7, −2]", "[−2, 6]", "[−2, 9]"],
     "[−2, 6]",
-    "The graph opens down and turns at x = −2. The falling branch ends at the right domain boundary, x = 6.",
+    "The graph opens down. It starts to fall at the vertex, where x = −2. It stops at the right boundary of the domain, where x = 6.",
     {
       "[−7, −2]": "Compare f(−7) and f(−6). Is the graph falling on that part of the interval?",
       "[−2, 9]":

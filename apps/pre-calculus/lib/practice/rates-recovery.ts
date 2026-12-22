@@ -127,18 +127,18 @@ const velocity: Recovery = {
   title: "Calculate signed displacement per second",
   earlierLesson: "AP Precalculus, Topic 1.2",
   step: {
-    prompt: "A cart moves from position 2 m to position −7 m. What is its signed displacement?",
-    choices: ["9 m", "−5 m", "−9 m"],
-    answer: "−9 m",
+    prompt: "A cart is at 5 m at 2 s and at −7 m at 5 s. Find its average velocity.",
+    choices: ["4 m/s", "−12 m/s", "−4 m/s"],
+    answer: "−4 m/s",
     explanation:
-      "Subtract the initial position from the final position. The change is −7 − 2 = −9 m.",
+      "The displacement is −7 − 5 = −12 m. Divide by the elapsed time of 5 − 2 = 3 s to get −4 m/s.",
   },
   retry: {
-    prompt:
-      "A position graph has points (3, 9) and (7, −1). Time is in seconds on the horizontal axis. How much time elapsed between the points?",
-    choices: ["7 s", "4 s", "10 s"],
-    answer: "4 s",
-    explanation: "Subtract the start time from the end time. The interval lasts 7 − 3 = 4 seconds.",
+    prompt: "A cart is at −9 m at 3 s and at 11 m at 7 s. Find its average velocity.",
+    choices: ["−5 m/s", "5 m/s", "20 m/s"],
+    answer: "5 m/s",
+    explanation:
+      "The displacement is 11 − (−9) = 20 m. Divide by the elapsed time of 7 − 3 = 4 s to get 5 m/s.",
   },
   returnTask: {
     prompt: "A robot is at 8 m at time 5 s and at −10 m at time 11 s. Find its average velocity.",

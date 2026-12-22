@@ -3932,6 +3932,7 @@ test("AP practice history separates the latest missed operations from written wo
   const panel = page.locator("#transfer-review");
   assert.equal(await panel.count(), 1);
   await panel.locator("summary").click();
+  assert.match(await panel.innerText(), /Review your steps/);
   const box = page.locator("#transfer-evidence");
   const message = page.locator("#transfer-message");
   const list = page.locator("#transfer-list");
@@ -4026,7 +4027,8 @@ test("AP practice history separates the latest missed operations from written wo
       assert.ok((await detail.innerText()).includes(earlierLesson),label);
       assert.ok((await detail.innerText()).includes(step.prompt),label);
       assert.ok(!(await detail.innerText()).includes(step.explanation),label);
-      if (skill && skill !== Number(id)) assert.equal(await detail.locator('a[href="#skills-'+skill+'"]').count(),1);
+      assert.ok(Number.isSafeInteger(skill) && skill > 0,label);
+      if (skill !== Number(id)) assert.equal(await detail.locator('a[href="#skills-'+skill+'"]').count(),1);
       if (skill === Number(id)) assert.match(await detail.innerText(),/same skill/i);
       await detail.locator("summary").press("Enter");
       assert.ok((await detail.innerText()).includes(step.explanation),label);

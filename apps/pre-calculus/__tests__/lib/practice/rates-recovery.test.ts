@@ -36,7 +36,7 @@ const cases = [
     866,
     ["velocity1", "velocity2", "velocity3"],
     "AP Precalculus, Topic 1.2",
-    ["−9 m", "4 s", "−3 m/s"],
+    ["−4 m/s", "5 m/s", "−3 m/s"],
   ],
   [866, ["sign"], "AP Precalculus, Topic 1.1", ["Zero", "Negative", "Positive"]],
   [866, ["trend"], "AP Precalculus, Topic 1.3", ["Increases", "Decreases", "Increasing"]],

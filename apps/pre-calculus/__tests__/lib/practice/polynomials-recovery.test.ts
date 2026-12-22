@@ -3,7 +3,7 @@ import { polynomialsRecovery } from "@/lib/practice/polynomials-recovery";
 import { polynomialsTransfer } from "@/lib/practice/polynomials-transfer";
 
 const routes = [
-  [867, ["coefficient"], "3, Lesson 3.5", ["−8", "6", "−9"]],
+  [867, ["coefficient"], "1, Lesson 3.2", ["−4x³", "6x⁴", "−9"]],
   [867, ["left"], "3, Lesson 2.1", ["Positive", "Negative", "+∞"]],
   [867, ["right"], "3, Lesson 2.1", ["Negative", "Positive", "−∞"]],
   [868, ["degree"], "2, Lesson 11.1", ["−3x³", "5x³", "5 and 7"]],

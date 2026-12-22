@@ -9,18 +9,18 @@ function earlier({ title, earlierLesson, step, retry, returnTask }: LessonCheck)
 
 const reflection: Recovery = {
   title: "Substitute a negative input into a power",
-  earlierLesson: "Integrated Math 3, Lesson 3.5",
+  earlierLesson: "Integrated Math 1, Lesson 3.2",
   step: {
-    prompt: "What is (−2)³?",
-    choices: ["8", "−6", "−8"],
-    answer: "−8",
-    explanation: "Three negative factors give a negative product. Its magnitude is 2 × 2 × 2 = 8.",
+    prompt: "If f(x) = 4x³, what is f(−x)?",
+    choices: ["4x³", "−64x³", "−4x³"],
+    answer: "−4x³",
+    explanation: "Replace x with (−x). The cube of −x is −x³. Multiply by 4 to get −4x³.",
   },
   retry: {
-    prompt: "What is the coefficient of x⁴ in 6(−x)⁴?",
-    choices: ["−6", "6", "24"],
-    answer: "6",
-    explanation: "The four negative factors form two positive pairs. The term is 6x⁴.",
+    prompt: "If g(x) = 6x⁴, what is g(−x)?",
+    choices: ["−6x⁴", "6x⁴", "24x⁴"],
+    answer: "6x⁴",
+    explanation: "Replace x with (−x). The fourth power of −x is x⁴. Multiply by 6 to get 6x⁴.",
   },
   returnTask: {
     prompt: "If p(x) = 9x⁵ − 8x, what is the leading coefficient of p(−x) + 100x?",
