@@ -90503,10 +90503,10 @@
                 "</p>"
               : "") +
             (!links.length && !prior.size
-              ? '<p class="small">No Common Core link for these content skills. Review the lesson objectives.</p>' +
-                (db.practiceTasks[lesson.Lesson]
-                  ? "<p>Check mathematical practice · " + practiceLink(lesson.Lesson) + "</p>"
-                  : "")
+              ? '<p class="small">No Common Core link for these content skills. Review the lesson objectives.</p>'
+              : "") +
+            (db.practiceTasks[lesson.Lesson]
+              ? "<p>Check mathematical practice · " + practiceLink(lesson.Lesson) + "</p>"
               : "") +
             (missed ? nextCheck(lesson, last) : "") +
             (current
@@ -91515,12 +91515,10 @@
           const component = lesson["Component high school codes"];
           if (direct) add("p", "Direct skill links · " + direct);
           if (component) add("p", "Component skill links · " + component);
-          if (!direct && !component) {
+          if (!direct && !component)
             add("p", "No Common Core link for these content skills. Check the AP objectives.");
-            if (db.practiceTasks[lesson.Lesson])
-              add("p", "").innerHTML =
-                "Check mathematical practice · " + practiceLink(lesson.Lesson);
-          }
+          if (db.practiceTasks[lesson.Lesson])
+            add("p", "").innerHTML = "Check mathematical practice · " + practiceLink(lesson.Lesson);
           const items = document.createElement("ul");
           for (const row of work)
             add(
@@ -91549,7 +91547,8 @@
                 (other) =>
                   other.topic === topic &&
                   other.phase === row.phase &&
-                  other.submitted > row.submitted,
+                  other.submitted > row.submitted &&
+                  Date.parse(other.submitted) < currentEnd,
               )
             )
               continue;
@@ -91571,6 +91570,11 @@
             if (from && from !== to) skillLink(from, "Check one part of this skill");
             if (from === to) add("p", "Both tasks use the same skill.", box);
             skillLink(to, "Return to the target skill");
+            const retry = add("a", "Open a new target problem after help", add("p", "", box));
+            retry.href = "#return-" + to;
+            retry.dataset.returnTask = to;
+            retry.target = "_blank";
+            retry.rel = "noopener noreferrer";
             add("p", limit, box);
             add("p", "Check the original work separately. Optional practice gives no credit.", box);
           }
@@ -91969,6 +91973,19 @@
               "<p>Each link opens a lesson or worksheet in a new tab. If a missed step is listed, open its question. Print a student copy. If no step is listed, ask for the method on a fresh problem for the assigned skill. Teach the step if the error repeats. Then return to the target. These checks give no credit.</p><ul>" +
               sheets.join("") +
               "</ul></section>",
+          );
+        const practiceLessons = new Set(
+          inScope
+            .map(({ task }) => "IM3." + task.split("-")[0])
+            .filter((id) => db.practiceTasks[id]),
+        );
+        if (practiceLessons.size)
+          list.insertAdjacentHTML(
+            "afterbegin",
+            '<section class="panel"><h4>Check mathematical practice</h4>' +
+              "<p>Check how the student used the method. Record this observation separately from the score.</p>" +
+              [...practiceLessons].map(practiceLink).join(" · ") +
+              "</section>",
           );
         answers.hidden = byCode.size === 0;
         clearDecisionRows("im3");
@@ -101910,6 +101927,9 @@
       b.onclick = () => go(id);
       $("nav").append(b);
     }
+    const returnTarget = /^#return-([1-9]\d*)$/.exec(location.hash)?.[1];
+    const returnMode =
+      returnTarget && (sharedIds.includes(returnTarget) ? "shared" : entryWorksheet(returnTarget));
     const entryTarget = /^#entry-([1-9]\d*)$/.exec(location.hash)?.[1];
     const sheetTarget = /^#prerequisites-([1-9]\d*)$/.exec(location.hash)?.[1];
     const sharedTarget = /^#shared-([1-9]\d*)$/.exec(location.hash)?.[1];
@@ -101929,6 +101949,7 @@
       checkpointConfirmation(confirmation);
     else if (stepTarget) im3Step(stepTarget[1], stepTarget[2]);
     else if (im3Target && im3Confirmation(im3Target)) showIm3Confirmation(im3Target);
+    else if (returnMode) practiceChecks(returnTarget, returnMode, "return");
     else if (entryTarget && entryWorksheet(entryTarget))
       go(entryWorksheet(entryTarget), entryTarget);
     else if (sharedIds.includes(sharedTarget)) go("shared", sharedTarget);

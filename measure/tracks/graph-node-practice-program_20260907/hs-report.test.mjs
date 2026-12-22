@@ -2535,7 +2535,8 @@ test("review IM2 checkpoints by date without awarding standards or placement", a
   assert.match(await results.innerText(), /Earlier grades · [^\n]*8\.G\.B\.6/);
   assert.equal(await results.getByText(/No Common Core link/).count(), 1);
   assert.deepEqual(
-    await results.locator('a[href^="#mp-"]').evaluateAll(links => links.map(a => a.hash.slice(4)).sort()),
+    await results.locator("article").filter({ hasText: "No Common Core link" })
+      .locator('a[href^="#mp-"]').evaluateAll(links => links.map(a => a.hash.slice(4)).sort()),
     ["IM2.1.5"],
   );
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
@@ -2867,7 +2868,8 @@ test("review IM1 practice without backdating help or giving credit for correctio
   assert.match(await results.innerText(), /Earlier grades · [^\n]*6\.EE\.A\.1/);
   assert.equal(await results.getByText(/No Common Core link/).count(), 4);
   assert.deepEqual(
-    await results.locator('a[href^="#mp-"]').evaluateAll(links => links.map(a => a.hash.slice(4)).sort()),
+    await results.locator("article").filter({ hasText: "No Common Core link" })
+      .locator('a[href^="#mp-"]').evaluateAll(links => links.map(a => a.hash.slice(4)).sort()),
     ["IM1.10.1", "IM1.12.2", "IM1.12.3", "IM1.13.5"],
   );
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
@@ -2980,7 +2982,8 @@ test("review AP Precalculus grades only after the latest grade and the submissio
   assert.equal(new Set((await results.innerText()).match(/APPC-\d\.\d+\.[A-Z]/g)).size, 90);
   assert.equal(await results.getByText(/No Common Core link/).count(), 5);
   assert.deepEqual(
-    await results.locator('a[href^="#mp-"]').evaluateAll(links => links.map(a => a.hash.slice(4)).sort()),
+    await results.locator("article").filter({ hasText: "No Common Core link" })
+      .locator('a[href^="#mp-"]').evaluateAll(links => links.map(a => a.hash.slice(4)).sort()),
     ["APPC.3.13", "APPC.3.14", "APPC.4.1", "APPC.4.4", "APPC.4.7"],
   );
   const combined = results.locator("article").filter({ hasText: "APPC-2.13.A" });
@@ -3086,6 +3089,15 @@ test("follow explicit AP recommendations across lessons without transferring cre
   const required = await page.evaluate(() =>
     prerequisiteLinks.map(([from, to]) => from + ">" + to),
   );
+  assert.equal(await suggestions.locator("a[data-return-task]").count(), 57);
+  await suggestions.evaluateAll((items) => {
+    for (const item of items) {
+      const target = [...item.querySelectorAll('a[href^="#skills-"]')].at(-1).hash.slice(8);
+      const retry = item.querySelector("[data-return-task]");
+      if (retry.hash !== "#return-" + target || (!sharedIds.includes(target) && !entryWorksheet(target)))
+        throw Error("Wrong return task for " + item.dataset.recommendation);
+    }
+  });
   const support = new Set();
   const rendered = await suggestions.evaluateAll((items) =>
     items.map((item) => ({
@@ -3152,12 +3164,33 @@ test("follow explicit AP recommendations across lessons without transferring cre
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   const sample = lines.find((l) => l.startsWith("APPC\t4.6\t"));
   await run(sample);
+  const laterSubmission = sample.split("\t").slice(0, 8);
+  laterSubmission[4] = laterSubmission[5] = "2026-12-21T00:00:00.000Z";
+  laterSubmission[6] = laterSubmission[7];
+  await run(sample, laterSubmission.join("\t"));
+  assert.equal(await suggestions.count(), 1, "A future submission cannot erase an earlier recommendation.");
+  await panel.locator("#appc-current").fill("2026-12-21");
+  await run(laterSubmission.join("\t"), sample);
+  assert.equal(await suggestions.count(), 0);
+  await panel.locator("#appc-current").fill("2026-12-20");
+  await run(sample);
   const earlier = results.locator('a[href="#skills-692"]');
   assert.equal(await earlier.count(), 1);
   const [graph] = await Promise.all([page.waitForEvent("popup"), earlier.click()]);
   await graph.waitForLoadState();
   assert.match(await graph.locator("#list").innerText(), /692 · 11g/);
   await graph.close();
+  const [retry] = await Promise.all([
+    page.waitForEvent("popup"),
+    suggestions.locator("a[data-return-task]").press("Enter"),
+  ]);
+  await retry.waitForLoadState();
+  assert.equal(await retry.inputValue("#target"), await suggestions.locator("a[data-return-task]").getAttribute("data-return-task"));
+  assert.equal(await retry.inputValue("#component"), "return");
+  assert.equal(await retry.locator(".key:visible").count(), 0);
+  await retry.selectOption("#component", "confirm");
+  assert.equal(await retry.inputValue("#component"), "confirm");
+  await retry.close();
   const base = sample.split("\t").slice(0, 8).join("\t");
   for (const other of [
     base.replace("03T", "04T"),
@@ -6344,4 +6377,61 @@ test("open independent work from each marked step without losing the target", as
   assert.ok(await page.locator('[data-skip="904"]').isVisible());
   await page.emulateMedia({ media: "print" });
   assert.equal(await page.locator(".key:visible,[data-skip]:visible").count(), 0);
+});
+
+test("show the mathematical practice separately on imported lesson records in all four courses", async (t) => {
+  const page = await comparisonPage(t);
+  await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  const db = JSON.parse(await page.textContent("#data"));
+  const bank = JSON.parse(await page.textContent("#im3-checks"));
+  const credit = JSON.parse(readFileSync(new URL(
+    "../../../apps/integrated-math-3/curriculum/skill-graph/im3-independent-practice-credit.json",
+    import.meta.url,
+  ), "utf8"));
+  const at = "2026-12-03T00:00:00.000Z";
+  for (const course of ["IM1", "IM2", "IM3", "APPC"]) {
+    const id = "#" + course.toLowerCase();
+    const panel = page.locator(id + "-review");
+    await panel.locator("summary").first().click();
+    await page.fill(id + "-earlier", "2026-12-01");
+    await page.fill(id + "-current", "2026-12-15");
+    const expected = [];
+    const rows = [];
+    for (const [lesson, [code]] of Object.entries(db.practiceTasks)) {
+      if (!lesson.startsWith(course + ".")) continue;
+      const [,unit,number] = lesson.split(".");
+      const topic = unit + "." + number;
+      const slug = "module-" + unit + "-lesson-" + number;
+      if (course === "IM3") {
+        const tasks = Object.keys(credit.assigned).filter((task) => task.startsWith(topic + "-"));
+        if (!tasks.length) continue;
+        for (const task of tasks) {
+          const link = credit.standards[credit.assigned[task]][0];
+          rows.push([at,topic,task.split("-")[1],1,bank[task][0],bank[task][0],
+            link.code,link.scope,link.plus ? 1 : 0]);
+        }
+      } else if (course === "APPC") {
+        const version = ["1.2","2.1","3.14"].includes(topic) ? 4 : 3;
+        rows.push([course,topic,version,"Independent Practice",at,at,1,2]);
+      } else if (course === "IM1") rows.push([course,at,slug,1,"correct","none","none"]);
+      else rows.push([course,at,slug,1,1]);
+      expected.push(["#mp-" + lesson,code]);
+    }
+    assert.equal(expected.length, {IM1:13, IM2:8, IM3:6, APPC:8}[course]);
+    const run = async () => {
+      await page.fill(id + "-evidence", rows.map((row) => row.join("\t")).join("\n"));
+      await panel.locator("form button[type=submit]").click();
+    };
+    await run();
+    const result = page.locator(id + (course === "IM3" ? "-review-list" : "-list"));
+    const links = result.locator('a[href^="#mp-"]');
+    const actual = await links.evaluateAll((items) => items.map((a) => [a.hash,a.innerText.split(" ")[0]]));
+    assert.deepEqual(actual.sort(), expected.sort(), course + " " + await page.innerText(id + "-message"));
+    assert.equal(await result.locator('option[value="M"]').count(), 0);
+    assert.equal(await page.innerText("#standard-summary"), "");
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.fill(id + "-current", "2026-12-02");
+    await run();
+    assert.equal(await links.count(), 0);
+  }
 });
