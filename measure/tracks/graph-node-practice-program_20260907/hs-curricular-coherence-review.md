@@ -50,6 +50,20 @@ The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) cover
 
 Use the release tracks for deployment. Check sign-in, enrollment, assignments and the teacher gradebook on the school domain. Confirm that an IM3 Lesson 1.1 score survives a reload. Rehearse with 40 test accounts on one network. Verify export and deletion with test records. Get school data terms and Daniel's class approval before real students participate. The local checks below do not establish school readiness.
 
+### IM3 equations and practice after errors on 23 December
+
+Open **Student progress** in the [teacher report](../../../outputs/hs-curriculum-review.html). Select **Review IM3 work**. Use the latest attempt in the selected period. An incomplete score now links to the assigned skill for all 201 exercises. These exercises cover 126 skills. Before this change, the list showed 129 tasks when the export omitted the codes. Three of the 129 linked only to a method. Earlier exports can omit the codes for incorrect parts. In this case, ask the student to show the method. The score alone cannot identify the error.
+
+For Lesson 1.5 Example 8, check [completing the square](../../../outputs/hs-curriculum-review.html#im3-step-1.5-8.constant) separately from [using the imaginary unit](../../../outputs/hs-curriculum-review.html#im3-step-1.5-8.imaginary). If the student gives 25 for the constant, keep that evidence. An error with the imaginary unit needs a different question. Teach the missing step. Select **Return to the target after help**. Use **Independent confirmation** on a later day.
+
+The 1,636 scored parts have 1,528 links to step checks. The links use 865 distinct combinations of source and question. Of the 201 exercises, 190 have at least one check in IM1 or IM2. The 1,528 links include 625 IM1 checks and 396 IM2 checks. These questions test a possible cause. They do not establish a prerequisite failure.
+
+**Exercises without mastery credit.** Open **Lessons**. The 84 holds and four withdrawals remain in effect. For these 88 exercises, 85 directions open a separate worksheet. Three direct the teacher to written check 6a on the IM3 dashboard. For Lesson 1.3 Example 5, check the distribution of a minus sign. Then return to the [exercise check](#im3-exercise-checks-on-22-december). A correct sign alone cannot establish mastery of the full skill.
+
+**Grading in `508fa331f`.** In Lesson 1.2 Example 1, both `0 = x² − 4x + 4` and `0 = 3x² − 12x + 12` meet the positive leading coefficient requirement. The assigned table uses the second polynomial. The related function must give 12 at zero. The grader compares decimal coefficients exactly. It rejects mixed inputs. In Lessons 7.3 and 7.4, the graph and grader distinguish a line such as `y = 2x + 11` from `2x + 11 = 0`. Module 9 accepts equivalent trigonometric models with consistent labels. Review disputed earlier answers with the teacher. These changes do not rescore saved attempts.
+
+**Local verification for `57a960d91`.** Chrome checked the prompts, response fields and hidden keys for all 1,528 step links at 390 pixels. Each of the 126 skills opened a return and a different confirmation. Neither prompt repeated the text of the step question. All 85 links from exercises without mastery credit opened the expected 72 distinct destinations. Four sample student copies each fit one A4 page. They hid the key after the teacher opened it on screen. The [browser tests](./hs-report.test.mjs) passed all 122 checks. The four courses passed 73 related tests. The IM3 suite passed 8,558 tests. It skipped two symbolic equivalence tests and three viewport tests. A focused run of 536 tests covered 82.08% of lines in the four changed source files. Formatting, lint, type checks, package builds, the IM3 build and Measure Doctor passed in the isolated copy. These checks did not use school accounts or change live grades.
+
 ### Independent work for all 1,011 skills on 23 December
 
 Use **Skills** or **Lessons** in the [teacher report](../../../outputs/hs-curriculum-review.html). Check one operation at a time. Start with **Direct entry**. If the student needs help, keep the first result. Check the suspected cause. Give a different problem after instruction. Use **Independent confirmation** on another day. Give students the printed question. Keep the report with its keys for teachers.
@@ -461,7 +475,7 @@ The [lesson grader](../../../apps/integrated-math-3/curriculum/lesson-4-4-revise
 
 For a student who needs help with notation, use IM2 Lesson 8.1, Examples 6 and 7. The graph places row 636 there. Keep row 637 in Lesson 8.2. The two earlier examples cover only part of this skill. For regression, check the fit on all observations. Substitution into a known rule cannot verify that operation.
 
-**Coverage.** Seven optional links bring the total to 280. The 130 prerequisites stay the same. A partial score can open a worksheet on 90 of the 201 assigned exercises. These cover 49 target skills. For the other exercises, check the marked field and use the lesson question. A missed step suggests a question. It does not prove that an earlier skill is weak.
+**Coverage.** Seven optional links bring the total to 280. The 130 prerequisites stay the same. The [23 December update](#im3-equations-and-practice-after-errors-on-23-december) covers all 201 assignments and 126 target skills. A missed step suggests a question. It does not prove that an earlier skill is weak.
 
 **Local verification.** The first local check submitted four corrections through the signed-in application interface. It did not test the student correction button. The teacher saw 9/10 with the domain error and 10/10 on the retry. The export omitted the three withdrawn exercises before and after correction. The report opened row 1011 at widths of 390 and 1,280 pixels. The IM3 tests passed 8,501 checks. Two algebraic equivalence tests and three viewport tests did not run. The graph passed 75 tests. The decisions for 1,010 prior skills stayed the same with empty and full evidence and after success and failure.
 
@@ -962,7 +976,7 @@ All 85 [report tests](./hs-report.test.mjs) passed. Chrome checked the 33 forms 
 
 **Coverage.** The 201 assigned tasks have 1,636 scored parts. Some parts share a question. The report has 1,528 combinations of tasks and checks. Of the 201 tasks, 199 have at least one check that links to an earlier lesson. Of these, 190 have a check in IM1 or IM2. The links cover 113 lessons. IM3 Lesson 8.4 Example 5 introduces the empirical rule. Lesson 9.7 Example 3 checks the principal angle. Both use the current lesson.
 
-**Which questions have a lesson link?** The report links 625 checks to IM1, 396 to IM2 and 232 to earlier IM3 lessons. It keeps 212 checks on the current step. The other 63 checks cover entry skills. A task can have more than one type of check. Separate worksheets cover 90 assignments. Keep 84 other tasks on hold for mastery. Keep four tasks withdrawn.
+**Which questions have a lesson link?** The report links 625 checks to IM1, 396 to IM2 and 232 to earlier IM3 lessons. It keeps 212 checks on the current step. The other 63 checks cover entry skills. A task can have more than one type of check. The [23 December update](#im3-equations-and-practice-after-errors-on-23-december) covers all 201 assignments and 126 target skills. Keep 84 other tasks on hold for mastery. Keep four tasks withdrawn.
 
 **Question review.** A review of 256 written question pairs found 26 that needed changes. In 17 pairs, the practice question gave away part of the return answer. Nine other pairs needed clearer conditions or boundaries. For example, Lesson 4.4 Example 4 now includes the solid vertical ray at x = 1 for y ≤ −2.
 
@@ -983,7 +997,7 @@ The [teacher report](../../../outputs/hs-curriculum-review.html) now covers all 
 
 **Verification.** All 83 report tests and 51 related course tests passed in the isolated copy. Formatting, lint, type checks, the build and the project health check passed. A local Chrome check matched all 197 pairs and their review status to the source graph. The **Prerequisites** tab shows 214 skill checks and three questions for each target. All 955 prompts are distinct. All keys start hidden. The browser tests also check print copies, phone layouts and the return to the same target. The **Prerequisites** and **Component checks** tabs together cover 266 distinct targets.
 
-**Limits.** A partial score can open a worksheet for 56 of the 201 IM3 assignments. These tasks cover 31 target skills. The teacher must inspect the work to identify the error. A later full score clears the suggestion for that task only. No worksheet changes a grade, grants mastery or restricts placement. School access and teacher review remain open.
+**Limits.** The [23 December update](#im3-equations-and-practice-after-errors-on-23-december) covers all 201 assignments and 126 target skills. The teacher must inspect the work to identify the error. A later full score clears the suggestion for that task only. No worksheet changes a grade, grants mastery or restricts placement. School access and teacher review remain open.
 
 ### Questions after an incorrect choice on 22 December
 
