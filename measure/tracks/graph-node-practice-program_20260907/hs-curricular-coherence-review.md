@@ -4,7 +4,7 @@ Audit on 15 December 2026 · Updated on 23 December 2026 · Graph Node Practice 
 
 ## Summary
 
-**Use one graph for teacher decisions across the four courses.** The [current report](../../../outputs/hs-curriculum-review.html) links missed parts to earlier questions. All 112 AP Precalculus skills now have scored practice. Teachers must still check the earlier work before assigning remediation or acceleration. A missing score is not a failed attempt. Keep automatic placement and credit transfer off.
+**Use one graph for teacher decisions across the four courses.** The [current report](../../../outputs/hs-curriculum-review.html) links missed parts to earlier questions. Each of the [1,011 graph skills](#independent-work-for-all-1011-skills-on-23-december) has three distinct questions with keys. All 112 AP Precalculus skills now have scored practice. Teachers must still check the earlier work before assigning remediation or acceleration. A missing score is not a failed attempt. Keep automatic placement and credit transfer off.
 
 A student can complete the square correctly and still omit the imaginary unit. The system should check the imaginary unit in that case. It should preserve evidence for completing the square. A final answer alone often cannot distinguish these errors.
 
@@ -49,6 +49,32 @@ Use the [combined objective worksheets](#independent-work-for-combined-objective
 The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) covers IM3 first and AP Precalculus second. IM1 and IM2 still require separate imports. The workspace has four separate apps. It lacks the unified `apps/math` release target. The [deployment runbook](../math-pilot-fastlane_20261126/deploy-runbook.md) still lists the production backend, Worker and domain as pending. Each current app requests Google Fonts. The pilot requires local or system fonts.
 
 Use the release tracks for deployment. Check sign-in, enrollment, assignments and the teacher gradebook on the school domain. Confirm that an IM3 Lesson 1.1 score survives a reload. Rehearse with 40 test accounts on one network. Verify export and deletion with test records. Get school data terms and Daniel's class approval before real students participate. The local checks below do not establish school readiness.
+
+### Independent work for all 1,011 skills on 23 December
+
+Use **Skills** or **Lessons** in the [teacher report](../../../outputs/hs-curriculum-review.html). Check one operation at a time. Start with **Direct entry**. If the student needs help, keep the first result. Check the suspected cause. Give a different problem after instruction. Use **Independent confirmation** on another day. Give students the printed question. Keep the report with its keys for teachers.
+
+| First lesson | Skills | Three questions in the report | Three questions in the course app only | Skills without a Common Core link |
+|---|---:|---:|---:|---:|
+| IM1 | 522 | 522 | 0 | 22 |
+| IM2 | 231 | 231 | 0 | 4 |
+| IM3 | 177 | 172 | 5 | 0 |
+| AP Precalculus | 81 | 59 | 22 | 9 |
+| Total | 1,011 | 984 | 27 | 35 |
+
+Count each skill once by its first lesson. The [course table](#course-entry-and-teacher-decisions-on-23-december) counts a shared skill once per course with a standard link. Of the 1,011 distinct skills, 976 have a direct or component link to Common Core. Keep the other 35 as skill evidence. The last column is part of the total. A skill check alone cannot establish mastery of a broader standard.
+
+The new sets cover 132 IM1 skills and 52 IM2 skills. They replace 159 references and give six operations in combined tasks a separate check. Another 19 sets cover skills without a Common Core link. The bank adds 552 questions with worked keys. It includes plots, constructions, proofs, modeling and calculations. Teachers score this written work.
+
+**Use an error to choose the next question.**
+
+- In [IM2 row 683](../../../outputs/hs-curriculum-review.html#entry-683), a balance grows by a factor of 1.04 each year. If the student calls this a 104% increase, open [IM1 row 286](../../../outputs/hs-curriculum-review.html#entry-286). Check whether the student removes the initial 100%. If the student instead misreads the starting balance, check [row 268](../../../outputs/hs-curriculum-review.html#entry-268).
+- In [IM2 row 599](../../../outputs/hs-curriculum-review.html#entry-599), inspect the midpoints and perpendicular bisectors separately. Use [IM1 row 445](../../../outputs/hs-curriculum-review.html#entry-445) for a midpoint error. Use [IM1 row 115](../../../outputs/hs-curriculum-review.html#entry-115) if the student used a parallel slope. Return to IM2 for a new triangle.
+- In [IM1 row 384](../../../outputs/hs-curriculum-review.html#entry-384), ask which histogram interval contains the middle values. Check [row 378](../../../outputs/hs-curriculum-review.html#shared-378) if the student misread the bars. Use [row 377](../../../outputs/hs-curriculum-review.html#entry-377) if the student misread the median in the box plot.
+
+**Suggested earlier steps.** The new sets have 341 suggestions for 155 targets. Of these, 58 lead from IM2 to IM1. Across 707 independent and shared sets, 622 targets have 1,279 suggestions. Of these, 1,270 open worksheets and nine refer to IM3 written checks. The report excludes 11 rejected links. These suggestions do not change graph prerequisites or transfer credit.
+
+**Local verification for `057e22e33`.** The browser checked 984 sets in the report. The other 27 matched the [IM3 checks](../../../apps/integrated-math-3/curriculum/independent-skill-checks.json) and [AP checks](../../../apps/pre-calculus/curriculum/skill-checks). All 3,033 prompts were distinct. The browser verified 461 earlier worksheets and 622 returns and confirmations. Each new student copy fit at 390 pixels and printed on one A4 page with its key hidden. Reviewers checked the mathematics. The [report suite](./hs-report.test.mjs) passed 119 tests. Seven focused tests passed with the final revisions. The four course apps passed 73 related tests. Formatting, lint, type checks, build and the Measure project check passed in the isolated copy. School accounts, live grades and matched MAP results remain unverified.
 
 ### Systems, probability and earlier checks on 23 December
 
@@ -118,7 +144,7 @@ Open **Skills**, **Lessons** or **Student progress** in the [teacher report](../
 - In [IM1 Lesson 4.6](../../../outputs/hs-curriculum-review.html#entry-85), check which endpoint belongs to each step. A filled point gives the value at a jump.
 - In [IM2 row 523](../../../outputs/hs-curriculum-review.html#entry-523), use part A for Lesson 1.1. Check the perpendicular bisector of a segment. Use part B for Lesson 1.2. Check the angle bisector and the distances to the sides. Keep the results separate.
 
-**Remaining work.** The [course table](#course-entry-and-teacher-decisions-on-23-december) counts each skill once per course. Of the 515 previously listed references, 159 still need individual checks. Start with Module 8 in IM1 and IM2. A part of a combined task gives evidence for that operation only. The teacher must check the other requirements before awarding mastery.
+**Update.** The [course table](#course-entry-and-teacher-decisions-on-23-december) counts each skill once per course. All 515 previously listed references now have individual checks. A part of a combined task gives evidence for that operation only. The teacher must check the other requirements before awarding mastery.
 
 **Prerequisites.** The summary previously listed 38 prerequisites across courses. The first lessons for the two skills differ by course in 37 of 130 links. Of those 37, teachers still need to review 33. The change corrects the count. It leaves the graph links in place.
 
@@ -138,8 +164,8 @@ Open **Student progress** in the [teacher report](../../../outputs/hs-curriculum
 
 | Course | Skills | Three forms in the report | Three forms in the app only | Matching part in three combined tasks | Skill reference only |
 |---|---:|---:|---:|---:|---:|
-| IM1 | 500 | 384 | 0 | 3 | 113 |
-| IM2 | 245 | 196 | 0 | 3 | 46 |
+| IM1 | 500 | 500 | 0 | 0 | 0 |
+| IM2 | 245 | 245 | 0 | 0 | 0 |
 | IM3 | 231 | 226 | 5 | 0 | 0 |
 | AP Precalculus | 103 | 83 | 20 | 0 | 0 |
 
