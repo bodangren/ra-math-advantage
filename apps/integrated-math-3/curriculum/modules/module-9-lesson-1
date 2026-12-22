@@ -14,155 +14,75 @@ Source: (Module 9, Lesson 9-1, Int3_0901_practice.docx)
 * **Standard Position** — An angle whose vertex is at the origin and whose initial side lies along the positive x-axis.
 * **Coterminal Angles** — Angles in standard position that share the same terminal side; their measures differ by multiples of 360° or [2π] radians.
 * **Radian** — The measure of a central angle that intercepts an arc equal in length to the radius of the circle; [1 radian = 180°/π].
-* **Arc Length** — The distance along a circular arc, calculated as [s = rθ] where [r] is the radius and [θ] is the central angle in radians.
+* **Arc Length** — The distance along a circular arc, calculated as [s = rθ] where [r] is the radius and [θ] is the magnitude of the central angle in radians.
 * **Sector** — A region of a circle bounded by two radii and the intercepted arc.
 * **Quadrantal Angle** — An angle in standard position whose terminal side lies on one of the axes (0°, 90°, 180°, 270°, 360°).
 
 ## Explore: Angles in Standard Position
 
-When an angle is drawn in standard position, its measure determines how far the terminal side has rotated from the initial side. Students explore what it means for an angle to have a measure greater than 360° or a negative measure, and why coterminal angles are useful.
-
-Inquiry Question:
-How can you determine whether two angles are coterminal without drawing them?
+Draw 40° and 400° from the positive x-axis. Ask students what the terminal side shows. Ask what extra information the arrow must show.
 
 ## Learn: Angles and Angle Measure
 
-### Key Concept: Drawing Angles in Standard Position
+Start at the positive x-axis. Rotate counterclockwise for a positive angle. Rotate clockwise for a negative angle. Each complete turn represents 360° or 2π radians.
 
-To draw an angle in standard position:
-1. Place the vertex at the origin.
-2. Draw the initial side along the positive x-axis.
-3. Rotate counterclockwise for positive angles and clockwise for negative angles.
-4. For angles greater than 360°, the terminal side makes multiple complete rotations.
+A terminal side shows a direction. Different signed rotations can end on the same ray. Ask students to show complete turns separately.
 
-Example: 400° = 400 - 360 = 40°, so the terminal side is in the same position as a 40° angle.
+## Example 1 — Draw an Angle in Standard Position
 
-### Key Concept: Finding Coterminal Angles
+* In #1, rotate 160° counterclockwise. The terminal side is 20° above the negative x-axis in Quadrant II.
+* In #4, rotate 185° counterclockwise. The terminal side is 5° below the negative x-axis in Quadrant III.
 
-To find a coterminal angle:
-* Add or subtract 360° (or [2π] radians) as many times as needed.
-* For a positive angle greater than 360°, subtract 360°.
-* For a negative angle, add 360°.
+## Example 2 — Draw an Angle with More Than One Rotation
 
-Example: A 160° angle is already between 0° and 360°, so it is its own positive coterminal angle.
-Example: 280° is between 0° and 360°, so it is its own positive coterminal angle.
-Example: 400° - 360° = 40°.
+Write the signed angle as 360° times the signed number of complete turns plus the remaining rotation. Keep both rotations in the same direction.
 
-### Key Concept: Degree to Radian Conversion
+* In #3, 400° = 360° + 40°. One complete turn precedes the 40° rotation.
+* In #5, 810° = 2 × 360° + 90°. The terminal side lies on the positive y-axis.
+* In #7, 495° = 360° + 135°. The terminal side lies in Quadrant II.
+* In #9, −420° = −360° − 60°. Enter −1 complete turn and −60° for the remaining rotation. The terminal side lies in Quadrant IV. A 300° rotation ends on the same ray but changes direction.
 
-The relationship between degrees and radians is based on 180° = [π] radians.
+## Example 3 — Identify Coterminal Angles
 
-To convert degrees to radians: multiply by [π/180].
-To convert radians to degrees: multiply by [180/π].
+Add 360° times an integer to a degree measure. Add 2π times an integer to a radian measure. The practice asks for two new measures. Use a nonzero integer for each. Accept other valid answers with the requested signs.
 
-Common conversions:
-* 90° = [π/2] radians
-* 180° = [π] radians
-* 270° = [3π/2] radians
-* 360° = [2π] radians
+* In #16, 65° + 360° = 425° and 65° − 360° = −295°.
+* In #22, −90° + 360° = 270° and −90° − 360° = −450°.
+* In #28, 2π/5 + 2π = 12π/5 and 2π/5 − 2π = −8π/5.
 
-## Example 1 — Draw Angles in Standard Position
+## Example 4 — Convert Degrees to Radians
 
-Draw each angle in standard position and identify its quadrant.
+A half turn measures 180° or π radians. Multiply the degree measure by π/180. Keep the sign.
 
-### Step 1: Analyze Each Angle
+* In #34, 140 × π/180 = 7π/9 radians.
+* In #36, −75 × π/180 = −5π/12 radians.
 
-**160°** — This angle is between 90° and 180°, so it lies in Quadrant II.
+## Example 5 — Convert Radians to Degrees
 
-**280°** — This angle is between 270° and 360°, so it lies in Quadrant IV.
+Multiply the radian measure by 180°/π. Keep the full rotation.
 
-**400°** — Since 400° > 360°, subtract 360° to get 40°. This angle lies in Quadrant I.
+* In #49, (−3π/4) × 180°/π = −135°.
+* In #50, (−7π/6) × 180°/π = −210°. Ask why 150° gives the same terminal side but a different rotation.
 
-**185°** — This angle is between 180° and 270°, so it lies in Quadrant III.
+## Example 6 — Find Arc Length
 
-**810°** — Subtract 360° twice: 810° - 720° = 90°. This is a quadrantal angle on the positive y-axis.
+Use s = rθ. Use the radius and the magnitude of the central angle in radians. Round only the final distance.
 
-**390°** — Subtract 360°: 390° - 360° = 30°. This angle lies in Quadrant I.
-
-**495°** — Subtract 360°: 495° - 360° = 135°. This angle lies in Quadrant II.
-
-**-50°** — This negative angle rotates clockwise from the positive x-axis, landing in Quadrant IV.
-
-**-420°** — Add 360° twice: -420° + 720° = 300°. This angle lies in Quadrant IV.
-
-## Example 2 — Find Coterminal Angles
-
-Find one positive and one negative coterminal angle for each given angle.
-
-### Step 1: Apply the Coterminal Angle Formula
-
-For any angle [θ], coterminal angles can be found using:
-[θ + 360°k] or [θ - 360°k] where [k] is any integer.
-
-For radian measures, use: [θ + 2πk] or [θ - 2πk].
-
-Example for 65°: Positive coterminal = 65° + 360° = 425°; Negative coterminal = 65° - 360° = -295°.
-
-Example for -75°: Positive coterminal = -75° + 360° = 285°; Negative coterminal = -75° - 360° = -435°.
-
-Example for 230°: Positive coterminal = 230° + 360° = 590°; Negative coterminal = 230° - 360° = -130°.
-
-## Example 3 — Convert Between Degrees and Radians
-
-### Step 1: Use the Conversion Formulas
-
-To convert degrees to radians, multiply by [π/180]:
-[140° × π/180 = 7π/9]
-
-To convert radians to degrees, multiply by [180/π]:
-[3π/5 × 180/π = 108°]
-
-Convert each:
-* 140° = [7π/9] radians
-* -260° = [-13π/9] radians
-* -75° = [-5π/12] radians
-
-## Example 4 — Arc Length Problems
-
-### Step 1: Apply the Arc Length Formula
-
-Arc length [s] on a circle of radius [r] with central angle [θ] (in radians) is:
-[s = rθ]
-
-**Traffic roundabout:** Diameter = 200 m, so radius = 100 m. One-fourth of the way around = [θ = (1/4) × 2π = π/2] radians.
-[s = 100 × π/2 = 50π] meters.
-
-**Minute hand:** Length = 5 inches. From 12 to 12:40 is 40 minutes, which is [θ = (40/60) × 2π = 4π/3] radians.
-[s = 5 × 4π/3 = 20π/3] inches.
+* In #52, the radius is half of 200 meters. A quarter turn measures π/2 radians. The distance is 100 × π/2 = 50π meters, or about 157.08 meters.
+* In #53, the minute hand moves clockwise for 40 minutes. The signed angle is −(40/60) × 2π = −4π/3 radians. Its magnitude is 4π/3 radians. The tip travels 5 × 4π/3 = 20π/3 inches, or about 20.94 inches.
 
 ## Mixed Exercises
 
-Practice problems include:
-
-* Converting degree measures to radians: 18°, 6°, -72°, -820°.
-* Converting radian measures to degrees: 4π, 5π/2, -9π/2, -7π/12.
-* Finding arc lengths given radius and central angle.
-* Clock problems involving hour and minute hand rotations.
-* Planet rotation problems calculating time for a given angle of rotation.
-* Surveyor's wheel problems.
-* Structure problems identifying angle measures in diagrams.
-* Ferris wheel problems involving arc length and rotation time.
-* Pizza slice problems finding central angle in radians.
-* Lawn sprinkler problems involving arc area and angle measure.
-* Circle arc function problems.
-* Line equation problems from angle and point information.
-* Revolution conversion problems (fraction of revolution to degrees/radians).
-
+* Use #54–62 to check both conversion directions. Use the arc diagrams in #63–65 to check radius and angle units.
+* Use #66–69 to compare rotation and distance. Exercise #68 compares the rotation times of two planets. Exercise #69 uses a surveyor’s wheel.
+* Use the angle chart in #70 to discuss symmetry. Use #71–76 to compare arc length and sector area.
+* Use #77–83 to check reasoning about coterminal angles, lines, and arc length.
 
 ## Objective Alignment
 
 - **9a.** Draw angles in standard position and identify coterminal angles. Proficiency means a student can place angles correctly in standard position, identify terminal sides, and generate coterminal angles in degrees or radians.
 - **9b.** Convert between degree and radian measures and find arc lengths by using central angles. Proficiency means a student can convert measures accurately and use the correct formulas to find arc length from radius and angle measure.
+
 ## Review Notes
 
-* Images referenced in the worksheet (arc diagrams for problems 63-65, wheel diagram for problem 68, angle diagram for problem 76, circle diagram for problem 78) could not be fully described without visual reference. Teachers should consult the original worksheet for exact diagrams and values.
-
-![](media/image1.png)
-![](media/image2.png)
-![](media/image3.png)
-![](media/image4.png)
-![](media/image5.png)
-![](media/image6.png)
-![](media/image7.png)
-![](media/image8.png)
-![](media/image9.png)
+Use the diagrams in Int3_0901_practice.docx for #63–65, #70, #76, and #78. If a student gives a correct ray with an incorrect angle, ask for the direction and number of turns. If a distance is negative, ask for the magnitude of the rotation.

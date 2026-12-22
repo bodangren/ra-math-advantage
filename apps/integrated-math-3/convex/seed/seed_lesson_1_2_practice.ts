@@ -45,7 +45,14 @@ import { lesson74Examples, lesson74AsymptoteLearn } from "../../curriculum/lesso
 import { lesson75Examples } from "../../curriculum/lesson-7-5-revised";
 import { lesson93Examples } from "../../curriculum/lesson-9-3-revised";
 import { lesson94Examples } from "../../curriculum/lesson-9-4-revised";
-import { lesson95Examples } from "../../curriculum/lesson-9-5-revised";
+import { previousTrigPrompt, previousTrigWorked } from "./trigCorrections";
+import {
+  lesson95Examples,
+  priorDiscussion95,
+  discussion95,
+  priorReciprocals95,
+  reciprocals95,
+} from "../../curriculum/lesson-9-5-revised";
 import { lesson96Examples } from "../../curriculum/lesson-9-6-revised";
 import { lesson97Examples } from "../../curriculum/lesson-9-7-revised";
 import { lesson92Examples } from "../../curriculum/lesson-9-2-revised";
@@ -182,29 +189,41 @@ async function upsertActivity(
         "Show the radical multiplier, product, denominator, cancellation, exact final form, and the real domain.",
       );
     }
-    if (lessonKey === "9.2" && example.number === 7) {
-      previous = props.prompt.replace(
-        " The tree stands upright on level ground. Parts (a) and (b) show the shadow at two different times.",
-        "",
-      );
-    }
     if (previous !== props.prompt) previousProps = { ...props, prompt: previous };
   }
   if (lessonKey === "9.2" && example.number === 2 && mode !== "worked") {
     const { previous, clarified } = lesson92SideLengths[mode];
     if (props.prompt === clarified) previousProps = { ...props, prompt: previous };
   }
-  if (lessonKey === "9.3" && example.number === 4 && mode === "independent") {
-    const previous =
-      "Use Worksheet #19. A gear has a diameter of $24$ inches and makes $15$ rotations per minute. A marked point starts $10$ inches from the machine edge. Find the period, minimum, maximum, and midline of the point's distance from the edge. Give a sinusoidal model. Graph one complete cycle with the five quarter-cycle landmarks.";
-    if (
-      props.prompt ===
-      previous.replace(
-        "A marked point starts $10$ inches from the machine edge.",
-        "At time $t=0$, a point on the rim is closest to the machine edge. Its distance from the edge is $10$ inches.",
-      )
-    ) {
-      previousProps = { ...props, prompt: previous };
+  let earliestProps;
+  if (lessonKey.startsWith("9.") && mode !== "worked" && typeof props.prompt === "string") {
+    const key = `${lessonKey}-${example.number}`;
+    const prompt = previousTrigPrompt(key, mode, props.prompt);
+    if (prompt !== props.prompt) {
+      previousProps = { ...props, prompt };
+      if (key === "9.5-4" || (key === "9.5-5" && mode === "guided")) {
+        const graph = publicLesson11Practice(example[mode]).graph;
+        previousProps = { ...previousProps, graph: { ...graph, axisLabels: ["x", "y"] } };
+      }
+      // These two tasks also had an earlier published version.
+      if (key === "9.2-7" && mode === "independent") {
+        earliestProps = {
+          ...props,
+          prompt: prompt.replace(
+            " The tree stands upright on level ground. Parts (a) and (b) show the shadow at two different times.",
+            "",
+          ),
+        };
+      }
+      if (key === "9.3-4" && mode === "independent") {
+        earliestProps = {
+          ...props,
+          prompt: prompt.replace(
+            "At time $t=0$, a point on the rim is closest to the machine edge. Its distance from the edge is $10$ inches.",
+            "A marked point starts $10$ inches from the machine edge.",
+          ),
+        };
+      }
     }
   }
   if (lessonKey === "7.4" && example.number === 2 && mode === "independent") {
@@ -233,7 +252,10 @@ async function upsertActivity(
       updatedAt: _updatedAt,
       ...stored
     } = existing;
-    if (sameStoredContent(stored, { ...authored, props: previousProps })) {
+    if (
+      sameStoredContent(stored, { ...authored, props: previousProps }) ||
+      (earliestProps && sameStoredContent(stored, { ...authored, props: earliestProps }))
+    ) {
       await ctx.db.patch(_id, { props, updatedAt: now });
       return _id;
     }
@@ -1189,6 +1211,25 @@ async function seedLessonPracticeV2(
             found[0].sectionType !== section.sectionType ||
             !sameStoredContent(found[0].content, section.content)
           ) {
+            if (
+              moduleNumber === 9 &&
+              mode === "worked" &&
+              section.sequenceOrder === 1 &&
+              found[0].sectionType === "text" &&
+              "markdown" in section.content &&
+              typeof section.content.markdown === "string"
+            ) {
+              const previous = previousTrigWorked(
+                `${lessonKey}-${number}`,
+                section.content.markdown,
+              );
+              if (sameStoredContent(found[0].content, { markdown: previous })) {
+                await ctx.db.patch(found[0]._id, {
+                  content: { markdown: section.content.markdown },
+                });
+                continue;
+              }
+            }
             throw new Error(
               `${lessonLabel} v2 phase ${phaseNumber} section conflicts with authored content`,
             );
@@ -1253,6 +1294,20 @@ async function seedLessonPracticeV2(
       ) {
         const markdown = revisedRadicalText(sourcePhase.title, content.markdown);
         if (markdown !== content.markdown) content = { markdown };
+      }
+      if (lessonKey === "9.5" && section.sequenceOrder === 1 && section.sectionType === "text") {
+        if (
+          sourcePhase.phaseType === "discourse" &&
+          sameStoredContent(content, { markdown: priorDiscussion95 })
+        ) {
+          content = { markdown: discussion95 };
+        }
+        if (
+          sourcePhase.title === "Learn: Graphing Reciprocal Trigonometric Functions" &&
+          sameStoredContent(content, { markdown: priorReciprocals95 })
+        ) {
+          content = { markdown: reciprocals95 };
+        }
       }
       if (
         (lessonKey === "4.6" || lessonKey === "5.2") &&

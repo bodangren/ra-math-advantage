@@ -12,22 +12,22 @@ Source: (Module 9, Lesson 9-5, Int3_0905_practice.docx)
 ## Vocabulary
 
 * **Tangent Function** — [y = tan θ = sin θ / cos θ]; undefined where [cos θ = 0]; period is [π].
-* **Cotangent Function** — [y = cot θ = cos θ / sin θ = 1/tan θ]; undefined where [sin θ = 0]; period is [π].
+* **Cotangent Function** — [y = cot θ = cos θ / sin θ]; undefined where [sin θ = 0]; period is [π].
 * **Secant Function** — [y = sec θ = 1/cos θ]; undefined where [cos θ = 0]; period is [2π].
 * **Cosecant Function** — [y = csc θ = 1/sin θ]; undefined where [sin θ = 0]; period is [2π].
-* **Asymptote** — A line that the graph approaches but never reaches; occurs at values where the function is undefined.
-* **Relative Extrema** — Maximum or minimum points on a restricted domain of the function.
+* **Asymptote** — A vertical asymptote is a line x = a. As x approaches a from at least one side, the function grows without bound in magnitude.
+* **Relative Extrema** — Points where the function has a maximum or minimum compared with nearby values.
 
 ## Explore: Tangent, Cotangent, Secant, and Cosecant Graphs
 
-These reciprocal functions have distinct graph shapes and properties that differ from sine and cosine. Understanding their asymptotes, periods, and ranges is essential for graphing them accurately.
+Write each function as a quotient. A zero in the denominator gives a vertical asymptote for these four functions. Use cot θ = cos θ / sin θ. At 90°, cot θ is zero even though tan θ is undefined.
 
 Inquiry Question:
 Where do the asymptotes occur in the graphs of tangent, cotangent, secant, and cosecant functions, and why?
 
 ## Learn: Graphing Other Trigonometric Functions
 
-### Key Concept: Periods of the Reciprocal Functions
+### Key Concept: Periods of the Four Functions
 
 * [y = tan θ] and [y = cot θ] have period [π] (180°).
 * [y = sec θ] and [y = csc θ] have period [2π] (360°).
@@ -46,54 +46,41 @@ Where do the asymptotes occur in the graphs of tangent, cotangent, secant, and c
 * [y = sec θ] range: [y ≤ -1] or [y ≥ 1]
 * [y = csc θ] range: [y ≤ -1] or [y ≥ 1]
 
+None of these four functions has an amplitude. A nonzero multiplier outside the function changes the vertical scale. A negative multiplier also reflects the graph across the horizontal axis. Use integers for k.
+
 ## Example 1 — Graph Tangent Functions
 
-### Step 1: Identify Period and Asymptotes
+Use the branch through the origin. Divide 180° by the absolute value of the input coefficient. Mark the asymptotes half a period from the center.
 
-For [y = tan 5x]:
-* Period = [π/5]
-* Asymptotes at [x = π/10 + kπ/5]
+* For y = tan 5x, the period is 36°. The asymptotes are at −18° and 18°. Plot (−9°, −1), (0°, 0) and (9°, 1).
+* For y = 2 tan(x/2), the period is 360°. The asymptotes are at −180° and 180°. Plot (−90°, −2), (0°, 0) and (90°, 2).
 
-For [y = (1/2) tan x]:
-* Period = [π]
-* Asymptotes at [x = π/2 + kπ]
-* Amplitude affects vertical scaling
+## Example 2 — Reflect and Scale a Tangent Graph
 
-## Example 2 — Graph Cosecant and Secant Functions
+* For y = −(1/2) tan 2x, the period is 90°. The asymptotes are at −45° and 45°. Plot (−22.5°, 1/2), (0°, 0) and (22.5°, −1/2).
+* For y = −2 tan(θ/4), the period is 720°. The asymptotes are at −360° and 360°. Plot (−180°, 2), (0°, 0) and (180°, −2).
+* If the branch increases, ask the student to check the sign of the vertical multiplier. Then plot the quarter-period points again.
 
-### Step 1: Find Relative Extrema
+## Example 3 — Graph Cosecant and Secant Functions
 
-For [y = csc(3x/4)]:
-* Period = [8π/3]
-* Use the reciprocal of the sine function to find peaks and valleys
+Use radians. Locate the zeros of the sine or cosine denominator before drawing the branches.
 
-For [y = csc 3x]:
-* Period = [2π/3]
+* For y = csc 3x, the period is 2π/3. Mark asymptotes at 0, π/3 and 2π/3. Plot the extrema (π/6, 1) and (π/2, −1).
+* For y = (1/2) csc x, the period is 2π. Mark asymptotes at 0, π and 2π. Plot (π/2, 1/2) and (3π/2, −1/2).
+* For a secant check, ask the student to sketch y = 3 sec x. Mark asymptotes at π/2 + kπ. Each upward branch has a local minimum at y = 3 where cos x = 1. Each downward branch has a local maximum at y = −3 where cos x = −1. There is no absolute maximum or minimum.
 
-## Example 3 — Graph Cotangent Functions
+## Example 4 — Graph Cotangent Functions
 
-### Step 1: Identify x-Intercepts and Asymptotes
-
-For [y = cot 2x]:
-* x-intercepts where [cot 2x = 0], which occurs when [2x = π/2 + kπ], so [x = π/4 + kπ/2]
-* Asymptotes at [x = kπ/2]
-
-## Example 4 — Graph Secant Functions
-
-### Step 1: Find Where Maximum and Minimum Occur
-
-For [y = 3 sec x]:
-* Amplitude affects the distance from the asymptotes
-* Maximum values at [y = 3] where [cos x = 1]
-* Minimum values at [y = -3] where [cos x = -1]
+* For y = cot 2x, the period is 90°. Mark asymptotes at 0° and 90°. Plot (22.5°, 1), (45°, 0) and (67.5°, −1).
+* For y = −2 cot x, the period is 180°. Mark asymptotes at 0° and 180°. Plot (45°, −2), (90°, 0) and (135°, 2).
 
 ## Example 5 — Real-World Applications
 
-### Step 1: Set Up Functions from Context
+Review the written rule and physical domain separately from the graph score.
 
-**Acrobat problem:** Height = 200 feet, distance from camera = [d]. The function relates [d] to the angle [x] using [d = 200 sec x] or similar.
-
-**Air traffic control:** Shadow length [y] relates to angle [x] by [y = 300 cot x] since [tan x = opposite/adjacent = 300/y].
+* **Tower shadow, problem 17.** Measure the Sun angle above the horizontal. For acute angles, tan x = 300/y. Thus y = 300 cot x. Use 0° < x ≤ 90° for the physical model. The shadow length is zero at 90°. The full mathematical branch on (0°, 180°) has range ℝ. Negative values cannot represent shadow lengths.
+* **Acrobat, problem 16.** Measure the angle above the horizontal. The height is the opposite side. The distance is the hypotenuse. Thus sin x = 200/d and d = 200 csc x. During approach through the overhead position, use 0° < x ≤ 90°. The minimum distance is 200 feet at 90°, so d ≥ 200. The mathematical period is 360°. Exclude the negative branch from the physical model.
+* **Return.** If the student uses secant, ask which side is opposite the angle. Check sin 30° = 200/400. Have the student write the distance rule and physical domain again.
 
 ## Mixed Exercises
 
@@ -117,8 +104,3 @@ Practice problems include:
 ## Review Notes
 
 * Images referenced in the worksheet (tangent graph for problem 1, acrobat diagram for problem 16, air traffic control diagram for problem 17, Eiffel Tower diagram for problem 24, football field diagram for problem 25) could not be fully described without visual reference. Teachers should consult the original worksheet for exact diagrams and values.
-
-![](media/image1.png)
-![](media/image2.png)
-![](media/image3.png)
-![](media/image4.png)

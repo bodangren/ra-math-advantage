@@ -1,3 +1,9 @@
+import {
+  discussion95,
+  priorDiscussion95,
+  reciprocals95,
+  priorReciprocals95,
+} from "@/curriculum/lesson-9-5-revised";
 import { currentLessonPractice } from "@/convex/lib/lesson_review";
 import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -273,6 +279,41 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
       "math.im3.lesson.9.2.example-7.independent",
       String.raw`Use Worksheet #68. A tree is $15\frac{1}{3}$ feet tall. In part (a), find the distance from the top of the tree to the end of its shadow. The 13-degree angle is at the top of the tree between the vertical trunk and the line to the end of the shadow. In part (b), the 58-degree angle is above the ground at the end of the shadow. Find the shadow length. Round each answer to the nearest tenth of a foot.`,
     ],
+    [
+      "seed_lesson_9_1.ts",
+      "math.im3.lesson.9.1.example-2.guided",
+      String.raw`Use Worksheet #7. Draw an angle of $495^\circ$ in standard position. Show each full rotation and the remaining rotation. Mark the terminal side. Enter the signed terminal-side angle within one turn and the signed number of whole revolutions.`,
+    ],
+    [
+      "seed_lesson_9_2.ts",
+      "math.im3.lesson.9.2.example-7.independent",
+      String.raw`Use Worksheet #68. A tree is $15\frac{1}{3}$ feet tall. The tree stands upright on level ground. Parts (a) and (b) show the shadow at two different times. In part (a), find the distance from the top of the tree to the end of its shadow. The 13-degree angle is at the top of the tree between the vertical trunk and the line to the end of the shadow. In part (b), the 58-degree angle is above the ground at the end of the shadow. Find the shadow length. Round each answer to the nearest tenth of a foot.`,
+    ],
+    [
+      "seed_lesson_9_3.ts",
+      "math.im3.lesson.9.3.example-4.independent",
+      String.raw`Use Worksheet #19. A gear has a diameter of $24$ inches and makes $15$ rotations per minute. At time $t=0$, a point on the rim is closest to the machine edge. Its distance from the edge is $10$ inches. Find the period, minimum, maximum, and midline of the point's distance from the edge. Give a sinusoidal model. Graph one complete cycle with the five quarter-cycle landmarks.`,
+    ],
+    [
+      "seed_lesson_9_4.ts",
+      "math.im3.lesson.9.4.example-3.independent",
+      String.raw`Use Worksheet #14. Find the amplitude and period of $y=\frac32\sin θ$. Then graph one cycle. Plot the five quarter-cycle landmarks from $0^\circ$ through $360^\circ$ in order.`,
+    ],
+    [
+      "seed_lesson_9_5.ts",
+      "math.im3.lesson.9.5.example-4.guided",
+      String.raw`Use Worksheet Example 4, problem 10. For $y=\cot 2x$, find the period, midline, asymptotes, and x-intercept over one period. State all five key x-positions and graph one complete period. Use degrees.`,
+    ],
+    [
+      "seed_lesson_9_6.ts",
+      "math.im3.lesson.9.6.example-2.independent",
+      String.raw`Worksheet Example 2, #8: $y=2\sin(\theta+60^\circ)$. Find amplitude, period, phase shift, midline, domain, and range. Then graph one cycle in degrees. Mark five key points.`,
+    ],
+    [
+      "seed_lesson_9_7.ts",
+      "math.im3.lesson.9.7.example-4.independent",
+      String.raw`Use Worksheet Example 4, problem 32. Bong-Cha rides 2 miles east and 4 miles south. Find the direction of the direct route from her home to Marco's house. Round the angle to the nearest tenth of a degree.`,
+    ],
   ] as const) {
     if (file !== source) continue;
     const activity = activities.find((row) => row.data.stableActivityId === stableId)!;
@@ -281,24 +322,70 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
     const grade = {
       activityId: activity.id,
       score: 2,
-      maxScore: current.fields.length,
+      maxScore: current.fields.length + Number(Boolean(current.plot)),
       attemptOrdinal: 1,
     };
     const saved = { table: "activity_submissions", id: "saved-" + stableId, data: { ...grade } };
     rows.push(saved);
     activity.data.props.prompt = previous;
+    if (source === "seed_lesson_9_5.ts") activity.data.props.graph.axisLabels = ["x", "y"];
     await seed._handler({ db }, {});
     expect(activity.data.props).toEqual(current);
     expect(rows).toContainEqual({ ...saved, data: grade });
     const before = structuredClone(rows);
     await seed._handler({ db }, {});
     expect(rows).toEqual(before);
+    if (source === "seed_lesson_9_5.ts") activity.data.props.graph.axisLabels = ["x", "y"];
     activity.data.props.prompt = previous + " Local edit.";
     await expect(seed._handler({ db }, {})).rejects.toThrow(/conflicts/);
     activity.data.props.prompt = previous;
     activity.data.props.fields[0].label = "Local field";
     await expect(seed._handler({ db }, {})).rejects.toThrow(/conflicts/);
     activity.data.props = current;
+    rows.splice(rows.indexOf(saved), 1);
+  }
+  if (file === "seed_lesson_9_5.ts") {
+    for (const [current, previous] of [
+      [discussion95, priorDiscussion95],
+      [reciprocals95, priorReciprocals95],
+    ]) {
+      const copies = rows.filter(
+        (row) => row.table === "phase_sections" && row.data.content.markdown === current,
+      );
+      expect(copies).toHaveLength(2);
+      const [legacy, published] = copies;
+      legacy.data.content = { markdown: previous };
+      published.data.content = { markdown: previous };
+      await seed._handler({ db }, {});
+      expect(legacy.data.content.markdown).toBe(previous);
+      expect(published.data.content.markdown).toBe(current);
+      published.data.content.markdown = previous + " Local edit.";
+      await expect(seed._handler({ db }, {})).rejects.toThrow(/conflicts/);
+      published.data.content.markdown = current;
+    }
+  }
+  if (file === "seed_lesson_9_2.ts") {
+    const phase = phases.find(
+      (row) => row.data.metadata?.lesson92Example === 4 && row.data.phaseType === "worked_example",
+    )!;
+    const text = rows.find(
+      (row) =>
+        row.table === "phase_sections" &&
+        row.data.phaseVersionId === phase.id &&
+        row.data.sequenceOrder === 1,
+    )!;
+    const current = text.data.content.markdown;
+    const previous = current.replace(
+      String.raw`-axis. The angle is coterminal with $180^\circ$.`,
+      String.raw`-axis, so $\theta=180^\circ$.`,
+    );
+    expect(current).not.toEqual(previous);
+    text.data.content.markdown = previous;
+    await seed._handler({ db }, {});
+    expect(text.data.content.markdown).toBe(current);
+    text.data.content.markdown = previous + " Local edit.";
+    await expect(seed._handler({ db }, {})).rejects.toThrow(/conflicts/);
+    text.data.content.markdown = current;
   }
   if (file === "seed_lesson_9_3.ts") {
     const activity = activities.find(
@@ -308,10 +395,9 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
     const condition =
       "At time $t=0$, a point on the rim is closest to the machine edge. Its distance from the edge is $10$ inches.";
     expect(current.prompt).toContain(condition);
-    const previous = current.prompt.replace(
-      condition,
-      "A marked point starts $10$ inches from the machine edge.",
-    );
+    const previous = current.prompt
+      .replace(" Measure $t$ in seconds.", "")
+      .replace(condition, "A marked point starts $10$ inches from the machine edge.");
     const grade = { activityId: activity.id, score: 5, maxScore: 6, attemptOrdinal: 1 };
     rows.push({ table: "activity_submissions", id: "activity_submissions:1", data: { ...grade } });
     activity.data.props.prompt = previous;

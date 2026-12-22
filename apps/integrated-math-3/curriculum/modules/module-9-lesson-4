@@ -11,11 +11,12 @@ Source: (Module 9, Lesson 9-4, Int3_0904_practice.docx)
 
 ## Vocabulary
 
-* **Amplitude** — The vertical distance from the midline to the maximum or minimum value of the function; for [y = a sin x], the amplitude is [|a|].
-* **Period** — The horizontal length of one complete cycle of the graph; for [y = sin(bx)], the period is [2π/|b|].
-* **Midline** — A horizontal line at the average of the maximum and minimum values; [y = d] for [y = a sin x + d].
-* **Sinusoidal Function** — A function that has the shape of a sine or cosine wave, including both sinusoidal and non-sinusoidal variations.
-* **Frequency** — The number of cycles per unit of time; frequency is the reciprocal of the period.
+* **Amplitude** — The vertical distance from the midline to a peak.
+* **Period** — The smallest positive horizontal distance over which the entire graph repeats.
+* **Midline** — The horizontal line halfway between the maximum and minimum values.
+* **Sinusoidal Function** — A sine or cosine function that can have a shift, a stretch or a reflection.
+* **Frequency** — The number of cycles per unit of time. The frequency is the reciprocal of the period.
+* **Angular frequency** — The change in phase per unit of time, in radians per second for a model with time in seconds.
 
 ## Explore: The Basic Sine and Cosine Graphs
 
@@ -28,16 +29,16 @@ How do the values of [a] and [b] in [y = a sin(bx)] affect the graph of the func
 
 ### Key Concept: Characteristics of Sine and Cosine
 
-For [y = a sin(bx) + d] or [y = a cos(bx) + d]:
+For [y = a sin(bx) + d] or [y = a cos(bx) + d], assume [a ≠ 0] and [b ≠ 0].
 
 * **Amplitude** = [|a|]
-* **Period** = [2π/|b|] (for sine and cosine)
+* **Period** = [360°/|b|] for degree inputs or [2π/|b|] for radian inputs.
 * **Midline** = [y = d]
-* **Phase shift** = determined by horizontal translations
+* **Phase shift** = zero in these forms. Replace [x] with [x − c] to shift the graph horizontally by [c].
 
 ### Key Concept: Graphing Steps
 
-1. Identify amplitude [|a|], period [2π/|b|], and midline [y = d].
+1. Check the angle unit. Find the amplitude, period and midline.
 2. Draw the midline.
 3. Mark maximum at [d + |a|] and minimum at [d - |a|].
 4. Divide the period into four equal parts to find key points.
@@ -51,65 +52,71 @@ Amplitude is half the vertical distance between maximum and minimum values.
 Period is the horizontal distance of one complete cycle.
 Midline is the horizontal line exactly between max and min.
 
-From the graphs shown, identify each characteristic for the given sinusoidal curves.
+Read the horizontal axis in degrees for Worksheet #1–16. Measure the period between consecutive peaks.
+
+* Worksheet #1 has a maximum of 2 and a minimum of −2. Its amplitude is 2, its midline is [y = 0] and its period is 360°.
+* Worksheet #4 has a maximum of 1 and a minimum of −1. Its amplitude is 1, its midline is [y = 0] and its period is 180°.
 
 ## Example 2 — Find Amplitude and Period from Equations
 
 ### Step 1: Apply the Formulas
 
-For [y = 2 cos θ]: amplitude = 2, period = [2π/1 = 2π].
+For #7, [b = 1/2]. Dividing 360° by 1/2 gives a period of 720°. For #10, [b = 2]. Dividing 360° by 2 gives a period of 180°.
 
-For [y = 2 sin θ]: amplitude = 2, period = [2π].
-
-For [y = cos(θ/2)]: amplitude = 1, period = [2π/(1/2) = 4π].
-
-For [y = (3/4) cos θ]: amplitude = 3/4, period = [2π].
-
-For [y = (1/2) sin 2θ]: amplitude = 1/2, period = [2π/2 = π].
-
-For [y = 3 cos 2θ]: amplitude = 3, period = [2π/2 = π].
+| Worksheet | Function | Amplitude | Period in degrees | Period in radians |
+|---|---|---|---|---|
+| #5 | 2 cos θ | 2 | 360° | 2π |
+| #6 | 2 sin θ | 2 | 360° | 2π |
+| #7 | cos(θ/2) | 1 | 720° | 4π |
+| #8 | (3/4) cos θ | 3/4 | 360° | 2π |
+| #9 | (1/2) sin 2θ | 1/2 | 180° | π |
+| #10 | 3 cos 2θ | 3 | 180° | π |
 
 ## Example 3 — Graph Sine Functions
 
 ### Step 1: Plot Key Points
 
-For [y = 3 sin θ]:
-* Amplitude = 3, Period = [2π]
-* Key points at θ = 0, π/2, π, 3π/2, 2π
-* Values: sin 0 = 0 → 0; sin π/2 = 1 → 3; sin π = 0 → 0; sin 3π/2 = -1 → -3; sin 2π = 0 → 0
+For these sine functions, start at the midline [y = 0]. Move up to the maximum after one quarter of a period. Plot all five points in order.
+
+| Worksheet | Function | Amplitude | Period | Angles in degrees | Values of y |
+|---|---|---|---|---|---|
+| #11 | 3 sin θ | 3 | 360° | 0, 90, 180, 270, 360 | 0, 3, 0, −3, 0 |
+| #13 | sin 4θ | 1 | 90° | 0, 22.5, 45, 67.5, 90 | 0, 1, 0, −1, 0 |
+| #14 | (3/2) sin θ | 1.5 | 360° | 0, 90, 180, 270, 360 | 0, 1.5, 0, −1.5, 0 |
+| #16 | 5 sin(2θ/3) | 5 | 540° | 0, 135, 270, 405, 540 | 0, 5, 0, −5, 0 |
 
 ## Example 4 — Graph Cosine Functions
 
 ### Step 1: Plot Key Points
 
-For [y = cos 3θ]:
-* Amplitude = 1, Period = [2π/3]
-* Key points at θ = 0, π/6, π/3, π/2, 2π/3
+For these cosine functions, start at the maximum. Cross the midline [y = 0] after one quarter of a period.
 
-For [y = sin 4θ]:
-* Amplitude = 1, Period = [2π/4 = π/2]
-* Key points at θ = 0, π/8, π/4, 3π/8, π/2
+| Worksheet | Function | Amplitude | Period | Angles in degrees | Values of y |
+|---|---|---|---|---|---|
+| #12 | cos 3θ | 1 | 120° | 0, 30, 60, 90, 120 | 1, 0, −1, 0, 1 |
+| #15 | 4 cos 2θ | 4 | 180° | 0, 45, 90, 135, 180 | 4, 0, −4, 0, 4 |
 
 ## Example 5 — Real-World Modeling with Trigonometric Functions
 
 ### Step 1: Identify Key Values from Context
 
-**Spring oscillation:** [y = 25 cos πt]
-* Amplitude = 25 (inches from equilibrium)
-* Period = [2π/π = 2] seconds
-* Frequency = [1/2] cycles per second
+Use radians in the cosine argument. Time starts at [t = 0] seconds. Both models have domain [t ≥ 0]. Signed displacement can be negative.
 
-**Tire swing:** [y = (π/5) cos 2t]
-* Amplitude = [π/5] radians
-* Period = [2π/2 = π] seconds
+**Spring, Worksheet #17.** For [y = 25 cos(πt)], the range is [−25 ≤ y ≤ 25] inches. One cycle takes [2π/π = 2] seconds. The spring completes 0.5 cycle per second.
+
+**Tire swing, Worksheet #18.** For [y = (π/5) cos(2t)], the range is [−π/5 ≤ y ≤ π/5] radians. The angular frequency is 2 radians per second. One cycle takes [2π/2 = π] seconds. The cycle frequency is [1/π], about 0.3183 cycles per second.
+
+Check the explanation for each model. The period gives the time to return to the starting position and repeat the motion. The reciprocal gives the number of cycles per second.
 
 ## Example 6 — Write Functions from Real-World Situations
 
 ### Step 1: Extract Information and Match to Form
 
-**Boat problem:** 6 up-and-down movements in 30 seconds means period = 5 seconds. Amplitude = 1.5 feet (half of 3-foot difference). Use [y = 1.5 cos(2π/5 × t)] or equivalent sine form starting at maximum.
+Both models have midline [y = 0]. Check the time unit before you use [2π/T] for the coefficient of time.
 
-**Ferris wheel:** Diameter = 65 feet, 4 revolutions per minute. Radius = 32.5 feet. Period = 1/4 minute = 15 seconds. Write function for height relative to axle.
+**Boat, Worksheet #19.** The boat completes six cycles in 30 seconds. Each cycle takes 5 seconds. The frequency is 0.2 cycle per second. The amplitude is half of 3 feet. The boat starts at its maximum height. Use [y = 1.5 cos(2πt/5)] with [t] in seconds. Plot [(0, 1.5), (1.25, 0), (2.5, −1.5), (3.75, 0), (5, 1.5)].
+
+**Ferris wheel, Worksheet #20.** The radius is half the diameter of 65 feet. Four rotations per minute give a period of 0.25 minute. The wheel makes eight rotations in two minutes. The rider starts 32.5 feet below the axle. Use [y = −32.5 cos(8πt)] with [t] in minutes. Plot [(0, −32.5), (0.0625, 0), (0.125, 32.5), (0.1875, 0), (0.25, −32.5)].
 
 ## Mixed Exercises
 
@@ -135,19 +142,7 @@ Practice problems include:
 
 - **9h.** Graph and analyze sine and cosine functions. Proficiency means a student can graph sine and cosine functions, identify amplitude, period, and midline, and describe how those features shape the graph.
 - **9i.** Model periodic real-world situations with sine and cosine functions. Proficiency means a student can write a sine or cosine model for a periodic situation and interpret the parameters in context.
+
 ## Review Notes
 
-* Images referenced in the worksheet (sine and cosine graphs for problems 1-4, 11-16, 21-26, 32, spring graph for problem 33, amusement ride diagram for problem 34) could not be fully described without visual reference. Teachers should consult the original worksheet for exact diagrams and values.
-
-![](media/image1.png)
-![](media/image2.png)
-![](media/image3.png)
-![](media/image4.png)
-![](media/image5.png)
-![](media/image6.png)
-![](media/image7.png)
-![](media/image8.png)
-![](media/image9.JPG)
-![](media/image10.png)
-![](media/image11.png)
-![](media/image12.png)
+Use Int3_0904_practice.docx for the original graphs and diagrams in #1–4, #11–16, #21–26 and #32–34. In the practice models for #19 and #20, the horizontal graph coordinate [x] represents time [t].

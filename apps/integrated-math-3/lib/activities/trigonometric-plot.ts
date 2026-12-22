@@ -189,8 +189,11 @@ export function matchesTrigonometricModel(
   const key = normalize(expected);
   if (!/(sin|cos|tan)\s*\(/.test(actual)) return false;
   const [minimum, maximum] = domain;
-  for (let index = 0; index <= 24; index += 1) {
-    const x = minimum + (index * (maximum - minimum)) / 24;
+  // A faster wave can match every point on an evenly spaced grid.
+  const fractions = Array.from({ length: 25 }, (_, index) => index / 24);
+  fractions.push(Math.SQRT2 / 4, Math.sqrt(3) / 3, Math.sqrt(5) / 3);
+  for (const fraction of fractions) {
+    const x = minimum + fraction * (maximum - minimum);
     const target = evaluateFunction(key, x);
     if (!Number.isFinite(target) || !(Math.abs(evaluateFunction(actual, x) - target) <= 1e-6)) {
       return false;

@@ -57,6 +57,8 @@ type Lesson11Field = {
   reviewText?: true;
   answerFormat?:
     | "percent"
+    | "midline"
+    | "degrees"
     | "numberSet"
     | `excluded${"X" | "Y" | "A" | "W" | "R" | "N"}`
     | "factoredProduct"
@@ -351,6 +353,12 @@ export function lesson11NumericInput(value: unknown): number {
     return NaN;
   const n = Number(top) / Number(bottom ?? 1);
   return Number.isFinite(n) ? n : NaN;
+}
+
+export function degreeInput(value: unknown) {
+  if (typeof value !== "string") return lesson11NumericInput(value);
+  if (value.length > 240 || /[=$a-z]|\d\s+\d/i.test(value)) return NaN;
+  return lesson11NumericInput(value.trim().replace(/°$/, ""));
 }
 
 export function rationalAsymptoteInput(
@@ -741,9 +749,12 @@ export function gradeLesson11Practice(
           .some((key) => matchesTrigonometricModel(raw, key, trigonometricModel.domain)),
       );
     }
-    if (id === practice.graph?.sinusoidMidlineFieldId && typeof raw === "string") {
-      const value = raw.replace(/^\s*y\s*=\s*/i, "");
-      return grade(id, matches(value, answer, false));
+    if (
+      answerFormat === "midline" ||
+      id === practice.graph?.sinusoidMidlineFieldId ||
+      id === practice.graph?.trigBranches?.midlineFieldId
+    ) {
+      return grade(id, matches(rationalAsymptoteInput(raw, "horizontal"), answer));
     }
     if (answerFormat === "trigExact" && typeof raw === "string") {
       if (matches(raw, answer, false)) return grade(id, true);
@@ -762,8 +773,20 @@ export function gradeLesson11Practice(
           }),
       );
     }
-    if (answerFormat === "piMultiple") {
-      const coefficient = readPiMultiple(raw);
+    if (answerFormat === "degrees" || answerFormat === "piMultiple") {
+      const value =
+        practice.graph?.trigBranches?.poleFieldIds.includes(id) && typeof raw === "string"
+          ? raw.replace(/^\s*x\s*=\s*/i, "")
+          : raw;
+      if (answerFormat === "degrees") return grade(id, matches(degreeInput(value), answer));
+      if (typeof value === "string" && value.includes("=")) return grade(id, false);
+      const coefficient = readPiMultiple(value);
+      if (typeof answer === "number") {
+        return grade(
+          id,
+          matches(coefficient === undefined ? value : coefficient * Math.PI, answer),
+        );
+      }
       const expected = readPiMultiple(answer);
       return grade(
         id,
@@ -777,9 +800,7 @@ export function gradeLesson11Practice(
       typeof answer === "number"
     ) {
       const direction = answerFormat === "positiveCoterminal" ? 1 : -1;
-      const actual = lesson11NumericInput(
-        typeof raw === "string" ? raw.trim().replace(/°$/, "") : raw,
-      );
+      const actual = degreeInput(raw);
       return grade(id, coterminalInDirection(actual, answer - direction * 360, direction));
     }
     if (answerFormat === "percent" && typeof raw === "string") {

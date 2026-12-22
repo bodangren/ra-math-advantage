@@ -17,6 +17,7 @@ import {
   bisectPolynomialIntersection,
   expandedPolynomialCoefficients,
   FREE_PLOT_LIMIT,
+  degreeInput,
   lesson11NumericInput,
   lesson11TableInputs,
   lessonZeroEstimate,
@@ -438,7 +439,8 @@ export function Lesson11PracticeActivity({
         ? { x: modelEvaluation.value, y: modelEstimate }
         : { x: modelEstimate, y: modelEvaluation.value }
       : null;
-  function plotCoordinate(value: string) {
+  function plotCoordinate(value: string, horizontal = false) {
+    if (horizontal && graph?.axisLabels?.[0]?.includes("degrees")) return degreeInput(value);
     const numeric = lesson11NumericInput(value);
     if (Number.isFinite(numeric) || !(graph?.sinusoidMidlineFieldId || graph?.trigBranches)) {
       return numeric;
@@ -446,10 +448,10 @@ export function Lesson11PracticeActivity({
     const factor = readPiMultiple(value);
     return factor === undefined ? NaN : factor * Math.PI;
   }
-  const graphX = plotCoordinate(coordinate.x);
+  const graphX = plotCoordinate(coordinate.x, true);
   const graphY = plotCoordinate(coordinate.y);
   const midline = graph?.sinusoidMidlineFieldId
-    ? lesson11NumericInput(answers[graph.sinusoidMidlineFieldId]?.replace(/^\s*y\s*=\s*/i, ""))
+    ? rationalAsymptoteInput(answers[graph.sinusoidMidlineFieldId], "horizontal")
     : NaN;
   const sinusoidPoints = graph?.sinusoidMidlineFieldId ? [...points].sort((a, b) => a.x - b.x) : [];
   const sinusoid = graph?.sinusoidMidlineFieldId
@@ -471,11 +473,11 @@ export function Lesson11PracticeActivity({
   const trigBranches = graph?.trigBranches;
   const trigPoles = trigBranches
     ? trigBranches.poleFieldIds.map((id) =>
-        plotCoordinate(answers[id]?.replace(/^\s*x\s*=\s*/i, "") ?? ""),
+        plotCoordinate(answers[id]?.replace(/^\s*x\s*=\s*/i, "") ?? "", true),
       )
     : [];
   const trigBranchMidline = trigBranches
-    ? plotCoordinate(answers[trigBranches.midlineFieldId]?.replace(/^\s*y\s*=\s*/i, "") ?? "")
+    ? rationalAsymptoteInput(answers[trigBranches.midlineFieldId], "horizontal")
     : NaN;
   const trigConstruction =
     graph && trigBranches && trigPoles.every(Number.isFinite)
@@ -1437,7 +1439,7 @@ export function Lesson11PracticeActivity({
       {angleDrawing && (
         <StandardPositionAngle
           angle={(() => {
-            const angle = lesson11NumericInput(answers[angleDrawing.angleFieldId]);
+            const angle = degreeInput(answers[angleDrawing.angleFieldId]);
             return Math.abs(angle) < 360 ? angle : undefined;
           })()}
           revolutions={(() => {

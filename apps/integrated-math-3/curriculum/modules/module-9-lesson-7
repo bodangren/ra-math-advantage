@@ -12,14 +12,14 @@ Source: (Module 9, Lesson 9-7, Int3_0907_practice.docx)
 ## Vocabulary
 
 * **Inverse Trigonometric Functions** — Functions that reverse the action of trigonometric functions: [sin⁻¹ x] (arcsine), [cos⁻¹ x] (arccosine), [tan⁻¹ x] (arctangent).
-* **Arcsine** — [y = sin⁻¹ x] means [sin y = x] with [y] in the range [[-π/2, π/2]] (Quadrants I and IV).
-* **Arccosine** — [y = cos⁻¹ x] means [cos y = x] with [y] in the range [[0, π]] (Quadrants I and II).
-* **Arctangent** — [y = tan⁻¹ x] means [tan y = x] with [y] in the range [(-π/2, π/2)] (Quadrants I and IV).
+* **Arcsine** — [y = sin⁻¹ x] means [sin y = x] with [y] in the range [[-π/2, π/2]].
+* **Arccosine** — [y = cos⁻¹ x] means [cos y = x] with [y] in the range [[0, π]].
+* **Arctangent** — [y = tan⁻¹ x] means [tan y = x] with [y] in the range [(-π/2, π/2)].
 * **Principal Value** — The single value in the restricted range of an inverse trigonometric function.
 
 ## Explore: Why Inverse Trigonometric Functions Exist
 
-Since trigonometric functions are not one-to-one (they repeat values), inverse functions must have restricted domains to be well-defined. The ranges are chosen to give one principal value for each input.
+Restrict the domain of each original trigonometric function so that it is one-to-one. This interval becomes the range of its inverse. Arcsine and arccosine accept inputs in [−1, 1]. Arctangent accepts all real numbers. An inverse function returns an angle. A reciprocal gives a ratio.
 
 Inquiry Question:
 Why do inverse sine, cosine, and tangent have different restricted ranges, and how do these ranges affect the values you get when solving equations?
@@ -46,7 +46,7 @@ Example: [sin⁻¹(-√3/2)]
 
 For expressions like [cos(sin⁻¹ x)]:
 * Let [θ = sin⁻¹ x], so [sin θ = x] and [θ] is in [[-π/2, π/2]]
-* Use the Pythagorean identity to find [cos θ = √(1 - x²)] (positive in Quadrant I or IV)
+* Use the Pythagorean identity to find [cos θ = √(1 - x²)] for −1 ≤ x ≤ 1. The cosine is nonnegative. It is zero at x = −1 and x = 1.
 
 ## Example 1 — Evaluate Inverse Trigonometric Functions
 
@@ -62,6 +62,9 @@ For expressions like [cos(sin⁻¹ x)]:
 ## Example 2 — Evaluate Composite Expressions
 
 ### Step 1: Use Reference Triangles and Identities
+
+* In problem 13, cos(arcsin(−0.7)) = √0.51 ≈ 0.71.
+* In problem 14, use a right triangle with legs 5 and 1. Then cos(arctan 5) = 1/√26 ≈ 0.20. Both results are ratios.
 
 [cos(sin⁻¹(-√2/2))]
 * Let [θ = sin⁻¹(-√2/2)], so [sin θ = -√2/2] and [θ = -45°] or [-π/4]
@@ -79,11 +82,13 @@ For expressions like [cos(sin⁻¹ x)]:
 
 ### Step 1: Use Inverse Functions to Find Angles
 
-[sin θ = 0.8] has principal solution [θ = sin⁻¹(0.8) ≈ 53.1°]. On [[0°, 360°]], the second solution is [180° - 53.1° ≈ 126.9°].
+[sin θ = 0.8] has principal solution [θ = sin⁻¹(0.8) ≈ 53.13°]. On [[0°, 360°]], the second solution is [180° - 53.13° ≈ 126.87°].
 [cos θ = 0.5] → [θ = cos⁻¹(0.5) = 60°]
 [tan θ = 4.5] → [θ = tan⁻¹(4.5) ≈ 77.5°]
 
-For solutions in [[0, 2π]] or [[0°, 360°]], also consider supplementary angles and coterminal angles.
+In problem 22, arccos(−0.95) ≈ 161.81°. The angle 198.19° also has cosine close to −0.95. It is outside the principal range.
+
+To find all solutions in degrees, first find the principal angle α. For sine, use α and 180° − α. For cosine, use α and −α. Add integer multiples of 360° to these angles. For tangent, add integer multiples of 180° to α. Keep each distinct angle in the specified interval.
 
 ### Teacher check for Example 3 — Complete solution sets
 
@@ -99,9 +104,9 @@ Check all angles, the period and both endpoints. Keep this written work separate
 
 ### Step 1: Set Up Trigonometric Relationships
 
-**Kitchen door problem:** Each door is 3 feet wide, cart is 2 feet wide. The minimum angle [θ] satisfies a relationship involving the door width and cart width. Use [cos θ = adjacent/hypotenuse] or appropriate trigonometric ratio to find the angle.
+**Kitchen doors.** Assume the doors open symmetrically. Ignore thickness and extra clearance. Each door projects 3 cos θ feet onto the closed doorway. The gap increases as the doors open from 0° to 90°. The cart just fits when 6 − 6 cos θ = 2. Thus cos θ = 2/3. The minimum angle is arccos(2/3) ≈ 48.2°.
 
-**Biking direction problem:** Bike travels 2 miles east and 4 miles south. The direction [θ] satisfies [tan θ = opposite/adjacent = 4/2 = 2], so [θ = tan⁻¹(2) ≈ 63.4°]. The direction is [63.4°] south of east, or [26.6°] east of south.
+**Biking direction.** Measure from south. The opposite leg is 2 miles east. The adjacent leg is 4 miles south. Thus tan θ = 2/4. The direction is 26.6° east of south. If a student gives 63.4° south of east, ask the student to mark the angle from south and use the complement.
 
 ## Mixed Exercises
 
@@ -112,7 +117,7 @@ Practice problems include:
 * Analyzing when [cos(arccos x) = x] is true or false.
 * Solving cosine equations with restrictions.
 * Creating equations involving arcsine and sine functions.
-* Comparing [tan⁻¹ x] and [Tan⁻¹ x] domains and ranges.
+* Comparing the domain and range of tangent on (−π/2, π/2) with those of arctangent.
 * Explaining why [sin⁻¹ 8] and [cos⁻¹ 8] are undefined but [tan⁻¹ 8] is defined.
 * Creating inverse trigonometric functions with specific domains and ranges.
 
@@ -123,7 +128,3 @@ Practice problems include:
 ## Review Notes
 
 * Images referenced in the worksheet (kitchen door diagram for problem 31, biking diagram for problem 32, error analysis diagram for problem 41) could not be fully described without visual reference. Teachers should consult the original worksheet for exact diagrams and values.
-
-![](media/image1.png)
-![](media/image2.png)
-![](media/image3.png)

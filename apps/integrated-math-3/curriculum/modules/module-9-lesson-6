@@ -13,7 +13,7 @@ Source: (Module 9, Lesson 9-6, Int3_0906_practice.docx)
 
 * **Phase Shift** — A horizontal translation of a periodic function; for [y = a sin(b(x - h))], the phase shift is [h].
 * **Vertical Shift** — A translation up or down of the graph; for [y = a sin x + d], the vertical shift is [d].
-* **Midline** — The horizontal line [y = d] that is the average of the maximum and minimum values after a vertical translation.
+* **Midline** — The horizontal line y = d. For sine and cosine, d is the average of the maximum and minimum. For tangent, the center of each branch lies on this line.
 * **Translation** — A movement of a graph horizontally (phase shift) or vertically (vertical shift) without changing its shape.
 
 ## Explore: Horizontal and Vertical Translations
@@ -33,22 +33,25 @@ For translated trigonometric functions:
 [y = a cos(b(x - h)) + d]
 [y = a tan(b(x - h)) + d]
 
-* Amplitude = [|a|]
-* Period = [2π/|b|] (for sin and cos) or [π/|b|] (for tan)
+* Use nonzero values of a and b. Sine and cosine have amplitude |a|. Tangent is unbounded and has no amplitude.
+* In radians, use period 2π/|b| for sine and cosine. Use π/|b| for tangent.
+* In degrees, use period 360°/|b| for sine and cosine. Use 180°/|b| for tangent.
 * Phase shift = [h] (to the right if [h > 0], to the left if [h < 0])
 * Vertical shift = [d]
 * Midline = [y = d]
 
 ### Key Concept: Graphing Translated Functions
 
-1. Identify amplitude, period, phase shift, and vertical shift.
+1. Identify the vertical multiplier, period, phase shift and vertical shift.
 2. Draw the midline at [y = d].
 3. Apply the phase shift to locate key points horizontally.
-4. Plot points and connect with the appropriate curve shape.
+4. Plot the points. For tangent, draw each branch separately between consecutive vertical asymptotes.
 
 ## Example 1 — Analyze Simple Translations
 
 ### Step 1: Identify Each Characteristic
+
+For y = cos(θ − 45°), start at the maximum (45°, 1). For y = cos(θ + 180°), start at (−180°, 1). Both periods are 360°. Add 90° at each step. Check the domain ℝ and range [−1, 1].
 
 For [y = sin(θ + π)]:
 * Amplitude = 1
@@ -58,7 +61,7 @@ For [y = sin(θ + π)]:
 * Midline = [y = 0]
 
 For [y = tan(θ - π/2)]:
-* Amplitude: N/A for tangent
+* The amplitude is undefined. Exclude θ = nπ for every integer n.
 * Period = [π]
 * Phase shift = [π/2] (right)
 * Vertical shift = 0
@@ -68,47 +71,30 @@ For [y = sin(θ + 90°)]:
 
 ## Example 2 — Analyze Functions with Amplitude Changes
 
-### Step 1: Apply All Characteristics
+For y = 3 cos(θ − 45°), the amplitude is 3. Shift right 45°. Start at (45°, 3). The range is [−3, 3].
 
-For [y = 3 cos(θ - 45°)]:
-* Amplitude = 3
-* Period = [2π]
-* Phase shift = [45°] (right)
-* Vertical shift = 0
+For y = 2 sin(θ + 60°), the amplitude is 2. Shift left 60°. Start at (−60°, 0) and increase to (30°, 2). The range is [−2, 2].
 
-For [y = 2 sin(θ + 60°)]:
-* Amplitude = 2
-* Period = [2π]
-* Phase shift = [-60°] (left 60°)
+Both functions have period 360°, midline y = 0 and domain ℝ. If the student reverses the shift, ask which input makes the angle zero. Then plot the starting point again.
 
 ## Example 3 — Functions with Vertical Shifts
 
-### Step 1: Include Midline
+For y = tan x − 1, the period is 180°. The phase shift is zero. The vertical shift is −1. The midline is y = −1. Exclude x = 90° + 180°n for each integer n. The range is ℝ. The branch through (0°, −1) has asymptotes at −90° and 90°.
 
-For [y = cos θ + 3]:
-* Amplitude = 1
-* Period = [2π]
-* Phase shift = 0
-* Vertical shift = 3
-* Midline = [y = 3]
-
-For [y = 2 cos θ - 5]:
-* Amplitude = 2
-* Vertical shift = [-5]
-* Midline = [y = -5]
-* Maximum = [-3], Minimum = [-7]
+For y = 2 sin θ − 4, the amplitude is 2. The period is 360°. The phase shift is zero. The midline is y = −4. The domain is ℝ. The range is [−6, −2].
 
 ## Example 4 — Real-World Modeling with Translations
 
-### Step 1: Extract Information from Context
+Use radians in both formulas. Review the written explanations separately.
 
-**Clock problem:** Center at 79 feet, minute hand 3 feet. Height function: [h(t) = 79 + 3 cos(2πt/60)] or equivalent.
-
-**Tide problem:** Low 15 m, high 18 m, 6.2 hours in and 6.2 hours out. Midline = 16.5 m, amplitude = 1.5 m, period = 12.4 hours.
+* **Clock.** At noon the minute hand points up. Use h(t) = 79 + 3 cos(πt/30) with t in minutes. The period is 60 minutes. The tip reaches its minimum height of 76 feet twice in the first two hours, at 30 and 90 minutes. The hand points down each time.
+* **Tide.** One full cycle takes 6.2 + 6.2 = 12.4 hours. The midline is 16.5 m. The amplitude is 1.5 m. High tide at t = 0 gives d(t) = 16.5 + 1.5 cos(2πt/12.4). At 9 hours, d(9) ≈ 16.3 m.
 
 ## Example 5 — Write Equations from Graphs
 
 ### Step 1: Determine All Characteristics
+
+Read the horizontal axis in radians. In problem 21, y = cos(2x) − 3 has period π. In problem 22, y = 3 sin x − 2 has period 2π. Both phase shifts are zero in the requested forms.
 
 For a cosine graph:
 1. Find vertical shift (midline) = average of max and min.
@@ -144,11 +130,3 @@ Practice problems include:
 ## Review Notes
 
 * Images referenced in the worksheet (tide graph for problem 20, cosine/sine graphs for problems 21-22, ambulance diagram for problem 32, trigonometric graphs for problems 41-44, cosine graph for problem 47) could not be fully described without visual reference. Teachers should consult the original worksheet for exact diagrams and values.
-
-![](media/image1.png)
-![](media/image2.png)
-![](media/image3.png)
-![](media/image4.png)
-![](media/image5.png)
-![](media/image6.png)
-![](media/image7.png)

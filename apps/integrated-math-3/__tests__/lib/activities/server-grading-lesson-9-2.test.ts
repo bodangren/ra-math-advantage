@@ -1,8 +1,11 @@
+import { readFileSync } from "node:fs";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core";
 import { describe, expect, it } from "vitest";
 import { lesson92Examples } from "@/curriculum/lesson-9-2-revised";
 import { LESSON11_COMPONENT, publicLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
 import { gradeServerOwnedSubmission } from "@/lib/activities/server-grading";
+
+const notes = readFileSync("curriculum/modules/module-9-lesson-2", "utf8");
 
 type Mode = "guided" | "independent";
 
@@ -56,17 +59,23 @@ describe("Lesson 9.2 trigonometric ratios", () => {
     expect(grade(2, "independent", { ...correctIndependent, adjacent: "2√65" }).score).toBe(5);
   });
 
-  it("uses separate observations for the two tree shadows", () => {
+  it("uses the treetop angle in both observations shown by the worksheet diagram", () => {
     const task = publicLesson11Practice(lesson92Examples[6].independent);
     expect(task.prompt).toContain("two different times");
+    expect(task.prompt).toMatch(/both angles.*top of the tree/i);
     const height = 46 / 3;
     const result = grade(7, "independent", {
       "part-a-equation": "cos(13°) = (46/3)/d",
       "part-a-distance": (height / Math.cos((13 * Math.PI) / 180)).toFixed(1),
-      "part-b-equation": "tan(58°) = (46/3)/s",
-      "part-b-shadow": (height / Math.tan((58 * Math.PI) / 180)).toFixed(1),
+      "part-b-equation": "tan(58°) = s/(46/3)",
+      "part-b-shadow": (height * Math.tan((58 * Math.PI) / 180)).toFixed(1),
     });
     expect(result.score).toBe(4);
+    const groundAngle = grade(7, "independent", {
+      "part-b-equation": "tan(58°) = (46/3)/s",
+      "part-b-shadow": "9.6",
+    });
+    expect(groundAngle.score).toBe(0);
   });
 
   it.each(["guided", "independent"] as const)("grades each %s example", (mode) => {
@@ -103,4 +112,48 @@ describe("Lesson 9.2 trigonometric ratios", () => {
       practice.fields.length - 1,
     );
   });
+});
+
+it("accepts units on degree measures without treating a coterminal ray as a signed angle", () => {
+  const a = {
+    "terminal-angle": "-210°",
+    "coterminal-angle-degrees": "510°",
+    quadrant: "II",
+    "reference-angle-degrees": "30°",
+  };
+  expect(grade(5, "independent", a).score).toBe(4);
+  expect(grade(5, "independent", { ...a, "terminal-angle": "150°" }).score).toBe(3);
+  expect(
+    grade(6, "guided", { quadrant: "III", "reference-angle-degrees": "30°", "trig-value": "-1/2" })
+      .score,
+  ).toBe(3);
+});
+
+it("separates the quadrantal zero from an undefined reciprocal", () => {
+  const a = {
+    radius: 7,
+    sine: "-1",
+    cosine: "0",
+    tangent: "undefined",
+    cosecant: "-1",
+    secant: "undefined",
+    cotangent: "0",
+    "undefined-reason": "Their denominators are zero.",
+    plot: [{ x: 0, y: -7 }],
+  };
+  expect(grade(4, "guided", a).score).toBe(9);
+  expect(grade(4, "guided", { ...a, cotangent: "undefined" }).score).toBe(8);
+  expect(notes).toContain("cot 270° = 0");
+  expect(lesson92Examples[3].worked).toMatch(/coterminal/i);
+});
+
+it("matches the ride, ladder and tree geometry in the teacher notes", () => {
+  expect(notes).toContain("−240°");
+  expect(notes).toContain("118 feet");
+  expect(notes).toContain("12/tan 71.6°");
+  expect(notes).toContain("4.0 feet");
+  expect(notes).toContain("15.7 feet");
+  expect(notes).toContain("24.5 feet");
+  expect(notes).not.toMatch(/62-foot swing arm and 71.6°|!\[\]\(media/);
+  expect(notes.match(/^## Example \d/gm)).toHaveLength(7);
 });

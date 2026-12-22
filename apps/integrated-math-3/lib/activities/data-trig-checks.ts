@@ -1461,21 +1461,21 @@ const hypotenuseLength: StepCheck = [
 ];
 const elevationRatio: StepCheck = [
   "IM2 Lesson 4.6",
-  "From the end of a shadow of length s, the angle of elevation to the top of a pole of height 8 is θ. Which equation applies on level ground?",
-  "tan θ = 8/s",
+  "A vertical pole of height 8 casts a shadow of length s on level ground. At the top, θ is the angle between the pole and the line to the tip of the shadow. Which equation applies?",
   "tan θ = s/8",
+  "tan θ = 8/s",
   "sin θ = 8/s",
-  "Locate the opposite and adjacent legs from the ground angle.",
-  "The pole is opposite θ. The shadow is adjacent. Tangent gives 8/s.",
+  "Find the opposite and adjacent legs from the angle at the top.",
+  "The shadow is opposite θ. The pole is adjacent. Tangent gives s/8.",
 ];
 const horizontalLength: StepCheck = [
   "IM2 Lesson 4.6",
-  "A flagpole is 10 m tall. From the ground, tan θ = 1.25 = 10/s. Find the horizontal distance s.",
-  "8 m",
+  "A 10 m pole casts a shadow of length s. At the top, tan θ = 1.25 = s/10. Find s.",
   "12.5 m",
+  "8 m",
   "0.125 m",
-  "Solve for the unknown in the denominator.",
-  "Multiplying by s gives 1.25s = 10. Dividing by 1.25 gives 8 m.",
+  "Multiply both sides by the height of the pole.",
+  "The shadow length is 1.25 × 10 = 12.5 m.",
 ];
 const peakInput: StepCheck = [
   "IM1 Lesson 3.6",

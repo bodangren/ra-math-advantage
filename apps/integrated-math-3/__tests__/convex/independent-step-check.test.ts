@@ -473,3 +473,12 @@ it("offers a separate teacher question for verified held and withdrawn exercises
     ).toBeUndefined();
   }
 });
+
+it("checks the shadow from the top angle before changing the angle in the return task", () => {
+  const setup = reviewErrors("9.2-7", ["part-b-equation"])?.writtenReview;
+  expect(setup?.check?.answer).toBe("tan θ = s/8");
+  expect(setup?.check?.prompt).toMatch(/top/);
+  const length = reviewErrors("9.2-7", ["part-b-shadow"])?.writtenReview;
+  expect(length?.check?.answer).toBe("12.5 m");
+  expect(length?.problem).toMatch(/ground/);
+});

@@ -48,11 +48,11 @@ Using the unit circle, exact values include:
 The period of [sin θ] and [cos θ] is [2π] (or 360°).
 The period of [tan θ] is [π] (or 180°).
 
-For functions of the form [sin(bθ)] or [cos(bθ)], the period is [2π/|b|].
+For [sin(bθ)] or [cos(bθ)] with [b ≠ 0], the period is [2π/|b|] radians or [360°/|b|] degrees.
 
 ### Key Concept: Using Periodicity to Find Values
 
-Since trigonometric functions are periodic, values can be found using coterminal angles:
+For each integer [k], adding [k] full turns gives a coterminal angle with the same sine and cosine.
 [sin(θ + 2πk) = sin θ]
 [cos(θ + 2πk) = cos θ]
 
@@ -65,6 +65,8 @@ Example: sin(-510°) = sin(-510° + 720°) = sin 210° = -1/2.
 For [P(-√3/2, 1/2)]: [cos θ = -√3/2], [sin θ = 1/2].
 
 For [P(0, -1)]: [cos θ = 0], [sin θ = -1].
+
+For Worksheet #5, [P(1/6, -√35/6)] gives [cos θ = 1/6] and [sin θ = -√35/6].
 
 For [P(-2/3, √5/3)]: [cos θ = -2/3], [sin θ = √5/3].
 
@@ -84,6 +86,17 @@ For [3π/4] radians (135°):
 [sin = √2/2]
 [cos = -√2/2]
 [tan = -1]
+[csc = √2]
+[sec = -√2]
+[cot = -1]
+
+For Worksheet #12, [7π/6] is in Quadrant III. The reference angle is [π/6].
+[sin = -1/2]
+[cos = -√3/2]
+[tan = √3/3]
+[csc = -2]
+[sec = -2√3/3]
+[cot = √3]
 
 ## Example 3 — Determine Period from Graphs
 
@@ -91,21 +104,36 @@ For [3π/4] radians (135°):
 
 Count the horizontal distance for one full repetition of the pattern.
 
-For standard sine and cosine graphs, one complete cycle spans [2π] horizontally.
+Match the value and the direction of motion. Two successive zeros can be only half a cycle apart.
+
+* The graph adapted from Worksheet #16 crosses the axis upward at [0] and [2π]. The period is [2π] radians.
+* The graph adapted from Worksheet #14 has consecutive maxima at [0] and [6]. The period is [6].
 
 ## Example 4 — Real-World Periodic Motion
 
 ### Step 1: Identify the Period from Context
 
-**Gear problem:** A gear with 15 rotations per minute has a period of [1/15] minute per rotation, or [60/15 = 4] seconds per rotation.
+Use [t] in seconds. Both models start at a minimum. Subtract the cosine term from the midline value.
 
-**Pendulum problem:** A pendulum swings from low point to high point in 3 seconds. One full cycle (low to high and back to low) takes 6 seconds, so the period is 6 seconds.
+**Gear, Worksheet #19.** The gear makes 15 rotations per minute. One rotation takes [60/15 = 4] seconds. The minimum distance is 10 inches. The diameter is 24 inches, so the maximum distance is 34 inches. The midline is [y = 22]. The radius gives the amplitude of 12 inches.
+
+[d(t) = 22 − 12 cos(πt/2)]
+
+Plot [(0, 10), (1, 22), (2, 34), (3, 22), (4, 10)].
+
+**Pendulum, Worksheet #20.** Model the height. The pendulum takes 3 seconds to move from its lowest point to the next high point. It returns to the minimum height after 6 seconds. A full swing back to the same side takes two height cycles. The midline is [y = (3 + 1.5)/2 = 2.25]. The amplitude is [(3 − 1.5)/2 = 0.75] foot.
+
+[h(t) = 2.25 − 0.75 cos(πt/3)]
+
+Plot [(0, 1.5), (1.5, 2.25), (3, 3), (4.5, 2.25), (6, 1.5)].
 
 ## Example 5 — Evaluate Expressions Using Periodicity
 
 ### Step 1: Simplify Using Coterminal Angles
 
 [sin(-510°) = sin(-510° + 720°) = sin 210° = -1/2]
+
+[sin 495° = sin(495° − 360°) = sin 135° = √2/2]
 
 [cos(-5π/2) = cos(-5π/2 + 4π) = cos(3π/2) = 0]
 
@@ -131,18 +159,7 @@ Practice problems include:
 
 - **9f.** Find values of trigonometric functions given a point on a unit circle or the measure of a special angle. Proficiency means a student can use unit-circle coordinates or special-angle facts to determine exact trigonometric values.
 - **9g.** Find values of trigonometric functions that model periodic events. Proficiency means a student can interpret periodic contexts, evaluate trig functions for specific inputs, and explain the meaning of the output.
+
 ## Review Notes
 
-* Images referenced in the worksheet (period graphs for problems 13-18, Ferris wheel diagram for problem 33, Moon graph for problem 34, water wheel diagram for problem 37, temperature wheel for problem 40, error analysis diagrams for problem 41) could not be fully described without visual reference. Teachers should consult the original worksheet for exact diagrams and values.
-
-![](media/image1.png)
-![](media/image2.png)
-![](media/image3.png)
-![](media/image4.png)
-![](media/image5.png)
-![](media/image6.png)
-![](media/image7.png)
-![](media/image8.png)
-![](media/image9.png)
-![](media/image10.png)
-![](media/image11.png)
+The practice graphs for #14 and #16 keep the worksheet periods. Their shapes differ from the original graphs. Use the graphs in the activity for the coordinates above. See Int3_0903_practice.docx for the original figures in #13–18, #33–34, #37 and #40–41.

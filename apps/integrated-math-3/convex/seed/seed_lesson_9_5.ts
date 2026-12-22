@@ -1,3 +1,4 @@
+import { discussion95, reciprocals95 } from "../../curriculum/lesson-9-5-revised";
 import { normalizeSeedProps } from "../../lib/activities/seed-props";
 import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
@@ -205,8 +206,7 @@ export const seedLesson9_5 = internalMutation({
             sequenceOrder: 1,
             sectionType: "text" as const,
             content: {
-              markdown:
-                "## Graphing Reciprocal Trigonometric Functions\n\nThe reciprocal trigonometric functions are:\n\n- `csc x = 1/sin x`\n- `sec x = 1/cos x`\n- `cot x = 1/tan x`\n\nTheir asymptotes occur where the corresponding sine, cosine, or tangent value is `0`.\n\n### Key Concept: Graphs of Reciprocal Functions\n\n- `y = csc x`\n  - period `360°`\n  - range `y <= -1` or `y >= 1`\n- `y = sec x`\n  - period `360°`\n  - range `y <= -1` or `y >= 1`\n- `y = cot x`\n  - period `180°`\n  - range all real numbers",
+              markdown: reciprocals95,
             },
           },
         ],
@@ -332,8 +332,7 @@ export const seedLesson9_5 = internalMutation({
             sequenceOrder: 1,
             sectionType: "text" as const,
             content: {
-              markdown:
-                "## Discussion Questions\n\n1. Where do the vertical asymptotes of y = tan x occur, and why?\n2. How does the period of y = tan x compare to the period of y = sin x?\n3. What is the relationship between the asymptotes of y = sec x and the zeros of y = cos x?\n4. How do amplitude and period affect the graph of a reciprocal trigonometric function?",
+              markdown: discussion95,
             },
           },
           {

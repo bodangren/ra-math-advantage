@@ -12,156 +12,90 @@ Source: (Module 9, Lesson 9-2, Int3_0902_practice.docx)
 ## Vocabulary
 
 * **Trigonometric Functions** — Functions of an angle that relate the ratios of sides in a right triangle or coordinates on the unit circle: sine, cosine, tangent, cosecant, secant, and cotangent.
-* **Reference Angle** — The acute angle formed between the terminal side of an angle in standard position and the nearest x-axis.
+* **Reference Angle** — The acute angle formed between the terminal side of an angle in standard position and the x-axis.
 * **Unit Circle** — A circle with radius 1 centered at the origin; used to define trigonometric values for all angles.
 * **Pythagorean Identity** — [sin²θ + cos²θ = 1], which relates sine and cosine for any angle.
-* **Reciprocal Functions** — [csc θ = 1/sin θ], [sec θ = 1/cos θ], [cot θ = 1/tan θ].
+* **Reciprocal Functions** — Use [csc θ = 1/sin θ], [sec θ = 1/cos θ], and [cot θ = 1/tan θ] only when the denominator exists and is nonzero.
 
 ## Explore: Trigonometric Functions Beyond Acute Angles
 
-The trigonometric ratios defined for acute angles in right triangles can be extended to any angle using the unit circle or coordinate geometry. Students explore how the signs of trigonometric functions change depending on which quadrant the terminal side lies in.
-
-Inquiry Question:
-How can you determine the sign of each trigonometric function for an angle in each quadrant?
+Plot (3, 4), (−3, 4), and (−3, −4). Ask students which coordinates change sign. Ask them to predict the sign of each ratio.
 
 ## Learn: Trigonometric Functions of General Angles
 
-### Key Concept: The Six Trigonometric Functions
+For a point (x, y) on the terminal side, use r = √(x² + y²). Choose a point other than the origin.
 
-For an angle [θ] in standard position with point [(x, y)] on its terminal side (not at the origin):
+* Use sin θ = y/r and cos θ = x/r.
+* Use tan θ = y/x and sec θ = r/x when x ≠ 0.
+* Use cot θ = x/y and csc θ = r/y when y ≠ 0.
 
-[sin θ = y/r]
-[cos θ = x/r]
-[tan θ = y/x] (when x ≠ 0)
+Check both coordinates before you divide. A zero numerator gives zero if the denominator is nonzero. A zero denominator makes the ratio undefined.
 
-Where [r = √(x² + y²)] is the distance from the origin to the point.
+## Example 1 — Evaluate Trigonometric Functions in a Right Triangle
 
-The reciprocal functions are:
-[csc θ = r/y] (when y ≠ 0)
-[sec θ = r/x] (when x ≠ 0)
-[cot θ = x/y] (when y ≠ 0)
+Locate θ first. Identify the leg opposite θ and the leg adjacent to θ. Use the Pythagorean theorem for the missing side.
 
-### Key Concept: Signs by Quadrant
+* In #4, the hypotenuse is √(24² + 45²) = 51. Sine is 45/51 = 15/17. Cosine is 24/51 = 8/17. Tangent is 45/24 = 15/8.
+* In #5, the adjacent leg is √(11² − 5²) = 4√6. Sine is 5/11. Cosine is 4√6/11. Tangent is 5/(4√6) = 5√6/24.
 
-* Quadrant I: All functions positive
-* Quadrant II: sin and csc positive; cos, sec, tan, cot negative
-* Quadrant III: tan and cot positive; sin, csc, cos, sec negative
-* Quadrant IV: cos and sec positive; sin, csc, tan, cot negative
+Use the reciprocals to find cosecant, secant, and cotangent. Accept equivalent exact ratios.
 
-### Key Concept: Reference Angles
+## Example 2 — Find the Other Trigonometric Ratios
 
-A reference angle [θ'] is always positive and less than 90° (or [π/2] radians).
+A ratio alone fixes the shape of a right triangle. The practice gives one length to fix the scale.
 
-To find the reference angle:
-* Quadrant I: [θ' = θ]
-* Quadrant II: [θ' = 180° - θ] or [θ' = π - θ]
-* Quadrant III: [θ' = θ - 180°] or [θ' = θ - π]
-* Quadrant IV: [θ' = 360° - θ] or [θ' = 2π - θ]
+* In #7, tan A = 8/15. With adjacent leg 15, the opposite leg is 8 and the hypotenuse is 17. Thus sin A = 8/17 and cos A = 15/17.
+* In #10, sin B = 4/9. With hypotenuse 9, the opposite leg is 4 and the adjacent leg is √65. Thus cos B = √65/9 and tan B = 4/√65.
 
-## Example 1 — Find Trigonometric Values from Points on the Terminal Side
+## Example 3 — Evaluate Trigonometric Functions from a Point
 
-### Step 1: Calculate r and Apply Function Definitions
+Plot the point. Check the quadrant before you calculate r. Use the signs of x and y in each ratio.
 
-For point (5, 12): [r = √(25 + 144) = √169 = 13]
-[sin θ = 12/13]
-[cos θ = 5/13]
-[tan θ = 12/5]
+* In #16, (−4, 3) lies in Quadrant II. With r = 5, sine is 3/5, cosine is −4/5, and tangent is −3/4.
+* In #17, (−9, −40) lies in Quadrant III. With r = 41, sine is −40/41, cosine is −9/41, and tangent is 40/9.
 
-For point (3, 4): [r = √(9 + 16) = √25 = 5]
-[sin θ = 4/5]
-[cos θ = 3/5]
-[tan θ = 4/3]
+## Example 4 — Evaluate Trigonometric Functions of Quadrantal Angles
 
-For point (8, -15): [r = √(64 + 225) = √289 = 17]
-[sin θ = -15/17]
-[cos θ = 8/17]
-[tan θ = -15/8]
+* In #26, (0, −7) lies on the negative y-axis. With r = 7, sine and cosecant are −1. Cosine is zero. Tangent and secant are undefined because x = 0. Use x/y directly to get cot 270° = 0.
+* In #25, (3, 0) lies on the positive x-axis. With r = 3, sine and tangent are zero. Cosine and secant are 1. Cosecant and cotangent are undefined because y = 0.
 
-## Example 2 — Find Values Given Another Trigonometric Function
+## Example 5 — Find Reference Angles
 
-### Step 1: Use Pythagorean Identities and Right Triangle Ratios
+First find a coterminal angle α in [0°, 360°). For a ray off the axes, find the acute angle to the x-axis.
 
-Given tan A = 8/15, use the Pythagorean theorem to find the hypotenuse:
-[r = √(8² + 15²) = √(64 + 225) = √289 = 17]
-[sin A = 8/17]
-[cos A = 15/17]
-[csc A = 17/8]
-[sec A = 17/15]
-[cot A = 15/8]
+* In Quadrant I, use α. In Quadrant II, use 180° − α.
+* In Quadrant III, use α − 180°. In Quadrant IV, use 360° − α.
+* For radians, use π for 180° and 2π for 360°.
+* In #34, 135° lies in Quadrant II. Check the student's subtraction, 180° − 135° = 45°.
+* In #38, −210° + 360° = 150°. The ray lies in Quadrant II. The reference angle is 180° − 150° = 30°. Keep −210° as the signed rotation.
 
-## Example 3 — Evaluate Trigonometric Functions Using Reference Angles
+## Example 6 — Use a Reference Angle to Find a Trigonometric Value
 
-### Step 1: Find the Reference Angle and Determine the Sign
+Find the magnitude from the reference angle. Use the signs of the coordinates to choose the sign of the result.
 
-For 330°: The reference angle is 360° - 330° = 30°.
-Since 330° is in Quadrant IV, only cos and sec are positive.
-[tan 330° = -tan 30° = -√3/3]
+* In #44, −150° is coterminal with 210° in Quadrant III. The reference angle is 30°. Since y is negative, sin(−150°) = −1/2.
+* In #41, −11π/4 + 4π = 5π/4 in Quadrant III. The reference angle is π/4. Since x is negative, cos(−11π/4) = −√2/2.
 
-For 230°: The reference angle is 230° - 180° = 50°.
-Since 230° is in Quadrant III, tan is positive.
-[cos 230° = -cos 50°]
+## Example 7 — Use Trigonometric Functions in Context
 
-## Example 4 — Exact Values at Special Angles
+Locate the angle before you choose a ratio. Use degree mode. Round the final length.
 
-### Step 1: Use Known Values from the Unit Circle
-
-[sin 150° = sin 30° = 1/2]
-[cos 270° = 0]
-[cot 135° = -1]
-[tan(-30°) = -√3/3]
-[csc π/4 = √2]
-[sin(-150°) = -1/2]
-
-## Example 5 — Real-World Trigonometry Applications
-
-### Step 1: Set Up Trigonometric Ratios
-
-**Amusement ride:** With a 62-foot swing arm and 71.6° angle, find height above ground.
-Use [sin 71.6° = height/62] or appropriate trigonometric ratio.
-
-**Ladder problem:** With 12 feet height and 71.6° angle with ladder:
-[cos 71.6° = 12/distance] or [tan 71.6° = 12/distance]
-[Solve for distance]
+* In #46, the ride diagram shows a rotation of −240° from the positive horizontal axis. The arm ends in Quadrant II. Add the vertical component to the pivot height. The height is 64 + 62 sin(−240°), or about 118 feet.
+* In #47, the ladder makes a 71.6° angle with the ground. The height is opposite the angle. The horizontal distance x is adjacent. Use tan 71.6° = 12/x. Then x = 12/tan 71.6° ≈ 4.0 feet.
+* In #68, both angles start at the top of the tree. The height of 46/3 feet is adjacent to each angle. In part (a), the distance d to the shadow tip is the hypotenuse. Use d = (46/3)/cos 13° ≈ 15.7 feet. In part (b), the shadow length s is opposite the angle. Use s = (46/3) tan 58° ≈ 24.5 feet.
 
 ## Mixed Exercises
 
-Practice problems include:
-
-* Finding trigonometric values from right triangle diagrams.
-* Completing five remaining trigonometric functions given one function value.
-* Finding exact values using points on the terminal side.
-* Sketching angles and finding reference angles.
-* Evaluating trigonometric functions at special and non-special angles.
-* Amusement ride height problems.
-* Ladder and roofing problems.
-* Light refraction problems using Snell's law.
-* Radio positioning problems using coordinates.
-* Paper airplane distance problems.
-* Clock hand length problems.
-* Ferris wheel height problems.
-* Shadow length problems using angle of elevation.
-* Reasoning problems about trigonometric properties.
-* Structure problems about angles with the same reference angle.
-
+* Use #48–57 to check exact ratios and undefined values.
+* Use #58–62 to compare angles in context. Use #63–66 to check how congruent triangles give the same ratios.
+* Use #67–76 to check reference angles, shadow length, signs, and explanations.
 
 ## Objective Alignment
 
 - **9c.** Find values of trigonometric functions for acute angles. Proficiency means a student can use right-triangle ratios accurately and determine sine, cosine, and tangent values for acute angles.
 - **9d.** Find values of trigonometric functions of general angles. Proficiency means a student can determine trigonometric values for angles in any quadrant and use sign and reference-angle reasoning correctly.
 - **9e.** Find values of trigonometric functions by using reference angles. Proficiency means a student can identify a reference angle, choose the correct sign based on quadrant, and compute the target trigonometric value.
+
 ## Review Notes
 
-* Images referenced in the worksheet (trigonometric diagrams for problems 1-6, light refraction diagram for problem 58, radio positioning diagram for problem 59, clock diagram for problem 61, Ferris wheel diagram for problem 62, congruent triangles for problems 63-66, shadow diagram for problem 68) could not be fully described without visual reference. Teachers should consult the original worksheet for exact diagrams and values.
-
-![](media/image1.png)
-![](media/image2.png)
-![](media/image3.png)
-![](media/image4.png)
-![](media/image5.png)
-![](media/image6.png)
-![](media/image7.JPG)
-![](media/image8.png)
-![](media/image9.png)
-![](media/image10.png)
-![](media/image11.png)
-![](media/image12.png)
+Use Int3_0902_practice.docx for the diagrams in #1–6, #46, #58–59, #61–66, and #68. If a student chooses the reciprocal ratio in #68, ask the student to mark the vertex and label the adjacent side before calculating again.

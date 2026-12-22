@@ -7,7 +7,12 @@ const numberField = (id: string, label: string, answer: number, hint?: string) =
   ...(hint ? { hint } : {}),
 });
 
-const textField = (id: string, label: string, answer: string, hint?: string) => ({
+const degreeField = (id: string, label: string, answer: number, hint?: string) => ({
+  ...numberField(id, label, answer, hint),
+  answerFormat: "degrees" as const,
+});
+
+const textField = (id: string, label: string, answer: string | string[], hint?: string) => ({
   id,
   label,
   answer,
@@ -19,7 +24,7 @@ const angleDrawingFields = (
   wholeRevolutions?: number,
   guided = false,
 ): Lesson11Practice["fields"] => [
-  numberField(
+  degreeField(
     "terminal-angle-degrees",
     "Terminal-side angle within one turn (degrees)",
     terminalAngleDegrees,
@@ -109,18 +114,18 @@ After one full rotation, continue $115^\circ$ from the positive $x$-axis. The te
 
 The terminal side is the same as for $115^\circ$. The full signed rotation is $475^\circ$.`,
     guided: {
-      prompt: String.raw`Use Worksheet #7. Draw an angle of $495^\circ$ in standard position. Show each full rotation and the remaining rotation. Mark the terminal side. Enter the signed terminal-side angle within one turn and the signed number of whole revolutions.`,
+      prompt: String.raw`Use Worksheet #7. Draw an angle of $495^\circ$ in standard position. Show each full rotation and the remaining rotation. Keep the same direction for each rotation. Mark the terminal side. Enter the signed terminal-side angle within one turn and the signed number of whole revolutions. Then enter the full signed angle measure.`,
       fields: [
         ...angleDrawingFields(135, 1, true),
-        numberField("full-angle-degrees", "Full signed angle measure (degrees)", 495),
+        degreeField("full-angle-degrees", "Full signed angle measure (degrees)", 495),
       ],
       angleDrawing: angleDrawing(true),
     },
     independent: {
-      prompt: String.raw`Use Worksheet #9. Draw an angle of $-420^\circ$ in standard position. Show each full rotation and the remaining rotation. Mark the terminal side. Enter the signed terminal-side angle within one turn and the signed number of whole revolutions. Then enter the full signed angle measure.`,
+      prompt: String.raw`Use Worksheet #9. Draw an angle of $-420^\circ$ in standard position. Show each full rotation and the remaining rotation. Keep the same direction for each rotation. Mark the terminal side. Enter the signed terminal-side angle within one turn and the signed number of whole revolutions. Then enter the full signed angle measure.`,
       fields: [
         ...angleDrawingFields(-60, -1),
-        numberField("full-angle-degrees", "Full signed angle measure (degrees)", -420),
+        degreeField("full-angle-degrees", "Full signed angle measure (degrees)", -420),
       ],
       angleDrawing: angleDrawing(true),
     },
@@ -222,11 +227,11 @@ $$\frac{11\cdot180^\circ}{4}=11\cdot45^\circ=495^\circ$$
 Therefore, $\frac{11\pi}{4}$ radians is $495^\circ$.`,
     guided: {
       prompt: String.raw`Use Worksheet #49. Rewrite $-\frac{3\pi}{4}$ radians in degrees. Use a conversion factor. Give the exact angle in degrees.`,
-      fields: [numberField("degrees", "Angle in degrees", -135, "Multiply by 180°/π.")],
+      fields: [degreeField("degrees", "Angle in degrees", -135, "Multiply by 180°/π.")],
     },
     independent: {
       prompt: String.raw`Use Worksheet #50. Rewrite $-\frac{7\pi}{6}$ radians in degrees. Use a conversion factor. Give the exact angle in degrees.`,
-      fields: [numberField("degrees", "Angle in degrees", -210)],
+      fields: [degreeField("degrees", "Angle in degrees", -210)],
     },
   },
   {
@@ -264,7 +269,7 @@ The car travels $120\pi$ feet, or about $376.99$ feet.`,
       fields: [
         numberField("radius", "Radius (inches)", 5),
         piField("central-angle", "Central angle magnitude (radians)", "4π/3"),
-        textField("direction", "Direction of rotation", "clockwise"),
+        textField("direction", "Direction of rotation", ["clockwise", "CW"]),
         piField("arc-length-exact", "Exact distance (inches)", "20π/3"),
         numberField("arc-length-approx", "Distance to the nearest hundredth (inches)", 20.94),
       ],

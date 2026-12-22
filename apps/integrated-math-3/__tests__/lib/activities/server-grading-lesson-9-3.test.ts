@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core";
 import { describe, expect, it } from "vitest";
 import { lesson93Examples } from "@/curriculum/lesson-9-3-revised";
@@ -58,4 +59,51 @@ describe("Lesson 9.3 circular and periodic functions", () => {
       practice.fields.length,
     );
   });
+});
+
+it("requires the requested coterminal representative and accepts the degree symbol", () => {
+  const answers = (angle: string) =>
+    grade(5, "independent", { "coterminal-angle": angle, sine: "1/sqrt(2)" });
+  expect(answers("135°").score).toBe(2);
+  for (const wrong of ["495°", "-225°", "135°°", "135 rad"]) {
+    expect(answers(wrong).score, wrong).toBe(1);
+  }
+});
+
+it("distinguishes a four-second rotation from a faster rotation with matching sampled heights", () => {
+  const answers = { model: "d(t)=22-12cos(25*pi*t/2)" };
+  expect(grade(4, "independent", answers).score).toBe(0);
+});
+
+it("identifies adaptations and states the starting point for each distance model", () => {
+  const [, , cycle, motion] = lesson93Examples;
+  expect(cycle.guided.prompt).toMatch(/adapted from Worksheet #16/i);
+  expect(cycle.independent.prompt).toMatch(/adapted from Worksheet #14/i);
+  expect(motion.worked).toMatch(/closest to the wall/);
+  expect(motion.guided.prompt).toMatch(/height.*next high point/);
+  expect(motion.independent.prompt).toMatch(/seconds/);
+});
+
+it("keeps the source formulas and complete cases in the teacher notes", () => {
+  const s = readFileSync("curriculum/modules/module-9-lesson-3", "utf8");
+  expect(s).toMatch(/\[360°\/\|b\|\]/);
+  expect(s).toContain("d(t) = 22 − 12 cos(πt/2)");
+  expect(s).toContain("h(t) = 2.25 − 0.75 cos(πt/3)");
+  expect(s).toContain("sin 495°");
+  expect(s).not.toContain("![](media/");
+});
+
+it("distinguishes reciprocal values from sign errors at 7π/6", () => {
+  const values = {
+    sine: "-1/2",
+    cosine: "-sqrt(3)/2",
+    tangent: "1/sqrt(3)",
+    cosecant: "-2",
+    secant: "-2/sqrt(3)",
+    cotangent: "sqrt(3)",
+  };
+  expect(grade(2, "independent", values)).toMatchObject({ score: 6, maxScore: 6 });
+  expect(
+    grade(2, "independent", { ...values, secant: "2/sqrt(3)", tangent: "sqrt(3)" }).score,
+  ).toBe(4);
 });

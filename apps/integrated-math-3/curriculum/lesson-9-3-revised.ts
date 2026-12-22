@@ -6,6 +6,7 @@ const numberField = (id: string, label: string, answer: number, hint?: string) =
   id,
   label,
   answer,
+  ...(id === "coterminal-angle" ? { answerFormat: "degrees" as const } : {}),
   ...(hint ? { hint } : {}),
 });
 
@@ -161,10 +162,13 @@ $$\text{period}=\frac{3\pi}{2}-0=\frac{3\pi}{2}$$`,
         }));
       }),
       radianTicks: 2,
-      points: [{ x: 0, y: 0 }, { x: 3 * Math.PI / 2, y: 0 }],
+      points: [
+        { x: 0, y: 0 },
+        { x: (3 * Math.PI) / 2, y: 0 },
+      ],
     },
     guided: {
-      prompt: String.raw`Use Worksheet #16. The graph shows a repeating sine pattern. Determine its period. Use two consecutive upward crossings of the horizontal axis, beginning at the origin.`,
+      prompt: String.raw`Adapted from Worksheet #16. Determine the period of this graph. Use two consecutive upward crossings of the horizontal axis, beginning at the origin.`,
       graph: {
         domain: [0, 4 * Math.PI],
         radianTicks: 1,
@@ -181,7 +185,7 @@ $$\text{period}=\frac{3\pi}{2}-0=\frac{3\pi}{2}$$`,
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #14. The graph shows a repeating cosine pattern. Determine its period. Use the first two maximum points on the graph.`,
+      prompt: String.raw`Adapted from Worksheet #14. Determine the period of this graph. Use the first two maximum points on the graph.`,
       graph: {
         domain: [0, 12],
         range: [-1.25, 1.25],
@@ -200,7 +204,7 @@ $$\text{period}=\frac{3\pi}{2}-0=\frac{3\pi}{2}$$`,
   {
     number: 4,
     title: "Graph a Periodic Model",
-    worked: String.raw`A carousel has a diameter of $50$ feet and makes $10$ rotations per minute. A rider starts $20$ feet from the wall. Let $d(t)$ be the rider's distance from the wall, in feet, after $t$ seconds. Identify the period and graph one cycle.
+    worked: String.raw`A carousel has a diameter of $50$ feet and makes $10$ rotations per minute. A rider on the rim starts closest to the wall, at a distance of $20$ feet. Let $d(t)$ be the rider's distance from the wall, in feet, after $t$ seconds. Identify the period and graph one cycle.
 
 ### Step 1. Find the minimum, maximum, and midline.
 
@@ -235,7 +239,7 @@ $$d(t)=45-25\cos\left(\frac{\pi}{3}t\right)$$`,
       ],
     },
     guided: {
-      prompt: String.raw`Use Worksheet #20. A pendulum reaches a high point of $3$ feet and a low point of $1.5$ feet. The time from its low point to a high point is $3$ seconds. It starts at the low point. Find the period, midline, and amplitude. Give a sinusoidal model. Graph one complete cycle using the five quarter-cycle landmarks.`,
+      prompt: String.raw`Use Worksheet #20. Model the height of a pendulum as a sinusoidal function of time. The pendulum starts at its minimum height of $1.5$ feet. It takes $3$ seconds to reach its next high point at $3$ feet. Find the period, midline, and amplitude. Give a sinusoidal model. Graph one complete cycle using the five quarter-cycle landmarks.`,
       fields: [
         numberField("period", "Period (seconds)", 6),
         numberField("midline", "Midline (feet)", 2.25),
@@ -258,7 +262,7 @@ $$d(t)=45-25\cos\left(\frac{\pi}{3}t\right)$$`,
       ),
     },
     independent: {
-      prompt: String.raw`Use Worksheet #19. A gear has a diameter of $24$ inches and makes $15$ rotations per minute. At time $t=0$, a point on the rim is closest to the machine edge. Its distance from the edge is $10$ inches. Find the period, minimum, maximum, and midline of the point's distance from the edge. Give a sinusoidal model. Graph one complete cycle with the five quarter-cycle landmarks.`,
+      prompt: String.raw`Use Worksheet #19. A gear has a diameter of $24$ inches and makes $15$ rotations per minute. At time $t=0$, a point on the rim is closest to the machine edge. Its distance from the edge is $10$ inches. Measure $t$ in seconds. Find the period, minimum, maximum, and midline of the point's distance from the edge. Give a sinusoidal model. Graph one complete cycle with the five quarter-cycle landmarks.`,
       fields: [
         numberField("period", "Period (seconds)", 4),
         numberField("minimum", "Minimum distance (inches)", 10),
