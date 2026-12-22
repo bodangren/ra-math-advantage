@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
+import items from "../../curriculum/lesson-practice.json";
 import { lessonChecks } from "../../lib/lesson-checks-10-14";
 
 function answers(lesson: string, index = 0) {
@@ -44,10 +45,33 @@ it("identifies the common line of two distinct planes and distinguishes a line f
   ]);
 });
 
+it("keeps both paper lengths and the map calculation separate from the saved Lesson 10.4 tasks", () => {
+  const key = "module-10-lesson-4";
+  const { paper, checkpoint, review } = items[key];
+  const { entry } = lessonChecks[key][0];
+  const distance = Math.hypot(3, 4);
+  expect(paper.prompt).toContain("A = (−3, 1), B = (0, 5), C = (5, 2) and D = (9, −1)");
+  expect(paper.solution).toContain("√(9 + 16) and √(16 + 9)");
+  expect(paper.solution).toContain("Each is " + distance + " units");
+  expect(paper.criteria).toContain("squared length of " + distance ** 2);
+  expect(entry.prompt).toContain("(5, −14) to (−7, 21)");
+  const mapDistance = Math.hypot(-7 - 5, 21 - -14);
+  expect(
+    new Set([
+      distance,
+      mapDistance,
+      checkpoint.answer,
+      review.step.answer,
+      review.specific.answer,
+      review.retry.answer,
+    ]).size,
+  ).toBe(6);
+});
+
 it("uses signed differences, takes the square root, then applies the scale", () => {
   const distance = (dx: number, dy: number) => Math.sqrt(dx ** 2 + dy ** 2);
   expect(answers("10.4")).toEqual([
-    `${distance(-9, 12)} units and ${distance(-9, 12) * 7} m`,
+    `${distance(-12, 35)} units and ${distance(-12, 35) * 2} m`,
     `(−7, −24) and ${distance(-7, -24)} units`,
     `(12, −16) and ${distance(12, -16)} units`,
     `${distance(20, -21)} units and ${distance(20, -21) * 3} km`,
@@ -190,9 +214,9 @@ it("provides one distinct check for every incorrect entry and return choice", ()
 
 it("checks the path, the squared length and the map scale separately", () => {
   const bridge = lessonChecks["module-10-lesson-4"][0].entry.choiceChecks;
-  expect(bridge?.["21 units and 147 m"]).toMatch(/legs|path/i);
-  expect(bridge?.["225 units and 1,575 m"]).toMatch(/square/i);
-  expect(bridge?.["15 units and 22 m"]).toMatch(/each|per unit/i);
+  expect(bridge?.["47 units and 94 m"]).toMatch(/legs|path/i);
+  expect(bridge?.["1,369 units and 2,738 m"]).toMatch(/square/i);
+  expect(bridge?.["37 units and 39 m"]).toMatch(/each|per unit/i);
   const floor = lessonChecks["module-11-lesson-7"][0].returnTask.choiceChecks;
   expect(floor?.["7.875 < A ≤ 11.375 m²"]).toMatch(/halfway|round up/i);
   expect(floor?.["9.2925 ≤ A < 9.9125 m²"]).toMatch(/width/i);

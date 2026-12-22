@@ -2355,9 +2355,9 @@
   "module-10-lesson-4": {
     "title": "Distance",
     "paper": {
-      "prompt": "Plot A = (−3, 1), B = (2, 13), C = (5, 2) and D = (17, −3). Compare AB and CD. Show why the segments can have different directions and still be congruent.",
-      "solution": "AB has changes of 5 and 12. CD has changes of 12 and −5. Their lengths are √(25 + 144) and √(144 + 25). Each is 13 units. Equal lengths establish segment congruence.",
-      "criteria": "Check both coordinate changes and the square roots. A squared length of 169 is not the segment length."
+      "prompt": "Plot A = (−3, 1), B = (0, 5), C = (5, 2) and D = (9, −1). Compare AB and CD. Show why the segments can have different directions and still be congruent.",
+      "solution": "AB has changes of 3 and 4. CD has changes of 4 and −3. Their lengths are √(9 + 16) and √(16 + 9). Each is 5 units. Equal lengths establish segment congruence.",
+      "criteria": "Check both coordinate changes. Ask how to use the squared length of 25 to find the segment length."
     },
     "checkpoint": {
       "prompt": "A path runs straight from (−2, 3) to (6, −3). Each grid unit is one meter. How long is the path in meters?",

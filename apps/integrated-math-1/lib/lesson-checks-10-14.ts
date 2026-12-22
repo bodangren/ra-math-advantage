@@ -126,23 +126,23 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       earlierLesson: "Integrated Math 1, Lesson 10.4",
       entry: {
         prompt:
-          "A footbridge runs straight from (5, −4) to (−4, 8) on a plan. Each unit represents 7 m. Use the distance formula. Give the length in grid units and meters.",
+          "A footbridge runs straight from (5, −14) to (−7, 21) on a plan. Each unit represents 2 m. Use the distance formula. Give the length in grid units and meters.",
         choices: [
-          "21 units and 147 m",
-          "15 units and 105 m",
-          "225 units and 1,575 m",
-          "15 units and 22 m",
+          "47 units and 94 m",
+          "37 units and 74 m",
+          "1,369 units and 2,738 m",
+          "37 units and 39 m",
         ],
-        answer: "15 units and 105 m",
+        answer: "37 units and 74 m",
         choiceChecks: {
-          "21 units and 147 m":
+          "47 units and 94 m":
             "Does adding the horizontal and vertical legs measure the straight bridge or a path with a turn?",
-          "225 units and 1,575 m": "Does 225 represent the length or the square of the length?",
-          "15 units and 22 m":
-            "If each grid unit represents 7 m, how many groups of 7 m span the bridge?",
+          "1,369 units and 2,738 m": "Does 1,369 represent the length or the square of the length?",
+          "37 units and 39 m":
+            "If each grid unit represents 2 m, what operation converts grid units to meters?",
         },
         explanation:
-          "The changes are −4 − 5 = −9 and 8 − (−4) = 12. The length is √((−9)² + 12²) = √225 = 15 units. Multiply 15 by 7 m to get 105 m.",
+          "The changes are −7 − 5 = −12 and 21 − (−14) = 35. The length is √((−12)² + 35²) = √1369 = 37 units. Multiply 37 by 2 m to get 74 m.",
       },
       step: {
         prompt:
