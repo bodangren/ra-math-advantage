@@ -30485,7 +30485,7 @@
           "Diagnostic check": "Ask for the first quotient term and the subtraction row.",
           "Reason or limit": "A missing degree needs a zero coefficient. Division by a monomial is a limited case.",
           "Required operation rows": "",
-          "Cross-course credit check": "Reuse demonstrated long division with remainder. An asymptote line alone is insufficient.",
+          "Cross-course credit check": "Reuse demonstrated long division with remainder. Check each quotient term times the divisor. Synthetic division or an asymptote line alone cannot establish this method.",
           "IM3 placement evidence to review": "",
           "Component rows": "",
           "Conditional check rows": "688 | 690",
@@ -32602,7 +32602,7 @@
           "Diagnostic check": "Ask which divisor fits the data and explain one deviation.",
           "Reason or limit": "Require both measures when students compute them from raw values.",
           "Required operation rows": "",
-          "Cross-course credit check": "",
+          "Cross-course credit check": "Check repeated values in each mean. Check the divisor and square root separately. A population result gives no evidence for the sample divisor.",
           "IM3 placement evidence to review": "",
           "Component rows": "311 | 356",
           "Conditional check rows": "365",
@@ -69756,7 +69756,7 @@
             .join("") +
           '</div><div class="note"><b>Check first</b> &nbsp; IM2 has no local skill links for five complex-number references. IM3 has none for seven pathway geometry references. Check prior evidence before assigning review.</div><h2>Explore a student decision</h2><p>Open a skill to see what to ask next. Follow a row link to check earlier learning.</p>' +
           [755, 360, 919, 901].map(link).join(" ") +
-          '<p class="small" style="margin-top:20px">The 12 areas use the NWEA Common Core 2010 1.1 test family. The bars group 169 of 177 course references. Eight IM3 references lack an explicit area match. AP Precalculus has separate objectives. These counts measure curriculum coverage. They do not measure student mastery or MAP test weights.</p><details class="panel"> <summary>Changes after this audit · 1,011 skills in the review candidate</summary> <p>Candidate 9d4950d had 65 prerequisite links. Reviewers checked 31. The other 34 were drafts.</p> <p>The next review found 122 prerequisites for 105 of 942 skills. At that stage, 95 links were drafts. Six optional checks also had questions and keys. The current Skills tab covers 1,878 conditional checks.</p> <p>The candidate now has 1,228 skill placements. It has 130 prerequisites. The report offers 280 optional support checks and 13 optional method checks. Two method checks also appear as supports. Of the 37 prerequisites across courses, 33 still need review. All 201 IM3 Independent assignments have a matching placement. Thirty-five draft skills in IM3 Modules 1 to 9 have separate worksheets. Keep the 84 mastery holds and four withdrawals in effect. Placement alone gives no credit.</p> <p>The tables include the 40 IM3 assignment repairs, the IM2 supplements and the shared tangent skill. A component can support part of a lesson. Check the full objective before granting credit. The candidate adds the median check for a five-number summary and the constant check for completing a square. Check terminal slope and the undefined case before graphing tangent. The apps do not use these draft links for placement.</p> </details>';
+          '<p class="small" style="margin-top:20px">The 12 areas use the NWEA Common Core 2010 1.1 test family. The bars group 169 of 177 course references. Eight IM3 references lack an explicit area match. AP Precalculus has separate objectives. These counts measure curriculum coverage. They do not measure student mastery or MAP test weights.</p><details class="panel"> <summary>Changes after this audit · 1,011 skills in the review candidate</summary> <p>Candidate 9d4950d had 65 prerequisite links. Reviewers checked 31. The other 34 were drafts.</p> <p>The next review found 122 prerequisites for 105 of 942 skills. At that stage, 95 links were drafts. Six optional checks also had questions and keys. The current Skills tab covers 1,878 conditional checks.</p> <p>The candidate now has 1,228 skill placements. It has 133 prerequisites. The report offers 280 optional support checks and 13 optional method checks. Two method checks also appear as supports. Of the 40 prerequisites across courses, 36 still need review. All 201 IM3 Independent assignments have a matching placement. Thirty-five draft skills in IM3 Modules 1 to 9 have separate worksheets. Keep the 84 mastery holds and four withdrawals in effect. Placement alone gives no credit.</p> <p>The tables include the 40 IM3 assignment repairs, the IM2 supplements and the shared tangent skill. A component can support part of a lesson. Check the full objective before granting credit. The candidate adds the median check for a five-number summary and the constant check for completing a square. Check terminal slope and the undefined case before graphing tangent. The apps do not use these draft links for placement.</p> </details>';
         document
           .querySelectorAll(".area")
           .forEach((b) => (b.onclick = () => go("map", "", b.dataset.c, b.dataset.a)));
@@ -70981,6 +70981,7 @@
         "IM3 1.6 · Simplify a negative discriminant in the quadratic formula",
       ],
       [753, 760, 1, "reviewed", "IM3 1.7 · Mark the zeros before using a sign chart"],
+      [954, 767, 1, "draft", "IM3 2.4 · Multiply the divisor in polynomial long division"],
       [753, 771, 1, "draft", "IM3 3.2 · Keep every zero when factoring"],
       [32, 774, 1, "draft", "IM3 3.4 · Evaluate a polynomial by synthetic substitution"],
       [721, 779, 1, "draft", "IM3 4.1 · Four operations on functions"],
@@ -70993,6 +70994,8 @@
       [767, 819, 1, "reviewed", "IM3 7.4 · Use long division to justify a slant asymptote"],
       [345, 825, 1, "draft", "IM3 8.1 · Review a school survey"],
       [347, 825, 1, "draft", "IM3 8.1 · Review a community survey"],
+      [311, 831, 1, "draft", "IM3 8.3 · Find the mean and spread of book counts"],
+      [356, 831, 1, "draft", "IM3 8.3 · Compare population standard deviations"],
       [577, 838, 1, "draft", "IM3 9.2 · Six trigonometric ratios"],
       [745, 860, 1, "draft", "APPC 1.2 · Average rate of change"],
       [859, 862, 1, "reviewed", "APPC 1.2 · Rank local slopes on a graph"],
@@ -79783,6 +79786,10 @@
         "Two ribbons measure 11 cm and 20 cm. Find their mean length. Explain the divisor.",
         "Their sum is 31 cm. Divide by 2 because there are two lengths. The mean is 15.5 cm.",
       ],
+      356: [
+        "A complete population consists of 2, 2, 8 and 8. Its mean is 5. Find the population standard deviation. Explain the divisor.",
+        "Each squared deviation is 9. Divide the sum of 36 by 4 because the list includes the entire population. The standard deviation is √9 = 3.",
+      ],
       449: [
         "Two angles form a linear pair. Their measures are (3x + 7)° and (2x + 23)°. Find x and both measures.",
         "A linear pair is supplementary. Solve 5x + 30 = 180 to get x = 30. The measures are 97° and 83°. Their sum is 180°.",
@@ -80715,6 +80722,7 @@
         "A library wants the views of all members about Saturday hours. Plan A randomly selects members from each age group in proportion to its size. Plan B posts an optional poll on the library website. Classify both plans. Explain a likely sampling bias in Plan B. The poll asks, “Should the library waste money by staying open later on Saturdays?” Identify the wording bias and write a neutral question.",
         "A is stratified sampling. B is self-selected sampling and can overrepresent members who use the website and feel strongly enough to reply. The phrase waste money encourages opposition. A neutral question is, “Do you support or oppose later library hours on Saturdays?”",
       ],
+      831: checks[831].retry,
       838: [
         "Triangle PQR has a right angle at R, with PR = 7 and QR = 24. Find the hypotenuse. For angle Q, identify the opposite side and adjacent leg, then find all six exact trigonometric values.",
         "PQ = √(7² + 24²) = 25. For Q, the opposite side is PR = 7 and the adjacent leg is QR = 24. sin Q = 7/25, cos Q = 24/25, tan Q = 7/24, csc Q = 25/7, sec Q = 25/24, and cot Q = 24/7.",
@@ -89873,7 +89881,7 @@
         (independent ? source + " independent skill checks" : tabs[mode]) +
         "</h2>" +
         (prerequisites
-          ? "<p>The candidate has 130 prerequisites for 113 target skills. The report covers 280 optional supports and 13 AP method checks. Two methods also appear as supports. Use a method check only if it matches the student’s work. A draft needs review. Weight 0.5 marks a weaker link. A lesson can cover only part of a skill. No link here can block a student or grant credit.</p>"
+          ? "<p>The candidate has 133 prerequisites for 115 target skills. The report covers 280 optional supports and 13 AP method checks. Two methods also appear as supports. Use a method check only if it matches the student’s work. A draft needs review. Weight 0.5 marks a weaker link. A lesson can cover only part of a skill. No link here can block a student or grant credit.</p>"
           : "") +
         (independent
           ? "<p>Start with Direct entry. If a step fails, ask the student to show that step. Teach it if needed. Use Return to the target after help. Give Independent confirmation on another day. Use a different question if the student has seen it. These checks give no automatic credit.</p>"
