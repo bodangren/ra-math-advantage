@@ -214,3 +214,21 @@ it.each([1, -1])(
     expect((dots[0][1] - coords[16][1]) / (dots[0][1] - dots[1][1])).toBeCloseTo(Math.SQRT1_2);
   },
 );
+
+it("reserves rounding for fields that ask for it", () => {
+  render(
+    <TransferPractice
+      task={{
+        ...task,
+        topic: "4.8",
+        row: 934,
+        parts: [
+          { id: "squared", label: "Squared distance" },
+          { id: "angle", label: "Smaller angle in degrees to the nearest tenth" },
+        ],
+      }}
+    />,
+  );
+  expect(screen.getByText(/Round only when the question asks you to/)).toBeTruthy();
+  expect(screen.getByLabelText(/nearest tenth/)).toBeTruthy();
+});

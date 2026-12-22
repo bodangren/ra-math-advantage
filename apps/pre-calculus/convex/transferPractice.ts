@@ -25,6 +25,10 @@ import { wavesTransfer } from "../lib/practice/waves-transfer";
 import { inverseTransfer } from "../lib/practice/inverse-transfer";
 import { identitiesTransfer } from "../lib/practice/identities-transfer";
 import { polarTransfer } from "../lib/practice/polar-transfer";
+import { motionTransfer } from "../lib/practice/motion-transfer";
+import { conicsTransfer } from "../lib/practice/conics-transfer";
+import { vectorsTransfer } from "../lib/practice/vectors-transfer";
+import { matricesTransfer } from "../lib/practice/matrices-transfer";
 import { representationsTransfer } from "../lib/practice/representations-transfer";
 import { ratesTransfer } from "../lib/practice/rates-transfer";
 import type {
@@ -56,6 +60,10 @@ import waves from "../curriculum/skill-checks/waves.json";
 import inverse from "../curriculum/skill-checks/inverse.json";
 import identities from "../curriculum/skill-checks/identities.json";
 import polar from "../curriculum/skill-checks/polar.json";
+import motion from "../curriculum/skill-checks/motion.json";
+import conics from "../curriculum/skill-checks/conics.json";
+import vectors from "../curriculum/skill-checks/vectors.json";
+import matrices from "../curriculum/skill-checks/matrices.json";
 
 // Reuse the written checks' exact node and lesson. No teacher content leaves the server.
 const skills = Object.entries({
@@ -83,6 +91,10 @@ const skills = Object.entries({
   ...inverse,
   ...identities,
   ...polar,
+  ...motion,
+  ...conics,
+  ...vectors,
+  ...matrices,
 }).map(([nodeId, { row, title, lesson }]) => ({
   nodeId,
   row,
@@ -175,6 +187,10 @@ export function transferTask(row: number, attempt: number) {
     inverseTransfer(row, seed) ??
     identitiesTransfer(row, seed) ??
     polarTransfer(row, seed) ??
+    motionTransfer(row, seed) ??
+    conicsTransfer(row, seed) ??
+    vectorsTransfer(row, seed) ??
+    matricesTransfer(row, seed) ??
     tangentTransfer(row, seed);
   if (!task) throw new Error("Unknown transfer question");
   return task;

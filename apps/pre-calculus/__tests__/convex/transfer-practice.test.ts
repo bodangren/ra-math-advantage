@@ -27,8 +27,8 @@ function setup() {
       status: "published",
     });
   }
-  for (const unit of [2, 3])
-    for (let i = 1; i <= 15; i++) {
+  for (const unit of [2, 3, 4])
+    for (let i = 1; i <= (unit === 4 ? 14 : 15); i++) {
       if (unit === 3 && i === 8) continue;
       const lessonId = "unit" + unit + "-" + i;
       rows.lessons!.push({ _id: lessonId, unitNumber: unit, orderIndex: i });
@@ -65,7 +65,7 @@ function setup() {
 it("provisions a separate family per exact dashboard skill and grades all forms on the server", async () => {
   const { rows, seed, run, read, submit, history } = setup();
   expect(await read(856)).toBeNull();
-  expect(await seed()).toBe(92);
+  expect(await seed()).toBe(112);
   expect(await seed()).toBe(0);
   const ids = new Set<string>();
   const covered = new Set<string>();
@@ -161,6 +161,20 @@ const laterTopics = [
   [3, 12, [923, 924]],
   [3, 14, [925]],
   [3, 15, [926]],
+  [4, 1, [927]],
+  [4, 2, [928]],
+  [4, 3, [929]],
+  [4, 4, [930]],
+  [4, 5, [931]],
+  [4, 6, [932, 964]],
+  [4, 7, [933]],
+  [4, 8, [934, 935, 965, 966]],
+  [4, 9, [936, 967]],
+  [4, 10, [937]],
+  [4, 11, [938]],
+  [4, 12, [939]],
+  [4, 13, [940]],
+  [4, 14, [941, 968]],
   [2, 1, [891]],
   [2, 2, [892, 893, 894]],
   [2, 3, [895]],
@@ -387,7 +401,7 @@ it("uses each stored wrong answer for the same step on save, replay, reload and 
     expect(rows.learning_evidence).toEqual([]);
     expect(rows.srs_cards).toEqual([]);
   }
-  expect(count).toBe(427);
+  expect(count).toBe(541);
 });
 
 it("clears earlier help after success without changing the original multi-part review", async () => {

@@ -3598,7 +3598,7 @@ test("keep a gap out of dated rows and clear exported work when dates change", a
 });
 
 test("match AP written checks to the actual high school skill and AP placement", async (t) => {
-  const checks = ["change", "rates", "polynomials", "tangent", "rational", "transformations", "selection", "modeling", "graphs", "zeros", "tails", "sequences", "exponents", "fit", "composition", "logarithms", "logsolve", "semilog", "periodic", "circle", "waves", "inverse", "identities", "polar"].flatMap((file) =>
+  const checks = ["change", "rates", "polynomials", "tangent", "rational", "transformations", "selection", "modeling", "graphs", "zeros", "tails", "sequences", "exponents", "fit", "composition", "logarithms", "logsolve", "semilog", "periodic", "circle", "waves", "inverse", "identities", "polar","motion","conics","vectors","matrices"].flatMap((file) =>
     Object.entries(
       JSON.parse(
         readFileSync(
@@ -3608,7 +3608,7 @@ test("match AP written checks to the actual high school skill and AP placement",
       ),
     ),
   );
-  assert.equal(checks.length, 92);
+  assert.equal(checks.length, 112);
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 390, height: 820 } });
@@ -3635,15 +3635,17 @@ test("match AP written checks to the actual high school skill and AP placement",
     assert.match(text, /no automatic credit/i);
     assert.ok(!text.includes(item.entry.solution));
     if(row===912) assert.match(text,/Topic 3\.13.*negative radii.*complex numbers/);
+    if(row===932) assert.match(text,/equation.*964/);
+    if(row===934) assert.match(text,/length.*966/);
+    if(row===936) assert.match(text,/construct.*967/);
+    if(row===941) assert.match(text,/predict.*past.*968/);
     if(row===918) assert.match(text,/construction.*919/);
     if(row===920) assert.match(text,/restricted.*921/);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
   assert.deepEqual(shared.sort(), [271, 42, 640, 753, 760, 767, 776, 801, 803, 805, 818, 821, 843, 850, 852, 867, 868, 879, 880, 881, 888, 904, 911, 913, 915, 916, 917, 918, 920, 922, 942]);
-  for (const row of [927, 928, 929, 930]) {
-    await page.fill("#search", String(row));
-    assert.equal(await links.count(), 0);
-  }
+  assert.deepEqual(checks.map(([,item])=>item.row).sort((a,b)=>a-b),
+    skills.filter(s=>s["All lessons and evidence status"].includes("APPC.")).map(s=>Number(s["Review row"])));
   await page.fill("#search", "640");
   await page.selectOption("#course", "IM2");
   assert.equal(await links.count(), 0);
@@ -3994,15 +3996,15 @@ test("AP practice history separates the latest missed operations from written wo
     assert.equal(await list.innerText(),"");
   }
   const tasks = await page.evaluate(() => db.apPractice);
-  assert.equal(Object.keys(tasks).length,92);
+  assert.equal(Object.keys(tasks).length,112);
   const all = Object.entries(tasks).map(([id,task]) => {
     const ids = Object.keys(task.parts);
     return row(current,id,1,0,ids.length,ids.join(","));
   });
   await run(...all);
-  assert.equal(await list.locator("article").count(),92);
-  assert.equal(await list.locator("[data-operation]").count(),353);
-  assert.equal(await list.locator("[data-ap-written]").count(),92);
+  assert.equal(await list.locator("article").count(),112);
+  assert.equal(await list.locator("[data-operation]").count(),446);
+  assert.equal(await list.locator("[data-ap-written]").count(),112);
   assert.equal(await list.locator(".key:visible").count(),0);
   for(const [id,topic] of [[860,"1.2"],[843,"3.1"],[942,"3.2"],[912,"3.3"],[915,"3.5"],[850,"3.6"],[917,"3.7"]]) {
     const label=await list.locator('[data-ap-written="'+id+'"]').innerText();

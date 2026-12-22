@@ -103,7 +103,11 @@ export function TransferPractice({ task, children }: { task: TransferTask; child
       {task.wave && <WaveGraph wave={task.wave} />}
       {task.semiLog && <SemiLogGraph graph={task.semiLog} />}
       {task.points && <SegmentGraph points={task.points} />}
-      {task.parts.some((p) => !p.choices) && <p>Enter exact numbers or fractions. Omit units.</p>}
+      {task.parts.some((p) => !p.choices) && (
+        <p>
+          Enter exact numbers or fractions. Round only when the question asks you to. Omit units.
+        </p>
+      )}
       <form className="space-y-5" onSubmit={submit}>
         <fieldset disabled={saving || !!result} className="min-w-0 space-y-5">
           {task.parts.map(({ id, label, choices }) =>

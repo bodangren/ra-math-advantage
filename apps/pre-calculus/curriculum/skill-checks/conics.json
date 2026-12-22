@@ -1,0 +1,82 @@
+{
+  "math.us-hs.skill.work-with-implicitly-defined-functions": {
+    "title": "Draw both implicit branches and compare their changes",
+    "lesson": "Topic 4.5",
+    "row": 931,
+    "criteria": "Inspect the complete graph. Check the domain, both output signs, intercepts and test point by substitution. Read changes from left to right. Require two points on the same branch for a secant estimate.",
+    "check": "For x² + y² = 9 at x = 0 the outputs are 3 and −3. Both satisfy the equation. They show why the whole circle fails the vertical line test.",
+    "help": "Use Integrated Math 2 Lesson 12.4 for both square roots. Use Integrated Math 1 Lesson 4.2 to compute a signed slope. Review the domain in Integrated Math 3 Lesson 4.4.",
+    "entry": {
+      "prompt": "Solve 4x² + y² = 100 for y. State the domain. Sketch the whole curve. Mark the intercepts and test (3, −8). Is y a function of x on the entire graph? Describe both branches as x increases from 0 to 5. Use x = 4 on the lower branch to estimate the slope at (3, −8).",
+      "solution": "The outputs are ±√(100 − 4x²) for −5 ≤ x ≤ 5. Join (±5, 0) and (0, ±10) with smooth elliptical arcs. At (3, −8), 36 + 64 = 100. The two outputs at 0 rule out a single function. From 0 to 5 the upper branch falls and the lower rises. At x = 4 the lower output is −6. The secant estimate is (−6 + 8)/(4 − 3) = 2."
+    },
+    "return": {
+      "prompt": "Sketch x² − y² = 9. Write both output rules and their domain. Mark the intercepts and test (5, 4). Explain how the signs of the changes differ on the two branches for x > 3. Estimate the slope at (5, 4) using the upper point at x = 5.1. Explain why the entire graph cannot give a single function of x.",
+      "solution": "Use y = ±√(x² − 9) for x ≤ −3 or x ≥ 3. The arcs meet at (−3, 0) and (3, 0). Draw two branches opening outward toward the lines y = ±x. There is no y-intercept. At (5, 4) the difference is 25 − 16 = 9. At x = 5 both 4 and −4 occur. On the right the positive output rises and the negative output falls. The upper secant slope is (√17.01 − 4)/0.1, about 1.24."
+    },
+    "confirmation": {
+      "prompt": "Draw x² + y² = 25. Show both explicit branches, the domain and the intercepts. Test (4, 2). Compare both branches from x = −4 to 0. Use the upper points at x = −0.5 and x = 0.5 to estimate the slope at the top. Compare the number of outputs at x = 0, 5 and 6. Describe the tangent at (5, 0). Find Δx/Δy on the chord from (4, −3) to (4, 3). What changes if the right side is −25?",
+      "solution": "Draw the circle through (±5, 0) and (0, ±5). Both rules y = ±√(25 − x²) use [−5, 5]. The point fails because 16 + 4 = 20. The upper height rises from 3 to 5. The lower height falls from −3 to −5. Both nearby upper heights equal √24.75. The secant gives slope 0. The output counts are two, one and zero. The tangent at (5, 0) is vertical. Its slope is undefined. The chord has Δx/Δy = 0/6 = 0. A negative right side gives no points because squares are nonnegative."
+    }
+  },
+  "math.us-hs.skill.classify-and-analyze-conic-sections": {
+    "title": "Complete squares and identify the resulting graph",
+    "lesson": "Topic 4.6",
+    "row": 932,
+    "criteria": "Check the signs, relative coefficients and completed squares. Require a sketch with the center or vertex and symmetry axes. Check for points, lines and empty graphs before naming the curve. Check construction separately in row 964.",
+    "check": "For x² − y² = 0, factoring gives the lines y = x and y = −x. Opposite signs alone cannot establish a hyperbola.",
+    "help": "Review perfect squares in Integrated Math 2 Lesson 11.4. Use Lesson 12.5 to find the vertex. In Topic 4.5 check which ordered pairs satisfy the equation.",
+    "entry": {
+      "prompt": "Classify 4x² + 9y² − 16x + 18y = 11. Show the completed squares. Sketch and label the center, axes and four axis endpoints. Repeat the classification if the right side is −25 or −26.",
+      "solution": "Factor before completing the squares. Write 4(x − 2)² + 9(y + 1)² = 36. The ellipse has center (2, −1) and axes y = −1 and x = 2. Its radii are 3 horizontally and 2 vertically. Plot (−1, −1), (5, −1), (2, 1) and (2, −3). With −25 on the right the new sum is zero. Only the center remains. With −26 the sum is −1 and no real point exists."
+    },
+    "return": {
+      "prompt": "Classify y² − 4x² − 6y − 8x = 11. Complete both squares. Draw the graph with symmetry axes, vertices and asymptotes. How does the graph change when the original right side becomes −5?",
+      "solution": "Write (y − 3)² − 4(x + 1)² = 16. Divide by 16. The positive term is vertical. Draw a hyperbola centered at (−1, 3) opening up and down with vertices (−1, 7) and (−1, −1). Its axes are x = −1 and y = 3. Its asymptotes are y − 3 = ±2(x + 1). Changing the original right side to −5 makes the difference of squares zero. The two asymptotes become the graph."
+    },
+    "confirmation": {
+      "prompt": "Compare x² + y² + 6x − 4y = 12 and y² − 4y + 2x = 10. Complete the squares. Draw each graph. Identify its center or vertex and axes of symmetry. Mark the radius or direction of opening. What graph results if the second equation loses its 2x term?",
+      "solution": "The circle (x + 3)² + (y − 2)² = 25 has center (−3, 2), radius 5 and every line through the center as a symmetry axis. Plot (−8, 2), (2, 2), (−3, −3) and (−3, 7). For the second graph write (y − 2)² = −2(x − 7). The parabola has vertex (7, 2), axis y = 2 and opens left through (5, 0) and (5, 4). Without 2x the equation gives the two horizontal lines y = 2 ± √14."
+    }
+  },
+  "math.us-hs.skill.construct-a-conic-equation-from-geometric-data": {
+    "title": "Write and verify a conic equation from its geometry",
+    "lesson": "Topic 4.6",
+    "row": 964,
+    "criteria": "Require a complete translated equation and a labeled sketch. Check the axis, signed displacement, scale and independent substitution. For an ellipse compare each squared denominator with the corresponding radius.",
+    "check": "For a horizontal parabola with vertex (0, 0) through (6, 2), substitute into x = ay². The equation 6 = 4a gives a = 3/2.",
+    "help": "Review input substitution in Integrated Math 1 Lesson 3.2. Use Lesson 2.2 to isolate the factor. Review the center and squared radius in Integrated Math 2 Lesson 5.7.",
+    "entry": {
+      "prompt": "Write an equation of the horizontal parabola with vertex (4, −2) through (−8, 0). Show the substitution. Sketch the curve and identify the direction of opening. Test (1, −3). Give another point by symmetry.",
+      "solution": "Use x − 4 = a(y + 2)². At (−8, 0), −12 = 4a gives a = −3. Write x − 4 = −3(y + 2)². The curve opens left along y = −2. At (1, −3), both sides equal −3. Reflect this point across the axis to obtain (1, −1)."
+    },
+    "return": {
+      "prompt": "An ellipse has center (−2, 1). Its horizontal radius is 4 and its vertical radius is 3. Write its equation. Sketch the four axis endpoints. Verify one horizontal and one vertical endpoint. Does (0, 4) lie on it? Give the intercepts if the center moves to the origin with both radii unchanged.",
+      "solution": "Write (x + 2)²/16 + (y − 1)²/9 = 1. The endpoints are (−6, 1), (2, 1), (−2, 4) and (−2, −2). The point (2, 1) gives 16/16 + 0 = 1. The point (−2, 4) gives 0 + 9/9 = 1. The point (0, 4) gives 1/4 + 1, so it fails. At the origin as center the intercepts are (±4, 0) and (0, ±3)."
+    },
+    "confirmation": {
+      "prompt": "A vertical parabola has vertex (−1, 5) and passes through (3, −3). Construct the rule, verify the given point and test (−3, 2). Sketch the axis and the reflection of the given point. Separately, write the circle with this vertex as center through (3, −3).",
+      "solution": "Use y − 5 = a(x + 1)². The equation −8 = 16a gives a = −1/2. The parabola y − 5 = −(x + 1)²/2 opens down. At (3, −3) both sides equal −8. At (−3, 2) the sides are −3 and −2. This point fails. Reflect (3, −3) in x = −1 to get (−5, −3). The squared radius is 4² + (−8)² = 80. The circle is (x + 1)² + (y − 5)² = 80."
+    }
+  },
+  "math.us-hs.skill.parametrize-implicitly-defined-conics": {
+    "title": "Parametrize a conic and check the complete trace",
+    "lesson": "Topic 4.7",
+    "row": 933,
+    "criteria": "Require both coordinates as functions of one parameter. Check the identity, domain, direction and extent of the trace. Inspect both branches of a hyperbola. Verify the exchange of coordinates and the inverse restriction separately.",
+    "check": "The pair (3 cos t, 2 sin t) satisfies x²/9 + y²/4 = 1 for every t. On [0, π] it traces only the upper half.",
+    "help": "Review trigonometric identities in Integrated Math 2 Lesson 13.1. Use Topic 4.4 to choose a tracing interval. Use Integrated Math 3 Lesson 4.2 to exchange coordinates.",
+    "entry": {
+      "prompt": "Parametrize 9x² + 4y² − 18x + 16y = 11. First complete both squares. Start at the rightmost point and travel counterclockwise. State an interval for one trace, verify the equation and sketch the path. How can you reverse the direction with the same start?",
+      "solution": "Complete the squares to get 9(x − 1)² + 4(y + 2)² = 36. Use x = 1 + 2 cos t and y = −2 + 3 sin t on [0, 2π). Substitution after division by 36 gives cos² t + sin² t = 1. Start at (3, −2). Move through (1, 1), (−1, −2) and (1, −5). A full turn covers the ellipse. Replace the positive sine term with −3 sin t to travel clockwise."
+    },
+    "return": {
+      "prompt": "Represent both branches of (y − 2)²/9 − (x + 1)²/4 = 1 parametrically. State the parameter intervals and justify coverage. Verify the equation. Sketch each branch. Mark its vertex and show direction as the parameter increases.",
+      "solution": "Use x = −1 + 2 tan t and y = 2 ± 3 sec t for −π/2 < t < π/2. The equation reduces to sec² t − tan² t = 1. Exclude the endpoints because cosine vanishes there. Secant is positive on this interval. The plus sign gives the upper branch through (−1, 5). The minus sign gives the lower branch through (−1, −1). Tangent increases through every real value. Each branch runs from left to right once."
+    },
+    "confirmation": {
+      "prompt": "Parametrize y = 2(x + 1)² − 4 for x ≤ −1 and then its inverse. Eliminate the parameter in each. Verify the domains and sketch both paths with direction arrows. Separately, parametrize the circle (x − 2)² + (y + 1)² = 16 once clockwise from the top. Check your substitution.",
+      "solution": "Take x = −1 − t and y = 2t² − 4 for t ≥ 0. Then t = −1 − x and x ≤ −1. Move left and up from (−1, −4). Exchange coordinates to get x = 2t² − 4 and y = −1 − t with t ≥ 0. Eliminate t to get y = −1 − √((x + 4)/2) for x ≥ −4. Move right and down from (−4, −1). For the circle take x = 2 + 4 sin t and y = −1 + 4 cos t on [0, 2π). The squared displacements sum to 16. Move from (2, 3) toward (6, −1)."
+    }
+  }
+}

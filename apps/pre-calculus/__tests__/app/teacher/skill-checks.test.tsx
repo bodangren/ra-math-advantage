@@ -26,6 +26,10 @@ import waves from "@/curriculum/skill-checks/waves.json";
 import inverse from "@/curriculum/skill-checks/inverse.json";
 import identities from "@/curriculum/skill-checks/identities.json";
 import polar from "@/curriculum/skill-checks/polar.json";
+import motion from "@/curriculum/skill-checks/motion.json";
+import conics from "@/curriculum/skill-checks/conics.json";
+import vectors from "@/curriculum/skill-checks/vectors.json";
+import matrices from "@/curriculum/skill-checks/matrices.json";
 import items from "@/curriculum/assessment-forms.json";
 
 const auth = vi.hoisted(() => vi.fn());
@@ -79,12 +83,13 @@ it("lists each skill once and keeps the questions out of the schedule", async ()
   render(await page());
   const list = within(screen.getByRole("region", { name: "Written skill checks" }));
   const links = list.getAllByRole("link");
-  expect(links).toHaveLength(92);
+  expect(links).toHaveLength(112);
   const topics = links.map((link) => link.textContent?.split(" · ")[0]);
   expect([...new Set(topics)]).toEqual([
     ...Array.from({ length: 14 }, (_, i) => "Topic 1." + (i + 1)),
     ...Array.from({ length: 15 }, (_, i) => "Topic 2." + (i + 1)),
     ...Array.from({ length: 15 }, (_, i) => "Topic 3." + (i + 1)).filter((t) => t !== "Topic 3.13"),
+    ...Array.from({ length: 14 }, (_, i) => "Topic 4." + (i + 1)),
   ]);
   expect(screen.getAllByRole("link", { name: /Retake for Block/ })).toHaveLength(17);
   expect(list.getByText(/do not change grades or placement/)).toBeVisible();
@@ -163,6 +168,26 @@ it("lists each skill once and keeps the questions out of the schedule", async ()
     924,
     925,
     926,
+    927,
+    928,
+    929,
+    930,
+    931,
+    932,
+    964,
+    933,
+    934,
+    935,
+    965,
+    966,
+    936,
+    967,
+    937,
+    938,
+    939,
+    940,
+    941,
+    968,
   ])
     expect(
       list.getByRole("link", { name: new RegExp("Skill row " + row + "\\b") }),
@@ -210,6 +235,10 @@ const tasks = {
   ...inverse,
   ...identities,
   ...polar,
+  ...motion,
+  ...conics,
+  ...vectors,
+  ...matrices,
 };
 const stages = ["entry", "return", "confirmation"] as const;
 
@@ -238,6 +267,10 @@ it("covers all dashboard nodes with separate tasks and leaves the test questions
       ...Object.keys(inverse),
       ...Object.keys(identities),
       ...Object.keys(polar),
+      ...Object.keys(motion),
+      ...Object.keys(conics),
+      ...Object.keys(vectors),
+      ...Object.keys(matrices),
     ].sort(),
   );
   const prompts = new Set(

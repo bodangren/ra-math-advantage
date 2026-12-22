@@ -27,6 +27,10 @@ import waves from "@/curriculum/skill-checks/waves.json";
 import inverse from "@/curriculum/skill-checks/inverse.json";
 import identities from "@/curriculum/skill-checks/identities.json";
 import polar from "@/curriculum/skill-checks/polar.json";
+import motion from "@/curriculum/skill-checks/motion.json";
+import conics from "@/curriculum/skill-checks/conics.json";
+import vectors from "@/curriculum/skill-checks/vectors.json";
+import matrices from "@/curriculum/skill-checks/matrices.json";
 it("routes all scored parts to a specific earlier step, retry and return with one copy per operation", () => {
   let count = 0;
   const returns = new Set<string>();
@@ -55,6 +59,10 @@ it("routes all scored parts to a specific earlier step, retry and return with on
     ...inverse,
     ...identities,
     ...polar,
+    ...motion,
+    ...conics,
+    ...vectors,
+    ...matrices,
   })) {
     for (let seed = 0; seed < 12; seed++) {
       const q = transferTask(row, seed + 1);
@@ -99,8 +107,8 @@ it("routes all scored parts to a specific earlier step, retry and return with on
       expect(recoveryChecks(row, ["unrelated"])).toEqual([]);
     }
   }
-  expect(count).toBe(5124);
-  expect(returns.size).toBe(269);
+  expect(count).toBe(6492);
+  expect(returns.size).toBe(344);
 });
 it("uses separate checks for a missed conjugate, a product, and the total degree", () => {
   expect(recoveryChecks(870, ["imaginary", "constant", "degree"])).toHaveLength(3);
@@ -120,7 +128,7 @@ it("matches the teacher report to every scored part and its actual earlier quest
     apOperations: Record<string, { earlierLesson: string; step: unknown; skill: number | null }>;
     skills: { "Skill ID": string; "All lessons and evidence status": string }[];
   };
-  expect(Object.keys(report.apPractice)).toHaveLength(92);
+  expect(Object.keys(report.apPractice)).toHaveLength(112);
   for (const [id, item] of Object.entries({
     ...periodic,
     ...circle,
@@ -128,6 +136,10 @@ it("matches the teacher report to every scored part and its actual earlier quest
     ...inverse,
     ...identities,
     ...polar,
+    ...motion,
+    ...conics,
+    ...vectors,
+    ...matrices,
   })) {
     const skill = report.skills[item.row - 1];
     expect(skill["Skill ID"]).toBe(id);
@@ -488,6 +500,120 @@ it("matches the teacher report to every scored part and its actual earlier quest
     [926, "distance", 10],
     [926, "estimate", 97],
     [926, "farthest", 926],
+    [927, "x", 32],
+    [927, "y", 32],
+    [927, "direction", 927],
+    [927, "domain", 195],
+    [927, "rule", 25],
+    [928, "axis", 37],
+    [928, "time", 17],
+    [928, "height", 927],
+    [928, "landing", 872],
+    [928, "position", 927],
+    [928, "peak", 744],
+    [928, "collision", 927],
+    [929, "horizontal", 860],
+    [929, "vertical", 860],
+    [929, "slope", 52],
+    [929, "upright", 52],
+    [929, "first", 927],
+    [929, "second", 927],
+    [930, "vx", 929],
+    [930, "vy", 929],
+    [930, "radius", 597],
+    [930, "start", 911],
+    [930, "omega", 860],
+    [930, "end", 927],
+    [931, "point", 32],
+    [931, "upper", 706],
+    [931, "lower", 706],
+    [931, "function", 29],
+    [931, "maximum", 1011],
+    [931, "trend", 39],
+    [931, "slope", 52],
+    [932, "family", 932],
+    [932, "h", 711],
+    [932, "k", 711],
+    [932, "constant", 692],
+    [932, "zero", 931],
+    [933, "horizontal", 932],
+    [933, "vertical", 932],
+    [933, "identity", 727],
+    [933, "interval", 930],
+    [933, "other", 933],
+    [933, "inverse", 781],
+    [934, "opposite", 583],
+    [934, "squared", 436],
+    [934, "cosine", 583],
+    [934, "angle", 920],
+    [935, "components", 492],
+    [935, "magnitude", 436],
+    [935, "direction", 851],
+    [935, "sum", 935],
+    [935, "scale", 935],
+    [935, "dot", 935],
+    [936, "start", 927],
+    [936, "end", 927],
+    [936, "change", 492],
+    [936, "velocity", 929],
+    [936, "distance", 436],
+    [937, "shape", 937],
+    [937, "reverse", 937],
+    [937, "aa", 937],
+    [937, "ab", 937],
+    [937, "ba", 2],
+    [937, "bb", 2],
+    [938, "det", 938],
+    [938, "area", 10],
+    [938, "first", 938],
+    [938, "second", 938],
+    [938, "third", 938],
+    [938, "last", 938],
+    [938, "singular", 938],
+    [939, "basis", 939],
+    [939, "x", 937],
+    [939, "y", 937],
+    [939, "origin", 935],
+    [939, "linear", 939],
+    [940, "column", 939],
+    [940, "order", 939],
+    [940, "image", 937],
+    [940, "reversed", 937],
+    [940, "area", 938],
+    [940, "undo", 938],
+    [941, "stay", 11],
+    [941, "enter", 941],
+    [941, "leave", 941],
+    [941, "remain", 11],
+    [941, "steady", 937],
+    [964, "square", 964],
+    [964, "offset", 32],
+    [964, "distance", 32],
+    [964, "factor", 15],
+    [964, "check", 32],
+    [965, "length", 436],
+    [965, "x", 935],
+    [965, "y", 935],
+    [965, "unit", 935],
+    [965, "zero", 935],
+    [966, "dot", 935],
+    [966, "angle", 920],
+    [966, "x", 935],
+    [966, "y", 935],
+    [966, "length", 436],
+    [967, "initial", 101],
+    [967, "horizontal", 47],
+    [967, "vertical", 47],
+    [967, "end", 927],
+    [967, "speed", 436],
+    [967, "final", 936],
+    [967, "travel", 936],
+    [968, "first", 937],
+    [968, "next", 937],
+    [968, "past", 938],
+    [968, "total", 941],
+    [968, "possible", 968],
+    [968, "unique", 938],
   ] as const) {
     expect.soft(report.apOperations[report.apPractice[row].parts[part]].skill, part).toBe(skill);
   }
@@ -536,6 +662,10 @@ it("matches the teacher report to every scored part and its actual earlier quest
     ...inverse,
     ...identities,
     ...polar,
+    ...motion,
+    ...conics,
+    ...vectors,
+    ...matrices,
   })) {
     const task = report.apPractice[row];
     expect(task.title).toBe(title);

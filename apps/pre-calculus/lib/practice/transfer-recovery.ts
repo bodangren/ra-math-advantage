@@ -22,6 +22,10 @@ import { wavesRecovery } from "./waves-recovery";
 import { inverseRecovery } from "./inverse-recovery";
 import { identitiesRecovery } from "./identities-recovery";
 import { polarRecovery } from "./polar-recovery";
+import { motionRecovery } from "./motion-recovery";
+import { conicsRecovery } from "./conics-recovery";
+import { vectorsRecovery } from "./vectors-recovery";
+import { matricesRecovery } from "./matrices-recovery";
 import { representationsRecovery } from "./representations-recovery";
 import { polynomialsRecovery } from "./polynomials-recovery";
 
@@ -54,6 +58,10 @@ export function recoveryChecks(row: number, missed: string[]) {
       inverseRecovery(row, part) ??
       identitiesRecovery(row, part) ??
       polarRecovery(row, part) ??
+      motionRecovery(row, part) ??
+      conicsRecovery(row, part) ??
+      vectorsRecovery(row, part) ??
+      matricesRecovery(row, part) ??
       tangentRecovery(row, part);
     if (check && !checks.some((c) => c.title === check.title)) {
       const { title, earlierLesson, step, retry, returnTask } = check;

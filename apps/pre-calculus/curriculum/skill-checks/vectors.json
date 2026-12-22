@@ -1,0 +1,122 @@
+{
+  "math.us-hs.skill.find-the-angle-between-vectors-using-the-law-of-cosines": {
+    "title": "Use the Law of Cosines for the angle between arrows",
+    "lesson": "Topic 4.8",
+    "row": 934,
+    "criteria": "Require a common tail, a labeled opposite side, three lengths and the Law of Cosines. Check that the angle lies between 0° and 180°. A dot product alone does not show the requested method.",
+    "check": "If both arrows have length 3 and their heads are 3 apart, the triangle is equilateral. The angle at their shared tail is 60°.",
+    "help": "Use Integrated Math 1 Lesson 10.4 for distances. In Integrated Math 2 Lesson 4.8, identify the side opposite the angle before solving for its cosine.",
+    "entry": {
+      "prompt": "Draw arrows from O = (0, 0) to A = (3, 4) and B = (5, 0). Find ∠AOB with the Law of Cosines. Identify its opposite side. Give the angle to the nearest tenth of a degree.",
+      "solution": "AB is opposite O. Both arrows have length 5. The changes from A to B are 2 and −4, so AB = √20. Write 20 = 25 + 25 − 50 cos ∠AOB. The cosine is 3/5. The angle is about 53.1°."
+    },
+    "return": {
+      "prompt": "Place the tails of u = ⟨4, 0⟩ and v = ⟨−2, 2√3⟩ together. Draw the triangle. Use the Law of Cosines to find the exact angle between the vectors. Explain whether the angle is acute or obtuse.",
+      "solution": "The arrow lengths are both 4. The opposite side joins the tips and has length √(36 + 12) = 4√3. Write 48 = 16 + 16 − 32 cos θ. Thus cos θ = −1/2. The angle is 120°, which is obtuse."
+    },
+    "confirmation": {
+      "prompt": "Two arrows start at P = (2, −1). Their heads are A = (5, 3) and B = (−6, 5). Draw the arrows. Use the Law of Cosines to find the angle between them. Explain why translating the drawing preserves the answer.",
+      "solution": "The lengths PA, PB and AB are 5, 10 and √125. Segment AB faces the angle at P. Use 125 = 25 + 100 − 100 cos ∠APB. The cosine is zero. The angle is 90°. A translation preserves all three distances, so the cosine stays the same."
+    }
+  },
+  "math.us-hs.skill.perform-vector-operations": {
+    "title": "Draw directed segments and compare vector operations",
+    "lesson": "Topic 4.8",
+    "row": 935,
+    "criteria": "Require directed differences, magnitude and direction from the positive x-axis. Check the drawing, vector sum, scalar multiple and scalar dot product separately. A Common Core addition result alone gives no evidence for the dot product.",
+    "check": "For ⟨3, 0⟩ and ⟨−2, 1⟩ the sum is ⟨1, 1⟩. The dot product is −6.",
+    "help": "Review translations in Integrated Math 1 Lesson 13.2. Draw each arrow with its tail at the origin. In Topic 4.8, compare adding entries with multiplying corresponding entries and adding the products.",
+    "entry": {
+      "prompt": "Let u go from (2, 1) to (−1, 5). Let v = ⟨4, −2⟩. Find the components, length and direction of u. Give the angle from positive x in [0°, 360°) to the nearest tenth. Draw u + v head to tail. Find −2u and u · v.",
+      "solution": "Subtract the tail from the head to get u = ⟨−3, 4⟩. The length is 5. The quadrant II angle is about 126.9°. From (−1, 5) move to (3, 3). The sum from (2, 1) is ⟨1, 2⟩. The multiple is ⟨6, −8⟩. The dot product is −12 − 8 = −20."
+    },
+    "return": {
+      "prompt": "Vector u has length 6 and direction 330°. Let v = ⟨0, 3⟩. Use cosine and sine to find u. Sketch u + v head to tail. Find 3u and u · v. Describe the direction of each nonzero vector in your drawing.",
+      "solution": "Use u = ⟨6 cos 330°, 6 sin 330°⟩ = ⟨3√3, −3⟩. Draw u from the origin and v upward from its head. The sum ⟨3√3, 0⟩ points right at 0°. Vector v points at 90°. The multiple 3u = ⟨9√3, −9⟩ still points at 330°. The dot product is 0 − 9 = −9."
+    },
+    "confirmation": {
+      "prompt": "Find u from (−2, 4) to (−2, −3). State its length and direction. Draw u and v = ⟨0, 7⟩ head to tail. Find their sum, −u, 0u and u · v. Explain which results have no direction.",
+      "solution": "Vector u = ⟨0, −7⟩ has length 7 and direction 270°. The second arrow returns to (−2, 4). The sum and 0u are both ⟨0, 0⟩ with no direction. The opposite −u = ⟨0, 7⟩ points upward. The dot product is the scalar −49. A scalar has no vector direction."
+    }
+  },
+  "math.us-hs.skill.normalize-a-nonzero-vector": {
+    "title": "Find a unit vector in the original direction",
+    "lesson": "Topic 4.8",
+    "row": 965,
+    "criteria": "Check the positive divisor, both signed components and the new length. Require the original direction. Ask why a zero input cannot have a unit vector in its direction.",
+    "check": "For ⟨0, −6⟩ the positive divisor is 6. The unit vector is −j.",
+    "help": "Use Topic 4.8. Divide both components by the magnitude. Check the length by squaring both new components and adding them.",
+    "entry": {
+      "prompt": "Write the unit vector along ⟨−8, 15⟩ using i and j. Prove it has length one and the original direction. Compare it with the vector obtained by dividing by −17.",
+      "solution": "The length is √(64 + 225) = 17. The result is (−8/17)i + (15/17)j. The squared length is 289/289 = 1. The positive factor 1/17 preserves direction. A divisor of −17 gives the opposite direction at the same length."
+    },
+    "return": {
+      "prompt": "An arrow goes from (6, −2) to (1, −14). Find the unit vector in this direction in component form and in terms of i and j. Verify the length and direction. What happens if the head moves to (6, −2)?",
+      "solution": "The changes are −5 and −12. The length is 13. The unit vector is ⟨−5/13, −12/13⟩ = (−5/13)i − (12/13)j. The squared length is (25 + 144)/169 = 1. The scale factor is positive. Coincident endpoints give zero length, no direction and no valid divisor."
+    },
+    "confirmation": {
+      "prompt": "Determine whether w = ⟨−1/√2, 1/√2⟩ is the unit vector along u = ⟨7, −7⟩. Check length and direction separately. Give the correct vector in terms of i and j.",
+      "solution": "The squared length of w is 1/2 + 1/2 = 1. Its direction is opposite to u. Divide u by 7√2 to obtain (1/√2)i − (1/√2)j. Its length is one and the scale factor is positive."
+    }
+  },
+  "math.us-hs.skill.determine-vector-angle-and-resultant-length": {
+    "title": "Find the angle by the dot product and the length of the sum",
+    "lesson": "Topic 4.8",
+    "row": 966,
+    "criteria": "Require nonzero input lengths, the signed dot product and the smaller angle. Check the component sum and its magnitude. Inspect the included angle in the triangle for the sum.",
+    "check": "The vectors ⟨2, 0⟩ and ⟨0, 3⟩ have dot product zero and positive lengths. The angle is 90° and the sum has length √13.",
+    "help": "Use Topic 4.8 for the dot product and addition. In Topic 3.9 check the principal inverse cosine. In a head-to-tail triangle, the interior angle uses the reverse of the first vector.",
+    "entry": {
+      "prompt": "Take u = ⟨3, 0⟩ and v = ⟨−2, 2√3⟩. Use the dot product to find the smaller angle. Calculate u + v and its length. Draw the triangle for the sum. Check the length with the Law of Cosines.",
+      "solution": "The lengths are 3 and 4. The dot product is −6. The cosine is −1/2 and the angle is 120°. The sum is ⟨1, 2√3⟩ with length √13. Draw u then v. The included angle at their join is 60°. The squared resultant is 9 + 16 − 24 cos 60° = 13."
+    },
+    "return": {
+      "prompt": "Take u = ⟨−2, 2⟩ and v = ⟨−5, 0⟩. Use the dot product for the angle between them. Find the components and magnitude of their sum. Draw the arrows head to tail and verify the result by the Law of Cosines.",
+      "solution": "The lengths are 2√2 and 5. The dot product is 10, so the cosine is 1/√2 and the smaller angle is 45°. The sum ⟨−7, 2⟩ has length √53. The triangle uses the supplement 135°. Its squared resultant is 8 + 25 − 20√2 cos 135° = 53."
+    },
+    "confirmation": {
+      "prompt": "For u = ⟨3, −4⟩ and v = ⟨8, 6⟩, find the smaller angle by the dot product. Give the sum and its length. Check the length with a triangle. Replace v by the zero vector and compare both answers.",
+      "solution": "The lengths are 5 and 10. The dot product is 24 − 24 = 0. Both vectors are nonzero, so the angle is 90°. The sum ⟨11, 2⟩ has length √125 = 5√5. A right triangle gives the same value from 25 + 100. After replacement the sum is u with length 5. The angle is undefined because the zero vector has no direction."
+    }
+  },
+  "math.us-hs.skill.analyze-vector-valued-functions": {
+    "title": "Analyze a position function at two times",
+    "lesson": "Topic 4.9",
+    "row": 936,
+    "criteria": "Check both substitutions, distance from the origin, displacement in time order and the average velocity. Require units and an arrow on the graph. Check how the function determines the path between points.",
+    "check": "When the position moves from ⟨1, 1⟩ to ⟨5, −1⟩ in 2 seconds, the displacement is ⟨4, −2⟩ and the average velocity is ⟨2, −1⟩ per second.",
+    "help": "Use the same time in both expressions as in Topic 4.1. Review signed change in Integrated Math 1 Lesson 13.2. Divide each change by elapsed time as in Topic 4.3.",
+    "entry": {
+      "prompt": "Position in meters is p(t) = ⟨2t, 9 − t²⟩ from 1 to 3 seconds. Write p using i and j. Find the endpoint positions and final distance from the origin. Compute displacement and average velocity. Sketch the path and show the direction of motion.",
+      "solution": "Use 2ti + (9 − t²)j. The endpoints are ⟨2, 8⟩ and ⟨6, 0⟩ meters. The final distance is 6 m. The displacement is ⟨4, −8⟩ m. Divide by 2 seconds to get ⟨2, −4⟩ m/s. Trace y = 9 − x²/4 from x = 2 through (4, 5) to x = 6, moving right and down."
+    },
+    "return": {
+      "prompt": "Position in meters is p(t) = (5 − t)i + (t − 2)²j from 0 to 4 seconds. Find both endpoint positions and the final distance from the origin. Compute displacement and average velocity. Draw the path. Explain why a zero vertical change does not imply constant height.",
+      "solution": "Positions are ⟨5, 4⟩ and ⟨1, 4⟩ meters. The final distance is √17 m. The displacement is ⟨−4, 0⟩ m, so average velocity is ⟨−1, 0⟩ m/s. Trace y = (3 − x)² from right to left through (3, 0). The height falls to zero and rises to 4 m again."
+    },
+    "confirmation": {
+      "prompt": "Position in meters is p(t) = ⟨3 cos t, 3 sin t⟩ from 0 to π seconds. Find both endpoint positions, final distance from the origin, displacement and average velocity. Sketch the path. Could the same endpoints describe a different path? Give an example.",
+      "solution": "The endpoints are ⟨3, 0⟩ and ⟨−3, 0⟩ meters. The final distance is 3 m. Displacement is ⟨−6, 0⟩ m and average velocity is ⟨−6/π, 0⟩ m/s. Draw the upper semicircle of radius 3 counterclockwise through (0, 3). The straight path ⟨3 − 6t/π, 0⟩ has the same endpoints."
+    }
+  },
+  "math.us-hs.skill.construct-a-vector-position-function": {
+    "title": "Build a position function from motion data",
+    "lesson": "Topic 4.9",
+    "row": 967,
+    "criteria": "Require a motion assumption, both initial coordinates and signed component rates. Check the common time interval and both endpoints. Ask for the speed and the direction along each axis. Check the final position magnitude separately from speed times elapsed time.",
+    "check": "A constant velocity of ⟨0, −3⟩ m/s gives no horizontal motion. Speed is 3 m/s and motion is downward.",
+    "help": "Use Integrated Math 1 Lessons 4.2 and 5.1. Find each signed rate. Subtract the change from a known reading to find the value at time zero. Evaluate both components at the endpoints.",
+    "entry": {
+      "prompt": "A cart starts at (−3, 6) meters and moves at constant velocity 4 m/s right and 3 m/s down for 5 seconds. Write the position function with its interval. Verify the endpoints and speed. Explain the signs. Find the final distance from the origin and the total distance traveled.",
+      "solution": "Use p(t) = ⟨−3 + 4t, 6 − 3t⟩ meters for 0 ≤ t ≤ 5 seconds. Right gives a positive horizontal rate and down a negative vertical rate. The positions are ⟨−3, 6⟩ and ⟨17, −9⟩ m. Speed is √(16 + 9) = 5 m/s. The final distance from the origin is √370 m. The cart travels 5 × 5 = 25 m."
+    },
+    "return": {
+      "prompt": "A drone moves at constant velocity for 6 seconds. At 1 second it is at (8, −1) meters. At 4 seconds it is at (2, 8) meters. Build its position function on the full interval. State direction along each axis and speed. Verify both readings and endpoints. Find the final distance from the origin and the total distance traveled.",
+      "solution": "Divide ⟨−6, 9⟩ by 3 to get ⟨−2, 3⟩ m/s, left and up. Subtract one second of motion from the first reading. Use p(t) = ⟨10 − 2t, −4 + 3t⟩ meters for 0 ≤ t ≤ 6 seconds. At 1 and 4 the positions are ⟨8, −1⟩ and ⟨2, 8⟩. The endpoints are ⟨10, −4⟩ and ⟨−2, 14⟩. Speed is √13 m/s. The final distance from the origin is √200 m, or 10√2 m. The drone travels 6√13 m."
+    },
+    "confirmation": {
+      "prompt": "A lift moves from (7, 18) to (7, 2) meters in 8 seconds. State an assumption that gives a linear position function. Write the function in terms of i and j with its time interval. Check both endpoints. Describe horizontal and vertical motion and speed. Explain why the readings alone do not fix the motion. Find the final distance from the origin and the total distance traveled.",
+      "solution": "Assume constant velocity. Divide ⟨0, −16⟩ by 8 to obtain ⟨0, −2⟩ m/s. Use p(t) = 7i + (18 − 2t)j meters for 0 ≤ t ≤ 8 seconds. Substitution gives ⟨7, 18⟩ then ⟨7, 2⟩. The lift moves downward at 2 m/s with no horizontal change. A pause followed by faster motion can give the same readings. The final distance from the origin is √53 m. The lift travels 8 × 2 = 16 m."
+    }
+  }
+}
