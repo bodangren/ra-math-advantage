@@ -50,6 +50,21 @@ The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) cover
 
 Use the release tracks for deployment. Check sign-in, enrollment, assignments and the teacher gradebook on the school domain. Confirm that an IM3 Lesson 1.1 score survives a reload. Rehearse with 40 test accounts on one network. Verify export and deletion with test records. Get school data terms and Daniel's class approval before real students participate. The local checks below do not establish school readiness.
 
+### IM3 entry and lesson scores on 23 December
+
+**Assignment.** In **Lesson Assignments**, select the active class. Assign the published lesson. Ask the student to reload **Dashboard**. The lesson link shows **Assigned**. The student can open it without completing an earlier lesson. The student must still do the required phases. The assignment adds no grade or mastery. A teacher draft cannot block Lesson 1.1. Only assigned custom lessons appear in the dashboard totals.
+
+**Access.** Removing an assignment disables the link when the course sequence still locks the lesson. Students can still open lessons that the course sequence allows. They can resume saved course work. The dashboard does not restrict access through a direct address. Do not use it to secure an assessment.
+
+**Gradebook.** Read each lesson column as phase progress. Select the status to see the student's saved answers and scores. A student can save a response before the first phase record. Check the responses even if the status says **Not Started**. **Export CSV** downloads phase status by lesson. Update any spreadsheet that expects a percentage in those columns. Select **View scores by standard** for the separate report. A score for a standard shared by two lessons cannot show which lesson the student completed.
+
+**Grading.** In Lesson 8.3, the old grader joined adjacent digits. It could read `1 5/6` as `15/6`. The new grader reads a whole number and a proper fraction. It rejects `1 49` as a value for 149. Check earlier responses with spaces between digits before using their scores. This change does not recalculate past grades.
+
+**Local verification.** In Chrome, a teacher removed and restored the assignment for Lesson 8.3. A new student opened the lesson with no phase credit. The same student entered `1 5/6` for the population standard deviation and scored 5 of 6. The correction to `2 1/2` scored 6 of 6. The teacher could review both answers. In Lesson 2.4, an incorrect second product gave 7 of 8. The saved response and score stayed the same after two updates to the directions.
+ The teacher opened both lessons from the gradebook and downloaded their phase status at a screen width of 390 pixels.
+
+**Checks.** The first run after the gradebook change timed out on the parent portal and lesson chat checks. The student dashboard check also timed out during coverage. Run each suite separately. All 263 focused tests passed on the separate run. The isolated copy passed 8,618 IM3 tests. Five existing tests stayed skipped. Formatting, lint, type checks, builds and Measure Doctor passed. The browser used local demonstration accounts. Repeat the assignment, save, review and export on the school domain before classroom use.
+
 ### IM3 evidence by standard on 23 December
 
 Open **Scores by standard** on the IM3 teacher dashboard. Select the student. Under **Independent practice by strand**, select a strand and a Common Core standard. The list includes all 41 IM3 core standards. It also includes other codes from the work on this page. A code without a score can still have a question.
@@ -65,7 +80,7 @@ Open **Scores by standard** on the IM3 teacher dashboard. Select the student. Un
 
 **Practice.** In IM3 Lesson 8.3, distinguish a mean from a median with a list that gives different results. Check the calculator output for a population separately from the sample output. When both values are correct and a student compares them incorrectly, check IM1 Lesson 9.6. The next problem changes which group varies less. These changes replace a question that repeated a practice test. They do not change any saved score.
 
-**Lesson 2.4.** In Example 2, ask for both products. The Guided and Independent directions mention the first product. Each form also has a second product field. Update these prompts at the next lesson publication. The server checks the stored prompt against the published activity before it accepts previous work.
+**Lesson 2.4.** In Example 2, the Guided and Independent directions now specify both products. Run the [lesson update](../../../apps/integrated-math-3/convex/seed/seed_lesson_2_4.ts) with the release. It preserves each activity and its attempts when the previous wording matches. Review conflicts before publication. Do not overwrite local edits.
 
 **Local verification.** In Chrome, a student made five errors in Lessons 2.4 and 8.3. The student completed earlier practice and returned to the lesson. The saved scores stayed the same. A teacher opened the three polynomial division questions, their keys and an entry check for S-IC.B.5 without a previous score. A student could not open the teacher key. The teacher exported S-ID.A.2 and S-ID.A.3 separately. Each export gave three records for the selected code only. Each opened the correct IM1 check in the local report. Neither supplied mastery credit.
 
@@ -194,7 +209,7 @@ The [pilot check](../math-pilot-fastlane_20261126/evidence.md#im3-move-checks-on
 
 **To check a recorded score**, open **Scores by standard** on the teacher dashboard. Select a student name for the complete report. Select a score to open that student's row for the standard. A dash means that the student has no recorded score. Check independent work before deciding on mastery. Use the strand filter to review related work.
 
-**To check an answer**, select the lesson score in the gradebook. The link uses the student and lesson identifiers. The old link used a column number. The response page could open without displaying the answers for that lesson.
+**To check an answer**, select the lesson status in the gradebook. The link uses the student and lesson identifiers. The old link used a column number. The response page could open without displaying the answers for that lesson.
 
 The [local browser checks](../math-pilot-fastlane_20261126/evidence.md#signed-in-im3-checks-on-23-december) covered the keyboard path to a standard and the response panel in Unit 5. The demonstration accounts do not verify school enrollment, grade history or the other three courses. No scores or placement rules changed.
 
