@@ -50,6 +50,34 @@ The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) cover
 
 Use the release tracks for deployment. Check sign-in, enrollment, assignments and the teacher gradebook on the school domain. Confirm that an IM3 Lesson 1.1 score survives a reload. Rehearse with 40 test accounts on one network. Verify export and deletion with test records. Get school data terms and Daniel's class approval before real students participate. The local checks below do not establish school readiness.
 
+### AP rational functions on 22 December
+
+Students can start [independent skill checks](../../../apps/pre-calculus/components/student/TransferPractice.tsx) in Advanced Placement (AP) Precalculus Topics 1.7 through 1.11 without an earlier course record. Each skill has 12 questions. The sequence repeats after the twelfth attempt. Each score covers the answers the student submits. Check sketches, written calculations and explanations separately.
+
+| Topic | Skill rows | Scored parts per set | What to verify |
+|---|---|---:|---|
+| 1.7 | 878 | 3 | Compare the leading terms. Give the limit at each end for all three degree cases. |
+| 1.8 | 879, 880 | 8 | Keep the original exclusions. Check each boundary, the signs between boundaries and any isolated solution. |
+| 1.9 | 881, 882 | 7 | Count factors before and after cancellation. Check each side of each vertical asymptote. |
+| 1.10 | 818, 883 | 7 | Use the reduced rule for the height of a hole. Check which factors a student needs to construct the function. |
+| 1.11 | 767, 884, 885 | 11 | Verify each subtraction in long division. Check the signs in a binomial expansion. Preserve exclusions in equivalent forms. |
+
+**After an error.** Under **Earlier steps to check**, open the question for the missed part. For a wrong zero, test the input in the original denominator. For an incorrect vertical asymptote, count the remaining copies of the factor. In the [Topic 1.9 questions](../../../apps/pre-calculus/lib/practice/rational-transfer.ts), two functions can have the same denominator but different vertical asymptotes. Ask for the numerator factors before deciding which skill to review.
+
+Use **Try a new problem** after the earlier step. Select **Return to the skill check**. After the first submission, select **Try another question**. A reload also opens the next attempt. The student can see the earlier score. Optional answers do not change it.
+
+**Teacher review.** Use [practice history](#ap-practice-history-and-earlier-skills-on-22-december) and [Written skill checks](../../../apps/pre-calculus/curriculum/skill-checks/rational.json). Give the student separate questions for direct entry, return after help and independent confirmation. Select the key only for teacher use. Verify both the answer and the method. The five skill rows 767, 818, 879, 880 and 881 also occur in Integrated Math 3 (IM3). The two courses can check different parts of a skill. A practice score gives no automatic mastery or placement credit.
+
+**Links to earlier work.** The [report](../../../outputs/hs-curriculum-review.html) covers 29 AP skill checks, 119 scored parts per set and 74 earlier steps. The ten new checks use 20 earlier steps. Of the 32 older steps without a skill link, 24 now identify a related skill. The conjugate sum uses operations on complex numbers in IM3 Lesson 1.3. Check whether a conjugate is required separately in IM3 Lesson 3.5. The initial balance check asks about the intercept in context. The binomial check uses a polynomial identity to relate substitution to the sum of the coefficients.
+
+Eight steps retain lesson guidance only. They check the two stages of a tank problem, total rise, two signed displacements, distance traveled, the decreasing branch of a parabola and a power of a negative input. For example, a correct displacement does not show that a student can divide it by elapsed time. Do not assign weakness or credit for an entire skill on this basis.
+
+**Local verification.** Nine integration tests first failed. Review found predictable answer patterns in the inequality and asymptote questions. The revised questions vary all six boundary orders. Each of six denominators now has two numerators that exchange the hole and the vertical asymptote. The teacher menu sorts Topics 1.10 and 1.11 after Topic 1.9. The browser detected a second main content region. The lesson and practice pages now use the layout's main region.
+
+A student in a disposable class missed all 36 parts, used the earlier steps and answered the next ten questions correctly. The teacher saw all 20 attempts. The report retired the earlier suggestions after the corrections. The phone check covered all 30 written problems and their teacher keys. A separate check missed one part on each of three questions. The teacher followed those errors to the [initial balance](../../../outputs/hs-curriculum-review.html#skills-57), [complex addition](../../../outputs/hs-curriculum-review.html#skills-751) and [polynomial identity](../../../outputs/hs-curriculum-review.html#skills-773) questions. The other marks stayed correct.
+
+The full AP test run passed 7,860 tests. One test still expected Lesson 3.5 for complex addition. After correction of that test, all 445 practice tests passed. The source file check skipped the missing Passwater files. All 106 report tests passed. The teacher assessment page and the server practice module had 98.64% combined line coverage. Formatting, lint, type checks, builds and the repository check passed in the isolated copy. Verify the published editions and school access before classroom use.
+
 ### Different problems after a correction on 22 December
 
 **Integrated Math 1 and 2.** Lesson 10.4 in IM1 now uses different lengths for the paper question and optional triangle practice. In IM2, four worked examples in Lessons 2.5, 6.5 and 8.2 gave students answers to later problems. The examples now use different values. The scored questions stayed the same.
@@ -520,7 +548,7 @@ The [update tests](../../../apps/integrated-math-3/__tests__/convex/seed/all-les
 
 The [teacher view](../../../apps/pre-calculus/components/course/TeacherCourse.tsx) keeps the earlier answers. Only the latest verified attempt for that skill can suggest a step. A later success clears the suggestion. A conflicting result requires review. In Topic 1.6, check the leading term for a polynomial equation. Use the limit question for directions on a graph. In Topic 3.8, the [new tangent question](../../../apps/pre-calculus/lib/practice/tangent-recovery.ts) uses a different point from every scored version.
 
-The [teacher report](../../../outputs/hs-curriculum-review.html) links 22 of 54 operations to skills in the cited lessons. Check rate interpretation with [745](../../../outputs/hs-curriculum-review.html#skills-745), complex multiplication with [751](../../../outputs/hs-curriculum-review.html#skills-751), real zeros with [753](../../../outputs/hs-curriculum-review.html#skills-753), multiplicity with [777](../../../outputs/hs-curriculum-review.html#skills-777) and graph behavior near a zero with [778](../../../outputs/hs-curriculum-review.html#skills-778). A single part does not demonstrate the whole skill.
+At this stage, the teacher report linked 22 of 54 operations to skills in the cited lessons. See the [later review](#ap-rational-functions-on-22-december) for the current links. Check rate interpretation with [745](../../../outputs/hs-curriculum-review.html#skills-745), complex multiplication with [751](../../../outputs/hs-curriculum-review.html#skills-751), real zeros with [753](../../../outputs/hs-curriculum-review.html#skills-753), multiplicity with [777](../../../outputs/hs-curriculum-review.html#skills-777) and graph behavior near a zero with [778](../../../outputs/hs-curriculum-review.html#skills-778). A single part does not demonstrate the whole skill.
 
 **Local checks**
 
@@ -820,7 +848,7 @@ The isolated IM3 run passed 8,288 tests before the final standard corrections. T
 
 ### AP practice history and earlier skills on 22 December
 
-The Advanced Placement (AP) Precalculus gradebook shows the last 100 practice submissions in the class view. Use the [skill history](../../../apps/pre-calculus/app/teacher/gradebook/%5Bstudent%5D/page.tsx) for older attempts on the 19 independent skill checks in Topics 1.1–1.6 and 3.8. This history covers scored skill checks. It excludes optional review answers and written grades.
+The Advanced Placement (AP) Precalculus gradebook shows the last 100 practice submissions in the class view. Use the [skill history](../../../apps/pre-calculus/app/teacher/gradebook/%5Bstudent%5D/page.tsx) for older attempts on the 29 independent skill checks in Topics 1.1–1.11 and 3.8. This history covers scored skill checks. It excludes optional review answers and written grades.
 
 1. Open **Gradebook**. Select the student. Under **Practice results**, select **Review all skill checks**. Verify the student and class against school records. Work can span classes.
 2. Copy the practice rows. Use **Older practice** until you have all relevant pages. Each page examines up to 50 submissions. A page can have no skill checks. If you use a [temporary key](#temporary-review-keys-on-21-december), enter the same key on each page. Keep all rows private.
@@ -830,7 +858,7 @@ The Advanced Placement (AP) Precalculus gradebook shows the last 100 practice su
 
 **Example.** On [skill 870](../../../outputs/hs-curriculum-review.html#skills-870), distinguish a sign error in the conjugate from an incorrect constant. Ask the student to identify the conjugate of 5 − 2i. If this step fails, check [skill 776](../../../outputs/hs-curriculum-review.html#skills-776) in Integrated Math 3 (IM3) Lesson 3.5. If only the product fails, check [complex multiplication](../../../outputs/hs-curriculum-review.html#skills-751) in IM3 Lesson 1.3. Preserve the correct conjugate. Then ask for a new factorization.
 
-**Evidence limits.** The [server](../../../apps/pre-calculus/convex/transferPractice.ts) checks the activity, submission time, original answers, marks and score. The copied rows omit names, school identifiers, answers and feedback. The report checks row consistency. It cannot establish the identity of a student from pasted text. The [updated practice review](#practice-after-a-scored-error-on-22-december) covers 54 operations. Of these, 22 link to a skill in the cited lesson. The other 32 give the lesson and question only. A check can use the same skill as the target. No practice row grants credit, changes placement or enters a MAP Growth comparison.
+**Evidence limits.** The [server](../../../apps/pre-calculus/convex/transferPractice.ts) checks the activity, submission time, original answers, marks and score. The copied rows omit names, school identifiers, answers and feedback. The report checks row consistency. It cannot establish the identity of a student from pasted text. The [updated practice review](#ap-rational-functions-on-22-december) covers 74 operations. Of these, 66 link to a related skill. The other eight give the lesson and question only. A check can use the same skill as the target. No practice row grants credit, changes placement or enters a MAP Growth comparison.
 
 **Local verification.** The first tests found no history query, gradebook link or practice panel. Tests checked 216 attempts over five pages. The [question test](../../../apps/pre-calculus/__tests__/lib/practice/transfer-recovery.test.ts) checked the operation and earlier question for all 924 scored parts. In a disposable local class, a student submitted one question in the browser. The same signed-in session sent 107 more attempts through the scoring route. The first browser check failed to locate the populated export field by its label. The corrected check read 50, 50 and 8 rows from the three pages. The teacher report matched all 108 results and 55 review paths. The link to skill 776 opened the correct skill. We verified the view at 390 pixels.
 

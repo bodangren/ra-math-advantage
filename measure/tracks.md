@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   The [AP rational function review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#ap-rational-functions-on-22-december) adds ten scored checks and 30 written problems. Teachers can trace 66 of 74 earlier steps to a graph skill. Verify student work before a decision.
    The [practice review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#different-problems-after-a-correction-on-22-december) covers all four local apps. Teachers can check 126 skills after a full correction on 201 assigned IM3 tasks. Verify the school editions before use.
    The [student correction review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#student-corrections-on-22-december) covers three IM2 checks, saved IM3 scores and 17 AP skills. A correction alone cannot establish mastery. School verification remains open.
    The [IM3 error checks](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#im3-error-checks-on-22-december) cover the four withdrawn exercises without mastery credit. The candidate has 1,011 skills. The pilot covers IM3 and AP Precalculus. Schedule the IM1 and IM2 imports for the four-course release.
