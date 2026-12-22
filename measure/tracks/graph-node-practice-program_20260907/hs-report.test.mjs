@@ -822,6 +822,14 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
     });
   assert.equal(await decide("N-CN.C.7", "Current").locator('option[value="M"]').count(), 0);
   assert.doesNotMatch(await standard("N-CN.C.7").innerText(), /Common Core checks/);
+  assert.equal(await full("N-CN.C.7", "Current").count(), 0);
+  assert.match(await standard("N-CN.C.7").innerText(), /Attempt 2 · 2\/3 · Correction/);
+  assert.equal(await full("N-CN.C.7", "Earlier").count(), 1);
+  // A different exercise can supply independent work in the current period.
+  const fresh = taskRows("1.4-7", "2026-12-03T00:00:00.000Z");
+  await evidence.fill([fixture, ...fresh].join("\n"));
+  await inspect.click();
+  await decide("N-CN.C.7", "Earlier").selectOption("D");
   await full("N-CN.C.7", "Current").check();
   await decide("N-CN.C.7", "Current").selectOption("M");
   assert.equal(await decide("F-BF.B.3", "Earlier").locator('option[value="M"]').count(), 0);
@@ -1084,15 +1092,18 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   );
   await inspect.click();
   assert.match(await message.innerText(), /1 task · 2 attempts/);
-  for (const period of ["Earlier", "Current"])
-    assert.equal(await full("S-IC.B.6", period).isChecked(), false);
+  assert.equal(await full("S-IC.B.6", "Earlier").isChecked(), false);
+  assert.equal(await full("S-IC.B.6", "Current").count(), 0);
+  assert.match(await standard("S-IC.B.6").innerText(), /Attempt 2 · 3\/3 · Correction/);
   await decide("S-IC.B.6", "Earlier").selectOption("D");
   await full("S-IC.B.6", "Earlier").check();
   assert.equal(await mastery("S-IC.B.6"), 0);
   await full("S-IC.B.6", "Earlier").uncheck();
   assert.equal(await decide("S-IC.B.6", "Earlier").inputValue(), "D");
-  await full("S-IC.B.6", "Current").check();
-  await decide("S-IC.B.6", "Current").selectOption("M");
+  await full("S-IC.B.6", "Earlier").check();
+  await decide("S-IC.B.6", "Earlier").selectOption("M");
+  assert.equal(await mastery("S-IC.B.6"), 0);
+  await decide("S-IC.B.6", "Current").selectOption("D");
   await inspect.click();
   assert.equal(await mastery("S-IC.B.6"), 0);
   assert.equal(await decide("S-IC.B.6", "Current").inputValue(), "U");

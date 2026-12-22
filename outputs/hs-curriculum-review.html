@@ -85225,6 +85225,7 @@
                       " · " +
                       esc(attempt.score + "/" + attempt.max) +
                       " · " +
+                      (attempt.ordinal === "1" ? "" : "Correction · ") +
                       (scope !== "direct"
                         ? "Component"
                         : direct({ scope, attempt })
@@ -85237,7 +85238,7 @@
                       "</li>",
                   )
                   .join("");
-                const eligible = rows.some(direct);
+                const eligible = rows.some((row) => row.attempt.ordinal === "1" && direct(row));
                 const check =
                   !exclude && eligible
                     ? '<p><label><input type="checkbox" aria-controls="' +
@@ -85886,7 +85887,7 @@
             </form>
             <p id="im3-message" role="status"></p>
             <div id="im3-answers" hidden>
-              <p>Review the full standard before choosing M. Decisions start at U for unknown. A period without work has no decision. A direct skill link describes the whole skill. Some lessons use only one part. M is available only with a direct link for both the skill and the lesson in that period. Check independent work for the full standard in that period before you select M. Selecting the box leaves the decision unchanged. Clearing it removes the M option and changes any M to U. Check what help the student used. Leave the box clear if a question covers only part of the standard. Use manual entry for separate evidence.</p>
+              <p>Review the full standard before choosing M. Decisions start at U for unknown. A period without work has no decision. A direct skill link describes the whole skill. Some lessons use only one part. M requires a first attempt with a direct link for both the skill and the lesson in that period. A correction shows practice. Check a different problem for new evidence. Check independent work for the full standard in that period before you select M. Selecting the box leaves the decision unchanged. Clearing it removes the M option and changes any M to U. Check what help the student used. Leave the box clear if a question covers only part of the standard. Use manual entry for separate evidence.</p>
               <div id="im3-review-list"></div>
               <button type="button" class="dark" id="im3-use">Summarize reviewed decisions</button>
               <p>Use a temporary anonymous key to prepare rows for Score comparison. Check the key and both cutoff dates before you prepare the rows. A period without work adds no row. Changes clear the rows. The score comparison uses decisions dated before the test.</p>
