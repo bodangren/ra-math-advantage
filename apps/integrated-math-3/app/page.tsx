@@ -83,33 +83,27 @@ export default function LandingPage() {
 
       <div className="max-w-7xl mx-auto px-6 py-20">
         <div className="grid md:grid-cols-3 gap-8">
-          <div className="group p-8 bg-white rounded-lg border border-border hover:border-primary/50 transition-all duration-300 animate-fade-up-3">
+          <div className="p-8 bg-card rounded-lg border border-border hover:border-primary/50 transition-all duration-300 animate-fade-up-3">
             <div className="flex items-start justify-between mb-6">
-              <span className="font-mono-num text-7xl font-bold text-primary/20 group-hover:text-primary/40 transition-colors">
-                9
-              </span>
+              <span className="font-mono-num text-7xl font-bold text-primary">9</span>
               <span className="w-2 h-2 bg-primary rounded-full mt-2" />
             </div>
             <h3 className="font-display text-2xl font-semibold text-foreground mb-2">Modules</h3>
             <p className="text-muted-foreground">From quadratic functions to trigonometry</p>
           </div>
 
-          <div className="group p-8 bg-white rounded-lg border border-border hover:border-primary/50 transition-all duration-300 animate-fade-up-4">
+          <div className="p-8 bg-card rounded-lg border border-border hover:border-primary/50 transition-all duration-300 animate-fade-up-4">
             <div className="flex items-start justify-between mb-6">
-              <span className="font-mono-num text-7xl font-bold text-primary/20 group-hover:text-primary/40 transition-colors">
-                52
-              </span>
+              <span className="font-mono-num text-7xl font-bold text-primary">52</span>
               <span className="w-2 h-2 bg-primary rounded-full mt-2" />
             </div>
             <h3 className="font-display text-2xl font-semibold text-foreground mb-2">Lessons</h3>
             <p className="text-muted-foreground">Interactive lessons with practice activities</p>
           </div>
 
-          <div className="group p-8 bg-white rounded-lg border border-border hover:border-primary/50 transition-all duration-300 animate-fade-up-5">
+          <div className="p-8 bg-card rounded-lg border border-border hover:border-primary/50 transition-all duration-300 animate-fade-up-5">
             <div className="flex items-start justify-between mb-6">
-              <span className="font-mono-num text-7xl font-bold text-primary/20 group-hover:text-primary/40 transition-colors">
-                100+
-              </span>
+              <span className="font-mono-num text-7xl font-bold text-primary">100+</span>
               <span className="w-2 h-2 bg-primary rounded-full mt-2" />
             </div>
             <h3 className="font-display text-2xl font-semibold text-foreground mb-2">

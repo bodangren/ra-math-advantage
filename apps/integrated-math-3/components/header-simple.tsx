@@ -23,7 +23,7 @@ export function HeaderSimple() {
       brandIcon="∫"
       brandSubtitle="Interactive Textbook"
       accentColor="oklch(0.62 0.18 264)"
-      bgClassName="bg-slate-dark"
+      bgClassName="bg-slate-dark [&_a_span.font-mono-num]:text-white/75"
       userMenu={<UserMenu />}
     />
   );
