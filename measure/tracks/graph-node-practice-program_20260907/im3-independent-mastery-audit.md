@@ -53,6 +53,12 @@ The [candidate review](./hs-curricular-coherence-review.md#im3-module-6-on-22-de
 
 The 30 examples retain 18 assignments, 11 holds and one withdrawal. Check graph intersections in 6.3-2 and 6.3-6 separately from the algebra. The 6.5 grader now accepts exact logarithmic rates in the later steps. A rate error and a comparison error lead to different questions. The assignment table below records the original credit decisions.
 
+## Independent work after a correction on 22 December
+
+The [teacher report](../../../outputs/hs-curriculum-review.html) links a full score on a repeat attempt to one separate question for the assigned skill. The 201 assignments cover 126 skills. For example, [row 797](../../../outputs/hs-curriculum-review.html#im3-confirm-797) asks for both possible ratios in a geometric sequence. Check both recurrences.
+
+Ask the student to show the method without help. Use a different problem if the student knows the question. A repeat score cannot establish mastery. The [student practice links](./hs-curricular-coherence-review.md#different-problems-after-a-correction-on-22-december) can check one step of an exercise. Keep all 84 holds and four withdrawals.
+
 ## Corrections on 22 December
 
 The [student correction review](./hs-curricular-coherence-review.md#student-corrections-on-22-december) covers saved Guided and Independent work. The application stores each score. A correction to the same exercise cannot update competency or schedule another review. In the teacher report, check a different independent problem before you confirm mastery. Keep all 84 holds and four withdrawals.

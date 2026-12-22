@@ -50,6 +50,25 @@ The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) cover
 
 Use the release tracks for deployment. Check sign-in, enrollment, assignments and the teacher gradebook on the school domain. Confirm that an IM3 Lesson 1.1 score survives a reload. Rehearse with 40 test accounts on one network. Verify export and deletion with test records. Get school data terms and Daniel's class approval before real students participate. The local checks below do not establish school readiness.
 
+### Different problems after a correction on 22 December
+
+**Integrated Math 1 and 2.** Lesson 10.4 in IM1 now uses different lengths for the paper question and optional triangle practice. In IM2, four worked examples in Lessons 2.5, 6.5 and 8.2 gave students answers to later problems. The examples now use different values. The scored questions stayed the same.
+
+In local classes, an IM1 student checked a triangle, returned to a different distance problem and corrected the first response. In IM2, a local administrator published three revised lessons. The student missed three checkpoints. Two errors led to IM1 Lesson 10.3. The third led to IM1 Lesson 4.1. The teacher could see the original scores, practice and corrections. A repeated error can still produce the same question.
+
+**Integrated Math 3.** Students can select **Practice this step** after a saved score on 30 Independent exercises in 19 lessons. The [25 optional checks](../../../apps/integrated-math-3/lib/lesson-checks.ts) cover specific steps. A check can cover only part of an exercise. In Lesson 5.4, a local student reopened a score of 9/10. The student checked a geometric sequence from IM1 Lesson 8.5 and tried a different sequence. The practice did not save another grade. The student returned to the original answers, corrected the ratio and earned 10/10.
+
+In [Student progress](../../../outputs/hs-curriculum-review.html), check the latest IM3 attempt in the selected period. After a full score on a repeat attempt, the report offers a different problem. All 201 assigned tasks link to 126 separate skill questions. The report reuses 34 shared questions and 44 other confirmation questions. It adds 48 questions with worked keys. The report keeps the completed correction separate from errors that still require help.
+
+1. Select **Open a separate problem**. Check that it requires the method you need.
+2. Give the student a new problem without help. Use **Print student copy**. Keep the report with the teacher because it contains the key.
+3. Check the student's method. If the student has seen the question, give another one. Assignments for the same skill share one question.
+4. Review all required work before you record a decision. A correction or worksheet link gives no credit. Keep the [84 holds and four withdrawals](./im3-independent-mastery-audit.md).
+
+**AP Precalculus.** After a saved Independent error, the [dashboard](../../../apps/pre-calculus/app/student/dashboard/page.tsx) starts the next practice attempt on the other form for 17 skills. In the local class, the student missed Form A in Topic 1.2. Correct Guided work did not clear the error. The student tried an earlier IM3 problem and returned to Form B. After a second error, the student answered Form A correctly. The teacher saw all three scores. No attempt changed mastery. There are only two forms. Check a different problem after the student has seen both. The Topic 1.1 interval exercise uses its own record.
+
+**Local verification.** The four app suites passed 863 IM1, 672 IM2, 8,534 IM3 and 7,787 AP tests. IM3 skipped two algebra and three viewport tests. AP skipped one source inventory check. The focused tests covered all 36 changed executable statements that the coverage tool identified in the student pages and practice controls. The tests checked lesson data separately. The report passed all 106 tests. Local Chrome checks covered the prompts, teacher keys and print view for all 126 questions at a screen width of 390 pixels. Each student copy fit one A4 page. Formatting, lint, type checks, builds and Measure Doctor passed with the locked dependencies. The app checks used disposable accounts. Keep [school verification](#school-release-on-22-december) open.
+
 ### Student corrections on 22 December
 
 **Integrated Math 2.** Lesson 8.1 now has two optional checks. Students identify outputs from a table or graph. They also find the domain and range of a square root function. Lesson 8.2 asks students to distinguish counts from continuous quantities. In the local class, the student used both help paths for each check. The two Lesson 8.1 checks refer to IM1 Lessons 3.1 and 6.1. The student tried a different problem after the earlier step. The app did not save those answers or change a checkpoint score.
@@ -66,7 +85,7 @@ The server keeps each grade. A repeat on the same exercise cannot change automat
 
 **AP Precalculus.** The dashboard checks the last 100 submissions across activity types. It can restore the score and feedback for 17 independent skills in Topics 1.1 to 1.6. The Topic 1.1 interval exercise retains its separate record. A tie for the latest time, inconsistent answer data or an unpublished lesson prevents a suggestion. An older error can leave this list. A missing suggestion does not establish mastery.
 
-A student missed the table rate in Topic 1.2. A correct Guided answer left the Independent error open. The student practiced the earlier IM3 Lesson 1.1 step and returned to Topic 1.2. The next correct Independent answer cleared the suggestion. The teacher saw both scores. Reload displayed the same table. Use a different problem to confirm transfer. The app does not save the optional step. Local checks covered both forms of all 17 skills.
+A student missed the table rate in Topic 1.2. A correct Guided answer left the Independent error open. The student practiced the earlier IM3 Lesson 1.1 step and returned to Topic 1.2. The next correct Independent answer cleared the suggestion. The teacher saw both scores. Before the [form change](#different-problems-after-a-correction-on-22-december), a reload displayed the same table. Use a different problem to confirm transfer. The app does not save the optional step. Local checks covered both forms of all 17 skills.
 
 **Verification.** All 669 IM2 tests and all 106 report tests passed. The IM3 suite passed 8,526 tests. It skipped two algebra tests and three viewport tests. After the changes for older exercises and calculator reminders, all 292 focused tests passed. The AP rendering test exceeded five seconds twice. Only that test now allows 30 seconds to check all 58 lessons. The AP suite passed 7,767 tests. It skipped one source inventory test. Formatting, lint, type checks, builds and Measure Doctor passed in the isolated copy. The checks used disposable accounts. Keep [school verification](#school-release-on-22-december) open.
 
@@ -248,7 +267,7 @@ Open **Lessons** in the [teacher report](../../../outputs/hs-curriculum-review.h
 | 3.2-6 | [Quadratic form](../../../outputs/hs-curriculum-review.html#prerequisites-981) | Ask the student to write a valid substitution and reject an invalid one. Use [a separate equation](../../../outputs/hs-curriculum-review.html#prerequisites-772) to check factoring and recovery of the original variable. |
 | 3.5-2 | [Descartes’ Rule of Signs](../../../outputs/hs-curriculum-review.html#prerequisites-982) | Skip zero coefficients. Check the signs for both inputs. Use the degree and multiplicities to get each nonreal remainder. The possible counts do not determine the actual roots. |
 
-Three new **Optional practice** checks start in IM3 Lessons 2.4, 3.2 and 3.5. Ask for the target first. In 2.4, check division of powers from IM2 Lesson 10.2. In 3.2, check a power of a power from IM2 Lesson 10.1. In 3.5, check the total root count from the same lesson if the nonreal remainder is wrong. Preserve correct sign counts. After help, give the return question. For an independent decision, use the separate teacher worksheet. The four apps now include 145 optional checks across 90 lessons and topics.
+Three new **Optional practice** checks start in IM3 Lessons 2.4, 3.2 and 3.5. Ask for the target first. In 2.4, check division of powers from IM2 Lesson 10.2. In 3.2, check a power of a power from IM2 Lesson 10.1. In 3.5, check the total root count from the same lesson if the nonreal remainder is wrong. Preserve correct sign counts. After help, give the return question. For an independent decision, use the separate teacher worksheet. The [current inventory](#fresh-questions-after-an-error-on-return-on-22-december) includes 151 optional checks across 94 lessons and topics.
 
 **Standards.** The area model gives direct evidence for A-CED.A.1 and A-CED.A.3. The module objective specifies graphing in two variables. Check this difference before awarding credit. In the IM3 MAP Growth area **Algebra and number**, A-CED.A.3 now requires an objective check. Division by a monomial gives component evidence for A-APR.D.6. Descartes’ Rule uses part of N-CN.C.9. The probability task uses A-APR.C.5 and S-CP.B.9. Both factoring and substitution use A-SSE.A.2. These links do not supply student results.
 
@@ -283,11 +302,11 @@ For example, an Integrated Math 3 student can solve a quadratic by completing th
 |---|---:|---:|
 | Integrated Math 1 | 36 | 61 |
 | Integrated Math 2 | 17 | 26 |
-| Integrated Math 3 | 18 | 25 |
+| Integrated Math 3 | 22 | 31 |
 | Advanced Placement Precalculus | 19 | 33 |
-| Total | 90 | 145 |
+| Total | 94 | 151 |
 
-Of the 145 checks, 51 name a prior course for the usual earlier step. A particular error can lead to another operation in the same lesson. These counts describe practice questions. They do not count distinct graph links.
+Of the 151 checks, 56 name a prior course for the usual earlier step. A particular error can lead to another operation in the same lesson. These counts describe practice questions. They do not count distinct graph links.
 
 **Limits.** The review is temporary. Show it to the teacher before reloading or leaving. The app does not send these answers to the teacher or add them to the gradebook. This change covers the optional lesson questions. Separate AP written recommendations and scored skill checks retain their own questions. These checks cannot approve a draft prerequisite, unlock a lesson or transfer credit.
 
@@ -1037,7 +1056,7 @@ Review and approve the curriculum and activities. Run the [lesson update](#ap-le
 3. Submit the new answer. Use **Retry submission** if the reply fails. Use **Retry evidence delivery** if the score is already saved. Both retries keep the same question.
 4. Select **Start new attempt** again to return to the first question. Guided practice keeps its original example.
 
-The two questions alternate in the current session. The Topic 1.1 interval lesson also uses the saved form to select the next question. Other dashboard exercises start with the original question after a page reload.
+The two questions alternate in the current session. The Topic 1.1 interval lesson also uses the saved form to select the next question. The [later dashboard change](#different-problems-after-a-correction-on-22-december) selects the other form after a saved Independent miss for 17 practice skills.
 
 **Teacher steps**
 
