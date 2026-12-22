@@ -50,6 +50,35 @@ The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) cover
 
 Use the release tracks for deployment. Check sign-in, enrollment, assignments and the teacher gradebook on the school domain. Confirm that an IM3 Lesson 1.1 score survives a reload. Rehearse with 40 test accounts on one network. Verify export and deletion with test records. Get school data terms and Daniel's class approval before real students participate. The local checks below do not establish school readiness.
 
+### Course entry and teacher decisions on 23 December
+
+Open **Student progress** in the [teacher report](../../../outputs/hs-curriculum-review.html). Select **Compare decisions across courses**. Enter the Common Core codes. Select **Course to check**. Leave the decision fields blank if the student has no record. Select **Compare course decisions**.
+
+1. Open a standard. Check the selected course and any later decision from another course. For a later developing result, inspect the missed operation. An unknown result or a missing record gives no evidence of a weakness.
+2. Choose a task for the required operation. Use **Direct entry** without hints. Review the method. If the student needs help, check the suspected cause first. Teach only the missing step. Give the return problem without the earlier steps.
+3. Give **Independent confirmation** on another day. Replace any question that the student has seen. Check the method against the key. The [confirmation key](../../../packages/app-shell/src/components/StandardCheck.tsx) asks the teacher to review conflicting work. The teacher decides which practice the student may skip. Keep the other requirements. A decision about practice gives no automatic credit.
+
+**Example.** Open [IM3 row 746](../../../outputs/hs-curriculum-review.html#entry-746). The first parabola extends beyond the window. If a student gives the graph window as the domain, check which inputs the problem allows. The return graph has two included endpoints. The new confirmation graph has no horizontal restriction. Ask the student to justify the range from the vertex.
+
+**Coverage by course.** Each line counts skills with a direct or component link to a Common Core standard. Count each skill once in that course. The columns describe the first available route. A separate form can also exist in the app.
+
+| Course | Skills | Three forms in the report | Three forms in the app only | Matching part in three combined tasks | Skill reference only |
+|---|---:|---:|---:|---:|---:|
+| IM1 | 500 | 137 | 0 | 5 | 358 |
+| IM2 | 245 | 82 | 0 | 6 | 157 |
+| IM3 | 231 | 226 | 5 | 0 | 0 |
+| AP Precalculus | 103 | 83 | 20 | 0 | 0 |
+
+The report now gives 55 more IM3 skills a direct entry route. It adds 117 questions with worked keys. It reuses 48 confirmation questions. Open **Skills** or **Lessons** to find the 55 sets. In AP Precalculus, all 112 skills have written checks. Nine have no Common Core content link. Use the AP teacher dashboard for these nine.
+
+The [161 Integrated Math core references](#independent-work-for-all-161-core-references-on-22-december) have separate checks. Use them even for the 28 references without a listed skill. A standard check can test a different operation. Its earlier question can refer to another course. Check all three forms before using the work as evidence for a specific skill.
+
+**Local verification.** The four built apps served 2,238 student copies and teacher keys for 373 checks at a width of 390 pixels. Each check had three distinct prompts. Each student copy omitted its solution and the teacher decision. All 165 IM3 student sheets for the 55 added sets fit on one A4 page each. Print mode hid the keys. Reviewers checked the mathematics and the six graph paths.
+
+All 113 focused app tests passed. Combined coverage of the shared question component reached 100% of lines and 95.38% of branches. The full [report suite](./hs-report.test.mjs) passed 111 tests. Six focused tests passed after adding the links from Skills and Lessons. Formatting, lint, type checks, package builds, all four app builds and the Measure project check passed in the isolated copy.
+
+**Limits.** The tests used local copies and disposable accounts. They establish access to the questions and the teacher instructions. A school teacher still needs to observe independent work and decide what a student may skip. Verify identity, course editions and school access before using the results across courses. Keep the 84 IM3 holds and four withdrawals in effect.
+
 ### AP earlier questions and response review on 23 December
 
 **Student and teacher review.** After a missed part, open **Earlier steps to check**. Answer the question. If necessary, try the step again. Complete the return problem. Open **Review your steps** before leaving the page. The [student view](../../../apps/pre-calculus/components/student/TransferPractice.tsx) shows the first answer, any retry and the answer to the return problem. Reloading the page clears these answers.
@@ -665,7 +694,7 @@ All 95 [teacher report tests](./hs-report.test.mjs) passed. They included the re
 
 **Example.** For F-IF.B.4, compare IM1 Lesson 3.5 with IM2 Lesson 8.2. IM1 links [skill 39](../../../outputs/hs-curriculum-review.html#shared-39) directly to the standard. In IM2, this skill covers only part of the standard. Check the intervals of increase, decrease and constant value. Check line symmetry separately. Missing evidence gives no reason to repeat a course.
 
-**Coverage.** Each row counts distinct skills with a standard link in that course. A shared skill occurs in two courses. Of the 103 shared skills, 20 have a direct lesson placement in both courses. A placement identifies curriculum coverage. It gives no student credit.
+**Coverage on 22 December.** See the [updated course entry counts](#course-entry-and-teacher-decisions-on-23-december). Each row counts distinct skills with a standard link in that course. A shared skill occurs in two courses. Of the 103 shared skills, 20 have a direct lesson placement in both courses. A placement identifies curriculum coverage. It gives no student credit.
 
 | Course | Skills with a standard link | Entry worksheet available | Skill reference only |
 |---|---:|---:|---:|
@@ -674,7 +703,7 @@ All 95 [teacher report tests](./hs-report.test.mjs) passed. They included the re
 | IM3 | 231 | 171 | 60 |
 | AP Precalculus | 103 | 83 | 20 |
 
-The entry view links to worksheets for 370 distinct skills. It adds no decisions to the student record or to the MAP Growth comparison. A teacher must check independent work.
+On 22 December, the entry view linked to worksheets for 370 distinct skills. It adds no decisions to the student record or to the MAP Growth comparison. A teacher must check independent work.
 
 **Check the dates**
 
