@@ -276,6 +276,11 @@ it.each(checks)(
       expect(screen.queryByRole("link")).toBeNull();
     }
     rerender(<Pilot knowledgeState={blocked} />);
+    expect(screen.getByText(/you can try this problem/i)).toBeVisible();
+    expect(screen.queryByText(/Review prerequisite skills/i)).toBeNull();
+    if (Pilot !== PrecalculusTopic15LeastPolynomialDegreePracticePilot) {
+      expect(screen.getByText(/the app cannot confirm the earlier skill/i)).toBeVisible();
+    }
     expectPracticeLink(topic, index);
     respond(maxScore - 1, maxScore);
     fireEvent.click(screen.getByText("Submit fixture"));
@@ -399,7 +404,7 @@ it.each(dashboardChecks)(
         screen.getByText(
           Pilot === PrecalculusTopic15LeastPolynomialDegreePracticePilot
             ? /degree score does not give credit for conjugate zeros/
-            : /Review prerequisite skills/,
+            : /the app cannot confirm the earlier skill/i,
         ),
       ).toBeVisible();
       expectPracticeLink(topic, index);

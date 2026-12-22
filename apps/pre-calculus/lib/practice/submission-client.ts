@@ -28,7 +28,7 @@ const evidenceResponseSchema = z
 
 export function practiceReadiness(
   state: { readiness: "ready" | "blocked" | "awaiting_teacher_exposure"; practiceOnly?: boolean },
-  blockedMessage = "Review prerequisite skills",
+  blockedMessage = "You can try this problem. The app cannot confirm the earlier skill.",
 ) {
   if (state.practiceOnly)
     return state.readiness === "blocked" ? "Practice only. " + blockedMessage : "Practice only";

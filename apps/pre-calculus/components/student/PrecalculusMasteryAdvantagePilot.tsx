@@ -1,5 +1,6 @@
 "use client";
 import { formBLabel, practiceSeed } from "@/lib/practice/independent-form";
+import { practiceReadiness } from "@/lib/practice/submission-client";
 import { OptionalPracticeLink } from "./OptionalPracticeLink";
 
 import { useRef, useState } from "react";
@@ -390,14 +391,7 @@ export function PrecalculusMasteryAdvantagePilot({
         <div className="mt-4 rounded border border-subtle bg-background p-3">
           <p>{knowledgeState.title}</p>
           <p>Mastery state: {knowledgeState.status.replace("_", " ")}</p>
-          <p>
-            Readiness:{" "}
-            {knowledgeState.readiness === "blocked"
-              ? "Review prerequisite skills"
-              : knowledgeState.readiness === "awaiting_teacher_exposure"
-                ? "Complete the classroom introduction"
-                : "Ready"}
-          </p>
+          <p>Readiness: {practiceReadiness(knowledgeState)}</p>
         </div>
       )}
       {savedResult && (
