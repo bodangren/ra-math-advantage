@@ -4,7 +4,7 @@ import { lessonChecks } from "@/lib/lesson-checks";
 
 const stages = ["entry", "step", "retry", "returnTask"] as const;
 
-it("keeps all 35 checks on the intended topics", () => {
+it("keeps all 37 checks on the intended topics", () => {
   const links = Object.fromEntries(
     Object.entries(lessonChecks).map(([topic, checks]) => [
       topic,
@@ -38,7 +38,8 @@ it("keeps all 35 checks on the intended topics", () => {
     "1.7": ["Integrated Math 3, Lesson 2.1"],
     "1.8": ["Integrated Math 3, Lesson 7.4"],
     "1.10": ["Integrated Math 3, Lesson 7.4"],
-    "2.6": ["Integrated Math 1, Lesson 5.5"],
+    "2.1": ["Integrated Math 1, Lesson 4.5"],
+    "2.6": ["Integrated Math 1, Lesson 5.5", "Integrated Math 1, Lesson 8.3"],
     "2.7": ["Integrated Math 3, Lesson 4.1"],
     "2.10": ["Integrated Math 1, Lesson 5.6"],
     "3.8": ["Integrated Math 3, Lesson 9.3"],
@@ -69,8 +70,8 @@ it("gives a distinct entry, earlier step, retry and return with one listed key e
     expect(check.entry.answer).not.toBe(check.returnTask.answer);
     expect(check.step.answer).not.toBe(check.retry.answer);
   }
-  expect(titles.size).toBe(35);
-  expect(prompts.size).toBe(140);
+  expect(titles.size).toBe(37);
+  expect(prompts.size).toBe(148);
 });
 
 function keys(topic: string, index = 0) {
@@ -125,6 +126,46 @@ it("checks the sign on both sides of a double zero and keeps the hole excluded",
   expect(signs.returnTask.choices).toContain("{−4} ∪ (−1, ∞)");
   expect(signs.returnTask.choices).toContain("(−1, 6) ∪ (6, ∞)");
   expect(signs.returnTask.explanation).toContain("negative on both sides of −4");
+});
+
+it("separates the direction of change from the number of index steps", () => {
+  const [check] = lessonChecks["2.1"];
+  expect(check.title).toBe("Find the change for one index step");
+  expect(keys("2.1")).toEqual(["−3", "−5", "7", "4"]);
+  expect(check.confirmation?.answer).toBe("−2.5");
+  expect(check.entry.choiceChecks?.["3"]).toMatch(/fall|decrease/);
+  expect(check.entry.choicePractice?.["3"]).toBeUndefined();
+  expect(check.returnTask.choicePractice?.["−4"]).toBeUndefined();
+  const gaps = check.entry.choicePractice?.["−12"];
+  expect(gaps?.step.answer).toBe("−6");
+  expect(gaps?.retry.answer).toBe("8");
+  expect(check.entry.choicePractice?.["−2.4"]).toBe(gaps);
+  expect(check.returnTask.choicePractice?.["12"]).toBe(gaps);
+  expect(check.returnTask.choicePractice?.["3"]).toBe(gaps);
+});
+
+it("checks the per-unit factor, positive base and initial output separately", () => {
+  const check = lessonChecks["2.6"][1];
+  expect(check.title).toBe("Fit the exponential model through two points");
+  expect(keys("2.6", 1)).toEqual(["4·2^x", "3", "1/2", "16·(1/2)^x"]);
+  for (const [task, a, b, first, last, y, z] of [
+    [check.entry, 4, 2, 2, 4, 16, 64],
+    [check.returnTask, 16, 1 / 2, 2, 4, 4, 1],
+    [check.confirmation, 5, 3, 1, 4, 15, 405],
+  ] as const) {
+    expect(task?.answer).toBe(a + "·" + (b === 0.5 ? "(1/2)" : b) + "^x");
+    expect([a * b ** first, a * b ** last]).toEqual([y, z]);
+  }
+  expect(check.entry.choiceChecks?.["4^x"]).toContain("steps");
+  expect(check.returnTask.choiceChecks?.["64·(1/4)^x"]).toContain("steps");
+  const base = check.entry.choicePractice?.["4·(−2)^x"];
+  expect(base?.step.answer).toBe("5/2");
+  expect(base?.retry.answer).toBe("1/4");
+  expect(check.returnTask.choicePractice?.["16·(−1/2)^x"]).toBe(base);
+  const initial = check.entry.choicePractice?.["16·2^x"];
+  expect(initial?.step.answer).toBe("5");
+  expect(initial?.retry.answer).toBe("56");
+  expect(check.returnTask.choicePractice?.["4·(1/2)^x"]).toBe(initial);
 });
 
 it("compares signed errors, restricts time and reflects points and asymptotes", () => {
@@ -320,7 +361,7 @@ it("gives each incorrect entry and return choice its own mathematical check", ()
       }
     }
   }
-  expect(count).toBe(198);
+  expect(count).toBe(210);
 });
 
 it("checks the mathematical step specific to the selected option", () => {

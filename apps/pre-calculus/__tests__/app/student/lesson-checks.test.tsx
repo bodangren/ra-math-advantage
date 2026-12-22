@@ -32,6 +32,8 @@ vi.mock("@/components/student/PrecalculusMasteryAdvantagePilot", () => ({}));
 it.each([
   ["1.1", 2],
   ["1.2", 6],
+  ["2.1", 1],
+  ["2.6", 2],
   ["1.3", 2],
   ["1.4", 5],
   ["2.13", 1],
@@ -82,6 +84,8 @@ it("offers no check if the topic is unavailable", async () => {
 
 it.each([
   ["1.2", 6],
+  ["2.1", 1],
+  ["2.6", 2],
   ["1.4", 5],
   ["1.5", 1],
 ] as const)(

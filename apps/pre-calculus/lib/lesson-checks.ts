@@ -192,6 +192,62 @@ const modulus = {
   },
 };
 
+const indexSteps = {
+  earlierLesson: "Integrated Math 1, Lesson 4.5",
+  step: {
+    prompt:
+      "An arithmetic sequence falls by 30 from term 4 to term 9. What is the signed change per step?",
+    choices: ["−30", "−6", "−5"],
+    answer: "−6",
+    explanation:
+      "Count the gaps between terms. From index 4 to index 9 there are 9 − 4 = 5 steps. Divide −30 by 5 to get −6.",
+  },
+  retry: {
+    prompt:
+      "In an arithmetic sequence, term 6 exceeds term 2 by 32. What is the common difference?",
+    choices: ["8", "6.4", "32"],
+    answer: "8",
+    explanation:
+      "The index changes by 6 − 2 = 4. Four equal increases add to 32. Each increase is 32 ÷ 4 = 8.",
+  },
+};
+
+const positiveBase = {
+  earlierLesson: "Integrated Math 1, Lesson 8.3",
+  step: {
+    prompt: "The model f(x) = b^x has a positive base. If f(2) = 25/4, what is b?",
+    choices: ["−5/2", "25/4", "5/2"],
+    answer: "5/2",
+    explanation:
+      "Both 5/2 and −5/2 have square 25/4. Only 5/2 is positive. With a negative base, f(1/2) has no real value.",
+  },
+  retry: {
+    prompt: "A positive factor b acts twice. The combined factor is 1/16. What is b?",
+    choices: ["1/4", "−1/4", "1/8"],
+    answer: "1/4",
+    explanation: "Solve b² = 1/16. The positive square root is 1/4. Check that (1/4)(1/4) = 1/16.",
+  },
+};
+
+const initialOutput = {
+  earlierLesson: "Integrated Math 1, Lesson 8.3",
+  step: {
+    prompt: "The model f(x) = a·3^x gives f(2) = 45. What is f(0)?",
+    choices: ["45", "5", "15"],
+    answer: "5",
+    explanation:
+      "At x = 2, the output is 9a. Divide 45 by 9 to find a = 5. At x = 0, the output is a.",
+  },
+  retry: {
+    prompt:
+      "A quantity halves each hour. After 3 hours, 7 grams remain. How many grams were there at hour 0?",
+    choices: ["14", "7", "56"],
+    answer: "56",
+    explanation:
+      "Double the mass for each hour you go back. The masses at hours 2, 1 and 0 were 14, 28 and 56 grams.",
+  },
+};
+
 export const lessonChecks: Record<string, LessonCheck[]> = {
   "1.1": [
     {
@@ -1665,6 +1721,61 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       },
     },
   ],
+  "2.1": [
+    {
+      title: "Find the change for one index step",
+      earlierLesson: "Integrated Math 1, Lesson 4.5",
+      entry: {
+        prompt:
+          "An arithmetic sequence has A(2) = 22 and A(6) = 10. How much does the term change when the index increases by one? Include the sign.",
+        choices: ["−12", "3", "−3", "−2.4"],
+        answer: "−3",
+        choiceChecks: {
+          "−12": "Does 10 − 22 measure the change for one step or for all steps from 2 to 6?",
+          "3": "As the index increases from 2 to 6, does the value rise or fall?",
+          "−2.4": "Write the indices 2, 3, 4, 5 and 6. How many gaps separate them?",
+        },
+        choicePractice: { "−12": indexSteps, "−2.4": indexSteps },
+        explanation:
+          "The change is 10 − 22 = −12 over 6 − 2 = 4 steps. Each step adds −12 ÷ 4 = −3. Check the terms 22, 19, 16, 13 and 10.",
+      },
+      step: {
+        prompt:
+          "The consecutive terms of an arithmetic sequence are 9, 4 and −1. What is the common difference?",
+        choices: ["−5", "5", "−10"],
+        answer: "−5",
+        explanation: "Subtract the earlier term from the next term. Both 4 − 9 and −1 − 4 give −5.",
+      },
+      retry: {
+        prompt: "An arithmetic sequence starts −13, −6, 1. What number do you add at each step?",
+        choices: ["−7", "14", "7"],
+        answer: "7",
+        explanation:
+          "The terms increase. Subtract consecutive terms to get −6 − (−13) = 7 and 1 − (−6) = 7.",
+      },
+      returnTask: {
+        prompt: "An arithmetic sequence has B(4) = −11 and B(7) = 1. Find the common difference.",
+        choices: ["3", "4", "12", "−4"],
+        answer: "4",
+        choiceChecks: {
+          "3": "From term 4 to term 7, how many times do you add the common difference?",
+          "12": "How many equal changes add up to 1 − (−11)?",
+          "−4": "Can a negative step take the value from −11 up to 1?",
+        },
+        choicePractice: { "3": indexSteps, "12": indexSteps },
+        explanation:
+          "The increase is 1 − (−11) = 12 over 7 − 4 = 3 steps. The common difference is 12 ÷ 3 = 4. Check that −11 + 3(4) = 1.",
+      },
+      confirmation: {
+        prompt:
+          "A sensor records a temperature each minute. The readings form an arithmetic sequence. At minute 5 the temperature is 8 °C. At minute 9 it is −2 °C. What is the signed change in °C per minute?",
+        choices: ["−10", "−2.5", "2.5", "−2"],
+        answer: "−2.5",
+        explanation:
+          "The temperature changes by −2 − 8 = −10 °C over 9 − 5 = 4 minutes. The signed change is −10 ÷ 4 = −2.5 °C per minute.",
+      },
+    },
+  ],
   "2.6": [
     {
       title: "Comparing models with residuals",
@@ -1724,6 +1835,61 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         },
         explanation:
           "L predicts 3, 7, 11. Its residuals are −1, 0, 0. Q predicts 2, 5, 10. Its residuals are 0, 2, 1. The largest absolute errors are 1 for L and 2 for Q.",
+      },
+    },
+    {
+      title: "Fit the exponential model through two points",
+      earlierLesson: "Integrated Math 1, Lesson 8.3",
+      entry: {
+        prompt:
+          "Which exponential model f(x) = a·b^x with b > 0 passes through (2, 16) and (4, 64)?",
+        choices: ["4^x", "4·2^x", "4·(−2)^x", "16·2^x"],
+        answer: "4·2^x",
+        choiceChecks: {
+          "4^x": "How many input steps produce the output factor 64 ÷ 16?",
+          "4·(−2)^x": "Both given inputs are even. Does a negative base meet the condition on b?",
+          "16·2^x": "Is 16 the output at x = 0 or at x = 2?",
+        },
+        choicePractice: { "4·(−2)^x": positiveBase, "16·2^x": initialOutput },
+        explanation:
+          "The factor over two steps is 64 ÷ 16 = 4. Thus b² = 4 and the positive base is 2. Use 16 = a·2² to get a = 4. Check that 4·2⁴ = 64.",
+      },
+      step: {
+        prompt:
+          "An exponential model with a positive base gives 9 at x = 0 and 81 at x = 2. What is the factor for one input step?",
+        choices: ["9", "3", "36"],
+        answer: "3",
+        explanation:
+          "Two steps give a factor of 81 ÷ 9 = 9. Take the positive square root to get 3. The outputs are 9, 27 and 81.",
+      },
+      retry: {
+        prompt:
+          "An exponential model falls from 40 at x = 1 to 10 at x = 3. What positive factor applies at each unit step?",
+        choices: ["1/2", "1/4", "2"],
+        answer: "1/2",
+        explanation:
+          "The output ratio is 10 ÷ 40 = 1/4 for two steps. The positive square root is 1/2. The outputs are 40, 20 and 10.",
+      },
+      returnTask: {
+        prompt: "Find the exponential model a·b^x with b > 0 through (2, 4) and (4, 1).",
+        choices: ["4·(1/2)^x", "16·(−1/2)^x", "64·(1/4)^x", "16·(1/2)^x"],
+        answer: "16·(1/2)^x",
+        choiceChecks: {
+          "4·(1/2)^x": "What output does this rule give when you substitute 2 for x?",
+          "16·(−1/2)^x": "Which square root of 1/4 is a positive base?",
+          "64·(1/4)^x": "Does the output shrink by a factor of 1/4 in one step or two steps?",
+        },
+        choicePractice: { "4·(1/2)^x": initialOutput, "16·(−1/2)^x": positiveBase },
+        explanation:
+          "Two steps give b² = 1/4. Take b = 1/2 because b is positive. Solve 4 = a·(1/2)² to get a = 16. At x = 4 the model gives 16·(1/2)⁴ = 1.",
+      },
+      confirmation: {
+        prompt:
+          "A culture has mass 15 mg at hour 1 and 405 mg at hour 4. Which exponential model gives its mass in milligrams at hour x? Use a positive base.",
+        choices: ["15·3^x", "5·27^x", "5·3^x"],
+        answer: "5·3^x",
+        explanation:
+          "The ratio 405 ÷ 15 = 27 spans three hours. The hourly factor is the positive cube root of 27, which is 3. The initial mass is 15 ÷ 3 = 5 mg. Check that 5·3⁴ = 405.",
       },
     },
   ],
