@@ -4,7 +4,7 @@ import questions from "../../curriculum/questions.json";
 import reviews from "../../curriculum/checkpoint-review.json";
 import { lessonChecks } from "../../lib/lesson-checks";
 
-it("places 23 checks and keeps the algebraic methods in Lesson 9.5", () => {
+it("places 26 checks and keeps the algebraic methods in Lesson 9.5", () => {
   expect(
     Object.fromEntries(
       Object.entries(lessonChecks).map(([slug, checks]) => [
@@ -24,6 +24,8 @@ it("places 23 checks and keeps the algebraic methods in Lesson 9.5", () => {
       "Integrated Math 2, Lesson 12.5",
     ],
     "module-12-lesson-9": ["Integrated Math 2, Lesson 12.9"],
+    "module-8-lesson-1": ["Integrated Math 1, Lesson 3.1", "Integrated Math 1, Lesson 6.1"],
+    "module-8-lesson-2": ["Integrated Math 2, Lesson 8.1"],
     "module-8-lesson-3": ["Integrated Math 1, Lesson 3.5"],
     "module-9-lesson-1": ["Integrated Math 1, Lesson 6.1"],
     "module-9-lesson-4": ["Integrated Math 1, Lesson 7.1"],
@@ -45,7 +47,7 @@ it("places 23 checks and keeps the algebraic methods in Lesson 9.5", () => {
 
 it("gives a fresh earlier check and a new target without repeating a checkpoint or review", () => {
   const checks = new Set(Object.values(lessonChecks).flat());
-  expect(checks.size).toBe(23);
+  expect(checks.size).toBe(26);
   const prompts = new Set([
     ...Object.values(questions).map((question) => question.prompt),
     ...Object.values(reviews).flatMap((review) => [review.step.prompt, review.retry.prompt]),
@@ -70,6 +72,31 @@ function answers(slug: string, index = 0) {
   const { entry, step, retry, returnTask } = lessonChecks[slug][index];
   return [entry.answer, step.answer, retry.answer, returnTask.answer];
 }
+
+it("keeps a finite range separate from an interval and lists repeated outputs once", () => {
+  expect(answers("module-8-lesson-1")).toEqual(["{−3, 5}", "{−1, 7}", "{2, 6}", "{−2, 4}"]);
+  expect(confirmation("8.1")).toBe("−6 ≤ y ≤ 2");
+});
+
+it("checks the radicand restriction separately from the square root range", () => {
+  expect(answers("module-8-lesson-1", 1)).toEqual([
+    "x ≥ −6 and y ≥ 0",
+    "x ≥ −8",
+    "x ≥ 9",
+    "x ≥ 4 and y ≥ 1",
+  ]);
+  expect(confirmation("8.1", 1)).toBe("x ≥ −3 and y ≥ −2");
+});
+
+it("distinguishes whole purchases from continuous time and checks the remaining balance", () => {
+  expect(answers("module-8-lesson-2")).toEqual([
+    "{0, 1, 2, 3} and {0, 5, 10, 15}",
+    "0, 1, 2 or 3",
+    "Whole numbers from 0 to 5",
+    "{0, 1, 2} and {2, 6, 10}",
+  ]);
+  expect(confirmation("8.2")).toBe("0 ≤ t ≤ 6 and 0 ≤ V ≤ 18");
+});
 
 it("checks interior turns separately from the extrema at included endpoints", () => {
   expect(answers("module-8-lesson-3")).toEqual(["6 and 9", "3", "5", "−5 and −9"]);
@@ -213,7 +240,7 @@ it("gives each incorrect entry and return choice its own mathematical check", ()
       }
     }
   }
-  expect(prompts.size).toBe(130);
+  expect(prompts.size).toBe(142);
 });
 
 it("distinguishes an endpoint, a reversed condition and a missing square root", () => {
@@ -255,6 +282,17 @@ it("checks the missed operation without repeating a correct part of the answer",
       `${23 - 4} m`,
     ],
     ["module-7-lesson-7", 0, ["1/5"], ["3/7"], "numerator", String(15 - 8), String(20 - 11)],
+    ["module-8-lesson-1", 0, ["−3 ≤ y ≤ 5"], ["−2 ≤ y ≤ 4"], "8.1", "No", "Yes"],
+    ["module-8-lesson-1", 1, ["x ≥ −6 and y ≤ 0"], ["x ≥ 4 and y ≤ 1"], "8.1", "0", "3"],
+    [
+      "module-8-lesson-2",
+      0,
+      ["{0, 1, 2, 3} and {0, 1, 2, 3}"],
+      ["{0, 1, 2} and {0, 4, 8}"],
+      "3.2",
+      "8",
+      "5",
+    ],
     [
       "module-9-lesson-1",
       0,

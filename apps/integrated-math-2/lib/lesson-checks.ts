@@ -170,7 +170,224 @@ const substitution: LessonCheck = {
   },
 };
 
+const isolatedPoints = {
+  earlierLesson: "Integrated Math 2, Lesson 8.1",
+  step: {
+    prompt: "A graph has only the points (1, 3) and (4, 9). Is 6 in the range?",
+    choices: ["Yes", "No", "There is too little information."],
+    answer: "No",
+    explanation: "The only outputs are 3 and 9. No point has height 6.",
+  },
+  retry: {
+    prompt: "A graph is the entire line segment from (2, −4) to (7, 6). Is 1 in the range?",
+    choices: ["Yes", "No", "Only if 1 is also in the domain."],
+    answer: "Yes",
+    explanation: "The segment includes every height from −4 to 6. It crosses y = 1.",
+  },
+};
+
+const rootOutput = {
+  earlierLesson: "Integrated Math 2, Lesson 8.1",
+  step: {
+    prompt: "What is the least possible value of √u for real u ≥ 0?",
+    choices: ["−1", "0", "1"],
+    answer: "0",
+    explanation: "The square root is nonnegative. It equals zero when u = 0.",
+  },
+  retry: {
+    prompt: "What is the least value of √v + 3 for v ≥ 0?",
+    choices: ["3", "0", "−3"],
+    answer: "3",
+    explanation: "At v = 0 the output is 0 + 3. Every positive v gives a larger output.",
+  },
+};
+
+const remainingBalance = {
+  earlierLesson: "Integrated Math 1, Lesson 3.2",
+  step: {
+    prompt: "A lunch account has B(n) = 14 − 3n dollars after n lunches. Find B(2).",
+    choices: ["2", "6", "8"],
+    answer: "8",
+    explanation: "The two lunches cost 6 dollars. Subtract 6 from 14 to find the balance.",
+  },
+  retry: {
+    prompt: "A card has C(r) = 17 − 4r dollars after r rides. Find C(3).",
+    choices: ["12", "5", "3"],
+    answer: "5",
+    explanation: "The input is 3 rides. The output is 17 − 4 × 3 = 5 dollars.",
+  },
+};
+
 export const lessonChecks: Record<string, LessonCheck[]> = {
+  "module-8-lesson-1": [
+    {
+      title: "Find the range of a table or graph",
+      earlierLesson: "Integrated Math 1, Lesson 3.1",
+      entry: {
+        prompt:
+          "A table lists all the pairs of a function. The pairs are (−4, 5), (0, −3) and (7, 5). What is the range?",
+        choices: ["{−4, 0, 7}", "{−3, 5}", "−3 ≤ y ≤ 5"],
+        answer: "{−3, 5}",
+        choicePractice: { "−3 ≤ y ≤ 5": isolatedPoints },
+        choiceChecks: {
+          "{−4, 0, 7}": "Which coordinate gives the output of each pair?",
+          "−3 ≤ y ≤ 5": "Does any row give an output of 1?",
+        },
+        explanation: "The outputs are 5, −3 and 5. List 5 once. No other outputs occur.",
+      },
+      step: {
+        prompt: "A relation consists of (3, 7), (6, −1) and (8, 7). Which set lists its outputs?",
+        choices: ["{−1, 7}", "{3, 6, 8}", "{−1, 3, 6, 7, 8}"],
+        answer: "{−1, 7}",
+        explanation:
+          "Read the second coordinate of each pair. The two different outputs are 7 and −1.",
+      },
+      retry: {
+        prompt:
+          "A mapping has only these arrows. They are −5 → 2, 0 → 2 and 3 → 6. What is the range?",
+        choices: ["{−5, 0, 3}", "{2}", "{2, 6}"],
+        answer: "{2, 6}",
+        explanation: "The arrows end at 2 and 6. Two arrows end at 2, so list it only once.",
+      },
+      returnTask: {
+        prompt:
+          "A graph consists of three isolated points at (−1, −2), (3, 4) and (5, −2). What is the range?",
+        choices: ["−2 ≤ y ≤ 4", "{−1, 3, 5}", "{−2, 4}"],
+        answer: "{−2, 4}",
+        choicePractice: { "−2 ≤ y ≤ 4": isolatedPoints },
+        choiceChecks: {
+          "−2 ≤ y ≤ 4": "Is there a point at every height between the two levels?",
+          "{−1, 3, 5}": "Read the height of each point. Which points have the same height?",
+        },
+        explanation: "The three points have only two heights, −2 and 4. No segment connects them.",
+      },
+      confirmation: {
+        prompt:
+          "A graph is the line segment from (−3, 2) to (8, −6). Both endpoints are included. What is the range?",
+        choices: ["{−6, 2}", "−6 ≤ y ≤ 2", "−3 ≤ x ≤ 8"],
+        answer: "−6 ≤ y ≤ 2",
+        explanation: "The segment contains every height from −6 to 2, including both endpoints.",
+      },
+    },
+    {
+      title: "Find the domain and range of a square root function",
+      earlierLesson: "Integrated Math 1, Lesson 6.1",
+      entry: {
+        prompt: "What are the real domain and range of y = √(x + 6)?",
+        choices: ["x ≥ 6 and y ≥ 0", "x ≥ −6 and y ≤ 0", "x ≥ −6 and y ≥ 0"],
+        answer: "x ≥ −6 and y ≥ 0",
+        choicePractice: { "x ≥ −6 and y ≤ 0": rootOutput },
+        choiceChecks: {
+          "x ≥ 6 and y ≥ 0": "Which input makes x + 6 equal to zero?",
+          "x ≥ −6 and y ≤ 0": "Try x = 3. What sign does the square root of 9 have?",
+        },
+        explanation:
+          "Solve x + 6 ≥ 0 to get x ≥ −6. At x = −6 the root is zero. It takes every nonnegative value.",
+      },
+      step: {
+        prompt: "Solve x + 8 ≥ 0.",
+        choices: ["x ≥ 8", "x ≥ −8", "x < −8"],
+        answer: "x ≥ −8",
+        explanation: "Subtract 8 from both sides. The sign stays the same. Equality is allowed.",
+      },
+      retry: {
+        prompt: "Which inputs make x − 9 nonnegative?",
+        choices: ["x ≥ 9", "x > 9", "x ≥ −9"],
+        answer: "x ≥ 9",
+        explanation: "Add 9 to both sides of x − 9 ≥ 0. Include 9 because it gives zero.",
+      },
+      returnTask: {
+        prompt: "What are the real domain and range of y = √(x − 4) + 1?",
+        choices: ["x ≥ 4 and y ≥ 1", "x ≥ −4 and y ≥ 1", "x ≥ 4 and y ≤ 1"],
+        answer: "x ≥ 4 and y ≥ 1",
+        choicePractice: { "x ≥ 4 and y ≤ 1": rootOutput },
+        choiceChecks: {
+          "x ≥ −4 and y ≥ 1": "At x = −4, can you take the real square root of x − 4?",
+          "x ≥ 4 and y ≤ 1": "Compare the outputs at x = 4 and x = 8. Which is larger?",
+        },
+        explanation:
+          "The condition x − 4 ≥ 0 gives x ≥ 4. The root takes every value from zero up. Adding 1 gives y ≥ 1.",
+      },
+      confirmation: {
+        prompt: "Find the real domain and range of y = √(x + 3) − 2.",
+        choices: ["x ≥ −3 and y ≤ −2", "x ≥ −3 and y ≥ −2", "x ≥ 3 and y ≥ −2"],
+        answer: "x ≥ −3 and y ≥ −2",
+        explanation:
+          "The root requires x + 3 ≥ 0. The least output is −2 at x = −3. All larger outputs occur.",
+      },
+    },
+  ],
+  "module-8-lesson-2": [
+    {
+      title: "Use the context to restrict the domain and range",
+      earlierLesson: "Integrated Math 2, Lesson 8.1",
+      entry: {
+        prompt:
+          "A lunch card starts with 15 dollars. Each lunch costs 5 dollars. The balance B(n) = 15 − 5n cannot be negative. Include zero purchases. What are the domain of lunch counts and the range of balances, in that order?",
+        choices: [
+          "0 ≤ n ≤ 3 and 0 ≤ B ≤ 15 for all real values",
+          "{0, 1, 2, 3} and {0, 5, 10, 15}",
+          "{0, 1, 2, 3} and {0, 1, 2, 3}",
+        ],
+        answer: "{0, 1, 2, 3} and {0, 5, 10, 15}",
+        choicePractice: { "{0, 1, 2, 3} and {0, 1, 2, 3}": remainingBalance },
+        choiceChecks: {
+          "0 ≤ n ≤ 3 and 0 ≤ B ≤ 15 for all real values": "Can the number of lunches be 1.5?",
+          "{0, 1, 2, 3} and {0, 1, 2, 3}": "Which unit describes the balance after one lunch?",
+        },
+        explanation:
+          "The card pays for at most 3 whole lunches. At counts 0, 1, 2 and 3, the balances are 15, 10, 5 and 0 dollars.",
+      },
+      step: {
+        prompt:
+          "A group can buy up to 3 whole tickets. It can buy none. Which counts are possible?",
+        choices: ["Any real number from 0 to 3", "1, 2 or 3", "0, 1, 2 or 3"],
+        answer: "0, 1, 2 or 3",
+        explanation: "Zero tickets are allowed. A count of tickets cannot include a fraction.",
+      },
+      retry: {
+        prompt: "A box holds 5 books. It can be empty. Which numbers of books can it contain?",
+        choices: [
+          "Whole numbers from 0 to 5",
+          "All real numbers from 0 to 5",
+          "Whole numbers from 1 to 5",
+        ],
+        answer: "Whole numbers from 0 to 5",
+        explanation:
+          "An empty box contains zero books. Add one whole book at a time until the box holds 5.",
+      },
+      returnTask: {
+        prompt:
+          "A bus card starts with 10 dollars. Each ride costs 4 dollars. The balance B(r) = 10 − 4r cannot be negative. Include zero rides. What are the domain of ride counts and the range of balances, in that order?",
+        choices: [
+          "{0, 1, 2} and {0, 4, 8}",
+          "0 ≤ r ≤ 2.5 and 0 ≤ B ≤ 10 for all real values",
+          "{0, 1, 2} and {2, 6, 10}",
+        ],
+        answer: "{0, 1, 2} and {2, 6, 10}",
+        choicePractice: { "{0, 1, 2} and {0, 4, 8}": remainingBalance },
+        choiceChecks: {
+          "{0, 1, 2} and {0, 4, 8}": "Do those outputs give the amount spent or the amount left?",
+          "0 ≤ r ≤ 2.5 and 0 ≤ B ≤ 10 for all real values":
+            "How many complete rides can the card pay for?",
+        },
+        explanation:
+          "Only 0, 1 and 2 rides are possible. The balances are 10, 6 and 2 dollars. A third ride would cost more than 2 dollars.",
+      },
+      confirmation: {
+        prompt:
+          "A tank drains continuously from 18 liters to empty at 3 liters per minute. Include the start and finish. What are the domain of time t in minutes and the range of volume V in liters?",
+        choices: [
+          "0 ≤ t ≤ 6 and 0 ≤ V ≤ 18",
+          "Whole minutes from 0 to 6 and only multiples of 3 from 0 to 18 liters",
+          "0 ≤ t ≤ 18 and 0 ≤ V ≤ 6",
+        ],
+        answer: "0 ≤ t ≤ 6 and 0 ≤ V ≤ 18",
+        explanation:
+          "The tank empties in 18 ÷ 3 = 6 minutes. Time varies continuously. The volume takes every value from 18 liters down to zero.",
+      },
+    },
+  ],
   "module-8-lesson-3": [
     {
       title: "Compare local and absolute extrema",
