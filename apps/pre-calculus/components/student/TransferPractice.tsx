@@ -3,7 +3,7 @@
 import { LessonCheckPanel } from "@math-platform/lesson-renderer/components";
 import { recoveryChecks } from "@/lib/practice/transfer-recovery";
 import { numericAnswer } from "@math-platform/practice-core";
-import { useState, useEffect, useRef, type FormEvent } from "react";
+import { type ReactNode, useState, useEffect, useRef, type FormEvent } from "react";
 import type { TransferResult, TransferTask } from "@/lib/practice/transfer-question";
 
 function Graph({ points }: { points: [number, number][] }) {
@@ -60,7 +60,7 @@ function Graph({ points }: { points: [number, number][] }) {
   );
 }
 
-export function TransferPractice({ task }: { task: TransferTask }) {
+export function TransferPractice({ task, children }: { task: TransferTask; children?: ReactNode }) {
   const [saving, setSaving] = useState(false);
   const [result, setResult] = useState<TransferResult | null>(null);
   const [error, setError] = useState("");
@@ -151,6 +151,7 @@ export function TransferPractice({ task }: { task: TransferTask }) {
       </h2>
       {task.attempt > 12 && <p>This question repeats an earlier question. Use it for review.</p>}
       <p>{task.prompt}</p>
+      {children}
       {task.points && <Graph points={task.points} />}
       {task.parts.some((p) => !p.choices) && <p>Enter exact numbers or fractions. Omit units.</p>}
       <form className="space-y-5" onSubmit={submit}>

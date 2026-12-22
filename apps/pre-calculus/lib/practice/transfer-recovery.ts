@@ -6,6 +6,9 @@ import { rationalRecovery } from "./rational-recovery";
 import { transformationsRecovery } from "./transformations-recovery";
 import { selectionRecovery } from "./selection-recovery";
 import { modelingRecovery } from "./modeling-recovery";
+import { graphsRecovery } from "./graphs-recovery";
+import { zerosRecovery } from "./zeros-recovery";
+import { tailsRecovery } from "./tails-recovery";
 import { representationsRecovery } from "./representations-recovery";
 import { polynomialsRecovery } from "./polynomials-recovery";
 
@@ -22,6 +25,9 @@ export function recoveryChecks(row: number, missed: string[]) {
       transformationsRecovery(row, part) ??
       selectionRecovery(row, part) ??
       modelingRecovery(row, part) ??
+      graphsRecovery(row, part) ??
+      zerosRecovery(row, part) ??
+      tailsRecovery(row, part) ??
       tangentRecovery(row, part);
     if (check && !checks.some((c) => c.title === check.title)) {
       const { title, earlierLesson, step, retry, returnTask } = check;

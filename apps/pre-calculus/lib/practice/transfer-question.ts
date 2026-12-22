@@ -1,6 +1,7 @@
 export type TransferQuestion = {
   prompt: string;
   points?: [number, number][];
+  curve?: { coefficients: number[]; min: number; max: number; tails: boolean };
   parts: {
     id: string;
     label: string;
@@ -17,7 +18,7 @@ export type TransferResult = {
   feedback: string;
   attempt: number;
 };
-export type TransferTask = Pick<TransferQuestion, "prompt" | "points"> & {
+export type TransferTask = Pick<TransferQuestion, "prompt" | "points" | "curve"> & {
   parts: Pick<TransferQuestion["parts"][number], "id" | "label" | "choices">[];
   row: number;
   nodeId: string;
@@ -27,7 +28,7 @@ export type TransferTask = Pick<TransferQuestion, "prompt" | "points"> & {
   last: TransferResult | null;
 };
 
-export type TransferReview = {
+export type TransferReview = Pick<TransferQuestion, "curve"> & {
   row: number;
   missed: string[];
   title: string;

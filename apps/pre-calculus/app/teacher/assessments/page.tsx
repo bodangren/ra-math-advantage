@@ -8,6 +8,9 @@ import rational from "@/curriculum/skill-checks/rational.json";
 import transformations from "@/curriculum/skill-checks/transformations.json";
 import selection from "@/curriculum/skill-checks/selection.json";
 import modeling from "@/curriculum/skill-checks/modeling.json";
+import graphs from "@/curriculum/skill-checks/graphs.json";
+import zeros from "@/curriculum/skill-checks/zeros.json";
+import tails from "@/curriculum/skill-checks/tails.json";
 import {
   renderStandardCheck,
   renderAssessmentForms,
@@ -29,6 +32,9 @@ const checks = Object.entries({
   ...transformations,
   ...selection,
   ...modeling,
+  ...graphs,
+  ...zeros,
+  ...tails,
 }).sort(
   ([, a], [, b]) => a.lesson.localeCompare(b.lesson, "en", { numeric: true }) || a.row - b.row,
 );

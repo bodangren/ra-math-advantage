@@ -1,3 +1,4 @@
+import { PolynomialGraph } from "./PolynomialGraph";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { AssessmentParams } from "./AssessmentForms";
@@ -8,6 +9,7 @@ type Question = {
   solution: string;
   graph?: { xLabel: string; yLabel: string } & (
     | { points: number[][] }
+    | { coefficients: number[]; min: number; max: number; tails: boolean }
     | { centerX: number; centerY: number; scale: number }
     | { start: number; quarter: number; midline: number; offset: number }
   );
@@ -33,6 +35,7 @@ const stages = {
 const root = "/teacher/assessments";
 const path = (code: string) => root + "?standard=" + code;
 function QuestionGraph({ graph }: { graph: NonNullable<Question["graph"]> }) {
+  if ("coefficients" in graph) return <PolynomialGraph graph={graph} />;
   const { xLabel, yLabel } = graph;
   const series = "points" in graph;
   const ticks = series ? [0, 1, 2, 3, 4, 5, 6] : [0, 1, 2, 3, 4];

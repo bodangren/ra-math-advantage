@@ -9,6 +9,9 @@ import { rationalTransfer } from "../lib/practice/rational-transfer";
 import { transformationsTransfer } from "../lib/practice/transformations-transfer";
 import { selectionTransfer } from "../lib/practice/selection-transfer";
 import { modelingTransfer } from "../lib/practice/modeling-transfer";
+import { graphsTransfer } from "../lib/practice/graphs-transfer";
+import { zerosTransfer } from "../lib/practice/zeros-transfer";
+import { tailsTransfer } from "../lib/practice/tails-transfer";
 import { representationsTransfer } from "../lib/practice/representations-transfer";
 import { ratesTransfer } from "../lib/practice/rates-transfer";
 import type {
@@ -24,6 +27,9 @@ import rational from "../curriculum/skill-checks/rational.json";
 import transformations from "../curriculum/skill-checks/transformations.json";
 import selection from "../curriculum/skill-checks/selection.json";
 import modeling from "../curriculum/skill-checks/modeling.json";
+import graphs from "../curriculum/skill-checks/graphs.json";
+import zeros from "../curriculum/skill-checks/zeros.json";
+import tails from "../curriculum/skill-checks/tails.json";
 
 // Reuse the written checks' exact node and lesson. No teacher content leaves the server.
 const skills = Object.entries({
@@ -35,6 +41,9 @@ const skills = Object.entries({
   ...transformations,
   ...selection,
   ...modeling,
+  ...graphs,
+  ...zeros,
+  ...tails,
 }).map(([nodeId, { row, title, lesson }]) => ({
   nodeId,
   row,
@@ -111,6 +120,9 @@ export function transferTask(row: number, attempt: number) {
     transformationsTransfer(row, seed) ??
     selectionTransfer(row, seed) ??
     modelingTransfer(row, seed) ??
+    graphsTransfer(row, seed) ??
+    zerosTransfer(row, seed) ??
+    tailsTransfer(row, seed) ??
     tangentTransfer(row, seed);
   if (!task) throw new Error("Unknown transfer question");
   return task;
@@ -179,6 +191,7 @@ export function transferReview(
   return {
     title: skill.title,
     row: skill.row,
+    ...(question.curve ? { curve: question.curve } : {}),
     missed: missedParts(saved),
     attempt,
     prompt:
@@ -195,12 +208,13 @@ export function transferReview(
 }
 
 export function studentTask({ skill, attempt, last }: State): TransferTask {
-  const { prompt, points, parts } = transferTask(skill.row, attempt);
+  const { prompt, points, curve, parts } = transferTask(skill.row, attempt);
   return {
     ...skill,
     attempt,
     prompt,
     ...(points ? { points } : {}),
+    ...(curve ? { curve } : {}),
     parts: parts.map(({ id, label, choices }) => ({ id, label, ...(choices ? { choices } : {}) })),
     last: last ? result(last) : null,
   };

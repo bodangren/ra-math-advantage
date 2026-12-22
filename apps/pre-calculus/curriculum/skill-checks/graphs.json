@@ -1,0 +1,82 @@
+{
+  "math.us-hs.skill.sketch-graphs-of-real-world-functions-from-verbal-descriptio": {
+    "title": "Draw a graph from a changing quantity",
+    "lesson": "Topic 1.1",
+    "row": 42,
+    "criteria": "Inspect the drawing. Check the axes, units, scale, endpoints and changes of direction. Ask the student to justify each segment. A list of values alone cannot demonstrate construction.",
+    "check": "A machine starts at 5 °C and warms by 2 °C per minute for 3 minutes. Ask for the segment endpoints. They are (0, 5) and (3, 11).",
+    "help": "Review Integrated Math 1 Lesson 3.6. Use time as the input. Find the new output after each stage. Carry the last point to the next stage.",
+    "entry": {
+      "prompt": "A lift starts 6 m below ground. It rises 2 m per second for 5 seconds, waits for 3 seconds and descends 4 m per second for 2 seconds. Draw its signed height against elapsed time. Label the axes, both crossings of ground level and the time at maximum height.",
+      "solution": "Plot seconds horizontally and meters vertically. Join (0, −6), (5, 4), (8, 4) and (10, −4) in order with straight segments. The lift passes ground at 3 and 9 seconds. Its maximum height is 4 m throughout [5, 8]."
+    },
+    "return": {
+      "prompt": "A freezer starts at 8 °C and cools by 3 °C per minute for 4 minutes. It then warms by 3 °C per minute for 4 minutes. Draw the temperature graph. Label the intercepts and the minimum. Identify any vertical line of symmetry.",
+      "solution": "Use minutes horizontally and degrees Celsius vertically. Join (0, 8), (4, −4) and (8, 8) with straight segments. The vertical intercept is 8. The two zeros are 8/3 and 16/3 minutes. The minimum is −4 °C at minute 4. The line t = 4 reflects one segment onto the other."
+    },
+    "confirmation": {
+      "prompt": "A runner starts 15 m east of a marker. She runs west at 3 m per second for 8 seconds. She then runs east at 1 m per second for 9 seconds. Draw her signed position from the start to the finish. Use positive values for east. Mark the minimum, all zeros and the intervals of increase and decrease. Is the graph symmetric about the turn?",
+      "solution": "Use time in seconds and position in meters. Join (0, 15), (8, −9) and (17, 0) with straight segments. The graph decreases on [0, 8] and increases on [8, 17]. The zeros are 5 and 17. The minimum is −9 m at 8 seconds. The endpoints have different heights, so reflection about t = 8 fails."
+    }
+  },
+  "math.us-hs.skill.determine-rate-of-change-sign-from-graphs": {
+    "title": "Read the sign of the rate from a graph",
+    "lesson": "Topic 1.1",
+    "row": 853,
+    "criteria": "Check the sign inside each segment. Require the direction from left to right. Keep the height of the graph separate from the sign of its slope.",
+    "check": "Ask whether the rate from (0, −7) to (4, −3) is positive. The rise is 4 over a positive run, so it is positive.",
+    "help": "Review Integrated Math 1 Lesson 4.2. Compare the right endpoint height with the left endpoint height. The run is positive.",
+    "entry": {
+      "prompt": "Join (−4, −9), (−1, −3), (2, −3) and (6, −7) with straight segments. State the sign of the rate inside each segment. Explain how the rate can be positive when every height is negative.",
+      "solution": "The rates are positive on (−4, −1), zero on (−1, 2) and negative on (2, 6). The first segment rises by 6. Its position below the axis does not change that rise."
+    },
+    "return": {
+      "prompt": "Sketch straight segments joining (−3, 5), (0, 2), (1, 7) and (5, 7). For each open segment, state the rate sign. Then move the graph down 10 units. Explain which signs change.",
+      "solution": "The graph falls, rises and then stays level. The rates are negative on (−3, 0), positive on (0, 1) and zero on (1, 5). All heights become negative. Subtracting 10 from each height leaves every slope unchanged."
+    },
+    "confirmation": {
+      "prompt": "Draw the graph formed by straight segments from (0, 3) to (3, −3), then (5, −3) and finally (9, 5). Mark each zero. State the rate sign within each segment. Does the rate sign change at a zero?",
+      "solution": "The graph crosses the axis at 1.5 and 6.5. The rate is negative on (0, 3), zero on (3, 5) and positive on (5, 9). Each zero lies inside a straight segment with constant slope. Neither crossing changes the rate sign."
+    }
+  },
+  "math.us-hs.skill.identify-rate-change-and-concavity-on-intervals": {
+    "title": "Distinguish the direction of change from concavity",
+    "lesson": "Topic 1.1",
+    "row": 854,
+    "criteria": "Ask for signed changes over equal steps and the corresponding bend. Check whether the student uses the given model before making a claim between samples.",
+    "check": "A descending graph has slopes −9, −6 and −3 at three points. Ask how these signed slopes change. They increase.",
+    "help": "Review slopes in Integrated Math 1 Lesson 4.2. Draw the direction of each slope. Compare signed values before naming the bend.",
+    "entry": {
+      "prompt": "Sketch the portion of a parabola through (0, 12), (1, 5), (2, 0) and (3, −3). Compare the signed output changes on the three unit intervals. State whether the graph rises or falls and whether it is concave up or down.",
+      "solution": "The changes are −7, −5 and −3. They increase while remaining negative. The curve y = x² − 8x + 12 falls throughout [0, 3] but bends upward. Draw a decreasing curve that becomes less steep."
+    },
+    "return": {
+      "prompt": "On [1, 4], sketch the parabola through (1, −12), (2, −6), (3, −2) and (4, 0). Compare consecutive changes. A student says a rising graph must be concave up. Use this example to evaluate that claim.",
+      "solution": "The increases are 6, 4 and 2. The parabola y = −x² + 9x − 20 rises on this interval, but the slopes decrease. Draw it concave down. This example disproves the claim."
+    },
+    "confirmation": {
+      "prompt": "A parabola passes through (−2, 5), (−1, 2), (0, 1), (1, 2) and (2, 5). Sketch the curve on [−2, 2]. Mark where its direction changes. Does the concavity change there? Explain why the points alone would be insufficient without the model.",
+      "solution": "The changes are −3, −1, 1 and 3. Draw y = x² + 1. It falls to (0, 1) and then rises. The signed slopes increase throughout, so the curve remains concave up. Other curves through the samples could bend differently between them."
+    }
+  },
+  "math.us-hs.skill.identify-function-sign-on-intervals-from-graphs": {
+    "title": "Identify intervals of positive and negative function values",
+    "lesson": "Topic 1.1",
+    "row": 855,
+    "criteria": "Require all zeros and all intervals. Check whether each domain endpoint belongs to the requested set. A point on the horizontal axis belongs to neither strict sign.",
+    "check": "Ask for the sign of the output at (−3, 2). The height 2 is positive even though the input is negative.",
+    "help": "Review Integrated Math 1 Lesson 3.4. Mark the zeros on the input axis. Check a height in each region and each endpoint.",
+    "entry": {
+      "prompt": "Draw the graph that joins (−5, 3), (1, −3) and (5, 3) with straight segments. Use the closed domain [−5, 5]. Give all zeros and the sets where the function is positive and negative.",
+      "solution": "Each segment crosses halfway between the endpoint inputs. The zeros are −2 and 3. The function is positive on [−5, −2) ∪ (3, 5] and negative on (−2, 3). Both domain endpoints are above the axis."
+    },
+    "return": {
+      "prompt": "Connect (−6, −4), (−2, 0), (1, 0), (3, 6) and (7, −6) by straight segments. Use the full closed domain. Give all inputs where the output is zero, positive or negative. Explain the role of the horizontal segment.",
+      "solution": "Every input in [−2, 1] gives zero. The final segment adds the zero at 5. The function is positive on (1, 5) and negative on [−6, −2) ∪ (5, 7]. The flat segment lies on the axis, so it has neither strict sign."
+    },
+    "confirmation": {
+      "prompt": "Draw the segments joining (−4, 0), (−2, 4), (0, 0), (2, 2) and (6, −2). Include both domain endpoints. Find all zeros and sign intervals. Identify a zero inside the domain where the sign does not change.",
+      "solution": "The zeros are −4, 0 and 4. The graph touches the axis at 0 and remains positive on both sides. The positive set is (−4, 0) ∪ (0, 4). The negative set is (4, 6]. Include 6 because the output there is −2."
+    }
+  }
+}

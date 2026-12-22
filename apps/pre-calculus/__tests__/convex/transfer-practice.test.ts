@@ -1,3 +1,6 @@
+import graphs from "@/curriculum/skill-checks/graphs.json";
+import zeros from "@/curriculum/skill-checks/zeros.json";
+import tails from "@/curriculum/skill-checks/tails.json";
 import { expect, it } from "vitest";
 import { practiceSubmissionEnvelopeSchema } from "@math-platform/practice-core";
 import { seedTransferPractice } from "@/convex/seed";
@@ -50,7 +53,7 @@ function setup() {
 it("provisions a separate family per exact dashboard skill and grades all forms on the server", async () => {
   const { rows, seed, run, read, submit, history } = setup();
   expect(await read(856)).toBeNull();
-  expect(await seed()).toBe(36);
+  expect(await seed()).toBe(48);
   expect(await seed()).toBe(0);
   const ids = new Set<string>();
   const covered = new Set<string>();
@@ -63,13 +66,15 @@ it("provisions a separate family per exact dashboard skill and grades all forms 
         const task = await read(row);
         expect(task).toMatchObject({ title, row, topic: "1." + topic, attempt });
         const q = transferTask(row, attempt);
+        expect(task.curve).toEqual(q.curve);
+        if (row === 873 || row === 854) expect(task.curve?.tails).toBe(row === 873);
         expect(q.parts.length).toBeGreaterThanOrEqual(2);
         expect(task.parts).toEqual(
           q.parts.map(({ id, label, choices }) => ({ id, label, ...(choices ? { choices } : {}) })),
         );
         expect(new Set(q.parts.map((p) => p.id)).size).toBe(q.parts.length);
         sets.add(JSON.stringify(q.parts.map((p) => p.answer)));
-        prompts.add(JSON.stringify([q.prompt, q.points]));
+        prompts.add(JSON.stringify([q.prompt, q.points, q.curve]));
         const answers = Object.fromEntries(q.parts.map((p) => [p.id, String(p.answer)]));
         const result = await submit(row, attempt, answers);
         expect(result.missed).toEqual([]);
@@ -94,9 +99,11 @@ it("provisions a separate family per exact dashboard skill and grades all forms 
       expect(transferTask(row, 13)).toEqual(transferTask(row, 1));
     }
   }
-  expect(covered).toEqual(new Set(nodes));
-  expect(ids.size).toBe(18);
-  expect(rows.activity_submissions).toHaveLength(216);
+  expect(covered).toEqual(
+    new Set([...nodes, ...Object.keys(graphs), ...Object.keys(zeros), ...Object.keys(tails)]),
+  );
+  expect(ids.size).toBe(30);
+  expect(rows.activity_submissions).toHaveLength(360);
   const expected = rows.activity_submissions!.map((s) => {
     const activity = rows.activities!.find((a) => a._id === s.activityId)!;
     return {
@@ -111,13 +118,13 @@ it("provisions a separate family per exact dashboard skill and grades all forms 
   });
   const actual = [];
   let cursor: string | null = null;
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 8; i++) {
     const result = await history(cursor, 50);
     expect(result).toMatchObject({
       name: "student",
       username: "student",
       invalid: 0,
-      isDone: i === 4,
+      isDone: i === 7,
     });
     actual.push(...result.page);
     cursor = result.continueCursor;
@@ -282,6 +289,18 @@ it("uses each stored wrong answer for the same step on save, replay, reload and 
     760,
     874,
     919,
+    42,
+    853,
+    854,
+    855,
+    753,
+    776,
+    869,
+    871,
+    873,
+    875,
+    876,
+    877,
     ...laterTopics.flatMap(([, ids]) => ids),
   ]) {
     const { seed, rows, submit, run, read } = setup();
@@ -307,12 +326,13 @@ it("uses each stored wrong answer for the same step on save, replay, reload and 
     expect(data.students[0].submissions).toHaveLength(parts.length);
     for (const { transferReview } of data.students[0].submissions) {
       expect(transferReview.row).toBe(row);
+      expect(transferReview.curve).toEqual(transferTask(row, transferReview.attempt).curve);
       expect(transferReview.missed).toEqual([parts[transferReview.attempt - 1].id]);
     }
     expect(rows.learning_evidence).toEqual([]);
     expect(rows.srs_cards).toEqual([]);
   }
-  expect(count).toBe(147);
+  expect(count).toBe(197);
 });
 
 it("clears earlier help after success without changing the original multi-part review", async () => {

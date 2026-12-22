@@ -218,3 +218,58 @@ it("opens the scored check in Topic 3.8 only with a matching question", async ()
   mocks.query.mockResolvedValue(null);
   await expect(open("3.8")).rejects.toThrow("Lesson not found");
 });
+
+it("opens the two-digit shared graph skill and rejects noncanonical row numbers", async () => {
+  const { default: checkPage } = await import("@/app/student/lessons/[topic]/checks/[row]/page");
+  const open = (row: string, topic = "1.1") =>
+    checkPage({ params: Promise.resolve({ row, topic }) });
+  mocks.auth.mockResolvedValue({ sub: "profiles:entry" });
+  mocks.query.mockReset().mockResolvedValue({
+    row: 42,
+    topic: "1.1",
+    title: "Draw a graph",
+    nodeId: "shared",
+    attempt: 1,
+    parts: [],
+    prompt: "Sketch.",
+    last: null,
+  });
+  for (const row of ["042", "42.0", "-42", "0", "4e2", "42 ", "9007199254740992"])
+    await expect(open(row)).rejects.toThrow("Lesson not found");
+  expect(mocks.query).not.toHaveBeenCalled();
+  render(await open("42"));
+  expect(screen.getByText("Draw a graph")).toBeVisible();
+  expect(mocks.query.mock.calls[0][1]).toEqual({ row: 42, learnerId: "profiles:entry" });
+  await expect(open("42", "1.5")).rejects.toThrow("Lesson not found");
+});
+
+it.each([true, false])(
+  "renders polynomial graphs with the correct endpoints, tails %s",
+  async (tails) => {
+    const { default: checkPage } = await import("@/app/student/lessons/[topic]/checks/[row]/page");
+    mocks.auth.mockResolvedValue({ sub: "profiles:entry" });
+    const topic = tails ? "1.6" : "1.1";
+    const curve = { coefficients: [-1, 0, 1], min: tails ? -2 : 0, max: 2, tails };
+    mocks.query.mockResolvedValue({
+      curve,
+      topic,
+      title: "Read the graph",
+      nodeId: "shared",
+      attempt: 1,
+      parts: [],
+      prompt: "Compare.",
+      last: null,
+    });
+    render(await checkPage({ params: Promise.resolve({ topic, row: tails ? "873" : "854" }) }));
+    const plot = screen.getByRole("img", { name: /polynomial/i });
+    expect(plot).toHaveAccessibleName(/0, −1/);
+    expect(plot.querySelectorAll("polygon")).toHaveLength(tails ? 2 : 0);
+    expect(plot.querySelectorAll("circle")).toHaveLength(tails ? 1 : 3);
+    expect(
+      plot.querySelector("polyline")!.getAttribute("points")!.split(" ").length,
+    ).toBeGreaterThan(64);
+    expect(plot.outerHTML).not.toMatch(/undefined|NaN|Infinity/);
+    expect(plot).toHaveTextContent("0");
+    if (!tails) expect(plot).toHaveTextContent("1");
+  },
+);

@@ -10,6 +10,9 @@ import rational from "@/curriculum/skill-checks/rational.json";
 import transformations from "@/curriculum/skill-checks/transformations.json";
 import selection from "@/curriculum/skill-checks/selection.json";
 import modeling from "@/curriculum/skill-checks/modeling.json";
+import graphs from "@/curriculum/skill-checks/graphs.json";
+import zeros from "@/curriculum/skill-checks/zeros.json";
+import tails from "@/curriculum/skill-checks/tails.json";
 import items from "@/curriculum/assessment-forms.json";
 
 const auth = vi.hoisted(() => vi.fn());
@@ -50,7 +53,7 @@ it.each([
   { skill: [nodes[0], nodes[1]] },
   { skill: nodes[1], standard: "856" },
   { standard: "0856" },
-  { standard: "869" },
+  { standard: "891" },
   { standard: "856", block: "1" },
   { standard: "856", form: "review" },
   { standard: "856", view: "solutions" },
@@ -63,7 +66,7 @@ it("lists each skill once and keeps the questions out of the schedule", async ()
   render(await page());
   const list = within(screen.getByRole("region", { name: "Written skill checks" }));
   const links = list.getAllByRole("link");
-  expect(links).toHaveLength(36);
+  expect(links).toHaveLength(48);
   const topics = links.map((link) => link.textContent?.split(" · ")[0]);
   expect([...new Set(topics)]).toEqual([
     ...Array.from({ length: 14 }, (_, i) => "Topic 1." + (i + 1)),
@@ -90,6 +93,18 @@ it("lists each skill once and keeps the questions out of the schedule", async ()
     821,
     890,
     962,
+    42,
+    853,
+    854,
+    855,
+    753,
+    776,
+    869,
+    871,
+    873,
+    875,
+    876,
+    877,
   ])
     expect(
       list.getByRole("link", { name: new RegExp("Skill row " + row + "\\b") }),
@@ -121,6 +136,9 @@ const tasks = {
   ...transformations,
   ...selection,
   ...modeling,
+  ...graphs,
+  ...zeros,
+  ...tails,
 };
 const stages = ["entry", "return", "confirmation"] as const;
 
@@ -133,6 +151,9 @@ it("covers all dashboard nodes with separate tasks and leaves the test questions
       ...Object.keys(transformations),
       ...Object.keys(selection),
       ...Object.keys(modeling),
+      ...Object.keys(graphs),
+      ...Object.keys(zeros),
+      ...Object.keys(tails),
     ].sort(),
   );
   const prompts = new Set(

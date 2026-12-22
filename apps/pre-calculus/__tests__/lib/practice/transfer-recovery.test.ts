@@ -11,6 +11,9 @@ import rational from "@/curriculum/skill-checks/rational.json";
 import transformations from "@/curriculum/skill-checks/transformations.json";
 import selection from "@/curriculum/skill-checks/selection.json";
 import modeling from "@/curriculum/skill-checks/modeling.json";
+import graphs from "@/curriculum/skill-checks/graphs.json";
+import zeros from "@/curriculum/skill-checks/zeros.json";
+import tails from "@/curriculum/skill-checks/tails.json";
 it("routes all scored parts to a specific earlier step, retry and return with one copy per operation", () => {
   let count = 0;
   const returns = new Set<string>();
@@ -23,6 +26,9 @@ it("routes all scored parts to a specific earlier step, retry and return with on
     ...transformations,
     ...selection,
     ...modeling,
+    ...graphs,
+    ...zeros,
+    ...tails,
   })) {
     for (let seed = 0; seed < 12; seed++) {
       const q = transferTask(row, seed + 1);
@@ -67,8 +73,8 @@ it("routes all scored parts to a specific earlier step, retry and return with on
       expect(recoveryChecks(row, ["unrelated"])).toEqual([]);
     }
   }
-  expect(count).toBe(1764);
-  expect(returns.size).toBe(96);
+  expect(count).toBe(2364);
+  expect(returns.size).toBe(117);
 });
 it("uses separate checks for a missed conjugate, a product, and the total degree", () => {
   expect(recoveryChecks(870, ["imaginary", "constant", "degree"])).toHaveLength(3);
@@ -88,7 +94,7 @@ it("matches the teacher report to every scored part and its actual earlier quest
     apOperations: Record<string, { earlierLesson: string; step: unknown; skill: number | null }>;
     skills: { "All lessons and evidence status": string }[];
   };
-  expect(Object.keys(report.apPractice)).toHaveLength(36);
+  expect(Object.keys(report.apPractice)).toHaveLength(48);
   // This step supplies the rate. It only checks its interpretation in context.
   for (const [row, part, skill] of [
     [860, "velocity", 745],
@@ -161,6 +167,56 @@ it("matches the teacher report to every scored part and its actual earlier quest
     [962, "capacity", 638],
     [962, "value", 822],
     [962, "allowed", 638],
+    [42, "turn", 48],
+    [42, "zero", 38],
+    [42, "end", 48],
+    [42, "symmetry", 39],
+    [853, "first", 49],
+    [853, "second", 49],
+    [853, "third", 49],
+    [853, "fourth", 49],
+    [854, "first", 49],
+    [854, "second", 49],
+    [854, "trend", 49],
+    [854, "curve", 854],
+    [855, "lower", 37],
+    [855, "upper", 37],
+    [855, "positive", 37],
+    [855, "negative", 37],
+    [753, "first", 17],
+    [753, "second", 17],
+    [753, "quadratic", 706],
+    [753, "total", 753],
+    [776, "real", 776],
+    [776, "imaginary", 776],
+    [776, "multiplicity", 776],
+    [776, "guaranteed", 776],
+    [869, "leading", 31],
+    [869, "lower", 31],
+    [869, "parity", 953],
+    [869, "symmetry", 953],
+    [871, "left", 753],
+    [871, "right", 753],
+    [871, "leftCount", 777],
+    [871, "rightCount", 777],
+    [871, "leftBehavior", 778],
+    [871, "rightBehavior", 778],
+    [873, "left", 40],
+    [873, "right", 40],
+    [873, "intercept", 37],
+    [875, "near", 32],
+    [875, "far", 32],
+    [875, "left", 40],
+    [875, "right", 40],
+    [876, "degree", 867],
+    [876, "sign", 867],
+    [876, "contact", 778],
+    [876, "intercept", 32],
+    [877, "degree", 686],
+    [877, "coefficient", 868],
+    [877, "left", 867],
+    [877, "right", 867],
+    [877, "notation", 877],
   ] as const) {
     expect.soft(report.apOperations[report.apPractice[row].parts[part]].skill, part).toBe(skill);
   }
@@ -193,6 +249,9 @@ it("matches the teacher report to every scored part and its actual earlier quest
     ...transformations,
     ...selection,
     ...modeling,
+    ...graphs,
+    ...zeros,
+    ...tails,
   })) {
     const task = report.apPractice[row];
     expect(task.title).toBe(title);

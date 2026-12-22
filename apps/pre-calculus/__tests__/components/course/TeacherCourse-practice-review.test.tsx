@@ -468,3 +468,20 @@ it("does not reuse old transfer advice after a conflicting, invalid or unreadabl
   );
   expect(screen.queryByText(/Check one possible earlier step/)).toBeNull();
 });
+
+it("shows a teacher the graph for the submitted attempt", () => {
+  const result = cart(1, 10, []);
+  show([
+    {
+      ...result,
+      transferReview: {
+        ...result.transferReview!,
+        row: 873,
+        curve: { min: -3, max: 3, coefficients: [2, 0, 0, -1], tails: true },
+      },
+    },
+  ]);
+  const graph = screen.getByRole("img", { name: /polynomial/i });
+  expect(graph).toHaveAccessibleName(/0, 2/);
+  expect(graph.querySelectorAll("polygon")).toHaveLength(2);
+});

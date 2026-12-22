@@ -3598,7 +3598,7 @@ test("keep a gap out of dated rows and clear exported work when dates change", a
 });
 
 test("match AP written checks to the actual high school skill and AP placement", async (t) => {
-  const checks = ["change", "rates", "polynomials", "tangent", "rational", "transformations", "selection", "modeling"].flatMap((file) =>
+  const checks = ["change", "rates", "polynomials", "tangent", "rational", "transformations", "selection", "modeling", "graphs", "zeros", "tails"].flatMap((file) =>
     Object.entries(
       JSON.parse(
         readFileSync(
@@ -3608,7 +3608,7 @@ test("match AP written checks to the actual high school skill and AP placement",
       ),
     ),
   );
-  assert.equal(checks.length, 36);
+  assert.equal(checks.length, 48);
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 390, height: 820 } });
@@ -3636,8 +3636,8 @@ test("match AP written checks to the actual high school skill and AP placement",
     assert.ok(!text.includes(item.entry.solution));
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
-  assert.deepEqual(shared.sort(), [640, 760, 767, 818, 821, 867, 868, 879, 880, 881, 888]);
-  for (const row of [869, 871, 873, 875]) {
+  assert.deepEqual(shared.sort(), [42, 640, 753, 760, 767, 776, 818, 821, 867, 868, 879, 880, 881, 888]);
+  for (const row of [891, 892, 893, 894]) {
     await page.fill("#search", String(row));
     assert.equal(await links.count(), 0);
   }
@@ -3991,15 +3991,15 @@ test("AP practice history separates the latest missed operations from written wo
     assert.equal(await list.innerText(),"");
   }
   const tasks = await page.evaluate(() => db.apPractice);
-  assert.equal(Object.keys(tasks).length,36);
+  assert.equal(Object.keys(tasks).length,48);
   const all = Object.entries(tasks).map(([id,task]) => {
     const ids = Object.keys(task.parts);
     return row(current,id,1,0,ids.length,ids.join(","));
   });
   await run(...all);
-  assert.equal(await list.locator("article").count(),36);
-  assert.equal(await list.locator("[data-operation]").count(),109);
-  assert.equal(await list.locator("[data-ap-written]").count(),36);
+  assert.equal(await list.locator("article").count(),48);
+  assert.equal(await list.locator("[data-operation]").count(),144);
+  assert.equal(await list.locator("[data-ap-written]").count(),48);
   assert.equal(await list.locator(".key:visible").count(),0);
   const operations = await page.evaluate(() => db.apOperations);
   for (const [id, task] of Object.entries(tasks)) {
