@@ -50,6 +50,20 @@ The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) cover
 
 Use the release tracks for deployment. Check sign-in, enrollment, assignments and the teacher gradebook on the school domain. Confirm that an IM3 Lesson 1.1 score survives a reload. Rehearse with 40 test accounts on one network. Verify export and deletion with test records. Get school data terms and Daniel's class approval before real students participate. The local checks below do not establish school readiness.
 
+### Systems, probability and earlier checks on 23 December
+
+The [teacher report](../../../outputs/hs-curriculum-review.html) adds 81 IM1 sets and 35 IM2 sets. Each has three questions with worked keys. Module 7 accounts for 28 IM1 sets and 16 IM2 sets. The other 72 sets cover earlier steps. Of the 116 sets, 108 replace skill references. Four give a separate check for a part of a combined task. Four IM1 skills have no Common Core link. Find rows 418, 422, 431 and 470 in **Skills** or **Lessons**.
+
+**Choose a check from the student's work.**
+
+- In [IM1 row 233](../../../outputs/hs-curriculum-review.html#entry-233), the two lines meet at (12, 6). The graph does not show this point. Ask the student to compare the slopes. Use [row 232](../../../outputs/hs-curriculum-review.html#entry-232) if the student needs to check the number of solutions. If the student found the intersection, ask for a window that shows it.
+- In [IM2 row 632](../../../outputs/hs-curriculum-review.html#entry-632), ask which packages to count. The condition selects large packages. The correct probability is 0.12 ÷ 0.40 = 0.30. A student who divides by 0.60 gets 0.20 for the reverse condition. Use [IM1 row 410](../../../outputs/hs-curriculum-review.html#entry-410) to compare the two groups. If the student copied a number, ask for the calculation before selecting a check.
+- Return to the IM2 tab. Select **Return to the target after help**. Give the new question without hints. Use **Independent confirmation** on another day. A correct answer on the IM1 question alone gives no credit for the IM2 target.
+
+**Coverage.** Of the 44 Module 7 targets, 38 have 70 suggested steps. All 70 open questions. Seven lead from IM2 to IM1. Across 523 independent and shared sets, 467 targets have 938 suggested steps. Of these, 929 open an earlier worksheet. The other nine direct the teacher to written checks 5e, 6a or 7i on the IM3 dashboard. The report omits seven rejected links. A suggestion identifies a possible cause. Verify the error before assigning practice.
+
+**Local verification for `02d88798a`.** All 348 student worksheets fit at 390 pixels. Each printed on one A4 page with the key hidden. The browser opened all 368 distinct earlier worksheets and checked 467 returns and confirmations. The IM3 codes matched the app records. The [report suite](./hs-report.test.mjs) passed 118 tests. Seven focused tests passed after the final probability revision. The four apps passed 73 related tests. Formatting, lint, type checks, builds and the Measure project check passed in the isolated copy. These checks did not verify school accounts or live grades.
+
 ### Inequalities, measurement and earlier checks on 23 December
 
 The [teacher report](../../../outputs/hs-curriculum-review.html) adds 46 sets for IM1 Module 6 and 16 for IM2 Module 6. Six more IM1 sets cover earlier skills. Row 9 previously had a matching part in three combined tasks. It now has a separate question at each stage. The other 67 sets replace skill references.
@@ -68,7 +82,7 @@ The [teacher report](../../../outputs/hs-curriculum-review.html) adds 46 sets fo
 
 **Coverage.** The 62 Module 6 sets have 119 suggested steps for 57 target skills. Fourteen links cross from IM2 to IM1. All 119 open questions. The other five targets have a diagnostic prompt without a separate suggested step.
 
-Across the 407 independent and shared sets, 368 targets have suggestions. Of the 755 suggestions, 644 open a question. The other 111 say **Review skill** and open a description. Use the diagnostic prompt to check the operation. Do not assign credit from a description. The teacher panel omits seven excluded links. These suggestions do not add prerequisites to the graph.
+At the Module 6 review, 368 of 407 targets had suggestions. Of the 755 suggestions, 644 opened a question. The [Module 7 review](#systems-probability-and-earlier-checks-on-23-december) resolved the other 111. The teacher panel omits seven excluded links. These suggestions do not add prerequisites to the graph.
 
 **Local verification for `e2c1577a7`.** All 204 worksheets fit at 390 pixels. Each printed on one A4 page with the key hidden. The 24 diagrams include text descriptions. Reviewers checked the mathematics. The browser opened all 59 distinct earlier questions and verified 57 returns. The [report suite](./hs-report.test.mjs) passed 117 tests. Seven focused tests passed with the six extra sets and the additional link check. Formatting, lint, type checks, build and the Measure project check passed in the isolated copy. The tests did not verify school accounts or live grades.
 
@@ -104,7 +118,7 @@ Open **Skills**, **Lessons** or **Student progress** in the [teacher report](../
 - In [IM1 Lesson 4.6](../../../outputs/hs-curriculum-review.html#entry-85), check which endpoint belongs to each step. A filled point gives the value at a jump.
 - In [IM2 row 523](../../../outputs/hs-curriculum-review.html#entry-523), use part A for Lesson 1.1. Check the perpendicular bisector of a segment. Use part B for Lesson 1.2. Check the angle bisector and the distances to the sides. Keep the results separate.
 
-**Remaining work.** The [course table](#course-entry-and-teacher-decisions-on-23-december) counts each skill once per course. Of the 515 previously listed references, 267 still need individual checks. Start with Module 7 in IM1 and IM2. A part of a combined task gives evidence for that operation only. The teacher must check the other requirements before awarding mastery.
+**Remaining work.** The [course table](#course-entry-and-teacher-decisions-on-23-december) counts each skill once per course. Of the 515 previously listed references, 159 still need individual checks. Start with Module 8 in IM1 and IM2. A part of a combined task gives evidence for that operation only. The teacher must check the other requirements before awarding mastery.
 
 **Prerequisites.** The summary previously listed 38 prerequisites across courses. The first lessons for the two skills differ by course in 37 of 130 links. Of those 37, teachers still need to review 33. The change corrects the count. It leaves the graph links in place.
 
@@ -124,8 +138,8 @@ Open **Student progress** in the [teacher report](../../../outputs/hs-curriculum
 
 | Course | Skills | Three forms in the report | Three forms in the app only | Matching part in three combined tasks | Skill reference only |
 |---|---:|---:|---:|---:|---:|
-| IM1 | 500 | 307 | 0 | 4 | 189 |
-| IM2 | 245 | 161 | 0 | 6 | 78 |
+| IM1 | 500 | 384 | 0 | 3 | 113 |
+| IM2 | 245 | 196 | 0 | 3 | 46 |
 | IM3 | 231 | 226 | 5 | 0 | 0 |
 | AP Precalculus | 103 | 83 | 20 | 0 | 0 |
 
