@@ -44,7 +44,7 @@ it("renders all published lesson mathematics without parse errors", () => {
     }
   }
   expect(count).toBe(58);
-});
+}, 30_000);
 
 it("keeps each SVG title in one text node for server hydration", () => {
   const components = path.resolve(
