@@ -4,7 +4,7 @@ import questions from "../../curriculum/questions.json";
 import reviews from "../../curriculum/checkpoint-review.json";
 import { lessonChecks } from "../../lib/lesson-checks";
 
-it("places 26 checks and keeps the algebraic methods in Lesson 9.5", () => {
+it("places 28 checks and keeps the algebraic methods in Lesson 9.5", () => {
   expect(
     Object.fromEntries(
       Object.entries(lessonChecks).map(([slug, checks]) => [
@@ -13,6 +13,8 @@ it("places 26 checks and keeps the algebraic methods in Lesson 9.5", () => {
       ]),
     ),
   ).toEqual({
+    "module-1-lesson-2": ["Integrated Math 1, Lesson 11.1"],
+    "module-4-lesson-3": ["Integrated Math 1, Lesson 10.7"],
     "module-4-lesson-6": ["Integrated Math 2, Lesson 4.5"],
     "module-7-lesson-7": ["Integrated Math 2, Lesson 7.7"],
     "module-9-lesson-7": ["Integrated Math 2, Lesson 9.6"],
@@ -47,7 +49,7 @@ it("places 26 checks and keeps the algebraic methods in Lesson 9.5", () => {
 
 it("gives a fresh earlier check and a new target without repeating a checkpoint or review", () => {
   const checks = new Set(Object.values(lessonChecks).flat());
-  expect(checks.size).toBe(26);
+  expect(checks.size).toBe(28);
   const prompts = new Set([
     ...Object.values(questions).map((question) => question.prompt),
     ...Object.values(reviews).flatMap((review) => [review.step.prompt, review.retry.prompt]),
@@ -72,6 +74,38 @@ function answers(slug: string, index = 0) {
   const { entry, step, retry, returnTask } = lessonChecks[slug][index];
   return [entry.answer, step.answer, retry.answer, returnTask.answer];
 }
+
+it("checks equal halves before returning to the equation and whole angle", () => {
+  const [angle] = lessonChecks["module-1-lesson-2"];
+  expect(angle.title).toBe("Rebuild the whole angle from equal halves");
+  expect([angle.step.answer, angle.retry.answer]).toEqual([`${2 * 31}°`, `${2 * 42}°`]);
+  for (const [task, a, b, c, d] of [
+    [angle.entry, 3, 5, 5, -11],
+    [angle.returnTask, 4, 3, 6, -7],
+    [angle.confirmation!, 3, 7, 5, -15],
+  ] as const) {
+    const x = (b - d) / (c - a);
+    expect(task.answer).toBe(`x = ${x}, ${a * x + b + c * x + d}°`);
+    expect(task.choicePractice?.[`x = ${x}, ${a * x + b}°`]).toBeUndefined();
+  }
+});
+
+it("averages matching coordinates in the plane and then in space", () => {
+  const [midpoint] = lessonChecks["module-4-lesson-3"];
+  expect(midpoint.title).toBe("Find a midpoint in three dimensions");
+  for (const [task, start, end] of [
+    [midpoint.entry, [-6, 2, -5], [4, 8, 9]],
+    [midpoint.step, [-4, 6], [10, -2]],
+    [midpoint.retry, [2, -10], [8, -4]],
+    [midpoint.returnTask, [3, -8, -12], [9, 4, -2]],
+    [midpoint.confirmation!, [-5, 4, 6], [2, -8, 12]],
+  ] as const) {
+    const point = (values: readonly number[]) => "(" + values.join(", ").replaceAll("-", "−") + ")";
+    expect(task.prompt).toContain(point(start));
+    expect(task.prompt).toContain(point(end));
+    expect(task.answer).toBe(point(start.map((value, i) => (value + end[i]) / 2)));
+  }
+});
 
 it("keeps a finite range separate from an interval and lists repeated outputs once", () => {
   expect(answers("module-8-lesson-1")).toEqual(["{−3, 5}", "{−1, 7}", "{2, 6}", "{−2, 4}"]);
@@ -240,7 +274,7 @@ it("gives each incorrect entry and return choice its own mathematical check", ()
       }
     }
   }
-  expect(prompts.size).toBe(142);
+  expect(prompts.size).toBe(150);
 });
 
 it("distinguishes an endpoint, a reversed condition and a missing square root", () => {
@@ -272,6 +306,8 @@ it("asks whether the proposed multiples cancel and includes zero for absolute va
 
 it("checks the missed operation without repeating a correct part of the answer", () => {
   const routes = [
+    ["module-1-lesson-2", 0, ["x = 3, 28°"], ["x = 2, 22°"], "2.4", "6", "4"],
+    ["module-4-lesson-3", 0, ["(−1, 5, 7)"], ["(6, −2, 5)"], "third coordinate", "−2", "3"],
     [
       "module-4-lesson-6",
       0,

@@ -23,6 +23,8 @@ vi.mock("@/lib/convex/server", () => ({
 }));
 
 it.each([
+  ["module-1-lesson-2", 1],
+  ["module-4-lesson-3", 1],
   ["module-9-lesson-4", 1],
   ["module-9-lesson-5", 2],
   ["module-9-lesson-1", 1],

@@ -218,7 +218,157 @@ const remainingBalance = {
   },
 };
 
+const equalExpressions = {
+  earlierLesson: "Integrated Math 1, Lesson 2.4",
+  step: {
+    prompt: "Solve 2t + 8 = 5t − 10. What is t?",
+    choices: ["6", "2/3", "18"],
+    answer: "6",
+    explanation:
+      "Subtract 2t from both sides to get 8 = 3t − 10. Add 10 to both sides. Then 18 = 3t, so t = 6.",
+  },
+  retry: {
+    prompt: "Solve 7u − 9 = 3u + 7. What is u?",
+    choices: ["16", "4", "1/2"],
+    answer: "4",
+    explanation:
+      "Subtract 3u from both sides. Add 9 to both sides to get 4u = 16. Divide by 4 to get u = 4.",
+  },
+};
+
+const thirdCoordinate = {
+  earlierLesson: "This lesson, the third coordinate of a midpoint",
+  step: {
+    prompt:
+      "The endpoints of a segment have z-coordinates −8 and 4. What is the z-coordinate of the midpoint?",
+    choices: ["6", "−4", "−2"],
+    answer: "−2",
+    explanation:
+      "Average the signed coordinates. The sum is −4. Half of −4 is −2. On the z-axis, −2 is 6 units from both −8 and 4.",
+  },
+  retry: {
+    prompt: "A segment starts at z = −1 and ends at z = 7. At what value of z is its midpoint?",
+    choices: ["3", "4", "6"],
+    answer: "3",
+    explanation:
+      "The change in z is 8. Add half that change to the starting coordinate. This gives −1 + 4 = 3.",
+  },
+};
+
 export const lessonChecks: Record<string, LessonCheck[]> = {
+  "module-1-lesson-2": [
+    {
+      title: "Rebuild the whole angle from equal halves",
+      earlierLesson: "Integrated Math 1, Lesson 11.1",
+      entry: {
+        prompt:
+          "Ray BD bisects angle ABC. Angle ABD measures (3x + 5)°. Angle DBC measures (5x − 11)°. Find x and the measure of angle ABC.",
+        choices: ["x = 8, 29°", "x = 8, 58°", "x = 3, 28°"],
+        answer: "x = 8, 58°",
+        choicePractice: { "x = 3, 28°": equalExpressions },
+        choiceChecks: {
+          "x = 8, 29°": "Does 29° measure angle ABD or the entire angle from BA to BC?",
+          "x = 3, 28°":
+            "Substitute 3 into both expressions. Do the two angles have equal measures?",
+        },
+        explanation:
+          "The bisector makes the two angles equal. Solve 3x + 5 = 5x − 11 to get 16 = 2x, so x = 8. Each half measures 29°. Add both halves to get 58°.",
+      },
+      step: {
+        prompt:
+          "Ray PQ bisects angle RPS. Angle RPQ measures 31°. What is the measure of angle RPS?",
+        choices: ["62°", "31°", "15.5°"],
+        answer: "62°",
+        explanation:
+          "The bisector makes angle QPS equal to angle RPQ. Add the two measures to get 31° + 31° = 62°.",
+      },
+      retry: {
+        prompt:
+          "Ray VM bisects angle UVW. Angle MVW measures 42°. How many degrees are in angle UVW?",
+        choices: ["21°", "42°", "84°"],
+        answer: "84°",
+        explanation: "Angle UVM also measures 42°. The whole angle measures 42° + 42° = 84°.",
+      },
+      returnTask: {
+        prompt:
+          "Point I is the incenter of triangle KLM. Angle LKI measures (4x + 3)°. Angle IKM measures (6x − 7)°. Find x and the measure of angle LKM.",
+        choices: ["x = 2, 22°", "x = 5, 23°", "x = 5, 46°"],
+        answer: "x = 5, 46°",
+        choicePractice: { "x = 2, 22°": equalExpressions },
+        choiceChecks: {
+          "x = 2, 22°":
+            "Ray KI bisects the angle. What must you add to both sides of 4x + 3 = 6x − 7 to remove −7?",
+          "x = 5, 23°": "Trace the angle from KL to KM. How many angles of 23° do you cross?",
+        },
+        explanation:
+          "The incenter lies on the angle bisector from K. Set 4x + 3 = 6x − 7. Then 10 = 2x, so x = 5. Each part measures 23°. The sum is 46°.",
+      },
+      confirmation: {
+        prompt:
+          "The angle bisector from C in triangle CDE meets side DE at F. Angle DCF measures (3x + 7)°. Angle FCE measures (5x − 15)°. Find x and the measure of angle DCE.",
+        choices: ["x = 11, 80°", "x = 4, 38°", "x = 11, 40°"],
+        answer: "x = 11, 80°",
+        explanation:
+          "Set 3x + 7 = 5x − 15. This gives 22 = 2x, so x = 11. Both expressions give 40°. The whole angle measures 80°.",
+      },
+    },
+  ],
+  "module-4-lesson-3": [
+    {
+      title: "Find a midpoint in three dimensions",
+      earlierLesson: "Integrated Math 1, Lesson 10.7",
+      entry: {
+        prompt:
+          "A segment has endpoints A = (−6, 2, −5) and B = (4, 8, 9). What is the midpoint of AB?",
+        choices: ["(−2, 10, 4)", "(−1, 5, 7)", "(−1, 5, 2)"],
+        answer: "(−1, 5, 2)",
+        choicePractice: { "(−1, 5, 7)": thirdCoordinate },
+        choiceChecks: {
+          "(−2, 10, 4)":
+            "You added each pair of coordinates. What converts each sum to an average?",
+          "(−1, 5, 7)": "The change in z is 14. From which z-coordinate do you move 7 units?",
+        },
+        explanation:
+          "Average the two x-coordinates, then the two y-coordinates and the two z-coordinates. The sums are −2, 10 and 4. Divide each by 2 to get (−1, 5, 2).",
+      },
+      step: {
+        prompt: "In the coordinate plane, find the midpoint between (−4, 6) and (10, −2).",
+        choices: ["(6, 4)", "(3, 2)", "(7, −4)"],
+        answer: "(3, 2)",
+        explanation:
+          "The average of the x-coordinates is (−4 + 10)/2 = 3. The average of the y-coordinates is (6 − 2)/2 = 2.",
+      },
+      retry: {
+        prompt: "Segment PQ has endpoints P = (2, −10) and Q = (8, −4). Find its midpoint.",
+        choices: ["(5, −7)", "(10, −14)", "(3, 3)"],
+        answer: "(5, −7)",
+        explanation:
+          "Average each pair. The x-coordinate is (2 + 8)/2 = 5. The y-coordinate is (−10 − 4)/2 = −7.",
+      },
+      returnTask: {
+        prompt:
+          "A box has opposite vertices (3, −8, −12) and (9, 4, −2). Find the midpoint of the diagonal that joins them.",
+        choices: ["(6, −2, 5)", "(6, −2, −7)", "(12, −4, −14)"],
+        answer: "(6, −2, −7)",
+        choicePractice: { "(6, −2, 5)": thirdCoordinate },
+        choiceChecks: {
+          "(6, −2, 5)": "Both z-coordinates are negative. Can a positive value lie between them?",
+          "(12, −4, −14)":
+            "The midpoint lies halfway along the diagonal. How do you use the sum of the two x-coordinates?",
+        },
+        explanation:
+          "The x-coordinate is (3 + 9)/2 = 6. The y-coordinate is (−8 + 4)/2 = −2. The z-coordinate is (−12 − 2)/2 = −7.",
+      },
+      confirmation: {
+        prompt:
+          "A straight beam runs from (−5, 4, 6) to (2, −8, 12). What are the coordinates of its midpoint?",
+        choices: ["(−1.5, −2, 9)", "(−3, −4, 18)", "(3.5, −6, 3)"],
+        answer: "(−1.5, −2, 9)",
+        explanation:
+          "Add matching coordinates to get −3, −4 and 18. Divide each sum by 2. The midpoint is (−1.5, −2, 9).",
+      },
+    },
+  ],
   "module-8-lesson-1": [
     {
       title: "Find the range of a table or graph",
