@@ -1,3 +1,4 @@
+import { StudentPasswordReset } from "@math-platform/app-shell/components";
 import Link from "next/link";
 import type { SubmissionEvidence } from "@math-platform/practice-core/error-analysis";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
@@ -40,6 +41,7 @@ interface StudentDetailUnit {
 interface StudentDetail {
   status: "success" | "unauthorized" | "not_found";
   organizationName?: string;
+  canResetPassword?: boolean;
   student?: { id: string; username: string; displayName: string | null };
   snapshot?: {
     completedPhases: number;
@@ -246,6 +248,9 @@ function StudentDetailView({
               {student.displayName ?? student.username}
             </h2>
             <p className="text-sm text-muted-foreground">@{student.username}</p>
+            {detail.canResetPassword && (
+              <StudentPasswordReset studentId={student.id} username={student.username} />
+            )}
           </div>
           <span
             className={[

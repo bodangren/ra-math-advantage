@@ -10,7 +10,7 @@ import { LESSON11_COMPONENT } from "../lib/activities/lesson-1-1-practice";
 import { internalQuery, type QueryCtx } from "./_generated/server";
 import type { Id } from "./_generated/dataModel";
 import { v } from "convex/values";
-import { getAuthorizedTeacher } from "./auth";
+import { getAuthorizedTeacher, teachesStudent } from "./auth";
 import { buildDeterministicSummary } from "@math-platform/practice-core/error-analysis";
 import {
   assembleCourseOverviewRows,
@@ -828,6 +828,8 @@ export const getTeacherStudentDetail = internalQuery({
 
     return {
       status: "success" as const,
+      canResetPassword:
+        !student.metadata?.isDeactivated && (await teachesStudent(ctx, teacher._id, student._id)),
       organizationName,
       student: {
         id: student._id,
@@ -932,19 +934,6 @@ export const getTeacherLessonMonitoringData = internalQuery({
     };
   },
 });
-
-// A shared answer is for the student's current class teacher only.
-async function teachesStudent(ctx: QueryCtx, teacherId: Id<"profiles">, studentId: Id<"profiles">) {
-  const enrollments = ctx.db
-    .query("class_enrollments")
-    .withIndex("by_student", (q) => q.eq("studentId", studentId));
-  for await (const enrollment of enrollments) {
-    if (enrollment.status !== "active") continue;
-    const classroom = await ctx.db.get(enrollment.classId);
-    if (classroom?.teacherId === teacherId && !classroom.archived) return true;
-  }
-  return false;
-}
 
 /**
  * Retrieves submission evidence detail for a student's lesson work.

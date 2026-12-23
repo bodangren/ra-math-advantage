@@ -439,6 +439,117 @@ function randomToken(length = 8): string {
   return Array.from(bytes, (byte) => PASSWORD_ALPHABET[byte % PASSWORD_ALPHABET.length]).join("");
 }
 
+export async function teachesStudent(
+  ctx: QueryCtx,
+  teacherId: Id<"profiles">,
+  studentId: Id<"profiles">,
+) {
+  const enrollments = ctx.db
+    .query("class_enrollments")
+    .withIndex("by_student", (q) => q.eq("studentId", studentId));
+  for await (const enrollment of enrollments) {
+    if (enrollment.status !== "active") continue;
+    const classroom = await ctx.db.get(enrollment.classId);
+    if (classroom?.teacherId === teacherId && !classroom.archived) return true;
+  }
+  return false;
+}
+
+async function activeCredential(ctx: QueryCtx, profile: Doc<"profiles">) {
+  const credential = await ctx.db
+    .query("auth_credentials")
+    .withIndex("by_profile", (q) => q.eq("profileId", profile._id))
+    .unique();
+  if (
+    !credential?.isActive ||
+    profile.metadata?.isDeactivated ||
+    credential.role !== profile.role ||
+    credential.username !== profile.username ||
+    credential.organizationId !== profile.organizationId
+  )
+    return null;
+  return credential;
+}
+
+async function ownsOpenClass(ctx: MutationCtx, teacherId: Id<"profiles">, classId: Id<"classes">) {
+  const section = await ctx.db.get(classId);
+  return section?.teacherId === teacherId && !section.archived;
+}
+
+export const createClass = internalMutation({
+  args: { teacherProfileId: v.id("profiles"), name: v.string() },
+  returns: v.union(
+    v.object({ ok: v.literal(true), classId: v.id("classes") }),
+    v.object({ ok: v.literal(false) }),
+  ),
+  handler: async (ctx, { teacherProfileId, name }) => {
+    const teacher = await getAuthorizedTeacher(ctx, teacherProfileId);
+    const title = name.trim();
+    if (!teacher || !title || title.length > 80) return { ok: false as const };
+    const sections = ctx.db
+      .query("classes")
+      .withIndex("by_teacher", (q) => q.eq("teacherId", teacherProfileId));
+    for await (const section of sections) {
+      if (!section.archived && section.name.toLowerCase() === title.toLowerCase())
+        return { ok: false as const };
+    }
+    const now = Date.now();
+    const classId = await ctx.db.insert("classes", {
+      teacherId: teacherProfileId,
+      name: title,
+      archived: false,
+      createdAt: now,
+      updatedAt: now,
+    });
+    return { ok: true as const, classId };
+  },
+});
+
+async function enroll(ctx: MutationCtx, classId: Id<"classes">, studentId: Id<"profiles">) {
+  const now = Date.now();
+  await ctx.db.insert("class_enrollments", {
+    classId,
+    studentId,
+    status: "active",
+    enrolledAt: now,
+    createdAt: now,
+    updatedAt: now,
+  });
+}
+
+export const enrollStudent = internalMutation({
+  args: { teacherProfileId: v.id("profiles"), classId: v.id("classes"), username: v.string() },
+  returns: v.object({ ok: v.boolean() }),
+  handler: async (ctx, { teacherProfileId, classId, username }) => {
+    const teacher = await getAuthorizedTeacher(ctx, teacherProfileId);
+    if (!teacher || !(await ownsOpenClass(ctx, teacherProfileId, classId))) return { ok: false };
+    const student = await ctx.db
+      .query("profiles")
+      .withIndex("by_username", (q) => q.eq("username", username))
+      .unique();
+    if (
+      !student ||
+      student.role !== "student" ||
+      student.organizationId !== teacher.organizationId ||
+      student.metadata?.isDeactivated
+    )
+      return { ok: false };
+    if (!(await activeCredential(ctx, student))) return { ok: false };
+    const prior = await ctx.db
+      .query("class_enrollments")
+      .withIndex("by_class_and_student", (q) =>
+        q.eq("classId", classId).eq("studentId", student._id),
+      )
+      .first();
+    if (prior) return { ok: false };
+    // A username alone does not authorize access to another teacher's students.
+    if (teacher.role !== "admin" && !(await teachesStudent(ctx, teacherProfileId, student._id)))
+      return { ok: false };
+    await enroll(ctx, classId, student._id);
+    return { ok: true };
+  },
+});
+
 const createStudentArgsValidator = v.object({
   preferredUsername: v.optional(v.string()),
   firstName: v.optional(v.string()),
@@ -460,6 +571,7 @@ export const createStudentAccount = internalMutation({
   args: {
     teacherProfileId: v.id("profiles"),
     student: createStudentArgsValidator,
+    classId: v.optional(v.id("classes")),
   },
   handler: async (ctx, args) => {
     const teacherResult = await getTeacherProfile(ctx, args.teacherProfileId);
@@ -468,6 +580,8 @@ export const createStudentAccount = internalMutation({
     }
 
     const teacher = teacherResult.teacher;
+    if (args.classId && !(await ownsOpenClass(ctx, teacher._id, args.classId)))
+      return { ok: false as const, reason: "forbidden" as const };
     const now = Date.now();
     const firstName = normalizeInput(args.student.firstName);
     const lastName = normalizeInput(args.student.lastName);
@@ -478,6 +592,17 @@ export const createStudentAccount = internalMutation({
       { preferredUsername, firstName, lastName },
       new Set<string>(),
     );
+    if (
+      args.classId &&
+      (!preferredUsername ||
+        username !== preferredUsername ||
+        (await ctx.db
+          .query("auth_credentials")
+          .withIndex("by_username", (q) => q.eq("username", username))
+          .first()))
+    ) {
+      return { ok: false as const, reason: "username_unavailable" as const };
+    }
     const displayName = requestedDisplayName ?? buildDisplayName(firstName, lastName, username);
 
     const profileId = await ctx.db.insert("profiles", {
@@ -509,6 +634,7 @@ export const createStudentAccount = internalMutation({
       updatedAt: now,
     });
 
+    if (args.classId) await enroll(ctx, args.classId, profileId);
     return {
       ok: true as const,
       studentId: profileId,
@@ -701,13 +827,7 @@ export const updateStudentAccount = internalMutation({
   },
 });
 
-/**
- * Internal mutation that resets a student's password on behalf of a
- * teacher. The caller must be a teacher in the same org as the student.
- * Inserts a new `auth_credentials` row when none exists; otherwise patches
- * the existing row. Stamps the reset in the student profile metadata.
- * @returns {Promise<{ ok: true; studentId: Id<"profiles">; username: string; displayName: string } | { ok: false; reason: 'teacher_not_found' | 'forbidden' | 'student_not_found' }>} Result discriminator with the updated student identity
- */
+/** Reset only an active student's credential for a currently assigned teacher. */
 export const resetStudentPassword = internalMutation({
   args: {
     teacherProfileId: v.id("profiles"),
@@ -716,6 +836,15 @@ export const resetStudentPassword = internalMutation({
     passwordSalt: v.string(),
     passwordHashIterations: v.number(),
   },
+  returns: v.union(
+    v.object({ ok: v.literal(false), reason: v.string() }),
+    v.object({
+      ok: v.literal(true),
+      studentId: v.id("profiles"),
+      username: v.string(),
+      displayName: v.string(),
+    }),
+  ),
   handler: async (ctx, args) => {
     const teacherResult = await getTeacherProfile(ctx, args.teacherProfileId);
     if (!teacherResult.ok) {
@@ -730,34 +859,19 @@ export const resetStudentPassword = internalMutation({
     const student = studentResult.student;
     const now = Date.now();
 
-    const existingCredential = await ctx.db
-      .query("auth_credentials")
-      .withIndex("by_profile", (q) => q.eq("profileId", student._id))
-      .unique();
-
-    if (existingCredential) {
-      await ctx.db.patch(existingCredential._id, {
-        passwordHash: args.passwordHash,
-        passwordSalt: args.passwordSalt,
-        passwordHashIterations: args.passwordHashIterations,
-        role: "student",
-        organizationId: teacher.organizationId,
-        updatedAt: now,
-      });
-    } else {
-      await ctx.db.insert("auth_credentials", {
-        profileId: student._id,
-        username: student.username,
-        role: "student",
-        organizationId: teacher.organizationId,
-        passwordHash: args.passwordHash,
-        passwordSalt: args.passwordSalt,
-        passwordHashIterations: args.passwordHashIterations,
-        isActive: true,
-        createdAt: now,
-        updatedAt: now,
-      });
-    }
+    if (
+      !(await teachesStudent(ctx, teacher._id, student._id)) ||
+      !(await activeCredential(ctx, teacher))
+    )
+      return { ok: false as const, reason: "forbidden" as const };
+    const existingCredential = await activeCredential(ctx, student);
+    if (!existingCredential) return { ok: false as const, reason: "forbidden" as const };
+    await ctx.db.patch(existingCredential._id, {
+      passwordHash: args.passwordHash,
+      passwordSalt: args.passwordSalt,
+      passwordHashIterations: args.passwordHashIterations,
+      updatedAt: now,
+    });
 
     const existingMetadata = asMetadataRecord(student.metadata);
     await ctx.db.patch(student._id, {

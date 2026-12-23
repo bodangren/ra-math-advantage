@@ -132,6 +132,9 @@ function makeIndexChain<T>(rows: T[]): {
       };
       if (builder) builder(eqChain);
       return {
+        async *[Symbol.asyncIterator]() {
+          yield* filtered;
+        },
         collect: () => Promise.resolve(filtered),
         first: () => Promise.resolve(filtered[0] ?? null),
         unique: () => Promise.resolve(filtered[0] ?? null),

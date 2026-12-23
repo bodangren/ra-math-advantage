@@ -458,3 +458,17 @@ describe("StudentsPage", () => {
     });
   });
 });
+
+it.each([false, true])(
+  "shows reset only for a currently assigned student (%s)",
+  async (canResetPassword) => {
+    const { fetchInternalQuery } = await import("@/lib/convex/server");
+    vi.mocked(fetchInternalQuery)
+      .mockResolvedValueOnce(mockDashboardData)
+      .mockResolvedValueOnce({ ...mockStudentDetail, canResetPassword })
+      .mockResolvedValueOnce([]);
+    const { default: Page } = await import("@/app/teacher/students/page");
+    render(await Page({ searchParams: Promise.resolve({ id: "student-1" }) }));
+    expect(!!screen.queryByRole("button", { name: /Reset password for/ })).toBe(canResetPassword);
+  },
+);
