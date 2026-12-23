@@ -232,8 +232,9 @@ Dependencies:
 
 ## Active Tracks
 
-- [~] **Track: UI and UX Review Reports** — **IN PROGRESS** (2026-12-23)
+- [x] **Track: UI and UX Review Reports** — **COMPLETED** (2026-12-23)
    *Review student and teacher screens and write two action reports: HS math and Bus math.*
+   Evidence: 79a9b3a63, [HS math](./reports/ui-ux-review-hs-math-2026-12-23.md), [Bus math](./reports/ui-ux-review-bus-math-2026-12-23.md).
    Link: [./tracks/ui-ux-review_20261223/](./tracks/ui-ux-review_20261223/)
 
 - [~] **Track: Math Pilot Fast Lane** — **IN PROGRESS** (PM 2026-11-26)

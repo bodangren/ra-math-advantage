@@ -2,6 +2,6 @@
 
 ## Phase 1: Reports
 
-- [~] HS math report (`measure/reports/ui-ux-review-hs-math-2026-12-23.md`)
-- [ ] Bus math report (`measure/reports/ui-ux-review-bus-math-2026-12-23.md`)
-- [ ] publish both reports to origin/master
+- [x] HS math report (`measure/reports/ui-ux-review-hs-math-2026-12-23.md`) 79a9b3a63
+- [x] Bus math report (`measure/reports/ui-ux-review-bus-math-2026-12-23.md`) 79a9b3a63
+- [x] publish both reports to origin/master 79a9b3a63
