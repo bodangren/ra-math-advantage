@@ -6,6 +6,10 @@ import { v } from "convex/values";
 const roleValidator = v.union(v.literal("student"), v.literal("teacher"), v.literal("admin"));
 
 export async function activeProfile(ctx: QueryCtx, userId: Id<"profiles">) {
+  return (await activeAccount(ctx, userId))?.profile ?? null;
+}
+
+export async function activeAccount(ctx: QueryCtx, userId: Id<"profiles">) {
   const [profile, credentials] = await Promise.all([
     ctx.db.get(userId),
     ctx.db
@@ -25,7 +29,7 @@ export async function activeProfile(ctx: QueryCtx, userId: Id<"profiles">) {
   )
     return null;
 
-  return profile;
+  return { profile, credentialId: credential._id };
 }
 
 export const getCredentialByUsername = internalQuery({

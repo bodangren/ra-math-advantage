@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { StudentPasswordReset } from "@math-platform/app-shell/components";
 import type { FunctionReturnType } from "convex/server";
 import { ClassAnswers } from "@/components/teacher/ClassAnswers";
 import { lessonName } from "@/components/lesson-name";
@@ -160,9 +161,17 @@ export default async function TeacherDashboard({
                 <summary className="cursor-pointer font-semibold">
                   Students ({selected.students.length})
                 </summary>
-                <ul>
-                  {selected.students.map((name, i) => (
-                    <li key={i}>{name}</li>
+                <ul className="divide-y">
+                  {selected.students.map(({ id, name, username }) => (
+                    <li key={id} className="break-words pt-3">
+                      <p className="font-semibold">{name}</p>
+                      {name !== username && <p>Username {username}</p>}
+                      <StudentPasswordReset
+                        studentId={id}
+                        username={username}
+                        classId={selected.id}
+                      />
+                    </li>
                   ))}
                 </ul>
               </details>

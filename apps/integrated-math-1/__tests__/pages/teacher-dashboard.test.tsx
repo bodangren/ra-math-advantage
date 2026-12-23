@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import TeacherDashboard from "@/app/teacher/dashboard/page";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
@@ -64,7 +64,10 @@ it("offers available lessons and opens only a selected class assignment", async 
     classes: [cls],
     selected: {
       ...cls,
-      students: ["Student"],
+      students: [
+        { id: "one", username: "anna1", name: "Student" },
+        { id: "two", username: "anna2", name: "Student" },
+      ],
       joinCode: "test-join-code",
       assignments: [{ id: "task", slug: "module-1-lesson-1", title: "Numbers" }],
       available: [{ slug: "module-3-lesson-2", title: "Equations" }],
@@ -78,7 +81,24 @@ it("offers available lessons and opens only a selected class assignment", async 
   const view = render(await page("task"));
   expect(screen.getByLabelText("New class name")).toBeVisible();
   expect(screen.getByText("test-join-code")).toBeVisible();
-  expect(screen.getByText("Student")).toBeInTheDocument();
+  fireEvent.click(screen.getByText("Students (2)"));
+  for (const username of ["anna1", "anna2"]) {
+    const row = screen
+      .getByRole("button", { name: "Reset password for " + username })
+      .closest("li")!;
+    expect(row).toHaveTextContent("Student");
+    expect(row).toHaveTextContent(username);
+  }
+  const send = vi.fn().mockResolvedValue(new Response(null, { status: 403 }));
+  vi.stubGlobal("fetch", send);
+  try {
+    fireEvent.click(screen.getByRole("button", { name: "Reset password for anna2" }));
+    fireEvent.click(screen.getByRole("button", { name: "Confirm reset" }));
+    await screen.findByRole("alert");
+    expect(JSON.parse(send.mock.calls[0][1].body)).toEqual({ studentId: "two", classId: "class" });
+  } finally {
+    vi.unstubAllGlobals();
+  }
   expect(screen.getByRole("option", { name: "3.2 Equations" })).toHaveValue("module-3-lesson-2");
   expect(screen.getByRole("link", { name: /Review answers for 1\.1 Numbers/ })).toHaveAttribute(
     "href",

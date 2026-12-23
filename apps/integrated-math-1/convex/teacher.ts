@@ -1,6 +1,6 @@
 import { internalMutation, internalQuery, type QueryCtx } from "./_generated/server";
 import type { Id } from "./_generated/dataModel";
-import { activeProfile } from "./auth";
+import { activeAccount, activeProfile } from "./auth";
 import { publishedLesson } from "./student";
 import { lessonPractice } from "../lib/lesson-practice";
 import tasks from "../curriculum/lesson-practice.json";
@@ -11,6 +11,36 @@ async function requireTeacher(ctx: QueryCtx, id: Id<"profiles">) {
   if (!teacher || teacher.role === "student") throw new ConvexError("not_allowed");
   return teacher;
 }
+
+export const resetStudentPassword = internalMutation({
+  args: {
+    teacherId: v.id("profiles"),
+    organizationId: v.id("organizations"),
+    classId: v.id("classes"),
+    studentId: v.id("profiles"),
+    passwordHash: v.string(),
+    passwordSalt: v.string(),
+    passwordHashIterations: v.number(),
+  },
+  returns: v.boolean(),
+  handler: async (ctx, { teacherId, organizationId, classId, studentId, ...passwordFields }) => {
+    const teacher = await activeProfile(ctx, teacherId);
+    if (!teacher || teacher.role === "student" || teacher.organizationId !== organizationId)
+      return false;
+    const classroom = await ctx.db.get(classId);
+    if (!classroom || classroom.archived || classroom.teacherId !== teacherId) return false;
+    const [enrollment, duplicate] = await ctx.db
+      .query("class_enrollments")
+      .withIndex("by_class_and_student", (q) => q.eq("classId", classId).eq("studentId", studentId))
+      .take(2);
+    if (duplicate || enrollment?.status !== "active") return false;
+    const student = await activeAccount(ctx, studentId);
+    if (student?.profile.role !== "student" || student.profile.organizationId !== organizationId)
+      return false;
+    await ctx.db.patch(student.credentialId, { ...passwordFields, updatedAt: Date.now() });
+    return true;
+  },
+});
 
 export const createClass = internalMutation({
   args: { teacherId: v.id("profiles"), name: v.string(), joinCode: v.string() },
@@ -154,7 +184,9 @@ export const getTeacherDashboardData = internalQuery({
       v.object({
         ...classFields,
         joinCode: v.string(),
-        students: v.array(v.string()),
+        students: v.array(
+          v.object({ id: v.id("profiles"), username: v.string(), name: v.string() }),
+        ),
         available: v.array(v.object(lessonFields)),
         assignments,
       }),
@@ -181,10 +213,10 @@ export const getTeacherDashboardData = internalQuery({
     const students = users
       .flatMap((s) =>
         s?.role === "student" && s.organizationId === teacher.organizationId
-          ? [s.displayName ?? s.username]
+          ? [{ id: s._id, username: s.username, name: s.displayName ?? s.username }]
           : [],
       )
-      .sort();
+      .sort((a, b) => a.name.localeCompare(b.name) || a.username.localeCompare(b.username));
     const work = await classWork(ctx, selected._id, await catalog(ctx));
     return {
       classes,

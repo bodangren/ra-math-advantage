@@ -40,7 +40,13 @@ async function setup() {
   const teacher = (overrides = {}) =>
     invoke<
       unknown,
-      { selected: null | { students: string[]; available: unknown[]; assignments: unknown[] } }
+      {
+        selected: null | {
+          students: { id: string; username: string; name: string }[];
+          available: unknown[];
+          assignments: unknown[];
+        };
+      }
     >(getTeacherDashboardData, ctx, { teacherId, classId, ...overrides });
   const student = (overrides = {}) =>
     invoke<unknown, { name: string; assignments: unknown[] }[]>(getAssignments, ctx, {
@@ -81,7 +87,9 @@ it("offers all 93 published first editions and preserves the assignment on a sec
   expect(t.tables.class_enrollments).toHaveLength(1);
   const first = await t.teacher();
   expect(first.selected?.available).toHaveLength(93);
-  expect(first.selected?.students).toEqual(["Student"]);
+  expect(first.selected?.students).toEqual([
+    { id: t.studentId, username: "Student", name: "Student" },
+  ]);
   const id = await t.assign();
   expect(await t.assign()).toBe(id);
   for (const key of Object.keys(items)) await t.assign({ slug: key });
@@ -185,6 +193,8 @@ it("keeps current classes, students and assignments visible after older records 
       status: "withdrawn",
     });
   }
-  expect.soft((await t.teacher()).selected?.students).toEqual(["Student"]);
+  expect
+    .soft((await t.teacher()).selected?.students)
+    .toEqual([{ id: t.studentId, username: "Student", name: "Student" }]);
   expect(await t.student()).toMatchObject([{ id: t.classId, assignments: [{ id }] }]);
 });
