@@ -73,6 +73,7 @@ export function SpeedRoundGame({ terms, onComplete }: SpeedRoundGameProps) {
 
   const feedbackTimerRef = useRef<NodeJS.Timeout | null>(null);
   const [endTime, setEndTime] = useState(0);
+  const reported = useRef(false);
 
   useEffect(() => {
     return () => {
@@ -108,7 +109,8 @@ export function SpeedRoundGame({ terms, onComplete }: SpeedRoundGameProps) {
   }, [isComplete]);
 
   useEffect(() => {
-    if (!isComplete) return;
+    if (!isComplete || reported.current) return;
+    reported.current = true;
 
     const durationSeconds = Math.floor((endTime - startTime) / 1000);
     onComplete({
@@ -157,7 +159,12 @@ export function SpeedRoundGame({ terms, onComplete }: SpeedRoundGameProps) {
       feedbackTimerRef.current = setTimeout(() => {
         setFeedback(null);
         setSelectedAnswer(null);
-        setCurrentIndex((prev) => prev + 1);
+        if (currentIndex + 1 === questions.length) {
+          setEndTime(Date.now());
+          setIsComplete(true);
+        } else {
+          setCurrentIndex((prev) => prev + 1);
+        }
       }, 800);
     },
     [feedback, isComplete, currentIndex, questions],
@@ -171,13 +178,13 @@ export function SpeedRoundGame({ terms, onComplete }: SpeedRoundGameProps) {
     );
   }
 
-  if (isComplete || currentIndex >= questions.length) {
+  if (isComplete) {
     const durationSeconds = Math.floor((endTime - startTime) / 1000);
 
     return (
       <div className="max-w-2xl mx-auto py-12 px-4 text-center space-y-6">
         <h2 className="text-3xl font-display font-bold text-foreground">
-          {lives <= 0 ? "Game Over!" : "Time's Up!"}
+          {lives <= 0 ? "Game Over!" : timeLeft === 0 ? "Time's Up!" : "Round complete"}
         </h2>
         <div className="text-5xl">{lives <= 0 ? "💔" : "⏱️"}</div>
         <div className="space-y-2">

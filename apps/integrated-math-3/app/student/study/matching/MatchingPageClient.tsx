@@ -6,13 +6,11 @@ import { useSearchParams } from "next/navigation";
 import { MatchingGame } from "@/components/student/MatchingGame";
 import type { GlossaryTerm } from "@/lib/study/types";
 import { getGlossaryTermsByModule } from "@/lib/study/glossary";
-import { fetchInternalMutation, internal } from "@/lib/convex/server";
-import type { Id } from "@/convex/_generated/dataModel";
+import { useStudySession } from "../useStudySession";
 
 interface MatchingPageClientProps {
   allTerms: GlossaryTerm[];
   moduleNumbers: number[];
-  studentId: string;
 }
 
 /**
@@ -21,11 +19,7 @@ interface MatchingPageClientProps {
  *
  * @returns {JSX.Element} The rendered MatchingPageClient JSX.
  */
-export function MatchingPageClient({
-  allTerms,
-  moduleNumbers,
-  studentId,
-}: MatchingPageClientProps) {
+export function MatchingPageClient({ allTerms, moduleNumbers }: MatchingPageClientProps) {
   const searchParams = useSearchParams();
   const [selectedModule, setSelectedModule] = useState<number | null>(() => {
     const moduleParam = searchParams.get("module");
@@ -65,42 +59,22 @@ export function MatchingPageClient({
     setShowGame(true);
   };
 
-  const handleComplete = useCallback(
-    async (results: {
-      itemsSeen: number;
-      itemsCorrect: number;
-      itemsIncorrect: number;
-      durationSeconds: number;
-    }) => {
-      try {
-        await fetchInternalMutation(internal.study.recordStudySession, {
-          userId: studentId as Id<"profiles">,
-          activityType: "matching",
-          curriculumScope:
-            selectedModule !== null
-              ? { type: "module", moduleNumber: selectedModule }
-              : { type: "all_units" },
-          results,
-        });
-      } catch (err) {
-        console.error("Failed to record matching session:", err);
-      }
-    },
-    [studentId, selectedModule],
-  );
-
+  const { onComplete, status, round, restart } = useStudySession("matching", selectedModule);
   if (showGame) {
     return (
       <div>
-        <div className="mb-6 max-w-2xl mx-auto px-4">
-          <Link
-            href="/student/study"
-            className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-          >
-            ← Back to Study Hub
-          </Link>
-        </div>
-        <MatchingGame terms={sessionTerms} onComplete={handleComplete} />
+        {!status && (
+          <div className="mb-6 max-w-2xl mx-auto px-4">
+            <Link
+              href="/student/study"
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+            >
+              ← Back to Study Hub
+            </Link>
+          </div>
+        )}
+        <MatchingGame terms={sessionTerms} onComplete={onComplete} key={round} onReplay={restart} />
+        {status}
       </div>
     );
   }
@@ -116,7 +90,7 @@ export function MatchingPageClient({
         </Link>
         <h1 className="text-3xl font-display font-bold text-foreground mt-2">Matching Game</h1>
         <p className="text-muted-foreground">
-          Match terms with their definitions. Select a module or play with all terms.
+          Match each term with its definition. {Math.min(6, sessionTerms.length)} pairs per game.
         </p>
       </div>
 

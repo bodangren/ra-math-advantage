@@ -78,10 +78,14 @@ describe("MatchingGame", () => {
     vi.useRealTimers();
   });
 
-  it("renders a 3x4 grid of 12 cards from 6 terms", () => {
+  it("shows two columns of full terms and definitions", () => {
     render(<MatchingGame terms={mockTerms} onComplete={mockOnComplete} />);
     const cards = screen.getAllByRole("button");
     expect(cards).toHaveLength(12);
+    expect(cards[0].parentElement).toHaveClass("grid-cols-2");
+    expect(cards[0]).not.toHaveClass("aspect-square");
+    expect(cards[0].querySelector("span")).not.toHaveClass("line-clamp-4");
+    expect(cards[0]).toHaveAttribute("aria-pressed", "false");
   });
 
   it("displays term and definition cards", () => {
@@ -185,7 +189,12 @@ describe("MatchingGame", () => {
     }
 
     await waitFor(() => {
-      expect(screen.getByText(/completion/i)).toBeInTheDocument();
+      expect(screen.getByText(/Pairs: 6/i)).toBeVisible();
+      expect(screen.getByText(/Wrong tries: 0/i)).toBeVisible();
+      expect(screen.getByRole("link", { name: /Back to Study Hub/i })).toHaveAttribute(
+        "href",
+        "/student/study",
+      );
     });
 
     expect(mockOnComplete).toHaveBeenCalledWith(

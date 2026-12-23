@@ -9,6 +9,7 @@ interface BaseReviewSessionProps<T extends StudyTerm> {
   renderHeader: (currentIndex: number, total: number) => React.ReactNode;
   noTermsTitle: string;
   noTermsMessage: string;
+  onRate?: (term: T, rating: StudySessionRating) => Promise<void>;
   onComplete: (results: StudySessionResult) => void;
 }
 
@@ -22,6 +23,7 @@ export function BaseReviewSession<T extends StudyTerm>({
   noTermsTitle,
   noTermsMessage,
   onComplete,
+  onRate,
 }: BaseReviewSessionProps<T>) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [state, setState] = useState<StudySessionState>("prompt");
@@ -30,12 +32,27 @@ export function BaseReviewSession<T extends StudyTerm>({
   const [itemsIncorrect, setItemsIncorrect] = useState(0);
   const [startTime] = useState(() => Date.now());
 
+  const [saving, setSaving] = useState(false);
+  const [failed, setFailed] = useState<StudySessionRating | null>(null);
   const handleFlip = useCallback(() => {
     setState("flip");
   }, []);
 
   const handleRate = useCallback(
-    (rating: StudySessionRating) => {
+    async (rating: StudySessionRating) => {
+      if (onRate) {
+        if (saving) return;
+        setSaving(true);
+        try {
+          await onRate(terms[currentIndex], rating);
+          setFailed(null);
+        } catch {
+          setFailed(rating);
+          return;
+        } finally {
+          setSaving(false);
+        }
+      }
       const { isCorrect } = RATING_DELTAS[rating];
 
       const newSeen = itemsSeen + 1;
@@ -61,7 +78,17 @@ export function BaseReviewSession<T extends StudyTerm>({
         setState("prompt");
       }
     },
-    [currentIndex, terms.length, itemsSeen, itemsCorrect, itemsIncorrect, startTime, onComplete],
+    [
+      onRate,
+      saving,
+      currentIndex,
+      terms,
+      itemsSeen,
+      itemsCorrect,
+      itemsIncorrect,
+      startTime,
+      onComplete,
+    ],
   );
 
   if (terms.length === 0) {
@@ -132,18 +159,32 @@ export function BaseReviewSession<T extends StudyTerm>({
               <p className="text-foreground mt-4">{currentTerm.definition}</p>
             </div>
 
-            <div className="grid grid-cols-4 gap-3">
-              {(Object.keys(RATING_DELTAS) as StudySessionRating[]).map((rating) => (
+            {failed ? (
+              <div role="alert">
+                Not saved.{" "}
                 <button
-                  key={rating}
-                  onClick={() => handleRate(rating)}
-                  className="rounded-lg border border-border bg-card px-4 py-3 text-sm font-medium text-foreground hover:bg-muted transition-colors capitalize"
-                  data-testid={`rate-${rating}`}
+                  className="rounded-lg border border-border px-4 py-3"
+                  disabled={saving}
+                  onClick={() => void handleRate(failed)}
                 >
-                  {rating}
+                  Retry
                 </button>
-              ))}
-            </div>
+              </div>
+            ) : (
+              <div className="grid grid-cols-4 gap-3">
+                {(Object.keys(RATING_DELTAS) as StudySessionRating[]).map((rating) => (
+                  <button
+                    key={rating}
+                    disabled={saving}
+                    onClick={() => void handleRate(rating)}
+                    className="rounded-lg border border-border bg-card px-4 py-3 text-sm font-medium text-foreground hover:bg-muted transition-colors capitalize"
+                    data-testid={`rate-${rating}`}
+                  >
+                    {rating}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         )}
       </div>

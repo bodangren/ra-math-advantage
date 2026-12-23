@@ -1196,6 +1196,7 @@ export default defineSchema({
     .index("by_student_and_status", ["studentId", "completedAt"]),
 
   study_sessions: defineTable({
+    attemptId: v.optional(v.string()),
     userId: v.id("profiles"),
     activityType: v.union(
       v.literal("flashcards"),
@@ -1219,6 +1220,7 @@ export default defineSchema({
     createdAt: v.number(),
   })
     .index("by_user", ["userId"])
+    .index("by_user_and_attempt", ["userId", "attemptId"])
     .index("by_user_and_activity", ["userId", "activityType"])
     .index("by_user_and_started", ["userId", "startedAt"]),
 
@@ -1265,6 +1267,7 @@ export default defineSchema({
     .index("by_user_and_term", ["userId", "termSlug"]),
 
   due_reviews: defineTable({
+    lastRatingId: v.optional(v.string()),
     userId: v.id("profiles"),
     termSlug: v.string(),
     scheduledFor: v.number(),

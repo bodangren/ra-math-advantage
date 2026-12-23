@@ -1,10 +1,11 @@
 "use client";
 
-import { BaseReviewSession } from "@math-platform/study-hub-core";
+import { BaseReviewSession, type StudySessionRating } from "@math-platform/study-hub-core";
 import type { GlossaryTerm } from "@/lib/study/types";
 
 interface ReviewSessionProps {
   terms: GlossaryTerm[];
+  onRate?: (term: GlossaryTerm, rating: StudySessionRating) => Promise<void>;
   onComplete: (results: {
     itemsSeen: number;
     itemsCorrect: number;
@@ -19,7 +20,7 @@ interface ReviewSessionProps {
  * @param {ReviewSessionProps} props - Review session configuration.
  * @returns {JSX.Element} A review session.
  */
-export function ReviewSession({ terms, onComplete }: ReviewSessionProps) {
+export function ReviewSession({ terms, onRate, onComplete }: ReviewSessionProps) {
   const renderHeader = (currentIndex: number, total: number) => (
     <div className="flex items-center justify-between" data-testid="review-header">
       <div>
@@ -36,8 +37,9 @@ export function ReviewSession({ terms, onComplete }: ReviewSessionProps) {
     <BaseReviewSession
       terms={terms}
       renderHeader={renderHeader}
-      noTermsTitle="All Caught Up!"
-      noTermsMessage="You have no terms due for review today. Great job!"
+      noTermsTitle="No terms due"
+      noTermsMessage="No terms are due for review now."
+      onRate={onRate}
       onComplete={onComplete}
     />
   );

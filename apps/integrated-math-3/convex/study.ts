@@ -4,21 +4,8 @@ import { internalMutation, internalQuery } from "./_generated/server";
 import { v } from "convex/values";
 import type { MutationCtx, QueryCtx } from "./_generated/server";
 import type { Id } from "./_generated/dataModel";
-import { proficiencyBand, updateMastery } from "../lib/study/srs";
+import { proficiencyBand, updateMastery, processReview as scheduleReview } from "../lib/study/srs";
 import { getGlossaryTermBySlug } from "../lib/study/glossary";
-
-const fsrsStateValidator = v.object({
-  due: v.union(v.string(), v.number()),
-  stability: v.number(),
-  difficulty: v.number(),
-  elapsed_days: v.number(),
-  scheduled_days: v.number(),
-  reps: v.number(),
-  lapses: v.number(),
-  learning_steps: v.optional(v.number()),
-  state: v.number(),
-  last_review: v.optional(v.union(v.string(), v.number(), v.null())),
-});
 
 type SavePracticeTestResultArgs = {
   userId: Id<"profiles">;
@@ -40,6 +27,7 @@ type GetPracticeTestResultsArgs = {
 };
 
 type RecordStudySessionArgs = {
+  attemptId?: string;
   userId: Id<"profiles">;
   activityType: "flashcards" | "matching" | "speed_round" | "srs_review" | "practice_test";
   curriculumScope?: {
@@ -65,6 +53,7 @@ type ProcessReviewArgs = {
   userId: Id<"profiles">;
   termSlug: string;
   rating: "again" | "hard" | "good" | "easy";
+  attemptId?: string;
   masteryDelta: number;
   fsrsState: {
     due: string | number;
@@ -95,10 +84,26 @@ type GetTermMasteryByUnitArgs = {
 /**
  * Processes a spaced-repetition review for a glossary term.
  * @param {MutationCtx} ctx - The mutation context
- * @param {ProcessReviewArgs} args - The review data including term, rating, and FSRS state
+ * @param input - The student, term and rating. The mutation computes the schedule on the server.
  * @returns {{ success: boolean }} Object with success status
  */
-export async function processReviewHandler(ctx: MutationCtx, args: ProcessReviewArgs) {
+export async function processReviewHandler(
+  ctx: MutationCtx,
+  input:
+    | ProcessReviewArgs
+    | Required<Pick<ProcessReviewArgs, "termSlug" | "rating" | "userId" | "attemptId">>,
+) {
+  const existingReview = await ctx.db
+    .query("due_reviews")
+    .withIndex("by_user_and_term", (q) =>
+      q.eq("userId", input.userId).eq("termSlug", input.termSlug),
+    )
+    .first();
+
+  if (input.attemptId && existingReview?.lastRatingId === input.attemptId) return { success: true };
+  const args: ProcessReviewArgs =
+    "fsrsState" in input ? input : { ...input, ...scheduleReview(existingReview, input.rating) };
+
   const now = args.now ?? Date.now();
   const isCorrect = args.rating !== "again";
 
@@ -132,15 +137,11 @@ export async function processReviewHandler(ctx: MutationCtx, args: ProcessReview
     });
   }
 
-  const existingReview = await ctx.db
-    .query("due_reviews")
-    .withIndex("by_user_and_term", (q) => q.eq("userId", args.userId).eq("termSlug", args.termSlug))
-    .first();
-
   const isDue = args.scheduledFor <= now;
 
   if (existingReview) {
     await ctx.db.patch(existingReview._id, {
+      ...(args.attemptId && { lastRatingId: args.attemptId }),
       fsrsState: args.fsrsState,
       scheduledFor: args.scheduledFor,
       isDue,
@@ -150,6 +151,7 @@ export async function processReviewHandler(ctx: MutationCtx, args: ProcessReview
     await ctx.db.insert("due_reviews", {
       userId: args.userId,
       termSlug: args.termSlug,
+      ...(args.attemptId && { lastRatingId: args.attemptId }),
       fsrsState: args.fsrsState,
       scheduledFor: args.scheduledFor,
       isDue,
@@ -299,7 +301,17 @@ export async function savePracticeTestResultHandler(
 export async function recordStudySessionHandler(ctx: MutationCtx, args: RecordStudySessionArgs) {
   const now = Date.now();
 
+  if (args.attemptId) {
+    const existing = await ctx.db
+      .query("study_sessions")
+      .withIndex("by_user_and_attempt", (q) =>
+        q.eq("userId", args.userId).eq("attemptId", args.attemptId),
+      )
+      .unique();
+    if (existing) return { sessionId: existing._id };
+  }
   const sessionId = await ctx.db.insert("study_sessions", {
+    ...(args.attemptId && { attemptId: args.attemptId }),
     userId: args.userId,
     activityType: args.activityType,
     curriculumScope: args.curriculumScope ?? { type: "all_units" },
@@ -460,6 +472,7 @@ export const savePracticeTestResult = internalMutation({
  */
 export const recordStudySession = internalMutation({
   args: {
+    attemptId: v.string(),
     userId: v.id("profiles"),
     activityType: v.union(
       v.literal("flashcards"),
@@ -553,12 +566,12 @@ export const processReview = internalMutation({
     userId: v.id("profiles"),
     termSlug: v.string(),
     rating: v.union(v.literal("again"), v.literal("hard"), v.literal("good"), v.literal("easy")),
-    masteryDelta: v.number(),
-    fsrsState: fsrsStateValidator,
-    scheduledFor: v.number(),
-    now: v.optional(v.number()),
+    attemptId: v.string(),
   },
-  handler: processReviewHandler,
+  handler: async (ctx, args) => {
+    if (!getGlossaryTermBySlug(args.termSlug)) throw new Error("Unknown glossary term");
+    return processReviewHandler(ctx, args);
+  },
 });
 
 /**

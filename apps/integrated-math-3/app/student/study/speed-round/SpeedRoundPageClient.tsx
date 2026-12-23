@@ -6,13 +6,11 @@ import { useSearchParams } from "next/navigation";
 import { SpeedRoundGame } from "@/components/student/SpeedRoundGame";
 import type { GlossaryTerm } from "@/lib/study/types";
 import { getGlossaryTermsByModule } from "@/lib/study/glossary";
-import { fetchInternalMutation, internal } from "@/lib/convex/server";
-import type { Id } from "@/convex/_generated/dataModel";
+import { useStudySession } from "../useStudySession";
 
 interface SpeedRoundPageClientProps {
   allTerms: GlossaryTerm[];
   moduleNumbers: number[];
-  studentId: string;
 }
 
 /**
@@ -21,11 +19,7 @@ interface SpeedRoundPageClientProps {
  *
  * @returns {JSX.Element} The rendered SpeedRoundPageClient JSX.
  */
-export function SpeedRoundPageClient({
-  allTerms,
-  moduleNumbers,
-  studentId,
-}: SpeedRoundPageClientProps) {
+export function SpeedRoundPageClient({ allTerms, moduleNumbers }: SpeedRoundPageClientProps) {
   const searchParams = useSearchParams();
   const [selectedModule, setSelectedModule] = useState<number | null>(() => {
     const moduleParam = searchParams.get("module");
@@ -65,30 +59,7 @@ export function SpeedRoundPageClient({
     setShowGame(true);
   };
 
-  const handleComplete = useCallback(
-    async (results: {
-      itemsSeen: number;
-      itemsCorrect: number;
-      itemsIncorrect: number;
-      durationSeconds: number;
-    }) => {
-      try {
-        await fetchInternalMutation(internal.study.recordStudySession, {
-          userId: studentId as Id<"profiles">,
-          activityType: "speed_round",
-          curriculumScope:
-            selectedModule !== null
-              ? { type: "module", moduleNumber: selectedModule }
-              : { type: "all_units" },
-          results,
-        });
-      } catch (err) {
-        console.error("Failed to record speed round session:", err);
-      }
-    },
-    [studentId, selectedModule],
-  );
-
+  const { onComplete, status } = useStudySession("speed_round", selectedModule);
   if (showGame) {
     return (
       <div>
@@ -100,7 +71,8 @@ export function SpeedRoundPageClient({
             ← Back to Study Hub
           </Link>
         </div>
-        <SpeedRoundGame terms={sessionTerms} onComplete={handleComplete} />
+        <SpeedRoundGame terms={sessionTerms} onComplete={onComplete} />
+        {status}
       </div>
     );
   }

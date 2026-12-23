@@ -1,5 +1,5 @@
 import { createEmptyCard, Card, Rating, FSRS, Grade } from "ts-fsrs";
-import type { ScheduledTerm, ReviewResult, ProficiencyBand } from "./types";
+import type { ScheduledTerm, ProficiencyBand } from "./types";
 
 const fsrs = new FSRS({});
 
@@ -18,10 +18,10 @@ export function scheduleNewTerm(termSlug: string): ScheduledTerm {
 
 /** Processes an SRS review, returning the updated FSRS state and mastery delta. */
 export function processReview(
-  scheduledTerm: ScheduledTerm,
+  scheduledTerm: ScheduledTerm | null,
   rating: "again" | "hard" | "good" | "easy",
-): ReviewResult {
-  const card = scheduledTerm.fsrsState as Card;
+) {
+  const card = scheduledTerm ? (scheduledTerm.fsrsState as Card) : createEmptyCard();
   const now = new Date();
   const schedulingCards = fsrs.repeat(card, now);
   const ratingMap: Record<string, Grade> = {
@@ -42,7 +42,15 @@ export function processReview(
 
   return {
     masteryDelta,
-    fsrsState: review.card as unknown,
+    fsrsState: {
+      ...review.card,
+      due: review.card.due.getTime(),
+      last_review: now.getTime(),
+      // The stored cards keep elapsed_days for compatibility with earlier FSRS records.
+      elapsed_days: card.last_review
+        ? Math.max(0, Math.floor((now.getTime() - new Date(card.last_review).getTime()) / 86400000))
+        : 0,
+    },
     scheduledFor: review.card.due.getTime(),
   };
 }

@@ -1,17 +1,15 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { FlashcardPlayer } from "@/components/student/FlashcardPlayer";
 import type { GlossaryTerm } from "@/lib/study/types";
 import { getGlossaryTermsByModule } from "@/lib/study/glossary";
-import { fetchInternalMutation, internal } from "@/lib/convex/server";
-import type { Id } from "@/convex/_generated/dataModel";
+import { useStudySession } from "../useStudySession";
 
 interface FlashcardsPageClientProps {
   allTerms: GlossaryTerm[];
   moduleNumbers: number[];
-  studentId: string;
 }
 
 /**
@@ -20,13 +18,9 @@ interface FlashcardsPageClientProps {
  *
  * @returns {JSX.Element} The rendered FlashcardsPageClient JSX.
  */
-export function FlashcardsPageClient({
-  allTerms,
-  moduleNumbers,
-  studentId,
-}: FlashcardsPageClientProps) {
+export function FlashcardsPageClient({ allTerms, moduleNumbers }: FlashcardsPageClientProps) {
   const [selectedModule, setSelectedModule] = useState<number | null>(null);
-  const [sessionTerms, setSessionTerms] = useState<GlossaryTerm[]>([]);
+  const [sessionTerms, setSessionTerms] = useState<GlossaryTerm[]>(allTerms);
   const [showPlayer, setShowPlayer] = useState(false);
 
   const handleModuleSelect = (moduleNumber: number | null) => {
@@ -42,30 +36,7 @@ export function FlashcardsPageClient({
     setShowPlayer(true);
   };
 
-  const handleComplete = useCallback(
-    async (results: {
-      itemsSeen: number;
-      itemsCorrect: number;
-      itemsIncorrect: number;
-      durationSeconds: number;
-    }) => {
-      try {
-        await fetchInternalMutation(internal.study.recordStudySession, {
-          userId: studentId as Id<"profiles">,
-          activityType: "flashcards",
-          curriculumScope:
-            selectedModule !== null
-              ? { type: "module", moduleNumber: selectedModule }
-              : { type: "all_units" },
-          results,
-        });
-      } catch (err) {
-        console.error("Failed to record flashcard session:", err);
-      }
-    },
-    [studentId, selectedModule],
-  );
-
+  const { onComplete, status, onRate } = useStudySession("flashcards", selectedModule);
   if (showPlayer) {
     return (
       <div>
@@ -77,7 +48,8 @@ export function FlashcardsPageClient({
             ← Back to Study Hub
           </Link>
         </div>
-        <FlashcardPlayer terms={sessionTerms} onComplete={handleComplete} />
+        <FlashcardPlayer terms={sessionTerms} onComplete={onComplete} onRate={onRate} />
+        {status}
       </div>
     );
   }

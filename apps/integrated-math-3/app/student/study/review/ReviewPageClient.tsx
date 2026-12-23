@@ -1,171 +1,90 @@
 "use client";
 
-import { useState, useCallback, useEffect } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { ReviewSession } from "@/components/student/ReviewSession";
 import type { GlossaryTerm } from "@/lib/study/types";
 import { getGlossaryTermBySlug } from "@/lib/study/glossary";
-import { fetchInternalQuery, fetchInternalMutation, internal } from "@/lib/convex/server";
-import type { Id } from "@/convex/_generated/dataModel";
+import { useStudySession } from "../useStudySession";
 
-interface ReviewPageClientProps {
-  studentId: string;
+async function loadReviews(signal: AbortSignal) {
+  const response = await fetch("/api/study", { signal, cache: "no-store" });
+  if (!response.ok) throw new Error("Unavailable");
+  const slugs: unknown = await response.json();
+  if (!Array.isArray(slugs)) throw new Error("Invalid review list");
+  return slugs.map((slug) => {
+    const term = typeof slug === "string" && getGlossaryTermBySlug(slug);
+    if (!term) throw new Error("Unknown term");
+    return term;
+  });
 }
 
-interface DueTerm {
-  termSlug: string;
-  fsrsState: unknown;
-  scheduledFor: number;
-}
-
-/**
- * Client-side spaced-repetition review page that loads due glossary terms
- * and presents an interactive review session.
- *
- * @returns {JSX.Element} The rendered ReviewPageClient JSX.
- */
-export function ReviewPageClient({ studentId }: ReviewPageClientProps) {
-  const [dueTerms, setDueTerms] = useState<GlossaryTerm[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+export function ReviewPageClient() {
+  const [reviews, setReviews] = useState<GlossaryTerm[] | "loading" | "failed">("loading");
   const [showPlayer, setShowPlayer] = useState(false);
-
+  const [request, setRequest] = useState(0);
+  const { onComplete, onRate, status } = useStudySession("srs_review");
   useEffect(() => {
-    /**
-     * Loads due glossary terms from the server and filters them against
-     * the local glossary, then updates the dueTerms state.
-     */
-    async function loadDueTerms() {
-      try {
-        const due: DueTerm[] = await fetchInternalQuery(internal.study.getDueTerms, {
-          userId: studentId as Id<"profiles">,
-        });
-        const terms: GlossaryTerm[] = [];
-        for (const d of due) {
-          const term = getGlossaryTermBySlug(d.termSlug);
-          if (term) {
-            terms.push(term);
-          }
-        }
-        setDueTerms(terms);
-      } catch (err) {
-        console.error("Failed to load due terms:", err);
-        setDueTerms([]);
-      } finally {
-        setIsLoading(false);
-      }
-    }
-    void loadDueTerms();
-  }, [studentId]);
-
-  const handleComplete = useCallback(
-    async (results: {
-      itemsSeen: number;
-      itemsCorrect: number;
-      itemsIncorrect: number;
-      durationSeconds: number;
-    }) => {
-      try {
-        await fetchInternalMutation(internal.study.recordStudySession, {
-          userId: studentId as Id<"profiles">,
-          activityType: "srs_review",
-          results: {
-            itemsSeen: results.itemsSeen,
-            itemsCorrect: results.itemsCorrect,
-            itemsIncorrect: results.itemsIncorrect,
-            durationSeconds: results.durationSeconds,
-          },
-        });
-      } catch (err) {
-        console.error("Failed to record session:", err);
-      }
-    },
-    [studentId],
-  );
-
-  if (isLoading) {
-    return (
-      <div className="max-w-2xl mx-auto py-12 px-4 text-center">
-        <div className="animate-pulse space-y-4">
-          <div className="h-8 bg-muted rounded w-48 mx-auto" />
-          <div className="h-4 bg-muted rounded w-64 mx-auto" />
-        </div>
-      </div>
-    );
-  }
-
-  if (showPlayer) {
-    return (
-      <div>
-        <div className="mb-6 max-w-2xl mx-auto px-4">
-          <Link
-            href="/student/study"
-            className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-          >
-            ← Back to Study Hub
-          </Link>
-        </div>
-        <ReviewSession terms={dueTerms} onComplete={handleComplete} />
-      </div>
-    );
-  }
-
+    const controller = new AbortController();
+    const { signal } = controller;
+    void loadReviews(signal)
+      .then((terms) => {
+        if (!signal.aborted) setReviews(terms);
+      })
+      .catch(() => {
+        if (!signal.aborted) setReviews("failed");
+      });
+    return () => controller.abort();
+  }, [request]);
   return (
-    <div className="max-w-2xl mx-auto space-y-8 py-8 px-4">
-      <div className="space-y-1">
-        <Link
-          href="/student/study"
-          className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-        >
-          ← Back to Study Hub
-        </Link>
-        <h1 className="text-3xl font-display font-bold text-foreground mt-2">SRS Review</h1>
-        <p className="text-muted-foreground">
-          Review terms scheduled by the spaced repetition system
-        </p>
-      </div>
-
-      {dueTerms.length === 0 ? (
-        <div className="rounded-xl border border-border bg-card p-8 text-center">
-          <div className="mb-4">
-            <svg
-              className="mx-auto h-16 w-16 text-green-500"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-              />
-            </svg>
-          </div>
-          <h2 className="text-xl font-display font-semibold text-foreground mb-2">
-            All Caught Up!
-          </h2>
-          <p className="text-muted-foreground">
-            You have no terms due for review today. Great job!
-          </p>
-        </div>
+    <div className="mx-auto max-w-2xl space-y-6 px-4 py-8">
+      <Link href="/student/study" className="text-sm text-muted-foreground hover:text-foreground">
+        ← Back to Study Hub
+      </Link>
+      {showPlayer && Array.isArray(reviews) ? (
+        <>
+          <ReviewSession terms={reviews} onRate={onRate} onComplete={onComplete} />
+          {status}
+        </>
       ) : (
-        <div className="space-y-6">
-          <div className="rounded-xl border border-border bg-card p-6">
-            <div className="text-center space-y-2">
-              <p className="text-4xl font-display font-bold text-primary">{dueTerms.length}</p>
-              <p className="text-muted-foreground">
-                term{dueTerms.length !== 1 ? "s" : ""} due for review
+        <>
+          <h1 className="text-3xl font-display font-bold text-foreground">
+            Review scheduled terms
+          </h1>
+          {reviews === "loading" ? (
+            <p role="status">Loading reviews…</p>
+          ) : reviews === "failed" ? (
+            <div role="alert">
+              <p>We could not load your reviews.</p>
+              <button
+                className="mt-4 rounded-lg border border-border px-4 py-2"
+                onClick={() => {
+                  setReviews("loading");
+                  setRequest((n) => n + 1);
+                }}
+              >
+                Retry
+              </button>
+            </div>
+          ) : reviews.length === 0 ? (
+            <div className="rounded-xl border border-border bg-card p-6">
+              <p>No terms are due for review now.</p>
+              <p className="mt-2">
+                <Link className="underline" href="/student/study/flashcards">
+                  Open Flashcards
+                </Link>{" "}
+                and rate a term to schedule a review.
               </p>
             </div>
-          </div>
-
-          <button
-            onClick={() => setShowPlayer(true)}
-            className="w-full rounded-lg bg-primary px-6 py-3 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
-          >
-            Start SRS Review ({dueTerms.length} cards)
-          </button>
-        </div>
+          ) : (
+            <button
+              onClick={() => setShowPlayer(true)}
+              className="w-full rounded-lg bg-primary px-6 py-3 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+            >
+              Start Review ({reviews.length} {reviews.length === 1 ? "card" : "cards"})
+            </button>
+          )}
+        </>
       )}
     </div>
   );
