@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "role": "closeout",
+  "run_id": 16266,
+  "track": "ui-ux-review_20261223",
+  "phase": "track closeout",
+  "baseline_sha": "92e9804f2dcaa34759569a8de1c272703ea477d4",
+  "audited_head_sha": "92e9804f2dcaa34759569a8de1c272703ea477d4",
+  "status": "pass",
+  "summary": "Closeout archived the review card. The lane is light: no reviews and no final acceptance. The closeout check passed.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "lane command: LANE light, REVIEWS none, ACCEPTANCE none",
+    "79a9b3a63 is on origin/master",
+    "the plan has 3 completed tasks, each with a commit SHA",
+    "git grep found one reference to the old track path, the registry link",
+    "archive commit d278127ab79cb05d2527e60a08df1a381c3d7b30"
+  ],
+  "commands": [
+    "measure_interphase_checks.py lane --repo . --track ui-ux-review_20261223 --phase 'Phase 1': light",
+    "measure_interphase_checks.py closeout --repo . --track ui-ux-review_20261223: PASS"
+  ],
+  "changed_files": [
+    "measure/tracks.md",
+    "measure/archive/ui-ux-review_20261223/plan.md",
+    "measure/archive/ui-ux-review_20261223/metadata.json",
+    "measure/archive/ui-ux-review_20261223/automation-supervisor-closeout-manifest.json"
+  ],
+  "retry_recommendation": "none",
+  "confidence": "high"
+}
