@@ -317,14 +317,16 @@ This is in-scope implementation. Use the existing graph repair plans as detailed
   Earlier Unit 1 source reviews are in `e3cc8eec` and `3e20e0d0`. The 33 task records do not grant individual mastery. The separate catalog approval remains open.
 - [~] Task 3.6: Verify graph corrections through actual learning decisions.
   - [~] Include all 116 [high school interface and usability findings](../../reports/ui-ux-review-hs-math-2026-12-23.md) in the four-course readiness goal. Retain the curriculum, placement, reporting and school release requirements. Use each finding's identifier and verification steps. Check the built app at phone and laptop widths. Keep Business Math separate.
-    - [~] HSL-2 and HSL-1. Update lesson progress and locks after a save. Give students a working exit from the last phase.
-    - [~] HSH-1, HSH-2, HSH-34 and HSH-16. Load due terms, save results and verify flashcards and matching.
-    - [~] HST-4 and HST-3. Restore teacher practice review and link the assignment page from teacher navigation.
-    - [~] HSH-4. Check contrast on the IM3 curriculum page in dark mode. Verify that a new publication replaces an empty curriculum on the next request.
-    - [~] HST-2. Verify class creation, student accounts, enrollment and assignment with an assigned teacher.
-    - [~] HST-1. Verify authorized password resets and subsequent sign-in in all four courses.
-    - [ ] Resolve the 88 confusing behaviors. Start with math display, answer checks, phone navigation and the AP dashboard.
-    - [ ] Resolve the 17 remaining presentation issues. Check keyboard access, dark mode and tablet layouts before release.
+    - [x] HSL-2 and HSL-1 in `dd0b541a8`. Save a phase. Return to it and reopen the next phase. Reload and check the saved position. Two local students completed Lesson 1.1. Each used 23 authenticated phase saves and 12 practice submissions before the final browser step. Both saw 24 of 24 phases complete. One opened Lesson 1.2. The other returned to the dashboard.
+    - [x] HSH-1, HSH-2, HSH-34 and HSH-16 in `905afa7ed`. Start the 76-card session. Complete the six cards from Module 3. Rate one card Again. Review it when due. Check all four session types in storage. Block the request and retry it. Check full definitions at 360 pixels.
+    - [x] HST-4 and HST-3 in `68be07988`. Select Practice review. Open a student with overdue practice in two clicks from the dashboard. Open Lessons from teacher navigation.
+    - [x] HSH-4 in `560f63198`. Check the same app before and after publication. The page changed from zero to nine modules without a restart. The lowest sampled card text contrast was 5.26 to 1 in light mode and 6.58 to 1 in dark mode.
+    - [x] HST-2 in `dc8dda5ad`. Create a class and a student account. Enroll the student in a second class. Assign a lesson. Check that the student can open it without prior credit.
+    - [x] HST-1. Confirm the selected student and display the password once in `ed7ace075`. Check current class access in IM1 `efc299b0c`, IM2 `d1c211ece`, IM3 `dc8dda5ad` and AP Precalculus `fca663809`. In each local app, the previous password failed. The new password opened the dashboard in a fresh session. These checks do not establish session revocation or a required change at first sign-in.
+    - [x] HST-9 in `68be07988`. Open Settings from Lessons. Check that the navigation clears the header at 375 pixels.
+    - [x] Check all four local builds with synthetic accounts in Chrome. The IM3 suite passed 8,672 tests and skipped five. The package suite passed 3,958 tests on rerun after one timeout. The final publication and study checks passed 12 tests. Formatting, lint, type checks, package builds and the project doctor passed. Keep the school release checks open.
+    - [ ] Resolve the remaining 87 confusing behaviors. Start with HSL-21, HSP-2, HSP-4, HSP-5, HSH-12 and HSH-5. Verify the final time and title for HSH-3. Check Settings separately for HST-30.
+    - [ ] Resolve the 17 presentation issues. Check keyboard access, dark mode and tablet layouts before release.
   - [x] Check [prerequisite decisions](./hs-curricular-coherence-review.md#prerequisite-decisions-on-23-december). Reject raw placement links in `e12134fe7`. Check class results on both skills in `5fa3ad65e`. Clarify AP practice in `7d06072e0` and teacher review in `aac46f052`.
   - [x] Reconcile [AP prerequisites](./hs-curricular-coherence-review.md#prerequisite-decisions-on-23-december) in `501b9af9b`. Correct the backend type check in `e94d925e4`. Verify separate teacher questions in `fb8f16c4d` and student checks in `3db0eff77`. Test both available and missing activities in a local class.
   - [ ] Verify two eligible independent problem families for each retained pilot requirement. Check the conjugate zero skill separately. Verify direct entry and return to the original skill at school. Keep automatic placement off until approval.
