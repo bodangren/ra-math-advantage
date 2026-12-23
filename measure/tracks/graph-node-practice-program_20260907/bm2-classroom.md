@@ -90,3 +90,13 @@ The skill test used a simulated clock and the application handlers for Lesson 2.
 Two Chrome tests passed in manual mode. Both passed again with simulated OpenAI grading. The student used the keyboard to submit an incorrect check. The explanation received focus and remained available after reload. The teacher entered, canceled and saved a correction. The student opened a revision and pressed Enter twice without submitting it. The student then changed a formula and submitted attempt 2. Both reports showed a pending review without skill credit. The original grade and both formulas remained available. The simulator received four requests including the retake.
 
 The regression run passed 855 tests in 80 suites. The focused run passed 57 tests in five suites. It covered 513 of 529 lines in five files. The root format, lint, type and build checks passed. The Business Math type check and production build passed. The tests used the existing Vitest fixtures and an isolated local Convex backend. Check assistive technology, network sign-in and a review across real school days before release.
+
+## Capstone defense in the gradebook on 23 December 2026
+
+Use the capstone gradebook to find students who still need a live defense. **Not recorded** means the current attempt has no recorded defense. **Try again** means the student needs another defense. **Meets expectations** applies only to that attempt. Open the attempt to read or correct the feedback.
+
+The gradebook shows the workbook score separately. It omits the teacher's comments from the class view. It checks the student, activity, attempt number, submission and time before showing the outcome. A new submission needs its own defense.
+
+Both Chrome tests passed on a local copy of the demo database with manual grading. The teacher recorded **Try again** and saved the grade. Changing the outcome to **Meets expectations** kept the grade. The student submitted a revision. The gradebook showed a pending review and **Not recorded**. The student could still read the earlier feedback on the first attempt.
+
+All 3,258 Business Math tests and 3,952 shared package tests passed in the isolated copy. The separate test with simulated grading proposals also passed both Chrome checks. The focused run passed 208 tests in 19 files. It covered 621 of 717 lines in the four measured files. The 25-student rehearsal stopped before the defense checks. The earlier 2,176 submissions tested workbook grading. They do not verify defense tracking for a full class.
