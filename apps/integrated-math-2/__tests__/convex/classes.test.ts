@@ -194,7 +194,7 @@ it("distinguishes students who share a name across the roster, gradebook and sav
   });
   expect(
     await invoke(getStudentEvidence, ctx, { teacherId, classId: other, studentId }),
-  ).toMatchObject({ name: "Lee (@first)", className: "Section B" });
+  ).toMatchObject({ name: "Lee (@first)", username: "first", className: "Section B" });
 });
 
 it("keeps nonstudent labels out of the gradebook and saved answers", async () => {

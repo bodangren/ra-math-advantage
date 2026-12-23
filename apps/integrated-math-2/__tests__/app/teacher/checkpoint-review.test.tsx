@@ -455,6 +455,7 @@ it("prefixes every IM2 row and resets the key for another student, class or page
   const page = (id: string, classId: string, cursor?: string) => {
     fetchInternalQuery.mockResolvedValueOnce({
       name: "Same display name (@" + id + ")",
+      username: id,
       className: "Section " + classId,
       submissions: [1, 2].map((attemptNumber) => ({
         id: "private-" + attemptNumber,
@@ -492,6 +493,7 @@ it("prefixes every IM2 row and resets the key for another student, class or page
       "href",
       "/teacher/classes/" + classId,
     );
+    expect(screen.getByRole("button", { name: "Reset password for " + id })).toBeVisible();
     expect(screen.getByLabelText(label)).toHaveValue("");
     expect(rows()).toHaveValue(original.join("\n"));
   }

@@ -7,7 +7,7 @@ import {
   lessonStandards,
   recordedCheckpoint,
 } from "./learning";
-import { internalQuery } from "./_generated/server";
+import { internalMutation, internalQuery, type QueryCtx } from "./_generated/server";
 import type { Id } from "./_generated/dataModel";
 import { v, ConvexError } from "convex/values";
 import { generatePerpendicularBisector, nodeId } from "../lib/practice/perpendicular-bisector";
@@ -19,6 +19,7 @@ import {
 } from "./activities";
 import { completedCounts } from "./student";
 import { studentLabel, teacherAccount, teacherClass } from "./classes";
+import { activeAccount } from "./auth";
 export const getTeacherDashboardData = internalQuery({
   args: { teacherId: v.id("profiles") },
   returns: v.object({
@@ -42,6 +43,66 @@ export const getTeacherDashboardData = internalQuery({
     };
   },
 });
+
+async function enrolledStudent(
+  ctx: Pick<QueryCtx, "db">,
+  args: { teacherId: Id<"profiles">; classId: Id<"classes">; studentId: Id<"profiles"> },
+) {
+  const classroom = await teacherClass(ctx, args.teacherId, args.classId);
+  const enrollment = await ctx.db
+    .query("class_enrollments")
+    .withIndex("by_class_and_student", (q) =>
+      q.eq("classId", args.classId).eq("studentId", args.studentId),
+    )
+    .unique();
+  const student = await ctx.db.get(args.studentId);
+  const teacher = await ctx.db.get(args.teacherId);
+  if (
+    student?.role !== "student" ||
+    enrollment?.status !== "active" ||
+    student.organizationId !== teacher?.organizationId
+  )
+    throw new ConvexError("not_allowed");
+  return { classroom, enrollment, student };
+}
+
+export const resetStudentPassword = internalMutation({
+  args: {
+    teacherId: v.id("profiles"),
+    classId: v.string(),
+    studentId: v.string(),
+    passwordHash: v.string(),
+    passwordSalt: v.string(),
+    passwordHashIterations: v.number(),
+  },
+  returns: v.boolean(),
+  handler: async (ctx, args) => {
+    const classId = ctx.db.normalizeId("classes", args.classId);
+    const studentId = ctx.db.normalizeId("profiles", args.studentId);
+    if (!classId || !studentId) return false;
+    try {
+      await enrolledStudent(ctx, { teacherId: args.teacherId, classId, studentId });
+    } catch (error) {
+      if (error instanceof ConvexError && error.data === "not_allowed") return false;
+      throw error;
+    }
+    const student = await activeAccount(ctx, studentId);
+    if (!student) return false;
+    const credential = await ctx.db
+      .query("auth_credentials")
+      .withIndex("by_username", (q) => q.eq("username", student.username))
+      .unique();
+    if (credential?.profileId !== studentId) return false;
+    await ctx.db.patch(credential._id, {
+      passwordHash: args.passwordHash,
+      passwordSalt: args.passwordSalt,
+      passwordHashIterations: args.passwordHashIterations,
+      updatedAt: Date.now(),
+    });
+    return true;
+  },
+});
+
 export const getStudentEvidence = internalQuery({
   args: {
     teacherId: v.id("profiles"),
@@ -51,6 +112,7 @@ export const getStudentEvidence = internalQuery({
   },
   returns: v.object({
     name: v.string(),
+    username: v.string(),
     className: v.string(),
     nextCursor: v.union(v.null(), v.string()),
     submissions: v.array(
@@ -106,21 +168,7 @@ export const getStudentEvidence = internalQuery({
     ),
   }),
   handler: async (ctx, args) => {
-    const classroom = await teacherClass(ctx, args.teacherId, args.classId);
-    const enrollment = await ctx.db
-      .query("class_enrollments")
-      .withIndex("by_class_and_student", (q) =>
-        q.eq("classId", args.classId).eq("studentId", args.studentId),
-      )
-      .unique();
-    const student = await ctx.db.get(args.studentId);
-    const teacher = await ctx.db.get(args.teacherId);
-    if (
-      student?.role !== "student" ||
-      enrollment?.status !== "active" ||
-      student.organizationId !== teacher?.organizationId
-    )
-      throw new ConvexError("not_allowed");
+    const { classroom, enrollment, student } = await enrolledStudent(ctx, args);
     const page = await ctx.db
       .query("activity_submissions")
       .withIndex("by_user", (q) => q.eq("userId", args.studentId))
@@ -312,6 +360,7 @@ export const getStudentEvidence = internalQuery({
     );
     return {
       name: studentLabel(student),
+      username: student.username,
       className: classroom.name,
       submissions,
       nextCursor: page.isDone ? null : page.continueCursor,

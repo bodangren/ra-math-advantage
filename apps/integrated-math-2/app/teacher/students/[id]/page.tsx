@@ -1,3 +1,4 @@
+import { StudentPasswordReset } from "@math-platform/app-shell/components";
 import { EvidenceRows } from "@math-platform/lesson-renderer/components";
 import { LessonStandards } from "@/components/lesson/LessonStandards";
 import questions from "@/curriculum/questions.json";
@@ -137,6 +138,7 @@ export default async function StudentEvidence({
       <h1 className="text-3xl font-display my-6 [overflow-wrap:anywhere]">
         Saved answers for {evidence.name}
       </h1>
+      <StudentPasswordReset studentId={id} username={evidence.username} classId={classId} />
       {rows.length > 0 && (
         <section className="card-surface mb-6 space-y-2 p-5">
           <h2 className="text-xl">Copy IM2 checkpoints</h2>
