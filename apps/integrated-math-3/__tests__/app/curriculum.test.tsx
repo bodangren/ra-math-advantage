@@ -38,6 +38,11 @@ vi.mock("@/lib/convex/server", () => ({
 }));
 
 describe("CurriculumPage", () => {
+  it("reads the published curriculum on each request", async () => {
+    const page = await import("@/app/curriculum/page");
+    expect(page).toHaveProperty("dynamic", "force-dynamic");
+  });
+
   it("renders course title heading", async () => {
     const { default: CurriculumPage } = await import("@/app/curriculum/page");
     const jsx = await CurriculumPage();
@@ -51,6 +56,20 @@ describe("CurriculumPage", () => {
     render(jsx);
     expect(screen.getAllByText(/quadratic functions/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/polynomials/i).length).toBeGreaterThan(0);
+  });
+
+  it("uses the active theme for each module and its lessons", async () => {
+    const { default: CurriculumPage } = await import("@/app/curriculum/page");
+    render(await CurriculumPage());
+    const modules = screen.getAllByRole("article");
+    expect(modules).toHaveLength(2);
+    for (const card of modules) {
+      expect(card).toHaveClass("bg-card", "text-card-foreground");
+      expect(card).not.toHaveClass("bg-white");
+    }
+    expect(screen.getByRole("article", { name: "Quadratic Functions" })).toHaveTextContent(
+      "Intro to Quadratics",
+    );
   });
 
   it("renders lesson titles", async () => {

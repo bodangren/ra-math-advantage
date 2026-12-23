@@ -1,6 +1,9 @@
 import Link from 'next/link';
 import { fetchQuery, api } from '@/lib/convex/server';
 
+// A new publication can change the public catalog without a Worker deployment.
+export const dynamic = 'force-dynamic';
+
 interface CurriculumLesson {
   id: string;
   title: string;
@@ -50,8 +53,12 @@ export default async function CurriculumPage() {
       <div className="max-w-7xl mx-auto px-6 py-16 lg:py-24">
         <div className="grid lg:grid-cols-2 gap-6 lg:gap-8">
           {units.map((unit) => (
-            <div key={unit.unitNumber} className="group relative p-8 bg-white rounded-lg border border-border hover:border-primary/50 transition-all duration-300">
-              <div className="absolute top-6 right-6 font-mono-num text-6xl font-bold text-primary/10 group-hover:text-primary/20 transition-colors">
+            <article
+              key={unit.unitNumber}
+              aria-labelledby={`module-${unit.unitNumber}`}
+              className="group relative p-8 bg-card text-card-foreground rounded-lg border border-border hover:border-primary/50 transition-all duration-300"
+            >
+              <div aria-hidden="true" className="absolute top-6 right-6 font-mono-num text-6xl font-bold text-primary/10 group-hover:text-primary/20 transition-colors">
                 {String(unit.unitNumber).padStart(2, '0')}
               </div>
               <div className="relative space-y-4">
@@ -61,32 +68,32 @@ export default async function CurriculumPage() {
                   </span>
                   <span className="w-8 h-[1px] bg-border" />
                 </div>
-                <h2 className="font-display text-2xl font-semibold text-foreground">
+                <h2 id={`module-${unit.unitNumber}`} className="font-display text-2xl font-semibold">
                   {unit.title}
                 </h2>
                 {unit.description && (
-                  <p className="text-muted-foreground leading-relaxed">
+                  <p className="text-card-foreground/90 leading-relaxed">
                     {unit.description}
-                </p>
+                  </p>
                 )}
                 {unit.lessons.length > 0 && (
                   <div className="pt-4 border-t border-border">
-                    <p className="font-mono-num text-xs text-muted-foreground uppercase tracking-wider mb-3">
+                    <p className="font-mono-num text-xs text-card-foreground/90 uppercase tracking-wider mb-3">
                       {unit.lessons.length} lesson{unit.lessons.length !== 1 ? 's' : ''}
                     </p>
                     <ul className="space-y-2">
                       {unit.lessons.slice(0, 4).map((lesson) => (
-                        <li key={lesson.id} className="flex items-center gap-3 text-sm text-muted-foreground">
-                          <span className="font-mono-num text-xs text-primary/60 w-10">
+                        <li key={lesson.id} className="flex items-center gap-3 text-sm text-card-foreground/90">
+                          <span className="font-mono-num text-xs text-card-foreground/90 w-10">
                             {unit.unitNumber}.{lesson.orderIndex}
                           </span>
-                          <span className="text-foreground/80 group-hover:text-foreground transition-colors">
+                          <span className="text-card-foreground">
                             {lesson.title}
                           </span>
                         </li>
                       ))}
                       {unit.lessons.length > 4 && (
-                        <li className="text-sm text-muted-foreground italic">
+                        <li className="text-sm text-card-foreground/90 italic">
                           +{unit.lessons.length - 4} more lessons
                         </li>
                       )}
@@ -94,7 +101,7 @@ export default async function CurriculumPage() {
                   </div>
                 )}
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>
