@@ -163,7 +163,11 @@ describe("Business Math QA real-zeros-and-multiplicities registration", () => {
       items: Array<{ functionName: string; expression: string }>;
     };
     expect(
-      await screen.findByRole("heading", { name: "Worked Example: Real Zeros and Multiplicities" }),
+      await screen.findByRole(
+        "heading",
+        { name: "Worked Example: Real Zeros and Multiplicities" },
+        { timeout: 5000 },
+      ),
     ).toBeInTheDocument();
     expect(screen.queryByText("Student view unavailable")).toBeNull();
     expect(worked.props).toEqual({

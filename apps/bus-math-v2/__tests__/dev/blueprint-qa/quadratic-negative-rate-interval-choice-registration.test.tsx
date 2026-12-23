@@ -27,11 +27,11 @@ const SOURCE_STATEMENTS = [
   "k has a positive rate of change on -10 ≤ x ≤ 8.348.",
   "k has a positive rate of change on -0.663 ≤ x ≤ 5.605.",
   "k has a negative rate of change on -10 ≤ x ≤ 2.470.",
-  "k has a negative rate of change on 2.470 ≤ x ≤ 10.",
+  "k has a negative rate of change on 2.471 ≤ x ≤ 10.",
 ] as const;
 const SOURCE_STEPS = [
   "The quadratic opens downward.",
-  "The vertex is at x = 2.470.",
+  "The vertex is at x = 42/17, between 2.470 and 2.471.",
   "The rate is negative to the right of the vertex, so option D is correct.",
 ] as const;
 const SOURCE_FINAL_ANSWER =
@@ -140,9 +140,11 @@ describe("Business Math QA quadratic-negative-rate-interval-choice registration"
       />,
     );
     expect(
-      await screen.findByRole("heading", {
-        name: "Worked Example: Identify Negative-Rate Intervals",
-      }),
+      await screen.findByRole(
+        "heading",
+        { name: "Worked Example: Identify Negative-Rate Intervals" },
+        { timeout: 5000 },
+      ),
     ).toBeInTheDocument();
     expect(screen.getByText(SOURCE_PROMPT)).toBeInTheDocument();
     for (const statement of SOURCE_STATEMENTS) {

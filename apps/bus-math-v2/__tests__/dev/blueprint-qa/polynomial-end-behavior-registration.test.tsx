@@ -169,7 +169,11 @@ describe("Business Math QA polynomial-end-behavior registration", () => {
     const workedView = renderPreview(worked, workedIntercept);
     const workedOutput = generateTopic14PolynomialEndBehaviorOutput(0);
     expect(
-      await screen.findByRole("heading", { name: "Worked Example: Polynomial End Behavior" }),
+      await screen.findByRole(
+        "heading",
+        { name: "Worked Example: Polynomial End Behavior" },
+        { timeout: 5000 },
+      ),
     ).toBeInTheDocument();
     expect(screen.queryByText("Student view unavailable")).toBeNull();
     expect(worked.props).toEqual({

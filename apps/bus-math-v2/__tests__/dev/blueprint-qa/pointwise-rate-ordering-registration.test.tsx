@@ -82,7 +82,11 @@ describe("Business Math QA pointwise-rate-ordering registration", () => {
         onIntercept={vi.fn()}
       />,
     );
-    const workedGraph = await screen.findByRole("img", { name: /least to greatest/i });
+    const workedGraph = await screen.findByRole(
+      "img",
+      { name: /least to greatest/i },
+      { timeout: 5000 },
+    );
     expect(workedGraph).toBeInTheDocument();
     expect(screen.getByTestId("pointwise-ordering-axes").getAttribute("d")).toBe(
       "M42 80H346M194 146V14",

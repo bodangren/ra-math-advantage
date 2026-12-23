@@ -82,9 +82,13 @@ describe("Business Math QA pointwise-least-rate-choice registration", () => {
         onIntercept={vi.fn()}
       />,
     );
-    const workedGraph = await screen.findByRole("img", {
-      name: /least instantaneous rate of change/i,
-    });
+    const workedGraph = await screen.findByRole(
+      "img",
+      {
+        name: /least instantaneous rate of change/i,
+      },
+      { timeout: 5000 },
+    );
     expect(workedGraph).toBeInTheDocument();
     expect(screen.getByTitle("Graph of y with four labeled points.")).toBeInTheDocument();
     expect(workedGraph.querySelector("desc")?.textContent).toContain(

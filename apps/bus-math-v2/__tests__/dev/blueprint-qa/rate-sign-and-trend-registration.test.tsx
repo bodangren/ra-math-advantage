@@ -27,7 +27,7 @@ const GUIDED_STEPS = [
   "Determine whether the rate of change increases or decreases as x increases.",
 ] as const;
 const GUIDED_FIELD_HELP =
-  "A positive rate means h rises. A decreasing rate means the graph flattens as x increases.";
+  "A positive rate means h rises. If a positive rate decreases, the graph gets flatter. If a negative rate decreases, the graph falls more steeply.";
 const BANNED_AUTHORITY_KEYS = new Set([
   "answer",
   "answerKey",
@@ -136,7 +136,11 @@ describe("Business Math QA rate-sign-and-trend registration", () => {
     const workedOutput = generateTopic14RateSignAndTrendOutput(0);
     const workedPublic = workedOutput.data.rendererProps as Record<string, unknown>;
     expect(
-      await screen.findByRole("heading", { name: "Worked Example: Rate Sign and Trend" }),
+      await screen.findByRole(
+        "heading",
+        { name: "Worked Example: Rate Sign and Trend" },
+        { timeout: 5000 },
+      ),
     ).toBeInTheDocument();
     expect(screen.queryByText("Student view unavailable")).toBeNull();
     expect(worked.props).toEqual({

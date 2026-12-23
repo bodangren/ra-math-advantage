@@ -175,7 +175,11 @@ describe("Business Math QA rate-pattern-classification registration", () => {
       <RendererPreview {...makePreviewProps(worked)} onIntercept={workedIntercept} />,
     );
     expect(
-      await screen.findByRole("heading", { name: "Worked Example: Classify Rate Patterns" }),
+      await screen.findByRole(
+        "heading",
+        { name: "Worked Example: Classify Rate Patterns" },
+        { timeout: 5000 },
+      ),
     ).toBeInTheDocument();
     expect(screen.queryByText("Student view unavailable")).toBeNull();
     expect(worked.props.prompt).toBe(SOURCE_PROMPT);

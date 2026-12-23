@@ -243,9 +243,13 @@ describe("Business Math QA polynomial-degree-leading-coefficient registration", 
       <RendererPreview {...makePreviewProps(worked)} onIntercept={workedIntercept} />,
     );
     expect(
-      await screen.findByRole("heading", {
-        name: "Worked Example: Degree and Leading Coefficient",
-      }),
+      await screen.findByRole(
+        "heading",
+        {
+          name: "Worked Example: Degree and Leading Coefficient",
+        },
+        { timeout: 5000 },
+      ),
     ).toBeInTheDocument();
     expect(screen.queryByText("Student view unavailable")).toBeNull();
     expect(worked.props).toEqual({

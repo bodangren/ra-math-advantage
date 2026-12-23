@@ -43,6 +43,7 @@ describe("Convex Schema Translation", () => {
       "activityId",
       "attemptOrdinal",
       "origin",
+      "instruction",
       "mode",
       "occurredAt",
       "gradedEvidence",
