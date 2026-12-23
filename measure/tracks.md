@@ -242,11 +242,6 @@ Dependencies:
 
 ## Active Tracks
 
-- [x] **Track: UI and UX Review Reports** — **COMPLETED** (2026-12-23)
-   *Review student and teacher screens and write two action reports: HS math and Bus math.*
-   Evidence: 79a9b3a63, [HS math](./reports/ui-ux-review-hs-math-2026-12-23.md), [Bus math](./reports/ui-ux-review-bus-math-2026-12-23.md).
-   Link: [./tracks/ui-ux-review_20261223/](./tracks/ui-ux-review_20261223/)
-
 - [~] **Track: Math Pilot Fast Lane** — **IN PROGRESS** (PM 2026-11-26)
    *Prepare one math app for Integrated Math 3 and AP Precalculus classes on a live URL in a Chinese high school.*
    The [move checks](./tracks/math-pilot-fastlane_20261126/evidence.md#im3-move-checks-on-23-december) cover 1,239 files and two split paths. The saved graph stays intact. The shared workspace logs remain open.
@@ -1442,6 +1437,11 @@ Sixteen candidate tracks identified from a full-roadmap review. Each is registry
    *Link: [./archive/parent-portal_20260605/](./archive/parent-portal_20260605/)*
 
 ## Archived Tracks
+
+- [x] **Track: UI and UX Review Reports** — **COMPLETED / ARCHIVED** (2026-12-24)
+   *Link: [./archive/ui-ux-review_20261223/](./archive/ui-ux-review_20261223/)*
+  *Review student and teacher screens and write two action reports: HS math and Bus math.*
+   Evidence: 79a9b3a63, [HS math](./reports/ui-ux-review-hs-math-2026-12-23.md), [Bus math](./reports/ui-ux-review-bus-math-2026-12-23.md).
 
 - [x] **Track: vinext 1.x Upgrade and Oxc Toolchain Move** — **COMPLETED / ARCHIVED** (2026-11-20)
    *Link: [./archive/vinext-oxc-toolchain_20261114/](./archive/vinext-oxc-toolchain_20261114/)*
