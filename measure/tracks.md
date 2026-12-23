@@ -174,6 +174,16 @@
    Source approval, full course coverage, all five course pilots, and complete browser verification remain open. See the track plan for exact scope, commit history, evidence, and remaining work.
    *Link: [./tracks/graph-node-practice-program_20260907/](./tracks/graph-node-practice-program_20260907/)*
 
+- [~] **Track: HS Math UI Blockers** — **IN PROGRESS** (PM 2026-12-24)
+   *Fix the 11 findings of the HS math UI and UX review that block a student: IM3 lessons, study tools, teacher pages and classes, and a password reset in the four HS math apps.*
+   Source: [report](./reports/ui-ux-review-hs-math-2026-12-23.md). No deploy in this track.
+   *Link: [./tracks/ui-blockers-hs-math_20261224/](./tracks/ui-blockers-hs-math_20261224/)*
+
+- [~] **Track: Bus Math UI Blockers** — **IN PROGRESS** (PM 2026-12-24)
+   *Fix the 17 findings of the Bus math UI and UX review that block a student: lesson submit and completion, answer checks, study tools, curriculum links, keyboard use, and teacher actions.*
+   Source: [report](./reports/ui-ux-review-bus-math-2026-12-23.md). No deploy in this track.
+   *Link: [./tracks/ui-blockers-bus-math_20261224/](./tracks/ui-blockers-bus-math_20261224/)*
+
 This file tracks all major tracks for the project.
 
 ## Practice Primitives & Components Program

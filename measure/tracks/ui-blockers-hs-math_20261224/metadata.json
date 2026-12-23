@@ -1,0 +1,11 @@
+{
+  "track_id": "ui-blockers-hs-math_20261224",
+  "type": "bug",
+  "status": "in_progress",
+  "created_at": "2026-12-24T00:00:00Z",
+  "updated_at": "2026-12-24T00:00:00Z",
+  "description": "Fix the 11 findings of the HS math UI and UX review that block a student: IM3 lessons, study tools, teacher pages and classes, and a password reset in the four HS math apps.",
+  "estimated_tasks": 12,
+  "actual_tasks": null,
+  "deviation_notes": ""
+}
