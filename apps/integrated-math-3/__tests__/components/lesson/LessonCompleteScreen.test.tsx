@@ -1,5 +1,5 @@
-import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { describe, it, expect } from "vitest";
+import { render, screen } from "@testing-library/react";
 import { LessonCompleteScreen } from "@/components/lesson/LessonCompleteScreen";
 
 describe("LessonCompleteScreen", () => {
@@ -10,7 +10,6 @@ describe("LessonCompleteScreen", () => {
         lessonNumber={1}
         phasesCompleted={6}
         totalPhases={6}
-        onContinue={() => {}}
       />,
     );
     expect(screen.getByTestId("lesson-complete-screen")).toBeInTheDocument();
@@ -23,7 +22,6 @@ describe("LessonCompleteScreen", () => {
         lessonNumber={1}
         phasesCompleted={6}
         totalPhases={6}
-        onContinue={() => {}}
       />,
     );
     expect(screen.getByText("Introduction to Linear Functions")).toBeInTheDocument();
@@ -36,7 +34,6 @@ describe("LessonCompleteScreen", () => {
         lessonNumber={3}
         phasesCompleted={6}
         totalPhases={6}
-        onContinue={() => {}}
       />,
     );
     expect(screen.getByText((content) => content.includes("Lesson 3"))).toBeInTheDocument();
@@ -49,26 +46,25 @@ describe("LessonCompleteScreen", () => {
         lessonNumber={1}
         phasesCompleted={4}
         totalPhases={6}
-        onContinue={() => {}}
       />,
     );
     expect(screen.getByText("4 / 6 phases completed")).toBeInTheDocument();
   });
 
-  it("shows continue button that calls onContinue", () => {
-    const onContinue = vi.fn();
+  it("provides a working exit after the last published lesson", () => {
     render(
       <LessonCompleteScreen
-        lessonTitle="Test Lesson"
-        lessonNumber={1}
+        lessonTitle="Last Lesson"
+        lessonNumber={6}
         phasesCompleted={6}
         totalPhases={6}
-        onContinue={onContinue}
       />,
     );
-    const continueBtn = screen.getByTestId("lesson-complete-continue-btn");
-    fireEvent.click(continueBtn);
-    expect(onContinue).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole("link", { name: "Back to dashboard" })).toHaveAttribute(
+      "href",
+      "/student/dashboard",
+    );
+    expect(screen.queryByRole("link", { name: /next lesson/i })).toBeNull();
   });
 
   it("shows all phases complete message when 100%", () => {
@@ -78,7 +74,6 @@ describe("LessonCompleteScreen", () => {
         lessonNumber={1}
         phasesCompleted={6}
         totalPhases={6}
-        onContinue={() => {}}
       />,
     );
     expect(screen.getByText("All phases complete!")).toBeInTheDocument();

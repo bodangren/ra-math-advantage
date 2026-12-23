@@ -544,6 +544,39 @@ export const getLessonProgress = internalQuery({
   },
 });
 
+/** Follow the ordered published course. Unit zero is reserved for teacher assignments. */
+export const getNextLesson = internalQuery({
+  args: { unitNumber: v.number(), lessonNumber: v.number() },
+  returns: v.union(v.null(), v.object({ slug: v.string(), title: v.string(), number: v.string() })),
+  handler: async (ctx, { unitNumber, lessonNumber }) => {
+    if (unitNumber <= 0) return null;
+    const lessons = ctx.db
+      .query("lessons")
+      .withIndex("by_unit_and_order", (q) => q.gte("unitNumber", unitNumber));
+    for await (const lesson of lessons) {
+      if (lesson.unitNumber === unitNumber && lesson.orderIndex <= lessonNumber) continue;
+      const versions = ctx.db
+        .query("lesson_versions")
+        .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lesson._id))
+        .order("desc");
+      for await (const version of versions) {
+        if (version.status !== "published") continue;
+        const firstPhase = await ctx.db
+          .query("phase_versions")
+          .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", version._id))
+          .first();
+        if (!firstPhase) break;
+        return {
+          slug: lesson.slug,
+          title: version.title ?? lesson.title,
+          number: lesson.unitNumber + "." + lesson.orderIndex,
+        };
+      }
+    }
+    return null;
+  },
+});
+
 async function requireEarlierPhases(
   ctx: Pick<QueryCtx, "db">,
   userId: Id<"profiles">,

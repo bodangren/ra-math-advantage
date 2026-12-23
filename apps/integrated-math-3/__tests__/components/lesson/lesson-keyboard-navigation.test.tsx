@@ -1,7 +1,9 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within, fireEvent } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { LessonRenderer, type LessonRendererProps } from "@/components/lesson/LessonRenderer";
+import { completePhaseRequest, skipPhaseRequest } from "@/lib/phase-completion/client";
+import { lessonChecks } from "@/lib/lesson-checks";
 import { LessonCompleteScreen } from "@/components/lesson/LessonCompleteScreen";
 import type { PhaseSection } from "@/components/lesson/PhaseRenderer";
 
@@ -18,6 +20,11 @@ vi.mock("@/components/lesson/PhaseRenderer", () => ({
 
 vi.mock("@/components/student/LessonChatbot", () => ({
   LessonChatbot: () => null,
+}));
+
+vi.mock("@/lib/phase-completion/client", () => ({
+  completePhaseRequest: vi.fn(),
+  skipPhaseRequest: vi.fn(),
 }));
 
 const textSection: PhaseSection = {
@@ -66,7 +73,7 @@ const defaultProps: LessonRendererProps = {
 
 describe("Lesson Page Keyboard Navigation", () => {
   describe("Tab order through lesson shell", () => {
-    it("reaches skip link on first Tab, then mobile sidebar toggle", async () => {
+    it("reaches the skip link, dashboard and mobile sidebar toggle in order", async () => {
       const user = userEvent.setup();
       render(<LessonRenderer {...defaultProps} />);
 
@@ -74,6 +81,9 @@ describe("Lesson Page Keyboard Navigation", () => {
       const skipLink = screen.getByRole("link", { name: /skip to main content/i });
       expect(skipLink).toHaveFocus();
 
+      await user.tab();
+      expect(screen.getByRole("link", { name: "Dashboard" })).toHaveFocus();
+      expect(document.activeElement).toHaveAttribute("href", "/student/dashboard");
       await user.tab();
       const toggle = screen.getByRole("button", { name: /toggle phases navigation/i });
       expect(toggle).toHaveFocus();
@@ -86,6 +96,9 @@ describe("Lesson Page Keyboard Navigation", () => {
       // Tab past skip link
       await user.tab();
       expect(document.activeElement).toHaveAttribute("href", "#main");
+
+      await user.tab();
+      expect(document.activeElement).toHaveAttribute("href", "/student/dashboard");
 
       // Tab to toggle
       await user.tab();
@@ -122,6 +135,7 @@ describe("Lesson Page Keyboard Navigation", () => {
 
       // Tab past skip link, toggle, desktop stepper, mobile stepper, and Mark Complete
       await user.tab(); // skip link
+      await user.tab(); // dashboard
       await user.tab(); // toggle
       await user.tab(); // sidebar P1
       await user.tab(); // sidebar P2
@@ -164,6 +178,7 @@ describe("Lesson Page Keyboard Navigation", () => {
 
       // Tab forward to Skip (last interactive element in normal flow)
       await user.tab(); // skip link
+      await user.tab(); // dashboard
       await user.tab(); // toggle
       await user.tab(); // sidebar P1
       await user.tab(); // sidebar P2
@@ -200,12 +215,14 @@ describe("Lesson Page Keyboard Navigation", () => {
       expect(document.activeElement).toHaveAttribute("aria-label", "Toggle phases navigation");
 
       await user.tab({ shift: true });
+      expect(document.activeElement).toHaveAttribute("href", "/student/dashboard");
+      await user.tab({ shift: true });
       expect(document.activeElement).toHaveAttribute("href", "#main");
     });
   });
 
   describe("lesson complete screen keyboard access", () => {
-    it("reaches Continue button when lesson is complete", async () => {
+    it("reaches the next lesson and dashboard when a lesson is complete", async () => {
       const user = userEvent.setup();
       render(
         <LessonCompleteScreen
@@ -213,12 +230,14 @@ describe("Lesson Page Keyboard Navigation", () => {
           lessonNumber={1}
           phasesCompleted={3}
           totalPhases={3}
-          onContinue={() => {}}
+          nextLesson={{ number: "1.2", title: "Rates", slug: "module-1-lesson-2" }}
         />,
       );
 
       await user.tab();
-      expect(screen.getByRole("button", { name: /continue/i })).toHaveFocus();
+      expect(screen.getByRole("link", { name: /next lesson/i })).toHaveFocus();
+      await user.tab();
+      expect(screen.getByRole("link", { name: "Back to dashboard" })).toHaveFocus();
     });
   });
 
@@ -237,5 +256,77 @@ describe("Lesson Page Keyboard Navigation", () => {
       // Should use focus-visible (not focus) so indicator only shows for keyboard
       expect(buttons[0].className).toMatch(/focus-visible:/);
     });
+  });
+});
+
+describe("Lesson progress after a save", () => {
+  const locked = defaultProps.phases.map((p, i) => (i ? { ...p, status: "locked" as const } : p));
+  const phase = (n: number) =>
+    within(screen.getByRole("navigation", { name: "Lesson outline" })).getByRole("button", {
+      name: new RegExp("Phase " + n + ":"),
+    });
+
+  it.each(["Mark Complete", "Skip"])(
+    "keeps the next phase accessible after %s without a reload",
+    async (action) => {
+      vi.mocked(completePhaseRequest).mockResolvedValue({ success: true, nextPhaseUnlocked: true });
+      vi.mocked(skipPhaseRequest).mockResolvedValue({ success: true, nextPhaseUnlocked: true });
+      render(<LessonRenderer {...defaultProps} phases={locked} checks={lessonChecks["1.5"]} />);
+      expect(phase(2)).toBeDisabled();
+      fireEvent.click(screen.getByRole("button", { name: action }));
+      await screen.findByRole("button", { name: "Phase 2: Learn (current)" });
+      expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "33");
+      expect(phase(1)).toHaveAccessibleName(action === "Skip" ? /skipped/ : /completed/);
+      expect(phase(3)).toBeDisabled();
+      expect(screen.getByRole("region", { name: "Optional practice" })).toBeVisible();
+      fireEvent.click(phase(1));
+      expect(screen.getByTestId("phase-complete-status")).toHaveAttribute(
+        "data-status",
+        action === "Skip" ? "skipped" : "completed",
+      );
+      const buttons = screen.getAllByRole("button", { name: "Phase 2: Learn" });
+      expect(buttons).toHaveLength(3);
+      for (const button of buttons) expect(button).toBeEnabled();
+      fireEvent.click(buttons[1]);
+      expect(phase(2)).toHaveAttribute("aria-current", "step");
+      fireEvent.keyDown(document.body, { key: "ArrowLeft" });
+      expect(phase(1)).toHaveAttribute("aria-current", "step");
+      fireEvent.keyDown(document.body, { key: "ArrowRight" });
+      expect(phase(2)).toHaveAttribute("aria-current", "step");
+      fireEvent.keyDown(document.body, { key: "ArrowRight" });
+      expect(phase(3)).toBeDisabled();
+    },
+  );
+
+  it("keeps the next phase locked after a failed save", async () => {
+    vi.mocked(completePhaseRequest).mockRejectedValueOnce(new Error("Try again"));
+    render(<LessonRenderer {...defaultProps} phases={locked} />);
+    fireEvent.click(screen.getByRole("button", { name: "Mark Complete" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Try again");
+    expect(phase(2)).toBeDisabled();
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "0");
+  });
+
+  it("counts prior work and returns to a phase from the completion screen", async () => {
+    vi.mocked(completePhaseRequest).mockResolvedValue({ success: true, nextPhaseUnlocked: true });
+    render(
+      <LessonRenderer
+        {...defaultProps}
+        phases={[
+          { ...locked[0], status: "skipped" },
+          { ...locked[1], status: "completed", completed: true },
+          { ...locked[2], status: "available" },
+        ]}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Mark Complete" }));
+    expect(await screen.findByTestId("lesson-complete-screen")).toHaveTextContent(
+      "2 / 3 phases completed",
+    );
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "100");
+    expect(screen.getByText("1 optional phase skipped")).toBeVisible();
+    fireEvent.click(phase(1));
+    expect(screen.queryByTestId("lesson-complete-screen")).toBeNull();
+    expect(phase(1)).toHaveAttribute("aria-current", "step");
   });
 });

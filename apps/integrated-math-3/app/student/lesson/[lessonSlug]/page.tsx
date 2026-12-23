@@ -10,7 +10,7 @@ interface PhaseProgressWithSections {
   phaseNumber: number;
   phaseId: string;
   phaseType: PhaseType;
-  status: "completed" | "current" | "available" | "locked";
+  status: LessonPhase["status"];
   startedAt: string | null;
   completedAt: string | null;
   timeSpentSeconds: number | null;
@@ -51,6 +51,10 @@ export default async function StudentLessonPage({ params }: PageProps) {
     notFound();
   }
 
+  const nextLesson = await fetchInternalQuery(internal.student.getNextLesson, {
+    unitNumber: result.unitNumber,
+    lessonNumber: result.lessonNumber,
+  });
   const lesson = `${result.unitNumber}.${result.lessonNumber}`;
   const checks = lessonChecks[lesson];
   const phases: LessonPhase[] = result.phases.map((p) => ({
@@ -62,7 +66,6 @@ export default async function StudentLessonPage({ params }: PageProps) {
       if (
         !checks ||
         p.phaseType !== "independent_practice" ||
-        p.status === "locked" ||
         section.sectionType !== "activity" ||
         section.content.componentKey !== "lesson-1-1-practice"
       ) {
@@ -94,6 +97,8 @@ export default async function StudentLessonPage({ params }: PageProps) {
 
   return (
     <LessonRenderer
+      key={lessonSlug}
+      nextLesson={nextLesson}
       lessonId={lessonSlug}
       lessonTitle={result.lessonTitle}
       moduleLabel={`Unit ${result.unitNumber}`}

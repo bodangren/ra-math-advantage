@@ -44,94 +44,63 @@ test.describe("Phase 2 lesson SEL contract", () => {
   });
 });
 
-test.describe("Lesson Flow — Phase 2 Red: full lesson + reload-persistence", () => {
-  test("student can open a lesson, complete a phase, and progress persists across reload", async ({
+test.describe("Lesson progress", () => {
+  test("completing a phase unlocks the next phase and resumes there on reload", async ({
     studentPage: page,
   }) => {
-    // Strategy §3 (Reload persistence, FR2/AC2): the assertion must read a
-    // field written by `completePhaseRequest` → `POST /api/phases/complete`
-    // (`apps/integrated-math-3/app/api/phases/complete/route.ts`). The
-    // localStorage.length===0 check is also required so a future local-
-    // state regression can't masquerade as server persistence.
-    //
-    // Red: the dashboard heading, lesson renderer, and stepper dots do not
-    // yet carry the data-testid attributes that the stable selector contract
-    // demands. The spec will fail on the first SEL_PHASE2_LESSON lookup.
-
-    // 1. Land on the dashboard and open the first available lesson.
     await page.goto("/student/dashboard");
-    await page.waitForLoadState("networkidle");
+    await expect(page.getByTestId("student-dashboard-heading")).toBeVisible();
 
-    await expect(page.locator(`[data-testid="student-dashboard"]`)).toBeVisible();
-
-    const firstLesson = page
-      .locator(`[data-testid="student-dashboard-lesson-link"]:not([aria-disabled="true"])`)
+    // Both browser projects share the demo student. Start a fresh multi-phase lesson.
+    const lesson = page
+      .locator('a[data-testid="student-dashboard-lesson-link"]')
+      .filter({ has: page.getByText(/^0\/(?:[2-9]|\d{2,})$/) })
       .first();
-    await expect(firstLesson).toBeVisible({ timeout: 15_000 });
+    await lesson.click();
+    await page.waitForURL(/\/student\/lesson\/.+/);
+    await expect(page.getByTestId(SEL_PHASE2_LESSON.lessonRenderer)).toBeVisible();
+    await expect(page.getByTestId(SEL_PHASE2_LESSON.lessonTitle)).toBeVisible();
 
-    const lessonHref = await firstLesson.getAttribute("href");
-    expect(lessonHref, "lesson link must carry an href").toBeTruthy();
-
-    await firstLesson.click();
-    await page.waitForURL(/\/student\/lesson\/.+/, { timeout: 15_000 });
-
-    // 2. The lesson renderer + stepper must be visible.
-    await expect(page.locator(`[data-testid="${SEL_PHASE2_LESSON.lessonRenderer}"]`)).toBeVisible();
-
-    await expect(page.locator(`[data-testid="${SEL_PHASE2_LESSON.lessonTitle}"]`)).toBeVisible();
-
-    await expect(page.locator(`[data-testid="${SEL_PHASE2_LESSON.phaseStepper}"]`)).toBeVisible();
-
-    // 3. Capture the first phase dot's label so we can verify it stays
-    //    completed after reload.
-    const firstDot = page.locator(`[data-testid="${SEL_PHASE2_LESSON.phaseStepperDot}"]`).first();
-    await expect(firstDot).toBeVisible();
-
-    const firstDotAriaLabel = await firstDot.getAttribute("aria-label");
-    expect(firstDotAriaLabel, "first phase dot must have an aria-label").toBeTruthy();
-
-    // 4. Click the phase-complete button. The button starts as "not_started"
-    //    and must transition to "completed" (the post-completion label).
-    const completeButton = page.locator(`[data-testid="${SEL_PHASE2_LESSON.phaseCompleteButton}"]`);
-    await expect(completeButton).toBeVisible();
+    const phases = page.getByRole("navigation", { name: "Lesson outline" }).getByRole("button");
+    const first = phases.nth(0);
+    const second = phases.nth(1);
+    const dots = page.getByTestId(SEL_PHASE2_LESSON.phaseStepperDot).filter({ visible: true });
+    const progress = page.getByRole("progressbar", { name: "Lesson progress" });
+    const completeButton = page.getByTestId(SEL_PHASE2_LESSON.phaseCompleteButton);
+    const status = page.getByTestId(SEL_PHASE2_LESSON.phaseCompleteStatus);
+    await expect(first).toHaveAttribute("aria-current", "step");
+    await expect(second).toBeDisabled();
+    await expect(dots.nth(1)).toBeDisabled();
+    await expect(progress).toHaveAttribute("aria-valuenow", "0");
     await expect(completeButton).toBeEnabled();
 
-    await completeButton.click();
-
-    // 5. The completion status region must report the new state. We assert
-    //    via the stable selector — not via getByText — so a copy rewrite
-    //    cannot silently break the contract.
-    const status = page.locator(`[data-testid="${SEL_PHASE2_LESSON.phaseCompleteStatus}"]`);
-    await expect(status).toBeVisible({ timeout: 15_000 });
-    await expect(status).toHaveAttribute("data-status", /completed|skipped/, {
-      timeout: 15_000,
-    });
-
-    // 6. Reload and re-assert: the lesson page must re-hydrate from Convex
-    //    (not from local state), the phase-complete button must already be
-    //    in its post-completion state, and localStorage must be empty for
-    //    phase-progress keys.
-    await page.reload();
-    await page.waitForLoadState("networkidle");
-
-    await page.waitForURL(/\/student\/lesson\/.+/, { timeout: 15_000 });
-
-    await expect(page.locator(`[data-testid="${SEL_PHASE2_LESSON.lessonRenderer}"]`)).toBeVisible();
-
-    // The completed-phase dot must still be marked completed after reload.
-    const firstDotAfter = page
-      .locator(`[data-testid="${SEL_PHASE2_LESSON.phaseStepperDot}"]`)
-      .first();
-    await expect(firstDotAfter).toBeVisible();
-    const firstDotAriaLabelAfter = await firstDotAfter.getAttribute("aria-label");
-    expect(firstDotAriaLabelAfter).toBe(firstDotAriaLabel);
-
-    // The phase-complete button must NOT be enabled (already completed).
-    const completeButtonAfter = page.locator(
-      `[data-testid="${SEL_PHASE2_LESSON.phaseCompleteButton}"]`,
+    const saved = page.waitForResponse(
+      (response) =>
+        response.request().method() === "POST" && response.url().endsWith("/api/phases/complete"),
     );
-    await expect(completeButtonAfter).toBeVisible();
-    await expect(completeButtonAfter).toBeDisabled();
+    await completeButton.click();
+    expect((await saved).ok()).toBe(true);
+    const percent = String(Math.round(100 / (await phases.count())));
+    await expect(first).toHaveAttribute("data-completed", "true");
+    await expect(progress).toHaveAttribute("aria-valuenow", percent);
+    await expect(second).toHaveAttribute("aria-current", "step");
+    await expect(second).toBeEnabled();
+
+    // The status and button belong to the selected phase.
+    await first.click();
+    await expect(status).toHaveAttribute("data-status", "completed");
+    await expect(completeButton).toBeDisabled();
+    await dots.nth(1).click();
+    await expect(second).toHaveAttribute("aria-current", "step");
+    await expect(status).toHaveAttribute("data-status", "not_started");
+
+    await page.reload();
+    await expect(second).toHaveAttribute("aria-current", "step");
+    await expect(first).toHaveAttribute("data-completed", "true");
+    await expect(progress).toHaveAttribute("aria-valuenow", percent);
+    await first.click();
+    await expect(status).toHaveAttribute("data-status", "completed");
+    await expect(completeButton).toBeDisabled();
 
     // No localStorage phase-progress key — persistence must be server-side.
     const phaseProgressKeys = await page.evaluate(() => {

@@ -23,7 +23,7 @@ vi.mock("@/lib/activities/submission", async (importOriginal) => ({
 }));
 vi.mock("@/lib/convex/server", () => ({
   fetchInternalQuery: vi.fn(),
-  internal: { student: { getLessonProgress: "getLessonProgress" } },
+  internal: { student: { getLessonProgress: "getLessonProgress", getNextLesson: "getNextLesson" } },
 }));
 
 async function renderReload(componentKey: "step-by-step-solver" | "comprehension-quiz", score = 2) {
@@ -238,14 +238,15 @@ it.each(
 });
 
 it.each([
-  ["5.4.example-9.independent", "independent_practice", false, true],
-  ["5.4.example-9.independent", "independent_practice", true, false],
-  ["5.4.example-9.guided", "guided_practice", false, false],
-  ["5.4.example-8.independent", "independent_practice", false, false],
-  ["5.3.example-3.independent", "independent_practice", false, false],
+  ["5.4.example-9.independent", "independent_practice", false, true, false],
+  ["5.4.example-9.independent", "independent_practice", false, true, true],
+  ["5.4.example-9.independent", "independent_practice", true, false, false],
+  ["5.4.example-9.guided", "guided_practice", false, false, false],
+  ["5.4.example-8.independent", "independent_practice", false, false, false],
+  ["5.3.example-3.independent", "independent_practice", false, false, false],
 ] as const)(
-  "offers matching practice after the saved %s score (%s, stale %s)",
-  async (id, phaseType, stale, matched) => {
+  "offers matching practice after the saved %s score (%s, stale %s, match %s, unlock %s)",
+  async (id, phaseType, stale, matched, unlock) => {
     const { fetchInternalQuery } = await import("@/lib/convex/server");
     const activityId = "activities:series";
     vi.mocked(fetchInternalQuery).mockResolvedValueOnce({
@@ -253,11 +254,22 @@ it.each([
       unitNumber: 5,
       lessonNumber: 4,
       phases: [
+        ...(unlock
+          ? [
+              {
+                phaseId: "first",
+                phaseNumber: 1,
+                phaseType: "learn",
+                status: "current",
+                sections: [],
+              },
+            ]
+          : []),
         {
           phaseId: "p",
-          phaseNumber: 1,
+          phaseNumber: unlock ? 2 : 1,
           phaseType,
-          status: "current",
+          status: unlock ? "locked" : "current",
           sections: [
             {
               id: "s",
@@ -291,6 +303,14 @@ it.each([
       render(
         await StudentLessonPage({ params: Promise.resolve({ lessonSlug: "module-5-lesson-4" }) }),
       );
+      if (unlock) {
+        expect(read).not.toHaveBeenCalled();
+        vi.mocked(completePhaseRequest).mockResolvedValueOnce({
+          success: true,
+          nextPhaseUnlocked: true,
+        });
+        fireEvent.click(screen.getByRole("button", { name: "Mark Complete" }));
+      }
       await screen.findByText("Score 1 of 1", {}, { timeout: 10000 });
       const button = screen.queryByRole("button", { name: /Practice this step/ });
       expect(Boolean(button)).toBe(matched);
@@ -310,3 +330,27 @@ it.each([
     }
   },
 );
+
+it("links the completed lesson to the next published unit using the returned slug", async () => {
+  const { fetchInternalQuery } = await import("@/lib/convex/server");
+  vi.mocked(fetchInternalQuery)
+    .mockResolvedValueOnce({
+      lessonTitle: "Last in Unit 1",
+      unitNumber: 1,
+      lessonNumber: 8,
+      phases: [
+        { phaseId: "last", phaseNumber: 1, phaseType: "learn", status: "available", sections: [] },
+      ],
+    })
+    .mockResolvedValueOnce({ slug: "new-unit", number: "2.1", title: "Polynomial Functions" });
+  vi.mocked(completePhaseRequest).mockResolvedValueOnce({ success: true, nextPhaseUnlocked: true });
+  render(await StudentLessonPage({ params: Promise.resolve({ lessonSlug: "final-lesson" }) }));
+  fireEvent.click(screen.getByRole("button", { name: "Mark Complete" }));
+  expect(
+    await screen.findByRole("link", { name: "Next lesson: 2.1 Polynomial Functions" }),
+  ).toHaveAttribute("href", "/student/lesson/new-unit");
+  expect(fetchInternalQuery).toHaveBeenCalledWith("getNextLesson", {
+    unitNumber: 1,
+    lessonNumber: 8,
+  });
+});

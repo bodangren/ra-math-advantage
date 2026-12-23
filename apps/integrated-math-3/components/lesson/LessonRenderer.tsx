@@ -13,7 +13,7 @@ import {
 } from "./PhaseRenderer";
 import { PhaseCompleteButton } from "./PhaseCompleteButton";
 import { LessonSkeleton } from "./LessonSkeleton";
-import { LessonCompleteScreen } from "./LessonCompleteScreen";
+import { LessonCompleteScreen, type NextLesson } from "./LessonCompleteScreen";
 import { LessonChatbot } from "@/components/student/LessonChatbot";
 import {
   createServerOwnedActivitySubmission,
@@ -66,6 +66,7 @@ export interface LessonRendererProps {
   moduleLabel: string;
   lessonNumber: number;
   checks?: LessonCheck[];
+  nextLesson?: NextLesson | null;
   goals?: string;
   phases: LessonPhase[];
   mode?: "teaching" | "guided" | "practice";
@@ -87,12 +88,28 @@ export function LessonRenderer({
   lessonNumber,
   checks,
   goals,
-  phases,
+  phases: serverPhases,
+  nextLesson,
   mode = "practice",
   isLoading = false,
   onLessonComplete,
   showTeacherPreviewBadge = false,
 }: LessonRendererProps) {
+  const [savedPhases, setSavedPhases] = useState(() => new Map<string, "completed" | "skipped">());
+  // A successful save opens only the following phase until the server sends fresh progress.
+  const phases = useMemo(
+    () =>
+      serverPhases.map((phase, index) => {
+        const status = savedPhases.get(phase.phaseId);
+        if (status) return { ...phase, status, completed: status === "completed" };
+        const previous = serverPhases[index - 1];
+        if (phase.status === "locked" && previous && savedPhases.has(previous.phaseId)) {
+          return { ...phase, status: "available" as const };
+        }
+        return phase;
+      }),
+    [serverPhases, savedPhases],
+  );
   const initialPhase =
     phases.find((p) => p.status === "current") ??
     (mode !== "teaching" ? phases.find((p) => p.status === "available") : undefined) ??
@@ -103,7 +120,6 @@ export function LessonRenderer({
   const savedActivity = mode === "practice" ? activePhase?.savedActivity : undefined;
 
   const [completedActivities, setCompletedActivities] = useState<Set<string>>(new Set());
-  const [completedPhases, setCompletedPhases] = useState<Set<number>>(new Set());
   const [showLessonComplete, setShowLessonComplete] = useState(false);
   const submissionKeys = useRef(new Map<string, string>());
   const autoSubmissionPayloads = useRef(new Map<string, PracticeSubmissionEnvelope>());
@@ -305,12 +321,6 @@ export function LessonRenderer({
 
   const isPhaseGated =
     requiredActivityIds.length > 0 && !allActivitiesComplete && !activePhase?.completed;
-  // Auto-advance can reach the next phase before the server progress props refresh.
-  const previousPhase = phases[phases.findIndex((phase) => phase === activePhase) - 1];
-  const isPhaseLocked =
-    activePhase?.status === "locked" &&
-    (!previousPhase || !completedPhases.has(previousPhase.phaseNumber));
-
   const workedSource = useMemo<Extract<PhaseSection, { sectionType: "activity" }> | null>(() => {
     if (!activePhase || activePhase.phaseType !== "worked_example" || mode === "teaching") {
       return null;
@@ -374,6 +384,11 @@ export function LessonRenderer({
     };
   }, [workedSource]);
 
+  const openPhase = useCallback((number: number) => {
+    setShowLessonComplete(false);
+    setActivePhaseNumber(number);
+  }, []);
+
   useEffect(() => {
     const phaseNumbers = phases
       .filter((p) => p.status !== "locked" || mode === "teaching")
@@ -392,19 +407,19 @@ export function LessonRenderer({
       if (e.key === "ArrowRight") {
         const idx = phaseNumbers.indexOf(activePhaseNumber);
         if (idx < phaseNumbers.length - 1) {
-          setActivePhaseNumber(phaseNumbers[idx + 1]);
+          openPhase(phaseNumbers[idx + 1]);
         }
       } else if (e.key === "ArrowLeft") {
         const idx = phaseNumbers.indexOf(activePhaseNumber);
         if (idx > 0) {
-          setActivePhaseNumber(phaseNumbers[idx - 1]);
+          openPhase(phaseNumbers[idx - 1]);
         }
       }
     }
 
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [phases, activePhaseNumber, mode]);
+  }, [phases, activePhaseNumber, mode, openPhase]);
 
   const markActivityComplete = useCallback((activityId: string) => {
     setCompletedActivities((previous) =>
@@ -650,12 +665,12 @@ export function LessonRenderer({
   const handlePhaseStatusChange = useCallback(
     (status: "not_started" | "in_progress" | "completed" | "skipped") => {
       if ((status === "completed" || status === "skipped") && activePhase) {
-        setCompletedPhases((prev) => new Set([...prev, activePhase.phaseNumber]));
+        setSavedPhases((prev) => new Map(prev).set(activePhase.phaseId, status));
         const idx = phases.findIndex((p) => p.phaseNumber === activePhase.phaseNumber);
         if (idx < phases.length - 1) {
-          setTimeout(() => {
-            setActivePhaseNumber(phases[idx + 1].phaseNumber);
-          }, 300);
+          setActivePhaseNumber((current) =>
+            current === activePhase.phaseNumber ? phases[idx + 1].phaseNumber : current,
+          );
         } else {
           setShowLessonComplete(true);
           onLessonComplete?.(lessonId);
@@ -671,6 +686,7 @@ export function LessonRenderer({
     phaseType: p.phaseType,
     label: p.title,
     completed: p.completed,
+    skipped: p.status === "skipped",
     isCurrent: p.phaseNumber === activePhaseNumber,
   }));
 
@@ -679,7 +695,7 @@ export function LessonRenderer({
     phaseId: p.phaseId,
     phaseType: p.phaseType,
     title: p.title,
-    status: p.phaseNumber === activePhaseNumber && p.status !== "locked" ? "current" : p.status,
+    status: p.phaseNumber === activePhaseNumber && p.status === "available" ? "current" : p.status,
   }));
 
   const isTeachingMode = mode === "teaching";
@@ -693,7 +709,7 @@ export function LessonRenderer({
         goals={goals}
         phases={[]}
         showTeacherPreviewBadge={showTeacherPreviewBadge}
-        onPhaseSelect={setActivePhaseNumber}
+        onPhaseSelect={openPhase}
       >
         <LessonSkeleton phaseCount={phases.length || 4} />
       </LessonPageLayout>
@@ -709,14 +725,15 @@ export function LessonRenderer({
         goals={goals}
         phases={navPhases}
         showTeacherPreviewBadge={showTeacherPreviewBadge}
-        onPhaseSelect={setActivePhaseNumber}
+        onPhaseSelect={openPhase}
       >
         <LessonCompleteScreen
           lessonTitle={lessonTitle}
           lessonNumber={lessonNumber}
-          phasesCompleted={completedPhases.size || phases.filter((p) => p.completed).length}
+          phasesCompleted={phases.filter((p) => p.completed).length}
+          phasesSkipped={phases.filter((p) => p.status === "skipped").length}
           totalPhases={phases.length}
-          onContinue={() => {}}
+          nextLesson={nextLesson}
         />
       </LessonPageLayout>
     );
@@ -731,7 +748,7 @@ export function LessonRenderer({
         goals={goals}
         phases={navPhases}
         showTeacherPreviewBadge={showTeacherPreviewBadge}
-        onPhaseSelect={setActivePhaseNumber}
+        onPhaseSelect={openPhase}
       >
         {activePhase && activePhase.status !== "locked" && (
           <LessonChecks key={lessonId} checks={checks} returnId="lesson-work" />
@@ -740,10 +757,10 @@ export function LessonRenderer({
           <LessonStepper
             phases={stepperPhases}
             currentPhase={activePhaseNumber}
-            onPhaseClick={(phaseNumber) => setActivePhaseNumber(phaseNumber)}
+            onPhaseClick={openPhase}
           />
 
-          {activePhase && (
+          {activePhase && activePhase.status !== "locked" && (
             <PhaseRenderer
               phaseType={activePhase.phaseType}
               sections={activePhase.sections.flatMap<PhaseSection>((section) => {
@@ -870,11 +887,11 @@ export function LessonRenderer({
               initialStatus={
                 activePhase.status === "skipped"
                   ? "skipped"
-                  : activePhase.completed || completedPhases.has(activePhase.phaseNumber)
+                  : activePhase.completed
                     ? "completed"
                     : "not_started"
               }
-              disabled={isPhaseLocked}
+              disabled={activePhase.status === "locked"}
               activityIncomplete={isPhaseGated}
               onStatusChange={handlePhaseStatusChange}
             />

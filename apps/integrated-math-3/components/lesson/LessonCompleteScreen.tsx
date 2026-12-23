@@ -1,20 +1,25 @@
 "use client";
 
 import { CheckCircle2, ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import Link from "next/link";
+import { buttonVariants } from "@/components/ui/button";
+import { studentDashboardPath, studentLessonPath } from "@/lib/student/navigation";
 import { cn } from "@/lib/utils";
+
+export type NextLesson = { slug: string; title: string; number: string };
 
 interface LessonCompleteScreenProps {
   lessonTitle: string;
   lessonNumber: number;
   phasesCompleted: number;
   totalPhases: number;
-  onContinue: () => void;
+  phasesSkipped?: number;
+  nextLesson?: NextLesson | null;
   className?: string;
 }
 
 /**
- * Renders a lesson completion screen with checkmark, progress summary, and continue button.
+ * Renders a lesson completion screen with checkmark, progress summary, and links to continue studying.
  *
  * @param {LessonCompleteScreenProps} props - Lesson complete screen configuration.
  * @returns {JSX.Element} A lesson completion screen.
@@ -24,7 +29,8 @@ export function LessonCompleteScreen({
   lessonNumber,
   phasesCompleted,
   totalPhases,
-  onContinue,
+  phasesSkipped = 0,
+  nextLesson,
   className,
 }: LessonCompleteScreenProps) {
   const isFullyComplete = phasesCompleted === totalPhases;
@@ -48,18 +54,32 @@ export function LessonCompleteScreen({
         <p>
           {phasesCompleted} / {totalPhases} phases completed
         </p>
+        {phasesSkipped > 0 && (
+          <p>
+            {phasesSkipped} optional {phasesSkipped === 1 ? "phase" : "phases"} skipped
+          </p>
+        )}
         {isFullyComplete && <p className="text-green-600 font-medium">All phases complete!</p>}
       </div>
 
-      <Button
-        type="button"
-        onClick={onContinue}
-        className="mt-4"
-        data-testid="lesson-complete-continue-btn"
-      >
-        Continue
-        <ArrowRight className="h-4 w-4 ml-2" />
-      </Button>
+      <div className="flex max-w-full flex-wrap items-center justify-center gap-3">
+        {nextLesson && (
+          <Link
+            href={studentLessonPath(nextLesson.slug)}
+            className={cn(buttonVariants(), "min-h-11 h-auto whitespace-normal break-words")}
+            data-testid="lesson-complete-continue-btn"
+          >
+            Next lesson: {nextLesson.number} {nextLesson.title}
+            <ArrowRight aria-hidden="true" />
+          </Link>
+        )}
+        <Link
+          href={studentDashboardPath()}
+          className={cn(buttonVariants({ variant: "outline" }), "min-h-11")}
+        >
+          Back to dashboard
+        </Link>
+      </div>
     </div>
   );
 }

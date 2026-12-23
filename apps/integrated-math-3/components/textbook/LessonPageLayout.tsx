@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
+import { studentDashboardPath } from "@/lib/student/navigation";
 import { useState } from "react";
-import { Menu, X, CheckCircle2, Circle } from "lucide-react";
+import { Menu, X, CheckCircle2, Circle, SkipForward } from "lucide-react";
 import type { PhaseType } from "@math-platform/activity-runtime/phase-types";
 
 export interface PhaseNavItem {
@@ -10,6 +12,7 @@ export interface PhaseNavItem {
   phaseType: PhaseType;
   label: string;
   completed: boolean;
+  skipped?: boolean;
   isCurrent: boolean;
 }
 
@@ -42,7 +45,7 @@ export function LessonPageLayout({
 }: LessonPageLayoutProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
-  const completedCount = phases.filter((p) => p.completed).length;
+  const completedCount = phases.filter((p) => p.completed || p.skipped).length;
   const progressPct = phases.length > 0 ? Math.round((completedCount / phases.length) * 100) : 0;
 
   return (
@@ -74,7 +77,15 @@ export function LessonPageLayout({
       <header className="border-b bg-card px-4 py-3">
         <div className="mx-auto max-w-7xl flex items-center justify-between gap-4">
           <div className="min-w-0">
-            <div className="flex items-center gap-2 text-sm text-muted-foreground mb-0.5">
+            <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground mb-0.5">
+              {!showTeacherPreviewBadge && (
+                <Link
+                  href={studentDashboardPath()}
+                  className="font-medium text-primary underline underline-offset-4"
+                >
+                  Dashboard
+                </Link>
+              )}
               <span>{moduleLabel}</span>
               <span>·</span>
               <span>Lesson {lessonNumber}</span>
@@ -132,7 +143,7 @@ export function LessonPageLayout({
               data-current={phase.isCurrent ? "true" : undefined}
               data-completed={phase.completed ? "true" : undefined}
               aria-current={phase.isCurrent ? "step" : undefined}
-              aria-label={`Phase ${idx + 1}: ${phase.label}${phase.isCurrent ? " (current)" : ""}${phase.completed ? " (completed)" : ""}`}
+              aria-label={`Phase ${idx + 1}: ${phase.label}${phase.isCurrent ? " (current)" : ""}${phase.completed ? " (completed)" : phase.skipped ? " (skipped)" : ""}`}
               className={[
                 "flex items-center gap-2 rounded-md px-3 py-2 text-sm transition-colors w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50",
                 phase.isCurrent
@@ -144,6 +155,8 @@ export function LessonPageLayout({
             >
               {phase.completed ? (
                 <CheckCircle2 className="w-4 h-4 flex-shrink-0 text-primary" aria-hidden />
+              ) : phase.skipped ? (
+                <SkipForward className="w-4 h-4 flex-shrink-0" aria-hidden />
               ) : (
                 <Circle className="w-4 h-4 flex-shrink-0" aria-hidden />
               )}
