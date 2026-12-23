@@ -14,3 +14,4 @@ export {
   renderStandardCheck,
   renderStandardReview,
 } from "./StandardCheck";
+export { StudentPasswordReset } from "./StudentPasswordReset";

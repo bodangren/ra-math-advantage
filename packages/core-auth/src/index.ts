@@ -35,3 +35,4 @@ export type {
   ActiveCredentialVerifier,
   SessionTokenVerifier,
 } from "./request-guards";
+export { resetStudentPasswordResponse } from "./student-password";
