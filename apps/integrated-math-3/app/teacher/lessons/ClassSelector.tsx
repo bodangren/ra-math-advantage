@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 interface ClassInfo {
   classId: string;
@@ -13,8 +13,7 @@ interface ClassSelectorProps {
 }
 
 /**
- * Client component that renders a class selector dropdown for the teacher
- * lessons page. Updates the URL search params when a different class is selected.
+ * Client component that renders a class selector dropdown for lesson assignments and practice review. Updates the URL search params when a different class is selected.
  *
  * @param {ClassInfo[]} classes - Array of class info objects with classId and className.
  * @param {string | null} selectedClassId - The currently selected class ID, or null.
@@ -22,6 +21,7 @@ interface ClassSelectorProps {
  */
 export function ClassSelector({ classes, selectedClassId }: ClassSelectorProps) {
   const router = useRouter();
+  const path = usePathname();
   const searchParams = useSearchParams();
 
   /**
@@ -34,7 +34,7 @@ export function ClassSelector({ classes, selectedClassId }: ClassSelectorProps) 
     const classId = e.target.value;
     const params = new URLSearchParams(searchParams.toString());
     params.set("classId", classId);
-    router.push(`/teacher/lessons?${params.toString()}`);
+    router.push(`${path}?${params.toString()}`);
   }
 
   return (

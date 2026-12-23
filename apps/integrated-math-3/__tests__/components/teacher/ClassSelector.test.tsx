@@ -6,6 +6,7 @@ const mockPush = vi.fn();
 const mockSearchParamsToString = vi.fn().mockReturnValue("");
 
 vi.mock("next/navigation", () => ({
+  usePathname: () => "/teacher/lessons",
   useRouter: () => ({ push: mockPush }),
   useSearchParams: () => ({ toString: mockSearchParamsToString }),
 }));

@@ -132,8 +132,12 @@ export function WeakObjectivesPanel({
             {objectives.map((obj) => (
               <tr
                 key={obj.objectiveId}
-                className="hover:bg-muted/30 transition-colors cursor-pointer"
-                onClick={() => onObjectiveClick?.(obj.objectiveId)}
+                className={
+                  onObjectiveClick
+                    ? "hover:bg-muted/30 transition-colors cursor-pointer"
+                    : undefined
+                }
+                onClick={onObjectiveClick ? () => onObjectiveClick(obj.objectiveId) : undefined}
               >
                 <td className="py-3 px-3">
                   <span

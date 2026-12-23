@@ -1,69 +1,49 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
-import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-
-export interface TeacherNavigationProps {
-  activeRoute: string;
-}
 
 const navItems = [
   { href: "/teacher/dashboard", label: "Dashboard" },
-  { href: "/teacher/gradebook", label: "Gradebook" },
+  { href: "/teacher/classes", label: "Classes" },
   { href: "/teacher/students", label: "Students" },
-  { href: "/teacher/units", label: "Units" },
+  { href: "/teacher/gradebook", label: "Gradebook" },
+  { href: "/teacher/competency", label: "Scores by standard" },
   { href: "/teacher/lessons", label: "Lessons" },
-  { href: "/teacher/settings", label: "Settings" },
+  { href: "/teacher/dashboard/srs", label: "Practice review" },
+  { href: "/teacher/assessments", label: "Tests" },
+  { href: "/teacher/units", label: "Units" },
+  { href: "/settings", label: "Settings" },
 ];
 
-/**
- * Renders a responsive sidebar navigation for teacher pages.
- *
- * @param {TeacherNavigationProps} props - Navigation configuration with active route.
- * @returns {JSX.Element} A responsive teacher navigation.
- */
-export function TeacherNavigation({ activeRoute }: TeacherNavigationProps) {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
+export function TeacherNavigation() {
+  const path = usePathname();
+  const section = path.startsWith("/teacher/students/")
+    ? "/teacher/students"
+    : path.startsWith("/teacher/lesson/")
+      ? "/teacher/units"
+      : path;
   return (
-    <>
-      <button
-        type="button"
-        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-        aria-label="Toggle menu"
-        className="md:hidden fixed top-4 left-4 z-50 p-2 rounded-md bg-background border border-border"
-      >
-        {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-      </button>
-
-      <nav
-        aria-label="Teacher navigation"
-        className={cn(
-          "fixed left-0 top-0 h-screen w-64 bg-background border-r border-border p-6 pt-20 transition-transform",
-          "md:block md:translate-x-0",
-          isMobileMenuOpen ? "translate-x-0" : "-translate-x-full",
-        )}
-      >
-        <ul className="space-y-4">
-          {navItems.map((item) => (
-            <li key={item.href}>
-              <Link
-                href={item.href}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className={cn(
-                  "block py-2 px-4 rounded-md transition-colors",
-                  "hover:bg-muted",
-                  activeRoute === item.href ? "text-orange-600 font-semibold" : "text-foreground",
-                )}
-              >
-                {item.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </>
+    <nav aria-label="Teacher navigation" className="border-b border-border print:hidden">
+      <ul className="mx-auto flex max-w-6xl flex-wrap gap-1 py-2">
+        {navItems.map(({ href, label }) => (
+          <li key={href}>
+            <Link
+              href={href}
+              aria-current={section === href ? "page" : undefined}
+              className={cn(
+                "flex min-h-11 items-center rounded-md px-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:px-3",
+                section === href
+                  ? "bg-foreground font-semibold text-background"
+                  : "text-foreground hover:bg-muted",
+              )}
+            >
+              {label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }

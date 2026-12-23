@@ -25,11 +25,11 @@ vi.mock("@/lib/convex/server", () => ({
   },
 }));
 vi.mock("next/navigation", () => ({
+  usePathname: () => "/teacher/lessons",
   useRouter: () => ({ push: mocks.push }),
   useSearchParams: () => new URLSearchParams(),
 }));
 vi.mock("next/cache", () => ({ revalidatePath: mocks.refresh }));
-vi.mock("@/components/teacher/TeacherNavigation", () => ({ TeacherNavigation: () => null }));
 
 const classes = [
   { classId: "a", className: "Morning", assignedLessonIds: [] },
@@ -78,6 +78,10 @@ describe("teacher lesson assignments", () => {
     mocks.query.mockResolvedValueOnce([]);
     await open();
     expect(screen.getByText(/no classes|any classes/i)).toBeVisible();
+    expect(screen.getByRole("link", { name: /create a class/i })).toHaveAttribute(
+      "href",
+      "/teacher/classes",
+    );
     expect(mocks.query).toHaveBeenCalledTimes(1);
     expect(screen.queryByTestId("teacher-assign-toggle")).toBeNull();
   });

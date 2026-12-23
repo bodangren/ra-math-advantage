@@ -1,3 +1,4 @@
+import { TeacherNavigation } from "@/components/teacher/TeacherNavigation";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
 
 /**
@@ -8,5 +9,10 @@ import { requireTeacherSessionClaims } from "@/lib/auth/server";
  */
 export default async function TeacherLayout({ children }: { children: React.ReactNode }) {
   await requireTeacherSessionClaims("/auth/login", "/student/dashboard");
-  return <>{children}</>;
+  return (
+    <div className="min-w-0 px-4 sm:px-6 print:px-0">
+      <TeacherNavigation />
+      {children}
+    </div>
+  );
 }

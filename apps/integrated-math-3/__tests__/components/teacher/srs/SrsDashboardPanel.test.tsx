@@ -41,7 +41,7 @@ describe("SrsDashboardPanel", () => {
         />,
       );
 
-      expect(screen.getByText("SRS Class Health")).toBeInTheDocument();
+      expect(screen.getByText("Class practice")).toBeInTheDocument();
     });
 
     it("renders four stat cards", () => {
@@ -242,7 +242,7 @@ describe("SrsDashboardPanel", () => {
     it("shows no data message when classHealth is null", () => {
       render(<SrsDashboardPanel classHealth={null} overdueLoad={null} streaks={[]} />);
 
-      expect(screen.getByText("No SRS data available for this class.")).toBeInTheDocument();
+      expect(screen.getByText("This class has no practice data.")).toBeInTheDocument();
     });
   });
 

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ClassSelector } from "../../lessons/ClassSelector";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import {
@@ -71,55 +72,21 @@ export default async function SrsDashboardPage({ searchParams }: PageProps) {
   );
 
   const currentClass = data?.classes.find((c) => c.id === data.currentClassId);
-
   return (
     <div className="max-w-6xl mx-auto space-y-8 py-8">
       <div className="space-y-1">
-        <div className="flex items-center gap-2 text-sm text-muted-foreground font-mono-num">
-          <Link href="/teacher/dashboard" className="hover:text-foreground">
-            Teacher Dashboard
-          </Link>
-          <span>/</span>
-          <span>SRS Dashboard</span>
-        </div>
-        <h1 className="text-3xl font-display font-bold text-foreground">
-          {currentClass?.name ?? "SRS Dashboard"}
-        </h1>
+        <h1 className="text-3xl font-display font-bold text-foreground">Practice review</h1>
         <p className="text-muted-foreground text-sm">
-          Spaced Repetition System monitoring and interventions
+          Check overdue practice. Select a student to review their work.
         </p>
       </div>
 
-      {data && data.classes.length > 0 && (
-        <div className="flex items-center gap-4">
-          <label htmlFor="class-select" className="text-sm font-medium text-foreground">
-            Class
-          </label>
-          <select
-            id="class-select"
-            defaultValue={data.currentClassId ?? ""}
-            onChange={(e) => {
-              const url = new URL(window.location.href);
-              if (e.target.value) {
-                url.searchParams.set("classId", e.target.value);
-              } else {
-                url.searchParams.delete("classId");
-              }
-              window.location.href = url.toString();
-            }}
-            className="rounded-md border border-border px-3 py-1.5 text-sm bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-          >
-            {data.classes.map((cls) => (
-              <option key={cls.id} value={cls.id}>
-                {cls.name}
-              </option>
-            ))}
-          </select>
-        </div>
-      )}
-
-      {data && data.currentClassId ? (
+      {data && currentClass ? (
         <div className="space-y-6">
+          <ClassSelector
+            classes={data.classes.map(({ id, name }) => ({ classId: id, className: name }))}
+            selectedClassId={currentClass.id}
+          />
           <SrsDashboardPanel
             classHealth={data.classHealth}
             overdueLoad={data.overdueLoad}
@@ -134,13 +101,21 @@ export default async function SrsDashboardPage({ searchParams }: PageProps) {
 
           <MisconceptionPanel misconceptions={data.misconceptions} />
         </div>
+      ) : data?.classes.length === 0 ? (
+        <p>
+          You have no classes yet.{" "}
+          <Link href="/teacher/classes" className="underline">
+            Create a class
+          </Link>{" "}
+          to review practice.
+        </p>
       ) : (
-        <div className="flex flex-col items-center justify-center py-16 text-center">
-          <p className="text-muted-foreground">No classes available.</p>
-          <p className="text-sm text-muted-foreground mt-1">
-            Create a class to start using SRS features.
-          </p>
-        </div>
+        <p>
+          This class is unavailable.{" "}
+          <Link href="/teacher/dashboard/srs" className="underline">
+            Show my classes
+          </Link>
+        </p>
       )}
     </div>
   );

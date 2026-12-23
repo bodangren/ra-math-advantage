@@ -90,14 +90,14 @@ describe("StrugglingStudentsPanel", () => {
     it("shows click hint when onStudentClick provided", () => {
       render(<StrugglingStudentsPanel students={defaultStudents} onStudentClick={vi.fn()} />);
 
-      expect(screen.getByText("Click a student to view their SRS detail")).toBeInTheDocument();
+      expect(screen.getByText("Select a student to review their practice.")).toBeInTheDocument();
     });
 
     it("hides click hint when onStudentClick not provided", () => {
       render(<StrugglingStudentsPanel students={defaultStudents} />);
 
       expect(
-        screen.queryByText("Click a student to view their SRS detail"),
+        screen.queryByText("Select a student to review their practice."),
       ).not.toBeInTheDocument();
     });
   });

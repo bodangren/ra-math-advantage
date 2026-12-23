@@ -43,7 +43,7 @@ export function SrsDashboardPanel({
   if (isLoading) {
     return (
       <div className="bg-card border border-border rounded-lg p-6 shadow-sm">
-        <h2 className="text-xl font-semibold text-foreground mb-4">SRS Class Health</h2>
+        <h2 className="text-xl font-semibold text-foreground mb-4">Class practice</h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[...Array(4)].map((_, i) => (
             <div key={i} className="h-24 bg-muted/50 rounded-lg animate-pulse" />
@@ -56,8 +56,8 @@ export function SrsDashboardPanel({
   if (!classHealth) {
     return (
       <div className="bg-card border border-border rounded-lg p-6 shadow-sm">
-        <h2 className="text-xl font-semibold text-foreground mb-4">SRS Class Health</h2>
-        <p className="text-muted-foreground text-sm">No SRS data available for this class.</p>
+        <h2 className="text-xl font-semibold text-foreground mb-4">Class practice</h2>
+        <p className="text-muted-foreground text-sm">This class has no practice data.</p>
       </div>
     );
   }
@@ -71,7 +71,7 @@ export function SrsDashboardPanel({
 
   return (
     <div className="bg-card border border-border rounded-lg p-6 shadow-sm">
-      <h2 className="text-xl font-semibold text-foreground mb-4">SRS Class Health</h2>
+      <h2 className="text-xl font-semibold text-foreground mb-4">Class practice</h2>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <article className="bg-blue-50 dark:bg-blue-950 border border-border rounded-lg p-4">

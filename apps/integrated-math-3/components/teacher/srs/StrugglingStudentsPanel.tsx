@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { AlertCircle, TrendingDown, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -40,28 +41,27 @@ function StudentCard({
         : "text-red-600";
 
   return (
-    <div
-      className={cn(
-        "bg-card border rounded-lg p-4 transition-colors",
-        onClick ? "cursor-pointer hover:bg-muted/30" : "",
-      )}
-      onClick={() => onClick?.(student.studentId)}
-      onKeyDown={(e) => {
-        if (onClick && (e.key === "Enter" || e.key === " ")) {
-          e.preventDefault();
-          onClick(student.studentId);
-        }
-      }}
-      role={onClick ? "button" : undefined}
-      tabIndex={onClick ? 0 : undefined}
+    <Link
+      href={`/teacher/students?id=${encodeURIComponent(student.studentId)}`}
+      className="block rounded-lg border bg-card p-4 transition-colors hover:bg-muted/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      onClick={
+        onClick
+          ? (event) => {
+              event.preventDefault();
+              onClick(student.studentId);
+            }
+          : undefined
+      }
     >
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
           <div className="flex-shrink-0 w-8 h-8 rounded-full bg-muted flex items-center justify-center">
             <User className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
           </div>
           <div className="min-w-0">
-            <p className="font-medium text-foreground truncate">{student.displayName}</p>
+            <p className="font-medium text-foreground underline break-words">
+              {student.displayName}
+            </p>
             {student.weakestObjective && (
               <p className="text-xs text-muted-foreground truncate">
                 Weak: {student.weakestObjective}
@@ -103,7 +103,7 @@ function StudentCard({
           <span>Rank #{rank + 1} by urgency</span>
         </div>
       </div>
-    </div>
+    </Link>
   );
 }
 
@@ -167,7 +167,7 @@ export function StrugglingStudentsPanel({
       {onStudentClick && (
         <div className="mt-4 pt-4 border-t border-border">
           <p className="text-xs text-muted-foreground text-center">
-            Click a student to view their SRS detail
+            Select a student to review their practice.
           </p>
         </div>
       )}

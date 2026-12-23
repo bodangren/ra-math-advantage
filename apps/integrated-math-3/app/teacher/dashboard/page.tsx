@@ -98,45 +98,12 @@ export default async function TeacherDashboardPage() {
         ))}
       </div>
 
-      {/* Quick nav */}
-      <div className="flex flex-wrap gap-3">
-        <Link
-          href="/teacher/gradebook"
-          className="rounded-md border border-border px-4 py-2 text-sm font-medium text-foreground hover:bg-muted/40 transition-colors"
-        >
-          Gradebook
-        </Link>
-        <Link
-          href="/teacher/competency"
-          className="rounded-md border border-border px-4 py-2 text-sm font-medium text-foreground hover:bg-muted/40 transition-colors"
-        >
-          Scores by standard
-        </Link>
-        <Link
-          href="/teacher/assessments"
-          className="rounded-md border border-border px-4 py-2 text-sm font-medium text-foreground hover:bg-muted/40 transition-colors"
-        >
-          Tests and retakes
-        </Link>
-        <Link
-          href="/teacher/assessments#standards"
-          className="rounded-md border border-border px-4 py-2 text-sm font-medium text-foreground hover:bg-muted/40 transition-colors"
-        >
-          Common Core checks
-        </Link>
-        <Link
-          href="/teacher/students"
-          className="rounded-md border border-border px-4 py-2 text-sm font-medium text-foreground hover:bg-muted/40 transition-colors"
-        >
-          Student Roster
-        </Link>
-        <Link
-          href="/teacher/units"
-          className="rounded-md border border-border px-4 py-2 text-sm font-medium text-foreground hover:bg-muted/40 transition-colors"
-        >
-          Units Overview
-        </Link>
-      </div>
+      <Link
+        href="/teacher/assessments#standards"
+        className="inline-flex min-h-11 items-center rounded-md border border-border px-4 text-sm font-medium text-foreground hover:bg-muted"
+      >
+        Common Core checks
+      </Link>
 
       {/* Student table */}
       <div className="rounded-xl border border-border overflow-hidden">

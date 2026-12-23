@@ -60,7 +60,20 @@ describe("TeacherDashboardPage", () => {
   it("renders teacher dashboard heading", async () => {
     const { default: TeacherDashboard } = await import("@/app/teacher/dashboard/page");
     const jsx = await TeacherDashboard();
-    render(jsx);
+    const { default: TeacherLayout } = await import("@/app/teacher/layout");
+    render(await TeacherLayout({ children: jsx }));
+    expect(screen.getByRole("link", { name: "Lessons" })).toHaveAttribute(
+      "href",
+      "/teacher/lessons",
+    );
+    expect(screen.getByRole("link", { name: "Practice review" })).toHaveAttribute(
+      "href",
+      "/teacher/dashboard/srs",
+    );
+    expect(screen.getByRole("link", { name: "Common Core checks" })).toHaveAttribute(
+      "href",
+      "/teacher/assessments#standards",
+    );
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/dashboard/i);
     expect(screen.getByRole("link", { name: "Scores by standard" })).toHaveAttribute(
       "href",

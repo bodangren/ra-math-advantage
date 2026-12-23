@@ -1,6 +1,6 @@
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
-import { TeacherNavigation } from "@/components/teacher/TeacherNavigation";
+import Link from "next/link";
 import { ClassSelector } from "./ClassSelector";
 import type { Id } from "@/convex/_generated/dataModel";
 import type { ClassWithLessons, LessonInfo } from "@/convex/teacher/lessonAssignment";
@@ -52,83 +52,82 @@ export default async function TeacherLessonsPage({ searchParams }: PageProps) {
     .sort((a, b) => a - b);
 
   return (
-    <div className="flex min-h-screen">
-      <TeacherNavigation activeRoute="/teacher/lessons" />
-      <main className="min-w-0 flex-1 p-4 md:ml-64 md:p-8">
-        <div className="max-w-4xl mx-auto space-y-8" data-testid="teacher-lessons">
-          <div className="space-y-1">
-            <h1 className="text-3xl font-display font-bold text-foreground">Lesson Assignments</h1>
-            <p className="text-sm text-muted-foreground">
-              Assign lessons to your classes to control student access
-            </p>
-          </div>
+    <div className="max-w-4xl mx-auto space-y-8 py-8" data-testid="teacher-lessons">
+      <div className="space-y-1">
+        <h1 className="text-3xl font-display font-bold text-foreground">Lesson Assignments</h1>
+        <p className="text-sm text-muted-foreground">
+          Assign lessons to your classes to control student access
+        </p>
+      </div>
 
-          {classes.length === 0 ? (
-            <div className="card-workbook p-8 text-center">
-              <p className="text-muted-foreground">
-                You don&apos;t have any classes yet. Create a class to start assigning lessons.
-              </p>
-            </div>
-          ) : (
-            <>
-              <ClassSelector classes={classes} selectedClassId={selectedClass?.classId ?? null} />
-
-              {!selectedClass ? (
-                <p>Select an active class to view its lessons.</p>
-              ) : (
-                <div className="space-y-6">
-                  {allLessons.length === 0 && <p>No published lessons are available.</p>}
-                  {sortedUnits.map((unitNumber) => (
-                    <section key={unitNumber} className="space-y-3">
-                      <h2 className="text-lg font-semibold text-foreground">Unit {unitNumber}</h2>
-                      <div className="space-y-2">
-                        {lessonsByUnit[unitNumber]
-                          .sort((a, b) => a.orderIndex - b.orderIndex)
-                          .map((lesson) => {
-                            const isAssigned = assignedLessonIds.has(lesson.lessonId);
-                            return (
-                              <div
-                                key={lesson.lessonId}
-                                className="card-workbook flex flex-wrap items-center justify-between gap-3 p-4"
-                              >
-                                <div className="min-w-0 space-y-0.5 break-words">
-                                  <p className="font-medium text-foreground">
-                                    {lesson.orderIndex}. {lesson.title}
-                                  </p>
-                                  <p className="text-xs text-muted-foreground">
-                                    /teacher/lesson/{lesson.slug}
-                                  </p>
-                                </div>
-                                <LessonAssignmentToggle
-                                  classId={selectedClass.classId}
-                                  lessonId={lesson.lessonId}
-                                  isAssigned={isAssigned}
-                                />
-                              </div>
-                            );
-                          })}
-                      </div>
-                    </section>
-                  ))}
-                  {unavailableIds.map((lessonId) => (
-                    <div
-                      key={lessonId}
-                      className="card-workbook flex flex-wrap items-center justify-between gap-3 p-4"
-                    >
-                      <p className="min-w-0 break-words">Unavailable lesson ({lessonId})</p>
-                      <LessonAssignmentToggle
-                        classId={selectedClass.classId}
-                        lessonId={lessonId}
-                        isAssigned
-                      />
-                    </div>
-                  ))}
-                </div>
-              )}
-            </>
-          )}
+      {classes.length === 0 ? (
+        <div className="card-workbook p-8 text-center">
+          <p className="text-muted-foreground">
+            You have no classes yet.{" "}
+            <Link href="/teacher/classes" className="underline">
+              Create a class
+            </Link>{" "}
+            to assign lessons.
+          </p>
         </div>
-      </main>
+      ) : (
+        <>
+          <ClassSelector classes={classes} selectedClassId={selectedClass?.classId ?? null} />
+
+          {!selectedClass ? (
+            <p>Select an active class to view its lessons.</p>
+          ) : (
+            <div className="space-y-6">
+              {allLessons.length === 0 && <p>No published lessons are available.</p>}
+              {sortedUnits.map((unitNumber) => (
+                <section key={unitNumber} className="space-y-3">
+                  <h2 className="text-lg font-semibold text-foreground">Unit {unitNumber}</h2>
+                  <div className="space-y-2">
+                    {lessonsByUnit[unitNumber]
+                      .sort((a, b) => a.orderIndex - b.orderIndex)
+                      .map((lesson) => {
+                        const isAssigned = assignedLessonIds.has(lesson.lessonId);
+                        return (
+                          <div
+                            key={lesson.lessonId}
+                            className="card-workbook flex flex-wrap items-center justify-between gap-3 p-4"
+                          >
+                            <div className="min-w-0 space-y-0.5 break-words">
+                              <p className="font-medium text-foreground">
+                                {lesson.orderIndex}. {lesson.title}
+                              </p>
+                              <p className="text-xs text-muted-foreground">
+                                /teacher/lesson/{lesson.slug}
+                              </p>
+                            </div>
+                            <LessonAssignmentToggle
+                              classId={selectedClass.classId}
+                              lessonId={lesson.lessonId}
+                              isAssigned={isAssigned}
+                            />
+                          </div>
+                        );
+                      })}
+                  </div>
+                </section>
+              ))}
+              {unavailableIds.map((lessonId) => (
+                <div
+                  key={lessonId}
+                  className="card-workbook flex flex-wrap items-center justify-between gap-3 p-4"
+                >
+                  <p className="min-w-0 break-words">Unavailable lesson ({lessonId})</p>
+                  <LessonAssignmentToggle
+                    classId={selectedClass.classId}
+                    lessonId={lessonId}
+                    isAssigned
+                  />
+                </div>
+              ))}
+            </div>
+          )}
+        </>
+      )}
     </div>
   );
 }
