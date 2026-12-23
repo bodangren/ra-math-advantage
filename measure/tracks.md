@@ -253,6 +253,11 @@ Dependencies:
 - [~] **Business Math Review Fixes (2026-09-07)** — 41 local corrections verified. Dependency approval and integration of overlapping changes remain open. See `fixes.md`.
   *Link: [./tracks/business-math-review-fixes_20260907/](./tracks/business-math-review-fixes_20260907/)*
 
+- [ ] **Track: Business Math interface and usability fixes** — **PLANNED** (2026-12-23)
+  Resolve all 101 [Business Math findings](./reports/ui-ux-review-bus-math-2026-12-23.md). Verify 21 classroom blockers.
+  Cover submissions, grading, mastery, navigation and accessibility. Keep live grading and release checks with their existing tracks.
+  [Track](./tracks/bm2-ui-ux-remediation_20261223/) · [Specification](./tracks/bm2-ui-ux-remediation_20261223/spec.md) · [Plan](./tracks/bm2-ui-ux-remediation_20261223/plan.md)
+
 - [~] **IM2 Complete Review (2026-09-07)** — Corrections in progress. Runtime, 96 lessons, 403 worked examples, and 180 periods verified. Full practice, remaining worksheet review, and dependency updates remain open. The dependency plan now includes both audit scopes and all three PostCSS copies. See `fix-plan.md`.
   *Link: [./tracks/im2-complete-review_20260907/](./tracks/im2-complete-review_20260907/)*
 
