@@ -1,6 +1,11 @@
 "use client";
 import { SegmentGraph } from "./SegmentGraph";
-import { PolynomialGraph, SemiLogGraph, WaveGraph } from "@math-platform/app-shell/components";
+import {
+  PolynomialGraph,
+  SemiLogGraph,
+  StudentPasswordReset,
+  WaveGraph,
+} from "@math-platform/app-shell/components";
 import { recoveryChecks } from "@/lib/practice/transfer-recovery";
 import type { TransferReview } from "@/lib/practice/transfer-question";
 import { formBLabel } from "@/lib/practice/independent-form";
@@ -477,6 +482,11 @@ export function TeacherCourse({
   topic11Candidates: Topic11TeacherCandidate[];
   gradebook?: boolean;
 }) {
+  const activeClassByStudent = new Map(
+    data.enrollments
+      .filter((enrollment) => enrollment.status === "active")
+      .map(({ studentId, classId }) => [studentId, classId]),
+  );
   const pendingReviews = data.students.some((student) =>
     student.submissions.some(
       ({ dashboardIntroduction }) =>
@@ -592,6 +602,13 @@ export function TeacherCourse({
             <summary>
               {student.name} ({student.username})
             </summary>
+            {activeClassByStudent.has(student.id) && (
+              <StudentPasswordReset
+                studentId={student.id}
+                username={student.username}
+                classId={activeClassByStudent.get(student.id)}
+              />
+            )}
             <Link href={`/teacher/gradebook/${student.id}`} prefetch={false} className="underline">
               Review written responses for {student.name}
             </Link>

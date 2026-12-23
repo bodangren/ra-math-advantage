@@ -862,6 +862,55 @@ export const getTeacherData = internalQuery({
     };
   },
 });
+export const resetStudentPassword = internalMutation({
+  args: {
+    teacherId: v.id("profiles"),
+    studentId: v.id("profiles"),
+    classId: v.id("classes"),
+    passwordHash: v.string(),
+    passwordSalt: v.string(),
+    passwordHashIterations: v.number(),
+  },
+  returns: v.boolean(),
+  handler: async (ctx, { teacherId, studentId, classId, ...passwordFields }) => {
+    const [teacher, student, classroom] = await Promise.all([
+      activeProfile(ctx, teacherId, "teacher"),
+      activeProfile(ctx, studentId, "student"),
+      ctx.db.get("classes", classId),
+    ]);
+    if (
+      !teacher ||
+      !student ||
+      teacher.organizationId !== student.organizationId ||
+      !classroom ||
+      classroom.archived ||
+      classroom.teacherId !== teacherId
+    )
+      return false;
+    const [enrollment, duplicate] = await ctx.db
+      .query("class_enrollments")
+      .withIndex("by_class_and_student", (q) => q.eq("classId", classId).eq("studentId", studentId))
+      .take(2);
+    const now = Date.now();
+    if (
+      !enrollment ||
+      duplicate ||
+      enrollment.status !== "active" ||
+      !Number.isSafeInteger(enrollment.enrolledAt) ||
+      enrollment.enrolledAt <= 0 ||
+      enrollment.enrolledAt > now
+    )
+      return false;
+    const [credential, extra] = await ctx.db
+      .query("auth_credentials")
+      .withIndex("by_profile", (q) => q.eq("profileId", studentId))
+      .take(2);
+    if (!credential || extra || !hasActiveCredential(student, credential)) return false;
+    await ctx.db.patch("auth_credentials", credential._id, { ...passwordFields, updatedAt: now });
+    return true;
+  },
+});
+
 export const createClass = internalMutation({
   args: { teacherId: v.id("profiles"), name: v.string() },
   returns: v.id("classes"),
