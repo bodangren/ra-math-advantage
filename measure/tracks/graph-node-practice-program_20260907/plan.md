@@ -316,6 +316,15 @@ This is in-scope implementation. Use the existing graph repair plans as detailed
   - [x] Resolve skill scope, prerequisite direction and the three practice modes. Test direct entry and error diagnosis before adaptive use. Keep the current pilot restrictions.
   Earlier Unit 1 source reviews are in `e3cc8eec` and `3e20e0d0`. The 33 task records do not grant individual mastery. The separate catalog approval remains open.
 - [~] Task 3.6: Verify graph corrections through actual learning decisions.
+  - [~] Include all 116 [high school interface and usability findings](../../reports/ui-ux-review-hs-math-2026-12-23.md) in the four-course readiness goal. Retain the curriculum, placement, reporting and school release requirements. Use each finding's identifier and verification steps. Check the built app at phone and laptop widths. Keep Business Math separate.
+    - [~] HSL-2 and HSL-1. Update lesson progress and locks after a save. Give students a working exit from the last phase.
+    - [~] HSH-1, HSH-2, HSH-34 and HSH-16. Load due terms, save results and verify flashcards and matching.
+    - [~] HST-4 and HST-3. Restore teacher practice review and link the assignment page from teacher navigation.
+    - [~] HSH-4. Check contrast on the IM3 curriculum page in dark mode. Verify that a new publication replaces an empty curriculum on the next request.
+    - [~] HST-2. Verify class creation, student accounts, enrollment and assignment with an assigned teacher.
+    - [~] HST-1. Verify authorized password resets and subsequent sign-in in all four courses.
+    - [ ] Resolve the 88 confusing behaviors. Start with math display, answer checks, phone navigation and the AP dashboard.
+    - [ ] Resolve the 17 remaining presentation issues. Check keyboard access, dark mode and tablet layouts before release.
   - [x] Check [prerequisite decisions](./hs-curricular-coherence-review.md#prerequisite-decisions-on-23-december). Reject raw placement links in `e12134fe7`. Check class results on both skills in `5fa3ad65e`. Clarify AP practice in `7d06072e0` and teacher review in `aac46f052`.
   - [x] Reconcile [AP prerequisites](./hs-curricular-coherence-review.md#prerequisite-decisions-on-23-december) in `501b9af9b`. Correct the backend type check in `e94d925e4`. Verify separate teacher questions in `fb8f16c4d` and student checks in `3db0eff77`. Test both available and missing activities in a local class.
   - [ ] Verify two eligible independent problem families for each retained pilot requirement. Check the conjugate zero skill separately. Verify direct entry and return to the original skill at school. Keep automatic placement off until approval.

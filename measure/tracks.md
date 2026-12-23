@@ -1,6 +1,7 @@
 # Project Tracks
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
+   The high school classroom goal includes all 116 [interface and usability findings](./reports/ui-ux-review-hs-math-2026-12-23.md). Resolve the 11 blockers first. Check lesson navigation, class setup, study results and teacher review in IM3. Check teacher password resets in all four courses. The Business Math team owns its separate report.
    The [AP prerequisite review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#prerequisite-decisions-on-23-december) now matches all 80 shared links. Three separate checks passed in a local class. Automatic placement remains off.
    The [prerequisite review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#prerequisite-decisions-on-23-december) separates skill status from link status. Check eight AP pilot targets before using readiness for placement.
    Teachers can print [189 independent checkpoint questions](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#independent-checkpoint-questions-in-im1-and-im2-on-23-december) from IM1 and IM2 assessments or saved answers. Check the method separately after a correction.
