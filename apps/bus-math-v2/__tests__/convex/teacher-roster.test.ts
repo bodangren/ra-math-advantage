@@ -147,6 +147,68 @@ function classroom() {
 }
 
 describe("Business Math teacher access", () => {
+  it("shows only the current capstone defense in the assigned class without the teacher's notes", async () => {
+    const { ctx, tables } = classroom();
+    const key = "capstone-investor-ready-plan-project-evidence";
+    Object.assign(tables.activities[0], {
+      stableActivityId: key,
+      componentKey: "spreadsheet-evaluator",
+      props: { teacherReview: true, templateId: key },
+    });
+    tables.lessons[0].unitNumber = 9;
+    const first = tables.activity_submissions[0];
+    first.attemptOrdinal = 1;
+    const workbook = {
+      submissionId: "response",
+      defense: { outcome: "revise", feedback: "Private comment" },
+    };
+    const attempt = {
+      _id: "a",
+      studentId: "learner",
+      activityId: "check",
+      attemptNumber: 1,
+      submittedAt: 3,
+      workbook,
+    };
+    tables.spreadsheet_submission_attempts = [attempt];
+    const view = (userId = "first") =>
+      teacher.getTeacherGradebookData._handler(ctx, { userId, unitNumber: 9 });
+    const grade = (defenseStatus: string, score: number | null) => ({
+      rows: [{ studentId: "learner", cells: [{ assessments: [{ defenseStatus, score }] }] }],
+    });
+    expect(await view()).toMatchObject(grade("revise", 1));
+    expect(JSON.stringify(await view())).not.toContain("Private comment");
+    expect(await view("next")).toMatchObject({
+      rows: [{ studentId: "peer", cells: [{ assessments: [] }] }],
+    });
+    workbook.defense.outcome = "met";
+    expect(await view()).toMatchObject(grade("met", 1));
+    tables.activity_submissions.unshift({
+      ...first,
+      _id: "retake",
+      attemptOrdinal: 2,
+      submittedAt: 5,
+      score: null,
+      submissionData: { mode: "assessment", status: "submitted" },
+    });
+    const retake = {
+      ...attempt,
+      _id: "b",
+      attemptNumber: 2,
+      submittedAt: 5,
+      workbook: { submissionId: "retake" },
+    };
+    tables.spreadsheet_submission_attempts.push(retake);
+    expect(await view()).toMatchObject(grade("unrecorded", null));
+    retake.workbook.submissionId = "response";
+    expect(JSON.stringify(await view())).not.toContain("defenseStatus");
+    retake.workbook.submissionId = "retake";
+    retake.submittedAt = 2;
+    expect(JSON.stringify(await view())).not.toContain("defenseStatus");
+    retake.submittedAt = 5;
+    tables.class_enrollments[0].enrolledAt = 6;
+    expect(await view()).toMatchObject({ rows: [{ cells: [{ assessments: [] }] }] });
+  });
   it("shows each active assigned student once in every class view", async () => {
     const { ctx, tables, dashboard, summary } = classroom();
     tables.classes.push({ _id: "second", teacherId: "first", archived: false });

@@ -32,6 +32,7 @@ export interface AssessmentGrade {
   activityId: string;
   title: string;
   isWorkbook: boolean;
+  defenseStatus?: "unrecorded" | "met" | "revise";
   status: RawActivitySubmission["status"];
   score: number | null;
   maxScore: number | null;
@@ -270,6 +271,7 @@ export interface RawActivitySubmission {
   userId: string;
   activityId: string;
   isWorkbook?: boolean;
+  defenseStatus?: AssessmentGrade["defenseStatus"];
   activityTitle?: string;
   submittedAt?: number;
   attemptOrdinal?: number;
@@ -430,6 +432,7 @@ export function assembleGradebookRows(
             activityId,
             title: submission.activityTitle || (submission.isWorkbook ? "Workbook" : "Assessment"),
             isWorkbook: submission.isWorkbook === true,
+            defenseStatus: submission.defenseStatus,
             status: submission.status,
             score: submission.score,
             maxScore: submission.maxScore,

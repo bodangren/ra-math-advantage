@@ -408,7 +408,8 @@ it("records and corrects a live defense separately from a final workbook score",
     )
     .mockResolvedValueOnce(response({ error: "Reload the review." }, 409));
   vi.stubGlobal("fetch", fetch);
-  render(<SubmissionDetailModal selected={selected} onClose={() => {}} />);
+  const refresh = vi.fn();
+  render(<SubmissionDetailModal selected={selected} onClose={() => {}} onGradeSaved={refresh} />);
   const save = await screen.findByRole("button", { name: "Save observed defense" });
   expect(save).toBeDisabled();
   fireEvent.change(screen.getByRole("combobox", { name: "Observed outcome" }), {
@@ -419,6 +420,7 @@ it("records and corrects a live defense separately from a final workbook score",
   });
   fireEvent.click(save);
   const correct = await screen.findByRole("button", { name: "Save defense correction" });
+  expect(refresh).toHaveBeenCalledTimes(1);
   expect(fetch.mock.calls[1][0]).toBe("/api/teacher/workbook-grades/defense");
   expect(JSON.parse(fetch.mock.calls[1][1].body)).toEqual({
     ...defense,
@@ -437,4 +439,5 @@ it("records and corrects a live defense separately from a final workbook score",
     attemptId: "attempt-1",
     expectedRevision: 1,
   });
+  expect(refresh).toHaveBeenCalledTimes(1);
 });

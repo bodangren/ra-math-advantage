@@ -55,6 +55,31 @@ const twoStudents: GradebookRow[] = [
 // ---------------------------------------------------------------------------
 
 describe("GradebookGrid rendering", () => {
+  it.each([
+    ["unrecorded", "Not recorded"],
+    ["revise", "Try again"],
+    ["met", "Meets expectations"],
+  ] as const)("shows the %s defense separately from the workbook grade", (defenseStatus, label) => {
+    const row = makeRow("s1", "Alice Brown", "abrown", [makeCell(1)]);
+    row.cells[0].assessments = [
+      {
+        activityId: "capstone",
+        title: "Investor plan",
+        isWorkbook: true,
+        status: "graded",
+        score: 8,
+        maxScore: 10,
+        defenseStatus,
+      },
+    ];
+    render(<GradebookGrid rows={[row]} lessons={[makeLesson(1)]} unitNumber={9} />);
+    expect(screen.getByText("Investor plan · 8/10")).toBeVisible();
+    expect(screen.getByText("Live defense · " + label)).toBeVisible();
+    expect(screen.getByRole("button", { name: /Live defense/ })).toHaveAccessibleName(
+      expect.stringContaining(label),
+    );
+    expect(screen.queryByText(/80%/)).toBeNull();
+  });
   it("displays the server grade when refreshed rows arrive", () => {
     const { rerender } = render(
       <GradebookGrid rows={twoStudents} lessons={lessons} unitNumber={1} />,

@@ -11,7 +11,7 @@ import type { Doc, Id } from "./_generated/dataModel";
 import { v } from "convex/values";
 import { buildDeterministicSummary } from "../lib/practice/error-analysis";
 import { assembleCourseOverviewRows } from "../lib/teacher/course-overview";
-import { assembleGradebookRows } from "../lib/teacher/gradebook";
+import { assembleGradebookRows, type RawActivitySubmission } from "../lib/teacher/gradebook";
 import {
   assembleCompetencyHeatmapRows,
   assembleStudentCompetencyDetail,
@@ -549,7 +549,7 @@ export const getTeacherGradebookData = internalQuery({
             .query("activity_submissions")
             .withIndex("by_user", (q) => q.eq("userId", student._id))
             .collect();
-          const authorized = [];
+          const authorized: RawActivitySubmission[] = [];
           for (const submission of submissions) {
             const activity = activities.get(submission.activityId);
             if (!activity) continue;
@@ -557,12 +557,31 @@ export const getTeacherGradebookData = internalQuery({
               activity.componentKey === "spreadsheet-evaluator" &&
               activity.props.teacherReview === true;
             if (submission.submittedAt < student.enrolledAt) continue;
+            let defenseStatus: RawActivitySubmission["defenseStatus"];
+            const ordinal = submission.attemptOrdinal;
+            if (ordinal && isCapstoneWorkbook(activity)) {
+              const attempt = await ctx.db
+                .query("spreadsheet_submission_attempts")
+                .withIndex("by_student_activity_attempt", (q) =>
+                  q
+                    .eq("studentId", student._id)
+                    .eq("activityId", submission.activityId)
+                    .eq("attemptNumber", ordinal),
+                )
+                .unique();
+              if (
+                attempt?.workbook?.submissionId === submission._id &&
+                attempt.submittedAt === submission.submittedAt
+              )
+                defenseStatus = attempt.workbook.defense?.outcome ?? "unrecorded";
+            }
             authorized.push({
               id: submission._id,
               userId: submission.userId,
               activityId: submission.activityId,
               activityTitle: activity.displayName,
               isWorkbook,
+              defenseStatus,
               submittedAt: submission.submittedAt,
               attemptOrdinal: submission.attemptOrdinal,
               mode: submission.submissionData.mode,

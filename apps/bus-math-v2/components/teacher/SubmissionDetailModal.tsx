@@ -454,12 +454,10 @@ function PartRow({
 function PracticeEvidenceCard({
   evidence,
   learnerId,
-  onGradeSaved,
   onReload,
 }: {
   evidence: SubmissionEvidence;
   learnerId: string;
-  onGradeSaved: () => void;
   onReload: () => void;
 }) {
   const [showAllParts, setShowAllParts] = useState(false);
@@ -641,7 +639,7 @@ function PracticeEvidenceCard({
             evidence={evidence}
             attemptId={evidence.attemptId}
             review={evidence.review}
-            onGradeSaved={onGradeSaved}
+            onGradeSaved={onReload}
             onReload={onReload}
           />
         ) : isSpreadsheet ? (
@@ -1169,11 +1167,10 @@ export function SubmissionDetailModal({
                         }
                         evidence={evidence}
                         learnerId={selected.studentId}
-                        onGradeSaved={() => {
+                        onReload={() => {
                           void loadDetail(true);
                           onGradeSaved?.();
                         }}
-                        onReload={() => void loadDetail(true)}
                       />
                     )),
                   ) || <div className="text-sm text-muted-foreground">No submissions found</div>}

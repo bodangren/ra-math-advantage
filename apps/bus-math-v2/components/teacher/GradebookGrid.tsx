@@ -57,6 +57,12 @@ function EmptyState({ message }: { message: string }) {
 // GradebookGrid
 // ---------------------------------------------------------------------------
 
+const defenseLabels = {
+  unrecorded: "Not recorded",
+  met: "Meets expectations",
+  revise: "Try again",
+};
+
 function AssessmentBadges({ cell }: { cell?: GradebookCell }) {
   const { assessment, assessments, independentPractice } = cell ?? {};
   return (
@@ -84,7 +90,14 @@ function AssessmentBadges({ cell }: { cell?: GradebookCell }) {
             key={item.activityId}
             className="rounded-md bg-background px-1.5 py-0.5 font-medium text-foreground"
           >
-            {item.title} · {score}
+            <span>
+              {item.title} · {score}
+            </span>
+            {item.defenseStatus && (
+              <span className="mt-1 block font-semibold">
+                Live defense · {defenseLabels[item.defenseStatus]}
+              </span>
+            )}
           </span>
         );
       })}

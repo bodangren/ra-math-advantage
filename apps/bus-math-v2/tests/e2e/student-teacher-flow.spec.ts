@@ -440,6 +440,45 @@ test("student submits a workbook and the assigned teacher sets the final grade",
     await learner.goto("/student/lesson/capstone-investor-ready-plan?phase=3");
     await expect(learner.getByText(feedback)).toBeVisible();
     await expect(learner.getByText("Live defense · Try again")).toBeVisible();
+    await page.goto("/teacher/units/9");
+    await page.waitForLoadState("networkidle");
+    const plan = row.getByRole("button").filter({ hasText: "Live defense" });
+    await expect(plan).toContainText("Live defense · Try again");
+    await plan.click();
+    await page.getByLabel("Teacher score").fill("3");
+    await page.getByRole("button", { name: "Save teacher grade" }).click();
+    await expect(plan).toContainText("3/");
+    await expect(plan).toContainText("Live defense · Try again");
+    await page.reload();
+    await page.waitForLoadState("networkidle");
+    await plan.click();
+    await page.getByLabel("Observed outcome").selectOption("met");
+    const revisedFeedback = "You traced the change in cash and explained the risk.";
+    await page.getByLabel("Defense feedback for the student").fill(revisedFeedback);
+    await page.getByRole("button", { name: "Save defense correction" }).click();
+    await expect(plan).toContainText("Live defense · Meets expectations");
+    await expect(plan).toContainText("3/");
+    await learner.reload();
+    await expect(learner.getByText(revisedFeedback)).toBeVisible();
+    await learner.getByRole("button", { name: "Revise workbook" }).click();
+    await sheet("Income");
+    await cell("B3").fill("=B1-(B2+Inputs!B4+Inputs!B5)");
+    const nextPlan = learner.waitForResponse(
+      (r) => r.url() === capstone.url() && r.request().method() === "POST",
+    );
+    await learner.getByRole("button", { name: "Submit for review" }).click();
+    expect(await (await nextPlan).json()).toMatchObject({
+      attemptNumber: 2,
+      review: { status: "pending" },
+    });
+    await page.reload();
+    await expect(plan).toContainText("Live defense · Not recorded");
+    await expect(plan).toContainText("Pending teacher review");
+    await learner.goto("/student/lesson/capstone-investor-ready-plan?phase=3");
+    await expect(learner.getByText("Waiting for teacher review · Attempt 2")).toBeVisible();
+    await expect(learner.getByText(revisedFeedback)).toHaveCount(0);
+    await learner.getByRole("combobox", { name: "Saved submissions" }).selectOption("1");
+    await expect(learner.getByText(revisedFeedback)).toBeVisible();
   } finally {
     await studentContext.close();
   }
