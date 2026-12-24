@@ -1563,7 +1563,7 @@ describe("LessonRenderer - Activity Submission Flow", () => {
             phaseType: "explore",
             title: "Explore",
             sections: [textSection],
-            status: "current",
+            status: "completed",
             completed: true,
           },
           {
@@ -1579,6 +1579,8 @@ describe("LessonRenderer - Activity Submission Flow", () => {
       };
 
       render(<LessonRenderer {...twoPhaseProps} />);
+      // The lesson opens on the first phase that is not complete.
+      fireEvent.click(screen.getByTestId("stepper-phase-1"));
 
       const phaseOneButton = screen.getByTestId("phase-complete-btn");
       expect(phaseOneButton).toHaveTextContent("Completed");

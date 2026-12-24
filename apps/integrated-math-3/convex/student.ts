@@ -544,6 +544,38 @@ export const getLessonProgress = internalQuery({
   },
 });
 
+/**
+ * Finds the first lesson after the given lesson, in unit and lesson order,
+ * that has a published version. Class assignment does not change the order.
+ * @returns {Promise<unknown>} The next lesson, or null after the last one.
+ */
+export const getNextLesson = internalQuery({
+  args: { unitNumber: v.number(), orderIndex: v.number() },
+  handler: async (ctx, args) => {
+    const lessons = ctx.db
+      .query("lessons")
+      .withIndex("by_unit_and_order", (q) => q.gte("unitNumber", args.unitNumber));
+    for await (const lesson of lessons) {
+      if (lesson.unitNumber === args.unitNumber && lesson.orderIndex <= args.orderIndex) continue;
+      const published = resolveLatestPublishedLessonVersion(
+        await ctx.db
+          .query("lesson_versions")
+          .withIndex("by_lesson", (q) => q.eq("lessonId", lesson._id))
+          .collect(),
+      );
+      if (published) {
+        return {
+          unitNumber: lesson.unitNumber,
+          lessonNumber: lesson.orderIndex,
+          title: published.title ?? lesson.title,
+          slug: lesson.slug,
+        };
+      }
+    }
+    return null;
+  },
+});
+
 async function requireEarlierPhases(
   ctx: Pick<QueryCtx, "db">,
   userId: Id<"profiles">,
