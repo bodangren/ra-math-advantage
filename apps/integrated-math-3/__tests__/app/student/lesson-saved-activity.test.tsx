@@ -23,11 +23,20 @@ vi.mock("@/lib/activities/submission", async (importOriginal) => ({
 }));
 vi.mock("@/lib/convex/server", () => ({
   fetchInternalQuery: vi.fn(),
-  internal: { student: { getLessonProgress: "getLessonProgress" } },
+  internal: {
+    student: { getLessonProgress: "getLessonProgress", getNextLesson: "getNextLesson" },
+  },
 }));
 
-async function renderReload(componentKey: "step-by-step-solver" | "comprehension-quiz", score = 2) {
+// Each query gets its own result. The next lesson of a lesson has none.
+async function mockQueryResults(progress: unknown) {
   const { fetchInternalQuery } = await import("@/lib/convex/server");
+  vi.mocked(fetchInternalQuery).mockImplementation(async (query) =>
+    query === "getNextLesson" ? null : progress,
+  );
+}
+
+async function renderReload(componentKey: "step-by-step-solver" | "comprehension-quiz", score = 2) {
   const lessonSlug =
     componentKey === "step-by-step-solver" ? "module-1-lesson-4" : "module-7-lesson-3";
   const phaseType = componentKey === "step-by-step-solver" ? "explore" : "discourse";
@@ -70,7 +79,7 @@ async function renderReload(componentKey: "step-by-step-solver" | "comprehension
       },
     },
   ];
-  vi.mocked(fetchInternalQuery).mockResolvedValue({
+  await mockQueryResults({
     lessonTitle: "Lesson",
     unitNumber: 1,
     lessonNumber: 4,
@@ -92,8 +101,7 @@ async function renderReload(componentKey: "step-by-step-solver" | "comprehension
 
 describe("reload with a saved activity", () => {
   it("shows an unavailable activity instead of completing a section with no activity ID", async () => {
-    const { fetchInternalQuery } = await import("@/lib/convex/server");
-    vi.mocked(fetchInternalQuery).mockResolvedValue({
+    await mockQueryResults({
       lessonTitle: "Lesson",
       unitNumber: 1,
       lessonNumber: 4,
@@ -191,8 +199,7 @@ it.each([...Object.keys(lessonChecks), "1.2"])(
   async (lesson) => {
     const [unitNumber, lessonNumber] = lesson.split(".").map(Number);
     const checks = lessonChecks[lesson];
-    const { fetchInternalQuery } = await import("@/lib/convex/server");
-    vi.mocked(fetchInternalQuery).mockResolvedValueOnce({
+    await mockQueryResults({
       lessonTitle: "Lesson",
       unitNumber,
       lessonNumber,
@@ -226,8 +233,7 @@ it.each(
     [{ phaseId: "hidden", phaseNumber: 1, phaseType: "explore", status: "locked", sections: [] }],
   ].map((phases) => ({ phases })),
 )("hides checks if the lesson has no accessible phase", async ({ phases }) => {
-  const { fetchInternalQuery } = await import("@/lib/convex/server");
-  vi.mocked(fetchInternalQuery).mockResolvedValueOnce({
+  await mockQueryResults({
     lessonTitle: "Lesson",
     unitNumber: 1,
     lessonNumber: 1,
@@ -246,9 +252,8 @@ it.each([
 ] as const)(
   "offers matching practice after the saved %s score (%s, stale %s)",
   async (id, phaseType, stale, matched) => {
-    const { fetchInternalQuery } = await import("@/lib/convex/server");
     const activityId = "activities:series";
-    vi.mocked(fetchInternalQuery).mockResolvedValueOnce({
+    await mockQueryResults({
       lessonTitle: "Geometric series",
       unitNumber: 5,
       lessonNumber: 4,
@@ -310,3 +315,47 @@ it.each([
     }
   },
 );
+
+// A locked independent practice phase keeps its optional practice link.
+// The page reads the props of the element that it returns.
+it("gives a locked independent practice phase its optionalCheck", async () => {
+  const lesson = "5.4";
+  const [unitNumber, lessonNumber] = lesson.split(".").map(Number);
+  const checkIndex = 1;
+  const example = 9;
+  await mockQueryResults({
+    lessonTitle: "Geometric series",
+    unitNumber,
+    lessonNumber,
+    phases: [
+      {
+        phaseId: "practice",
+        phaseNumber: 1,
+        phaseType: "independent_practice",
+        status: "locked",
+        sections: [
+          {
+            id: "s",
+            sequenceOrder: 1,
+            sectionType: "activity",
+            content: {
+              activityId: "activities:series",
+              stableActivityId: `math.im3.lesson.${lesson}.example-${example}.independent`,
+              componentKey: "lesson-1-1-practice",
+              activityProps: { fields: [{ id: "sum", label: "Sum" }] },
+            },
+          },
+        ],
+      },
+    ],
+  });
+
+  const element = await StudentLessonPage({
+    params: Promise.resolve({ lessonSlug: "module-5-lesson-4" }),
+  });
+  const section = element.props.phases[0].sections[0];
+  expect(section.content.activityProps.optionalCheck).toEqual({
+    number: checkIndex + 1,
+    title: lessonChecks[lesson][checkIndex].title,
+  });
+});
