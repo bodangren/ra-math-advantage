@@ -66,13 +66,16 @@ const defaultProps: LessonRendererProps = {
 
 describe("Lesson Page Keyboard Navigation", () => {
   describe("Tab order through lesson shell", () => {
-    it("reaches skip link on first Tab, then mobile sidebar toggle", async () => {
+    it("reaches the skip link, then Dashboard, then the sidebar toggle", async () => {
       const user = userEvent.setup();
       render(<LessonRenderer {...defaultProps} />);
 
       await user.tab();
       const skipLink = screen.getByRole("link", { name: /skip to main content/i });
       expect(skipLink).toHaveFocus();
+
+      await user.tab();
+      expect(document.activeElement).toHaveAttribute("href", "/student/dashboard");
 
       await user.tab();
       const toggle = screen.getByRole("button", { name: /toggle phases navigation/i });
@@ -86,6 +89,10 @@ describe("Lesson Page Keyboard Navigation", () => {
       // Tab past skip link
       await user.tab();
       expect(document.activeElement).toHaveAttribute("href", "#main");
+
+      // Tab to the Dashboard link
+      await user.tab();
+      expect(document.activeElement).toHaveAttribute("href", "/student/dashboard");
 
       // Tab to toggle
       await user.tab();
@@ -120,8 +127,9 @@ describe("Lesson Page Keyboard Navigation", () => {
       const user = userEvent.setup();
       render(<LessonRenderer {...defaultProps} />);
 
-      // Tab past skip link, toggle, desktop stepper, mobile stepper, and Mark Complete
+      // Tab past skip link, Dashboard, toggle, desktop stepper, mobile stepper, and Mark Complete
       await user.tab(); // skip link
+      await user.tab(); // Dashboard
       await user.tab(); // toggle
       await user.tab(); // sidebar P1
       await user.tab(); // sidebar P2
@@ -132,7 +140,7 @@ describe("Lesson Page Keyboard Navigation", () => {
       await user.tab(); // Mark Complete
       await user.tab(); // Skip
 
-      expect(document.activeElement).toHaveTextContent(/skip/i);
+      expect(document.activeElement).toHaveTextContent(/^Skip$/);
     });
 
     it("does not show Skip button for non-skippable phases", () => {
@@ -162,8 +170,9 @@ describe("Lesson Page Keyboard Navigation", () => {
       const user = userEvent.setup();
       render(<LessonRenderer {...defaultProps} />);
 
-      // Tab forward to Skip (last interactive element in normal flow)
+      // Tab forward to the Skip link (first interactive element in normal flow)
       await user.tab(); // skip link
+      await user.tab(); // Dashboard
       await user.tab(); // toggle
       await user.tab(); // sidebar P1
       await user.tab(); // sidebar P2
@@ -200,12 +209,15 @@ describe("Lesson Page Keyboard Navigation", () => {
       expect(document.activeElement).toHaveAttribute("aria-label", "Toggle phases navigation");
 
       await user.tab({ shift: true });
+      expect(document.activeElement).toHaveAttribute("href", "/student/dashboard");
+
+      await user.tab({ shift: true });
       expect(document.activeElement).toHaveAttribute("href", "#main");
     });
   });
 
   describe("lesson complete screen keyboard access", () => {
-    it("reaches Continue button when lesson is complete", async () => {
+    it("reaches the next lesson link when the lesson is complete", async () => {
       const user = userEvent.setup();
       render(
         <LessonCompleteScreen
@@ -213,12 +225,19 @@ describe("Lesson Page Keyboard Navigation", () => {
           lessonNumber={1}
           phasesCompleted={3}
           totalPhases={3}
-          onContinue={() => {}}
+          nextLesson={{
+            unitNumber: 1,
+            lessonNumber: 2,
+            title: "Quadratic Functions",
+            slug: "module-1-lesson-2",
+          }}
         />,
       );
 
       await user.tab();
-      expect(screen.getByRole("button", { name: /continue/i })).toHaveFocus();
+      expect(
+        screen.getByRole("link", { name: "Next lesson: 1.2 Quadratic Functions" }),
+      ).toHaveFocus();
     });
   });
 

@@ -82,6 +82,43 @@ describe("LessonPageLayout", () => {
     });
   });
 
+  describe("dashboard link", () => {
+    it("links to the student dashboard", () => {
+      render(
+        <LessonPageLayout
+          lessonTitle="Linear Functions"
+          moduleLabel="Module 1"
+          lessonNumber={1}
+          phases={samplePhases}
+        >
+          <div>content</div>
+        </LessonPageLayout>,
+      );
+      expect(screen.getByRole("link", { name: "Dashboard" })).toHaveAttribute(
+        "href",
+        "/student/dashboard",
+      );
+    });
+
+    it("links to the teacher dashboard with the teacher preview badge", () => {
+      render(
+        <LessonPageLayout
+          lessonTitle="Linear Functions"
+          moduleLabel="Module 1"
+          lessonNumber={1}
+          phases={samplePhases}
+          showTeacherPreviewBadge
+        >
+          <div>content</div>
+        </LessonPageLayout>,
+      );
+      expect(screen.getByRole("link", { name: "Dashboard" })).toHaveAttribute(
+        "href",
+        "/teacher/dashboard",
+      );
+    });
+  });
+
   describe("sidebar navigation", () => {
     it("renders all phase nav items", () => {
       render(

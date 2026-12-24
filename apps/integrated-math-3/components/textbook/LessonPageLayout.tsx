@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Menu, X, CheckCircle2, Circle } from "lucide-react";
+import Link from "next/link";
+import { ArrowLeft, Menu, X, CheckCircle2, Circle } from "lucide-react";
 import type { PhaseType } from "@math-platform/activity-runtime/phase-types";
 
 export interface PhaseNavItem {
@@ -74,6 +75,13 @@ export function LessonPageLayout({
       <header className="border-b bg-card px-4 py-3">
         <div className="mx-auto max-w-7xl flex items-center justify-between gap-4">
           <div className="min-w-0">
+            <Link
+              href={showTeacherPreviewBadge ? "/teacher/dashboard" : "/student/dashboard"}
+              className="mb-1 inline-flex items-center gap-1 rounded-md py-1 text-sm text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden />
+              Dashboard
+            </Link>
             <div className="flex items-center gap-2 text-sm text-muted-foreground mb-0.5">
               <span>{moduleLabel}</span>
               <span>·</span>
