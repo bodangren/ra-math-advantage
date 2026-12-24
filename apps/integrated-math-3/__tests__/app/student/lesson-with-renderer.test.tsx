@@ -34,7 +34,11 @@ vi.mock("@/components/lesson/LessonRenderer", async () => {
         >
           <h1>{lessonTitle}</h1>
           {phases.map((p, i) => (
-            <div key={i} data-testid={`phase-${p.phaseType}`} data-section-count={p.sections.length} />
+            <div
+              key={i}
+              data-testid={`phase-${p.phaseType}`}
+              data-section-count={p.sections.length}
+            />
           ))}
         </div>
       );

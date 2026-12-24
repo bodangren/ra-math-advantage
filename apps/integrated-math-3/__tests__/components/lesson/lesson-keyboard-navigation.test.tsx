@@ -235,7 +235,9 @@ describe("Lesson Page Keyboard Navigation", () => {
       );
 
       await user.tab();
-      expect(screen.getByRole("link", { name: "Next lesson: 1.2 Quadratic Functions" })).toHaveFocus();
+      expect(
+        screen.getByRole("link", { name: "Next lesson: 1.2 Quadratic Functions" }),
+      ).toHaveFocus();
     });
   });
 

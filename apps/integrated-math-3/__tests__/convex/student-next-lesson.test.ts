@@ -72,11 +72,7 @@ function makeQuery(rows: Row[]) {
  * An in-memory database. The lessons table returns rows in index order,
  * whatever order the fixture inserts them.
  */
-function createDb(input: {
-  lessons: Row[];
-  lessonVersions: Row[];
-  classLessons?: Row[];
-}) {
+function createDb(input: { lessons: Row[]; lessonVersions: Row[]; classLessons?: Row[] }) {
   const usedIndexes: string[] = [];
   const lessonsByIndexOrder = [...input.lessons].sort(
     (a, b) =>
@@ -99,7 +95,10 @@ function createDb(input: {
     query: (tableName: string) => {
       const rows = tables[tableName] ?? [];
       return {
-        withIndex: (indexName: string, configure: (chain: ReturnType<typeof makeRange>) => void) => {
+        withIndex: (
+          indexName: string,
+          configure: (chain: ReturnType<typeof makeRange>) => void,
+        ) => {
           usedIndexes.push(indexName);
           const conditions: Condition[] = [];
           configure(makeRange(conditions));
@@ -324,9 +323,7 @@ describe("getNextLesson", () => {
         version("lv:2", "lessons:2", 1, "published"),
         version("lv:3", "lessons:3", 1, "published"),
       ],
-      classLessons: [
-        { _id: "class_lessons:1", classId: "classes:1", lessonId: "lessons:3" },
-      ],
+      classLessons: [{ _id: "class_lessons:1", classId: "classes:1", lessonId: "lessons:3" }],
     });
 
     expect(await runNextLesson(db, { unitNumber: 1, orderIndex: 1 })).toEqual({
