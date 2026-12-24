@@ -11,7 +11,7 @@ A `- New files:` line names files that do not exist at the start. The builder ad
 
 Phase base sha: `387072ab4c29d3dfe9b8d2f9fcd1d0c7658c3f23` (role base sha: the same value; recorded before the Red work of this phase).
 
-- [~] HSL-2: IM3 phase locks do not update after "Mark Complete" (D1). Write the failing test, then fix it.
+- [x] HSL-2: IM3 phase locks do not update after "Mark Complete" (D1). Write the failing test, then fix it. (c79b3c73d)
   - New test file `apps/integrated-math-3/__tests__/components/lesson/LessonRenderer-phase-status.test.tsx`. It renders the real `LessonPageLayout`, `LessonStepper` and `PhaseCompleteButton`. It mocks `PhaseRenderer`, `LessonChatbot` and the requests of `@/lib/phase-completion/client`. The lesson has three phases: 1 `explore` current, 2 `learn` locked, 3 `worked_example` locked.
   - Click case: complete phase 1. Phase 2 opens. Click phase 1 in the stepper, then phase 2 in the sidebar. Phase 2 is the current phase. The sidebar button of phase 1 has the text "(completed)" in its name. The progress bar has `aria-valuenow` 33. Phase 3 stays disabled.
   - Keyboard case: after the same save, ArrowLeft opens phase 1 and ArrowRight opens phase 2. A second ArrowRight stays on phase 2.
@@ -19,14 +19,14 @@ Phase base sha: `387072ab4c29d3dfe9b8d2f9fcd1d0c7658c3f23` (role base sha: the s
   - Skip case: skip phase 1. Phase 2 opens and phase 1 can be opened again. Phase 1 has no "(completed)" text, and `aria-valuenow` is 0.
   - Server case: one phase with the server status `locked` and no earlier phase stays disabled. `LessonRenderer-explore-completion.test.tsx` has this case and must still pass.
   - Optional practice case in `apps/integrated-math-3/__tests__/app/student/lesson-saved-activity.test.tsx`: a locked independent practice phase gets `optionalCheck` in its props.
-- [~] HSL-1: IM3 lesson has no working exit after the last phase (D2). Write the failing test, then fix it.
+- [x] HSL-1: IM3 lesson has no working exit after the last phase (D2). Write the failing test, then fix it. (c79b3c73d)
   - New test file `apps/integrated-math-3/__tests__/convex/student-next-lesson.test.ts` for `getNextLesson`: the next lesson in the same unit; the first lesson of the next unit after the last lesson of a unit; a lesson without a published version is not selected; the last published lesson gives `null`.
   - `apps/integrated-math-3/__tests__/app/student/lesson-with-renderer.test.tsx`: the page calls `getNextLesson` with the unit and the lesson number of the current lesson, and passes its result to `LessonRenderer`. A `null` result reaches `LessonRenderer` as `null`. A second render with another `lessonSlug` starts a new `LessonRenderer`.
   - `apps/integrated-math-3/__tests__/components/lesson/LessonCompleteScreen.test.tsx`: both links have the correct name and `href`; with `null`, only "Back to dashboard" shows. The old `onContinue` test goes away.
   - `LessonRenderer-phase-status.test.tsx`: complete the last phase. The next lesson link and the dashboard link show with the correct `href`. A click on phase 1 in the sidebar closes the completion screen and shows phase 1.
   - `apps/integrated-math-3/__tests__/components/textbook/LessonPageLayout.test.tsx`: "Dashboard" goes to `/student/dashboard`, and with the teacher preview badge to `/teacher/dashboard`.
   - `apps/integrated-math-3/__tests__/components/lesson/lesson-keyboard-navigation.test.tsx`: the tab order is skip link, "Dashboard", menu button. The completion screen test reaches the next lesson link.
-- Paths: apps/integrated-math-3/components/lesson/LessonRenderer.tsx, apps/integrated-math-3/components/lesson/LessonCompleteScreen.tsx, apps/integrated-math-3/components/textbook/LessonPageLayout.tsx, apps/integrated-math-3/app/student/lesson/[lessonSlug]/page.tsx, apps/integrated-math-3/convex/student.ts, apps/integrated-math-3/__tests__/app/student/lesson-saved-activity.test.tsx, apps/integrated-math-3/__tests__/app/student/lesson-with-renderer.test.tsx, apps/integrated-math-3/__tests__/components/lesson/LessonCompleteScreen.test.tsx, apps/integrated-math-3/__tests__/components/lesson/lesson-keyboard-navigation.test.tsx, apps/integrated-math-3/__tests__/components/textbook/LessonPageLayout.test.tsx
+- Paths: apps/integrated-math-3/components/lesson/LessonRenderer.tsx, apps/integrated-math-3/components/lesson/LessonCompleteScreen.tsx, apps/integrated-math-3/components/textbook/LessonPageLayout.tsx, apps/integrated-math-3/app/student/lesson/[lessonSlug]/page.tsx, apps/integrated-math-3/convex/student.ts, apps/integrated-math-3/__tests__/app/student/lesson-saved-activity.test.tsx, apps/integrated-math-3/__tests__/app/student/lesson-with-renderer.test.tsx, apps/integrated-math-3/__tests__/components/lesson/LessonCompleteScreen.test.tsx, apps/integrated-math-3/__tests__/components/lesson/lesson-keyboard-navigation.test.tsx, apps/integrated-math-3/__tests__/components/textbook/LessonPageLayout.test.tsx, apps/integrated-math-3/__tests__/components/lesson/LessonRenderer-phase-status.test.tsx, apps/integrated-math-3/__tests__/convex/student-next-lesson.test.ts, apps/integrated-math-3/__tests__/components/lesson/LessonCompleteScreen-focus.test.tsx, apps/integrated-math-3/__tests__/components/lesson/LessonRenderer-activity-submission.test.tsx
 - New files: apps/integrated-math-3/__tests__/components/lesson/LessonRenderer-phase-status.test.tsx, apps/integrated-math-3/__tests__/convex/student-next-lesson.test.ts
 
 ### Phase 1 Red evidence (2026-12-24)
@@ -44,6 +44,15 @@ Phase base sha: `387072ab4c29d3dfe9b8d2f9fcd1d0c7658c3f23` (role base sha: the s
   - `__tests__/components/lesson/lesson-keyboard-navigation.test.tsx` (5): `reaches the skip link, then Dashboard, then the sidebar toggle`; `cycles through stepper buttons and reaches Mark Complete`; `reaches Skip button when phase is skippable`; `reverses through interactive elements in reverse order`; `reaches the next lesson link when the lesson is complete`.
 - Guard cases that pass at the base: `keeps phase 2 locked when the save fails` in `LessonRenderer-phase-status.test.tsx`, and every other pre-existing case of the seven files.
 - Server case guard: `~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh env CI=true npm run test --workspace=apps/integrated-math-3 -- __tests__/components/lesson/LessonRenderer-explore-completion.test.tsx` gave exit code 0 and 3 passed tests on 2026-12-24 at load 15. An earlier run of the same command at load 24 to 30 gave exit code 1: one `findByRole` call passed its 1000 ms limit. The rerun shows that the failure came from the load.
+
+### Phase 1 Green evidence (2026-12-24)
+
+- Commit `c79b3c73d`.
+- Green regression set of the test strategy, with `__tests__/convex/student-next-lesson.test.ts`: exit 0, 791 tests passed in 66 files. Lint: exit 0. Type check: exit 0.
+- `LessonRenderer-activity-submission.test.tsx` had one fixture with the status `current` and `completed: true`. D1 does not permit this pair. The fixture now has the status `completed`, and the test selects phase 1.
+- Browser check with a local Convex backend and `vinext dev` on port 3417, at 1280 px and 360 px: phase locks, check marks, progress bar, arrow keys, reload, header link, sidebar overlay, completion screen, next lesson and last lesson of the course.
+- The browser check found the completion screen above the view after "Mark Complete". The screen now takes the focus. `LessonCompleteScreen-focus.test.tsx` failed before this fix.
+- `npm run format:check` lists three Red test files of this phase: `lesson-with-renderer.test.tsx`, `lesson-keyboard-navigation.test.tsx` and `student-next-lesson.test.ts`. Green did not change them.
 
 ## Phase 2: IM3 study review load and saved results
 
