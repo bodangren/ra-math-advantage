@@ -43,6 +43,7 @@ Phase base sha: `387072ab4c29d3dfe9b8d2f9fcd1d0c7658c3f23` (role base sha: the s
   - `__tests__/components/textbook/LessonPageLayout.test.tsx` (2): `links to the student dashboard`; `links to the teacher dashboard with the teacher preview badge`.
   - `__tests__/components/lesson/lesson-keyboard-navigation.test.tsx` (5): `reaches the skip link, then Dashboard, then the sidebar toggle`; `cycles through stepper buttons and reaches Mark Complete`; `reaches Skip button when phase is skippable`; `reverses through interactive elements in reverse order`; `reaches the next lesson link when the lesson is complete`.
 - Guard cases that pass at the base: `keeps phase 2 locked when the save fails` in `LessonRenderer-phase-status.test.tsx`, and every other pre-existing case of the seven files.
+- Server case guard: `~/Desktop/advantage-pr/scripts/jobs/heavy-run.sh env CI=true npm run test --workspace=apps/integrated-math-3 -- __tests__/components/lesson/LessonRenderer-explore-completion.test.tsx` gave exit code 0 and 3 passed tests on 2026-12-24 at load 15. An earlier run of the same command at load 24 to 30 gave exit code 1: one `findByRole` call passed its 1000 ms limit. The rerun shows that the failure came from the load.
 
 ## Phase 2: IM3 study review load and saved results
 
