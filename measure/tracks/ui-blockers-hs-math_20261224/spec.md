@@ -145,6 +145,13 @@ Each decision is final for the builder. "IM3 path" means a path below `apps/inte
 - New client component IM3 path `components/teacher/CreateStudentForm.tsx`. It sends the route request, shows the username and the temporary password one time with "Done" as in D9, and calls `router.refresh()`. On a failure it shows "The account was not created. Try again."
 - A page without a class shows only "Create class". The empty state of the Lessons page and of the practice review page gets the link "Create a class" to `/teacher/classes`. The selected class shows the link "Assign lessons" to `/teacher/lessons?classId=<id>`.
 
+### D12 (HST-2): the IM3 password reset uses the classes
+
+- D9 applies without a change in Phases 5 and 6. Phase 7 adds the class rule of D10 to IM3, because Phase 7 gives a teacher the page to make classes and to add students.
+- In IM3, a teacher resets the password of the students of the own classes, as in IM1, IM2 and Pre-Calculus. The student has an active enrollment in a class of this teacher that is not archived. As in D10, the rule uses the account that sends the request, so it is the same for an admin.
+- The present function `teachesStudent` in IM3 path `convex/teacher.ts` has this rule. It moves without a change of its rule to IM3 path `convex/auth.ts` as an export with `ctx: QueryCtx | MutationCtx`. `convex/teacher.ts` imports it.
+- `resetStudentPassword` in IM3 path `convex/auth.ts` calls `teachesStudent` after its present checks and before its first write. If the result is false, it changes nothing and returns `{ ok: false, reason: "student_not_found" }`. The route of D9 answers 404. The route and the control do not change.
+
 ## Findings
 
 ### Phase 1: IM3 lesson progress and lesson exit
@@ -257,8 +264,8 @@ Each decision is final for the builder. "IM3 path" means a path below `apps/inte
 - Report: `measure/reports/ui-ux-review-hs-math-2026-12-23.md`, finding HST-2. Size: L.
 - Route: IM3 `/teacher/lessons`, `/teacher/students`, `/teacher/dashboard/srs`
 - Now: "Create a class to start assigning lessons." No create control exists. `createStudentAccount` in `convex/auth.ts` has no caller in the UI. Only seed code inserts classes.
-- Required behaviour: Add the page `/teacher/classes` with "Create class", "Add students" and "Create account" (decision D11).
-- Acceptance check: A new teacher creates a class, adds one student and assigns one lesson in the UI. A student who gets a new account is in the selected class at once.
+- Required behaviour: Add the page `/teacher/classes` with "Create class", "Add students" and "Create account" (decision D11). "Reset password" works for the students of the classes of the teacher (decision D12).
+- Acceptance check: A new teacher creates a class, adds one student and assigns one lesson in the UI. A student who gets a new account is in the selected class at once. The teacher of the class resets the password of this student.
 
 ## Done when
 
