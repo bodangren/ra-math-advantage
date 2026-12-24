@@ -7,7 +7,7 @@ Workflow: `measure/workflow.md`.
 Write the failing test first in each task. Record the commit sha on the task line when the task is complete.
 A `- New files:` line names files that do not exist at the start. The builder adds each created file to the `- Paths:` line.
 
-## Phase 1: IM3 lesson progress and lesson exit
+## Phase 1: IM3 lesson progress and lesson exit [checkpoint: d9b035820]
 
 Phase base sha: `387072ab4c29d3dfe9b8d2f9fcd1d0c7658c3f23` (role base sha: the same value; recorded before the Red work of this phase).
 
