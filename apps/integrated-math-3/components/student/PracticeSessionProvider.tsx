@@ -126,6 +126,9 @@ export function PracticeSessionProvider({
   const feedbackTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const currentCard = queue[currentCardIndex];
   const isSelectedPilot = isSelectedQuadraticCard(currentCard);
+  const requiresGraphGrade =
+    currentCard?.componentKey === "graphing-explorer" &&
+    currentCard.props.responseVariant === undefined;
 
   useEffect(() => {
     return () => {
@@ -269,7 +272,7 @@ export function PracticeSessionProvider({
           setFeedback(null);
           setSubmissionError(result.error || "Submission failed. Please retry submission.");
           setRetrySubmission(
-            result.submissionId
+            isServerOwnedPilot && result.submissionId
               ? {
                   submissionId: result.submissionId,
                   score: result.score ?? retry?.score,
@@ -290,7 +293,7 @@ export function PracticeSessionProvider({
         const hasServerGrade = hasAuthoritativeGrade(result);
         if (hasServerGrade) {
           setFeedback(result.score === result.maxScore ? "correct" : "incorrect");
-        } else if (!isServerOwnedPilot) {
+        } else if (!isServerOwnedPilot && !requiresGraphGrade) {
           // Legacy activities do not all have server rubrics yet. Preserve
           // their existing feedback until their server-owned grader exists.
           const clientIsCorrect =
@@ -299,14 +302,13 @@ export function PracticeSessionProvider({
             false;
           setFeedback(clientIsCorrect ? "correct" : "incorrect");
         } else {
-          // The exact pilot must have a server grade. Do not use client parts
-          // when the authoritative grade is missing.
+          // Only the pilot route accepts a submission ID for a retry.
           setFeedback(null);
           setSubmissionError(
             "The server did not return an authoritative grade. Please retry submission.",
           );
           setRetrySubmission(
-            result.submissionId
+            isServerOwnedPilot && result.submissionId
               ? {
                   submissionId: result.submissionId,
                   score: result.score,
@@ -337,15 +339,17 @@ export function PracticeSessionProvider({
       feedbackTimeoutRef.current = setTimeout(() => {
         advanceCard();
       }, FEEDBACK_DELAY_MS);
+      return true;
     },
-    [isSubmitting, advanceCard, currentCard, submissionKey, retrySubmission],
+    [isSubmitting, advanceCard, currentCard, submissionKey, retrySubmission, requiresGraphGrade],
   );
 
   const handleSubmit = useCallback(
     async (envelope: PracticeSubmissionEnvelope) => {
-      await submitAttempt({ envelope });
+      const saved = await submitAttempt({ envelope });
+      if (requiresGraphGrade && !saved) return "retry" as const;
     },
-    [submitAttempt],
+    [submitAttempt, requiresGraphGrade],
   );
 
   const handleRetry = useCallback(() => {
@@ -397,7 +401,8 @@ export function PracticeSessionProvider({
           >
             <p className="font-medium">{submissionError}</p>
             <p className="mt-2 text-sm">
-              Your answers are saved on the server. Retry submission to finish this card.
+              {retrySubmission?.submissionId && "Your answers are saved on the server. "}
+              Retry submission to finish this card.
             </p>
             <button
               type="button"

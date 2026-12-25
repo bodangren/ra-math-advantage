@@ -9,12 +9,18 @@ import { HintPanel, HintData } from "./HintPanel";
 import { InterceptIdentification, InterceptData } from "./InterceptIdentification";
 import { toConvexActivityId } from "@math-platform/practice-core";
 import type { PracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
-import { evaluateFunction, parseQuadratic, parseLinear } from "@math-platform/graphing-core";
+import {
+  evaluateFunction,
+  parseQuadratic,
+  graphAnswerCorrect,
+  graphAnswerFields,
+  graphIntersections,
+} from "@math-platform/graphing-core";
 
 export interface GraphingExplorerProps {
   activityId: string;
   mode: "teaching" | "guided" | "practice" | "explore";
-  onSubmit?: (payload: PracticeSubmissionEnvelope) => void | Promise<void>;
+  onSubmit?: (payload: PracticeSubmissionEnvelope) => void | Promise<void | "retry">;
   variant?: "plot_from_equation" | "compare_functions" | "find_intercepts" | "graph_system";
   responseVariant?: "quadratic_features" | "table_graph" | "one_real_solution";
   equation: string;
@@ -72,8 +78,8 @@ export function GraphingExplorer({
   const [comparisonAnswerSelected, setComparisonAnswerSelected] = useState<
     "first" | "second" | null
   >(null);
-  const [showComparisonFeedback, setShowComparisonFeedback] = useState(false);
-  const [intersectionPoints, setIntersectionPoints] = useState<Point[]>([]);
+  const [noIntersections, setNoIntersections] = useState(false);
+  const [waitingForRetry, setWaitingForRetry] = useState(false);
   const [sliderA, setSliderA] = useState(sliderDefaults?.a ?? 1);
   const [sliderB, setSliderB] = useState(sliderDefaults?.b ?? 0);
   const [sliderC, setSliderC] = useState(sliderDefaults?.c ?? 0);
@@ -100,45 +106,17 @@ export function GraphingExplorer({
       ]);
       addInteraction("point_placed", point);
 
-      if (variant === "find_intercepts" && Math.abs(point.y) < 1.0) {
-        setIntercepts((prev) => [
-          ...prev,
-          {
-            type: "intercept",
-            data: { x: point.x, y: 0 },
-            timestamp: Date.now(),
-          },
-        ]);
-        addInteraction("intercept_identified", { x: point.x, y: 0 });
-      }
-
-      if (variant === "graph_system") {
-        setIntersectionPoints((prev) => [...prev, point]);
-        addInteraction("intersection_identified", point);
-      }
+      setNoIntersections(false);
     },
-    [addInteraction, variant],
+    [addInteraction],
   );
 
   const handlePointRemove = useCallback(
     (label: string) => {
       setPlacedPoints((prev) => prev.filter((p) => p.label !== label));
-      if (variant === "find_intercepts") {
-        setIntercepts((prev) =>
-          prev.filter((i) => {
-            if (i.type === "intercept" && i.data) {
-              return i.data.x.toFixed(1) !== label.split(", ")[0];
-            }
-            return true;
-          }),
-        );
-      }
-      if (variant === "graph_system") {
-        setIntersectionPoints((prev) => prev.filter((p) => p.label !== label));
-      }
       addInteraction("point_removed", { label });
     },
-    [addInteraction, variant],
+    [addInteraction],
   );
 
   const handleTableComplete = useCallback(
@@ -158,13 +136,10 @@ export function GraphingExplorer({
     [addInteraction],
   );
 
-  const handleInterceptIdentified = useCallback(
-    (intercept: InterceptData) => {
-      setIntercepts((prev) => [...prev, intercept]);
-      addInteraction("intercept_identified", intercept);
-    },
-    [addInteraction],
-  );
+  const handleIntercepts = (values: InterceptData[]) => {
+    setIntercepts(values);
+    addInteraction("intercepts_changed", values);
+  };
 
   const handleComparisonAnswerSelect = useCallback(
     (answer: "first" | "second") => {
@@ -174,240 +149,87 @@ export function GraphingExplorer({
     [addInteraction],
   );
 
-  const assessPointsCorrectness = useCallback((): boolean => {
-    if (initialPoints.length === 0) return true;
-    if (placedPoints.length === 0) return false;
-
-    return initialPoints.every(([expectedX, expectedY]) =>
-      placedPoints.some((p) => Math.abs(p.x - expectedX) < 0.1 && Math.abs(p.y - expectedY) < 0.1),
-    );
-  }, [initialPoints, placedPoints]);
-
-  const assessInterceptsCorrectness = useCallback((): boolean => {
-    return intercepts.length > 0;
-  }, [intercepts]);
-
-  const assessComparisonCorrectness = useCallback((): boolean => {
-    if (!comparisonAnswer || !comparisonAnswerSelected) return false;
-    return comparisonAnswerSelected === comparisonAnswer;
-  }, [comparisonAnswer, comparisonAnswerSelected]);
-
-  const hasRealIntercepts = useCallback((): boolean => {
-    const coeffs = parseQuadratic(equation);
-    if (!coeffs) return true;
-
-    const { a, b, c } = coeffs;
-    const discriminant = b * b - 4 * a * c;
-    return discriminant >= 0;
-  }, [equation]);
-
-  const hasRealIntersections = useCallback((): boolean => {
-    if (!linearEquation) return true;
-
-    const quadraticCoeffs = parseQuadratic(equation);
-    if (!quadraticCoeffs) return true;
-
-    const { a, b, c } = quadraticCoeffs;
-
-    const linearCoeffs = parseLinear(linearEquation);
-    let m: number;
-    let k: number;
-
-    if (linearCoeffs) {
-      m = linearCoeffs.m;
-      k = linearCoeffs.b;
-    } else {
-      const constantMatch = linearEquation.match(/y\s*=\s*(-?\d+\.?\d*)/);
-      if (constantMatch) {
-        m = 0;
-        k = parseFloat(constantMatch[1]);
-      } else {
-        return true;
-      }
-    }
-
-    const discriminant = (b - m) ** 2 - 4 * a * (c - k);
-    return discriminant >= 0;
-  }, [equation, linearEquation]);
-
-  const handleSubmit = useCallback(() => {
-    if (isDeferredTableGraph) {
-      if (savingRef.current) return;
-      const submittedTableValues = tableValues.map(({ x, y }) => ({ x, y }));
-      const submittedPlacedPoints = placedPoints.map(({ x, y }) => ({ x, y }));
-      const envelope: PracticeSubmissionEnvelope = {
-        contractVersion: "practice.v1",
-        activityId: toConvexActivityId(activityId),
-        mode: mode === "guided" ? "guided_practice" : "independent_practice",
-        status: "submitted",
-        attemptNumber: 1,
-        submittedAt: new Date().toISOString(),
-        answers: {
-          table_values: submittedTableValues,
-          placed_points: submittedPlacedPoints,
-        },
-        parts: [
-          { partId: "table_values", rawAnswer: submittedTableValues, hintsUsed: 0 },
-          { partId: "placed_points", rawAnswer: submittedPlacedPoints, hintsUsed: hints.length },
-        ],
-        artifact: {
-          graphState: {
-            equation,
-            tableValues: submittedTableValues,
-            placedPoints: submittedPlacedPoints,
-          },
-        },
-        interactionHistory,
-      };
-      savingRef.current = true;
-      setIsSaving(true);
-      setSaveError(false);
-      setDeferredSubmitted(false);
-      setFeedbackMessage("Saving your submission.");
-      setShowSolution(false);
-      setShowComparisonFeedback(false);
-      void (async () => {
-        try {
-          if (!onSubmit) throw new Error("Missing submission handler");
-          await onSubmit(envelope);
-          setFeedbackMessage("Submission recorded for grading.");
-          setDeferredSubmitted(true);
-        } catch {
-          setFeedbackMessage("Your submission could not be saved. Try again.");
-          setSaveError(true);
-        } finally {
-          savingRef.current = false;
-          setIsSaving(false);
-        }
-      })();
-      return;
-    }
-
-    const parts: Array<{
-      partId: string;
-      rawAnswer: unknown;
-      isCorrect?: boolean;
-      hintsUsed?: number;
-    }> = [
-      {
-        partId: "placed_points",
-        rawAnswer: placedPoints.map((p) => ({ x: p.x, y: p.y })),
-        isCorrect: assessPointsCorrectness(),
-      },
-      {
-        partId: "intercepts",
-        rawAnswer: intercepts,
-        isCorrect: assessInterceptsCorrectness(),
-        hintsUsed: hints.length,
-      },
-    ];
-
-    const answers: Record<string, unknown> = {
-      placedPoints: placedPoints.map((p) => ({ x: p.x, y: p.y })),
-      intercepts: intercepts,
-    };
-
-    if (variant === "compare_functions" && comparisonAnswerSelected) {
-      parts.push({
-        partId: "comparison",
-        rawAnswer: comparisonAnswerSelected,
-        isCorrect: assessComparisonCorrectness(),
-      });
-      answers.comparisonAnswer = comparisonAnswerSelected;
-    }
-
-    if (variant === "graph_system") {
-      parts.push({
-        partId: "intersections",
-        rawAnswer: intersectionPoints,
-        isCorrect: assessPointsCorrectness(),
-      });
-      answers.intersections = intersectionPoints;
-    }
-
-    // Announce comparison/points correctness via always-present polite live region (a11y).
-    // Done BEFORE the optional onSubmit callback so the announcement is set even
-    // when the component is rendered without a submission handler (tests/usages
-    // that don't collect submissions still need the live-region feedback).
-    //
-    // Wording note: for the incorrect branch we use "not correct" (one space,
-    // no hyphen) instead of "incorrect" so this sr-only region's textContent
-    // does NOT contain the substring "incorrect". This avoids colliding with
-    // existing IM3 tests that use `screen.getByText(/incorrect/i)` to find the
-    // VISIBLE feedback panel — they would otherwise match BOTH elements and
-    // throw on multiple matches. The Phase 2 a11y tests still see the result
-    // (live region text contains "correct" as substring, matching the
-    // /correct|incorrect/ regex used by `live-regions.test.tsx`).
-    if (variant === "compare_functions" && comparisonAnswerSelected) {
-      setFeedbackMessage(
-        assessComparisonCorrectness()
-          ? "Submission outcome: your answer is correct — the selected function opens upward."
-          : "Submission outcome: your answer is not correct — compare the two functions and try again.",
-      );
-    } else {
-      const correct = assessPointsCorrectness();
-      setFeedbackMessage(
-        correct
-          ? "Submission outcome: your answer is correct — all points are placed accurately."
-          : "Submission outcome: your answer is not correct — keep trying.",
-      );
-    }
-
-    if (!onSubmit) return;
-
+  const submittedPoints = placedPoints.map(({ x, y }) => ({ x, y }));
+  const { partId, key } = graphAnswerFields(variant);
+  const answer =
+    variant === "compare_functions"
+      ? comparisonAnswerSelected
+      : variant === "find_intercepts"
+        ? intercepts
+        : variant === "graph_system" && noIntersections
+          ? "none"
+          : submittedPoints;
+  const problem = { equation, variant, points: initialPoints, linearEquation, comparisonAnswer };
+  const correct = showSolution && graphAnswerCorrect(problem, answer);
+  const locked = isSaving || showSolution || waitingForRetry;
+  const canPlot =
+    !locked &&
+    (isDeferredTableGraph
+      ? tableComplete
+      : mode === "practice" || tableComplete || variant === "graph_system");
+  const handleSubmit = async () => {
+    if (savingRef.current || locked) return;
+    const isCorrect = !isDeferredTableGraph && graphAnswerCorrect(problem, answer);
+    const table = tableValues.map(({ x, y }) => ({ x, y }));
     const envelope: PracticeSubmissionEnvelope = {
       contractVersion: "practice.v1",
       activityId: toConvexActivityId(activityId),
-      mode: (mode === "practice"
-        ? "independent_practice"
-        : mode === "guided"
-          ? "guided_practice"
-          : mode) as PracticeSubmissionEnvelope["mode"],
+      mode: mode === "guided" ? "guided_practice" : "independent_practice",
       status: "submitted",
       attemptNumber: 1,
       submittedAt: new Date().toISOString(),
-      answers,
-      parts,
+      answers: isDeferredTableGraph
+        ? { table_values: table, placed_points: submittedPoints }
+        : { [key]: answer },
+      parts: isDeferredTableGraph
+        ? [
+            { partId: "table_values", rawAnswer: table, hintsUsed: 0 },
+            { partId: "placed_points", rawAnswer: submittedPoints, hintsUsed: hints.length },
+          ]
+        : [{ partId, rawAnswer: answer, isCorrect, hintsUsed: hints.length }],
       artifact: {
-        graphState: {
-          equation,
-          comparisonEquation,
-          linearEquation,
-          domain,
-          range,
-          placedPoints,
-          intercepts,
-          intersectionPoints,
-        },
+        graphState: isDeferredTableGraph
+          ? { equation, tableValues: table, placedPoints: submittedPoints }
+          : {
+              equation,
+              comparisonEquation,
+              linearEquation,
+              domain,
+              range,
+              placedPoints,
+              intercepts,
+            },
       },
       interactionHistory,
     };
-
-    onSubmit(envelope);
-    setShowSolution(true);
-    setShowComparisonFeedback(true);
-  }, [
-    activityId,
-    mode,
-    onSubmit,
-    placedPoints,
-    intercepts,
-    hints,
-    interactionHistory,
-    equation,
-    comparisonEquation,
-    linearEquation,
-    domain,
-    range,
-    assessPointsCorrectness,
-    assessInterceptsCorrectness,
-    variant,
-    comparisonAnswerSelected,
-    assessComparisonCorrectness,
-    intersectionPoints,
-    isDeferredTableGraph,
-    tableValues,
-  ]);
+    savingRef.current = true;
+    setIsSaving(true);
+    setSaveError(false);
+    setFeedbackMessage("Saving your submission.");
+    setDeferredSubmitted(false);
+    try {
+      if (isDeferredTableGraph && !onSubmit) throw new Error("Missing submission handler");
+      const result = onSubmit?.(envelope);
+      if (result && (await result) === "retry") {
+        setWaitingForRetry(true);
+        setFeedbackMessage("");
+        return;
+      }
+      if (isDeferredTableGraph) {
+        setFeedbackMessage("Submission recorded for grading.");
+        setDeferredSubmitted(true);
+      } else {
+        setShowSolution(true);
+        setFeedbackMessage(isCorrect ? "Your answer is correct." : "Your answer is not correct.");
+      }
+    } catch {
+      setFeedbackMessage("Your submission could not be saved. Try again.");
+      setSaveError(true);
+    } finally {
+      savingRef.current = false;
+      setIsSaving(false);
+    }
+  };
 
   const functions: FunctionPlot[] = [
     {
@@ -432,6 +254,10 @@ export function GraphingExplorer({
       : []),
   ];
 
+  const solutionPoints =
+    showSolution && (variant === "find_intercepts" || variant === "graph_system")
+      ? graphIntersections(equation, variant === "graph_system" ? linearEquation : undefined)
+      : undefined;
   const preSetPoints: Point[] = initialPoints.map(([x, y]) => ({
     x,
     y,
@@ -685,7 +511,8 @@ export function GraphingExplorer({
             <p className="text-sm text-muted-foreground">Find the intersection points</p>
           )}
 
-          {(isDeferredTableGraph || (isGuided && !tableComplete)) && (
+          {(isDeferredTableGraph ||
+            (isGuided && variant === "plot_from_equation" && !tableComplete)) && (
             <InteractiveTableOfValues
               xValues={[-2, -1, 0, 1, 2]}
               functionExpression={equation}
@@ -722,41 +549,71 @@ export function GraphingExplorer({
             <HintPanel
               functionExpression={equation}
               onHintUsed={handleHintUsed}
-              readonly={isTeaching}
+              readonly={locked}
             />
           )}
 
-          <GraphingCanvas
-            domain={domain}
-            range={range}
-            functions={isDeferredTableGraph ? [] : functions}
-            points={
-              workedExample
-                ? [
-                    ...workedExample.points,
-                    ...preSetPoints.filter(
-                      (point) =>
-                        !workedExample.points.some(
-                          (workedPoint) => workedPoint.x === point.x && workedPoint.y === point.y,
+          {variant === "find_intercepts" && !isTeaching ? (
+            <InterceptIdentification
+              functionExpression={equation}
+              domain={domain}
+              range={range}
+              onChange={handleIntercepts}
+              readonly={locked}
+              showSolution={showSolution}
+              onAnnounce={setFeedbackMessage}
+            />
+          ) : (
+            <>
+              {!isTeaching && !isDeferredTableGraph && variant === "plot_from_equation" && (
+                <p>
+                  {initialPoints.length
+                    ? "Plot the function at x = " + initialPoints.map(([x]) => x).join(", ") + "."
+                    : "Plot at least three points with different x-values."}
+                </p>
+              )}
+              {!isTeaching && variant === "graph_system" && (
+                <button
+                  type="button"
+                  className="min-h-11 rounded border border-border px-3 aria-pressed:bg-secondary"
+                  aria-pressed={noIntersections}
+                  disabled={locked}
+                  onClick={() => {
+                    setPlacedPoints([]);
+                    setNoIntersections(!noIntersections);
+                  }}
+                >
+                  No real intersections
+                </button>
+              )}
+              <GraphingCanvas
+                domain={domain}
+                range={range}
+                functions={isTeaching || showSolution ? functions : []}
+                points={
+                  workedExample
+                    ? [
+                        ...workedExample.points,
+                        ...preSetPoints.filter(
+                          (point) =>
+                            !workedExample.points.some(
+                              (workedPoint) =>
+                                workedPoint.x === point.x && workedPoint.y === point.y,
+                            ),
                         ),
-                    ),
-                  ]
-                : [...preSetPoints, ...placedPoints]
-            }
-            onPointAdd={
-              !isTeaching && (isDeferredTableGraph ? tableComplete : isPractice || tableComplete)
-                ? handlePointAdd
-                : undefined
-            }
-            onPointRemove={
-              !isTeaching && (isDeferredTableGraph ? tableComplete : isPractice || tableComplete)
-                ? handlePointRemove
-                : undefined
-            }
-            readonly={isTeaching}
-            snapToGrid={isGuided}
-            onAnnounce={setFeedbackMessage}
-          />
+                      ]
+                    : isTeaching
+                      ? preSetPoints
+                      : placedPoints
+                }
+                onPointAdd={canPlot ? handlePointAdd : undefined}
+                onPointRemove={canPlot ? handlePointRemove : undefined}
+                readonly={isTeaching || locked}
+                snapToGrid={isGuided && variant === "plot_from_equation"}
+                onAnnounce={setFeedbackMessage}
+              />
+            </>
+          )}
 
           {workedExample && (
             <section className="space-y-2 rounded-lg border border-border bg-card p-4 text-foreground">
@@ -775,34 +632,6 @@ export function GraphingExplorer({
             </section>
           )}
 
-          {isGuided && tableComplete && !isDeferredTableGraph && (
-            <InterceptIdentification
-              functionExpression={equation}
-              onInterceptIdentified={handleInterceptIdentified}
-              readonly={isTeaching}
-            />
-          )}
-
-          {variant === "find_intercepts" && !hasRealIntercepts() && (
-            <div className="bg-yellow-50 border border-yellow-200 rounded-md p-4">
-              <p className="text-sm text-yellow-800 font-medium">
-                This function has no real x-intercepts.
-              </p>
-              <p className="text-xs text-yellow-700 mt-1">The graph does not cross the x-axis.</p>
-            </div>
-          )}
-
-          {variant === "graph_system" && !hasRealIntersections() && (
-            <div className="bg-yellow-50 border border-yellow-200 rounded-md p-4">
-              <p className="text-sm text-yellow-800 font-medium">
-                This system has no real intersection points.
-              </p>
-              <p className="text-xs text-yellow-700 mt-1">
-                The quadratic and linear functions do not intersect.
-              </p>
-            </div>
-          )}
-
           {variant === "compare_functions" && comparisonQuestion && (
             <div className="bg-white border border-gray-200 rounded-md p-4">
               <p className="font-medium text-foreground mb-3">{comparisonQuestion}</p>
@@ -812,6 +641,7 @@ export function GraphingExplorer({
                     <input
                       type="radio"
                       name="comparison"
+                      disabled={locked}
                       value="first"
                       checked={comparisonAnswerSelected === "first"}
                       onChange={(e) =>
@@ -825,6 +655,7 @@ export function GraphingExplorer({
                     <input
                       type="radio"
                       name="comparison"
+                      disabled={locked}
                       value="second"
                       checked={comparisonAnswerSelected === "second"}
                       onChange={(e) =>
@@ -844,73 +675,43 @@ export function GraphingExplorer({
           )}
 
           {showSolution && (
-            <>
-              {showComparisonFeedback &&
-                variant === "compare_functions" &&
-                comparisonAnswerSelected && (
-                  <div
-                    className={`border rounded-md p-4 ${assessComparisonCorrectness() ? "bg-green-50 border-green-200" : "bg-red-50 border-red-200"}`}
-                  >
-                    <h3
-                      className={`font-semibold mb-2 ${assessComparisonCorrectness() ? "text-green-900" : "text-red-900"}`}
-                    >
-                      {assessComparisonCorrectness() ? "Correct!" : "Incorrect"}
-                    </h3>
-                    {!assessComparisonCorrectness() && (
-                      <p
-                        className={`text-sm ${assessComparisonCorrectness() ? "text-green-800" : "text-red-800"}`}
-                      >
-                        The correct answer is: {comparisonAnswer === "first" ? "First" : "Second"}{" "}
-                        function
-                      </p>
-                    )}
+            <section className="rounded-md border border-border bg-card p-4">
+              <h3 className="font-semibold">{correct ? "Correct!" : "Incorrect"}</h3>
+              <h4 className="mt-2 font-medium">Correct Solution</h4>
+              {variant === "compare_functions" && comparisonAnswer && (
+                <p>
+                  The correct answer is: {comparisonAnswer === "first" ? "First" : "Second"}{" "}
+                  function
+                </p>
+              )}
+              {solutionPoints?.length === 0 && (
+                <p>
+                  {variant === "graph_system"
+                    ? "There are no real intersections."
+                    : "There are no real x-intercepts."}
+                </p>
+              )}
+              {(solutionPoints ?? (variant === "plot_from_equation" ? preSetPoints : [])).map(
+                ({ x, y }, index) => (
+                  <div key={index}>
+                    Point: ({formatNumber(x)}, {formatNumber(y)})
                   </div>
-                )}
-              {variant === "find_intercepts" && (
-                <div
-                  className={`border rounded-md p-4 ${assessInterceptsCorrectness() ? "bg-green-50 border-green-200" : "bg-red-50 border-red-200"}`}
-                >
-                  <h3
-                    className={`font-semibold mb-2 ${assessInterceptsCorrectness() ? "text-green-900" : "text-red-900"}`}
-                  >
-                    {assessInterceptsCorrectness() ? "Correct!" : "Incorrect"}
-                  </h3>
-                </div>
+                ),
               )}
-              {variant === "graph_system" && (
-                <div
-                  className={`border rounded-md p-4 ${assessPointsCorrectness() ? "bg-green-50 border-green-200" : "bg-red-50 border-red-200"}`}
-                >
-                  <h3
-                    className={`font-semibold mb-2 ${assessPointsCorrectness() ? "text-green-900" : "text-red-900"}`}
-                  >
-                    {assessPointsCorrectness() ? "Correct!" : "Incorrect"}
-                  </h3>
-                </div>
-              )}
-              <div className="bg-blue-50 border border-blue-200 rounded-md p-4">
-                <h3 className="font-semibold text-blue-900 mb-2">Correct Solution</h3>
-                <div className="text-sm text-blue-800 space-y-1">
-                  {preSetPoints.map((point, index) => (
-                    <div key={index}>
-                      Point: ({point.x.toFixed(1)}, {point.y.toFixed(1)})
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </>
+            </section>
           )}
 
           {!isTeaching &&
-            (isDeferredTableGraph
-              ? tableComplete
-              : variant === "compare_functions"
-                ? comparisonAnswerSelected
-                : isPractice || tableComplete) && (
+            (variant === "compare_functions"
+              ? comparisonAnswerSelected
+              : variant === "find_intercepts"
+                ? intercepts.length > 0
+                : variant === "graph_system" ||
+                  (isDeferredTableGraph ? tableComplete : isPractice || tableComplete)) && (
               <button
-                type="submit"
+                type="button"
                 onClick={handleSubmit}
-                disabled={isDeferredTableGraph && isSaving}
+                disabled={locked}
                 className="px-6 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors"
               >
                 Submit
@@ -924,9 +725,7 @@ export function GraphingExplorer({
       <div role="status" aria-live="polite" className="sr-only">
         {feedbackMessage}
       </div>
-      {isDeferredTableGraph && saveError && (
-        <p role="alert">Your submission could not be saved. Try again.</p>
-      )}
+      {saveError && <p role="alert">Your submission could not be saved. Try again.</p>}
       {isDeferredTableGraph && deferredSubmitted && (
         <p className="text-sm text-muted-foreground" data-testid="deferred-submission-recorded">
           Submission recorded for grading.

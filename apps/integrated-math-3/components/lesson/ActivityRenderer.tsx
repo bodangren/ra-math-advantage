@@ -16,7 +16,9 @@ export interface ActivityRendererProps {
   lessonId?: string;
   phaseNumber?: number;
   mode?: "teaching" | "guided" | "practice" | "explore";
-  onSubmit?: (payload: unknown) => LessonActivitySubmitResult | Promise<LessonActivitySubmitResult>;
+  onSubmit?: (
+    payload: unknown,
+  ) => LessonActivitySubmitResult | Promise<LessonActivitySubmitResult | "retry">;
   onComplete?: () => void;
   onSubmissionRestored?: () => void;
   onCheckDiscriminant?: (rawAnswer: string) => Promise<boolean>;

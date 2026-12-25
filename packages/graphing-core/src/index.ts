@@ -15,3 +15,4 @@ export {
   type GraphingCanvasProps,
   type Point,
 } from "./canvas-utils";
+export { graphAnswerCorrect, graphAnswerFields, graphIntersections } from "./graph-answers";

@@ -1728,6 +1728,33 @@ describe("gradeServerOwnedSubmission", () => {
     });
   });
 
+  it("accepts a spaced minus in a seeded profit number and rejects split digits", () => {
+    const blanks = PROFIT_MODEL_GUIDED_BLANKS;
+    const coefficient = blanks.find((blank) => blank.id === "coefficientA")!.correctAnswer;
+    expect(coefficient).toMatch(/^-\d{2,}$/);
+    const rawAnswer = " " + coefficient.replace("-", "− ") + " ";
+    const grade = (value: string) =>
+      gradeServerOwnedSubmission(
+        PROFIT_MODEL_GUIDED_ACTIVITY,
+        makeFillInEnvelope({ coefficientA: { answer: value } }),
+      );
+    expect(grade(rawAnswer).submissionData.parts).toContainEqual(
+      expect.objectContaining({ partId: "coefficientA", rawAnswer, score: 1 }),
+    );
+    expect(grade(coefficient.split("").join(" ")).score).toBe(0);
+    expect(grade(coefficient.slice(1)).score).toBe(0);
+  });
+
+  it("keeps unrelated exact-match blank rubrics unchanged", () => {
+    const activity = {
+      ...FILL_IN_ACTIVITY,
+      props: { blanks: [{ id: "price", correctAnswer: "-12", isMath: true }] },
+    };
+    expect(gradeServerOwnedSubmission(activity, makeFillInEnvelope({ price: "− 12" })).score).toBe(
+      0,
+    );
+  });
+
   it("grades the exact eligible profit-model Guided activity with a mastery contract", () => {
     const blanks = PROFIT_MODEL_GUIDED_BLANKS;
     const answers = Object.fromEntries(blanks.map((blank) => [blank.id, blank.correctAnswer]));

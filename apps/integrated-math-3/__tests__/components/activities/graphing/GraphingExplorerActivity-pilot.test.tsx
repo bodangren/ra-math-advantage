@@ -364,9 +364,9 @@ describe("GraphingExplorerActivity IM3 pilot table-and-graph input", () => {
     inputs.forEach((input, index) =>
       fireEvent.change(input, { target: { value: String(expectedTableValues[index].y) } }),
     );
-    await waitFor(() => expect(container.querySelector('button[type="submit"]')).not.toBeNull());
+    await waitFor(() => expect(screen.queryByRole("button", { name: "Submit" })).not.toBeNull());
     fireEvent.change(inputs[0], { target: { value: "" } });
-    await waitFor(() => expect(container.querySelector('button[type="submit"]')).toBeNull());
+    await waitFor(() => expect(screen.queryByRole("button", { name: "Submit" })).toBeNull());
     expect(onSubmit).not.toHaveBeenCalled();
   });
 

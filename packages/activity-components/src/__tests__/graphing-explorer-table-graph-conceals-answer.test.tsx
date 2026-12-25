@@ -129,17 +129,22 @@ describe("GraphingExplorer deferred table graph", () => {
     expect(graphingCanvasProps.mock.lastCall![0].functions).toEqual([ANSWER_FUNCTION]);
   });
 
-  it("keeps the answer curve for a non-table-graph practice variant", () => {
-    render(
-      <GraphingExplorer
-        activityId="example-1-practice"
-        mode="practice"
-        responseVariant="quadratic_features"
-        variant="plot_from_equation"
-        equation={EQUATION}
-      />,
-    );
+  it.each(["guided", "practice"] as const)(
+    "conceals the quadratic features curve before the student submits in %s mode",
+    (mode) => {
+      render(
+        <GraphingExplorer
+          activityId={`example-1-${mode}`}
+          mode={mode}
+          responseVariant="quadratic_features"
+          variant="plot_from_equation"
+          equation={EQUATION}
+        />,
+      );
 
-    expect(graphingCanvasProps.mock.lastCall![0].functions).toEqual([ANSWER_FUNCTION]);
-  });
+      expect(graphingCanvasProps.mock.lastCall![0].functions).toEqual([]);
+      fireEvent.click(screen.getByRole("button", { name: "Place point" }));
+      expect(graphingCanvasProps.mock.lastCall![0].functions).toEqual([]);
+    },
+  );
 });

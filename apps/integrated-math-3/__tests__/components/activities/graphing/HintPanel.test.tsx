@@ -17,7 +17,7 @@ describe("HintPanel", () => {
       render(<HintPanel {...defaultProps} />);
 
       expect(screen.getByText("Show Axis of Symmetry")).toBeInTheDocument();
-      expect(screen.getByText("Show Vertex")).toBeInTheDocument();
+      expect(screen.getByText("Vertex hint")).toBeInTheDocument();
       expect(screen.getByText("Show Direction")).toBeInTheDocument();
     });
 
@@ -87,49 +87,18 @@ describe("HintPanel", () => {
   });
 
   describe("vertex hint", () => {
-    it("calls onHintUsed with vertex data when clicked", () => {
+    it("records the formula and the substitution as two uses without giving the answer", () => {
       render(<HintPanel {...defaultProps} />);
-
-      const vertexButton = screen.getByText("Show Vertex");
-      fireEvent.click(vertexButton);
-
+      fireEvent.click(screen.getByText("Vertex hint"));
       expect(defaultProps.onHintUsed).toHaveBeenCalledWith(
-        expect.objectContaining({
-          type: "vertex",
-          data: expect.objectContaining({
-            x: expect.any(Number),
-            y: expect.any(Number),
-          }),
-        }),
+        expect.objectContaining({ type: "vertex", data: {} }),
       );
-    });
-
-    it("calculates correct vertex for quadratic", () => {
-      render(<HintPanel {...defaultProps} />);
-
-      const vertexButton = screen.getByText("Show Vertex");
-      fireEvent.click(vertexButton);
-
+      expect(screen.queryByText(/-1, -4/)).toBeNull();
+      fireEvent.click(screen.getByText("Substitute the coefficients"));
       expect(defaultProps.onHintUsed).toHaveBeenCalledWith(
-        expect.objectContaining({
-          type: "vertex",
-          data: { x: -1, y: -4 },
-        }),
+        expect.objectContaining({ type: "substitution", data: {} }),
       );
-    });
-
-    it("handles simple x^2 expression", () => {
-      render(<HintPanel {...defaultProps} functionExpression="x^2" />);
-
-      const vertexButton = screen.getByText("Show Vertex");
-      fireEvent.click(vertexButton);
-
-      expect(defaultProps.onHintUsed).toHaveBeenCalledWith(
-        expect.objectContaining({
-          type: "vertex",
-          data: { x: 0, y: 0 },
-        }),
-      );
+      expect(screen.queryByText(/-1, -4/)).toBeNull();
     });
   });
 
@@ -184,7 +153,7 @@ describe("HintPanel", () => {
       render(<HintPanel {...defaultProps} />);
 
       fireEvent.click(screen.getByText("Show Axis of Symmetry"));
-      fireEvent.click(screen.getByText("Show Vertex"));
+      fireEvent.click(screen.getByText("Vertex hint"));
       fireEvent.click(screen.getByText("Show Direction"));
 
       expect(defaultProps.onHintUsed).toHaveBeenCalledTimes(3);
@@ -194,7 +163,7 @@ describe("HintPanel", () => {
       render(<HintPanel {...defaultProps} />);
 
       fireEvent.click(screen.getByText("Show Axis of Symmetry"));
-      fireEvent.click(screen.getByText("Show Vertex"));
+      fireEvent.click(screen.getByText("Vertex hint"));
 
       expect(defaultProps.onHintUsed).toHaveBeenNthCalledWith(
         1,
@@ -217,7 +186,7 @@ describe("HintPanel", () => {
       render(<HintPanel {...defaultProps} />);
 
       const beforeClick = Date.now();
-      fireEvent.click(screen.getByText("Show Vertex"));
+      fireEvent.click(screen.getByText("Vertex hint"));
       const afterClick = Date.now();
 
       expect(defaultProps.onHintUsed).toHaveBeenCalledWith(
@@ -236,7 +205,7 @@ describe("HintPanel", () => {
     it("disables hint button after it has been used", () => {
       render(<HintPanel {...defaultProps} />);
 
-      const vertexButton = screen.getByText("Show Vertex");
+      const vertexButton = screen.getByText("Vertex hint");
       expect(vertexButton).not.toBeDisabled();
 
       fireEvent.click(vertexButton);
@@ -247,7 +216,7 @@ describe("HintPanel", () => {
     it("shows visual indication for used hints", () => {
       render(<HintPanel {...defaultProps} />);
 
-      const vertexButton = screen.getByText("Show Vertex");
+      const vertexButton = screen.getByText("Vertex hint");
       fireEvent.click(vertexButton);
 
       expect(vertexButton).toHaveClass("opacity-50");
@@ -286,7 +255,7 @@ describe("HintPanel", () => {
     it("handles malformed expressions gracefully", () => {
       render(<HintPanel {...defaultProps} functionExpression="invalid" />);
 
-      const vertexButton = screen.getByText("Show Vertex");
+      const vertexButton = screen.getByText("Vertex hint");
       expect(() => fireEvent.click(vertexButton)).not.toThrow();
     });
   });

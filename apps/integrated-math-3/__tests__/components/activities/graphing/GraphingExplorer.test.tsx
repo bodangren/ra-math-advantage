@@ -79,7 +79,7 @@ describe("GraphingExplorer - plot_from_equation variant", () => {
 
       expect(screen.getByText(/hints/i)).toBeInTheDocument();
       expect(screen.getByText(/show axis of symmetry/i)).toBeInTheDocument();
-      expect(screen.getByText(/show vertex/i)).toBeInTheDocument();
+      expect(screen.getByText(/vertex hint/i)).toBeInTheDocument();
       expect(screen.getByText(/show direction/i)).toBeInTheDocument();
     });
 
@@ -87,7 +87,7 @@ describe("GraphingExplorer - plot_from_equation variant", () => {
       const onSubmit = vi.fn();
       render(<GraphingExplorer {...defaultProps} mode="guided" onSubmit={onSubmit} />);
 
-      const hintButton = screen.getByText(/show vertex/i);
+      const hintButton = screen.getByText(/vertex hint/i);
       fireEvent.click(hintButton);
 
       const inputs = screen.getAllByRole("spinbutton");
@@ -358,7 +358,7 @@ describe("GraphingExplorer - plot_from_equation variant", () => {
       await waitFor(() => {
         expect(onSubmit).toHaveBeenCalled();
         const submission = onSubmit.mock.calls[0][0];
-        expect(submission.parts).toHaveLength(2);
+        expect(submission.parts).toHaveLength(1);
         expect(submission.parts[0]).toHaveProperty("isCorrect");
       });
     });
@@ -385,7 +385,7 @@ describe("GraphingExplorer - plot_from_equation variant", () => {
       const onSubmit = vi.fn();
       render(<GraphingExplorer {...defaultProps} mode="guided" onSubmit={onSubmit} />);
 
-      const hintButton = screen.getByText(/show vertex/i);
+      const hintButton = screen.getByText(/vertex hint/i);
       fireEvent.click(hintButton);
 
       const inputs = screen.getAllByRole("spinbutton");
@@ -472,16 +472,6 @@ describe("GraphingExplorer - find_intercepts variant", () => {
       const onSubmit = vi.fn();
       render(<GraphingExplorer {...defaultProps} mode="guided" onSubmit={onSubmit} />);
 
-      const inputs = screen.getAllByRole("spinbutton");
-      inputs.forEach((input, index) => {
-        const xValues = [-2, -1, 0, 1, 2];
-        fireEvent.change(input, { target: { value: String(xValues[index] ** 2 - 4) } });
-      });
-
-      await waitFor(() => {
-        expect(screen.getByRole("img", { name: /coordinate plane/i })).toBeInTheDocument();
-      });
-
       const canvas = screen.getByRole("img", { name: /coordinate plane/i });
       fireEvent.click(canvas, { clientX: 240, clientY: 300 });
       fireEvent.click(canvas, { clientX: 360, clientY: 300 });
@@ -509,17 +499,6 @@ describe("GraphingExplorer - find_intercepts variant", () => {
       };
       render(<GraphingExplorer {...props} mode="guided" />);
 
-      const inputs = screen.getAllByRole("spinbutton");
-      inputs.forEach((input, index) => {
-        const xValues = [-2, -1, 0, 1, 2];
-        fireEvent.change(input, { target: { value: String(xValues[index] ** 2 - 4) } });
-      });
-
-      await waitFor(() => {
-        const submitButton = screen.queryByText(/submit/i);
-        expect(submitButton).toBeInTheDocument();
-      });
-
       const canvas = screen.getByRole("img", { name: /coordinate plane/i });
       fireEvent.click(canvas, { clientX: 240, clientY: 300 });
       fireEvent.click(canvas, { clientX: 360, clientY: 300 });
@@ -540,7 +519,8 @@ describe("GraphingExplorer - find_intercepts variant", () => {
       };
       render(<GraphingExplorer {...props} mode="guided" />);
 
-      expect(screen.getByText(/this function has no real x-intercepts/i)).toBeInTheDocument();
+      expect(screen.queryByText(/this function has no real x-intercepts/i)).not.toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "No Real Solutions" })).toBeEnabled();
     });
 
     it("records intercept identification in submission", async () => {
@@ -554,17 +534,6 @@ describe("GraphingExplorer - find_intercepts variant", () => {
         onSubmit,
       };
       render(<GraphingExplorer {...props} mode="guided" />);
-
-      const inputs = screen.getAllByRole("spinbutton");
-      inputs.forEach((input, index) => {
-        const xValues = [-2, -1, 0, 1, 2];
-        fireEvent.change(input, { target: { value: String(xValues[index] ** 2 - 4) } });
-      });
-
-      await waitFor(() => {
-        const submitButton = screen.queryByText(/submit/i);
-        expect(submitButton).toBeInTheDocument();
-      });
 
       const canvas = screen.getByRole("img", { name: /coordinate plane/i });
       fireEvent.click(canvas, { clientX: 240, clientY: 300 });
@@ -740,16 +709,6 @@ describe("GraphingExplorer - graph_system variant", () => {
       const onSubmit = vi.fn();
       render(<GraphingExplorer {...defaultProps} mode="guided" onSubmit={onSubmit} />);
 
-      const inputs = screen.getAllByRole("spinbutton");
-      inputs.forEach((input, index) => {
-        const xValues = [-2, -1, 0, 1, 2];
-        fireEvent.change(input, { target: { value: String(xValues[index] ** 2 - 4) } });
-      });
-
-      await waitFor(() => {
-        expect(screen.getByRole("img", { name: /coordinate plane/i })).toBeInTheDocument();
-      });
-
       const canvas = screen.getByRole("img", { name: /coordinate plane/i });
       fireEvent.click(canvas, { clientX: 240, clientY: 360 });
       fireEvent.click(canvas, { clientX: 360, clientY: 240 });
@@ -769,6 +728,7 @@ describe("GraphingExplorer - graph_system variant", () => {
       const onSubmit = vi.fn();
       const props = {
         ...defaultProps,
+        equation: "y = x^2 + x - 4",
         points: [
           [-2, -2],
           [2, 2],
@@ -776,17 +736,6 @@ describe("GraphingExplorer - graph_system variant", () => {
         onSubmit,
       };
       render(<GraphingExplorer {...props} mode="guided" />);
-
-      const inputs = screen.getAllByRole("spinbutton");
-      inputs.forEach((input, index) => {
-        const xValues = [-2, -1, 0, 1, 2];
-        fireEvent.change(input, { target: { value: String(xValues[index] ** 2 - 4) } });
-      });
-
-      await waitFor(() => {
-        const submitButton = screen.queryByText(/submit/i);
-        expect(submitButton).toBeInTheDocument();
-      });
 
       const canvas = screen.getByRole("img", { name: /coordinate plane/i });
       fireEvent.click(canvas, { clientX: 240, clientY: 360 });
@@ -809,7 +758,10 @@ describe("GraphingExplorer - graph_system variant", () => {
       };
       render(<GraphingExplorer {...props} mode="guided" />);
 
-      expect(screen.getByText(/this system has no real intersection points/i)).toBeInTheDocument();
+      expect(
+        screen.queryByText(/this system has no real intersection points/i),
+      ).not.toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "No real intersections" })).toBeEnabled();
     });
 
     it("records intersection point identification in submission", async () => {
@@ -823,17 +775,6 @@ describe("GraphingExplorer - graph_system variant", () => {
         onSubmit,
       };
       render(<GraphingExplorer {...props} mode="guided" />);
-
-      const inputs = screen.getAllByRole("spinbutton");
-      inputs.forEach((input, index) => {
-        const xValues = [-2, -1, 0, 1, 2];
-        fireEvent.change(input, { target: { value: String(xValues[index] ** 2 - 4) } });
-      });
-
-      await waitFor(() => {
-        const submitButton = screen.queryByText(/submit/i);
-        expect(submitButton).toBeInTheDocument();
-      });
 
       const canvas = screen.getByRole("img", { name: /coordinate plane/i });
       fireEvent.click(canvas, { clientX: 240, clientY: 360 });
@@ -912,7 +853,7 @@ describe("GraphingExplorer - graph_system variant", () => {
       });
     });
 
-    it("assesses intersection point identification for correctness", async () => {
+    it("does not accept an incorrect intersection key that conflicts with the equations", async () => {
       const onSubmit = vi.fn();
       const props = {
         ...defaultProps,
@@ -938,7 +879,7 @@ describe("GraphingExplorer - graph_system variant", () => {
           expect.arrayContaining([
             expect.objectContaining({
               partId: "intersections",
-              isCorrect: true,
+              isCorrect: false,
             }),
           ]),
         );

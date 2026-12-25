@@ -64,14 +64,23 @@ import {
   type Lesson11Example,
 } from "./lesson-1-1-practice";
 import { gradeQuadraticFormulaResponse } from "./quadratic-formula-grader";
-import { getPropsSchema, normalizeSolverAnswer } from "@math-platform/activity-components/schemas";
+import {
+  getPropsSchema,
+  graphingExplorerSchema,
+  matchesIntegerBlank,
+  normalizeSolverAnswer,
+} from "@math-platform/activity-components/schemas";
 import { generateQuadraticFormula } from "@math-platform/math-content";
 import { quadraticFormulaActivitySchema } from "@math-platform/math-content/schemas";
 import {
   toConvexActivityId,
   type PracticeSubmissionEnvelope,
 } from "@math-platform/practice-core/contract";
-import { parseQuadratic } from "@math-platform/graphing-core";
+import {
+  parseQuadratic,
+  graphAnswerCorrect,
+  graphAnswerFields,
+} from "@math-platform/graphing-core";
 import {
   IM3_GUIDED_PRACTICE_ACTIVITY_ID,
   IM3_DOMAIN_RANGE_GUIDED_SEED_2_ACTIVITY_ID,
@@ -728,6 +737,9 @@ export function gradeServerOwnedSubmission(
       maxScore: parts.length,
     };
   }
+  // The display adapter removes these lesson labels. They do not ask for a graded plot.
+  const exploration =
+    activity.props.variant === "explore" || activity.props.variant === "rate_of_change";
   activity = { ...activity, props: normalizeSeedProps(activity.componentKey, activity.props) };
   if (activity.masteryNodeId === IM3_QF_NODE && activity.componentKey === "quadratic-formula") {
     const problem = regenerateQuadraticFormula(activity);
@@ -1826,6 +1838,40 @@ export function gradeServerOwnedSubmission(
     };
   }
 
+  if (
+    activity.componentKey === "graphing-explorer" &&
+    activity.props.responseVariant === undefined &&
+    !exploration &&
+    (envelope.mode === "guided_practice" || envelope.mode === "independent_practice") &&
+    envelope.status === "submitted"
+  ) {
+    const parsed = graphingExplorerSchema.safeParse(activity.props);
+    if (parsed.success) {
+      const problem = parsed.data;
+      const { partId, key } = graphAnswerFields(problem.variant);
+      const part = envelope.parts.find((p) => p.partId === partId);
+      const rawAnswer = part?.rawAnswer ?? null;
+      const isCorrect =
+        envelope.parts.length === 1 &&
+        !!part &&
+        JSON.stringify(envelope.answers[key]) === JSON.stringify(rawAnswer) &&
+        graphAnswerCorrect(problem, rawAnswer);
+      const score = isCorrect ? 1 : 0;
+      return {
+        submissionData: {
+          ...envelope,
+          activityId: normalizedActivityId,
+          status: "graded",
+          parts: [
+            { partId, rawAnswer, isCorrect, score, maxScore: 1, ...preserveStudentTelemetry(part) },
+          ],
+        },
+        score,
+        maxScore: 1,
+      };
+    }
+  }
+
   if (rules.length === 0 || expected === null) {
     const ungradedParts = envelope.parts.map((part) => ({
       partId: part.partId,
@@ -1846,7 +1892,12 @@ export function gradeServerOwnedSubmission(
   let maxScore = 0;
   const gradedParts = rules.map((rule) => {
     const rawAnswer = answerForPart(envelope, rule.partId);
-    const correct = isCorrectAnswer(rule, rawAnswer, expected[rule.partId]);
+    const integerMatch =
+      rule.ruleType === "exact_match" &&
+      (isProfitModel || isProfitMaximumGuided || isProfitMaximumIndependent)
+        ? matchesIntegerBlank(rawAnswer, expected[rule.partId])
+        : undefined;
+    const correct = integerMatch ?? isCorrectAnswer(rule, rawAnswer, expected[rule.partId]);
     maxScore += rule.maxScore;
     if (correct) score += rule.maxScore;
     const sourcePart = envelope.parts.find((part) => part.partId === rule.partId);

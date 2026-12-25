@@ -129,7 +129,7 @@ describe("selected graph queue and real activity", () => {
         onComplete={vi.fn()}
       />,
     );
-    fireEvent.click(await screen.findByRole("button", { name: "Show Vertex" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Vertex hint" }));
     fireEvent.click(screen.getByRole("button", { name: "Show Direction" }));
     const points = [
       { x: -2, y: 4 },

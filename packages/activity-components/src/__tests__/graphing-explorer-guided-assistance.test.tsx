@@ -16,11 +16,11 @@ describe("table-and-graph assistance telemetry", () => {
     );
 
     if (mode === "guided") {
-      fireEvent.click(screen.getByRole("button", { name: "Show Vertex" }));
+      fireEvent.click(screen.getByRole("button", { name: "Vertex hint" }));
       fireEvent.click(screen.getByRole("button", { name: "Show Direction" }));
-      expect(screen.getByRole("button", { name: "Show Vertex" })).toHaveProperty("disabled", true);
+      expect(screen.getByRole("button", { name: "Vertex hint" })).toHaveProperty("disabled", true);
     } else {
-      expect(screen.queryByRole("button", { name: "Show Vertex" })).toBeNull();
+      expect(screen.queryByRole("button", { name: "Vertex hint" })).toBeNull();
     }
     const values = [-5, -2, -1, -2, -5];
     screen.getAllByRole("spinbutton").forEach((input, index) => {

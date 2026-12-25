@@ -2,6 +2,12 @@ import { z } from "zod";
 
 const BLANK_PLACEHOLDER_REGEX = /\{\{blank:(\w+)\}\}/g;
 
+/** Allow space after the sign but keep digits together. Other answers use their own rubric. */
+export function matchesIntegerBlank(answer: unknown, expected: unknown): boolean | undefined {
+  if (typeof expected !== "string" || !/^-?\d+$/.test(expected)) return undefined;
+  return typeof answer === "string" && answer.trim().replace(/^[-−–]\s*/, "-") === expected;
+}
+
 const blankSchema = z.object({
   id: z.string().min(1),
   correctAnswer: z.string().min(1).optional(),

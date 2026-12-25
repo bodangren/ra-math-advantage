@@ -39,7 +39,7 @@ export interface PracticeCardRendererProps {
   queueItem: ResolvedQueueItem;
   currentIndex: number;
   totalCount: number;
-  onSubmit: (envelope: PracticeSubmissionEnvelope) => void;
+  onSubmit: (envelope: PracticeSubmissionEnvelope) => void | Promise<void | "retry">;
   onComplete: () => void;
 }
 
@@ -112,7 +112,7 @@ export function PracticeCardRenderer({
 
       const existingEnvelope = practiceSubmissionEnvelopeSchema.safeParse(payload);
       if (existingEnvelope.success) {
-        onSubmit(
+        return onSubmit(
           buildPracticeSubmissionEnvelope({
             activityId,
             mode: existingEnvelope.data.mode,
@@ -129,7 +129,6 @@ export function PracticeCardRenderer({
             timing: existingEnvelope.data.timing ?? getTiming() ?? undefined,
           }),
         );
-        return;
       }
 
       const envelope = buildPracticeSubmissionEnvelope({
@@ -138,7 +137,7 @@ export function PracticeCardRenderer({
         answers: payload as Record<string, unknown>,
         timing: getTiming() ?? undefined,
       });
-      onSubmit(envelope);
+      return onSubmit(envelope);
     },
     [getTiming, isGuidedCard, onSubmit, queueItem.props.activityId],
   );

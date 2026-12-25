@@ -1,4 +1,5 @@
 import React from "react";
+import { FillInTheBlankActivity } from "@/components/activities/blanks/FillInTheBlankActivity";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { usePracticeTiming } from "@/components/practice-timing";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
@@ -234,6 +235,106 @@ describe("PracticeCardRenderer", () => {
     registerActivity("fill-in-the-blank", TestActivity as unknown as React.ComponentType<unknown>);
     TestActivity.mockClear();
   });
+
+  it.each([
+    [
+      "model",
+      PROFIT_MODEL_GUIDED_PROPS,
+      IM3_PROFIT_MODEL_GUIDED_ACTIVITY_ID,
+      IM3_PROFIT_MODEL_NODE,
+    ],
+    [
+      "maximum",
+      PROFIT_MAXIMUM_GUIDED_PROPS,
+      IM3_PROFIT_MAXIMUM_GUIDED_ACTIVITY_ID,
+      IM3_PROFIT_MAXIMUM_NODE,
+    ],
+  ] as const)(
+    "checks each guided profit %s blank and retries failed saves without giving credit for a reveal",
+    async (_, props, stableActivityId, masteryNodeId) => {
+      clearActivityRegistry();
+      registerActivity("fill-in-the-blank", FillInTheBlankActivity as React.ComponentType<unknown>);
+      const queueItem = createMockQueueItem({
+        componentKey: "fill-in-the-blank",
+        props: {
+          ...props,
+          activityId: "profit-card",
+          stableActivityId,
+          masteryNodeId,
+          srsEligible: true,
+        },
+      });
+      const onSubmit = vi
+        .fn()
+        .mockRejectedValueOnce(new Error("offline"))
+        .mockResolvedValueOnce(undefined);
+      const onComplete = vi.fn();
+      render(
+        <PracticeCardRenderer
+          queueItem={queueItem}
+          currentIndex={0}
+          totalCount={1}
+          onSubmit={onSubmit}
+          onComplete={onComplete}
+        />,
+      );
+      const button = (name: string) => screen.getByRole("button", { name });
+      const type = (value: string) =>
+        fireEvent.change(screen.getByRole("textbox"), { target: { value } });
+      type("0");
+      expect(screen.queryByText(/Correct answer:|Correct!|Try again/)).toBeNull();
+      expect(screen.queryByRole("button", { name: "Next" })).toBeNull();
+      fireEvent.click(button("Check"));
+      expect(screen.getByText("Not correct. Try again.")).toBeVisible();
+      expect(screen.queryByRole("button", { name: /Show answer|Show hint/i })).toBeNull();
+      expect(screen.queryByText(/Correct answer:/)).toBeNull();
+      type(" ");
+      expect(button("Check")).toBeDisabled();
+      type("99");
+      expect(screen.queryByText(/Try again/)).toBeNull();
+      fireEvent.click(button("Check"));
+      expect(screen.queryByText(/Correct answer:/)).toBeNull();
+      fireEvent.click(button("Show answer"));
+      expect(screen.getByText("Correct answer: " + props.blanks[0].correctAnswer)).toBeVisible();
+      expect(screen.getByRole("textbox")).toHaveValue("99");
+      expect(screen.getByRole("textbox")).toBeDisabled();
+      expect(screen.queryByRole("button", { name: "Finish" })).toBeNull();
+      for (const blank of props.blanks.slice(1)) {
+        fireEvent.click(button("Next"));
+        expect(screen.queryByText(/Correct answer:/)).toBeNull();
+        expect(screen.queryByText("99")).toBeNull();
+        expect(screen.getByText(props.blanks[0].correctAnswer)).toHaveTextContent("Shown");
+        if (/^\d{2,}$/.test(blank.correctAnswer)) {
+          type(blank.correctAnswer.split("").join(" "));
+          fireEvent.click(button("Check"));
+          expect(screen.getByText("Not correct. Try again.")).toBeVisible();
+        }
+        type(" " + blank.correctAnswer.replace("-", "− ") + " ");
+        expect(screen.queryByText("Correct!")).toBeNull();
+        fireEvent.click(button("Check"));
+        expect(screen.getByText("Correct!")).toBeVisible();
+      }
+      expect(onSubmit).not.toHaveBeenCalled();
+      fireEvent.click(button("Finish"));
+      expect(await screen.findByRole("alert")).toHaveTextContent(/not saved/);
+      expect(onComplete).not.toHaveBeenCalled();
+      const envelope = onSubmit.mock.calls[0][0];
+      expect(envelope.mode).toBe("guided_practice");
+      expect(envelope.parts).toHaveLength(props.blanks.length);
+      expect(envelope.parts[0]).toMatchObject({
+        partId: props.blanks[0].id,
+        rawAnswer: "99",
+        isCorrect: false,
+        score: 0,
+        revealStepsSeen: 1,
+      });
+      expect(envelope.parts[1]).toMatchObject({ isCorrect: true, revealStepsSeen: 0 });
+      fireEvent.click(button("Finish"));
+      await waitFor(() => expect(onComplete).toHaveBeenCalledTimes(1));
+      expect(onSubmit).toHaveBeenCalledTimes(2);
+      expect(screen.queryByRole("alert")).toBeNull();
+    },
+  );
 
   describe("renders correct activity from registry", () => {
     it("renders the activity component identified by componentKey", () => {

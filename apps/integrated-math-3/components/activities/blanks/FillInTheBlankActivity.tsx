@@ -5,7 +5,7 @@ import { FillInTheBlank } from "@math-platform/activity-components/blanks";
 export interface FillInTheBlankActivityProps {
   activityId: string;
   mode: "teaching" | "guided" | "practice";
-  onSubmit?: (payload: unknown) => void;
+  onSubmit?: (payload: unknown) => void | Promise<void | "retry">;
   onComplete?: () => void;
   template: string;
   blanks: Array<{
@@ -34,19 +34,21 @@ export function FillInTheBlankActivity({
   onSubmit,
   onComplete,
 }: FillInTheBlankActivityProps) {
-  const handleSubmit = (payload: unknown) => {
-    onSubmit?.(payload);
-  };
-
   return (
     <div data-testid="fill-in-the-blank">
       <FillInTheBlank
+        key={activityId}
         activityId={activityId}
         mode={mode}
         template={template}
         blanks={blanks}
         wordBank={wordBank}
-        onSubmit={handleSubmit}
+        guidedSupport={
+          mode === "guided"
+            ? { feedback: "on_check", hints: [], revealAfterAttempts: 2, keepAnswerOnReveal: true }
+            : undefined
+        }
+        onSubmit={onSubmit}
         onComplete={onComplete}
       />
     </div>

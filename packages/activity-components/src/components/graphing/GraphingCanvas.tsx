@@ -110,8 +110,13 @@ export function GraphingCanvas({
     if (!svg || canvasSize.width === 0 || canvasSize.height === 0) return;
 
     const rect = svg.getBoundingClientRect();
-    const clickX = event.clientX - rect.left;
-    const clickY = event.clientY - rect.top;
+    const inverse = svg.getScreenCTM?.()?.inverse();
+    const clickX = inverse
+      ? inverse.a * event.clientX + inverse.c * event.clientY + inverse.e
+      : event.clientX - rect.left;
+    const clickY = inverse
+      ? inverse.b * event.clientX + inverse.d * event.clientY + inverse.f
+      : event.clientY - rect.top;
 
     const { x, y } = transformCanvasToData(
       clickX,

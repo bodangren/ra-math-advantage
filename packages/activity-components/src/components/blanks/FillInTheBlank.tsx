@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { DragDropContext, Droppable, Draggable, type DropResult } from "@hello-pangea/dnd";
 import { MathInputField } from "../algebraic/MathInputField";
+import { matchesIntegerBlank } from "../../schemas/fill-in-the-blank.schema";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
 
 interface Blank {
@@ -27,6 +28,8 @@ export interface FillInTheBlankProps {
     feedback: "on_check";
     hints: string[];
     revealAfterAttempts: number;
+    /** Keep the checked response for grading when the learner asks for the answer. */
+    keepAnswerOnReveal?: boolean;
   };
   wordBank?: WordBankItem[];
   /** Return "retry" for a saved grade that needs another response. */
@@ -100,7 +103,10 @@ function isAnswerCorrect(blank: Blank, answer: string): boolean {
     ? normalizeAcceptedExpression
     : (value: string) => value.trim().toLowerCase();
   const normalizedAnswer = normalize(answer);
-  return acceptedAnswers.some((accepted) => normalize(accepted) === normalizedAnswer);
+  return acceptedAnswers.some((accepted) => {
+    const integerMatch = blank.isMath ? matchesIntegerBlank(answer, accepted) : undefined;
+    return integerMatch ?? normalize(accepted) === normalizedAnswer;
+  });
 }
 
 /**
@@ -372,6 +378,10 @@ export function FillInTheBlank({
     const currentAnswer = state.answers[currentBlankId];
     const feedbackShown = state.feedbackShown[currentBlankId];
     const correct = currentBlank ? isAnswerCorrect(currentBlank, currentAnswer || "") : false;
+    const keepAnswer = guidedSupport?.keepAnswerOnReveal;
+    const answerLocked = keepAnswer && state.revealed[currentBlankId];
+    const canReveal =
+      guidedSupport && (state.attempts[currentBlankId] ?? 0) >= guidedSupport.revealAfterAttempts;
 
     return (
       <div className="space-y-6 p-4">
@@ -404,12 +414,20 @@ export function FillInTheBlank({
                 );
               }
               if (state.answers[part.blankId!]) {
+                const shown = keepAnswer && state.revealed[part.blankId!];
                 return (
                   <span
                     key={index}
                     className="inline-block bg-gray-100 px-2 py-1 rounded border border-gray-300 mx-1"
                   >
-                    {state.answers[part.blankId!]}
+                    {shown ? (
+                      <>
+                        {blanks.find((blank) => blank.id === part.blankId)?.correctAnswer}
+                        <small className="block">Shown</small>
+                      </>
+                    ) : (
+                      state.answers[part.blankId!]
+                    )}
                   </span>
                 );
               }
@@ -428,15 +446,16 @@ export function FillInTheBlank({
             <MathInputField
               value={currentAnswer || ""}
               onChange={(value) => handleAnswer(currentBlankId, value)}
+              disabled={answerLocked || state.submitted}
               label={`Blank ${state.currentBlankIndex + 1} of ${blankIds.length} — fill in the blank in: ${truncateForLabel(template)}`}
               required
             />
           )}
-          {guidedSupport && !feedbackShown && (
+          {guidedSupport && (!feedbackShown || (keepAnswer && !answerLocked)) && (
             <button
               type="button"
               onClick={handleCheck}
-              disabled={!currentAnswer}
+              disabled={!currentAnswer?.trim() || feedbackShown || state.submitted}
               className="px-4 py-2 bg-primary text-primary-foreground rounded-md disabled:opacity-50"
             >
               Check
@@ -445,11 +464,20 @@ export function FillInTheBlank({
         </div>
 
         <div className="flex gap-4">
-          {feedbackShown && correct && (
-            <div className="flex gap-4 items-center">
-              <span className="text-green-600 font-medium">Correct!</span>
+          {feedbackShown && (correct || answerLocked) && (
+            <div className="flex flex-wrap gap-4 items-center">
+              {answerLocked ? (
+                <span role="status" className="font-medium">
+                  Correct answer: {currentBlank?.correctAnswer}
+                </span>
+              ) : (
+                <span role="status" className="text-green-600 font-medium">
+                  Correct!
+                </span>
+              )}
               {state.currentBlankIndex < blankIds.length - 1 ? (
                 <button
+                  type="button"
                   onClick={handleNext}
                   className="px-4 py-2 bg-primary text-primary-foreground rounded-md"
                 >
@@ -457,7 +485,9 @@ export function FillInTheBlank({
                 </button>
               ) : (
                 <button
+                  type="button"
                   onClick={handlePracticeSubmit}
+                  disabled={state.submitted}
                   className="px-4 py-2 bg-primary text-primary-foreground rounded-md"
                 >
                   Finish
@@ -488,28 +518,35 @@ export function FillInTheBlank({
               )}
             </div>
           )}
-          {feedbackShown && !correct && guidedSupport && (
+          {feedbackShown && !correct && guidedSupport && !answerLocked && (
             <div className="space-y-3">
-              <p className="text-red-600 font-medium">Try again.</p>
+              <p role="status" className="text-red-600 font-medium">
+                {keepAnswer ? "Not correct. Try again." : "Try again."}
+              </p>
+              {keepAnswer && canReveal && (
+                <p>If you show the answer, this blank counts as incorrect.</p>
+              )}
               <div className="flex flex-wrap gap-3">
-                <button
-                  type="button"
-                  onClick={handleHint}
-                  disabled={(state.hintsUsed[currentBlankId] ?? 0) >= guidedSupport.hints.length}
-                  className="px-4 py-2 bg-secondary text-secondary-foreground rounded-md disabled:opacity-50"
-                >
-                  Show Hint
-                </button>
-                <button
-                  type="button"
-                  onClick={handleReveal}
-                  disabled={
-                    (state.attempts[currentBlankId] ?? 0) < guidedSupport.revealAfterAttempts
-                  }
-                  className="px-4 py-2 bg-secondary text-secondary-foreground rounded-md disabled:opacity-50"
-                >
-                  Reveal Answer
-                </button>
+                {guidedSupport.hints.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={handleHint}
+                    disabled={(state.hintsUsed[currentBlankId] ?? 0) >= guidedSupport.hints.length}
+                    className="px-4 py-2 bg-secondary text-secondary-foreground rounded-md disabled:opacity-50"
+                  >
+                    Show Hint
+                  </button>
+                )}
+                {(!keepAnswer || canReveal) && (
+                  <button
+                    type="button"
+                    onClick={handleReveal}
+                    disabled={!canReveal}
+                    className="px-4 py-2 bg-secondary text-secondary-foreground rounded-md disabled:opacity-50"
+                  >
+                    {keepAnswer ? "Show answer" : "Reveal Answer"}
+                  </button>
+                )}
               </div>
               {(state.hintsUsed[currentBlankId] ?? 0) > 0 && (
                 <div aria-live="polite" className="space-y-1">

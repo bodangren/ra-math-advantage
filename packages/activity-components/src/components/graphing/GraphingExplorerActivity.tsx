@@ -12,7 +12,7 @@ import { parseQuadratic } from "@math-platform/graphing-core";
 export interface GraphingExplorerActivityProps {
   activityId: string;
   mode: "teaching" | "guided" | "practice" | "explore";
-  onSubmit?: (payload: unknown) => void | Promise<void>;
+  onSubmit?: (payload: unknown) => void | Promise<void | "retry">;
   onComplete?: () => void;
   equation?: string;
   originalEquation?: string;
@@ -1549,15 +1549,11 @@ export function GraphingExplorerActivity({
       comparisonAnswer={comparisonAnswer}
       linearEquation={linearEquation}
       responseVariant={responseVariant}
-      onSubmit={
-        responseVariant === "table_graph"
-          ? async (payload) => {
-              if (!onSubmit) throw new Error("Missing submission handler");
-              await onSubmit(payload);
-              onComplete?.();
-            }
-          : handleSubmit
-      }
+      onSubmit={async (payload) => {
+        if (!onSubmit) throw new Error("Missing submission handler");
+        if ((await onSubmit(payload)) === "retry") return "retry";
+        onComplete?.();
+      }}
     />
   );
 }

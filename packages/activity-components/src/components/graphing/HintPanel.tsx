@@ -4,7 +4,7 @@ import React, { useState, useCallback } from "react";
 import { parseQuadratic } from "@math-platform/graphing-core/quadratic-parser";
 
 export interface HintData {
-  type: "axis_of_symmetry" | "vertex" | "direction";
+  type: "axis_of_symmetry" | "vertex" | "substitution" | "direction";
   data: { x?: number; y?: number; opens?: string } | null;
   timestamp: number;
 }
@@ -26,15 +26,16 @@ export function HintPanel({ functionExpression, onHintUsed, readonly = false }: 
     Partial<Record<HintData["type"], HintData["data"]>>
   >({});
 
+  const coefficients = parseQuadratic(functionExpression);
   const handleHintClick = useCallback(
     (type: HintData["type"]) => {
       if (readonly || usedHints.has(type)) return;
 
-      const coeffs = parseQuadratic(functionExpression);
+      const coeffs = coefficients;
       let data: HintData["data"] = null;
 
       if (coeffs && coeffs.a !== 0) {
-        const { a, b, c } = coeffs;
+        const { a, b } = coeffs;
 
         switch (type) {
           case "axis_of_symmetry": {
@@ -44,13 +45,10 @@ export function HintPanel({ functionExpression, onHintUsed, readonly = false }: 
             break;
           }
 
-          case "vertex": {
-            let vertexX = -b / (2 * a);
-            if (Object.is(vertexX, -0)) vertexX = 0;
-            const vertexY = a * vertexX * vertexX + b * vertexX + c;
-            data = { x: vertexX, y: vertexY };
+          case "vertex":
+          case "substitution":
+            data = {};
             break;
-          }
 
           case "direction":
             data = { opens: a > 0 ? "up" : "down" };
@@ -68,7 +66,7 @@ export function HintPanel({ functionExpression, onHintUsed, readonly = false }: 
       setHintResults((prev) => ({ ...prev, [type]: data }));
       onHintUsed(hint);
     },
-    [functionExpression, readonly, usedHints, onHintUsed],
+    [coefficients, readonly, usedHints, onHintUsed],
   );
 
   const getButtonClass = (type: string) => {
@@ -96,7 +94,7 @@ export function HintPanel({ functionExpression, onHintUsed, readonly = false }: 
           disabled={readonly || usedHints.has("vertex")}
           className={getButtonClass("vertex")}
         >
-          Show Vertex
+          Vertex hint
         </button>
         <button
           onClick={() => handleHintClick("direction")}
@@ -108,12 +106,27 @@ export function HintPanel({ functionExpression, onHintUsed, readonly = false }: 
       </div>
       <div aria-live="polite" className="space-y-1 text-sm text-foreground">
         {hintResults.axis_of_symmetry?.x !== undefined && (
-          <p>Axis of symmetry: x = {hintResults.axis_of_symmetry.x}</p>
+          <p>The axis of symmetry is the vertical line through the vertex.</p>
         )}
-        {hintResults.vertex?.x !== undefined && hintResults.vertex.y !== undefined && (
-          <p>
-            Vertex: ({hintResults.vertex.x}, {hintResults.vertex.y})
-          </p>
+        {hintResults.vertex && coefficients && (
+          <>
+            <p>Use x = -b / (2a) to find the x-coordinate of the vertex.</p>
+            {hintResults.substitution ? (
+              <p>
+                Use x = -({coefficients.b}) / (2 × {coefficients.a}). Then substitute this value
+                into the function to find y.
+              </p>
+            ) : (
+              <button
+                type="button"
+                className={getButtonClass("substitution")}
+                disabled={readonly}
+                onClick={() => handleHintClick("substitution")}
+              >
+                Substitute the coefficients
+              </button>
+            )}
+          </>
         )}
         {hintResults.direction?.opens !== undefined && (
           <p>The parabola opens {hintResults.direction.opens === "up" ? "upward" : "downward"}.</p>

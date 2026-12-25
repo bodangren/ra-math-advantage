@@ -16,6 +16,7 @@ import {
 
 const mocks = vi.hoisted(() => ({
   submitActivity: vi.fn(),
+  submitResult: vi.fn(),
   submitIm3PilotActivity: vi.fn(),
 }));
 
@@ -56,7 +57,7 @@ vi.mock("@/components/student/PracticeCardRenderer", () => ({
             queueItem.componentKey === "graphing-explorer" &&
             queueItem.props.stableActivityId === IM3_TWO_REAL_SOLUTIONS_GUIDED_ACTIVITY_ID &&
             queueItem.props.masteryNodeId === IM3_TWO_REAL_SOLUTIONS_NODE;
-          onSubmit?.({
+          const result = onSubmit?.({
             contractVersion: "practice.v1",
             activityId: toConvexActivityId(queueItem.props.activityId),
             mode: isExactTwoRealSolutionsGuided ? "guided_practice" : "independent_practice",
@@ -96,6 +97,7 @@ vi.mock("@/components/student/PracticeCardRenderer", () => ({
               confidence: "high",
             },
           } as PracticeSubmissionEnvelope);
+          void Promise.resolve(result).then(mocks.submitResult);
           onComplete?.();
         }}
       >
@@ -225,6 +227,7 @@ const PILOT_POINTS = getGenerator("quadratic-graph-analysis").generate({
 describe("PracticeSessionProvider - Submission Flow", () => {
   beforeEach(() => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
+    mocks.submitResult.mockClear();
     mockSubmitActivity.mockReset();
     mockSubmitIm3PilotActivity.mockReset();
     mockSubmitActivity.mockResolvedValue({ success: true, submissionId: "sub-123" });
@@ -432,6 +435,44 @@ describe("PracticeSessionProvider - Submission Flow", () => {
     });
   });
 
+  it.each([
+    "plot_from_equation",
+    "graph_system",
+    "find_intercepts",
+    "compare_functions",
+    undefined,
+  ])("requires a server grade for the %s graphing card", async (variant) => {
+    const graph = {
+      ...mockQueue[0],
+      componentKey: "graphing-explorer",
+      props: { ...mockQueue[0].props, variant },
+    };
+    render(<PracticeSessionProvider session={mockSession} queue={[graph]} studentId="p1" />);
+    fireEvent.click(screen.getByTestId("mock-submit-btn"));
+    expect(await screen.findByRole("alert")).toHaveTextContent(/grade/);
+    expect(mocks.submitResult).toHaveBeenCalledWith("retry");
+    expect(screen.queryByTestId("submission-feedback")).toBeNull();
+    expect(mockSubmitIm3PilotActivity).not.toHaveBeenCalled();
+    mockSubmitActivity.mockResolvedValueOnce({ success: true, score: 0, maxScore: 1 });
+    fireEvent.click(screen.getByRole("button", { name: "Retry submission" }));
+    expect(await screen.findByTestId("submission-feedback")).toHaveTextContent(/not quite/i);
+    expect(mockSubmitActivity.mock.calls[1][0]).toEqual(mockSubmitActivity.mock.calls[0][0]);
+  });
+
+  it.each(["rejected", "offline"])(
+    "keeps graph solutions hidden when submission is %s",
+    async (reason) => {
+      if (reason === "offline") mockSubmitActivity.mockRejectedValueOnce(new Error("offline"));
+      else mockSubmitActivity.mockResolvedValueOnce({ success: false, error: "Rejected" });
+      const graph = { ...mockQueue[0], componentKey: "graphing-explorer" };
+      render(<PracticeSessionProvider session={mockSession} queue={[graph]} studentId="p1" />);
+      fireEvent.click(screen.getByTestId("mock-submit-btn"));
+      expect(await screen.findByRole("alert")).toHaveTextContent(/retry/i);
+      expect(mocks.submitResult).toHaveBeenCalledWith("retry");
+      expect(screen.queryByTestId("submission-feedback")).toBeNull();
+    },
+  );
+
   it("does not display feedback or advance after a failed progression", async () => {
     mockSubmitActivity.mockResolvedValueOnce({
       success: false,
@@ -452,6 +493,7 @@ describe("PracticeSessionProvider - Submission Flow", () => {
 
     expect(screen.queryByTestId("submission-feedback")).not.toBeInTheDocument();
     expect(screen.getByRole("alert")).toHaveTextContent(/retry|try again/i);
+    expect(screen.getByRole("alert")).not.toHaveTextContent(/saved on the server/);
     expect(screen.getByRole("button", { name: /retry submission/i })).toBeInTheDocument();
     expect(screen.getByTestId("practice-card-renderer")).toHaveAttribute("data-current-index", "0");
   });
