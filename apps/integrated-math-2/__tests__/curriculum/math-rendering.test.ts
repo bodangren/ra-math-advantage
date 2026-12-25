@@ -1,3 +1,6 @@
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { LessonMarkdownRenderer } from "@math-platform/lesson-renderer/markdown";
 import { unified } from "unified";
 import remarkParse from "remark-parse";
 import remarkMath from "remark-math";
@@ -65,3 +68,19 @@ it("renders every marked math expression without a KaTeX error", () => {
       visit(tree);
     }
 });
+
+it("renders all lesson phases without bare display brackets or raw math commands", () => {
+  for (const lesson of lessons)
+    for (const { markdown, title } of lesson.phases) {
+      const phase = lesson.slug + " " + title;
+      expect(markdown, phase).not.toMatch(/^[ \t]*[\[\]][ \t]*$/m);
+      const html = renderToStaticMarkup(
+        createElement(LessonMarkdownRenderer, { content: markdown }),
+      );
+      const visible = html
+        .replace(/<annotation\b[^>]*>[\s\S]*?<\/annotation>/g, "")
+        .replace(/<[^>]*>/g, "");
+      expect(html, phase).not.toContain('class="katex-error"');
+      expect(visible, phase).not.toMatch(/\\[a-zA-Z]+|\$\$/);
+    }
+}, 30000);

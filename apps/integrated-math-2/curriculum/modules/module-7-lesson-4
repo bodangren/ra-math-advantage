@@ -104,13 +104,13 @@ Problems 14–30 provide practice with all skills:
 * Hair salon coupons (6 different coupons to 6 customers) — probability first customer gets 10% and second gets 25%; how many different groups of 2 coupons.
 * 12 donated trees planted in alphabetical order by donor; probability of alphabetical order; probability 4 randomly chosen are all dogwoods.
 * Parking stickers with 5 digits (1–9, no repeats) — probability of 54321.
-* Prove [_{n}C_{n-r} = \,_{n}C_{r}].
+* Prove $_{n}C_{n-r} = \,_{n}C_{r}$.
 * 15 boys and 15 girls entered drawing for 4 movie tickets — probability all 4 won by girls.
-* Analyze when [_{n}P_{r} = \,_{n}C_{r}].
+* Analyze when $_{n}P_{r} = \,_{n}C_{r}$.
 * Compare and contrast permutations and combinations.
 * Describe situation with probability $\frac{1}{n}$.
 * Show algebraically why $r! \times \,_{n}C_{r} = \,_{n}P_{r}$.
-* Evaluate Charlie's claim that [nP_{n} = \,_{n}P_{n-1}].
+* Evaluate Charlie's claim that $nP_{n} = \,_{n}P_{n-1}$.
 
 ## Review Notes
 

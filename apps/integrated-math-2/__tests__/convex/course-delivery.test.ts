@@ -9,7 +9,8 @@ import { getCurriculum } from "../../convex/public";
 import { listDrafts, previewDraft, publishLesson } from "../../convex/publication";
 import { getDashboardData } from "../../convex/student";
 import { getGradebook, getStudentEvidence } from "../../convex/teacher";
-import { seedModule } from "../../convex/seed/lesson_content";
+import previous from "../../convex/seed/previous-lesson-text.json";
+import { independentText, seedModule } from "../../convex/seed/lesson_content";
 import course from "../../curriculum/lessons.json";
 import questions from "../../curriculum/questions.json";
 import paper from "../../curriculum/independent-paper.json";
@@ -519,3 +520,83 @@ it.each(["module-7-lesson-7", "module-12-lesson-9"] as const)(
     expect(invalid).not.toHaveProperty("prompt");
   },
 );
+
+it("displays older math in all eight unedited sections without changing assignments or scores", async () => {
+  const { ctx, tables, userId, load } = await releaseToClass(
+    course.filter((l) => [6, 7, 12].includes(l.unitNumber)),
+  );
+  const slugs = Object.keys(previous) as (keyof typeof previous)[];
+  expect(slugs).toHaveLength(8);
+  for (const slug of slugs) {
+    const lesson = (await load(slug))!;
+    const { assignmentId } = lesson;
+    const { phaseNumber, markdown } = previous[slug];
+    const phase = lesson.phases[phaseNumber - 1];
+    expect(phase.sections).toHaveLength(0);
+    for (const p of lesson.phases.slice(0, -1))
+      await invoke(completePhase, ctx, { userId, assignmentId, phaseId: p.id });
+    const checkpoint = (await load(slug))!.phases.at(-1)!;
+    const question = checkpoint.sections[0];
+    if (question.kind !== "question") throw Error("Missing checkpoint");
+    await invoke(submitAnswer, ctx, {
+      userId,
+      assignmentId,
+      phaseId: checkpoint.id,
+      activityId: question.id,
+      answer: String(questions[slug].answer),
+      submissionKey: slug,
+    });
+    const fresh = await load(slug);
+    const saved = tables.phase_sections.find((s) => s.phaseVersionId === phase.id)!;
+    const old =
+      slug === "module-7-lesson-4" ? independentText(paper[slug].prompt, markdown) : markdown;
+    saved.content = { markdown: old };
+    const before = structuredClone([saved, tables.student_progress, tables.activity_submissions]);
+    expect(await load(slug), slug).toEqual(fresh);
+    expect([saved, tables.student_progress, tables.activity_submissions]).toEqual(before);
+  }
+});
+
+it("preserves teacher edits and later editions of older math", async () => {
+  const slug = "module-6-lesson-2";
+  const { ctx, db, tables, userId, load } = await releaseToClass(
+    course.filter((l) => l.unitNumber === 6),
+  );
+  const lesson = (await load(slug))!;
+  for (const p of lesson.phases.slice(0, 3))
+    await invoke(completePhase, ctx, { userId, phaseId: p.id });
+  const phase = tables.phase_versions.find((p) => p._id === lesson.phases[3].id)!;
+  const version = tables.lesson_versions.find((v) => v._id === phase.lessonVersionId)!;
+  const section = tables.phase_sections.find((s) => s.phaseVersionId === phase._id)!;
+  const { markdown } = previous[slug];
+  section.content = { markdown };
+  const read = async () => (await load(slug))!.phases[3].sections[0];
+  for (const [row, patch] of [
+    [version, { version: 3 }],
+    [version, { title: "Alternate" }],
+    [version, { description: "Alternate" }],
+    [phase, { title: "Custom" }],
+    [phase, { metadata: { edited: true } }],
+    [phase, { phaseType: "vocabulary" }],
+    [phase, { estimatedMinutes: 5 }],
+    [section, { sequenceOrder: 2 }],
+    [section, { content: { markdown, edited: true } }],
+  ] as const) {
+    const original = { ...row };
+    Object.assign(row, patch);
+    expect(await read()).toEqual({ kind: "text", markdown });
+    for (const key of Object.keys(patch)) delete row[key];
+    Object.assign(row, original);
+  }
+  const edited = markdown + " Extra note.";
+  section.content = { markdown: edited };
+  expect(await read()).toEqual({ kind: "text", markdown: edited });
+  section.content = { markdown };
+  await db.insert("phase_sections", {
+    phaseVersionId: phase._id,
+    sequenceOrder: 2,
+    sectionType: "text",
+    content: { markdown: "Extra note." },
+  });
+  expect(await read()).toEqual({ kind: "text", markdown });
+});

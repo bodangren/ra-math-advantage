@@ -28,25 +28,25 @@ How can you derive the formula for the area of a circle from the area formula fo
 ### Key Concept: Area of a Circle
 
 The area of a circle with radius r is:
-[
-A = pi * r^2
-]
+$$
+A = \pi \cdot r^2
+$$
 
 ### Key Concept: Area of a Sector
 
 The area of a sector with central angle x degrees is:
-[
-A = (x/360) * pi * r^2
-]
+$$
+A = \frac{x}{360} \cdot \pi \cdot r^2
+$$
 
 ### Key Concept: Relating Diameter and Radius
 
-[
+$$
 d = 2r
-]
-[
+$$
+$$
 r = d/2
-]
+$$
 
 ## Example 1 — Find the Area of a Circle
 

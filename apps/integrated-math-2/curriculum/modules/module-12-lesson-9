@@ -32,17 +32,17 @@ When combining functions by addition or subtraction, combine like terms from eac
 
 Given [f(x) = x - 9], [g(x) = 3x² - 2x + 5], and [h(x) = -6x]:
 
-[
-(f + g)(x) = (x - 9) + (3x² - 2x + 5) = 3x² - x - 4
-]
+$$
+(f + g)(x) = (x - 9) + (3x^2 - 2x + 5) = 3x^2 - x - 4
+$$
 
-[
-(f - g)(x) = (x - 9) - (3x² - 2x + 5) = -3x² + 3x - 14
-]
+$$
+(f - g)(x) = (x - 9) - (3x^2 - 2x + 5) = -3x^2 + 3x - 14
+$$
 
-[
-(g - h)(x) = (3x² - 2x + 5) - (-6x) = 3x² + 4x + 5
-]
+$$
+(g - h)(x) = (3x^2 - 2x + 5) - (-6x) = 3x^2 + 4x + 5
+$$
 
 ### Key Concept: Composing Functions
 
@@ -50,13 +50,13 @@ Composition (f ∘ g)(x) = f(g(x)) substitutes the output of g into f. Multiplic
 
 Given [f(x) = 11x], [g(x) = x² - 6x + 3], and [h(x) = -x + 4]:
 
-[
-(f ∘ g)(x) = f(g(x)) = 11(x² - 6x + 3) = 11x² - 66x + 33
-]
+$$
+(f \circ g)(x) = f(g(x)) = 11(x^2 - 6x + 3) = 11x^2 - 66x + 33
+$$
 
-[
-(g ∘ h)(x) = g(h(x)) = (-x + 4)² - 6(-x + 4) + 3 = x² - 8x + 16 + 6x - 24 + 3 = x² - 2x - 5
-]
+$$
+(g \circ h)(x) = g(h(x)) = (-x + 4)^2 - 6(-x + 4) + 3 = x^2 - 8x + 16 + 6x - 24 + 3 = x^2 - 2x - 5
+$$
 
 ### Key Concept: Interpreting Combined Functions in Context
 

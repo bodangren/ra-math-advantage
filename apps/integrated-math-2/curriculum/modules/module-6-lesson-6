@@ -29,17 +29,17 @@ Why is the volume of a pyramid one-third the volume of a prism with the same bas
 ### Key Concept: Volume of a Prism
 
 The volume of a prism is the area of the base multiplied by the height:
-[
-V = B * h
-]
+$$
+V = B \cdot h
+$$
 Here B is the base area and h is the perpendicular height. Use perpendicular height in the pyramid formula too.
 
 ### Key Concept: Volume of a Pyramid
 
 The volume of a pyramid is one-third the area of the base multiplied by the height:
-[
-V = (1/3) * B * h
-]
+$$
+V = \frac{1}{3} \cdot B \cdot h
+$$
 
 ### Key Concept: Volume of a Composite Solid
 

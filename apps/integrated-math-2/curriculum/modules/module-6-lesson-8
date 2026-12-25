@@ -29,37 +29,37 @@ If you double all the dimensions of a solid, by what factor does the surface are
 ### Key Concept: Scale Factor from Areas
 
 If two similar figures have areas A1 and A2, the scale factor from figure 1 to figure 2 is [k = L2/L1]:
-[
-k = sqrt(A2/A1)
-]
+$$
+k = \sqrt{\frac{A_2}{A_1}}
+$$
 
 ### Key Concept: Finding Missing Areas
 
 If two similar figures have scale factor k, then:
-[
-A2 = k^2 * A1
-]
+$$
+A_2 = k^2 \cdot A_1
+$$
 
 ### Key Concept: Scale Factor from Volumes
 
 If two similar solids have volumes V1 and V2, the scale factor from figure 1 to figure 2 is [k = L2/L1]:
-[
-k = cube_root(V2/V1)
-]
+$$
+k = \sqrt[3]{\frac{V_2}{V_1}}
+$$
 
 ### Key Concept: Volume of Similar Solids
 
 If the scale factor between similar solids is k, then:
-[
-V2 = k^3 * V1
-]
+$$
+V_2 = k^3 \cdot V_1
+$$
 
 ### Key Concept: Surface Area of Similar Solids
 
 If the scale factor between similar solids is k, then:
-[
-SA2 = k^2 * SA1
-]
+$$
+SA_2 = k^2 \cdot SA_1
+$$
 
 ## Example 1 — Find Missing Areas
 

@@ -28,37 +28,37 @@ Why do some cities with similar populations have very different population densi
 ### Key Concept: Population Density
 
 Population density measures how many people live per unit of area:
-[
-D = Population / Area
-]
+$$
+D = \text{Population} / \text{Area}
+$$
 Common units: people per square mile, people per square kilometer.
 
 ### Key Concept: Mass Density
 
 Mass density measures mass per unit volume:
-[
-D = Mass / Volume
-]
+$$
+D = \text{Mass} / \text{Volume}
+$$
 Common units: grams per cubic centimeter, kilograms per cubic meter.
 
 ### Key Concept: Area Density
 
 For objects with uniform distribution:
-[
-D = Quantity / Area
-]
+$$
+D = \text{Quantity} / \text{Area}
+$$
 
 ### Key Concept: Solving Density Problems
 
 Many real-world problems give density and ask for quantity, or give quantity and density and ask for area/volume.
 
 Rearrange the density formula:
-[
-Quantity = Density * Area
-]
-[
-Area = Quantity / Density
-]
+$$
+\text{Quantity} = \text{Density} \cdot \text{Area}
+$$
+$$
+\text{Area} = \text{Quantity} / \text{Density}
+$$
 
 ## Example 1 — Population Density
 

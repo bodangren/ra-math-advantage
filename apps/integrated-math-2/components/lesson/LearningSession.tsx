@@ -230,7 +230,7 @@ export function LearningSession({ lesson }: { lesson: Lesson }) {
     }
   }
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 [&_.katex-display]:overflow-x-auto">
       {!!lesson.standards?.length && (
         <section>
           <h2 className="font-medium">Common Core lesson codes</h2>

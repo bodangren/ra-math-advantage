@@ -32,12 +32,12 @@ The measure of each central angle of a regular n-gon is [360 / n] degrees.
 ### Key Concept: Area of a Regular Polygon
 
 The area of a regular polygon with n sides, side length s, and apothem a is:
-[
-A = (1/2) * Perimeter * Apothem
-]
-[
-A = (1/2) * n * s * a
-]
+$$
+A = \frac{1}{2} \cdot \text{Perimeter} \cdot \text{Apothem}
+$$
+$$
+A = \frac{1}{2} \cdot n \cdot s \cdot a
+$$
 
 ## Example 1 — Identify Parts of Regular Polygons
 
