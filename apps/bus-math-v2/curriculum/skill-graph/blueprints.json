@@ -370,7 +370,7 @@
           "unit-1-lesson-4-activity-2",
           "unit-1-lesson-4-activity-3"
         ],
-        "lessonVersion": 3
+        "lessonVersion": 4
       },
       "workedExampleSpec": {
         "prompt": "Build a classified balance sheet",
@@ -733,7 +733,7 @@
           "unit-1-lesson-7-activity-2",
           "unit-1-lesson-7-activity-3"
         ],
-        "lessonVersion": 3
+        "lessonVersion": 4
       },
       "workedExampleSpec": {
         "prompt": "Explain financial position with a linked chart",
@@ -885,7 +885,7 @@
         "course": "bm2",
         "lessonSlug": "unit-1-lesson-11",
         "activityIds": [],
-        "lessonVersion": 3
+        "lessonVersion": 4
       }
     },
     {

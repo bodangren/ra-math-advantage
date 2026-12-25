@@ -194,3 +194,36 @@ describe("SpreadsheetActivityAdapter", () => {
     expect(handleSubmit).toHaveBeenCalledTimes(2);
   });
 });
+
+it("restores guided work, saves edits and permits corrections after a check", async () => {
+  const user = userEvent.setup();
+  const submit = vi.fn().mockResolvedValueOnce(false).mockResolvedValueOnce(true);
+  const request = vi
+    .fn()
+    .mockResolvedValueOnce(Response.json({ draftData: [[{ value: "=1" }]] }))
+    .mockImplementation(async () => Response.json({ success: true }));
+  vi.stubGlobal("fetch", request);
+  try {
+    const activity = buildActivity({
+      initialData: [[{ value: "" }]],
+      targetCells: [{ cell: "A1" }],
+    });
+    render(<SpreadsheetActivityAdapter activity={activity} onSubmit={submit} />);
+    const cell = await screen.findByRole("textbox", { name: "A1" });
+    await user.click(cell);
+    const formula = screen.getByRole("textbox", { name: "Formula for A1" });
+    expect(formula).toHaveValue("=1");
+    await user.click(screen.getByRole("button", { name: "Check my work" }));
+    await user.clear(formula);
+    await user.type(formula, "=2");
+    await user.click(screen.getByRole("button", { name: "Check my work" }));
+    expect(request).toHaveBeenCalledWith(
+      expect.stringMatching(/\/draft$/),
+      expect.objectContaining({ method: "POST" }),
+    );
+    expect(submit).toHaveBeenCalledTimes(2);
+    expect(submit.mock.calls[1][0].answers.spreadsheetData[0][0].value).toBe("=2");
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});

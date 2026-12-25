@@ -992,6 +992,116 @@
         "template": "balance-sheet",
         "title": "TechStart closing balances",
         "description": "Use CA for current assets, NA for noncurrent assets, CL for current liabilities, NL for noncurrent liabilities and E for equity. Complete column C. Use SUMIF for each section. Check the difference in B25.",
+        "targetCells": [
+          {
+            "cell": "C3",
+            "expectedValue": "CA"
+          },
+          {
+            "cell": "C4",
+            "expectedValue": "CA"
+          },
+          {
+            "cell": "C5",
+            "expectedValue": "CA"
+          },
+          {
+            "cell": "C6",
+            "expectedValue": "NA"
+          },
+          {
+            "cell": "C7",
+            "expectedValue": "CL"
+          },
+          {
+            "cell": "C8",
+            "expectedValue": "CL"
+          },
+          {
+            "cell": "C9",
+            "expectedValue": "CL"
+          },
+          {
+            "cell": "C10",
+            "expectedValue": "CL"
+          },
+          {
+            "cell": "C13",
+            "expectedValue": "E"
+          },
+          {
+            "cell": "C14",
+            "expectedValue": "E"
+          },
+          {
+            "cell": "C15",
+            "expectedValue": "E"
+          },
+          {
+            "cell": "B18",
+            "expectedValue": 3600,
+            "expectedFormula": "=SUMIF($C$2:$C$15,C18,$B$2:$B$15)",
+            "inputChecks": [
+              {
+                "inputs": {
+                  "B6": 3700,
+                  "B7": 1100,
+                  "B11": 3000,
+                  "B15": -250
+                },
+                "expectedValue": 3700
+              }
+            ]
+          },
+          {
+            "cell": "B19",
+            "expectedValue": 5050,
+            "expectedFormula": "=SUMIF($C$2:$C$15,C19,$B$2:$B$15)",
+            "inputChecks": [
+              {
+                "inputs": {
+                  "B6": 3700,
+                  "B7": 1100,
+                  "B11": 3000,
+                  "B15": -250
+                },
+                "expectedValue": 5200
+              }
+            ]
+          },
+          {
+            "cell": "B20",
+            "expectedValue": 2800,
+            "expectedFormula": "=SUMIF($C$2:$C$15,C20,$B$2:$B$15)",
+            "inputChecks": [
+              {
+                "inputs": {
+                  "B6": 3700,
+                  "B7": 1100,
+                  "B11": 3000,
+                  "B15": -250
+                },
+                "expectedValue": 3000
+              }
+            ]
+          },
+          {
+            "cell": "B21",
+            "expectedValue": 5110,
+            "expectedFormula": "=SUMIF($C$2:$C$15,C21,$B$2:$B$15)",
+            "inputChecks": [
+              {
+                "inputs": {
+                  "B6": 3700,
+                  "B7": 1100,
+                  "B11": 3000,
+                  "B15": -250
+                },
+                "expectedValue": 5360
+              }
+            ]
+          }
+        ],
         "initialData": [
           [
             {
@@ -1371,9 +1481,8 @@
         ]
       },
       "gradingConfig": {
-        "autoGrade": false,
-        "passingScore": 60,
-        "partialCredit": false
+        "autoGrade": true,
+        "passingScore": 100
       },
       "srsEligible": false
     },
@@ -3359,6 +3468,85 @@
       "props": {
         "title": "Guided balance snapshot",
         "description": "Complete the missing codes. Use A for assets, L for liabilities and E for equity. Use formulas in B15:B18. Subtract liabilities and equity from assets. Link B19 and B20 to the totals for the chart. In B21, explain what happens to each bar when a customer pays $100 on account.",
+        "targetCells": [
+          {
+            "cell": "C5",
+            "expectedValue": "A"
+          },
+          {
+            "cell": "C10",
+            "expectedValue": "L"
+          },
+          {
+            "cell": "C14",
+            "expectedValue": "E"
+          },
+          {
+            "cell": "B16",
+            "expectedFormula": "=SUMIF(C2:C14,C16,B2:B14)",
+            "expectedValue": 5230,
+            "inputChecks": [
+              {
+                "inputs": {
+                  "B9": 900
+                },
+                "expectedValue": 5380
+              }
+            ]
+          },
+          {
+            "cell": "B17",
+            "expectedFormula": "=SUMIF(C2:C14,C17,B2:B14)",
+            "expectedValue": 5790,
+            "inputChecks": [
+              {
+                "inputs": {
+                  "B14": 1200
+                },
+                "expectedValue": 6070
+              }
+            ]
+          },
+          {
+            "cell": "B18",
+            "expectedFormula": "=B15-B16-B17",
+            "expectedValue": 0,
+            "inputChecks": [
+              {
+                "inputs": {
+                  "B2": 5150
+                },
+                "expectedValue": 50
+              }
+            ]
+          },
+          {
+            "cell": "B19",
+            "expectedFormula": "=B15",
+            "expectedValue": 11020,
+            "inputChecks": [
+              {
+                "inputs": {
+                  "B2": 5225
+                },
+                "expectedValue": 11145
+              }
+            ]
+          },
+          {
+            "cell": "B20",
+            "expectedFormula": "=B16",
+            "expectedValue": 5230,
+            "inputChecks": [
+              {
+                "inputs": {
+                  "B9": 875
+                },
+                "expectedValue": 5355
+              }
+            ]
+          }
+        ],
         "template": "balance-sheet",
         "initialData": [
           [
@@ -3682,8 +3870,7 @@
       },
       "gradingConfig": {
         "autoGrade": true,
-        "passingScore": 60,
-        "partialCredit": false
+        "passingScore": 100
       },
       "srsEligible": false
     },

@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { matchesNumericAnswer } from "@/lib/assessments/numeric-answer";
 import { generateProblemInstance } from "@/lib/curriculum/problem-generator";
 import { type Activity } from "@/lib/schemas/validators";
 import { type TieredAssessmentActivityProps } from "@/types/activities";
@@ -78,37 +79,6 @@ function sortOptionsDeterministically(questionId: string, options: string[]) {
 }
 
 /**
- * Check whether a provided numeric response matches the expected value within
- * a tolerance.
- *
- * @param expected - The correct numeric answer.
- * @param provided - The student's response (number or string).
- * @param tolerance - The acceptable deviation.
- * @returns `true` if the response is within tolerance.
- */
-function isCorrectNumericResponse(expected: number, provided: unknown, tolerance: number): boolean {
-  if (typeof provided === "number" && Number.isFinite(provided)) {
-    return Math.abs(provided - expected) <= tolerance;
-  }
-
-  if (typeof provided !== "string") {
-    return false;
-  }
-
-  const normalized = provided.replaceAll(",", "").trim();
-  if (!normalized) {
-    return false;
-  }
-
-  const parsed = Number(normalized);
-  if (!Number.isFinite(parsed)) {
-    return false;
-  }
-
-  return Math.abs(parsed - expected) <= tolerance;
-}
-
-/**
  * Tiered assessment activity with shuffled options and application problems
  * that generate from templates.
  *
@@ -165,7 +135,9 @@ export function TieredAssessment({ activity, onSubmit }: TieredAssessmentProps) 
       answer,
       isCorrect:
         Boolean(answer) &&
-        normalizePracticeValue(answer) === normalizePracticeValue(question.correctAnswer),
+        (typeof question.correctAnswer === "number"
+          ? matchesNumericAnswer(question.correctAnswer, answer)
+          : normalizePracticeValue(answer) === normalizePracticeValue(question.correctAnswer)),
     };
   });
   const questionScore = questionEvaluations.reduce(
@@ -176,7 +148,7 @@ export function TieredAssessment({ activity, onSubmit }: TieredAssessmentProps) 
   const applicationScore = preparedApplicationProblems.reduce((count, problem) => {
     const response = selectedAnswers[problem.id];
     return (
-      count + (isCorrectNumericResponse(problem.correctAnswer, response, problem.tolerance) ? 1 : 0)
+      count + (matchesNumericAnswer(problem.correctAnswer, response, problem.tolerance) ? 1 : 0)
     );
   }, 0);
 
@@ -225,11 +197,7 @@ export function TieredAssessment({ activity, onSubmit }: TieredAssessmentProps) 
 
     const applicationParts = preparedApplicationProblems.map((problem) => {
       const rawAnswer = selectedAnswers[problem.id] ?? "";
-      const isCorrect = isCorrectNumericResponse(
-        problem.correctAnswer,
-        rawAnswer,
-        problem.tolerance,
-      );
+      const isCorrect = matchesNumericAnswer(problem.correctAnswer, rawAnswer, problem.tolerance);
       return {
         partId: problem.id,
         rawAnswer,
@@ -305,6 +273,7 @@ export function TieredAssessment({ activity, onSubmit }: TieredAssessmentProps) 
       <CardContent className="space-y-6">
         {preparedQuestions.map((question, questionIndex) => {
           const selected = selectedAnswers[question.id];
+          const numeric = question.type === "numeric-entry" || question.type === "equation-solver";
 
           return (
             <div key={question.id} className="space-y-3">
@@ -327,6 +296,7 @@ export function TieredAssessment({ activity, onSubmit }: TieredAssessmentProps) 
                         variant={isSelected ? "secondary" : "outline"}
                         className="justify-start text-left h-auto p-4"
                         onClick={() => recordResponse(question.id, option)}
+                        aria-pressed={isSelected}
                         disabled={submitted}
                       >
                         <span className="flex-1">{option}</span>
@@ -344,7 +314,9 @@ export function TieredAssessment({ activity, onSubmit }: TieredAssessmentProps) 
                 <Input
                   value={selected ?? ""}
                   onChange={(event) => recordResponse(question.id, event.target.value)}
-                  placeholder="Type your answer"
+                  aria-label={question.text}
+                  inputMode={numeric ? "decimal" : "text"}
+                  placeholder={numeric ? "Number, for example 1250" : "Type your answer"}
                   disabled={submitted}
                 />
               )}
@@ -363,7 +335,7 @@ export function TieredAssessment({ activity, onSubmit }: TieredAssessmentProps) 
             <h3 className="text-lg font-semibold">Application Problems</h3>
             {preparedApplicationProblems.map((problem, problemIndex) => {
               const selected = selectedAnswers[problem.id] ?? "";
-              const isCorrect = isCorrectNumericResponse(
+              const isCorrect = matchesNumericAnswer(
                 problem.correctAnswer,
                 selected,
                 problem.tolerance,
@@ -377,6 +349,7 @@ export function TieredAssessment({ activity, onSubmit }: TieredAssessmentProps) 
                   <p className="text-sm text-muted-foreground">{problem.questionText}</p>
                   <Input
                     value={selected}
+                    aria-label={problem.questionText}
                     onChange={(event) => recordResponse(problem.id, event.target.value)}
                     placeholder="Enter your numeric answer"
                     inputMode="decimal"

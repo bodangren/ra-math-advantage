@@ -228,6 +228,7 @@ export function ActivityRenderer({
             percentage: data.percentage,
             feedback: data.feedback,
           });
+          if (activity.componentKey === "spreadsheet" && data.percentage < 100) return false;
         }
         return true;
       } catch (submitError) {

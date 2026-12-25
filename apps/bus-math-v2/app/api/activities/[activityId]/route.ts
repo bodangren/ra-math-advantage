@@ -133,7 +133,8 @@ function redactSensitiveFields(value: unknown, componentKey: string): unknown {
           "expectedFormula",
           "explanation",
         ].includes(key) ||
-        (componentKey === "spreadsheet-evaluator" && (key === "inputChecks" || key === "rubric")) ||
+        ((componentKey === "spreadsheet-evaluator" || componentKey === "spreadsheet") &&
+          (key === "inputChecks" || key === "rubric")) ||
         (componentKey === "notebook-organizer" && key === "category")
       ) {
         continue;

@@ -150,10 +150,27 @@ describe("ComprehensionCheck", () => {
 
     render(<ComprehensionCheck activity={activity} onSubmit={onSubmit} />);
 
-    await user.type(screen.getByPlaceholderText(/type your answer/i), "42");
+    const input = screen.getByRole("textbox", { name: /how many units/i });
+    expect(input).toHaveAttribute("inputmode", "decimal");
+    await user.type(input, "42");
     await user.click(screen.getByRole("button", { name: /submit answers/i }));
 
     expect(await screen.findByText(/1\/1 correct/i)).toBeInTheDocument();
+  });
+
+  it("accepts currency in a numeric short answer and keeps the original response", async () => {
+    const user = userEvent.setup();
+    const onSubmit = vi.fn();
+    const activity = buildActivity({
+      questions: [
+        { id: "q1", type: "short-answer", text: "What is gross pay?", correctAnswer: 1750 },
+      ],
+    });
+    render(<ComprehensionCheck activity={activity} onSubmit={onSubmit} />);
+    await user.type(screen.getByRole("textbox", { name: /gross pay/i }), "$1,750");
+    await user.click(screen.getByRole("button", { name: /submit answers/i }));
+    expect(await screen.findByText(/1\/1 correct/i)).toBeInTheDocument();
+    expect(onSubmit.mock.calls[0][0].answers.q1).toBe("$1,750");
   });
 
   it("does not crash when correctAnswer is a boolean true", async () => {

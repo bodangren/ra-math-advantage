@@ -18,6 +18,20 @@ export const guidedBalance = {
   title: "TechStart closing balances",
   description:
     guide + " Complete column C. Use SUMIF for each section. Check the difference in B25.",
+  targetCells: [
+    ...["CA", "CA", "CA", "NA", "CL", "CL", "CL", "CL"].map((expectedValue, i) => ({
+      cell: "C" + (i + 3), expectedValue,
+    })),
+    ...[13, 14, 15].map((row) => ({ cell: "C" + row, expectedValue: "E" })),
+    ...[3600, 5050, 2800, 5110].map((expectedValue, i) => ({
+      cell: "B" + (18 + i),
+      expectedValue,
+      expectedFormula: "=SUMIF($C$2:$C$15,C" + (18 + i) + ",$B$2:$B$15)",
+      inputChecks: [
+        { inputs: { B6: 3700, B7: 1100, B11: 3000, B15: -250 }, expectedValue: expectedValue + [100, 150, 200, 250][i] },
+      ],
+    })),
+  ],
   initialData: starter([
     header,
     ["Cash", 6700, "CA"],

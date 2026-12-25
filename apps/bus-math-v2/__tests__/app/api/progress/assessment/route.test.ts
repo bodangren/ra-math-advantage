@@ -127,6 +127,31 @@ describe("POST /api/progress/assessment", () => {
     });
   });
 
+  it.each([4, 7])("checks the published Lesson 1.%i balance sheet on the server", async (index) => {
+    const { buildPublishedCurriculumSeedPlan } =
+      await import("@/lib/curriculum/published-manifest");
+    const guided = buildPublishedCurriculumSeedPlan().lessons[index - 1].activities[0];
+    mockFetchInternalQuery.mockResolvedValue({ ...baseActivity, ...guided });
+    const spreadsheetData = structuredClone(guided.props.initialData) as {
+      value: string | number;
+    }[][];
+    const check = async () =>
+      POST(buildRequest({ activityId: baseActivity.id, answers: { spreadsheetData } }));
+    const incomplete = await check();
+    expect(incomplete.status).toBe(200);
+    expect(await incomplete.json()).toMatchObject({
+      score: 0,
+      feedback: expect.stringContaining("Complete these cells"),
+    });
+    spreadsheetData[1][1].value = 80000;
+    expect((await check()).status).toBe(422);
+    expect(
+      mockFetchInternalMutation.mock.calls.filter(
+        ([fn]) => fn === "internal.activities.submitAssessment",
+      ),
+    ).toHaveLength(1);
+  });
+
   it("requires the workbook submission route for spreadsheet evaluation", async () => {
     mockFetchInternalQuery.mockResolvedValue({
       ...baseActivity,

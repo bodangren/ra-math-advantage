@@ -15,9 +15,15 @@ type Review = {
   defense?: { outcome: "met" | "revise"; feedback: string };
 };
 type HistoryEntry = { attemptNumber: number; spreadsheetData: SpreadsheetData; review: Review };
-type Props = { activity: SpreadsheetEvaluatorActivity; onComplete?: () => void | Promise<void> };
+type Props = {
+  activity: Pick<SpreadsheetEvaluatorActivity, "id" | "displayName"> & {
+    props: Pick<SpreadsheetEvaluatorActivity["props"], "instructions" | "initialData" | "sheets">;
+  };
+  onComplete?: () => void | Promise<void>;
+  onCheck?: (work: { spreadsheetData: SpreadsheetData }) => Promise<void>;
+};
 
-export function ReviewedWorkbook({ activity, onComplete }: Props) {
+export function ReviewedWorkbook({ activity, onComplete, onCheck }: Props) {
   const { instructions, initialData, sheets } = activity.props;
   const base = "/api/activities/spreadsheet/" + encodeURIComponent(activity.id);
   const [data, setData] = useState<SpreadsheetData>();
@@ -147,6 +153,16 @@ export function ReviewedWorkbook({ activity, onComplete }: Props) {
     setBusy(true);
     setError("");
     clearTimeout(timer.current);
+    if (onCheck) {
+      save();
+      try {
+        await saving.current;
+        await onCheck({ spreadsheetData: data });
+      } finally {
+        setBusy(false);
+      }
+      return;
+    }
     key.current ??= crypto.randomUUID();
     try {
       await saving.current;
@@ -316,7 +332,7 @@ export function ReviewedWorkbook({ activity, onComplete }: Props) {
                 Save draft
               </Button>
               <Button disabled={busy} onClick={submit}>
-                {busy ? "Submitting…" : "Submit for review"}
+                {busy ? "Submitting…" : onCheck ? "Check my work" : "Submit for review"}
               </Button>
             </>
           ))}

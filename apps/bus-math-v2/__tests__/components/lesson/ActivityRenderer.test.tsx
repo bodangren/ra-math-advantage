@@ -284,6 +284,46 @@ describe("ActivityRenderer", () => {
     expect(screen.getByText("This is a detailed description of the activity")).toBeInTheDocument();
   });
 
+  it("keeps the guided balance sheet editable until all checks pass", async () => {
+    const { SpreadsheetActivityAdapter } =
+      await import("@/components/activities/spreadsheet/SpreadsheetActivityAdapter");
+    const { practiceSubmissionEnvelopeSchema } = await import("@/lib/practice/contract");
+    mockGetActivityComponent.mockReturnValue(SpreadsheetActivityAdapter);
+    const sheet = buildActivity({
+      componentKey: "spreadsheet",
+      props: {
+        template: "balance-sheet",
+        initialData: [[{ value: "" }]],
+        targetCells: [{ cell: "A1" }],
+      },
+    });
+    const checked: string[] = [];
+    mockFetch.mockImplementation(async (url: string, init: RequestInit) => {
+      if (url.endsWith("/submit")) return Response.json({ draftData: [[{ value: "=1" }]] });
+      if (url.endsWith("/draft")) return Response.json({ success: true });
+      if (url !== "/api/progress/assessment") return Response.json(sheet);
+      const work = practiceSubmissionEnvelopeSchema.parse(JSON.parse(String(init.body)));
+      const data = work.answers.spreadsheetData as { value: string }[][];
+      checked.push(data[0][0].value);
+      return Response.json(
+        checked.length === 1
+          ? { score: 0, maxScore: 1, percentage: 0, feedback: "Check A1." }
+          : { score: 1, maxScore: 1, percentage: 100, feedback: "Checks passed." },
+      );
+    });
+    render(<ActivityRenderer activityId={sheet.id} lessonId="lesson" phaseNumber={3} />);
+    const check = await screen.findByRole("button", { name: "Check my work" });
+    fireEvent.click(check);
+    expect(await screen.findByText("Check A1.")).toBeVisible();
+    expect(mockCompletePhase).not.toHaveBeenCalled();
+    fireEvent.change(screen.getByRole("textbox", { name: "Formula for A1" }), {
+      target: { value: "=2" },
+    });
+    fireEvent.click(check);
+    await waitFor(() => expect(mockCompletePhase).toHaveBeenCalledTimes(1));
+    expect(checked).toEqual(["=1", "=2"]);
+  });
+
   it("submits answers to the assessment API and shows server score", async () => {
     const gradedActivity = buildActivity({
       gradingConfig: {

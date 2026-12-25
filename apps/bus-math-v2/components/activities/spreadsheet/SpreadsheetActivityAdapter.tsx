@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useRef } from "react";
+import { ReviewedWorkbook } from "./ReviewedWorkbook";
 import { SpreadsheetActivity } from "./SpreadsheetActivity";
 import type { Activity } from "@/lib/schemas/validators";
 import type { SpreadsheetActivityProps } from "@/types/activities";
@@ -91,10 +92,24 @@ export function SpreadsheetActivityAdapter({
       } catch (err) {
         console.error("SpreadsheetActivityAdapter submission failed:", err);
         submittedRef.current = false;
+      } finally {
+        if (props.targetCells) submittedRef.current = false;
       }
     },
-    [activity.id, onSubmit, onComplete, props.title, props.template],
+    [activity.id, onSubmit, onComplete, props.title, props.template, props.targetCells],
   );
+
+  if (props.targetCells && props.initialData)
+    return (
+      <ReviewedWorkbook
+        activity={{
+          id: activity.id,
+          displayName: activity.displayName,
+          props: { initialData: props.initialData, instructions: props.description },
+        }}
+        onCheck={handleSubmit}
+      />
+    );
 
   return <SpreadsheetActivity {...props} onSubmit={handleSubmit} />;
 }

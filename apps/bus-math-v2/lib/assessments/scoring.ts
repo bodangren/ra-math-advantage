@@ -1,5 +1,9 @@
 import { z } from "zod";
+import { applyWorkbookStarter } from "@/convex/workbookReview";
+import { validateSubmission } from "@/lib/activities/spreadsheet-validation";
+import { workbookGridSchema } from "@/lib/schemas/activities-spreadsheet";
 
+import { matchesNumericAnswer } from "@/lib/assessments/numeric-answer";
 import { generateProblemInstance } from "@/lib/curriculum/problem-generator";
 import { activityPropsSchemas } from "@/lib/schemas/activity-props";
 import type { Activity } from "@/lib/schemas/validators";
@@ -153,15 +157,7 @@ function scoreQuestions(questions: Question[], answers: Record<string, unknown>)
     }
 
     if (typeof question.correctAnswer === "number") {
-      const text = typeof response === "string" ? response.trim() : "";
-      const number =
-        typeof response === "number"
-          ? response
-          : /^[+-]?(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?$/.test(text)
-            ? Number(text.replaceAll(",", ""))
-            : Number.NaN;
-      if (Number.isFinite(number) && Math.abs(number - question.correctAnswer) <= 0.000001)
-        correct += 1;
+      if (matchesNumericAnswer(question.correctAnswer, response)) correct += 1;
       return;
     }
     if (normalizeAnswer(question.correctAnswer) === normalizeAnswer(response)) {
@@ -214,22 +210,7 @@ function scoreApplicationProblems(
     const generated = generateProblemInstance(problem.problemTemplate, seed);
     const tolerance = problem.problemTemplate.tolerance ?? 1;
 
-    const numericResponse =
-      typeof response === "number"
-        ? response
-        : typeof response === "string"
-          ? Number(response.replaceAll(",", "").trim())
-          : Number.NaN;
-
-    if (
-      Number.isFinite(numericResponse) &&
-      Math.abs(numericResponse - generated.correctAnswer) <= tolerance
-    ) {
-      correct += 1;
-      return;
-    }
-
-    if (normalizeAnswer(response) === normalizeAnswer(generated.correctAnswer)) {
+    if (matchesNumericAnswer(generated.correctAnswer, response, tolerance)) {
       correct += 1;
     }
   });
@@ -261,6 +242,31 @@ function scoreNotebookOrganizer(props: Activity["props"], answers: Record<string
 export function calculateScore(activity: Activity, answers: Record<string, unknown>): ScoreResult {
   if (!activity.gradingConfig?.autoGrade) {
     throw new Error("Activity is not configured for auto-grading.");
+  }
+
+  if (activity.componentKey === "spreadsheet") {
+    const { initialData, targetCells } = activityPropsSchemas.spreadsheet.parse(activity.props);
+    const data = applyWorkbookStarter(
+      workbookGridSchema.parse(answers.spreadsheetData),
+      initialData,
+    );
+    if (!data || !targetCells) throw new Error("Use the assigned balance sheet.");
+    const result = validateSubmission(data, targetCells);
+    const missed = result.feedback.filter((item) => !item.isCorrect).map((item) => item.cell);
+    // The chart explanation is a discussion prompt. Require an entry without assigning a grade for its content.
+    const blank = data.flatMap((row, r) =>
+      row.flatMap((cell, c) =>
+        !cell.readOnly && !String(cell.value).trim() ? [String.fromCharCode(65 + c) + (r + 1)] : [],
+      ),
+    );
+    const maxScore = result.totalCells;
+    const score = blank.length ? 0 : result.correctCells;
+    const feedback = blank.length
+      ? "Complete these cells before you continue. " + blank.join(", ")
+      : missed.length
+        ? "Check the account codes and formula links in these cells. " + missed.join(", ")
+        : "The account codes and formula links are correct.";
+    return { score, maxScore, percentage: calculatePercentage(score, maxScore), feedback };
   }
 
   const passingScore = activity.gradingConfig.passingScore ?? DEFAULT_PASSING_SCORE;

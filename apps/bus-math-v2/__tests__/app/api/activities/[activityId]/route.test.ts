@@ -102,36 +102,39 @@ describe("GET /api/activities/[activityId]", () => {
     expect((await response.json()).props).toEqual(props);
   });
 
-  it("keeps workbook starter cells and hides private grading scenarios", async () => {
-    const target = {
-      cell: "C1",
-      expectedValue: 12,
-      expectedFormula: "=A1*B1",
-      inputChecks: [{ inputs: { A1: 5 }, expectedValue: 15 }],
-    };
-    mockFetchInternalQuery
-      .mockReset()
-      .mockResolvedValueOnce({ role: "student" })
-      .mockResolvedValueOnce({
-        ...fullActivity,
-        componentKey: "spreadsheet-evaluator",
-        props: {
-          initialData: [[{ value: 4 }]],
-          teacherReview: true,
-          targetCells: [target],
-          rubric: [{ description: "Private marking notes" }],
-        },
+  it.each(["spreadsheet", "spreadsheet-evaluator"])(
+    "keeps %s starter cells and hides private grading scenarios",
+    async (componentKey) => {
+      const target = {
+        cell: "C1",
+        expectedValue: 12,
+        expectedFormula: "=A1*B1",
+        inputChecks: [{ inputs: { A1: 5 }, expectedValue: 15 }],
+      };
+      mockFetchInternalQuery
+        .mockReset()
+        .mockResolvedValueOnce({ role: "student" })
+        .mockResolvedValueOnce({
+          ...fullActivity,
+          componentKey,
+          props: {
+            initialData: [[{ value: 4 }]],
+            teacherReview: true,
+            targetCells: [target],
+            rubric: [{ description: "Private marking notes" }],
+          },
+        });
+      const result = await GET(
+        buildRequest("http://localhost/api/activities/id"),
+        buildContext("id"),
+      );
+      expect((await result.json()).props).toEqual({
+        initialData: [[{ value: 4 }]],
+        teacherReview: true,
+        targetCells: [{ cell: "C1" }],
       });
-    const result = await GET(
-      buildRequest("http://localhost/api/activities/id"),
-      buildContext("id"),
-    );
-    expect((await result.json()).props).toEqual({
-      initialData: [[{ value: 4 }]],
-      teacherReview: true,
-      targetCells: [{ cell: "C1" }],
-    });
-  });
+    },
+  );
 
   it("redacts answer keys and grading internals for students", async () => {
     const response = await GET(

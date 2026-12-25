@@ -106,3 +106,28 @@ it.each(["", "5,30", false])("rejects malformed numeric input %s", (answer) => {
   };
   expect(calculateScore(activity, { n: answer }).score).toBe(0);
 });
+
+it.each([
+  ["$1,750", 1750],
+  [" $ 1,750.00 ", 1750],
+  ["-$73.15", -73.15],
+  ["$0", 0],
+  ["$.50", 0.5],
+] as const)("accepts the currency amount %s on a numeric short answer", (answer, correctAnswer) => {
+  const activity = {
+    ...baseTieredActivity,
+    props: { questions: [{ id: "n", type: "short-answer", correctAnswer }] },
+  };
+  expect(calculateScore(activity, { n: answer }).score).toBe(1);
+});
+
+it.each(["$", " ", "$$", "$0,0", "0$0", "$0 0", "$0%", "$0.01", "$0e5", false, null])(
+  "does not grade %s as a zero balance",
+  (answer) => {
+    const activity = {
+      ...baseTieredActivity,
+      props: { questions: [{ id: "n", correctAnswer: 0 }] },
+    };
+    expect(calculateScore(activity, { n: answer }).score).toBe(0);
+  },
+);

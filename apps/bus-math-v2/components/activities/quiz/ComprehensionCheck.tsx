@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { matchesNumericAnswer } from "@/lib/assessments/numeric-answer";
 import { type ComprehensionQuizActivityProps } from "@/types/activities";
 import { type Activity } from "@/lib/schemas/validators";
 import {
@@ -117,7 +118,9 @@ export function ComprehensionCheck({ activity, onSubmit }: ComprehensionCheckPro
     const answer = selectedAnswers[question.id];
     const isCorrect =
       Boolean(answer) &&
-      normalizePracticeValue(answer) === normalizePracticeValue(question.correctAnswer);
+      (typeof question.correctAnswer === "number"
+        ? matchesNumericAnswer(question.correctAnswer, answer)
+        : normalizePracticeValue(answer) === normalizePracticeValue(question.correctAnswer));
 
     return {
       question,
@@ -222,6 +225,7 @@ export function ComprehensionCheck({ activity, onSubmit }: ComprehensionCheckPro
       <CardContent className="space-y-6">
         {preparedQuestions.map((question, questionIndex) => {
           const selected = selectedAnswers[question.id];
+          const numeric = question.type === "numeric-entry" || question.type === "equation-solver";
 
           return (
             <div key={question.id} className="space-y-3">
@@ -244,6 +248,7 @@ export function ComprehensionCheck({ activity, onSubmit }: ComprehensionCheckPro
                         variant={isSelected ? "secondary" : "outline"}
                         className="justify-start text-left h-auto p-4"
                         onClick={() => recordResponse(question.id, option)}
+                        aria-pressed={isSelected}
                         disabled={submitted}
                       >
                         <span className="flex-1">{option}</span>
@@ -261,7 +266,9 @@ export function ComprehensionCheck({ activity, onSubmit }: ComprehensionCheckPro
                 <Input
                   value={selected ?? ""}
                   onChange={(event) => recordResponse(question.id, event.target.value)}
-                  placeholder="Type your answer"
+                  aria-label={question.text}
+                  inputMode={numeric ? "decimal" : "text"}
+                  placeholder={numeric ? "Number, for example 1250" : "Type your answer"}
                   disabled={submitted}
                 />
               )}

@@ -83,8 +83,9 @@ export const saveSpreadsheetDraft = internalMutation({
     const activity = await ctx.db.get(args.activityId);
     let draftData = args.draftData;
     if (
-      activity?.componentKey === "spreadsheet-evaluator" &&
-      activity.props.teacherReview === true
+      (activity?.componentKey === "spreadsheet-evaluator" &&
+        activity.props.teacherReview === true) ||
+      (activity?.componentKey === "spreadsheet" && activity.props.targetCells)
     ) {
       const latest = await ctx.db
         .query("spreadsheet_submission_attempts")

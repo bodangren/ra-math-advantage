@@ -3291,7 +3291,8 @@ export const AUTHORED_UNIT_1_LESSONS = [
               "id": "k-acc-1-2",
               "standardCode": "ACC-1.2",
               "type": "matching",
-              "text": "Classify Accounts Payable as A/L/E using one letter.",
+              "text": "Classify Accounts Payable. Select A for assets, L for liabilities or E for equity.",
+              "options": ["A", "L", "E"],
               "correctAnswer": "L"
             },
             {
@@ -3299,6 +3300,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
               "standardCode": "ACC-1.3",
               "type": "fill-in-the-blank",
               "text": "Balance Sheet major sections include Assets, Liabilities, and ___.",
+              "options": ["Equity", "Revenue", "Expenses"],
               "correctAnswer": "Equity"
             },
             {
@@ -3316,7 +3318,8 @@ export const AUTHORED_UNIT_1_LESSONS = [
               "id": "k-acc-1-5",
               "standardCode": "ACC-1.5",
               "type": "matching",
-              "text": "A missing opposite-side entry is typically what type of issue?",
+              "text": "A clerk records a cash purchase of equipment. The clerk records the decrease in cash only. Which error did the clerk make?",
+              "options": ["missing entry", "duplicate entry", "incorrect sign"],
               "correctAnswer": "missing entry"
             },
             {
@@ -3335,6 +3338,7 @@ export const AUTHORED_UNIT_1_LESSONS = [
               "standardCode": "ACC-1.7",
               "type": "fill-in-the-blank",
               "text": "In a bar chart comparing Assets and Liabilities, the difference represents ___.",
+              "options": ["Equity", "Cash", "Revenue"],
               "correctAnswer": "Equity"
             }
           ]
@@ -3386,14 +3390,16 @@ export const AUTHORED_UNIT_1_LESSONS = [
               "id": "u-acc-1-2",
               "standardCode": "ACC-1.2",
               "type": "categorization",
-              "text": "Classify deferred revenue with one letter (A/L/E).",
+              "text": "Classify deferred revenue. Select A for assets, L for liabilities or E for equity.",
+              "options": ["A", "L", "E"],
               "correctAnswer": "L"
             },
             {
               "id": "u-acc-1-3",
               "standardCode": "ACC-1.3",
               "type": "categorization",
-              "text": "Place Bank Loan due in 3 years in Current or Non-Current Liabilities.",
+              "text": "The business must repay a bank loan in full in three years. Where does the loan belong on the balance sheet?",
+              "options": ["Current Liabilities", "Non-Current Liabilities"],
               "correctAnswer": "Non-Current Liabilities"
             },
             {
@@ -3407,14 +3413,16 @@ export const AUTHORED_UNIT_1_LESSONS = [
               "id": "u-acc-1-5",
               "standardCode": "ACC-1.5",
               "type": "fill-in-the-blank",
-              "text": "If equation-check cell is not zero, start by reviewing for a missing ___ entry.",
+              "text": "The equation check is not zero. Check whether each recorded change has an ___ entry that keeps the equation in balance.",
+              "options": ["offsetting", "identical", "unrelated"],
               "correctAnswer": "offsetting"
             },
             {
               "id": "u-acc-1-6",
               "standardCode": "ACC-1.6",
               "type": "fill-in-the-blank",
-              "text": "Validation list should allow only ___ for category values.",
+              "text": "Which list contains the three category codes for assets, liabilities and equity?",
+              "options": ["A, L, E", "A, L, R", "A, C, E"],
               "correctAnswer": "A, L, E"
             },
             {
@@ -3473,7 +3481,8 @@ export const AUTHORED_UNIT_1_LESSONS = [
               "id": "a-acc-1-2",
               "standardCode": "ACC-1.2",
               "type": "categorization",
-              "text": "Classify prepaid insurance (A/L/E).",
+              "text": "Classify prepaid insurance. Select A for assets, L for liabilities or E for equity.",
+              "options": ["A", "L", "E"],
               "correctAnswer": "A"
             },
             {
@@ -3501,7 +3510,8 @@ export const AUTHORED_UNIT_1_LESSONS = [
               "id": "a-acc-1-6",
               "standardCode": "ACC-1.6",
               "type": "categorization",
-              "text": "Entry typed \"asset\" while list allows A/L/E. Valid or Invalid?",
+              "text": "A clerk enters \"asset\" in a cell that accepts only A, L or E. Is the entry valid?",
+              "options": ["Valid", "Invalid"],
               "correctAnswer": "Invalid"
             },
             {

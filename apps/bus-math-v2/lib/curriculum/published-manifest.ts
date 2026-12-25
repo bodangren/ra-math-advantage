@@ -1981,6 +1981,9 @@ function addReviewedInstruction(lesson: PublishedCurriculumLesson): PublishedCur
     }
     const task = index === 3 ? events : index === 5 ? snapshot('correct') : index === 6 ? validation : null;
     if (task) attach('independent_practice', workbookActivity(slug + '-workbook', lesson.title, task));
+    if (index === 4 || index === 7) {
+      activities[0] = { ...activities[0], gradingConfig: { autoGrade: true, passingScore: 100 } };
+    }
     if (index === 7) {
       const model = snapshot('class');
       const rows = starter(model.rows);
@@ -1991,6 +1994,7 @@ function addReviewedInstruction(lesson: PublishedCurriculumLesson): PublishedCur
         props: {
           title: 'Guided balance snapshot',
           description: model.instructions,
+          targetCells: model.targetCells.filter((target) => target.cell !== 'B15'),
           template: 'balance-sheet',
           initialData: rows,
         },
@@ -2146,7 +2150,7 @@ function addReviewedInstruction(lesson: PublishedCurriculumLesson): PublishedCur
  * @returns The manifest with all lessons sorted by unit and order index
  */
 export function buildPublishedCurriculumManifest(): PublishedCurriculumManifest {
-  const unitOneVersions = [BM2_ACCOUNTING_EQUATION_EVENT_LESSON_VERSION, 2, 2, 3, 3, 3, 3, 2, 2, 2, 3];
+  const unitOneVersions = [BM2_ACCOUNTING_EQUATION_EVENT_LESSON_VERSION, 2, 2, 4, 3, 3, 4, 2, 2, 2, 4];
   const authoredPlanByUnit = buildAuthoredLessonMap();
   const lessons: PublishedCurriculumLesson[] = [];
 

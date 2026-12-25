@@ -63,6 +63,26 @@ const buildActivity = (
 });
 
 describe("TieredAssessment", () => {
+  it("accepts formatted amounts for numeric and equation questions", async () => {
+    const user = userEvent.setup();
+    const activity = buildActivity({
+      questions: [
+        { id: "amount", text: "What is equity?", type: "numeric-entry", correctAnswer: 5300 },
+        { id: "net", text: "What is the net change?", type: "equation-solver", correctAnswer: 0 },
+      ],
+      applicationProblems: [],
+    });
+    render(<TieredAssessment activity={activity} />);
+    const amount = screen.getByRole("textbox", { name: /equity/i });
+    const change = screen.getByRole("textbox", { name: /net change/i });
+    expect(amount).toHaveAttribute("inputmode", "decimal");
+    expect(change).toHaveAttribute("inputmode", "decimal");
+    await user.type(amount, "$5,300");
+    await user.type(change, "$0.00");
+    await user.click(screen.getByRole("button", { name: /submit answers/i }));
+    expect(await screen.findByText(/2\/2 correct/i)).toBeInTheDocument();
+  });
+
   it("emits a canonical practice envelope with question and application evidence", async () => {
     const user = userEvent.setup();
     const onSubmit = vi.fn();

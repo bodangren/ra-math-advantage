@@ -6,13 +6,35 @@ const spreadsheetCellSchema = z.object({
   className: z.string().optional(),
 });
 
-const spreadsheetDataSchema = z.array(z.array(spreadsheetCellSchema));
+export const workbookGridSchema = z.array(z.array(spreadsheetCellSchema));
 
 const spreadsheetTemplateSchema = z.object({
   name: z.string(),
   description: z.string(),
-  data: spreadsheetDataSchema,
+  data: workbookGridSchema,
 });
+
+const cellAddress = z.string().regex(/^[A-Z]+[1-9][0-9]*$/);
+const targetCells = z
+  .array(
+    z.object({
+      cell: cellAddress,
+      expectedValue: z.union([z.string(), z.number()]),
+      expectedFormula: z.string().optional(),
+      inputChecks: z
+        .array(
+          z.object({
+            inputs: z
+              .record(cellAddress, z.number())
+              .refine((input) => Object.keys(input).length > 0),
+            expectedValue: z.number(),
+          }),
+        )
+        .min(1)
+        .optional(),
+    }),
+  )
+  .min(1);
 
 const spreadsheetActivitySchema = z.object({
   title: z.string().default("Spreadsheet Exercise"),
@@ -29,7 +51,8 @@ const spreadsheetActivitySchema = z.object({
     "custom",
   ]),
   customTemplate: spreadsheetTemplateSchema.optional(),
-  initialData: spreadsheetDataSchema.optional(),
+  initialData: workbookGridSchema.optional(),
+  targetCells: targetCells.optional(),
   allowFormulaEntry: z.boolean().default(true),
   showColumnLabels: z.boolean().default(true),
   showRowLabels: z.boolean().default(true),
@@ -37,7 +60,6 @@ const spreadsheetActivitySchema = z.object({
   validateFormulas: z.boolean().default(true),
 });
 
-const cellAddress = z.string().regex(/^[A-Z]+[1-9][0-9]*$/);
 const rubricCriterion = z.object({
   id: z.string().trim().min(1),
   description: z.string().trim().min(1),
@@ -51,26 +73,7 @@ export const spreadsheetActivityPropsSchemas = {
     .object({
       templateId: z.string(),
       instructions: z.string(),
-      targetCells: z
-        .array(
-          z.object({
-            cell: cellAddress,
-            expectedValue: z.union([z.string(), z.number()]),
-            expectedFormula: z.string().optional(),
-            inputChecks: z
-              .array(
-                z.object({
-                  inputs: z
-                    .record(cellAddress, z.number())
-                    .refine((input) => Object.keys(input).length > 0),
-                  expectedValue: z.number(),
-                }),
-              )
-              .min(1)
-              .optional(),
-          }),
-        )
-        .min(1),
+      targetCells,
       initialData: z.array(z.array(z.any())).optional(),
       sheets: z
         .array(
@@ -100,7 +103,7 @@ export const spreadsheetActivityPropsSchemas = {
       if (!teacherReview && !sheets) return true;
       return Boolean(
         initialData?.[0]?.length &&
-        spreadsheetDataSchema.safeParse(initialData).success &&
+        workbookGridSchema.safeParse(initialData).success &&
         initialData.every((row) => row.length === initialData[0].length),
       );
     }, "Use a rectangular starter for this workbook."),

@@ -5,6 +5,7 @@ import edges from '@/curriculum/skill-graph/edges.json';
 import nodes from '@/curriculum/skill-graph/nodes.json';
 import activityMap from '@/curriculum/skill-graph/projection/practice-v1-activity-map.json';
 import { buildPublishedCurriculumManifest } from '@/lib/curriculum/published-manifest';
+import { quizActivityPropsSchemas } from '@/lib/schemas/activities-quiz';
 
 const assessmentNodeId = 'math.bm2.skill.1.11';
 const assessmentActivityIds = [
@@ -15,6 +16,23 @@ const assessmentActivityIds = [
 ];
 
 describe('BM2 Unit 1 Lesson 11 assessment aggregate', () => {
+  it('offers distinct choices for every fixed response in all three tiers', () => {
+    const lesson = buildPublishedCurriculumManifest().lessons.find(
+      (candidate) => candidate.slug === 'unit-1-lesson-11',
+    )!;
+    const questions = lesson.activities
+      .filter((activity) => activity.componentKey === 'tiered-assessment')
+      .flatMap((activity) => quizActivityPropsSchemas['tiered-assessment'].parse(activity.props).questions);
+    expect(questions).toHaveLength(21);
+    for (const question of questions) {
+      if (typeof question.correctAnswer === 'number') continue;
+      const options = question.options ?? [];
+      expect(options, question.id).toContain(question.correctAnswer);
+      expect(options.length, question.id).toBeGreaterThan(1);
+      expect(new Set(options).size, question.id).toBe(options.length);
+    }
+  });
+
   it('preserves the stable node ID as a multi-standard assessment task', () => {
     expect(nodes.nodes.find((node) => node.id === assessmentNodeId)).toMatchObject({
       id: assessmentNodeId,
