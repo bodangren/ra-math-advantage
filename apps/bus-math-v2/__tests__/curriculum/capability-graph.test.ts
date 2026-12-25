@@ -6,6 +6,18 @@ import { buildPublishedCurriculumSeedPlan } from '@/lib/curriculum/published-man
 
 const root = path.resolve(process.cwd(), 'curriculum/skill-graph');
 describe('Business Math capability and evidence graph', () => {
+  it('matches the recommendation in Lesson 8.7 to the dashboard evidence', () => {
+    const { nodes } = JSON.parse(fs.readFileSync(path.join(root, 'nodes.json'), 'utf8'));
+    const node = nodes.find((n: { id: string }) => n.id === 'math.bm2.skill.8.7');
+    const lesson = buildPublishedCurriculumSeedPlan().lessons.find((l) => l.slug === node.metadata.lessonSlug)!;
+    const workbook = lesson.activities.find((a) => a.componentKey === 'spreadsheet-evaluator')!;
+    for (const requirement of [/margin/i, /downside/i, /risk/i]) {
+      expect(JSON.stringify(workbook.props.initialData)).toMatch(requirement);
+      expect(node.description).toMatch(requirement);
+    }
+    expect(node.description).not.toMatch(/cash balance/i);
+  });
+
   it('covers published lessons and standards with named capabilities', () => {
     const graph = JSON.parse(fs.readFileSync(path.join(root, 'nodes.json'), 'utf8'));
     expect(graph.nodes.some((node: { id: string }) => node.id === BM2_PILOT_NODE)).toBe(true);

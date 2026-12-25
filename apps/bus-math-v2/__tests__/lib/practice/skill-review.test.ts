@@ -104,6 +104,53 @@ describe("Business Math skill review", () => {
       for (const q of checks) expect(q.explanation, q.prompt).toContain(q.choices[q.correctIndex]);
     }
   });
+  it("checks commission, hourly wages and salary in each three-paycheck sequence", () => {
+    const pay = [1, 2, 3].map((v) => buildSkillReview("math.bm2.skill.4.2", v));
+    expect(pay.map((q) => q.choices[q.correctIndex])).toEqual(["$4474.80", "$1391.60", "$1081.87"]);
+    expect(pay[0].prompt).toContain("commission");
+    expect(pay[1].prompt).toContain("$69.58 per hour");
+    expect(pay[1].prompt).toContain("20 hours");
+    expect(pay[2].prompt).toContain("$25964.88");
+    expect(pay[2].prompt).toContain("24 equal payments");
+  });
+
+  it("includes overtime and the bonus in the deduction and net pay", () => {
+    const pay = [1, 2, 3].map((v) => buildSkillReview("math.bm2.skill.4.3", v));
+    // Gross pay is $1210, $1254 and $1286. Deduct 10% for the last two cases.
+    expect(pay.map((q) => q.choices[q.correctIndex])).toEqual(["$1210", "$125.40", "$1157.40"]);
+    expect(pay[1].prompt).toContain("10%");
+    expect(pay[1].prompt).toContain("deduction");
+    expect(pay[2].prompt).toContain("net pay");
+    expect(pay[1].choices).toContain("$121.20");
+  });
+
+  it("distinguishes labor hours from machine hours when assigning overhead", () => {
+    const machine = buildSkillReview("math.bm2.skill.6.4", 1);
+    // $9035 + 102 × $12 + 82 × $8. Using labor hours twice adds $160.
+    expect(machine.prompt).toContain("82 machine hours");
+    expect(machine.prompt).toContain("per machine hour");
+    expect(machine.choices[machine.correctIndex]).toBe("$10915");
+    expect(machine.choices).toContain("$11075");
+    const labor = buildSkillReview("math.bm2.skill.6.4", 2);
+    expect(labor.prompt).toContain("per labor hour");
+    expect(labor.choices[labor.correctIndex]).toBe("$9765");
+    expect(labor.choices).toContain("$9605");
+  });
+
+  it("never gives credit for deducting interest in place of principal", () => {
+    for (const v of [0, 1, 2, 3, 99, 1_000_000]) {
+      const q = buildSkillReview("math.bm2.skill.7.7", v);
+      const [start, borrowed, principal, interest] = Array.from(
+        q.prompt.matchAll(/\$(\d+)/g),
+        (match) => Number(match[1]),
+      );
+      expect(interest).toBeGreaterThan(0);
+      expect(interest).not.toBe(principal);
+      expect(q.choices[q.correctIndex]).toBe("$" + (start + borrowed - principal));
+      expect(q.choices).toContain("$" + (start + borrowed - interest));
+    }
+  });
+
   it("asks students to separate financing receipts from sales without giving the answer", () => {
     for (const variant of [0, 1, 2, 3]) {
       const q = buildSkillReview("math.bm2.skill.7.1", variant);

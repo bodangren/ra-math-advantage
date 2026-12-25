@@ -1919,7 +1919,7 @@
       "kind": "skill",
       "title": "Explain a recommendation with a tested dashboard",
       "domain": "business-math",
-      "description": "Compare operating and net margins. Cite the downside result and the linked cash balance to support a decision.",
+      "description": "Compare operating and net margins. Use downside net income and one risk to explain whether the business should expand.",
       "sourceRefs": [
         "apps/bus-math-v2/lib/curriculum/reviewed-instruction.json",
         "apps/bus-math-v2/lib/curriculum/published-manifest.ts",

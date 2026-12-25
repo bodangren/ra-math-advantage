@@ -312,6 +312,29 @@ export function buildSkillReview(nodeId: string, variant: number) {
         `Subtract employee deductions. Calculate ${a} − ${b}`,
       );
     case "4.2": {
+      if (variant % 3 === 2) {
+        const hours = 20 + Math.floor(sample / 10000);
+        const cents = 1500 + (sample % 10000);
+        const hourly = (cents / 100).toFixed(2);
+        return calculate(
+          `A worker earns $${hourly} per hour for ${hours} hours this month. All hours use the regular rate. What is gross pay?`,
+          hours * cents,
+          [cents, (hours - 1) * cents, 2 * hours * cents],
+          `Multiply hours by the hourly rate. Calculate ${hours} × $${hourly}`,
+          "cents",
+        );
+      }
+      if (thirdCase) {
+        const cents = 100000 + sample;
+        const annual = ((24 * cents) / 100).toFixed(2);
+        return calculate(
+          `An employee receives an annual salary of $${annual} in 24 equal payments. What is the gross pay for one payment?`,
+          cents,
+          [2 * cents, Math.round((24 * cents) / 26), 24 * cents],
+          `Divide the annual salary by the number of payments. Calculate $${annual} ÷ 24`,
+          "cents",
+        );
+      }
       const rate = 4 + offset;
       return calculate(
         `A worker earns ${rate}% commission on sales of $${20 * value}. What is the commission to the nearest cent?`,
@@ -326,11 +349,24 @@ export function buildSkillReview(nodeId: string, variant: number) {
       const rate = 20 + 2 * (sample % 31);
       const bonus = 25 + Math.floor(sample / 310);
       const pay = (40 + 1.5 * hours) * rate + bonus;
+      const prompt = `A worker earns $${rate} per hour for 40 hours. Each extra hour pays 1.5 times that rate. The employee works ${40 + hours} hours and earns a $${bonus} bonus.`;
+      const work = `Calculate 40 × ${rate} + ${hours} × ${1.5 * rate} + ${bonus}`;
+      if (variant % 3 === 2 || thirdCase) {
+        // Gross pay is in whole dollars. A 10% deduction takes 10 cents per dollar.
+        const cents = thirdCase ? 90 : 10;
+        return calculate(
+          `${prompt} The only deduction is 10% of gross pay, including the bonus. What is the ${thirdCase ? "net pay" : "deduction"}?`,
+          pay * cents,
+          [(pay - bonus) * cents, 40 * rate * cents, pay * (100 - cents)],
+          `${work} = $${pay}. ${thirdCase ? "Keep 90% after the deduction." : "Deduct 10% of gross pay."} Calculate $${pay} × ${cents}%`,
+          "cents",
+        );
+      }
       return calculate(
-        `A worker earns $${rate} per hour for 40 hours. Each extra hour pays 1.5 times that rate. The employee works ${40 + hours} hours and earns a $${bonus} bonus. What is gross pay?`,
+        `${prompt} What is gross pay?`,
         pay,
         [(40 + hours) * rate + bonus, 40 * rate + bonus, (40 + hours) * rate * 1.5 + bonus],
-        `Apply the higher rate only to extra hours. Calculate 40 × ${rate} + ${hours} × ${1.5 * rate} + ${bonus}`,
+        `Apply the higher rate only to extra hours. ${work}`,
       );
     }
     case "4.4": {
@@ -439,13 +475,19 @@ export function buildSkillReview(nodeId: string, variant: number) {
         [4 * b, 6 * b, 0],
         `Sales revenue stays the same. The older units cost $2 less each. Calculate ${b} × (6 − 4)`,
       );
-    case "6.4":
+    case "6.4": {
+      const machineHours = b - 20;
+      const useMachine = variant % 2 === 1;
+      const basis = useMachine ? "machine" : "labor";
+      const hours = useMachine ? machineHours : b;
+      const direct = a + 12 * b;
       return calculate(
-        `Materials cost $${a}. The job uses ${b} labor hours. Labor costs $12 per hour. Overhead is $8 per labor hour. What is total job cost?`,
-        a + 20 * b,
-        [a + 12 * b, a + 8 * b, a + 4 * b],
-        `Apply labor and overhead to the same hours. Calculate ${a} + ${b} × (12 + 8)`,
+        `Materials cost $${a}. The job uses ${b} labor hours and ${machineHours} machine hours. Labor costs $12 per hour. Overhead is $8 per ${basis} hour. What is total job cost?`,
+        direct + 8 * hours,
+        [direct, a + 8 * hours, direct + 8 * (useMachine ? b : machineHours)],
+        `Apply overhead to ${basis} hours. Calculate ${a} + ${b} × 12 + ${hours} × 8`,
       );
+    }
     case "6.5": {
       const rate = 15 + 5 * offset;
       const sales = (thirdCase ? 100 + rate : 100) * value;
@@ -521,13 +563,15 @@ export function buildSkillReview(nodeId: string, variant: number) {
         [12 * value, 3 * value, 6 * value],
         `Divide the annual rate by 12. Apply 1% for one month. Calculate ${100 * value} × 0.01`,
       );
-    case "7.7":
+    case "7.7": {
+      const interest = b - 10 * offset;
       return calculate(
-        `Debt starts at $${a}. New borrowing is $${2 * b}. The business pays $${b} of principal and $${b} of interest. What is closing debt?`,
+        `Debt starts at $${a}. New borrowing is $${2 * b}. The business pays $${b} of principal and $${interest} of interest. What is closing debt?`,
         a + b,
-        [a, a + 2 * b, a - b],
+        [a + b - interest, a + 2 * b, a + 2 * b - interest],
         `Only principal payments reduce the loan balance. Calculate ${a} + ${2 * b} − ${b}`,
       );
+    }
 
     case "8.1":
       return calculate(
