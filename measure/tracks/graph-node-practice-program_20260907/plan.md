@@ -325,7 +325,14 @@ This is in-scope implementation. Use the existing graph repair plans as detailed
     - [x] HST-1. Confirm the selected student and display the password once in `ed7ace075`. Check current class access in IM1 `efc299b0c`, IM2 `d1c211ece`, IM3 `dc8dda5ad` and AP Precalculus `fca663809`. In each local app, the previous password failed. The new password opened the dashboard in a fresh session. These checks do not establish session revocation or a required change at first sign-in.
     - [x] HST-9 in `68be07988`. Open Settings from Lessons. Check that the navigation clears the header at 375 pixels.
     - [x] Check all four local builds with synthetic accounts in Chrome. The IM3 suite passed 8,672 tests and skipped five. The package suite passed 3,958 tests on rerun after one timeout. The final publication and study checks passed 12 tests. Formatting, lint, type checks, package builds and the project doctor passed. Keep the school release checks open.
-    - [ ] Resolve the remaining 87 confusing behaviors. Start with HSL-21, HSP-2, HSP-4, HSP-5, HSH-12 and HSH-5. Verify the final time and title for HSH-3. Check Settings separately for HST-30.
+    - [~] HSL-21. Correct IM1 and IM2 lesson math in the sources. Check the published examples in local classes. Keep existing assignment and attempt IDs when correcting earlier editions. Preserve teacher edits.
+    - [~] HSP-2. Wait for an explicit answer check. Verify failed saves and when students can see the answer.
+    - [~] HSP-4 and HSP-5. Check plotted points and intercepts against the equation. Verify grading, keyboard input and phone interaction.
+    - [~] HSH-12, HSH-35, HSH-11, HSH-13 and HSH-10. Check phone navigation and contrast in all four courses. Link each dashboard by role. Close open menus and remove missing IM1 destinations.
+    - [~] HST-30. Check the IM3 Settings page margins and the return link for each role.
+    - [~] HSH-5. Show the next review, assignment or topic on the AP dashboard. Move practice to the correct lesson. Preserve access checks and saved attempts.
+    - [~] HSH-3 and HSH-14. Check the last answer near the time limit. Remove internal codes from both sides of study cards.
+    - [ ] Resolve the remaining confusing behaviors.
     - [ ] Resolve the 17 presentation issues. Check keyboard access, dark mode and tablet layouts before release.
   - [x] Check [prerequisite decisions](./hs-curricular-coherence-review.md#prerequisite-decisions-on-23-december). Reject raw placement links in `e12134fe7`. Check class results on both skills in `5fa3ad65e`. Clarify AP practice in `7d06072e0` and teacher review in `aac46f052`.
   - [x] Reconcile [AP prerequisites](./hs-curricular-coherence-review.md#prerequisite-decisions-on-23-december) in `501b9af9b`. Correct the backend type check in `e94d925e4`. Verify separate teacher questions in `fb8f16c4d` and student checks in `3db0eff77`. Test both available and missing activities in a local class.
