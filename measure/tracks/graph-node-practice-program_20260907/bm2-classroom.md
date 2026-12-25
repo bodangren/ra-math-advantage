@@ -145,3 +145,17 @@ All 3,291 Business Math tests passed in 431 files. The shared package suite pass
 The focused run passed 111 tests and covered 584 of 665 lines in the measured files.
 The root format, lint, type, build and Measure Doctor checks passed with locked dependencies.
 The local Business Math production build passed. No live model requests or production changes occurred.
+
+## Empty workbook checks
+
+Commit `cf8b32e84` checks each graded workbook against the assigned starter.
+The student must enter a value in an editable cell. Zero counts as a value.
+Locked balances, unchanged examples and spaces do not count.
+Students can save incomplete drafts. The server checks entries before recording an attempt or requesting a grade.
+The workbook shows the current review status without a second completion message.
+
+The tests checked all 87 graded starters and their completed examples.
+All 27 synthetic grading cases still qualify for the comparison. They cover 234 criteria.
+The focused regression run passed 179 tests in seven files.
+The initial coverage check passed 34 tests and covered 221 of 259 lines across three files.
+The policy for partially completed work still needs a teacher decision.
