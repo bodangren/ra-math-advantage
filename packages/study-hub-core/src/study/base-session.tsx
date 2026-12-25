@@ -148,14 +148,12 @@ export function BaseReviewSession<T extends StudyTerm>({
             data-testid="term-prompt"
           >
             <p className="text-lg font-semibold text-foreground">{currentTerm.term}</p>
-            <p className="text-xs text-muted-foreground mt-2 font-mono">{currentTerm.slug}</p>
             <p className="text-sm text-muted-foreground mt-6">Click to reveal definition</p>
           </button>
         ) : (
           <div className="space-y-6">
             <div className="rounded-xl border-2 border-primary/40 bg-card p-8 text-center">
               <p className="text-lg font-semibold text-foreground mb-2">{currentTerm.term}</p>
-              <p className="text-sm text-muted-foreground font-mono mb-2">{currentTerm.slug}</p>
               <p className="text-foreground mt-4">{currentTerm.definition}</p>
             </div>
 

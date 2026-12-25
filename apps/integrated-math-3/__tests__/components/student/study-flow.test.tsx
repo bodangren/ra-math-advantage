@@ -105,7 +105,12 @@ it("saves a speed round before timeout", async () => {
   fireEvent.click(screen.getByText(term.definition));
   await waitFor(() => expect(screen.getByText("Progress saved")).toBeVisible(), { timeout: 2500 });
   expect(send).toHaveBeenCalledTimes(1);
-  expect(JSON.parse(send.mock.calls[0][1].body)).toMatchObject({
+  const payload = JSON.parse(send.mock.calls[0][1].body);
+  expect(payload.results.durationSeconds).toBeGreaterThan(0);
+  expect(
+    screen.getByText(`You saw 1 question in ${payload.results.durationSeconds}s`),
+  ).toBeVisible();
+  expect(payload).toMatchObject({
     activityType: "speed_round",
     results: { itemsSeen: 1, itemsCorrect: 1 },
   });

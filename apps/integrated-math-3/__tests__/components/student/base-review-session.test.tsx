@@ -51,23 +51,23 @@ describe("BaseReviewSession", () => {
 
   it("renders prompt state with first term", () => {
     render(<BaseReviewSession {...defaultProps} />);
-    expect(screen.getByText("quadratic-function")).toBeInTheDocument();
-    expect(screen.queryByText("A function of the form")).not.toBeInTheDocument();
+    expect(screen.getByText(TEST_TERM.term)).toBeVisible();
+    expect(screen.queryByText(TEST_TERM.slug)).not.toBeInTheDocument();
+    expect(screen.queryByText(TEST_TERM.definition)).not.toBeInTheDocument();
   });
 
   it("flips card to reveal definition on click", () => {
     render(<BaseReviewSession {...defaultProps} />);
-    const termLabel = screen.getByText("quadratic-function");
-    fireEvent.click(termLabel);
-    expect(
-      screen.getByText("A function of the form f(x) = ax² + bx + c where a ≠ 0."),
-    ).toBeInTheDocument();
+    fireEvent.click(screen.getByText(TEST_TERM.term));
+    expect(screen.getByText(TEST_TERM.term)).toBeVisible();
+    expect(screen.getByText(TEST_TERM.definition)).toBeVisible();
+    expect(screen.queryByText(TEST_TERM.slug)).not.toBeInTheDocument();
   });
 
   it("shows rating buttons after flip", () => {
     render(<BaseReviewSession {...defaultProps} />);
     expect(screen.queryByRole("button", { name: /Again/i })).not.toBeInTheDocument();
-    fireEvent.click(screen.getByText("quadratic-function"));
+    fireEvent.click(screen.getByText(TEST_TERM.term));
     expect(screen.getByRole("button", { name: /Again/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Hard/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Good/i })).toBeInTheDocument();
@@ -76,16 +76,16 @@ describe("BaseReviewSession", () => {
 
   it("advances to next card after rating", () => {
     render(<BaseReviewSession {...defaultProps} />);
-    fireEvent.click(screen.getByText("quadratic-function"));
+    fireEvent.click(screen.getByText(TEST_TERM.term));
     fireEvent.click(screen.getByRole("button", { name: /Good/i }));
-    expect(screen.getByText("parabola")).toBeInTheDocument();
+    expect(screen.getByText("Parabola")).toBeVisible();
   });
 
   it("shows completion screen when all terms reviewed", () => {
     render(<BaseReviewSession {...defaultProps} />);
-    fireEvent.click(screen.getByText("quadratic-function"));
+    fireEvent.click(screen.getByText(TEST_TERM.term));
     fireEvent.click(screen.getByRole("button", { name: /Good/i }));
-    fireEvent.click(screen.getByText("parabola"));
+    fireEvent.click(screen.getByText("Parabola"));
     fireEvent.click(screen.getByRole("button", { name: /Good/i }));
     expect(screen.getByText("Review Complete")).toBeInTheDocument();
     expect(mockOnComplete).toHaveBeenCalledWith(
@@ -100,16 +100,16 @@ describe("BaseReviewSession", () => {
   it("calls renderHeader with current index and total", () => {
     render(<BaseReviewSession {...defaultProps} />);
     expect(mockRenderHeader).toHaveBeenCalledWith(1, 2);
-    fireEvent.click(screen.getByText("quadratic-function"));
+    fireEvent.click(screen.getByText(TEST_TERM.term));
     fireEvent.click(screen.getByRole("button", { name: /Good/i }));
     expect(mockRenderHeader).toHaveBeenCalledWith(2, 2);
   });
 
   it("tracks correct/incorrect counts based on rating", () => {
     render(<BaseReviewSession {...defaultProps} />);
-    fireEvent.click(screen.getByText("quadratic-function"));
+    fireEvent.click(screen.getByText(TEST_TERM.term));
     fireEvent.click(screen.getByRole("button", { name: /Again/i }));
-    fireEvent.click(screen.getByText("parabola"));
+    fireEvent.click(screen.getByText("Parabola"));
     fireEvent.click(screen.getByRole("button", { name: /Easy/i }));
     expect(mockOnComplete).toHaveBeenCalledWith(
       expect.objectContaining({

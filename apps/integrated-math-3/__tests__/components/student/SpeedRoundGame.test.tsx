@@ -234,6 +234,28 @@ describe("SpeedRoundGame", () => {
     });
   });
 
+  it("keeps the final answer and elapsed time when the timer would expire during feedback", () => {
+    render(<SpeedRoundGame terms={[mockTerms[0]]} onComplete={mockOnComplete} />);
+
+    act(() => {
+      vi.advanceTimersByTime(89_500);
+    });
+    fireEvent.click(screen.getByRole("button", { name: mockTerms[0].definition }));
+    act(() => {
+      vi.advanceTimersByTime(1_000);
+    });
+
+    expect(screen.getByRole("heading", { name: "All questions answered" })).toBeVisible();
+    expect(screen.getByText(/in 89s/)).toBeVisible();
+    expect(mockOnComplete).toHaveBeenCalledTimes(1);
+    expect(mockOnComplete).toHaveBeenCalledWith({
+      itemsSeen: 1,
+      itemsCorrect: 1,
+      itemsIncorrect: 0,
+      durationSeconds: 89,
+    });
+  });
+
   it("ends game when timer reaches 0", async () => {
     render(<SpeedRoundGame terms={mockTerms} onComplete={mockOnComplete} />);
 

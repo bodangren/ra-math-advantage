@@ -66,13 +66,13 @@ export function SpeedRoundGame({ terms, onComplete }: SpeedRoundGameProps) {
   const [itemsSeen, setItemsSeen] = useState(0);
   const [itemsCorrect, setItemsCorrect] = useState(0);
   const [itemsIncorrect, setItemsIncorrect] = useState(0);
-  const [isComplete, setIsComplete] = useState(false);
   const [feedback, setFeedback] = useState<"correct" | "wrong" | null>(null);
   const [startTime] = useState(() => Date.now());
+  const [durationSeconds, setDurationSeconds] = useState<number | null>(null);
+  const isComplete = durationSeconds !== null;
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
 
   const feedbackTimerRef = useRef<NodeJS.Timeout | null>(null);
-  const [endTime, setEndTime] = useState(0);
   const reported = useRef(false);
 
   useEffect(() => {
@@ -91,35 +91,37 @@ export function SpeedRoundGame({ terms, onComplete }: SpeedRoundGameProps) {
     return generateQuestions(gameTerms, gameTerms.length);
   }, [gameTerms]);
 
+  const finish = useCallback(() => {
+    setDurationSeconds(Math.max(1, Math.floor((Date.now() - startTime) / 1000)));
+  }, [startTime]);
+
   useEffect(() => {
     if (isComplete) return;
 
+    let remaining = GAME_DURATION;
     const timer = setInterval(() => {
-      setTimeLeft((prev) => {
-        if (prev <= 1) {
-          setEndTime(Date.now());
-          setIsComplete(true);
-          return 0;
-        }
-        return prev - 1;
-      });
+      remaining -= 1;
+      setTimeLeft(remaining);
+      if (remaining === 0) {
+        clearInterval(timer);
+        finish();
+      }
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [isComplete]);
+  }, [isComplete, finish]);
 
   useEffect(() => {
     if (!isComplete || reported.current) return;
     reported.current = true;
 
-    const durationSeconds = Math.floor((endTime - startTime) / 1000);
     onComplete({
       itemsSeen,
       itemsCorrect,
       itemsIncorrect,
       durationSeconds,
     });
-  }, [isComplete, itemsSeen, itemsCorrect, itemsIncorrect, startTime, endTime, onComplete]);
+  }, [isComplete, itemsSeen, itemsCorrect, itemsIncorrect, durationSeconds, onComplete]);
 
   const handleAnswer = useCallback(
     (selectedDef: string) => {
@@ -142,15 +144,13 @@ export function SpeedRoundGame({ terms, onComplete }: SpeedRoundGameProps) {
       } else {
         setItemsIncorrect((prev) => prev + 1);
         setStreak(0);
-        setLives((prev) => {
-          const newLives = prev - 1;
-          if (newLives <= 0) {
-            setEndTime(Date.now());
-            setIsComplete(true);
-          }
-          return newLives;
-        });
+        setLives(lives - 1);
         setFeedback("wrong");
+      }
+
+      if (currentIndex + 1 === questions.length || (!isCorrect && lives === 1)) {
+        finish();
+        return;
       }
 
       if (feedbackTimerRef.current) {
@@ -159,15 +159,10 @@ export function SpeedRoundGame({ terms, onComplete }: SpeedRoundGameProps) {
       feedbackTimerRef.current = setTimeout(() => {
         setFeedback(null);
         setSelectedAnswer(null);
-        if (currentIndex + 1 === questions.length) {
-          setEndTime(Date.now());
-          setIsComplete(true);
-        } else {
-          setCurrentIndex((prev) => prev + 1);
-        }
+        setCurrentIndex((prev) => prev + 1);
       }, 800);
     },
-    [feedback, isComplete, currentIndex, questions],
+    [feedback, isComplete, currentIndex, questions, lives, finish],
   );
 
   if (questions.length === 0) {
@@ -179,12 +174,10 @@ export function SpeedRoundGame({ terms, onComplete }: SpeedRoundGameProps) {
   }
 
   if (isComplete) {
-    const durationSeconds = Math.floor((endTime - startTime) / 1000);
-
     return (
       <div className="max-w-2xl mx-auto py-12 px-4 text-center space-y-6">
         <h2 className="text-3xl font-display font-bold text-foreground">
-          {lives <= 0 ? "Game Over!" : timeLeft === 0 ? "Time's Up!" : "Round complete"}
+          {lives <= 0 ? "Game Over!" : timeLeft === 0 ? "Time's Up!" : "All questions answered"}
         </h2>
         <div className="text-5xl">{lives <= 0 ? "💔" : "⏱️"}</div>
         <div className="space-y-2">
@@ -193,7 +186,7 @@ export function SpeedRoundGame({ terms, onComplete }: SpeedRoundGameProps) {
             correct
           </p>
           <p className="text-sm text-muted-foreground">
-            You saw {itemsSeen} questions in {durationSeconds}s
+            You saw {itemsSeen} question{itemsSeen === 1 ? "" : "s"} in {durationSeconds}s
           </p>
           <p className="text-sm text-muted-foreground">
             Best streak: <span className="font-semibold text-foreground">{bestStreak}</span>
