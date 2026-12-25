@@ -786,6 +786,8 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
   - [x] Commits `143ffd42e` and `8fd770063`. Keep keyboard focus in the workbook during revisions and grade corrections. Verify a retake and both saved formulas in Chrome.
   - [x] Commit `64ca052c5`. Show the current capstone defense separately from the grade. Check corrections and retakes in [the local class](./bm2-classroom.md#capstone-defense-in-the-gradebook-on-23-december-2026).
   - [x] Commit `35fd49d69`. Check the instruction field and the AP rate examples. Allow the preview components to load before checking the first example. All 62 preview and schema tests passed.
+  - [x] Commit `77ed6d76f`. Check skill review items for Lessons 4.2, 4.3, 6.4 and 7.7. Preserve saved records and verify each calculation. Align the Lesson 8.7 description with the worksheet evidence.
+  - [x] Commit `591b1ce41`. Check required guided balance sheets, equivalent answers and the class defense rehearsal. Cover BMP-1, BMP-12 and BMP-2 from the [interface plan](../bm2-ui-ux-remediation_20261223/plan.md).
 - [~] Task BM-G. Commit `f2d5386f5` checks 27 synthetic cases. Compare live grades with teacher decisions after secure setup and spending approval.
   - [x] Commits `4f701b2e1` and `c9f071302`. Verify the teacher score comparison, usage report, stop conditions, corrections and retry delay with simulated responses.
 - [~] Task BM-H. A local update and rollback preserved prior work. Complete the release, curriculum approval and classroom checks.

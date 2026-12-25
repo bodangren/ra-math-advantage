@@ -100,3 +100,48 @@ The gradebook shows the workbook score separately. It omits the teacher's commen
 Both Chrome tests passed on a local copy of the demo database with manual grading. The teacher recorded **Try again** and saved the grade. Changing the outcome to **Meets expectations** kept the grade. The student submitted a revision. The gradebook showed a pending review and **Not recorded**. The student could still read the earlier feedback on the first attempt.
 
 All 3,258 Business Math tests and 3,952 shared package tests passed in the isolated copy. The separate test with simulated grading proposals also passed both Chrome checks. The focused run passed 208 tests in 19 files. It covered 621 of 717 lines in the four measured files. The 25-student rehearsal stopped before the defense checks. The earlier 2,176 submissions tested workbook grading. They do not verify defense tracking for a full class.
+
+## Guided sheets, review questions and class defense on 26 December 2026
+
+### Student work
+
+Use version 4 of Lessons 1.4, 1.7 and 1.11 for the next publication rehearsal.
+Keep earlier versions for students with saved work.
+In Lessons 1.4 and 1.7, select **Save draft** to keep an incomplete balance sheet.
+Select **Check my work** to check the account codes and formulas.
+The server verifies the locked ledger. It changes inputs to check formula links.
+Students can correct the listed cells and repeat the check.
+The guided check does not award skill mastery or replace the teacher decision on independent work.
+In Lesson 1.7, discuss the explanation in B21. The check requires an entry. It does not judge that explanation.
+
+Lesson 1.11 uses choices for ten classification and vocabulary prompts.
+The numerical checker accepts amounts such as `$1,750` and rejects malformed grouping.
+A local check covered 155 numerical responses and 53 choices across 116 quizzes.
+
+The seed rehearsal used the previous course at commit `41cfd53a7` and the current seed handler with an in-memory database.
+Only the three listed lesson versions changed. Two successive updates kept all 217 earlier activity configurations, 460 progress records and 215 synthetic submissions.
+Restoring the earlier snapshot returned the lesson version count from 92 to 89.
+Repeat this check with the deployment database copy before publication.
+
+### Skill review
+
+The payroll questions now distinguish commission, gross pay, deductions and net pay.
+The job cost questions distinguish machine hours from labor hours.
+The loan questions use different amounts for principal and interest.
+The Lesson 8.7 graph description now matches the dashboard. The student uses margins, downside net income and one risk to explain the decision.
+The updated offline teacher sheet contains 168 examples for 56 skills. Ten examples changed.
+Obtain teacher approval for the questions, evidence mappings and five prerequisite links before enabling skill practice.
+
+### Capstone class rehearsal
+
+The local test used the published capstone, server handlers, an in-memory database and a simulated browser.
+It submitted two attempts for each of 25 synthetic students. Each queue showed 20 students on the first page and five on the second.
+It checked duplicate submissions, mixed outcomes, 13 defense corrections, retakes and late corrections to the first attempt.
+The gradebook showed the expected scores and defense labels in 175 row checks across seven stages.
+Each student retained both attempts, formulas and feedback. The class view omitted private comments.
+This check did not cover live storage, simultaneous browser sessions, assistive devices or the school network.
+
+All 3,291 Business Math tests passed in 431 files. The shared package suite passed.
+The focused run passed 111 tests and covered 584 of 665 lines in the measured files.
+The root format, lint, type, build and Measure Doctor checks passed with locked dependencies.
+The local Business Math production build passed. No live model requests or production changes occurred.
