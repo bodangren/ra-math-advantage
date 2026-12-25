@@ -11,7 +11,10 @@ import {
   validateSpreadsheetData,
   validateSubmission,
 } from "@/lib/activities/spreadsheet-validation";
-import { buildSpreadsheetEvaluatorSubmission } from "@/lib/activities/spreadsheet-practice";
+import {
+  buildSpreadsheetEvaluatorSubmission,
+  workbookEntryError,
+} from "@/lib/activities/spreadsheet-practice";
 import { generateAiFeedback } from "@/lib/ai/spreadsheet-feedback";
 
 import { proposeWorkbookGrade } from "@/lib/ai/workbook-grade";
@@ -206,6 +209,8 @@ export async function POST(
           { error: "Use the assigned workbook and locked values." },
           { status: 400 },
         );
+      const entryError = workbookEntryError(normalized, initialData);
+      if (entryError) return NextResponse.json({ error: entryError }, { status: 422 });
       payload.spreadsheetData = normalized;
     }
     const sanitizationResult = sheets

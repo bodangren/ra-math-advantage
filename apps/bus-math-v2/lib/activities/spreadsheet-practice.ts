@@ -12,6 +12,20 @@ import type { SpreadsheetData } from "@/components/activities/spreadsheet/Spread
 
 export type SpreadsheetPracticeMode = "assessment" | "guided_practice" | "independent_practice";
 
+/** Compare against the assigned cells. Supplied balances and examples do not count as student work. */
+export function workbookEntryError(data: SpreadsheetData, starter: SpreadsheetData | undefined) {
+  const entered = starter?.some((row, r) =>
+    row.some((cell, c) => {
+      if (!cell || cell.readOnly) return false;
+      const value = String(data[r]?.[c]?.value ?? "").trim();
+      return value !== "" && value !== String(cell.value ?? "").trim();
+    }),
+  );
+  return entered
+    ? null
+    : "Enter your work in an editable cell before you submit. You can save an empty draft.";
+}
+
 export interface SpreadsheetEvaluatorEnvelopeInput {
   activityId: string;
   templateId: string;

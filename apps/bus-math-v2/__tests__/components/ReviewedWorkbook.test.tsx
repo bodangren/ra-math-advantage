@@ -57,11 +57,23 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("Student workbook", () => {
+  it("keeps an empty workbook as a draft without sending it for grading", async () => {
+    request.mockResolvedValueOnce(reply({}, 404)).mockResolvedValueOnce(reply({ success: true }));
+    await open();
+    fireEvent.change(get("B1"), { target: { value: "   " } });
+    submit();
+    expect(await screen.findByRole("alert")).toHaveTextContent(/enter your work/i);
+    expect(request).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole("button", { name: "Save draft" }));
+    expect(await screen.findByText("Draft saved")).toBeVisible();
+    expect(request.mock.calls[1][0]).toMatch(/\/draft$/);
+  });
   it("keeps the workbook editable when no teacher can review it", async () => {
     request
       .mockResolvedValueOnce(reply({}, 404))
       .mockResolvedValueOnce(reply({ error: "Ask your teacher to add you to the class." }, 422));
     await open();
+    fireEvent.change(get("B1"), { target: { value: "0" } });
     submit();
     expect(await screen.findByText(/Ask your teacher/)).toBeVisible();
     expect(get("B1")).not.toHaveAttribute("readonly");

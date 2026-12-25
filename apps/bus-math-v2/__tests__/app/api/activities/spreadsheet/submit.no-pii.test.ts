@@ -201,6 +201,36 @@ describe("reviewed workbook", () => {
     expect(await (await send()).json()).toEqual({ success: true, isComplete: false, ...result });
     expect(mockStructuredProvider).toHaveBeenCalledTimes(1);
   });
+  it.each(["", "   ", "  example  "])(
+    "rejects an unchanged or empty entry %j before persistence or grading",
+    async (value) => {
+      const config = await mockFetchInternalQuery();
+      config.props.initialData[0][1].value = "example";
+      const response = await POST(
+        buildPostRequest({
+          attemptNumber: 0,
+          spreadsheetData: [[{ value: 4, readOnly: false }, { value }]],
+        }),
+        { params: Promise.resolve({ activityId: "a" }) },
+      );
+      expect(response.status).toBe(422);
+      expect(await response.json()).toEqual({ error: expect.stringMatching(/enter your work/i) });
+      expect(mockFetchInternalMutation).not.toHaveBeenCalled();
+      expect(mockStructuredProvider).not.toHaveBeenCalled();
+    },
+  );
+  it("accepts a zero as student evidence", async () => {
+    const response = await POST(
+      buildPostRequest({ attemptNumber: 0, spreadsheetData: [[{ value: 4 }, { value: 0 }]] }),
+      { params: Promise.resolve({ activityId: "a" }) },
+    );
+    expect(response.status).toBe(200);
+    expect(mockFetchInternalMutation).toHaveBeenCalledWith(
+      "internal.activities.submitSpreadsheet",
+      expect.anything(),
+    );
+  });
+
   it("rejects changes to assigned balances", async () => {
     const response = await POST(
       buildPostRequest({ attemptNumber: 0, spreadsheetData: [[{ value: 5 }, { value: "=A1" }]] }),

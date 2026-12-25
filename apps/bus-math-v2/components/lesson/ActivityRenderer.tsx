@@ -308,6 +308,10 @@ export function ActivityRenderer({
   }
 
   const activityComponent = getActivityComponent(activity.componentKey);
+  // The workbook displays the status of the selected attempt, including a pending review.
+  const reviewedWorkbook =
+    activity.componentKey === "spreadsheet-evaluator" &&
+    (activity.props as { teacherReview?: boolean }).teacherReview === true;
   const isAccountingEquationEvent = activity.componentKey === ACCOUNTING_EQUATION_EVENT_KEY;
 
   if (!activityComponent) {
@@ -399,7 +403,7 @@ export function ActivityRenderer({
             </AlertDescription>
           </Alert>
         )}
-        {completionResult && (
+        {completionResult && !reviewedWorkbook && (
           <Alert className="border-green-200 bg-green-50">
             <AlertTitle className="text-green-800">Activity completed!</AlertTitle>
             <AlertDescription className="text-green-700">

@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { buildPublishedCurriculumManifest } from "@/lib/curriculum/published-manifest";
 import { spreadsheetActivityPropsSchemas } from "@/lib/schemas/activities-spreadsheet";
+import { workbookEntryError } from "@/lib/activities/spreadsheet-practice";
 import { a1ToCoordinates, validateSubmission } from "@/lib/activities/spreadsheet-validation";
 
 const { lessons } = buildPublishedCurriculumManifest();
@@ -57,6 +58,7 @@ describe("Published Business Math workbooks", () => {
       expect(required).toHaveLength(1);
       const evidence = new Set(config.rubric!.flatMap((rule) => rule.cells));
       const data = structuredClone(config.initialData!);
+      expect(workbookEntryError(data, config.initialData)).toMatch(/enter your work/i);
       for (const cell of evidence) {
         const { row, col } = a1ToCoordinates(cell);
         expect(data[row]?.[col], cell).toBeDefined();
@@ -67,6 +69,7 @@ describe("Published Business Math workbooks", () => {
         expect(data[row][col].readOnly, target.cell).toBe(false);
         data[row][col].value = target.expectedFormula ?? target.expectedValue;
       }
+      expect(workbookEntryError(data, config.initialData)).toBeNull();
       if (lesson.unitNumber === 1)
         expect(
           validateSubmission(data, config.targetCells, config.sheets).feedback.filter(

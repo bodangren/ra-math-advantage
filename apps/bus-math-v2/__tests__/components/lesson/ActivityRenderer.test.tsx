@@ -641,6 +641,29 @@ describe("ActivityRenderer", () => {
       expect(mockCompletePhase).not.toHaveBeenCalled();
     });
   });
+  it("keeps the teacher review status separate from phase completion after reload", async () => {
+    mockGetActivityComponent.mockReturnValue(() => <p>Waiting for teacher review</p>);
+    mockFetch.mockResolvedValueOnce(
+      Response.json(
+        buildActivity({
+          componentKey: "spreadsheet-evaluator",
+          props: { teacherReview: true },
+        }),
+      ),
+    );
+    render(
+      <ActivityRenderer
+        activityId="workbook"
+        lessonId="lesson"
+        phaseNumber={4}
+        initialStatus="completed"
+      />,
+    );
+    expect(await screen.findByText("Waiting for teacher review")).toBeVisible();
+    expect(screen.queryByText(/activity (already )?completed/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/next phase unlocked/i)).not.toBeInTheDocument();
+  });
+
   it("lets the spreadsheet endpoint own submission and completes only after its callback", async () => {
     mockGetActivityComponent.mockReturnValue(MockActivityComponent);
     mockFetch.mockResolvedValueOnce({

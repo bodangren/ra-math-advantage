@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { Button } from "@/components/ui/button";
+import { workbookEntryError } from "@/lib/activities/spreadsheet-practice";
 import { validateSpreadsheetData } from "@/lib/activities/spreadsheet-validation";
 import type { SpreadsheetEvaluatorActivity } from "./SpreadsheetEvaluator";
 import type { SpreadsheetData } from "./SpreadsheetHelpers";
@@ -143,6 +144,11 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck }: Props) {
       )
     ) {
       setError("Choose a category for every highlighted account.");
+      return;
+    }
+    const entryError = onCheck ? null : workbookEntryError(data, initialData);
+    if (entryError) {
+      setError(entryError);
       return;
     }
     const check = validateSpreadsheetData(data, sheets);
