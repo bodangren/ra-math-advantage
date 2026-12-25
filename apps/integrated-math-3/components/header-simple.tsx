@@ -1,10 +1,8 @@
 "use client";
 
-import { HeaderSimple as SharedHeaderSimple } from "@math-platform/app-shell/layout";
-import { UserMenu } from "@/components/user-menu";
+import { CourseHeader } from "@math-platform/app-shell/layout";
 
 const navItems = [
-  { href: "/", label: "Home" },
   { href: "/preface", label: "Preface" },
   { href: "/curriculum", label: "Curriculum" },
 ];
@@ -16,7 +14,7 @@ const navItems = [
  */
 export function HeaderSimple() {
   return (
-    <SharedHeaderSimple
+    <CourseHeader
       navItems={navItems}
       brandFull="Integrated Math 3"
       brandShort="IM3"
@@ -24,7 +22,7 @@ export function HeaderSimple() {
       brandSubtitle="Interactive Textbook"
       accentColor="oklch(0.62 0.18 264)"
       bgClassName="bg-slate-dark [&_a_span.font-mono-num]:text-white/75"
-      userMenu={<UserMenu />}
+      studentLink={{ href: "/student/study", label: "Study" }}
     />
   );
 }

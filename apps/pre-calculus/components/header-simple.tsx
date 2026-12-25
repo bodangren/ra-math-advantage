@@ -1,23 +1,20 @@
 "use client";
 
-import { HeaderSimple as HeaderSimpleBase } from "@math-platform/app-shell/layout";
-import { UserMenu } from "@math-platform/app-shell/components";
+import { CourseHeader } from "@math-platform/app-shell/layout";
 
-const navItems = [
-  { href: "/", label: "Home" },
-  { href: "/curriculum", label: "Curriculum" },
-];
+const navItems = [{ href: "/curriculum", label: "Curriculum" }];
 
 export function HeaderSimple() {
   return (
-    <HeaderSimpleBase
+    <CourseHeader
       navItems={navItems}
       brandFull="AP Precalculus"
       brandShort="APPC"
       brandIcon="∫"
       brandSubtitle="Interactive Course"
       accentColor="oklch(0.55 0.20 275)"
-      userMenu={<UserMenu />}
+      bgClassName="bg-panel"
+      studentLink={{ href: "/student/lessons", label: "Lessons" }}
     />
   );
 }

@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("@math-platform/app-shell/layout", () => ({
-  HeaderSimple: ({ brandIcon }: { brandIcon: string }) => (
+  CourseHeader: ({ brandIcon }: { brandIcon: string }) => (
     <span data-testid="header-icon">{brandIcon}</span>
   ),
   Footer: ({ brandIcon }: { brandIcon: string }) => (

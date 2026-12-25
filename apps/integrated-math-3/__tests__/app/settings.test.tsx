@@ -44,3 +44,17 @@ describe("SettingsPage", () => {
     expect(screen.getByText(/change password/i)).toBeInTheDocument();
   });
 });
+
+it.each([
+  ["student", "/student/dashboard"],
+  ["teacher", "/teacher/dashboard"],
+  ["admin", "/teacher/dashboard"],
+  ["parent", "/parent"],
+] as const)("returns the %s to their own dashboard with phone margins", async (role, path) => {
+  const { requireServerSessionClaims } = await import("@/lib/auth/server");
+  vi.mocked(requireServerSessionClaims).mockResolvedValueOnce({ ...mockClaims, role });
+  const { default: SettingsPage } = await import("@/app/settings/page");
+  const { container } = render(await SettingsPage());
+  expect(screen.getByRole("link", { name: /back to dashboard/i })).toHaveAttribute("href", path);
+  expect(container.firstElementChild).toHaveClass("px-4", "sm:px-6");
+});

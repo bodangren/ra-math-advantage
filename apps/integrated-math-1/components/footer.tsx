@@ -3,17 +3,11 @@ import { Footer as FooterBase } from "@math-platform/app-shell/layout";
 const sections = [
   {
     title: "Quick Links",
-    links: [
-      { href: "/preface", label: "Preface" },
-      { href: "/curriculum", label: "Curriculum" },
-    ],
+    links: [{ href: "/curriculum", label: "Curriculum" }],
   },
   {
     title: "Teacher Resources",
-    links: [
-      { href: "/teacher/dashboard", label: "Teacher Dashboard" },
-      { href: "/teacher/gradebook", label: "Gradebook" },
-    ],
+    links: [{ href: "/teacher/dashboard", label: "Teacher Dashboard" }],
   },
 ];
 

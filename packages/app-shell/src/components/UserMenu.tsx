@@ -8,7 +8,7 @@ interface UserMenuProps {
   /** Path to redirect after logout */
   logoutRedirectTo?: string;
   /** Path for the settings link */
-  settingsHref?: string;
+  settingsHref?: string | null;
   /** Dashboard path shown when user is logged in */
   dashboardHref?: string;
 }
@@ -68,12 +68,17 @@ export function UserMenu({
   return (
     <div className="relative inline-block">
       <details className="group">
-        <summary className="list-none flex items-center cursor-pointer">
+        <summary
+          aria-label={dashboardHrefProp ? "Account menu" : undefined}
+          className="list-none flex items-center cursor-pointer"
+        >
           <div className="h-8 w-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs font-medium">
             {initials}
           </div>
         </summary>
-        <div className="absolute right-0 mt-1 w-56 rounded-md border bg-popover p-1 shadow-md z-50">
+        <div
+          className={`absolute right-0 mt-1 w-56 rounded-md border bg-popover p-1 shadow-md z-50 ${dashboardHrefProp ? "text-popover-foreground" : ""}`}
+        >
           <div className="px-2 py-1.5">
             <p className="text-sm font-medium">{displayName}</p>
             <p className="text-xs text-muted-foreground">{email}</p>
@@ -86,13 +91,17 @@ export function UserMenu({
             Dashboard
           </Link>
           <div className="h-px bg-border my-1" />
-          <Link
-            href={settingsHref}
-            className="flex items-center rounded-sm px-2 py-1.5 text-sm hover:bg-accent"
-          >
-            Settings
-          </Link>
-          <div className="h-px bg-border my-1" />
+          {settingsHref && (
+            <>
+              <Link
+                href={settingsHref}
+                className="flex items-center rounded-sm px-2 py-1.5 text-sm hover:bg-accent"
+              >
+                Settings
+              </Link>
+              <div className="h-px bg-border my-1" />
+            </>
+          )}
           <button
             onClick={handleLogout}
             data-testid="logout-button"
