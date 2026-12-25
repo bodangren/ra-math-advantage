@@ -74,14 +74,14 @@ export const LESSONS = [
                 "### Key Concept: Mean, Median, and Mode\n\n" +
                 "* **Mean** — Add all values and divide by the number of values.\n" +
                 "\n" +
-                "  \\bar{x} = \\frac{\\sum x_i}{n}\n" +
+                "$$\n\\bar{x} = \\frac{\\sum x_i}{n}\n$$\n" +
                 "\n" +
                 "* **Median** — Arrange values in order from least to greatest. If there is an odd number of values, the median is the middle one. If there is an even number, the median is the mean of the two middle values.\n" +
                 "* **Mode** — Identify the value that appears most often. A data set can have one mode, more than one mode, or no mode.\n\n" +
                 "### Key Concept: Percentile Rank\n\n" +
                 "Count only the values strictly below the selected value. Include all values, even ties, in the total.\n\n" +
                 "\n" +
-                "\\text{Percentile Rank} = \\frac{\\text{number of values less than the selected value}}{\\text{total number of values}} \\times 100\n" +
+                "$$\n\\text{Percentile Rank} = \\frac{\\text{number of values less than the selected value}}{\\text{total number of values}} \\times 100\n$$\n" +
                 "\n",
             },
           },
@@ -106,16 +106,16 @@ export const LESSONS = [
                 "Add all values and divide by the count.\n\n" +
                 "Representative data set:\n" +
                 "\n" +
-                "\\{17,\\; 11,\\; 8,\\; 15,\\; 28,\\; 20,\\; 10,\\; 16\\}\n" +
+                "$$\n\\{17,\\; 11,\\; 8,\\; 15,\\; 28,\\; 20,\\; 10,\\; 16\\}\n$$\n" +
                 "\n" +
                 "Mean:\n" +
                 "\n" +
-                "\\bar{x} = \\frac{8 + 10 + 11 + 15 + 16 + 17 + 20 + 28}{8} = \\frac{125}{8} = 15.625\n" +
+                "$$\n\\bar{x} = \\frac{8 + 10 + 11 + 15 + 16 + 17 + 20 + 28}{8} = \\frac{125}{8} = 15.625\n$$\n" +
                 "\n" +
                 "### Step 3: Find the Median\n\n" +
                 "With 8 ordered values, the median is the average of the 4th and 5th values:\n" +
                 "\n" +
-                "\\text{Median} = \\frac{15 + 16}{2} = 15.5\n" +
+                "$$\n\\text{Median} = \\frac{15 + 16}{2} = 15.5\n$$\n" +
                 "\n" +
                 "### Step 4: Identify the Mode\n\n" +
                 "Look for the most frequently occurring value. In this data set, every value appears once, so there is no mode.\n\n" +
@@ -141,7 +141,7 @@ export const LESSONS = [
                 "Determine how many scores in the distribution are strictly less than the value of interest.\n\n" +
                 "### Step 2: Apply the Percentile Rank Formula\n\n" +
                 "\n" +
-                "\\text{Percentile Rank} = \\frac{\\text{number of values below}}{\\text{total number of values}} \\times 100\n" +
+                "$$\n\\text{Percentile Rank} = \\frac{\\text{number of values below}}{\\text{total number of values}} \\times 100\n$$\n" +
                 "\n" +
                 "Suppose 12 bands compete. Nine score below 80, two score 80 and one scores above 80. The percentile rank of 80 is 9 ÷ 12 × 100 = 75. Neither tied score counts in the numerator.",
             },
@@ -289,7 +289,7 @@ export const LESSONS = [
                 "### Step 3: Place Dots Above Each Value\n\n" +
                 "For each occurrence of a value, place one dot above that value on the number line. Stack dots vertically when a value appears more than once.\n\n" +
                 "\n" +
-                "\\text{value} \\rightarrow \\text{dot count} = \\text{frequency}\n" +
+                "$$\n\\text{value} \\rightarrow \\text{dot count} = \\text{frequency}\n$$\n" +
                 "\n",
             },
           },
@@ -314,7 +314,7 @@ export const LESSONS = [
                 "### Step 3: Plot Each Value\n\n" +
                 "Place a dot above the corresponding value on the number line for each data point. Stacked dots show repeated values.\n\n" +
                 "\n" +
-                "21,\\ 22,\\ 23,\\ 24,\\ 25,\\ 27,\\ 28,\\ 35,\\ 37,\\ 38,\\ 41,\\ 42,\\ 43,\\ 45,\\ 50\n" +
+                "$$\n21,\\ 22,\\ 23,\\ 24,\\ 25,\\ 27,\\ 28,\\ 35,\\ 37,\\ 38,\\ 41,\\ 42,\\ 43,\\ 45,\\ 50\n$$\n" +
                 "\n",
             },
           },
@@ -339,7 +339,7 @@ export const LESSONS = [
                 "### Step 3: Draw the Bars\n\n" +
                 "Draw a bar for each category. Bars should have equal width and be separated by gaps. The height of each bar matches its frequency.\n\n" +
                 "\n" +
-                "\\text{bar height} = \\text{frequency of category}\n" +
+                "$$\n\\text{bar height} = \\text{frequency of category}\n$$\n" +
                 "\n",
             },
           },
@@ -367,7 +367,7 @@ export const LESSONS = [
                 "### Step 3: Construct the Graph\n\n" +
                 "Draw the axes, label them, scale appropriately, and create bars to represent the data.\n\n" +
                 "\n" +
-                "\\text{discrete} \\rightarrow \\text{bar graph} \\qquad \\text{continuous} \\rightarrow \\text{histogram}\n" +
+                "$$\n\\text{discrete} \\rightarrow \\text{bar graph} \\qquad \\text{continuous} \\rightarrow \\text{histogram}\n$$\n" +
                 "\n",
             },
           },
@@ -588,17 +588,17 @@ export const LESSONS = [
                 "### Step 1: Calculate the Mean\n\n" +
                 "Sum all data values and divide by the number of values.\n\n" +
                 "\n" +
-                "\\text{mean} = \\frac{1 + 8 + 2 + 2 + 5 + 6 + 4}{7}\n" +
+                "$$\n\\text{mean} = \\frac{1 + 8 + 2 + 2 + 5 + 6 + 4}{7}\n$$\n" +
                 "\n" +
                 "### Step 2: Find the Median\n\n" +
                 "Arrange the data in order and identify the middle value.\n\n" +
                 "\n" +
-                "1,\\ 2,\\ 2,\\ 4,\\ 5,\\ 6,\\ 8 \\quad \\Rightarrow \\quad \\text{median} = 4\n" +
+                "$$\n1,\\ 2,\\ 2,\\ 4,\\ 5,\\ 6,\\ 8 \\quad \\Rightarrow \\quad \\text{median} = 4\n$$\n" +
                 "\n" +
                 "### Step 3: Identify the Mode\n\n" +
                 "Find the value that occurs most frequently.\n\n" +
                 "\n" +
-                "\\text{mode} = 2\n" +
+                "$$\n\\text{mode} = 2\n$$\n" +
                 "\n" +
                 "### Step 4: Select the Appropriate Measure\n\n" +
                 "Compare the three measures. If they are similar, any may be appropriate. If outliers are present, the median is usually the better choice.",
@@ -729,7 +729,7 @@ export const LESSONS = [
                 "### Key Concept: Range and Five-Number Summary\n\n" +
                 "* The **range** is found by subtracting the minimum value from the maximum value:\n" +
                 "\n" +
-                "  \\text{Range} = \\text{max} - \\text{min}\n" +
+                "$$\n\\text{Range} = \\text{max} - \\text{min}\n$$\n" +
                 "\n" +
                 "* The **five-number summary** divides the data into four parts using the minimum, first quartile, median, third quartile, and maximum.\n" +
                 "* A **box plot** displays the five-number summary visually, with a box from [ Q_1 ] to [ Q_3 ] and whiskers extending to the minimum and maximum.\n\n" +
@@ -765,11 +765,11 @@ export const LESSONS = [
                 "### Step 2: Calculate the Range\n\n" +
                 "Subtract the minimum from the maximum:\n" +
                 "\n" +
-                "\\text{Range} = \\text{max} - \\text{min}\n" +
+                "$$\n\\text{Range} = \\text{max} - \\text{min}\n$$\n" +
                 "\n" +
                 "For example, given the data set [ 12, 27, 43, 52, 43, 18, 45, 53, 26 ], the maximum is [ 53 ] and the minimum is [ 12 ], so:\n" +
                 "\n" +
-                "\\text{Range} = 53 - 12 = 41\n" +
+                "$$\n\\text{Range} = 53 - 12 = 41\n$$\n" +
                 "\n" +
                 "Problems also include data sets with decimal values and a real-world context involving daily exercise minutes.",
             },
@@ -799,7 +799,7 @@ export const LESSONS = [
                 "* **[ Q_3 ]:** the median of the upper half of the data\n\n" +
                 "The smartphone prices are 311, 309, 312, 314, 399 and 312. The lower half is 309, 311, 312. The upper half is 312, 314, 399. Each half contains one of the two middle prices. Both middle prices equal 312, so the median is 312.\n" +
                 "\n" +
-                "\\text{Min} = 309, \\quad Q_1 = 311, \\quad \\text{Median} = 312, \\quad Q_3 = 314, \\quad \\text{Max} = 399\n" +
+                "$$\n\\text{Min} = 309, \\quad Q_1 = 311, \\quad \\text{Median} = 312, \\quad Q_3 = 314, \\quad \\text{Max} = 399\n$$\n" +
                 "\n" +
                 "### Step 3: Draw the Box Plot\n\n" +
                 "Mark the five-number summary on a number line. Draw a box from [ Q_1 ] to [ Q_3 ] with a line at the median, and extend whiskers to the minimum and maximum.",
@@ -852,19 +852,19 @@ export const LESSONS = [
                 "### Step 1: Find the Mean\n\n" +
                 "Add all data values and divide by the number of values:\n" +
                 "\n" +
-                "\\bar{x} = \\frac{\\sum x_i}{n}\n" +
+                "$$\n\\bar{x} = \\frac{\\sum x_i}{n}\n$$\n" +
                 "\n" +
                 "### Step 2: Find the Squared Deviations\n\n" +
                 "For each data value, subtract the mean and square the result:\n" +
                 "\n" +
-                "(x_i - \\bar{x})^2\n" +
+                "$$\n(x_i - \\bar{x})^2\n$$\n" +
                 "\n" +
                 "### Step 3: Find the Variance and Standard Deviation\n\n" +
                 "Find the mean of the squared deviations (variance), then take the square root:\n" +
                 "\n" +
-                "\\sigma = \\sqrt{\\frac{\\sum (x_i - \\bar{x})^2}{n}}\n" +
+                "$$\n\\sigma = \\sqrt{\\frac{\\sum (x_i - \\bar{x})^2}{n}}\n$$\n" +
                 "\n" +
-                "For example, for the data set [ \\{10, 9, 11, 6, 9\\} ], the mean is [ \\bar{x} = 9 ]. The squared deviations are [ 1, 0, 4, 9, 0 ], the variance is [ \\frac{14}{5} = 2.8 ], and the standard deviation is [ \\sigma = \\sqrt{2.8} \\approx 1.67 ].\n\n" +
+                "For example, for the data set $\\{10, 9, 11, 6, 9\\}$, the mean is $\\bar{x} = 9$. The squared deviations are [ 1, 0, 4, 9, 0 ], the variance is $\\frac{14}{5} = 2.8$, and the standard deviation is $\\sigma = \\sqrt{2.8} \\approx 1.67$.\n\n" +
                 "Problems also include a real-world parking context.",
             },
           },
@@ -1033,8 +1033,8 @@ export const LESSONS = [
                 "### Step 2: Determine the Shape\n\n" +
                 "Examine the histogram to decide whether the distribution is symmetric or skewed. Look for tails, gaps, or clusters.\n\n" +
                 "### Step 3: Choose and Calculate Statistics\n\n" +
-                "* If symmetric, report the mean [ \\bar{x} ] and standard deviation [ \\sigma ]\n" +
-                "* If skewed or containing outliers, report the five-number summary: [ \\text{min}, Q_1, \\text{median}, Q_3, \\text{max} ]\n\n" +
+                "* If symmetric, report the mean $\\bar{x}$ and standard deviation $\\sigma$\n" +
+                "* If skewed or containing outliers, report the five-number summary: $\\text{min}, Q_1, \\text{median}, Q_3, \\text{max}$\n\n" +
                 "Representative data set:\n" +
                 "\n" +
                 "32, 44, 50, 49, 21, 12, 27, 41, 48, 30, 50, 23, 37, 16, 49, 53, 33, 25,\n" +
@@ -1226,13 +1226,13 @@ export const LESSONS = [
                 "### Key Concept: Adding a Constant\n\n" +
                 "* Adding a constant [ c ] to every value shifts all measures of center by [ c ].\n" +
                 "* Measures of spread (range, standard deviation) remain unchanged because the distances between values do not change.\n" +
-                "* If the original mean is [ \\bar{x} ], the new mean is [ \\bar{x} + c ].\n" +
-                "* The new range equals the original range: [ \\text{Range}_{\\text{new}} = \\text{Range}_{\\text{old}} ].\n\n" +
+                "* If the original mean is $\\bar{x}$, the new mean is $\\bar{x} + c$.\n" +
+                "* The new range equals the original range: $\\text{Range}_{\\text{new}} = \\text{Range}_{\\text{old}}$.\n\n" +
                 "### Key Concept: Multiplying by a Constant\n\n" +
                 "* Multiplying every value by a constant [ k ] scales all measures of center and spread by [ |k| ].\n" +
-                "* If the original mean is [ \\bar{x} ], the new mean is [ k \\cdot \\bar{x} ].\n" +
-                "* The new standard deviation is [ |k| \\cdot \\sigma ].\n" +
-                "* The new range is [ |k| \\cdot \\text{Range}_{\\text{old}} ].\n\n" +
+                "* If the original mean is $\\bar{x}$, the new mean is $k \\cdot \\bar{x}$.\n" +
+                "* The new standard deviation is $|k| \\cdot \\sigma$.\n" +
+                "* The new range is $|k| \\cdot \\text{Range}_{\\text{old}}$.\n\n" +
                 "### Key Concept: Choosing Comparison Statistics\n\n" +
                 "* For symmetrical distributions, use the **mean** and **standard deviation** to compare center and spread.\n" +
                 "* For skewed distributions, or when comparing a symmetric and a skewed distribution, use the **five-number summary** (or median and IQR).",
@@ -1280,7 +1280,7 @@ export const LESSONS = [
                 "## Example 2 — Multiply by a Constant and Find Statistics\n\n" +
                 "Given a data set, multiply each value by a constant and compute the mean, median, mode, range, and standard deviation of the transformed data.\n\n" +
                 "### Step 1: Apply the Transformation\n\n" +
-                "Multiply every data value by the given constant. For example, with data [ 11, 7, 3, 13, 16, 8, 3, 11, 17, 3 ] and constant [ \\times 4 ]:\n" +
+                "Multiply every data value by the given constant. For example, with data [ 11, 7, 3, 13, 16, 8, 3, 11, 17, 3 ] and constant $\\times 4$:\n" +
                 "\n" +
                 "44, 28, 12, 52, 64, 32, 12, 44, 68, 12\n" +
                 "\n" +
@@ -1335,7 +1335,7 @@ export const LESSONS = [
                 "* Analyze the effect of eliminating outliers on comparisons.\n" +
                 "* Use the median and IQR to evaluate which of two samples is more representative of a population.\n" +
                 "* Explain reasoning for choosing specific statistical measures based on distribution shape.\n" +
-                "* Analyze combined transformations: if [ k ] is added to every value and then each result is multiplied by [ m ] (where [ m > 0 ]), the new measures of center become [ m(\\bar{x} + k) ] and measures of spread become [ m ] times the original spread.",
+                "* Analyze combined transformations: if [ k ] is added to every value and then each result is multiplied by [ m ] (where [ m > 0 ]), the new measures of center become $m(\\bar{x} + k)$ and measures of spread become [ m ] times the original spread.",
             },
           },
         ],
@@ -1430,7 +1430,7 @@ export const LESSONS = [
                 "### Key Concept: Relative Frequency Table\n\n" +
                 "* Each cell value is divided by the grand total to produce a joint relative frequency.\n" +
                 "* Marginal relative frequencies are row or column totals divided by the grand total.\n" +
-                "* All joint relative frequencies sum to [ 1 ] (or [ 100\\% ]).\n\n" +
+                "* All joint relative frequencies sum to [ 1 ] (or $100\\%$).\n\n" +
                 "### Key Concept: Conditional Relative Frequency Table\n\n" +
                 "* Each joint frequency is divided by the marginal total of a chosen row or column.\n" +
                 "* A table conditioned on rows expresses each cell as a percentage of its row total.\n" +
@@ -1457,27 +1457,27 @@ export const LESSONS = [
                 "Determine the two variables, their categories, and the overall total number of observations.\n\n" +
                 "Representative totals:\n" +
                 "\n" +
-                "\\text{Total snow cones} = 125\n" +
+                "$$\n\\text{Total snow cones} = 125\n$$\n" +
                 "\n" +
-                "\\text{Large} = 40\\% \\text{ of } 125 = 50\n" +
+                "$$\n\\text{Large} = 40\\% \\text{ of } 125 = 50\n$$\n" +
                 "\n" +
-                "\\text{Small} = 125 - 50 = 75\n" +
+                "$$\n\\text{Small} = 125 - 50 = 75\n$$\n" +
                 "\n" +
                 "### Step 2: Use Percentages to Find Category Totals\n\n" +
                 "Apply the given percentages to the grand total to find marginal frequencies for one variable.\n" +
                 "\n" +
-                "\\text{Grape} = 32\\% \\text{ of } 125 = 40\n" +
+                "$$\n\\text{Grape} = 32\\% \\text{ of } 125 = 40\n$$\n" +
                 "\n" +
-                "\\text{Small watermelon} = 12\\% \\text{ of } 125 = 15\n" +
+                "$$\n\\text{Small watermelon} = 12\\% \\text{ of } 125 = 15\n$$\n" +
                 "\n" +
                 "### Step 3: Use Differences and Relationships to Fill Remaining Cells\n\n" +
                 'Use clues such as "15 more than" or "most popular" to find missing joint frequencies, then subtract to find the remaining values.\n' +
                 "\n" +
-                "\\text{Cherry} = \\text{Grape} + 15 = 40 + 15 = 55\n" +
+                "$$\n\\text{Cherry} = \\text{Grape} + 15 = 40 + 15 = 55\n$$\n" +
                 "\n" +
-                "\\text{Watermelon total} = 125 - 40 - 55 = 30\n" +
+                "$$\n\\text{Watermelon total} = 125 - 40 - 55 = 30\n$$\n" +
                 "\n" +
-                "\\text{Large watermelon} = 30 - 15 = 15\n" +
+                "$$\n\\text{Large watermelon} = 30 - 15 = 15\n$$\n" +
                 "\n" +
                 "### Step 4: Verify the Table\n\n" +
                 "Check that all row totals and column totals match the given constraints and that the grand total is correct.",
@@ -1503,7 +1503,7 @@ export const LESSONS = [
                 "### Step 2: Compute Joint Relative Frequencies\n\n" +
                 "Divide each joint frequency by the grand total and express the result as a percentage rounded to the nearest tenth.\n\n" +
                 "\n" +
-                "\\text{Joint relative frequency} = \\frac{\\text{joint frequency}}{\\text{grand total}} \\times 100\n" +
+                "$$\n\\text{Joint relative frequency} = \\frac{\\text{joint frequency}}{\\text{grand total}} \\times 100\n$$\n" +
                 "\n" +
                 "### Step 3: Compute Marginal Relative Frequencies\n\n" +
                 "Divide each row total and column total by the grand total.\n\n" +
@@ -1530,26 +1530,26 @@ export const LESSONS = [
                 "Place the given counts into a two-way frequency table and compute all marginal totals.\n\n" +
                 "Representative structure:\n" +
                 "\n" +
-                "\\text{Male voters} = 145\n" +
+                "$$\n\\text{Male voters} = 145\n$$\n" +
                 "\n" +
-                "\\text{Female voters} = 139\n" +
+                "$$\n\\text{Female voters} = 139\n$$\n" +
                 "\n" +
-                "\\text{Male for Santiago} = 68\n" +
+                "$$\n\\text{Male for Santiago} = 68\n$$\n" +
                 "\n" +
-                "\\text{Male for Measha} = 145 - 68 = 77\n" +
+                "$$\n\\text{Male for Measha} = 145 - 68 = 77\n$$\n" +
                 "\n" +
-                "\\text{Female for Measha} = 89\n" +
+                "$$\n\\text{Female for Measha} = 89\n$$\n" +
                 "\n" +
-                "\\text{Female for Santiago} = 139 - 89 = 50\n" +
+                "$$\n\\text{Female for Santiago} = 139 - 89 = 50\n$$\n" +
                 "\n" +
                 "### Step 2: Condition on the Column Variable\n\n" +
                 "Divide each joint frequency by its column total to produce conditional relative frequencies based on voter preference.\n\n" +
                 "\n" +
-                "\\text{Conditional relative frequency} = \\frac{\\text{joint frequency}}{\\text{column total}}\n" +
+                "$$\n\\text{Conditional relative frequency} = \\frac{\\text{joint frequency}}{\\text{column total}}\n$$\n" +
                 "\n" +
                 "For example, the conditional relative frequency of male voters given a vote for Santiago is:\n" +
                 "\n" +
-                "\\frac{68}{68 + 50} = \\frac{68}{118}\n" +
+                "$$\n\\frac{68}{68 + 50} = \\frac{68}{118}\n$$\n" +
                 "\n" +
                 "### Step 3: Interpret the Conditional Probabilities\n\n" +
                 "Explain what each conditional relative frequency represents. For instance, a value in the Santiago column shows what fraction of all Santiago voters are male or female.\n\n" +

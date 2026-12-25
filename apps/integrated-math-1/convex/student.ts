@@ -4,10 +4,21 @@ import { checkpointReview, lessonPractice, practiceQuestion } from "../lib/lesso
 import { internalQuery, internalMutation, type QueryCtx } from "./_generated/server";
 import { v, ConvexError, type Infer } from "convex/values";
 import { activeProfile } from "./auth";
-import { lessons as firstModule } from "./seed/seed_module_1_lessons";
-import { LESSONS as ninthModule } from "./seed/seed_module_9_lessons";
-import { lessonsData as tenthModule } from "./seed/seed_module_10_lessons";
-import { lessonsData as twelfthModule } from "./seed/seed_module_12_lessons";
+import { lessons as module1 } from "./seed/seed_module_1_lessons";
+import { lessonsData as module2 } from "./seed/seed_module_2_lessons";
+import { lessonsData as module3 } from "./seed/seed_module_3_lessons";
+import { LESSONS as module4 } from "./seed/seed_module_4_lessons";
+import { lessons as module5 } from "./seed/seed_module_5_lessons";
+import { lessons as module6 } from "./seed/seed_module_6_lessons";
+import { lessonsData as module7 } from "./seed/seed_module_7_lessons";
+import { lessonsData as module8 } from "./seed/seed_module_8_lessons";
+import { LESSONS as module9 } from "./seed/seed_module_9_lessons";
+import { lessonsData as module10 } from "./seed/seed_module_10_lessons";
+import { lessonsData as module11 } from "./seed/seed_module_11_lessons";
+import { lessonsData as module12 } from "./seed/seed_module_12_lessons";
+import { lessonsData as module13 } from "./seed/seed_module_13_lessons";
+import { lessons as module14, getPhaseData } from "./seed/seed_module_14_lessons";
+import previousMath from "./seed/previous-math-text.json";
 import previousText from "./seed/previous-lesson-text.json";
 import inventory from "./seed/standards_inventory.json";
 
@@ -73,16 +84,37 @@ export async function publishedLesson(ctx: QueryCtx, slug: string) {
   return { lesson: lessons[0], published };
 }
 
-// Only replace an exact, unedited first-edition section from 46e580cf2.
-// Leave the saved text and the IDs used by assignments and attempts intact.
-const correctedLessons = [...firstModule, ...ninthModule, ...tenthModule, ...twelfthModule];
+// Only replace unedited sections of the first edition. Both earlier texts
+// can occur in the same class. Keep stored text, assignment IDs and scores.
+const correctedLessons = [
+  ...module1,
+  ...module2,
+  ...module3,
+  ...module4.map((lesson) => ({
+    ...lesson,
+    phases: lesson.phases.map((phase, i) => ({ ...phase, phaseNumber: i + 1 })),
+  })),
+  ...module5.map(({ phaseData, ...lesson }) => ({ ...lesson, phases: phaseData })),
+  ...module6,
+  ...module7,
+  ...module8,
+  ...module9,
+  ...module10,
+  ...module11,
+  ...module12,
+  ...module13,
+  ...module14.map((lesson) => ({ ...lesson, phases: getPhaseData(lesson.slug) })),
+];
 async function lessonNotes(ctx: QueryCtx, published: Doc<"lesson_versions">, slug?: string) {
-  const previous: Record<string, string> | undefined =
-    published.version === 1 && slug && Object.hasOwn(previousText, slug)
-      ? previousText[slug as keyof typeof previousText]
-      : undefined;
+  const previous: Record<string, string> | undefined = slug
+    ? previousText[slug as keyof typeof previousText]
+    : undefined;
+  const math: Record<string, string> | undefined = slug
+    ? previousMath[slug as keyof typeof previousMath]
+    : undefined;
   const source =
-    previous &&
+    published.version === 1 &&
+    (previous || math) &&
     correctedLessons.find(
       (l) =>
         l.slug === slug && l.title === published.title && l.description === published.description,
@@ -112,11 +144,10 @@ async function lessonNotes(ctx: QueryCtx, published: Doc<"lesson_versions">, slu
       let markdown: unknown = row.content?.markdown;
       if (
         source &&
-        previous &&
         rows.length === 1 &&
         row.sequenceOrder === 1 &&
         typeof markdown === "string" &&
-        markdown === previous[phase.phaseNumber] &&
+        (markdown === previous?.[phase.phaseNumber] || markdown === math?.[phase.phaseNumber]) &&
         Object.keys(row.content).length === 1 &&
         phase.metadata === undefined
       ) {

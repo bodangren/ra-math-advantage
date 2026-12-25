@@ -2,27 +2,21 @@
 import { expect, it } from "vitest";
 import { database, invoke } from "../helpers/database";
 import { getPublishedLesson, getClassAnswers, submitLessonPractice } from "../../convex/student";
-import { seedModule1Lessons } from "../../convex/seed/seed_module_1_lessons";
-import { seedModule9Lessons } from "../../convex/seed/seed_module_9_lessons";
-import { seedModule10Lessons } from "../../convex/seed/seed_module_10_lessons";
-import { seedModule12Lessons } from "../../convex/seed/seed_module_12_lessons";
+import earlierMath from "../../convex/seed/previous-math-text.json";
 import previous from "../../convex/seed/previous-lesson-text.json";
 import tasks from "../../curriculum/lesson-practice.json";
 
-type Slug = keyof typeof previous;
+type Slug = keyof typeof previous | keyof typeof earlierMath;
 type Lesson = {
   phases: { phaseNumber: number; title: string; sections: string[] }[];
   practice?: { attemptNumber: number; stage: string; prompt: string };
 };
 async function setup() {
   const { db, ctx, tables } = database();
-  for (const seed of [
-    seedModule1Lessons,
-    seedModule9Lessons,
-    seedModule10Lessons,
-    seedModule12Lessons,
-  ])
-    await invoke(seed, ctx, {});
+  for (let number = 1; number <= 14; number++) {
+    const seed = await import(`../../convex/seed/seed_module_${number}_lessons.ts`);
+    await invoke(seed[`seedModule${number}Lessons`], ctx, {});
+  }
   async function user(role: string) {
     const info = { role, organizationId: "school", username: role };
     const profileId = await db.insert("profiles", info);
@@ -40,9 +34,8 @@ async function setup() {
       tables.phase_versions.find((p) => p.lessonVersionId === version._id && p.phaseNumber === n)!;
     const section = (n: number) =>
       tables.phase_sections.find((s) => s.phaseVersionId === phase(n)._id)!;
-    function restore() {
-      for (const [n, markdown] of Object.entries(previous[slug]))
-        section(Number(n)).content = { markdown };
+    function restore(text: Record<string, string> = previous[slug as keyof typeof previous]) {
+      for (const [n, markdown] of Object.entries(text)) section(Number(n)).content = { markdown };
     }
     return { lesson, version, phase, section, restore };
   }
@@ -51,7 +44,7 @@ async function setup() {
 it("shows the corrected first edition to both roles without writing to the saved sections", async () => {
   const t = await setup();
   let total = 0;
-  for (const slug of Object.keys(previous) as Slug[]) {
+  for (const slug of Object.keys(previous) as (keyof typeof previous)[]) {
     const fresh = await t.read(slug);
     const r = t.rows(slug);
     r.restore();
@@ -143,4 +136,37 @@ it("continues an assigned correction with its original attempt, class and questi
   expect(page.practice).toEqual(saved);
   expect(await review()).toEqual(original);
   expect(t.tables.activity_submissions).toEqual(before);
+});
+
+it("displays current math for 394 exact earlier sections without updating stored work", async () => {
+  const t = await setup();
+  let count = 0;
+  for (const slug of Object.keys(earlierMath) as (keyof typeof earlierMath)[]) {
+    const fresh = await t.read(slug);
+    const rows = t.rows(slug);
+    const old = earlierMath[slug];
+    rows.restore(old);
+    const shown = await t.read(slug);
+    for (const [n, markdown] of Object.entries(old)) {
+      const current = fresh.phases.find((p) => p.phaseNumber === Number(n))!;
+      expect(current.sections[0], slug).not.toEqual(markdown);
+      expect(
+        shown.phases.find((p) => p.phaseNumber === Number(n)),
+        slug,
+      ).toEqual(current);
+      expect(rows.section(Number(n)).content).toEqual({ markdown });
+      count++;
+    }
+  }
+  expect(count).toBe(394);
+});
+it("leaves customized math sections alone even when the rest of the edition matches", async () => {
+  const t = await setup();
+  const name = "module-2-lesson-1";
+  const r = t.rows(name);
+  const [phase, old] = Object.entries(earlierMath[name])[0];
+  const markdown = old + " Teacher example.";
+  r.section(Number(phase)).content = { markdown };
+  const shown = await t.read(name);
+  expect(shown.phases.find((p) => p.phaseNumber === Number(phase))?.sections).toEqual([markdown]);
 });
