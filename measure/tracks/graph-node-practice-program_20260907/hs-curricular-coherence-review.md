@@ -1,6 +1,6 @@
 # Review report for the continuous math knowledge graph
 
-Audit on 15 December 2026 · Updated on 23 December 2026 · Graph Node Practice Program · Tasks 3.3, 3.4 and 3.6
+Audit on 15 December 2026 · Updated on 26 December 2026 · Graph Node Practice Program · Tasks 3.3, 3.4 and 3.6
 
 ## Summary
 
@@ -2242,6 +2242,22 @@ We checked all 69 draft links that start in the same course as their target. The
 **Verification.** Candidate `f645646` adds one draft placement for the square-root step in IM2 Lesson 12.5. It leaves the 125 prerequisites and 197 skill support links unchanged. The crosswalk and report agree on all 1,155 placements and 1,227 distinct skill, objective and scope combinations. The report counts a repeated combination once. IM3 retains 15 component limits. All 48 graph tests and the structure check passed. Readiness and inferred evidence matched the previous candidate for all 976 skills. The local comparison used empty and full prior evidence and each direct success and failure.
 
 All 794 IM1 tests, 627 IM2 tests and 55 report tests passed. We verified the three changed lessons with signed-in local accounts at phone and desktop widths. The IM1 student completed a correction and returned to the checkpoint. In IM2 the administrator published each test edition. The teacher assigned each lesson. The student reached each checkpoint. The teacher keys stayed separate from the student tasks. The two app builds, type checks, repository checks and Measure Doctor passed in the isolated copy.
+
+### Compare IM3 work with AP errors on 26 December
+
+Use this check when a student misses a step in Advanced Placement (AP) Precalculus. Check whether the student used the same method in Integrated Math 3 (IM3).
+
+1. Check both course accounts against the school records. Assign one [temporary review key](#temporary-review-keys-on-21-december) to the student.
+2. Export the IM3 independent work and the AP skill checks with this key. Include all pages for the student.
+3. In the [high school report](../../../outputs/hs-curriculum-review.html), open **Student progress**. Enter the key.
+4. Open **Review IM3 work** and **Review AP Precalculus practice**. Use the same two dates in both sections. Paste each set of rows in its course section. Run both reviews.
+5. In the AP section, confirm that both accounts belong to the same student. Find **Earlier IM3 work on this skill** under the AP check.
+6. Compare the methods. If both exercises show a missed remainder, open **Check the remainder**. Ask the student to show the final subtraction. Teach that step if necessary. Give a different AP problem without help.
+7. Select **Clear student work** before you change students.
+
+Ten IM3 exercises share seven exact curriculum check identifiers with AP practice. The checks cover polynomial division, logarithm properties, logarithm calculations, sinusoidal models, rational zeros, inverse rules and inverse angles. The tasks can cover different parts of one skill. A total score cannot identify the missed part.
+
+The report uses the last submitted IM3 result through the current cutoff for each exercise. It marks corrections. The result must precede the current AP error. The report omits a comparison if a known gap could affect it. A missing comparison gives no evidence of a weakness or of mastery. The comparison does not change grades, placement, standards decisions or MAP Growth results.
 
 ### Temporary review keys on 21 December
 

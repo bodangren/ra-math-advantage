@@ -89066,7 +89066,10 @@
         const field = event.target;
         if (field.tagName === "SELECT") {
           if (!field.id.endsWith("-result")) $("#" + field.id + "-result").value = "";
-          if (field.value && reviewKeyValid(message)) $("#review-key").readOnly = true;
+          if (field.value) {
+            if (reviewKeyValid(message)) $("#review-key").readOnly = true;
+            else field.value = "";
+          }
         }
       };
       form.onsubmit = (event) => {
@@ -91403,11 +91406,85 @@
       );
     }
 
-    function apPracticePanel() {
+    function compareIm3Practice() {
+      // Exact curriculum check IDs in both apps. Do not join on a standard or title.
+      const shared = new Set([767, 801, 805, 850, 879, 904, 920]);
+      const confirm = $("#compare-accounts");
+      const status = $("#compare-message");
+      const reviews = {};
+      function clear() {
+        for (const item of document.querySelectorAll("[data-im3-context]")) item.remove();
+        status.textContent = "";
+      }
+      confirm.onchange = () => {
+        clear();
+        if (!confirm.checked) return;
+        let count = 0;
+        for (const { id, last, article } of reviews.ap.work) {
+          if (!shared.has(Number(id))) continue;
+          const items = [];
+          for (const attempt of reviews.im3.work) {
+            const { task, ordinal, score, max, at, time, target, checks } = attempt;
+            if (target !== Number(id) || time >= last.time) continue;
+            const remainder =
+              target === 767 &&
+              last.missed.includes("remainder") &&
+              checks?.split(",").includes("remainder");
+            items.push(
+              "<li>IM3 " +
+                task +
+                " · " +
+                at +
+                " · " +
+                (ordinal === "1" ? "First attempt" : "Correction " + (Number(ordinal) - 1)) +
+                " · " +
+                score +
+                "/" +
+                max +
+                (remainder
+                  ? ' · <a target="_blank" rel="noopener noreferrer" href="#im3-step-' +
+                    task +
+                    '.remainder">Check the remainder. The student missed it in both exercises.</a>'
+                  : "") +
+                "</li>",
+            );
+          }
+          if (!items.length) continue;
+          count++;
+          article
+            .querySelector("[data-operation]")
+            .insertAdjacentHTML(
+              "beforebegin",
+              "<section data-im3-context><h5>Earlier IM3 work on this skill</h5><ul>" +
+                items.join("") +
+                "</ul><p>The exercises can test different steps. Check the missed AP step on a new problem. Give no automatic credit.</p></section>",
+            );
+        }
+        status.textContent = count
+          ? "AP checks with earlier IM3 work · " + count
+          : "No current AP error has matching earlier IM3 work. Check for missing attempts or later work.";
+      };
+      return (course, work) => {
+        clear();
+        confirm.checked = false;
+        reviews[course] = work && { work, key: $("#review-key").value };
+        const { ap, im3 } = reviews;
+        const keyed = ap?.key && ap.key === im3?.key;
+        const dates = ["earlier", "current"].every(
+          (field) => $("#im3-" + field).value === $("#transfer-" + field).value,
+        );
+        $("#compare-label").hidden = !keyed || !dates;
+        if (keyed && !dates)
+          status.textContent = "Use the same two cutoff dates for IM3 and AP practice.";
+      };
+    }
+
+    function apPracticePanel(compare) {
       const form = $("#transfer-review form");
       const message = $("#transfer-message");
       const list = $("#transfer-list");
       const clear = () => {
+        compare("ap");
         list.replaceChildren();
         message.textContent = "";
       };
@@ -91493,6 +91570,7 @@
         }
         const results = document.createDocumentFragment();
         const currentChecks = new Map();
+        const misses = [];
         for (const [id, attempts] of bySkill) {
           const sorted = [...attempts.values()].sort((a, b) => a.n - b.n);
           if (sorted.some((item, i) => i && item.time < sorted[i - 1].time)) {
@@ -91564,6 +91642,7 @@
                 '">Return to the target after help</a></p>'
               : "");
           if (!uncertain && last.time >= earlierEnd && last.missed.length) {
+            if (last.n === work.length) misses.push({ id, last, article });
             const titles = new Set(last.missed.map((part) => last.parts[part]));
             for (const title of titles) {
               const { earlierLesson, skill, step } = db.apOperations[title];
@@ -91650,6 +91729,7 @@
           ignored +
           " after the current cutoff.";
         list.append(results);
+        compare("ap", misses);
       };
     }
 
@@ -91888,7 +91968,7 @@
       };
     }
 
-    function im3ReviewPanel(summarize, clearReviewed) {
+    function im3ReviewPanel(summarize, clearReviewed, compare) {
       const panel = document.querySelector("#im3-review");
       const find = (selector) => panel.querySelector(selector);
       const form = find("form");
@@ -91912,6 +91992,7 @@
       find("#im3-prepare").onclick = () => exportDecisions("im3", decisions());
 
       function clearReview() {
+        compare("im3");
         list.replaceChildren();
         message.textContent = "";
         answers.hidden = true;
@@ -91973,11 +92054,13 @@
         const earlierEnd = Date.parse(before) + 86400000;
         const currentEnd = Date.parse(after) + 86400000;
         const inScope = data.attempts.filter((attempt) => attempt.time < currentEnd);
+        const counts = new Map();
         const byCode = new Map();
         const latest = new Map();
         let linkCount = 0;
         for (const attempt of inScope) {
-          if (attempt.time >= earlierEnd) latest.set(attempt.task, attempt);
+          latest.set(attempt.task, attempt);
+          counts.set(attempt.task, (counts.get(attempt.task) ?? 0) + 1);
           for (const [code, scope] of attempt.links) {
             if (!byCode.has(code)) byCode.set(code, [[], []]);
             byCode.get(code)[Number(attempt.time >= earlierEnd)].push({ attempt, scope });
@@ -91991,13 +92074,17 @@
           if (!latest.has(task) || seenLater.has(task)) continue;
           seenLater.add(task);
           if (Number(ordinal) > Number(latest.get(task).ordinal) + 1) {
-            uncertain.push(task);
+            if (latest.get(task).time >= earlierEnd) uncertain.push(task);
             latest.delete(task);
           }
         }
+        compare(
+          "im3",
+          [...latest.values()].filter(({ task, ordinal }) => Number(ordinal) === counts.get(task)),
+        );
         const ignored = data.attempts.length - inScope.length;
         message.textContent =
-          quantity(new Set(inScope.map((entry) => entry.task)).size, "task") +
+          quantity(counts.size, "task") +
           " · " +
           quantity(inScope.length, "attempt") +
           " · " +
@@ -92138,6 +92225,7 @@
         };
         const confirmations = [];
         const sheets = [...latest.values()].flatMap((attempt) => {
+          if (attempt.time < earlierEnd) return [];
           const { target, task, score, max, checks, ordinal } = attempt;
           const label = "IM3 " + esc(task) + " · " + esc(db.skills[target - 1].Skill);
           if (Number(score) >= Number(max)) {
@@ -101759,6 +101847,9 @@
               <button type="reset">Clear AP practice</button>
             </form>
             <p id="transfer-message" role="status"></p>
+            <p>To compare current errors with IM3 work, use the same review key and dates in both reviews. Include all attempts. The report shows the last IM3 result for each matching exercise only if it precedes the AP error.</p>
+            <label hidden id="compare-label"><input type="checkbox" autocomplete="off" id="compare-accounts"> I checked the school records. Both accounts belong to the same student. Show matching IM3 work.</label>
+            <p id="compare-message" role="status"></p>
             <div id="transfer-list"></div>
           </section>
         </details>
@@ -101808,10 +101899,15 @@
         summarySource = "";
       };
       let draftKey;
-      box.oninput = () => {
-        clear();
+      function bindDraft() {
         if (!box.value.trim()) draftKey = undefined;
         else if (validKey(reviewKey.value)) draftKey ??= reviewKey.value;
+      }
+      // Wait for the complete key when the teacher enters the work first.
+      reviewKey.onchange = bindDraft;
+      box.oninput = () => {
+        clear();
+        bindDraft();
       };
       $("#clear").onclick = () => {
         box.value = "";
@@ -101823,11 +101919,16 @@
       seriesReviewPanel();
       checkpointReviewPanel("IM1");
       checkpointReviewPanel("IM2");
-      apPracticePanel();
+      const compare = compareIm3Practice();
+      apPracticePanel(compare);
       apReviewPanel();
-      im3ReviewPanel(summarize, () => {
-        if (summarySource === "reviewed") clear();
-      });
+      im3ReviewPanel(
+        summarize,
+        () => {
+          if (summarySource === "reviewed") clear();
+        },
+        compare,
+      );
       function summarize(text, source) {
         clear();
         const items = new Map(),

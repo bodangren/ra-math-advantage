@@ -3907,6 +3907,56 @@ test("keep a manual draft with its original review key", async (t) => {
   assert.equal(await page.inputValue("#manual-key"), "B");
 });
 
+test("bind a manual draft to the first complete review key entered after the work", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Student progress" }).click();
+  const key = page.locator("#review-key");
+  await page.fill("#standard-results", "F-IF.B.6 D M");
+  await key.pressSequentially("Case_12");
+  await key.press("Tab");
+  await key.fill("case_12");
+  await page.click("#progress");
+  assert.equal(await page.isVisible("#manual-review"), false);
+  assert.match(await page.innerText("#standard-summary"), /review key/i);
+  assert.equal(await page.inputValue("#standard-results"), "F-IF.B.6 D M");
+  await key.fill("Case_12");
+  await page.click("#progress");
+  assert.equal(await page.isVisible("#manual-review"), true);
+  assert.equal(await page.inputValue("#manual-key"), "Case_12");
+});
+
+test("reject task and result selections under an invalid review key", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Student progress" }).click();
+  const key = page.locator("#review-key");
+  await key.fill("invalid key");
+  await page.click("#mp-review summary");
+  await page.fill("#mp-earlier", "2026-12-01");
+  await page.fill("#mp-current", "2026-12-15");
+  const task = page.locator("#MP3-earlier");
+  const result = page.locator("#MP3-earlier-result");
+  await task.selectOption("IM1.12.3");
+  await result.selectOption("help");
+  assert.match(await page.innerText("#mp-message"), /review key/i);
+  assert.equal(await task.inputValue(), "");
+  assert.equal(await result.inputValue(), "");
+  await key.fill("Case_2");
+  await page.click('#mp-review button[type="submit"]');
+  assert.equal(await page.innerText("#mp-list"), "");
+  assert.match(await page.innerText("#mp-message"), /at least one/);
+  await task.selectOption("IM1.12.3");
+  assert.equal(await key.isEditable(), false);
+  await result.selectOption("help");
+  await page.click('#mp-review button[type="submit"]');
+  assert.match(await page.innerText("#mp-list"), /IM1 12.3.*With help/);
+});
+
 test("use one key for dated decisions even when the source rows have no key", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
@@ -6691,4 +6741,123 @@ test("open only the matching cross-course operation and keep the target independ
   await page.goto(url + "#prerequisites-530-445");
   await page.reload();
   assert.equal(await page.locator("#target").count(), 0);
+});
+
+test("compare keyed IM3 work with current AP misses only for the same curriculum check", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 820 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  const db = JSON.parse(await page.textContent("#data"));
+  const bank = JSON.parse(await page.textContent("#im3-checks"));
+  const credit = JSON.parse(readFileSync(new URL(
+    "../../../apps/integrated-math-3/curriculum/skill-graph/im3-independent-practice-credit.json",
+    import.meta.url,
+  ), "utf8"));
+  const { readdirSync } = await import("node:fs");
+  const folder = new URL("../../../apps/pre-calculus/curriculum/skill-checks/", import.meta.url);
+  const nodes = new Map(readdirSync(folder).filter((f) => f.endsWith(".json")).flatMap((f) =>
+    Object.entries(JSON.parse(readFileSync(new URL(f, folder), "utf8")))));
+  const ids = [];
+  const shared = [];
+  const examples = [];
+  for (const [row, task] of Object.entries(db.apPractice)) {
+    const skill = db.skills[row - 1];
+    if (!skill["IM3 Independent examples"]) continue;
+    ids.push(row);
+    for (const name of skill["IM3 Independent examples"].split(" | ")) {
+      const exercise = name.slice(4);
+      const node = credit.assigned[exercise];
+      assert.equal(node, skill["Skill ID"]);
+      if (nodes.has(node)) {
+        assert.equal(nodes.get(node).row, Number(row));
+        shared.push(row);
+      }
+      examples.push(exercise);
+    }
+  }
+  assert.equal(shared.length, 10);
+  const expected = [...new Set(shared)].sort();
+  assert.deepEqual(expected, ["767", "801", "805", "850", "879", "904", "920"]);
+  const im3 = (task, day = "02", attempt = 1, error = "") => {
+    const link = credit.standards[credit.assigned[task]][0];
+    const max = bank[task][0];
+    return ["2026-12-" + day + "T12:00:00.000Z", ...task.split("-"), attempt,
+      max - Number(!!error), max, link.code, link.scope, link.plus ? 1 : 0, ...(error ? [error] : [])].join("\t");
+  };
+  const ap = (row, day = "08", attempt = 1, error = Object.keys(db.apPractice[row].parts)[0]) => {
+    const max = Object.keys(db.apPractice[row].parts).length;
+    return ["APPC", "transfer.v1", "2026-12-" + day + "T12:00:00.000Z", row, attempt,
+      max - Number(!!error), max, error || "-"].join("\t");
+  };
+  const review = async (course, lines, key = "k_1", end = "15") => {
+    const panel = page.locator("#" + course + "-review");
+    if (!(await panel.evaluate((el) => el.open))) await panel.locator("summary").first().click();
+    await page.fill("#" + course + "-earlier", "2026-12-01");
+    await page.fill("#" + course + "-current", "2026-12-" + end);
+    await page.fill("#" + course + "-evidence", lines.map((s) => (key ? "@" + key + "\t" : "") + s).join("\n"));
+    await panel.locator('button[type="submit"]').click();
+    return page.innerText("#" + course + "-message");
+  };
+  const confirm = page.locator("#compare-accounts");
+  const matches = page.locator("[data-im3-context]");
+  const first = im3("2.4-2", "02", 1, "remainder");
+  const miss = ap("767", "08", 1, "remainder");
+  await page.fill("#review-key", "k_1");
+  assert.match(await review("transfer", ids.map((id) => ap(id))), /attempts/);
+  assert.match(await review("im3", examples.map((ex) => im3(ex))), /attempts/);
+  assert.equal(await matches.count(), 0);
+  assert.ok(await confirm.isVisible());
+  await confirm.check();
+  assert.deepEqual(await matches.evaluateAll((items) =>
+    items.map((item) => item.closest("article").dataset.practiceRow).sort()), expected);
+  assert.equal(await matches.locator("li").count(), 10);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await review("im3", [first, first]);
+  assert.equal(await matches.count(), 0);
+  assert.equal(await confirm.isChecked(), false);
+  await review("transfer", [miss]);
+  await confirm.check();
+  assert.match(await matches.innerText(), /2\.4-2.*7\/8/);
+  assert.match(await matches.innerText(), /remainder.*both/i);
+  assert.equal(await matches.locator("a").getAttribute("href"), "#im3-step-2.4-2.remainder");
+  assert.equal(await matches.locator("li").count(), 1);
+  await confirm.uncheck();
+  assert.equal(await matches.count(), 0);
+  await review("im3", [im3("2.4-2", "01"), im3("2.4-2", "16", 2), im3("2.4-2", "17", 3)]);
+  await confirm.check();
+  assert.match(await matches.innerText(), /First attempt.*8\/8/);
+  await review("im3", [first, im3("2.4-2", "05", 2)]);
+  await confirm.check();
+  assert.match(await matches.innerText(), /Correction.*8\/8/);
+  assert.doesNotMatch(await matches.innerText(), /remainder.*both/i);
+  for (const lines of [[first, im3("2.4-2", "16", 3)], [im3("2.4-2", "08")], [im3("2.4-2", "10")],
+    [first, im3("2.4-2", "11", 3)], [im3("2.4-2", "03", 2)]]) {
+    await review("im3", lines);
+    await confirm.check();
+    assert.equal(await matches.count(), 0);
+  }
+  await review("im3", [first]);
+  for (const lines of [[miss, ap("767", "10", 2, "")], [miss, ap("767", "18", 3)],
+    [ap("767", "08", 2)], [ap("767", "01")]]) {
+    await review("transfer", lines);
+    await confirm.check();
+    assert.equal(await matches.count(), 0);
+  }
+  await review("transfer", [miss], "k_1", "14");
+  assert.equal(await confirm.isVisible(), false);
+  assert.match(await review("transfer", [miss], "K_1"), /review key/);
+  assert.equal(await confirm.isVisible(), false);
+  await review("transfer", [miss]);
+  await confirm.check();
+  assert.equal(await matches.count(), 1);
+  await page.click("#im3-clear");
+  assert.equal(await matches.count(), 0);
+  assert.equal(await confirm.isVisible(), false);
+  await page.click("#clear-student");
+  await review("im3", [first], "");
+  await review("transfer", [miss], "");
+  assert.equal(await confirm.isVisible(), false);
+  assert.equal(await matches.count(), 0);
 });
