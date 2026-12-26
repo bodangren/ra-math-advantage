@@ -1897,11 +1897,11 @@
     "specific": {
       "wrong": 4,
       "title": "Split the sum between equal variables",
-      "teacher": "Subtracting z gives x + y = 6 − 2 = 4. Ask how x − y = 0 affects that sum.",
+      "teacher": "Ask whether 4 represents x or x + y. Have the student add x + y = 4 and x − y = 0. Ask the student to show how the y terms cancel.",
       "prompt": "Two numbers a and b satisfy a + b = 34 and a − b = 0. Find a.",
       "answer": 17,
-      "hint": "Use the second equation to replace b with an equal expression.",
-      "explanation": "The difference is zero, so b = a. Then 2a = 34 and a = 17.",
+      "hint": "Add the two equations. Which terms cancel?",
+      "explanation": "Add the equations to get (a + b) + (a − b) = 34 + 0. The b terms cancel. This gives 2a = 34, so a = 17.",
       "source": "Integrated Math 1, Lesson 7.3",
       "skillId": "math.us-hs.skill.solve-one-solution-systems-by-direct-elimination"
     }

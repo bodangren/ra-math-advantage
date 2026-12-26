@@ -263,3 +263,15 @@ it("checks the earlier union skill for double counting and keeps multiplication 
   expect(review.product).toMatchObject({ wrong: 0.12, answer: 0.45 });
   expect(review.product).not.toHaveProperty("skillId");
 });
+
+it("uses direct elimination for the equal variables in Lesson 9.8", () => {
+  const { specific, retry } = reviews["module-9-lesson-8"];
+  expect(specific.source).toBe("Integrated Math 1, Lesson 7.3");
+  expect(specific.skillId).toBe("math.us-hs.skill.solve-one-solution-systems-by-direct-elimination");
+  expect(specific.prompt).toBe("Two numbers a and b satisfy a + b = 34 and a − b = 0. Find a.");
+  expect(specific.hint).toMatch(/add.*equations.*cancel/i);
+  expect(specific.explanation).toContain("(a + b) + (a − b) = 34 + 0");
+  expect(specific.explanation).toContain("2a = 34");
+  expect(specific.teacher).toMatch(/show.*cancel/i);
+  expect(retry.hint).toMatch(/add the two equations/i);
+});

@@ -366,7 +366,9 @@ it("restores only the latest 12.5 checkpoint miss without changing completed wor
     "complete_practice",
   );
   await attempt("18/2", "second");
-  await invoke(submitAnswer, t.ctx, { ...ids, answer: "3", submissionKey: "first" });
+  await expect(
+    invoke(submitAnswer, t.ctx, { ...ids, answer: "3", submissionKey: "first" }),
+  ).rejects.toThrow("replay_conflict");
   expect((await read()).review).toBeUndefined();
   await attempt("6", "third");
   const finish = () => invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.second });
@@ -789,7 +791,7 @@ it("accepts printed minus signs and rejects a stale retry or contradictory compl
   t.tables.activity_submissions[0]._creationTime = 1;
   expect((await t.submit("18 / 2", "correct")).score).toBe(1);
   t.tables.activity_submissions[1]._creationTime = 2;
-  expect((await t.submit("−1 / 2")).review).toBeUndefined();
+  await expect(t.submit("−1 / 2")).rejects.toThrow("replay_conflict");
   const data = t.tables.activity_submissions[1].submissionData as {
     parts: { isCorrect: boolean }[];
   };
@@ -825,8 +827,35 @@ it("restores the last verified miss when later scores disagree with the saved an
   await t.submit("9", "correct");
   history[3]._creationTime = 4;
   expect(await review()).toBeUndefined();
-  expect((await t.submit("3")).review).toBeUndefined();
+  await expect(t.submit("3")).rejects.toThrow("replay_conflict");
   expect(history).toHaveLength(4);
+});
+
+it("rejects a delayed success after a newer checkpoint error and preserves the correct review", async () => {
+  const t = await checkpoint("module-9-lesson-8");
+  const correct = await t.submit("2", "first");
+  expect(correct.score).toBe(1);
+  expect(await t.submit("2", "first")).toEqual(correct);
+  const miss = await t.submit("4", "newer");
+  expect(miss.review?.prompt).toBeTruthy();
+  const history = t.tables.activity_submissions;
+  history[0]._creationTime = history[1]._creationTime = 1;
+  await expect(t.submit("2", "first")).rejects.toThrow("replay_conflict");
+  expect(await t.submit("4", "newer")).toEqual(miss);
+  expect((await t.read()).phases[1].sections[0]).toMatchObject({
+    saved: { response: "4", correct: false },
+    review: miss.review,
+  });
+  expect((await t.rows())[0]).toMatchObject({ score: 0 });
+  const finish = () => invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.second });
+  await expect(finish()).rejects.toThrow("complete_practice");
+  expect(history).toHaveLength(2);
+  const fixed = await t.submit("2", "corrected");
+  expect(fixed.score).toBe(1);
+  await expect(t.submit("4", "newer")).rejects.toThrow("replay_conflict");
+  expect(await t.submit("2", "corrected")).toEqual(fixed);
+  await expect(finish()).resolves.toBeNull();
+  expect(history.map((r) => r.score)).toEqual([1, 0, 1]);
 });
 
 it("uses attempt order when the verified scores share a creation time", async () => {
@@ -842,7 +871,7 @@ it("uses attempt order when the verified scores share a creation time", async ()
   await t.submit("2/12", "third");
   history[2]._creationTime = 1;
   expect((await t.read()).phases[1].sections[0].review).toBeUndefined();
-  expect((await t.submit("1/3")).review).toBeUndefined();
+  await expect(t.submit("1/3")).rejects.toThrow("replay_conflict");
   await expect(finish()).resolves.toBeNull();
 });
 
@@ -912,7 +941,7 @@ it("does not restore a stale miss when later valid work may lie beyond the revie
     history[i + 2].gradedAt = undefined;
   }
   expect((await t.read()).phases[1].sections[0].review).toBeUndefined();
-  expect((await t.submit("1/3")).review).toBeUndefined();
+  await expect(t.submit("1/3")).rejects.toThrow("replay_conflict");
   const miss = await t.submit("1/4", "new");
   history[12]._creationTime = 13;
   expect((await t.read()).phases[1].sections[0].review).toEqual(miss.review);
@@ -1471,4 +1500,60 @@ it("replays previously accepted decimal checkpoint and review answers without ch
   await expect(t.submit(oldAnswer, "new")).rejects.toThrow("invalid_answer");
   await invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.second });
   expect(t.tables.activity_submissions.map((r) => r.score)).toEqual([0, 1]);
+});
+
+it("keeps Lesson 9.8 elimination help with the missed checkpoint after reload and correction", async () => {
+  const slug = "module-9-lesson-8";
+  const { specific, retry } = reviews[slug];
+  const t = await checkpoint(slug);
+  const miss = await t.submit("4");
+  expect(miss).toMatchObject({ score: 0, review: { prompt: specific.prompt } });
+  t.tables.activity_submissions[0]._creationTime = 1;
+  const practice = (position: number, prompt: string, answer: string) =>
+    invoke(submitReview, t.ctx, {
+      userId: t.user,
+      phaseId: t.second,
+      submissionId: miss.review!.submissionId,
+      position,
+      prompt,
+      answer,
+    });
+  await practice(0, specific.prompt, "34");
+  const load = async () => (await t.read()).phases[1].sections[0];
+  expect((await load()).review).toMatchObject({
+    prompt: specific.prompt,
+    hint: expect.stringMatching(/add.*equations.*cancel/i),
+  });
+  await practice(1, specific.prompt, "17");
+  expect((await load()).review).toMatchObject({
+    stage: "retry",
+    prompt: retry.prompt,
+    feedback: specific.explanation,
+  });
+  await practice(2, retry.prompt, "9");
+  expect(await load()).toMatchObject({
+    saved: { response: "4", correct: false },
+    review: { stage: "return" },
+  });
+  const finish = () => invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.second });
+  await expect(finish()).rejects.toThrow("complete_practice");
+  await expect(t.submit("2", "correction")).resolves.toMatchObject({ score: 1 });
+  t.tables.activity_submissions[1]._creationTime = 2;
+  expect(await load()).not.toHaveProperty("review");
+  await finish();
+  expect(await t.rows()).toMatchObject([
+    { answer: "2", score: 1, checkpoint: { retry: true } },
+    {
+      answer: "4",
+      score: 0,
+      checkpoint: {
+        guidance: specific.teacher,
+        check: { skillId: specific.skillId, explanation: specific.explanation },
+        practice: [
+          { answers: ["34", "17"], outcome: "correct_after_hint" },
+          { answers: ["9"], outcome: "correct" },
+        ],
+      },
+    },
+  ]);
 });

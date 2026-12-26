@@ -450,12 +450,15 @@ export const submitAnswer = internalMutation({
           !recordedCheckpoint(existing, version.lessonId, activity))
       )
         throw new ConvexError("replay_conflict");
-      const restore =
-        guide &&
+      // Use the same verified attempt for replay, reload and checkpoint completion.
+      if (
         !completed &&
-        existing.score === 0 &&
-        (await latestCheckpoint(ctx, args.userId, activity, args.phaseId, scope))?._id ===
-          existing._id;
+        isCheckpointActivity(phase, sections, activity) &&
+        (await latestCheckpoint(ctx, args.userId, activity, args.phaseId, scope))?._id !==
+          existing._id
+      )
+        throw new ConvexError("replay_conflict");
+      const restore = guide && !completed && existing.score === 0;
       return {
         ...(restore ? { review: checkpointPractice(guide, existing)?.review } : {}),
         score: existing.score ?? 0,
