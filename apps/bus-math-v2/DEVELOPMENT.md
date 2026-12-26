@@ -54,7 +54,9 @@ Keep curriculum publication separate from deployment. Never seed a course or cre
 
 ## Reviewed curriculum version
 
-Unit 1 uses these versions in lesson order from 1 to 11 — `3, 2, 2, 4, 3, 3, 4, 2, 2, 2, 4`. Units 2 to 8 use version 3. Capstone Weeks 1 to 12 use version 1. Week 13 uses version 4. It keeps the original `capstone-investor-ready-plan` address and final workbook.
+Unit 1 uses these versions in lesson order from 1 to 11 — `3, 2, 2, 4, 3, 3, 4, 3, 3, 3, 4`. In Units 2 to 8, project lessons 8 to 10 use version 4. The other lessons in these units use version 3. Capstone Weeks 1 to 12 use version 1. Week 13 uses version 4. It keeps the original `capstone-investor-ready-plan` address and final workbook.
+
+The 24 revised project lessons keep the same workbook activities. Students can open their drafts and graded work. They must complete the revised phases. A student who already submitted the same workbook does not need to submit it again.
 
 The seed preserves existing phase IDs for unchanged content. It rejects a content change under an existing version number. It keeps earlier lesson versions, activity records, submissions, and progress. The current dashboard shows the latest published version. Learners must complete changed tasks in that version. Do not copy old completion records to new assessments. A teacher must review earlier evidence before deciding whether a learner needs an accommodation.
 

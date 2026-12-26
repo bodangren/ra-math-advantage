@@ -2114,7 +2114,7 @@ function addReviewedInstruction(lesson: PublishedCurriculumLesson): PublishedCur
  * @returns The manifest with all lessons sorted by unit and order index
  */
 export function buildPublishedCurriculumManifest(): PublishedCurriculumManifest {
-  const unitOneVersions = [BM2_ACCOUNTING_EQUATION_EVENT_LESSON_VERSION, 2, 2, 4, 3, 3, 4, 2, 2, 2, 4];
+  const unitOneVersions = [BM2_ACCOUNTING_EQUATION_EVENT_LESSON_VERSION, 2, 2, 4, 3, 3, 4, 3, 3, 3, 4];
   const authoredPlanByUnit = buildAuthoredLessonMap();
   const lessons: PublishedCurriculumLesson[] = [];
 
@@ -2160,7 +2160,11 @@ export function buildPublishedCurriculumManifest(): PublishedCurriculumManifest 
           ...lesson,
           version: {
             ...lesson.version,
-            version: lesson.unitNumber === 1 ? unitOneVersions[lesson.orderIndex - 1] : lesson.unitNumber === 9 ? lesson.version.version : 3,
+            version: lesson.unitNumber === 1
+              ? unitOneVersions[lesson.orderIndex - 1]
+              : lesson.lessonType === 'capstone'
+                ? lesson.version.version
+                : lesson.lessonType === 'project_sprint' ? 4 : 3,
           },
         }),
       ),

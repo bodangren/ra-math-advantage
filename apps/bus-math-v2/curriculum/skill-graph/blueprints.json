@@ -835,7 +835,7 @@
         "course": "bm2",
         "lessonSlug": "unit-1-lesson-8",
         "activityIds": [],
-        "lessonVersion": 2
+        "lessonVersion": 3
       }
     },
     {
@@ -849,7 +849,7 @@
         "course": "bm2",
         "lessonSlug": "unit-1-lesson-9",
         "activityIds": [],
-        "lessonVersion": 2
+        "lessonVersion": 3
       }
     },
     {
@@ -863,7 +863,7 @@
         "course": "bm2",
         "lessonSlug": "unit-1-lesson-10",
         "activityIds": [],
-        "lessonVersion": 2
+        "lessonVersion": 3
       }
     },
     {
@@ -1673,7 +1673,7 @@
         "course": "bm2",
         "lessonSlug": "unit-2-lesson-8",
         "activityIds": [],
-        "lessonVersion": 3
+        "lessonVersion": 4
       }
     },
     {
@@ -1689,7 +1689,7 @@
         "course": "bm2",
         "lessonSlug": "unit-2-lesson-9",
         "activityIds": [],
-        "lessonVersion": 3
+        "lessonVersion": 4
       }
     },
     {
@@ -1705,7 +1705,7 @@
         "course": "bm2",
         "lessonSlug": "unit-2-lesson-10",
         "activityIds": [],
-        "lessonVersion": 3
+        "lessonVersion": 4
       }
     },
     {
@@ -2447,7 +2447,7 @@
         "course": "bm2",
         "lessonSlug": "unit-3-lesson-8",
         "activityIds": [],
-        "lessonVersion": 3
+        "lessonVersion": 4
       }
     },
     {
@@ -2463,7 +2463,7 @@
         "course": "bm2",
         "lessonSlug": "unit-3-lesson-9",
         "activityIds": [],
-        "lessonVersion": 3
+        "lessonVersion": 4
       }
     },
     {
@@ -2479,7 +2479,7 @@
         "course": "bm2",
         "lessonSlug": "unit-3-lesson-10",
         "activityIds": [],
-        "lessonVersion": 3
+        "lessonVersion": 4
       }
     },
     {
@@ -3301,7 +3301,7 @@
         "course": "bm2",
         "lessonSlug": "unit-4-lesson-8",
         "activityIds": [],
-        "lessonVersion": 3
+        "lessonVersion": 4
       }
     },
     {
@@ -3317,7 +3317,7 @@
         "course": "bm2",
         "lessonSlug": "unit-4-lesson-9",
         "activityIds": [],
-        "lessonVersion": 3
+        "lessonVersion": 4
       }
     },
     {
@@ -3333,7 +3333,7 @@
         "course": "bm2",
         "lessonSlug": "unit-4-lesson-10",
         "activityIds": [],
-        "lessonVersion": 3
+        "lessonVersion": 4
       }
     },
     {
@@ -4166,7 +4166,7 @@
         "course": "bm2",
         "lessonSlug": "unit-5-lesson-8",
         "activityIds": [],
-        "lessonVersion": 3
+        "lessonVersion": 4
       }
     },
     {
@@ -4182,7 +4182,7 @@
         "course": "bm2",
         "lessonSlug": "unit-5-lesson-9",
         "activityIds": [],
-        "lessonVersion": 3
+        "lessonVersion": 4
       }
     },
     {
@@ -4198,7 +4198,7 @@
         "course": "bm2",
         "lessonSlug": "unit-5-lesson-10",
         "activityIds": [],
-        "lessonVersion": 3
+        "lessonVersion": 4
       }
     },
     {
@@ -5020,7 +5020,7 @@
         "course": "bm2",
         "lessonSlug": "unit-6-lesson-8",
         "activityIds": [],
-        "lessonVersion": 3
+        "lessonVersion": 4
       }
     },
     {
@@ -5036,7 +5036,7 @@
         "course": "bm2",
         "lessonSlug": "unit-6-lesson-9",
         "activityIds": [],
-        "lessonVersion": 3
+        "lessonVersion": 4
       }
     },
     {
@@ -5052,7 +5052,7 @@
         "course": "bm2",
         "lessonSlug": "unit-6-lesson-10",
         "activityIds": [],
-        "lessonVersion": 3
+        "lessonVersion": 4
       }
     },
     {
@@ -6066,7 +6066,7 @@
         "course": "bm2",
         "lessonSlug": "unit-7-lesson-8",
         "activityIds": [],
-        "lessonVersion": 3
+        "lessonVersion": 4
       }
     },
     {
@@ -6082,7 +6082,7 @@
         "course": "bm2",
         "lessonSlug": "unit-7-lesson-9",
         "activityIds": [],
-        "lessonVersion": 3
+        "lessonVersion": 4
       }
     },
     {
@@ -6098,7 +6098,7 @@
         "course": "bm2",
         "lessonSlug": "unit-7-lesson-10",
         "activityIds": [],
-        "lessonVersion": 3
+        "lessonVersion": 4
       }
     },
     {
@@ -6975,7 +6975,7 @@
         "course": "bm2",
         "lessonSlug": "unit-8-lesson-8",
         "activityIds": [],
-        "lessonVersion": 3
+        "lessonVersion": 4
       }
     },
     {
@@ -6991,7 +6991,7 @@
         "course": "bm2",
         "lessonSlug": "unit-8-lesson-9",
         "activityIds": [],
-        "lessonVersion": 3
+        "lessonVersion": 4
       }
     },
     {
@@ -7007,7 +7007,7 @@
         "course": "bm2",
         "lessonSlug": "unit-8-lesson-10",
         "activityIds": [],
-        "lessonVersion": 3
+        "lessonVersion": 4
       }
     },
     {

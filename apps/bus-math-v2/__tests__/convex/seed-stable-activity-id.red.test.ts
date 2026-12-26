@@ -500,6 +500,60 @@ it("updates only the old pacing estimates without resetting student work", async
   await expect(handler(ctx, {})).rejects.toThrow("new lesson version");
 });
 
+it("publishes the revised 24 project stages without replacing earlier workbooks or progress", async () => {
+  const seed = await loadSeedHandler();
+  const { ctx, tables } = createHarness();
+  const plan = buildPublishedCurriculumSeedPlan();
+  const projects = plan.lessons.filter((lesson) => lesson.lessonType === "project_sprint");
+  expect(projects).toHaveLength(24);
+  const earlier = structuredClone(projects);
+  for (const lesson of earlier) {
+    lesson.version.version = lesson.unitNumber === 1 ? 2 : 3;
+    lesson.phases[1].title = "Workshop";
+    lesson.phases[1].estimatedMinutes = 23;
+    lesson.phases[2].estimatedMinutes = 9;
+  }
+  const mock = vi
+    .spyOn(manifest, "buildPublishedCurriculumSeedPlan")
+    .mockReturnValueOnce({ ...plan, lessons: earlier })
+    .mockReturnValue({ ...plan, lessons: projects });
+  try {
+    await seed(ctx, {});
+    const workbookIds = new Set(
+      tables.activities.filter((a) => a.componentKey === "spreadsheet-evaluator").map((a) => a._id),
+    );
+    const workbookLinks = () =>
+      tables.phase_sections.filter((s) =>
+        workbookIds.has((s.content as { activityId: string }).activityId),
+      );
+    const links = workbookLinks();
+    expect(links).toHaveLength(24);
+    const { activityId } = links[0].content as { activityId: string };
+    tables.student_progress = [
+      { _id: "done", phaseId: links[0].phaseVersionId, status: "completed" },
+    ];
+    tables.student_spreadsheet_responses = [
+      { _id: "draft", activityId, draftData: [[{ value: "=A2" }]] },
+    ];
+    tables.activity_submissions = [{ _id: "grade", activityId, score: 8 }];
+    const old = structuredClone(tables);
+    await seed(ctx, {});
+    await seed(ctx, {});
+    expect(tables.lesson_versions).toHaveLength(48);
+    expect(tables.phase_versions).toHaveLength(192);
+    expect(tables.phase_versions.slice(0, 96)).toEqual(old.phase_versions);
+    expect(tables.activities).toEqual(old.activities);
+    expect(workbookLinks().map((s) => s.content)).toEqual(
+      [...links, ...links].map((s) => s.content),
+    );
+    expect(tables.student_progress).toEqual(old.student_progress);
+    expect(tables.student_spreadsheet_responses).toEqual(old.student_spreadsheet_responses);
+    expect(tables.activity_submissions).toEqual(old.activity_submissions);
+  } finally {
+    mock.mockRestore();
+  }
+});
+
 it("rejects edits to an existing published version", async () => {
   const handler = await loadSeedHandler();
   const { ctx, tables } = createHarness();
