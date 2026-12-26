@@ -93939,6 +93939,14 @@
               if (fields.length !== Number(max) - Number(score) || fields.includes(direction))
                 continue;
             }
+            // A copied rule or a missed exclusion can change the zero. Whole counts are a separate check.
+            if (
+              field === "rationalAlgebraicZero" &&
+              (fields.length !== Number(max) - Number(score) ||
+                fields.includes("rationalCostRule") ||
+                fields.includes("rationalAlgebraicDomain"))
+            )
+              continue;
             // The student can carry an incorrect target into a correct change of base.
             if (
               field === "independent-28-common-logs" &&

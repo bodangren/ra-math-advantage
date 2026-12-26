@@ -7950,7 +7950,20 @@ test("compare keyed IM3 work with current AP misses only for the same curriculum
       assert.equal(await matches.locator("a").count(), 0, input);
     }
   }
-  await review("im3", [im3("7.4-2", "02", 1, "rationalAlgebraicZero")]);
+  const zero = im3("7.4-2", "02", 1, "rationalAlgebraicZero");
+  await review("transfer", [ap("879", "08", 1, "zero")]);
+  for (const input of ["rationalCostRule", "rationalAlgebraicDomain", "rationalCountDomain"]) {
+    const record = many(zero, [input, "rationalAlgebraicZero"]);
+    await review("im3", [record]);
+    await confirm.check();
+    assert.equal(await matches.locator("li").count(), 1);
+    assert.equal(await matches.locator("a").count(), Number(input === "rationalCountDomain"), input);
+  }
+  await review("im3", [zero.replace("\t14\t15\t", "\t13\t15\t")]);
+  await confirm.check();
+  assert.equal(await matches.locator("li").count(), 1);
+  assert.equal(await matches.locator("a").count(), 0, "An unreported error could be the original rule");
+  await review("im3", [zero]);
   for (const [n, canceled, other, part] of [[1, "lower", "upper", 2], [2, "upper", "lower", 3]]) {
     const before = n === 1 ? [] : [ap("879", "07", 1, "zero")];
     const current = ap("879", "08", n);
