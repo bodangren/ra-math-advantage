@@ -120,9 +120,23 @@ describe("POST /api/users/reset-student-password", () => {
     expect(json.error).toMatch(/student not found/i);
   });
 
+  it("does not log a failed reset payload", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      mockFetchInternalMutation.mockRejectedValueOnce(new Error("private test details"));
+      const response = await POST(makeRequest({ studentId: "student-1" }));
+      expect(response.status).toBe(500);
+      expect(log).not.toHaveBeenCalled();
+    } finally {
+      log.mockRestore();
+    }
+  });
+
   it("resets student password and returns one-time credentials", async () => {
     mockFetchInternalMutation.mockResolvedValue({
       ok: true,
+      className: "Morning",
+      organizationName: "School",
       studentId: "student-1",
       username: "demo_student",
       displayName: "Demo Student",
@@ -132,6 +146,9 @@ describe("POST /api/users/reset-student-password", () => {
     const json = await response.json();
 
     expect(response.status).toBe(200);
+    expect(json.className).toBe("Morning");
+    expect(json.organizationName).toBe("School");
+    expect(response.headers.get("Cache-Control")).toBe("no-store");
     expect(json.studentId).toBe("student-1");
     expect(json.username).toBe("demo_student");
     expect(json.password.length).toBeGreaterThanOrEqual(10);

@@ -32,7 +32,10 @@ export function TeacherCreateStudentDialog({ organizationName }: { organizationN
   const dialog = useRef<HTMLDialogElement>(null);
   const firstFieldRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState<string | null>(null);
-  const [credentials, setCredentials] = useState<Credential[] | null>(null);
+  const [credentials, setCredentials] = useState<{
+    students: Credential[];
+    className?: string;
+  } | null>(null);
   const [formState, setFormState] = useState<FormState>(DEFAULT_FORM_STATE);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -82,7 +85,7 @@ export function TeacherCreateStudentDialog({ organizationName }: { organizationN
         return;
       }
 
-      setCredentials([payload]);
+      setCredentials({ students: [payload], className: payload.className });
     } catch {
       setError("Unable to create student right now. Please try again.");
     } finally {
@@ -120,7 +123,8 @@ export function TeacherCreateStudentDialog({ organizationName }: { organizationN
       >
         {credentials ? (
           <TeacherCredentialsSheet
-            students={credentials}
+            students={credentials.students}
+            className={credentials.className}
             organizationName={organizationName}
             onClose={closeDialog}
           />

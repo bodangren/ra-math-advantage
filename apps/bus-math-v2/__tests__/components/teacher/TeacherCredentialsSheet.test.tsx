@@ -70,6 +70,25 @@ describe("TeacherCredentialsSheet", () => {
     expect(screen.getByRole("alert")).toHaveTextContent("Allow pop-ups to print");
     expect(handleClose).not.toHaveBeenCalled();
   });
+  it("prints the school, assigned class and local date on each cut card as text", () => {
+    render(
+      <TeacherCredentialsSheet
+        students={mockStudents}
+        onClose={() => {}}
+        organizationName="North & West"
+        className="Morning <Lab>"
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Print" }));
+    const doc = new DOMParser().parseFromString(mockWrite.mock.calls[0][0], "text/html");
+    expect(doc.querySelector("lab")).toBeNull();
+    expect(doc.querySelectorAll(".card")).toHaveLength(2);
+    for (const card of doc.querySelectorAll(".card")) {
+      expect(card.textContent).toContain("North & West");
+      expect(card.textContent).toContain("Class Morning <Lab>");
+      expect(card.textContent).toContain(new Date().toLocaleDateString());
+    }
+  });
   it("triggers window.print when print button is clicked", () => {
     render(<TeacherCredentialsSheet students={mockStudents} onClose={() => {}} />);
 

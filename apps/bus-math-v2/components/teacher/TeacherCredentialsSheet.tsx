@@ -23,6 +23,7 @@ interface TeacherCredentialsSheetProps {
   students: Credential[];
   onClose: () => void;
   organizationName?: string;
+  className?: string;
 }
 
 /**
@@ -39,7 +40,15 @@ export function TeacherCredentialsSheet({
   students,
   onClose,
   organizationName = "Business Math",
+  className,
 }: TeacherCredentialsSheetProps) {
+  const label = [
+    organizationName,
+    className && "Class " + className,
+    new Date().toLocaleDateString(),
+  ]
+    .filter(Boolean)
+    .join(" · ");
   const [confirmClose, setConfirmClose] = useState(false);
   const [printError, setPrintError] = useState(false);
   const print = useRef<HTMLButtonElement>(null);
@@ -78,6 +87,7 @@ export function TeacherCredentialsSheet({
             <span class="card-name">${asText(s.displayName)}</span>
             <span class="card-badge">Student Card</span>
           </div>
+          <p class="school">${asText(label)}</p>
           <table class="fields">
             <tr><td class="lbl">URL</td><td class="val">${asText(window.location.origin)}</td></tr>
             <tr><td class="lbl">Username</td><td class="val mono">${asText(s.username)}</td></tr>
@@ -108,6 +118,7 @@ export function TeacherCredentialsSheet({
     .card-name  { font-size: 11pt; font-weight: 700; }
     .card-badge { font-size: 6.5pt; text-transform: uppercase;
                   letter-spacing: .05em; color: #9ca3af; font-weight: 600; }
+    .school { font-size: 8pt; margin-bottom: 5pt; overflow-wrap: anywhere; }
     .fields { width: 100%; border-collapse: collapse; font-size: 8pt; }
     .fields tr + tr td { padding-top: 3pt; }
     .lbl   { color: #6b7280; font-weight: 500; width: 56pt; white-space: nowrap; }
@@ -120,7 +131,7 @@ export function TeacherCredentialsSheet({
 </head>
 <body>
   <h1>${asText(organizationName)}</h1>
-  <p class="sub">Student Login Credentials — ${new Date().toLocaleDateString()}</p>
+  <p class="sub">Student login cards</p>
   <div class="grid">${cards}</div>
 </body>
 </html>`);
@@ -196,9 +207,7 @@ export function TeacherCredentialsSheet({
         )}
       </header>
       <section className="space-y-3 p-4">
-        <p className="font-semibold">
-          {organizationName} · {new Date().toLocaleDateString()}
-        </p>
+        <p className="font-semibold">{label}</p>
         <div className="grid gap-4 sm:grid-cols-2">
           {students.map((student) => (
             <article

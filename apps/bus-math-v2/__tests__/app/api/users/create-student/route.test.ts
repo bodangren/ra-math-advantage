@@ -124,6 +124,8 @@ describe("POST /api/users/create-student", () => {
   it("creates a student account and returns one-time credentials", async () => {
     mockFetchInternalMutation.mockResolvedValue({
       ok: true,
+      className: "Morning",
+      organizationName: "School",
       studentId: "student-1",
       username: "ada_lovelace",
       displayName: "Ada Lovelace",
@@ -140,6 +142,7 @@ describe("POST /api/users/create-student", () => {
     const json = await response.json();
 
     expect(response.status).toBe(201);
+    expect(json.className).toBe("Morning");
     expect(response.headers.get("Cache-Control")).toBe("no-store");
     expect(json.username).toBe("ada_lovelace");
     expect(json.displayName).toBe("Ada Lovelace");

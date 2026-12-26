@@ -34,7 +34,10 @@ export function TeacherBulkImportDialog({ organizationName }: { organizationName
   const dialog = useRef<HTMLDialogElement>(null);
   const firstFieldRef = useRef<HTMLTextAreaElement>(null);
   const [error, setError] = useState<string | null>(null);
-  const [credentials, setCredentials] = useState<Credential[] | null>(null);
+  const [credentials, setCredentials] = useState<{
+    students: Credential[];
+    className?: string;
+  } | null>(null);
   const [step, setStep] = useState<Step>("input");
   const [inputText, setInputText] = useState("");
   const [students, setStudents] = useState<StudentImport[]>([]);
@@ -113,7 +116,7 @@ export function TeacherBulkImportDialog({ organizationName }: { organizationName
         return;
       }
 
-      setCredentials(payload.students);
+      setCredentials(payload);
       setStep("input");
     } catch {
       setError("Unable to connect to the server. Please try again.");
@@ -166,7 +169,8 @@ export function TeacherBulkImportDialog({ organizationName }: { organizationName
       >
         {credentials ? (
           <TeacherCredentialsSheet
-            students={credentials}
+            students={credentials.students}
+            className={credentials.className}
             organizationName={organizationName}
             onClose={closeDialog}
           />

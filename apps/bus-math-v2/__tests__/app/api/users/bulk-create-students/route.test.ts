@@ -127,6 +127,8 @@ describe("POST /api/users/bulk-create-students", () => {
   it("returns 201 and response payload for created students", async () => {
     mockFetchInternalMutation.mockResolvedValue({
       ok: true,
+      className: "Morning",
+      organizationName: "School",
       totalCreated: 2,
       organizationId: "org-1",
       students: [
@@ -156,6 +158,7 @@ describe("POST /api/users/bulk-create-students", () => {
     const json = await response.json();
 
     expect(response.status).toBe(201);
+    expect(json.className).toBe("Morning");
     expect(response.headers.get("Cache-Control")).toBe("no-store");
     expect(json.totalCreated).toBe(2);
     expect(json.students[0].username).toBe("ada_lovelace");

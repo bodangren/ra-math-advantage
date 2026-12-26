@@ -2,9 +2,14 @@
 
 import { useId, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { Loader2, MoreHorizontal, X } from "lucide-react";
+import { MoreHorizontal, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import {
+  TeacherCredentialsSheet,
+  useProtectStudentCredentials,
+  type Credential,
+} from "./TeacherCredentialsSheet";
 import { Label } from "@/components/ui/label";
 import {
   DropdownMenu,
@@ -26,11 +31,10 @@ interface TeacherStudentActionsProps {
   onStudentUpdated: (update: StudentAccountUpdate) => void;
 }
 
-interface ResetPasswordResponse {
+interface ResetPasswordResponse extends Credential {
   studentId: string;
-  username: string;
-  displayName: string;
-  password: string;
+  organizationName?: string;
+  className?: string;
 }
 
 interface UpdateStudentResponse {
@@ -105,23 +109,24 @@ export function TeacherStudentActions({
   const confirmation = useRef<HTMLDialogElement>(null);
   const cancel = useRef<HTMLButtonElement>(null);
   const confirmationId = useId();
-  const [confirmDeactivation, setConfirmDeactivation] = useState(false);
-  const [isResetDialogOpen, setIsResetDialogOpen] = useState(false);
+  const name = displayName.trim() || username;
+  const [action, setAction] = useState<"reset" | "deactivate" | null>(null);
+  const isReset = action === "reset";
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
 
-  const [resetLoading, setResetLoading] = useState(false);
-  const [resetError, setResetError] = useState<string | null>(null);
+  const [copyStatus, setCopyStatus] = useState("");
   const [credentials, setCredentials] = useState<ResetPasswordResponse | null>(null);
 
   const [editDisplayName, setEditDisplayName] = useState(displayName);
   const [editLoading, setEditLoading] = useState(false);
   const [editError, setEditError] = useState<string | null>(null);
 
+  useProtectStudentCredentials((isReset && editLoading) || !!credentials);
+
   async function performResetPassword() {
-    setIsResetDialogOpen(true);
-    setResetLoading(true);
-    setResetError(null);
-    setCredentials(null);
+    if (editLoading || credentials) return;
+    setEditLoading(true);
+    setEditError(null);
 
     try {
       const response = await fetch("/api/users/reset-student-password", {
@@ -130,22 +135,37 @@ export function TeacherStudentActions({
         body: JSON.stringify({ studentId }),
       });
 
-      const payload = (await response.json()) as ResetPasswordResponse & { error?: string };
-      if (!response.ok) {
-        throw new Error(payload.error ?? `HTTP ${response.status}`);
-      }
-
-      setCredentials(payload);
-    } catch (error) {
-      setResetError(error instanceof Error ? error.message : "Failed to reset password");
+      if (!response.ok) throw new Error();
+      const payload = (await response.json()) as ResetPasswordResponse;
+      if (
+        payload.studentId !== studentId ||
+        payload.username !== username ||
+        typeof payload.password !== "string" ||
+        !payload.password.trim()
+      )
+        throw new Error();
+      setCredentials({ ...payload, displayName: payload.displayName?.trim() || name });
+    } catch {
+      setEditError("Could not confirm the password reset. Check the account before you try again.");
     } finally {
-      setResetLoading(false);
+      setEditLoading(false);
+    }
+  }
+
+  async function copyPassword(password: string) {
+    try {
+      await navigator.clipboard.writeText(password);
+      setCopyStatus("Password copied.");
+    } catch {
+      setCopyStatus("Could not copy the password. Select it and copy it manually.");
     }
   }
 
   function closeConfirmation() {
     confirmation.current?.close();
-    setConfirmDeactivation(false);
+    setAction(null);
+    setCredentials(null);
+    setCopyStatus("");
     trigger.current?.focus();
   }
 
@@ -193,7 +213,7 @@ export function TeacherStudentActions({
             type="button"
             variant="outline"
             size="sm"
-            aria-label={`Actions for ${displayName}`}
+            aria-label={`Actions for ${name}`}
             className="h-8 px-2"
           >
             <MoreHorizontal className="size-4" aria-hidden="true" />
@@ -209,7 +229,14 @@ export function TeacherStudentActions({
             cancel.current?.focus();
           }}
         >
-          <DropdownMenuItem onClick={performResetPassword}>Reset Password</DropdownMenuItem>
+          <DropdownMenuItem
+            onSelect={() => {
+              setEditError(null);
+              setAction("reset");
+            }}
+          >
+            Reset Password
+          </DropdownMenuItem>
           <DropdownMenuItem
             onClick={() => {
               setEditDisplayName(displayName);
@@ -222,7 +249,7 @@ export function TeacherStudentActions({
           <DropdownMenuItem
             onSelect={() => {
               setEditError(null);
-              setConfirmDeactivation(true);
+              setAction("deactivate");
             }}
             className="text-destructive"
           >
@@ -231,96 +258,94 @@ export function TeacherStudentActions({
         </DropdownMenuContent>
       </DropdownMenu>
 
-      {confirmDeactivation && (
+      {action && (
         <dialog
           ref={confirmation}
-          aria-labelledby={confirmationId}
-          aria-describedby={confirmationId + "-effect"}
+          aria-label={credentials ? "Student credentials" : undefined}
+          aria-labelledby={credentials ? undefined : confirmationId}
+          aria-describedby={credentials ? undefined : confirmationId + "-effect"}
           onCancel={(event) => {
             event.preventDefault();
-            if (!editLoading) closeConfirmation();
+            if (!editLoading && !credentials) closeConfirmation();
           }}
-          className="m-auto w-[calc(100%-2rem)] max-w-md space-y-4 rounded-lg border bg-background p-5 text-left font-normal text-foreground shadow-lg [overflow-wrap:anywhere] backdrop:bg-black/50"
+          className={
+            "m-auto w-[calc(100%-2rem)] max-h-[94dvh] overflow-auto rounded-lg border bg-background text-left font-normal text-foreground shadow-lg [overflow-wrap:anywhere] backdrop:bg-black/50 " +
+            (credentials ? "max-w-2xl" : "max-w-md space-y-4 p-5")
+          }
         >
-          <h2 id={confirmationId} className="text-lg font-semibold">
-            Deactivate {displayName}?
-          </h2>
-          <p id={confirmationId + "-effect"}>
-            The student @{username} cannot sign in after deactivation. The student’s saved work
-            remains available after reactivation.
-          </p>
-          {editError && (
-            <p role="alert" className="text-destructive">
-              {editError}
-            </p>
+          {credentials ? (
+            <>
+              <TeacherCredentialsSheet
+                students={[credentials]}
+                organizationName={credentials.organizationName}
+                className={credentials.className}
+                onClose={closeConfirmation}
+              />
+              <div className="space-y-2 px-4 pb-4 print:hidden">
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="min-h-11"
+                  onClick={() => void copyPassword(credentials.password)}
+                >
+                  Copy password
+                </Button>
+                {copyStatus && <p role="status">{copyStatus}</p>}
+              </div>
+            </>
+          ) : (
+            <>
+              <h2 id={confirmationId} className="text-lg font-semibold">
+                {isReset ? `Reset the password for ${name}?` : `Deactivate ${name}?`}
+              </h2>
+              <p id={confirmationId + "-effect"}>
+                {isReset
+                  ? `The student @${username} cannot use the current password after the reset. Give the new password only to this student.`
+                  : `The student @${username} cannot sign in after deactivation. The student’s saved work remains available after reactivation.`}
+              </p>
+              {editError && (
+                <p role="alert" className="text-destructive">
+                  {editError}
+                </p>
+              )}
+              <div className="flex flex-wrap justify-end gap-3">
+                <Button
+                  ref={cancel}
+                  type="button"
+                  variant="outline"
+                  className="min-h-11"
+                  onClick={closeConfirmation}
+                  disabled={editLoading}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  type="button"
+                  variant="destructive"
+                  className="min-h-11"
+                  onClick={
+                    isReset
+                      ? performResetPassword
+                      : () => performUpdateStudent({ deactivate: true })
+                  }
+                  disabled={editLoading}
+                >
+                  {isReset
+                    ? editLoading
+                      ? "Resetting…"
+                      : "Reset Password"
+                    : editLoading
+                      ? "Deactivating…"
+                      : "Deactivate Student"}
+                </Button>
+              </div>
+            </>
           )}
-          <div className="flex flex-wrap justify-end gap-3">
-            <Button
-              ref={cancel}
-              type="button"
-              variant="outline"
-              className="min-h-11"
-              onClick={closeConfirmation}
-              disabled={editLoading}
-            >
-              Cancel
-            </Button>
-            <Button
-              type="button"
-              variant="destructive"
-              className="min-h-11"
-              onClick={() => performUpdateStudent({ deactivate: true })}
-              disabled={editLoading}
-            >
-              {editLoading ? "Deactivating…" : "Deactivate Student"}
-            </Button>
-          </div>
         </dialog>
       )}
 
-      {isResetDialogOpen && (
-        <DialogShell
-          title={`Reset Password: ${displayName}`}
-          onClose={() => setIsResetDialogOpen(false)}
-        >
-          {resetLoading && (
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-              Resetting password...
-            </div>
-          )}
-
-          {resetError && (
-            <p className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">
-              {resetError}
-            </p>
-          )}
-
-          {credentials && (
-            <div className="space-y-2">
-              <p className="text-sm text-muted-foreground">
-                Share this temporary credential with the student.
-              </p>
-              <dl className="space-y-1 text-sm">
-                <div className="flex items-center justify-between">
-                  <dt className="font-medium text-foreground">Username</dt>
-                  <dd className="text-foreground">{credentials.username}</dd>
-                </div>
-                <div className="flex items-center justify-between">
-                  <dt className="font-medium text-foreground">New Password</dt>
-                  <dd className="font-mono text-foreground">{credentials.password}</dd>
-                </div>
-              </dl>
-            </div>
-          )}
-        </DialogShell>
-      )}
-
       {isEditDialogOpen && (
-        <DialogShell
-          title={`Edit Student: ${displayName}`}
-          onClose={() => setIsEditDialogOpen(false)}
-        >
+        <DialogShell title={`Edit Student: ${name}`} onClose={() => setIsEditDialogOpen(false)}>
           <div className="space-y-2">
             <Label htmlFor={`display-name-${studentId}`}>Display Name</Label>
             <Input

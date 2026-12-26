@@ -614,6 +614,17 @@ describe("Business Math teacher access", () => {
   });
 });
 
+it("labels a reset card with the assigned class and school", async () => {
+  const { ctx, tables } = classroom();
+  tables.organizations = [{ _id: "school", name: "North" }];
+  tables.classes[0].name = "Morning";
+  const result = await accounts.resetStudentPassword._handler(ctx, {
+    teacherProfileId: "first",
+    studentProfileId: "learner",
+  });
+  expect(result).toMatchObject({ ok: true, className: "Morning", organizationName: "North" });
+});
+
 describe("first Daily Practice assignment", () => {
   const assignment = { userId: "first", classId: "class-first", problemFamilyId: "classification" };
   it("creates schedules once for active assigned students and preserves previous work", async () => {

@@ -70,7 +70,10 @@ export async function POST(request: Request) {
       [preparedStudent!],
     );
 
-    return Response.json(createdStudent, { status: 201, headers: { "Cache-Control": "no-store" } });
+    return Response.json(
+      { ...createdStudent, className: result.className },
+      { status: 201, headers: { "Cache-Control": "no-store" } },
+    );
   } catch {
     return Response.json({ error: "Unexpected error" }, { status: 500 });
   }

@@ -74,14 +74,18 @@ export async function POST(request: Request) {
       return Response.json({ error: "Failed to reset student password" }, { status: 500 });
     }
 
-    return Response.json({
-      studentId: result.studentId,
-      username: result.username,
-      displayName: result.displayName,
-      password,
-    });
-  } catch (error) {
-    console.error("Unexpected error in reset-student-password", error);
+    return Response.json(
+      {
+        studentId: result.studentId,
+        username: result.username,
+        displayName: result.displayName,
+        password,
+        className: result.className,
+        organizationName: result.organizationName,
+      },
+      { headers: { "Cache-Control": "no-store" } },
+    );
+  } catch {
     return Response.json({ error: "Unexpected error" }, { status: 500 });
   }
 }

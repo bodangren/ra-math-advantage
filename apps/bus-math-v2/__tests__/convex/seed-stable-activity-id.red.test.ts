@@ -564,6 +564,8 @@ describe("Business Math class provisioning", () => {
       teacherProfileId: "teacher",
       students: [student, student],
     });
+    expect(one).toMatchObject({ className: "Business Math" });
+    expect(batch).toMatchObject({ className: "Business Math" });
     const active = tables.classes.filter(
       (row) => row.teacherId === "teacher" && row.archived === false,
     );

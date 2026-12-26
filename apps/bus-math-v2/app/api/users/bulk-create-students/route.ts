@@ -89,6 +89,7 @@ export async function POST(request: Request) {
     return Response.json(
       {
         totalCreated: result.totalCreated,
+        className: result.className,
         organizationId: result.organizationId,
         students,
       },

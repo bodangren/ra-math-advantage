@@ -124,8 +124,9 @@ it("protects the request and the sheet until the teacher confirms dismissal", as
       displayName: "Student Example",
       password: crypto.randomUUID(),
     };
-    finish(Response.json(student, { status: 201 }));
+    finish(Response.json({ className: "Morning", ...student }, { status: 201 }));
     const sheet = await screen.findByRole("dialog", { name: "Student credentials" });
+    expect(sheet).toHaveTextContent("Class Morning");
     fireEvent.keyDown(sheet, { key: "Escape" });
     fireEvent(sheet, new Event("cancel", { cancelable: true }));
     fireEvent.mouseDown(sheet);

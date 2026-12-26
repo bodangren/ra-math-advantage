@@ -49,7 +49,7 @@ export async function assignedStudent(
   const enrollments = ctx.db
     .query("class_enrollments")
     .withIndex("by_student", (q) => q.eq("studentId", studentId));
-  let first: Doc<"class_enrollments"> | undefined;
+  let first: (Doc<"class_enrollments"> & { className: string }) | undefined;
   for await (const row of enrollments) {
     if (row.status !== "active" || row.enrolledAt > (options.asOf ?? Date.now())) continue;
     const course = await ctx.db.get(row.classId);
@@ -59,9 +59,16 @@ export async function assignedStudent(
       course.teacherId === teacher._id &&
       (!first || first.enrolledAt > row.enrolledAt)
     )
-      first = row;
+      first = { ...row, className: course.name };
   }
-  return first ? { ...student, classId: first.classId, enrolledAt: first.enrolledAt } : null;
+  return first
+    ? {
+        ...student,
+        classId: first.classId,
+        className: first.className,
+        enrolledAt: first.enrolledAt,
+      }
+    : null;
 }
 
 export type AssignedStudent = NonNullable<Awaited<ReturnType<typeof assignedStudent>>>;
@@ -89,6 +96,7 @@ export async function classRoster(
     Id<"profiles">,
     {
       classId: Id<"classes">;
+      className: string;
       enrolledAt: number;
       classes: { id: Id<"classes">; name: string }[];
     }
@@ -108,6 +116,7 @@ export async function classRoster(
       if (!existing || existing.enrolledAt > row.enrolledAt) {
         first.set(row.studentId, {
           classId: cls._id,
+          className: cls.name,
           enrolledAt: row.enrolledAt,
           classes: memberships,
         });
@@ -207,5 +216,5 @@ export async function assignRoster(
     });
     added++;
   }
-  return { classId, added, inactive };
+  return { classId, className: name, added, inactive };
 }

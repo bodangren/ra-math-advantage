@@ -6,6 +6,9 @@ import { practiceItems } from "../../lib/practice-tests/items";
 import { ConvexHttpClient } from "convex/browser";
 import { makeFunctionReference } from "convex/server";
 
+// The teacher and student flows can show one-time login cards.
+test.use({ trace: "off", screenshot: "off", video: "off" });
+
 async function login(page: Page, username: string, password: string) {
   const loginResponse = await page.request.post("/api/auth/login", {
     data: { username, password },
@@ -29,6 +32,7 @@ async function checkRosterCreation(teacher: Page) {
   const closeSheet = async (count: number) => {
     const sheet = page.getByRole("dialog", { name: "Student credentials" });
     await expect(sheet).toBeVisible({ timeout: 30000 });
+    await expect(sheet.locator("section > p")).toContainText("Class Business Math");
     await expect(button("Print")).toBeFocused();
     await page.keyboard.press("Escape");
     await expect(sheet).toBeVisible();
@@ -441,19 +445,23 @@ test("public navigation works and teacher workbooks stay private", async ({ page
   await expect(page.getByRole("heading", { name: "Login", exact: true })).toBeVisible();
 });
 
+async function loginLocalTeacher(page: Page) {
+  expect(process.env.BM2_E2E_BASE_URL).toBe("https://127.0.0.1:35265");
+  expect(process.env.NEXT_PUBLIC_CONVEX_URL).toBe("http://127.0.0.1:35260");
+  await login(
+    page,
+    process.env.BM2_E2E_TEACHER ?? "demo_teacher",
+    process.env.BM2_E2E_TEACHER_PASSWORD ?? "demo123",
+  );
+  await page.setViewportSize({ width: 390, height: 844 });
+}
+
 // Run after the local workbook rehearsal. Use only its synthetic review accounts.
 if (process.env.BM2_E2E_RESTORE === "1") {
   test("teacher can cancel deactivation and restore the student with prior work", async ({
     page,
   }) => {
-    expect(process.env.BM2_E2E_BASE_URL).toBe("https://127.0.0.1:35265");
-    expect(process.env.NEXT_PUBLIC_CONVEX_URL).toBe("http://127.0.0.1:35260");
-    await login(
-      page,
-      process.env.BM2_E2E_TEACHER ?? "demo_teacher",
-      process.env.BM2_E2E_TEACHER_PASSWORD ?? "demo123",
-    );
-    await page.setViewportSize({ width: 390, height: 844 });
+    await loginLocalTeacher(page);
     await page.goto("/teacher");
     const roster = page.getByRole("list", { name: "Students" });
     const student = roster.getByRole("link", { name: /^Business Math Review [0-9]+$/ }).first();
@@ -1053,3 +1061,60 @@ test("student submits a workbook and the assigned teacher sets the final grade",
     await studentContext.close();
   }
 });
+
+// Use only a synthetic account from the BM2_E2E_ROSTER rehearsal above.
+if (process.env.BM2_E2E_RESET === "1") {
+  test.describe("Local account reset", () => {
+    test.describe.configure({ retries: 0 });
+
+    test("teacher can cancel a password reset and protect the new card", async ({ page }) => {
+      await loginLocalTeacher(page);
+      await page.goto("/teacher/gradebook");
+      const sample = page.getByRole("link", { name: /^Learner0 Class[0-9]+$/ }).first();
+      await expect(sample).toBeVisible();
+      const name = await sample.innerText();
+      const actions = page.getByRole("button", { name: "Actions for " + name, exact: true });
+      const dialog = page.getByRole("dialog", { name: "Reset the password for " + name + "?" });
+      const reset = async () => {
+        await actions.press("Enter");
+        await page.getByRole("menuitem", { name: "Reset Password" }).press("Enter");
+        await expect(dialog.getByRole("button", { name: "Cancel" })).toBeFocused();
+      };
+      const updates: string[] = [];
+      page.on("request", (request) => {
+        if (request.url().endsWith("/api/users/reset-student-password"))
+          updates.push(request.method());
+      });
+      for (const key of ["Escape", "Enter"]) {
+        await reset();
+        await page.keyboard.press(key);
+        await expect(dialog).toHaveCount(0);
+        await expect(actions).toBeFocused();
+        expect(updates).toHaveLength(0);
+      }
+      await reset();
+      await page.keyboard.press("Tab");
+      await expect(dialog.getByRole("button", { name: "Reset Password" })).toBeFocused();
+      const card = page.getByRole("dialog", { name: "Student credentials" });
+      const button = (name: string) => card.getByRole("button", { name, exact: true });
+      try {
+        await page.keyboard.press("Enter");
+        await expect(button("Print")).toBeFocused({ timeout: 15000 });
+        await expect(card.locator("section > p")).toContainText("Class Business Math");
+        await page.keyboard.press("Escape");
+        await expect(card).toBeVisible();
+        await button("Close").press("Enter");
+        await expect(button("Keep sheet open")).toBeFocused();
+        await page.keyboard.press("Enter");
+        await expect(button("Close")).toBeFocused();
+        await button("Close").press("Enter");
+        await button("Close sheet").press("Enter");
+        await expect(card).toHaveCount(0);
+        await expect(actions).toBeFocused();
+        expect(updates).toEqual(["POST"]);
+      } finally {
+        await page.close({ runBeforeUnload: false });
+      }
+    });
+  });
+}

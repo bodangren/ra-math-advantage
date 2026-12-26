@@ -275,15 +275,16 @@ async function getManagedStudent(
   teacher: TeacherProfile,
   reactivate = false,
 ) {
-  const student =
+  const assignment =
     teacher.role === "admin"
-      ? await ctx.db.get(studentProfileId)
+      ? null
       : await assignedStudent(ctx, teacher, studentProfileId, { reactivate });
+  const student = teacher.role === "admin" ? await ctx.db.get(studentProfileId) : assignment;
   if (!student || student.role !== "student" || student.organizationId !== teacher.organizationId) {
     return { ok: false as const, reason: "student_not_found" as const };
   }
 
-  return { ok: true as const, student };
+  return { ok: true as const, student, className: assignment?.className };
 }
 
 // Scalability note: this function does up to 50 sequential index reads per student.
@@ -402,13 +403,15 @@ export const createStudentAccount = internalMutation({
       updatedAt: now,
     });
 
-    if (teacher.role === "teacher") {
-      await assignRoster(ctx, teacher.organizationId, teacher.username, [username]);
-    }
+    const roster =
+      teacher.role === "teacher"
+        ? await assignRoster(ctx, teacher.organizationId, teacher.username, [username])
+        : null;
 
     return {
       ok: true as const,
       studentId: profileId,
+      className: roster?.className,
       username,
       displayName,
       organizationId: teacher.organizationId,
@@ -491,18 +494,20 @@ export const bulkCreateStudentAccounts = internalMutation({
       });
     }
 
-    if (teacher.role === "teacher") {
-      await assignRoster(
-        ctx,
-        teacher.organizationId,
-        teacher.username,
-        createdStudents.map((student) => student.username),
-      );
-    }
+    const roster =
+      teacher.role === "teacher"
+        ? await assignRoster(
+            ctx,
+            teacher.organizationId,
+            teacher.username,
+            createdStudents.map((student) => student.username),
+          )
+        : null;
 
     return {
       ok: true as const,
       totalCreated: createdStudents.length,
+      className: roster?.className,
       organizationId: teacher.organizationId,
       students: createdStudents,
     };
@@ -662,6 +667,8 @@ export const resetStudentPassword = internalMutation({
       studentId: student._id,
       username: student.username,
       displayName: student.displayName ?? student.username,
+      className: studentResult.className,
+      organizationName: (await ctx.db.get(teacher.organizationId))?.name,
     };
   },
 });
