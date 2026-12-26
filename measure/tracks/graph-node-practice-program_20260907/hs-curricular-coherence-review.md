@@ -317,24 +317,36 @@ Run `node --import tsx scripts/generate-course-edges.ts` from the repository roo
 
 | Course | Skills without a link or exception | Worked examples without a link or exception |
 |---|---:|---:|
-| IM1 | 360 | 32 |
-| IM2 | 6 | 3 |
+| IM1 | 0 | 0 |
+| IM2 | 0 | 0 |
 | IM3 | 0 | 0 |
 | AP Precalculus | 0 | 0 |
 
-The command exits with status 1. Of the original 411 local records, 401 still need review. Compare them with the [shared candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `3295a75`. Use the [restored IM1 matches](./hs-im1-restored-review.md) with the candidate identifier map. A link to part of a standard cannot establish mastery of the full standard.
+The command exits with status 0. The first review found 411 missing alignments. The first ten decisions left 401 records to check. The second review added 592 draft links for 397 records and documented four more exceptions. This check verifies that each record has a link or an explanation. Check the work itself before assigning credit.
 
-IM1 now records nine alignment exceptions. The three Lesson 1.1 translation tasks use numbers. They do not test whole-number exponents or letters that represent numbers. Keep both rejected codes off the skill. Check the separate source example with letters on its own. Eight geometry skills also have specific reasons for withholding content credit.
+**IM1 skills.** Compare the [shared review](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `3295a75` with the [restored identifiers](./hs-im1-restored-review.md). All 360 skills match the lesson in the shared review. Of these, 359 now have 537 draft links. The 193 direct links and 344 component links describe the task. A component cannot establish proficiency on the full standard. A task can have more than one link.
 
-IM2 now records 124 alignment exceptions. Example 13.5.028 asks students to solve a cosecant inequality. The other 123 records still need content review. Three restored examples in Lessons 4.7 and 4.8 already have draft links. The catalog keeps those links in review and removes their obsolete exceptions.
+- In Lesson 6.1, `6.EE.B.8` covers strict bounds. Check closed endpoints separately. The three skills with mixed bounds give component evidence only.
+- In Lessons 9.2 and 9.5, choosing a scale, explaining a plot or reading a shape does not show that a student can draw the plot. Four links now describe components only.
+- Keep Lesson 9.2 Problem 6 in the review queue. Classifying counts as discrete does not summarize a data set in context. The graph withholds `6.SP.B.5` for this task.
+
+**IM1 examples.** Of 54 proposed links for 32 worked examples, 43 fit 29 examples. In Lesson 4.2, identifying an undefined slope does not require graphing the solution set of an equation. In Lesson 10.3, Examples 1 and 2 use lengths from a diagram. Neither uses coordinates. Keep these three exceptions separate from the nine earlier skill exceptions. Lesson 1.1 Example 3 uses letters for lengths. The three numerical translation tasks still have no exponent or variable credit.
+
+**IM1 reports.** All 101 standards have definitions. The [saved report](../../../apps/integrated-math-1/curriculum/skill-graph/projection/teacher-evidence-map.json) now lists 1,451 distinct pairs of records and standards. The previous correction removed 25 rejected entries, six withdrawn links and eight repeats. The new review added 580 pairs to the remaining 871. Of the 1,451 pairs, 696 refer to worked examples. The [comparison](../../../apps/integrated-math-1/__tests__/curriculum/scoped-standards.test.ts) removed 202 guided practice counts that the graph could not substantiate. The report counts no guided or independent activities for these standard links. These counts do not measure student mastery.
+
+**IM2.** Six skills and three examples now have 12 draft links. One skill has a direct link. The other 11 links describe components. Keep the 124 alignment exceptions separate. Example 13.5.028 asks students to solve a cosecant inequality. The other 123 records still need content review. The draft links in Lessons 4.7 and 4.8 remain in review.
 
 The [proposal check](../../../scripts/__tests__/align-standards.test.ts) keeps lesson codes off tasks with alignment exceptions in all four courses. The IM1 proposal includes 44 additional explanations from lessons that focus on mathematical practice. These proposals change no course file.
-
-The saved IM1 teacher report now lists 871 distinct pairs of records and standards. The old count of 910 included 25 rejected entries, six withdrawn links and eight repeats. Of the 871 pairs, 653 refer to worked examples. The review file preserves disabled records without the rejected codes. A worked example does not establish student mastery. These file checks do not verify live grades.
 
 The check found two duplicate links in IM1 Lesson 10.4. Each distance skill now has one link to the lesson. Each link cites the worksheet problems. The check keeps the reviewed IM2 prerequisite, IM3 rendering information and AP practice generators.
 
 After all four graphs pass, use `--review-dir <new-directory>` to write additional draft suggestions for review. The command leaves each course file unchanged. It does not propose prerequisites from lesson order. Never use a suggestion file as a replacement course graph.
+
+### Check IM1 practice availability on 26 December
+
+The [lesson page](../../../apps/integrated-math-1/app/curriculum/%5Bslug%5D/page.tsx) loads 93 [lesson checkpoints](../../../apps/integrated-math-1/lib/lesson-practice.ts). Students can save guided checks. These checks do not enter spaced review. Teachers can see the recorded answers. The saved activity file has 288 placeholder rows and three translation rows. The lesson route does not use those rows.
+
+[Daily practice](../../../apps/integrated-math-1/app/student/practice/page.tsx) uses the student queue. When no work is due, students can select **Choose a lesson** or **Return to dashboard**. Keep the draft translation pilot unavailable. Before release, verify that the queue policy uses the identifier on the review card. A skill identifier cannot serve as a Common Core code. Verify the deployed routes at school.
 
 ### Cross-course matches before the app move on 23 December
 
@@ -2806,7 +2818,7 @@ The second local check covered both pages of the administration list. It found 5
 
 **Grading.** Follow the [practice requirements](./spec.md). The server checks supported answers. A teacher checks explanations and proofs against a rubric when the software cannot verify them. The [preliminary artificial intelligence grading pilot](./bm2-workbook-scope.md) covers Business Math workbooks only. The [math evaluation plan](../../archive/openrouter-sdk-ai-layer_20261114/spec.md#follow-up-work) reserves a later evaluation against work that teachers have graded. The high school courses have no active artificial intelligence grader. A checkpoint score cannot establish mastery of a whole standard.
 
-**IM2 standards.** Check existing records before migration. The revised seed preserves local edits. The description of A-REI.B.4 now includes the derivation, the solution methods and complex roots. Keep three local examples open. Examples 13.4.021 and 13.4.022 apply identities. Neither proves them. Example 13.5.030 uses the tangent period. Example 13.5.028 now has a local alignment exception for the cosecant inequality. The local list lacks F-TF.A.3 and F-TF.A.4. Preserve the component links and the alignment exception in the shared graph.
+**IM2 standards.** Check existing records before migration. The revised seed preserves local edits. The description of A-REI.B.4 now includes the derivation, the solution methods and complex roots. Examples 13.4.021 and 13.4.022 apply identities. Neither proves them. Example 13.5.030 uses the tangent period. Keep the draft component links for these examples. The local catalog now includes F-TF.A.3 and F-TF.A.4. Example 13.5.028 retains the exception for the cosecant inequality.
 
 ### Saved IM1 practice on 21 December
 
