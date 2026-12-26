@@ -225,7 +225,7 @@ export default function CurriculumPage() {
           geometry.
         </p>
         <p className="mt-2 text-sm">
-          Sign in to read the published lesson notes and Common Core standards.
+          You need an account to open published lessons and read the Common Core standards.
         </p>
       </div>
 

@@ -26,10 +26,12 @@ it("lists all 93 lessons in module order with the titles from the 14 lesson seed
   for (const link of links) {
     const [unit, number] = link.textContent!.split(" ")[0].split("-");
     expect(link).toHaveAttribute("href", `/curriculum/module-${unit}-lesson-${number}`);
+    expect(link).toHaveClass("underline");
     expect(document.getElementById("module-" + unit)).toContainElement(link);
   }
   expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(14);
   expect(screen.getByText(/14 modules, 93 lessons/)).toBeVisible();
+  expect(screen.getByText(/You need an account to open published lessons/)).toBeVisible();
   expect(screen.queryByText(/normal distributions/i)).toBeNull();
 });
 

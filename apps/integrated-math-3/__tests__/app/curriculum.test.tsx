@@ -1,6 +1,8 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 
+const claims = vi.hoisted(() => vi.fn().mockResolvedValue(null));
+vi.mock("@/lib/auth/server", () => ({ getServerSessionClaims: claims }));
 vi.mock("@/lib/convex/server", () => ({
   fetchQuery: vi.fn().mockResolvedValue([
     {
@@ -47,6 +49,48 @@ vi.mock("@/lib/convex/server", () => ({
 }));
 
 describe("CurriculumPage", () => {
+  it("links every published lesson, including the last lesson in a long module", async () => {
+    const { fetchQuery } = await import("@/lib/convex/server");
+    const { default: CurriculumPage } = await import("@/app/curriculum/page");
+    const lessons = Array.from({ length: 7 }, (_, i) => ({
+      id: "lesson" + i,
+      slug: "module-9-lesson-" + (i + 1),
+      title: "Angles " + (i + 1),
+      orderIndex: i + 1,
+    }));
+    vi.mocked(fetchQuery).mockResolvedValueOnce([{ unitNumber: 9, lessons }]);
+    render(await CurriculumPage());
+    const links = screen.getByRole("article").querySelectorAll("a");
+    expect(links).toHaveLength(lessons.length);
+    for (const [i, lesson] of lessons.entries()) {
+      expect(links[i]).toHaveAccessibleName("Lesson 9." + (i + 1) + " " + lesson.title);
+      expect(links[i]).toHaveAttribute("href", "/student/lesson/" + lesson.slug);
+      expect(links[i]).toHaveClass("underline");
+    }
+    expect(screen.getByRole("link", { name: /sign in/i })).toHaveAttribute("href", "/auth/login");
+    expect(screen.queryByText(/more lessons/)).toBeNull();
+  });
+
+  it("omits the sign-in block for a signed-in student", async () => {
+    claims.mockResolvedValueOnce({ role: "student" });
+    const { default: CurriculumPage } = await import("@/app/curriculum/page");
+    render(await CurriculumPage());
+    expect(screen.queryByRole("link", { name: /sign in/i })).toBeNull();
+    expect(screen.queryByText(/Ready to begin/)).toBeNull();
+    expect(screen.getByRole("link", { name: /Intro to Quadratics/ })).toHaveAttribute(
+      "href",
+      "/student/lesson/intro-quadratics",
+    );
+  });
+
+  it("reports an empty catalog when there are no published course lessons", async () => {
+    const { fetchQuery } = await import("@/lib/convex/server");
+    vi.mocked(fetchQuery).mockResolvedValueOnce([]);
+    const { default: CurriculumPage } = await import("@/app/curriculum/page");
+    render(await CurriculumPage());
+    expect(screen.getByText("No published lessons are available.")).toBeVisible();
+    expect(screen.queryByText(/0 modules across/)).toBeNull();
+  });
   it("reads the published curriculum on each request", async () => {
     const page = await import("@/app/curriculum/page");
     expect(page).toHaveProperty("dynamic", "force-dynamic");
