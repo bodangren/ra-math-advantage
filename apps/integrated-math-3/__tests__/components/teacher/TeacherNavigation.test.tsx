@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, within } from "@testing-library/react";
+import { LessonPageLayout } from "@/components/textbook/LessonPageLayout";
 import TeacherLayout from "@/app/teacher/layout";
 
 const mock = vi.hoisted(() => ({
@@ -28,6 +29,27 @@ describe("Teacher navigation", () => {
     mock.session.mockRejectedValueOnce(new Error("redirect"));
     await expect(TeacherLayout({ children: "Private" })).rejects.toThrow("redirect");
     expect(mock.session).toHaveBeenCalledWith("/auth/login", "/student/dashboard");
+  });
+
+  it("offers one dashboard exit in a lesson preview and keeps the teacher route", async () => {
+    mock.path.mockReturnValue("/teacher/lesson/intro");
+    const preview = (
+      <LessonPageLayout
+        lessonTitle="Linear Functions"
+        moduleLabel="Module 1"
+        lessonNumber={1}
+        phases={[]}
+        showTeacherPreviewBadge
+      >
+        Teacher content
+      </LessonPageLayout>
+    );
+    render(await TeacherLayout({ children: preview }));
+    expect(screen.getByText("Teacher Preview")).toBeVisible();
+    expect(screen.getByRole("link", { name: /dashboard/i })).toHaveAttribute(
+      "href",
+      "/teacher/dashboard",
+    );
   });
 
   it.each([
