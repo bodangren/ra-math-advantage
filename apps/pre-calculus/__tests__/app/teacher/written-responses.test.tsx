@@ -386,6 +386,64 @@ it("exports only the scored practice fields and clears the review key on a page 
   expect(screen.queryByLabelText("Score")).toBeNull();
 });
 
+it.each([0, 1, 2])(
+  "shows %i correct new problems for a missed step separately from transfer",
+  async (correct) => {
+    const [latest, older] = practiceHistory.page;
+    const signStep = {
+      title: "Test signs between consecutive roots",
+      earlierLesson: "Integrated Math 3, Lesson 1.7",
+      partId: "signs",
+      missedAt: 4 - correct,
+      correct,
+    };
+    mocks.query.mockResolvedValueOnce({
+      ...practiceHistory,
+      invalid: 0,
+      page: [
+        {
+          ...latest,
+          attempt: 4,
+          score: correct ? 4 : 3,
+          missed: correct ? [] : ["signs"],
+          stepProgress: [
+            signStep,
+            {
+              title: "Include boundary and isolated solutions",
+              earlierLesson: signStep.earlierLesson,
+              partId: "solution",
+              missedAt: 1,
+              correct: 3,
+            },
+          ],
+        },
+        { ...older, missed: ["signs", "solution"] },
+      ],
+    });
+    render(await practicePage());
+    const [current, prior] = screen.getAllByRole("listitem");
+    expect(current).toHaveTextContent("Step practice");
+    expect(current).toHaveTextContent("Only new questions count.");
+    expect(current).toHaveTextContent("The practice goal is 3 correct answers per step.");
+    expect(current).toHaveTextContent(signStep.earlierLesson);
+    const signs = screen.getByText(signStep.title).closest("section");
+    expect(signs).toHaveTextContent(`Last miss on attempt ${signStep.missedAt}.`);
+    expect(signs).toHaveTextContent(`Correct since then · ${correct} of 3`);
+    expect(signs).toHaveTextContent("Ask the student to explain this step.");
+    expect(signs).not.toHaveTextContent("separate work");
+    const boundary = screen.getByText("Include boundary and isolated solutions").closest("section");
+    expect(boundary).toHaveTextContent("Last miss on attempt 1.");
+    expect(boundary).toHaveTextContent("Correct since then · 3 of 3");
+    expect(boundary).toHaveTextContent("Check this step on separate work in a different context.");
+    expect(prior).not.toHaveTextContent("Step practice");
+    expect(screen.getByText(/no mastery credit/)).toBeVisible();
+    expect(screen.getByLabelText("AP Precalculus practice rows")).toHaveValue(
+      `APPC\ttransfer.v1\t2026-12-21T00:00:01.987Z\t760\t4\t${correct ? 4 : 3}\t4\t${correct ? "-" : "signs"}\n` +
+        "APPC\ttransfer.v1\t2026-12-20T23:59:59.987Z\t760\t1\t2\t4\tsigns,solution",
+    );
+  },
+);
+
 it("continues through a practice page with no skill checks", async () => {
   mocks.query.mockResolvedValueOnce({ ...practiceHistory, page: [], invalid: 0 });
   render(await practicePage("learner", "next"));

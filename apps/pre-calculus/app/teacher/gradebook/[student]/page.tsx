@@ -85,6 +85,30 @@ export default async function TeacherResponses({
                         Attempt {item.attempt} · {item.score}/{item.maxScore} ·{" "}
                         {formatSchoolTime(item.submittedAt)}
                       </p>
+                      {!!item.stepProgress?.length && (
+                        <div className="my-3 space-y-2 [overflow-wrap:anywhere]">
+                          <h2 className="font-semibold">Step practice</h2>
+                          <p>
+                            Only new questions count. The practice goal is 3 correct answers per
+                            step.
+                          </p>
+                          {item.stepProgress.map((step) => (
+                            <section key={step.partId}>
+                              <h3 className="font-medium">{step.title}</h3>
+                              <p>{step.earlierLesson}</p>
+                              <p>
+                                Last miss on attempt {step.missedAt}. Correct since then ·{" "}
+                                {step.correct} of 3
+                              </p>
+                              <p>
+                                {step.correct === 3
+                                  ? "Check this step on separate work in a different context."
+                                  : "Ask the student to explain this step."}
+                              </p>
+                            </section>
+                          ))}
+                        </div>
+                      )}
                       <SharedStepReview steps={item.sharedSteps} />
                     </li>
                   ))}

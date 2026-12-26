@@ -1,6 +1,7 @@
 import {
   transferReview,
   verifiedTransfer,
+  transferProgress,
   saveTransfer,
   studentTask,
   transferState,
@@ -798,6 +799,17 @@ export const getTeacherPractice = internalQuery({
       score: v.number(),
       maxScore: v.number(),
       missed: v.array(v.string()),
+      stepProgress: v.optional(
+        v.array(
+          v.object({
+            title: v.string(),
+            earlierLesson: v.string(),
+            partId: v.string(),
+            missedAt: v.number(),
+            correct: v.number(),
+          }),
+        ),
+      ),
       sharedSteps: v.optional(v.array(sharedStep)),
     }),
   ).extend({ name: v.string(), username: v.string(), invalid: v.number() }),
@@ -810,6 +822,7 @@ export const getTeacherPractice = internalQuery({
       .withIndex("by_user", (q) => q.eq("userId", learnerId))
       .order("desc")
       .paginate(paginationOpts);
+    const seen = new Set<string>();
     const attempts = await Promise.all(
       page
         .filter(
@@ -819,11 +832,18 @@ export const getTeacherPractice = internalQuery({
               s.submissionData.activityId.endsWith(".transfer.v1")),
         )
         .map(async (s) => {
+          const newest = paginationOpts.cursor === null && !seen.has(s.activityId);
+          seen.add(s.activityId);
           const attempt = await verifiedTransfer(ctx, s);
-          return attempt && { ...attempt, ...(s.sharedSteps && { sharedSteps: s.sharedSteps }) };
+          if (!attempt) return null;
+          const progress = newest
+            ? await transferProgress(ctx, learnerId, s.activityId, attempt.row, attempt.attempt)
+            : {};
+          return { ...attempt, ...progress, ...(s.sharedSteps && { sharedSteps: s.sharedSteps }) };
         }),
     );
     const verified = attempts.filter((row) => row !== null);
+
     return {
       name: learner.displayName ?? learner.username,
       username: learner.username,
@@ -1385,14 +1405,25 @@ export const getTransferPractice = internalQuery({
   args: transferArgs,
   handler: async (ctx, { learnerId, row }) => {
     const state = await currentTransfer(ctx, learnerId, row);
-    return state ? studentTask(state) : null;
+    if (!state) return null;
+    const task = studentTask(state);
+    if (task.last)
+      Object.assign(
+        task.last,
+        await transferProgress(ctx, learnerId, state.item._id, row, task.last.attempt),
+      );
+    return task;
   },
 });
 export const submitTransferPractice = internalMutation({
   args: { ...transferArgs, attempt: v.number(), answers: v.record(v.string(), v.string()) },
   handler: async (ctx, { learnerId, row, attempt, answers }) => {
     const state = await currentTransfer(ctx, learnerId, row);
-    return state ? saveTransfer(ctx, state, learnerId, attempt, answers) : null;
+    if (!state) return null;
+    const saved = await saveTransfer(ctx, state, learnerId, attempt, answers);
+    if (saved)
+      Object.assign(saved, await transferProgress(ctx, learnerId, state.item._id, row, attempt));
+    return saved;
   },
 });
 

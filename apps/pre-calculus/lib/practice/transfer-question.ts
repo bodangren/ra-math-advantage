@@ -25,7 +25,16 @@ export type SharedStep = {
   }[];
 };
 
+export type StepProgress = {
+  title: string;
+  earlierLesson: string;
+  partId: string;
+  missedAt: number;
+  correct: number;
+};
+
 export type TransferResult = {
+  stepProgress?: StepProgress[];
   review?: Pick<TransferQuestion, "prompt" | "points" | "semiLog" | "wave"> & {
     parts: {
       id: string;

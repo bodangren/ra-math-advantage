@@ -1,3 +1,9 @@
+import {
+  runRealT6Loop,
+  type StudentMisconceptionLoopState,
+} from "@math-platform/knowledge-space-practice";
+import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
+import { recoveryChecks } from "../lib/practice/transfer-recovery";
 import { numericAnswer } from "@math-platform/practice-core";
 import type { Doc, Id } from "./_generated/dataModel";
 import type { QueryCtx, MutationCtx } from "./_generated/server";
@@ -32,6 +38,7 @@ import { matricesTransfer } from "../lib/practice/matrices-transfer";
 import { representationsTransfer } from "../lib/practice/representations-transfer";
 import { ratesTransfer } from "../lib/practice/rates-transfer";
 import type {
+  StepProgress,
   TransferQuestion,
   TransferTask,
   TransferResult,
@@ -351,6 +358,8 @@ function gradeTransfer(
   saved?: Doc<"activity_submissions">,
 ) {
   const question = transferTask(skill.row, attempt, saved);
+  const status: "submitted" | "graded" =
+    saved?.submissionData?.status === "submitted" ? "submitted" : "graded";
   if (Object.keys(answers).length !== question.parts.length) return null;
   const parts = [];
   const missed: string[] = [];
@@ -362,7 +371,16 @@ function gradeTransfer(
     const isCorrect =
       typeof part.answer === "number" ? exactAmount(rawAnswer, part.answer) : value === part.answer;
     if (!isCorrect) missed.push(part.label + " — " + part.feedback);
-    parts.push({ partId: part.id, rawAnswer, isCorrect, score: Number(isCorrect), maxScore: 1 });
+    // This form offers hints and worked steps only after the score is final.
+    // Older submissions did not record assistance. Keep that evidence unknown.
+    parts.push({
+      partId: part.id,
+      rawAnswer,
+      isCorrect,
+      score: Number(isCorrect),
+      maxScore: 1,
+      ...(status === "graded" ? { hintsUsed: 0, revealStepsSeen: 0 } : {}),
+    });
   }
   const stableActivityId = stableId(skill);
   return {
@@ -373,8 +391,8 @@ function gradeTransfer(
     submissionData: {
       contractVersion: "practice.v1",
       activityId: stableActivityId,
-      mode: "independent_practice",
-      status: "submitted",
+      mode: "independent_practice" as const,
+      status,
       attemptNumber: attempt,
       submittedAt: new Date(now).toISOString(),
       answers,
@@ -383,13 +401,11 @@ function gradeTransfer(
   };
 }
 
-// Recheck the original question before exporting an attempt. Never export student answers.
-export async function verifiedTransfer(ctx: QueryCtx, saved: Doc<"activity_submissions">) {
-  const skill = skills.find((s) => stableId(s) === saved.stableActivityId);
+function checkedGrade(skill: Skill, saved: Doc<"activity_submissions">) {
   const { attemptOrdinal: attempt, submittedAt, submissionData } = saved;
   const answers = submissionData?.answers;
   if (
-    !skill ||
+    saved.stableActivityId !== stableId(skill) ||
     !attempt ||
     !Number.isSafeInteger(attempt) ||
     attempt < 1 ||
@@ -403,8 +419,7 @@ export async function verifiedTransfer(ctx: QueryCtx, saved: Doc<"activity_submi
     saved.alternate ||
     !answers ||
     typeof answers !== "object" ||
-    Array.isArray(answers) ||
-    (await available(ctx, skill))?._id !== saved.activityId
+    Array.isArray(answers)
   )
     return null;
   const grade = gradeTransfer(skill, attempt, answers, submittedAt, saved);
@@ -415,6 +430,17 @@ export async function verifiedTransfer(ctx: QueryCtx, saved: Doc<"activity_submi
     !sameActivityJson(grade.submissionData, submissionData)
   )
     return null;
+  return grade;
+}
+
+// Recheck the original question before exporting an attempt. Never export student answers.
+export async function verifiedTransfer(ctx: QueryCtx, saved: Doc<"activity_submissions">) {
+  const skill = skills.find((s) => stableId(s) === saved.stableActivityId);
+  if (!skill || (await available(ctx, skill))?._id !== saved.activityId) return null;
+  const grade = checkedGrade(skill, saved);
+  if (!grade) return null;
+  const { attemptNumber: attempt } = grade.submissionData;
+  const { submittedAt } = saved;
   return {
     row: skill.row,
     title: skill.title,
@@ -424,6 +450,73 @@ export async function verifiedTransfer(ctx: QueryCtx, saved: Doc<"activity_submi
     maxScore: grade.maxScore,
     missed: missedParts(grade.submissionData.parts),
   };
+}
+
+// The student and teacher see the same practice history. Never update credit here.
+export async function transferProgress(
+  ctx: QueryCtx,
+  learnerId: Id<"profiles">,
+  activityId: Id<"activities">,
+  row: number,
+  attempt: number,
+): Promise<{ stepProgress?: StepProgress[] }> {
+  if (attempt < 2) return {};
+  const skill = skills.find((s) => s.row === row);
+  if (!skill) return {};
+  // Each skill has 12 new questions, or 24 for the two conjugate forms.
+  // Include one more row to detect a duplicate at the edge of the first cycle.
+  const limit = row === 776 ? 24 : 12;
+  const rows = await ctx.db
+    .query("activity_submissions")
+    .withIndex("by_user_and_activity_and_attempt_ordinal", (q) =>
+      q.eq("userId", learnerId).eq("activityId", activityId),
+    )
+    .take(limit + 1);
+  if (rows.length !== Math.min(attempt, limit + 1)) return {};
+  const seen = new Set<string>();
+  const steps = new Map<string, StepProgress>();
+  let state: StudentMisconceptionLoopState = { active: [], cleanStreaks: {} };
+  for (const [i, saved] of rows.entries()) {
+    if (saved.attemptOrdinal !== i + 1 || (i && saved.submittedAt < rows[i - 1].submittedAt))
+      return {};
+    if (i === limit) break;
+    const grade = checkedGrade(skill, saved);
+    if (!grade) return {};
+    const data = grade.submissionData;
+    // Old conjugate attempts could use the same question twice.
+    const question = data.parts[0].partId + ":" + (i % 12);
+    if (seen.has(question)) continue;
+    seen.add(question);
+    const bindings = new Map<string, string[]>();
+    const parts = data.parts.map((part) => {
+      const [check] = recoveryChecks(row, [part.partId]);
+      if (!check) return part;
+      const { title, earlierLesson } = check;
+      bindings.set(part.partId, [title]);
+      if (part.isCorrect) return part;
+      if (steps.get(title)?.missedAt !== i + 1)
+        steps.set(title, {
+          title,
+          earlierLesson,
+          partId: part.partId,
+          missedAt: i + 1,
+          correct: 0,
+        });
+      return { ...part, misconceptionTags: [title] };
+    });
+    if (!steps.size) continue;
+    const result = runRealT6Loop({
+      submission: buildPracticeSubmissionEnvelope({ ...data, parts }),
+      state,
+      resolutionThreshold: 3,
+      affectedSkillsByMisconception: new Map([...steps.keys()].map((title) => [title, [title]])),
+      verifiedSkillIdsByPart: bindings,
+    });
+    state = result.updatedState;
+    for (const title of result.active) steps.get(title)!.correct = state.cleanStreaks[title];
+    for (const title of result.resolved) steps.get(title)!.correct = 3;
+  }
+  return steps.size ? { stepProgress: [...steps.values()] } : {};
 }
 
 export async function saveTransfer(

@@ -414,26 +414,27 @@ const previous = {
 };
 const [check] = recoveryChecks(task.row, previous.missed);
 const shareButton = { name: "Share these steps" };
-function finishCheck(retry: boolean) {
-  fireEvent.click(screen.getByText(check.title));
+function finishCheck(retry: boolean, region?: HTMLElement) {
+  const panel = region ? within(region) : screen;
+  fireEvent.click(panel.getByText(check.title));
   const stages = retry
     ? (["step", "retry", "returnTask"] as const)
     : (["step", "returnTask"] as const);
   const responses = stages.map((stage) => {
     const q = check[stage];
     const choice = stage === "step" && retry ? q.choices.find((a) => a !== q.answer)! : q.answer;
-    expect(screen.queryByText(shareButton.name)).toBeNull();
-    fireEvent.click(screen.getByLabelText(choice));
-    fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
+    expect(panel.queryByText(shareButton.name)).toBeNull();
+    fireEvent.click(panel.getByLabelText(choice));
+    fireEvent.click(panel.getByRole("button", { name: "Check answer" }));
     if (stage !== "returnTask")
       fireEvent.click(
-        screen.getByRole("button", {
+        panel.getByRole("button", {
           name: stage === "step" && retry ? "Try the step again" : "Try a new problem",
         }),
       );
     return { stage, prompt: q.prompt, choice, correct: choice === q.answer };
   });
-  fireEvent.click(screen.getByText("Review your steps"));
+  fireEvent.click(panel.getByText("Review your steps"));
   return { title: check.title, earlierLesson: check.earlierLesson, responses };
 }
 
@@ -566,3 +567,106 @@ it.each(["share", "submit"])(
     expect(post).toHaveBeenCalledTimes(1);
   },
 );
+
+function stepProgress(correct: number) {
+  return {
+    title: check.title,
+    earlierLesson: check.earlierLesson,
+    partId: "increasing",
+    missedAt: 1,
+    correct,
+  };
+}
+
+const perfect = {
+  ...previous,
+  submissionId: "later-attempt",
+  score: 2,
+  missed: [],
+  feedback: "All parts are correct.",
+};
+const progressRegion = { name: "Progress on earlier steps" };
+
+it("keeps an earlier check private after a correct result and returns to the skill check", async () => {
+  const response = { ...perfect, attempt: 2, stepProgress: [stepProgress(1)] };
+  const post = vi.fn().mockResolvedValue(Response.json(response));
+  vi.stubGlobal("fetch", post);
+  render(<TransferPractice task={{ ...task, attempt: 2, last: previous }} />);
+  fireEvent.change(screen.getByLabelText("Rise"), { target: { value: "2" } });
+  fireEvent.click(screen.getByLabelText("Up"));
+  fireEvent.click(screen.getByRole("button", { name: "Check my work" }));
+  expect(await screen.findByText("Result · 2/2")).toBeVisible();
+  const panel = screen.getByRole("region", progressRegion);
+  expect(panel).toHaveTextContent("Missed on attempt 1");
+  expect(panel).toHaveTextContent("Only new questions count.");
+  expect(panel).toHaveTextContent("1 of 3");
+  expect(panel).toHaveTextContent(check.earlierLesson);
+  expect(panel).toHaveTextContent(/no mastery credit/i);
+  expect(screen.queryByRole("region", { name: "Earlier steps to check" })).toBeNull();
+  finishCheck(false);
+  expect(screen.queryByText(shareButton.name)).toBeNull();
+  expect(within(panel).getByRole("link", { name: "Return to the skill check" })).toHaveAttribute(
+    "href",
+    "#skill-check",
+  );
+  expect(document.getElementById("skill-check")).toHaveTextContent("Try another question");
+  expect(post).toHaveBeenCalledTimes(1);
+});
+
+it.each([0, 2, 3])(
+  "restores %i of 3 correct problems without inferring mastery from the last score",
+  (correct) => {
+    const last = { ...perfect, attempt: 4, stepProgress: [stepProgress(correct)] };
+    render(<TransferPractice task={{ ...task, attempt: 5, last }} />);
+    expect(screen.getByText("Previous result · 2/2")).toBeVisible();
+    const panel = screen.getByRole("region", progressRegion);
+    expect(panel).toHaveTextContent(correct + " of 3");
+    expect(panel).toHaveTextContent(check.title);
+    expect(panel).toHaveTextContent(check.earlierLesson);
+    expect(panel).toHaveTextContent(/no mastery credit/i);
+    expect(panel).not.toHaveTextContent(/mastered/i);
+    if (correct === 3) {
+      expect(panel).toHaveTextContent("Practice goal met");
+      expect(panel.querySelector("details")).toBeNull();
+    } else {
+      expect(panel).not.toHaveTextContent("Practice goal met");
+      expect(panel.querySelector("summary")).toHaveTextContent(check.title);
+    }
+    expect(screen.getByRole("button", { name: "Check my work" })).toBeEnabled();
+  },
+);
+
+it("separates an older step from a shareable current miss without duplicate checks", () => {
+  const [other] = recoveryChecks(task.row, ["decreasing"]);
+  const last = {
+    ...previous,
+    attempt: 3,
+    stepProgress: [
+      { ...stepProgress(0), missedAt: 3 },
+      {
+        ...stepProgress(1),
+        title: other.title,
+        earlierLesson: other.earlierLesson,
+        partId: "decreasing",
+      },
+    ],
+  };
+  render(<TransferPractice task={{ ...task, attempt: 4, last }} />);
+  const old = screen.getByRole("region", progressRegion);
+  expect(old).toHaveTextContent(other.title);
+  expect(old).not.toHaveTextContent(check.title);
+  const current = screen.getByRole("region", { name: "Earlier steps to check" });
+  expect(current).toHaveTextContent(check.title);
+  expect(old.querySelector("summary")!.id).not.toBe(current.querySelector("summary")!.id);
+  finishCheck(false, current);
+  expect(within(current).getByRole("button", shareButton)).toBeEnabled();
+});
+
+it("keeps help available for the latest miss on a repeated problem", () => {
+  const last = { ...previous, attempt: 13, stepProgress: [stepProgress(3)] };
+  render(<TransferPractice task={{ ...task, attempt: 14, last }} />);
+  const current = screen.getByRole("region", { name: "Earlier steps to check" });
+  expect(within(current).getByText(check.title)).toBeVisible();
+  expect(screen.queryByText("Practice goal met")).toBeNull();
+  expect(screen.getAllByText(check.title)).toHaveLength(1);
+});

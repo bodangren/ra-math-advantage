@@ -977,3 +977,156 @@ it("keeps other students visible when a former class member has moved schools", 
   rows.auth_credentials![0]!.isActive = false;
   await expect(teacher()).rejects.toThrow("Forbidden");
 });
+
+function attemptAnswers(row: number, attempt: number, ...wrong: string[]) {
+  return Object.fromEntries(
+    transferTask(row, attempt).parts.map((p) => [
+      p.id,
+      wrong.includes(p.id)
+        ? (p.choices?.find((c) => c !== p.answer) ?? "999999")
+        : String(p.answer),
+    ]),
+  );
+}
+
+it("counts distinct problems once per missed operation and shows the same practice progress to both roles", async () => {
+  const { seed, submit, rows, read, history } = setup();
+  await seed();
+  const slope = recoveryChecks(859, ["rate1"])[0];
+  const rank = recoveryChecks(859, ["order"])[0];
+  const first = await submit(859, 1, attemptAnswers(859, 1, "rate1", "rate2"));
+  expect(first.missed).toEqual(["rate1", "rate2"]);
+  const next = attemptAnswers(859, 2, "order");
+  const second = await submit(859, 2, next);
+  expect(second.stepProgress).toContainEqual({
+    title: slope.title,
+    earlierLesson: slope.earlierLesson,
+    partId: "rate1",
+    missedAt: 1,
+    correct: 1,
+  });
+  expect(await submit(859, 2, next)).toEqual(second);
+  expect((await read(859)).last).toEqual(second);
+  expect((await history(null, 1)).page[0].stepProgress).toEqual(second.stepProgress);
+  await submit(862, 1, attemptAnswers(862, 1));
+  expect((await read(859)).last).toEqual(second);
+  const third = await submit(859, 3, attemptAnswers(859, 3, "rate3"));
+  expect(third.stepProgress).toContainEqual(
+    expect.objectContaining({ title: slope.title, missedAt: 3, correct: 0 }),
+  );
+  expect(third.stepProgress).toContainEqual(
+    expect.objectContaining({ title: rank.title, missedAt: 2, correct: 1 }),
+  );
+  for (const attempt of [4, 5, 6]) {
+    const result = await submit(859, attempt, attemptAnswers(859, attempt));
+    expect(result.stepProgress).toContainEqual(
+      expect.objectContaining({ title: slope.title, missedAt: 3, correct: attempt - 3 }),
+    );
+  }
+  const latest = (await read(859)).last;
+  const page = await history(null, 2);
+  expect(page.page[0].stepProgress).toEqual(latest.stepProgress);
+  expect(page.page[1].stepProgress).toBeUndefined();
+  expect((await history(page.continueCursor, 2)).page[0].stepProgress).toBeUndefined();
+  expect(rows.learning_evidence).toEqual([]);
+  expect(rows.srs_cards).toEqual([]);
+  expect(rows.activity_submissions).toHaveLength(7);
+});
+
+it("keeps absent operations open and combines equivalent conjugate parts across question types", async () => {
+  const { seed, submit } = setup();
+  await seed();
+  await submit(776, 1, attemptAnswers(776, 1, "real", "multiplicity"));
+  const second = await submit(776, 2, attemptAnswers(776, 2));
+  expect(second.stepProgress).toContainEqual(
+    expect.objectContaining({ partId: "real", correct: 1 }),
+  );
+  expect(second.stepProgress).toContainEqual(
+    expect.objectContaining({ partId: "multiplicity", correct: 0 }),
+  );
+});
+
+it("ignores repeated questions and does not use older scores as evidence of no assistance", async () => {
+  const { seed, submit, rows, read, history } = setup();
+  await seed();
+  for (let i = 1; i <= 13; i++)
+    await submit(859, i, attemptAnswers(859, i, ...(i === 10 ? ["rate1"] : [])));
+  const progress = async () => (await read(859)).last.stepProgress;
+  expect(await progress()).toContainEqual(
+    expect.objectContaining({ partId: "rate1", missedAt: 10, correct: 2 }),
+  );
+  const data = rows.activity_submissions![10].submissionData;
+  expect(data.parts[0]).toMatchObject({ hintsUsed: 0, revealStepsSeen: 0 });
+  data.status = "submitted";
+  for (const part of data.parts) {
+    delete part.hintsUsed;
+    delete part.revealStepsSeen;
+  }
+  expect((await history(null, 20)).invalid).toBe(0);
+  expect(await progress()).toContainEqual(expect.objectContaining({ partId: "rate1", correct: 1 }));
+});
+
+it.each(["duplicate", "missing", "time", "hints", "changed", "unscored", "wrong mode"])(
+  "does not infer progress from %s records",
+  async (kind) => {
+    const { seed, submit, rows, read, history } = setup();
+    await seed();
+    for (let i = 1; i <= 4; i++)
+      await submit(859, i, attemptAnswers(859, i, ...(i === 1 ? ["rate1"] : [])));
+    const records = rows.activity_submissions!;
+    const item = records[1];
+    if (kind === "duplicate") records.splice(1, 0, structuredClone(item));
+    if (kind === "missing") records.splice(1, 1);
+    if (kind === "time") item.submittedAt = item.gradedAt = item.createdAt = item.updatedAt = 1;
+    if (kind === "hints") item.submissionData.parts[0].hintsUsed = 1;
+    if (kind === "changed") item.submissionData.answers.rate1 = "4567";
+    if (kind === "unscored") delete item.submissionData.parts[0].isCorrect;
+    if (kind === "wrong mode") item.submissionData.mode = "guided_practice";
+    expect((await read(859)).last.stepProgress).toBeUndefined();
+    expect((await history()).page[0].stepProgress).toBeUndefined();
+  },
+);
+
+it("verifies every missed operation against the next three questions on all 112 skill checks", async () => {
+  const { seed, rows, submit, read } = setup();
+  await seed();
+  let count = 0;
+  let groups = 0;
+  for (const activity of rows.activities!.filter(
+    (a) => a.componentKey === "precalculus-transfer",
+  )) {
+    const row = activity.props.row;
+    const fields = transferTask(row, 1).parts.map((p) => p.id);
+    const checks = recoveryChecks(row, fields);
+    const first = await submit(row, 1, attemptAnswers(row, 1, ...fields));
+    expect(first.missed, String(row)).toEqual(fields);
+    for (const n of [2, 3, 4]) await submit(row, n, attemptAnswers(row, n));
+    const steps = (await read(row)).last.stepProgress;
+    expect(steps, String(row)).toHaveLength(checks.length);
+    for (const { title, earlierLesson } of checks) {
+      const present = [2, 3, 4].filter((n) =>
+        recoveryChecks(
+          row,
+          transferTask(row, n).parts.map((p) => p.id),
+        ).some((c) => c.title === title),
+      );
+      expect(steps, String(row)).toContainEqual(
+        expect.objectContaining({ title, earlierLesson, missedAt: 1, correct: present.length }),
+      );
+      groups++;
+    }
+    count++;
+  }
+  expect(count).toBe(112);
+  expect(groups).toBeGreaterThanOrEqual(112);
+}, 60000);
+
+it("shows a new miss on the same step instead of dropping its progress", async () => {
+  const { seed, submit, history } = setup();
+  await seed();
+  for (const i of [1, 2, 3])
+    await submit(859, i, attemptAnswers(859, i, ...(i === 2 ? [] : ["rate1"])));
+  expect((await history()).page[0].stepProgress).toEqual([
+    expect.objectContaining({ missedAt: 3, correct: 0 }),
+  ]);
+});

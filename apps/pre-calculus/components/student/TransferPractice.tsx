@@ -146,6 +146,10 @@ export function TransferPractice({
   const checks =
     latest && latest.score < latest.maxScore ? recoveryChecks(task.row, latest.missed) : [];
 
+  const progress = latest?.stepProgress?.filter(
+    (step) => step.missedAt < latest.attempt && !checks.some((check) => check.title === step.title),
+  );
+
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (busy.current || result) return;
@@ -279,6 +283,35 @@ export function TransferPractice({
                   returnId="skill-check"
                 />
               ))}
+            </section>
+          )}
+          {!!progress?.length && (
+            <section aria-label="Progress on earlier steps" className="space-y-3">
+              <h3>Progress on earlier steps</h3>
+              <p>Only new questions count. This practice gives no mastery credit.</p>
+              {progress.map((step, index) => {
+                const check =
+                  step.correct < 3 &&
+                  recoveryChecks(task.row, [step.partId]).find((item) => item.title === step.title);
+                return (
+                  <div key={step.missedAt + "-" + step.title} className="border-t pt-3">
+                    <p>
+                      {step.earlierLesson} · Missed on attempt {step.missedAt}
+                    </p>
+                    <p>{step.correct} of 3 correct answers on this step</p>
+                    {check ? (
+                      <LessonCheckPanel
+                        check={check}
+                        number={checks.length + index + 1}
+                        returnId="skill-check"
+                      />
+                    ) : (
+                      <p>{step.title}</p>
+                    )}
+                    {step.correct === 3 && <p className="font-semibold">Practice goal met</p>}
+                  </div>
+                );
+              })}
             </section>
           )}
           {target?.[4] && (
