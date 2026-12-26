@@ -23,12 +23,15 @@ export interface GradebookLesson {
 }
 
 export interface PracticeAndAssessmentData {
+  pendingReview?: boolean;
   completed: boolean;
   score: number | null;
   maxScore: number | null;
 }
 
 export interface AssessmentGrade {
+  hasPendingWorkbook?: boolean;
+  passingScore?: number;
   activityId: string;
   title: string;
   isWorkbook: boolean;
@@ -36,6 +39,28 @@ export interface AssessmentGrade {
   status: RawActivitySubmission["status"];
   score: number | null;
   maxScore: number | null;
+}
+
+export const defenseLabels = {
+  unrecorded: "Not recorded",
+  met: "Meets expectations",
+  revise: "Try again",
+};
+
+/** Apply the published threshold before rounding. An ungraded attempt cannot fail. */
+export function belowPassingScore(result: {
+  score: number | null;
+  maxScore: number | null;
+  passingScore?: number;
+}) {
+  const { score, maxScore, passingScore } = result;
+  return (
+    score != null &&
+    maxScore != null &&
+    maxScore > 0 &&
+    passingScore != null &&
+    (score / maxScore) * 100 < passingScore
+  );
 }
 
 export interface GradebookCell {
@@ -151,7 +176,7 @@ export function buildGradebookCell(
  * (case-insensitive, ascending). Original array is not mutated.
  * Stable: rows with identical names preserve their relative order.
  */
-export function sortRowsByName(rows: GradebookRow[]): GradebookRow[] {
+export function sortRowsByName<T extends { displayName: string }>(rows: T[]): T[] {
   return [...rows].sort((a, b) => {
     const nameA = a.displayName.toLowerCase();
     const nameB = b.displayName.toLowerCase();
@@ -169,11 +194,11 @@ export function sortRowsByName(rows: GradebookRow[]): GradebookRow[] {
 export function cellBgClass(color: CellColor): string {
   switch (color) {
     case "green":
-      return "bg-green-100 text-green-800";
+      return "bg-green-100 text-green-800 dark:bg-green-950 dark:text-green-200";
     case "yellow":
-      return "bg-yellow-100 text-yellow-800";
+      return "bg-yellow-100 text-yellow-800 dark:bg-yellow-950 dark:text-yellow-200";
     case "red":
-      return "bg-red-100 text-red-800";
+      return "bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-200";
     case "gray":
     default:
       return "bg-muted/30 text-muted-foreground";
@@ -267,6 +292,8 @@ export interface RawActivity {
 }
 
 export interface RawActivitySubmission {
+  passingScore?: number;
+  pendingReview?: boolean;
   id: string;
   userId: string;
   activityId: string;
@@ -386,8 +413,11 @@ export function assembleGradebookRows(
 
   // "userId|activityId" → submission (for quick lookup)
   const submissionByUserAndActivity = new Map<string, RawActivitySubmission>();
+  const pendingWorkbooks = new Set<string>();
   for (const submission of rawActivitySubmissions) {
+    if (submission.status === "draft") continue;
     const key = `${submission.userId}|${submission.activityId}`;
+    if (submission.isWorkbook && submission.status === "submitted") pendingWorkbooks.add(key);
     const prior = submissionByUserAndActivity.get(key);
     if (prior && isEarlierAttempt(submission, prior)) continue;
     submissionByUserAndActivity.set(key, submission);
@@ -420,13 +450,15 @@ export function assembleGradebookRows(
       const assessments: AssessmentGrade[] = [];
 
       for (const activityId of lessonActivityIds) {
-        const submission = submissionByUserAndActivity.get(`${student.id}|${activityId}`);
+        const key = `${student.id}|${activityId}`;
+        const submission = submissionByUserAndActivity.get(key);
         if (!submission) continue;
 
         if (submission.mode === "independent_practice") {
           independentPractice = {
             completed: submission.status === "submitted" || submission.status === "graded",
-            score: submission.score,
+            pendingReview: submission.pendingReview,
+            score: submission.pendingReview ? null : submission.score,
             maxScore: submission.maxScore,
           };
         } else if (submission.mode === "assessment") {
@@ -434,6 +466,10 @@ export function assembleGradebookRows(
             activityId,
             title: submission.activityTitle || (submission.isWorkbook ? "Workbook" : "Assessment"),
             isWorkbook: submission.isWorkbook === true,
+            ...(pendingWorkbooks.has(key) && submission.status !== "submitted"
+              ? { hasPendingWorkbook: true }
+              : {}),
+            passingScore: submission.passingScore,
             defenseStatus: submission.defenseStatus,
             status: submission.status,
             score: submission.score,

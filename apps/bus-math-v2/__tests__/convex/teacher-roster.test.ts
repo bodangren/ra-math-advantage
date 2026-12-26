@@ -154,6 +154,48 @@ function classroom() {
 }
 
 describe("Business Math teacher access", () => {
+  it("passes only the published numeric passing score to both gradebooks", async () => {
+    const { ctx, tables } = classroom();
+    const load = async () =>
+      Promise.all([
+        teacher.getTeacherCourseOverviewData._handler(ctx, { userId: "first" }),
+        teacher.getTeacherGradebookData._handler(ctx, { userId: "first", unitNumber: 1 }),
+      ]);
+    tables.activities[0].gradingConfig = { autoGrade: true, passingScore: 80 };
+    expect(await load()).toMatchObject([
+      { rows: [{ cells: [{ scores: [{ passingScore: 80 }] }] }] },
+      { rows: [{ cells: [{ assessments: [{ passingScore: 80 }] }] }] },
+    ]);
+    tables.activities[0].gradingConfig = { passingScore: "80" };
+    expect(JSON.stringify(await load())).not.toContain("passingScore");
+  });
+  it("identifies pending independent explanations without making the automatic score a grade", async () => {
+    const { ctx, tables } = classroom();
+    const key = "unit-1-lesson-1-accounting-equation-event-independent";
+    Object.assign(tables.activities[0], {
+      componentKey: "accounting-equation-event",
+      stableActivityId: key,
+    });
+    const first = tables.activity_submissions[0];
+    Object.assign(first, {
+      stableActivityId: key,
+      submissionData: { mode: "independent_practice", status: "graded" },
+    });
+    const course = () => teacher.getTeacherCourseOverviewData._handler(ctx, { userId: "first" });
+    const unit = () =>
+      teacher.getTeacherGradebookData._handler(ctx, { userId: "first", unitNumber: 1 });
+    expect(await course()).toMatchObject({
+      rows: [{ cells: [{ pendingExplanation: true, scores: [] }] }],
+    });
+    expect(await unit()).toMatchObject({
+      rows: [{ cells: [{ independentPractice: { pendingReview: true, score: null } }] }],
+    });
+    first.gradedBy = "first";
+    expect(JSON.stringify(await course())).not.toContain('"pendingExplanation":true');
+    expect(await unit()).toMatchObject({
+      rows: [{ cells: [{ independentPractice: { score: 1 } }] }],
+    });
+  });
   it("shows only the current capstone defense in the assigned class without the teacher's notes", async () => {
     const { ctx, tables } = classroom();
     const key = "capstone-investor-ready-plan-project-evidence";
@@ -183,7 +225,11 @@ describe("Business Math teacher access", () => {
     const grade = (defenseStatus: string, score: number | null) => ({
       rows: [{ studentId: "learner", cells: [{ assessments: [{ defenseStatus, score }] }] }],
     });
+    first.gradedBy = "first";
+    const course = () => teacher.getTeacherCourseOverviewData._handler(ctx, { userId: "first" });
     expect(await view()).toMatchObject(grade("revise", 1));
+    expect(await course()).toMatchObject({ rows: [{ cells: [{ defenseStatus: "revise" }] }] });
+    expect(JSON.stringify(await course())).not.toContain("Private comment");
     expect(JSON.stringify(await view())).not.toContain("Private comment");
     expect(await view("next")).toMatchObject({
       rows: [{ studentId: "peer", cells: [{ assessments: [] }] }],
@@ -207,6 +253,9 @@ describe("Business Math teacher access", () => {
     };
     tables.spreadsheet_submission_attempts.push(retake);
     expect(await view()).toMatchObject(grade("unrecorded", null));
+    expect(await course()).toMatchObject({
+      rows: [{ cells: [{ defenseStatus: "unrecorded", pendingWorkbooks: 1 }] }],
+    });
     retake.workbook.submissionId = "response";
     expect(JSON.stringify(await view())).not.toContain("defenseStatus");
     retake.workbook.submissionId = "retake";
@@ -260,6 +309,8 @@ describe("Business Math teacher access", () => {
       { ...book(4, "submitted"), submittedAt: 0 },
       { ...book(5, "submitted"), userId: "peer" },
     );
+    // A preliminary grade cannot remove the work from either teacher filter.
+    tables.activity_submissions[1] = book(1, "graded");
     const quiz = { title: "Check", score: 1, maxScore: 1 };
     expect(await load()).toMatchObject({
       avgMastery: null,
@@ -277,6 +328,21 @@ describe("Business Math teacher access", () => {
     };
     const scores = [quiz, { title: "Ledger", score: 0, maxScore: 10 }];
     expect(await load()).toMatchObject({ pendingWorkbooks: 1, scores });
+    const unit = () =>
+      teacher.getTeacherGradebookData._handler(ctx, { userId: "first", unitNumber: 1 });
+    expect(await unit()).toMatchObject({
+      rows: [
+        {
+          cells: [
+            {
+              assessments: expect.arrayContaining([
+                expect.objectContaining({ activityId: "book", score: 0, hasPendingWorkbook: true }),
+              ]),
+            },
+          ],
+        },
+      ],
+    });
     tables.activity_submissions[1] = { ...book(1, "graded"), gradedAt: 18, gradedBy: "first" };
     expect(await load()).toMatchObject({ pendingWorkbooks: 0, scores });
     tables.activity_submissions.push(book(6, "submitted"));

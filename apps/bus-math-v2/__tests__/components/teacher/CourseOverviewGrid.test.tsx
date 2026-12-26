@@ -121,6 +121,31 @@ describe("CourseOverviewGrid rendering", () => {
     expect(screen.queryByText(/Zara/)).toBeNull();
   });
 
+  it("finds a pending workbook, a missing defense and an explanation without counting low scores", async () => {
+    const user = userEvent.setup();
+    const cells = [
+      { pendingWorkbooks: 1 },
+      { defenseStatus: "unrecorded" as const },
+      { pendingExplanation: true },
+      { scores: [{ title: "Unit test", score: 0, maxScore: 7, passingScore: 80 }] },
+    ];
+    const students = cells.map((cell, index) => ({
+      ...rows[0],
+      studentId: String(index),
+      displayName: "Student " + index,
+      cells: [{ ...rows[0].cells[0], ...cell }],
+    }));
+    const view = render(<CourseOverviewGrid rows={students} units={[units[0]]} />);
+    expect(screen.getByText("Unit test: 0/7")).toHaveClass("text-red-800");
+    expect(screen.getByText(/Defense not recorded/)).toBeVisible();
+    expect(screen.getByText(/Explanation pending/)).toBeVisible();
+    const filter = screen.getByRole("checkbox", { name: "Needs review" });
+    await user.click(filter);
+    expect(screen.getAllByRole("rowheader")).toHaveLength(3);
+    expect(screen.queryByText("Student 3")).toBeNull();
+    view.rerender(<CourseOverviewGrid rows={[students[3]]} units={[units[0]]} />);
+    expect(screen.getByRole("status")).toHaveTextContent("No work needs review");
+  });
   it("shows empty state when no rows", () => {
     render(<CourseOverviewGrid rows={[]} units={units} />);
     expect(screen.getByText(/no students/i)).toBeInTheDocument();

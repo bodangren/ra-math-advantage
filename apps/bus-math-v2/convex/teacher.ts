@@ -7,6 +7,7 @@ import {
   listAssignedStudents,
   type AssignedStudent,
 } from "./roster";
+import { getBm2AccountingEquationEventActivity } from "../lib/practice/drafts/accounting-equation-event";
 import { isCapstoneWorkbook, teacherWorkbookReview } from "./workbookReview";
 import { summarizeClassSkills } from "./skillProgress";
 import type { Doc, Id } from "./_generated/dataModel";
@@ -288,6 +289,46 @@ export const getTeacherDashboardData = internalQuery({
   },
 });
 
+function passingScore(activity: Doc<"activities">) {
+  const value = activity.gradingConfig?.passingScore;
+  return typeof value === "number" && value >= 0 && value <= 100 ? value : undefined;
+}
+
+function pendingWorkbook(row: Doc<"activity_submissions">) {
+  return (
+    row.submissionData.mode === "assessment" &&
+    (row.submissionData.status === "submitted" ||
+      (row.submissionData.status === "graded" && !row.gradedBy))
+  );
+}
+
+function independentEvent(submission: Doc<"activity_submissions">) {
+  return (
+    submission.submissionData.mode === "independent_practice" &&
+    getBm2AccountingEquationEventActivity(submission.stableActivityId ?? "")
+      ?.canCreateApplicationEvidence
+  );
+}
+
+async function capstoneDefense(ctx: QueryCtx, submission: Doc<"activity_submissions">) {
+  const ordinal = submission.attemptOrdinal;
+  if (!ordinal) return;
+  const attempt = await ctx.db
+    .query("spreadsheet_submission_attempts")
+    .withIndex("by_student_activity_attempt", (q) =>
+      q
+        .eq("studentId", submission.userId)
+        .eq("activityId", submission.activityId)
+        .eq("attemptNumber", ordinal),
+    )
+    .unique();
+  if (
+    attempt?.workbook?.submissionId === submission._id &&
+    attempt.submittedAt === submission.submittedAt
+  )
+    return attempt.workbook.defense?.outcome ?? "unrecorded";
+}
+
 export const getTeacherCourseOverviewData = internalQuery({
   args: { userId: v.id("profiles"), studentIds: v.optional(v.array(v.id("profiles"))) },
   handler: async (ctx, args) => {
@@ -346,7 +387,7 @@ export const getTeacherCourseOverviewData = internalQuery({
         activityUnits.set(section.content.activityId as Id<"activities">, unit);
     }
     // The workbook save and the teacher decision both update the compact submission
-    // in the same mutation. Do not read spreadsheet grids or preliminary scores here.
+    // in the same mutation. Only the current capstone needs a separate defense lookup.
     const histories = await Promise.all(
       students.map(async (student) => {
         const progress = await studentProgress(ctx, student);
@@ -362,7 +403,7 @@ export const getTeacherCourseOverviewData = internalQuery({
           (s) =>
             s.submittedAt >= student.enrolledAt &&
             activityUnits.has(s.activityId) &&
-            s.submissionData.mode === "assessment" &&
+            (s.submissionData.mode === "assessment" || independentEvent(s)) &&
             s.submissionData.status !== "draft",
         );
         return { completed, submissions };
@@ -395,7 +436,7 @@ export const getTeacherCourseOverviewData = internalQuery({
         if (
           activity.componentKey === "spreadsheet-evaluator" &&
           activity.props.teacherReview === true &&
-          submission.submissionData.status === "submitted"
+          pendingWorkbook(submission)
         )
           cell.pendingWorkbooks = (cell.pendingWorkbooks ?? 0) + 1;
         const prior = latest.get(submission.activityId);
@@ -404,6 +445,14 @@ export const getTeacherCourseOverviewData = internalQuery({
       }
       for (const [id, submission] of latest) {
         const activity = activities.get(id)!;
+        const cell = cells.get(activityUnits.get(id)!)!;
+        if (independentEvent(submission)) {
+          cell.pendingExplanation =
+            submission.submissionData.status === "graded" && !submission.gradedBy;
+          continue;
+        }
+        if (isCapstoneWorkbook(activity))
+          cell.defenseStatus = await capstoneDefense(ctx, submission);
         if (
           submission.submissionData.status !== "graded" ||
           submission.score === undefined ||
@@ -416,8 +465,9 @@ export const getTeacherCourseOverviewData = internalQuery({
           !submission.gradedBy
         )
           continue;
-        cells.get(activityUnits.get(id)!)!.scores!.push({
+        cell.scores!.push({
           title: activity.displayName,
+          passingScore: passingScore(activity),
           score: submission.score,
           maxScore: submission.maxScore,
         });
@@ -682,36 +732,26 @@ export const getTeacherGradebookData = internalQuery({
               activity.componentKey === "spreadsheet-evaluator" &&
               activity.props.teacherReview === true;
             if (submission.submittedAt < student.enrolledAt) continue;
-            let defenseStatus: RawActivitySubmission["defenseStatus"];
-            const ordinal = submission.attemptOrdinal;
-            if (ordinal && isCapstoneWorkbook(activity)) {
-              const attempt = await ctx.db
-                .query("spreadsheet_submission_attempts")
-                .withIndex("by_student_activity_attempt", (q) =>
-                  q
-                    .eq("studentId", student._id)
-                    .eq("activityId", submission.activityId)
-                    .eq("attemptNumber", ordinal),
-                )
-                .unique();
-              if (
-                attempt?.workbook?.submissionId === submission._id &&
-                attempt.submittedAt === submission.submittedAt
-              )
-                defenseStatus = attempt.workbook.defense?.outcome ?? "unrecorded";
-            }
+            const unconfirmed = isWorkbook && pendingWorkbook(submission);
             authorized.push({
               id: submission._id,
               userId: submission.userId,
               activityId: submission.activityId,
               activityTitle: activity.displayName,
               isWorkbook,
-              defenseStatus,
+              passingScore: passingScore(activity),
+              pendingReview:
+                independentEvent(submission) &&
+                submission.submissionData.status === "graded" &&
+                !submission.gradedBy,
+              defenseStatus: isCapstoneWorkbook(activity)
+                ? await capstoneDefense(ctx, submission)
+                : undefined,
               submittedAt: submission.submittedAt,
               attemptOrdinal: submission.attemptOrdinal,
               mode: submission.submissionData.mode,
-              status: submission.submissionData.status,
-              score: submission.score ?? null,
+              status: unconfirmed ? "submitted" : submission.submissionData.status,
+              score: unconfirmed ? null : (submission.score ?? null),
               maxScore: submission.maxScore ?? null,
               gradedAt: submission.gradedAt ?? null,
             });

@@ -3,7 +3,7 @@
  * No DB imports; fully testable in isolation.
  */
 
-import { computeCellColor, type CellColor } from "./gradebook";
+import { computeCellColor, type CellColor, type AssessmentGrade } from "./gradebook";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -21,7 +21,9 @@ export interface CourseOverviewCell {
   completedLessons?: number;
   totalLessons?: number;
   pendingWorkbooks?: number;
-  scores?: { title: string; score: number; maxScore: number }[];
+  pendingExplanation?: boolean;
+  defenseStatus?: AssessmentGrade["defenseStatus"];
+  scores?: { title: string; score: number; maxScore: number; passingScore?: number }[];
 }
 
 export interface CourseOverviewRow {

@@ -1,11 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowUpDown, ArrowUp, ArrowDown } from "lucide-react";
+import { ArrowUpDown, ArrowUp, ArrowDown, Clock3, MicOff } from "lucide-react";
 // ArrowUp/ArrowDown used inline in column header button; ArrowUpDown used as default icon
 import {
+  belowPassingScore,
+  defenseLabels,
   cellBgClass,
   cellColorLabel,
   sortRowsByName,
@@ -57,59 +59,98 @@ function EmptyState({ message }: { message: string }) {
 // GradebookGrid
 // ---------------------------------------------------------------------------
 
-const defenseLabels = {
-  unrecorded: "Not recorded",
-  met: "Meets expectations",
-  revise: "Try again",
-};
-
-function AssessmentBadges({ cell }: { cell?: GradebookCell }) {
-  const { assessment, assessments, independentPractice } = cell ?? {};
+function needsReview(cell: GradebookCell) {
   return (
-    <div className="flex flex-wrap justify-center gap-1 text-xs">
-      {independentPractice?.completed && (
-        <span
-          className="rounded-full bg-secondary px-1.5 py-0.5"
-          title="Independent practice completed"
-        >
-          IP
+    cell.independentPractice?.pendingReview ||
+    cell.assessments?.some(
+      (item) =>
+        item.hasPendingWorkbook ||
+        (item.isWorkbook && item.status === "submitted") ||
+        item.defenseStatus === "unrecorded",
+    )
+  );
+}
+
+function CellMarks({ cell }: { cell?: GradebookCell }) {
+  const { assessment, assessments, independentPractice } = cell ?? {};
+  const practice = independentPractice?.completed;
+  const mark = !assessments?.length && assessment?.completed;
+  if (!practice && !mark && !assessments?.length)
+    return (
+      <span>
+        {cell?.masteryLevel != null
+          ? cell.masteryLevel + "%"
+          : cell?.completionStatus === "completed"
+            ? "Done"
+            : cell?.completionStatus === "in_progress"
+              ? "Started"
+              : "—"}
+      </span>
+    );
+  return (
+    <span className="flex flex-col items-center gap-1 whitespace-nowrap">
+      {practice && (
+        <span className="inline-flex items-center gap-1 text-xs" title="Independent practice">
+          <span>IP</span>
+          {independentPractice.pendingReview ? (
+            <>
+              <Clock3 aria-hidden="true" className="size-4" />
+              <span className="sr-only">Explanation pending</span>
+            </>
+          ) : (
+            independentPractice.score != null &&
+            independentPractice.maxScore != null && (
+              <span>
+                {independentPractice.score}/{independentPractice.maxScore}
+              </span>
+            )
+          )}
         </span>
       )}
       {assessments?.map((item) => {
-        const score =
-          item.status === "graded" && item.score != null && item.maxScore != null
-            ? `${item.score}/${item.maxScore}`
-            : {
-                submitted: item.isWorkbook ? "Pending teacher review" : "Submitted",
-                draft: "Draft",
-                returned: "Returned",
-                graded: "Graded",
-              }[item.status];
+        const pending = item.status === "submitted" && item.isWorkbook;
         return (
-          <span
-            key={item.activityId}
-            className="rounded-md bg-background px-1.5 py-0.5 font-medium text-foreground"
-          >
-            <span>
-              {item.title} · {score}
-            </span>
+          <span key={item.activityId} className="inline-flex items-center gap-1">
+            <span className="sr-only">{item.title} · </span>
+            {(pending || item.hasPendingWorkbook) && (
+              <>
+                <Clock3 aria-hidden="true" className="size-4" />
+                <span className="sr-only">Pending teacher review</span>
+              </>
+            )}
+            {!pending &&
+              (item.status === "graded" && item.score != null && item.maxScore != null ? (
+                <span>
+                  {item.score}/{item.maxScore}
+                </span>
+              ) : (
+                { submitted: "Submitted", draft: "Draft", returned: "Returned", graded: "Graded" }[
+                  item.status
+                ]
+              ))}
             {item.defenseStatus && (
-              <span className="mt-1 block font-semibold">
-                Live defense · {defenseLabels[item.defenseStatus]}
-              </span>
+              <>
+                <span className="sr-only">Live defense · {defenseLabels[item.defenseStatus]}</span>
+                {item.defenseStatus === "unrecorded" ? (
+                  <MicOff aria-hidden="true" className="size-4" />
+                ) : (
+                  <span aria-hidden="true" className="text-xs">
+                    {item.defenseStatus === "met" ? "Met" : "Retry"}
+                  </span>
+                )}
+              </>
             )}
           </span>
         );
       })}
-      {!assessments?.length && assessment?.completed && (
-        <span
-          className="rounded-md bg-background px-1.5 py-0.5 font-medium text-foreground"
-          title="Assessment completed"
-        >
-          A: {assessment.score ?? "—"}/{assessment.maxScore ?? "—"}
+      {mark && (
+        <span>
+          {assessment.score != null && assessment.maxScore != null
+            ? assessment.score + "/" + assessment.maxScore
+            : "Submitted"}
         </span>
       )}
-    </div>
+    </span>
   );
 }
 
@@ -129,7 +170,19 @@ export function GradebookGrid({ rows, lessons, unitNumber }: GradebookGridProps)
     rows,
   );
   const [sortDir, setSortDir] = useState<SortDirection>("asc");
+  const [reviewOnly, setReviewOnly] = useState(false);
   const [selectedCell, setSelectedCell] = useState<SelectedCell | null>(null);
+  const reviewFilter = useRef<HTMLInputElement>(null);
+  const opener = useRef<HTMLButtonElement | null>(null);
+  useLayoutEffect(() => {
+    // The grade refresh can remove the button before or after the dialog closes.
+    if (selectedCell || !opener.current) return;
+    if (!reviewOnly) opener.current = null;
+    else if (!opener.current.isConnected) {
+      if (document.activeElement === document.body) reviewFilter.current?.focus();
+      opener.current = null;
+    }
+  }, [selectedCell, rows, reviewOnly]);
 
   /**
    * Applies a student account update to the local managed rows.
@@ -151,7 +204,9 @@ export function GradebookGrid({ rows, lessons, unitNumber }: GradebookGridProps)
     return <EmptyState message="No lessons configured for this unit." />;
   }
 
-  const sorted = sortRowsByName(managedRows);
+  const sorted = sortRowsByName(
+    reviewOnly ? managedRows.filter((row) => row.cells.some(needsReview)) : managedRows,
+  );
   const displayRows = sortDir === "asc" ? sorted : [...sorted].reverse();
 
   /**
@@ -164,190 +219,192 @@ export function GradebookGrid({ rows, lessons, unitNumber }: GradebookGridProps)
   // Separate regular lessons from the unit test (L11) for visual distinction
   const regularLessons = lessons.filter((l) => !l.isUnitTest);
   const unitTestLesson = lessons.find((l) => l.isUnitTest);
+  const orderedLessons = unitTestLesson ? [...regularLessons, unitTestLesson] : regularLessons;
 
   return (
     <>
-      <div className="overflow-x-auto rounded-md border border-border">
-        <table
-          className="min-w-full border-collapse text-sm"
-          aria-label="Gradebook — student progress by lesson"
-        >
-          <thead className="bg-muted/40 text-xs uppercase tracking-wide text-muted-foreground">
-            <tr>
-              {/* Frozen student-name column header */}
-              <th
-                scope="col"
-                className="sticky left-0 z-10 bg-muted/40 px-3 py-2 text-left font-medium"
-              >
-                <button
-                  type="button"
-                  onClick={toggleSort}
-                  aria-label="Sort by student name"
-                  className="flex items-center gap-1 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  Student
-                  {sortDir === "asc" ? (
-                    <ArrowUp className="size-3" aria-hidden="true" />
-                  ) : sortDir === "desc" ? (
-                    <ArrowDown className="size-3" aria-hidden="true" />
-                  ) : (
-                    <ArrowUpDown className="size-3" aria-hidden="true" />
-                  )}
-                </button>
-              </th>
-
-              {/* Regular lesson headers L1–L10 — link to lesson view */}
-              {regularLessons.map((lesson) => (
-                <th key={lesson.lessonId} scope="col" className="px-2 py-2 text-center font-medium">
-                  <Link
-                    href={`/teacher/units/${unitNumber}/lessons/${lesson.lessonId}`}
-                    title={lesson.lessonTitle}
-                    className="hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    L{lesson.orderIndex}
-                  </Link>
-                </th>
-              ))}
-
-              {/* Unit test column — separated by a heavier left border */}
-              {unitTestLesson && (
+      <div className="flex flex-wrap items-center justify-between gap-x-4 text-sm">
+        <p id="unit-gradebook-key" className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span>IP = independent practice</span>
+          <span>Points earned / possible</span>
+          <span>% = standard progress</span>
+          <span>— = no result</span>
+          <span className="inline-flex items-center gap-1">
+            <Clock3 className="size-4" aria-hidden="true" />
+            Teacher review
+          </span>
+          <span>Red = below the passing score or needs attention</span>
+          {unitNumber === 9 && (
+            <span className="inline-flex items-center gap-1">
+              <MicOff className="size-4" aria-hidden="true" />
+              Defense not recorded · Met or Retry = defense result
+            </span>
+          )}
+        </p>
+        <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 font-semibold">
+          <input
+            ref={reviewFilter}
+            type="checkbox"
+            className="size-4 accent-primary"
+            checked={reviewOnly}
+            onChange={(event) => setReviewOnly(event.target.checked)}
+          />
+          Needs review
+        </label>
+      </div>
+      {!displayRows.length ? (
+        <p role="status">No work needs review.</p>
+      ) : (
+        <div className="overflow-x-auto rounded-md border border-border">
+          <table
+            className="min-w-full border-collapse text-sm"
+            aria-label="Gradebook — student progress by lesson"
+            aria-describedby="unit-gradebook-key"
+          >
+            <thead className="bg-muted/40 text-xs uppercase tracking-wide text-muted-foreground">
+              <tr>
+                {/* Frozen student-name column header */}
                 <th
                   scope="col"
-                  className="border-l-2 border-border px-2 py-2 text-center font-semibold text-foreground"
+                  className="sticky left-0 z-10 bg-muted px-2 py-2 text-left font-medium"
                 >
-                  <Link
-                    href={`/teacher/units/${unitNumber}/lessons/${unitTestLesson.lessonId}`}
-                    title={unitTestLesson.lessonTitle}
-                    className="hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  <button
+                    type="button"
+                    onClick={toggleSort}
+                    aria-label="Sort by student name"
+                    className="flex items-center gap-1 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    Unit Test
-                  </Link>
+                    Student
+                    {sortDir === "asc" ? (
+                      <ArrowUp className="size-3" aria-hidden="true" />
+                    ) : sortDir === "desc" ? (
+                      <ArrowDown className="size-3" aria-hidden="true" />
+                    ) : (
+                      <ArrowUpDown className="size-3" aria-hidden="true" />
+                    )}
+                  </button>
                 </th>
-              )}
-            </tr>
-          </thead>
 
-          <tbody className="divide-y divide-border">
-            {displayRows.map((row) => {
-              // Build a lookup from lessonId → cell for this student
-              const cellByLessonId = new Map(row.cells.map((c) => [c.lesson.lessonId, c]));
-
-              return (
-                <tr key={row.studentId} className="bg-background hover:bg-muted/10">
-                  {/* Frozen student name cell with row actions */}
+                {/* Regular lesson headers L1–L10 — link to lesson view */}
+                {regularLessons.map((lesson) => (
                   <th
-                    scope="row"
-                    className="sticky left-0 z-10 bg-background px-3 py-2 text-left font-medium text-foreground"
+                    key={lesson.lessonId}
+                    scope="col"
+                    className="px-2 py-2 text-center font-medium"
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <div>
-                        <Link
-                          href={`/teacher/students/${row.studentId}`}
-                          prefetch={false}
-                          className="inline-flex min-h-11 items-center underline underline-offset-4 focus-visible:outline-2"
-                        >
-                          {row.displayName.trim() || row.username}
-                        </Link>
-                        <div className="text-xs text-muted-foreground font-normal">
-                          @{row.username}
-                        </div>
-                      </div>
-                      <TeacherStudentActions
-                        studentId={row.studentId}
-                        username={row.username}
-                        displayName={row.displayName}
-                        onStudentUpdated={handleStudentUpdated}
-                      />
-                    </div>
+                    <Link
+                      href={`/teacher/units/${unitNumber}/lessons/${lesson.lessonId}`}
+                      title={lesson.lessonTitle}
+                      aria-description={lesson.lessonTitle}
+                      className="hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      L{lesson.orderIndex}
+                    </Link>
                   </th>
+                ))}
 
-                  {/* Regular lesson cells */}
-                  {regularLessons.map((lesson) => {
-                    const cell = cellByLessonId.get(lesson.lessonId);
-                    const color = cell?.color ?? "gray";
-                    const mastery = cell?.masteryLevel ?? null;
+                {/* Unit test column — separated by a heavier left border */}
+                {unitTestLesson && (
+                  <th
+                    scope="col"
+                    className="border-l-2 border-border px-2 py-2 text-center font-semibold text-foreground"
+                  >
+                    <Link
+                      href={`/teacher/units/${unitNumber}/lessons/${unitTestLesson.lessonId}`}
+                      title={unitTestLesson.lessonTitle}
+                      aria-description={unitTestLesson.lessonTitle}
+                      className="hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      Unit Test
+                    </Link>
+                  </th>
+                )}
+              </tr>
+            </thead>
 
-                    const colorLabel = cellColorLabel(color);
+            <tbody className="divide-y divide-border">
+              {displayRows.map((row) => {
+                // Build a lookup from lessonId → cell for this student
+                const cellByLessonId = new Map(row.cells.map((c) => [c.lesson.lessonId, c]));
 
-                    return (
-                      <td
-                        key={lesson.lessonId}
-                        className={`px-2 py-1 text-center font-medium tabular-nums ${cellBgClass(color)}`}
-                        aria-label={`${row.displayName} ${lesson.lessonTitle} — ${colorLabel}`}
-                      >
-                        <button
-                          id={`review-${row.studentId}-${lesson.orderIndex}`}
-                          type="button"
-                          onClick={() =>
-                            setSelectedCell({
-                              studentId: row.studentId,
-                              studentName: row.displayName,
-                              lessonId: lesson.lessonId,
-                              lessonTitle: lesson.lessonTitle,
-                              independentPractice: cell?.independentPractice ?? null,
-                              assessment: cell?.assessment ?? null,
-                            })
-                          }
-                          tabIndex={0}
-                          className="w-full scroll-m-24 rounded px-1 py-1 target:ring-2 target:ring-ring hover:ring-2 hover:ring-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                        >
-                          <div className="flex flex-col items-center gap-1">
-                            <span className="text-sm font-semibold">
-                              {mastery !== null ? `${mastery}%` : "—"}
-                            </span>
-                            <AssessmentBadges cell={cell} />
+                return (
+                  <tr key={row.studentId} className="bg-background hover:bg-muted/10">
+                    {/* Frozen student name cell with row actions */}
+                    <th
+                      scope="row"
+                      className="sticky left-0 z-10 bg-background px-2 py-2 text-left font-medium text-foreground"
+                    >
+                      <div className="flex w-32 items-center justify-between gap-1 sm:w-48">
+                        <div className="min-w-0 [overflow-wrap:anywhere]">
+                          <Link
+                            href={`/teacher/students/${row.studentId}`}
+                            prefetch={false}
+                            className="inline-flex min-h-11 items-center underline underline-offset-4 focus-visible:outline-2"
+                          >
+                            {row.displayName.trim() || row.username}
+                          </Link>
+                          <div className="text-xs text-muted-foreground font-normal">
+                            @{row.username}
                           </div>
-                        </button>
-                      </td>
-                    );
-                  })}
+                        </div>
+                        <TeacherStudentActions
+                          studentId={row.studentId}
+                          username={row.username}
+                          displayName={row.displayName}
+                          onStudentUpdated={handleStudentUpdated}
+                        />
+                      </div>
+                    </th>
 
-                  {/* Unit test cell */}
-                  {unitTestLesson &&
-                    (() => {
-                      const cell = cellByLessonId.get(unitTestLesson.lessonId);
-                      const color = cell?.color ?? "gray";
-                      const mastery = cell?.masteryLevel ?? null;
-
-                      const colorLabel = cellColorLabel(color);
-
+                    {orderedLessons.map((lesson) => {
+                      const cell = cellByLessonId.get(lesson.lessonId);
+                      const failed = cell?.assessments?.some(
+                        (item) => item.status === "graded" && belowPassingScore(item),
+                      );
+                      const review = cell && needsReview(cell);
+                      const color = failed ? "red" : review ? "yellow" : (cell?.color ?? "gray");
+                      const label = failed
+                        ? "below the passing score"
+                        : review
+                          ? "needs review"
+                          : cellColorLabel(color);
+                      const name = row.displayName.trim() || row.username;
+                      const description = name + " " + lesson.lessonTitle + " — " + label;
                       return (
                         <td
-                          key={unitTestLesson.lessonId}
-                          className={`border-l-2 border-border px-2 py-1 text-center font-semibold tabular-nums ${cellBgClass(color)}`}
-                          aria-label={`${row.displayName} ${unitTestLesson.lessonTitle} — ${colorLabel}`}
+                          key={lesson.lessonId}
+                          className={`${lesson.isUnitTest ? "border-l-2 border-border" : ""} px-1 py-1 text-center font-medium tabular-nums ${cellBgClass(color)}`}
+                          aria-label={description}
                         >
                           <button
+                            id={`review-${row.studentId}-${lesson.orderIndex}`}
                             type="button"
-                            onClick={() =>
+                            onClick={(event) => {
+                              opener.current = event.currentTarget;
                               setSelectedCell({
                                 studentId: row.studentId,
-                                studentName: row.displayName,
-                                lessonId: unitTestLesson.lessonId,
-                                lessonTitle: unitTestLesson.lessonTitle,
+                                studentName: name,
+                                lessonId: lesson.lessonId,
+                                lessonTitle: lesson.lessonTitle,
                                 independentPractice: cell?.independentPractice ?? null,
                                 assessment: cell?.assessment ?? null,
-                              })
-                            }
-                            tabIndex={0}
-                            className="w-full rounded px-1 py-1 hover:ring-2 hover:ring-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                              });
+                            }}
+                            className="min-h-11 min-w-12 w-full scroll-ml-40 rounded px-1 py-1 target:ring-2 target:ring-ring hover:ring-2 hover:ring-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:scroll-ml-56"
                           >
-                            <div className="flex flex-col items-center gap-1">
-                              <span className="text-sm font-semibold">
-                                {mastery !== null ? `${mastery}%` : "—"}
-                              </span>
-                              <AssessmentBadges cell={cell} />
-                            </div>
+                            <span className="sr-only">{description}. </span>
+                            <CellMarks cell={cell} />
                           </button>
                         </td>
                       );
-                    })()}
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
+                    })}
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
 
       {selectedCell && (
         <SubmissionDetailModal

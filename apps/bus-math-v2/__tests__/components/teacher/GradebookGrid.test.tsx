@@ -82,7 +82,8 @@ describe("GradebookGrid rendering", () => {
       },
     ];
     render(<GradebookGrid rows={[row]} lessons={[makeLesson(1)]} unitNumber={9} />);
-    expect(screen.getByText("Investor plan · 8/10")).toBeVisible();
+    expect(screen.getByText("8/10")).toBeVisible();
+    expect(screen.queryByText("Investor plan · 8/10")).toBeNull();
     expect(screen.getByText("Live defense · " + label)).toBeVisible();
     expect(screen.getByRole("button", { name: /Live defense/ })).toHaveAccessibleName(
       expect.stringContaining(label),
@@ -104,7 +105,7 @@ describe("GradebookGrid rendering", () => {
       })),
     }));
     rerender(<GradebookGrid rows={refreshed} lessons={lessons} unitNumber={1} />);
-    expect(screen.getByText("A: 3/4")).toBeVisible();
+    expect(screen.getByText("3/4")).toBeVisible();
   });
 
   it.each([1, 11])("shows each assessment's grade or review status in lesson %i", (order) => {
@@ -127,6 +128,7 @@ describe("GradebookGrid rendering", () => {
               title: "Journal quiz",
               status: "graded" as const,
               isWorkbook: false,
+              passingScore: 70,
               score: 0,
               maxScore: 7,
             },
@@ -135,8 +137,113 @@ describe("GradebookGrid rendering", () => {
       ],
     };
     render(<GradebookGrid rows={[row]} lessons={[makeLesson(order)]} unitNumber={1} />);
-    expect(screen.getByText("Ledger · Pending teacher review")).toBeVisible();
-    expect(screen.getByText("Journal quiz · 0/7")).toBeVisible();
+    expect(screen.getByText("0/7")).toBeVisible();
+    expect(screen.queryByText("—")).toBeNull();
+    expect(screen.getByRole("cell")).toHaveClass("bg-red-100");
+    expect(screen.getByRole("button", { name: /Pending teacher review/ })).toHaveAccessibleName(
+      expect.stringContaining("0/7"),
+    );
+    expect(screen.getByText(/Red = below the passing score/i)).toBeVisible();
+    expect(screen.getByText(/independent practice/i)).toBeVisible();
+  });
+
+  it.each([
+    [70, false],
+    [80, true],
+    [undefined, false],
+  ] as const)(
+    "uses the published %s percent threshold on the graded attempt",
+    (passingScore, failed) => {
+      const row = makeRow("s1", "Ada", "ada", [makeCell(11, "green", 90, "completed")]);
+      row.cells[0].assessments = [
+        {
+          activityId: "quiz",
+          title: "Income",
+          status: "graded",
+          isWorkbook: false,
+          score: 7,
+          maxScore: 10,
+          passingScore,
+        },
+      ];
+      render(<GradebookGrid rows={[row]} lessons={[makeLesson(11)]} unitNumber={1} />);
+      const cell = screen.getByRole("cell");
+      expect(cell.classList.contains("bg-red-100")).toBe(failed);
+      expect(cell.textContent).not.toContain("90%");
+      expect(screen.getByRole("button", { name: /Ada.*7\/10/ })).toBeVisible();
+    },
+  );
+
+  it("filters for teacher decisions, including an explanation and a missing defense", async () => {
+    const user = userEvent.setup();
+    const rows = ["Ada", "Lee", "Max", "Jo"].map((name) =>
+      makeRow(name, name, name, [makeCell(1)]),
+    );
+    rows[0].cells[0].independentPractice = {
+      completed: true,
+      score: null,
+      maxScore: null,
+      pendingReview: true,
+    };
+    const item = {
+      activityId: "book",
+      title: "Plan",
+      isWorkbook: true,
+      status: "graded" as const,
+      score: 7,
+      maxScore: 10,
+    };
+    rows[1].cells[0].assessments = [{ ...item, defenseStatus: "unrecorded" }];
+    rows[2].cells[0].assessments = [{ ...item, status: "submitted", score: 8 }];
+    rows[3].cells[0].assessments = [{ ...item, defenseStatus: "met" }];
+    const view = render(<GradebookGrid rows={rows} lessons={[makeLesson(1)]} unitNumber={1} />);
+    const filter = screen.getByRole("checkbox", { name: "Needs review" });
+    await user.click(filter);
+    expect(screen.getAllByRole("rowheader")).toHaveLength(3);
+    expect(screen.queryByText("Jo")).toBeNull();
+    expect(screen.queryByText("8/10")).toBeNull();
+    await user.click(screen.getByRole("button", { name: /Max.*Pending teacher review/ }));
+    const dialog = screen.getByRole("dialog");
+    rows[2].cells[0].assessments = [{ ...item, hasPendingWorkbook: true }];
+    view.rerender(<GradebookGrid rows={rows.slice(2)} lessons={[makeLesson(1)]} unitNumber={1} />);
+    expect(screen.getByRole("button", { name: /Max.*Pending teacher review/ })).toHaveTextContent(
+      "7/10",
+    );
+    rows[2].cells[0].assessments = [item];
+    view.rerender(<GradebookGrid rows={rows.slice(2)} lessons={[makeLesson(1)]} unitNumber={1} />);
+    expect(dialog).toBeVisible();
+    expect(screen.getByRole("status")).toHaveTextContent("No work needs review");
+    await user.click(screen.getByRole("button", { name: "Close submission detail" }));
+    expect(dialog).not.toBeInTheDocument();
+    expect(filter).toHaveFocus();
+    await user.click(filter);
+    expect(screen.getByText("Jo")).toBeVisible();
+  });
+
+  it("moves focus to the filter if the grade arrives after the teacher closes the dialog", async () => {
+    const user = userEvent.setup();
+    const row = makeRow("s1", "Ada", "ada", [makeCell(1)]);
+    row.cells[0].assessments = [
+      {
+        activityId: "book",
+        title: "Plan",
+        isWorkbook: true,
+        status: "submitted",
+        score: null,
+        maxScore: 10,
+      },
+    ];
+    const grid = () => <GradebookGrid rows={[row]} lessons={[makeLesson(1)]} unitNumber={1} />;
+    const view = render(grid());
+    const filter = screen.getByRole("checkbox", { name: "Needs review" });
+    await user.click(filter);
+    const opener = screen.getByRole("button", { name: /Ada.*Pending teacher review/ });
+    await user.click(opener);
+    await user.click(screen.getByRole("button", { name: "Close submission detail" }));
+    expect(opener).toHaveFocus();
+    row.cells[0].assessments = [];
+    view.rerender(grid());
+    expect(filter).toHaveFocus();
   });
 
   it("links each student to the correct record and keeps account actions separate", async () => {

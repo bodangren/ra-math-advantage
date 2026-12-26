@@ -143,7 +143,7 @@ describe("Gradebook Drill-Down Integration", () => {
     const gradebookCell = screen.getByRole("cell");
     expect(gradebookCell).toBeInTheDocument();
 
-    const ipIndicator = screen.getByText(/IP/);
+    const ipIndicator = within(gradebookCell).getByText("IP");
     expect(ipIndicator).toBeInTheDocument();
   });
 
@@ -199,7 +199,7 @@ describe("Gradebook Drill-Down Integration", () => {
     const gradebookCell = screen.getByRole("cell");
     expect(gradebookCell).toBeInTheDocument();
 
-    const assessmentIndicator = screen.getByText(/A: 90\/100/);
+    const assessmentIndicator = within(gradebookCell).getByText("90/100");
     expect(assessmentIndicator).toBeInTheDocument();
   });
 
@@ -260,8 +260,8 @@ describe("Gradebook Drill-Down Integration", () => {
     const gradebookCell = screen.getByRole("cell");
     expect(gradebookCell).toBeInTheDocument();
 
-    const ipIndicator = screen.getByText(/IP/);
-    const assessmentIndicator = screen.getByText(/A: 90\/100/);
+    const ipIndicator = within(gradebookCell).getByText("IP");
+    const assessmentIndicator = within(gradebookCell).getByText("90/100");
 
     expect(ipIndicator).toBeInTheDocument();
     expect(assessmentIndicator).toBeInTheDocument();
