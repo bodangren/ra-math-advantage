@@ -311,6 +311,23 @@ The IM1 draft inventory also retains six rejected records without a source. Five
 
 The [pilot checks](../math-pilot-fastlane_20261126/evidence.md#standards-and-course-path-rehearsal-on-23-december) explain the scope of the comparison. These proposals change no grade, strand result or MAP Growth comparison.
 
+### Check the saved course graphs on 26 December
+
+Run `node --import tsx scripts/generate-course-edges.ts` from the repository root. The command checks all four saved graphs. It reports each missing alignment. A rejected node or link cannot establish coverage. A documented alignment exception can explain the absence of a code.
+
+| Course | Skills without a link or exception | Worked examples without a link or exception |
+|---|---:|---:|
+| IM1 | 369 | 32 |
+| IM2 | 6 | 4 |
+| IM3 | 0 | 0 |
+| AP Precalculus | 0 | 0 |
+
+The command exits with status 1 while these 411 records remain open. These counts refer to the local files. The [shared candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `3295a75` contains links for 402 records and exceptions for nine. Use the [restored IM1 matches](./hs-im1-restored-review.md) with the candidate identifier map. Keep the two rejected translation codes off the teacher report. Do not give credit for a worked example.
+
+The check found two duplicate links in IM1 Lesson 10.4. Each distance skill now has one link to the lesson. Each link cites the worksheet problems. The check keeps the reviewed IM2 prerequisite, IM3 rendering information and AP practice generators.
+
+After all four graphs pass, use `--review-dir <new-directory>` to write additional draft suggestions for review. The command leaves each course file unchanged. It does not propose prerequisites from lesson order. Never use a suggestion file as a replacement course graph.
+
 ### Cross-course matches before the app move on 23 December
 
 **Keep automatic transfer off.** The stored file contains 4,787 draft links. Of these, 4,186 connect a worked example to a skill. An example shows a method. A student must still demonstrate the skill. The other 601 links connect two skills. None has approval for credit.
