@@ -143,6 +143,19 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Check keyboard input before reviewing a skill on 27 December
+
+Check the original answer before you assign an earlier lesson. Some keyboards use full-width characters. If only the keyboard form differs, ask the student to try a new question. Keep the first score.
+
+| Course | What to check | When to review an earlier step |
+|---|---|---|
+| Integrated Math 1 (IM1), Lesson 1.1 | The draft translation accepts １７×（２５－７） and 17 × (25 − 7). It also accepts （１１＋９）／１０ for (9 + 11) ÷ 10. | Check the grouping if the student divides only the second addend. Check subtraction order if the student reverses 25 and 7. |
+| Integrated Math 2 (IM2), Lesson 1.1 | The draft perpendicular bisector question requires an exact answer. For x = 7, accept ７ and １４／２. Reject 7.0000000001. | Ask the student to set the two distances equal. If the equation is correct, check the solution of the equation. |
+| Integrated Math 3 (IM3), Lesson 1.2 | Check the number fields separately from the equation and the graph. The root ２ and the product －３６ have the same values as 2 and −36. | If the product is wrong, check the signs of both factors. For a repeated root, ask where the graph touches the axis. |
+| Advanced Placement (AP) Precalculus | Check the original fraction and the saved score in the transfer review. A zero denominator makes a fraction undefined. | Ask the student to identify excluded inputs before simplifying a quotient. |
+
+The IM1 and IM2 activities still need approval. A correction does not establish mastery. Check a new independent response before you change the placement decision.
+
 ### Check the input before assigning more practice on 27 December
 
 **Integrated Math 1 (IM1).** In Lesson 6.1, the greatest integer that satisfies −5x ≥ −35 is 7. The checkpoint accepts 0.7/0.1. It rejects 7.0000000001. A response of 6 or 0.6/0.1 suggests that the student excluded the endpoint. Check the filled dot on a number line. Use the general question for a different incorrect value. The app keeps earlier accepted grades and a specific question that the student already answered.
