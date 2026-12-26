@@ -331,6 +331,17 @@
       background: #f1f9f7;
     }
     @media print {
+      .print-group :is(header, footer, #print-group),
+      .print-group .panel > :not(output, #cohort) {
+        display: none !important;
+      }
+      .print-group #cohort dl {
+        display: grid;
+        grid-template-columns: 130px 1fr;
+      }
+      .print-group #cohort :is(summary, dt, dd) {
+        break-inside: avoid;
+      }
       body:has(#sheet) {
         background: white;
         color: black;
@@ -90267,6 +90278,7 @@
         : standardsByCode.get(code);
     }
     const validDate = (s) =>
+      !String(s).startsWith("0000-") &&
       /^\d{4}-\d\d-\d\d$/.test(s) &&
       Number.isFinite(Date.parse(s)) &&
       new Date(s).toISOString().slice(0, 10) === s;
@@ -92024,11 +92036,14 @@
       const first = work[prior];
       const last = work.at(-1);
       const gap = last.n - first.n;
-      if (gap !== work.length - 1 - prior) return "";
+      if (gap !== work.length - 1 - prior || (last.n > 12 && last.n !== work.length)) return "";
       if (first.parts !== last.parts)
         return "<p>These are different questions. The part numbers refer to different steps. Compare the answers with your student.</p>";
-      if (gap % 12 === 0)
-        return "<p>Both dates use the same question. Check a different problem before you compare results.</p>";
+      // The same seed can give two different conjugate questions. Check both review dates.
+      const seenBefore = ({ n, parts }) =>
+        work.some((item) => item.n < n && item.parts === parts && (n - item.n) % 12 === 0);
+      if (seenBefore(first) || seenBefore(last))
+        return "<p>The student saw the same question before. Check a different problem before you compare results.</p>";
       const nowCorrect = first.positions.filter((n) => !last.positions.includes(n));
       const newMisses = last.positions.filter((n) => !first.positions.includes(n));
       const repeated = last.positions.filter((n) => first.positions.includes(n));
@@ -102644,15 +102659,14 @@
       const match = /^(Fall|Spring|Winter|Summer) (\d{4})(?:\s*[-–—/]\s*(\d{2}|\d{4}))?$/i.exec(
         term,
       );
-      if (!match) {
-        if (/^(Fall|Spring|Winter|Summer)\b.*\d/i.test(term)) return "";
+      if (!match)
         return /^(Fall|Spring|Winter|Summer)$/i.test(term)
           ? term[0].toUpperCase() + term.slice(1).toLowerCase()
-          : term;
-      }
+          : "";
       const season = match[1][0].toUpperCase() + match[1].slice(1).toLowerCase();
       const year = date.slice(0, 4);
       const first = match[2];
+      if (first === "0000" || (first === "9999" && match[3])) return "";
       if (!match[3]) return year === first ? season + " " + first : "";
       const last = String(Number(first) + 1);
       if (last.slice(-match[3].length) !== match[3]) return "";
@@ -102661,8 +102675,94 @@
       if (season === "Spring" && year !== last) return "";
       return season + " " + first + "-" + last;
     }
+    function showCohort(scope, cohort, baseline) {
+      const strands = new Map();
+      for (const code of scope) {
+        const standard = reviewedStandard(code);
+        if (!strands.has(standard.Strand)) strands.set(standard.Strand, new Map());
+        strands.get(standard.Strand).set(
+          standard["Common Core"],
+          cohort.map(({ latest, earlier }) => {
+            const entry = latest.get(code);
+            return {
+              before: earlier.get(code)?.status,
+              after: entry.status,
+              updated: entry.date > baseline,
+            };
+          }),
+        );
+      }
+      function describe(rows) {
+        const mastered = rows.filter((r) => r.after === "M").length;
+        const totals =
+          mastered +
+          " of " +
+          rows.length +
+          " mastered · " +
+          (rows.length - mastered) +
+          " developing";
+        if (!baseline) return totals;
+        const both = rows.filter((r) => r.updated && (r.before === "M" || r.before === "D"));
+        return (
+          totals +
+          ". Changes · " +
+          both.length +
+          " matched · " +
+          both.filter((r) => r.before === "D" && r.after === "M").length +
+          " gained · " +
+          both.filter((r) => r.before === "M" && r.after === "D").length +
+          " to recheck. " +
+          rows.filter((r) => !r.before).length +
+          " missing earlier · " +
+          rows.filter((r) => r.before === "U").length +
+          " unknown earlier · " +
+          rows.filter((r) => !r.updated).length +
+          " without a new decision."
+        );
+      }
+      $("#cohort").innerHTML =
+        "<h3>Common Core · " +
+        esc($("#pick").value) +
+        '</h3><button id="print-group">Print group summary</button><p>' +
+        cohort.length +
+        (cohort.length === 1 ? " student met" : " students met") +
+        " the matching rules. Each strand counts one decision per student per selected standard. Each standard counts students. Open a strand to see its standards.</p>" +
+        (baseline
+          ? "<p>Compare the last decision on or before " +
+            baseline +
+            " with the last new decision before each test. Count changes only when both decisions are known. A gain means developing to mastered. Recheck a change from mastered to developing. Earlier decisions still count in the test comparison when there is no new decision.</p>"
+          : "") +
+        [...strands]
+          .map(
+            ([strand, standards]) =>
+              "<details><summary>" +
+              esc(strand) +
+              "<span>" +
+              describe([...standards.values()].flat()) +
+              "</span></summary><dl>" +
+              [...standards]
+                .map(([code, rows]) => "<dt>" + esc(code) + "</dt><dd>" + describe(rows) + "</dd>")
+                .join("") +
+              "</dl></details>",
+          )
+          .join("");
+      $("#print-group").onclick = () => {
+        const closed = document.querySelectorAll("#cohort details:not([open])");
+        for (const card of closed) card.open = true;
+        document.body.classList.add("print-group");
+        try {
+          window.print();
+        } finally {
+          document.body.classList.remove("print-group");
+          for (const card of closed) card.open = false;
+        }
+      };
+    }
     function matchRecords() {
       const { courseId, area, overall, ranges, fullCourse, testName, field, codes } = scoreScope();
+      const baseline = $("#baseline").value;
+      if ($("#baseline").validity.badInput || (baseline && !validDate(baseline)))
+        throw Error("Check the earlier review date. Use a valid date.");
       const allowed = codes.map(codeOf);
       const scope = $("#scope")
         .value.trim()
@@ -102685,28 +102785,33 @@
         const validScore = ranges
           ? interval && +interval[1] > 0 && +interval[1] < +interval[2]
           : /^\d+(\.\d+)?$/.test(score) && Number.isFinite(+score) && +score > 0;
-        if (
-          cells.length !== 7 ||
-          !validKey(key) ||
-          !validDate(date) ||
-          (c !== courseId && c !== fullCourse) ||
-          (version !== "1.1" && version !== testName) ||
-          !t ||
-          (term && t !== term) ||
-          (year && date.slice(0, 4) !== year) ||
-          (group !== area && group !== field) ||
-          (score && !validScore)
-        )
-          throw Error(
-            "Check test row " +
-              (i + 1) +
-              ". Use one term in one calendar year. Check the course, version 1.1, field and " +
-              (ranges ? "range." : "point score."),
+        const fail = (message) => {
+          throw Error("Check test row " + (i + 1) + ". " + message);
+        };
+        if (cells.length !== 7) fail("Enter seven fields. Leave a missing score blank.");
+        if (!validKey(key)) fail("Use letters, numbers, underscores or hyphens for the key.");
+        if (!validDate(date)) fail("Use a valid test date in YYYY-MM-DD format.");
+        if (baseline && baseline >= date) fail("Set the earlier review date before each test.");
+        if (c !== courseId && c !== fullCourse) fail("Use course " + courseId + ".");
+        if (version !== "1.1" && version !== testName)
+          fail("Check the test name or use the verified version 1.1.");
+        if (!t)
+          fail(
+            "Check the term and test year. Use Fall, Winter, Spring or Summer. You can add a year or school year after a space.",
+          );
+        if ((term && t !== term) || (year && date.slice(0, 4) !== year))
+          fail("Use one term in one calendar year.");
+        if (group !== area && group !== field) fail("Use the field " + field + " or " + area + ".");
+        if (score && !validScore)
+          fail(
+            ranges
+              ? "Enter the lower and upper scores as a range such as 200-210."
+              : "Use a positive point score.",
           );
         if (tests.has(key)) throw Error("Duplicate test key on test row " + (i + 1) + ".");
         term = t;
         year = date.slice(0, 4);
-        tests.set(key, { date, score, latest: new Map(), late: 0, outside: 0 });
+        tests.set(key, { date, score, earlier: new Map(), latest: new Map(), late: 0, outside: 0 });
       }
       if (!tests.size) throw Error("Enter at least one test row.");
       let ignored = 0;
@@ -102729,8 +102834,12 @@
             "Duplicate decision on evidence row " + (i + 1) + ". Combine decisions for that day.",
           );
         seen.add(identity);
-        const prior = test.latest.get(code);
-        if (!prior || date > prior.date) test.latest.set(code, { date, status });
+        for (const records of baseline && date <= baseline
+          ? [test.latest, test.earlier]
+          : [test.latest]) {
+          const prior = records.get(code);
+          if (!prior || date > prior.date) records.set(code, { date, status });
+        }
       }
       const work = $("#work");
       const period = year + " " + term;
@@ -102740,8 +102849,8 @@
           "The test term or year changed. Check the student keys. Select Clear before you reuse evidence for a different term.",
         );
       for (const id of evidence) work.previous.set(id, period);
-      let included = 0;
-      const pairs = [],
+      const cohort = [],
+        pairs = [],
         testDates = [],
         decisionDates = [];
       const labels = { M: "Mastered", D: "Developing", U: "Unknown" };
@@ -102758,7 +102867,7 @@
           ".";
         matches.append(note);
       }
-      for (const [key, { date, score, latest, late, outside }] of tests) {
+      for (const [key, { date, score, latest, earlier, late, outside }] of tests) {
         testDates.push(date);
         const decisions = scope.map((code) => latest.get(code)?.status);
         const reasons = [];
@@ -102770,7 +102879,7 @@
           const mastered = decisions.filter((d) => d === "M").length;
           const percent = (100 * mastered) / scope.length;
           for (const result of latest.values()) decisionDates.push(result.date);
-          included++;
+          cohort.push({ latest, earlier });
           if (!ranges) pairs.push([percent, +score]);
           outcome =
             "Included · " +
@@ -102794,6 +102903,15 @@
           result.textContent = entry
             ? labels[entry.status] + " · " + entry.date
             : "No earlier decision";
+          if (baseline) {
+            const prior = earlier.get(code);
+            result.append(
+              document.createElement("br"),
+              "Earlier review · " +
+                (prior ? labels[prior.status] + " · " + prior.date : "No decision"),
+            );
+            if (!entry || entry.date <= baseline) result.append(" · No new decision");
+          }
           const check = document.createElement("a");
           check.href = "#standard-" + courseId + "-" + term.textContent;
           check.target = "_blank";
@@ -102823,6 +102941,8 @@
           last = dates.at(-1);
         return first === last ? first : first + " to " + last;
       }
+      const included = cohort.length;
+      if (included) showCohort(scope, cohort, baseline);
       const summary =
         term +
         " · v1.1 · Tests entered " +
@@ -102850,13 +102970,14 @@
       main.innerHTML =
         '<h2>Compare matched scores</h2><p>Use one test version, course, result type and cohort. Use one term in one calendar year. Use one result per student. Use only evidence dated before the test. Exclude missing scores. Use temporary anonymous keys. Keep names and school identifiers out of this report. Changing the test or result type clears the entries.</p><div class="panel"><div class="legend"><label hidden id="kind-label">Result type <select id="score-kind"><option value="area">Area RIT score</option><option value="range">Area RIT range</option><option value="overall">Overall RIT score</option></select></label> <label>Test and scope <select id="pick">' +
         options(areas) +
-        '</select></label> <button id="match" aria-pressed="false">Match dated records</button></div><div id="inputs"><p style="margin-top:16px">Paste two numeric columns per line. Enter the independently assessed mastery percentage first. Enter the matching MAP area score in Rasch units (RIT) second. Use a point score. For ranges or overall scores, select Match dated records. Separate values with a space, tab or comma.</p><textarea aria-label="Matched numeric pairs" rows="6" spellcheck="false" autocomplete="off"></textarea></div><button class="dark" id="calc">Calculate correlation</button> <button id="clear">Clear</button><output aria-live="polite"></output><div id="matches"></div></div><p>Use a consistent set of assessed standards for all students. Use Pearson correlation only as a descriptive association. Small samples and narrow score ranges can give unstable results. Do not interpret this result as a growth estimate or proof of causation.</p>';
+        '</select></label> <button id="match" aria-pressed="false">Match dated records</button></div><div id="inputs"><p style="margin-top:16px">Paste two numeric columns per line. Enter the independently assessed mastery percentage first. Enter the matching MAP area score in Rasch units (RIT) second. Use a point score. For ranges or overall scores, select Match dated records. Separate values with a space, tab or comma.</p><textarea aria-label="Matched numeric pairs" rows="6" spellcheck="false" autocomplete="off"></textarea></div><button class="dark" id="calc">Calculate correlation</button> <button id="clear">Clear</button><output aria-live="polite"></output><div id="cohort"></div><div id="matches"></div></div><p>Use a consistent set of assessed standards for all students. Use Pearson correlation only as a descriptive association. Small samples and narrow score ranges can give unstable results. Do not interpret this result as a growth estimate or proof of causation.</p>';
       const inputs = $("#inputs"),
         manual = inputs.innerHTML;
       let dated = false;
       const say = (v) => ($("output").textContent = v);
       function clearResult() {
         say("");
+        $("#cohort").replaceChildren();
         $("#matches").replaceChildren();
       }
       function resetInputs() {
@@ -102870,7 +102991,7 @@
         const { courseId, area, overall, ranges, fullCourse, testName, field, codes } =
           scoreScope();
         inputs.innerHTML =
-          '<p>Confirm the Common Core 2010 version 1.1 test and the local standards before use. Choose the same assessed standards for everyone. The Grade Summary has no test date. Verify the date of the same test at school. Never estimate it from the term. For a school year, use a label such as Fall 2025–26 or Spring 2025–26.</p><label>Core standards in scope<textarea rows="2" id="scope" spellcheck="false"></textarea></label><p>Paste rows without headers. Use commas or tabs between fields. Use YYYY-MM-DD dates. The report shows the test dates you enter and the decision dates it uses. Use the same key in both lists. Never reuse a key for another student. Select Clear before changing groups.</p><label>Test rows · Key, test date, course, version or test name, term, field, result<textarea id="scores" rows="4" autocomplete="off" spellcheck="false"></textarea></label><p class="small" id="format"></p><label>Reviewed independent evidence · Key, date, standard, decision<textarea id="work" rows="5" autocomplete="off" spellcheck="false"></textarea></label><p class="small">Use M for mastered, D for developing and U for unknown. Use a full standard decision. A single component cannot establish mastery. The latest decision before the test controls each standard. The report excludes tests with a blank score or incomplete evidence. Each standard has equal weight. Use codes from the Standards tab. The report ignores listed codes outside the scope.</p>';
+          '<p>Confirm the Common Core 2010 version 1.1 test and the local standards before use. Choose the same assessed standards for everyone. The Grade Summary has no test date. Verify the date of the same test at school. Never estimate it from the term. Enter Fall, Winter, Spring or Summer. You can add a calendar year or school year after a space. Examples include Fall 2025 and Spring 2025–26.</p><label>Core standards in scope<textarea rows="2" id="scope" spellcheck="false"></textarea></label><p>Paste rows without headers. Use commas or tabs between fields. Use YYYY-MM-DD dates. The report shows the test dates you enter and the decision dates it uses. Use the same key in both lists. Never reuse a key for another student. Select Clear before changing groups.</p><label>Earlier review date (optional) <input type="date" id="baseline" autocomplete="off"></label><p class="small">Choose a date before all tests to compare decisions by strand and standard. Leave it blank to see only the latest decisions before each test.</p><label>Test rows · Key, test date, course, version or test name, term, field, result<textarea id="scores" rows="4" autocomplete="off" spellcheck="false"></textarea></label><p class="small" id="format"></p><label>Reviewed independent evidence · Key, date, standard, decision<textarea id="work" rows="5" autocomplete="off" spellcheck="false"></textarea></label><p class="small">Use M for mastered, D for developing and U for unknown. Use a full standard decision. A single component cannot establish mastery. The latest decision before the test controls each standard. The report excludes tests with a blank score or incomplete evidence. Each standard has equal weight. Use codes from the Standards tab. The report ignores listed codes outside the scope.</p>';
         $("#scope").value = codes.join(" ");
         $("#format").textContent =
           "Use " +
@@ -102885,7 +103006,7 @@
           area +
           ". " +
           (overall
-            ? "Use the overall RIT score. Exclude the 10 Point Range. This comparison uses local course standards. A subset describes only those standards."
+            ? "Use the overall RIT score. Pair StartRIT with TestDate and EndRIT with EndTestDate. Exclude the 10 Point Range. This comparison uses local course standards. A subset describes only those standards."
             : ranges
               ? "If a heading repeats, use the only nonblank range. Check ambiguous rows at school. Separate the two three-digit values with a hyphen. Review ranges individually. Do not calculate a midpoint or correlation."
               : "Use a verified area point score in Rasch units (RIT). If the export gives an interval, select Area RIT range.");
@@ -102955,14 +103076,35 @@
             pairs.push([a, b]);
           }
         }
+        const count = pairs.length;
+        if (count < 3)
+          return say(
+            summary +
+              count +
+              (count === 1 ? " pair." : " pairs.") +
+              " Use at least three matched pairs.",
+          );
+        // Scale both columns to [0, 1] before computing means and products.
+        let [minX, minY] = pairs[0],
+          [maxX, maxY] = pairs[0];
+        for (const [a, b] of pairs) {
+          minX = Math.min(minX, a);
+          maxX = Math.max(maxX, a);
+          minY = Math.min(minY, b);
+          maxY = Math.max(maxY, b);
+        }
+        if (minX === maxX || minY === maxY)
+          return say(summary + count + " pairs. Both scores must vary.");
         let n = 0,
           x = 0,
           y = 0,
           u = 0,
           v = 0,
           w = 0;
-        for (const [a, b] of pairs) {
-          const dx = a - x,
+        for (const [percent, score] of pairs) {
+          const a = (percent - minX) / (maxX - minX),
+            b = (score - minY) / (maxY - minY),
+            dx = a - x,
             dy = b - y;
           n++;
           x += dx / n;
@@ -102971,11 +103113,6 @@
           v += dy * (b - y);
           w += dx * (b - y);
         }
-        if (n < 3)
-          return say(
-            summary + n + (n === 1 ? " pair." : " pairs.") + " Use at least three matched pairs.",
-          );
-        if (!u || !v) return say(summary + n + " pairs. Both scores must vary.");
         const r = w / Math.sqrt(u * v);
         if (!Number.isFinite(r)) return say("Check the score ranges.");
         say(

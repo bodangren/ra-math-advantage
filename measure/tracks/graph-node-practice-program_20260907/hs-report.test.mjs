@@ -39,6 +39,10 @@ test("compare dated evidence separately for every integrated math area", async (
     work.push("A,2026-08-01," + codes[0] + ",M", "A,2026-10-16," + codes[0] + ",M");
     const report = await calculate(rows, work);
     assert.ok(report.includes(label), report);
+    assert.deepEqual(new Set(await page.locator("#cohort dt").allTextContents()),
+      new Set(codes));
+    for (const row of await page.locator("#cohort dd").allTextContents())
+      assert.match(row, /^2 of 3 mastered · 1 developing/);
     const matched = page.locator("#matches details");
     assert.equal(await matched.count(), 4, label);
     assert.match(await matched.first().locator("summary").innerText(), /A · 2026-10-15.*0%.*180 RIT/);
@@ -195,6 +199,35 @@ test("keep course evidence, standards and test windows separate", async (t) => {
     );
     assert.match(result, /3 pairs · Pearson r = 1.000/);
   });
+});
+
+test("keep Pearson correlation stable for close scores and extreme scales", async (t) => {
+  const page = await comparisonPage(t);
+  const pairs = async (rows) => {
+    await page.fill("textarea", rows);
+    await page.click("#calc");
+    return page.innerText("output");
+  };
+  const close = "200.00000000000003";
+  assert.match(await pairs(`0,200\n100,${close}\n100,${close}`), /Pearson r = 1\.000/);
+  assert.match(await pairs(`0,200\n100,200\n100,${close}`), /Pearson r = 0\.500/);
+  assert.match(await pairs("50,210\n50.00000000000001,180\n50,210"), /Pearson r = −1\.000/);
+  const zeros = "0".repeat(200);
+  assert.match(await pairs(`0,1${zeros}\n50,3${zeros}\n100,2${zeros}`), /Pearson r = 0\.500/);
+  assert.match(await pairs(`0,0.${zeros}1\n50,0.${zeros}3\n100,0.${zeros}2`), /Pearson r = 0\.500/);
+  assert.match(await pairs("0,200\n50,200\n100,200"), /Both scores must vary/);
+  assert.match(await pairs("50,180\n50,200\n50,210"), /Both scores must vary/);
+
+  await page.click("#match");
+  await page.selectOption("#pick", "IM1 · Functions");
+  await page.fill("#scope", "F-IF.B.6");
+  const keys = ["A", "B", "C"];
+  await page.fill("#scores", keys.map((key, i) =>
+    [key, "2026-05-05", "IM1", "1.1", "Spring", "Functions", i ? close : 200].join(",")).join("\n"));
+  await page.fill("#work", keys.map((key, i) =>
+    [key, "2026-04-25", "F-IF.B.6", i ? "M" : "D"].join(",")).join("\n"));
+  await page.click("#calc");
+  assert.match(await page.innerText("output"), /3 pairs · Pearson r = 1\.000/);
 });
 
 test("isolate each component before returning to the target", async (t) => {
@@ -4905,6 +4938,10 @@ test("review MAP area ranges separately for all school course fields", async (t)
     await page.click("#calc");
     const output = await page.innerText("output");
     assert.match(output, /2 excluded tests .*3 ranges/);
+    assert.deepEqual(new Set(await page.locator("#cohort dt").allTextContents()),
+      new Set(codes.slice(0,1)));
+    for (const row of await page.locator("#cohort dd").allTextContents())
+      assert.match(row, /^2 of 3 mastered · 1 developing/);
     assert.doesNotMatch(output, /Pearson|r =|pairs|186/);
     assert.match(await page.locator("#matches summary").first().innerText(), /0%.*180-192 RIT/);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
@@ -4975,6 +5012,10 @@ test("compare overall MAP scores with a fixed local course scope", async (t) => 
     await page.fill("#work", work.join("\n"));
     await page.click("#calc");
     assert.match(await page.innerText("output"), /Overall .*3 pairs · Pearson r = 1.000/);
+    assert.deepEqual(new Set(await page.locator("#cohort dt").allTextContents()),
+      new Set(codes));
+    for (const row of await page.locator("#cohort dd").allTextContents())
+      assert.match(row, /^2 of 3 mastered · 1 developing/);
     await page.fill("#work", work.slice(1).join("\n"));
     await page.click("#calc");
     assert.match(await page.innerText("output"), /1 excluded test .*2 pairs/);
@@ -5837,6 +5878,27 @@ test("compare AP practice parts by strand without converting links to credit", a
   await run(prior, ...Array.from({length: 12}, (_, i) => row(891, i + 2, "14")));
   assert.match(await card(891).innerText(), /same question/i);
   assert.equal(await comparison.count(), 0);
+  const cycle = Array.from({ length: 12 }, (_, i) =>
+    row(891, i + 1, "01", i === 11 ? ["ratio"] : []),
+  );
+  await run(...cycle, row(891, 13, "14"));
+  assert.match(await card(891).innerText(), /same question/i);
+  assert.equal(await comparison.count(), 0);
+  await run(cycle.at(-1), row(891, 13, "14"));
+  assert.match(await card(891).innerText(), /missing attempts/i);
+  assert.equal(await comparison.count(), 0);
+  // A given zero and a list of zeros can share a seed without repeating a question.
+  const zero = (n, list, day) => list
+    ? ["APPC", "transfer.v1", "2026-12-" + day + "T23:59:59.999Z", 776, n, 3, 3, "-"].join("\t")
+    : row(776, n, day);
+  const zeros = Array.from({ length: 12 }, (_, i) => zero(i + 1, i % 2 === 1, "01"));
+  await run(...zeros, zero(13, true, "14"));
+  assert.match(await card(776).locator("[data-comparison]").innerText(), /Attempt 12 to attempt 13/);
+  // Old attempt 2 used one zero. Attempt 14 repeats it on the earlier review date.
+  zeros[1] = zero(2, false, "01");
+  await run(...zeros, zero(13, true, "01"), zero(14, false, "01"), zero(15, true, "14"), zero(16, false, "14"));
+  assert.match(await card(776).innerText(), /same question/i);
+  assert.equal(await card(776).locator("[data-comparison]").count(), 0);
   await run(prior, row(891, 2, "03"), row(891, 3, "15"));
   assert.match(await comparison.innerText(), /Attempt 1 to attempt 3.*Now correct · 3, 4/s);
   assert.equal(await page.locator("#standard-results").inputValue(), "");
@@ -6588,7 +6650,9 @@ test("match abbreviated MAP school years against the test date and retained work
       await page.click("#calc");
       return page.innerText("output");
     };
-    for (const term of ["Spring 2025–26", "spring  2025/2026", "Spring 2025 — 2026", "Spring 2025-27", "Spring 2025-2", "Spring 25–26"]) {
+    for (const term of ["Spring 2025–26", "spring  2025/2026", "Spring 2025 — 2026", "Spring 2025-27", "Spring 2025-2", "Spring 25–26",
+      "Spring2025–26", "Spring_2025-26", "2025-26 Spring", "2026 Spring", "-", "N/A",
+      "205", "2025-05-01", "Growth: High School Integrated Math 2 CCSS Intl 2010 1.1"]) {
       assert.match(await calculate(row("A", "2025-05-01", term)), /test row 1/, term);
       assert.equal(await page.innerText("#matches"), "");
     }
@@ -7333,4 +7397,97 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
   await page.locator('#im2-review button[type="reset"]').click();
   assert.equal(await matches.count(), 0);
   assert.ok(await consent.isHidden());
+});
+
+test("reject year zero and identify the MAP field to correct", async (t) => {
+  const page = await comparisonPage(t);
+  await page.click("#match");
+  await page.selectOption("#pick", "IM1 · Functions");
+  await page.fill("#scope", "F-IF.B.6");
+  await page.fill("#work", "A,0000-01-01,F-IF.B.6,M");
+  const row = ["A", "2026-10-03", "IM1", "1.1", "Fall", "Functions", "215"];
+  const check = async (cells, message) => {
+    await page.fill("#scores", cells.join(","));
+    await page.click("#calc");
+    assert.match(await page.innerText("output"), message);
+    assert.equal(await page.innerText("#matches"), "");
+  };
+  await check(row, /evidence row 1/);
+  await page.fill("#work", "A,2026-09-01,F-IF.B.6,M");
+  await check(row.slice(0,-1), /test row 1.*seven fields/i);
+  for (const [i,value,error] of [
+    [0,"",/row 1.*key/i], [1,"0000-01-01",/row 1.*date/i], [2,"IM3",/row 1.*course/i],
+    [3,"1.0",/row 1.*version/i], [4,"Spring2024",/row 1.*term/i],
+    [5,"Overall",/row 1.*field/i], [6,"201-211",/row 1.*point score/i],
+  ]) await check(row.with(i,value), error);
+});
+
+test("summarize matched Common Core decisions by strand without filling gaps", async (t) => {
+  const page = await comparisonPage(t);
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.click("#match");
+  await page.selectOption("#score-kind", "overall");
+  await page.selectOption("#pick", "IM1 · Overall");
+  await page.fill("#scope", "HSF-IF.B.6 F-IF.B.4 A-CED.A.1");
+  const scores = ["Alpha","B","C","D","E","F"].map((key,i) =>
+    [key, "2026-10-" + (10+i), "IM1", "1.1", "Fall", "RIT Score", i===4 ? "" : 200+i].join(","));
+  await page.fill("#scores", scores.join("\n"));
+  const work = ["Alpha","B","C","D","E","F"].flatMap(key => [
+    [key,"2026-09-01","F-IF.B.4","D"],
+    [key,"2026-09-02","F-IF.B.4","M"],
+    [key,"2026-10-01","A-CED.A.1","D"],
+  ]);
+  work.push(
+    ["Alpha","2026-09-02","F-IF.B.6","M"], ["Alpha","2026-09-01","F-IF.B.6","D"],
+    ["Alpha","2026-10-10","F-IF.B.6","D"], ["B","2026-09-01","F-IF.B.6","M"],
+    ["B","2026-10-10","F-IF.B.6","D"], ["C","2026-08-01","F-IF.B.6","M"],
+    ["C","2026-09-01","F-IF.B.6","U"], ["C","2026-09-02","F-IF.B.6","D"],
+    ["D","2026-09-01","F-IF.B.6","M"], ["E","2026-09-01","F-IF.B.6","M"],
+    ["F","2026-09-05","F-IF.B.6","U"], ["Other","2026-09-01","F-IF.B.6","M"],
+  );
+  await page.fill("#work", work.map(r=>r.join(",")).join("\n"));
+  await page.click("#calc");
+  const original = await page.innerText("output");
+  assert.match(original,/2 excluded tests.*4 pairs/);
+  const group = page.locator("#cohort");
+  assert.equal(await group.locator("details").count(),2);
+  assert.match(await group.innerText(),/Functions.*6 of 8 mastered/s);
+  assert.doesNotMatch(await group.textContent(),/Alpha|Other|gained|to recheck/);
+  await page.fill("#baseline","2026-09-01");
+  assert.equal(await group.innerText(),"");
+  await page.click("#calc");
+  assert.equal(await page.innerText("output"), original);
+  const strand = group.locator("details").filter({hasText:"Functions"});
+  await strand.locator("summary").click();
+  assert.match(await strand.locator("summary").innerText(), /6 of 8 mastered.*2 developing.*6 matched.*5 gained.*1 to recheck/s);
+  const standard = strand.locator("dt").filter({ hasText:"F-IF.B.6" }).locator("xpath=following-sibling::dd[1]");
+  assert.match(await standard.innerText(),/2 of 4 mastered.*2 matched.*1 gained.*1 to recheck.*1 unknown earlier.*1 without a new decision/s);
+  assert.match(await group.textContent(),/Algebra.*0 of 4 mastered.*0 matched.*4 missing earlier/s);
+  assert.match(await page.locator("#matches details").nth(2).textContent(),/Earlier.*Unknown.*2026-09-01/);
+  assert.match(await page.locator("#matches details").nth(3).textContent(),/No new decision/);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  assert.equal(await page.locator("#print-group").count(),1);
+  await page.emulateMedia({media:"print"});
+  await page.evaluate(() => {
+    window.print = () => { window.printedGroup = document.body.innerText; };
+  });
+  await page.click("#print-group");
+  const printed = await page.evaluate(() => window.printedGroup);
+  assert.match(printed,/IM1 · Overall/);
+  assert.match(printed,/Pearson r/);
+  assert.match(printed,/2026-09-01/);
+  assert.match(printed,/A-CED.A.1/);
+  assert.doesNotMatch(printed,/Alpha|Other|Check individual|Core standards in scope|Print group/);
+  assert.equal(await group.locator("details[open]").count(), 1);
+  assert.ok(await page.locator("#scores").isVisible());
+  await page.emulateMedia({media:"screen"});
+  await page.fill("#baseline","2026-10-10");
+  await page.click("#calc");
+  assert.match(await page.innerText("output"), /earlier review date.*before/i);
+  assert.equal(await group.innerText(),"");
+  await page.click("#clear");
+  assert.equal(await page.inputValue("#baseline"),"");
+  await page.fill("#scores",scores[0]);
+  await page.click("#calc");
+  assert.equal(await group.innerText(),"");
 });

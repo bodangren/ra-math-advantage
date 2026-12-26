@@ -1263,6 +1263,20 @@ The isolated course tests passed for IM2 (655) and IM3 (8,349). The IM3 suite sk
 
 Verify the published prompts and both account roles at school. Review the 98 draft links with teachers. Keep the 84 IM3 mastery holds and four withdrawals in place. No student gains credit for a hint. The local checks do not verify school access, shared identity or a correlation with MAP Growth results.
 
+### Common Core progress for a matched group on 26 December
+
+Open the [teacher report](../../../outputs/hs-curriculum-review.html). Select **Score comparison**. Select **Match dated records**. Follow the [school instructions](#school-map-growth-results-on-22-december). Verify the term against the test date. Enter Fall, Winter, Spring or Summer. To include the year, use a space before it. For example, use Spring 2026 or Spring 2025–26.
+
+1. Choose one course and result type. Use the same standards for each student. Enter anonymous keys. Check each excluded test and each unmatched key.
+2. Leave **Earlier review date** blank for the latest results before each test. A strand counts one decision per student per selected standard. Open the strand to see the student counts for each standard. These results apply only to the included group.
+3. To check progress, enter a date before all the tests. Run the comparison again. Check the last decision on or before that date. Compare it with the last new decision before each student's test. Check both decisions in the individual match.
+4. Count a gain when the student moves from developing to mastered on the same standard. Recheck a change in the other direction. A missing or unknown earlier decision cannot show a change. A student with no new decision keeps the earlier result in the score comparison only. The earlier date does not change the correlation.
+5. Select **Print group summary** to include all selected standards. This button omits keys, input rows and individual matches. Keep the printout at school. A small group can identify a student.
+
+Use verified point scores for correlations. Review ranges separately. A change in local decisions cannot establish MAP Growth score growth. No school correlation was calculated in this review.
+
+**Other evidence checks.** In AP Precalculus, check a fresh question if either attempt repeats a previous question. An incomplete attempt history can prevent comparison. In IM3, a first attempt with direct skill and lesson links permits a teacher review. Confirm independent work for the full standard before recording mastery. The task score alone cannot establish mastery.
+
 ### School MAP Growth results on 22 December
 
 The school’s **MAP Grade Summary** for spring 2025–26 lists Integrated Math 1, 2 and 3. Each test name follows the same format as `Growth: High School Integrated Math 1 CCSS Intl 2010 1.1`. The four areas per test agree with the [NWEA area guide, pages 12–14](https://www.nwea.org/uploads/CCSS_2025.pdf#page=12). Verify the current test names before using 2026–27 results. These checks establish the historical field labels only.
