@@ -23,9 +23,10 @@ describe("Topic 1.1 teacher confirmation", () => {
     expect(
       screen.getByText("Worked example: Intervals of increase and decrease"),
     ).toBeInTheDocument();
-    expect(
-      screen.getByText("Student acknowledgement saved. Teacher confirmation is pending."),
-    ).toBeInTheDocument();
+    expect(screen.getByText("The student reviewed the example.")).toBeInTheDocument();
+    expect(document.querySelector("time")).toHaveTextContent(
+      new Date(props.submittedAt).toLocaleString(),
+    );
     expect(document.querySelector("time")).toHaveAttribute(
       "dateTime",
       new Date(props.submittedAt).toISOString(),
@@ -47,17 +48,13 @@ describe("Topic 1.1 teacher confirmation", () => {
     render(<Topic11ExposureForm {...props} />);
     const select = screen.getByRole("combobox", { name: "Class" });
     fireEvent.change(select, { target: { value: "class-b" } });
-    fireEvent.click(screen.getByRole("button", { name: "Confirm classroom introduction" }));
+    fireEvent.click(screen.getByRole("button", { name: "Confirm that you taught this" }));
     expect(select).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Saving..." })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Saving…" })).toBeDisabled();
     await act(async () => rejectRequest(new Error("Network failed")));
-    expect(screen.getByRole("alert")).toHaveTextContent(
-      "Could not save the confirmation. Try again.",
-    );
-    fireEvent.click(screen.getByRole("button", { name: "Confirm classroom introduction" }));
-    await waitFor(() =>
-      expect(screen.getByRole("status")).toHaveTextContent("Classroom introduction confirmed."),
-    );
+    expect(screen.getByRole("alert")).toHaveTextContent("Could not confirm the save. Try again.");
+    fireEvent.click(screen.getByRole("button", { name: "Confirm that you taught this" }));
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("Saved"));
     expect(fetchMock.mock.calls[0][1].body).toBe(fetchMock.mock.calls[1][1].body);
     expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
       action: "recordTopic11Exposure",
@@ -77,11 +74,11 @@ describe("Topic 1.1 teacher confirmation", () => {
     render(<Topic11ExposureForm {...props} />);
     const select = screen.getByRole("combobox", { name: "Class" });
     fireEvent.change(select, { target: { value: "class-b" } });
-    fireEvent.click(screen.getByRole("button", { name: "Confirm classroom introduction" }));
+    fireEvent.click(screen.getByRole("button", { name: "Confirm that you taught this" }));
     await screen.findByRole("alert");
     expect(select).toBeDisabled();
     fireEvent.change(select, { target: { value: "class-a" } });
-    fireEvent.click(screen.getByRole("button", { name: "Confirm classroom introduction" }));
+    fireEvent.click(screen.getByRole("button", { name: "Confirm that you taught this" }));
     await screen.findByRole("status");
     expect(fetchMock.mock.calls[1][1].body).toBe(fetchMock.mock.calls[0][1].body);
     expect(JSON.parse(fetchMock.mock.calls[1][1].body)).toEqual({
@@ -97,7 +94,7 @@ describe("Topic 1.1 teacher confirmation", () => {
     vi.stubGlobal("fetch", fetchMock);
     render(<Topic11ExposureForm {...props} />);
     const form = screen
-      .getByRole("button", { name: "Confirm classroom introduction" })
+      .getByRole("button", { name: "Confirm that you taught this" })
       .closest("form")!;
     fireEvent.submit(form);
     fireEvent.submit(form);
@@ -113,6 +110,15 @@ describe("Topic 1.1 teacher confirmation", () => {
 
 it("preserves confirmation from server data after a page reload", () => {
   render(<Topic11ExposureForm {...props} teacherConfirmed />);
-  expect(screen.getByRole("status")).toHaveTextContent("Classroom introduction confirmed.");
+  expect(screen.getByRole("status")).toHaveTextContent("Saved");
   expect(screen.queryByRole("button")).not.toBeInTheDocument();
+});
+
+it("reports a rejected confirmation without removing the selected class", async () => {
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("", { status: 403 })));
+  render(<Topic11ExposureForm {...props} />);
+  fireEvent.click(screen.getByRole("button", { name: "Confirm that you taught this" }));
+  expect(await screen.findByRole("alert")).toHaveTextContent("Not saved. Try again.");
+  expect(screen.getByRole("combobox")).toHaveValue("class-a");
+  expect(screen.queryByText("Saved")).toBeNull();
 });

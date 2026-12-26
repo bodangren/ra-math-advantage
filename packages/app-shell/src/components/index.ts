@@ -17,3 +17,8 @@ export {
 export { StudentPasswordReset } from "./StudentPasswordReset";
 export { TeacherPriorities } from "./TeacherPriorities";
 export { ClassCode } from "./ClassCode";
+export {
+  ConfirmInstruction,
+  InstructionTime,
+  useInstructionConfirmation,
+} from "./ConfirmInstruction";

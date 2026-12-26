@@ -28,7 +28,7 @@ const candidates = [
   },
 ];
 const clickSubmit = () =>
-  fireEvent.click(screen.getByRole("button", { name: /Record exposure|Confirm instruction/ }));
+  fireEvent.click(screen.getByRole("button", { name: "Confirm that you taught this" }));
 afterEach(() => vi.unstubAllGlobals());
 
 describe("TranslationExposureForm", () => {
@@ -36,13 +36,16 @@ describe("TranslationExposureForm", () => {
     const fetchMock = vi
       .fn()
       .mockRejectedValueOnce(new TypeError("Failed to fetch"))
-      .mockResolvedValueOnce(new Response("{}"));
+      .mockResolvedValueOnce(Response.json({ evidenceId: "new", replay: false }));
     vi.stubGlobal("fetch", fetchMock);
     render(<TranslationExposureForm candidates={candidates.slice(0, 1)} />);
+    expect(document.querySelector("#guided-answer time")).toHaveTextContent(
+      new Date(1).toLocaleString(),
+    );
     expect(screen.getByText(/9 \+ 11/)).toBeInTheDocument();
     expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
     clickSubmit();
-    await screen.findByText(/not recorded|could not be saved/i);
+    await screen.findByText("Could not confirm the save. Try again.");
     clickSubmit();
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
     const [a, b] = fetchMock.mock.calls;
@@ -71,15 +74,15 @@ describe("TranslationExposureForm", () => {
     expect(screen.getByRole("button")).toBeDisabled();
     fireEvent.click(screen.getByRole("button"));
     expect(fetchMock).toHaveBeenCalledTimes(1);
-    await act(async () => finish(new Response("{}")));
+    await act(async () => finish(Response.json({ evidenceId: "new", replay: false })));
   });
 
   it("uses a different key for a different source after a failed save", async () => {
-    const fetchMock = vi.fn().mockResolvedValue(new Response("", { status: 500 }));
+    const fetchMock = vi.fn().mockResolvedValue(new Response("", { status: 403 }));
     vi.stubGlobal("fetch", fetchMock);
     render(<TranslationExposureForm candidates={candidates} />);
     clickSubmit();
-    await screen.findByText(/not recorded|could not be saved/i);
+    await screen.findByText("Not saved. Try again.");
     const select = screen.getByRole("combobox");
     const options = screen.getAllByRole("option");
     fireEvent.change(select, { target: { value: (options[1] as HTMLOptionElement).value } });
@@ -98,7 +101,7 @@ describe("TranslationExposureForm", () => {
 });
 
 it("selects the linked submission and removes only that link after a confirmed save", async () => {
-  const post = vi.fn().mockResolvedValue(new Response("{}"));
+  const post = vi.fn().mockResolvedValue(Response.json({ evidenceId: "new", replay: false }));
   vi.stubGlobal("fetch", post);
   render(<TranslationExposureForm candidates={candidates} />);
   const link = screen.getByRole("link", { name: /Bo.*Confirm guided instruction/i });
@@ -106,7 +109,7 @@ it("selects the linked submission and removes only that link after a confirmed s
   expect(screen.getByRole("combobox")).toHaveValue("submission-b");
   expect(document.querySelector("#guided-answer")).toHaveTextContent("11 - 9");
   clickSubmit();
-  await screen.findByText("Instruction confirmed.");
+  await screen.findByText("Saved");
   expect(JSON.parse(post.mock.calls[0][1].body).submissionId).toBe("submission-b");
   expect(link).not.toBeInTheDocument();
   expect(screen.getByRole("link", { name: /Ari.*Confirm guided instruction/i })).toBeVisible();

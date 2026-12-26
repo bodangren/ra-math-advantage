@@ -1,4 +1,4 @@
-import { StudentPasswordReset } from "@math-platform/app-shell/components";
+import { InstructionTime, StudentPasswordReset } from "@math-platform/app-shell/components";
 import { EvidenceRows } from "@math-platform/lesson-renderer/components";
 import { LessonStandards } from "@/components/lesson/LessonStandards";
 import questions from "@/curriculum/questions.json";
@@ -270,12 +270,13 @@ export default async function StudentEvidence({
                 </>
               )}
               {s.time ? (
-                <time dateTime={s.time}>{s.time}</time>
+                <InstructionTime submittedAt={s.submittedAt} />
               ) : (
                 <p>Submission date unavailable.</p>
               )}
               {s.canRecordExposure && (
                 <PerpendicularBisectorExposureForm
+                  key={JSON.stringify([classId, id, s.id])}
                   classId={classId}
                   studentId={id}
                   submissionId={s.id}

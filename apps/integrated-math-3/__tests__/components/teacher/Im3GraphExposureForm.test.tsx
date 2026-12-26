@@ -42,17 +42,17 @@ describe("Im3GraphExposureForm", () => {
     expect(
       screen.getByText(
         (_, element) =>
-          element?.tagName === "P" &&
-          element.textContent === "Source: Graph f(x) = x² using a table.",
+          element?.tagName === "P" && element.textContent === "Graph f(x) = x² using a table.",
       ),
     ).toBeInTheDocument();
+    expect(document.querySelector("time")).toHaveTextContent(new Date(1).toLocaleString());
     expect(screen.getByText(/Worked example reviewed/)).toBeInTheDocument();
     expect(screen.getByText(/does not confirm student mastery/)).toBeInTheDocument();
     expect(screen.queryByText(candidates[0].response)).not.toBeInTheDocument();
     expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Confirm instruction" }));
-    await screen.findByText(/could not be saved/);
-    fireEvent.click(screen.getByRole("button", { name: "Confirm instruction" }));
+    fireEvent.click(screen.getByRole("button", { name: "Confirm that you taught this" }));
+    await screen.findByText("Could not confirm the save. Try again.");
+    fireEvent.click(screen.getByRole("button", { name: "Confirm that you taught this" }));
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
     expect(fetchMock.mock.calls[0][1].body).toBe(fetchMock.mock.calls[1][1].body);
     expect(fetchMock.mock.calls[0][1].headers["Idempotency-Key"]).toBe(
@@ -82,13 +82,13 @@ describe("Im3GraphExposureForm", () => {
     const fetchMock = vi.fn().mockRejectedValue(new TypeError("network"));
     vi.stubGlobal("fetch", fetchMock);
     render(<Im3GraphExposureForm candidates={candidates} />);
-    fireEvent.click(screen.getByRole("button", { name: "Confirm instruction" }));
-    await screen.findByText(/could not be saved/);
+    fireEvent.click(screen.getByRole("button", { name: "Confirm that you taught this" }));
+    await screen.findByText("Could not confirm the save. Try again.");
     const firstKey = fetchMock.mock.calls[0][1].headers["Idempotency-Key"];
     fireEvent.change(screen.getByRole("combobox"), {
       target: { value: JSON.stringify(["class-b", "submission-b"]) },
     });
-    fireEvent.click(screen.getByRole("button", { name: "Confirm instruction" }));
+    fireEvent.click(screen.getByRole("button", { name: "Confirm that you taught this" }));
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
     expect(fetchMock.mock.calls[1][1].headers["Idempotency-Key"]).not.toBe(firstKey);
     expect(JSON.parse(fetchMock.mock.calls[1][1].body)).toEqual({
@@ -111,13 +111,15 @@ describe("Im3GraphExposureForm", () => {
     fireEvent.change(screen.getByRole("combobox"), {
       target: { value: JSON.stringify(["class-b", "submission-a"]) },
     });
-    fireEvent.click(screen.getByRole("button", { name: "Confirm instruction" }));
+    fireEvent.click(screen.getByRole("button", { name: "Confirm that you taught this" }));
     await waitFor(() => expect(fetchMock).toHaveBeenCalledOnce());
     expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
       classId: "class-b",
       studentId: "student-a",
       submissionId: "submission-a",
     });
+    expect(await screen.findByRole("status")).toHaveTextContent("Saved · Math 3B · Ari");
+    expect(screen.queryByRole("button")).toBeNull();
   });
 
   it("keeps the candidate and retry key when a success response has no evidence ID", async () => {
@@ -127,10 +129,10 @@ describe("Im3GraphExposureForm", () => {
       .mockResolvedValueOnce(Response.json({ evidenceId: "evidence-1", replay: true }));
     vi.stubGlobal("fetch", fetchMock);
     render(<Im3GraphExposureForm candidates={candidates.slice(0, 1)} />);
-    fireEvent.click(screen.getByRole("button", { name: "Confirm instruction" }));
-    await screen.findByText(/could not be saved/);
+    fireEvent.click(screen.getByRole("button", { name: "Confirm that you taught this" }));
+    await screen.findByText("Could not confirm the save. Try again.");
     const firstKey = fetchMock.mock.calls[0][1].headers["Idempotency-Key"];
-    fireEvent.click(screen.getByRole("button", { name: "Confirm instruction" }));
+    fireEvent.click(screen.getByRole("button", { name: "Confirm that you taught this" }));
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
     expect(fetchMock.mock.calls[1][1].headers["Idempotency-Key"]).toBe(firstKey);
     await waitFor(() => expect(screen.queryByRole("button")).not.toBeInTheDocument());
@@ -138,7 +140,7 @@ describe("Im3GraphExposureForm", () => {
 
   it("shows an empty state without identifier controls", () => {
     render(<Im3GraphExposureForm candidates={[]} />);
-    expect(screen.getByText("No graph submissions are ready for review.")).toBeInTheDocument();
+    expect(screen.queryByTestId("im3-graph-exposure")).not.toBeInTheDocument();
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 });

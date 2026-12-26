@@ -11,6 +11,7 @@
 @source "../../../packages/app-shell/src/components/AssessmentForms.tsx";
 @source "../../../packages/app-shell/src/components/StandardCheck.tsx";
 @source "../../../packages/app-shell/src/components/TeacherPriorities.tsx";
+@source "../../../packages/app-shell/src/components/ConfirmInstruction.tsx";
 @tailwind components;
 @tailwind utilities;
 

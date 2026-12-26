@@ -420,10 +420,8 @@ it("connects the actual Worked, teacher confirmation, Guided, and Independent se
   cleanup();
   render(await TeacherDashboard());
   vi.mocked(Date.now).mockReturnValue(30);
-  fireEvent.click(screen.getByRole("button", { name: "Confirm classroom introduction" }));
-  await waitFor(() =>
-    expect(screen.getByText("Classroom introduction confirmed.")).toBeInTheDocument(),
-  );
+  fireEvent.click(screen.getByRole("button", { name: "Confirm that you taught this" }));
+  await waitFor(() => expect(screen.getByText("Saved")).toBeInTheDocument());
   expect(rows.learning_evidence).toHaveLength(1);
   expect(rows.learning_evidence[0]).toMatchObject({
     nodeId: NODE,

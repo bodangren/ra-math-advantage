@@ -4,15 +4,16 @@ import { PerpendicularBisectorExposureForm } from "@/components/teacher/Perpendi
 it("submits hidden selected identity and retains its retry key", async () => {
   const fetchMock = vi
     .fn()
-    .mockResolvedValueOnce(new Response("", { status: 500 }))
-    .mockResolvedValueOnce(new Response("{}", { status: 200 }));
+    .mockResolvedValueOnce(new Response("", { status: 403 }))
+    .mockResolvedValueOnce(Response.json({ evidenceId: "verified", replay: true }));
   vi.stubGlobal("fetch", fetchMock);
   render(<PerpendicularBisectorExposureForm classId="c" studentId="s" submissionId="x" />);
   expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("button"));
-  await screen.findByText(/not recorded/i);
+  await screen.findByText("Not saved. Try again.");
   fireEvent.click(screen.getByRole("button"));
-  await screen.findByText(/recorded/i);
+  await screen.findByText("Saved");
+  expect(screen.queryByRole("button")).toBeNull();
   const [a, b] = fetchMock.mock.calls;
   expect((a[1].headers as Record<string, string>)["Idempotency-Key"]).toBe(
     (b[1].headers as Record<string, string>)["Idempotency-Key"],

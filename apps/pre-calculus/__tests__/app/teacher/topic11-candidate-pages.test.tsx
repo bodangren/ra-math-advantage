@@ -276,10 +276,8 @@ it.each([
     expect(screen.getByText("Student One")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /Change in Tandem/ })).toBeInTheDocument();
     expect(screen.getByRole("combobox", { name: "Class" })).toHaveValue("class");
-    fireEvent.click(screen.getByRole("button", { name: "Confirm classroom introduction" }));
-    await waitFor(() =>
-      expect(screen.getByText("Classroom introduction confirmed.")).toBeInTheDocument(),
-    );
+    fireEvent.click(screen.getByRole("button", { name: "Confirm that you taught this" }));
+    await waitFor(() => expect(screen.getByText("Saved")).toBeInTheDocument());
     expect(rows.learning_evidence).toHaveLength(1);
     expect(rows.learning_evidence[0]).toMatchObject({
       learnerId: "student",

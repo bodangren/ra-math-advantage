@@ -59,7 +59,7 @@ it("requires a teacher session and renders the exact candidate choices", async (
     asOf: expect.any(Number),
   });
   const form = within(
-    screen.getByRole("button", { name: "Confirm classroom introduction" }).closest("form")!,
+    screen.getByRole("button", { name: "Confirm that you taught this" }).closest("form")!,
   );
   expect(screen.getByText("Student One")).toBeInTheDocument();
   expect(form.getByRole("combobox", { name: "Class" })).toHaveValue("class");
@@ -325,11 +325,11 @@ it("links the named Topic 1.1 confirmation from To review", async () => {
   const link = reviews.getByRole("link", { name: /Student One/ });
   expect(link).toHaveAttribute("href", "#introduction-intro");
   expect(document.getElementById("introduction-intro")).toContainElement(
-    screen.getByRole("button", { name: "Confirm classroom introduction" }),
+    screen.getByRole("button", { name: "Confirm that you taught this" }),
   );
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ delivery: "new" })));
   try {
-    fireEvent.click(screen.getByRole("button", { name: "Confirm classroom introduction" }));
+    fireEvent.click(screen.getByRole("button", { name: "Confirm that you taught this" }));
     await waitFor(() => expect(reviews.queryByRole("link", { name: /Student One/ })).toBeNull());
   } finally {
     vi.unstubAllGlobals();

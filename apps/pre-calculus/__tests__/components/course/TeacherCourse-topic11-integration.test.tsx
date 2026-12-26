@@ -67,10 +67,8 @@ it("uses the stored source and only assigned active classes in the real teacher 
   const select = screen.getByRole("combobox", { name: "Class" });
   expect(select).toHaveValue("class-b");
   expect(select.querySelectorAll("option")).toHaveLength(1);
-  fireEvent.click(screen.getByRole("button", { name: "Confirm classroom introduction" }));
-  await waitFor(() =>
-    expect(screen.getByText("Classroom introduction confirmed.")).toBeInTheDocument(),
-  );
+  fireEvent.click(screen.getByRole("button", { name: "Confirm that you taught this" }));
+  await waitFor(() => expect(screen.getByText("Saved")).toBeInTheDocument());
   expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
     action: "recordTopic11Exposure",
     classId: "class-b",
@@ -137,6 +135,6 @@ it("excludes classes assigned or enrolled after the source acknowledgement", () 
     screen.getByText("No Topic 1.1 classroom introductions are waiting for confirmation."),
   ).toBeInTheDocument();
   expect(
-    screen.queryByRole("button", { name: "Confirm classroom introduction" }),
+    screen.queryByRole("button", { name: "Confirm that you taught this" }),
   ).not.toBeInTheDocument();
 });

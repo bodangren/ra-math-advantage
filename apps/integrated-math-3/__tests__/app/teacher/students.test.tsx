@@ -450,7 +450,7 @@ describe("StudentsPage", () => {
       expect(screen.getByText("1 unfinished assignment")).toBeInTheDocument();
       expect(screen.getByText("Course progress")).toBeInTheDocument();
       expect(screen.queryByText("Behind")).not.toBeInTheDocument();
-      expect(document.getElementById("graph-confirmation")).toBeInTheDocument();
+      expect(document.getElementById("graph-confirmation")).not.toBeInTheDocument();
     });
 
     it("pre-scrolls to specific lesson when lesson query param is provided", async () => {

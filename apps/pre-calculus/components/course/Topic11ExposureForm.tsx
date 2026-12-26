@@ -1,5 +1,6 @@
 "use client";
 
+import { ConfirmInstruction, InstructionTime } from "@math-platform/app-shell/components";
 import { useRef, useState } from "react";
 
 export type PracticeReviewStatus = "draft" | "unavailable" | "pending" | "confirmed";
@@ -29,7 +30,7 @@ export function Topic11ExposureForm({
 }: Props) {
   const [saving, setSaving] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState<"unknown" | "rejected" | null>(null);
   const [retryLocked, setRetryLocked] = useState(false);
   const pending = useRef(false);
   const retryBody = useRef<string | null>(null);
@@ -47,7 +48,7 @@ export function Topic11ExposureForm({
       {validTime && (
         <p>
           {practiceReview ? "Student reviewed the worked example on " : "Submitted: "}
-          <time dateTime={reviewed.toISOString()}>{reviewed.toLocaleString()}</time>
+          <InstructionTime submittedAt={submittedAt} />
         </p>
       )}
       {practiceReview?.status === "draft" ? (
@@ -58,10 +59,10 @@ export function Topic11ExposureForm({
           practiceReview.status !== "confirmed") ? (
         <p>Ask the student to review the approved example in the current assigned lesson.</p>
       ) : confirmed || teacherConfirmed || practiceReview?.status === "confirmed" ? (
-        <p role="status">Classroom introduction confirmed.</p>
+        <ConfirmInstruction status="saved" />
       ) : (
         <>
-          <p>Student acknowledgement saved. Teacher confirmation is pending.</p>
+          <p>The student reviewed the example.</p>
           {classes.length === 0 ? (
             <p>No active class has this lesson assigned.</p>
           ) : (
@@ -83,14 +84,19 @@ export function Topic11ExposureForm({
                 setRetryLocked(true);
                 pending.current = true;
                 setSaving(true);
-                setError(false);
+                setError(null);
                 try {
                   const response = await fetch("/api/teacher/course", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body,
                   });
-                  if (!response.ok) throw new Error("Confirmation failed");
+                  if (!response.ok) {
+                    setError(
+                      response.status >= 400 && response.status < 500 ? "rejected" : "unknown",
+                    );
+                    return;
+                  }
                   const result: unknown = await response.json().catch(() => null);
                   if (
                     !result ||
@@ -107,7 +113,7 @@ export function Topic11ExposureForm({
                   setConfirmed(true);
                   onConfirmed?.(submissionId);
                 } catch {
-                  setError(true);
+                  setError("unknown");
                 } finally {
                   pending.current = false;
                   setSaving(false);
@@ -130,10 +136,7 @@ export function Topic11ExposureForm({
                 </select>
               </label>
               <p>Confirm only if you taught this skill to this student in the selected class.</p>
-              <button className="btn-primary" type="submit" disabled={saving}>
-                {saving ? "Saving..." : "Confirm classroom introduction"}
-              </button>
-              {error && <p role="alert">Could not save the confirmation. Try again.</p>}
+              <ConfirmInstruction status={saving ? "saving" : (error ?? "idle")} />
             </form>
           )}
         </>

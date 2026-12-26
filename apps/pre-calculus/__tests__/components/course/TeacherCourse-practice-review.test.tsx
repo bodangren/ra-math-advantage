@@ -346,7 +346,7 @@ function review(
 it.each([
   ["draft", "Practice only. Curriculum approval is pending."],
   ["unavailable", "Ask the student to review the approved example in the current assigned lesson."],
-  ["confirmed", "Classroom introduction confirmed."],
+  ["confirmed", "Saved"],
 ] as const)("shows the %s student review without a confirmation control", (status, message) => {
   show([review(status)]);
   const row = screen.getByText(message).closest("li")!;
@@ -362,7 +362,7 @@ it.each([
 it("keeps a pending review read-only without an eligible class", () => {
   show([review("pending", [])]);
   expect(screen.getByText("No active class has this lesson assigned.")).toBeVisible();
-  expect(screen.queryByRole("button", { name: "Confirm classroom introduction" })).toBeNull();
+  expect(screen.queryByRole("button", { name: "Confirm that you taught this" })).toBeNull();
 });
 
 it("submits only the chosen class and pending review, then retries the same request on a malformed reply", async () => {
@@ -374,7 +374,7 @@ it("submits only the chosen class and pending review, then retries the same requ
   try {
     show([review("pending")], [review("draft")]);
     expect(screen.getByRole("heading", { name: "Classroom introductions" })).toBeVisible();
-    const confirm = screen.getByRole("button", { name: "Confirm classroom introduction" });
+    const confirm = screen.getByRole("button", { name: "Confirm that you taught this" });
     expect(confirm).toHaveAttribute("type", "submit");
     const select = screen.getByRole("combobox", { name: "Class" });
     expect(within(select).getAllByRole("option")).toHaveLength(2);
@@ -384,8 +384,10 @@ it("submits only the chosen class and pending review, then retries the same requ
     confirm.focus();
     expect(confirm).toHaveFocus();
     fireEvent.submit(confirm.closest("form")!);
-    expect(await screen.findByRole("alert")).toHaveTextContent("Could not save");
-    expect(screen.queryByText("Classroom introduction confirmed.")).toBeNull();
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Could not confirm the save. Try again.",
+    );
+    expect(screen.queryByText("Saved")).toBeNull();
     expect(select).toBeDisabled();
     expect(post.mock.calls[0][0]).toBe("/api/teacher/course");
     expect(JSON.parse(post.mock.calls[0][1].body)).toEqual({
@@ -395,7 +397,7 @@ it("submits only the chosen class and pending review, then retries the same requ
       submissionId: "review-12",
     });
     fireEvent.click(confirm);
-    expect(await screen.findByText("Classroom introduction confirmed.")).toBeVisible();
+    expect(await screen.findByText("Saved")).toBeVisible();
     expect(screen.queryByRole("button", { name: /Review introductions for/ })).toBeNull();
     expect(post.mock.calls[1][1].body).toBe(post.mock.calls[0][1].body);
     expect(screen.getByText("Practice only. Curriculum approval is pending.")).toBeVisible();
@@ -428,7 +430,7 @@ it("directs teachers to practice results when the other Topic 1.1 skill is pendi
 
 it("keeps a review without a valid time unavailable", () => {
   show([{ ...review("pending"), submittedAt: Number.NaN }]);
-  expect(screen.queryByRole("button", { name: "Confirm classroom introduction" })).toBeNull();
+  expect(screen.queryByRole("button", { name: "Confirm that you taught this" })).toBeNull();
   expect(screen.getByText(/Ask the student to review the approved example/)).toBeVisible();
 });
 

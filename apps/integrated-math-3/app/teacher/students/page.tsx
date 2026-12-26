@@ -435,6 +435,7 @@ export default async function StudentsPage({ searchParams }: PageProps) {
             </p>
           ) : (
             <Im3GraphExposureForm
+              key={JSON.stringify([selectedId, filter.classId])}
               candidates={exposureCandidates.filter(
                 (candidate) =>
                   candidate.studentId === selectedId &&

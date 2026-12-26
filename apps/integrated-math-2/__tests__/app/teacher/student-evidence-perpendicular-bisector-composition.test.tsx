@@ -192,15 +192,42 @@ it("composes the real teacher page, route, and exposure handler with loss recove
     }),
   );
   expect(screen.getByText("Answer: 6")).toBeInTheDocument();
-  expect(screen.getAllByRole("button", { name: "Confirm teacher exposure" })).toHaveLength(1);
-  fireEvent.click(screen.getByRole("button", { name: "Confirm teacher exposure" }));
-  expect(await screen.findByText("Teacher exposure was not recorded.")).toBeInTheDocument();
-  expect(screen.queryByText("Teacher exposure recorded.")).not.toBeInTheDocument();
+  const when = document.querySelector("time")!;
+  expect(when).toHaveTextContent(new Date(when.dateTime).toLocaleString());
+  expect(screen.getAllByRole("button", { name: "Confirm that you taught this" })).toHaveLength(1);
+  fireEvent.click(screen.getByRole("button", { name: "Confirm that you taught this" }));
+  expect(await screen.findByText("Could not confirm the save. Try again.")).toBeInTheDocument();
+  expect(screen.queryByText("Saved")).not.toBeInTheDocument();
   expect(t.tables.learning_evidence).toHaveLength(1);
-  await screen.findByRole("button", { name: "Confirm teacher exposure" });
-  fireEvent.click(screen.getByRole("button", { name: "Confirm teacher exposure" }));
-  expect(await screen.findByText("Teacher exposure recorded.")).toBeInTheDocument();
+  await screen.findByRole("button", { name: "Confirm that you taught this" });
+  fireEvent.click(screen.getByRole("button", { name: "Confirm that you taught this" }));
+  expect(await screen.findByText("Saved")).toBeInTheDocument();
   expect(keys).toEqual([keys[0], keys[0]]);
+  expect(t.tables.learning_evidence).toHaveLength(1);
+  expect(screen.queryByRole("button", { name: "Confirm that you taught this" })).toBeNull();
+});
+it("keeps already confirmed guided work visible on reload without asking to confirm again", async () => {
+  const t = await setup();
+  vi.spyOn(activities, "isPilotPublished").mockReturnValue(true);
+  await activities.recordTeacherExposureHandler(
+    t.ctx as never,
+    {
+      teacherId: t.teacherId,
+      studentId: t.studentId,
+      submissionId: t.submissionId,
+      classId: t.classId,
+      idempotencyKey: "first",
+    } as never,
+    approved,
+  );
+  render(
+    await Page({
+      params: Promise.resolve({ id: t.studentId }),
+      searchParams: Promise.resolve({ classId: t.classId }),
+    }),
+  );
+  expect(screen.getByText("Answer: 6")).toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: /Confirm/ })).toBeNull();
   expect(t.tables.learning_evidence).toHaveLength(1);
 });
 it("shows each saved bisector question using its own seed and difficulty", async () => {
@@ -239,7 +266,7 @@ it("shows each saved bisector question using its own seed and difficulty", async
   for (const answer of ["13", "14", "15", "16"]) {
     expect(row(answer).queryByText(/DA =/)).toBeNull();
   }
-  expect(screen.getAllByRole("button", { name: "Confirm teacher exposure" })).toHaveLength(1);
+  expect(screen.getAllByRole("button", { name: "Confirm that you taught this" })).toHaveLength(1);
 });
 
 it("shows independent credit only for a correct answer with its own matching receipt", async () => {
@@ -309,7 +336,7 @@ it("shows independent credit only for a correct answer with its own matching rec
   expect(row("8").getByText("The student corrected an earlier answer.")).toBeVisible();
   expect(screen.getAllByText("The student corrected an earlier answer.")).toHaveLength(1);
   for (const answer of ["0", "6"]) expect(row(answer).queryByText(/independent credit/)).toBeNull();
-  expect(screen.getAllByRole("button", { name: "Confirm teacher exposure" })).toHaveLength(1);
+  expect(screen.getAllByRole("button", { name: "Confirm that you taught this" })).toHaveLength(1);
 });
 
 it("shows the raw answer but no action for malformed source metadata", async () => {
@@ -325,7 +352,7 @@ it("shows the raw answer but no action for malformed source metadata", async () 
   expect(screen.getByText("Answer: 6")).toBeInTheDocument();
   expect(screen.queryByText(/DA =/)).toBeNull();
   expect(
-    screen.queryByRole("button", { name: "Confirm teacher exposure" }),
+    screen.queryByRole("button", { name: "Confirm that you taught this" }),
   ).not.toBeInTheDocument();
 });
 
@@ -484,11 +511,11 @@ it("uses the real teacher page and route before eligible triangle Independent ev
       searchParams: Promise.resolve({ classId }),
     }),
   );
-  expect(screen.getAllByRole("button", { name: "Confirm teacher exposure" })).toHaveLength(1);
-  fireEvent.click(screen.getByRole("button", { name: "Confirm teacher exposure" }));
-  await screen.findByText("Teacher exposure was not recorded.");
-  fireEvent.click(screen.getByRole("button", { name: "Confirm teacher exposure" }));
-  await screen.findByText("Teacher exposure recorded.");
+  expect(screen.getAllByRole("button", { name: "Confirm that you taught this" })).toHaveLength(1);
+  fireEvent.click(screen.getByRole("button", { name: "Confirm that you taught this" }));
+  await screen.findByText("Could not confirm the save. Try again.");
+  fireEvent.click(screen.getByRole("button", { name: "Confirm that you taught this" }));
+  await screen.findByText("Saved");
   expect(keys).toEqual([keys[0], keys[0]]);
   expect(m.tables.learning_evidence.filter((row) => row.origin === "teacher_led")).toHaveLength(1);
   expect(m.tables.learning_evidence[0].submissionId).toBe(source.submissionId);

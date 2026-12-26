@@ -449,15 +449,27 @@ export const getStudentEvidence = internalQuery({
         const usedHelp =
           (Number.isSafeInteger(hintsUsed) && hintsUsed > 0) ||
           (Number.isSafeInteger(revealStepsSeen) && revealStepsSeen > 0);
-        const receipts =
-          pilot && correctIndependent(row)
-            ? await ctx.db
-                .query("learning_evidence")
-                .withIndex("by_learner_and_submission_id", (q) =>
-                  q.eq("learnerId", args.studentId).eq("submissionId", row._id),
-                )
-                .take(2)
-            : [];
+        let canRecordExposure =
+          source !== null &&
+          (source.nodeId === nodeId ? isPilotPublished() : trianglePublished(source.nodeId)) &&
+          row.lessonId === source.lesson._id &&
+          inClass &&
+          activity?._id === source.activity._id;
+        const submissionEvidence = () =>
+          ctx.db
+            .query("learning_evidence")
+            .withIndex("by_learner_and_submission_id", (q) =>
+              q.eq("learnerId", args.studentId).eq("submissionId", row._id),
+            );
+        if (canRecordExposure) {
+          for await (const receipt of submissionEvidence()) {
+            if (receipt.origin === "teacher_led") {
+              canRecordExposure = false;
+              break;
+            }
+          }
+        }
+        const receipts = pilot && correctIndependent(row) ? await submissionEvidence().take(2) : [];
         const independent =
           pilot && correctIndependent(row)
             ? {
@@ -524,12 +536,7 @@ export const getStudentEvidence = internalQuery({
           })(),
           feedback: row.feedback ?? "",
           submittedAt: row.submittedAt,
-          canRecordExposure:
-            source !== null &&
-            (source.nodeId === nodeId ? isPilotPublished() : trianglePublished(source.nodeId)) &&
-            row.lessonId === source.lesson._id &&
-            inClass &&
-            activity?._id === source.activity._id,
+          canRecordExposure,
         };
       }),
     );
