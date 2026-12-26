@@ -2026,7 +2026,7 @@ test("match every Independent assignment and skill placement in both directions"
   assert.equal(completing["Direct skill rows"], "710");
   assert.ok(rows(completing["Other skill rows"]).includes("706"));
   assert.ok(rows(completing["Skill links by scope"]).includes("706 supported_step"));
-  assert.equal(count, 1233);
+  assert.equal(count, 1234);
   assert.equal(skills[914]["First lesson"],"IM3.9.4");
   assert.match(skills[914]["All lessons and evidence status"],/3\.4 cross_topic_evidence .*3\.5 direct/);
   assert.match(skills[864]["All lessons and evidence status"],/3\.5 partial_operation/);
@@ -2076,6 +2076,11 @@ test("match every Independent assignment and skill placement in both directions"
   assert.equal(assignmentLinks.size, 112);
   assert.equal(assignmentLinks.get("IM3 5.1-2 F-IF.C.7e"), "IM3 direct skill only");
   assert.equal(assignmentLinks.get("IM3 5.3-2 F-IF.C.7e"), "IM3 direct skill and lesson");
+  const ratio = skills[941];
+  assert.equal(ratio["First lesson"], "IM3.9.2");
+  assert.equal(ratio["IM3 Independent examples"], "");
+  assert.match(ratio["Draft lesson review"], /9\.2.*Example 3.*Example 4.*horizontal.*vertical.*9\.3.*Example 2/);
+  assert.match(ratio["Reason or limit"], /vertical.*without help/);
   assert.equal(skills[941]["Review status"], "draft");
   assert.equal(skills[941]["Direct Common Core"], "");
   assert.equal(skills[941]["Component Common Core"], "F-TF.A.2");
@@ -2088,6 +2093,8 @@ test("match every Independent assignment and skill placement in both directions"
     ["IM3-M05-O01", "272", "partial_operation"],
     ["IM3-M05-O05", "272", "direct"],
     ["IM3-M06-O01", "904", "partial_operation"],
+    ["IM3-M09-O03", "942", "partial_operation"],
+    ["IM3-M09-O04", "942", "partial_operation"],
     ["APPC-3.8.A", "942", "supported_step"],
   ]) {
     const row = objectives.find((o) => o.Objective === id);
@@ -2113,20 +2120,20 @@ test("follow the shared tangent skill from the skill page and the teacher key", 
   assert.ok((await page.innerText("header p")).includes(
     `${totals[0].toLocaleString("en-US")} skills in ${totals[1]} lessons`,
   ));
-  assert.match(await page.locator("footer").innerText(), /Candidate 21a0e65 · Audit baseline af29a75/);
+  assert.match(await page.locator("footer").innerText(), /Candidate 1288af7 · Audit baseline af29a75/);
   assert.match(await page.locator("header small").innerText(), /26 DEC 2026/);
   const related = page.locator("#list [data-row='942']");
   assert.equal(await related.count(), 1);
   assert.match(await page.innerText("#list"), /Draft prerequisite/);
   assert.doesNotMatch(await page.innerText("#list"), /Hard prerequisites/);
   await related.click();
-  assert.match(await page.innerText("#list"), /IM3\.9\.3 partial_operation/);
+  assert.match(await page.innerText("#list"), /IM3\.9\.2 partial_operation.*IM3\.9\.3 partial_operation/s);
   assert.match(await page.innerText("#list"), /APPC\.3\.2 partial_operation/);
   assert.match(await page.innerText("#list"), /APPC\.3\.8 supported_step/);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await page.getByRole("button", { name: "Prerequisites", exact: true }).click();
   await page.selectOption("#target", "919");
-  assert.match(await page.innerText("#relation"), /IM3 9\.3 \(partial operation\) · APPC 3\.2 \(partial operation\) · APPC 3\.8 \(supported step\)/);
+  assert.match(await page.innerText("#relation"), /IM3 9\.2 \(partial operation\) · IM3 9\.3 \(partial operation\) · APPC 3\.2 \(partial operation\) · APPC 3\.8 \(supported step\)/);
   assert.equal(await page.locator("#sheet [data-row='942']:visible").count(), 0);
   await page.locator("#showKey").click();
   await page.locator("#sheet [data-row='942']").click();
@@ -3835,7 +3842,7 @@ test("check all shared skills in three stages without credit for a narrower plac
     }
     assert.ok((await page.innerText("#next")).includes(row["Diagnostic check"]), id);
   }
-  assert.equal(placements, 238);
+  assert.equal(placements, 239);
   assert.equal(prompts.size, 318);
   await page.selectOption("#target", "780");
   assert.equal(await page.locator('#next a[href="#prerequisites-780"]').count(), 1);
@@ -5965,7 +5972,7 @@ test("check IM3 trigonometry by operation without granting credit for AP or held
   await page.goto(new URL("../../../outputs/hs-curriculum-review.html#prerequisites-1006",import.meta.url).href);
   const data = await page.evaluate(()=>db.skills);
   for (const field of ["Cross-course credit check","Draft lesson review"]) {
-    assert.match(data[576][field], /IM3 Lesson 9.2.*acute angle in a right triangle/);
+    assert.match(data[576][field], /IM3 Lesson 9.2, Examples 1 and 2.*acute angle in a right triangle/);
     assert.doesNotMatch(data[576][field], /acute right triangle/);
   }
   for(const id of [577,578,725,911,913,915,916,917,918,922]){
@@ -7466,7 +7473,7 @@ test("compare keyed IM3 work with current AP misses only for the same curriculum
   assert.equal(await matches.count(), 0);
 });
 
-test("compare AP 919 only with named earlier IM3 tangent errors", async (t) => {
+test("compare AP 919, 911 and 942 only with named earlier IM3 tangent errors", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 390, height: 820 } });
@@ -7480,9 +7487,11 @@ test("compare AP 919 only with named earlier IM3 tangent errors", async (t) => {
     return ["2026-12-" + day + "T12:00:00.000Z", ...task.split("-"), n,
       max - Number(error !== ""), max, "F-TF.A.2", "component", 0, ...(error ? [error] : [])];
   };
-  const ap = (part, n = 1, day = "08") => [
-    "APPC", "transfer.v1", "2026-12-" + day + "T12:00:00.000Z", 919, n, part ? 5 : 6, 6, part || "-",
-  ];
+  const ap = (part, n = 1, day = "08", row = 919) => {
+    const max = row === 942 ? 4 : 6;
+    return ["APPC", "transfer.v1", "2026-12-" + day + "T12:00:00.000Z", row, n,
+      max - (part ? part.split(",").length : 0), max, part || "-"];
+  };
   const compare = async (prior, current) => {
     for (const [course, rows] of [["im3", prior], ["transfer", current]]) {
       const panel = page.locator("#" + course + "-review");
@@ -7528,7 +7537,26 @@ test("compare AP 919 only with named earlier IM3 tangent errors", async (t) => {
   assert.equal(await matches.locator("a").getAttribute("href"), "#im3-step-9.2-4.tangent");
   assert.match(await matches.innerText(), /horizontal ray only/i);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  // Topic 3.2 alternates vertical and horizontal. Topic 3.8 asks for both on each form.
+  const history = [];
+  const ratios = ["#im3-step-9.2-3.tangent", "#im3-step-9.3-2.tangent"];
+  const rays = [...ratios, "#im3-step-9.2-4.tangent"].sort();
+  for (let n = 1; n <= 12; n++) {
+    const day = String(n + 2).padStart(2, "0");
+    history.push(ap("tangent,axis", n, day, 911), ap("slope,axes", n, day, 942), ap("slope,axes", n, day));
+    await compare([slope, circle, axis], history);
+    for (const row of [911, 942, 919]) {
+      const links = page.locator('[data-practice-row="' + row + '"] [data-im3-context] a');
+      assert.deepEqual(await links.evaluateAll((items) => items.map((a) => a.hash).sort()),
+        row === 919 || n % 2 === 0 ? rays : ratios, "Row " + row + ", attempt " + n);
+    }
+  }
   for (const [prior, current] of [
+    [[slope, axis, circle], [ap("axis", 1, "08", 911), ap("axes", 1, "08", 942)]],
+    [[slope, axis, circle], [ap("cosine", 1, "08", 911), ap("reflection", 1, "08", 942)]],
+    [[axis], [ap("tangent", 1, "08", 911), ap("slope", 1, "08", 942)]],
+    [[im3("9.3-2", "cosine,tangent").with(4, 4)], [ap("tangent", 1, "08", 911), ap("slope", 1, "08", 942)]],
+    [[slope], [ap("tangent", 1, "08", 911), ap("", 2, "09", 911), ap("slope", 2, "09", 942)]],
     [[axis, im3("9.3-1", "cosine"), im3("9.3-2", "sine"), im3("9.2-3", null)], [ap("slope")]],
     // In 9.3-2 the student must first find both coordinates. Missing codes leave them uncertain.
     [[im3("9.3-2", "sine,tangent").with(4, 4)], [ap("slope")]],
@@ -8698,7 +8726,7 @@ test("shared 637 checks domain and range in four representations before skipping
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   await page.goto(new URL("../../../outputs/hs-curriculum-review.html#shared-637", import.meta.url).href);
   const guidance = await page.innerText("#next");
-  assert.match(guidance, /IM3 Lesson 4\.4.*equation/);
+  assert.match(guidance, /IM3 Lesson 4\.4, Example 1.*equation/);
   assert.doesNotMatch(guidance, /This exercise does not test tables/);
   const forms = [
     ["entry", "5 − x²", "programs", ["−4", "−1", "4", "0", "3", "0"],
