@@ -409,7 +409,7 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
                   Check review
                 </Button>
               )}
-              {attempt < limit && (
+              {attempt < limit ? (
                 <Button
                   variant="outline"
                   onClick={(event) => {
@@ -428,6 +428,11 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
                 >
                   Revise workbook
                 </Button>
+              ) : (
+                <p className="text-sm">
+                  Attempts used · {attempt} of {limit}. No attempts remain. Ask your teacher how to
+                  correct your work.
+                </p>
               )}
             </>
           ) : (

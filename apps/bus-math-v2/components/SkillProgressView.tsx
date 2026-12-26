@@ -439,7 +439,7 @@ function UnitSkills({
                   <p className="text-sm font-medium text-destructive">
                     {teacher
                       ? "Review the incomplete answers with this student."
-                      : "Correct the incomplete answers in the lesson. Submit a new attempt."}
+                      : "Review the incomplete answers in the lesson. If you have an attempt left, correct your work and submit it. Otherwise, ask your teacher what to do next."}
                   </p>
                 )}
                 {skill.criteria.length > 0 && (

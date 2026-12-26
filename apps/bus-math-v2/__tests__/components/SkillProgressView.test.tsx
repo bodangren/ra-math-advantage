@@ -389,6 +389,9 @@ describe("Business Math skill progress", () => {
     expect(screen.getByText("Classify accounts")).toBeInTheDocument();
     expect(screen.getByText("Check the ending balance.")).toBeInTheDocument();
     expect(screen.getByText("Missing evidence")).toBeInTheDocument();
+    expect(screen.getByText(/If you have an attempt left/i)).toHaveTextContent(
+      /otherwise, ask your teacher/i,
+    );
     expect(screen.getByRole("link", { name: "Open lesson 1.3" })).toHaveAttribute(
       "href",
       "/student/lesson/unit-1-lesson-3",
@@ -550,15 +553,11 @@ describe("Business Math skill progress", () => {
 
   it("posts one exact choice and shows the explanation after reloading progress", async () => {
     const user = userEvent.setup();
+    const refreshed = Promise.withResolvers<ReturnType<typeof response>>();
     mocks.fetch
       .mockResolvedValueOnce(response(progress))
       .mockResolvedValueOnce(response({ correct: false, explanation: remediation }))
-      .mockResolvedValueOnce(
-        response({
-          enabled: true,
-          skills: [{ ...skill, retention: 0.5, question: undefined, missedCheck, remediation }],
-        }),
-      );
+      .mockReturnValueOnce(refreshed.promise);
     render(await StudentSkills());
     expect(await screen.findByText(/78%/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Check answer" })).toBeDisabled();
@@ -571,6 +570,13 @@ describe("Business Math skill progress", () => {
       expect.objectContaining({
         method: "POST",
         body: JSON.stringify({ nodeId: skill.nodeId, ordinal: 3, choice: 0 }),
+      }),
+    );
+    // The refreshed report replaces the immediate message with a saved answer and explanation.
+    refreshed.resolve(
+      response({
+        enabled: true,
+        skills: [{ ...skill, retention: 0.5, question: undefined, missedCheck, remediation }],
       }),
     );
     expect(await screen.findByText(/50%/)).toBeInTheDocument();

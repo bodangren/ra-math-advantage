@@ -335,6 +335,25 @@ describe("Student workbook", () => {
     expect(screen.getByText("Teacher grade · 7 / 10")).toBeVisible();
     expect(screen.queryByRole("button", { name: "Save observed defense" })).toBeNull();
   });
+  it.each([pending, { status: "final", score: 7, maxScore: 10 }])(
+    "explains the limit after the last $status submission without reopening the workbook",
+    async (review) => {
+      request.mockResolvedValueOnce(
+        reply({ attempts: 2, maxAttempts: 2, spreadsheetData: initialData, review }),
+      );
+      await open();
+      expect(screen.getByText(/No attempts remain/)).toHaveTextContent(/2 of 2.*Ask your teacher/i);
+      expect(get("B1")).toHaveAttribute("readonly");
+      expect(screen.queryByRole("button", { name: "Revise workbook" })).toBeNull();
+      expect(screen.queryByRole("button", { name: "Submit for review" })).toBeNull();
+      if (review.status === "pending") {
+        expect(screen.getByRole("button", { name: "Check review" })).toBeEnabled();
+      } else {
+        expect(screen.getByText("Teacher grade · 7 / 10")).toBeVisible();
+      }
+      expect(request).toHaveBeenCalledTimes(1);
+    },
+  );
   it("restores the final grade and starts a distinct revision", async () => {
     const user = userEvent.setup();
     request.mockResolvedValueOnce(
@@ -347,6 +366,7 @@ describe("Student workbook", () => {
     );
     await open();
     expect(screen.getByText(/Teacher grade.*7.*10/)).toBeVisible();
+    expect(screen.queryByText(/No attempts remain/)).toBeNull();
     screen.getByRole("button", { name: "Revise workbook" }).focus();
     await user.keyboard("{Enter}");
     expect(get("B1")).toHaveFocus();
