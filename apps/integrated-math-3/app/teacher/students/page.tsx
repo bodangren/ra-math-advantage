@@ -6,6 +6,7 @@ import {
 } from "@/components/teacher/TeacherRosterFilter";
 import { StudentPasswordReset } from "@math-platform/app-shell/components";
 import Link from "next/link";
+import { getModuleConfig } from "@/lib/practice-tests/modules";
 import type { SubmissionEvidence } from "@math-platform/practice-core/error-analysis";
 import { teacherRosterScope } from "@/app/teacher/roster";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
@@ -29,6 +30,8 @@ interface StudentRow extends AssignedWork {
 }
 
 interface StudentDetailLesson {
+  hasSavedWork: boolean;
+  hasResponses: boolean;
   id: string;
   unitNumber: number;
   title: string;
@@ -57,6 +60,7 @@ interface StudentDetail {
     lastActive: string | null;
     currentLesson: string | null;
   };
+  currentLessonId?: string | null;
   units?: StudentDetailUnit[];
 }
 
@@ -114,7 +118,7 @@ function LessonCard({
     >
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <h3 className="font-medium text-foreground truncate">{lesson.title}</h3>
+          <h3 className="font-medium text-foreground [overflow-wrap:anywhere]">{lesson.title}</h3>
           {lesson.description && (
             <p className="text-xs text-muted-foreground line-clamp-1 mt-0.5">
               {lesson.description}
@@ -150,17 +154,19 @@ function LessonCard({
           </span>
         )}
       </div>
-      <Link
-        href={rosterHref(
-          `/teacher/students?${new URLSearchParams({ id: studentId, reviewLesson: lesson.id })}#lesson-responses`,
-          filter,
-        )}
-        aria-label={`Review responses for ${lesson.title}`}
-        aria-current={review !== undefined ? "true" : undefined}
-        className="inline-block text-sm font-medium text-primary underline"
-      >
-        Review responses
-      </Link>
+      {lesson.hasResponses && (
+        <Link
+          href={rosterHref(
+            `/teacher/students?${new URLSearchParams({ id: studentId, reviewLesson: lesson.id })}#lesson-responses`,
+            filter,
+          )}
+          aria-label={`Review responses for ${lesson.title}`}
+          aria-current={review !== undefined ? "true" : undefined}
+          className="inline-block text-sm font-medium text-primary underline"
+        >
+          Review responses
+        </Link>
+      )}
       {review !== undefined && <LessonResponses review={review} />}
     </div>
   );
@@ -232,6 +238,26 @@ function StudentDetailView({
 
   const { student, units } = detail;
   const snapshot = row ?? detail.snapshot;
+  const lessons = units.flatMap((unit) => unit.lessons);
+  const started = lessons.filter(
+    (lesson) =>
+      lesson.completedPhases < lesson.totalPhases &&
+      (lesson.hasSavedWork || lesson.hasResponses || lesson.completedPhases > 0),
+  );
+  const current = started.find((lesson) => lesson.id === detail.currentLessonId);
+  const otherStarted = started.filter((lesson) => lesson !== current);
+  const target = review?.lessonId ?? lessons[scrollTarget]?.id;
+  const card = (lesson: StudentDetailLesson) => (
+    <LessonCard
+      key={lesson.id}
+      filter={filter}
+      lesson={lesson}
+      index={lessons.indexOf(lesson)}
+      scrollTarget={scrollTarget}
+      studentId={student.id}
+      review={review?.lessonId === lesson.id ? review.detail : undefined}
+    />
+  );
 
   return (
     <div className="space-y-6" data-testid="teacher-student-detail">
@@ -259,7 +285,7 @@ function StudentDetailView({
           {row && <AssignmentStatus work={row} />}
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+        <div className="grid grid-cols-2 gap-4 text-center">
           <div className="p-3 rounded-lg bg-muted/50">
             <p className="text-2xl font-bold font-mono-num text-primary">
               {snapshot.progressPercentage}%
@@ -272,16 +298,7 @@ function StudentDetailView({
             </p>
             <p className="text-xs text-muted-foreground">Phases Completed</p>
           </div>
-          {snapshot.currentLesson && (
-            <div className="p-3 rounded-lg bg-muted/50 col-span-2">
-              <p className="text-lg font-medium text-foreground truncate">
-                {snapshot.currentLesson}
-              </p>
-              <p className="text-xs text-muted-foreground">Current Lesson</p>
-            </div>
-          )}
         </div>
-
         {snapshot.lastActive && (
           <p className="text-sm text-muted-foreground">
             Last active: {new Date(snapshot.lastActive).toLocaleDateString()}
@@ -289,28 +306,33 @@ function StudentDetailView({
         )}
       </div>
 
-      <div className="space-y-4">
-        {units.map((unit) => (
-          <div key={unit.unitNumber} className="space-y-3">
-            <div className="flex items-center gap-2">
-              <h3 className="text-lg font-semibold text-foreground">{unit.unitTitle}</h3>
-              <span className="text-sm text-muted-foreground">Module {unit.unitNumber}</span>
-            </div>
-            <div className="grid grid-cols-1 gap-3">
-              {unit.lessons.map((lesson, index) => (
-                <LessonCard
-                  filter={filter}
-                  key={lesson.id}
-                  lesson={lesson}
-                  index={index}
-                  scrollTarget={scrollTarget}
-                  studentId={student.id}
-                  review={review?.lessonId === lesson.id ? review.detail : undefined}
-                />
-              ))}
-            </div>
-          </div>
-        ))}
+      {current && (
+        <section aria-label="Current" className="grid grid-cols-1 gap-2">
+          <h2 className="font-semibold text-lg">Current</h2>
+          {card(current)}
+        </section>
+      )}
+      {otherStarted.length > 0 && (
+        <section aria-label="Started" className="grid grid-cols-1 gap-2">
+          <h2 className="font-semibold text-lg">Started</h2>
+          {otherStarted.map(card)}
+        </section>
+      )}
+      <div className="divide-y divide-border">
+        {units.map((unit) => {
+          const remaining = unit.lessons.filter((lesson) => !started.includes(lesson));
+          if (!remaining.length) return null;
+          const title = getModuleConfig(unit.unitNumber)?.title;
+          return (
+            <details key={unit.unitNumber} open={remaining.some((lesson) => lesson.id === target)}>
+              <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-foreground">
+                {unit.unitNumber === 0 ? "Teacher lessons" : `Module ${unit.unitNumber}`}
+                {title && ` · ${title}`}
+              </summary>
+              <div className="grid grid-cols-1 gap-3 pb-3">{remaining.map(card)}</div>
+            </details>
+          );
+        })}
       </div>
     </div>
   );
@@ -365,12 +387,14 @@ export default async function StudentsPage({ searchParams }: PageProps) {
     reviewStudent && reviewTarget
       ? {
           lessonId: reviewTarget.id,
-          detail: await fetchInternalQuery(internal.teacher.getSubmissionDetail, {
-            ...scope,
-            studentId: reviewStudent.id,
-            lessonId: reviewTarget.id,
-            studentName: reviewStudent.displayName ?? reviewStudent.username,
-          }),
+          detail: reviewTarget.hasResponses
+            ? await fetchInternalQuery(internal.teacher.getSubmissionDetail, {
+                ...scope,
+                studentId: reviewStudent.id,
+                lessonId: reviewTarget.id,
+                studentName: reviewStudent.displayName ?? reviewStudent.username,
+              })
+            : null,
         }
       : undefined;
 

@@ -69,6 +69,7 @@ const mockStudentDetail = {
     lastActive: "2026-04-13T10:00:00Z",
     currentLesson: "Graphing Quadratics",
   },
+  currentLessonId: "lesson-2",
   units: [
     {
       unitNumber: 1,
@@ -76,6 +77,8 @@ const mockStudentDetail = {
       lessons: [
         {
           id: "lesson-1",
+          hasSavedWork: true,
+          hasResponses: true,
           unitNumber: 1,
           title: "Graphing Quadratics",
           slug: "1-1-graphing-quadratics",
@@ -86,6 +89,8 @@ const mockStudentDetail = {
         },
         {
           id: "lesson-2",
+          hasSavedWork: true,
+          hasResponses: true,
           unitNumber: 1,
           title: "Factoring Quadratics",
           slug: "1-2-factoring-quadratics",
@@ -96,6 +101,8 @@ const mockStudentDetail = {
         },
         {
           id: "lesson-3",
+          hasSavedWork: true,
+          hasResponses: false,
           unitNumber: 1,
           title: "Solving Quadratics",
           slug: "1-3-solving-quadratics",
@@ -179,7 +186,7 @@ describe("StudentsPage", () => {
     const lesson = responses.closest('[data-testid="teacher-student-detail-lesson-card"]');
     expect(lesson?.parentElement).toHaveClass("grid-cols-1");
     expect(
-      screen.getByRole("link", { name: "Review responses for Graphing Quadratics" }),
+      screen.getByRole("link", { name: "Review responses for Graphing Quadratics", hidden: true }),
     ).toHaveAttribute(
       "href",
       "/teacher/students?id=student-1&reviewLesson=lesson-1#lesson-responses",
@@ -549,4 +556,94 @@ it("does not open a student excluded by the current filters", async () => {
   );
   expect(query).toHaveBeenCalledTimes(1);
   expect(screen.getByText("No students match these filters.")).toBeVisible();
+});
+
+async function renderStudent(detail: unknown, params: Record<string, string> = {}) {
+  const { fetchInternalQuery } = await import("@/lib/convex/server");
+  const query = vi.mocked(fetchInternalQuery);
+  query
+    .mockClear()
+    .mockResolvedValueOnce(mockDashboardData)
+    .mockResolvedValueOnce(detail)
+    .mockResolvedValueOnce([]);
+  const { default: Page } = await import("@/app/teacher/students/page");
+  render(await Page({ searchParams: Promise.resolve({ id: "student-1", ...params }) }));
+  return query;
+}
+
+it("puts current and started work ahead of nine closed modules with one card per lesson", async () => {
+  const unit = mockStudentDetail.units[0];
+  const units = [
+    unit,
+    ...Array.from({ length: 8 }, (_, i) => ({
+      unitNumber: i + 2,
+      unitTitle: "Unit " + (i + 2),
+      lessons: [{ ...unit.lessons[3], id: "later" + i, unitNumber: i + 2, title: "Later " + i }],
+    })),
+  ];
+  await renderStudent({ ...mockStudentDetail, units });
+  const detail = screen.getByTestId("teacher-student-detail");
+  const cards = screen.getAllByTestId("teacher-student-detail-lesson-card");
+  expect(cards).toHaveLength(12);
+  expect(cards[0]).toHaveTextContent("Factoring Quadratics");
+  expect(cards[1]).toHaveTextContent("Solving Quadratics");
+  expect(screen.getByRole("region", { name: "Current" })).toContainElement(cards[0]);
+  expect(screen.getByRole("region", { name: "Started" })).toContainElement(cards[1]);
+  expect(detail.querySelectorAll("details:not([open]) > summary")).toHaveLength(9);
+  expect(detail.querySelector("summary")).toHaveTextContent("Module 1");
+  expect(detail.querySelector("summary")).toHaveTextContent("Quadratic Functions");
+  expect(detail).not.toHaveTextContent(/Unit [1-9]/);
+  expect(detail.querySelectorAll('a[href*="reviewLesson"]')).toHaveLength(2);
+  expect(screen.getAllByText("Graphing Quadratics")).toHaveLength(1);
+  expect(new Set(cards.map((card) => card.id)).size).toBe(12);
+});
+
+it("opens only the empty lesson's module on a gradebook link without fetching nonexistent work", async () => {
+  const query = await renderStudent(mockStudentDetail, { reviewLesson: "lesson-4" });
+  const empty = screen.getByRole("region", { name: "Lesson responses" });
+  expect(empty).toHaveAttribute("id", "lesson-responses");
+  expect(empty).toHaveTextContent("No submitted responses");
+  expect(empty.closest("details")).toHaveAttribute("open");
+  expect(
+    empty.closest('[data-testid="teacher-student-detail-lesson-card"]')?.querySelector("a"),
+  ).toBeNull();
+  expect(query).toHaveBeenCalledTimes(3);
+});
+
+it("keeps a response with no completed phase visible and does not infer work from an empty lesson", async () => {
+  const lesson = { ...mockStudentDetail.units[0].lessons[3], hasResponses: true };
+  const unit = {
+    ...mockStudentDetail.units[0],
+    lessons: [lesson, { ...lesson, id: "fresh", title: "Not started", hasResponses: false }],
+  };
+  await renderStudent({ ...mockStudentDetail, currentLessonId: lesson.id, units: [unit] });
+  expect(screen.getByRole("region", { name: "Current" })).toHaveTextContent(lesson.title);
+  expect(screen.getByRole("link", { name: "Review responses for Discriminant" })).toBeVisible();
+  expect(screen.queryByRole("region", { name: "Started" })).toBeNull();
+  expect(screen.getByText("Not started").closest("details")).not.toHaveAttribute("open");
+});
+
+it("keeps unstarted modules closed with no empty review links", async () => {
+  const lesson = mockStudentDetail.units[0].lessons[3];
+  await renderStudent({
+    ...mockStudentDetail,
+    currentLessonId: null,
+    units: [{ ...mockStudentDetail.units[0], lessons: [lesson] }],
+  });
+  expect(screen.queryByRole("region", { name: "Current" })).toBeNull();
+  expect(screen.queryByRole("region", { name: "Started" })).toBeNull();
+  expect(document.querySelector('a[href*="reviewLesson"]')).toBeNull();
+  expect(document.querySelector("details")).not.toHaveAttribute("open");
+});
+
+it("uses a teacher lessons heading instead of Module 0 for authored work", async () => {
+  const unit = mockStudentDetail.units[0];
+  await renderStudent({
+    ...mockStudentDetail,
+    units: [
+      { unitNumber: 0, unitTitle: "Unit 0", lessons: [{ ...unit.lessons[3], unitNumber: 0 }] },
+    ],
+  });
+  expect(document.querySelector("summary")).toHaveTextContent("Teacher lessons");
+  expect(document.querySelector("summary")).not.toHaveTextContent(/Module 0|Unit 0/);
 });
