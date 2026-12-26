@@ -8,6 +8,9 @@ const pageMocks = vi.hoisted(() => ({
   pilot: [] as any[],
 }));
 
+vi.mock("@/components/student/TopicPractice", () => ({
+  loadTopicPractice: async () => ({ practice: null }),
+}));
 vi.mock("@/lib/auth/server", () => ({
   requireStudentSessionClaims: vi
     .fn()

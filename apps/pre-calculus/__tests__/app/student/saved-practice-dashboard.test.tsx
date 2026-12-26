@@ -5,60 +5,65 @@ const mocks = vi.hoisted(() => ({
   formB: true,
   practiceOnly: true,
   query: vi.fn(async (ref: string): Promise<unknown> =>
-    ref === "tableState" || ref === "graphState"
-      ? {
-          nodeId:
-            ref === "tableState"
-              ? "math.precalc.skill.1.2.compare-rates-of-change-across-intervals"
-              : "graph-without-a-miss",
-          status: "in_progress",
-          readiness: "ready",
-          practiceOnly: mocks.practiceOnly,
-          title: "Rates",
-        }
-      : ref === "dashboard"
+    ref === "lesson"
+      ? { title: "Rates", phases: [] }
+      : ref === "tableState" || ref === "graphState"
         ? {
-            assignments: [],
-            dueReviews: [],
-            independentMisses: [
-              {
-                nodeId: "math.precalc.skill.1.2.compare-rates-of-change-across-intervals",
-                attempt: 2,
-                score: 0,
-                maxScore: 1,
-                feedback: "Saved table result.",
-                alternate: mocks.formB,
-              },
-            ],
+            nodeId:
+              ref === "tableState"
+                ? "math.precalc.skill.1.2.compare-rates-of-change-across-intervals"
+                : "graph-without-a-miss",
+            status: "in_progress",
+            readiness: "ready",
+            practiceOnly: mocks.practiceOnly,
+            title: "Rates",
           }
-        : ref === "pilot"
-          ? []
-          : ref === "lessons"
-            ? [{ id: "l1", topic: "1.1", title: "Change in Tandem" }]
-            : ref === "saved"
-              ? {
-                  guidedPractice: {
-                    mode: "guided_practice",
-                    submissionId: "saved",
-                    attemptOrdinal: 4,
-                    submittedAt: 10,
-                    score: 2,
-                    maxScore: 3,
-                    feedback: "Stored feedback.",
-                    deliveryState: "needs_delivery",
-                  },
-                  independentPractice: {
-                    mode: "independent_practice",
-                    submissionId: "saved-independent",
-                    attemptOrdinal: 2,
-                    submittedAt: 12,
-                    score: 1,
-                    maxScore: 3,
-                    feedback: "Independent feedback.",
-                    deliveryState: "delivery_unavailable",
-                  },
-                }
-              : null,
+        : ref === "dashboard"
+          ? {
+              assignments: [],
+              dueReviews: [],
+              independentMisses: [
+                {
+                  nodeId: "math.precalc.skill.1.2.compare-rates-of-change-across-intervals",
+                  attempt: 2,
+                  score: 0,
+                  maxScore: 1,
+                  feedback: "Saved table result.",
+                  alternate: mocks.formB,
+                },
+              ],
+            }
+          : ref === "pilot"
+            ? []
+            : ref === "lessons"
+              ? [
+                  { id: "l1", topic: "1.1", title: "Change in Tandem" },
+                  ...["1.2", "1.4", "1.5"].map((topic) => ({ id: topic, topic, title: "Lesson" })),
+                ]
+              : ref === "saved"
+                ? {
+                    guidedPractice: {
+                      mode: "guided_practice",
+                      submissionId: "saved",
+                      attemptOrdinal: 4,
+                      submittedAt: 10,
+                      score: 2,
+                      maxScore: 3,
+                      feedback: "Stored feedback.",
+                      deliveryState: "needs_delivery",
+                    },
+                    independentPractice: {
+                      mode: "independent_practice",
+                      submissionId: "saved-independent",
+                      attemptOrdinal: 2,
+                      submittedAt: 12,
+                      score: 1,
+                      maxScore: 3,
+                      feedback: "Independent feedback.",
+                      deliveryState: "delivery_unavailable",
+                    },
+                  }
+                : null,
   ),
 }));
 vi.mock("@/lib/auth/server", () => ({ requireStudentSessionClaims: mocks.auth }));
@@ -69,7 +74,7 @@ vi.mock("@/lib/convex/server", () => ({
       getPrecalculusTopic12KnowledgeState: "tableState",
       getPrecalculusTopic12GraphAverageRateKnowledgeState: "graphState",
     },
-    course: { getLessons: "lessons" },
+    course: { getLesson: "lesson", getLessons: "lessons" },
     activities: { getApprovedPrecalculusPilot: "pilot", getSavedTopic11Practice: "saved" },
   },
   fetchInternalQuery: mocks.query,
@@ -109,7 +114,7 @@ describe("student saved-practice dashboard", () => {
     );
     expect(review.getByRole("link", { name: /Return to independent practice/i })).toHaveAttribute(
       "href",
-      "#math.precalc.skill.1.2.compare-rates-of-change-across-intervals-independent_practice",
+      "/student/lessons/1.2#math.precalc.skill.1.2.compare-rates-of-change-across-intervals-independent_practice",
     );
   });
   it("restores separate prerequisite checks for the three matching saved misses", async () => {
@@ -155,7 +160,7 @@ describe("student saved-practice dashboard", () => {
       );
       expect(card.getByRole("link", { name: /Return to independent practice/ })).toHaveAttribute(
         "href",
-        "#" + id + "-independent_practice",
+        "/student/lessons/" + path.split("/")[0] + "#" + id + "-independent_practice",
       );
     });
   });
@@ -167,18 +172,24 @@ describe("student saved-practice dashboard", () => {
       render(await Page());
       const review = screen.getByRole("region", { name: "Independent practice to review" });
       const link = within(review).getByRole("link", { name: /Return to independent practice/ });
-      const section = document.getElementById(link.getAttribute("href")!.slice(1))!;
+      const [path, hash] = link.getAttribute("href")!.split("#");
+      expect(path).toBe("/student/lessons/1.2");
+      const Lesson = (await import("@/app/student/lessons/[topic]/page")).default;
+      const view = render(await Lesson({ params: Promise.resolve({ topic: "1.2" }) }));
+      const section = document.getElementById(hash)!;
       expect(section).toBeVisible();
       expect(!!within(section).queryByText("Form B · Practice only")).toBe(!alternate);
-      expect(screen.getAllByText("Form B · Practice only")).toHaveLength(1);
+      expect(within(view.container).queryAllByText("Form B · Practice only")).toHaveLength(
+        alternate ? 0 : 1,
+      );
       mocks.formB = true;
     },
   );
   it("preserves the original form for a skill that can earn credit", async () => {
     mocks.formB = false;
     mocks.practiceOnly = false;
-    const Page = (await import("@/app/student/dashboard/page")).default;
-    render(await Page());
+    const Lesson = (await import("@/app/student/lessons/[topic]/page")).default;
+    render(await Lesson({ params: Promise.resolve({ topic: "1.2" }) }));
     expect(screen.queryByText("Form B · Practice only")).toBeNull();
     mocks.formB = true;
     mocks.practiceOnly = true;

@@ -49,18 +49,21 @@ vi.mock("@/lib/auth/server", () => ({
 
 vi.mock("@/lib/convex/server", () => ({
   fetchInternalQuery: (ref: unknown, args: unknown) =>
-    ref === "activities:getTopic11LearnerDeliveryState"
-      ? Promise.resolve("ready_for_practice")
-      : ref === "activities:getApprovedTopic11WorkedSource"
-        ? Promise.resolve(mocks.approvedTopic11Pilot[0] ?? null)
-        : ref === "activities:getSavedTopic11Practice"
-          ? Promise.resolve({ guidedPractice: null, independentPractice: null })
-          : ref === "student:getDashboardData"
-            ? Promise.resolve({ assignments: [], dueReviews: [] })
-            : ref === "activities:getApprovedPrecalculusPilot"
-              ? Promise.resolve(mocks.approvedTopic11Pilot)
-              : mocks.fetchInternalQuery(ref, args),
+    ref === "lesson"
+      ? Promise.resolve({ title: "Lesson", phases: [] })
+      : ref === "activities:getTopic11LearnerDeliveryState"
+        ? Promise.resolve("ready_for_practice")
+        : ref === "activities:getApprovedTopic11WorkedSource"
+          ? Promise.resolve(mocks.approvedTopic11Pilot[0] ?? null)
+          : ref === "activities:getSavedTopic11Practice"
+            ? Promise.resolve({ guidedPractice: null, independentPractice: null })
+            : ref === "student:getDashboardData"
+              ? Promise.resolve({ assignments: [], dueReviews: [] })
+              : ref === "activities:getApprovedPrecalculusPilot"
+                ? Promise.resolve(mocks.approvedTopic11Pilot)
+                : mocks.fetchInternalQuery(ref, args),
   internal: {
+    course: { getLesson: "lesson" },
     student: { getDashboardData: "student:getDashboardData" },
     activities: {
       getTopic11LearnerDeliveryState: "activities:getTopic11LearnerDeliveryState",
@@ -570,7 +573,11 @@ vi.mock("@/components/student/PrecalculusTopic16EquationEndBehaviorPracticePilot
   ),
 }));
 
-import StudentDashboard from "@/app/student/dashboard/page";
+import LessonPage from "@/app/student/lessons/[topic]/page";
+
+async function open(topic: string) {
+  return render(await LessonPage({ params: Promise.resolve({ topic }) }));
+}
 
 const knowledgeState = {
   nodeId: "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs",
@@ -680,7 +687,7 @@ const topic16EquationEndBehaviorKnowledgeState = {
   readiness: "ready",
 };
 
-describe("AP Precalculus student dashboard practice sequence", () => {
+describe("AP Precalculus lesson practice sequence", () => {
   beforeEach(() => {
     mocks.approvedTopic11Pilot = [
       { stableActivityId: "worked", mode: "worked_example", props: {} },
@@ -751,21 +758,46 @@ describe("AP Precalculus student dashboard practice sequence", () => {
 
   it("does not show Topic 1.1 pilot activities when the publication query returns no rows", async () => {
     mocks.approvedTopic11Pilot = [];
-    render(await StudentDashboard());
+    await open("1.1");
 
     expect(screen.queryByTestId("worked-example")).toBeNull();
     expect(screen.queryByTestId("mastery-guided_practice")).toBeNull();
     expect(screen.queryByTestId("mastery-independent_practice")).toBeNull();
   });
 
-  it("authenticates first, queries all states at one request time, and renders all source sequences", async () => {
-    render(await StudentDashboard());
-
+  it("authenticates first and queries only the states for each lesson at one request time", async () => {
+    for (const [index, count] of [2, 6, 2, 4, 3, 1, 0].entries()) {
+      const topic = "1." + (index + 1);
+      const offset = mocks.fetchInternalQuery.mock.calls.length;
+      const view = await open(topic);
+      expect(mocks.requireStudentSessionClaims).toHaveBeenLastCalledWith(
+        "/student/lessons/" + topic,
+      );
+      const queries = mocks.fetchInternalQuery.mock.calls.slice(offset);
+      expect(queries).toHaveLength(count);
+      expect(
+        view.container.querySelectorAll('[data-testid$="-independent_practice"]'),
+      ).toHaveLength(count);
+      if (count) {
+        expect(mocks.requireStudentSessionClaims.mock.invocationCallOrder[index]).toBeLessThan(
+          mocks.fetchInternalQuery.mock.invocationCallOrder[offset],
+        );
+        expect(Number.isFinite(queries[0]?.[1].now)).toBe(true);
+        for (const call of queries)
+          expect(call[1]).toEqual({
+            learnerId: "profiles:dashboard-student",
+            now: queries[0]?.[1].now,
+          });
+      }
+    }
     expect(
-      screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent),
+      screen
+        .getAllByRole("heading", { level: 2 })
+        .map((heading) => heading.textContent)
+        .filter((title) =>
+          /^(Worked Example|Guided Practice|Independent Practice):/.test(title ?? ""),
+        ),
     ).toEqual([
-      "Assigned lessons",
-      "Due reviews",
       "Worked Example: Select a Physical-Context Graph",
       "Guided Practice: Select a Physical-Context Graph",
       "Independent Practice: Select a Physical-Context Graph",
@@ -821,89 +853,7 @@ describe("AP Precalculus student dashboard practice sequence", () => {
       "Guided Practice: Polynomial Equation End Behavior",
       "Independent Practice: Polynomial Equation End Behavior",
     ]);
-    expect(
-      screen.getByText(
-        "Review the Topic 1.1 through Topic 1.6 source examples. Complete Guided Practice. Then finish Independent Practice.",
-      ),
-    ).toBeInTheDocument();
-    expect(mocks.requireStudentSessionClaims).toHaveBeenCalledOnce();
-    expect(mocks.fetchInternalQuery).toHaveBeenCalledTimes(18);
-    expect(mocks.requireStudentSessionClaims.mock.invocationCallOrder[0]).toBeLessThan(
-      mocks.fetchInternalQuery.mock.invocationCallOrder[0],
-    );
     const queryCalls = mocks.fetchInternalQuery.mock.calls;
-    expect(queryCalls[0]).toEqual([
-      "learningEvidence:getPrecalculusPilotKnowledgeState",
-      { learnerId: "profiles:dashboard-student", now: expect.any(Number) },
-    ]);
-    expect(queryCalls[1]).toEqual([
-      "learningEvidence:getPrecalculusPhysicalContextKnowledgeState",
-      { learnerId: "profiles:dashboard-student", now: queryCalls[0]?.[1].now },
-    ]);
-    expect(queryCalls[2]).toEqual([
-      "learningEvidence:getPrecalculusTopic12PointwiseRateOrderingKnowledgeState",
-      { learnerId: "profiles:dashboard-student", now: queryCalls[0]?.[1].now },
-    ]);
-    expect(queryCalls[3]).toEqual([
-      "learningEvidence:getPrecalculusTopic12PointwiseLeastRateKnowledgeState",
-      { learnerId: "profiles:dashboard-student", now: queryCalls[0]?.[1].now },
-    ]);
-    expect(queryCalls[4]).toEqual([
-      "learningEvidence:getPrecalculusTopic12GraphAverageRateKnowledgeState",
-      { learnerId: "profiles:dashboard-student", now: queryCalls[0]?.[1].now },
-    ]);
-    expect(queryCalls[5]).toEqual([
-      "learningEvidence:getPrecalculusTopic12NegativeRateContextKnowledgeState",
-      { learnerId: "profiles:dashboard-student", now: queryCalls[0]?.[1].now },
-    ]);
-    expect(queryCalls[6]).toEqual([
-      "learningEvidence:getPrecalculusTopic12QuadraticNegativeRateIntervalKnowledgeState",
-      { learnerId: "profiles:dashboard-student", now: queryCalls[0]?.[1].now },
-    ]);
-    expect(queryCalls[7]).toEqual([
-      "learningEvidence:getPrecalculusTopic12KnowledgeState",
-      { learnerId: "profiles:dashboard-student", now: queryCalls[0]?.[1].now },
-    ]);
-    expect(queryCalls[8]).toEqual([
-      "learningEvidence:getPrecalculusTopic13RatePatternClassificationKnowledgeState",
-      { learnerId: "profiles:dashboard-student", now: queryCalls[0]?.[1].now },
-    ]);
-    expect(queryCalls[9]).toEqual([
-      "learningEvidence:getPrecalculusTopic13ConcavityKnowledgeState",
-      { learnerId: "profiles:dashboard-student", now: queryCalls[0]?.[1].now },
-    ]);
-    expect(queryCalls[10]).toEqual([
-      "learningEvidence:getTopic14PolynomialDegreeLeadingCoefficientKnowledgeState",
-      { learnerId: "profiles:dashboard-student", now: queryCalls[0]?.[1].now },
-    ]);
-    expect(queryCalls[11]).toEqual([
-      "learningEvidence:getPrecalculusTopic14PolynomialExtremaKnowledgeState",
-      { learnerId: "profiles:dashboard-student", now: queryCalls[0]?.[1].now },
-    ]);
-    expect(queryCalls[12]).toEqual([
-      "learningEvidence:getPrecalculusTopic14RateSignAndTrendKnowledgeState",
-      { learnerId: "profiles:dashboard-student", now: queryCalls[0]?.[1].now },
-    ]);
-    expect(queryCalls[13]).toEqual([
-      "learningEvidence:getPrecalculusTopic14PolynomialEndBehaviorKnowledgeState",
-      { learnerId: "profiles:dashboard-student", now: queryCalls[0]?.[1].now },
-    ]);
-    expect(queryCalls[14]).toEqual([
-      "learningEvidence:getPrecalculusTopic15RealZerosAndMultiplicitiesKnowledgeState",
-      { learnerId: "profiles:dashboard-student", now: queryCalls[0]?.[1].now },
-    ]);
-    expect(queryCalls[15]).toEqual([
-      "learningEvidence:getPrecalculusTopic15LeastPolynomialDegreeKnowledgeState",
-      { learnerId: "profiles:dashboard-student", now: queryCalls[0]?.[1].now },
-    ]);
-    expect(queryCalls[16]).toEqual([
-      "learningEvidence:getPrecalculusTopic15PolynomialInequalityKnowledgeState",
-      { learnerId: "profiles:dashboard-student", now: queryCalls[0]?.[1].now },
-    ]);
-    expect(queryCalls[17]).toEqual([
-      "learningEvidence:getPrecalculusTopic16PolynomialEquationEndBehaviorKnowledgeState",
-      { learnerId: "profiles:dashboard-student", now: queryCalls[0]?.[1].now },
-    ]);
     expect(queryCalls.map((call) => call[0])).toEqual([
       "learningEvidence:getPrecalculusPilotKnowledgeState",
       "learningEvidence:getPrecalculusPhysicalContextKnowledgeState",
@@ -924,13 +874,6 @@ describe("AP Precalculus student dashboard practice sequence", () => {
       "learningEvidence:getPrecalculusTopic15PolynomialInequalityKnowledgeState",
       "learningEvidence:getPrecalculusTopic16PolynomialEquationEndBehaviorKnowledgeState",
     ]);
-    for (const call of queryCalls) {
-      expect(call[1]).toEqual({
-        learnerId: "profiles:dashboard-student",
-        now: queryCalls[0]?.[1].now,
-      });
-    }
-    expect(Number.isFinite(queryCalls[0]?.[1].now)).toBe(true);
     expect(mocks.physicalWorked).toHaveBeenCalledOnce();
     expect(mocks.physicalWorked).toHaveBeenCalledWith({}, undefined);
     expect(mocks.physicalPractice).toHaveBeenCalledTimes(2);
@@ -957,6 +900,7 @@ describe("AP Precalculus student dashboard practice sequence", () => {
       {
         activityProps: {},
         knowledgeState,
+        savedResult: null,
         mode: "guided_practice",
         seed: 0,
         stableActivityId: "guided",
@@ -968,6 +912,7 @@ describe("AP Precalculus student dashboard practice sequence", () => {
       {
         activityProps: {},
         knowledgeState,
+        savedResult: null,
         mode: "independent_practice",
         seed: 2,
         stableActivityId: "independent",
@@ -1461,29 +1406,15 @@ describe("AP Precalculus student dashboard practice sequence", () => {
     ).toBeInTheDocument();
   });
 
-  it("renders the rate-sign and end-behavior sequences when the end-behavior query is absent", async () => {
+  it("keeps the Topic 1.4 sequence when the end-behavior state is absent", async () => {
     mocks.fetchInternalQuery.mockReset();
     mocks.fetchInternalQuery
-      .mockResolvedValueOnce(knowledgeState)
-      .mockResolvedValueOnce(physicalKnowledgeState)
-      .mockResolvedValueOnce(orderingKnowledgeState)
-      .mockResolvedValueOnce(pointwiseKnowledgeState)
-      .mockResolvedValueOnce(graphKnowledgeState)
-      .mockResolvedValueOnce(negativeRateContextKnowledgeState)
-      .mockResolvedValueOnce(quadraticNegativeRateIntervalKnowledgeState)
-      .mockResolvedValueOnce(topic12KnowledgeState)
-      .mockResolvedValueOnce(ratePatternClassificationKnowledgeState)
-      .mockResolvedValueOnce(concavityKnowledgeState)
       .mockResolvedValueOnce(polynomialDegreeLeadingCoefficientKnowledgeState)
       .mockResolvedValueOnce(polynomialExtremaKnowledgeState)
       .mockResolvedValueOnce(rateSignAndTrendKnowledgeState)
-      .mockResolvedValueOnce(undefined)
-      .mockResolvedValueOnce(realZerosAndMultiplicitiesKnowledgeState)
-      .mockResolvedValueOnce(leastPolynomialDegreeKnowledgeState)
-      .mockResolvedValueOnce(polynomialInequalityKnowledgeState)
-      .mockResolvedValueOnce(topic16EquationEndBehaviorKnowledgeState);
+      .mockResolvedValueOnce(undefined);
 
-    render(await StudentDashboard());
+    await open("1.4");
 
     expect(mocks.polynomialExtremaWorked).toHaveBeenCalledOnce();
     expect(mocks.polynomialExtremaPractice).toHaveBeenNthCalledWith(
@@ -1529,42 +1460,10 @@ describe("AP Precalculus student dashboard practice sequence", () => {
     expect(
       screen.getByTestId("topic-1-4-rate-sign-and-trend-independent_practice"),
     ).toBeInTheDocument();
-    expect(mocks.fetchInternalQuery).toHaveBeenCalledTimes(18);
-    expect(mocks.fetchInternalQuery.mock.calls[13]).toEqual([
+    expect(mocks.fetchInternalQuery).toHaveBeenCalledTimes(4);
+    expect(mocks.fetchInternalQuery.mock.calls[3]?.[0]).toBe(
       "learningEvidence:getPrecalculusTopic14PolynomialEndBehaviorKnowledgeState",
-      {
-        learnerId: "profiles:dashboard-student",
-        now: mocks.fetchInternalQuery.mock.calls[0]?.[1].now,
-      },
-    ]);
-    expect(mocks.fetchInternalQuery.mock.calls[14]).toEqual([
-      "learningEvidence:getPrecalculusTopic15RealZerosAndMultiplicitiesKnowledgeState",
-      {
-        learnerId: "profiles:dashboard-student",
-        now: mocks.fetchInternalQuery.mock.calls[0]?.[1].now,
-      },
-    ]);
-    expect(mocks.fetchInternalQuery.mock.calls[15]).toEqual([
-      "learningEvidence:getPrecalculusTopic15LeastPolynomialDegreeKnowledgeState",
-      {
-        learnerId: "profiles:dashboard-student",
-        now: mocks.fetchInternalQuery.mock.calls[0]?.[1].now,
-      },
-    ]);
-    expect(mocks.fetchInternalQuery.mock.calls[16]).toEqual([
-      "learningEvidence:getPrecalculusTopic15PolynomialInequalityKnowledgeState",
-      {
-        learnerId: "profiles:dashboard-student",
-        now: mocks.fetchInternalQuery.mock.calls[0]?.[1].now,
-      },
-    ]);
-    expect(mocks.fetchInternalQuery.mock.calls[17]).toEqual([
-      "learningEvidence:getPrecalculusTopic16PolynomialEquationEndBehaviorKnowledgeState",
-      {
-        learnerId: "profiles:dashboard-student",
-        now: mocks.fetchInternalQuery.mock.calls[0]?.[1].now,
-      },
-    ]);
+    );
     expect(mocks.polynomialEndBehaviorWorked).toHaveBeenCalledOnce();
     expect(mocks.polynomialEndBehaviorWorked).toHaveBeenCalledWith({}, undefined);
     expect(mocks.polynomialEndBehaviorPractice).toHaveBeenNthCalledWith(
@@ -1594,58 +1493,7 @@ describe("AP Precalculus student dashboard practice sequence", () => {
     expect(
       screen.getByTestId("topic-1-4-polynomial-end-behavior-independent_practice"),
     ).toBeInTheDocument();
-    expect(mocks.realZerosAndMultiplicitiesWorked).toHaveBeenCalledOnce();
-    expect(mocks.realZerosAndMultiplicitiesWorked).toHaveBeenCalledWith({}, undefined);
-    expect(mocks.realZerosAndMultiplicitiesPractice).toHaveBeenCalledTimes(2);
-    expect(mocks.realZerosAndMultiplicitiesPractice).toHaveBeenNthCalledWith(
-      1,
-      {
-        knowledgeState: realZerosAndMultiplicitiesKnowledgeState,
-        mode: "guided_practice",
-      },
-      undefined,
-    );
-    expect(mocks.realZerosAndMultiplicitiesPractice).toHaveBeenNthCalledWith(
-      2,
-      {
-        knowledgeState: realZerosAndMultiplicitiesKnowledgeState,
-        mode: "independent_practice",
-      },
-      undefined,
-    );
-    expect(mocks.realZerosAndMultiplicitiesPractice.mock.calls[0]?.[0].knowledgeState).toBe(
-      realZerosAndMultiplicitiesKnowledgeState,
-    );
-    expect(mocks.realZerosAndMultiplicitiesPractice.mock.calls[1]?.[0].knowledgeState).toBe(
-      realZerosAndMultiplicitiesKnowledgeState,
-    );
-    expect(
-      screen.getByTestId("topic-1-5-real-zeros-and-multiplicities-worked-example"),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByTestId("topic-1-5-real-zeros-and-multiplicities-guided_practice"),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByTestId("topic-1-5-real-zeros-and-multiplicities-independent_practice"),
-    ).toBeInTheDocument();
-    expect(mocks.leastPolynomialDegreeWorked).toHaveBeenCalledOnce();
-    expect(mocks.leastPolynomialDegreeWorked).toHaveBeenCalledWith({}, undefined);
-    expect(mocks.leastPolynomialDegreePractice).toHaveBeenCalledTimes(2);
-    expect(mocks.leastPolynomialDegreePractice).toHaveBeenNthCalledWith(
-      1,
-      {
-        knowledgeState: leastPolynomialDegreeKnowledgeState,
-        mode: "guided_practice",
-      },
-      undefined,
-    );
-    expect(mocks.leastPolynomialDegreePractice).toHaveBeenNthCalledWith(
-      2,
-      {
-        knowledgeState: leastPolynomialDegreeKnowledgeState,
-        mode: "independent_practice",
-      },
-      undefined,
-    );
+    expect(mocks.realZerosAndMultiplicitiesWorked).not.toHaveBeenCalled();
+    expect(mocks.leastPolynomialDegreeWorked).not.toHaveBeenCalled();
   });
 });

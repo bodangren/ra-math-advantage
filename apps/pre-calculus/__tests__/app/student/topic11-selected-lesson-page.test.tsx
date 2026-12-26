@@ -7,6 +7,9 @@ const state = vi.hoisted(() => ({
   saved: null as null | Record<string, unknown>,
   pilot: [] as Array<Record<string, unknown>>,
 }));
+vi.mock("@/components/student/TopicPractice", () => ({
+  loadTopicPractice: async () => ({ practice: null }),
+}));
 vi.mock("@/lib/auth/server", () => ({
   requireStudentSessionClaims: vi.fn(async () => ({ sub: "profiles:learner", role: "student" })),
 }));

@@ -1,0 +1,123 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { render, screen } from "@testing-library/react";
+import Dashboard from "@/app/student/dashboard/page";
+import {
+  PRECALCULUS_PILOT_NODE_ID as intervals,
+  PRECALCULUS_TOPIC_16_POLYNOMIAL_EQUATION_END_BEHAVIOR_NODE_ID as endBehavior,
+} from "@/lib/learning-evidence/precalc-pilot";
+
+const query = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/auth/server", () => ({ requireStudentSessionClaims: async () => ({ sub: "me" }) }));
+vi.mock("@/lib/convex/server", () => ({
+  fetchInternalQuery: query,
+  internal: {
+    student: { getDashboardData: "dashboard" },
+    activities: {
+      getApprovedPrecalculusPilot: "approved",
+      getTopic11LearnerDeliveryState: "status",
+      getSavedTopic11Practice: "saved",
+    },
+    learningEvidence: {},
+  },
+}));
+
+const lesson = { topic: "1.2", title: "Rates" };
+const assignment = { id: "a", className: "Period A", topic: "2.1", title: "Sequences" };
+const review = {
+  id: "r",
+  topic: "1.6",
+  title: "End behavior",
+  nodeId: endBehavior,
+  mode: "independent_practice",
+};
+const selected = { ...review, topic: "1.1", nodeId: intervals, title: "Intervals" };
+
+beforeEach(() => query.mockReset());
+
+async function show(data: object, status = "ready_for_practice", approved: string[] = []) {
+  query.mockImplementation(async (key: string) => {
+    if (key === "dashboard")
+      return { assignments: [], dueReviews: [], firstUnfinished: lesson, ...data };
+    if (key === "saved") return { guidedPractice: null, independentPractice: null };
+    if (key === "status") return status;
+    if (key === "approved") return approved.map((mode) => ({ mode }));
+    return null;
+  });
+  const { container } = render(await Dashboard());
+  expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+  expect(container.querySelectorAll("a.btn-primary")).toHaveLength(1);
+  expect(container.querySelector("form")).toBeNull();
+  return container.querySelector("a.btn-primary");
+}
+
+describe("AP course dashboard", () => {
+  it("opens the first due skill in its own topic before an assignment", async () => {
+    const link = await show({ assignments: [assignment], dueReviews: [review] });
+    expect(link).toHaveAttribute(
+      "href",
+      `/student/lessons/1.6#${endBehavior}-independent_practice`,
+    );
+    expect(screen.getByRole("link", { name: /End behavior/ })).toHaveAttribute(
+      "href",
+      link?.getAttribute("href"),
+    );
+    expect(query.mock.calls.map(([key]) => key).sort()).toEqual(["dashboard", "saved"]);
+  });
+
+  it("continues an assigned lesson before an unassigned one", async () => {
+    const link = await show({ assignments: [assignment] });
+    expect(link).toHaveAttribute("href", "/student/lessons/2.1");
+  });
+
+  it("uses a reflection only to choose a destination", async () => {
+    const link = await show({ assignments: [{ ...assignment, hasReflection: true }] });
+    expect(link).toHaveAttribute("href", "/student/lessons/1.2");
+    expect(screen.getByRole("link", { name: /Period A/ })).toHaveAttribute(
+      "href",
+      "/student/lessons/2.1",
+    );
+    expect(document.body).not.toHaveTextContent(/mastered|completed/i);
+  });
+
+  it("opens the lesson list if there is no next topic", async () => {
+    expect(await show({ firstUnfinished: null })).toHaveAttribute("href", "/student/lessons");
+  });
+
+  it.each([
+    ["needs_acknowledgement", ["independent_practice"]],
+    ["ready_for_practice", ["guided_practice"]],
+  ] as const)("avoids unavailable practice in %s", async (status, modes) => {
+    const link = await show({ dueReviews: [selected], assignments: [assignment] }, status, [
+      ...modes,
+    ]);
+    expect(link).toHaveAttribute("href", "/student/lessons/2.1");
+    expect(document.querySelector(`a[href*="${intervals}"]`)).toBeNull();
+    expect(screen.getByRole("link", { name: /Topic 1.1 status/i })).toHaveAttribute(
+      "href",
+      "/student/lessons/1.1",
+    );
+  });
+
+  it("respects the selected skill's approved mode", async () => {
+    const link = await show({ dueReviews: [selected] }, "ready_for_practice", [
+      "independent_practice",
+    ]);
+    expect(link).toHaveAttribute("href", `/student/lessons/1.1#${intervals}-independent_practice`);
+  });
+
+  it("keeps earlier practice separate from the target of a retry", async () => {
+    await show({
+      independentMisses: [
+        { nodeId: endBehavior, attempt: 2, score: 0, maxScore: 1, feedback: "Review the sign." },
+      ],
+    });
+    expect(screen.getByRole("link", { name: /Optional practice/ })).toHaveAttribute(
+      "href",
+      expect.stringMatching(/^\/student\/lessons\/1\.4#/),
+    );
+    expect(screen.getByRole("link", { name: "Return to independent practice" })).toHaveAttribute(
+      "href",
+      `/student/lessons/1.6#${endBehavior}-independent_practice`,
+    );
+  });
+});

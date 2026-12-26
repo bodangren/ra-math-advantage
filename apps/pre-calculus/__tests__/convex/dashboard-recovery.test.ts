@@ -18,6 +18,7 @@ import {
   PRECALCULUS_PILOT_NODE_ID,
   PRECALCULUS_TOPIC_12_NODE_ID as node,
   PRECALCULUS_TOPIC_15_REAL_ZEROS_AND_MULTIPLICITIES_NODE_ID as zerosNode,
+  PRECALCULUS_TOPIC_16_POLYNOMIAL_EQUATION_END_BEHAVIOR_NODE_ID as endBehavior,
 } from "@/lib/learning-evidence/precalc-pilot";
 import { topic11Db } from "./topic11Db";
 import { createHarness } from "./seed/lesson-seed-harness";
@@ -63,6 +64,147 @@ async function setup() {
   };
   return { read, rows, activity, submit, ctx };
 }
+
+it("uses only an active assignment and a current reflection from the signed-in learner", async () => {
+  const { read, rows } = await setup();
+  const first = rows.lessons!.find((l) => l.orderIndex === 1)!;
+  const current = rows.lesson_versions!.find((v) => v.lessonId === first._id)!;
+  current.title = "Published title";
+  const phases = rows.phase_versions!.filter((p) => p.lessonVersionId === current._id);
+  const reflection = phases.find((p) => p.phaseNumber === 7)!;
+  rows.classes![0]!.name = "AP";
+  rows.class_lessons = [{ _id: "assigned", classId: "class", lessonId: first._id }];
+  const response = { learnerId: "student", phaseId: reflection._id, response: "My work" };
+  rows.lesson_responses = [
+    { ...response, learnerId: "other" },
+    { ...response, phaseId: phases.find((p) => p.phaseNumber === 6)!._id },
+    { ...response, response: "   " },
+  ];
+  const assignment = { id: "assigned", topic: "1.1", title: current.title, className: "AP" };
+  expect(await read()).toMatchObject({
+    assignments: [{ ...assignment, hasReflection: false }],
+    firstUnfinished: { topic: "1.1", title: current.title },
+  });
+  rows.lesson_responses.push(response);
+  expect(await read()).toMatchObject({
+    assignments: [{ ...assignment, hasReflection: true }],
+    firstUnfinished: { topic: "1.2" },
+  });
+  rows.phase_versions!.push({ ...reflection, _id: "duplicate" });
+  expect((await read()).assignments[0].hasReflection).toBe(false);
+  rows.phase_versions!.pop();
+  const newer = { ...current, _id: "newer", version: current.version + 1, title: "New" };
+  rows.lesson_versions!.push(newer);
+  expect((await read()).assignments).toEqual([
+    { ...assignment, title: "New", hasReflection: false },
+  ]);
+  rows.lesson_versions!.push({ ...newer, _id: "ambiguous" });
+  expect(await read()).toMatchObject({ assignments: [], firstUnfinished: { topic: "1.2" } });
+  expect(rows.learning_evidence).toHaveLength(0);
+});
+
+it("orders published topics numerically and omits draft, duplicate and archived lessons", async () => {
+  const { read, rows } = await setup();
+  const first = rows.lessons!.find((l) => l.orderIndex === 1)!;
+  first.orderIndex = 10;
+  const second = rows.lessons!.find((l) => l.orderIndex === 2)!;
+  rows.class_lessons = [{ _id: "assigned", classId: "class", lessonId: second._id }];
+  expect((await read()).firstUnfinished.topic).toBe("1.2");
+  rows.lessons!.push({ ...second, _id: "duplicate" });
+  expect(await read()).toMatchObject({ assignments: [], firstUnfinished: { topic: "1.3" } });
+  rows.lessons!.pop();
+  for (const v of rows.lesson_versions!)
+    v.status = v.lessonId === second._id ? "draft" : "archived";
+  expect(await read()).toMatchObject({ assignments: [], firstUnfinished: null });
+});
+
+it("finds older reflections after later revisions without granting completion or mastery", async () => {
+  const { read, rows } = await setup();
+  const reflections = rows.phase_versions!.filter((p) => p.phaseNumber === 7);
+  const reflection = reflections[0]!;
+  rows.lesson_responses = reflections.map((p) => ({
+    learnerId: "student",
+    phaseId: p._id,
+    response: "What I learned",
+  }));
+  for (let i = 0; i < 251; i++) {
+    rows.lesson_responses.push({
+      learnerId: "student",
+      phaseId: reflections[1]!._id,
+      response: "Revision " + i,
+    });
+  }
+  const version = rows.lesson_versions!.find((v) => v._id === reflection.lessonVersionId)!;
+  rows.lesson_versions!.push({
+    ...version,
+    _id: "draft",
+    version: version.version + 1,
+    status: "draft",
+  });
+  const before = structuredClone(rows);
+  expect((await read()).firstUnfinished).toBeNull();
+  expect(rows).toEqual(before);
+  reflection.phaseType = "assessment";
+  expect((await read()).firstUnfinished.topic).toBe("1.1");
+});
+
+it("keeps the published lesson available after its class closes", async () => {
+  const { read, rows } = await setup();
+  rows.class_lessons = [{ _id: "assigned", classId: "class", lessonId: rows.lessons![0]!._id }];
+  expect((await read()).assignments).toHaveLength(1);
+  rows.class_enrollments![0]!.status = "inactive";
+  expect(await read()).toMatchObject({ assignments: [], firstUnfinished: { topic: "1.1" } });
+  rows.class_enrollments![0]!.status = "active";
+  rows.classes![0]!.archived = true;
+  expect(await read()).toMatchObject({ assignments: [], firstUnfinished: { topic: "1.1" } });
+});
+
+it("routes only due reviews of known families to their own published topics in due order", async () => {
+  const { read, rows } = await setup();
+  const card = {
+    studentId: "student",
+    objectiveId: node,
+    problemFamilyId: node + ".guided_practice",
+    dueDate: "2026-01-02T00:00:00.000Z",
+  };
+  const earlier = {
+    ...card,
+    objectiveId: endBehavior,
+    problemFamilyId: endBehavior + ".independent_practice",
+    dueDate: "2026-01-01T00:00:00.000Z",
+  };
+  rows.srs_cards = [
+    { ...card, _id: "guided" },
+    { ...earlier, _id: "independent" },
+    { ...card, _id: "wrong learner", studentId: "other" },
+    { ...card, _id: "future", dueDate: "2099-01-01T00:00:00.000Z" },
+    { ...card, _id: "invalid", dueDate: "" },
+    { ...card, _id: "mismatch", problemFamilyId: zerosNode + ".guided_practice" },
+    { ...card, _id: "worked", problemFamilyId: node + ".worked_example" },
+    { ...card, _id: "unknown", objectiveId: "unknown", problemFamilyId: "unknown.guided_practice" },
+  ];
+  expect((await read()).dueReviews).toEqual([
+    {
+      id: "independent",
+      nodeId: endBehavior,
+      title: expect.any(String),
+      mode: "independent_practice",
+      topic: "1.6",
+      dueDate: earlier.dueDate,
+    },
+    {
+      id: "guided",
+      nodeId: node,
+      title: expect.any(String),
+      mode: "guided_practice",
+      topic: "1.2",
+      dueDate: card.dueDate,
+    },
+  ]);
+  const target = rows.lessons!.find((l) => l.orderIndex === 6)!;
+  rows.lesson_versions!.find((v) => v.lessonId === target._id)!.status = "draft";
+  expect((await read()).dueReviews).toMatchObject([{ topic: "1.2" }]);
+});
 
 it("uses the latest Independent submission time and suppresses ties", async () => {
   const { rows, read, submit } = await setup();

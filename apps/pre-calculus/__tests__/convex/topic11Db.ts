@@ -123,7 +123,9 @@ export function topic11Db() {
         return index;
       },
       lte(field: string, value: unknown) {
-        selected = selected.filter((row) => Number(row[field]) <= Number(value));
+        selected = selected.filter((row) =>
+          typeof value === "string" ? row[field] <= value : Number(row[field]) <= Number(value),
+        );
         return index;
       },
     };
@@ -150,6 +152,11 @@ export function topic11Db() {
     return {
       withIndex: (_name: string, configure: (value: typeof index) => unknown) => {
         configure?.(index);
+        if (_name === "by_student_and_due")
+          selected.sort((a, b) => a.dueDate.localeCompare(b.dueDate));
+        if (_name === "by_unit_and_order")
+          selected.sort((a, b) => a.unitNumber - b.unitNumber || a.orderIndex - b.orderIndex);
+        if (_name === "by_lesson_and_version") selected.sort((a, b) => a.version - b.version);
         return result;
       },
     };

@@ -1,3 +1,4 @@
+import { loadTopicPractice } from "@/components/student/TopicPractice";
 import { WorkedExampleLinks } from "@/components/student/WorkedExampleLinks";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -78,6 +79,15 @@ export default async function LessonPage({ params }: { params: Promise<{ topic: 
   if (!lesson) notFound();
   const id = `${unit}.${number}`;
   const workedPhases = lesson.phases.filter((p) => p.phaseNumber === 4);
+  const examplePhase =
+    workedPhases.length === 1 && workedPhases[0].phaseType === "worked_example"
+      ? workedPhases[0]
+      : undefined;
+  const { practice, selectedState } = await loadTopicPractice(
+    id,
+    claims.sub,
+    Boolean(examplePhase),
+  );
   const optional = lessonChecks[id] ?? [];
   const check = writtenChecks[id];
   const candidates = check
@@ -232,9 +242,7 @@ export default async function LessonPage({ params }: { params: Promise<{ topic: 
                 )
               ) : null,
             )}
-            {workedPhases.length === 1 &&
-              workedPhases[0] === phase &&
-              phase.phaseType === "worked_example" && <WorkedExampleLinks topic={id} />}
+            {phase === examplePhase && <WorkedExampleLinks topic={id} />}
             {rationalPhase && (
               <Topic18RationalSelfCheck
                 key={recommendation ? latest._id + recommendation : "direct-entry"}
@@ -268,6 +276,7 @@ export default async function LessonPage({ params }: { params: Promise<{ topic: 
           </section>
         );
       })}
+      {practice}
       {deliveryState === "ready_for_practice" &&
         approvedPilot
           .filter((item: { mode: string }) => item.mode !== "worked_example")
@@ -279,6 +288,7 @@ export default async function LessonPage({ params }: { params: Promise<{ topic: 
             }) => (
               <PrecalculusMasteryAdvantagePilot
                 key={item.mode}
+                knowledgeState={selectedState}
                 mode={item.mode}
                 seed={item.mode === "guided_practice" ? 0 : 2}
                 stableActivityId={item.stableActivityId}

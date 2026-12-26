@@ -45,6 +45,9 @@ vi.mock("@/lib/convex/server", async () => {
   const evidence = await import("@/convex/selectedLearningEvidence");
   const invoke = (fn: unknown, args: unknown) => (fn as any)._handler(state.ctx, args);
   const queries: Record<string, (args: any) => Promise<any>> = {
+    dashboard: async () => ({ independentMisses: [], earlierCheckRows: [] }),
+    selectedState: (args) => invoke(teacher.getPrecalculusPilotKnowledgeState, args),
+    physicalState: (args) => invoke(teacher.getPrecalculusPhysicalContextKnowledgeState, args),
     lesson: (args) => invoke(course.getLesson, args),
     worked: () => activities.getApprovedTopic11WorkedSourceHandler(state.ctx),
     delivery: (args) => activities.getTopic11LearnerDeliveryStateHandler(state.ctx, args),
@@ -81,7 +84,12 @@ vi.mock("@/lib/convex/server", async () => {
         createTopic11DailySubmission: "acknowledge",
         createServerOwnedSubmission: "create",
       },
-      learningEvidence: { submitTopic11TeacherSubmission: "teacher" },
+      student: { getDashboardData: "dashboard" },
+      learningEvidence: {
+        getPrecalculusPilotKnowledgeState: "selectedState",
+        getPrecalculusPhysicalContextKnowledgeState: "physicalState",
+        submitTopic11TeacherSubmission: "teacher",
+      },
       selectedLearningEvidence: { submitRouted: "evidence" },
     },
     fetchInternalQuery: (ref: string, args: unknown) => queries[ref]!(args),
@@ -395,9 +403,10 @@ it("connects the actual Worked, teacher confirmation, Guided, and Independent se
   expect(rows.srs_cards).toHaveLength(0);
   expect(rows.srs_review_log).toHaveLength(0);
   vi.mocked(Date.now).mockReturnValue(20);
-  fireEvent.click(screen.getByRole("button", { name: "Mark worked example reviewed" }));
+  const selected = within(screen.getByTestId("precalc-topic-1-1-daily"));
+  fireEvent.click(selected.getByRole("button", { name: "Mark worked example reviewed" }));
   await waitFor(() => expect(rows.activity_submissions).toHaveLength(2));
-  await waitFor(() => expect(screen.getByRole("button", { name: /reviewed/i })).toBeDisabled());
+  await waitFor(() => expect(selected.getByRole("button", { name: /reviewed/i })).toBeDisabled());
   const acknowledgement = rows.activity_submissions.find((row) => row.stableActivityId === SOURCE)!;
   expect(acknowledgement).toMatchObject({ activityId: "physical", stableActivityId: SOURCE });
   expect(rows.learning_evidence).toHaveLength(0);
@@ -424,10 +433,10 @@ it("connects the actual Worked, teacher confirmation, Guided, and Independent se
   expect(rows.srs_cards).toHaveLength(0);
   cleanup();
   render(await lesson());
-  expect(
-    screen.queryByRole("button", { name: "Mark worked example reviewed" }),
-  ).not.toBeInTheDocument();
+  expect(screen.queryByTestId("precalc-topic-1-1-daily")).not.toBeInTheDocument();
   expect(screen.queryByText("Your work and explanation")).not.toBeInTheDocument();
+  expect(document.getElementById(NODE + "-independent_practice")).toBeInTheDocument();
+  expect(screen.getByTestId("precalc-physical-context-worked")).toBeInTheDocument();
   const savedGuided = within(
     screen.getByRole("heading", { name: "Saved guided attempt" }).closest("section")!,
   );

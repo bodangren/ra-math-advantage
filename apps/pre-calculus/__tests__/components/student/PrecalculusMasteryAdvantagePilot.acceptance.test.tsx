@@ -21,29 +21,32 @@ vi.mock("@/lib/auth/server", () => ({
 
 vi.mock("@/lib/convex/server", () => ({
   fetchInternalQuery: (ref: unknown, args: unknown) =>
-    ref === "activities:getSavedTopic11Practice"
-      ? Promise.resolve({ guidedPractice: null, independentPractice: null })
-      : ref === "student:getDashboardData"
-        ? Promise.resolve({ assignments: [], dueReviews: [] })
-        : ref === dashboardMocks.approvedTopic11PilotQuery
-          ? // Hypothetical approved query result. Current draft publication is tested separately.
-            Promise.resolve(
-              projection.activities.filter(
-                (row) =>
-                  row.nodeId ===
-                  "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs",
-              ),
-            )
-          : ref === dashboardMocks.approvedTopic11WorkedQuery
-            ? Promise.resolve({
-                stableActivityId:
-                  "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs.worked_example",
-                props: {},
-              })
-            : ref === dashboardMocks.topic11DeliveryStateQuery
-              ? Promise.resolve("ready_for_practice")
-              : dashboardMocks.fetchInternalQuery(ref, args),
+    ref === "lesson"
+      ? Promise.resolve({ title: "Change in Tandem", phases: [] })
+      : ref === "activities:getSavedTopic11Practice"
+        ? Promise.resolve({ guidedPractice: null, independentPractice: null })
+        : ref === "student:getDashboardData"
+          ? Promise.resolve({ assignments: [], dueReviews: [] })
+          : ref === dashboardMocks.approvedTopic11PilotQuery
+            ? // Hypothetical approved query result. Current draft publication is tested separately.
+              Promise.resolve(
+                projection.activities.filter(
+                  (row) =>
+                    row.nodeId ===
+                    "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs",
+                ),
+              )
+            : ref === dashboardMocks.approvedTopic11WorkedQuery
+              ? Promise.resolve({
+                  stableActivityId:
+                    "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs.worked_example",
+                  props: {},
+                })
+              : ref === dashboardMocks.topic11DeliveryStateQuery
+                ? Promise.resolve("ready_for_practice")
+                : dashboardMocks.fetchInternalQuery(ref, args),
   internal: {
+    course: { getLesson: "lesson" },
     activities: {
       getSavedTopic11Practice: "activities:getSavedTopic11Practice",
       getApprovedPrecalculusPilot: dashboardMocks.approvedTopic11PilotQuery,
@@ -93,7 +96,6 @@ type PilotComponent = React.ComponentType<{
   seed?: number;
   savedResult?: import("@/components/student/PrecalculusMasteryAdvantagePilot").SavedPrecalculusPractice;
 }>;
-type DashboardComponent = () => Promise<React.ReactElement>;
 
 function jsonResponse(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -128,16 +130,6 @@ async function loadPilot(): Promise<PilotComponent> {
         `apps/pre-calculus/components/student/PrecalculusMasteryAdvantagePilot.tsx.${detail}`,
     );
   }
-}
-
-async function loadDashboard(): Promise<DashboardComponent> {
-  const importedModule = await vi.importActual<Record<string, unknown>>(
-    "@/app/student/dashboard/page",
-  );
-  if (typeof importedModule.default !== "function") {
-    throw new Error("AP Precalculus student dashboard must export its component as default.");
-  }
-  return importedModule.default as DashboardComponent;
 }
 
 function completeTopicOnePointOne() {
@@ -844,13 +836,15 @@ describe("PrecalculusMasteryAdvantagePilot acceptance", () => {
     expect(inputs.slice(3).every((input) => !input.hasAttribute("aria-describedby"))).toBe(true);
   });
 
-  it("renders the interactive pilot through the student dashboard", async () => {
+  it("renders the interactive pilot in Topic 1.1", async () => {
     vi.spyOn(Date, "now").mockReturnValue(DASHBOARD_NOW);
-    const StudentDashboard = await loadDashboard();
-
-    render(await StudentDashboard());
-
-    expect(dashboardMocks.requireStudentSessionClaims).toHaveBeenCalledWith("/student/dashboard");
+    const Lesson = (await import("@/app/student/lessons/[topic]/page")).default;
+    render(await Lesson({ params: Promise.resolve({ topic: "1.1" }) }));
+    expect(dashboardMocks.requireStudentSessionClaims).toHaveBeenCalledWith("/student/lessons/1.1");
+    for (const mode of ["guided_practice", "independent_practice"])
+      expect(
+        document.querySelectorAll('[id="' + PRECALCULUS_PILOT_NODE_ID + "-" + mode + '"]'),
+      ).toHaveLength(1);
     expect(dashboardMocks.fetchInternalQuery).toHaveBeenCalledWith(
       dashboardMocks.pilotKnowledgeStateQuery,
       {

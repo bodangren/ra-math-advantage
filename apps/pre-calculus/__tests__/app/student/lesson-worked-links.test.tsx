@@ -1,7 +1,7 @@
 import { render, within } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import LessonPage from "@/app/student/lessons/[topic]/page";
-import StudentDashboard from "@/app/student/dashboard/page";
+
 import {
   PRECALCULUS_LEARNING_EVIDENCE_PILOT_NODE_IDS,
   PRECALCULUS_PILOT_NODE_ID,
@@ -13,21 +13,30 @@ const lesson = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/auth/server", () => ({
   requireStudentSessionClaims: async () => ({ sub: "student" }),
 }));
-vi.mock("@/lib/convex/server", () => ({
-  internal: {
-    course: { getLesson: "lesson" },
-    student: { getDashboardData: "dashboard" },
-    activities: { getApprovedPrecalculusPilot: "pilot", getSavedTopic11Practice: "saved" },
-    learningEvidence: {},
-  },
-  fetchInternalQuery: async (ref: string) => {
-    if (ref === "lesson") return lesson();
-    if (ref === "dashboard") return { assignments: [], dueReviews: [] };
-    if (ref === "pilot") return [];
-    if (ref === "saved") return { guidedPractice: null, independentPractice: null };
-    return null;
-  },
-}));
+vi.mock("@/lib/convex/server", async () => {
+  const learningEvidence = await import("@/convex/learningEvidence");
+  const { topic11Db } = await import("../../convex/topic11Db");
+  const { ctx } = topic11Db();
+  return {
+    internal: {
+      course: { getLesson: "lesson" },
+      student: { getDashboardData: "dashboard" },
+      activities: { getApprovedPrecalculusPilot: "pilot", getSavedTopic11Practice: "saved" },
+      learningEvidence,
+    },
+    fetchInternalQuery: async (
+      ref: string | { _handler: (context: unknown, args: unknown) => Promise<unknown> } | undefined,
+      args: unknown,
+    ) => {
+      if (ref === "lesson") return lesson();
+      if (ref === "dashboard") return { assignments: [], dueReviews: [] };
+      if (ref === "pilot") return [];
+      if (ref === "saved") return { guidedPractice: null, independentPractice: null };
+      if (ref && typeof ref !== "string") return ref._handler(ctx, args);
+      return null;
+    },
+  };
+});
 const worked = {
   _id: "worked",
   title: "Worked Example",
@@ -41,8 +50,7 @@ async function open(topic: string, phases = [worked]) {
   return render(await LessonPage({ params: Promise.resolve({ topic }) }));
 }
 
-it("links each optional example to the matching dashboard review and back to the lesson", async () => {
-  const dashboard = render(await StudentDashboard());
+it("links each optional example to the matching lesson activity and back to the lesson", async () => {
   const ids = PRECALCULUS_LEARNING_EVIDENCE_PILOT_NODE_IDS.filter(
     (id) => id !== PRECALCULUS_PILOT_NODE_ID,
   );
@@ -64,11 +72,15 @@ it("links each optional example to the matching dashboard review and back to the
       const name = graph.nodes.find((n) => n.id === id)!.title;
       const link = within(nav).getByRole("link", { name });
       const target = id + ".worked_example";
-      expect(link).toHaveAttribute("href", "/student/dashboard#" + target);
+      expect(link).toHaveAttribute("href", "/student/lessons/" + topic + "#" + target);
       expect(link).toHaveAttribute("target", "_blank");
       expect(link).toHaveAttribute("rel", "noopener");
-      const anchors = dashboard.container.querySelectorAll<HTMLElement>('[id="' + target + '"]');
+      const anchors = view.container.querySelectorAll<HTMLElement>('[id="' + target + '"]');
       expect(anchors).toHaveLength(1);
+      for (const mode of ["guided_practice", "independent_practice"]) {
+        const practice = view.container.querySelectorAll('[id="' + id + "-" + mode + '"]');
+        expect(practice, id).toHaveLength(1);
+      }
       const anchor = anchors[0]!;
       expect(anchor).toHaveAttribute("tabindex", "-1");
       const example = projection.activities.find((a) => a.stableActivityId === target)!;
@@ -78,9 +90,11 @@ it("links each optional example to the matching dashboard review and back to the
         within(anchor).getByRole("link", { name: "Return to Topic " + topic }),
       ).toHaveAttribute("href", "/student/lessons/" + topic + "#worked-examples");
     }
+    expect(view.container.querySelectorAll('[id$=".worked_example"]')).toHaveLength(
+      expected.length,
+    );
     view.unmount();
   }
-  expect(dashboard.container.querySelectorAll('[id$=".worked_example"]')).toHaveLength(17);
 });
 it.each([
   ["1.7", [worked]],
@@ -89,5 +103,9 @@ it.each([
   ["1.2", [worked, { ...worked, _id: "duplicate" }]],
 ] as const)("omits unrelated or ambiguous examples in %s", async (topic, phases) => {
   const view = await open(topic, [...phases]);
-  expect(view.container.querySelector('a[href^="/student/dashboard#"]')).toBeNull();
+  expect(view.container.querySelector("#worked-examples")).toBeNull();
+  for (const link of within(view.container).queryAllByRole("link", {
+    name: "Return to Topic " + topic,
+  }))
+    expect(link).toHaveAttribute("href", "/student/lessons/" + topic + "#lesson-phases");
 });

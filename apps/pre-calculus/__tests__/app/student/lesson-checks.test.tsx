@@ -10,6 +10,9 @@ vi.mock("next/navigation", () => ({
     throw Error("No lesson");
   },
 }));
+vi.mock("@/components/student/TopicPractice", () => ({
+  loadTopicPractice: async () => ({ practice: null }),
+}));
 vi.mock("@/lib/auth/server", () => ({
   requireStudentSessionClaims: async () => ({ sub: "student" }),
 }));

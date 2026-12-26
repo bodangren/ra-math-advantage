@@ -1,5 +1,5 @@
 import projection from "@/curriculum/skill-graph/projection/practice-v1-activity-map.json";
-import type { ComponentType, ReactElement } from "react";
+import type { ComponentType } from "react";
 
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -17,34 +17,62 @@ vi.mock("@/lib/auth/server", () => ({
 
 vi.mock("@/lib/convex/server", () => ({
   fetchInternalQuery: (ref: unknown, args: unknown) =>
-    ref === "activities:getSavedTopic11Practice"
-      ? Promise.resolve({ guidedPractice: null, independentPractice: null })
-      : ref === "student:getDashboardData"
-        ? Promise.resolve({ assignments: [], dueReviews: [] })
-        : ref === "activities:getApprovedPrecalculusPilot"
-          ? // Hypothetical approved query result. Current draft publication is tested separately.
-            Promise.resolve(
-              projection.activities.filter(
-                (row) =>
-                  row.nodeId ===
-                    "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs" &&
-                  row.mode !== "worked_example",
-              ),
-            )
-          : ref === "activities:getApprovedTopic11WorkedSource"
-            ? Promise.resolve({
-                ...projection.activities.find(
-                  (row) =>
-                    row.nodeId ===
-                      "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs" &&
-                    row.mode === "worked_example",
-                ),
-                stableActivityId: "projected-worked-source",
-              })
-            : ref === "activities:getTopic11LearnerDeliveryState"
-              ? Promise.resolve(dashboardMocks.deliveryState)
-              : dashboardMocks.fetchInternalQuery(ref, args),
+    ref === "physicalState"
+      ? Promise.resolve(undefined)
+      : ref === "lesson"
+        ? Promise.resolve({
+            title: "Change in Tandem",
+            phases: [
+              {
+                _id: "worked",
+                phaseNumber: 4,
+                phaseType: "worked_example",
+                title: "Worked example",
+                responses: [],
+                sections: [
+                  {
+                    _id: "worked-activity",
+                    sectionType: "activity",
+                    content: {
+                      activityId: "worked-source",
+                      componentKey: "precalculus-topic-1-1-daily-curriculum",
+                    },
+                  },
+                ],
+              },
+            ],
+          })
+        : ref === "activities:getSavedTopic11Practice"
+          ? Promise.resolve({ guidedPractice: null, independentPractice: null })
+          : ref === "student:getDashboardData"
+            ? Promise.resolve({ assignments: [], dueReviews: [] })
+            : ref === "activities:getApprovedPrecalculusPilot"
+              ? // Hypothetical approved query result. Current draft publication is tested separately.
+                Promise.resolve(
+                  projection.activities.filter(
+                    (row) =>
+                      row.nodeId ===
+                        "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs" &&
+                      row.mode !== "worked_example",
+                  ),
+                )
+              : ref === "activities:getApprovedTopic11WorkedSource"
+                ? Promise.resolve({
+                    ...projection.activities.find(
+                      (row) =>
+                        row.nodeId ===
+                          "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs" &&
+                        row.mode === "worked_example",
+                    ),
+                    activityId: "worked-source",
+                    componentKey: "precalculus-topic-1-1-daily-curriculum",
+                    stableActivityId: "projected-worked-source",
+                  })
+                : ref === "activities:getTopic11LearnerDeliveryState"
+                  ? Promise.resolve(dashboardMocks.deliveryState)
+                  : dashboardMocks.fetchInternalQuery(ref, args),
   internal: {
+    course: { getLesson: "lesson" },
     activities: {
       getSavedTopic11Practice: "activities:getSavedTopic11Practice",
       getApprovedPrecalculusPilot: "activities:getApprovedPrecalculusPilot",
@@ -53,6 +81,7 @@ vi.mock("@/lib/convex/server", () => ({
     },
     student: { getDashboardData: "student:getDashboardData" },
     learningEvidence: {
+      getPrecalculusPhysicalContextKnowledgeState: "physicalState",
       getPrecalculusPilotKnowledgeState: "learningEvidence:getPrecalculusPilotKnowledgeState",
     },
   },
@@ -68,6 +97,11 @@ vi.mock("@/components/student/PrecalculusTopic11DailyCurriculumPilot", () => ({
 vi.mock("@/components/student/PrecalculusMasteryAdvantagePilot", () => ({
   PrecalculusMasteryAdvantagePilot: () => <div data-testid="precalc-mastery-advantage" />,
 }));
+
+async function openTopic11() {
+  const Page = (await import("@/app/student/lessons/[topic]/page")).default;
+  render(await Page({ params: Promise.resolve({ topic: "1.1" }) }));
+}
 
 async function loadDailyProducer(): Promise<
   ComponentType<{ stableActivityId: string; activityProps: typeof worked.props }>
@@ -168,7 +202,7 @@ describe("AP Precalculus Topic 1.1 daily curriculum producer", () => {
     expect(body).not.toHaveProperty("score");
   });
 
-  it("renders the daily producer before Mastery Advantage on the student dashboard", async () => {
+  it("renders the daily producer before Mastery Advantage in Topic 1.1", async () => {
     dashboardMocks.requireStudentSessionClaims.mockResolvedValue({
       sub: "profiles:authenticated-precalc-student",
       role: "student",
@@ -179,12 +213,7 @@ describe("AP Precalculus Topic 1.1 daily curriculum producer", () => {
       status: "not_started",
       readiness: "ready",
     });
-    const { default: StudentDashboard } = await vi.importActual<Record<string, unknown>>(
-      "@/app/student/dashboard/page",
-    );
-    const dashboard = await (StudentDashboard as () => Promise<ReactElement>)();
-
-    render(dashboard);
+    await openTopic11();
     const daily = screen.getByTestId("precalc-topic-1-1-daily");
     expect(dashboardMocks.workedProps).toMatchObject({
       stableActivityId: "projected-worked-source",
@@ -205,17 +234,13 @@ describe("AP Precalculus Topic 1.1 daily curriculum producer", () => {
       status: "not_started",
       readiness: "ready",
     });
-    const { default: StudentDashboard } = await vi.importActual<Record<string, unknown>>(
-      "@/app/student/dashboard/page",
-    );
-    const dashboard = await (StudentDashboard as () => Promise<ReactElement>)();
-
-    render(dashboard);
+    await openTopic11();
     expect(screen.queryByTestId("precalc-topic-1-1-daily")).not.toBeInTheDocument();
     expect(screen.getAllByTestId("precalc-mastery-advantage")).toHaveLength(2);
+    expect(screen.getByTestId("precalc-physical-context-worked")).toBeInTheDocument();
   });
 
-  it("shows the pending teacher message on the dashboard without selected activities", async () => {
+  it("shows the pending teacher message in the lesson without selected activities", async () => {
     dashboardMocks.deliveryState = "awaiting_teacher_confirmation";
     dashboardMocks.requireStudentSessionClaims.mockResolvedValue({
       sub: "profiles:authenticated-precalc-student",
@@ -227,11 +252,7 @@ describe("AP Precalculus Topic 1.1 daily curriculum producer", () => {
       status: "not_started",
       readiness: "ready",
     });
-    const { default: StudentDashboard } = await vi.importActual<Record<string, unknown>>(
-      "@/app/student/dashboard/page",
-    );
-
-    render(await (StudentDashboard as () => Promise<ReactElement>)());
+    await openTopic11();
     expect(screen.getByText(/wait for your teacher/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Check lesson status" })).toHaveAttribute(
       "href",

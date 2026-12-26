@@ -183,6 +183,9 @@ const pageDelivery = vi.hoisted(() => ({
   worked: null as any,
   pilot: [] as any[],
 }));
+vi.mock("@/components/student/TopicPractice", () => ({
+  loadTopicPractice: async () => ({ practice: null }),
+}));
 vi.mock("@/lib/auth/server", () => ({
   requireStudentSessionClaims: vi.fn().mockResolvedValue({ sub: "s", role: "student" }),
 }));

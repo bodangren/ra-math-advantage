@@ -20,7 +20,7 @@ export function WorkedExampleLinks({ topic }: { topic: string }) {
           <li key={id}>
             <Link
               className="underline"
-              href={`/student/dashboard#${id}.worked_example`}
+              href={`/student/lessons/${topic}#${id}.worked_example`}
               target="_blank"
               rel="noopener"
               prefetch={false}
@@ -34,11 +34,13 @@ export function WorkedExampleLinks({ topic }: { topic: string }) {
   );
 }
 
-export function DashboardExample({
+export function LessonExample({
   activityId,
+  hasExampleIndex,
   children,
 }: {
   activityId: string;
+  hasExampleIndex: boolean;
   children: ReactNode;
 }) {
   const topic = activityId.split(".").slice(3, 5).join(".");
@@ -47,7 +49,7 @@ export function DashboardExample({
       {children}
       <Link
         className="inline-block mt-2 underline"
-        href={`/student/lessons/${topic}#worked-examples`}
+        href={`/student/lessons/${topic}#${hasExampleIndex ? "worked-examples" : "lesson-phases"}`}
         prefetch={false}
       >
         Return to Topic {topic}
