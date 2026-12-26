@@ -304,3 +304,35 @@ The first full-table read failed. The comparison used smaller pages for all five
 This rehearsal verified a repeat publication and a restore of the same course version.
 It did not verify an upgrade from the current school deployment.
 Repeat the update and restore with an approved copy of that deployment before release.
+
+## Unit practice tests on 26 December 2026
+
+Commit `bdeac0ea1` covers the local checks for BMS-8 and BMS-23.
+The previous bank had three questions in each unit. Units 5 to 8 covered different subjects.
+The draft bank has two questions for each of the first seven lessons in every unit.
+Project work, unit assessments and the capstone keep their existing requirements.
+
+The practice pages use the same published titles and lesson links as the student dashboard.
+The test draws one question per selected lesson before it adds more questions when the count permits.
+It identifies the selected answer and the correct answer. The result links to each missed lesson.
+The app saves the result and the study session together. It reports an unconfirmed save.
+The study result gives no grade, completion credit or skill evidence.
+
+The isolated checkout passed 158 tests in 17 suites.
+The checks covered 56 lesson links, 112 distinct prompts and four distinct options per question.
+No prompt matched a published activity prompt exactly. Teachers must still check the content.
+Formatting, lint, type checks, builds and Measure Doctor passed.
+The first local lesson seed failed. A repeat after the build succeeded.
+
+Both Chrome tests passed on the built Worker with a disposable local database.
+At 390 pixels, the student opened Unit 5, selected Lesson 5.3 and answered one question incorrectly.
+The page showed both choices without horizontal overflow. The review link opened the depreciation lesson.
+After a reload, the history showed zero correct answers out of one.
+The database held one matching session and one test result for that student.
+The test also covered workbook submission and a manual teacher grade.
+
+Keep `BM2_PRACTICE_TESTS` unset until the teacher approves the draft questions.
+For an isolated rehearsal, set it to `enabled` on the local Worker.
+Run the student and teacher browser test with `BM2_E2E_PRACTICE_TESTS=1`.
+This switch does not enable skill reviews. BMP-19 covers graded activity text separately.
+No school deployment or live grading ran in this check.

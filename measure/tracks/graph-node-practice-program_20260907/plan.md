@@ -829,6 +829,8 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
   - [x] Commit `23bf6c3c6`. Check reading saves, phase retry and teacher preview locally. See BMS-7, BMS-16 and BMP-29. Verify the peer critique and preview on the built app before acceptance.
   - [x] Commit `0691431ca`. Check BMT-15 and BMT-16. Verify grade actions, saved attempt confirmation, corrections and the live defense link.
   - [x] Commit `2923bb693`. Check BMT-31. Verify 225 unit cells, 2,175 workbook attempts and 1,400 paired skill results for 25 synthetic students.
+  - [x] Commit `bdeac0ea1`. Check BMS-8 and BMS-23 locally. Verify lesson selection, feedback, review links and saved study results for [unit practice tests](./bm2-classroom.md#unit-practice-tests-on-26-december-2026).
+  - [ ] Obtain teacher approval for the 112 ungraded questions before publication. Keep the graded checks in BMP-19 and the skill reviews separate.
 - [~] Task BM-G. Commit `f2d5386f5` checks 27 synthetic cases. Compare live grades with teacher decisions after secure setup and spending approval.
   - [x] Commits `4f701b2e1` and `c9f071302`. Verify the teacher score comparison, usage report, stop conditions, corrections and retry delay with simulated responses.
 - [~] Task BM-H. A local update and rollback preserved prior work. Complete the release, curriculum approval and classroom checks.
