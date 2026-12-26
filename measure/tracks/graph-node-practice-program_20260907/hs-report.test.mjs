@@ -1826,6 +1826,9 @@ test("locate each IM1 and IM2 recovery step in the shared graph or identify a lo
         assert.equal(specific.source, first.replace(/^IM(\d)\./, "Integrated Math $1, Lesson "));
         const from = first.split(".")[0];
         targeted[from] = (targeted[from] ?? 0) + 1;
+      } else if (course === 2 && slug === "module-3-lesson-6") {
+        assert.equal(specific.source, "Integrated Math 2, Lesson 3.1, Problem 28");
+        assert.ok(earlier.has("IM2.3.1"));
       } else assert.equal(specific.source, course === 1 ? undefined : "This lesson");
       earlier.add(`IM${course}.${unit}.${lesson}`);
     }
@@ -2009,7 +2012,7 @@ test("match every Independent assignment and skill placement in both directions"
   assert.equal(completing["Direct skill rows"], "710");
   assert.ok(rows(completing["Other skill rows"]).includes("706"));
   assert.ok(rows(completing["Skill links by scope"]).includes("706 supported_step"));
-  assert.equal(count, 1228);
+  assert.equal(count, 1229);
   assert.equal(skills[914]["First lesson"],"IM3.9.4");
   assert.match(skills[914]["All lessons and evidence status"],/3\.4 cross_topic_evidence .*3\.5 direct/);
   assert.match(skills[864]["All lessons and evidence status"],/3\.5 partial_operation/);
@@ -3781,7 +3784,7 @@ test("check all shared skills in three stages without credit for a narrower plac
     }
     assert.ok((await page.innerText("#next")).includes(row["Diagnostic check"]), id);
   }
-  assert.equal(placements, 231);
+  assert.equal(placements, 232);
   assert.equal(prompts.size, 309);
   await page.selectOption("#target", "780");
   assert.equal(await page.locator('#next a[href="#prerequisites-780"]').count(), 1);
@@ -7743,4 +7746,40 @@ test("summarize matched Common Core decisions by strand without filling gaps", a
   await page.fill("#scores",scores[0]);
   await page.click("#calc");
   assert.equal(await group.innerText(),"");
+});
+
+test("match IM2 tasks to their teaching lessons and keep component links out of direct credit", () => {
+  const data = JSON.parse(
+    readFileSync(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url), "utf8")
+      .split('<script id="data" type="application/json">')[1]
+      .split("</script>")[0],
+  );
+  const skills = (row) => data.skills[row - 1];
+  const lesson = (name) => data.lessons.find((r) => r.Lesson === name);
+  const standard = (code) => data.standards.find((r) => r["Common Core"] === code);
+  for (const [row, first] of [[637, "8.1"], [638, "8.1"], [726, "13.2"], [728, "13.1"]]) {
+    assert.equal(skills(row)["First lesson"], "IM2." + first);
+    assert.ok(lesson("IM2." + first)["Skill rows"].split(" | ").includes(String(row)));
+  }
+  for (const row of [637, 638]) {
+    assert.match(skills(row)["All lessons and evidence status"], /IM2.8.1 no_school_objective.*IM2.8.2 no_school_objective/);
+  }
+  for (const [row, code] of [[678, "N-RN.A.2"], [725, "F-TF.C.8"], [726, "F-TF.C.8"]]) {
+    assert.equal(skills(row)["Direct Common Core"], "");
+    assert.equal(skills(row)["Component Common Core"], "A-SSE.A.2");
+    assert.equal(skills(row)["IM2 MAP area candidate"], "Algebra and number / A-SSE.A.2 / in sequence / component");
+    assert.ok(!standard(code)["All component skill rows"].split(" | ").includes(String(row)));
+    assert.ok(standard("A-SSE.A.2")["IM2 component rows"].split(" | ").includes(String(row)));
+  }
+  assert.equal(skills(725)["IM3 MAP area candidate"], "Algebra and number / A-SSE.A.2 / in sequence / component");
+  assert.equal(standard("F-TF.C.8")["IM3 component rows"], "");
+  assert.equal(skills(728)["Direct Common Core"], "F-TF.C.8");
+  for (const [row, field, codes] of [
+    [572, "component", ["8.G.B.6", "8.G.B.8"]],
+    [602, "direct", ["7.G.B.6", "G-MG.A.1"]],
+  ]) {
+    for (const code of codes) {
+      assert.ok(standard(code)["IM2 " + field + " rows"].split(" | ").includes(String(row)));
+    }
+  }
 });
