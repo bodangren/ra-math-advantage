@@ -126,6 +126,7 @@
   }
 
   /* ── Course card — animated left accent on hover ── */
+  .card-surface,
   .card-workbook {
     background: oklch(var(--card));
     border: 1px solid oklch(var(--border));

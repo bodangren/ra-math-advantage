@@ -65,7 +65,15 @@ it("lists only the scheduled quizzes and tests and keeps the items off the list"
   expect(screen.getAllByRole("heading", { level: 2, name: /^Block / })).toHaveLength(17);
   expect(screen.getAllByRole("heading", { name: /Quiz/ })).toHaveLength(4);
   expect(screen.getAllByRole("link", { name: /Retake for/ })).toHaveLength(17);
-  expect(document.body.textContent).toContain("85%");
+  expect(screen.getByText(/Review each draft before use/)).toBeVisible();
+  const guidance = screen.getByText("Timing and scoring").closest("details")!;
+  expect(guidance.open).toBe(false);
+  expect(guidance).toHaveTextContent("85%");
+  expect(guidance).toHaveTextContent("Record the two scores separately");
+  expect(guidance).toHaveTextContent("Check individual skills before you report mastery");
+  const first = screen.getByRole("heading", { name: /^Block 1 ·/ }).closest("section")!;
+  expect(first.closest("details")).toBeNull();
+  expect(first.querySelectorAll("a")).toHaveLength(2);
   for (const pair of Object.values(items)) {
     for (const item of Object.values(pair)) {
       expect(document.body.textContent).not.toContain(item.prompt);

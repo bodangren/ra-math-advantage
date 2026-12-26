@@ -133,12 +133,17 @@ it("lists every check separately from tests without embedding teacher answers", 
     ["Statistical inference", "S-IC.", 6],
     ["Descriptive statistics", "S-ID.", 1],
   ] as const) {
-    const section = screen.getByRole("heading", { name }).closest("section")!;
+    const section = screen.getByText(name).closest("details")!;
+    expect(section.open).toBe(false);
+    if (prefix === "S-IC.") expect(section).toHaveTextContent("MAP Growth");
+    section.open = true;
     const labels = Array.from(section.querySelectorAll("strong")).map((a) => a.textContent);
     expect(labels).toHaveLength(count);
     expect(labels.every((code) => code?.startsWith(prefix))).toBe(true);
   }
-  const links = screen.getAllByRole("link").map((a) => a.getAttribute("href"));
+  const links = Array.from(document.querySelectorAll("#standards li a"), (a) =>
+    a.getAttribute("href"),
+  );
   for (const [code, item] of Object.entries(checks())) {
     expect(links).toContain("/teacher/assessments?standard=" + code);
     expect(document.body.textContent).toContain(item.title);
@@ -156,6 +161,7 @@ it("shows the selected problem only and keeps the supporting step on its teacher
         const text = article.textContent!;
         expect(text).toContain(standard);
         expect(text).toContain(item[form].prompt);
+        expect(text).not.toContain("Skill row");
         checkTeacherDecision(text, form === "confirmation" && view === "key");
         for (const stage of stages)
           if (stage !== form) expect(text).not.toContain(item[stage].prompt);
@@ -300,6 +306,7 @@ it("protects each skill key and keeps the missed step out of all student copies"
         const { container, unmount } = render(await page({ standard, form, view }));
         const text = container.querySelector("article")!.textContent!;
         expect(text).toContain(item[form].prompt);
+        expect(text).not.toContain("Skill row");
         checkTeacherDecision(text, form === "confirmation" && view === "key");
         for (const other of stages)
           if (other !== form) expect(text).not.toContain(item[other].prompt);
@@ -308,7 +315,7 @@ it("protects each skill key and keeps the missed step out of all student copies"
           item.check,
           item.help,
           item.criteria,
-          "Skill row " + item.row,
+          item.lesson,
         ]) {
           expect(text.includes(part), standard + " " + form).toBe(view === "key");
         }
@@ -368,8 +375,13 @@ it("offers a teacher check for each hold and withdrawal without giving students 
     const task = tasks[key];
     expect(link).toHaveTextContent(task.title);
     expect(index.container.textContent).not.toContain(task.entry.prompt);
+    const group = link.closest("details")!;
+    expect(group.open).toBe(false);
+    expect(group.querySelector("summary")).toHaveTextContent("Module " + key.split(".")[0]);
     expect(link.closest("li")).toHaveTextContent(
-      Object.hasOwn(credit.withdrawn, key) ? "Withdrawn" : "On hold",
+      Object.hasOwn(credit.withdrawn, key)
+        ? "Original skill link withdrawn"
+        : "Original skill link on hold",
     );
     for (const q of [task.entry, task.confirmation, ...(task.return ? [task.return] : [])]) {
       expect(prompts.has(q.prompt), key).toBe(false);
@@ -393,6 +405,12 @@ it("offers a teacher check for each hold and withdrawal without giving students 
         const article = container.querySelector("article")!;
         const text = article.textContent!;
         expect(text).toContain(item[form].prompt);
+        expect(text).not.toContain("Skill row");
+        expect(article.querySelector("p.print\\:hidden")).toHaveTextContent(
+          Object.hasOwn(credit.withdrawn, standard)
+            ? "Original skill link withdrawn"
+            : "Original skill link on hold",
+        );
         checkTeacherDecision(text, form === "confirmation" && view === "key", true);
         for (const stage of stages)
           if (stage !== form) expect(text).not.toContain(item[stage].prompt);

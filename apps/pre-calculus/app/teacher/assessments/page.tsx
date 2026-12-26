@@ -116,7 +116,7 @@ export default async function AssessmentForms({
     if (skill !== undefined && standard !== undefined) notFound();
     const row =
       skill === undefined ? standard : checks.find(([id]) => id === skill)?.[1].row.toString();
-    return renderStandardCheck({ ...params, standard: row }, "AP Precalculus · Skill row", byRow);
+    return renderStandardCheck({ ...params, standard: row }, "AP Precalculus", byRow);
   }
   const schedule = renderAssessmentForms(
     params,
@@ -141,27 +141,40 @@ export default async function AssessmentForms({
         <h2 id="written-checks" className="font-display text-3xl">
           Written skill checks
         </h2>
-        <p>
-          Use Direct entry before instruction. If a student misses a step, review it with the
-          teacher key. Give Return after help. Record the help you gave.
-        </p>
-        <p>
-          Give Independent confirmation without hints on a later day. Use a different problem if the
-          student has seen the solution. These checks do not change grades or placement.
-        </p>
-        <ul className="divide-y divide-border">
-          {checks.map(([id, item]) => (
-            <li key={id}>
-              <Link
-                className="block py-3 underline"
-                prefetch={false}
-                href={"/teacher/assessments?standard=" + item.row}
-              >
-                {item.lesson} · {item.title} · Skill row {item.row}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <p>Start with Direct entry. These checks do not change grades or placement.</p>
+        <details>
+          <summary className="cursor-pointer py-2.5 font-semibold underline">
+            When to use each check
+          </summary>
+          <p>
+            Use Direct entry before instruction. If a student misses a step, review it with the
+            teacher key. Give Return after help. Record the help you gave.
+          </p>
+          <p>
+            Give Independent confirmation without hints on a later day. Use a different problem if
+            the student has seen the solution.
+          </p>
+        </details>
+        {[unit1, unit2, unit3, unit4].map(({ unit }) => (
+          <details key={unit} className="card-surface px-4">
+            <summary className="cursor-pointer py-3 font-semibold">Unit {unit}</summary>
+            <ul className="divide-y divide-border">
+              {checks
+                .filter(([, item]) => item.lesson.startsWith("Topic " + unit + "."))
+                .map(([id, item]) => (
+                  <li key={id}>
+                    <Link
+                      className="block py-3 underline"
+                      prefetch={false}
+                      href={"/teacher/assessments?standard=" + item.row}
+                    >
+                      {item.lesson} · {item.title}
+                    </Link>
+                  </li>
+                ))}
+            </ul>
+          </details>
+        ))}
       </section>
     </>
   );

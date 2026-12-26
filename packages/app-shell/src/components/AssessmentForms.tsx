@@ -14,45 +14,58 @@ export function renderAssessmentForms(
 ) {
   if (block === undefined && form === undefined && view === "questions") {
     return (
-      <div className="mx-auto max-w-4xl px-6 py-12 space-y-6">
+      <div className="mx-auto max-w-4xl px-4 py-5 space-y-3">
         <Link href="/teacher/dashboard" className="underline">
           My classes
         </Link>
         <h1 className="font-display text-3xl">Tests and retakes</h1>
-        <p>
-          These drafts need teacher review. Check the content and time limit before use. Each item
-          samples one lesson. Keep the retake and keys private.
-        </p>
-        <p>
-          Give the test in class. Record the two scores separately. Limit the retake grade to 85%.
-          Check individual skills before you report mastery.
-        </p>
-        <p>{timing}</p>
-        {tests.map((day, i) => (
-          <section key={day.label ?? day.number} className="card-surface p-5 space-y-3">
-            <h2 className="text-xl font-display">
-              Block {i + 1} ·{" "}
-              {day.label ?? (
-                <>
-                  {day.assessmentModules.length === 1 ? "Module" : "Modules"}{" "}
-                  {day.assessmentModules.join(" and ")}
-                </>
-              )}
-            </h2>
+        <p>Review each draft before use. Keep retakes and keys private.</p>
+        <details>
+          <summary className="cursor-pointer py-2.5 font-semibold underline">
+            Timing and scoring
+          </summary>
+          <div className="space-y-2 pb-2">
+            <p>Check the questions and the time limit. Each item samples one lesson.</p>
+            <p>{timing}</p>
             <p>
-              {!day.label && <>Day {day.number} · </>}
-              {day.sourceLessons.length} questions · {day.sourceLessons.length * 2} points
+              Give the test in class. Record the two scores separately. Limit the retake grade to
+              85%. Check individual skills before you report mastery.
             </p>
-            <div className="flex flex-wrap gap-5">
-              <Link className="underline" href={root + "?block=" + (i + 1) + "&form=initial"}>
-                {day.label ? "Initial form" : "Initial test"} for Block {i + 1}
-              </Link>
-              <Link className="underline" href={root + "?block=" + (i + 1) + "&form=retake"}>
-                Retake for Block {i + 1}
-              </Link>
-            </div>
-          </section>
-        ))}
+          </div>
+        </details>
+        <div className="grid gap-3 md:grid-cols-2">
+          {tests.map((day, i) => (
+            <section key={day.label ?? day.number} className="card-surface min-w-0 p-4 space-y-1">
+              <h2 className="text-xl font-display">
+                Block {i + 1} ·{" "}
+                {day.label ?? (
+                  <>
+                    {day.assessmentModules.length === 1 ? "Module" : "Modules"}{" "}
+                    {day.assessmentModules.join(" and ")}
+                  </>
+                )}
+              </h2>
+              <p>
+                {!day.label && <>Day {day.number} · </>}
+                {day.sourceLessons.length} questions · {day.sourceLessons.length * 2} points
+              </p>
+              <div className="flex flex-wrap gap-x-5">
+                <Link
+                  className="inline-flex min-h-11 items-center underline"
+                  href={root + "?block=" + (i + 1) + "&form=initial"}
+                >
+                  {day.label ? "Initial form" : "Initial test"} for Block {i + 1}
+                </Link>
+                <Link
+                  className="inline-flex min-h-11 items-center underline"
+                  href={root + "?block=" + (i + 1) + "&form=retake"}
+                >
+                  Retake for Block {i + 1}
+                </Link>
+              </div>
+            </section>
+          ))}
+        </div>
       </div>
     );
   }
@@ -76,15 +89,19 @@ export function renderAssessmentForms(
   const path = root + "?block=" + block + "&form=" + form;
   return (
     <article className="mx-auto max-w-4xl px-5 py-10 space-y-5 print:py-0 print:px-0">
-      <nav className="flex flex-wrap gap-5 underline" aria-label="Assessment copies">
+      <nav className="print:hidden flex flex-wrap gap-5 underline" aria-label="Assessment copies">
         <Link href={root}>All tests</Link>
         <Link href={path + (key ? "" : "&view=key")}>
           {key ? "Open questions" : "Open scoring guide"}
         </Link>
       </nav>
       <p className="print:hidden">
-        Draft for teacher review. Use the browser print command for this copy.{" "}
-        {key ? "Keep this key private." : "Print only after you check the questions."}
+        Review this draft before you print it from your browser.{" "}
+        {key
+          ? "Keep this key private."
+          : form === "retake"
+            ? "Keep the retake private until you give it."
+            : "Give students only this copy."}
       </p>
       <h1 className="text-2xl font-display">
         {course} · {day.label ?? "Block " + block} ·{" "}
@@ -95,8 +112,9 @@ export function renderAssessmentForms(
       </p>
       {key ? (
         <p>
-          Draft for teacher review. Give up to two points per item. Accept equivalent work that
-          meets the criteria. Record both raw scores. Limit the retake grade to 85%.
+          <span className="hidden print:inline">Draft. Review this key before scoring. </span>
+          Give up to two points per item. Accept equivalent work that meets the criteria. Record
+          both raw scores. Limit the retake grade to 85%.
         </p>
       ) : (
         <>
@@ -168,10 +186,14 @@ export function renderCheckpointConfirmation(
     return (
       <section id="checkpoints" className="mx-auto max-w-4xl space-y-3 px-6 py-6">
         <h2 className="font-display text-2xl">Independent checkpoint questions</h2>
-        <p>
-          Check the method on a different problem. After a correction, use it on another day. Choose
-          another question if the student has seen this one.
-        </p>
+        <p>Use a new problem to check the method without help.</p>
+        <details>
+          <summary className="cursor-pointer py-2.5 font-semibold underline">When to check</summary>
+          <p>
+            After a correction, check the method on another day. Choose another question if the
+            student has seen this one.
+          </p>
+        </details>
         <form action={root} method="get" className="flex flex-wrap items-center gap-3">
           <label htmlFor="checkpoint">Checkpoint lesson</label>
           <select id="checkpoint" name="checkpoint" className="rounded border p-2">
@@ -210,7 +232,7 @@ export function renderCheckpointConfirmation(
         </Link>
       </nav>
       <p className="print:hidden">
-        Draft for teacher review.{" "}
+        Review this draft before use.{" "}
         {key
           ? "Keep this key private."
           : "Print this copy for the student. Give the question without help."}

@@ -83,7 +83,15 @@ it("shows exactly two separate draft forms per test day without rendering questi
   expect(screen.getAllByRole("heading", { level: 2, name: /^Block / })).toHaveLength(9);
   expect(screen.getAllByRole("link", { name: /Initial test for Block/ })).toHaveLength(9);
   expect(screen.getAllByRole("link", { name: /Retake for Block/ })).toHaveLength(9);
-  expect(screen.getByText(/85%/)).toBeVisible();
+  expect(screen.getByText(/Review each draft before use/)).toBeVisible();
+  const guidance = screen.getByText("Timing and scoring").closest("details")!;
+  expect(guidance.open).toBe(false);
+  expect(guidance).toHaveTextContent("85%");
+  expect(guidance).toHaveTextContent("Record the two scores separately");
+  expect(guidance).toHaveTextContent("Check individual skills before you report mastery");
+  const first = screen.getByRole("heading", { name: /^Block 1 ·/ }).closest("section")!;
+  expect(first.closest("details")).toBeNull();
+  expect(first.querySelectorAll("a")).toHaveLength(2);
   for (const day of tests)
     expect(
       screen.getByText(
@@ -124,8 +132,12 @@ it("covers all 93 lessons once per form and separates every key from the printed
     for (const form of ["initial", "retake"] as const) {
       for (const view of ["questions", "key"]) {
         const result = render(await page({ block, form, view }));
-        if (view === "key") expect(screen.getByText(/85%/)).toHaveTextContent("Draft");
-        else expect(screen.queryByText(/85%/)).toBeNull();
+        if (view === "key") {
+          const scoring = screen.getByText(/85%/);
+          expect(scoring).toHaveTextContent("Record both raw scores");
+          expect(scoring.querySelector("span")).toHaveTextContent("Draft");
+          expect(scoring.querySelector("span")).toHaveClass("hidden", "print:inline");
+        } else expect(screen.queryByText(/85%/)).toBeNull();
         const list = within(screen.getByRole("list"));
         const rows = list.getAllByRole("listitem");
         expect(rows).toHaveLength(ids.length);
@@ -225,6 +237,11 @@ it("shows each course reference on its own teacher page with the original questi
   const index = render(await page());
   const section = screen.getByRole("heading", { name: "Common Core checks" }).closest("section")!;
   expect(section.textContent).not.toContain("Where a lesson has no exact skill match");
+  expect(section.querySelector("details[open]")).toBeNull();
+  expect(section.querySelector("a")!.closest("details")).not.toBeNull();
+  expect(section).toHaveTextContent("do not change grades or placement");
+  expect(document.querySelector("#checkpoints select")!.closest("details")).toBeNull();
+  expect(document.querySelector("#checkpoints details")).toHaveTextContent("another day");
   const links = new Map(
     Array.from(section.querySelectorAll("a"), (a) => [a.getAttribute("href"), a.textContent]),
   );

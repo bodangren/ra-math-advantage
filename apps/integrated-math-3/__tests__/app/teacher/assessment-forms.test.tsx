@@ -40,7 +40,15 @@ it("rejects invalid forms and module numbers", async () => {
 it("shows the nine module tests without the questions or keys", async () => {
   render(await page());
   expect(screen.getAllByRole("link", { name: /Retake for/ })).toHaveLength(9);
-  expect(document.body.textContent).toContain("85%");
+  expect(screen.getByText(/Review each draft before use/)).toBeVisible();
+  const guidance = screen.getByText("Timing and scoring").closest("details")!;
+  expect(guidance.open).toBe(false);
+  expect(guidance).toHaveTextContent("85%");
+  expect(guidance).toHaveTextContent("Record the two scores separately");
+  expect(guidance).toHaveTextContent("Check individual skills before you report mastery");
+  const first = screen.getByRole("heading", { name: /^Block 1 ·/ }).closest("section")!;
+  expect(first.closest("details")).toBeNull();
+  expect(first.querySelectorAll("a")).toHaveLength(2);
   expect(document.body.textContent).toMatch(/remediation/i);
   for (const pair of Object.values(items)) {
     for (const form of [pair.initial, pair.retake]) {

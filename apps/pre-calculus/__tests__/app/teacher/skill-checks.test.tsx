@@ -82,6 +82,16 @@ it.each([
 it("lists each skill once and keeps the questions out of the schedule", async () => {
   render(await page());
   const list = within(screen.getByRole("region", { name: "Written skill checks" }));
+  expect(document.body).not.toHaveTextContent("Skill row");
+  const groups = document.querySelectorAll<HTMLDetailsElement>("#standards details:has(ul)");
+  expect(groups).toHaveLength(4);
+  for (const [i, group] of Array.from(groups).entries()) {
+    expect(group.open).toBe(false);
+    expect(group.querySelector("summary")).toHaveTextContent("Unit " + (i + 1));
+    group.open = true;
+    for (const link of group.querySelectorAll("a"))
+      expect(link.textContent).toMatch(new RegExp("^Topic " + (i + 1) + "[.]"));
+  }
   const links = list.getAllByRole("link");
   expect(links).toHaveLength(112);
   const topics = links.map((link) => link.textContent?.split(" · ")[0]);
@@ -189,9 +199,9 @@ it("lists each skill once and keeps the questions out of the schedule", async ()
     941,
     968,
   ])
-    expect(
-      list.getByRole("link", { name: new RegExp("Skill row " + row + "\\b") }),
-    ).toHaveAttribute("href", "/teacher/assessments?standard=" + row);
+    expect(links.map((link) => link.getAttribute("href"))).toContain(
+      "/teacher/assessments?standard=" + row,
+    );
 });
 
 it.each(nodes.map((node, i) => [node, rows[i]] as const))(
@@ -311,6 +321,8 @@ it.each(stages)(
         expect(sheet.querySelectorAll("form,input,button")).toHaveLength(0);
         const key = view === "key";
         expect(sheet).toHaveTextContent(key ? "Teacher key" : "Student copy");
+        expect(sheet).not.toHaveTextContent("Skill row");
+        expect(sheet).toHaveTextContent("AP Precalculus · " + item.lesson);
         for (const detail of [task.solution, item.criteria, item.check, item.help]) {
           expect(sheet.textContent?.includes(detail), item.title).toBe(key);
         }
@@ -329,7 +341,7 @@ it.each(stages)(
 it("uses the narrow shared graph skill for tangent construction without changing pilot credit", async () => {
   const id = "math.us-hs.skill.construct-the-tangent-graph-from-the-unit-circle";
   const sheet = render(await page({ skill: id }));
-  expect(sheet.container.querySelector("article")).toHaveTextContent("Skill row · 919");
+  expect(sheet.container.querySelector("article")).toHaveTextContent("AP Precalculus · Topic 3.8");
   expect(sheet.container.querySelector("article")).toHaveTextContent(/unit circle/i);
   expect(nodes).not.toContain(id);
 });

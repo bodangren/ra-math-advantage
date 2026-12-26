@@ -22,6 +22,7 @@ type Check = {
   title: string;
   lesson: string;
   row: number | null;
+  creditNote?: string;
   criteria: string;
   check: string;
   help: string;
@@ -182,11 +183,13 @@ export function renderStandardCheck(
         </Link>
       </nav>
       <p className="print:hidden">
-        Draft for teacher review. Use the browser print command.{" "}
+        {item.creditNote && <strong>{item.creditNote} </strong>}
+        Review this draft before you print it from your browser.{" "}
         {key ? "Keep this key private." : "Give students the printed question only."}
       </p>
       <p className="font-semibold">
-        {course} · {standard} · {key ? "Teacher key" : "Student copy"}
+        {course} · {standard === String(item.row) ? item.lesson : standard} ·{" "}
+        {key ? "Teacher key" : "Student copy"}
       </p>
       <h1 className="font-display text-2xl">
         {item.title} · {stages[form]}
@@ -213,10 +216,7 @@ export function renderStandardCheck(
               decide on the full skill.
             </p>
           )}
-          <h2 className="font-display text-lg font-semibold">
-            Check one step · {item.lesson}
-            {item.row === null ? "" : " · Skill row " + item.row}
-          </h2>
+          <h2 className="font-display text-lg font-semibold">Check one step · {item.lesson}</h2>
           <p>{item.check}</p>
           <p>{item.help}</p>
           <p>
@@ -262,19 +262,24 @@ export function renderStandardReview(
         className="mx-auto max-w-4xl space-y-5 px-6 pb-12 [overflow-wrap:anywhere]"
       >
         <h2 className="font-display text-3xl">Common Core checks</h2>
-        <p>
-          Review existing work for each of the {Object.keys(review).length} core standards. Open a
-          code to see the question, its key and what else to check. Keep test questions and keys
-          private.
-        </p>
-        <p>
-          Use an extra check if a student has seen only a worked example or still needs to show part
-          of the standard. Check independent work and any help before you record a decision in
-          Student progress. These drafts do not change grades or placement.
-        </p>
+        <p>Check existing work before you give an extra question.</p>
+        <details>
+          <summary className="cursor-pointer py-2.5 font-semibold underline">
+            How to review the evidence
+          </summary>
+          <p>
+            Open one of the {Object.keys(review).length} standards to review the question, key and
+            scoring guidance. Keep test questions and keys private.
+          </p>
+          <p>
+            Use an extra check if a student has seen only a worked example or still needs to show
+            part of the standard. Check independent work and any help before you record a decision
+            in Student progress. These checks do not change grades or placement.
+          </p>
+        </details>
         {Object.entries(areas).map(([prefix, area]) => (
-          <section key={prefix} className="card-surface p-5">
-            <h3 className="font-display text-xl">{area}</h3>
+          <details key={prefix} className="card-surface px-4">
+            <summary className="cursor-pointer py-3 font-semibold">{area}</summary>
             <ul className="divide-y divide-border">
               {Object.entries(review)
                 .filter(([code]) => code.startsWith(prefix + "-"))
@@ -300,7 +305,7 @@ export function renderStandardReview(
                   </li>
                 ))}
             </ul>
-          </section>
+          </details>
         ))}
       </section>
     );
