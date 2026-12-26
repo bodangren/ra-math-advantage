@@ -2801,7 +2801,7 @@
       "criteria": "Check that the final zero in 3.20 counts. Use the less precise factor for area and the least precise decimal place for perimeter."
     },
     "checkpoint": {
-      "prompt": "A rectangle measures 4.2 cm by 2.13 cm. Find its area in square centimeters. Round to the number of significant digits the measurements support.",
+      "prompt": "A rectangle measures 4.2 cm by 2.13 cm. Find its area in square centimeters. Round to the number of significant digits the measurements support. Enter a whole number or a decimal.",
       "answer": 8.9,
       "explanation": "The factors have two and three significant digits. The product 8.946 cm² rounds to 8.9 cm²."
     },
@@ -2816,7 +2816,7 @@
         "explanation": "The digits 6, 0 and 4 count. There are three significant digits."
       },
       "retry": {
-        "prompt": "A rectangular card measures 5.12 cm by 3.1 cm. Report the area in square centimeters with the correct number of significant digits.",
+        "prompt": "A rectangular card measures 5.12 cm by 3.1 cm. Report the area in square centimeters with the correct number of significant digits. Enter a whole number or a decimal.",
         "answer": 16,
         "hint": "Multiply before rounding. Use the smaller significant digit count.",
         "explanation": "The product is 15.872 cm². The side 3.1 cm limits the result to two significant digits, so the area rounds to 16 cm²."

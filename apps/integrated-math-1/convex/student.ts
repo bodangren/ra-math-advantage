@@ -1,6 +1,12 @@
 import type { Doc, Id } from "./_generated/dataModel";
 import { numericAnswer, practiceSubmissionEnvelopeSchema } from "@math-platform/practice-core";
-import { checkpointReview, lessonPractice, practiceQuestion } from "../lib/lesson-practice";
+import {
+  checkpointReview,
+  earlierAreaPrompt,
+  lessonPractice,
+  practiceAnswerCorrect,
+  practiceQuestion,
+} from "../lib/lesson-practice";
 import tasks from "../curriculum/lesson-practice.json";
 import instructions from "../curriculum/lesson-instructions.json";
 import { internalQuery, internalMutation, type QueryCtx } from "./_generated/server";
@@ -358,13 +364,14 @@ function advance(
   answer: string,
   previous?: Part,
   originalStep = false,
+  originalFormat = false,
 ): Part | null {
   const stage = state.stage;
   const value = numericAnswer(answer);
   if (stage === "solved" || stage === "return" || value === undefined || answer.length > 128)
     return null;
   const task = practiceQuestion(item, stage, state.prompt);
-  const correct = Math.abs(value - task.answer) <= 1e-9;
+  const correct = practiceAnswerCorrect(task, answer, value, originalFormat);
   const usedHint = stage !== "checkpoint" && previous?.stage === stage;
   const worked = usedHint && !correct;
   state.position++;
@@ -421,14 +428,16 @@ export function verifiedAttempt(item: Item, row: Doc<"activity_submissions">) {
   // Keep the general question if the student already answered it before the new checks.
   const originalStep = data.parts.length > 1 && data.artifact?.step1 === item.review.step.prompt;
   for (const part of data.parts) {
+    const prompt = data.artifact?.[part.partId];
+    const originalFormat = earlierAreaPrompt(prompt, state.prompt);
     if (
       typeof part.rawAnswer !== "string" ||
       part.partId !== state.stage + state.position ||
       part.rawAnswer !== data.answers[part.partId] ||
-      data.artifact?.[part.partId] !== state.prompt
+      (prompt !== state.prompt && !originalFormat)
     )
       return null;
-    const result = advance(item, state, part.rawAnswer, parts.at(-1), originalStep);
+    const result = advance(item, state, part.rawAnswer, parts.at(-1), originalStep, originalFormat);
     if (
       !result ||
       result.correct !== part.isCorrect ||

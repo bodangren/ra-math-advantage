@@ -61,6 +61,24 @@ it("previews all 93 lessons as staff without returning answer keys, creating sco
     expect(mocks.query).toHaveBeenLastCalledWith("read", { userId: "staff", slug });
   }
 });
+it("checks the written precision of measured areas in the preview, but keeps equivalent counts", async () => {
+  const area = "module-11-lesson-8";
+  for (const [stage, answer, correct] of [
+    ["checkpoint", "8.90", false],
+    ["checkpoint", "89/10", false],
+    ["checkpoint", "  +008.9 ", true],
+    ["retry", "16.0", false],
+    ["retry", "32/2", false],
+    ["retry", "16.", true],
+    ["step", "3.0", true],
+  ] as const) {
+    expect(await (await submit(area, stage, answer)).json(), answer).toMatchObject({ correct });
+  }
+  expect(await (await submit("module-11-lesson-7", "checkpoint", "0.050")).json()).toMatchObject({
+    correct: true,
+  });
+});
+
 it("requires a session and current content on every check", async () => {
   mocks.session.mockResolvedValueOnce(new Response(null, { status: 401 }));
   expect((await submit(slug, "checkpoint", "2")).status).toBe(401);

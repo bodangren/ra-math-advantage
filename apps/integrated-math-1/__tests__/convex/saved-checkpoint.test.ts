@@ -309,6 +309,60 @@ it("restores a miss, two hint paths, a return and a correction in each of the 93
       expect(t.tables[table] ?? []).toHaveLength(0);
   }
 });
+it("keeps extra significant digits in the saved error and checks precision on the retry", async () => {
+  const t = await setup("module-11-lesson-8");
+  const miss = await t.save(t.start, "8.90");
+  expect(miss).toMatchObject({ stage: "step", correct: false, original: "8.90" });
+  const retry = await t.save(miss, "6/2");
+  expect(retry).toMatchObject({ stage: "retry", correct: true });
+  const hint = await t.save(retry, "16.0");
+  expect(hint).toMatchObject({
+    stage: "retry",
+    correct: false,
+    feedback: t.item.review.retry.hint,
+  });
+  expect((await t.read())?.practice).toEqual(hint);
+  const back = await t.save(hint, "16");
+  expect(back).toMatchObject({ stage: "return", correct: true, original: "8.90" });
+  expect(await t.save(back, "8.9")).toMatchObject({ stage: "solved", correct: true });
+  expect((await t.list())?.submissions[1]).toMatchObject({
+    parts: [
+      { answer: "8.90", correct: false },
+      { answer: "6/2", correct: true },
+      { answer: "16.0", correct: false },
+      { answer: "16", correct: true, usedHint: true },
+    ],
+  });
+});
+
+it("preserves the two original area prompts and grades without accepting changed prompts or scores", async () => {
+  const t = await setup("module-11-lesson-8");
+  const oldCheckpoint =
+    "A rectangle measures 4.2 cm by 2.13 cm. Find its area in square centimeters. Round to the number of significant digits the measurements support.";
+  const oldRetry =
+    "A rectangular card measures 5.12 cm by 3.1 cm. Report the area in square centimeters with the correct number of significant digits.";
+  const step = await t.save(t.start, "8.946");
+  const retry = await t.save(step, "2");
+  const back = await t.save(retry, "16");
+  const solved = await t.save(back, "8.9");
+  const [earlier, latest] = t.tables.activity_submissions;
+  const prior = practiceSubmissionEnvelopeSchema.parse(earlier.submissionData);
+  prior.artifact!.checkpoint0 = oldCheckpoint;
+  prior.artifact!.retry2 = oldRetry;
+  prior.answers.retry2 = prior.parts[2].rawAnswer = "16.0";
+  earlier.submissionData = prior;
+  const result = practiceSubmissionEnvelopeSchema.parse(latest.submissionData);
+  result.artifact!.checkpoint0 = oldCheckpoint;
+  result.answers.checkpoint0 = result.parts[0].rawAnswer = "8.90";
+  latest.submissionData = result;
+  expect((await t.read())?.practice).toEqual({ ...solved, original: "8.90" });
+  expect((await t.list())?.submissions).toHaveLength(2);
+  result.artifact!.checkpoint0 = oldCheckpoint + "Changed.";
+  expect((await t.list())?.submissions).toHaveLength(1);
+  prior.answers.retry2 = prior.parts[2].rawAnswer = "15";
+  expect((await t.list())?.submissions).toHaveLength(0);
+});
+
 it("restores the last verdict for two different paths to the same retry position", async () => {
   for (const missedStep of [false, true]) {
     const t = await setup();

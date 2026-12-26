@@ -4,7 +4,12 @@ import { numericAnswer } from "@math-platform/practice-core";
 import type { Id } from "@/convex/_generated/dataModel";
 import { requireRequestSessionClaims } from "@/lib/auth/server";
 import { fetchInternalMutation, fetchInternalQuery, internal } from "@/lib/convex/server";
-import { checkpointReview, lessonPractice, practiceQuestion } from "@/lib/lesson-practice";
+import {
+  checkpointReview,
+  lessonPractice,
+  practiceAnswerCorrect,
+  practiceQuestion,
+} from "@/lib/lesson-practice";
 
 const preview = z.strictObject({
   slug: z
@@ -83,7 +88,7 @@ export async function POST(request: Request) {
   const task = practiceQuestion(item, stage, prompt);
   if (prompt !== task.prompt)
     return Response.json({ error: "The question changed. Reload this lesson." }, { status: 409 });
-  const correct = Math.abs(value - task.answer) <= 1e-9;
+  const correct = practiceAnswerCorrect(task, parsed.data.answer, value);
   if (!correct && stage === "checkpoint") {
     const followUp = checkpointReview(review, value);
     return Response.json({

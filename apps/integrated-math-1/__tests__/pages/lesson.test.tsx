@@ -177,9 +177,11 @@ it.each([
   expect(screen.queryByRole("link", { name: "Practice" })).toBeNull();
   expect(screen.queryByRole("button", { name: "Check answer" })).toBeNull();
 });
-it("checks the contributing step, tries a fresh question and returns to the original response", async () => {
+it("names the new problem and the incorrect checkpoint answer separately in the teacher preview", async () => {
   const { default: items } = await import("../../curriculum/lesson-practice.json");
   const { checkpoint, review } = items[slug];
+  mocks.session.mockResolvedValueOnce({ role: "teacher", sub: "reader" });
+  savedLesson(undefined, true);
   const send = vi.fn().mockRejectedValueOnce(new Error("offline"));
   for (const response of [
     {
@@ -199,42 +201,44 @@ it("checks the contributing step, tries a fresh question and returns to the orig
     send.mockResolvedValueOnce(Response.json(response));
   vi.stubGlobal("fetch", send);
   try {
-    render(await page());
+    const { container } = render(await page());
+    const preview = within(container.querySelector<HTMLElement>("#checkpoint")!);
+    expect(preview.getByText(/This preview does not save/)).toBeVisible();
     expect(screen.queryByText(/^(Not correct|Correct)\.$/)).toBeNull();
     check("4");
     await screen.findByText(/Could not check/);
     expect(screen.queryByText(/^(Not correct|Correct)\.$/)).toBeNull();
     expect(screen.getByLabelText("Your answer")).toHaveValue("4");
     check("4");
-    await screen.findByText(review.step.prompt);
+    await preview.findByText(review.step.prompt);
     expect(screen.getByRole("status")).toHaveTextContent(/^Not correct\./);
     expect(screen.queryByText(checkpoint.prompt)).toBeNull();
     expect(screen.getByLabelText("Answer for this step")).toHaveAccessibleDescription(
       review.step.prompt + " Enter a number or a fraction.",
     );
-    expect(screen.getByText("This lesson")).toBeVisible();
-    expect(screen.queryByText(review.retry.prompt)).toBeNull();
+    expect(preview.getByText("This lesson")).toBeVisible();
+    expect(preview.queryByText(review.retry.prompt)).toBeNull();
     check("222");
     await screen.findByText(review.step.hint);
     expect(screen.getByText("Not correct.")).toBeVisible();
     check(String(review.step.answer));
-    await screen.findByText(review.retry.prompt);
+    await preview.findByText(review.retry.prompt);
     expect(screen.getByRole("status")).toHaveTextContent(/^Correct\./);
     expect(screen.queryByText(checkpoint.prompt)).toBeNull();
-    expect(screen.queryByText(review.step.prompt)).toBeNull();
+    expect(preview.queryByText(review.step.prompt)).toBeNull();
     expect(screen.getByLabelText("Answer for this problem")).toHaveAccessibleDescription(
       review.retry.prompt + " Enter a number or a fraction.",
     );
-    expect(screen.getByText(review.step.explanation)).toBeVisible();
+    expect(preview.getByText(review.step.explanation)).toBeVisible();
     check(String(review.retry.answer));
     await screen.findByText(/Try the checkpoint again/);
-    expect(screen.getByText("Correct.")).toBeVisible();
-    expect(screen.queryByText(review.retry.prompt)).toBeNull();
+    expectNewProblemResult(true);
+    expect(preview.queryByText(review.retry.prompt)).toBeNull();
     expect(screen.getByText(checkpoint.prompt)).toBeVisible();
     expect(screen.getByLabelText("Your answer")).toHaveFocus();
     expect(screen.getByLabelText("Your answer")).toHaveValue("4");
     check(String(checkpoint.answer));
-    expect(await screen.findByText(checkpoint.explanation)).toBeVisible();
+    expect(await preview.findByText(checkpoint.explanation)).toBeVisible();
     expect(screen.getByText("Correct.")).toBeVisible();
     expect(send.mock.calls.map(([, options]) => JSON.parse(options.body).stage)).toEqual([
       "checkpoint",
@@ -248,6 +252,34 @@ it("checks the contributing step, tries a fresh question and returns to the orig
     vi.unstubAllGlobals();
   }
 });
+
+it.each(["checkpoint", "retry"] as const)(
+  "asks for a decimal or whole number on the 11.8 %s",
+  async (stage) => {
+    const slug = "module-11-lesson-8";
+    const { default: items } = await import("../../curriculum/lesson-practice.json");
+    const item = items[slug];
+    const question = stage === "checkpoint" ? item.checkpoint : item.review.retry;
+    mocks.query.mockResolvedValueOnce({
+      title: item.title,
+      version: 1,
+      staff: false,
+      standards: [],
+      phases: [],
+      practice: {
+        stage,
+        prompt: question.prompt,
+        feedback: "",
+        original: "",
+        attemptNumber: 1,
+        position: 2,
+      },
+    });
+    render(await Lesson({ params: Promise.resolve({ slug }) }));
+    expect(screen.getByRole("textbox")).toHaveAccessibleDescription(/whole number or a decimal/i);
+    expect(screen.queryByText("Enter a number or a fraction.")).toBeNull();
+  },
+);
 
 it("describes a mathematical practice without claiming content mastery for formal logic", async () => {
   const slug = "module-12-lesson-3";
@@ -295,7 +327,8 @@ it("gives a hint first for each question and keeps the original answer after two
     ] as const) {
       check(answer);
       await screen.findByText(message);
-      expect(screen.getByText("Not correct.")).toBeVisible();
+      if (answer === "13") expectNewProblemResult(false);
+      else expect(screen.getByText("Not correct.")).toBeVisible();
       if (answer === "10")
         expect(screen.getByText(/Worked step/)).toHaveTextContent(review.step.explanation);
     }
@@ -419,6 +452,16 @@ function check(value: string) {
   );
   fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
 }
+function expectNewProblemResult(correct: boolean) {
+  const status = screen.getByRole("status");
+  expect(status).toHaveTextContent(
+    correct
+      ? "Your answer to the new problem was correct."
+      : "Your answer to the new problem was incorrect.",
+  );
+  expect(status).toHaveTextContent("Your original checkpoint answer was incorrect.");
+  expect(within(status).queryByText(/^(Not correct|Correct)\.$/)).toBeNull();
+}
 const practice = {
   className: "Period 2",
   attemptNumber: 1,
@@ -528,11 +571,16 @@ it("keeps the class assignment through sign-in and reload and submits the curren
     expect(screen.getByLabelText("Your answer")).toHaveFocus();
     expect(screen.getByLabelText("Your answer")).toHaveValue("4");
     expect(screen.getByLabelText("Your answer")).toHaveProperty("selectionStart", 0);
-    expect(screen.getByText("Correct.")).toBeVisible();
+    expectNewProblemResult(true);
+    view.unmount();
+    savedLesson(done);
+    const restored = render(await assignedPage());
+    expectNewProblemResult(true);
+    expect(screen.getByLabelText("Your answer")).toHaveValue("4");
     check("3");
     await screen.findByText(checkpoint.explanation);
     expect(screen.getByText("Correct.")).toBeVisible();
-    view.unmount();
+    restored.unmount();
     savedLesson(solved);
     render(await assignedPage());
     expect(screen.getByText("Correct.")).toBeVisible();
@@ -606,7 +654,7 @@ it("restores the original response and permits a direct retry from a saved pract
   });
   const view = render(await assignedPage());
   expect(screen.getByText(/Try the checkpoint again/)).toHaveTextContent("Worked step.");
-  expect(screen.getByText("Not correct.")).toBeVisible();
+  expectNewProblemResult(false);
   expect(screen.getByLabelText("Your answer")).toHaveValue("4");
   view.unmount();
   savedLesson({

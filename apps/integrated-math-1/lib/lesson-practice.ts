@@ -33,3 +33,31 @@ export function practiceQuestion(
   if (stage === "retry") return review.retry;
   return prompt === review.specific.prompt ? review.specific : review.step;
 }
+
+function measuredArea(prompt: string) {
+  const lesson = items["module-11-lesson-8"];
+  return prompt === lesson.checkpoint.prompt || prompt === lesson.review.retry.prompt;
+}
+
+// Only the earlier copies of these two questions used a value-only check.
+export function earlierAreaPrompt(saved: unknown, current: string) {
+  return (
+    measuredArea(current) &&
+    typeof saved === "string" &&
+    saved + " Enter a whole number or a decimal." === current
+  );
+}
+
+export function practiceAnswerCorrect(
+  task: { prompt: string; answer: number },
+  answer: string,
+  value: number,
+  originalFormat = false,
+) {
+  if (!originalFormat && measuredArea(task.prompt)) {
+    // Both products require two significant digits. Leading zeros do not count.
+    const digits = answer.replace(/\D/g, "").replace(/^0+/, "");
+    return value === task.answer && !answer.includes("/") && digits.length === 2;
+  }
+  return Math.abs(value - task.answer) <= 1e-9;
+}

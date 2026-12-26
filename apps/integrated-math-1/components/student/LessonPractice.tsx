@@ -14,12 +14,19 @@ function followUp(saved?: SavedPractice): FollowUp | undefined {
     return { stage: "step", prompt: saved.prompt, source: saved.source ?? "" };
   if (saved?.stage === "retry") return { stage: "retry", prompt: saved.prompt };
 }
-function savedFeedback(saved?: SavedPractice): { message: string; correct?: boolean } {
+function returnFeedback(explanation: string, correct?: boolean) {
+  const result =
+    correct === undefined
+      ? ""
+      : `Your answer to the new problem was ${correct ? "correct" : "incorrect"}. `;
   return {
-    message:
-      saved?.stage === "return"
-        ? saved.feedback + " Try the checkpoint again."
-        : (saved?.feedback ?? ""),
+    message: `${result}${explanation} Your original checkpoint answer was incorrect. Try the checkpoint again.`,
+  };
+}
+function savedFeedback(saved?: SavedPractice): { message: string; correct?: boolean } {
+  if (saved?.stage === "return") return returnFeedback(saved.feedback, saved.correct);
+  return {
+    message: saved?.feedback ?? "",
     correct: saved?.stage === "solved" ? true : saved?.correct,
   };
 }
@@ -37,6 +44,8 @@ export function LessonPractice({
 }) {
   const [saved, setSaved] = useState(initial);
   const [question, setQuestion] = useState<FollowUp | undefined>(() => followUp(initial));
+  const hasFormat = slug === "module-11-lesson-8" && question?.stage !== "step";
+  const questionId = question ? "review-question" : "checkpoint-question";
   const [original, setOriginal] = useState(initial?.original ?? "");
   const [answer, setAnswer] = useState(initial?.stage === "return" ? initial.original : "");
   const [feedback, setFeedback] = useState(() => savedFeedback(initial));
@@ -59,7 +68,7 @@ export function LessonPractice({
     setUsedHint(false);
     setQuestion(undefined);
     setAnswer(original);
-    setFeedback({ message, correct });
+    setFeedback(correct === undefined ? { message } : returnFeedback(message, correct));
     focusAfterChange.current = true;
   }
   async function submit(event: React.FormEvent) {
@@ -108,7 +117,7 @@ export function LessonPractice({
         !result.correct && usedHint ? "Worked step. " + result.feedback : result.feedback;
       setUsedHint(!!question && !result.correct && !usedHint);
       if (question?.stage === "retry" && (result.correct || usedHint)) {
-        returnToCheckpoint(message + " Try the checkpoint again.", result.correct);
+        returnToCheckpoint(message, result.correct);
         return;
       }
       setFeedback({ message, correct: result.correct });
@@ -184,9 +193,11 @@ export function LessonPractice({
                 ? "Answer for this problem"
                 : "Your answer"}
           </label>
-          <p id="answer-format" className="text-sm">
-            Enter a number or a fraction.
-          </p>
+          {!hasFormat && (
+            <p id="answer-format" className="text-sm">
+              Enter a number or a fraction.
+            </p>
+          )}
           <input
             ref={input}
             id="practice-answer"
@@ -194,9 +205,7 @@ export function LessonPractice({
             maxLength={128}
             autoComplete="off"
             readOnly={pending}
-            aria-describedby={
-              (question ? "review-question" : "checkpoint-question") + " answer-format"
-            }
+            aria-describedby={hasFormat ? questionId : questionId + " answer-format"}
             className="w-full max-w-sm rounded-md border border-foreground/50 bg-background px-3 py-2 text-base"
             value={answer}
             onChange={(event) => setAnswer(event.target.value)}
