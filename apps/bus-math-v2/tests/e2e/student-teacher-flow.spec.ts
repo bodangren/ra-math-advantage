@@ -95,6 +95,11 @@ async function checkTeacherPlan(page: Page) {
   await expect(heading).toHaveText(/Unit 1, Lesson 3:/);
   await expect(page.getByRole("table").first()).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await page.emulateMedia({ media: "print" });
+  await expect(page.getByRole("table").first()).toBeVisible();
+  await expect(page.getByRole("combobox", { name: "Go to lesson" })).toHaveCount(0);
+  await expect(page.locator(".teacher-lesson-plan button:visible")).toHaveCount(0);
+  await page.emulateMedia({ media: "screen" });
   await page.getByRole("combobox", { name: "Go to lesson" }).selectOption("11");
   await expect(heading).toHaveText(/Unit 1, Lesson 11:/);
   await expect(page.getByRole("button", { name: "Next lesson" })).toBeDisabled();
@@ -869,11 +874,32 @@ test("student submits a workbook and the assigned teacher sets the final grade",
     await page.goto("/teacher/gradebook");
     const unitTwo = overviewRow
       .getByRole("cell")
-      .filter({ has: page.getByRole("link", { name: /Skill progress for .*Unit 2$/ }) });
+      .filter({ has: page.locator('a[href="/teacher/units/2"]') });
     await expect(unitTwo).not.toContainText("workbook pending");
     await unitTwo.locator("summary").click();
     await expect(unitTwo.getByText(/: 9\/10$/)).toBeVisible();
+    if (checkRoster) {
+      await page.setViewportSize({ width: 980, height: 735 });
+      await page.emulateMedia({ media: "print" });
+      await expect(unitTwo.getByText(/: 9\/10$/)).toBeVisible();
+      await expect(unitTwo.locator("summary")).toBeHidden();
+      await expect(page.getByRole("checkbox", { name: "Needs review" })).toHaveCount(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+        980,
+      );
+      await page.emulateMedia({ media: "screen" });
+    }
     await page.goto("/teacher/units/2");
+    if (checkRoster) {
+      await page.emulateMedia({ media: "print" });
+      await expect(row.getByText("9/10", { exact: true }).first()).toBeVisible();
+      await expect(page.getByRole("checkbox", { name: "Needs review" })).toHaveCount(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+        980,
+      );
+      await page.emulateMedia({ media: "screen" });
+      await page.setViewportSize({ width: 1280, height: 800 });
+    }
     await row.getByRole("button").filter({ hasText: "9/10" }).first().click();
     await expect(page.getByText("Final grade 9 / 10")).toBeVisible();
     const restoredWorkbook = learner.waitForResponse(

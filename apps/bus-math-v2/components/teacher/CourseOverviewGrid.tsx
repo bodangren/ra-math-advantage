@@ -85,10 +85,15 @@ export function CourseOverviewGrid({ rows, units }: CourseOverviewGridProps) {
     <>
       <div className="flex flex-wrap items-center justify-between gap-x-4 text-sm">
         <p id="course-gradebook-key">
-          Scores show the latest attempts. Red scores are below the passing score. Percentages show
-          progress on lesson standards.
+          Scores show the latest attempts.{" "}
+          <span className="print:hidden">Red scores are below the passing score. </span>Percentages
+          show progress on lesson standards.{" "}
+          <span className="print:hidden">
+            Open a score list to include its marks in the printout.
+          </span>
         </p>
-        <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 font-semibold">
+        {reviewOnly && <p className="hidden print:block">Students who need review</p>}
+        <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 font-semibold print:hidden">
           <input
             type="checkbox"
             className="size-4 accent-primary"
@@ -101,9 +106,9 @@ export function CourseOverviewGrid({ rows, units }: CourseOverviewGridProps) {
       {!displayRows.length ? (
         <p role="status">No work needs review.</p>
       ) : (
-        <div className="overflow-x-auto rounded-md border border-border">
+        <div className="overflow-x-auto rounded-md border border-border print:overflow-visible">
           <table
-            className="min-w-full border-collapse text-sm"
+            className="min-w-full border-collapse text-sm print:w-full print:table-fixed"
             aria-label="Course overview — student results by unit"
             aria-describedby="course-gradebook-key"
           >
@@ -118,7 +123,7 @@ export function CourseOverviewGrid({ rows, units }: CourseOverviewGridProps) {
                     type="button"
                     onClick={() => setSortDir((d) => (d === "asc" ? "desc" : "asc"))}
                     aria-label="Sort by student name"
-                    className="flex items-center gap-1 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="flex items-center gap-1 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring print:contents"
                   >
                     Student
                     {sortDir === "asc" ? (
@@ -160,7 +165,7 @@ export function CourseOverviewGrid({ rows, units }: CourseOverviewGridProps) {
                       scope="row"
                       className="sticky left-0 z-10 bg-background px-2 py-2 text-left font-medium text-foreground"
                     >
-                      <div className="flex w-32 items-center justify-between gap-1 sm:w-48">
+                      <div className="flex w-32 items-center justify-between gap-1 sm:w-48 print:w-auto print:block">
                         <div className="min-w-0 [overflow-wrap:anywhere]">
                           <Link
                             href={`/teacher/students/${row.studentId}`}
@@ -191,14 +196,16 @@ export function CourseOverviewGrid({ rows, units }: CourseOverviewGridProps) {
                         row.displayName + " · " + formatCurriculumSegmentLabel(unit.unitNumber);
                       const pending = cell?.pendingWorkbooks ?? 0;
                       const scores = cell?.scores ?? [];
+                      const count =
+                        scores.length + (scores.length === 1 ? " final score" : " final scores");
                       return (
                         <td
                           key={unit.unitNumber}
-                          className="min-w-48 space-y-1 px-3 py-2 align-top text-left tabular-nums"
+                          className="min-w-48 space-y-1 px-3 py-2 align-top text-left tabular-nums print:min-w-0"
                         >
                           <Link
                             href={`/teacher/units/${unit.unitNumber}`}
-                            className="block rounded underline focus-visible:ring-2 focus-visible:ring-ring"
+                            className={`block rounded underline focus-visible:ring-2 focus-visible:ring-ring ${cell?.totalLessons ? "" : "print:hidden"}`}
                           >
                             <span className="sr-only">{label} · </span>
                             {cell?.totalLessons
@@ -221,30 +228,33 @@ export function CourseOverviewGrid({ rows, units }: CourseOverviewGridProps) {
                             </span>
                           )}
                           {scores.length ? (
-                            <details>
-                              <summary className="cursor-pointer font-medium">
-                                {scores.length} final {scores.length === 1 ? "score" : "scores"}
-                              </summary>
-                              <ul className="max-w-64 space-y-1 text-sm [overflow-wrap:anywhere]">
-                                {scores.map((result, index) => (
-                                  <li
-                                    key={index}
-                                    className={
-                                      belowPassingScore(result)
-                                        ? "font-semibold text-red-800 dark:text-red-200"
-                                        : undefined
-                                    }
-                                  >
-                                    {result.title}: {result.score}/{result.maxScore}
-                                    {belowPassingScore(result) && (
-                                      <span className="block text-xs">
-                                        Below {result.passingScore}%
-                                      </span>
-                                    )}
-                                  </li>
-                                ))}
-                              </ul>
-                            </details>
+                            <>
+                              <span className="hidden print:block">{count}</span>
+                              <details>
+                                <summary className="cursor-pointer font-medium print:hidden">
+                                  {count}
+                                </summary>
+                                <ul className="max-w-64 space-y-1 text-sm [overflow-wrap:anywhere]">
+                                  {scores.map((result, index) => (
+                                    <li
+                                      key={index}
+                                      className={
+                                        belowPassingScore(result)
+                                          ? "font-semibold text-red-800 dark:text-red-200"
+                                          : undefined
+                                      }
+                                    >
+                                      {result.title}: {result.score}/{result.maxScore}
+                                      {belowPassingScore(result) && (
+                                        <span className="block text-xs">
+                                          Below {result.passingScore}%
+                                        </span>
+                                      )}
+                                    </li>
+                                  ))}
+                                </ul>
+                              </details>
+                            </>
                           ) : (
                             <span className="block text-muted-foreground">No scores yet</span>
                           )}
@@ -258,7 +268,7 @@ export function CourseOverviewGrid({ rows, units }: CourseOverviewGridProps) {
                           {unit.unitNumber >= 1 && unit.unitNumber <= 8 && (
                             <Link
                               href={`/teacher/skills?unit=${unit.unitNumber}&studentId=${encodeURIComponent(row.studentId)}`}
-                              className="inline-block rounded py-1 underline focus-visible:ring-2 focus-visible:ring-ring"
+                              className="inline-block rounded py-1 underline focus-visible:ring-2 focus-visible:ring-ring print:hidden"
                               aria-label={"Skill progress for " + label}
                             >
                               Skill progress

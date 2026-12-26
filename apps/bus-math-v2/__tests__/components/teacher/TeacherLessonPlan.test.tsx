@@ -157,6 +157,8 @@ describe("TeacherLessonPlan", () => {
     expect(screen.getByRole("img", { name: "Balance sheet" })).toBeVisible();
     expect(screen.getByText("Example ledger")).toBeVisible();
     expect(screen.getByText("Post cash entries")).toBeVisible();
+    expect(screen.getByText("Post cash entries").closest(".print\\:hidden")).toBeNull();
+    expect(screen.getByRole("link", { name: /Preview as student/ })).toHaveClass("print:hidden");
     expect(
       screen.getByRole("link", { name: /Preview as student.*Post cash entries/i }),
     ).toHaveAttribute("href", "/student/lesson/intro-to-accounting-equation?phase=2");
@@ -182,6 +184,10 @@ describe("TeacherLessonPlan", () => {
       />,
     );
     expect(screen.getByRole("button", { name: "Previous lesson" })).toBeDisabled();
+    expect(screen.getByRole("combobox").closest("label")).toHaveClass("print:hidden");
+    expect(screen.getByRole("button", { name: "Next lesson" }).parentElement).toHaveClass(
+      "print:hidden",
+    );
     await user.click(screen.getByRole("button", { name: "Next lesson" }));
     expect(onNavigate).toHaveBeenCalledWith("next");
     await user.selectOptions(screen.getByRole("combobox", { name: "Go to lesson" }), "3");

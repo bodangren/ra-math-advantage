@@ -55,6 +55,17 @@ const twoStudents: GradebookRow[] = [
 // ---------------------------------------------------------------------------
 
 describe("GradebookGrid rendering", () => {
+  it("prints all 11 lessons with the student name and marks outside the control layout", () => {
+    render(<GradebookGrid rows={twoStudents} lessons={lessons} unitNumber={1} />);
+    const table = screen.getByRole("table");
+    expect(table).toHaveClass("print:table-fixed", "print:w-full");
+    expect(table.parentElement).toHaveClass("print:overflow-visible");
+    expect(screen.getAllByRole("columnheader")).toHaveLength(12);
+    expect(screen.getByText("90%").closest("button")).toHaveClass("print:contents");
+    expect(screen.getByRole("checkbox").closest("label")).toHaveClass("print:hidden");
+    expect(screen.getByText("Alice Brown").closest(".print\\:hidden")).toBeNull();
+  });
+
   it("links the exact submission button from a pending lesson review", () => {
     render(<GradebookGrid rows={twoStudents} lessons={lessons} unitNumber={1} />);
     const link = document.getElementById("review-s2-1");
@@ -85,6 +96,8 @@ describe("GradebookGrid rendering", () => {
     expect(screen.getByText("8/10")).toBeVisible();
     expect(screen.queryByText("Investor plan · 8/10")).toBeNull();
     expect(screen.getByText("Live defense · " + label)).toBeVisible();
+    expect(screen.getByText("Live defense · " + label)).toHaveClass("print:not-sr-only");
+    expect(screen.getByText("Investor plan ·")).toHaveClass("print:not-sr-only");
     expect(screen.getByRole("button", { name: /Live defense/ })).toHaveAccessibleName(
       expect.stringContaining(label),
     );

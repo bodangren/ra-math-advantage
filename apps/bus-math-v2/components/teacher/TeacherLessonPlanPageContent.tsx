@@ -62,9 +62,9 @@ export function TeacherLessonPlanPageContent({
   }
 
   return (
-    <div className="min-h-screen bg-muted/10 py-10">
+    <div className="teacher-lesson-plan min-h-screen bg-muted/10 py-10">
       <div className="container mx-auto max-w-6xl px-4 space-y-6">
-        <header className="space-y-6">
+        <header className="space-y-6 print:hidden">
           <nav
             className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground"
             aria-label="Breadcrumb"
@@ -96,7 +96,11 @@ export function TeacherLessonPlanPageContent({
           }
         />
 
-        {!empty ? <LessonErrorSummary lessonId={lesson.id} /> : null}
+        {!empty && (
+          <div className="print:hidden">
+            <LessonErrorSummary lessonId={lesson.id} />
+          </div>
+        )}
       </div>
     </div>
   );

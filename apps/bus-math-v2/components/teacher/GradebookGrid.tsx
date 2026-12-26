@@ -88,14 +88,17 @@ function CellMarks({ cell }: { cell?: GradebookCell }) {
       </span>
     );
   return (
-    <span className="flex flex-col items-center gap-1 whitespace-nowrap">
+    <span className="flex flex-col items-center gap-1 whitespace-nowrap print:block print:whitespace-normal">
       {practice && (
-        <span className="inline-flex items-center gap-1 text-xs" title="Independent practice">
-          <span>IP</span>
+        <span
+          className="inline-flex items-center gap-1 text-xs print:block"
+          title="Independent practice"
+        >
+          <span>IP</span>{" "}
           {independentPractice.pendingReview ? (
             <>
               <Clock3 aria-hidden="true" className="size-4" />
-              <span className="sr-only">Explanation pending</span>
+              <span className="sr-only print:not-sr-only">Explanation pending</span>
             </>
           ) : (
             independentPractice.score != null &&
@@ -110,12 +113,14 @@ function CellMarks({ cell }: { cell?: GradebookCell }) {
       {assessments?.map((item) => {
         const pending = item.status === "submitted" && item.isWorkbook;
         return (
-          <span key={item.activityId} className="inline-flex items-center gap-1">
-            <span className="sr-only">{item.title} · </span>
+          <span key={item.activityId} className="inline-flex items-center gap-1 print:block">
+            <span className="sr-only print:not-sr-only">{item.title} · </span>
             {(pending || item.hasPendingWorkbook) && (
               <>
                 <Clock3 aria-hidden="true" className="size-4" />
-                <span className="sr-only">Pending teacher review</span>
+                <span className="sr-only print:not-sr-only print:block">
+                  Pending teacher review
+                </span>
               </>
             )}
             {!pending &&
@@ -130,11 +135,13 @@ function CellMarks({ cell }: { cell?: GradebookCell }) {
               ))}
             {item.defenseStatus && (
               <>
-                <span className="sr-only">Live defense · {defenseLabels[item.defenseStatus]}</span>
+                <span className="sr-only print:not-sr-only print:block">
+                  Live defense · {defenseLabels[item.defenseStatus]}
+                </span>
                 {item.defenseStatus === "unrecorded" ? (
                   <MicOff aria-hidden="true" className="size-4" />
                 ) : (
-                  <span aria-hidden="true" className="text-xs">
+                  <span aria-hidden="true" className="text-xs print:hidden">
                     {item.defenseStatus === "met" ? "Met" : "Retry"}
                   </span>
                 )}
@@ -229,19 +236,20 @@ export function GradebookGrid({ rows, lessons, unitNumber }: GradebookGridProps)
           <span>Points earned / possible</span>
           <span>% = standard progress</span>
           <span>— = no result</span>
-          <span className="inline-flex items-center gap-1">
+          <span className="inline-flex items-center gap-1 print:hidden">
             <Clock3 className="size-4" aria-hidden="true" />
             Teacher review
           </span>
-          <span>Red = below the passing score or needs attention</span>
+          <span className="print:hidden">Red = below the passing score or needs attention</span>
           {unitNumber === 9 && (
-            <span className="inline-flex items-center gap-1">
+            <span className="inline-flex items-center gap-1 print:hidden">
               <MicOff className="size-4" aria-hidden="true" />
               Defense not recorded · Met or Retry = defense result
             </span>
           )}
         </p>
-        <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 font-semibold">
+        {reviewOnly && <p className="hidden print:block">Students who need review</p>}
+        <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 font-semibold print:hidden">
           <input
             ref={reviewFilter}
             type="checkbox"
@@ -255,9 +263,9 @@ export function GradebookGrid({ rows, lessons, unitNumber }: GradebookGridProps)
       {!displayRows.length ? (
         <p role="status">No work needs review.</p>
       ) : (
-        <div className="overflow-x-auto rounded-md border border-border">
+        <div className="overflow-x-auto rounded-md border border-border print:overflow-visible">
           <table
-            className="min-w-full border-collapse text-sm"
+            className="min-w-full border-collapse text-sm print:w-full print:table-fixed"
             aria-label="Gradebook — student progress by lesson"
             aria-describedby="unit-gradebook-key"
           >
@@ -272,7 +280,7 @@ export function GradebookGrid({ rows, lessons, unitNumber }: GradebookGridProps)
                     type="button"
                     onClick={toggleSort}
                     aria-label="Sort by student name"
-                    className="flex items-center gap-1 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="flex items-center gap-1 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring print:contents"
                   >
                     Student
                     {sortDir === "asc" ? (
@@ -334,7 +342,7 @@ export function GradebookGrid({ rows, lessons, unitNumber }: GradebookGridProps)
                       scope="row"
                       className="sticky left-0 z-10 bg-background px-2 py-2 text-left font-medium text-foreground"
                     >
-                      <div className="flex w-32 items-center justify-between gap-1 sm:w-48">
+                      <div className="flex w-32 items-center justify-between gap-1 sm:w-48 print:w-auto print:block">
                         <div className="min-w-0 [overflow-wrap:anywhere]">
                           <Link
                             href={`/teacher/students/${row.studentId}`}
@@ -390,7 +398,7 @@ export function GradebookGrid({ rows, lessons, unitNumber }: GradebookGridProps)
                                 assessment: cell?.assessment ?? null,
                               });
                             }}
-                            className="min-h-11 min-w-12 w-full scroll-ml-40 rounded px-1 py-1 target:ring-2 target:ring-ring hover:ring-2 hover:ring-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:scroll-ml-56"
+                            className="min-h-11 min-w-12 w-full scroll-ml-40 rounded px-1 py-1 target:ring-2 target:ring-ring hover:ring-2 hover:ring-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:scroll-ml-56 print:contents"
                           >
                             <span className="sr-only">{description}. </span>
                             <CellMarks cell={cell} />

@@ -46,7 +46,7 @@ export function TeacherLessonPlan({
         </h1>
         <div className="flex flex-col gap-3 md:flex-row md:items-end">
           {availableLessons.length > 1 && onLessonChange && (
-            <label className="grid min-w-0 flex-1 gap-1 text-sm font-medium">
+            <label className="grid min-w-0 flex-1 gap-1 text-sm font-medium print:hidden">
               Go to lesson
               <select
                 value={lessonNumber}
@@ -69,7 +69,7 @@ export function TeacherLessonPlan({
               </span>
             )}
             {onNavigate && (
-              <div className="flex gap-2">
+              <div className="flex gap-2 print:hidden">
                 <Button
                   variant="outline"
                   className="size-11"
@@ -119,7 +119,7 @@ export function TeacherLessonPlan({
       )}
       {phases.map((phase) => (
         <Card key={phase.id} className="min-w-0 gap-4">
-          <CardHeader className="flex flex-wrap items-start justify-between gap-2 border-b pb-4">
+          <CardHeader className="flex flex-wrap items-start justify-between gap-2 border-b pb-4 print:break-after-avoid">
             <h2 className="text-lg font-semibold">
               Phase {phase.phaseNumber}: {phase.title}
             </h2>
@@ -153,7 +153,7 @@ export function TeacherLessonPlan({
                     <h3 className="font-semibold">{block.activityTitle}</h3>
                   </div>
                   <Link
-                    className="inline-flex min-h-11 shrink-0 items-center font-medium text-primary underline underline-offset-4"
+                    className="inline-flex min-h-11 shrink-0 items-center font-medium text-primary underline underline-offset-4 print:hidden"
                     href={studentLessonPhasePath(lesson.slug, phase.phaseNumber)}
                   >
                     Preview as student<span className="sr-only"> · {block.activityTitle}</span>

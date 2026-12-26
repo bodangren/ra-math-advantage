@@ -268,3 +268,83 @@
     transform: translateY(0);
   }
 }
+
+@media print {
+  @page gradebook {
+    size: landscape;
+    margin: 10mm;
+  }
+
+  body:has(.teacher-gradebook) {
+    page: gradebook;
+  }
+
+  body:has(.teacher-gradebook, .teacher-lesson-plan),
+  .teacher-gradebook,
+  .teacher-lesson-plan {
+    display: block;
+    min-height: auto;
+    padding: 0;
+    background: white;
+    color: black;
+  }
+
+  body:has(.teacher-gradebook, .teacher-lesson-plan) > :is(header, footer),
+  body:has(.teacher-gradebook) :is(dialog, [role="dialog"], [role="menu"]),
+  .teacher-gradebook :is(svg, tbody th button),
+  .teacher-lesson-plan :is(button, .aspect-video) {
+    display: none;
+  }
+
+  :is(.teacher-gradebook, .teacher-lesson-plan) * {
+    color: black;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  :is(.teacher-gradebook, .teacher-lesson-plan) > .container {
+    max-width: none;
+    padding: 0;
+  }
+
+  :is(.teacher-gradebook, .teacher-lesson-plan) tr {
+    break-inside: avoid;
+  }
+
+  .teacher-gradebook table {
+    overflow-wrap: anywhere;
+    font-size: 9pt;
+    line-height: 1.2;
+  }
+
+  .teacher-gradebook table * {
+    font-size: inherit;
+    line-height: inherit;
+    text-decoration: none;
+  }
+
+  .teacher-gradebook :is(th, td) {
+    position: static;
+    padding: 3pt;
+    border: 0.5pt solid #999;
+  }
+
+  .teacher-gradebook th:first-child {
+    width: 14%;
+  }
+
+  .teacher-gradebook th a {
+    display: block;
+    min-height: auto;
+  }
+
+  .teacher-lesson-plan :is(.overflow-x-auto, .overflow-y-auto, pre) {
+    overflow: visible;
+    max-height: none;
+    white-space: pre-wrap;
+  }
+
+  .teacher-lesson-plan :is(td, th) {
+    padding: 3pt;
+  }
+}

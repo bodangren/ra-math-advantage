@@ -30,6 +30,18 @@ const rows: CourseOverviewRow[] = [
 ];
 
 describe("CourseOverviewGrid rendering", () => {
+  it("fits the complete course table on paper and hides the review filter and skill links", () => {
+    const course = Array.from({ length: 9 }, (_, index) => ({ unitNumber: index + 1 }));
+    render(<CourseOverviewGrid rows={[rows[0]]} units={course} />);
+    const table = screen.getByRole("table");
+    expect(table).toHaveClass("print:table-fixed", "print:w-full");
+    expect(table.parentElement).toHaveClass("print:overflow-visible");
+    expect(screen.getAllByRole("columnheader")).toHaveLength(10);
+    expect(screen.getByRole("checkbox").closest("label")).toHaveClass("print:hidden");
+    expect(screen.getAllByRole("link", { name: /Skill progress/ })[0]).toHaveClass("print:hidden");
+    expect(screen.getByText("90%").closest(".print\\:hidden")).toBeNull();
+  });
+
   it("links each student to the correct record and keeps account actions separate", async () => {
     const user = userEvent.setup();
     render(<CourseOverviewGrid rows={rows} units={units} />);
@@ -117,6 +129,12 @@ describe("CourseOverviewGrid rendering", () => {
     };
     view.rerender(<CourseOverviewGrid rows={[{ ...rows[0], cells: [cell] }]} units={[units[0]]} />);
     expect(screen.getByText("Net income: 0/7")).toBeInTheDocument();
+    expect(screen.getByText("1 final score", { selector: "span" })).toHaveClass(
+      "hidden",
+      "print:block",
+    );
+    expect(screen.getByText("Net income: 0/7").closest("details")).not.toHaveAttribute("open");
+    expect(screen.getByText(/Open a score list/)).toHaveClass("print:hidden");
     expect(screen.getByText(/Standard average/)).toHaveTextContent("90%");
     expect(screen.queryByText(/Zara/)).toBeNull();
   });
