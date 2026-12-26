@@ -143,6 +143,28 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Check equivalent answers before assigning IM2 practice on 27 December
+
+For IM3 Lesson 1.5, Examples 1 to 3, check the form of the equation before assigning earlier work. The [answer keys](../../../apps/integrated-math-3/curriculum/lesson-1-5-examples-1-to-6.ts) now accept these equivalent answers. The fields still require the requested operation and signs.
+
+| Example | Accepted independent answer | What to check |
+|---|---|---|
+| 1 | `36=(x-5)^2` and `x-5=6 or x-5=-6` | The student must give both branches. |
+| 2 | `(7+x)^2=30` and `sqrt(30)-7` | The plus root can start with the radical. |
+| 3 | `(6-x)^2=-25` and `5i+6` | Negating the whole binomial preserves its square. Keep the sign of the imaginary term. |
+
+The change applies to new submissions. Review earlier answers before using a low score to assign practice. The app does not change an earlier grade.
+
+**Return to the original problem.** A local Chrome check used `x-5=6` in Example 1. The original score was 5 of 6. The student and teacher saw the same IM2 Lesson 12.5 question. The student chose one branch again, read the hint and then chose both branches. The score stayed at 5 of 6. The student selected **Correct my answers** and entered both equations. The corrected score was 6 of 6 after reload. The teacher saw the correction.
+
+### Review the saved AP model question on 27 December
+
+Use the [model inputs](#check-ap-model-inputs-on-27-december) from the saved attempt. The student can open each earlier check. The teacher sees advice for the current error in the class view. Open the attempt history to review an earlier error after a correction.
+
+For example, on question 3 of check 890, the fitted line is 74 − 5t. At week 40, the prediction is −126%. Check the prediction before interpreting the percentage. The residual in this question uses week zero. The slope cannot explain an error in that residual. Subtract the intercept from the observed percentage.
+
+A local Chrome check used four attempts on 890 and one each on 891 and 907. Each saved result kept its score and feedback after reload. The teacher export kept all six scores. The latest successful answer on 890 removed the current advice. The teacher could still review the original attempt.
+
 ### Check the class before IM3 enrollment on 27 December
 
 Open **Classes**. If the link has no class, the page selects the newest active class. Check the class name before adding a student. If the class is unavailable, select an active class first. The page hides the enrollment forms and **Assign lessons** until you select one.
