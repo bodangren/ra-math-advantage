@@ -6904,18 +6904,87 @@ test("compare keyed IM3 work with current AP misses only for the same curriculum
   await review("transfer", [miss]);
   await confirm.check();
   assert.match(await matches.innerText(), /2\.4-2.*7\/8/);
-  assert.match(await matches.innerText(), /remainder.*both/i);
+  assert.match(await matches.innerText(), /remainder.*both/is);
   assert.equal(await matches.locator("a").getAttribute("href"), "#im3-step-2.4-2.remainder");
   assert.equal(await matches.locator("li").count(), 1);
   await confirm.uncheck();
   assert.equal(await matches.count(), 0);
+  // A skill can span several operations. Link only the fields missed in both courses.
+  const pairs = [
+    ...["2.4-2", "2.4-3"].flatMap((task) => [
+      ["767", task, "first-term", "first", "constant"],
+      ["767", task, "first-row", "subtraction", "remainder"],
+      ["767", task, "second-term", "constant", "first"],
+      ["767", task, "remainder", "remainder", "subtraction"],
+    ]),
+    ["801", "6.1-5", "range", "range", "boundary"],
+    ...["first", "second"].flatMap((graph) => [
+      ["801", "6.1-5", graph + "-direction", "direction", "curve"],
+      ["801", "6.1-5", graph + "-left", "near", "far"],
+      ["801", "6.1-5", graph + "-right", "far", "near"],
+    ]),
+    ...["f", "g"].flatMap((graph) => [
+      ["801", "6.1-7", graph + "-boundary", "boundary", "range"],
+      ["801", "6.1-7", graph + "-left", "near", "far"],
+      ["801", "6.1-7", graph + "-right", "far", "near"],
+    ]),
+    ["805", "6.3-5", "independent-26-common-logs", "calculator", "root"],
+    ["805", "6.3-5", "independent-26-change-base", "calculator", "power"],
+    ["805", "6.3-6", "independent-28-common-logs", "calculator", "log"],
+    ["850", "9.6-5", "i5-shift", "d", "a"],
+    ["850", "9.6-5", "i5-phase", "h", "b"],
+    ["879", "7.4-2", "rationalAlgebraicZero", "zero", "lower"],
+    ["920", "9.7-2", "independent-14-value", "composite", "leg"],
+  ];
+  for (const [row, exercise, field, same, other] of pairs) {
+    await review("im3", [im3(exercise, "02", 1, field)]);
+    await review("transfer", [ap(row, "08", 1, other)]);
+    await confirm.check();
+    assert.equal(await matches.locator("a").count(), 0, field + " vs " + other);
+    await review("transfer", [ap(row, "08", 1, same)]);
+    await confirm.check();
+    const link = matches.locator("a");
+    assert.equal(await link.count(), 1, field);
+    assert.equal(await link.getAttribute("href"), "#im3-step-" + exercise + "." + field);
+    assert.ok((await link.innerText()).startsWith("Check "));
+    assert.equal(await link.getAttribute("rel"), "noopener noreferrer");
+  }
+  // Solving for an exponent does not isolate construction of an inverse rule.
+  await review("im3", [im3("6.1-4", "02", 1, "graphConvertToLog")]);
+  await review("transfer", [ap("904", "08", 1, "inverseF")]);
+  await confirm.check();
+  assert.equal(await matches.locator("li").count(), 1);
+  assert.equal(await matches.locator("a").count(), 0);
+  const many = (line, fields) => {
+    const cells = line.split("\t");
+    const score = cells[0] === "APPC" ? 5 : 4;
+    cells[score] = String(Number(cells[score + 1]) - fields.length);
+    cells[cells.length - 1] = fields.join(",");
+    return cells.join("\t");
+  };
+  await review("im3", [many(im3("6.1-5", "02", 1, "first-left"), ["first-left", "first-right", "second-left"])]);
+  await review("transfer", [many(ap("801"), ["near", "far"])]);
+  await confirm.check();
+  const stepLinks = matches.locator("a");
+  assert.equal(await stepLinks.count(), 3);
+  assert.equal(new Set(await stepLinks.allInnerTexts()).size, 3);
+  const [probe] = await Promise.all([page.waitForEvent("popup"), stepLinks.first().click()]);
+  await probe.waitForLoadState();
+  assert.equal(await probe.innerText("#sheet article > p"), bank["6.1-5"][1]["first-left"][1]);
+  assert.equal(await probe.locator(".key:visible").count(), 0);
+  await probe.click("#im3-return");
+  assert.equal(await probe.inputValue("#target"), "801");
+  assert.equal(await probe.inputValue("#component"), "return");
+  await probe.close();
+  await review("im3", [first]);
+  await review("transfer", [miss]);
   await review("im3", [im3("2.4-2", "01"), im3("2.4-2", "16", 2), im3("2.4-2", "17", 3)]);
   await confirm.check();
   assert.match(await matches.innerText(), /First attempt.*8\/8/);
   await review("im3", [first, im3("2.4-2", "05", 2)]);
   await confirm.check();
   assert.match(await matches.innerText(), /Correction.*8\/8/);
-  assert.doesNotMatch(await matches.innerText(), /remainder.*both/i);
+  assert.doesNotMatch(await matches.innerText(), /remainder.*both/is);
   for (const lines of [[first, im3("2.4-2", "16", 3)], [im3("2.4-2", "08")], [im3("2.4-2", "10")],
     [first, im3("2.4-2", "11", 3)], [im3("2.4-2", "03", 2)]]) {
     await review("im3", lines);
@@ -7252,7 +7321,23 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
       pairs.add(pair);
     }
   }
-  assert.ok(parts.size >= 50);
+  for (const pair of [
+    "10.5/general/1.3-1.square-factor",
+    "12.1/specific/1.6-2.quotient",
+    "9.3/specific/2.2-5.polyRate",
+    "11.6/checkpoint/3.2-7.negative-factor",
+    "9.1/specific/4.6-1.independent-candidate",
+    "10.7/checkpoint/5.2-1.independent-5-exponents",
+    "12.9/general/6.2-2.independent-12-left-small",
+    "11.1/specific/7.2-5.independent-18-top-combined",
+    "5.3/general/9.2-1.graphAdjacentFromLengths",
+  ]) assert.ok(pairs.has(pair), pair);
+  // The point (3,0) already gives the radius. No missing leg or square root is required.
+  assert.ok(!parts.has("9.2-4.radius"));
+  assert.ok(!parts.has("7.1-3.independent-14-product-denominators"));
+  assert.ok(!parts.has("2.2-5.polyEstimate"));
+  assert.ok(!parts.has("6.2-2.independent-12-right-small"));
+  assert.ok(!pairs.has("12.1/specific/1.6-2.denominator"));
   assert.ok(!parts.has("1.6-2.denominator"));
   assert.ok(!parts.has("5.3-4.crossing-y"));
   assert.ok(!parts.has("9.2-1.graphCosineFromLengths"));
@@ -7381,6 +7466,9 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
   const actual = () => matches.evaluateAll((nodes) => nodes.map((node) =>
     [node.previousElementSibling.hash.slice("#im3-step-".length), node.textContent]));
   const seen = new Map(await actual());
+  assert.match(seen.get("1.6-2.radical"), /same square root.*different number/is);
+  assert.doesNotMatch(seen.get("1.6-3.radical"), /same square root/i);
+  assert.ok(seen.size >= 150);
   assert.equal(seen.size, expected.size - 1);
   for (const [id, prompts] of expected) {
     if (id === "1.5-4.half") continue;

@@ -2335,7 +2335,11 @@ The comparison uses the latest IM3 attempt through the current cutoff. The attem
 
 Each IM2 result must precede that IM3 attempt. A checkpoint score applies to the original question. A follow-up result applies only to the question beside it. If a student received a hint before the IM3 attempt and answered later, the comparison shows only the first miss and hint. It excludes undated follow-up answers, return problems and paper observations.
 
-**Coverage.** The comparison uses 17 checkpoints and 24 follow-up questions from 25 IM2 lessons. It covers 90 steps in 53 IM3 exercises across all nine modules. Of the 396 steps that refer to IM2 lessons, 64 have a reviewed comparison. The other 26 comparisons cover steps that refer to IM1 and recur in IM2. A lesson reference alone does not establish a match. The report gives no automatic credit.
+**Check what the answer shows.** In IM3 Exercise 1.6-2, a student can calculate the discriminant correctly and then make an error in the radical. IM2 Lesson 10.5 uses the same square root, √72. A second correct answer to that question gives limited evidence. Open the step question for √180. Check the square factor, the coefficient and the number under the radical separately.
+
+In IM3 Exercise 9.2-1, check the missing leg against IM2 Lesson 5.3. Check the sine ratio separately. In Exercise 9.2-4, the point (3, 0) gives the radius directly. An error there does not establish that the student needs practice with the Pythagorean theorem.
+
+**Coverage.** The report compares 19 checkpoints and 44 follow-up questions from 34 IM2 lessons with 152 steps in 77 IM3 exercises. The review covers all nine IM3 modules. Of the 396 steps that refer to IM2 lessons, 88 have a reviewed comparison. The remaining 308 have no verified match to a saved IM2 question. Use the step question to check the method. The other 64 comparisons cover operations that also occur in IM2. A lesson reference alone does not establish a match. The report gives no automatic credit.
 
 ### Compare IM1 steps with IM2 errors on 26 December
 
@@ -2367,6 +2371,19 @@ Use this check when a student misses a step in Advanced Placement (AP) Precalcul
 7. Select **Clear student work** before you change students.
 
 Ten IM3 exercises share seven exact curriculum check identifiers with AP practice. The checks cover polynomial division, logarithm properties, logarithm calculations, sinusoidal models, rational zeros, inverse rules and inverse angles. The tasks can cover different parts of one skill. A total score cannot identify the missed part.
+
+**When both answers need review**, select the link for the missed operation. The report checks 28 pairs of response fields across six skills. Use the new question to check the student's method. Select **Return to the target after help** to give a different problem. The link opens a worksheet without the student record.
+
+| Skill | Compare these steps | Check separately |
+|---|---|---|
+| Polynomial division | First quotient term, first subtraction, constant term or remainder | Check for a missing power before subtraction. |
+| Logarithm graphs | Range, direction, domain boundary or limit at either end | A negative multiplier can reverse the direction. Check the base and the sign. |
+| Logarithm calculations | Order of the two logarithms in a change of base | Check the calculator result separately. |
+| Sinusoidal graphs | Midline or horizontal shift | A signed coefficient requires more evidence than the amplitude. |
+| Rational functions | Zero in the original domain | Check the excluded inputs before canceling factors. |
+| Inverse trigonometric functions | Outer ratio after an inverse angle | Check the principal interval and the triangle separately. |
+
+For the seventh skill, IM3 Exercise 6.1-4 asks the student to solve for an exponent. The AP question asks for an inverse rule. The report shows the earlier score without a link to a repeated error.
 
 The report uses the last submitted IM3 result through the current cutoff for each exercise. It marks corrections. The result must precede the current AP error. The report omits a comparison if a known gap could affect it. A missing comparison gives no evidence of a weakness or of mastery. The comparison does not change grades, placement, standards decisions or MAP Growth results.
 
