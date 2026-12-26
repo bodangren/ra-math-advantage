@@ -1064,3 +1064,18 @@ The model instructions require an explanation for a failed check. The local simu
 The submission and retry routes already excluded the observed presentation. A direct call to the grading function could still send it to a provider. The function now excludes that record before it calls OpenAI or OpenRouter. Both tests recorded zero provider calls for the presentation.
 
 The focused run passed 195 tests in nine suites. Line coverage for the grading function and review component was 99.01 percent. Two Chrome tests passed on the local Worker. The signed-in test checked the Week 1 warning and teacher approval. The offline benchmark ran separately. These checks do not measure live model accuracy, cost or latency. Keep the teacher comparison and spending approval open.
+
+## Capstone skill review on 26 December 2026
+
+The teacher plan and student lesson use the same 41 links to 31 Semester 1 skills. Each weekly list has two to four skills. A student can open individual practice. A teacher can open the class report. The selected row receives keyboard focus after the report loads. Opening a report does not record instruction.
+
+| Week | Review change | Reason |
+| --- | --- | --- |
+| 2 and 4 | Remove the unpaid invoice calculation. | The students compare vendor quotes or classify paid expenses. Neither task asks for a payable balance. |
+| 7 | Use gross pay, deductions and net pay. | All assigned hours use the regular rate. |
+| 11 | Use operating income. | Students compare profits as assumptions change. |
+| 12 | Use the cash balance after a change. | Students compare opening and closing cash in a backup chart. |
+
+The Week 2 links review validation and chart skills. The teacher checks the mean, median and sample standard deviation in the workbook. The 56 skills have no direct measure of sample standard deviation. No capstone grade, link or group task creates independent evidence.
+
+The focused run passed 125 tests in 13 suites. Line coverage for the four selected files was 94.73 percent. Three local Chrome tests passed. The signed-in test used the keyboard to open the Week 1 link for both roles. The manual grading test checked the destinations of all 41 links in each role. The teacher scored all 14 capstone records and corrected the Week 12 reflection. The test checked a retake and a change in the defense outcome. The final grade reached 100 percent. All 56 skill histories remained empty for this synthetic student. The local test enabled skill practice. Teacher approval remains necessary before release.
