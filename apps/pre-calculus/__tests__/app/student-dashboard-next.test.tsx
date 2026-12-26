@@ -123,7 +123,7 @@ describe("AP course dashboard", () => {
     });
     expect(screen.getByRole("link", { name: /Optional practice/ })).toHaveAttribute(
       "href",
-      expect.stringMatching(/^\/student\/lessons\/1\.4#/),
+      `/student/lessons/1.4?exercise=${endBehavior}-independent_practice#optional-practice-2`,
     );
     expect(screen.getByRole("link", { name: "Return to independent practice" })).toHaveAttribute(
       "href",
