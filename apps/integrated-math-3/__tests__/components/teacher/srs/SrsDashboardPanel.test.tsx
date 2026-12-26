@@ -10,7 +10,7 @@ import {
 const defaultClassHealth: ClassHealth = {
   totalActiveStudents: 20,
   practicedToday: 15,
-  avgRetention: 0.85,
+  avgStabilityDays: 0.85,
   totalCards: 500,
 };
 
@@ -69,7 +69,7 @@ describe("SrsDashboardPanel", () => {
       );
 
       expect(screen.getByText("20")).toBeInTheDocument();
-      expect(screen.getByText("Active Students")).toBeInTheDocument();
+      expect(screen.getByText("Students with cards")).toBeInTheDocument();
     });
 
     it("displays practiced today count", () => {
@@ -85,8 +85,8 @@ describe("SrsDashboardPanel", () => {
     });
   });
 
-  describe("retention card", () => {
-    it("displays average retention as percentage", () => {
+  describe("memory strength card", () => {
+    it("displays mean stability in days", () => {
       render(
         <SrsDashboardPanel
           classHealth={defaultClassHealth}
@@ -95,8 +95,8 @@ describe("SrsDashboardPanel", () => {
         />,
       );
 
-      expect(screen.getByText("85%")).toBeInTheDocument();
-      expect(screen.getByText("Avg Retention")).toBeInTheDocument();
+      expect(screen.getByText("0.85 days")).toBeInTheDocument();
+      expect(screen.getByText("Memory strength")).toBeInTheDocument();
     });
 
     it("displays total cards count", () => {
@@ -239,10 +239,10 @@ describe("SrsDashboardPanel", () => {
   });
 
   describe("empty state", () => {
-    it("shows no data message when classHealth is null", () => {
+    it("reports a failed class query", () => {
       render(<SrsDashboardPanel classHealth={null} overdueLoad={null} streaks={[]} />);
 
-      expect(screen.getByText("This class has no practice data.")).toBeInTheDocument();
+      expect(screen.getByText("Could not load.")).toBeInTheDocument();
     });
   });
 
@@ -261,21 +261,21 @@ describe("SrsDashboardPanel", () => {
       expect(overdueCard?.textContent).toContain("0");
     });
 
-    it("handles zero retention", () => {
-      const noRetention: ClassHealth = {
+    it("handles zero stability", () => {
+      const zeroStability: ClassHealth = {
         ...defaultClassHealth,
-        avgRetention: 0,
+        avgStabilityDays: 0,
       };
 
       render(
         <SrsDashboardPanel
-          classHealth={noRetention}
+          classHealth={zeroStability}
           overdueLoad={defaultOverdueLoad}
           streaks={defaultStreaks}
         />,
       );
 
-      expect(screen.getByText("0%")).toBeInTheDocument();
+      expect(screen.getByText("0 days")).toBeInTheDocument();
     });
 
     it("handles no streaks", () => {
@@ -290,40 +290,39 @@ describe("SrsDashboardPanel", () => {
       expect(screen.getByText("No active streaks")).toBeInTheDocument();
     });
 
-    it("handles medium retention with correct color (60%)", () => {
-      const medRetention: ClassHealth = {
-        ...defaultClassHealth,
-        avgRetention: 0.6,
-      };
-
+    it.each([
+      [3.5, "3.5 days"],
+      [1, "1 day"],
+      [0.2, "0.2 days"],
+    ] as const)("uses neutral units for %s", (days, label) => {
       render(
         <SrsDashboardPanel
-          classHealth={medRetention}
+          classHealth={{ ...defaultClassHealth, avgStabilityDays: days }}
           overdueLoad={defaultOverdueLoad}
-          streaks={defaultStreaks}
+          streaks={[]}
         />,
       );
-
-      const retentionEl = screen.getByText("60%");
-      expect(retentionEl).toHaveClass("text-yellow-600");
+      expect(screen.getByText(label)).toHaveClass("text-foreground");
     });
 
-    it("handles very low retention with correct color", () => {
-      const veryLowRetention: ClassHealth = {
-        ...defaultClassHealth,
-        avgRetention: 0.2,
-      };
-
+    it("retains card counts when sessions fail", () => {
       render(
         <SrsDashboardPanel
-          classHealth={veryLowRetention}
+          classHealth={{ ...defaultClassHealth, practicedToday: null }}
           overdueLoad={defaultOverdueLoad}
-          streaks={defaultStreaks}
+          streaks={null}
         />,
       );
+      expect(screen.getByText("Could not load.")).toBeVisible();
+      expect(screen.getByText("0.85 days")).toBeVisible();
+      expect(screen.queryByText(/practiced today|No active streaks/i)).toBeNull();
+    });
 
-      const retentionEl = screen.getByText("20%");
-      expect(retentionEl).toHaveClass("text-red-600");
+    it("retains streaks when cards fail", () => {
+      render(<SrsDashboardPanel classHealth={null} overdueLoad={null} streaks={defaultStreaks} />);
+      expect(screen.getByText("Could not load.")).toBeVisible();
+      expect(screen.getByText("14")).toBeVisible();
+      expect(screen.queryByText("No practice data yet.")).toBeNull();
     });
   });
 });

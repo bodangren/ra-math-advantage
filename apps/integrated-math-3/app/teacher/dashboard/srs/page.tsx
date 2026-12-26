@@ -3,52 +3,28 @@ import { ClassSelector } from "../../lessons/ClassSelector";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import {
+  type SrsDashboardPanelProps,
+  type MisconceptionView,
+  type StrugglingStudentView,
+  type WeakObjectiveView,
   MisconceptionPanel,
   SrsDashboardPanel,
   WeakObjectivesPanel,
   StrugglingStudentsPanel,
 } from "@/components/teacher/srs";
+import { PracticeLoadError } from "@/components/teacher/srs/SrsDashboardPanel";
 
 interface ClassOption {
   id: string;
   name: string;
 }
 
-interface SrsDashboardData {
+interface SrsDashboardData extends SrsDashboardPanelProps {
   classes: ClassOption[];
   currentClassId: string | null;
-  classHealth: {
-    totalActiveStudents: number;
-    practicedToday: number;
-    avgRetention: number;
-    totalCards: number;
-  } | null;
-  overdueLoad: {
-    totalOverdue: number;
-    perStudent: Array<{ studentId: string; overdueCount: number }>;
-  } | null;
-  streaks: Array<{ studentId: string; displayName: string; streak: number }>;
-  weakObjectives: Array<{
-    objectiveId: string;
-    standardCode: string;
-    standardDescription: string;
-    proficientPercent: number;
-    avgRetention: number;
-    strugglingStudentCount: number;
-    priority: "essential" | "supporting" | "extension" | "triaged";
-  }>;
-  strugglingStudents: Array<{
-    studentId: string;
-    displayName: string;
-    overdueCount: number;
-    avgRetention: number;
-    weakestObjective: string;
-  }>;
-  misconceptions: Array<{
-    tag: string;
-    count: number;
-    affectedObjectives: string[];
-  }>;
+  weakObjectives: WeakObjectiveView[] | null;
+  strugglingStudents: StrugglingStudentView[] | null;
+  misconceptions: MisconceptionView[] | null;
 }
 
 interface PageProps {
@@ -66,11 +42,25 @@ export default async function SrsDashboardPage({ searchParams }: PageProps) {
   const claims = await requireTeacherSessionClaims("/auth/login");
   const { classId: selectedClassId } = await searchParams;
 
-  const data: SrsDashboardData | null = await fetchInternalQuery(
+  const data: SrsDashboardData | null | undefined = await fetchInternalQuery(
     internal.teacher.getTeacherSrsDashboardData,
     { userId: claims.sub, classId: selectedClassId },
-  );
+  ).catch(() => undefined);
 
+  const hasCards = (data?.classHealth?.totalCards ?? 0) > 0;
+  const panels = data && [
+    data.streaks,
+    data.weakObjectives,
+    data.strugglingStudents,
+    data.misconceptions,
+  ];
+  const failed =
+    !data?.classHealth && !data?.overdueLoad && panels?.every((panel) => panel === null);
+  const empty =
+    data?.overdueLoad &&
+    data.classHealth?.totalCards === 0 &&
+    data.classHealth.practicedToday === 0 &&
+    panels?.every((panel) => panel?.length === 0);
   const currentClass = data?.classes.find((c) => c.id === data.currentClassId);
   return (
     <div className="max-w-6xl mx-auto space-y-8 py-8">
@@ -81,25 +71,41 @@ export default async function SrsDashboardPage({ searchParams }: PageProps) {
         </p>
       </div>
 
-      {data && currentClass ? (
+      {data === undefined ? (
+        <PracticeLoadError />
+      ) : data && currentClass ? (
         <div className="space-y-6">
           <ClassSelector
             classes={data.classes.map(({ id, name }) => ({ classId: id, className: name }))}
             selectedClassId={currentClass.id}
           />
-          <SrsDashboardPanel
-            classHealth={data.classHealth}
-            overdueLoad={data.overdueLoad}
-            streaks={data.streaks}
-          />
+          {failed ? (
+            <PracticeLoadError />
+          ) : empty ? (
+            <p>No practice data yet.</p>
+          ) : (
+            <>
+              <SrsDashboardPanel
+                classHealth={data.classHealth}
+                overdueLoad={data.overdueLoad}
+                streaks={data.streaks}
+              />
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <WeakObjectivesPanel objectives={data.weakObjectives} />
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {(hasCards || data.weakObjectives?.length !== 0) && (
+                  <WeakObjectivesPanel objectives={data.weakObjectives} />
+                )}
 
-            <StrugglingStudentsPanel students={data.strugglingStudents} />
-          </div>
+                {(hasCards || data.strugglingStudents?.length !== 0) && (
+                  <StrugglingStudentsPanel students={data.strugglingStudents} />
+                )}
+              </div>
 
-          <MisconceptionPanel misconceptions={data.misconceptions} />
+              {(hasCards || data.misconceptions?.length !== 0) && (
+                <MisconceptionPanel misconceptions={data.misconceptions} />
+              )}
+            </>
+          )}
         </div>
       ) : data?.classes.length === 0 ? (
         <p>

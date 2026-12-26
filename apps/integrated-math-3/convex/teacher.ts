@@ -1590,7 +1590,7 @@ export const getTeacherSrsDashboardData = internalQuery({
             .withIndex("by_student", (q) => q.eq("studentId", studentId))
             .collect(),
         ),
-      ),
+      ).catch(() => null),
       Promise.all(
         studentIds.map((studentId) =>
           ctx.db
@@ -1598,17 +1598,21 @@ export const getTeacherSrsDashboardData = internalQuery({
             .withIndex("by_student", (q) => q.eq("studentId", studentId))
             .collect(),
         ),
+      ).catch(() => null),
+      Promise.all(studentIds.map((studentId) => ctx.db.get("profiles", studentId))).catch(
+        () => null,
       ),
-      Promise.all(studentIds.map((studentId) => ctx.db.get("profiles", studentId))),
     ]);
 
     const profilesMap = new Map(
-      profilesResults.filter((p): p is NonNullable<typeof p> => p !== null).map((p) => [p._id, p]),
+      (profilesResults ?? [])
+        .filter((p): p is NonNullable<typeof p> => p !== null)
+        .map((p) => [p._id, p]),
     );
 
     let totalActiveStudents = 0;
     let practicedToday = 0;
-    let totalRetention = 0;
+    let totalStability = 0;
     let cardCount = 0;
 
     const perStudentOverdue: Array<{ studentId: string; overdueCount: number }> = [];
@@ -1619,14 +1623,14 @@ export const getTeacherSrsDashboardData = internalQuery({
 
     for (let i = 0; i < activeStudents.length; i++) {
       const enrollment = activeStudents[i];
-      const cards = cardsArrays[i];
-      const sessions = sessionsArrays[i];
+      const cards = cardsArrays?.[i] ?? [];
+      const sessions = sessionsArrays?.[i] ?? [];
       const profile = profilesMap.get(enrollment.studentId);
 
       if (cards.length > 0) {
         totalActiveStudents++;
         for (const card of cards) {
-          totalRetention += card.stability;
+          totalStability += card.stability;
           cardCount++;
         }
       }
@@ -1635,8 +1639,6 @@ export const getTeacherSrsDashboardData = internalQuery({
       const overdueCount = overdueCards.length;
       totalOverdue += overdueCount;
       perStudentOverdue.push({ studentId: enrollment.studentId, overdueCount });
-
-      if (!profile) continue;
 
       const completedSessions = sessions.filter((s) => s.completedAt !== undefined);
       if (completedSessions.length === 0) continue;
@@ -1647,6 +1649,8 @@ export const getTeacherSrsDashboardData = internalQuery({
       if (practicedTodaySession) {
         practicedToday++;
       }
+
+      if (!profile) continue;
 
       const uniqueDays = Array.from(
         new Set(
@@ -1685,34 +1689,33 @@ export const getTeacherSrsDashboardData = internalQuery({
 
     studentStreaks.sort((a, b) => b.streak - a.streak);
 
-    const avgRetention = cardCount > 0 ? totalRetention / cardCount : 0;
+    const avgStabilityDays = cardCount > 0 ? totalStability / cardCount : 0;
 
+    // A null result identifies a failed lookup. Empty lists are successful reads.
     const [weakObjectives, strugglingStudents, misconceptions] = await Promise.all([
-      getWeakObjectivesHandler(ctx, { classId: currentClassId as unknown as string }).catch(
-        () => [],
-      ),
-      getStrugglingStudentsHandler(ctx, { classId: currentClassId as unknown as string }).catch(
-        () => [],
-      ),
-      getMisconceptionSummaryHandler(ctx, { classId: currentClassId as unknown as string }).catch(
-        () => [],
-      ),
+      getWeakObjectivesHandler(ctx, { classId: currentClassId }).catch(() => null),
+      getStrugglingStudentsHandler(ctx, { classId: currentClassId }).catch(() => null),
+      getMisconceptionSummaryHandler(ctx, { classId: currentClassId }).catch(() => null),
     ]);
 
     return {
       classes: activeClasses.map((c) => ({ id: c._id, name: c.name })),
       currentClassId,
-      classHealth: {
-        totalActiveStudents,
-        practicedToday,
-        avgRetention,
-        totalCards: cardCount,
-      },
-      overdueLoad: {
-        totalOverdue,
-        perStudent: perStudentOverdue,
-      },
-      streaks: studentStreaks.slice(0, 5),
+      classHealth: cardsArrays
+        ? {
+            totalActiveStudents,
+            practicedToday: sessionsArrays ? practicedToday : null,
+            avgStabilityDays,
+            totalCards: cardCount,
+          }
+        : null,
+      overdueLoad: cardsArrays
+        ? {
+            totalOverdue,
+            perStudent: perStudentOverdue,
+          }
+        : null,
+      streaks: sessionsArrays && profilesResults ? studentStreaks.slice(0, 5) : null,
       weakObjectives,
       strugglingStudents,
       misconceptions,

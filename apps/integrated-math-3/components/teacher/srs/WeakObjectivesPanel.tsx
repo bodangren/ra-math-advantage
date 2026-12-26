@@ -1,6 +1,8 @@
 "use client";
 
-import { Target, AlertTriangle } from "lucide-react";
+import { PracticeLoadError } from "./SrsDashboardPanel";
+
+import { AlertTriangle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { ObjectivePriority } from "@math-platform/srs-engine";
 
@@ -15,7 +17,7 @@ export interface WeakObjectiveView {
 }
 
 export interface WeakObjectivesPanelProps {
-  objectives: WeakObjectiveView[];
+  objectives: WeakObjectiveView[] | null;
   isLoading?: boolean;
   onObjectiveClick?: (objectiveId: string) => void;
 }
@@ -86,17 +88,17 @@ export function WeakObjectivesPanel({
     );
   }
 
-  if (objectives.length === 0) {
+  if (!objectives?.length) {
     return (
       <div className="bg-card border border-border rounded-lg p-6 shadow-sm">
         <h2 className="text-xl font-semibold text-foreground mb-4">Weak Objectives</h2>
-        <div className="flex flex-col items-center justify-center py-8 text-center">
-          <Target className="h-10 w-10 text-green-500 mb-2" aria-hidden="true" />
-          <p className="text-sm text-foreground font-medium">All objectives on track</p>
-          <p className="text-xs text-muted-foreground mt-1">
-            No objectives have proficiency below 50%
+        {objectives === null ? (
+          <PracticeLoadError />
+        ) : (
+          <p className="text-sm text-muted-foreground">
+            No objectives flagged below 50% proficiency.
           </p>
-        </div>
+        )}
       </div>
     );
   }

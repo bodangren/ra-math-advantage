@@ -23,9 +23,9 @@ async function getAuthorizedTeacher(
 
 /**
  * Internal query that returns aggregated class-level SRS health (total
- * active students, students who practiced today, average retention, total
+ * active students, students who practiced today, average stability in days, total
  * cards) for a teacher-owned class.
- * @returns {Promise<{ totalActiveStudents: number; practicedToday: number; avgRetention: number; totalCards: number } | null>} Class SRS health summary, or null when the caller is not authorized
+ * @returns {Promise<{ totalActiveStudents: number; practicedToday: number; avgStabilityDays: number; totalCards: number } | null>} Class SRS health summary, or null when the caller is not authorized
  */
 export const getClassSrsHealth = internalQuery({
   args: {
@@ -61,7 +61,7 @@ export const getClassSrsHealth = internalQuery({
 
     let totalActiveStudents = 0;
     let practicedToday = 0;
-    let totalRetention = 0;
+    let totalStability = 0;
     let cardCount = 0;
 
     const studentIds = activeStudents.map((e) => e.studentId);
@@ -89,7 +89,7 @@ export const getClassSrsHealth = internalQuery({
       if (cards.length > 0) {
         totalActiveStudents++;
         for (const card of cards) {
-          totalRetention += card.stability;
+          totalStability += card.stability;
           cardCount++;
         }
       }
@@ -102,12 +102,12 @@ export const getClassSrsHealth = internalQuery({
       }
     }
 
-    const avgRetention = cardCount > 0 ? totalRetention / cardCount : 0;
+    const avgStabilityDays = cardCount > 0 ? totalStability / cardCount : 0;
 
     return {
       totalActiveStudents,
       practicedToday,
-      avgRetention,
+      avgStabilityDays,
       totalCards: cardCount,
     };
   },
@@ -389,7 +389,7 @@ export type StrugglingStudentView = {
   studentId: string;
   displayName: string;
   overdueCount: number;
-  avgRetention: number;
+  avgStabilityDays: number;
   weakestObjective: string;
 };
 
@@ -436,7 +436,7 @@ export async function getStrugglingStudentsHandler(
     }
 
     const overdueCount = cards.filter((c) => c.dueDate < now).length;
-    const avgRetention = cards.reduce((sum, c) => sum + c.stability, 0) / cards.length;
+    const avgStabilityDays = cards.reduce((sum, c) => sum + c.stability, 0) / cards.length;
 
     const objectiveStats = new Map<
       string,
@@ -479,7 +479,7 @@ export async function getStrugglingStudentsHandler(
       studentId: activeStudents[i].studentId,
       displayName: profile?.displayName ?? profile?.username ?? "Unknown",
       overdueCount,
-      avgRetention,
+      avgStabilityDays,
       weakestObjective,
     });
   }
@@ -488,7 +488,7 @@ export async function getStrugglingStudentsHandler(
     if (b.overdueCount !== a.overdueCount) {
       return b.overdueCount - a.overdueCount;
     }
-    return a.avgRetention - b.avgRetention;
+    return a.avgStabilityDays - b.avgStabilityDays;
   });
 
   return results.slice(0, limit);
@@ -496,7 +496,7 @@ export async function getStrugglingStudentsHandler(
 
 /**
  * Internal query that returns the top-N students with the highest overdue
- * card counts and lowest average retention in a teacher-owned class.
+ * card counts and lowest average stability in days in a teacher-owned class.
  * @returns {Promise<StrugglingStudentView[] | null>} Array of struggling-student views (default limit 10), or null when the caller is not authorized
  */
 export const getStrugglingStudents = internalQuery({

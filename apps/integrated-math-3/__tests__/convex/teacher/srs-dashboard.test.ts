@@ -1,6 +1,8 @@
 import { describe, it, expect, vi } from "vitest";
+import { getTeacherSrsDashboardData } from "@/convex/teacher";
 import type { Id } from "@/convex/_generated/dataModel";
 import {
+  getClassSrsHealth,
   getWeakObjectivesHandler,
   getStrugglingStudentsHandler,
   getMisconceptionSummaryHandler,
@@ -168,6 +170,8 @@ function makeTeacherSrsMockCtx(
             fn(mockQ);
           }
           return {
+            take: async (n: number) =>
+              cards.filter((c) => c.studentId === capturedStudentId).slice(0, n),
             collect: vi
               .fn()
               .mockResolvedValue(
@@ -241,6 +245,7 @@ function makeTeacherSrsMockCtx(
             fn(mockQ);
           }
           return {
+            collect: vi.fn().mockResolvedValue(classes),
             first: vi
               .fn()
               .mockResolvedValue(classes.find((c) => c._id === capturedClassId) ?? null),
@@ -336,7 +341,11 @@ function makeTeacherSrsMockCtx(
     };
   });
 
-  const mockGet = vi.fn().mockImplementation((tableName: string, id: string) => {
+  const mockGet = vi.fn().mockImplementation((tableName: string, id?: string) => {
+    if (!id) {
+      if (tableName === "teacher-1") return Promise.resolve({ _id: tableName, role: "teacher" });
+      return Promise.resolve(classes.find((c) => c._id === tableName) ?? null);
+    }
     if (tableName === "profiles") {
       return Promise.resolve(profiles.find((p) => p._id === id) ?? null);
     }
@@ -363,60 +372,122 @@ async function getClassSrsHealthHandler(
   ctx: import("@/convex/_generated/server").QueryCtx,
   args: { classId: string },
 ) {
-  const classDocId = args.classId as Id<"classes">;
-
-  const enrollments = await ctx.db
-    .query("class_enrollments")
-    .withIndex("by_class", (q) => q.eq("classId", classDocId))
-    .collect();
-
-  const activeStudents = enrollments.filter((e) => e.status === "active");
-  const studentIds = activeStudents.map((e) => e.studentId);
-
-  const now = Date.now();
-  const todayStart = new Date(now);
-  todayStart.setUTCHours(0, 0, 0, 0);
-  const todayStartMs = todayStart.getTime();
-
-  let totalActiveStudents = 0;
-  let practicedToday = 0;
-  let totalRetention = 0;
-  let cardCount = 0;
-
-  for (const studentId of studentIds) {
-    const cards = await ctx.db
-      .query("srs_cards")
-      .withIndex("by_student", (q) => q.eq("studentId", studentId))
-      .collect();
-
-    if (cards.length > 0) {
-      totalActiveStudents++;
-      for (const card of cards) {
-        totalRetention += card.stability;
-        cardCount++;
-      }
+  return (
+    getClassSrsHealth as unknown as {
+      _handler(
+        ctx: unknown,
+        args: { userId: string; classId: string },
+      ): Promise<{
+        totalActiveStudents: number;
+        practicedToday: number;
+        avgStabilityDays: number;
+        totalCards: number;
+      } | null>;
     }
-
-    const sessions = await ctx.db
-      .query("srs_sessions")
-      .withIndex("by_student", (q) => q.eq("studentId", studentId))
-      .collect();
-
-    const completedToday = sessions.some((s) => s.completedAt && s.completedAt >= todayStartMs);
-    if (completedToday) {
-      practicedToday++;
-    }
-  }
-
-  const avgRetention = cardCount > 0 ? totalRetention / cardCount : 0;
-
-  return {
-    totalActiveStudents,
-    practicedToday,
-    avgRetention,
-    totalCards: cardCount,
-  };
+  )._handler(ctx, { ...args, userId: "teacher-1" });
 }
+
+describe("getTeacherSrsDashboardData", () => {
+  async function load(failedTable?: string) {
+    const classId = "class-1" as Id<"classes">;
+    const studentId = "s1" as Id<"profiles">;
+    const { db } = makeTeacherSrsMockCtx({
+      classes: [{ _id: classId, name: "Math", teacherId: "teacher-1" as Id<"profiles"> }],
+      enrollments: [
+        {
+          _id: "e" as Id<"class_enrollments">,
+          classId,
+          studentId,
+          status: "active",
+          createdAt: 0,
+          updatedAt: 0,
+          enrolledAt: 0,
+        },
+      ],
+      profiles: [
+        {
+          _id: studentId,
+          role: "student",
+          username: "Taylor",
+          organizationId: "org" as Id<"organizations">,
+        },
+      ],
+      cards: [2, 5].map((stability, i) => ({
+        _id: String(i) as Id<"srs_cards">,
+        studentId,
+        objectiveId: "F.IF.1",
+        problemFamilyId: "set",
+        stability,
+        difficulty: 3,
+        state: "review" as const,
+        dueDate: "2020-01-01T00:00:00Z",
+        elapsedDays: 0,
+        scheduledDays: 1,
+        reps: 1,
+        lapses: 0,
+        createdAt: 0,
+        updatedAt: 0,
+      })),
+      sessions: [
+        {
+          _id: "session" as Id<"srs_sessions">,
+          studentId,
+          startedAt: 0,
+          completedAt: Date.now(),
+          completedCards: 2,
+          plannedCards: 2,
+          config: {},
+        },
+      ],
+    });
+    const query = (table: string) => {
+      if (table !== failedTable) return db.query(table);
+      const failure = {
+        withIndex: () => failure,
+        filter: () => failure,
+        collect: async () => {
+          throw new Error("query failed");
+        },
+      };
+      return failure;
+    };
+    return (
+      getTeacherSrsDashboardData as unknown as {
+        _handler(ctx: unknown, args: { userId: string; classId: string }): Promise<unknown>;
+      }
+    )._handler({ db: { ...db, query } }, { userId: "teacher-1", classId });
+  }
+  it("reports card-weighted stability in days and preserves empty findings", async () => {
+    expect(await load()).toMatchObject({
+      classHealth: { avgStabilityDays: 3.5, totalCards: 2, practicedToday: 1 },
+      strugglingStudents: [{ avgStabilityDays: 3.5, overdueCount: 2 }],
+      misconceptions: [],
+    });
+  });
+  it("distinguishes a failed misconception lookup from an empty result", async () => {
+    expect(await load("srs_review_log")).toMatchObject({
+      misconceptions: null,
+      weakObjectives: null,
+      strugglingStudents: [{ overdueCount: 2 }],
+    });
+  });
+  it("keeps the cards when sessions fail", async () => {
+    expect(await load("srs_sessions")).toMatchObject({
+      classHealth: { practicedToday: null, totalCards: 2 },
+      streaks: null,
+      strugglingStudents: [{ overdueCount: 2 }],
+    });
+  });
+  it("keeps streaks when cards fail", async () => {
+    expect(await load("srs_cards")).toMatchObject({
+      classHealth: null,
+      overdueLoad: null,
+      streaks: [{ displayName: "Taylor", streak: 1 }],
+      strugglingStudents: null,
+      misconceptions: [],
+    });
+  });
+});
 
 async function getOverdueLoadHandler(
   ctx: import("@/convex/_generated/server").QueryCtx,
@@ -530,7 +601,7 @@ async function getPracticeStreaksHandler(
 }
 
 describe("getClassSrsHealthHandler", () => {
-  it("returns zero counts when no students enrolled", async () => {
+  it("does not disclose health for an unavailable class", async () => {
     const { db } = makeTeacherSrsMockCtx({ classes: [] });
 
     const result = await getClassSrsHealthHandler(
@@ -538,11 +609,7 @@ describe("getClassSrsHealthHandler", () => {
       { classId: "nonexistent" },
     );
 
-    expect(result).not.toBeNull();
-    expect(result!.totalActiveStudents).toBe(0);
-    expect(result!.practicedToday).toBe(0);
-    expect(result!.avgRetention).toBe(0);
-    expect(result!.totalCards).toBe(0);
+    expect(result).toBeNull();
   });
 
   it("returns zero counts for class with no enrollments", async () => {
@@ -560,7 +627,7 @@ describe("getClassSrsHealthHandler", () => {
     expect(result).not.toBeNull();
     expect(result!.totalActiveStudents).toBe(0);
     expect(result!.practicedToday).toBe(0);
-    expect(result!.avgRetention).toBe(0);
+    expect(result!.avgStabilityDays).toBe(0);
     expect(result!.totalCards).toBe(0);
   });
 
@@ -638,7 +705,7 @@ describe("getClassSrsHealthHandler", () => {
     expect(result!.totalCards).toBe(2);
   });
 
-  it("calculates average retention across all cards", async () => {
+  it("calculates mean stability across all cards", async () => {
     const classId = "class-1" as Id<"classes">;
     const student1Id = "student-1" as Id<"profiles">;
 
@@ -699,7 +766,7 @@ describe("getClassSrsHealthHandler", () => {
 
     expect(result).not.toBeNull();
     expect(result!.totalCards).toBe(2);
-    expect(result!.avgRetention).toBe(50);
+    expect(result!.avgStabilityDays).toBe(50);
   });
 
   it("counts students who practiced today", async () => {
@@ -1427,7 +1494,7 @@ describe("getStrugglingStudentsHandler", () => {
     expect(result).toEqual([]);
   });
 
-  it("returns students ranked by overdue count then avg retention", async () => {
+  it("returns students ranked by overdue count then average stability", async () => {
     const classId = "class-1" as Id<"classes">;
     const student1Id = "student-1" as Id<"profiles">;
     const student2Id = "student-2" as Id<"profiles">;
@@ -1598,16 +1665,16 @@ describe("getStrugglingStudentsHandler", () => {
     expect(result).toHaveLength(3);
     expect(result[0].studentId).toBe(student1Id);
     expect(result[0].overdueCount).toBe(2);
-    expect(result[0].avgRetention).toBe(15);
+    expect(result[0].avgStabilityDays).toBe(15);
     expect(result[0].weakestObjective).toBe("obj-a");
 
     expect(result[1].studentId).toBe(student2Id);
     expect(result[1].overdueCount).toBe(1);
-    expect(result[1].avgRetention).toBe(20);
+    expect(result[1].avgStabilityDays).toBe(20);
 
     expect(result[2].studentId).toBe(student3Id);
     expect(result[2].overdueCount).toBe(0);
-    expect(result[2].avgRetention).toBe(35);
+    expect(result[2].avgStabilityDays).toBe(35);
   });
 
   it("includes correct student names", async () => {

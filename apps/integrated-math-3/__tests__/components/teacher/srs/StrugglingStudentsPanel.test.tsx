@@ -10,14 +10,14 @@ const defaultStudents: StrugglingStudentView[] = [
     studentId: "s1",
     displayName: "Alice Chen",
     overdueCount: 15,
-    avgRetention: 0.65,
+    avgStabilityDays: 0.65,
     weakestObjective: "F.IF.1",
   },
   {
     studentId: "s2",
     displayName: "Bob Martinez",
     overdueCount: 12,
-    avgRetention: 0.58,
+    avgStabilityDays: 0.58,
     weakestObjective: "F.IF.2",
   },
 ];
@@ -27,13 +27,13 @@ describe("StrugglingStudentsPanel", () => {
     it("renders section title", () => {
       render(<StrugglingStudentsPanel students={defaultStudents} />);
 
-      expect(screen.getByText("Struggling Students")).toBeInTheDocument();
+      expect(screen.getByText("Student practice")).toBeInTheDocument();
     });
 
-    it("displays count of students needing attention", () => {
+    it("counts only students with overdue cards", () => {
       render(<StrugglingStudentsPanel students={defaultStudents} />);
 
-      expect(screen.getByText("2 need attention")).toBeInTheDocument();
+      expect(screen.getByText("Showing 2 with overdue cards.")).toBeInTheDocument();
     });
   });
 
@@ -55,15 +55,15 @@ describe("StrugglingStudentsPanel", () => {
     it("displays weakest objective", () => {
       render(<StrugglingStudentsPanel students={defaultStudents} />);
 
-      expect(screen.getByText("Weak: F.IF.1")).toBeInTheDocument();
-      expect(screen.getByText("Weak: F.IF.2")).toBeInTheDocument();
+      expect(screen.getByText("Lowest memory strength for F.IF.1")).toBeInTheDocument();
+      expect(screen.getByText("Lowest memory strength for F.IF.2")).toBeInTheDocument();
     });
 
-    it("displays retention percentages", () => {
+    it("displays memory strength in days", () => {
       render(<StrugglingStudentsPanel students={defaultStudents} />);
 
-      expect(screen.getByText("65%")).toBeInTheDocument();
-      expect(screen.getByText("58%")).toBeInTheDocument();
+      expect(screen.getByText("0.65 days")).toBeInTheDocument();
+      expect(screen.getByText("0.58 days")).toBeInTheDocument();
     });
   });
 
@@ -103,11 +103,11 @@ describe("StrugglingStudentsPanel", () => {
   });
 
   describe("empty state", () => {
-    it("shows success message when no struggling students", () => {
+    it("states when no students are flagged", () => {
       render(<StrugglingStudentsPanel students={[]} />);
 
-      expect(screen.getByText("No struggling students")).toBeInTheDocument();
-      expect(screen.getByText("All students are on track with their practice")).toBeInTheDocument();
+      expect(screen.getByText("No students flagged.")).toBeInTheDocument();
+      expect(screen.queryByText(/on track/i)).toBeNull();
     });
   });
 
@@ -120,48 +120,17 @@ describe("StrugglingStudentsPanel", () => {
     });
   });
 
-  describe("retention color coding", () => {
-    it("applies green for high retention", () => {
-      const highRetention: StrugglingStudentView[] = [
-        {
-          ...defaultStudents[0],
-          avgRetention: 0.85,
-        },
-      ];
-
-      render(<StrugglingStudentsPanel students={highRetention} />);
-
-      const retentionEl = screen.getByText("85%");
-      expect(retentionEl).toHaveClass("text-green-600");
-    });
-
-    it("applies yellow for medium retention", () => {
-      const medRetention: StrugglingStudentView[] = [
-        {
-          ...defaultStudents[0],
-          avgRetention: 0.65,
-        },
-      ];
-
-      render(<StrugglingStudentsPanel students={medRetention} />);
-
-      const retentionEl = screen.getByText("65%");
-      expect(retentionEl).toHaveClass("text-yellow-600");
-    });
-
-    it("applies red for low retention", () => {
-      const lowRetention: StrugglingStudentView[] = [
-        {
-          ...defaultStudents[0],
-          avgRetention: 0.35,
-        },
-      ];
-
-      render(<StrugglingStudentsPanel students={lowRetention} />);
-
-      const retentionEl = screen.getByText("35%");
-      expect(retentionEl).toHaveClass("text-red-600");
-    });
+  it.each([
+    [3.5, "3.5 days"],
+    [1, "1 day"],
+    [0.35, "0.35 days"],
+    [0, "0 days"],
+  ] as const)("uses neutral units for %s", (days, label) => {
+    render(
+      <StrugglingStudentsPanel students={[{ ...defaultStudents[0], avgStabilityDays: days }]} />,
+    );
+    expect(screen.getByText("Memory strength")).toBeInTheDocument();
+    expect(screen.getByText(label)).toHaveClass("text-foreground");
   });
 
   describe("edge cases", () => {
@@ -178,19 +147,6 @@ describe("StrugglingStudentsPanel", () => {
       expect(screen.getByText("0")).toBeInTheDocument();
     });
 
-    it("handles zero retention", () => {
-      const noRetention: StrugglingStudentView[] = [
-        {
-          ...defaultStudents[0],
-          avgRetention: 0,
-        },
-      ];
-
-      render(<StrugglingStudentsPanel students={noRetention} />);
-
-      expect(screen.getByText("—")).toBeInTheDocument();
-    });
-
     it("handles empty weakest objective", () => {
       const noWeakest: StrugglingStudentView[] = [
         {
@@ -201,7 +157,7 @@ describe("StrugglingStudentsPanel", () => {
 
       render(<StrugglingStudentsPanel students={noWeakest} />);
 
-      expect(screen.queryByText(/Weak:/)).not.toBeInTheDocument();
+      expect(screen.queryByText(/Lowest memory strength/)).not.toBeInTheDocument();
     });
   });
 });

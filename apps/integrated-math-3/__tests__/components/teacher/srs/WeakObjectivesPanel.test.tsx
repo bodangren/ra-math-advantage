@@ -94,11 +94,11 @@ describe("WeakObjectivesPanel", () => {
   });
 
   describe("empty state", () => {
-    it("shows success message when no weak objectives", () => {
+    it("reports the threshold without inferring mastery", () => {
       render(<WeakObjectivesPanel objectives={[]} />);
 
-      expect(screen.getByText("All objectives on track")).toBeInTheDocument();
-      expect(screen.getByText("No objectives have proficiency below 50%")).toBeInTheDocument();
+      expect(screen.queryByText(/on track/i)).toBeNull();
+      expect(screen.getByText("No objectives flagged below 50% proficiency.")).toBeInTheDocument();
     });
   });
 

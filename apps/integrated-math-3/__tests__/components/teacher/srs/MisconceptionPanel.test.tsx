@@ -112,11 +112,11 @@ describe("MisconceptionPanel", () => {
   });
 
   describe("empty state", () => {
-    it("shows success message when no misconceptions", () => {
+    it("reports the time period without inferring understanding", () => {
       render(<MisconceptionPanel misconceptions={[]} />);
 
-      expect(screen.getByText("No misconceptions detected")).toBeInTheDocument();
-      expect(screen.getByText("Students are showing strong understanding")).toBeInTheDocument();
+      expect(screen.getByText("No misconceptions flagged in the past 7 days.")).toBeInTheDocument();
+      expect(screen.queryByText(/strong understanding/i)).toBeNull();
     });
 
     it("hides chart when no misconceptions", () => {

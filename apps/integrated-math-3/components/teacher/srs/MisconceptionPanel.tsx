@@ -1,8 +1,10 @@
 "use client";
 
+import { PracticeLoadError } from "./SrsDashboardPanel";
+
 import { useState } from "react";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from "recharts";
-import { Brain, Clock } from "lucide-react";
+import { Clock } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export interface MisconceptionView {
@@ -12,7 +14,7 @@ export interface MisconceptionView {
 }
 
 export interface MisconceptionPanelProps {
-  misconceptions: MisconceptionView[];
+  misconceptions: MisconceptionView[] | null;
   isLoading?: boolean;
   onTimeWindowChange?: (days: number) => void;
 }
@@ -85,12 +87,12 @@ export function MisconceptionPanel({
     );
   }
 
-  if (misconceptions.length === 0) {
+  if (!misconceptions?.length) {
     return (
       <div className="bg-card border border-border rounded-lg p-6 shadow-sm">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-xl font-semibold text-foreground">Misconception Diagnostics</h2>
-          {onTimeWindowChange && (
+          {misconceptions && onTimeWindowChange && (
             <div className="flex items-center gap-1 bg-muted rounded-md p-1">
               {TIME_WINDOWS.map((window) => (
                 <button
@@ -109,13 +111,13 @@ export function MisconceptionPanel({
             </div>
           )}
         </div>
-        <div className="flex flex-col items-center justify-center py-12 text-center">
-          <Brain className="h-10 w-10 text-green-500 mb-2" aria-hidden="true" />
-          <p className="text-sm text-foreground font-medium">No misconceptions detected</p>
-          <p className="text-xs text-muted-foreground mt-1">
-            Students are showing strong understanding
+        {misconceptions === null ? (
+          <PracticeLoadError />
+        ) : (
+          <p className="text-sm text-muted-foreground">
+            No misconceptions flagged in the past {selectedWindow} days.
           </p>
-        </div>
+        )}
       </div>
     );
   }

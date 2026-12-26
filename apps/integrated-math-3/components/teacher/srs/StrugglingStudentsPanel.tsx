@@ -1,5 +1,6 @@
 "use client";
 
+import { PracticeLoadError, memoryStrength } from "./SrsDashboardPanel";
 import Link from "next/link";
 import { AlertCircle, TrendingDown, User } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -8,12 +9,12 @@ export interface StrugglingStudentView {
   studentId: string;
   displayName: string;
   overdueCount: number;
-  avgRetention: number;
+  avgStabilityDays: number;
   weakestObjective: string;
 }
 
 export interface StrugglingStudentsPanelProps {
-  students: StrugglingStudentView[];
+  students: StrugglingStudentView[] | null;
   isLoading?: boolean;
   onStudentClick?: (studentId: string) => void;
 }
@@ -33,13 +34,6 @@ function StudentCard({
   rank: number;
   onClick?: (studentId: string) => void;
 }) {
-  const retentionColor =
-    student.avgRetention >= 0.8
-      ? "text-green-600"
-      : student.avgRetention >= 0.5
-        ? "text-yellow-600"
-        : "text-red-600";
-
   return (
     <Link
       href={`/teacher/students?id=${encodeURIComponent(student.studentId)}`}
@@ -62,9 +56,9 @@ function StudentCard({
             <p className="font-medium text-foreground underline break-words">
               {student.displayName}
             </p>
-            {student.weakestObjective && (
-              <p className="text-xs text-muted-foreground truncate">
-                Weak: {student.weakestObjective}
+            {student.overdueCount > 0 && student.weakestObjective && (
+              <p className="text-xs text-muted-foreground break-words">
+                Lowest memory strength for {student.weakestObjective}
               </p>
             )}
           </div>
@@ -89,20 +83,22 @@ function StudentCard({
           </div>
 
           <div className="text-right">
-            <p className={cn("text-lg font-bold font-mono-num", retentionColor)}>
-              {student.avgRetention > 0 ? `${(student.avgRetention * 100).toFixed(0)}%` : "—"}
+            <p className="text-lg font-bold font-mono-num text-foreground">
+              {memoryStrength.format(student.avgStabilityDays)}
             </p>
-            <p className="text-xs text-muted-foreground">retention</p>
+            <p className="text-xs text-muted-foreground">Memory strength</p>
           </div>
         </div>
       </div>
 
-      <div className="mt-2 pt-2 border-t border-border">
-        <div className="flex items-center gap-1 text-xs text-muted-foreground">
-          <TrendingDown className="h-3 w-3" aria-hidden="true" />
-          <span>Rank #{rank + 1} by urgency</span>
+      {student.overdueCount > 0 && (
+        <div className="mt-2 pt-2 border-t border-border">
+          <div className="flex items-center gap-1 text-xs text-muted-foreground">
+            <TrendingDown className="h-3 w-3" aria-hidden="true" />
+            <span>Rank #{rank + 1} by urgency</span>
+          </div>
         </div>
-      </div>
+      )}
     </Link>
   );
 }
@@ -121,7 +117,7 @@ export function StrugglingStudentsPanel({
   if (isLoading) {
     return (
       <div className="bg-card border border-border rounded-lg p-6 shadow-sm">
-        <h2 className="text-xl font-semibold text-foreground mb-4">Struggling Students</h2>
+        <h2 className="text-xl font-semibold text-foreground mb-4">Student practice</h2>
         <div className="space-y-3">
           {[...Array(3)].map((_, i) => (
             <div key={i} className="h-20 bg-muted/50 rounded-lg animate-pulse" />
@@ -131,30 +127,21 @@ export function StrugglingStudentsPanel({
     );
   }
 
-  if (students.length === 0) {
-    return (
-      <div className="bg-card border border-border rounded-lg p-6 shadow-sm">
-        <h2 className="text-xl font-semibold text-foreground mb-4">Struggling Students</h2>
-        <div className="flex flex-col items-center justify-center py-8 text-center">
-          <User className="h-10 w-10 text-green-500 mb-2" aria-hidden="true" />
-          <p className="text-sm text-foreground font-medium">No struggling students</p>
-          <p className="text-xs text-muted-foreground mt-1">
-            All students are on track with their practice
-          </p>
-        </div>
-      </div>
-    );
-  }
+  const flagged = students?.filter((student) => student.overdueCount > 0).length;
 
   return (
     <div className="bg-card border border-border rounded-lg p-6 shadow-sm">
-      <div className="flex items-center justify-between mb-4">
-        <h2 className="text-xl font-semibold text-foreground">Struggling Students</h2>
-        <span className="text-xs text-muted-foreground">{students.length} need attention</span>
-      </div>
+      <h2 className="text-xl font-semibold text-foreground">Student practice</h2>
+      {students === null ? (
+        <PracticeLoadError />
+      ) : (
+        <p className="text-sm text-muted-foreground mb-4">
+          {flagged ? `Showing ${flagged} with overdue cards.` : "No students flagged."}
+        </p>
+      )}
 
       <div className="space-y-3">
-        {students.map((student, index) => (
+        {students?.map((student, index) => (
           <StudentCard
             key={student.studentId}
             student={student}
@@ -164,7 +151,7 @@ export function StrugglingStudentsPanel({
         ))}
       </div>
 
-      {onStudentClick && (
+      {students && students.length > 0 && onStudentClick && (
         <div className="mt-4 pt-4 border-t border-border">
           <p className="text-xs text-muted-foreground text-center">
             Select a student to review their practice.
