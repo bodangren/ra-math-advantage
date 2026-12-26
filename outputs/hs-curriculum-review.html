@@ -53653,7 +53653,7 @@
           "Earlier direct rows": "",
           "Later direct rows": "750",
           "Related code rows to check": "",
-          "Follow-up": "Check the earlier complex-number sequence. Add an IM2 task or document the deferral to IM3."
+          "Follow-up": "Use the IM2 check for a + bi and the meaning of i². Use the radical question only if the student cannot simplify the real factor."
         },
         {
           "Course": "IM2",
@@ -53667,7 +53667,7 @@
           "Earlier direct rows": "",
           "Later direct rows": "751",
           "Related code rows to check": "",
-          "Follow-up": "Check the earlier complex-number sequence. Add an IM2 task or document the deferral to IM3."
+          "Follow-up": "Ask the student to add, subtract and multiply complex numbers. Check distribution if the product is wrong. Check the use of i² separately."
         },
         {
           "Course": "IM2",
@@ -53681,7 +53681,7 @@
           "Earlier direct rows": "",
           "Later direct rows": "754 | 755",
           "Related code rows to check": "",
-          "Follow-up": "Check the earlier complex-number sequence. Add an IM2 task or document the deferral to IM3."
+          "Follow-up": "Check both complex roots in the original equation. Use the question on completing the square only if that step caused the error."
         },
         {
           "Course": "IM2",
@@ -54275,7 +54275,7 @@
           "Earlier direct rows": "58 | 110",
           "Later direct rows": "",
           "Related code rows to check": "711",
-          "Follow-up": "Check the applicable quadratic and exponential subparts before rollup."
+          "Follow-up": "Check the meaning of the zeros, symmetry and extreme value in context. Check the rate per time unit separately. Use the vertex question only for a problem with completing the square."
         },
         {
           "Course": "IM3",
@@ -54359,7 +54359,7 @@
           "Earlier direct rows": "",
           "Later direct rows": "",
           "Related code rows to check": "",
-          "Follow-up": "Check a cross section and a solid of revolution independently."
+          "Follow-up": "Check the cross section separately from the rotation. Use the rotation question only if the student cannot identify the solid or its dimensions."
         },
         {
           "Course": "IM3",
@@ -103624,6 +103624,16 @@
             "</a><br>Use this problem only if the method matches the work. It cannot establish mastery of the full standard.</p>",
         );
       }
+      if (target === "IM3" && code === "F-IF.C.8")
+        panel.insertAdjacentHTML(
+          "beforeend",
+          '<p>Check the missed part in IM2. Choose <a target="_blank" rel="noopener noreferrer" href="#standard-IM2-F-IF.C.8a">quadratic features</a> or <a target="_blank" rel="noopener noreferrer" href="#standard-IM2-F-IF.C.8b">exponential rates</a>. Return to the IM3 problem to check both parts.</p>',
+        );
+      if (target === "IM3" && code === "G-GMD.B.4")
+        panel.insertAdjacentHTML(
+          "beforeend",
+          '<p>For a missed section, open the <a target="_blank" rel="noopener noreferrer" href="#entry-611">IM2 cross section question</a>. Use only the part about the slice. Return to IM3 to check both operations.</p>',
+        );
       panel.insertAdjacentHTML("beforeend", earlierStandards(target, code));
       const list = document.createElement("ul");
       for (const kind of ["direct", "component"]) {

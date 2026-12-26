@@ -8882,3 +8882,58 @@ test("shared 850 requires a nonzero phase shift on each graph", async (t) => {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
 });
+
+test("route complex numbers to existing IM2 checks without credit for a real-number step", async (t) => {
+  const page = await comparisonPage(t);
+  await page.getByRole("button", {name:"MAP alignment"}).click();
+  await page.selectOption("#course", "IM2");
+  await page.fill("#search","N-CN.");
+  const cards = page.locator("#list details");
+  assert.equal(await cards.count(), 5);
+  for (const [code, step] of [
+    ["N-CN.A.1", /a \+ bi.*radical/i],
+    ["N-CN.A.2", /add.*subtract.*multiply.*distribut/i],
+    ["N-CN.C.7", /both.*roots.*completing the square/i],
+  ]) {
+    const card = cards.filter({hasText:code});
+    const text = await card.textContent();
+    assert.doesNotMatch(text,/Add an IM2 task|deferral/);
+    assert.match(text,step);
+    assert.match(text,/Extra checks/);
+    assert.match(text,/No exact link/);
+  }
+  for (const code of ["N-CN.C.8","N-CN.C.9"])
+    assert.doesNotMatch(await cards.filter({hasText:code}).textContent(),/Extra checks/);
+});
+
+test("separate missing IM3 operations before assigning an earlier question", async (t) => {
+  const page = await comparisonPage(t);
+  const report = new URL(page.url());
+  for (const [code, method, links] of [
+    ["F-IF.C.8", "#shared-711", ["#standard-IM2-F-IF.C.8a", "#standard-IM2-F-IF.C.8b"]],
+    ["G-GMD.B.4", "#entry-612", ["#entry-611"]],
+  ]) {
+    await page.goto("about:blank");
+    report.hash = "#standard-IM3-" + code;
+    await page.goto(report.href);
+    const panel = page.locator("[data-entry-standard]");
+    assert.equal(await panel.locator("[data-entry-skill]").count(),0);
+    assert.match(await panel.innerText(), /No listed skill/);
+    assert.equal(await panel.locator("[data-check-method]").getAttribute("href"),method);
+    for (const href of links) {
+      const target = panel.locator('a[href="' + href + '"]');
+      assert.equal(await target.count(),1,href);
+      const [other] = await Promise.all([page.context().waitForEvent("page"),target.press("Enter")]);
+      if (href.startsWith("#standard")) {
+        assert.match(await other.innerText("[data-core-check]"), /IM2 teacher dashboard/);
+        assert.equal(await other.getAttribute("[data-entry-standard]","data-entry-standard"),href.slice(14));
+      } else {
+        assert.equal(await other.inputValue("#target"),"611");
+        assert.equal(await other.inputValue("#component"),"entry");
+        assert.equal(await other.locator(".key:visible").count(),0);
+      }
+      await other.close();
+    }
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+});
