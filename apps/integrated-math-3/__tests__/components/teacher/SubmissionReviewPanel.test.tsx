@@ -162,6 +162,38 @@ describe("SubmissionReviewPanel", () => {
     expect(screen.queryByText(/Suggested prerequisite check/)).toBeNull();
   });
 
+  it("shows why the table and graph have no credit when a required input is wrong", () => {
+    const evidence = {
+      ...mockPracticeEvidence,
+      componentKey: "lesson-1-1-practice",
+      score: 5,
+      maxScore: 8,
+      submissionData: {
+        ...mockSubmissionData,
+        parts: ["axis", "vertex", "domain", "range", "inputs", "offsets", "table", "plot"].map(
+          (partId) => {
+            const isCorrect = !["inputs", "table", "plot"].includes(partId);
+            return { partId, isCorrect, rawAnswer: "1", score: Number(isCorrect), maxScore: 1 };
+          },
+        ),
+      },
+    };
+    const { rerender } = render(
+      <SubmissionReviewPanel evidence={evidence} errorSummary={null} isOpen />,
+    );
+    expect(screen.getByText("Score: 5/8")).toBeVisible();
+    expect(screen.getAllByText("No credit. Check the table inputs first.")).toHaveLength(2);
+    expect(screen.getAllByText("Incorrect")).toHaveLength(1);
+    rerender(
+      <SubmissionReviewPanel
+        evidence={{ ...evidence, componentKey: "other" }}
+        errorSummary={null}
+        isOpen
+      />,
+    );
+    expect(screen.getAllByText("Incorrect")).toHaveLength(3);
+  });
+
   it("compares the recorded answers even when the same score hides a new error", () => {
     render(
       <SubmissionReviewPanel

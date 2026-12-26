@@ -3,6 +3,9 @@ import { expect, it, vi } from "vitest";
 import { Lesson11PracticeActivity } from "@/components/activities/lesson-1-1/Lesson11PracticeActivity";
 import { lesson11Examples } from "@/curriculum/lesson-1-1-revised";
 import { lesson51Examples } from "@/curriculum/lesson-5-1-revised";
+import { lesson46Examples } from "@/curriculum/lesson-4-6-revised";
+import { lesson53Examples } from "@/curriculum/lesson-5-3-revised";
+import { lesson63Examples } from "@/curriculum/lesson-6-3-revised";
 import { LESSON11_COMPONENT, publicLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
 import { gradeServerOwnedSubmission } from "@/lib/activities/server-grading";
 
@@ -71,3 +74,154 @@ it("explains the whole number restriction before the student enters offsets", ()
     screen.getByRole("group", { name: /two different integer offsets from 1 to 3/i }),
   ).toBeVisible();
 });
+
+it("keeps the student's independent pairs and graph together when correcting the axis", async () => {
+  const props = publicLesson11Practice(lesson11Examples[0].independent);
+  const x = ["1", "2", "3", "4", "5"];
+  const y = ["0", "3", "4", "3", "0"];
+  const answers = {
+    axis: "2",
+    vertex: "(3,4)",
+    domain: "R",
+    range: "y<=4",
+    offsets: ["1", "2"],
+    inputs: x,
+    table: y,
+    plot: x.map((input, i) => ({ x: Number(input), y: Number(y[i]) })),
+  };
+  const receipt = {
+    score: 4,
+    maxScore: 8,
+    answers,
+    parts: ["axis", "vertex", "domain", "range", "inputs", "offsets", "table", "plot"].map(
+      (partId) => ({
+        partId,
+        isCorrect: !["axis", "inputs", "table", "plot"].includes(partId),
+      }),
+    ),
+  };
+  const load = vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(Response.json({ receipt }));
+  const submit = vi.fn();
+  try {
+    render(
+      <Lesson11PracticeActivity
+        activityId="graph"
+        mode="practice"
+        {...props}
+        onSubmissionRestored={vi.fn()}
+        onSubmit={submit}
+      />,
+    );
+    const correct = await screen.findByRole("button", { name: "Correct my answers" });
+    expect(screen.getAllByText("No credit. Check the axis first.")).toHaveLength(3);
+    expect(screen.getAllByText("Incorrect")).toHaveLength(1);
+    fireEvent.click(correct);
+    const change = (name: string, value: string) =>
+      fireEvent.change(screen.getByLabelText(name), { target: { value } });
+    change("Axis of symmetry", "3");
+    change("Offset 2", "3");
+    change("Offset 2", "2");
+    x.forEach((input, i) => {
+      expect(screen.getByLabelText("Input x for row " + (i + 1))).toHaveValue(input);
+      expect(screen.getByLabelText("Output for row " + (i + 1))).toHaveValue(y[i]);
+    });
+    change("Output for row 2", "3.0");
+    fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+    expect(await screen.findByText("Responses submitted.")).toBeVisible();
+    const payload = submit.mock.calls[0][0];
+    expect(payload.answers).toEqual({ ...answers, axis: "3", table: ["0", "3.0", "4", "3", "0"] });
+    const grade = gradeServerOwnedSubmission(
+      {
+        id: "graph",
+        stableActivityId: "math.im3.lesson.1.1.example-1.independent",
+        componentKey: LESSON11_COMPONENT,
+        props: { ...props },
+      },
+      payload,
+    );
+    expect(grade).toMatchObject({ score: 8, maxScore: 8 });
+  } finally {
+    load.mockRestore();
+  }
+});
+
+it("keeps guided outputs with their displayed x values when the axis changes", () => {
+  render(
+    <Lesson11PracticeActivity
+      activityId="guided"
+      mode="guided"
+      {...publicLesson11Practice(lesson11Examples[0].guided)}
+    />,
+  );
+  const change = (name: string, value: string) =>
+    fireEvent.change(screen.getByLabelText(name), { target: { value } });
+  change("Axis of symmetry", "1");
+  change("Offset 1", "1");
+  change("Offset 2", "2");
+  change("Output at x = 2", "-3");
+  change("Axis of symmetry", "2");
+  expect(screen.getByLabelText("Output at x = 2")).toHaveValue("-3");
+  expect(screen.getByLabelText("Output at x = 3")).toHaveValue("");
+});
+
+it.each([
+  {
+    id: "lesson-4-6-6",
+    task: lesson46Examples[5].independent,
+    rule: ["First function rule", "sqrt(n+8)"],
+    other: ["Second function rule", "sqrt(4n-9)"],
+    bounds: ["5", "6"],
+    missing: "Enter the radical function rules first.",
+  },
+  {
+    id: "lesson-5-3-4",
+    task: lesson53Examples[3].independent,
+    rule: ["Exponential function rule", "y=(2/3)e^(x+1)-6"],
+    other: ["Target function rule", "y=-11/2"],
+    bounds: ["-2", "-1"],
+    missing: "Enter a valid exponential rule first.",
+  },
+  {
+    id: "lesson-6-3-6",
+    task: lesson63Examples[5].independent,
+    rule: ["#28 logarithmic rule", "y=log_9(x+2)"],
+    other: ["#28 horizontal target rule", "y=1.3"],
+    bounds: ["15", "16"],
+    missing: "Enter a valid logarithmic rule first.",
+  },
+])(
+  "clears the crossing when either rule changes in $id",
+  ({ id, task, rule, other, bounds, missing }) => {
+    const props = publicLesson11Practice(task);
+    render(
+      <Lesson11PracticeActivity activityId={id} mode="practice" {...props} onSubmit={vi.fn()} />,
+    );
+    function enter(label: string, value: string) {
+      fireEvent.change(screen.getByLabelText(label), { target: { value } });
+    }
+    function mark(message: string) {
+      fireEvent.click(screen.getByRole("button", { name: "Mark crossing on graph" }));
+      expect(screen.getByText(message)).toBeVisible();
+    }
+    mark(missing);
+    enter(rule[0], rule[1]);
+    if (task.graph?.horizontalTargetField) mark("Enter a valid target value first.");
+    enter(other[0], other[1]);
+    mark("Enter finite lower and upper x-bounds in order and inside the graph domain.");
+    enter("Upper x-bound", bounds[1]);
+    if (task.graph?.logarithmicFunctions) {
+      enter("Lower x-bound", "-2");
+      mark("Both bounds must be to the right of the vertical asymptote.");
+    }
+    enter("Lower x-bound", bounds[0]);
+    mark("Crossing marked on the graph.");
+    for (const [label, value] of [rule, other]) {
+      expect(screen.getByText(/^1 .*points plotted$/)).toBeVisible();
+      enter(label, "");
+      expect(screen.getByText(/^0 .*points plotted$/)).toBeVisible();
+      expect(screen.queryByText("Crossing marked on the graph.")).toBeNull();
+      enter(label, value);
+      mark("Crossing marked on the graph.");
+    }
+  },
+);

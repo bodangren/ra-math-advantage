@@ -42,6 +42,7 @@ import {
   reconstructSinusoid,
 } from "@/lib/activities/trigonometric-plot";
 import { StandardPositionAngle } from "./StandardPositionAngle";
+import { quadraticGradeAdvice } from "@/lib/activities/lesson-review";
 import { FieldVerdict } from "./FieldVerdict";
 import { AttemptComparison } from "./AttemptComparison";
 import { StepProgress } from "./StepProgress";
@@ -323,11 +324,13 @@ export function Lesson11PracticeActivity({
     : [];
   const interactive = Boolean(plot && canEdit);
   const inputs = quadraticTable ? lesson11TableInputs(answers.axis, offsets) : [];
+  // Independent rows use the student's x values. Only guided rows follow a computed x.
+  const independentTable = mode === "practice" && Boolean(quadraticTable);
+  const rowKeys = independentTable ? inputs.map((_, index) => index) : inputs;
   const savedOutputs = receipt?.answers.table;
   const outputs = Array.isArray(savedOutputs)
-    ? Object.fromEntries(inputs.map((x, index) => [x, String(savedOutputs[index] ?? "")]))
+    ? Object.fromEntries(rowKeys.map((key, index) => [key, String(savedOutputs[index] ?? "")]))
     : draftOutputs;
-  const independentTable = mode === "practice" && Boolean(quadraticTable);
   const freePlot = graph?.freePlot === true;
   const polygonSizes = graph?.polygonSizes;
   const polygonMode = Boolean(polygonSizes);
@@ -702,8 +705,16 @@ export function Lesson11PracticeActivity({
   const intersectionLower = lesson11NumericInput(intersectionBounds[0]);
   const intersectionUpper = lesson11NumericInput(intersectionBounds[1]);
   const correctParts = new Map(receipt?.parts.map(({ partId, isCorrect }) => [partId, isCorrect]));
+  const missed =
+    independentTable && receipt
+      ? receipt.parts.filter((p) => !p.isCorrect).map((p) => p.partId)
+      : [];
   const mark = (partId: string) => (
-    <FieldVerdict id={`${id}-grade-${partId}`} correct={correctParts.get(partId)} />
+    <FieldVerdict
+      id={`${id}-grade-${partId}`}
+      correct={correctParts.get(partId)}
+      advice={quadraticGradeAdvice(partId, missed)}
+    />
   );
   const calculatorReady =
     (!regression || (polynomialDegrees.every((degree) => fits[degree]) && showEstimate)) &&
@@ -721,7 +732,7 @@ export function Lesson11PracticeActivity({
     fields.every(({ id: field }) => answers[field]?.trim()) &&
     (!quadraticTable ||
       (inputs.length === 5 &&
-        inputs.every((x) => outputs[x]?.trim()) &&
+        rowKeys.every((key) => outputs[key]?.trim()) &&
         (!independentTable || inputs.every((_, index) => studentInputs[index]?.trim())))) &&
     (!plot ||
       (polygonMode
@@ -906,7 +917,7 @@ export function Lesson11PracticeActivity({
       answers: {
         ...answers,
         ...(simulationSeed !== undefined ? { [PROBABILITY_SIMULATION_SEED]: simulationSeed } : {}),
-        ...(quadraticTable ? { offsets, table: inputs.map((x) => outputs[x]) } : {}),
+        ...(quadraticTable ? { offsets, table: rowKeys.map((key) => outputs[key]) } : {}),
         ...(independentTable ? { inputs: inputs.map((_, index) => studentInputs[index]) } : {}),
         ...(plot ? { plot: points.map(({ x, y }) => ({ x, y })) } : {}),
       },
@@ -1675,8 +1686,8 @@ export function Lesson11PracticeActivity({
                   </tr>
                 </thead>
                 <tbody>
-                  {inputs.map((x, index) => (
-                    <tr key={x} className="border-b">
+                  {rowKeys.map((key, index) => (
+                    <tr key={key} className="border-b">
                       <th scope="row">
                         {independentTable ? (
                           <input
@@ -1690,20 +1701,22 @@ export function Lesson11PracticeActivity({
                             }
                           />
                         ) : (
-                          x
+                          key
                         )}
                       </th>
                       <td>
                         <input
                           className={inputClass}
                           aria-label={
-                            independentTable ? `Output for row ${index + 1}` : `Output at x = ${x}`
+                            independentTable
+                              ? `Output for row ${index + 1}`
+                              : `Output at x = ${key}`
                           }
                           inputMode="decimal"
                           maxLength={40}
-                          value={outputs[x] ?? ""}
+                          value={outputs[key] ?? ""}
                           onChange={(event) =>
-                            setOutputs((all) => ({ ...all, [x]: event.target.value }))
+                            setOutputs((all) => ({ ...all, [key]: event.target.value }))
                           }
                         />
                       </td>

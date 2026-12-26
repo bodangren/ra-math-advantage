@@ -7,7 +7,7 @@ import { StepProgress } from "@/components/activities/lesson-1-1/StepProgress";
 import { WrittenReview } from "@/components/activities/lesson-1-1/WrittenReview";
 import { OtherReviewSteps } from "./OtherReviewSteps";
 import { LESSON11_COMPONENT } from "@/lib/activities/lesson-1-1-practice";
-import { teacherReview } from "@/lib/activities/lesson-review";
+import { quadraticGradeAdvice, teacherReview } from "@/lib/activities/lesson-review";
 import { useState } from "react";
 import { WrittenPracticeResponses } from "@/components/teacher/WrittenPracticeResponses";
 import type {
@@ -222,6 +222,10 @@ export function SubmissionReviewPanel({
           );
       }
       if (Array.isArray(data.parts) && data.parts.length) {
+        const missed =
+          evidence.componentKey === LESSON11_COMPONENT
+            ? data.parts.filter((p) => p.isCorrect === false).map((p) => p.partId)
+            : [];
         return (
           <div className="space-y-2">
             <h4 className="text-sm font-medium text-foreground">Student answers</h4>
@@ -261,7 +265,7 @@ export function SubmissionReviewPanel({
                         ? "Ungraded"
                         : part.isCorrect
                           ? "Correct"
-                          : "Incorrect"}
+                          : quadraticGradeAdvice(part.partId, missed) || "Incorrect"}
                     </span>
                   </div>
                 </div>

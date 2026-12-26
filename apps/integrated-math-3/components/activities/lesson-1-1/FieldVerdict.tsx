@@ -1,6 +1,14 @@
 import { CircleCheck, CircleX } from "lucide-react";
 
-export function FieldVerdict({ id, correct }: { id: string; correct?: boolean }) {
+export function FieldVerdict({
+  id,
+  correct,
+  advice,
+}: {
+  id: string;
+  correct?: boolean;
+  advice?: string;
+}) {
   if (correct === undefined) return null;
   const Icon = correct ? CircleCheck : CircleX;
   const colors = correct
@@ -12,7 +20,7 @@ export function FieldVerdict({ id, correct }: { id: string; correct?: boolean })
       className={`inline-flex items-center gap-1.5 rounded-md px-2 py-1 font-semibold ${colors}`}
     >
       <Icon className="size-5 shrink-0" aria-hidden="true" />
-      {correct ? "Correct" : "Incorrect"}
+      {correct ? "Correct" : advice || "Incorrect"}
     </span>
   );
 }

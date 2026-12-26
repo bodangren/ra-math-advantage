@@ -287,3 +287,15 @@ export function teacherReview(step: keyof typeof reviewChecks) {
     .join(". ");
   return `${check.earlierLesson}. ${check.prompt} ${key}. ${check.teacher}`;
 }
+
+// Only the independent quadratic tables grade a separate "inputs" part.
+export function quadraticGradeAdvice(partId: string, missed: readonly string[]): string {
+  if (!missed.includes("inputs") || !missed.includes(partId)) return "";
+  if (partId !== "inputs" && partId !== "table" && partId !== "plot") return "";
+  const axis = missed.includes("axis");
+  const offsets = missed.includes("offsets");
+  if (axis && offsets) return "No credit. Check the axis and offsets first.";
+  if (axis) return "No credit. Check the axis first.";
+  if (offsets) return "No credit. Check the offsets first.";
+  return partId === "inputs" ? "" : "No credit. Check the table inputs first.";
+}

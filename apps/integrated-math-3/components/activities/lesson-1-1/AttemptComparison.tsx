@@ -1,3 +1,4 @@
+import { quadraticGradeAdvice } from "@/lib/activities/lesson-review";
 import type { LessonPracticeReceipt } from "@/lib/activities/submission";
 
 export function AttemptComparison({
@@ -6,6 +7,12 @@ export function AttemptComparison({
   comparison: NonNullable<LessonPracticeReceipt["comparison"]>;
 }) {
   const { attempt, firstScore, currentScore, maxScore, parts } = comparison;
+  const first = parts.filter((p) => !p.firstCorrect).map((p) => p.partId);
+  const current = parts.filter((p) => !p.currentCorrect).map((p) => p.partId);
+  function mark(partId: string, missed: string[]) {
+    if (!missed.includes(partId)) return "Correct";
+    return quadraticGradeAdvice(partId, missed) || "Incorrect";
+  }
   return (
     <div className="space-y-2 rounded-lg border p-3 text-sm [overflow-wrap:anywhere]">
       <table className="w-full table-fixed text-left">
@@ -30,21 +37,24 @@ export function AttemptComparison({
                 {part.label}
               </th>
               <td className="py-2 pr-2">
-                <div className="font-medium">{part.firstCorrect ? "Correct" : "Incorrect"}</div>
+                <div className="font-medium">{mark(part.partId, first)}</div>
                 <span className="font-mono-num">{part.firstAnswer}</span>
               </td>
               <td className="py-2">
-                <div className="font-medium">{part.currentCorrect ? "Correct" : "Incorrect"}</div>
+                <div className="font-medium">{mark(part.partId, current)}</div>
                 <span className="font-mono-num">{part.currentAnswer}</span>
               </td>
             </tr>
           ))}
         </tbody>
       </table>
-      <p>
-        These parts had an error on one or both attempts. A correction on the same problem does not
-        prove mastery.
-      </p>
+      {(first.includes("inputs") || current.includes("inputs")) && (
+        <p>
+          The table outputs and plotted points require correct inputs. Their marks can change when
+          you correct the inputs.
+        </p>
+      )}
+      <p>A correction on the same problem does not prove mastery.</p>
     </div>
   );
 }
