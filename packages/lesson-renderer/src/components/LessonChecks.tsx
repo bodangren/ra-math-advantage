@@ -32,6 +32,96 @@ const stages = {
   confirmation: "Check the method on a fresh problem",
 };
 
+function Choices({
+  question,
+  name,
+  choice,
+  setChoice,
+}: {
+  question: Question;
+  name: string;
+  choice: string;
+  setChoice: (value: string) => void;
+}) {
+  return question.choices.map((option) => (
+    <label
+      key={option}
+      className="flex min-h-11 items-center gap-3 rounded-md border px-3 py-2 has-checked:border-current"
+    >
+      <input
+        type="radio"
+        name={name}
+        value={option}
+        checked={choice === option}
+        onChange={() => setChoice(option)}
+      />
+      <span>{option}</span>
+    </label>
+  ));
+}
+
+function PracticeRetry({ question }: { question: Question }) {
+  const name = useId();
+  const [choice, setChoice] = useState<string>();
+  const [checked, setChecked] = useState(false);
+  const prompt = useRef<HTMLLegendElement>(null);
+  const feedback = useRef<HTMLDivElement>(null);
+
+  const started = choice !== undefined;
+  useEffect(() => {
+    if (checked) feedback.current?.focus();
+    else if (started) prompt.current?.focus();
+  }, [started, checked]);
+
+  if (!started)
+    return (
+      <>
+        <p className="font-semibold">Review the problem</p>
+        <p>{question.prompt}</p>
+        <details>
+          <summary className="min-h-11 cursor-pointer py-2 underline">Show explanation</summary>
+          <p>{question.explanation}</p>
+        </details>
+        <button
+          type="button"
+          className="min-h-11 rounded-md border px-4 py-2 font-semibold"
+          onClick={() => setChoice("")}
+        >
+          Try the question again
+        </button>
+      </>
+    );
+
+  return (
+    <div className="space-y-2 border-t pt-3">
+      <p id={name}>This retry is for practice. It does not change your first answer.</p>
+      <fieldset className="min-w-0 space-y-2" disabled={checked}>
+        <legend ref={prompt} aria-describedby={name} tabIndex={-1} className="w-full pb-1">
+          {question.prompt}
+        </legend>
+        <Choices question={question} name={name} choice={choice} setChoice={setChoice} />
+      </fieldset>
+      {checked ? (
+        <div tabIndex={-1} ref={feedback}>
+          <p className="font-semibold">
+            {choice === question.answer ? "Correct." : "That answer is incorrect."}
+          </p>
+          <p>{question.explanation}</p>
+        </div>
+      ) : (
+        <button
+          type="button"
+          disabled={!choice}
+          className="min-h-11 rounded-md border px-4 py-2 font-semibold disabled:opacity-60"
+          onClick={() => setChecked(true)}
+        >
+          Check answer
+        </button>
+      )}
+    </div>
+  );
+}
+
 export function LessonCheckPanel({
   check,
   returnId,
@@ -154,21 +244,7 @@ export function LessonCheckPanel({
           <legend ref={prompt} aria-describedby={name} tabIndex={-1} className="w-full pb-1">
             {question.prompt}
           </legend>
-          {question.choices.map((option) => (
-            <label
-              key={option}
-              className="flex min-h-11 items-center gap-3 rounded-md border px-3 py-2 has-checked:border-current"
-            >
-              <input
-                type="radio"
-                name={name}
-                value={option}
-                checked={choice === option}
-                onChange={() => setChoice(option)}
-              />
-              <span>{option}</span>
-            </label>
-          ))}
+          <Choices question={question} name={name} choice={choice} setChoice={setChoice} />
         </fieldset>
         <div ref={feedback} tabIndex={-1} className="space-y-2">
           {checked && (
@@ -178,11 +254,7 @@ export function LessonCheckPanel({
               {needsStep && !choiceCheck && <p>Check one step to find out where you need help.</p>}
               {!needsStep && stage !== "entry" && <p>{question.explanation}</p>}
               {earlier && review && review !== "requested" && check[review] && !needsRetry && (
-                <>
-                  <p className="font-semibold">Review the problem</p>
-                  <p>{check[review].prompt}</p>
-                  <p>{check[review].explanation}</p>
-                </>
+                <PracticeRetry question={check[review]} />
               )}
               {!correct && !needsStep && !needsRetry && (
                 <p>Ask your teacher to check your work on this problem.</p>

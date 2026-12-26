@@ -25,7 +25,11 @@ function submit(answer: string) {
   fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
 }
 function next(prompt: string) {
-  fireEvent.click(screen.getByRole("button"));
+  fireEvent.click(
+    screen.getByRole("button", {
+      name: /^(Check an earlier step|Try the step again|Try a new problem|Check the method on a fresh problem)$/,
+    }),
+  );
   expect(document.activeElement?.textContent).toContain(prompt);
   expect(screen.getByRole("button", { name: "Check answer" }).hasAttribute("disabled")).toBe(true);
   expect(screen.getByRole("group", { name: prompt })).toBeTruthy();
@@ -124,7 +128,7 @@ it("also checks a miss on the second independent problem without reusing its ans
   next("Read one point");
   submit("B");
   expect(screen.getByText(check.returnTask.explanation)).toBeTruthy();
-  expect(screen.queryByRole("button")).toBeNull();
+  expect(screen.getByRole("button").textContent).toBe("Try the question again");
 });
 it("keeps two checks independent and resets on a new lesson", () => {
   const second = { ...check, title: "Compare rates", entry: question("Read a rate") };
@@ -342,7 +346,7 @@ it("uses the checked choice for the step and retry without changing credit", () 
   expect(save).not.toHaveBeenCalled();
 });
 
-it("checks a different operation on return and never repeats the target", () => {
+it("checks a different operation on return and offers an optional retry", () => {
   startRouted();
   submit("A");
   next(signPractice.step.prompt);
@@ -356,7 +360,7 @@ it("checks a different operation on return and never repeats the target", () => 
   next(unitsPractice.retry.prompt);
   submit("B");
   expect(screen.getByText(check.returnTask.explanation)).toBeTruthy();
-  expect(screen.queryByRole("button")).toBeNull();
+  expect(screen.getByRole("button").textContent).toBe("Try the question again");
 });
 
 it("stops after a repeated error on the same operation", () => {
@@ -378,7 +382,7 @@ it("keeps direct success and a correct default step separate from a new missed o
   next(unitsPractice.step.prompt);
   submit("B");
   expect(screen.getByText(check.returnTask.explanation)).toBeTruthy();
-  expect(screen.queryByRole("button")).toBeNull();
+  expect(screen.getByRole("button").textContent).toBe("Try the question again");
 });
 
 it("can use the default step on return after a different earlier check", () => {
@@ -393,7 +397,7 @@ it("can use the default step on return after a different earlier check", () => {
   submit("A");
   next(check.step.prompt);
   submit("B");
-  expect(screen.queryByRole("button")).toBeNull();
+  expect(screen.getByRole("button").textContent).toBe("Try the question again");
 });
 
 const fresh = question("Read a third graph");
@@ -553,3 +557,52 @@ it.each([
   expect(items[0].textContent).toContain("You chose " + first);
   expect(items[count - 1].textContent).toContain("You chose " + last);
 });
+
+it.each(["entry", "returnTask"] as const)(
+  "keeps a practice retry separate from %s evidence",
+  (stage) => {
+    const share = vi.fn((_answers: { prompt: string; choice: string }[]) => null);
+    render(
+      <LessonCheckPanel
+        check={{ ...check, confirmation: fresh }}
+        number={1}
+        returnId="lesson"
+        renderShare={share}
+      />,
+    );
+    fireEvent.click(screen.getByText(check.title));
+    if (stage === "returnTask") {
+      submit("B");
+      next(check.returnTask.prompt);
+    }
+    submit("C");
+    next(check.step.prompt);
+    submit("A");
+    expect(screen.queryByRole("button", { name: "Try the question again" })).toBeNull();
+    next(check.retry.prompt);
+    submit("B");
+    const original = check[stage];
+    expect(screen.getByText(original.explanation).closest("details")?.open).toBe(false);
+    fireEvent.click(screen.getByRole("button", { name: "Try the question again" }));
+    expect(document.activeElement?.textContent).toBe(original.prompt);
+    const retry = within(screen.getByRole("group", { name: original.prompt }));
+    expect(retry.queryByRole("radio", { checked: true })).toBeNull();
+    expect(screen.queryByText(original.explanation)).toBeNull();
+    const button = screen.getByRole("button", { name: "Check answer" });
+    expect(button.hasAttribute("disabled")).toBe(true);
+    fireEvent.click(retry.getByRole("radio", { name: stage === "entry" ? "B" : "A" }));
+    fireEvent.click(button);
+    expect(document.activeElement?.textContent).toContain(
+      stage === "entry" ? "Correct." : "That answer is incorrect.",
+    );
+    expect(document.activeElement?.textContent).toContain(original.explanation);
+    expect(screen.queryByRole("button", { name: "Try the question again" })).toBeNull();
+    next(stage === "entry" ? check.returnTask.prompt : fresh.prompt);
+    expect(screen.queryByRole("radio", { checked: true })).toBeNull();
+    submit("B");
+    const answers = share.mock.lastCall![0];
+    expect(answers.filter((item) => item.prompt === original.prompt)).toEqual([
+      { prompt: original.prompt, choice: "C" },
+    ]);
+  },
+);
