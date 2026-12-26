@@ -356,7 +356,7 @@ it("gives an empty session a way back without showing identifiers", () => {
 });
 
 function independent() {
-  render(
+  const view = render(
     <PracticeSessionProvider
       session={{ sessionId: "session-1" } as never}
       queue={[testRuntime().activities[2]] as never}
@@ -365,7 +365,58 @@ function independent() {
   );
   fireEvent.change(screen.getByRole("textbox"), { target: { value: "17*6-2" } });
   fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
+  return view;
 }
+it("shuffles both support questions once per visit, never when the student retries", async () => {
+  const send = vi.fn(async () =>
+    Response.json({ kind: "graded", score: 0, maxScore: 1, evidencePersisted: true }),
+  );
+  vi.stubGlobal("fetch", send);
+  const options = () =>
+    Array.from(
+      screen.getByRole("region", { name: "Translation review" }).querySelectorAll("button"),
+      (button) => button.textContent,
+    );
+  const visit = async (random: number) => {
+    const view = independent();
+    const start = await screen.findByRole("button", { name: "Check operations and grouping" });
+    const draw = vi.spyOn(Math, "random").mockReturnValue(random);
+    try {
+      fireEvent.click(start);
+    } finally {
+      draw.mockRestore();
+    }
+    const operation = options();
+    expect([...operation].sort()).toEqual([
+      "Addition",
+      "Division",
+      "Multiplication",
+      "Subtraction",
+    ]);
+    fireEvent.click(screen.getByRole("button", { name: "Division" }));
+    expect(options()).toEqual(operation);
+    fireEvent.click(screen.getByRole("button", { name: "Multiplication" }));
+    const grouping = options();
+    expect([...grouping].sort()).toEqual(["3 × 11 − 4", "3 × (11 − 4)", "3 + (11 − 4)"].sort());
+    fireEvent.click(screen.getByRole("button", { name: "3 + (11 − 4)" }));
+    expect(options()).toEqual(grouping);
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "17*6-1" } });
+    fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
+    await screen.findByRole("button", { name: "3 × (11 − 4)" });
+    expect(options()).toEqual(grouping);
+    view.unmount();
+    return [operation.indexOf("Multiplication"), grouping.indexOf("3 × (11 − 4)")];
+  };
+  try {
+    const first = await visit(0);
+    const second = await visit(0.99);
+    expect(first[0]).not.toBe(second[0]);
+    expect(first[1]).not.toBe(second[1]);
+    expect(send).toHaveBeenCalledTimes(4);
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
 it("checks the operation and grouping separately and records a supported retry", async () => {
   const send = vi
     .fn()

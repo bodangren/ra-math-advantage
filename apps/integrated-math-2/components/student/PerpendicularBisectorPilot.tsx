@@ -250,6 +250,13 @@ function PracticeSequence({
   }
   const hints = item.hints ?? (item.hint ? [item.hint] : []);
   const visibleHints = guidedAttempted ? hints.slice(0, hintsUsed) : [];
+  const hintReason = isSaving
+    ? "Wait for the answer check."
+    : !guidedAttempted
+      ? "Check an answer first to get a hint."
+      : hintsUsed >= hints.length
+        ? "All hints are visible."
+        : null;
   return (
     <section className="card-surface p-4 sm:p-6 space-y-4 [overflow-wrap:anywhere]">
       <PracticeHeading task="Find x from equal distances" mode={item.mode} />
@@ -333,14 +340,18 @@ function PracticeSequence({
             className="input-field min-h-11 w-full min-w-0"
           />
           {item.mode === "guided_practice" && hints.length ? (
-            <button
-              className="btn-secondary min-h-11"
-              type="button"
-              disabled={isSaving || !guidedAttempted || hintsUsed >= hints.length}
-              onClick={() => setHintsUsed((value) => value + 1)}
-            >
-              Show next hint
-            </button>
+            <>
+              <button
+                className="btn-secondary min-h-11"
+                type="button"
+                disabled={hintReason !== null}
+                aria-describedby={hintReason ? item.activityId + "-hint-reason" : undefined}
+                onClick={() => setHintsUsed((value) => value + 1)}
+              >
+                Show next hint
+              </button>
+              {hintReason && <p id={item.activityId + "-hint-reason"}>{hintReason}</p>}
+            </>
           ) : null}
           {visibleHints?.map((hint) => (
             <p key={hint}>{hint}</p>

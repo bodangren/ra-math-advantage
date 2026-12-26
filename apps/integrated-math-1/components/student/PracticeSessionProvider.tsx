@@ -81,6 +81,14 @@ export function PracticeSessionProvider({
   );
 }
 
+function shuffle(...choices: string[]) {
+  for (let i = choices.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [choices[i], choices[j]] = [choices[j], choices[i]];
+  }
+  return choices;
+}
+
 function PracticeActivity({
   item,
   hasNext,
@@ -98,7 +106,9 @@ function PracticeActivity({
   const [serverResult, setServerResult] = useState<{ score: number; assisted: boolean } | null>(
     null,
   );
-  const [support, setSupport] = useState<"none" | "operation" | "grouping" | "done">("none");
+  const [support, setSupport] = useState<
+    "none" | "done" | { stage: "operation" | "grouping"; operation: string[]; grouping: string[] }
+  >("none");
   const [feedback, setFeedback] = useState("");
   const activity = useRef<HTMLDivElement>(null);
   const [workedPending, setWorkedPending] = useState(false);
@@ -278,7 +288,13 @@ function PracticeActivity({
               <button
                 className="btn-secondary"
                 type="button"
-                onClick={() => setSupport("operation")}
+                onClick={() =>
+                  setSupport({
+                    stage: "operation",
+                    operation: shuffle("Addition", "Subtraction", "Multiplication", "Division"),
+                    grouping: shuffle("3 × 11 − 4", "3 × (11 − 4)", "3 + (11 − 4)"),
+                  })
+                }
               >
                 Check operations and grouping
               </button>
@@ -292,28 +308,25 @@ function PracticeActivity({
               <p>Write the product of 3 and the difference between 11 and 4.</p>
               <fieldset className="mt-3">
                 <legend>
-                  {support === "operation"
+                  {support.stage === "operation"
                     ? "Which operation gives a product?"
                     : "Which expression multiplies the entire difference by 3?"}
                 </legend>
                 <div className="flex flex-wrap gap-3 my-3">
-                  {(support === "operation"
-                    ? ["Addition", "Subtraction", "Multiplication", "Division"]
-                    : ["3 × 11 − 4", "3 × (11 − 4)", "3 + (11 − 4)"]
-                  ).map((choice) => (
+                  {support[support.stage].map((choice) => (
                     <button
                       type="button"
                       key={choice}
                       className="btn-secondary"
                       onClick={() => {
-                        if (support === "operation") {
+                        if (support.stage === "operation") {
                           if (choice !== "Multiplication") {
                             setFeedback(
                               "Product means multiplication. Choose the operation again.",
                             );
                             return;
                           }
-                          setSupport("grouping");
+                          setSupport({ ...support, stage: "grouping" });
                         } else {
                           if (choice !== "3 × (11 − 4)") {
                             setFeedback(

@@ -45,6 +45,9 @@ describe("PerpendicularBisectorPilot", () => {
     expect(check).toHaveAttribute("type", "submit");
     const hint = screen.getByRole("button", { name: "Show next hint" });
     expect(hint).toBeDisabled();
+    const instruction = "Check an answer first to get a hint.";
+    expect(screen.getByText(instruction)).toBeVisible();
+    expect(hint).toHaveAccessibleDescription(instruction);
     expect(hint).toHaveClass("btn-secondary", "min-h-11");
     expect(hint).toHaveAttribute("type", "button");
     const form = input.closest("form")!;
@@ -55,8 +58,16 @@ describe("PerpendicularBisectorPilot", () => {
     fireEvent.change(input, { target: { value: "3" } });
     fireEvent.submit(form);
     await screen.findByText("Try again.");
+    expect(screen.queryByText(instruction)).toBeNull();
+    expect(hint).toBeEnabled();
+    expect(hint).not.toHaveAttribute("aria-describedby");
     fireEvent.click(screen.getByRole("button", { name: "Show next hint" }));
     expect(await screen.findByText("Hint 1")).toBeInTheDocument();
+    fireEvent.click(hint);
+    fireEvent.click(hint);
+    expect(hint).toBeDisabled();
+    expect(hint).toHaveAccessibleDescription("All hints are visible.");
+    expect(screen.getByText("All hints are visible.")).toBeVisible();
     expect(fetch).toHaveBeenCalledTimes(1);
     expect(screen.queryByText("Check equal distances")).not.toBeInTheDocument();
     vi.unstubAllGlobals();
