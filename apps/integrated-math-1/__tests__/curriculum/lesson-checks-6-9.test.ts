@@ -11,6 +11,34 @@ function answers(lesson: string, index = 0) {
   return [entry.answer, step.answer, retry.answer, returnTask.answer];
 }
 
+it("distinguishes equal counts with different endpoints in compound inequalities and systems", () => {
+  const integers = Array.from({ length: 17 }, (_, index) => index - 8);
+  const compound = lessonChecks["module-6-lesson-3"][0];
+  const system = lessonChecks["module-7-lesson-5"][1];
+  for (const [item, accepts] of [
+    [compound.entry, (x: number) => -5 <= 2 * x + 1 && 2 * x + 1 < 3],
+    [compound.returnTask, (n: number) => -5 < 3 * n + 1 && 3 * n + 1 <= 7],
+    [compound.confirmation!, (t: number) => 5 < 2 * t + 1 && 2 * t + 1 <= 13],
+    [system.entry, (y: number) => y >= 3 - 2 && 2 * 3 + y < 11],
+    [system.returnTask, (y: number) => y > 2 * 2 - 5 && 2 + y <= 4],
+    [system.confirmation!, (y: number) => y >= -1 - 1 && y - 2 * -1 < 4],
+  ] as const) {
+    const values = integers.filter(accepts);
+    expect(item.answer).toBe(values.join(", ").replaceAll("-", "−"));
+    const swapped = item.choices.find(
+      (choice) => choice !== item.answer && choice.split(", ").length === values.length,
+    );
+    expect(swapped).toBeDefined();
+    if (item !== compound.confirmation && item !== system.confirmation)
+      expect(item.choiceChecks?.[swapped!]).toMatch(/test|substitute/i);
+  }
+  expect([compound.step.answer, compound.retry.answer]).toEqual(["Include −2", "Exclude 5"]);
+  expect([system.step.answer, system.retry.answer]).toEqual([
+    "No, 10 < 10 is false",
+    "Yes, 3 ≥ 3 is true",
+  ]);
+});
+
 it("checks equal groups and a strict minimum in Lesson 6.5", () => {
   const checks = lessonChecks["module-6-lesson-5"];
   const pairs = checks[0].confirmation!;
@@ -51,7 +79,7 @@ it("keeps each earlier question separate from the target and the scored checkpoi
     ]),
   );
   const all = Object.values(lessonChecks).flat();
-  expect(all).toHaveLength(27);
+  expect(all).toHaveLength(29);
   for (const { entry, step, retry, returnTask } of all) {
     for (const q of [entry, step, retry, returnTask]) {
       expect(prompts.has(q.prompt)).toBe(false);
@@ -260,7 +288,7 @@ it("checks only the incorrect entry and return choices in modules 6 through 9", 
       }
     }
   }
-  expect(count).toBe(110);
+  expect(count).toBe(122);
 });
 
 it("separates direction, inclusion, elimination, repeated growth and table denominators", () => {
@@ -281,9 +309,9 @@ it("separates direction, inclusion, elimination, repeated growth and table denom
   expect(column["40% of riders are in B"]).toMatch(/numerator|count.*B/i);
 });
 
-it("gives all 62 checks a fresh final problem with one selectable answer", () => {
+it("gives all 64 checks a fresh final problem with one selectable answer", () => {
   const checks = [early, lessonChecks, geometry].flatMap((bank) => Object.values(bank).flat());
-  expect(checks).toHaveLength(62);
+  expect(checks).toHaveLength(64);
   const used = new Set(
     Object.values(practice).flatMap(({ checkpoint, review, paper }) => [
       checkpoint.prompt,
@@ -332,7 +360,7 @@ it("checks the final bounds, systems, factors and table denominators", () => {
   expect(keys("7.1")).toEqual(["(5, 8), x = 5", "None, one, infinitely many"]);
   expect(keys("7.3")).toEqual(["5x = 15, (3, −2)"]);
   expect(keys("7.4")).toEqual(["2 and 3, 17x = 34, (2, 1)", "14x = 42, (3, −1)"]);
-  expect(keys("7.5")).toEqual(["Only (4, 3)"]);
+  expect(keys("7.5")).toEqual(["Only (4, 3)", "−2, −1, 0, 1"]);
   expect(keys("8.1")).toEqual([5 * 3 ** 3 + " plants after 3 weeks"]);
   expect(keys("8.4")).toEqual([((1.1 ** 3 - 1) * 100).toFixed(1) + "% growth"]);
   expect(keys("9.4")).toEqual([String(9 - -17), "−8, −3, 3, 9, 13"]);

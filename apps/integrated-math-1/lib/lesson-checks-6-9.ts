@@ -118,6 +118,54 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       },
     },
   ],
+  "module-6-lesson-3": [
+    {
+      title: "Check both endpoints of a compound inequality",
+      earlierLesson: "Integrated Math 1, Lesson 6.1",
+      entry: {
+        prompt: "Which list gives all integers that satisfy −5 ≤ 2x + 1 < 3?",
+        choices: ["−2, −1, 0, 1", "−3, −2, −1, 0, 1", "−3, −2, −1, 0", "−2, −1, 0"],
+        answer: "−3, −2, −1, 0",
+        choiceChecks: {
+          "−2, −1, 0, 1": "Test −3 and 1 in the original inequality. Which end allows equality?",
+          "−3, −2, −1, 0, 1": "At x = 1, is 3 less than 3?",
+          "−2, −1, 0": "Does the lower bound allow 2x + 1 to equal −5?",
+        },
+        explanation:
+          "Subtract 1 and divide by 2. The result is −3 ≤ x < 1. Include −3 and exclude 1.",
+      },
+      step: {
+        prompt: "At x = −2, the expression 3x + 1 equals −5. What does 3x + 1 ≥ −5 tell you?",
+        choices: ["Exclude −2", "Include −2", "Include only values below −2"],
+        answer: "Include −2",
+        explanation: "The symbol ≥ allows equality. At −2, the comparison is −5 ≥ −5.",
+      },
+      retry: {
+        prompt: "For 2x − 1 < 9, what happens at x = 5?",
+        choices: ["Exclude 5", "Include 5", "Include only values above 5"],
+        answer: "Exclude 5",
+        explanation: "At 5, the left side equals 9. The strict inequality 9 < 9 is false.",
+      },
+      returnTask: {
+        prompt: "Which list gives all integers that satisfy −5 < 3n + 1 ≤ 7?",
+        choices: ["−2, −1, 0, 1, 2", "−1, 0, 1, 2", "−2, −1, 0, 1", "−1, 0, 1"],
+        answer: "−1, 0, 1, 2",
+        choiceChecks: {
+          "−2, −1, 0, 1": "Test n = −2 and n = 2. Is equality allowed on the left or the right?",
+          "−2, −1, 0, 1, 2": "Does −5 < −5 hold at n = −2?",
+          "−1, 0, 1": "Does 7 ≤ 7 hold at n = 2?",
+        },
+        explanation: "Subtract 1 and divide by 3 to get −2 < n ≤ 2. Start at −1 and end at 2.",
+      },
+      confirmation: {
+        prompt: "Which list gives all integers that satisfy 5 < 2t + 1 ≤ 13?",
+        choices: ["3, 4, 5, 6", "2, 3, 4, 5", "3, 4, 5", "2, 3, 4, 5, 6"],
+        answer: "3, 4, 5, 6",
+        explanation:
+          "Subtract 1 and divide by 2 to get 2 < t ≤ 6. The first integer is 3. The last is 6.",
+      },
+    },
+  ],
   "module-6-lesson-4": [
     // 200 → 210
     {
@@ -911,6 +959,55 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         },
         explanation:
           "At (−2, 4), the tests give 0 ≤ 0 and 4 > 3. Both hold. At (1, 5), the sum 2(1) + 5 = 7 exceeds 0. The second test passes because 5 > 3. Both tests must pass.",
+      },
+    },
+    {
+      title: "Find the integer values that satisfy both bounds",
+      earlierLesson: "Integrated Math 1, Lesson 6.3",
+      entry: {
+        prompt:
+          "Let x = 3. Which list gives all integers y that satisfy y ≥ x − 2 and 2x + y < 11?",
+        choices: ["2, 3, 4, 5", "1, 2, 3, 4", "2, 3, 4", "1, 2, 3, 4, 5"],
+        answer: "1, 2, 3, 4",
+        choiceChecks: {
+          "2, 3, 4, 5": "Substitute 1 and 5 for y. Which value satisfies both inequalities?",
+          "2, 3, 4": "Does y = 1 satisfy y ≥ 1?",
+          "1, 2, 3, 4, 5": "Does y = 5 make 6 + y less than 11?",
+        },
+        explanation:
+          "Substitute 3 for x in both inequalities. The bounds are y ≥ 1 and y < 5. Include 1 and stop at 4.",
+      },
+      step: {
+        prompt: "Does y = 4 satisfy y ≥ 1 and 6 + y < 10?",
+        choices: ["Yes, 4 ≥ 1 is true", "Yes, 10 ≤ 10 is true", "No, 10 < 10 is false"],
+        answer: "No, 10 < 10 is false",
+        explanation: "The first inequality holds. The second excludes equality. Both must hold.",
+      },
+      retry: {
+        prompt: "Does y = 3 satisfy y ≥ 3 and y < 8?",
+        choices: ["Yes, 3 ≥ 3 is true", "No, 3 > 3 is false", "No, 3 < 8 is false"],
+        answer: "Yes, 3 ≥ 3 is true",
+        explanation: "The first inequality includes 3. The second also holds because 3 < 8.",
+      },
+      returnTask: {
+        prompt: "Let x = 2. Which list gives all integers y that satisfy y > 2x − 5 and x + y ≤ 4?",
+        choices: ["−1, 0, 1", "0, 1", "0, 1, 2", "−1, 0, 1, 2"],
+        answer: "0, 1, 2",
+        choiceChecks: {
+          "−1, 0, 1": "Test the pairs (2, −1) and (2, 2). Which pair satisfies both conditions?",
+          "0, 1": "Does the upper bound allow 2 + y to equal 4?",
+          "−1, 0, 1, 2": "Can −1 be greater than −1?",
+        },
+        explanation:
+          "At x = 2, the lower bound is y > −1. The upper bound is y ≤ 2. The integers are 0, 1 and 2.",
+      },
+      confirmation: {
+        prompt:
+          "Let x = −1. Which list gives all integers y that satisfy y ≥ x − 1 and y − 2x < 4?",
+        choices: ["−1, 0, 1, 2", "−1, 0, 1", "−2, −1, 0, 1, 2", "−2, −1, 0, 1"],
+        answer: "−2, −1, 0, 1",
+        explanation:
+          "Substitute −1 for x. The inequalities become y ≥ −2 and y + 2 < 4. Thus −2 ≤ y < 2.",
       },
     },
   ],
