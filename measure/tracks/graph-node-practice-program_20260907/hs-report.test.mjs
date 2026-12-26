@@ -82,6 +82,34 @@ test("compare dated evidence separately for every integrated math area", async (
   }
 });
 
+test("keep IM1 verbal translation available without the two rejected grade 6 links", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 360, height: 800 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  const open = async (tab, query) => {
+    await page.getByRole("button", { name: tab, exact: true }).click();
+    await page.selectOption("#course", "IM1");
+    await page.fill("#search", query);
+    const item = page.locator("#list details").first();
+    await item.locator("summary").first().click();
+    return item.innerText();
+  };
+  const skill = await open("Skills", "Translate verbal descriptions into correct numerical expressions");
+  assert.doesNotMatch(skill, /6\.EE\.A\.[12]|Prior grade/);
+  assert.match(skill, /no exponents or variables/i);
+  const objective = await open("Objectives", "IM1-M01-O01");
+  assert.match(objective, /Write numerical expressions/);
+  assert.doesNotMatch(objective, /6\.EE\.A\.[12]/);
+  const { rows, entry } = await page.evaluate(() => ({
+    rows: db.standards.filter(s => ["6.EE.A.1", "6.EE.A.2"].includes(s["Common Core"]))
+      .map(s => [s["All component skill rows"], s["IM1 component rows"], s["IM1 direct rows"]]),
+    entry: entryWorksheet("1"),
+  }));
+  assert.deepEqual(rows, [["2", "2", ""], ["9 | 10", "9 | 10", "3 | 4"]]);
+  assert.ok(entry);
+});
+
 test("keep course evidence, standards and test windows separate", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
@@ -2339,6 +2367,22 @@ test("give a new quadratic on the teacher worksheet after optional grouping prac
   assert.doesNotMatch(group, /6x² \+ 7x − 3|6x² − 13x \+ 5/);
   assert.match(group, /12x² − 7x − 10/);
   assert.match(group, /\(4x − 5\)\(3x \+ 2\)/);
+});
+
+test("count the combined IM1 Examples 3 and 4 once in Lesson 9.6 and its two data standards", () => {
+  const url = new URL("../../../outputs/hs-curriculum-review.html", import.meta.url);
+  const data = JSON.parse(
+    readFileSync(url, "utf8").split('<script id="data" type="application/json">')[1].split("</script>")[0],
+  );
+  const lesson = data.lessons.find(r => r.Lesson === "IM1.9.6");
+  const objective = data.objectives.find(r => r.Objective === "IM1-M09-O09");
+  assert.equal(objective["Direct Worked examples"], "math.us-hs.example.im1.9.6.021");
+  assert.equal(lesson["Worked example count"], "3");
+  assert.equal(objective["Direct skill rows"], "387 | 396");
+  for (const [code, count] of [["S-ID.A.2", "12"], ["S-ID.A.3", "4"]]) {
+    const standard = data.standards.find(r => r["Common Core"] === code);
+    assert.equal(standard["Worked links"], count);
+  }
 });
 
 test("distinguish direct pairs from combined work for all 433 school objectives", () => {

@@ -283,7 +283,9 @@ This comparison uses the original course files named `standard-edges.json`. It c
 | AP Precalculus | 117 | 153 | 68 | 49 |
 | Total | 737 | 1,739 | 436 | 301 |
 
-**Check the task before assigning credit.** The IM1 Lesson 1.1 student writes a numerical expression with grouping. The [review decision](./im1-translation-catalog-review.md#resolution) rejects both proposed standards. A correct expression without exponents gives no evidence for `6.EE.A.1`. A task with no variables gives no evidence for `6.EE.A.2`. Keep this skill available for instruction. Do not infer mastery of either standard.
+**Check the task before assigning credit.** The IM1 Lesson 1.1 student writes a numerical expression with grouping. The [review decision](./im1-translation-catalog-review.md#resolution) rejects both proposed standards. A correct expression without exponents gives no evidence for `6.EE.A.1`. A task with no variables gives no evidence for `6.EE.A.2`. Keep this skill available for instruction. Do not infer mastery of either standard. The [current report](../../../outputs/hs-curriculum-review.html#skills-1) omits both codes from skill 1 and its objective. The two standard records keep the other skills. The original audit tables retain the earlier proposals.
+
+**Count a shared heading once.** In IM1 Lesson 9.6, [Examples 3 and 4](./im1-lesson96-capabilities-review.md) share one printed heading. The report counts three source groups for this lesson. It uses `.021` for the combined heading. It omits the duplicate `.022`. The report lists 12 worked links for S-ID.A.2 and four for S-ID.A.3. Check each student response separately.
 
 **Report the lesson practice separately.** The [IM1 lesson file](../../../apps/integrated-math-1/curriculum/lesson-practice.json) identifies eight lessons that focus on a mathematical practice. These lessons contain 21 draft skills and 29 worked examples. The proposal records the reason for each missing content code. It makes no decision about a student's mastery.
 
