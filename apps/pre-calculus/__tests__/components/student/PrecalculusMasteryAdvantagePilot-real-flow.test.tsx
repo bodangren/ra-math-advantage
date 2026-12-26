@@ -386,7 +386,7 @@ it.each([GUIDED, INDEPENDENT])(
         constant: answer(second.constantIntervals),
       });
       await screen.findByText("Start new attempt");
-      expect(screen.getByText("Server score: 3/3")).toBeVisible();
+      expect(screen.getByText("Score: 3 of 3")).toBeVisible();
       expect(h.rows.activity_submissions).toHaveLength(2);
       expect(h.rows.activity_submissions[1]).toMatchObject({
         alternate: true,

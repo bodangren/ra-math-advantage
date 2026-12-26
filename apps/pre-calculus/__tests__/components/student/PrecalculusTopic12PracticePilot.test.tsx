@@ -44,8 +44,8 @@ describe("PrecalculusTopic12PracticePilot", () => {
     );
 
     expect(screen.getByText("Compare average rates of change across intervals")).toBeTruthy();
-    expect(screen.getByText("Mastery state: mastered")).toBeTruthy();
-    expect(screen.getByText("Readiness: Ready")).toBeTruthy();
+    expect(screen.getByText("Mastered")).toBeTruthy();
+    expect(screen.getByText("Ready to practice")).toBeTruthy();
   });
 
   it.each([
@@ -136,10 +136,8 @@ describe("PrecalculusTopic12PracticePilot", () => {
       chooseOption(variant);
       fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
-      await waitFor(() => expect(screen.getByText("Server score: 1/1")).toBeTruthy());
-      expect(screen.getByRole("status")).toHaveTextContent(
-        "1/1 table interval selections matched the server rubric.",
-      );
+      await waitFor(() => expect(screen.getByText("Score: 1 of 1")).toBeTruthy());
+      expect(screen.getByRole("status")).toHaveTextContent("Correct.");
       expect(fetchMock).toHaveBeenCalledTimes(2);
 
       const createCall = fetchMock.mock.calls[0] as unknown[];
@@ -203,7 +201,7 @@ describe("PrecalculusTopic12PracticePilot", () => {
     chooseOption(guidedVariant);
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
     await screen.findByRole("alert");
-    const retryCreate = screen.getByRole("button", { name: "Retry submission" });
+    const retryCreate = screen.getByRole("button", { name: "Retry save" });
     const firstCall = fetchMock.mock.calls[0] as unknown[];
     const firstKey = new Headers((firstCall[1] as RequestInit).headers).get("Idempotency-Key");
 
@@ -215,10 +213,10 @@ describe("PrecalculusTopic12PracticePilot", () => {
     expect(new Headers((secondCall[1] as RequestInit).headers).get("Idempotency-Key")).toBe(
       firstKey,
     );
-    expect(screen.getByRole("button", { name: "Retry evidence delivery" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Retry progress update" })).toBeEnabled();
 
-    fireEvent.click(screen.getByRole("button", { name: "Retry evidence delivery" }));
-    await waitFor(() => expect(screen.getByText("Server score: 1/1")).toBeTruthy());
+    fireEvent.click(screen.getByRole("button", { name: "Retry progress update" }));
+    await waitFor(() => expect(screen.getByText("Score: 1 of 1")).toBeTruthy());
     expect(fetchMock).toHaveBeenCalledTimes(4);
     expect(fetchMock.mock.calls[3]?.[0]).toBe("/api/learning-evidence/precalculus-pilot");
     expect(requestBody(fetchMock.mock.calls[3] as unknown[])).toEqual({
@@ -244,9 +242,9 @@ describe("PrecalculusTopic12PracticePilot", () => {
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      "Unable to save the Topic 1.2 table practice.",
+      "We could not confirm the save. Try again.",
     );
-    expect(screen.getByRole("button", { name: "Retry submission" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Retry save" })).toBeEnabled();
     expect(fetchMock).toHaveBeenCalledOnce();
   });
 });

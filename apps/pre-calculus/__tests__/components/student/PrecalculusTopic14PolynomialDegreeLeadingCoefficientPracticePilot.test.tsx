@@ -167,8 +167,8 @@ describe("PrecalculusTopic14PolynomialDegreeLeadingCoefficientPracticePilot", ()
     ).toBeTruthy();
     expect(screen.getByText(guidedVariant.prompt)).toBeTruthy();
     expect(screen.getByText(KNOWLEDGE_STATE.title)).toBeTruthy();
-    expect(screen.getByText("Mastery state: in progress")).toBeTruthy();
-    expect(screen.getByText("Readiness: Ready")).toBeTruthy();
+    expect(screen.getByText("In progress")).toBeTruthy();
+    expect(screen.getByText("Ready to practice")).toBeTruthy();
     for (const item of guidedVariant.items) {
       expect(screen.getByLabelText(`${item.id} polynomial`)).toBeTruthy();
     }
@@ -183,13 +183,9 @@ describe("PrecalculusTopic14PolynomialDegreeLeadingCoefficientPracticePilot", ()
     expect(submit).toBeEnabled();
     fireEvent.click(submit);
 
-    await waitFor(() => expect(screen.getByText("Server score: 6/6")).toBeTruthy());
-    expect(screen.getByRole("status")).toHaveTextContent(
-      "6/6 degree and leading coefficient responses matched the server rubric.",
-    );
-    expect(screen.getByRole("status")).toHaveTextContent(
-      "Mastery Advantage updated your practice record.",
-    );
+    await waitFor(() => expect(screen.getByText("Score: 6 of 6")).toBeTruthy());
+    expect(screen.getByRole("status")).toHaveTextContent("Correct.");
+    expect(screen.getByRole("status")).toHaveTextContent("Saved. We updated your progress.");
     expect(fetchMock).toHaveBeenCalledTimes(2);
     const call = fetchMock.mock.calls[0] as unknown[];
     expect(call[0]).toBe(CREATE_URL);
@@ -255,9 +251,9 @@ describe("PrecalculusTopic14PolynomialDegreeLeadingCoefficientPracticePilot", ()
 
     fillAnswers();
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
-    await waitFor(() => expect(screen.getByText("Server score: 0/6")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText("Score: 0 of 6")).toBeTruthy());
     expect(screen.getByRole("status")).toHaveTextContent(
-      "Complete this skill with your teacher before using Mastery Advantage.",
+      "Saved. Complete this skill with your teacher before it can count toward mastery.",
     );
     const envelope = requestBody(fetchMock.mock.calls[0] as unknown[]);
     expect(envelope.activityId).toBe(
@@ -279,8 +275,8 @@ describe("PrecalculusTopic14PolynomialDegreeLeadingCoefficientPracticePilot", ()
       screen.getByRole("heading", { name: "Guided Practice: Degree and Leading Coefficient" }),
     ).toBeTruthy();
     expect(screen.queryByText(KNOWLEDGE_STATE.title)).toBeNull();
-    expect(screen.queryByText("Mastery state: in progress")).toBeNull();
-    expect(screen.queryByText("Readiness: Ready")).toBeNull();
+    expect(screen.queryByText("In progress")).toBeNull();
+    expect(screen.queryByText("Ready to practice")).toBeNull();
   });
 
   it("retries with the same body and key after a create failure", async () => {
@@ -296,14 +292,18 @@ describe("PrecalculusTopic14PolynomialDegreeLeadingCoefficientPracticePilot", ()
     fillAnswers();
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      "Unable to save the Topic 1.4 degree and leading coefficient practice.",
+      "We could not confirm the save. Try again.",
     );
     const firstCall = fetchMock.mock.calls[0] as unknown[];
     const firstKey = new Headers((firstCall[1] as RequestInit).headers).get("Idempotency-Key");
     const firstBody = (firstCall[1] as RequestInit).body;
 
-    fireEvent.click(screen.getByRole("button", { name: "Retry submission" }));
-    await screen.findByRole("button", { name: "Retry evidence delivery" });
+    fireEvent.click(screen.getByRole("button", { name: "Retry save" }));
+    await screen.findByRole("button", { name: "Retry progress update" });
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Your work is saved. We could not confirm your progress.",
+    );
+    expect(screen.getByRole("alert")).not.toHaveTextContent(/private|server rubric/i);
     const secondCall = fetchMock.mock.calls[1] as unknown[];
     expect((secondCall[1] as RequestInit).body).toBe(firstBody);
     expect(new Headers((secondCall[1] as RequestInit).headers).get("Idempotency-Key")).toBe(
@@ -315,10 +315,8 @@ describe("PrecalculusTopic14PolynomialDegreeLeadingCoefficientPracticePilot", ()
       submissionId: "activity_submissions:polynomial-practice",
     });
 
-    fireEvent.click(screen.getByRole("button", { name: "Retry evidence delivery" }));
-    await waitFor(() =>
-      expect(screen.getByRole("status")).toHaveTextContent("Your practice was saved."),
-    );
+    fireEvent.click(screen.getByRole("button", { name: "Retry progress update" }));
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("Saved."));
     expect(fetchMock).toHaveBeenCalledTimes(4);
     expect(fetchMock.mock.calls[3]?.[0]).toBe(EVIDENCE_URL);
     expect(requestBody(fetchMock.mock.calls[3] as unknown[])).toStrictEqual({
@@ -346,7 +344,7 @@ describe("PrecalculusTopic14PolynomialDegreeLeadingCoefficientPracticePilot", ()
     expect(fetchMock).toHaveBeenCalledOnce();
 
     resolveCreate(response(createResult(6)));
-    await waitFor(() => expect(screen.getByText("Server score: 6/6")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText("Score: 6 of 6")).toBeTruthy());
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
   });
 
@@ -367,9 +365,9 @@ describe("PrecalculusTopic14PolynomialDegreeLeadingCoefficientPracticePilot", ()
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      "Unable to save the Topic 1.4 degree and leading coefficient practice.",
+      "We could not confirm the save. Try again.",
     );
-    expect(screen.getByRole("button", { name: "Retry submission" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Retry save" })).toBeEnabled();
     expect(fetchMock).toHaveBeenCalledOnce();
     expect(JSON.stringify(fetchMock.mock.calls[0])).not.toContain("private");
   });
@@ -420,12 +418,10 @@ describe("PrecalculusTopic14PolynomialDegreeLeadingCoefficientPracticePilot", ()
       render(<PrecalculusTopic14PolynomialDegreeLeadingCoefficientPracticePilot />);
       fillAnswers();
       fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
-      await screen.findByRole("button", { name: "Retry evidence delivery" });
-      fireEvent.click(screen.getByRole("button", { name: "Retry evidence delivery" }));
+      await screen.findByRole("button", { name: "Retry progress update" });
+      fireEvent.click(screen.getByRole("button", { name: "Retry progress update" }));
 
-      await waitFor(() =>
-        expect(screen.getByRole("status")).toHaveTextContent("Your practice was saved."),
-      );
+      await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("Saved."));
       expect(fetchMock).toHaveBeenCalledTimes(3);
       expect(fetchMock.mock.calls[0]?.[0]).toBe(CREATE_URL);
       expect(fetchMock.mock.calls[1]?.[0]).toBe(EVIDENCE_URL);

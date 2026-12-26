@@ -90,23 +90,27 @@ describe("student saved-practice dashboard", () => {
       "/student/lessons/1.1",
     );
     expect(mocks.query).toHaveBeenCalledWith("saved", { learnerId: "learner" });
-    expect(history.getByText("Saved score: 2/3")).toBeInTheDocument();
+    expect(history.getByText("Score: 2 of 3")).toBeInTheDocument();
     expect(history.getByRole("heading", { name: "Guided practice" })).toBeInTheDocument();
     expect(history.getByText("Attempt 4")).toBeInTheDocument();
     expect(history.getByText("Stored feedback.")).toBeInTheDocument();
-    expect(history.getByText(/retry evidence delivery/i)).toBeInTheDocument();
-    expect(history.getByText("Saved score: 1/3")).toBeInTheDocument();
     expect(
-      history.getByText("Evidence delivery is unavailable for this saved attempt."),
+      history.getByRole("link", { name: "Open Topic 1.1 to update your progress" }),
     ).toBeInTheDocument();
-    expect(document.body).not.toHaveTextContent(/mastered|completed/i);
+    expect(history.getByText("Score: 1 of 3")).toBeInTheDocument();
+    expect(
+      history.getByText("Your work is saved but not counted. Tell your teacher."),
+    ).toBeInTheDocument();
+    expect(document.body).not.toHaveTextContent(
+      /mastered|completed|evidence|receipt|readiness|last 100 submissions/i,
+    );
   });
   it("restores the earlier check and returns to independent practice without granting credit", async () => {
     const Page = (await import("@/app/student/dashboard/page")).default;
     render(await Page());
     const review = within(screen.getByRole("region", { name: "Independent practice to review" }));
     expect(review.getByText("Saved table result.")).toBeInTheDocument();
-    expect(review.getByText(/Attempt 2.*0\/1/)).toBeInTheDocument();
+    expect(review.getByText(/Attempt 2.*Score: 0 of 1/)).toBeInTheDocument();
     expect(review.getByText(/Form B/i)).toBeInTheDocument();
     expect(review.getByRole("link", { name: /Optional practice/ })).toHaveAttribute(
       "href",

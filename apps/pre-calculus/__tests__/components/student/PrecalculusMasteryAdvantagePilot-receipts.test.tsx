@@ -74,7 +74,11 @@ it.each([
     vi.stubGlobal("fetch", fetchMock);
     render(<PrecalculusMasteryAdvantagePilot />);
     fireEvent.click(screen.getByText("Submit fixture"));
-    expect(await screen.findByRole("alert")).toHaveTextContent(/unable to save/i);
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "We could not confirm the save. Try again.",
+    );
+    expect(screen.getByRole("button", { name: "Retry save" })).toBeEnabled();
+    expect(screen.queryByText(/^Score: /)).toBeNull();
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(screen.queryByText("Start new attempt")).not.toBeInTheDocument();
   },
@@ -119,7 +123,7 @@ it.each([
   vi.stubGlobal("fetch", fetchMock);
   render(<PrecalculusMasteryAdvantagePilot />);
   fireEvent.click(screen.getByText("Submit fixture"));
-  fireEvent.click(await screen.findByRole("button", { name: "Retry evidence delivery" }));
+  fireEvent.click(await screen.findByRole("button", { name: "Retry progress update" }));
   await waitFor(() => expect(screen.getByText("Start new attempt")).toBeInTheDocument());
   expect(fetchMock.mock.calls.map((call) => call[0])).toEqual([
     "/api/activities/precalculus-pilot/submissions",

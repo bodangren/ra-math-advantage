@@ -1,10 +1,11 @@
 "use client";
+import { PracticeProgress, PracticeRetry } from "./PracticeFeedback";
 import { formBLabel, practiceSeed } from "@/lib/practice/independent-form";
 import { OptionalPracticeLink } from "./OptionalPracticeLink";
 import {
   canReviewScore,
-  practiceReadiness,
-  pendingPracticeMessage,
+  practiceFeedback,
+  practiceSavedMessage,
   parseEvidenceResponse,
 } from "@/lib/practice/submission-client";
 
@@ -123,7 +124,6 @@ export function PrecalculusTopic13ConcavityPracticePilot({
   const [serverFeedback, setServerFeedback] = useState<string | null>(null);
   const [showReview, setShowReview] = useState(false);
   const [serverScore, setServerScore] = useState<{ score: number; maxScore: 1 } | null>(null);
-  const [hasOpaqueSubmission, setHasOpaqueSubmission] = useState(false);
   const envelopeRef = useRef<Record<string, unknown> | null>(null);
   const createKeyRef = useRef<string | null>(null);
   const submissionIdRef = useRef<string | null>(null);
@@ -162,13 +162,7 @@ export function PrecalculusTopic13ConcavityPracticePilot({
       PRACTICE_ERROR,
       alternate || knowledgeState?.practiceOnly,
     );
-    if (evidence.decision.exposureState === "awaiting_teacher_exposure") {
-      setFeedback(pendingPracticeMessage(knowledgeState?.practiceOnly));
-    } else if (evidence.masteryApplied) {
-      setFeedback("Mastery Advantage updated your practice record.");
-    } else {
-      setFeedback("Your practice was saved.");
-    }
+    setFeedback(practiceSavedMessage(evidence, knowledgeState?.practiceOnly));
     setShowReview(canReviewScore(evidence));
     setStatus("ready");
     router.refresh();
@@ -209,7 +203,6 @@ export function PrecalculusTopic13ConcavityPracticePilot({
         const submission = validateCreateResult(body);
         submissionId = submission.submissionId;
         submissionIdRef.current = submissionId;
-        setHasOpaqueSubmission(true);
         setServerScore({ score: submission.score, maxScore: 1 });
         setServerFeedback(submission.feedback);
       }
@@ -217,7 +210,6 @@ export function PrecalculusTopic13ConcavityPracticePilot({
       await deliverEvidence(submissionId);
     } catch {
       setStatus("error");
-      setFeedback(PRACTICE_ERROR);
     } finally {
       inFlightRef.current = false;
     }
@@ -232,8 +224,7 @@ export function PrecalculusTopic13ConcavityPracticePilot({
       {knowledgeState && (
         <div className="mt-4 rounded border border-subtle bg-background p-3">
           <p>{knowledgeState.title}</p>
-          <p>Mastery state: {knowledgeState.status.replace("_", " ")}</p>
-          <p>Readiness: {practiceReadiness(knowledgeState)}</p>
+          <PracticeProgress state={knowledgeState} />
         </div>
       )}
       <p>
@@ -248,11 +239,14 @@ export function PrecalculusTopic13ConcavityPracticePilot({
         onSubmit={submit}
       />
       {serverScore && (
-        <p className="mt-4">{`Server score: ${serverScore.score}/${serverScore.maxScore}`}</p>
+        <p className="mt-4">{`Score: ${serverScore.score} of ${serverScore.maxScore}`}</p>
       )}
       {status !== "error" && (serverFeedback || feedback) && (
         <p className="mt-2" role="status">
-          {[serverFeedback, feedback]
+          {[
+            serverFeedback && serverScore ? practiceFeedback(serverFeedback, serverScore) : null,
+            feedback,
+          ]
             .filter((message): message is string => Boolean(message))
             .join(" ")}
         </p>
@@ -263,20 +257,7 @@ export function PrecalculusTopic13ConcavityPracticePilot({
         blocked={status === "idle" && knowledgeState?.readiness === "blocked"}
         savedScore={status === "ready" && showReview ? serverScore : null}
       />
-      {status === "error" && feedback && (
-        <div className="mt-4 grid gap-3" role="alert">
-          <p>{feedback}</p>
-          <button
-            type="button"
-            className="btn-secondary"
-            onClick={() => {
-              void submit();
-            }}
-          >
-            {hasOpaqueSubmission ? "Retry evidence delivery" : "Retry submission"}
-          </button>
-        </div>
-      )}
+      {status === "error" && <PracticeRetry saved={serverScore !== null} retry={submit} />}
 
       {status === "ready" && (
         <button
@@ -290,7 +271,6 @@ export function PrecalculusTopic13ConcavityPracticePilot({
             setServerFeedback(null);
             setShowReview(false);
             setServerScore(null);
-            setHasOpaqueSubmission(false);
             setStatus("idle");
             setAttemptKey((key) => key + 1);
           }}

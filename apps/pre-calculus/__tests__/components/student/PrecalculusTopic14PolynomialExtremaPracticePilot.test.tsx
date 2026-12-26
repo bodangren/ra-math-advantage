@@ -25,7 +25,6 @@ const GUIDED_STEPS = [
 ];
 const FIELD_HELP =
   "A relative extremum occurs where the graph changes direction. The absolute minimum is the lowest displayed value.";
-const PRACTICE_ERROR = "Unable to save the Topic 1.4 polynomial extrema practice.";
 const CREATE_URL = "/api/activities/precalculus-topic-1-4-polynomial-extrema/submissions";
 const EVIDENCE_URL = "/api/learning-evidence/precalculus-pilot";
 const KNOWLEDGE_STATE = {
@@ -171,8 +170,8 @@ describe("PrecalculusTopic14PolynomialExtremaPracticePilot", () => {
       expect(table.textContent).toContain(String(point.y));
     }
     expect(screen.getByText(KNOWLEDGE_STATE.title)).toBeTruthy();
-    expect(screen.getByText("Mastery state: in progress")).toBeTruthy();
-    expect(screen.getByText("Readiness: Ready")).toBeTruthy();
+    expect(screen.getByText("In progress")).toBeTruthy();
+    expect(screen.getByText("Ready to practice")).toBeTruthy();
     expect(screen.getAllByRole("textbox")).toHaveLength(3);
     for (const step of GUIDED_STEPS) expect(screen.getByText(step)).toBeTruthy();
     expect(screen.getByText(FIELD_HELP)).toBeTruthy();
@@ -184,13 +183,9 @@ describe("PrecalculusTopic14PolynomialExtremaPracticePilot", () => {
     expect(submit).toBeEnabled();
     fireEvent.click(submit);
 
-    await waitFor(() => expect(screen.getByText("Server score: 3/3")).toBeTruthy());
-    expect(screen.getByRole("status")).toHaveTextContent(
-      "3/3 extrema responses matched the server rubric.",
-    );
-    expect(screen.getByRole("status")).toHaveTextContent(
-      "Mastery Advantage updated your practice record.",
-    );
+    await waitFor(() => expect(screen.getByText("Score: 3 of 3")).toBeTruthy());
+    expect(screen.getByRole("status")).toHaveTextContent("Correct.");
+    expect(screen.getByRole("status")).toHaveTextContent("Saved. We updated your progress.");
     expect(fetchMock).toHaveBeenCalledTimes(2);
     const createCall = fetchMock.mock.calls[0] as unknown[];
     expect(createCall[0]).toBe(CREATE_URL);
@@ -248,9 +243,9 @@ describe("PrecalculusTopic14PolynomialExtremaPracticePilot", () => {
     fillAnswers({ relative_minimum_x: "2", relative_maximum_x: "5", absolute_minimum_x: "bad" });
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
-    await waitFor(() => expect(screen.getByText("Server score: 0/3")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText("Score: 0 of 3")).toBeTruthy());
     expect(screen.getByRole("status")).toHaveTextContent(
-      "Complete this skill with your teacher before using Mastery Advantage.",
+      "Saved. Complete this skill with your teacher before it can count toward mastery.",
     );
     const envelope = requestBody(fetchMock.mock.calls[0] as unknown[]);
     expect(envelope.activityId).toBe(
@@ -267,7 +262,7 @@ describe("PrecalculusTopic14PolynomialExtremaPracticePilot", () => {
       screen.getByRole("heading", { name: "Guided Practice: Identify Extrema from a Graph" }),
     ).toBeTruthy();
     expect(screen.queryByText(KNOWLEDGE_STATE.title)).toBeNull();
-    expect(screen.queryByText("Mastery state: in progress")).toBeNull();
+    expect(screen.queryByText("In progress")).toBeNull();
   });
 
   it("retries a failed create with the same body and key, then delivers evidence", async () => {
@@ -279,21 +274,21 @@ describe("PrecalculusTopic14PolynomialExtremaPracticePilot", () => {
     render(<PrecalculusTopic14PolynomialExtremaPracticePilot />);
     fillAnswers();
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
-    expect(await screen.findByRole("alert")).toHaveTextContent(PRACTICE_ERROR);
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "We could not confirm the save. Try again.",
+    );
     const firstCall = fetchMock.mock.calls[0] as unknown[];
     const firstBody = (firstCall[1] as RequestInit).body;
     const firstKey = new Headers((firstCall[1] as RequestInit).headers).get("Idempotency-Key");
 
-    fireEvent.click(screen.getByRole("button", { name: "Retry submission" }));
-    await waitFor(() => expect(screen.getByText("Server score: 2/3")).toBeTruthy());
+    fireEvent.click(screen.getByRole("button", { name: "Retry save" }));
+    await waitFor(() => expect(screen.getByText("Score: 2 of 3")).toBeTruthy());
     const secondCall = fetchMock.mock.calls[1] as unknown[];
     expect((secondCall[1] as RequestInit).body).toBe(firstBody);
     expect(new Headers((secondCall[1] as RequestInit).headers).get("Idempotency-Key")).toBe(
       firstKey,
     );
-    await waitFor(() =>
-      expect(screen.getByRole("status")).toHaveTextContent("Your practice was saved."),
-    );
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("Saved."));
     expect(fetchMock).toHaveBeenCalledTimes(3);
   });
 
@@ -306,11 +301,11 @@ describe("PrecalculusTopic14PolynomialExtremaPracticePilot", () => {
     render(<PrecalculusTopic14PolynomialExtremaPracticePilot />);
     fillAnswers();
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
-    expect(await screen.findByRole("alert")).toHaveTextContent(PRACTICE_ERROR);
-    fireEvent.click(screen.getByRole("button", { name: "Retry evidence delivery" }));
-    await waitFor(() =>
-      expect(screen.getByRole("status")).toHaveTextContent("Your practice was saved."),
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Your work is saved. We could not confirm your progress.",
     );
+    fireEvent.click(screen.getByRole("button", { name: "Retry progress update" }));
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("Saved."));
     expect(fetchMock).toHaveBeenCalledTimes(3);
     expect(fetchMock.mock.calls[0]?.[0]).toBe(CREATE_URL);
     expect(fetchMock.mock.calls[1]?.[0]).toBe(EVIDENCE_URL);
@@ -355,8 +350,10 @@ describe("PrecalculusTopic14PolynomialExtremaPracticePilot", () => {
     render(<PrecalculusTopic14PolynomialExtremaPracticePilot />);
     fillAnswers();
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
-    expect(await screen.findByRole("alert")).toHaveTextContent(PRACTICE_ERROR);
-    expect(screen.getByRole("button", { name: "Retry submission" })).toBeEnabled();
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "We could not confirm the save. Try again.",
+    );
+    expect(screen.getByRole("button", { name: "Retry save" })).toBeEnabled();
     expect(fetchMock).toHaveBeenCalledOnce();
   });
 
@@ -402,12 +399,10 @@ describe("PrecalculusTopic14PolynomialExtremaPracticePilot", () => {
     render(<PrecalculusTopic14PolynomialExtremaPracticePilot />);
     fillAnswers();
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
-    await screen.findByRole("button", { name: "Retry evidence delivery" });
-    expect(screen.getByText("Server score: 3/3")).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Retry evidence delivery" }));
-    await waitFor(() =>
-      expect(screen.getByRole("status")).toHaveTextContent("Your practice was saved."),
-    );
+    await screen.findByRole("button", { name: "Retry progress update" });
+    expect(screen.getByText("Score: 3 of 3")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Retry progress update" }));
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("Saved."));
     expect(fetchMock).toHaveBeenCalledTimes(3);
     expect(fetchMock.mock.calls[0]?.[0]).toBe(CREATE_URL);
     expect(fetchMock.mock.calls[1]?.[0]).toBe(EVIDENCE_URL);

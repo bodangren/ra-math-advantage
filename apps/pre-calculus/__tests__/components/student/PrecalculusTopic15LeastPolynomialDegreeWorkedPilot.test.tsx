@@ -125,7 +125,7 @@ describe("PrecalculusTopic15LeastPolynomialDegreeWorkedPilot", () => {
     expect(screen.queryByRole("button", { name: "Submit answer" })).toBeNull();
     expect(screen.getByRole("button", { name: "Save Worked review" })).toBeEnabled();
     expect(publicProps).toStrictEqual(OUTPUT.data.rendererProps);
-    expect(container.textContent).not.toContain("Server score");
+    expect(container.textContent).not.toContain("Score:");
     expectNoAuthorityAttributes();
     expect(container.textContent).not.toContain("Mastery Advantage");
     expect(container.textContent).not.toContain("Knowledge state");

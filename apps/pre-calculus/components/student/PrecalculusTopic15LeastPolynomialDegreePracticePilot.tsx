@@ -1,9 +1,10 @@
 "use client";
+import { PracticeProgress, PracticeRetry } from "./PracticeFeedback";
 import { formBLabel, practiceSeed } from "@/lib/practice/independent-form";
 import {
   canReviewScore,
-  practiceReadiness,
-  pendingPracticeMessage,
+  practiceFeedback,
+  practiceSavedMessage,
   parseEvidenceResponse,
 } from "@/lib/practice/submission-client";
 
@@ -134,7 +135,6 @@ export function PrecalculusTopic15LeastPolynomialDegreePracticePilot({
   const envelopeBodyRef = useRef<string | null>(null);
   const createKeyRef = useRef<string | null>(null);
   const submissionIdRef = useRef<string | null>(null);
-  const [hasOpaqueSubmission, setHasOpaqueSubmission] = useState(false);
   const [showReview, setShowReview] = useState(false);
   const inFlightRef = useRef(false);
 
@@ -151,16 +151,7 @@ export function PrecalculusTopic15LeastPolynomialDegreePracticePilot({
       PRACTICE_ERROR,
       alternate || knowledgeState?.practiceOnly,
     );
-    if (
-      evidence.decision.reason === "awaiting_teacher_exposure" ||
-      evidence.decision.exposureState === "awaiting_teacher_exposure"
-    ) {
-      setFeedback(pendingPracticeMessage(knowledgeState?.practiceOnly));
-    } else if (evidence.masteryApplied) {
-      setFeedback("Mastery Advantage updated your practice record.");
-    } else {
-      setFeedback("Your practice was saved.");
-    }
+    setFeedback(practiceSavedMessage(evidence, knowledgeState?.practiceOnly));
     setShowReview(canReviewScore(evidence));
     setStatus("saved");
     router.refresh();
@@ -200,7 +191,6 @@ export function PrecalculusTopic15LeastPolynomialDegreePracticePilot({
         const result = validateCreateResult(await response.json());
         submissionId = result.submissionId;
         submissionIdRef.current = submissionId;
-        setHasOpaqueSubmission(true);
         setServerScore({ score: result.score, maxScore: 1 });
         setServerFeedback(result.feedback);
       }
@@ -221,14 +211,10 @@ export function PrecalculusTopic15LeastPolynomialDegreePracticePilot({
       {knowledgeState && (
         <div className="mt-4 rounded border border-subtle bg-background p-3">
           <p>{knowledgeState.title}</p>
-          <p>Mastery state: {knowledgeState.status.replace("_", " ")}</p>
-          <p>
-            Readiness:{" "}
-            {practiceReadiness(
-              knowledgeState,
-              "You can try this problem now. The degree score does not give credit for conjugate zeros.",
-            )}
-          </p>
+          <PracticeProgress
+            state={knowledgeState}
+            blockedMessage="You can try this problem now. The degree score does not give credit for conjugate zeros."
+          />
           {knowledgeState.readiness === "blocked" && (
             <p className="mt-2">
               For teacher review, open Independent Practice in Topic 1.5. Show how you found the
@@ -245,11 +231,11 @@ export function PrecalculusTopic15LeastPolynomialDegreePracticePilot({
         onSubmit={submit}
       />
       {serverScore && (
-        <p className="mt-4">{`Server score: ${serverScore.score}/${serverScore.maxScore}`}</p>
+        <p className="mt-4">{`Score: ${serverScore.score} of ${serverScore.maxScore}`}</p>
       )}
-      {serverFeedback && (
+      {serverScore && serverFeedback && (
         <p className="mt-2" role="status">
-          {serverFeedback}
+          {practiceFeedback(serverFeedback, serverScore)}
         </p>
       )}
       {status === "saved" && feedback && (
@@ -265,20 +251,7 @@ export function PrecalculusTopic15LeastPolynomialDegreePracticePilot({
         blocked={status === "idle" && knowledgeState?.readiness === "blocked"}
         savedScore={status === "saved" && showReview ? serverScore : null}
       />
-      {status === "error" && (
-        <div className="mt-4 grid gap-3" role="alert">
-          <p>{PRACTICE_ERROR}</p>
-          <button
-            type="button"
-            className="btn-secondary"
-            onClick={() => {
-              void submit();
-            }}
-          >
-            {hasOpaqueSubmission ? "Retry evidence delivery" : "Retry submission"}
-          </button>
-        </div>
-      )}
+      {status === "error" && <PracticeRetry saved={serverScore !== null} retry={submit} />}
 
       {status === "saved" && (
         <button
@@ -291,7 +264,6 @@ export function PrecalculusTopic15LeastPolynomialDegreePracticePilot({
             setServerScore(null);
             setServerFeedback(null);
             setFeedback(null);
-            setHasOpaqueSubmission(false);
             setShowReview(false);
             setStatus("idle");
             setAttemptKey((key) => key + 1);

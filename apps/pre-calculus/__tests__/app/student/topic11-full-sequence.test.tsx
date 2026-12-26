@@ -441,7 +441,7 @@ it("connects the actual Worked, teacher confirmation, Guided, and Independent se
     screen.getByRole("heading", { name: "Saved guided attempt" }).closest("section")!,
   );
   expect(savedGuided.getByText("Attempt 1")).toBeInTheDocument();
-  expect(savedGuided.getByText("Evidence delivery is required.")).toBeInTheDocument();
+  expect(savedGuided.getByText("Your work is saved. Update your progress.")).toBeInTheDocument();
   fireEvent.click(savedGuided.getByRole("button", { name: "Start new attempt" }));
   for (const [name, answers] of [
     ["Guided", ["[0,3] U [7,9]", "[3,7]", "none"]],
@@ -550,7 +550,8 @@ it("connects the actual Worked, teacher confirmation, Guided, and Independent se
       screen.getByRole("heading", { name: `Saved ${mode} attempt` }).closest("section")!,
     );
     expect(result.getByText(`Attempt ${ordinal}`)).toBeInTheDocument();
-    expect(result.getByText("Evidence delivered.")).toBeInTheDocument();
+    expect(result.getByText(/^Score: /)).toBeVisible();
+    expect(result.queryByText(/evidence|receipt|retry progress update/i)).toBeNull();
   }
 
   // A phase with other lesson content keeps its ordinary response form and history.

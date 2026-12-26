@@ -117,7 +117,7 @@ describe("PrecalculusTopic15PolynomialInequalityWorkedPilot", () => {
       distinctRootCount: 3,
       presentationMode: "worked_example",
     });
-    expect(document.body.textContent).not.toContain("Server score");
+    expect(document.body.textContent).not.toContain("Score:");
     expect(document.body.textContent).not.toContain("Mastery Advantage");
     expect(document.body.textContent).not.toContain("Knowledge state");
     expect(document.body.textContent).not.toContain("Node ID");

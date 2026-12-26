@@ -88,8 +88,8 @@ describe("PrecalculusPhysicalContextPracticePilot", () => {
     );
 
     expect(screen.getByText("Select a graph that models a physical context")).toBeTruthy();
-    expect(screen.getByText("Mastery state: in progress")).toBeTruthy();
-    expect(screen.getByText("Readiness: Ready")).toBeTruthy();
+    expect(screen.getByText("In progress")).toBeTruthy();
+    expect(screen.getByText("Ready to practice")).toBeTruthy();
   });
 
   it.each([
@@ -141,12 +141,10 @@ describe("PrecalculusPhysicalContextPracticePilot", () => {
       clickCorrectOption(variant);
       fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
-      await waitFor(() => expect(screen.getByText("Server score: 1/1")).toBeTruthy());
+      await waitFor(() => expect(screen.getByText("Score: 1 of 1")).toBeTruthy());
+      expect(screen.getByRole("status")).toHaveTextContent("Correct.");
       expect(screen.getByRole("status")).toHaveTextContent(
-        "1/1 graph selections matched the server rubric.",
-      );
-      expect(screen.getByRole("status")).toHaveTextContent(
-        historical ? /updated your practice record/i : /your practice was saved/i,
+        historical ? /updated your progress/i : /\bSaved\.$/i,
       );
       expect(fetchMock).toHaveBeenCalledTimes(2);
 
@@ -218,10 +216,10 @@ describe("PrecalculusPhysicalContextPracticePilot", () => {
       clickCorrectOption(guidedVariant);
       fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
       await screen.findByRole("alert");
-      expect(screen.getByRole("button", { name: "Retry submission" })).toBeEnabled();
+      expect(screen.getByRole("button", { name: "Retry save" })).toBeEnabled();
 
       const firstCreate = fetchMock.mock.calls[0] as unknown[];
-      fireEvent.click(screen.getByRole("button", { name: "Retry submission" }));
+      fireEvent.click(screen.getByRole("button", { name: "Retry save" }));
       await screen.findByRole("alert");
       expect(fetchMock).toHaveBeenCalledTimes(3);
       const secondCreate = fetchMock.mock.calls[1] as unknown[];
@@ -232,16 +230,14 @@ describe("PrecalculusPhysicalContextPracticePilot", () => {
         "Idempotency-Key",
       );
       expect(secondKey).toBe(firstKey);
-      expect(screen.getByRole("button", { name: "Retry evidence delivery" })).toBeEnabled();
-      expect(screen.getByText("Server score: 1/1")).toBeTruthy();
+      expect(screen.getByRole("button", { name: "Retry progress update" })).toBeEnabled();
+      expect(screen.getByText("Score: 1 of 1")).toBeTruthy();
       expect(screen.queryByRole("button", { name: "Start new attempt" })).toBeNull();
-      expect(
-        screen.queryByText(/your practice was saved|updated your practice record/i),
-      ).toBeNull();
+      expect(screen.queryByText(/\bSaved\.$|updated your progress/i)).toBeNull();
 
-      fireEvent.click(screen.getByRole("button", { name: "Retry evidence delivery" }));
+      fireEvent.click(screen.getByRole("button", { name: "Retry progress update" }));
       await screen.findByRole("button", { name: "Start new attempt" });
-      expect(screen.getByText("Server score: 1/1")).toBeTruthy();
+      expect(screen.getByText("Score: 1 of 1")).toBeTruthy();
       expect(fetchMock).toHaveBeenCalledTimes(4);
       expect(screen.getByRole("status")).toHaveTextContent(
         /complete this skill with your teacher/i,
@@ -250,9 +246,7 @@ describe("PrecalculusPhysicalContextPracticePilot", () => {
         expect(call[0]).toBe("/api/learning-evidence/precalculus-pilot");
         expect(requestBody(call)).toEqual({ submissionId: "physical-guided-submission" });
       }
-      expect(screen.getByRole("status")).toHaveTextContent(
-        "1/1 graph selections matched the server rubric.",
-      );
+      expect(screen.getByRole("status")).toHaveTextContent("Correct.");
     },
   );
 
@@ -273,9 +267,9 @@ describe("PrecalculusPhysicalContextPracticePilot", () => {
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      "Unable to save the physical-context practice.",
+      "We could not confirm the save. Try again.",
     );
-    expect(screen.getByRole("button", { name: "Retry submission" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Retry save" })).toBeEnabled();
     expect(fetchMock).toHaveBeenCalledOnce();
   });
 });

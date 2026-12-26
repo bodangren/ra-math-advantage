@@ -17,7 +17,6 @@ const GUIDED_ID = PRECALCULUS_TOPIC_15_LEAST_POLYNOMIAL_DEGREE_GUIDED_ACTIVITY_I
 const INDEPENDENT_ID = PRECALCULUS_TOPIC_15_LEAST_POLYNOMIAL_DEGREE_INDEPENDENT_ACTIVITY_ID;
 const CREATE_URL = "/api/activities/precalculus-topic-1-5-least-polynomial-degree/submissions";
 const EVIDENCE_URL = "/api/learning-evidence/precalculus-pilot";
-const PRACTICE_ERROR = "Unable to save the Topic 1.5 least polynomial degree practice.";
 const GUIDED_PROMPT =
   "The zero x = 1 + i is given for a real-coefficient polynomial f. Its graph shows at least 3 real zeros. What is the least possible degree of f?";
 const INDEPENDENT_PROMPT =
@@ -217,8 +216,8 @@ describe("PrecalculusTopic15LeastPolynomialDegreePracticePilot", () => {
     expect(
       screen.getByText("Determine least polynomial degree from zeros and conjugate pairs"),
     ).toBeTruthy();
-    expect(screen.getByText("Mastery state: in progress")).toBeTruthy();
-    expect(screen.getByText("Readiness: Ready")).toBeTruthy();
+    expect(screen.getByText("In progress")).toBeTruthy();
+    expect(screen.getByText("Ready to practice")).toBeTruthy();
     expect(
       screen.getByRole("heading", { name: "Guided Practice: Least Polynomial Degree" }),
     ).toBeTruthy();
@@ -230,8 +229,8 @@ describe("PrecalculusTopic15LeastPolynomialDegreePracticePilot", () => {
     expect(
       screen.queryByText("Determine least polynomial degree from zeros and conjugate pairs"),
     ).toBeNull();
-    expect(screen.queryByText("Mastery state: in progress")).toBeNull();
-    expect(screen.queryByText("Readiness: Ready")).toBeNull();
+    expect(screen.queryByText("In progress")).toBeNull();
+    expect(screen.queryByText("Ready to practice")).toBeNull();
     expect(
       screen.getByRole("heading", { name: "Guided Practice: Least Polynomial Degree" }),
     ).toBeTruthy();
@@ -272,9 +271,9 @@ describe("PrecalculusTopic15LeastPolynomialDegreePracticePilot", () => {
     expect(submit).toBeEnabled();
     fireEvent.click(submit);
 
-    await waitFor(() => expect(screen.getByText("Server score: 0/1")).toBeTruthy());
-    expect(screen.getByText(WRONG_RESULT.feedback)).toBeTruthy();
-    expect(screen.getByText("Your practice was saved.")).toBeTruthy();
+    await waitFor(() => expect(screen.getByText("Score: 0 of 1")).toBeTruthy());
+    expect(screen.getByText("Not correct.")).toBeTruthy();
+    expect(screen.getByText("Saved. This score does not count toward mastery.")).toBeTruthy();
     expect(fetchMock).toHaveBeenCalledTimes(2);
     const call = fetchMock.mock.calls[0] as unknown[];
     expect(call[0]).toBe(CREATE_URL);
@@ -320,9 +319,9 @@ describe("PrecalculusTopic15LeastPolynomialDegreePracticePilot", () => {
     expect(submit).toBeEnabled();
     fireEvent.click(submit);
 
-    await waitFor(() => expect(screen.getByText("Server score: 1/1")).toBeTruthy());
-    expect(screen.getByText(CORRECT_RESULT.feedback)).toBeTruthy();
-    expect(screen.getByText("Mastery Advantage updated your practice record.")).toBeTruthy();
+    await waitFor(() => expect(screen.getByText("Score: 1 of 1")).toBeTruthy());
+    expect(screen.getByText("Correct.")).toBeTruthy();
+    expect(screen.getByText("Saved. We updated your progress.")).toBeTruthy();
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expectEnvelope(
       fetchMock.mock.calls[0] as unknown[],
@@ -345,14 +344,16 @@ describe("PrecalculusTopic15LeastPolynomialDegreePracticePilot", () => {
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
     const alert = await screen.findByRole("alert");
-    expect(alert).toHaveTextContent(PRACTICE_ERROR);
+    expect(alert).toHaveTextContent("We could not confirm the save. Try again.");
     expect(alert.textContent).not.toContain("private create detail");
     const firstCall = fetchMock.mock.calls[0] as unknown[];
     const firstBody = (firstCall[1] as RequestInit).body;
     const firstKey = new Headers((firstCall[1] as RequestInit).headers).get("Idempotency-Key");
 
-    fireEvent.click(screen.getByRole("button", { name: "Retry submission" }));
-    await waitFor(() => expect(screen.getByText("Your practice was saved.")).toBeTruthy());
+    fireEvent.click(screen.getByRole("button", { name: "Retry save" }));
+    await waitFor(() =>
+      expect(screen.getByText("Saved. This score does not count toward mastery.")).toBeTruthy(),
+    );
     const secondCall = fetchMock.mock.calls[1] as unknown[];
     expect((secondCall[1] as RequestInit).body).toBe(firstBody);
     expect(new Headers((secondCall[1] as RequestInit).headers).get("Idempotency-Key")).toBe(
@@ -383,7 +384,9 @@ describe("PrecalculusTopic15LeastPolynomialDegreePracticePilot", () => {
     expect(fetchMock).toHaveBeenCalledOnce();
 
     resolveCreate(response(WRONG_RESULT));
-    await waitFor(() => expect(screen.getByText("Your practice was saved.")).toBeTruthy());
+    await waitFor(() =>
+      expect(screen.getByText("Saved. This score does not count toward mastery.")).toBeTruthy(),
+    );
     fireEvent.click(submit);
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
@@ -406,7 +409,9 @@ describe("PrecalculusTopic15LeastPolynomialDegreePracticePilot", () => {
     fireEvent.click(submit);
     expect(fetchMock).toHaveBeenCalledTimes(2);
     resolveEvidence(response(EVIDENCE_SAVED));
-    await waitFor(() => expect(screen.getByText("Your practice was saved.")).toBeTruthy());
+    await waitFor(() =>
+      expect(screen.getByText("Saved. This score does not count toward mastery.")).toBeTruthy(),
+    );
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expectEvidenceCall(fetchMock.mock.calls[1] as unknown[], WRONG_RESULT.submissionId);
   });
@@ -422,11 +427,13 @@ describe("PrecalculusTopic15LeastPolynomialDegreePracticePilot", () => {
 
     await waitFor(() =>
       expect(
-        screen.getByText("Complete this skill with your teacher before using Mastery Advantage."),
+        screen.getByText(
+          "Saved. Complete this skill with your teacher before it can count toward mastery.",
+        ),
       ).toBeTruthy(),
     );
-    expect(screen.getByText("Server score: 0/1")).toBeTruthy();
-    expect(screen.getByText(WRONG_RESULT.feedback)).toBeTruthy();
+    expect(screen.getByText("Score: 0 of 1")).toBeTruthy();
+    expect(screen.getByText("Not correct.")).toBeTruthy();
     expectEvidenceCall(fetchMock.mock.calls[1] as unknown[], WRONG_RESULT.submissionId);
   });
 
@@ -442,9 +449,7 @@ describe("PrecalculusTopic15LeastPolynomialDegreePracticePilot", () => {
     fillAnswer(GUIDED_ANSWER.leastDegree);
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
-    await waitFor(() =>
-      expect(screen.getByText("Mastery Advantage updated your practice record.")).toBeTruthy(),
-    );
+    await waitFor(() => expect(screen.getByText("Saved. We updated your progress.")).toBeTruthy());
     expect(screen.queryByRole("alert")).toBeNull();
     expectEvidenceCall(fetchMock.mock.calls[1] as unknown[], WRONG_RESULT.submissionId);
   });
@@ -460,16 +465,18 @@ describe("PrecalculusTopic15LeastPolynomialDegreePracticePilot", () => {
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
     const alert = await screen.findByRole("alert");
-    expect(alert).toHaveTextContent(PRACTICE_ERROR);
+    expect(alert).toHaveTextContent("Your work is saved. We could not confirm your progress.");
     expect(alert.textContent).not.toContain("private evidence detail");
-    expect(screen.getByText("Server score: 0/1")).toBeTruthy();
-    expect(screen.getByText(WRONG_RESULT.feedback)).toBeTruthy();
+    expect(screen.getByText("Score: 0 of 1")).toBeTruthy();
+    expect(screen.getByText("Not correct.")).toBeTruthy();
     const firstEvidenceCall = fetchMock.mock.calls[1] as unknown[];
     const firstEvidenceBody = (firstEvidenceCall[1] as RequestInit).body;
     expectEvidenceCall(firstEvidenceCall, WRONG_RESULT.submissionId);
 
-    fireEvent.click(screen.getByRole("button", { name: "Retry evidence delivery" }));
-    await waitFor(() => expect(screen.getByText("Your practice was saved.")).toBeTruthy());
+    fireEvent.click(screen.getByRole("button", { name: "Retry progress update" }));
+    await waitFor(() =>
+      expect(screen.getByText("Saved. This score does not count toward mastery.")).toBeTruthy(),
+    );
     expect(fetchMock).toHaveBeenCalledTimes(3);
     expect(fetchMock.mock.calls[0]?.[0]).toBe(CREATE_URL);
     expect((fetchMock.mock.calls[2]?.[1] as RequestInit).body).toBe(firstEvidenceBody);
@@ -559,14 +566,16 @@ describe("PrecalculusTopic15LeastPolynomialDegreePracticePilot", () => {
       fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
       const alert = await screen.findByRole("alert");
-      expect(alert).toHaveTextContent(PRACTICE_ERROR);
+      expect(alert).toHaveTextContent("Your work is saved. We could not confirm your progress.");
       expect(alert.textContent).not.toContain("private");
-      expect(screen.getByText("Server score: 0/1")).toBeTruthy();
-      expect(screen.getByText(WRONG_RESULT.feedback)).toBeTruthy();
+      expect(screen.getByText("Score: 0 of 1")).toBeTruthy();
+      expect(screen.getByText("Not correct.")).toBeTruthy();
       const firstEvidenceCall = fetchMock.mock.calls[1] as unknown[];
       const firstEvidenceBody = (firstEvidenceCall[1] as RequestInit).body;
-      fireEvent.click(screen.getByRole("button", { name: "Retry evidence delivery" }));
-      await waitFor(() => expect(screen.getByText("Your practice was saved.")).toBeTruthy());
+      fireEvent.click(screen.getByRole("button", { name: "Retry progress update" }));
+      await waitFor(() =>
+        expect(screen.getByText("Saved. This score does not count toward mastery.")).toBeTruthy(),
+      );
 
       expect(fetchMock.mock.calls.map((entry) => entry[0])).toEqual([
         CREATE_URL,
@@ -612,10 +621,10 @@ describe("PrecalculusTopic15LeastPolynomialDegreePracticePilot", () => {
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
     const alert = await screen.findByRole("alert");
-    expect(alert).toHaveTextContent(PRACTICE_ERROR);
+    expect(alert).toHaveTextContent("We could not confirm the save. Try again.");
     expect(alert.textContent).not.toContain("private detail");
-    expect(screen.queryByText(/Server score:/)).toBeNull();
-    expect(screen.getByRole("button", { name: "Retry submission" })).toBeEnabled();
+    expect(screen.queryByText(/Score:/)).toBeNull();
+    expect(screen.getByRole("button", { name: "Retry save" })).toBeEnabled();
     expect(fetchMock).toHaveBeenCalledOnce();
     expect(fetchMock.mock.calls[0]?.[0]).toBe(CREATE_URL);
     expect(fetchMock.mock.calls.some((entry) => entry[0] === EVIDENCE_URL)).toBe(false);

@@ -115,7 +115,7 @@ describe("PrecalculusTopic14PolynomialExtremaWorkedPilot", () => {
     expect(collectAttributeNames()).not.toEqual(
       expect.arrayContaining(["correctanswers", "expectedanswer", "authority", "score", "mastery"]),
     );
-    expect(container.textContent).not.toContain("Server score");
+    expect(container.textContent).not.toContain("Score:");
   });
 
   it("sends the exact raw practice envelope and saves the review", async () => {

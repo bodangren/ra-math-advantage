@@ -123,9 +123,9 @@ describe("PrecalculusTopic12GraphPracticePilot", () => {
       expect(screen.getByRole("button", { name: "Submit answer" })).toBeEnabled();
       fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
-      await waitFor(() => expect(screen.getByText(`Server score: ${score}/1`)).toBeTruthy());
+      await waitFor(() => expect(screen.getByText(`Score: ${score} of 1`)).toBeTruthy());
       expect(screen.getByRole("status")).toHaveTextContent(
-        `${score}/1 graph selections matched the server rubric.`,
+        score === 1 ? "Correct." : "Not correct.",
       );
       expect(fetchMock).toHaveBeenCalledTimes(2);
 
@@ -166,18 +166,18 @@ describe("PrecalculusTopic12GraphPracticePilot", () => {
   );
 
   it.each([
-    ["not_started", "not started"],
-    ["in_progress", "in progress"],
-    ["mastered", "mastered"],
-    ["decaying", "decaying"],
+    ["not_started", "Not started"],
+    ["in_progress", "In progress"],
+    ["mastered", "Mastered"],
+    ["decaying", "Review due"],
   ] as const)("renders the bounded %s knowledge state", (status, expectedStatus) => {
     const { container } = render(
       <PrecalculusTopic12GraphPracticePilot knowledgeState={{ ...graphKnowledgeState, status }} />,
     );
 
     expect(screen.getByText(graphKnowledgeState.title)).toBeTruthy();
-    expect(screen.getByText(`Mastery state: ${expectedStatus}`)).toBeTruthy();
-    expect(screen.getByText("Readiness: Ready")).toBeTruthy();
+    expect(screen.getByText(expectedStatus)).toBeTruthy();
+    expect(screen.getByText("Ready to practice")).toBeTruthy();
     expect(container.textContent).not.toContain("stability");
     expect(container.textContent).not.toContain("difficulty");
     expect(container.textContent).not.toContain("dueDate");
@@ -188,7 +188,7 @@ describe("PrecalculusTopic12GraphPracticePilot", () => {
     render(<PrecalculusTopic12GraphPracticePilot mode="independent_practice" />);
 
     expect(screen.queryByText(/Mastery state:/)).toBeNull();
-    expect(screen.queryByText("Readiness: Ready")).toBeNull();
+    expect(screen.queryByText("Ready to practice")).toBeNull();
     expect(screen.getByText(independentVariant.prompt)).toBeTruthy();
   });
 
@@ -227,7 +227,7 @@ describe("PrecalculusTopic12GraphPracticePilot", () => {
     chooseOption(independentVariant);
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
     await screen.findByRole("alert");
-    const retryCreate = screen.getByRole("button", { name: "Retry submission" });
+    const retryCreate = screen.getByRole("button", { name: "Retry save" });
     const firstCall = fetchMock.mock.calls[0] as unknown[];
     const firstKey = new Headers((firstCall[1] as RequestInit).headers).get("Idempotency-Key");
 
@@ -239,18 +239,16 @@ describe("PrecalculusTopic12GraphPracticePilot", () => {
     expect(new Headers((secondCall[1] as RequestInit).headers).get("Idempotency-Key")).toBe(
       firstKey,
     );
-    expect(screen.getByRole("button", { name: "Retry evidence delivery" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Retry progress update" })).toBeEnabled();
 
-    fireEvent.click(screen.getByRole("button", { name: "Retry evidence delivery" }));
-    await waitFor(() => expect(screen.getByText("Server score: 1/1")).toBeTruthy());
+    fireEvent.click(screen.getByRole("button", { name: "Retry progress update" }));
+    await waitFor(() => expect(screen.getByText("Score: 1 of 1")).toBeTruthy());
     expect(fetchMock).toHaveBeenCalledTimes(4);
     expect(fetchMock.mock.calls[3]?.[0]).toBe("/api/learning-evidence/precalculus-pilot");
     expect(requestBody(fetchMock.mock.calls[3] as unknown[])).toEqual({
       submissionId: "graph-independent-submission",
     });
-    expect(screen.getByRole("status")).toHaveTextContent(
-      /mastery advantage updated your practice record/i,
-    );
+    expect(screen.getByRole("status")).toHaveTextContent(/we updated your progress/i);
   });
 
   it("shows the teacher-exposure message when evidence is awaiting exposure", async () => {
@@ -271,7 +269,7 @@ describe("PrecalculusTopic12GraphPracticePilot", () => {
     chooseOption(independentVariant, "A");
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
-    await waitFor(() => expect(screen.getByText("Server score: 0/1")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText("Score: 0 of 1")).toBeTruthy());
     expect(screen.getByRole("status")).toHaveTextContent(/complete this skill with your teacher/i);
   });
 
@@ -291,9 +289,9 @@ describe("PrecalculusTopic12GraphPracticePilot", () => {
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      "Unable to save the Topic 1.2 graph practice.",
+      "We could not confirm the save. Try again.",
     );
-    expect(screen.getByRole("button", { name: "Retry submission" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Retry save" })).toBeEnabled();
     expect(fetchMock).toHaveBeenCalledOnce();
   });
 
@@ -339,8 +337,8 @@ describe("PrecalculusTopic12GraphPracticePilot", () => {
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      "Unable to save the Topic 1.2 graph practice.",
+      "We could not confirm the save. Try again.",
     );
-    expect(screen.getByRole("button", { name: "Retry submission" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Retry save" })).toBeEnabled();
   });
 });

@@ -1,3 +1,4 @@
+import { practiceFeedback, uncountedPractice } from "@/lib/practice/submission-client";
 import { OptionalPracticeLink } from "@/components/student/OptionalPracticeLink";
 import { dashboardChecks } from "@/lib/practice/dashboard-checks";
 import { formBLabel } from "@/lib/practice/independent-form";
@@ -155,8 +156,8 @@ export default async function StudentDashboard() {
         <section aria-labelledby="independent-review">
           <h2 id="independent-review">Independent practice to review</h2>
           <p>
-            These results come from your last 100 submissions. Optional practice does not change
-            your score. If you see your previous answer, select Start new attempt.
+            Review recent mistakes. Optional practice does not change your score. If you see your
+            previous answer, select Start new attempt.
           </p>
           <div className="max-h-96 overflow-auto p-1">
             {misses.map((miss) => {
@@ -170,10 +171,10 @@ export default async function StudentDashboard() {
                 >
                   <h3>{nodes.nodes.find((n) => n.id === nodeId)?.title}</h3>
                   <p>
-                    Attempt {miss.attempt} · {miss.score}/{miss.maxScore}
+                    Attempt {miss.attempt} · Score: {miss.score} of {miss.maxScore}
                   </p>
                   {miss.alternate && <p>{formBLabel}</p>}
-                  <p>{miss.feedback}</p>
+                  <p>{practiceFeedback(miss.feedback, miss)}</p>
                   <OptionalPracticeLink
                     earlierCheckRows={dashboard.earlierCheckRows}
                     targetNodeId={nodeId}
@@ -213,20 +214,17 @@ export default async function StudentDashboard() {
                 </h3>
                 <p>Attempt {item.attemptOrdinal}</p>
                 <p>
-                  Saved score: {item.score}/{item.maxScore}
+                  Score: {item.score} of {item.maxScore}
                 </p>
-                <p>{item.feedback}</p>
-                <p>
-                  {item.deliveryState === "delivered"
-                    ? "Evidence delivered."
-                    : item.deliveryState === "invalid_receipt"
-                      ? "The saved evidence receipt is invalid."
-                      : item.deliveryState === "delivery_unavailable"
-                        ? "Evidence delivery is unavailable for this saved attempt."
-                        : savedLesson
-                          ? "Open Topic 1.1 to retry evidence delivery."
-                          : "Evidence delivery is required."}
-                </p>
+                <p>{practiceFeedback(item.feedback, item)}</p>
+                {item.deliveryState !== "delivered" &&
+                  (item.deliveryState === "needs_delivery" && savedLesson ? (
+                    <Link className="underline" href="/student/lessons/1.1">
+                      Open Topic 1.1 to update your progress
+                    </Link>
+                  ) : (
+                    <p>{uncountedPractice}</p>
+                  ))}
               </article>
             ))}
           </div>

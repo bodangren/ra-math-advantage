@@ -113,7 +113,7 @@ describe("PrecalculusTopic14PolynomialEndBehaviorWorkedPilot", () => {
     expect(collectAttributeNames()).not.toEqual(
       expect.arrayContaining(["correctanswers", "expectedanswer", "authority", "score", "mastery"]),
     );
-    expect(container.textContent).not.toContain("Server score");
+    expect(container.textContent).not.toContain("Score:");
   });
 
   it("sends the exact eight-field source review and saves it", async () => {
@@ -210,7 +210,7 @@ describe("PrecalculusTopic14PolynomialEndBehaviorWorkedPilot", () => {
     await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent(SAFE_ERROR));
     expect(screen.getByRole("button", { name: "Retry Worked review" })).toBeEnabled();
     expect(JSON.stringify(fetchMock.mock.calls)).not.toContain("private backend detail");
-    expect(screen.queryByText(/Server score/)).toBeNull();
+    expect(screen.queryByText(/Score:/)).toBeNull();
   });
 
   it("reuses the same frozen envelope and key on retry", async () => {

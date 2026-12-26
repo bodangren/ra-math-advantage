@@ -255,7 +255,7 @@ it("distinguishes a degree attempt from a separate written review of conjugate z
   fireEvent.click(screen.getByText("Submit fixture"));
   await screen.findByRole("button", { name: "Start new attempt" });
   expect(screen.getByText(/degree score does not give credit for conjugate zeros/i)).toBeVisible();
-  expect(screen.getByText("Server score: 1/1")).toBeVisible();
+  expect(screen.getByText("Score: 1 of 1")).toBeVisible();
   expect(screen.queryByRole("link")).toBeNull();
   rerender(
     <PrecalculusTopic15LeastPolynomialDegreePracticePilot
@@ -338,10 +338,8 @@ it.each(checks)(
     fireEvent.click(screen.getByText("Submit fixture"));
     const fresh = await screen.findByRole("button", { name: "Start new attempt" });
     expectPracticeLink(topic, index);
-    expect(
-      screen.getByText(interval ? /Mastery Advantage updated/ : /Your practice was saved\./),
-    ).toBeVisible();
-    expect(screen.getByText("Server score: " + (maxScore - 1) + "/" + maxScore)).toBeVisible();
+    expect(screen.getByText(interval ? /We updated your progress/ : /\bSaved\.$/)).toBeVisible();
+    expect(screen.getByText("Score: " + (maxScore - 1) + " of " + maxScore)).toBeVisible();
     expect(request).toHaveBeenCalledTimes(2);
     fireEvent.click(fresh);
     expect(screen.queryByRole("link")).toBeNull();
@@ -371,9 +369,9 @@ it.each(dashboardChecks)(
     const { rerender } = render(
       <Pilot knowledgeState={{ ...blocked, readiness: "ready", practiceOnly: true }} />,
     );
-    expect(screen.getByText("Readiness: Practice only")).toBeVisible();
+    expect(screen.getByText("Practice only")).toBeVisible();
     rerender(<Pilot knowledgeState={{ ...blocked, practiceOnly: true }} />);
-    expect(screen.getByText(/Readiness: Practice only\. /)).toBeVisible();
+    expect(screen.getByText(/Practice only\. /)).toBeVisible();
     expectPracticeLink(topic, index);
   },
 );
@@ -393,7 +391,7 @@ it.each(dashboardChecks)(
           }}
         />,
       );
-      expect(screen.getByText("Readiness: Practice only")).toBeVisible();
+      expect(screen.getByText("Practice only")).toBeVisible();
       expect(screen.queryByText(/Complete the classroom introduction/)).toBeNull();
       fireEvent.click(screen.getByText("Submit fixture"));
       const again = await screen.findByRole("button", { name: "Start new attempt" });
@@ -401,9 +399,9 @@ it.each(dashboardChecks)(
         screen.getByText(/Practice only\. This score does not count toward mastery\./),
       ).toBeVisible();
       expect(
-        screen.queryByText(/Complete this skill with your teacher|Mastery Advantage updated/),
+        screen.queryByText(/Complete this skill with your teacher|We updated your progress/),
       ).toBeNull();
-      expect(screen.getByText("Server score: " + (maxScore - 1) + "/" + maxScore)).toBeVisible();
+      expect(screen.getByText("Score: " + (maxScore - 1) + " of " + maxScore)).toBeVisible();
       expectPracticeLink(topic, index);
       fireEvent.click(again);
       expect(screen.queryByRole("link")).toBeNull();
@@ -434,12 +432,12 @@ it.each(dashboardChecks)(
       expectPracticeLink(topic, index);
       fireEvent.click(screen.getByText("Submit fixture"));
       await waitFor(() => expect(request).toHaveBeenCalledTimes(2));
-      expect(screen.queryByText(/Mastery Advantage updated/)).toBeNull();
-      const retry = await screen.findByRole("button", { name: "Retry evidence delivery" });
+      expect(screen.queryByText(/We updated your progress/)).toBeNull();
+      const retry = await screen.findByRole("button", { name: "Retry progress update" });
       request.mockResolvedValueOnce(Response.json(saved));
       fireEvent.click(retry);
       await screen.findByRole("button", { name: "Start new attempt" });
-      expect(screen.getByText(/Your practice was saved/)).toBeVisible();
+      expect(screen.getByText(/\bSaved\.$/)).toBeVisible();
       expectPracticeLink(topic, index);
       expect(request).toHaveBeenCalledTimes(3);
       unmount();
@@ -463,8 +461,8 @@ it.each(dashboardChecks)(
       const again = await screen.findByRole("button", { name: "Start new attempt" });
       expectPracticeLink(topic, index);
       expect(screen.getByText(/Complete this skill with your teacher/)).toBeVisible();
-      expect(screen.getByText("Server score: " + (maxScore - 1) + "/" + maxScore)).toBeVisible();
-      expect(screen.queryByText(/Mastery Advantage updated|Your practice was saved/)).toBeNull();
+      expect(screen.getByText("Score: " + (maxScore - 1) + " of " + maxScore)).toBeVisible();
+      expect(screen.queryByText(/We updated your progress|\bSaved\.$/)).toBeNull();
       fireEvent.click(again);
       expect(screen.queryByRole("link")).toBeNull();
       expect(request).toHaveBeenCalledTimes(2);
@@ -532,9 +530,9 @@ it.each(checks.slice(0, 2))(
     request.mockResolvedValueOnce(Response.json({ ...saved, delivery: "replay" }));
     render(<Pilot mode="independent_practice" />);
     fireEvent.click(screen.getByText("Submit fixture"));
-    const retry = await screen.findByRole("button", { name: "Retry evidence delivery" });
+    const retry = await screen.findByRole("button", { name: "Retry progress update" });
     expect(screen.queryByRole("link")).toBeNull();
-    expect(screen.queryByText(/your practice was saved/i)).toBeNull();
+    expect(screen.queryByText(/\bSaved\.$/i)).toBeNull();
     expect(mocks.refresh).not.toHaveBeenCalled();
     fireEvent.click(retry);
     await screen.findByRole("button", { name: "Start new attempt" });
@@ -630,7 +628,7 @@ it.each(checks)(
         expect(screen.getByText("Form B · Practice only")).toBeVisible();
       else expect(screen.queryByText("Form B · Practice only")).toBeNull();
       submit();
-      fireEvent.click(await screen.findByRole("button", { name: "Retry submission" }));
+      fireEvent.click(await screen.findByRole("button", { name: "Retry save" }));
       await next();
       expect(screen.queryByText(cylinder)).toBeNull();
       expect(screen.queryByText("Form B · Practice only")).toBeNull();
@@ -682,8 +680,8 @@ it.each(dashboardChecks)(
       );
     fireEvent.click(screen.getByText("Submit fixture"));
     await waitFor(() => expect(request).toHaveBeenCalledTimes(4));
-    expect(screen.queryByText(/Mastery Advantage updated/)).toBeNull();
-    expect(await screen.findByRole("button", { name: "Retry evidence delivery" })).toBeVisible();
+    expect(screen.queryByText(/We updated your progress/)).toBeNull();
+    expect(await screen.findByRole("button", { name: "Retry progress update" })).toBeVisible();
   },
 );
 

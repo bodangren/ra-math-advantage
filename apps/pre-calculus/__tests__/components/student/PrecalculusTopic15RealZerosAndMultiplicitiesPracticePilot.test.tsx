@@ -32,7 +32,6 @@ const GUIDED_STEPS = [
   "Count the repeated factors for each zero.",
 ];
 const FIELD_HELP = "List the zeros in ascending order and give the multiplicity of each zero.";
-const PRACTICE_ERROR = "Unable to save the Topic 1.5 real zeros and multiplicities practice.";
 const CREATE_URL =
   "/api/activities/precalculus-topic-1-5-real-zeros-and-multiplicities/submissions";
 const EVIDENCE_URL = "/api/learning-evidence/precalculus-pilot";
@@ -201,16 +200,16 @@ describe("PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot", () => {
     );
 
     expect(screen.getByText(KNOWLEDGE_STATE.title)).toBeTruthy();
-    expect(screen.getByText("Mastery state: in progress")).toBeTruthy();
-    expect(screen.getByText("Readiness: Ready")).toBeTruthy();
+    expect(screen.getByText("In progress")).toBeTruthy();
+    expect(screen.getByText("Ready to practice")).toBeTruthy();
   });
 
   it("omits the knowledge-state block when no state is provided", () => {
     render(<PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot />);
 
     expect(screen.queryByText(KNOWLEDGE_STATE.title)).toBeNull();
-    expect(screen.queryByText("Mastery state: in progress")).toBeNull();
-    expect(screen.queryByText("Readiness: Ready")).toBeNull();
+    expect(screen.queryByText("In progress")).toBeNull();
+    expect(screen.queryByText("Ready to practice")).toBeNull();
   });
 
   it("renders Guided seed 1 and creates the exact raw practice envelope", async () => {
@@ -238,9 +237,9 @@ describe("PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot", () => {
     expect(submit).toBeEnabled();
     fireEvent.click(submit);
 
-    await waitFor(() => expect(screen.getByText("Server score: 2/2")).toBeTruthy());
-    expect(screen.getByText(SERVER_RESULT.feedback)).toBeTruthy();
-    expect(screen.getByText("Your practice was saved.")).toBeTruthy();
+    await waitFor(() => expect(screen.getByText("Score: 2 of 2")).toBeTruthy());
+    expect(screen.getByText("Correct.")).toBeTruthy();
+    expect(screen.getByText("Saved.")).toBeTruthy();
     expect(fetchMock).toHaveBeenCalledTimes(2);
     const call = fetchMock.mock.calls[0] as unknown[];
     expect(call[0]).toBe(CREATE_URL);
@@ -303,10 +302,12 @@ describe("PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot", () => {
     expect(submit).toBeEnabled();
     fireEvent.click(submit);
 
-    await waitFor(() => expect(screen.getByText("Server score: 2/2")).toBeTruthy());
-    expect(screen.getByText(SERVER_RESULT.feedback)).toBeTruthy();
+    await waitFor(() => expect(screen.getByText("Score: 2 of 2")).toBeTruthy());
+    expect(screen.getByText("Correct.")).toBeTruthy();
     expect(
-      screen.getByText("Complete this skill with your teacher before using Mastery Advantage."),
+      screen.getByText(
+        "Saved. Complete this skill with your teacher before it can count toward mastery.",
+      ),
     ).toBeTruthy();
     const envelope = requestBody(fetchMock.mock.calls[0] as unknown[]);
     expect(envelope.activityId).toBe(
@@ -338,14 +339,14 @@ describe("PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot", () => {
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
     const alert = await screen.findByRole("alert");
-    expect(alert).toHaveTextContent(PRACTICE_ERROR);
+    expect(alert).toHaveTextContent("We could not confirm the save. Try again.");
     expect(alert.textContent).not.toContain("private detail");
     const firstCall = fetchMock.mock.calls[0] as unknown[];
     const firstBody = (firstCall[1] as RequestInit).body;
     const firstKey = new Headers((firstCall[1] as RequestInit).headers).get("Idempotency-Key");
 
-    fireEvent.click(screen.getByRole("button", { name: "Retry submission" }));
-    await waitFor(() => expect(screen.getByText("Your practice was saved.")).toBeTruthy());
+    fireEvent.click(screen.getByRole("button", { name: "Retry save" }));
+    await waitFor(() => expect(screen.getByText("Saved.")).toBeTruthy());
     const secondCall = fetchMock.mock.calls[1] as unknown[];
     expect((secondCall[1] as RequestInit).body).toBe(firstBody);
     expect(new Headers((secondCall[1] as RequestInit).headers).get("Idempotency-Key")).toBe(
@@ -371,7 +372,7 @@ describe("PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot", () => {
     fireEvent.click(submit);
     expect(fetchMock).toHaveBeenCalledOnce();
     resolveCreate(response(SERVER_RESULT));
-    await waitFor(() => expect(screen.getByText("Your practice was saved.")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText("Saved.")).toBeTruthy());
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
@@ -392,7 +393,7 @@ describe("PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot", () => {
     fireEvent.click(submit);
     expect(fetchMock).toHaveBeenCalledTimes(2);
     resolveEvidence(response(EVIDENCE_SAVED));
-    await waitFor(() => expect(screen.getByText("Your practice was saved.")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText("Saved.")).toBeTruthy());
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
@@ -404,10 +405,8 @@ describe("PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot", () => {
     render(<PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot />);
     fillPairs(GUIDED_ANSWERS, true);
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
-    await waitFor(() =>
-      expect(screen.getByText("Mastery Advantage updated your practice record.")).toBeTruthy(),
-    );
-    expect(screen.getByText(SERVER_RESULT.feedback)).toBeTruthy();
+    await waitFor(() => expect(screen.getByText("Saved. We updated your progress.")).toBeTruthy());
+    expect(screen.getByText("Correct.")).toBeTruthy();
     expect(fetchMock.mock.calls[1]?.[0]).toBe(EVIDENCE_URL);
     expect(requestBody(fetchMock.mock.calls[1] as unknown[])).toStrictEqual({
       submissionId: SERVER_RESULT.submissionId,
@@ -425,18 +424,16 @@ describe("PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot", () => {
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
     const alert = await screen.findByRole("alert");
-    expect(alert).toHaveTextContent(PRACTICE_ERROR);
+    expect(alert).toHaveTextContent("Your work is saved. We could not confirm your progress.");
     expect(alert.textContent).not.toContain("private evidence detail");
-    expect(screen.getByText("Server score: 2/2")).toBeTruthy();
-    expect(screen.getByText(SERVER_RESULT.feedback)).toBeTruthy();
+    expect(screen.getByText("Score: 2 of 2")).toBeTruthy();
+    expect(screen.getByText("Correct.")).toBeTruthy();
     const firstEvidenceCall = fetchMock.mock.calls[1] as unknown[];
     const firstEvidenceBody = (firstEvidenceCall[1] as RequestInit).body;
-    const retry = screen.getByRole("button", { name: "Retry evidence delivery" });
+    const retry = screen.getByRole("button", { name: "Retry progress update" });
     fireEvent.click(retry);
 
-    await waitFor(() =>
-      expect(screen.getByText("Mastery Advantage updated your practice record.")).toBeTruthy(),
-    );
+    await waitFor(() => expect(screen.getByText("Saved. We updated your progress.")).toBeTruthy());
     expect(fetchMock).toHaveBeenCalledTimes(3);
     expect(fetchMock.mock.calls[0]?.[0]).toBe(CREATE_URL);
     expect(fetchMock.mock.calls[1]?.[0]).toBe(EVIDENCE_URL);
@@ -469,10 +466,10 @@ describe("PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot", () => {
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
     const alert = await screen.findByRole("alert");
-    expect(alert).toHaveTextContent(PRACTICE_ERROR);
+    expect(alert).toHaveTextContent("We could not confirm the save. Try again.");
     expect(alert.textContent).not.toContain("private detail");
-    expect(screen.queryByText(/Server score:/)).toBeNull();
-    const retry = screen.getByRole("button", { name: "Retry submission" }) as HTMLButtonElement;
+    expect(screen.queryByText(/Score:/)).toBeNull();
+    const retry = screen.getByRole("button", { name: "Retry save" }) as HTMLButtonElement;
     expect(retry).toBeEnabled();
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
@@ -542,13 +539,13 @@ describe("PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot", () => {
       fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
       const alert = await screen.findByRole("alert");
-      expect(alert).toHaveTextContent(PRACTICE_ERROR);
+      expect(alert).toHaveTextContent("Your work is saved. We could not confirm your progress.");
       expect(alert.textContent).not.toContain("private evidence detail");
-      expect(screen.getByText("Server score: 2/2")).toBeTruthy();
-      expect(screen.getByText(SERVER_RESULT.feedback)).toBeTruthy();
-      expect(screen.queryByText(/Your practice was saved\./)).toBeNull();
-      fireEvent.click(screen.getByRole("button", { name: "Retry evidence delivery" }));
-      await waitFor(() => expect(screen.getByText("Your practice was saved.")).toBeTruthy());
+      expect(screen.getByText("Score: 2 of 2")).toBeTruthy();
+      expect(screen.getByText("Correct.")).toBeTruthy();
+      expect(screen.queryByText(/\bSaved\.$/)).toBeNull();
+      fireEvent.click(screen.getByRole("button", { name: "Retry progress update" }));
+      await waitFor(() => expect(screen.getByText("Saved.")).toBeTruthy());
       expect(fetchMock).toHaveBeenCalledTimes(3);
       expect(fetchMock.mock.calls[0]?.[0]).toBe(CREATE_URL);
       expect(fetchMock.mock.calls[1]?.[0]).toBe(EVIDENCE_URL);
@@ -572,7 +569,7 @@ describe("PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot", () => {
     render(<PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot />);
     fillPairs(INDEPENDENT_ANSWERS, true);
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
-    await waitFor(() => expect(screen.getByText("Your practice was saved.")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText("Saved.")).toBeTruthy());
     expect(fetchMock.mock.calls.map((call) => call[0])).toEqual([CREATE_URL, EVIDENCE_URL]);
     for (const call of fetchMock.mock.calls) expectNoAuthority(requestBody(call as unknown[]));
   });
@@ -585,9 +582,7 @@ describe("PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot", () => {
     render(<PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot />);
     fillPairs(GUIDED_ANSWERS, true);
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
-    await waitFor(() =>
-      expect(screen.getByText("Mastery Advantage updated your practice record.")).toBeTruthy(),
-    );
+    await waitFor(() => expect(screen.getByText("Saved. We updated your progress.")).toBeTruthy());
     expect(screen.queryByRole("alert")).toBeNull();
     expect(requestBody(fetchMock.mock.calls[1] as unknown[])).toStrictEqual({
       submissionId: SERVER_RESULT.submissionId,

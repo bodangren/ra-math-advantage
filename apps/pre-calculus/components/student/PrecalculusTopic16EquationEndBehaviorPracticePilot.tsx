@@ -1,9 +1,10 @@
 "use client";
+import { PracticeProgress, PracticeRetry } from "./PracticeFeedback";
 import { formBLabel, practiceSeed } from "@/lib/practice/independent-form";
 import {
   canReviewScore,
-  practiceReadiness,
-  pendingPracticeMessage,
+  practiceFeedback,
+  practiceSavedMessage,
   parseEvidenceResponse,
 } from "@/lib/practice/submission-client";
 
@@ -35,8 +36,6 @@ export type PrecalculusTopic16PolynomialEquationEndBehaviorKnowledgeState = {
 const CREATE_URL = "/api/activities/precalculus-topic-1-6-equation-end-behavior/submissions";
 const EVIDENCE_URL = "/api/learning-evidence/precalculus-pilot";
 const PRACTICE_ERROR = "Unable to save the Topic 1.6 polynomial end-behavior practice.";
-const SUCCESS_MESSAGE = "Your practice was saved.";
-const MASTERY_MESSAGE = "Mastery Advantage updated your practice record.";
 const GUIDED_STEPS = [
   "Identify the leading term for each polynomial.",
   "Use degree parity and the leading coefficient.",
@@ -135,7 +134,6 @@ export function PrecalculusTopic16EquationEndBehaviorPracticePilot({
   const createKeyRef = useRef<string | null>(null);
   const submissionIdRef = useRef<string | null>(null);
   const evidenceBodyRef = useRef<string | null>(null);
-  const [hasOpaqueSubmission, setHasOpaqueSubmission] = useState(false);
   const [showReview, setShowReview] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
   const inFlightRef = useRef(false);
@@ -153,15 +151,7 @@ export function PrecalculusTopic16EquationEndBehaviorPracticePilot({
       PRACTICE_ERROR,
       alternate || knowledgeState?.practiceOnly,
     );
-    const message =
-      evidence.decision.reason === "node_not_enabled" ||
-      evidence.decision.reason === "awaiting_teacher_exposure" ||
-      evidence.decision.exposureState === "awaiting_teacher_exposure"
-        ? pendingPracticeMessage(knowledgeState?.practiceOnly)
-        : evidence.masteryApplied
-          ? MASTERY_MESSAGE
-          : SUCCESS_MESSAGE;
-    setFeedback(message);
+    setFeedback(practiceSavedMessage(evidence, knowledgeState?.practiceOnly));
     setShowReview(canReviewScore(evidence));
     setStatus("saved");
     router.refresh();
@@ -201,7 +191,6 @@ export function PrecalculusTopic16EquationEndBehaviorPracticePilot({
         const result = validateCreateResult(await response.json().catch(() => null));
         submissionId = result.submissionId;
         submissionIdRef.current = submissionId;
-        setHasOpaqueSubmission(true);
         setServerResult({
           score: result.score,
           maxScore: result.maxScore,
@@ -225,8 +214,7 @@ export function PrecalculusTopic16EquationEndBehaviorPracticePilot({
       {knowledgeState && (
         <div className="mt-4 rounded border border-subtle bg-background p-3">
           <p>{knowledgeState.title}</p>
-          <p>Mastery state: {knowledgeState.status.replace("_", " ")}</p>
-          <p>Readiness: {practiceReadiness(knowledgeState)}</p>
+          <PracticeProgress state={knowledgeState} />
         </div>
       )}
       <PolynomialEquationEndBehaviorActivity
@@ -238,9 +226,9 @@ export function PrecalculusTopic16EquationEndBehaviorPracticePilot({
       />
       {serverResult && (
         <>
-          <p className="mt-4">{`Server score: ${serverResult.score}/${serverResult.maxScore}`}</p>
+          <p className="mt-4">{`Score: ${serverResult.score} of ${serverResult.maxScore}`}</p>
           <p className="mt-2" role="status">
-            {serverResult.feedback}
+            {practiceFeedback(serverResult.feedback, serverResult)}
           </p>
         </>
       )}
@@ -255,20 +243,7 @@ export function PrecalculusTopic16EquationEndBehaviorPracticePilot({
         blocked={status === "idle" && knowledgeState?.readiness === "blocked"}
         savedScore={status === "saved" && showReview ? serverResult : null}
       />
-      {status === "error" && (
-        <div className="mt-4 grid gap-3" role="alert">
-          <p>{PRACTICE_ERROR}</p>
-          <button
-            type="button"
-            className="btn-secondary"
-            onClick={() => {
-              void submit();
-            }}
-          >
-            {hasOpaqueSubmission ? "Retry evidence delivery" : "Retry submission"}
-          </button>
-        </div>
-      )}
+      {status === "error" && <PracticeRetry saved={serverResult !== null} retry={submit} />}
 
       {status === "saved" && (
         <button
@@ -280,7 +255,6 @@ export function PrecalculusTopic16EquationEndBehaviorPracticePilot({
             submissionIdRef.current = null;
             evidenceBodyRef.current = null;
             setServerResult(null);
-            setHasOpaqueSubmission(false);
             setShowReview(false);
             setFeedback(null);
             setStatus("idle");

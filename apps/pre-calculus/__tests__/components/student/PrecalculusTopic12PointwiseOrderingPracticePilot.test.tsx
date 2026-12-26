@@ -134,8 +134,8 @@ describe("PrecalculusTopic12PointwiseOrderingPracticePilot", () => {
         .join(".*");
       expect(screen.getByRole("img", { name: new RegExp(graphDescription, "i") })).toBeTruthy();
       expect(screen.getByText(pointwiseKnowledgeState.title)).toBeTruthy();
-      expect(screen.getByText("Mastery state: in progress")).toBeTruthy();
-      expect(screen.getByText("Readiness: Ready")).toBeTruthy();
+      expect(screen.getByText("In progress")).toBeTruthy();
+      expect(screen.getByText("Ready to practice")).toBeTruthy();
       expect(screen.getByRole("button", { name: "Submit answer" })).toBeDisabled();
       expect(container.textContent).not.toMatch(
         /orderedPointIds|expectedAnswer|correctAnswer|solutionSteps|gradingMetadata|slope|derivative/i,
@@ -158,9 +158,9 @@ describe("PrecalculusTopic12PointwiseOrderingPracticePilot", () => {
       expect(screen.getByRole("button", { name: "Submit answer" })).toBeEnabled();
       fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
-      await waitFor(() => expect(screen.getByText("Server score: 1/1")).toBeTruthy());
+      await waitFor(() => expect(screen.getByText("Score: 1 of 1")).toBeTruthy());
       expect(screen.getByRole("status")).toHaveTextContent(
-        historical ? /updated your practice record/i : /your practice was saved/i,
+        historical ? /updated your progress/i : /\bSaved\.$/i,
       );
       expect(fetchMock).toHaveBeenCalledTimes(2);
 
@@ -217,7 +217,7 @@ describe("PrecalculusTopic12PointwiseOrderingPracticePilot", () => {
         expect(screen.getByText(generateTopic12PointwiseRateOrdering(4).prompt)).toBeVisible();
         expect(screen.queryByRole("list", { name: "Tangent directions" })).toBeNull();
         expect(screen.getByRole("button", { name: "Submit answer" })).toBeDisabled();
-        expect(screen.queryByText("Server score: 1/1")).not.toBeInTheDocument();
+        expect(screen.queryByText("Score: 1 of 1")).not.toBeInTheDocument();
       }
     },
   );
@@ -239,7 +239,7 @@ describe("PrecalculusTopic12PointwiseOrderingPracticePilot", () => {
     render(<PrecalculusTopic12PointwiseOrderingPracticePilot mode="independent_practice" />);
 
     expect(screen.queryByText(/Mastery state:/)).toBeNull();
-    expect(screen.queryByText("Readiness: Ready")).toBeNull();
+    expect(screen.queryByText("Ready to practice")).toBeNull();
   });
 
   it.each([
@@ -286,7 +286,7 @@ describe("PrecalculusTopic12PointwiseOrderingPracticePilot", () => {
       const firstCall = fetchMock.mock.calls[0] as unknown[];
       const firstKey = new Headers((firstCall[1] as RequestInit).headers).get("Idempotency-Key");
 
-      fireEvent.click(screen.getByRole("button", { name: "Retry submission" }));
+      fireEvent.click(screen.getByRole("button", { name: "Retry save" }));
       await screen.findByRole("alert");
       expect(fetchMock).toHaveBeenCalledTimes(3);
       const secondCall = fetchMock.mock.calls[1] as unknown[];
@@ -294,22 +294,20 @@ describe("PrecalculusTopic12PointwiseOrderingPracticePilot", () => {
       expect(new Headers((secondCall[1] as RequestInit).headers).get("Idempotency-Key")).toBe(
         firstKey,
       );
-      expect(screen.getByRole("button", { name: "Retry evidence delivery" })).toBeEnabled();
-      expect(screen.getByText("Server score: 1/1")).toBeTruthy();
+      expect(screen.getByRole("button", { name: "Retry progress update" })).toBeEnabled();
+      expect(screen.getByText("Score: 1 of 1")).toBeTruthy();
       expect(screen.queryByRole("button", { name: "Start new attempt" })).toBeNull();
-      expect(
-        screen.queryByText(/your practice was saved|updated your practice record/i),
-      ).toBeNull();
+      expect(screen.queryByText(/\bSaved\.$|updated your progress/i)).toBeNull();
 
-      fireEvent.click(screen.getByRole("button", { name: "Retry evidence delivery" }));
+      fireEvent.click(screen.getByRole("button", { name: "Retry progress update" }));
       await screen.findByRole("button", { name: "Start new attempt" });
-      expect(screen.getByText("Server score: 1/1")).toBeTruthy();
+      expect(screen.getByText("Score: 1 of 1")).toBeTruthy();
       expect(fetchMock).toHaveBeenCalledTimes(4);
       for (const call of fetchMock.mock.calls.slice(2)) {
         expect(call[0]).toBe("/api/learning-evidence/precalculus-pilot");
         expect(requestBody(call)).toEqual({ submissionId: "ordering-submission" });
       }
-      expect(screen.getByRole("status")).toHaveTextContent(/practice was saved/i);
+      expect(screen.getByRole("status")).toHaveTextContent(/saved\./i);
     },
   );
 
@@ -345,9 +343,9 @@ describe("PrecalculusTopic12PointwiseOrderingPracticePilot", () => {
     chooseOrder(expectedOrder(1));
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
-    await waitFor(() => expect(screen.getByText("Server score: 0/1")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText("Score: 0 of 1")).toBeTruthy());
     expect(screen.getByRole("status")).toHaveTextContent(
-      "Complete this skill with your teacher before using Mastery Advantage.",
+      "Saved. Complete this skill with your teacher before it can count toward mastery.",
     );
   });
 
@@ -417,9 +415,9 @@ describe("PrecalculusTopic12PointwiseOrderingPracticePilot", () => {
       fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
       expect(await screen.findByRole("alert")).toHaveTextContent(
-        "Unable to save the Topic 1.2 pointwise ordering practice.",
+        "We could not confirm the save. Try again.",
       );
-      expect(screen.getByRole("button", { name: "Retry submission" })).toBeEnabled();
+      expect(screen.getByRole("button", { name: "Retry save" })).toBeEnabled();
       expect(fetchMock).toHaveBeenCalledOnce();
     },
   );
@@ -437,8 +435,8 @@ describe("PrecalculusTopic12PointwiseOrderingPracticePilot", () => {
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      "Unable to save the Topic 1.2 pointwise ordering practice.",
+      "We could not confirm the save. Try again.",
     );
-    expect(screen.getByRole("button", { name: "Retry submission" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Retry save" })).toBeEnabled();
   });
 });

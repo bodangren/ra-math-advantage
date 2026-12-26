@@ -180,7 +180,7 @@ describe("PrecalculusMasteryAdvantagePilot acceptance", () => {
   it("shows a saved result without a write and starts a blank new attempt", async () => {
     const Pilot = await loadPilot();
     render(<Pilot savedResult={{ ...savedAttempt, deliveryState: "delivered" }} />);
-    expect(screen.getByText("Saved score: 2/3")).toBeInTheDocument();
+    expect(screen.getByText("Score: 2 of 3")).toBeInTheDocument();
     expect(screen.getByText("Stored feedback.")).toBeInTheDocument();
     expect(
       screen.queryByRole("textbox", { name: /increasing intervals/i }),
@@ -188,7 +188,7 @@ describe("PrecalculusMasteryAdvantagePilot acceptance", () => {
     expect(fetchMock).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "Start new attempt" }));
     expect(screen.getByRole("textbox", { name: /increasing intervals/i })).toHaveValue("");
-    expect(screen.getByText("Saved score: 2/3")).toBeInTheDocument();
+    expect(screen.getByText("Score: 2 of 3")).toBeInTheDocument();
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -218,7 +218,7 @@ describe("PrecalculusMasteryAdvantagePilot acceptance", () => {
       fireEvent.click(screen.getByRole("button", { name: "Start new attempt" }));
       const graph = screen.getByRole("img", { name: /interval graph/i });
       expect(graph).toHaveTextContent(alternate ? "Domain 0 to 8" : "Domain 0 to 9");
-      expect(screen.getByText("Saved score: 2/3")).toBeInTheDocument();
+      expect(screen.getByText("Score: 2 of 3")).toBeInTheDocument();
       expect(fetchMock).not.toHaveBeenCalled();
     },
   );
@@ -249,10 +249,15 @@ describe("PrecalculusMasteryAdvantagePilot acceptance", () => {
           savedResult={{ ...savedAttempt, mode: "independent_practice", alternate: true }}
         />,
       );
-      fireEvent.click(screen.getByRole("button", { name: "Retry evidence delivery" }));
+      fireEvent.click(screen.getByRole("button", { name: "Retry progress update" }));
       if (credit)
-        expect(await screen.findByRole("alert")).toHaveTextContent("Evidence delivery failed.");
-      else expect(await screen.findByText("Evidence delivered.")).toBeInTheDocument();
+        expect(await screen.findByRole("alert")).toHaveTextContent(
+          "Your work is saved. We could not confirm your progress.",
+        );
+      else
+        await waitFor(() =>
+          expect(screen.queryByRole("button", { name: "Retry progress update" })).toBeNull(),
+        );
       expect(requestHeader(fetchMock.mock.calls[0] ?? [], "X-Practice-Form")).toBeNull();
     },
   );
@@ -276,7 +281,7 @@ describe("PrecalculusMasteryAdvantagePilot acceptance", () => {
     const Pilot = await loadPilot();
     render(<Pilot savedResult={savedAttempt} />);
     expect(fetchMock).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole("button", { name: "Retry evidence delivery" }));
+    fireEvent.click(screen.getByRole("button", { name: "Retry progress update" }));
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
     expect(fetchMock.mock.calls[0]?.[0]).toBe("/api/learning-evidence/precalculus-pilot");
     expect(requestBody(fetchMock.mock.calls[0] ?? [])).toStrictEqual({
@@ -328,7 +333,7 @@ describe("PrecalculusMasteryAdvantagePilot acceptance", () => {
     const Pilot = await loadPilot();
     render(<Pilot savedResult={savedAttempt} />);
     fireEvent.click(screen.getByRole("button", { name: "Start new attempt" }));
-    const retry = screen.getByRole("button", { name: "Retry evidence delivery" });
+    const retry = screen.getByRole("button", { name: "Retry progress update" });
     fireEvent.click(retry);
     fireEvent.click(retry);
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
@@ -348,11 +353,11 @@ describe("PrecalculusMasteryAdvantagePilot acceptance", () => {
     fetchMock.mockResolvedValueOnce(jsonResponse({ persisted: true }));
     const Pilot = await loadPilot();
     render(<Pilot savedResult={savedAttempt} />);
-    fireEvent.click(screen.getByRole("button", { name: "Retry evidence delivery" }));
+    fireEvent.click(screen.getByRole("button", { name: "Retry progress update" }));
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      "Evidence delivery failed. Please retry.",
+      "Your work is saved. We could not confirm your progress.",
     );
-    expect(screen.getByRole("button", { name: "Retry evidence delivery" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Retry progress update" })).toBeInTheDocument();
   });
 
   it("keeps a teacher-blocked saved receipt undelivered", async () => {
@@ -373,20 +378,18 @@ describe("PrecalculusMasteryAdvantagePilot acceptance", () => {
     );
     const Pilot = await loadPilot();
     render(<Pilot savedResult={savedAttempt} />);
-    fireEvent.click(screen.getByRole("button", { name: "Retry evidence delivery" }));
-    expect(await screen.findByRole("alert")).toHaveTextContent(/teacher.*retry evidence delivery/i);
-    expect(screen.getByText("Evidence delivery is required.")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Retry evidence delivery" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Retry progress update" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(/teacher.*try again/i);
+    expect(screen.getByText("Score: 2 of 3")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Retry progress update" })).toBeInTheDocument();
   });
 
   it("hides retry when a refreshed receipt rejects the same saved attempt", async () => {
     const Pilot = await loadPilot();
     const view = render(<Pilot savedResult={savedAttempt} />);
-    expect(screen.getByRole("button", { name: "Retry evidence delivery" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Retry progress update" })).toBeInTheDocument();
     view.rerender(<Pilot savedResult={{ ...savedAttempt, deliveryState: "invalid_receipt" }} />);
-    expect(
-      screen.queryByRole("button", { name: "Retry evidence delivery" }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Retry progress update" })).not.toBeInTheDocument();
     expect(fetchMock).not.toHaveBeenCalled();
   });
   it("replaces saved delivery state when the saved submission changes", async () => {
@@ -405,7 +408,7 @@ describe("PrecalculusMasteryAdvantagePilot acceptance", () => {
         }}
       />,
     );
-    expect(screen.getByText("Evidence delivery is required.")).toBeInTheDocument();
+    expect(screen.getByText("Your work is saved. Update your progress.")).toBeInTheDocument();
     view.rerender(
       <Pilot
         savedResult={{
@@ -421,38 +424,34 @@ describe("PrecalculusMasteryAdvantagePilot acceptance", () => {
       />,
     );
     expect(screen.getByText("Attempt 5")).toBeInTheDocument();
-    expect(screen.getByText("Saved score: 3/3")).toBeInTheDocument();
-    expect(screen.getByText("Evidence delivered.")).toBeInTheDocument();
-    expect(screen.queryByText("Evidence delivery is required.")).not.toBeInTheDocument();
-    expect(
-      screen.queryByRole("button", { name: "Retry evidence delivery" }),
-    ).not.toBeInTheDocument();
+    expect(screen.getByText("Score: 3 of 3")).toBeInTheDocument();
+    expect(screen.queryByText(/evidence delivered|receipt|Update your progress/i)).toBeNull();
+    expect(screen.queryByText("Your work is saved. Update your progress.")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Retry progress update" })).not.toBeInTheDocument();
   });
 
   it("keeps the score and removes retry if the source is no longer approved", async () => {
     const Pilot = await loadPilot();
     const view = render(<Pilot savedResult={savedAttempt} />);
-    expect(screen.getByRole("button", { name: "Retry evidence delivery" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Retry progress update" })).toBeInTheDocument();
     view.rerender(
       <Pilot savedResult={{ ...savedAttempt, deliveryState: "delivery_unavailable" }} />,
     );
-    expect(screen.getByText("Saved score: 2/3")).toBeInTheDocument();
+    expect(screen.getByText("Score: 2 of 3")).toBeInTheDocument();
     expect(
-      screen.getByText("Evidence delivery is unavailable for this saved attempt."),
+      screen.getByText("Your work is saved but not counted. Tell your teacher."),
     ).toBeInTheDocument();
-    expect(
-      screen.queryByRole("button", { name: "Retry evidence delivery" }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Retry progress update" })).not.toBeInTheDocument();
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it("does not offer delivery retry for an invalid saved receipt", async () => {
     const Pilot = await loadPilot();
     render(<Pilot savedResult={{ ...savedAttempt, deliveryState: "invalid_receipt" }} />);
-    expect(screen.getByText("The saved evidence receipt is invalid.")).toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Retry evidence delivery" }),
-    ).not.toBeInTheDocument();
+      screen.getByText("Your work is saved but not counted. Tell your teacher."),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Retry progress update" })).not.toBeInTheDocument();
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -519,11 +518,9 @@ describe("PrecalculusMasteryAdvantagePilot acceptance", () => {
     expect(JSON.stringify(evidenceBody)).not.toContain("constantIntervals");
     expect(JSON.stringify(evidenceBody)).not.toContain("score");
     expect(JSON.stringify(evidenceBody)).not.toContain("maxScore");
-    expect(await screen.findByText("Server score: 3/3")).toBeInTheDocument();
+    expect(await screen.findByText("Score: 3 of 3")).toBeInTheDocument();
     expect(
-      screen
-        .getAllByRole("status")
-        .some((status) => status.textContent?.includes(SAFE_SERVER_FEEDBACK)),
+      screen.getAllByRole("status").some((status) => status.textContent?.includes("Correct.")),
     ).toBe(true);
   });
 
@@ -560,8 +557,8 @@ describe("PrecalculusMasteryAdvantagePilot acceptance", () => {
     completeTopicOnePointOne();
 
     const alert = await screen.findByRole("alert");
-    expect(alert).toHaveTextContent(/evidence delivery failed|retry/i);
-    const retryButton = screen.getByRole("button", { name: /retry evidence delivery/i });
+    expect(alert).toHaveTextContent(/your work is saved.*could not confirm your progress/i);
+    const retryButton = screen.getByRole("button", { name: /retry progress update/i });
 
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(requestBody(fetchMock.mock.calls[1] ?? [])).toStrictEqual({
@@ -617,19 +614,15 @@ describe("PrecalculusMasteryAdvantagePilot acceptance", () => {
     render(<Pilot />);
     completeTopicOnePointOne();
 
-    expect(await screen.findByText("Server score: 3/3")).toBeInTheDocument();
+    expect(await screen.findByText("Score: 3 of 3")).toBeInTheDocument();
     expect(
-      screen
-        .getAllByRole("status")
-        .some((status) => status.textContent?.includes(SAFE_SERVER_FEEDBACK)),
+      screen.getAllByRole("status").some((status) => status.textContent?.includes("Correct.")),
     ).toBe(true);
     await waitFor(() => {
       expect(
         screen
           .getAllByRole("status")
-          .some((status) =>
-            /complete.*teacher.*before.*mastery advantage/i.test(status.textContent ?? ""),
-          ),
+          .some((status) => /complete.*teacher.*before.*mastery/i.test(status.textContent ?? "")),
       ).toBe(true);
     });
   });
@@ -858,7 +851,7 @@ describe("PrecalculusMasteryAdvantagePilot acceptance", () => {
 
     expect(screen.getAllByText(PILOT_TITLE)).toHaveLength(2);
     expect(screen.getAllByText(/in progress/i)).toHaveLength(2);
-    expect(screen.getAllByText(/readiness.*ready/i)).toHaveLength(2);
+    expect(screen.getAllByText(/Ready to practice/i)).toHaveLength(2);
     expect(screen.queryByText("srs_cards:private")).not.toBeInTheDocument();
     expect(screen.queryByText("srs_review_log:private")).not.toBeInTheDocument();
     expect(screen.queryByText("private-graph-edge")).not.toBeInTheDocument();

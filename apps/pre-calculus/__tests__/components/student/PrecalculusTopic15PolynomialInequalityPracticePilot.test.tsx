@@ -24,7 +24,6 @@ const KNOWLEDGE_STATE: PrecalculusTopic15PolynomialInequalityKnowledgeState = {
 };
 const CREATE_URL = "/api/activities/precalculus-topic-1-5-polynomial-inequality/submissions";
 const EVIDENCE_URL = "/api/learning-evidence/precalculus-pilot";
-const PRACTICE_ERROR = "Unable to save the Topic 1.5 polynomial inequality practice.";
 const IDEMPOTENCY_KEY = "c15a-test-idempotency-key";
 const GUIDED_STEPS = [
   "Find and sort the distinct real roots.",
@@ -250,8 +249,8 @@ describe("PrecalculusTopic15PolynomialInequalityPracticePilot", () => {
     );
 
     expect(screen.getByText("Solve polynomial inequalities using sign charts")).toBeTruthy();
-    expect(screen.getByText("Mastery state: in progress")).toBeTruthy();
-    expect(screen.getByText("Readiness: Ready")).toBeTruthy();
+    expect(screen.getByText("In progress")).toBeTruthy();
+    expect(screen.getByText("Ready to practice")).toBeTruthy();
     expect(
       screen.getByRole("heading", { name: "Guided Practice: Polynomial Inequality Sign Chart" }),
     ).toBeTruthy();
@@ -261,8 +260,8 @@ describe("PrecalculusTopic15PolynomialInequalityPracticePilot", () => {
     render(<PrecalculusTopic15PolynomialInequalityPracticePilot />);
 
     expect(screen.queryByText("Solve polynomial inequalities using sign charts")).toBeNull();
-    expect(screen.queryByText("Mastery state: in progress")).toBeNull();
-    expect(screen.queryByText("Readiness: Ready")).toBeNull();
+    expect(screen.queryByText("In progress")).toBeNull();
+    expect(screen.queryByText("Ready to practice")).toBeNull();
     expect(
       screen.getByRole("heading", { name: "Guided Practice: Polynomial Inequality Sign Chart" }),
     ).toBeTruthy();
@@ -328,9 +327,11 @@ describe("PrecalculusTopic15PolynomialInequalityPracticePilot", () => {
       fillPractice(answers);
       fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
-      await waitFor(() => expect(screen.getByText("Your practice was saved.")).toBeTruthy());
-      expect(screen.getByText("Server score: 2/3")).toBeTruthy();
-      expect(screen.getByText(PARTIAL_RESULT.feedback)).toBeTruthy();
+      await waitFor(() =>
+        expect(screen.getByText("Saved. This score does not count toward mastery.")).toBeTruthy(),
+      );
+      expect(screen.getByText("Score: 2 of 3")).toBeTruthy();
+      expect(screen.getByText("Partly correct.")).toBeTruthy();
       expect(document.body.textContent ?? "").not.toContain(PARTIAL_RESULT.submissionId);
       expect(fetchMock).toHaveBeenCalledTimes(2);
       const call = fetchMock.mock.calls[0] as unknown[];
@@ -356,15 +357,17 @@ describe("PrecalculusTopic15PolynomialInequalityPracticePilot", () => {
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
     const alert = await screen.findByRole("alert");
-    expect(alert).toHaveTextContent(PRACTICE_ERROR);
+    expect(alert).toHaveTextContent("We could not confirm the save. Try again.");
     expect(alert.textContent).not.toContain("private create detail");
     const firstCall = fetchMock.mock.calls[0] as unknown[];
     const firstBody = (firstCall[1] as RequestInit).body;
     const firstKey = new Headers((firstCall[1] as RequestInit).headers).get("Idempotency-Key");
 
-    fireEvent.click(screen.getByRole("button", { name: "Retry submission" }));
-    await waitFor(() => expect(screen.getByText("Your practice was saved.")).toBeTruthy());
-    expect(screen.getByText("Server score: 2/3")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Retry save" }));
+    await waitFor(() =>
+      expect(screen.getByText("Saved. This score does not count toward mastery.")).toBeTruthy(),
+    );
+    expect(screen.getByText("Score: 2 of 3")).toBeTruthy();
     expect(document.body.textContent ?? "").not.toContain(PARTIAL_RESULT.submissionId);
     const secondCall = fetchMock.mock.calls[1] as unknown[];
     expect((secondCall[1] as RequestInit).body).toBe(firstBody);
@@ -414,10 +417,10 @@ describe("PrecalculusTopic15PolynomialInequalityPracticePilot", () => {
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
     const alert = await screen.findByRole("alert");
-    expect(alert).toHaveTextContent(PRACTICE_ERROR);
+    expect(alert).toHaveTextContent("We could not confirm the save. Try again.");
     expect(alert.textContent).not.toContain("private");
-    expect(screen.queryByText(/Server score:/)).toBeNull();
-    expect(screen.getByRole("button", { name: "Retry submission" })).toBeEnabled();
+    expect(screen.queryByText(/Score:/)).toBeNull();
+    expect(screen.getByRole("button", { name: "Retry save" })).toBeEnabled();
     expect(fetchMock).toHaveBeenCalledOnce();
     expect(fetchMock.mock.calls.some((entry) => entry[0] === EVIDENCE_URL)).toBe(false);
   });
@@ -439,7 +442,9 @@ describe("PrecalculusTopic15PolynomialInequalityPracticePilot", () => {
     expect(fetchMock).toHaveBeenCalledOnce();
 
     resolveCreate(response(PARTIAL_RESULT));
-    await waitFor(() => expect(screen.getByText("Your practice was saved.")).toBeTruthy());
+    await waitFor(() =>
+      expect(screen.getByText("Saved. This score does not count toward mastery.")).toBeTruthy(),
+    );
     fireEvent.click(submit);
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
@@ -462,7 +467,9 @@ describe("PrecalculusTopic15PolynomialInequalityPracticePilot", () => {
     fireEvent.click(submit);
     expect(fetchMock).toHaveBeenCalledTimes(2);
     resolveEvidence(response(EVIDENCE_SAVED));
-    await waitFor(() => expect(screen.getByText("Your practice was saved.")).toBeTruthy());
+    await waitFor(() =>
+      expect(screen.getByText("Saved. This score does not count toward mastery.")).toBeTruthy(),
+    );
     fireEvent.click(submit);
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expectEvidenceCall(fetchMock.mock.calls[1] as unknown[], PARTIAL_RESULT.submissionId);
@@ -479,11 +486,13 @@ describe("PrecalculusTopic15PolynomialInequalityPracticePilot", () => {
 
     await waitFor(() =>
       expect(
-        screen.getByText("Complete this skill with your teacher before using Mastery Advantage."),
+        screen.getByText(
+          "Saved. Complete this skill with your teacher before it can count toward mastery.",
+        ),
       ).toBeTruthy(),
     );
-    expect(screen.getByText("Server score: 2/3")).toBeTruthy();
-    expect(screen.getByText(PARTIAL_RESULT.feedback)).toBeTruthy();
+    expect(screen.getByText("Score: 2 of 3")).toBeTruthy();
+    expect(screen.getByText("Partly correct.")).toBeTruthy();
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expectEvidenceCall(fetchMock.mock.calls[1] as unknown[], PARTIAL_RESULT.submissionId);
   });
@@ -502,11 +511,13 @@ describe("PrecalculusTopic15PolynomialInequalityPracticePilot", () => {
 
     await waitFor(() =>
       expect(
-        screen.getByText("Complete this skill with your teacher before using Mastery Advantage."),
+        screen.getByText(
+          "Saved. Complete this skill with your teacher before it can count toward mastery.",
+        ),
       ).toBeTruthy(),
     );
-    expect(screen.getByText("Server score: 2/3")).toBeTruthy();
-    expect(screen.getByText(PARTIAL_RESULT.feedback)).toBeTruthy();
+    expect(screen.getByText("Score: 2 of 3")).toBeTruthy();
+    expect(screen.getByText("Partly correct.")).toBeTruthy();
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expectEvidenceCall(fetchMock.mock.calls[1] as unknown[], PARTIAL_RESULT.submissionId);
   });
@@ -534,7 +545,7 @@ describe("PrecalculusTopic15PolynomialInequalityPracticePilot", () => {
       fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
       await waitFor(() =>
-        expect(screen.getByText("Mastery Advantage updated your practice record.")).toBeTruthy(),
+        expect(screen.getByText("Saved. We updated your progress.")).toBeTruthy(),
       );
       expect(screen.queryByRole("alert")).toBeNull();
       expect(fetchMock).toHaveBeenCalledTimes(2);
@@ -553,17 +564,19 @@ describe("PrecalculusTopic15PolynomialInequalityPracticePilot", () => {
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
     const alert = await screen.findByRole("alert");
-    expect(alert).toHaveTextContent(PRACTICE_ERROR);
+    expect(alert).toHaveTextContent("Your work is saved. We could not confirm your progress.");
     expect(alert.textContent).not.toContain("private evidence detail");
-    expect(screen.getByText("Server score: 2/3")).toBeTruthy();
-    expect(screen.getByText(PARTIAL_RESULT.feedback)).toBeTruthy();
+    expect(screen.getByText("Score: 2 of 3")).toBeTruthy();
+    expect(screen.getByText("Partly correct.")).toBeTruthy();
     expect(document.body.textContent ?? "").not.toContain(PARTIAL_RESULT.submissionId);
     const firstEvidenceCall = fetchMock.mock.calls[1] as unknown[];
     const firstEvidenceBody = (firstEvidenceCall[1] as RequestInit).body;
     expectEvidenceCall(firstEvidenceCall, PARTIAL_RESULT.submissionId);
 
-    fireEvent.click(screen.getByRole("button", { name: "Retry evidence delivery" }));
-    await waitFor(() => expect(screen.getByText("Your practice was saved.")).toBeTruthy());
+    fireEvent.click(screen.getByRole("button", { name: "Retry progress update" }));
+    await waitFor(() =>
+      expect(screen.getByText("Saved. This score does not count toward mastery.")).toBeTruthy(),
+    );
     expect(fetchMock).toHaveBeenCalledTimes(3);
     expect(fetchMock.mock.calls.map((entry) => entry[0])).toEqual([
       CREATE_URL,
@@ -585,17 +598,19 @@ describe("PrecalculusTopic15PolynomialInequalityPracticePilot", () => {
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
     const alert = await screen.findByRole("alert");
-    expect(alert).toHaveTextContent(PRACTICE_ERROR);
+    expect(alert).toHaveTextContent("Your work is saved. We could not confirm your progress.");
     expect(alert.textContent).not.toContain("private transport detail");
-    expect(screen.getByText("Server score: 2/3")).toBeTruthy();
-    expect(screen.getByText(PARTIAL_RESULT.feedback)).toBeTruthy();
+    expect(screen.getByText("Score: 2 of 3")).toBeTruthy();
+    expect(screen.getByText("Partly correct.")).toBeTruthy();
     expect(document.body.textContent ?? "").not.toContain(PARTIAL_RESULT.submissionId);
     const firstEvidenceCall = fetchMock.mock.calls[1] as unknown[];
     const firstEvidenceBody = (firstEvidenceCall[1] as RequestInit).body;
     expectEvidenceCall(firstEvidenceCall, PARTIAL_RESULT.submissionId);
 
-    fireEvent.click(screen.getByRole("button", { name: "Retry evidence delivery" }));
-    await waitFor(() => expect(screen.getByText("Your practice was saved.")).toBeTruthy());
+    fireEvent.click(screen.getByRole("button", { name: "Retry progress update" }));
+    await waitFor(() =>
+      expect(screen.getByText("Saved. This score does not count toward mastery.")).toBeTruthy(),
+    );
     expect(fetchMock).toHaveBeenCalledTimes(3);
     expect(fetchMock.mock.calls.map((entry) => entry[0])).toEqual([
       CREATE_URL,
@@ -689,15 +704,17 @@ describe("PrecalculusTopic15PolynomialInequalityPracticePilot", () => {
       fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
       const alert = await screen.findByRole("alert");
-      expect(alert).toHaveTextContent(PRACTICE_ERROR);
+      expect(alert).toHaveTextContent("Your work is saved. We could not confirm your progress.");
       expect(alert.textContent).not.toContain("private");
-      expect(screen.getByText("Server score: 2/3")).toBeTruthy();
-      expect(screen.getByText(PARTIAL_RESULT.feedback)).toBeTruthy();
+      expect(screen.getByText("Score: 2 of 3")).toBeTruthy();
+      expect(screen.getByText("Partly correct.")).toBeTruthy();
       const firstEvidenceCall = fetchMock.mock.calls[1] as unknown[];
       const firstEvidenceBody = (firstEvidenceCall[1] as RequestInit).body;
       expectEvidenceCall(firstEvidenceCall, PARTIAL_RESULT.submissionId);
-      fireEvent.click(screen.getByRole("button", { name: "Retry evidence delivery" }));
-      await waitFor(() => expect(screen.getByText("Your practice was saved.")).toBeTruthy());
+      fireEvent.click(screen.getByRole("button", { name: "Retry progress update" }));
+      await waitFor(() =>
+        expect(screen.getByText("Saved. This score does not count toward mastery.")).toBeTruthy(),
+      );
 
       expect(fetchMock.mock.calls.map((entry) => entry[0])).toEqual([
         CREATE_URL,

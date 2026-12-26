@@ -33,14 +33,35 @@ export function practiceReadiness(
   if (state.practiceOnly)
     return state.readiness === "blocked" ? "Practice only. " + blockedMessage : "Practice only";
   if (state.readiness === "blocked") return blockedMessage;
-  if (state.readiness === "ready") return "Ready";
+  if (state.readiness === "ready") return "Ready to practice";
   return "Complete the classroom introduction";
 }
 
-export function pendingPracticeMessage(practiceOnly?: boolean) {
-  return practiceOnly
-    ? "Practice only. This score does not count toward mastery."
-    : "Complete this skill with your teacher before using Mastery Advantage.";
+export const unconfirmedProgress = "Your work is saved. We could not confirm your progress.";
+export const uncountedPractice = "Your work is saved but not counted. Tell your teacher.";
+
+// Earlier and current attempts store a rubric summary. Keep any specific feedback.
+export function practiceFeedback(feedback: string, grade: { score: number; maxScore: number }) {
+  if (!/^\d+\/\d+ [a-z -]+ matched the server rubric\.$/i.test(feedback)) return feedback;
+  if (grade.score === grade.maxScore) return "Correct.";
+  return grade.score === 0 ? "Not correct." : "Partly correct.";
+}
+
+export function practiceSavedMessage(
+  { decision, masteryApplied }: ReturnType<typeof parseEvidenceResponse>,
+  practiceOnly = false,
+) {
+  if (
+    decision.reason === "awaiting_teacher_exposure" ||
+    decision.exposureState === "awaiting_teacher_exposure"
+  ) {
+    return practiceOnly
+      ? "Practice only. This score does not count toward mastery."
+      : "Saved. Complete this skill with your teacher before it can count toward mastery.";
+  }
+  if (decision.reason === "node_not_enabled")
+    return "Saved. This score does not count toward mastery.";
+  return masteryApplied ? "Saved. We updated your progress." : "Saved.";
 }
 
 export function parseEvidenceResponse(value: unknown, message: string, practiceOnly = false) {

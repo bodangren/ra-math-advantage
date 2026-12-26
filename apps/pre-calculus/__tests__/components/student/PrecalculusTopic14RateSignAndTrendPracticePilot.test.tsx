@@ -30,7 +30,6 @@ const KNOWLEDGE_STATE = {
   status: "in_progress",
   readiness: "ready",
 } as const;
-const PRACTICE_ERROR = "Unable to save the Topic 1.4 rate sign and trend practice.";
 const CREATE_URL = "/api/activities/precalculus-topic-1-4-rate-sign-and-trend/submissions";
 const EVIDENCE_URL = "/api/learning-evidence/precalculus-pilot";
 const SERVER_RESULT = {
@@ -154,16 +153,16 @@ describe("PrecalculusTopic14RateSignAndTrendPracticePilot", () => {
     render(<PrecalculusTopic14RateSignAndTrendPracticePilot knowledgeState={KNOWLEDGE_STATE} />);
 
     expect(screen.getByText(KNOWLEDGE_STATE.title)).toBeTruthy();
-    expect(screen.getByText("Mastery state: in progress")).toBeTruthy();
-    expect(screen.getByText("Readiness: Ready")).toBeTruthy();
+    expect(screen.getByText("In progress")).toBeTruthy();
+    expect(screen.getByText("Ready to practice")).toBeTruthy();
   });
 
   it("does not render a knowledge state when it is omitted", () => {
     render(<PrecalculusTopic14RateSignAndTrendPracticePilot />);
 
     expect(screen.queryByText(KNOWLEDGE_STATE.title)).toBeNull();
-    expect(screen.queryByText("Mastery state: in progress")).toBeNull();
-    expect(screen.queryByText("Readiness: Ready")).toBeNull();
+    expect(screen.queryByText("In progress")).toBeNull();
+    expect(screen.queryByText("Ready to practice")).toBeNull();
   });
 
   it("renders Guided seed 1 and submits the exact raw practice envelope", async () => {
@@ -196,13 +195,13 @@ describe("PrecalculusTopic14RateSignAndTrendPracticePilot", () => {
     expect(submit).toBeEnabled();
     fireEvent.click(submit);
 
-    await waitFor(() => expect(screen.getByText("Server score: 2/2")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText("Score: 2 of 2")).toBeTruthy());
     await waitFor(() =>
       expect(screen.getAllByRole("status")[1]).toHaveTextContent(
-        "Mastery Advantage updated your practice record.",
+        "Saved. We updated your progress.",
       ),
     );
-    expect(screen.getAllByRole("status")[0]).toHaveTextContent(SERVER_RESULT.feedback);
+    expect(screen.getAllByRole("status")[0]).toHaveTextContent("Correct.");
     expect(fetchMock).toHaveBeenCalledTimes(2);
     const call = fetchMock.mock.calls[0] as unknown[];
     expect(call[0]).toBe(CREATE_URL);
@@ -258,10 +257,10 @@ describe("PrecalculusTopic14RateSignAndTrendPracticePilot", () => {
     chooseAnswers(expectedAnswers(independentOutput));
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
-    await waitFor(() => expect(screen.getByText("Server score: 2/2")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText("Score: 2 of 2")).toBeTruthy());
     await waitFor(() =>
       expect(screen.getAllByRole("status")[1]).toHaveTextContent(
-        "Complete this skill with your teacher before using Mastery Advantage.",
+        "Saved. Complete this skill with your teacher before it can count toward mastery.",
       ),
     );
     const call = fetchMock.mock.calls[0] as unknown[];
@@ -288,10 +287,8 @@ describe("PrecalculusTopic14RateSignAndTrendPracticePilot", () => {
     chooseAnswers(expectedAnswers(guidedOutput));
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
-    await waitFor(() =>
-      expect(screen.getAllByRole("status")[1]).toHaveTextContent("Your practice was saved."),
-    );
-    expect(screen.getAllByRole("status")[0]).toHaveTextContent(SERVER_RESULT.feedback);
+    await waitFor(() => expect(screen.getAllByRole("status")[1]).toHaveTextContent("Saved."));
+    expect(screen.getAllByRole("status")[0]).toHaveTextContent("Correct.");
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
@@ -304,21 +301,21 @@ describe("PrecalculusTopic14RateSignAndTrendPracticePilot", () => {
     render(<PrecalculusTopic14RateSignAndTrendPracticePilot />);
     chooseAnswers(expectedAnswers(guidedOutput));
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
-    expect(await screen.findByRole("alert")).toHaveTextContent(PRACTICE_ERROR);
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "We could not confirm the save. Try again.",
+    );
     const firstCall = fetchMock.mock.calls[0] as unknown[];
     const firstBody = (firstCall[1] as RequestInit).body;
     const firstKey = new Headers((firstCall[1] as RequestInit).headers).get("Idempotency-Key");
 
-    fireEvent.click(screen.getByRole("button", { name: "Retry submission" }));
-    await waitFor(() => expect(screen.getByText("Server score: 2/2")).toBeTruthy());
+    fireEvent.click(screen.getByRole("button", { name: "Retry save" }));
+    await waitFor(() => expect(screen.getByText("Score: 2 of 2")).toBeTruthy());
     const secondCall = fetchMock.mock.calls[1] as unknown[];
     expect((secondCall[1] as RequestInit).body).toBe(firstBody);
     expect(new Headers((secondCall[1] as RequestInit).headers).get("Idempotency-Key")).toBe(
       firstKey,
     );
-    await waitFor(() =>
-      expect(screen.getAllByRole("status")[1]).toHaveTextContent("Your practice was saved."),
-    );
+    await waitFor(() => expect(screen.getAllByRole("status")[1]).toHaveTextContent("Saved."));
     expect(fetchMock).toHaveBeenCalledTimes(3);
   });
 
@@ -339,10 +336,10 @@ describe("PrecalculusTopic14RateSignAndTrendPracticePilot", () => {
     fireEvent.click(submit);
     expect(fetchMock).toHaveBeenCalledOnce();
     resolveCreate(response(SERVER_RESULT));
-    await waitFor(() => expect(screen.getByText("Server score: 2/2")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText("Score: 2 of 2")).toBeTruthy());
     await waitFor(() =>
       expect(screen.getAllByRole("status")[1]).toHaveTextContent(
-        "Mastery Advantage updated your practice record.",
+        "Saved. We updated your progress.",
       ),
     );
   });
@@ -356,13 +353,15 @@ describe("PrecalculusTopic14RateSignAndTrendPracticePilot", () => {
     render(<PrecalculusTopic14RateSignAndTrendPracticePilot />);
     chooseAnswers(expectedAnswers(guidedOutput));
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
-    expect(await screen.findByRole("alert")).toHaveTextContent(PRACTICE_ERROR);
-    expect(screen.getByText("Server score: 2/2")).toBeTruthy();
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Your work is saved. We could not confirm your progress.",
+    );
+    expect(screen.getByText("Score: 2 of 2")).toBeTruthy();
 
-    fireEvent.click(screen.getByRole("button", { name: "Retry evidence delivery" }));
+    fireEvent.click(screen.getByRole("button", { name: "Retry progress update" }));
     await waitFor(() =>
       expect(screen.getAllByRole("status")[1]).toHaveTextContent(
-        "Mastery Advantage updated your practice record.",
+        "Saved. We updated your progress.",
       ),
     );
     expect(fetchMock).toHaveBeenCalledTimes(3);
@@ -391,8 +390,10 @@ describe("PrecalculusTopic14RateSignAndTrendPracticePilot", () => {
     chooseAnswers(expectedAnswers(guidedOutput));
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
-    expect(await screen.findByRole("alert")).toHaveTextContent(PRACTICE_ERROR);
-    expect(screen.queryByText(/Server score:/)).toBeNull();
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "We could not confirm the save. Try again.",
+    );
+    expect(screen.queryByText(/Score:/)).toBeNull();
     expect(fetchMock).toHaveBeenCalledOnce();
     expect((await screen.findByRole("alert")).textContent).not.toContain(JSON.stringify(result));
   });
@@ -431,11 +432,11 @@ describe("PrecalculusTopic14RateSignAndTrendPracticePilot", () => {
       render(<PrecalculusTopic14RateSignAndTrendPracticePilot />);
       chooseAnswers(expectedAnswers(guidedOutput));
       fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
-      expect(await screen.findByRole("button", { name: "Retry evidence delivery" })).toBeEnabled();
-      fireEvent.click(screen.getByRole("button", { name: "Retry evidence delivery" }));
+      expect(await screen.findByRole("button", { name: "Retry progress update" })).toBeEnabled();
+      fireEvent.click(screen.getByRole("button", { name: "Retry progress update" }));
       await waitFor(() =>
         expect(screen.getAllByRole("status")[1]).toHaveTextContent(
-          "Mastery Advantage updated your practice record.",
+          "Saved. We updated your progress.",
         ),
       );
       expect(fetchMock).toHaveBeenCalledTimes(3);

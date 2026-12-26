@@ -124,8 +124,8 @@ describe("PrecalculusTopic12PointwisePracticePilot", () => {
         ).toBeTruthy();
       }
       expect(screen.getByText(pointwiseKnowledgeState.title)).toBeTruthy();
-      expect(screen.getByText("Mastery state: in progress")).toBeTruthy();
-      expect(screen.getByText("Readiness: Ready")).toBeTruthy();
+      expect(screen.getByText("In progress")).toBeTruthy();
+      expect(screen.getByText("Ready to practice")).toBeTruthy();
       expect(screen.getByRole("button", { name: "Submit answer" })).toBeDisabled();
       expect(container.textContent).not.toMatch(
         /correctOptionId|correctAnswer|answerKey|expectedAnswer|score|grading|solution|finalAnswer|slope|derivative/i,
@@ -152,12 +152,10 @@ describe("PrecalculusTopic12PointwisePracticePilot", () => {
       chooseOption(variant);
       fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
-      await waitFor(() => expect(screen.getByText("Server score: 1/1")).toBeTruthy());
+      await waitFor(() => expect(screen.getByText("Score: 1 of 1")).toBeTruthy());
+      expect(screen.getByRole("status")).toHaveTextContent("Correct.");
       expect(screen.getByRole("status")).toHaveTextContent(
-        "1/1 pointwise selections matched the server rubric.",
-      );
-      expect(screen.getByRole("status")).toHaveTextContent(
-        historical ? /updated your practice record/i : /your practice was saved/i,
+        historical ? /updated your progress/i : /\bSaved\.$/i,
       );
       expect(fetchMock).toHaveBeenCalledTimes(2);
 
@@ -207,16 +205,16 @@ describe("PrecalculusTopic12PointwisePracticePilot", () => {
         expect(screen.getByText(generateTopic12PointwiseLeastRateChoice(4).prompt)).toBeVisible();
         expect(screen.queryByRole("list", { name: "Tangent directions" })).toBeNull();
         expect(screen.getByRole("button", { name: "Submit answer" })).toBeDisabled();
-        expect(screen.queryByText("Server score: 1/1")).not.toBeInTheDocument();
+        expect(screen.queryByText("Score: 1 of 1")).not.toBeInTheDocument();
       }
     },
   );
 
   it.each([
-    ["not_started", "not started"],
-    ["in_progress", "in progress"],
-    ["mastered", "mastered"],
-    ["decaying", "decaying"],
+    ["not_started", "Not started"],
+    ["in_progress", "In progress"],
+    ["mastered", "Mastered"],
+    ["decaying", "Review due"],
   ] as const)("renders the bounded %s knowledge state", (status, expectedStatus) => {
     const { container } = render(
       <PrecalculusTopic12PointwisePracticePilot
@@ -225,8 +223,8 @@ describe("PrecalculusTopic12PointwisePracticePilot", () => {
     );
 
     expect(screen.getByText(pointwiseKnowledgeState.title)).toBeTruthy();
-    expect(screen.getByText(`Mastery state: ${expectedStatus}`)).toBeTruthy();
-    expect(screen.getByText("Readiness: Ready")).toBeTruthy();
+    expect(screen.getByText(expectedStatus)).toBeTruthy();
+    expect(screen.getByText("Ready to practice")).toBeTruthy();
     expect(container.textContent).not.toMatch(
       /stability|difficulty|dueDate|probability|evidence|SRS/i,
     );
@@ -236,7 +234,7 @@ describe("PrecalculusTopic12PointwisePracticePilot", () => {
     render(<PrecalculusTopic12PointwisePracticePilot mode="independent_practice" />);
 
     expect(screen.queryByText(/Mastery state:/)).toBeNull();
-    expect(screen.queryByText("Readiness: Ready")).toBeNull();
+    expect(screen.queryByText("Ready to practice")).toBeNull();
     expect(screen.getByText(independentVariant.prompt)).toBeTruthy();
   });
 
@@ -280,35 +278,38 @@ describe("PrecalculusTopic12PointwisePracticePilot", () => {
 
       chooseOption(guidedVariant);
       fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
-      await screen.findByRole("alert");
-      const retryCreate = screen.getByRole("button", { name: "Retry submission" });
+      expect(await screen.findByRole("alert")).not.toHaveTextContent(/your work is saved/i);
+      const retryCreate = screen.getByRole("button", { name: "Retry save" });
       const firstCall = fetchMock.mock.calls[0] as unknown[];
       const firstKey = new Headers((firstCall[1] as RequestInit).headers).get("Idempotency-Key");
 
       fireEvent.click(retryCreate);
-      await screen.findByRole("alert");
+      expect(await screen.findByRole("alert")).toHaveTextContent(
+        "Your work is saved. We could not confirm your progress.",
+      );
+      expect(document.body).not.toHaveTextContent(
+        /evidence|receipt|unable to save|server score|mastery state|readiness:|server rubric/i,
+      );
       expect(fetchMock).toHaveBeenCalledTimes(3);
       const secondCall = fetchMock.mock.calls[1] as unknown[];
       expect(requestBody(secondCall)).toEqual(requestBody(firstCall));
       expect(new Headers((secondCall[1] as RequestInit).headers).get("Idempotency-Key")).toBe(
         firstKey,
       );
-      expect(screen.getByRole("button", { name: "Retry evidence delivery" })).toBeEnabled();
-      expect(screen.getByText("Server score: 1/1")).toBeTruthy();
+      expect(screen.getByRole("button", { name: "Retry progress update" })).toBeEnabled();
+      expect(screen.getByText("Score: 1 of 1")).toBeTruthy();
       expect(screen.queryByRole("button", { name: "Start new attempt" })).toBeNull();
-      expect(
-        screen.queryByText(/your practice was saved|updated your practice record/i),
-      ).toBeNull();
+      expect(screen.queryByText(/\bSaved\.$|updated your progress/i)).toBeNull();
 
-      fireEvent.click(screen.getByRole("button", { name: "Retry evidence delivery" }));
+      fireEvent.click(screen.getByRole("button", { name: "Retry progress update" }));
       await screen.findByRole("button", { name: "Start new attempt" });
-      expect(screen.getByText("Server score: 1/1")).toBeTruthy();
+      expect(screen.getByText("Score: 1 of 1")).toBeTruthy();
       expect(fetchMock).toHaveBeenCalledTimes(4);
       for (const call of fetchMock.mock.calls.slice(2)) {
         expect(call[0]).toBe("/api/learning-evidence/precalculus-pilot");
         expect(requestBody(call)).toEqual({ submissionId: "pointwise-guided-submission" });
       }
-      expect(screen.getByRole("status")).toHaveTextContent(/your practice was saved/i);
+      expect(screen.getByRole("status")).toHaveTextContent(/\bSaved\.$/i);
     },
   );
 
@@ -344,7 +345,7 @@ describe("PrecalculusTopic12PointwisePracticePilot", () => {
     chooseOption(independentVariant, "A");
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
-    await waitFor(() => expect(screen.getByText("Server score: 0/1")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText("Score: 0 of 1")).toBeTruthy());
     expect(screen.getByRole("status")).toHaveTextContent(/complete this skill with your teacher/i);
   });
 
@@ -364,9 +365,9 @@ describe("PrecalculusTopic12PointwisePracticePilot", () => {
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      "Unable to save the Topic 1.2 pointwise practice.",
+      "We could not confirm the save. Try again.",
     );
-    expect(screen.getByRole("button", { name: "Retry submission" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Retry save" })).toBeEnabled();
     expect(fetchMock).toHaveBeenCalledOnce();
   });
 
@@ -426,8 +427,8 @@ describe("PrecalculusTopic12PointwisePracticePilot", () => {
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      "Unable to save the Topic 1.2 pointwise practice.",
+      "We could not confirm the save. Try again.",
     );
-    expect(screen.getByRole("button", { name: "Retry submission" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Retry save" })).toBeEnabled();
   });
 });

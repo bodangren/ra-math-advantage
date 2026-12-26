@@ -1,0 +1,34 @@
+import { practiceReadiness, unconfirmedProgress } from "@/lib/practice/submission-client";
+
+const statusLabels = {
+  not_started: "Not started",
+  in_progress: "In progress",
+  mastered: "Mastered",
+  decaying: "Review due",
+};
+
+export function PracticeProgress({
+  state,
+  blockedMessage,
+}: {
+  state: Parameters<typeof practiceReadiness>[0] & { status: keyof typeof statusLabels };
+  blockedMessage?: string;
+}) {
+  return (
+    <>
+      <p className="font-semibold">{statusLabels[state.status]}</p>
+      <p>{practiceReadiness(state, blockedMessage)}</p>
+    </>
+  );
+}
+
+export function PracticeRetry({ saved, retry }: { saved: boolean; retry: () => Promise<void> }) {
+  return (
+    <div className="mt-4 grid gap-3" role="alert">
+      <p>{saved ? unconfirmedProgress : "We could not confirm the save. Try again."}</p>
+      <button type="button" className="btn-secondary" onClick={() => void retry()}>
+        {saved ? "Retry progress update" : "Retry save"}
+      </button>
+    </div>
+  );
+}

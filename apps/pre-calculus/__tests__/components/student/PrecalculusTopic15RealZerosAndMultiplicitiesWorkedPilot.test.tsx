@@ -127,7 +127,7 @@ describe("PrecalculusTopic15RealZerosAndMultiplicitiesWorkedPilot", () => {
     expect(screen.queryByRole("button", { name: "Submit answer" })).toBeNull();
     expect(screen.getByRole("button", { name: "Save Worked review" })).toBeEnabled();
     expect(publicProps).toStrictEqual(OUTPUT.data.rendererProps);
-    expect(container.textContent).not.toContain("Server score");
+    expect(container.textContent).not.toContain("Score:");
     expect(collectAttributeNames()).not.toEqual(
       expect.arrayContaining([
         "correctanswers",

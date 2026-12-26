@@ -16,10 +16,10 @@ import {
 const CREATE_URL = "/api/activities/precalculus-topic-1-6-equation-end-behavior/submissions";
 const EVIDENCE_URL = "/api/learning-evidence/precalculus-pilot";
 const IDEMPOTENCY_KEY = "topic16-equation-end-behavior-test-key";
-const SAFE_ERROR = "Unable to save the Topic 1.6 polynomial end-behavior practice.";
-const SUCCESS_MESSAGE = "Your practice was saved.";
-const TEACHER_MESSAGE = "Complete this skill with your teacher before using Mastery Advantage.";
-const MASTERY_MESSAGE = "Mastery Advantage updated your practice record.";
+const SUCCESS_MESSAGE = "Saved.";
+const TEACHER_MESSAGE =
+  "Saved. Complete this skill with your teacher before it can count toward mastery.";
+const MASTERY_MESSAGE = "Saved. We updated your progress.";
 const KNOWLEDGE_STATE = {
   nodeId: PRECALCULUS_TOPIC_16_POLYNOMIAL_EQUATION_END_BEHAVIOR_NODE_ID,
   title: "Determine polynomial end behavior from equations",
@@ -250,8 +250,8 @@ describe("PrecalculusTopic16EquationEndBehaviorPracticePilot", () => {
     expect(
       screen.getByText("Determine polynomial end behavior from equations", { exact: true }),
     ).toBeTruthy();
-    expect(screen.getByText("Mastery state: in progress", { exact: true })).toBeTruthy();
-    expect(screen.getByText("Readiness: Ready", { exact: true })).toBeTruthy();
+    expect(screen.getByText("In progress", { exact: true })).toBeTruthy();
+    expect(screen.getByText("Ready to practice", { exact: true })).toBeTruthy();
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -342,7 +342,7 @@ describe("PrecalculusTopic16EquationEndBehaviorPracticePilot", () => {
       PRECALCULUS_TOPIC_16_POLYNOMIAL_EQUATION_END_BEHAVIOR_GUIDED_ACTIVITY_ID,
       1,
       NODE_NOT_ENABLED_EVIDENCE,
-      TEACHER_MESSAGE,
+      "Saved. This score does not count toward mastery.",
     ],
     [
       "Guided awaiting reason",
@@ -373,8 +373,8 @@ describe("PrecalculusTopic16EquationEndBehaviorPracticePilot", () => {
       fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
       await waitFor(() => expect(screen.getByText(expectedMessage, { exact: true })).toBeTruthy());
-      expect(screen.getByText("Server score: 11/12", { exact: true })).toBeTruthy();
-      expect(screen.getByText(SERVER_RESULT.feedback, { exact: true })).toBeTruthy();
+      expect(screen.getByText("Score: 11 of 12", { exact: true })).toBeTruthy();
+      expect(screen.getByText("Partly correct.", { exact: true })).toBeTruthy();
       expect(fetchMock).toHaveBeenCalledTimes(2);
       expectEnvelope(fetchMock.mock.calls[0] as unknown[], activityId, mode, answers);
       expectEvidenceCall(fetchMock.mock.calls[1] as unknown[], SERVER_RESULT.submissionId);
@@ -393,8 +393,8 @@ describe("PrecalculusTopic16EquationEndBehaviorPracticePilot", () => {
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
     await waitFor(() => expect(screen.getByText(SUCCESS_MESSAGE, { exact: true })).toBeTruthy());
-    expect(screen.getByText("Server score: 0/12", { exact: true })).toBeTruthy();
-    expect(screen.getByText(ZERO_RESULT.feedback, { exact: true })).toBeTruthy();
+    expect(screen.getByText("Score: 0 of 12", { exact: true })).toBeTruthy();
+    expect(screen.getByText("Not correct.", { exact: true })).toBeTruthy();
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expectEvidenceCall(fetchMock.mock.calls[1] as unknown[], ZERO_RESULT.submissionId);
     expectNoOpaqueSubmissionId(ZERO_RESULT.submissionId);
@@ -435,7 +435,7 @@ describe("PrecalculusTopic16EquationEndBehaviorPracticePilot", () => {
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
     const alert = await screen.findByRole("alert");
-    expect(alert).toHaveTextContent(SAFE_ERROR);
+    expect(alert).toHaveTextContent("We could not confirm the save. Try again.");
     expect(alert.textContent).not.toContain("private transport detail");
     const firstCall = fetchMock.mock.calls[0] as unknown[];
     const firstBody = expectEnvelope(
@@ -446,8 +446,12 @@ describe("PrecalculusTopic16EquationEndBehaviorPracticePilot", () => {
     );
     const firstKey = new Headers((firstCall[1] as RequestInit).headers).get("Idempotency-Key");
 
-    fireEvent.click(screen.getByRole("button", { name: "Retry submission" }));
-    await waitFor(() => expect(screen.getByText(TEACHER_MESSAGE, { exact: true })).toBeTruthy());
+    fireEvent.click(screen.getByRole("button", { name: "Retry save" }));
+    await waitFor(() =>
+      expect(
+        screen.getByText("Saved. This score does not count toward mastery.", { exact: true }),
+      ).toBeTruthy(),
+    );
     const secondCall = fetchMock.mock.calls[1] as unknown[];
     expect((secondCall[1] as RequestInit).body).toBe(firstBody);
     expect(new Headers((secondCall[1] as RequestInit).headers).get("Idempotency-Key")).toBe(
@@ -468,8 +472,8 @@ describe("PrecalculusTopic16EquationEndBehaviorPracticePilot", () => {
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
     await waitFor(() => expect(screen.getByText(MASTERY_MESSAGE, { exact: true })).toBeTruthy());
-    expect(screen.getByText("Server score: 11/12", { exact: true })).toBeTruthy();
-    expect(screen.getByText(SERVER_RESULT.feedback, { exact: true })).toBeTruthy();
+    expect(screen.getByText("Score: 11 of 12", { exact: true })).toBeTruthy();
+    expect(screen.getByText("Partly correct.", { exact: true })).toBeTruthy();
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expectEvidenceCall(fetchMock.mock.calls[1] as unknown[], SERVER_RESULT.submissionId);
     expectNoOpaqueSubmissionId(SERVER_RESULT.submissionId);
@@ -486,15 +490,15 @@ describe("PrecalculusTopic16EquationEndBehaviorPracticePilot", () => {
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
     const alert = await screen.findByRole("alert");
-    expect(alert).toHaveTextContent(SAFE_ERROR);
+    expect(alert).toHaveTextContent("Your work is saved. We could not confirm your progress.");
     expect(alert.textContent).not.toContain("private evidence detail");
-    expect(screen.getByText("Server score: 11/12", { exact: true })).toBeTruthy();
-    expect(screen.getByText(SERVER_RESULT.feedback, { exact: true })).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Retry evidence delivery" })).toBeEnabled();
+    expect(screen.getByText("Score: 11 of 12", { exact: true })).toBeTruthy();
+    expect(screen.getByText("Partly correct.", { exact: true })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Retry progress update" })).toBeEnabled();
     expectEvidenceCall(fetchMock.mock.calls[1] as unknown[], SERVER_RESULT.submissionId);
     expectNoOpaqueSubmissionId(SERVER_RESULT.submissionId);
 
-    fireEvent.click(screen.getByRole("button", { name: "Retry evidence delivery" }));
+    fireEvent.click(screen.getByRole("button", { name: "Retry progress update" }));
     await waitFor(() => expect(screen.getByText(MASTERY_MESSAGE, { exact: true })).toBeTruthy());
     expect(fetchMock).toHaveBeenCalledTimes(3);
     expect(fetchMock.mock.calls[0]?.[0]).toBe(CREATE_URL);
@@ -543,11 +547,11 @@ describe("PrecalculusTopic16EquationEndBehaviorPracticePilot", () => {
       fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
       const alert = await screen.findByRole("alert");
-      expect(alert).toHaveTextContent(SAFE_ERROR);
+      expect(alert).toHaveTextContent("Your work is saved. We could not confirm your progress.");
       expect(alert.textContent).not.toContain("private evidence detail");
-      expect(screen.getByText("Server score: 11/12", { exact: true })).toBeTruthy();
-      expect(screen.getByText(SERVER_RESULT.feedback, { exact: true })).toBeTruthy();
-      expect(screen.getByRole("button", { name: "Retry evidence delivery" })).toBeEnabled();
+      expect(screen.getByText("Score: 11 of 12", { exact: true })).toBeTruthy();
+      expect(screen.getByText("Partly correct.", { exact: true })).toBeTruthy();
+      expect(screen.getByRole("button", { name: "Retry progress update" })).toBeEnabled();
       expect(fetchMock).toHaveBeenCalledTimes(2);
       expectEvidenceCall(fetchMock.mock.calls[1] as unknown[], SERVER_RESULT.submissionId);
       expectNoOpaqueSubmissionId(SERVER_RESULT.submissionId);
@@ -627,11 +631,11 @@ describe("PrecalculusTopic16EquationEndBehaviorPracticePilot", () => {
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
     const alert = await screen.findByRole("alert");
-    expect(alert).toHaveTextContent(SAFE_ERROR);
+    expect(alert).toHaveTextContent("Your work is saved. We could not confirm your progress.");
     expect(alert.textContent).not.toContain("private");
-    expect(screen.getByText("Server score: 11/12", { exact: true })).toBeTruthy();
-    expect(screen.getByText(SERVER_RESULT.feedback, { exact: true })).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Retry evidence delivery" })).toBeEnabled();
+    expect(screen.getByText("Score: 11 of 12", { exact: true })).toBeTruthy();
+    expect(screen.getByText("Partly correct.", { exact: true })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Retry progress update" })).toBeEnabled();
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expectEvidenceCall(fetchMock.mock.calls[1] as unknown[], SERVER_RESULT.submissionId);
     expectNoOpaqueSubmissionId(SERVER_RESULT.submissionId);
@@ -674,10 +678,10 @@ describe("PrecalculusTopic16EquationEndBehaviorPracticePilot", () => {
       fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
       const alert = await screen.findByRole("alert");
-      expect(alert).toHaveTextContent(SAFE_ERROR);
+      expect(alert).toHaveTextContent("We could not confirm the save. Try again.");
       expect(alert.textContent).not.toContain("private");
-      expect(screen.queryByText(/Server score:/)).toBeNull();
-      expect(screen.getByRole("button", { name: "Retry submission" })).toBeEnabled();
+      expect(screen.queryByText(/Score:/)).toBeNull();
+      expect(screen.getByRole("button", { name: "Retry save" })).toBeEnabled();
       expect(fetchMock).toHaveBeenCalledOnce();
       expect(fetchMock.mock.calls.some((call) => call[0] === EVIDENCE_URL)).toBe(false);
     },

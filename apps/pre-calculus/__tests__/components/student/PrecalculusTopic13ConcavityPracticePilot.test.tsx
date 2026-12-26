@@ -161,21 +161,17 @@ describe("PrecalculusTopic13ConcavityPracticePilot", () => {
     for (const step of GUIDED_STEPS) expect(screen.getByText(step)).toBeTruthy();
     expect(screen.getByText(FIELD_HELP)).toBeTruthy();
     expect(screen.getByText(KNOWLEDGE_STATE.title)).toBeTruthy();
-    expect(screen.getByText("Mastery state: in progress")).toBeTruthy();
-    expect(screen.getByText("Readiness: Ready")).toBeTruthy();
+    expect(screen.getByText("In progress")).toBeTruthy();
+    expect(screen.getByText("Ready to practice")).toBeTruthy();
     const submit = screen.getByRole("button", { name: "Submit answer" });
     expect(submit).toBeDisabled();
     choose("Concave down");
     expect(submit).toBeEnabled();
     fireEvent.click(submit);
 
-    await waitFor(() => expect(screen.getByText("Server score: 1/1")).toBeTruthy());
-    expect(screen.getByRole("status")).toHaveTextContent(
-      "1/1 concavity classifications matched the server rubric.",
-    );
-    expect(screen.getByRole("status")).toHaveTextContent(
-      "Mastery Advantage updated your practice record.",
-    );
+    await waitFor(() => expect(screen.getByText("Score: 1 of 1")).toBeTruthy());
+    expect(screen.getByRole("status")).toHaveTextContent("Correct.");
+    expect(screen.getByRole("status")).toHaveTextContent("Saved. We updated your progress.");
 
     const createCall = fetchMock.mock.calls[0] as unknown[];
     expect(createCall[0]).toBe(CREATE_URL);
@@ -250,9 +246,9 @@ describe("PrecalculusTopic13ConcavityPracticePilot", () => {
     choose("Neither");
     fireEvent.click(submit);
 
-    await waitFor(() => expect(screen.getByText("Server score: 0/1")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText("Score: 0 of 1")).toBeTruthy());
     expect(screen.getByRole("status")).toHaveTextContent(
-      "Complete this skill with your teacher before using Mastery Advantage.",
+      "Saved. Complete this skill with your teacher before it can count toward mastery.",
     );
     const envelope = requestBody(fetchMock.mock.calls[0] as unknown[]);
     expect(envelope.activityId).toBe(PRECALCULUS_TOPIC_13_CONCAVITY_INDEPENDENT_ACTIVITY_ID);
@@ -292,14 +288,14 @@ describe("PrecalculusTopic13ConcavityPracticePilot", () => {
     render(<PrecalculusTopic13ConcavityPracticePilot />);
     choose("Concave up");
     fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
-    await screen.findByRole("button", { name: "Retry submission" });
+    await screen.findByRole("button", { name: "Retry save" });
 
     const firstCall = fetchMock.mock.calls[0] as unknown[];
     const firstKey = new Headers((firstCall[1] as RequestInit).headers).get("Idempotency-Key");
     const firstBody = (firstCall[1] as RequestInit).body;
     expect(JSON.stringify(firstCall)).not.toContain("temporary private detail");
-    fireEvent.click(screen.getByRole("button", { name: "Retry submission" }));
-    await screen.findByRole("button", { name: "Retry evidence delivery" });
+    fireEvent.click(screen.getByRole("button", { name: "Retry save" }));
+    await screen.findByRole("button", { name: "Retry progress update" });
     const secondCall = fetchMock.mock.calls[1] as unknown[];
     expect((secondCall[1] as RequestInit).body).toBe(firstBody);
     expect(new Headers((secondCall[1] as RequestInit).headers).get("Idempotency-Key")).toBe(
@@ -310,7 +306,7 @@ describe("PrecalculusTopic13ConcavityPracticePilot", () => {
     expect(requestBody(fetchMock.mock.calls[2] as unknown[])).toStrictEqual({
       submissionId: "activity_submissions:concavity-retry",
     });
-    fireEvent.click(screen.getByRole("button", { name: "Retry evidence delivery" }));
+    fireEvent.click(screen.getByRole("button", { name: "Retry progress update" }));
     await waitFor(() =>
       expect(screen.getByRole("status")).toHaveTextContent("Complete this skill with your teacher"),
     );
@@ -362,9 +358,9 @@ describe("PrecalculusTopic13ConcavityPracticePilot", () => {
       fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
 
       expect(await screen.findByRole("alert")).toHaveTextContent(
-        "Unable to save the Topic 1.3 concavity practice.",
+        "We could not confirm the save. Try again.",
       );
-      expect(screen.getByRole("button", { name: "Retry submission" })).toBeEnabled();
+      expect(screen.getByRole("button", { name: "Retry save" })).toBeEnabled();
       expect(fetchMock).toHaveBeenCalledOnce();
       expect(JSON.stringify(fetchMock.mock.calls[0])).not.toContain("private");
     },
@@ -412,8 +408,8 @@ describe("PrecalculusTopic13ConcavityPracticePilot", () => {
       render(<PrecalculusTopic13ConcavityPracticePilot />);
       choose("Concave up");
       fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
-      await screen.findByRole("button", { name: "Retry evidence delivery" });
-      fireEvent.click(screen.getByRole("button", { name: "Retry evidence delivery" }));
+      await screen.findByRole("button", { name: "Retry progress update" });
+      fireEvent.click(screen.getByRole("button", { name: "Retry progress update" }));
 
       await waitFor(() =>
         expect(screen.getByRole("status")).toHaveTextContent(

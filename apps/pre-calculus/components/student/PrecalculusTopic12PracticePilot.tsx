@@ -1,9 +1,10 @@
 "use client";
+import { PracticeProgress, PracticeRetry } from "./PracticeFeedback";
 import { formBLabel, practiceSeed } from "@/lib/practice/independent-form";
 import {
   canReviewScore,
-  practiceReadiness,
-  pendingPracticeMessage,
+  practiceFeedback,
+  practiceSavedMessage,
   parseEvidenceResponse,
 } from "@/lib/practice/submission-client";
 
@@ -68,7 +69,6 @@ export function PrecalculusTopic12PracticePilot({
   const [feedback, setFeedback] = useState<string | null>(null);
   const [serverFeedback, setServerFeedback] = useState<string | null>(null);
   const [serverScore, setServerScore] = useState<{ score: number; maxScore: number } | null>(null);
-  const [hasOpaqueSubmission, setHasOpaqueSubmission] = useState(false);
   const [showReview, setShowReview] = useState(false);
   const envelopeRef = useRef<Record<string, unknown> | null>(null);
   const createKeyRef = useRef<string | null>(null);
@@ -111,17 +111,7 @@ export function PrecalculusTopic12PracticePilot({
       "Evidence delivery failed. Please retry.",
       alternate || knowledgeState?.practiceOnly,
     );
-    const reason = evidence.decision.reason;
-    if (
-      reason === "awaiting_teacher_exposure" ||
-      evidence.decision.exposureState === "awaiting_teacher_exposure"
-    ) {
-      setFeedback(pendingPracticeMessage(knowledgeState?.practiceOnly));
-    } else if (evidence.masteryApplied === true) {
-      setFeedback("Mastery Advantage updated your practice record.");
-    } else {
-      setFeedback("Your practice was saved.");
-    }
+    setFeedback(practiceSavedMessage(evidence, knowledgeState?.practiceOnly));
     setShowReview(canReviewScore(evidence));
     setStatus("ready");
     router.refresh();
@@ -184,17 +174,13 @@ export function PrecalculusTopic12PracticePilot({
         }
         submissionId = body.submissionId;
         submissionIdRef.current = submissionId;
-        setHasOpaqueSubmission(true);
         setServerScore({ score: body.score, maxScore: body.maxScore });
         setServerFeedback(body.feedback);
       }
 
       await deliverEvidence(submissionId);
-    } catch (error) {
+    } catch {
       setStatus("error");
-      setFeedback(
-        error instanceof Error ? error.message : "Unable to save the Topic 1.2 table practice.",
-      );
     }
   }
 
@@ -207,8 +193,7 @@ export function PrecalculusTopic12PracticePilot({
       {knowledgeState && (
         <div className="mt-4 rounded border border-subtle bg-background p-3">
           <p>{knowledgeState.title}</p>
-          <p>Mastery state: {knowledgeState.status.replace("_", " ")}</p>
-          <p>Readiness: {practiceReadiness(knowledgeState)}</p>
+          <PracticeProgress state={knowledgeState} />
         </div>
       )}
       <TableAverageRateChoiceActivity
@@ -219,11 +204,14 @@ export function PrecalculusTopic12PracticePilot({
         onSubmit={submit}
       />
       {serverScore && (
-        <p className="mt-4">{`Server score: ${serverScore.score}/${serverScore.maxScore}`}</p>
+        <p className="mt-4">{`Score: ${serverScore.score} of ${serverScore.maxScore}`}</p>
       )}
       {status !== "error" && (serverFeedback || feedback) && (
         <p className="mt-2" role="status">
-          {[serverFeedback, feedback]
+          {[
+            serverFeedback && serverScore ? practiceFeedback(serverFeedback, serverScore) : null,
+            feedback,
+          ]
             .filter((message): message is string => Boolean(message))
             .join(" ")}
         </p>
@@ -234,20 +222,7 @@ export function PrecalculusTopic12PracticePilot({
         blocked={status === "idle" && knowledgeState?.readiness === "blocked"}
         savedScore={status === "ready" && showReview ? serverScore : null}
       />
-      {status === "error" && feedback && (
-        <div className="mt-4 grid gap-3" role="alert">
-          <p>{feedback}</p>
-          <button
-            type="button"
-            className="btn-secondary"
-            onClick={() => {
-              void submit();
-            }}
-          >
-            {hasOpaqueSubmission ? "Retry evidence delivery" : "Retry submission"}
-          </button>
-        </div>
-      )}
+      {status === "error" && <PracticeRetry saved={serverScore !== null} retry={submit} />}
 
       {status === "ready" && (
         <button
@@ -260,7 +235,6 @@ export function PrecalculusTopic12PracticePilot({
             setFeedback(null);
             setServerFeedback(null);
             setServerScore(null);
-            setHasOpaqueSubmission(false);
             setShowReview(false);
             setStatus("idle");
             setAttemptKey((key) => key + 1);
