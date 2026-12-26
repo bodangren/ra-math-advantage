@@ -92429,20 +92429,21 @@
         : "No earlier " + course + " answers match these AP steps.";
     }
 
+    function hasEarlierGap(history, time) {
+      return history.some(
+        (row, i) =>
+          (i === 0 || history[i - 1].time < time) &&
+          Number(row.ordinal) > Number(history[i - 1]?.ordinal ?? 0) + 1,
+      );
+    }
+
     function earlierAnswers(course, byLesson, comparisons, ids, time) {
       const items = [];
       for (const [lesson, kind, prompt, targets] of comparisons) {
         if (!ids.some((id) => targets.includes(id))) continue;
         const results = [];
         const history = byLesson.get(course + "." + lesson) ?? [];
-        if (
-          history.some(
-            (row, i) =>
-              (i === 0 || history[i - 1].time < time) &&
-              Number(row.ordinal) > Number(history[i - 1]?.ordinal ?? 0) + 1,
-          )
-        )
-          continue;
+        if (hasEarlierGap(history, time)) continue;
         for (const attempt of history) {
           if (attempt.time >= time) continue;
           const result =
@@ -92572,8 +92573,8 @@
         for (const [targets, earlier, method] of im1Comparisons) {
           if (!targets.includes(miss.code)) continue;
           const items = [];
-          for (const { code, lesson, name, attempt } of steps) {
-            if (!earlier.includes(code)) continue;
+          for (const { code, lesson, name, attempt, history } of steps) {
+            if (!earlier.includes(code) || hasEarlierGap(history, miss.time)) continue;
             const result = earlierStep(attempt, miss.time);
             if (!result) continue;
             items.push(
@@ -92984,7 +92985,8 @@
             // A dated IM1 answer can show the operation even without a referral to an earlier lesson.
             if (!practice && !lesson[name + " skill rows"]) continue;
             const code = followUpCode(lesson, attempt.kind);
-            if (practice && attempt.stepDates?.length) work.push({ code, lesson, name, attempt });
+            if (practice && attempt.stepDates?.length)
+              work.push({ code, lesson, name, attempt, history: attempts });
             if (!practice && missed && last.time >= earlierEnd)
               work.push({ code, time: last.time, article });
           }
@@ -94568,12 +94570,19 @@
                 label +
                 "</a>"
               : label;
+          const missed = checks?.split(",") ?? [];
+          let advice = "";
+          if (missed.includes("inputs") && (missed.includes("table") || missed.includes("plot"))) {
+            const setup = ["axis", "offsets"].filter((id) => missed.includes(id));
+            advice =
+              "<p>Check the " +
+              (setup.join(" and ") || "table inputs") +
+              " first. An input error can affect the marks for the table and graph. Check both after the correction.</p>";
+          }
           const questions = checks
-            ? "<ol>" +
-              checks
-                .split(",")
-                .map((id) => im3Probe(im3Checks[task][1][id], task, id))
-                .join("") +
+            ? advice +
+              "<ol>" +
+              missed.map((id) => im3Probe(im3Checks[task][1][id], task, id)).join("") +
               "</ol>"
             : "";
           return [

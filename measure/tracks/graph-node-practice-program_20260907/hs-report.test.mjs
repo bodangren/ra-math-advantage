@@ -1415,6 +1415,20 @@ test("open the exact IM3 step and return to a different problem for the assigned
   const list = page.locator("#im3-review-list");
   const steps = list.locator("a[data-im3-step]");
   const ids = await page.evaluate(() => db.skills.map((s) => s["Skill ID"]));
+  for (const task of ["1.1-1", "2.1-2"]) {
+    const first = row(task, "axis,inputs,table,plot");
+    await review([first]);
+    assert.match(await list.innerText(), /Check the axis first.*table and graph/s);
+    assert.equal(await steps.count(), 4, "Keep optional checks for every marked part");
+    await review([row(task, "inputs,table,plot")]);
+    assert.match(await list.innerText(), /Check the table inputs first.*table and graph/s);
+    await review([row(task, "table,plot")]);
+    assert.doesNotMatch(await list.innerText(), /can affect the marks for the table and graph/);
+    await review([first,row(task,"full",2,8)]);
+    assert.doesNotMatch(await list.innerText(), /can affect the marks for the table and graph/);
+    assert.equal(await steps.count(),0);
+    assert.equal(await list.locator("[data-im3-confirm]").count(),1);
+  }
   for (const withParts of [false, true]) {
     await review(
       tasks.map((task) => row(task, withParts ? Object.keys(bank[task][1])[0] : undefined)),
@@ -7752,6 +7766,21 @@ test("compare dated IM1 steps with current IM2 errors only for the reviewed oper
   assert.equal(await matches.count(), 0);
   const future = "2026-12-16T00:00:00.000Z";
   const laterPractice = "IM1\t" + future + "\tmodule-9-lesson-4\t3\tcorrect\tnone\tnone";
+  const third = laterPractice.replace(future, "2026-12-06T00:00:00.000Z");
+  const second = laterPractice.replace(future, "2026-12-03T12:00:00.000Z").replace("\t3\t", "\t2\t");
+  await run("im1", [third, dated]);
+  await check.check();
+  assert.equal(await matches.count(), 0, "The missing second attempt could precede the IM2 error");
+  assert.match(await page.innerText("#im1-list"), /Attempt 1.*Correct after a hint.*Attempt 3.*Correct\./s);
+  await run("im1", [third, dated, second]);
+  await check.check();
+  assert.equal(await matches.count(), 1, "The second attempt completes the history");
+  await run("im1", [dated, third.replace("\t3\t", "\t1\t")]);
+  await check.check();
+  assert.equal(await matches.count(), 1, "An assignment restart does not imply a missing attempt");
+  await run("im1", [dated, second.replace("12-03", "12-05"), third.replace("\t3\t", "\t4\t")]);
+  await check.check();
+  assert.equal(await matches.count(), 1, "A gap after the IM2 error does not affect earlier evidence");
   await run("im1", [laterPractice, dated]);
   await check.check();
   assert.equal(await matches.count(), 0);
@@ -7820,7 +7849,8 @@ test("compare dated IM1 steps with current IM2 errors only for the reviewed oper
         graph.set(lesson.Lesson + kind[0], id);
         const slug = "module-" + lesson.Lesson.slice(4).replace(".", "-lesson-");
         if (course === "IM1") {
-          lines.IM1.push([course, start, slug, lines.IM1.length + 1, kind, "correct", "none", step, "-"].join("\t"));
+          const [at, ordinal, answered] = kind === "specific" ? [start, 1, step] : [next, 2, "2026-12-03T11:00:00.000Z"];
+          lines.IM1.push([course, at, slug, ordinal, kind, "correct", "none", answered, "-"].join("\t"));
         } else {
           rows.push([course, end, slug, 1, 0, kind, "none", "none"].join("\t"));
         }
