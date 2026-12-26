@@ -143,6 +143,30 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Compare tangent errors before AP graphing on 26 December
+
+Use the [student progress report](../../../outputs/hs-curriculum-review.html). A student can start AP Precalculus Topic 3.8 without an Integrated Math 3 (IM3) record. A missing record does not show a weakness.
+
+1. Check each account against the school records. Use one temporary key and the same two dates for both courses. Copy all relevant attempts. Confirm the account match.
+2. For a slope error on AP skill 919, inspect the earlier signed ratio `y/x`. IM3 Lesson 9.2 Example 3 supplies both coordinates. Lesson 9.3 Example 2 requires the student to find them. If either coordinate is wrong or the missed parts are incomplete, check the coordinates first.
+3. For an axis error, Lesson 9.2 Example 4 checks only the horizontal ray. Check the vertical ray separately. A horizontal ray has slope zero. A vertical ray has no defined slope.
+4. Use the [AP prerequisite question](../../../outputs/hs-curriculum-review.html#prerequisites-919-942). The points (−5, 8) and (0, −2) give −8/5 and an undefined slope. After help, use [Return to the target](../../../outputs/hs-curriculum-review.html#return-919) in the AP result. Ask for a sketch. Use **Independent confirmation** on another day.
+
+The comparison uses only a named error on the latest complete IM3 attempt before the AP error. A correction can remove a match. This comparison checks one step. It does not make the IM3 exercise equivalent to constructing a tangent graph. The seven exact skill matches remain separate.
+
+**Local check.** In the built IM3 app, a sign error at (−9, −40) gave 7 of 8. In the built AP app, a slope error gave 5 of 6. Both scores survived a reload. Each teacher exported one attempt. We used one temporary test key to simulate an account match between the two demo records. At widths of 390 and 1,280 pixels, the report showed one link after confirmation. The IM3 step used (−3, 4). The AP step used different coordinates. We opened the return and confirmation problems. Clearing the student removed the match. School identity and school results remain unverified.
+
+### Use different problems before skipping practice on 26 December
+
+| Check | What to ask |
+|---|---|
+| [Domain and range](../../../outputs/hs-curriculum-review.html#shared-637) | Ask for the domain and range of an equation, a table, a graph and a situation. IM3 Lesson 4.4 checks only the equation. On the first problem, the table has three inputs. The graph includes every input from −5 through 3. A program count must be a whole number. |
+| [Acute angles](../../../outputs/hs-curriculum-review.html#shared-577) | Check the three ratios for an acute angle in a right triangle. Ask separately why similar triangles give equal ratios and why complementary angles exchange sine and cosine. |
+| [Square roots](../../../outputs/hs-curriculum-review.html#prerequisites-783-676) | Check `√(63x²)` at `x = −5`. Ask why `√(x²) = |x|`. The result is `15√7`. The seven questions across the two skills use different coefficients. |
+| [Population standard deviation](../../../outputs/hs-curriculum-review.html#prerequisites-831-356) | Give the mean of 5 for the four values. Check the sum of squared deviations, 30. On the return problem, ask why the student must divide both totals by 5. Set A has less variation this time. |
+
+All three domain and range worksheets printed on one page each. The print checks hid the teacher keys. These worksheets do not change placement, credit, Common Core decisions or MAP Growth scores.
+
 ### Check the first missed step on 26 December
 
 A wrong input can cause a second error. Ask the student to check the input first. Use a different problem to see if the student needs help with the next step. Preserve the first score.
