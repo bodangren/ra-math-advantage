@@ -1069,6 +1069,43 @@ it("counts distinct problems once per missed operation and shows the same practi
   expect(rows.activity_submissions).toHaveLength(7);
 });
 
+it("shows the latest progress for a skill after a full page of other skills", async () => {
+  const { rows, seed, submit, read, history } = setup();
+  await seed();
+  await submit(859, 1, attemptAnswers(859, 1, "rate1"));
+  await submit(859, 2, attemptAnswers(859, 2));
+  const others = rows.activities!.filter(
+    (a) => a.componentKey === "precalculus-transfer" && a.props.row !== 859,
+  );
+  for (const { props } of others.slice(0, 50))
+    await submit(props.row, 1, attemptAnswers(props.row, 1));
+  const progress = (await read(859)).last.stepProgress;
+  expect(progress).toEqual([expect.objectContaining({ missedAt: 1, correct: 1 })]);
+  const first = await history(null, 50);
+  expect(first.page).toHaveLength(50);
+  const older = await history(first.continueCursor, 50);
+  expect(older.page).toMatchObject([
+    { row: 859, attempt: 2, stepProgress: progress },
+    { row: 859, attempt: 1 },
+  ]);
+  expect(older.page[1].stepProgress).toBeUndefined();
+  expect(older.isDone).toBe(true);
+});
+
+it("does not repeat progress for older attempts beyond a complete question cycle", async () => {
+  const { seed, submit, history } = setup();
+  await seed();
+  for (let i = 1; i <= 14; i++)
+    await submit(859, i, attemptAnswers(859, i, ...(i === 11 ? ["rate1"] : [])));
+  const first = await history(null, 1);
+  expect(first.page[0].stepProgress).toEqual([
+    expect.objectContaining({ missedAt: 11, correct: 1 }),
+  ]);
+  const previous = await history(first.continueCursor, 1);
+  expect(previous.page[0].attempt).toBe(13);
+  expect(previous.page[0].stepProgress).toBeUndefined();
+});
+
 it("keeps absent operations open and combines equivalent conjugate parts across question types", async () => {
   const { seed, submit } = setup();
   await seed();

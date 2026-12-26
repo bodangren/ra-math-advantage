@@ -832,10 +832,16 @@ export const getTeacherPractice = internalQuery({
               s.submissionData.activityId.endsWith(".transfer.v1")),
         )
         .map(async (s) => {
-          const newest = paginationOpts.cursor === null && !seen.has(s.activityId);
+          const firstOnPage = !seen.has(s.activityId);
           seen.add(s.activityId);
           const attempt = await verifiedTransfer(ctx, s);
           if (!attempt) return null;
+          // A skill's latest attempt can follow a full page of other skills.
+          const newest =
+            firstOnPage &&
+            attempt.attempt >= 2 &&
+            (paginationOpts.cursor === null ||
+              (await transferState(ctx, learnerId, attempt.row))?.last?._id === s._id);
           const progress = newest
             ? await transferProgress(ctx, learnerId, s.activityId, attempt.row, attempt.attempt)
             : {};
@@ -1013,29 +1019,37 @@ export const getTeacherData = internalQuery({
     asOf: v.optional(v.number()),
     view: v.optional(v.union(v.literal("review"), v.literal("classes"))),
     studentId: v.optional(v.id("profiles")),
+    reviewIds: v.optional(v.array(v.id("profiles"))),
   },
   returns: v.any(),
-  handler: async (ctx, { teacherId, view, studentId, asOf }) => {
+  handler: async (ctx, { teacherId, view, studentId, asOf, reviewIds }) => {
     const { classes, enrollments, profiles } = await roster(ctx, teacherId);
     if (studentId && !profiles.some((profile) => profile._id === studentId))
       throw new Error("Forbidden");
+    if (reviewIds && (view !== "review" || studentId || reviewIds.length > 2))
+      throw new Error("Invalid review group");
     const selected =
       view === "classes"
         ? []
-        : profiles.filter((profile) => !studentId || profile._id === studentId);
+        : profiles.filter(({ _id }) =>
+            reviewIds ? reviewIds.includes(_id) : !studentId || _id === studentId,
+          );
+    if (reviewIds && selected.length !== reviewIds.length)
+      throw new Error("Check the class roster.");
     const now = asOf ?? Date.now();
-    const assignments = studentId
-      ? []
-      : (
-          await Promise.all(
-            classes.map((c) =>
-              ctx.db
-                .query("class_lessons")
-                .withIndex("by_class_and_lesson", (q) => q.eq("classId", c._id))
-                .take(100),
-            ),
-          )
-        ).flat();
+    const assignments =
+      studentId || reviewIds?.length === 0
+        ? []
+        : (
+            await Promise.all(
+              classes.map((c) =>
+                ctx.db
+                  .query("class_lessons")
+                  .withIndex("by_class_and_lesson", (q) => q.eq("classId", c._id))
+                  .take(100),
+              ),
+            )
+          ).flat();
     const reflections = view === "review" ? await assignedReflections(ctx, assignments, now) : [];
     const students = await Promise.all(
       selected.map(async (profile) => {
@@ -1054,8 +1068,9 @@ export const getTeacherData = internalQuery({
                 .query("student_competency")
                 .withIndex("by_student", (q) => q.eq("studentId", id))
                 .take(100);
-        // Most students fit in the roster read. Page longer queues separately.
-        const pending = view === "review" ? await pendingWork(ctx, id).take(11) : [];
+        // A two-student group can include one pending reflection for each of the 58 topics.
+        const pendingLimit = reviewIds ? 58 : 10;
+        const pending = view === "review" ? await pendingWork(ctx, id).take(pendingLimit + 1) : [];
         const submissionsWithTeacherState = await Promise.all(
           submissions.map(async (submission) => {
             const introduction = await dashboardIntroduction(
@@ -1097,7 +1112,7 @@ export const getTeacherData = internalQuery({
           name: profile.displayName ?? profile.username,
           submissions: submissionsWithTeacherState,
           ...(view === "review" && {
-            pending: pending.length > 10 ? null : pending.map(pendingLink),
+            pending: pending.length > pendingLimit ? null : pending.map(pendingLink),
             checkIns: await studentCheckIns(ctx, id, enrollments, reflections, submissions, now),
           }),
           competencies,

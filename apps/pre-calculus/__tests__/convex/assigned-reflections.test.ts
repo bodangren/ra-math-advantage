@@ -37,6 +37,57 @@ function fixture() {
   return { ctx, rows, read, write };
 }
 
+it("checks roster membership before reading a bounded group of student work", async () => {
+  const { rows, ctx, write } = fixture();
+  const query = Reflect.get(getTeacherData, "_handler");
+  const review = (reviewIds: string[]) =>
+    query(ctx, { teacherId: "teacher", view: "review", asOf: now, reviewIds });
+  for (const id of ["second", "third"]) {
+    rows.profiles!.push({ ...rows.profiles![1], _id: id, username: id });
+    rows.class_enrollments!.push({ ...rows.class_enrollments![0], _id: id, studentId: id });
+  }
+  write(now);
+  const roster = await review([]);
+  expect(roster.students).toEqual([]);
+  expect(roster.enrollments).toHaveLength(3);
+  const first = await review(["student", "second"]);
+  expect(first.students).toMatchObject([
+    { id: "student", pending: [{ id: "writing" }], checkIns: [] },
+    { id: "second", pending: [], checkIns: [{ remaining: ["1.1"], inactive: true }] },
+  ]);
+  expect(first.enrollments).toEqual(roster.enrollments);
+  expect((await review(["third"])).students).toMatchObject([{ id: "third" }]);
+  await expect(review(["student", "second", "third"])).rejects.toThrow();
+  await expect(review(["student", "student"])).rejects.toThrow();
+  await expect(review(["unknown"])).rejects.toThrow();
+  rows.class_enrollments![0].status = "withdrawn";
+  await expect(review(["student"])).rejects.toThrow();
+});
+
+it("returns all 58 pending reflection links in a bounded review and pages longer histories", async () => {
+  const { rows, ctx } = fixture();
+  const review = async () =>
+    (
+      await Reflect.get(getTeacherData, "_handler")(ctx, {
+        teacherId: "teacher",
+        view: "review",
+        reviewIds: ["student"],
+        asOf: now,
+      })
+    ).students[0].pending;
+  const reflections = Array.from({ length: 58 }, (_, i) => ({
+    _id: "answer-" + i,
+    phaseId: "reflection-" + i,
+    learnerId: "student",
+    response: "答".repeat(10000),
+    createdAt: now - i,
+  }));
+  rows.lesson_responses = [...reflections];
+  expect(await review()).toEqual(reflections.map(({ _id, createdAt }) => ({ id: _id, createdAt })));
+  rows.lesson_responses.push({ ...reflections[0], _id: "another" });
+  expect(await review()).toBeNull();
+});
+
 it("distinguishes an assigned reflection from inactivity and from another phase", async () => {
   const { rows, read, write } = fixture();
   const waiting = { classId: "class", remaining: ["1.1"], inactive: true };

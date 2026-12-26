@@ -17,6 +17,7 @@ vi.mock("next/navigation", () => ({
   useRouter: () => ({ refresh: vi.fn(), replace: mocks.replace }),
 }));
 import TeacherDashboard from "@/app/teacher/dashboard/page";
+import { teacherReview } from "@/app/teacher/review";
 
 function mockTeacherQueries(candidates: unknown[]) {
   mocks.query.mockImplementation(async (reference: string) => {
@@ -56,6 +57,7 @@ it("requires a teacher session and renders the exact candidate choices", async (
   expect(mocks.query).toHaveBeenCalledWith("teacher-data", {
     teacherId: "teacher",
     view: "review",
+    reviewIds: [],
     asOf: expect.any(Number),
   });
   const form = within(
@@ -69,6 +71,63 @@ it("requires a teacher session and renders the exact candidate choices", async (
     "/teacher/gradebook",
   );
 });
+
+it("reviews each student once in bounded groups with a single cutoff", async () => {
+  const ids = Array.from({ length: 40 }, (_, i) => "s" + i);
+  const enrollments = ids.map((studentId) => ({ studentId, classId: "a", status: "active" }));
+  enrollments.push({ studentId: "s2", classId: "b", status: "active" });
+  const requests: string[][] = [];
+  const dates = new Set<number>();
+  mocks.query.mockImplementation(async (ref, args) => {
+    expect(ref).toBe("teacher-data");
+    expect(args.teacherId).toBe("teacher");
+    expect(args.reviewIds.length).toBeLessThanOrEqual(2);
+    requests.push(args.reviewIds);
+    dates.add(args.asOf);
+    return {
+      classes: [{ _id: "a" }, { _id: "b" }],
+      enrollments,
+      students: args.reviewIds.map((id: string) => ({ id, pending: [] })),
+    };
+  });
+  const review = await teacherReview("teacher");
+  expect(dates.size).toBe(1);
+  expect(requests[0]).toEqual([]);
+  expect(requests.at(-1)).toEqual([]);
+  expect(requests.flat()).toEqual(ids);
+  expect(review.students.map((student) => student.id)).toEqual(ids);
+  expect(review.enrollments).toHaveLength(41);
+});
+
+it.each(["class", "student", "withdrawal"])(
+  "withholds a partial review after a %s change",
+  async (change) => {
+    let pendingRead = false;
+    mocks.query.mockImplementation(async (ref, args) => {
+      if (ref === "pending") {
+        pendingRead = true;
+        return { page: [], isDone: true };
+      }
+      const batch = args.reviewIds?.length;
+      return {
+        classes: [{ _id: "a" }],
+        enrollments:
+          pendingRead && change === "withdrawal"
+            ? []
+            : [
+                {
+                  studentId: "s",
+                  classId: batch && change === "class" ? "b" : "a",
+                  status: "active",
+                },
+              ],
+        students: batch ? [{ id: change === "student" ? "other" : "s", pending: null }] : [],
+      };
+    });
+    await expect(teacherReview("teacher")).rejects.toThrow(/roster/i);
+    if (change === "withdrawal") expect(pendingRead).toBe(true);
+  },
+);
 
 it("renders the empty candidate state", async () => {
   mockTeacherQueries([]);
@@ -173,8 +232,8 @@ it("keeps a pending answer accessible if its submission time is unavailable", as
     ref === "candidates"
       ? []
       : {
-          classes: [],
-          enrollments: [],
+          classes: [{ _id: "m", name: "Morning" }],
+          enrollments: [{ studentId: "s", classId: "m", status: "active" }],
           students: [
             {
               id: "s",
@@ -290,7 +349,14 @@ it("shows pending work next to named check-ins and keeps the written response li
   mocks.query.mockImplementation(async (ref) =>
     ref === "candidates"
       ? []
-      : { classes: [{ _id: "m", name: "Morning" }], students: [active, absent], enrollments: [] },
+      : {
+          classes: [{ _id: "m", name: "Morning" }],
+          students: [active, absent],
+          enrollments: [
+            { studentId: "a", classId: "m", status: "active" },
+            { studentId: "b", classId: "m", status: "active" },
+          ],
+        },
   );
   render(await TeacherDashboard());
   const reviews = within(screen.getByRole("region", { name: "To review" }));
