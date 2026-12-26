@@ -50,6 +50,11 @@ describe("TriangleOrderingPractice", () => {
       .mockResolvedValueOnce(new Response("", { status: 503 }))
       .mockResolvedValueOnce(new Response(JSON.stringify(graded)));
     render(<TriangleOrderingPractice items={[item]} />);
+    expect(
+      screen.getByRole("heading", { level: 3, name: "Order angles and sides · Guided practice" }),
+    ).toBeVisible();
+    expect(screen.getByRole("img")).toHaveClass("max-w-full", "h-auto");
+    expect(screen.getByLabelText("Measure")).toHaveClass("input-field", "min-h-11");
     fireEvent.change(screen.getByLabelText("Measure"), {
       target: { value: "choice-1" },
     });
@@ -112,6 +117,13 @@ describe("TriangleOrderingPractice", () => {
         ]}
       />,
     );
+    expect(
+      screen.getByRole("heading", { level: 3, name: "Order angles and sides · Worked example" }),
+    ).toBeVisible();
+    expect(
+      screen.getByText("step").compareDocumentPosition(screen.getByText("Answer: answer")),
+    ).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(screen.getByText("Continue")).toHaveClass("btn-primary", "min-h-11");
     fireEvent.click(screen.getByText("Continue"));
     await screen.findByText("The saved response is invalid. Submit it again.");
     fireEvent.click(screen.getByText("Continue"));
@@ -362,10 +374,21 @@ describe("TriangleOrderingPractice", () => {
         ]}
       />,
     );
-    fireEvent.change(screen.getByLabelText("Missing angle"), {
-      target: { value: "66" },
-    });
-    fireEvent.click(screen.getByText("Check answer"));
+    expect(
+      screen.getByRole("heading", { level: 3, name: "Order angles and sides · On your own" }),
+    ).toBeVisible();
+    const input = screen.getByLabelText("Missing angle");
+    expect(input).toHaveClass("input-field", "min-h-11");
+    const check = screen.getByText("Check answer");
+    expect(check).toHaveClass("btn-primary", "min-h-11");
+    expect(check).toHaveAttribute("type", "submit");
+    const form = input.closest("form")!;
+    expect(form).toContainElement(check);
+    fireEvent.change(input, { target: { value: " " } });
+    fireEvent.submit(form);
+    expect(fetchMock).not.toHaveBeenCalled();
+    fireEvent.change(input, { target: { value: "66" } });
+    fireEvent.submit(form);
     fireEvent.change(await screen.findByLabelText("Order sides"), {
       target: { value: "choice-1" },
     });

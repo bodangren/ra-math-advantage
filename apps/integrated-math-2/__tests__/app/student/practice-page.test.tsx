@@ -21,7 +21,18 @@ vi.mock("@/components/student/TriangleOrderingPractice", () => ({
 import Page from "@/app/student/practice/page";
 it("loads both bounded practices", async () => {
   q.mockResolvedValue([]);
-  expect(await Page()).toBeTruthy();
+  render(await Page());
+  expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+  expect(screen.getByRole("heading", { level: 1, name: "Practice" })).toBeVisible();
+  for (const name of ["Perpendicular bisector practice", "Triangle ordering practice"]) {
+    expect(screen.getByRole("region", { name })).toContainElement(
+      screen.getByRole("heading", { level: 2, name }),
+    );
+  }
+  expect(screen.getByRole("link", { name: "Back to My lessons" })).toHaveAttribute(
+    "href",
+    "/student/dashboard",
+  );
   expect(q).toHaveBeenCalledTimes(2);
 });
 it("shows only confirmed bisector completion on reload and keeps triangle work", async () => {

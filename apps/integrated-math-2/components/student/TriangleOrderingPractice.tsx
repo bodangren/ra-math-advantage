@@ -1,6 +1,7 @@
 /* eslint-disable next/no-img-element */
 "use client";
 import { useRef, useState } from "react";
+import { PracticeHeading } from "./PracticeHeading";
 type Part = {
   id: string;
   prompt: string;
@@ -108,20 +109,22 @@ export function TriangleOrderingPractice({ items }: { items: Item[] }) {
     }
   }
   return (
-    <section>
-      <h2>{itemState.mode.replaceAll("_", " ")}</h2>
-      <img src={itemState.figure} alt={itemState.alt} />
+    <div className="card-surface p-4 sm:p-6 space-y-4 [overflow-wrap:anywhere]">
+      <PracticeHeading task="Order angles and sides" mode={itemState.mode} />
+      <img className="max-w-full h-auto" src={itemState.figure} alt={itemState.alt} />
       <p>{itemState.prompt}</p>
       {itemState.mode === "worked_example" ? (
         <>
           <strong>{itemState.authoredLabel}</strong>
-          <p>Answer: {itemState.answer}</p>
-          <ol>
+          <ol className="list-decimal pl-5 space-y-2">
             {itemState.solutionSteps?.map((step) => (
               <li key={step}>{step}</li>
             ))}
           </ol>
+          <p>Answer: {itemState.answer}</p>
           <button
+            className="btn-primary min-h-11"
+            type="button"
             disabled={busy}
             onClick={() => void submit().catch((error: Error) => setMessage(error.message))}
           >
@@ -129,10 +132,20 @@ export function TriangleOrderingPractice({ items }: { items: Item[] }) {
           </button>
         </>
       ) : (
-        <>
-          <label htmlFor={itemState.activityId}>{itemState.currentPart?.prompt}</label>
+        <form
+          className="space-y-3"
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (!answer.trim() || busy) return;
+            void submit().catch((error: Error) => setMessage(error.message));
+          }}
+        >
+          <label className="block" htmlFor={itemState.activityId}>
+            {itemState.currentPart?.prompt}
+          </label>
           {itemState.currentPart?.kind === "choice" ? (
             <select
+              className="input-field min-h-11 w-full min-w-0"
               disabled={busy || retryLocked}
               id={itemState.activityId}
               value={answer}
@@ -147,22 +160,20 @@ export function TriangleOrderingPractice({ items }: { items: Item[] }) {
             </select>
           ) : (
             <input
+              className="input-field min-h-11 w-full min-w-0"
               disabled={busy || retryLocked}
               id={itemState.activityId}
               value={answer}
               onChange={(event) => setAnswer(event.target.value)}
             />
           )}
-          <button
-            disabled={!answer || busy}
-            onClick={() => void submit().catch((error: Error) => setMessage(error.message))}
-          >
+          <button className="btn-primary min-h-11" type="submit" disabled={!answer.trim() || busy}>
             Check answer
           </button>
-        </>
+        </form>
       )}
       <p role="status">{message}</p>
-    </section>
+    </div>
   );
 }
 type TriangleBody = {

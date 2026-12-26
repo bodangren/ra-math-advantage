@@ -43,7 +43,12 @@ export default async function StudentDashboard({
   );
   return (
     <div className="max-w-4xl mx-auto px-6 py-12">
-      <h1 className="text-3xl font-display mb-6">My lessons</h1>
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-3xl font-display">My lessons</h1>
+        <Link className="btn-secondary min-h-11" href="/student/practice">
+          Practice
+        </Link>
+      </div>
       {join === "joined" && (
         <p className="mb-4" role="status">
           You are enrolled in the class.

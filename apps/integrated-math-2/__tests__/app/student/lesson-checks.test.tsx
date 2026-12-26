@@ -272,6 +272,14 @@ it("never treats missing work as completion", async () => {
   expect(screen.queryByRole("link", { name: /Next lesson/ })).toBeNull();
   expect(query).toHaveBeenCalledTimes(1);
 });
+it.each([false, true])("links to practice with assigned lessons %s", async (assigned) => {
+  query.mockResolvedValueOnce(assigned ? [first] : []);
+  render(await StudentDashboard({ searchParams: Promise.resolve({}) }));
+  expect(screen.getByRole("link", { name: "Practice" })).toHaveAttribute(
+    "href",
+    "/student/practice",
+  );
+});
 it("distinguishes the two assignments and continues the unfinished class", async () => {
   query.mockResolvedValueOnce([first, second]);
   render(await StudentDashboard({ searchParams: Promise.resolve({}) }));

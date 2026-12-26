@@ -32,12 +32,32 @@ describe("PerpendicularBisectorPilot", () => {
         ]}
       />,
     );
-    fireEvent.change(screen.getByLabelText("Your answer"), { target: { value: "3" } });
-    expect(screen.getByRole("button", { name: "Show next hint" })).toBeDisabled();
-    fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
+    expect(
+      screen.getByRole("heading", {
+        level: 3,
+        name: "Find x from equal distances · Guided practice",
+      }),
+    ).toBeVisible();
+    const input = screen.getByLabelText("Your answer");
+    expect(input).toHaveClass("input-field", "min-h-11");
+    const check = screen.getByRole("button", { name: "Check answer" });
+    expect(check).toHaveClass("btn-primary", "min-h-11");
+    expect(check).toHaveAttribute("type", "submit");
+    const hint = screen.getByRole("button", { name: "Show next hint" });
+    expect(hint).toBeDisabled();
+    expect(hint).toHaveClass("btn-secondary", "min-h-11");
+    expect(hint).toHaveAttribute("type", "button");
+    const form = input.closest("form")!;
+    expect(form).toContainElement(check);
+    fireEvent.change(input, { target: { value: " " } });
+    fireEvent.submit(form);
+    expect(fetch).not.toHaveBeenCalled();
+    fireEvent.change(input, { target: { value: "3" } });
+    fireEvent.submit(form);
     await screen.findByText("Try again.");
     fireEvent.click(screen.getByRole("button", { name: "Show next hint" }));
     expect(await screen.findByText("Hint 1")).toBeInTheDocument();
+    expect(fetch).toHaveBeenCalledTimes(1);
     expect(screen.queryByText("Check equal distances")).not.toBeInTheDocument();
     vi.unstubAllGlobals();
   });
@@ -92,7 +112,7 @@ describe("PerpendicularBisectorPilot", () => {
             mode: "worked_example",
             prompt: "Worked",
             answer: 4,
-            solutionSteps: [],
+            solutionSteps: [{ description: "Set the distances equal." }],
           },
           {
             activityId: "guided",
@@ -104,11 +124,25 @@ describe("PerpendicularBisectorPilot", () => {
         ]}
       />,
     );
+    expect(
+      screen.getByRole("heading", {
+        level: 3,
+        name: "Find x from equal distances · Worked example",
+      }),
+    ).toBeVisible();
+    expect(
+      screen
+        .getByText("Set the distances equal.")
+        .compareDocumentPosition(screen.getByText("Answer: 4")),
+    ).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     fireEvent.click(screen.getByRole("button", { name: "Continue" }));
     await screen.findByText("Guided");
     fireEvent.change(screen.getByLabelText("Your answer"), { target: { value: "4" } });
     fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
     await screen.findByText("Independent");
+    expect(
+      screen.getByRole("heading", { level: 3, name: "Find x from equal distances · On your own" }),
+    ).toBeVisible();
     fireEvent.change(screen.getByLabelText("Your answer"), { target: { value: "99" } });
     fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
     await screen.findByText("Try again.");

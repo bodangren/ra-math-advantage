@@ -1,5 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
+import { PracticeHeading } from "./PracticeHeading";
 import { useRouter } from "next/navigation";
 import { gradeQuestion } from "@/lib/practice/question";
 
@@ -32,7 +33,7 @@ function DistanceReview() {
           {["PA = AB", "PA = PB", "AB = PB"].map((pair) => (
             <button
               type="button"
-              className="btn-secondary"
+              className="btn-secondary min-h-11"
               key={pair}
               onClick={() => {
                 if (pair !== "PA = PB") {
@@ -78,9 +79,9 @@ function DistanceReview() {
           <p>{prompt}</p>
           <label className="block">
             {collect ? "Coefficient of x" : "Value of x"}
-            <input className="input-field w-full" name="step" required />
+            <input className="input-field min-h-11 w-full min-w-0" name="step" required />
           </label>
-          <button className="btn-secondary">Check this step</button>
+          <button className="btn-secondary min-h-11">Check this step</button>
         </form>
       )}
       <p role="status">{feedback}</p>
@@ -132,7 +133,7 @@ function PracticeSequence({
     ) : (
       <button
         type="button"
-        className="btn-secondary"
+        className="btn-secondary min-h-11"
         disabled={isSaving}
         onClick={() => {
           if (conflict && item) {
@@ -250,12 +251,12 @@ function PracticeSequence({
   const hints = item.hints ?? (item.hint ? [item.hint] : []);
   const visibleHints = guidedAttempted ? hints.slice(0, hintsUsed) : [];
   return (
-    <section className="card-surface p-6 space-y-4">
-      <h2>{item.mode.replaceAll("_", " ")}</h2>
+    <section className="card-surface p-4 sm:p-6 space-y-4 [overflow-wrap:anywhere]">
+      <PracticeHeading task="Find x from equal distances" mode={item.mode} />
       {onReviewComplete && (
         <button
           type="button"
-          className="btn-secondary"
+          className="btn-secondary min-h-11"
           disabled={isSaving}
           onClick={onReviewComplete}
         >
@@ -271,7 +272,7 @@ function PracticeSequence({
           {missed && <p>Reviewing the examples now counts as help on this problem.</p>}
           <button
             type="button"
-            className="btn-secondary"
+            className="btn-secondary min-h-11"
             disabled={isSaving || (independentStarted && !missed)}
             onClick={() => {
               if (missed) setReviewAssisted(true);
@@ -284,16 +285,17 @@ function PracticeSequence({
       )}
       {item.mode === "worked_example" ? (
         <>
-          <p>Answer: {item.answer}</p>
-          <ol>
+          <ol className="list-decimal pl-5 space-y-2">
             {item.solutionSteps?.map((step) => (
               <li key={step.description}>
                 {step.description} {step.expression}
               </li>
             ))}
           </ol>
+          <p>Answer: {item.answer}</p>
           <button
-            className="btn-primary"
+            type="button"
+            className="btn-primary min-h-11"
             disabled={isSaving}
             onClick={() => void submit("").catch((error) => setMessage(error.message))}
           >
@@ -301,17 +303,24 @@ function PracticeSequence({
           </button>
         </>
       ) : (
-        <>
-          <>
-            {item.mode === "guided_practice" && (
-              <ol>
-                {item.stepPrompts?.map((step) => (
-                  <li key={step}>{step}</li>
-                ))}
-              </ol>
-            )}
-          </>
-          <label htmlFor={item.activityId}>Your answer</label>
+        <form
+          className="space-y-3"
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (isSaving || conflict || !answer.trim()) return;
+            void submit(answer).catch((error) => setMessage(error.message));
+          }}
+        >
+          {item.mode === "guided_practice" && (
+            <ol className="list-decimal pl-5 space-y-2">
+              {item.stepPrompts?.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+          )}
+          <label className="block" htmlFor={item.activityId}>
+            Your answer
+          </label>
           <input
             id={item.activityId}
             disabled={isSaving}
@@ -321,11 +330,12 @@ function PracticeSequence({
                 setIndependentStarted(true);
               setAnswer(event.target.value);
             }}
-            className="input-field"
+            className="input-field min-h-11 w-full min-w-0"
           />
           {item.mode === "guided_practice" && hints.length ? (
             <button
-              className="btn-secondary"
+              className="btn-secondary min-h-11"
+              type="button"
               disabled={isSaving || !guidedAttempted || hintsUsed >= hints.length}
               onClick={() => setHintsUsed((value) => value + 1)}
             >
@@ -336,13 +346,13 @@ function PracticeSequence({
             <p key={hint}>{hint}</p>
           ))}
           <button
-            className="btn-primary"
+            className="btn-primary min-h-11"
             disabled={isSaving || conflict || !answer.trim()}
-            onClick={() => void submit(answer).catch((error) => setMessage(error.message))}
+            type="submit"
           >
             Check answer
           </button>
-        </>
+        </form>
       )}
       <p role="status">{message}</p>
       {missed && (
@@ -361,7 +371,7 @@ function PracticeSequence({
           {hintsUsed === 0 ? (
             <button
               type="button"
-              className="btn-secondary"
+              className="btn-secondary min-h-11"
               disabled={isSaving}
               onClick={() => setHintsUsed(1)}
             >
