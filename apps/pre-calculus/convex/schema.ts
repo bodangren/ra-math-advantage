@@ -10,6 +10,7 @@ export const sharedStep = v.object({
   earlierLesson: v.string(),
   responses: v.array(
     v.object({
+      earlierLesson: v.optional(v.string()),
       stage: v.union(v.literal("step"), v.literal("retry"), v.literal("returnTask")),
       prompt: v.string(),
       choice: v.string(),

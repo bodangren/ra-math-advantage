@@ -101,3 +101,22 @@ it("distinguishes a changed attempt from an unavailable service", async () => {
     expect(await response.json()).toBeNull();
   }
 });
+
+it("passes a return and a second step with retries to the server for verification", async () => {
+  const more = [
+    step,
+    retry,
+    target,
+    { prompt: "Next step", choice: "a" },
+    { prompt: "Next retry", choice: "b" },
+  ];
+  share.mockResolvedValue({ title: valid.title });
+  for (const responses of [more, more.slice(1)]) {
+    expect((await send({ ...valid, responses })).status).toBe(200);
+    expect(share).toHaveBeenLastCalledWith("share", { learnerId: "learner", ...valid, responses });
+  }
+  expect(
+    (await send({ ...valid, responses: [...more, { prompt: "Too many", choice: "c" }] })).status,
+  ).toBe(400);
+  expect(share).toHaveBeenCalledTimes(2);
+});

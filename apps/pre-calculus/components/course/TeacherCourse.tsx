@@ -316,16 +316,19 @@ export function SharedStepReview({ steps }: { steps: TransferReview["sharedSteps
     >
       <summary className="cursor-pointer py-2 font-semibold">Shared steps · {title}</summary>
       <p>{earlierLesson}</p>
-      {responses.some((r) => r.stage === "step" && !r.correct) &&
-        responses.some((r) => r.stage === "retry" && !r.correct) && (
-          <p className="mt-2 font-semibold">
-            Check this step with the student. Both earlier answers were incorrect.
-          </p>
-        )}
       <ol className="mt-2 space-y-3">
-        {responses.map(({ stage, prompt, choice, correct }) => (
-          <li key={stage}>
-            <strong>{sharedLabels[stage]}</strong>
+        {responses.map(({ stage, prompt, choice, correct, earlierLesson: source }, index) => (
+          <li key={index}>
+            <strong>{source ? "Additional step" : sharedLabels[stage]}</strong>
+            {source && <p>{source}</p>}
+            {stage === "retry" &&
+              !correct &&
+              responses[index - 1]?.stage === "step" &&
+              !responses[index - 1].correct && (
+                <p className="mt-2 font-semibold">
+                  Check this step with the student. Both earlier answers were incorrect.
+                </p>
+              )}
             <p>{prompt}</p>
             <p>
               Student answer · {choice} · {correct ? "Correct" : "Incorrect"}

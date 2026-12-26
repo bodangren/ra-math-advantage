@@ -9,7 +9,11 @@ const check = z.strictObject({
   attempt: z.int().positive(),
   submissionId: label,
   title: label,
-  responses: z.array(step).min(2).max(3),
+  responses: z
+    .array(step)
+    .min(2)
+    .max(5)
+    .refine((answers) => new Set(answers.map((a) => a.prompt)).size === answers.length),
 });
 
 export async function POST(request: Request) {

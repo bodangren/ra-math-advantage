@@ -1,4 +1,5 @@
 import type { LessonCheck } from "@math-platform/lesson-renderer/components";
+import { lessonChecks } from "../lesson-checks";
 import { exponentsRecovery } from "./exponents-recovery";
 type Recovery = Omit<LessonCheck, "entry">;
 
@@ -415,7 +416,7 @@ export function logarithmsRecovery(row: number, part: string): Recovery | undefi
   }
   if (row === 902) {
     if (part === "reflection" || part === "point" || part === "anchor") return reflect;
-    if (part === "asymptote") return exponentsRecovery(895, "right");
+    if (part === "asymptote") return lessonChecks["2.10"][0];
     if (part === "domain") return swap;
   }
   if (row === 903) {

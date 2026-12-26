@@ -1,4 +1,5 @@
 import type { LessonCheck } from "@math-platform/lesson-renderer/components";
+import { lessonChecks } from "../lesson-checks";
 type Recovery = Omit<LessonCheck, "entry">;
 
 const rate: Recovery = {
@@ -390,7 +391,7 @@ const expHalf: Recovery = {
 
 export function sequencesRecovery(row: number, part: string): Recovery | undefined {
   if (row === 891) {
-    if (part === "difference") return rate;
+    if (part === "difference") return lessonChecks["2.1"][0];
     if (part === "initialA") return arithmetic;
     if (part === "ratio") return ratio;
     if (part === "initialG") return initial;

@@ -142,7 +142,7 @@ export function semilogRecovery(row: number, part: string): Recovery | undefined
   }
   if (row === 909) {
     if (part === "first") return log;
-    if (part === "slope") return sequencesRecovery(891, "difference");
+    if (part === "slope") return sequencesRecovery(894, "slope");
     if (part === "intercept") return logsolveRecovery(907, "initial");
     if (part === "initial" || part === "base") return undo;
   }

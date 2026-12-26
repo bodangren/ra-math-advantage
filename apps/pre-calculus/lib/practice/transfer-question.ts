@@ -19,6 +19,7 @@ export type SharedStep = {
   earlierLesson: string;
   responses: {
     stage: "step" | "retry" | "returnTask";
+    earlierLesson?: string;
     prompt: string;
     choice: string;
     correct: boolean;

@@ -4323,14 +4323,22 @@ test("AP practice history separates the latest missed operations from written wo
   assert.match(await model.locator("[data-ap-written]").innerText(), /Topic 2\.5/);
   assert.equal(await list.locator('[data-practice-row="963"] a[href="#shared-963"]').count(),0);
   const operations = await page.evaluate(() => db.apOperations);
+  for (const [id, part, skill, prompt] of [
+    [891, "difference", 70, /consecutive terms/],
+    [902, "asymptote", 157, /line y = 4/],
+  ]) {
+    const operation = operations[tasks[id].parts[part]];
+    assert.equal(operation.skill, skill);
+    assert.match(operation.step.prompt, prompt);
+  }
+  assert.equal(Object.keys(operations).length, 349);
   const routes = await list.evaluate((node) => {
     let matched = 0;
     const links = node.querySelectorAll("[data-operation] [data-step-check]");
     for (const link of links) {
       const id = link.closest("[data-practice-row]").dataset.practiceRow;
       const title = link.closest("[data-operation]").dataset.operation;
-      const from = id === "891" && db.apPractice[id].parts.difference === title
-        ? 70 : db.apOperations[title].skill;
+      const from = db.apOperations[title].skill;
       const pair = checkLinks.some(([a,b]) => a === from && b === Number(id));
       if (pair) matched++;
       const expected = pair ? "#prerequisites-" + id + "-" + from : "#entry-" + from;

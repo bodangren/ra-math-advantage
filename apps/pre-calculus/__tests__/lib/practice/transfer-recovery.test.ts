@@ -84,6 +84,17 @@ it("routes all scored parts to a specific earlier step, retry and return with on
         }
         const task = check.returnTask;
         returns.add(task.prompt);
+        for (const [choice, extra] of Object.entries(task.choicePractice ?? {})) {
+          expect(task.choices).toContain(choice);
+          expect(choice).not.toBe(task.answer);
+          const full = [...tasks, extra.step, extra.retry];
+          expect(new Set(full.map((t) => t.prompt)).size).toBe(5);
+          for (const item of full) {
+            expect(item.prompt.length).toBeLessThanOrEqual(512);
+            expect(item.choices).toContain(item.answer);
+            expect(item.choices.every((value) => value.length <= 128)).toBe(true);
+          }
+        }
         const prompts = task.choiceChecks ?? {};
         const wrong = task.choices.filter((option) => option !== task.answer);
         expect(Object.keys(prompts).sort(), check.title).toEqual([...wrong].sort());
@@ -108,7 +119,7 @@ it("routes all scored parts to a specific earlier step, retry and return with on
     }
   }
   expect(count).toBe(6528);
-  expect(returns.size).toBe(347);
+  expect(returns.size).toBe(349);
 });
 it("uses separate checks for a missed conjugate, a product, and the total degree", () => {
   expect(recoveryChecks(870, ["imaginary", "constant", "degree"])).toHaveLength(3);
@@ -116,6 +127,32 @@ it("uses separate checks for a missed conjugate, a product, and the total degree
   expect(recoveryChecks(640, ["absolute-minimum", "local-minimum"])).toHaveLength(2);
   expect(recoveryChecks(760, ["lower", "upper", "signs", "solution"])).toHaveLength(3);
   expect(recoveryChecks(999, ["degree"])).toEqual([]);
+});
+
+it("checks signed consecutive changes before returning to a common difference across several steps", () => {
+  const [check] = recoveryChecks(891, ["difference"]);
+  expect(check.earlierLesson).toBe("Integrated Math 1, Lesson 4.5");
+  expect(check.step).toMatchObject({
+    prompt: expect.stringContaining("9, 4 and −1"),
+    answer: "−5",
+  });
+  expect(check.retry.answer).toBe("7");
+  expect(check.returnTask).toMatchObject({
+    prompt: expect.stringContaining("B(4) = −11 and B(7) = 1"),
+    answer: "4",
+  });
+  expect(recoveryChecks(909, ["slope"])[0].title).toBe("Find a unit rate from two table entries");
+});
+
+it("reflects a line across y = x before finding the inverse exponential graph's asymptote", () => {
+  const [check] = recoveryChecks(902, ["asymptote"]);
+  expect(check.earlierLesson).toBe("Integrated Math 1, Lesson 5.6");
+  expect(check.step.answer).toBe("(6, −1), x = 4");
+  expect(check.retry.answer).toBe("(−3, 0), x = −5");
+  expect(check.returnTask.answer).toBe("(1, 0) and (10, 1), x = 0, x > 0");
+  expect(recoveryChecks(895, ["right"])[0].title).toBe(
+    "Identify the end that approaches the horizontal asymptote",
+  );
 });
 
 it("matches the teacher report to every scored part and its actual earlier question", () => {
@@ -273,7 +310,7 @@ it("matches the teacher report to every scored part and its actual earlier quest
     [877, "left", 867],
     [877, "right", 867],
     [877, "notation", 877],
-    [891, "difference", 50],
+    [891, "difference", 70],
     [891, "initialA", 74],
     [891, "ratio", 891],
     [891, "initialG", 296],
@@ -346,7 +383,7 @@ it("matches the teacher report to every scored part and its actual earlier quest
     [902, "reflection", 157],
     [902, "point", 157],
     [902, "anchor", 157],
-    [902, "asymptote", 270],
+    [902, "asymptote", 157],
     [902, "domain", 160],
     [903, "output", 155],
     [903, "input", 155],
@@ -694,7 +731,7 @@ it("matches the teacher report to every scored part and its actual earlier quest
       }
     }
   }
-  expect(titles.size).toBe(347);
+  expect(titles.size).toBe(349);
   expect(Object.keys(report.apOperations).sort()).toEqual([...titles].sort());
 });
 

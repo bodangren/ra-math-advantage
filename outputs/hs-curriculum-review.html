@@ -1079,7 +1079,7 @@
             "reflection": "Reflect a point across the line y = x",
             "point": "Reflect a point across the line y = x",
             "anchor": "Reflect a point across the line y = x",
-            "asymptote": "Identify the end that approaches the horizontal asymptote",
+            "asymptote": "The inverse graph of an exponential function",
             "domain": "Use the original range as the inverse domain"
           }
         },
@@ -1162,7 +1162,7 @@
         "891": {
           "title": "Build two sequences from nonconsecutive terms",
           "parts": {
-            "difference": "Find a unit rate from two table entries",
+            "difference": "Find the change for one index step",
             "initialA": "Recover the constant in an arithmetic rule",
             "ratio": "Find a positive ratio across an index gap",
             "initialG": "Reverse geometric steps to index zero",
@@ -1695,6 +1695,26 @@
         }
       },
       "apOperations": {
+        "Find the change for one index step": {
+          "earlierLesson": "Integrated Math 1, Lesson 4.5",
+          "step": {
+            "prompt": "The consecutive terms of an arithmetic sequence are 9, 4 and −1. What is the common difference?",
+            "choices": ["−5", "5", "−10"],
+            "answer": "−5",
+            "explanation": "Subtract the earlier term from the next term. Both 4 − 9 and −1 − 4 give −5."
+          },
+          "skill": 70
+        },
+        "The inverse graph of an exponential function": {
+          "earlierLesson": "Integrated Math 1, Lesson 5.6",
+          "step": {
+            "prompt": "Reflect the point (−1, 6) and the line y = 4 across y = x. What are their images?",
+            "choices": ["(6, −1), x = 4", "(6, −1), y = 4", "(1, −6), x = −4"],
+            "answer": "(6, −1), x = 4",
+            "explanation": "Exchange x and y. The point becomes (6, −1). All points on y = 4 now have x = 4."
+          },
+          "skill": 157
+        },
         "Substitute a negative input in the horizontal rule": {
           "earlierLesson": "Integrated Math 1, Lesson 3.2",
           "step": {
@@ -91716,10 +91736,8 @@
                 " · " +
                 esc(step.explanation) +
                 "</p></details>";
-              // A missed arithmetic difference can involve either the signed change or the index gap.
-              const earlier = id === "891" && title === task.parts.difference ? 70 : skill;
-              const pair = checkLinks.find(([from, to]) => from === earlier && to === Number(id));
-              const href = pair ? "#prerequisites-" + id + "-" + earlier : "#entry-" + earlier;
+              const pair = checkLinks.find(([from, to]) => from === skill && to === Number(id));
+              const href = pair ? "#prerequisites-" + id + "-" + skill : "#entry-" + skill;
               check.insertAdjacentHTML(
                 "beforeend",
                 '<p><a data-step-check target="_blank" rel="noopener noreferrer" href="' +

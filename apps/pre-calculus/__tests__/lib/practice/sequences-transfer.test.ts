@@ -135,7 +135,7 @@ it("uses fresh written questions and maps every part to an earlier check, retry 
     expect(sequencesRecovery(w.row, "unknown")).toBeUndefined();
   }
   expect(prompts.size).toBe(60);
-  expect(checks.size).toBe(14);
+  expect(checks.size).toBe(15);
   expect(sequencesRecovery(895, "domain")).toBeUndefined();
   expect(sequencesTransfer(895, 1)).toBeUndefined();
 });

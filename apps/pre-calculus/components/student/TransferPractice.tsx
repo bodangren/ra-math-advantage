@@ -240,11 +240,13 @@ export function TransferPractice({
                     {step.earlierLesson} · Attempt {latest.attempt}
                   </p>
                   <ol className="list-decimal space-y-2 pl-5">
-                    {step.responses.map((item) => (
-                      <li key={item.stage}>
+                    {step.responses.map((item, index) => (
+                      <li key={index}>
                         <p>
                           {item.stage === "step"
-                            ? "First answer"
+                            ? item.earlierLesson
+                              ? "Additional step · " + item.earlierLesson
+                              : "First answer"
                             : item.stage === "retry"
                               ? "Retry"
                               : "New problem"}

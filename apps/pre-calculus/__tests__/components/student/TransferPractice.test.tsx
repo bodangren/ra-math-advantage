@@ -670,3 +670,37 @@ it("keeps help available for the latest miss on a repeated problem", () => {
   expect(screen.queryByText("Practice goal met")).toBeNull();
   expect(screen.getAllByText(check.title)).toHaveLength(1);
 });
+
+it("restores the source of an extra question after a missed return", () => {
+  render(
+    <TransferPractice
+      task={{
+        ...task,
+        attempt: 2,
+        last: {
+          ...previous,
+          sharedSteps: [
+            {
+              title: "Review",
+              earlierLesson: "Original topic",
+              responses: [
+                { stage: "step", prompt: "First", choice: "a", correct: true },
+                { stage: "returnTask", prompt: "Return", choice: "b", correct: false },
+                {
+                  stage: "step",
+                  prompt: "Second",
+                  choice: "c",
+                  correct: true,
+                  earlierLesson: "Additional topic",
+                },
+              ],
+            },
+          ],
+        },
+      }}
+    />,
+  );
+  const title = screen.getByText("Shared steps · Review");
+  fireEvent.click(title);
+  expect(title.closest("details")!.querySelectorAll("li")[2]).toHaveTextContent("Additional topic");
+});

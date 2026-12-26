@@ -871,6 +871,42 @@ it("keeps an unsuccessful retry and limits the review to an active teacher in th
   expect((await teacher()).students).toEqual([]);
 });
 
+it.each([
+  [891, "difference", "6", 893, "unitRate"],
+  [902, "asymptote", "y = 0", 895, "right"],
+] as const)(
+  "preserves shared answers when practice %i offers a more specific check",
+  async (row, part, wrong, oldRow, oldPart) => {
+    const { seed, submit, rows, read, history } = setup();
+    await seed();
+    const answers = Object.fromEntries(
+      transferTask(row, 1).parts.map((p) => [p.id, String(p.answer)]),
+    );
+    const result = await submit(row, 1, { ...answers, [part]: wrong });
+    expect(result.missed).toEqual([part]);
+    const [old] = recoveryChecks(oldRow, [oldPart]);
+    const saved = rows.activity_submissions![0];
+    saved.sharedSteps = [
+      {
+        title: old.title,
+        earlierLesson: old.earlierLesson,
+        responses: (["step", "returnTask"] as const).map((stage) => ({
+          stage,
+          prompt: old[stage].prompt,
+          choice: old[stage].answer,
+          correct: true,
+        })),
+      },
+    ];
+    const before = structuredClone(saved);
+    const { last } = await read(row);
+    expect(last).toEqual({ ...result, sharedSteps: before.sharedSteps });
+    expect((await history()).page[0].sharedSteps).toEqual(before.sharedSteps);
+    expect(recoveryChecks(row, last.missed)[0].title).not.toBe(old.title);
+    expect(saved).toEqual(before);
+  },
+);
+
 it("matches shared answers to each missed operation across the entire AP course", async () => {
   const { seed, rows, submit, read, run } = setup();
   await seed();
@@ -1130,3 +1166,78 @@ it("shows a new miss on the same step instead of dropping its progress", async (
     expect.objectContaining({ missedAt: 3, correct: 0 }),
   ]);
 });
+
+it.each([
+  [891, "difference", "3", false, false],
+  [891, "difference", "12", true, true],
+  [902, "asymptote", "(1, 0) and (10, 1), x = 0, all real x", false, true],
+  [870, "imaginary", "8", true, false],
+] as const)(
+  "checks the complete follow-up on %i for %s after the return answer %s",
+  async (row, part, choice, retryFirst, retryNext) => {
+    const { seed, submit, run, read, rows } = setup();
+    await seed();
+    const answers = Object.fromEntries(
+      transferTask(row, 1).parts.map((p) => [
+        p.id,
+        p.choices?.find((c) => c !== p.answer) ?? "9999999",
+      ]),
+    );
+    const result = await submit(row, 1, answers);
+    expect(result.missed).toContain(part);
+    const [check] = recoveryChecks(row, [part]);
+    const extra = check.returnTask.choicePractice![choice];
+    const pick = (q: typeof check.step, miss = false) => ({
+      prompt: q.prompt,
+      choice: miss ? q.choices.find((c) => c !== q.answer)! : q.answer,
+    });
+    const first = [pick(check.step, retryFirst), ...(retryFirst ? [pick(check.retry)] : [])];
+    const base = [...first, { prompt: check.returnTask.prompt, choice }];
+    const all = [...base, pick(extra.step, retryNext), ...(retryNext ? [pick(extra.retry)] : [])];
+    const share = (responses: typeof all) =>
+      run(shareTransferSteps, {
+        learnerId: "student",
+        row,
+        attempt: 1,
+        submissionId: result.submissionId,
+        title: check.title,
+        responses,
+      });
+    const before = structuredClone(rows.activity_submissions![0]);
+    for (const incomplete of [
+      base,
+      all.slice(0, -1),
+      [...base, pick(check.step)],
+      [...all, pick(extra.retry)],
+      [...first, pick(check.returnTask), pick(extra.step)],
+      [...base, { prompt: extra.step.prompt, choice: "Not a choice" }],
+    ]) {
+      expect(await share(incomplete)).toBeNull();
+      expect(rows.activity_submissions![0]).toEqual(before);
+    }
+    const saved = await share(all);
+    expect(saved.responses).toEqual(
+      all.map((r, index) => ({
+        ...r,
+        stage:
+          index === 0 || index === base.length
+            ? "step"
+            : index === first.length
+              ? "returnTask"
+              : "retry",
+        ...(index === base.length ? { earlierLesson: extra.earlierLesson } : {}),
+        correct:
+          index !== first.length &&
+          !(index === 0 && retryFirst) &&
+          !(index === base.length && retryNext),
+      })),
+    );
+    expect(await share(all)).toEqual(saved);
+    expect(rows.activity_submissions![0]).toEqual({ ...before, sharedSteps: [saved] });
+    expect((await read(row)).last.sharedSteps).toEqual([saved]);
+    const teacher = await run(getTeacherData, { teacherId: "teacher" });
+    expect(teacher.students[0].submissions[0].transferReview.sharedSteps).toEqual([saved]);
+    expect(rows.learning_evidence).toEqual([]);
+    expect(rows.srs_cards).toEqual([]);
+  },
+);

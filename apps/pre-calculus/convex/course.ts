@@ -1452,18 +1452,36 @@ export const shareTransferSteps = internalMutation({
     if (!verified || verified.row !== row) return null;
     const check = recoveryChecks(row, verified.missed).find((c) => c.title === title);
     if (!check) return null;
-    const stages =
-      responses[0]?.choice === check.step.answer
-        ? (["step", "returnTask"] as const)
-        : (["step", "retry", "returnTask"] as const);
-    if (responses.length !== stages.length) return null;
     const step: SharedStep = { title, earlierLesson: check.earlierLesson, responses: [] };
-    for (const [index, stage] of stages.entries()) {
-      const question = check[stage];
-      const { prompt, choice } = responses[index];
-      if (prompt !== question.prompt || !question.choices.includes(choice)) return null;
-      step.responses.push({ stage, prompt, choice, correct: choice === question.answer });
+    const record = (
+      stage: SharedStep["responses"][number]["stage"],
+      question: typeof check.step,
+      earlierLesson?: string,
+    ) => {
+      const input = responses[step.responses.length];
+      if (input?.prompt !== question.prompt || !question.choices.includes(input.choice))
+        return null;
+      const answer = {
+        stage,
+        prompt: question.prompt,
+        choice: input.choice,
+        correct: input.choice === question.answer,
+        ...(earlierLesson && { earlierLesson }),
+      };
+      step.responses.push(answer);
+      return answer;
+    };
+    const first = record("step", check.step);
+    if (!first || (!first.correct && !record("retry", check.retry))) return null;
+    const target = record("returnTask", check.returnTask);
+    if (!target) return null;
+    // A wrong return can select a different earlier operation in LessonCheckPanel.
+    const extra = check.returnTask.choicePractice?.[target.choice];
+    if (!target.correct && extra && extra.step.prompt !== check.step.prompt) {
+      const next = record("step", extra.step, extra.earlierLesson);
+      if (!next || (!next.correct && !record("retry", extra.retry))) return null;
     }
+    if (responses.length !== step.responses.length) return null;
     const saved = last.sharedSteps ?? [];
     const existing = saved.find((s) => s.title === title);
     if (existing) return sameActivityJson(existing, step) ? existing : null;

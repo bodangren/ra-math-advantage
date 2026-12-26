@@ -728,3 +728,34 @@ it("shows the original cycle on a numeric scale in the teacher review", () => {
   expect(graph).not.toHaveTextContent("π");
   expect(graph.querySelectorAll("circle")).toHaveLength(5);
 });
+
+it("distinguishes the second skill from the first after the return problem", () => {
+  const first = cart(1, 10, ["speed"]);
+  first.transferReview!.sharedSteps = [
+    {
+      title: "Check the method",
+      earlierLesson: "Original topic",
+      responses: [
+        { stage: "step", prompt: "First", choice: "1", correct: false },
+        { stage: "retry", prompt: "Retry first", choice: "2", correct: true },
+        { stage: "returnTask", prompt: "Return", choice: "3", correct: false },
+        {
+          stage: "step",
+          prompt: "Second",
+          choice: "4",
+          correct: false,
+          earlierLesson: "Additional topic",
+        },
+        { stage: "retry", prompt: "Retry second", choice: "5", correct: false },
+      ],
+    },
+  ];
+  show([first], []);
+  const panel = screen.getByText("Shared steps · Check the method").closest("details")!;
+  fireEvent.click(panel.querySelector("summary")!);
+  const items = within(panel).getAllByRole("listitem");
+  expect(items).toHaveLength(5);
+  expect(items[3]).toHaveTextContent("Additional topic");
+  expect(items[4]).toHaveTextContent("Both earlier answers were incorrect.");
+  expect(items[1]).not.toHaveTextContent("Both earlier answers were incorrect.");
+});
