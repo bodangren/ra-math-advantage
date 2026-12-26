@@ -176,7 +176,7 @@ describe("startDailySessionHandler", () => {
   });
 
   it("resumes existing active session when one exists for today", async () => {
-    const now = Date.now();
+    const now = Date.UTC(2026, 11, 26, 12);
     const existingSession = {
       _id: "session-existing" as Id<"srs_sessions">,
       studentId: "student-1" as Id<"profiles">,
@@ -209,7 +209,7 @@ describe("startDailySessionHandler", () => {
   });
 
   it("applies explicit completedAt=undefined filter when looking for active session", async () => {
-    const now = Date.now();
+    const now = Date.UTC(2026, 11, 26, 12);
     const existingSession = {
       _id: "session-existing" as Id<"srs_sessions">,
       studentId: "student-1" as Id<"profiles">,
@@ -230,7 +230,7 @@ describe("startDailySessionHandler", () => {
   });
 
   it("enforces daily session limit - cannot start second session on same day", async () => {
-    const now = Date.now();
+    const now = Date.UTC(2026, 11, 26, 12);
     const existingSession = {
       _id: "session-first" as Id<"srs_sessions">,
       studentId: "student-1" as Id<"profiles">,
@@ -265,7 +265,7 @@ describe("startDailySessionHandler", () => {
 
 describe("getActiveSessionHandler", () => {
   it("returns current day active session and queue", async () => {
-    const now = Date.now();
+    const now = Date.UTC(2026, 11, 26, 12);
     const existingSession = {
       _id: "session-active" as Id<"srs_sessions">,
       studentId: "student-1" as Id<"profiles">,
@@ -309,7 +309,7 @@ describe("getActiveSessionHandler", () => {
   });
 
   it("applies explicit completedAt=undefined filter when looking for active session", async () => {
-    const now = Date.now();
+    const now = Date.UTC(2026, 11, 26, 12);
     const existingSession = {
       _id: "session-active" as Id<"srs_sessions">,
       studentId: "student-1" as Id<"profiles">,
@@ -329,13 +329,12 @@ describe("getActiveSessionHandler", () => {
     expect(srsSessionsFilterMock).toHaveBeenCalled();
   });
 
-  it("returns null when active session is from a different day", async () => {
-    const now = Date.now();
-    const yesterday = new Date(now - 86400000); // 24 hours ago
+  it("returns null just after UTC midnight for a session from the previous day", async () => {
+    const now = Date.UTC(2026, 11, 26, 0, 5);
     const existingSession = {
       _id: "session-yesterday" as Id<"srs_sessions">,
       studentId: "student-1" as Id<"profiles">,
-      startedAt: yesterday.getTime(),
+      startedAt: Date.UTC(2026, 11, 25, 23, 55),
       plannedCards: 3,
       completedCards: 0,
       config: { newCardsPerDay: 5, maxReviewsPerDay: 20, prioritizeOverdue: true },
