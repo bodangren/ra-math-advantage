@@ -140,19 +140,19 @@ export function LessonRenderer({
   // A phase switch remounts the quiz. The original request still belongs to this lesson.
   const quizSubmission = useLesson16Submission();
   const submissionKeys = useRef(new Map<string, string>());
-  const [pendingGraphs, setPendingGraphs] = useState<SubmitActivityInput[]>([]);
-  const hasPendingGraph = pendingGraphs.length > 0;
+  const [pendingPractice, setPendingPractice] = useState<SubmitActivityInput[]>([]);
+  const hasPendingPractice = pendingPractice.length > 0;
   // The student can start a correction or change phases while completion is in flight.
   const canAdvanceFrom = useRef<string | undefined>(undefined);
   useLayoutEffect(() => {
-    canAdvanceFrom.current = hasPendingGraph ? undefined : activePhase?.phaseId;
-  }, [activePhase?.phaseId, hasPendingGraph]);
+    canAdvanceFrom.current = hasPendingPractice ? undefined : activePhase?.phaseId;
+  }, [activePhase?.phaseId, hasPendingPractice]);
   useEffect(() => {
-    if (!hasPendingGraph) return;
+    if (!hasPendingPractice) return;
     const warn = (event: BeforeUnloadEvent) => event.preventDefault();
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
-  }, [hasPendingGraph]);
+  }, [hasPendingPractice]);
   const autoSubmissionPayloads = useRef(new Map<string, PracticeSubmissionEnvelope>());
   const autoSubmissionInFlight = useRef(new Set<string>());
   const [autoSubmissionErrorActivityId, setAutoSubmissionErrorActivityId] = useState<string | null>(
@@ -427,20 +427,20 @@ export function LessonRenderer({
 
   const openPhase = useCallback(
     (number: number, focusWork = false) => {
-      if (number !== activePhaseNumber && hasPendingGraph) {
+      if (number !== activePhaseNumber && hasPendingPractice) {
         if (
           !window.confirm(
-            "Your graph may not be saved. Leave this phase and lose any unsaved answers?",
+            "Your answers may not be saved. Leave this phase and lose any unsaved answers?",
           )
         )
           return;
-        setPendingGraphs([]);
+        setPendingPractice([]);
       }
       if (focusWork) focusAfterAdvance.current = number;
       setShowLessonComplete(false);
       setActivePhaseNumber(number);
     },
-    [activePhaseNumber, hasPendingGraph],
+    [activePhaseNumber, hasPendingPractice],
   );
 
   const markActivityComplete = useCallback((activityId: string) => {
@@ -606,19 +606,18 @@ export function LessonRenderer({
           idempotencyKey,
         };
       }
-      const graph =
-        section?.content.componentKey === "lesson-1-1-practice" &&
-        Array.isArray(input.answers.plot);
+      const lessonPractice = section?.content.componentKey === "lesson-1-1-practice";
       const lessonUser = section?.content.activityProps?.lessonUser;
-      if (graph && typeof lessonUser === "string") input.lessonUser = lessonUser;
+      if (lessonPractice && typeof lessonUser === "string") input.lessonUser = lessonUser;
       // ActivityRenderer measures time on every submit. Retry the original request unchanged.
       const pending =
-        graph && pendingGraphs.find((request) => request.idempotencyKey === idempotencyKey);
-      if (graph && !pending) setPendingGraphs((requests) => [...requests, input]);
+        lessonPractice &&
+        pendingPractice.find((request) => request.idempotencyKey === idempotencyKey);
+      if (lessonPractice && !pending) setPendingPractice((requests) => [...requests, input]);
       const request = pending || input;
       const result = await submitActivity(request);
-      if (graph && (result.success || result.error === LESSON_PRACTICE_CHANGED)) {
-        setPendingGraphs((requests) => requests.filter((item) => item !== request));
+      if (lessonPractice && (result.success || result.error === LESSON_PRACTICE_CHANGED)) {
+        setPendingPractice((requests) => requests.filter((item) => item !== request));
       }
       if (!result.success) throw new Error(result.error);
 
@@ -632,7 +631,7 @@ export function LessonRenderer({
     [
       activePhase,
       markActivityComplete,
-      pendingGraphs,
+      pendingPractice,
       mode,
       quadraticFormulaAttempt,
       saveQuadraticFormula,
@@ -956,7 +955,7 @@ export function LessonRenderer({
                     ? "completed"
                     : "not_started"
               }
-              disabled={activePhase.status === "locked" || hasPendingGraph}
+              disabled={activePhase.status === "locked" || hasPendingPractice}
               activityIncomplete={isPhaseGated}
               onStatusChange={handlePhaseStatusChange}
             />

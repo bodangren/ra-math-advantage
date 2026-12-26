@@ -70,10 +70,7 @@ export default async function StudentLessonPage({ params }: PageProps) {
     exampleNumber: p.exampleNumber,
     sections: p.sections.map((section) => {
       if (section.sectionType !== "activity") return section;
-      if (
-        section.content.componentKey === "lesson-1-1-practice" &&
-        section.content.activityProps?.plot === true
-      ) {
+      if (section.content.componentKey === "lesson-1-1-practice") {
         section = {
           ...section,
           content: {

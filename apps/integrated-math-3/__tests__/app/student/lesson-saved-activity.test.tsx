@@ -376,9 +376,11 @@ it.each([
       ],
     });
     const page = await StudentLessonPage({ params: Promise.resolve({ lessonSlug }) });
-    expect(page.props.phases[0].sections[0].content.activityProps).toEqual(
-      practiceOnly ? { fields, practiceOnly: true } : { fields },
-    );
+    expect(page.props.phases[0].sections[0].content.activityProps).toEqual({
+      fields,
+      lessonUser: "profiles:learner",
+      ...(practiceOnly && { practiceOnly: true }),
+    });
     const receipt = (score: number) => ({
       score,
       maxScore: 1,
@@ -393,6 +395,7 @@ it.each([
       .mocked(submitActivity)
       .mockReset()
       .mockResolvedValueOnce({ success: true, submissionId: "first", receipt: receipt(0) })
+      .mockResolvedValueOnce({ success: false, error: "offline" })
       .mockResolvedValueOnce({ success: true, submissionId: "second", receipt: receipt(1) });
     const checkScore = async (score: number) => {
       const panel = await screen.findByText(`Score ${score} of 1`);
@@ -411,12 +414,24 @@ it.each([
         if (score) fireEvent.click(screen.getByRole("button", { name: "Correct my answers" }));
         fireEvent.change(screen.getByLabelText("Sum"), { target: { value: String(score) } });
         fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+        if (score) {
+          const retry = await screen.findByRole("button", { name: "Retry submission" });
+          expect(screen.getByLabelText("Sum")).toHaveValue("1");
+          expect(screen.getByRole("button", { name: "Mark Complete" })).toBeDisabled();
+          expect(window.dispatchEvent(new Event("beforeunload", { cancelable: true }))).toBe(false);
+          fireEvent.click(retry);
+        }
         await checkScore(score);
+        expect(window.dispatchEvent(new Event("beforeunload", { cancelable: true }))).toBe(true);
       }
       first.unmount();
       render(page);
       await checkScore(1);
-      expect(save).toHaveBeenCalledTimes(2);
+      expect(save).toHaveBeenCalledTimes(3);
+      expect(save.mock.calls[1][0].lessonUser).toBe("profiles:learner");
+      expect(save.mock.calls[2][0]).toEqual(save.mock.calls[1][0]);
+      for (const [, options] of read.mock.calls)
+        expect(new Headers(options?.headers).get("x-lesson-user")).toBe("profiles:learner");
     } finally {
       read.mockRestore();
     }
