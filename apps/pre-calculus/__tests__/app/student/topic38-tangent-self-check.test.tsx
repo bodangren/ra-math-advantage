@@ -1,6 +1,9 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import LessonPage from "@/app/student/lessons/[topic]/page";
+import TransferPage from "@/app/student/lessons/[topic]/checks/[row]/page";
+import { circleTransfer } from "@/lib/practice/circle-transfer";
+import type { TransferResult } from "@/lib/practice/transfer-question";
 
 const mocks = vi.hoisted(() => ({
   auth: vi.fn(),
@@ -13,7 +16,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock("next/navigation", () => ({ notFound: mocks.notFound }));
 vi.mock("@/lib/auth/server", () => ({ requireStudentSessionClaims: mocks.auth }));
 vi.mock("@/lib/convex/server", () => ({
-  internal: { course: { getLesson: "getLesson" } },
+  internal: { course: { getLesson: "getLesson", getTransferPractice: "getTransferPractice" } },
   fetchInternalQuery: mocks.query,
 }));
 vi.mock("@/components/course/LessonResponse", () => ({
@@ -217,6 +220,142 @@ it("opens the scored check in Topic 3.8 only with a matching question", async ()
   await expect(open("1.4")).rejects.toThrow("Lesson not found");
   mocks.query.mockResolvedValue(null);
   await expect(open("3.8")).rejects.toThrow("Lesson not found");
+});
+
+describe("optional tangent practice between Topics 3.8 and 3.2", () => {
+  const earlier = "/student/lessons/3.2/checks/942?from=919";
+  const target = "/student/lessons/3.8/checks/919#skill-check";
+  const practice = { name: /Practice tangent in Topic 3.2/ };
+  const back = { name: /Return to the tangent graph in Topic 3.8/ };
+  const miss = (part: string): TransferResult => ({
+    attempt: 1,
+    score: 5,
+    maxScore: 6,
+    missed: [part],
+    feedback: "Check this step.",
+  });
+  const task = (row: number, last: TransferResult | null = null) => ({
+    row,
+    topic: row === 919 ? "3.8" : "3.2",
+    title: "Tangent",
+    nodeId: "skill-" + row,
+    attempt: (last?.attempt ?? 0) + 1,
+    last,
+    parts: [],
+    prompt: "Use the terminal rays.",
+  });
+  async function open(row: number, from?: string | string[]) {
+    return render(
+      await TransferPage({
+        params: Promise.resolve({ topic: row === 919 ? "3.8" : "3.2", row: String(row) }),
+        searchParams: Promise.resolve({ from }),
+      }),
+    );
+  }
+  beforeEach(() => {
+    mocks.auth.mockResolvedValue({ sub: "profiles:direct-entry" });
+    mocks.query.mockReset();
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it.each(["slope", "axes"])(
+    "offers Topic 3.2 after a saved %s miss and on reload",
+    async (part) => {
+      mocks.query.mockResolvedValueOnce(task(919)).mockResolvedValueOnce(task(942));
+      const { unmount } = await open(919);
+      expect(screen.queryByRole("link", practice)).toBeNull();
+      const post = vi.fn().mockResolvedValue(Response.json(miss(part)));
+      vi.stubGlobal("fetch", post);
+      fireEvent.click(screen.getByRole("button", { name: "Check my work" }));
+      expect(await screen.findByRole("link", practice)).toHaveAttribute("href", earlier);
+      expect(screen.getByRole("link", { name: "Try another question" })).toHaveAttribute(
+        "href",
+        "/student/lessons/3.8/checks/919",
+      );
+      expect(post).toHaveBeenCalledTimes(1);
+      unmount();
+      mocks.query.mockResolvedValueOnce(task(919, miss(part))).mockResolvedValueOnce(task(942));
+      await open(919);
+      expect(screen.getByRole("link", practice)).toHaveAttribute("href", earlier);
+      expect(screen.getByRole("button", { name: "Check my work" })).toBeEnabled();
+    },
+  );
+
+  it("offers only an available earlier check for an unresolved tangent step", async () => {
+    for (const correct of [2, 3]) {
+      const last = {
+        attempt: 2,
+        score: 6,
+        maxScore: 6,
+        missed: [],
+        feedback: "Correct.",
+        stepProgress: [
+          { title: "Slope", earlierLesson: "Topic 3.2", partId: "slope", missedAt: 1, correct },
+        ],
+      };
+      mocks.query.mockResolvedValueOnce(task(919, last)).mockResolvedValueOnce(task(942));
+      const { unmount } = await open(919);
+      expect(screen.queryAllByRole("link", practice)).toHaveLength(correct === 2 ? 1 : 0);
+      unmount();
+    }
+    mocks.query.mockResolvedValueOnce(task(919, miss("left"))).mockResolvedValueOnce(task(942));
+    const { unmount } = await open(919);
+    expect(screen.queryByRole("link", practice)).toBeNull();
+    unmount();
+    mocks.query
+      .mockResolvedValueOnce(task(919, miss("slope")))
+      .mockRejectedValueOnce(Error("offline"));
+    await open(919);
+    expect(screen.queryByRole("link", practice)).toBeNull();
+    expect(screen.getByRole("button", { name: "Check my work" })).toBeEnabled();
+  });
+
+  it.each([1, 2])("keeps the return and distinguishes the ray on attempt %i", async (attempt) => {
+    mocks.query
+      .mockResolvedValueOnce({ ...task(942), attempt })
+      .mockResolvedValueOnce(task(919, miss("axes")));
+    const { unmount } = await open(942, "919");
+    expect(mocks.query).toHaveBeenLastCalledWith("getTransferPractice", {
+      row: 919,
+      learnerId: "profiles:direct-entry",
+    });
+    expect(screen.getByRole("link", back)).toHaveAttribute("href", target);
+    const saved = { attempt, score: 4, maxScore: 4, missed: [], feedback: "Correct." };
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json(saved)));
+    fireEvent.click(screen.getByRole("button", { name: "Check my work" }));
+    const vertical = circleTransfer(942, attempt - 1)!.prompt.includes("B = (0,");
+    const guidance = vertical ? /vertical ray.*horizontal ray/i : /horizontal ray.*vertical ray/i;
+    expect(await screen.findByText(guidance)).toBeVisible();
+    expect(screen.getByRole("link", back)).toHaveAttribute("href", target);
+    expect(screen.getByRole("link", { name: "Try another question" })).toHaveAttribute(
+      "href",
+      earlier,
+    );
+    unmount();
+    mocks.query
+      .mockResolvedValueOnce(task(942, saved))
+      .mockResolvedValueOnce(task(919, miss("axes")));
+    await open(942, "919");
+    expect(screen.getByText(guidance)).toBeVisible();
+    expect(screen.getByRole("link", back)).toHaveAttribute("href", target);
+  });
+
+  it("keeps direct entry and ignores unrelated, stale and invalid sources", async () => {
+    for (const from of [undefined, "918", ["919", "919"], "https://example.org"]) {
+      mocks.query.mockReset().mockResolvedValueOnce(task(942));
+      const { unmount } = await open(942, from);
+      expect(mocks.query).toHaveBeenCalledTimes(1);
+      expect(screen.queryByRole("link", back)).toBeNull();
+      expect(screen.getByRole("button", { name: "Check my work" })).toBeEnabled();
+      unmount();
+    }
+    for (const source of [null, task(919), task(919, miss("limit")), task(942, miss("slope"))]) {
+      mocks.query.mockReset().mockResolvedValueOnce(task(942)).mockResolvedValueOnce(source);
+      const { unmount } = await open(942, "919");
+      expect(screen.queryByRole("link", back)).toBeNull();
+      unmount();
+    }
+  });
 });
 
 it("opens the two-digit shared graph skill and rejects noncanonical row numbers", async () => {

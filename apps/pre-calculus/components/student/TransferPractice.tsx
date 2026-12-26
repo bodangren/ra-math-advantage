@@ -1,9 +1,11 @@
 "use client";
 
 import { SemiLogGraph, WaveGraph } from "@math-platform/app-shell/components";
+import Link from "next/link";
 import { SegmentGraph } from "../course/SegmentGraph";
 import { LessonCheckPanel } from "@math-platform/lesson-renderer/components";
 import { dashboardChecks } from "@/lib/practice/dashboard-checks";
+import { needsTangentPractice } from "@/lib/practice/tangent-recovery";
 import { recoveryChecks } from "@/lib/practice/transfer-recovery";
 import { numericAnswer } from "@math-platform/practice-core";
 import { type ReactNode, useState, useEffect, useRef, type FormEvent } from "react";
@@ -114,10 +116,12 @@ function Options({ id, choices, selected }: { id: string; choices: string[]; sel
 
 export function TransferPractice({
   task,
+  tangentLink,
   children,
   previousGraph,
 }: {
   task: TransferTask;
+  tangentLink?: "practice" | "return";
   children?: ReactNode;
   previousGraph?: ReactNode;
 }) {
@@ -316,6 +320,22 @@ export function TransferPractice({
               })}
             </section>
           )}
+          {tangentLink === "practice" && needsTangentPractice(latest) && (
+            <Link
+              prefetch={false}
+              className="flex min-h-11 items-center underline"
+              href="/student/lessons/3.2/checks/942?from=919"
+            >
+              Practice tangent in Topic 3.2 (optional)
+            </Link>
+          )}
+          {tangentLink === "return" && (
+            <p>
+              {latest.attempt % 2
+                ? "This question used a vertical ray. Try the next question to check a horizontal ray."
+                : "This question used a horizontal ray. Try the next question to check a vertical ray."}
+            </p>
+          )}
           {target?.[4] && (
             <nav aria-label="Independent practice links" className="flex flex-col items-start">
               {hasExercise && (
@@ -339,12 +359,21 @@ export function TransferPractice({
             <a
               id="skill-check"
               className="inline-block underline"
-              href={`/student/lessons/${task.topic}/checks/${task.row}`}
+              href={`/student/lessons/${task.topic}/checks/${task.row}${tangentLink === "return" ? "?from=919" : ""}`}
             >
               Try another question
             </a>
           )}
         </section>
+      )}
+      {tangentLink === "return" && (
+        <Link
+          prefetch={false}
+          className="inline-flex min-h-11 items-center underline"
+          href="/student/lessons/3.8/checks/919#skill-check"
+        >
+          Return to the tangent graph in Topic 3.8
+        </Link>
       )}
       {!result && (
         <>
