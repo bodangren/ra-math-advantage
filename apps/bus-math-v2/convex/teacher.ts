@@ -867,11 +867,22 @@ export const getTeacherLessonMonitoringData = internalQuery({
           phaseNumber: phase.phaseNumber,
           title: phase.title ?? null,
           estimatedMinutes: phase.estimatedMinutes ?? null,
-          sections: sections.map((section) => ({
-            id: section._id,
-            sectionType: section.sectionType,
-            content: section.content,
-          })),
+          sections: await Promise.all(
+            sections.map(async (section) => {
+              const link = {
+                id: section._id,
+                sectionType: section.sectionType,
+                content: section.content,
+              };
+              if (
+                section.sectionType !== "activity" ||
+                typeof section.content.activityId !== "string"
+              )
+                return link;
+              const activity = await ctx.db.get(section.content.activityId as Id<"activities">);
+              return { ...link, activityTitle: activity?.displayName ?? null };
+            }),
+          ),
         };
       }),
     );

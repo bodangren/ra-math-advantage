@@ -1,5 +1,6 @@
 "use client";
 
+import { MarkdownRenderer } from "./MarkdownRenderer";
 import { cn } from "@/lib/utils";
 import { AlertCircle, Info, Lightbulb, AlertTriangle } from "lucide-react";
 
@@ -65,9 +66,12 @@ export function Callout({ variant, content, className }: CalloutProps) {
     >
       <div className="flex gap-3">
         <Icon className={cn("h-5 w-5 flex-shrink-0 mt-0.5", config.iconColor)} />
-        <div className="flex-1">
+        <div className="min-w-0 flex-1">
           <h4 className="font-semibold mb-1">{config.title}</h4>
-          <p className="text-sm whitespace-pre-wrap">{content}</p>
+          <MarkdownRenderer
+            content={content}
+            className="text-sm [&_p]:my-0 [&_p]:whitespace-pre-wrap"
+          />
         </div>
       </div>
     </div>

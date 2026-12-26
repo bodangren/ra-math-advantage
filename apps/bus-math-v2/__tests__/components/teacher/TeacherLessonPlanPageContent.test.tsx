@@ -53,7 +53,7 @@ describe("TeacherLessonPlanPageContent", () => {
   it("renders full breadcrumb chain for lesson report", () => {
     render(<TeacherLessonPlanPageContent {...mockViewModel} unitNumber={1} />);
 
-    // Verify breadcrumb chain
+    expect(screen.queryByRole("main")).toBeNull();
     expect(screen.getByRole("navigation", { name: "Breadcrumb" })).toBeInTheDocument();
     expect(screen.getByText("Teacher Dashboard")).toBeInTheDocument();
     expect(screen.getByText("Course Gradebook")).toBeInTheDocument();
@@ -61,18 +61,15 @@ describe("TeacherLessonPlanPageContent", () => {
     expect(screen.getByText("Lesson 1")).toBeInTheDocument();
   });
 
-  it("renders lesson title and description", () => {
+  it("shows one descriptive heading, an empty message and no dead navigation", () => {
     render(<TeacherLessonPlanPageContent {...mockViewModel} unitNumber={1} />);
-
-    const headings = screen.getAllByRole("heading", { level: 1 });
-    const mainTitle = headings.find((h) => h.textContent === "Test Lesson");
-    expect(mainTitle).toBeInTheDocument();
-    expect(screen.getByText(/Use this to direct students back into/)).toBeInTheDocument();
-  });
-
-  it("shows empty state card when lesson has no phases", () => {
-    render(<TeacherLessonPlanPageContent {...mockViewModel} unitNumber={1} />);
-
-    expect(screen.getByText("Published lesson content is not available yet")).toBeInTheDocument();
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "Unit 1, Lesson 1: Test Lesson",
+    );
+    expect(screen.getByText("This lesson has no content to show.")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Previous lesson" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Next lesson" })).toBeDisabled();
+    expect(screen.queryByText(/Use this to direct|curriculum publishing/)).toBeNull();
   });
 });

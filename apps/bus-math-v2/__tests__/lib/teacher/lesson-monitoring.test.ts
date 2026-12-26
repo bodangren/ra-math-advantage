@@ -115,4 +115,33 @@ describe("buildTeacherLessonMonitoringViewModel", () => {
     expect(viewModel.phases).toEqual([]);
     expect(viewModel.nextLessonHref).toBe("/teacher/units/2/lessons/lesson-3");
   });
+  it("keeps titles beside the correct activity and omits empty text", () => {
+    const view = buildTeacherLessonMonitoringViewModel({
+      ...input,
+      phases: [
+        {
+          ...input.phases[0],
+          sections: [
+            {
+              id: "a",
+              sectionType: "activity",
+              content: { activityId: "one", required: true },
+              activityTitle: "Sales journal",
+            },
+            { id: "b", sectionType: "markdown", content: {} },
+            {
+              id: "c",
+              sectionType: "activity",
+              content: { activityId: "two" },
+              activityTitle: null,
+            },
+          ],
+        },
+      ],
+    });
+    expect(view.phases[0].contentBlocks).toMatchObject([
+      { type: "activity", activityTitle: "Sales journal", required: true },
+      { type: "activity", activityTitle: null },
+    ]);
+  });
 });

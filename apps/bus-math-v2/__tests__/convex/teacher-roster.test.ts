@@ -154,6 +154,36 @@ function classroom() {
 }
 
 describe("Business Math teacher access", () => {
+  it("loads only the activity title for each published teacher lesson link", async () => {
+    const { ctx, tables } = classroom();
+    tables.activities[0].props = { correctAnswer: "Private solution" };
+    tables.phase_sections.push({
+      _id: "later",
+      phaseVersionId: "phase",
+      sectionType: "activity",
+      content: { activityId: "removed" },
+    });
+    const plan = (userId: string) =>
+      teacher.getTeacherLessonMonitoringData._handler(ctx, {
+        userId,
+        unitNumber: 1,
+        lessonId: "lesson",
+      });
+    expect(await plan("learner")).toEqual({ status: "unauthorized" });
+    const result = await plan("first");
+    expect(result).toMatchObject({
+      phases: [
+        {
+          sections: [
+            { activityTitle: "Check", content: { activityId: "check" } },
+            { activityTitle: null },
+          ],
+        },
+      ],
+    });
+    expect(JSON.stringify(result)).not.toContain("Private solution");
+  });
+
   it("passes only the published numeric passing score to both gradebooks", async () => {
     const { ctx, tables } = classroom();
     const load = async () =>

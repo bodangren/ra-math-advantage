@@ -1,3 +1,8 @@
+import {
+  buildTeacherLessonMonitoringViewModel,
+  type TeacherLessonMonitoringQueryData,
+} from "@/lib/teacher/lesson-monitoring";
+import { toPublishedContentBlock } from "@/lib/curriculum/published-lesson-presentation";
 import { describe, expect, it, vi } from "vitest";
 import { buildPracticeSubmissionEnvelope } from "@/lib/practice/contract";
 import { calculateScore } from "@/lib/assessments/scoring";
@@ -507,6 +512,64 @@ describe("Business Math class provisioning", () => {
       api.assignWorkbookRoster._handler(ctx, { teacherUsername: "teacher", studentUsernames });
     return { assign, ctx, tables, api };
   }
+  it("matches every teacher plan and activity link to the current student lesson", async () => {
+    const { ctx, tables } = await rosterFixture();
+    await (
+      await loadSeedHandler()
+    )(ctx, {});
+    type Query<T> = { _handler: (ctx: MutationCtx, args: unknown) => Promise<T> };
+    const { getTeacherLessonMonitoringData } = await vi.importActual<{
+      getTeacherLessonMonitoringData: Query<TeacherLessonMonitoringQueryData>;
+    }>("@/convex/teacher");
+    const { getLessonWithContent } = await vi.importActual<{
+      getLessonWithContent: Query<{
+        lesson: { title: string };
+        phases: {
+          _id: string;
+          estimatedMinutes: number;
+          sections: { _id: string; sectionType: string; content: unknown }[];
+        }[];
+      }>;
+    }>("@/convex/api");
+    tables.phase_sections.reverse();
+    tables.phase_versions.reverse();
+    tables.lesson_versions.push({
+      ...tables.lesson_versions[0],
+      _id: "newer",
+      status: "draft",
+      version: 1000,
+      title: "Unpublished",
+    });
+    let phases = 0,
+      activities = 0;
+    expect(tables.lessons).toHaveLength(89);
+    for (const lesson of tables.lessons) {
+      const student = await getLessonWithContent._handler(ctx, { slug: lesson.slug });
+      const teacher = buildTeacherLessonMonitoringViewModel(
+        await getTeacherLessonMonitoringData._handler(ctx, {
+          userId: "teacher",
+          lessonId: lesson._id,
+          unitNumber: lesson.unitNumber,
+        }),
+      );
+      expect(teacher.lesson.title).toEqual(student.lesson.title);
+      expect(teacher.phases.map((p) => p.id)).toEqual(student.phases.map((p) => p._id));
+      for (const [i, phase] of student.phases.entries()) {
+        phases++;
+        expect(teacher.phases[i].estimatedMinutes).toBe(phase.estimatedMinutes);
+        const expected = phase.sections.map((section, index) => {
+          const block = toPublishedContentBlock(section, index + 1);
+          if (block.type !== "activity") return block;
+          activities++;
+          const linked = tables.activities.find((a) => a._id === block.activityId);
+          expect(linked?.displayName).toBeTruthy();
+          return { ...block, activityTitle: linked?.displayName };
+        });
+        expect(teacher.phases[i].contentBlocks).toEqual(expected);
+      }
+    }
+    expect({ phases, activities }).toEqual({ phases: 460, activities: 215 });
+  });
   it("lets only an admin assign students from the same organization", async () => {
     const { assign, ctx, tables } = await rosterFixture();
     await expect(assign(["other"])).rejects.toThrow("Invalid student");

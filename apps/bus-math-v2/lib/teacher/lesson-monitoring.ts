@@ -9,6 +9,7 @@ export interface TeacherLessonMonitoringSection {
   id: string;
   sectionType: string;
   content: unknown;
+  activityTitle?: string | null;
 }
 
 export interface TeacherLessonMonitoringPhase {
@@ -75,7 +76,7 @@ export interface TeacherPublishedPhase {
   lessonId: string;
   phaseNumber: number;
   title: string;
-  contentBlocks: ContentBlock[];
+  contentBlocks: (ContentBlock & { activityTitle?: string | null })[];
   estimatedMinutes: number | null;
   metadata: PhaseMetadata;
   createdAt: Date;
@@ -139,8 +140,18 @@ export function buildTeacherLessonMonitoringViewModel(
         lessonId: input.lesson.id,
         phaseNumber: phase.phaseNumber,
         title: phase.title?.trim() || fallbackPublishedPhaseTitle(phase.phaseNumber),
-        contentBlocks: phase.sections.map((section, index) =>
-          toPublishedContentBlock(section, index + 1),
+        contentBlocks: phase.sections.flatMap<TeacherPublishedPhase["contentBlocks"][number]>(
+          (section, index) => {
+            const block = toPublishedContentBlock(section, index + 1);
+            if (block.type === "activity")
+              return [{ ...block, activityTitle: section.activityTitle }];
+            if (
+              block.type === "markdown" &&
+              (!block.content.trim() || block.content === "Content coming soon.")
+            )
+              return [];
+            return [block];
+          },
         ),
         estimatedMinutes: phase.estimatedMinutes,
         metadata: publishedPhaseMetadata(phase.phaseNumber),

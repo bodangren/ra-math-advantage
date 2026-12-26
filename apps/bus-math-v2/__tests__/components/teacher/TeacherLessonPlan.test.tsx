@@ -66,7 +66,7 @@ describe("TeacherLessonPlan", () => {
           type: "callout",
           variant: "why-this-matters",
           content:
-            "Understanding the accounting equation is foundational to all business operations.",
+            "Understanding the **accounting equation** is foundational to all business operations.",
         },
       ],
       estimatedMinutes: 10,
@@ -80,220 +80,111 @@ describe("TeacherLessonPlan", () => {
     },
   ];
 
-  it("renders lesson title and number", () => {
-    render(<TeacherLessonPlan lesson={mockLesson} lessonNumber={1} />);
-
-    expect(screen.getByText("Unit 1 - Lesson 1")).toBeInTheDocument();
-    expect(screen.getByText("Introduction to Accounting Equation")).toBeInTheDocument();
+  it("uses one heading and the published phase estimates", () => {
+    render(<TeacherLessonPlan lesson={mockLesson} phases={mockPhases} lessonNumber={1} />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "Unit 1, Lesson 1: Introduction to Accounting Equation",
+    );
+    expect(screen.getByText("18 minutes")).toBeVisible();
+    expect(screen.getByText("8 min")).toBeVisible();
+    expect(screen.getByText("10 min")).toBeVisible();
+    expect(screen.getByText(/Identify the key components/)).toBeVisible();
+    expect(screen.getByText(/Students will learn the fundamental/)).toBeVisible();
+    expect(screen.getByText(/Students watch an introduction video/)).toBeVisible();
+    expect(screen.getByText("Why This Matters")).toBeVisible();
+    expect(screen.getByText("accounting equation").tagName).toBe("STRONG");
+    expect(screen.getByText("Accounting equation")).toBeVisible();
+    expect(
+      screen.queryByText(
+        /Teaching Strategies|Teaching Tips|Differentiation Strategies|Required Materials|Timing Guidance/,
+      ),
+    ).toBeNull();
   });
 
-  it("uses the capstone label for unit 9 lessons", () => {
+  it("omits invented duration and default concepts and labels the capstone", () => {
     render(
       <TeacherLessonPlan
         lesson={{
           ...mockLesson,
           unitNumber: 9,
-          title: "Capstone: Investor-Ready Plan",
+          metadata: { ...mockLesson.metadata!, tags: ["curriculum"] },
+          learningObjectives: null,
         }}
         lessonNumber={1}
       />,
     );
-
-    expect(screen.getByText("Capstone - Lesson 1")).toBeInTheDocument();
-    expect(screen.queryByText("Unit 9 - Lesson 1")).not.toBeInTheDocument();
-  });
-
-  it("renders lesson duration", () => {
-    render(<TeacherLessonPlan lesson={mockLesson} lessonNumber={1} />);
-
-    expect(screen.getByText("45 minutes")).toBeInTheDocument();
-  });
-
-  it("renders learning objectives", () => {
-    render(<TeacherLessonPlan lesson={mockLesson} lessonNumber={1} />);
-
-    expect(screen.getByText("Learning Objectives")).toBeInTheDocument();
-    expect(screen.getByText(/Identify the key components/)).toBeInTheDocument();
-    expect(screen.getByText(/Explain why accurate financial records/)).toBeInTheDocument();
-  });
-
-  it("renders key concepts from tags", () => {
-    render(<TeacherLessonPlan lesson={mockLesson} lessonNumber={1} />);
-
-    expect(screen.getByText("Key Concepts")).toBeInTheDocument();
-    expect(screen.getByText("accounting-equation")).toBeInTheDocument();
-    expect(screen.getByText("fundamentals")).toBeInTheDocument();
-  });
-
-  it("renders teaching strategies", () => {
-    render(<TeacherLessonPlan lesson={mockLesson} lessonNumber={1} />);
-
-    expect(screen.getByText("Teaching Strategies")).toBeInTheDocument();
-    expect(screen.getByText("Interactive instruction")).toBeInTheDocument();
-    expect(screen.getByText("Guided practice")).toBeInTheDocument();
-  });
-
-  it("renders lesson rationale from description", () => {
-    render(<TeacherLessonPlan lesson={mockLesson} lessonNumber={1} />);
-
-    expect(screen.getByText("Lesson Rationale")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Capstone");
     expect(
-      screen.getByText(/Students will learn the fundamental accounting equation/),
-    ).toBeInTheDocument();
+      screen.queryByText(/Unit 9|minutes|Key concepts|Learning objectives|curriculum/i),
+    ).toBeNull();
   });
 
-  it("renders lesson phases when provided", () => {
-    render(<TeacherLessonPlan lesson={mockLesson} phases={mockPhases} lessonNumber={1} />);
-
-    expect(screen.getByText("Lesson Phases")).toBeInTheDocument();
-    expect(screen.getByText("Phase 1: Hook")).toBeInTheDocument();
-    expect(screen.getByText("Phase 2: Introduction")).toBeInTheDocument();
-  });
-
-  it("renders phase content blocks", () => {
-    render(<TeacherLessonPlan lesson={mockLesson} phases={mockPhases} lessonNumber={1} />);
-
-    expect(screen.getByText(/Students watch an introduction video/)).toBeInTheDocument();
-    expect(screen.getByText(/Brief overview of the accounting equation/)).toBeInTheDocument();
-  });
-
-  it("renders callout blocks with correct styling", () => {
-    render(<TeacherLessonPlan lesson={mockLesson} phases={mockPhases} lessonNumber={1} />);
-
-    expect(screen.getByText("Why This Matters")).toBeInTheDocument();
+  it("renders the published materials and opens a phase preview without embedding an editable activity", () => {
+    const phase: TeacherPublishedPhase = {
+      ...mockPhases[1],
+      contentBlocks: [
+        { id: "m", type: "markdown", content: "## Debit accounts\n\nCheck **cash**." },
+        {
+          id: "v",
+          type: "video",
+          props: { videoUrl: "https://example.com/lesson", duration: 100 },
+        },
+        {
+          id: "i",
+          type: "image",
+          props: {
+            imageUrl: "https://example.com/example.png",
+            alt: "Balance sheet",
+            caption: "Example ledger",
+          },
+        },
+        {
+          id: "a",
+          type: "activity",
+          activityId: "private-id",
+          required: true,
+          activityTitle: "Post cash entries",
+        },
+        { id: "b", type: "activity", activityId: "missing", required: false, activityTitle: null },
+      ],
+    };
+    const { container } = render(
+      <TeacherLessonPlan lesson={mockLesson} phases={[phase]} lessonNumber={1} />,
+    );
+    expect(screen.getByRole("heading", { name: "Debit accounts" })).toBeVisible();
+    expect(screen.getByText("cash").tagName).toBe("STRONG");
+    expect(screen.getByRole("button", { name: /Load Video/i })).toBeVisible();
+    expect(screen.getByRole("img", { name: "Balance sheet" })).toBeVisible();
+    expect(screen.getByText("Example ledger")).toBeVisible();
+    expect(screen.getByText("Post cash entries")).toBeVisible();
     expect(
-      screen.getByText(/Understanding the accounting equation is foundational/),
-    ).toBeInTheDocument();
+      screen.getByRole("link", { name: /Preview as student.*Post cash entries/i }),
+    ).toHaveAttribute("href", "/student/lesson/intro-to-accounting-equation?phase=2");
+    expect(screen.getByText("This activity is unavailable.")).toBeVisible();
+    expect(container.textContent).not.toMatch(/private-id|Content coming soon|##|\*\*/);
+    expect(container.querySelector("input,a[download]")).toBeNull();
   });
 
-  it("displays phase estimated minutes", () => {
-    render(<TeacherLessonPlan lesson={mockLesson} phases={mockPhases} lessonNumber={1} />);
-
-    expect(screen.getByText("8 min")).toBeInTheDocument();
-    expect(screen.getByText("10 min")).toBeInTheDocument();
-  });
-
-  it("renders differentiation strategies", () => {
-    render(<TeacherLessonPlan lesson={mockLesson} lessonNumber={1} />);
-
-    expect(screen.getByText("Differentiation Strategies")).toBeInTheDocument();
-    expect(screen.getByText("ELL Support")).toBeInTheDocument();
-    expect(screen.getByText("Special Needs")).toBeInTheDocument();
-    expect(screen.getByText("Gifted Extension")).toBeInTheDocument();
-  });
-
-  it("renders required materials section", () => {
-    render(<TeacherLessonPlan lesson={mockLesson} lessonNumber={1} />);
-
-    expect(screen.getByText("Required Materials")).toBeInTheDocument();
-    expect(screen.getByText("Technology")).toBeInTheDocument();
-    expect(screen.getByText("Physical Materials")).toBeInTheDocument();
-  });
-
-  it("calls onNavigate when navigation buttons clicked", async () => {
-    const mockNavigate = vi.fn();
+  it("uses real lesson destinations for the controls", async () => {
     const user = userEvent.setup();
-
-    render(<TeacherLessonPlan lesson={mockLesson} lessonNumber={1} onNavigate={mockNavigate} />);
-
-    const prevButton = screen.getByTitle("Previous lesson");
-    const nextButton = screen.getByTitle("Next lesson");
-
-    await user.click(prevButton);
-    expect(mockNavigate).toHaveBeenCalledWith("prev");
-
-    await user.click(nextButton);
-    expect(mockNavigate).toHaveBeenCalledWith("next");
-  });
-
-  it("calls onLessonChange when lesson selector changed", async () => {
-    const mockLessonChange = vi.fn();
-    const user = userEvent.setup();
-
-    const availableLessons = [
-      { number: 1, title: "Introduction" },
-      { number: 2, title: "Core Concepts" },
-      { number: 3, title: "Practice" },
-    ];
-
+    const onNavigate = vi.fn();
+    const onLessonChange = vi.fn();
     render(
       <TeacherLessonPlan
         lesson={mockLesson}
         lessonNumber={1}
-        availableLessons={availableLessons}
-        onLessonChange={mockLessonChange}
+        onNavigate={onNavigate}
+        onLessonChange={onLessonChange}
+        availableLessons={[
+          { number: 1, title: "First" },
+          { number: 3, title: "Next" },
+        ]}
       />,
     );
-
-    const selector = screen.getByLabelText("Jump to:");
-    await user.selectOptions(selector, "2");
-
-    expect(mockLessonChange).toHaveBeenCalledWith(2);
-  });
-
-  it("renders teacher guidance for phases", () => {
-    render(<TeacherLessonPlan lesson={mockLesson} phases={mockPhases} lessonNumber={1} />);
-
-    // Multiple phases mean multiple guidance sections
-    const teachingTips = screen.getAllByText("Teaching Tips");
-    expect(teachingTips.length).toBeGreaterThan(0);
-
-    const timingGuidance = screen.getAllByText("Timing Guidance");
-    expect(timingGuidance.length).toBeGreaterThan(0);
-
-    const keyMaterials = screen.getAllByText("Key Materials");
-    expect(keyMaterials.length).toBeGreaterThan(0);
-  });
-
-  it("handles lesson without phases gracefully", () => {
-    render(<TeacherLessonPlan lesson={mockLesson} lessonNumber={1} />);
-
-    // Should render overview but not phases section
-    expect(screen.getByText("Lesson Overview")).toBeInTheDocument();
-    expect(screen.queryByText("Lesson Phases")).not.toBeInTheDocument();
-  });
-
-  it("handles lesson without learning objectives", () => {
-    const lessonWithoutObjectives: Lesson = {
-      ...mockLesson,
-      learningObjectives: null,
-    };
-
-    render(<TeacherLessonPlan lesson={lessonWithoutObjectives} lessonNumber={1} />);
-
-    // Should still render but without objectives section
-    expect(screen.getByText("Lesson Overview")).toBeInTheDocument();
-    expect(screen.queryByText("Learning Objectives")).not.toBeInTheDocument();
-  });
-
-  it("uses default duration when not specified in metadata", () => {
-    const lessonWithoutDuration: Lesson = {
-      ...mockLesson,
-      metadata: null,
-    };
-
-    render(<TeacherLessonPlan lesson={lessonWithoutDuration} lessonNumber={1} />);
-
-    expect(screen.getByText("45 minutes")).toBeInTheDocument();
-  });
-
-  it("renders all six phase numbers with correct icons", () => {
-    const allPhases: TeacherPublishedPhase[] = [1, 2, 3, 4, 5, 6].map((num) => ({
-      id: `phase-${num}`,
-      lessonId: mockLesson.id,
-      phaseNumber: num,
-      title: `Phase ${num}`,
-      contentBlocks: [{ id: `${num}`, type: "markdown" as const, content: `Phase ${num} content` }],
-      estimatedMinutes: 10,
-      metadata: { phaseType: "intro" as const },
-      createdAt: new Date("2025-01-01"),
-      updatedAt: new Date("2025-01-01"),
-    }));
-
-    render(<TeacherLessonPlan lesson={mockLesson} phases={allPhases} lessonNumber={1} />);
-
-    // Verify all phases render
-    expect(screen.getByText("Phase 1: Phase 1")).toBeInTheDocument();
-    expect(screen.getByText("Phase 6: Phase 6")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Previous lesson" })).toBeDisabled();
+    await user.click(screen.getByRole("button", { name: "Next lesson" }));
+    expect(onNavigate).toHaveBeenCalledWith("next");
+    await user.selectOptions(screen.getByRole("combobox", { name: "Go to lesson" }), "3");
+    expect(onLessonChange).toHaveBeenCalledWith(3);
   });
 });

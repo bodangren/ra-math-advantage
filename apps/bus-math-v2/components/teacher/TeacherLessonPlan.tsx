@@ -1,58 +1,26 @@
 "use client";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import Link from "next/link";
+import { ChevronLeft, ChevronRight, Clock } from "lucide-react";
+import { PhaseRenderer } from "@/components/lesson/PhaseRenderer";
 import { Button } from "@/components/ui/button";
-import {
-  Target,
-  CheckCircle,
-  BookOpen,
-  Clock,
-  Users,
-  Settings,
-  Lightbulb,
-  FileText,
-  ChevronLeft,
-  ChevronRight,
-  PlayCircle,
-  PenTool,
-  UserCheck,
-  Flag,
-  Info,
-  ChevronDown,
-  Download,
-} from "lucide-react";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import type {
   TeacherPublishedLesson,
   TeacherPublishedPhase,
 } from "@/lib/teacher/lesson-monitoring";
+import { studentLessonPhasePath } from "@/lib/student/navigation";
 import { formatCurriculumSegmentLabel } from "@/lib/curriculum/segment-labels";
-import { lessonHasWorkbooks } from "@/lib/curriculum/workbooks.client";
 
 interface TeacherLessonPlanProps {
   lesson: TeacherPublishedLesson;
   phases?: TeacherPublishedPhase[];
   lessonNumber: number;
-  gradeLevel?: string;
-  course?: string;
   onNavigate?: (direction: "prev" | "next") => void;
   onLessonChange?: (lessonNumber: number) => void;
   availableLessons?: Array<{ number: number; title: string }>;
 }
 
-/**
- * Renders a detailed lesson plan for teachers, including learning objectives,
- * phase-by-phase guidance, workbook materials, and differentiation strategies.
- *
- * @param props - Component props.
- * @param props.lesson - The published lesson data.
- * @param props.phases - Array of published lesson phases.
- * @param props.lessonNumber - The lesson number within the unit.
- * @param props.onNavigate - Callback for navigating to previous/next lesson.
- * @param props.onLessonChange - Callback when selecting a different lesson.
- * @param props.availableLessons - Array of available lessons for the selector.
- * @returns A structured lesson plan page.
- */
 export function TeacherLessonPlan({
   lesson,
   phases = [],
@@ -61,544 +29,141 @@ export function TeacherLessonPlan({
   onLessonChange,
   availableLessons = [],
 }: TeacherLessonPlanProps) {
-  const durationMinutes = lesson.metadata?.duration || 45;
-  const learningObjectives = lesson.learningObjectives || [];
-
-  // Default pedagogical approaches based on lesson content
-  const pedagogicalApproach = [
-    "Interactive instruction",
-    "Guided practice",
-    "Collaborative learning",
-    "Formative assessment",
-  ];
-
-  /**
-   * Returns a Lucide icon component for the given phase number.
-   *
-   * @param phaseNumber - The phase number (1-6).
-   * @returns A JSX icon element.
-   */
-  const getPhaseIcon = (phaseNumber: number) => {
-    switch (phaseNumber) {
-      case 1:
-        return <PlayCircle className="h-5 w-5" />;
-      case 2:
-        return <BookOpen className="h-5 w-5" />;
-      case 3:
-        return <Users className="h-5 w-5" />;
-      case 4:
-        return <PenTool className="h-5 w-5" />;
-      case 5:
-        return <UserCheck className="h-5 w-5" />;
-      case 6:
-        return <Flag className="h-5 w-5" />;
-      default:
-        return <Info className="h-5 w-5" />;
-    }
-  };
-
-  /**
-   * Returns a Tailwind border/background class for the given phase number.
-   *
-   * @param phaseNumber - The phase number (1-6).
-   * @returns A Tailwind class string for phase coloring.
-   */
-  const getPhaseColor = (phaseNumber: number) => {
-    switch (phaseNumber) {
-      case 1:
-        return "border-red-200 bg-red-50 dark:bg-red-950/10";
-      case 2:
-        return "border-blue-200 bg-blue-50 dark:bg-blue-950/10";
-      case 3:
-        return "border-green-200 bg-green-50 dark:bg-green-950/10";
-      case 4:
-        return "border-purple-200 bg-purple-50 dark:bg-purple-950/10";
-      case 5:
-        return "border-amber-200 bg-amber-50 dark:bg-amber-950/10";
-      case 6:
-        return "border-slate-200 bg-slate-50 dark:bg-slate-950/10";
-      default:
-        return "border-gray-200 bg-gray-50 dark:bg-gray-950/10";
-    }
-  };
-
-  /**
-   * Returns an estimated timing string for the given phase number.
-   *
-   * @param phaseNumber - The phase number (1-6).
-   * @returns A time range string (e.g. "5-8 min").
-   */
-  const getPhaseTiming = (phaseNumber: number) => {
-    switch (phaseNumber) {
-      case 1:
-        return "5-8 min";
-      case 2:
-        return "8-12 min";
-      case 3:
-        return "15-20 min";
-      case 4:
-        return "10-15 min";
-      case 5:
-        return "3-5 min";
-      case 6:
-        return "2-3 min";
-      default:
-        return "5-10 min";
-    }
-  };
-
-  /**
-   * Returns the human-readable name for the given phase number.
-   *
-   * @param phaseNumber - The phase number (1-6).
-   * @returns The phase name string.
-   */
-  const getPhaseName = (phaseNumber: number) => {
-    switch (phaseNumber) {
-      case 1:
-        return "Hook";
-      case 2:
-        return "Introduction";
-      case 3:
-        return "Guided Practice";
-      case 4:
-        return "Independent Practice";
-      case 5:
-        return "Assessment";
-      case 6:
-        return "Closing";
-      default:
-        return `Phase ${phaseNumber}`;
-    }
-  };
-
+  const current = availableLessons.findIndex((item) => item.number === lessonNumber);
+  const minutes =
+    phases.length && phases.every((phase) => phase.estimatedMinutes != null)
+      ? phases.reduce((sum, phase) => sum + (phase.estimatedMinutes ?? 0), 0)
+      : null;
+  const concepts = lesson.metadata?.tags
+    ?.filter((tag) => tag.trim() && tag.trim().toLowerCase() !== "curriculum")
+    .map((tag) => tag.replace(/[-_]+/g, " ").replace(/^./, (first) => first.toUpperCase()));
+  const segment = formatCurriculumSegmentLabel(lesson.unitNumber);
   return (
-    <div className="space-y-8">
-      {/* Header Navigation */}
-      <div className="flex items-center justify-between bg-white dark:bg-gray-900 p-4 rounded-lg border shadow-sm">
-        <div className="flex items-center gap-6">
-          <div>
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
-              {formatCurriculumSegmentLabel(lesson.unitNumber)} - Lesson {lessonNumber}
-            </h1>
-            <p className="text-sm text-gray-600 dark:text-gray-400">{lesson.title}</p>
-          </div>
-
-          {availableLessons.length > 0 && onLessonChange && (
-            <div className="flex items-center gap-2">
-              <label
-                htmlFor="lesson-selector"
-                className="text-sm font-medium text-gray-700 dark:text-gray-300"
+    <div className="min-w-0 space-y-6 [overflow-wrap:anywhere]">
+      <div className="space-y-4">
+        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+          {segment}, Lesson {lessonNumber}: {lesson.title}
+        </h1>
+        <div className="flex flex-col gap-3 md:flex-row md:items-end">
+          {availableLessons.length > 1 && onLessonChange && (
+            <label className="grid min-w-0 flex-1 gap-1 text-sm font-medium">
+              Go to lesson
+              <select
+                value={lessonNumber}
+                onChange={(event) => onLessonChange(Number(event.target.value))}
+                className="min-h-11 w-full min-w-0 truncate rounded-md border bg-background px-3 focus-visible:ring-2 focus-visible:ring-ring"
               >
-                Jump to:
-              </label>
-              <div className="relative">
-                <select
-                  id="lesson-selector"
-                  value={lessonNumber}
-                  onChange={(e) => onLessonChange(parseInt(e.target.value))}
-                  className="appearance-none bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-md px-3 py-2 pr-8 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary min-w-[280px]"
+                {availableLessons.map((item) => (
+                  <option key={item.number} value={item.number}>
+                    Lesson {item.number}: {item.title}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          <div className="flex items-center justify-between gap-3">
+            {minutes != null && (
+              <span className="flex items-center gap-2 text-sm">
+                <Clock className="size-4" aria-hidden="true" />
+                {minutes} minutes
+              </span>
+            )}
+            {onNavigate && (
+              <div className="flex gap-2">
+                <Button
+                  variant="outline"
+                  className="size-11"
+                  aria-label="Previous lesson"
+                  disabled={current <= 0}
+                  onClick={() => onNavigate("prev")}
                 >
-                  {availableLessons.map((lessonOption) => (
-                    <option key={lessonOption.number} value={lessonOption.number}>
-                      Lesson {lessonOption.number}: {lessonOption.title}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown className="absolute right-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-500 pointer-events-none" />
+                  <ChevronLeft aria-hidden="true" />
+                </Button>
+                <Button
+                  variant="outline"
+                  className="size-11"
+                  aria-label="Next lesson"
+                  disabled={current < 0 || current >= availableLessons.length - 1}
+                  onClick={() => onNavigate("next")}
+                >
+                  <ChevronRight aria-hidden="true" />
+                </Button>
               </div>
-            </div>
-          )}
-        </div>
-
-        <div className="flex items-center gap-4">
-          <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
-            <Clock className="h-4 w-4" />
-            <span>{durationMinutes} minutes</span>
+            )}
           </div>
-
-          {/* Quick Previous/Next for adjacent lessons */}
-          {onNavigate && (
-            <div className="flex items-center gap-1">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => onNavigate("prev")}
-                className="p-2"
-                title="Previous lesson"
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => onNavigate("next")}
-                className="p-2"
-                title="Next lesson"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </Button>
-            </div>
-          )}
         </div>
       </div>
-
-      {/* Lesson Overview */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Target className="h-6 w-6 text-primary" />
-            Lesson Overview
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          {/* Learning Objectives */}
-          {learningObjectives.length > 0 && (
-            <div>
-              <h3 className="text-lg font-semibold mb-3">Learning Objectives</h3>
-              <div className="bg-blue-50 dark:bg-blue-950/10 p-4 rounded-lg">
-                <p className="text-sm text-blue-800 dark:text-blue-200 mb-2 font-medium">
-                  Students will be able to:
-                </p>
-                <ul className="space-y-2">
-                  {learningObjectives.map((objective, index) => (
-                    <li
-                      key={index}
-                      className="flex items-start gap-2 text-blue-700 dark:text-blue-300"
-                    >
-                      <CheckCircle className="h-4 w-4 mt-0.5 flex-shrink-0" />
-                      <span className="text-sm">{objective}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          )}
-
-          {/* Key Concepts */}
-          {lesson.metadata?.tags && lesson.metadata.tags.length > 0 && (
-            <div>
-              <h3 className="text-lg font-semibold mb-3">Key Concepts</h3>
-              <div className="grid grid-cols-2 gap-2">
-                {lesson.metadata.tags.map((tag, index) => (
-                  <Badge key={index} variant="secondary" className="text-xs p-2 justify-start">
-                    {tag}
-                  </Badge>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Pedagogical Approach */}
-          <div>
-            <h3 className="text-lg font-semibold mb-3">Teaching Strategies</h3>
-            <div className="flex flex-wrap gap-2">
-              {pedagogicalApproach.map((approach, index) => (
-                <Badge key={index} variant="outline" className="text-xs">
-                  {approach}
-                </Badge>
-              ))}
-            </div>
-          </div>
-
-          {/* Rationale */}
-          {lesson.description && (
-            <div>
-              <h3 className="text-lg font-semibold mb-3">Lesson Rationale</h3>
-              <p className="text-gray-700 dark:text-gray-300 bg-gray-50 dark:bg-gray-800 p-4 rounded-lg italic">
-                {lesson.description}
-              </p>
-            </div>
-          )}
-        </CardContent>
-      </Card>
-
-      {/* Archived workbook examples */}
-      {lessonHasWorkbooks(lesson.unitNumber, lessonNumber) && (
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <FileText className="h-6 w-6 text-primary" />
-              Archived workbook examples
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="grid md:grid-cols-2 gap-6">
-              <div>
-                <h4 className="font-semibold mb-3">Student Materials</h4>
-                <Button asChild variant="outline" className="w-full justify-start">
-                  <a
-                    href={`/api/workbooks/${String(lesson.unitNumber).padStart(2, "0")}/${String(lessonNumber).padStart(2, "0")}/student`}
-                    download
-                  >
-                    <Download className="h-4 w-4 mr-2" />
-                    Download Student Workbook (.xlsx)
-                  </a>
-                </Button>
-              </div>
-              <div>
-                <h4 className="font-semibold mb-3">Teacher Materials</h4>
-                <Button asChild variant="outline" className="w-full justify-start">
-                  <a
-                    href={`/api/workbooks/${String(lesson.unitNumber).padStart(2, "0")}/${String(lessonNumber).padStart(2, "0")}/teacher`}
-                    download
-                  >
-                    <Download className="h-4 w-4 mr-2" />
-                    Download Teacher Workbook (.xlsx)
-                  </a>
-                </Button>
-              </div>
-            </div>
-            <p className="text-sm text-muted-foreground">
-              Use these examples for reference. Students work in the app. Review each submission
-              with its assigned criteria in the gradebook.
-            </p>
-          </CardContent>
-        </Card>
+      {!phases.length && <p>This lesson has no content to show.</p>}
+      {lesson.description && <p>{lesson.description}</p>}
+      {Boolean(lesson.learningObjectives?.length) && (
+        <section>
+          <h2 className="text-lg font-semibold">Learning objectives</h2>
+          <ul className="mt-2 list-disc space-y-1 pl-5">
+            {lesson.learningObjectives?.map((objective) => (
+              <li key={objective}>{objective}</li>
+            ))}
+          </ul>
+        </section>
       )}
-
-      {/* Lesson Phases */}
-      {phases.length > 0 && (
-        <div className="space-y-6">
-          <h2 className="text-2xl font-bold flex items-center gap-2">
-            <BookOpen className="h-6 w-6 text-primary" />
-            Lesson Phases
-          </h2>
-
-          {phases.map((phase) => (
-            <Card key={phase.id} className={`${getPhaseColor(phase.phaseNumber)} border-l-4`}>
-              <CardHeader>
-                <CardTitle className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    {getPhaseIcon(phase.phaseNumber)}
-                    <span>
-                      Phase {phase.phaseNumber}: {phase.title || getPhaseName(phase.phaseNumber)}
-                    </span>
-                  </div>
-                  <Badge variant="secondary">
-                    {phase.estimatedMinutes
-                      ? `${phase.estimatedMinutes} min`
-                      : getPhaseTiming(phase.phaseNumber)}
-                  </Badge>
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                {/* Phase content blocks */}
-                {phase.contentBlocks.map((block, blockIndex) => (
-                  <div key={blockIndex} className="mb-4">
-                    {block.type === "markdown" && (
-                      <p className="text-gray-700 dark:text-gray-300">{block.content}</p>
-                    )}
-                    {block.type === "callout" && (
-                      <div className="bg-amber-50 dark:bg-amber-950/10 border border-amber-200 dark:border-amber-800 p-3 rounded-lg">
-                        <div className="flex items-center gap-2 mb-2">
-                          <Settings className="h-4 w-4 text-amber-600" />
-                          <span className="text-sm font-medium text-amber-800 dark:text-amber-200">
-                            {block.variant === "why-this-matters"
-                              ? "Why This Matters"
-                              : block.variant === "tip"
-                                ? "Teaching Tip"
-                                : block.variant === "warning"
-                                  ? "Important"
-                                  : "Example"}
-                          </span>
-                        </div>
-                        <p className="text-sm text-amber-700 dark:text-amber-300">
-                          {block.content}
-                        </p>
-                      </div>
-                    )}
-                  </div>
-                ))}
-
-                {/* Phase-specific guidance */}
-                <div className="mt-4 space-y-3">
-                  <TeacherGuidance phaseNumber={phase.phaseNumber} />
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      )}
-
-      {/* Differentiation Strategies */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Users className="h-6 w-6 text-primary" />
-            Differentiation Strategies
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="grid md:grid-cols-3 gap-6">
-            <div>
-              <h4 className="font-semibold text-green-700 dark:text-green-300 mb-2">ELL Support</h4>
-              <ul className="text-sm space-y-1 text-gray-600 dark:text-gray-400">
-                <li>• Visual aids and diagrams</li>
-                <li>• Peer translation support</li>
-                <li>• Simplified vocabulary sheets</li>
-                <li>• Extended processing time</li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-semibold text-blue-700 dark:text-blue-300 mb-2">Special Needs</h4>
-              <ul className="text-sm space-y-1 text-gray-600 dark:text-gray-400">
-                <li>• Step-by-step checklists</li>
-                <li>• Audio instructions</li>
-                <li>• Reduced cognitive load</li>
-                <li>• Frequent check-ins</li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-semibold text-purple-700 dark:text-purple-300 mb-2">
-                Gifted Extension
-              </h4>
-              <ul className="text-sm space-y-1 text-gray-600 dark:text-gray-400">
-                <li>• Advanced problem scenarios</li>
-                <li>• Leadership roles in groups</li>
-                <li>• Research extensions</li>
-                <li>• Peer mentoring opportunities</li>
-              </ul>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Materials and Resources */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <FileText className="h-6 w-6 text-primary" />
-            Required Materials
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="grid md:grid-cols-2 gap-6">
-            <div>
-              <h4 className="font-semibold mb-3">Technology</h4>
-              <ul className="text-sm space-y-1 text-gray-600 dark:text-gray-400">
-                <li>• Computer/tablet for each student</li>
-                <li>• Projector/interactive whiteboard</li>
-                <li>• Excel or Google Sheets access</li>
-                <li>• Video playback capability</li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-semibold mb-3">Physical Materials</h4>
-              <ul className="text-sm space-y-1 text-gray-600 dark:text-gray-400">
-                <li>• Lesson handouts</li>
-                <li>• Practice worksheets</li>
-                <li>• Sticky notes for activities</li>
-                <li>• Exit ticket forms</li>
-              </ul>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-    </div>
-  );
-}
-
-// Helper component for phase-specific teacher guidance
-
-/**
- * Renders phase-specific teacher guidance including teaching tips, timing, and materials.
- *
- * @param props - Component props.
- * @param props.phaseNumber - The phase number to display guidance for.
- * @returns A guidance card, or null if no guidance exists for the phase.
- */
-function TeacherGuidance({ phaseNumber }: { phaseNumber: number }) {
-  const guidance: Record<number, { tips: string[]; timing: string; materials: string }> = {
-    1: {
-      tips: [
-        "Ensure media is ready and tested before class",
-        "Have students note key observations",
-        "Use think-pair-share to discuss initial impressions",
-      ],
-      timing: "Keep engaging and focused, 5-8 minutes total",
-      materials: "Media files, notebook/digital notes",
-    },
-    2: {
-      tips: [
-        "Connect to students' prior knowledge",
-        "Use real examples from local context",
-        "Preview the lesson's practical applications",
-      ],
-      timing: "8-10 minutes of direct instruction with interaction",
-      materials: "Slides, examples, visual aids",
-    },
-    3: {
-      tips: [
-        "Circulate and listen to student discussions",
-        "Encourage students to explain their reasoning",
-        "Collect common misconceptions for whole-class discussion",
-      ],
-      timing: "15-18 minutes with structured practice",
-      materials: "Practice materials, discussion prompts",
-    },
-    4: {
-      tips: [
-        "Monitor individual progress closely",
-        "Provide immediate feedback",
-        "Allow students to work at their own pace",
-      ],
-      timing: "10-12 minutes of focused individual work",
-      materials: "Individual practice materials",
-    },
-    5: {
-      tips: [
-        "Use formative assessment to gauge understanding",
-        "Look for misconceptions to address next lesson",
-        "Keep assessment low-stakes and supportive",
-      ],
-      timing: "3-5 minutes for quick formative check",
-      materials: "Assessment materials (digital or paper)",
-    },
-    6: {
-      tips: [
-        "Make explicit connections to lesson objectives",
-        "Preview next lesson to build anticipation",
-        "Thank students for engagement and participation",
-      ],
-      timing: "2-3 minutes of wrap-up and preview",
-      materials: "Summary materials, preview slides",
-    },
-  };
-
-  const phaseGuidance = guidance[phaseNumber];
-
-  if (!phaseGuidance) return null;
-
-  return (
-    <div className="bg-white dark:bg-gray-800 p-4 rounded-lg border">
-      <div className="grid md:grid-cols-3 gap-4 text-sm">
-        <div>
-          <h5 className="font-medium text-primary mb-2">Teaching Tips</h5>
-          <ul className="space-y-1 text-gray-600 dark:text-gray-400">
-            {phaseGuidance.tips.map((tip, index) => (
-              <li key={index} className="flex items-start gap-2">
-                <Lightbulb className="h-3 w-3 mt-1 flex-shrink-0" />
-                {tip}
+      {Boolean(concepts?.length) && (
+        <section>
+          <h2 className="text-lg font-semibold">Key concepts</h2>
+          <ul className="mt-2 flex flex-wrap gap-2">
+            {concepts?.map((concept) => (
+              <li className="rounded-md bg-muted px-2 py-1 text-sm" key={concept}>
+                {concept}
               </li>
             ))}
           </ul>
-        </div>
-        <div>
-          <h5 className="font-medium text-primary mb-2">Timing Guidance</h5>
-          <p className="text-gray-600 dark:text-gray-400 flex items-start gap-2">
-            <Clock className="h-3 w-3 mt-1 flex-shrink-0" />
-            {phaseGuidance.timing}
-          </p>
-        </div>
-        <div>
-          <h5 className="font-medium text-primary mb-2">Key Materials</h5>
-          <p className="text-gray-600 dark:text-gray-400 flex items-start gap-2">
-            <FileText className="h-3 w-3 mt-1 flex-shrink-0" />
-            {phaseGuidance.materials}
-          </p>
-        </div>
-      </div>
+        </section>
+      )}
+      {phases.map((phase) => (
+        <Card key={phase.id} className="min-w-0 gap-4">
+          <CardHeader className="flex flex-wrap items-start justify-between gap-2 border-b pb-4">
+            <h2 className="text-lg font-semibold">
+              Phase {phase.phaseNumber}: {phase.title}
+            </h2>
+            {phase.estimatedMinutes != null && (
+              <span className="text-sm font-medium">{phase.estimatedMinutes} min</span>
+            )}
+          </CardHeader>
+          <CardContent className="min-w-0 space-y-4">
+            {phase.contentBlocks.map((block) => {
+              if (block.type !== "activity") {
+                return (
+                  <PhaseRenderer
+                    key={block.id}
+                    contentBlocks={[block]}
+                    lessonId={lesson.id}
+                    phaseNumber={phase.phaseNumber}
+                    preview
+                  />
+                );
+              }
+              if (!block.activityTitle) return <p key={block.id}>This activity is unavailable.</p>;
+              return (
+                <div
+                  key={block.id}
+                  className="flex flex-col gap-2 rounded-lg bg-muted p-4 sm:flex-row sm:items-center sm:justify-between"
+                >
+                  <div>
+                    <p className="text-sm text-muted-foreground">
+                      {block.required ? "Required activity" : "Optional activity"}
+                    </p>
+                    <h3 className="font-semibold">{block.activityTitle}</h3>
+                  </div>
+                  <Link
+                    className="inline-flex min-h-11 shrink-0 items-center font-medium text-primary underline underline-offset-4"
+                    href={studentLessonPhasePath(lesson.slug, phase.phaseNumber)}
+                  >
+                    Preview as student<span className="sr-only"> · {block.activityTitle}</span>
+                  </Link>
+                </div>
+              );
+            })}
+          </CardContent>
+        </Card>
+      ))}
     </div>
   );
 }
