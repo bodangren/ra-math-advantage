@@ -442,6 +442,7 @@ it("keeps the resolved assignment on completion from an older lesson link", asyn
     expect(query).toHaveBeenLastCalledWith("getLesson", { userId: "student", slug: shared.slug });
     fireEvent.click(screen.getByRole("button", { name: "Complete this phase" }));
     expect(await screen.findByText("Test response")).toBeVisible();
+    expect(new Headers(send.mock.calls[0][1]?.headers).get("x-lesson-user")).toBe("student");
     expect(JSON.parse(String(send.mock.calls[0][1]?.body))).toEqual({
       operation: "complete",
       phaseId: "phase",

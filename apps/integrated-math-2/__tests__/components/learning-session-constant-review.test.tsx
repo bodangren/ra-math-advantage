@@ -75,13 +75,56 @@ function showQuestion(
       },
     ],
   };
-  return { ...render(<LearningSession lesson={lesson} />), lesson };
+  return { ...render(<LearningSession userId="student" lesson={lesson} />), lesson };
 }
 function submit(answer: string) {
   fireEvent.change(screen.getByLabelText("Your answer"), { target: { value: answer } });
   fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
 }
 afterEach(() => vi.unstubAllGlobals());
+
+it.each([
+  ["Check answer", { score: 1, maxScore: 1, feedback: "Correct." }],
+  ["Check practice answer", retry],
+  ["Complete this phase", { success: true }],
+] as const)("keeps the answer for a manual %s retry after sign-in", async (action, result) => {
+  const request = vi
+    .fn()
+    .mockResolvedValueOnce(new Response("Unauthorized", { status: 401 }))
+    .mockResolvedValueOnce(Response.json(result));
+  vi.stubGlobal("fetch", request);
+  showQuestion(action === "Check practice answer" ? review : undefined);
+  const checkpoint = screen.getByLabelText("Your answer");
+  fireEvent.change(checkpoint, { target: { value: "18/2" } });
+  const step = screen.queryByLabelText("Answer for this step");
+  if (step) fireEvent.change(step, { target: { value: "-5" } });
+  const button = screen.getByRole("button", { name: action });
+  await act(async () => {
+    fireEvent.click(button);
+  });
+  const link = screen.getByRole("link", { name: "Sign in with the same account" });
+  expect(link).toHaveAttribute("href", "/auth/login");
+  expect(link).toHaveAttribute("target", "_blank");
+  expect(link).toHaveAttribute("rel", "noreferrer");
+  expect(link.parentElement).toHaveTextContent("Keep this tab open.");
+  expect(link.parentElement).toHaveTextContent(`return here and select ${action} again`);
+  expect(checkpoint).toHaveValue("18/2");
+  if (step) expect(step).toHaveValue("-5");
+  fireEvent.focus(window);
+  expect(request).toHaveBeenCalledTimes(1);
+  expect(request.mock.calls[0][1].headers["x-lesson-user"]).toBe("student");
+  if (action === "Check answer")
+    expect(JSON.parse(request.mock.calls[0][1].body).submissionKey).toBeTruthy();
+  await act(async () => {
+    fireEvent.click(button);
+  });
+  expect(request).toHaveBeenCalledTimes(2);
+  expect(request.mock.calls[1]).toEqual(request.mock.calls[0]);
+  expect(link).not.toBeInTheDocument();
+  if (action === "Check answer") expect(screen.getByText("Correct.")).toBeVisible();
+  if (step) expect(screen.getByLabelText("Answer for the new problem")).toBeVisible();
+  if (action === "Complete this phase") expect(button).toBeDisabled();
+});
 
 it("restores the saved checkpoint answer and verdict without submitting it again", () => {
   const request = vi.fn();
@@ -521,7 +564,10 @@ it("keeps a completed phase locked until the refreshed lesson shows the next pha
   const phase = lesson.phases[0];
   const next = { ...phase, id: "next" as Id<"phase_versions">, number: 2 };
   rerender(
-    <LearningSession lesson={{ ...lesson, phases: [{ ...phase, completed: true }, next] }} />,
+    <LearningSession
+      userId="student"
+      lesson={{ ...lesson, phases: [{ ...phase, completed: true }, next] }}
+    />,
   );
   expect(screen.getByRole("button", { name: "Complete this phase" })).toBeEnabled();
   expect(screen.getByRole("button", { name: "Check answer" })).toBeEnabled();

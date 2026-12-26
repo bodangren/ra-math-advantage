@@ -11,6 +11,7 @@ it.each([false, true])(
     const { title, phaseNumber, markdown } = lesson.phases[3];
     const { container } = render(
       <LearningSession
+        userId="student"
         lesson={{
           id: "lesson" as Id<"lessons">,
           assignmentId: "assigned" as Id<"class_lessons">,

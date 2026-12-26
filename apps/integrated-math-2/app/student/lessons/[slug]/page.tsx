@@ -49,14 +49,17 @@ export default async function LessonPage({
   const worksheet = match ? worksheetPath(Number(match[1]), Number(match[2])) : null;
   const note = match ? worksheetNote(Number(match[1]), Number(match[2])) : "";
   return (
-    <article key={`${lesson.slug}:${lesson.assignmentId}`} className="max-w-4xl mx-auto px-6 py-12">
+    <article
+      key={`${claims.sub}:${lesson.slug}:${lesson.assignmentId}`}
+      className="max-w-4xl mx-auto px-6 py-12"
+    >
       <Link className="underline" href="/student/dashboard">
         My lessons
       </Link>
       <p className="mt-4 [overflow-wrap:anywhere]">{lesson.className}</p>
       <h1 className="text-3xl font-display my-6">{lesson.title}</h1>
       <div id="lesson-work" tabIndex={-1}>
-        <LearningSession lesson={lesson} nextLesson={nextLesson} />
+        <LearningSession userId={claims.sub} lesson={lesson} nextLesson={nextLesson} />
       </div>
       {worksheet && (
         <p className="my-6">

@@ -11,15 +11,29 @@ import { requiresFraction, readFraction } from "@/lib/practice/question";
 import { numericAnswer } from "@math-platform/practice-core";
 type Lesson = NonNullable<FunctionReturnType<typeof internal.learning.getLesson>>;
 type Section = Lesson["phases"][number]["sections"][number];
-async function save(body: unknown) {
+class SignInRequired extends Error {}
+async function save(userId: string, body: unknown) {
   const response = await fetch("/api/learning", {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", "x-lesson-user": userId },
     body: JSON.stringify(body),
   });
+  if (response.status === 401) throw new SignInRequired();
   const data = await response.json();
   if (!response.ok) throw Error(data.error ?? "Could not save your work.");
   return data;
+}
+function saveError(error: unknown, action: string, fallback: string) {
+  if (!(error instanceof SignInRequired)) return error instanceof Error ? error.message : fallback;
+  return (
+    <>
+      Keep this tab open.{" "}
+      <a className="underline" href="/auth/login" target="_blank" rel="noreferrer">
+        Sign in with the same account
+      </a>{" "}
+      in a new tab. Then return here and select {action} again.
+    </>
+  );
 }
 type Review = NonNullable<Extract<Section, { kind: "question" }>["review"]>;
 const numericFormat = "Enter a number. For example, enter 1.25 or 5/4.";
@@ -36,7 +50,7 @@ function PracticeReview({
   onCheck: (answer: string) => Promise<Review>;
 }) {
   const [answer, setAnswer] = useState("");
-  const [error, setError] = useState("");
+  const [error, setError] = useState<React.ReactNode>("");
   const input = useRef<HTMLInputElement>(null);
   const formatId = useId();
   async function submit(event: React.FormEvent) {
@@ -58,7 +72,7 @@ function PracticeReview({
       input.current?.focus();
       input.current?.select();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not save your practice answer.");
+      setError(saveError(err, "Check practice answer", "Could not save your practice answer."));
     }
   }
   return (
@@ -96,6 +110,7 @@ function PracticeReview({
 
 type AnswerSave = "checkpoint" | "review" | undefined;
 function Question({
+  userId,
   question,
   assignmentId,
   phaseId,
@@ -103,6 +118,7 @@ function Question({
   setPending,
   onCorrect,
 }: {
+  userId: string;
   question: Extract<Section, { kind: "question" }>;
   assignmentId: Lesson["assignmentId"];
   phaseId: string;
@@ -112,12 +128,14 @@ function Question({
 }) {
   const { saved } = question;
   const [answer, setAnswer] = useState(saved?.response ?? "");
-  const [message, setMessage] = useState<{ text: string; score?: 0 | 1 } | undefined>(() => {
-    if (!saved) return;
-    return saved.correct
-      ? { score: 1, text: "Your answer is saved. Select Complete this phase." }
-      : { score: 0, text: "Your answer is saved." };
-  });
+  const [message, setMessage] = useState<{ text: React.ReactNode; score?: 0 | 1 } | undefined>(
+    () => {
+      if (!saved) return;
+      return saved.correct
+        ? { score: 1, text: "Your answer is saved. Select Complete this phase." }
+        : { score: 0, text: "Your answer is saved." };
+    },
+  );
   const [key, setKey] = useState(() => crypto.randomUUID());
   const hints = question.hint
     .split(/\r?\n\s*\r?\n/)
@@ -143,7 +161,7 @@ function Question({
     }
     setPending("checkpoint");
     try {
-      const result = await save({
+      const result = await save(userId, {
         operation: "submit",
         assignmentId,
         phaseId,
@@ -168,7 +186,7 @@ function Question({
       }
       setKey(crypto.randomUUID());
     } catch (error) {
-      setMessage({ text: error instanceof Error ? error.message : "Could not save your answer." });
+      setMessage({ text: saveError(error, "Check answer", "Could not save your answer.") });
     } finally {
       setPending(undefined);
     }
@@ -260,7 +278,7 @@ function Question({
           onCheck={async (response) => {
             setPending("review");
             try {
-              const next: Review = await save({
+              const next: Review = await save(userId, {
                 operation: "review",
                 assignmentId,
                 phaseId,
@@ -286,14 +304,16 @@ function Question({
   );
 }
 export function LearningSession({
+  userId,
   lesson,
   nextLesson,
 }: {
+  userId: string;
   lesson: Lesson;
   nextLesson?: { title: string; href: string };
 }) {
   const router = useRouter();
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState<React.ReactNode>("");
   const [saving, setSaving] = useState<AnswerSave>();
   const [completing, setCompleting] = useState<string>();
   const current = lesson.phases.find((phase) => phase.unlocked && !phase.completed);
@@ -307,12 +327,16 @@ export function LearningSession({
     setCompleting(current.id);
     setMessage("");
     try {
-      await save({ operation: "complete", assignmentId: lesson.assignmentId, phaseId: current.id });
+      await save(userId, {
+        operation: "complete",
+        assignmentId: lesson.assignmentId,
+        phaseId: current.id,
+      });
       focusCompletion.current = completed + 1 === lesson.phases.length;
       router.refresh();
     } catch (error) {
       setCompleting(undefined);
-      setMessage(error instanceof Error ? error.message : "Could not save progress.");
+      setMessage(saveError(error, "Complete this phase", "Could not save progress."));
     }
   }
   return (
@@ -372,6 +396,7 @@ export function LearningSession({
                   ) : (
                     <Question
                       key={section.id}
+                      userId={userId}
                       question={section}
                       assignmentId={lesson.assignmentId}
                       phaseId={phase.id}

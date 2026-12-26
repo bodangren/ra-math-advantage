@@ -35,6 +35,9 @@ const input = z.discriminatedUnion("operation", [
 export async function POST(request: Request) {
   const claims = await requireRequestSessionClaims(request);
   if (claims instanceof Response) return claims;
+  const lessonUser = request.headers.get("x-lesson-user");
+  if (lessonUser !== null && lessonUser !== claims.sub)
+    return NextResponse.json({ error: "Sign in with the same account." }, { status: 401 });
   if (claims.role !== "student")
     return NextResponse.json({ error: "Student access is required." }, { status: 403 });
   const parsed = input.safeParse(await request.json().catch(() => null));

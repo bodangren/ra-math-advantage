@@ -101,20 +101,25 @@ it.each([
   { operation: "complete" },
 ])("checks and forwards the selected assignment for $operation", async (operation) => {
   const current = { ...operation, phaseId: "phase" };
-  const send = (assignmentId: unknown) =>
+  const send = (assignmentId: unknown, lessonUser?: string) =>
     POST(
       new Request("http://localhost/api/learning", {
         method: "POST",
+        headers: lessonUser === undefined ? {} : { "x-lesson-user": lessonUser },
         body: JSON.stringify({ ...current, assignmentId, userId: "other" }),
       }),
     );
   mutate.mockClear().mockResolvedValueOnce({ score: 1 });
   for (const bad of ["", " ", "a".repeat(101), ["one", "two"], null])
     expect((await send(bad)).status).toBe(400);
+  for (const mismatch of ["other", ""]) expect((await send("one", mismatch)).status).toBe(401);
   expect(mutate).not.toHaveBeenCalled();
-  expect((await send("one")).status).toBe(200);
+  expect((await send("one", "student")).status).toBe(200);
+  expect(mutate).toHaveBeenCalledTimes(1);
   const { operation: name, ...fields } = current;
   expect(mutate).toHaveBeenCalledWith(name, { ...fields, userId: "student", assignmentId: "one" });
+  mutate.mockResolvedValueOnce({ score: 1 });
+  expect((await send("one")).status).toBe(200);
 });
 
 it.each(["not_allowed", "not_available"])(
