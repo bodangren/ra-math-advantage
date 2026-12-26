@@ -141,6 +141,62 @@ it("distinguishes the two assignments and continues the unfinished class", async
     );
   }
 });
+it("puts the unfinished lesson and list before the closed class form", async () => {
+  query.mockResolvedValueOnce([first, second]);
+  render(await StudentDashboard({ searchParams: Promise.resolve({}) }));
+  const resume = screen.getByRole("link", { name: /Continue Afternoon/ });
+  const list = screen.getByRole("list");
+  const summary = screen.getByText("Join another class");
+  const code = screen.getByLabelText("Class code");
+  expect(resume.compareDocumentPosition(list)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  expect(list.compareDocumentPosition(summary)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  expect(code).not.toBeVisible();
+  fireEvent.click(summary);
+  expect(code).toBeVisible();
+  expect(code).toBeRequired();
+  expect(screen.getByRole("button", { name: "Join class" })).toBeEnabled();
+});
+it.each([undefined, "joined"])(
+  "keeps class access visible with no lessons (join=%s)",
+  async (join) => {
+    query.mockResolvedValueOnce([]);
+    render(await StudentDashboard({ searchParams: Promise.resolve({ join }) }));
+    expect(screen.getByRole("textbox", { name: "Class code" })).toBeVisible();
+    expect(screen.getByText(/No lessons are available yet/)).toBeVisible();
+    expect(screen.queryByRole("link", { name: /Continue/ })).toBeNull();
+    if (join) expect(screen.getByRole("status")).toBeVisible();
+  },
+);
+it("confirms enrollment even when the class form is closed and all work is complete", async () => {
+  query.mockResolvedValueOnce([first]);
+  render(await StudentDashboard({ searchParams: Promise.resolve({ join: "joined" }) }));
+  expect(screen.getByRole("status")).toBeVisible();
+  expect(screen.getByLabelText("Class code")).not.toBeVisible();
+  expect(screen.queryByRole("link", { name: /Continue/ })).toBeNull();
+});
+it.each(["invalid_class", "enrollment_closed", "unavailable"])(
+  "shows the message and opens the class form after %s",
+  async (join) => {
+    query.mockResolvedValueOnce([second]);
+    render(await StudentDashboard({ searchParams: Promise.resolve({ join }) }));
+    expect(screen.getByRole("alert")).toBeVisible();
+    expect(screen.getByRole("textbox", { name: "Class code" })).toBeVisible();
+  },
+);
+it.each([0, 5, 10])("styles the native progress bar for %i of 10 phases", async (completed) => {
+  query.mockResolvedValueOnce([{ ...first, total: 10, completed }]);
+  render(await StudentDashboard({ searchParams: Promise.resolve({}) }));
+  const bar = screen.getByRole("progressbar", { name: "Morning · Systems progress" });
+  expect(bar).toHaveProperty("position", completed / 10);
+  expect(bar).toHaveClass(
+    "appearance-none",
+    "bg-muted",
+    "[&::-webkit-progress-bar]:bg-transparent",
+    "[&::-webkit-progress-value]:bg-primary",
+    "[&::-moz-progress-bar]:bg-primary",
+  );
+  expect(screen.getByText(`${completed} of 10 phases complete`)).toBeVisible();
+});
 it("preserves the selected class at sign in and clears drafts when the class changes", async () => {
   const open = async (row: typeof first) => {
     query.mockResolvedValueOnce(row);

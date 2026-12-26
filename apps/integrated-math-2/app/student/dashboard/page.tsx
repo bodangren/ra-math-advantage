@@ -17,43 +17,48 @@ export default async function StudentDashboard({
     userId: claims.sub as Id<"profiles">,
   });
   const next = lessons.find((lesson) => lesson.completed < lesson.total);
+  const joinError =
+    join === "invalid_class"
+      ? "This code is not valid for your account. Ask your teacher for the class code."
+      : join === "enrollment_closed"
+        ? "Your enrollment is closed. Contact your teacher."
+        : join === "unavailable"
+          ? "Enrollment is unavailable. Try again."
+          : null;
+  const form = (
+    <form action={joinClass} className="mt-3 flex flex-wrap items-end gap-3">
+      <div className="min-w-0">
+        <label htmlFor="class-code" className="block">
+          Class code
+        </label>
+        <input
+          id="class-code"
+          name="classCode"
+          required
+          minLength={12}
+          maxLength={80}
+          autoComplete="off"
+          className="w-full border rounded px-3 py-2"
+        />
+      </div>
+      <button type="submit" className="btn-primary">
+        Join class
+      </button>
+    </form>
+  );
   return (
     <div className="max-w-4xl mx-auto px-6 py-12">
       <h1 className="text-3xl font-display mb-6">My lessons</h1>
-      <section className="card-surface p-5 mb-6" aria-labelledby="join-class-heading">
-        <h2 id="join-class-heading" className="text-xl mb-3">
-          Join a class
-        </h2>
-        <form action={joinClass} className="flex flex-wrap items-end gap-3">
-          <div>
-            <label htmlFor="class-code" className="block">
-              Class code
-            </label>
-            <input
-              id="class-code"
-              name="classCode"
-              required
-              minLength={12}
-              maxLength={80}
-              autoComplete="off"
-              className="border rounded px-3 py-2"
-            />
-          </div>
-          <button type="submit" className="btn-primary">
-            Join class
-          </button>
-        </form>
-        {join === "joined" && <p role="status">You are enrolled in the class.</p>}
-        {join === "invalid_class" && (
-          <p role="alert">
-            This code is not valid for your account. Ask your teacher for the class code.
-          </p>
-        )}
-        {join === "enrollment_closed" && (
-          <p role="alert">Your enrollment is closed. Contact your teacher.</p>
-        )}
-        {join === "unavailable" && <p role="alert">Enrollment is unavailable. Try again.</p>}
-      </section>
+      {join === "joined" && (
+        <p className="mb-4" role="status">
+          You are enrolled in the class.
+        </p>
+      )}
+      {joinError && (
+        <p className="mb-4" role="alert">
+          {joinError}
+        </p>
+      )}
       {next && (
         <p className="mb-6">
           <Link
@@ -65,26 +70,43 @@ export default async function StudentDashboard({
         </p>
       )}
       {lessons.length === 0 ? (
-        <p>Your teacher has not assigned a published lesson yet.</p>
+        <>
+          <section className="card-surface p-5 mb-6" aria-labelledby="join-class-heading">
+            <h2 id="join-class-heading" className="text-xl">
+              Join a class
+            </h2>
+            {form}
+          </section>
+          <p>
+            No lessons are available yet. If you have joined a class, ask your teacher to assign a
+            lesson.
+          </p>
+        </>
       ) : (
-        <ul className="space-y-4">
-          {lessons.map((lesson) => (
-            <li className="card-surface p-5 [overflow-wrap:anywhere]" key={lesson.assignmentId}>
-              <Link href={lessonPath(lesson)}>
-                {lesson.className} · {lesson.unitNumber}.{lesson.orderIndex} {lesson.title}
-              </Link>
-              <p>
-                {lesson.completed} of {lesson.total} phases complete
-              </p>
-              <progress
-                className="w-full"
-                aria-label={`${lesson.className} · ${lesson.title} progress`}
-                value={lesson.completed}
-                max={lesson.total || 1}
-              />
-            </li>
-          ))}
-        </ul>
+        <>
+          <ul className="space-y-4">
+            {lessons.map((lesson) => (
+              <li className="card-surface p-5 [overflow-wrap:anywhere]" key={lesson.assignmentId}>
+                <Link href={lessonPath(lesson)}>
+                  {lesson.className} · {lesson.unitNumber}.{lesson.orderIndex} {lesson.title}
+                </Link>
+                <p>
+                  {lesson.completed} of {lesson.total} phases complete
+                </p>
+                <progress
+                  className="mt-2 block h-2 w-full appearance-none overflow-hidden rounded-full border-0 bg-muted accent-primary dark:bg-foreground/15 [&::-webkit-progress-bar]:bg-transparent [&::-webkit-progress-value]:bg-primary [&::-moz-progress-bar]:bg-primary"
+                  aria-label={`${lesson.className} · ${lesson.title} progress`}
+                  value={lesson.completed}
+                  max={lesson.total || 1}
+                />
+              </li>
+            ))}
+          </ul>
+          <details className="card-surface p-5 mt-6" open={!!joinError}>
+            <summary className="cursor-pointer text-xl">Join another class</summary>
+            {form}
+          </details>
+        </>
       )}
     </div>
   );
