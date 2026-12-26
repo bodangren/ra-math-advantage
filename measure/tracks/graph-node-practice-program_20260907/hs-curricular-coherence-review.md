@@ -143,6 +143,22 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Resume unfinished IM3 work on 27 December
+
+Compare the published title on the dashboard, the next lesson link and the lesson page. Lesson help uses the same title. If the published edition has no title, the lesson title applies.
+
+After **Mark Complete** or an optional **Skip**, the lesson opens the next unfinished phase. Keyboard focus moves to the start of the task. The outline still lets the student review earlier work. Use **Next** to review adjacent phases. Use the arrow keys to move on the graph.
+
+If all other phases are complete, the lesson shows the completion screen. Use Tab to reach the next lesson link. An optional skip advances the progress bar. The screen lists the skip separately from completed work. It gives no evidence of mastery.
+
+**Local check.** We prepared progress for a test account in 52 lessons. Four phases remained open. We gave the three incomplete lessons different published titles.
+
+- In Lesson 1.1 at a width of 360 pixels, the student finished Phase 1. Phases 2 to 23 were complete. Keyboard focus moved to the reflection in Phase 24. After the save, the next link opened Lesson 1.3.
+- In Lesson 1.3 at a width of 1280 pixels, the student skipped the optional first phase. The screen showed 26 of 27 phases completed and one optional skip. The next link opened Lesson 9.7.
+- In Lesson 9.7 at a width of 390 pixels, the student finished the reflection. **Back to dashboard** opened the list. It still showed 52 of 52 after reload.
+
+Chrome verified four saves and the three titles. Separate tests checked the lesson help title and fallback. We did not use a paid model. Repeat the check with the school editions after release.
+
 ### Recover an IM3 graph correction on 27 December
 
 If the student sees **Retry submission** in Lesson 1.1, keep the lesson open. If necessary, [sign in with the same account](#recover-an-im3-graph-after-sign-in-expires-on-27-december). A completed phase can still have an unsaved correction.
@@ -3312,11 +3328,23 @@ In IM3 Exercise 9.2-1, check the missing leg against IM2 Lesson 5.3. Check the s
 | Lesson 8.1 asks for the output of an ordered pair. | Lesson 3.1 asks for the output. Lesson 3.5 asks for the input. | Compare Lesson 3.1 only. If the problem gives two pairs, also check how the student chose the pair. |
 | Lesson 8.2 asks for a horizontal intercept. | Lesson 3.4 also uses a zero output to solve for the input. | Compare the substitution and solution. Rewriting a line in slope-intercept form alone does not show this method. |
 | Lesson 6.1 asks for a mean of two lengths. | Lesson 9.4 gives the squared deviations and asks for their mean. | Compare the arithmetic mean. Check the choice of parallel bases and the height separately. |
+| Lesson 5.3 asks for the missing leg of a right triangle. | Lesson 12.10 uses a perpendicular distance. | Check the subtraction of the squares. Then check the positive square root. Ask why the perpendicular from the center divides the chord into equal parts. |
+| Lesson 2.5 asks for half a diagonal of a rhombus. | Lessons 2.7 and 11.7 ask for half a length. | Ask why the two diagonals bisect each other. A correct division by two does not establish the property. |
+| Lesson 3.6 asks for a side length from two areas. | Lesson 8.3 uses two equal growth intervals. | Both ratios are 9. Check the positive factor of 3. Use a different ratio to check the method. |
+| Lesson 11.7 asks for the positive value of b when (u − b)(u + b) has constant term −144. | Lesson 14.7 asks for a length from its square. | First ask why the constant term is −b². Then check the positive square root. |
 | Lesson 4.3 asks for a signed horizontal change. | Lesson 4.2 uses the same x-coordinates of −6 and 3. | Change the coordinates before checking independent work. |
 
 **Limits.** The report uses only dated IM1 follow-up answers before the IM2 checkpoint. An answer after a hint stays separate from a correct first answer. A later answer cannot change the result shown for that earlier date. A missing record gives no evidence of failure. The comparison changes no skill link, grade, placement or standard decision.
 
-**Local checks.** Chrome checked the two follow-up questions for each of the 93 IM1 and 96 IM2 lessons. Of 242 possible pairs on the same skill row, 66 shared a specific operation. Another 44 pairs used different rows. In 35 more pairs, the IM1 question had no referral to an earlier skill. The 27 December check covered 145 pairs. They connect 87 IM1 questions to 66 of the 84 IM2 questions that refer to IM1. For the other 18, use the IM2 question directly. The report makes no comparison with earlier answers for those questions. A corrected IM2 checkpoint, a changed key or different dates removed the comparison.
+**Use a different number for confirmation.** IM2 Lessons 5.7 and 11.7 both use √121. Lessons 4.1 and 5.7 both use √196. IM1 Lesson 9.4 and IM2 Lesson 12.3 both use √36. For a new check, give a square with area 529 cm². Ask for its side length and a check. The side measures 23 cm because 23² = 529. Return to the original task with new values.
+
+**Local checks on 27 December.** The [report tests](./hs-report.test.mjs) cover both follow-up questions in each of the 93 IM1 and 96 IM2 lessons. The 191 pairs connect 94 IM1 questions to 89 IM2 questions.
+
+- Of the 84 IM2 questions that refer to IM1 skills, 76 have comparisons. The 162 pairs include 66 on the same skill row, 53 on different rows and 43 where the IM1 question has no earlier skill row. For the other eight questions, use the IM2 question directly.
+- Another 29 pairs cover 13 IM2 questions without an earlier skill row. Compare the named operation only. These comparisons add no prerequisite to the graph.
+- A corrected checkpoint, different review keys or different review dates remove the comparison.
+
+**Check the date of the error.** In a local test, three IM2 errors on 4 December showed four earlier hints. The student had no correction on record at that date. We moved the errors to 10 December. The report then showed the four corrections from 6 December. An IM1 Lesson 8.3 answer from 8 December applied to two IM2 questions. Those two links refer to one answer. Count that answer once when you review independent work.
 
 ### Compare IM3 work with AP errors on 26 December
 
