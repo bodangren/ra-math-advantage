@@ -37,9 +37,20 @@ const requiredInputs: Record<string, string[]> = {
   "42.symmetry": ["turn", "end"],
   "801.near": ["direction"],
   "801.far": ["direction"],
+  "852.principal": ["isolate"],
+  "852.first": ["isolate"],
+  "852.last": ["isolate"],
+  "855.positive": ["lower", "upper"],
+  "855.negative": ["lower", "upper"],
   "860.velocity": ["displacement"],
   "868.coefficient": ["degree"],
+  "869.parity": ["leading", "lower"],
+  "869.symmetry": ["leading", "lower"],
   "870.degree": ["multiplicity"],
+  "871.leftCount": ["left"],
+  "871.rightCount": ["right"],
+  "871.leftBehavior": ["leftCount"],
+  "871.rightBehavior": ["rightCount"],
   "872.lowerCount": ["lower"],
   "872.upperCount": ["upper"],
   // The crossing choice uses the two multiplicities in order, without the zero values.
@@ -48,6 +59,7 @@ const requiredInputs: Record<string, string[]> = {
   "767.constant": ["first", "subtraction"],
   "767.remainder": ["first", "subtraction", "constant"],
   "818.height": ["hole"],
+  "880.solution": ["signs"],
   "884.coefficient": ["pascal"],
   "863.intercept": ["quantity"],
   "863.slope": ["quantity"],
@@ -62,6 +74,9 @@ const requiredInputs: Record<string, string[]> = {
   "893.factor": ["linear"],
   "893.unitRate": ["linear", "change"],
   "893.unitFactor": ["linear", "factor"],
+  "896.half": ["base"],
+  "896.double": ["base"],
+  "905.solution": ["boundary", "product"],
   "907.initial": ["rate"],
   "907.output": ["rate", "initial"],
   "907.input": ["rate", "initial"],
@@ -92,11 +107,16 @@ const requiredInputs: Record<string, string[]> = {
   "925.quadrant": ["radius", "ray"],
   "928.time": ["axis"],
   "929.slope": ["horizontal", "vertical"],
+  "934.cosine": ["opposite", "squared"],
+  "934.angle": ["cosine"],
   "935.magnitude": ["components"],
   "936.change": ["start", "end"],
   "936.velocity": ["change"],
   "936.distance": ["start"],
   "964.factor": ["square", "offset", "distance"],
+  "965.x": ["length"],
+  "965.y": ["length"],
+  "966.angle": ["dot"],
   "966.length": ["x", "y"],
   "967.initial": ["horizontal", "vertical"],
   "967.end": ["initial", "horizontal", "vertical"],
@@ -136,6 +156,34 @@ export function firstStepAdvice(row: number, missed: string[], attempt = 1): str
   }
   if (row === 818 && has("hole") && has("height"))
     return "Find the input at the hole first. Substitute it into the reduced rule to find the missing height.";
+  if (row === 852 && has("isolate") && (has("principal") || has("first") || has("last")))
+    return "Check the sine value first. Divide both sides by 2. Find both angles in the given interval.";
+  if (row === 855 && (has("lower") || has("upper")) && (has("positive") || has("negative")))
+    return "Find both zeros first. Use them to separate the positive and negative intervals.";
+  if (row === 869 && (has("leading") || has("lower")) && (has("parity") || has("symmetry")))
+    return "Check both coefficients in f(−x). Compare each term with f(x) and −f(x) before you decide the symmetry.";
+  if (row === 871) {
+    if ((has("left") && has("leftCount")) || (has("right") && has("rightCount")))
+      return "Find the zero first. Count every factor that vanishes there. Then check the graph on both sides.";
+    if ((has("leftCount") && has("leftBehavior")) || (has("rightCount") && has("rightBehavior")))
+      return "Check the multiplicity first. An odd multiplicity gives a crossing. Use the sign on the right to find the direction.";
+  }
+  if (row === 880 && has("signs") && has("solution"))
+    return "Check the signs first. Test one input in each interval. Check the zero and the excluded inputs separately.";
+  if (row === 896 && has("base") && (has("half") || has("double")))
+    return "Check the unit factor first. Take its positive square root for a half step. Square it for two steps.";
+  if (row === 905 && has("solution") && (has("boundary") || has("product")))
+    return "Check the domain of both logarithms. Use the product of their arguments. Reject solutions outside the original domain.";
+  if (row === 934) {
+    if (has("cosine") && (has("opposite") || has("squared")))
+      return "Identify the opposite side first. Check its squared length before you find the cosine and the angle.";
+    if (has("cosine") && has("angle"))
+      return "Check the cosine first. Use the inverse cosine to find the angle between the vectors.";
+  }
+  if (row === 965 && has("length") && (has("x") || has("y")))
+    return "Find the length first. Divide each component by that positive length.";
+  if (row === 966 && has("dot") && has("angle"))
+    return "Check the dot product first. Divide it by the product of the two lengths to find the cosine.";
   if (row === 870 && has("multiplicity") && has("degree"))
     return "Check the multiplicity of the conjugate first. Add the multiplicities of both conjugates and the real zero to find the least degree.";
   if (row === 872) {

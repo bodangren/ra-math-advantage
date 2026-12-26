@@ -1045,3 +1045,21 @@ it("separates counting distinct real zeros from solving the linear factors of an
   expect(firstStepAdvice(760, ["signs", "solution"])).toMatch(/sign.*first/i);
   expect(firstStepAdvice(760, ["solution"])).toBe("");
 });
+
+it.each([
+  [852, "first", "isolate", /sine value first/i],
+  [855, "negative", "upper", /zeros first/i],
+  [869, "symmetry", "lower", /both coefficients/i],
+  [871, "rightCount", "right", /zero first/i],
+  [871, "leftBehavior", "leftCount", /multiplicity first/i],
+  [880, "solution", "signs", /signs first/i],
+  [896, "double", "base", /unit factor first/i],
+  [905, "solution", "boundary", /domain.*product/i],
+  [934, "cosine", "squared", /opposite side/i],
+  [934, "angle", "cosine", /cosine first/i],
+  [965, "y", "length", /length first/i],
+  [966, "angle", "dot", /dot product first/i],
+] as const)("checks the input for row %i before %s", (row, part, input, advice) => {
+  expect(firstStepAdvice(row, [part, input])).toMatch(advice);
+  expect(firstStepAdvice(row, [part])).toBe("");
+});
