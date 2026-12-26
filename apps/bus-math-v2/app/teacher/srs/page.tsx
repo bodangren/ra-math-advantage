@@ -12,8 +12,9 @@ import type { Id } from "@/convex/_generated/dataModel";
 export default async function TeacherSRSPage() {
   const claims = await requireTeacherSessionClaims("/teacher/srs");
 
-  const teacherData = await fetchInternalQuery(internal.teacher.getTeacherDashboardData, {
+  const teacherData = await fetchInternalQuery(internal.teacher.getTeacherReportContext, {
     userId: claims.sub as Id<"profiles">,
+    includeStudents: false,
   });
 
   if (!teacherData) {
@@ -26,7 +27,7 @@ export default async function TeacherSRSPage() {
 
   return (
     <TeacherSRSDashboardClient
-      organizationName={teacherData.teacher.organizationName}
+      organizationName={teacherData.organizationName}
       classes={classes ?? []}
     />
   );

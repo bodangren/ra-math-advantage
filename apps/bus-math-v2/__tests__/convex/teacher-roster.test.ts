@@ -184,6 +184,106 @@ describe("Business Math teacher access", () => {
     expect(JSON.stringify(result)).not.toContain("Private solution");
   });
 
+  it("loads report names without reading progress or loading a roster for the school name", async () => {
+    const { ctx, tables } = classroom();
+    const read = vi.spyOn(ctx.db, "query");
+    const load = (userId: string, includeStudents: boolean) =>
+      teacher.getTeacherReportContext._handler(ctx, { userId, includeStudents });
+    expect(await load("learner", true)).toBeNull();
+    expect(await load("first", false)).toEqual({
+      organizationName: "Your organization",
+      students: [],
+    });
+    expect(read).not.toHaveBeenCalledWith("class_enrollments");
+    expect(await load("first", true)).toEqual({
+      organizationName: "Your organization",
+      students: [{ id: "learner", username: "learner", displayName: null }],
+    });
+    tables.class_enrollments[0].classId = "class-next";
+    expect(await load("first", true)).toMatchObject({ students: [] });
+    for (const table of [
+      "student_progress",
+      "activity_submissions",
+      "lessons",
+      "lesson_versions",
+      "phase_versions",
+    ])
+      expect(read).not.toHaveBeenCalledWith(table);
+  });
+
+  it.each(["getTeacherCourseOverviewData", "getTeacherGradebookData"])(
+    "keeps progress without reading activity sections for drafts and prior enrollments in %s",
+    async (query) => {
+      const { ctx, tables } = classroom();
+      const first = tables.activity_submissions[0];
+      first.submittedAt = 0;
+      tables.activity_submissions.push({
+        ...first,
+        _id: "draft",
+        submittedAt: 3,
+        submissionData: { mode: "assessment", status: "draft" },
+      });
+      const read = vi.spyOn(ctx.db, "query");
+      const result = await teacher[query]._handler(ctx, { userId: "first", unitNumber: 1 });
+      expect(result).toMatchObject({
+        rows: [
+          {
+            studentId: "learner",
+            cells: [
+              query === "getTeacherCourseOverviewData"
+                ? { completedLessons: 1, scores: [] }
+                : { completionStatus: "completed", assessments: [] },
+            ],
+          },
+        ],
+      });
+      expect(read).not.toHaveBeenCalledWith("phase_sections");
+    },
+  );
+
+  it("bounds unit reads and one-lesson error checks to the selected curriculum", async () => {
+    const { ctx, tables, summary } = classroom();
+    tables.lessons.push({ ...tables.lessons[0], _id: "another", unitNumber: 2 });
+    tables.lesson_versions.push({
+      ...tables.lesson_versions[0],
+      _id: "another-version",
+      lessonId: "another",
+    });
+    const query = ctx.db.query;
+    const scans: string[] = [];
+    vi.spyOn(ctx.db, "query").mockImplementation((table) => {
+      const result = query(table);
+      const collect = result.collect;
+      result.collect = async () => {
+        const rows = await collect();
+        if (rows.some((r) => r._id.startsWith("another"))) scans.push(table);
+        return rows;
+      };
+      return result;
+    });
+    await teacher.getTeacherGradebookData._handler(ctx, { userId: "first", unitNumber: 1 });
+    await teacher.getTeacherLessonMonitoringData._handler(ctx, {
+      userId: "first",
+      unitNumber: 1,
+      lessonId: "lesson",
+    });
+    await summary();
+    expect(scans).toEqual([]);
+  });
+
+  it("only reads submitted activity details for the current unit", async () => {
+    const { ctx, tables } = classroom();
+    tables.phase_sections.push({
+      ...tables.phase_sections[0],
+      _id: "other",
+      content: { activityId: "unused" },
+    });
+    const read = vi.spyOn(ctx.db, "get");
+    await teacher.getTeacherGradebookData._handler(ctx, { userId: "first", unitNumber: 1 });
+    expect(read).toHaveBeenCalledWith("check");
+    expect(read).not.toHaveBeenCalledWith("unused");
+  });
+
   it("passes only the published numeric passing score to both gradebooks", async () => {
     const { ctx, tables } = classroom();
     const load = async () =>

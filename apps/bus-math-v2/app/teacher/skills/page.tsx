@@ -9,8 +9,9 @@ export default async function TeacherSkills({
   searchParams,
 }: { searchParams?: Promise<{ studentId?: string; unit?: string }> } = {}) {
   const claims = await requireTeacherSessionClaims("/teacher/skills");
-  const data = await fetchInternalQuery(internal.teacher.getTeacherDashboardData, {
+  const data = await fetchInternalQuery(internal.teacher.getTeacherReportContext, {
     userId: claims.sub as Id<"profiles">,
+    includeStudents: true,
   });
   if (!data) redirect("/auth/login");
   const { studentId, unit } = (await searchParams) ?? {};

@@ -16,7 +16,7 @@ vi.mock("@/lib/auth/server", () => ({
 }));
 vi.mock("@/lib/convex/server", () => ({
   fetchInternalQuery: mocks.roster,
-  internal: { teacher: { getTeacherDashboardData: "roster" } },
+  internal: { teacher: { getTeacherReportContext: "roster" } },
 }));
 
 const skill = {
@@ -423,7 +423,10 @@ describe("Business Math skill progress", () => {
       .mockResolvedValueOnce(response({ error: "Access denied." }, false));
     render(await individualTeacher());
     expect(mocks.teacher).toHaveBeenCalledWith("/teacher/skills");
-    expect(mocks.roster).toHaveBeenCalledWith("roster", { userId: "teacher" });
+    expect(mocks.roster).toHaveBeenCalledWith("roster", {
+      userId: "teacher",
+      includeStudents: true,
+    });
     expect(mocks.fetch).toHaveBeenCalledWith("/api/skills?unit=1&studentId=a", expect.anything());
     fireEvent.change(screen.getByRole("combobox", { name: "Student" }), { target: { value: "b" } });
     expect(await screen.findByText(skill.title)).toBeInTheDocument();

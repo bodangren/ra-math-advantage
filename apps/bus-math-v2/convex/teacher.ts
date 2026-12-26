@@ -122,15 +122,33 @@ async function getOrganizationName(ctx: QueryCtx, organizationId: Id<"organizati
   return organization?.name ?? "Your organization";
 }
 
-/**
- * Fetches the latest published version for each lesson.
- * @param ctx - The Convex query context.
- * @param lessonIds - Optional list of lesson IDs to filter.
- * @returns An array of the latest published lesson version documents.
- */
-async function listLatestPublishedLessonVersions(ctx: QueryCtx, lessonIds?: string[]) {
-  const lessonVersions = await ctx.db.query("lesson_versions").collect();
-  return [...buildLatestPublishedLessonVersionMap(lessonVersions, lessonIds).values()];
+async function unitLessonsByOrder(ctx: QueryCtx, unitNumber: number) {
+  return ctx.db
+    .query("lessons")
+    .withIndex("by_unit_and_order", (q) => q.eq("unitNumber", unitNumber))
+    .collect();
+}
+
+async function latestLessonVersions(ctx: QueryCtx, lessonIds: Id<"lessons">[]) {
+  const versions = await Promise.all(
+    lessonIds.map((id) =>
+      ctx.db
+        .query("lesson_versions")
+        .withIndex("by_lesson", (q) => q.eq("lessonId", id))
+        .collect(),
+    ),
+  );
+  return buildLatestPublishedLessonVersionMap(versions.flat(), lessonIds);
+}
+
+async function studentSubmissions(ctx: QueryCtx, student: AssignedStudent) {
+  const rows = await ctx.db
+    .query("activity_submissions")
+    .withIndex("by_user", (q) => q.eq("userId", student._id))
+    .collect();
+  return rows.filter(
+    (row) => row.submittedAt >= student.enrolledAt && row.submissionData.status !== "draft",
+  );
 }
 
 /**
@@ -219,6 +237,23 @@ export const getTeacherSkillSummary = internalQuery({
       roster: roster.map(({ _id, enrolledAt }) => ({ id: _id, enrolledAt })),
       groups,
       skills: await summarizeClassSkills(ctx, unit, students),
+    };
+  },
+});
+
+export const getTeacherReportContext = internalQuery({
+  args: { userId: v.id("profiles"), includeStudents: v.boolean() },
+  handler: async (ctx, args) => {
+    const teacher = await activeProfile(ctx, args.userId);
+    if (!teacher || (teacher.role !== "teacher" && teacher.role !== "admin")) return null;
+    const roster = args.includeStudents ? await listAssignedStudents(ctx, teacher) : [];
+    return {
+      organizationName: await getOrganizationName(ctx, teacher.organizationId),
+      students: roster.map((s) => ({
+        id: s._id,
+        username: s.username,
+        displayName: s.displayName ?? null,
+      })),
     };
   },
 });
@@ -345,7 +380,12 @@ export const getTeacherCourseOverviewData = internalQuery({
       .map((lesson) => ({ id: lesson._id, unitNumber: lesson.unitNumber }));
     if (!rawLessons.length) return { rows: [], units: [], groups: [] };
     const lessonIds = rawLessons.map((lesson) => lesson.id);
-    const versions = await listLatestPublishedLessonVersions(ctx, lessonIds);
+    const versions = [
+      ...buildLatestPublishedLessonVersionMap(
+        await ctx.db.query("lesson_versions").collect(),
+        lessonIds,
+      ).values(),
+    ];
     const lessonVersionIds = new Set(versions.map((v) => v._id));
     const standards = (await ctx.db.query("lesson_standards").collect()).filter(
       (s) => s.isPrimary && lessonVersionIds.has(s.lessonVersionId),
@@ -372,21 +412,6 @@ export const getTeacherCourseOverviewData = internalQuery({
       lessonVersions: versions,
       phaseVersions: phases,
     });
-    const publishedUnits = new Map<string, number>();
-    for (const lesson of rawLessons) {
-      for (const phaseId of phasesByLesson.get(lesson.id) ?? [])
-        publishedUnits.set(phaseId, lesson.unitNumber);
-    }
-    const activityUnits = new Map<Id<"activities">, number>();
-    for (const section of await ctx.db.query("phase_sections").collect()) {
-      const unit = publishedUnits.get(section.phaseVersionId);
-      if (
-        unit &&
-        section.sectionType === "activity" &&
-        typeof section.content.activityId === "string"
-      )
-        activityUnits.set(section.content.activityId as Id<"activities">, unit);
-    }
     // The workbook save and the teacher decision both update the compact submission
     // in the same mutation. Only the current capstone needs a separate defense lookup.
     const histories = await Promise.all(
@@ -395,24 +420,35 @@ export const getTeacherCourseOverviewData = internalQuery({
         const completed = new Set<string>(
           progress.filter((p) => p.status === "completed").map((p) => p.phaseId),
         );
-        const submissions = (
-          await ctx.db
-            .query("activity_submissions")
-            .withIndex("by_user", (q) => q.eq("userId", student._id))
-            .collect()
-        ).filter(
-          (s) =>
-            s.submittedAt >= student.enrolledAt &&
-            activityUnits.has(s.activityId) &&
-            (s.submissionData.mode === "assessment" || independentEvent(s)) &&
-            s.submissionData.status !== "draft",
+        const submissions = (await studentSubmissions(ctx, student)).filter(
+          (s) => s.submissionData.mode === "assessment" || independentEvent(s),
         );
         return { completed, submissions };
       }),
     );
     const ids = new Set(histories.flatMap((h) => h.submissions.map((s) => s.activityId)));
+    const publishedUnits = new Map<string, number>();
+    for (const lesson of rawLessons) {
+      for (const phaseId of phasesByLesson.get(lesson.id) ?? [])
+        publishedUnits.set(phaseId, lesson.unitNumber);
+    }
+    const activityUnits = new Map<Id<"activities">, number>();
+    if (ids.size)
+      for (const section of await ctx.db.query("phase_sections").collect()) {
+        const unit = publishedUnits.get(section.phaseVersionId);
+        if (
+          unit &&
+          section.sectionType === "activity" &&
+          typeof section.content.activityId === "string"
+        )
+          activityUnits.set(section.content.activityId as Id<"activities">, unit);
+      }
     const activities = new Map(
-      await Promise.all([...ids].map(async (id) => [id, await ctx.db.get(id)] as const)),
+      await Promise.all(
+        [...ids]
+          .filter((id) => activityUnits.has(id))
+          .map(async (id) => [id, await ctx.db.get(id)] as const),
+      ),
     );
     for (const [index, row] of rows.entries()) {
       const { completed, submissions } = histories[index];
@@ -608,26 +644,25 @@ export const getTeacherGradebookData = internalQuery({
       return null;
     }
 
-    const rawLessons = (await ctx.db.query("lessons").collect())
-      .filter((lesson) => lesson.unitNumber === args.unitNumber)
-      .sort((a, b) => a.orderIndex - b.orderIndex)
-      .map((lesson) => ({
-        id: lesson._id,
-        title: lesson.title,
-        orderIndex: lesson.orderIndex,
-        unitNumber: lesson.unitNumber,
-      }));
+    const rawLessons = (await unitLessonsByOrder(ctx, args.unitNumber)).map((lesson) => ({
+      id: lesson._id,
+      title: lesson.title,
+      orderIndex: lesson.orderIndex,
+      unitNumber: lesson.unitNumber,
+    }));
 
     if (rawLessons.length === 0) {
       return { rows: [], lessons: [], groups: [] };
     }
 
-    const rawLessonVersions = (
-      await listLatestPublishedLessonVersions(
-        ctx,
-        rawLessons.map((lesson) => lesson.id),
-      )
-    ).map((version) => ({
+    const rawLessonVersions = [
+      ...(
+        await latestLessonVersions(
+          ctx,
+          rawLessons.map((lesson) => lesson.id),
+        )
+      ).values(),
+    ].map((version) => ({
       id: version._id,
       lessonId: version.lessonId,
       status: version.status,
@@ -706,68 +741,64 @@ export const getTeacherGradebookData = internalQuery({
         masteryLevel: row.masteryLevel,
       }));
 
+    const submissions = (
+      await Promise.all(students.map((student) => studentSubmissions(ctx, student)))
+    ).flat();
+    const submittedIds = new Set(submissions.map((s) => s.activityId));
     const lessonByVersion = new Map(
       rawLessonVersions.map((version) => [version.id, version.lessonId]),
     );
-    const rawActivities = (
-      await Promise.all(
-        rawPhaseVersions.map(async (phase) =>
-          (await listPhaseActivityIds(ctx, phase.id)).map((id) => ({
-            id,
-            lessonId: lessonByVersion.get(phase.lessonVersionId)!,
-          })),
-        ),
-      )
-    ).flat();
+    const rawActivities = submissions.length
+      ? (
+          await Promise.all(
+            rawPhaseVersions.map(async (phase) =>
+              (await listPhaseActivityIds(ctx, phase.id))
+                .filter((id) => submittedIds.has(id))
+                .map((id) => ({
+                  id,
+                  lessonId: lessonByVersion.get(phase.lessonVersionId)!,
+                })),
+            ),
+          )
+        ).flat()
+      : [];
 
     const activityIds = new Set(rawActivities.map((activity) => activity.id));
 
     const activities = new Map(
       await Promise.all([...activityIds].map(async (id) => [id, await ctx.db.get(id)] as const)),
     );
-    const rawActivitySubmissions = (
-      await Promise.all(
-        students.map(async (student) => {
-          const submissions = await ctx.db
-            .query("activity_submissions")
-            .withIndex("by_user", (q) => q.eq("userId", student._id))
-            .collect();
-          const authorized: RawActivitySubmission[] = [];
-          for (const submission of submissions) {
-            const activity = activities.get(submission.activityId);
-            if (!activity) continue;
-            const isWorkbook =
-              activity.componentKey === "spreadsheet-evaluator" &&
-              activity.props.teacherReview === true;
-            if (submission.submittedAt < student.enrolledAt) continue;
-            const unconfirmed = isWorkbook && pendingWorkbook(submission);
-            authorized.push({
-              id: submission._id,
-              userId: submission.userId,
-              activityId: submission.activityId,
-              activityTitle: activity.displayName,
-              isWorkbook,
-              passingScore: passingScore(activity),
-              pendingReview:
-                independentEvent(submission) &&
-                submission.submissionData.status === "graded" &&
-                !submission.gradedBy,
-              defenseStatus: isCapstoneWorkbook(activity)
-                ? await capstoneDefense(ctx, submission)
-                : undefined,
-              submittedAt: submission.submittedAt,
-              attemptOrdinal: submission.attemptOrdinal,
-              mode: submission.submissionData.mode,
-              status: unconfirmed ? "submitted" : submission.submissionData.status,
-              score: unconfirmed ? null : (submission.score ?? null),
-              maxScore: submission.maxScore ?? null,
-              gradedAt: submission.gradedAt ?? null,
-            });
-          }
-          return authorized;
-        }),
-      )
-    ).flat();
+    const rawActivitySubmissions: RawActivitySubmission[] = [];
+    for (const submission of submissions) {
+      const activity = activities.get(submission.activityId);
+      if (!activity) continue;
+      const isWorkbook =
+        activity.componentKey === "spreadsheet-evaluator" && activity.props.teacherReview === true;
+
+      const unconfirmed = isWorkbook && pendingWorkbook(submission);
+      rawActivitySubmissions.push({
+        id: submission._id,
+        userId: submission.userId,
+        activityId: submission.activityId,
+        activityTitle: activity.displayName,
+        isWorkbook,
+        passingScore: passingScore(activity),
+        pendingReview:
+          independentEvent(submission) &&
+          submission.submissionData.status === "graded" &&
+          !submission.gradedBy,
+        defenseStatus: isCapstoneWorkbook(activity)
+          ? await capstoneDefense(ctx, submission)
+          : undefined,
+        submittedAt: submission.submittedAt,
+        attemptOrdinal: submission.attemptOrdinal,
+        mode: submission.submissionData.mode,
+        status: unconfirmed ? "submitted" : submission.submissionData.status,
+        score: unconfirmed ? null : (submission.score ?? null),
+        maxScore: submission.maxScore ?? null,
+        gradedAt: submission.gradedAt ?? null,
+      });
+    }
 
     return {
       ...assembleGradebookRows(
@@ -834,9 +865,7 @@ export const getTeacherLessonMonitoringData = internalQuery({
       return { status: "unauthorized" as const };
     }
 
-    const unitLessons = (await ctx.db.query("lessons").collect())
-      .filter((lesson) => lesson.unitNumber === args.unitNumber)
-      .sort((a, b) => a.orderIndex - b.orderIndex);
+    const unitLessons = await unitLessonsByOrder(ctx, args.unitNumber);
 
     if (unitLessons.length === 0) {
       return { status: "not_found" as const };
@@ -847,8 +876,8 @@ export const getTeacherLessonMonitoringData = internalQuery({
       return { status: "not_found" as const };
     }
 
-    const latestPublishedByLessonId = buildLatestPublishedLessonVersionMap(
-      await ctx.db.query("lesson_versions").collect(),
+    const latestPublishedByLessonId = await latestLessonVersions(
+      ctx,
       unitLessons.map((lesson) => lesson._id),
     );
     const selectedVersion = latestPublishedByLessonId.get(selectedLesson._id);
@@ -1236,11 +1265,11 @@ export const getLessonErrorSummary = internalQuery({
     const lesson = await ctx.db.get(args.lessonId);
     if (!lesson) return null;
 
-    const versions = await listLatestPublishedLessonVersions(ctx, [args.lessonId]);
-    if (versions.length === 0) return null;
+    const version = (await latestLessonVersions(ctx, [args.lessonId])).get(args.lessonId);
+    if (!version) return null;
     const phases = await ctx.db
       .query("phase_versions")
-      .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", versions[0]._id))
+      .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", version._id))
       .collect();
     const activityIds = new Set(
       (await Promise.all(phases.map((phase) => listPhaseActivityIds(ctx, phase._id)))).flat(),

@@ -22,7 +22,7 @@ vi.mock("@/lib/convex/server", async () => {
     fetchInternalQuery: mockFetchInternalQuery,
     internal: {
       teacher: {
-        getTeacherDashboardData: "internal.teacher.getTeacherDashboardData",
+        getTeacherReportContext: "internal.teacher.getTeacherReportContext",
       },
       srs: {
         getTeacherClasses: "internal.srs.getTeacherClasses",
@@ -44,13 +44,9 @@ describe("TeacherSRSPage", () => {
       exp: 2,
     });
     mockFetchInternalQuery.mockImplementation((ref: string) => {
-      if (ref === "internal.teacher.getTeacherDashboardData") {
+      if (ref === "internal.teacher.getTeacherReportContext") {
         return Promise.resolve({
-          teacher: {
-            username: "teacher_one",
-            organizationName: "Test School",
-            organizationId: "org_1",
-          },
+          organizationName: "Test School",
           students: [],
         });
       }
@@ -82,9 +78,10 @@ describe("TeacherSRSPage", () => {
     expect(jsx).toBeDefined();
     expect(mockFetchInternalQuery).toHaveBeenNthCalledWith(
       1,
-      "internal.teacher.getTeacherDashboardData",
+      "internal.teacher.getTeacherReportContext",
       {
         userId: "teacher_profile_1",
+        includeStudents: false,
       },
     );
     expect(mockFetchInternalQuery).toHaveBeenNthCalledWith(2, "internal.srs.getTeacherClasses", {
@@ -94,7 +91,7 @@ describe("TeacherSRSPage", () => {
 
   it("redirects to login when teacher data is unavailable", async () => {
     mockFetchInternalQuery.mockImplementation((ref: string) => {
-      if (ref === "internal.teacher.getTeacherDashboardData") {
+      if (ref === "internal.teacher.getTeacherReportContext") {
         return Promise.resolve(null);
       }
       return Promise.resolve([]);
