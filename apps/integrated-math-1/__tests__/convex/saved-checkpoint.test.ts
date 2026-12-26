@@ -286,6 +286,64 @@ it("chooses the next published assignment in the same class and keeps personal n
   expect((await t.read({ asOf }))?.next).toBeUndefined();
 });
 
+it("skips solved assignments in lesson order and offers a new miss again", async () => {
+  const t = await setup("module-2-lesson-2");
+  const add = addLesson(t);
+  const middle = {
+    slug: "module-2-lesson-3",
+    assignment: (await add("module-2-lesson-3", t.classId)).id,
+  };
+  const last = {
+    slug: "module-2-lesson-4",
+    assignment: (await add("module-2-lesson-4", t.classId)).id,
+  };
+  const next = async () => (await t.read({ asOf: Date.now() }))?.next;
+  expect(await next()).toEqual(middle);
+  const solved = await t.save((await t.read(middle))!.practice!, "5", middle);
+  await t.save(t.start, "-7");
+  expect(await next()).toEqual(last);
+  expect((await t.read({ asOf: Date.now(), assignment: undefined }))?.next).toEqual({
+    slug: middle.slug,
+  });
+  await t.save((await t.read(last))!.practice!, "6", last);
+  expect(await next()).toBeUndefined();
+  expect((await t.read(middle))?.practice).toEqual(solved);
+  await t.save(solved, "8", middle);
+  expect(await next()).toEqual(middle);
+});
+
+it("skips only a verified solve by this student in the current assignment and enrollment", async () => {
+  const t = await setup("module-2-lesson-2");
+  const target = await addLesson(t)("module-2-lesson-3", t.classId);
+  const middle = { slug: "module-2-lesson-3", assignment: target.id };
+  const peer = await t.account("Peer");
+  await t.db.insert("class_enrollments", {
+    classId: t.classId,
+    studentId: peer,
+    status: "active",
+    enrolledAt: 1,
+  });
+  const clock = vi.spyOn(Date, "now").mockReturnValue(100);
+  try {
+    await t.save((await t.read(middle))!.practice!, "5", middle);
+    clock.mockReturnValue(200);
+    const asOf = Date.now();
+    await t.db.patch(t.assignment, { assignedAt: 150 });
+    expect((await t.read({ asOf }))?.next).toBeUndefined();
+    expect((await t.read({ asOf, userId: peer }))?.next).toEqual(middle);
+    await t.db.patch(t.enrollment, { enrolledAt: 150 });
+    expect((await t.read({ asOf }))?.next).toEqual(middle);
+    await t.db.patch(t.enrollment, { enrolledAt: 1 });
+    await t.db.patch(target.id, { assignedAt: 150 });
+    expect((await t.read({ asOf }))?.next).toEqual(middle);
+    await t.db.patch(target.id, { assignedAt: 1 });
+    await t.db.patch(t.tables.activity_submissions[0]._id, { submissionData: {} });
+    expect((await t.read({ asOf }))?.next).toEqual(middle);
+  } finally {
+    clock.mockRestore();
+  }
+});
+
 it("restores a miss, two hint paths, a return and a correction in each of the 93 published lessons", async () => {
   const slugs = Object.keys(items) as (keyof typeof items)[];
   expect(slugs).toHaveLength(93);
@@ -1083,6 +1141,11 @@ it("finds the earliest students' latest attempts across 93 assignments with two 
     expect(result?.checkIns).toContainEqual({ studentId: t.userId, inactive: true });
     for (let i = 0; i < 30; i++) await enroll("New" + i);
     const reads = vi.spyOn(t.db, "query");
+    expect((await t.read({ asOf: now }))?.next).toBeUndefined();
+    for (const name of ["activities", "activity_submissions"]) {
+      expect(reads.mock.calls.filter(([table]) => table === name)).toHaveLength(93);
+    }
+    reads.mockClear();
     const limited = await priorities(t);
     expect(
       reads.mock.calls.filter(([table]) => table === "activity_submissions").length,

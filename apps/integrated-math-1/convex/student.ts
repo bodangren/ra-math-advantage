@@ -306,7 +306,9 @@ async function practiceScope(
 ) {
   let start = 0;
   let className: string | undefined;
-  let classId: Id<"classes"> | undefined;
+  let enrollment:
+    | { classId: Id<"classes">; studentId: Id<"profiles">; enrolledAt: number }
+    | undefined;
   if (assignment !== undefined) {
     const id = ctx.db.normalizeId("class_lessons", assignment);
     const target = id && (await ctx.db.get(id));
@@ -316,14 +318,15 @@ async function practiceScope(
     const teacher = await activeProfile(ctx, room.teacherId);
     if (!teacher || teacher.role === "student" || teacher.organizationId !== student.organizationId)
       return null;
-    const since = await membership(ctx, student, room, target.assignedAt);
-    if (since === null || since > Date.now()) return null;
-    start = since;
+    const enrolledAt = await membership(ctx, student, room);
+    if (enrolledAt === null || !Number.isFinite(target.assignedAt)) return null;
+    start = Math.max(enrolledAt, target.assignedAt);
+    if (start > Date.now()) return null;
     className = room.name;
-    classId = target.classId;
+    enrollment = { classId: target.classId, studentId: student._id, enrolledAt };
   }
   const saved = await savedPractice(ctx, student._id, published._id, start, assignment);
-  return saved && { ...saved, className, classId };
+  return saved && { ...saved, className, enrollment };
 }
 
 async function savedPractice(
@@ -506,11 +509,16 @@ export async function assignedLessons(ctx: QueryCtx, classId: Id<"classes">) {
   return new Map(rows.map((row) => [row.lessonId, row]));
 }
 
-async function nextLesson(ctx: QueryCtx, slug: string, asOf: number, classId?: Id<"classes">) {
+async function nextLesson(
+  ctx: QueryCtx,
+  slug: string,
+  asOf: number,
+  enrollment?: Scope["enrollment"],
+) {
   const order = Object.keys(tasks);
   const index = order.indexOf(slug);
   if (index < 0 || index === order.length - 1) return;
-  const assigned = classId ? await assignedLessons(ctx, classId) : undefined;
+  const assigned = enrollment ? await assignedLessons(ctx, enrollment.classId) : undefined;
   let candidates = order.slice(index + 1);
   if (assigned) {
     if (assigned.size <= 1) return;
@@ -524,15 +532,20 @@ async function nextLesson(ctx: QueryCtx, slug: string, asOf: number, classId?: I
     if (!record) continue;
     const { lesson, published } = record;
     const target = assigned?.get(lesson._id);
-    if (
-      assigned &&
-      (!target ||
-        !Number.isFinite(target.assignedAt) ||
-        target.assignedAt > asOf ||
-        !lessonPractice(next, { title: published.title!, version: published.version }) ||
-        !(await findActivity(ctx, published._id, target._id)))
-    )
-      continue;
+    if (enrollment) {
+      if (!target || !Number.isFinite(target.assignedAt)) continue;
+      const item = lessonPractice(next, { title: published.title!, version: published.version });
+      if (!item) continue;
+      const checkpoint = await assignmentCheckpoint(
+        ctx,
+        enrollment.studentId,
+        { versionId: published._id, item },
+        target,
+        enrollment.enrolledAt,
+        asOf,
+      );
+      if (!checkpoint || checkpoint === "solved") continue;
+    }
     if (
       !(await lessonNotes(ctx, published, next)) ||
       !(await lessonStandards(ctx, published, next))
@@ -693,7 +706,9 @@ export const getPublishedLesson = internalQuery({
     if (assignment !== undefined && !scope) return null;
     const practice = item && scope ? resume(item, scope) : undefined;
     const next =
-      !staff && asOf !== undefined ? await nextLesson(ctx, slug, asOf, scope?.classId) : undefined;
+      !staff && asOf !== undefined
+        ? await nextLesson(ctx, slug, asOf, scope?.enrollment)
+        : undefined;
     return {
       title: published.title!,
       version: published.version,
