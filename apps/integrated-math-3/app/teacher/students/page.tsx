@@ -1,7 +1,13 @@
+import {
+  TeacherRosterFilter,
+  rosterFilter,
+  rosterHref,
+  type RosterFilter,
+} from "@/components/teacher/TeacherRosterFilter";
 import { StudentPasswordReset } from "@math-platform/app-shell/components";
 import Link from "next/link";
 import type { SubmissionEvidence } from "@math-platform/practice-core/error-analysis";
-import { requireTeacherSessionClaims } from "@/lib/auth/server";
+import { teacherRosterScope } from "@/app/teacher/roster";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import { SubmissionReviewPanel } from "@/components/teacher/SubmissionReviewPanel";
 import {
@@ -55,7 +61,7 @@ interface StudentDetail {
 }
 
 interface PageProps {
-  searchParams: Promise<{ id?: string; lesson?: string; reviewLesson?: string }>;
+  searchParams: Promise<RosterFilter & { id?: string; lesson?: string; reviewLesson?: string }>;
 }
 
 type LessonReview = {
@@ -74,12 +80,14 @@ type LessonReview = {
  * @returns {JSX.Element} The lesson card JSX element.
  */
 function LessonCard({
+  filter,
   lesson,
   index,
   scrollTarget,
   studentId,
   review,
 }: {
+  filter: RosterFilter;
   lesson: StudentDetailLesson;
   index: number;
   scrollTarget: number;
@@ -143,7 +151,10 @@ function LessonCard({
         )}
       </div>
       <Link
-        href={`/teacher/students?${new URLSearchParams({ id: studentId, reviewLesson: lesson.id })}#lesson-responses`}
+        href={rosterHref(
+          `/teacher/students?${new URLSearchParams({ id: studentId, reviewLesson: lesson.id })}#lesson-responses`,
+          filter,
+        )}
         aria-label={`Review responses for ${lesson.title}`}
         aria-current={review !== undefined ? "true" : undefined}
         className="inline-block text-sm font-medium text-primary underline"
@@ -195,11 +206,13 @@ function LessonResponses({ review }: { review: LessonReview | null }) {
  * @returns {JSX.Element} The student detail view JSX element.
  */
 function StudentDetailView({
+  filter,
   detail,
   row,
   scrollTarget,
   review,
 }: {
+  filter: RosterFilter;
   detail: StudentDetail;
   row?: StudentRow;
   scrollTarget: number;
@@ -224,11 +237,11 @@ function StudentDetailView({
     <div className="space-y-6" data-testid="teacher-student-detail">
       <div className="flex items-center gap-4">
         <Link
-          href="/teacher/students"
+          href={rosterHref("/teacher/students", filter)}
           className="text-sm text-muted-foreground hover:text-foreground transition-colors"
           data-testid="teacher-student-detail-back-link"
         >
-          ← Back to all students
+          {filter.classId || filter.q ? "← Back to results" : "← Back to all students"}
         </Link>
       </div>
 
@@ -286,6 +299,7 @@ function StudentDetailView({
             <div className="grid grid-cols-1 gap-3">
               {unit.lessons.map((lesson, index) => (
                 <LessonCard
+                  filter={filter}
                   key={lesson.id}
                   lesson={lesson}
                   index={index}
@@ -310,30 +324,34 @@ function StudentDetailView({
  * @returns {JSX.Element} The rendered students page JSX.
  */
 export default async function StudentsPage({ searchParams }: PageProps) {
-  const claims = await requireTeacherSessionClaims("/auth/login");
-  const { id: selectedId, lesson: lessonParam, reviewLesson } = await searchParams;
+  const params = await searchParams;
+  const filter = rosterFilter(params);
+  const { id: selectedId, lesson: lessonParam, reviewLesson } = params;
+  const scope = await teacherRosterScope(filter.classId);
 
   const scrollTarget = lessonParam != null ? parseInt(lessonParam, 10) - 1 : -1;
 
   const dashboardData: {
+    classes: { id: string; name: string }[];
     teacher: { username: string; organizationName: string; organizationId: string };
     students: StudentRow[];
   } | null = await fetchInternalQuery(internal.teacher.getTeacherDashboardData, {
-    userId: claims.sub,
+    ...scope,
+    ...filter,
   });
 
   const students = dashboardData?.students ?? [];
 
   let detail: StudentDetail | null = null;
   let exposureCandidates: Im3GraphExposureCandidate[] | null = [];
-  if (selectedId) {
+  if (selectedId && students.some((s) => s.id === selectedId)) {
     [detail, exposureCandidates] = await Promise.all([
       fetchInternalQuery(internal.teacher.getTeacherStudentDetail, {
-        userId: claims.sub,
+        ...scope,
         studentId: selectedId,
       }),
       fetchInternalQuery(internal.learningEvidence.getIm3GraphTeacherExposureCandidates, {
-        teacherId: claims.sub,
+        teacherId: scope.userId,
       }).catch(() => null),
     ]);
   }
@@ -348,7 +366,7 @@ export default async function StudentsPage({ searchParams }: PageProps) {
       ? {
           lessonId: reviewTarget.id,
           detail: await fetchInternalQuery(internal.teacher.getSubmissionDetail, {
-            userId: claims.sub,
+            ...scope,
             studentId: reviewStudent.id,
             lessonId: reviewTarget.id,
             studentName: reviewStudent.displayName ?? reviewStudent.username,
@@ -365,13 +383,23 @@ export default async function StudentsPage({ searchParams }: PageProps) {
             : "Students"}
         </h1>
         <p className="text-muted-foreground text-sm">
-          {showDetail ? "Lesson progress detail" : `${students.length} enrolled`}
+          {showDetail
+            ? "Lesson progress detail"
+            : `${students.length} ${filter.q ? "found" : "enrolled"}`}
         </p>
       </div>
 
+      {!showDetail && (
+        <TeacherRosterFilter
+          filter={filter}
+          page="/teacher/students"
+          classes={dashboardData?.classes ?? []}
+        />
+      )}
       {showDetail ? (
         <>
           <StudentDetailView
+            filter={filter}
             detail={detail!}
             row={students.find((student) => student.id === selectedId)}
             scrollTarget={scrollTarget}
@@ -384,7 +412,9 @@ export default async function StudentsPage({ searchParams }: PageProps) {
           ) : (
             <Im3GraphExposureForm
               candidates={exposureCandidates.filter(
-                (candidate) => candidate.studentId === selectedId,
+                (candidate) =>
+                  candidate.studentId === selectedId &&
+                  (!filter.classId || candidate.classId === filter.classId),
               )}
             />
           )}
@@ -392,7 +422,11 @@ export default async function StudentsPage({ searchParams }: PageProps) {
       ) : (
         <div className="grid gap-3" data-testid="teacher-student-list">
           {students.length === 0 ? (
-            <p className="text-center text-muted-foreground py-12">No students enrolled.</p>
+            <p className="text-center text-muted-foreground py-12">
+              {filter.classId || filter.q
+                ? "No students match these filters."
+                : "No students enrolled."}
+            </p>
           ) : (
             students.map((student) => {
               const isSelected = student.id === selectedId;
@@ -408,7 +442,7 @@ export default async function StudentsPage({ searchParams }: PageProps) {
                   <div className="flex items-center justify-between">
                     <div>
                       <Link
-                        href={`/teacher/students?id=${student.id}`}
+                        href={rosterHref(`/teacher/students?id=${student.id}`, filter)}
                         className="font-medium text-foreground hover:text-primary transition-colors"
                       >
                         {student.displayName ?? student.username}

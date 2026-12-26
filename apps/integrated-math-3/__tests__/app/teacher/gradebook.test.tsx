@@ -204,14 +204,14 @@ describe("GradebookPage", () => {
     vi.clearAllMocks();
   });
 
-  it("renders gradebook heading", async () => {
+  it("names the lesson progress table", async () => {
     const { fetchInternalQuery } = await import("@/lib/convex/server");
     vi.mocked(fetchInternalQuery).mockResolvedValue(createMockGradebookData());
 
     const { default: GradebookPage } = await import("@/app/teacher/gradebook/page");
     const jsx = await GradebookPage({ searchParams: Promise.resolve({ unit: "1" }) });
     render(jsx);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/gradebook/i);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/^Lesson progress$/i);
   });
 
   it("renders 5 student rows and 8 lesson columns", async () => {
@@ -358,4 +358,35 @@ describe("GradebookPage", () => {
 
     expect(screen.getByText(/no data for this unit/i)).toBeInTheDocument();
   });
+});
+
+it("numbers lessons by module and order and keeps the whole title visible without a tooltip", async () => {
+  const { fetchInternalQuery } = await import("@/lib/convex/server");
+  const { default: Page } = await import("@/app/teacher/gradebook/page");
+  vi.mocked(fetchInternalQuery).mockResolvedValueOnce(
+    createMockGradebookData({ classes: [{ id: "one", name: "Morning" }] }),
+  );
+  render(await Page({ searchParams: Promise.resolve({ unit: "5", classId: "one", q: "Al" }) }));
+  expect(fetchInternalQuery).toHaveBeenCalledWith("mock", {
+    userId: "p1",
+    unitNumber: 5,
+    classId: "one",
+    q: "Al",
+    now: expect.any(Number),
+  });
+  expect(screen.getByRole("columnheader", { name: /5\.11.*Unit Test/ })).toBeVisible();
+  expect(screen.getByText("Intro to Quadratics")).not.toHaveClass("truncate");
+  expect(screen.getByRole("region", { name: "Lesson progress" })).toHaveAttribute("tabindex", "0");
+  expect(screen.getByRole("link", { name: "U2" })).toHaveAttribute(
+    "href",
+    "/teacher/gradebook?unit=2&classId=one&q=Al",
+  );
+  expect(screen.getByRole("link", { name: "View scores by standard" })).toHaveAttribute(
+    "href",
+    "/teacher/competency?classId=one&q=Al",
+  );
+  expect(screen.getAllByTestId("teacher-gradebook-cell")[0]).toHaveAttribute(
+    "href",
+    "/teacher/students?id=s1&reviewLesson=l1&classId=one&q=Al#lesson-responses",
+  );
 });

@@ -2,8 +2,12 @@ import { describe, it, expect, vi } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import TeacherLayout from "@/app/teacher/layout";
 
-const mock = vi.hoisted(() => ({ path: vi.fn(), session: vi.fn() }));
-vi.mock("next/navigation", () => ({ usePathname: mock.path }));
+const mock = vi.hoisted(() => ({
+  path: vi.fn(),
+  search: vi.fn(() => new URLSearchParams()),
+  session: vi.fn(),
+}));
+vi.mock("next/navigation", () => ({ usePathname: mock.path, useSearchParams: mock.search }));
 vi.mock("@/lib/auth/server", () => ({ requireTeacherSessionClaims: mock.session }));
 
 const links = [
@@ -44,4 +48,17 @@ describe("Teacher navigation", () => {
     }
     expect(menu.getByRole("link", { current: "page" })).toHaveAccessibleName(current);
   });
+});
+
+it("keeps filters only between roster pages and drops a student ID and answer link", async () => {
+  mock.path.mockReturnValue("/teacher/students");
+  mock.search.mockReturnValue(new URLSearchParams("id=one&reviewLesson=l1&classId=c1&q=Al+Smith"));
+  render(await TeacherLayout({ children: "Roster" }));
+  for (const [name, path] of links) {
+    const scoped = ["Students", "Dashboard", "Gradebook", "Scores by standard"].includes(name);
+    expect(screen.getByRole("link", { name })).toHaveAttribute(
+      "href",
+      scoped ? path + "?classId=c1&q=Al+Smith" : path,
+    );
+  }
 });

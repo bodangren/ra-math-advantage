@@ -1,5 +1,11 @@
+import {
+  TeacherRosterFilter,
+  rosterFilter,
+  rosterHref,
+  type RosterFilter,
+} from "@/components/teacher/TeacherRosterFilter";
 import Link from "next/link";
-import { requireTeacherSessionClaims } from "@/lib/auth/server";
+import { teacherRosterScope } from "@/app/teacher/roster";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import {
   cellBgClass,
@@ -16,7 +22,7 @@ const phaseStatus = {
 };
 
 interface PageProps {
-  searchParams: Promise<{ unit?: string }>;
+  searchParams: Promise<RosterFilter & { unit?: string }>;
 }
 
 /**
@@ -25,15 +31,20 @@ interface PageProps {
  * @returns {JSX.Element} The rendered GradebookPage JSX.
  */
 export default async function GradebookPage({ searchParams }: PageProps) {
-  const claims = await requireTeacherSessionClaims("/auth/login");
-  const { unit } = await searchParams;
+  const params = await searchParams;
+  const { unit } = params;
+  const filter = rosterFilter(params);
   const unitNumber = Math.max(1, Math.min(UNIT_COUNT, parseInt(unit ?? "1", 10) || 1));
 
-  const data: { rows: GradebookRow[]; lessons: GradebookLesson[] } | null =
-    await fetchInternalQuery(internal.teacher.getTeacherGradebookData, {
-      userId: claims.sub,
-      unitNumber,
-    });
+  const data: {
+    classes: { id: string; name: string }[];
+    rows: GradebookRow[];
+    lessons: GradebookLesson[];
+  } | null = await fetchInternalQuery(internal.teacher.getTeacherGradebookData, {
+    ...(await teacherRosterScope()),
+    unitNumber,
+    ...filter,
+  });
 
   const rows = data?.rows ?? [];
   const lessons = data?.lessons ?? [];
@@ -42,23 +53,32 @@ export default async function GradebookPage({ searchParams }: PageProps) {
     <div className="max-w-6xl mx-auto space-y-8 py-8" data-testid="teacher-gradebook">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="space-y-1">
-          <h1 className="text-3xl font-display font-bold text-foreground">Gradebook</h1>
+          <h1 className="text-3xl font-display font-bold text-foreground">Lesson progress</h1>
           <p className="text-sm text-muted-foreground">
             The table shows phase progress. Select a status to review answers and scores.
           </p>
-          <Link href="/teacher/competency" className="text-sm text-primary underline">
+          <Link
+            href={rosterHref("/teacher/competency", filter)}
+            className="text-sm text-primary underline"
+          >
             View scores by standard
           </Link>
         </div>
         <GradebookExportButton rows={rows} lessons={lessons} />
       </div>
 
+      <TeacherRosterFilter
+        filter={filter}
+        page="/teacher/gradebook"
+        classes={data?.classes ?? []}
+        unit={String(unitNumber)}
+      />
       {/* Unit selector */}
       <div className="flex flex-wrap gap-2">
         {Array.from({ length: UNIT_COUNT }, (_, i) => i + 1).map((u) => (
           <Link
             key={u}
-            href={`/teacher/gradebook?unit=${u}`}
+            href={rosterHref(`/teacher/gradebook?unit=${u}`, filter)}
             className={[
               "px-3 py-1.5 rounded-md text-sm font-mono-num font-medium border transition-colors",
               u === unitNumber
@@ -72,20 +92,30 @@ export default async function GradebookPage({ searchParams }: PageProps) {
       </div>
 
       {/* Grid */}
-      <div className="rounded-xl border border-border overflow-x-auto">
+      <div
+        role="region"
+        aria-label="Lesson progress"
+        tabIndex={0}
+        className="rounded-xl border border-border overflow-x-auto"
+      >
         <table className="w-full text-xs">
           <thead className="bg-muted/50 border-b border-border">
             <tr>
-              <th className="text-left px-4 py-3 font-medium text-muted-foreground min-w-32 sticky left-0 bg-muted/50">
+              <th className="text-left px-4 py-3 font-medium text-muted-foreground min-w-28 max-w-32 sticky left-0 bg-card">
                 Student
               </th>
               {lessons.map((lesson) => (
                 <th
                   key={lesson.lessonId}
-                  className="text-center px-2 py-3 font-medium text-muted-foreground min-w-24"
-                  title={lesson.lessonTitle}
+                  scope="col"
+                  className="text-center px-2 py-3 font-medium text-muted-foreground min-w-48 align-top"
                 >
-                  <span className="block truncate max-w-20 mx-auto">{lesson.lessonTitle}</span>
+                  <span className="block font-semibold text-foreground">
+                    Lesson {unitNumber}.{lesson.orderIndex}
+                  </span>
+                  <span className="block text-balance [overflow-wrap:anywhere]">
+                    {lesson.lessonTitle}
+                  </span>
                 </th>
               ))}
             </tr>
@@ -97,16 +127,18 @@ export default async function GradebookPage({ searchParams }: PageProps) {
                   colSpan={lessons.length + 1}
                   className="px-4 py-8 text-center text-muted-foreground"
                 >
-                  No data for this unit.
+                  {filter.q || filter.classId
+                    ? "No students match these filters."
+                    : "No data for this unit."}
                 </td>
               </tr>
             ) : (
               rows.map((row) => (
                 <tr key={row.studentId} className="hover:bg-muted/10 transition-colors">
-                  <td className="px-4 py-2 font-medium text-foreground sticky left-0 bg-card">
+                  <td className="px-3 py-2 font-medium text-foreground sticky left-0 max-w-32 [overflow-wrap:anywhere] bg-card">
                     <Link
-                      href={`/teacher/students?id=${row.studentId}`}
-                      className="hover:text-primary transition-colors"
+                      href={rosterHref(`/teacher/students?id=${row.studentId}`, filter)}
+                      className="underline hover:text-primary transition-colors"
                     >
                       {row.displayName}
                     </Link>
@@ -117,7 +149,10 @@ export default async function GradebookPage({ searchParams }: PageProps) {
                       className={`text-center px-2 py-2 ${cellBgClass(cell.color)}`}
                     >
                       <Link
-                        href={`/teacher/students?${new URLSearchParams({ id: row.studentId, reviewLesson: cell.lesson.lessonId })}#lesson-responses`}
+                        href={rosterHref(
+                          `/teacher/students?${new URLSearchParams({ id: row.studentId, reviewLesson: cell.lesson.lessonId })}#lesson-responses`,
+                          filter,
+                        )}
                         aria-label={`Review ${cell.lesson.lessonTitle} for ${row.displayName}, ${phaseStatus[cell.completionStatus]}`}
                         className="flex min-h-11 items-center justify-center hover:underline"
                         title={`${cell.lesson.lessonTitle} - ${phaseStatus[cell.completionStatus]}`}

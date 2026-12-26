@@ -167,6 +167,7 @@ describe("StudentsPage", () => {
 
     expect(query).toHaveBeenCalledTimes(4);
     expect(query).toHaveBeenLastCalledWith("teacher.getSubmissionDetail", {
+      now: expect.any(Number),
       userId: "teacher-1",
       studentId: "student-1",
       lessonId: "lesson-2",
@@ -479,3 +480,73 @@ it.each([false, true])(
     expect(!!screen.queryByRole("button", { name: /Reset password for/ })).toBe(canResetPassword);
   },
 );
+
+it("keeps the class on response reads, links and graph confirmations", async () => {
+  const { fetchInternalQuery } = await import("@/lib/convex/server");
+  const candidates = ["one", "two"].map((classId) => ({
+    classId,
+    className: "Period " + classId,
+    studentName: "John",
+    studentId: "student-1",
+    lessonTitle: "Graph",
+    submissionId: "answer",
+    submittedAt: 1710123456000,
+    score: null,
+    maxScore: null,
+    response: "Graph",
+  }));
+  const query = vi.mocked(fetchInternalQuery);
+  query
+    .mockResolvedValueOnce({ ...mockDashboardData, classes: [{ id: "one", name: "Morning" }] })
+    .mockResolvedValueOnce(mockStudentDetail)
+    .mockResolvedValueOnce(candidates)
+    .mockResolvedValueOnce(null);
+  const { default: Page } = await import("@/app/teacher/students/page");
+  render(
+    await Page({
+      searchParams: Promise.resolve({
+        classId: "one",
+        q: "Doe",
+        id: "student-1",
+        reviewLesson: "lesson-1",
+      }),
+    }),
+  );
+  expect(query).toHaveBeenCalledWith("teacher.getTeacherStudentDetail", {
+    userId: "teacher-1",
+    studentId: "student-1",
+    classId: "one",
+    now: expect.any(Number),
+  });
+  expect(query).toHaveBeenLastCalledWith(
+    "teacher.getSubmissionDetail",
+    expect.objectContaining({ classId: "one", lessonId: "lesson-1" }),
+  );
+  expect(screen.queryByText(/Period two/)).toBeNull();
+  expect(screen.getByText(/Period one/)).toBeInTheDocument();
+  expect(screen.getByTestId("teacher-student-detail-back-link")).toHaveAttribute(
+    "href",
+    "/teacher/students?classId=one&q=Doe",
+  );
+  expect(
+    screen.getByRole("link", { name: "Review responses for Graphing Quadratics" }),
+  ).toHaveAttribute(
+    "href",
+    "/teacher/students?id=student-1&reviewLesson=lesson-1&classId=one&q=Doe#lesson-responses",
+  );
+});
+it("does not open a student excluded by the current filters", async () => {
+  const { fetchInternalQuery } = await import("@/lib/convex/server");
+  const query = vi.mocked(fetchInternalQuery);
+  query.mockClear().mockResolvedValueOnce({
+    ...mockDashboardData,
+    classes: [{ id: "one", name: "Morning" }],
+    students: [],
+  });
+  const { default: Page } = await import("@/app/teacher/students/page");
+  render(
+    await Page({ searchParams: Promise.resolve({ classId: "one", q: "None", id: "student-1" }) }),
+  );
+  expect(query).toHaveBeenCalledTimes(1);
+  expect(screen.getByText("No students match these filters.")).toBeVisible();
+});

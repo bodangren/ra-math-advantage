@@ -189,7 +189,7 @@ describe("TeacherDashboardPage", () => {
     const { default: TeacherDashboard } = await import("@/app/teacher/dashboard/page");
     const jsx = await TeacherDashboard();
     render(jsx);
-    expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
+    expect(screen.queryByRole("combobox", { name: /module/i })).not.toBeInTheDocument();
   });
 
   it("links to the actual unscored answer, graph confirmation and check-in reasons", async () => {
@@ -279,4 +279,45 @@ describe("TeacherDashboardPage", () => {
     expect(review).toHaveTextContent(/Graph confirmations are unavailable/);
     expect(review).toHaveTextContent(/Quadratics/);
   });
+});
+
+it("keeps the roster on review links and hides a confirmation from a different class", async () => {
+  const { fetchInternalQuery } = await import("@/lib/convex/server");
+  const mock = vi.mocked(fetchInternalQuery);
+  const data = await fetchInternalQuery("mock", {});
+  mock
+    .mockResolvedValueOnce({
+      ...data,
+      classes: [
+        { id: "one", name: "Morning" },
+        { id: "two", name: "Evening" },
+      ],
+    })
+    .mockResolvedValueOnce([
+      { studentId: "s3", classId: "two" },
+      { studentId: "s1", classId: "one" },
+    ]);
+  const { default: Page } = await import("@/app/teacher/dashboard/page");
+  render(await Page({ searchParams: Promise.resolve({ classId: "one", q: "  A " }) }));
+  expect(mock).toHaveBeenCalledWith("mock", {
+    userId: "p1",
+    classId: "one",
+    q: "A",
+    now: expect.any(Number),
+  });
+  expect(screen.getByRole("combobox", { name: "Class" })).toHaveValue("one");
+  const reviews = within(screen.getByRole("region", { name: "To review" }));
+  expect(reviews.queryByRole("link", { name: /Carol/ })).toBeNull();
+  expect(reviews.getByRole("link", { name: /Confirm graph/ })).toHaveAttribute(
+    "href",
+    "/teacher/students?id=s1&classId=one&q=A#graph-confirmation",
+  );
+  expect(reviews.getByRole("link", { name: /Quadratics/ })).toHaveAttribute(
+    "href",
+    "/teacher/students?id=s1&reviewLesson=lesson1&classId=one&q=A#lesson-responses",
+  );
+  expect(within(screen.getByRole("table")).getByRole("link", { name: "Alice" })).toHaveAttribute(
+    "href",
+    "/teacher/students?id=s1&classId=one&q=A",
+  );
 });

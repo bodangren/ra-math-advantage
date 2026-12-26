@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { rosterFilter, rosterHref } from "./TeacherRosterFilter";
+import { usePathname, useSearchParams } from "next/navigation";
 import { cn } from "@/lib/utils";
 
 const navItems = [
@@ -17,6 +18,13 @@ const navItems = [
   { href: "/settings", label: "Settings" },
 ];
 
+const rosterPages = [
+  "/teacher/dashboard",
+  "/teacher/students",
+  "/teacher/gradebook",
+  "/teacher/competency",
+];
+
 export function TeacherNavigation() {
   const path = usePathname();
   const section = path.startsWith("/teacher/students/")
@@ -24,13 +32,20 @@ export function TeacherNavigation() {
     : path.startsWith("/teacher/lesson/")
       ? "/teacher/units"
       : path;
+  const params = useSearchParams();
+  const filter = rosterPages.includes(section)
+    ? rosterFilter({
+        classId: params.get("classId") ?? undefined,
+        q: params.get("q") ?? undefined,
+      })
+    : {};
   return (
     <nav aria-label="Teacher navigation" className="border-b border-border print:hidden">
       <ul className="mx-auto flex max-w-6xl flex-wrap gap-1 py-2">
         {navItems.map(({ href, label }) => (
           <li key={href}>
             <Link
-              href={href}
+              href={rosterPages.includes(href) ? rosterHref(href, filter) : href}
               aria-current={section === href ? "page" : undefined}
               className={cn(
                 "flex min-h-11 items-center rounded-md px-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:px-3",

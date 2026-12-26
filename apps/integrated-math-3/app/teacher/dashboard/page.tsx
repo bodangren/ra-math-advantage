@@ -1,5 +1,11 @@
+import {
+  TeacherRosterFilter,
+  rosterFilter,
+  rosterHref,
+  type RosterFilter,
+} from "@/components/teacher/TeacherRosterFilter";
 import Link from "next/link";
-import { requireTeacherSessionClaims } from "@/lib/auth/server";
+import { teacherRosterScope } from "@/app/teacher/roster";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import { TeacherPriorities } from "@math-platform/app-shell/components";
 import {
@@ -22,6 +28,7 @@ interface StudentRow extends AssignedWork {
 }
 
 interface TeacherDashboardData {
+  classes: { id: string; name: string }[];
   teacher: {
     username: string;
     organizationName: string;
@@ -31,10 +38,12 @@ interface TeacherDashboardData {
 }
 
 function PriorityLink({
+  filter,
   student,
   reason,
   target = "",
 }: {
+  filter: RosterFilter;
   student: StudentRow;
   reason: string;
   target?: string;
@@ -42,7 +51,7 @@ function PriorityLink({
   return (
     <Link
       className="block min-h-11 text-foreground hover:text-primary"
-      href={`/teacher/students?id=${student.id}${target}`}
+      href={rosterHref(`/teacher/students?id=${student.id}${target}`, filter)}
     >
       <span className="font-medium underline">{student.displayName ?? student.username}</span>
       <span className="block text-muted-foreground">{reason}</span>
@@ -50,8 +59,7 @@ function PriorityLink({
   );
 }
 
-function getActiveTodayCount(students: StudentRow[]): number {
-  const now = Date.now();
+function getActiveTodayCount(students: StudentRow[], now: number): number {
   return students.filter((s) => {
     if (!s.lastActive) return false;
     const diff = now - new Date(s.lastActive).getTime();
@@ -59,23 +67,38 @@ function getActiveTodayCount(students: StudentRow[]): number {
   }).length;
 }
 
-export default async function TeacherDashboardPage() {
-  const claims = await requireTeacherSessionClaims("/auth/login");
+export default async function TeacherDashboardPage({
+  searchParams,
+}: { searchParams?: Promise<RosterFilter> } = {}) {
+  const filter = rosterFilter(await searchParams);
+  const empty =
+    filter.q || filter.classId ? "No students match these filters." : "No students enrolled.";
 
-  const [data, candidates]: [TeacherDashboardData | null, { studentId: string }[] | null] =
-    await Promise.all([
-      fetchInternalQuery(internal.teacher.getTeacherDashboardData, { userId: claims.sub }),
-      fetchInternalQuery(internal.learningEvidence.getIm3GraphTeacherExposureCandidates, {
-        teacherId: claims.sub,
-      }).catch(() => null),
-    ]);
+  const scope = await teacherRosterScope();
+  const [data, candidates]: [
+    TeacherDashboardData | null,
+    { studentId: string; classId: string }[] | null,
+  ] = await Promise.all([
+    fetchInternalQuery(internal.teacher.getTeacherDashboardData, {
+      ...scope,
+      ...filter,
+    }),
+    fetchInternalQuery(internal.learningEvidence.getIm3GraphTeacherExposureCandidates, {
+      teacherId: scope.userId,
+    }).catch(() => null),
+  ]);
   if (!data) return <p role="alert">Teacher dashboard is unavailable.</p>;
   const { students } = data;
   const orgName = data.teacher.organizationName;
-  const graphStudents = new Set(candidates?.map((candidate) => candidate.studentId));
+  const graphStudents = new Set(
+    candidates
+      ?.filter((c) => !filter.classId || c.classId === filter.classId)
+      .map((candidate) => candidate.studentId),
+  );
   const review = students.flatMap((student) => {
     const links = student.reviewLessons.map((lesson) => (
       <PriorityLink
+        filter={filter}
         key={student.id + ":" + lesson.id}
         student={student}
         reason={`Answer without a score in ${lesson.title}`}
@@ -85,6 +108,7 @@ export default async function TeacherDashboardPage() {
     if (graphStudents.has(student.id))
       links.push(
         <PriorityLink
+          filter={filter}
           key={student.id}
           student={student}
           reason="Confirm graph instruction for Lesson 1.1"
@@ -102,26 +126,29 @@ export default async function TeacherDashboardPage() {
       ]
         .filter(Boolean)
         .join(" · ");
-      return reason ? [<PriorityLink key={student.id} student={student} reason={reason} />] : [];
+      return reason
+        ? [<PriorityLink filter={filter} key={student.id} student={student} reason={reason} />]
+        : [];
     });
   const totalProgress = students.reduce((sum, student) => sum + student.progressPercentage, 0);
   const avgProgress = students.length
     ? `${Math.round((totalProgress * 10) / students.length) / 10}%`
     : "—";
 
-  const activeToday = getActiveTodayCount(students);
+  const activeToday = getActiveTodayCount(students, scope.now);
 
   return (
-    <div className="max-w-5xl mx-auto space-y-10 py-8">
+    <div className="max-w-5xl mx-auto space-y-4 py-4 sm:space-y-6 sm:py-6">
       <div className="space-y-1">
         <p className="text-sm text-muted-foreground font-mono-num">{orgName}</p>
         <h1 className="text-3xl font-display font-bold text-foreground">Teacher Dashboard</h1>
       </div>
 
+      <TeacherRosterFilter filter={filter} page="/teacher/dashboard" classes={data.classes} />
       <TeacherPriorities
         review={
           !students.length ? (
-            "No students enrolled."
+            empty
           ) : (
             <>
               {review}
@@ -134,11 +161,7 @@ export default async function TeacherDashboardPage() {
           )
         }
         checkIn={
-          !students.length
-            ? "No students enrolled."
-            : checkIn.length
-              ? checkIn
-              : "No students need a check-in."
+          !students.length ? empty : checkIn.length ? checkIn : "No students need a check-in."
         }
       />
 
@@ -190,7 +213,7 @@ export default async function TeacherDashboardPage() {
             {students.length === 0 ? (
               <tr>
                 <td colSpan={6} className="px-4 py-8 text-center text-muted-foreground">
-                  No students enrolled.
+                  {empty}
                 </td>
               </tr>
             ) : (
@@ -198,7 +221,7 @@ export default async function TeacherDashboardPage() {
                 <tr key={student.id} className="hover:bg-muted/20 transition-colors">
                   <td className="px-4 py-3">
                     <Link
-                      href={`/teacher/students?id=${student.id}`}
+                      href={rosterHref(`/teacher/students?id=${student.id}`, filter)}
                       className="font-medium text-foreground hover:text-primary transition-colors"
                     >
                       {student.displayName ?? student.username}
