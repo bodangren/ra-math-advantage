@@ -12,6 +12,7 @@ import instructions from "../curriculum/lesson-instructions.json";
 import { internalQuery, internalMutation, type QueryCtx } from "./_generated/server";
 import { v, ConvexError, type Infer } from "convex/values";
 import { activeProfile } from "./auth";
+import { checkpointPaper } from "./schema";
 import { lessons as module1 } from "./seed/seed_module_1_lessons";
 import { lessonsData as module2 } from "./seed/seed_module_2_lessons";
 import { lessonsData as module3 } from "./seed/seed_module_3_lessons";
@@ -708,6 +709,82 @@ export const getDashboardData = internalQuery({
   },
 });
 
+async function classCheckpoint(ctx: QueryCtx, teacherId: Id<"profiles">, assignment: string) {
+  const teacher = await activeProfile(ctx, teacherId);
+  if (!teacher || teacher.role === "student") return null;
+  const id = ctx.db.normalizeId("class_lessons", assignment);
+  const target = id && (await ctx.db.get(id));
+  if (!target || target._id !== assignment) return null;
+  const room = await ctx.db.get(target.classId);
+  if (!room || room.archived || room.teacherId !== teacherId) return null;
+  const lesson = await ctx.db.get(target.lessonId);
+  const record = lesson && (await publishedLesson(ctx, lesson.slug));
+  if (!lesson || !record || record.lesson._id !== target.lessonId) return null;
+  const { published } = record;
+  const item = lessonPractice(lesson.slug, {
+    title: published.title!,
+    version: published.version,
+  });
+  if (!item || !(await lessonNotes(ctx, published))) return null;
+  const standards = await lessonStandards(ctx, published, lesson.slug);
+  if (!standards) return null;
+  const match = await findActivity(ctx, published._id, assignment);
+  if (!match) return null;
+  return { teacher, room, target, lesson, item, standards, activity: match.activity };
+}
+
+async function classAttempt(
+  ctx: QueryCtx,
+  scope: NonNullable<Awaited<ReturnType<typeof classCheckpoint>>>,
+  row: Doc<"activity_submissions">,
+) {
+  if (row.activityId !== scope.activity?._id) return null;
+  const student = await activeProfile(ctx, row.userId);
+  if (!student || student.organizationId !== scope.teacher.organizationId) return null;
+  const since = await membership(ctx, student, scope.room, scope.target.assignedAt);
+  if (since === null || row.submittedAt < since) return null;
+  const attempt = verifiedAttempt(scope.item, row);
+  if (!attempt) return null;
+  return {
+    submissionId: row._id,
+    student: student.displayName?.trim() || student.username,
+    username: student.username,
+    attemptNumber: attempt.state.attemptNumber,
+    submittedAt: row.submittedAt,
+    parts: attempt.parts,
+    ...(row.paper && { paper: row.paper }),
+  };
+}
+
+export const reviewCheckpointPaper = internalMutation({
+  args: {
+    teacherId: v.id("profiles"),
+    classId: v.id("classes"),
+    submissionId: v.id("activity_submissions"),
+    expectedAt: v.union(v.number(), v.null()),
+    outcome: checkpointPaper.fields.outcome,
+  },
+  returns: v.boolean(),
+  handler: async (ctx, { teacherId, classId, submissionId, expectedAt, outcome }) => {
+    const row = await ctx.db.get(submissionId);
+    const now = Date.now();
+    if (!row || row.submittedAt > now) return false;
+    // The final segment identifies the assignment. Verify the full activity ID below.
+    const activity = await ctx.db.get(row.activityId);
+    const assignment = activity?.stableActivityId?.split(".").at(-1);
+    if (!assignment || assignment === "personal") return false;
+    const scope = await classCheckpoint(ctx, teacherId, assignment);
+    if (!scope || scope.room._id !== classId || !(await classAttempt(ctx, scope, row)))
+      return false;
+    if (row.paper?.outcome === outcome) return true;
+    if ((row.paper?.reviewedAt ?? null) !== expectedAt) return false;
+    // Keep revisions distinct even if the teacher corrects an observation in the same millisecond.
+    const reviewedAt = Math.max(now, (expectedAt ?? 0) + 1);
+    await ctx.db.patch(submissionId, { paper: { outcome, reviewedAt } });
+    return true;
+  },
+});
+
 export const getClassAnswers = internalQuery({
   args: { teacherId: v.id("profiles"), assignment: v.string(), cursor: v.optional(v.string()) },
   returns: v.union(
@@ -721,6 +798,8 @@ export const getClassAnswers = internalQuery({
       standards: v.array(v.object({ code: v.string(), isPrimary: v.boolean() })),
       submissions: v.array(
         v.object({
+          submissionId: v.id("activity_submissions"),
+          paper: v.optional(checkpointPaper),
           student: v.string(),
           username: v.string(),
           attemptNumber: v.number(),
@@ -731,27 +810,9 @@ export const getClassAnswers = internalQuery({
     }),
   ),
   handler: async (ctx, { teacherId, assignment, cursor }) => {
-    const teacher = await activeProfile(ctx, teacherId);
-    if (!teacher || teacher.role === "student") return null;
-    const id = ctx.db.normalizeId("class_lessons", assignment);
-    const target = id && (await ctx.db.get(id));
-    if (!target || target._id !== assignment) return null;
-    const room = await ctx.db.get(target.classId);
-    if (!room || room.archived || room.teacherId !== teacherId) return null;
-    const lesson = await ctx.db.get(target.lessonId);
-    const record = lesson && (await publishedLesson(ctx, lesson.slug));
-    if (!lesson || !record || record.lesson._id !== target.lessonId) return null;
-    const { published } = record;
-    const item = lessonPractice(lesson.slug, {
-      title: published.title!,
-      version: published.version,
-    });
-    if (!item || !(await lessonNotes(ctx, published))) return null;
-    const standards = await lessonStandards(ctx, published, lesson.slug);
-    if (!standards) return null;
-    const match = await findActivity(ctx, published._id, assignment);
-    if (!match) return null;
-    const { activity } = match;
+    const scope = await classCheckpoint(ctx, teacherId, assignment);
+    if (!scope) return null;
+    const { activity, room, lesson, item, standards } = scope;
     const page =
       activity &&
       (await ctx.db
@@ -761,19 +822,8 @@ export const getClassAnswers = internalQuery({
         .paginate({ numItems: 20, cursor: cursor ?? null }));
     const submissions = [];
     for (const row of page?.page ?? []) {
-      const student = await activeProfile(ctx, row.userId);
-      if (!student || student.organizationId !== teacher.organizationId) continue;
-      const since = await membership(ctx, student, room, target.assignedAt);
-      if (since === null || row.submittedAt < since) continue;
-      const attempt = verifiedAttempt(item, row);
-      if (attempt)
-        submissions.push({
-          student: student.displayName?.trim() || student.username,
-          username: student.username,
-          attemptNumber: attempt.state.attemptNumber,
-          submittedAt: row.submittedAt,
-          parts: attempt.parts,
-        });
+      const attempt = await classAttempt(ctx, scope, row);
+      if (attempt) submissions.push(attempt);
     }
     return {
       classId: room._id,

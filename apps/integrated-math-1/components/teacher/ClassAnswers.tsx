@@ -1,3 +1,4 @@
+import { PaperReview, paperColumns } from "@math-platform/lesson-renderer/components";
 import { formatSchoolTime } from "@math-platform/app-shell/components";
 import { PracticeExport } from "./PracticeExport";
 import Link from "next/link";
@@ -50,7 +51,7 @@ export async function ClassAnswers({
       cursor: page.nextCursor,
     });
   const attempts = page.submissions.map(
-    ({ student, username, attemptNumber, submittedAt, parts }) => {
+    ({ student, username, attemptNumber, submittedAt, parts, paper }) => {
       const timestamp = new Date(submittedAt).toISOString();
       const specific = parts[0]?.specific;
       const followUps = parts.slice(1);
@@ -77,6 +78,7 @@ export async function ClassAnswers({
           stageResult(parts, "step"),
           stageResult(parts, "retry"),
           ...dates,
+          ...paperColumns(paper),
         ].join("\t"),
       };
     },
@@ -122,56 +124,67 @@ export async function ClassAnswers({
         <p className="font-medium">{review.title}</p>
       </div>
       {!page.submissions.length && <p>No saved answers on this page.</p>}
-      {page.submissions.map(({ student, username, attemptNumber, submittedAt, parts }, i) => {
-        const timestamp = new Date(submittedAt).toISOString();
-        const specific = parts[0]?.specific;
-        return (
-          <article key={`${submittedAt}-${i}`} className="space-y-3 rounded-panel border p-5">
-            <h3 className="font-display text-xl font-semibold">
-              {student === username ? `@${username}` : `${student} (@${username})`} · Attempt{" "}
-              {attemptNumber}
-            </h3>
-            <time className="text-sm text-secondary-text" dateTime={timestamp}>
-              {formatSchoolTime(submittedAt)}
-            </time>
-            {parts.map((part, index) => (
-              <div key={index} className="space-y-1">
-                {parts[index - 1]?.stage !== part.stage && (
-                  <>
-                    <h4 className="font-semibold">
-                      {part.stage === "checkpoint"
-                        ? "Checkpoint"
-                        : part.stage === "step"
-                          ? "Earlier step"
-                          : "New problem"}
-                    </h4>
-                    {part.stage === "step" && (
-                      <p>{specific ? review.specific.prompt : review.step.prompt}</p>
-                    )}
-                    {part.stage === "retry" && <p>{review.retry.prompt}</p>}
-                  </>
-                )}
-                <p>
-                  Student answer <span className="font-mono-num font-semibold">{part.answer}</span>
-                </p>
-                <p>{result(part)}</p>
-                {part.answeredAt && (
-                  <time className="text-sm text-secondary-text" dateTime={part.answeredAt}>
-                    {formatSchoolTime(part.answeredAt)}
-                  </time>
-                )}
-                {part.specific && (
-                  <>
-                    <p>{review.specific.teacher}</p>
-                    <p className="font-medium">{review.specific.title}</p>
-                    {"source" in review.specific && <p>{review.specific.source}</p>}
-                  </>
-                )}
-              </div>
-            ))}
-          </article>
-        );
-      })}
+      {page.submissions.map(
+        ({ student, username, attemptNumber, submittedAt, parts, submissionId, paper }, i) => {
+          const timestamp = new Date(submittedAt).toISOString();
+          const specific = parts[0]?.specific;
+          return (
+            <article key={`${submittedAt}-${i}`} className="space-y-3 rounded-panel border p-5">
+              <h3 className="font-display text-xl font-semibold">
+                {student === username ? `@${username}` : `${student} (@${username})`} · Attempt{" "}
+                {attemptNumber}
+              </h3>
+              <time className="text-sm text-secondary-text" dateTime={timestamp}>
+                {formatSchoolTime(submittedAt)}
+              </time>
+              {parts.map((part, index) => (
+                <div key={index} className="space-y-1">
+                  {parts[index - 1]?.stage !== part.stage && (
+                    <>
+                      <h4 className="font-semibold">
+                        {part.stage === "checkpoint"
+                          ? "Checkpoint"
+                          : part.stage === "step"
+                            ? "Earlier step"
+                            : "New problem"}
+                      </h4>
+                      {part.stage === "step" && (
+                        <p>{specific ? review.specific.prompt : review.step.prompt}</p>
+                      )}
+                      {part.stage === "retry" && <p>{review.retry.prompt}</p>}
+                    </>
+                  )}
+                  <p>
+                    Student answer{" "}
+                    <span className="font-mono-num font-semibold">{part.answer}</span>
+                  </p>
+                  <p>{result(part)}</p>
+                  {part.answeredAt && (
+                    <time className="text-sm text-secondary-text" dateTime={part.answeredAt}>
+                      {formatSchoolTime(part.answeredAt)}
+                    </time>
+                  )}
+                  {part.specific && (
+                    <>
+                      <p>{review.specific.teacher}</p>
+                      <p className="font-medium">{review.specific.title}</p>
+                      {"source" in review.specific && <p>{review.specific.source}</p>}
+                    </>
+                  )}
+                </div>
+              ))}
+              {submissionId && (
+                <PaperReview
+                  key={submissionId}
+                  classId={page.classId}
+                  submissionId={submissionId}
+                  paper={paper}
+                />
+              )}
+            </article>
+          );
+        },
+      )}
       {earlier && (
         <Link className="btn-secondary" href={`/teacher/dashboard?${earlier}#answers`}>
           Earlier attempts

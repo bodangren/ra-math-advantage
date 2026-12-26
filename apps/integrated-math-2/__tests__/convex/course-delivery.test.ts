@@ -9,7 +9,7 @@ import { completePhase, getLesson, submitAnswer, submitReview } from "../../conv
 import { getCurriculum } from "../../convex/public";
 import { listDrafts, previewDraft, publishLesson } from "../../convex/publication";
 import { getDashboardData } from "../../convex/student";
-import { getGradebook, getStudentEvidence } from "../../convex/teacher";
+import { getGradebook, getStudentEvidence, reviewCheckpointPaper } from "../../convex/teacher";
 import previous from "../../convex/seed/previous-lesson-text.json";
 import { independentText, seedModule } from "../../convex/seed/lesson_content";
 import course from "../../curriculum/lessons.json";
@@ -710,4 +710,112 @@ it("preserves teacher edits and later editions of older math", async () => {
     content: { markdown: "Extra note." },
   });
   expect(await read()).toEqual({ kind: "text", markdown });
+});
+
+async function paperClass() {
+  const fixture = await releaseToClass(course.filter((l) => l.unitNumber === 1));
+  const { ctx, classroom, userId, load, tables } = fixture;
+  const slug = "module-1-lesson-1";
+  const lesson = (await load(slug))!;
+  const assignmentId = lesson.assignmentId;
+  for (const phase of lesson.phases.slice(0, -1))
+    await invoke(completePhase, ctx, { userId, assignmentId, phaseId: phase.id });
+  const phase = (await load(slug))!.phases.at(-1)!;
+  const question = phase.sections[0];
+  if (question.kind !== "question") throw Error("Missing checkpoint");
+  const attempt = { userId, assignmentId, phaseId: phase.id, activityId: question.id };
+  await invoke(submitAnswer, ctx, { ...attempt, answer: "999999", submissionKey: "first" });
+  await invoke(submitAnswer, ctx, {
+    ...attempt,
+    answer: String(questions[slug].answer),
+    submissionKey: "second",
+  });
+  const evidence = (): Promise<FunctionReturnType<typeof internal.teacher.getStudentEvidence>> =>
+    invoke(getStudentEvidence, ctx, { ...classroom, studentId: userId });
+  const [first, second] = tables.activity_submissions;
+  const request = {
+    ...classroom,
+    submissionId: first._id,
+    expectedAt: null,
+    outcome: "independent",
+  };
+  const record = (change = {}) => invoke(reviewCheckpointPaper, ctx, { ...request, ...change });
+  return { ...fixture, evidence, first, second, record, slug };
+}
+
+it("keeps a paper review on the selected checkpoint attempt without changing student results", async () => {
+  const { tables, load, slug, first, second, record, evidence } = await paperClass();
+  const original = structuredClone(tables.activity_submissions);
+  const studentView = await load(slug);
+  const before = await evidence();
+  const start = Date.now();
+  expect(await record()).toBe(true);
+  const after = await evidence();
+  const [correction, miss] = after.submissions;
+  const paper = miss.checkpoint!.paper!;
+  expect(paper.outcome).toBe("independent");
+  expect(paper.reviewedAt).toBeGreaterThanOrEqual(start);
+  expect(miss).toMatchObject({ id: first._id, score: 0 });
+  expect(correction).toEqual(before.submissions[0]);
+  expect(correction).toMatchObject({ id: second._id, score: 1 });
+  expect(tables.activity_submissions).toEqual([{ ...original[0], paper }, original[1]]);
+  expect(await load(slug)).toEqual(studentView);
+  expect(tables.learning_evidence ?? []).toEqual([]);
+  expect(await record()).toBe(true);
+  expect(await evidence()).toEqual(after);
+  expect(await record({ outcome: "retry" })).toBe(false);
+  expect(await record({ expectedAt: paper.reviewedAt, outcome: "assisted" })).toBe(true);
+  const updated = (await evidence()).submissions[1].checkpoint!.paper!;
+  expect(updated.outcome).toBe("assisted");
+  expect(updated.reviewedAt).toBeGreaterThan(paper.reviewedAt);
+  expect(await record({ expectedAt: paper.reviewedAt, outcome: "withdrawn" })).toBe(false);
+  expect(await record({ expectedAt: updated.reviewedAt, outcome: "withdrawn" })).toBe(true);
+  expect(await record({ submissionId: second._id, outcome: "retry" })).toBe(true);
+  expect((await evidence()).submissions.map((s) => s.checkpoint?.paper?.outcome)).toEqual([
+    "retry",
+    "withdrawn",
+  ]);
+});
+
+it("limits a paper review to the teacher, enrollment and assignment that own the checkpoint", async () => {
+  const { db, ctx, classroom, tables, userId, first, adminId, record, evidence } =
+    await paperClass();
+  const classId = await db.insert("classes", { teacherId: classroom.teacherId, archived: false });
+  await db.insert("class_enrollments", {
+    classId,
+    studentId: userId,
+    status: "active",
+    enrolledAt: 0,
+  });
+  await db.insert("class_lessons", { classId, lessonId: first.lessonId, assignedAt: 0 });
+  expect(await record({ teacherId: userId })).toBe(false);
+  expect(await record({ teacherId: adminId })).toBe(false);
+  expect(await record({ classId })).toBe(false);
+  const enrollment = tables.class_enrollments[0];
+  await db.patch(enrollment._id, { status: "withdrawn" });
+  expect(await record()).toBe(false);
+  await db.patch(enrollment._id, { status: "active" });
+  expect(first).not.toHaveProperty("paper");
+  expect(await record()).toBe(true);
+  expect(
+    await invoke(getStudentEvidence, ctx, { ...classroom, classId, studentId: userId }),
+  ).toMatchObject({ submissions: [] });
+  await db.patch(enrollment._id, { enrolledAt: Number(first.submittedAt) + 1 });
+  expect((await evidence()).submissions[1].checkpoint).not.toHaveProperty("paper");
+  expect(await record()).toBe(false);
+});
+
+it("rejects paper reviews on unverified checkpoints and replaced editions", async () => {
+  const { db, first, record, evidence, tables } = await paperClass();
+  const submittedAt = first.submittedAt;
+  await db.patch(first._id, { submittedAt: Date.now() + 60000 });
+  expect(await record()).toBe(false);
+  await db.patch(first._id, { submittedAt, score: 1 });
+  expect(await record()).toBe(false);
+  await db.patch(first._id, { score: 0 });
+  expect(await record()).toBe(true);
+  const version = tables.lesson_versions.find((v) => v.lessonId === first.lessonId)!;
+  await db.patch(version._id, { status: "archived" });
+  expect(await record()).toBe(false);
+  expect((await evidence()).submissions[1]).not.toHaveProperty("checkpoint");
 });

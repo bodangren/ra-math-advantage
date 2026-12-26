@@ -722,3 +722,49 @@ it("dates each practice answer and copies only complete ordered dates with the t
   expect(within(cards[2]).getByText("Answer date unavailable.")).toBeVisible();
   expect(within(cards[2]).getByText("1 Jan 1970, 08:00:02 Beijing time")).toBeVisible();
 });
+
+it("keeps a paper result with its own verified checkpoint when a correction follows", async () => {
+  const checkpoint = {
+    lessonSlug: "module-1-lesson-1",
+    attemptNumber: 1,
+    standards: [],
+    retry: false,
+    paper: { outcome: "assisted", reviewedAt: 3000 },
+  };
+  const row = {
+    id: "private",
+    activity: "Private activity",
+    answer: "private answer",
+    submittedAt: 1000,
+    score: 0,
+    maxScore: 1,
+    checkpoint,
+  };
+  fetchInternalQuery.mockResolvedValueOnce({
+    name: "Private student",
+    className: "Private class",
+    submissions: [
+      {
+        ...row,
+        id: "second",
+        submittedAt: 4000,
+        score: 1,
+        checkpoint: { ...checkpoint, attemptNumber: 2, retry: true, paper: undefined },
+      },
+      row,
+      { ...row, id: "earlier", earlierWork: true },
+      { ...row, id: "unverified", unverifiedCheckpoint: true },
+    ],
+  });
+  render(
+    await StudentEvidence({
+      params: Promise.resolve({ id: "student" }),
+      searchParams: Promise.resolve({ classId: "class" }),
+    }),
+  );
+  expect(screen.getAllByText("Independent paper result")).toHaveLength(2);
+  fireEvent.click(screen.getByText("Export"));
+  expect(screen.getByLabelText("IM2 checkpoint rows")).toHaveValue(
+    "IM2\t1970-01-01T00:00:04.000Z\tmodule-1-lesson-1\t2\t1\nIM2\t1970-01-01T00:00:01.000Z\tmodule-1-lesson-1\t1\t0\tpaper.v1\t1970-01-01T00:00:03.000Z\tassisted",
+  );
+});

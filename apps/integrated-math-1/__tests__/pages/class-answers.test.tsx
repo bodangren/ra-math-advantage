@@ -376,3 +376,20 @@ it("shows saved answer times and copies dates only for a complete sequence", asy
     times[2],
   ]);
 });
+
+it("keeps the dated paper review on its own checkpoint without copying classroom identifiers", async () => {
+  query.mockResolvedValueOnce({
+    ...saved,
+    submissions: saved.submissions.map((row, i) => ({
+      ...row,
+      submissionId: "private-" + i,
+      ...(i === 1 ? { paper: { outcome: "independent", reviewedAt: 3000 } } : {}),
+    })),
+  });
+  render(await ClassAnswers(args));
+  expect(screen.getAllByText("Independent paper result")).toHaveLength(2);
+  expect((selectAttempt(0) as HTMLTextAreaElement).value).not.toContain("paper.v1");
+  expect(selectAttempt(1)).toHaveValue(
+    "IM1\t1970-01-01T00:00:01.000Z\tmodule-3-lesson-3\t1\tgeneral\tassisted\tsolution\tpaper.v1\t1970-01-01T00:00:03.000Z\tindependent",
+  );
+});

@@ -1,6 +1,16 @@
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
 
+export const checkpointPaper = v.object({
+  outcome: v.union(
+    v.literal("independent"),
+    v.literal("assisted"),
+    v.literal("retry"),
+    v.literal("withdrawn"),
+  ),
+  reviewedAt: v.number(),
+});
+
 export default defineSchema({
   organizations: defineTable({
     name: v.string(),
@@ -263,6 +273,7 @@ export default defineSchema({
     userId: v.id("profiles"),
     activityId: v.id("activities"),
     submissionData: v.any(),
+    paper: v.optional(checkpointPaper),
     score: v.optional(v.number()),
     maxScore: v.optional(v.number()),
     feedback: v.optional(v.string()),

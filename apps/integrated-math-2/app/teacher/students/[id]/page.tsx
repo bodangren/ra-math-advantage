@@ -3,7 +3,7 @@ import {
   InstructionTime,
   StudentPasswordReset,
 } from "@math-platform/app-shell/components";
-import { EvidenceRows } from "@math-platform/lesson-renderer/components";
+import { EvidenceRows, PaperReview, paperColumns } from "@math-platform/lesson-renderer/components";
 import { LessonStandards } from "@/components/lesson/LessonStandards";
 import questions from "@/curriculum/questions.json";
 import reviews from "@/curriculum/checkpoint-review.json";
@@ -89,6 +89,7 @@ export default async function StudentEvidence({
     };
   });
   const latest = new Map<string, { id: string; time: string; attemptNumber: number }>();
+  const reviewable = new Set<string>();
   const rows = submissions.flatMap(
     ({
       id,
@@ -142,6 +143,8 @@ export default async function StudentEvidence({
           }
         }
       }
+      reviewable.add(id);
+      cells.push(...paperColumns(checkpoint.paper));
       return [cells.join("\t")];
     },
   );
@@ -265,6 +268,14 @@ export default async function StudentEvidence({
                   </Link>
                   <p>On another day, ask the student to solve a new problem without help.</p>
                 </div>
+              )}
+              {s.checkpoint && reviewable.has(s.id) && (
+                <PaperReview
+                  key={s.id}
+                  submissionId={s.id}
+                  classId={classId}
+                  paper={s.checkpoint.paper}
+                />
               )}
               {s.independent && (
                 <>

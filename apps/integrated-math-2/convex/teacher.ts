@@ -20,6 +20,7 @@ import {
 import { completedCounts, completedForLesson, publishedLesson } from "./student";
 import { rosterStudent, studentLabel, teacherAccount, teacherClass } from "./classes";
 import { activeAccount, hasActiveCredential } from "./auth";
+import { checkpointPaper } from "./schema";
 export const getTeacherDashboardData = internalQuery({
   args: { teacherId: v.id("profiles") },
   returns: v.object({
@@ -274,6 +275,90 @@ export const resetStudentPassword = internalMutation({
   },
 });
 
+function inEnrollment(submittedAt: number, enrolledAt: number, assignedAt: number | undefined) {
+  return (
+    typeof assignedAt === "number" &&
+    Number.isFinite(assignedAt) &&
+    Number.isFinite(enrolledAt) &&
+    Number.isFinite(submittedAt) &&
+    submittedAt >= Math.max(assignedAt, enrolledAt)
+  );
+}
+
+// Keep original grades visible, but use a review guide only for a verified current edition.
+async function checkpointRecord(
+  ctx: Pick<QueryCtx, "db">,
+  row: Doc<"activity_submissions">,
+  activity: Doc<"activities"> | null,
+) {
+  if (row.submissionData?.mode !== "assessment" || !row.phaseId || !row.lessonId || !activity)
+    return;
+  const phase = await ctx.db.get(row.phaseId);
+  const version = phase && (await ctx.db.get(phase.lessonVersionId));
+  if (
+    !phase ||
+    version?.lessonId !== row.lessonId ||
+    (version.status !== "published" && version.status !== "archived")
+  )
+    return;
+  const current =
+    version.status === "published" &&
+    (await currentVersion(ctx, row.lessonId))?._id === version._id;
+  const sections = await ctx.db
+    .query("phase_sections")
+    .withIndex("by_phase_version_and_sequence", (q) => q.eq("phaseVersionId", phase._id))
+    .take(2);
+  const validGrade =
+    isCheckpointActivity(phase, sections, activity) &&
+    recordedCheckpoint(row, row.lessonId, activity);
+  const lesson = current && validGrade ? await ctx.db.get(row.lessonId) : null;
+  const base = lesson && checkpoint(lesson.slug, phase, sections, activity);
+  return {
+    validGrade,
+    earlierRevision: current ? undefined : version.version,
+    review: base ? { base, lessonSlug: lesson.slug, versionId: version._id } : undefined,
+  };
+}
+
+export const reviewCheckpointPaper = internalMutation({
+  args: {
+    teacherId: v.id("profiles"),
+    classId: v.id("classes"),
+    submissionId: v.id("activity_submissions"),
+    expectedAt: v.union(v.number(), v.null()),
+    outcome: checkpointPaper.fields.outcome,
+  },
+  returns: v.boolean(),
+  handler: async (ctx, { teacherId, classId, submissionId, expectedAt, outcome }) => {
+    const row = await ctx.db.get(submissionId);
+    const now = Date.now();
+    if (!row?.assignmentId || !row.lessonId || row.submittedAt > now) return false;
+    const assignment = await ctx.db.get(row.assignmentId);
+    if (assignment?.classId !== classId || assignment.lessonId !== row.lessonId) return false;
+    try {
+      const { enrollment } = await enrolledStudent(ctx, {
+        teacherId,
+        classId,
+        studentId: row.userId,
+      });
+      if (!inEnrollment(row.submittedAt, enrollment.enrolledAt, assignment.assignedAt))
+        return false;
+    } catch (error) {
+      if (error instanceof ConvexError && error.data === "not_allowed") return false;
+      throw error;
+    }
+    const record = await checkpointRecord(ctx, row, await ctx.db.get(row.activityId));
+    if (!record?.review) return false;
+    const previous = row.paper;
+    if (previous?.outcome === outcome) return true;
+    if ((previous?.reviewedAt ?? null) !== expectedAt) return false;
+    // Keep the comparison token distinct even for two writes in the same millisecond.
+    const reviewedAt = Math.max(now, (expectedAt ?? 0) + 1);
+    await ctx.db.patch(submissionId, { paper: { outcome, reviewedAt } });
+    return true;
+  },
+});
+
 export const getStudentEvidence = internalQuery({
   args: {
     teacherId: v.id("profiles"),
@@ -302,6 +387,7 @@ export const getStudentEvidence = internalQuery({
             attemptNumber: v.number(),
             standards: lessonStandardList,
             retry: v.boolean(),
+            paper: v.optional(checkpointPaper),
             guidance: v.optional(v.string()),
             practice: v.optional(
               v.array(
@@ -368,12 +454,7 @@ export const getStudentEvidence = internalQuery({
     const submissions = await Promise.all(
       rows.map(async (row) => {
         const start = row.lessonId && byLesson.get(row.lessonId)?.assignedAt;
-        const inClass =
-          typeof start === "number" &&
-          Number.isFinite(start) &&
-          Number.isFinite(enrollment.enrolledAt) &&
-          Number.isFinite(row.submittedAt) &&
-          row.submittedAt >= Math.max(start, enrollment.enrolledAt);
+        const inClass = inEnrollment(row.submittedAt, enrollment.enrolledAt, start);
         const activity = await ctx.db.get(row.activityId);
         const source = await resolveTeacherExposureSource(ctx, args.studentId, row._id);
         const { mode, seed, difficulty, hintsUsed, revealStepsSeen, correction } =
@@ -395,58 +476,35 @@ export const getStudentEvidence = internalQuery({
             ? generatePerpendicularBisector({ nodeId, seed, difficulty }).prompt
             : undefined;
         let detail;
-        let earlierRevision: number | undefined;
-        let validGrade = false;
-        if (mode === "assessment" && activity && row.phaseId && row.lessonId) {
-          const phase = await ctx.db.get(row.phaseId);
-          const version = phase && (await ctx.db.get(phase.lessonVersionId));
-          if (
-            phase &&
-            version?.lessonId === row.lessonId &&
-            (version.status === "published" || version.status === "archived")
-          ) {
-            const current =
-              version.status === "published" &&
-              (await currentVersion(ctx, row.lessonId))?._id === version._id;
-            if (!current) earlierRevision = version.version;
-            const sections = await ctx.db
-              .query("phase_sections")
-              .withIndex("by_phase_version_and_sequence", (q) => q.eq("phaseVersionId", phase._id))
-              .take(2);
-            validGrade =
-              isCheckpointActivity(phase, sections, activity) &&
-              recordedCheckpoint(row, row.lessonId, activity);
-            // Read the original question from the stored activity. Only the current
-            // edition can use the current review guide or contribute export rows.
-            if (validGrade) prompt = activity.props.prompt;
-            const lesson = current && validGrade ? await ctx.db.get(row.lessonId) : null;
-            const base = lesson && checkpoint(lesson.slug, phase, sections, activity);
-            if (base) {
-              const replay = inClass && row.score === 0 ? checkpointPractice(base, row) : undefined;
-              const guide = replay?.guide;
-              const practice = replay?.results;
-              detail = {
-                lessonSlug: lesson.slug,
-                attemptNumber: row.submissionData.attemptNumber,
-                standards: await lessonStandards(ctx, version._id),
-                retry: row.submissionData.attemptNumber > 1,
-                ...(guide
-                  ? {
-                      guidance: guide.teacher,
-                      ...(practice?.length ? { practice } : {}),
-                      check: {
-                        source: guide.source,
-                        ...("skillId" in guide && typeof guide.skillId === "string"
-                          ? { skillId: guide.skillId }
-                          : {}),
-                        prompt: guide.step.prompt,
-                        explanation: guide.step.explanation,
-                      },
-                    }
-                  : {}),
-              };
-            }
-          }
+        const record = await checkpointRecord(ctx, row, activity);
+        const { earlierRevision, validGrade, review } = record ?? {};
+        if (validGrade && activity) prompt = activity.props.prompt;
+        if (review) {
+          const { base, lessonSlug, versionId } = review;
+          const replay = inClass && row.score === 0 ? checkpointPractice(base, row) : undefined;
+          const guide = replay?.guide;
+          const practice = replay?.results;
+          detail = {
+            lessonSlug,
+            ...(inClass && row.paper ? { paper: row.paper } : {}),
+            attemptNumber: row.submissionData.attemptNumber,
+            standards: await lessonStandards(ctx, versionId),
+            retry: row.submissionData.attemptNumber > 1,
+            ...(guide
+              ? {
+                  guidance: guide.teacher,
+                  ...(practice?.length ? { practice } : {}),
+                  check: {
+                    source: guide.source,
+                    ...("skillId" in guide && typeof guide.skillId === "string"
+                      ? { skillId: guide.skillId }
+                      : {}),
+                    prompt: guide.step.prompt,
+                    explanation: guide.step.explanation,
+                  },
+                }
+              : {}),
+          };
         }
         const usedHelp =
           (Number.isSafeInteger(hintsUsed) && hintsUsed > 0) ||

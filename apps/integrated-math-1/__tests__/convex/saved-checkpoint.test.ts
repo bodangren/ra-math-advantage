@@ -2,7 +2,12 @@
 import { it, expect, vi } from "vitest";
 import { practiceSubmissionEnvelopeSchema } from "@math-platform/practice-core";
 import { database, invoke } from "../helpers/database";
-import { getPublishedLesson, submitLessonPractice, getClassAnswers } from "../../convex/student";
+import {
+  getPublishedLesson,
+  submitLessonPractice,
+  getClassAnswers,
+  reviewCheckpointPaper,
+} from "../../convex/student";
 import { getAssignments, getTeacherDashboardData } from "../../convex/teacher";
 import items from "../../curriculum/lesson-practice.json";
 
@@ -77,6 +82,15 @@ async function setup(slug: keyof typeof items = "module-1-lesson-1") {
       answer,
       ...extra,
     });
+  const review = (submissionId: string, extra = {}) =>
+    invoke<unknown, boolean>(reviewCheckpointPaper, ctx, {
+      teacherId,
+      classId,
+      submissionId,
+      expectedAt: null,
+      outcome: "independent",
+      ...extra,
+    });
   const start = {
     stage: "checkpoint",
     attemptNumber: 0,
@@ -101,9 +115,70 @@ async function setup(slug: keyof typeof items = "module-1-lesson-1") {
     read,
     list,
     save,
+    review,
     start,
   };
 }
+
+it("keeps the paper review on the selected checkpoint only and protects corrections from stale writes", async () => {
+  const t = await setup();
+  const clock = vi.spyOn(Date, "now").mockReturnValue(100);
+  try {
+    const first = await t.save(t.start, "45");
+    await t.save(first, "47", { stage: "checkpoint", prompt: t.item.checkpoint.prompt });
+    const [older, newer] = t.tables.activity_submissions;
+    const before = structuredClone(older);
+    const studentView = await t.read();
+    expect((await t.list())?.submissions).toMatchObject([
+      { submissionId: newer._id, attemptNumber: 2 },
+      { submissionId: older._id, attemptNumber: 1 },
+    ]);
+    clock.mockReturnValue(200);
+    expect(await t.review(older._id)).toBe(true);
+    const paper = { outcome: "independent", reviewedAt: 200 };
+    expect(older).toEqual({ ...before, paper });
+    expect((await t.list())?.submissions[1]).toMatchObject({ paper });
+    expect((await t.list())?.submissions[0]).not.toHaveProperty("paper");
+    expect(await t.review(older._id, { outcome: "retry" })).toBe(false);
+    expect(await t.review(older._id, { outcome: "assisted", expectedAt: 200 })).toBe(true);
+    expect(older.paper).toEqual({ outcome: "assisted", reviewedAt: 201 });
+    clock.mockReturnValue(300);
+    expect(await t.review(older._id, { outcome: "assisted", expectedAt: 200 })).toBe(true);
+    expect(await t.review(older._id, { outcome: "withdrawn", expectedAt: 200 })).toBe(false);
+    expect(await t.review(older._id, { outcome: "withdrawn", expectedAt: 201 })).toBe(true);
+    expect(await t.review(older._id)).toBe(false);
+    expect(await t.review(newer._id, { outcome: "retry" })).toBe(true);
+    expect((await t.list())?.submissions).toMatchObject([
+      { submissionId: newer._id, paper: { outcome: "retry", reviewedAt: 300 } },
+      { submissionId: older._id, paper: { outcome: "withdrawn", reviewedAt: 300 } },
+    ]);
+    expect(await t.read()).toEqual(studentView);
+    expect(t.tables.learning_evidence).toBeUndefined();
+    expect(t.tables.student_competency).toBeUndefined();
+  } finally {
+    clock.mockRestore();
+  }
+});
+
+it("rejects paper reviews outside the teacher's active assignment and keeps personal work private", async () => {
+  const t = await setup();
+  await t.save(t.start, "47", { assignment: undefined });
+  await t.save(t.start, "45");
+  const [personal, assigned] = t.tables.activity_submissions;
+  expect(await t.review(personal._id)).toBe(false);
+  expect(await t.review("missing")).toBe(false);
+  const classId = await t.db.insert("classes", { teacherId: t.teacherId, archived: false });
+  expect(await t.review(assigned._id, { classId })).toBe(false);
+  for (const teacherId of [
+    t.userId,
+    await t.account("Other", "teacher"),
+    await t.account("Admin", "admin"),
+  ])
+    expect(await t.review(assigned._id, { teacherId })).toBe(false);
+  await t.db.patch(t.classId, { teacherId: t.userId });
+  expect(await t.review(assigned._id, { teacherId: t.userId })).toBe(false);
+  expect(t.tables.activity_submissions.every((r) => !r.paper)).toBe(true);
+});
 it("reports only the latest verified class checkpoint and keeps follow-up success in progress", async () => {
   const t = await setup();
   const { checkpoint, review } = t.item;
@@ -506,6 +581,7 @@ it.each([
   if (change === "title") await t.db.patch(t.lessonVersionId, { title: "Changed" });
   expect(await t.read()).toBeNull();
   expect((await t.list())?.submissions ?? []).toEqual([]);
+  expect(await t.review(t.tables.activity_submissions[0]._id)).toBe(false);
   await expect(t.save(miss, "7")).rejects.toThrow();
 });
 it("does not use conflicting records or answers from before enrollment", async () => {
@@ -515,10 +591,12 @@ it("does not use conflicting records or answers from before enrollment", async (
   const data = row.submissionData as { parts: { isCorrect: boolean }[] };
   data.parts[0].isCorrect = true;
   expect((await t.list())?.submissions).toEqual([]);
+  expect(await t.review(row._id)).toBe(false);
   expect((await t.read())?.practice?.stage).not.toBe("step");
   data.parts[0].isCorrect = false;
   await t.db.patch(t.enrollment, { enrolledAt: Number(row.submittedAt) + 10000 });
   expect((await t.list())?.submissions).toEqual([]);
+  expect(await t.review(row._id)).toBe(false);
   expect((await t.read())?.practice?.stage).not.toBe("step");
 });
 it("pages class answers in reverse order and excludes another class and another student's private work", async () => {

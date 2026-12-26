@@ -1,6 +1,16 @@
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
 
+export const checkpointPaper = v.object({
+  outcome: v.union(
+    v.literal("independent"),
+    v.literal("assisted"),
+    v.literal("retry"),
+    v.literal("withdrawn"),
+  ),
+  reviewedAt: v.number(),
+});
+
 export default defineSchema({
   organizations: defineTable({
     name: v.string(),
@@ -271,6 +281,8 @@ export default defineSchema({
 
   activity_submissions: defineTable({
     assignmentId: v.optional(v.id("class_lessons")),
+    // The teacher's paper observation is separate from the submitted answer and score.
+    paper: v.optional(checkpointPaper),
     // Optional review belongs to one missed checkpoint. It cannot change the grade.
     checkpointPractice: v.optional(
       v.array(
