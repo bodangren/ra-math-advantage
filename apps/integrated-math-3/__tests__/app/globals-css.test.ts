@@ -22,6 +22,13 @@ describe("app/globals.css", () => {
     expect(content).toContain(".dark {");
   });
 
+  it("uses local fonts without a request to Google Fonts", () => {
+    const css = readFileSync(cssPath, "utf-8");
+    expect(css).not.toMatch(/fonts\.(googleapis|gstatic)\.com/);
+    expect(css).toContain("system-ui");
+    expect(css).toContain("monospace");
+  });
+
   it("includes font family variables", () => {
     const content = readFileSync(cssPath, "utf-8");
     expect(content).toContain("--font-display");

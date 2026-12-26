@@ -3,6 +3,12 @@ import { expect, it } from "vitest";
 
 const css = readFileSync("app/globals.css", "utf8");
 
+it("uses local fonts without a request to Google Fonts", () => {
+  expect(css).not.toMatch(/fonts\.(googleapis|gstatic)\.com/);
+  expect(css).toContain("system-ui");
+  expect(css).toContain("monospace");
+});
+
 it("uses the system palette unless the account has a saved theme", () => {
   const layout = readFileSync("app/layout.tsx", "utf8");
   expect(layout).toMatch(
