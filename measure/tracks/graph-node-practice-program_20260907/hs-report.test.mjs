@@ -4342,10 +4342,11 @@ test("connect current AP misses only when the same earlier operation needs a che
     assert.ok(await report.locator("article").count(), await page.innerText("#transfer-message"));
   };
   const row = (id, n, day, errors) => {
-    const max = id === 890 ? 5 : id === 888 ? 3 : 4;
+    const max = Object.keys(practice[id].parts).length;
     return ["APPC", "transfer.v1", "2026-12-" + day + "T12:00:00.000Z", id, n,
       max - errors.length, max, errors.join(",") || "-"].join("\t");
   };
+  const practice = JSON.parse(await page.textContent("#data")).apPractice;
   const line = row(888, 1, "02", ["prediction"]);
   const table = row(889, 1, "03", ["residual"]);
   const model = row(890, 1, "04", ["prediction", "residual"]);
@@ -4376,6 +4377,54 @@ test("connect current AP misses only when the same earlier operation needs a che
   assert.equal(await report.locator("[data-repeat]").count(), 0);
   await run(row(821, 1, "02", ["constant"]), row(821, 2, "03", ["inverse"]));
   assert.match(await note(821).innerText(), /attempt 1/i);
+  // An incorrect velocity can explain a speed error, even with correct arithmetic.
+  const speed = row(967, 1, "02", ["speed"]);
+  const cart = row(967, 1, "02", ["horizontal","vertical","speed"]);
+  const radius = row(911, 1, "04", ["radius"]);
+  const next = row(967, 2, "03", ["speed"]);
+  const operation = (id,part) => report.locator('[data-practice-row="'+id+'"] [data-operation="'+practice[id].parts[part]+'"]');
+  const length = operation(967,"speed");
+  await run(cart,next);
+  assert.equal(await note(967).count(),0,"Check the inputs to the previous speed");
+  await run(speed,row(967,2,"03",["vertical","speed"]),radius);
+  assert.equal(await report.locator("[data-repeat]").count(),0,"Check the inputs on the current attempt");
+  assert.match(await length.innerText(), /Check part 3 first/);
+  await run(cart,radius);
+  assert.equal(await note(911).count(),0);
+  assert.match(await length.innerText(), /Check parts 2, 3 first/);
+  assert.equal(await length.locator("[data-step-check]").count(),1,"Keep optional help");
+  assert.match(await report.innerText(), /4\/7.*Missed parts in question order · 2, 3, 5/);
+  await run(speed,next,radius);
+  assert.match(await note(967).innerText(), /attempt 1.*skill 911/);
+  assert.match(await note(911).innerText(), /skill 967/);
+  assert.doesNotMatch(await length.innerText(), /Check parts? [0-9, ]+ first/);
+  await run(cart,row(967,2,"03",["initial","horizontal","speed","travel"]));
+  assert.equal(await note(967).count(),1,"The shared signed rate still needs a check");
+  assert.match(await operation(967,"horizontal").innerText(),/attempt 1/);
+  assert.match(await operation(967,"initial").innerText(),/Check part 2 first/);
+  assert.match(await operation(967,"travel").innerText(),/Check part 5 first/);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  for (const [id,part,input,position] of [
+    [911,"sine","radius",1], [911,"cosine","radius",1],
+    [913,"tangent","cosine",4], [913,"tangent","sine",3], [913,"tangent","reference",1],
+    [929,"slope","vertical",2], [893,"unitRate","change",2], [931,"slope","upper",2],
+    [966,"length","y",4], [935,"magnitude","components",1], [936,"velocity","change",3],
+    [967,"final","end",4], [967,"end","initial",1], [860,"velocity","displacement",1],
+    [913,"sine","leg",2], [913,"cosine","reference",1], [893,"unitFactor","factor",3],
+  ]) {
+    await run(row(id,1,"02",[part]),row(id,2,"03",[input,part]));
+    const card = operation(id,part);
+    assert.equal(await card.locator("[data-repeat]").count(),0,id+"."+part);
+    assert.ok((await card.innerText()).includes("Check part "+position+" first"),id+"."+part);
+  }
+  for (const [id,part,other] of [[911,"tangent","radius"],[911,"axis","radius"],[931,"slope","lower"],[860,"speed","displacement"]]) {
+    await run(row(id,1,"02",[part]),row(id,2,"03",[other,part]));
+    assert.match(await operation(id,part).innerText(), /attempt 1/);
+  }
+  await run(row(931,2,"03",["slope"]),row(931,3,"04",["lower","slope"]));
+  assert.equal(await note(931).count(),0);
+  await run(row(931,2,"03",["slope"]),row(931,3,"04",["upper","slope"]));
+  assert.match(await note(931).innerText(),/attempt 2/);
   assert.equal(await page.inputValue("#standard-results"), "");
   assert.equal(await page.inputValue("#appc-evidence"), "");
 });
@@ -7551,7 +7600,13 @@ test("compare AP 919, 911 and 942 only with named earlier IM3 tangent errors", a
         row === 919 || n % 2 === 0 ? rays : ratios, "Row " + row + ", attempt " + n);
     }
   }
+  await compare([slope, circle], [ap("radius,tangent",1,"08",911)]);
+  assert.equal(await matches.locator("a").count(),2,"The radius cancels");
+  await compare([slope, circle, axis], [ap("",1,"08",911),ap("sine,tangent,axis",2,"09",911)]);
+  assert.equal(await matches.locator("a").getAttribute("href"),"#im3-step-9.2-4.tangent");
   for (const [prior, current] of [
+    [[slope, circle], [ap("sine,cosine,tangent",1,"08",911)]],
+    [[slope, circle], [ap("cosine,tangent",1,"08",911)]],
     [[slope, axis, circle], [ap("axis", 1, "08", 911), ap("axes", 1, "08", 942)]],
     [[slope, axis, circle], [ap("cosine", 1, "08", 911), ap("reflection", 1, "08", 942)]],
     [[axis], [ap("tangent", 1, "08", 911), ap("slope", 1, "08", 942)]],

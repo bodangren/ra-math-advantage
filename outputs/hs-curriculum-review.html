@@ -92321,6 +92321,7 @@
     // A missed input can change the next answer. Review that input first.
     const apInputs = {
       "42.symmetry": ["turn", "end"],
+      "860.velocity": ["displacement"],
       "868.coefficient": ["degree"],
       "767.subtraction": ["first"],
       "767.constant": ["first", "subtraction"],
@@ -92333,11 +92334,18 @@
       "890.residual": ["slope", "intercept"],
       "893.factor": ["linear"],
       "893.unitRate": ["linear", "change"],
+      "893.unitFactor": ["linear", "factor"],
       "907.initial": ["rate"],
       "909.intercept": ["first", "slope"],
       "909.slope": ["first"],
       "910.slope": ["turn"],
+      "911.sine": ["radius"],
+      "911.cosine": ["radius"],
+      "911.tangent": ["sine", "cosine"],
       "913.leg": ["reference"],
+      "913.sine": ["reference", "leg"],
+      "913.cosine": ["reference"],
+      "913.tangent": ["reference", "sine", "cosine"],
       "917.residual": ["predict"],
       "920.composite": ["leg"],
       "923.double": ["missing"],
@@ -92346,20 +92354,32 @@
       "929.slope": ["horizontal", "vertical"],
       "935.magnitude": ["components"],
       "936.change": ["start", "end"],
+      "936.velocity": ["change"],
       "936.distance": ["start"],
       "964.factor": ["square", "offset", "distance"],
       "966.length": ["x", "y"],
+      "967.initial": ["horizontal", "vertical"],
+      "967.end": ["initial", "horizontal", "vertical"],
       "967.speed": ["horizontal", "vertical"],
+      "967.final": ["end"],
+      "967.travel": ["speed"],
     };
-    function canCompareApPart(id, part, { n, missed }) {
+    function missedApInputs(id, part, { n, missed }) {
+      const key = id + "." + part;
+      let inputs = apInputs[key] ?? [];
+      if (key === "931.slope") inputs = [n % 3 === 0 ? "lower" : "upper"];
+      if (key === "932.k" && n % 4 === 3) inputs = ["constant"];
+      return inputs.filter((input) => missed.includes(input));
+    }
+    function canCompareApPart(id, part, attempt) {
+      const { n } = attempt;
       const key = id + "." + part;
       // The twelve forms repeat. When the cross terms cancel, the coefficient uses the constants.
       if (key === "868.coefficient" && n % 3 === 2) return false;
-      // Match the selected branch, the leg opposite 30 degrees and the squared y term.
-      if (key === "931.slope") return !missed.includes(n % 3 === 0 ? "lower" : "upper");
+      // Only these forms match the earlier triangle or the squared y term.
       if (key === "913.leg" && ![0, 5, 6, 11].includes((n - 1) % 12)) return false;
       if (key === "932.k" && n % 4 === 3) return false;
-      return !apInputs[key]?.some((input) => missed.includes(input));
+      return !missedApInputs(id, part, attempt).length;
     }
 
     function compareApCheckpoints(course, lessons, misses, status) {
@@ -93901,10 +93921,33 @@
               const { earlierLesson, skill, step } = db.apOperations[title];
               const check = document.createElement("section");
               check.dataset.operation = title;
-              const previous = attempts.get(last.n - 1);
-              const repeated = previous?.missed.some((part) => previous.parts[part] === title);
-              if (!currentChecks.has(title)) currentChecks.set(title, []);
-              currentChecks.get(title).push({ id, check, previous: repeated ? previous.n : null });
+              // Keep the check even if a missed input could explain the error.
+              const independentMiss = (attempt) =>
+                attempt.missed.some(
+                  (part) =>
+                    attempt.parts[part] === title && !missedApInputs(id, part, attempt).length,
+                );
+              let advice = "";
+              if (independentMiss(last)) {
+                const previous = attempts.get(last.n - 1);
+                if (!currentChecks.has(title)) currentChecks.set(title, []);
+                currentChecks.get(title).push({
+                  id,
+                  check,
+                  previous: previous && independentMiss(previous) ? previous.n : null,
+                });
+              } else {
+                const inputs = last.missed
+                  .filter((part) => last.parts[part] === title)
+                  .flatMap((part) => missedApInputs(id, part, last));
+                const first = Object.keys(last.parts).flatMap((part, i) =>
+                  inputs.includes(part) ? [i + 1] : [],
+                );
+                advice =
+                  (first.length === 1 ? "<p>Check part " : "<p>Check parts ") +
+                  first.join(", ") +
+                  " first. An error there can affect this answer.</p>";
+              }
               const numbers = Object.keys(last.parts).flatMap((part, i) =>
                 last.parts[part] === title && last.missed.includes(part) ? [i + 1] : [],
               );
@@ -93915,6 +93958,7 @@
                 " · " +
                 esc(title) +
                 "</h5>" +
+                advice +
                 "<p>" +
                 esc(earlierLesson) +
                 "</p>" +
