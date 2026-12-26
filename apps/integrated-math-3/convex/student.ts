@@ -565,15 +565,22 @@ export const getLessonProgress = internalQuery({
             );
           }
 
+          const props = normalizeSeedProps(activity.componentKey, activity.props);
+          // Keep the authored fields intact for saved work and grading.
+          if (
+            activity.componentKey === LESSON11_COMPONENT &&
+            phase.phaseType === "independent_practice" &&
+            "fields" in activity.props &&
+            activity.props.fields
+          ) {
+            props.fields = activity.props.fields.map(({ hint: _hint, ...field }) => field);
+          }
           return {
             ...originalSection,
             content: {
               ...(section.content as Record<string, unknown>),
               ...(isSelectedSourceSection ? { componentKey: activity.componentKey } : {}),
-              activityProps: withQuizFeedback(
-                activity.componentKey,
-                normalizeSeedProps(activity.componentKey, activity.props),
-              ),
+              activityProps: withQuizFeedback(activity.componentKey, props),
               ...(activity.stableActivityId === undefined
                 ? {}
                 : { stableActivityId: activity.stableActivityId }),

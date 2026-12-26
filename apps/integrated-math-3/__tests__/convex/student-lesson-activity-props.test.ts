@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 
 import { getLessonProgress } from "@/convex/student";
+import { LESSON11_COMPONENT, publicLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
+import { AUTHORED_LESSON_EXAMPLES } from "@/lib/activities/server-grading";
 import {
   IM3_EQUATION_RATE_NODE,
   IM3_EQUATION_RATE_WORKED_ACTIVITY_ID,
@@ -138,6 +140,57 @@ const getLessonProgressHandler = (
 )._handler;
 
 describe("getLessonProgress activity props", () => {
+  it.each([
+    ["1.2", 5],
+    ["2.2", 3],
+    ["6.2", 2],
+    ["7.1", 1],
+    ["7.1", 2],
+  ] as const)("only sends Guided hints for lesson %s example %i", async (lesson, number) => {
+    const { db, rows } = createQueryContext();
+    const [unitNumber, orderIndex] = lesson.split(".").map(Number);
+    const slug = `module-${unitNumber}-lesson-${orderIndex}`;
+    Object.assign(rows.lessons[0], { unitNumber, orderIndex, slug });
+    const example = AUTHORED_LESSON_EXAMPLES[lesson].find((item) => item.number === number)!;
+    const modes = ["guided", "independent"] as const;
+    rows.phase_versions = modes.map((mode, i) => ({
+      _id: mode,
+      lessonVersionId: LESSON_VERSION_ID,
+      phaseNumber: i + 1,
+      phaseType: mode + "_practice",
+    }));
+    rows.phase_sections = modes.map((mode) => ({
+      _id: "section-" + mode,
+      phaseVersionId: mode,
+      sequenceOrder: 1,
+      sectionType: "activity",
+      content: { componentKey: LESSON11_COMPONENT, activityId: "activity-" + mode },
+    }));
+    rows.activities = modes.map((mode) => ({
+      _id: "activity-" + mode,
+      componentKey: LESSON11_COMPONENT,
+      stableActivityId: `math.im3.lesson.${lesson}.example-${number}.${mode}`,
+      props: publicLesson11Practice(example[mode]),
+    }));
+    const guided = publicLesson11Practice(example.guided);
+    const independent = publicLesson11Practice(example.independent);
+    expect(guided.fields?.some((field) => field.hint)).toBe(true);
+    expect(independent.fields?.some((field) => field.hint)).toBe(true);
+    const expected = {
+      ...independent,
+      fields: independent.fields?.map(({ hint: _hint, ...field }) => field),
+    };
+    for (const lessonIdentifier of [LESSON_ID, slug]) {
+      const { phases } = await getLessonProgressHandler(
+        { db },
+        { userId: "profiles:learner", lessonIdentifier },
+      );
+      expect(phases[0].sections[0].content).toHaveProperty("activityProps", guided);
+      expect(phases[1].sections[0].content).toHaveProperty("activityProps", expected);
+      expect(rows.activities[1].props).toEqual(independent);
+    }
+  });
+
   it("adds referenced activity props and preserves invalid and text sections", async () => {
     const { db } = createQueryContext();
 
