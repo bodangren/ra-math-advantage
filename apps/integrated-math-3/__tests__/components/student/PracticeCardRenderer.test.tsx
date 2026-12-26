@@ -1,3 +1,6 @@
+import { PracticeSessionProvider } from "@/components/student/PracticeSessionProvider";
+import { RateOfChangeCalculatorActivity } from "@/components/activities/roc/RateOfChangeCalculatorActivity";
+import * as submission from "@/lib/activities/submission";
 import React from "react";
 import { FillInTheBlankActivity } from "@/components/activities/blanks/FillInTheBlankActivity";
 import { describe, it, expect, vi, beforeEach } from "vitest";
@@ -571,6 +574,65 @@ describe("PracticeCardRenderer", () => {
           answers: { tableValues: GUIDED_POINTS, placedPoints: GUIDED_POINTS },
         }),
       );
+    });
+
+    it("shows the saved rate grade and calculation after the queue retries a lost response", async () => {
+      clearActivityRegistry();
+      registerActivity(
+        "rate-of-change-calculator",
+        RateOfChangeCalculatorActivity as React.ComponentType<unknown>,
+      );
+      const save = vi
+        .spyOn(submission, "submitIm3PilotActivity")
+        .mockResolvedValueOnce({ success: false, error: "Connection lost" })
+        .mockResolvedValueOnce({
+          success: true,
+          submissionId: "saved-rate",
+          score: 4,
+          maxScore: 7,
+        });
+      try {
+        const item = createMockQueueItem({
+          componentKey: "rate-of-change-calculator",
+          props: {
+            ...EQUATION_INDEPENDENT_PROPS,
+            activityId: "activities:equation-independent",
+            stableActivityId: IM3_EQUATION_RATE_INDEPENDENT_ACTIVITY_ID,
+            masteryNodeId: IM3_EQUATION_RATE_NODE,
+            srsEligible: true,
+          },
+        });
+        render(
+          <PracticeSessionProvider
+            studentId="student-1"
+            session={{
+              sessionId: "rate",
+              studentId: "student-1",
+              startedAt: "2026-01-01T00:00:00.000Z",
+              completedAt: null,
+              plannedCards: 1,
+              completedCards: 0,
+              config: { newCardsPerDay: 1, maxReviewsPerDay: 1, prioritizeOverdue: true },
+            }}
+            queue={[item]}
+          />,
+        );
+        for (const [i, field] of screen.getAllByRole("textbox").entries()) {
+          fireEvent.change(field, { target: { value: ["-2", "-26", "-5"][i] } });
+        }
+        fireEvent.click(screen.getByRole("button", { name: "Submit" }));
+        const retry = await screen.findByRole("button", { name: "Retry" });
+        expect(screen.queryByRole("status", { name: "Answer check" })).toBeNull();
+        fireEvent.click(retry);
+        expect(await screen.findByText("Not correct.")).toBeVisible();
+        expect(screen.queryByRole("alert")).toBeNull();
+        expect(screen.getByRole("status", { name: "Answer check" })).toHaveTextContent(/= -6$/);
+        expect(screen.queryByRole("button", { name: "Submit" })).toBeNull();
+        expect(save).toHaveBeenCalledTimes(2);
+        expect(save.mock.calls[1][0]).toEqual(save.mock.calls[0][0]);
+      } finally {
+        save.mockRestore();
+      }
     });
 
     it("mounts the exact equation Guided card in Guided mode and preserves its complete envelope", () => {

@@ -351,7 +351,7 @@ export function PracticeSessionProvider({
       const saved = await submitAttempt({ envelope });
       if (!saved && (requiresGraphGrade || currentCard?.componentKey === "comprehension-quiz"))
         return "retry" as const;
-      // The rate calculator treats any resolved promise as a recorded answer.
+      // A failed save must keep the rate problem open for a retry.
       if (!saved && currentCard?.componentKey === "rate-of-change-calculator") {
         throw new Error("The rate submission is not confirmed.");
       }
@@ -409,7 +409,12 @@ export function PracticeSessionProvider({
                       quizSaved: feedback !== null,
                     },
                   }
-                : currentCard
+                : currentCard.componentKey === "rate-of-change-calculator"
+                  ? {
+                      ...currentCard,
+                      props: { ...currentCard.props, rateSaved: feedback !== null },
+                    }
+                  : currentCard
             }
             currentIndex={currentCardIndex}
             totalCount={queue.length}

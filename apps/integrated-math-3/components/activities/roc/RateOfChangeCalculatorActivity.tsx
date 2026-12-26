@@ -8,6 +8,7 @@ export interface RateOfChangeCalculatorActivityProps extends RateOfChangeCalcula
   activityId: string;
   mode: "teaching" | "guided" | "practice";
   onSubmit?: (payload: unknown) => void | Promise<void>;
+  rateSaved?: boolean;
   onComplete?: () => void;
 }
 
@@ -23,6 +24,7 @@ export function RateOfChangeCalculatorActivity({
   sourceType,
   data,
   interval,
+  rateSaved,
   onSubmit,
   onComplete,
 }: RateOfChangeCalculatorActivityProps) {
@@ -37,6 +39,7 @@ export function RateOfChangeCalculatorActivity({
       sourceType={sourceType}
       data={data}
       interval={interval}
+      rateSaved={rateSaved}
       onSubmit={handleSubmit}
       onComplete={onComplete}
     />

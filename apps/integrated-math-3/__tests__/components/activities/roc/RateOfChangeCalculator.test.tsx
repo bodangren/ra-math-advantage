@@ -77,7 +77,7 @@ describe("RateOfChangeCalculator", () => {
         expect(screen.getByText("f(-4) = -25")).toHaveClass("text-gray-900");
         expect(screen.getByText("f(4) = -9")).toHaveClass("text-gray-900");
         expect(screen.getByText("f(x) = -x^2 + 2x - 1")).toHaveClass("text-gray-900");
-        expect(screen.getByText("(-9 - -25) / (4 - -4) = 2")).toHaveClass("text-gray-900");
+        expect(screen.getByText("(-9 - (-25)) / (4 - (-4)) = 2")).toHaveClass("text-gray-900");
       });
     });
 
@@ -215,7 +215,7 @@ describe("RateOfChangeCalculator", () => {
       expect(expression.compareDocumentPosition(step)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     });
 
-    it("keeps the function formula readable on a light-text parent", () => {
+    it("shows the guided seed 1 formula and result on a light-text parent", async () => {
       render(
         <div className="text-white">
           <RateOfChangeCalculator
@@ -233,8 +233,15 @@ describe("RateOfChangeCalculator", () => {
       fireEvent.change(screen.getByRole("textbox", { name: "f(-1)" }), { target: { value: "0" } });
       fireEvent.click(screen.getByRole("button", { name: "Next" }));
 
-      const formula = screen.getByText("(f(b) - f(a)) / (b - a) = (0 - 24) / (-1 - -4)");
+      const formula = screen.getByText("(f(b) - f(a)) / (b - a) = (0 - 24) / (-1 - (-4))");
       expect(formula).toHaveClass("text-gray-900");
+      fireEvent.change(screen.getByRole("textbox", { name: "Average rate of change" }), {
+        target: { value: "-8" },
+      });
+      fireEvent.click(screen.getByRole("button", { name: "Submit Answer" }));
+      const result = await screen.findByRole("status", { name: "Answer check" });
+      expect(result).toHaveTextContent("Correct.");
+      expect(result).toHaveTextContent("(0 - 24) / (-1 - (-4)) = -8");
     });
 
     it("requires f(a), f(b), and the average rate before advancing or submitting", () => {
@@ -265,7 +272,7 @@ describe("RateOfChangeCalculator", () => {
       fireEvent.click(screen.getByRole("button", { name: "Next" }));
 
       expect(screen.getByText(/\(9 - 3\) \/ \(3 - 0\)/)).toBeInTheDocument();
-      fireEvent.click(screen.getByRole("button", { name: "Next" }));
+      expect(screen.getAllByRole("textbox")).toHaveLength(1);
 
       const rate = screen.getByRole("textbox", { name: "Average rate of change" });
       const submit = screen.getByRole("button", { name: "Submit Answer" });
@@ -296,14 +303,14 @@ describe("RateOfChangeCalculator", () => {
       fireEvent.click(screen.getByRole("button", { name: "Next" }));
       fireEvent.change(screen.getByRole("textbox", { name: "f(4)" }), { target: { value: "-9" } });
       fireEvent.click(screen.getByRole("button", { name: "Next" }));
-      fireEvent.click(screen.getByRole("button", { name: "Next" }));
+      expect(screen.getAllByRole("textbox")).toHaveLength(1);
       fireEvent.change(screen.getByRole("textbox", { name: "Average rate of change" }), {
         target: { value: "2" },
       });
       fireEvent.click(screen.getByRole("button", { name: "Submit Answer" }));
       await waitFor(() => {
         expect(onComplete).toHaveBeenCalledTimes(1);
-        expect(screen.getByText("Submission recorded for grading.")).toBeInTheDocument();
+        expect(screen.getByText("Correct.")).toBeInTheDocument();
       });
 
       expect(onSubmit).toHaveBeenCalledTimes(1);
@@ -327,7 +334,7 @@ describe("RateOfChangeCalculator", () => {
       expect(JSON.stringify(envelope)).not.toMatch(
         /"(correctAnswer|expectedAnswer|solutionSteps|gradingMetadata|partAnswers|identifiedValues|finalAnswer|isCorrect|score|maxScore)"/,
       );
-      expect(screen.getByText("Submission recorded for grading.")).toBeInTheDocument();
+      expect(screen.getByText("Correct.")).toBeInTheDocument();
       expect(screen.queryByText(/Correct answer/i)).not.toBeInTheDocument();
     });
 
@@ -413,7 +420,7 @@ describe("RateOfChangeCalculator", () => {
       expect(submit).not.toBeDisabled();
     });
 
-    it("keeps a function expression readable on a light-text parent", () => {
+    it("shows the independent seed 2 expression and result on a light-text parent", async () => {
       render(
         <div className="text-white">
           <RateOfChangeCalculator
@@ -427,6 +434,15 @@ describe("RateOfChangeCalculator", () => {
       );
 
       expect(screen.getByText("f(x) = -2x^2 + 2x - 2")).toHaveClass("text-gray-900");
+      fireEvent.change(screen.getByRole("textbox", { name: "f(0)" }), { target: { value: "-2" } });
+      fireEvent.change(screen.getByRole("textbox", { name: "f(4)" }), { target: { value: "-26" } });
+      fireEvent.change(screen.getByRole("textbox", { name: "Average rate of change" }), {
+        target: { value: "6" },
+      });
+      fireEvent.click(screen.getByRole("button", { name: "Submit" }));
+      const result = await screen.findByRole("status", { name: "Answer check" });
+      expect(result).toHaveTextContent("Not correct.");
+      expect(result).toHaveTextContent("(-26 - (-2)) / (4 - 0) = -6");
     });
 
     it("emits a raw practice.v1 envelope for the seed-0 generated problem", async () => {
@@ -455,7 +471,7 @@ describe("RateOfChangeCalculator", () => {
       fireEvent.click(screen.getByRole("button", { name: "Submit" }));
       await waitFor(() => {
         expect(onComplete).toHaveBeenCalledTimes(1);
-        expect(screen.getByText("Submission recorded for grading.")).toBeInTheDocument();
+        expect(screen.getByText("Correct.")).toBeInTheDocument();
       });
 
       expect(onSubmit).toHaveBeenCalledTimes(1);
@@ -479,7 +495,7 @@ describe("RateOfChangeCalculator", () => {
       expect(JSON.stringify(envelope)).not.toMatch(
         /"(correctAnswer|expectedAnswer|solutionSteps|gradingMetadata|partAnswers|identifiedValues|finalAnswer|isCorrect|score|maxScore)"/,
       );
-      expect(screen.getByText("Submission recorded for grading.")).toHaveClass("text-gray-900");
+      expect(screen.getByText("Correct.")).toHaveClass("text-gray-900");
       expect(screen.queryByText(/Correct answer/i)).not.toBeInTheDocument();
     });
 
@@ -512,7 +528,7 @@ describe("RateOfChangeCalculator", () => {
 
       expect(onSubmit).toHaveBeenCalledTimes(1);
       expect(onComplete).not.toHaveBeenCalled();
-      expect(screen.queryByText("Submission recorded for grading.")).not.toBeInTheDocument();
+      expect(screen.queryByText("Correct.")).not.toBeInTheDocument();
 
       await act(async () => {
         resolveSubmission();
@@ -520,7 +536,7 @@ describe("RateOfChangeCalculator", () => {
       });
 
       expect(onComplete).toHaveBeenCalledTimes(1);
-      expect(screen.getByText("Submission recorded for grading.")).toBeInTheDocument();
+      expect(screen.getByText("Correct.")).toBeInTheDocument();
     });
 
     it("keeps the activity incomplete when submission rejects", async () => {
@@ -557,7 +573,7 @@ describe("RateOfChangeCalculator", () => {
       });
 
       expect(onComplete).not.toHaveBeenCalled();
-      expect(screen.queryByText("Submission recorded for grading.")).not.toBeInTheDocument();
+      expect(screen.queryByText("Correct.")).not.toBeInTheDocument();
     });
 
     it("keeps the activity incomplete when submission throws synchronously", () => {
@@ -586,7 +602,7 @@ describe("RateOfChangeCalculator", () => {
 
       expect(() => fireEvent.click(screen.getByRole("button", { name: "Submit" }))).not.toThrow();
       expect(onComplete).not.toHaveBeenCalled();
-      expect(screen.queryByText("Submission recorded for grading.")).not.toBeInTheDocument();
+      expect(screen.queryByText("Correct.")).not.toBeInTheDocument();
     });
 
     it("does not submit a direct practice response without an activity ID", () => {
@@ -613,7 +629,7 @@ describe("RateOfChangeCalculator", () => {
 
       expect(onSubmit).not.toHaveBeenCalled();
       expect(onComplete).not.toHaveBeenCalled();
-      expect(screen.queryByText("Submission recorded for grading.")).not.toBeInTheDocument();
+      expect(screen.queryByText("Correct.")).not.toBeInTheDocument();
     });
 
     it("has submit button", () => {
