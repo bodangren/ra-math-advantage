@@ -252,7 +252,7 @@ it("keeps the missed step with its original score and standard", () => {
   expect(screen.getByText(writtenReview.step)).toBeVisible();
   expect(screen.getByText(writtenReview.question)).toBeVisible();
   expect(screen.getByText("7/8")).toBeVisible();
-  fireEvent.click(screen.getByText("Copy Common Core evidence"));
+  fireEvent.click(screen.getByText("Export"));
   const rows = screen.getByLabelText("Common Core evidence text");
   const original = "2026-12-20T00:00:00.000Z\t1.1\t1\t1\t7\t8\tF-IF.C.7a\tcomponent\t0";
   expect(rows).toHaveValue(original);
@@ -359,10 +359,10 @@ it("shows dated evidence even without a whole-standard score and filters by stra
     "href",
     expect.stringContaining("cursor=older"),
   );
-  fireEvent.click(screen.getByText("Copy Common Core evidence"));
+  fireEvent.click(screen.getByText("Export"));
   const transfer = screen.getByLabelText("Common Core evidence text");
   expect(transfer).toHaveAttribute("readonly");
-  expect(screen.getByText(/only this page and the current strand filter/i)).toBeVisible();
+  expect(screen.getByText(/filtered practice on this page/i)).toBeVisible();
   const expected = [
     "2026-12-19T00:00:00.000Z\t1.5\t8\t1\t6\t7\tN-CN.C.7\tdirect\t0\tconstant",
     "2026-12-19T00:00:00.000Z\t1.5\t8\t1\t6\t7\tA-REI.B.4b\tcomponent\t0\tconstant",
@@ -399,7 +399,18 @@ it("copies the exact text and keeps it selectable when the clipboard fails", asy
       ],
     };
     render(<StudentCompetencyDetailGrid detail={detail} />);
-    fireEvent.click(screen.getByText("Copy Common Core evidence"));
+    const summary = screen.getByText("Export", { selector: "summary" });
+    const details = summary.closest("details")!;
+    expect(details.open).toBe(false);
+    expect(screen.getByLabelText("Common Core evidence text")).not.toBeVisible();
+    expect(screen.getByText("Private free text")).toBeVisible();
+    const history = screen.getByRole("navigation", { name: "Practice history" });
+    const scores = screen.getByRole("table", { name: "Student competency detail" });
+    expect(history.compareDocumentPosition(scores)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(scores.compareDocumentPosition(details)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(details.nextElementSibling).toBeNull();
+    fireEvent.click(summary);
+    expect(screen.getAllByRole("button", { name: /copy/i })).toHaveLength(1);
     expect(screen.getByText(/same exercise/i)).toHaveTextContent(/new problem/i);
     const copy = screen.getByRole("button", { name: "Copy evidence text" });
     const transfer = screen.getByLabelText("Common Core evidence text");
@@ -422,7 +433,7 @@ it("omits the transfer control when this page has no linked work", () => {
     />,
   );
   expect(screen.getByText("No linked Independent work on this page.")).toBeVisible();
-  expect(screen.queryByText("Copy Common Core evidence")).not.toBeInTheDocument();
+  expect(screen.queryByText("Export")).not.toBeInTheDocument();
   expect(screen.getByRole("link", { name: "Older work" })).toBeVisible();
 });
 
@@ -455,7 +466,7 @@ it("copies the review key and ordered checks on each visible row and clears the 
     const key = () => screen.getByLabelText("Temporary review key (optional)");
     const rows = () => screen.getByLabelText("Common Core evidence text");
     const open = () => {
-      const summary = screen.getByText("Copy Common Core evidence");
+      const summary = screen.getByText("Export");
       if (!summary.closest("details")?.open) fireEvent.click(summary);
     };
     open();
@@ -483,11 +494,13 @@ it("copies the review key and ordered checks on each visible row and clears the 
     fireEvent.change(screen.getByLabelText("Strand on this page"), { target: { value: "" } });
     const other = { ...detail, studentId: "s2" };
     rerender(<StudentCompetencyDetailGrid detail={other} />);
+    expect(rows()).not.toBeVisible();
     open();
     expect(key()).toHaveValue("");
     expect(rows()).toHaveValue(original.join("\n"));
     fireEvent.change(key(), { target: { value: "B-34" } });
     rerender(<StudentCompetencyDetailGrid detail={{ ...other, nextCursor: null }} />);
+    expect(rows()).not.toBeVisible();
     open();
     expect(key()).toHaveValue("");
     expect(rows()).toHaveValue(original.join("\n"));
