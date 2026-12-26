@@ -231,6 +231,36 @@ it("separates a supplied camera model assumption from recognizing a constant per
   expect(text).toContain("Use the tank comparison");
 });
 
+it("separates the barrel rate decision from the optional percent loss comparison", async () => {
+  const review = render(await page({ standard: "F-LE.A.1b", form: "review", view: "key" }));
+  const article = screen.getByRole("article");
+  expect(article).toHaveTextContent("−5 L/min");
+  expect(article).toHaveTextContent(/two rolls in F-LE\.A\.1c, Return after help/);
+  expect(article).toHaveTextContent("Keep the two decisions separate.");
+  review.unmount();
+
+  render(await page({ standard: "F-LE.A.1c", form: "return", view: "key" }));
+  const comparison = screen.getByRole("article");
+  expect(comparison).toHaveTextContent("one roll has 200, 160 and 128 m");
+  expect(comparison).toHaveTextContent("32/160 = 20%");
+  expect(comparison).toHaveTextContent("40 m each week");
+});
+
+it("allows a ruler only for compass setup when the circle sizes are specified", async () => {
+  for (const form of ["entry", "return", "confirmation"]) {
+    const copy = render(await page({ standard: "G-CO.D.13", form }));
+    const article = screen.getByRole("article");
+    if (form === "confirmation") expect(article).not.toHaveTextContent(/ruler/);
+    else {
+      expect(article).toHaveTextContent(form === "entry" ? "radii 3 cm" : "diameters 8 cm");
+      expect(article).toHaveTextContent("Use a ruler only to set the compass");
+    }
+    expect(article).toHaveTextContent("compass and an unmarked straightedge");
+    expect(article).toHaveTextContent(/arcs/);
+    copy.unmount();
+  }
+});
+
 it("shows each course reference on its own teacher page with the original question and limits", async () => {
   const data = JSON.parse(
     readFileSync("../../outputs/hs-curriculum-review.html", "utf8")
