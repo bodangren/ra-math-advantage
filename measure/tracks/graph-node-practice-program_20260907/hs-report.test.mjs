@@ -8566,3 +8566,46 @@ test("map literal equations and numerical plot construction to the work students
   assert.equal(data.skills[24]["Primary Common Core"], "A-CED.A.4");
   assert.ok(!data.map.some((r) => r["Common Core"] === "6.SP.B.4"));
 });
+
+test("shared 637 checks domain and range in four representations before skipping practice", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html#shared-637", import.meta.url).href);
+  const guidance = await page.innerText("#next");
+  assert.match(guidance, /IM3 Lesson 4\.4.*equation/);
+  assert.doesNotMatch(guidance, /This exercise does not test tables/);
+  const forms = [
+    ["entry", "5 − x²", "programs", ["−4", "−1", "4", "0", "3", "0"],
+      ["y ≤ 5", "{−4, −1, 4}", "{0, 3}", "−5 ≤ x ≤ 3", "−2 ≤ y ≤ 4", "{0, 1, 2, 3}", "{0, 2, 4, 6}"]],
+    ["return", "2x − 1", "tank", ["−3", "0", "5", "2", "−1", "2"],
+      ["all real numbers", "{−3, 0, 5}", "{−1, 2}", "−2 ≤ x ≤ 4", "−3 ≤ y ≤ 5", "0 ≤ t ≤ 6", "10 ≤ V ≤ 22"]],
+    ["confirm", "√(12 − x) + 1", "guests", ["−4", "−2", "2", "0", "4", "2"],
+      ["x ≤ 12", "y ≥ 1", "{−4, −2, 2}", "{0, 2, 4}", "−3 ≤ x ≤ 5", "−1 ≤ y ≤ 3", "{0, 1, 2, 3, 4}", "{9, 12, 15, 18, 21}"]],
+  ];
+  for (const [stage, rule, context, cells, expected] of forms) {
+    await page.selectOption("#component", stage);
+    const sheet = page.locator("#return");
+    const prompt = await sheet.locator(":scope > p").innerText();
+    for (const term of ["domain and range", rule, "table", "graph", context])
+      assert.ok(prompt.includes(term), stage + " " + term);
+    assert.deepEqual(await sheet.locator("table td").allTextContents(), cells);
+    const graph = sheet.getByRole("img", { name: /Straight segments connect/ });
+    assert.ok(await graph.isVisible());
+    const description = await graph.getAttribute("aria-label");
+    const points = [...description.replaceAll("−","-").matchAll(/\((-?\d+), (-?\d+)\)/g)];
+    assert.ok(points.length >= 3);
+    for (const [i, axis] of [[1,"x"], [2,"y"]]) {
+      const values = points.map((p) => Number(p[i]));
+      const bounds = [Math.min(...values),Math.max(...values)];
+      const entries = cells.slice((i-1)*3,i*3).map((s) => Number(s.replace("−","-")));
+      assert.notDeepEqual(bounds, [Math.min(...entries),Math.max(...entries)]);
+      assert.equal(bounds.join(" ≤ "+axis+" ≤ ").replaceAll("-","−"),expected.slice(-4, -2)[i - 1]);
+    }
+    assert.ok(await sheet.locator(".key").isHidden());
+    await page.click("#showKey");
+    const answers = await sheet.locator(".key p").innerText();
+    for (const term of expected) assert.ok(answers.includes(term), stage + " " + term);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+});

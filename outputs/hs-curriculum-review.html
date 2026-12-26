@@ -26275,7 +26275,7 @@
           "Diagnostic check": "Compare an endpoint on a graph with the same endpoint in a table.",
           "Reason or limit": "In Lesson 8.1, check graphs, tables and equations separately. The Lesson 8.2 intercept question does not test the range.",
           "Required operation rows": "",
-          "Cross-course credit check": "Read the domain and range from an equation. This exercise does not test tables, graphs or word problems.",
+          "Cross-course credit check": "IM3 Lesson 4.4 checks domain and range from an equation. Check a table, a graph and a word problem separately before skipping practice.",
           "IM3 placement evidence to review": "",
           "Component rows": "",
           "Conditional check rows": "78 | 94 | 636",
@@ -26299,7 +26299,7 @@
           "IM3 Independent examples": "",
           "IM3 examples without a matching lesson placement": "",
           "Skill ID": "math.us-hs.skill.find-domain-and-range-from-graphs-tables-equations-and-word",
-          "Draft lesson review": "Read the domain and range from an equation. This exercise does not test tables, graphs or word problems."
+          "Draft lesson review": "IM3 Lesson 4.4 checks domain and range from an equation. Check a table, a graph and a word problem separately before skipping practice."
         },
         {
           "Review row": "638",
@@ -84937,16 +84937,16 @@
       ],
       637: [
         [
-          "Give the domain and range of y = 5 − x² and of the table (−2, 1), (0, 5), (2, 1) alone. Explain the difference.",
-          "The rule allows every real x and gives every y ≤ 5. The table shows only {−2, 0, 2} and {1, 5}. Repeated outputs count once.",
+          "Give the domain and range for each case. Use the equation y = 5 − x², the table alone, the graph and this school sale. A student can buy up to 3 programs at $2 each or buy none. Use the number of programs as input and the total cost as output. Explain which sets include values between the marked points. @s637a",
+          "The equation allows any real x. The largest output is 5, so y ≤ 5. For the table, the domain is {−4, −1, 4} and the range is {0, 3}. Count 0 once. The graph includes all values in −5 ≤ x ≤ 3 and −2 ≤ y ≤ 4. The student can buy only whole programs. The domain is {0, 1, 2, 3} and the costs in dollars are {0, 2, 4, 6}.",
         ],
         [
-          "A graph is the line segment from (−3, 4) to (5, −8). Include both endpoints. Compare its domain and range with those of the unrestricted line.",
-          "The segment has −3 ≤ x ≤ 5 and −8 ≤ y ≤ 4. The full line has a nonzero slope. Each set then contains all real numbers.",
+          "Find the domain and range for each case. Use the equation y = 2x − 1, the table alone, the graph and this science experiment. A tank starts with 10 liters of water. Water flows in at 2 liters per minute for 6 minutes. Use elapsed time t in minutes and volume V in liters from start to finish. Explain when fractions are possible. @s637b",
+          "The equation gives a line with a nonzero slope. Both sets contain all real numbers. For the table, the domain is {−3, 0, 5} and the range is {−1, 2}. The graph gives −2 ≤ x ≤ 4 and −3 ≤ y ≤ 5. The volume in the tank rises continuously from 10 to 10 + 2 × 6 = 22 liters. Thus 0 ≤ t ≤ 6 and 10 ≤ V ≤ 22. Only the table excludes all fractions.",
         ],
         [
-          "Find the domain and range of g(x) = √(12 − x) + 1. Compare them with those of the table (3, 4), (8, 3), (12, 1).",
-          "Use x ≤ 12 and y ≥ 1 for the rule. The table has domain {3, 8, 12} and range {1, 3, 4}. It contains only three points.",
+          "Find the domain and range for each case. Use the equation g(x) = √(12 − x) + 1, the table alone, the graph and this school play. A student pays $9 for one ticket and $3 for each of up to 4 guests. The student may attend alone. Use the guest count as input and the total cost as output. Explain why each endpoint belongs. @s637c",
+          "In the equation, the radicand must be nonnegative, so x ≤ 12. At 12 the output is 1. The range is y ≥ 1. For the table, the domain is {−4, −2, 2} and the range is {0, 2, 4}. The graph has solid endpoints and connected segments. It gives −3 ≤ x ≤ 5 and −1 ≤ y ≤ 3. For the play, the domain is {0, 1, 2, 3, 4}. The costs in dollars are {9, 12, 15, 18, 21}. Both zero and four guests are allowed.",
         ],
       ],
       638: [
@@ -84965,6 +84965,27 @@
       ],
     };
     function picture(name) {
+      if (/^s637[abc]$/.test(name)) {
+        const rows = {
+          s637a: [
+            ["x", "−4", "−1", "4"],
+            ["y", "0", "3", "0"],
+          ],
+          s637b: [
+            ["x", "−3", "0", "5"],
+            ["y", "2", "−1", "2"],
+          ],
+          s637c: [
+            ["x", "−4", "−2", "2"],
+            ["y", "0", "4", "2"],
+          ],
+        }[name];
+        const table = rows.map(
+          ([label, ...values]) =>
+            '<tr><th scope="row">' + label + "</th><td>" + values.join("</td><td>") + "</td></tr>",
+        );
+        return "<table>" + table.join("") + "</table>" + picture("g637" + name.at(-1));
+      }
       if (/^geo479[ABC]$/.test(name)) {
         const reversed = name === "geo479C";
         return `<svg role="img" aria-label="A transversal rises to the ${reversed ? "left" : "right"} across two horizontal lines. ${reversed ? "Counterclockwise from upper right" : "Clockwise from upper left"}, the angles are 1, 2, 3, 4 at the upper intersection and 5, 6, 7, 8 at the lower intersection. There are no parallel markings." viewBox="0 0 360 196" width="360" style="height:auto">
@@ -85460,7 +85481,7 @@
       }
 
       if (
-        /^(?:s(?:37|39|230|284|850)[abc]|(?:peak|range|axes|linear|turn|money|branch|step|abs|read|trend|sketch|select|match|shade|plot(?:908|140|307|641|648|668|701|702|717|733|953|231|233|234|236|262|264|453|699))[ABC]|verify49|verify129|verify265|verify640|verify704|verify741|verify862|axis37|entry704|entry49|entry129|entry265|entry640|entry741|entry862|c41|c49|r49|c121|r129|c230|r640|r741|c853|r866|ap85[34579][ABC])$/.test(
+        /^(?:(?:s(?:37|39|230|284|850)|g637)[abc]|(?:peak|range|axes|linear|turn|money|branch|step|abs|read|trend|sketch|select|match|shade|plot(?:908|140|307|641|648|668|701|702|717|733|953|231|233|234|236|262|264|453|699))[ABC]|verify49|verify129|verify265|verify640|verify704|verify741|verify862|axis37|entry704|entry49|entry129|entry265|entry640|entry741|entry862|c41|c49|r49|c121|r129|c230|r640|r741|c853|r866|ap85[34579][ABC])$/.test(
           name,
         )
       ) {
@@ -87409,6 +87430,55 @@
               [-2, -3],
               [2, 3],
               [4, -3],
+            ],
+          },
+          g637a: {
+            bounds: [-6, 4, -3, 5],
+            description:
+              "Straight segments connect (−5, 1), (−2, 4) and (3, −2). Both endpoints are included.",
+            lines: [
+              [
+                [-5, 1],
+                [-2, 4],
+                [3, -2],
+              ],
+            ],
+            points: [
+              [-5, 1],
+              [3, -2],
+            ],
+          },
+          g637b: {
+            bounds: [-3, 5, -4, 6],
+            description:
+              "Straight segments connect (−2, 5), (1, −3) and (4, 1). Both endpoints are included.",
+            lines: [
+              [
+                [-2, 5],
+                [1, -3],
+                [4, 1],
+              ],
+            ],
+            points: [
+              [-2, 5],
+              [4, 1],
+            ],
+          },
+          g637c: {
+            bounds: [-4, 6, -2, 4],
+            description:
+              "Straight segments connect (−3, 2), (−1, −1), (2, 3) and (5, 0). Both endpoints are included.",
+            lines: [
+              [
+                [-3, 2],
+                [-1, -1],
+                [2, 3],
+                [5, 0],
+              ],
+            ],
+            points: [
+              [-3, 2],
+              [5, 0],
             ],
           },
           s39a: {
