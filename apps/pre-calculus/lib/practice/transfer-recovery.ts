@@ -29,6 +29,77 @@ import { matricesRecovery } from "./matrices-recovery";
 import { representationsRecovery } from "./representations-recovery";
 import { polynomialsRecovery } from "./polynomials-recovery";
 
+// The offline teacher report checks these same answers before comparing missed steps.
+const requiredInputs: Record<string, string[]> = {
+  "753.total": ["first", "second", "quadratic"],
+  "760.signs": ["lower", "upper"],
+  "760.solution": ["lower", "upper", "signs"],
+  "42.symmetry": ["turn", "end"],
+  "801.near": ["direction"],
+  "801.far": ["direction"],
+  "860.velocity": ["displacement"],
+  "868.coefficient": ["degree"],
+  "767.subtraction": ["first"],
+  "767.constant": ["first", "subtraction"],
+  "767.remainder": ["first", "subtraction", "constant"],
+  "863.intercept": ["quantity"],
+  "863.slope": ["quantity"],
+  "863.stop": ["quantity", "intercept", "slope"],
+  "886.x": ["b", "c"],
+  "886.y": ["a"],
+  "890.prediction": ["slope", "intercept"],
+  "890.residual": ["slope", "intercept"],
+  "890.reliability": ["prediction"],
+  "891.initialA": ["difference"],
+  "891.initialG": ["ratio"],
+  "893.factor": ["linear"],
+  "893.unitRate": ["linear", "change"],
+  "893.unitFactor": ["linear", "factor"],
+  "907.initial": ["rate"],
+  "907.output": ["rate", "initial"],
+  "907.input": ["rate", "initial"],
+  "909.intercept": ["first", "slope"],
+  "909.slope": ["first"],
+  "910.slope": ["turn"],
+  "911.sine": ["radius"],
+  "911.cosine": ["radius"],
+  "911.tangent": ["sine", "cosine"],
+  "913.leg": ["reference"],
+  "913.sine": ["reference", "leg"],
+  "913.cosine": ["reference"],
+  "913.tangent": ["reference", "sine", "cosine"],
+  "917.residual": ["predict"],
+  "918.left": ["shift", "period"],
+  "918.right": ["shift", "period"],
+  "918.bend": ["direction"],
+  "920.composite": ["leg"],
+  "923.double": ["missing"],
+  "923.difference": ["missing"],
+  "928.time": ["axis"],
+  "929.slope": ["horizontal", "vertical"],
+  "935.magnitude": ["components"],
+  "936.change": ["start", "end"],
+  "936.velocity": ["change"],
+  "936.distance": ["start"],
+  "964.factor": ["square", "offset", "distance"],
+  "966.length": ["x", "y"],
+  "967.initial": ["horizontal", "vertical"],
+  "967.end": ["initial", "horizontal", "vertical"],
+  "967.speed": ["horizontal", "vertical"],
+  "967.final": ["end"],
+  "967.travel": ["speed"],
+};
+
+export function stepInputs(row: number, part: string, attempt: number): readonly string[] {
+  const key = row + "." + part;
+  if (key === "879.zero") return [attempt % 2 === 1 ? "lower" : "upper"];
+  // At week zero only the intercept affects the residual.
+  if (key === "890.residual" && attempt % 6 === 3) return ["intercept"];
+  if (key === "931.slope") return [attempt % 3 === 0 ? "lower" : "upper"];
+  if (key === "932.k" && attempt % 4 === 3) return ["constant"];
+  return requiredInputs[key] ?? [];
+}
+
 export function firstStepAdvice(row: number, missed: string[], attempt = 1): string {
   const has = (part: string) => missed.includes(part);
   if (row === 753 && has("total")) {

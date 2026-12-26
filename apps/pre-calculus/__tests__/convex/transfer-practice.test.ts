@@ -1048,6 +1048,101 @@ function attemptAnswers(row: number, attempt: number, ...wrong: string[]) {
   );
 }
 
+it.each([
+  [753, "total", "first"],
+  [753, "total", "second"],
+  [753, "total", "quadratic"],
+  [760, "signs", "lower"],
+  [760, "signs", "upper"],
+  [760, "solution", "lower"],
+  [760, "solution", "upper"],
+  [760, "solution", "signs"],
+] as const)("holds row %i progress on %s at two when %s is wrong", async (row, partId, input) => {
+  const { seed, submit, read, rows, history } = setup();
+  await seed();
+  const answer = (n: number, ...missed: string[]) =>
+    submit(row, n, attemptAnswers(row, n, ...missed));
+  const progress = (correct: number) => expect.objectContaining({ partId, missedAt: 1, correct });
+  await answer(1, partId);
+  await answer(2);
+  expect((await answer(3)).stepProgress).toContainEqual(progress(2));
+  const held = await answer(4, input);
+  expect(held).toMatchObject({ score: 3, maxScore: 4, missed: [input] });
+  expect(held.stepProgress).toContainEqual(progress(2));
+  expect((await read(row)).last).toEqual(held);
+  expect((await history()).page[0]).toMatchObject({ score: 3, stepProgress: held.stepProgress });
+  const saved = structuredClone(rows.activity_submissions!);
+  const next = await answer(5);
+  expect(next.stepProgress).toContainEqual(progress(3));
+  expect((await history()).page[0].stepProgress).toEqual(next.stepProgress);
+  expect(rows.activity_submissions!.slice(0, 4)).toEqual(saved);
+});
+
+it("resets the distinct count after a wrong total even when a factor is also wrong", async () => {
+  const { seed, submit } = setup();
+  await seed();
+  await submit(753, 1, attemptAnswers(753, 1, "total"));
+  await submit(753, 2, attemptAnswers(753, 2));
+  const miss = await submit(753, 3, attemptAnswers(753, 3, "quadratic", "total"));
+  expect(miss.score).toBe(2);
+  expect(miss.stepProgress).toContainEqual(
+    expect.objectContaining({ partId: "total", missedAt: 3, correct: 0 }),
+  );
+});
+
+it("counts the two roots as one step and keeps their progress when only the solution is wrong", async () => {
+  const { seed, submit } = setup();
+  await seed();
+  await submit(760, 1, attemptAnswers(760, 1, "lower", "upper"));
+  const second = await submit(760, 2, attemptAnswers(760, 2, "upper"));
+  expect(second.stepProgress).toEqual([
+    expect.objectContaining({ partId: "upper", missedAt: 2, correct: 0 }),
+  ]);
+  const third = await submit(760, 3, attemptAnswers(760, 3, "solution"));
+  expect(third.stepProgress).toContainEqual(
+    expect.objectContaining({ partId: "upper", missedAt: 2, correct: 1 }),
+  );
+});
+
+it("checks both quotient terms before counting a long division step", async () => {
+  const { seed, submit, read, history } = setup();
+  await seed();
+  const answer = (n: number, ...missed: string[]) =>
+    submit(767, n, attemptAnswers(767, n, ...missed));
+  const title = recoveryChecks(767, ["constant"])[0].title;
+  expect(recoveryChecks(767, ["first"])[0].title).toBe(title);
+  await answer(1, "constant");
+  await answer(2);
+  await answer(3);
+  const held = await answer(4, "subtraction");
+  expect(held.score).toBe(3);
+  expect(held.stepProgress).toContainEqual(expect.objectContaining({ title, correct: 2 }));
+  const reset = await answer(5, "first");
+  expect(reset.stepProgress).toContainEqual(
+    expect.objectContaining({ title, missedAt: 5, correct: 0 }),
+  );
+  const fresh = await answer(6, "remainder");
+  expect(fresh.stepProgress).toContainEqual(
+    expect.objectContaining({ title, missedAt: 5, correct: 1 }),
+  );
+  expect((await read(767)).last.stepProgress).toEqual((await history()).page[0].stepProgress);
+});
+
+it("keeps a correct week-zero residual when the slope is wrong", async () => {
+  const { seed, submit } = setup();
+  await seed();
+  await submit(890, 1, attemptAnswers(890, 1, "residual"));
+  const next = await submit(890, 2, attemptAnswers(890, 2, "slope"));
+  expect(next.stepProgress).toContainEqual(
+    expect.objectContaining({ partId: "residual", correct: 0 }),
+  );
+  expect(transferTask(890, 3).prompt).toContain("residual at t = 0");
+  const zero = await submit(890, 3, attemptAnswers(890, 3, "slope"));
+  expect(zero.stepProgress).toContainEqual(
+    expect.objectContaining({ partId: "residual", correct: 1 }),
+  );
+});
+
 it("counts distinct problems once per missed operation and shows the same practice progress to both roles", async () => {
   const { seed, submit, rows, read, history } = setup();
   await seed();

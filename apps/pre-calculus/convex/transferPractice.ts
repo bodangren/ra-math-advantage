@@ -3,7 +3,7 @@ import {
   type StudentMisconceptionLoopState,
 } from "@math-platform/knowledge-space-practice";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
-import { recoveryChecks } from "../lib/practice/transfer-recovery";
+import { recoveryChecks, stepInputs } from "../lib/practice/transfer-recovery";
 import { normalizeMathInput, numericAnswer } from "@math-platform/practice-core";
 import type { Doc, Id } from "./_generated/dataModel";
 import type { QueryCtx, MutationCtx } from "./_generated/server";
@@ -489,10 +489,18 @@ export async function transferProgress(
     if (seen.has(question)) continue;
     seen.add(question);
     const bindings = new Map<string, string[]>();
+    const missed = missedParts(data.parts);
+    // One step can use several answers, such as both quotient terms in long division.
+    const dependent = data.parts
+      .filter(({ partId }) => stepInputs(row, partId, i + 1).some((id) => missed.includes(id)))
+      .map(({ partId }) => partId);
+    const unconfirmed = recoveryChecks(row, dependent, i + 1);
     const parts = data.parts.map((part) => {
-      const [check] = recoveryChecks(row, [part.partId], saved.attemptOrdinal);
+      const [check] = recoveryChecks(row, [part.partId], i + 1);
       if (!check) return part;
       const { title, earlierLesson } = check;
+      // Keep the point without advancing the step. A wrong answer still resets it.
+      if (part.isCorrect && unconfirmed.some((step) => step.title === title)) return part;
       bindings.set(part.partId, [title]);
       if (part.isCorrect) return part;
       if (steps.get(title)?.missedAt !== i + 1)

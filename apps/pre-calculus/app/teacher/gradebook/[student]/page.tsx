@@ -105,8 +105,9 @@ export default async function TeacherResponses({
                             <h2 className="font-semibold">{historyTitle ?? "Step practice"}</h2>
                             {historyTitle && <p>Repeated questions do not change these counts.</p>}
                             <p>
-                              Each full question counts once. Different questions can repeat the
-                              same step and answer.
+                              Each full question counts once. A correct step counts toward the goal
+                              only if the answers it uses are correct. Different questions can
+                              repeat the same step and answer.
                               {!item.stepProgress.some(
                                 (step) => step.title === vertexHeight.title,
                               ) && " The practice goal is 3 correct answers per step."}

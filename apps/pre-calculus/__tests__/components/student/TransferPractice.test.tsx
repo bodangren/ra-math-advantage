@@ -806,6 +806,9 @@ it("keeps an earlier check private after a correct result and returns to the ski
   const panel = screen.getByRole("region", progressRegion);
   expect(panel).toHaveTextContent("Missed on attempt 1");
   expect(panel).toHaveTextContent("Each full question counts once.");
+  expect(panel).toHaveTextContent(
+    "A correct step counts toward the goal only if the answers it uses are correct.",
+  );
   expect(panel).toHaveTextContent("Different questions can repeat the same step and answer.");
   expect(panel).toHaveTextContent("1 of 3");
   expect(panel).toHaveTextContent(check.earlierLesson);

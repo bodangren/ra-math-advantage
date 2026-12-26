@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
-import { firstStepAdvice, recoveryChecks } from "@/lib/practice/transfer-recovery";
+import { firstStepAdvice, recoveryChecks, stepInputs } from "@/lib/practice/transfer-recovery";
 import { transferTask } from "@/convex/transferPractice";
 import { tangentTransfer } from "@/lib/practice/tangent-transfer";
 import change from "@/curriculum/skill-checks/change.json";
@@ -192,10 +192,12 @@ it("separates the sign of the missing sine from its magnitude on the return", ()
 });
 
 it("matches the teacher report to every scored part and its actual earlier question", () => {
+  const html = readFileSync("../../outputs/hs-curriculum-review.html", "utf8");
+  const required = JSON.parse(
+    html.split("const apInputs = ")[1].split(";")[0].replace(/,\s*}/, "}"),
+  ) as Record<string, string[]>;
   const report = JSON.parse(
-    readFileSync("../../outputs/hs-curriculum-review.html", "utf8")
-      .split('<script id="data" type="application/json">')[1]
-      .split("</script>")[0],
+    html.split('<script id="data" type="application/json">')[1].split("</script>")[0],
   ) as {
     apPractice: Record<
       string,
@@ -759,6 +761,14 @@ it("matches the teacher report to every scored part and its actual earlier quest
       for (const { id } of question.parts) {
         const [check] = recoveryChecks(row, [id], seed + 1);
         expect(parts[id]).toBe(check.title);
+        const key = row + "." + id;
+        let inputs = required[key] ?? [];
+        if (key === "879.zero") inputs = [seed % 2 === 0 ? "lower" : "upper"];
+        if (key === "890.residual" && seed % 6 === 2) inputs = ["intercept"];
+        if (key === "931.slope") inputs = [seed % 3 === 2 ? "lower" : "upper"];
+        if (key === "932.k" && seed % 4 === 2) inputs = ["constant"];
+        expect(stepInputs(row, id, seed + 1), key).toEqual(inputs);
+        for (const input of inputs) expect(parts, key).toHaveProperty(input);
         titles.add(check.title);
         const op = report.apOperations[check.title];
         if (row === 776) expect(op.skill).toBe(776);

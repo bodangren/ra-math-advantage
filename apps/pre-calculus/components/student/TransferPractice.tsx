@@ -338,7 +338,8 @@ export function TransferPractice({
               <h3>{historyTitle ?? "Progress on earlier steps"}</h3>
               {historyTitle && <p>Repeated questions do not change these counts.</p>}
               <p>
-                Each full question counts once. Different questions can repeat the same step and
+                Each full question counts once. A correct step counts toward the goal only if the
+                answers it uses are correct. Different questions can repeat the same step and
                 answer. This practice gives no mastery credit.
               </p>
               {progress.map((step, index) => {

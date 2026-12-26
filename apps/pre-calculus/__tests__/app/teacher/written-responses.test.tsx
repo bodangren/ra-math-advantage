@@ -501,6 +501,9 @@ it.each([0, 1, 2])(
     const [current, prior] = screen.getAllByRole("listitem");
     expect(current).toHaveTextContent("Step practice");
     expect(current).toHaveTextContent("Each full question counts once.");
+    expect(current).toHaveTextContent(
+      "A correct step counts toward the goal only if the answers it uses are correct.",
+    );
     expect(current).toHaveTextContent("Different questions can repeat the same step and answer.");
     expect(current).toHaveTextContent("The practice goal is 3 correct answers per step.");
     expect(current).toHaveTextContent(signStep.earlierLesson);
