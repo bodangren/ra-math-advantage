@@ -1,6 +1,9 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { LessonPageLayout, type PhaseNavItem } from "@/components/textbook/LessonPageLayout";
+
+// Client navigation bypasses the browser warning for an unsaved graph.
+vi.mock("next/link", () => ({ default: () => null }));
 
 const samplePhases: PhaseNavItem[] = [
   { phaseType: "explore", label: "Explore", completed: true, isCurrent: false },
@@ -10,7 +13,7 @@ const samplePhases: PhaseNavItem[] = [
 
 describe("LessonPageLayout", () => {
   describe("header rendering", () => {
-    it("renders the lesson title", () => {
+    it("renders the lesson title and a Dashboard link that triggers document navigation", () => {
       render(
         <LessonPageLayout
           lessonTitle="Introduction to Linear Functions"
@@ -22,6 +25,10 @@ describe("LessonPageLayout", () => {
         </LessonPageLayout>,
       );
       expect(screen.getByText("Introduction to Linear Functions")).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: "Dashboard" })).toHaveAttribute(
+        "href",
+        "/student/dashboard",
+      );
     });
 
     it("renders the module label", () => {

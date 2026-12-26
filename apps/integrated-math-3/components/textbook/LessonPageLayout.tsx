@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { studentDashboardPath } from "@/lib/student/navigation";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { Menu, X, CheckCircle2, Circle, SkipForward } from "lucide-react";
@@ -99,12 +98,13 @@ export function LessonPageLayout({
           <div className="w-full min-w-0 sm:flex-1">
             <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground mb-0.5">
               {!showTeacherPreviewBadge && (
-                <Link
+                // Use document navigation so the browser can warn about an unsaved graph.
+                <a
                   href={studentDashboardPath()}
                   className="font-medium text-primary underline underline-offset-4"
                 >
                   Dashboard
-                </Link>
+                </a>
               )}
               <span>{moduleLabel}</span>
               <span>·</span>
