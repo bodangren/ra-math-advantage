@@ -734,3 +734,22 @@ The tests do not establish the capacity of the school deployment.
   Confirm every saved revision and formula after reload before classroom approval.
 - The focused suite passed 847 tests in 90 files. It covered all 60 changed executable lines that it measured.
   Formatting, lint, type checks, builds and Measure Doctor passed in the isolated checkout.
+
+## Workbook draft recovery on 26 December 2026
+
+- Commit `a3d786700` protects a saved draft when a student retries a revision.
+  A retry with the same cell values returns the original receipt.
+  A different value for the same revision returns status 409. The saved cells do not change.
+- In local Chrome, the app saved the formula `=F6-H6` in Lesson 2.1.
+  The test replaced the first confirmation with status 503. The student could still see the formula.
+  The student selected **Save draft**. The receipt matched the original receipt.
+  The test sent `=F6+H6` for the same revision. The server rejected the change.
+  After a reload, cell F7 still contained `=F6-H6`. The student submitted the workbook for teacher review.
+- The first browser run timed out while the test tried to read the second response body.
+  The revised test read both receipts when it intercepted the requests.
+  The two Chrome tests passed with the existing synthetic class. The second run skipped roster creation.
+- Component tests kept the local formula visible after a conflict and stopped a pending submission.
+  The focused suite passed 221 tests in six files. It covered 24 of 25 changed executable lines.
+  Formatting, lint, type checks and the Business Math build passed in the isolated checkout.
+  The [concurrent class test](#concurrent-teaching-and-draft-saves) remains open.
+  A successful manual retry does not establish that all students can save at the same time.

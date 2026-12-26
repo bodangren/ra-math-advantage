@@ -911,7 +911,8 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
   - [x] Commit `5d2b3f2ac`. Check BMT-21. Label standards by name and unit. Separate standard results from the 56 individual skills. Check keyboard access and missing evidence.
   - [x] Commit `f377874f3`. Check BMT-11 and BMT-12. Count students and pending reviews correctly. Explain lesson results without internal identifiers.
   - [x] Commit `3a6381e2c`. Limit concurrent gradebook reads. Check transfers and [25 simultaneous draft saves](./bm2-classroom.md#concurrent-teaching-and-draft-saves).
-  - [ ] Resolve student timeouts during teacher use. Verify draft recovery in the browser. Repeat the class test on the release target.
+  - [x] Commit `a3d786700`. Check [draft recovery in Chrome](./bm2-classroom.md#workbook-draft-recovery-on-26-december-2026). Preserve the formula on retry and reject a conflict.
+  - [ ] Resolve student timeouts during teacher use. Repeat the class test on the release target.
   - [x] Commit `d4cba5d96`. Check all nine gradebooks with a full class after all 460 phases and 215 linked activities. Check each group against the assigned roster.
   - [x] Commit `3ffc44615`. Check BMT-25. Verify that printed lesson plans and gradebooks show all content and omit controls.
   - [x] Commit `9cb53add2`. Check read-only teacher and administrator previews of Lesson 1.8 peer feedback and workbook activities.
