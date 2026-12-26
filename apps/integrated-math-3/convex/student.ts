@@ -1,3 +1,4 @@
+import { withQuizFeedback } from "../curriculum/quiz-feedback";
 import { normalizeSeedProps } from "../lib/activities/seed-props";
 import { LESSON11_COMPONENT } from "../lib/activities/lesson-1-1-practice";
 import { internalMutation, internalQuery, type QueryCtx } from "./_generated/server";
@@ -518,7 +519,10 @@ export const getLessonProgress = internalQuery({
             content: {
               ...(section.content as Record<string, unknown>),
               ...(isSelectedSourceSection ? { componentKey: activity.componentKey } : {}),
-              activityProps: normalizeSeedProps(activity.componentKey, activity.props),
+              activityProps: withQuizFeedback(
+                activity.componentKey,
+                normalizeSeedProps(activity.componentKey, activity.props),
+              ),
               ...(activity.stableActivityId === undefined
                 ? {}
                 : { stableActivityId: activity.stableActivityId }),

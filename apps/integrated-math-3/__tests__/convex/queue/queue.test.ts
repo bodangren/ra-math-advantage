@@ -1,8 +1,11 @@
 import { describe, it, expect, vi } from "vitest";
+import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core";
+import { gradeServerOwnedSubmission } from "@/lib/activities/server-grading";
 import {
   getDailyPracticeQueueHandler,
   resolveDailyPracticeQueueResult,
   resolveDailyPracticeQueue,
+  resolveQueueItems,
 } from "@/convex/queue/queue";
 import {
   buildIm3GuidedPilotSeedDocuments,
@@ -197,6 +200,60 @@ const baseCard: SrsCardState = {
 };
 
 const mockStudentId = "student-1" as Id<"profiles">;
+
+it("adds missing quiz feedback in the daily queue without changing teacher feedback or scoring", async () => {
+  const activityId = "quiz" as Id<"activities">;
+  const componentKey = "comprehension-quiz";
+  const first = {
+    id: "q1",
+    type: "multiple_choice",
+    prompt: "What is i^2?",
+    options: ["1", "-1", "i", "-i"],
+    correctAnswer: "-1",
+  };
+  const second = {
+    id: "q2",
+    type: "multiple_choice",
+    prompt: "What is the conjugate of 3 + 4i?",
+    options: ["3 - 4i", "-3 + 4i", "4 + 3i", "3i + 4"],
+    correctAnswer: "3 - 4i",
+    explanation: "Reflect the point across the real axis.",
+  };
+  const props = { questions: [first, second] };
+  const stored = structuredClone(props);
+  const { db } = makeMockCtx({
+    practiceItems: [
+      {
+        _id: "item" as Id<"practice_items">,
+        variantKey: baseCard.variantKey,
+        activityId,
+        practiceItemId: "item",
+        variantLabel: "Complex numbers",
+      },
+    ],
+    activities: {
+      quiz: { _id: activityId, componentKey, props, displayName: "Complex numbers" },
+    },
+  });
+  const [item] = await resolveQueueItems({ db } as never, [
+    { card: baseCard, objectivePriority: "essential", isOverdue: false, daysOverdue: 0 },
+  ]);
+  expect(props).toEqual(stored);
+  expect(item.props).toEqual({
+    activityId,
+    questions: [{ ...first, explanation: expect.stringContaining("-1") }, second],
+  });
+  const submission = buildPracticeSubmissionEnvelope({
+    activityId,
+    mode: "independent_practice",
+    answers: { q1: "-1", q2: "-3 + 4i" },
+  });
+  const grade = (quizProps: Record<string, unknown>) =>
+    gradeServerOwnedSubmission({ id: activityId, componentKey, props: quizProps }, submission);
+  const result = grade(item.props);
+  expect(result).toEqual(grade(stored));
+  expect(result).toMatchObject({ score: 1, maxScore: 2 });
+});
 
 describe("getDailyPracticeQueueHandler", () => {
   it("keeps course-only reviews outside the candidate limit and daily quotas", async () => {

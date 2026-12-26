@@ -149,7 +149,24 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
         ctx: unknown,
         args: object,
       ) => Promise<{
-        phases: { phaseId: string; title?: string; exampleNumber?: number }[];
+        phases: {
+          phaseId: string;
+          title?: string;
+          exampleNumber?: number;
+          sections: Array<{
+            content: {
+              componentKey?: string;
+              activityProps?: {
+                questions?: Array<{
+                  prompt: string;
+                  correctAnswer?: string;
+                  options?: string[];
+                  explanation?: string;
+                }>;
+              };
+            };
+          }>;
+        }[];
       }>;
     }
   )._handler({ db }, { userId: "student", lessonIdentifier: lessonRow.id });
@@ -162,6 +179,25 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
       return [id, data.title, match ? Number(match[1]) : undefined];
     }),
   );
+  const quizzes = result.phases
+    .flatMap((phase) => phase.sections)
+    .filter(({ content }) => content.componentKey === "comprehension-quiz")
+    .flatMap(({ content }) => content.activityProps?.questions ?? []);
+  for (const question of quizzes) {
+    if (question.correctAnswer === undefined) {
+      expect(file).toBe("seed_lesson_1_6.ts");
+      expect(question.explanation).toBeUndefined();
+      continue;
+    }
+    expect(question.options).toContain(question.correctAnswer);
+    expect(question.explanation?.trim(), question.prompt).toBeTruthy();
+    if (question.correctAnswer === "cuberoot(x^2)") {
+      expect(question.prompt).toContain("square inside");
+    }
+    if (question.options?.includes("x = -2 and x = 3")) {
+      expect(question.prompt).toContain("only the positive");
+    }
+  }
   if (file === "seed_lesson_1_7.ts") {
     const published = rows.find((row) => row.table === "lesson_versions" && row.data.version === 2);
     expect(published?.data.status).toBe("published");
@@ -595,7 +631,7 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
     const visible = student.phases.flatMap((phase) =>
       phase.sections.map((section) => section.content),
     );
-    expect(visible.find((c) => c.activityId === revisedId)?.activityProps).toEqual(expected);
+    expect(visible.find((c) => c.activityId === revisedId)?.activityProps).toMatchObject(expected);
     expect(visible.some((c) => c.activityId === quiz.id)).toBe(false);
     if (radical) {
       expect(visible.some((c) => c.markdown?.includes("\\sqrt{3x + 1} = \\sqrt{x + 9}"))).toBe(

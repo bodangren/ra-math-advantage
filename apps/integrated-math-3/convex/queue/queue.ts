@@ -7,6 +7,7 @@ import {
   assessReviewLoadV3_2,
   type ReviewLoadAssessmentV3_2,
 } from "@math-platform/knowledge-space-practice";
+import { withQuizFeedback } from "../../curriculum/quiz-feedback";
 import { resolveCanonicalVariantKey } from "../../lib/srs/v3-runtime-contract";
 import { isIm3GraphPilotPublished } from "../activities";
 import { hasCurrentSelectedActivityIdentity } from "../learningEvidence";
@@ -288,7 +289,7 @@ export async function resolveQueueItems(
     resolvedItems.push({
       ...item,
       componentKey: activity.componentKey,
-      props: {
+      props: withQuizFeedback(activity.componentKey, {
         ...(activity.props as Record<string, unknown>),
         activityId: String(activity._id),
         ...(isPilotActivity
@@ -306,7 +307,7 @@ export async function resolveQueueItems(
                 : {}),
             }
           : {}),
-      },
+      }),
     });
   }
 
