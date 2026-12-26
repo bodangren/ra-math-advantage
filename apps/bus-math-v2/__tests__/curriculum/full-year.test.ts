@@ -21,6 +21,19 @@ describe("Business Math school year", () => {
       }
     }
   });
+  it("reserves the main project work time for the phase with the saved workbook", () => {
+    const projects = lessons.filter((lesson) => lesson.lessonType === "project_sprint");
+    expect(projects).toHaveLength(24);
+    for (const project of projects) {
+      const [, plan, work] = project.phases;
+      expect(work.phaseKey).toBe("checkpoint");
+      expect(work.estimatedMinutes, project.slug).toBe(27);
+      expect(plan.estimatedMinutes).toBe(5);
+      expect(plan.sections[0].content.markdown).not.toMatch(/build the formulas|give the public presentation|test a changed assumption/i);
+      expect(work.sections[0].content.markdown).toMatch(/workbook/i);
+      expect(work.sections.some((s) => s.content.required && s.content.activityId === project.slug + "-project-evidence")).toBe(true);
+    }
+  });
   it("charts the linked amounts for capstone comparison rows", () => {
     expect(starter([["Chart · Plan A", null]])[0][1].className).toBe("chart-dollar");
   });

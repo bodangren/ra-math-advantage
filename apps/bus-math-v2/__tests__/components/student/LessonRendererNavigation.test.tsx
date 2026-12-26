@@ -72,6 +72,28 @@ const mockPhases: Phase[] = [
 ];
 
 describe("LessonRenderer", () => {
+  it.each([
+    [1, 5],
+    [9, 5],
+    [9, 12],
+  ])(
+    "uses the published instructions for unit %i, lesson %i without a second set of directions",
+    (unitNumber, orderIndex) => {
+      const lesson = { ...mockLesson, unitNumber, orderIndex };
+      render(
+        <LessonRenderer
+          lesson={lesson}
+          phases={[{ ...mockPhases[0], phaseNumber: 4, title: "Record your result" }]}
+          currentPhaseNumber={4}
+          lessonSlug={lesson.slug}
+          preview
+        />,
+      );
+      expect(screen.getByText("Welcome to the lesson")).toBeVisible();
+      expect(screen.queryByText(/screenshot|PDF|minimum assessment performance/i)).toBeNull();
+      expect(screen.getAllByText(mockLesson.learningObjectives[0])).toHaveLength(1);
+    },
+  );
   it("shows a capstone review and splits the workbook across two periods", () => {
     const lesson = { ...mockLesson, unitNumber: 9, slug: "capstone-week-1" };
     render(

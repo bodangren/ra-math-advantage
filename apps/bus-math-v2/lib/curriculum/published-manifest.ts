@@ -1854,7 +1854,7 @@ function addReviewedInstruction(lesson: PublishedCurriculumLesson): PublishedCur
   if (lessonType !== 'capstone') {
     const minutes = {
       core_instruction: [3, 6, 7, 15, 6, 3],
-      project_sprint: [5, 23, 9, 3],
+      project_sprint: [5, 5, 27, 3],
       summative_mastery: [2, 35, 3],
     }[lessonType];
     phases.forEach((phase, i) => {
@@ -2055,18 +2055,26 @@ function addReviewedInstruction(lesson: PublishedCurriculumLesson): PublishedCur
         description +
         ' Keep the same product structure as Lesson 7. Agree on the group recommendation. Each student must submit a workbook and identify their own contribution.',
     );
+    phases[1].title = 'Plan the work';
+    phases[2].title = 'Workbook and evidence';
     write(
       'workshop',
-      '## Workshop\n\n' +
+      '## Plan the work\n\n' +
+        (index === 8
+          ? 'Choose a role. Name the inputs you need. Agree on one calculation that a peer will check.'
+          : index === 9
+            ? 'Choose a peer comment to address. Predict how the change will affect one result.'
+            : 'Agree on a recommendation. Choose two results to support it. Decide who will explain each result.'),
+    );
+    write(
+      'checkpoint',
+      '## Project evidence\n\nOpen the workbook below. ' +
         (index === 8
           ? 'Identify each source amount. Build the formulas. Ask a peer to verify one result.'
           : index === 9
             ? 'Review the prior submission. Test a changed assumption. Prepare a 60-second script for an investor-ready presentation.'
-            : 'Give the public presentation. Cite two model outputs. Be ready to answer at least one audience or teacher question.'),
-    );
-    write(
-      'checkpoint',
-      '## Project evidence\n\nCheck the assigned data and each formula. Record your evidence below. Your teacher reviews each stage separately.',
+            : 'Give the public presentation. Cite two model outputs. Be ready to answer at least one audience or teacher question.') +
+        '\n\nCheck the assigned data and each formula. Record your evidence. Submit your own workbook for teacher review.',
     );
     attach('checkpoint', workbookActivity(slug + '-project-evidence', lesson.title, task));
     write(

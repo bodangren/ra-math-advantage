@@ -6,18 +6,13 @@ import { useRouter } from "next/navigation";
 import { ArrowRight, ChevronLeft, ChevronRight, CheckCircle2 } from "lucide-react";
 import { LessonStepper, type StepperPhase } from "@/components/lesson/LessonStepper";
 import { PhaseRenderer } from "@/components/lesson/PhaseRenderer";
-import { PhaseGuidanceCard } from "@/components/student/PhaseGuidanceCard";
 import { usePhaseProgress } from "@/hooks/usePhaseProgress";
 import { usePhaseCompletion } from "@/hooks/usePhaseCompletion";
 import { Button } from "@/components/ui/button";
 import type { LessonLinks } from "@/lib/student/lesson-runtime";
 import type { DashboardLessonActionLink } from "@/lib/student/dashboard-presentation";
 import { formatCurriculumSegmentLabel } from "@/lib/curriculum/segment-labels";
-import {
-  getLessonPhaseGuidance,
-  isSkippablePhaseType,
-  type PhaseGuidance,
-} from "@/lib/curriculum/phase-guidance";
+import { isSkippablePhaseType } from "@/lib/curriculum/phase-guidance";
 import {
   studentDashboardPath,
   studentLessonPath,
@@ -60,25 +55,6 @@ interface LessonRendererProps {
   isLessonComplete?: boolean;
   lessonLinks?: LessonLinks;
   recommendedLesson?: DashboardLessonActionLink | null;
-}
-
-/**
- * Builds a fallback phase guidance object when no curriculum-defined guidance exists.
- *
- * @param phase - The current phase.
- * @param lesson - The parent lesson.
- * @returns A PhaseGuidance with generic goal and success criteria.
- */
-function buildFallbackPhaseGuidance(phase: Phase, lesson: Lesson): PhaseGuidance {
-  return {
-    lessonType: "accounting",
-    phaseNumber: phase.phaseNumber,
-    phaseLabel: phase.title,
-    goal: `Work through ${phase.title.toLowerCase()} in a way that advances the lesson objective.`,
-    successCriteria: lesson.learningObjectives?.length
-      ? [`Connect your work in this phase to at least one lesson objective.`]
-      : ["Complete the current phase and be ready to explain your thinking."],
-  };
 }
 
 /**
@@ -130,10 +106,6 @@ export function LessonRenderer({
   // Get current phase completion status (safe with optional chaining when phase is absent)
   const currentPhaseProgress = progressData?.phases.find((p) => p.phaseId === currentPhase?.id);
   const isCurrentPhaseCompleted = currentPhaseProgress?.status === "completed";
-  const phaseGuidance = currentPhase
-    ? (getLessonPhaseGuidance(lesson.orderIndex, currentPhase.phaseNumber) ??
-      buildFallbackPhaseGuidance(currentPhase, lesson))
-    : null;
 
   // Hooks must be called unconditionally — placed before any early return.
   const {
@@ -341,12 +313,6 @@ export function LessonRenderer({
             </div>
 
             <div className="space-y-4">
-              {phaseGuidance ? (
-                <PhaseGuidanceCard
-                  guidance={phaseGuidance}
-                  learningObjectives={lesson.learningObjectives}
-                />
-              ) : null}
               <PhaseRenderer
                 onActivitySaved={multiple && !preview ? recordSave : undefined}
                 contentBlocks={currentPhase.contentBlocks ?? []}
