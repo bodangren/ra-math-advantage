@@ -11,8 +11,11 @@ type Answers = NonNullable<FunctionReturnType<typeof internal.student.getClassAn
 type Part = Answers["submissions"][number]["parts"][number];
 
 function result(part: Part) {
-  if (part.correct) return part.usedHint ? "Correct after a hint." : "Correct.";
-  if (part.stage === "checkpoint") return "Incorrect.";
+  if (part.stage === "checkpoint") return part.correct ? "Correct." : "Incorrect.";
+  if (part.correct)
+    return part.usedHint
+      ? "Correct after a hint."
+      : "Correct. No hint for this question on this attempt.";
   return part.worked
     ? "Incorrect after a hint. The app showed the solution."
     : "Incorrect. The app gave a hint.";
@@ -106,7 +109,10 @@ export async function ClassAnswers({
         >
           Check independent work
         </Link>
-        <p>On another day, ask the student to solve a new problem without help.</p>
+        <p>
+          Questions can repeat. The student may have seen a hint or solution on an earlier attempt.
+          On another day, ask the student to solve a different problem on paper without help.
+        </p>
         {page.standards.length > 0 && (
           <ul className="flex flex-wrap gap-2 text-sm">
             {page.standards.map(({ code, isPrimary }) => (
@@ -147,7 +153,7 @@ export async function ClassAnswers({
                           ? "Checkpoint"
                           : part.stage === "step"
                             ? "Earlier step"
-                            : "New problem"}
+                            : "Follow-up problem"}
                       </h4>
                       {part.stage === "step" && !part.earlierPrompt && (
                         <p>{specific ? review.specific.prompt : review.step.prompt}</p>

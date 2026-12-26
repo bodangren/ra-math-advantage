@@ -177,7 +177,7 @@ it.each([
   expect(screen.queryByRole("link", { name: "Practice" })).toBeNull();
   expect(screen.queryByRole("button", { name: "Check answer" })).toBeNull();
 });
-it("names the new problem and the incorrect checkpoint answer separately in the teacher preview", async () => {
+it("names the follow-up problem and the incorrect checkpoint answer separately in the teacher preview", async () => {
   const { default: items } = await import("../../curriculum/lesson-practice.json");
   const { checkpoint, review } = items[slug];
   mocks.session.mockResolvedValueOnce({ role: "teacher", sub: "reader" });
@@ -232,7 +232,7 @@ it("names the new problem and the incorrect checkpoint answer separately in the 
     expect(preview.getByText(review.step.explanation)).toBeVisible();
     check(String(review.retry.answer));
     await screen.findByText(/Try the checkpoint again/);
-    expectNewProblemResult(true);
+    expectFollowUpResult(true);
     expect(preview.queryByText(review.retry.prompt)).toBeNull();
     expect(screen.getByText(checkpoint.prompt)).toBeVisible();
     expect(screen.getByLabelText("Your answer")).toHaveFocus();
@@ -370,7 +370,7 @@ it("gives a hint first for each question and keeps the original answer after two
     ] as const) {
       check(answer);
       await screen.findByText(message);
-      if (answer === "13") expectNewProblemResult(false);
+      if (answer === "13") expectFollowUpResult(false);
       else expect(screen.getByText("Not correct.")).toBeVisible();
       if (answer === "10")
         expect(screen.getByText(/Worked step/)).toHaveTextContent(review.step.explanation);
@@ -495,12 +495,12 @@ function check(value: string) {
   );
   fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
 }
-function expectNewProblemResult(correct: boolean) {
+function expectFollowUpResult(correct: boolean) {
   const status = screen.getByRole("status");
   expect(status).toHaveTextContent(
     correct
-      ? "Your answer to the new problem was correct."
-      : "Your answer to the new problem was incorrect.",
+      ? "Your answer to the follow-up problem was correct."
+      : "Your answer to the follow-up problem was incorrect.",
   );
   expect(status).toHaveTextContent("Your original checkpoint answer was incorrect.");
   expect(within(status).queryByText(/^(Not correct|Correct)\.$/)).toBeNull();
@@ -614,11 +614,11 @@ it("keeps the class assignment through sign-in and reload and submits the curren
     expect(screen.getByLabelText("Your answer")).toHaveFocus();
     expect(screen.getByLabelText("Your answer")).toHaveValue("4");
     expect(screen.getByLabelText("Your answer")).toHaveProperty("selectionStart", 0);
-    expectNewProblemResult(true);
+    expectFollowUpResult(true);
     view.unmount();
     savedLesson(done);
     const restored = render(await assignedPage());
-    expectNewProblemResult(true);
+    expectFollowUpResult(true);
     expect(screen.getByLabelText("Your answer")).toHaveValue("4");
     check("3");
     await screen.findByText(checkpoint.explanation);
@@ -697,11 +697,12 @@ it("restores the original response and permits a direct retry from a saved pract
   });
   const view = render(await assignedPage());
   expect(screen.getByText(/Try the checkpoint again/)).toHaveTextContent("Worked step.");
-  expectNewProblemResult(false);
+  expectFollowUpResult(false);
   expect(screen.getByLabelText("Your answer")).toHaveValue("4");
   view.unmount();
   savedLesson({
     ...practice,
+    attemptNumber: 2,
     stage: "retry",
     position: 3,
     feedback: review.retry.hint,
@@ -714,6 +715,7 @@ it("restores the original response and permits a direct retry from a saved pract
   try {
     render(await assignedPage());
     expect(screen.getByText(review.retry.hint)).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Try the follow-up problem" })).toBeVisible();
     expect(screen.getByText("Not correct.")).toBeVisible();
     expect(screen.queryByText(checkpoint.prompt)).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Return to checkpoint" }));
@@ -730,7 +732,7 @@ it("restores the original response and permits a direct retry from a saved pract
     expect(JSON.parse(send.mock.calls[0][1].body)).toEqual({
       slug,
       assignment,
-      attemptNumber: 1,
+      attemptNumber: 2,
       position: 3,
       stage: "checkpoint",
       answer: "3",

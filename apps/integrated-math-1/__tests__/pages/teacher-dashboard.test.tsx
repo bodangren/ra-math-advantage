@@ -94,6 +94,48 @@ it("links the selected class to pending confirmations, unfinished assignments an
   expect(screen.getByText(/No saved class work in 7 days/)).toBeVisible();
 });
 
+it("links a paper follow-up separately and does not give an all-clear for partial history", async () => {
+  vi.mocked(requireTeacherSessionClaims).mockResolvedValue({ sub: "teacher" } as never);
+  const cls = { id: "class", name: "Geometry" };
+  const selected = {
+    ...cls,
+    students: [{ id: "one", username: "anna1", name: "Anna" }],
+    assignments: [
+      { id: "a", slug: "module-13-lesson-1", title: "Reflections" },
+      { id: "b", slug: "module-13-lesson-2", title: "Rotations" },
+    ],
+    available: [],
+    paperLimited: true,
+  };
+  const paper = { assignment: "a", attemptNumber: 2, outcome: "retry" };
+  const show = async (checkIns: unknown[]) => {
+    vi.mocked(fetchInternalQuery).mockResolvedValueOnce({
+      classes: [cls],
+      selected: { ...selected, checkIns },
+    });
+    return TeacherDashboard();
+  };
+  const student = { studentId: "one", inactive: false, paper };
+  const view = render(await show([student]));
+  expect(
+    screen.getByRole("link", {
+      name: /Anna.*Paper.*13.1 Reflections.*Attempt 2.*Method needs more work/,
+    }),
+  ).toHaveAttribute("href", "/teacher/dashboard?classId=class&assignment=a#answers");
+  expect(screen.queryByText(/Unfinished checkpoint/)).toBeNull();
+  view.rerender(
+    await show([{ ...student, unfinished: "b", paper: { ...paper, outcome: "assisted" } }]),
+  );
+  expect(screen.getByRole("link", { name: /Anna.*Paper.*Correct with help/ })).toBeVisible();
+  expect(screen.getByRole("link", { name: /Anna.*Unfinished.*13.2 Rotations/ })).toHaveAttribute(
+    "href",
+    "/teacher/dashboard?classId=class&assignment=b#answers",
+  );
+  view.rerender(await show([]));
+  expect(screen.getByText(/paper records are incomplete/i)).toBeVisible();
+  expect(screen.queryByText("No check-ins for this class.")).toBeNull();
+});
+
 it("checks teacher access before loading the dashboard", async () => {
   vi.mocked(fetchInternalQuery).mockClear();
   vi.mocked(requireTeacherSessionClaims).mockRejectedValue(new Error("Teacher access required"));

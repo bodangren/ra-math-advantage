@@ -839,14 +839,78 @@ it("dates each follow-up on the server and keeps the first time on a replay", as
 
 async function priorities(t: Awaited<ReturnType<typeof setup>>, classId?: string) {
   return (
-    await invoke<unknown, { selected: { checkIns: unknown[]; limited: boolean } | null }>(
-      getTeacherDashboardData,
-      t.ctx,
-      { teacherId: t.teacherId, classId },
-    )
+    await invoke<
+      unknown,
+      { selected: { checkIns: unknown[]; limited: boolean; paperLimited: boolean } | null }
+    >(getTeacherDashboardData, t.ctx, { teacherId: t.teacherId, classId })
   ).selected;
 }
 const week = 7 * 24 * 60 * 60 * 1000;
+it("keeps the latest paper observation by attempt through a numerical correction and a withdrawal", async () => {
+  const t = await setup("module-13-lesson-1");
+  const clock = vi.spyOn(Date, "now").mockReturnValue(100);
+  try {
+    const missed = await t.save(t.start, "11");
+    const first = t.tables.activity_submissions[0]._id;
+    const paper = { assignment: t.assignment, attemptNumber: 1, outcome: "retry" };
+    const followUp = { studentId: t.userId, inactive: false, paper };
+    expect(await t.review(first, { outcome: "retry" })).toBe(true);
+    expect((await priorities(t))?.checkIns).toEqual([{ ...followUp, unfinished: t.assignment }]);
+    clock.mockReturnValue(200);
+    const solved = await t.save(missed, "-11", { stage: "checkpoint", prompt: t.start.prompt });
+    expect(solved.stage).toBe("solved");
+    expect((await priorities(t))?.checkIns).toEqual([followUp]);
+    const second = t.tables.activity_submissions[1]._id;
+    expect(await t.review(second)).toBe(true);
+    clock.mockReturnValue(300);
+    expect(await t.review(first, { outcome: "assisted", expectedAt: 100 })).toBe(true);
+    expect((await priorities(t))?.checkIns).toEqual([]);
+    expect(await t.review(second, { outcome: "withdrawn", expectedAt: 200 })).toBe(true);
+    expect((await priorities(t))?.checkIns).toEqual([
+      { ...followUp, paper: { ...paper, outcome: "assisted" } },
+    ]);
+    expect((await t.read())?.practice).toMatchObject({ stage: "solved", attemptNumber: 2 });
+    expect(t.tables.learning_evidence).toBeUndefined();
+    clock.mockReturnValue(400);
+    expect(await t.review(first, { outcome: "withdrawn", expectedAt: 300 })).toBe(true);
+    expect(await priorities(t)).toMatchObject({ checkIns: [], paperLimited: false });
+  } finally {
+    clock.mockRestore();
+  }
+});
+
+it("does not report paper from an invalid, future or out-of-enrollment attempt", async () => {
+  const t = await setup();
+  const clock = vi.spyOn(Date, "now").mockReturnValue(100);
+  try {
+    const solved = await t.save(t.start, String(t.item.checkpoint.answer));
+    const first = t.tables.activity_submissions[0];
+    clock.mockReturnValue(200);
+    await t.save(solved, String(t.item.checkpoint.answer));
+    for (const reviewedAt of [99, NaN, 201]) {
+      await t.db.patch(first._id, { paper: { outcome: "retry", reviewedAt } });
+      expect(await priorities(t)).toMatchObject({ checkIns: [], paperLimited: true });
+    }
+    await t.db.patch(first._id, { paper: { outcome: "retry", reviewedAt: 150 }, score: 1 });
+    expect(await priorities(t)).toMatchObject({ checkIns: [], paperLimited: true });
+    await t.db.patch(first._id, { score: undefined });
+    await t.db.patch(t.enrollment, { enrolledAt: 175 });
+    expect((await priorities(t))?.checkIns).toEqual([]);
+  } finally {
+    clock.mockRestore();
+  }
+});
+
+it("reports incomplete paper history when a review falls outside the bounded answer window", async () => {
+  const t = await setup("module-13-lesson-1");
+  let solved = await t.save(t.start, "-11");
+  expect(await t.review(t.tables.activity_submissions[0]._id, { outcome: "retry" })).toBe(true);
+  for (let n = 0; n < 250; n++) solved = await t.save(solved, "-11");
+  expect(await priorities(t)).toMatchObject({ checkIns: [], limited: false, paperLimited: true });
+  expect(await t.review(t.tables.activity_submissions.at(-1)!._id)).toBe(true);
+  expect(await priorities(t)).toMatchObject({ checkIns: [], limited: false, paperLimited: false });
+});
+
 it("shows the first unfinished assignment separately from seven days without class checkpoint work", async () => {
   const t = await setup();
   const now = Date.now();
@@ -1009,6 +1073,7 @@ it("finds the earliest students' latest attempts across 93 assignments with two 
     expect(t.tables.activity_submissions).toHaveLength(93 * 40 * 2);
     const result = await priorities(t);
     expect(result?.limited).toBe(false);
+    expect(result?.paperLimited).toBe(true);
     expect(result?.checkIns).toHaveLength(40);
     expect(result?.checkIns).toContainEqual({
       studentId: first,

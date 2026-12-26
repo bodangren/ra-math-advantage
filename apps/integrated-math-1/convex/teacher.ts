@@ -13,7 +13,7 @@ import {
 } from "./student";
 import { lessonPractice } from "../lib/lesson-practice";
 import tasks from "../curriculum/lesson-practice.json";
-import { ConvexError, v } from "convex/values";
+import { ConvexError, type Infer, v } from "convex/values";
 
 async function requireTeacher(ctx: QueryCtx, id: Id<"profiles">) {
   const teacher = await activeProfile(ctx, id);
@@ -182,6 +182,12 @@ async function catalog(ctx: QueryCtx) {
   const lessons = await Promise.all(Object.keys(tasks).map((slug) => publishedTask(ctx, slug)));
   return lessons.filter((task) => task !== null);
 }
+const paperFollowUp = v.object({
+  assignment: v.id("class_lessons"),
+  attemptNumber: v.number(),
+  outcome: v.union(v.literal("assisted"), v.literal("retry")),
+});
+
 async function classWork(
   ctx: QueryCtx,
   classId: Id<"classes">,
@@ -194,6 +200,8 @@ async function classWork(
   const assignments = [];
   const latest = new Map(roster);
   const unfinished = new Map<Id<"profiles">, Id<"class_lessons">>();
+  const paper = new Map<Id<"profiles">, Infer<typeof paperFollowUp>>();
+  let paperLimited = false;
   // Reserve part of the 6,000 answer reads for students outside the recent class history.
   const limit = Math.min(250, Math.floor(4000 / byLesson.size));
   let remainingLookups = 2000;
@@ -230,25 +238,32 @@ async function classWork(
           .order("desc")
           .take(limit)
       : [];
-    const recent = new Map(rows.reverse().map((row) => [row.userId, row]));
+    const recent = new Map<Id<"profiles">, typeof rows>();
+    for (const row of rows) {
+      const history = recent.get(row.userId);
+      if (history) history.push(row);
+      else recent.set(row.userId, [row]);
+    }
     await Promise.all(
       Array.from(roster, async ([student, enrolled]) => {
-        let row = recent.get(student) ?? null;
-        if (!row && activity && rows.length === limit) {
+        let history = recent.get(student) ?? [];
+        if (!history.length && activity && rows.length === limit) {
           if (!remainingLookups) {
             unknown.add(student);
             return;
           }
           remainingLookups--;
-          row = await ctx.db
+          history = await ctx.db
             .query("activity_submissions")
             .withIndex("by_user_and_activity", (q) =>
               q.eq("userId", student).eq("activityId", activity._id),
             )
             .order("desc")
-            .first();
+            .take(1);
         }
-        if (!row || row.submittedAt < Math.max(enrolled, target.assignedAt)) {
+        const row = history[0];
+        const since = Math.max(enrolled, target.assignedAt);
+        if (!row || row.submittedAt < since) {
           if (!unfinished.has(student)) unfinished.set(student, id);
           return;
         }
@@ -264,6 +279,34 @@ async function classWork(
         else latest.set(student, Math.max(latest.get(student)!, time));
         if (attempt.state.stage !== "solved" && !unfinished.has(student))
           unfinished.set(student, id);
+
+        // Use attempt order, not the date a teacher last edited an older paper result.
+        let expected = attempt.state.attemptNumber;
+        for (const previous of history) {
+          if (previous.attemptOrdinal !== expected || previous.submittedAt < since) break;
+          const result = previous.paper;
+          if (result) {
+            if (
+              !Number.isSafeInteger(result.reviewedAt) ||
+              result.reviewedAt < previous.submittedAt ||
+              result.reviewedAt > now ||
+              (previous !== row && !verifiedAttempt(item, previous))
+            )
+              break;
+            if (result.outcome !== "withdrawn") {
+              if (result.outcome !== "independent" && !paper.has(student))
+                paper.set(student, {
+                  assignment: id,
+                  attemptNumber: expected,
+                  outcome: result.outcome,
+                });
+              return;
+            }
+          }
+          if (--expected === 0) return;
+        }
+        // The bounded history did not reach a paper result or the first attempt.
+        paperLimited = true;
       }),
     );
   }
@@ -271,8 +314,9 @@ async function classWork(
     studentId,
     inactive: !unknown.has(studentId) && now - date >= 7 * 24 * 60 * 60 * 1000,
     unfinished: unfinished.get(studentId),
-  })).filter((row) => row.inactive || row.unfinished);
-  return { available, assignments, checkIns, limited: unknown.size > 0 };
+    paper: paper.get(studentId),
+  })).filter((row) => row.inactive || row.unfinished || row.paper);
+  return { available, assignments, checkIns, limited: unknown.size > 0, paperLimited };
 }
 const classFields = { id: v.id("classes"), name: v.string() };
 const lessonFields = { slug: v.string(), title: v.string() };
@@ -296,9 +340,11 @@ export const getTeacherDashboardData = internalQuery({
             studentId: v.id("profiles"),
             inactive: v.boolean(),
             unfinished: v.optional(v.id("class_lessons")),
+            paper: v.optional(paperFollowUp),
           }),
         ),
         limited: v.boolean(),
+        paperLimited: v.boolean(),
       }),
     ),
   }),

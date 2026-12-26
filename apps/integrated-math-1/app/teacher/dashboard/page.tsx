@@ -59,34 +59,55 @@ export default async function TeacherDashboard({
           initialSubmissionId={params?.confirmation}
           checkIn={
             <>
-              {selected.checkIns.map(({ studentId, inactive, unfinished }) => {
+              {selected.checkIns.map(({ studentId, inactive, unfinished, paper }) => {
                 const student = selected.students.find((s) => s.id === studentId)!;
                 const task = selected.assignments.find((t) => t.id === unfinished);
+                const paperTask =
+                  paper && selected.assignments.find((t) => t.id === paper.assignment);
                 const label =
                   student.name === student.username
                     ? student.name
                     : student.name + " (@" + student.username + ")";
                 return (
                   <p key={studentId}>
-                    <a
-                      className="underline"
-                      href={
-                        task
-                          ? `/teacher/dashboard?classId=${selected.id}&assignment=${task.id}#answers`
-                          : `#student-${studentId}`
-                      }
-                    >
-                      <strong>{label}</strong>
-                      {inactive && " · No saved class work in 7 days."}
-                      {task && " · Unfinished checkpoint for " + lessonName(task)}
-                    </a>
+                    {(inactive || task) && (
+                      <a
+                        className="underline"
+                        href={
+                          task
+                            ? `/teacher/dashboard?classId=${selected.id}&assignment=${task.id}#answers`
+                            : `#student-${studentId}`
+                        }
+                      >
+                        <strong>{label}</strong>
+                        {inactive && " · No saved class work in 7 days."}
+                        {task && " · Unfinished checkpoint for " + lessonName(task)}
+                      </a>
+                    )}
+                    {paper && paperTask && (
+                      <a
+                        className="block underline"
+                        href={`/teacher/dashboard?classId=${selected.id}&assignment=${paperTask.id}#answers`}
+                      >
+                        <strong>{label}</strong> · Paper follow-up for {lessonName(paperTask)} ·
+                        Attempt {paper.attemptNumber} ·{" "}
+                        {paper.outcome === "assisted"
+                          ? "Correct with help"
+                          : "Method needs more work"}
+                      </a>
+                    )}
                   </p>
                 );
               })}
               {selected.limited && (
                 <p>Some checkpoint records are incomplete. Check the saved answers.</p>
               )}
-              {!selected.checkIns.length && !selected.limited && (
+              {selected.paperLimited && (
+                <p>
+                  Some paper records are incomplete. Check earlier attempts in the saved answers.
+                </p>
+              )}
+              {!selected.checkIns.length && !selected.limited && !selected.paperLimited && (
                 <p>No check-ins for this class.</p>
               )}
             </>

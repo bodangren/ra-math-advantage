@@ -18,7 +18,7 @@ function returnFeedback(explanation: string, correct?: boolean) {
   const result =
     correct === undefined
       ? ""
-      : `Your answer to the new problem was ${correct ? "correct" : "incorrect"}. `;
+      : `Your answer to the follow-up problem was ${correct ? "correct" : "incorrect"}. `;
   return {
     message: `${result}${explanation} Your original checkpoint answer was incorrect. Try the checkpoint again.`,
   };
@@ -189,7 +189,7 @@ export function LessonPractice({
         {question && (
           <div className="space-y-2 border-l-2 border-primary pl-4">
             <h4 className="font-semibold">
-              {question.stage === "step" ? "Check one step" : "Try a new problem"}
+              {question.stage === "step" ? "Check one step" : "Try the follow-up problem"}
             </h4>
             {question.stage === "step" && <p className="text-sm">{question.source}</p>}
             <p id="review-question">{question.prompt}</p>

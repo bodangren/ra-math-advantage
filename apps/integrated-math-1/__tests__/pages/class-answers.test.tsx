@@ -60,7 +60,7 @@ it("shows only the requested assignment and keeps assisted work with its origina
   expect(screen.getByText(checkpoint.prompt)).toBeVisible();
   const check = screen.getByRole("link", { name: "Check independent work" });
   expect(check).toHaveAttribute("href", "/teacher/assessments?checkpoint=" + slug);
-  expect(screen.getByText(/another day.*new problem without help/i)).toBeVisible();
+  expect(screen.getByText(/another day.*different problem on paper without help/i)).toBeVisible();
   expect(screen.getByText("Main standard · F-IF.B.6")).toBeVisible();
   expect(screen.getByText("Supporting standard · F-IF.A.2")).toBeVisible();
   expect(screen.getByText(/does not establish mastery/)).toBeVisible();
@@ -90,7 +90,7 @@ it("shows only the requested assignment and keeps assisted work with its origina
   );
 });
 
-it("keeps a new question separate from the earlier step without inventing help", async () => {
+it("limits hint feedback to the current attempt when a follow-up can repeat", async () => {
   const lesson = items["module-1-lesson-1"];
   query.mockResolvedValueOnce({
     ...saved,
@@ -101,6 +101,7 @@ it("keeps a new question separate from the earlier step without inventing help",
     submissions: [
       {
         ...saved.submissions[1],
+        attemptNumber: 2,
         parts: [
           { stage: "checkpoint", answer: "12", correct: false, usedHint: false, worked: false },
           { stage: "step", answer: "16", correct: true, usedHint: false, worked: false },
@@ -116,8 +117,17 @@ it("keeps a new question separate from the earlier step without inventing help",
     "/teacher/assessments?checkpoint=module-1-lesson-1",
   );
   expect(screen.getByText(lesson.review.retry.prompt)).toBeVisible();
-  expect(screen.getAllByText("Correct.")).toHaveLength(2);
+  expect(screen.getByRole("heading", { name: "Follow-up problem" })).toBeVisible();
+  expect(
+    screen.getByText(/questions can repeat.*hint or solution on an earlier attempt/i),
+  ).toBeVisible();
+  expect(screen.getAllByText("Correct. No hint for this question on this attempt.")).toHaveLength(
+    2,
+  );
   expect(screen.queryByText(/gave a hint|after a hint|showed the solution/)).toBeNull();
+  expect(selectAttempt(0)).toHaveValue(
+    "IM1\t1970-01-01T00:00:01.000Z\tmodule-1-lesson-1\t2\tgeneral\tcorrect\tcorrect",
+  );
   expect(screen.queryByText("Find this skill in the high school report")).toBeNull();
   expect(screen.queryByRole("link", { name: "Check for earlier attempts" })).toBeNull();
   expect(screen.queryByRole("link", { name: "Show latest attempts" })).toBeNull();
