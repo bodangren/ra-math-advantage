@@ -6,6 +6,7 @@ import { internalMutation, internalQuery, type QueryCtx } from "./_generated/ser
 import { v, ConvexError, convexToJson } from "convex/values";
 import type { Doc, Id } from "./_generated/dataModel";
 import { isSkippable } from "@math-platform/activity-runtime/phase-types";
+import { activeLessonAssignments, isPublishedAuthoredEdition } from "./teacher/content_authoring";
 import { coerceNullableString } from "./dashboardHelpers";
 import {
   buildLatestPublishedLessonVersionMap,
@@ -135,6 +136,62 @@ async function projectDraftActivitySection(
     },
   };
 }
+
+function isClassLesson(lesson: Doc<"lessons">) {
+  return lesson.unitNumber === 0 || lesson.metadata?.authoringTeacherId !== undefined;
+}
+
+function lessonEdition(lesson: Doc<"lessons">, versions: Doc<"lesson_versions">[]) {
+  if (isClassLesson(lesson)) {
+    // Both reads use creation order, as in loadAuthoredLesson.
+    const latestVersion = versions.at(-1);
+    return isPublishedAuthoredEdition(lesson, latestVersion) ? { lesson, latestVersion } : null;
+  }
+  const shared = versions.filter((v) => v.teacherId === undefined);
+  const latestVersion = resolveLatestPublishedLessonVersion(shared);
+  if (!latestVersion && shared.length !== versions.length) return null;
+  return { lesson, latestVersion };
+}
+
+async function loadLessonEdition(ctx: QueryCtx, identifier: string) {
+  let lesson = null;
+  try {
+    lesson = await ctx.db.get(identifier as Id<"lessons">);
+  } catch {
+    // A slug is not a Convex id.
+  }
+  if (!lesson) {
+    lesson = await ctx.db
+      .query("lessons")
+      .withIndex("by_slug", (q) => q.eq("slug", identifier))
+      .unique();
+  }
+  if (!lesson) return null;
+  const versions = await ctx.db
+    .query("lesson_versions")
+    .withIndex("by_lesson", (q) => q.eq("lessonId", lesson._id))
+    .collect();
+  return lessonEdition(lesson, versions);
+}
+
+async function studentLesson(
+  ctx: QueryCtx,
+  userId: Id<"profiles">,
+  identifier: string,
+  requireAssignment = false,
+) {
+  const edition = await loadLessonEdition(ctx, identifier);
+  if (!edition) return null;
+  const author = edition.latestVersion?.teacherId;
+  if (requireAssignment || author !== undefined) {
+    if (!edition.latestVersion) return null;
+    const assigned = await activeLessonAssignments(ctx, userId, edition.lesson._id);
+    const owners = assigned.get(edition.lesson._id);
+    if (!owners || (author !== undefined && !owners.has(author))) return null;
+  }
+  return edition;
+}
+
 /**
  * Convex internalQuery wrapper: get dashboard data.
  * @returns {Promise<unknown>} The wrapper result.
@@ -152,40 +209,40 @@ export const getDashboardData = internalQuery({
 
     if (allLessons.length === 0) return [];
 
-    const [lessonVersions, phaseVersions, userProgress, enrollments] = await Promise.all([
+    const [lessonVersions, phaseVersions, userProgress, assigned] = await Promise.all([
       ctx.db.query("lesson_versions").collect(),
       ctx.db.query("phase_versions").collect(),
       ctx.db
         .query("student_progress")
         .withIndex("by_user", (q) => q.eq("userId", args.userId))
         .collect(),
-      ctx.db
-        .query("class_enrollments")
-        .withIndex("by_student", (q) => q.eq("studentId", args.userId))
-        .collect(),
+      activeLessonAssignments(ctx, args.userId),
     ]);
-    const published = buildLatestPublishedLessonVersionMap(lessonVersions);
-    const activeClasses = new Set(
-      enrollments.filter((e) => e.status === "active").map((e) => e.classId),
-    );
-    const assignments = await Promise.all(
-      [...activeClasses].map(async (classId) => {
-        const classroom = await ctx.db.get(classId);
-        if (!classroom || classroom.archived) return [];
-        return ctx.db
-          .query("class_lessons")
-          .withIndex("by_class_and_lesson", (q) => q.eq("classId", classId))
-          .collect();
-      }),
-    );
-    const assigned = new Set<string>(assignments.flat().map((row) => row.lessonId));
 
+    const versionsByLesson = new Map<Id<"lessons">, Doc<"lesson_versions">[]>();
+    for (const version of lessonVersions) {
+      const versions = versionsByLesson.get(version.lessonId) ?? [];
+      versions.push(version);
+      versionsByLesson.set(version.lessonId, versions);
+    }
+    const visible = [];
+    const editions = [];
+    for (const lesson of allLessons) {
+      const edition = lessonEdition(lesson, versionsByLesson.get(lesson._id) ?? []);
+      if (!edition) continue;
+      const version = edition.latestVersion;
+      if (version?.teacherId !== undefined && !assigned.get(lesson._id)?.has(version.teacherId))
+        continue;
+      visible.push(lesson);
+      if (version) editions.push(version);
+    }
+    const published = buildLatestPublishedLessonVersionMap(editions);
     const units = buildPublishedUnitProgressRows({
-      lessons: allLessons.map((lesson) => ({
+      lessons: visible.map((lesson) => ({
         ...lesson,
         description: coerceNullableString(lesson.description),
       })),
-      lessonVersions,
+      lessonVersions: editions,
       phaseVersions,
       progressRows: userProgress,
     });
@@ -327,31 +384,9 @@ export const getLessonProgress = internalQuery({
     lessonIdentifier: v.string(), // slug or id
   },
   handler: async (ctx, args) => {
-    // 1. Find lesson by slug or id
-    let lesson = null;
-    try {
-      // Try as ID first
-      lesson = await ctx.db.get(args.lessonIdentifier as Id<"lessons">);
-    } catch {
-      // Ignore if not a valid ID format
-    }
-
-    if (!lesson) {
-      lesson = await ctx.db
-        .query("lessons")
-        .withIndex("by_slug", (q) => q.eq("slug", args.lessonIdentifier))
-        .unique();
-    }
-
-    if (!lesson) return null;
-
-    // 2. Get latest published version
-    const versions = await ctx.db
-      .query("lesson_versions")
-      .withIndex("by_lesson", (q) => q.eq("lessonId", lesson._id))
-      .collect();
-
-    const latestVersion = resolveLatestPublishedLessonVersion(versions);
+    const edition = await studentLesson(ctx, args.userId, args.lessonIdentifier);
+    if (!edition) return null;
+    const { lesson, latestVersion } = edition;
     if (!latestVersion)
       return {
         lessonTitle: lesson.title,
@@ -586,13 +621,14 @@ export const getNextLesson = internalQuery({
       .query("lessons")
       .withIndex("by_unit_and_order", (q) => q.gte("unitNumber", unitNumber));
     for await (const lesson of lessons) {
+      if (isClassLesson(lesson)) continue;
       if (lesson.unitNumber === unitNumber && lesson.orderIndex <= lessonNumber) continue;
       const versions = ctx.db
         .query("lesson_versions")
         .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lesson._id))
         .order("desc");
       for await (const version of versions) {
-        if (version.status !== "published") continue;
+        if (version.status !== "published" || version.teacherId !== undefined) continue;
         const firstPhase = await ctx.db
           .query("phase_versions")
           .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", version._id))
@@ -648,26 +684,9 @@ export const completePhase = internalMutation({
     v.object({ success: v.boolean(), nextPhaseUnlocked: v.boolean() }),
   ),
   handler: async (ctx, args) => {
-    // 1. Find the lesson and its latest published version.
-    let lesson = null;
-    try {
-      lesson = await ctx.db.get(args.lessonId as Id<"lessons">);
-    } catch {}
-
-    if (!lesson) {
-      lesson = await ctx.db
-        .query("lessons")
-        .withIndex("by_slug", (q) => q.eq("slug", args.lessonId))
-        .unique();
-    }
-    if (!lesson) throw new ConvexError("Lesson not found");
-
-    // 2. Get latest published version
-    const versions = await ctx.db
-      .query("lesson_versions")
-      .withIndex("by_lesson", (q) => q.eq("lessonId", lesson._id))
-      .collect();
-    const latestVersion = resolveLatestPublishedLessonVersion(versions);
+    const edition = await studentLesson(ctx, args.userId, args.lessonId);
+    if (!edition) throw new ConvexError("Lesson not found");
+    const { lesson, latestVersion } = edition;
     if (!latestVersion) throw new ConvexError("Published lesson version not found");
 
     // 2. Find the requested phase.
@@ -835,26 +854,9 @@ export const skipPhase = internalMutation({
     v.object({ success: v.boolean(), nextPhaseUnlocked: v.boolean() }),
   ),
   handler: async (ctx, args) => {
-    // 1. Find lesson
-    let lesson = null;
-    try {
-      lesson = await ctx.db.get(args.lessonId as Id<"lessons">);
-    } catch {}
-
-    if (!lesson) {
-      lesson = await ctx.db
-        .query("lessons")
-        .withIndex("by_slug", (q) => q.eq("slug", args.lessonId))
-        .unique();
-    }
-    if (!lesson) throw new ConvexError("Lesson not found");
-
-    // 2. Get latest published version
-    const versions = await ctx.db
-      .query("lesson_versions")
-      .withIndex("by_lesson", (q) => q.eq("lessonId", lesson._id))
-      .collect();
-    const latestVersion = resolveLatestPublishedLessonVersion(versions);
+    const edition = await studentLesson(ctx, args.userId, args.lessonId);
+    if (!edition) throw new ConvexError("Lesson not found");
+    const { latestVersion } = edition;
     if (!latestVersion) throw new ConvexError("Published lesson version not found");
 
     // 3. Find specific phase
@@ -944,28 +946,11 @@ interface ChatbotLessonData {
  * @returns {Promise<unknown>} The wrapper result.
  */
 export const getLessonForChatbot = internalQuery({
-  args: { lessonIdentifier: v.string() },
+  args: { studentId: v.id("profiles"), lessonIdentifier: v.string() },
   handler: async (ctx, args): Promise<ChatbotLessonData | null> => {
-    let lesson = null;
-    try {
-      lesson = await ctx.db.get(args.lessonIdentifier as Id<"lessons">);
-    } catch {}
-
-    if (!lesson) {
-      lesson = await ctx.db
-        .query("lessons")
-        .withIndex("by_slug", (q) => q.eq("slug", args.lessonIdentifier))
-        .unique();
-    }
-
-    if (!lesson) return null;
-
-    const versions = await ctx.db
-      .query("lesson_versions")
-      .withIndex("by_lesson", (q) => q.eq("lessonId", lesson._id))
-      .collect();
-
-    const latestVersion = resolveLatestPublishedLessonVersion(versions);
+    const edition = await studentLesson(ctx, args.studentId, args.lessonIdentifier, true);
+    if (!edition) return null;
+    const { lesson, latestVersion } = edition;
     if (!latestVersion) return null;
 
     const phases = await ctx.db
@@ -1034,48 +1019,10 @@ export const isStudentActivelyEnrolled = internalQuery({
 export const isStudentEnrolledInClassForLesson = internalQuery({
   args: {
     studentId: v.id("profiles"),
-    lessonId: v.id("lessons"),
+    lessonId: v.string(),
   },
   handler: async (ctx, args): Promise<boolean> => {
-    const enrollments = await ctx.db
-      .query("class_enrollments")
-      .withIndex("by_student", (q) => q.eq("studentId", args.studentId))
-      .collect();
-
-    const activeEnrollments = enrollments.filter((e) => e.status === "active");
-    if (activeEnrollments.length === 0) {
-      return false;
-    }
-
-    const activeClassIds = new Set(activeEnrollments.map((e) => e.classId));
-
-    const classLessonsForLesson = await ctx.db
-      .query("class_lessons")
-      .withIndex("by_lesson", (q) => q.eq("lessonId", args.lessonId))
-      .collect();
-
-    const enrolledClassHasLesson = classLessonsForLesson.some((cl) =>
-      activeClassIds.has(cl.classId),
-    );
-    if (enrolledClassHasLesson) {
-      return true;
-    }
-
-    const anyClassLessonChecks = await Promise.all(
-      [...activeClassIds].map((classId) =>
-        ctx.db
-          .query("class_lessons")
-          .withIndex("by_class_and_lesson", (q) => q.eq("classId", classId))
-          .first(),
-      ),
-    );
-
-    const anyClassHasLessons = anyClassLessonChecks.some((result) => result !== null);
-    if (!anyClassHasLessons) {
-      return false;
-    }
-
-    return false;
+    return (await studentLesson(ctx, args.studentId, args.lessonId, true)) !== null;
   },
 });
 

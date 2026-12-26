@@ -110,6 +110,10 @@ function setup(example: (typeof examples)[number]) {
       },
     ],
     activities: [activity],
+    profiles: [
+      { _id: learnerId, role: "student", organizationId: "school" },
+      { _id: "teacher", role: "teacher", organizationId: "school" },
+    ],
     class_enrollments: [],
     classes: [],
     class_lessons: [],
@@ -118,10 +122,9 @@ function setup(example: (typeof examples)[number]) {
   };
   const reads = vi.fn();
   const db = {
-    get: async (id: string) =>
-      Object.values(rows)
-        .flat()
-        .find((entry) => entry._id === id) ?? null,
+    get: async (key: string, id?: string) =>
+      (id ? rows[key] : Object.values(rows).flat()).find((entry) => entry._id === (id ?? key)) ??
+      null,
     normalizeId: (_table: string, id: string) => id,
     query: (table: string) => ({
       collect: async () => rows[table],
@@ -174,7 +177,7 @@ describe("dashboard lesson assignments", () => {
   it("marks only published lessons assigned in a current class without adding progress", async () => {
     const { rows, reads, dashboardRows } = setup(examples[1]);
     const classId = "classes:current";
-    rows.classes.push({ _id: classId, archived: false });
+    rows.classes.push({ _id: classId, teacherId: "teacher", archived: false });
     rows.class_enrollments.push({ studentId: learnerId, classId, status: "active" });
     rows.class_lessons.push({ classId, lessonId });
     rows.lessons.push({ _id: "lessons:other", slug: "module-7-lesson-4", title: "Other lesson" });
@@ -211,7 +214,8 @@ describe("dashboard lesson assignments", () => {
     const { rows, dashboardRows } = setup(examples[1]);
     for (const key of ["other", "withdrawn", "completed", "archived", "missing"]) {
       const classId = "classes:" + key;
-      if (key !== "missing") rows.classes.push({ _id: classId, archived: key === "archived" });
+      if (key !== "missing")
+        rows.classes.push({ _id: classId, teacherId: "teacher", archived: key === "archived" });
       rows.class_enrollments.push({
         classId,
         studentId: key === "other" ? "profiles:other" : learnerId,

@@ -1,0 +1,284 @@
+import { expect, it, vi } from "vitest";
+import {
+  completePhase,
+  getDashboardData,
+  getLessonForChatbot,
+  getLessonProgress,
+  getNextLesson,
+  isStudentEnrolledInClassForLesson,
+  skipPhase,
+} from "@/convex/student";
+import { getAuthoredLessonForStudentHandler } from "@/convex/teacher/content_authoring";
+
+type Row = Record<string, unknown>;
+type Tables = Record<string, Row[]>;
+const student = "student";
+const lessonId = "custom";
+const phaseArgs = { userId: student, lessonId, phaseNumber: 1, idempotencyKey: "key" };
+
+function fixture() {
+  const tables: Tables = {
+    profiles: [
+      { _id: student, role: "student", organizationId: "school" },
+      { _id: "author", role: "teacher", organizationId: "school" },
+    ],
+    classes: [{ _id: "class", teacherId: "author", archived: false }],
+    class_enrollments: [{ studentId: student, classId: "class", status: "active" }],
+    class_lessons: [{ classId: "class", lessonId }],
+    lessons: [
+      {
+        _id: lessonId,
+        slug: "my-activity",
+        title: "Real data",
+        unitNumber: 0,
+        orderIndex: 0,
+        metadata: { authoringTeacherId: "author" },
+      },
+    ],
+    lesson_versions: [
+      { _id: "published", lessonId, version: 1, teacherId: "author", status: "published" },
+    ],
+    phase_versions: [
+      { _id: "phase", lessonVersionId: "published", phaseType: "explore", phaseNumber: 1 },
+    ],
+    phase_sections: [],
+    student_progress: [],
+  };
+  const db = {
+    get: async (key: string, id?: string) =>
+      (id ? tables[key] : Object.values(tables).flat()).find((row) => row._id === (id ?? key)) ??
+      null,
+    query: (table: string) => ({
+      collect: async () => tables[table],
+      withIndex(_name: string, configure: (index: unknown) => unknown) {
+        let result = tables[table];
+        const index = {
+          eq(field: string, value: unknown) {
+            result = result.filter((row) => row[field] === value);
+            return index;
+          },
+          gte(field: string, value: number) {
+            result = result.filter((row) => Number(row[field]) >= value);
+            return index;
+          },
+        };
+        configure(index);
+        return {
+          collect: async () => result,
+          unique: async () => result[0] ?? null,
+          first: async () => result[0] ?? null,
+          order: () => [...result].reverse(),
+          [Symbol.iterator]: () => result.values(),
+        };
+      },
+    }),
+    insert: vi.fn(),
+  };
+  const call = (endpoint: object, args: Row) => Reflect.get(endpoint, "_handler")({ db }, args);
+  return {
+    tables,
+    db,
+    dashboard: () => call(getDashboardData, { userId: student }),
+    progress: (lessonIdentifier: string) =>
+      call(getLessonProgress, { userId: student, lessonIdentifier }),
+    complete: () => call(completePhase, { ...phaseArgs, timeSpent: 10 }),
+    skip: () => call(skipPhase, { ...phaseArgs, lessonId: "my-activity" }),
+    access: (id = lessonId) =>
+      call(isStudentEnrolledInClassForLesson, { studentId: student, lessonId: id }),
+    chatbot: (id = lessonId) =>
+      call(getLessonForChatbot, { studentId: student, lessonIdentifier: id }),
+    next: () => call(getNextLesson, { unitNumber: 1, lessonNumber: 1 }),
+    authored: () =>
+      getAuthoredLessonForStudentHandler({ db } as never, { userId: student, lessonId } as never),
+  };
+}
+
+it("allows active students to open and record their teacher's current assignment", async () => {
+  const f = fixture();
+  await expect(f.dashboard()).resolves.toMatchObject([
+    { lessons: [{ id: lessonId, isAssigned: true, totalPhases: 1 }] },
+  ]);
+  for (const identifier of [lessonId, "my-activity"])
+    await expect(f.progress(identifier)).resolves.toMatchObject({ phases: [{ phaseId: "phase" }] });
+  await expect(f.authored()).resolves.toMatchObject({ lessonVersionId: "published" });
+  await expect(f.access()).resolves.toBe(true);
+  await expect(f.chatbot()).resolves.toMatchObject({ lessonTitle: "Real data" });
+  await expect(f.complete()).resolves.toMatchObject({ success: true });
+  await expect(f.skip()).resolves.toMatchObject({ success: true });
+});
+
+const blocked: [string, (tables: Tables) => void][] = [
+  [
+    "unassigned",
+    (t) => {
+      t.class_lessons = [];
+    },
+  ],
+  [
+    "withdrawn",
+    (t) => {
+      t.class_enrollments[0].status = "withdrawn";
+    },
+  ],
+  [
+    "archived class",
+    (t) => {
+      t.classes[0].archived = true;
+    },
+  ],
+  [
+    "different class owner",
+    (t) => {
+      t.classes[0].teacherId = "other";
+    },
+  ],
+  [
+    "other school",
+    (t) => {
+      t.profiles[0].organizationId = "other";
+    },
+  ],
+  [
+    "inactive author",
+    (t) => {
+      t.profiles[1].metadata = { isDeactivated: true };
+    },
+  ],
+  [
+    "inactive student",
+    (t) => {
+      t.profiles[0].metadata = { isDeactivated: true };
+    },
+  ],
+  [
+    "no author",
+    (t) => {
+      t.lessons[0].metadata = {};
+    },
+  ],
+  [
+    "mismatched edition",
+    (t) => {
+      t.lesson_versions[0].teacherId = "other";
+    },
+  ],
+  [
+    "archived edition",
+    (t) => {
+      t.lesson_versions[0].status = "archived";
+    },
+  ],
+  [
+    "newer draft",
+    (t) => {
+      t.lesson_versions.push({
+        ...t.lesson_versions[0],
+        _id: "draft",
+        version: 2,
+        status: "draft",
+      });
+    },
+  ],
+  [
+    "positive module with private edition only",
+    (t) => {
+      Object.assign(t.lessons[0], { unitNumber: 2, metadata: {} });
+    },
+  ],
+];
+it.each(blocked)("hides the assignment and refuses progress when %s", async (_label, change) => {
+  const f = fixture();
+  change(f.tables);
+  await expect(f.dashboard()).resolves.toEqual([]);
+  await expect(f.progress("my-activity")).resolves.toBeNull();
+  await expect(f.progress(lessonId)).resolves.toBeNull();
+  await expect(f.access()).resolves.toBe(false);
+  await expect(f.authored()).resolves.toBeNull();
+  await expect(f.chatbot()).resolves.toBeNull();
+  await expect(f.complete()).rejects.toThrow("Lesson not found");
+  await expect(f.skip()).rejects.toThrow("Lesson not found");
+  expect(f.db.insert).not.toHaveBeenCalled();
+});
+
+it("keeps teacher materials out of next lesson suggestions in numbered modules", async () => {
+  const f = fixture();
+  f.tables.lessons[0].unitNumber = 2;
+  await expect(f.next()).resolves.toBeNull();
+  f.tables.lessons[0].metadata = {};
+  await expect(f.next()).resolves.toBeNull();
+});
+
+it("does not send an archived teacher edition or an earlier publication to the chatbot", async () => {
+  const f = fixture();
+  f.tables.lesson_versions.push({
+    ...f.tables.lesson_versions[0],
+    _id: "retired",
+    version: 2,
+    status: "archived",
+  });
+  await expect(f.chatbot()).resolves.toBeNull();
+});
+
+it("keeps the shared publication available without enrollment despite later drafts or teacher editions", async () => {
+  const f = fixture();
+  Object.assign(f.tables.lessons[0], { unitNumber: 2, metadata: {} });
+  f.tables.class_enrollments = [];
+  f.tables.lesson_versions.unshift({
+    _id: "shared",
+    lessonId,
+    status: "published",
+    title: "Course edition",
+    version: 0,
+  });
+  f.tables.lesson_versions.push({ _id: "draft", lessonId, status: "draft", version: 2 });
+  f.tables.phase_versions.unshift({
+    _id: "sharedPhase",
+    lessonVersionId: "shared",
+    phaseNumber: 1,
+    phaseType: "explore",
+  });
+  f.tables.student_progress.push({ userId: student, phaseId: "sharedPhase", status: "completed" });
+  await expect(f.dashboard()).resolves.toMatchObject([
+    { lessons: [{ id: lessonId, completedPhases: 1 }] },
+  ]);
+  await expect(f.progress(lessonId)).resolves.toMatchObject({
+    phases: [{ phaseId: "sharedPhase" }],
+  });
+  await expect(f.next()).resolves.toMatchObject({ title: "Course edition" });
+  await expect(f.access()).resolves.toBe(false);
+});
+
+it("keeps shared work open but does not treat a former school's class as an active assignment", async () => {
+  const f = fixture();
+  Object.assign(f.tables.lessons[0], { unitNumber: 2, metadata: {} });
+  delete f.tables.lesson_versions[0].teacherId;
+  await expect(f.access()).resolves.toBe(true);
+  f.tables.profiles[1].organizationId = "other";
+  await expect(f.access()).resolves.toBe(false);
+  const [unit] = await f.dashboard();
+  expect(unit.lessons[0]).not.toHaveProperty("isAssigned");
+  await expect(f.progress(lessonId)).resolves.toMatchObject({ phases: [{ phaseId: "phase" }] });
+  await expect(f.complete()).resolves.toMatchObject({ success: true });
+  await expect(f.skip()).resolves.toMatchObject({ success: true });
+});
+
+it("uses the assignment in the author's own active class when a student belongs to two classes", async () => {
+  const f = fixture();
+  f.tables.profiles.push({ _id: "other", role: "teacher", organizationId: "school" });
+  f.tables.classes.unshift({ _id: "second", teacherId: "other", archived: false });
+  f.tables.class_enrollments.unshift({ classId: "second", studentId: student, status: "active" });
+  f.tables.class_lessons.unshift({ classId: "second", lessonId });
+  await expect(f.progress(lessonId)).resolves.toMatchObject({ phases: [{ phaseId: "phase" }] });
+  f.tables.classes[1].archived = true;
+  await expect(f.progress(lessonId)).resolves.toBeNull();
+  await expect(f.dashboard()).resolves.toEqual([]);
+});
+
+it("checks a lesson slug for Help and checks the assignment again when reading the lesson", async () => {
+  const f = fixture();
+  await expect(f.access("my-activity")).resolves.toBe(true);
+  await expect(f.chatbot("my-activity")).resolves.toMatchObject({ lessonTitle: "Real data" });
+  f.tables.class_lessons = [];
+  await expect(f.chatbot("my-activity")).resolves.toBeNull();
+  await expect(f.access("my-activity")).resolves.toBe(false);
+});

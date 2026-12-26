@@ -183,6 +183,7 @@ export async function POST(request: NextRequest) {
 
   try {
     const lessonData = await fetchInternalQuery(internal.student.getLessonForChatbot, {
+      studentId: profile.id,
       lessonIdentifier: lessonId,
     });
 

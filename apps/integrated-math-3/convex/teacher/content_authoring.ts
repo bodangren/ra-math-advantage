@@ -1209,6 +1209,64 @@ export const assignAuthoredLesson = internalMutation({
 /* 7. Student visibility (read)                                              */
 /* ------------------------------------------------------------------------ */
 
+/** The current authoring edition must belong to the lesson owner. */
+export function isPublishedAuthoredEdition(
+  lesson: Doc<"lessons">,
+  version: Doc<"lesson_versions"> | undefined,
+): version is Doc<"lesson_versions"> & { teacherId: Id<"profiles"> } {
+  return (
+    version?.status === "published" &&
+    version.teacherId !== undefined &&
+    version.teacherId === lesson.metadata?.authoringTeacherId
+  );
+}
+
+/** Keep the assigning teachers for each lesson in the student's active classes. */
+export async function activeLessonAssignments(
+  ctx: QueryCtx,
+  studentId: Id<"profiles">,
+  lessonId?: Id<"lessons">,
+) {
+  const assigned = new Map<string, Set<Id<"profiles">>>();
+  const enrollments = await ctx.db
+    .query("class_enrollments")
+    .withIndex("by_student", (q) => q.eq("studentId", studentId))
+    .collect();
+  const activeClasses = new Set(
+    enrollments.filter((e) => e.status === "active").map((e) => e.classId),
+  );
+  if (!activeClasses.size) return assigned;
+  const student = await ctx.db.get("profiles", studentId);
+  if (student?.role !== "student" || student.metadata?.isDeactivated) return assigned;
+
+  await Promise.all(
+    [...activeClasses].map(async (classId) => {
+      const classroom = await ctx.db.get("classes", classId);
+      if (!classroom || classroom.archived) return;
+      const teacher = await getAuthoringTeacher(ctx, classroom.teacherId);
+      if (
+        !teacher ||
+        teacher.metadata?.isDeactivated ||
+        teacher.organizationId !== student.organizationId
+      )
+        return;
+      const rows = await ctx.db
+        .query("class_lessons")
+        .withIndex("by_class_and_lesson", (q) => {
+          const byClass = q.eq("classId", classId);
+          return lessonId === undefined ? byClass : byClass.eq("lessonId", lessonId);
+        })
+        .collect();
+      for (const row of rows) {
+        const owners = assigned.get(row.lessonId) ?? new Set<Id<"profiles">>();
+        owners.add(teacher._id);
+        assigned.set(row.lessonId, owners);
+      }
+    }),
+  );
+  return assigned;
+}
+
 /**
  * Resolve an authored lesson for a student. Returns null when:
  *
@@ -1231,57 +1289,12 @@ export async function getAuthoredLessonForStudentHandler(
   ctx: QueryCtx,
   args: { userId: Id<"profiles">; lessonId: Id<"lessons"> },
 ): Promise<AuthoredLessonForStudent | null> {
-  const profile = await ctx.db.get("profiles", args.userId);
-  if (!profile || profile.role !== "student") return null;
-
-  const lesson = await ctx.db.get("lessons", args.lessonId);
-  if (!lesson) return null;
-
-  const versions = await ctx.db
-    .query("lesson_versions")
-    .withIndex("by_lesson", (q) => q.eq("lessonId", args.lessonId))
-    .collect();
-  if (versions.length === 0) return null;
-  const latest = versions
-    .filter((v) => v.status === "published")
-    .sort((a, b) => (b.version ?? 0) - (a.version ?? 0))[0];
-  if (!latest) return null;
-
-  // Find assignment rows for this lesson.
-  const classLessonRows = await ctx.db
-    .query("class_lessons")
-    .withIndex("by_lesson", (q) => q.eq("lessonId", args.lessonId))
-    .collect();
-  if (classLessonRows.length === 0) return null;
-
-  const assignedClassIds = classLessonRows.map((row) => row.classId);
-
-  // Verify the student has an active enrollment in one of the assigned
-  // classes AND the enrollment is in the same organization as the lesson's
-  // authoring teacher.
-  let chosenClassId: Id<"classes"> | null = null;
-  for (const classId of assignedClassIds) {
-    const cls = await ctx.db.get("classes", classId);
-    if (!cls) continue;
-    const enrollment = await ctx.db
-      .query("class_enrollments")
-      .withIndex("by_class_and_student", (q) =>
-        q.eq("classId", classId).eq("studentId", args.userId),
-      )
-      .unique();
-    if (!enrollment || enrollment.status !== "active") continue;
-    // Org check: student must be in the same org as the authoring teacher.
-    const teacherId = lesson.metadata?.authoringTeacherId as Id<"profiles"> | undefined;
-    if (teacherId) {
-      const teacher = await ctx.db.get("profiles", teacherId);
-      if (!teacher || teacher.organizationId !== profile.organizationId) {
-        continue;
-      }
-    }
-    chosenClassId = classId;
-    break;
-  }
-  if (!chosenClassId) return null;
+  const loaded = await loadAuthoredLesson(ctx, args.lessonId);
+  if (!loaded) return null;
+  const { lesson, latest } = loaded;
+  if (!isPublishedAuthoredEdition(lesson, latest)) return null;
+  const assigned = await activeLessonAssignments(ctx, args.userId, lesson._id);
+  if (!assigned.get(lesson._id)?.has(latest.teacherId)) return null;
 
   // Phase sections for this version, grouped by phase.
   const phases = await ctx.db
