@@ -8688,3 +8688,38 @@ test("shared 637 checks domain and range in four representations before skipping
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
 });
+
+test("shared 850 requires a nonzero phase shift on each graph", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html#shared-850", import.meta.url).href);
+  for (const [stage, parent, a, b, h, d, equation] of [
+    ["entry", "sin", 2, 1, 270, 1, "y = 1 + 2 sin(x − 270°)"],
+    ["return", "cos", 3, 2, 45, -1, "y = −1 + 3 cos(2(x − 45°))"],
+    ["confirm", "sin", 2, 3, 30, 2, "y = 2 + 2 sin(3(x − 30°))"],
+  ]) {
+    await page.selectOption("#component", stage);
+    const sheet = page.locator("#return");
+    const prompt = await sheet.locator(":scope > p").innerText();
+    for (const term of [`y = d + a ${parent}(b(x − h))`, "a > 0", "b > 0", "0 ≤ h < T", "degrees"])
+      assert.ok(prompt.includes(term), stage + " " + term);
+    const graph = sheet.getByRole("img", { name: /A sinusoid/ });
+    const label = await graph.getAttribute("aria-label");
+    const [xs, ys] = label.split("marked heights at ")[1].split(" degrees are ");
+    const numbers = (text) => text.replaceAll("−", "-").match(/-?\d+/g).map(Number);
+    const inputs = numbers(xs);
+    assert.equal(inputs.length, 6);
+    const heights = numbers(ys);
+    for (const [index, x] of inputs.entries()) {
+      const y = d + a * Math[parent]((b * (x - h) * Math.PI) / 180);
+      assert.ok(Math.abs(y - heights[index]) < 1e-9, stage + " at " + x);
+    }
+    assert.ok(await sheet.locator(".key").isHidden());
+    await page.click("#showKey");
+    const key = await sheet.locator(".key p").innerText();
+    for (const term of [equation, `h = ${h}°`, `T = ${360 / b}°`])
+      assert.ok(key.includes(term), stage + " " + term);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+});
