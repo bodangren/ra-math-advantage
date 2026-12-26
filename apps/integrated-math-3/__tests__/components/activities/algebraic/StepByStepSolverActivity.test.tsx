@@ -248,3 +248,34 @@ describe("StepByStepSolverActivity", () => {
     });
   });
 });
+
+it("uses a distinct starting equation and authored choices for each built-in guided step", () => {
+  const onSubmit = vi.fn();
+  render(
+    <StepByStepSolverActivity mode="guided" activityId="guided-example" onSubmit={onSubmit} />,
+  );
+  const given = "x^2 + 5x = -6";
+  expect(screen.getByText("Problem:").parentElement?.querySelector("annotation")?.textContent).toBe(
+    given,
+  );
+  const choices = [
+    ["x^2 + 5x + 6 = 0", "x^2 + 5x - 6 = 0", "x^2 - 5x + 6 = 0"],
+    ["(x + 2)(x + 3) = 0", "(x - 2)(x - 3) = 0", "(x + 1)(x + 6) = 0"],
+    ["x + 2 = 0 or x + 3 = 0", "x - 2 = 0 or x - 3 = 0", "x + 1 = 0 or x + 6 = 0"],
+    ["x = -2 or x = -3", "x = 2 or x = 3", "x = -1 or x = -6"],
+  ];
+  for (const [i, expected] of choices.entries()) {
+    const buttons = screen.getAllByRole("button");
+    const values = buttons.map((b) => b.querySelector("annotation")?.textContent);
+    expect(values).toHaveLength(3);
+    expect(values).toEqual(expect.arrayContaining(expected));
+    fireEvent.click(buttons[values.indexOf(expected[0])]);
+    fireEvent.click(screen.getByRole("button", { name: i === 3 ? "Complete" : "Next" }));
+  }
+  expect(onSubmit).toHaveBeenCalledWith(
+    expect.objectContaining({
+      mode: "guided_practice",
+      artifact: expect.objectContaining({ equation: given }),
+    }),
+  );
+});

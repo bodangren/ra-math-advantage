@@ -24,18 +24,22 @@ const defaultSteps: AlgebraicStep[] = [
   {
     expression: "x^2 + 5x + 6 = 0",
     explanation: "Start with the quadratic equation in standard form.",
+    distractors: ["x^2 + 5x - 6 = 0", "x^2 - 5x + 6 = 0"],
   },
   {
     expression: "(x + 2)(x + 3) = 0",
     explanation: "Factor the trinomial into two binomials.",
+    distractors: ["(x - 2)(x - 3) = 0", "(x + 1)(x + 6) = 0"],
   },
   {
     expression: "x + 2 = 0 or x + 3 = 0",
     explanation: "Apply the Zero Product Property.",
+    distractors: ["x - 2 = 0 or x - 3 = 0", "x + 1 = 0 or x + 6 = 0"],
   },
   {
     expression: "x = -2 or x = -3",
     explanation: "Solve each linear equation.",
+    distractors: ["x = 2 or x = 3", "x = -1 or x = -6"],
   },
 ];
 
@@ -50,7 +54,7 @@ export function StepByStepSolverActivity({
   mode,
   steps = defaultSteps,
   problemType = "factoring",
-  equation,
+  equation = mode === "guided" && steps === defaultSteps ? "x^2 + 5x = -6" : undefined,
   onSubmit,
   onComplete,
 }: StepByStepSolverActivityProps) {

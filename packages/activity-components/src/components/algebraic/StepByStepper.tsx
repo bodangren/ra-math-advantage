@@ -124,7 +124,7 @@ export function StepByStepper({
     return (
       <GuidedMode
         steps={steps}
-        equation={equation ?? steps[0].expression}
+        equation={equation}
         problemType={problemType}
         generateDistractors={generateDistractors}
         onComplete={onPracticeComplete}
@@ -157,20 +157,22 @@ function GuidedMode({
   onComplete,
 }: {
   steps: AlgebraicStep[];
-  equation: string;
+  equation?: string;
   problemType?: string;
   generateDistractors?: (expression: string, problemType: string) => string[];
   onComplete?: (attempts: StepAttempt[]) => void;
 }) {
   const [complete, setComplete] = useState(false);
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
-  const [, setHintUsed] = useState(false);
   const [showHint, setShowHint] = useState(false);
   const [hintCount, setHintCount] = useState(0);
   const [showExplanation, setShowExplanation] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
   const currentStep = steps[currentStepIndex];
+  const previousLine = currentStepIndex === 0 ? equation : steps[currentStepIndex - 1].expression;
+  const showLine = previousLine && previousLine !== currentStep.expression;
+  const hint = currentStep.hint?.trim();
   const isLastStep = currentStepIndex === steps.length - 1;
 
   const options = useMemo(() => {
@@ -186,12 +188,10 @@ function GuidedMode({
   const handleOptionClick = (expression: string) => {
     if (expression === currentStep.expression) {
       setShowHint(false);
-      setHintUsed(false);
       setShowExplanation(true);
       setErrorMessage("Correct! See explanation below.");
     } else {
       setShowHint(true);
-      setHintUsed(true);
       setHintCount((prev) => prev + 1);
       setErrorMessage("Incorrect. Try again or view the hint.");
     }
@@ -210,8 +210,8 @@ function GuidedMode({
     } else {
       setCurrentStepIndex((prev) => prev + 1);
       setShowHint(false);
-      setHintUsed(false);
       setShowExplanation(false);
+      setErrorMessage("");
     }
   };
 
@@ -235,17 +235,19 @@ function GuidedMode({
             aria-current={isActive ? "step" : undefined}
             className="space-y-3"
           >
-            {isActive && currentStepIndex === 0 && !showExplanation && (
+            {isActive && showLine && !showExplanation && (
               <div className="p-4 bg-muted/30 rounded-lg">
-                <div className="text-sm font-medium text-muted-foreground mb-2">Problem:</div>
+                <div className="text-sm font-medium text-muted-foreground mb-2">
+                  {currentStepIndex === 0 ? "Problem:" : "Previous step:"}
+                </div>
                 <div className="text-lg">
-                  <InlineMath math={equation} />
+                  <InlineMath math={previousLine} />
                 </div>
               </div>
             )}
 
             {isActive && showExplanation && (
-              <div className="p-4 bg-green-50 border border-green-200 rounded-md">
+              <div className="p-4 bg-green-50 text-green-900 border border-green-200 rounded-md">
                 <div className="text-lg font-medium mb-2">
                   <InlineMath math={currentStep.expression} />
                 </div>
@@ -276,8 +278,11 @@ function GuidedMode({
               <div className="p-3 bg-yellow-50 border border-yellow-200 rounded-md">
                 <div className="text-sm font-medium text-yellow-800 mb-1">Hint:</div>
                 <div className="text-sm text-yellow-700">
-                  {currentStep.hint ||
-                    `Not quite. Look for a step that transforms "${currentStep.expression}" in a meaningful algebraic way (try a different transformation).`}
+                  {hint && !hint.includes(currentStep.expression)
+                    ? hint
+                    : showLine
+                      ? "Not correct. Compare each option with the line above. Which operation keeps the equation true?"
+                      : "Not correct. Check the operation and the signs in each option."}
                 </div>
               </div>
             )}

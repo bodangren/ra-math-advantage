@@ -710,3 +710,85 @@ describe("ComprehensionQuiz", () => {
     });
   });
 });
+
+it("waits for Check before grading a guided short answer on both attempts", async () => {
+  const user = userEvent.setup();
+  const finish = vi.fn(),
+    submit = vi.fn();
+  render(
+    <ComprehensionQuizActivity
+      activityId="guided-short"
+      mode="guided"
+      questions={[
+        {
+          id: "q",
+          type: "short_answer",
+          prompt: "Find $9+3$.",
+          correctAnswer: "12",
+          explanation: "Add the two numbers.",
+        },
+      ]}
+      onComplete={finish}
+      onSubmit={submit}
+    />,
+  );
+  const input = screen.getByRole("textbox", { name: "Your answer" });
+  const check = () => screen.getByRole("button", { name: "Check" });
+  await user.type(input, " ");
+  expect(screen.queryByText(/incorrect|correct!|correct answer/i)).toBeNull();
+  expect(check()).toBeDisabled();
+  await user.type(input, "1");
+  expect(screen.queryByText(/incorrect|correct!|correct answer|Add the two numbers/i)).toBeNull();
+  await user.click(check());
+  expect(screen.getByRole("status")).toHaveTextContent(/^Incorrect\. Try again!$/);
+  expect(screen.queryByText("Add the two numbers.")).toBeNull();
+  await user.click(screen.getByRole("button", { name: "Try Again" }));
+  await user.type(input, "1");
+  expect(screen.queryByText(/incorrect|correct!|correct answer|Add the two numbers/i)).toBeNull();
+  await user.type(input, "2");
+  expect(screen.queryByRole("button", { name: "Finish" })).toBeNull();
+  await user.click(check());
+  expect(screen.getByRole("status")).toHaveTextContent(/^Correct!$/);
+  expect(screen.getByText("Add the two numbers.")).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Finish" }));
+  expect(finish).toHaveBeenCalledOnce();
+  expect(submit).not.toHaveBeenCalled();
+});
+
+it("checks a guided selection as a set and reveals no correct choices until the retry is checked", async () => {
+  const user = userEvent.setup();
+  render(
+    <ComprehensionQuiz
+      activityId="guided-set"
+      mode="guided"
+      questions={[
+        {
+          id: "set",
+          type: "select_all",
+          prompt: "Select the even numbers.",
+          options: ["2", "3", "4"],
+          correctAnswer: ["2", "4"],
+        },
+      ]}
+    />,
+  );
+  const toggle = (n: string) => screen.getByRole("button", { name: new RegExp(n + "$") });
+  const check = () => screen.getByRole("button", { name: "Check" });
+  await user.click(toggle("2"));
+  expect(screen.queryByText(/incorrect|correct!|correct answer/i)).toBeNull();
+  expect(toggle("2")).toHaveAttribute("aria-pressed", "true");
+  await user.click(toggle("2"));
+  expect(check()).toBeDisabled();
+  await user.click(toggle("3"));
+  await user.click(check());
+  expect(toggle("4")).not.toHaveClass("bg-green-100");
+  expect(screen.getByRole("status")).toHaveTextContent(/^Incorrect\. Try again!$/);
+  await user.click(screen.getByRole("button", { name: "Try Again" }));
+  await user.click(toggle("2"));
+  await user.click(toggle("4"));
+  expect(screen.queryByText(/incorrect|correct!|correct answer/i)).toBeNull();
+  await user.click(toggle("3"));
+  await user.click(check());
+  expect(screen.getByRole("status")).toHaveTextContent(/^Correct answer: 2, 4$/);
+  expect(screen.getByRole("button", { name: "Finish" })).toBeVisible();
+});

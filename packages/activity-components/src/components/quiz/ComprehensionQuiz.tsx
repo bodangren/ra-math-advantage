@@ -63,14 +63,21 @@ export function ComprehensionQuiz({
     mode === "practice" &&
     !!practiceReview &&
     (!!submitFeedback || (practiceReview === "saved" && saveFailure === "queue"));
+  const currentQuestion = questions[state.currentQuestionIndex];
+  const needsCheck =
+    mode === "guided" &&
+    (currentQuestion?.type === "short_answer" || currentQuestion?.type === "select_all");
   const disabled =
-    mode === "teaching" || state.saving || reviewing || (!!practiceReview && !!saveFailure);
+    mode === "teaching" ||
+    state.saving ||
+    reviewing ||
+    (!!practiceReview && !!saveFailure) ||
+    (needsCheck && !!state.feedbackShown[currentQuestion.id]);
   const submitDisabled =
     state.saving || (!!practiceReview && (!onSubmit || saveFailure === "queue"));
 
   const MAX_RETRIES = 1;
 
-  const currentQuestion = questions[state.currentQuestionIndex];
   const isCurrentAnswerCorrect = (question: Question, answer: string | string[]): boolean => {
     if (Array.isArray(question.correctAnswer)) {
       if (!Array.isArray(answer)) return false;
@@ -86,9 +93,7 @@ export function ComprehensionQuiz({
   const handleAnswer = (questionId: string, answer: string | string[]) => {
     if (disabled) return;
     setSubmitFeedback("");
-    const question = questions.find((q) => q.id === questionId);
-
-    if (mode === "guided" && question) {
+    if (mode === "guided" && !needsCheck) {
       setState((prev) => ({
         ...prev,
         answers: { ...prev.answers, [questionId]: answer },
@@ -258,9 +263,10 @@ export function ComprehensionQuiz({
     const currentAnswer = state.answers[currentQuestion?.id];
     const retryCount = state.retryCounts[currentQuestion?.id] || 0;
     const feedbackShown = state.feedbackShown[currentQuestion?.id];
-    const correct = currentQuestion
-      ? isCurrentAnswerCorrect(currentQuestion, currentAnswer || "")
-      : false;
+    const correct = feedbackShown && isCurrentAnswerCorrect(currentQuestion, currentAnswer || "");
+    const hasAnswer = Array.isArray(currentAnswer)
+      ? currentAnswer.length > 0
+      : !!currentAnswer?.trim();
 
     return (
       <div className="space-y-6 p-4">
@@ -273,21 +279,40 @@ export function ComprehensionQuiz({
         <div className="space-y-4">{renderQuestion(currentQuestion)}</div>
         {feedbackShown && (correct || retryCount >= MAX_RETRIES) && explanation(currentQuestion)}
 
-        <div className="flex gap-4">
+        <div className="flex flex-wrap gap-4">
+          {needsCheck && !feedbackShown && (
+            <button
+              type="button"
+              disabled={!hasAnswer || disabled}
+              onClick={() =>
+                setState((prev) => ({
+                  ...prev,
+                  feedbackShown: { ...prev.feedbackShown, [currentQuestion.id]: true },
+                }))
+              }
+              className="min-h-11 rounded-md bg-primary px-4 py-2 text-primary-foreground disabled:opacity-50"
+            >
+              Check
+            </button>
+          )}
           {feedbackShown && correct && (
             <div className="flex gap-4 items-center">
-              <span className="text-green-600 font-medium">Correct!</span>
+              <span role="status" className="text-green-800 dark:text-green-300 font-medium">
+                Correct!
+              </span>
               {state.currentQuestionIndex < questions.length - 1 ? (
                 <button
+                  type="button"
                   onClick={handleNext}
-                  className="px-4 py-2 bg-primary text-primary-foreground rounded-md"
+                  className="min-h-11 px-4 py-2 bg-primary text-primary-foreground rounded-md"
                 >
                   Next
                 </button>
               ) : (
                 <button
+                  type="button"
                   onClick={() => onComplete?.()}
-                  className="px-4 py-2 bg-primary text-primary-foreground rounded-md"
+                  className="min-h-11 px-4 py-2 bg-primary text-primary-foreground rounded-md"
                 >
                   Finish
                 </button>
@@ -297,7 +322,7 @@ export function ComprehensionQuiz({
 
           {feedbackShown && !correct && retryCount >= MAX_RETRIES && (
             <div className="space-y-2">
-              <span className="text-red-600 font-medium">
+              <span role="status" className="text-red-800 dark:text-red-300 font-medium">
                 Correct answer:{" "}
                 {format(
                   Array.isArray(currentQuestion.correctAnswer)
@@ -307,15 +332,17 @@ export function ComprehensionQuiz({
               </span>
               {state.currentQuestionIndex < questions.length - 1 ? (
                 <button
+                  type="button"
                   onClick={handleNext}
-                  className="px-4 py-2 bg-primary text-primary-foreground rounded-md"
+                  className="min-h-11 px-4 py-2 bg-primary text-primary-foreground rounded-md"
                 >
                   Next
                 </button>
               ) : (
                 <button
+                  type="button"
                   onClick={() => onComplete?.()}
-                  className="px-4 py-2 bg-primary text-primary-foreground rounded-md"
+                  className="min-h-11 px-4 py-2 bg-primary text-primary-foreground rounded-md"
                 >
                   Finish
                 </button>
@@ -325,8 +352,11 @@ export function ComprehensionQuiz({
 
           {feedbackShown && !correct && retryCount < MAX_RETRIES && (
             <div className="flex gap-4 items-center">
-              <span className="text-red-600">Incorrect. Try again!</span>
+              <span role="status" className="text-red-800 dark:text-red-300">
+                Incorrect. Try again!
+              </span>
               <button
+                type="button"
                 onClick={() => {
                   const resetValue = Array.isArray(currentQuestion.correctAnswer) ? [] : "";
                   setState((prev) => ({
@@ -336,7 +366,7 @@ export function ComprehensionQuiz({
                     retryCounts: { ...prev.retryCounts, [currentQuestion.id]: retryCount + 1 },
                   }));
                 }}
-                className="px-4 py-2 bg-secondary text-secondary-foreground rounded-md"
+                className="min-h-11 px-4 py-2 bg-secondary text-secondary-foreground rounded-md"
               >
                 Try Again
               </button>
@@ -633,9 +663,10 @@ function SelectAllQuestion({
           const isCorrect =
             Array.isArray(question.correctAnswer) && question.correctAnswer.includes(option);
 
-          let className = "w-full p-3 text-left rounded-md border transition-colors ";
+          let className =
+            "w-full min-h-11 text-slate-900 p-3 text-left rounded-md border transition-colors ";
 
-          if (disabled && (showCorrect || !renderText)) {
+          if (showCorrect) {
             className += isCorrect
               ? "bg-green-100 border-green-500 "
               : "bg-gray-50 border-gray-200 ";
@@ -647,6 +678,8 @@ function SelectAllQuestion({
 
           return (
             <button
+              type="button"
+              aria-pressed={isSelected}
               key={i}
               aria-label={
                 renderText

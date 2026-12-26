@@ -248,3 +248,52 @@ describe("StepByStepper - Guided Mode", () => {
     });
   });
 });
+
+it("shows the previous line and a neutral hint without quoting the next answer", () => {
+  const steps = [
+    { expression: "2x = 8", explanation: "Subtract 3.", distractors: ["2x = 14"] },
+    { expression: "x = 4", explanation: "Divide by 2.", distractors: ["x = 6"] },
+  ];
+  const { container } = render(
+    <StepByStepper mode="guided" equation="2x + 3 = 11" steps={steps} />,
+  );
+  function choose(value: string) {
+    fireEvent.click(
+      screen
+        .getAllByRole("button")
+        .find((button) => button.querySelector("annotation")?.textContent === value)!,
+    );
+  }
+  choose("2x = 14");
+  const hint =
+    "Not correct. Compare each option with the line above. Which operation keeps the equation true?";
+  expect(screen.getByText(hint)).toBeVisible();
+  expect(screen.getByText("Hint:").parentElement).not.toHaveTextContent(steps[0].expression);
+  choose("2x = 8");
+  fireEvent.click(screen.getByRole("button", { name: "Next" }));
+  expect(screen.getByRole("alert")).toBeEmptyDOMElement();
+  expect(container.querySelector("annotation")?.textContent).toBe("2x = 8");
+  choose("x = 6");
+  expect(screen.getByText(hint)).toBeVisible();
+  expect(screen.getByText("Hint:").parentElement).not.toHaveTextContent(steps[1].expression);
+  expect(screen.queryByText("Divide by 2.")).toBeNull();
+});
+
+it("does not use the answer as a missing first problem or repeat it in a hint", () => {
+  render(
+    <StepByStepper
+      mode="guided"
+      steps={[
+        {
+          expression: "x = 4",
+          explanation: "Divide by 2.",
+          distractors: ["x = 5"],
+          hint: "The next line is x = 4.",
+        },
+      ]}
+    />,
+  );
+  expect(screen.queryByText("Problem:")).toBeNull();
+  fireEvent.click(screen.getAllByRole("button").find((b) => b.textContent?.includes("x = 5"))!);
+  expect(screen.getByText("Hint:").parentElement).not.toHaveTextContent("x = 4");
+});

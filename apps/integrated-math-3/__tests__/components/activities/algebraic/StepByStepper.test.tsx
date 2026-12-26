@@ -195,11 +195,15 @@ describe("StepByStepper", () => {
 describe("StepByStepper initial problem display", () => {
   const steps = [{ expression: "x=1", explanation: "Solve." }];
 
-  it.each(["guided", "practice"] as const)(
-    "shows the initial problem by default in %s mode",
-    (mode) => {
-      render(<StepByStepper mode={mode} steps={steps} />);
-      expect(screen.getByText("Problem:")).toBeInTheDocument();
-    },
-  );
+  it.each(["guided", "practice"] as const)("shows the given problem in %s mode", (mode) => {
+    render(<StepByStepper mode={mode} equation="2x=2" steps={steps} />);
+    const problem = screen.getByText("Problem:").parentElement;
+    expect(problem?.querySelector("annotation")?.textContent).toBe("2x=2");
+  });
+
+  it("keeps the fallback problem in practice mode", () => {
+    render(<StepByStepper mode="practice" steps={steps} />);
+    const problem = screen.getByText("Problem:").parentElement;
+    expect(problem?.querySelector("annotation")?.textContent).toBe(steps[0].expression);
+  });
 });
