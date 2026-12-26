@@ -74,6 +74,7 @@ const requiredInputs: Record<string, string[]> = {
   "918.left": ["shift", "period"],
   "918.right": ["shift", "period"],
   "918.bend": ["direction"],
+  "920.principal": ["interval"],
   "920.composite": ["leg"],
   "923.double": ["missing"],
   "923.difference": ["missing"],
@@ -218,6 +219,8 @@ export function firstStepAdvice(row: number, missed: string[], attempt = 1): str
     }
     return advice.join(" ");
   }
+  if (row === 920 && has("interval") && has("principal"))
+    return "Check the principal interval first. Choose the angle in that interval with the same trigonometric value.";
   const rates = has("horizontal") || has("vertical");
   if (row === 929 && rates && has("slope")) {
     return "Check the signed rates first. Divide the vertical rate by the horizontal rate to find the secant slope.";

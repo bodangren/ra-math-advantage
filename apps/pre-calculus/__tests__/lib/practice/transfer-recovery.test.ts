@@ -814,6 +814,19 @@ it("checks the hole input and Pascal entry before their dependent answers", () =
   expect(firstStepAdvice(885, ["hole", "remainder"])).toBe("");
 });
 
+it("requires the principal interval only for the first inverse expression in Topic 3.9", () => {
+  for (let attempt = 1; attempt <= 12; attempt++) {
+    expect(stepInputs(920, "principal", attempt)).toEqual(["interval"]);
+    expect(stepInputs(920, "composite", attempt)).toEqual(["leg"]);
+  }
+  expect(firstStepAdvice(920, ["principal", "interval"])).toMatch(
+    /principal interval first.*angle/i,
+  );
+  expect(firstStepAdvice(920, ["principal"])).toBe("");
+  expect(firstStepAdvice(920, ["interval"])).toBe("");
+  expect(firstStepAdvice(920, ["interval", "composite"])).toBe("");
+});
+
 it("keeps the earlier checks but returns to a scaled tangent branch in Topic 3.8", () => {
   const [boundary] = recoveryChecks(919, ["left"]);
   const [reflection] = recoveryChecks(916, ["amplitude"]);
