@@ -1,151 +1,78 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUp, ArrowDown, ArrowUpDown } from "lucide-react";
+import Link from "next/link";
+import { ArrowUp, ArrowDown } from "lucide-react";
+import { computeCompetencyColor } from "@math-platform/teacher-reporting-core";
 import { cellBgClass, sortRowsByName } from "@/lib/teacher/gradebook";
-import type {
-  CompetencyHeatmapRow,
-  CompetencyStandard,
-} from "@math-platform/teacher-reporting-core";
 
 interface CompetencyHeatmapGridProps {
-  rows: CompetencyHeatmapRow[];
-  standards: CompetencyStandard[];
-  onStudentClick?: (studentId: string) => void;
-  onStandardClick?: (standardId: string) => void;
-  onCellClick?: (studentId: string, standardId: string) => void;
+  label: string;
+  columns: { id: string; code: string; title: string }[];
+  rows: { studentId: string; displayName: string; username: string; scores: (number | null)[] }[];
 }
 
-type SortDirection = "asc" | "desc";
-
-/**
- * Renders a heatmap grid showing student mastery levels across competency standards.
- *
- * @param props - Component props containing rows, standards, and click handlers.
- * @returns A sortable table with color-coded mastery cells.
- */
-export function CompetencyHeatmapGrid({
-  rows,
-  standards,
-  onStudentClick,
-  onStandardClick,
-  onCellClick,
-}: CompetencyHeatmapGridProps) {
-  const [sortDir, setSortDir] = useState<SortDirection>("asc");
-
-  if (rows.length === 0) {
-    return (
-      <div className="rounded-md border border-dashed border-muted-foreground/30 p-8 text-center text-muted-foreground">
-        No students found in this competency heatmap.
-      </div>
-    );
-  }
-
-  if (standards.length === 0) {
-    return (
-      <div className="rounded-md border border-dashed border-muted-foreground/30 p-8 text-center text-muted-foreground">
-        No competency standards configured for this course.
-      </div>
-    );
-  }
-
-  const sortable = rows.map((r) => ({ ...r, cells: [] as never[] }));
-  const sorted = sortRowsByName(sortable);
-  const orderedIds =
-    sortDir === "asc"
-      ? sorted.map((r) => r.studentId)
-      : [...sorted].reverse().map((r) => r.studentId);
-  const rowById = new Map(rows.map((r) => [r.studentId, r]));
-  const displayRows = orderedIds.map((id) => rowById.get(id)!);
+export function CompetencyHeatmapGrid({ label, rows, columns }: CompetencyHeatmapGridProps) {
+  const [ascending, setAscending] = useState(true);
+  const sorted = sortRowsByName(rows);
+  if (!ascending) sorted.reverse();
+  const Arrow = ascending ? ArrowUp : ArrowDown;
 
   return (
-    <div className="overflow-x-auto rounded-md border border-border">
-      <table
-        className="min-w-full border-collapse text-sm"
-        aria-label="Competency heatmap — student mastery by standard"
-      >
-        <thead className="bg-muted/40 text-xs uppercase tracking-wide text-muted-foreground">
+    <div
+      className="overflow-x-auto border-t"
+      role="region"
+      aria-label={label + " results"}
+      tabIndex={0}
+    >
+      <table className="min-w-full border-collapse text-sm" aria-label={label}>
+        <thead className="bg-muted">
           <tr>
             <th
               scope="col"
-              className="sticky left-0 z-10 bg-muted/40 px-3 py-2 text-left font-medium"
+              aria-sort={ascending ? "ascending" : "descending"}
+              className="sticky left-0 bg-muted px-3 py-2 text-left"
             >
               <button
                 type="button"
-                onClick={() => setSortDir((d) => (d === "asc" ? "desc" : "asc"))}
+                onClick={() => setAscending((value) => !value)}
                 aria-label="Sort by student name"
-                className="flex items-center gap-1 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="flex items-center gap-1 py-2 focus-visible:ring-2 focus-visible:ring-ring"
               >
                 Student
-                {sortDir === "asc" ? (
-                  <ArrowUp className="size-3" aria-hidden="true" />
-                ) : sortDir === "desc" ? (
-                  <ArrowDown className="size-3" aria-hidden="true" />
-                ) : (
-                  <ArrowUpDown className="size-3" aria-hidden="true" />
-                )}
+                <Arrow className="size-4" aria-hidden="true" />
               </button>
             </th>
-
-            {standards.map((standard) => (
-              <th key={standard.id} scope="col" className="px-3 py-2 text-center font-medium">
-                {onStandardClick ? (
-                  <button
-                    type="button"
-                    onClick={() => onStandardClick(standard.id)}
-                    className="space-y-1 hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded px-2 py-1 transition-colors"
-                  >
-                    <div className="font-semibold">{standard.code}</div>
-                    {standard.category && (
-                      <div className="text-[10px] font-normal opacity-80">{standard.category}</div>
-                    )}
-                  </button>
-                ) : (
-                  <div className="space-y-1">
-                    <div className="font-semibold">{standard.code}</div>
-                    {standard.category && (
-                      <div className="text-[10px] font-normal opacity-80">{standard.category}</div>
-                    )}
-                  </div>
-                )}
+            {columns.map(({ id, title, code }) => (
+              <th key={id} scope="col" className="min-w-40 px-3 py-2 align-bottom font-medium">
+                {title}
+                <span className="block text-xs font-normal text-muted-foreground">{code}</span>
               </th>
             ))}
           </tr>
         </thead>
-
-        <tbody className="divide-y divide-border">
-          {displayRows.map((row) => (
-            <tr key={row.studentId} className="bg-background hover:bg-muted/10">
-              <th
-                scope="row"
-                className={`sticky left-0 z-10 bg-background px-3 py-2 text-left font-medium text-foreground ${onStudentClick ? "cursor-pointer hover:bg-muted/30" : ""}`}
-              >
-                {onStudentClick ? (
-                  <button
-                    type="button"
-                    onClick={() => onStudentClick(row.studentId)}
-                    className="space-y-1 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring text-left w-full transition-colors"
-                  >
-                    <div>{row.displayName}</div>
-                    <div className="text-xs text-muted-foreground font-normal">@{row.username}</div>
-                  </button>
-                ) : (
-                  <div className="space-y-1">
-                    <div>{row.displayName}</div>
-                    <div className="text-xs text-muted-foreground font-normal">@{row.username}</div>
-                  </div>
-                )}
-              </th>
-
-              {row.cells.map((cell) => (
-                <td
-                  key={cell.standardId}
-                  className={`p-0 text-center font-medium tabular-nums ${cellBgClass(cell.color)} ${onCellClick ? "cursor-pointer hover:opacity-80" : ""}`}
-                  onClick={() => onCellClick?.(row.studentId, cell.standardId)}
+        <tbody className="divide-y">
+          {sorted.map((row) => (
+            <tr key={row.studentId}>
+              <th scope="row" className="sticky left-0 bg-card px-3 py-2 text-left font-medium">
+                <Link
+                  href={`/teacher/students/${row.studentId}/competency`}
+                  className="block w-24 [overflow-wrap:anywhere] focus-visible:ring-2 focus-visible:ring-ring sm:w-40"
                 >
-                  <span className="block px-3 py-2">
-                    {cell.masteryLevel !== null ? `${cell.masteryLevel}%` : "—"}
-                  </span>
+                  <span className="underline underline-offset-4">{row.displayName}</span>
+                  {row.displayName !== row.username && (
+                    <span className="block text-xs font-normal text-muted-foreground">
+                      @{row.username}
+                    </span>
+                  )}
+                </Link>
+              </th>
+              {row.scores.map((score, i) => (
+                <td
+                  key={columns[i].id}
+                  className={`px-3 py-2 text-center font-medium tabular-nums ${cellBgClass(computeCompetencyColor(score))}`}
+                >
+                  {score === null ? "No result" : `${score}%`}
                 </td>
               ))}
             </tr>

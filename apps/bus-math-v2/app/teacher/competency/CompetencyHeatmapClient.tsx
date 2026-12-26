@@ -1,70 +1,106 @@
-"use client";
-
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import { CompetencyHeatmapGrid } from "@/components/teacher/CompetencyHeatmapGrid";
-import type { CompetencyHeatmapResponse } from "@math-platform/teacher-reporting-core";
+import { businessSkills } from "@/lib/learning-evidence/skill-progress";
+import {
+  groupStandardsByUnit,
+  standardHeading,
+  type CompetencyHeatmapResponse,
+} from "@/lib/teacher/competency-heatmap";
+import { cellBgClass } from "@/lib/teacher/gradebook";
 
-interface CompetencyHeatmapClientProps {
+const legend = [
+  ["green", "80% or more"],
+  ["yellow", "50% to 79%"],
+  ["red", "Below 50%"],
+  ["gray", "No result"],
+] as const;
+
+export default function CompetencyHeatmapClient({
+  heatmapData,
+}: {
   heatmapData: CompetencyHeatmapResponse;
-}
-
-/**
- * Client component rendering the competency heatmap for a teacher's students.
- *
- * @param props - The component props.
- * @param props.heatmapData - The heatmap response containing rows and standards.
- * @returns The competency heatmap page element.
- */
-export default function CompetencyHeatmapClient({ heatmapData }: CompetencyHeatmapClientProps) {
-  const router = useRouter();
+}) {
   const { rows, standards } = heatmapData;
-
-  const handleStudentClick = (studentId: string) => {
-    router.push(`/teacher/students/${studentId}/competency`);
-  };
-
-  const handleCellClick = (studentId: string) => {
-    router.push(`/teacher/students/${studentId}/competency`);
-  };
+  const groups = groupStandardsByUnit(
+    standards.map((standard) => ({
+      id: standard.id,
+      ...standardHeading(
+        standard.code,
+        standard.studentFriendlyDescription || standard.description,
+      ),
+    })),
+  );
+  const results = rows.map((row) => ({
+    studentId: row.studentId,
+    displayName: row.displayName.trim() || row.username,
+    username: row.username,
+    levels: new Map(row.cells.map((cell) => [cell.standardId, cell.masteryLevel])),
+  }));
 
   return (
-    <main className="min-h-screen bg-muted/10 py-10">
+    <div className="min-h-screen bg-muted/10 py-10">
       <div className="container mx-auto px-4 space-y-6">
-        <header className="space-y-1">
-          <Link
-            href="/teacher"
-            className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
-          >
+        <header className="space-y-3">
+          <Link href="/teacher" className="inline-flex items-center gap-1 text-sm underline">
             <ChevronLeft className="size-4" aria-hidden="true" />
-            Teacher Dashboard
+            Teacher dashboard
           </Link>
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-            Competency Heatmap
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            {rows.length} student{rows.length !== 1 ? "s" : ""} · {standards.length} standard
-            {standards.length !== 1 ? "s" : ""} · Color indicates mastery level:{" "}
-            {<span className="ml-2 text-green-600 font-medium">green</span>} ≥80%,{" "}
-            {<span className="text-yellow-600 font-medium">yellow</span>} 50-79%,{" "}
-            {<span className="text-red-600 font-medium">red</span>} &lt;50%,{" "}
-            {<span className="text-gray-400 font-medium">gray</span>} no data
+          <h1 className="text-2xl font-semibold tracking-tight">Class standards</h1>
+          <p className="text-sm">
+            {rows.length} {rows.length === 1 ? "student" : "students"} · {standards.length} course{" "}
+            {standards.length === 1 ? "standard" : "standards"}
           </p>
-          <p className="text-xs text-muted-foreground">
-            Click a student row or cell to view detailed competency data.
+          <p className="text-sm">
+            These percentages show progress on course standards.{" "}
+            <Link href="/teacher/skills" className="font-semibold underline underline-offset-4">
+              Check evidence for {businessSkills.length} individual skills.
+            </Link>
           </p>
+          <ul aria-label="Standard results" className="flex flex-wrap gap-2 text-sm">
+            {legend.map(([color, label]) => (
+              <li
+                key={color}
+                className={`rounded-full border px-3 py-1 font-medium ${cellBgClass(color)}`}
+              >
+                {label}
+              </li>
+            ))}
+          </ul>
         </header>
-
-        <section aria-label="Competency heatmap">
-          <CompetencyHeatmapGrid
-            rows={rows}
-            standards={standards}
-            onStudentClick={handleStudentClick}
-            onCellClick={handleCellClick}
-          />
-        </section>
+        {!rows.length ? (
+          <p>No students are assigned to you.</p>
+        ) : !standards.length ? (
+          <p>No course standards are available.</p>
+        ) : (
+          <div className="space-y-3">
+            {!rows.some((row) => row.cells.some((cell) => cell.masteryLevel !== null)) && (
+              <p>No standard results yet.</p>
+            )}
+            {groups.map(([label, columns]) => {
+              const students = results.map(({ levels, ...student }) => ({
+                ...student,
+                scores: columns.map(({ id }) => levels.get(id) ?? null),
+              }));
+              const hasResults = students.some((student) =>
+                student.scores.some((score) => score !== null),
+              );
+              return (
+                <details key={label} open={hasResults} className="rounded-lg border bg-card">
+                  <summary className="cursor-pointer p-3 font-semibold">
+                    <span>{label}</span>
+                    <span className="ml-2 text-sm font-normal text-muted-foreground">
+                      {columns.length} {columns.length === 1 ? "standard" : "standards"}
+                      {!hasResults && " · No results"}
+                    </span>
+                  </summary>
+                  <CompetencyHeatmapGrid label={label} columns={columns} rows={students} />
+                </details>
+              );
+            })}
+          </div>
+        )}
       </div>
-    </main>
+    </div>
   );
 }

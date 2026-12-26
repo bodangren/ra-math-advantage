@@ -1,3 +1,6 @@
+import { nodes } from "../../curriculum/skill-graph/nodes.json";
+import { formatCurriculumSegmentLabel } from "../curriculum/segment-labels";
+
 /**
  * Competency heatmap — pure types and assembly logic for teacher competency views.
  * No DB imports; fully testable in isolation.
@@ -275,4 +278,26 @@ export function assembleStudentCompetencyDetail(
     username: student.username,
     competencies,
   };
+}
+
+/** Use the same titles as the curriculum seed, even for older records with only a code. */
+export function standardHeading(code: string, fallback: string, unitNumber?: number | null) {
+  const node = nodes.find((item) => item.metadata.standardCodes.includes(code));
+  const unit = unitNumber ?? (node ? Number(node.metadata.module) : null);
+  return {
+    code,
+    title: node?.title ?? fallback,
+    unitNumber: unit,
+    label: unit === null ? "Other standards" : formatCurriculumSegmentLabel(unit),
+  };
+}
+
+/** Keep the course order when a report has results from different units. */
+export function groupStandardsByUnit<T extends { unitNumber: number | null; label: string }>(
+  items: T[],
+) {
+  const ordered = [...items].sort(
+    (a, b) => (a.unitNumber ?? Infinity) - (b.unitNumber ?? Infinity),
+  );
+  return [...Map.groupBy(ordered, (item) => item.label)];
 }
