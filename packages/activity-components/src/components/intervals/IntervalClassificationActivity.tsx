@@ -1,5 +1,6 @@
 "use client";
 
+import { practiceInput, practicePrimary } from "../practice-controls";
 import { useId, useState } from "react";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
 import type { IntervalClassificationProps } from "../../schemas/interval-classification.schema";
@@ -150,6 +151,7 @@ export function IntervalClassificationActivity(props: IntervalClassificationActi
                   <span>{label}</span>
                   <span id={helpId}>{props.fieldHelp[field]}</span>
                   <input
+                    className={practiceInput}
                     disabled={pending}
                     aria-describedby={helpId}
                     aria-label={label}
@@ -165,7 +167,7 @@ export function IntervalClassificationActivity(props: IntervalClassificationActi
               );
             })}
           </div>
-          <button type="button" disabled={pending} onClick={submit}>
+          <button type="button" className={practicePrimary} disabled={pending} onClick={submit}>
             {pending ? "Saving answer…" : "Submit answer"}
           </button>
         </>
@@ -176,6 +178,7 @@ export function IntervalClassificationActivity(props: IntervalClassificationActi
               <label key={field} className="grid gap-2">
                 <span>{label}</span>
                 <input
+                  className={practiceInput}
                   disabled={pending}
                   aria-label={label}
                   value={answers[field]}
@@ -189,7 +192,7 @@ export function IntervalClassificationActivity(props: IntervalClassificationActi
               </label>
             ))}
           </div>
-          <button type="button" disabled={pending} onClick={submit}>
+          <button type="button" className={practicePrimary} disabled={pending} onClick={submit}>
             {pending ? "Saving answer…" : "Submit answer"}
           </button>
         </>

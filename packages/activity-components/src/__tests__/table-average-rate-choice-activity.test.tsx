@@ -105,6 +105,14 @@ describe("TableAverageRateChoiceActivity", () => {
     expect(screen.getByText(guidedProps.fieldHelp)).toBeTruthy();
     expect(screen.getByRole("group", { name: "Table interval choices" })).toBeTruthy();
     const submit = screen.getByRole("button", { name: "Submit answer" }) as HTMLButtonElement;
+    expect(Array.from(submit.classList)).toEqual(
+      expect.arrayContaining(["min-h-11", "bg-primary", "text-primary-foreground"]),
+    );
+    for (const radio of screen.getAllByRole("radio")) {
+      expect(Array.from(radio.closest("label")!.classList)).toEqual(
+        expect.arrayContaining(["min-h-11", "border", "has-checked:border-current"]),
+      );
+    }
     expect(submit.disabled).toBe(true);
     fireEvent.click(screen.getByRole("radio", { name: /C.*1900 to 1950/ }));
     expect(submit.disabled).toBe(false);

@@ -124,6 +124,13 @@ describe("PrecalculusTopic12PointwiseOrderingPracticePilot", () => {
       expect(screen.getByText("x")).toBeTruthy();
       expect(screen.getByText("y")).toBeTruthy();
       expect(screen.getAllByRole("combobox")).toHaveLength(3);
+      for (const select of screen.getAllByRole("combobox"))
+        expect(select).toHaveClass("min-h-11", "border", "border-current", "w-full");
+      expect(screen.getByRole("button", { name: "Submit answer" })).toHaveClass(
+        "min-h-11",
+        "bg-primary",
+        "text-primary-foreground",
+      );
       for (const point of variant.labeledPoints) {
         const labelNode = screen.getByTestId(`pointwise-ordering-label-${point.label}`);
         expect(labelNode).toHaveAttribute("data-point-x", String(point.x));

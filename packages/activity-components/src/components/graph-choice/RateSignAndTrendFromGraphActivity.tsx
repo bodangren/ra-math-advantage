@@ -1,5 +1,6 @@
 "use client";
 
+import { practiceOption, practicePrimary } from "../practice-controls";
 import { useId, useState } from "react";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
 import type { RateSignAndTrendFromGraphProps } from "../../schemas";
@@ -190,15 +191,17 @@ export function RateSignAndTrendFromGraphActivity({
       ) : (
         <>
           <fieldset
+            className="space-y-2"
             aria-describedby={
               props.presentationMode === "guided_practice" ? fieldHelpId : undefined
             }
           >
             <legend>Choose the rate sign.</legend>
-            <label htmlFor={`${instanceId}-rate-sign-positive`}>
+            <label className={practiceOption} htmlFor={`${instanceId}-rate-sign-positive`}>
               <input
                 id={`${instanceId}-rate-sign-positive`}
                 type="radio"
+                className="size-5 shrink-0"
                 name={`${instanceId}-rate-sign`}
                 value="positive"
                 checked={rateSign === "positive"}
@@ -206,10 +209,11 @@ export function RateSignAndTrendFromGraphActivity({
               />
               Positive rate
             </label>
-            <label htmlFor={`${instanceId}-rate-sign-negative`}>
+            <label className={practiceOption} htmlFor={`${instanceId}-rate-sign-negative`}>
               <input
                 id={`${instanceId}-rate-sign-negative`}
                 type="radio"
+                className="size-5 shrink-0"
                 name={`${instanceId}-rate-sign`}
                 value="negative"
                 checked={rateSign === "negative"}
@@ -220,15 +224,17 @@ export function RateSignAndTrendFromGraphActivity({
           </fieldset>
 
           <fieldset
+            className="space-y-2"
             aria-describedby={
               props.presentationMode === "guided_practice" ? fieldHelpId : undefined
             }
           >
             <legend>Choose the rate trend.</legend>
-            <label htmlFor={`${instanceId}-rate-trend-increasing`}>
+            <label className={practiceOption} htmlFor={`${instanceId}-rate-trend-increasing`}>
               <input
                 id={`${instanceId}-rate-trend-increasing`}
                 type="radio"
+                className="size-5 shrink-0"
                 name={`${instanceId}-rate-trend`}
                 value="increasing"
                 checked={rateTrend === "increasing"}
@@ -236,10 +242,11 @@ export function RateSignAndTrendFromGraphActivity({
               />
               Increasing rate trend
             </label>
-            <label htmlFor={`${instanceId}-rate-trend-decreasing`}>
+            <label className={practiceOption} htmlFor={`${instanceId}-rate-trend-decreasing`}>
               <input
                 id={`${instanceId}-rate-trend-decreasing`}
                 type="radio"
+                className="size-5 shrink-0"
                 name={`${instanceId}-rate-trend`}
                 value="decreasing"
                 checked={rateTrend === "decreasing"}
@@ -259,7 +266,7 @@ export function RateSignAndTrendFromGraphActivity({
               <p id={fieldHelpId}>{props.fieldHelp}</p>
             </>
           ) : null}
-          <button type="button" onClick={submit} disabled={!canSubmit}>
+          <button type="button" className={practicePrimary} onClick={submit} disabled={!canSubmit}>
             Submit answer
           </button>
         </>

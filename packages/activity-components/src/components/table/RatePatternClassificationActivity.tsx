@@ -1,5 +1,6 @@
 "use client";
 
+import { practiceOption, practicePrimary } from "../practice-controls";
 import { useId, useState } from "react";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
 import type { RatePatternClassificationProps } from "../../schemas";
@@ -133,9 +134,10 @@ export function RatePatternClassificationActivity({
                   ? props.correctClassifications[tableCase.id] === option.value
                   : answers[tableCase.id] === option.value;
                 return (
-                  <label key={option.value} className="flex items-center gap-2">
+                  <label key={option.value} className={practiceOption}>
                     <input
                       type="radio"
+                      className="size-5 shrink-0"
                       name={`${activityId}-${instanceId}-${tableCase.id}`}
                       value={option.value}
                       checked={checked}
@@ -175,12 +177,12 @@ export function RatePatternClassificationActivity({
             ))}
           </ol>
           <p>{props.fieldHelp}</p>
-          <button type="button" onClick={submit} disabled={!canSubmit}>
+          <button type="button" className={practicePrimary} onClick={submit} disabled={!canSubmit}>
             Submit answer
           </button>
         </>
       ) : (
-        <button type="button" onClick={submit} disabled={!canSubmit}>
+        <button type="button" className={practicePrimary} onClick={submit} disabled={!canSubmit}>
           Submit answer
         </button>
       )}

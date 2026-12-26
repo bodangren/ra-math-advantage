@@ -359,6 +359,13 @@ it.each([GUIDED, INDEPENDENT])(
         stableActivityId={stableActivityId}
       />,
     );
+    for (const input of screen.getAllByRole("textbox"))
+      expect(input).toHaveClass("min-h-11", "border", "border-current", "w-full");
+    expect(screen.getByRole("button", { name: "Submit answer" })).toHaveClass(
+      "min-h-11",
+      "bg-primary",
+      "text-primary-foreground",
+    );
     const generated = (
       await import("@/lib/practice/topic11-interval-graph")
     ).generateTopic11IntervalGraph(mode === "guided_practice" ? 0 : 2);

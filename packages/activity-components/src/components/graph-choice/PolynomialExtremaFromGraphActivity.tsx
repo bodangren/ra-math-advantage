@@ -1,5 +1,6 @@
 "use client";
 
+import { practiceInput, practicePrimary } from "../practice-controls";
 import { useId, useState } from "react";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
 import type { PolynomialExtremaFromGraphProps } from "../../schemas";
@@ -224,6 +225,7 @@ export function PolynomialExtremaFromGraphActivity({
                 <label key={partId} htmlFor={`${instanceId}-${partId}`}>
                   {PART_LABELS[partId]}
                   <input
+                    className={practiceInput}
                     id={`${instanceId}-${partId}`}
                     type="text"
                     inputMode="decimal"
@@ -250,7 +252,7 @@ export function PolynomialExtremaFromGraphActivity({
               <p id={fieldHelpId}>{props.fieldHelp}</p>
             </>
           ) : null}
-          <button type="button" onClick={submit} disabled={!canSubmit}>
+          <button type="button" className={practicePrimary} onClick={submit} disabled={!canSubmit}>
             Submit answer
           </button>
         </>

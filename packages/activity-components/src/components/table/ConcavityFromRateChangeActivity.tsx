@@ -1,5 +1,6 @@
 "use client";
 
+import { practiceOption, practicePrimary } from "../practice-controls";
 import { useId, useState } from "react";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
 import type { ConcavityFromRateChangeProps } from "../../schemas";
@@ -104,9 +105,10 @@ export function ConcavityFromRateChangeActivity({
         <legend>Classify the function.</legend>
         <div className="grid gap-2 sm:grid-cols-3">
           {CLASSIFICATIONS.map((option) => (
-            <label key={option.value} className="flex items-center gap-2">
+            <label key={option.value} className={practiceOption}>
               <input
                 type="radio"
+                className="size-5 shrink-0"
                 name={`${activityId}-${instanceId}-classification`}
                 value={option.value}
                 checked={
@@ -142,12 +144,22 @@ export function ConcavityFromRateChangeActivity({
             ))}
           </ol>
           <p id={`${instanceId}-field-help`}>{props.fieldHelp}</p>
-          <button type="button" onClick={submit} disabled={!selectedClassification}>
+          <button
+            type="button"
+            className={practicePrimary}
+            onClick={submit}
+            disabled={!selectedClassification}
+          >
             Submit answer
           </button>
         </>
       ) : (
-        <button type="button" onClick={submit} disabled={!selectedClassification}>
+        <button
+          type="button"
+          className={practicePrimary}
+          onClick={submit}
+          disabled={!selectedClassification}
+        >
           Submit answer
         </button>
       )}

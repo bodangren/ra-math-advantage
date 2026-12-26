@@ -160,25 +160,39 @@ describe("RealZerosAndMultiplicitiesActivity", () => {
     const initialInputs = screen.getAllByRole("spinbutton");
     expect(initialInputs).toHaveLength(8);
     for (const input of initialInputs) {
-      expect(input.className).toBe(
-        "min-w-0 w-full rounded-md border border-border bg-background px-2 py-1 text-foreground",
+      expect(Array.from(input.classList)).toEqual(
+        expect.arrayContaining([
+          "min-h-11",
+          "w-full",
+          "min-w-0",
+          "border",
+          "border-current",
+          "bg-background",
+          "text-foreground",
+        ]),
       );
       expect(input.parentElement?.className).toBe("flex min-w-0 flex-col gap-1");
     }
     const submit = screen.getByRole("button", { name: "Submit answer" }) as HTMLButtonElement;
     expect(submit.disabled).toBe(true);
-    expect(submit.className).toBe(
-      "rounded-md bg-primary px-4 py-2 text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground disabled:opacity-50",
+    expect(Array.from(submit.classList)).toEqual(
+      expect.arrayContaining([
+        "min-h-11",
+        "bg-primary",
+        "text-primary-foreground",
+        "disabled:cursor-not-allowed",
+        "disabled:opacity-60",
+      ]),
     );
 
     const addRow = screen.getByRole("button", { name: "Add third row for f" });
-    expect(addRow.className).toBe(
-      "mt-2 rounded-md border border-border bg-secondary px-3 py-2 text-secondary-foreground hover:bg-secondary/80",
+    expect(Array.from(addRow.classList)).toEqual(
+      expect.arrayContaining(["min-h-11", "border", "bg-secondary", "text-secondary-foreground"]),
     );
     fireEvent.click(addRow);
     const removeRow = screen.getByRole("button", { name: "Remove third row for f" });
-    expect(removeRow.className).toBe(
-      "mt-2 rounded-md border border-border bg-secondary px-3 py-2 text-secondary-foreground hover:bg-secondary/80",
+    expect(Array.from(removeRow.classList)).toEqual(
+      expect.arrayContaining(["min-h-11", "border", "bg-secondary", "text-secondary-foreground"]),
     );
     expect(screen.getAllByRole("spinbutton")).toHaveLength(10);
     const values = [

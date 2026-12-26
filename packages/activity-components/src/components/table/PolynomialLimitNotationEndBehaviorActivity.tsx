@@ -1,5 +1,6 @@
 "use client";
 
+import { practiceOption, practicePrimary } from "../practice-controls";
 import { useId, useState } from "react";
 
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
@@ -120,19 +121,16 @@ export function PolynomialLimitNotationEndBehaviorActivity({
                   return (
                     <fieldset key={partId} className="space-y-2 rounded border border-subtle p-3">
                       <legend>{formalFrame(item.functionName, side)}</legend>
-                      <div className="flex gap-4">
+                      <div className="flex flex-wrap gap-3">
                         {(["positive_infinity", "negative_infinity"] as const).map((direction) => {
                           const label = resultText(direction);
                           const inputId = `${groupName}-${direction}`;
                           return (
-                            <label
-                              key={direction}
-                              htmlFor={inputId}
-                              className="flex items-center gap-2"
-                            >
+                            <label key={direction} htmlFor={inputId} className={practiceOption}>
                               <input
                                 id={inputId}
                                 type="radio"
+                                className="size-5 shrink-0"
                                 name={groupName}
                                 value={direction}
                                 aria-label={`${item.id} ${item.functionName} ${side === "leftLimit" ? "Left end" : "Right end"} ${formalFrame(item.functionName, side)} ${label}`}
@@ -178,12 +176,7 @@ export function PolynomialLimitNotationEndBehaviorActivity({
               <p>{props.fieldHelp}</p>
             </>
           ) : null}
-          <button
-            type="button"
-            onClick={submit}
-            disabled={!canSubmit}
-            className="rounded-md bg-primary px-4 py-2 text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground disabled:opacity-50"
-          >
+          <button type="button" onClick={submit} disabled={!canSubmit} className={practicePrimary}>
             Submit answer
           </button>
         </>

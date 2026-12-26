@@ -1,5 +1,6 @@
 "use client";
 
+import { practiceInput, practicePrimary } from "../practice-controls";
 import { useId, useState } from "react";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
 import type { LeastPolynomialDegreeProps } from "../../schemas";
@@ -107,7 +108,7 @@ export function LeastPolynomialDegreeActivity({
                   : undefined
               }
               onChange={(event) => setAnswer(event.target.value)}
-              className="min-w-0 w-full rounded-md border border-border bg-background px-2 py-1 text-foreground"
+              className={practiceInput}
             />
           </div>
 
@@ -115,12 +116,7 @@ export function LeastPolynomialDegreeActivity({
             <p id={`${instanceId}-field-help`}>{props.fieldHelp}</p>
           ) : null}
 
-          <button
-            type="button"
-            onClick={submit}
-            disabled={!canSubmit}
-            className="rounded-md bg-primary px-4 py-2 text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground disabled:opacity-50"
-          >
+          <button type="button" onClick={submit} disabled={!canSubmit} className={practicePrimary}>
             Submit answer
           </button>
         </>

@@ -1,5 +1,6 @@
 "use client";
 
+import { practiceOption, practicePrimary } from "../practice-controls";
 import { useId, useState } from "react";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
 import type { PolynomialEquationEndBehaviorProps } from "../../schemas";
@@ -153,11 +154,12 @@ export function PolynomialEquationEndBehaviorActivity({
                   return (
                     <fieldset key={partId}>
                       <legend>{`${item.id} ${side === "leftEnd" ? "Left" : "Right"} end`}</legend>
-                      <div className="flex gap-4">
+                      <div className="flex flex-wrap gap-3">
                         {(["up", "down"] as const).map((direction) => (
-                          <label key={direction} className="flex items-center gap-2">
+                          <label key={direction} className={practiceOption}>
                             <input
                               type="radio"
+                              className="size-5 shrink-0"
                               name={groupName}
                               value={direction}
                               aria-label={`${item.id} ${side === "leftEnd" ? "Left" : "Right"} end ${direction === "up" ? "Up" : "Down"}`}
@@ -202,12 +204,7 @@ export function PolynomialEquationEndBehaviorActivity({
               <p>{props.fieldHelp}</p>
             </>
           ) : null}
-          <button
-            type="button"
-            onClick={submit}
-            disabled={!canSubmit}
-            className="rounded-md bg-primary px-4 py-2 text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground disabled:opacity-50"
-          >
+          <button type="button" onClick={submit} disabled={!canSubmit} className={practicePrimary}>
             Submit answer
           </button>
         </>

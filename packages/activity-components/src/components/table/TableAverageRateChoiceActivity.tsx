@@ -1,5 +1,6 @@
 "use client";
 
+import { practiceOption, practicePrimary } from "../practice-controls";
 import { useId, useState } from "react";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
 import type { TableAverageRateChoiceProps } from "../../schemas";
@@ -96,9 +97,10 @@ export function TableAverageRateChoiceActivity({
                   ? option.id === props.correctOptionId
                   : option.id === selectedOptionId;
                 return (
-                  <label key={option.id} className="flex items-center gap-2">
+                  <label key={option.id} className={practiceOption}>
                     <input
                       type="radio"
+                      className="size-5 shrink-0"
                       name={`${activityId}-interval-choice`}
                       value={option.id}
                       checked={checked}
@@ -134,12 +136,22 @@ export function TableAverageRateChoiceActivity({
                 ))}
               </ol>
               <p id={`${instanceId}-field-help`}>{props.fieldHelp}</p>
-              <button type="button" onClick={submit} disabled={!selectedOptionId}>
+              <button
+                type="button"
+                className={practicePrimary}
+                onClick={submit}
+                disabled={!selectedOptionId}
+              >
                 Submit answer
               </button>
             </>
           ) : (
-            <button type="button" onClick={submit} disabled={!selectedOptionId}>
+            <button
+              type="button"
+              className={practicePrimary}
+              onClick={submit}
+              disabled={!selectedOptionId}
+            >
               Submit answer
             </button>
           )}

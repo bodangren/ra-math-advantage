@@ -1,5 +1,6 @@
 "use client";
 
+import { practiceOption, practicePrimary } from "../practice-controls";
 import { useId, useState } from "react";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
 import type { QuadraticNegativeRateIntervalChoiceProps } from "../../schemas";
@@ -77,9 +78,10 @@ export function QuadraticNegativeRateIntervalChoiceActivity({
                   ? option.id === props.correctOptionId
                   : option.id === selectedOptionId;
                 return (
-                  <label key={option.id} className="flex items-start gap-2">
+                  <label key={option.id} className={practiceOption}>
                     <input
                       type="radio"
+                      className="size-5 shrink-0"
                       name={`${activityId}-${instanceId}-option`}
                       value={option.id}
                       checked={checked}
@@ -113,12 +115,22 @@ export function QuadraticNegativeRateIntervalChoiceActivity({
                 ))}
               </ol>
               <p id={`${instanceId}-field-help`}>{props.fieldHelp}</p>
-              <button type="button" onClick={submit} disabled={!selectedOptionId}>
+              <button
+                type="button"
+                className={practicePrimary}
+                onClick={submit}
+                disabled={!selectedOptionId}
+              >
                 Submit answer
               </button>
             </>
           ) : (
-            <button type="button" onClick={submit} disabled={!selectedOptionId}>
+            <button
+              type="button"
+              className={practicePrimary}
+              onClick={submit}
+              disabled={!selectedOptionId}
+            >
               Submit answer
             </button>
           )}

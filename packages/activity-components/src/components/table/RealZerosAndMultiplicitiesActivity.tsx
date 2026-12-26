@@ -1,5 +1,6 @@
 "use client";
 
+import { practiceInput, practicePrimary, practiceSecondary } from "../practice-controls";
 import { useId, useState, type ReactNode } from "react";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
 import type { RealZerosAndMultiplicitiesProps } from "../../schemas";
@@ -145,7 +146,7 @@ export function RealZerosAndMultiplicitiesActivity({
                           id={`${instanceId}-${item.id}-${index}-zero`}
                           type="number"
                           step="1"
-                          className="min-w-0 w-full rounded-md border border-border bg-background px-2 py-1 text-foreground"
+                          className={practiceInput}
                           value={pair.zero}
                           onChange={(event) =>
                             setRows((current) => ({
@@ -168,7 +169,7 @@ export function RealZerosAndMultiplicitiesActivity({
                           id={`${instanceId}-${item.id}-${index}-multiplicity`}
                           type="number"
                           step="1"
-                          className="min-w-0 w-full rounded-md border border-border bg-background px-2 py-1 text-foreground"
+                          className={practiceInput}
                           value={pair.multiplicity}
                           onChange={(event) =>
                             setRows((current) => ({
@@ -194,7 +195,7 @@ export function RealZerosAndMultiplicitiesActivity({
                         [item.id]: [...current[item.id], { zero: "", multiplicity: "" }],
                       }))
                     }
-                    className="mt-2 rounded-md border border-border bg-secondary px-3 py-2 text-secondary-foreground hover:bg-secondary/80"
+                    className={`mt-2 ${practiceSecondary}`}
                   >
                     Add third row for {item.functionName}
                   </button>
@@ -207,7 +208,7 @@ export function RealZerosAndMultiplicitiesActivity({
                         [item.id]: current[item.id].slice(0, 2),
                       }))
                     }
-                    className="mt-2 rounded-md border border-border bg-secondary px-3 py-2 text-secondary-foreground hover:bg-secondary/80"
+                    className={`mt-2 ${practiceSecondary}`}
                   >
                     Remove third row for {item.functionName}
                   </button>
@@ -237,22 +238,12 @@ export function RealZerosAndMultiplicitiesActivity({
             ))}
           </ol>
           <p id={`${instanceId}-field-help`}>{props.fieldHelp}</p>
-          <button
-            type="button"
-            onClick={submit}
-            disabled={!canSubmit}
-            className="rounded-md bg-primary px-4 py-2 text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground disabled:opacity-50"
-          >
+          <button type="button" onClick={submit} disabled={!canSubmit} className={practicePrimary}>
             Submit answer
           </button>
         </>
       ) : (
-        <button
-          type="button"
-          onClick={submit}
-          disabled={!canSubmit}
-          className="rounded-md bg-primary px-4 py-2 text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground disabled:opacity-50"
-        >
+        <button type="button" onClick={submit} disabled={!canSubmit} className={practicePrimary}>
           Submit answer
         </button>
       )}

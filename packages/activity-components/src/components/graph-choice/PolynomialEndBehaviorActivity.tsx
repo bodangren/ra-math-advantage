@@ -1,5 +1,6 @@
 "use client";
 
+import { practiceOption, practicePrimary } from "../practice-controls";
 import { useId, useState } from "react";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
 import type { PolynomialEndBehaviorProps } from "../../schemas";
@@ -114,12 +115,13 @@ export function PolynomialEndBehaviorActivity({
         </>
       ) : (
         <>
-          <fieldset>
+          <fieldset className="space-y-2">
             <legend>As x approaches negative infinity, what does f(x) approach?</legend>
-            <label className="flex items-center gap-2" htmlFor={`${instanceId}-left-positive`}>
+            <label className={practiceOption} htmlFor={`${instanceId}-left-positive`}>
               <input
                 id={`${instanceId}-left-positive`}
                 type="radio"
+                className="size-5 shrink-0"
                 name={`${instanceId}-left-end`}
                 value="positive_infinity"
                 checked={leftEnd === "positive_infinity"}
@@ -127,10 +129,11 @@ export function PolynomialEndBehaviorActivity({
               />
               Positive infinity
             </label>
-            <label className="flex items-center gap-2" htmlFor={`${instanceId}-left-negative`}>
+            <label className={practiceOption} htmlFor={`${instanceId}-left-negative`}>
               <input
                 id={`${instanceId}-left-negative`}
                 type="radio"
+                className="size-5 shrink-0"
                 name={`${instanceId}-left-end`}
                 value="negative_infinity"
                 checked={leftEnd === "negative_infinity"}
@@ -139,12 +142,13 @@ export function PolynomialEndBehaviorActivity({
               Negative infinity
             </label>
           </fieldset>
-          <fieldset>
+          <fieldset className="space-y-2">
             <legend>As x approaches positive infinity, what does f(x) approach?</legend>
-            <label className="flex items-center gap-2" htmlFor={`${instanceId}-right-positive`}>
+            <label className={practiceOption} htmlFor={`${instanceId}-right-positive`}>
               <input
                 id={`${instanceId}-right-positive`}
                 type="radio"
+                className="size-5 shrink-0"
                 name={`${instanceId}-right-end`}
                 value="positive_infinity"
                 checked={rightEnd === "positive_infinity"}
@@ -152,10 +156,11 @@ export function PolynomialEndBehaviorActivity({
               />
               Positive infinity
             </label>
-            <label className="flex items-center gap-2" htmlFor={`${instanceId}-right-negative`}>
+            <label className={practiceOption} htmlFor={`${instanceId}-right-negative`}>
               <input
                 id={`${instanceId}-right-negative`}
                 type="radio"
+                className="size-5 shrink-0"
                 name={`${instanceId}-right-end`}
                 value="negative_infinity"
                 checked={rightEnd === "negative_infinity"}
@@ -175,7 +180,7 @@ export function PolynomialEndBehaviorActivity({
               <p>{props.fieldHelp}</p>
             </>
           ) : null}
-          <button type="button" onClick={submit} disabled={!canSubmit}>
+          <button type="button" className={practicePrimary} onClick={submit} disabled={!canSubmit}>
             Submit answer
           </button>
         </>

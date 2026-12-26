@@ -1,5 +1,6 @@
 "use client";
 
+import { practiceInput, practicePrimary } from "../practice-controls";
 import { useId, useState } from "react";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
 import type { PolynomialInequalitySignChartProps } from "../../schemas";
@@ -146,7 +147,7 @@ export function PolynomialInequalitySignChartActivity({
                         ),
                       )
                     }
-                    className="min-w-0 w-full rounded-md border border-border bg-background px-2 py-1 text-foreground"
+                    className={practiceInput}
                   />
                 </label>
               );
@@ -177,7 +178,7 @@ export function PolynomialInequalitySignChartActivity({
                         ),
                       )
                     }
-                    className="min-w-0 w-full rounded-md border border-border bg-background px-2 py-1 text-foreground"
+                    className={practiceInput}
                   >
                     <option value="">Select a sign</option>
                     <option value="+">+</option>
@@ -197,17 +198,12 @@ export function PolynomialInequalitySignChartActivity({
                   props.presentationMode === "guided_practice" ? solutionHelpId : undefined
                 }
                 onChange={(event) => setSolution(event.target.value)}
-                className="min-w-0 w-full rounded-md border border-border bg-background px-2 py-1 text-foreground"
+                className={practiceInput}
               />
             </label>
           </div>
 
-          <button
-            type="button"
-            onClick={submit}
-            disabled={!canSubmit}
-            className="rounded-md bg-primary px-4 py-2 text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground disabled:opacity-50"
-          >
+          <button type="button" onClick={submit} disabled={!canSubmit} className={practicePrimary}>
             Submit answer
           </button>
         </>

@@ -1,5 +1,6 @@
 "use client";
 
+import { practiceInput, practicePrimary } from "../practice-controls";
 import { useId, useState } from "react";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
 import type { PolynomialDegreeLeadingCoefficientProps } from "../../schemas";
@@ -169,6 +170,7 @@ export function PolynomialDegreeLeadingCoefficientActivity({
               <div className="grid gap-2 sm:grid-cols-2">
                 <label htmlFor={`${instanceId}-${item.id}-degree`}>{item.id} degree</label>
                 <input
+                  className={practiceInput}
                   id={`${instanceId}-${item.id}-degree`}
                   type="text"
                   inputMode="decimal"
@@ -184,6 +186,7 @@ export function PolynomialDegreeLeadingCoefficientActivity({
                   {item.id} leading coefficient
                 </label>
                 <input
+                  className={practiceInput}
                   id={`${instanceId}-${item.id}-leading-coefficient`}
                   type="text"
                   inputMode="decimal"
@@ -220,12 +223,12 @@ export function PolynomialDegreeLeadingCoefficientActivity({
             ))}
           </ol>
           <p id={`${instanceId}-field-help`}>{props.fieldHelp}</p>
-          <button type="button" onClick={submit} disabled={!canSubmit}>
+          <button type="button" className={practicePrimary} onClick={submit} disabled={!canSubmit}>
             Submit answer
           </button>
         </>
       ) : (
-        <button type="button" onClick={submit} disabled={!canSubmit}>
+        <button type="button" className={practicePrimary} onClick={submit} disabled={!canSubmit}>
           Submit answer
         </button>
       )}

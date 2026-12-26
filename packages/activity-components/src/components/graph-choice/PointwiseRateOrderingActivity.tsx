@@ -1,5 +1,6 @@
 "use client";
 
+import { practiceInput, practicePrimary } from "../practice-controls";
 import { useId, useState } from "react";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
 import type { PointwiseRateOrderingProps } from "../../schemas";
@@ -238,6 +239,7 @@ export function PointwiseRateOrderingActivity({
                 <label key={label}>
                   {label}
                   <select
+                    className={practiceInput}
                     aria-label={label}
                     value={orderedPointIds[index]}
                     onChange={(event) => {
@@ -275,7 +277,7 @@ export function PointwiseRateOrderingActivity({
               <p id={`${instanceId}-field-help`}>{props.fieldHelp}</p>
             </>
           ) : null}
-          <button type="button" onClick={submit} disabled={!canSubmit}>
+          <button type="button" className={practicePrimary} onClick={submit} disabled={!canSubmit}>
             Submit answer
           </button>
         </>

@@ -223,6 +223,14 @@ describe("PhysicalContextGraphChoiceActivity", () => {
       }
 
       const submit = screen.getByRole("button", { name: /submit/i });
+      expect(Array.from(submit.classList)).toEqual(
+        expect.arrayContaining(["min-h-11", "bg-primary", "text-primary-foreground"]),
+      );
+      for (const radio of screen.getAllByRole("radio")) {
+        expect(Array.from(radio.closest("label")!.classList)).toEqual(
+          expect.arrayContaining(["min-h-11", "border", "has-checked:border-current"]),
+        );
+      }
       expect((submit as HTMLButtonElement).disabled).toBe(true);
       await user.click(screen.getByRole("radio", { name: /C/ }));
       expect((submit as HTMLButtonElement).disabled).toBe(false);
