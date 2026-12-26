@@ -76,6 +76,12 @@ const requiredInputs: Record<string, string[]> = {
   "893.unitFactor": ["linear", "factor"],
   "896.half": ["base"],
   "896.double": ["base"],
+  // The ratio of consecutive changes gives b squared without the offset.
+  "897.initial": ["offset", "factor"],
+  "897.output": ["offset", "factor", "initial"],
+  "897.time": ["offset", "factor", "initial"],
+  "898.pattern": ["linear"],
+  "898.fit": ["linear", "exponential"],
   "905.solution": ["boundary", "product"],
   "907.initial": ["rate"],
   "907.output": ["rate", "initial"],
@@ -113,6 +119,8 @@ const requiredInputs: Record<string, string[]> = {
   "936.change": ["start", "end"],
   "936.velocity": ["change"],
   "936.distance": ["start"],
+  "963.first": ["square"],
+  "963.middle": ["base"],
   "964.factor": ["square", "offset", "distance"],
   "965.x": ["length"],
   "965.y": ["length"],
@@ -238,6 +246,42 @@ export function firstStepAdvice(row: number, missed: string[], attempt = 1): str
       advice.push(
         "Check the common ratio before finding the geometric starting value. Divide by the growth factor since day zero.",
       );
+    return advice.join(" ");
+  }
+  if (row === 897) {
+    const advice = [];
+    if (has("initial") && (has("offset") || has("factor"))) {
+      advice.push(
+        "Subtract the offset c from the reading at hour 1. Divide by the hourly factor b to check the initial amount a.",
+      );
+    } else if (has("output") || has("time")) {
+      if (has("offset")) advice.push("Check the offset c.");
+      if (has("factor")) advice.push("Check the hourly factor b.");
+      if (has("initial")) advice.push("Check the initial amount a.");
+    }
+    if (advice.length && has("output")) advice.push("Use c + a·b^t to find the reading.");
+    if (advice.length && has("time"))
+      advice.push("Subtract c from the reading. Divide by a. Solve for the time t.");
+    return advice.join(" ");
+  }
+  if (row === 898) {
+    const advice = [];
+    if (has("linear") && (has("pattern") || has("fit")))
+      advice.push("At week 3, subtract the linear prediction from the measurement.");
+    if (has("exponential") && has("fit"))
+      advice.push("At week 3, subtract the exponential prediction from the measurement.");
+    if (has("linear") && has("pattern"))
+      advice.push("Check the signs of all four linear residuals.");
+    if (advice.length && has("fit"))
+      advice.push("Compare the largest absolute error for each model.");
+    return advice.join(" ");
+  }
+  if (row === 963) {
+    const advice = [];
+    if (has("square") && has("first"))
+      advice.push("Check the quadratic coefficient q first. Subtract c and q from Q(1) to find r.");
+    if (has("base") && has("middle"))
+      advice.push("Check the weekly factor b first. Multiply c by b to find E(1).");
     return advice.join(" ");
   }
   if (row === 907) {
