@@ -92366,6 +92366,9 @@
       "913.cosine": ["reference"],
       "913.tangent": ["reference", "sine", "cosine"],
       "917.residual": ["predict"],
+      "918.left": ["shift", "period"],
+      "918.right": ["shift", "period"],
+      "918.bend": ["direction"],
       "920.composite": ["leg"],
       "923.double": ["missing"],
       "923.difference": ["missing"],
@@ -93711,11 +93714,17 @@
           "i5-phase": ["h", "the horizontal shift"],
         },
         879: { rationalAlgebraicZero: ["zero", "the zero in the original domain"] },
+        918: {
+          period: ["period", "the tangent period"],
+          "left-pole": ["left", "the distance to the left asymptote"],
+          "right-pole": ["right", "the distance to the right asymptote"],
+        },
         920: { "independent-14-value": ["composite", "the outer ratio after the inverse angle"] },
       };
       let count = 0;
       for (const { id, last, article } of ap) {
-        const tangent = ["911", "942", "919"].includes(id);
+        const scaled = id === "918";
+        const tangent = scaled || ["911", "942", "919"].includes(id);
         if (!tangent && !shared.has(Number(id))) continue;
         // Match one tangent step. Topic 3.2 asks for the horizontal ray on even attempts only.
         const ratio = [id === "911" ? "tangent" : "slope", "the signed ratio y/x"];
@@ -93734,6 +93743,7 @@
         for (const attempt of im3) {
           const { task, ordinal, score, max, at, time, target, checks } = attempt;
           if (time >= last.time || (!tangent && target !== Number(id))) continue;
+          if (scaled && task !== "9.5-1" && task !== "9.5-2") continue;
           const fields = checks?.split(",") ?? [];
           // In 9.3-2 the angle is given. Check both coordinates before the ratio.
           if (
@@ -93747,14 +93757,31 @@
           const links = [];
           for (const field of fields) {
             const pair =
-              tangent && field === "tangent" ? tangentSteps[task] : operations[id]?.[field];
+              tangent && !scaled && field === "tangent"
+                ? tangentSteps[task]
+                : operations[id]?.[field];
             if (!pair || !last.missed.includes(pair[0]) || !canCompareApPart(id, pair[0], last))
+              continue;
+            // A wrong period can account for both asymptotes in IM3.
+            if (
+              scaled &&
+              field !== "period" &&
+              (fields.length !== Number(max) - Number(score) || fields.includes("period"))
+            )
               continue;
             if (task === "6.1-5" && (pair[0] === "near" || pair[0] === "far")) {
               const direction = field.split("-")[0] + "-direction";
               if (fields.length !== Number(max) - Number(score) || fields.includes(direction))
                 continue;
             }
+            // The student can carry an incorrect target into a correct change of base.
+            if (
+              field === "independent-28-common-logs" &&
+              (fields.length !== Number(max) - Number(score) ||
+                fields.includes("independent-28-population-target") ||
+                fields.includes("independent-28-isolate"))
+            )
+              continue;
             if (id === "767" && field !== "first-term") {
               const inputs = divisionSteps.slice(0, divisionSteps.indexOf(field));
               if (
@@ -93801,7 +93828,11 @@
               (tangent ? "a tangent step" : "this skill") +
               "</h5><ul>" +
               items.join("") +
-              "</ul><p>The exercises can test different steps. Check the missed AP step on a new problem. Give no automatic credit.</p></section>",
+              "</ul><p>" +
+              (scaled
+                ? "IM3 uses degrees. AP uses radians and a shifted center. "
+                : "The exercises can test different steps. ") +
+              "Check the missed AP step on a new problem. Give no automatic credit.</p></section>",
           );
       }
       status.textContent = count

@@ -7654,6 +7654,24 @@ test("compare keyed IM3 work with current AP misses only for the same curriculum
     assert.equal(await matches.locator("li").count(), 1);
     assert.equal(await matches.locator("a").count(), 0, "Check the earlier input first");
   }
+  const quotient = "independent-28-common-logs";
+  const model = im3("6.3-6", "02", 1, quotient);
+  await review("transfer", [ap("805", "08", 1, "calculator")]);
+  const calculator = page.locator('[data-practice-row="805"]');
+  for (const input of ["population-target", "isolate", "unknown", "calendar-year"]) {
+    const row = many(model, ["independent-28-" + input, quotient]);
+    await review("im3", [row.replace("independent-28-unknown,", "")]);
+    await confirm.check();
+    assert.match(await matches.innerText(), /IM3 6\.3-6.*7\/9/);
+    assert.match(await calculator.innerText(), /Attempt 1 · 4\/5/);
+    assert.equal(await calculator.locator("[data-step-check]").getAttribute("href"), "#entry-805");
+    assert.equal(await calculator.locator('a[href="#return-805"]').count(), 1);
+    if (input === "calendar-year") {
+      assert.equal(await matches.locator("a").getAttribute("href"), "#im3-step-6.3-6." + quotient);
+    } else {
+      assert.equal(await matches.locator("a").count(), 0, input);
+    }
+  }
   await review("im3", [im3("7.4-2", "02", 1, "rationalAlgebraicZero")]);
   for (const [n, canceled, other, part] of [[1, "lower", "upper", 2], [2, "upper", "lower", 3]]) {
     const before = n === 1 ? [] : [ap("879", "07", 1, "zero")];
@@ -7763,7 +7781,7 @@ test("compare keyed IM3 work with current AP misses only for the same curriculum
   assert.equal(await matches.count(), 0);
 });
 
-test("compare AP 919, 911 and 942 only with named earlier IM3 tangent errors", async (t) => {
+test("compare AP 919, 911, 942 and 918 only with named earlier IM3 tangent errors", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 390, height: 820 } });
@@ -7778,7 +7796,7 @@ test("compare AP 919, 911 and 942 only with named earlier IM3 tangent errors", a
       max - Number(error !== ""), max, "F-TF.A.2", "component", 0, ...(error ? [error] : [])];
   };
   const ap = (part, n = 1, day = "08", row = 919) => {
-    const max = row === 942 ? 4 : 6;
+    const max = row === 942 ? 4 : row === 918 ? 7 : 6;
     return ["APPC", "transfer.v1", "2026-12-" + day + "T12:00:00.000Z", row, n,
       max - (part ? part.split(",").length : 0), max, part || "-"];
   };
@@ -7797,6 +7815,40 @@ test("compare AP 919, 911 and 942 only with named earlier IM3 tangent errors", a
     await confirm.check();
   };
   const matches = page.locator("[data-im3-context]");
+  // IM3 uses degrees and no phase shift. AP asks for coefficients of π on a shifted branch.
+  const scaled = (task, missed, n = 1, day = "02") =>
+    im3(task, missed, n, day).with(6, "F-IF.C.7e").with(4, 8 - (missed ? missed.split(",").length : 0));
+  const transformed = (parts, n = 1, day = "08") => ap(parts, n, day, 918);
+  for (const task of ["9.5-1", "9.5-2"]) {
+    for (const [field, part] of [["period", "period"], ["left-pole", "left"], ["right-pole", "right"]]) {
+      await compare([scaled(task, field)], [transformed(part)]);
+      assert.equal(await matches.locator("a").getAttribute("href"), "#im3-step-" + task + "." + field);
+      assert.match(await matches.innerText(), /degrees.*radians.*no automatic credit/is);
+    }
+    await compare([scaled(task, "period,left-pole,right-pole")], [transformed("period,left,right")]);
+    assert.equal(await matches.locator("a").count(), 1);
+    assert.equal(await matches.locator("a").getAttribute("href"), "#im3-step-" + task + ".period");
+    for (const [earlier, later] of [
+      [[scaled(task, "period,left-pole")], [transformed("left")]],
+      [[scaled(task, "left-pole").with(4, 6)], [transformed("left")]],
+      [[scaled(task, "right-pole")], [transformed("left")]],
+      [[scaled(task, "right-pole")], [transformed("shift,right")]],
+      [[scaled(task, "left-pole")], [transformed("period,left")]],
+      [[scaled(task, "period")], [transformed("direction")]],
+      [[scaled(task, "period"), scaled(task, "", 2, "06")], [transformed("period")]],
+      [[scaled(task, "period")], [transformed("period"), transformed("", 2, "10")]],
+      [[scaled(task, "period", 1, "08")], [transformed("period")]],
+      [[scaled(task, "left-pole")], [ap("left")]],
+    ]) {
+      await compare(earlier, later);
+      assert.equal(await matches.count(), 0);
+    }
+  }
+  await compare([scaled("9.5-1", "left-pole,midline"), scaled("9.5-2", "right-pole")],
+    [transformed("left,right,direction")]);
+  assert.deepEqual(await matches.locator("a").evaluateAll((links) => links.map((a) => a.hash).sort()),
+    ["#im3-step-9.5-1.left-pole", "#im3-step-9.5-2.right-pole"]);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   const slope = im3("9.2-3");
   const axis = im3("9.2-4");
   const circle = im3("9.3-2");
