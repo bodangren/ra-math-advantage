@@ -1,11 +1,13 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
-import { describe, expect, it, vi, beforeAll, afterAll } from "vitest";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { describe, expect, it, vi, beforeAll, afterAll, afterEach } from "vitest";
 import {
   TeacherDashboardContent,
   formatLastActive,
 } from "../../../components/teacher/TeacherDashboardContent";
 import type { StudentDashboardRow } from "../../../lib/teacher/intervention";
 
+const refresh = vi.hoisted(() => vi.fn());
+vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh }) }));
 const sampleStudents: StudentDashboardRow[] = [
   {
     id: "student-1",
@@ -129,5 +131,57 @@ describe("formatLastActive", () => {
     expect(formatLastActive("2025-11-14T09:15:00.000Z")).toMatch(/2025/);
     expect(formatLastActive(null)).toBe("No activity recorded");
     expect(formatLastActive("invalid")).toBe("No activity recorded");
+  });
+});
+
+describe("Restoring student access", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.clearAllMocks();
+  });
+  const renderInactive = () =>
+    render(
+      <TeacherDashboardContent
+        teacher={{ username: "teacher", organizationName: "School" }}
+        students={[]}
+        deactivated={[{ id: "a", username: "user_a", displayName: "Alex" }]}
+      />,
+    );
+  it("keeps the last student available to restore and waits for confirmation", async () => {
+    const submit = vi.fn().mockResolvedValue(Response.json({ studentId: "a", deactivated: false }));
+    vi.stubGlobal("fetch", submit);
+    renderInactive();
+    fireEvent.click(screen.getByText(/Deactivated students/));
+    const restore = screen.getByRole("button", { name: "Reactivate Alex" });
+    fireEvent.click(restore);
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(submit).not.toHaveBeenCalled();
+    fireEvent.click(restore);
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Restore access" }));
+    });
+    expect(submit).toHaveBeenCalledWith(
+      "/api/users/update-student",
+      expect.objectContaining({
+        method: "POST",
+        body: JSON.stringify({ studentId: "a", deactivate: false }),
+      }),
+    );
+    expect(refresh).toHaveBeenCalledOnce();
+  });
+  it("keeps the record available after a failed restore", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(Response.json({ error: "unavailable" }, { status: 404 })),
+    );
+    renderInactive();
+    fireEvent.click(screen.getByText(/Deactivated students/));
+    fireEvent.click(screen.getByRole("button", { name: "Reactivate Alex" }));
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Restore access" }));
+    });
+    expect(screen.getByRole("alert")).toHaveTextContent("Could not restore access");
+    expect(refresh).not.toHaveBeenCalled();
+    expect(screen.getByRole("button", { name: "Restore access" })).toBeEnabled();
   });
 });

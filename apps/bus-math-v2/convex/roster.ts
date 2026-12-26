@@ -1,7 +1,7 @@
 import type { Doc, Id } from "./_generated/dataModel";
 import type { MutationCtx, QueryCtx } from "./_generated/server";
 
-export async function activeProfile(ctx: QueryCtx, id: Id<"profiles">) {
+async function accountState(ctx: QueryCtx, id: Id<"profiles">) {
   const [profile, credential] = await Promise.all([
     ctx.db.get(id),
     ctx.db
@@ -11,14 +11,22 @@ export async function activeProfile(ctx: QueryCtx, id: Id<"profiles">) {
   ]);
   if (
     !profile ||
-    profile.metadata?.isDeactivated ||
-    profile.metadata?.accountStatus === "deactivated" ||
-    credential?.isActive !== true ||
+    !credential ||
     credential.role !== profile.role ||
     credential.organizationId !== profile.organizationId
   )
     return null;
-  return profile;
+  const deactivated = Boolean(
+    profile.metadata?.isDeactivated || profile.metadata?.accountStatus === "deactivated",
+  );
+  // A disabled sign-in alone does not establish that a teacher can restore it.
+  if (credential.isActive !== !deactivated) return null;
+  return { profile, deactivated };
+}
+
+export async function activeProfile(ctx: QueryCtx, id: Id<"profiles">) {
+  const account = await accountState(ctx, id);
+  return account && !account.deactivated ? account.profile : null;
 }
 
 export async function getAuthorizedTeacher(ctx: QueryCtx, id: Id<"profiles">) {
@@ -34,9 +42,9 @@ export async function assignedStudent(
   options: { reactivate?: boolean; asOf?: number } = {},
 ) {
   if (teacher.role !== "teacher") return null;
-  const student = options.reactivate
-    ? await ctx.db.get(studentId)
-    : await activeProfile(ctx, studentId);
+  const account = await accountState(ctx, studentId);
+  if (!account || account.deactivated !== Boolean(options.reactivate)) return null;
+  const student = account.profile;
   if (student?.role !== "student" || student.organizationId !== teacher.organizationId) return null;
   const enrollments = ctx.db
     .query("class_enrollments")
@@ -64,7 +72,16 @@ export async function listAssignedStudents(
   teacher: Doc<"profiles">,
   course?: Doc<"classes">,
 ) {
-  if (teacher.role !== "teacher") return [];
+  return (await classRoster(ctx, teacher, course)).students;
+}
+
+export async function classRoster(
+  ctx: QueryCtx,
+  teacher: Doc<"profiles">,
+  course?: Doc<"classes">,
+) {
+  const deactivated: { id: Id<"profiles">; username: string; displayName: string | null }[] = [];
+  if (teacher.role !== "teacher") return { students: [], deactivated };
   const classes = course
     ? [course]
     : ctx.db.query("classes").withIndex("by_teacher", (q) => q.eq("teacherId", teacher._id));
@@ -97,17 +114,34 @@ export async function listAssignedStudents(
       }
     }
   }
-  const students = await Promise.all(
+  const rows = await Promise.all(
     [...first].map(async ([studentId, membership]) => {
-      const student = await activeProfile(ctx, studentId);
-      return student?.role === "student" && student.organizationId === teacher.organizationId
-        ? { ...student, ...membership }
-        : null;
+      const account = await accountState(ctx, studentId);
+      if (
+        !account ||
+        account.profile.role !== "student" ||
+        account.profile.organizationId !== teacher.organizationId
+      )
+        return null;
+      const student = account.profile;
+      if (account.deactivated) {
+        deactivated.push({
+          id: student._id,
+          username: student.username,
+          displayName: student.displayName ?? null,
+        });
+        return null;
+      }
+      return { ...student, ...membership };
     }),
   );
-  return students
-    .filter((student) => student !== null)
+  const students = rows
+    .filter((row) => row !== null)
     .sort((a, b) => (a.displayName ?? a.username).localeCompare(b.displayName ?? b.username));
+  deactivated.sort((a, b) =>
+    (a.displayName ?? a.username).localeCompare(b.displayName ?? b.username),
+  );
+  return { students, deactivated };
 }
 
 export async function profileByUsername(ctx: MutationCtx, username: string) {

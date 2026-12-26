@@ -441,6 +441,66 @@ test("public navigation works and teacher workbooks stay private", async ({ page
   await expect(page.getByRole("heading", { name: "Login", exact: true })).toBeVisible();
 });
 
+// Run after the local workbook rehearsal. Use only its synthetic review accounts.
+if (process.env.BM2_E2E_RESTORE === "1") {
+  test("teacher can cancel deactivation and restore the student with prior work", async ({
+    page,
+  }) => {
+    expect(process.env.BM2_E2E_BASE_URL).toBe("https://127.0.0.1:35265");
+    expect(process.env.NEXT_PUBLIC_CONVEX_URL).toBe("http://127.0.0.1:35260");
+    await login(
+      page,
+      process.env.BM2_E2E_TEACHER ?? "demo_teacher",
+      process.env.BM2_E2E_TEACHER_PASSWORD ?? "demo123",
+    );
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/teacher");
+    const roster = page.getByRole("list", { name: "Students" });
+    const student = roster.getByRole("link", { name: /^Business Math Review [0-9]+$/ }).first();
+    await expect(student).toBeVisible();
+    const name = await student.innerText();
+    const target = await student.getAttribute("href");
+    const record = roster.getByRole("listitem").filter({ hasText: name });
+    const progress = await record.getByText(/^[0-9]+ of [0-9]+ phases$/).innerText();
+    expect(Number.parseInt(progress, 10)).toBeGreaterThan(0);
+    const updates: string[] = [];
+    page.on("request", (r) => {
+      if (r.url().endsWith("/api/users/update-student")) updates.push(r.method());
+    });
+    await page.goto("/teacher/gradebook");
+    const row = page.getByRole("row").filter({ hasText: name });
+    const actions = row.getByRole("button", { name: "Actions for " + name, exact: true });
+    const dialog = page.getByRole("dialog", { name: "Deactivate " + name + "?" });
+    const confirm = async () => {
+      await actions.press("Enter");
+      await page.getByRole("menuitem", { name: "Deactivate Student" }).press("Enter");
+      await expect(dialog.getByRole("button", { name: "Cancel" })).toBeFocused();
+    };
+    await confirm();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toHaveCount(0);
+    await expect(actions).toBeFocused();
+    await confirm();
+    await dialog.getByRole("button", { name: "Cancel" }).press("Enter");
+    await expect(dialog).toHaveCount(0);
+    expect(updates).toHaveLength(0);
+    await confirm();
+    await dialog.getByRole("button", { name: "Deactivate Student", exact: true }).press("Enter");
+    await expect(row).toHaveCount(0);
+    await page.goto("/teacher");
+    await expect(record).toHaveCount(0);
+    await page.locator("summary").filter({ hasText: "Deactivated students" }).press("Enter");
+    await page.getByRole("button", { name: "Reactivate " + name, exact: true }).press("Enter");
+    await page.getByRole("button", { name: "Restore access", exact: true }).press("Enter");
+    await expect(record.getByRole("link", { name, exact: true })).toHaveAttribute("href", target!);
+    await expect(record.getByText(progress, { exact: true })).toBeVisible();
+    expect(updates).toEqual(["POST", "POST"]);
+    await page.goto("/teacher/gradebook");
+    await expect(row.getByRole("link", { name, exact: true })).toHaveAttribute("href", target!);
+    await expect(row).toContainText("9/10");
+  });
+}
+
 test("student submits a workbook and the assigned teacher sets the final grade", async ({
   page,
   browser,

@@ -20,6 +20,7 @@ export default async function TeacherDashboardPage() {
     <TeacherDashboardContent
       teacher={{ username: data.teacher.username, organizationName: data.teacher.organizationName }}
       students={students}
+      deactivated={data.deactivated}
     />
   );
 }

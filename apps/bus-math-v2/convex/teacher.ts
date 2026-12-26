@@ -1,6 +1,7 @@
 import { internalQuery, type QueryCtx } from "./_generated/server";
 import {
   activeProfile,
+  classRoster,
   getAuthorizedTeacher,
   assignedStudent,
   listAssignedStudents,
@@ -211,7 +212,7 @@ export const getTeacherDashboardData = internalQuery({
     if (!teacher || (teacher.role !== "teacher" && teacher.role !== "admin")) return null;
 
     const organizationName = await getOrganizationName(ctx, teacher.organizationId);
-    const roster = await listAssignedStudents(ctx, teacher);
+    const { students: roster, deactivated } = await classRoster(ctx, teacher);
     const { students, groups } = args.includeWorkbooks
       ? rosterGroup(roster, args.studentIds)
       : { students: roster, groups: [] };
@@ -261,6 +262,7 @@ export const getTeacherDashboardData = internalQuery({
         organizationId: teacher.organizationId,
       },
       students: rows,
+      deactivated: args.includeWorkbooks && !args.studentIds ? deactivated : [],
       groups,
     };
   },

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -20,12 +21,45 @@ import { TeacherBulkImportDialog } from "./TeacherBulkImportDialog";
 interface TeacherDashboardContentProps {
   teacher: { username: string; organizationName: string };
   students: StudentDashboardRow[];
+  deactivated?: Pick<StudentDashboardRow, "id" | "username" | "displayName">[];
 }
 
 const filters: InterventionFilter[] = ["all", "inactive", "no_activity", "recent", "completed"];
 export const formatLastActive = formatTeacherLastActive;
 
-export function TeacherDashboardContent({ teacher, students }: TeacherDashboardContentProps) {
+export function TeacherDashboardContent({
+  teacher,
+  students,
+  deactivated = [],
+}: TeacherDashboardContentProps) {
+  const router = useRouter();
+  const [selected, setSelected] = useState<string | null>(null);
+  const [restoring, setRestoring] = useState(false);
+  const [restoreError, setRestoreError] = useState(false);
+  const [notice, setNotice] = useState("");
+
+  async function restore(studentId: string, name: string) {
+    if (restoring) return;
+    setRestoreError(false);
+    setRestoring(true);
+    try {
+      const response = await fetch("/api/users/update-student", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ studentId, deactivate: false }),
+      });
+      if (!response.ok) throw new Error();
+      const result = await response.json();
+      if (result.studentId !== studentId || result.deactivated !== false) throw new Error();
+      setSelected(null);
+      setNotice("Restored access for " + name + ".");
+      router.refresh();
+    } catch {
+      setRestoreError(true);
+    } finally {
+      setRestoring(false);
+    }
+  }
   const [filter, setFilter] = useState<InterventionFilter>("all");
   const [search, setSearch] = useState("");
   const [classId, setClassId] = useState("");
@@ -66,9 +100,71 @@ export function TeacherDashboardContent({ teacher, students }: TeacherDashboardC
           </Button>
         )}
       </header>
+      {notice && <p role="status">{notice}</p>}
+      {deactivated.length > 0 && (
+        <details className="rounded-lg border bg-card">
+          <summary className="cursor-pointer px-4 py-3 font-medium">
+            Deactivated students ({deactivated.length})
+          </summary>
+          <ul className="divide-y">
+            {deactivated.map((student) => {
+              const name = student.displayName || student.username;
+              return (
+                <li
+                  key={student.id}
+                  className="flex flex-wrap items-center justify-between gap-3 p-4"
+                >
+                  <p className="min-w-0 [overflow-wrap:anywhere]">
+                    {name}{" "}
+                    {student.displayName && (
+                      <span className="text-muted-foreground">@{student.username}</span>
+                    )}
+                  </p>
+                  <Button
+                    variant="outline"
+                    className="min-h-11"
+                    aria-label={"Reactivate " + name}
+                    aria-expanded={selected === student.id}
+                    disabled={restoring}
+                    onClick={() => {
+                      setSelected(student.id);
+                      setRestoreError(false);
+                      setNotice("");
+                    }}
+                  >
+                    Reactivate
+                  </Button>
+                  {selected === student.id && (
+                    <div className="w-full space-y-2 [overflow-wrap:anywhere]">
+                      <p>Restore access for {name}? This student can sign in again.</p>
+                      {restoreError && (
+                        <p role="alert">
+                          Could not restore access. Check the class roster and try again.
+                        </p>
+                      )}
+                      <div className="flex flex-wrap gap-2">
+                        <Button
+                          variant="outline"
+                          disabled={restoring}
+                          onClick={() => setSelected(null)}
+                        >
+                          Cancel
+                        </Button>
+                        <Button disabled={restoring} onClick={() => void restore(student.id, name)}>
+                          {restoring ? "Restoring…" : "Restore access"}
+                        </Button>
+                      </div>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </details>
+      )}
       {!students.length ? (
         <section className="space-y-4 rounded-lg border bg-card p-5">
-          <p>You have no students yet.</p>
+          <p>{deactivated.length ? "You have no active students." : "You have no students yet."}</p>
           <div className="flex flex-wrap gap-3">{accountActions}</div>
         </section>
       ) : (

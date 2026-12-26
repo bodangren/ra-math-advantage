@@ -50,6 +50,7 @@ describe("TeacherDashboardPage", () => {
             organizationId: "org_1",
           },
           students: [],
+          deactivated: [{ id: "paused", username: "paused", displayName: null }],
           groups: [],
         });
       }
@@ -72,7 +73,9 @@ describe("TeacherDashboardPage", () => {
   it("loads teacher dashboard using profile id from session claims", async () => {
     const jsx = await TeacherDashboardPage();
 
-    expect(jsx).toBeDefined();
+    expect(jsx.props.deactivated).toEqual([
+      { id: "paused", username: "paused", displayName: null },
+    ]);
     expect(mockFetchInternalQuery).toHaveBeenCalledTimes(1);
     expect(mockFetchInternalQuery).toHaveBeenCalledWith(
       "internal.teacher.getTeacherDashboardData",

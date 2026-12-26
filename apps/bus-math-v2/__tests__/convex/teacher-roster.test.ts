@@ -553,6 +553,44 @@ describe("Business Math teacher access", () => {
     expect(await detail()).toBeNull();
   });
 
+  it("shows only deliberately deactivated students still assigned to this teacher and preserves their prior progress", async () => {
+    const { ctx, tables } = classroom();
+    const overview = async (userId: string) =>
+      (await teacher.getTeacherDashboardData._handler(ctx, { userId, includeWorkbooks: true })) as {
+        deactivated: unknown[];
+        students: unknown[];
+      };
+    const update = async (
+      teacherProfileId: string,
+      studentProfileId: string,
+      deactivate: boolean,
+    ) =>
+      accounts.updateStudentAccount._handler(ctx, {
+        teacherProfileId,
+        studentProfileId,
+        deactivate,
+      });
+    expect((await overview("first")).deactivated).toEqual([]);
+    expect(await update("first", "inactive", false)).toMatchObject({ ok: false });
+    expect(await update("first", "learner", true)).toMatchObject({ ok: true });
+    const removed = await overview("first");
+    expect(removed.students).toEqual([]);
+    expect(removed.deactivated).toEqual([
+      { id: "learner", username: "learner", displayName: "learner" },
+    ]);
+    expect((await overview("next")).deactivated).toEqual([]);
+    expect(await update("next", "learner", false)).toMatchObject({ ok: false });
+    tables.class_enrollments[0].status = "withdrawn";
+    expect((await overview("first")).deactivated).toEqual([]);
+    expect(await update("first", "learner", false)).toMatchObject({ ok: false });
+    tables.class_enrollments[0].status = "active";
+    expect(await update("first", "learner", false)).toMatchObject({ ok: true });
+    expect(await overview("first")).toMatchObject({
+      students: [{ id: "learner", completedPhases: 1 }],
+      deactivated: [],
+    });
+  });
+
   it("limits account changes and reactivation to the assigned teacher", async () => {
     const { ctx, dashboard, tables } = classroom();
     const args = { teacherProfileId: "next", studentProfileId: "learner" };

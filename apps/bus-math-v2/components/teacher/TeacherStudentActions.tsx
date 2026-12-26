@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useId, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2, MoreHorizontal, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -85,12 +85,12 @@ function DialogShell({
 
 /**
  * Renders a dropdown menu with student management actions (reset password,
- * edit details) and their associated dialog workflows.
+ * edit details and deactivate) and their associated dialog workflows.
  *
  * @param props - Component props.
- * @param props.studentId - The student's unique ID.
- * @param props.username - The student's username.
- * @param props.displayName - The student's display name.
+ * @param props.studentId - The student’s unique ID.
+ * @param props.username - The student’s username.
+ * @param props.displayName - The student’s display name.
  * @param props.onStudentUpdated - Callback when a student is updated.
  * @returns A dropdown menu with action items and dialogs.
  */
@@ -101,6 +101,11 @@ export function TeacherStudentActions({
   onStudentUpdated,
 }: TeacherStudentActionsProps) {
   const router = useRouter();
+  const trigger = useRef<HTMLButtonElement>(null);
+  const confirmation = useRef<HTMLDialogElement>(null);
+  const cancel = useRef<HTMLButtonElement>(null);
+  const confirmationId = useId();
+  const [confirmDeactivation, setConfirmDeactivation] = useState(false);
   const [isResetDialogOpen, setIsResetDialogOpen] = useState(false);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
 
@@ -138,7 +143,14 @@ export function TeacherStudentActions({
     }
   }
 
+  function closeConfirmation() {
+    confirmation.current?.close();
+    setConfirmDeactivation(false);
+    trigger.current?.focus();
+  }
+
   async function performUpdateStudent(update: { displayName?: string; deactivate?: boolean }) {
+    if (editLoading) return;
     setEditLoading(true);
     setEditError(null);
 
@@ -157,6 +169,7 @@ export function TeacherStudentActions({
         throw new Error(payload.error ?? `HTTP ${response.status}`);
       }
 
+      if (update.deactivate) closeConfirmation();
       onStudentUpdated({
         studentId: payload.studentId,
         displayName: payload.displayName,
@@ -176,6 +189,7 @@ export function TeacherStudentActions({
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button
+            ref={trigger}
             type="button"
             variant="outline"
             size="sm"
@@ -185,7 +199,16 @@ export function TeacherStudentActions({
             <MoreHorizontal className="size-4" aria-hidden="true" />
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
+        <DropdownMenuContent
+          align="end"
+          onCloseAutoFocus={(event) => {
+            // Wait until the menu releases focus before opening the modal.
+            if (!confirmation.current) return;
+            event.preventDefault();
+            confirmation.current.showModal();
+            cancel.current?.focus();
+          }}
+        >
           <DropdownMenuItem onClick={performResetPassword}>Reset Password</DropdownMenuItem>
           <DropdownMenuItem
             onClick={() => {
@@ -196,8 +219,64 @@ export function TeacherStudentActions({
           >
             Edit Details
           </DropdownMenuItem>
+          <DropdownMenuItem
+            onSelect={() => {
+              setEditError(null);
+              setConfirmDeactivation(true);
+            }}
+            className="text-destructive"
+          >
+            Deactivate Student
+          </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
+
+      {confirmDeactivation && (
+        <dialog
+          ref={confirmation}
+          aria-labelledby={confirmationId}
+          aria-describedby={confirmationId + "-effect"}
+          onCancel={(event) => {
+            event.preventDefault();
+            if (!editLoading) closeConfirmation();
+          }}
+          className="m-auto w-[calc(100%-2rem)] max-w-md space-y-4 rounded-lg border bg-background p-5 text-left font-normal text-foreground shadow-lg [overflow-wrap:anywhere] backdrop:bg-black/50"
+        >
+          <h2 id={confirmationId} className="text-lg font-semibold">
+            Deactivate {displayName}?
+          </h2>
+          <p id={confirmationId + "-effect"}>
+            The student @{username} cannot sign in after deactivation. The student’s saved work
+            remains available after reactivation.
+          </p>
+          {editError && (
+            <p role="alert" className="text-destructive">
+              {editError}
+            </p>
+          )}
+          <div className="flex flex-wrap justify-end gap-3">
+            <Button
+              ref={cancel}
+              type="button"
+              variant="outline"
+              className="min-h-11"
+              onClick={closeConfirmation}
+              disabled={editLoading}
+            >
+              Cancel
+            </Button>
+            <Button
+              type="button"
+              variant="destructive"
+              className="min-h-11"
+              onClick={() => performUpdateStudent({ deactivate: true })}
+              disabled={editLoading}
+            >
+              {editLoading ? "Deactivating…" : "Deactivate Student"}
+            </Button>
+          </div>
+        </dialog>
+      )}
 
       {isResetDialogOpen && (
         <DialogShell
@@ -265,14 +344,6 @@ export function TeacherStudentActions({
               disabled={editLoading}
             >
               {editLoading ? "Saving..." : "Save Changes"}
-            </Button>
-            <Button
-              type="button"
-              variant="destructive"
-              onClick={() => performUpdateStudent({ deactivate: true })}
-              disabled={editLoading}
-            >
-              Deactivate Student
             </Button>
           </div>
         </DialogShell>
