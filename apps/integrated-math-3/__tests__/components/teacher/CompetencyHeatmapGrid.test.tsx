@@ -237,18 +237,57 @@ describe("CompetencyHeatmapGrid", () => {
   });
 
   describe("Empty state", () => {
+    it("keeps student reports available when the entire roster has no recorded score", () => {
+      const data = createMockHeatmapData();
+      for (const row of data.rows) for (const cell of row.cells) cell.masteryLevel = null;
+      render(
+        <CompetencyHeatmapClient heatmapData={data} filter={{ classId: "group", q: "A B" }} />,
+      );
+      expect(screen.getByText("No scores yet.")).toBeVisible();
+      expect(screen.queryByRole("table")).toBeNull();
+      expect(screen.queryByText(/Recorded scores/)).toBeNull();
+      expect(screen.getByRole("link", { name: "Gradebook" })).toHaveAttribute(
+        "href",
+        "/teacher/gradebook?classId=group&q=A+B",
+      );
+      fireEvent.click(screen.getByText("Student reports"));
+      expect(screen.getByRole("link", { name: /Alice Johnson @alice/ })).toHaveAttribute(
+        "href",
+        "/teacher/students/s1/competency?classId=group&q=A+B",
+      );
+    });
+
+    it("keeps a recorded zero and preserves the filter before a standard anchor", () => {
+      const data = createMockHeatmapData();
+      for (const row of data.rows) for (const cell of row.cells) cell.masteryLevel = null;
+      data.rows[0].cells[1].masteryLevel = 0;
+      render(<CompetencyHeatmapGrid {...data} filter={{ classId: "a", q: "Lee" }} />);
+      expect(screen.queryByText("No scores yet.")).toBeNull();
+      expect(screen.getByRole("link", { name: "Alice Johnson, A-APR.1, 0%" })).toHaveAttribute(
+        "href",
+        "/teacher/students/s1/competency?classId=a&q=Lee#standard-std2",
+      );
+      expect(screen.getByRole("link", { name: /Bob Smith @bob/ })).toHaveAttribute(
+        "href",
+        "/teacher/students/s2/competency?classId=a&q=Lee",
+      );
+    });
     it("shows no data message when rows are empty", () => {
       const data = createMockHeatmapData({ rows: [] });
       render(<CompetencyHeatmapGrid rows={data.rows} standards={data.standards} />);
 
-      expect(screen.getByText(/no competency data available/i)).toBeInTheDocument();
+      expect(screen.getByText("No scores yet.")).toBeVisible();
+      expect(screen.getByRole("link", { name: "Gradebook" })).toHaveAttribute(
+        "href",
+        "/teacher/gradebook",
+      );
     });
 
     it("shows no data message when standards are empty", () => {
       const data = createMockHeatmapData({ standards: [] });
       render(<CompetencyHeatmapGrid rows={data.rows} standards={data.standards} />);
 
-      expect(screen.getByText(/no competency data available/i)).toBeInTheDocument();
+      expect(screen.getByText("No scores yet.")).toBeVisible();
     });
   });
 });

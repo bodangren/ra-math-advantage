@@ -2,13 +2,31 @@ import checks from "@/curriculum/standard-checks.json";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
-import { requireTeacherSessionClaims } from "@/lib/auth/server";
+import { teacherRosterScope } from "@/app/teacher/roster";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import { StudentCompetencyDetailGrid } from "@/components/teacher/StudentCompetencyDetailGrid";
+import {
+  rosterFilter,
+  rosterHref,
+  type RosterFilter,
+} from "@/components/teacher/TeacherRosterFilter";
 
 interface PageProps {
-  searchParams?: Promise<{ cursor?: string | string[] }>;
+  searchParams?: Promise<RosterFilter & { cursor?: string | string[] }>;
   params: Promise<{ studentId: string }>;
+}
+
+async function loadStudent(studentId: string, classId?: string, cursor?: string) {
+  const scope = await teacherRosterScope(classId);
+  const query = internal.teacher.getTeacherStudentCompetencyDetail;
+  const student = { ...scope, studentId };
+  try {
+    return await fetchInternalQuery(query, cursor ? { ...student, cursor } : student);
+  } catch (error) {
+    if (cursor && error instanceof Error && error.message.includes("InvalidCursor"))
+      return fetchInternalQuery(query, student);
+    throw error;
+  }
 }
 
 /**
@@ -19,29 +37,19 @@ interface PageProps {
  */
 export default async function TeacherStudentCompetencyPage({ params, searchParams }: PageProps) {
   const { studentId } = await params;
-  const value = (await searchParams)?.cursor;
+  const search = await searchParams;
+  const filter = rosterFilter(search);
+  const value = search?.cursor;
   const cursor = typeof value === "string" ? value : undefined;
-  const claims = await requireTeacherSessionClaims("/auth/login");
-
-  const query = internal.teacher.getTeacherStudentCompetencyDetail;
-  const student = { userId: claims.sub, studentId };
-  const studentCompetencyDetail = await fetchInternalQuery(
-    query,
-    cursor ? { ...student, cursor } : student,
-  ).catch((error: unknown) => {
-    if (cursor && error instanceof Error && error.message.includes("InvalidCursor")) {
-      return fetchInternalQuery(query, student);
-    }
-    throw error;
-  });
-
-  if (!studentCompetencyDetail) redirect("/teacher/competency");
+  const studentCompetencyDetail = await loadStudent(studentId, filter.classId, cursor);
+  const back = rosterHref("/teacher/competency", filter);
+  if (!studentCompetencyDetail) redirect(back);
 
   return (
     <div className="max-w-6xl mx-auto space-y-8 py-8">
       <header className="space-y-2">
         <Link
-          href="/teacher/competency"
+          href={back}
           className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors"
         >
           <ChevronLeft className="size-4" aria-hidden="true" />
@@ -55,6 +63,8 @@ export default async function TeacherStudentCompetencyPage({ params, searchParam
       <section aria-label="Student competency detail">
         <StudentCompetencyDetailGrid
           detail={studentCompetencyDetail}
+          filter={filter}
+          cursor={cursor}
           core={Object.fromEntries(
             Object.entries(checks).map(([code, item]) => [code, item.title]),
           )}

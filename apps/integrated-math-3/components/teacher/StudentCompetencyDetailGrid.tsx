@@ -1,7 +1,8 @@
 "use client";
 
-import { type ReactNode, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
+import { rosterHref, type RosterFilter } from "./TeacherRosterFilter";
 import { EvidenceRows } from "@math-platform/lesson-renderer/components";
 import { WrittenReview } from "@/components/activities/lesson-1-1/WrittenReview";
 import { OtherReviewSteps } from "./OtherReviewSteps";
@@ -19,130 +20,128 @@ function checkPath(code: string, form = "entry") {
 }
 
 interface StudentCompetencyDetailGridProps {
+  filter?: RosterFilter;
+  cursor?: string;
   core?: Record<string, string>;
   detail: StudentCompetencyDetail & Partial<Awaited<ReturnType<typeof independentHistory>>>;
 }
 
-/**
- * Renders a table of a single student's recorded scores across all standards.
- *
- * @param {StudentCompetencyDetailGridProps} props - Student competency detail configuration.
- * @returns {JSX.Element} A styled competency detail grid.
- */
+function Scores({
+  rows,
+  core,
+  scored,
+}: {
+  rows: StudentCompetencyDetail["competencies"];
+  core: Record<string, string>;
+  scored: boolean;
+}) {
+  return (
+    <table
+      className="w-full text-sm [overflow-wrap:anywhere]"
+      aria-label={scored ? "Student competency detail" : "Standards without scores"}
+    >
+      <thead>
+        <tr>
+          <th scope="col" className="p-2 text-left">
+            Standard
+          </th>
+          {scored && (
+            <th scope="col" className="w-24 p-2">
+              Recorded score
+            </th>
+          )}
+        </tr>
+      </thead>
+      <tbody className="divide-y divide-border">
+        {rows.map((comp) => {
+          const code = comp.standardCode.replace(/^HS(?=[AFGNS]-)/, "");
+          return (
+            <tr
+              key={comp.standardId}
+              id={"standard-" + comp.standardId}
+              tabIndex={-1}
+              className="scroll-mt-24 target:outline-2 target:outline-primary target:-outline-offset-2"
+            >
+              <th scope="row" className="p-2 text-left font-normal">
+                <div className="font-semibold">{comp.standardCode}</div>
+                {comp.category && <p className="text-muted-foreground">{comp.category}</p>}
+                <p>{comp.standardDescription}</p>
+                {comp.unitNumber && <p>Module {comp.unitNumber}</p>}
+                {comp.lessonTitle && <p>{comp.lessonTitle}</p>}
+                {Object.hasOwn(core, code) && (
+                  <a
+                    className="underline"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={"Check standard " + code + " in a new tab"}
+                    href={checkPath(code)}
+                  >
+                    Check standard
+                  </a>
+                )}
+              </th>
+              {scored && (
+                <td
+                  className={`text-center font-medium tabular-nums ${cellBgClass(computeCompetencyColor(comp.masteryLevel))}`}
+                >
+                  {comp.masteryLevel}%
+                </td>
+              )}
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  );
+}
+
 export function StudentCompetencyDetailGrid({
   detail,
   core = {},
+  filter = {},
+  cursor,
 }: StudentCompetencyDetailGridProps) {
   const { displayName, username, competencies } = detail;
-
-  if (
-    !Object.keys(core).length &&
-    !competencies.length &&
-    !detail.history?.length &&
-    !detail.nextCursor
-  ) {
-    return (
-      <div className="rounded-xl border border-border p-8 text-center text-muted-foreground">
-        No competency data found for this student.
-      </div>
-    );
-  }
-
+  const scored = competencies.filter((c) => c.masteryLevel !== null);
+  const remaining = competencies.filter((c) => c.masteryLevel === null);
   return (
-    <div className="space-y-6">
-      <section>
-        <h2 className="text-lg font-semibold text-foreground">
-          {displayName} (@{username})
-        </h2>
-        <p className="text-sm text-muted-foreground">
-          {competencies.length} standard{competencies.length !== 1 ? "s" : ""}
+    <div className="space-y-4">
+      <h2 className="text-lg font-semibold [overflow-wrap:anywhere]">
+        {displayName} (@{username})
+      </h2>
+      {scored.length ? (
+        <>
+          <p className="text-sm">
+            {competencies.length} standard{competencies.length !== 1 ? "s" : ""}
+          </p>
+          <p className="text-sm text-muted-foreground">
+            Check independent work for the full standard before reporting mastery.
+          </p>
+          <Scores rows={scored} core={core} scored />
+        </>
+      ) : (
+        <p>
+          No scores yet.{" "}
+          <Link className="underline" href={rosterHref("/teacher/gradebook", filter)}>
+            Gradebook
+          </Link>
         </p>
-        <p className="text-sm text-muted-foreground">
-          Check independent work for the full standard before reporting mastery. Older scores can
-          include points from several attempts.
-        </p>
-      </section>
-
+      )}
+      {remaining.length > 0 && (
+        <details className="rounded-xl border border-border p-3">
+          <summary className="cursor-pointer font-medium">
+            Standards without scores ({remaining.length})
+          </summary>
+          <Scores rows={remaining} core={core} scored={false} />
+        </details>
+      )}
       <IndependentWork
-        key={JSON.stringify([detail.studentId, detail.nextCursor])}
+        key={JSON.stringify([detail.studentId, filter.classId, cursor, detail.nextCursor])}
         detail={detail}
         core={core}
-      >
-        {competencies.length > 0 && (
-          <div className="rounded-xl border border-border overflow-x-auto">
-            <table className="w-full text-xs" aria-label="Student competency detail">
-              <thead className="bg-muted/50 border-b border-border">
-                <tr>
-                  <th scope="col" className="text-left px-4 py-3 font-medium text-muted-foreground">
-                    Standard
-                  </th>
-                  <th scope="col" className="text-left px-4 py-3 font-medium text-muted-foreground">
-                    Description
-                  </th>
-                  <th
-                    scope="col"
-                    className="text-center px-4 py-3 font-medium text-muted-foreground"
-                  >
-                    Recorded score
-                  </th>
-                  <th scope="col" className="text-left px-4 py-3 font-medium text-muted-foreground">
-                    Unit
-                  </th>
-                  <th scope="col" className="text-left px-4 py-3 font-medium text-muted-foreground">
-                    Primary Lesson
-                  </th>
-                </tr>
-              </thead>
-
-              <tbody className="divide-y divide-border">
-                {competencies.map((comp) => {
-                  const code = comp.standardCode.replace(/^HS(?=[AFGNS]-)/, "");
-                  return (
-                    <tr
-                      key={comp.standardId}
-                      id={`standard-${comp.standardId}`}
-                      tabIndex={-1}
-                      className="scroll-mt-24 target:outline-2 target:outline-primary target:-outline-offset-2 hover:bg-muted/10 transition-colors"
-                    >
-                      <td className="px-4 py-2 font-medium">
-                        <div>{comp.standardCode}</div>
-                        {Object.hasOwn(core, code) && (
-                          <a
-                            className="underline"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={"Check standard " + code + " in a new tab"}
-                            href={checkPath(code)}
-                          >
-                            Check standard
-                          </a>
-                        )}
-                        {comp.category && (
-                          <div className="text-xs text-muted-foreground font-normal">
-                            {comp.category}
-                          </div>
-                        )}
-                      </td>
-                      <td className="px-4 py-2 text-muted-foreground">
-                        {comp.standardDescription}
-                      </td>
-                      <td
-                        className={`text-center px-4 py-2 font-medium tabular-nums ${cellBgClass(computeCompetencyColor(comp.masteryLevel))}`}
-                      >
-                        {comp.masteryLevel !== null ? `${comp.masteryLevel}%` : "—"}
-                      </td>
-                      <td className="px-4 py-2">
-                        {comp.unitNumber ? `Module ${comp.unitNumber}` : "—"}
-                      </td>
-                      <td className="px-4 py-2">{comp.lessonTitle || "—"}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </IndependentWork>
+        filter={filter}
+        cursor={cursor}
+      />
     </div>
   );
 }
@@ -167,12 +166,13 @@ function strand(code: string) {
 function IndependentWork({
   detail,
   core = {},
-  children,
-}: StudentCompetencyDetailGridProps & { children: ReactNode }) {
+  filter = {},
+  cursor,
+}: StudentCompetencyDetailGridProps) {
   const { history = [], nextCursor, studentId } = detail;
   const [selected, setSelected] = useState("");
   const [standard, setStandard] = useState("");
-  if (!detail.history && !Object.keys(core).length) return children;
+  if (!history.length && !Object.keys(core).length && !cursor && !nextCursor) return null;
 
   const codes = [
     ...new Set([
@@ -233,20 +233,25 @@ function IndependentWork({
       <h3 id="independent-work" className="text-lg font-semibold">
         Independent practice by strand
       </h3>
-      <p className="text-sm text-muted-foreground">
-        This page shows linked Independent tasks from up to 40 submissions, newest first. Dates use
-        Coordinated Universal Time (UTC). The (+) mark identifies additional mathematics. Older
-        records may lack information about help. Check written explanations separately.
-      </p>
-      <p className="text-sm text-muted-foreground">
-        A direct skill link shows which standard the skill addresses. A component link covers part
-        of a standard. Neither link confirms lesson coverage or mastery of the full standard.
-      </p>
+      {history.length > 0 && (
+        <details className="text-sm text-muted-foreground">
+          <summary className="cursor-pointer">How to read the practice record</summary>
+          <p>
+            This page shows linked tasks from up to 40 submissions, newest first. Dates use
+            Coordinated Universal Time (UTC). The (+) mark identifies additional mathematics. Older
+            records may lack information about help. Check written explanations separately.
+          </p>
+          <p>
+            A direct link identifies the standard for the skill. A component link covers part of a
+            standard. Neither link confirms lesson coverage or mastery of the full standard.
+          </p>
+        </details>
+      )}
       {choices.length > 0 && (
         <label className="block text-sm font-medium">
           Strand on this page
           <select
-            className="ml-2 max-w-full rounded-md border border-border bg-background px-2 py-1.5"
+            className="mt-1 block max-w-full rounded-md border border-border bg-background px-2 py-1.5"
             value={current}
             onChange={(e) => {
               setSelected(e.target.value);
@@ -264,7 +269,7 @@ function IndependentWork({
         <label className="block text-sm font-medium">
           Common Core standard
           <select
-            className="ml-2 max-w-full rounded-md border border-border bg-background px-2 py-1.5"
+            className="mt-1 block max-w-full rounded-md border border-border bg-background px-2 py-1.5"
             value={active}
             onChange={(e) => setStandard(e.target.value)}
           >
@@ -328,7 +333,9 @@ function IndependentWork({
         </div>
       )}
       {visible.length === 0 ? (
-        <p>No linked Independent work on this page.</p>
+        history.length ? (
+          <p>No linked Independent work on this page.</p>
+        ) : null
       ) : (
         <ol className="divide-y divide-border rounded-xl border border-border">
           {visible.map((entry) => (
@@ -372,22 +379,34 @@ function IndependentWork({
           ))}
         </ol>
       )}
-      <nav aria-label="Practice history" className="flex gap-4 text-sm">
-        <Link className="underline" href={path}>
-          Most recent work
-        </Link>
-        {nextCursor && (
-          <Link className="underline" href={path + "?cursor=" + encodeURIComponent(nextCursor)}>
-            Older work
-          </Link>
-        )}
-      </nav>
     </section>
   );
   return (
     <>
-      {practice}
-      {children}
+      {history.length
+        ? practice
+        : Object.keys(core).length > 0 && (
+            <details className="rounded-xl border border-border p-3">
+              <summary className="cursor-pointer font-medium">Check a standard</summary>
+              {practice}
+            </details>
+          )}
+      {!history.length && (cursor || nextCursor) && <p>No linked Independent work on this page.</p>}
+      {(history.length > 0 || cursor || nextCursor) && (
+        <nav aria-label="Practice history" className="flex flex-wrap gap-4 text-sm">
+          <Link className="underline" href={rosterHref(path, filter)}>
+            Most recent work
+          </Link>
+          {nextCursor && (
+            <Link
+              className="underline"
+              href={rosterHref(path + "?cursor=" + encodeURIComponent(nextCursor), filter)}
+            >
+              Older work
+            </Link>
+          )}
+        </nav>
+      )}
       {evidence && (
         <details className="space-y-2 rounded-xl border border-border p-4">
           <summary className="cursor-pointer font-medium">Export</summary>

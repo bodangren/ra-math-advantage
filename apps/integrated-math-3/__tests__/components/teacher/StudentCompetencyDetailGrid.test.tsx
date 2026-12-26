@@ -88,12 +88,21 @@ describe("StudentCompetencyDetailGrid", () => {
       expect(screen.getByText("70%")).toBeInTheDocument();
     });
 
-    it("renders dash for null mastery", () => {
+    it("lists scored standards first and closes standards without scores", () => {
       const detail = createMockDetail();
+      detail.competencies.reverse();
+      detail.competencies[1].masteryLevel = 0;
       render(<StudentCompetencyDetailGrid detail={detail} />);
-
-      const dashElements = screen.getAllByText("—");
-      expect(dashElements.length).toBeGreaterThanOrEqual(3);
+      expect(screen.getByText("0%")).toBeVisible();
+      expect(screen.getByText("F-IF.7")).not.toBeVisible();
+      expect(
+        screen.getByText("A-APR.1").compareDocumentPosition(screen.getByText("F-IF.7")) &
+          Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+      fireEvent.click(screen.getByText(/Standards without scores/));
+      expect(screen.getByText("F-IF.7")).toBeVisible();
+      expect(screen.getByText("Graph functions")).toBeVisible();
+      expect(screen.getByText("F-IF.7").closest("tr")).toHaveAttribute("id", "standard-std3");
     });
 
     it("renders unit numbers and lesson titles", () => {
@@ -114,7 +123,7 @@ describe("StudentCompetencyDetailGrid", () => {
 
       expect(document.querySelectorAll(".bg-green-100").length).toBeGreaterThan(0);
       expect(document.querySelectorAll(".bg-yellow-100").length).toBeGreaterThan(0);
-      expect(document.querySelectorAll(".bg-muted\\/30").length).toBeGreaterThan(0);
+      expect(screen.getByText("F-IF.7")).not.toBeVisible();
     });
   });
 
@@ -123,7 +132,36 @@ describe("StudentCompetencyDetailGrid", () => {
       const detail = createMockDetail({ competencies: [] });
       render(<StudentCompetencyDetailGrid detail={detail} />);
 
-      expect(screen.getByText(/no competency data found/i)).toBeInTheDocument();
+      expect(screen.getByText("No scores yet.")).toBeVisible();
+      expect(screen.getByRole("link", { name: "Gradebook" })).toHaveAttribute(
+        "href",
+        "/teacher/gradebook",
+      );
+    });
+    it("keeps all-null standards and checks closed without showing an empty evidence panel", () => {
+      const detail = createMockDetail();
+      for (const c of detail.competencies) c.masteryLevel = null;
+      render(
+        <StudentCompetencyDetailGrid
+          detail={{ ...detail, history: [] }}
+          core={{ "F-IF.7": "Graph functions" }}
+          filter={{ classId: "one", q: "Lee" }}
+        />,
+      );
+      expect(screen.getByText("No scores yet.")).toBeVisible();
+      expect(screen.getByRole("link", { name: "Gradebook" })).toHaveAttribute(
+        "href",
+        "/teacher/gradebook?classId=one&q=Lee",
+      );
+      expect(screen.queryByText("No linked Independent work on this page.")).toBeNull();
+      expect(screen.getByLabelText("Common Core standard")).not.toBeVisible();
+      expect(screen.getByText("F-IF.7", { selector: "div" })).not.toBeVisible();
+      fireEvent.click(screen.getByText(/Standards without scores/));
+      expect(screen.getByText("F-IF.7", { selector: "div" })).toBeVisible();
+      expect(screen.getByRole("link", { name: /Check standard F-IF.7/ })).toHaveAttribute(
+        "href",
+        "/teacher/assessments?standard=F-IF.7&form=entry",
+      );
     });
   });
 });
@@ -347,11 +385,13 @@ it("shows dated evidence even without a whole-standard score and filters by stra
   expect(screen.queryByText("Other steps to check")).toBeNull();
   expect(screen.getByText("2026-12-19", { selector: "time" })).toBeVisible();
   expect(screen.getByText("6/7")).toBeVisible();
+  expect(screen.getByText("No scores yet.")).toBeVisible();
   expect(screen.getByText(/IM2 Lesson 12.5/)).toBeVisible();
   expect(screen.getByText(/Find c so that x² − 10x \+ c/)).toBeVisible();
   expect(screen.getByText(/A-REI.B.4b · Component/)).toBeVisible();
   expect(screen.getByText(/F-TF.B.6 \(\+\) · Direct skill link/)).toBeVisible();
   expect(screen.getByText(/N-CN.C.7 · Direct skill link/)).toBeVisible();
+  fireEvent.click(screen.getByText("How to read the practice record"));
   expect(
     screen.getByText(/Neither link confirms lesson coverage or mastery of the full standard/),
   ).toBeVisible();
@@ -406,8 +446,8 @@ it("copies the exact text and keeps it selectable when the clipboard fails", asy
     expect(screen.getByText("Private free text")).toBeVisible();
     const history = screen.getByRole("navigation", { name: "Practice history" });
     const scores = screen.getByRole("table", { name: "Student competency detail" });
-    expect(history.compareDocumentPosition(scores)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
-    expect(scores.compareDocumentPosition(details)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(scores.compareDocumentPosition(history)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(history.compareDocumentPosition(details)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     expect(details.nextElementSibling).toBeNull();
     fireEvent.click(summary);
     expect(screen.getAllByRole("button", { name: /copy/i })).toHaveLength(1);
@@ -437,7 +477,7 @@ it("omits the transfer control when this page has no linked work", () => {
   expect(screen.getByRole("link", { name: "Older work" })).toBeVisible();
 });
 
-it("copies the review key and ordered checks on each visible row and clears the key on a student or page change", async () => {
+it("copies ordered checks on each visible row and clears the key on a student, class or page change", async () => {
   const writeText = vi.fn<(value: string) => Promise<void>>().mockResolvedValue(undefined);
   vi.stubGlobal("navigator", Object.create(navigator, { clipboard: { value: { writeText } } }));
   try {
@@ -499,7 +539,17 @@ it("copies the review key and ordered checks on each visible row and clears the 
     expect(key()).toHaveValue("");
     expect(rows()).toHaveValue(original.join("\n"));
     fireEvent.change(key(), { target: { value: "B-34" } });
-    rerender(<StudentCompetencyDetailGrid detail={{ ...other, nextCursor: null }} />);
+    rerender(<StudentCompetencyDetailGrid detail={other} filter={{ classId: "g" }} />);
+    expect(rows()).not.toBeVisible();
+    open();
+    expect(key()).toHaveValue("");
+    fireEvent.change(key(), { target: { value: "C-56" } });
+    rerender(
+      <StudentCompetencyDetailGrid
+        detail={{ ...other, nextCursor: null }}
+        filter={{ classId: "g" }}
+      />,
+    );
     expect(rows()).not.toBeVisible();
     open();
     expect(key()).toHaveValue("");
