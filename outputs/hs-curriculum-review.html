@@ -90576,7 +90576,7 @@
         "</ul>"
       );
     }
-    function im3Probe([source, prompt, fields, answer], task, part) {
+    function im3Probe([source, prompt, fields, answer], links = "") {
       const lesson = source.replace(" Lesson ", ".");
       const reference = db.lessons.some((row) => row.Lesson === lesson)
         ? '<a target="_blank" rel="noopener noreferrer" href="#lessons-' +
@@ -90592,13 +90592,32 @@
         '<details class="tools"><summary>Show teacher key</summary><p>' +
         esc(answer) +
         "</p></details>" +
-        (task
-          ? '<a data-im3-step target="_blank" rel="noopener noreferrer" href="#im3-step-' +
-            esc(task + "." + part) +
-            '">Open this question and return to the skill</a>'
-          : "") +
+        links +
         "</li>"
       );
+    }
+    function im3Probes(task, missed) {
+      // A shared question is one check. Each missed field still has its own evidence.
+      const groups = new Map();
+      for (const [index, part] of missed.entries()) {
+        const question = im3Checks[task][1][part];
+        const key = JSON.stringify(question);
+        if (!groups.has(key)) groups.set(key, { question, links: [] });
+        const group = task === "8.3-3" && /^independent-8-class([12])-/.exec(part);
+        const label = group ? "Class " + group[1] : "Missed step " + (index + 1);
+        groups
+          .get(key)
+          .links.push(
+            '<a data-im3-step target="_blank" rel="noopener noreferrer" href="#im3-step-' +
+              esc(task + "." + part) +
+              '">' +
+              label +
+              " · Open this question and return to the skill</a>",
+          );
+      }
+      return [...groups.values()]
+        .map(({ question, links }) => im3Probe(question, links.join("<br>")))
+        .join("");
     }
     const methodByTask = {
       "5.3-2": 741,
@@ -90613,7 +90632,22 @@
       741: ["independent-estimate", "independent-secant-setup", "independent-secant"],
       987: ["first-shift", "n-shift", "sum-shift", "shift-reason"],
     };
-    function im3Methods(task, checks) {
+    // A wrong calculator list can change both values. Keep the two classes separate.
+    function im3StatisticsInput(task, part, missed, incomplete) {
+      const needs = (input) => incomplete || missed.includes(input);
+      if (task === "8.5-3" && part === "independent-8-qhat" && needs("independent-8-phat"))
+        return "the sample proportion";
+      if (task !== "8.3-2" && task !== "8.3-3") return;
+      if (part === "independent-8-higher-mean" || part === "independent-8-greater-spread") {
+        const field = part.endsWith("-mean") ? "mean" : "standard-deviation";
+        if ([1, 2].some((n) => needs("independent-8-class" + n + "-" + field)))
+          return field === "mean" ? "the two class means" : "the two standard deviations";
+      }
+      const sample = /^independent-(4|8-class([12]))-(mean|standard-deviation)$/.exec(part);
+      if (sample && needs("independent-" + sample[1] + "-list"))
+        return sample[2] ? "the Class " + sample[2] + " list" : "the population list";
+    }
+    function im3Methods(task, checks, incomplete = false) {
       const methods = new Set();
       const missed = checks?.split(",") ?? [];
       // Older exports have no step codes. Keep the optional worksheet for those rows.
@@ -90636,6 +90670,7 @@
         if (task === "8.2-3" && /-(second-draw|third-draw|theoretical-probability)$/.test(id))
           methods.add(627);
         if (task.startsWith("8.3-")) {
+          if (im3StatisticsInput(task, id, missed, incomplete)) continue;
           if (id.endsWith("-higher-mean")) methods.add(368);
           else if (id.endsWith("-mean")) methods.add(311);
           if (/-(variance|standard-deviation|squared-deviation-sum)$/.test(id)) methods.add(356);
@@ -92567,6 +92602,7 @@
         const parts = checks.split(",");
         const missing = parts.length !== max - score;
         for (const part of parts) {
+          if (im3StatisticsInput(task, part, parts, missing)) continue;
           // A wrong input can produce a wrong rate or spread. Check that input first.
           if (part === "average-rate" && (missing || parts.some((p) => p.endsWith("-output"))))
             continue;
@@ -94850,7 +94886,9 @@
                   )
               : checkLinks.some(([, to]) => to === target);
           const across = sharedLink(target);
-          const methods = im3Methods(task, checks);
+          const missed = checks?.split(",") ?? [];
+          const incomplete = missed.length !== max - score;
+          const methods = im3Methods(task, checks, incomplete);
           const direct = !earlier && !across && entryWorksheet(target);
           if (!earlier && !across && !direct && !checks && !methods.size) return [];
           const worksheet = [...methods]
@@ -94875,8 +94913,17 @@
                 label +
                 "</a>"
               : label;
-          const missed = checks?.split(",") ?? [];
           let advice = "";
+          const inputs = new Set(
+            missed.map((id) => im3StatisticsInput(task, id, missed, incomplete)),
+          );
+          for (const input of inputs) {
+            if (input)
+              advice +=
+                "<p>Check " +
+                input +
+                " first. Recheck the result before you assign more practice.</p>";
+          }
           if (missed.includes("inputs") && (missed.includes("table") || missed.includes("plot"))) {
             const setup = ["axis", "offsets"].filter((id) => missed.includes(id));
             advice =
@@ -94884,12 +94931,7 @@
               (setup.join(" and ") || "table inputs") +
               " first. An input error can affect the marks for the table and graph. Check both after the correction.</p>";
           }
-          const questions = checks
-            ? advice +
-              "<ol>" +
-              missed.map((id) => im3Probe(im3Checks[task][1][id], task, id)).join("") +
-              "</ol>"
-            : "";
+          const questions = checks ? advice + "<ol>" + im3Probes(task, missed) + "</ol>" : "";
           return [
             "<li>" + first + worksheet + (across ? "<br>" + across : "") + questions + "</li>",
           ];
@@ -104986,9 +105028,18 @@
       if (!tests.size) throw Error("Enter at least one test row.");
       let ignored = 0;
       const evidence = new Set();
+      // Remember every valid decision for this roster, even after a bad evidence row.
+      let evidenceError;
       for (const [i, line] of rows("#work")) {
         if (!line.trim()) continue;
-        const { key, date, code, status } = decisionRow(line, "evidence row " + (i + 1));
+        let decision;
+        try {
+          decision = decisionRow(line, "evidence row " + (i + 1));
+        } catch (error) {
+          evidenceError ??= error;
+          continue;
+        }
+        const { key, date, code, status } = decision;
         const identity = key + "|" + date + "|" + code;
         evidence.add(identity);
         const test = tests.get(key);
@@ -105006,10 +105057,12 @@
           if (!scope.includes("F-IF.C.8") || reviewedStandard(code)["Broader code"] !== "F-IF.C.8")
             continue;
         }
-        if (seen.has(identity))
-          throw Error(
+        if (seen.has(identity)) {
+          evidenceError ??= Error(
             "Duplicate decision on evidence row " + (i + 1) + ". Combine decisions for that day.",
           );
+          continue;
+        }
         seen.add(identity);
         const sets = outside ? [test.parts] : [test.latest];
         if (!outside && baseline && date <= baseline) sets.push(test.earlier);
@@ -105026,6 +105079,7 @@
           "The test term or year changed. Check the student keys. Select Clear before you reuse evidence for a different term.",
         );
       for (const id of evidence) work.previous.set(id, period);
+      if (evidenceError) throw evidenceError;
       const cohort = [],
         pairs = [],
         testDates = [],

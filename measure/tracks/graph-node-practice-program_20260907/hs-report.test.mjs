@@ -1089,6 +1089,11 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
     ["8.3-1", 6, "independent-2-meaning", [365]],
     ["8.3-2", 3, "independent-4-standard-deviation", [356]],
     ["8.3-3", 8, "independent-8-higher-mean,independent-8-greater-spread", [368,369]],
+    ["8.3-2", 3, "independent-4-list,independent-4-mean,independent-4-standard-deviation", []],
+    ["8.3-3", 8, "independent-8-class1-mean,independent-8-class1-list", []],
+    ["8.3-3", 8, "independent-8-class2-list,independent-8-class1-mean", [311]],
+    ["8.3-3", 8, "independent-8-class1-mean,independent-8-higher-mean", [311]],
+    ["8.3-3", 8, "independent-8-greater-spread,independent-8-class2-standard-deviation", [356]],
     ["8.3-3", 8, "independent-8-class1-list", []],
     ["8.4-4", 8, "independent-fresh-normal-model", [378]],
     ["8.4-8", 5, "independent-14b-z", [999]],
@@ -5201,6 +5206,58 @@ test("reject empty MAP columns and retained evidence after a term change", async
   }
 });
 
+test("keep valid MAP decisions in their term after an evidence error", async (t) => {
+  const page = await comparisonPage(t);
+  await page.click("#match");
+  await page.selectOption("#pick", "IM1 · Functions");
+  const fall = "A,2026-10-02,IM1,1.1,Fall,Functions,210";
+  const winter = "A,2026-12-02,IM1,1.1,Winter,Functions,210";
+  const work = "A,2026-09-01,F-IF.B.6,M";
+  const changed = "A,2026-11-01,F-IF.B.6,D";
+  const calculate = async (scores, decisions) => {
+    await page.fill("#scores", scores);
+    await page.fill("#work", decisions);
+    await page.click("#calc");
+    return page.innerText("output");
+  };
+  for (const [rows, error] of [
+    [work + "\n" + work, /Duplicate decision on evidence row 2/],
+    ["B,2026-09-01,F-IF.B.6,?\n" + work, /Check evidence row 1/],
+  ]) {
+    await page.click("#clear");
+    await page.fill("#scope", "F-IF.B.6");
+    assert.match(await calculate(fall, rows), error);
+    assert.match(await calculate(winter, work), /term or year/i);
+    assert.equal(await page.innerText("#matches"), "");
+    assert.equal(await page.innerText("#cohort"), "");
+    assert.match(await calculate(fall, work.replace(",M", ",D")), /1 pair/);
+    assert.match(await calculate(winter, changed), /1 pair/);
+    assert.match(await calculate(winter, work), /term or year/i);
+    await page.click("#clear");
+    await page.fill("#scope", "F-IF.B.6");
+    assert.match(await calculate(winter, work), /1 pair/);
+  }
+  // A duplicate must not let another term produce a correlation for the same three keys.
+  await page.click("#clear");
+  await page.fill("#scope", "F-IF.B.6");
+  const cohort = row => [row, row.replace(/^A/, "B").replace(/210$/, "180").replace(/,M$/, ",D"), row.replace(/^A/, "C")].join("\n");
+  const repeated = cohort(work) + "\nB,2026-09-01,F-IF.B.6,D";
+  assert.match(await calculate(cohort(fall), repeated), /Duplicate decision on evidence row 4/);
+  assert.match(await calculate(cohort(winter), cohort(work)), /term or year/i);
+  assert.equal(await page.innerText("#matches"), "");
+  assert.equal(await page.innerText("#cohort"), "");
+  assert.match(await calculate(cohort(fall), cohort(work)), /3 pairs · Pearson r = 1.000/);
+  // An invalid roster or a term conflict must leave all previous decisions intact.
+  await page.click("#clear");
+  await page.fill("#scope", "F-IF.B.6");
+  const other = "A,2026-09-02,F-IF.B.6,D";
+  assert.match(await calculate(fall, work), /1 pair/);
+  assert.match(await calculate(winter + "\nB,2026-12-03", other + "\n" + work), /test row 2/);
+  assert.match(await calculate(winter, other + "\n" + work), /term or year/i);
+  assert.match(await calculate(fall, other + "\n" + work), /1 pair/);
+  assert.match(await page.innerText("#matches"), /0%/);
+});
+
 test("review MAP area ranges separately for all school course fields", async (t) => {
   const page = await comparisonPage(t);
   await page.click("#match");
@@ -8739,6 +8796,20 @@ test("limit IM3 rate and lower-index checks to the matching missed steps", async
     assert.equal(await list.locator("a[data-im3-step]").count(), parts.length);
     assert.equal(await list.locator("option[value=M]").count(), 0);
   }
+  // A single question can check two different missed fields.
+  await review("8.3-3", ["independent-8-class1-mean", "independent-8-class2-mean"]);
+  assert.equal(await list.locator("[data-im3-probe]").count(), 1);
+  for (const group of [1, 2]) {
+    const link = list.locator('a[href="#im3-step-8.3-3.independent-8-class' + group + '-mean"]');
+    assert.ok((await link.innerText()).includes("Class " + group));
+  }
+  const task = "4.1-4";
+  const parts = Object.keys(bank[task][1]);
+  await review(task, parts);
+  assert.equal(await list.locator("[data-im3-probe]").count(), new Set(parts.map((id) =>
+    JSON.stringify(bank[task][1][id]))).size);
+  assert.equal(await list.locator("[data-im3-probe] details[open]").count(), 0);
+  assert.equal(await list.locator("[data-im3-probe] a[data-im3-step]").count(), parts.length);
   for (const [task, unrelated, relevant, method] of [
     ["5.3-2", "independent-asymptote", ["independent-estimate", "independent-secant-setup", "independent-secant"], 741],
     ["5.4-9", "r-35", ["first-shift", "n-shift", "sum-shift", "shift-reason"], 987],
@@ -9163,6 +9234,8 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
   const product = "independent-15-theoretical-probability";
   const draws = ["independent-15-second-draw", "independent-15-third-draw"];
   const dependent = [
+    "8.3-2.independent-4-mean", "8.3-3.independent-8-class1-mean",
+    "8.3-3.independent-8-class2-mean", "8.5-3.independent-8-qhat",
     ...draws.map((id) => "8.2-3." + id),
     "1.1-4.average-rate", "1.1-5.average-rate", "2.2-5.polyRate", "5.3-2.independent-secant",
     "1.6-2.radical", "1.6-2.quotient", "1.6-3.radical", "1.6-3.quotient", "8.2-3." + product,
@@ -9176,6 +9249,9 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
     attempt("5.3-2", ["independent-secant", "independent-y-neg3"]),
     attempt("1.6-2", ["radical", "quotient"]),
     attempt("1.6-3", ["radical", "quotient"]),
+    attempt("8.3-2", ["independent-4-mean"]),
+    attempt("8.3-3", ["independent-8-class1-mean", "independent-8-class2-mean"]),
+    attempt("8.5-3", ["independent-8-qhat", "independent-8-assumption"]),
     attempt("8.2-3", [product, "independent-15-frequency"]),
   ]);
   await consent.check();
@@ -9184,6 +9260,31 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
   await consent.check();
   isolated.push(...(await actual()));
   assert.deepEqual(isolated.map(([id]) => id).sort(), dependent.sort());
+  // The wrong class list can explain its mean. It cannot explain the other class.
+  for (const [bad, good] of [[1,2],[2,1]]) {
+    await show("im3", [
+      attempt("8.3-3", ["independent-8-class1-mean", "independent-8-class2-mean", "independent-8-class" + bad + "-list"]),
+      attempt("8.3-2", ["independent-4-mean", "independent-4-list"]),
+      attempt("8.5-3", ["independent-8-qhat", "independent-8-phat"]),
+    ]);
+    await consent.check();
+    assert.deepEqual((await actual()).map(([id]) => id), ["8.3-3.independent-8-class" + good + "-mean"]);
+    const list = page.locator("#im3-review-list");
+    assert.ok((await list.innerText()).includes("Check the Class " + bad + " list first"));
+    assert.match(await list.innerText(), /Check the population list first/);
+    assert.match(await list.innerText(), /Check the sample proportion first/);
+    assert.equal(await list.locator("a[data-im3-step]").count(), 7, "Keep every missed field");
+    assert.equal(await list.locator("[data-im3-probe]").count(), 6, "Ask the shared mean question only once");
+    assert.match(await matches.evaluate((node) => node.previousElementSibling.textContent), new RegExp("Class " + good));
+  }
+  await show("im3", [
+    attempt("8.3-2", ["independent-4-mean"]).replace("\t2\t3\t", "\t1\t3\t"),
+    attempt("8.3-3", ["independent-8-class1-mean"]).replace("\t7\t8\t", "\t6\t8\t"),
+    attempt("8.5-3", ["independent-8-qhat"]).replace("\t7\t8\t", "\t6\t8\t"),
+  ]);
+  await consent.check();
+  assert.equal(await matches.count(), 0, "Check unreported inputs before diagnosing a second error");
+  assert.equal(await page.locator('#im3-review-list [data-method="8.3-2"]').count(), 0);
   for (const count of ["population", "basketball"]) {
     await show("im3", [attempt("8.2-3", ["independent-15-" + count, ...draws, product])]);
     await consent.check();
