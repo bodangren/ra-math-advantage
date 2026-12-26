@@ -1556,7 +1556,8 @@ test("carry IM3 scored checks to their source lessons without changing standards
     }
     return [attempts.length, sources.size, earlier.size, priorCourse.size];
   }, cases.join("\n"));
-  assert.deepEqual(coverage, [1528, 113, 199, 190]);
+  assert.equal(bank["4.2-5"][1].fnComposition[0], "IM3 Lesson 4.1");
+  assert.deepEqual(coverage, [1528, 113, 199, 189]);
   const part = (ids) => row("1.5-8", 1, 5, 7, ids);
   const old = part();
   const latest = part("constant,imaginary");
@@ -3559,6 +3560,7 @@ test("show the student practice title for the selected prerequisite only", async
   const seen = new Set();
   for (const [s, d, first, placements] of links) {
     const lesson = s === 246 && d === 655 ? "IM2.9.5" :
+      s === 8 && d === 690 ? "IM2.11.3" :
       s === 879 && d === 880 ? "APPC.1.8" :
       s === 911 && d === 913 ? "APPC.3.3" : first;
     await page.selectOption("#target", String(d));
@@ -7445,6 +7447,47 @@ test("compare dated IM1 steps with current IM2 errors only for the reviewed oper
   assert.equal(await check.isVisible(), false);
 });
 
+test("offer independent work when no prior course covers the full prerequisite", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 375, height: 810 } });
+  const url = new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href;
+  await page.goto(url + "#prerequisites-690-8");
+  const pairs = await page.evaluate(() => prerequisiteLinks.map(([a, b]) => [
+    a, b, sharedIds.includes(String(a)) ? "shared" : "entry",
+  ]));
+  const links = page.locator("#relation [data-independent-source]");
+  const missing = [];
+  const checks = new Map();
+  for (const [a, b, kind] of pairs) {
+    await page.selectOption("#target", String(b));
+    await page.selectOption("#component", String(a));
+    if (!await links.count()) continue;
+    missing.push([a,b]);
+    const hash = "#" + kind + "-" + a;
+    assert.equal(await links.getAttribute("href"), hash);
+    assert.equal(await links.getAttribute("target"), "_blank");
+    assert.match(await page.innerText("#relation"), /The graph lists no direct check in an earlier course/);
+    assert.doesNotMatch(await page.innerText("#sheet"), /The graph lists no direct check|Open independent work/);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    checks.set(a,hash);
+  }
+  // Row 780 has partial work in IM2 and direct work in IM3. Its AP target can use the latter.
+  assert.deepEqual(missing.sort((a,b) => a[1]-b[1]), [
+    [218,658], [205,667], [8,690], [638,740], [708,755], [714,756], [32,774], [780,782],
+    [675,783], [32,814], [868,878], [70,891], [141,898], [942,919], [32,983], [753,872],
+  ].sort((a,b) => a[1]-b[1]));
+  assert.equal(checks.size,14);
+  for (const [a,hash] of checks) {
+    await page.goto(url + hash);
+    await page.reload();
+    assert.equal(await page.inputValue("#target"), String(a));
+    assert.equal(await page.inputValue("#component"), "entry");
+    assert.equal(await page.locator(".key:visible").count(), 0);
+    assert.ok((await page.innerText("#sheet")).length > 25);
+  }
+});
+
 test("match every cross-course teacher guide link to its first lessons and earlier worksheet", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
@@ -7553,6 +7596,165 @@ test("open a matching IM3 method after one missed step and keep the assigned tar
   }
 });
 
+test("compare IM1 operations with current IM3 misses without an IM2 account", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 820 } });
+  page.setDefaultTimeout(3000);
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  const load = (name) => JSON.parse(readFileSync(new URL("../../../apps/" + name, import.meta.url), "utf8"));
+  const credit = load("integrated-math-3/curriculum/skill-graph/im3-independent-practice-credit.json");
+  const questions = load("integrated-math-1/curriculum/lesson-practice.json");
+  const bank = JSON.parse(await page.textContent("#im3-checks"));
+  const start = "2026-12-01T10:00:00.000Z";
+  const hint = "2026-12-02T10:00:00.000Z";
+  const at = "2026-12-03T10:00:00.000Z";
+  const later = "2026-12-04T10:00:00.000Z";
+  const attempt = (task, fields, when = at, n = 1) => {
+    const { code, scope, plus } = credit.standards[credit.assigned[task]][0];
+    const max = bank[task][0];
+    const row = [when, ...task.split("-"), n, max - fields.length, max, code, scope, Number(Boolean(plus))];
+    if (fields.length) row.push(fields.join(","));
+    return row.join("\t");
+  };
+  const show = async (course, lines, day = "15", key = "C_1") => {
+    const panel = page.locator("#" + course + "-review");
+    if (!(await panel.evaluate((node) => node.open))) await panel.locator("summary").first().click();
+    await page.fill("#" + course + "-earlier", "2026-12-01");
+    await page.fill("#" + course + "-current", "2026-12-" + day);
+    await page.fill("#" + course + "-evidence", lines.map((line) => "@" + key + "\t" + line).join("\n"));
+    await panel.locator('button[type="submit"]').click();
+  };
+  const check = page.locator("#im1-im3-accounts");
+  const matches = page.locator("#im3-review-list [data-im1-context]");
+  const slope = "IM1\t" + start + "\tmodule-4-lesson-2\t1\tspecific\tassisted\tnone\t" + hint + "," + later + "\t-";
+  const error = attempt("1.1-5", ["average-rate"]);
+  await page.fill("#review-key", "C_1");
+  await show("im3", [error]);
+  assert.equal(await matches.count(), 0);
+  await show("im1", [slope, slope], "14");
+  assert.match(await page.innerText("#im1-im3-message"), /same two cutoff dates for IM1 and IM3/);
+  assert.ok(await check.isHidden());
+  await show("im1", [slope, slope]);
+  assert.equal(await matches.count(), 0);
+  await check.check();
+  assert.equal(await matches.count(), 1);
+  assert.match(await matches.innerText(), /IM1 4.2.*Checkpoint.*0\/1.*Follow-up.*Incorrect, hint given/s);
+  assert.doesNotMatch(await matches.innerText(), /Correct after a hint|2026-12-04/);
+  assert.equal(await page.locator("#im3-review-list option[value=M]").count(), 0);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await show("im3", [attempt("1.1-5", ["left-output", "average-rate"])]);
+  assert.ok(!await check.isChecked());
+  await check.check();
+  assert.equal(await matches.count(), 0, "A wrong endpoint could explain the rate");
+  await show("im3", [error, attempt("1.1-5", [], later, 2)]);
+  await check.check();
+  assert.equal(await matches.count(), 0);
+  await show("im3", [error, attempt("1.1-5", [], later, 3)]);
+  await check.check();
+  assert.equal(await matches.count(), 0);
+  await show("im3", [error]);
+  for (const line of [
+    slope.replace(start, at).split("\tspecific")[0]+"\tcorrect\tnone\tnone",
+    slope.replace("module-4-lesson-2","module-9-lesson-4"),
+    slope.replace("\t1\tspecific", "\t2\tspecific"),
+  ]) {
+    await show("im1", [line]);
+    await check.check();
+    assert.equal(await matches.count(), 0);
+  }
+  const variance = "IM1\t"+start+"\tmodule-9-lesson-4\t1\tgeneral\tcorrect\tnone";
+  await show("im1", [variance]);
+  await show("im3", [attempt("8.3-1", ["independent-2-variance"])]);
+  await check.check();
+  assert.equal(await matches.count(), 0, "Do not compare an undated variance check");
+  await show("im1", [variance+"\t"+hint+"\t-"]);
+  await check.check();
+  assert.match(await matches.innerText(), /squared deviations.*Correct before a hint/s);
+  await show("im3", [attempt("8.3-1", ["independent-2-standard-deviation"])]);
+  await check.check();
+  assert.equal(await matches.count(), 0, "Finding a square root is a different operation");
+  await show("im1", [slope]);
+  await show("im2", ["IM2\t"+start+"\tmodule-4-lesson-5\t1\t0"]);
+  await show("im3", [error]);
+  await check.check();
+  await page.locator("#bridge-accounts").check();
+  assert.equal(await matches.count(), 1);
+  await page.getByRole("button", { name: "Clear IM2 review" }).click();
+  assert.equal(await matches.count(), 1);
+  await page.fill("#im1-evidence","");
+  assert.equal(await matches.count(), 0);
+  assert.ok(await check.isHidden());
+  assert.equal(await page.innerText("#standard-summary"), "");
+  const links = await page.evaluate(() => im1ToIm3);
+  const pairs = new Set();
+  for (const [lesson, kind, prompt, ids] of links) {
+    const item = questions["module-"+lesson.replace(".", "-lesson-")];
+    const source = kind === "checkpoint" ? item.checkpoint : kind === "specific" ? item.review.specific : item.review.step;
+    assert.equal(prompt, source.prompt);
+    for (const id of ids) {
+      const task = id.slice(0,id.lastIndexOf("."));
+      assert.ok(credit.assigned[task] && bank[task][1][id.slice(task.length+1)], id);
+      const pair = [lesson,kind,id].join("/");
+      assert.ok(!pairs.has(pair));
+      pairs.add(pair);
+    }
+  }
+  for (const pair of ["4.2/checkpoint/1.1-4.average-rate", "3.2/checkpoint/3.4-1.fnDirect",
+    "8.5/general/5.4-6.intervals", "9.4/specific/8.3-1.independent-2-standard-deviation"])
+    assert.ok(pairs.has(pair), pair);
+
+  // Compare every supported operation at least once without using a course total.
+  const studentsWork = [];
+  const next = new Map();
+  for (const [lesson, kind] of links) {
+    const ordinal = (next.get(lesson) ?? 0) + 1;
+    next.set(lesson, ordinal);
+    const entry = kind === "checkpoint" ? "correct\tnone\tnone" : kind+"\tcorrect\tnone\t"+hint+"\t-";
+    studentsWork.push(["IM1",start,"module-"+lesson.replace(".", "-lesson-"),ordinal,entry].join("\t"));
+  }
+  await show("im1", studentsWork);
+  const fields = new Map();
+  for (const [, , prompt, ids] of links) {
+    for (const id of ids) {
+      const i = id.lastIndexOf(".");
+      const task = id.slice(0, i);
+      if (!fields.has(task)) fields.set(task, new Map());
+      const part = id.slice(i+1);
+      const taskFields = fields.get(task);
+      taskFields.set(part, [...(taskFields.get(part) ?? []), prompt]);
+    }
+  }
+  const seen = new Set();
+  for (let i = 0; i < Math.max(...[...fields.values()].map((f) => f.size)); i++) {
+    const rows = [];
+    for (const [task, prompts] of fields) {
+      const part = [...prompts.keys()][i];
+      if (part) rows.push(attempt(task, [part]));
+    }
+    await show("im3", rows);
+    await check.check();
+    const displayed = await matches.evaluateAll((nodes) => nodes.map((node) =>
+      [node.previousElementSibling.hash.slice("#im3-step-".length), node.textContent]));
+    assert.equal(displayed.length, rows.length);
+    for (const [id, text] of displayed) {
+      const split = id.lastIndexOf(".");
+      const prompts = fields.get(id.slice(0,split)).get(id.slice(split+1));
+      for (const prompt of prompts) assert.ok(text.includes(prompt), id+" · "+prompt);
+      seen.add(id);
+    }
+  }
+  assert.equal(seen.size,20);
+  await show("im3", [
+    attempt("8.3-1", ["independent-2-variance", "independent-2-standard-deviation"]),
+    attempt("8.3-3", ["independent-8-class1-mean", "independent-8-class2-standard-deviation"]),
+  ]);
+  await check.check();
+  assert.equal(await matches.count(), 2, "A different class has its own mean");
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+});
+
 test("compare earlier IM2 answers with only the reviewed IM3 operations", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
@@ -7598,6 +7800,7 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
     "5.3/general/9.2-1.graphAdjacentFromLengths",
   ]) assert.ok(pairs.has(pair), pair);
   // The point (3,0) already gives the radius. No missing leg or square root is required.
+  assert.ok(!parts.has("4.2-5.fnComposition"), "A combined composition miss does not isolate numerical order");
   assert.ok(!parts.has("9.2-4.radius"));
   assert.ok(!parts.has("7.1-3.independent-14-product-denominators"));
   assert.ok(!parts.has("2.2-5.polyEstimate"));
