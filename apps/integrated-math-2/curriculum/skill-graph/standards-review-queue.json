@@ -3,7 +3,7 @@
     "course": "im2",
     "description": "Current standard alignment review queue",
     "totalPlaceholderStandards": 0,
-    "totalKnownStandards": 78,
+    "totalKnownStandards": 98,
     "nodesToReview": 612
   },
   "items": [
@@ -6254,424 +6254,828 @@
       "reason": "The teaching alignment requires review against the source lesson."
     },
     {
+      "edgeId": "math.alignment.im2-example-6-1-006-to-ccss-7-g-b-6",
       "nodeId": "math.im2.example.6.1.006",
+      "standardId": "math.standard.ccss.7-g-b-6",
       "title": "Example 6 \u2014 More Area Problems",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Compute 56 square meters for each quadrilateral from its dimensions and compare the areas."
     },
     {
+      "edgeId": "math.alignment.im2-example-6-1-007-to-ccss-a-rei-b-4b",
       "nodeId": "math.im2.example.6.1.007",
+      "standardId": "math.standard.ccss.a-rei-b-4b",
       "title": "Example 7 \u2014 Find Diagonal Lengths",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Take the positive square root of 112 for the shorter diagonal. Round both exact lengths separately."
     },
     {
+      "edgeId": "math.alignment.im2-example-6-4-021-to-ccss-g-mg-a-1",
       "nodeId": "math.im2.example.6.4.021",
+      "standardId": "math.standard.ccss.g-mg-a-1",
       "title": "Example 3 \u2014 Surface Area of Prisms with Variables",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Model four walls and a ceiling as rectangles. Their combined area is 12x\u00b2. Exclude the floor."
     },
     {
+      "edgeId": "math.alignment.im2-example-6-4-021-to-ccss-7-g-b-6",
+      "nodeId": "math.im2.example.6.4.021",
+      "standardId": "math.standard.ccss.7-g-b-6",
+      "title": "Example 3 \u2014 Surface Area of Prisms with Variables",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Model four walls and a ceiling as rectangles. Their combined area is 12x\u00b2. Exclude the floor."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-6-4-022-to-ccss-g-mg-a-1",
       "nodeId": "math.im2.example.6.4.022",
+      "standardId": "math.standard.ccss.g-mg-a-1",
       "title": "Example 6 \u2014 Surface Area of Cones with Variables",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The problem supplies the cone. Use only the curved surface for the slipcover. Its area is 4\u03c0x\u00b2."
     },
     {
+      "edgeId": "math.alignment.im2-example-6-6-029-to-ccss-g-mg-a-1",
       "nodeId": "math.im2.example.6.6.029",
+      "standardId": "math.standard.ccss.g-mg-a-1",
       "title": "Example 3 \u2014 Volume with Variables",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The problem specifies a rectangular bar. Multiply the perpendicular dimensions to find 6x\u00b3 cubic inches."
     },
     {
+      "edgeId": "math.alignment.im2-example-6-6-029-to-ccss-7-g-b-6",
+      "nodeId": "math.im2.example.6.6.029",
+      "standardId": "math.standard.ccss.7-g-b-6",
+      "title": "Example 3 \u2014 Volume with Variables",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The problem specifies a rectangular bar. Multiply the perpendicular dimensions to find 6x\u00b3 cubic inches."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-6-6-030-to-ccss-g-gmd-a-3",
       "nodeId": "math.im2.example.6.6.030",
+      "standardId": "math.standard.ccss.g-gmd-a-3",
       "title": "Example 4 \u2014 More Volume Problems",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Use the rectangular base area of 54 square centimeters and the perpendicular height of 10 centimeters to find the pyramid volume."
     },
     {
+      "edgeId": "math.alignment.im2-example-6-6-031-to-ccss-g-gmd-a-3",
       "nodeId": "math.im2.example.6.6.031",
+      "standardId": "math.standard.ccss.g-gmd-a-3",
       "title": "Example 5 \u2014 Volume of Pyramids with Variables",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Use the square base area and perpendicular height to obtain a pyramid volume of 20x\u00b3/3 cubic centimeters."
     },
     {
+      "edgeId": "math.alignment.im2-example-7-2-010-to-ccss-s-cp-a-1",
       "nodeId": "math.im2.example.7.2.010",
+      "standardId": "math.standard.ccss.s-cp-a-1",
       "title": "Example 4 \u2014 Probability of Complements",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Describe losing the raffle as the complement of winning. Subtract 10/250 from one."
     },
     {
+      "edgeId": "math.alignment.im2-example-7-3-013-to-ccss-s-cp-a-1",
       "nodeId": "math.im2.example.7.3.013",
+      "standardId": "math.standard.ccss.s-cp-a-1",
       "title": "Example 4 \u2014 Spinner Probability",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Count green or blue as a union of disjoint sectors. The same sectors form the complement of red or yellow. No overlap correction is needed."
     },
     {
+      "edgeId": "math.alignment.im2-example-7-3-013-to-ccss-s-cp-b-7",
+      "nodeId": "math.im2.example.7.3.013",
+      "standardId": "math.standard.ccss.s-cp-b-7",
+      "title": "Example 4 \u2014 Spinner Probability",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Count green or blue as a union of disjoint sectors. The same sectors form the complement of red or yellow. No overlap correction is needed."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-7-3-014-to-ccss-s-cp-a-2",
       "nodeId": "math.im2.example.7.3.014",
+      "standardId": "math.standard.ccss.s-cp-a-2",
       "title": "Example 5 \u2014 Assumptions in Geometric Probability",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The problem gives independent uniform waits. Multiply probabilities for both short waits. Add two disjoint cases for exactly one. The task does not test independence."
     },
     {
+      "edgeId": "math.alignment.im2-example-7-3-014-to-ccss-s-cp-b-7",
+      "nodeId": "math.im2.example.7.3.014",
+      "standardId": "math.standard.ccss.s-cp-b-7",
+      "title": "Example 5 \u2014 Assumptions in Geometric Probability",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The problem gives independent uniform waits. Multiply probabilities for both short waits. Add two disjoint cases for exactly one. The task does not test independence."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-7-4-016-to-ccss-s-cp-b-9",
       "nodeId": "math.im2.example.7.4.016",
+      "standardId": "math.standard.ccss.s-cp-b-9",
       "title": "Example 4 \u2014 Probability with Combinations",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Count one favorable set among 495 sets of four attractions. An ordered calculation must count all 24 favorable orders."
     },
     {
+      "edgeId": "math.alignment.im2-example-7-7-001-to-ccss-s-cp-b-6",
       "nodeId": "math.im2.example.7.7.001",
+      "standardId": "math.standard.ccss.s-cp-b-6",
       "title": "Example 1 \u2014 Conditional Probability",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Restrict the sample to eight odd cards. Three of these cards are multiples of three."
     },
     {
+      "edgeId": "math.alignment.im2-example-7-8-001-to-ccss-s-id-b-5",
       "nodeId": "math.im2.example.7.8.001",
+      "standardId": "math.standard.ccss.s-id-b-5",
       "title": "Example 1 \u2014 Create Two-Way Frequency and Relative Frequency Tables",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Build the vehicle table and calculate the joint relative frequency of 40/100. The solution contrasts this with 40/50 among women."
     },
     {
+      "edgeId": "math.alignment.im2-example-7-8-001-to-ccss-s-cp-a-4",
+      "nodeId": "math.im2.example.7.8.001",
+      "standardId": "math.standard.ccss.s-cp-a-4",
+      "title": "Example 1 \u2014 Create Two-Way Frequency and Relative Frequency Tables",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Build the vehicle table and calculate the joint relative frequency of 40/100. The solution contrasts this with 40/50 among women."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-7-8-002-to-ccss-s-cp-a-3",
       "nodeId": "math.im2.example.7.8.002",
+      "standardId": "math.standard.ccss.s-cp-a-3",
       "title": "Example 2 \u2014 College Student Survey with Independence Test",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Compare 928/1260 with 1046/2000 to test independence in the survey. The local prompt gives counts in words and does not require a table."
     },
     {
+      "edgeId": "math.alignment.im2-example-7-8-002-to-ccss-s-id-b-5",
+      "nodeId": "math.im2.example.7.8.002",
+      "standardId": "math.standard.ccss.s-id-b-5",
+      "title": "Example 2 \u2014 College Student Survey with Independence Test",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Compare 928/1260 with 1046/2000 to test independence in the survey. The local prompt gives counts in words and does not require a table."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-7-8-003-to-ccss-s-cp-b-6",
       "nodeId": "math.im2.example.7.8.003",
+      "standardId": "math.standard.ccss.s-cp-b-6",
       "title": "Example 3 \u2014 Movie Theater Ticket Analysis",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Restrict the sample to 483 documentary tickets. Adults bought 442. The local prompt does not require a two-way table."
     },
     {
+      "edgeId": "math.alignment.im2-example-7-8-003-to-ccss-s-id-b-5",
+      "nodeId": "math.im2.example.7.8.003",
+      "standardId": "math.standard.ccss.s-id-b-5",
+      "title": "Example 3 \u2014 Movie Theater Ticket Analysis",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Restrict the sample to 483 documentary tickets. Adults bought 442. The local prompt does not require a two-way table."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-8-2-013-to-ccss-f-bf-b-3",
       "nodeId": "math.im2.example.8.2.013",
+      "standardId": "math.standard.ccss.f-bf-b-3",
       "title": "Example 7 \u2014 Identify Symmetry Type",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Substitute the negative input to justify reflection symmetry for x\u00b2 and point symmetry for x\u00b3."
     },
     {
+      "edgeId": "math.alignment.im2-example-8-2-014-to-ccss-f-bf-b-3",
       "nodeId": "math.im2.example.8.2.014",
+      "standardId": "math.standard.ccss.f-bf-b-3",
       "title": "Example 8 \u2014 Determine Even, Odd, or Neither",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Compare each function at the negative input with its original and opposite values. Distinguish odd, neither and even."
     },
     {
+      "edgeId": "math.alignment.im2-example-8-3-018-to-ccss-f-if-b-4",
       "nodeId": "math.im2.example.8.3.018",
+      "standardId": "math.standard.ccss.f-if-b-4",
       "title": "Example 6 \u2014 Interpret End Behavior in Context",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Interpret the temperature approaching 20 degrees Celsius from above. The prompt gives a formula without a graph or table."
     },
     {
+      "edgeId": "math.alignment.im2-example-8-4-022-to-ccss-f-if-c-9",
       "nodeId": "math.im2.example.8.4.022",
+      "standardId": "math.standard.ccss.f-if-c-9",
       "title": "Examples 4 and 5 \u2014 Compare Functions Across Representations",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Compare rates and initial values for a linear equation and a table. The problem specifies that both functions are linear."
     },
     {
+      "edgeId": "math.alignment.im2-example-8-4-022-to-ccss-8-f-a-2",
+      "nodeId": "math.im2.example.8.4.022",
+      "standardId": "math.standard.ccss.8-f-a-2",
+      "title": "Examples 4 and 5 \u2014 Compare Functions Across Representations",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Compare rates and initial values for a linear equation and a table. The problem specifies that both functions are linear."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-8-5-030-to-ccss-a-ced-a-3",
       "nodeId": "math.im2.example.8.5.030",
+      "standardId": "math.standard.ccss.a-ced-a-3",
       "title": "Example 6 \u2014 Real-World Inequality Problems",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Write the revenue constraint and restrict sales to nonnegative integers. Describe the included boundary and half-plane. The task does not require a drawn graph."
     },
     {
+      "edgeId": "math.alignment.im2-example-8-5-030-to-ccss-a-rei-d-12",
+      "nodeId": "math.im2.example.8.5.030",
+      "standardId": "math.standard.ccss.a-rei-d-12",
+      "title": "Example 6 \u2014 Real-World Inequality Problems",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Write the revenue constraint and restrict sales to nonnegative integers. Describe the included boundary and half-plane. The task does not require a drawn graph."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-8-6-037-to-ccss-f-if-c-7b",
       "nodeId": "math.im2.example.8.6.037",
+      "standardId": "math.standard.ccss.f-if-c-7b",
       "title": "Examples 3 and 4 \u2014 Graph Greatest Integer Functions",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Graph the floor function with a closed left endpoint and an open right endpoint on each step. Evaluate the function at negative 0.2."
     },
     {
+      "edgeId": "math.alignment.im2-example-8-6-037-to-ccss-f-if-a-2",
+      "nodeId": "math.im2.example.8.6.037",
+      "standardId": "math.standard.ccss.f-if-a-2",
+      "title": "Examples 3 and 4 \u2014 Graph Greatest Integer Functions",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Graph the floor function with a closed left endpoint and an open right endpoint on each step. Evaluate the function at negative 0.2."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-8-7-001-to-ccss-f-bf-b-3",
       "nodeId": "math.im2.example.8.7.001",
+      "standardId": "math.standard.ccss.f-bf-b-3",
       "title": "Example 1 \u2014 Describe Translations",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Describe the horizontal and vertical shifts for the quadratic and absolute value graphs."
     },
     {
+      "edgeId": "math.alignment.im2-example-8-7-002-to-ccss-f-bf-b-3",
       "nodeId": "math.im2.example.8.7.002",
+      "standardId": "math.standard.ccss.f-bf-b-3",
       "title": "Example 2 \u2014 Write Equations from Graphs",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Use the stated vertex and second point to solve for the quadratic multiplier. The prompt supplies the coordinates in words."
     },
     {
+      "edgeId": "math.alignment.im2-example-8-7-003-to-ccss-f-bf-b-3",
       "nodeId": "math.im2.example.8.7.003",
+      "standardId": "math.standard.ccss.f-bf-b-3",
       "title": "Examples 3 and 4 \u2014 Describe Dilations and Reflections",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Distinguish an input reflection and compression of x\u00b2 from an output reflection and stretch of the absolute value function."
     },
     {
+      "edgeId": "math.alignment.im2-example-8-7-004-to-ccss-f-bf-b-3",
       "nodeId": "math.im2.example.8.7.004",
+      "standardId": "math.standard.ccss.f-bf-b-3",
       "title": "Example 5 \u2014 Describe Combined Transformations",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Combine the shift right, vertical compression and shift up. Use the transformed vertex to determine the range."
     },
     {
+      "edgeId": "math.alignment.im2-example-8-7-005-to-ccss-f-bf-b-3",
       "nodeId": "math.im2.example.8.7.005",
+      "standardId": "math.standard.ccss.f-bf-b-3",
       "title": "Example 6 \u2014 Real-World Transformation Problems",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Interpret the vertical compression and base charge in the given delivery model. Evaluate the cost at a displacement of negative eight miles."
     },
     {
+      "edgeId": "math.alignment.im2-example-8-7-005-to-ccss-f-if-a-2",
+      "nodeId": "math.im2.example.8.7.005",
+      "standardId": "math.standard.ccss.f-if-a-2",
+      "title": "Example 6 \u2014 Real-World Transformation Problems",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Interpret the vertical compression and base charge in the given delivery model. Evaluate the cost at a displacement of negative eight miles."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-8-7-006-to-ccss-f-bf-b-3",
       "nodeId": "math.im2.example.8.7.006",
+      "standardId": "math.standard.ccss.f-bf-b-3",
       "title": "Example 7 \u2014 Write Equations from Graphs",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Use the stated vertex and second point to find the absolute value multiplier of negative two. The prompt supplies the coordinates in words."
     },
     {
+      "edgeId": "math.alignment.im2-example-9-3-019-to-ccss-f-le-a-2",
       "nodeId": "math.im2.example.9.3.019",
+      "standardId": "math.standard.ccss.f-le-a-2",
       "title": "Example 7 \u2014 Real-World Point-Slope Applications",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Use two sales observations to write the point-slope model. Interpret the change of 0.856 million units per year. The task does not ask for the intercept."
     },
     {
+      "edgeId": "math.alignment.im2-example-9-3-019-to-ccss-f-le-b-5",
+      "nodeId": "math.im2.example.9.3.019",
+      "standardId": "math.standard.ccss.f-le-b-5",
+      "title": "Example 7 \u2014 Real-World Point-Slope Applications",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Use two sales observations to write the point-slope model. Interpret the change of 0.856 million units per year. The task does not ask for the intercept."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-9-6-001-to-ccss-a-rei-d-12",
       "nodeId": "math.im2.example.9.6.001",
+      "standardId": "math.standard.ccss.a-rei-d-12",
       "title": "Example 1 \u2014 Solve Systems of Two Linear Inequalities",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Graph both solid boundary lines and shade their common upper region. Check that (0, 1) belongs to it."
     },
     {
+      "edgeId": "math.alignment.im2-example-9-6-002-to-ccss-a-rei-d-12",
       "nodeId": "math.im2.example.9.6.002",
+      "standardId": "math.standard.ccss.a-rei-d-12",
       "title": "Example 2 \u2014 Solve Systems with Three or More Inequalities",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Intersect three closed half-planes and locate the three vertices of the triangular region."
     },
     {
+      "edgeId": "math.alignment.im2-example-9-6-003-to-ccss-a-ced-a-3",
       "nodeId": "math.im2.example.9.6.003",
+      "standardId": "math.standard.ccss.a-ced-a-3",
       "title": "Example 3 \u2014 Real-World Applications",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Write the attendance and revenue constraints. Check that 400 student tickets and 300 adult tickets satisfy both limits. No graph is required."
     },
     {
+      "edgeId": "math.alignment.im2-example-9-7-001-to-ccss-a-rei-d-12",
       "nodeId": "math.im2.example.9.7.001",
+      "standardId": "math.standard.ccss.a-rei-d-12",
       "title": "Example 1 \u2014 Find Maximum and Minimum on a Bounded Feasible Region",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Find the four vertices of the intersection of closed half-planes. The standard covers the feasible region. It does not cover the comparison of objective values."
     },
     {
+      "edgeId": "math.alignment.im2-example-9-7-002-to-ccss-a-rei-d-12",
       "nodeId": "math.im2.example.9.7.002",
+      "standardId": "math.standard.ccss.a-rei-d-12",
       "title": "Example 2 \u2014 Optimization with Unbounded and Multi-Constraint Regions",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Use the boundaries x = \u22121 and x + y = 6 to identify the feasible corner and the unbounded downward direction. The algebraic optimum does not establish graphing proficiency."
     },
     {
+      "edgeId": "math.alignment.im2-example-9-7-003-to-ccss-a-ced-a-3",
       "nodeId": "math.im2.example.9.7.003",
+      "standardId": "math.standard.ccss.a-ced-a-3",
       "title": "Example 3 \u2014 Real-World Linear Programming",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Represent both pigment limits and nonnegative quantities. Check the feasible corners to find 14 gallons. The region supports the model. Optimization is separate."
     },
     {
+      "edgeId": "math.alignment.im2-example-9-7-003-to-ccss-a-rei-d-12",
+      "nodeId": "math.im2.example.9.7.003",
+      "standardId": "math.standard.ccss.a-rei-d-12",
+      "title": "Example 3 \u2014 Real-World Linear Programming",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Represent both pigment limits and nonnegative quantities. Check the feasible corners to find 14 gallons. The region supports the model. Optimization is separate."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-9-8-001-to-ccss-a-rei-c-6",
       "nodeId": "math.im2.example.9.8.001",
+      "standardId": "math.standard.ccss.a-rei-c-6",
       "title": "Example 1 \u2014 Solve Using Elimination",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Eliminate z and solve the reduced pair of equations in x and y. Recover z and check all three equations. The pair is the two-variable step."
     },
     {
+      "edgeId": "math.alignment.im2-example-9-8-002-to-ccss-a-rei-c-6",
       "nodeId": "math.im2.example.9.8.002",
+      "standardId": "math.standard.ccss.a-rei-c-6",
       "title": "Example 2 \u2014 Systems with Missing Variables",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Express a and b in terms of c. Substitute both expressions in the third equation. The substitution method extends the two-variable work."
     },
     {
+      "edgeId": "math.alignment.im2-example-9-8-003-to-ccss-a-ced-a-3",
       "nodeId": "math.im2.example.9.8.003",
+      "standardId": "math.standard.ccss.a-ced-a-3",
       "title": "Example 3 \u2014 Real-World Applications",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Translate the food, arcade and trail mix conditions into systems. Interpret each triple in its units. The food and arcade models include reduced two-variable systems."
     },
     {
+      "edgeId": "math.alignment.im2-example-9-8-003-to-ccss-a-rei-c-6",
+      "nodeId": "math.im2.example.9.8.003",
+      "standardId": "math.standard.ccss.a-rei-c-6",
+      "title": "Example 3 \u2014 Real-World Applications",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Translate the food, arcade and trail mix conditions into systems. Interpret each triple in its units. The food and arcade models include reduced two-variable systems."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-9-9-001-to-ccss-a-rei-d-11",
       "nodeId": "math.im2.example.9.9.001",
+      "standardId": "math.standard.ccss.a-rei-d-11",
       "title": "Example 1 \u2014 Solve Absolute Value Equations by Graphing",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Graph the absolute difference from 4 and the line y = 5. Verify that the two intersection inputs both give 5. The graph uses one absolute value function."
     },
     {
+      "edgeId": "math.alignment.im2-example-9-9-001-to-ccss-f-if-c-7b",
+      "nodeId": "math.im2.example.9.9.001",
+      "standardId": "math.standard.ccss.f-if-c-7b",
+      "title": "Example 1 \u2014 Solve Absolute Value Equations by Graphing",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Graph the absolute difference from 4 and the line y = 5. Verify that the two intersection inputs both give 5. The graph uses one absolute value function."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-9-9-002-to-ccss-a-rei-d-11",
       "nodeId": "math.im2.example.9.9.002",
+      "standardId": "math.standard.ccss.a-rei-d-11",
       "title": "Example 2 \u2014 Solve Absolute Value Equations Using a Graphing Calculator",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Choose a window that shows both intersections and check \u221210 and 14 algebraically. The calculator task does not require explaining why equal heights solve the equation."
     },
     {
+      "edgeId": "math.alignment.im2-example-9-9-002-to-ccss-f-if-c-7b",
+      "nodeId": "math.im2.example.9.9.002",
+      "standardId": "math.standard.ccss.f-if-c-7b",
+      "title": "Example 2 \u2014 Solve Absolute Value Equations Using a Graphing Calculator",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Choose a window that shows both intersections and check \u221210 and 14 algebraically. The calculator task does not require explaining why equal heights solve the equation."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-9-9-003-to-ccss-a-rei-a-1",
       "nodeId": "math.im2.example.9.9.003",
+      "standardId": "math.standard.ccss.a-rei-a-1",
       "title": "Example 3 \u2014 Solve Absolute Value Equations Algebraically",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Divide by \u22126, solve the two linear cases and verify both values in the original equation. A check alone does not justify every transformation."
     },
     {
+      "edgeId": "math.alignment.im2-example-9-9-003-to-ccss-a-rei-b-3",
+      "nodeId": "math.im2.example.9.9.003",
+      "standardId": "math.standard.ccss.a-rei-b-3",
+      "title": "Example 3 \u2014 Solve Absolute Value Equations Algebraically",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Divide by \u22126, solve the two linear cases and verify both values in the original equation. A check alone does not justify every transformation."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-9-9-004-to-ccss-f-if-c-7b",
       "nodeId": "math.im2.example.9.9.004",
+      "standardId": "math.standard.ccss.f-if-c-7b",
       "title": "Example 4 \u2014 Solve Absolute Value Inequalities by Graphing",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Graph the absolute value function and the threshold. Use the intersections at 1 and 5 as included boundaries. The inequality also requires comparing heights."
     },
     {
+      "edgeId": "math.alignment.im2-example-9-9-004-to-ccss-a-rei-d-11",
+      "nodeId": "math.im2.example.9.9.004",
+      "standardId": "math.standard.ccss.a-rei-d-11",
+      "title": "Example 4 \u2014 Solve Absolute Value Inequalities by Graphing",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Graph the absolute value function and the threshold. Use the intersections at 1 and 5 as included boundaries. The inequality also requires comparing heights."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-9-9-005-to-ccss-f-if-c-7b",
       "nodeId": "math.im2.example.9.9.005",
+      "standardId": "math.standard.ccss.f-if-c-7b",
       "title": "Example 5 \u2014 Solve Absolute Value Inequalities Using a Graphing Calculator",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Use the intercepts at \u221220 and \u221212 to find the open rays. The second graph stays above zero. Finding intersections alone does not solve either inequality."
     },
     {
+      "edgeId": "math.alignment.im2-example-9-9-005-to-ccss-a-rei-d-11",
+      "nodeId": "math.im2.example.9.9.005",
+      "standardId": "math.standard.ccss.a-rei-d-11",
+      "title": "Example 5 \u2014 Solve Absolute Value Inequalities Using a Graphing Calculator",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Use the intercepts at \u221220 and \u221212 to find the open rays. The second graph stays above zero. Finding intersections alone does not solve either inequality."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-10-6-001-to-ccss-a-sse-a-2",
       "nodeId": "math.im2.example.10.6.001",
+      "standardId": "math.standard.ccss.a-sse-a-2",
       "title": "Example 1 \u2014 Add and Subtract Like Radicals",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The common factor \u221a(6a) lets the solution combine the coefficients 9, \u221211 and 4 for a \u2265 0."
     },
     {
+      "edgeId": "math.alignment.im2-example-10-6-002-to-ccss-n-rn-a-2",
       "nodeId": "math.im2.example.10.6.002",
+      "standardId": "math.standard.ccss.n-rn-a-2",
       "title": "Example 2 \u2014 Simplify Before Adding or Subtracting",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Extracting the square factor 4 from \u221a20 gives 2\u221a5. This exposes the common radical before subtraction."
     },
     {
+      "edgeId": "math.alignment.im2-example-10-6-002-to-ccss-a-sse-a-2",
+      "nodeId": "math.im2.example.10.6.002",
+      "standardId": "math.standard.ccss.a-sse-a-2",
+      "title": "Example 2 \u2014 Simplify Before Adding or Subtracting",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Extracting the square factor 4 from \u221a20 gives 2\u221a5. This exposes the common radical before subtraction."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-10-6-003-to-ccss-a-sse-a-2",
       "nodeId": "math.im2.example.10.6.003",
+      "standardId": "math.standard.ccss.a-sse-a-2",
       "title": "Example 3 \u2014 Apply Radical Operations to Real-World Problems",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The three trail lengths share the factor \u221a3. Adding their coefficients gives 9\u221a3 kilometers."
     },
     {
+      "edgeId": "math.alignment.im2-example-10-6-004-to-ccss-n-rn-a-2",
       "nodeId": "math.im2.example.10.6.004",
+      "standardId": "math.standard.ccss.n-rn-a-2",
       "title": "Example 4 \u2014 Multiply Radical Expressions",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The product rule gives 12\u221a56. Removing the square factor 4 gives 24\u221a14."
     },
     {
+      "edgeId": "math.alignment.im2-example-10-6-005-to-ccss-n-rn-a-2",
       "nodeId": "math.im2.example.10.6.005",
+      "standardId": "math.standard.ccss.n-rn-a-2",
       "title": "Example 5 \u2014 Distribute a Radical Over a Binomial",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The example distributes \u221a6 over the sum and simplifies \u221a60 and \u221a12. The prompt specifies the rewrite."
     },
     {
+      "edgeId": "math.alignment.im2-example-10-6-005-to-ccss-a-sse-a-2",
+      "nodeId": "math.im2.example.10.6.005",
+      "standardId": "math.standard.ccss.a-sse-a-2",
+      "title": "Example 5 \u2014 Distribute a Radical Over a Binomial",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The example distributes \u221a6 over the sum and simplifies \u221a60 and \u221a12. The prompt specifies the rewrite."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-10-7-001-to-ccss-a-rei-a-1",
       "nodeId": "math.im2.example.10.7.001",
+      "standardId": "math.standard.ccss.a-rei-a-1",
       "title": "Example 1 \u2014 Solve Exponential Equations with Common Bases",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The solution writes 512 as 2\u2079, explains why equal powers of 2 require equal exponents and checks x = 9."
     },
     {
+      "edgeId": "math.alignment.im2-example-10-7-002-to-ccss-a-rei-a-1",
       "nodeId": "math.im2.example.10.7.002",
+      "standardId": "math.standard.ccss.a-rei-a-1",
       "title": "Example 2 \u2014 Solve Equations with Exponent Operations",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The solution explains why the equal powers of 3 give 3x + 3 = 8. Solving this linear step gives x = 5/3."
     },
     {
+      "edgeId": "math.alignment.im2-example-10-7-002-to-ccss-a-rei-b-3",
+      "nodeId": "math.im2.example.10.7.002",
+      "standardId": "math.standard.ccss.a-rei-b-3",
+      "title": "Example 2 \u2014 Solve Equations with Exponent Operations",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The solution explains why the equal powers of 3 give 3x + 3 = 8. Solving this linear step gives x = 5/3."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-10-7-003-to-ccss-a-ced-a-1",
       "nodeId": "math.im2.example.10.7.003",
+      "standardId": "math.standard.ccss.a-ced-a-1",
       "title": "Example 3 \u2014 Exponential Equations in Applied Contexts",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Setting the supplied area function equal to 62.5 gives an equation in time. The solution compares powers of 10 and checks the value at 20 months."
     },
     {
+      "edgeId": "math.alignment.im2-example-10-7-003-to-ccss-a-rei-a-1",
+      "nodeId": "math.im2.example.10.7.003",
+      "standardId": "math.standard.ccss.a-rei-a-1",
+      "title": "Example 3 \u2014 Exponential Equations in Applied Contexts",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Setting the supplied area function equal to 62.5 gives an equation in time. The solution compares powers of 10 and checks the value at 20 months."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-10-7-003-to-ccss-f-if-a-2",
+      "nodeId": "math.im2.example.10.7.003",
+      "standardId": "math.standard.ccss.f-if-a-2",
+      "title": "Example 3 \u2014 Exponential Equations in Applied Contexts",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Setting the supplied area function equal to 62.5 gives an equation in time. The solution compares powers of 10 and checks the value at 20 months."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-11-4-022-to-ccss-a-apr-a-1",
       "nodeId": "math.im2.example.11.4.022",
+      "standardId": "math.standard.ccss.a-apr-a-1",
       "title": "Example 4 \u2014 Cubes of Binomials",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Multiply the square of x + 2 by x + 2. The two mixed terms explain why the proposed cube is incomplete. This is one identity."
     },
     {
+      "edgeId": "math.alignment.im2-example-11-4-022-to-ccss-a-apr-c-4",
+      "nodeId": "math.im2.example.11.4.022",
+      "standardId": "math.standard.ccss.a-apr-c-4",
+      "title": "Example 4 \u2014 Cubes of Binomials",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Multiply the square of x + 2 by x + 2. The two mixed terms explain why the proposed cube is incomplete. This is one identity."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-11-7-001-to-ccss-a-sse-a-2",
       "nodeId": "math.im2.example.11.7.001",
+      "standardId": "math.standard.ccss.a-sse-a-2",
       "title": "Example 1 \u2014 Factor Difference of Squares",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Factor w\u2074 \u2212 625 twice as a difference of squares. Stop at w\u00b2 + 25 over the integers."
     },
     {
+      "edgeId": "math.alignment.im2-example-11-7-002-to-ccss-a-sse-a-2",
       "nodeId": "math.im2.example.11.7.002",
+      "standardId": "math.standard.ccss.a-sse-a-2",
       "title": "Example 2 \u2014 Factor by Grouping",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Group the four terms to expose 2x \u2212 1. Factor the remaining difference of squares."
     },
     {
+      "edgeId": "math.alignment.im2-example-11-7-003-to-ccss-a-sse-a-2",
       "nodeId": "math.im2.example.11.7.003",
+      "standardId": "math.standard.ccss.a-sse-a-2",
       "title": "Example 3 \u2014 Apply Difference of Squares to Area Problems",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Factor x\u00b2 \u2212 25 and interpret x + 5 and x \u2212 5 as possible positive lengths when x > 5."
     },
     {
+      "edgeId": "math.alignment.im2-example-11-7-003-to-ccss-a-sse-a-1a",
+      "nodeId": "math.im2.example.11.7.003",
+      "standardId": "math.standard.ccss.a-sse-a-1a",
+      "title": "Example 3 \u2014 Apply Difference of Squares to Area Problems",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Factor x\u00b2 \u2212 25 and interpret x + 5 and x \u2212 5 as possible positive lengths when x > 5."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-11-7-004-to-ccss-a-sse-a-2",
       "nodeId": "math.im2.example.11.7.004",
+      "standardId": "math.standard.ccss.a-sse-a-2",
       "title": "Example 4 \u2014 Identify Perfect Square Trinomials",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Check that \u221256x equals \u22122 times 4x times 7. Write the trinomial as (4x \u2212 7)\u00b2."
     },
     {
+      "edgeId": "math.alignment.im2-example-11-7-005-to-ccss-a-sse-a-2",
       "nodeId": "math.im2.example.11.7.005",
+      "standardId": "math.standard.ccss.a-sse-a-2",
       "title": "Example 5 \u2014 Factor Perfect Square Trinomials",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Match the middle term 30n to twice the product of 3n and 5. Verify the square by expansion."
     },
     {
+      "edgeId": "math.alignment.im2-example-12-2-009-to-ccss-f-bf-b-3",
       "nodeId": "math.im2.example.12.2.009",
+      "standardId": "math.standard.ccss.f-bf-b-3",
       "title": "Example 5 \u2014 Transformations in Real-World Contexts",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "For a fixed displacement, 5x\u00b2 has five times the energy of x\u00b2. The example relates this vertical stretch to the narrower graph."
     },
     {
+      "edgeId": "math.alignment.im2-example-12-4-019-to-ccss-f-bf-a-1",
       "nodeId": "math.im2.example.12.4.019",
+      "standardId": "math.standard.ccss.f-bf-a-1",
       "title": "Example 7 \u2014 Write a Quadratic Function Given Three Points",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The three points determine the quadratic x\u00b2 + 2x + 1. Solving two linear equations for the remaining coefficients is an intermediate step."
     },
     {
+      "edgeId": "math.alignment.im2-example-12-4-019-to-ccss-a-rei-c-6",
+      "nodeId": "math.im2.example.12.4.019",
+      "standardId": "math.standard.ccss.a-rei-c-6",
+      "title": "Example 7 \u2014 Write a Quadratic Function Given Three Points",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The three points determine the quadratic x\u00b2 + 2x + 1. Solving two linear equations for the remaining coefficients is an intermediate step."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-12-6-001-to-ccss-a-rei-b-4b",
       "nodeId": "math.im2.example.12.6.001",
+      "standardId": "math.standard.ccss.a-rei-b-4b",
       "title": "Example 1 \u2014 Solve Quadratic Equations with the Quadratic Formula",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Substitution into the quadratic formula gives real roots 5 and \u22124. The example uses one method and a perfect-square discriminant."
     },
     {
+      "edgeId": "math.alignment.im2-example-12-6-002-to-ccss-a-rei-b-4b",
       "nodeId": "math.im2.example.12.6.002",
+      "standardId": "math.standard.ccss.a-rei-b-4b",
       "title": "Example 2 \u2014 Solve Equations Requiring Rearrangement",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Moving 6 to the left gives standard form. The formula yields two real roots with \u221a46. The example covers one solution method."
     },
     {
+      "edgeId": "math.alignment.im2-example-12-6-003-to-ccss-a-ced-a-1",
       "nodeId": "math.im2.example.12.6.003",
+      "standardId": "math.standard.ccss.a-ced-a-1",
       "title": "Example 3 \u2014 Apply Quadratic Equations to Real-World Problems",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The condition P(n) > 0 leads to the positive break-even root. Testing 5 and 6 establishes the least viable integer quantity."
     },
     {
+      "edgeId": "math.alignment.im2-example-12-6-003-to-ccss-a-rei-b-4b",
+      "nodeId": "math.im2.example.12.6.003",
+      "standardId": "math.standard.ccss.a-rei-b-4b",
+      "title": "Example 3 \u2014 Apply Quadratic Equations to Real-World Problems",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The condition P(n) > 0 leads to the positive break-even root. Testing 5 and 6 establishes the least viable integer quantity."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-12-6-004-to-ccss-a-rei-b-4b",
       "nodeId": "math.im2.example.12.6.004",
+      "standardId": "math.standard.ccss.a-rei-b-4b",
       "title": "Example 4 \u2014 Use the Discriminant",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Discriminants of \u221224 and 0 distinguish no real roots from one repeated root. The solution does not write nonreal roots."
     },
     {
+      "edgeId": "math.alignment.im2-example-12-7-001-to-ccss-a-rei-c-7",
       "nodeId": "math.im2.example.12.7.001",
+      "standardId": "math.standard.ccss.a-rei-c-7",
       "title": "Example 1 \u2014 Solve Systems by Graphing",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The horizontal line intersects the parabola at (\u22121, \u22123) and (1, \u22123). This example uses the graphical method."
     },
     {
+      "edgeId": "math.alignment.im2-example-12-7-002-to-ccss-a-rei-c-7",
       "nodeId": "math.im2.example.12.7.002",
+      "standardId": "math.standard.ccss.a-rei-c-7",
       "title": "Example 2 \u2014 Solve Systems Algebraically",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Substitution and factoring give (2, \u22123) and (3, \u22124). The example covers the algebraic method and one quadratic solution method."
     },
     {
+      "edgeId": "math.alignment.im2-example-12-7-002-to-ccss-a-rei-b-4b",
+      "nodeId": "math.im2.example.12.7.002",
+      "standardId": "math.standard.ccss.a-rei-b-4b",
+      "title": "Example 2 \u2014 Solve Systems Algebraically",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Substitution and factoring give (2, \u22123) and (3, \u22124). The example covers the algebraic method and one quadratic solution method."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-12-7-003-to-ccss-a-ced-a-3",
       "nodeId": "math.im2.example.12.7.003",
+      "standardId": "math.standard.ccss.a-ced-a-3",
       "title": "Example 3 \u2014 Real-World Systems",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The ceiling sets the constraint h(t) = 42. A negative discriminant and a maximum height of 13 feet rule out contact. The solution uses algebra."
     },
     {
+      "edgeId": "math.alignment.im2-example-12-7-003-to-ccss-a-rei-c-7",
+      "nodeId": "math.im2.example.12.7.003",
+      "standardId": "math.standard.ccss.a-rei-c-7",
+      "title": "Example 3 \u2014 Real-World Systems",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The ceiling sets the constraint h(t) = 42. A negative discriminant and a maximum height of 13 feet rule out contact. The solution uses algebra."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-12-8-001-to-ccss-f-le-a-2",
       "nodeId": "math.im2.example.12.8.001",
+      "standardId": "math.standard.ccss.f-le-a-2",
       "title": "Example 1 \u2014 Identify the Model Type from a Table",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The constant ratio 3 and initial value 2 determine an exponential fit. This table covers the exponential case only. It supplies no contextual prediction."
     },
     {
+      "edgeId": "math.alignment.im2-example-12-8-001-to-ccss-f-le-a-1",
+      "nodeId": "math.im2.example.12.8.001",
+      "standardId": "math.standard.ccss.f-le-a-1",
+      "title": "Example 1 \u2014 Identify the Model Type from a Table",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The constant ratio 3 and initial value 2 determine an exponential fit. This table covers the exponential case only. It supplies no contextual prediction."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-12-8-001-to-ccss-s-id-b-6a",
+      "nodeId": "math.im2.example.12.8.001",
+      "standardId": "math.standard.ccss.s-id-b-6a",
+      "title": "Example 1 \u2014 Identify the Model Type from a Table",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The constant ratio 3 and initial value 2 determine an exponential fit. This table covers the exponential case only. It supplies no contextual prediction."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-12-8-002-to-ccss-s-id-b-6a",
       "nodeId": "math.im2.example.12.8.002",
+      "standardId": "math.standard.ccss.s-id-b-6a",
       "title": "Example 2 \u2014 Model Data with a Quadratic Function",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Second differences determine the quadratic coefficient. The fitted ball-height model has a flight domain from launch at 0 to landing at 4 seconds."
     },
     {
+      "edgeId": "math.alignment.im2-example-12-8-002-to-ccss-f-if-b-5",
+      "nodeId": "math.im2.example.12.8.002",
+      "standardId": "math.standard.ccss.f-if-b-5",
+      "title": "Example 2 \u2014 Model Data with a Quadratic Function",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Second differences determine the quadratic coefficient. The fitted ball-height model has a flight domain from launch at 0 to landing at 4 seconds."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-12-8-003-to-ccss-s-id-b-6a",
       "nodeId": "math.im2.example.12.8.003",
+      "standardId": "math.standard.ccss.s-id-b-6a",
       "title": "Example 3 \u2014 Use Regression to Find the Best Model",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The drone example compares linear and quadratic fits and identifies the prediction at 7 seconds as extrapolation beyond the observations."
     },
     {
+      "edgeId": "math.alignment.im2-example-12-9-001-to-ccss-f-bf-a-1b",
       "nodeId": "math.im2.example.12.9.001",
+      "standardId": "math.standard.ccss.f-bf-a-1b",
       "title": "Example 1 \u2014 Add and Subtract Functions",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The functions share a real input. Adding f and g and subtracting h from g give two polynomial functions."
     },
     {
+      "edgeId": "math.alignment.im2-example-12-9-002-to-ccss-f-bf-a-1c",
       "nodeId": "math.im2.example.12.9.002",
+      "standardId": "math.standard.ccss.f-bf-a-1c",
       "title": "Example 2 \u2014 Compose Functions",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The example substitutes each function into the other. Reversing the order changes the rule. This is the additional composition standard (+)."
     },
     {
       "edgeId": "math.im2.skill.1.1.perpendicular-bisector-equidistance.aligned-to-standard",
@@ -6682,322 +7086,526 @@
       "reason": "The question applies the theorem. It does not assess the proof required for full standard mastery."
     },
     {
+      "edgeId": "math.alignment.im2-skill-7-7-source-objective-1-to-ccss-s-cp-b-6",
       "nodeId": "math.im2.skill.7.7.source-objective-1",
+      "standardId": "math.standard.ccss.s-cp-b-6",
       "title": "Calculate conditional probabilities using the definition $P(B | A) = \\frac{P(A \\cap B)}{P(A)}$.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Divide the intersection probability by the positive probability of the given event. Interpret the fraction within the restricted sample."
     },
     {
+      "edgeId": "math.alignment.im2-skill-7-7-source-objective-2-to-ccss-s-cp-b-6",
       "nodeId": "math.im2.skill.7.7.source-objective-2",
+      "standardId": "math.standard.ccss.s-cp-b-6",
       "title": "Find probabilities given new information that restricts the sample space.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Restrict the possible outcomes to those satisfying the condition. Count the favorable outcomes within that group."
     },
     {
+      "edgeId": "math.alignment.im2-skill-7-7-source-objective-3-to-ccss-s-cp-a-3",
       "nodeId": "math.im2.skill.7.7.source-objective-3",
+      "standardId": "math.standard.ccss.s-cp-a-3",
       "title": "Determine whether two events are independent using conditional probability.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Compare the conditional probability with the marginal probability. Use a positive conditioning probability for this comparison."
     },
     {
+      "edgeId": "math.alignment.im2-skill-7-7-source-objective-3-to-ccss-s-cp-b-6",
+      "nodeId": "math.im2.skill.7.7.source-objective-3",
+      "standardId": "math.standard.ccss.s-cp-b-6",
+      "title": "Determine whether two events are independent using conditional probability.",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Compare the conditional probability with the marginal probability. Use a positive conditioning probability for this comparison."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-7-7-source-objective-4-to-ccss-s-cp-b-6",
       "nodeId": "math.im2.skill.7.7.source-objective-4",
+      "standardId": "math.standard.ccss.s-cp-b-6",
       "title": "Apply conditional probability to real-world scenarios involving Venn diagrams and two-way tables.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Use the library and home study counts to compute 6/18 and 6/42. Explain how the given event changes the denominator."
     },
     {
+      "edgeId": "math.alignment.im2-skill-7-8-source-objective-1-to-ccss-s-id-b-5",
       "nodeId": "math.im2.skill.7.8.source-objective-1",
+      "standardId": "math.standard.ccss.s-id-b-5",
       "title": "Create and interpret two-way frequency tables.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Organize responses by two categories. Read joint counts and marginal totals from the table."
     },
     {
+      "edgeId": "math.alignment.im2-skill-7-8-source-objective-1-to-ccss-s-cp-a-4",
+      "nodeId": "math.im2.skill.7.8.source-objective-1",
+      "standardId": "math.standard.ccss.s-cp-a-4",
+      "title": "Create and interpret two-way frequency tables.",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Organize responses by two categories. Read joint counts and marginal totals from the table."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-7-8-source-objective-2-to-ccss-s-id-b-5",
       "nodeId": "math.im2.skill.7.8.source-objective-2",
+      "standardId": "math.standard.ccss.s-id-b-5",
       "title": "Construct and interpret relative frequency tables (by row, by column, and overall).",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Compute relative frequencies using the overall total or the appropriate nonzero row or column total."
     },
     {
+      "edgeId": "math.alignment.im2-skill-7-8-source-objective-3-to-ccss-s-cp-a-4",
       "nodeId": "math.im2.skill.7.8.source-objective-3",
+      "standardId": "math.standard.ccss.s-cp-a-4",
       "title": "Find conditional probabilities from two-way tables.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Restrict a two-way table to the given category. Use its nonzero total to find the requested conditional probability."
     },
     {
+      "edgeId": "math.alignment.im2-skill-7-8-source-objective-3-to-ccss-s-cp-b-6",
+      "nodeId": "math.im2.skill.7.8.source-objective-3",
+      "standardId": "math.standard.ccss.s-cp-b-6",
+      "title": "Find conditional probabilities from two-way tables.",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Restrict a two-way table to the given category. Use its nonzero total to find the requested conditional probability."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-7-8-source-objective-4-to-ccss-s-cp-a-4",
       "nodeId": "math.im2.skill.7.8.source-objective-4",
+      "standardId": "math.standard.ccss.s-cp-a-4",
       "title": "Determine whether two events are independent using two-way table data.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Compare a conditional proportion from the table with the overall proportion to test independence in the observed data."
     },
     {
+      "edgeId": "math.alignment.im2-skill-7-8-source-objective-4-to-ccss-s-cp-a-3",
+      "nodeId": "math.im2.skill.7.8.source-objective-4",
+      "standardId": "math.standard.ccss.s-cp-a-3",
+      "title": "Determine whether two events are independent using two-way table data.",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Compare a conditional proportion from the table with the overall proportion to test independence in the observed data."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-8-7-source-objective-1-to-ccss-f-bf-b-3",
       "nodeId": "math.im2.skill.8.7.source-objective-1",
+      "standardId": "math.standard.ccss.f-bf-b-3",
       "title": "Describe translations (shifts) of functions as they relate to the parent function.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Determine the direction and size of horizontal and vertical shifts from the parent function."
     },
     {
+      "edgeId": "math.alignment.im2-skill-8-7-source-objective-2-to-ccss-f-bf-b-3",
       "nodeId": "math.im2.skill.8.7.source-objective-2",
+      "standardId": "math.standard.ccss.f-bf-b-3",
       "title": "Describe dilations and reflections of functions.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Distinguish changes to the input and output. Explain the effects on scale and reflection."
     },
     {
+      "edgeId": "math.alignment.im2-skill-8-7-source-objective-3-to-ccss-f-bf-b-3",
       "nodeId": "math.im2.skill.8.7.source-objective-3",
+      "standardId": "math.standard.ccss.f-bf-b-3",
       "title": "Write equations for transformed functions given their graphs.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Use the features of a graph to determine the transformation parameters and write the equation."
     },
     {
+      "edgeId": "math.alignment.im2-skill-8-7-source-objective-4-to-ccss-f-bf-b-3",
       "nodeId": "math.im2.skill.8.7.source-objective-4",
+      "standardId": "math.standard.ccss.f-bf-b-3",
       "title": "Apply transformations to model real-world situations.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Write an absolute value model for the roof cross section. Interpreting a supplied delivery formula alone does not establish model construction."
     },
     {
+      "edgeId": "math.alignment.im2-skill-8-7-source-objective-4-to-ccss-f-bf-a-1a",
+      "nodeId": "math.im2.skill.8.7.source-objective-4",
+      "standardId": "math.standard.ccss.f-bf-a-1a",
+      "title": "Apply transformations to model real-world situations.",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Write an absolute value model for the roof cross section. Interpreting a supplied delivery formula alone does not establish model construction."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-9-6-source-objective-1-to-ccss-a-rei-d-12",
       "nodeId": "math.im2.skill.9.6.source-objective-1",
+      "standardId": "math.standard.ccss.a-rei-d-12",
       "title": "Graph systems of two or more linear inequalities and identify the overlapping solution region.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Draw the boundary lines and intersect the half-planes. Examples 1 and 2 cover two and three constraints."
     },
     {
+      "edgeId": "math.alignment.im2-skill-9-6-source-objective-2-to-ccss-a-rei-d-12",
       "nodeId": "math.im2.skill.9.6.source-objective-2",
+      "standardId": "math.standard.ccss.a-rei-d-12",
       "title": "Determine whether a given ordered pair satisfies a system of inequalities.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Test (0, 1) against both inequalities in Example 1. Checking membership does not require drawing the region."
     },
     {
+      "edgeId": "math.alignment.im2-skill-9-6-source-objective-3-to-ccss-a-ced-a-3",
       "nodeId": "math.im2.skill.9.6.source-objective-3",
+      "standardId": "math.standard.ccss.a-ced-a-3",
       "title": "Write systems of inequalities to represent real-world constraints involving two quantities.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Represent the venue capacity and revenue target with two inequalities. Restrict both ticket counts to nonnegative integers."
     },
     {
+      "edgeId": "math.alignment.im2-skill-9-6-source-objective-4-to-ccss-a-ced-a-3",
       "nodeId": "math.im2.skill.9.6.source-objective-4",
+      "standardId": "math.standard.ccss.a-ced-a-3",
       "title": "Apply systems of inequalities to solve problems involving maximum capacity, minimum revenue, and time allocation.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Check the proposed ticket counts against both the capacity and revenue limits. Example 3 needs no graph. Test time allocation separately."
     },
     {
+      "edgeId": "math.alignment.im2-skill-9-7-source-objective-1-to-ccss-a-rei-d-12",
       "nodeId": "math.im2.skill.9.7.source-objective-1",
+      "standardId": "math.standard.ccss.a-rei-d-12",
       "title": "Graph a system of linear inequalities and identify the vertices of the feasible region.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Graph the common solution region and find the boundary intersections that give its vertices. Example 1 has four feasible corners."
     },
     {
       "nodeId": "math.im2.skill.9.7.source-objective-2",
       "title": "Evaluate a linear objective function at each vertex to find the maximum and minimum values.",
       "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "reason": "Example 1 compares the four values of 3x \u2212 2y at feasible vertices. This step alone neither models the constraints nor assesses whether a solution is viable."
     },
     {
+      "edgeId": "math.alignment.im2-skill-9-7-source-objective-3-to-ccss-a-ced-a-3",
       "nodeId": "math.im2.skill.9.7.source-objective-3",
+      "standardId": "math.standard.ccss.a-ced-a-3",
       "title": "Set up a system of inequalities from a real-world scenario involving resource constraints.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Write the two pigment limits from the available quantities and the amounts needed for each paint. Include nonnegative production."
     },
     {
+      "edgeId": "math.alignment.im2-skill-9-7-source-objective-4-to-ccss-a-ced-a-3",
       "nodeId": "math.im2.skill.9.7.source-objective-4",
+      "standardId": "math.standard.ccss.a-ced-a-3",
       "title": "Apply linear programming to optimize quantities such as profit, cost, or production in applied problems.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Use the pigment limits to locate feasible corners and compare total gallons. The standards support constraints and the region. They do not assess optimization itself."
     },
     {
+      "edgeId": "math.alignment.im2-skill-9-7-source-objective-4-to-ccss-a-rei-d-12",
+      "nodeId": "math.im2.skill.9.7.source-objective-4",
+      "standardId": "math.standard.ccss.a-rei-d-12",
+      "title": "Apply linear programming to optimize quantities such as profit, cost, or production in applied problems.",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Use the pigment limits to locate feasible corners and compare total gallons. The standards support constraints and the region. They do not assess optimization itself."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-9-8-source-objective-1-to-ccss-a-rei-c-6",
       "nodeId": "math.im2.skill.9.8.source-objective-1",
+      "standardId": "math.standard.ccss.a-rei-c-6",
       "title": "Solve systems of three linear equations with three variables using elimination and substitution.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Eliminate one unknown in Example 1 and substitute in Example 2. The two-variable method supports the three-variable extension."
     },
     {
+      "edgeId": "math.alignment.im2-skill-9-8-source-objective-2-to-ccss-a-ced-a-3",
       "nodeId": "math.im2.skill.9.8.source-objective-2",
+      "standardId": "math.standard.ccss.a-ced-a-3",
       "title": "Set up and solve real-world problems that lead to systems of three equations in three variables.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Convert the arcade prices or mixture requirements into three equations. Solve for a combination that meets all three conditions."
     },
     {
+      "edgeId": "math.alignment.im2-skill-9-8-source-objective-3-to-ccss-a-ced-a-3",
       "nodeId": "math.im2.skill.9.8.source-objective-3",
+      "standardId": "math.standard.ccss.a-ced-a-3",
       "title": "Interpret solutions as ordered triples in the context of applied problems.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Interpret the triple as three prices or ingredient masses. Check that it meets the cost and quantity conditions in Example 3."
     },
     {
+      "edgeId": "math.alignment.im2-skill-9-9-source-objective-1-to-ccss-a-rei-d-11",
       "nodeId": "math.im2.skill.9.9.source-objective-1",
+      "standardId": "math.standard.ccss.a-rei-d-11",
       "title": "Solve absolute value equations by graphing the related function and identifying intersection points with a horizontal line.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Explain how the common heights of the absolute value graph and a horizontal line identify the two solution inputs in Example 1."
     },
     {
+      "edgeId": "math.alignment.im2-skill-9-9-source-objective-2-to-ccss-a-rei-b-3",
       "nodeId": "math.im2.skill.9.9.source-objective-2",
+      "standardId": "math.standard.ccss.a-rei-b-3",
       "title": "Solve absolute value equations algebraically by isolating the absolute value expression and considering both positive and negative cases.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Isolate the absolute value in Example 3. Solve each resulting linear equation and check both answers. The original equation is nonlinear."
     },
     {
       "nodeId": "math.im2.skill.9.9.source-objective-3",
       "title": "Solve absolute value inequalities by graphing and by using a graphing calculator to identify solution regions.",
       "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "reason": "Examples 4 and 5 compare graph heights to select intervals or rays. A standard for solving equations at intersections does not cover this inequality decision."
     },
     {
+      "edgeId": "math.alignment.im2-skill-9-9-source-objective-4-to-ccss-a-ced-a-1",
       "nodeId": "math.im2.skill.9.9.source-objective-4",
+      "standardId": "math.standard.ccss.a-ced-a-1",
       "title": "Write absolute value equations and inequalities to model real-world tolerance and range problems.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The mixed exercises model package weight tolerance and orbital distance ranges. These tasks use one variable with an absolute value constraint."
     },
     {
       "nodeId": "math.im2.skill.9.9.source-objective-5",
       "title": "Recognize when an absolute value equation or inequality has no solution or all real numbers as its solution set.",
       "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "reason": "Example 5 uses a positive minimum to rule out any solution. A negative threshold can make a greater-than inequality true for every input. No proposed code covers both classifications."
     },
     {
+      "edgeId": "math.alignment.im2-skill-10-6-source-objective-1-to-ccss-a-sse-a-2",
       "nodeId": "math.im2.skill.10.6.source-objective-1",
+      "standardId": "math.standard.ccss.a-sse-a-2",
       "title": "Add and subtract radical expressions by combining like radicals",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Example 1 uses the common factor \u221a(6a) to combine coefficients. The radical stays the same. This task does not test exponent laws."
     },
     {
+      "edgeId": "math.alignment.im2-skill-10-6-source-objective-2-to-ccss-n-rn-a-2",
       "nodeId": "math.im2.skill.10.6.source-objective-2",
+      "standardId": "math.standard.ccss.n-rn-a-2",
       "title": "Simplify radical expressions before adding or subtracting",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Example 2 extracts a square factor from \u221a20 before combining terms. This checks the radical rewrite within the subtraction."
     },
     {
+      "edgeId": "math.alignment.im2-skill-10-6-source-objective-3-to-ccss-n-rn-a-2",
       "nodeId": "math.im2.skill.10.6.source-objective-3",
+      "standardId": "math.standard.ccss.n-rn-a-2",
       "title": "Multiply radical expressions and distribute radicals over binomials",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Examples 4 and 5 use the square-root product rule and remove square factors. Distribution is a separate arithmetic step."
     },
     {
+      "edgeId": "math.alignment.im2-skill-10-6-source-objective-4-to-ccss-n-rn-a-2",
       "nodeId": "math.im2.skill.10.6.source-objective-4",
+      "standardId": "math.standard.ccss.n-rn-a-2",
       "title": "Apply operations with radicals to solve real-world geometry and measurement problems",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Problem 45a uses t = (1/4)\u221ah. The ball from 288 feet lands first. The time difference is (\u221a800 \u2212 \u221a288)/4 = 2\u221a2 seconds. The radical rewrite gives component evidence."
     },
     {
+      "edgeId": "math.alignment.im2-skill-10-7-source-objective-1-to-ccss-a-ced-a-1",
       "nodeId": "math.im2.skill.10.7.source-objective-1",
+      "standardId": "math.standard.ccss.a-ced-a-1",
       "title": "Solve exponential equations by writing both sides with a common base.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Matching bases rewrites exponential expressions and lets students solve a supplied equation. That step alone does not require creating a model."
     },
     {
+      "edgeId": "math.alignment.im2-skill-10-7-source-objective-1-to-ccss-a-sse-b-3c",
+      "nodeId": "math.im2.skill.10.7.source-objective-1",
+      "standardId": "math.standard.ccss.a-sse-b-3c",
+      "title": "Solve exponential equations by writing both sides with a common base.",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Matching bases rewrites exponential expressions and lets students solve a supplied equation. That step alone does not require creating a model."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-10-7-source-objective-2-to-ccss-a-sse-b-3c",
       "nodeId": "math.im2.skill.10.7.source-objective-2",
+      "standardId": "math.standard.ccss.a-sse-b-3c",
       "title": "Apply properties of exponents to rewrite exponential expressions.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Use a common base to rewrite exponential expressions. A variable exponent does not establish the rule for numerical expressions with integer exponents."
     },
     {
+      "edgeId": "math.alignment.im2-skill-10-7-source-objective-3-to-ccss-f-le-b-5",
       "nodeId": "math.im2.skill.10.7.source-objective-3",
+      "standardId": "math.standard.ccss.f-le-b-5",
       "title": "Interpret exponential models in real-world contexts involving growth and decay.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The area and website models use a starting value and a fixed factor over equal intervals. The prompts focus on finding a time rather than explaining every parameter."
     },
     {
+      "edgeId": "math.alignment.im2-skill-10-7-source-objective-3-to-ccss-f-le-a-1c",
+      "nodeId": "math.im2.skill.10.7.source-objective-3",
+      "standardId": "math.standard.ccss.f-le-a-1c",
+      "title": "Interpret exponential models in real-world contexts involving growth and decay.",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The area and website models use a starting value and a fixed factor over equal intervals. The prompts focus on finding a time rather than explaining every parameter."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-10-7-source-objective-4-to-ccss-a-ced-a-1",
       "nodeId": "math.im2.skill.10.7.source-objective-4",
+      "standardId": "math.standard.ccss.a-ced-a-1",
       "title": "Use exponential equations to solve for unknown quantities in applied problems.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The website task asks for an equation with 96 initial visits and a five-day doubling time. The student must determine when visits reach 12,288."
     },
     {
+      "edgeId": "math.alignment.im2-skill-11-7-source-objective-1-to-ccss-a-sse-a-2",
       "nodeId": "math.im2.skill.11.7.source-objective-1",
+      "standardId": "math.standard.ccss.a-sse-a-2",
       "title": "Factor polynomials using the difference of squares pattern, including repeated application and factoring by grouping.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Factor a fourth power by applying the difference of squares twice. Group four terms in Example 2 to expose the same pattern."
     },
     {
+      "edgeId": "math.alignment.im2-skill-11-7-source-objective-2-to-ccss-a-sse-a-2",
       "nodeId": "math.im2.skill.11.7.source-objective-2",
+      "standardId": "math.standard.ccss.a-sse-a-2",
       "title": "Recognize perfect square trinomials by verifying the relationship between the first, middle, and last terms, then factor them.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Check the sign and magnitude of the middle term against twice the product of the two roots. Examples 4 and 5 show both signs."
     },
     {
+      "edgeId": "math.alignment.im2-skill-11-7-source-objective-3-to-ccss-a-sse-a-2",
       "nodeId": "math.im2.skill.11.7.source-objective-3",
+      "standardId": "math.standard.ccss.a-sse-a-2",
       "title": "Identify prime polynomials that cannot be factored over the integers.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Example 1 stops at w\u00b2 + 25 because this quadratic has no real roots. Failure to match a special pattern alone does not establish irreducibility."
     },
     {
+      "edgeId": "math.alignment.im2-skill-11-7-source-objective-4-to-ccss-a-sse-a-2",
       "nodeId": "math.im2.skill.11.7.source-objective-4",
+      "standardId": "math.standard.ccss.a-sse-a-2",
       "title": "Apply special factoring patterns to solve real-world area and volume problems.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Factor x\u00b2 \u2212 25 and interpret two possible rectangle dimensions in Example 3. Check volume separately in the mixed exercises."
     },
     {
+      "edgeId": "math.alignment.im2-skill-11-7-source-objective-4-to-ccss-g-mg-a-1",
+      "nodeId": "math.im2.skill.11.7.source-objective-4",
+      "standardId": "math.standard.ccss.g-mg-a-1",
+      "title": "Apply special factoring patterns to solve real-world area and volume problems.",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Factor x\u00b2 \u2212 25 and interpret two possible rectangle dimensions in Example 3. Check volume separately in the mixed exercises."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-12-6-source-objective-1-to-ccss-a-rei-b-4b",
       "nodeId": "math.im2.skill.12.6.source-objective-1",
+      "standardId": "math.standard.ccss.a-rei-b-4b",
       "title": "Apply the Quadratic Formula to solve quadratic equations written in standard form.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The first two examples use the quadratic formula for real roots. They cover one method and omit the complex cases."
     },
     {
+      "edgeId": "math.alignment.im2-skill-12-6-source-objective-2-to-ccss-a-rei-b-4b",
       "nodeId": "math.im2.skill.12.6.source-objective-2",
+      "standardId": "math.standard.ccss.a-rei-b-4b",
       "title": "Use the discriminant to determine the number and type of solutions of a quadratic equation.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Example 4 uses the sign of the discriminant to count real roots. It does not require writing a complex conjugate pair."
     },
     {
+      "edgeId": "math.alignment.im2-skill-12-6-source-objective-3-to-ccss-a-ced-a-1",
       "nodeId": "math.im2.skill.12.6.source-objective-3",
+      "standardId": "math.standard.ccss.a-ced-a-1",
       "title": "Solve real-world problems modeled by quadratic equations, including business, physics, and geometry contexts.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The profit problem requires a positive-profit inequality and an integer answer. The quadratic roots locate the boundary."
     },
     {
+      "edgeId": "math.alignment.im2-skill-12-6-source-objective-3-to-ccss-a-rei-b-4b",
+      "nodeId": "math.im2.skill.12.6.source-objective-3",
+      "standardId": "math.standard.ccss.a-rei-b-4b",
+      "title": "Solve real-world problems modeled by quadratic equations, including business, physics, and geometry contexts.",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The profit problem requires a positive-profit inequality and an integer answer. The quadratic roots locate the boundary."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-12-7-source-objective-1-to-ccss-a-rei-c-7",
       "nodeId": "math.im2.skill.12.7.source-objective-1",
+      "standardId": "math.standard.ccss.a-rei-c-7",
       "title": "Solve a system of linear and quadratic equations by graphing, identifying intersection points of the parabola and line.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The graph gives both intersection points of the parabola and the horizontal line. Check algebraic solving separately."
     },
     {
+      "edgeId": "math.alignment.im2-skill-12-7-source-objective-2-to-ccss-a-rei-c-7",
       "nodeId": "math.im2.skill.12.7.source-objective-2",
+      "standardId": "math.standard.ccss.a-rei-c-7",
       "title": "Solve a system of linear and quadratic equations algebraically by substitution or elimination.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Substitution in Example 2 gives a factorable quadratic and two ordered pairs. Check the graphical method separately."
     },
     {
+      "edgeId": "math.alignment.im2-skill-12-7-source-objective-3-to-ccss-a-rei-c-7",
       "nodeId": "math.im2.skill.12.7.source-objective-3",
+      "standardId": "math.standard.ccss.a-rei-c-7",
       "title": "Interpret real-world scenarios involving parabolic and linear relationships to find solution points and explain their meaning in context.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The baton problem asks whether the height reaches the ceiling. Interpreting a missing intersection checks feasibility for one constraint."
     },
     {
+      "edgeId": "math.alignment.im2-skill-12-7-source-objective-3-to-ccss-a-ced-a-3",
+      "nodeId": "math.im2.skill.12.7.source-objective-3",
+      "standardId": "math.standard.ccss.a-ced-a-3",
+      "title": "Interpret real-world scenarios involving parabolic and linear relationships to find solution points and explain their meaning in context.",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The baton problem asks whether the height reaches the ceiling. Interpreting a missing intersection checks feasibility for one constraint."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-12-8-source-objective-1-to-ccss-s-id-b-6a",
       "nodeId": "math.im2.skill.12.8.source-objective-1",
+      "standardId": "math.standard.ccss.s-id-b-6a",
       "title": "Identify whether data is best modeled by a linear, quadratic, or exponential function by examining patterns in tables",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "First differences, second differences and ratios suggest model families for equally spaced inputs. Selection alone does not fit or apply a model."
     },
     {
+      "edgeId": "math.alignment.im2-skill-12-8-source-objective-2-to-ccss-s-id-b-6a",
       "nodeId": "math.im2.skill.12.8.source-objective-2",
+      "standardId": "math.standard.ccss.s-id-b-6a",
       "title": "Write equations that model data using first/second differences and ratios",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The table analysis builds a linear function. Example 1 builds an exponential function. Example 2 fits a quadratic. Writing the rules covers the fitting step."
     },
     {
+      "edgeId": "math.alignment.im2-skill-12-8-source-objective-2-to-ccss-f-le-a-2",
+      "nodeId": "math.im2.skill.12.8.source-objective-2",
+      "standardId": "math.standard.ccss.f-le-a-2",
+      "title": "Write equations that model data using first/second differences and ratios",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The table analysis builds a linear function. Example 1 builds an exponential function. Example 2 fits a quadratic. Writing the rules covers the fitting step."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-12-8-source-objective-3-to-ccss-s-id-b-6a",
       "nodeId": "math.im2.skill.12.8.source-objective-3",
+      "standardId": "math.standard.ccss.s-id-b-6a",
       "title": "Use regression equations to make predictions and interpret the coefficient of determination (R\u00b2)",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The student compares fitted models and predicts drone height outside the measured interval. R\u00b2 measures fit here. It is distinct from the linear correlation coefficient."
     },
     {
+      "edgeId": "math.alignment.im2-skill-12-9-source-objective-1-to-ccss-f-bf-a-1b",
       "nodeId": "math.im2.skill.12.9.source-objective-1",
+      "standardId": "math.standard.ccss.f-bf-a-1b",
       "title": "Add and subtract functions to create new functions.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Example 1 combines polynomial functions at the same input. The ticket task uses sums and differences for cost and profit."
     },
     {
+      "edgeId": "math.alignment.im2-skill-12-9-source-objective-2-to-ccss-f-bf-a-1b",
       "nodeId": "math.im2.skill.12.9.source-objective-2",
-      "title": "Multiply (compose) functions and interpret the result in context.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "standardId": "math.standard.ccss.f-bf-a-1b",
+      "title": "Distinguish function multiplication from composition. Interpret composition in context.",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The box area multiplies length by width at the same input. Keep this arithmetic step separate from composition."
     },
     {
+      "edgeId": "math.alignment.im2-skill-12-9-source-objective-2-to-ccss-f-bf-a-1c",
+      "nodeId": "math.im2.skill.12.9.source-objective-2",
+      "standardId": "math.standard.ccss.f-bf-a-1c",
+      "title": "Distinguish function multiplication from composition. Interpret composition in context.",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Use the sensor task to compare the two substitution orders. Interpreting the order alone does not prove that the student can compose functions. This standard is additional (+)."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-12-9-source-objective-3-to-ccss-f-bf-a-1b",
       "nodeId": "math.im2.skill.12.9.source-objective-3",
+      "standardId": "math.standard.ccss.f-bf-a-1b",
       "title": "Write real-world scenarios as combined functions representing total quantity, difference, or composite relationships.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The ticket model adds expenses and subtracts total cost from revenue. This arithmetic link excludes the separate composition task."
     },
     {
+      "edgeId": "math.alignment.im2-skill-12-9-source-objective-4-to-ccss-f-if-b-5",
       "nodeId": "math.im2.skill.12.9.source-objective-4",
+      "standardId": "math.standard.ccss.f-if-b-5",
       "title": "Analyze how function operations affect domain restrictions.",
-      "issue": "ALIGNMENT_MISSING",
-      "reason": "Review the source objective and identify the exact supported scope before assigning standards."
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Both box dimensions must stay positive, so 0 < x < 6. The two compositions in the sensor task require separate input checks."
     },
     {
       "edgeId": "math.alignment.im2-example-13-4-021-to-ccss-f-tf-c-9",

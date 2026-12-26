@@ -3,7 +3,7 @@
     "course": "im2",
     "description": "Generator availability and definition coverage. These counts do not certify reviewed standards alignment or runtime practice readiness.",
     "totalSkills": 209,
-    "standardsGapCount": 53,
+    "standardsGapCount": 3,
     "generatorReadyCount": 1
   },
   "skills": [
@@ -2730,8 +2730,10 @@
       "module": "7",
       "lesson": "7",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.s-cp-b-6"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -2745,8 +2747,10 @@
       "module": "7",
       "lesson": "7",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.s-cp-b-6"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -2760,8 +2764,11 @@
       "module": "7",
       "lesson": "7",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.s-cp-a-3",
+          "math.standard.ccss.s-cp-b-6"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -2775,11 +2782,15 @@
       "module": "7",
       "lesson": "7",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.s-cp-b-6"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
-      "prerequisites": [],
+      "prerequisites": [
+        "math.im2.skill.7.7.source-objective-2"
+      ],
       "generatorStatus": "not_implemented",
       "rendererKey": "",
       "independentPracticeReady": false
@@ -2790,8 +2801,11 @@
       "module": "7",
       "lesson": "8",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.s-id-b-5",
+          "math.standard.ccss.s-cp-a-4"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -2805,8 +2819,10 @@
       "module": "7",
       "lesson": "8",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.s-id-b-5"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -2820,8 +2836,11 @@
       "module": "7",
       "lesson": "8",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.s-cp-a-4",
+          "math.standard.ccss.s-cp-b-6"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -2835,8 +2854,11 @@
       "module": "7",
       "lesson": "8",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.s-cp-a-4",
+          "math.standard.ccss.s-cp-a-3"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -2850,8 +2872,10 @@
       "module": "8",
       "lesson": "7",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.f-bf-b-3"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -2865,8 +2889,10 @@
       "module": "8",
       "lesson": "7",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.f-bf-b-3"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -2880,8 +2906,10 @@
       "module": "8",
       "lesson": "7",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.f-bf-b-3"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -2895,8 +2923,11 @@
       "module": "8",
       "lesson": "7",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.f-bf-b-3",
+          "math.standard.ccss.f-bf-a-1a"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -2910,8 +2941,10 @@
       "module": "9",
       "lesson": "6",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-d-12"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -2925,8 +2958,10 @@
       "module": "9",
       "lesson": "6",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-d-12"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -2940,8 +2975,10 @@
       "module": "9",
       "lesson": "6",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.a-ced-a-3"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -2955,8 +2992,10 @@
       "module": "9",
       "lesson": "6",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.a-ced-a-3"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -2970,11 +3009,15 @@
       "module": "9",
       "lesson": "7",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-d-12"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
-      "prerequisites": [],
+      "prerequisites": [
+        "math.im2.skill.9.6.source-objective-1"
+      ],
       "generatorStatus": "not_implemented",
       "rendererKey": "",
       "independentPracticeReady": false
@@ -3000,8 +3043,10 @@
       "module": "9",
       "lesson": "7",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.a-ced-a-3"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -3015,8 +3060,11 @@
       "module": "9",
       "lesson": "7",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.a-ced-a-3",
+          "math.standard.ccss.a-rei-d-12"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -3030,8 +3078,10 @@
       "module": "9",
       "lesson": "8",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-c-6"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -3045,8 +3095,10 @@
       "module": "9",
       "lesson": "8",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.a-ced-a-3"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -3060,8 +3112,10 @@
       "module": "9",
       "lesson": "8",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.a-ced-a-3"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -3075,8 +3129,10 @@
       "module": "9",
       "lesson": "9",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-d-11"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -3090,8 +3146,10 @@
       "module": "9",
       "lesson": "9",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-b-3"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -3120,8 +3178,10 @@
       "module": "9",
       "lesson": "9",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.a-ced-a-1"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -3150,8 +3210,10 @@
       "module": "10",
       "lesson": "6",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.a-sse-a-2"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -3165,11 +3227,15 @@
       "module": "10",
       "lesson": "6",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.n-rn-a-2"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
-      "prerequisites": [],
+      "prerequisites": [
+        "math.im2.skill.10.6.source-objective-1"
+      ],
       "generatorStatus": "not_implemented",
       "rendererKey": "",
       "independentPracticeReady": false
@@ -3180,8 +3246,10 @@
       "module": "10",
       "lesson": "6",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.n-rn-a-2"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -3195,8 +3263,10 @@
       "module": "10",
       "lesson": "6",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.n-rn-a-2"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -3210,8 +3280,11 @@
       "module": "10",
       "lesson": "7",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.a-ced-a-1",
+          "math.standard.ccss.a-sse-b-3c"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -3225,8 +3298,10 @@
       "module": "10",
       "lesson": "7",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.a-sse-b-3c"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -3240,8 +3315,11 @@
       "module": "10",
       "lesson": "7",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.f-le-b-5",
+          "math.standard.ccss.f-le-a-1c"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -3255,8 +3333,10 @@
       "module": "10",
       "lesson": "7",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.a-ced-a-1"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -3270,8 +3350,10 @@
       "module": "11",
       "lesson": "7",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.a-sse-a-2"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -3285,8 +3367,10 @@
       "module": "11",
       "lesson": "7",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.a-sse-a-2"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -3300,8 +3384,10 @@
       "module": "11",
       "lesson": "7",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.a-sse-a-2"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -3315,8 +3401,11 @@
       "module": "11",
       "lesson": "7",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.a-sse-a-2",
+          "math.standard.ccss.g-mg-a-1"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -3330,8 +3419,10 @@
       "module": "12",
       "lesson": "6",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-b-4b"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -3345,8 +3436,10 @@
       "module": "12",
       "lesson": "6",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-b-4b"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -3360,8 +3453,11 @@
       "module": "12",
       "lesson": "6",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.a-ced-a-1",
+          "math.standard.ccss.a-rei-b-4b"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -3375,8 +3471,10 @@
       "module": "12",
       "lesson": "7",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-c-7"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -3390,8 +3488,10 @@
       "module": "12",
       "lesson": "7",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-c-7"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -3405,8 +3505,11 @@
       "module": "12",
       "lesson": "7",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-c-7",
+          "math.standard.ccss.a-ced-a-3"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -3420,8 +3523,10 @@
       "module": "12",
       "lesson": "8",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.s-id-b-6a"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -3435,8 +3540,11 @@
       "module": "12",
       "lesson": "8",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.s-id-b-6a",
+          "math.standard.ccss.f-le-a-2"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -3450,8 +3558,10 @@
       "module": "12",
       "lesson": "8",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.s-id-b-6a"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -3465,8 +3575,10 @@
       "module": "12",
       "lesson": "9",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.f-bf-a-1b"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -3476,12 +3588,15 @@
     },
     {
       "nodeId": "math.im2.skill.12.9.source-objective-2",
-      "title": "Multiply (compose) functions and interpret the result in context.",
+      "title": "Distinguish function multiplication from composition. Interpret composition in context.",
       "module": "12",
       "lesson": "9",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.f-bf-a-1b",
+          "math.standard.ccss.f-bf-a-1c"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -3495,8 +3610,10 @@
       "module": "12",
       "lesson": "9",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.f-bf-a-1b"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -3510,8 +3627,10 @@
       "module": "12",
       "lesson": "9",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.f-if-b-5"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],

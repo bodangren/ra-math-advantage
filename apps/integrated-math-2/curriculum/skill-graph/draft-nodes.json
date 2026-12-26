@@ -870,13 +870,7 @@
         "exampleNumber": 1,
         "sourceLesson": "10-6",
         "phaseNumber": 6
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.10.6.002",
@@ -894,13 +888,7 @@
         "exampleNumber": 2,
         "sourceLesson": "10-6",
         "phaseNumber": 7
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.10.6.003",
@@ -918,13 +906,7 @@
         "exampleNumber": 3,
         "sourceLesson": "10-6",
         "phaseNumber": 8
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.10.6.004",
@@ -942,13 +924,7 @@
         "exampleNumber": 4,
         "sourceLesson": "10-6",
         "phaseNumber": 9
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.10.6.005",
@@ -966,13 +942,7 @@
         "exampleNumber": 5,
         "sourceLesson": "10-6",
         "phaseNumber": 10
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.10.7.001",
@@ -990,13 +960,7 @@
         "exampleNumber": 1,
         "sourceLesson": "10-7",
         "phaseNumber": 5
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.10.7.002",
@@ -1014,13 +978,7 @@
         "exampleNumber": 2,
         "sourceLesson": "10-7",
         "phaseNumber": 6
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.10.7.003",
@@ -1038,13 +996,7 @@
         "exampleNumber": 3,
         "sourceLesson": "10-7",
         "phaseNumber": 7
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.11.1.001",
@@ -1404,13 +1356,7 @@
         "exampleNumber": 4,
         "sourceLesson": "11-4",
         "phaseNumber": 8
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.11.5.022",
@@ -1572,13 +1518,7 @@
         "exampleNumber": 1,
         "sourceLesson": "11-7",
         "phaseNumber": 4
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.11.7.002",
@@ -1596,13 +1536,7 @@
         "exampleNumber": 2,
         "sourceLesson": "11-7",
         "phaseNumber": 5
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.11.7.003",
@@ -1620,13 +1554,7 @@
         "exampleNumber": 3,
         "sourceLesson": "11-7",
         "phaseNumber": 6
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.11.7.004",
@@ -1644,13 +1572,7 @@
         "exampleNumber": 4,
         "sourceLesson": "11-7",
         "phaseNumber": 8
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.11.7.005",
@@ -1668,13 +1590,7 @@
         "exampleNumber": 5,
         "sourceLesson": "11-7",
         "phaseNumber": 9
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.12.1.001",
@@ -1826,7 +1742,8 @@
       "title": "Example 5 \u2014 Transformations in Real-World Contexts",
       "domain": "math.im2",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/modules/module-12-lesson-2"
+        "apps/integrated-math-2/curriculum/modules/module-12-lesson-2",
+        "apps/integrated-math-2/curriculum/modules/module-12-lesson-2/index.md"
       ],
       "reviewStatus": "draft",
       "metadata": {
@@ -1836,13 +1753,7 @@
         "exampleNumber": 5,
         "sourceLesson": "12-2",
         "phaseNumber": 9
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.12.3.009",
@@ -2012,7 +1923,8 @@
       "title": "Example 7 \u2014 Write a Quadratic Function Given Three Points",
       "domain": "math.im2",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/modules/module-12-lesson-4"
+        "apps/integrated-math-2/curriculum/modules/module-12-lesson-4",
+        "apps/integrated-math-2/curriculum/modules/module-12-lesson-4/index.md"
       ],
       "reviewStatus": "draft",
       "metadata": {
@@ -2022,13 +1934,7 @@
         "exampleNumber": 7,
         "sourceLesson": "12-4",
         "phaseNumber": 11
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.12.5.019",
@@ -2154,13 +2060,7 @@
         "exampleNumber": 1,
         "sourceLesson": "12-6",
         "phaseNumber": 5
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.12.6.002",
@@ -2178,13 +2078,7 @@
         "exampleNumber": 2,
         "sourceLesson": "12-6",
         "phaseNumber": 6
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.12.6.003",
@@ -2202,13 +2096,7 @@
         "exampleNumber": 3,
         "sourceLesson": "12-6",
         "phaseNumber": 7
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.12.6.004",
@@ -2226,13 +2114,7 @@
         "exampleNumber": 4,
         "sourceLesson": "12-6",
         "phaseNumber": 8
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.12.7.001",
@@ -2250,13 +2132,7 @@
         "exampleNumber": 1,
         "sourceLesson": "12-7",
         "phaseNumber": 5
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.12.7.002",
@@ -2274,13 +2150,7 @@
         "exampleNumber": 2,
         "sourceLesson": "12-7",
         "phaseNumber": 6
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.12.7.003",
@@ -2298,13 +2168,7 @@
         "exampleNumber": 3,
         "sourceLesson": "12-7",
         "phaseNumber": 7
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.12.8.001",
@@ -2322,13 +2186,7 @@
         "exampleNumber": 1,
         "sourceLesson": "12-8",
         "phaseNumber": 5
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.12.8.002",
@@ -2346,13 +2204,7 @@
         "exampleNumber": 2,
         "sourceLesson": "12-8",
         "phaseNumber": 6
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.12.8.003",
@@ -2370,13 +2222,7 @@
         "exampleNumber": 3,
         "sourceLesson": "12-8",
         "phaseNumber": 7
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.12.9.001",
@@ -2394,13 +2240,7 @@
         "exampleNumber": 1,
         "sourceLesson": "12-9",
         "phaseNumber": 5
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.12.9.002",
@@ -2418,13 +2258,7 @@
         "exampleNumber": 2,
         "sourceLesson": "12-9",
         "phaseNumber": 6
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.13.1.001",
@@ -4842,13 +4676,7 @@
         "exampleNumber": 6,
         "sourceLesson": "6-1",
         "phaseNumber": 10
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.6.1.007",
@@ -4866,13 +4694,7 @@
         "exampleNumber": 7,
         "sourceLesson": "6-1",
         "phaseNumber": 11
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.6.2.006",
@@ -5160,13 +4982,7 @@
         "exampleNumber": 3,
         "sourceLesson": "6-4",
         "phaseNumber": 7
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.6.4.022",
@@ -5184,13 +5000,7 @@
         "exampleNumber": 6,
         "sourceLesson": "6-4",
         "phaseNumber": 10
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.6.5.021",
@@ -5352,13 +5162,7 @@
         "exampleNumber": 3,
         "sourceLesson": "6-6",
         "phaseNumber": 7
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.6.6.030",
@@ -5376,13 +5180,7 @@
         "exampleNumber": 4,
         "sourceLesson": "6-6",
         "phaseNumber": 8
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.6.6.031",
@@ -5400,13 +5198,7 @@
         "exampleNumber": 5,
         "sourceLesson": "6-6",
         "phaseNumber": 9
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.6.7.029",
@@ -5838,13 +5630,7 @@
         "exampleNumber": 4,
         "sourceLesson": "7-2",
         "phaseNumber": 8
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.7.3.010",
@@ -5916,13 +5702,7 @@
         "exampleNumber": 4,
         "sourceLesson": "7-3",
         "phaseNumber": 8
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.7.3.014",
@@ -5940,13 +5720,7 @@
         "exampleNumber": 5,
         "sourceLesson": "7-3",
         "phaseNumber": 9
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.7.4.013",
@@ -6000,13 +5774,7 @@
         "exampleNumber": 4,
         "sourceLesson": "7-4",
         "phaseNumber": 7
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.7.5.019",
@@ -6114,13 +5882,7 @@
         "exampleNumber": 1,
         "sourceLesson": "7-7",
         "phaseNumber": 5
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.7.8.001",
@@ -6138,13 +5900,7 @@
         "exampleNumber": 1,
         "sourceLesson": "7-8",
         "phaseNumber": 5
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.7.8.002",
@@ -6162,13 +5918,7 @@
         "exampleNumber": 2,
         "sourceLesson": "7-8",
         "phaseNumber": 6
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.7.8.003",
@@ -6186,13 +5936,7 @@
         "exampleNumber": 3,
         "sourceLesson": "7-8",
         "phaseNumber": 7
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.8.1.001",
@@ -6408,13 +6152,7 @@
         "exampleNumber": 7,
         "sourceLesson": "8-2",
         "phaseNumber": 10
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.8.2.014",
@@ -6432,13 +6170,7 @@
         "exampleNumber": 8,
         "sourceLesson": "8-2",
         "phaseNumber": 11
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.8.3.013",
@@ -6492,13 +6224,7 @@
         "exampleNumber": 6,
         "sourceLesson": "8-3",
         "phaseNumber": 7
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.8.4.019",
@@ -6552,13 +6278,7 @@
         "exampleNumber": 4,
         "sourceLesson": "8-4",
         "phaseNumber": 7
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.8.5.025",
@@ -6648,13 +6368,7 @@
         "exampleNumber": 6,
         "sourceLesson": "8-5",
         "phaseNumber": 9
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.8.6.031",
@@ -6726,13 +6440,7 @@
         "exampleNumber": 3,
         "sourceLesson": "8-6",
         "phaseNumber": 8
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.8.6.035",
@@ -6768,13 +6476,7 @@
         "exampleNumber": 1,
         "sourceLesson": "8-7",
         "phaseNumber": 5
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.8.7.002",
@@ -6792,13 +6494,7 @@
         "exampleNumber": 2,
         "sourceLesson": "8-7",
         "phaseNumber": 6
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.8.7.003",
@@ -6816,13 +6512,7 @@
         "exampleNumber": 3,
         "sourceLesson": "8-7",
         "phaseNumber": 7
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.8.7.004",
@@ -6840,13 +6530,7 @@
         "exampleNumber": 5,
         "sourceLesson": "8-7",
         "phaseNumber": 8
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.8.7.005",
@@ -6864,13 +6548,7 @@
         "exampleNumber": 6,
         "sourceLesson": "8-7",
         "phaseNumber": 9
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.8.7.006",
@@ -6888,13 +6566,7 @@
         "exampleNumber": 7,
         "sourceLesson": "8-7",
         "phaseNumber": 10
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.9.1.001",
@@ -7182,13 +6854,7 @@
         "exampleNumber": 7,
         "sourceLesson": "9-3",
         "phaseNumber": 11
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.9.4.019",
@@ -7386,13 +7052,7 @@
         "exampleNumber": 1,
         "sourceLesson": "9-6",
         "phaseNumber": 5
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.9.6.002",
@@ -7410,13 +7070,7 @@
         "exampleNumber": 2,
         "sourceLesson": "9-6",
         "phaseNumber": 6
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.9.6.003",
@@ -7434,13 +7088,7 @@
         "exampleNumber": 3,
         "sourceLesson": "9-6",
         "phaseNumber": 7
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.9.7.001",
@@ -7458,13 +7106,7 @@
         "exampleNumber": 1,
         "sourceLesson": "9-7",
         "phaseNumber": 5
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.9.7.002",
@@ -7482,13 +7124,7 @@
         "exampleNumber": 2,
         "sourceLesson": "9-7",
         "phaseNumber": 6
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.9.7.003",
@@ -7506,13 +7142,7 @@
         "exampleNumber": 3,
         "sourceLesson": "9-7",
         "phaseNumber": 7
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.9.8.001",
@@ -7530,13 +7160,7 @@
         "exampleNumber": 1,
         "sourceLesson": "9-8",
         "phaseNumber": 5
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.9.8.002",
@@ -7554,13 +7178,7 @@
         "exampleNumber": 2,
         "sourceLesson": "9-8",
         "phaseNumber": 6
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.9.8.003",
@@ -7578,13 +7196,7 @@
         "exampleNumber": 3,
         "sourceLesson": "9-8",
         "phaseNumber": 7
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.9.9.001",
@@ -7602,13 +7214,7 @@
         "exampleNumber": 1,
         "sourceLesson": "9-9",
         "phaseNumber": 5
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.9.9.002",
@@ -7626,13 +7232,7 @@
         "exampleNumber": 2,
         "sourceLesson": "9-9",
         "phaseNumber": 6
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.9.9.003",
@@ -7650,13 +7250,7 @@
         "exampleNumber": 3,
         "sourceLesson": "9-9",
         "phaseNumber": 7
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.9.9.004",
@@ -7674,13 +7268,7 @@
         "exampleNumber": 4,
         "sourceLesson": "9-9",
         "phaseNumber": 8
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.9.9.005",
@@ -7698,13 +7286,7 @@
         "exampleNumber": 5,
         "sourceLesson": "9-9",
         "phaseNumber": 9
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.lesson.1.1",
@@ -11842,10 +11424,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -11855,7 +11433,7 @@
         "module": "7",
         "lesson": "7",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -11871,10 +11449,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -11884,7 +11458,7 @@
         "module": "7",
         "lesson": "7",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -11900,10 +11474,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -11913,7 +11483,7 @@
         "module": "7",
         "lesson": "7",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -11929,10 +11499,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -11942,7 +11508,7 @@
         "module": "7",
         "lesson": "7",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -11958,10 +11524,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -11971,7 +11533,7 @@
         "module": "7",
         "lesson": "8",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -11987,10 +11549,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -12000,7 +11558,7 @@
         "module": "7",
         "lesson": "8",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -12016,10 +11574,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -12029,7 +11583,7 @@
         "module": "7",
         "lesson": "8",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -12045,10 +11599,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -12058,7 +11608,7 @@
         "module": "7",
         "lesson": "8",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -12074,10 +11624,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -12087,7 +11633,7 @@
         "module": "8",
         "lesson": "7",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -12103,10 +11649,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -12116,7 +11658,7 @@
         "module": "8",
         "lesson": "7",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -12132,10 +11674,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -12145,7 +11683,7 @@
         "module": "8",
         "lesson": "7",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -12161,10 +11699,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -12174,7 +11708,7 @@
         "module": "8",
         "lesson": "7",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -12190,10 +11724,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -12203,7 +11733,7 @@
         "module": "9",
         "lesson": "6",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -12219,10 +11749,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -12232,7 +11758,7 @@
         "module": "9",
         "lesson": "6",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -12248,10 +11774,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -12261,7 +11783,7 @@
         "module": "9",
         "lesson": "6",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -12277,10 +11799,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -12290,7 +11808,7 @@
         "module": "9",
         "lesson": "6",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -12306,10 +11824,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -12319,7 +11833,7 @@
         "module": "9",
         "lesson": "7",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -12336,7 +11850,7 @@
       "exceptions": [
         {
           "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
+          "reason": "Example 1 compares the four values of 3x \u2212 2y at feasible vertices. This step alone neither models the constraints nor assesses whether a solution is viable."
         },
         {
           "type": "generator",
@@ -12348,7 +11862,7 @@
         "module": "9",
         "lesson": "7",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -12364,10 +11878,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -12377,7 +11887,7 @@
         "module": "9",
         "lesson": "7",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -12393,10 +11903,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -12406,7 +11912,7 @@
         "module": "9",
         "lesson": "7",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -12422,10 +11928,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -12435,7 +11937,7 @@
         "module": "9",
         "lesson": "8",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -12451,10 +11953,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -12464,7 +11962,7 @@
         "module": "9",
         "lesson": "8",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -12480,10 +11978,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -12493,7 +11987,7 @@
         "module": "9",
         "lesson": "8",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -12509,10 +12003,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -12522,7 +12012,7 @@
         "module": "9",
         "lesson": "9",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -12538,10 +12028,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -12551,7 +12037,7 @@
         "module": "9",
         "lesson": "9",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -12568,7 +12054,7 @@
       "exceptions": [
         {
           "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
+          "reason": "Examples 4 and 5 compare graph heights to select intervals or rays. A standard for solving equations at intersections does not cover this inequality decision."
         },
         {
           "type": "generator",
@@ -12580,7 +12066,7 @@
         "module": "9",
         "lesson": "9",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -12596,10 +12082,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -12609,7 +12091,7 @@
         "module": "9",
         "lesson": "9",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -12626,7 +12108,7 @@
       "exceptions": [
         {
           "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
+          "reason": "Example 5 uses a positive minimum to rule out any solution. A negative threshold can make a greater-than inequality true for every input. No proposed code covers both classifications."
         },
         {
           "type": "generator",
@@ -12638,7 +12120,7 @@
         "module": "9",
         "lesson": "9",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -12654,10 +12136,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -12667,7 +12145,7 @@
         "module": "10",
         "lesson": "6",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -12683,10 +12161,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -12696,7 +12170,7 @@
         "module": "10",
         "lesson": "6",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -12712,10 +12186,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -12725,7 +12195,7 @@
         "module": "10",
         "lesson": "6",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -12741,10 +12211,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -12754,7 +12220,7 @@
         "module": "10",
         "lesson": "6",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -12770,10 +12236,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -12783,7 +12245,7 @@
         "module": "10",
         "lesson": "7",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -12799,10 +12261,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -12812,7 +12270,7 @@
         "module": "10",
         "lesson": "7",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -12828,10 +12286,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -12841,7 +12295,7 @@
         "module": "10",
         "lesson": "7",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -12857,10 +12311,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -12870,7 +12320,7 @@
         "module": "10",
         "lesson": "7",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -12886,10 +12336,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -12899,7 +12345,7 @@
         "module": "11",
         "lesson": "7",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -12915,10 +12361,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -12928,7 +12370,7 @@
         "module": "11",
         "lesson": "7",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -12944,10 +12386,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -12957,7 +12395,7 @@
         "module": "11",
         "lesson": "7",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -12973,10 +12411,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -12986,7 +12420,7 @@
         "module": "11",
         "lesson": "7",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -13002,10 +12436,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -13015,7 +12445,7 @@
         "module": "12",
         "lesson": "6",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -13031,10 +12461,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -13044,7 +12470,7 @@
         "module": "12",
         "lesson": "6",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -13060,10 +12486,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -13073,7 +12495,7 @@
         "module": "12",
         "lesson": "6",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -13089,10 +12511,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -13102,7 +12520,7 @@
         "module": "12",
         "lesson": "7",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -13118,10 +12536,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -13131,7 +12545,7 @@
         "module": "12",
         "lesson": "7",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -13147,10 +12561,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -13160,7 +12570,7 @@
         "module": "12",
         "lesson": "7",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -13176,10 +12586,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -13189,7 +12595,7 @@
         "module": "12",
         "lesson": "8",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -13205,10 +12611,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -13218,7 +12620,7 @@
         "module": "12",
         "lesson": "8",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -13234,10 +12636,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -13247,7 +12645,7 @@
         "module": "12",
         "lesson": "8",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -13263,10 +12661,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -13276,14 +12670,14 @@
         "module": "12",
         "lesson": "9",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
       "id": "math.im2.skill.12.9.source-objective-2",
       "kind": "skill",
-      "title": "Multiply (compose) functions and interpret the result in context.",
-      "description": "Multiply (compose) functions and interpret the result in context.",
+      "title": "Distinguish function multiplication from composition. Interpret composition in context.",
+      "description": "Distinguish function multiplication from composition. Interpret composition in context.",
       "domain": "math.im2",
       "sourceRefs": [
         "apps/integrated-math-2/curriculum/modules/module-12-lesson-9"
@@ -13292,10 +12686,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -13305,7 +12695,7 @@
         "module": "12",
         "lesson": "9",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -13321,10 +12711,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -13334,7 +12720,7 @@
         "module": "12",
         "lesson": "9",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {
@@ -13350,10 +12736,6 @@
       "independentPracticeReady": false,
       "exceptions": [
         {
-          "type": "alignment",
-          "reason": "Source objective restored. Standards alignment and atomic mastery scope require review."
-        },
-        {
           "type": "generator",
           "reason": "No validated practice generator is available for this objective."
         }
@@ -13363,7 +12745,7 @@
         "module": "12",
         "lesson": "9",
         "implementationStatus": "unavailable",
-        "sourceReviewRequired": true
+        "sourceReviewRequired": false
       }
     },
     {

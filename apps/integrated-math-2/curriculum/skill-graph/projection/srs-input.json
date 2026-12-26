@@ -1905,7 +1905,9 @@
       "lesson": "7",
       "srsEligible": false,
       "rationale": "No validated generator or approved mastery scope.",
-      "prerequisiteNodeIds": [],
+      "prerequisiteNodeIds": [
+        "math.im2.skill.7.7.source-objective-2"
+      ],
       "objectiveDomain": "math.im2"
     },
     {
@@ -2061,7 +2063,9 @@
       "lesson": "7",
       "srsEligible": false,
       "rationale": "No validated generator or approved mastery scope.",
-      "prerequisiteNodeIds": [],
+      "prerequisiteNodeIds": [
+        "math.im2.skill.9.6.source-objective-1"
+      ],
       "objectiveDomain": "math.im2"
     },
     {
@@ -2217,7 +2221,9 @@
       "lesson": "6",
       "srsEligible": false,
       "rationale": "No validated generator or approved mastery scope.",
-      "prerequisiteNodeIds": [],
+      "prerequisiteNodeIds": [
+        "math.im2.skill.10.6.source-objective-1"
+      ],
       "objectiveDomain": "math.im2"
     },
     {
@@ -2463,7 +2469,7 @@
     {
       "stableActivityId": "math.im2.skill.12.9.source-objective-2.independent_practice",
       "nodeId": "math.im2.skill.12.9.source-objective-2",
-      "title": "Multiply (compose) functions and interpret the result in context.",
+      "title": "Distinguish function multiplication from composition. Interpret composition in context.",
       "course": "im2",
       "module": "12",
       "lesson": "9",
