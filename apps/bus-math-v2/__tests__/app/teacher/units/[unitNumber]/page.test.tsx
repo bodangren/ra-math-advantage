@@ -40,6 +40,7 @@ const { default: UnitGradebookPage } =
 describe("UnitGradebookPage", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mockFetchInternalQuery.mockReset();
     mockRequireTeacherSessionClaims.mockResolvedValue({
       sub: "teacher_profile_1",
       username: "teacher_one",
@@ -74,12 +75,34 @@ describe("UnitGradebookPage", () => {
     );
   });
 
+  it("joins all assigned groups before showing a unit and stops if access changes", async () => {
+    const load = () => UnitGradebookPage({ params: Promise.resolve({ unitNumber: "2" }) });
+    const first = { rows: [{ studentId: "one" }], lessons: [], groups: [["two"], ["three"]] };
+    mockFetchInternalQuery
+      .mockResolvedValueOnce(first)
+      .mockResolvedValueOnce({ rows: [] })
+      .mockResolvedValueOnce({ rows: [{ studentId: "three" }] });
+    const page = await load();
+    expect(mockFetchInternalQuery).toHaveBeenCalledTimes(3);
+    expect(mockFetchInternalQuery).toHaveBeenLastCalledWith(
+      "internal.teacher.getTeacherGradebookData",
+      { userId: "teacher_profile_1", unitNumber: 2, studentIds: ["three"] },
+    );
+    expect(JSON.stringify(page)).toContain('"studentId":"three"');
+    expect(first.rows).toHaveLength(1);
+    mockFetchInternalQuery.mockResolvedValueOnce(first).mockResolvedValueOnce(null);
+    await expect(load()).rejects.toThrow("NEXT_REDIRECT:/teacher");
+  });
+
   it("labels unit 9 as the capstone on the gradebook page", async () => {
     const page = await UnitGradebookPage({
       params: Promise.resolve({ unitNumber: "9" }),
     });
 
-    render(page);
+    const { container } = render(page);
+    expect(container.querySelector(".teacher-gradebook")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Course Gradebook" })).toHaveClass("print:hidden");
+    expect(screen.queryByRole("main")).toBeNull();
 
     expect(screen.getByRole("heading", { name: "Capstone — Gradebook" })).toBeInTheDocument();
     expect(screen.getByRole("region", { name: "Capstone gradebook" })).toBeInTheDocument();
@@ -97,6 +120,21 @@ describe("UnitGradebookPage", () => {
       }),
     ).rejects.toThrow("NEXT_REDIRECT:/auth/login?redirect=/teacher/units/2");
     expect(mockRequireTeacherSessionClaims).toHaveBeenCalledWith("/teacher/units/2");
+  });
+
+  it("starts the remaining roster reads together and keeps group order", async () => {
+    mockFetchInternalQuery
+      .mockResolvedValueOnce({ lessons: [], units: [], rows: [], groups: [["a"], ["b"]] })
+      .mockImplementationOnce(async () => {
+        await Promise.resolve();
+        expect(mockFetchInternalQuery).toHaveBeenCalledTimes(3);
+        return { rows: [{ studentId: "first-group" }] };
+      })
+      .mockResolvedValueOnce({ rows: [{ studentId: "later-group" }] });
+    const page = await UnitGradebookPage({ params: Promise.resolve({ unitNumber: "2" }) });
+    const data = JSON.stringify(page);
+    expect(data.indexOf("first-group")).toBeGreaterThan(-1);
+    expect(data.indexOf("first-group")).toBeLessThan(data.indexOf("later-group"));
   });
 
   it("returns teachers to the dashboard when unit gradebook data is unavailable", async () => {

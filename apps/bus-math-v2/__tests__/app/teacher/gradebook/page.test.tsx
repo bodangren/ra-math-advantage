@@ -84,8 +84,25 @@ describe("CourseGradebookPage", () => {
       { userId: "teacher_profile_1", studentIds: ["c"] },
     );
     expect(JSON.stringify(page)).toContain('"studentId":"c"');
+    expect(page.type).not.toBe("main");
+    expect(page.props.className).toContain("teacher-gradebook");
     mockFetchInternalQuery.mockResolvedValueOnce(first).mockResolvedValueOnce(null);
     await expect(CourseGradebookPage()).rejects.toThrow("NEXT_REDIRECT:/teacher");
+  });
+
+  it("starts the remaining roster reads together and keeps group order", async () => {
+    mockFetchInternalQuery
+      .mockResolvedValueOnce({ lessons: [], units: [], rows: [], groups: [["a"], ["b"]] })
+      .mockImplementationOnce(async () => {
+        await Promise.resolve();
+        expect(mockFetchInternalQuery).toHaveBeenCalledTimes(3);
+        return { rows: [{ studentId: "first-group" }] };
+      })
+      .mockResolvedValueOnce({ rows: [{ studentId: "later-group" }] });
+    const page = await CourseGradebookPage();
+    const data = JSON.stringify(page);
+    expect(data.indexOf("first-group")).toBeGreaterThan(-1);
+    expect(data.indexOf("first-group")).toBeLessThan(data.indexOf("later-group"));
   });
 
   it("returns teachers to the dashboard when the gradebook payload is unavailable", async () => {

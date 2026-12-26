@@ -20,12 +20,12 @@ export default async function CourseGradebookPage() {
   const { rows, units } = courseOverview;
 
   return (
-    <main className="min-h-screen bg-muted/10 py-10">
+    <div className="teacher-gradebook min-h-screen bg-muted/10 py-10">
       <div className="container mx-auto px-4 space-y-6">
         <header className="space-y-1">
           <Link
             href="/teacher"
-            className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
+            className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground print:hidden"
           >
             <ChevronLeft className="size-4" aria-hidden="true" />
             Teacher Dashboard
@@ -35,8 +35,11 @@ export default async function CourseGradebookPage() {
           </h1>
           <p className="text-sm text-muted-foreground">
             {rows.length} student{rows.length !== 1 ? "s" : ""} · {units.length} unit
-            {units.length !== 1 ? "s" : ""} · Click a unit header to view the lesson-level
-            gradebook.
+            {units.length !== 1 ? "s" : ""}
+            <span className="print:hidden">
+              {" "}
+              · Click a unit header to view the lesson-level gradebook.
+            </span>
           </p>
         </header>
 
@@ -44,6 +47,6 @@ export default async function CourseGradebookPage() {
           <CourseOverviewGrid rows={rows} units={units} />
         </section>
       </div>
-    </main>
+    </div>
   );
 }

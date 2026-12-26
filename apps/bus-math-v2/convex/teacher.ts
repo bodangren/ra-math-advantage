@@ -251,12 +251,7 @@ export const getTeacherDashboardData = internalQuery({
           .query("activity_submissions")
           .withIndex("by_user", (q) => q.eq("userId", student._id));
         for await (const submission of submissions) {
-          if (
-            submission.submittedAt < student.enrolledAt ||
-            submission.submissionData.mode !== "assessment" ||
-            submission.submissionData.status !== "submitted"
-          )
-            continue;
+          if (submission.submittedAt < student.enrolledAt || !pendingWorkbook(submission)) continue;
           const id = submission.activityId;
           if (!reviewedActivities.has(id)) {
             const activity = await ctx.db.get(id);
@@ -600,6 +595,7 @@ export const getTeacherGradebookData = internalQuery({
   args: {
     userId: v.id("profiles"),
     unitNumber: v.number(),
+    studentIds: v.optional(v.array(v.id("profiles"))),
   },
   handler: async (ctx, args) => {
     const teacher = await getAuthorizedTeacher(ctx, args.userId);
@@ -618,7 +614,7 @@ export const getTeacherGradebookData = internalQuery({
       }));
 
     if (rawLessons.length === 0) {
-      return { rows: [], lessons: [] };
+      return { rows: [], lessons: [], groups: [] };
     }
 
     const rawLessonVersions = (
@@ -633,7 +629,7 @@ export const getTeacherGradebookData = internalQuery({
     }));
 
     if (rawLessonVersions.length === 0) {
-      return assembleGradebookRows([], rawLessons, [], [], [], [], [], [], []);
+      return { ...assembleGradebookRows([], rawLessons, [], [], [], [], [], [], []), groups: [] };
     }
 
     const lessonVersionIds = new Set(rawLessonVersions.map((version) => version.id));
@@ -653,7 +649,10 @@ export const getTeacherGradebookData = internalQuery({
         isPrimary: standard.isPrimary,
       }));
 
-    const students = await listAssignedStudents(ctx, teacher);
+    const { students, groups } = rosterGroup(
+      await listAssignedStudents(ctx, teacher),
+      args.studentIds,
+    );
     const rawStudents = students.map((student) => ({
       id: student._id,
       username: student.username,
@@ -661,17 +660,20 @@ export const getTeacherGradebookData = internalQuery({
     }));
 
     if (students.length === 0) {
-      return assembleGradebookRows(
-        [],
-        rawLessons,
-        rawLessonVersions,
-        rawPhaseVersions,
-        rawPrimaryStandards,
-        [],
-        [],
-        [],
-        [],
-      );
+      return {
+        ...assembleGradebookRows(
+          [],
+          rawLessons,
+          rawLessonVersions,
+          rawPhaseVersions,
+          rawPrimaryStandards,
+          [],
+          [],
+          [],
+          [],
+        ),
+        groups,
+      };
     }
 
     const phaseIds = new Set(rawPhaseVersions.map((phase) => phase.id));
@@ -762,17 +764,20 @@ export const getTeacherGradebookData = internalQuery({
       )
     ).flat();
 
-    return assembleGradebookRows(
-      rawStudents,
-      rawLessons,
-      rawLessonVersions,
-      rawPhaseVersions,
-      rawPrimaryStandards,
-      progressRows,
-      competencyRows,
-      rawActivities,
-      rawActivitySubmissions,
-    );
+    return {
+      ...assembleGradebookRows(
+        rawStudents,
+        rawLessons,
+        rawLessonVersions,
+        rawPhaseVersions,
+        rawPrimaryStandards,
+        progressRows,
+        competencyRows,
+        rawActivities,
+        rawActivitySubmissions,
+      ),
+      groups,
+    };
   },
 });
 

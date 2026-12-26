@@ -4,7 +4,7 @@ import { ChevronLeft } from "lucide-react";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import { GradebookGrid } from "@/components/teacher/GradebookGrid";
-import type { GradebookLesson, GradebookRow } from "@/lib/teacher/gradebook";
+import type { Id } from "@/convex/_generated/dataModel";
 import { formatCurriculumSegmentLabel } from "@/lib/curriculum/segment-labels";
 
 interface PageProps {
@@ -28,27 +28,29 @@ export default async function UnitGradebookPage({ params }: PageProps) {
 
   const claims = await requireTeacherSessionClaims(`/teacher/units/${unitNumber}`);
 
-  const gradebook = await fetchInternalQuery(internal.teacher.getTeacherGradebookData, {
-    userId: claims.sub as never,
-    unitNumber,
-  });
-
-  if (!gradebook) {
-    redirect("/teacher");
+  const query = internal.teacher.getTeacherGradebookData;
+  const args = { userId: claims.sub as Id<"profiles">, unitNumber };
+  const gradebook = await fetchInternalQuery(query, args);
+  if (!gradebook) redirect("/teacher");
+  const { lessons } = gradebook;
+  const rows = [...gradebook.rows];
+  const groups = await Promise.all(
+    (gradebook.groups ?? []).map((studentIds) =>
+      fetchInternalQuery(query, { ...args, studentIds }),
+    ),
+  );
+  for (const group of groups) {
+    if (!group) redirect("/teacher");
+    rows.push(...group.rows);
   }
 
-  const { rows, lessons } = gradebook as {
-    rows: GradebookRow[];
-    lessons: GradebookLesson[];
-  };
-
   return (
-    <main className="min-h-screen bg-muted/10 py-10">
+    <div className="teacher-gradebook min-h-screen bg-muted/10 py-10">
       <div className="container mx-auto px-4 space-y-6">
         <header className="space-y-1">
           <Link
             href="/teacher/gradebook"
-            className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
+            className="print:hidden inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
           >
             <ChevronLeft className="size-4" aria-hidden="true" />
             Course Gradebook
@@ -67,6 +69,6 @@ export default async function UnitGradebookPage({ params }: PageProps) {
           <GradebookGrid rows={rows} lessons={lessons} unitNumber={unitNumber} />
         </section>
       </div>
-    </main>
+    </div>
   );
 }

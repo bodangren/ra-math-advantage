@@ -8,8 +8,10 @@ export async function loadCourseOverview(profileId: string) {
   const first = await fetchInternalQuery(query, { userId });
   if (!first) return null;
   const rows = [...first.rows];
-  for (const studentIds of first.groups ?? []) {
-    const group = await fetchInternalQuery(query, { userId, studentIds });
+  const groups = await Promise.all(
+    (first.groups ?? []).map((studentIds) => fetchInternalQuery(query, { userId, studentIds })),
+  );
+  for (const group of groups) {
     if (!group) return null;
     rows.push(...group.rows);
   }
