@@ -53,13 +53,13 @@ describe("Topic 1.1 ordinary seed source parity", () => {
     expect(bodies[1]).not.toContain("Also called the domain");
     expect(bodies[1]).not.toContain("Also called the range");
     expect(bodies[2]).toContain("approximately ___.");
-    expect(bodies[3]).toContain("**Authored worked example A:**");
-    expect(bodies[3]).toContain("**Authored worked example B:**");
+    expect(bodies[3]).toContain("**Worked example A:**");
+    expect(bodies[3]).toContain("**Worked example B:**");
     expect(bodies[4]).toContain("Assume that the temperature changes linearly");
     expect(bodies[5]).toContain("Assume that $p$ changes linearly");
     expect(bodies[5]).toContain("**Topic 1.2 preview:**");
     expect(bodies[5]).not.toContain("average rate is 3");
-    expect(bodies[5]).toContain("does not supply Topic 1.1 mastery evidence");
+    expect(bodies[5]).toContain("does not count toward Topic 1.1 mastery");
     expect(bodies[6]).toContain("Assume that $m$ changes linearly");
 
     const lesson = fs.readFileSync(

@@ -23,9 +23,9 @@ Graph $f(x) = 1/x$ on your calculator. What happens to the graph as $x$ approach
 
 ### Section: text
 
-**Essential knowledge 1.9.A.1.** Factor the numerator and denominator. Record every excluded input before cancellation. A vertical asymptote remains at $x = c$ if the denominator has more factors of $x - c$ than the numerator.
+Factor the numerator and denominator. Record every excluded input before cancellation. A vertical asymptote remains at $x = c$ if the denominator has more factors of $x - c$ than the numerator.
 
-**Essential knowledge 1.9.A.2.** Near a vertical asymptote, the function increases or decreases without bound. Check the sign on each side separately.
+Near a vertical asymptote, the function increases or decreases without bound. Check the sign on each side separately.
 
 ### Check both sides of the asymptote
 

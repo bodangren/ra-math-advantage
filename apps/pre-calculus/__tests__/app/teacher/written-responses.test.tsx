@@ -444,3 +444,33 @@ it("shows shared answers on an older practice page but keeps the exported row fr
     "APPC\ttransfer.v1\t2026-12-20T23:59:59.987Z\t760\t1\t2\t4\tlower,signs",
   );
 });
+
+it.each([
+  [
+    "Guided Practice",
+    "**Authored practice:** These tasks are not recovered Passwater examples.\n\n",
+  ],
+  [
+    "Independent Practice",
+    "**Authored practice:** This table is not a recovered Passwater example. ",
+  ],
+  ["Reflection", "**Authored exit ticket:** This table is not a recovered Passwater example. "],
+])("keeps the Topic 1.1 %s key only for the two exact wordings", async (phaseTitle, prefix) => {
+  const { teacherKey } = await import("@/app/teacher/gradebook/[student]/teacherKey");
+  const { originalPrompt } = await import("@/lib/lesson-source");
+  const prompt = originalPrompt("1.1", phaseTitle)!;
+  const row = { topic: "1.1", phaseTitle, version: 4, prompts: [prompt] };
+  const key = teacherKey(row);
+  expect(key).toBeTruthy();
+  const saved =
+    prefix +
+    prompt
+      .replace("**Exit ticket.** ", "")
+      .replace(
+        "This question does not count toward Topic 1.1 mastery.",
+        "This preview does not supply Topic 1.1 mastery evidence.",
+      );
+  expect(teacherKey({ ...row, prompts: [saved] })).toEqual(key);
+  expect(teacherKey({ ...row, prompts: [saved + " New condition."] })).toBeNull();
+  expect(teacherKey({ ...row, prompts: [saved], version: 3 })).toBeNull();
+});

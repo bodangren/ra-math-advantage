@@ -4,11 +4,13 @@ Unit: 1
 Topic: 1.1
 AP Exam: assessed-on-ap-exam
 
+Authored extensions include the opening table, worked examples A to C, practice tasks and exit ticket. Examples 1 to 12 come from the Passwater source.
+
 ## Explore
 
 ### Section: text
 
-**Authored extension:** Consider the table below. It gives values from the algebraic model $h(t)=-24t^2+60t+6$ at 0.5-second intervals:
+Consider the table below. It gives values from the algebraic model $h(t)=-24t^2+60t+6$ at 0.5-second intervals:
 
 | t (seconds) | 0 | 0.5 | 1.0 | 1.5 | 2.0 | 2.5 | 3.0 |
 |---|---|---|---|---|---|---|---|
@@ -48,8 +50,6 @@ The behavior of a function is described by identifying where it is increasing, d
 When describing behavior, always use intervals written with the **input variable**: "f is increasing on $[a, b]$," not "f is increasing from $f(a)$ to $f(b)$."
 
 Use this sentence frame: "As $x$ increases from ___ to ___, $y$ increases, decreases, or remains constant by approximately ___."
-
-The local table activities are authored extensions. They are not Passwater examples.
 
 ## Worked Examples from the original source
 
@@ -120,15 +120,11 @@ Examples 5 through 8 use one graph. The graph is a smooth curve through A(0,-2),
 
 **Solution:** The rate of change is positive and decreasing for $-5 < x < -3$. The slope is zero at the local maximum, so $-3$ is excluded.
 
-## Authored practice
-
-The following tables and graphs are authored extensions. They are not recovered Passwater examples.
-
-## Authored Worked Examples
+## Worked Example
 
 ### Section: text
 
-**Authored worked example A:** The table shows sampled values of function $g$:
+**Worked example A:** The table shows sampled values of function $g$:
 
 | x | -2 | 0 | 2 | 4 | 6 |
 |---|---|---|---|---|---|
@@ -142,14 +138,14 @@ Compare each pair of consecutive displayed values. Do not infer behavior between
 - From $x=2$ to $x=4$, the displayed values remain 3.
 - From $x=4$ to $x=6$, $g(x)$ increases by 4, from 3 to 7.
 
-**Authored worked example B:** A piecewise linear function has three segments. On $[-3,-1]$, the graph rises. On $[-1,3]$, the graph falls. On $[3,5]$, the graph is horizontal.
+**Worked example B:** A piecewise linear function has three segments. On $[-3,-1]$, the graph rises. On $[-1,3]$, the graph falls. On $[3,5]$, the graph is horizontal.
 
 **Solution:**
 - The function is increasing on $[-3,-1]$.
 - The function is decreasing on $[-1,3]$.
 - The function is constant on $[3,5]$.
 
-**Authored worked example C:** A tank starts with 2 liters of water. It fills at 2 liters per minute for 3 minutes. The water volume stays constant for 2 minutes. The tank then empties at 4 liters per minute. Draw the volume against time until the tank is empty.
+**Worked example C:** A tank starts with 2 liters of water. It fills at 2 liters per minute for 3 minutes. The water volume stays constant for 2 minutes. The tank then empties at 4 liters per minute. Draw the volume against time until the tank is empty.
 
 **Solution:** Put time in minutes on the horizontal axis. Put volume in liters on the vertical axis. Start at $(0,2)$. After 3 minutes, the tank holds $2+2(3)=8$ liters. The pause ends at minute 5. Draining takes $8/4=2$ minutes. Plot $(0,2),(3,8),(5,8),(7,0)$. Join consecutive points with straight segments because each rate is constant. The falling segment is steeper than the rising segment.
 
@@ -158,8 +154,6 @@ Compare each pair of consecutive displayed values. Do not infer behavior between
 ## Guided Practice
 
 ### Section: text
-
-**Authored practice:** These tasks are not recovered Passwater examples.
 
 **Problem 1:** The table shows the temperature $T$ at hour $h$ during a day.
 
@@ -185,7 +179,7 @@ On which interval(s) is $T$ increasing? Decreasing? Use the sentence frame to de
 
 ### Section: text
 
-**Authored practice:** This table is not a recovered Passwater example. Assume that $p$ changes linearly between consecutive displayed inputs.
+Assume that $p$ changes linearly between consecutive displayed inputs.
 
 **Problem 1:** The table shows values of $p$:
 
@@ -197,7 +191,7 @@ Identify all intervals where $p$ is increasing, decreasing, or constant.
 
 **Problem 2:** Which consecutive pair of displayed inputs has the greatest increase in $p(x)$? Justify your answer by comparing the displayed function values.
 
-**Topic 1.2 preview:** Which interval has the greatest average rate of change? Justify your answer using the table. This preview does not supply Topic 1.1 mastery evidence.
+**Topic 1.2 preview:** Which interval has the greatest average rate of change? Justify your answer using the table. This question does not count toward Topic 1.1 mastery.
 
 **Problem 3:** Describe in words how $x$ and $p(x)$ change together on the interval from $x=5$ to $x=9$.
 
@@ -207,7 +201,7 @@ Identify all intervals where $p$ is increasing, decreasing, or constant.
 
 ### Section: text
 
-**Authored exit ticket:** This table is not a recovered Passwater example. Assume that $m$ changes linearly between consecutive displayed inputs.
+**Exit ticket.** Assume that $m$ changes linearly between consecutive displayed inputs.
 
 | x | 0 | 2 | 4 | 6 | 8 |
 |---|---|---|---|---|---|

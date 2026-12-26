@@ -22,11 +22,11 @@ Consider $f(x) = (x² - 4) / (x - 2)$. Factor the numerator: $(x - 2)(x + 2) / (
 
 ### Section: text
 
-**EK 1.10.A.1:** A hole occurs when a factor in the denominator **cancels completely** with a factor in the numerator. The function is undefined at that x-value, but the graph does not diverge to $±∞$.
+A hole occurs when a factor in the denominator **cancels completely** with a factor in the numerator. The function is undefined at that x-value, but the graph does not diverge to $±∞$.
 
-**EK 1.10.A.2:** At a hole, both one-sided limits exist and are equal. The y-coordinate of the hole is found by evaluating the **simplified** function at the canceled x-value.
+At a hole, both one-sided limits exist and are equal. The y-coordinate of the hole is found by evaluating the **simplified** function at the canceled x-value.
 
-**EK 1.10.A.3:** Distinguishing holes from vertical asymptotes requires **fully factoring** both the numerator and denominator and identifying which denominator factors cancel.
+Distinguishing holes from vertical asymptotes requires **fully factoring** both the numerator and denominator and identifying which denominator factors cancel.
 
 ### Holes vs. Vertical Asymptotes
 

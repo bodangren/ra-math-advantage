@@ -25,7 +25,7 @@ Draw an arrow for each transfer. Label the amounts that move and the amounts tha
 
 ### Section: text
 
-**4.14.A. Build a model.** Assume two states A and B, a fixed total and the same transfer rates at every step. Let $p$ be the fraction that moves from A to B. Let $q$ be the fraction that moves from B to A.
+**Build a model.** Assume two states A and B, a fixed total and the same transfer rates at every step. Let $p$ be the fraction that moves from A to B. Let $q$ be the fraction that moves from B to A.
 
 Put A first in each vector. Each column represents a starting state. Each row represents a destination.
 
@@ -33,7 +33,7 @@ $$v_k = \begin{bmatrix} A_k \\ B_k \end{bmatrix}, \qquad T = \begin{bmatrix} 1-p
 
 Read the first column down. The fraction $1-p$ stays in A and $p$ moves to B. Check that each entry is between 0 and 1 and each column sums to 1.
 
-**4.14.B. Predict future and past states.** Multiply on the left. For any positive integer $n$ the same matrix applies at each step.
+**Predict future and past states.** Multiply on the left. For any positive integer $n$ the same matrix applies at each step.
 
 $$v_{k+1} = Tv_k, \qquad v_{k+n} = T^n v_k$$
 

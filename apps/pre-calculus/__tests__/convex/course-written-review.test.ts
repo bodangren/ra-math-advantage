@@ -112,3 +112,41 @@ it.each(["full score", "blank", "duplicate", "edited", "wrong topic", "new editi
     expect(rows.lesson_responses!.at(-1)!.score).toBeUndefined();
   },
 );
+
+it("keeps author notes and standard codes out of all 58 published lessons", async () => {
+  expect(Object.keys(seeds)).toHaveLength(58);
+  const flagged: string[] = [];
+  for (const [file, seed] of Object.entries(seeds)) {
+    const { ctx, rows } = topic11Db();
+    rows.lessons = [];
+    const id = file.split("seed_lesson_")[1].split(".")[0];
+    await handler(seed["seedLesson" + id])(ctx, {});
+    const sections = rows.phase_sections!.filter((s) => s.sectionType === "text");
+    expect(sections, id).toHaveLength(7);
+    for (const section of sections) {
+      if (
+        /authored|recovered Passwater|mastery evidence|Passwater's|\b[1-4]\.\d+\.[A-Z]\b/i.test(
+          section.content.markdown,
+        )
+      )
+        flagged.push(id);
+    }
+  }
+  expect(flagged).toEqual([]);
+});
+
+it("allows the exact earlier Topic 1.1 question and rejects an edited table", async () => {
+  const { section, grade, writtenReview, eligible, check } = await fixture("1.1");
+  expect(writtenReview.prompt).toMatch(/^Assume that \$p\$/);
+  const earlier =
+    "**Authored practice:** This table is not a recovered Passwater example. " +
+    writtenReview.prompt!.replace(
+      "This question does not count toward Topic 1.1 mastery.",
+      "This preview does not supply Topic 1.1 mastery evidence.",
+    );
+  section.content.markdown = earlier;
+  await grade();
+  expect((await eligible())[0].writtenReview).toBe(check.title);
+  section.content.markdown = earlier.replace("linear", "quadratic");
+  await expect(grade()).rejects.toThrow("Invalid review");
+});

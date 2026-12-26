@@ -22,8 +22,8 @@ it("teaches both targets before the final test", () => {
   expect(period(32)).toMatch(/instruction.*4\.14\.A.*transition matrix.*bikes/i);
   expect(period(33)).toMatch(/instruction.*4\.14\.B.*inverse.*steady state/i);
   expect(period(34)).toMatch(/test.*4\.14\.B.*transition/i);
-  expect(learn).toContain("4.14.A");
-  expect(learn).toContain("4.14.B");
+  expect(learn).toContain("**Build a model.**");
+  expect(learn).toContain("**Predict future and past states.**");
   expect(learn).toContain("T^n");
   expect(learn).toContain("(T^{-1})^n");
   expect(learn).toContain("Ts = s");

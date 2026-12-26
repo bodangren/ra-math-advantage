@@ -7070,7 +7070,7 @@
       "title": "Compare consecutive values in a table",
       "domain": "math.precalc",
       "sourceRefs": [
-        "apps/pre-calculus/curriculum/modules/unit-01-polynomial-rational/lesson-1-1/lesson.md (1-1, Authored worked example A)"
+        "apps/pre-calculus/curriculum/modules/unit-01-polynomial-rational/lesson-1-1/lesson.md (1-1, Worked example A)"
       ],
       "reviewStatus": "draft",
       "metadata": {
@@ -7079,7 +7079,7 @@
         "lesson": "1",
         "exampleNumber": 14,
         "sourceLesson": "1-1",
-        "rawText": "**Authored worked example A:** The table shows sampled values of function $g$:\n\n| x | -2 | 0 | 2 | 4 | 6 |\n|---|---|---|---|---|---|\n| g(x) | 11 | 7 | 3 | 3 | 7 |\n\nCompare each pair of consecutive displayed values. Do not infer behavior between the displayed inputs.\n\n**Solution:**\n- From $x=-2$ to $x=0$, $g(x)$ decreases by 4, from 11 to 7.\n- From $x=0$ to $x=2$, $g(x)$ decreases by 4, from 7 to 3.\n- From $x=2$ to $x=4$, the displayed values remain 3.\n- From $x=4$ to $x=6$, $g(x)$ increases by 4, from 3 to 7."
+        "rawText": "**Worked example A:** The table shows sampled values of function $g$:\n\n| x | -2 | 0 | 2 | 4 | 6 |\n|---|---|---|---|---|---|\n| g(x) | 11 | 7 | 3 | 3 | 7 |\n\nCompare each pair of consecutive displayed values. Do not infer behavior between the displayed inputs.\n\n**Solution:**\n- From $x=-2$ to $x=0$, $g(x)$ decreases by 4, from 11 to 7.\n- From $x=0$ to $x=2$, $g(x)$ decreases by 4, from 7 to 3.\n- From $x=2$ to $x=4$, the displayed values remain 3.\n- From $x=4$ to $x=6$, $g(x)$ increases by 4, from 3 to 7."
       }
     },
     {
@@ -7088,7 +7088,7 @@
       "title": "Identify intervals of change in a piecewise linear function",
       "domain": "math.precalc",
       "sourceRefs": [
-        "apps/pre-calculus/curriculum/modules/unit-01-polynomial-rational/lesson-1-1/lesson.md (1-1, Authored worked example B)"
+        "apps/pre-calculus/curriculum/modules/unit-01-polynomial-rational/lesson-1-1/lesson.md (1-1, Worked example B)"
       ],
       "reviewStatus": "draft",
       "metadata": {
@@ -7097,7 +7097,7 @@
         "lesson": "1",
         "exampleNumber": 15,
         "sourceLesson": "1-1",
-        "rawText": "**Authored worked example B:** A piecewise linear function has three segments. On $[-3,-1]$, the graph rises. On $[-1,3]$, the graph falls. On $[3,5]$, the graph is horizontal.\n\n**Solution:**\n- The function is increasing on $[-3,-1]$.\n- The function is decreasing on $[-1,3]$.\n- The function is constant on $[3,5]$."
+        "rawText": "**Worked example B:** A piecewise linear function has three segments. On $[-3,-1]$, the graph rises. On $[-1,3]$, the graph falls. On $[3,5]$, the graph is horizontal.\n\n**Solution:**\n- The function is increasing on $[-3,-1]$.\n- The function is decreasing on $[-1,3]$.\n- The function is constant on $[3,5]$."
       }
     },
     {
@@ -7106,7 +7106,7 @@
       "title": "Construct a volume graph from a tank description",
       "domain": "math.precalc",
       "sourceRefs": [
-        "apps/pre-calculus/curriculum/modules/unit-01-polynomial-rational/lesson-1-1/lesson.md (1-1, Authored worked example C)"
+        "apps/pre-calculus/curriculum/modules/unit-01-polynomial-rational/lesson-1-1/lesson.md (1-1, Worked example C)"
       ],
       "reviewStatus": "draft",
       "metadata": {
@@ -7115,7 +7115,7 @@
         "lesson": "1",
         "exampleNumber": 13,
         "sourceLesson": "1-1",
-        "rawText": "**Authored worked example C:** A tank starts with 2 liters of water. It fills at 2 liters per minute for 3 minutes. The water volume stays constant for 2 minutes. The tank then empties at 4 liters per minute. Draw the volume against time until the tank is empty.\n\n**Solution:** Put time in minutes on the horizontal axis. Put volume in liters on the vertical axis. Start at $(0,2)$. After 3 minutes, the tank holds $2+2(3)=8$ liters. The pause ends at minute 5. Draining takes $8/4=2$ minutes. Plot $(0,2),(3,8),(5,8),(7,0)$. Join consecutive points with straight segments because each rate is constant. The falling segment is steeper than the rising segment.\n\n![The water volume rises from 2 to 8 liters in 3 minutes, stays level for 2 minutes and falls to zero in 2 minutes.](/water-volume.svg)"
+        "rawText": "**Worked example C:** A tank starts with 2 liters of water. It fills at 2 liters per minute for 3 minutes. The water volume stays constant for 2 minutes. The tank then empties at 4 liters per minute. Draw the volume against time until the tank is empty.\n\n**Solution:** Put time in minutes on the horizontal axis. Put volume in liters on the vertical axis. Start at $(0,2)$. After 3 minutes, the tank holds $2+2(3)=8$ liters. The pause ends at minute 5. Draining takes $8/4=2$ minutes. Plot $(0,2),(3,8),(5,8),(7,0)$. Join consecutive points with straight segments because each rate is constant. The falling segment is steeper than the rising segment.\n\n![The water volume rises from 2 to 8 liters in 3 minutes, stays level for 2 minutes and falls to zero in 2 minutes.](/water-volume.svg)"
       }
     },
     {
@@ -19157,7 +19157,7 @@
       "sourceRefs": [
         {
           "source": "apps/pre-calculus/curriculum/modules/unit-01-polynomial-rational/lesson-1-1/lesson.md",
-          "location": "Authored worked example A"
+          "location": "Worked example A"
         }
       ],
       "derived": true,
@@ -19180,7 +19180,7 @@
       "sourceRefs": [
         {
           "source": "apps/pre-calculus/curriculum/modules/unit-01-polynomial-rational/lesson-1-1/lesson.md",
-          "location": "Authored worked example B"
+          "location": "Worked example B"
         }
       ],
       "derived": true,
@@ -19203,7 +19203,7 @@
       "sourceRefs": [
         {
           "source": "apps/pre-calculus/curriculum/modules/unit-01-polynomial-rational/lesson-1-1/lesson.md",
-          "location": "Authored worked example C"
+          "location": "Worked example C"
         }
       ],
       "derived": true,
@@ -26132,7 +26132,7 @@
       "sourceRefs": [
         "apps/pre-calculus/curriculum/modules/unit-01-polynomial-rational/lesson-1-1/lesson.md"
       ],
-      "rationale": "Topic 1.1 includes Authored worked example A."
+      "rationale": "Topic 1.1 includes Worked example A."
     },
     {
       "id": "math.precalc.example.1.1.014.appears-in-context.lesson.1.1",
@@ -26146,7 +26146,7 @@
       "sourceRefs": [
         "apps/pre-calculus/curriculum/modules/unit-01-polynomial-rational/lesson-1-1/lesson.md"
       ],
-      "rationale": "Topic 1.1 includes Authored worked example A."
+      "rationale": "Topic 1.1 includes Worked example A."
     },
     {
       "id": "math.precalc.lesson.1.1.contains.example.1.1.015",
@@ -26160,7 +26160,7 @@
       "sourceRefs": [
         "apps/pre-calculus/curriculum/modules/unit-01-polynomial-rational/lesson-1-1/lesson.md"
       ],
-      "rationale": "Topic 1.1 includes Authored worked example B."
+      "rationale": "Topic 1.1 includes Worked example B."
     },
     {
       "id": "math.precalc.example.1.1.015.appears-in-context.lesson.1.1",
@@ -26174,7 +26174,7 @@
       "sourceRefs": [
         "apps/pre-calculus/curriculum/modules/unit-01-polynomial-rational/lesson-1-1/lesson.md"
       ],
-      "rationale": "Topic 1.1 includes Authored worked example B."
+      "rationale": "Topic 1.1 includes Worked example B."
     },
     {
       "id": "math.precalc.lesson.1.1.contains.example.1.1.013",
@@ -26188,7 +26188,7 @@
       "sourceRefs": [
         "apps/pre-calculus/curriculum/modules/unit-01-polynomial-rational/lesson-1-1/lesson.md"
       ],
-      "rationale": "Topic 1.1 includes Authored worked example C."
+      "rationale": "Topic 1.1 includes Worked example C."
     },
     {
       "id": "math.precalc.example.1.1.013.appears-in-context.lesson.1.1",
@@ -26202,7 +26202,7 @@
       "sourceRefs": [
         "apps/pre-calculus/curriculum/modules/unit-01-polynomial-rational/lesson-1-1/lesson.md"
       ],
-      "rationale": "Topic 1.1 includes Authored worked example C."
+      "rationale": "Topic 1.1 includes Worked example C."
     },
     {
       "id": "math.precalc.lesson.1.2.contains.example.1.2.007",

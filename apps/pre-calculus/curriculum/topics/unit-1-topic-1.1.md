@@ -14,8 +14,8 @@ The original figures control graph shape and point labels. Use the repaired acce
 
 Use the example and problem numbers from the student lesson. The worksheet numbers can differ.
 
-- Learning Objective (LO) 1.1.A: Describe how the input and output values of a function vary together by comparing function values. Use **Authored worked example A**. Check **Problem 2** in Independent Practice.
-- LO 1.1.B: Construct a graph representing two quantities that vary with respect to each other in a contextual scenario. Use **Authored worked example C**. Check **Problem 4** in Independent Practice.
+- Learning Objective (LO) 1.1.A: Describe how the input and output values of a function vary together by comparing function values. Use **Worked example A**. Check **Problem 2** in Independent Practice.
+- LO 1.1.B: Construct a graph representing two quantities that vary with respect to each other in a contextual scenario. Use **Worked example C**. Check **Problem 4** in Independent Practice.
 
 ## CED Essential Knowledge
 
@@ -65,7 +65,7 @@ Average-rate calculation belongs to Topic 1.2. It is not an additional Topic 1.1
 
 The graph remains draft and inactive. Source-only blueprints do not establish usable practice. Verify the generator, renderer, grading, and evidence path before enabling each capability.
 
-The interval pilot assesses interval classification. The physical-context pilot assesses graph selection. Automatic scoring for LO 1.1.B graph construction remains a coverage gap. Use authored worked example C and review the graph for Independent Practice Problem 4 by hand. Selecting a supplied graph does not establish construction mastery.
+The interval pilot assesses interval classification. The physical-context pilot assesses graph selection. Automatic scoring for LO 1.1.B graph construction remains a coverage gap. Use worked example C and review the graph for Independent Practice Problem 4 by hand. Selecting a supplied graph does not establish construction mastery.
 
 Use readable graphs or complete accessible descriptions. Guided practice must require student work. Independent practice must conceal solutions until submission. State one endpoint convention in each prompt and use that convention in its grader.
 

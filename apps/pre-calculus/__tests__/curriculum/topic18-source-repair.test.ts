@@ -16,9 +16,10 @@ const sections = read(
 
 it("shows why a numerator zero outside the original domain is not a zero of the function", () => {
   expect(sections).toHaveLength(7);
-  expect(sections[2]).toContain("1.8.A.1");
-  expect(sections[2]).toContain("1.8.A.2");
-  expect(sections.join(" ")).not.toContain("1.8.A.3");
+  expect(sections[2]).toContain("Find all real zeros of a rational function.");
+  expect(sections[2]).toContain("Keep only solutions that belong to the original domain.");
+  expect(sections[2]).toContain("mark the real zeros of both polynomials on a sign chart");
+  expect(sections.join(" ")).not.toContain("1.8.A.");
   expect(sections[2]).toContain("original denominator");
   expect(sections[6]).toContain("original domain");
   const worked = sections[3];

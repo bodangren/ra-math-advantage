@@ -1,3 +1,4 @@
+import { studentLessonText } from "@/lib/lesson-source";
 import Link from "next/link";
 import type { FunctionReturnType } from "convex/server";
 import { LessonMarkdownRenderer } from "@math-platform/lesson-renderer";
@@ -68,7 +69,7 @@ export default async function LessonsPage({
                     {row.prompts.map((prompt, i) => (
                       <LessonMarkdownRenderer
                         key={i}
-                        content={prompt}
+                        content={studentLessonText(row.topic, row.phaseTitle, prompt)}
                         className="overflow-x-auto"
                       />
                     ))}

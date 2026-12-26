@@ -4,6 +4,8 @@ Unit: 1
 Topic: 1.8
 AP Exam: assessed-on-ap-exam
 
+The seven steps for rational inequalities follow the Passwater method.
+
 ## Explore
 
 ### Section: text
@@ -24,13 +26,13 @@ Consider the rational function $f(x) = (x - 2) / ((x + 6)(x - 3))$. Before doing
 
 ### Section: text
 
-**Objective 1.8.A.** Find all real zeros of a rational function.
+Find all real zeros of a rational function.
 
-**Essential knowledge 1.8.A.1.** Start with $f(x) = g(x) / h(x)$. Find the zeros of the original denominator $h(x)$. Exclude these inputs from the domain. Solve $g(x) = 0$. Keep only solutions that belong to the original domain.
+Start with $f(x) = g(x) / h(x)$. Find the zeros of the original denominator $h(x)$. Exclude these inputs from the domain. Solve $g(x) = 0$. Keep only solutions that belong to the original domain.
 
-**Essential knowledge 1.8.A.2.** For a rational inequality, mark the real zeros of both polynomials on a sign chart. These values separate the intervals to test. Never include a zero of the original denominator. A canceled factor can leave a hole in the graph.
+For a rational inequality, mark the real zeros of both polynomials on a sign chart. These values separate the intervals to test. Never include a zero of the original denominator. A canceled factor can leave a hole in the graph.
 
-### Passwater's 7-Step Method for Rational Inequalities
+### Seven steps for rational inequalities
 
 1. Get 0 on one side of the inequality.
 2. Write as a single fraction $g(x) / h(x)$.

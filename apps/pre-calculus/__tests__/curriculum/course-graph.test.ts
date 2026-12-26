@@ -83,8 +83,11 @@ const topics = [1, 2, 4].flatMap((u) =>
 it.each(topics)("connects the current Worked and Guided sections in Topic %i.%i", (u, i) => {
   const source = "modules/" + units[u - 1] + "/lesson-" + u + "-" + i + "/lesson.md";
   const lesson = read(source);
+  // Topic 1.1 has both reference examples and a second group for the class.
+  const start = lesson.indexOf("## Worked Example");
+  expect(start).toBeGreaterThan(0);
   const worked = lesson
-    .split("## Worked Example")[1]
+    .slice(start)
     .split("## Guided Practice")[0]
     .split("### Section: text")
     .slice(1)

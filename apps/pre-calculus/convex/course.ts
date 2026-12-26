@@ -19,7 +19,7 @@ import {
   type QueryCtx,
   type MutationCtx,
 } from "./_generated/server";
-import { phaseTitleFor, writtenChecks } from "../lib/written-checks";
+import { matchesWrittenPrompt, phaseTitleFor, writtenChecks } from "../lib/written-checks";
 import type { Doc, Id } from "./_generated/dataModel";
 import { rationalReview, sharedStep } from "./schema";
 import { sameActivityJson } from "./activities";
@@ -1137,7 +1137,12 @@ export const gradeResponse = internalMutation({
         .withIndex("by_phase_version_and_sequence", (q) => q.eq("phaseVersionId", response.phaseId))
         .take(2);
       const source = await currentWrittenWork(ctx, response, phase, version, lesson, sections);
-      if (!source || source.topic !== writtenReview.topic || source.prompt !== writtenReview.prompt)
+      if (
+        !phase?.title ||
+        !source ||
+        source.topic !== writtenReview.topic ||
+        !matchesWrittenPrompt(source.topic, phase.title, source.prompt, writtenReview.prompt)
+      )
         throw new Error("Invalid review");
       suggestion = source.title;
     }

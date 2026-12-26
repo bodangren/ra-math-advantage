@@ -15,8 +15,8 @@ import { Topic18RationalSelfCheck } from "@/components/student/Topic18RationalSe
 import { Topic38TangentSelfCheck } from "@/components/student/Topic38TangentSelfCheck";
 import { LessonResponse } from "@/components/course/LessonResponse";
 import { LessonChecks } from "@math-platform/lesson-renderer/components";
-import { writtenPrompt } from "@/lib/lesson-source";
-import { writtenChecks, phaseTitleFor } from "@/lib/written-checks";
+import { studentLessonText, writtenPrompt } from "@/lib/lesson-source";
+import { matchesWrittenPrompt, writtenChecks, phaseTitleFor } from "@/lib/written-checks";
 import { lessonChecks } from "@/lib/lesson-checks";
 import type { IntervalClassificationProps } from "@math-platform/math-content/schemas";
 
@@ -131,7 +131,7 @@ export default async function LessonPage({ params }: { params: Promise<{ topic: 
     phase &&
     phase.sections.length === 1 &&
     phase.sections[0].sectionType === "text" &&
-    phase.sections[0].content.markdown === writtenPrompt(id);
+    matchesWrittenPrompt(id, phase.title, phase.sections[0].content.markdown, writtenPrompt(id));
   const latest = phase?.responses[0];
   const recommendation =
     current &&
@@ -203,7 +203,10 @@ export default async function LessonPage({ params }: { params: Promise<{ topic: 
             <h2>{phase.title}</h2>
             {phase.sections.map((section) =>
               section.sectionType === "text" && section.content.markdown ? (
-                <LessonWrittenResponse key={section._id} content={section.content.markdown} />
+                <LessonWrittenResponse
+                  key={section._id}
+                  content={studentLessonText(id, phase.title, section.content.markdown)}
+                />
               ) : section.sectionType === "activity" &&
                 section.content.componentKey === "precalculus-topic-1-1-daily-curriculum" ? (
                 deliveryState === "needs_acknowledgement" &&

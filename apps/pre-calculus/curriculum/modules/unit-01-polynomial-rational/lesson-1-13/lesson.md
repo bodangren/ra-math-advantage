@@ -24,14 +24,14 @@ How can you choose a model for a baby's weight over time? For equally spaced age
 
 ### Section: text
 
-**EK 1.13.A.1:** Model selection depends on data behavior:
+Model selection depends on data behavior:
 - **Linear** models fit data with approximately constant rates of change.
 - **Quadratic** models fit data with linearly changing rates of change.
 - **Cubic and higher** models fit data with more complex curvature.
 
-**EK 1.13.A.2:** Residuals measure model fit. A residual plot with **no pattern** suggests a good fit; a **pattern** suggests the model is inappropriate.
+Residuals measure model fit. A residual plot with **no pattern** suggests a good fit; a **pattern** suggests the model is inappropriate.
 
-**EK 1.13.A.3:** All models have domain restrictions and assumptions. You must articulate what the model assumes and identify where it breaks down.
+All models have domain restrictions and assumptions. You must articulate what the model assumes and identify where it breaks down.
 
 ### Model Selection Framework
 

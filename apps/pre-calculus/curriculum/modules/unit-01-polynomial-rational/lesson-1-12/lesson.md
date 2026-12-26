@@ -24,11 +24,11 @@ Let $f(3) = 5$ and $f(5) = -2$. Find $g(3)$ for $g(x) = 2f(x) - 1$. Then find $h
 
 ### Section: text
 
-**EK 1.12.A.1:** $g(x) = f(x) + k$ produces a vertical translation of $k$ units. $g(x) = f(x + h)$ produces a horizontal translation of $-h$ units.
+$g(x) = f(x) + k$ produces a vertical translation of $k$ units. $g(x) = f(x + h)$ produces a horizontal translation of $-h$ units.
 
-**EK 1.12.A.2:** $g(x) = a · f(x)$ produces a vertical dilation by $|a|$. If $a < 0$, reflect over the x-axis. $g(x) = f(bx)$ produces a horizontal dilation by $|1/b|$. If $b < 0$, reflect over the y-axis.
+$g(x) = a · f(x)$ produces a vertical dilation by $|a|$. If $a < 0$, reflect over the x-axis. $g(x) = f(bx)$ produces a horizontal dilation by $|1/b|$. If $b < 0$, reflect over the y-axis.
 
-**EK 1.12.A.3:** A horizontal translation shifts the domain. A vertical translation shifts the range. A horizontal dilation scales the domain. A vertical dilation scales the range.
+A horizontal translation shifts the domain. A vertical translation shifts the range. A horizontal dilation scales the domain. A vertical dilation scales the range.
 
 ### Transformation Order
 

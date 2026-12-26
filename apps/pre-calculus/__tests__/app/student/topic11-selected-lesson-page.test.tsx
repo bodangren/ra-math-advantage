@@ -164,3 +164,53 @@ describe("selected Topic 1.1 lesson page", () => {
     expect(screen.queryByTestId("practice")).not.toBeInTheDocument();
   });
 });
+
+it("removes the original source label only on the unedited Topic 1.1 task", async () => {
+  const { originalPrompt } = await import("@/lib/lesson-source");
+  const Page = (await import("@/app/student/lessons/[topic]/page")).default;
+  const task = originalPrompt("1.1", "Explore")!;
+  const stored = "**Authored extension:** " + task;
+  const edited = stored + " More work.";
+  state.lesson = {
+    title: "Rates",
+    version: 4,
+    phases: [
+      {
+        _id: "phase:1",
+        phaseNumber: 1,
+        title: "Explore",
+        responses: [],
+        sections: [stored, edited].map((markdown, i) => ({
+          _id: String(i),
+          sectionType: "text",
+          content: { markdown },
+        })),
+      },
+    ],
+  };
+  const { container } = render(await Page({ params: Promise.resolve({ topic: "1.1" }) }));
+  expect(Array.from(container.querySelectorAll("section p"), (p) => p.textContent)).toEqual(
+    expect.arrayContaining([task, edited]),
+  );
+});
+
+it("keeps earlier examples, matrix instructions and original teacher edits", async () => {
+  const { originalPrompt, studentLessonText } = await import("@/lib/lesson-source");
+  const examples = originalPrompt("1.1", "Worked Example")!;
+  const prior = examples.replaceAll("**Worked example ", "**Authored worked example ");
+  expect(studentLessonText("1.1", "Worked Example", prior)).toBe(examples);
+  const notes = originalPrompt("1.1", "Learn")!;
+  const oldNotes =
+    notes +
+    "\n\nThe local table activities are authored extensions. They are not Passwater examples.";
+  expect(studentLessonText("1.1", "Learn", oldNotes)).toBe(notes);
+  const model = originalPrompt("4.14", "Learn")!;
+  const coded = model
+    .replace("**Build", "**4.14.A. Build")
+    .replace("**Predict", "**4.14.B. Predict");
+  expect(studentLessonText("4.14", "Learn", coded)).toBe(model);
+  expect(studentLessonText("4.14", "Learn", coded + " Another condition.")).toBe(
+    coded + " Another condition.",
+  );
+  expect(studentLessonText("1.1", "Learn", coded)).toBe(coded);
+});

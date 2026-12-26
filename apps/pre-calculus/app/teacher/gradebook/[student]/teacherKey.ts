@@ -1,5 +1,6 @@
 /// <reference types="vite/client" />
 
+import { matchesWrittenPrompt } from "@/lib/written-checks";
 import { originalPrompt } from "@/lib/lesson-source";
 
 // Only the authorized teacher page imports these source files.
@@ -24,7 +25,7 @@ export function teacherKey(row: {
   );
   if (!link || Number(link[1]) !== row.version) return null;
   const original = originalPrompt(row.topic, row.phaseTitle, link[2]);
-  if (!original || original !== row.prompts[0]) return null;
+  if (!matchesWrittenPrompt(row.topic, row.phaseTitle, row.prompts[0], original)) return null;
   const answers = guide.split("## Lesson answers")[1].split(/^## .+\n/gm);
   const solution = answers[1 + phase]?.trim();
   const check = answers[4]?.trim();

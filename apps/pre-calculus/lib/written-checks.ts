@@ -6,6 +6,45 @@ export function phaseTitleFor(target: string) {
       : "Independent Practice";
 }
 
+// Topic 1.1 version 4 was also published with source notes in these questions.
+// Reconstruct the exact earlier wording from the approved prompt. Never trim a submitted question.
+export function matchesWrittenPrompt(
+  topic: string,
+  phase: string,
+  stored: string | undefined,
+  prompt: string | null,
+) {
+  if (!prompt || !stored) return false;
+  if (stored === prompt) return true;
+  if (topic !== "1.1") return false;
+  switch (phase) {
+    case "Guided Practice":
+      return (
+        stored ===
+        "**Authored practice:** These tasks are not recovered Passwater examples.\n\n" + prompt
+      );
+    case "Independent Practice":
+      return (
+        stored ===
+        "**Authored practice:** This table is not a recovered Passwater example. " +
+          prompt.replace(
+            "This question does not count toward Topic 1.1 mastery.",
+            "This preview does not supply Topic 1.1 mastery evidence.",
+          )
+      );
+    case "Reflection":
+      return (
+        stored ===
+        prompt.replace(
+          "**Exit ticket.** ",
+          "**Authored exit ticket:** This table is not a recovered Passwater example. ",
+        )
+      );
+    default:
+      return false;
+  }
+}
+
 const checks = {
   "1.1": {
     title: "Read intervals below the horizontal axis",

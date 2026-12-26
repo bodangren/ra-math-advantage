@@ -24,9 +24,9 @@ You can describe a rational function three ways: its **factored form** (revealin
 
 ### Section: text
 
-**EK 1.11.A.1:** A rational function in factored form reveals zeros, holes, and vertical asymptotes. The same function in expanded form or as a graph conveys the same information differently.
+A rational function in factored form reveals zeros, holes, and vertical asymptotes. The same function in expanded form or as a graph conveys the same information differently.
 
-**EK 1.11.A.2:** Long division produces $f(x) / g(x) = q(x) + r(x) / g(x)$. The quotient $q(x)$ gives the **slant asymptote** when the numerator degree exceeds the denominator degree by exactly 1.
+Long division produces $f(x) / g(x) = q(x) + r(x) / g(x)$. The quotient $q(x)$ gives the **slant asymptote** when the numerator degree exceeds the denominator degree by exactly 1.
 
 ### When Does a Slant Asymptote Exist?
 

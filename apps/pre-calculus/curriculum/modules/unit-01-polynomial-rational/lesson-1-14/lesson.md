@@ -24,11 +24,11 @@ In Topic 1.13, you learned to select a model type. Now you'll build the model an
 
 ### Section: text
 
-**EK 1.14.A.1:** A regression model constructed from data can predict outputs for inputs within the data range (interpolation) and beyond it (extrapolation).
+A regression model constructed from data can predict outputs for inputs within the data range (interpolation) and beyond it (extrapolation).
 
-**EK 1.14.A.2:** Extrapolation carries risk because the model may not continue to behave as the real-world situation does. Assess whether the model's end behavior is consistent with the context.
+Extrapolation carries risk because the model may not continue to behave as the real-world situation does. Assess whether the model's end behavior is consistent with the context.
 
-**EK 1.14.A.3.** Residuals should be small enough for the intended use and scatter around zero without a pattern. A trend or curve can indicate a poor fit.
+Residuals should be small enough for the intended use and scatter around zero without a pattern. A trend or curve can indicate a poor fit.
 
 ### The Four Components of Every Regression Problem
 
