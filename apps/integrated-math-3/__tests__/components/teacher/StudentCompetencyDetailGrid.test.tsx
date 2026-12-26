@@ -332,6 +332,21 @@ it("keeps the missed step with its original score and standard", () => {
   expect(rows).toHaveValue(
     "2026-12-20T00:00:00.000Z\t1.1\t1\t1\t6\t8\tF-IF.C.7a\tcomponent\t0\taxis,vertex",
   );
+  const means = {
+    ...withChecks,
+    lesson: "8.3",
+    example: 3,
+    standards: [{ code: "S-ID.A.2", scope: "component" }],
+    missedParts: ["independent-8-class1-mean", "independent-8-class2-mean"],
+    writtenReview: { ...writtenReview, partId: "independent-8-class1-mean", check },
+  };
+  rerender(<StudentCompetencyDetailGrid detail={{ ...detail, history: [means] }} />);
+  expect(rows).toHaveValue(
+    "2026-12-20T00:00:00.000Z\t8.3\t3\t1\t6\t8\tS-ID.A.2\tcomponent\t0\tindependent-8-class1-mean,independent-8-class2-mean",
+  );
+  const invalidPart = { ...means, missedParts: ["independent-8-class1-mean", "bad\tvalue"] };
+  rerender(<StudentCompetencyDetailGrid detail={{ ...detail, history: [invalidPart] }} />);
+  expect(rows).toHaveValue("2026-12-20T00:00:00.000Z\t8.3\t3\t1\t6\t8\tS-ID.A.2\tcomponent\t0");
   const invalid = {
     ...withChecks,
     writtenReview: { ...withChecks.writtenReview, partId: "axis\tPrivate text" },

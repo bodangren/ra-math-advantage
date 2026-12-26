@@ -212,7 +212,10 @@ function IndependentWork({
       const checks = review
         ? [review, ...otherReviews]
         : writtenReview?.check
-          ? [writtenReview.partId, ...(writtenReview.otherChecks ?? []).map(({ partId }) => partId)]
+          ? (entry.missedParts ?? [
+              writtenReview.partId,
+              ...(writtenReview.otherChecks ?? []).map(({ partId }) => partId),
+            ])
           : [];
       const extra =
         entry.score < entry.maxScore &&

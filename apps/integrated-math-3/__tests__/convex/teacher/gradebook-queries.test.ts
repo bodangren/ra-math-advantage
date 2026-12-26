@@ -2348,6 +2348,18 @@ describe("dated Independent evidence for the student standards report", () => {
       } else {
         expect(entry.writtenReview, key).toBeDefined();
         expect(entry.writtenReview?.check?.prompt, key).toMatch(/\S/);
+        // Several fields can share one student prompt. The teacher needs all their codes.
+        const missed = new Set(parts.filter((part) => !part.isCorrect).map((part) => part.partId));
+        expect(entry.missedParts, key).toEqual(
+          fields.map((part) => part.partId).filter((id) => missed.has(id)),
+        );
+        if (key === "8.3-3") {
+          expect(entry.missedParts).toContain("independent-8-class2-mean");
+          const checks = entry.writtenReview!.otherChecks!;
+          expect(
+            checks.filter((c) => c.partId.endsWith("-mean") && c.partId.includes("-class")),
+          ).toHaveLength(1);
+        }
         const { step, question, explanation, problem, solution } = entry.writtenReview!;
         for (const text of [step, question, explanation, problem, solution])
           expect(text.trim().length, key).toBeGreaterThan(0);

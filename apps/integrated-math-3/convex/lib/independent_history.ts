@@ -144,6 +144,10 @@ export async function independentHistory(
     )
       return [];
     const review = lessonReview(stable, row.submissionData, row.score, row.maxScore, "teacher");
+    // Written review shows each prompt once. Export every missed field in rubric order.
+    const missed = new Set(
+      row.submissionData.parts.filter((p) => !p.isCorrect).map((p) => p.partId),
+    );
     return [
       {
         ...detail,
@@ -152,6 +156,9 @@ export async function independentHistory(
         score: row.score!,
         maxScore: row.maxScore!,
         ...review,
+        ...(review?.writtenReview?.check && {
+          missedParts: [...expected].filter((part) => missed.has(part)),
+        }),
       },
     ];
   });
