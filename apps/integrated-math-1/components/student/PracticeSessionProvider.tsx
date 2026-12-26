@@ -194,6 +194,8 @@ function PracticeActivity({
       >
         <FillInTheBlank
           {...(item.props as unknown as FillInTheBlankProps)}
+          hideHeading
+          label="Your expression"
           activityId={item.activityId!}
           mode={
             item.mode === "worked_example"

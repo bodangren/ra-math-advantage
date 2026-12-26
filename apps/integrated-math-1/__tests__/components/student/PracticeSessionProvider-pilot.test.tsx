@@ -161,14 +161,31 @@ describe("PracticeSessionProvider pilot flow", () => {
         pilotActivities={runtime.activities as never}
       />,
     );
+    function checkPrompt() {
+      expect(screen.getByRole("heading", { name: "Daily practice" })).toBeVisible();
+      expect(screen.queryByRole("heading", { name: "Fill in the Blank" })).toBeNull();
+      expect(screen.getByText(/Write a numerical expression for/)).toBeVisible();
+      expect(screen.queryByText(/Blank 1/)).toBeNull();
+    }
+    function checkField() {
+      checkPrompt();
+      expect(screen.getByText("Your expression")).toBeVisible();
+      expect(screen.getByRole("textbox")).toHaveAccessibleName(
+        /^Your expression .*Write a numerical expression for/,
+      );
+      expect(screen.getByRole("button", { name: "Check answer" })).toBeDisabled();
+    }
+    checkPrompt();
     fireEvent.click(screen.getByRole("button", { name: "Continue to guided practice" }));
     await screen.findByRole("textbox");
+    checkField();
     fireEvent.change(screen.getByRole("textbox"), { target: { value: runtime.answers[1] } });
-    fireEvent.click(screen.getByRole("button", { name: "Check" }));
+    fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
     fireEvent.click(await screen.findByRole("button", { name: "Finish" }));
     await screen.findByText(/product of 17 and the difference/);
+    checkField();
     fireEvent.change(screen.getByRole("textbox"), { target: { value: runtime.answers[2] } });
-    fireEvent.click(screen.getByRole("button", { name: "Submit All Answers" }));
+    fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
     expect(await screen.findByText(/activity is unavailable/i)).toBeVisible();
     expect(screen.queryByText("queue-objective")).toBeNull();
     vi.unstubAllGlobals();
@@ -250,7 +267,7 @@ describe("PracticeSessionProvider pilot flow", () => {
     );
 
     fireEvent.change(screen.getByRole("textbox"), { target: { value: "wrong grouping" } });
-    fireEvent.click(screen.getByRole("button", { name: "Check" }));
+    fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
     const hint = screen.getByRole("button", { name: "Show Hint" });
     fireEvent.click(hint);
     expect(screen.getByText(/sum.*addition.*divided by.*division/)).toBeVisible();
@@ -260,19 +277,17 @@ describe("PracticeSessionProvider pilot flow", () => {
     expect(screen.queryByText(/9\s*\+\s*11/)).toBeNull();
     expect(screen.getByRole("textbox")).toHaveValue("wrong grouping");
     fireEvent.change(screen.getByRole("textbox"), { target: { value: runtime.answers[1] } });
-    fireEvent.click(screen.getByRole("button", { name: "Check" }));
+    fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
     fireEvent.click(await screen.findByRole("button", { name: "Finish" }));
-    expect((await screen.findAllByText(/product of 17 and the difference/)).length).toBeGreaterThan(
-      0,
-    );
+    expect(await screen.findByText(/product of 17 and the difference/)).toBeVisible();
 
     const independentInput = screen.getByRole("textbox");
     fireEvent.change(independentInput, { target: { value: "wrong grouping" } });
-    fireEvent.click(screen.getByRole("button", { name: "Submit All Answers" }));
+    fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
     expect(await screen.findByRole("alert")).toHaveTextContent(/saved.*try again/i);
     expect(screen.getByText("Check operations and grouping")).toBeVisible();
     fireEvent.change(independentInput, { target: { value: runtime.answers[2] } });
-    fireEvent.click(screen.getByRole("button", { name: "Submit All Answers" }));
+    fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(4));
 
     const wrongRequest = fetchMock.mock.calls[2][1] as RequestInit;
@@ -349,7 +364,7 @@ function independent() {
     />,
   );
   fireEvent.change(screen.getByRole("textbox"), { target: { value: "17*6-2" } });
-  fireEvent.click(screen.getByRole("button", { name: "Submit All Answers" }));
+  fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
 }
 it("checks the operation and grouping separately and records a supported retry", async () => {
   const send = vi
@@ -374,7 +389,7 @@ it("checks the operation and grouping separately and records a supported retry",
     expect(screen.getByRole("textbox")).toHaveFocus();
     expect(screen.getByRole("textbox")).toHaveValue("17*6-2");
     fireEvent.change(screen.getByRole("textbox"), { target: { value: testRuntime().answers[2] } });
-    fireEvent.click(screen.getByRole("button", { name: "Submit All Answers" }));
+    fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
     expect(await screen.findByText(/correct with help/i)).toBeVisible();
     expect(JSON.parse(send.mock.calls[1][1].body).hintsUsed).toBe(1);
     expect(screen.queryByText("Practice complete.")).toBeNull();
@@ -417,7 +432,7 @@ it("retries the same request after a lost reply and gives an edited response a n
   try {
     independent();
     await screen.findByText("Check operations and grouping");
-    const submit = screen.getByRole("button", { name: "Submit All Answers" });
+    const submit = screen.getByRole("button", { name: "Check answer" });
     fireEvent.change(screen.getByRole("textbox"), { target: { value: "17*6-3" } });
     fireEvent.click(submit);
     await screen.findByText(/not saved/i);
@@ -459,7 +474,7 @@ it("offers only the new Independent attempt after teacher confirmation", async (
     );
     expect(screen.queryByRole("button", { name: "Continue to guided practice" })).toBeNull();
     fireEvent.change(screen.getByRole("textbox"), { target: { value: testRuntime().answers[2] } });
-    fireEvent.click(screen.getByRole("button", { name: "Submit All Answers" }));
+    fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
     expect(await screen.findByText("Practice complete.")).toBeVisible();
     expect(send).toHaveBeenCalledTimes(1);
   } finally {
@@ -508,7 +523,7 @@ it("keeps saved work separate from credit and can continue to another due activi
       />,
     );
     fireEvent.change(screen.getByRole("textbox"), { target: { value: "expression" } });
-    fireEvent.click(screen.getByRole("button", { name: "Submit All Answers" }));
+    fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
     expect(await screen.findByText(/recorded for practice only/i)).toBeVisible();
     expect(JSON.parse(send.mock.calls[0][1].body)).toMatchObject({
       attemptNumber: 5,
@@ -556,7 +571,7 @@ it("keeps the last expression open for a correction without offering a new quest
         studentId="student-1"
       />,
     );
-    const submit = screen.getByRole("button", { name: "Submit All Answers" });
+    const submit = screen.getByRole("button", { name: "Check answer" });
     fireEvent.change(screen.getByRole("textbox"), { target: { value: "wrong" } });
     fireEvent.click(submit);
     expect(await screen.findByText(/no new translation question/i)).toBeVisible();
@@ -600,7 +615,7 @@ it("refreshes a stale question and resets the input only when the server returns
   try {
     const { rerender } = render(view(item.props, 1));
     fireEvent.change(screen.getByRole("textbox"), { target: { value: "old answer" } });
-    fireEvent.click(screen.getByRole("button", { name: "Submit All Answers" }));
+    fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
     fireEvent.click(await screen.findByRole("button", { name: "Refresh current question" }));
     expect(refresh).toHaveBeenCalled();
     rerender(view(item.props, 1));
@@ -608,7 +623,7 @@ it("refreshes a stale question and resets the input only when the server returns
     rerender(view(fresh.props, 2));
     expect(screen.getByRole("textbox")).toHaveValue("");
     fireEvent.change(screen.getByRole("textbox"), { target: { value: "2*(11-5)" } });
-    fireEvent.click(screen.getByRole("button", { name: "Submit All Answers" }));
+    fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
     expect(await screen.findByText("Practice complete.")).toBeVisible();
     expect(JSON.parse(send.mock.calls[1][1].body)).toMatchObject({
       prompt: fresh.props.template,

@@ -5,6 +5,52 @@ import { FillInTheBlank } from "../components/blanks/FillInTheBlank";
 import { fillInTheBlankSchema } from "../schemas/fill-in-the-blank.schema";
 
 describe("FillInTheBlank expression responses", () => {
+  it("shows one prompt and a single check action with a word bank in a host page", async () => {
+    const user = userEvent.setup();
+    render(
+      <FillInTheBlank
+        activityId="word-bank"
+        mode="practice"
+        hideHeading
+        label="Your expression"
+        template="Write the sum: {{blank:expression}}"
+        blanks={[{ id: "expression", isMath: true }]}
+        wordBank={[{ id: "sum", text: "3 + 4" }]}
+      />,
+    );
+    expect(screen.queryByRole("heading")).toBeNull();
+    expect(screen.getByText(/Write the sum/)).toBeTruthy();
+    expect(screen.queryByText(/Blank 1/)).toBeNull();
+    expect(screen.getByText("Your expression")).toBeTruthy();
+    const field = screen.getByRole("textbox", { name: /^Your expression .*Write the sum/ });
+    const check = screen.getByRole("button", { name: "Check answer" }) as HTMLButtonElement;
+    await user.type(field, "3");
+    await user.clear(field);
+    expect(check.disabled).toBe(true);
+    await user.type(field, "3 + 4");
+    expect(check.disabled).toBe(false);
+    await user.click(check);
+    expect(screen.queryByRole("button", { name: /^Assign / })).toBeNull();
+  });
+
+  it("keeps distinct fields and a group submit action for multiple blanks", () => {
+    render(
+      <FillInTheBlank
+        activityId="two-blanks"
+        mode="practice"
+        label="Your expression"
+        template="Enter the vertex: ({{blank:x}}, {{blank:y}})"
+        blanks={[{ id: "x" }, { id: "y" }]}
+      />,
+    );
+    expect(screen.getByRole("heading", { name: "Fill in the Blank" })).toBeTruthy();
+    expect(screen.getByText(/Enter the vertex/)).toBeTruthy();
+    const x = screen.getByRole("textbox", { name: /^Blank 1 of 2 .*Enter the vertex/ });
+    const y = screen.getByRole("textbox", { name: /^Blank 2 of 2 .*Enter the vertex/ });
+    expect(x.id).not.toBe(y.id);
+    expect(screen.getByRole("button", { name: "Submit All Answers" })).toBeTruthy();
+  });
+
   it("retains reveal assistance after the learner corrects the response and reports a failed Guided save", async () => {
     const user = userEvent.setup();
     const onSubmit = vi.fn((_payload: unknown) => Promise.reject(new Error("save failed")));
@@ -179,8 +225,11 @@ describe("FillInTheBlank expression responses", () => {
       />,
     );
 
-    await user.type(screen.getByRole("textbox"), "20 - 4 * 3");
+    const field = screen.getByRole("textbox") as HTMLInputElement;
+    await user.type(field, "20 - 4 * 3");
+    expect(screen.getByRole("status").textContent).toBe("Answer entered.");
     await user.click(screen.getByRole("button", { name: "Submit All Answers" }));
+    expect(field.disabled).toBe(true);
 
     const envelope = onSubmit.mock.calls[0]?.[0] as {
       answers: Record<string, unknown>;
@@ -218,6 +267,7 @@ describe("FillInTheBlank expression responses", () => {
     expect((await screen.findByRole("alert")).textContent).toBe(
       "Your response was not saved. Submit it again.",
     );
+    expect((screen.getByRole("textbox") as HTMLInputElement).disabled).toBe(false);
     expect((screen.getByRole("textbox") as HTMLInputElement).value).toBe("20 - 4 * 3");
     expect(onComplete).not.toHaveBeenCalled();
   });

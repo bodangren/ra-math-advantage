@@ -21,6 +21,9 @@ interface WordBankItem {
 export interface FillInTheBlankProps {
   activityId: string;
   mode: "teaching" | "guided" | "practice";
+  hideHeading?: boolean;
+  /** A host can name its single answer field and use a single check action. */
+  label?: string;
   template: string;
   blanks: Blank[];
   reasoningSteps?: Array<{ description: string; expression?: string }>;
@@ -134,6 +137,8 @@ function truncateForLabel(template: string, maxChars = 60): string {
 export function FillInTheBlank({
   activityId,
   mode,
+  hideHeading,
+  label,
   template,
   blanks,
   reasoningSteps,
@@ -157,6 +162,13 @@ export function FillInTheBlank({
   const blankIds = templateParts.filter((p) => p.type === "blank").map((p) => p.blankId!);
   const currentBlankId = blankIds[state.currentBlankIndex];
   const currentBlank = blanks.find((b) => b.id === currentBlankId);
+
+  const heading = !hideHeading && <h2 className="text-xl font-bold">Fill in the Blank</h2>;
+  const singleLabel = blankIds.length === 1 ? label : undefined;
+  const fieldLabels = (index: number) => {
+    const visible = singleLabel ?? `Blank ${index + 1} of ${blankIds.length}`;
+    return { label: visible, ariaLabel: `${visible} — ${truncateForLabel(template)}` };
+  };
 
   const handleAnswer = (blankId: string, answer: string) => {
     setState((prev) => ({
@@ -341,7 +353,7 @@ export function FillInTheBlank({
   if (mode === "teaching") {
     return (
       <div className="space-y-8 p-4">
-        <h2 className="text-xl font-bold">Fill in the Blank</h2>
+        {heading}
         <div className="space-y-4">
           <p className="text-lg leading-relaxed">
             {templateParts.map((part, index) => {
@@ -385,12 +397,6 @@ export function FillInTheBlank({
 
     return (
       <div className="space-y-6 p-4">
-        <div className="flex justify-between items-center">
-          <span className="text-sm text-muted-foreground">
-            Blank {state.currentBlankIndex + 1} of {blankIds.length}
-          </span>
-        </div>
-
         <div className="space-y-4">
           <p className="text-lg leading-relaxed">
             {templateParts.map((part, index) => {
@@ -447,7 +453,7 @@ export function FillInTheBlank({
               value={currentAnswer || ""}
               onChange={(value) => handleAnswer(currentBlankId, value)}
               disabled={answerLocked || state.submitted}
-              label={`Blank ${state.currentBlankIndex + 1} of ${blankIds.length} — fill in the blank in: ${truncateForLabel(template)}`}
+              {...fieldLabels(state.currentBlankIndex)}
               required
             />
           )}
@@ -458,7 +464,7 @@ export function FillInTheBlank({
               disabled={!currentAnswer?.trim() || feedbackShown || state.submitted}
               className="px-4 py-2 bg-primary text-primary-foreground rounded-md disabled:opacity-50"
             >
-              Check
+              {singleLabel ? "Check answer" : "Check"}
             </button>
           )}
         </div>
@@ -582,7 +588,37 @@ export function FillInTheBlank({
   }
 
   if (mode === "practice") {
-    const allAnswered = blankIds.every((id) => state.answers[id] !== undefined);
+    const allAnswered = blankIds.every((id) => state.answers[id]?.trim());
+
+    const inputs = (
+      <div className="space-y-4 mt-4">
+        {blankIds.map((id, index) => (
+          <div key={id} className="border rounded-lg p-4">
+            {state.wordBankAssignments[id] && (
+              <p className="text-xs text-blue-600">From the word bank</p>
+            )}
+            <MathInputField
+              value={state.answers[id] || ""}
+              onChange={(value) => handleAnswer(id, value)}
+              {...fieldLabels(index)}
+              disabled={state.submitted}
+              correctAnswer={blanks.find((blank) => blank.id === id)?.correctAnswer}
+              required
+            />
+          </div>
+        ))}
+      </div>
+    );
+    const submitButton = (
+      <button
+        type="submit"
+        onClick={handlePracticeSubmit}
+        disabled={!allAnswered || state.submitted}
+        className="px-6 py-2 bg-primary text-primary-foreground rounded-md disabled:opacity-50"
+      >
+        {singleLabel ? "Check answer" : "Submit All Answers"}
+      </button>
+    );
 
     if (wordBank && wordBank.length > 0) {
       const unusedWordBankItems = wordBank.filter(
@@ -592,7 +628,7 @@ export function FillInTheBlank({
       return (
         <DragDropContext onDragEnd={handleDragEnd}>
           <div className="space-y-8 p-4">
-            <h2 className="text-xl font-bold">Fill in the Blank</h2>
+            {heading}
 
             {/* Always-present polite live region for drag/word-bank feedback (a11y) */}
             <div role="status" aria-live="polite" className="sr-only">
@@ -611,7 +647,12 @@ export function FillInTheBlank({
                       className="flex flex-wrap gap-2"
                     >
                       {unusedWordBankItems.map((item, index) => (
-                        <Draggable key={item.id} draggableId={item.id} index={index}>
+                        <Draggable
+                          key={item.id}
+                          draggableId={item.id}
+                          index={index}
+                          isDragDisabled={state.submitted}
+                        >
                           {(provided, snapshot) => (
                             <div
                               ref={provided.innerRef}
@@ -662,6 +703,7 @@ export function FillInTheBlank({
                           {provided.placeholder}
                           {usedWordBank && answer && (
                             <button
+                              disabled={state.submitted}
                               onClick={() => handleClearWordBank(part.blankId!)}
                               aria-label={`Remove ${answer} from blank ${part.blankId}`}
                               className="ml-1 text-xs text-gray-500 hover:text-red-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
@@ -676,38 +718,9 @@ export function FillInTheBlank({
                 })}
               </p>
 
-              <div className="space-y-4 mt-4">
-                {blankIds.map((id, index) => {
-                  const blank = blanks.find((b) => b.id === id)!;
-                  const blankLabel = `Blank ${index + 1} of ${blankIds.length} — fill in the blank in: ${truncateForLabel(template)}`;
-                  return (
-                    <div key={id} className="border rounded-lg p-4">
-                      <p className="text-sm text-muted-foreground mb-2">
-                        Blank {index + 1}
-                        {state.wordBankAssignments[id] && (
-                          <span className="ml-2 text-xs text-blue-600">(from word bank)</span>
-                        )}
-                      </p>
-                      <MathInputField
-                        value={state.answers[id] || ""}
-                        onChange={(value) => handleAnswer(id, value)}
-                        label={blankLabel}
-                        correctAnswer={blank.correctAnswer}
-                        required
-                      />
-                    </div>
-                  );
-                })}
-              </div>
+              {inputs}
             </div>
-            <button
-              type="submit"
-              onClick={handlePracticeSubmit}
-              disabled={!allAnswered || state.submitted}
-              className="px-6 py-2 bg-primary text-primary-foreground rounded-md disabled:opacity-50"
-            >
-              Submit All Answers
-            </button>
+            {submitButton}
             {state.submitError && (
               <p role="alert" className="text-sm text-destructive">
                 {state.submitError}
@@ -720,10 +733,10 @@ export function FillInTheBlank({
 
     return (
       <div className="space-y-8 p-4">
-        <h2 className="text-xl font-bold">Fill in the Blank</h2>
+        {heading}
         {/* Always-present polite live region for match/mismatch feedback (a11y) */}
         <div role="status" aria-live="polite" className="sr-only">
-          {Object.values(state.feedbackShown).some(Boolean) ? "Answer recorded." : ""}
+          {Object.values(state.answers).some((answer) => answer.trim()) ? "Answer entered." : ""}
         </div>
         <div className="space-y-4">
           <p className="text-lg leading-relaxed">
@@ -747,33 +760,9 @@ export function FillInTheBlank({
             })}
           </p>
 
-          <div className="space-y-4 mt-4">
-            {blankIds.map((id, index) => {
-              const blank = blanks.find((b) => b.id === id)!;
-              const blankLabel = `Blank ${index + 1} of ${blankIds.length} — fill in the blank in: ${truncateForLabel(template)}`;
-              return (
-                <div key={id} className="border rounded-lg p-4">
-                  <p className="text-sm text-muted-foreground mb-2">Blank {index + 1}</p>
-                  <MathInputField
-                    value={state.answers[id] || ""}
-                    onChange={(value) => handleAnswer(id, value)}
-                    label={blankLabel}
-                    correctAnswer={blank.correctAnswer}
-                    required
-                  />
-                </div>
-              );
-            })}
-          </div>
+          {inputs}
         </div>
-        <button
-          type="submit"
-          onClick={handlePracticeSubmit}
-          disabled={!allAnswered || state.submitted}
-          className="px-6 py-2 bg-primary text-primary-foreground rounded-md disabled:opacity-50"
-        >
-          Submit All Answers
-        </button>
+        {submitButton}
         {state.submitError && (
           <p role="alert" className="text-sm text-destructive">
             {state.submitError}

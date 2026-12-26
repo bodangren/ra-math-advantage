@@ -9,6 +9,7 @@ interface MathInputFieldProps {
   value: string;
   onChange: (value: string) => void;
   label: string;
+  ariaLabel?: string;
   correctAnswer?: string;
   disabled?: boolean;
   error?: string;
@@ -94,6 +95,7 @@ export function MathInputField({
   value,
   onChange,
   label,
+  ariaLabel,
   correctAnswer,
   disabled = false,
   error,
@@ -140,7 +142,7 @@ export function MathInputField({
             ${error ? "border-destructive" : "border-border"}
             ${disabled ? "bg-muted disabled:cursor-not-allowed" : "bg-background"}
           `}
-          aria-label={label}
+          aria-label={ariaLabel ?? label}
           aria-invalid={error ? true : undefined}
           aria-describedby={[describedBy, helpId, error && errorId].filter(Boolean).join(" ")}
         />
