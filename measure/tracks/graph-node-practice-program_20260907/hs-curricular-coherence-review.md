@@ -143,6 +143,33 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Recover an IM3 graph correction on 27 December
+
+If the student sees **Retry submission** in Lesson 1.1, keep the lesson open. If necessary, [sign in with the same account](#recover-an-im3-graph-after-sign-in-expires-on-27-december). A completed phase can still have an unsaved correction.
+
+1. If the browser asks whether to leave, cancel the navigation.
+2. Check the five plotted points and the corrected value. Select **Retry submission**. Wait for the score.
+3. Select **Next** when the correction is saved. If the lesson opens at Phase 6, open the lesson outline. Select Phase 5 to check the corrected graph.
+4. In the teacher view, select **Review responses**. Check the saved value and the score. A guided correction does not establish independent mastery.
+
+**Local check.** Before the fix, the Dashboard link discarded a failed submission without a warning. In the updated app, Chrome showed the warning. Canceling kept all five points. After the retry, Dashboard opened without another warning.
+
+In a second check, the student corrected the range from (−3, ∞) to y ≥ −3. We delayed the reply to **Mark Complete** and simulated a failed correction. The earlier score stayed at 6 of 7. When the completion reply arrived, the form stayed open. The retry used the same request. The student reopened Phase 5 and saw 7 of 7. The teacher saw one response with 7 of 7 at widths of 390 and 1280 pixels.
+
+Both checks used a disposable local account and a simulated service failure. Neither explains the original [HSP-33 server error](../../reports/ui-ux-review-hs-math-2026-12-23.md#hsp-33-im3-guided-graph-submit-returned-http-500-once-seen-once-not-reproduced). If the error occurs again, record the time and request status. Preserve the relevant server messages before restarting. Exclude credentials and student answers.
+
+### Check the logarithm rule before comparing limits on 27 December
+
+Use IM3 Lesson 6.1, Example 7 with [AP Precalculus skill 801](../../../outputs/hs-curriculum-review.html#shared-801). For the logarithmic function g, the table gives g(3) = 1. The base is 3. A base of 1/3 reverses both limits. It leaves the vertical asymptote at x = 0.
+
+- If the base is wrong, check the base before both limits. Check the asymptote separately if the rule is correct.
+- If a graph rule is wrong, check that rule before the asymptote or limits for that graph. Review the other graph separately.
+- If the export omits a missed part, copy the complete attempt before comparing these steps. Keep the original score.
+
+For example, the report keeps 8 of 12 when the student misses the base, rule and both limits of g. It does not use those limits as evidence of a second error in AP Precalculus. Give a new problem with a correct rule before assigning more practice.
+
+**MAP Growth testing periods.** The report accepts Fall, Fall 2026 and Fall 2026–27 together for an October 2026 test. Check the test dates first. Keep January and December winter results separate. For Summer, use the same school year label for every record. Different summer school years can include the same calendar year. These checks apply to area scores, area ranges and overall scores. The local checks used test records.
+
 ### Compare the two classes before assigning practice on 27 December
 
 In IM3 Lesson 8.3, Example 3, a student can miss both class means. The review asks one question about the means. The [teacher report](../../../outputs/hs-curriculum-review.html) keeps a separate link for each class.
