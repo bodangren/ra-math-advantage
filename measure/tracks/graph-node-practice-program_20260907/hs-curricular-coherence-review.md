@@ -1,6 +1,6 @@
 # Review report for the continuous math knowledge graph
 
-Audit on 15 December 2026 · Updated on 26 December 2026 · Graph Node Practice Program · Tasks 3.3, 3.4 and 3.6
+Audit on 15 December 2026 · Updated on 27 December 2026 · Graph Node Practice Program · Tasks 3.3, 3.4 and 3.6
 
 ## Summary
 
@@ -142,6 +142,16 @@ In the [teacher report](../../../outputs/hs-curriculum-review.html), copy all pa
 For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff and attempt 3 after it. Attempt 2 can change the recommendation from the book question to the bead question. If the first later attempt reveals a gap, the report keeps the available history and shows **Missing attempt**. It withholds the recommendation, confirmation and cross-course comparison for that lesson. The later answer stays outside the period.
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
+
+### Retry an IM3 rating on 27 December
+
+**Wait for Progress saved.** If Flashcards or Review shows **Not saved**, select **Retry** on that card. The page shows **Saving...** while it waits for the server. The card count changes only after the save succeeds.
+
+A lost reply can hide a successful save. In a local Chrome check, the first tab sent **Did not know**. The server saved it. The test blocked the reply. A second tab sent **Easy** for the same term. In a separate test of the original database function, a delayed retry of the first rating increased the count to three and reduced mastery from 0.2 to 0. In Chrome with the fix, the retry kept two ratings, mastery of 0.2 and the same next review date. These are local test results.
+
+The [IM3 study function](../../../apps/integrated-math-3/convex/study.ts) checks the last 20 saved rating identifiers for each student and term. A retry after 20 later ratings can count again. Earlier records can identify only the last rating if they stored its identifier. The [tests](../../../apps/integrated-math-3/__tests__/convex/study-persistence.test.ts) check both types of earlier record.
+
+This check covers study ratings through the local `/api/study` route. It does not explain the guided graph submission error in HSP-33.
 
 ### Review parts before using a mastery decision on 27 December
 
