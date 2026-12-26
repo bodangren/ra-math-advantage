@@ -202,7 +202,7 @@
   "G-SRT.A.1a": {
     "lesson": "3.1",
     "source": "paper",
-    "note": "The grid task plots a dilated triangle. Extend a side to a line and compare it with its image. Repeat on a line through the center. Check why only the line through the center stays on the same line."
+    "note": "The grid task plots a dilated triangle. Extend a side to a line and compare it with its image. Repeat on a line through the center. For the scale factor of 3/2, ask why only the line through the center maps to itself."
   },
   "G-SRT.A.1b": {
     "lesson": "3.1",

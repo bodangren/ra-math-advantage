@@ -297,6 +297,35 @@ it("keeps three independent questions and separate keys for all core standards",
   }
 }, 20000);
 
+it("distinguishes the dilation by 3/2 from the identity in the line check", async () => {
+  const standard = "G-SRT.A.1a";
+  const teacher = render(await page({ standard, form: "review", view: "key" }));
+  expect(screen.getByText(/The grid task/)).toHaveTextContent(/factor of 3\/2/);
+  teacher.unmount();
+  const form = "confirmation";
+  const student = render(await page({ standard, form }));
+  expect(student.container).toHaveTextContent(/scale factor of 1\?/);
+  expect(student.container).not.toHaveTextContent(/both lines stay unchanged/i);
+  student.unmount();
+  const key = render(await page({ standard, form, view: "key" }));
+  expect(key.container).toHaveTextContent("Its image has equation y = −1.");
+  expect(key.container).toHaveTextContent(/both lines stay unchanged/i);
+  expect(key.container).toHaveTextContent(/every point stays fixed/i);
+});
+
+it("keeps the type of quadratic roots out of the student heading", async () => {
+  const standard = "N-CN.C.7";
+  for (const form of ["entry", "return", "confirmation"]) {
+    const student = render(await page({ standard, form }));
+    const title = screen.getByRole("heading", { level: 1 });
+    expect(title).not.toHaveTextContent(/real|imaginary|complex|conjugate/i);
+    expect(title).toHaveTextContent(/quadratic/i);
+    student.unmount();
+  }
+  const key = render(await page({ standard, form: "entry", view: "key" }));
+  expect(key.container).toHaveTextContent("4 ± √5 i");
+});
+
 it("plots the rate estimates on labeled axes and keeps exact rates separate", async () => {
   const standard = "F-IF.B.6";
   for (const [form, start, end, rate, exact, unit] of [

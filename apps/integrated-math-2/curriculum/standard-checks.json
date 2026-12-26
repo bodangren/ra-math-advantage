@@ -1019,8 +1019,8 @@
       "solution": "Halve each displacement from O. Plot P′(1, −1), Q′(1, 4), R′(3, 0) and S′(3, 3). The line through O remains x = 1. The line x = 5 misses O and moves to the parallel line x = 3. Only O stays fixed. For example, P moves along the unchanged line."
     },
     "confirmation": {
-      "prompt": "Plot O(−1, 2), A(1, 0), B(−3, 4), C(−3, 0) and D(3, 0). Draw lines AB and CD. Predict what a dilation of factor 3/2 about O will do to each line. Test your prediction by plotting the four image points and extending the image lines. Use equations to explain both results.",
-      "solution": "Line AB passes through O, so predict the same line. Line CD misses O, so predict a distinct parallel line. Multiply the displacement from O by 3/2. Plot A′(2, −1), B′(−4, 5), C′(−4, −1) and D′(5, −1). Both AB and its image have equation y = 1 − x. Line CD has equation y = 0. Its image has equation y = −1."
+      "prompt": "Plot O(−1, 2), A(1, 0), B(−3, 4), C(−3, 0) and D(3, 0). Draw lines AB and CD. Predict what a dilation of factor 3/2 about O will do to each line. Test your prediction by plotting the four image points and extending the image lines. Use equations to explain both results. Which lines would map to themselves with a scale factor of 1? Explain.",
+      "solution": "Line AB passes through O, so predict the same line. Line CD misses O, so predict a distinct parallel line. Multiply the displacement from O by 3/2. Plot A′(2, −1), B′(−4, 5), C′(−4, −1) and D′(5, −1). Both AB and its image have equation y = 1 − x. Line CD has equation y = 0. Its image has equation y = −1. At scale factor 1, both lines stay unchanged. Each displacement from O stays the same, so every point stays fixed."
     }
   },
   "G-SRT.A.1b": {
@@ -1224,7 +1224,7 @@
     }
   },
   "N-CN.C.7": {
-    "title": "Find and check both nonreal roots",
+    "title": "Solve and check a quadratic equation",
     "lesson": "IM2 12.5",
     "row": 708,
     "check": "Find c so that x² − 10x + c is a perfect square. Write the square and verify by expansion.",
