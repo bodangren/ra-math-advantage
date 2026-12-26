@@ -40630,7 +40630,7 @@
       ]
     },
     {
-      "id": "math.im2.skill.1.1.perpendicular-bisector-equidistance.aligned_to_standard",
+      "id": "math.im2.skill.1.1.perpendicular-bisector-equidistance.aligned-to-standard",
       "type": "aligned_to_standard",
       "sourceId": "math.im2.skill.1.1.perpendicular-bisector-equidistance",
       "targetId": "math.standard.ccss.g-co-c-9",
@@ -40644,7 +40644,7 @@
       ]
     },
     {
-      "id": "math.im2.skill.1.1.perpendicular-bisector-equidistance.generated_by",
+      "id": "math.im2.skill.1.1.perpendicular-bisector-equidistance.generated-by",
       "type": "generated_by",
       "sourceId": "math.im2.skill.1.1.perpendicular-bisector-equidistance",
       "targetId": "math.im2.generator.perpendicular-bisector-equidistance",
@@ -40658,7 +40658,7 @@
       ]
     },
     {
-      "id": "math.im2.skill.1.1.perpendicular-bisector-equidistance.appears_in_context",
+      "id": "math.im2.skill.1.1.perpendicular-bisector-equidistance.appears-in-context",
       "type": "appears_in_context",
       "sourceId": "math.im2.skill.1.1.perpendicular-bisector-equidistance",
       "targetId": "math.im2.example.1.1.001",

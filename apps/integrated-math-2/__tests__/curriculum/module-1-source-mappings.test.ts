@@ -2,6 +2,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { knowledgeSpaceSchema } from "@math-platform/knowledge-space-core";
 import standards from "../../curriculum/skill-graph/standard-edges.json";
 import queue from "../../curriculum/skill-graph/standards-review-queue.json";
 import lessons from "../../curriculum/lessons.json";
@@ -774,3 +775,20 @@ describe("IM2 Module 1 source mappings", () => {
     expect(graph.meta.totalEdges).toBe(graph.edges.length);
   });
 });
+
+it.each([["course", graph], ["alignment", standards]] as const)(
+  "loads the IM2 %s graph and resolves the perpendicular bisector review",
+  (_, catalog) => {
+    const parsed = knowledgeSpaceSchema.parse(catalog);
+    const subject = queue.items.find(
+      (item) => item.nodeId === "math.im2.skill.1.1.perpendicular-bisector-equidistance",
+    );
+    expect(subject).toBeDefined();
+    expect(parsed.edges.find((edge) => edge.id === subject?.edgeId)).toMatchObject({
+      type: "aligned_to_standard",
+      sourceId: subject?.nodeId,
+      targetId: subject?.standardId,
+      reviewStatus: "draft",
+    });
+  },
+);

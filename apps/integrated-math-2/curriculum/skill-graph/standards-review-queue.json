@@ -6674,7 +6674,7 @@
       "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
     },
     {
-      "edgeId": "math.im2.skill.1.1.perpendicular-bisector-equidistance.aligned_to_standard",
+      "edgeId": "math.im2.skill.1.1.perpendicular-bisector-equidistance.aligned-to-standard",
       "nodeId": "math.im2.skill.1.1.perpendicular-bisector-equidistance",
       "standardId": "math.standard.ccss.g-co-c-9",
       "title": "Solve an equal-distance equation from a perpendicular bisector",
