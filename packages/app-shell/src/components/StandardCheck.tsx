@@ -23,6 +23,7 @@ type Check = {
   lesson: string;
   row: number | null;
   creditNote?: string;
+  teaching?: { worked: string; hint: string; prompt?: string; solution?: string };
   criteria: string;
   check: string;
   help: string;
@@ -160,6 +161,7 @@ export function renderStandardCheck(
     notFound();
   const item = checks[standard];
   const question = item[form];
+  const teaching = form === "entry" ? item.teaching : undefined;
   const key = view === "key";
   return (
     <article className="mx-auto max-w-3xl space-y-5 px-6 py-10 leading-relaxed [overflow-wrap:anywhere] print:p-0 print:space-y-3">
@@ -216,9 +218,34 @@ export function renderStandardCheck(
               decide on the full skill.
             </p>
           )}
-          <h2 className="font-display text-lg font-semibold">Check one step · {item.lesson}</h2>
-          <p>{item.check}</p>
-          <p>{item.help}</p>
+          {(!teaching || teaching.prompt) && (
+            <>
+              <h2 className="font-display text-lg font-semibold">Check one step · {item.lesson}</h2>
+              <p>{item.check}</p>
+              <p>{item.help}</p>
+            </>
+          )}
+          {teaching && (
+            <section className="space-y-2 border-t pt-4">
+              <h2 className="font-display text-lg font-semibold">Worked example</h2>
+              <p>{teaching.worked}</p>
+              <h2 className="font-display text-lg font-semibold">
+                Guided practice{!teaching.prompt && " · " + item.lesson}
+              </h2>
+              <p>Ask for each step before giving the hint. Record any help separately.</p>
+              <p>{teaching.prompt ?? item.check}</p>
+              <p>
+                <strong>Hint</strong> · {teaching.hint}
+              </p>
+              <p>
+                <strong>Teacher check</strong> · {teaching.solution ?? item.help}
+              </p>
+              <p>
+                Use Return after help for a different problem. Keep Independent confirmation for
+                another day.
+              </p>
+            </section>
+          )}
           <p>
             Keep correct work. Review only the missed operation. Check a new problem without help
             {form === "confirmation" && " on another day"} before you record a decision.

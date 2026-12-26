@@ -706,6 +706,10 @@
     "lesson": "IM2 6.5",
     "row": 612,
     "criteria": "Check the filled section and the dimensions separately. Ask the student to show what stays fixed during the rotation. A correct solid name alone gives limited evidence.",
+    "teaching": {
+      "worked": "Cut a solid triangular prism parallel to its bases. The section is a filled triangle congruent to a base. Now draw a vertical segment 4 cm long. Draw horizontal segments 2 cm and 5 cm long to the right from its two ends. Join their tips. Rotate the filled trapezoid about the vertical side. Each horizontal segment sweeps out a disk. The radius changes from 2 cm to 5 cm. The solid is a truncated cone of height 4 cm.",
+      "hint": "For the cut, trace the edges and shade the inside. For the rotation, mark the fixed leg. Trace the path of the tip of the other leg."
+    },
     "check": "A plane cuts a solid cube of side 4 cm parallel to a face. Describe the section. Rotate a filled right triangle with legs 2 cm and 5 cm about its 2 cm leg. Which leg stays fixed? Name the solid and give its dimensions.",
     "help": "The section is a filled square with sides of 4 cm. The 2 cm leg stays fixed. The 5 cm leg sweeps out the base. The cone has height 2 cm and base radius 5 cm.",
     "entry": {
@@ -726,8 +730,12 @@
     "lesson": "IM2 6.6",
     "row": 614,
     "criteria": "Check the choice of solid, the use of the measurements and a realistic limit. Accept other models if the student explains the assumptions and uses consistent units.",
-    "check": "A straight jar is round inside. It measures 10 cm across inside and 6 cm deep. What capacity does a cylinder predict?",
-    "help": "The inside radius is half the width, or 5 cm. Multiply the base area by the depth. The capacity is 25π × 6 = 150π cm³ if the inside width stays constant.",
+    "teaching": {
+      "worked": "A planter has flat sides and a level base. Its inside dimensions are 2 m by 1 m by 0.5 m. The opposite faces are parallel and the corners are square. Use a rectangular prism. Its capacity is 2 × 1 × 0.5 = 1 m³. A raised bottom would reduce the capacity.",
+      "hint": "Sketch the inside of the jar. Mark the center of the base. Which length goes from the center to the edge? What if the jar gets narrower?"
+    },
+    "check": "A straight jar is round inside. It measures 10 cm across inside and 6 cm deep. Choose a solid model. Explain your choice. Estimate the capacity and give one limit of the model.",
+    "help": "A cylinder fits the circular base and straight sides. The radius is 10 ÷ 2 = 5 cm. The capacity is π × 5² × 6 = 150π cm³. A narrower neck could reduce the capacity.",
     "entry": {
       "prompt": "A straight log is 3 m long. Its nearly circular ends are about 0.4 m across. Choose a solid to estimate the wood volume. Explain your choice. Give the estimate and one limit.",
       "solution": "A cylinder matches the nearly circular sections and straight length. Estimate π(0.2)²(3)=0.12π m³. Taper can change the volume."
@@ -746,15 +754,19 @@
     "lesson": "IM2 6.9",
     "row": 619,
     "criteria": "Check both rates, their units and the assumptions. Distinguish finding a unit rate from choosing whether to multiply or divide by that rate.",
-    "check": "A plot of 6 m² has 30 plants. A sample of 8 cm³ has mass 48 g. Find the count in 4 m² and the mass of 4 cm³ at the same densities.",
-    "help": "Divide each quantity by its area or volume to find the rates. The rates are 5 plants/m² and 6 g/cm³. Multiply by 4 m² or 4 cm³ to get 20 plants and 24 g.",
+    "teaching": {
+      "worked": "At 8 shrubs/m², a 3 m² bed holds about 24 shrubs. At the same density, 40 shrubs need 40 shrubs ÷ (8 shrubs/m²) = 5 m². A uniform material has density 4 g/cm³. A volume of 5 cm³ has mass 20 g. The volume of 36 g is 36 g ÷ (4 g/cm³) = 9 cm³.",
+      "hint": "Write each rate with its units. Decide whether to multiply or divide. Which operation leaves the unit you need?"
+    },
+    "check": "A plot of 6 m² has 30 plants. A sample of 8 cm³ has mass 48 g. Find both densities. Find the count in 4 m² and the mass of 4 cm³ at the same densities. What area holds 45 plants? What volume has mass 18 g?",
+    "help": "Divide to find 30 ÷ 6 = 5 plants/m² and 48 ÷ 8 = 6 g/cm³. At these densities, 4 m² holds 20 plants and 4 cm³ has mass 24 g. For area, 45 plants ÷ (5 plants/m²) = 9 m². For volume, 18 g ÷ (6 g/cm³) = 3 cm³.",
     "entry": {
       "prompt": "A 3 km² park contains 450 trees. Use its mean density to estimate a count in 0.8 km². An 80 cm³ sample has mass 200 g. Estimate the mass of 12 cm³ of the same material. State your assumptions.",
       "solution": "150 trees/km² gives about 120 trees if the chosen area has similar density. A density of 2.5 g/cm³ gives 30 g if the material is uniform."
     },
     "return": {
       "prompt": "A 4 m² sample contains 96 seedlings. Estimate the count in 7 m². A 50 cm³ sample has mass 135 g. Estimate the volume of 81 g. Explain when each rate applies.",
-      "solution": "24 seedlings/m² gives about 168 seedlings under similar growing conditions and density. A density of 2.7 g/cm³ gives 30 cm³ for the same uniform material."
+      "solution": "The density is 96 ÷ 4 = 24 seedlings/m². At a similar density, 24 × 7 gives about 168 seedlings. The sample density is 135 ÷ 50 = 2.7 g/cm³. For the same uniform material, 81 g ÷ (2.7 g/cm³) = 30 cm³."
     },
     "confirmation": {
       "prompt": "A nesting site contains 180 nests in 12 hectares. What area would hold 75 nests at this density? A sample of 24 cm³ has mass 42 g. Estimate the mass of 40 cm³. Explain when each estimate is reasonable.",
@@ -766,6 +778,10 @@
     "lesson": "IM2 1.2",
     "row": 528,
     "criteria": "Check the construction of the center, its perpendicular distance to each edge and the final clearance. Require a design decision with a calculation.",
+    "teaching": {
+      "worked": "A triangle has sides 3, 4 and 5 cm. The legs meet at a right angle, so its area is 3 × 4 ÷ 2 = 6 cm². The internal angle bisectors meet at the incenter. The perpendicular distances from this point to the sides all equal r. Join the center to the vertices. Add the three areas to get 6 = ½(3 + 4 + 5)r. Thus r = 1 cm. An opening of radius 0.8 cm leaves 1 − 0.8 = 0.2 cm at each edge.",
+      "hint": "Draw two internal angle bisectors. Mark the equal heights of the three small triangles. Which length must you subtract to find the clearance?"
+    },
     "check": "A triangle has sides 12, 16 and 20 cm. Find the point equally far from the three sides inside the triangle. Can a circular opening with radius 3.5 cm leave 0.6 cm at every edge?",
     "help": "The internal angle bisectors meet at the incenter. The right triangle has area 96 cm². Splitting it into three triangles gives 96 = ½(12 + 16 + 20)r. The inradius is 4 cm. Only 0.5 cm remains, so the design fails.",
     "entry": {

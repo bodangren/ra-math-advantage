@@ -1189,6 +1189,12 @@
     "row": 681,
     "check": "Simplify √45 by extracting a square factor. Square your result to verify it.",
     "help": "Write 45 as 9 · 5. The principal square root is 3√5. Its square is 9 · 5 = 45.",
+    "teaching": {
+      "worked": "The imaginary unit satisfies i² = −1. In a + bi, the real part is a and the imaginary part is b. For 5 − 3i, the parts are 5 and −3. The real number 7 equals 7 + 0i. The principal square root of −36 is 6i. Both 6i and −6i solve x² = −36 because (±6i)² = 36i² = −36.",
+      "prompt": "State i². Simplify the principal square root of −112. Give its real and imaginary parts. Check the result by squaring it.",
+      "hint": "Write 112 as 16 × 7. The principal square root of a negative real number has a positive imaginary part.",
+      "solution": "Since i² = −1, the principal square root is 4√7 i. The real part is 0. The imaginary part is 4√7. Check that (4√7 i)² = 16 × 7 × (−1) = −112."
+    },
     "criteria": "Check i² and the form a + bi with real a and b. Check both parts, including zero parts. The imaginary part is the coefficient of i. Require the principal square root when requested.",
     "entry": {
       "prompt": "State i². Explain the form a + bi. Give the real and imaginary parts of −5 and 2 − 3i. Simplify the principal square root of −20. Give both parts of that root and check its square.",
@@ -1209,6 +1215,12 @@
     "row": 690,
     "check": "Expand (2 − 3t)(4 + t). Show the four products and combine like terms.",
     "help": "Distribute to get 8 + 2t − 12t − 3t². Combine the two linear terms to get 8 − 10t − 3t².",
+    "teaching": {
+      "worked": "Let z = 2 + 3i and w = 1 − 4i. Combine like terms to get z + w = 3 − i. Subtract both terms of w to get z − w = 2 − 1 + (3 + 4)i = 1 + 7i. Multiply to get zw = 2 − 8i + 3i − 12i² = 14 − 5i because i² = −1.",
+      "prompt": "Let z = −1 + 2i and w = 3 − i. Find z + w. Then find z − w. Expand zw. Write each result in the form a + bi.",
+      "hint": "Change both signs in w when you subtract it. For multiplication, show all four products before you replace i².",
+      "solution": "The sum is −1 + 3 + (2 − 1)i = 2 + i. The difference is −1 − 3 + (2 + 1)i = −4 + 3i. The product is −3 + i + 6i − 2i² = −1 + 7i because −2i² = 2."
+    },
     "criteria": "Check real and imaginary parts separately. Check both sign changes in subtraction. Require the distributive step and i² = −1 in the product.",
     "entry": {
       "prompt": "Let z = 3 − 2i and w = −1 + 4i. Find z + w, z − w and zw in the form a + bi. Show how you use i².",
@@ -1229,6 +1241,12 @@
     "row": 708,
     "check": "Find c so that x² − 10x + c is a perfect square. Write the square and verify by expansion.",
     "help": "Take half of −10 to get −5. Square −5 to get 25. Expanding (x − 5)² gives x² − 10x + 25.",
+    "teaching": {
+      "worked": "Solve x² + 8x + 27 = 0. Subtract 27 from both sides. Square half of 8 and add 16 to both sides. This gives (x + 4)² = −11. Take both square roots to get x = −4 ± √11 i. For either root, x² + 8x + 27 = (x + 4)² + 11 = −11 + 11 = 0.",
+      "prompt": "Solve x² − 6x + 16 = 0 by completing the square. What number must you add to both sides? Write the squared equation. Find both roots. Check each root in the original equation.",
+      "hint": "Move the constant to the other side. Halve −6 and square the result. Which two numbers have the required square?",
+      "solution": "Add 9 to both sides of x² − 6x = −16. Then (x − 3)² = −7. The roots are 3 ± √7 i. For either root, x² − 6x + 16 = (x − 3)² + 7 = −7 + 7 = 0."
+    },
     "criteria": "Check the algebra and the two conjugate roots separately. Require exact roots and a check of both. A discriminant alone does not give the roots. Accept equivalent methods when the question leaves the method open.",
     "entry": {
       "prompt": "Solve 2x² − 16x + 42 = 0 by completing the square. Show the equation after division, the number you add, the squared equation and both roots. Check both roots.",

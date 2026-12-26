@@ -257,7 +257,7 @@
   "N-CN.C.7": {
     "lesson": "12.6",
     "source": "paper",
-    "note": "This formula problem has real roots. Use Independent confirmation to check a negative discriminant, both complex roots and substitution in the original equation."
+    "note": "This formula problem has real roots. Use Independent confirmation to check both complex roots and substitution in the original equation. Accept any equivalent method that explains why no real roots exist. Check the discriminant separately if the student completes the square."
   },
   "N-RN.A.1": {
     "lesson": "10.4",

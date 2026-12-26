@@ -9,6 +9,7 @@ import items from "../../../curriculum/assessment-forms.json";
 import paper from "../../../curriculum/independent-paper.json";
 import review from "../../../curriculum/checkpoint-review.json";
 import questions from "../../../curriculum/questions.json";
+import standardChecks from "../../../curriculum/standard-checks.json";
 
 const session = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/auth/server", () => ({ requireTeacherSessionClaims: session }));
@@ -325,6 +326,24 @@ it("distinguishes the dilation by 3/2 from the identity in the line check", asyn
   expect(key.container).toHaveTextContent(/every point stays fixed/i);
 });
 
+it("keeps complex number teaching material on the Direct entry key only", async () => {
+  for (const standard of ["N-CN.A.1", "N-CN.A.2", "N-CN.C.7"] as const) {
+    const { teaching } = standardChecks[standard];
+    expect(teaching, standard).toBeDefined();
+    for (const form of ["entry", "return", "confirmation", "review"]) {
+      for (const view of form === "review" ? ["key"] : ["key", "questions"]) {
+        const copy = render(await page({ standard, form, view }));
+        const visible = form === "entry" && view === "key";
+        for (const part of Object.values(teaching)) {
+          expect(copy.container.textContent?.includes(part), [standard, form, view].join(" ")).toBe(
+            visible,
+          );
+        }
+        copy.unmount();
+      }
+    }
+  }
+});
 it("keeps the type of quadratic roots out of the student heading", async () => {
   const standard = "N-CN.C.7";
   for (const form of ["entry", "return", "confirmation"]) {

@@ -22,6 +22,7 @@ type Task = {
   check: string;
   help: string;
   criteria: string;
+  teaching?: { worked: string; hint: string };
 } & Record<(typeof stages)[number], { prompt: string; solution: string }>;
 function checks(): Record<string, Task> {
   return JSON.parse(readFileSync("curriculum/standard-checks.json", "utf8"));
@@ -162,6 +163,12 @@ it("shows the selected problem only and keeps the supporting step on its teacher
         expect(text).toContain(standard);
         expect(text).toContain(item[form].prompt);
         expect(text).not.toContain("Skill row");
+        if (item.teaching) {
+          for (const part of [item.teaching.worked, item.teaching.hint])
+            expect(text.includes(part), standard + " " + form + " " + view).toBe(
+              form === "entry" && view === "key",
+            );
+        }
         checkTeacherDecision(text, form === "confirmation" && view === "key");
         for (const stage of stages)
           if (stage !== form) expect(text).not.toContain(item[stage].prompt);
@@ -539,4 +546,38 @@ it("checks a section and a rotation without solving the next geometry problem", 
   expect(item.help).toMatch(/cone.*height 2 cm.*radius 5 cm/);
   expect(item.return.solution).toMatch(/Disk of radius 5 cm.*cylinder/);
   expect(item.check + item.help).not.toMatch(/ball|sphere|rectangle|cylinder|disk of radius 5/i);
+});
+
+it("teaches each geometry operation without reusing an independent question", () => {
+  const data = checks();
+  for (const code of ["G-GMD.B.4", "G-MG.A.1", "G-MG.A.2", "G-MG.A.3"]) {
+    const item = data[code];
+    expect(item.teaching?.worked.trim(), code).toBeTruthy();
+    expect(item.teaching?.hint.trim(), code).toBeTruthy();
+    const repair = [item.teaching!.worked, item.check, item.teaching!.hint, item.help].join(" ");
+    for (const stage of stages) {
+      expect(repair).not.toContain(item[stage].prompt);
+      expect(repair).not.toContain(item[stage].solution);
+    }
+    if (code === "G-GMD.B.4") {
+      expect(repair).not.toMatch(/ball|sphere|semicircle|cylinder|rectangle/i);
+      expect(item.teaching!.worked).toMatch(/section.*radius/i);
+    }
+  }
+  const model = data["G-MG.A.1"];
+  expect(model.check).toMatch(/choose.*model.*limit/i);
+  expect(model.help).toMatch(/cylinder.*150π cm³/i);
+  expect(data["G-MG.A.3"].teaching!.worked).toMatch(/incenter.*perpendicular.*0.2 cm/i);
+});
+
+it("uses density to find a quantity and to recover area or volume", () => {
+  const item = checks()["G-MG.A.2"];
+  expect(item.check).toMatch(/45 plants.*18 g/);
+  expect(item.help).toContain("20 plants");
+  expect(item.help).toContain("24 g");
+  expect(item.help).toContain("45 plants ÷ (5 plants/m²) = 9 m²");
+  expect(item.help).toContain("18 g ÷ (6 g/cm³) = 3 cm³");
+  expect(item.teaching?.worked).toContain("40 shrubs ÷ (8 shrubs/m²) = 5 m²");
+  expect(item.teaching?.worked).toContain("36 g ÷ (4 g/cm³) = 9 cm³");
+  expect(item.return.solution).toContain("81 g ÷ (2.7 g/cm³) = 30 cm³");
 });
