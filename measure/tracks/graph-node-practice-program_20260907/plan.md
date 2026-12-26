@@ -1054,6 +1054,7 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
 - [x] Task BM-D. Commit `54fd1e2bf`. Support teacher decisions by criterion, corrections, revisions and pending reviews.
 - [x] Task BM-E. Commit `b621e49d8`. Connect confirmed evidence to skill history, remediation, review and student and teacher reports.
 - [~] Task BM-F. Commit `c3c45ee79` records the defense. Commit `6115e245a` corrects the time estimates. Verify the timetable, accessibility, review workload and shared-network sign-in.
+  - [x] Commit `a7b1558db`. Check [full-year teacher workload](./bm2-classroom.md#teacher-time-for-the-full-year) and the 40-minute and 45-minute defense examples. Match each workbook to a required activity. Verify 159 tests in six suites. Confirm actual times during the school trial.
   - [x] Commit `e281f3f5d`. Verify [Week 7 recovery](./bm2-classroom.md#week-7-recovery) after activity and workbook errors. Preserve the teacher grade and attempt. Block revisions during a grade check.
   - [x] Commit `7606ae519`. Open [the current skill unit](./bm2-classroom.md#current-skill-unit) for the signed-in student. Check the weekly review and direct links in BMS-33. Keep the Week 7 load error open for the school network check.
   - [x] Commit `2314240c7`. Check [the course overview, dashboard and nine unit reports](./bm2-classroom.md#teacher-reports-after-independent-practice) with six practice submissions per skill for each of 50 students. Keep the school timing check open.
