@@ -5,7 +5,7 @@ import Login from "@/app/auth/login/page";
 const mocks = vi.hoisted(() => ({
   session: vi.fn(),
   query: vi.fn(),
-  push: vi.fn(),
+  replace: vi.fn(),
   signIn: vi.fn(),
 }));
 vi.mock("@/lib/auth/server", () => ({ requireServerSessionClaims: mocks.session }));
@@ -13,9 +13,17 @@ vi.mock("@/lib/convex/server", () => ({
   internal: { student: { getPublishedLesson: "lesson" } },
   fetchInternalQuery: mocks.query,
 }));
-vi.mock("@/components/auth/AuthProvider", () => ({ useAuth: () => ({ signIn: mocks.signIn }) }));
+vi.mock("@/components/auth/AuthProvider", () => ({
+  useAuth: () => ({
+    signIn: mocks.signIn,
+    user: { id: "reader" },
+    profile: { id: "reader", role: "student" },
+    loading: false,
+  }),
+}));
 vi.mock("next/navigation", () => ({
-  useRouter: () => ({ push: mocks.push }),
+  useRouter: () => ({ replace: mocks.replace }),
+  useSearchParams: () => new URLSearchParams(window.location.search),
   notFound: () => {
     throw Error("not found");
   },
@@ -101,7 +109,7 @@ it.each([
     window.history.replaceState(null, "", "/auth/login?redirect=" + encodeURIComponent(redirect));
     const { container } = render(<Login />);
     fireEvent.submit(container.querySelector("form")!);
-    await waitFor(() => expect(mocks.push).toHaveBeenCalledWith(expected));
+    await waitFor(() => expect(mocks.replace).toHaveBeenCalledWith(expected));
     window.history.replaceState(null, "", "/");
   },
 );

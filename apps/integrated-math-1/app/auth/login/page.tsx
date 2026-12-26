@@ -1,38 +1,51 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useAuth } from "@/components/auth/AuthProvider";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+
+function loginDestination(student: boolean, requested: string | null) {
+  if (
+    requested &&
+    /^\/curriculum\/module-[1-9]\d*-lesson-[1-9]\d*(?:\?assignment=[A-Za-z0-9_-]{1,100})?$/.test(
+      requested,
+    ) &&
+    (student || !requested.includes("?"))
+  )
+    return requested;
+  if (student) return requested === "/student/practice" ? requested : "/student/dashboard";
+  return requested === "/teacher/assessments" ? requested : "/teacher/dashboard";
+}
 
 export default function LoginPage() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
-  const { signIn } = useAuth();
+  const [status, setStatus] = useState<"idle" | "submitting" | "signedIn">("idle");
+  const { signIn, user, profile, loading } = useAuth();
   const router = useRouter();
+  const search = useSearchParams();
+  const requested = search.get("redirect");
+  const registerHref = requested
+    ? "/auth/register?redirect=" + encodeURIComponent(requested)
+    : "/auth/register";
+
+  useEffect(() => {
+    if (status !== "signedIn" || loading || !user?.id || user.id !== profile?.id) return;
+    router.replace(loginDestination(profile.role === "student", requested));
+  }, [status, loading, user, profile, requested, router]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    setLoading(true);
-
+    setStatus("submitting");
     try {
       await signIn(username, password);
-      const lesson = new URLSearchParams(window.location.search).get("redirect");
-      router.push(
-        lesson &&
-          /^\/curriculum\/module-[1-9]\d*-lesson-[1-9]\d*(?:\?assignment=[A-Za-z0-9_-]{1,100})?$/.test(
-            lesson,
-          )
-          ? lesson
-          : "/student/dashboard",
-      );
+      setStatus("signedIn");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Login failed");
-    } finally {
-      setLoading(false);
+      setError(err instanceof Error ? err.message : "Sign-in failed.");
+      setStatus("idle");
     }
   };
 
@@ -50,8 +63,12 @@ export default function LoginPage() {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
+          {search.get("registered") === "1" && <p role="status">Account created. Sign in.</p>}
           {error && (
-            <div className="bg-error/10 border border-error/30 rounded-md p-3 text-sm text-error">
+            <div
+              role="alert"
+              className="bg-error/10 border border-error/30 rounded-md p-3 text-sm text-error"
+            >
               {error}
             </div>
           )}
@@ -96,17 +113,17 @@ export default function LoginPage() {
 
           <button
             type="submit"
-            disabled={loading}
+            disabled={loading || status !== "idle"}
             className="btn-primary w-full disabled:opacity-50"
           >
-            {loading ? "Signing in..." : "Sign In"}
+            {status !== "idle" ? "Signing in..." : "Sign In"}
           </button>
         </form>
 
         <p className="text-center text-muted-text text-sm mt-6">
           Don&apos;t have an account?{" "}
           <Link
-            href="/auth/register"
+            href={registerHref}
             className="text-accent hover:text-accent-light transition-colors"
           >
             Register
