@@ -90510,6 +90510,12 @@
         ["assisted", "Correct after a hint."],
         ["solution", "Incorrect after a hint. The app showed the solution."],
       ]);
+      const paperResults = new Map([
+        ["independent", "Correct without help"],
+        ["assisted", "Correct with help"],
+        ["retry", "Method needs more work"],
+        ["withdrawn", "Result withdrawn"],
+      ]);
       function validResult(score, kind, step, retry) {
         if (!practice && !kind) return score === "0" || score === "1";
         if (practice && score === "correct") return step === "none" && retry === "none";
@@ -90668,14 +90674,21 @@
           if (!line.trim()) continue;
           const cells = line.split("\t");
           const [course, at, slug, ordinal, score] = cells;
-          const [kind, step, retry, ...dates] = cells.slice(practice ? 4 : 5);
           const time = Date.parse(at);
+          const paper = cells.at(-3) === "paper.v1" ? cells.splice(-3) : null;
+          const recorded = paper && Date.parse(paper[1]);
+          const [kind, step, retry, ...dates] = cells.slice(practice ? 4 : 5);
           const dated = dates.length
             ? datedPractice(dates, step, retry, time, earlierEnd, currentEnd)
             : {};
           const lesson = lessons.get(slug);
           if (
             !dated ||
+            (paper &&
+              (!paperResults.has(paper[2]) ||
+                !Number.isFinite(recorded) ||
+                recorded < time ||
+                new Date(recorded).toISOString() !== paper[1])) ||
             (!practice && cells.length !== 5 && !kind) ||
             course !== expectedCourse ||
             !lesson ||
@@ -90710,7 +90723,27 @@
             continue;
           }
           if (!byLesson.has(lesson)) byLesson.set(lesson, []);
-          byLesson.get(lesson).push({ at, time, ordinal, score, kind, step, retry, ...dated });
+          // The export contains only the latest observation. Never infer an earlier result.
+          const observation =
+            paper && recorded < currentEnd
+              ? "<br>Paper result · " +
+                paperResults.get(paper[2]) +
+                " · Recorded in the " +
+                (recorded < earlierEnd ? "earlier" : "current") +
+                " period · " +
+                esc(paper[1])
+              : "";
+          byLesson.get(lesson).push({
+            at,
+            time,
+            ordinal,
+            score,
+            kind,
+            step,
+            retry,
+            observation,
+            ...dated,
+          });
         }
         if (!seen.size) {
           message.textContent = "Paste at least one " + expectedCourse + " row.";
@@ -90768,6 +90801,7 @@
                   attempt.ordinal +
                   " · " +
                   describe(attempt, earlierEnd) +
+                  attempt.observation +
                   "</li>",
               )
               .join("") +
@@ -101778,6 +101812,7 @@
           <section class="panel">
             <p>Open Export below Saved answers. Select one student and attempt. Copy each row for the same student and class. The report cannot distinguish students who share a key or have no key. Keep these rows private. Use Coordinated Universal Time (UTC). Each period includes its end date. The current period starts the day after the earlier date.</p>
             <p>The report shows dated answers through the current cutoff. For older rows, check the date warning. Only the first answer has a date in these rows. Later help can appear. A correct answer on a later attempt can follow a worked solution. This practice earns no grade.</p>
+            <p>Use the latest export for each attempt. The date of a paper result shows when the teacher saved it. It can differ from the date of the work. The report omits results saved after the current cutoff.</p>
             <p>Check the original question and the student's method. The codes describe skills in the lesson. A checkpoint alone cannot establish mastery or a missing prerequisite. Use separate independent work for the standard decisions above.</p>
             <form>
               <p><label>Earlier IM1 cutoff (UTC) <input type="date" id="im1-earlier"></label></p>
@@ -101794,6 +101829,7 @@
           <summary>Review IM2 checkpoints</summary>
           <section class="panel">
             <p>Open Export below the IM2 answers. Paste all relevant pages for one student in one class. Omit names. Use Coordinated Universal Time (UTC). Each period includes its end date. The current period starts the day after the earlier date.</p>
+            <p>Use the latest export for each attempt. The date of a paper result shows when the teacher saved it. It can differ from the date of the work. The report omits results saved after the current cutoff.</p>
             <p>Check the original question and the student's method. The codes describe skills in the lesson. A checkpoint alone cannot establish mastery or a missing prerequisite. Use separate independent work for the standard decisions above.</p>
             <p>The report shows dated answers through the current cutoff. For older rows, check the date warning. Only the checkpoint has a date in these rows. Later help can appear. Older rows can contain a score only. A correction does not verify independent work.</p>
             <form>

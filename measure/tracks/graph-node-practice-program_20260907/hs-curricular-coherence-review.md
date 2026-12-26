@@ -91,6 +91,22 @@ The separate AP backend type check reported 17 errors on the previous version. T
 
 The isolated copy passed 8,965 AP tests in 356 files. One test skipped the local Passwater source files for Units 1 to 3. Those files were unavailable. The 260 focused tests covered 94.09 percent of the measured lines. Formatting, lint, type checks, builds and Measure Doctor passed. The school still needs to verify both roles, approve the curriculum and match actual student results.
 
+### Record independent paper results on 26 December
+
+Use a [different problem](#independent-checkpoint-questions-in-im1-and-im2-on-23-december) to check a method after help. Use the saved attempt for the assigned lesson. In Integrated Math 1 (IM1), open **Review answers**. In Integrated Math 2 (IM2), open the student's answers for the class.
+
+1. Check the student, lesson, attempt number and original answer.
+2. Open **Independent paper result** on that attempt. Select **Correct without help**, **Correct with help** or **Method needs more work**.
+3. Select **Save paper result**. Check the result after the page reloads. If another teacher session changed the result, reload the page and check it before you try again.
+4. To correct a result, select a different result and save it. To remove a decision, select **Withdraw the saved result** and save it.
+5. Open **Export** again. Replace the previous row for that attempt in **Student progress** in the [report](../../../outputs/hs-curriculum-review.html). Keep the same review key for one student. Do not combine old and new copies of a row.
+
+The time shows when the teacher saved the latest result in Coordinated Universal Time (UTC). The student can do the work on a different day. The report hides a result recorded after the current cutoff. It cannot restore a previous result after a correction or withdrawal. Rows without a paper result still work.
+
+Compare the original answer, help and paper result. If the student still needs help, check the earlier step again. If the student works without help, check the method on another problem before you advance. A paper result changes no grade, placement or standards decision.
+
+**Required answer forms.** The practice steps in IM1 Lessons 1.6 and 8.4 require decimals. Fourteen IM2 questions require exact fractions. For example, −70/74 and −35/37 give the same exact value. A rounded decimal does not show that value exactly. The current answer keys have reduced denominators up to 625. Check this limit before adding new fraction questions. Earlier saved answers retain their grades.
+
 ### Independent checkpoint questions in IM1 and IM2 on 23 December
 
 After help, a student can recall the answer on a repeated checkpoint. Check the same method with a different problem on another day. Teachers can now print a question for each of the [93 IM1 lessons](../../../apps/integrated-math-1/curriculum/checkpoint-confirmations.json) and [96 IM2 lessons](../../../apps/integrated-math-2/curriculum/checkpoint-confirmations.json).

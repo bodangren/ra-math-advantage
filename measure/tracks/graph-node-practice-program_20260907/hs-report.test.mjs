@@ -6861,3 +6861,61 @@ test("compare keyed IM3 work with current AP misses only for the same curriculum
   assert.equal(await confirm.isVisible(), false);
   assert.equal(await matches.count(), 0);
 });
+
+test("keep paper results on their checkpoint and withhold later recordings", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  page.setDefaultTimeout(4000);
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  await page.fill("#review-key", "A_12");
+  const manual = page.getByLabel("Standard results");
+  await manual.fill("G-CO.C.11 U D");
+  for (const [course, row] of Object.entries({
+    im1: "@A_12\tIM1\t2026-12-01T00:00:00.000Z\tmodule-3-lesson-3\t1\tspecific\tcorrect\tnone\t2026-12-01T01:00:00.000Z\t-",
+    im2: "@A_12\tIM2\t2026-12-01T00:00:00.000Z\tmodule-2-lesson-5\t1\t1",
+  })) {
+    const panel = page.locator("#" + course + "-review");
+    await panel.locator("summary").first().click();
+    const at = (id) => page.locator("#" + course + "-" + id);
+    await at("earlier").fill("2026-12-01");
+    await at("current").fill("2026-12-15");
+    const run = async (...lines) => {
+      await at("evidence").fill(lines.join("\n"));
+      await panel.locator('button[type="submit"]').click();
+      return at("list").innerText();
+    };
+    const paper = row + "\tpaper.v1\t2026-12-15T23:59:59.999Z\tindependent";
+    const result = await run(paper, paper);
+    assert.match(result, /Earlier.*Attempt 1.*Paper result · Correct without help · Recorded in the current period · 2026-12-15T23:59:59.999Z/s);
+    assert.match(result, course === "im1" ? /Incorrect.*Correct before a hint/s : /1\/1/);
+    assert.match(await at("message").innerText(), /1 attempt.*1 duplicate/);
+    assert.doesNotMatch(result, /latest checkpoint has an error/);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    const late = paper.replace("15T23:59:59.999", "16T00:00:00.000");
+    const text = await run(late);
+    assert.match(text, /Attempt 1/);
+    assert.doesNotMatch(text, /Paper result|Correct without help/);
+    assert.match(await run(paper.replace("15T", "01T").replace("independent", "assisted")), /Correct with help · Recorded in the earlier period/);
+    assert.match(await run(paper.replace("independent", "retry")), /Method needs more work/);
+    const withdrawn = paper.replace("independent", "withdrawn");
+    assert.match(await run(withdrawn), /Result withdrawn/);
+    assert.equal(await run(paper, withdrawn), "");
+    assert.match(await at("message").innerText(), /Conflicting/);
+    for (const bad of [
+      late.replace("independent", "constructor"), paper.replace("12-15", "11-30"),
+      paper.replace(".999Z", "Z"), paper.replace("paper.v1", "other"), paper + "\t1",
+    ]) {
+      assert.equal(await run(bad), "");
+      assert.match(await at("message").innerText(), /Check row 1/);
+    }
+    assert.equal(await run(paper.replace("A_12", "B")), "");
+    assert.match(await at("message").innerText(), /review key/i);
+    await run(paper);
+    await panel.locator('button[type="reset"]').click();
+    assert.equal(await at("list").innerText(), "");
+    assert.equal(await manual.inputValue(), "G-CO.C.11 U D");
+    assert.equal(await page.locator("#standard-summary").innerText(), "");
+  }
+});
