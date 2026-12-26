@@ -298,9 +298,9 @@ it.each(Object.keys(seeds) as (keyof typeof seeds)[])(
           ...(!nextExample &&
             index !== 3 && {
               nextCheck: {
-                number: 1,
+                number: lesson === "1.5" ? 3 : 1,
                 submissionId: expect.any(String),
-                prompt: expect.any(String),
+                prompt: lesson === "1.5" ? expect.stringContaining("x² + 15x") : expect.any(String),
               },
             }),
         },

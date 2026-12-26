@@ -94,8 +94,10 @@ function StepItem({ step, student, onChecking }: View & { step: Step }) {
       {student && correct < 3 && nextExample === undefined && nextCheck && (
         <fieldset className="min-w-0 space-y-2 border-t pt-2">
           <legend className="font-semibold">
-            Extra practice · Question {nextCheck.number} of 24
+            Extra practice · Question {nextCheck.number}
+            {lesson !== "1.5" && " of 24"}
           </legend>
+          {lesson === "1.5" && <p>We skip questions that repeat earlier examples.</p>}
           <p>Your teacher can see your answer. It affects only your practice count.</p>
           <p id={prompt}>{nextCheck.prompt}</p>
           <label className="block">

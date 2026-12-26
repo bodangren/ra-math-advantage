@@ -10,6 +10,16 @@ function signed(n: number) {
   return n < 0 ? "− " + -n : "+ " + n;
 }
 
+// IM2 12.5 and IM3 1.5 already give these square terms. Changing the sign
+// of b leaves (b/2)² unchanged. Keep the original keys for saved work.
+export function nextStepNumber(lesson: string, from: number) {
+  let number = from;
+  if (lesson === "1.5") {
+    while ([1, 2, 4, 6, 12, 14].includes(number)) number++;
+  }
+  return number;
+}
+
 export function stepExercise(lesson: string, number: number): StepExercise | undefined {
   if (!Number.isInteger(number) || number < 1 || number > 24) return;
   const sign = number % 2 ? 1 : -1;

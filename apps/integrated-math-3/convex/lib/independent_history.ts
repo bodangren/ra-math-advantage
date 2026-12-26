@@ -8,7 +8,7 @@ import {
   runRealT6Loop,
   type StudentMisconceptionLoopState,
 } from "@math-platform/knowledge-space-practice";
-import { stepExercise } from "../../lib/activities/step-exercise";
+import { nextStepNumber, stepExercise } from "../../lib/activities/step-exercise";
 import {
   buildPracticeSubmissionEnvelope,
   type PracticeSubmissionEnvelope,
@@ -336,6 +336,7 @@ export async function independentProgress(
     // Use each question only once in this lesson, even after a new assigned miss.
     let number = 1;
     let localNumber = 1;
+    let skippedReview = false;
     for (const event of events) {
       const { at, attempt, saved } = event;
       if (!saved) {
@@ -357,6 +358,7 @@ export async function independentProgress(
       // Older records restarted at question 1 on a new miss. Verify those
       // answers in sequence, but count only the first use of each question.
       const savedNumber = Number(saved.activityId.split(".").at(-1));
+      const next = nextStepNumber(lesson, number);
       const exercise = stepExercise(lesson, savedNumber);
       const answer = saved.answers.step;
       const grade =
@@ -365,7 +367,8 @@ export async function independentProgress(
       const part = saved.parts[0];
       if (
         !state.active.includes(title) ||
-        (savedNumber !== number && savedNumber !== localNumber) ||
+        (savedNumber !== next &&
+          (skippedReview || (savedNumber !== number && savedNumber !== localNumber))) ||
         !exercise ||
         !grade ||
         saved.activityId !== grade.activityId ||
@@ -387,16 +390,19 @@ export async function independentProgress(
       }
       localNumber = savedNumber + 1;
       if (savedNumber < number) continue;
+      // Once a saved sequence skips a review question it cannot switch back
+      // to the old consecutive questions or restart at a new assigned miss.
+      if (savedNumber > number) skippedReview = true;
       if (!part.isCorrect) grade.parts[0].misconceptionTags = [title];
       record(grade);
       lastCheck = {
-        number,
+        number: savedNumber,
         prompt: exercise.prompt,
         answer,
         correct: part.isCorrect === true,
         explain: exercise.explain,
       };
-      number++;
+      number = savedNumber + 1;
     }
     if (!valid || !missed) continue;
     const correct = state.active.includes(title) ? state.cleanStreaks[title] : 3;
@@ -409,6 +415,7 @@ export async function independentProgress(
         }
       }
     }
+    number = nextStepNumber(lesson, number);
     const question =
       viewer === "student" && correct < 3 && !nextExample && stepExercise(lesson, number);
     stepProgress.push({
