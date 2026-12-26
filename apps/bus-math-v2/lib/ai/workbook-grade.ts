@@ -6,6 +6,8 @@ import type { SpreadsheetData } from "@/components/activities/spreadsheet";
 import { coordinatesToA1 } from "@/components/activities/spreadsheet/SpreadsheetHelpers";
 import type { SpreadsheetEvaluatorActivityProps } from "@/lib/schemas/activity-props";
 
+export const workbookMaxOutputTokens = 4096;
+
 const proposalSchema = z.strictObject({
   criteria: z.array(
     z.strictObject({
@@ -162,7 +164,7 @@ async function requestProposal(
       model,
       input: messages,
       store: false,
-      max_output_tokens: 4096,
+      max_output_tokens: workbookMaxOutputTokens,
       // Keep the benchmark on standard pricing even if the project defaults to Fast.
       ...(recordUsage && { service_tier: "default" }),
       text: {

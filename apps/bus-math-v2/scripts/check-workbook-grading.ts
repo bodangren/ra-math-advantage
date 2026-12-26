@@ -1,5 +1,6 @@
 // In apps/bus-math-v2, run "node --import tsx scripts/check-workbook-grading.ts" for offline checks.
 // After spending approval, set BM2_WORKBOOK_PROVIDER=openai. Append "--live --limit N [--offset N]".
+// For a budgeted trial, append "--budget-cents N" with the approved remaining US cents.
 // Supply teacher scores on standard input. Use --check-scores instead of --live to verify them offline.
 // The offset starts at zero. Stop at the first mismatch, failure or unavailable usage report.
 import { readFileSync } from "node:fs";
@@ -231,10 +232,24 @@ const marks = z
   )
   .max(examples.length * variants.length);
 
+// Standard USD per million tokens. Recheck before each approved trial.
+// https://developers.openai.com/api/docs/models/gpt-5.4-mini
+function trialPriceUsd(input: number, output: number, cached = 0) {
+  return ((input - cached) * 0.75 + cached * 0.075 + output * 4.5) / 1_000_000;
+}
+
 export async function runBenchmark(args: string[], teacherScores?: unknown) {
   const total = examples.length * variants.length;
   const live = args[0] === "--live";
   const offline = args.length === 0;
+  let budgetCents: number | undefined;
+  if (live && args.at(-2) === "--budget-cents") {
+    const amount = args.at(-1)!;
+    budgetCents = Number(amount);
+    if (!/^[1-9]\d*$/.test(amount) || !Number.isSafeInteger(budgetCents))
+      throw new Error("Specify the budget in whole US cents.");
+    args = args.slice(0, -2);
+  }
   let limit = total;
   let offset = 0;
   if (!offline) {
@@ -284,24 +299,33 @@ export async function runBenchmark(args: string[], teacherScores?: unknown) {
       mode: "teacher" as const,
       cases: cases.map(({ summary, reference }) => ({ ...summary, reference })),
     };
-  const { proposeWorkbookGrade: propose } = await import("@/lib/ai/workbook-grade");
+  const grader = await import("@/lib/ai/workbook-grade");
   const trial = process.env.BM2_OPENAI_GRADING_MODEL?.trim() === "gpt-5.4-mini-2026-03-17";
+  let allowance;
+  if (budgetCents !== undefined) {
+    if (!trial) throw new Error("The model has no verified trial price.");
+    // Reserve the entire context as uncached input, plus the output limit, for every case.
+    const reservedCents = Math.ceil(
+      100 * limit * trialPriceUsd(400_000, grader.workbookMaxOutputTokens),
+    );
+    if (!Number.isSafeInteger(reservedCents) || reservedCents > budgetCents)
+      throw new Error("The trial exceeds the remaining budget.");
+    allowance = { budgetCents, reservedCents };
+  }
   const results = [];
   for (const { summary, input, reference } of cases) {
     const start = performance.now();
     let usage: WorkbookUsage | null = null;
     let estimatedCostUsd: number | null | undefined = trial ? null : undefined;
-    const proposal = await propose(input, (value, standardModelMatched) => {
-      usage = value;
-      const { cached_tokens, cache_write_tokens } = value.input_tokens_details;
-      if (trial && standardModelMatched && !cache_write_tokens) {
-        // Standard USD rates per million tokens. Recheck before each approved trial.
-        // https://developers.openai.com/api/docs/models/gpt-5.4-mini
-        const uncached = value.input_tokens - cached_tokens;
-        estimatedCostUsd =
-          (uncached * 0.75 + cached_tokens * 0.075 + value.output_tokens * 4.5) / 1_000_000;
-      }
-    }).catch(() => null);
+    const proposal = await grader
+      .proposeWorkbookGrade(input, (value, standardModelMatched) => {
+        usage = value;
+        const { cached_tokens, cache_write_tokens } = value.input_tokens_details;
+        if (trial && standardModelMatched && !cache_write_tokens) {
+          estimatedCostUsd = trialPriceUsd(value.input_tokens, value.output_tokens, cached_tokens);
+        }
+      })
+      .catch(() => null);
     const durationMs = Math.round(performance.now() - start);
     const differences = [];
     if (proposal)
@@ -326,7 +350,7 @@ export async function runBenchmark(args: string[], teacherScores?: unknown) {
     });
     if (!proposal || !usage || estimatedCostUsd === null || differences.length) break;
   }
-  return { mode: "live" as const, cases: results };
+  return { mode: "live" as const, ...allowance, cases: results };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -349,7 +373,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       process.exitCode = 1;
   } catch {
     console.error(
-      "Benchmark failed. Check the teacher scores, course fixtures, provider selection and case limit.",
+      "Benchmark failed. Check the teacher scores, course fixtures, provider, model, budget and case limit.",
     );
     process.exitCode = 1;
   }

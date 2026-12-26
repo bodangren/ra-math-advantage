@@ -78,8 +78,17 @@ describe("synthetic workbook reference grades", () => {
       ["--live"],
       ...["0", "-1", "1.5", "28", "1e2"].map((n) => ["--live", "--limit", n]),
       ["--live", "--limit", "2", "--offset", "26"],
+      ["--live", "--limit", "1", "--budget-cents"],
+      ["--live", "--limit", "1", "--budget-cents", "100", "--budget-cents", "100"],
+      ...["0", "1.5", "-10", "1e2", "Infinity", "9007199254740992"].map((n) => [
+        "--live",
+        "--limit",
+        "1",
+        "--budget-cents",
+        n,
+      ]),
     ]) {
-      await expect(runBenchmark(args)).rejects.toThrow();
+      await expect(runBenchmark(args, [scores(1)])).rejects.toThrow(/case limit|whole US cents/);
     }
     expect(propose).not.toHaveBeenCalled();
   });

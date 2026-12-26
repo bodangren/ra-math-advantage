@@ -195,6 +195,39 @@ describe("Business Math grading providers", () => {
     }
     expect(report).not.toHaveBeenCalled();
   });
+  it("checks the whole trial allowance before sending the first workbook", async () => {
+    const { runBenchmark } = await import("../../../scripts/check-workbook-grading");
+    const draft = await runBenchmark([]);
+    if (draft.mode !== "offline") throw new Error("Expected offline references.");
+    const scores = draft.cases.map((c) => ({ caseNumber: c.caseNumber, criteria: c.reference }));
+    const args = ["--live", "--limit", "3", "--budget-cents"];
+    vi.stubEnv("BM2_OPENAI_GRADING_MODEL", "unpriced");
+    await expect(runBenchmark([...args, "100"], scores)).rejects.toThrow(/model/i);
+    vi.stubEnv("BM2_OPENAI_GRADING_MODEL", "gpt-5.4-mini-2026-03-17");
+    await expect(runBenchmark([...args, "95"], scores)).rejects.toThrow(/budget/i);
+    await expect(
+      runBenchmark(["--live", "--limit", "4", "--budget-cents", "100"], scores),
+    ).rejects.toThrow(/budget/i);
+    expect(send).not.toHaveBeenCalled();
+
+    send.mockResolvedValueOnce(new Response(null, { status: 503 }));
+    const report = await runBenchmark(
+      ["--live", "--limit", "3", "--offset", "24", "--budget-cents", "96"],
+      scores,
+    );
+    expect(report).toMatchObject({
+      budgetCents: 96,
+      reservedCents: 96,
+      cases: [{ caseNumber: 25, proposedScore: null }],
+    });
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(send.mock.calls[0][1].body)).toMatchObject({
+      model: "gpt-5.4-mini-2026-03-17",
+      max_output_tokens: 4096,
+      service_tier: "default",
+    });
+  }, 60000);
+
   it("runs all synthetic cases through the direct adapter without sending teacher scores", async () => {
     const { runBenchmark } = await import("../../../scripts/check-workbook-grading");
     const draft = await runBenchmark([]);
