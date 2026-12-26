@@ -9,6 +9,12 @@ const mockValidateSubmission = vi.fn();
 const mockResolveOpenRouterProviderFromEnv = vi.fn();
 const mockResolveStructuredProviderFromEnv = vi.fn();
 const mockStructuredProvider = vi.fn();
+const afterResponse = vi.fn<(work: () => Promise<void>) => void>();
+
+vi.mock("next/server", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("next/server")>()),
+  after: afterResponse,
+}));
 
 vi.mock("@/lib/auth/server", () => ({
   requireActiveRequestSessionClaims: mockRequireActiveRequestSessionClaims,
@@ -194,11 +200,17 @@ describe("reviewed workbook", () => {
       targetCells,
     );
     expect(mockFetchInternalMutation).toHaveBeenCalledTimes(1);
+    expect(mockStructuredProvider).not.toHaveBeenCalled();
+    expect(afterResponse).toHaveBeenCalledTimes(1);
+    // An immediate replay must not schedule a second proposal while the first is waiting.
+    mockFetchInternalMutation.mockResolvedValue({ ...result, replayed: true });
+    expect(await (await send()).json()).toEqual({ success: true, isComplete: false, ...result });
+    expect(afterResponse).toHaveBeenCalledTimes(1);
+    await afterResponse.mock.calls[0][0]();
+    expect(mockFetchInternalMutation).toHaveBeenCalledTimes(2);
     expect(mockFetchInternalMutation.mock.invocationCallOrder[0]).toBeLessThan(
       mockStructuredProvider.mock.invocationCallOrder[0],
     );
-    mockFetchInternalMutation.mockResolvedValue({ ...result, replayed: true });
-    expect(await (await send()).json()).toEqual({ success: true, isComplete: false, ...result });
     expect(mockStructuredProvider).toHaveBeenCalledTimes(1);
   });
   it.each(["", "   ", "  example  "])(
@@ -255,12 +267,47 @@ describe("reviewed workbook", () => {
       params: Promise.resolve({ activityId: "a" }),
     });
     expect(await response.json()).toEqual({ success: true, isComplete: false, ...result });
+    expect(mockStructuredProvider).not.toHaveBeenCalled();
+    expect(afterResponse).toHaveBeenCalledTimes(1);
+    await afterResponse.mock.calls[0][0]();
     expect(mockFetchInternalMutation).toHaveBeenLastCalledWith(
       "internal.activities.saveWorkbookProposal",
       { attemptId: "attempt", criteria },
     );
   });
 
+  it("preserves the receipt when the server cannot start the preliminary grade", async () => {
+    afterResponse.mockImplementationOnce(() => {
+      throw new Error("after unavailable");
+    });
+    const response = await POST(buildPostRequest({ attemptNumber: 0, spreadsheetData }), {
+      params: Promise.resolve({ activityId: "a" }),
+    });
+    expect(await response.json()).toEqual({ success: true, isComplete: false, ...result });
+    expect(mockFetchInternalMutation).toHaveBeenCalledTimes(1);
+    expect(afterResponse).toHaveBeenCalledTimes(1);
+    expect(mockStructuredProvider).not.toHaveBeenCalled();
+  });
+  it("keeps the workbook pending if the proposal cannot be saved", async () => {
+    const criteria = [
+      {
+        id: "cost",
+        points: 5,
+        explanation: "The student used the inputs.",
+        cells: ["B1"],
+        missingEvidence: false,
+      },
+    ];
+    mockStructuredProvider.mockResolvedValue({ ok: true, data: { criteria } });
+    const response = await POST(buildPostRequest({ attemptNumber: 0, spreadsheetData }), {
+      params: Promise.resolve({ activityId: "a" }),
+    });
+    expect(await response.json()).toEqual({ success: true, isComplete: false, ...result });
+    mockFetchInternalMutation.mockRejectedValueOnce(new Error("write unavailable"));
+    await expect(afterResponse.mock.calls[0][0]()).resolves.toBeUndefined();
+    expect(mockFetchInternalMutation).toHaveBeenCalledTimes(2);
+    expect(mockStructuredProvider).toHaveBeenCalledTimes(1);
+  });
   it("uses the assigned sheet ranges for sanitization and calculation", async () => {
     const sheets = [
       { name: "Prices", rows: 1 },

@@ -85,6 +85,25 @@ function response(value: unknown, status = 200) {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("teacher workbook review", () => {
+  it("shows each attempt's saved instructions and keeps an older proposal available", async () => {
+    const latest = {
+      ...second,
+      review: { ...second.review, instructions: "Explain why the two totals match." },
+    };
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(response(detail(first, latest))));
+    render(<SubmissionDetailModal selected={selected} onClose={() => {}} />);
+    const old = within(
+      await screen.findByRole("region", { name: "Workbook review for attempt 1" }),
+    );
+    const current = within(screen.getByRole("region", { name: "Workbook review for attempt 2" }));
+    expect(old.getByText("This attempt has no saved instructions.")).toBeVisible();
+    expect(old.getByText("Preliminary grade 2 / 4")).toBeVisible();
+    expect(old.getByRole("button", { name: "Approve" })).toBeEnabled();
+    expect(current.getByText("Assignment instructions")).toBeVisible();
+    expect(current.getByText(latest.review.instructions)).toBeVisible();
+    expect(old.queryByText(latest.review.instructions)).toBeNull();
+  });
+
   it("shows submitted formulas, recalculated values and the proposed criterion score on the assessment tab", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(response(detail(first, second))));
     render(<SubmissionDetailModal selected={selected} onClose={() => {}} />);

@@ -15,6 +15,7 @@ interface Props {
   attemptId: string;
   review: WorkbookReview;
   onGradeSaved: (review: WorkbookReview) => void;
+  onGradeSavingChange?: (saving: boolean) => void;
   onDefenseSaved?: (defense: NonNullable<WorkbookReview["defense"]>) => void;
   onReload: () => void;
 }
@@ -24,6 +25,7 @@ export function WorkbookGradeReview({
   attemptId,
   review,
   onGradeSaved,
+  onGradeSavingChange,
   onDefenseSaved,
   onReload,
 }: Props) {
@@ -182,6 +184,7 @@ export function WorkbookGradeReview({
 
   async function save() {
     if (!canSave) return;
+    onGradeSavingChange?.(true);
     setSaving(true);
     setError("");
     try {
@@ -215,6 +218,7 @@ export function WorkbookGradeReview({
       setError(cause instanceof Error ? cause.message : "The app could not confirm this grade.");
     } finally {
       setSaving(false);
+      onGradeSavingChange?.(false);
     }
   }
 
@@ -225,6 +229,12 @@ export function WorkbookGradeReview({
     >
       <div className="space-y-2">
         <h4 className="font-semibold">Submitted workbook</h4>
+        <div className="space-y-1 text-sm">
+          <h5 className="font-semibold">Assignment instructions</h5>
+          <p className="whitespace-pre-wrap [overflow-wrap:anywhere]">
+            {review.instructions?.trim() || "This attempt has no saved instructions."}
+          </p>
+        </div>
         {review.preliminary && <p>Artificial intelligence (AI) proposed these scores.</p>}
         <p>
           {review.preliminary

@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { z } from "zod";
 import { applyWorkbookStarter } from "@/convex/workbookReview";
 import { spreadsheetCellSchema } from "@/lib/schemas/spreadsheet-responses";
@@ -252,22 +252,29 @@ export async function POST(
 
     if (review) {
       if (!replayed && rubric && initialData) {
+        // The saved attempt is the receipt. A slow model must not hold up the next phase.
         try {
-          const criteria = await proposeWorkbookGrade({
-            instructions: parsedEvaluatorProps.data.instructions,
-            initialData,
-            rubric,
-            sheets,
-            spreadsheetData: payload.spreadsheetData,
-            validationResult,
+          after(async () => {
+            try {
+              const criteria = await proposeWorkbookGrade({
+                instructions: parsedEvaluatorProps.data.instructions,
+                initialData,
+                rubric,
+                sheets,
+                spreadsheetData: payload.spreadsheetData,
+                validationResult,
+              });
+              if (criteria)
+                await fetchInternalMutation(internal.activities.saveWorkbookProposal, {
+                  attemptId,
+                  criteria,
+                });
+            } catch {
+              // A failed proposal leaves the saved attempt available for manual grading.
+            }
           });
-          if (criteria)
-            await fetchInternalMutation(internal.activities.saveWorkbookProposal, {
-              attemptId,
-              criteria,
-            });
         } catch {
-          // The teacher can grade the saved attempt without a proposal.
+          // A runtime without background work can still issue the receipt.
         }
       }
       return NextResponse.json({

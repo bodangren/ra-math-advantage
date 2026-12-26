@@ -19,6 +19,7 @@ export function PendingWorkbookReview({
 }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
+  const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [graded, setGraded] = useState<WorkbookReview>();
   const confirmation = useRef<HTMLParagraphElement>(null);
@@ -28,6 +29,9 @@ export function PendingWorkbookReview({
     confirmation.current?.focus();
   }, [graded?.revision]);
   const costNote = useId();
+  const checkNote = useId();
+  const canRequestGrade =
+    !graded && !evidence.review.preliminary && !!evidence.review.instructions?.trim();
   const [retryAt, setRetryAt] = useState(
     () =>
       evidence.retryAvailableAt ??
@@ -35,7 +39,7 @@ export function PendingWorkbookReview({
   );
   const [seconds, setSeconds] = useState(0);
   useEffect(() => {
-    if (!retryAt || graded || evidence.review.preliminary) return;
+    if (!retryAt || !canRequestGrade) return;
     const deadline = Math.min(retryAt, Date.now() + 30_000);
     let timer: ReturnType<typeof setTimeout>;
     function tick() {
@@ -45,7 +49,18 @@ export function PendingWorkbookReview({
     }
     tick();
     return () => clearTimeout(timer);
-  }, [retryAt, graded, evidence.review.preliminary]);
+  }, [retryAt, canRequestGrade]);
+
+  function checkGrade() {
+    setError("");
+    // A new submission can change the first attempt on this page.
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has("attempt")) {
+      url.searchParams.set("attempt", evidence.attemptId);
+      window.history.replaceState(window.history.state, "", url);
+    }
+    router.refresh();
+  }
 
   async function retry() {
     const controller = new AbortController();
@@ -66,11 +81,12 @@ export function PendingWorkbookReview({
       }
       const result = await response.json();
       if (controller.signal.aborted) return;
-      if (!response.ok || !result.success) setError(result.error ?? "Reload the review.");
-      else router.refresh();
+      if (response.status === 409 || (response.ok && result.success)) checkGrade();
+      else setError(result.error ?? "Reload the review.");
     } catch {
       setRetryAt(Date.now() + 30_000);
-      setError("The request failed. Enter a grade or try again later.");
+      if (proposal.current === controller)
+        setError("The request failed. Enter a grade or try again later.");
     } finally {
       clearTimeout(timer);
       proposal.current = null;
@@ -79,14 +95,20 @@ export function PendingWorkbookReview({
   }
   return (
     <>
-      {!graded && !evidence.review.preliminary && (
+      {canRequestGrade && (
         <div className="space-y-2">
+          <p id={checkNote} className="text-sm">
+            Check for a saved grade at no cost.
+          </p>
+          <Button aria-describedby={checkNote} disabled={busy || saving} onClick={checkGrade}>
+            Check for preliminary grade
+          </Button>
           <p id={costNote} className="text-sm">
             Ask for an AI grade again. This can cost money.
           </p>
           <Button
             aria-describedby={costNote}
-            disabled={busy || seconds > 0}
+            disabled={busy || saving || seconds > 0}
             variant="outline"
             onClick={() => void retry()}
           >
@@ -126,8 +148,14 @@ export function PendingWorkbookReview({
         attemptId={evidence.attemptId}
         evidence={evidence}
         review={graded ?? evidence.review}
+        onGradeSavingChange={(pending) => {
+          setSaving(pending);
+          if (pending) {
+            proposal.current?.abort();
+            proposal.current = null;
+          }
+        }}
         onGradeSaved={(review) => {
-          proposal.current?.abort();
           // The grade response omits the separate capstone defense revision.
           setGraded((previous) => ({
             ...review,
