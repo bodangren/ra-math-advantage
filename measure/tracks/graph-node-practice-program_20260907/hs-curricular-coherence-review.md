@@ -143,6 +143,27 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Check the first missed step on 26 December
+
+A wrong input can cause a second error. Ask the student to check the input first. Use a different problem to see if the student needs help with the next step. Preserve the first score.
+
+| Course | What the teacher can check |
+|---|---|
+| IM1 and IM2 | If the follow-up has no date, check the date with the student. The checkpoint date does not establish when the student used a hint. The report shows the answers. It withholds advice based on undated results. |
+| IM3, Lesson 2.2, Example 5 | Check elapsed time before rate. The student can finish the new graph and then return to an optional check on the same page. Only the steps the student shares appear in the teacher record. |
+| AP Precalculus, skill 893 | Check the choice of linear function. Then check the signed change. If the output falls from 43 to 39 over two input units, the change is −4. The rate is −2 per input unit. One sign error can affect both answers. |
+| AP Precalculus, skill 932 | For a parabola, check the constant that completes the square before the height of the vertex. Use IM2 Lesson 12.5. A correct center for an ellipse does not confirm that the student can find the height of a vertex. |
+
+**Separate check for the teacher.** Give the student `x² − 10x − y = −31`. Ask for the vertex and an explanation. The student should write `y = (x − 5)² + 6`. The square includes 25. Subtract 25 from 31. The vertex is `(5, 6)`.
+
+Only questions 3, 7 and 11 of the first 12 check the vertex height. A miss on question 3 leaves two new checks. Repeated questions cannot supply a third result. Earlier shared answers stay with the original attempt. Do not give mastery credit for these checks.
+
+**Local verification.** The IM3 student entered 2.5 and then −5/2. The draft stayed on the page after the student solved the new graph. After the student shared the rate check, a reload kept the original score of 4 of 6. At widths of 390 and 1,280 pixels, the teacher saw both rate answers. The private elapsed time check stayed private.
+
+In AP Precalculus, a missed vertex height gave 4 of 5 on question 3. The student chose 14 on the earlier check, −3 on the retry and 4 on the return problem. The teacher saw the shared answers after reload. A correct center on question 4 gave 5 of 5. Both views still showed zero later correct heights. For skill 893, both checks remained available after reload. The student saw the signed change first.
+
+The AP app and the report agree on 351 operations across 6,528 scored parts. These checks used local test accounts. Repeat the checks at school with the matching app and backend. The [IM3 graph save error](../../reports/ui-ux-review-hs-math-2026-12-23.md#hsp-33-im3-guided-graph-submit-returned-http-500-once-seen-once-not-reproduced) remains open.
+
 ### Check rate errors before recommending slope practice on 26 December
 
 Use **Student progress** in the [teacher report](../../../outputs/hs-curriculum-review.html). Check the student, lesson and dates before comparing courses.
