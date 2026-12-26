@@ -78,10 +78,12 @@ it("offers the teacher key and grade row only for the matching topic, phase, edi
   expect(details).toHaveTextContent("Half of the water in North stays there");
   expect(details).not.toHaveTextContent("Both starting groups send");
   expect(container.querySelector(".katex-error")).toBeNull();
-  const summary = screen.getByText("Review this grade in the high school report");
+  const summary = screen.getByText("Export");
+  expect(container.querySelector("main")?.lastElementChild).toBe(summary.closest("details"));
   expect(summary.closest("details")?.open).toBe(false);
   fireEvent.click(summary);
   expect(screen.getByText(/Student progress.*Review AP Precalculus grades/)).toBeVisible();
+  expect(screen.getByRole("button", { name: "Copy evidence text" })).toBeEnabled();
   const grade = screen.getByRole("textbox", { name: "AP Precalculus grade row" });
   expect(grade).toHaveAttribute("readonly");
   expect(grade).toHaveValue(
@@ -146,6 +148,7 @@ it("uses the signed teacher and renders the original version, both prompts and a
   expect(screen.getByText("Explain the units.")).toBeInTheDocument();
   expect(screen.getByText("I divided the differences.")).toBeInTheDocument();
   expect(screen.getByLabelText("Score")).toHaveValue(null);
+  expect(screen.queryByText("Export")).toBeNull();
   expect(screen.getByText("Awaiting review")).toBeInTheDocument();
   expect(screen.queryByText(/last graded|grading time unavailable/i)).not.toBeInTheDocument();
   expect(screen.getByRole("link", { name: "Older responses" })).toHaveAttribute(
@@ -244,9 +247,16 @@ it("exports only an explicit current recommendation on a partial grade", async (
     page: rows.map((r, i) => ({ ...r, _id: String(i) })),
   });
   const { container } = render(await page());
-  const grades = Array.from(container.querySelectorAll("textarea[readonly]"), (field) =>
-    (field as HTMLTextAreaElement).value.split("\t"),
-  );
+  expect(container.querySelectorAll("textarea[readonly]")).toHaveLength(1);
+  fireEvent.click(screen.getByText("Export"));
+  const selector = screen.getByRole("combobox", { name: "Graded response" });
+  expect(selector.querySelectorAll("option")).toHaveLength(rows.length);
+  const grades = rows.map((_, i) => {
+    fireEvent.change(selector, { target: { value: String(i) } });
+    return (screen.getByLabelText("AP Precalculus grade row") as HTMLTextAreaElement).value.split(
+      "\t",
+    );
+  });
   expect(grades.map((fields) => fields.slice(8))).toEqual([
     [suggestion],
     [],
@@ -295,8 +305,10 @@ it("keeps the temporary key and recommendation on the selected response only", a
   expect(rows()[0]).toHaveValue(grade);
   fireEvent.change(keys()[0], { target: { value: "A_12" } });
   expect(rows()[0]).toHaveValue("@A_12\t" + grade);
-  expect(keys()[1]).toHaveValue("");
-  expect(rows()[1]).toHaveValue(
+  expect(keys()).toHaveLength(1);
+  fireEvent.change(screen.getByLabelText("Graded response"), { target: { value: "other" } });
+  expect(keys()[0]).toHaveValue("");
+  expect(rows()[0]).toHaveValue(
     "APPC\t4.14\t3\tGuided Practice\t2026-12-20T23:59:59.987Z\t2026-12-21T00:00:01.234Z\t0\t3",
   );
   view.rerender(await show("second", "original"));
@@ -342,6 +354,10 @@ it("exports only the scored practice fields and clears the review key on a page 
     paginationOpts: { cursor: null, numItems: 50 },
   });
   expect(screen.getByText("Test learner (testAccount)")).toBeVisible();
+  const summary = screen.getByText("Export");
+  expect(summary.closest("details")?.open).toBe(false);
+  expect(view.container.querySelector("main")?.lastElementChild).toBe(summary.closest("details"));
+  fireEvent.click(summary);
   expect(screen.getByText(/Student progress.*Review AP Precalculus practice/)).toBeVisible();
   expect(screen.getByText(/no mastery credit/)).toBeVisible();
   expect(screen.getByText(/Excluded attempts on this page · 1/)).toBeVisible();
@@ -388,6 +404,7 @@ it("continues through a practice page with no skill checks", async () => {
     "/teacher/gradebook/learner?practice=1",
   );
   expect(screen.queryByLabelText("AP Precalculus practice rows")).toBeNull();
+  expect(screen.queryByText("Export")).toBeNull();
 });
 
 it("ends the practice history at the last page and withholds results after access changes", async () => {
@@ -402,6 +419,7 @@ it("ends the practice history at the last page and withholds results after acces
   expect(screen.getByRole("alert")).toHaveTextContent("Could not open these skill checks");
   expect(screen.queryByText(/Private error/)).toBeNull();
   expect(screen.queryByLabelText("AP Precalculus practice rows")).toBeNull();
+  expect(screen.queryByText("Export")).toBeNull();
 });
 
 it("shows shared answers on an older practice page but keeps the exported row free of step answers", async () => {

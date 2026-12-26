@@ -6,6 +6,7 @@ import { ResponseGradeForm, SharedStepReview } from "@/components/course/Teacher
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import { writtenChecks } from "@/lib/written-checks";
+import { GradeExport } from "./GradeExport";
 import { teacherKey } from "./teacherKey";
 
 function utcTime(value: number) {
@@ -72,32 +73,6 @@ export default async function TeacherResponses({
               <p>No skill checks on this page.</p>
             ) : (
               <>
-                <p>
-                  Copy the rows from each relevant page. Open Student progress in the high school
-                  report. Select Review AP Precalculus practice. Paste rows for one student only.
-                  The export excludes step answers. Keep the rows private.
-                </p>
-                <EvidenceRows
-                  key={`${student}:${pageCursor ?? ""}`}
-                  label="AP Precalculus practice rows"
-                  className="input-field block w-full select-all font-mono text-sm"
-                  rows={5}
-                  copy
-                  value={history.page
-                    .map((item) =>
-                      [
-                        "APPC",
-                        "transfer.v1",
-                        new Date(item.submittedAt).toISOString(),
-                        item.row,
-                        item.attempt,
-                        item.score,
-                        item.maxScore,
-                        item.missed.join(",") || "-",
-                      ].join("\t"),
-                    )
-                    .join("\n")}
-                />
                 <ul className="space-y-3">
                   {history.page.map((item) => (
                     <li
@@ -123,6 +98,35 @@ export default async function TeacherResponses({
                 Older practice
               </Link>
             )}
+            {history.page.length > 0 && (
+              <details
+                key={`${student}:${pageCursor ?? ""}`}
+                className="space-y-3 rounded-panel border border-subtle p-3"
+              >
+                <summary className="cursor-pointer font-semibold">Export</summary>
+                <p>Paste this page into Student progress under Review AP Precalculus practice.</p>
+                <EvidenceRows
+                  label="AP Precalculus practice rows"
+                  className="input-field block w-full select-all font-mono text-sm"
+                  rows={5}
+                  copy
+                  value={history.page
+                    .map((item) =>
+                      [
+                        "APPC",
+                        "transfer.v1",
+                        new Date(item.submittedAt).toISOString(),
+                        item.row,
+                        item.attempt,
+                        item.score,
+                        item.maxScore,
+                        item.missed.join(",") || "-",
+                      ].join("\t"),
+                    )
+                    .join("\n")}
+                />
+              </details>
+            )}
           </>
         )}
       </main>
@@ -134,6 +138,7 @@ export default async function TeacherResponses({
       learnerId: student,
       paginationOpts: { cursor: typeof cursor === "string" ? cursor : null, numItems: 10 },
     }).catch(() => null);
+  const grades: { id: string; label: string; value: string }[] = [];
   return (
     <main className="max-w-4xl mx-auto p-6">
       <Link href="/teacher/gradebook" className="underline">
@@ -163,7 +168,7 @@ export default async function TeacherResponses({
               mastery.
             </p>
           )}
-          {result.page.map((row) => {
+          {result.page.map((row, index) => {
             const key = teacherKey(row);
             const check =
               row.topic && row.canReviewWritten && key?.includes("### Prerequisite check")
@@ -182,6 +187,34 @@ export default async function TeacherResponses({
               submitted && row.gradedAt !== undefined && row.gradedAt >= row.createdAt
                 ? utcTime(row.gradedAt)
                 : null;
+            if (
+              key &&
+              submitted &&
+              graded &&
+              row.score !== undefined &&
+              row.maxScore !== undefined &&
+              Number.isFinite(row.score) &&
+              Number.isFinite(row.maxScore) &&
+              row.maxScore > 0 &&
+              row.score >= 0 &&
+              row.score <= row.maxScore
+            ) {
+              grades.push({
+                id: row._id,
+                label: `${index + 1}. Topic ${row.topic} · ${row.phaseTitle} · ${displayTime(submitted)} · ${row.score}/${row.maxScore}`,
+                value: [
+                  "APPC",
+                  row.topic,
+                  row.version,
+                  row.phaseTitle,
+                  submitted,
+                  graded,
+                  row.score,
+                  row.maxScore,
+                  ...(recommendation && row.score < row.maxScore ? [recommendation] : []),
+                ].join("\t"),
+              });
+            }
             return (
               <article key={row._id} className="rounded-panel border border-subtle p-4 my-6">
                 <h2>
@@ -216,45 +249,6 @@ export default async function TeacherResponses({
                     {graded ? `Last graded ${displayTime(graded)}` : "Grading time unavailable"}
                   </p>
                 )}
-                {key &&
-                  submitted &&
-                  graded &&
-                  row.score !== undefined &&
-                  row.maxScore !== undefined &&
-                  Number.isFinite(row.score) &&
-                  Number.isFinite(row.maxScore) &&
-                  row.maxScore > 0 &&
-                  row.score >= 0 &&
-                  row.score <= row.maxScore && (
-                    <details className="my-4 space-y-2 rounded-panel border border-subtle p-3">
-                      <summary className="cursor-pointer font-semibold">
-                        Review this grade in the high school report
-                      </summary>
-                      <p>
-                        Copy this row. Open Student progress. Select Review AP Precalculus grades.
-                        Paste rows for one student only. Keep the rows private. Replace the row
-                        after a regrade or a new submission. The row includes the saved
-                        recommendation when available.
-                      </p>
-                      <EvidenceRows
-                        key={`${student}:${row._id}`}
-                        label="AP Precalculus grade row"
-                        className="input-field block w-full select-all font-mono text-sm"
-                        rows={3}
-                        value={[
-                          "APPC",
-                          row.topic,
-                          row.version,
-                          row.phaseTitle,
-                          submitted,
-                          graded,
-                          row.score,
-                          row.maxScore,
-                          ...(recommendation && row.score < row.maxScore ? [recommendation] : []),
-                        ].join("\t")}
-                      />
-                    </details>
-                  )}
                 <ResponseGradeForm
                   response={row}
                   practice={
@@ -274,6 +268,10 @@ export default async function TeacherResponses({
               Older responses
             </Link>
           )}
+          <GradeExport
+            key={`${student}:${cursor ?? ""}:${grades.map((grade) => grade.id).join(",")}`}
+            grades={grades}
+          />
         </>
       )}
     </main>
