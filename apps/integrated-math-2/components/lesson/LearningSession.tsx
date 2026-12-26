@@ -1,8 +1,8 @@
 "use client";
 import { LessonStandards } from "./LessonStandards";
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import Link from "next/link";
-import { Lock } from "lucide-react";
+import { CircleCheck, CircleX, Lock } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { MarkdownRenderer } from "@math-platform/lesson-renderer";
 import type { FunctionReturnType } from "convex/server";
@@ -21,6 +21,7 @@ async function save(body: unknown) {
   return data;
 }
 type Review = NonNullable<Extract<Section, { kind: "question" }>["review"]>;
+const numericFormat = "Enter a number. For example, enter 1.25 or 5/4.";
 function PracticeReview({
   review,
   pending,
@@ -33,6 +34,7 @@ function PracticeReview({
   const [answer, setAnswer] = useState("");
   const [error, setError] = useState("");
   const input = useRef<HTMLInputElement>(null);
+  const formatId = useId();
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     if (pending) return;
@@ -52,7 +54,7 @@ function PracticeReview({
     }
   }
   return (
-    <details className="card-surface p-6" open={review.position > 0}>
+    <details className="card-surface p-6" open>
       <summary>{review.title}</summary>
       <form className="mt-4 space-y-4" onSubmit={submit}>
         <p>This practice earns no credit. Your teacher can see your answers.</p>
@@ -63,6 +65,7 @@ function PracticeReview({
           {review.stage === "retry" ? "Answer for the new problem" : "Answer for this step"}
           <input
             ref={input}
+            aria-describedby={formatId}
             className="input-field w-full"
             value={answer}
             readOnly={pending}
@@ -71,6 +74,9 @@ function PracticeReview({
             onChange={(event) => setAnswer(event.target.value)}
           />
         </label>
+        <p className="text-sm" id={formatId}>
+          {numericFormat}
+        </p>
         <button disabled={pending} className="btn-secondary">
           Check practice answer
         </button>
@@ -92,12 +98,20 @@ function Question({
   onCorrect: () => void;
 }) {
   const [answer, setAnswer] = useState("");
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState<{ text: string; score?: 0 | 1 }>();
   const [pending, setPending] = useState<"checkpoint" | "review">();
   const [key, setKey] = useState(() => crypto.randomUUID());
-  const [showHint, setShowHint] = useState(false);
+  const hints = question.hint
+    .split(/\r?\n\s*\r?\n/)
+    .map((hint) => hint.trim())
+    .filter(Boolean);
+  const [hintCount, setHintCount] = useState(0);
   const [review, setReview] = useState(question.review);
   const answerInput = useRef<HTMLInputElement>(null);
+  function edit(value: string) {
+    setAnswer(value);
+    setMessage(undefined);
+  }
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     if (pending) return;
@@ -111,17 +125,24 @@ function Question({
         answer,
         submissionKey: key,
       });
-      if (result.maxScore === 1) {
+      if (result.maxScore === 1 && (result.score === 0 || result.score === 1)) {
         if (result.score === 1) onCorrect();
         const next = result.score === 0 ? result.review : undefined;
         setReview(next);
-        setMessage(next?.stage === "return" ? "" : result.feedback);
+        setMessage(
+          next?.stage === "return"
+            ? undefined
+            : {
+                score: result.score,
+                text: result.feedback?.replace(/^(?:Correct|Not correct)\.\s*/, "") ?? "",
+              },
+        );
       } else {
-        setMessage(result.feedback);
+        setMessage({ text: result.feedback });
       }
       setKey(crypto.randomUUID());
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Could not save your answer.");
+      setMessage({ text: error instanceof Error ? error.message : "Could not save your answer." });
     } finally {
       setPending(undefined);
     }
@@ -135,7 +156,7 @@ function Question({
           <select
             id={question.id}
             value={answer}
-            onChange={(e) => setAnswer(e.target.value)}
+            onChange={(e) => edit(e.target.value)}
             required
             disabled={!!pending}
             className="input-field w-full"
@@ -151,7 +172,7 @@ function Question({
           <input
             id={question.id}
             value={answer}
-            onChange={(e) => setAnswer(e.target.value)}
+            onChange={(e) => edit(e.target.value)}
             required
             maxLength={128}
             disabled={pending === "checkpoint"}
@@ -161,21 +182,46 @@ function Question({
             aria-describedby={`${question.id}-format`}
           />
         )}
-        <p id={`${question.id}-format`} className="text-sm">
-          {question.answerType === "numeric" ? "Enter a decimal or a fraction." : ""}
-        </p>
-        {question.hint && (
-          <>
-            <button type="button" className="btn-secondary" onClick={() => setShowHint(!showHint)}>
-              Show hint
-            </button>
-            {showHint && <p>{question.hint}</p>}
-          </>
+        {question.answerType === "numeric" && (
+          <p id={`${question.id}-format`} className="text-sm">
+            {numericFormat}
+          </p>
+        )}
+        {hints.length > 0 && (
+          <div aria-live="polite" className="space-y-2">
+            {hints.slice(0, hintCount).map((hint, index) => (
+              <p key={index}>{hint}</p>
+            ))}
+            {hintCount < hints.length && (
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={() => setHintCount(hintCount + 1)}
+              >
+                {hintCount ? "Show next hint" : "Show hint"}
+              </button>
+            )}
+          </div>
         )}
         <button disabled={!!pending} className="btn-primary">
           {pending === "checkpoint" ? "Saving..." : "Check answer"}
         </button>
-        <p role="status">{message}</p>
+        <p role="status" aria-atomic="true">
+          {message?.score === 1 && (
+            <strong className="text-emerald-800 dark:text-emerald-300">
+              <CircleCheck aria-hidden="true" className="inline size-5 mr-1" />
+              Correct.
+            </strong>
+          )}
+          {message?.score === 0 && (
+            <strong className="text-error dark:text-red-300">
+              <CircleX aria-hidden="true" className="inline size-5 mr-1" />
+              Not correct.
+            </strong>
+          )}
+          {message?.score !== undefined && message.text && " "}
+          {message?.text}
+        </p>
         {review?.stage === "return" && (
           <p role="status">{review.feedback} Try the checkpoint again.</p>
         )}
@@ -199,7 +245,7 @@ function Question({
               });
               setReview(next);
               if (next.stage === "return") {
-                setMessage("");
+                setMessage(undefined);
                 answerInput.current?.focus();
                 answerInput.current?.select();
               }

@@ -44,13 +44,14 @@ function showQuestion(
     { code: "S-CP.A.1", isPrimary: true },
     { code: "S-CP.B.7", isPrimary: false },
   ],
+  hint = "",
 ) {
   const question = {
     kind: "question" as const,
     id: "checkpoint" as Id<"activities">,
     prompt: questions[selected].prompt,
     answerType: "numeric" as const,
-    hint: "",
+    hint,
     choices: [],
     ...(resume ? { review: resume } : {}),
   };
@@ -79,6 +80,69 @@ function submit(answer: string) {
   fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
 }
 afterEach(() => vi.unstubAllGlobals());
+
+it("marks only scored answers and retains the explanation without repeating the verdict", async () => {
+  const request = vi
+    .fn()
+    .mockResolvedValueOnce(
+      Response.json({
+        score: 0,
+        maxScore: 1,
+        feedback: "Check your answer and try again.",
+        review,
+      }),
+    )
+    .mockResolvedValueOnce(Response.json({ error: "Not saved." }, { status: 503 }))
+    .mockResolvedValueOnce(Response.json({ score: 0, maxScore: 0, feedback: "No score." }))
+    .mockResolvedValueOnce(
+      Response.json({ score: 1, maxScore: 1, feedback: "Correct. " + source.explanation }),
+    );
+  vi.stubGlobal("fetch", request);
+  showQuestion();
+  const field = screen.getByLabelText("Your answer");
+  expect(field).toHaveAccessibleDescription(/1\.25 or 5\/4/);
+  expect(screen.queryByText("Not correct.")).toBeNull();
+  submit("3");
+  const miss = (await screen.findByText("Not correct.")).closest('[role="status"]')!;
+  expect(miss.querySelector("svg[aria-hidden=true]")).not.toBeNull();
+  expect(miss).toHaveTextContent(/^Not correct\. Check your answer and try again\./);
+  expect(screen.getByLabelText("Answer for this step")).toBeVisible();
+  expect(screen.getByLabelText("Answer for this step")).toHaveAccessibleDescription(
+    /1\.25 or 5\/4/,
+  );
+  fireEvent.change(field, { target: { value: "9" } });
+  expect(screen.queryByText("Not correct.")).toBeNull();
+  submit("9");
+  await screen.findByText("Not saved.");
+  expect(screen.queryByText(/^(Not correct|Correct)\./)).toBeNull();
+  submit("9");
+  await screen.findByText("No score.");
+  expect(screen.queryByText(/^(Not correct|Correct)\./)).toBeNull();
+  submit("9");
+  const correct = (await screen.findByText("Correct.")).closest('[role="status"]')!;
+  expect(correct.textContent).toBe("Correct. " + source.explanation);
+  expect(correct.querySelector("svg[aria-hidden=true]")).not.toBeNull();
+  expect(screen.queryByLabelText("Answer for this step")).toBeNull();
+});
+
+it.each(["Read the equation.", "Read the equation.\n\nCheck the sign."])(
+  "reveals each available hint only once without submitting",
+  (hint) => {
+    const request = vi.fn();
+    vi.stubGlobal("fetch", request);
+    showQuestion(undefined, slug, undefined, hint);
+    fireEvent.click(screen.getByRole("button", { name: "Show hint" }));
+    expect(screen.getByText("Read the equation.")).toBeVisible();
+    expect(screen.queryByText("Check the sign.")).toBeNull();
+    if (hint.includes("\n")) {
+      fireEvent.click(screen.getByRole("button", { name: "Show next hint" }));
+      expect(screen.getByText("Read the equation.")).toBeVisible();
+      expect(screen.getByText("Check the sign.")).toBeVisible();
+    }
+    expect(screen.queryByRole("button", { name: /hint/i })).toBeNull();
+    expect(request).not.toHaveBeenCalled();
+  },
+);
 
 it("labels advanced standards as an optional extension in student practice", () => {
   const request = vi.fn();
@@ -116,7 +180,7 @@ it("saves optional answers separately and returns without revealing the checkpoi
   showQuestion();
   expect(screen.queryByText("Practice completing the square")).toBeNull();
   submit("3");
-  fireEvent.click(await screen.findByText("Practice completing the square"));
+  expect(await screen.findByText("Practice completing the square")).toBeVisible();
   expect(screen.getByText("Integrated Math 2, Lesson 11.7")).toBeVisible();
   expect(screen.getByText(/Your teacher can see/i)).toBeVisible();
   const half = screen.getByLabelText("Answer for this step");
@@ -130,6 +194,7 @@ it("saves optional answers separately and returns without revealing the checkpoi
   const input = await screen.findByLabelText("Answer for the new problem");
   expect(input).toHaveValue("");
   expect(input).toHaveFocus();
+  expect(input).toHaveAccessibleDescription(/1\.25 or 5\/4/);
   expect(screen.getByText(/Half of −10 is −5/)).toBeVisible();
   fireEvent.change(input, { target: { value: "-5" } });
   fireEvent.click(screen.getByRole("button", { name: "Check practice answer" }));
@@ -214,6 +279,9 @@ it("restores the review after reload until the checkpoint has a correct grade", 
   showQuestion(review);
   expect(screen.getByText("Practice completing the square")).toBeVisible();
   expect(screen.getByLabelText("Your answer")).toHaveValue("");
+  expect(screen.getByLabelText("Answer for this step")).toBeVisible();
+  fireEvent.click(screen.getByText(review.title));
+  expect(screen.getByLabelText("Answer for this step")).not.toBeVisible();
   expect(request).not.toHaveBeenCalled();
   submit("9");
   expect(await screen.findByText("Save failed.")).toBeVisible();
@@ -247,7 +315,7 @@ it("uses the scored lesson to check an intersection, give a new problem and retu
   expect(screen.getByText(questions["module-7-lesson-2"].prompt)).toBeVisible();
   expect(screen.queryByText(item.step.prompt)).toBeNull();
   submit("12");
-  fireEvent.click(await screen.findByText(item.title));
+  expect(await screen.findByText(item.title)).toBeVisible();
   expect(screen.getByText(item.step.prompt)).toBeVisible();
   expect(screen.queryByText(item.retry.prompt)).toBeNull();
   const answer = (label: string, value: string) => {
@@ -280,7 +348,7 @@ it("works through both practice questions after two numeric errors without submi
     .mockResolvedValueOnce(Response.json(states.done));
   vi.stubGlobal("fetch", send);
   showQuestion(review);
-  fireEvent.click(screen.getByText(review.title));
+  expect(screen.getByLabelText("Answer for this step")).toBeVisible();
   const practice = (value: string) => {
     fireEvent.change(screen.getByLabelText(/Answer for /), { target: { value } });
     fireEvent.click(screen.getByRole("button", { name: "Check practice answer" }));
@@ -332,7 +400,7 @@ it("starts a new review at the first step after a second scored checkpoint miss"
     );
   vi.stubGlobal("fetch", request);
   showQuestion(review);
-  fireEvent.click(screen.getByText(review.title));
+  expect(screen.getByLabelText("Answer for this step")).toBeVisible();
   fireEvent.change(screen.getByLabelText("Answer for this step"), {
     target: { value: String(check.step.answer) },
   });
@@ -380,7 +448,7 @@ it("prevents overlapping requests and keeps an unsaved answer for a retry", asyn
     .mockResolvedValueOnce(Response.json({ ...retry, position: 1 }));
   vi.stubGlobal("fetch", request);
   showQuestion(review);
-  fireEvent.click(screen.getByText(review.title));
+  expect(screen.getByLabelText("Answer for this step")).toBeVisible();
   const field = screen.getByLabelText("Answer for this step");
   fireEvent.change(field, { target: { value: "-5" } });
   const save = screen.getByRole("button", { name: "Check practice answer" });
