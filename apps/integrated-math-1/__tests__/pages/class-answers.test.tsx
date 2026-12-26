@@ -84,7 +84,7 @@ it("shows only the requested assignment and keeps assisted work with its origina
   expect(earlier.getByText("-3")).toBeVisible();
   expect(earlier.getAllByText("Incorrect. The app gave a hint.")).toHaveLength(2);
   expect(earlier.getByText(/showed the solution/)).toBeVisible();
-  expect(screen.getByRole("link", { name: "Earlier attempts" })).toHaveAttribute(
+  expect(screen.getByRole("link", { name: "Check for earlier attempts" })).toHaveAttribute(
     "href",
     "/teacher/dashboard?classId=class&assignment=assigned&cursor=more%2B%2F%3D%26#answers",
   );
@@ -119,16 +119,42 @@ it("keeps a new question separate from the earlier step without inventing help",
   expect(screen.getAllByText("Correct.")).toHaveLength(2);
   expect(screen.queryByText(/gave a hint|after a hint|showed the solution/)).toBeNull();
   expect(screen.queryByText("Find this skill in the high school report")).toBeNull();
-  expect(screen.queryByRole("link", { name: "Earlier attempts" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "Check for earlier attempts" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "Show latest attempts" })).toBeNull();
 });
 
-it("lets the teacher continue to earlier attempts on an empty page", async () => {
+it("lets the teacher continue past an empty page with another cursor", async () => {
   query.mockResolvedValueOnce({ ...saved, submissions: [] });
-  render(await ClassAnswers(args));
+  render(await ClassAnswers({ ...args, cursor: "middle" }));
   expect(screen.getByText("No saved answers on this page.")).toBeVisible();
-  expect(screen.getByRole("link", { name: "Earlier attempts" })).toBeVisible();
+  expect(screen.getByRole("link", { name: "Check for earlier attempts" })).toHaveAttribute(
+    "href",
+    "/teacher/dashboard?classId=class&assignment=assigned&cursor=more%2B%2F%3D%26#answers",
+  );
+  expect(screen.queryByRole("link", { name: "Show latest attempts" })).toBeNull();
   expect(screen.queryByRole("article")).toBeNull();
   expect(screen.queryByText("Export")).toBeNull();
+});
+
+it("returns from an empty last page to the latest attempts for the same class and assignment", async () => {
+  query.mockResolvedValueOnce({ ...saved, submissions: [], nextCursor: null });
+  render(await ClassAnswers({ ...args, cursor: "end" }));
+  expect(screen.getByText("No more saved answers.")).toBeVisible();
+  expect(screen.getByRole("link", { name: "Show latest attempts" })).toHaveAttribute(
+    "href",
+    "/teacher/dashboard?classId=class&assignment=assigned#answers",
+  );
+  expect(screen.queryByRole("link", { name: "Check for earlier attempts" })).toBeNull();
+  expect(screen.queryByRole("article")).toBeNull();
+  expect(screen.queryByText("Export")).toBeNull();
+});
+
+it("does not send the teacher back to the same page when no one has answered", async () => {
+  query.mockResolvedValueOnce({ ...saved, submissions: [], nextCursor: null });
+  render(await ClassAnswers(args));
+  expect(screen.getByText("No saved answers on this page.")).toBeVisible();
+  expect(screen.queryByRole("link", { name: "Show latest attempts" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "Check for earlier attempts" })).toBeNull();
 });
 
 it.each([

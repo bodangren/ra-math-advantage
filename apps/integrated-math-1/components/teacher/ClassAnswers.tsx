@@ -43,13 +43,9 @@ export async function ClassAnswers({
   if (!page || !lesson) return <p id="answers">These answers are unavailable.</p>;
 
   const { checkpoint, review } = lesson;
-  const earlier =
-    page.nextCursor &&
-    new URLSearchParams({
-      classId: page.classId,
-      assignment,
-      cursor: page.nextCursor,
-    });
+  const emptyLastPage = !!cursor && !page.nextCursor && !page.submissions.length;
+  const target = new URLSearchParams({ classId: page.classId, assignment });
+  if (page.nextCursor) target.set("cursor", page.nextCursor);
   const attempts = page.submissions.map(
     ({ student, username, attemptNumber, submittedAt, parts, paper }) => {
       const timestamp = new Date(submittedAt).toISOString();
@@ -123,7 +119,9 @@ export async function ClassAnswers({
         <p>{review.source}</p>
         <p className="font-medium">{review.title}</p>
       </div>
-      {!page.submissions.length && <p>No saved answers on this page.</p>}
+      {!page.submissions.length && (
+        <p>{emptyLastPage ? "No more saved answers." : "No saved answers on this page."}</p>
+      )}
       {page.submissions.map(
         ({ student, username, attemptNumber, submittedAt, parts, submissionId, paper }, i) => {
           const timestamp = new Date(submittedAt).toISOString();
@@ -185,9 +183,13 @@ export async function ClassAnswers({
           );
         },
       )}
-      {earlier && (
-        <Link className="btn-secondary" href={`/teacher/dashboard?${earlier}#answers`}>
-          Earlier attempts
+      {(page.nextCursor || emptyLastPage) && (
+        <Link
+          className="btn-secondary"
+          href={`/teacher/dashboard?${target}#answers`}
+          prefetch={false}
+        >
+          {emptyLastPage ? "Show latest attempts" : "Check for earlier attempts"}
         </Link>
       )}
       {attempts.length > 0 && (
