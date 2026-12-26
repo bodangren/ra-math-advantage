@@ -76,7 +76,24 @@ describe("middleware", () => {
     },
   );
 
-  it.each(["student", "teacher", "admin"])(
+  it.each(["teacher", "admin"])(
+    "routes a signed-in %s to the same read-only lesson before the student layout",
+    async (role) => {
+      mockVerifySessionToken.mockResolvedValue({ sub: "p1", role });
+      const { middleware } = await import("@/middleware");
+      const request = makeRequest("/student/lesson/module-1.2", "bm_session=valid-token");
+      const response = await middleware({
+        ...request,
+        url: request.url + "?phase=4&redirect=/student/practice",
+      } as typeof request);
+      expect(response).toEqual({
+        type: "redirect",
+        url: "http://localhost/teacher/lesson/module-1.2",
+      });
+    },
+  );
+
+  it.each(["student", "parent"])(
     "leaves role and active account checks to the student lesson guards for a signed-in %s",
     async (role) => {
       mockVerifySessionToken.mockResolvedValue({ sub: "p1", role });

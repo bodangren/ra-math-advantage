@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { teacherPreviewPath } from "@/lib/student/navigation";
 import { useAuth, type Profile } from "@/components/auth/AuthProvider";
 
 function loginDestination(role: Profile["role"]) {
@@ -18,6 +19,9 @@ function loginDestination(role: Profile["role"]) {
     path.split("/").some((part) => part === "." || part === "..")
   )
     return dashboard;
+  if (role !== "student" && path.startsWith("/student/")) {
+    return teacherPreviewPath(path) ?? (role === "admin" ? "/admin/dashboard" : dashboard);
+  }
   if (path.startsWith(area) || ["/settings", "/curriculum", "/preface"].includes(path))
     return requested;
   if (role === "admin" && ["/admin/dashboard", "/dev/component-approval"].includes(path))

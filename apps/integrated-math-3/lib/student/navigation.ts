@@ -17,3 +17,9 @@ export function studentLessonPath(slug: string) {
 export function studentLessonPhasePath(slug: string, phaseNumber: number) {
   return `${studentLessonPath(slug)}?phase=${phaseNumber}`;
 }
+
+/** Only a single lesson slug can open a staff preview. */
+export function teacherPreviewPath(pathname: string) {
+  const match = /^\/student\/lesson\/([\w-]+(?:\.[\w-]+)*)\/?$/.exec(pathname);
+  return match ? `/teacher/lesson/${match[1]}` : null;
+}

@@ -1,3 +1,4 @@
+import { teacherPreviewPath } from "@/lib/student/navigation";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
@@ -216,12 +217,11 @@ export async function requireStudentSessionClaims(
     return claims;
   }
 
-  if (claims.role === "teacher") {
-    redirect("/teacher");
-  }
-
-  if (claims.role === "admin") {
-    redirect("/teacher");
+  if (claims.role === "teacher" || claims.role === "admin") {
+    redirect(
+      teacherPreviewPath(loginRedirectPath) ??
+        (claims.role === "admin" ? "/admin/dashboard" : "/teacher/dashboard"),
+    );
   }
 
   redirect(buildLoginRedirect(loginRedirectPath));

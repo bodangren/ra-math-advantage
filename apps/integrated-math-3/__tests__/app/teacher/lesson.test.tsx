@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 
 const mockClaims = {
   sub: "p1",
@@ -63,6 +63,73 @@ describe("TeacherLessonPreviewPage", () => {
     render(jsx);
 
     expect(screen.getByText("Teacher Preview")).toBeInTheDocument();
+  });
+
+  it("shows math, grouped examples and no submission controls even for an old activity section", async () => {
+    const { fetchInternalQuery } = await import("@/lib/convex/server");
+    vi.mocked(fetchInternalQuery).mockResolvedValue(
+      createMockLessonData({
+        phases: [
+          {
+            ...createMockLessonData().phases[0],
+            phaseType: "worked_example",
+            exampleNumber: 1,
+            title: "Graph a parabola",
+            sections: [
+              {
+                id: "notes",
+                sequenceOrder: 1,
+                sectionType: "text",
+                content: { markdown: "Graph $y=x^2$." },
+              },
+              {
+                id: "activity",
+                sequenceOrder: 2,
+                sectionType: "activity",
+                content: {
+                  activityId: "old",
+                  componentKey: "graphing-explorer",
+                  activityProps: { equation: "y = x^2", variant: "plot_from_equation" },
+                },
+              },
+            ],
+          },
+          {
+            ...createMockLessonData().phases[1],
+            phaseType: "guided_practice",
+            exampleNumber: 1,
+            title: "Find the vertex",
+            sections: [
+              {
+                id: "prompt",
+                sequenceOrder: 1,
+                sectionType: "text",
+                content: { markdown: "Which point is the vertex?" },
+              },
+            ],
+          },
+        ],
+      }),
+    );
+    const { default: Page } = await import("@/app/teacher/lesson/[lessonSlug]/page");
+    const { container } = render(
+      await Page({ params: Promise.resolve({ lessonSlug: "module-1-lesson-1" }) }),
+    );
+    expect(fetchInternalQuery).toHaveBeenCalledWith("mock", {
+      lessonIdentifier: "module-1-lesson-1",
+      userId: "p1",
+    });
+    expect(screen.getByText(/Read-only preview/)).toBeInTheDocument();
+    await waitFor(() => expect(container.querySelector("#lesson-work .katex")).toBeInTheDocument());
+    expect(container.querySelector("#lesson-work")).toHaveTextContent("student lesson");
+    expect(
+      container.querySelector("#lesson-work input, #lesson-work form, #lesson-work button"),
+    ).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /Phase 2: Example 1, Try together/i }));
+    expect(await screen.findByText("Which point is the vertex?")).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: /submit|complete|check answer/i }),
+    ).not.toBeInTheDocument();
   });
 
   it("renders lesson title", async () => {
@@ -157,7 +224,7 @@ describe("TeacherLessonPreviewPage", () => {
                 id: "s1",
                 sectionType: "text" as const,
                 sequenceOrder: 1,
-                content: { html: "<p>Explore content</p>" },
+                content: { markdown: "Explore content" },
               },
             ],
           },
@@ -173,7 +240,7 @@ describe("TeacherLessonPreviewPage", () => {
                 id: "s2",
                 sectionType: "text" as const,
                 sequenceOrder: 1,
-                content: { html: "<p>Learn content</p>" },
+                content: { markdown: "Learn content" },
               },
             ],
           },

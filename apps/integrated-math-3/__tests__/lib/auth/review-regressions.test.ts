@@ -6,6 +6,11 @@ vi.mock("@/lib/convex/server", () => ({
   fetchInternalQuery: mocks.query,
   internal: { auth: { getCredentialByUsername: "credential" } },
 }));
+vi.mock("next/navigation", () => ({
+  redirect: (path: string) => {
+    throw new Error(path);
+  },
+}));
 vi.mock("next/headers", () => ({ cookies: async () => ({ get: () => ({ value: "token" }) }) }));
 vi.mock("@math-platform/core-auth", async (original) => ({
   ...(await original()),
@@ -64,6 +69,21 @@ describe("review authentication boundaries", () => {
       await import("@/lib/auth/server");
     expect(await requireTeacherRequestClaims(request())).toMatchObject({ status: 401 });
     expect(await getServerSessionClaims()).toBeNull();
+  });
+  it.each([
+    ["teacher", "/student/lesson/module-1-lesson-1", "/teacher/lesson/module-1-lesson-1"],
+    ["admin", "/student/lesson/1.2", "/teacher/lesson/1.2"],
+    ["teacher", "/student/dashboard", "/teacher/dashboard"],
+    ["admin", "/student/dashboard", "/admin/dashboard"],
+  ])("sends an active %s from %s to %s on the server", async (role, path, expected) => {
+    mocks.token.mockResolvedValue({ ...claims, role });
+    mocks.query.mockResolvedValue({ ...credential, role });
+    const { requireStudentSessionClaims } = await import("@/lib/auth/server");
+    await expect(requireStudentSessionClaims(path)).rejects.toThrow(new Error(expected));
+  });
+  it("keeps an active student on the student lesson", async () => {
+    const { requireStudentSessionClaims } = await import("@/lib/auth/server");
+    expect(await requireStudentSessionClaims("/student/lesson/1.2")).toEqual(claims);
   });
   it("keeps exports internal", () => {
     for (const fn of [getClassExport]) expect((fn as any).isInternal).toBe(true);

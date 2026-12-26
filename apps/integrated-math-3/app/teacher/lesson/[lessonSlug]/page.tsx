@@ -1,3 +1,4 @@
+import { studentMarkdown } from "@/lib/curriculum/student-language";
 import { notFound } from "next/navigation";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
@@ -12,6 +13,7 @@ interface PhaseProgressWithSections {
   phaseType: PhaseType;
   status: "completed" | "current" | "available" | "locked" | "skipped";
   title: string;
+  exampleNumber?: number;
   sections: PhaseSection[];
   completed: boolean;
 }
@@ -50,15 +52,47 @@ export default async function TeacherLessonPreviewPage({ params }: PageProps) {
     phaseId: p.phaseId,
     phaseNumber: p.phaseNumber,
     phaseType: p.phaseType,
-    title: p.title || getPhaseDisplayInfo(p.phaseType).label,
-    sections: p.sections,
+    exampleNumber: p.exampleNumber,
+    title: p.title?.trim() || getPhaseDisplayInfo(p.phaseType).label,
+    sections: p.sections.map<PhaseSection>((section) => {
+      // Never mount student controls if an older query still returns activities.
+      if (section.sectionType === "activity") {
+        return {
+          id: section.id,
+          sequenceOrder: section.sequenceOrder,
+          sectionType: "text",
+          content: { markdown: "This activity is available in the student lesson." },
+        };
+      }
+      if (
+        section.sectionType === "text" &&
+        section.sequenceOrder === 1 &&
+        lessonSlug === `module-${result.unitNumber}-lesson-${result.lessonNumber}` &&
+        (p.phaseType === "explore" || p.phaseType === "worked_example") &&
+        typeof section.content.markdown === "string"
+      ) {
+        return {
+          ...section,
+          content: {
+            markdown: studentMarkdown(
+              `${result.unitNumber}.${result.lessonNumber}`,
+              p.phaseType,
+              section.content.markdown,
+            ),
+          },
+        };
+      }
+      return section;
+    }),
     status: "available",
     completed: false,
   }));
 
   return (
     <LessonRenderer
+      key={lessonSlug}
       lessonId={lessonSlug}
+      goals="Read-only preview. Activities show questions without submission controls."
       lessonTitle={result.lessonTitle}
       moduleLabel={`Unit ${result.unitNumber}`}
       lessonNumber={result.lessonNumber}

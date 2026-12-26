@@ -1,3 +1,4 @@
+import { parabolaWidthQuestion } from "@/lib/curriculum/student-language";
 import {
   checkQuadraticFormulaDiscriminant,
   type LessonActivitySubmitResult,
@@ -434,8 +435,7 @@ function SectionBlock({
         return (
           <>
             <p className="mb-4 text-foreground">
-              Move slider a from 1 to 2 with b and c at 0. At y = 4, do the two sides of the
-              parabola move closer together or farther apart?
+              Move slider a from 1 to 2 with b and c at 0. {parabolaWidthQuestion}
             </p>
             {activity}
           </>
