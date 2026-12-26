@@ -51,6 +51,7 @@ export interface StudentDashboardViewModel {
   nextLesson: DashboardLessonAction | null;
   units: StudentDashboardUnitView[];
   continueUrl: string | null;
+  allLessonsComplete: boolean;
 }
 
 /** Clamps a numeric value to the 0–100 integer percentage range. */
@@ -193,12 +194,8 @@ export function buildStudentDashboardViewModel(
     null;
 
   const totalLessons = unitViews.reduce((sum, unit) => sum + unit.lessons.length, 0);
-  const allComplete = totalLessons > 0 && completedLessons === totalLessons;
-
   let continueUrl: string | null = null;
-  if (allComplete) {
-    continueUrl = "/student/dashboard?complete=module-1";
-  } else if (nextLesson) {
+  if (nextLesson) {
     const nextPhase = nextLesson.nextPhaseNumber ?? nextLesson.completedPhases + 1;
     continueUrl = `/student/lesson/${nextLesson.slug}?phase=${nextPhase}`;
   }
@@ -216,5 +213,7 @@ export function buildStudentDashboardViewModel(
     nextLesson,
     units: unitViews,
     continueUrl,
+    allLessonsComplete:
+      completedLessons === totalLessons && unitViews.some((unit) => unit.unitNumber !== 0),
   };
 }

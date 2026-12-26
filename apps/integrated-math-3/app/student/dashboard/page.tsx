@@ -3,34 +3,9 @@ import { requireStudentSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import { buildStudentDashboardViewModel, type StudentDashboardUnit } from "@/lib/student/dashboard";
 import { DailyPracticeCard } from "@/components/student/DailyPracticeCard";
-import {
-  RecommendedNextPanel,
-  type RecommendedNextItem,
-} from "@/components/student/RecommendedNextPanel";
-
-interface StudentVisualizationV1 {
-  schemaVersion: "v1";
-  mastered: RecommendedNextItem[];
-  ready: RecommendedNextItem[];
-  blocked: RecommendedNextItem[];
-  reviewDue: RecommendedNextItem[];
-  recommendedNext: RecommendedNextItem[];
-  edges: ReadonlyArray<unknown>;
-  activeMisconceptionCount: number;
-}
-
-function emptyStudentVisualization(): StudentVisualizationV1 {
-  return {
-    schemaVersion: "v1",
-    mastered: [],
-    ready: [],
-    blocked: [],
-    reviewDue: [],
-    recommendedNext: [],
-    edges: [],
-    activeMisconceptionCount: 0,
-  };
-}
+import { RecommendedNextPanel } from "@/components/student/RecommendedNextPanel";
+import { resolveStudentSkills } from "@/lib/student/skill-lessons.server";
+import type { StudentVisualizationV1 } from "@math-platform/knowledge-space-practice";
 
 /** Renders course progress and daily practice. */
 export default async function StudentDashboardPage() {
@@ -58,12 +33,19 @@ export default async function StudentDashboardPage() {
       { studentId: claims.sub },
     )) as StudentVisualizationV1 | null;
   } catch (error) {
-    // Don't let a planner-query failure crash the whole dashboard. The panel
-    // will render the empty state and the rest of the dashboard remains usable.
     console.error("Failed to load student visualization:", error);
   }
 
-  const visualization = studentVisualization ?? emptyStudentVisualization();
+  const { recommendedNext } = resolveStudentSkills(studentVisualization, vm.units);
+
+  const studyHub = (
+    <Link
+      href="/student/study"
+      className="inline-flex min-h-11 items-center underline underline-offset-4"
+    >
+      Study Hub
+    </Link>
+  );
 
   return (
     <div className="max-w-4xl mx-auto space-y-6 px-4 sm:px-6 py-6">
@@ -98,6 +80,15 @@ export default async function StudentDashboardPage() {
         </section>
       )}
 
+      {vm.allLessonsComplete && (
+        <section className="rounded-xl border border-primary/30 bg-primary/5 p-4 sm:p-6">
+          <h2 className="font-display text-xl font-semibold text-foreground">
+            All lessons complete
+          </h2>
+          {studyHub}
+        </section>
+      )}
+
       {/* Daily Practice */}
       <DailyPracticeCard
         dueCount={practiceStats?.dueCount ?? 0}
@@ -106,18 +97,17 @@ export default async function StudentDashboardPage() {
         reviewLoadState={practiceStats?.reviewLoadState ?? "normal"}
       />
 
-      {/* Recommended next skills — next-skill planner output */}
-      <RecommendedNextPanel
-        recommendedNext={visualization.recommendedNext}
-        activeMisconceptionCount={visualization.activeMisconceptionCount}
-      />
+      <RecommendedNextPanel recommendedNext={recommendedNext} />
 
-      <Link
-        href="/student/study"
-        className="inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-4"
-      >
-        Study Hub
-      </Link>
+      <nav aria-label="Study links" className="flex gap-6 text-sm font-medium text-primary">
+        <Link
+          href="/student/knowledge-state"
+          className="inline-flex min-h-11 items-center underline underline-offset-4"
+        >
+          My skills
+        </Link>
+        {!vm.allLessonsComplete && studyHub}
+      </nav>
 
       {/* Units */}
       <div className="space-y-6" data-testid="student-dashboard-lesson-list">

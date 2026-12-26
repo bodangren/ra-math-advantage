@@ -107,6 +107,49 @@ describe("StudentDashboardPage", () => {
     expect(screen.queryByRole("heading", { name: "Recommended next skills" })).toBeNull();
   });
 
+  it("offers the Study Hub once when all published lessons are complete", async () => {
+    const { fetchInternalQuery } = await import("@/lib/convex/server");
+    const query = fetchInternalQuery as unknown as ReturnType<typeof vi.fn>;
+    query.mockResolvedValueOnce([
+      {
+        unitNumber: 2,
+        unitTitle: "Last module",
+        lessons: [
+          {
+            id: "final",
+            unitNumber: 2,
+            title: "Last lesson",
+            slug: "module-2-lesson-7",
+            completedPhases: 6,
+            totalPhases: 6,
+            progressPercentage: 100,
+          },
+        ],
+      },
+    ]);
+    const { default: DashboardPage } = await import("@/app/student/dashboard/page");
+    render(await DashboardPage());
+    expect(screen.getByRole("heading", { name: "All lessons complete" })).toBeVisible();
+    const hub = screen.getByRole("link", { name: "Study Hub" });
+    expect(hub).toHaveAttribute("href", "/student/study");
+    expect(screen.getAllByRole("link")[0]).toBe(hub);
+    expect(screen.queryByRole("link", { name: /^(start$|continue)/i })).toBeNull();
+    expect(screen.getByRole("link", { name: /Start Practice/ })).toHaveAttribute(
+      "href",
+      "/student/practice",
+    );
+  });
+
+  it("does not report completion if there are no published lessons", async () => {
+    const { fetchInternalQuery } = await import("@/lib/convex/server");
+    const query = fetchInternalQuery as unknown as ReturnType<typeof vi.fn>;
+    query.mockResolvedValueOnce([]);
+    const { default: DashboardPage } = await import("@/app/student/dashboard/page");
+    render(await DashboardPage());
+    expect(screen.queryByText("All lessons complete")).toBeNull();
+    expect(screen.getByRole("link", { name: "Study Hub" })).toBeVisible();
+  });
+
   it("renders unit section", async () => {
     const { default: DashboardPage } = await import("@/app/student/dashboard/page");
     const jsx = await DashboardPage();

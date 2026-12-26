@@ -434,7 +434,7 @@ describe("buildStudentDashboardViewModel", () => {
       expect(vm.continueUrl).toBe("/student/lesson/lesson-1?phase=4");
     });
 
-    it("provides continueUrl to completion summary when all lessons complete", () => {
+    it("does not send the student back to the dashboard after the final lesson", () => {
       const units: StudentDashboardUnit[] = [
         {
           unitNumber: 1,
@@ -457,7 +457,33 @@ describe("buildStudentDashboardViewModel", () => {
 
       const vm = buildStudentDashboardViewModel(units);
 
-      expect(vm.continueUrl).toBe("/student/dashboard?complete=module-1");
+      expect(vm.allLessonsComplete).toBe(true);
+      expect(vm.nextLesson).toBeNull();
+      expect(vm.continueUrl).toBeNull();
+    });
+
+    it("does not treat a finished custom assignment as a completed course", () => {
+      const vm = buildStudentDashboardViewModel([
+        {
+          unitNumber: 0,
+          unitTitle: "Class assignments",
+          lessons: [
+            {
+              id: "custom",
+              unitNumber: 0,
+              title: "Extension",
+              slug: "extension",
+              isAssigned: true,
+              completedPhases: 1,
+              totalPhases: 1,
+              progressPercentage: 100,
+              isLocked: false,
+            },
+          ],
+        },
+      ]);
+      expect(vm.allLessonsComplete).toBe(false);
+      expect(vm.continueUrl).toBeNull();
     });
 
     it("returns null continueUrl when no lessons exist", () => {
@@ -465,6 +491,7 @@ describe("buildStudentDashboardViewModel", () => {
 
       const vm = buildStudentDashboardViewModel(units);
 
+      expect(vm.allLessonsComplete).toBe(false);
       expect(vm.continueUrl).toBeNull();
     });
   });

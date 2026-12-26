@@ -1,222 +1,128 @@
-import { describe, it, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { render, screen, within } from "@testing-library/react";
 import { studentVisualizationV1Schema } from "@math-platform/knowledge-space-practice";
-
-const mockClaims = {
-  sub: "p1",
-  username: "student1",
-  role: "student" as const,
-  organizationId: "org1",
-  iat: 0,
-  exp: 9999999999,
-};
+import * as graph from "@/lib/curriculum/skill-graph-loader";
+import { fetchInternalQuery } from "@/lib/convex/server";
+import DashboardPage from "@/app/student/dashboard/page";
 
 vi.mock("@/lib/auth/server", () => ({
-  requireStudentSessionClaims: vi.fn().mockResolvedValue(mockClaims),
+  requireStudentSessionClaims: vi.fn().mockResolvedValue({ sub: "p1", username: "student" }),
 }));
 
-const mockStudentVizRef = "student/knowledge_state:getStudentKnowledgeState";
-
 vi.mock("@/lib/convex/server", () => ({
-  fetchInternalQuery: vi.fn().mockImplementation((ref: unknown) => {
-    if (ref === "mock-practice-stats") {
-      return Promise.resolve({ dueCount: 0, streak: 0, lastPracticedAt: null });
-    }
-    if (ref === mockStudentVizRef) {
-      return Promise.resolve({
-        schemaVersion: "v1",
-        mastered: [],
-        ready: [],
-        blocked: [],
-        reviewDue: [],
-        recommendedNext: [
-          {
-            nodeId: "im3-m1-linear-functions",
-            title: "Linear Functions",
-            description: "Graph and interpret linear function representations.",
-            state: "ready",
-            difficulty: 0.45,
-            domain: "algebra",
-          },
-        ],
-        edges: [],
-        activeMisconceptionCount: 2,
-      });
-    }
-    return Promise.resolve([
-      {
-        unitNumber: 1,
-        unitTitle: "Quadratic Functions",
-        lessons: [
-          {
-            id: "l1",
-            unitNumber: 1,
-            title: "Intro",
-            slug: "intro",
-            description: null,
-            completedPhases: 0,
-            totalPhases: 6,
-            progressPercentage: 0,
-          },
-        ],
-      },
-    ]);
-  }),
+  fetchInternalQuery: vi.fn(),
   internal: {
-    student: {
-      getDashboardData: "mock",
-      getStudentVisualization: mockStudentVizRef,
-    },
-    srs: { dashboard: { getPracticeStats: "mock-practice-stats" } },
+    student: { getDashboardData: "lessons" },
+    srs: { dashboard: { getPracticeStats: "practice" } },
   },
 }));
 
-/**
- * Phase 3 (Track next_skill_planner_prod_wiring_20260621) — Student-Facing
- * Wiring Red tests.
- *
- * Per test-strategy.md §5 (P3): the student dashboard route must render at
- * least one recommendation from a stubbed `StudentVisualizationV1` and must
- * render an empty-state message when `recommendedNext` is empty.
- *
- * Why this file is Red at HEAD: `apps/integrated-math-3/app/student/dashboard/page.tsx`
- * does not yet call `internal.student.getStudentVisualization` or render the
- * `recommended-next-panel` / `recommended-next-item` elements.
- */
-describe("StudentDashboardPage — planner recommendations (P3)", () => {
-  it("renders recommended next skills from a stubbed StudentVisualizationV1", async () => {
-    const { default: DashboardPage } = await import("@/app/student/dashboard/page");
-    const jsx = await DashboardPage();
-    render(jsx);
+const skill = {
+  nodeId: "graph",
+  title: "Graph a function",
+  description: "Identify the intercepts.",
+  state: "ready",
+  difficulty: 0.45,
+} as const;
+const visualization = {
+  schemaVersion: "v1",
+  mastered: [],
+  ready: [skill],
+  nearlyReady: [],
+  blocked: [],
+  reviewDue: [],
+  recommendedNext: [skill],
+  edges: [],
+  activeMisconceptionCount: 2,
+};
+const first = {
+  id: "first",
+  unitNumber: 1,
+  title: "Introduction",
+  slug: "module-1-lesson-1",
+  totalPhases: 3,
+  completedPhases: 0,
+  progressPercentage: 0,
+};
 
-    const panel = screen.getByTestId("recommended-next-panel");
-    expect(panel).toBeInTheDocument();
+async function dashboard(lesson: object, result: unknown = visualization) {
+  vi.spyOn(graph, "loadFullCurriculumGraph").mockReturnValue({
+    nodes: [
+      {
+        id: skill.nodeId,
+        kind: "skill",
+        title: skill.title,
+        domain: "math.im3",
+        reviewStatus: "approved",
+        metadata: { course: "im3", module: "1", lesson: "3" },
+      },
+    ],
+    edges: [],
+  });
+  vi.mocked(fetchInternalQuery).mockImplementation(async (ref) => {
+    if (ref === "lessons")
+      return [
+        {
+          unitNumber: 1,
+          unitTitle: "Functions",
+          lessons: [
+            first,
+            { ...first, id: "third", title: "Graphs", slug: "module-1-lesson-3", ...lesson },
+          ],
+        },
+      ];
+    if (ref === "practice") return { dueCount: 0, streak: 0, lastPracticedAt: null };
+    if (result instanceof Error) throw result;
+    return result;
+  });
+  render(await DashboardPage());
+}
 
-    expect(screen.getByText("Recommended next skills")).toBeInTheDocument();
-    expect(screen.getByText("Linear Functions")).toBeInTheDocument();
-    expect(
-      screen.getByText("Graph and interpret linear function representations."),
-    ).toBeInTheDocument();
+afterEach(() => vi.restoreAllMocks());
 
-    const items = screen.getAllByTestId("recommended-next-item");
-    expect(items).toHaveLength(1);
-    expect(screen.getByText("45% difficulty")).toBeInTheDocument();
-    expect(screen.getByTestId("active-misconception-count")).toHaveTextContent(
-      "2 active misconceptions",
+describe("Student dashboard recommendations", () => {
+  it("links to My skills and shows an approved skill without a link while its lesson is locked", async () => {
+    expect(studentVisualizationV1Schema.safeParse(visualization).success).toBe(true);
+    await dashboard({});
+    expect(screen.getByRole("link", { name: "My skills" })).toHaveAttribute(
+      "href",
+      "/student/knowledge-state",
     );
+    const panel = within(screen.getByTestId("recommended-next-panel"));
+    expect(panel.getByText(skill.title)).toBeVisible();
+    expect(panel.getByText(skill.description)).toBeVisible();
+    expect(panel.queryByRole("link")).toBeNull();
+    expect(panel.queryByText(/difficulty|misconceptions/i)).toBeNull();
   });
 
-  it("stubbed visualization payload parses as StudentVisualizationV1", () => {
-    const payload = {
-      schemaVersion: "v1",
-      mastered: [],
-      ready: [],
-      nearlyReady: [],
-      blocked: [],
-      reviewDue: [],
-      recommendedNext: [
-        {
-          nodeId: "im3-m1-linear-functions",
-          title: "Linear Functions",
-          description: "Graph and interpret linear function representations.",
-          state: "ready",
-          difficulty: 0.45,
-          domain: "algebra",
-        },
-      ],
-      edges: [],
-      activeMisconceptionCount: 2,
-    };
-    const result = studentVisualizationV1Schema.safeParse(payload);
-    expect(result.success).toBe(true);
+  it.each([{ isAssigned: true }, { hasSavedWork: true }])(
+    "links to an accessible lesson with %o without giving credit",
+    async (access) => {
+      await dashboard(access);
+      const panel = within(screen.getByTestId("recommended-next-panel"));
+      expect(panel.getByRole("link", { name: /Graph a function/ })).toHaveAttribute(
+        "href",
+        "/student/lesson/module-1-lesson-3",
+      );
+      expect(screen.getByText("0 of 2 lessons complete")).toBeVisible();
+    },
+  );
+
+  it("never offers an unpublished lesson even when assigned", async () => {
+    await dashboard({ totalPhases: 0, isAssigned: true });
+    const panel = within(screen.getByTestId("recommended-next-panel"));
+    expect(panel.getByText(skill.title)).toBeVisible();
+    expect(panel.queryByRole("link")).toBeNull();
   });
 
-  it("renders an empty-state when the visualization query throws", async () => {
-    const { fetchInternalQuery } = await import("@/lib/convex/server");
-    const mockedFetchInternalQuery = fetchInternalQuery as unknown as ReturnType<typeof vi.fn>;
-    mockedFetchInternalQuery.mockImplementation((ref: unknown) => {
-      if (ref === "mock-practice-stats") {
-        return Promise.resolve({ dueCount: 0, streak: 0, lastPracticedAt: null });
-      }
-      if (ref === mockStudentVizRef) {
-        return Promise.reject(new Error("visualization query failed"));
-      }
-      return Promise.resolve([
-        {
-          unitNumber: 1,
-          unitTitle: "Quadratic Functions",
-          lessons: [
-            {
-              id: "l1",
-              unitNumber: 1,
-              title: "Intro",
-              slug: "intro",
-              description: null,
-              completedPhases: 0,
-              totalPhases: 6,
-              progressPercentage: 0,
-            },
-          ],
-        },
-      ]);
-    });
-
-    const { default: DashboardPage } = await import("@/app/student/dashboard/page");
-    const jsx = await DashboardPage();
-    render(jsx);
-
-    expect(screen.getByTestId("recommended-next-panel")).toBeInTheDocument();
-    expect(screen.getByText("No recommendations yet")).toBeInTheDocument();
-    expect(screen.queryByTestId("recommended-next-item")).not.toBeInTheDocument();
-    expect(screen.queryByTestId("active-misconception-count")).not.toBeInTheDocument();
-  });
-
-  it("renders an empty-state when recommendedNext is empty", async () => {
-    const { fetchInternalQuery } = await import("@/lib/convex/server");
-    const mockedFetchInternalQuery = fetchInternalQuery as unknown as ReturnType<typeof vi.fn>;
-    mockedFetchInternalQuery.mockImplementation((ref: unknown) => {
-      if (ref === "mock-practice-stats") {
-        return Promise.resolve({ dueCount: 0, streak: 0, lastPracticedAt: null });
-      }
-      if (ref === mockStudentVizRef) {
-        return Promise.resolve({
-          schemaVersion: "v1",
-          mastered: [],
-          ready: [],
-          blocked: [],
-          reviewDue: [],
-          recommendedNext: [],
-          edges: [],
-          activeMisconceptionCount: 0,
-        });
-      }
-      return Promise.resolve([
-        {
-          unitNumber: 1,
-          unitTitle: "Quadratic Functions",
-          lessons: [
-            {
-              id: "l1",
-              unitNumber: 1,
-              title: "Intro",
-              slug: "intro",
-              description: null,
-              completedPhases: 0,
-              totalPhases: 6,
-              progressPercentage: 0,
-            },
-          ],
-        },
-      ]);
-    });
-
-    const { default: DashboardPage } = await import("@/app/student/dashboard/page");
-    const jsx = await DashboardPage();
-    render(jsx);
-
-    expect(screen.getByTestId("recommended-next-panel")).toBeInTheDocument();
-    expect(screen.getByText("No recommendations yet")).toBeInTheDocument();
-    expect(screen.queryByTestId("recommended-next-item")).not.toBeInTheDocument();
-    expect(screen.queryByTestId("active-misconception-count")).not.toBeInTheDocument();
-  });
+  it.each([null, { ...visualization, recommendedNext: [] }, new Error("Planner unavailable")])(
+    "keeps course navigation and hides the panel without recommendations (%#)",
+    async (result) => {
+      await dashboard({}, result);
+      expect(screen.queryByTestId("recommended-next-panel")).toBeNull();
+      expect(screen.queryByText("No recommendations yet")).toBeNull();
+      expect(screen.getByRole("link", { name: /Continue/ })).toBeVisible();
+      expect(screen.getByRole("link", { name: "My skills" })).toBeVisible();
+    },
+  );
 });
