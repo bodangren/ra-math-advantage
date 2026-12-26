@@ -354,6 +354,33 @@ describe("BM2 published activity stable identity seed migration", () => {
   });
 });
 
+it("uses inserted IDs and skips lookups for records which cannot exist on the first load", async () => {
+  const handler = await loadSeedHandler();
+  const { ctx, tables } = createHarness();
+  const read = vi.spyOn(ctx.db, "get");
+  const query = vi.spyOn(ctx.db, "query");
+  await handler(ctx, {});
+  expect(tables.lessons).toHaveLength(89);
+  expect(tables.lesson_versions).toHaveLength(89);
+  expect(tables.phase_versions).toHaveLength(460);
+  expect(read.mock.calls.length).toBe(0);
+  expect(
+    query.mock.calls.filter(([table]) =>
+      ["lesson_versions", "phase_versions", "lesson_standards"].includes(table),
+    ),
+  ).toHaveLength(0);
+});
+it("reads each section once on repeat publication and keeps unchanged standard links", async () => {
+  const handler = await loadSeedHandler();
+  const { ctx, tables } = createHarness();
+  await handler(ctx, {});
+  const links = structuredClone(tables.lesson_standards);
+  const query = vi.spyOn(ctx.db, "query");
+  await handler(ctx, {});
+  expect(query.mock.calls.filter(([table]) => table === "phase_sections").length).toBe(1);
+  expect(tables.lesson_standards).toEqual(links);
+});
+
 it("preserves phase IDs and completed progress when the same curriculum is seeded again", async () => {
   const handler = await loadSeedHandler();
   const { ctx, tables } = createHarness();

@@ -146,7 +146,7 @@ async function ensureActivity(
   ctx: MutationCtx,
   activity: PublishedActivity,
   now: number,
-  existingActivities: Doc<"activities">[],
+  existingActivities: Omit<Doc<"activities">, "_creationTime">[],
   cache: Map<string, Id<"activities">>,
   referencedActivityIds: Set<string>,
 ) {
@@ -229,7 +229,7 @@ async function ensureActivity(
     return existing._id;
   }
 
-  const activityId = await ctx.db.insert("activities", {
+  const fields = {
     componentKey: activity.componentKey,
     ...(stableActivityId === undefined ? {} : { stableActivityId }),
     displayName: activity.displayName,
@@ -238,20 +238,16 @@ async function ensureActivity(
     gradingConfig: activity.gradingConfig,
     createdAt: now,
     updatedAt: now,
-  });
-
-  const inserted = await ctx.db.get(activityId);
-  if (inserted) {
-    existingActivities.push(inserted);
-  }
+  };
+  const activityId = await ctx.db.insert("activities", fields);
+  existingActivities.push({ ...fields, _id: activityId });
 
   cache.set(signature, activityId);
   return activityId;
 }
 
 /**
- * Replaces all lesson-standard links for a lesson version by deleting existing
- * links and inserting the provided set.
+ * Preserve the links when the published standards are unchanged.
  * @param ctx - The Convex mutation context.
  * @param lessonVersionId - The ID of the lesson version.
  * @param standardIds - The standard IDs and primary flags to link.
@@ -262,12 +258,24 @@ async function replaceLessonStandards(
   lessonVersionId: Id<"lesson_versions">,
   standardIds: Array<{ standardId: Id<"competency_standards">; isPrimary: boolean }>,
   now: number,
+  newVersion: boolean,
 ) {
-  const existingLinks = await ctx.db
-    .query("lesson_standards")
-    .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", lessonVersionId))
-    .collect();
+  const existingLinks = newVersion
+    ? []
+    : await ctx.db
+        .query("lesson_standards")
+        .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", lessonVersionId))
+        .collect();
 
+  if (
+    existingLinks.length === standardIds.length &&
+    existingLinks.every(
+      (link, i) =>
+        link.standardId === standardIds[i].standardId &&
+        link.isPrimary === standardIds[i].isPrimary,
+    )
+  )
+    return;
   for (const link of existingLinks) {
     await ctx.db.delete!(link._id);
   }
@@ -324,82 +332,56 @@ async function upsertPublishedLesson(
   ctx: MutationCtx,
   lesson: PublishedCurriculumLesson,
   now: number,
-  existingActivities: Doc<"activities">[],
+  existingActivities: Omit<Doc<"activities">, "_creationTime">[],
   standardCache: Map<string, Id<"competency_standards">>,
   activityCache: Map<string, Id<"activities">>,
   referencedActivityIds: Set<string>,
+  sectionsByPhase: Map<Id<"phase_versions">, Doc<"phase_sections">[]>,
 ) {
-  let lessonRow = await ctx.db
+  const existingLesson = await ctx.db
     .query("lessons")
     .withIndex("by_slug", (q) => q.eq("slug", lesson.slug))
     .unique();
+  const fields = {
+    unitNumber: lesson.unitNumber,
+    title: lesson.title,
+    slug: lesson.slug,
+    description: lesson.description,
+    learningObjectives: lesson.learningObjectives,
+    orderIndex: lesson.orderIndex,
+    metadata: lesson.metadata,
+    updatedAt: now,
+  };
+  const lessonId =
+    existingLesson?._id ?? (await ctx.db.insert("lessons", { ...fields, createdAt: now }));
+  if (existingLesson) await ctx.db.patch(lessonId, fields);
 
-  if (lessonRow) {
-    await ctx.db.patch(lessonRow._id, {
-      unitNumber: lesson.unitNumber,
-      title: lesson.title,
-      slug: lesson.slug,
-      description: lesson.description,
-      learningObjectives: lesson.learningObjectives,
-      orderIndex: lesson.orderIndex,
-      metadata: lesson.metadata,
-      updatedAt: now,
-    });
-    lessonRow = await ctx.db.get(lessonRow._id);
-  } else {
-    const lessonId = await ctx.db.insert("lessons", {
-      unitNumber: lesson.unitNumber,
-      title: lesson.title,
-      slug: lesson.slug,
-      description: lesson.description,
-      learningObjectives: lesson.learningObjectives,
-      orderIndex: lesson.orderIndex,
-      metadata: lesson.metadata,
+  // A newly inserted lesson cannot have an earlier version or linked records.
+  const existingVersion =
+    existingLesson &&
+    (await ctx.db
+      .query("lesson_versions")
+      .withIndex("by_lesson_and_version", (q) =>
+        q.eq("lessonId", lessonId).eq("version", lesson.version.version),
+      )
+      .unique());
+
+  if (
+    existingVersion?.status === "published" &&
+    (existingVersion.title !== lesson.version.title ||
+      existingVersion.description !== lesson.version.description)
+  ) {
+    throw new Error("Changing published lesson content requires a new lesson version.");
+  }
+  const lessonVersionId =
+    existingVersion?._id ??
+    (await ctx.db.insert("lesson_versions", {
+      lessonId,
+      ...lesson.version,
       createdAt: now,
-      updatedAt: now,
-    });
-    lessonRow = await ctx.db.get(lessonId);
-  }
-
-  if (!lessonRow) {
-    throw new Error(`Unable to upsert lesson ${lesson.slug}`);
-  }
-
-  let lessonVersion = await ctx.db
-    .query("lesson_versions")
-    .withIndex("by_lesson_and_version", (q) =>
-      q.eq("lessonId", lessonRow._id).eq("version", lesson.version.version),
-    )
-    .unique();
-
-  if (lessonVersion) {
-    if (
-      lessonVersion.status === "published" &&
-      (lessonVersion.title !== lesson.version.title ||
-        lessonVersion.description !== lesson.version.description)
-    ) {
-      throw new Error("Changing published lesson content requires a new lesson version.");
-    }
-    await ctx.db.patch(lessonVersion._id, {
-      title: lesson.version.title,
-      description: lesson.version.description,
-      status: lesson.version.status,
-    });
-    lessonVersion = await ctx.db.get(lessonVersion._id);
-  } else {
-    const lessonVersionId = await ctx.db.insert("lesson_versions", {
-      lessonId: lessonRow._id,
-      version: lesson.version.version,
-      title: lesson.version.title,
-      description: lesson.version.description,
-      status: lesson.version.status,
-      createdAt: now,
-    });
-    lessonVersion = await ctx.db.get(lessonVersionId);
-  }
-
-  if (!lessonVersion) {
-    throw new Error(`Unable to upsert lesson version for ${lesson.slug}`);
+    }));
+  if (existingVersion && existingVersion.status !== "published") {
+    await ctx.db.patch(lessonVersionId, lesson.version);
   }
 
   const standardIds = [];
@@ -408,11 +390,13 @@ async function upsertPublishedLesson(
     standardIds.push({ standardId, isPrimary: standard.isPrimary });
   }
 
-  await replaceLessonStandards(ctx, lessonVersion._id, standardIds, now);
-  const existingPhases = await ctx.db
-    .query("phase_versions")
-    .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", lessonVersion._id))
-    .collect();
+  await replaceLessonStandards(ctx, lessonVersionId, standardIds, now, !existingVersion);
+  const existingPhases = !existingVersion
+    ? []
+    : await ctx.db
+        .query("phase_versions")
+        .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", lessonVersionId))
+        .collect();
   if (
     existingPhases.some(
       (phase) => !lesson.phases.some((planned) => planned.phaseNumber === phase.phaseNumber),
@@ -440,10 +424,7 @@ async function upsertPublishedLesson(
         (candidate) => candidate.phaseNumber === phase.phaseNumber,
       );
       if (!savedPhase) throw new Error("Adding published phases requires a new lesson version.");
-      const savedSections = await ctx.db
-        .query("phase_sections")
-        .withIndex("by_phase_version", (q) => q.eq("phaseVersionId", savedPhase._id))
-        .collect();
+      const savedSections = sectionsByPhase.get(savedPhase._id) ?? [];
       savedSections.sort((a, b) => a.sequenceOrder - b.sequenceOrder);
       const savedContent = savedSections.map((section) => ({
         sectionType: section.sectionType,
@@ -461,12 +442,12 @@ async function upsertPublishedLesson(
         throw new Error("Changing published phase content requires a new lesson version.");
       }
     }
-    return lessonRow._id;
+    return lessonId;
   }
 
   for (const phase of lesson.phases) {
     const phaseId = await ctx.db.insert("phase_versions", {
-      lessonVersionId: lessonVersion._id,
+      lessonVersionId,
       phaseNumber: phase.phaseNumber,
       title: phase.title,
       estimatedMinutes: phase.estimatedMinutes,
@@ -484,7 +465,7 @@ async function upsertPublishedLesson(
     }
   }
 
-  return lessonRow._id;
+  return lessonId;
 }
 
 /**
@@ -497,11 +478,15 @@ async function seedPublishedCurriculumHandler(ctx: MutationCtx) {
   const now = Date.now();
   const seedPlan = buildPublishedCurriculumSeedPlan();
   const existingActivities = await ctx.db.query("activities").collect();
-  const referencedActivityIds = new Set(
-    (await ctx.db.query("phase_sections").collect())
-      .filter((section) => section.sectionType === "activity")
-      .map((section) => String(section.content.activityId)),
-  );
+  const referencedActivityIds = new Set<string>();
+  const sectionsByPhase = new Map<Id<"phase_versions">, Doc<"phase_sections">[]>();
+  for (const section of await ctx.db.query("phase_sections").collect()) {
+    if (section.sectionType === "activity")
+      referencedActivityIds.add(String(section.content.activityId));
+    const sections = sectionsByPhase.get(section.phaseVersionId) ?? [];
+    sections.push(section);
+    sectionsByPhase.set(section.phaseVersionId, sections);
+  }
   const standardCache = new Map<string, Id<"competency_standards">>();
   const activityCache = new Map<string, Id<"activities">>();
 
@@ -516,6 +501,7 @@ async function seedPublishedCurriculumHandler(ctx: MutationCtx) {
         standardCache,
         activityCache,
         referencedActivityIds,
+        sectionsByPhase,
       ),
     );
   }
