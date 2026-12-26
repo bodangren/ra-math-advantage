@@ -143,6 +143,28 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Compare transformed tangent graphs on 27 December
+
+Use **Student progress** in the [teacher report](../../../outputs/hs-curriculum-review.html). Copy the IM3 and AP exports for one student. Confirm the account match. Compare IM3 Lesson 9.5 Examples 1 and 2 with AP Topic 3.8 skill 918.
+
+1. Check the period. In IM3, `y = 2 tan(x/2)` has a period of 360°. In AP, use radians. For `y = −3 tan(2θ − 2π) − 5`, the period is π/2.
+2. Check the center angle. In the AP example, set `2θ − 2π = 0`. The center angle is π.
+3. Check each side separately. Move half a period from the center. The AP asymptotes occur at 3π/4 and 5π/4. An error in the period can explain both answers. The report withholds the comparison for a side if the required inputs are incorrect or unknown.
+4. For a direction error, check both signs. In `y = −5 tan(−3θ) + 2`, the argument decreases as θ increases. The outside negative sign reverses the direction again. The graph increases on each branch.
+5. Ask the student to complete a different graph. Check the sketch and range separately. The practice score gives no mastery credit.
+
+In the local class, IM3 Example 1 scored 7 of 8. The export listed F-IF.C.7e and F-BF.B.3 as components of one attempt. The first AP attempt missed the period and both asymptotes. The report linked the period only. The next AP answer corrected the period. The report removed that link. The teacher could still review the original work. An IM3 attempt after the AP result did not produce a recommendation.
+
+For logarithms, check the population target and the isolated logarithm in IM3 Lesson 6.3 Example 6 before you compare the quotient with AP skill 805. A student can carry a wrong value into a correct change of base. The report keeps both scores when it cannot identify the cause.
+
+### Resume AP practice after sign-in on 27 December
+
+Keep the practice tab open. Select **Sign in again**. Use the original account in the new tab. Return to the practice tab. Select **Check my work** to submit your answers. Select **Share these steps** only if you want your teacher to see the optional work.
+
+Signing in sends no answers. Reloading can discard unsaved work. If a question changed while the page was open, reload and check the saved result before you repeat the practice.
+
+Local Chrome checks covered both actions on skill 932. The teacher saw the original 4 of 5 and the shared IM2 vertex work. The next score of 5 of 5 used a center. It gave no additional evidence for vertex height.
+
 ### Recover an unsaved IM1 or IM2 answer on 27 December
 
 If the lesson asks you to sign in after you enter an answer, keep the lesson tab open. Reloading can remove the unsaved answer.
