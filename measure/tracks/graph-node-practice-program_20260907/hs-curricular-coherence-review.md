@@ -50,6 +50,26 @@ The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) cover
 
 Use the release tracks for deployment. Check sign-in, enrollment, assignments and the teacher gradebook on the school domain. Confirm that an IM3 Lesson 1.1 score survives a reload. Rehearse with 40 test accounts on one network. Verify export and deletion with test records. Get school data terms and Daniel's class approval before real students participate. The local checks below do not establish school readiness.
 
+### Compare IM1 and IM2 work with AP errors on 26 December
+
+A student can enter Advanced Placement (AP) Precalculus without an Integrated Math 3 (IM3) record. Use earlier Integrated Math 1 (IM1) or Integrated Math 2 (IM2) work when it shows the same step.
+
+1. Check the student accounts against the school records. Use the same [temporary review key](#temporary-review-keys-on-21-december) for this student in each export.
+2. Open **Student progress** in the [high school report](../../../outputs/hs-curriculum-review.html). Enter the key.
+3. Open **Review IM1 practice** or **Review IM2 checkpoints**. Copy all attempts for the student. Run the review.
+4. Open **Review AP Precalculus practice**. Use the same two cutoff dates. Copy all AP skill checks. Run the review.
+5. Confirm each account pair separately. Read the earlier question under the missed step. Check the date, the score and any help.
+6. Ask the student to solve a different problem without help. If necessary, teach the earlier step. Select **Return to the target after help**. Record a mastery decision separately.
+7. Select **Clear student work** before changing students.
+
+The report compares 25 IM1 questions with 57 AP response fields. It compares 21 IM2 questions with 20 fields. The fields belong to 47 AP checks. The report uses only dated work before the AP error. A later hint or correction cannot change that earlier evidence. A gap in the attempt numbers can hide a result. Copy all attempts again. The report cannot detect every omission.
+
+**Check the input first.** On AP check 917, a wrong prediction can change the residual. Check the prediction before asking about subtraction. On check 890, the prediction and residual use different weeks. A wrong prediction for the other week still permits a comparison with the IM1 residual question. On check 899, IM2 work can show the order of composition. Check substitution with variables separately.
+
+**Check the sign separately from the square root.** On [AP check 923](../../../apps/pre-calculus/lib/practice/identities-recovery.ts), the first question asks for a square. The return question asks for a signed ratio. The answer −5/13 opens a sign question. The answer 25/169 opens a square root question. Both use IM2 Lesson 13.1. Local Chrome checked each path with a separate test account at 360 pixels. The teacher saw all five shared answers on the original attempt after reload. Each score stayed at 5 of 6. The new attempt earned 6 of 6. It did not inherit the shared answers.
+
+**Local checks.** Chrome checked 77 fields on each of 12 AP forms at 360 pixels. It showed the expected earlier questions in 909 cases. It withheld them in 15 cases. Those forms use a different triangle leg, a linear term in y or a product of constants after cancellation. No page overflow occurred. The report does not transfer credit or update a standard or a MAP Growth score.
+
 ### Check the 44 earlier course links on 26 December
 
 The [teacher guide](#teacher-guide-to-the-44-cross-course-prerequisites) lists nine links into IM2, 22 into IM3 and 13 into AP Precalculus. The 44 links serve 39 target skills. The guide uses the first lesson for each skill. Optional practice can occur in a later lesson that tests the full method. The checks do not approve the 40 draft links. They do not block entry or award credit.
@@ -91,6 +111,12 @@ The first full IM3 run had ten failed tests and one test file that could not sta
 **Verification limits.** The [interface review](../../reports/ui-ux-review-hs-math-2026-12-23.md) lists 116 findings. Local checks covered all 11 blockers, 87 of the 88 findings about confusing behavior and all 17 presentation issues. Keep HSP-33 open. Check the school accounts, published lessons and gradebooks before classroom use.
 
 ### Recover a saved IM3 graph on 26 December
+
+**Stay on the phase until the save succeeds.** If the app warns that the graph may be unsaved, cancel the phase change. Select **Retry submission**. The app keeps the original request in memory. Leaving the phase can discard unsaved answers. The browser can also warn before a reload. Do not rely on that warning.
+
+**Failed save before storage.** Local Chrome intercepted the first graph submission and returned a simulated server error. The earlier app lost the graph after a phase change. In a second test it lost a correction. With the change, canceling the phase change preserved both answers. Each retry sent the original request once. The first save earned 6 of 7. The correction earned 7 of 7 with a new request identifier. The teacher saw the corrected range and score at 390 and 1,280 pixels.
+
+**Lost response after storage.** In a separate test, the student accepted the warning and left the phase. After the student returned, the app restored the saved score without another submission. Reload kept the correction. These tests do not identify the cause of the original server error.
 
 If a save response does not reach the browser, select **Retry submission**. The [lesson renderer](../../../apps/integrated-math-3/components/lesson/LessonRenderer.tsx) uses the same request identifier. If you leave the phase and return, the app checks for a saved response. After it restores the answer, select **Correct my answers**. The app uses a new identifier for the correction. A late response from the original save cannot clear that identifier.
 
