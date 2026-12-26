@@ -63,7 +63,9 @@ export async function ClassAnswers({
           : [];
       const name = student === username ? `@${username}` : `${student} (@${username})`;
       return {
-        label: `${name} · Attempt ${attemptNumber} · ${formatSchoolTime(submittedAt)}`,
+        label:
+          `${name} · Attempt ${attemptNumber} · ${formatSchoolTime(submittedAt)}` +
+          (parts.some((part) => part.earlierPrompt) ? " · Earlier check of value only" : ""),
         dated: dates.length > 0,
         value: [
           "IM1",
@@ -137,7 +139,8 @@ export async function ClassAnswers({
               </time>
               {parts.map((part, index) => (
                 <div key={index} className="space-y-1">
-                  {parts[index - 1]?.stage !== part.stage && (
+                  {(parts[index - 1]?.stage !== part.stage ||
+                    parts[index - 1]?.earlierPrompt !== part.earlierPrompt) && (
                     <>
                       <h4 className="font-semibold">
                         {part.stage === "checkpoint"
@@ -146,10 +149,21 @@ export async function ClassAnswers({
                             ? "Earlier step"
                             : "New problem"}
                       </h4>
-                      {part.stage === "step" && (
+                      {part.stage === "step" && !part.earlierPrompt && (
                         <p>{specific ? review.specific.prompt : review.step.prompt}</p>
                       )}
-                      {part.stage === "retry" && <p>{review.retry.prompt}</p>}
+                      {part.stage === "retry" && !part.earlierPrompt && (
+                        <p>{review.retry.prompt}</p>
+                      )}
+                      {part.earlierPrompt && (
+                        <>
+                          <p>{part.earlierPrompt}</p>
+                          <p>
+                            The earlier question checked only the numerical value. Check the answer
+                            format separately.
+                          </p>
+                        </>
+                      )}
                     </>
                   )}
                   <p>

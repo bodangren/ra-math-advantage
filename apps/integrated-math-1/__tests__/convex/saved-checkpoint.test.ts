@@ -427,9 +427,12 @@ it.each([
     data.artifact!.step1 = oldPrompt;
     data.answers.step1 = data.parts[1].rawAnswer = fraction;
     row.submissionData = data;
-    expect((await old.read())?.practice).toEqual(saved);
+    expect((await old.read())?.practice).toEqual({
+      ...saved,
+      feedback: expect.stringContaining("checked only the numerical value"),
+    });
     expect((await old.list())?.submissions[0]).toMatchObject({
-      parts: [{}, { answer: fraction, correct: true }],
+      parts: [{}, { answer: fraction, correct: true, earlierPrompt: oldPrompt }],
     });
     data.artifact!.step1 = step.prompt;
     expect((await old.list())?.submissions).toEqual([]);
@@ -482,8 +485,21 @@ it("preserves the two original area prompts and grades without accepting changed
   result.artifact!.checkpoint0 = oldCheckpoint;
   result.answers.checkpoint0 = result.parts[0].rawAnswer = "8.90";
   latest.submissionData = result;
-  expect((await t.read())?.practice).toEqual({ ...solved, original: "8.90" });
-  expect((await t.list())?.submissions).toHaveLength(2);
+  expect((await t.read())?.practice).toEqual({
+    ...solved,
+    original: "8.90",
+    feedback: expect.stringContaining("checked only the numerical value"),
+  });
+  expect((await t.list())?.submissions).toMatchObject([
+    { parts: [{ earlierPrompt: oldCheckpoint, answer: "8.90", correct: true }] },
+    {
+      parts: [
+        { earlierPrompt: oldCheckpoint },
+        { answer: "2" },
+        { earlierPrompt: oldRetry, answer: "16.0", correct: true },
+      ],
+    },
+  ]);
   result.artifact!.checkpoint0 = oldCheckpoint + "Changed.";
   expect((await t.list())?.submissions).toHaveLength(1);
   prior.answers.retry2 = prior.parts[2].rawAnswer = "15";

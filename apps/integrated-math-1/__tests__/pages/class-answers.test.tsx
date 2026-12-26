@@ -419,3 +419,61 @@ it("keeps the dated paper review on its own checkpoint without copying classroom
     "IM1\t1970-01-01T00:00:01.000Z\tmodule-3-lesson-3\t1\tgeneral\tassisted\tsolution\tpaper.v1\t1970-01-01T00:00:03.000Z\tindependent",
   );
 });
+
+it("shows the original question and limits older marks to numerical value", async () => {
+  const slug = "module-11-lesson-8";
+  const item = items[slug];
+  const prior = (prompt: string) => prompt.replace(" Enter a whole number or a decimal.", "");
+  const first = prior(item.checkpoint.prompt);
+  const second = prior(item.review.retry.prompt);
+  query.mockResolvedValueOnce({
+    ...saved,
+    title: item.title,
+    slug,
+    submissions: [
+      {
+        ...saved.submissions[1],
+        parts: [
+          { stage: "checkpoint", answer: "8.946", correct: false, earlierPrompt: first },
+          { stage: "step", answer: "2", correct: true },
+          { stage: "retry", answer: "16.0", correct: true, earlierPrompt: second },
+        ],
+      },
+    ],
+  });
+  render(await ClassAnswers(args));
+  const article = within(screen.getByRole("article"));
+  expect(article.getByText(first)).toBeVisible();
+  expect(article.getByText(second)).toBeVisible();
+  expect(article.queryByText(item.review.retry.prompt)).toBeNull();
+  expect(article.getAllByText(/checked only the numerical value/)).toHaveLength(2);
+  expect(article.getByText("16.0")).toBeVisible();
+  selectAttempt(0);
+  expect(screen.getByRole("option", { name: /value only/i })).toBeVisible();
+});
+
+it("shows the change of question format between a hint and the next answer", async () => {
+  const slug = "module-8-lesson-4";
+  const item = items[slug];
+  const before = "What decimal factor represents an increase of 8% in one period?";
+  query.mockResolvedValueOnce({
+    ...saved,
+    title: item.title,
+    slug,
+    submissions: [
+      {
+        ...saved.submissions[1],
+        parts: [
+          { stage: "checkpoint", answer: "1", correct: false },
+          { stage: "step", answer: ".08", correct: false, earlierPrompt: before },
+          { stage: "step", answer: "1.08", correct: true, usedHint: true },
+        ],
+      },
+    ],
+  });
+  render(await ClassAnswers(args));
+  const article = within(screen.getByRole("article"));
+  expect(article.getByText(before)).toBeVisible();
+  expect(article.getByText(item.review.step.prompt)).toBeVisible();
+  expect(article.getByText("Correct after a hint.")).toBeVisible();
+});

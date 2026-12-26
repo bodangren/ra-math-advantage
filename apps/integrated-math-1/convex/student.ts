@@ -243,6 +243,7 @@ const resultPart = v.object({
   usedHint: v.boolean(),
   worked: v.boolean(),
   specific: v.optional(v.literal(true)),
+  earlierPrompt: v.optional(v.string()),
   answeredAt: v.optional(v.string()),
 });
 type State = Infer<typeof stateValidator>;
@@ -450,6 +451,10 @@ export function verifiedAttempt(item: Item, row: Doc<"activity_submissions">) {
       part.revealStepsSeen !== Number(result.worked)
     )
       return null;
+    if (originalFormat && typeof prompt === "string") {
+      result.earlierPrompt = prompt;
+      state.feedback = "The earlier question checked only the numerical value. " + state.feedback;
+    }
     // A missing or invalid time does not change a verified answer.
     if (result.stage !== "checkpoint" && part.answeredAt) {
       const time = Date.parse(part.answeredAt);
