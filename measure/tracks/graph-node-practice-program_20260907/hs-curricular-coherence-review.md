@@ -143,6 +143,38 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Check the input before assigning more practice on 27 December
+
+**Integrated Math 1 (IM1).** In Lesson 6.1, the greatest integer that satisfies −5x ≥ −35 is 7. The checkpoint accepts 0.7/0.1. It rejects 7.0000000001. A response of 6 or 0.6/0.1 suggests that the student excluded the endpoint. Check the filled dot on a number line. Use the general question for a different incorrect value. The app keeps earlier accepted grades and a specific question that the student already answered.
+
+For the draft Lesson 1.1 translation activity, accept 17 × (25 − 7) and (25 − 7) × 17. Reversing the subtraction changes the result. A numerical answer alone does not show how the student translated the words. The check accepts either factor order on all 96 independent questions. It also accepts either order in the grouped sum before division. Existing approval rules still apply. The check did not publish the activity.
+
+**Integrated Math 3 (IM3).** In [Student progress](../../../outputs/hs-curriculum-review.html), open **Review IM3 work**. A correction alone leaves a standard at U for unknown. Even a perfect correction needs a new independent question. A first attempt on a component can show a gap. It cannot establish mastery of the full standard. In the local check, an earlier M and a later correction produced M → U. The MAP Growth comparison excluded the unknown decision. It did not count the correction as a decline.
+
+For Lesson 8.5, check the following inputs. Keep all the original answers.
+
+- In [Example 2](../../../outputs/hs-curriculum-review.html#im3-step-8.5-2.independent-5-z), check the critical value for 99% confidence. Using 1.96 instead of 2.576 can explain a margin of 0.11 and endpoints of 5.39 and 5.61. Check the margin after the student corrects the critical value. Then check the two endpoints.
+- In [Example 3](../../../outputs/hs-curriculum-review.html#im3-step-8.5-3.independent-8-phat), check the sample proportion and its complement. Ask how the student obtained each count. Use the exact counts of 46 and 169. Check the margin before the interval. Keep the formula assumption separate.
+
+New IM3 practice questions accept full-width digits in decimals, fractions and axis equations. The student screen sends the equivalent keyboard characters. The server checks the answer. The app keeps earlier receipts unchanged. In Lessons 1.6, 8.3 and 9.2, the student entered an incorrect answer and three correct answers on new questions. The teacher and student saw the same practice count after each reload. The original score stayed unchanged.
+
+**AP Precalculus.** A correct part keeps its point. If a required input is wrong, check that step again on another question. The student needs three correct responses after a missed step. This is practice progress. It gives no mastery credit.
+
+| Skill in the [teacher report](../../../outputs/hs-curriculum-review.html) | Check this input before the dependent answer |
+| --- | --- |
+| [852](../../../outputs/hs-curriculum-review.html#skills-852) | Isolate the sine value before finding the principal angle or either root. Check endpoint inclusion separately. |
+| [855](../../../outputs/hs-curriculum-review.html#skills-855) | Find both zeros before naming the positive and negative intervals. |
+| [869](../../../outputs/hs-curriculum-review.html#skills-869) | Check both coefficients of f(−x) before identifying parity and symmetry. |
+| [871](../../../outputs/hs-curriculum-review.html#skills-871) | Find each zero. Check its multiplicity before describing the graph there. |
+| [880](../../../outputs/hs-curriculum-review.html#skills-880) | Check the sign chart before choosing the solution set. |
+| [896](../../../outputs/hs-curriculum-review.html#skills-896) | Check the unit factor before computing the factors for half a step and two steps. |
+| [905](../../../outputs/hs-curriculum-review.html#skills-905) | Check the original domain and the product of the arguments before accepting a logarithmic solution. |
+| [934](../../../outputs/hs-curriculum-review.html#skills-934) | Identify the opposite side. Check its squared length before finding the cosine. Use the cosine to find the angle. |
+| [965](../../../outputs/hs-curriculum-review.html#skills-965) | Find the length before dividing each component by it. |
+| [966](../../../outputs/hs-curriculum-review.html#skills-966) | Check the dot product before the angle. Check the components of the sum separately. |
+
+**Local verification.** In Chrome, a test student submitted six attempts each for skills 880 and 905. The teacher checked each current count. On attempt four, the student earned 4 of 5. The solution count stayed at 2 of 3. New work raised it to 3 of 3. Missing the solution again reset it to zero. The teacher retained all 12 scores. The IM1 teacher verified four saved attempts and their exports. The IM3 checks used test inputs for 201 exercises and 63 standard decisions. These checks used no school results.
+
 ### Decide when to check earlier work on 27 December
 
 **Offer direct entry first.** A missing score does not show an error. If the student misses the target, identify the first incorrect operation. In [Prerequisites](../../../outputs/hs-curriculum-review.html#prerequisites-740-638), select only that operation. Use **Open independent work** if the earlier lesson covered only part of the skill. Check the method before you assign more practice.
