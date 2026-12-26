@@ -5,47 +5,6 @@ import type { PhaseSection } from "@/components/lesson/PhaseRenderer";
 import { lessonChecks } from "@/lib/lesson-checks";
 
 // Mock heavy sub-components
-vi.mock("@/components/textbook/LessonPageLayout", () => ({
-  LessonPageLayout: ({
-    children,
-    lessonTitle,
-    phases,
-  }: {
-    children: React.ReactNode;
-    lessonTitle: string;
-    phases: unknown[];
-  }) => (
-    <div data-testid="lesson-page-layout" data-phase-count={phases.length}>
-      <h1>{lessonTitle}</h1>
-      {children}
-    </div>
-  ),
-}));
-
-vi.mock("@/components/lesson/LessonStepper", () => ({
-  LessonStepper: ({
-    phases,
-    currentPhase,
-    onPhaseClick,
-  }: {
-    phases: { phaseNumber: number; title: string }[];
-    currentPhase: number;
-    onPhaseClick?: (n: number, id: string) => void;
-  }) => (
-    <nav data-testid="lesson-stepper" data-current={currentPhase}>
-      {phases.map((p) => (
-        <button
-          key={p.phaseNumber}
-          onClick={() => onPhaseClick?.(p.phaseNumber, `p${p.phaseNumber}`)}
-          data-testid={`stepper-phase-${p.phaseNumber}`}
-        >
-          {p.title}
-        </button>
-      ))}
-    </nav>
-  ),
-}));
-
 vi.mock("@/components/lesson/PhaseRenderer", () => ({
   PhaseRenderer: ({ phaseType, sections }: { phaseType: string; sections: unknown[] }) => (
     <div
@@ -105,7 +64,7 @@ describe("LessonRenderer", () => {
   describe("layout", () => {
     it("renders LessonPageLayout", () => {
       render(<LessonRenderer {...defaultProps} />);
-      expect(screen.getByTestId("lesson-page-layout")).toBeInTheDocument();
+      expect(screen.getByTestId("lesson-renderer")).toBeInTheDocument();
     });
 
     it("passes lessonTitle to layout", () => {
@@ -113,9 +72,9 @@ describe("LessonRenderer", () => {
       expect(screen.getByText("Introduction to Linear Functions")).toBeInTheDocument();
     });
 
-    it("renders LessonStepper", () => {
+    it("renders a single lesson outline", () => {
       render(<LessonRenderer {...defaultProps} />);
-      expect(screen.getByTestId("lesson-stepper")).toBeInTheDocument();
+      expect(screen.getByRole("navigation")).toHaveAccessibleName("Lesson outline");
     });
 
     it("renders PhaseRenderer for the current phase", () => {
@@ -132,10 +91,10 @@ describe("LessonRenderer", () => {
   describe("phase navigation", () => {
     it("starts on the first current phase", () => {
       render(<LessonRenderer {...defaultProps} />);
-      expect(screen.getByTestId("lesson-stepper")).toHaveAttribute("data-current", "1");
+      expect(screen.getByTestId("phase-complete-btn")).toHaveAttribute("data-phase", "1");
     });
 
-    it("navigates to a different phase when stepper button is clicked", () => {
+    it("navigates to a different phase when outline button is clicked", () => {
       const props: LessonRendererProps = {
         ...defaultProps,
         phases: [
@@ -161,10 +120,10 @@ describe("LessonRenderer", () => {
       };
       render(<LessonRenderer {...props} />);
 
-      // Click phase 1 stepper button to navigate back
-      fireEvent.click(screen.getByTestId("stepper-phase-1"));
+      // Click phase 1 outline button to navigate back
+      fireEvent.click(screen.getByRole("button", { name: /^Phase 1:/ }));
 
-      expect(screen.getByTestId("lesson-stepper")).toHaveAttribute("data-current", "1");
+      expect(screen.getByTestId("phase-complete-btn")).toHaveAttribute("data-phase", "1");
     });
 
     it("updates PhaseRenderer when phase changes", () => {
@@ -193,7 +152,7 @@ describe("LessonRenderer", () => {
       };
       render(<LessonRenderer {...props} />);
 
-      fireEvent.click(screen.getByTestId("stepper-phase-1"));
+      fireEvent.click(screen.getByRole("button", { name: /^Phase 1:/ }));
 
       expect(screen.getByTestId("phase-renderer")).toHaveAttribute("data-phase-type", "explore");
     });
@@ -237,17 +196,17 @@ describe("LessonRenderer", () => {
       render(<LessonRenderer {...multiPhaseProps} checks={lessonChecks["1.5"]} />);
       const region = screen.getByRole("region", { name: "Optional practice" });
       fireEvent.keyDown(region.querySelector("summary")!, { key: "ArrowLeft" });
-      expect(screen.getByTestId("lesson-stepper")).toHaveAttribute("data-current", "2");
+      expect(screen.getByTestId("phase-complete-btn")).toHaveAttribute("data-phase", "2");
     });
 
     it("does not enter a locked phase on ArrowRight", () => {
       render(<LessonRenderer {...multiPhaseProps} />);
       // Starts on phase 2 (current)
-      expect(screen.getByTestId("lesson-stepper")).toHaveAttribute("data-current", "2");
+      expect(screen.getByTestId("phase-complete-btn")).toHaveAttribute("data-phase", "2");
 
       fireEvent.keyDown(document.body, { key: "ArrowRight" });
 
-      expect(screen.getByTestId("lesson-stepper")).toHaveAttribute("data-current", "2");
+      expect(screen.getByTestId("phase-complete-btn")).toHaveAttribute("data-phase", "2");
     });
 
     it("keeps arrow keys inside the activity without changing phases", () => {
@@ -256,12 +215,12 @@ describe("LessonRenderer", () => {
       activity.focus();
       fireEvent.keyDown(activity, { key: "ArrowLeft" });
       expect(activity).toHaveFocus();
-      expect(screen.getByTestId("lesson-stepper")).toHaveAttribute("data-current", "2");
-      fireEvent.click(screen.getByTestId("stepper-phase-1"));
+      expect(screen.getByTestId("phase-complete-btn")).toHaveAttribute("data-phase", "2");
+      fireEvent.click(screen.getByRole("button", { name: /^Phase 1:/ }));
       activity.focus();
       fireEvent.keyDown(activity, { key: "ArrowRight" });
       expect(activity).toHaveFocus();
-      expect(screen.getByTestId("lesson-stepper")).toHaveAttribute("data-current", "1");
+      expect(screen.getByTestId("phase-complete-btn")).toHaveAttribute("data-phase", "1");
     });
 
     it("does not go before the first phase on ArrowLeft", () => {
@@ -269,7 +228,7 @@ describe("LessonRenderer", () => {
       // Starts on phase 1
       fireEvent.keyDown(document.body, { key: "ArrowLeft" });
 
-      expect(screen.getByTestId("lesson-stepper")).toHaveAttribute("data-current", "1");
+      expect(screen.getByTestId("phase-complete-btn")).toHaveAttribute("data-phase", "1");
     });
 
     it("does not go past the last phase on ArrowRight", () => {
@@ -300,18 +259,26 @@ describe("LessonRenderer", () => {
       // Starts on phase 2 (last)
       fireEvent.keyDown(document.body, { key: "ArrowRight" });
 
-      expect(screen.getByTestId("lesson-stepper")).toHaveAttribute("data-current", "2");
+      expect(screen.getByTestId("phase-complete-btn")).toHaveAttribute("data-phase", "2");
     });
 
     it("ignores other keys", () => {
       render(<LessonRenderer {...multiPhaseProps} />);
       fireEvent.keyDown(document.body, { key: "Enter" });
 
-      expect(screen.getByTestId("lesson-stepper")).toHaveAttribute("data-current", "2");
+      expect(screen.getByTestId("phase-complete-btn")).toHaveAttribute("data-phase", "2");
     });
   });
 
   describe("teacher mode", () => {
+    it("keeps the teacher outline available without student actions", () => {
+      render(<LessonRenderer {...defaultProps} mode="teaching" showTeacherPreviewBadge />);
+      expect(screen.getByText("Teacher Preview")).toBeVisible();
+      expect(screen.queryByRole("link", { name: "Dashboard" })).not.toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Phase 2: Learn" })).toBeEnabled();
+      expect(screen.queryByRole("navigation", { name: "Review phases" })).not.toBeInTheDocument();
+    });
+
     it("does not render PhaseCompleteButton in teaching mode", () => {
       render(<LessonRenderer {...defaultProps} mode="teaching" />);
       expect(screen.queryByTestId("phase-complete-btn")).not.toBeInTheDocument();

@@ -1,12 +1,8 @@
-import type { ReactNode } from "react";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { LessonRenderer, type LessonPhase } from "@/components/lesson/LessonRenderer";
 import { completePhaseRequest, skipPhaseRequest } from "@/lib/phase-completion/client";
 
-vi.mock("@/components/textbook/LessonPageLayout", () => ({
-  LessonPageLayout: ({ children }: { children: ReactNode }) => <main>{children}</main>,
-}));
 vi.mock("@/components/student/LessonChatbot", () => ({ LessonChatbot: () => null }));
 vi.mock("@/lib/phase-completion/client", () => ({
   completePhaseRequest: vi.fn(),
@@ -76,9 +72,7 @@ describe("Explore phase progress", () => {
 
     await screen.findByRole("heading", { name: "Parameter Controls" });
     expect(screen.queryByRole("button", { name: /submit/i })).not.toBeInTheDocument();
-    for (const button of screen.getAllByRole("button", { name: /vocabulary/i })) {
-      expect(button).toBeDisabled();
-    }
+    expect(screen.getByRole("button", { name: /vocabulary/i })).toBeDisabled();
 
     const complete = screen.getByRole("button", { name: "Mark Complete" });
     expect(complete).toBeEnabled();

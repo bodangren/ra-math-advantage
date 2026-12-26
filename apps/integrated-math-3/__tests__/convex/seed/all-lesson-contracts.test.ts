@@ -136,6 +136,32 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
   }
   const phases = rows.filter((row) => row.table === "phase_versions");
   expect(hasUniquePhaseNumbersByLessonVersion(phases), file).toBe(true);
+  const lessonRow = rows.find((r) => r.table === "lessons")!;
+  const latest = rows
+    .filter((r) => r.table === "lesson_versions" && r.data.status === "published")
+    .sort((a, b) => b.data.version - a.data.version)[0];
+  const outline = phases
+    .filter((phase) => phase.data.lessonVersionId === latest.id)
+    .sort((a, b) => a.data.phaseNumber - b.data.phaseNumber);
+  const result = await (
+    getLessonProgress as unknown as {
+      _handler: (
+        ctx: unknown,
+        args: object,
+      ) => Promise<{
+        phases: { phaseId: string; title?: string; exampleNumber?: number }[];
+      }>;
+    }
+  )._handler({ db }, { userId: "student", lessonIdentifier: lessonRow.id });
+  expect(outline.length).toBeGreaterThan(0);
+  expect(
+    result.phases.map(({ phaseId, title, exampleNumber }) => [phaseId, title, exampleNumber]),
+  ).toEqual(
+    outline.map(({ id, data }) => {
+      const match = /^(?:Worked|Guided|Independent) Example (\d+)$/.exec(data.title);
+      return [id, data.title, match ? Number(match[1]) : undefined];
+    }),
+  );
   if (file === "seed_lesson_1_7.ts") {
     const published = rows.find((row) => row.table === "lesson_versions" && row.data.version === 2);
     expect(published?.data.status).toBe("published");

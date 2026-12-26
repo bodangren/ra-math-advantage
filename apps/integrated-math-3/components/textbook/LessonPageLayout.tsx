@@ -2,18 +2,25 @@
 
 import Link from "next/link";
 import { studentDashboardPath } from "@/lib/student/navigation";
-import { useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { Menu, X, CheckCircle2, Circle, SkipForward } from "lucide-react";
 import type { PhaseType } from "@math-platform/activity-runtime/phase-types";
 
 export interface PhaseNavItem {
   phaseNumber?: number;
+  exampleNumber?: number;
   disabled?: boolean;
   phaseType: PhaseType;
   label: string;
   completed: boolean;
   skipped?: boolean;
   isCurrent: boolean;
+}
+
+function phaseName(phase: PhaseNavItem) {
+  return phase.exampleNumber === undefined
+    ? phase.label
+    : `Example ${phase.exampleNumber}, ${phase.label}`;
 }
 
 export interface LessonPageLayoutProps {
@@ -44,6 +51,17 @@ export function LessonPageLayout({
   onPhaseSelect,
 }: LessonPageLayoutProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const outline = useRef<HTMLElement>(null);
+  const content = useRef<HTMLElement>(null);
+  const currentIndex = phases.findIndex((phase) => phase.isCurrent);
+  const currentPhase = phases[currentIndex];
+
+  useEffect(() => {
+    // Keep long outlines on the current example without scrolling the lesson itself.
+    const list = outline.current;
+    const current = list?.querySelector<HTMLElement>('[aria-current="step"]');
+    if (list && current) list.scrollTop = current.offsetTop - list.clientHeight / 2;
+  }, [currentIndex, sidebarOpen]);
 
   const completedCount = phases.filter((p) => p.completed || p.skipped).length;
   const progressPct = phases.length > 0 ? Math.round((completedCount / phases.length) * 100) : 0;
@@ -108,79 +126,92 @@ export function LessonPageLayout({
           <button
             type="button"
             aria-label="Toggle phases navigation"
+            aria-controls="lesson-outline"
+            aria-expanded={sidebarOpen}
             onClick={() => setSidebarOpen((o) => !o)}
-            className="flex-shrink-0 p-2 rounded-md hover:bg-secondary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 lg:hidden"
+            className="flex min-h-11 min-w-11 flex-shrink-0 items-center justify-center gap-1 p-2 text-sm rounded-md hover:bg-secondary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 lg:hidden"
           >
             {sidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            Phases
           </button>
         </div>
       </header>
 
       {/* Body */}
-      <div className="mx-auto w-full max-w-7xl flex flex-1 gap-0 lg:gap-6 px-4 py-6">
+      <div className="mx-auto w-full max-w-7xl flex-1 lg:flex lg:gap-6 px-4 py-6">
         {/* Sidebar */}
         <nav
+          ref={outline}
+          id="lesson-outline"
           aria-label="Lesson outline"
           data-sidebar
           data-sidebar-open={sidebarOpen}
           className={[
-            "flex-shrink-0 w-56 space-y-1",
-            // Mobile: absolute overlay toggled by sidebarOpen
-            sidebarOpen
-              ? "fixed inset-y-0 left-0 z-40 bg-card border-r p-4 pt-20 w-64"
-              : "hidden lg:block",
+            "relative mb-4 max-h-[50dvh] space-y-1 overflow-y-auto p-1 lg:sticky lg:top-4 lg:max-h-[calc(100dvh-2rem)] lg:w-56 lg:flex-shrink-0 lg:self-start",
+            sidebarOpen ? "block" : "hidden lg:block",
           ].join(" ")}
         >
           {phases.map((phase, idx) => (
-            <button
-              key={`${phase.phaseType}-${idx}`}
-              type="button"
-              disabled={phase.disabled}
-              onClick={() => {
-                onPhaseSelect?.(phase.phaseNumber ?? idx + 1);
-                setSidebarOpen(false);
-              }}
-              data-current={phase.isCurrent ? "true" : undefined}
-              data-completed={phase.completed ? "true" : undefined}
-              aria-current={phase.isCurrent ? "step" : undefined}
-              aria-label={`Phase ${idx + 1}: ${phase.label}${phase.isCurrent ? " (current)" : ""}${phase.completed ? " (completed)" : phase.skipped ? " (skipped)" : ""}`}
-              className={[
-                "flex items-center gap-2 rounded-md px-3 py-2 text-sm transition-colors w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50",
-                phase.isCurrent
-                  ? "bg-primary/10 text-foreground font-medium"
-                  : phase.completed
-                    ? "text-muted-foreground"
-                    : "text-foreground/70",
-              ].join(" ")}
-            >
-              {phase.completed ? (
-                <CheckCircle2 className="w-4 h-4 flex-shrink-0 text-primary" aria-hidden />
-              ) : phase.skipped ? (
-                <SkipForward className="w-4 h-4 flex-shrink-0" aria-hidden />
-              ) : (
-                <Circle className="w-4 h-4 flex-shrink-0" aria-hidden />
-              )}
-              <span>{phase.label}</span>
-            </button>
+            <Fragment key={phase.phaseNumber ?? idx + 1}>
+              {phase.exampleNumber !== undefined &&
+                phases[idx - 1]?.exampleNumber !== phase.exampleNumber && (
+                  <h2 className="px-3 pt-3 text-sm font-semibold">Example {phase.exampleNumber}</h2>
+                )}
+              <button
+                type="button"
+                disabled={phase.disabled}
+                onClick={() => {
+                  onPhaseSelect?.(phase.phaseNumber ?? idx + 1);
+                  setSidebarOpen(false);
+                  content.current?.focus({ preventScroll: true });
+                  // Wait for the phone outline to close before scrolling to the task.
+                  requestAnimationFrame(() =>
+                    content.current?.scrollIntoView?.({ block: "start" }),
+                  );
+                }}
+                data-current={phase.isCurrent ? "true" : undefined}
+                data-completed={phase.completed ? "true" : undefined}
+                aria-current={phase.isCurrent ? "step" : undefined}
+                aria-label={`Phase ${idx + 1}: ${phaseName(phase)}${phase.isCurrent ? " (current)" : ""}${phase.completed ? " (completed)" : phase.skipped ? " (skipped)" : ""}`}
+                className={[
+                  "flex min-h-11 min-w-11 items-center gap-2 rounded-md px-3 py-2 text-sm transition-colors w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50",
+                  phase.isCurrent
+                    ? "bg-primary/10 text-foreground font-medium"
+                    : phase.completed
+                      ? "text-muted-foreground"
+                      : "text-foreground/70",
+                ].join(" ")}
+              >
+                {phase.completed ? (
+                  <CheckCircle2 className="w-4 h-4 flex-shrink-0 text-primary" aria-hidden />
+                ) : phase.skipped ? (
+                  <SkipForward className="w-4 h-4 flex-shrink-0" aria-hidden />
+                ) : (
+                  <Circle className="w-4 h-4 flex-shrink-0" aria-hidden />
+                )}
+                <span className="min-w-0 break-words">{phase.label}</span>
+              </button>
+            </Fragment>
           ))}
         </nav>
 
-        {/* Mobile overlay backdrop */}
-        {sidebarOpen && (
-          <div
-            aria-hidden
-            className="fixed inset-0 z-30 bg-black/40 lg:hidden"
-            onClick={() => setSidebarOpen(false)}
-          />
-        )}
-
         {/* Main content */}
         <section
+          ref={content}
           id="main"
           aria-label="Lesson content"
           className="flex-1 min-w-0 max-w-3xl"
           tabIndex={-1}
         >
+          {currentPhase && (
+            <p className="mb-3 text-sm font-medium" aria-live="polite">
+              <span>
+                Phase {currentIndex + 1} of {phases.length}
+              </span>
+              {" · "}
+              {phaseName(currentPhase)}
+            </p>
+          )}
           {children}
         </section>
       </div>

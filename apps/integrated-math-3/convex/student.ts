@@ -386,9 +386,14 @@ export const getLessonProgress = internalQuery({
           .collect(),
       ),
     );
-    const sectionsByPhaseId = new Map<
+    const exampleKey = `lesson${lesson.unitNumber}${lesson.orderIndex}Example`;
+    const contentByPhaseId = new Map<
       string,
-      { id: string; sequenceOrder: number; sectionType: string; content: unknown }[]
+      {
+        title?: string;
+        exampleNumber?: number;
+        sections: { id: string; sequenceOrder: number; sectionType: string; content: unknown }[];
+      }
     >();
     for (let i = 0; i < phaseIds.length; i++) {
       const phaseId = phaseIds[i];
@@ -528,7 +533,14 @@ export const getLessonProgress = internalQuery({
           };
         }),
       );
-      sectionsByPhaseId.set(phaseId, sections);
+      const example: unknown = phase.metadata?.[exampleKey];
+      contentByPhaseId.set(phaseId, {
+        title: phase.title,
+        ...(typeof example === "number" && Number.isSafeInteger(example) && example > 0
+          ? { exampleNumber: example }
+          : {}),
+        sections,
+      });
     }
 
     return {
@@ -537,7 +549,7 @@ export const getLessonProgress = internalQuery({
       lessonNumber: lesson.orderIndex,
       phases: progressRows.map((p) => ({
         ...p,
-        sections: sectionsByPhaseId.get(p.phaseId) ?? [],
+        ...(contentByPhaseId.get(p.phaseId) ?? { sections: [] }),
         ...(p.phaseId === activeProgress?.phaseId && savedActivity ? { savedActivity } : {}),
       })),
     };

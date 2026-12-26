@@ -10,8 +10,6 @@ const SEL_PHASE2_LESSON = {
   lessonRenderer: "lesson-renderer",
   lessonHeader: "lesson-header",
   lessonTitle: "lesson-title",
-  phaseStepper: "phase-stepper",
-  phaseStepperDot: "phase-stepper-dot",
   phaseCompleteButton: "phase-complete-button",
   phaseCompleteStatus: "phase-complete-status",
   lessonCompleteScreen: "lesson-complete-screen",
@@ -64,13 +62,11 @@ test.describe("Lesson progress", () => {
     const phases = page.getByRole("navigation", { name: "Lesson outline" }).getByRole("button");
     const first = phases.nth(0);
     const second = phases.nth(1);
-    const dots = page.getByTestId(SEL_PHASE2_LESSON.phaseStepperDot).filter({ visible: true });
     const progress = page.getByRole("progressbar", { name: "Lesson progress" });
     const completeButton = page.getByTestId(SEL_PHASE2_LESSON.phaseCompleteButton);
     const status = page.getByTestId(SEL_PHASE2_LESSON.phaseCompleteStatus);
     await expect(first).toHaveAttribute("aria-current", "step");
     await expect(second).toBeDisabled();
-    await expect(dots.nth(1)).toBeDisabled();
     await expect(progress).toHaveAttribute("aria-valuenow", "0");
     await expect(completeButton).toBeEnabled();
 
@@ -90,7 +86,10 @@ test.describe("Lesson progress", () => {
     await first.click();
     await expect(status).toHaveAttribute("data-status", "completed");
     await expect(completeButton).toBeDisabled();
-    await dots.nth(1).click();
+    await page
+      .getByRole("navigation", { name: "Review phases" })
+      .getByRole("button", { name: "Next" })
+      .click();
     await expect(second).toHaveAttribute("aria-current", "step");
     await expect(status).toHaveAttribute("data-status", "not_started");
 

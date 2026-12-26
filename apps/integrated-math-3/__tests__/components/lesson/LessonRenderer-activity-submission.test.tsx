@@ -37,47 +37,6 @@ const mockSubmitActivity = mocks.submitActivity;
 const mockSubmitIm3PilotActivity = mocks.submitIm3PilotActivity;
 
 // Mock heavy sub-components
-vi.mock("@/components/textbook/LessonPageLayout", () => ({
-  LessonPageLayout: ({
-    children,
-    lessonTitle,
-    phases,
-  }: {
-    children: React.ReactNode;
-    lessonTitle: string;
-    phases: unknown[];
-  }) => (
-    <div data-testid="lesson-page-layout" data-phase-count={phases.length}>
-      <h1>{lessonTitle}</h1>
-      {children}
-    </div>
-  ),
-}));
-
-vi.mock("@/components/lesson/LessonStepper", () => ({
-  LessonStepper: ({
-    phases,
-    currentPhase,
-    onPhaseClick,
-  }: {
-    phases: { phaseNumber: number; title: string }[];
-    currentPhase: number;
-    onPhaseClick?: (n: number, id: string) => void;
-  }) => (
-    <nav data-testid="lesson-stepper" data-current={currentPhase}>
-      {phases.map((p) => (
-        <button
-          key={p.phaseNumber}
-          onClick={() => onPhaseClick?.(p.phaseNumber, `p${p.phaseNumber}`)}
-          data-testid={`stepper-phase-${p.phaseNumber}`}
-        >
-          {p.title}
-        </button>
-      ))}
-    </nav>
-  ),
-}));
-
 vi.mock("@/components/lesson/PhaseRenderer", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/components/lesson/PhaseRenderer")>()),
   PhaseRenderer: ({
@@ -1585,7 +1544,7 @@ describe("LessonRenderer - Activity Submission Flow", () => {
       expect(phaseOneButton).toBeDisabled();
       expect(phaseOneButton).toHaveAttribute("data-phase", "1");
 
-      fireEvent.click(screen.getByTestId("stepper-phase-8"));
+      fireEvent.click(screen.getByRole("button", { name: /Example 4/ }));
 
       const phaseEightButton = screen.getByTestId("phase-complete-btn");
       expect(phaseEightButton).toHaveTextContent("Mark Complete");
@@ -1708,7 +1667,7 @@ describe("LessonRenderer - Activity Submission Flow", () => {
         expect(screen.getByTestId("phase-complete-btn")).not.toBeDisabled();
       });
 
-      fireEvent.click(screen.getByTestId("stepper-phase-2"));
+      fireEvent.click(screen.getByRole("button", { name: /^Phase 2: Learn/ }));
 
       await waitFor(() => {
         expect(screen.getByTestId("phase-complete-btn")).toBeDisabled();
@@ -1843,7 +1802,7 @@ describe("LessonRenderer - Activity Submission Flow", () => {
           ]}
         />,
       );
-      expect(screen.getByTestId("lesson-stepper")).toHaveAttribute("data-current", "5");
+      expect(screen.getByTestId("phase-complete-btn")).toHaveAttribute("data-phase", "5");
     });
 
     it("auto-advances to next phase after phase completion", async () => {
@@ -1883,12 +1842,11 @@ describe("LessonRenderer - Activity Submission Flow", () => {
       fireEvent.click(screen.getByTestId("phase-complete-btn"));
 
       await waitFor(() => {
-        const stepper = screen.getByTestId("lesson-stepper");
-        expect(stepper).toHaveAttribute("data-current", "2");
+        expect(screen.getByRole("button", { current: "step" })).toHaveAccessibleName(/^Phase 2:/);
       });
     });
 
-    it("phase completion updates stepper phase status", async () => {
+    it("phase completion updates the outline", async () => {
       const threePhaseProps: LessonRendererProps = {
         ...defaultProps,
         phases: [
@@ -1924,7 +1882,7 @@ describe("LessonRenderer - Activity Submission Flow", () => {
 
       render(<LessonRenderer {...threePhaseProps} />);
 
-      expect(screen.getByTestId("lesson-stepper")).toHaveAttribute("data-current", "2");
+      expect(screen.getByTestId("phase-complete-btn")).toHaveAttribute("data-phase", "2");
 
       fireEvent.click(screen.getByTestId("activity-submit-act-2"));
 
@@ -1936,8 +1894,7 @@ describe("LessonRenderer - Activity Submission Flow", () => {
       fireEvent.click(screen.getByTestId("phase-complete-btn"));
 
       await waitFor(() => {
-        const stepper = screen.getByTestId("lesson-stepper");
-        expect(stepper).toHaveAttribute("data-current", "3");
+        expect(screen.getByRole("button", { current: "step" })).toHaveAccessibleName(/^Phase 3:/);
         const btn = screen.getByTestId("phase-complete-btn");
         expect(btn).not.toBeDisabled();
         expect(btn).toHaveTextContent(/mark complete/i);

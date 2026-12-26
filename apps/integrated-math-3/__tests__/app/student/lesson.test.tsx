@@ -54,6 +54,7 @@ vi.mock("@/lib/convex/server", () => ({
         phaseNumber: 2,
         phaseId: "phase2",
         phaseType: "learn",
+        title: "Learn: Graphing Power Functions",
         status: "locked",
         startedAt: null,
         completedAt: null,
@@ -64,6 +65,8 @@ vi.mock("@/lib/convex/server", () => ({
         phaseNumber: 3,
         phaseId: "phase3",
         phaseType: "worked_example",
+        title: "Worked Example 3",
+        exampleNumber: 3,
         status: "locked",
         startedAt: null,
         completedAt: null,
@@ -74,6 +77,7 @@ vi.mock("@/lib/convex/server", () => ({
         phaseNumber: 4,
         phaseId: "phase4",
         phaseType: "independent_practice",
+        title: "   ",
         status: "locked",
         startedAt: null,
         completedAt: null,
@@ -120,6 +124,19 @@ describe("StudentLessonPage", () => {
       expect(fetchInternalQuery).not.toHaveBeenCalled();
     },
   );
+
+  it("keeps published phase names and example numbers and falls back for missing names", async () => {
+    const { default: LessonPage } = await import("@/app/student/lesson/[lessonSlug]/page");
+    const page = await LessonPage({
+      params: Promise.resolve({ lessonSlug: "quadratic-functions" }),
+    });
+    expect(page.props.phases).toMatchObject([
+      { title: "Explore" },
+      { title: "Learn: Graphing Power Functions" },
+      { title: "Worked Example 3", exampleNumber: 3, status: "locked" },
+      { title: "Practice" },
+    ]);
+  });
 
   it("renders LessonRenderer", async () => {
     const { default: LessonPage } = await import("@/app/student/lesson/[lessonSlug]/page");

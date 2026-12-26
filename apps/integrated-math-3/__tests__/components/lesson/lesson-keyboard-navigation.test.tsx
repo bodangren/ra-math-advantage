@@ -72,6 +72,71 @@ const defaultProps: LessonRendererProps = {
 };
 
 describe("Lesson Page Keyboard Navigation", () => {
+  it("names each example once and keeps the lesson work before optional practice", async () => {
+    const user = userEvent.setup();
+    const phases: LessonRendererProps["phases"] = [
+      {
+        ...defaultProps.phases[0],
+        title: "Explore power functions",
+        status: "completed",
+        completed: true,
+      },
+      {
+        ...defaultProps.phases[1],
+        phaseType: "worked_example",
+        exampleNumber: 3,
+        title: "Worked Example 3",
+        status: "completed",
+        completed: true,
+      },
+      {
+        ...defaultProps.phases[2],
+        phaseType: "guided_practice",
+        exampleNumber: 3,
+        title: "Guided Example 3",
+        status: "current",
+      },
+      {
+        ...defaultProps.phases[2],
+        phaseId: "p4",
+        phaseNumber: 4,
+        phaseType: "independent_practice",
+        exampleNumber: 3,
+        title: "Independent Example 3",
+      },
+      {
+        ...defaultProps.phases[2],
+        phaseId: "p5",
+        phaseNumber: 5,
+        exampleNumber: 4,
+        title: "Worked Example 4",
+      },
+    ];
+    render(<LessonRenderer {...defaultProps} phases={phases} checks={lessonChecks["1.5"]} />);
+    const outline = within(screen.getByRole("navigation", { name: "Lesson outline" }));
+    expect(outline.getAllByRole("button")).toHaveLength(5);
+    expect(outline.getByText("Explore power functions")).toBeVisible();
+    expect(outline.getByRole("heading", { name: "Example 3" })).toBeVisible();
+    expect(outline.getByRole("heading", { name: "Example 4" })).toBeVisible();
+    expect(outline.getByRole("button", { current: "step" })).toHaveAccessibleName(
+      "Phase 3: Example 3, Try together (current)",
+    );
+    expect(outline.getByRole("button", { name: "Phase 4: Example 3, Try alone" })).toBeDisabled();
+    expect(screen.getByText("Phase 3 of 5")).toBeVisible();
+    const optional = screen.getByRole("region", { name: "Optional practice" });
+    expect(document.getElementById("lesson-work")?.compareDocumentPosition(optional)).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+    const toggle = screen.getByRole("button", { name: "Toggle phases navigation" });
+    await user.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await user.click(outline.getByRole("button", { name: "Phase 2: Example 3, See (completed)" }));
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(screen.getByRole("region", { name: "Lesson content" })).toHaveFocus();
+    expect(screen.getByText("Phase 2 of 5")).toBeVisible();
+    expect(screen.getByRole("region", { name: "Optional practice" })).toBe(optional);
+  });
+
   describe("Tab order through lesson shell", () => {
     it("reaches the skip link, dashboard and mobile sidebar toggle in order", async () => {
       const user = userEvent.setup();
@@ -89,7 +154,7 @@ describe("Lesson Page Keyboard Navigation", () => {
       expect(toggle).toHaveFocus();
     });
 
-    it("cycles through stepper buttons and reaches Mark Complete", async () => {
+    it("cycles through outline buttons and reaches Mark Complete", async () => {
       const user = userEvent.setup();
       render(<LessonRenderer {...defaultProps} />);
 
@@ -110,20 +175,6 @@ describe("Lesson Page Keyboard Navigation", () => {
       await user.tab();
       expect(document.activeElement).toHaveAttribute("aria-label", "Phase 2: Learn");
 
-      // Tab through desktop stepper buttons (disabled phase 3 is skipped)
-      await user.tab();
-      expect(document.activeElement).toHaveAttribute("aria-label", "Phase 1: Explore");
-
-      await user.tab();
-      expect(document.activeElement).toHaveAttribute("aria-label", "Phase 2: Learn");
-
-      // Tab through mobile stepper buttons (disabled phase 3 is skipped)
-      await user.tab();
-      expect(document.activeElement).toHaveAttribute("aria-label", "Phase 1: Explore");
-
-      await user.tab();
-      expect(document.activeElement).toHaveAttribute("aria-label", "Phase 2: Learn");
-
       // Mark Complete button
       await user.tab();
       expect(document.activeElement).toHaveTextContent(/mark complete/i);
@@ -133,16 +184,12 @@ describe("Lesson Page Keyboard Navigation", () => {
       const user = userEvent.setup();
       render(<LessonRenderer {...defaultProps} />);
 
-      // Tab past skip link, toggle, desktop stepper, mobile stepper, and Mark Complete
+      // Tab past the header, outline, and Mark Complete
       await user.tab(); // skip link
       await user.tab(); // dashboard
       await user.tab(); // toggle
       await user.tab(); // sidebar P1
       await user.tab(); // sidebar P2
-      await user.tab(); // desktop P1
-      await user.tab(); // desktop P2
-      await user.tab(); // mobile P1
-      await user.tab(); // mobile P2
       await user.tab(); // Mark Complete
       await user.tab(); // Skip
 
@@ -182,10 +229,6 @@ describe("Lesson Page Keyboard Navigation", () => {
       await user.tab(); // toggle
       await user.tab(); // sidebar P1
       await user.tab(); // sidebar P2
-      await user.tab(); // desktop P1
-      await user.tab(); // desktop P2
-      await user.tab(); // mobile P1
-      await user.tab(); // mobile P2
       await user.tab(); // Mark Complete
       await user.tab(); // Skip
 
@@ -198,17 +241,6 @@ describe("Lesson Page Keyboard Navigation", () => {
       await user.tab({ shift: true });
       expect(document.activeElement).toHaveAttribute("aria-label", "Phase 2: Learn");
 
-      await user.tab({ shift: true });
-      expect(document.activeElement).toHaveAttribute("aria-label", "Phase 1: Explore");
-
-      await user.tab({ shift: true });
-      expect(document.activeElement).toHaveAttribute("aria-label", "Phase 2: Learn");
-
-      await user.tab({ shift: true });
-      expect(document.activeElement).toHaveAttribute("aria-label", "Phase 1: Explore");
-
-      await user.tab({ shift: true });
-      expect(document.activeElement).toHaveAttribute("aria-label", "Phase 2: Learn");
       await user.tab({ shift: true });
       expect(document.activeElement).toHaveAttribute("aria-current", "step");
       await user.tab({ shift: true });
@@ -249,10 +281,10 @@ describe("Lesson Page Keyboard Navigation", () => {
       expect(toggle.className).toMatch(/focus-visible:/);
     });
 
-    it("stepper buttons have visible focus indicator classes", () => {
+    it("outline buttons have visible focus indicator classes", () => {
       render(<LessonRenderer {...defaultProps} />);
       const buttons = screen.getAllByRole("button", { name: /phase 1: explore/i });
-      expect(buttons.length).toBeGreaterThanOrEqual(1);
+      expect(buttons).toHaveLength(1);
       // Should use focus-visible (not focus) so indicator only shows for keyboard
       expect(buttons[0].className).toMatch(/focus-visible:/);
     });
@@ -285,9 +317,9 @@ describe("Lesson progress after a save", () => {
         action === "Skip" ? "skipped" : "completed",
       );
       const buttons = screen.getAllByRole("button", { name: "Phase 2: Learn" });
-      expect(buttons).toHaveLength(3);
+      expect(buttons).toHaveLength(1);
       for (const button of buttons) expect(button).toBeEnabled();
-      fireEvent.click(buttons[1]);
+      fireEvent.click(buttons[0]);
       expect(phase(2)).toHaveAttribute("aria-current", "step");
       const user = userEvent.setup();
       phase(1).focus();

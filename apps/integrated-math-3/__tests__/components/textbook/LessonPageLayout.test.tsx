@@ -147,22 +147,35 @@ describe("LessonPageLayout", () => {
       expect(toggle).toBeInTheDocument();
     });
 
-    it("toggles sidebar visibility on mobile button click", () => {
-      const { container } = render(
+    it("opens a long outline at the current phase and preserves the original phase title", () => {
+      const phases = Array.from({ length: 24 }, (_, index) => ({
+        ...samplePhases[1],
+        isCurrent: index === 19,
+        label: index === 19 ? "Learn: Graphing power functions" : "Learn",
+      }));
+      render(
         <LessonPageLayout
           lessonTitle="Linear Functions"
           moduleLabel="Module 1"
           lessonNumber={1}
-          phases={samplePhases}
+          phases={phases}
         >
           <div>content</div>
         </LessonPageLayout>,
       );
       const toggle = screen.getByRole("button", { name: /menu|navigation|phases/i });
+      const sidebar = screen.getByRole("navigation", { name: "Lesson outline" });
+      const current = screen.getByRole("button", { current: "step" });
+      Object.defineProperty(sidebar, "clientHeight", { value: 300 });
+      Object.defineProperty(current, "offsetTop", { value: 850 });
+      expect(toggle).toHaveAttribute("aria-controls", sidebar.id);
+      expect(toggle).toHaveAttribute("aria-expanded", "false");
       fireEvent.click(toggle);
-      // Sidebar should have an open state class
-      const sidebar = container.querySelector("[data-sidebar]");
-      expect(sidebar).toBeInTheDocument();
+      expect(toggle).toHaveAttribute("aria-expanded", "true");
+      expect(sidebar.scrollTop).toBeGreaterThan(550);
+      expect(sidebar.scrollTop).toBeLessThan(850);
+      expect(screen.getByText("Phase 20 of 24")).toBeVisible();
+      expect(current).toHaveTextContent("Learn: Graphing power functions");
     });
   });
 

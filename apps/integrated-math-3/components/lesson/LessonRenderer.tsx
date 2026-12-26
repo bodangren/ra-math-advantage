@@ -3,7 +3,6 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { LessonPageLayout, type PhaseNavItem } from "@/components/textbook/LessonPageLayout";
 import { Button } from "@/components/ui/button";
-import { LessonStepper, type StepperPhase } from "./LessonStepper";
 import { LessonChecks, type LessonCheck } from "@math-platform/lesson-renderer/components";
 import {
   PhaseRenderer,
@@ -51,6 +50,7 @@ import {
 } from "@/lib/practice/learning-evidence-pilot";
 
 export interface LessonPhase {
+  exampleNumber?: number;
   phaseId: string;
   phaseNumber: number;
   phaseType: PhaseType;
@@ -60,6 +60,12 @@ export interface LessonPhase {
   status: "completed" | "current" | "available" | "locked" | "skipped";
   completed: boolean;
 }
+
+const exampleActions: Partial<Record<PhaseType, string>> = {
+  worked_example: "See",
+  guided_practice: "Try together",
+  independent_practice: "Try alone",
+};
 
 export interface LessonRendererProps {
   lessonId: string;
@@ -77,7 +83,7 @@ export interface LessonRendererProps {
 }
 
 /**
- * Orchestrates the full lesson experience with phase stepper, content rendering, and completion flow.
+ * Shows the lesson outline, active phase, and completion controls.
  *
  * @param {LessonRendererProps} props - Lesson renderer configuration.
  * @returns {JSX.Element} A complete lesson page.
@@ -651,21 +657,14 @@ export function LessonRenderer({
 
   const navPhases = phases.map((p) => ({
     phaseNumber: p.phaseNumber,
+    exampleNumber: p.exampleNumber,
     disabled: p.status === "locked" && mode !== "teaching",
     phaseType: p.phaseType,
-    label: p.title,
+    label: p.exampleNumber === undefined ? p.title : (exampleActions[p.phaseType] ?? p.title),
     completed: p.completed,
     skipped: p.status === "skipped",
     isCurrent: p.phaseNumber === activePhaseNumber,
   })) satisfies PhaseNavItem[];
-
-  const stepperPhases: StepperPhase[] = phases.map((p) => ({
-    phaseNumber: p.phaseNumber,
-    phaseId: p.phaseId,
-    phaseType: p.phaseType,
-    title: p.title,
-    status: p.phaseNumber === activePhaseNumber && p.status === "available" ? "current" : p.status,
-  }));
 
   const isTeachingMode = mode === "teaching";
   const activeIndex = phases.indexOf(activePhase);
@@ -721,16 +720,7 @@ export function LessonRenderer({
         showTeacherPreviewBadge={showTeacherPreviewBadge}
         onPhaseSelect={openPhase}
       >
-        {activePhase && activePhase.status !== "locked" && (
-          <LessonChecks key={lessonId} checks={checks} returnId="lesson-work" />
-        )}
         <div ref={lessonWork} id="lesson-work" tabIndex={-1} className="space-y-6">
-          <LessonStepper
-            phases={stepperPhases}
-            currentPhase={activePhaseNumber}
-            onPhaseClick={openPhase}
-          />
-
           {activePhase && activePhase.status !== "locked" && (
             <PhaseRenderer
               phaseType={activePhase.phaseType}
@@ -892,6 +882,9 @@ export function LessonRenderer({
             </nav>
           )}
         </div>
+        {activePhase && activePhase.status !== "locked" && (
+          <LessonChecks key={lessonId} checks={checks} returnId="lesson-work" />
+        )}
       </LessonPageLayout>
       {mode === "practice" && activePhase && (
         <LessonChatbot lessonId={lessonId} phaseNumber={activePhase.phaseNumber} />

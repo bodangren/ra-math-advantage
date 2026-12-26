@@ -7,6 +7,8 @@ import type { PhaseSection } from "@/components/lesson/PhaseRenderer";
 import { lessonChecks } from "@/lib/lesson-checks";
 
 interface PhaseProgressWithSections {
+  title?: string;
+  exampleNumber?: number;
   phaseNumber: number;
   phaseId: string;
   phaseType: PhaseType;
@@ -61,7 +63,8 @@ export default async function StudentLessonPage({ params }: PageProps) {
     phaseId: p.phaseId,
     phaseNumber: p.phaseNumber,
     phaseType: p.phaseType,
-    title: getPhaseDisplayInfo(p.phaseType).label,
+    title: p.title?.trim() || getPhaseDisplayInfo(p.phaseType).label,
+    exampleNumber: p.exampleNumber,
     sections: p.sections.map((section) => {
       if (
         !checks ||
