@@ -59,19 +59,21 @@ export function SpeedRoundPageClient({ allTerms, moduleNumbers }: SpeedRoundPage
     setShowGame(true);
   };
 
-  const { onComplete, status } = useStudySession("speed_round", selectedModule);
+  const { onComplete, status, round } = useStudySession("speed_round", selectedModule);
   if (showGame) {
     return (
       <div>
-        <div className="mb-6 max-w-2xl mx-auto px-4">
-          <Link
-            href="/student/study"
-            className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-          >
-            ← Back to Study Hub
-          </Link>
-        </div>
-        <SpeedRoundGame terms={sessionTerms} onComplete={onComplete} />
+        {!status && (
+          <div className="mb-6 max-w-2xl mx-auto px-4">
+            <Link
+              href="/student/study"
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+            >
+              ← Back to Study Hub
+            </Link>
+          </div>
+        )}
+        <SpeedRoundGame key={round} terms={sessionTerms} onComplete={onComplete} />
         {status}
       </div>
     );
@@ -87,9 +89,7 @@ export function SpeedRoundPageClient({ allTerms, moduleNumbers }: SpeedRoundPage
           ← Back to Study Hub
         </Link>
         <h1 className="text-3xl font-display font-bold text-foreground mt-2">Speed Round</h1>
-        <p className="text-muted-foreground">
-          Test your knowledge in a timed challenge! Match terms to definitions as fast as you can.
-        </p>
+        <p className="text-muted-foreground">Choose the correct definition for each term.</p>
       </div>
 
       <div className="space-y-4">
@@ -147,20 +147,8 @@ export function SpeedRoundPageClient({ allTerms, moduleNumbers }: SpeedRoundPage
 
       <div className="rounded-xl border border-border bg-card p-4 space-y-3">
         <h3 className="font-medium text-foreground">How to Play</h3>
-        <ul className="space-y-2 text-sm text-muted-foreground">
-          <li>
-            • You have <span className="font-semibold text-foreground">90 seconds</span> to answer
-            as many questions as possible
-          </li>
-          <li>• Each question shows a term — pick the correct definition from 4 options</li>
-          <li>
-            • You have <span className="font-semibold text-foreground">3 lives</span> — wrong
-            answers cost a life
-          </li>
-          <li>
-            • Build <span className="font-semibold text-foreground">streaks</span> for bonus points
-          </li>
-        </ul>
+        <p>Answer up to 20 questions in 90 seconds. Three wrong answers end the round.</p>
+        <p>After a wrong answer, read the definition and select Next. The timer keeps running.</p>
       </div>
 
       <button

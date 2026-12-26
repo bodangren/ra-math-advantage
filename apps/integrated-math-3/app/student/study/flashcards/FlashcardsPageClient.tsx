@@ -36,19 +36,24 @@ export function FlashcardsPageClient({ allTerms, moduleNumbers }: FlashcardsPage
     setShowPlayer(true);
   };
 
-  const { onComplete, status, onRate } = useStudySession("flashcards", selectedModule);
+  const { onComplete, status, onRate, round, canLeave } = useStudySession(
+    "flashcards",
+    selectedModule,
+  );
   if (showPlayer) {
     return (
       <div>
-        <div className="mb-6">
-          <Link
-            href="/student/study"
-            className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-          >
-            ← Back to Study Hub
-          </Link>
-        </div>
-        <FlashcardPlayer terms={sessionTerms} onComplete={onComplete} onRate={onRate} />
+        {canLeave && (
+          <div className="mb-6 max-w-2xl mx-auto px-4">
+            <Link
+              href="/student/study"
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+            >
+              ← Back to Study Hub
+            </Link>
+          </div>
+        )}
+        <FlashcardPlayer key={round} terms={sessionTerms} onComplete={onComplete} onRate={onRate} />
         {status}
       </div>
     );

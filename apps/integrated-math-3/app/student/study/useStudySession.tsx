@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
+import Link from "next/link";
 import type { StudySessionRating, StudySessionResult } from "@math-platform/study-hub-core";
 import type { GlossaryTerm } from "@/lib/study/types";
 
@@ -19,14 +20,24 @@ export function useStudySession(
   moduleNumber: number | null = null,
 ) {
   const attempt = useRef<string>("");
-  const [state, setState] = useState<"ready" | "saving" | "saved" | StudySessionResult>("ready");
+  const [state, setState] = useState<
+    "ready" | "rating" | "saving" | "complete" | StudySessionResult
+  >("ready");
   const [round, setRound] = useState(0);
-  const onRate = useCallback((term: GlossaryTerm, rating: StudySessionRating) => {
+  // Replaying a completed due list must not reschedule the same reviews.
+  const practiceOnly = activityType === "srs_review" && round > 0;
+  const onRate = useCallback(async (term: GlossaryTerm, rating: StudySessionRating) => {
+    setState("rating");
     attempt.current ||= crypto.randomUUID();
-    return save({ attemptId: attempt.current, termSlug: term.slug, rating });
+    await save({ attemptId: attempt.current, termSlug: term.slug, rating });
+    setState("ready");
   }, []);
   const onComplete = useCallback(
     async (results: StudySessionResult) => {
+      if (practiceOnly) {
+        setState("complete");
+        return;
+      }
       setState("saving");
       try {
         attempt.current ||= crypto.randomUUID();
@@ -36,12 +47,12 @@ export function useStudySession(
           moduleNumber: moduleNumber ?? undefined,
           results,
         });
-        setState("saved");
+        setState("complete");
       } catch {
         setState(results);
       }
     },
-    [activityType, moduleNumber],
+    [activityType, moduleNumber, practiceOnly],
   );
   const restart = () => {
     attempt.current = "";
@@ -49,24 +60,51 @@ export function useStudySession(
     setRound((n) => n + 1);
   };
   const status =
-    state === "ready" ? null : (
-      <div className="mx-auto max-w-2xl px-4 text-center" role="status">
-        {state === "saving" ? (
-          "Saving progress…"
-        ) : state === "saved" ? (
-          "Progress saved"
-        ) : (
-          <>
-            Not saved.{" "}
+    state === "ready" || state === "rating" ? null : (
+      <div className="mx-auto max-w-2xl px-4 text-center">
+        <div role="status">
+          {state === "saving" ? (
+            "Saving progress…"
+          ) : state === "complete" ? (
+            practiceOnly ? (
+              "Practice complete"
+            ) : (
+              "Progress saved"
+            )
+          ) : (
+            <>
+              Not saved.{" "}
+              <button
+                className="rounded border border-border px-4 py-2 font-medium"
+                onClick={() => void onComplete(state)}
+              >
+                Retry
+              </button>
+            </>
+          )}
+        </div>
+        {state === "complete" && activityType !== "matching" && (
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-4">
             <button
-              className="rounded border border-border px-4 py-2 font-medium"
-              onClick={() => void onComplete(state)}
+              onClick={restart}
+              className="rounded-lg bg-primary px-5 py-3 font-medium text-primary-foreground"
             >
-              Retry
+              {activityType === "speed_round" ? "Play again" : "Study again"}
             </button>
-          </>
+            <Link href="/student/study" className="py-3 text-primary underline">
+              Back to Study Hub
+            </Link>
+          </div>
         )}
       </div>
     );
-  return { onRate, onComplete, status, round, restart: state === "saved" ? restart : undefined };
+  return {
+    onRate: practiceOnly ? undefined : onRate,
+    onComplete,
+    status,
+    round,
+    practiceOnly,
+    canLeave: state === "ready",
+    restart: state === "complete" ? restart : undefined,
+  };
 }

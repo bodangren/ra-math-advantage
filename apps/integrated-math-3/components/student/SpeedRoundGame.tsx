@@ -60,17 +60,16 @@ function generateQuestions(terms: GlossaryTerm[], count: number): Question[] {
 export function SpeedRoundGame({ terms, onComplete }: SpeedRoundGameProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [timeLeft, setTimeLeft] = useState(GAME_DURATION);
-  const [lives, setLives] = useState(INITIAL_LIVES);
+  const [missed, setMissed] = useState<Question[]>([]);
+  const lives = INITIAL_LIVES - missed.length;
   const [streak, setStreak] = useState(0);
   const [bestStreak, setBestStreak] = useState(0);
   const [itemsSeen, setItemsSeen] = useState(0);
   const [itemsCorrect, setItemsCorrect] = useState(0);
-  const [itemsIncorrect, setItemsIncorrect] = useState(0);
   const [feedback, setFeedback] = useState<"correct" | "wrong" | null>(null);
   const [startTime] = useState(() => Date.now());
   const [durationSeconds, setDurationSeconds] = useState<number | null>(null);
   const isComplete = durationSeconds !== null;
-  const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
 
   const feedbackTimerRef = useRef<NodeJS.Timeout | null>(null);
   const reported = useRef(false);
@@ -118,16 +117,20 @@ export function SpeedRoundGame({ terms, onComplete }: SpeedRoundGameProps) {
     onComplete({
       itemsSeen,
       itemsCorrect,
-      itemsIncorrect,
+      itemsIncorrect: missed.length,
       durationSeconds,
     });
-  }, [isComplete, itemsSeen, itemsCorrect, itemsIncorrect, durationSeconds, onComplete]);
+  }, [isComplete, itemsSeen, itemsCorrect, missed.length, durationSeconds, onComplete]);
+
+  const nextQuestion = useCallback(() => {
+    setFeedback(null);
+    setCurrentIndex((prev) => prev + 1);
+  }, []);
 
   const handleAnswer = useCallback(
     (selectedDef: string) => {
       if (feedback !== null || isComplete || currentIndex >= questions.length) return;
 
-      setSelectedAnswer(selectedDef);
       const question = questions[currentIndex];
       const isCorrect = selectedDef === question.correctDef;
 
@@ -142,9 +145,8 @@ export function SpeedRoundGame({ terms, onComplete }: SpeedRoundGameProps) {
         });
         setFeedback("correct");
       } else {
-        setItemsIncorrect((prev) => prev + 1);
+        setMissed((prev) => [...prev, question]);
         setStreak(0);
-        setLives(lives - 1);
         setFeedback("wrong");
       }
 
@@ -153,16 +155,9 @@ export function SpeedRoundGame({ terms, onComplete }: SpeedRoundGameProps) {
         return;
       }
 
-      if (feedbackTimerRef.current) {
-        clearTimeout(feedbackTimerRef.current);
-      }
-      feedbackTimerRef.current = setTimeout(() => {
-        setFeedback(null);
-        setSelectedAnswer(null);
-        setCurrentIndex((prev) => prev + 1);
-      }, 800);
+      if (isCorrect) feedbackTimerRef.current = setTimeout(nextQuestion, 800);
     },
-    [feedback, isComplete, currentIndex, questions, lives, finish],
+    [feedback, isComplete, currentIndex, questions, lives, finish, nextQuestion],
   );
 
   if (questions.length === 0) {
@@ -192,6 +187,19 @@ export function SpeedRoundGame({ terms, onComplete }: SpeedRoundGameProps) {
             Best streak: <span className="font-semibold text-foreground">{bestStreak}</span>
           </p>
         </div>
+        {missed.length > 0 && (
+          <section className="space-y-3 text-left">
+            <h3 className="text-xl font-semibold">Missed terms</h3>
+            <dl className="space-y-3">
+              {missed.map(({ termSlug, term, correctDef }) => (
+                <div key={termSlug}>
+                  <dt className="font-semibold">{term}</dt>
+                  <dd>{correctDef}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
       </div>
     );
   }
@@ -234,42 +242,36 @@ export function SpeedRoundGame({ terms, onComplete }: SpeedRoundGameProps) {
         <h3 className="text-2xl font-display font-bold text-foreground">{currentQuestion.term}</h3>
       </div>
 
-      <div className="grid grid-cols-1 gap-3">
-        {currentQuestion.options.map((option, idx) => {
-          const isSelected = selectedAnswer === option;
-          const isCorrectAnswer = option === currentQuestion.correctDef;
-          let buttonClass = "bg-card border-border text-foreground hover:border-primary/40";
-
-          if (feedback !== null && isSelected) {
-            if (feedback === "correct") {
-              buttonClass = "bg-green-100 border-green-300 text-green-800";
-            } else {
-              buttonClass = "bg-red-100 border-red-300 text-red-800";
-            }
-          } else if (feedback !== null && isCorrectAnswer) {
-            buttonClass = "bg-green-100 border-green-300 text-green-800";
-          }
-
-          return (
+      {feedback === "wrong" ? (
+        <div className="space-y-4">
+          <div role="status" className="rounded-xl border border-border bg-card p-4">
+            <p className="mb-2 font-semibold">Incorrect. Read the correct definition.</p>
+            <p>{currentQuestion.correctDef}</p>
+          </div>
+          <button
+            className="rounded-lg bg-primary px-6 py-3 font-medium text-primary-foreground"
+            onClick={nextQuestion}
+          >
+            Next
+          </button>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-3">
+          {currentQuestion.options.map((option, idx) => (
             <button
               key={idx}
               onClick={() => handleAnswer(option)}
               disabled={feedback !== null}
-              className={`rounded-xl border p-4 text-left font-medium transition-all duration-200 ${buttonClass}`}
+              className={`rounded-xl border p-4 text-left font-medium transition-all duration-200 ${feedback && option === currentQuestion.correctDef ? "bg-green-100 border-green-300 text-green-800" : "bg-card border-border text-foreground hover:border-primary/40"}`}
             >
               {option}
             </button>
-          );
-        })}
-      </div>
-
-      {feedback && (
-        <div
-          className={`fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-6xl font-bold animate-bounce ${
-            feedback === "correct" ? "text-green-500" : "text-red-500"
-          }`}
-        >
-          {feedback === "correct" ? "✓" : "✗"}
+          ))}
+          {feedback === "correct" && (
+            <p role="status" className="font-semibold">
+              Correct!
+            </p>
+          )}
         </div>
       )}
     </div>

@@ -45,6 +45,7 @@ it("scans the shared UI packages used by IM3", () => {
     "knowledge-space-practice",
     "lesson-renderer",
     "practice-test-engine",
+    "study-hub-core",
   ]) {
     expect(css).toContain(`@source "../../../packages/${name}/src";`);
   }

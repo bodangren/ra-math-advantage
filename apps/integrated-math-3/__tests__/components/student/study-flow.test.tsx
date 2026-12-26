@@ -5,7 +5,7 @@ import { FlashcardsPageClient } from "@/app/student/study/flashcards/FlashcardsP
 import { ReviewPageClient } from "@/app/student/study/review/ReviewPageClient";
 import { MatchingPageClient } from "@/app/student/study/matching/MatchingPageClient";
 import { SpeedRoundPageClient } from "@/app/student/study/speed-round/SpeedRoundPageClient";
-vi.mock("next/navigation", () => ({ useSearchParams: () => new URLSearchParams() }));
+vi.mock("next/navigation", () => ({ useSearchParams: () => new URLSearchParams(location.search) }));
 afterEach(() => vi.unstubAllGlobals());
 const term = GLOSSARY[0];
 const props = { allTerms: [term], moduleNumbers: [] };
@@ -15,6 +15,7 @@ it("starts all 76 flashcards from the default selection", () => {
   render(<FlashcardsPageClient allTerms={GLOSSARY} moduleNumbers={[1]} />);
   click(/Start Flashcard Session \(76 cards\)/);
   expect(screen.getByTestId("term-prompt")).toBeVisible();
+  expect(screen.getByRole("progressbar")).toHaveAttribute("max", "76");
 });
 it("retries a failed rating before advancing and a failed session without repeating the rating", async () => {
   const send = vi
@@ -28,9 +29,14 @@ it("retries a failed rating before advancing and a failed session without repeat
   click(/Start Flashcard/);
   fireEvent.click(screen.getByTestId("term-prompt"));
   fireEvent.click(screen.getByTestId("rate-again"));
-  fireEvent.click(await screen.findByRole("button", { name: /Retry/i }));
+  const retryRating = await screen.findByRole("button", { name: /Retry/i });
+  expect(screen.queryByRole("link", { name: /Back to Study Hub/ })).toBeNull();
+  fireEvent.click(retryRating);
   expect(await screen.findByText("Review Complete")).toBeVisible();
-  fireEvent.click(await screen.findByRole("button", { name: /Retry/i }));
+  const retrySession = await screen.findByRole("button", { name: /Retry/i });
+  expect(screen.queryByRole("button", { name: "Study again" })).toBeNull();
+  expect(screen.queryByRole("link", { name: /Back to Study Hub/ })).toBeNull();
+  fireEvent.click(retrySession);
   expect(await screen.findByText("Progress saved")).toBeVisible();
   const payloads = send.mock.calls.map(([, init]) => JSON.parse(init.body));
   expect(payloads).toHaveLength(4);
@@ -45,6 +51,23 @@ it("retries a failed rating before advancing and a failed session without repeat
   });
   expect(payloads[0]).toEqual(payloads[1]);
   expect(payloads[2]).toEqual(payloads[3]);
+  expect(screen.getByRole("link", { name: /Back to Study Hub/ })).toHaveAttribute(
+    "href",
+    "/student/study",
+  );
+  send.mockImplementation(async () => ok());
+  click(/Study again/);
+  expect(screen.queryByText("Progress saved")).toBeNull();
+  fireEvent.click(screen.getByTestId("term-prompt"));
+  click(/^Good$/);
+  expect(await screen.findByText("Progress saved")).toBeVisible();
+  const replay = send.mock.calls.slice(4).map(([, init]) => JSON.parse(init.body));
+  expect(replay).toHaveLength(2);
+  expect(replay[0].attemptId).not.toEqual(payloads[0].attemptId);
+  expect(replay[1]).toMatchObject({
+    attemptId: replay[0].attemptId,
+    results: { itemsSeen: 1, itemsCorrect: 1 },
+  });
 });
 it("shows a retry instead of an empty queue on a failed load and saves reviews by term slug", async () => {
   const send = vi
@@ -67,6 +90,18 @@ it("shows a retry instead of an empty queue on a failed load and saves reviews b
     rating: "good",
   });
   expect(JSON.parse(send.mock.calls[3][1].body)).toMatchObject({ activityType: "srs_review" });
+  expect(screen.getByRole("link", { name: /Back to Study Hub/ })).toHaveAttribute(
+    "href",
+    "/student/study",
+  );
+  click(/Study again/);
+  expect(screen.getByText(/Practice only/)).toBeVisible();
+  fireEvent.click(screen.getByTestId("term-prompt"));
+  click(/^Easy$/);
+  expect(await screen.findByText("Review Complete")).toBeVisible();
+  expect(screen.queryByText("Progress saved")).toBeNull();
+  expect(screen.getByRole("button", { name: "Study again" })).toBeVisible();
+  expect(send).toHaveBeenCalledTimes(4);
 });
 it("offers flashcards on an empty queue", async () => {
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json([])));
@@ -145,4 +180,56 @@ it.each([
 ] as const)("keeps study choices inside the phone margins on %s", (_, Page) => {
   const { container } = render(<Page {...props} />);
   expect(container.firstElementChild).toHaveClass("px-4");
+});
+
+it.each([
+  ["matching", MatchingPageClient],
+  ["speed round", SpeedRoundPageClient],
+] as const)("opens the linked deck and lets students change modules before %s", (_, Page) => {
+  const url = location.href;
+  try {
+    history.replaceState(null, "", "?module=3");
+    render(<Page allTerms={GLOSSARY} moduleNumbers={[1, 3]} />);
+    expect(screen.getByRole("heading", { name: "Module 3 Terms Preview" })).toBeVisible();
+    expect(screen.getByText(/and 1 more/)).toBeVisible();
+    click(/All Modules \(76 terms\)/);
+    expect(screen.queryByText(/Terms Preview/)).toBeNull();
+    click(/Module 1 \(/);
+    expect(screen.getByRole("heading", { name: "Module 1 Terms Preview" })).toBeVisible();
+  } finally {
+    history.replaceState(null, "", url);
+  }
+});
+
+it("describes the speed round limit and protects a failed save before a fresh game", async () => {
+  const send = vi
+    .fn()
+    .mockRejectedValueOnce(new Error())
+    .mockImplementation(async () => ok());
+  vi.stubGlobal("fetch", send);
+  render(<SpeedRoundPageClient {...props} />);
+  expect(
+    screen.getByText("Answer up to 20 questions in 90 seconds. Three wrong answers end the round."),
+  ).toBeVisible();
+  expect(screen.queryByText(/bonus points|as many questions/i)).toBeNull();
+  click(/Start Speed Round/);
+  fireEvent.click(screen.getByText(term.definition));
+  const retry = await screen.findByRole("button", { name: "Retry" });
+  expect(screen.queryByRole("button", { name: "Play again" })).toBeNull();
+  expect(screen.queryByRole("link", { name: /Back to Study Hub/ })).toBeNull();
+  fireEvent.click(retry);
+  expect(await screen.findByText("Progress saved")).toBeVisible();
+  expect(screen.getByRole("link", { name: /Back to Study Hub/ })).toHaveAttribute(
+    "href",
+    "/student/study",
+  );
+  click(/Play again/);
+  expect(screen.getByText("90s")).toBeVisible();
+  expect(screen.queryByText("Progress saved")).toBeNull();
+  fireEvent.click(screen.getByText(term.definition));
+  expect(await screen.findByText("Progress saved")).toBeVisible();
+  const records = send.mock.calls.map(([, init]) => JSON.parse(init.body));
+  expect(records).toHaveLength(3);
+  expect(records[0]).toEqual(records[1]);
+  expect(records[2].attemptId).not.toBe(records[1].attemptId);
 });

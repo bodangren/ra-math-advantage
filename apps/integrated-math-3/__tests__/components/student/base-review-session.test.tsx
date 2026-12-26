@@ -66,9 +66,10 @@ describe("BaseReviewSession", () => {
 
   it("shows rating buttons after flip", () => {
     render(<BaseReviewSession {...defaultProps} />);
-    expect(screen.queryByRole("button", { name: /Again/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Did not know" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByText(TEST_TERM.term));
-    expect(screen.getByRole("button", { name: /Again/i })).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "How well did you know it?" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "Did not know" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Hard/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Good/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Easy/i })).toBeInTheDocument();
@@ -79,6 +80,9 @@ describe("BaseReviewSession", () => {
     fireEvent.click(screen.getByText(TEST_TERM.term));
     fireEvent.click(screen.getByRole("button", { name: /Good/i }));
     expect(screen.getByText("Parabola")).toBeVisible();
+    const progress = screen.getByRole("progressbar", { name: "Terms reviewed" });
+    expect(progress).toHaveAttribute("value", "1");
+    expect(progress).toHaveAttribute("max", "2");
   });
 
   it("shows completion screen when all terms reviewed", () => {
@@ -108,7 +112,7 @@ describe("BaseReviewSession", () => {
   it("tracks correct/incorrect counts based on rating", () => {
     render(<BaseReviewSession {...defaultProps} />);
     fireEvent.click(screen.getByText(TEST_TERM.term));
-    fireEvent.click(screen.getByRole("button", { name: /Again/i }));
+    fireEvent.click(screen.getByRole("button", { name: "Did not know" }));
     fireEvent.click(screen.getByText("Parabola"));
     fireEvent.click(screen.getByRole("button", { name: /Easy/i }));
     expect(mockOnComplete).toHaveBeenCalledWith(

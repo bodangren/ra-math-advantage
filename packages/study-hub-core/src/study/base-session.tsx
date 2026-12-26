@@ -4,6 +4,13 @@ import { useState, useCallback } from "react";
 import type { StudyTerm, StudySessionRating, StudySessionResult, StudySessionState } from "./types";
 import { RATING_DELTAS } from "./types";
 
+const ratingLabels: Record<StudySessionRating, string> = {
+  again: "Did not know",
+  hard: "Hard",
+  good: "Good",
+  easy: "Easy",
+};
+
 interface BaseReviewSessionProps<T extends StudyTerm> {
   terms: T[];
   renderHeader: (currentIndex: number, total: number) => React.ReactNode;
@@ -169,32 +176,35 @@ export function BaseReviewSession<T extends StudyTerm>({
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-4 gap-3">
-                {(Object.keys(RATING_DELTAS) as StudySessionRating[]).map((rating) => (
-                  <button
-                    key={rating}
-                    disabled={saving}
-                    onClick={() => void handleRate(rating)}
-                    className="rounded-lg border border-border bg-card px-4 py-3 text-sm font-medium text-foreground hover:bg-muted transition-colors capitalize"
-                    data-testid={`rate-${rating}`}
-                  >
-                    {rating}
-                  </button>
-                ))}
-              </div>
+              <fieldset>
+                <legend className="mb-3 font-semibold text-foreground">
+                  How well did you know it?
+                </legend>
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                  {(Object.keys(RATING_DELTAS) as StudySessionRating[]).map((rating) => (
+                    <button
+                      key={rating}
+                      disabled={saving}
+                      onClick={() => void handleRate(rating)}
+                      className="rounded-lg border border-border bg-card px-2 py-3 text-sm font-medium text-foreground hover:bg-muted transition-colors"
+                      data-testid={`rate-${rating}`}
+                    >
+                      {ratingLabels[rating]}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
             )}
           </div>
         )}
       </div>
 
-      <div className="mt-6 flex justify-center gap-2">
-        {terms.map((_, i) => (
-          <div
-            key={i}
-            className={`h-2 w-2 rounded-full ${i === currentIndex ? "bg-primary" : "bg-muted"}`}
-          />
-        ))}
-      </div>
+      <progress
+        aria-label="Terms reviewed"
+        value={itemsSeen}
+        max={terms.length}
+        className="mt-6 h-2 w-full accent-primary"
+      />
     </div>
   );
 }

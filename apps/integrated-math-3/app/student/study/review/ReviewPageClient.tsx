@@ -23,7 +23,8 @@ export function ReviewPageClient() {
   const [reviews, setReviews] = useState<GlossaryTerm[] | "loading" | "failed">("loading");
   const [showPlayer, setShowPlayer] = useState(false);
   const [request, setRequest] = useState(0);
-  const { onComplete, onRate, status } = useStudySession("srs_review");
+  const { onComplete, onRate, status, round, practiceOnly, canLeave } =
+    useStudySession("srs_review");
   useEffect(() => {
     const controller = new AbortController();
     const { signal } = controller;
@@ -38,12 +39,20 @@ export function ReviewPageClient() {
   }, [request]);
   return (
     <div className="mx-auto max-w-2xl space-y-6 px-4 py-8">
-      <Link href="/student/study" className="text-sm text-muted-foreground hover:text-foreground">
-        ← Back to Study Hub
-      </Link>
+      {canLeave && (
+        <Link href="/student/study" className="text-sm text-muted-foreground hover:text-foreground">
+          ← Back to Study Hub
+        </Link>
+      )}
       {showPlayer && Array.isArray(reviews) ? (
         <>
-          <ReviewSession terms={reviews} onRate={onRate} onComplete={onComplete} />
+          <ReviewSession
+            key={round}
+            terms={reviews}
+            onRate={onRate}
+            onComplete={onComplete}
+            practiceOnly={practiceOnly}
+          />
           {status}
         </>
       ) : (

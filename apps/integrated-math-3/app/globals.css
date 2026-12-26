@@ -9,6 +9,7 @@
 @source "../../../packages/knowledge-space-practice/src";
 @source "../../../packages/lesson-renderer/src";
 @source "../../../packages/practice-test-engine/src";
+@source "../../../packages/study-hub-core/src";
 
 @layer base {
   :root {
