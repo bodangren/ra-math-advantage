@@ -134,7 +134,7 @@ const examples: Example[] = [
 
 const variants = ["complete", "incorrect", "missing"] as const;
 
-function prepare(
+export function prepareGradingCase(
   index: number,
   lessons: ReturnType<typeof buildPublishedCurriculumManifest>["lessons"],
 ) {
@@ -251,7 +251,7 @@ export async function runBenchmark(args: string[], teacherScores?: unknown) {
       throw new Error("Select the openai provider.");
   }
   const lessons = buildPublishedCurriculumManifest().lessons;
-  const cases = Array.from({ length: limit }, (_, i) => prepare(offset + i, lessons));
+  const cases = Array.from({ length: limit }, (_, i) => prepareGradingCase(offset + i, lessons));
   if (offline)
     return {
       mode: "offline" as const,
