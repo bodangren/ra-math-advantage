@@ -143,6 +143,24 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Separate scores from progress on 27 December
+
+**AP Precalculus.** A correct answer earns its point. To count it toward a practice goal, check the earlier answers that it uses. If a required answer is wrong, keep the existing count. A wrong answer on the step itself resets its count. A correct answer on a separate step can still count. Practice does not give mastery credit.
+
+For example, a student reports two distinct linear zeros and no real quadratic zeros. The student then gives four as the total. If four is the correct total, keep that point. Ask the student to explain where the other two zeros came from. Check the quadratic factor again. In a sign chart, check both roots before the signs. Check the signs and roots before the solution.
+
+The required answers can change with the question. For example, at week zero a linear prediction equals the intercept. A slope error alone does not prevent a correct residual from counting on that question. The [AP practice tests](../../../apps/pre-calculus/__tests__/lib/practice/transfer-recovery.test.ts) check the inputs for 6,528 parts against the [teacher report](../../../outputs/hs-curriculum-review.html).
+
+In local Chrome, a missed total followed by three inconsistent totals left the count at zero. Two correct attempts raised it to two. Another inconsistent total kept it at two. A new correct answer raised it to three. The teacher saw the final count.
+
+**Long division.** The first quotient term and the constant term use the same division step. Check the subtraction between them. A correct first term alone cannot confirm both divisions. In local Chrome, the student had two correct attempts. The next attempt earned 3 of 4 with a subtraction error. The count stayed at two. The next correct attempt brought it to three. The teacher export kept all eight scores for the zeros and all five for the division.
+
+**IM3.** A student can earn full points on a practice exercise that gives no automatic mastery credit. The score for each of the [84 held exercises and four withdrawals](#im3-held-tasks-and-retries-on-22-december) now includes this notice. Use the separate teacher check. A correction does not change the credit rule.
+
+In local Chrome, the student corrected Lesson 1.3, Example 5 from 5 of 6 to 6 of 6. The notice stayed visible. It also appeared after full scores on the withdrawn examples in Lessons 4.4 and 8.2. The first Independent exercise in Lesson 1.3 earned 4 of 4 and had no restriction notice. The student saved at 390 pixels and reloaded at 1,280 pixels. The [lesson tests](../../../apps/integrated-math-3/__tests__/app/student/lesson-saved-activity.test.tsx) also check the withdrawals in Lessons 6.4 and 7.4.
+
+Check both review dates when an IM3 attempt is missing. For example, assume the current review ends on 15 December. The teacher imports attempt 1 from 2 December and attempt 3 from 16 December. Attempt 2 might fall on either side of the review date. The report shows the scores in the period. It withholds that exercise as support for a mastery decision. Add the missing row or check other direct, independent work on the standard. Only the affected exercise and review date lose this source of evidence.
+
 ### Check polynomial roots before the sign chart on 27 December
 
 In AP Precalculus Topic 1.5, let the student start with the polynomial inequality (skill 760). Check the smaller and larger roots before the signs. Check the signs before the solution set.
