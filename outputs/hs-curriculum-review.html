@@ -94491,12 +94491,25 @@
         }
         const earlierEnd = Date.parse(before) + 86400000;
         const currentEnd = Date.parse(after) + 86400000;
-        const inScope = data.attempts.filter((attempt) => attempt.time < currentEnd);
+        const inScope = [];
+        const previous = new Map();
+        const uncertain = [new Set(), new Set()];
         const counts = new Map();
         const byCode = new Map();
         const latest = new Map();
         let linkCount = 0;
-        for (const attempt of inScope) {
+        for (const attempt of data.attempts) {
+          // Only a gap between consecutive imported attempts can obscure a cutoff.
+          const prior = previous.get(attempt.task);
+          if (prior && Number(attempt.ordinal) > Number(prior.ordinal) + 1) {
+            if (prior.time < earlierEnd && attempt.time >= earlierEnd)
+              uncertain[0].add(attempt.task);
+            if (prior.time < currentEnd && attempt.time >= currentEnd)
+              uncertain[1].add(attempt.task);
+          }
+          previous.set(attempt.task, attempt);
+          if (attempt.time >= currentEnd) continue;
+          inScope.push(attempt);
           latest.set(attempt.task, attempt);
           counts.set(attempt.task, (counts.get(attempt.task) ?? 0) + 1);
           for (const [code, scope] of attempt.links) {
@@ -94505,17 +94518,7 @@
             linkCount++;
           }
         }
-        // Only the first later submission can reveal a gap across the cutoff.
-        const uncertain = [];
-        const seenLater = new Set();
-        for (const { task, ordinal } of data.attempts.slice(inScope.length)) {
-          if (!latest.has(task) || seenLater.has(task)) continue;
-          seenLater.add(task);
-          if (Number(ordinal) > Number(latest.get(task).ordinal) + 1) {
-            if (latest.get(task).time >= earlierEnd) uncertain.push(task);
-            latest.delete(task);
-          }
-        }
+        for (const task of uncertain[1]) latest.delete(task);
         const complete = [...latest.values()].filter(
           ({ task, ordinal }) => Number(ordinal) === counts.get(task),
         );
@@ -94536,11 +94539,15 @@
           " skipped. " +
           quantity(ignored, "attempt") +
           " after the current cutoff.";
-        if (uncertain.length)
+        for (const [index, tasks] of uncertain.entries()) {
+          if (!tasks.size) continue;
           message.textContent +=
             " Check the dates of missing attempts for IM3 " +
-            uncertain.join(", ") +
-            ". Confirm the last attempt before you select practice.";
+            [...tasks].join(", ") +
+            " at the " +
+            (index === 0 ? "earlier" : "current") +
+            " cutoff. Confirm the last attempt before you select practice. Use another direct first attempt or add the missing work before you decide on mastery.";
+        }
         const parents = new Set(
           [...byCode.keys()].map((code) => codeOf(standardsByCode.get(code)["Broader code"] || "")),
         );
@@ -94595,7 +94602,12 @@
                       "</li>",
                   )
                   .join("");
-                const eligible = rows.some((row) => row.attempt.ordinal === "1" && direct(row));
+                const eligible = rows.some(
+                  (row) =>
+                    row.attempt.ordinal === "1" &&
+                    direct(row) &&
+                    !uncertain[index].has(row.attempt.task),
+                );
                 const check =
                   !exclude && eligible
                     ? '<p><label><input type="checkbox" aria-controls="' +

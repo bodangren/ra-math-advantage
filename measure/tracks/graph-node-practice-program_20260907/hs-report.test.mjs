@@ -829,6 +829,51 @@ test("export manual decisions for a single student and match only prior in-scope
   assert.equal(await rows.inputValue(), "");
 });
 
+test("withhold IM3 mastery only for an exercise with a gap across that review cutoff", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  await page.getByText("Review IM3 work", { exact: true }).click();
+  await page.fill("#review-key", "case_1");
+  await page.fill("#im3-earlier", "2026-12-01");
+  await page.fill("#im3-current", "2026-12-15");
+  const bank = JSON.parse(await page.textContent("#im3-checks"));
+  const row = (day, attempt, task = "1.5-8") => [
+    "@case_1", "2026-12-" + day + "T12:00:00.000Z", ...task.split("-"), attempt,
+    bank[task][0], bank[task][0], "N-CN.C.7", "direct", 0,
+  ].join("\t");
+  const review = async (...lines) => {
+    await page.fill("#im3-evidence", lines.join("\n"));
+    await page.click("#im3-review button[type=submit]");
+  };
+  const standard = page.locator('[data-im3-code="N-CN.C.7"]');
+  for (const [period, start, end] of [["Earlier", "01", "02"], ["Current", "02", "16"]]) {
+    const first = row(start, 1);
+    const third = row(end, 3);
+    const full = standard.getByRole("checkbox", { name: new RegExp("^" + period) });
+    const decision = standard.getByLabel(period + " decision", { exact: true });
+    await review(third, first);
+    assert.match(await standard.innerText(), /1\.5-8 · Attempt 1 · 7\/7/);
+    assert.equal(await full.count(), 0);
+    assert.equal(await decision.inputValue(), "U");
+    assert.match(await page.innerText("#im3-message"), new RegExp("1\\.5-8.*" + period, "i"));
+    await page.click("#im3-prepare");
+    assert.doesNotMatch(await page.inputValue("#im3-export"), /\tM/);
+    await review(third, first, row(start, 1, "1.4-7"));
+    assert.equal(await full.count(), 1, "Another direct first attempt remains eligible");
+    await review(third, first, row(end, 2));
+    await full.check();
+    await decision.selectOption("M");
+    await page.click("#im3-prepare");
+    assert.match(await page.inputValue("#im3-export"), /N-CN\.C\.7\tM/);
+  }
+  await review(row("01", 1), row("02", 2), row("16", 4));
+  assert.equal(await standard.getByRole("checkbox", { name: /^Earlier/ }).count(), 1);
+  assert.equal(await standard.getByRole("checkbox", { name: /^Current/ }).count(), 0);
+});
+
 test("review IM3 evidence with distinct periods and preserve manual decisions", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
