@@ -696,7 +696,7 @@ export function CashFlowChallenge({ activity, onSubmit }: CashFlowChallengeProps
             <Button
               onClick={requestPayment}
               variant="outline"
-              className="h-auto p-4 flex flex-col items-center gap-2"
+              className="h-auto min-w-0 flex-col gap-2 whitespace-normal p-4 [overflow-wrap:anywhere]"
               disabled={gameState.gameStatus !== "playing"}
             >
               <Phone className="w-6 h-6 text-blue-700" />
@@ -712,7 +712,7 @@ export function CashFlowChallenge({ activity, onSubmit }: CashFlowChallengeProps
             <Button
               onClick={negotiateTerms}
               variant="outline"
-              className="h-auto p-4 flex flex-col items-center gap-2"
+              className="h-auto min-w-0 flex-col gap-2 whitespace-normal p-4 [overflow-wrap:anywhere]"
               disabled={gameState.gameStatus !== "playing"}
             >
               <FileText className="w-6 h-6 text-purple-600" />
@@ -728,7 +728,7 @@ export function CashFlowChallenge({ activity, onSubmit }: CashFlowChallengeProps
             <Button
               onClick={getLineOfCredit}
               variant="outline"
-              className="h-auto p-4 flex flex-col items-center gap-2"
+              className="h-auto min-w-0 flex-col gap-2 whitespace-normal p-4 [overflow-wrap:anywhere]"
               disabled={gameState.gameStatus !== "playing" || gameState.lineOfCredit > 0}
             >
               <Building2 className="w-6 h-6 text-green-600" />
@@ -746,7 +746,7 @@ export function CashFlowChallenge({ activity, onSubmit }: CashFlowChallengeProps
             <Button
               onClick={delayExpense}
               variant="outline"
-              className="h-auto p-4 flex flex-col items-center gap-2"
+              className="h-auto min-w-0 flex-col gap-2 whitespace-normal p-4 [overflow-wrap:anywhere]"
               disabled={gameState.gameStatus !== "playing"}
             >
               <Clock className="w-6 h-6 text-orange-600" />
