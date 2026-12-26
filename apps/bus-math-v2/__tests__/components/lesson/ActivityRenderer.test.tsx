@@ -421,7 +421,10 @@ describe("ActivityRenderer", () => {
       expect(screen.getByText("Test Quiz")).toBeInTheDocument();
     });
 
-    expect(mockFetch).toHaveBeenCalledWith("/api/activities/test-activity-id");
+    expect(mockFetch).toHaveBeenCalledWith("/api/activities/test-activity-id", {
+      cache: "no-store",
+      signal: expect.any(AbortSignal),
+    });
     expect(screen.getByTestId("mock-activity")).toBeInTheDocument();
     expect(screen.getByText("Sample Quiz")).toBeInTheDocument();
   });
@@ -458,22 +461,58 @@ describe("ActivityRenderer", () => {
     expect(screen.getByText("Required")).toBeInTheDocument();
   });
 
-  it("should show error message when fetch fails", async () => {
-    mockFetch.mockResolvedValueOnce({
-      ok: false,
-      statusText: "Not Found",
-    });
+  it.each([401, 403, 404])(
+    "does not retry missing or restricted activities (%i)",
+    async (status) => {
+      mockFetch.mockResolvedValueOnce({ ok: false, status, statusText: "Private response" });
+      render(<ActivityRenderer activityId="test-activity-id" lessonId="lesson" phaseNumber={1} />);
+      expect(await screen.findByRole("alert")).toHaveTextContent(
+        status === 401 ? /sign in/i : /ask your teacher/i,
+      );
+      expect(screen.queryByText(/Private response/)).toBeNull();
+      expect(screen.queryByRole("button", { name: "Retry activity" })).toBeNull();
+      expect(mockFetch).toHaveBeenCalledTimes(1);
+    },
+  );
 
-    render(
-      <ActivityRenderer activityId="test-activity-id" lessonId="test-lesson-id" phaseNumber={1} />,
-    );
-
-    await waitFor(() => {
-      expect(screen.getByText(/Failed to load activity/i)).toBeInTheDocument();
-    });
-
-    expect(screen.getByText(/Not Found/i)).toBeInTheDocument();
-  });
+  it.each(["server", "network", "timeout"])(
+    "retries only the failed read after a %s error",
+    async (cause) => {
+      if (cause === "server")
+        mockFetch.mockResolvedValueOnce({ ok: false, status: 500, statusText: "Private response" });
+      else
+        mockFetch.mockRejectedValueOnce(
+          new DOMException(
+            "Private response",
+            cause === "timeout" ? "TimeoutError" : "NetworkError",
+          ),
+        );
+      mockFetch.mockResolvedValueOnce({ ok: true, json: async () => buildActivity() });
+      const saved = vi.fn();
+      render(
+        <ActivityRenderer
+          activityId="test-activity-id"
+          lessonId="lesson"
+          phaseNumber={1}
+          onActivitySaved={saved}
+        />,
+      );
+      expect(screen.getByRole("status")).toHaveTextContent(/Loading activity/);
+      expect(await screen.findByRole("alert")).toHaveTextContent(/could not load/i);
+      expect(screen.queryByText(/Private response/)).toBeNull();
+      expect(mockFetch).toHaveBeenCalledTimes(1);
+      fireEvent.click(screen.getByRole("button", { name: "Retry activity" }));
+      expect(await screen.findByText("Test Quiz")).toHaveFocus();
+      expect(mockFetch.mock.calls.map(([url, options]) => [url, options?.method ?? "GET"])).toEqual(
+        [
+          ["/api/activities/test-activity-id", "GET"],
+          ["/api/activities/test-activity-id", "GET"],
+        ],
+      );
+      expect(saved).not.toHaveBeenCalled();
+      expect(mockCompletePhase).not.toHaveBeenCalled();
+    },
+  );
 
   it("should show error message when activity is not found", async () => {
     mockFetch.mockResolvedValueOnce({
@@ -486,10 +525,10 @@ describe("ActivityRenderer", () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByText(/Failed to load activity/i)).toBeInTheDocument();
+      expect(screen.getByRole("alert")).toHaveTextContent(/ask your teacher/i);
     });
 
-    expect(screen.getByText(/Activity not found/i)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Retry activity" })).toBeNull();
   });
 
   it("should show error message when component key is invalid", async () => {
@@ -512,20 +551,6 @@ describe("ActivityRenderer", () => {
     });
 
     expect(screen.getByText(/invalid-component/i)).toBeInTheDocument();
-  });
-
-  it("should show error message when network error occurs", async () => {
-    mockFetch.mockRejectedValueOnce(new Error("Network error"));
-
-    render(
-      <ActivityRenderer activityId="test-activity-id" lessonId="test-lesson-id" phaseNumber={1} />,
-    );
-
-    await waitFor(() => {
-      expect(screen.getByText(/Failed to load activity/i)).toBeInTheDocument();
-    });
-
-    expect(screen.getByText(/Network error/i)).toBeInTheDocument();
   });
 
   it("should render description when provided", async () => {

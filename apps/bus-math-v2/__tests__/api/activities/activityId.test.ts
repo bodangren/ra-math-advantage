@@ -76,6 +76,25 @@ describe("GET /api/activities/[activityId]", () => {
     expect(response.status).toBe(400);
   });
 
+  it.each(["profile", "activity"])(
+    "logs only the failed %s read without student data",
+    async (stage) => {
+      const log = vi.spyOn(console, "error").mockImplementation(() => {});
+      try {
+        if (stage === "activity") mockFetchInternalQuery.mockResolvedValueOnce({ role: "student" });
+        mockFetchInternalQuery.mockRejectedValueOnce(new Error("Private classroom data"));
+        const result = await GET(buildRequest("http://localhost/api/activities/activity_1"), {
+          params: Promise.resolve({ activityId: "activity_1" }),
+        });
+        expect(result.status).toBe(500);
+        expect(await result.text()).not.toContain("Private");
+        expect(log.mock.calls).toEqual([["Activity load failed", stage]]);
+      } finally {
+        log.mockRestore();
+      }
+    },
+  );
+
   it("returns 404 when activity not found", async () => {
     mockFetchInternalQuery.mockResolvedValueOnce({ role: "student" }).mockResolvedValueOnce(null);
 

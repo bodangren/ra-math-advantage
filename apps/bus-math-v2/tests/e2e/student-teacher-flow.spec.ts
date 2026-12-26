@@ -1674,8 +1674,9 @@ if (process.env.BM2_E2E_CAPSTONE === "1") {
           await page.goto("/teacher/workbooks?attempt=" + id);
           await expect(page.getByText(finalPlanEvidence, { exact: false }).first()).toBeVisible();
         }
-        await grade(id, i === 11 ? 0 : task.rubric.reduce((n, r) => n + r.points, 0));
-        if (i === 11 || i === 12) {
+        const maxPoints = task.rubric.reduce((n, r) => n + r.points, 0);
+        await grade(id, i === 11 ? 0 : maxPoints);
+        if (i === 6 || i === 11 || i === 12) {
           for (const phaseNumber of [1, 2]) {
             const result = await learner.request.post("/api/phases/complete", {
               data: {
@@ -1686,6 +1687,27 @@ if (process.env.BM2_E2E_CAPSTONE === "1") {
               },
             });
             expect(result.status()).toBe(200);
+          }
+          if (i === 6) {
+            const workbook = "/api/activities/spreadsheet/" + activityId + "/submit";
+            for (const path of ["/api/activities/" + activityId, workbook]) {
+              await learner.route("**" + path, (route) => route.fulfill({ status: 500 }), {
+                times: 1,
+              });
+            }
+            await learner.goto("/student/lesson/" + slug + "?phase=3");
+            await learner.getByRole("button", { name: "Retry activity" }).press("Enter");
+            await learner.getByRole("button", { name: "Retry", exact: true }).press("Space");
+            await expect(
+              learner.getByText("Teacher grade · " + maxPoints + " / " + maxPoints),
+            ).toBeVisible();
+            const recovered = await learner.request.get(workbook);
+            expect(await recovered.json()).toMatchObject({
+              attempts: 1,
+              review: { status: "final", score: maxPoints },
+              attemptHistory: [{ attemptNumber: 1 }],
+            });
+            continue;
           }
           await learner.goto("/student/lesson/" + slug + "?phase=3");
           if (i === 12) {

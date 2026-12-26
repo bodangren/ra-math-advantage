@@ -22,6 +22,7 @@ export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ activityId: string }> },
 ) {
+  let stage = "session";
   try {
     const claims = await requireActiveRequestSessionClaims(request);
     if (claims instanceof Response) {
@@ -30,6 +31,7 @@ export async function GET(
 
     const userId = claims.sub as Id<"profiles">;
 
+    stage = "profile";
     const profile = await fetchInternalQuery(internal.api.getProfile, {
       userId: userId,
     });
@@ -47,6 +49,7 @@ export async function GET(
       return NextResponse.json({ error: "Invalid activity ID format" }, { status: 400 });
     }
 
+    stage = "activity";
     const activity = await fetchInternalQuery(internal.activities.getActivityById, {
       activityId: activityId as Id<"activities">,
       ...(profile.role === "student" ? { userId } : {}),
@@ -56,6 +59,7 @@ export async function GET(
       return NextResponse.json({ error: "Activity not found" }, { status: 404 });
     }
 
+    stage = "response";
     if (activity.componentKey === "accounting-equation-event") {
       const event = getBm2AccountingEquationEventActivity(activity.stableActivityId ?? "");
       if (
@@ -76,8 +80,8 @@ export async function GET(
       quizReview:
         savedQuiz && quizReview(activity.props, activity.gradingConfig?.passingScore, savedQuiz),
     });
-  } catch (error) {
-    console.error("Error fetching activity:", error);
+  } catch {
+    console.error("Activity load failed", stage);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }

@@ -307,6 +307,57 @@ describe("Student workbook", () => {
     expect(request.mock.calls[2][1]).toEqual(post);
     expect(JSON.parse(post.body)).toEqual({ spreadsheetData: draft, attemptNumber: 1 });
   });
+  it("protects the pending attempt during a delayed grade check and a missing response", async () => {
+    const prior = { attempts: 1, spreadsheetData: initialData, review: pending };
+    let finish!: (response: Response) => void;
+    request
+      .mockResolvedValueOnce(reply(prior))
+      .mockImplementationOnce(
+        () =>
+          new Promise((resolve) => {
+            finish = resolve;
+          }),
+      )
+      .mockResolvedValueOnce(
+        reply({ ...prior, review: { ...pending, status: "final", score: 9 } }),
+      );
+    await open();
+    fireEvent.click(screen.getByRole("button", { name: "Check review" }));
+    expect(screen.getByRole("button", { name: /Checking review/ })).toBeDisabled();
+    const revise = screen.getByRole("button", { name: "Revise workbook" });
+    expect(revise).toBeDisabled();
+    fireEvent.click(revise);
+    expect(get("B1")).toHaveAttribute("readonly");
+    finish(reply({}, 404));
+    expect(await screen.findByRole("alert")).toHaveTextContent(/could not load/i);
+    expect(screen.getByText(/Waiting for teacher review · Attempt 1/)).toBeVisible();
+    expect(revise).toBeEnabled();
+    fireEvent.click(screen.getByRole("button", { name: "Check review" }));
+    expect(await screen.findByText("Teacher grade · 9 / 10")).toBeVisible();
+    expect(request).toHaveBeenCalledTimes(3);
+    for (const [url, options] of request.mock.calls) {
+      expect(url).toBe("/api/activities/spreadsheet/budget/submit");
+      expect(options.method ?? "GET").toBe("GET");
+      expect(options.signal).toBeInstanceOf(AbortSignal);
+    }
+  });
+
+  it("restores the saved workbook only after the failed read succeeds", async () => {
+    const draft = structuredClone(initialData);
+    draft[1][1].value = "=4*2";
+    request
+      .mockRejectedValueOnce(new DOMException("Read expired", "TimeoutError"))
+      .mockResolvedValueOnce(reply({ attempts: 0, draftData: draft, draftRevision: 1 }));
+    render(<SpreadsheetEvaluator activity={activity} />);
+    expect(await screen.findByRole("alert")).toHaveTextContent(/could not load/i);
+    expect(screen.queryByRole("button", { name: "Submit for review" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Cost" }));
+    fireEvent.focus(get("B1"));
+    expect(get("Formula for B1")).toHaveValue("=4*2");
+    expect(request).toHaveBeenCalledTimes(2);
+  });
+
   it("shows observed defense feedback only for the selected submission", async () => {
     const reviewed = {
       status: "final",

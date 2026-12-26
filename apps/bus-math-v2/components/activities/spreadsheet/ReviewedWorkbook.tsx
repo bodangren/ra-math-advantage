@@ -54,7 +54,7 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
-  const [reload, setReload] = useState(0);
+  const [reload, setReload] = useState({ attempt: 0 });
   const key = useRef<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const revision = useRef(0);
@@ -65,10 +65,15 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
     let live = true;
     async function load() {
       try {
-        const result = await fetch(base + "/submit", { cache: "no-store" });
+        const result = await fetch(base + "/submit", {
+          cache: "no-store",
+          signal: AbortSignal.timeout(20_000),
+        });
         if (!result.ok && result.status !== 404) throw new Error();
         const saved = result.ok ? await result.json() : {};
         if (!live) return;
+        // A missing or older response cannot replace an attempt already on screen.
+        if ((saved.attempts ?? 0) < reload.attempt) throw new Error();
         revision.current = saved.draftRevision ?? 0;
         setData(saved.draftData ?? saved.spreadsheetData ?? initialData);
         setHistory(saved.attemptHistory ?? []);
@@ -80,6 +85,8 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
         setError("");
       } catch {
         if (live) setError("Could not load your workbook. Try again.");
+      } finally {
+        if (live) setBusy(false);
       }
     }
     void load();
@@ -87,6 +94,12 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
       live = false;
     };
   }, [base, initialData, reload, activity.id, onRestored]);
+
+  function reloadWorkbook() {
+    setBusy(true);
+    setError("");
+    setReload({ attempt });
+  }
 
   function save() {
     clearTimeout(timer.current);
@@ -251,7 +264,10 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
   if (!data)
     return error ? (
       <div role="alert">
-        {error} <Button onClick={() => setReload((value) => value + 1)}>Retry</Button>
+        {error}{" "}
+        <Button onClick={reloadWorkbook} disabled={busy}>
+          Retry
+        </Button>
       </div>
     ) : (
       <p role="status">Loading workbook…</p>
@@ -405,13 +421,14 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
           (review ? (
             <>
               {review.status === "pending" && (
-                <Button variant="outline" onClick={() => setReload((value) => value + 1)}>
-                  Check review
+                <Button variant="outline" onClick={reloadWorkbook} disabled={busy}>
+                  {busy ? "Checking review…" : "Check review"}
                 </Button>
               )}
               {attempt < limit ? (
                 <Button
                   variant="outline"
+                  disabled={busy}
                   onClick={(event) => {
                     const workbook = event.currentTarget.closest("section");
                     // Enable the cells before moving focus off the button that becomes Submit.

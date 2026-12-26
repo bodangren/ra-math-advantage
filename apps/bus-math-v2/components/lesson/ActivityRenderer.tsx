@@ -1,10 +1,11 @@
 "use client";
 
-import { Suspense, lazy, createElement, useCallback, useEffect, useState } from "react";
+import { Suspense, lazy, createElement, useCallback, useEffect, useRef, useState } from "react";
 import { Loader2 } from "lucide-react";
 
 import { getActivityComponent } from "@/lib/activities/registry";
 import type { Activity } from "@/lib/schemas/validators";
+import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -104,7 +105,9 @@ export function ActivityRenderer({
     | null
   >(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [failure, setFailure] = useState<"retry" | "signin" | "unavailable">();
+  const [reload, setReload] = useState(0);
+  const title = useRef<HTMLDivElement>(null);
   const [submissionResult, setSubmissionResult] = useState<AssessmentResponse | null>(null);
   const [submissionError, setSubmissionError] = useState<string | null>(null);
   const [remainingWork, setRemainingWork] = useState(false);
@@ -156,28 +159,32 @@ export function ActivityRenderer({
     async function fetchActivity() {
       try {
         setLoading(true);
-        setError(null);
-
-        // Fetch activity from API
-        const response = await fetch(`/api/activities/${activityId}`);
-
+        setFailure(undefined);
+        const response = await fetch(`/api/activities/${activityId}`, {
+          cache: "no-store",
+          signal: AbortSignal.timeout(20_000),
+        });
+        if (!active) return;
         if (!response.ok) {
-          throw new Error(`Failed to fetch activity: ${response.statusText}`);
+          if (response.status === 401) setFailure("signin");
+          else if ([400, 403, 404].includes(response.status)) setFailure("unavailable");
+          else setFailure("retry");
+          return;
         }
-
         const data = await response.json();
         if (!active) return;
+        if (!data) {
+          setFailure("unavailable");
+          return;
+        }
         setActivity(data);
         if (
           !preview &&
-          data &&
           (data.quizReview?.passed || data.peerReview || data.journalReview?.submitted)
         )
           onActivitySaved?.(activityId);
-      } catch (err) {
-        if (!active) return;
-        console.error("Error fetching activity:", err);
-        setError(err instanceof Error ? err.message : "Unknown error");
+      } catch {
+        if (active) setFailure("retry");
       } finally {
         if (active) setLoading(false);
       }
@@ -187,7 +194,11 @@ export function ActivityRenderer({
     return () => {
       active = false;
     };
-  }, [activityId, onActivitySaved, preview]);
+  }, [activityId, onActivitySaved, preview, reload]);
+
+  useEffect(() => {
+    if (reload && !loading && document.activeElement === document.body) title.current?.focus();
+  }, [reload, loading]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -346,18 +357,34 @@ export function ActivityRenderer({
   if (loading) {
     return (
       <Card className="my-4">
-        <CardContent className="py-8 flex items-center justify-center">
-          <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+        <CardContent role="status" className="py-8 flex items-center justify-center gap-2">
+          <Loader2 aria-hidden="true" className="h-6 w-6 animate-spin text-muted-foreground" />
+          Loading activity…
         </CardContent>
       </Card>
     );
   }
 
-  if (error || !activity) {
+  if (failure || !activity) {
     return (
-      <Card className="my-4 border-red-200 bg-red-50">
-        <CardContent className="py-4">
-          <p className="text-red-700">Failed to load activity: {error || "Activity not found"}</p>
+      <Card className="my-4">
+        <CardContent className="space-y-3 py-4">
+          <p role="alert" className="text-destructive">
+            {failure === "signin"
+              ? "Sign in again to open this activity."
+              : failure === "retry"
+                ? "We could not load this activity. Check your connection and try again."
+                : "This activity is unavailable. Ask your teacher for help."}
+          </p>
+          {failure === "retry" && (
+            <Button
+              type="button"
+              className="min-h-11"
+              onClick={() => setReload((value) => value + 1)}
+            >
+              Retry activity
+            </Button>
+          )}
         </CardContent>
       </Card>
     );
@@ -385,7 +412,9 @@ export function ActivityRenderer({
     return (
       <Card className="my-4">
         <CardHeader>
-          <CardTitle>{activity.displayName}</CardTitle>
+          <CardTitle ref={title} tabIndex={-1}>
+            {activity.displayName}
+          </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <p>{instructions ?? description ?? activity.description}</p>
@@ -413,7 +442,9 @@ export function ActivityRenderer({
     <Card className="my-4">
       <CardHeader>
         <div className="flex items-center justify-between">
-          <CardTitle>{activity.displayName}</CardTitle>
+          <CardTitle ref={title} tabIndex={-1}>
+            {activity.displayName}
+          </CardTitle>
           {required && <Badge variant="destructive">Required</Badge>}
         </div>
         {activity.description && (
