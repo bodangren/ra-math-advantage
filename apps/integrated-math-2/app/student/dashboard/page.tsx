@@ -1,11 +1,8 @@
 import Link from "next/link";
 import { requireStudentSessionClaims } from "@/lib/auth/server";
-import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import type { Id } from "@/convex/_generated/dataModel";
+import { assignedLessons, lessonPath } from "@/lib/assigned-lessons";
 import { joinClass } from "./actions";
-function lessonPath({ slug, assignmentId }: { slug: string; assignmentId: string }) {
-  return `/student/lessons/${encodeURIComponent(slug)}?assignmentId=${encodeURIComponent(assignmentId)}`;
-}
 export default async function StudentDashboard({
   searchParams,
 }: {
@@ -13,9 +10,7 @@ export default async function StudentDashboard({
 }) {
   const { join } = await searchParams;
   const claims = await requireStudentSessionClaims("/student/dashboard");
-  const lessons = await fetchInternalQuery(internal.student.getDashboardData, {
-    userId: claims.sub as Id<"profiles">,
-  });
+  const lessons = await assignedLessons(claims.sub as Id<"profiles">);
   const next = lessons.find((lesson) => lesson.completed < lesson.total);
   const joinError =
     join === "invalid_class"
@@ -87,7 +82,7 @@ export default async function StudentDashboard({
           <ul className="space-y-4">
             {lessons.map((lesson) => (
               <li className="card-surface p-5 [overflow-wrap:anywhere]" key={lesson.assignmentId}>
-                <Link href={lessonPath(lesson)}>
+                <Link className="underline" href={lessonPath(lesson)}>
                   {lesson.className} · {lesson.unitNumber}.{lesson.orderIndex} {lesson.title}
                 </Link>
                 <p>

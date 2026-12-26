@@ -1,15 +1,16 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
-import { expect, it, vi } from "vitest";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { beforeEach, expect, it, vi } from "vitest";
 import StudentDashboard from "@/app/student/dashboard/page";
 import LessonPage from "@/app/student/lessons/[slug]/page";
 
-const { query, guard } = vi.hoisted(() => ({
+const { query, guard, refresh } = vi.hoisted(() => ({
   query: vi.fn(),
+  refresh: vi.fn(),
   guard: vi.fn(async () => ({ sub: "student" })),
 }));
 vi.mock("@/app/student/dashboard/actions", () => ({ joinClass: vi.fn() }));
 vi.mock("next/navigation", () => ({
-  useRouter: () => ({}),
+  useRouter: () => ({ refresh }),
   notFound: () => {
     throw Error("No lesson");
   },
@@ -22,6 +23,9 @@ vi.mock("@/lib/convex/server", () => ({
   internal: { student: { getDashboardData: "dashboard" }, learning: { getLesson: "getLesson" } },
 }));
 
+beforeEach(() => {
+  query.mockReset();
+});
 it.each([
   ["module-1-lesson-2", 1],
   ["module-4-lesson-3", 1],
@@ -121,8 +125,20 @@ const shared = {
     },
   ],
 };
-const first = { ...shared, className: "Morning", assignmentId: "first", completed: 1 };
-const second = { ...shared, className: "Afternoon", assignmentId: "second", completed: 0 };
+const first = {
+  ...shared,
+  classId: "early",
+  className: "Morning",
+  assignmentId: "first",
+  completed: 1,
+};
+const second = {
+  ...shared,
+  classId: "late",
+  className: "Afternoon",
+  assignmentId: "second",
+  completed: 0,
+};
 const params = Promise.resolve({ slug: shared.slug });
 it("shows the current task before the worksheet and checks, with a return link to the work", async () => {
   query.mockResolvedValueOnce(second);
@@ -138,6 +154,8 @@ it("shows the current task before the worksheet and checks, with a return link t
     "href",
     "/student/dashboard",
   );
+  expect(screen.getByRole("link", { name: "My lessons" })).toHaveClass("underline");
+  expect(worksheet).toHaveClass("underline");
   const start = document.getElementById("lesson-work");
   expect(start).toHaveAttribute("tabindex", "-1");
   expect(start).toContainElement(work);
@@ -147,9 +165,125 @@ it("shows the current task before the worksheet and checks, with a return link t
     "#lesson-work",
   );
 });
+it("resumes the open phase and lists locked phase titles once after the action", async () => {
+  const current = shared.phases[0];
+  const locked = {
+    ...current,
+    unlocked: false,
+    sections: [{ kind: "text", markdown: "Hidden text" }],
+  };
+  query.mockResolvedValueOnce({
+    ...first,
+    phases: [
+      { ...current, completed: true, title: "Explore", sections: [], id: "past" },
+      { ...current, number: 2 },
+      { ...locked, title: "Practice", id: "next", number: 3 },
+      { ...locked, title: "Reflect", id: "last", number: 4 },
+    ],
+  });
+  render(await LessonPage({ params }));
+  expect(screen.getByText("1. Explore — Complete")).toBeVisible();
+  expect(screen.getByRole("heading", { name: "2. Test" })).toBeVisible();
+  const action = screen.getByRole("button", { name: "Complete this phase" });
+  const list = screen.getByRole("list", { name: "Locked phases" });
+  expect(action.compareDocumentPosition(list)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  expect(
+    within(list)
+      .getAllByRole("listitem")
+      .map((item) => item.textContent),
+  ).toEqual(["3. Practice", "4. Reflect"]);
+  expect(screen.getByText("Complete the current phase to unlock the next phase.")).toBeVisible();
+  expect(
+    screen.queryByText(/Complete the previous phase first|Hidden text|Lesson complete/),
+  ).toBeNull();
+  expect(screen.queryByRole("link", { name: /Next lesson/ })).toBeNull();
+  expect(query).toHaveBeenCalledTimes(1);
+});
+const finished = { ...first, phases: [{ ...shared.phases[0], completed: true, sections: [] }] };
+const later = {
+  ...first,
+  slug: "module-10-lesson-2",
+  orderIndex: 2,
+  unitNumber: 10,
+  title: "Radicals",
+  assignmentId: "later",
+  completed: 1,
+  total: 3,
+};
+it("focuses the completion message only after a successful final phase refresh", async () => {
+  const send = vi
+    .spyOn(globalThis, "fetch")
+    .mockResolvedValueOnce(Response.json({ success: true }));
+  try {
+    query
+      .mockResolvedValueOnce(first)
+      .mockResolvedValueOnce(finished)
+      .mockResolvedValueOnce([first, later]);
+    const view = render(await LessonPage({ params }));
+    fireEvent.click(screen.getByRole("button", { name: "Complete this phase" }));
+    await waitFor(() => expect(refresh).toHaveBeenCalledTimes(1));
+    expect(screen.queryByText("Lesson complete.")).toBeNull();
+    view.rerender(await LessonPage({ params }));
+    expect(screen.getByText("Lesson complete.")).toHaveFocus();
+  } finally {
+    send.mockRestore();
+  }
+});
+it("uses the resolved assignment to continue in the same class after completion", async () => {
+  query
+    .mockResolvedValueOnce(finished)
+    .mockResolvedValueOnce([
+      { ...later, assignmentId: "earlier", unitNumber: 1 },
+      first,
+      { ...later, classId: "different", assignmentId: "elsewhere" },
+      { ...later, assignmentId: "done", completed: 3 },
+      later,
+    ]);
+  render(await LessonPage({ params }));
+  expect(query).toHaveBeenLastCalledWith("dashboard", {
+    userId: "student",
+    now: expect.any(Number),
+  });
+  expect(screen.getByText("Lesson complete.")).toBeVisible();
+  expect(screen.getByText("Lesson complete.")).not.toHaveFocus();
+  const next = screen.getByRole("link", { name: /Next lesson.*Radicals/ });
+  expect(next).toHaveAttribute("href", "/student/lessons/module-10-lesson-2?assignmentId=later");
+  expect(next).toHaveClass("underline");
+  expect(screen.getByRole("link", { name: "Back to My lessons" })).toHaveAttribute(
+    "href",
+    "/student/dashboard",
+  );
+});
+it.each([
+  [first],
+  [later],
+  [first, { ...later, classId: "different" }],
+  [{ ...first, completed: 0 }, later],
+])("shows only the return link if no valid later assignment exists (%#)", async (...rows) => {
+  query.mockResolvedValueOnce(finished).mockResolvedValueOnce(rows);
+  render(await LessonPage({ params }));
+  expect(screen.queryByRole("link", { name: /Next lesson/ })).toBeNull();
+  expect(screen.getByRole("link", { name: "Back to My lessons" })).toHaveClass("underline");
+});
+it("never treats missing work as completion", async () => {
+  query.mockResolvedValueOnce({ ...first, phases: [] });
+  render(await LessonPage({ params }));
+  expect(screen.queryByText("Lesson complete.")).toBeNull();
+  expect(screen.queryByRole("link", { name: /Next lesson/ })).toBeNull();
+  expect(query).toHaveBeenCalledTimes(1);
+});
 it("distinguishes the two assignments and continues the unfinished class", async () => {
   query.mockResolvedValueOnce([first, second]);
   render(await StudentDashboard({ searchParams: Promise.resolve({}) }));
+  expect(query).toHaveBeenLastCalledWith("dashboard", {
+    userId: "student",
+    now: expect.any(Number),
+  });
+  expect(
+    within(screen.getByRole("list"))
+      .getAllByRole("link")
+      .every((link) => link.classList.contains("underline")),
+  ).toBe(true);
   for (const row of [first, second]) {
     const links = screen.getAllByRole("link", { name: new RegExp(row.className) });
     expect(links).toHaveLength(row.completed ? 1 : 2);
@@ -275,6 +409,7 @@ it("does not resolve an invalid or repeated assignment as an older link", async 
 it("directs a student with an unavailable lesson link to select a class", async () => {
   const { default: ChooseAssignment } = await import("@/app/student/lessons/[slug]/not-found");
   render(<ChooseAssignment />);
+  expect(screen.getByRole("link", { name: "My lessons" })).toHaveClass("underline");
   expect(screen.getByText(/choose your class/i)).toBeVisible();
   expect(screen.getByRole("link", { name: "My lessons" })).toHaveAttribute(
     "href",

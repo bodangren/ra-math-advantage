@@ -53,7 +53,7 @@ async function releaseToClass(lessons: typeof course) {
   const load = (slug: string): Promise<FunctionReturnType<typeof internal.learning.getLesson>> =>
     invoke(getLesson, ctx, { userId, slug });
   const dashboard = (): Promise<FunctionReturnType<typeof internal.student.getDashboardData>> =>
-    invoke(getDashboardData, ctx, { userId });
+    invoke(getDashboardData, ctx, { userId, now: Date.now() });
 
   await invoke(seedStandards, ctx, {});
   const standards = [

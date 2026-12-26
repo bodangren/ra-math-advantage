@@ -85,10 +85,11 @@ it("uses the published revision and its progress after more than 100 revisions",
     phaseId,
     status: "completed",
   });
-  expect(await invoke(getDashboardData, t.ctx, { userId: student })).toEqual([
+  expect(await invoke(getDashboardData, t.ctx, { userId: student, now: 30 })).toEqual([
     {
       id: lessonId,
       assignmentId,
+      classId: t.tables.classes[0]._id,
       className: "First",
       title: "Published title",
       slug: "example",
@@ -102,7 +103,7 @@ it("uses the published revision and its progress after more than 100 revisions",
     title: "Published title",
   });
   await t.db.patch(teacherCredential, { isActive: false });
-  expect(await invoke(getDashboardData, t.ctx, { userId: student })).toEqual([]);
+  expect(await invoke(getDashboardData, t.ctx, { userId: student, now: 30 })).toEqual([]);
   await expect(invoke(getLesson, t.ctx, { userId: student, slug: "example" })).resolves.toBeNull();
 });
 
@@ -142,9 +143,16 @@ it("shows a separate row for each class and counts only its current work", async
     phaseId: otherPhase,
     lessonId: "different",
   });
-  const dashboard = () => invoke(getDashboardData, ctx, { userId: student });
+  const dashboard = () => invoke(getDashboardData, ctx, { userId: student, now: 50 });
   const first = { id: lessonId, assignmentId, className: "First", total: 2, completed: 1 };
-  const next = { id: lessonId, assignmentId: second, className: "Second", total: 2, completed: 0 };
+  const next = {
+    id: lessonId,
+    classId,
+    assignmentId: second,
+    className: "Second",
+    total: 2,
+    completed: 0,
+  };
   expect(await dashboard()).toMatchObject([first, next]);
   await db.patch(beforeJoin, { completedAt: 30 });
   expect(await dashboard()).toMatchObject([first, { ...next, completed: 1 }]);
@@ -164,14 +172,14 @@ it("rejects duplicate progress for a phase within the same assignment", async ()
   };
   await db.insert("student_progress", row);
   await db.insert("student_progress", row);
-  await expect(invoke(getDashboardData, ctx, { userId: student })).rejects.toThrow(
+  await expect(invoke(getDashboardData, ctx, { userId: student, now: 20 })).rejects.toThrow(
     "duplicate_progress",
   );
 });
 
 it("requires a valid enrollment and assignment window even when the phase has a completion time", async () => {
   const { db, ctx, student, assignmentId, phaseId, tables } = await setup();
-  const dashboard = () => invoke(getDashboardData, ctx, { userId: student });
+  const dashboard = () => invoke(getDashboardData, ctx, { userId: student, now: 20 });
   const progress = await db.insert("student_progress", {
     userId: student,
     phaseId,
@@ -182,8 +190,23 @@ it("requires a valid enrollment and assignment window even when the phase has a 
   await db.patch(progress, { completedAt: 20 });
   expect(await dashboard()).toMatchObject([{ completed: 1 }]);
   await db.patch(assignmentId, { assignedAt: -Infinity });
-  expect(await dashboard()).toMatchObject([{ completed: 0 }]);
+  expect(await dashboard()).toEqual([]);
   await db.patch(assignmentId, { assignedAt: 20 });
   await db.patch(tables.class_enrollments[0]._id, { enrolledAt: -Infinity });
-  expect(await dashboard()).toMatchObject([{ completed: 0 }]);
+  expect(await dashboard()).toEqual([]);
+});
+
+it("offers only open assignments with a published lesson in an active class", async () => {
+  const { db, ctx, student, version, tables, assignmentId } = await setup();
+  const dashboard = (now: number) => invoke(getDashboardData, ctx, { userId: student, now });
+  expect(await dashboard(19)).toEqual([]);
+  expect(await dashboard(20)).toMatchObject([{ assignmentId }]);
+  await db.patch(tables.class_enrollments[0]._id, { enrolledAt: 22 });
+  expect(await dashboard(21)).toEqual([]);
+  expect(await dashboard(22)).toMatchObject([{ assignmentId }]);
+  await db.patch(version, { status: "draft" });
+  expect(await dashboard(22)).toEqual([]);
+  await db.patch(version, { status: "published" });
+  await db.patch(tables.classes[0]._id, { archived: true });
+  expect(await dashboard(22)).toEqual([]);
 });

@@ -1,6 +1,8 @@
 "use client";
 import { LessonStandards } from "./LessonStandards";
 import { useRef, useState } from "react";
+import Link from "next/link";
+import { Lock } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { MarkdownRenderer } from "@math-platform/lesson-renderer";
 import type { FunctionReturnType } from "convex/server";
@@ -211,17 +213,27 @@ function Question({
     </>
   );
 }
-export function LearningSession({ lesson }: { lesson: Lesson }) {
+export function LearningSession({
+  lesson,
+  nextLesson,
+}: {
+  lesson: Lesson;
+  nextLesson?: { title: string; href: string };
+}) {
   const router = useRouter();
   const [message, setMessage] = useState("");
   const [pending, setPending] = useState(false);
   const current = lesson.phases.find((phase) => phase.unlocked && !phase.completed);
+  const locked = lesson.phases.filter((phase) => !phase.unlocked);
+  const completed = lesson.phases.filter((phase) => phase.completed).length;
+  const focusCompletion = useRef(false);
   async function complete() {
     if (!current) return;
     setPending(true);
     setMessage("");
     try {
       await save({ operation: "complete", assignmentId: lesson.assignmentId, phaseId: current.id });
+      focusCompletion.current = completed + 1 === lesson.phases.length;
       router.refresh();
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Could not save progress.");
@@ -232,57 +244,90 @@ export function LearningSession({ lesson }: { lesson: Lesson }) {
   return (
     <div className="space-y-8 [&_.katex-display]:overflow-x-auto">
       <p>
-        {lesson.phases.filter((p) => p.completed).length} of {lesson.phases.length} phases complete
+        {completed} of {lesson.phases.length} phases complete
       </p>
-      {lesson.phases.map((phase) => (
-        <section key={phase.id} aria-label={phase.title}>
-          {phase.completed ? (
-            <details>
-              <summary>
-                {phase.number}. {phase.title} — Complete
-              </summary>
-              {phase.sections.map((section, i) =>
-                section.kind === "text" ? (
-                  <MarkdownRenderer key={i} content={section.markdown} />
-                ) : (
-                  <p key={section.id}>Practice complete.</p>
-                ),
-              )}
-            </details>
-          ) : phase.id === current?.id ? (
-            <>
-              <h2 className="text-2xl font-display mb-4">
-                {phase.number}. {phase.title}
-              </h2>
-              {phase.sections.map((section, i) =>
-                section.kind === "text" ? (
-                  <MarkdownRenderer key={i} content={section.markdown} />
-                ) : (
-                  <Question
-                    key={section.id}
-                    question={section}
-                    assignmentId={lesson.assignmentId}
-                    phaseId={phase.id}
-                    onCorrect={() => setMessage("")}
-                  />
-                ),
-              )}
-            </>
-          ) : (
-            <p className="text-muted-text">
-              {phase.number}. {phase.title} — Complete the previous phase first.
-            </p>
+      {completed > 0 && completed === lesson.phases.length && (
+        <div className="space-y-3 [overflow-wrap:anywhere]">
+          <p
+            role="status"
+            tabIndex={-1}
+            ref={(node) => {
+              if (node && focusCompletion.current) {
+                focusCompletion.current = false;
+                node.focus();
+              }
+            }}
+          >
+            Lesson complete.
+          </p>
+          {nextLesson && (
+            <Link className="block underline font-medium" href={nextLesson.href}>
+              Next lesson: {nextLesson.title}
+            </Link>
           )}
-        </section>
-      ))}
-      {current ? (
+          <Link className="block underline" href="/student/dashboard">
+            Back to My lessons
+          </Link>
+        </div>
+      )}
+      {lesson.phases
+        .filter((phase) => phase.unlocked)
+        .map((phase) => (
+          <section key={phase.id} aria-label={phase.title}>
+            {phase.completed ? (
+              <details>
+                <summary>
+                  {phase.number}. {phase.title} — Complete
+                </summary>
+                {phase.sections.map((section, i) =>
+                  section.kind === "text" ? (
+                    <MarkdownRenderer key={i} content={section.markdown} />
+                  ) : (
+                    <p key={section.id}>Practice complete.</p>
+                  ),
+                )}
+              </details>
+            ) : phase.id === current?.id ? (
+              <>
+                <h2 className="text-2xl font-display mb-4">
+                  {phase.number}. {phase.title}
+                </h2>
+                {phase.sections.map((section, i) =>
+                  section.kind === "text" ? (
+                    <MarkdownRenderer key={i} content={section.markdown} />
+                  ) : (
+                    <Question
+                      key={section.id}
+                      question={section}
+                      assignmentId={lesson.assignmentId}
+                      phaseId={phase.id}
+                      onCorrect={() => setMessage("")}
+                    />
+                  ),
+                )}
+              </>
+            ) : null}
+          </section>
+        ))}
+      {current && (
         <button className="btn-primary" disabled={pending} onClick={complete}>
           {pending ? "Saving..." : "Complete this phase"}
         </button>
-      ) : (
-        <p role="status">Lesson complete.</p>
       )}
       <p role="alert">{message}</p>
+      {locked.length > 0 && (
+        <div className="space-y-2">
+          <p>Complete the current phase to unlock the next phase.</p>
+          <ul aria-label="Locked phases" className="space-y-1 text-sm">
+            {locked.map((phase) => (
+              <li key={phase.id} className="flex items-start gap-2">
+                <Lock aria-hidden="true" className="mt-1 size-4 shrink-0" />
+                {phase.number}. {phase.title}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {!!lesson.standards?.length && (
         <details>
           <summary className="cursor-pointer font-medium">Common Core lesson codes</summary>

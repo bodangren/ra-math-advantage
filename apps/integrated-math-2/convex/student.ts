@@ -95,11 +95,12 @@ async function publishedLesson(ctx: QueryCtx, lessonId: Id<"lessons">) {
 }
 
 export const getDashboardData = internalQuery({
-  args: { userId: v.id("profiles") },
+  args: { userId: v.id("profiles"), now: v.number() },
   returns: v.array(
     v.object({
       id: v.id("lessons"),
       assignmentId: v.id("class_lessons"),
+      classId: v.id("classes"),
       className: v.string(),
       title: v.string(),
       slug: v.string(),
@@ -112,6 +113,7 @@ export const getDashboardData = internalQuery({
   handler: async (ctx, args) => {
     const user = await activeAccount(ctx, args.userId);
     if (!user || user.role !== "student") throw new ConvexError("not_allowed");
+    if (!Number.isFinite(args.now)) return [];
     const enrollments = await ctx.db
       .query("class_enrollments")
       .withIndex("by_student_status", (q) => q.eq("studentId", args.userId).eq("status", "active"))
@@ -119,7 +121,12 @@ export const getDashboardData = internalQuery({
     const lessons = new Map<Id<"lessons">, Awaited<ReturnType<typeof publishedLesson>>>();
     const result = [];
     for (const enrollment of enrollments) {
-      if (enrollment.status !== "active") continue;
+      if (
+        enrollment.status !== "active" ||
+        !Number.isFinite(enrollment.enrolledAt) ||
+        enrollment.enrolledAt > args.now
+      )
+        continue;
       const classroom = await ctx.db.get(enrollment.classId);
       const teacher = classroom ? await activeAccount(ctx, classroom.teacherId) : null;
       if (
@@ -136,17 +143,24 @@ export const getDashboardData = internalQuery({
         .take(200);
       const groups = [];
       for (const row of assigned) {
+        if (!Number.isFinite(row.assignedAt) || row.assignedAt > args.now) continue;
         if (!lessons.has(row.lessonId))
           lessons.set(row.lessonId, await publishedLesson(ctx, row.lessonId));
         const lesson = lessons.get(row.lessonId);
-        if (lesson) groups.push({ ...lesson, assignmentId: row._id, assignedAt: row.assignedAt });
+        if (lesson?.total)
+          groups.push({ ...lesson, assignmentId: row._id, assignedAt: row.assignedAt });
       }
       const counts = await completedCounts(ctx, args.userId, groups, enrollment.enrolledAt);
       for (const [
         index,
         { phaseIds: _phaseIds, assignedAt: _assignedAt, ...row },
       ] of groups.entries()) {
-        result.push({ ...row, className: classroom.name, completed: counts[index] });
+        result.push({
+          ...row,
+          classId: classroom._id,
+          className: classroom.name,
+          completed: counts[index],
+        });
       }
     }
     return result.sort((a, b) => a.unitNumber - b.unitNumber || a.orderIndex - b.orderIndex);

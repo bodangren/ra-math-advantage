@@ -220,7 +220,7 @@ it("keeps a current class accessible after more than 100 closed enrollments", as
   await expect(
     invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.first }),
   ).resolves.toBeNull();
-  const dashboard = await invoke(getDashboardData, t.ctx, { userId: t.user });
+  const dashboard = await invoke(getDashboardData, t.ctx, { userId: t.user, now: Date.now() });
   expect(dashboard).toHaveLength(1);
 });
 
