@@ -7153,3 +7153,183 @@ test("open a matching IM3 method after one missed step and keep the assigned tar
     assert.equal(await page.inputValue("#component"), "return");
   }
 });
+
+test("compare earlier IM2 answers with only the reviewed IM3 operations", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 820 } });
+  page.setDefaultTimeout(3000);
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  const load = (name) => JSON.parse(readFileSync(new URL("../../../apps/" + name, import.meta.url), "utf8"));
+  const credit = load("integrated-math-3/curriculum/skill-graph/im3-independent-practice-credit.json");
+  const questions = load("integrated-math-2/curriculum/questions.json");
+  const steps = load("integrated-math-2/curriculum/checkpoint-review.json");
+  const bank = JSON.parse(await page.textContent("#im3-checks"));
+  const links = await page.evaluate(() => im2Comparisons);
+  const pairs = new Set();
+  const parts = new Set();
+  for (const [lesson, kind, prompt, ids] of links) {
+    const slug = "module-" + lesson.replace(".", "-lesson-");
+    const source = kind === "checkpoint" ? questions[slug] :
+      kind === "specific" ? steps[slug].specific : steps[slug].step;
+    assert.ok(["checkpoint", "specific", "general"].includes(kind));
+    assert.equal(prompt, source.prompt, lesson);
+    for (const id of ids) {
+      const task = id.slice(0, id.lastIndexOf("."));
+      const field = id.slice(task.length + 1);
+      const probe = bank[task]?.[1][field];
+      assert.ok(probe && credit.assigned[task], id);
+      if (kind === "checkpoint") assert.equal(probe[0], "IM2 Lesson " + lesson, id);
+      const pair = [lesson, kind, id].join("/");
+      assert.ok(!pairs.has(pair), pair);
+      parts.add(id);
+      pairs.add(pair);
+    }
+  }
+  assert.ok(parts.size >= 50);
+  assert.ok(!parts.has("1.6-2.denominator"));
+  assert.ok(!parts.has("5.3-4.crossing-y"));
+  assert.ok(!parts.has("9.2-1.graphCosineFromLengths"));
+  assert.ok(!parts.has("4.5-6.simplified-numerator"));
+  assert.ok(!parts.has("5.3-1.independent-3-answer"));
+  assert.ok(!parts.has("5.3-1.independent-9-answer"));
+  const start = "2026-12-01T10:00:00.000Z";
+  const hint = "2026-12-02T10:00:00.000Z";
+  const at = "2026-12-03T10:00:00.000Z";
+  const later = "2026-12-04T10:00:00.000Z";
+  const attempt = (task, fields, when = at, n = 1) => {
+    const { code, scope, plus } = credit.standards[credit.assigned[task]][0];
+    const max = bank[task][0];
+    const row = [when, ...task.split("-"), n, max - fields.length, max, code, scope, Number(Boolean(plus))];
+    if (fields.length) row.push(fields.join(","));
+    return row.join("\t");
+  };
+  const show = async (course, lines, day = "15", key = "C_1") => {
+    const panel = page.locator("#" + course + "-review");
+    if (!(await panel.evaluate((node) => node.open))) await panel.locator("summary").first().click();
+    await page.fill("#" + course + "-earlier", "2026-12-01");
+    await page.fill("#" + course + "-current", "2026-12-" + day);
+    await page.fill("#" + course + "-evidence", lines.map((line) => "@" + key + "\t" + line).join("\n"));
+    await panel.locator('button[type="submit"]').click();
+  };
+  const consent = page.locator("#bridge-accounts");
+  const matches = page.locator("[data-im2-context]");
+  const before = "IM2\t" + start + "\tmodule-12-lesson-5\t1\t0";
+  const dated = before + "\tspecific\tassisted\tnone\t" + hint + "," + later + "\t-";
+  const discriminant = "IM2\t" + hint + "\tmodule-12-lesson-6\t1\t1";
+  const error = attempt("1.5-4", ["constant"]);
+  const second = attempt("1.6-2", ["denominator", "discriminant"]);
+  await page.fill("#review-key", "C_1");
+  await show("im3", [error, second, second]);
+  assert.ok(await consent.isHidden());
+  await show("im2", [dated, discriminant], "14");
+  assert.match(await page.innerText("#bridge-message"), /same two cutoff dates for IM2 and IM3/);
+  assert.ok(await consent.isHidden());
+  await show("im2", [dated, dated, discriminant, discriminant.replace(hint, later).replace(/\t1$/, "\t0")]);
+  assert.equal(await matches.count(), 0);
+  await consent.check();
+  assert.equal(await matches.count(), 2);
+  const match = (id) => page.locator('a[href="#im3-step-' + id + '"] + [data-im2-context]');
+  const square = match("1.5-4.constant");
+  assert.match(await square.innerText(), /IM2 12.5.*0\/1.*Incorrect, hint given/s);
+  assert.ok((await square.innerText()).includes(questions["module-12-lesson-5"].prompt));
+  assert.ok((await square.innerText()).includes(steps["module-12-lesson-5"].specific.prompt));
+  assert.doesNotMatch(await square.innerText(), /Correct after a hint|2026-12-04/);
+  assert.match(await match("1.6-2.discriminant").innerText(), /IM2 12.6.*1\/1/s);
+  assert.equal(await match("1.6-2.denominator").count(), 0);
+  assert.equal(await page.locator("#im3-review-list option[value=M]").count(), 0);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await consent.uncheck();
+  assert.equal(await matches.count(), 0);
+  await show("im3", [attempt("1.5-4", ["half"])]);
+  assert.ok(!(await consent.isChecked()));
+  await consent.check();
+  assert.equal(await matches.count(), 0);
+  await show("im2", [before + "\tgeneral\tcorrect\tnone\t" + hint + "\t-"]);
+  await consent.check();
+  assert.match(await matches.innerText(), /Correct before a hint/);
+  assert.doesNotMatch(await matches.innerText(), /0\/1/);
+  await show("im3", [error]);
+  assert.equal(await matches.count(), 0);
+  await show("im2", [before + "\tspecific\tassisted\tnone\tpaper.v1\t" + hint + "\tindependent"]);
+  await consent.check();
+  assert.match(await matches.innerText(), /0\/1/);
+  assert.doesNotMatch(await matches.innerText(), /after a hint|without help/);
+  for (const rows of [
+    [attempt("1.5-4", ["constant"], at, 2)],
+    [error, attempt("1.5-4", [], later, 2)],
+    [error, attempt("1.5-4", [], later.replace("-04T", "-21T"), 3)],
+    [error.split("\t").slice(0, 9).join("\t")],
+    [attempt("1.5-4", ["constant"], start)],
+    [attempt("1.5-4", ["constant"], "2026-12-01T11:00:00.000Z")],
+  ]) {
+    await show("im3", rows);
+    await consent.check();
+    assert.equal(await matches.count(), 0, rows.join("\n"));
+  }
+  await show("im3", [error]);
+  await show("im2", [dated.replace(later, hint)]);
+  await consent.check();
+  assert.match(await matches.innerText(), /Correct after a hint/);
+  await page.fill("#im2-evidence", "");
+  assert.ok(await consent.isHidden());
+  assert.equal(await matches.count(), 0);
+  await show("im2", [dated], "15", "B_2");
+  assert.ok(await consent.isHidden());
+  await show("im2", [dated]);
+  await consent.check();
+  await page.click("#im3-clear");
+  assert.ok(await consent.isHidden());
+  assert.equal(await matches.count(), 0);
+  await show("im3", [attempt("1.5-4", ["constant"], hint), attempt("1.5-4", ["constant"], later, 2)]);
+  await show("im2", [before.replace(start, at)]);
+  await consent.check();
+  assert.match(await square.innerText(), /Before IM3 correction 1 · 2026-12-04T.*IM2 12.5.*2026-12-03T/s);
+  const grouped = new Map();
+  const expected = new Map();
+  for (const [lesson, kind, prompt, ids] of links) {
+    if (!grouped.has(lesson)) grouped.set(lesson, new Set());
+    if (kind !== "checkpoint") grouped.get(lesson).add(kind);
+    for (const id of ids) {
+      if (!expected.has(id)) expected.set(id, []);
+      expected.get(id).push(prompt);
+    }
+  }
+  const history = [];
+  for (const [lesson, kinds] of grouped) {
+    const prefix = "IM2\t" + start + "\tmodule-" + lesson.replace(".", "-lesson-") + "\t";
+    history.push(prefix + "1\t1");
+    let n = 2;
+    for (const kind of kinds) history.push(prefix + n++ + "\t0\t" + kind + "\tcorrect\tnone\t" + hint + "\t-");
+  }
+  await show("im2", history);
+  // Exercise every supported field. Include the missed setup separately on the next pass.
+  const exercises = Object.entries(bank).filter(([task]) => credit.assigned[task]);
+  const rows = exercises.map(([task, [, checks]]) => {
+    const fields = Object.keys(checks);
+    return attempt(task, ["1.5-4", "1.5-5", "1.5-7", "1.5-8"].includes(task)
+      ? ["constant"] : fields);
+  });
+  await show("im3", rows);
+  await consent.check();
+  const actual = () => matches.evaluateAll((nodes) => nodes.map((node) =>
+    [node.previousElementSibling.hash.slice("#im3-step-".length), node.textContent]));
+  const seen = new Map(await actual());
+  assert.equal(seen.size, expected.size - 1);
+  for (const [id, prompts] of expected) {
+    if (id === "1.5-4.half") continue;
+    for (const prompt of prompts) assert.ok(seen.get(id)?.includes(prompt), id + " · " + prompt);
+  }
+  await show("im3", [
+    attempt("1.5-4", ["constant", "half"]),
+    attempt("1.5-5", ["constant", "move"]),
+    attempt("1.5-7", ["constant", "divide"]),
+    attempt("1.5-8", ["constant"]).replace("\t6\t7\t", "\t5\t7\t"),
+  ]);
+  await consent.check();
+  assert.deepEqual((await actual()).map(([id]) => id), ["1.5-4.half"]);
+  await page.locator('#im2-review button[type="reset"]').click();
+  assert.equal(await matches.count(), 0);
+  assert.ok(await consent.isHidden());
+});

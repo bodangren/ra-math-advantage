@@ -2294,6 +2294,24 @@ Each step has up to 24 extra questions. After the last question, give individual
 
 These questions affect only the practice count. They do not change the original score or grant mastery, placement or transfer credit. The student and teacher can see the last submitted answer. Optional work under **Practice with a different problem** stays separate.
 
+### Compare IM2 answers with IM3 errors on 26 December
+
+Use this comparison to select the next question for a student. For example, Integrated Math 3 (IM3) Exercise 1.6-2 asks for the discriminant and the denominator of the quadratic formula. Integrated Math 2 (IM2) Lesson 12.6 tests the discriminant. The report shows that checkpoint beside a missed discriminant. It omits it beside a missed denominator.
+
+1. Check both accounts against the school records. Select one student. Use one class per course. Copy every relevant page of each export.
+2. Open **Student progress**. Use the same temporary review key and cutoff dates for **Review IM2 checkpoints** and **Review IM3 work**.
+3. Run both reviews. Under the IM3 form, confirm that both accounts belong to the same student.
+4. Find **Earlier IM2 work** under a missed step. Check the IM3 attempt and date. A student can do IM2 work between the first error and an IM3 correction.
+5. Compare the IM2 question with the marked step. Check the setup first. Ask the student to solve a different problem without help. Some questions repeat.
+6. If the student needs help, teach the earlier step. Give a new IM3 problem. Keep the grade and the standard decision separate.
+7. Select **Clear student work** before you change students.
+
+The comparison uses the latest IM3 attempt through the current cutoff. The attempt must fall in the current period. The report needs the missed step code. It skips known gaps in the IM3 history. It cannot detect an omitted final page. A missing comparison gives no information about mastery.
+
+Each IM2 result must precede that IM3 attempt. A checkpoint score applies to the original question. A follow-up result applies only to the question beside it. If a student received a hint before the IM3 attempt and answered later, the comparison shows only the first miss and hint. It excludes undated follow-up answers, return problems and paper observations.
+
+**Coverage.** The comparison uses 17 checkpoints and 24 follow-up questions from 25 IM2 lessons. It covers 90 steps in 53 IM3 exercises across all nine modules. Of the 396 steps that refer to IM2 lessons, 64 have a reviewed comparison. The other 26 comparisons cover steps that refer to IM1 and recur in IM2. A lesson reference alone does not establish a match. The report gives no automatic credit.
+
 ### Compare IM1 steps with IM2 errors on 26 December
 
 A student can calculate a mean when working with data and then miss the mean of the two parallel sides of a trapezoid. Check the earlier work before assigning another lesson on means.
