@@ -1,6 +1,8 @@
 # Integrated Math 2 bridge to complex numbers
 
-**Curriculum proposal for January 2027.** Use this teacher copy after the real-number examples in Integrated Math 2 (IM2) lesson 12.5. The questions below are new course supplements. They use methods from Integrated Math 3 (IM3). Approval of the proposed placement, delivery in the student app, and verification with students remain open.
+**Proposed placement for January 2027.** Use this teacher copy after the real-number examples in Integrated Math 2 (IM2) lesson 12.5. The tasks use methods from Integrated Math 3 (IM3). The [teacher keys](../../../apps/integrated-math-2/curriculum/standard-checks.json) include the examples and Guided tasks below. Placement approval, delivery in the student app and verification with students remain open.
+
+In the IM2 teacher app, open **Tests and retakes**. Under **Common Core checks**, select N-CN.A.1, N-CN.A.2 or N-CN.C.7. Select **Direct entry**. Give the student only the question. Select **Open teacher key** to review the work. Teach the missed step. Ask for each Guided step before you give the hint. Record any help separately.
 
 ## Placement
 
@@ -16,7 +18,7 @@ The proposal uses existing periods. Confirm the time available for the bridge an
 
 1. **Write complex numbers.** The imaginary unit satisfies \(i^2=-1\). Every complex number can be written as \(a+bi\), where \(a\) and \(b\) are real. For \(5-3i\), the real part is 5 and the imaginary part is −3. The real number 7 equals \(7+0i\). The principal square root of −36 is \(6i\). Its real part is zero. Check that \((6i)^2=36(-1)=-36\). Both \(6i\) and \(-6i\) solve \(x^2=-36\).
 2. **Add, subtract, and multiply.** Use \(z=2+3i\) and \(w=1-4i\). Group like terms to get \(z+w=(2+1)+(3-4)i=3-i\). Distribute the minus sign to get \(z-w=(2-1)+(3+4)i=1+7i\). Distribute both factors to get \(zw=2-8i+3i-12i^2=14-5i\).
-3. **Find both roots.** Solve \(x^2+6x+13=0\) by completing the square. Move 13 to get \(x^2+6x=-13\). Half of 6 is 3. Add 9 to both sides. This gives \((x+3)^2=-4\). Thus \(x+3=2i\) or \(x+3=-2i\). The roots are \(-3+2i\) and \(-3-2i\). For either root, \(x^2+6x+13=(x+3)^2+4=-4+4=0\).
+3. **Find both roots.** Solve \(x^2+8x+27=0\) by completing the square. Subtract 27 from both sides to get \(x^2+8x=-27\). Half of 8 is 4. Add 16 to both sides. This gives \((x+4)^2=-11\). The roots are \(-4+\sqrt{11}\,i\) and \(-4-\sqrt{11}\,i\). For either root, \(x^2+8x+27=(x+4)^2+11=-11+11=0\).
 
 ## Guided tasks
 
@@ -24,9 +26,9 @@ Give one step at a time. Ask for a response before giving the hint. Give the nex
 
 | Task | Student steps | Hint after an attempt | Teacher check |
 |---|---|---|---|
-| 1. Write a complex number | Give the value of \(i^2\). Write the principal square root of −48 in simplified form. Give both parts of the result. | Factor 48 as a perfect square times 3. For a negative real number, the principal square root has positive imaginary part. | \(-1\), then \(4\sqrt{3}\,i\). The real part is 0. The imaginary part is \(4\sqrt{3}\). |
+| 1. Write a complex number | Give the value of \(i^2\). Simplify the principal square root of −112. Give both parts of the result. Square the result to check it. | Write 112 as \(16\times7\). The principal square root of a negative real number has a positive imaginary part. | \(-1\), then \(4\sqrt{7}\,i\). The real part is 0. The imaginary part is \(4\sqrt{7}\). Check that \((4\sqrt{7}\,i)^2=16\times7\times(-1)=-112\). |
 | 2. Calculate three results | Use \(z=-1+2i\) and \(w=3-i\). Find \(z+w\). Find \(z-w\). Expand \(zw\) and write it in standard form. | For subtraction, change the sign of both terms in \(w\). For multiplication, show all four products. | \(2+i\), \(-4+3i\), and \(-3+i+6i-2i^2=-1+7i\). |
-| 3. Complete the square | Solve \(x^2-4x+13=0\). Give the number to add to both sides. Write the squared equation. Give both roots. Check both in the equation. | Halve −4 and square the result. After isolating the square, use both square roots of its right side. | Add 4. Then \((x-2)^2=-9\). The roots are \(2+3i\) and \(2-3i\). For each root, \((x-2)^2+9=-9+9=0\). |
+| 3. Complete the square | Solve \(x^2-6x+16=0\) by completing the square. Give the number to add to both sides. Write the squared equation. Find and check both roots. | Move the constant to the other side. Halve −6 and square the result. Which two numbers have the required square? | Add 9 to both sides of \(x^2-6x=-16\). Then \((x-3)^2=-7\). The roots are \(3\pm\sqrt{7}\,i\). For either root, \(x^2-6x+16=(x-3)^2+7=-7+7=0\). |
 
 ### Discriminant check for period 162
 
@@ -38,7 +40,9 @@ The period plan lists only Examples 1 and 2. Use [Lesson 12.6 Example 4(a)](../.
 
 ## Independent tasks
 
-Give one form. Keep the teacher key out of the student copy. Request exact values. The student works without a hint or a solution. After assistance or a revealed solution, use a fresh form to check independent work.
+Give one form without the teacher key. Ask for exact values. For all three tasks, Form A repeats **Direct entry**. Form B repeats **Return after help**. A second copy gives no new evidence. After help, give a different question without hints. Reserve **Independent confirmation** for another day.
+
+Check previous work first. The [graph question for row 750](../../../outputs/hs-curriculum-review.html#entry-750) also uses the principal square root of −72. If the student saw it, replace that part of Form B. An earlier guide used the principal square root of −48 and \(x^2+6x+13=0\). If the student saw these examples, use different problems for N-CN.A.1 confirmation and A-REI.B.4b entry.
 
 | Task | Form A | Form B |
 |---|---|---|
@@ -54,7 +58,9 @@ Give one form. Keep the teacher key out of the student copy. Request exact value
 | 2 | \(2+2i\), \(4-6i\), and \(-3+12i+2i-8i^2=5+14i\). | \(2+4i\), \(-6+2i\), and \(-8-2i+12i+3i^2=-11+10i\). |
 | 3 | \(x^2-8x+21=0\). Add 16 after moving 21. Then \((x-4)^2=-5\). The roots are \(4\pm\sqrt{5}\,i\). Both give \(2[(x-4)^2+5]=0\). | \(x^2+4x+13=0\). Add 4 after moving 13. Then \((x+2)^2=-9\). The roots are \(-2\pm3i\). Both give \(3[(x+2)^2+9]=0\). |
 
-Accept equivalent exact expressions. Accept either order for the two roots, or one correct expression with both signs. An answer that lists one root twice omits the other root. Check the method separately when a student uses the quadratic formula.
+Accept equivalent exact expressions. Accept either order for the roots or one expression with both signs. A repeated root does not give both distinct solutions. Forms A and B require completion of the square. Check that method separately if the student uses the quadratic formula.
+
+The N-CN.C.7 confirmation allows either method. For \(2x^2-6x+13=0\), completing the square gives \((2x-3)^2=-17\). No real square is negative. Both roots \(x=(3\pm\sqrt{17}\,i)/2\) give \((2x-3)^2+17=0\). Use the separate Guided discriminant check for practice with the formula.
 
 ## Evidence and follow-up
 
@@ -76,4 +82,4 @@ A wrong constant calls for a short check on a new trinomial. If the student form
 
 The lesson build converts source sections to lesson phases. The lesson page reads published phases. The current IM2 12.5 checkpoint accepts a single number. Its answer is 9. IM2 12.6 Example 4 counts real roots. The geometry pilots have their own activity bindings. A new markdown example alone cannot grade the steps above or record the target skill. [Lesson 12.5 source](../../../apps/integrated-math-2/curriculum/modules/module-12-lesson-5/index.md) · [Lesson 12.6 source](../../../apps/integrated-math-2/curriculum/modules/module-12-lesson-6) · [Lesson build](../../../apps/integrated-math-2/scripts/build-curriculum.mjs) · [Student lesson](../../../apps/integrated-math-2/components/lesson/LearningSession.tsx) · [Bound practice](../../../apps/integrated-math-2/convex/activities.ts)
 
-Before app use, review the proposed placements and period budget. Bind accepted items to the existing practice contract. Verify server grading for each operation, both roots, assistance, and retries. Verify that a signed-in student receives only the prompt before submitting independent work. Verify a fresh return task after a confirmed error. Check teacher evidence against the exact skill. The source methods and evidence limits come from the IM3 lesson and its Independent audit. [IM3 complex numbers](../../../apps/integrated-math-3/curriculum/modules/module-1-lesson-3) · [IM3 completing the square](../../../apps/integrated-math-3/curriculum/modules/module-1-lesson-5) · [Reviewed IM3 assignments](./im3-independent-mastery-audit.md)
+Before student app use, review the proposed placements and period budget. Bind accepted items to the existing practice contract. Verify server grading for each operation, both roots, assistance, and retries. Verify that a signed-in student receives only the prompt before submitting independent work. Verify a fresh return task after a confirmed error. Check teacher evidence against the exact skill. The source methods and evidence limits come from the IM3 lesson and its Independent audit. [IM3 complex numbers](../../../apps/integrated-math-3/curriculum/modules/module-1-lesson-3) · [IM3 completing the square](../../../apps/integrated-math-3/curriculum/modules/module-1-lesson-5) · [Reviewed IM3 assignments](./im3-independent-mastery-audit.md)

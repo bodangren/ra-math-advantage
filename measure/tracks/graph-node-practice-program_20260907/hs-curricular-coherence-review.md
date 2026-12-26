@@ -143,6 +143,39 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Check IM3 progress after direct entry on 27 December
+
+**Next lesson.** A student can finish Lesson 1.2 before Lesson 1.1. After Lesson 1.1, the completion screen should offer Lesson 1.3 if that lesson is the next unfinished one. The [lesson query](../../../apps/integrated-math-3/convex/student.ts) checks the student's progress in the current published edition when the page opens. It keeps required work open. It skips completed lessons and teacher-only assignments. If no later lesson remains, use **Back to dashboard** to check earlier work.
+
+**Local browser check.** A test account started with 49 of 52 lessons complete. Only the final reflections for 1.1, 1.3 and 9.7 remained. In Chrome at 360 pixels, the student saved each reflection by keyboard. The three saves produced three requests. The first link skipped completed Lesson 1.2. The second opened 9.7. After 9.7, the only exit was **Back to dashboard**. The dashboard showed 52 of 52 before and after reload. This check used prepared progress. It did not test 52 complete lessons with a student.
+
+Release the IM3 Worker and backend together. The query now requires the signed-in student's identifier. Repeat the exit check at school.
+
+**Completing the square.** A student can learn that adding 49 makes x² − 14x a perfect square in IM2 Lesson 12.5. The IM3 Lesson 1.5 review also shows this result. Asking for 49 again cannot show independent use of the method.
+
+When no assigned exercise remains for the step, [extra practice](../../../apps/integrated-math-3/lib/activities/step-exercise.ts) now uses 18 questions. It skips questions 1, 2, 4, 6, 12 and 14. Earlier examples use the same coefficient or its opposite. Both signs give the same square. A new set starts with questions 3, 5 and 7. The first asks for the constant in x² + 15x. Check that the student halves 15 before squaring to get 225/4.
+
+The [practice history](../../../apps/integrated-math-3/convex/lib/independent_history.ts) keeps the original answers, grades and counts. Check an earlier count against the questions the student saw. A retry cannot add a second count. Meeting the practice goal gives no mastery credit.
+
+**Two local practice checks.** In Chrome at 390 pixels, the student missed the square term in Example 10. The score was 5 of 6. On the first run, the student entered 225/4, 289/4 and 361/4. Three correct answers ended practice. On the second run, wrong answers on questions 7 and 10 each reset the count. The student then answered 11, 13 and 15 correctly. Practice ended. Both views showed the same saved answer, explanation and count after reload. The original score stayed at 5 of 6.
+
+### Separate teaching from independent checks on 27 December
+
+After a missed step, keep the correct work. In **Tests and retakes**, open **Common Core checks**. Select the standard. On **Direct entry**, open the teacher key. Give only the student copy to the student.
+
+| Course | What to teach | How to check it |
+|---|---|---|
+| [IM2 complex numbers](./hs-im2-complex-bridge.md) | Check the imaginary unit, arithmetic or both roots. Use the example for the missed operation. | Form A repeats Direct entry. Form B repeats Return after help. Check previous work before you use either form. |
+| [IM3 geometry](./hs-im3-geometry-bridge.md) | Check sections and rotations, models, density or design constraints. | A correct rotation on [row 612](../../../outputs/hs-curriculum-review.html#entry-612) does not establish that the student can identify a section. Ask for both constructions. |
+
+Ask for each Guided step before you give the hint. Record any help. Give a different problem without help. Keep **Independent confirmation** for another day. A second copy of a question adds no evidence. These seven teacher keys support paper checks. They do not schedule the lessons or record student mastery.
+
+**AP Precalculus Topic 3.14.** On [row 925](../../../outputs/hs-curriculum-review.html#entry-925), check the signed radius before the plotted ray. Check both before the quadrant. Questions 1 to 8 use a negative radius. Plot the point on the opposite ray. Questions 9 to 12 use a positive radius. Keep the point on the given ray. The sequence then repeats. A correct answer keeps its point. Progress on the ray requires the correct radius. Progress on the quadrant requires both earlier answers. Compare ray errors only for the same sign.
+
+**Local verification.** Chrome checks covered 18 IM2 and 24 IM3 views. Only the seven Direct entry keys showed the new examples and hints. The AP student made 13 attempts. Positive-radius progress reached 3 of 3. Negative-radius progress stayed at 0 of 3. A repeated question changed neither count. The teacher history showed both reviews. These checks used local accounts. Physical printing and classroom use remain open.
+
+**Automated checks for both changes.** The four course suites passed 20,580 tests. IM1 passed 1,035. IM2 passed 915. IM3 passed 9,333 after correction of an earlier test that expected question 1. AP Precalculus passed 9,297. Two algebra checks and three screen width checks in IM3 remained disabled. One AP source check requires local source files. All 170 report tests and 23 shared app shell tests passed. All four apps built. Formatting, lint, type checks, the package build and Measure Doctor passed in an isolated copy.
+
 ### Follow up a missed assessment step on 27 December
 
 Open **Tests and retakes**. Choose the initial form or the retake. Open the scoring guide. Check the first incorrect step in the written work. Use the links on the screen. Print the student copy separately.
@@ -3172,7 +3205,7 @@ Use the marked step to choose a check.
 
 If a new assignment becomes available, the app uses the submission times to put the exercises in order. A new miss starts the count again. The app keeps the next unused question number. If an older record includes a repeated question, the app checks the result but gives no credit for the repeat.
 
-Each step has up to 24 extra questions. After the last question, give individual help if the student still needs it. Use a new problem to confirm the method. In Lesson 7.4, include a separate case with a removable discontinuity. The extra questions give the function and have no common factor to cancel.
+Each step has up to 24 extra questions. [Lesson 1.5](#check-im3-progress-after-direct-entry-on-27-december) offers 18 after excluding earlier examples. After the last question, give individual help if the student still needs it. Use a new problem to confirm the method. In Lesson 7.4, include a separate case with a removable discontinuity. The extra questions give the function and have no common factor to cancel.
 
 These questions affect only the practice count. They do not change the original score or grant mastery, placement or transfer credit. The student and teacher can see the last new extra answer since the most recent assigned error. Optional work under **Practice with a different problem** stays separate.
 

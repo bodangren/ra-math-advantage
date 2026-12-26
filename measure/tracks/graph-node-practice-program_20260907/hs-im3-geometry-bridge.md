@@ -10,7 +10,7 @@ The IM3 candidate has no exact placement for these seven references. The row num
 
 | Reference | Earlier evidence | What to check |
 |---|---|---|
-| G-GMD.B.4 | IM2 6.5, Example 2 and Example 3. Row 611 is a component. Row 612 is direct. [Source](../../../apps/integrated-math-2/curriculum/modules/module-6-lesson-5) | Identify a plane section and a solid formed by rotation. |
+| G-GMD.B.4 | IM2 6.5, Example 2 and Example 3. Row 611 covers the section. Row 612 has direct instruction on rotation. Each row covers only a component of the standard in the [teacher report](../../../outputs/hs-curriculum-review.html#standard-IM3-G-GMD.B.4). [Source](../../../apps/integrated-math-2/curriculum/modules/module-6-lesson-5) | Identify a plane section and a solid formed by rotation. |
 | G-MG.A.1 | IM2 6.6, Example 6, row 614, uses volumes of composite solids. IM1 10.4, row 437, uses distance in a physical setting. [IM2 source](../../../apps/integrated-math-2/curriculum/modules/module-6-lesson-6) | Choose a geometric model. State a measurement, a prediction and a limitation. |
 | G-MG.A.2 | IM2 6.9, Examples 1–3, row 619. [Source](../../../apps/integrated-math-2/curriculum/modules/module-6-lesson-9) | Apply density to an area and a volume. Include units. |
 | G-MG.A.3 | IM2 1.2, Example 4, row 528. The incenter skill has draft status. [Source](../../../apps/integrated-math-2/curriculum/modules/module-1-lesson-2) | Design a placement that meets stated clearance constraints. |
@@ -19,6 +19,10 @@ The IM3 candidate has no exact placement for these seven references. The row num
 | G-SRT.D.11 (+) | IM2 4.7 and 4.8, rows 581, 583 and 584. Row 582 addresses the ambiguous case. AP Precalculus 4.8, row 934, is a later vector application. [Skill review](./hs-prerequisite-review.csv) | Choose the law and match each side to its opposite angle in right and oblique triangles. |
 
 ## Core tasks
+
+The four paper entry and return questions below repeat the [IM3 teacher materials](../../../apps/integrated-math-3/curriculum/standard-checks.json). Use one copy of each question. A second copy gives no new evidence. In the IM3 teacher app, open **Common Core checks** and **Geometry**. Choose the standard. The **Direct entry** key has the Worked example, Guided question, hint and solution. Use the separate student copy for independent work.
+
+Give the return question after the student can explain the method. Use the independent confirmation question on another day. Check what the student has seen first. For example, the [IM2 rotation question](../../../outputs/hs-curriculum-review.html#entry-612) also uses a rectangle. If a student has already seen the construction or solution, give a different problem before judging independence.
 
 ### Independent entry and return
 
@@ -35,18 +39,18 @@ The IM3 candidate has no exact placement for these seven references. The row num
 |---|---|---|
 | G-GMD.B.4 | Rectangle, 6 cm by 8 cm. The rotation gives a cone of radius 3 cm and height 8 cm. | Disk of radius 5 cm. The rotation gives a cylinder of radius 4 cm and height 7 cm. |
 | G-MG.A.1 | A cylinder matches the nearly circular sections and straight length. Estimate \(\pi(0.2)^2(3)=0.12\pi\) m³. Taper can change the volume. | Model the interior as half a cylinder. Its capacity is \(\tfrac12\pi(0.5)^2(4)=0.5\pi\) m³. A flat bottom or changing profile affects the estimate. Accept a justified alternative in either task. |
-| G-MG.A.2 | 150 trees/km² gives about 120 trees if the chosen area has similar density. A density of 2.5 g/cm³ gives 30 g if the material is uniform. | 24 seedlings/m² gives about 168 seedlings under similar growing conditions and density. A density of 2.7 g/cm³ gives 30 cm³ for the same uniform material. |
+| G-MG.A.2 | 150 trees/km² gives about 120 trees if the chosen area has similar density. A density of 2.5 g/cm³ gives 30 g if the material is uniform. | The density is 96 ÷ 4 = 24 seedlings/m². At a similar density, 24 × 7 gives about 168 seedlings. The sample density is 135 ÷ 50 = 2.7 g/cm³. For the same uniform material, 81 g ÷ (2.7 g/cm³) = 30 cm³. |
 | G-MG.A.3 | Use the intersection of two internal angle bisectors. Its perpendicular distance to each side is the inradius \(r\). The three triangles with this center as a vertex give \(24=\tfrac12(6+8+10)r\). Thus \(r=2\) cm. Clearance is 0.5 cm, which meets the requirement. | Use the incenter again. Since \(8^2+15^2=17^2\), the area is \(8(15)/2=60\) cm². Thus \(60=\tfrac12(8+15+17)r\) gives \(r=3\) cm. The 2.6 cm radius leaves 0.4 cm. The 2.8 cm radius leaves only 0.2 cm. |
 
 ### Worked and Guided repair
 
-Give the Worked example for the missed operation. In the Guided task, ask for each step before giving the next prompt.
+Use the same examples as the Direct entry teacher keys. Teach only the missed operation. Ask for each step before you offer the hint. Keep the teacher check private. Record any help you give.
 
-| Reference | Worked example | Guided prompt and teacher check |
+| Reference | Worked example | Guided question and teacher check |
 |---|---|---|
-| G-GMD.B.4 | A plane parallel to the base cuts the interior of a solid cone in a disk. Every point of a filled semicircle sweeps a circle or a point about its diameter. Together these paths fill a solid ball. | Ask for the boundary and interior shapes of a central slice of a solid ball. Then rotate a filled 2 cm by 5 cm rectangle about the 2 cm side. Check for a circle bounding a disk, then a cylinder of height 2 cm and radius 5 cm. |
-| G-MG.A.1 | A straight box-shaped planter has inside dimensions 2 m by 1 m by 0.5 m. Flat rectangular faces support a prism model. Its full capacity is 1 m³. A sloped bottom can reduce that capacity. | A round straight-sided jar measures 10 cm across inside and 6 cm deep. Ask for the model, radius, capacity and a limitation. Check for a cylinder, 5 cm, \(150\pi\) cm³ and an assumption such as constant interior width. |
-| G-MG.A.2 | An average of 8 shrubs/m² over 3 m² gives 24 shrubs. A uniform material of density 4 g/cm³ has mass 20 g in 5 cm³. In each product the area or volume units cancel. | Ask for the rates for 30 plants in 6 m² and 48 g in 8 cm³. Ask for the count in 4 m² and the mass in 4 cm³ at the same rates. Check for 5 plants/m², 6 g/cm³, 20 plants and 24 g. |
+| G-GMD.B.4 | Cut a solid triangular prism parallel to its bases. The section is a filled triangle congruent to a base. Rotate a filled trapezoid about its vertical side of length 4 cm. Its parallel sides extend 2 cm and 5 cm to the right. The horizontal segments sweep out disks. The result is a truncated cone of height 4 cm with radii 2 cm and 5 cm. | Cut a solid cube of side 4 cm parallel to a face. Ask the student to trace and shade the section. Check for a filled square of side 4 cm. Rotate a filled right triangle with legs 2 cm and 5 cm about the 2 cm leg. Ask which leg stays fixed. Check for a cone of height 2 cm and radius 5 cm. |
+| G-MG.A.1 | A straight box-shaped planter has inside dimensions 2 m by 1 m by 0.5 m. Its flat faces and square corners support a rectangular prism model. Its capacity is 1 m³. A raised bottom can reduce the capacity. | A round straight-sided jar measures 10 cm across inside and 6 cm deep. Ask for the model, radius, capacity and a limitation. Check for a cylinder, 5 cm and 150π cm³. A narrower neck could reduce the capacity. |
+| G-MG.A.2 | At 8 shrubs/m², a 3 m² bed holds about 24 shrubs. At that density, 40 shrubs ÷ (8 shrubs/m²) = 5 m². At 4 g/cm³, 5 cm³ of uniform material has mass 20 g. A mass of 36 g occupies 36 g ÷ (4 g/cm³) = 9 cm³. | Find the rates for 30 plants in 6 m² and 48 g in 8 cm³. Check for 5 plants/m² and 6 g/cm³. Ask for the count in 4 m² and the mass in 4 cm³ at the same rates. Check for 20 plants and 24 g. Ask for the area for 45 plants and the volume of 18 g. Check for 45 ÷ 5 = 9 m² and 18 ÷ 6 = 3 cm³. |
 | G-MG.A.3 | A 3–4–5 cm triangle has area 6 cm². The internal angle bisectors meet at the incenter. Its distance to each edge satisfies \(6=\tfrac12(3+4+5)r\), so \(r=1\) cm. An opening of radius 0.8 cm leaves 0.2 cm at each edge. | Use a 12–16–20 cm triangle. Ask for its area, equal-distance center and inradius. Ask if a 3.5 cm opening radius leaves 0.6 cm. Check for 96 cm², the incenter and 4 cm. The 0.5 cm clearance is too small. |
 
 ## Additional (+) triangle tasks
@@ -83,4 +87,4 @@ A teacher can use the prompts, keys and proof criteria now. Mark each response a
 
 Record the missing angle separately from the missing sides. The three-side tasks check the Law of Cosines. They give no evidence of finding angles with the Law of Sines or resolving the ambiguous case in row 582.
 
-The proposed prompts have no IM3 activity or evidence binding. Course review must confirm placement, time, and assessment scope before app delivery. App authoring must supply accessible drawing or description inputs, independent variants, and teacher review for proofs and model choices. Verify the student submission and teacher evidence before using a result for course placement or mastery. [Geometry standards](https://www.thecorestandards.org/Math/Content/HSG/GMD/) · [Modeling standards](https://www.cde.ca.gov/be/st/ss//documents/ccssmathstandardaug2013.pdf#page=82)
+The four core checks are teacher materials for paper use. The three additional references have paper tasks here. No IM3 student activity records these responses. Course review must confirm placement, time and assessment scope before student delivery. App authoring must supply accessible drawing or description inputs, independent variants, and teacher review for proofs and model choices. Verify the student submission and teacher evidence before using a result for course placement or mastery. [Geometry standards](https://www.thecorestandards.org/Math/Content/HSG/GMD/) · [Modeling standards](https://www.cde.ca.gov/be/st/ss//documents/ccssmathstandardaug2013.pdf#page=82)
