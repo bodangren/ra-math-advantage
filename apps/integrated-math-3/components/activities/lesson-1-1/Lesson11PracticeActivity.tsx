@@ -79,6 +79,7 @@ import { parseLogarithmicFunction } from "@/lib/activities/logarithmic-function"
 import { parseRationalFunction, rationalLineExpression } from "@/lib/activities/rational-function";
 
 type Props = Lesson11PublicProps & {
+  onOpenCheck?: (index: number, href: string) => void;
   optionalCheck?: { number: number; title: string };
   activityId: string;
   mode: "teaching" | "guided" | "practice";
@@ -152,6 +153,7 @@ function domainEndpoint(ray: DomainRay, expression: string): Point | null {
 
 export function Lesson11PracticeActivity({
   optionalCheck,
+  onOpenCheck,
   activityId,
   mode,
   prompt,
@@ -1489,6 +1491,8 @@ export function Lesson11PracticeActivity({
   return (
     <form
       ref={form}
+      id={optionalCheck ? `exercise-${activityId}` : undefined}
+      tabIndex={optionalCheck ? -1 : undefined}
       className="space-y-4"
       onSubmit={(event) => {
         void submit(event);
@@ -1858,7 +1862,10 @@ export function Lesson11PracticeActivity({
             onClick={() => {
               const summary = document.getElementById("optional-practice-" + optionalCheck.number);
               const panel = summary?.closest("details");
-              if (panel) panel.open = true;
+              if (panel) {
+                panel.open = true;
+                if (form.current) onOpenCheck?.(optionalCheck.number - 1, "#" + form.current.id);
+              }
               summary?.focus();
             }}
           >

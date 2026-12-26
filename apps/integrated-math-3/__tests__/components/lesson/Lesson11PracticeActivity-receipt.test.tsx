@@ -142,7 +142,7 @@ describe("lesson practice receipt", () => {
         const score = await screen.findByText("Score 1 of 2");
         expect(container.querySelector("form")?.firstElementChild).toBe(score);
         expect(score).toHaveAttribute("role", "status");
-        expect(score).toHaveFocus();
+        await waitFor(() => expect(score).toHaveFocus());
         expect(screen.getByLabelText("First answer")).toHaveAccessibleDescription("Correct");
         expect(screen.getByLabelText("Second answer")).toHaveAccessibleDescription("Incorrect");
         const correct = screen.getByText("Correct");

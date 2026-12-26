@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import StudentLessonPage from "@/app/student/lesson/[lessonSlug]/page";
 import { lessonChecks } from "@/lib/lesson-checks";
@@ -286,6 +286,17 @@ it.each([
             },
           ],
         },
+        ...(unlock
+          ? [
+              {
+                phaseId: "third",
+                phaseNumber: 3,
+                phaseType: "learn",
+                status: "locked",
+                sections: [],
+              },
+            ]
+          : []),
       ],
     });
     const read = vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
@@ -320,11 +331,26 @@ it.each([
       const summary = document.getElementById("optional-practice-2")!;
       fireEvent.click(button!);
       expect(summary).toHaveFocus();
+      const link = screen.getByRole("link", { name: "Return to the exercise" });
+      const target = document.getElementById(link.getAttribute("href")!.slice(1));
+      expect(target).toBe(screen.getByText("Score 1 of 1").closest("form"));
+      expect(target).toHaveAttribute("tabindex", "-1");
       expect(summary.closest("details")).toHaveAttribute("open");
       expect(screen.getByText(check.entry.prompt)).toBeVisible();
       expect(screen.queryByText(/Teacher recommendation/)).toBeNull();
       expect(read).toHaveBeenCalledOnce();
       expect(screen.getByLabelText("Sum")).toHaveValue("36");
+      if (unlock) {
+        vi.mocked(completePhaseRequest).mockResolvedValueOnce({
+          success: true,
+          nextPhaseUnlocked: true,
+        });
+        fireEvent.click(screen.getByRole("button", { name: "Mark Complete" }));
+        await waitFor(() =>
+          expect(screen.queryByRole("link", { name: "Return to the exercise" })).toBeNull(),
+        );
+        expect(document.getElementById(target!.id)).toBeNull();
+      }
     } finally {
       read.mockRestore();
     }

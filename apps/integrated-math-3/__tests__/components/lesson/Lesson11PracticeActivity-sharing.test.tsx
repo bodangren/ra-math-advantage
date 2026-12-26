@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import { Lesson11PracticeActivity } from "@/components/activities/lesson-1-1/Lesson11PracticeActivity";
 import { reviewChecks } from "@/lib/activities/lesson-review";
@@ -108,7 +108,7 @@ it("keeps checks private until selected, saves a retry once and prevents a corre
     prompt: "What is 3 × −2?",
     first: ["−6"],
   });
-  await steps().findAllByText("Shared with your teacher.");
+  await waitFor(() => expect(steps().getAllByText("Shared with your teacher.")).toHaveLength(2));
   expect(steps().queryByRole("button")).toBeNull();
 });
 

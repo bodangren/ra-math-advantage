@@ -127,6 +127,11 @@ export function LessonRenderer({
   const activePhase = phases.find((p) => p.phaseNumber === activePhaseNumber) ?? phases[0];
   const savedActivity = mode === "practice" ? activePhase?.savedActivity : undefined;
 
+  const [exerciseReturn, setExerciseReturn] = useState<{
+    phaseId: string;
+    index: number;
+    href: string;
+  }>();
   const [completedActivities, setCompletedActivities] = useState<Set<string>>(new Set());
   const [showLessonComplete, setShowLessonComplete] = useState(false);
   // A phase switch remounts the quiz. The original request still belongs to this lesson.
@@ -733,8 +738,25 @@ export function LessonRenderer({
             <PhaseRenderer
               phaseType={activePhase.phaseType}
               sections={activePhase.sections.flatMap<PhaseSection>((section) => {
+                if (section.sectionType !== "activity") return [section];
+                const { content } = section;
                 if (
-                  section.sectionType !== "activity" ||
+                  content.componentKey === "lesson-1-1-practice" &&
+                  content.activityProps?.optionalCheck
+                ) {
+                  const onOpenCheck = (index: number, href: string) =>
+                    setExerciseReturn({ phaseId: activePhase.phaseId, index, href });
+                  return [
+                    {
+                      ...section,
+                      content: {
+                        ...content,
+                        activityProps: { ...content.activityProps, onOpenCheck },
+                      },
+                    },
+                  ];
+                }
+                if (
                   !savedActivity ||
                   section.content.activityId !== savedActivity.activityId ||
                   completedActivities.has(savedActivity.activityId)
@@ -899,7 +921,14 @@ export function LessonRenderer({
           )}
         </div>
         {activePhase && activePhase.status !== "locked" && (
-          <LessonChecks key={lessonId} checks={checks} returnId="lesson-work" />
+          <LessonChecks
+            key={lessonId}
+            checks={checks}
+            returnId="lesson-work"
+            exerciseReturn={
+              exerciseReturn?.phaseId === activePhase.phaseId ? exerciseReturn : undefined
+            }
+          />
         )}
       </LessonPageLayout>
     </>
