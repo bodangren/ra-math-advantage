@@ -11,16 +11,16 @@ vi.mock("next/navigation", () => ({ usePathname: mock.path, useSearchParams: moc
 vi.mock("@/lib/auth/server", () => ({ requireTeacherSessionClaims: mock.session }));
 
 const links = [
-  ["Dashboard", "/teacher/dashboard"],
+  ["Teacher dashboard", "/teacher/dashboard"],
   ["Classes", "/teacher/classes"],
   ["Students", "/teacher/students"],
-  ["Gradebook", "/teacher/gradebook"],
+  ["Lesson progress", "/teacher/gradebook"],
   ["Scores by standard", "/teacher/competency"],
-  ["Lessons", "/teacher/lessons"],
+  ["Lesson assignments", "/teacher/lessons"],
   ["Practice review", "/teacher/dashboard/srs"],
-  ["Tests", "/teacher/assessments"],
+  ["Tests and retakes", "/teacher/assessments"],
   ["Modules", "/teacher/units"],
-  ["Settings", "/settings"],
+  ["Account settings", "/settings"],
 ] as const;
 
 describe("Teacher navigation", () => {
@@ -55,7 +55,12 @@ it("keeps filters only between roster pages and drops a student ID and answer li
   mock.search.mockReturnValue(new URLSearchParams("id=one&reviewLesson=l1&classId=c1&q=Al+Smith"));
   render(await TeacherLayout({ children: "Roster" }));
   for (const [name, path] of links) {
-    const scoped = ["Students", "Dashboard", "Gradebook", "Scores by standard"].includes(name);
+    const scoped = [
+      "Students",
+      "Teacher dashboard",
+      "Lesson progress",
+      "Scores by standard",
+    ].includes(name);
     expect(screen.getByRole("link", { name })).toHaveAttribute(
       "href",
       scoped ? path + "?classId=c1&q=Al+Smith" : path,

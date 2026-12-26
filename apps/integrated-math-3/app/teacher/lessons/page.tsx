@@ -55,7 +55,7 @@ export default async function TeacherLessonsPage({ searchParams }: PageProps) {
   return (
     <div className="max-w-4xl mx-auto space-y-8 py-8" data-testid="teacher-lessons">
       <div className="space-y-1">
-        <h1 className="text-3xl font-display font-bold text-foreground">Lesson Assignments</h1>
+        <h1 className="text-3xl font-display font-bold text-foreground">Lesson assignments</h1>
         <p className="text-sm text-muted-foreground">
           Assign lessons to your classes to control student access.
         </p>

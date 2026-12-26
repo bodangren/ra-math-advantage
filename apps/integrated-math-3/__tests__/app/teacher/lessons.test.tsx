@@ -61,6 +61,7 @@ describe("teacher lesson assignments", () => {
 
   it("accepts the array returned by Convex and switches between owned classes", async () => {
     await open();
+    expect(screen.getByRole("heading", { level: 1, name: "Lesson assignments" })).toBeVisible();
     expect(mocks.query).toHaveBeenCalledWith("classes", {
       userId: "owner",
       titlesForClassId: null,

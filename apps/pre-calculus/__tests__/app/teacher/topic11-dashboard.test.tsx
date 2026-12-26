@@ -64,7 +64,7 @@ it("requires a teacher session and renders the exact candidate choices", async (
   expect(screen.getByText("Student One")).toBeInTheDocument();
   expect(form.getByRole("combobox", { name: "Class" })).toHaveValue("class");
   expect(form.getByRole("option", { name: "Period 1" })).toBeInTheDocument();
-  expect(screen.getByRole("link", { name: "Open gradebook" })).toHaveAttribute(
+  expect(screen.getByRole("link", { name: "Gradebook" })).toHaveAttribute(
     "href",
     "/teacher/gradebook",
   );

@@ -11,7 +11,7 @@ const sections = [
   {
     title: "Teacher Resources",
     links: [
-      { href: "/teacher/dashboard", label: "Teacher Dashboard" },
+      { href: "/teacher/dashboard", label: "My classes" },
       { href: "/teacher/gradebook", label: "Gradebook" },
     ],
   },

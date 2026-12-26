@@ -30,7 +30,7 @@ it("starts with My classes and explains how to start without a class", async () 
   expect(
     screen.queryByText(/Back to Home|Preview Lesson 1.1|Skill review|Practice review|👨‍🏫/),
   ).toBeNull();
-  expect(screen.getByRole("link", { name: "Review tests and retakes" })).toHaveAttribute(
+  expect(screen.getByRole("link", { name: "Tests and retakes" })).toHaveAttribute(
     "href",
     "/teacher/assessments",
   );

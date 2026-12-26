@@ -61,7 +61,7 @@ export default async function GradebookPage({ searchParams }: PageProps) {
             href={rosterHref("/teacher/competency", filter)}
             className="text-sm text-primary underline"
           >
-            View scores by standard
+            Scores by standard
           </Link>
         </div>
         <GradebookExportButton rows={rows} lessons={lessons} />

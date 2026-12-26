@@ -59,14 +59,15 @@ it("filters the teacher's roster and preserves the class and name on the empty s
     classId: "g",
     q: "Lee Smith",
   });
+  expect(screen.getByRole("heading", { level: 1, name: "Scores by standard" })).toBeVisible();
   expect(screen.getByRole("search")).toHaveAttribute("action", "/teacher/competency");
   expect(screen.getByRole("combobox", { name: "Class" })).toHaveDisplayValue("Group A");
   expect(screen.getByRole("searchbox")).toHaveValue("Lee Smith");
-  expect(screen.getByRole("link", { name: "Gradebook" })).toHaveAttribute(
+  expect(screen.getByRole("link", { name: "Lesson progress" })).toHaveAttribute(
     "href",
     "/teacher/gradebook?classId=g&q=Lee+Smith",
   );
-  expect(screen.getByRole("link", { name: "Teacher Dashboard" })).toHaveAttribute(
+  expect(screen.getByRole("link", { name: "Teacher dashboard" })).toHaveAttribute(
     "href",
     "/teacher/dashboard?classId=g&q=Lee+Smith",
   );
@@ -93,10 +94,12 @@ it("preserves the authorized scope through a cursor retry and both history links
     classId: "g",
     now: query.mock.calls[0][1].now,
   });
+  expect(screen.getByRole("heading", { level: 1, name: "Lee Smith" })).toBeVisible();
+  expect(screen.getByText("@lee")).toBeVisible();
   const path = "/teacher/students/learner/competency";
   for (const [name, href] of [
-    ["Competency Heatmap", "/teacher/competency?"],
-    ["Gradebook", "/teacher/gradebook?"],
+    ["Scores by standard", "/teacher/competency?"],
+    ["Lesson progress", "/teacher/gradebook?"],
     ["Older work", path + "?cursor=new%2Bpage%2F&"],
     ["Most recent work", path + "?"],
   ]) {
@@ -105,6 +108,17 @@ it("preserves the authorized scope through a cursor retry and both history links
       href + "classId=g&q=Lee+Smith",
     );
   }
+});
+it("uses the username when a student has no display name", async () => {
+  query.mockResolvedValueOnce({
+    ...student,
+    username: "lee",
+    displayName: null,
+    history: [],
+    competencies: [],
+  });
+  render(await page("next"));
+  expect(screen.getByRole("heading", { level: 1, name: "lee" })).toBeVisible();
 });
 it("uses the authenticated teacher and an opaque cursor", async () => {
   await page("next+page=");

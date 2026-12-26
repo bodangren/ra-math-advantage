@@ -141,7 +141,7 @@ export default async function TeacherDashboardPage({
     <div className="max-w-5xl mx-auto space-y-4 py-4 sm:space-y-6 sm:py-6">
       <div className="space-y-1">
         <p className="text-sm text-muted-foreground font-mono-num">{orgName}</p>
-        <h1 className="text-3xl font-display font-bold text-foreground">Teacher Dashboard</h1>
+        <h1 className="text-3xl font-display font-bold text-foreground">Teacher dashboard</h1>
       </div>
 
       <TeacherRosterFilter filter={filter} page="/teacher/dashboard" classes={data.classes} />

@@ -80,6 +80,11 @@ it("protects every form and key before selecting content", async () => {
 });
 it("shows exactly two separate draft forms per test day without rendering questions or keys", async () => {
   render(await page());
+  expect(screen.getByRole("link", { name: "My classes" })).toHaveAttribute(
+    "href",
+    "/teacher/dashboard",
+  );
+  expect(screen.getByRole("heading", { level: 1, name: "Tests and retakes" })).toBeVisible();
   expect(screen.getAllByRole("heading", { level: 2, name: /^Block / })).toHaveLength(9);
   expect(screen.getAllByRole("link", { name: /Initial test for Block/ })).toHaveLength(9);
   expect(screen.getAllByRole("link", { name: /Retake for Block/ })).toHaveLength(9);

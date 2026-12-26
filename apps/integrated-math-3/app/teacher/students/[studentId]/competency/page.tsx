@@ -53,10 +53,10 @@ export default async function TeacherStudentCompetencyPage({ params, searchParam
           className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors"
         >
           <ChevronLeft className="size-4" aria-hidden="true" />
-          Competency Heatmap
+          Scores by standard
         </Link>
-        <h1 className="text-3xl font-display font-bold text-foreground">
-          Student Competency Detail
+        <h1 className="text-3xl font-display font-bold text-foreground [overflow-wrap:anywhere]">
+          {studentCompetencyDetail.displayName?.trim() || studentCompetencyDetail.username}
         </h1>
       </header>
 

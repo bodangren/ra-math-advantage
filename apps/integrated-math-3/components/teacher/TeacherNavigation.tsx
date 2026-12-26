@@ -6,16 +6,16 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { cn } from "@/lib/utils";
 
 const navItems = [
-  { href: "/teacher/dashboard", label: "Dashboard" },
+  { href: "/teacher/dashboard", label: "Teacher dashboard" },
   { href: "/teacher/classes", label: "Classes" },
   { href: "/teacher/students", label: "Students" },
-  { href: "/teacher/gradebook", label: "Gradebook" },
+  { href: "/teacher/gradebook", label: "Lesson progress" },
   { href: "/teacher/competency", label: "Scores by standard" },
-  { href: "/teacher/lessons", label: "Lessons" },
+  { href: "/teacher/lessons", label: "Lesson assignments" },
   { href: "/teacher/dashboard/srs", label: "Practice review" },
-  { href: "/teacher/assessments", label: "Tests" },
+  { href: "/teacher/assessments", label: "Tests and retakes" },
   { href: "/teacher/units", label: "Modules" },
-  { href: "/settings", label: "Settings" },
+  { href: "/settings", label: "Account settings" },
 ];
 
 const rosterPages = [

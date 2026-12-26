@@ -88,7 +88,7 @@ export default async function TeacherDashboard() {
           Gradebook
         </Link>
         <Link href="/teacher/assessments" className="underline">
-          Review tests and retakes
+          Tests and retakes
         </Link>
         <Link href="/teacher/assessments#standards" className="underline">
           Common Core checks

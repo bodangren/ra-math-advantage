@@ -11,12 +11,13 @@ export function renderAssessmentForms(
   course: string,
   timing: string,
   materials: (modules: number[]) => string,
+  dashboardTitle: "My classes" | "Teacher dashboard" = "My classes",
 ) {
   if (block === undefined && form === undefined && view === "questions") {
     return (
       <div className="mx-auto max-w-4xl px-4 py-5 space-y-3">
         <Link href="/teacher/dashboard" className="underline">
-          My classes
+          {dashboardTitle}
         </Link>
         <h1 className="font-display text-3xl">Tests and retakes</h1>
         <p>Review each draft before use. Keep retakes and keys private.</p>
@@ -90,7 +91,7 @@ export function renderAssessmentForms(
   return (
     <article className="mx-auto max-w-4xl px-5 py-10 space-y-5 print:py-0 print:px-0">
       <nav className="print:hidden flex flex-wrap gap-5 underline" aria-label="Assessment copies">
-        <Link href={root}>All tests</Link>
+        <Link href={root}>Tests and retakes</Link>
         <Link href={path + (key ? "" : "&view=key")}>
           {key ? "Open questions" : "Open scoring guide"}
         </Link>

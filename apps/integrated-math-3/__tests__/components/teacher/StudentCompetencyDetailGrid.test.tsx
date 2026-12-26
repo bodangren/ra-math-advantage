@@ -51,11 +51,12 @@ const createMockDetail = (overrides = {}): StudentCompetencyDetail => ({
 
 describe("StudentCompetencyDetailGrid", () => {
   describe("Rendering", () => {
-    it("renders student header with name and username", () => {
+    it("shows the username without repeating the student page title", () => {
       const detail = createMockDetail();
       render(<StudentCompetencyDetailGrid detail={detail} />);
 
-      expect(screen.getByText("Alice Johnson (@alice)")).toBeInTheDocument();
+      expect(screen.getByText("@alice")).toBeVisible();
+      expect(screen.queryByText(/Alice Johnson/)).toBeNull();
       expect(screen.getByText("3 standards")).toBeInTheDocument();
     });
 
@@ -133,7 +134,7 @@ describe("StudentCompetencyDetailGrid", () => {
       render(<StudentCompetencyDetailGrid detail={detail} />);
 
       expect(screen.getByText("No scores yet.")).toBeVisible();
-      expect(screen.getByRole("link", { name: "Gradebook" })).toHaveAttribute(
+      expect(screen.getByRole("link", { name: "Lesson progress" })).toHaveAttribute(
         "href",
         "/teacher/gradebook",
       );
@@ -149,7 +150,7 @@ describe("StudentCompetencyDetailGrid", () => {
         />,
       );
       expect(screen.getByText("No scores yet.")).toBeVisible();
-      expect(screen.getByRole("link", { name: "Gradebook" })).toHaveAttribute(
+      expect(screen.getByRole("link", { name: "Lesson progress" })).toHaveAttribute(
         "href",
         "/teacher/gradebook?classId=one&q=Lee",
       );

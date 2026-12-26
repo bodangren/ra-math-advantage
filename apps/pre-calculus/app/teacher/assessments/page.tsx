@@ -128,6 +128,7 @@ export default async function AssessmentForms({
       units.includes(4)
         ? "Use column vectors for matrix transformations."
         : "Give exact values unless the question asks for an estimate.",
+    "Teacher dashboard",
   );
   if (params.block !== undefined) return schedule;
   return (

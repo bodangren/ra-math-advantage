@@ -98,7 +98,7 @@ export default async function TeacherDashboard({
           View Curriculum
         </Link>
         <Link href="/teacher/assessments" className="btn-secondary">
-          Review tests and retakes
+          Tests and retakes
         </Link>
         <Link href="/teacher/assessments#standards" className="btn-secondary">
           Common Core checks

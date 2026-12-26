@@ -18,6 +18,14 @@ describe("footer accessibility", () => {
     auth.role = "teacher";
     render(<Footer />);
     const footer = screen.getByRole("contentinfo");
+    expect(within(footer).getByRole("link", { name: "Teacher dashboard" })).toHaveAttribute(
+      "href",
+      "/teacher/dashboard",
+    );
+    expect(within(footer).getByRole("link", { name: "Lesson progress" })).toHaveAttribute(
+      "href",
+      "/teacher/gradebook",
+    );
     expect(
       within(footer).getByRole("heading", { level: 2, name: "Integrated Math 3" }),
     ).toBeInTheDocument();

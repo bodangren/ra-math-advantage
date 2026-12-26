@@ -39,6 +39,11 @@ it("rejects invalid forms and module numbers", async () => {
 });
 it("shows the nine module tests without the questions or keys", async () => {
   render(await page());
+  expect(screen.getByRole("link", { name: "Teacher dashboard" })).toHaveAttribute(
+    "href",
+    "/teacher/dashboard",
+  );
+  expect(screen.getByRole("heading", { level: 1, name: "Tests and retakes" })).toBeVisible();
   expect(screen.getAllByRole("link", { name: /Retake for/ })).toHaveLength(9);
   expect(screen.getByText(/Review each draft before use/)).toBeVisible();
   const guidance = screen.getByText("Timing and scoring").closest("details")!;
@@ -105,6 +110,10 @@ it.each(days.map((d, i) => [i + 1, d]))(
     for (const form of ["initial", "retake"] as const) {
       for (const view of ["questions", "key"]) {
         const { container, unmount } = render(await page({ block: String(n), form, view }));
+        expect(screen.getByRole("link", { name: "Tests and retakes" })).toHaveAttribute(
+          "href",
+          "/teacher/assessments",
+        );
         const article = container.querySelector("article")!;
         expect(article).toHaveTextContent("Module " + n + " · Day " + d);
         expect(article).toHaveTextContent(pairs.length * 2 + " points");

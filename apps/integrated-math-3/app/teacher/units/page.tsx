@@ -77,7 +77,7 @@ export default async function TeacherUnitsPage({ searchParams }: PageProps = {})
             href={rosterHref(`/teacher/gradebook?unit=${unitNumber}`, filter)}
             className="text-sm font-medium text-primary underline"
           >
-            View Progress
+            Lesson progress
           </Link>
         </div>
         {coverage.lessons.length === 0 && (

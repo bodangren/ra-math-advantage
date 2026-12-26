@@ -144,7 +144,7 @@ describe("UnitsPage", () => {
       );
     }
     expect(nav.getByRole("link", { current: "page" })).toHaveTextContent("Module 5");
-    expect(screen.getByRole("link", { name: /view progress/i })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Lesson progress" })).toHaveAttribute(
       "href",
       "/teacher/gradebook?unit=5&classId=period&q=Sam",
     );

@@ -82,7 +82,7 @@ describe("TeacherDashboardPage", () => {
     const jsx = await TeacherDashboard();
     const { default: TeacherLayout } = await import("@/app/teacher/layout");
     render(await TeacherLayout({ children: jsx }));
-    expect(screen.getByRole("link", { name: "Lessons" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Lesson assignments" })).toHaveAttribute(
       "href",
       "/teacher/lessons",
     );
@@ -94,7 +94,7 @@ describe("TeacherDashboardPage", () => {
       "href",
       "/teacher/assessments#standards",
     );
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/dashboard/i);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Teacher dashboard");
     expect(screen.getByRole("link", { name: "Scores by standard" })).toHaveAttribute(
       "href",
       "/teacher/competency",

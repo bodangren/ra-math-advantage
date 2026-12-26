@@ -101,14 +101,12 @@ export function StudentCompetencyDetailGrid({
   filter = {},
   cursor,
 }: StudentCompetencyDetailGridProps) {
-  const { displayName, username, competencies } = detail;
+  const { username, competencies } = detail;
   const scored = competencies.filter((c) => c.masteryLevel !== null);
   const remaining = competencies.filter((c) => c.masteryLevel === null);
   return (
     <div className="space-y-4">
-      <h2 className="text-lg font-semibold [overflow-wrap:anywhere]">
-        {displayName} (@{username})
-      </h2>
+      <p className="text-sm text-muted-foreground [overflow-wrap:anywhere]">@{username}</p>
       {scored.length ? (
         <>
           <p className="text-sm">
@@ -123,7 +121,7 @@ export function StudentCompetencyDetailGrid({
         <p>
           No scores yet.{" "}
           <Link className="underline" href={rosterHref("/teacher/gradebook", filter)}>
-            Gradebook
+            Lesson progress
           </Link>
         </p>
       )}

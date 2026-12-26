@@ -36,12 +36,12 @@ export default function CompetencyHeatmapClient({
           className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors"
         >
           <ChevronLeft className="size-4" aria-hidden="true" />
-          Teacher Dashboard
+          Teacher dashboard
         </Link>
-        <h1 className="text-3xl font-display font-bold text-foreground">Competency Heatmap</h1>
+        <h1 className="text-3xl font-display font-bold text-foreground">Scores by standard</h1>
       </header>
       <TeacherRosterFilter classes={classes} filter={filter} page="/teacher/competency" />
-      <section aria-label="Competency heatmap" data-testid="teacher-competency-heatmap">
+      <section aria-label="Scores by standard" data-testid="teacher-competency-heatmap">
         <CompetencyHeatmapGrid rows={rows} standards={standards} filter={filter} />
       </section>
     </div>

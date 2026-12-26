@@ -155,7 +155,7 @@ async function signIn(page: Page, role: "student" | "teacher") {
   await page.getByTestId(SEL.loginPassword).fill(password);
   await page.getByTestId(SEL.loginSubmit).click();
   await expect(page).toHaveURL((url) => url.pathname === `/${role}/dashboard`, { timeout: 15000 });
-  const heading = role === "student" ? "Dashboard" : "Teacher Dashboard";
+  const heading = role === "student" ? "Dashboard" : "Teacher dashboard";
   await expect(page.getByRole("heading", { level: 1, name: heading, exact: true })).toBeVisible();
 }
 
@@ -220,44 +220,51 @@ test.describe("Accessibility Audit — Teacher Routes", () => {
   test.afterAll(async () => page?.context().close());
 
   test("/teacher/dashboard — zero critical/serious violations", async () => {
-    await openPage(page, "/teacher/dashboard", "Teacher Dashboard");
+    await openPage(page, "/teacher/dashboard", "Teacher dashboard");
     await checkPage(page);
   });
 
   test("/teacher/competency — zero critical/serious violations", async () => {
-    await openPage(page, "/teacher/dashboard", "Teacher Dashboard");
+    await openPage(page, "/teacher/dashboard", "Teacher dashboard");
     await page.getByRole("link", { name: "Scores by standard" }).click();
     await expect(page).toHaveURL((url) => url.pathname === "/teacher/competency");
-    await expect(page.getByRole("heading", { level: 1, name: "Competency Heatmap" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Scores by standard" })).toBeVisible();
     await expect(page.getByRole("table", { name: /recorded scores by standard/i })).toBeVisible();
     await checkPage(page);
   });
 
   test("/teacher/gradebook — zero critical/serious violations", async () => {
-    await openPage(page, "/teacher/gradebook", "Gradebook");
+    await openPage(page, "/teacher/gradebook", "Lesson progress");
     await expect(page.locator('tbody a[href*="reviewLesson="]').first()).toBeVisible();
     await checkPage(page);
   });
 
-  test("the keyboard opens the selected student's standard", async () => {
-    await openPage(page, "/teacher/competency", "Competency Heatmap");
-    const table = page.getByRole("table", { name: /recorded scores by standard/i });
-    const row = table.locator("tbody tr").first();
-    const student = await row.getByRole("rowheader").innerText();
-    const heading = await table.getByRole("columnheader").nth(2).innerText();
-    const code = heading.split("\n")[0];
-    const link = row.getByRole("cell").nth(1).getByRole("link");
-    await link.focus();
-    await link.press("Enter");
-    await expect(page).toHaveURL(
-      (url) => url.pathname.endsWith("/competency") && url.hash.startsWith("#standard-"),
-    );
-    const detail = page.getByRole("table", { name: "Student competency detail" });
-    const target = detail.locator("tr:target");
-    await expect(target.getByRole("cell").first()).toContainText(code);
-    await expect(target).toBeInViewport();
-    await expect(page.getByRole("heading", { level: 2 }).first()).toContainText(
-      student.split("\n")[0],
-    );
-  });
+  for (const scored of [true, false]) {
+    test(`the keyboard opens the selected student's ${scored ? "scored" : "unscored"} standard`, async () => {
+      await openPage(page, "/teacher/competency", "Scores by standard");
+      const table = page.getByRole("table", { name: /recorded scores by standard/i });
+      const scoreLink = page.getByRole("link", { name: scored ? /%$/ : /, no score$/ });
+      const row = table.locator("tbody tr").filter({ has: scoreLink }).first();
+      const student = await row.getByRole("rowheader").innerText();
+      const link = row.getByRole("cell").filter({ has: scoreLink }).first().getByRole("link");
+      const column = await link.evaluate((el) => el.closest("td")!.cellIndex);
+      const heading = await table.getByRole("columnheader").nth(column).innerText();
+      const code = heading.split("\n")[0];
+      const value = await link.innerText();
+      const href = await link.getAttribute("href");
+      expect(href).toContain("#standard-");
+      await link.focus();
+      await link.press("Enter");
+      await expect(page).toHaveURL((url) => url.pathname + url.search + url.hash === href);
+      const detail = page.getByRole("table", {
+        name: scored ? "Student competency detail" : "Standards without scores",
+      });
+      const target = detail.locator("tr:target");
+      await expect(target.getByRole("rowheader")).toContainText(code);
+      if (scored) await expect(target.getByRole("cell")).toHaveText(value);
+      else await expect(target.getByRole("cell")).toHaveCount(0);
+      await expect(target).toBeInViewport();
+      await expect(page.getByRole("heading", { level: 1 })).toContainText(student.split("\n")[0]);
+    });
+  }
 });

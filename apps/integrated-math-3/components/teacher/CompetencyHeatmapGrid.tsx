@@ -57,7 +57,7 @@ export function CompetencyHeatmapGrid({
         <p>
           No scores yet.{" "}
           <a href={rosterHref("/teacher/gradebook", filter)} className="underline">
-            Gradebook
+            Lesson progress
           </a>
         </p>
         {sorted.length > 0 && (

@@ -83,7 +83,7 @@ const createMockHeatmapData = (
 describe("CompetencyHeatmapGrid", () => {
   it("opens the selected student and standard for both recorded scores and missing data", () => {
     render(<CompetencyHeatmapClient heatmapData={createMockHeatmapData()} />);
-    expect(screen.getByRole("link", { name: "Teacher Dashboard" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Teacher dashboard" })).toHaveAttribute(
       "href",
       "/teacher/dashboard",
     );
@@ -246,7 +246,7 @@ describe("CompetencyHeatmapGrid", () => {
       expect(screen.getByText("No scores yet.")).toBeVisible();
       expect(screen.queryByRole("table")).toBeNull();
       expect(screen.queryByText(/Recorded scores/)).toBeNull();
-      expect(screen.getByRole("link", { name: "Gradebook" })).toHaveAttribute(
+      expect(screen.getByRole("link", { name: "Lesson progress" })).toHaveAttribute(
         "href",
         "/teacher/gradebook?classId=group&q=A+B",
       );
@@ -277,7 +277,7 @@ describe("CompetencyHeatmapGrid", () => {
       render(<CompetencyHeatmapGrid rows={data.rows} standards={data.standards} />);
 
       expect(screen.getByText("No scores yet.")).toBeVisible();
-      expect(screen.getByRole("link", { name: "Gradebook" })).toHaveAttribute(
+      expect(screen.getByRole("link", { name: "Lesson progress" })).toHaveAttribute(
         "href",
         "/teacher/gradebook",
       );

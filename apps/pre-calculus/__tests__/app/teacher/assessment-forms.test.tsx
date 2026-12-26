@@ -62,6 +62,11 @@ it.each([
 
 it("lists only the scheduled quizzes and tests and keeps the items off the list", async () => {
   render(await page());
+  expect(screen.getByRole("link", { name: "Teacher dashboard" })).toHaveAttribute(
+    "href",
+    "/teacher/dashboard",
+  );
+  expect(screen.getByRole("heading", { level: 1, name: "Tests and retakes" })).toBeVisible();
   expect(screen.getAllByRole("heading", { level: 2, name: /^Block / })).toHaveLength(17);
   expect(screen.getAllByRole("heading", { name: /Quiz/ })).toHaveLength(4);
   expect(screen.getAllByRole("link", { name: /Retake for/ })).toHaveLength(17);

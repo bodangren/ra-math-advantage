@@ -53,6 +53,7 @@ export default async function AssessmentForms({
         : module === 8
           ? " You may use a calculator for arithmetic."
           : ""),
+    "Teacher dashboard",
   );
   if (params.block !== undefined) return scheduled;
   return (

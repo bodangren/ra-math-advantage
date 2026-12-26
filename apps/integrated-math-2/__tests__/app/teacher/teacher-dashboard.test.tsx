@@ -94,6 +94,11 @@ it("keeps class setup and assessment links visible with no activity", async () =
   render(await Dashboard());
   expect(screen.getByText(/No assigned answers to review/)).toBeVisible();
   expect(screen.getByText(/No check-ins for assigned lessons/)).toBeVisible();
+  expect(screen.getByRole("heading", { level: 1, name: "My classes" })).toBeVisible();
+  expect(screen.getByRole("link", { name: "Tests and retakes" })).toHaveAttribute(
+    "href",
+    "/teacher/assessments",
+  );
   expect(screen.getByRole("link", { name: "Common Core checks" })).toBeVisible();
   expect(screen.getByRole("button", { name: "Create class" })).toBeVisible();
 });
