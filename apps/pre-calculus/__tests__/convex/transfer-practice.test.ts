@@ -296,6 +296,33 @@ it("preserves the first answer, checks equivalent numbers, and gives feedback fo
   expect(rows.activity_submissions).toHaveLength(1);
 });
 
+it("keeps the student review on the submitted graph and omits a mismatched part set", async () => {
+  const { seed, submit, read, rows } = setup();
+  await seed();
+  const first = await read(856);
+  expect(first.last).toBeNull();
+  const result = await submit(856, 1, {
+    increasing: "[-8, -4]",
+    decreasing: "[-8, -6]",
+    constant: "[-8, -6]",
+  });
+  const next = await read(856);
+  expect(next.last).toEqual(result);
+  expect(next.last.review.points).toEqual(first.points);
+  expect(next.points).not.toEqual(first.points);
+  expect(next.last.review.parts.map((part: { isCorrect: boolean }) => part.isCorrect)).toEqual([
+    true,
+    false,
+    false,
+  ]);
+  expect(JSON.stringify(next.parts)).not.toMatch(/"answer"|"explanation"|"rawAnswer"/);
+  const saved = rows.activity_submissions![0];
+  saved.submissionData.parts.reverse();
+  const mismatched = await read(856);
+  expect(mismatched.last.review).toBeUndefined();
+  expect(mismatched.last.feedback).toEqual(result.feedback);
+});
+
 it("refuses missing, inactive, changed or withheld practice and unpublished lessons", async () => {
   const { seed, read, rows } = setup();
   await seed();
@@ -384,9 +411,22 @@ it("uses each stored wrong answer for the same step on save, replay, reload and 
       );
       const result = await submit(row, attempt, answers);
       expect(result.missed).toEqual([id]);
+      expect(result.review.prompt).toBe(q.prompt);
+      expect(result.review.parts).toEqual(
+        q.parts.map((p) => ({
+          id: p.id,
+          label: p.label,
+          rawAnswer: answers[p.id],
+          isCorrect: p.id !== id,
+          explanation: p.feedback,
+        })),
+      );
+      expect(result.review).not.toHaveProperty("curve");
       expect(result.score).toBe(parts.length - 1);
       expect(await submit(row, attempt, answers)).toEqual(result);
-      expect((await read(row)).last).toEqual(result);
+      const reloaded = await read(row);
+      expect(reloaded.last).toEqual(result);
+      expect(reloaded.previousCurve).toEqual(q.curve);
       count++;
     }
     const data = await run(getTeacherData, { teacherId: "teacher" });

@@ -26,6 +26,15 @@ export type SharedStep = {
 };
 
 export type TransferResult = {
+  review?: Pick<TransferQuestion, "prompt" | "points" | "semiLog" | "wave"> & {
+    parts: {
+      id: string;
+      label: string;
+      rawAnswer: string;
+      isCorrect: boolean;
+      explanation: string;
+    }[];
+  };
   submissionId?: string;
   sharedSteps?: SharedStep[];
   missed: string[];
@@ -45,6 +54,7 @@ export type TransferTask = Pick<
   title: string;
   attempt: number;
   last: TransferResult | null;
+  previousCurve?: TransferQuestion["curve"];
 };
 
 export type TransferReview = Pick<TransferQuestion, "points" | "curve" | "semiLog" | "wave"> & {

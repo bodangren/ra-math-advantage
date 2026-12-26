@@ -32,6 +32,7 @@ import { matricesTransfer } from "../lib/practice/matrices-transfer";
 import { representationsTransfer } from "../lib/practice/representations-transfer";
 import { ratesTransfer } from "../lib/practice/rates-transfer";
 import type {
+  TransferQuestion,
   TransferTask,
   TransferResult,
   TransferReview,
@@ -203,8 +204,48 @@ function missedParts(parts: unknown): string[] {
     .map((p) => p.partId);
 }
 
-function result(saved: Doc<"activity_submissions">): TransferResult {
+function matchesQuestion(
+  question: TransferQuestion,
+  saved: unknown,
+): saved is { rawAnswer: string; isCorrect: boolean; partId: string }[] {
+  return (
+    Array.isArray(saved) &&
+    saved.length === question.parts.length &&
+    question.parts.every(
+      (p, i) =>
+        saved[i]?.partId === p.id &&
+        typeof saved[i].isCorrect === "boolean" &&
+        typeof saved[i].rawAnswer === "string",
+    )
+  );
+}
+
+function result(
+  saved: Pick<
+    Doc<"activity_submissions">,
+    "_id" | "sharedSteps" | "attemptOrdinal" | "score" | "maxScore" | "submissionData" | "feedback"
+  >,
+  question: TransferQuestion,
+): TransferResult {
+  const savedParts = saved.submissionData?.parts;
+  const { prompt, points, semiLog, wave, parts } = question;
+  const review = matchesQuestion(question, savedParts)
+    ? {
+        prompt,
+        ...(points ? { points } : {}),
+        ...(wave ? { wave } : {}),
+        ...(semiLog ? { semiLog } : {}),
+        parts: parts.map(({ id, label, feedback }, i) => ({
+          id,
+          label,
+          rawAnswer: savedParts[i].rawAnswer,
+          isCorrect: savedParts[i].isCorrect,
+          explanation: feedback,
+        })),
+      }
+    : undefined;
   return {
+    ...(review ? { review } : {}),
     submissionId: saved._id,
     ...(saved.sharedSteps ? { sharedSteps: saved.sharedSteps } : {}),
     attempt: saved.attemptOrdinal!,
@@ -247,17 +288,7 @@ export function transferReview(
   if (!skill || !attempt || !Number.isSafeInteger(attempt) || attempt < 1) return;
   const question = transferTask(skill.row, attempt);
   const saved = submission.submissionData?.parts;
-  if (
-    !Array.isArray(saved) ||
-    saved.length !== question.parts.length ||
-    !question.parts.every(
-      (p, i) =>
-        saved[i]?.partId === p.id &&
-        typeof saved[i].isCorrect === "boolean" &&
-        typeof saved[i].rawAnswer === "string",
-    )
-  )
-    return;
+  if (!matchesQuestion(question, saved)) return;
   return {
     title: skill.title,
     row: skill.row,
@@ -279,6 +310,7 @@ export function transferReview(
 
 export function studentTask({ skill, attempt, last }: State): TransferTask {
   const { prompt, points, curve, semiLog, wave, parts } = transferTask(skill.row, attempt);
+  const previous = last && transferTask(skill.row, last.attemptOrdinal!);
   return {
     ...skill,
     attempt,
@@ -288,7 +320,8 @@ export function studentTask({ skill, attempt, last }: State): TransferTask {
     ...(semiLog ? { semiLog } : {}),
     ...(curve ? { curve } : {}),
     parts: parts.map(({ id, label, choices }) => ({ id, label, ...(choices ? { choices } : {}) })),
-    last: last ? result(last) : null,
+    ...(previous?.curve ? { previousCurve: previous.curve } : {}),
+    last: last && previous ? result(last, previous) : null,
   };
 }
 // Inputs have already passed numericAnswer. Compare decimals before floating-point rounding.
@@ -398,7 +431,7 @@ export async function saveTransfer(
     return last &&
       attempt === last.attemptOrdinal &&
       sameActivityJson(answers, last.submissionData.answers)
-      ? result(last)
+      ? result(last, transferTask(skill.row, attempt))
       : null;
   }
   const now = Date.now();
@@ -414,13 +447,8 @@ export async function saveTransfer(
     createdAt: now,
     updatedAt: now,
   });
-  const { score, maxScore, feedback, submissionData } = grade;
-  return {
-    submissionId,
-    attempt,
-    missed: missedParts(submissionData.parts),
-    score,
-    maxScore,
-    feedback,
-  };
+  return result(
+    { _id: submissionId, attemptOrdinal: attempt, ...grade },
+    transferTask(skill.row, attempt),
+  );
 }

@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { recoveryChecks } from "@/lib/practice/transfer-recovery";
 import { afterEach, expect, it, vi } from "vitest";
@@ -62,6 +62,80 @@ it("keeps the work after an error, submits the exact answers, and offers help af
   expect(screen.getByText(/Only you can see these step answers/)).toBeTruthy();
   expect(post).toHaveBeenCalledTimes(2);
 });
+it("pairs the confirmed mark, answer and explanation with each part, including after reload", async () => {
+  const saved = {
+    attempt: 1,
+    score: 1,
+    maxScore: 2,
+    missed: ["direction"],
+    feedback: "Old combined feedback",
+    review: {
+      prompt: task.prompt,
+      points: task.points,
+      parts: [
+        {
+          id: "rise",
+          label: "Rise",
+          rawAnswer: "6/2",
+          isCorrect: true,
+          explanation: "Subtract the two heights.",
+        },
+        {
+          id: "direction",
+          label: "Direction",
+          rawAnswer: "Down",
+          isCorrect: false,
+          explanation: "Read from left to right.",
+        },
+      ],
+    },
+  };
+  const post = vi.fn().mockResolvedValue(Response.json(saved));
+  vi.stubGlobal("fetch", post);
+  const { unmount } = render(<TransferPractice task={task} />);
+  fireEvent.change(screen.getByLabelText("Rise"), { target: { value: "6/2" } });
+  fireEvent.click(screen.getByLabelText("Down"));
+  expect(screen.queryByText("Read from left to right.")).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Check my work" }));
+  await screen.findByText("Result · 1/2");
+  function checkParts() {
+    const review = within(screen.getByRole("region", { name: "Answers for attempt 1" }));
+    expect(review.getByText(task.prompt)).toBeVisible();
+    expect(review.getByRole("img")).toBeVisible();
+    for (const part of saved.review.parts) {
+      const group = within(review.getByRole("group", { name: part.label }));
+      expect(group.getByText(part.isCorrect ? "Correct" : "Not correct")).toBeVisible();
+      expect(group.getByText("Your answer is " + part.rawAnswer)).toBeVisible();
+      expect(group.getByText(part.explanation)).toBeVisible();
+    }
+    expect(screen.queryByText(saved.feedback)).toBeNull();
+  }
+  checkParts();
+  const chosen = within(screen.getByRole("group", { name: "Direction" })).getByRole("radio", {
+    name: "Down",
+  });
+  expect(chosen).toBeDisabled();
+  expect(chosen).toBeChecked();
+  expect(screen.getAllByText(task.prompt)).toHaveLength(1);
+  expect(screen.getByRole("link", { name: "Try another question" })).toHaveAttribute(
+    "id",
+    "skill-check",
+  );
+  unmount();
+  render(
+    <TransferPractice
+      task={{ ...task, attempt: 2, prompt: "Compare different rates.", last: saved }}
+    />,
+  );
+  checkParts();
+  expect(screen.getByText("Previous result · 1/2")).toBeVisible();
+  expect(screen.getByText("Compare different rates.")).toBeVisible();
+  expect(screen.getByLabelText("Rise")).toHaveValue("");
+  expect(screen.getByRole("radio", { name: "Down" })).not.toBeChecked();
+  expect(screen.getByRole("button", { name: "Check my work" })).toBeEnabled();
+  expect(post).toHaveBeenCalledTimes(1);
+});
+
 it("shows the previous result and labels a repeated question", () => {
   render(
     <TransferPractice

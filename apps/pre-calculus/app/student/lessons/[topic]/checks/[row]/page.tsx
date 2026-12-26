@@ -27,14 +27,18 @@ export default async function TransferPage({
     },
   );
   if (!result || result.topic !== topic) notFound();
-  const { curve, ...task } = result;
+  const { curve, previousCurve, ...task } = result;
   return (
     <div className="mx-auto max-w-2xl p-5">
       <Link className="underline" href={`/student/lessons/${topic}#independent-checks`}>
         Return to Topic {topic}
       </Link>
       <h1 className="mt-5">{task.title}</h1>
-      <TransferPractice key={task.nodeId + ":" + task.attempt} task={task}>
+      <TransferPractice
+        key={task.nodeId + ":" + task.attempt}
+        task={task}
+        previousGraph={previousCurve && <PolynomialGraph graph={previousCurve} />}
+      >
         {curve && <PolynomialGraph graph={curve} />}
       </TransferPractice>
     </div>

@@ -73,7 +73,53 @@ function ShareSteps({
   );
 }
 
-export function TransferPractice({ task, children }: { task: TransferTask; children?: ReactNode }) {
+function Question({
+  task,
+  children,
+}: {
+  task: Pick<TransferTask, "prompt" | "wave" | "semiLog" | "points">;
+  children?: ReactNode;
+}) {
+  return (
+    <>
+      <p>{task.prompt}</p>
+      {children}
+      {task.wave && <WaveGraph wave={task.wave} />}
+      {task.semiLog && <SemiLogGraph graph={task.semiLog} />}
+      {task.points && <SegmentGraph points={task.points} />}
+    </>
+  );
+}
+
+function Options({ id, choices, selected }: { id: string; choices: string[]; selected?: string }) {
+  return (
+    <>
+      {choices.map((c) => (
+        <label key={c} className="flex items-start gap-3 py-2">
+          <input
+            required={selected === undefined}
+            defaultChecked={c === selected}
+            type="radio"
+            name={id}
+            value={c}
+            className="mt-1.5"
+          />
+          <span>{c}</span>
+        </label>
+      ))}
+    </>
+  );
+}
+
+export function TransferPractice({
+  task,
+  children,
+  previousGraph,
+}: {
+  task: TransferTask;
+  children?: ReactNode;
+  previousGraph?: ReactNode;
+}) {
   const [pending, setPending] = useState<"share" | "submit" | null>(null);
   // The form and the review can both receive an event before React disables the controls.
   const busy = useRef(false);
@@ -144,8 +190,29 @@ export function TransferPractice({ task, children }: { task: TransferTask; child
             <h2>
               {result ? "Result" : "Previous result"} · {latest.score}/{latest.maxScore}
             </h2>
-            <p className="whitespace-pre-line">{latest.feedback}</p>
+            {!latest.review && <p className="whitespace-pre-line">{latest.feedback}</p>}
           </div>
+          {latest.review && (
+            <section
+              aria-label={`Answers for attempt ${latest.attempt}`}
+              className="space-y-4 [overflow-wrap:anywhere]"
+            >
+              <h3>Attempt {latest.attempt}</h3>
+              <Question task={latest.review}>{result ? children : previousGraph}</Question>
+              {latest.review.parts.map(({ id, label, rawAnswer, isCorrect, explanation }) => {
+                const choices = result && task.parts.find((part) => part.id === id)?.choices;
+                return (
+                  <fieldset key={id} disabled className="min-w-0 space-y-1 border-t pt-2">
+                    <legend className="font-medium">{label}</legend>
+                    <p className="font-semibold">{isCorrect ? "Correct" : "Not correct"}</p>
+                    <p>Your answer is {rawAnswer}</p>
+                    <p>{explanation}</p>
+                    {choices && <Options id={id} choices={choices} selected={rawAnswer} />}
+                  </fieldset>
+                );
+              })}
+            </section>
+          )}
           {checks.length > 0 && (
             <section aria-label="Earlier steps to check">
               <h3>Earlier steps to check</h3>
@@ -222,54 +289,50 @@ export function TransferPractice({ task, children }: { task: TransferTask; child
           )}
         </section>
       )}
-      <h2 id={result ? undefined : "skill-check"} tabIndex={-1}>
-        Attempt {task.attempt}
-      </h2>
-      {task.attempt > 12 && <p>This question repeats an earlier question. Use it for review.</p>}
-      <p>{task.prompt}</p>
-      {children}
-      {task.wave && <WaveGraph wave={task.wave} />}
-      {task.semiLog && <SemiLogGraph graph={task.semiLog} />}
-      {task.points && <SegmentGraph points={task.points} />}
-      {task.parts.some((p) => !p.choices) && (
-        <p>
-          Enter exact numbers or fractions. Round only when the question asks you to. Omit units.
-        </p>
-      )}
-      <form className="space-y-5" onSubmit={submit}>
-        <fieldset disabled={pending === "submit" || !!result} className="min-w-0 space-y-5">
-          {task.parts.map(({ id, label, choices }) =>
-            choices ? (
-              <fieldset className="min-w-0" key={id}>
-                <legend className="font-medium">{label}</legend>
-                {choices.map((c) => (
-                  <label key={c} className="flex items-start gap-3 py-2">
-                    <input required type="radio" name={id} value={c} className="mt-1.5" />
-                    <span>{c}</span>
+      {!result && (
+        <>
+          <h2 id="skill-check" tabIndex={-1}>
+            Attempt {task.attempt}
+          </h2>
+          {task.attempt > 12 && (
+            <p>This question repeats an earlier question. Use it for review.</p>
+          )}
+          <Question task={task}>{children}</Question>
+          {task.parts.some((p) => !p.choices) && (
+            <p>
+              Enter exact numbers or fractions. Round only when the question asks you to. Omit
+              units.
+            </p>
+          )}
+          <form className="space-y-5" onSubmit={submit}>
+            <fieldset disabled={pending === "submit"} className="min-w-0 space-y-5">
+              {task.parts.map(({ id, label, choices }) =>
+                choices ? (
+                  <fieldset className="min-w-0" key={id}>
+                    <legend className="font-medium">{label}</legend>
+                    <Options id={id} choices={choices} />
+                  </fieldset>
+                ) : (
+                  <label key={id} className="block font-medium">
+                    {label}
+                    <input
+                      className="input-field block w-full max-w-sm mt-1"
+                      name={id}
+                      autoComplete="off"
+                      required
+                      maxLength={60}
+                    />
                   </label>
-                ))}
-              </fieldset>
-            ) : (
-              <label key={id} className="block font-medium">
-                {label}
-                <input
-                  className="input-field block w-full max-w-sm mt-1"
-                  name={id}
-                  autoComplete="off"
-                  required
-                  maxLength={60}
-                />
-              </label>
-            ),
-          )}
-          {!result && (
-            <button className="btn-primary" type="submit" disabled={!!pending}>
-              {pending === "submit" ? "Checking…" : "Check my work"}
-            </button>
-          )}
-        </fieldset>
-        {error && <p role="alert">{error}</p>}
-      </form>
+                ),
+              )}
+              <button className="btn-primary" type="submit" disabled={!!pending}>
+                {pending === "submit" ? "Checking…" : "Check my work"}
+              </button>
+            </fieldset>
+            {error && <p role="alert">{error}</p>}
+          </form>
+        </>
+      )}
     </section>
   );
 }
