@@ -1,70 +1,61 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { ClassHealthCard } from "../../../../components/teacher/srs/ClassHealthCard";
-import type { ClassHealthSummary } from "../../../../components/teacher/srs/ClassHealthCard";
+import { ClassHealthCard, type ClassHealthSummary } from "@/components/teacher/srs/ClassHealthCard";
 
 describe("ClassHealthCard", () => {
-  it("renders loading state when health is null", () => {
+  const health: ClassHealthSummary = {
+    totalStudents: 25,
+    studentsWithCards: 20,
+    averageRetentionRate: 72.5,
+    overdueCardCount: 8,
+    cardsDueToday: 15,
+    totalCards: 200,
+    classId: "class-1",
+  };
+
+  it("keeps loading distinct from empty practice", () => {
     render(<ClassHealthCard health={null} />);
-
-    expect(screen.getByText("Class Health")).toBeInTheDocument();
-    expect(screen.getByText("--")).toBeInTheDocument();
-    expect(screen.getByText("Loading...")).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent(/loading/i);
+    expect(screen.queryByText(/no practice yet/i)).not.toBeInTheDocument();
   });
 
-  it("renders health data correctly", () => {
-    const healthData: ClassHealthSummary = {
-      totalStudents: 25,
-      studentsWithCards: 20,
-      averageRetentionRate: 72.5,
-      overdueCardCount: 8,
-      cardsDueToday: 15,
-      totalCards: 200,
-      classId: "class-1",
-    };
-
-    render(<ClassHealthCard health={healthData} />);
-
-    expect(screen.getByText("Class Health")).toBeInTheDocument();
-    expect(screen.getByText("25")).toBeInTheDocument();
-    expect(screen.getByText("72.5%")).toBeInTheDocument();
-    expect(screen.getByText("8")).toBeInTheDocument();
-    expect(screen.getByText("15")).toBeInTheDocument();
-    expect(screen.getByText("Total Students")).toBeInTheDocument();
-    expect(screen.getByText("Retention Rate")).toBeInTheDocument();
-    expect(screen.getByText("Overdue Cards")).toBeInTheDocument();
-    expect(screen.getByText("Due Today")).toBeInTheDocument();
+  it("reports coverage of assigned problems, overdue reviews and today's reviews", () => {
+    render(<ClassHealthCard health={health} />);
+    expect(screen.getByRole("heading", { name: "Class practice" })).toBeInTheDocument();
+    expect(screen.getByText("Students with assigned practice").parentElement).toHaveTextContent(
+      "20 of 25",
+    );
+    expect(screen.getByText("Assigned problems").parentElement).toHaveTextContent("200");
+    expect(screen.getByText("Problems practiced at least once").parentElement).toHaveTextContent(
+      "72.5%",
+    );
+    expect(screen.getByText("Overdue reviews").parentElement).toHaveTextContent("8");
+    expect(screen.getByText("Due today").parentElement).toHaveTextContent("15");
+    expect(screen.getByText(/UTC/)).toBeInTheDocument();
+    expect(screen.queryByText(/retention|SRS|card|have started/i)).not.toBeInTheDocument();
   });
 
-  it("renders zero values correctly", () => {
-    const healthData: ClassHealthSummary = {
-      totalStudents: 0,
-      studentsWithCards: 0,
-      averageRetentionRate: 0,
-      overdueCardCount: 0,
-      cardsDueToday: 0,
-      totalCards: 0,
-      classId: "class-1",
-    };
-
-    render(<ClassHealthCard health={healthData} />);
-
-    expect(screen.getAllByText("0").length).toBeGreaterThan(0);
+  it("keeps the class size but omits the undefined percentage without assigned practice", () => {
+    render(
+      <ClassHealthCard
+        health={{
+          ...health,
+          studentsWithCards: 0,
+          averageRetentionRate: 0,
+          overdueCardCount: 0,
+          cardsDueToday: 0,
+          totalCards: 0,
+        }}
+      />,
+    );
+    expect(screen.getByText(/no practice yet/i)).toBeInTheDocument();
+    expect(screen.getByText(/25/)).toBeInTheDocument();
+    expect(screen.queryByText(/%/)).not.toBeInTheDocument();
   });
 
-  it("shows student count with cards", () => {
-    const healthData: ClassHealthSummary = {
-      totalStudents: 30,
-      studentsWithCards: 25,
-      averageRetentionRate: 80,
-      overdueCardCount: 5,
-      cardsDueToday: 10,
-      totalCards: 150,
-      classId: "class-1",
-    };
-
-    render(<ClassHealthCard health={healthData} />);
-
-    expect(screen.getByText(/25 of 30 students have started SRS practice/i)).toBeInTheDocument();
+  it("shows zero coverage for assigned problems that nobody has practiced", () => {
+    render(<ClassHealthCard health={{ ...health, averageRetentionRate: 0 }} />);
+    expect(screen.getByText("0.0%")).toBeInTheDocument();
+    expect(screen.queryByText(/no practice yet/i)).not.toBeInTheDocument();
   });
 });

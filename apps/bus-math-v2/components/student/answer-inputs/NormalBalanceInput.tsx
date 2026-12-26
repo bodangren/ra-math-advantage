@@ -1,13 +1,31 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
+import { getAccountById } from "@/lib/practice/engine/accounts";
 import { Button } from "@/components/ui/button";
+import type { GradeResult } from "@/lib/practice/engine/types";
 import type { DailyPracticeAnswerInputProps } from "@/lib/srs/answer-inputs/registry";
 import type {
   NormalBalanceDefinition,
   NormalBalanceResponse,
-  NormalBalanceSide,
 } from "@/lib/practice/engine/families/normal-balance";
+
+const sideLabels = { debit: "Debit", credit: "Credit" };
+
+function reason(part: NormalBalanceDefinition["parts"][number]) {
+  const { accountType, contraOf } = part.details;
+  if (contraOf)
+    return `This contra account uses the opposite side from ${getAccountById(contraOf)?.label ?? "the related account"}.`;
+  if (accountType === "equity" && part.targetId === "debit")
+    return "This account reduces equity. A debit records that reduction.";
+  return {
+    asset: "Assets increase on the debit side.",
+    liability: "Liabilities increase on the credit side.",
+    equity: "Equity increases on the credit side.",
+    revenue: "Revenue increases equity on the credit side.",
+    expense: "Expenses increase on the debit side.",
+  }[accountType];
+}
 
 /**
  * Renders an answer input for normal balance problems, showing accounts
@@ -25,54 +43,23 @@ export function NormalBalanceInput({
   onSubmit,
 }: DailyPracticeAnswerInputProps) {
   const def = definition as NormalBalanceDefinition;
-  const [submitted, setSubmitted] = useState(false);
-  const [selections, setSelections] = useState<Record<string, NormalBalanceSide>>({});
-  const [gradeResult, setGradeResult] = useState<{
-    isCorrect: boolean;
-    score: number;
-    maxScore: number;
-    parts: Array<{ partId: string; isCorrect: boolean }>;
-  } | null>(null);
-
-  /**
-   * Updates the debit/credit selection for a given part.
-   *
-   * @param partId - The part ID to update.
-   * @param side - The selected side ("debit" or "credit").
-   */
-  const handleSelect = (partId: string, side: NormalBalanceSide) => {
-    if (submitted) return;
-    setSelections((prev) => ({ ...prev, [partId]: side }));
-  };
-
-  /**
-   * Grades all selections and submits the practice envelope.
-   */
-  const handleSubmit = () => {
-    if (submitted) return;
-    setSubmitted(true);
-
-    const response: NormalBalanceResponse = selections;
-
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const result = (family as any).grade(def, response);
-
-    setGradeResult({
-      isCorrect: result.score === result.maxScore,
-      score: result.score,
-      maxScore: result.maxScore,
-      parts: result.parts.map((p: { partId: string; isCorrect: boolean }) => ({
-        partId: p.partId,
-        isCorrect: p.isCorrect,
-      })),
-    });
-
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const envelope = (family as any).toEnvelope(def, response, result);
-    onSubmit(envelope);
-  };
-
+  const id = useId();
+  const [selections, setSelections] = useState<NormalBalanceResponse>({});
+  const [gradeResult, setGradeResult] = useState<GradeResult>();
+  const submitted = Boolean(gradeResult);
   const allSelected = def.parts.every((part) => selections[part.id]);
+
+  const handleSubmit = async () => {
+    if (submitted || !allSelected) return;
+    const result = family.grade(def, selections);
+    const envelope = family.toEnvelope(def, selections, result);
+    setGradeResult(result);
+    try {
+      await onSubmit(envelope);
+    } catch {
+      // The session handles the error and retries this exact submission.
+    }
+  };
 
   return (
     <div className="space-y-6">
@@ -82,57 +69,71 @@ export function NormalBalanceInput({
           {def.prompt?.stem ?? "Choose debit or credit for each account."}
         </p>
         <div className="space-y-3">
-          {def.parts.map((part) => (
-            <div
-              key={part.id}
-              className="flex items-center justify-between p-3 bg-background rounded border"
-            >
-              <span className="font-medium">{part.label}</span>
-              <div className="flex gap-2">
-                {(["debit", "credit"] as NormalBalanceSide[]).map((side) => (
-                  <Button
-                    key={side}
-                    type="button"
-                    variant={selections[part.id] === side ? "default" : "outline"}
-                    size="sm"
-                    onClick={() => handleSelect(part.id, side)}
-                    disabled={submitted}
-                    data-testid={`${part.id}-${side}`}
-                  >
-                    {side.charAt(0).toUpperCase() + side.slice(1)}
-                  </Button>
-                ))}
+          {def.parts.map((part) => {
+            const result = gradeResult?.parts.find((item) => item.partId === part.id);
+            const fieldId = `${id}-${part.id}`;
+            const feedbackId = `${fieldId}-feedback`;
+            return (
+              <div
+                key={part.id}
+                role="group"
+                aria-labelledby={fieldId}
+                aria-describedby={result ? feedbackId : undefined}
+                className="space-y-2 rounded border bg-background p-3"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span id={fieldId} className="font-medium">
+                    {part.label}
+                  </span>
+                  <div className="flex flex-wrap gap-2">
+                    {(["debit", "credit"] as const).map((side) => (
+                      <Button
+                        key={side}
+                        type="button"
+                        variant={selections[part.id] === side ? "default" : "outline"}
+                        aria-pressed={selections[part.id] === side}
+                        className="disabled:opacity-100"
+                        size="sm"
+                        onClick={() => setSelections({ ...selections, [part.id]: side })}
+                        disabled={submitted}
+                        data-testid={`${part.id}-${side}`}
+                      >
+                        {sideLabels[side]}
+                      </Button>
+                    ))}
+                  </div>
+                </div>
+                {result && (
+                  <div id={feedbackId} className="space-y-1 text-sm">
+                    <strong className={result.isCorrect ? "text-primary" : "text-destructive"}>
+                      {part.label}: {result.isCorrect ? "Correct" : "Incorrect"}
+                    </strong>
+                    <p>
+                      You chose {sideLabels[selections[part.id]]}. Expected{" "}
+                      {sideLabels[part.targetId]}.
+                    </p>
+                    <p>{reason(part)}</p>
+                  </div>
+                )}
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 
       {gradeResult ? (
-        <div className="bg-muted/50 p-4 rounded-lg space-y-3">
-          <div
-            className={`text-sm font-medium ${
-              gradeResult.isCorrect ? "text-green-600" : "text-red-600"
-            }`}
-          >
-            {gradeResult.isCorrect
-              ? "Correct!"
-              : `Incorrect — ${gradeResult.score}/${gradeResult.maxScore} correct`}
-          </div>
-          <div className="space-y-1">
-            {gradeResult.parts.map((part) => {
-              const partDef = def.parts.find((p) => p.id === part.partId);
-              return (
-                <div
-                  key={part.partId}
-                  className={`text-sm ${part.isCorrect ? "text-green-600" : "text-red-600"}`}
-                >
-                  {partDef?.label ?? part.partId}: {part.isCorrect ? "Correct" : "Incorrect"}
-                </div>
-              );
-            })}
-          </div>
-        </div>
+        <p
+          role="status"
+          className={
+            gradeResult.score === gradeResult.maxScore
+              ? "text-primary font-medium"
+              : "text-destructive font-medium"
+          }
+        >
+          {gradeResult.score === gradeResult.maxScore
+            ? "Correct!"
+            : `Incorrect — ${gradeResult.score}/${gradeResult.maxScore} points`}
+        </p>
       ) : (
         <Button onClick={handleSubmit} disabled={submitted || !allSelected}>
           Submit Answer

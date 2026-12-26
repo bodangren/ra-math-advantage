@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUp, ChevronDown, ChevronRight, AlertTriangle } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ChevronDown, ChevronRight } from "lucide-react";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { DAILY_PRACTICE_TOPICS } from "@/lib/srs/contract";
 
 export interface FamilyPerformance {
   problemFamilyId: string;
@@ -24,193 +24,84 @@ interface WeakFamiliesPanelProps {
   isLoading?: boolean;
 }
 
-/**
- * Returns a Tailwind class string for the again-rate severity color.
- *
- * @param againRate - The again rate as a decimal (0 to 1).
- * @returns A Tailwind class string for badge styling.
- */
-function getAgainRateColor(againRate: number): string {
-  if (againRate >= 0.4) return "text-red-600 bg-red-50 border-red-200";
-  if (againRate >= 0.25) return "text-amber-600 bg-amber-50 border-amber-200";
-  if (againRate >= 0.15) return "text-sky-600 bg-sky-50 border-sky-200";
-  return "text-emerald-600 bg-emerald-50 border-emerald-200";
-}
-
-interface ExpandedFamilyProps {
-  family: FamilyPerformance;
-}
-
-/**
- * Renders the expanded detail row for a weak family showing rating breakdown.
- *
- * @param props - Component props.
- * @param props.family - The family performance data to display.
- * @returns A detail row with again/hard/good/easy counts.
- */
-function ExpandedFamilyRow({ family }: ExpandedFamilyProps) {
-  return (
-    <div className="bg-muted/30 p-3 text-sm">
-      <div className="grid grid-cols-4 gap-2 text-center">
-        <div>
-          <p className="font-semibold text-red-600">{family.againCount}</p>
-          <p className="text-xs text-muted-foreground">Again</p>
-        </div>
-        <div>
-          <p className="font-semibold text-amber-600">{family.hardCount}</p>
-          <p className="text-xs text-muted-foreground">Hard</p>
-        </div>
-        <div>
-          <p className="font-semibold text-emerald-600">{family.goodCount}</p>
-          <p className="text-xs text-muted-foreground">Good</p>
-        </div>
-        <div>
-          <p className="font-semibold text-sky-600">{family.easyCount}</p>
-          <p className="text-xs text-muted-foreground">Easy</p>
-        </div>
-      </div>
-      <div className="mt-2 text-center text-xs text-muted-foreground">
-        {family.totalReviews} total reviews &middot; Average rating:{" "}
-        {family.averageRating.toFixed(2)}/4
-      </div>
-    </div>
-  );
-}
-
-/**
- * Renders a panel listing weak problem families sorted by again rate,
- * with expandable detail rows and bump-priority actions.
- *
- * @param props - Component props.
- * @param props.families - Array of family performance data, or null while loading.
- * @param props.onBumpPriority - Optional callback to bump a family's priority.
- * @param props.isLoading - Whether the data is still loading.
- * @returns A card with the weak families list.
- */
 export function WeakFamiliesPanel({ families, onBumpPriority, isLoading }: WeakFamiliesPanelProps) {
-  const [expandedFamilies, setExpandedFamilies] = useState<Set<string>>(new Set());
-
-  /**
-   * Toggles the expanded state for a given family ID.
-   *
-   * @param familyId - The problem family ID to toggle.
-   */
-  const toggleExpanded = (familyId: string) => {
-    setExpandedFamilies((prev) => {
-      const next = new Set(prev);
-      if (next.has(familyId)) {
-        next.delete(familyId);
-      } else {
-        next.add(familyId);
-      }
-      return next;
-    });
-  };
-
-  if (isLoading) {
-    return (
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <AlertTriangle className="size-4" />
-            Weak Families
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <p className="text-sm text-muted-foreground">Loading...</p>
-        </CardContent>
-      </Card>
-    );
-  }
-
-  if (!families || families.length === 0) {
-    return (
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <AlertTriangle className="size-4" />
-            Weak Families
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <p className="text-sm text-muted-foreground">
-            No family performance data available yet. Students need to complete some practice
-            reviews first.
-          </p>
-        </CardContent>
-      </Card>
-    );
-  }
-
+  const [expanded, setExpanded] = useState<string | null>(null);
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <AlertTriangle className="size-4" />
-          Weak Families
-        </CardTitle>
+    <Card className="min-w-0">
+      <CardHeader className="p-4">
+        <h2 className="text-lg font-semibold">Topics to reteach</h2>
         <p className="text-sm text-muted-foreground">
-          Problem families sorted by Again rate (highest struggle first)
+          Select a topic to see how students answered.
         </p>
       </CardHeader>
-      <CardContent className="space-y-2">
-        {families.map((family) => {
-          const isExpanded = expandedFamilies.has(family.problemFamilyId);
-          const colorClass = getAgainRateColor(family.againRate);
-
-          return (
-            <div key={family.problemFamilyId} className="rounded-lg border">
-              <div
-                role="button"
-                tabIndex={0}
-                onClick={() => toggleExpanded(family.problemFamilyId)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    toggleExpanded(family.problemFamilyId);
-                  }
-                }}
-                className="flex w-full items-center justify-between p-3 text-left hover:bg-muted/50 cursor-pointer"
-              >
-                <div className="flex items-center gap-3">
-                  {isExpanded ? (
-                    <ChevronDown className="size-4 text-muted-foreground" />
-                  ) : (
-                    <ChevronRight className="size-4 text-muted-foreground" />
-                  )}
-                  <div>
-                    <p className="font-medium">{family.displayName}</p>
-                    <p className="text-xs text-muted-foreground">{family.totalReviews} reviews</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3">
-                  <div
-                    className={cn("rounded-full px-2 py-1 text-xs font-medium border", colorClass)}
+      <CardContent className="space-y-3 p-4 pt-0">
+        {isLoading ? (
+          <p role="status">Loading topics…</p>
+        ) : !families?.length ? (
+          <p>No practice results yet.</p>
+        ) : (
+          families.map((family) => {
+            const id = family.problemFamilyId;
+            const topic = DAILY_PRACTICE_TOPICS.find((t) => t.problemFamilyId === id);
+            const open = expanded === id;
+            const Icon = open ? ChevronDown : ChevronRight;
+            return (
+              <div key={id} className="rounded-md border">
+                <div className="flex flex-wrap items-center justify-between gap-3 p-3">
+                  <button
+                    type="button"
+                    className="flex min-h-11 min-w-0 items-center gap-2 rounded text-left hover:underline focus-visible:outline-2"
+                    aria-expanded={open}
+                    onClick={() => setExpanded(open ? null : id)}
                   >
-                    {(family.againRate * 100).toFixed(0)}% Again
-                  </div>
-                  <div className="text-sm text-muted-foreground">
-                    Avg: {family.averageRating.toFixed(2)}
-                  </div>
-                  {onBumpPriority && (
+                    <Icon aria-hidden="true" className="size-4 shrink-0" />
+                    <span className="min-w-0 break-words">
+                      <span className="block font-medium">
+                        {topic?.displayName ?? family.displayName}
+                      </span>
+                      <span className="flex flex-wrap gap-x-3 text-sm text-muted-foreground">
+                        <span>
+                          {family.totalReviews} {family.totalReviews === 1 ? "review" : "reviews"}
+                        </span>
+                        <span>{(100 * family.againRate).toFixed(0)}% missed</span>
+                      </span>
+                    </span>
+                  </button>
+                  {onBumpPriority && topic && (
                     <Button
-                      size="sm"
+                      type="button"
                       variant="outline"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onBumpPriority(family.problemFamilyId);
-                      }}
+                      className="min-h-11"
+                      onClick={() => onBumpPriority(id)}
                     >
-                      <ArrowUp className="size-3 mr-1" />
-                      Bump Priority
+                      Make due now
                     </Button>
                   )}
                 </div>
+                {open && (
+                  <dl className="grid grid-cols-2 gap-2 bg-muted/40 p-3 text-center text-sm sm:grid-cols-4">
+                    <div>
+                      <dt>Missed</dt>
+                      <dd>{family.againCount}</dd>
+                    </div>
+                    <div>
+                      <dt>Hard</dt>
+                      <dd>{family.hardCount}</dd>
+                    </div>
+                    <div>
+                      <dt>Good</dt>
+                      <dd>{family.goodCount}</dd>
+                    </div>
+                    <div>
+                      <dt>Easy</dt>
+                      <dd>{family.easyCount}</dd>
+                    </div>
+                  </dl>
+                )}
               </div>
-              {isExpanded && <ExpandedFamilyRow family={family} />}
-            </div>
-          );
-        })}
+            );
+          })
+        )}
       </CardContent>
     </Card>
   );

@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useCallback, useEffect } from "react";
-import { ArrowRight } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import { DAILY_PRACTICE_TOPICS } from "@/lib/srs/contract";
 import Link from "next/link";
 import { ClassHealthCard, type ClassHealthSummary } from "./ClassHealthCard";
 import { WeakFamiliesPanel, type FamilyPerformance } from "./WeakFamiliesPanel";
@@ -22,235 +23,238 @@ interface TeacherSRSDashboardClientProps {
   initialClassId?: string;
 }
 
-/**
- * Renders the SRS practice analytics dashboard for teachers, with class health,
- * weak families, and struggling students panels. Supports card reset and
- * family priority bump actions.
- *
- * @param props - Component props.
- * @param props.organizationName - The organization display name.
- * @param props.classes - Array of teacher's classes.
- * @param props.initialClassId - Optional initial class ID to select.
- * @returns The full SRS analytics dashboard page.
- */
+interface ClassReport {
+  health: ClassHealthSummary;
+  families: FamilyPerformance[];
+  students: StudentStruggleMetrics[];
+}
+
 export function TeacherSRSDashboardClient({
   organizationName,
   classes,
   initialClassId,
 }: TeacherSRSDashboardClientProps) {
-  const [selectedClassId, setSelectedClassId] = useState<string>(
-    initialClassId ?? classes[0]?.id ?? "",
-  );
-  const [classHealth, setClassHealth] = useState<ClassHealthSummary | null>(null);
-  const [weakFamilies, setWeakFamilies] = useState<FamilyPerformance[] | null>(null);
-  const [strugglingStudents, setStrugglingStudents] = useState<StudentStruggleMetrics[] | null>(
-    null,
-  );
-  const [loadError, setLoadError] = useState<string | null>(null);
-  const [isLoadingData, setIsLoadingData] = useState(classes.length > 0);
-
-  const [isResetModalOpen, setIsResetModalOpen] = useState(false);
-  const [resetStudentId, setResetStudentId] = useState<string>("");
-  const [resetStudentName, setResetStudentName] = useState<string>("");
-
-  const [isBumpModalOpen, setIsBumpModalOpen] = useState(false);
-
-  /**
-   * Loads SRS health, weak families, and struggling students for the given class.
-   *
-   * @param classId - The class ID to load data for.
-   */
-  const loadClassData = useCallback(async (classId: string) => {
-    setIsLoadingData(true);
-    try {
-      setLoadError(null);
-      const response = await fetch(`/api/teacher/srs?classId=${encodeURIComponent(classId)}`, {
-        cache: "no-store",
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error ?? "Unable to load practice data.");
-      setClassHealth(result.health);
-      setWeakFamilies(result.families);
-      setStrugglingStudents(result.students);
-    } catch (err) {
-      setLoadError(err instanceof Error ? err.message : "Unable to load practice data.");
-      setClassHealth(null);
-      setWeakFamilies(null);
-      setStrugglingStudents(null);
-    } finally {
-      setIsLoadingData(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (selectedClassId) {
-      queueMicrotask(() => loadClassData(selectedClassId));
-    }
-  }, [selectedClassId, loadClassData]);
-
-  /**
-   * Updates the selected class and triggers a data reload.
-   *
-   * @param newClassId - The new class ID to select.
-   */
-  const handleClassChange = (newClassId: string) => {
-    setSelectedClassId(newClassId);
-  };
-
-  /**
-   * Resets a student's SRS card for the given problem family.
-   *
-   * @param problemFamilyId - The problem family ID to reset.
-   */
-  const handleResetCard = async (problemFamilyId: string) => {
-    try {
-      const response = await fetch("/api/teacher/srs", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "reset", studentId: resetStudentId, problemFamilyId }),
-      });
-      if (!response.ok) throw new Error("Unable to reset this card.");
-      await loadClassData(selectedClassId);
-    } catch (err) {
-      console.error("Failed to reset card:", err);
-      throw err;
-    }
-  };
-
-  /**
-   * Bumps the priority for a problem family, making cards due immediately.
-   *
-   * @param problemFamilyId - The problem family ID to bump.
-   */
-  const handleBumpPriority = async (problemFamilyId: string) => {
-    try {
-      const response = await fetch("/api/teacher/srs", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "bump", classId: selectedClassId, problemFamilyId }),
-      });
-      if (!response.ok) throw new Error("Unable to change this family priority.");
-      await loadClassData(selectedClassId);
-    } catch (err) {
-      console.error("Failed to bump priority:", err);
-      throw err;
-    }
-  };
-
-  /**
-   * Opens the reset card modal for the given student.
-   *
-   * @param studentId - The student's unique ID.
-   * @param studentName - The student's display name.
-   */
-  const openResetModal = (studentId: string, studentName: string) => {
-    setResetStudentId(studentId);
-    setResetStudentName(studentName);
-    setIsResetModalOpen(true);
-  };
-
-  /**
-   * Opens the bump priority modal.
-   */
-  const openBumpModal = () => {
-    setIsBumpModalOpen(true);
-  };
-
-  const familyOptions =
-    weakFamilies?.map((f) => ({
-      problemFamilyId: f.problemFamilyId,
-      displayName: f.displayName,
-    })) ?? [];
-
-  if (classes.length === 0) {
-    return (
-      <main className="min-h-screen bg-muted/10 py-10">
-        <div className="container mx-auto px-4">
-          <p className="text-muted-foreground">
-            You don&apos;t have any classes yet. Create a class to start tracking SRS data.
-          </p>
-        </div>
-      </main>
-    );
-  }
-
+  const [selected, setSelected] = useState(initialClassId);
+  const classId = classes.find((c) => c.id === selected)?.id ?? classes[0]?.id;
   return (
-    <main className="min-h-screen bg-muted/10 py-10">
-      <div className="container mx-auto px-4 space-y-8">
-        <header className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div>
-            <nav
-              className="flex items-center gap-2 text-sm text-muted-foreground mb-2"
-              aria-label="Breadcrumb"
-            >
-              <Link href="/teacher" className="hover:text-foreground">
-                Dashboard
-              </Link>
-              <ArrowRight className="h-3 w-3" />
-              <span>SRS Practice Analytics</span>
-            </nav>
-            <p className="text-sm uppercase tracking-wide text-muted-foreground">
-              {organizationName}
-            </p>
-            <h1 className="text-3xl font-semibold tracking-tight text-foreground">
-              SRS Practice Analytics
-            </h1>
-            <p className="text-muted-foreground">
-              Monitor class spaced repetition practice health and intervene when needed.
-            </p>
-          </div>
-          <div className="flex items-center gap-2">
+    <main className="mx-auto max-w-6xl space-y-6 px-4 py-8">
+      <header className="flex flex-wrap items-end justify-between gap-4">
+        <div className="min-w-0 space-y-2 break-words">
+          <Link
+            href="/teacher"
+            className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4"
+          >
+            Back to dashboard
+          </Link>
+          <p className="text-sm text-muted-foreground">{organizationName}</p>
+          <h1 className="text-3xl font-semibold tracking-tight">Review practice</h1>
+        </div>
+        {classId && (
+          <label className="w-full min-w-0 text-sm font-medium sm:w-72">
+            Class
             <select
-              aria-label="Class"
-              value={selectedClassId}
-              onChange={(e) => handleClassChange(e.target.value)}
-              className="rounded-md border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+              value={classId}
+              onChange={(e) => setSelected(e.target.value)}
+              className="mt-1 min-h-11 w-full rounded-md border border-input bg-background px-3"
             >
               {classes.map((cls) => (
                 <option key={cls.id} value={cls.id}>
                   {cls.name}
-                  {cls.academicYear ? ` (${cls.academicYear})` : ""}
+                  {cls.academicYear ? " (" + cls.academicYear + ")" : ""}
                 </option>
               ))}
             </select>
-          </div>
-        </header>
-
-        {loadError && <p role="alert">{loadError}</p>}
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          <ClassHealthCard health={isLoadingData ? null : classHealth} />
-        </div>
-
-        <div className="grid gap-4 lg:grid-cols-2">
-          <WeakFamiliesPanel
-            families={isLoadingData ? null : weakFamilies}
-            onBumpPriority={openBumpModal}
-            isLoading={isLoadingData}
-          />
-          <StrugglingStudentsPanel
-            students={isLoadingData ? null : strugglingStudents}
-            onResetCard={openResetModal}
-            isLoading={isLoadingData}
-          />
-        </div>
-      </div>
-
-      <ResetCardModal
-        isOpen={isResetModalOpen}
-        onClose={() => setIsResetModalOpen(false)}
-        studentId={resetStudentId}
-        studentName={resetStudentName}
-        families={familyOptions}
-        onReset={handleResetCard}
-      />
-
-      <BumpPriorityModal
-        isOpen={isBumpModalOpen}
-        onClose={() => setIsBumpModalOpen(false)}
-        families={familyOptions}
-        affectedStudentCount={classHealth?.totalStudents ?? 0}
-        onBump={handleBumpPriority}
-      />
+          </label>
+        )}
+      </header>
+      {classId ? (
+        <ClassPractice key={classId} classId={classId} />
+      ) : (
+        <p>
+          <Link href="/teacher" className="text-primary underline underline-offset-4">
+            Add students on the dashboard
+          </Link>{" "}
+          to see practice results.
+        </p>
+      )}
     </main>
+  );
+}
+
+function ClassPractice({ classId }: { classId: string }) {
+  const [report, setReport] = useState<ClassReport>();
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [revision, setRevision] = useState(0);
+  const [topic, setTopic] = useState<string>(DAILY_PRACTICE_TOPICS[0].problemFamilyId);
+  const [bump, setBump] = useState<string>();
+  const [student, setStudent] = useState<{ id: string; name: string }>();
+  const [assigning, setAssigning] = useState(false);
+  const [assignFailed, setAssignFailed] = useState(false);
+  const [notice, setNotice] = useState("");
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const { signal } = controller;
+    async function load() {
+      try {
+        const response = await fetch("/api/teacher/srs?classId=" + encodeURIComponent(classId), {
+          cache: "no-store",
+          signal,
+        });
+        if (!response.ok) throw new Error();
+        const data = await response.json();
+        if (
+          data?.health?.classId !== classId ||
+          !Array.isArray(data.families) ||
+          !Array.isArray(data.students)
+        )
+          throw new Error();
+        if (!signal.aborted) setReport(data);
+      } catch {
+        if (!signal.aborted) {
+          setReport(undefined);
+          setLoadFailed(true);
+        }
+      }
+    }
+    void load();
+    return () => controller.abort();
+  }, [classId, revision]);
+
+  async function save(action: "assign" | "bump" | "reset", problemFamilyId: string) {
+    const current = DAILY_PRACTICE_TOPICS.find((t) => t.problemFamilyId === problemFamilyId);
+    if (!current || (action === "reset" && !student)) throw new Error("Select a topic.");
+    setNotice("");
+    setAssignFailed(false);
+    const response = await fetch("/api/teacher/srs", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(
+        action === "reset"
+          ? { action, studentId: student?.id, problemFamilyId }
+          : { action, classId, problemFamilyId },
+      ),
+    });
+    const result = response.ok ? await response.json() : null;
+    if (result?.success !== true) throw new Error("Could not confirm the change.");
+    if (action === "reset") {
+      setNotice("Restarted " + current.displayName + " for " + student?.name + ".");
+    } else {
+      const count = result.affectedCount;
+      if (!Number.isSafeInteger(count) || count < 0)
+        throw new Error("Could not confirm the student count.");
+      setNotice(
+        (action === "assign" ? "Assigned to " : "Due now for ") +
+          count +
+          (count === 1 ? " student." : " students."),
+      );
+    }
+    setRevision((n) => n + 1);
+  }
+
+  return (
+    <>
+      {notice && (
+        <p role="status" className="break-words font-medium">
+          {notice}
+        </p>
+      )}
+      {loadFailed ? (
+        <div className="space-y-3">
+          <p role="alert">Could not load practice results for this class.</p>
+          <Button
+            type="button"
+            onClick={() => {
+              setLoadFailed(false);
+              setRevision((n) => n + 1);
+            }}
+          >
+            Try again
+          </Button>
+        </div>
+      ) : !report ? (
+        <p role="status">Loading practice results…</p>
+      ) : (
+        <>
+          <form
+            className="space-y-2 rounded-xl border bg-card p-4"
+            onSubmit={async (event) => {
+              event.preventDefault();
+              if (assigning) return;
+              setAssigning(true);
+              try {
+                await save("assign", topic);
+              } catch {
+                setAssignFailed(true);
+              } finally {
+                setAssigning(false);
+              }
+            }}
+          >
+            <div className="flex flex-wrap items-end gap-3">
+              <label className="w-full min-w-0 text-sm font-medium sm:w-72">
+                Practice topic
+                <select
+                  value={topic}
+                  onChange={(e) => {
+                    setTopic(e.target.value);
+                    setNotice("");
+                    setAssignFailed(false);
+                  }}
+                  disabled={assigning}
+                  className="mt-1 min-h-11 w-full rounded-md border border-input bg-background px-3"
+                >
+                  {DAILY_PRACTICE_TOPICS.map((t) => (
+                    <option key={t.problemFamilyId} value={t.problemFamilyId}>
+                      {t.displayName}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <Button type="submit" disabled={assigning} className="min-h-11">
+                {assigning ? "Assigning…" : "Assign practice"}
+              </Button>
+            </div>
+            <p className="text-sm text-muted-foreground">
+              This adds the topic to Daily Practice for students who do not have it yet. Existing
+              schedules stay unchanged.
+            </p>
+            {assignFailed && (
+              <p role="alert">
+                Could not confirm the assignment. Check the class results before trying again.
+              </p>
+            )}
+          </form>
+          <ClassHealthCard health={report.health} />
+          <div className="grid min-w-0 gap-4 lg:grid-cols-2">
+            <WeakFamiliesPanel
+              families={report.families}
+              onBumpPriority={assigning ? undefined : setBump}
+            />
+            <StrugglingStudentsPanel
+              students={report.students}
+              onResetCard={assigning ? undefined : (id, name) => setStudent({ id, name })}
+            />
+          </div>
+          <ResetCardModal
+            isOpen={!!student}
+            onClose={() => setStudent(undefined)}
+            studentId={student?.id ?? ""}
+            studentName={student?.name ?? ""}
+            families={DAILY_PRACTICE_TOPICS}
+            onReset={(id) => save("reset", id)}
+          />
+          <BumpPriorityModal
+            isOpen={!!bump}
+            onClose={() => setBump(undefined)}
+            families={DAILY_PRACTICE_TOPICS.filter((t) =>
+              report.families.some((f) => f.problemFamilyId === t.problemFamilyId),
+            )}
+            initialFamilyId={bump}
+            onBump={(id) => save("bump", id)}
+          />
+        </>
+      )}
+    </>
   );
 }

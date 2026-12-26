@@ -99,6 +99,59 @@ describe("ClassificationInput", () => {
     expect(screen.getByText(/^incorrect/i)).toBeInTheDocument();
   });
 
+  it.each(["account-type", "statement-placement", "permanent-temporary"] as const)(
+    "labels the choices and keeps the graded %s selections after a failed save",
+    async (categorySet) => {
+      const def = classificationFamily.generate(1, { categorySet });
+      mockOnSubmit.mockRejectedValueOnce(new Error("save failed"));
+      render(
+        <ClassificationInput
+          family={classificationFamily}
+          definition={def}
+          onSubmit={mockOnSubmit}
+        />,
+      );
+      const answers: Record<string, string> = {};
+      for (const part of def.parts) {
+        const select = screen.getByRole("combobox", { name: part.label });
+        const wrong = def.categories.find((category) => category.id !== part.targetId)!;
+        await userEvent.selectOptions(select, wrong.id);
+        answers[part.id] = wrong.id;
+      }
+      await userEvent.click(screen.getByRole("button", { name: /submit answer/i }));
+      const result = classificationFamily.grade(def, answers);
+      expect(mockOnSubmit.mock.calls[0][0]).toMatchObject({
+        answers,
+        parts: result.parts,
+        artifact: { kind: "classification-board", categorySet },
+      });
+      expect(screen.getByRole("status")).toHaveTextContent(
+        `${result.score}/${result.maxScore} points`,
+      );
+      for (const part of def.parts) {
+        const select = screen.getByRole("combobox", { name: part.label });
+        expect(select).toBeDisabled();
+        const chosen = def.categories.find((category) => category.id === answers[part.id])!;
+        const expected = def.categories.find((category) => category.id === part.targetId)!;
+        expect(select).toHaveValue(chosen.id);
+        expect(select).toHaveAccessibleDescription(
+          expect.stringContaining(`You chose ${chosen.label}. Expected ${expected.label}.`),
+        );
+        expect(select).toHaveAccessibleDescription(/Expected [\w ]+\. .+\./);
+      }
+      if (categorySet === "account-type") {
+        expect(screen.getAllByText(/partial credit/i).length).toBeGreaterThan(0);
+        expect(
+          screen.getByRole("combobox", { name: "Treasury Stock" }),
+        ).toHaveAccessibleDescription(/reduces equity/i);
+        expect(
+          screen.getByRole("combobox", { name: "Unearned Revenue" }),
+        ).toHaveAccessibleDescription(/still owes/i);
+      }
+      expect(screen.queryByRole("button", { name: /submit answer/i })).toBeNull();
+    },
+  );
+
   it("disables submit until all items have a category selection", async () => {
     render(
       <ClassificationInput

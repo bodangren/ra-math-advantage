@@ -37,6 +37,7 @@ vi.mock("@/lib/srs/answer-inputs/registry", () => ({
 }));
 const card = (id: string, family = "normal-balance") => ({
   cardId: id,
+  available: family === "normal-balance",
   studentId: "student",
   problemFamilyId: family,
   reps: 0,
@@ -60,7 +61,17 @@ describe("DailyPracticeSession server boundary", () => {
   it("shows an empty session", async () => {
     fetchMock.mockResolvedValue(response([]));
     render(<DailyPracticeSession studentId="student" />);
-    expect(await screen.findByText("No Problems Due")).toBeInTheDocument();
+    expect(await screen.findByText("No problems are due.")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Daily Practice" })).toBeVisible();
+    expect(screen.getByRole("link", { name: /Study Hub/ })).toHaveAttribute(
+      "href",
+      "/student/study",
+    );
+    expect(screen.getByRole("link", { name: /Skill progress/i })).toHaveAttribute(
+      "href",
+      "/student/skills",
+    );
+    expect(screen.queryByText(/Great work/)).toBeNull();
   });
   it("reports a queue failure", async () => {
     fetchMock.mockResolvedValue(response(null, false));
@@ -101,17 +112,43 @@ describe("DailyPracticeSession server boundary", () => {
     fetchMock.mockResolvedValue(response({ success: true }));
     await userEvent.click(screen.getByText("Submit answer"));
     await userEvent.click(await screen.findByTestId("next-problem-button"));
-    expect(await screen.findByText("No Problems Due")).toBeInTheDocument();
+    expect(await screen.findByText("You finished 1 problem.")).toBeVisible();
+    expect(screen.queryByText(/No problems are due/i)).toBeNull();
   });
   it("explains a queue with no supported inputs", async () => {
     fetchMock.mockResolvedValue(response([card("unsupported", "missing")]));
     render(<DailyPracticeSession studentId="student" />);
-    expect(await screen.findByText("Practice inputs unavailable")).toBeInTheDocument();
+    expect(await screen.findByText(/unavailable/i)).toBeVisible();
     expect(screen.queryByText("No Problems Due")).not.toBeInTheDocument();
   });
   it("filters unsupported cards without blocking later supported cards", async () => {
     await start([card("unsupported", "missing"), card("one")]);
     expect(screen.getByText("Problem 1 of 1")).toBeInTheDocument();
+  });
+  it("excludes unavailable cards before the ten problem limit", async () => {
+    await start([
+      ...Array.from({ length: 11 }, (_, i) => ({ ...card("hold" + i), available: false })),
+      card("ok"),
+    ]);
+    expect(screen.getByText("Problem 1 of 1")).toBeVisible();
+    expect(screen.getByText(/11 .*unavailable/i)).toBeVisible();
+  });
+  it("explains a session limit without claiming the entire queue is empty", async () => {
+    await start(Array.from({ length: 12 }, (_, i) => card(String(i))));
+    expect(screen.getByText("Problem 1 of 10")).toBeVisible();
+    expect(screen.getByText(/2 more problems/)).toBeVisible();
+  });
+  it("can recover after two lost saves and keeps one request identity", async () => {
+    await start();
+    fetchMock
+      .mockRejectedValueOnce(new Error("offline"))
+      .mockRejectedValueOnce(new Error("offline"))
+      .mockResolvedValueOnce(response({ success: true }));
+    await userEvent.click(screen.getByText("Submit answer"));
+    await userEvent.click(await screen.findByText("Retry submission"));
+    await userEvent.click(await screen.findByText("Retry submission"));
+    expect(await screen.findByTestId("next-problem-button")).toBeVisible();
+    expect(fetchMock.mock.calls[3]).toEqual(fetchMock.mock.calls[1]);
   });
   it("keeps the same request identity when a save fails", async () => {
     await start();

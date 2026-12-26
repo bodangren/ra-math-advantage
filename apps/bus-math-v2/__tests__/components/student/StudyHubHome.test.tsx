@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, it, expect, vi, Mock } from "vitest";
+import { afterEach, describe, it, expect, vi, Mock } from "vitest";
 import { StudyHubHome } from "@/components/student/StudyHubHome";
 import * as useStudyHooks from "@/hooks/useStudy";
 import * as glossary from "@/lib/study/glossary";
@@ -13,8 +13,16 @@ vi.mock("next/link", () => ({
 }));
 
 describe("StudyHubHome", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() => new Promise(() => {})),
+    );
     (useStudyHooks.useStudyPreferences as Mock).mockReturnValue({
       preferences: { languageMode: "en_to_en" },
       languageMode: "en_to_en",
@@ -94,6 +102,43 @@ describe("StudyHubHome", () => {
       "href",
       "/student/study/practice-tests",
     );
+  });
+
+  it("keeps due problems separate from the selected unit and its glossary terms", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce(Response.json({ dueCount: 3 }));
+    vi.mocked(useStudyHooks.useDueTerms).mockReturnValue([]);
+    render(<StudyHubHome initialUnit={7} />);
+    const link = await screen.findByRole("link", { name: /Daily Practice.*3 problems due/ });
+    expect(link).toHaveAttribute("href", "/student/practice");
+    expect(screen.getByText("0 terms")).toBeInTheDocument();
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "2" } });
+    expect(link).toHaveTextContent("3 problems due");
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it("shows zero only when the server confirms it", async () => {
+    vi.mocked(fetch).mockResolvedValueOnce(Response.json({ dueCount: 0 }));
+    render(<StudyHubHome />);
+    expect(await screen.findByText("0 problems due")).toBeInTheDocument();
+  });
+
+  it.each([
+    ["server error", () => Response.json({ dueCount: 0 }, { status: 503 })],
+    ["negative count", () => Response.json({ dueCount: -1 })],
+    ["fractional count", () => Response.json({ dueCount: 0.5 })],
+    ["missing count", () => Response.json({})],
+    [
+      "network error",
+      () => {
+        throw new Error("Offline");
+      },
+    ],
+  ] as const)("keeps Daily Practice available after a %s", async (_, response) => {
+    vi.mocked(fetch).mockImplementationOnce(async () => response());
+    render(<StudyHubHome />);
+    const link = await screen.findByRole("link", { name: /Daily Practice.*Count unavailable/ });
+    expect(link).toHaveAttribute("href", "/student/practice");
+    expect(link).not.toHaveTextContent("0 problems due");
   });
 
   it("shows due review count", () => {

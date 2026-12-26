@@ -1,11 +1,8 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
-import { createPortal } from "react-dom";
-import { ArrowUp, X, AlertTriangle } from "lucide-react";
+import { useId, useLayoutEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import { cn } from "@/lib/utils";
+import { DAILY_PRACTICE_TOPICS } from "@/lib/srs/contract";
 
 interface FamilyOption {
   problemFamilyId: string;
@@ -15,203 +12,141 @@ interface FamilyOption {
 interface BumpPriorityModalProps {
   isOpen: boolean;
   onClose: () => void;
-  families: FamilyOption[];
+  families: readonly FamilyOption[];
   affectedStudentCount?: number;
+  initialFamilyId?: string;
   onBump: (problemFamilyId: string) => Promise<void>;
 }
 
-const FOCUSABLE_SELECTORS =
-  'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
+export function PracticeTopicDialog({
+  title,
+  description,
+  families,
+  initialFamilyId = "",
+  onConfirm,
+  onClose,
+}: {
+  title: string;
+  description: string;
+  families: readonly FamilyOption[];
+  initialFamilyId?: string;
+  onConfirm: (id: string) => Promise<void>;
+  onClose: () => void;
+}) {
+  const topics = DAILY_PRACTICE_TOPICS.filter((topic) =>
+    families.some((f) => f.problemFamilyId === topic.problemFamilyId),
+  );
+  const [selected, setSelected] = useState(initialFamilyId);
+  const [saving, setSaving] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const select = useRef<HTMLSelectElement>(null);
+  const id = useId();
+  useLayoutEffect(() => {
+    const element = dialog.current!;
+    const trigger = document.activeElement;
+    element.showModal();
+    select.current?.focus();
+    return () => {
+      element.close();
+      if (trigger instanceof HTMLElement) trigger.focus();
+    };
+  }, []);
 
-/**
- * Renders a modal dialog for bumping a problem family's priority, making
- * all cards in that family due immediately for all students in the class.
- *
- * @param props - Component props.
- * @param props.isOpen - Whether the modal is visible.
- * @param props.onClose - Callback when the modal requests to close.
- * @param props.families - Available problem families to choose from.
- * @param props.affectedStudentCount - Number of students who will be affected.
- * @param props.onBump - Async callback when the user confirms the bump.
- * @returns A portal-rendered modal dialog, or null if closed.
- */
+  const valid = topics.some((t) => t.problemFamilyId === selected);
+  return (
+    <dialog
+      ref={dialog}
+      aria-labelledby={id}
+      aria-describedby={id + "-description"}
+      onCancel={(event) => {
+        event.preventDefault();
+        if (!saving) onClose();
+      }}
+      className="m-auto w-full max-w-md rounded-lg bg-background p-5 text-foreground shadow-lg backdrop:bg-black/50"
+    >
+      <form
+        className="space-y-4"
+        onSubmit={async (event) => {
+          event.preventDefault();
+          if (!valid || saving) return;
+          setSaving(true);
+          setFailed(false);
+          try {
+            await onConfirm(selected);
+            onClose();
+          } catch {
+            setSaving(false);
+            setFailed(true);
+          }
+        }}
+      >
+        <h2 id={id} className="text-lg font-semibold">
+          {title}
+        </h2>
+        <p id={id + "-description"} className="break-words text-sm text-muted-foreground">
+          {description}
+        </p>
+        <label className="block text-sm font-medium">
+          Topic
+          <select
+            ref={select}
+            value={selected}
+            onChange={(e) => {
+              setSelected(e.target.value);
+              setFailed(false);
+            }}
+            disabled={saving}
+            className="mt-1 min-h-11 w-full rounded-md border border-input bg-background px-3"
+          >
+            <option value="">Select a topic</option>
+            {topics.map((t) => (
+              <option key={t.problemFamilyId} value={t.problemFamilyId}>
+                {t.displayName}
+              </option>
+            ))}
+          </select>
+        </label>
+        {failed && (
+          <p role="alert">
+            Could not confirm the change. Check the class results before trying again.
+          </p>
+        )}
+        <div className="flex flex-wrap justify-end gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            className="min-h-11"
+            disabled={saving}
+            onClick={onClose}
+          >
+            Cancel
+          </Button>
+          <Button type="submit" className="min-h-11" disabled={!valid || saving}>
+            {saving ? "Saving…" : title}
+          </Button>
+        </div>
+      </form>
+    </dialog>
+  );
+}
+
 export function BumpPriorityModal({
   isOpen,
   onClose,
   families,
-  affectedStudentCount = 0,
+  initialFamilyId,
   onBump,
 }: BumpPriorityModalProps) {
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [selectedFamily, setSelectedFamily] = useState<string>("");
-  const [error, setError] = useState<string | null>(null);
-
-  const titleId = useId();
-  const descriptionId = useId();
-  const dialogRef = useRef<HTMLDivElement>(null);
-  const firstFieldRef = useRef<HTMLSelectElement>(null);
-
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const previouslyFocused = document.activeElement as HTMLElement | null;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        onClose();
-        return;
-      }
-
-      if (event.key === "Tab" && dialogRef.current) {
-        const focusable = dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTORS);
-        if (!focusable.length) return;
-
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first.focus();
-        }
-      }
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-    firstFieldRef.current?.focus();
-
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-      previouslyFocused?.focus();
-    };
-  }, [isOpen, onClose]);
-
-  useEffect(() => {
-    if (isOpen) {
-      queueMicrotask(() => {
-        setSelectedFamily("");
-        setError(null);
-        setIsSubmitting(false);
-      });
-    }
-  }, [isOpen]);
-
-  /**
-   * Validates selection and calls onBump with the selected family ID.
-   *
-   * @param e - The form submission event.
-   */
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!selectedFamily) {
-      setError("Please select a problem family");
-      return;
-    }
-
-    setIsSubmitting(true);
-    setError(null);
-
-    try {
-      await onBump(selectedFamily);
-      onClose();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to bump priority");
-      setIsSubmitting(false);
-    }
-  };
-
   if (!isOpen) return null;
-
-  return createPortal(
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby={titleId}
-      aria-describedby={descriptionId}
-    >
-      <div
-        className="fixed inset-0 bg-black/50"
-        onMouseDown={(e) => e.target === e.currentTarget && onClose()}
-      />
-      <div
-        ref={dialogRef}
-        className="relative z-50 w-full max-w-md rounded-lg bg-background p-6 shadow-lg"
-      >
-        <div className="flex items-center justify-between mb-4">
-          <h2 id={titleId} className="text-lg font-semibold flex items-center gap-2">
-            <ArrowUp className="size-5" />
-            Bump Family Priority
-          </h2>
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded p-1 hover:bg-muted"
-            aria-label="Close"
-          >
-            <X className="size-4" />
-          </button>
-        </div>
-
-        <p id={descriptionId} className="text-sm text-muted-foreground mb-4">
-          Make all cards for a problem family due immediately for all students in your class. This
-          is useful when you want to revisit a topic that was previously taught.
-        </p>
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <Label htmlFor="family-select" className="mb-1.5 block">
-              Problem Family
-            </Label>
-            <select
-              id="family-select"
-              ref={firstFieldRef}
-              value={selectedFamily}
-              onChange={(e) => setSelectedFamily(e.target.value)}
-              className={cn(
-                "w-full rounded-md border border-input bg-background px-3 py-2 text-sm",
-                "focus:outline-none focus:ring-2 focus:ring-ring",
-              )}
-              disabled={isSubmitting}
-            >
-              <option value="">Select a family...</option>
-              {families.map((family) => (
-                <option key={family.problemFamilyId} value={family.problemFamilyId}>
-                  {family.displayName}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {selectedFamily && (
-            <div className="rounded-md border border-sky-200 bg-sky-50 p-3 text-sm text-sky-700">
-              <p>
-                This will affect <strong>{affectedStudentCount}</strong> student
-                {affectedStudentCount !== 1 ? "s" : ""} in your class.
-              </p>
-            </div>
-          )}
-
-          {error && (
-            <div className="rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700">
-              <AlertTriangle className="size-4 inline mr-1" />
-              {error}
-            </div>
-          )}
-
-          <div className="flex justify-end gap-2">
-            <Button type="button" variant="outline" onClick={onClose} disabled={isSubmitting}>
-              Cancel
-            </Button>
-            <Button type="submit" disabled={!selectedFamily || isSubmitting}>
-              {isSubmitting ? "Bumping..." : "Bump Priority"}
-            </Button>
-          </div>
-        </form>
-      </div>
-    </div>,
-    document.body,
+  return (
+    <PracticeTopicDialog
+      title="Make due now"
+      description="Only students who already have this topic will receive a review now. Their previous results stay the same."
+      families={families}
+      initialFamilyId={initialFamilyId}
+      onConfirm={onBump}
+      onClose={onClose}
+    />
   );
 }

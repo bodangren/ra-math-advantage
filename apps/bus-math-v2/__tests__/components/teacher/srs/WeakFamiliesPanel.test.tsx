@@ -6,8 +6,8 @@ import type { FamilyPerformance } from "../../../../components/teacher/srs/WeakF
 describe("WeakFamiliesPanel", () => {
   const sampleFamilies: FamilyPerformance[] = [
     {
-      problemFamilyId: "transaction-effects",
-      displayName: "Transaction Effects",
+      problemFamilyId: "normal-balance",
+      displayName: "Normal balances",
       againCount: 15,
       hardCount: 5,
       goodCount: 20,
@@ -17,8 +17,8 @@ describe("WeakFamiliesPanel", () => {
       averageRating: 2.5,
     },
     {
-      problemFamilyId: "balance-sheet",
-      displayName: "Balance Sheet",
+      problemFamilyId: "classification",
+      displayName: "Account classification",
       againCount: 5,
       hardCount: 3,
       goodCount: 12,
@@ -47,42 +47,36 @@ describe("WeakFamiliesPanel", () => {
   it("renders loading state", () => {
     render(<WeakFamiliesPanel families={null} isLoading={true} />);
 
-    expect(screen.getByText("Weak Families")).toBeInTheDocument();
-    expect(screen.getByText("Loading...")).toBeInTheDocument();
+    expect(screen.getByText("Topics to reteach")).toBeInTheDocument();
+    expect(screen.getByText("Loading topics…")).toBeInTheDocument();
   });
 
   it("renders empty state when no families", () => {
     render(<WeakFamiliesPanel families={[]} isLoading={false} />);
 
-    expect(screen.getByText("Weak Families")).toBeInTheDocument();
-    expect(screen.getByText(/No family performance data available yet/i)).toBeInTheDocument();
+    expect(screen.getByText("Topics to reteach")).toBeInTheDocument();
+    expect(screen.getByText(/No practice results yet/i)).toBeInTheDocument();
   });
 
   it("renders families sorted by again rate descending", () => {
     render(<WeakFamiliesPanel families={sampleFamilies} isLoading={false} />);
 
-    const familyNames = screen.getAllByText(/Transaction Effects|Income Statement|Balance Sheet/);
+    const familyNames = screen.getAllByText(
+      /Normal balances|Income Statement|Account classification/,
+    );
     expect(familyNames.length).toBe(3);
 
-    expect(screen.getByText("Transaction Effects")).toBeInTheDocument();
+    expect(screen.getByText("Normal balances")).toBeInTheDocument();
     expect(screen.getByText("Income Statement")).toBeInTheDocument();
-    expect(screen.getByText("Balance Sheet")).toBeInTheDocument();
+    expect(screen.getByText("Account classification")).toBeInTheDocument();
   });
 
   it("shows again rate percentage correctly", () => {
     render(<WeakFamiliesPanel families={sampleFamilies} isLoading={false} />);
 
-    expect(screen.getByText("30% Again")).toBeInTheDocument();
-    expect(screen.getByText("27% Again")).toBeInTheDocument();
-    expect(screen.getByText("13% Again")).toBeInTheDocument();
-  });
-
-  it("shows average rating", () => {
-    render(<WeakFamiliesPanel families={sampleFamilies} isLoading={false} />);
-
-    expect(screen.getByText("Avg: 2.50")).toBeInTheDocument();
-    expect(screen.getByText("Avg: 2.87")).toBeInTheDocument();
-    expect(screen.getByText("Avg: 3.40")).toBeInTheDocument();
+    expect(screen.getByText("30% missed")).toBeInTheDocument();
+    expect(screen.getByText("27% missed")).toBeInTheDocument();
+    expect(screen.getByText("13% missed")).toBeInTheDocument();
   });
 
   it("shows review counts", () => {
@@ -99,20 +93,23 @@ describe("WeakFamiliesPanel", () => {
       <WeakFamiliesPanel families={sampleFamilies} onBumpPriority={handleBump} isLoading={false} />,
     );
 
-    const bumpButtons = screen.getAllByText("Bump Priority");
-    expect(bumpButtons.length).toBe(3);
+    const bumpButtons = screen.getAllByRole("button", { name: "Make due now" });
+    expect(bumpButtons.length).toBe(2);
+    expect(bumpButtons[0].parentElement?.closest("button, [role=button]")).toBeNull();
 
     fireEvent.click(bumpButtons[0]);
-    expect(handleBump).toHaveBeenCalledWith("transaction-effects");
+    expect(handleBump).toHaveBeenCalledWith("normal-balance");
   });
 
   it("expands family details when clicked", () => {
     render(<WeakFamiliesPanel families={sampleFamilies} isLoading={false} />);
 
-    const transactionEffects = screen.getByText("Transaction Effects");
+    const transactionEffects = screen.getByRole("button", { name: /Normal balances/ });
+    expect(transactionEffects).toHaveAttribute("aria-expanded", "false");
     fireEvent.click(transactionEffects);
+    expect(transactionEffects).toHaveAttribute("aria-expanded", "true");
 
-    expect(screen.getByText("Again")).toBeInTheDocument();
+    expect(screen.getByText("Missed")).toBeInTheDocument();
     expect(screen.getByText("Hard")).toBeInTheDocument();
     expect(screen.getByText("Good")).toBeInTheDocument();
     expect(screen.getByText("Easy")).toBeInTheDocument();

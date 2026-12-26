@@ -1,20 +1,10 @@
 "use client";
 
-import { RefreshCw, AlertCircle } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { needsPracticeSupport, type StudentStruggleMetrics } from "@/lib/srs/teacher-analytics";
 
-export interface StudentStruggleMetrics {
-  studentId: string;
-  username: string;
-  displayName?: string | null;
-  overdueCards: number;
-  totalCards: number;
-  totalReviews: number;
-  againRate: number;
-  lastActive: number | null;
-}
+export type { StudentStruggleMetrics };
 
 interface StrugglingStudentsPanelProps {
   students: StudentStruggleMetrics[] | null;
@@ -22,167 +12,93 @@ interface StrugglingStudentsPanelProps {
   isLoading?: boolean;
 }
 
-/**
- * Formats a Unix timestamp into a human-readable relative time string.
- *
- * @param timestamp - Unix timestamp in milliseconds, or null.
- * @returns A string like "Today", "Yesterday", "3 days ago", etc.
- */
-function formatLastActive(timestamp: number | null): string {
-  if (!timestamp) return "Never";
-  const date = new Date(timestamp);
-  const now = new Date();
-  const diffMs = now.getTime() - date.getTime();
-  const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-
-  if (diffDays === 0) return "Today";
-  if (diffDays === 1) return "Yesterday";
-  if (diffDays < 7) return `${diffDays} days ago`;
-  if (diffDays < 30) return `${Math.floor(diffDays / 7)} weeks ago`;
-  return date.toLocaleDateString();
-}
-
-/**
- * Determines the struggle severity level based on overdue card count and again rate.
- *
- * @param overdueCards - Number of overdue cards.
- * @param againRate - The "again" response rate as a decimal.
- * @returns An object with label and className for the struggle badge.
- */
-function getStruggleLevel(
-  overdueCards: number,
-  againRate: number,
-): { label: string; className: string } {
-  if (overdueCards >= 10 || againRate >= 0.4) {
-    return { label: "Critical", className: "text-red-600 bg-red-50 border-red-200" };
-  }
-  if (overdueCards >= 5 || againRate >= 0.25) {
-    return { label: "At Risk", className: "text-amber-600 bg-amber-50 border-amber-200" };
-  }
-  if (overdueCards >= 2 || againRate >= 0.15) {
-    return { label: "Needs Attention", className: "text-sky-600 bg-sky-50 border-sky-200" };
-  }
-  return { label: "On Track", className: "text-emerald-600 bg-emerald-50 border-emerald-200" };
-}
-
-/**
- * Renders a panel listing students with struggling SRS cards, sorted by
- * overdue count, with struggle level badges and reset actions.
- *
- * @param props - Component props.
- * @param props.students - Array of student struggle metrics, or null while loading.
- * @param props.onResetCard - Optional callback to reset a student's card.
- * @param props.isLoading - Whether the data is still loading.
- * @returns A card with the struggling students list.
- */
 export function StrugglingStudentsPanel({
   students,
   onResetCard,
   isLoading,
 }: StrugglingStudentsPanelProps) {
-  if (isLoading) {
-    return (
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <AlertCircle className="size-4" />
-            Struggling Students
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <p className="text-sm text-muted-foreground">Loading...</p>
-        </CardContent>
-      </Card>
-    );
-  }
-
-  if (!students || students.length === 0) {
-    return (
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <AlertCircle className="size-4" />
-            Struggling Students
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <p className="text-sm text-muted-foreground">
-            No students with struggling cards right now. Great news!
-          </p>
-        </CardContent>
-      </Card>
-    );
-  }
-
+  const listed = students?.filter(needsPracticeSupport);
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <AlertCircle className="size-4" />
-          Struggling Students
-        </CardTitle>
+    <Card className="min-w-0">
+      <CardHeader className="p-4">
+        <h2 className="text-lg font-semibold">Students who need support</h2>
         <p className="text-sm text-muted-foreground">
-          Students with overdue cards, sorted by overdue count
+          This list shows up to 10 students with at least 2 overdue reviews or at least 15% missed
+          reviews.
         </p>
       </CardHeader>
-      <CardContent>
-        <div className="space-y-2">
-          {students.map((student) => {
-            const struggle = getStruggleLevel(student.overdueCards, student.againRate);
-            const displayName = student.displayName ?? student.username;
-
-            return (
-              <div
-                key={student.studentId}
-                className="flex items-center justify-between rounded-lg border p-3"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="flex flex-col">
-                    <p className="font-medium">{displayName}</p>
-                    <p className="text-xs text-muted-foreground">@{student.username}</p>
-                  </div>
-                  <div
-                    className={cn(
-                      "rounded-full px-2 py-1 text-xs font-medium border",
-                      struggle.className,
+      <CardContent className="p-4 pt-0">
+        {isLoading ? (
+          <p role="status">Loading students…</p>
+        ) : !listed ? (
+          <p>Student practice data is unavailable.</p>
+        ) : listed.length === 0 ? (
+          <p>No students meet these conditions.</p>
+        ) : (
+          <ul className="space-y-3">
+            {listed.map((student) => {
+              const displayName = student.displayName?.trim() || student.username;
+              return (
+                <li
+                  key={student.studentId}
+                  className="min-w-0 space-y-3 rounded-lg border p-3 [overflow-wrap:anywhere]"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="min-w-0">
+                      <h3 className="font-semibold">{displayName}</h3>
+                      {displayName !== student.username && (
+                        <p className="text-sm text-muted-foreground">@{student.username}</p>
+                      )}
+                    </div>
+                    {onResetCard && (
+                      <Button
+                        type="button"
+                        variant="outline"
+                        className="h-auto min-h-11 max-w-full whitespace-normal"
+                        aria-label={`Restart this topic for ${displayName}`}
+                        onClick={() => onResetCard(student.studentId, displayName)}
+                      >
+                        Restart this topic
+                      </Button>
                     )}
-                  >
-                    {struggle.label}
                   </div>
-                </div>
-
-                <div className="flex items-center gap-4 text-sm">
-                  <div className="text-center">
-                    <p className="font-semibold text-red-600">{student.overdueCards}</p>
-                    <p className="text-xs text-muted-foreground">Overdue</p>
-                  </div>
-                  <div className="text-center">
-                    <p className="font-semibold">{student.totalCards}</p>
-                    <p className="text-xs text-muted-foreground">Total</p>
-                  </div>
-                  <div className="text-center">
-                    <p className="font-semibold">{(student.againRate * 100).toFixed(0)}%</p>
-                    <p className="text-xs text-muted-foreground">Again Rate</p>
-                  </div>
-                  <div className="text-center">
-                    <p className="font-semibold">{formatLastActive(student.lastActive)}</p>
-                    <p className="text-xs text-muted-foreground">Last Active</p>
-                  </div>
-                  {onResetCard && (
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onClick={() => onResetCard(student.studentId, displayName)}
-                    >
-                      <RefreshCw className="size-3 mr-1" />
-                      Reset Card
-                    </Button>
-                  )}
-                </div>
-              </div>
-            );
-          })}
-        </div>
+                  <dl className="grid grid-cols-2 gap-3 text-sm text-muted-foreground xl:grid-cols-4 [&_dd]:font-semibold [&_dd]:text-foreground [&_dd]:tabular-nums">
+                    <div>
+                      <dt>Overdue reviews</dt>
+                      <dd>{student.overdueCards}</dd>
+                    </div>
+                    <div>
+                      <dt>Assigned problems</dt>
+                      <dd>{student.totalCards}</dd>
+                    </div>
+                    {student.totalReviews > 0 && (
+                      <>
+                        <div>
+                          <dt>Missed</dt>
+                          <dd>
+                            {(student.againRate * 100).toLocaleString("en-US", {
+                              maximumFractionDigits: 1,
+                            })}
+                            % of {student.totalReviews}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt>Last review (UTC)</dt>
+                          <dd>
+                            {student.lastActive === null
+                              ? "Unknown"
+                              : new Date(student.lastActive).toISOString().slice(0, 10)}
+                          </dd>
+                        </div>
+                      </>
+                    )}
+                  </dl>
+                  {student.totalReviews === 0 && <p className="text-sm">No reviews yet.</p>}
+                </li>
+              );
+            })}
+          </ul>
+        )}
       </CardContent>
     </Card>
   );

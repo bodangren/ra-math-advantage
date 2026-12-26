@@ -162,7 +162,7 @@ export function TeacherDashboardContent({
               <Link href="/teacher/competency">View Competency Heatmap</Link>
             </Button>
             <Button asChild variant="outline">
-              <Link href="/teacher/srs">SRS Practice Analytics</Link>
+              <Link href="/teacher/srs">Review practice</Link>
             </Button>
             <TeacherBulkImportDialog />
             <TeacherCreateStudentDialog />

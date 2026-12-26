@@ -158,6 +158,10 @@ export function computeFamilyPerformance(reviews: SrsReviewLogEntry[]): FamilyPe
   return results.sort((a, b) => b.againRate - a.againRate);
 }
 
+export function needsPracticeSupport(student: StudentStruggleMetrics): boolean {
+  return student.overdueCards >= 2 || (student.totalReviews > 0 && student.againRate >= 0.15);
+}
+
 /**
  * Computes struggling students
  * @param students - students
@@ -172,6 +176,7 @@ export function computeStrugglingStudents(
   reviews: SrsReviewLogEntry[],
   now: number,
 ): StudentStruggleMetrics[] {
+  const startOfDay = new Date(now).setUTCHours(0, 0, 0, 0);
   const studentMap = new Map<string, StudentStruggleMetrics>();
 
   // Initialize all students
@@ -194,7 +199,7 @@ export function computeStrugglingStudents(
     if (student) {
       student.totalCards++;
       const cardDueMs = new Date(card.dueDate).getTime();
-      if (cardDueMs <= now) {
+      if (cardDueMs < startOfDay) {
         student.overdueCards++;
       }
     }
@@ -226,12 +231,14 @@ export function computeStrugglingStudents(
   }
 
   // Convert to array and sort by overdue cards descending, then by again rate
-  const results = Array.from(studentMap.values()).sort((a, b) => {
-    if (b.overdueCards !== a.overdueCards) {
-      return b.overdueCards - a.overdueCards;
-    }
-    return b.againRate - a.againRate;
-  });
+  const results = Array.from(studentMap.values())
+    .filter(needsPracticeSupport)
+    .sort((a, b) => {
+      if (b.overdueCards !== a.overdueCards) {
+        return b.overdueCards - a.overdueCards;
+      }
+      return b.againRate - a.againRate;
+    });
 
   // Return top 10 struggling students
   return results.slice(0, 10);

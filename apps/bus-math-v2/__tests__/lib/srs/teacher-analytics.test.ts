@@ -161,158 +161,88 @@ describe("lib/srs/teacher-analytics", () => {
   });
 
   describe("computeStrugglingStudents", () => {
-    it("returns all students sorted by overdue descending", () => {
-      const now = 1000000000000;
-
-      const students = [
-        { _id: "s1", username: "alice" },
-        { _id: "s2", username: "bob" },
-        { _id: "s3", username: "charlie" },
-      ];
-
-      const cards = [
-        {
-          studentId: "s1",
-          problemFamilyId: "f1",
-          dueDate: new Date(now - 1000).toISOString(),
-          lastReview: new Date(now - 2000).toISOString(),
-          reps: 1,
-          createdAt: new Date(now - 3000).toISOString(),
-        },
-        {
-          studentId: "s1",
-          problemFamilyId: "f2",
-          dueDate: new Date(now - 500).toISOString(),
-          lastReview: new Date(now - 1000).toISOString(),
-          reps: 1,
-          createdAt: new Date(now - 3000).toISOString(),
-        },
-        {
-          studentId: "s2",
-          problemFamilyId: "f1",
-          dueDate: new Date(now + 10000).toISOString(),
-          lastReview: null,
-          reps: 0,
-          createdAt: new Date(now - 3000).toISOString(),
-        },
-        {
-          studentId: "s3",
-          problemFamilyId: "f1",
-          dueDate: new Date(now - 2000).toISOString(),
-          lastReview: new Date(now - 3000).toISOString(),
-          reps: 2,
-          createdAt: new Date(now - 4000).toISOString(),
-        },
-      ];
-
-      const reviews = [
-        {
-          studentId: "s1",
-          problemFamilyId: "f1",
-          rating: "Again" as const,
-          reviewedAt: now - 2000,
-        },
-        {
-          studentId: "s1",
-          problemFamilyId: "f2",
-          rating: "Again" as const,
-          reviewedAt: now - 1000,
-        },
-        { studentId: "s2", problemFamilyId: "f1", rating: "Good" as const, reviewedAt: now - 500 },
-        { studentId: "s3", problemFamilyId: "f1", rating: "Easy" as const, reviewedAt: now - 3000 },
-      ];
-
-      const result = computeStrugglingStudents(students, cards, reviews, now);
-
-      expect(result).toHaveLength(3);
-      // alice has 2 overdue, charlie has 1, bob has 0
-      expect(result[0].studentId).toBe("s1");
-      expect(result[0].overdueCards).toBe(2);
-      expect(result[0].againRate).toBe(1);
-
-      expect(result[1].studentId).toBe("s3");
-      expect(result[1].overdueCards).toBe(1);
-      expect(result[1].againRate).toBe(0);
-
-      expect(result[2].studentId).toBe("s2");
-      expect(result[2].overdueCards).toBe(0);
-      expect(result[2].againRate).toBe(0);
+    const midnight = Date.UTC(2026, 11, 24);
+    const now = midnight + 12 * 3600000;
+    const students = ["alice", "bob", "charlie"].map((username) => ({ _id: username, username }));
+    const card = (studentId: string, due: number) => ({
+      studentId,
+      problemFamilyId: "classification",
+      dueDate: new Date(due).toISOString(),
+      lastReview: null,
+      reps: 0,
+      createdAt: new Date(midnight - 86400000).toISOString(),
     });
-
-    it("includes students with zero cards and zero reviews", () => {
-      const now = 1000000000000;
-      const students = [{ _id: "s1", username: "alice" }];
-
-      const result = computeStrugglingStudents(students, [], [], now);
-
-      expect(result).toHaveLength(1);
-      expect(result[0].overdueCards).toBe(0);
-      expect(result[0].totalCards).toBe(0);
-      expect(result[0].totalReviews).toBe(0);
-      expect(result[0].againRate).toBe(0);
-    });
-
-    it("breaks ties using again rate", () => {
-      const now = 1000000000000;
-      const students = [
-        { _id: "s1", username: "alice" },
-        { _id: "s2", username: "bob" },
-      ];
-
-      const cards = [
-        {
-          studentId: "s1",
-          problemFamilyId: "f1",
-          dueDate: new Date(now - 1000).toISOString(),
-          lastReview: null,
-          reps: 0,
-          createdAt: new Date(now - 2000).toISOString(),
-        },
-        {
-          studentId: "s2",
-          problemFamilyId: "f1",
-          dueDate: new Date(now - 1000).toISOString(),
-          lastReview: null,
-          reps: 0,
-          createdAt: new Date(now - 2000).toISOString(),
-        },
-      ];
-
-      const reviews = [
-        {
-          studentId: "s1",
-          problemFamilyId: "f1",
-          rating: "Again" as const,
-          reviewedAt: now - 1000,
-        },
-        { studentId: "s2", problemFamilyId: "f1", rating: "Good" as const, reviewedAt: now - 1000 },
-      ];
-
-      const result = computeStrugglingStudents(students, cards, reviews, now);
-
-      expect(result[0].studentId).toBe("s1"); // higher again rate
-      expect(result[1].studentId).toBe("s2");
-    });
-
-    it("caps results at 10 students", () => {
-      const now = 1000000000000;
-      const students = Array.from({ length: 15 }, (_, i) => ({
-        _id: `s${i}`,
-        username: `student${i}`,
+    const reviews = (studentId: string, missed: number) =>
+      Array.from({ length: 20 }, (_, i) => ({
+        studentId,
+        problemFamilyId: "classification",
+        rating: i < missed ? "Again" : "Good",
+        reviewedAt: now - i,
       }));
 
-      const cards = students.map((s, i) => ({
-        studentId: s._id,
-        problemFamilyId: "f1",
-        dueDate: new Date(now - i * 1000).toISOString(),
-        lastReview: null,
-        reps: 0,
-        createdAt: new Date(now - 2000).toISOString(),
+    it("matches the class UTC day boundary and keeps all assigned problems in totals", () => {
+      const cards = [
+        midnight - 2,
+        midnight - 1,
+        midnight,
+        now,
+        midnight + 86399999,
+        midnight + 86400000,
+      ].map((due) => card("alice", due));
+      const health = computeClassHealth(students, cards, now, midnight, midnight + 86399999);
+      expect(health).toMatchObject({
+        overdueCardCount: 2,
+        cardsDueToday: 3,
+        totalCards: 6,
+        studentsWithCards: 1,
+        averageRetentionRate: 0,
+      });
+      expect(computeStrugglingStudents(students, cards, [], now)).toMatchObject([
+        { studentId: "alice", overdueCards: 2, totalCards: 6, totalReviews: 0, lastActive: null },
+      ]);
+    });
+
+    it("excludes students with no data and students below both limits", () => {
+      expect(
+        computeStrugglingStudents(
+          students,
+          [card("bob", midnight - 1), card("bob", midnight)],
+          reviews("bob", 2),
+          now,
+        ),
+      ).toEqual([]);
+    });
+
+    it("includes exactly 15% missed and sorts by overdue count then missed share", () => {
+      const cards = [
+        card("bob", midnight - 1),
+        card("bob", midnight - 2),
+        card("alice", now),
+        card("charlie", now),
+      ];
+      const results = computeStrugglingStudents(
+        students,
+        cards,
+        [...reviews("alice", 3), ...reviews("charlie", 6)],
+        now,
+      );
+      expect(results).toMatchObject([
+        { studentId: "bob", overdueCards: 2, againRate: 0 },
+        { studentId: "charlie", overdueCards: 0, againRate: 0.3 },
+        { studentId: "alice", overdueCards: 0, againRate: 0.15, totalReviews: 20, lastActive: now },
+      ]);
+    });
+
+    it("filters before taking the first ten students", () => {
+      const roster = Array.from({ length: 23 }, (_, i) => ({
+        _id: String(i),
+        username: String(i),
       }));
-
-      const result = computeStrugglingStudents(students, cards, [], now);
-
-      expect(result).toHaveLength(10);
+      const cards = roster.slice(0, 12).map((student) => card(student._id, midnight - 1));
+      const attempts = roster.slice(12).flatMap((student) => reviews(student._id, 3));
+      const results = computeStrugglingStudents(roster, cards, attempts, now);
+      expect(results).toHaveLength(10);
+      expect(results.every((student) => student.againRate === 0.15)).toBe(true);
     });
   });
 

@@ -61,11 +61,7 @@ export function isBm2PilotPublished(): boolean {
   );
 }
 
-export const BM2_PILOT_MODES = [
-  "worked_example",
-  "guided_practice",
-  "independent_practice",
-] as const;
+export { BM2_PILOT_MODES } from "../srs/contract";
 
 /**
  * Convert the BM2 storage identifier to the canonical SRS identifier.

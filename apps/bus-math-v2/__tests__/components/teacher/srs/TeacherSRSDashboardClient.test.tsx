@@ -1,374 +1,208 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi, beforeEach } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { TeacherSRSDashboardClient } from "@/components/teacher/srs/TeacherSRSDashboardClient";
 
-const { mockFetchInternalQuery, mockFetchInternalMutation } = vi.hoisted(() => ({
-  mockFetchInternalQuery: vi.fn(),
-  mockFetchInternalMutation: vi.fn(),
+const classes = ["A", "B"].map((name) => ({
+  id: name,
+  name: "Class " + name,
+  description: null,
+  academicYear: "2026",
 }));
+function data(classId = "A") {
+  return Response.json({
+    health: {
+      classId,
+      totalStudents: 20,
+      studentsWithCards: 15,
+      averageRetentionRate: 75,
+      overdueCardCount: 3,
+      cardsDueToday: 5,
+      totalCards: 100,
+    },
+    families: [
+      {
+        problemFamilyId: "classification",
+        displayName: "Account classification",
+        againCount: 5,
+        hardCount: 3,
+        goodCount: 10,
+        easyCount: 2,
+        totalReviews: 20,
+        againRate: 0.25,
+        averageRating: 2.5,
+      },
+    ],
+    students: [
+      {
+        studentId: "student-" + classId,
+        username: "learner",
+        displayName: "Student " + classId,
+        overdueCards: 4,
+        totalCards: 10,
+        totalReviews: 15,
+        againRate: 0.3,
+        lastActive: null,
+      },
+    ],
+  });
+}
+const request = vi.fn<typeof fetch>();
+const posts = () =>
+  request.mock.calls
+    .filter(([, options]) => options?.method === "POST")
+    .map(([url, options]) => {
+      expect(url).toBe("/api/teacher/srs");
+      return JSON.parse(String(options?.body));
+    });
+function renderClass(initialClassId?: string) {
+  render(
+    <TeacherSRSDashboardClient
+      organizationName="Test School"
+      classes={classes}
+      initialClassId={initialClassId}
+    />,
+  );
+  return userEvent.setup();
+}
 
-vi.mock("next/navigation", () => ({
-  __esModule: true,
-  default: () => ({}),
-}));
-
-import { TeacherSRSDashboardClient } from "../../../../components/teacher/srs/TeacherSRSDashboardClient";
-
-describe("TeacherSRSDashboardClient", () => {
+describe("Review practice", () => {
   beforeEach(() => {
-    vi.clearAllMocks();
-    vi.stubGlobal("fetch", async (url: string, options?: RequestInit) => {
-      if (options?.method === "POST") {
-        const { action, ...args } = JSON.parse(String(options.body));
-        const result = await mockFetchInternalMutation(
-          `api.srs.${action === "reset" ? "resetStudentCard" : "bumpFamilyPriority"}`,
-          args,
-        );
-        return Response.json(result ?? null);
-      }
-      const classId = new URL(url, "http://localhost").searchParams.get("classId");
-      const args = { classId };
-      const health = await mockFetchInternalQuery("api.srs.getClassSrsHealth", args);
-      const families = await mockFetchInternalQuery("api.srs.getWeakFamilies", args);
-      const students = await mockFetchInternalQuery("api.srs.getStrugglingStudents", args);
-      return Response.json({ health, families, students: students?.students ?? [] });
-    });
-    mockFetchInternalQuery.mockResolvedValue(null);
-    mockFetchInternalMutation.mockResolvedValue(null);
+    request
+      .mockReset()
+      .mockImplementation(async (url, options) =>
+        options?.method === "POST"
+          ? Response.json({ success: true, affectedCount: 2 })
+          : data(String(url).split("=")[1]),
+      );
+    vi.stubGlobal("fetch", request);
+    // jsdom does not implement the native dialog methods.
+    HTMLDialogElement.prototype.showModal = function () {
+      this.open = true;
+    };
+    HTMLDialogElement.prototype.close = function () {
+      this.open = false;
+    };
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    Reflect.deleteProperty(HTMLDialogElement.prototype, "showModal");
+    Reflect.deleteProperty(HTMLDialogElement.prototype, "close");
   });
 
-  it("shows empty state when there are no classes", () => {
+  it("links to the dashboard when the teacher has no class", () => {
     render(<TeacherSRSDashboardClient organizationName="Test School" classes={[]} />);
+    expect(screen.getByRole("heading", { name: "Review practice" })).toBeVisible();
+    expect(screen.getByRole("link", { name: /add students on the dashboard/i })).toHaveAttribute(
+      "href",
+      "/teacher",
+    );
+    expect(request).not.toHaveBeenCalled();
+  });
 
+  it("assigns only on request and reports the server count for the selected class", async () => {
+    const user = renderClass("B");
+    expect(await screen.findByText("Student B")).toBeVisible();
+    expect(screen.getByDisplayValue("Class B (2026)")).toBeVisible();
+    expect(screen.getByText("Test School")).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Topics to reteach" })).toBeVisible();
+    const topic = screen.getByLabelText("Practice topic");
     expect(
-      screen.getByText(
-        /You don't have any classes yet\. Create a class to start tracking SRS data\./i,
-      ),
-    ).toBeInTheDocument();
+      within(topic)
+        .getAllByRole("option")
+        .map((o) => o.textContent),
+    ).toEqual(["Normal balances", "Account classification"]);
+    expect(screen.getByText(/existing schedules stay unchanged/i)).toBeVisible();
+    await user.selectOptions(topic, "classification");
+    expect(posts()).toEqual([]);
+    await user.click(screen.getByRole("button", { name: "Assign practice" }));
+    expect(await screen.findByText("Assigned to 2 students.")).toBeVisible();
+    expect(posts()).toEqual([
+      { action: "assign", classId: "B", problemFamilyId: "classification" },
+    ]);
+    await user.selectOptions(screen.getByLabelText("Class"), "A");
+    expect(screen.queryByText("Student B")).toBeNull();
+    expect(screen.queryByText("Assigned to 2 students.")).toBeNull();
+    expect(await screen.findByText("Student A")).toBeVisible();
   });
 
-  it("renders dashboard with initial class data", async () => {
-    mockFetchInternalQuery.mockImplementation((ref: string) => {
-      if (ref === "api.srs.getClassSrsHealth") {
-        return Promise.resolve({
-          totalStudents: 20,
-          studentsWithCards: 15,
-          averageRetentionRate: 75,
-          overdueCardCount: 3,
-          cardsDueToday: 5,
-          totalCards: 100,
-          classId: "class-1",
-        });
-      }
-      if (ref === "api.srs.getWeakFamilies") {
-        return Promise.resolve([
-          {
-            problemFamilyId: "family-a",
-            displayName: "Family A",
-            againCount: 5,
-            hardCount: 3,
-            goodCount: 10,
-            easyCount: 2,
-            totalReviews: 20,
-            againRate: 0.25,
-            averageRating: 2.5,
-          },
-        ]);
-      }
-      if (ref === "api.srs.getStrugglingStudents") {
-        return Promise.resolve({
-          students: [
-            {
-              studentId: "student-1",
-              username: "student1",
-              displayName: "Student One",
-              overdueCards: 4,
-              totalCards: 10,
-              totalReviews: 15,
-              againRate: 0.3,
-              lastActive: Date.now() - 86400000,
-            },
-          ],
-        });
-      }
-      return Promise.resolve(null);
-    });
-
-    render(
-      <TeacherSRSDashboardClient
-        organizationName="Test School"
-        classes={[
-          {
-            id: "class-1",
-            name: "Class A",
-            description: null,
-            academicYear: "2026",
-          },
-        ]}
-      />,
-    );
-
-    await waitFor(() => {
-      expect(screen.getByRole("heading", { name: "SRS Practice Analytics" })).toBeInTheDocument();
-    });
-
-    expect(screen.getByText("Test School")).toBeInTheDocument();
-    expect(screen.getByDisplayValue("Class A (2026)")).toBeInTheDocument();
-
-    await waitFor(() => {
-      expect(screen.getByText("20")).toBeInTheDocument();
-    });
+  it("selects the topic with Enter and confirms how many students now have practice due", async () => {
+    const user = renderClass();
+    const button = await screen.findByRole("button", { name: "Make due now" });
+    button.focus();
+    await user.keyboard("{Enter}");
+    const dialog = screen.getByRole("dialog");
+    const topic = within(dialog).getByLabelText("Topic");
+    expect(topic).toHaveValue("classification");
+    expect(topic).toHaveFocus();
+    expect(posts()).toEqual([]);
+    expect(dialog).not.toHaveTextContent("20 students");
+    request.mockResolvedValueOnce(Response.json({ success: true, affectedCount: 1 }));
+    await user.click(within(dialog).getByRole("button", { name: "Make due now" }));
+    expect(await screen.findByText("Due now for 1 student.")).toBeVisible();
+    expect(posts()).toEqual([{ action: "bump", classId: "A", problemFamilyId: "classification" }]);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(button).toHaveFocus();
   });
 
-  it("loads new class data when class selection changes", async () => {
-    mockFetchInternalQuery.mockImplementation((ref: string) => {
-      if (ref === "api.srs.getClassSrsHealth") {
-        return Promise.resolve({
-          totalStudents: 10,
-          studentsWithCards: 8,
-          averageRetentionRate: 80,
-          overdueCardCount: 1,
-          cardsDueToday: 2,
-          totalCards: 50,
-          classId: "class-1",
-        });
-      }
-      if (ref === "api.srs.getWeakFamilies") {
-        return Promise.resolve([]);
-      }
-      if (ref === "api.srs.getStrugglingStudents") {
-        return Promise.resolve({ students: [] });
-      }
-      return Promise.resolve(null);
+  it("requires confirmation to restart a student's topic and supports cancellation", async () => {
+    const user = renderClass();
+    const restart = await screen.findByRole("button", {
+      name: "Restart this topic for Student A",
     });
-
-    render(
-      <TeacherSRSDashboardClient
-        organizationName="Test School"
-        classes={[
-          {
-            id: "class-1",
-            name: "Class A",
-            description: null,
-            academicYear: "2026",
-          },
-          {
-            id: "class-2",
-            name: "Class B",
-            description: null,
-            academicYear: "2026",
-          },
-        ]}
-      />,
-    );
-
-    await waitFor(() => {
-      expect(mockFetchInternalQuery).toHaveBeenCalledWith(
-        "api.srs.getClassSrsHealth",
-        expect.objectContaining({ classId: "class-1" }),
-      );
-    });
-
-    mockFetchInternalQuery.mockImplementation((ref: string) => {
-      if (ref === "api.srs.getClassSrsHealth") {
-        return Promise.resolve({
-          totalStudents: 30,
-          studentsWithCards: 25,
-          averageRetentionRate: 85,
-          overdueCardCount: 2,
-          cardsDueToday: 4,
-          totalCards: 120,
-          classId: "class-2",
-        });
-      }
-      if (ref === "api.srs.getWeakFamilies") {
-        return Promise.resolve([]);
-      }
-      if (ref === "api.srs.getStrugglingStudents") {
-        return Promise.resolve({ students: [] });
-      }
-      return Promise.resolve(null);
-    });
-
-    const select = screen.getByRole("combobox");
-    await userEvent.selectOptions(select, "class-2");
-
-    await waitFor(() => {
-      expect(mockFetchInternalQuery).toHaveBeenCalledWith(
-        "api.srs.getClassSrsHealth",
-        expect.objectContaining({ classId: "class-2" }),
-      );
-    });
+    await user.click(restart);
+    let dialog = screen.getByRole("dialog");
+    expect(dialog).toHaveTextContent("Student A");
+    fireEvent(dialog, new Event("cancel", { cancelable: true }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(posts()).toEqual([]);
+    await user.click(restart);
+    dialog = screen.getByRole("dialog");
+    const confirm = within(dialog).getByRole("button", { name: "Restart this topic" });
+    expect(confirm).toBeDisabled();
+    await user.selectOptions(within(dialog).getByLabelText("Topic"), "normal-balance");
+    await user.click(confirm);
+    expect(await screen.findByText(/Restarted.*Student A/)).toBeVisible();
+    expect(posts()).toEqual([
+      { action: "reset", studentId: "student-A", problemFamilyId: "normal-balance" },
+    ]);
   });
 
-  it("opens reset card modal and calls mutation on confirm", async () => {
-    mockFetchInternalQuery.mockImplementation((ref: string) => {
-      if (ref === "api.srs.getClassSrsHealth") {
-        return Promise.resolve({
-          totalStudents: 1,
-          studentsWithCards: 1,
-          averageRetentionRate: 50,
-          overdueCardCount: 1,
-          cardsDueToday: 0,
-          totalCards: 5,
-          classId: "class-1",
-        });
-      }
-      if (ref === "api.srs.getWeakFamilies") {
-        return Promise.resolve([
-          {
-            problemFamilyId: "family-a",
-            displayName: "Family A",
-            againCount: 5,
-            hardCount: 3,
-            goodCount: 10,
-            easyCount: 2,
-            totalReviews: 20,
-            againRate: 0.25,
-            averageRating: 2.5,
-          },
-        ]);
-      }
-      if (ref === "api.srs.getStrugglingStudents") {
-        return Promise.resolve({
-          students: [
-            {
-              studentId: "student-1",
-              username: "student1",
-              displayName: "Student One",
-              overdueCards: 1,
-              totalCards: 5,
-              totalReviews: 3,
-              againRate: 0.5,
-              lastActive: null,
-            },
-          ],
-        });
-      }
-      return Promise.resolve(null);
-    });
-
-    render(
-      <TeacherSRSDashboardClient
-        organizationName="Test School"
-        classes={[
-          {
-            id: "class-1",
-            name: "Class A",
-            description: null,
-            academicYear: "2026",
-          },
-        ]}
-      />,
+  it("ignores a late class response and hides all reports if the next load fails", async () => {
+    let finish!: (response: Response) => void;
+    request.mockReturnValueOnce(
+      new Promise((resolve) => {
+        finish = resolve;
+      }),
     );
-
-    await waitFor(() => {
-      expect(screen.getByText("Student One")).toBeInTheDocument();
-    });
-
-    const resetButton = screen.getByRole("button", { name: /Reset Card/i });
-    await userEvent.click(resetButton);
-
-    await waitFor(() => {
-      expect(screen.getByText("Reset Student Card")).toBeInTheDocument();
-    });
-
-    const familySelect = screen.getByLabelText(/Problem Family/i);
-    await userEvent.selectOptions(familySelect, "family-a");
-
-    mockFetchInternalMutation.mockResolvedValueOnce(undefined);
-
-    const modal = screen.getByRole("dialog");
-    const confirmButton = within(modal).getByRole("button", { name: /Reset Card$/i });
-    await userEvent.click(confirmButton);
-
-    await waitFor(() => {
-      expect(mockFetchInternalMutation).toHaveBeenCalledWith(
-        "api.srs.resetStudentCard",
-        expect.objectContaining({
-          studentId: "student-1",
-          problemFamilyId: "family-a",
-        }),
-      );
-    });
+    const user = renderClass();
+    await user.selectOptions(screen.getByLabelText("Class"), "B");
+    expect(await screen.findByText("Student B")).toBeVisible();
+    await act(async () => finish(data("A")));
+    expect(screen.queryByText("Student A")).toBeNull();
+    expect(screen.getByText("Student B")).toBeVisible();
+    request.mockResolvedValueOnce(new Response(null, { status: 503 }));
+    await user.selectOptions(screen.getByLabelText("Class"), "A");
+    expect(await screen.findByRole("alert")).toHaveTextContent(/could not load/i);
+    expect(screen.queryByText("Student B")).toBeNull();
+    expect(screen.queryByText("Topics to reteach")).toBeNull();
+    expect(screen.queryByText("Class practice")).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Try again" }));
+    expect(await screen.findByText("Student A")).toBeVisible();
   });
 
-  it("opens bump priority modal and calls mutation on confirm", async () => {
-    mockFetchInternalQuery.mockImplementation((ref: string) => {
-      if (ref === "api.srs.getClassSrsHealth") {
-        return Promise.resolve({
-          totalStudents: 5,
-          studentsWithCards: 5,
-          averageRetentionRate: 60,
-          overdueCardCount: 0,
-          cardsDueToday: 1,
-          totalCards: 10,
-          classId: "class-1",
-        });
-      }
-      if (ref === "api.srs.getWeakFamilies") {
-        return Promise.resolve([
-          {
-            problemFamilyId: "family-a",
-            displayName: "Family A",
-            againCount: 5,
-            hardCount: 2,
-            goodCount: 3,
-            easyCount: 0,
-            totalReviews: 10,
-            againRate: 0.5,
-            averageRating: 1.7,
-          },
-        ]);
-      }
-      if (ref === "api.srs.getStrugglingStudents") {
-        return Promise.resolve({ students: [] });
-      }
-      return Promise.resolve(null);
-    });
-
-    render(
-      <TeacherSRSDashboardClient
-        organizationName="Test School"
-        classes={[
-          {
-            id: "class-1",
-            name: "Class A",
-            description: null,
-            academicYear: "2026",
-          },
-        ]}
-      />,
-    );
-
-    await waitFor(() => {
-      expect(screen.getByText("Family A")).toBeInTheDocument();
-    });
-
-    const bumpButton = screen.getByRole("button", { name: "Bump Priority" });
-    await userEvent.click(bumpButton);
-
-    await waitFor(() => {
-      expect(screen.getByText("Bump Family Priority")).toBeInTheDocument();
-    });
-
-    const familySelect = screen.getByLabelText(/Problem Family/i);
-    await userEvent.selectOptions(familySelect, "family-a");
-
-    mockFetchInternalMutation.mockResolvedValueOnce(undefined);
-
-    const modal = screen.getByRole("dialog");
-    const confirmButton = within(modal).getByRole("button", { name: /Bump Priority$/i });
-    await userEvent.click(confirmButton);
-
-    await waitFor(() => {
-      expect(mockFetchInternalMutation).toHaveBeenCalledWith(
-        "api.srs.bumpFamilyPriority",
-        expect.objectContaining({
-          classId: "class-1",
-          problemFamilyId: "family-a",
-        }),
-      );
-    });
+  it("does not claim an assignment after a failed or incomplete receipt", async () => {
+    const user = renderClass();
+    const button = await screen.findByRole("button", { name: "Assign practice" });
+    for (const result of [new Response(null, { status: 403 }), Response.json({ success: true })]) {
+      request.mockResolvedValueOnce(result);
+      await user.click(button);
+      expect(await screen.findByRole("alert")).toBeVisible();
+      expect(screen.queryByText(/Assigned to/)).toBeNull();
+    }
+    request.mockResolvedValueOnce(Response.json({ success: true, affectedCount: 0 }));
+    await user.click(button);
+    expect(await screen.findByText("Assigned to 0 students.")).toBeVisible();
+    expect(screen.queryByRole("alert")).toBeNull();
   });
 });

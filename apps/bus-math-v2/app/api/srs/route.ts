@@ -14,8 +14,13 @@ export async function GET(request: Request) {
   if (claims instanceof Response) return claims;
   const cards = await fetchInternalQuery(internal.srs.getDueCards, {
     studentId: claims.sub as Id<"profiles">,
+    now: new Date().toISOString(),
   });
-  return NextResponse.json(cards, { headers: { "Cache-Control": "private, no-store" } });
+  const data =
+    new URL(request.url).searchParams.get("summary") === "1"
+      ? { dueCount: cards.filter((card) => card.available).length }
+      : cards;
+  return NextResponse.json(data, { headers: { "Cache-Control": "private, no-store" } });
 }
 export async function POST(request: Request) {
   const claims = await requireActiveStudentRequestClaims(request);
@@ -27,8 +32,7 @@ export async function POST(request: Request) {
       studentId: claims.sub as Id<"profiles">,
     });
     return NextResponse.json(result);
-  } catch (error) {
-    console.error("Daily review failed", error);
+  } catch {
     return NextResponse.json(
       { error: "Unable to save this review. Reload the practice session." },
       { status: 409 },

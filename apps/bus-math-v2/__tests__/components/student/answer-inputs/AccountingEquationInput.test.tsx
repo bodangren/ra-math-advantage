@@ -1,5 +1,5 @@
 import { describe, expect, it, vi, beforeEach } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { AccountingEquationInput } from "@/components/student/answer-inputs/AccountingEquationInput";
 import { accountingEquationFamily } from "@/lib/practice/engine/families/accounting-equation";
@@ -125,7 +125,7 @@ describe("AccountingEquationInput", () => {
     expect(await screen.findByText(/incorrect/i)).toBeInTheDocument();
   });
 
-  it("keeps the expected answer concealed when durable submission fails", async () => {
+  it("keeps feedback and freezes the original input when the parent must retry", async () => {
     mockOnSubmit.mockRejectedValue(new Error("save failed"));
     render(
       <AccountingEquationInput
@@ -139,9 +139,65 @@ describe("AccountingEquationInput", () => {
     await userEvent.click(screen.getByRole("button", { name: /submit answer/i }));
 
     await waitFor(() => expect(mockOnSubmit).toHaveBeenCalledTimes(1));
-    expect(screen.queryByText(/incorrect/i)).not.toBeInTheDocument();
-    expect(
-      screen.queryByText(new RegExp(`Expected: ${expectedEquity.toLocaleString("en-US")}`)),
-    ).not.toBeInTheDocument();
+    expect(await screen.findByRole("status")).toHaveTextContent("Incorrect");
+    expect(screen.getByRole("spinbutton")).toBeDisabled();
+    expect(screen.queryByRole("button", { name: /submit answer/i })).toBeNull();
+    expect(screen.getByRole("status")).not.toHaveTextContent(/saved|mastery/i);
   });
+
+  it("rejects blanks and invalid amounts but submits a numeric zero", async () => {
+    render(
+      <AccountingEquationInput
+        family={accountingEquationFamily}
+        definition={definition}
+        onSubmit={mockOnSubmit}
+      />,
+    );
+    const input = screen.getByRole("spinbutton");
+    const submit = screen.getByRole("button", { name: /submit answer/i });
+    for (const value of ["", " ", "1e4", "2.734", "1e999"]) {
+      fireEvent.change(input, { target: { value } });
+      expect(submit).toBeDisabled();
+      await userEvent.click(submit);
+    }
+    expect(mockOnSubmit).not.toHaveBeenCalled();
+    fireEvent.change(input, { target: { value: "0" } });
+    await userEvent.click(submit);
+    expect(mockOnSubmit.mock.calls[0][0].answers).toEqual({ equity: 0 });
+    expect(screen.getByRole("status")).toHaveTextContent("You entered 0.");
+  });
+
+  it.each(["assets", "liabilities", "equity"] as const)(
+    "shows the calculation for missing %s in guided practice",
+    async (hiddenTermId) => {
+      const def = accountingEquationFamily.generate(9, { mode: "guided_practice", hiddenTermId });
+      render(
+        <AccountingEquationInput
+          family={accountingEquationFamily}
+          definition={def}
+          onSubmit={mockOnSubmit}
+        />,
+      );
+      const input = screen.getByRole("spinbutton", {
+        name: "Enter " + def.terms[hiddenTermId].label,
+      });
+      await userEvent.type(input, "12.50");
+      await userEvent.click(screen.getByRole("button", { name: /submit answer/i }));
+      const amount = (n: number) => n.toLocaleString("en-US");
+      const { assets, liabilities, equity } = def.equation;
+      const calculation =
+        hiddenTermId === "assets"
+          ? `${amount(liabilities)} + ${amount(equity)} = ${amount(assets)}`
+          : hiddenTermId === "liabilities"
+            ? `${amount(assets)} − ${amount(equity)} = ${amount(liabilities)}`
+            : `${amount(assets)} − ${amount(liabilities)} = ${amount(equity)}`;
+      expect(screen.getByRole("status")).toHaveTextContent(calculation);
+      expect(screen.getByRole("status")).toHaveTextContent("Incorrect");
+      expect(mockOnSubmit.mock.calls[0][0]).toMatchObject({
+        mode: "guided_practice",
+        answers: { [hiddenTermId]: 12.5 },
+        parts: [{ partId: hiddenTermId, rawAnswer: 12.5, isCorrect: false }],
+      });
+    },
+  );
 });

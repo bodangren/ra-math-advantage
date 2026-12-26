@@ -8,29 +8,17 @@ import { getPracticeFamily } from "@/lib/practice/engine/family-registry";
 import * as answerInputRegistry from "@/lib/srs/answer-inputs/registry";
 import type { PracticeSubmissionEnvelope } from "@/lib/practice/contract";
 import type { AccountingEquationDefinition } from "@/lib/practice/engine/families/accounting-equation";
-import {
-  BM2_PILOT_MODES,
-  BM2_PILOT_PROBLEM_FAMILY_ID,
-  isBm2PilotPublished,
-} from "@/lib/learning-evidence/bm2-pilot";
+import Link from "next/link";
+import { BM2_PILOT_MODES } from "@/lib/srs/contract";
+import { StudyHeader } from "./StudyHeader";
 
 interface FlatSrsCard {
   cardId: string;
-  studentId: string;
-  objectiveId: string;
   problemFamilyId: string;
-  stability: number;
-  difficulty: number;
-  state: "new" | "learning" | "review" | "relearning";
-  dueDate: string;
-  elapsedDays: number;
-  scheduledDays: number;
   reps: number;
-  lapses: number;
-  lastReview: string | null;
-  createdAt: string;
-  updatedAt: string;
+  available: boolean;
 }
+
 interface DailyPracticeSessionProps {
   studentId: string;
 }
@@ -57,104 +45,104 @@ export function DailyPracticeSession({ studentId }: DailyPracticeSessionProps) {
   const createIdempotencyKeyRef = useRef<string | null>(null);
   const submissionEnvelopeRef = useRef<PracticeSubmissionEnvelope | null>(null);
 
-  const [dueCards, setDueCards] = useState<FlatSrsCard[]>();
-  const [queueError, setQueueError] = useState(false);
+  const [dueCards, setDueCards] = useState<FlatSrsCard[] | null>();
+  const [guidedFeedback, setGuidedFeedback] = useState(false);
+  const [reload, setReload] = useState(0);
+  const summaryRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     let active = true;
     void fetch("/api/srs", { cache: "no-store" })
       .then(async (response) => {
         if (!response.ok) throw new Error("queue_unavailable");
         const cards = await response.json();
+        if (!Array.isArray(cards)) throw new Error("queue_unavailable");
         if (active) setDueCards(cards);
       })
       .catch(() => {
-        if (active) setQueueError(true);
+        if (active) setDueCards(null);
       });
     return () => {
       active = false;
     };
-  }, [studentId]);
+  }, [studentId, reload]);
 
-  const [sessionCards, setSessionCards] = useState<FlatSrsCard[] | null>(null);
-  if (sessionCards === null && dueCards !== undefined) {
-    setSessionCards(
-      (dueCards as FlatSrsCard[])
-        .filter((card) =>
-          Boolean(answerInputRegistry.dailyPracticeInputRegistry[card.problemFamilyId]),
-        )
-        .slice(0, 10),
-    );
-  }
-  const excludedCount =
+  useEffect(() => {
+    if (sessionCompleted) summaryRef.current?.focus();
+    else if (currentIndex || pilotModeIndex) cardRef.current?.focus();
+  }, [sessionCompleted, currentIndex, pilotModeIndex]);
+
+  const available =
     dueCards?.filter(
-      (card) => !answerInputRegistry.dailyPracticeInputRegistry[card.problemFamilyId],
-    ).length ?? 0;
-  const excludedMessage =
+      (card) =>
+        card.available &&
+        Object.hasOwn(answerInputRegistry.dailyPracticeInputRegistry, card.problemFamilyId),
+    ) ?? [];
+  const sessionCards = available.slice(0, 10);
+  const excludedCount = (dueCards?.length ?? 0) - available.length;
+  const remaining = available.length - sessionCards.length;
+  const currentCard = sessionCards[currentIndex];
+  const header = (
+    <StudyHeader
+      title="Daily Practice"
+      description="Review account problems. Check Skill progress for your individual skill reviews."
+    />
+  );
+  const notice =
     excludedCount > 0 ? (
-      <p role="status" className="text-muted-foreground mb-4">
-        {excludedCount} due practice {excludedCount === 1 ? "item has" : "items have"} no supported
-        input. Ask your teacher for the corresponding lesson task.
+      <p role="status" className="mb-4 text-muted-foreground">
+        {excludedCount} {excludedCount === 1 ? "problem is" : "problems are"} unavailable. Ask your
+        teacher for the lesson activity.
       </p>
     ) : null;
-  const completed = sessionCompleted;
 
-  const currentCard = sessionCards?.[currentIndex];
-
-  if (queueError)
-    return <p role="alert">Unable to load daily practice. Reload this page to try again.</p>;
-  if (sessionCards === null) {
+  if (!currentCard || sessionCompleted) {
     return (
-      <div className="flex items-center justify-center min-h-[400px]">
-        <div className="text-muted-foreground">Loading your practice queue...</div>
-      </div>
-    );
-  }
-
-  if (completed || !currentCard) {
-    return (
-      <div className="max-w-2xl mx-auto py-8">
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-center text-2xl">
-              {excludedCount > 0 && sessionCards.length === 0
-                ? "Practice inputs unavailable"
-                : "No Problems Due"}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="text-center">
-            {excludedMessage}
-            {sessionCards.length > 0 || excludedCount === 0 ? (
-              <p className="text-muted-foreground mb-4">
-                Great work! You have no practice problems due right now. Check back later for more
-                review.
-              </p>
-            ) : null}
-            <Button variant="outline" onClick={() => window.location.reload()}>
-              Refresh
+      <main className="mx-auto max-w-2xl space-y-5 px-4 py-6">
+        {header}
+        {notice}
+        {dueCards === undefined ? (
+          <p role="status">Loading your practice queue…</p>
+        ) : dueCards === null ? (
+          <p role="alert">Unable to load daily practice. Try again.</p>
+        ) : sessionCompleted ? (
+          <h2 className="text-xl font-semibold" tabIndex={-1} ref={summaryRef}>
+            You finished {sessionCards.length} {sessionCards.length === 1 ? "problem" : "problems"}.
+          </h2>
+        ) : !excludedCount ? (
+          <p>No problems are due.</p>
+        ) : null}
+        {dueCards !== undefined && (
+          <div className="flex flex-wrap gap-3">
+            <Button
+              variant="outline"
+              onClick={() => {
+                setDueCards(undefined);
+                setSessionCompleted(false);
+                setCurrentIndex(0);
+                setReload((n) => n + 1);
+              }}
+            >
+              {remaining ? "Continue practice" : dueCards === null ? "Try again" : "Refresh"}
             </Button>
-          </CardContent>
-        </Card>
-      </div>
+            <Button asChild>
+              <Link href="/student/skills">Skill progress</Link>
+            </Button>
+          </div>
+        )}
+      </main>
     );
   }
-
-  const isBm2PilotCard = currentCard.problemFamilyId === BM2_PILOT_PROBLEM_FAMILY_ID;
-  const isBm2MasteryAdvantage = isBm2PilotCard && isBm2PilotPublished();
-  const pilotMode = BM2_PILOT_MODES[pilotModeIndex] ?? "independent_practice";
   const familyKey = currentCard.problemFamilyId;
+  const isBm2MasteryAdvantage = familyKey === "accounting-equation";
+  const pilotMode = BM2_PILOT_MODES[pilotModeIndex] ?? "independent_practice";
   const family = getPracticeFamily(familyKey);
-
-  if (!family) {
+  if (!family)
     return (
-      <div className="max-w-2xl mx-auto py-8">
-        <Card>
-          <CardContent className="py-8 text-center">
-            <p className="text-muted-foreground">Unknown practice family: {familyKey}</p>
-          </CardContent>
-        </Card>
-      </div>
+      <main className="mx-auto max-w-2xl px-4 py-6">
+        {header}
+        <p role="alert">This problem is unavailable.</p>
+      </main>
     );
-  }
 
   const deliverBm2Evidence = async (submissionId: string) => {
     const progressionResponse = await fetch("/api/learning-evidence/bm2-pilot", {
@@ -176,7 +164,7 @@ export function DailyPracticeSession({ studentId }: DailyPracticeSessionProps) {
   const handleSubmit = async (envelope: PracticeSubmissionEnvelope) => {
     if (submittedRef.current) return;
     if (isBm2MasteryAdvantage && envelope.mode === "guided_practice") {
-      setPilotModeIndex(2);
+      setGuidedFeedback(true);
       return;
     }
     submittedRef.current = true;
@@ -225,37 +213,17 @@ export function DailyPracticeSession({ studentId }: DailyPracticeSessionProps) {
         if (!response.ok) throw new Error("Unable to save this review.");
       }
       setShowNext(true);
-    } catch (error) {
+    } catch {
       submittedRef.current = false;
-      setSubmissionError(error instanceof Error ? error.message : "Unable to save this submission");
-      throw error;
+      setSubmissionError("The app could not confirm the save. Retry this submission.");
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const handleRetry = async () => {
-    const submissionId = submissionIdRef.current;
-    if (!submissionId) {
-      const pendingEnvelope = submissionEnvelopeRef.current;
-      if (pendingEnvelope) await handleSubmit(pendingEnvelope);
-      return;
-    }
-
-    submittedRef.current = true;
-    setIsSubmitting(true);
-    setSubmissionError(null);
-    try {
-      await deliverBm2Evidence(submissionId);
-      setShowNext(true);
-    } catch (error) {
-      submittedRef.current = false;
-      setSubmissionError(
-        error instanceof Error ? error.message : "Unable to record BM2 learning evidence",
-      );
-    } finally {
-      setIsSubmitting(false);
-    }
+  const handleRetry = () => {
+    const pending = submissionEnvelopeRef.current;
+    if (pending) void handleSubmit(pending);
   };
 
   /**
@@ -267,6 +235,7 @@ export function DailyPracticeSession({ studentId }: DailyPracticeSessionProps) {
     setSubmissionError(null);
     setCachedSubmissionId(null);
     setPilotModeIndex(0);
+    setGuidedFeedback(false);
     submissionIdRef.current = null;
     createIdempotencyKeyRef.current = null;
     submissionEnvelopeRef.current = null;
@@ -275,40 +244,33 @@ export function DailyPracticeSession({ studentId }: DailyPracticeSessionProps) {
     } else {
       setSessionCompleted(true);
     }
-    setTimeout(() => {
-      cardRef.current?.focus();
-    }, 0);
   };
 
   const seed = currentCard.reps + 1 + (isBm2MasteryAdvantage ? pilotModeIndex : 0);
   const AnswerInputComponent = answerInputRegistry.dailyPracticeInputRegistry[familyKey];
-  const problemDef = AnswerInputComponent
-    ? family.generate(seed, isBm2MasteryAdvantage ? { mode: pilotMode } : undefined)
-    : null;
+  const problemDef = family.generate(seed, isBm2MasteryAdvantage ? { mode: pilotMode } : undefined);
   const accountingDefinition = isBm2MasteryAdvantage
     ? (problemDef as AccountingEquationDefinition)
     : null;
-
+  const title = (problemDef as { prompt?: { title?: string } }).prompt?.title ?? "Account practice";
   return (
-    <div className="max-w-4xl mx-auto py-8">
-      {excludedMessage}
-      <div className="mb-6 flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold">Daily Practice</h1>
-          <p className="text-muted-foreground text-sm">
-            Problem {currentIndex + 1} of {sessionCards.length}
-          </p>
-        </div>
-        <Badge variant="outline">{sessionCards.length - currentIndex - 1} remaining</Badge>
+    <main className="mx-auto max-w-4xl space-y-5 px-4 py-6">
+      {header}
+      {notice}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p>
+          Problem {currentIndex + 1} of {sessionCards.length}
+        </p>
+        {remaining > 0 && (
+          <Badge variant="outline">
+            {remaining} more {remaining === 1 ? "problem" : "problems"} after this session
+          </Badge>
+        )}
       </div>
-
-      <Card ref={cardRef} tabIndex={-1} data-testid="practice-card" className="mb-4 outline-none">
+      <Card ref={cardRef} tabIndex={-1} data-testid="practice-card">
         <CardHeader>
-          <CardTitle className="text-lg flex items-center gap-2">
-            {familyKey
-              .split("-")
-              .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-              .join(" ")}
+          <CardTitle className="text-lg">
+            <h2>{title}</h2>
           </CardTitle>
         </CardHeader>
         <CardContent className="relative">
@@ -317,11 +279,7 @@ export function DailyPracticeSession({ studentId }: DailyPracticeSessionProps) {
               <div className="text-muted-foreground font-medium">Saving result...</div>
             </div>
           )}
-          {isBm2PilotCard && !isBm2MasteryAdvantage ? (
-            <p className="text-muted-foreground" role="status">
-              This practice item is not available. Ask your teacher for the lesson activity.
-            </p>
-          ) : pilotMode === "worked_example" && accountingDefinition ? (
+          {pilotMode === "worked_example" && accountingDefinition ? (
             <div className="space-y-6" data-testid="bm2-worked-example">
               <div className="rounded-lg bg-muted/50 p-4">
                 <h3 className="font-medium">Worked example</h3>
@@ -359,6 +317,18 @@ export function DailyPracticeSession({ studentId }: DailyPracticeSessionProps) {
               Daily practice is not available for this problem family.
             </p>
           )}
+          {guidedFeedback && (
+            <Button
+              type="button"
+              className="mt-4 h-auto max-w-full whitespace-normal"
+              onClick={() => {
+                setGuidedFeedback(false);
+                setPilotModeIndex(2);
+              }}
+            >
+              Continue to independent practice
+            </Button>
+          )}
           {submissionError && (
             <div
               className="mt-6 rounded border border-destructive/50 bg-destructive/10 p-4"
@@ -378,6 +348,9 @@ export function DailyPracticeSession({ studentId }: DailyPracticeSessionProps) {
           )}
           {showNext && (
             <div className="mt-6 pt-4 border-t">
+              <p className="mb-3" role="status">
+                Review saved.
+              </p>
               <Button onClick={handleAdvance} className="w-full" data-testid="next-problem-button">
                 Next Problem
               </Button>
@@ -385,6 +358,6 @@ export function DailyPracticeSession({ studentId }: DailyPracticeSessionProps) {
           )}
         </CardContent>
       </Card>
-    </div>
+    </main>
   );
 }

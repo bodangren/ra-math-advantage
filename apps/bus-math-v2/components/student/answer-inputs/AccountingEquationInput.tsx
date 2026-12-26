@@ -27,44 +27,28 @@ export function AccountingEquationInput({
   const def = definition as AccountingEquationDefinition;
   const [submitted, setSubmitted] = useState(false);
   const [value, setValue] = useState("");
-  const [gradeResult, setGradeResult] = useState<{
-    isCorrect: boolean;
-    expectedValue: number;
-    submittedValue: number;
-  } | null>(null);
-
+  const [correct, setCorrect] = useState<boolean>();
   const hiddenTermId = def.equation.hiddenTermId;
-  const visibleFacts = def.facts;
-  const hiddenTermLabel = def.terms[hiddenTermId]?.label ?? hiddenTermId;
+  const hiddenTermLabel = def.terms[hiddenTermId].label;
+  const expected = def.equation[hiddenTermId].toLocaleString("en-US");
+  const operation = hiddenTermId === "assets" ? " + " : " − ";
+  const calculation = def.facts.map((fact) => fact.value.toLocaleString("en-US")).join(operation);
+  const amount = Number(value);
+  const valid =
+    /^-?(?:\d+|\d*\.\d{1,2})$/.test(value) && Number.isSafeInteger(Math.round(amount * 100));
 
-  /**
-   * Grades the submitted value and submits the practice envelope.
-   */
   const handleSubmit = async () => {
-    if (submitted) return;
+    if (submitted || !valid) return;
     setSubmitted(true);
-
-    const parsedValue = Number(value);
-    const response: AccountingEquationResponse = {
-      [hiddenTermId]: Number.isFinite(parsedValue) ? parsedValue : undefined,
-    };
-
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const result = (family as any).grade(def, response);
-    const partResult = result.parts[0];
-
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const envelope = (family as any).toEnvelope(def, response, result);
+    const response: AccountingEquationResponse = { [hiddenTermId]: amount };
+    const result = family.grade(def, response);
+    const envelope = family.toEnvelope(def, response, result);
     try {
       await onSubmit(envelope);
-      setGradeResult({
-        isCorrect: partResult?.isCorrect ?? false,
-        expectedValue: def.equation[hiddenTermId],
-        submittedValue: parsedValue,
-      });
     } catch {
-      setSubmitted(false);
+      // The session handles the error and retries this exact submission.
     }
+    setCorrect(result.parts[0].isCorrect);
   };
 
   return (
@@ -72,8 +56,8 @@ export function AccountingEquationInput({
       <div className="bg-muted/50 p-4 rounded-lg">
         <h3 className="font-medium mb-3 text-sm text-muted-foreground">Problem</h3>
         <div className="space-y-2">
-          {visibleFacts.map((fact) => (
-            <div key={fact.id} className="flex gap-2">
+          {def.facts.map((fact) => (
+            <div key={fact.id} className="flex flex-wrap gap-2">
               <span className="font-medium">{fact.label}:</span>
               <span className="font-mono">{fact.value.toLocaleString("en-US")}</span>
             </div>
@@ -91,30 +75,34 @@ export function AccountingEquationInput({
         <Input
           id="accounting-equation-input"
           type="number"
+          inputMode="decimal"
+          step="0.01"
+          className="disabled:opacity-100"
+          aria-describedby="accounting-equation-format"
+          aria-invalid={value !== "" && !valid}
           value={value}
           onChange={(e) => setValue(e.target.value)}
           disabled={submitted}
           placeholder={`Enter ${hiddenTermLabel.toLowerCase()}`}
         />
+        <p id="accounting-equation-format" className="text-sm text-muted-foreground">
+          Enter a number with up to two decimal places.
+        </p>
       </div>
 
-      {gradeResult ? (
-        <div className="bg-muted/50 p-4 rounded-lg space-y-2">
-          <div
-            className={`text-sm font-medium ${
-              gradeResult.isCorrect ? "text-green-600" : "text-red-600"
-            }`}
-          >
-            {gradeResult.isCorrect ? "Correct!" : "Incorrect"}
-          </div>
-          {!gradeResult.isCorrect && (
-            <div className="text-sm">
-              Expected: {gradeResult.expectedValue.toLocaleString("en-US")}
-            </div>
-          )}
+      {correct !== undefined ? (
+        <div role="status" className="rounded-lg bg-muted/50 p-4 text-sm space-y-2">
+          <strong className={correct ? "text-primary" : "text-destructive"}>
+            {correct ? "Correct" : "Incorrect"}
+          </strong>
+          {!correct && <p>You entered {value}.</p>}
+          <p>Expected: {expected}</p>
+          <p className="font-mono">
+            {hiddenTermLabel} = {calculation} = {expected}
+          </p>
         </div>
       ) : (
-        <Button onClick={handleSubmit} disabled={submitted}>
+        <Button onClick={handleSubmit} disabled={submitted || !valid}>
           Submit Answer
         </Button>
       )}

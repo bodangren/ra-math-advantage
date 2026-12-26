@@ -70,3 +70,14 @@ export const srsReviewResultSchema = z.object({
   rating: srsRatingSchema,
 });
 export type SrsReviewResult = z.infer<typeof srsReviewResultSchema>;
+
+export const BM2_PILOT_MODES = [
+  "worked_example",
+  "guided_practice",
+  "independent_practice",
+] as const;
+
+export const DAILY_PRACTICE_TOPICS = [
+  { problemFamilyId: "normal-balance", displayName: "Normal balances" },
+  { problemFamilyId: "classification", displayName: "Account classification" },
+] as const;

@@ -14,6 +14,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { NextLessonCard } from "@/components/dashboard/NextLessonCard";
+import { DailyPracticeLink } from "@/components/student/DailyPracticeLink";
 
 export const dynamic = "force-dynamic";
 
@@ -66,7 +67,8 @@ export default async function StudentDashboard() {
                   Welcome back, {claims.username}. Keep moving through each unit with a clear next
                   step and a quick view of the course.
                 </CardDescription>
-                <div className="flex flex-wrap gap-3">
+                <div className="flex flex-wrap items-center gap-3">
+                  <DailyPracticeLink />
                   <Button asChild variant="outline">
                     <Link href="/student/skills">Skill progress</Link>
                   </Button>

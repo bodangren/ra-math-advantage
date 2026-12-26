@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { redirect } from "next/navigation";
 
 const { mockRequireStudentSessionClaims, mockFetchInternalQuery } = vi.hoisted(() => ({
@@ -33,8 +33,16 @@ vi.mock("@/lib/convex/server", async () => {
 const { default: StudentDashboard } = await import("../../../../app/student/dashboard/page");
 
 describe("StudentDashboard", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() => new Promise(() => {})),
+    );
     mockRequireStudentSessionClaims.mockResolvedValue({
       sub: "profile_1",
       username: "student_one",
@@ -76,6 +84,22 @@ describe("StudentDashboard", () => {
     expect(mockFetchInternalQuery).toHaveBeenCalledWith("internal.student.getDashboardData", {
       userId: "profile_1",
     });
+  });
+
+  it("links to Daily Practice before and after the due count loads", async () => {
+    mockFetchInternalQuery.mockResolvedValue([]);
+    vi.mocked(fetch).mockResolvedValueOnce(Response.json({ dueCount: 1 }));
+    render(await StudentDashboard());
+    const link = screen.getByRole("link", { name: /Daily Practice/ });
+    expect(link).toHaveAttribute("href", "/student/practice");
+    expect(link).toHaveTextContent(/loading/i);
+    link.focus();
+    expect(await screen.findByText("1 problem due")).toBeInTheDocument();
+    expect(link).toHaveFocus();
+    expect(fetch).toHaveBeenCalledWith(
+      "/api/srs?summary=1",
+      expect.objectContaining({ cache: "no-store" }),
+    );
   });
 
   it("renders summary metrics, the next recommended lesson, and unit progress cards", async () => {

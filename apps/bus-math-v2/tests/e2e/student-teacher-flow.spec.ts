@@ -1,5 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 import { getGlossaryTermsByUnit } from "../../lib/study/glossary";
+import { normalBalanceFamily } from "../../lib/practice/engine/families/normal-balance";
+import { classificationFamily } from "../../lib/practice/engine/families/classification";
 import { practiceItems } from "../../lib/practice-tests/items";
 import { ConvexHttpClient } from "convex/browser";
 import { makeFunctionReference } from "convex/server";
@@ -11,6 +13,98 @@ async function login(page: Page, username: string, password: string) {
   expect(loginResponse.status()).toBe(200);
   const session = await page.request.get("/api/auth/session");
   expect((await session.json()).authenticated).toBe(true);
+}
+
+async function checkDailyPractice(teacher: Page, student: Page) {
+  // Class assignments in this test are only for the disposable local class.
+  expect(new URL(process.env.BM2_E2E_BASE_URL!).hostname).toBe("127.0.0.1");
+  const fit = async (page: Page) =>
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      390,
+    );
+  const due = async () => (await (await student.request.get("/api/srs?summary=1")).json()).dueCount;
+  const skills = async () => {
+    const response = await student.request.get("/api/skills?unit=1");
+    expect(response.status()).toBe(200);
+    return (await response.json()).skills;
+  };
+  const initial = await skills();
+  expect(initial).toHaveLength(7);
+  await teacher.setViewportSize({ width: 390, height: 844 });
+  await student.setViewportSize({ width: 390, height: 844 });
+  await student.goto("/student/dashboard");
+  await expect(student.getByRole("link", { name: /Daily Practice.*0 problems due/ })).toBeVisible();
+  await teacher.goto("/teacher/srs");
+  const assign = async (topic: string) => {
+    await teacher
+      .getByRole("combobox", { name: "Practice topic", exact: true })
+      .selectOption(topic);
+    const response = teacher.waitForResponse(
+      (r) => r.url().endsWith("/api/teacher/srs") && r.request().method() === "POST",
+    );
+    await teacher.getByRole("button", { name: "Assign practice", exact: true }).press("Enter");
+    const saved = await response;
+    expect(saved.status()).toBe(200);
+    return (await saved.json()).affectedCount;
+  };
+  expect(await assign("normal-balance")).toBeGreaterThan(0);
+  expect(await assign("classification")).toBeGreaterThan(0);
+  expect(await assign("normal-balance")).toBe(0);
+  await expect(teacher.getByText(/Assigned to 0 students/)).toBeVisible();
+  await fit(teacher);
+  await student.reload();
+  await student.getByRole("link", { name: /Daily Practice.*2 problems due/ }).press("Enter");
+  await expect(student.getByText("Problem 1 of 2")).toBeVisible();
+  const balance = normalBalanceFamily.generate(1, {});
+  for (const [i, part] of balance.parts.entries()) {
+    const side = i !== 0 ? part.targetId : part.targetId === "credit" ? "debit" : "credit";
+    await student.getByTestId(part.id + "-" + side).press("Enter");
+  }
+  await student.getByRole("button", { name: "Submit Answer" }).press("Enter");
+  await expect(student.getByText("Review saved.")).toBeVisible();
+  await expect(student.getByText(/Incorrect.*11\/12/)).toBeVisible();
+  await fit(student);
+  expect(await due()).toBe(1);
+  await student.getByTestId("next-problem-button").press("Enter");
+  await expect(student.getByTestId("practice-card")).toBeFocused();
+  const classify = classificationFamily.generate(1, {});
+  for (const part of classify.parts)
+    await student.getByTestId(part.id + "-select").selectOption(part.targetId);
+  await student.getByRole("button", { name: "Submit Answer" }).press("Enter");
+  await expect(student.getByText("Review saved.")).toBeVisible();
+  await expect(student.getByText("Correct!", { exact: true })).toBeVisible();
+  await fit(student);
+  await student.getByTestId("next-problem-button").press("Enter");
+  await expect(student.getByText("You finished 2 problems.")).toBeVisible();
+  await student.getByRole("link", { name: "Back to Study Hub" }).press("Enter");
+  await expect(student.getByRole("link", { name: /Daily Practice.*0 problems due/ })).toBeVisible();
+  expect(await skills()).toEqual(initial);
+
+  await teacher.reload();
+  await teacher
+    .getByRole("button", { name: /Make due now/i })
+    .first()
+    .press("Enter");
+  const dialog = teacher.getByRole("dialog");
+  await expect(dialog.getByRole("combobox", { name: "Topic", exact: true })).toHaveValue(
+    "normal-balance",
+  );
+  await fit(teacher);
+  await dialog.getByRole("button", { name: "Make due now", exact: true }).press("Enter");
+  await expect(teacher.getByText(/Due now for [1-9]/)).toBeVisible();
+  await fit(teacher);
+  await student.reload();
+  await student.getByRole("link", { name: /Daily Practice.*1 problem due/ }).press("Enter");
+  await expect(student.getByText("Problem 1 of 1")).toBeVisible();
+  const next = normalBalanceFamily.generate(2, {});
+  for (const part of next.parts)
+    await student.getByTestId(part.id + "-" + part.targetId).press("Enter");
+  await student.getByRole("button", { name: "Submit Answer" }).press("Enter");
+  await expect(student.getByText("Review saved.")).toBeVisible();
+  expect(await due()).toBe(0);
+  expect(await skills()).toEqual(initial);
+  await teacher.setViewportSize({ width: 1280, height: 800 });
+  await student.setViewportSize({ width: 1280, height: 800 });
 }
 
 async function checkGlossaryStudy(page: Page) {
@@ -213,6 +307,7 @@ test("student submits a workbook and the assigned teacher sets the final grade",
   learner.setDefaultTimeout(15_000);
   try {
     await login(learner, student.username, student.password);
+    if (process.env.BM2_E2E_DAILY === "1") await checkDailyPractice(page, learner);
     if (process.env.BM2_E2E_GLOSSARY === "1") await checkGlossaryStudy(learner);
     if (process.env.BM2_E2E_PRACTICE_TESTS === "1") await checkPracticeTest(learner);
     const queue = await learner.request.get("/api/srs");

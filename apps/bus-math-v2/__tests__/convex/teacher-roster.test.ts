@@ -124,11 +124,18 @@ function classroom() {
         order: () => result,
         collect: async () => rows,
         unique: async () => rows[0] ?? null,
+        first: async () => rows[0] ?? null,
         [Symbol.asyncIterator]: async function* () {
           yield* rows;
         },
       };
       return result;
+    },
+    insert: async (table: string, data: Record<string, unknown>) => {
+      const rows = (tables[table] ??= []);
+      const _id = table + "-" + rows.length;
+      rows.push({ ...data, _id });
+      return _id;
     },
     patch: async (id: string, change: object) => Object.assign((await get(id))!, change),
   };
@@ -456,5 +463,61 @@ describe("Business Math teacher access", () => {
     expect(
       await accounts.updateStudentAccount._handler(ctx, { ...args, deactivate: true }),
     ).toMatchObject({ ok: false });
+  });
+});
+
+describe("first Daily Practice assignment", () => {
+  const assignment = { userId: "first", classId: "class-first", problemFamilyId: "classification" };
+  it("creates schedules once for active assigned students and preserves previous work", async () => {
+    const { ctx, tables } = classroom();
+    const assign = () => srs.assignDailyPractice._handler(ctx, assignment);
+    expect(await assign()).toMatchObject({ affectedCount: 1 });
+    expect(tables.srs_cards).toMatchObject([
+      { studentId: "learner", problemFamilyId: "classification", reps: 0 },
+    ]);
+    const card = tables.srs_cards[0];
+    Object.assign(card, {
+      reps: 3,
+      stability: 5,
+      lastSubmissionKey: "already-saved",
+      dueDate: "2099-01-01T00:00:00.000Z",
+    });
+    const previous = { ...card };
+    expect(await assign()).toMatchObject({ affectedCount: 0 });
+    expect(tables.srs_cards).toEqual([previous]);
+    expect(await srs.bumpFamilyPriority._handler(ctx, assignment)).toMatchObject({
+      affectedCount: 1,
+    });
+    expect(card.dueDate).not.toBe(previous.dueDate);
+    expect(card).toMatchObject({ reps: 3, stability: 5, lastSubmissionKey: "already-saved" });
+    expect(tables.srs_review_log).toHaveLength(1);
+    expect(tables.learning_evidence).toBeUndefined();
+    expect(
+      await srs.resetStudentCard._handler(ctx, {
+        userId: "first",
+        studentId: "learner",
+        problemFamilyId: "classification",
+      }),
+    ).toMatchObject({ success: true });
+    expect(card.reps).toBe(0);
+    expect(card.lastSubmissionKey).toBeUndefined();
+  });
+  it("blocks other teachers, future enrollments and withdrawn accounts", async () => {
+    const { ctx, tables } = classroom();
+    await expect(
+      srs.assignDailyPractice._handler(ctx, { ...assignment, userId: "next" }),
+    ).rejects.toThrow("Unauthorized");
+    tables.class_enrollments[0].enrolledAt = Number.MAX_SAFE_INTEGER;
+    expect(await srs.assignDailyPractice._handler(ctx, assignment)).toMatchObject({
+      affectedCount: 0,
+    });
+    tables.class_enrollments[0].enrolledAt = 1;
+    tables.class_enrollments[0].status = "withdrawn";
+    expect(await srs.assignDailyPractice._handler(ctx, assignment)).toMatchObject({
+      affectedCount: 0,
+    });
+    tables.classes[0].archived = true;
+    await expect(srs.assignDailyPractice._handler(ctx, assignment)).rejects.toThrow("Unauthorized");
+    expect(tables.srs_cards).toBeUndefined();
   });
 });

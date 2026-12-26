@@ -12,6 +12,7 @@ import {
   getGlossaryTermDisplay,
 } from "@/hooks/useStudy";
 import { getAllGlossaryUnits, getGlossaryTermBySlug } from "@/lib/study/glossary";
+import { DailyPracticeLink } from "./DailyPracticeLink";
 
 function DueCount({ unit }: { unit?: number }) {
   const due = useDueTerms(unit);
@@ -117,7 +118,10 @@ export function StudyHubHome({
   return (
     <main className="mx-auto max-w-6xl space-y-6 px-4 py-8">
       <header className="space-y-2">
-        <h1 className="text-3xl font-semibold tracking-tight">Study Hub</h1>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h1 className="text-3xl font-semibold tracking-tight">Study Hub</h1>
+          <DailyPracticeLink />
+        </div>
         <p>Glossary practice and games do not change your grades or course mastery.</p>
       </header>
       <section aria-label="Study modes" className="space-y-4">

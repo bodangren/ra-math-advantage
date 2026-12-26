@@ -25,13 +25,6 @@ vi.mock("@/lib/convex/server", () => ({
   },
 }));
 
-vi.mock("@/lib/learning-evidence/bm2-pilot", async () => {
-  const actual = await vi.importActual<typeof import("@/lib/learning-evidence/bm2-pilot")>(
-    "@/lib/learning-evidence/bm2-pilot",
-  );
-  return { ...actual, isBm2PilotPublished: () => true };
-});
-
 vi.mock("@/lib/practice/engine/family-registry", async () => {
   const actual = await vi.importActual<
     typeof import("@/lib/practice/engine/families/accounting-equation")
@@ -65,6 +58,10 @@ async function continueToIndependentPractice() {
     String(guided.equation[guidedTerm]),
   );
   await userEvent.click(screen.getByRole("button", { name: /submit answer/i }));
+  expect(mocks.fetch).not.toHaveBeenCalled();
+  await userEvent.click(
+    await screen.findByRole("button", { name: /Continue to independent practice/i }),
+  );
 }
 
 describe("BM2 generated accounting-equation pilot submission", () => {
@@ -83,6 +80,7 @@ describe("BM2 generated accounting-equation pilot submission", () => {
         studentId: "profiles:bm2-generated-variant-student",
         objectiveId: "math.bm2.skill.1.1.apply-accounting-equation",
         problemFamilyId: "accounting-equation",
+        available: true,
         stability: 1,
         difficulty: 5,
         state: "new",
@@ -117,6 +115,27 @@ describe("BM2 generated accounting-equation pilot submission", () => {
       );
   });
 
+  it("holds a wrong guided answer for review without submitting evidence", async () => {
+    render(<DailyPracticeSession studentId="student" />);
+    await userEvent.click(
+      await screen.findByRole("button", { name: /continue to guided practice/i }),
+    );
+    await userEvent.type(screen.getByLabelText(/Enter /i), "1");
+    await userEvent.click(screen.getByRole("button", { name: /submit answer/i }));
+    expect(await screen.findByText(/Incorrect/i)).toBeVisible();
+    expect(screen.getByRole("button", { name: /Continue to independent practice/i })).toBeVisible();
+    expect(screen.queryByTestId("next-problem-button")).toBeNull();
+    expect(mocks.fetch).not.toHaveBeenCalled();
+  });
+  it("does not offer a withdrawn pilot even when an input exists", async () => {
+    mocks.useQuery.mockReturnValue([
+      { cardId: "hold", problemFamilyId: "accounting-equation", reps: 0, available: false },
+    ]);
+    render(<DailyPracticeSession studentId="student" />);
+    expect(await screen.findByText(/unavailable/i)).toBeVisible();
+    expect(screen.queryByTestId("bm2-worked-example")).toBeNull();
+    expect(mocks.fetch).not.toHaveBeenCalled();
+  });
   it("submits the real generated activity ID and sends only its opaque ID to evidence", async () => {
     const expectedDefinition = accountingEquationFamily.generate(9, {
       mode: "independent_practice",

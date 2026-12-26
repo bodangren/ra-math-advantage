@@ -6,7 +6,7 @@ import {
 } from "./roster";
 import { internalMutation, internalQuery, query, type QueryCtx } from "./_generated/server";
 import { v, ConvexError } from "convex/values";
-import type { Doc, Id } from "./_generated/dataModel";
+import type { Id } from "./_generated/dataModel";
 import {
   computeClassHealth,
   computeFamilyPerformance,
@@ -14,7 +14,12 @@ import {
   formatFamilyDisplayName,
 } from "../lib/srs/teacher-analytics";
 import { srsCardStateValidator, srsRatingValidator } from "./srs_validators";
+import { DAILY_PRACTICE_TOPICS } from "../lib/srs/contract";
 import { createCard, reviewCard } from "@math-platform/srs-engine";
+import {
+  isBm2PilotPublished,
+  BM2_PILOT_PROBLEM_FAMILY_ID,
+} from "../lib/learning-evidence/bm2-pilot";
 import { normalBalanceFamily } from "../lib/practice/engine/families/normal-balance";
 import { classificationFamily } from "../lib/practice/engine/families/classification";
 
@@ -255,23 +260,22 @@ export const recordSrsReview = internalMutation({
 });
 
 export const getDueCards = internalQuery({
-  args: {
-    studentId: v.id("profiles"),
-    now: v.optional(v.string()),
-  },
+  args: { studentId: v.id("profiles"), now: v.string() },
   handler: async (ctx, args) => {
-    const cutoff = args.now ?? new Date().toISOString();
-    const cards: Doc<"srs_cards">[] = [];
-
-    for await (const card of ctx.db
+    const cards = [];
+    let pilotPublished: boolean | undefined;
+    for await (const { cardId, problemFamilyId, reps } of ctx.db
       .query("srs_cards")
-      .withIndex("by_student", (q) => q.eq("studentId", args.studentId))) {
-      if (card.dueDate <= cutoff) {
-        cards.push(card);
-      }
+      .withIndex("by_student_due", (q) =>
+        q.eq("studentId", args.studentId).lte("dueDate", args.now),
+      )) {
+      const available =
+        DAILY_PRACTICE_TOPICS.some((topic) => topic.problemFamilyId === problemFamilyId) ||
+        (problemFamilyId === BM2_PILOT_PROBLEM_FAMILY_ID &&
+          (pilotPublished ??= isBm2PilotPublished()));
+      cards.push({ cardId, problemFamilyId, reps, available });
     }
-
-    return cards.sort((a, b) => a.dueDate.localeCompare(b.dueDate));
+    return cards;
   },
 });
 
@@ -422,11 +426,39 @@ export const getStrugglingStudents = internalQuery({
   },
 });
 
+const dailyTopic = v.union(v.literal("normal-balance"), v.literal("classification"));
+
+function newDailyCard(studentId: Id<"profiles">, topic: string) {
+  const { variantKey, ...card } = createCard({ studentId, objectiveId: topic, variantKey: topic });
+  return { ...card, studentId, problemFamilyId: variantKey };
+}
+
+/** Start practice for students who have no schedule for the selected topic. */
+export const assignDailyPractice = internalMutation({
+  args: { userId: v.id("profiles"), classId: v.id("classes"), problemFamilyId: dailyTopic },
+  handler: async (ctx, args) => {
+    const students = await classRoster(ctx, args);
+    let affectedCount = 0;
+    for (const { _id: studentId } of students) {
+      const existing = await ctx.db
+        .query("srs_cards")
+        .withIndex("by_student_family", (q) =>
+          q.eq("studentId", studentId).eq("problemFamilyId", args.problemFamilyId),
+        )
+        .first();
+      if (existing) continue;
+      await ctx.db.insert("srs_cards", newDailyCard(studentId, args.problemFamilyId));
+      affectedCount++;
+    }
+    return { success: true, affectedCount };
+  },
+});
+
 export const resetStudentCard = internalMutation({
   args: {
     userId: v.id("profiles"),
     studentId: v.id("profiles"),
-    problemFamilyId: v.string(),
+    problemFamilyId: dailyTopic,
   },
   handler: async (ctx, args) => {
     const teacher = await getAuthorizedTeacher(ctx, args.userId);
@@ -441,48 +473,15 @@ export const resetStudentCard = internalMutation({
       )
       .unique();
 
-    const now = new Date().toISOString();
-    const newCard = createCard({
-      studentId: args.studentId,
-      objectiveId: args.problemFamilyId,
-      variantKey: args.problemFamilyId,
-      now,
-    });
-
+    const fresh = newDailyCard(args.studentId, args.problemFamilyId);
     if (existing) {
       await ctx.db.patch(existing._id, {
-        cardId: newCard.cardId,
-        objectiveId: newCard.objectiveId,
-        problemFamilyId: newCard.variantKey,
-        stability: newCard.stability,
-        difficulty: newCard.difficulty,
-        state: newCard.state,
-        dueDate: newCard.dueDate,
-        elapsedDays: newCard.elapsedDays,
-        scheduledDays: newCard.scheduledDays,
-        reps: newCard.reps,
-        lapses: newCard.lapses,
-        lastReview: newCard.lastReview,
-        updatedAt: newCard.updatedAt,
+        ...fresh,
+        createdAt: existing.createdAt,
+        lastSubmissionKey: undefined,
       });
     } else {
-      await ctx.db.insert("srs_cards", {
-        cardId: newCard.cardId,
-        studentId: args.studentId,
-        objectiveId: newCard.objectiveId,
-        problemFamilyId: newCard.variantKey,
-        stability: newCard.stability,
-        difficulty: newCard.difficulty,
-        state: newCard.state,
-        dueDate: newCard.dueDate,
-        elapsedDays: newCard.elapsedDays,
-        scheduledDays: newCard.scheduledDays,
-        reps: newCard.reps,
-        lapses: newCard.lapses,
-        lastReview: newCard.lastReview,
-        createdAt: newCard.createdAt,
-        updatedAt: newCard.updatedAt,
-      });
+      await ctx.db.insert("srs_cards", fresh);
     }
 
     await ctx.db.insert("srs_interventions", {
@@ -502,7 +501,7 @@ export const bumpFamilyPriority = internalMutation({
   args: {
     userId: v.id("profiles"),
     classId: v.id("classes"),
-    problemFamilyId: v.string(),
+    problemFamilyId: dailyTopic,
   },
   handler: async (ctx, args) => {
     const students = await classRoster(ctx, args);
@@ -575,30 +574,34 @@ export const submitDailyReview = internalMutation({
     const card = cards.find((candidate) => candidate.cardId === args.cardId);
     if (!card) throw new Error("card_unavailable");
     if (card.lastSubmissionKey === args.idempotencyKey) return { success: true };
-    const family =
-      card.problemFamilyId === "normal-balance"
-        ? normalBalanceFamily
-        : card.problemFamilyId === "classification"
-          ? classificationFamily
-          : null;
-    if (!family) throw new Error("unsupported_family");
+    const now = new Date().toISOString();
+    if (card.dueDate > now) throw new Error("review_not_due");
     const seed = card.reps + 1;
+    const { answers } = args;
+    const isNormal = card.problemFamilyId === "normal-balance";
+    if (!isNormal && card.problemFamilyId !== "classification")
+      throw new Error("unsupported_family");
+    const definition = isNormal
+      ? normalBalanceFamily.generate(seed, {})
+      : classificationFamily.generate(seed, {});
+    if (definition.activityId !== args.activityId) throw new Error("stale_problem");
+    const options =
+      "categories" in definition
+        ? definition.categories.map((category) => category.id)
+        : ["debit", "credit"];
     if (
-      card.problemFamilyId === "normal-balance" &&
-      Object.values(args.answers).some((answer) => answer !== "debit" && answer !== "credit")
+      Object.keys(answers).length !== definition.parts.length ||
+      definition.parts.some(
+        (part) => !Object.hasOwn(answers, part.id) || !options.includes(answers[part.id]),
+      )
     )
       throw new Error("invalid_answer");
     const grade =
-      card.problemFamilyId === "normal-balance"
-        ? normalBalanceFamily.grade(
-            normalBalanceFamily.generate(seed, {}),
-            args.answers as Record<string, "debit" | "credit">,
-          )
-        : classificationFamily.grade(classificationFamily.generate(seed, {}), args.answers);
-    const definition = family.generate(seed, {});
-    if (definition.activityId !== args.activityId) throw new Error("stale_problem");
+      "categories" in definition
+        ? classificationFamily.grade(definition, answers)
+        : normalBalanceFamily.grade(definition, answers as Record<string, "debit" | "credit">);
     const rating = grade.score === grade.maxScore ? "Good" : "Again";
-    const now = new Date().toISOString();
+    const scheduledAt = Date.parse(card.dueDate);
     const updated = reviewCard({ ...card, variantKey: card.problemFamilyId }, rating, now);
     await ctx.db.patch(card._id, {
       stability: updated.stability,
@@ -617,7 +620,7 @@ export const submitDailyReview = internalMutation({
       studentId: args.studentId,
       problemFamilyId: card.problemFamilyId,
       rating,
-      scheduledAt: Date.now(),
+      scheduledAt,
       reviewedAt: Date.now(),
       elapsedDays: updated.elapsedDays,
       scheduledDays: updated.scheduledDays,

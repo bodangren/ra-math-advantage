@@ -1,5 +1,5 @@
 import { describe, expect, it, vi, beforeEach } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { NormalBalanceInput } from "@/components/student/answer-inputs/NormalBalanceInput";
 import { normalBalanceFamily } from "@/lib/practice/engine/families/normal-balance";
@@ -83,6 +83,40 @@ describe("NormalBalanceInput", () => {
     definition.parts.forEach((part) => {
       expect(screen.getByText(new RegExp(`${part.label}: Incorrect`))).toBeInTheDocument();
     });
+  });
+
+  it("keeps the marked sides and explains contra accounts when a save fails", async () => {
+    const def = normalBalanceFamily.generate(1, { includeContraAccounts: true });
+    mockOnSubmit.mockRejectedValueOnce(new Error("save failed"));
+    render(
+      <NormalBalanceInput family={normalBalanceFamily} definition={def} onSubmit={mockOnSubmit} />,
+    );
+    for (const part of def.parts) {
+      const group = within(screen.getByRole("group", { name: part.label }));
+      const button = group.getByRole("button", { name: "Debit" });
+      button.focus();
+      await userEvent.keyboard("{Enter}");
+      expect(button).toHaveAttribute("aria-pressed", "true");
+    }
+    await userEvent.click(screen.getByRole("button", { name: /submit answer/i }));
+    const answers = Object.fromEntries(def.parts.map((part) => [part.id, "debit" as const]));
+    const grade = normalBalanceFamily.grade(def, answers);
+    expect(mockOnSubmit.mock.calls[0][0]).toMatchObject({
+      answers,
+      parts: grade.parts,
+      artifact: { kind: "normal-balance-grid" },
+    });
+    expect(screen.getByRole("status")).toHaveTextContent(`${grade.score}/${grade.maxScore}`);
+    expect(
+      screen.getByRole("group", { name: "Allowance for Doubtful Accounts" }),
+    ).toHaveTextContent(/You chose Debit. Expected Credit.*opposite.*Accounts Receivable/i);
+    expect(screen.getByRole("group", { name: "Cash" })).toHaveTextContent(
+      /assets increase on the debit side/i,
+    );
+    expect(screen.getAllByRole("button").every((button) => button.hasAttribute("disabled"))).toBe(
+      true,
+    );
+    expect(screen.queryByRole("button", { name: /submit answer/i })).toBeNull();
   });
 
   it("disables submit until all accounts have a selection", async () => {
