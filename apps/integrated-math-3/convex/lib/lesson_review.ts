@@ -168,6 +168,16 @@ export const independentSteps: readonly {
     },
   },
   {
+    lesson: "7.4",
+    title: "Find the vertical asymptote",
+    exercises: {
+      1: { parts: ["independent-4-vertical-asymptote"], requires: ["independent-4-function"] },
+      2: { parts: ["independent-7-vertical-asymptote"], requires: ["independent-7-function"] },
+      3: { parts: ["independent-10-vertical-asymptote"], requires: ["independent-10-function"] },
+      4: { parts: ["independent-14-vertical-asymptote"], requires: ["independent-14-function"] },
+    },
+  },
+  {
     lesson: "9.6",
     title: "Find the amplitude",
     exercises: {

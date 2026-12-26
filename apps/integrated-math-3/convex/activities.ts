@@ -1,4 +1,4 @@
-import { independentProgress } from "./lib/independent_history";
+import { gradeStepCheck, independentProgress } from "./lib/independent_history";
 import { reviewChecks } from "../lib/activities/lesson-review";
 import {
   currentLessonPractice,
@@ -2837,19 +2837,32 @@ const lessonReviewFields = {
   otherReviews: v.optional(v.array(reviewStep)),
   parts: v.array(v.object({ partId: v.string(), isCorrect: v.boolean() })),
 };
+const stepProgressValidator = v.object({
+  title: v.string(),
+  lesson: v.string(),
+  example: v.number(),
+  correct: v.number(),
+  nextExample: v.optional(v.number()),
+  nextCheck: v.optional(
+    v.object({
+      submissionId: v.id("activity_submissions"),
+      number: v.number(),
+      prompt: v.string(),
+    }),
+  ),
+  lastCheck: v.optional(
+    v.object({
+      number: v.number(),
+      prompt: v.string(),
+      answer: v.string(),
+      correct: v.boolean(),
+      explain: v.string(),
+    }),
+  ),
+});
 const lessonPracticeReceiptValidator = v.object({
   ...lessonReviewFields,
-  stepProgress: v.optional(
-    v.array(
-      v.object({
-        title: v.string(),
-        lesson: v.string(),
-        example: v.number(),
-        correct: v.number(),
-        nextExample: v.optional(v.number()),
-      }),
-    ),
-  ),
+  stepProgress: v.optional(v.array(stepProgressValidator)),
   share: v.optional(
     v.object({
       submissionId: v.id("activity_submissions"),
@@ -2908,6 +2921,46 @@ async function lessonPracticeReceipt(
     maxScore,
   };
 }
+
+export const submitStepPractice = internalMutation({
+  args: {
+    userId: v.id("profiles"),
+    submissionId: v.id("activity_submissions"),
+    number: v.number(),
+    answer: v.string(),
+  },
+  returns: v.union(v.null(), stepProgressValidator),
+  handler: async (ctx, { userId, submissionId, number, answer }) => {
+    const row = await ctx.db.get(submissionId);
+    if (!row || row.userId !== userId || row.attemptOrdinal !== 1) return null;
+    try {
+      await requireActiveSubmissionStudent(ctx, userId);
+    } catch {
+      return null;
+    }
+    const activity = await ctx.db.get(row.activityId);
+    const stable = activity?.stableActivityId;
+    if (!stable) return null;
+    const read = async () => (await independentProgress(ctx, userId, stable)).stepProgress?.[0];
+    const current = await read();
+    if (
+      !current ||
+      stable !== `math.im3.lesson.${current.lesson}.example-${current.example}.independent`
+    )
+      return null;
+    // A lost response can be retried. A different answer cannot replace a saved result.
+    if (current.lastCheck?.number === number)
+      return current.lastCheck.answer === answer ? current : null;
+    if (current.nextCheck?.submissionId !== submissionId || current.nextCheck.number !== number)
+      return null;
+    const grade = gradeStepCheck(current.lesson, number, answer, new Date().toISOString());
+    if (!grade) return null;
+    await ctx.db.patch(submissionId, { stepChecks: [...(row.stepChecks ?? []), grade] });
+    const updated = await read();
+    if (updated?.lastCheck?.number !== number) throw new Error("Could not verify the new step.");
+    return updated;
+  },
+});
 
 // Store only a completed check selected by its owner. Read the same review
 // as the student so a stale tab cannot attach answers to a different attempt.

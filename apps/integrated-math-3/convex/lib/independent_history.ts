@@ -8,7 +8,12 @@ import {
   runRealT6Loop,
   type StudentMisconceptionLoopState,
 } from "@math-platform/knowledge-space-practice";
-import { practiceSubmissionEnvelopeSchema } from "@math-platform/practice-core/contract";
+import { stepExercise } from "../../lib/activities/step-exercise";
+import {
+  buildPracticeSubmissionEnvelope,
+  type PracticeSubmissionEnvelope,
+  practiceSubmissionEnvelopeSchema,
+} from "@math-platform/practice-core/contract";
 import type { LessonPracticeReceipt } from "../../lib/activities/submission";
 import type { Doc, Id } from "../_generated/dataModel";
 import type { QueryCtx } from "../_generated/server";
@@ -162,10 +167,47 @@ export async function independentHistory(
       : undefined;
   return {
     history,
-    ...(await independentProgress(ctx, studentId, misses)),
+    ...(await independentProgress(ctx, studentId, misses, "teacher")),
     nextCursor: submissions.isDone ? null : submissions.continueCursor,
   };
 }
+
+// One new question per number. Never expose its solution before submission.
+export function gradeStepCheck(
+  lesson: string,
+  number: number,
+  answer: string,
+  submittedAt: string,
+) {
+  const exercise = stepExercise(lesson, number);
+  if (!exercise || !answer.trim() || answer.length > 100) return;
+  const isCorrect = exercise.accepts(answer);
+  return buildPracticeSubmissionEnvelope({
+    activityId: `math.im3.lesson.${lesson}.step.v1.${number}`,
+    mode: "independent_practice",
+    status: "graded",
+    submittedAt,
+    answers: { step: answer },
+    parts: [
+      {
+        partId: "step",
+        rawAnswer: answer,
+        isCorrect,
+        score: Number(isCorrect),
+        maxScore: 1,
+        hintsUsed: 0,
+        revealStepsSeen: 0,
+      },
+    ],
+  });
+}
+
+type ProgressStep = Omit<
+  NonNullable<LessonPracticeReceipt["stepProgress"]>[number],
+  "nextCheck"
+> & {
+  nextCheck?: { submissionId: Id<"activity_submissions">; number: number; prompt: string };
+};
 
 // A fixed exercise has one independent attempt. Corrections, history pagination
 // and the current strand filter must not change the count of new exercises.
@@ -173,8 +215,9 @@ export async function independentProgress(
   ctx: QueryCtx,
   studentId: Id<"profiles">,
   focus?: string | ReadonlySet<string>,
-): Promise<Pick<LessonPracticeReceipt, "stepProgress">> {
-  const stepProgress: NonNullable<LessonPracticeReceipt["stepProgress"]> = [];
+  viewer: "student" | "teacher" = "student",
+): Promise<{ stepProgress?: ProgressStep[] }> {
+  const stepProgress: ProgressStep[] = [];
   for (const { lesson, title, exercises } of independentSteps) {
     const stable = (n: number) => `math.im3.lesson.${lesson}.example-${n}.independent`;
     const numbers = Object.keys(exercises).map(Number);
@@ -231,6 +274,8 @@ export async function independentProgress(
         return {
           example,
           at: row.submittedAt,
+          submissionId: row._id,
+          stepChecks: row.stepChecks ?? [],
           submission: {
             ...data,
             parts: data.parts
@@ -246,8 +291,7 @@ export async function independentProgress(
       .sort((a, b) => a.at - b.at);
     if (attempts.some((item, i) => i > 0 && item.at === attempts[i - 1].at)) continue;
     let state: StudentMisconceptionLoopState = { active: [], cleanStreaks: {} };
-    let missed: number | undefined;
-    for (const { submission, example } of attempts) {
+    function record(submission: PracticeSubmissionEnvelope) {
       const result = runRealT6Loop({
         submission,
         state,
@@ -256,9 +300,66 @@ export async function independentProgress(
         verifiedSkillIdsByPart: new Map(submission.parts.map((p) => [p.partId, [title]])),
       });
       state = result.updatedState;
-      if (result.detected.length) missed = example;
+      return result.detected.length > 0;
     }
-    if (missed === undefined) continue;
+    let missed: (typeof attempts)[number] | undefined;
+    for (const attempt of attempts) {
+      if (record(attempt.submission)) missed = attempt;
+    }
+    if (!missed) continue;
+    let lastCheck: ProgressStep["lastCheck"];
+    // Extra questions belong to the first attempt with the latest missed step.
+    // Recheck the sequence against the same generator before counting it.
+    let valid = true;
+    let lastTime = attempts[attempts.length - 1].at;
+    for (const [i, saved] of missed.stepChecks.entries()) {
+      const time = Date.parse(saved.submittedAt);
+      if (
+        !(time > lastTime && time <= Date.now()) ||
+        new Date(time).toISOString() !== saved.submittedAt
+      ) {
+        valid = false;
+        break;
+      }
+      lastTime = time;
+      const number = i + 1;
+      const exercise = stepExercise(lesson, number);
+      const answer = saved.answers.step;
+      const grade =
+        typeof answer === "string" && gradeStepCheck(lesson, number, answer, saved.submittedAt);
+      const part = saved.parts[0];
+      if (
+        !state.active.includes(title) ||
+        !exercise ||
+        !grade ||
+        saved.activityId !== grade.activityId ||
+        saved.attemptNumber !== 1 ||
+        saved.status !== "graded" ||
+        saved.mode !== "independent_practice" ||
+        saved.parts.length !== 1 ||
+        part.partId !== "step" ||
+        part.rawAnswer !== answer ||
+        part.hintsUsed !== 0 ||
+        part.revealStepsSeen !== 0 ||
+        part.misconceptionTags?.length ||
+        part.isCorrect !== grade.parts[0].isCorrect ||
+        part.score !== grade.parts[0].score ||
+        part.maxScore !== 1
+      ) {
+        valid = false;
+        break;
+      }
+      if (!part.isCorrect) grade.parts[0].misconceptionTags = [title];
+      record(grade);
+      lastCheck = {
+        number,
+        prompt: exercise.prompt,
+        answer,
+        correct: part.isCorrect === true,
+        explain: exercise.explain,
+      };
+    }
+    if (!valid) continue;
     const correct = state.active.includes(title) ? state.cleanStreaks[title] : 3;
     let nextExample: number | undefined;
     if (correct < 3) {
@@ -269,11 +370,18 @@ export async function independentProgress(
         }
       }
     }
+    const number = missed.stepChecks.length + 1;
+    const question =
+      viewer === "student" && correct < 3 && !nextExample && stepExercise(lesson, number);
     stepProgress.push({
       lesson,
       title,
-      example: missed,
+      example: missed.example,
       correct,
+      ...(question && {
+        nextCheck: { submissionId: missed.submissionId, number, prompt: question.prompt },
+      }),
+      ...(lastCheck && { lastCheck }),
       ...(nextExample && { nextExample }),
     });
   }

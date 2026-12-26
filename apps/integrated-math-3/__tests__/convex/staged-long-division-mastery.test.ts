@@ -31,11 +31,17 @@ vi.mock("@/lib/convex/server", async () => ({
   fetchInternalQuery: transport.query,
 }));
 
+import { POST as stepPractice } from "@/app/api/activities/step-practice/route";
 import { POST as share } from "@/app/api/activities/steps/route";
 import { GET, POST } from "@/app/api/activities/submit/route";
 import type { Id } from "@/convex/_generated/dataModel";
 import type { MutationCtx, QueryCtx } from "@/convex/_generated/server";
-import { shareLessonStep, getLessonPracticeReceipt, submitActivity } from "@/convex/activities";
+import {
+  submitStepPractice,
+  shareLessonStep,
+  getLessonPracticeReceipt,
+  submitActivity,
+} from "@/convex/activities";
 import { getCardByStudentAndVariantHandler } from "@/convex/srs/cards";
 import { processSubmissionSrsHandler } from "@/convex/srs/submissionSrs";
 import { getStudentKnowledgeStateHandler } from "@/convex/student/knowledge_state";
@@ -247,6 +253,13 @@ function fixture(linkedObjective?: string) {
   };
   transport.mutate.mockImplementation(
     (reference: FunctionReference<"mutation", "internal">, args: SubmitArgs) => {
+      if (getFunctionName(reference) === "activities:submitStepPractice") {
+        return (
+          submitStepPractice as unknown as {
+            _handler(ctx: MutationCtx, args: unknown): Promise<unknown>;
+          }
+        )._handler(ctx, args);
+      }
       if (getFunctionName(reference) === "activities:shareLessonStep") {
         const fn = shareLessonStep as unknown as {
           _handler(ctx: MutationCtx, args: unknown): Promise<boolean>;
@@ -346,6 +359,153 @@ describe("isolated staged long-division evidence", () => {
     const reload = async () => (await (await GET(receiptRequest())).json()).receipt.stepProgress;
     return { save, reload, rows: setup.rows };
   }
+  async function lateMiss() {
+    const { save, reload, rows } = squarePractice();
+    const account = { role: "student", organizationId: "school", username: "fixture" };
+    rows("profiles").push({ _id: learner, ...account });
+    rows("auth_credentials").push({ profileId: learner, isActive: true, ...account });
+    for (const n of [4, 5, 7, 8]) await save(n);
+    await save(10, ["square-term"]);
+    const submissionId = rows("activity_submissions")[4]._id;
+    async function practice(number: number, answer: string, extra = {}) {
+      vi.setSystemTime(Date.now() + 1000);
+      return stepPractice(
+        new Request("http://localhost/api/activities/step-practice", {
+          method: "POST",
+          body: JSON.stringify({ submissionId, number, answer, ...extra }),
+        }),
+      );
+    }
+    return { practice, reload, rows, save, submissionId };
+  }
+
+  it("grades fresh steps after the last miss without changing grades or giving mastery", async () => {
+    const { practice, reload, rows, save, submissionId } = await lateMiss();
+    const missed = rows("activity_submissions")[4];
+    const original = JSON.stringify(missed.submissionData);
+    const step = (await reload())[0];
+    expect(step.nextCheck).toEqual({ submissionId, number: 1, prompt: expect.any(String) });
+    expect(step.nextCheck.prompt).not.toContain("169/4");
+    expect(step.lastCheck).toBeUndefined();
+    expect((await practice(2, "49")).status).toBe(409);
+    const first = await practice(1, " 169/4 ");
+    expect(first.status).toBe(200);
+    expect(first.headers.get("Cache-Control")).toContain("no-store");
+    const data = await first.json();
+    expect(data.step).toMatchObject({
+      correct: 1,
+      nextCheck: { number: 2 },
+      lastCheck: {
+        number: 1,
+        prompt: step.nextCheck.prompt,
+        correct: true,
+        answer: "169/4",
+        explain: expect.any(String),
+      },
+    });
+    expect(await reload()).toEqual([data.step]);
+    expect(await (await practice(1, "169/4")).json()).toEqual(data);
+    expect((await practice(1, "0")).status).toBe(409);
+    await save(10, [], "corrected");
+    expect(await reload()).toEqual([data.step]);
+    for (const [n, answer, count] of [
+      [2, "49", 2],
+      [3, "0", 0],
+      [4, "64", 1],
+      [5, "289/4", 2],
+      [6, "81", 3],
+    ] as const) {
+      const response = await practice(n, answer);
+      expect(response.status).toBe(200);
+      const { step: saved } = await response.json();
+      expect(saved.correct).toBe(count);
+      expect(saved.lastCheck).toMatchObject({ number: n, answer, correct: count > 0 });
+      expect(await reload()).toEqual([saved]);
+    }
+    expect((await reload())[0].nextCheck).toBeUndefined();
+    expect((await practice(7, "90")).status).toBe(409);
+    expect((await practice(1, "169/4")).status).toBe(409);
+    expect(JSON.stringify(missed.submissionData)).toBe(original);
+    expect(rows("activity_submissions")).toHaveLength(6);
+    expect(rows("student_competency")).toHaveLength(0);
+    const checks = missed.stepChecks as PracticeSubmissionEnvelope[];
+    expect(checks).toHaveLength(6);
+    expect(new Set(checks.map((c) => c.activityId)).size).toBe(6);
+    expect(checks[2]).toMatchObject({
+      contractVersion: "practice.v1",
+      status: "graded",
+      mode: "independent_practice",
+      attemptNumber: 1,
+      parts: [
+        {
+          rawAnswer: "0",
+          isCorrect: false,
+          score: 0,
+          maxScore: 1,
+          hintsUsed: 0,
+          revealStepsSeen: 0,
+        },
+      ],
+    });
+  });
+
+  it("withholds progress if a saved extra question has an invalid or conflicting time", async () => {
+    const { practice, rows, reload } = await lateMiss();
+    await practice(1, "169/4");
+    await practice(2, "49");
+    const missed = rows("activity_submissions")[4];
+    const checks = missed.stepChecks as PracticeSubmissionEnvelope[];
+    const actual = checks[1].submittedAt;
+    for (const invalid of [
+      "invalid",
+      new Date(Number(missed.submittedAt)).toISOString(),
+      checks[0].submittedAt,
+      new Date(Date.now() + 60000).toISOString(),
+      "",
+    ]) {
+      checks[1].submittedAt = invalid;
+      expect.soft(await reload(), invalid).toBeUndefined();
+    }
+    checks[1].submittedAt = actual;
+    expect(await reload()).toMatchObject([{ correct: 2 }]);
+  });
+
+  it("requires the current student, prompt and server grade for each new step", async () => {
+    const { practice, rows, reload } = await lateMiss();
+    for (const request of [
+      practice(0, "1"),
+      practice(1.5, "1"),
+      practice(1, "  "),
+      practice(1, "0".repeat(101)),
+      practice(1, "1", { correct: true }),
+      practice(1, "1", { userId: otherLearner }),
+    ])
+      expect((await request).status).toBe(400);
+    transport.auth.mockResolvedValueOnce({ sub: otherLearner });
+    expect((await practice(1, "0")).status).toBe(409);
+    const [account] = rows("auth_credentials");
+    account.isActive = false;
+    expect((await practice(1, "0")).status).toBe(409);
+    account.isActive = true;
+    expect(
+      (await practice(1, "0", { submissionId: rows("activity_submissions")[0]._id })).status,
+    ).toBe(409);
+    expect(rows("activity_submissions")[4].stepChecks).toBeUndefined();
+    for (let number = 1; number <= 24; number++) {
+      const response = await practice(number, "-1");
+      expect(response.status).toBe(200);
+      const { step } = await response.json();
+      expect(step.correct).toBe(0);
+      expect(step.lastCheck.number).toBe(number);
+      expect(step.nextCheck?.number).toBe(number === 24 ? undefined : number + 1);
+    }
+    expect((await practice(25, "0")).status).toBe(400);
+    expect((await reload())[0].nextCheck).toBeUndefined();
+    const checks = rows("activity_submissions")[4].stepChecks as PracticeSubmissionEnvelope[];
+    checks[0].parts[0].isCorrect = true;
+    expect(await reload()).toBeUndefined();
+  });
+
   it("tracks only the first answer on different exercises after a missed square term", async () => {
     const { save, reload, rows } = squarePractice();
     const progress = (correct: number, nextExample?: number, example = 4) => [
@@ -366,8 +526,18 @@ describe("isolated staged long-division evidence", () => {
     expect(await save(7, ["root-one"])).toEqual(progress(2, 8));
     expect(await save(8)).toEqual(progress(3));
     expect(await reload()).toEqual(progress(3));
-    expect(await save(10, ["square-term"])).toEqual(progress(0, undefined, 10));
-    expect(await reload()).toEqual(progress(0, undefined, 10));
+    expect(await save(10, ["square-term"])).toEqual([
+      {
+        ...progress(0, undefined, 10)[0],
+        nextCheck: { number: 1, submissionId: expect.any(String), prompt: expect.any(String) },
+      },
+    ]);
+    expect(await reload()).toEqual([
+      {
+        ...progress(0, undefined, 10)[0],
+        nextCheck: { number: 1, submissionId: expect.any(String), prompt: expect.any(String) },
+      },
+    ]);
     expect(rows("activity_submissions")).toHaveLength(7);
     expect(rows("student_competency")).toHaveLength(0);
   });

@@ -2243,6 +2243,27 @@ We checked all 69 draft links that start in the same course as their target. The
 
 All 794 IM1 tests, 627 IM2 tests and 55 report tests passed. We verified the three changed lessons with signed-in local accounts at phone and desktop widths. The IM1 student completed a correction and returned to the checkpoint. In IM2 the administrator published each test edition. The teacher assigned each lesson. The student reached each checkpoint. The teacher keys stayed separate from the student tasks. The two app builds, type checks, repository checks and Measure Doctor passed in the isolated copy.
 
+### More IM3 practice after a later error on 26 December
+
+Students can now finish a practice goal after they use all the assigned questions for a step. This applies to 27 Independent exercises in Integrated Math 3 (IM3).
+
+| Lesson | Step | Assigned examples |
+|---|---|---|
+| 1.4 | Write a quadratic equation with zero on the right. | 1, 2, 4, 5, 6 |
+| 1.5 | Find the constant to complete the square. | 4, 5, 7, 8, 10 |
+| 2.4 | Find the value excluded by the divisor. | 2, 3, 4, 5 |
+| 5.1 | Find the horizontal asymptote. | 1, 2, 3, 6, 7 |
+| 7.4 | Find the vertical asymptote. | 1, 2, 3, 4 |
+| 9.6 | Find the amplitude. | 1, 2, 3, 5 |
+
+**Student.** Open **Progress on earlier steps** after a missed step. Try the next assigned example if one remains. Otherwise, enter an answer under **Extra practice**. Select **Check answer**. Read the explanation. If you missed the step, work through the explanation before you start the next question. Return to the original exercise to check your method.
+
+**Teacher.** Check the student's count and last extra answer. Three consecutive correct first attempts meet the practice goal. Another scored error starts the count again. A correction cannot raise this count. The course checks recorded hints and revealed steps on assigned exercises. It cannot detect help outside those controls. An incorrect setup can hide the cause of a later error. For example, check the student's rational function before you attribute an error to the vertical asymptote.
+
+Each step has up to 24 extra questions. After the last question, give individual help if the student still needs it. Use a new problem to confirm the method. In Lesson 7.4, include a separate case with a removable discontinuity. The extra questions give the function and have no common factor to cancel.
+
+These questions affect only the practice count. They do not change the original score or grant mastery, placement or transfer credit. The student and teacher can see the last submitted answer. Optional work under **Practice with a different problem** stays separate.
+
 ### Compare IM3 work with AP errors on 26 December
 
 Use this check when a student misses a step in Advanced Placement (AP) Precalculus. Check whether the student used the same method in Integrated Math 3 (IM3).

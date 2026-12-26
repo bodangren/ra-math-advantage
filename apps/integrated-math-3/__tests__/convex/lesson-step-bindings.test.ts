@@ -10,6 +10,7 @@ import {
   seedLesson15PracticeV2,
   seedLesson24PracticeV2,
   seedLesson51PracticeV2,
+  seedLesson74PracticeV2,
   seedLesson96PracticeV2,
 } from "@/convex/seed/seed_lesson_1_2_practice";
 import credit from "@/curriculum/skill-graph/im3-independent-practice-credit.json";
@@ -41,6 +42,30 @@ const examples: [string, number, Answers, Answers?][] = [
   ["5.1", 3, { asymptote: "y=2" }, { k: "2" }],
   ["5.1", 6, { asymptote: "y=0" }],
   ["5.1", 7, { asymptote: "y=9" }],
+  [
+    "7.4",
+    1,
+    { "independent-4-vertical-asymptote": "x=1.5" },
+    { "independent-4-function": "(x^3+64)/(16x-24)" },
+  ],
+  [
+    "7.4",
+    2,
+    { "independent-7-vertical-asymptote": "x=0" },
+    { "independent-7-function": "(18x-12)/(6x)" },
+  ],
+  [
+    "7.4",
+    3,
+    { "independent-10-vertical-asymptote": "x=-7/2" },
+    { "independent-10-function": "(x-3)/(2x+7)" },
+  ],
+  [
+    "7.4",
+    4,
+    { "independent-14-vertical-asymptote": "x=4/2" },
+    { "independent-14-function": "(2x^2+7x)/(x-2)" },
+  ],
   ["9.6", 1, { "i1-amplitude": "1" }],
   ["9.6", 2, { "i2-amplitude": "2" }],
   ["9.6", 3, { "i3-amplitude": "2" }],
@@ -48,7 +73,7 @@ const examples: [string, number, Answers, Answers?][] = [
 ];
 
 it("uses distinct assigned problems and a unique step title within each lesson", () => {
-  expect(independentSteps).toHaveLength(5);
+  expect(independentSteps).toHaveLength(6);
   const titles = new Set<string>();
   const exercises = [];
   for (const { lesson, title, exercises: group } of independentSteps) {
@@ -76,6 +101,7 @@ it.each(examples)(
   (lesson, number, parts, requires = {}) => {
     const group = independentSteps.find((step) => step.lesson === lesson)!;
     if (lesson === "1.5") expect(group.title).toBe("Complete the square");
+    if (lesson === "7.4") expect(group.title).toBe("Find the vertical asymptote");
     const binding = group.exercises[number];
     expect(binding.parts).toEqual(Object.keys(parts));
     expect(binding.requires ?? []).toEqual(Object.keys(requires));
@@ -100,6 +126,7 @@ const seeds = {
   "1.5": seedLesson15PracticeV2,
   "2.4": seedLesson24PracticeV2,
   "5.1": seedLesson51PracticeV2,
+  "7.4": seedLesson74PracticeV2,
   "9.6": seedLesson96PracticeV2,
 };
 
@@ -214,11 +241,26 @@ it.each(Object.keys(seeds) as (keyof typeof seeds)[])(
           example: miss ? number : problems[0][1],
           correct: miss ? 0 : index,
           ...(nextExample && { nextExample }),
+          ...(index === 4 && {
+            nextCheck: { number: 1, submissionId: expect.any(String), prompt: expect.any(String) },
+          }),
         },
       ]);
     }
   },
 );
+
+it("skips both correct and incorrect vertical asymptotes after a wrong function", async () => {
+  const submit = await seededLesson("7.4");
+  await submit(1, ["independent-4-vertical-asymptote"]);
+  expect(await submit(2, ["independent-7-function"])).toMatchObject([
+    { example: 1, correct: 0, nextExample: 3 },
+  ]);
+  expect(await submit(3)).toMatchObject([{ example: 1, correct: 1, nextExample: 4 }]);
+  expect(
+    await submit(4, ["independent-14-function", "independent-14-vertical-asymptote"]),
+  ).toMatchObject([{ example: 1, correct: 1 }]);
+});
 
 it.each(["f-asymptote", "g-asymptote"])(
   "resets on a single missed %s and ignores a wrong setup",

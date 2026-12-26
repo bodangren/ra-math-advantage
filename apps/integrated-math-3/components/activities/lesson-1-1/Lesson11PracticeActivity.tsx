@@ -209,6 +209,7 @@ export function Lesson11PracticeActivity({
   const form = useRef<HTMLFormElement>(null);
   const scorePanel = useRef<HTMLParagraphElement>(null);
   const [sharing, setSharing] = useState(false);
+  const [checking, setChecking] = useState(false);
   const savingStep = useRef(false);
   const [correction, setCorrection] = useState<LessonPracticeReceipt>();
   const pending = useRef<PracticeSubmissionEnvelope | null>(null);
@@ -867,7 +868,7 @@ export function Lesson11PracticeActivity({
   }
 
   function correctAnswers() {
-    if (!receipt || savingStep.current) return;
+    if (!receipt || savingStep.current || checking) return;
     // A restored grade can have no local draft. Copy only the student's work.
     setAnswers(answers);
     setOffsets(offsets);
@@ -1819,7 +1820,7 @@ export function Lesson11PracticeActivity({
             <button
               type="button"
               className="rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground"
-              disabled={sharing}
+              disabled={sharing || checking}
               onClick={correctAnswers}
             >
               Correct my answers
@@ -1836,7 +1837,13 @@ export function Lesson11PracticeActivity({
       {mode === "practice" && receipt?.comparison && (
         <AttemptComparison comparison={receipt.comparison} />
       )}
-      {mode === "practice" && <StepProgress steps={receipt?.stepProgress} />}
+      {mode === "practice" && (
+        <StepProgress
+          steps={receipt?.stepProgress}
+          student={saved && !receipt?.readOnly}
+          onChecking={setChecking}
+        />
+      )}
       {mode === "practice" &&
         (receipt?.followUp ? (
           <details key={activityId}>

@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { Lesson11PracticeActivity } from "@/components/activities/lesson-1-1/Lesson11PracticeActivity";
+import { StepProgress } from "@/components/activities/lesson-1-1/StepProgress";
 import { LessonPracticeReview } from "@/components/activities/lesson-1-1/LessonPracticeReview";
 import { reviewChecks } from "@/lib/activities/lesson-review";
 
@@ -30,6 +31,202 @@ describe("Independent step progress", () => {
     correct: 1,
     nextExample: 8,
   };
+
+  const nextCheck = {
+    submissionId: "private-submission",
+    number: 1,
+    prompt: "Find c to complete the square in x² + 8x + c.",
+  };
+  const fresh = { ...step, nextExample: undefined, nextCheck };
+  const lastCheck = {
+    number: 1,
+    prompt: nextCheck.prompt,
+    answer: "16",
+    correct: true,
+    explain: "Half of 8 is 4. Its square is 16.",
+  };
+  const continued = {
+    ...fresh,
+    lastCheck,
+    correct: 2,
+    nextCheck: { ...nextCheck, number: 2, prompt: "Find c for x² − 12x + c." },
+  };
+
+  it("checks one trimmed answer by keyboard and waits for the server before changing the count", async () => {
+    const pending = Promise.withResolvers<Response>();
+    const request = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(Response.json({ receipt: { ...receipt, stepProgress: [fresh] } }))
+      .mockReturnValueOnce(pending.promise);
+    try {
+      const submit = vi.fn();
+      render(
+        <Lesson11PracticeActivity
+          activityId="one"
+          mode="practice"
+          fields={fields}
+          onSubmissionRestored={vi.fn()}
+          onSubmit={submit}
+        />,
+      );
+      const progress = await screen.findByRole("region", region);
+      const input = within(progress).getByRole("textbox", { name: "Answer to question 1" });
+      expect(input).toHaveAccessibleDescription(nextCheck.prompt);
+      expect(input).toHaveAttribute("maxlength", "100");
+      expect(progress).toHaveTextContent(/teacher can see your answer/i);
+      expect(progress).toHaveTextContent(/only your practice count/i);
+      expect(progress).not.toHaveTextContent(nextCheck.submissionId);
+      expect(document.querySelector("form form")).toBeNull();
+      const check = within(progress).getByRole("button", { name: "Check answer" });
+      fireEvent.change(input, { target: { value: "    " } });
+      expect(check).toBeDisabled();
+      fireEvent.change(input, { target: { value: "2".repeat(101) } });
+      expect(check).toBeDisabled();
+      fireEvent.change(input, { target: { value: " 16 " } });
+      expect(fireEvent.keyDown(input, { key: "Enter" })).toBe(false);
+      fireEvent.keyDown(input, { key: "Enter" });
+      fireEvent.click(check);
+      expect(input).toBeDisabled();
+      expect(screen.getByRole("button", { name: "Correct my answers" })).toBeDisabled();
+      expect(request).toHaveBeenCalledTimes(2);
+      expect(request).toHaveBeenLastCalledWith(
+        "/api/activities/step-practice",
+        expect.objectContaining({
+          method: "POST",
+          body: JSON.stringify({ submissionId: nextCheck.submissionId, number: 1, answer: "16" }),
+        }),
+      );
+      expect(progress).toHaveTextContent("1 of 3");
+      pending.resolve(Response.json({ step: continued }));
+      expect(await within(progress).findByText(lastCheck.explain)).toBeVisible();
+      expect(progress).toHaveTextContent("2 of 3");
+      expect(progress).toHaveTextContent("Correct.");
+      expect(progress).toHaveTextContent("Answer · 16");
+      expect(within(progress).getByLabelText("Answer to question 2")).toHaveValue("");
+      expect(screen.getByText("Score 1 of 2")).toBeVisible();
+      expect(screen.getByRole("button", { name: "Correct my answers" })).toBeEnabled();
+      expect(submit).not.toHaveBeenCalled();
+    } finally {
+      request.mockRestore();
+    }
+  });
+
+  it("shows saved answers to teachers and restored students but reserves extra questions for students", async () => {
+    const teacher = render(<StepProgress steps={[continued]} />);
+    expect(screen.getByText(lastCheck.prompt)).toBeVisible();
+    expect(screen.getByText(lastCheck.explain)).toBeVisible();
+    expect(screen.queryByText(continued.nextCheck.prompt)).toBeNull();
+    expect(screen.queryByRole("textbox")).toBeNull();
+    teacher.unmount();
+    const request = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(Response.json({ receipt: { ...receipt, stepProgress: [continued] } }))
+      .mockResolvedValueOnce(
+        Response.json({
+          step: {
+            ...continued,
+            nextCheck: undefined,
+            correct: 3,
+            lastCheck: {
+              number: 2,
+              prompt: continued.nextCheck.prompt,
+              answer: "36",
+              correct: true,
+              explain: "The square of −6 is 36.",
+            },
+          },
+        }),
+      );
+    try {
+      render(
+        <Lesson11PracticeActivity
+          activityId="reload"
+          mode="practice"
+          fields={fields}
+          onSubmissionRestored={vi.fn()}
+        />,
+      );
+      const progress = await screen.findByRole("region", region);
+      expect(progress).toHaveTextContent(lastCheck.explain);
+      fireEvent.change(within(progress).getByLabelText("Answer to question 2"), {
+        target: { value: "36" },
+      });
+      fireEvent.click(within(progress).getByRole("button", { name: "Check answer" }));
+      expect(await within(progress).findByText("Practice goal met")).toBeVisible();
+      expect(progress).toHaveTextContent("3 of 3");
+      expect(within(progress).queryByRole("textbox")).toBeNull();
+      expect(progress).not.toHaveTextContent(/ask your teacher/i);
+    } finally {
+      request.mockRestore();
+    }
+  });
+
+  it("keeps the draft on a failed save and requests a reload on a stale question", async () => {
+    const request = vi
+      .spyOn(globalThis, "fetch")
+      .mockRejectedValueOnce(new Error("Unavailable"))
+      .mockResolvedValueOnce(Response.json({}))
+      .mockResolvedValueOnce(new Response(null, { status: 409 }));
+    try {
+      render(<StepProgress student steps={[fresh]} />);
+      const input = screen.getByLabelText("Answer to question 1");
+      fireEvent.change(input, { target: { value: "8" } });
+      fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
+      for (let i = 0; i < 2; i++) {
+        const retry = await screen.findByRole("button", { name: "Retry answer" });
+        expect(input).toHaveValue("8");
+        fireEvent.click(retry);
+      }
+      expect(await screen.findByText(/reload this page/i)).toBeVisible();
+      expect(screen.getByRole("region", region)).toHaveTextContent("1 of 3");
+      expect(input).toBeDisabled();
+      fireEvent.keyDown(input, { key: "Enter" });
+      expect(request).toHaveBeenCalledTimes(3);
+    } finally {
+      request.mockRestore();
+    }
+  });
+
+  it("leaves local answers behind when the exercise or viewer changes", async () => {
+    const request = vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+      Response.json({
+        step: { ...continued, nextCheck: { ...continued.nextCheck, submissionId: "another" } },
+      }),
+    );
+    try {
+      const view = render(<StepProgress student steps={[fresh]} />);
+      const draft = screen.getByLabelText("Answer to question 1");
+      fireEvent.change(draft, { target: { value: "wrong exercise" } });
+      const other = { ...fresh, nextCheck: { ...nextCheck, submissionId: "another" } };
+      view.rerender(<StepProgress student steps={[other]} />);
+      const input = screen.getByLabelText("Answer to question 1");
+      expect(input).toHaveValue("");
+      fireEvent.change(input, { target: { value: "16" } });
+      fireEvent.keyDown(input, { key: "a" });
+      expect(request).not.toHaveBeenCalled();
+      fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
+      expect(await screen.findByText(lastCheck.explain)).toBeVisible();
+      view.rerender(<StepProgress steps={[other]} />);
+      expect(screen.queryByText(lastCheck.explain)).toBeNull();
+      expect(screen.queryByRole("textbox")).toBeNull();
+    } finally {
+      request.mockRestore();
+    }
+  });
+
+  it("asks for teacher help when question 24 ends without the goal", () => {
+    const end = {
+      ...step,
+      nextExample: undefined,
+      correct: 0,
+      lastCheck: { ...lastCheck, number: 24, answer: "8", correct: false },
+    };
+    render(<StepProgress student steps={[end]} />);
+    expect(screen.getByText("Incorrect.")).toBeVisible();
+    expect(screen.getByText(lastCheck.explain)).toBeVisible();
+    expect(screen.getByRole("region", region)).toHaveTextContent(/ask your teacher/i);
+    expect(screen.queryByRole("textbox")).toBeNull();
+  });
 
   it("restores progress separately from the grade and keeps the count after correction", async () => {
     const saved = { ...receipt, stepProgress: [step] };

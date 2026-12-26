@@ -195,6 +195,14 @@ export interface LessonPracticeReceipt {
     example: number;
     correct: number;
     nextExample?: number;
+    nextCheck?: { submissionId: string; number: number; prompt: string };
+    lastCheck?: {
+      number: number;
+      prompt: string;
+      answer: string;
+      correct: boolean;
+      explain: string;
+    };
   }[];
   share?: { submissionId: string; attempt: number; steps: SharedStep[] };
   comparison?: {

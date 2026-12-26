@@ -1,0 +1,100 @@
+// @vitest-environment node
+import { expect, it } from "vitest";
+import { stepExercise } from "@/lib/activities/step-exercise";
+
+it("only generates questions 1 through 24 for a supported step", () => {
+  for (const n of [0, -1, 1.5, 25, NaN, Infinity]) expect(stepExercise("1.5", n)).toBeUndefined();
+  for (const lesson of ["1.50", "7.3", "", "toString"])
+    expect(stepExercise(lesson, 1)).toBeUndefined();
+});
+
+it.each(["1.4", "1.5", "2.4", "5.1", "7.4", "9.6"])(
+  "checks all 24 distinct %s prompts against their mathematics",
+  (lesson) => {
+    const prompts = new Set<string>();
+    const answers = new Set<string>();
+    for (let n = 1; n <= 24; n++) {
+      const { prompt, explain, accepts } = stepExercise(lesson, n)!;
+      expect(stepExercise(lesson, n)).toMatchObject({ prompt, explain });
+      prompts.add(prompt);
+      expect(prompt).toMatch(/Enter /);
+      const text = prompt.replaceAll("−", "-").replaceAll(" ", "");
+      let answer: string, wrong: string;
+      if (lesson === "1.4") {
+        const [, b, c] = /x²([+-]\d+)x=(-?\d+)/.exec(text)!;
+        answer = `x^2${b}x${Number(c) > 0 ? "" : "+"}${-Number(c)}=0`;
+        wrong = answer.slice(0, -2);
+        expect(accepts(`${-Number(c)} ${b}x + x² = 0`)).toBe(true);
+        expect(accepts(`x²${b}x=${c}`)).toBe(false);
+      } else if (lesson === "1.5") {
+        const [, b] = /x²([+-]\d+)x/.exec(text)!;
+        answer = String((Number(b) / 2) ** 2);
+        wrong = String(Number(b) / 2);
+        expect(accepts(`${Number(b) ** 2} / 4`)).toBe(true);
+      } else if (lesson === "9.6") {
+        const [, a] = /y=(-?\d+)(?:sin|cos)/.exec(text)!;
+        answer = String(Math.abs(Number(a)));
+        wrong = "-" + answer;
+      } else if (lesson === "5.1") {
+        const [, k] = /\^x([+-]\d+)/.exec(text)!;
+        answer = "y=" + Number(k);
+        wrong = "x=" + Number(k);
+      } else {
+        const [, a, b] = /\/\((\d+)x([+-]\d+)\)/.exec(text)!;
+        const value = -Number(b) / Number(a);
+        answer = (lesson === "7.4" ? "x=" : "") + value;
+        wrong = "y=" + value;
+        expect(accepts((lesson === "7.4" ? "x = " : "x ≠ ") + -Number(b) + "/" + a)).toBe(true);
+      }
+      answers.add(answer);
+      expect(accepts(answer.replaceAll("-", "−")), prompt).toBe(true);
+      expect(explain.replaceAll("−", "-").replaceAll(" ", "").replaceAll("²", "^2")).toContain(
+        answer,
+      );
+      for (const bad of [
+        wrong,
+        "",
+        " ",
+        "0",
+        "999",
+        answer + "=0",
+        answer + " dollars",
+        answer + "/0",
+        "1".repeat(513),
+      ])
+        expect(accepts(bad), prompt + " " + bad).toBe(false);
+    }
+    expect(prompts.size).toBe(24);
+    expect(answers.size).toBeGreaterThanOrEqual(12);
+  },
+);
+
+it("requires the correct value and format for the requested operation", () => {
+  const square = stepExercise("1.5", 1)!;
+  expect(square.accepts("169/4")).toBe(true);
+  for (const bad of ["16 9/4", "169/4x", "x=42.25", "42.2501", "169/4/1", "42.25..."])
+    expect(square.accepts(bad)).toBe(false);
+  const equation = stepExercise("1.4", 1)!;
+  expect(equation.accepts("x²+5x+9=0")).toBe(true);
+  for (const bad of [
+    "x²+5x-9=0",
+    "x²+5x+9=1",
+    "x²+5x+9",
+    "0=x²+5x+9",
+    "t²+5t+9=0",
+    "x²+5x+9+x-x=0",
+    "x²+5x+9z^0=0",
+  ])
+    expect(equation.accepts(bad)).toBe(false);
+});
+
+it("uses both directions of vertical shift for growth and decay", () => {
+  const forms = new Set<string>();
+  for (let n = 1; n <= 24; n++) {
+    const { prompt, explain } = stepExercise("5.1", n)!;
+    const growing = prompt.includes("2^x");
+    forms.add(String(growing) + prompt.match(/\^x ([+−])/)![1]);
+    expect(explain).toContain(growing ? "−∞" : "+∞");
+  }
+  expect(forms.size).toBe(4);
+});

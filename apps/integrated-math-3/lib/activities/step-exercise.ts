@@ -1,0 +1,90 @@
+import { matchesExpandedPolynomial } from "./expanded-polynomial-answer";
+
+type StepExercise = {
+  prompt: string;
+  explain: string;
+  accepts: (answer: string) => boolean;
+};
+
+function signed(n: number) {
+  return n < 0 ? "− " + -n : "+ " + n;
+}
+
+export function stepExercise(lesson: string, number: number): StepExercise | undefined {
+  if (!Number.isInteger(number) || number < 1 || number > 24) return;
+  const sign = number % 2 ? 1 : -1;
+  const index = ((number - 1) * 7) % 24;
+  let prompt: string, explain: string, key: number;
+  switch (lesson) {
+    case "1.4": {
+      const left = `x² ${signed(sign * (index + 5))}x`;
+      const right = (number % 4 < 2 ? -1 : 1) * (number + 8);
+      const result = `${left} ${signed(-right)} = 0`;
+      return {
+        prompt: `Write ${left} = ${right} in zero form. Keep the coefficient of x² equal to 1. Enter the expanded equation with zero on the right.`,
+        explain: `${right < 0 ? "Add" : "Subtract"} ${Math.abs(right)} ${right < 0 ? "to" : "from"} both sides. The equation is ${result}.`,
+        accepts: (answer) =>
+          answer.length <= 240 &&
+          !/[^x²\d\s^+−–*/.=·×⋅-]/.test(answer) &&
+          matchesExpandedPolynomial(answer, result),
+      };
+    }
+    case "1.5": {
+      const b = sign * (number + 12);
+      key = (b / 2) ** 2;
+      prompt = `Complete the square for x² ${signed(b)}x. Enter the constant to add as a number or a fraction.`;
+      explain = `Divide ${b} by 2. Square the result. (${b / 2})² = ${key}.`;
+      break;
+    }
+    case "2.4":
+    case "7.4": {
+      const vertical = lesson === "7.4";
+      const b = sign * (index + (vertical ? 9 : 15));
+      const denominator = `2x ${signed(b)}`;
+      const numerator = vertical ? "x² + 5" : "x² + 7";
+      const fraction = `(${numerator})/(${denominator})`;
+      key = -b / 2;
+      prompt = vertical
+        ? `Find the vertical asymptote of f(x) = ${fraction}. Enter an equation in the form x = number.`
+        : `Which value of x does the divisor in ${fraction} exclude? Enter a number or a fraction.`;
+      explain =
+        `Solve ${denominator} = 0. This gives x = ${key}. ` +
+        (vertical
+          ? `${numerator} is positive for every real x. No factor cancels. The vertical asymptote is x = ${key}.`
+          : "Division by zero is undefined. Exclude this value.");
+      break;
+    }
+    case "5.1": {
+      key = sign * (index + 1);
+      const growing = number % 4 < 2;
+      const term = `${number % 3 ? "3" : "−2"} · ${growing ? "2" : "(1/3)"}^x`;
+      prompt = `Find the horizontal asymptote of f(x) = ${term} ${signed(key)}. Enter an equation in the form y = number.`;
+      explain = `As x approaches ${growing ? "−∞" : "+∞"}, ${term} approaches zero. The horizontal asymptote is y = ${key}.`;
+      break;
+    }
+    case "9.6": {
+      key = index + 3;
+      const a = sign * key;
+      prompt = `Find the amplitude of y = ${a} ${number % 3 ? "sin" : "cos"}(2x) ${signed(number + 3)}. Enter a number.`;
+      explain = `Take the absolute value of the coefficient. The amplitude is |${a}| = ${key}.`;
+      break;
+    }
+    default:
+      return;
+  }
+  return {
+    prompt,
+    explain,
+    accepts(answer) {
+      if (answer.length > 240) return false;
+      let value = answer.trim();
+      if (lesson === "2.4") value = value.replace(/^x\s*(?:!=|≠|=)\s*/i, "");
+      if (lesson === "7.4" || lesson === "5.1") {
+        const axis = lesson === "7.4" ? /^x\s*=/i : /^y\s*=/i;
+        if (!axis.test(value)) return false;
+        value = value.replace(axis, "");
+      }
+      return /^[\d+−–./\s-]+$/.test(value) && matchesExpandedPolynomial(value, String(key));
+    },
+  };
+}

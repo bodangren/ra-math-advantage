@@ -894,6 +894,8 @@ export default defineSchema({
     activityId: v.id("activities"),
     submissionData: submissionDataValidator,
     sharedSteps: v.optional(v.array(sharedStepValidator)),
+    // New, individually graded questions after a missed step. Preserve the original score.
+    stepChecks: v.optional(v.array(submissionDataValidator)),
     sharedStepAt: v.optional(v.number()),
     masteryContractVersion: v.optional(v.literal("learning-evidence.v1")),
     // Server-owned attempt identity. Existing rows remain valid during rollout.

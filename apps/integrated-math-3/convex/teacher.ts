@@ -1423,7 +1423,7 @@ export async function getSubmissionDetailHandler(
       ...(activity?.componentKey === LESSON11_COMPONENT &&
       activity.stableActivityId &&
       row.submissionData.mode === "independent_practice"
-        ? await independentProgress(ctx, args.studentId, activity.stableActivityId)
+        ? await independentProgress(ctx, args.studentId, activity.stableActivityId, "teacher")
         : {}),
       ...(entry.sharedChecks && { sharedChecks: entry.sharedChecks }),
       activityId,
