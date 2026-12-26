@@ -127,8 +127,16 @@ function capstoneGrade(cells: GradebookCell[]) {
   const model = approved(13, 24);
   const plan = model?.score != null ? (model.score * 25) / 24 : null;
   const presentation = approved(13, 15, "capstone-presentation-record")?.score ?? null;
+  // A retake can receive a grade before the teacher reviews the earlier attempt.
+  const pendingEarlier = cells.some((cell) =>
+    cell.assessments?.some((mark) => mark.hasPendingWorkbook),
+  );
   const final =
-    formative !== null && plan !== null && presentation !== null && model?.defenseStatus === "met"
+    !pendingEarlier &&
+    formative !== null &&
+    plan !== null &&
+    presentation !== null &&
+    model?.defenseStatus === "met"
       ? (formative * 60) / 142 + plan + presentation
       : null;
   return { formative, plan, presentation, final, missingReflection };

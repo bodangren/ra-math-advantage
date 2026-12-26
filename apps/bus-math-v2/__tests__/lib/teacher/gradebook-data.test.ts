@@ -299,6 +299,45 @@ describe("Capstone grade", () => {
     expect(result?.formative).toBe(134.5);
     expect(result?.final).toBeCloseTo((134.5 * 60) / 142 + (17 * 25) / 24 + 9, 7);
   });
+  it.each(approved)(
+    "waits for an earlier attempt of $activityId without replacing the retake",
+    (original) => {
+      const latest = approved.map((mark) =>
+        mark.id === original.id ? { ...mark, id: "retake", attemptOrdinal: 2, gradedAt: 2 } : mark,
+      );
+      const pending = {
+        ...original,
+        status: "submitted" as const,
+        approvedTemplate: undefined,
+        score: null,
+        gradedAt: null,
+        reflectionPoints: undefined,
+      };
+      expect(grade([pending, ...latest]).rows[0].capstone).toMatchObject({
+        formative: 142,
+        plan: 25,
+        presentation: 15,
+        final: null,
+      });
+      const lateDecision = {
+        ...original,
+        score: 0,
+        reflectionPoints: 0,
+        defenseStatus: original.defenseStatus ? ("revise" as const) : undefined,
+        gradedAt: 3,
+      };
+      expect(grade([...latest, lateDecision]).rows[0].capstone?.final).toBe(100);
+    },
+  );
+  it("still asks for the Week 12 journal when the retake has only a total", () => {
+    const earlier = { ...approved[11], status: "submitted" as const, approvedTemplate: undefined };
+    const retake = { ...approved[11], attemptOrdinal: 2, reflectionPoints: undefined };
+    const submissions = [...approved.slice(0, 11), earlier, retake, ...approved.slice(12)];
+    expect(grade(submissions).rows[0].capstone).toMatchObject({
+      missingReflection: true,
+      final: null,
+    });
+  });
   it("withholds the final for missing, unconfirmed or superseded work and a defense that needs revision", () => {
     for (const pending of [
       approved.slice(0, -1),

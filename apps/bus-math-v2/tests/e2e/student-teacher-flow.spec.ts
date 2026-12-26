@@ -1,3 +1,9 @@
+import { earlyCapstone } from "../../lib/curriculum/workbooks/capstone-early";
+import { lateCapstone } from "../../lib/curriculum/workbooks/capstone-late";
+import { presentationRecord } from "../../lib/curriculum/workbooks/capstone-presentation";
+import { capstone } from "../../lib/curriculum/workbooks/units78";
+import { capstoneSlug } from "../../lib/curriculum/capstone-calendar";
+import { a1ToCoordinates } from "../../lib/activities/cell-address";
 import { test, expect, type Page } from "@playwright/test";
 import { getGlossaryTermsByUnit } from "../../lib/study/glossary";
 import { normalBalanceFamily } from "../../lib/practice/engine/families/normal-balance";
@@ -1434,5 +1440,149 @@ if (process.env.BM2_E2E_RESET === "1") {
         await page.close({ runBeforeUnload: false });
       }
     });
+  });
+}
+
+// This rehearsal uses a disposable local class and synthetic scores. Keep all model calls off.
+if (process.env.BM2_E2E_CAPSTONE === "1") {
+  test("all capstone decisions reach the gradebook without granting skill credit", async ({
+    page,
+    browser,
+    baseURL,
+  }) => {
+    test.setTimeout(180_000);
+    await loginLocalTeacher(page);
+    const displayName = "Capstone rehearsal " + Date.now();
+    const created = await page.request.post("/api/users/create-student", {
+      data: { username: "cap_grade_" + Date.now(), displayName },
+    });
+    expect(created.status()).toBe(201);
+    const student = await created.json();
+    const context = await browser.newContext({ baseURL, ignoreHTTPSErrors: true });
+    const learner = await context.newPage();
+    try {
+      await login(learner, student.username, student.password);
+      const client = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
+      const gradePath = "/api/teacher/workbook-grades";
+      const grade = async (attemptId: string, score: number) => {
+        const saved = await page.request.post(gradePath, {
+          data: { attemptId, decision: "override", score },
+        });
+        expect(saved.status()).toBe(200);
+      };
+      const tasks = [...earlyCapstone, ...lateCapstone, capstone, presentationRecord];
+      const attempts: string[] = [];
+      let first = "";
+      for (let i = 0; i < tasks.length; i++) {
+        const task = tasks[i];
+        const slug = capstoneSlug(Math.min(i + 1, 13));
+        const lesson = await client.query(
+          makeFunctionReference<"query">("api:getLessonWithContent"),
+          { slug },
+        );
+        const activityId = lesson.phases[i === 13 ? 3 : 2].sections.find(
+          (s: { sectionType: string }) => s.sectionType === "activity",
+        ).content.activityId;
+        const response = await learner.request.get("/api/activities/" + activityId);
+        expect(response.status(), slug).toBe(200);
+        const { props } = await response.json();
+        expect(props.rubric).toBeUndefined();
+        const spreadsheetData = props.initialData;
+        for (const target of task.targetCells) {
+          const { row, col } = a1ToCoordinates(target.cell);
+          spreadsheetData[row][col].value = target.expectedFormula ?? target.expectedValue;
+        }
+        for (const row of spreadsheetData)
+          for (const cell of row) {
+            if (!cell.readOnly && cell.value === "")
+              cell.value = "Synthetic written evidence for the local rehearsal.";
+          }
+        if (i === 13) spreadsheetData[10][1].value = "reflection ".repeat(500).trim();
+        const submit = async (attemptNumber: number) => {
+          const result = await learner.request.post(
+            "/api/activities/spreadsheet/" + activityId + "/submit",
+            {
+              headers: { "Idempotency-Key": crypto.randomUUID() },
+              data: { attemptNumber, spreadsheetData },
+            },
+          );
+          expect(result.status(), slug).toBe(200);
+          const receipt = await result.json();
+          expect(receipt.review.status).toBe("pending");
+          return receipt.attemptId as string;
+        };
+        if (i === 0) first = await submit(0);
+        const id = await submit(i === 0 ? 1 : 0);
+        attempts.push(id);
+        if (i === 13) {
+          const retry = await page.request.post(gradePath + "/retry", { data: { attemptId: id } });
+          expect(retry.status()).toBe(409);
+          expect((await retry.json()).error).toMatch(/observations/);
+        }
+        const detail = await page.request.get("/api/teacher/submission-detail", {
+          params: { studentId: student.studentId, lessonId: lesson.lesson._id },
+        });
+        expect(detail.status()).toBe(200);
+        const evidence = (await detail.json()).phases
+          .flatMap((p: { evidence: unknown[] }) => p.evidence)
+          .find((item: { activityId: string }) => item.activityId === activityId);
+        expect(evidence.validationResult.correctCells, slug).toBe(task.targetCells.length);
+        await grade(id, i === 11 ? 0 : task.rubric.reduce((n, r) => n + r.points, 0));
+      }
+      const row = page.getByRole("row").filter({ hasText: displayName });
+      const check = async (final: string) => {
+        await page.goto("/teacher/units/9");
+        await expect(row.getByRole("cell").last()).toHaveText(final);
+      };
+      await check("Pending");
+      await expect(row).toContainText("Score the Week 12 reflection.");
+      const corrected = await page.request.post(gradePath, {
+        data: {
+          attemptId: attempts[11],
+          decision: "override",
+          expectedRevision: 1,
+          criteria: tasks[11].rubric.map((rule) => ({
+            id: rule.id,
+            points: rule.id === "reflection" ? 1 : 0,
+            missingEvidence: false,
+          })),
+        },
+      });
+      expect(corrected.status()).toBe(200);
+      await check("Pending");
+      await expect(row).toContainText("142/142");
+      await expect(row).toContainText("25/25");
+      await expect(row).toContainText("15/15");
+      const observe = async (outcome: string, expectedRevision: number) => {
+        const saved = await page.request.post(gradePath + "/defense", {
+          data: {
+            attemptId: attempts[12],
+            outcome,
+            expectedRevision,
+            feedback: "Synthetic observation.",
+          },
+        });
+        expect(saved.status()).toBe(200);
+      };
+      await observe("met", 0);
+      await check("Pending");
+      await grade(first, 0);
+      await check("100.00%");
+      await observe("revise", 1);
+      await check("Pending");
+      await observe("met", 2);
+      await check("100.00%");
+      let total = 0;
+      for (let unit = 1; unit <= 8; unit++) {
+        const result = await learner.request.get("/api/skills?unit=" + unit);
+        expect(result.status()).toBe(200);
+        const { skills } = await result.json();
+        for (const skill of skills) expect(skill).toMatchObject({ status: "unseen", history: [] });
+        total += skills.length;
+      }
+      expect(total).toBe(56);
+    } finally {
+      await context.close();
+    }
   });
 }
