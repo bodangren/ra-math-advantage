@@ -110,6 +110,22 @@ it("checks proposals separately from the saved course files and the teacher revi
       ).toBe(true);
     }
     const im1 = readProposal("im1");
+    const savedIM1 = JSON.parse(
+      readFileSync(
+        join(repo, "apps/integrated-math-1/curriculum/skill-graph/standard-edges.json"),
+        "utf8",
+      ),
+    );
+    const active = new Set(im1.nodes.map((node) => node.id));
+    const skillLinks = (edges: typeof im1.edges) =>
+      edges.filter(
+        (edge) =>
+          active.has(edge.sourceId) &&
+          edge.sourceId.startsWith("math.im1.skill.") &&
+          edge.reviewStatus !== "rejected" &&
+          edge.targetId.startsWith("math.standard.ccss."),
+      );
+    expect(skillLinks(im1.edges)).toEqual(skillLinks(savedIM1.edges));
     const queue = JSON.parse(
       readFileSync(join(root, "proposals", "im1", "standards-review-queue.json"), "utf8"),
     ) as { skillId: string; standardId: string }[];
@@ -122,12 +138,16 @@ it("checks proposals separately from the saved course files and the teacher revi
     const unlinked = im1.nodes.filter((node) =>
       node.exceptions?.some((item) => item.type === "alignment"),
     );
-    const practiceTasks = unlinked.filter((n) =>
+    const practiceTasks = im1.nodes.filter((n) =>
       /^math\.im1\.(skill|example)\.(10\.[12]|12\.[1-5]|13\.5)\./.test(n.id),
     );
     expect(practiceTasks).toHaveLength(50);
     for (const task of practiceTasks) {
-      expect(report).toContain(task.id + " — Lesson practice MP");
+      if (unlinked.includes(task)) {
+        expect(report).toContain(task.id + " — Lesson practice MP");
+      } else {
+        expect(skillLinks(im1.edges).some((edge) => edge.sourceId === task.id)).toBe(true);
+      }
     }
     for (const node of unlinked) {
       expect(im1.edges.some((e) => e.sourceId === node.id)).toBe(false);

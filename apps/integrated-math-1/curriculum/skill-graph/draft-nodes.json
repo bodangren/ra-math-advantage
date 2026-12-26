@@ -9185,6 +9185,12 @@
         "apps/integrated-math-1/curriculum/module-10-class-period-plan.md"
       ],
       "reviewStatus": "draft",
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Students compare synthetic and analytic geometry. The task does not assess the geometric definitions in G-CO.A.1."
+        }
+      ],
       "metadata": {
         "course": "im1",
         "module": "10",
@@ -9201,6 +9207,12 @@
         "apps/integrated-math-1/curriculum/module-10-class-period-plan.md"
       ],
       "reviewStatus": "draft",
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Students distinguish axioms from conclusions. The task does not assess the geometric definitions in G-CO.A.1."
+        }
+      ],
       "metadata": {
         "course": "im1",
         "module": "10",
@@ -9599,6 +9611,12 @@
         "apps/integrated-math-1/curriculum/module-11-class-period-plan.md"
       ],
       "reviewStatus": "draft",
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Students distinguish accuracy from precision. The task does not assess density in G-MG.A.2 or geometric design in G-MG.A.3."
+        }
+      ],
       "metadata": {
         "course": "im1",
         "module": "11",
@@ -9615,6 +9633,12 @@
         "apps/integrated-math-1/curriculum/module-11-class-period-plan.md"
       ],
       "reviewStatus": "draft",
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Students count significant digits in a measurement. The task does not assess density in G-MG.A.2 or geometric design in G-MG.A.3."
+        }
+      ],
       "metadata": {
         "course": "im1",
         "module": "11",
@@ -9631,6 +9655,12 @@
         "apps/integrated-math-1/curriculum/module-12-class-period-plan.md"
       ],
       "reviewStatus": "draft",
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Students decide whether a conjecture is true. The task does not assess the geometric definitions in G-CO.A.1."
+        }
+      ],
       "metadata": {
         "course": "im1",
         "module": "12",
@@ -9679,6 +9709,12 @@
         "apps/integrated-math-1/curriculum/module-12-class-period-plan.md"
       ],
       "reviewStatus": "draft",
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Students determine truth values for conjunctions and disjunctions. The task does not assess rotational or reflection symmetry in G-CO.A.3."
+        }
+      ],
       "metadata": {
         "course": "im1",
         "module": "12",
@@ -9695,6 +9731,12 @@
         "apps/integrated-math-1/curriculum/module-12-class-period-plan.md"
       ],
       "reviewStatus": "draft",
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Students identify the parts of a conditional statement and write its converse, inverse, and contrapositive. The task does not assess rotational or reflection symmetry in G-CO.A.3."
+        }
+      ],
       "metadata": {
         "course": "im1",
         "module": "12",
@@ -9711,6 +9753,12 @@
         "apps/integrated-math-1/curriculum/module-12-class-period-plan.md"
       ],
       "reviewStatus": "draft",
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Students use the laws of detachment and syllogism to draw conclusions. The task does not assess transformations as functions in G-CO.A.2."
+        }
+      ],
       "metadata": {
         "course": "im1",
         "module": "12",
@@ -9727,6 +9775,12 @@
         "apps/integrated-math-1/curriculum/module-12-class-period-plan.md"
       ],
       "reviewStatus": "draft",
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Students distinguish inductive reasoning from deductive reasoning. The task does not assess transformations as functions in G-CO.A.2."
+        }
+      ],
       "metadata": {
         "course": "im1",
         "module": "12",
@@ -10033,6 +10087,12 @@
         "apps/integrated-math-1/curriculum/module-13-class-period-plan.md"
       ],
       "reviewStatus": "draft",
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Students check whether the interior angle of a regular polygon divides 360 degrees evenly. The task does not assess similarity in 8.G.A.4 or rigid motions and congruence in G-CO.B.6."
+        }
+      ],
       "metadata": {
         "course": "im1",
         "module": "13",
@@ -10049,6 +10109,12 @@
         "apps/integrated-math-1/curriculum/module-13-class-period-plan.md"
       ],
       "reviewStatus": "draft",
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Students describe how tiles repeat in a tessellation. The task does not assess similarity between two figures in 8.G.A.4 or require a prediction or a congruence decision under rigid motions in G-CO.B.6."
+        }
+      ],
       "metadata": {
         "course": "im1",
         "module": "13",

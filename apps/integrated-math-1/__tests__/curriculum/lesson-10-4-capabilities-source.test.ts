@@ -98,7 +98,8 @@ describe("Lesson 10-4 capability graph", () => {
       expect(targets("math.im1.example.10.4." + number)).toEqual(["math.standard.ccss.7-ns-a-1c"]);
     }
     expect(blueprints.find((row: any) => row.nodeId === useDistance).alignmentNodeIds).toEqual([]);
-    expect(blueprints.find((row: any) => row.nodeId === applyDistance).alignmentNodeIds).toEqual(["math.standard.ccss.g-mg-a-1"]);
+    expect(targets(applyDistance)).toEqual(["math.standard.ccss.g-mg-a-1", ...distance]);
+    expect(blueprints.find((row: any) => row.nodeId === applyDistance).alignmentNodeIds).toEqual(targets(applyDistance));
   });
 
   it("keeps affected projections and counts consistent", () => {

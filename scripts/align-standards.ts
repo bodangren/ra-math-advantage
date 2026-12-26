@@ -411,7 +411,10 @@ function generateAlignment(
     "math.im1.skill.1.1.translate-verbal-descriptions-into-correct-numerical-express";
   let translationReason: string | undefined;
   if (fs.existsSync(savedPath)) {
-    const saved = JSON.parse(fs.readFileSync(savedPath, "utf8")) as { edges: KnowledgeSpaceEdge[] };
+    const saved = JSON.parse(fs.readFileSync(savedPath, "utf8")) as {
+      nodes: KnowledgeSpaceNode[];
+      edges: KnowledgeSpaceEdge[];
+    };
     const rejected = saved.edges.filter(
       (e) => e.type === "aligned_to_standard" && e.reviewStatus === "rejected",
     );
@@ -422,6 +425,26 @@ function generateAlignment(
           ?.rationale?.trim(),
       );
       if (reasons.every(Boolean)) translationReason = reasons.join(" ");
+
+      // A task-specific link takes precedence over a suggestion for the whole lesson.
+      const skills = new Set(skillNodes.map((node) => node.id));
+      const scoped = saved.edges.filter(
+        (edge) =>
+          edge.type === "aligned_to_standard" &&
+          edge.reviewStatus === "draft" &&
+          skills.has(edge.sourceId) &&
+          (edge.metadata?.semanticStatus === "direct_scope" ||
+            edge.metadata?.semanticStatus === "component_of_standard"),
+      );
+      const sources = new Set(scoped.map((edge) => edge.sourceId));
+      result.edges = result.edges.filter((edge) => !sources.has(edge.sourceId)).concat(scoped);
+      result.exceptions = result.exceptions.filter((item) => !sources.has(item.skillId));
+      result.reviewQueue = result.reviewQueue.filter((item) => !sources.has(item.skillId));
+      const targets = new Set(scoped.map((edge) => edge.targetId));
+      for (const standard of result.standardNodes) targets.delete(standard.id);
+      result.standardNodes.push(
+        ...saved.nodes.filter((node) => node.kind === "standard" && targets.has(node.id)),
+      );
     }
     const allowed = (source: string, target: string) =>
       !rejected.some((e) => e.sourceId === source && e.targetId === target);

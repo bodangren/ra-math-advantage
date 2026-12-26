@@ -9185,6 +9185,12 @@
         "apps/integrated-math-1/curriculum/module-10-class-period-plan.md"
       ],
       "reviewStatus": "approved",
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Students compare synthetic and analytic geometry. The task does not assess the geometric definitions in G-CO.A.1."
+        }
+      ],
       "metadata": {
         "course": "im1",
         "module": "10",
@@ -9201,6 +9207,12 @@
         "apps/integrated-math-1/curriculum/module-10-class-period-plan.md"
       ],
       "reviewStatus": "approved",
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Students distinguish axioms from conclusions. The task does not assess the geometric definitions in G-CO.A.1."
+        }
+      ],
       "metadata": {
         "course": "im1",
         "module": "10",
@@ -9599,6 +9611,12 @@
         "apps/integrated-math-1/curriculum/module-11-class-period-plan.md"
       ],
       "reviewStatus": "approved",
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Students distinguish accuracy from precision. The task does not assess density in G-MG.A.2 or geometric design in G-MG.A.3."
+        }
+      ],
       "metadata": {
         "course": "im1",
         "module": "11",
@@ -9615,6 +9633,12 @@
         "apps/integrated-math-1/curriculum/module-11-class-period-plan.md"
       ],
       "reviewStatus": "approved",
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Students count significant digits in a measurement. The task does not assess density in G-MG.A.2 or geometric design in G-MG.A.3."
+        }
+      ],
       "metadata": {
         "course": "im1",
         "module": "11",
@@ -9631,6 +9655,12 @@
         "apps/integrated-math-1/curriculum/module-12-class-period-plan.md"
       ],
       "reviewStatus": "approved",
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Students decide whether a conjecture is true. The task does not assess the geometric definitions in G-CO.A.1."
+        }
+      ],
       "metadata": {
         "course": "im1",
         "module": "12",
@@ -9679,6 +9709,12 @@
         "apps/integrated-math-1/curriculum/module-12-class-period-plan.md"
       ],
       "reviewStatus": "approved",
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Students determine truth values for conjunctions and disjunctions. The task does not assess rotational or reflection symmetry in G-CO.A.3."
+        }
+      ],
       "metadata": {
         "course": "im1",
         "module": "12",
@@ -9695,6 +9731,12 @@
         "apps/integrated-math-1/curriculum/module-12-class-period-plan.md"
       ],
       "reviewStatus": "approved",
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Students identify the parts of a conditional statement and write its converse, inverse, and contrapositive. The task does not assess rotational or reflection symmetry in G-CO.A.3."
+        }
+      ],
       "metadata": {
         "course": "im1",
         "module": "12",
@@ -9711,6 +9753,12 @@
         "apps/integrated-math-1/curriculum/module-12-class-period-plan.md"
       ],
       "reviewStatus": "approved",
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Students use the laws of detachment and syllogism to draw conclusions. The task does not assess transformations as functions in G-CO.A.2."
+        }
+      ],
       "metadata": {
         "course": "im1",
         "module": "12",
@@ -9727,6 +9775,12 @@
         "apps/integrated-math-1/curriculum/module-12-class-period-plan.md"
       ],
       "reviewStatus": "approved",
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Students distinguish inductive reasoning from deductive reasoning. The task does not assess transformations as functions in G-CO.A.2."
+        }
+      ],
       "metadata": {
         "course": "im1",
         "module": "12",
@@ -10033,6 +10087,12 @@
         "apps/integrated-math-1/curriculum/module-13-class-period-plan.md"
       ],
       "reviewStatus": "approved",
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Students check whether the interior angle of a regular polygon divides 360 degrees evenly. The task does not assess similarity in 8.G.A.4 or rigid motions and congruence in G-CO.B.6."
+        }
+      ],
       "metadata": {
         "course": "im1",
         "module": "13",
@@ -10049,6 +10109,12 @@
         "apps/integrated-math-1/curriculum/module-13-class-period-plan.md"
       ],
       "reviewStatus": "approved",
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Students describe how tiles repeat in a tessellation. The task does not assess similarity between two figures in 8.G.A.4 or require a prediction or a congruence decision under rigid motions in G-CO.B.6."
+        }
+      ],
       "metadata": {
         "course": "im1",
         "module": "13",
@@ -20034,6 +20100,166 @@
       "metadata": {
         "framework": "ccss",
         "code": "S-ID.B.6c",
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
+      }
+    },
+    {
+      "id": "math.standard.ccss.n-q-a-2",
+      "kind": "standard",
+      "title": "N-Q.A.2",
+      "domain": "math",
+      "description": "Define appropriate quantities for the purpose of descriptive modeling.",
+      "sourceRefs": [
+        {
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "N-Q.A.2"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "N-Q.A.2",
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
+      }
+    },
+    {
+      "id": "math.standard.ccss.a-rei-a-2",
+      "kind": "standard",
+      "title": "A-REI.A.2",
+      "domain": "math",
+      "description": "Solve simple rational and radical equations in one variable, and give examples showing how extraneous solutions may arise.",
+      "sourceRefs": [
+        {
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "A-REI.A.2"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "A-REI.A.2",
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
+      }
+    },
+    {
+      "id": "math.standard.ccss.7-g-b-5",
+      "kind": "standard",
+      "title": "7.G.B.5",
+      "domain": "math",
+      "description": "Use relationships among supplementary, complementary, vertical, and adjacent angles to write and solve equations.",
+      "sourceRefs": [
+        {
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "7.G.B.5"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "7.G.B.5",
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
+      }
+    },
+    {
+      "id": "math.standard.ccss.7-g-b-4",
+      "kind": "standard",
+      "title": "7.G.B.4",
+      "domain": "math",
+      "description": "Use the formulas for circle area and circumference and give an informal derivation of the relationship.",
+      "sourceRefs": [
+        {
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "7.G.B.4"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "7.G.B.4",
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
+      }
+    },
+    {
+      "id": "math.standard.ccss.7-g-b-6",
+      "kind": "standard",
+      "title": "7.G.B.6",
+      "domain": "math",
+      "description": "Solve area, volume, and surface-area problems for objects composed of the specified polygons, cubes, and right prisms.",
+      "sourceRefs": [
+        {
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "7.G.B.6"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "7.G.B.6",
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
+      }
+    },
+    {
+      "id": "math.standard.ccss.6-g-a-4",
+      "kind": "standard",
+      "title": "6.G.A.4",
+      "domain": "math",
+      "description": "Represent solids with nets of rectangles and triangles and use the nets to find surface area.",
+      "sourceRefs": [
+        {
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "6.G.A.4"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "6.G.A.4",
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
+      }
+    },
+    {
+      "id": "math.standard.ccss.8-g-a-3",
+      "kind": "standard",
+      "title": "8.G.A.3",
+      "domain": "math",
+      "description": "Describe in coordinates the effects of dilations, translations, rotations, and reflections on plane figures.",
+      "sourceRefs": [
+        {
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "8.G.A.3"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "8.G.A.3",
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
+      }
+    },
+    {
+      "id": "math.standard.ccss.g-srt-b-5",
+      "kind": "standard",
+      "title": "G-SRT.B.5",
+      "domain": "math",
+      "description": "Use congruence and similarity criteria for triangles to solve problems and to prove relationships in geometric figures.",
+      "sourceRefs": [
+        {
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "G-SRT.B.5"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "G-SRT.B.5",
         "ccssPlus": false,
         "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }

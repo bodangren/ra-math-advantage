@@ -8,5 +8,215 @@
     "sources": [
       "Int1_0902_practice.docx, Item 6"
     ]
+  },
+  {
+    "skillId": "math.im1.skill.2.4.solve-linear-equations-that-have-the-variable-on-both-sides",
+    "standardId": "math.standard.ccss.a-rei-a-1",
+    "standardCode": "A-REI.A.1",
+    "confidence": "low",
+    "rationale": "Ask for a reason for clearing the denominators and collecting terms. Check the work in Lesson 2.4.",
+    "sources": [
+      "Int1_0204_practice.docx, Examples 1, 3, and 4"
+    ]
+  },
+  {
+    "skillId": "math.im1.skill.2.5.solve-absolute-value-equations-of-the-form",
+    "standardId": "math.standard.ccss.a-rei-a-1",
+    "standardCode": "A-REI.A.1",
+    "confidence": "low",
+    "rationale": "Ask why the cases cover all possible solutions. A list of answers cannot show the justification.",
+    "sources": [
+      "Int1_0205_practice.docx, Examples 1–3"
+    ]
+  },
+  {
+    "skillId": "math.im1.skill.2.5.graph-the-solution-set-of-an-absolute-value-equation-on-a-nu",
+    "standardId": "math.standard.ccss.a-rei-a-1",
+    "standardCode": "A-REI.A.1",
+    "confidence": "low",
+    "rationale": "Ask why the cases cover all possible solutions. A list of answers cannot show the justification.",
+    "sources": [
+      "Int1_0205_practice.docx, Examples 1, 2, and 4"
+    ]
+  },
+  {
+    "skillId": "math.im1.skill.2.5.graph-the-solution-set-of-an-absolute-value-equation-on-a-nu",
+    "standardId": "math.standard.ccss.a-ced-a-1",
+    "standardCode": "A-CED.A.1",
+    "confidence": "low",
+    "rationale": "Ask for an equation from the two marked points in Example 4. Plotting the solutions of a supplied equation checks a different step.",
+    "sources": [
+      "Int1_0205_practice.docx, Examples 1, 2, and 4"
+    ]
+  },
+  {
+    "skillId": "math.im1.skill.4.3.write-linear-equations-in-slope-intercept-form-given-the-slo",
+    "standardId": "math.standard.ccss.8-f-b-4",
+    "standardCode": "8.F.B.4",
+    "confidence": "low",
+    "rationale": "Ask the student to derive the initial value and rate from context before writing the linear rule.",
+    "sources": [
+      "Int1_0403_practice.docx, Examples 1–2"
+    ]
+  },
+  {
+    "skillId": "math.im1.skill.5.1.write-linear-equations-in-slope-intercept-form-given-a-point",
+    "standardId": "math.standard.ccss.a-rei-d-10",
+    "standardCode": "A-REI.D.10",
+    "confidence": "low",
+    "rationale": "Ask whether another point is on the line. Ask why every point on the line solves the equation.",
+    "sources": [
+      "Int1_0501_practice.docx, Examples 1 and 3"
+    ]
+  },
+  {
+    "skillId": "math.im1.skill.7.1.graph-systems-of-linear-equations-and-determine-the-number-o",
+    "standardId": "math.standard.ccss.a-rei-d-10",
+    "standardCode": "A-REI.D.10",
+    "confidence": "low",
+    "rationale": "Ask why every point on each line represents a solution of its equation. Finding the intersection checks only the shared point.",
+    "sources": [
+      "Int1_0701_practice.docx, Items 11–18 and 30–40"
+    ]
+  },
+  {
+    "skillId": "math.im1.skill.6.5.write-systems-of-inequalities-that-correspond-to-a-given-gra",
+    "standardId": "math.standard.ccss.a-ced-a-3",
+    "standardCode": "A-CED.A.3",
+    "confidence": "low",
+    "rationale": "Ask which solutions satisfy the constraints in context. Check the model in Lesson 7.5.",
+    "sources": [
+      "Int1_0705_practice.docx, Items 15–19"
+    ]
+  },
+  {
+    "skillId": "math.im1.skill.8.2.write-equations-for-transformed-exponential-functions-given",
+    "standardId": "math.standard.ccss.f-bf-a-1",
+    "standardCode": "F-BF.A.1",
+    "confidence": "low",
+    "rationale": "Check whether the student can write the function from a relationship between quantities. The graph already shows the relationship.",
+    "sources": [
+      "Int1_0802_practice.docx, Items 13–16, 37–40, and 50"
+    ]
+  },
+  {
+    "skillId": "math.im1.skill.8.4.rewrite-exponential-functions-so-rates-share-the-same-time-u",
+    "standardId": "math.standard.ccss.f-le-b-5",
+    "standardCode": "F-LE.B.5",
+    "confidence": "low",
+    "rationale": "Ask for the meaning of the initial value and the factor after the period changes.",
+    "sources": [
+      "Int1_0804_practice.docx, Items 1a, 2a, 6c, 12c, and 13"
+    ]
+  },
+  {
+    "skillId": "math.im1.skill.8.5.write-and-use-explicit-formulas-to-model-real-world-situatio",
+    "standardId": "math.standard.ccss.f-if-a-3",
+    "standardCode": "F-IF.A.3",
+    "confidence": "low",
+    "rationale": "Ask why only whole-number indices are valid for the sequence. Check the first index.",
+    "sources": [
+      "Int1_0805_practice.docx, Items 29–31, 33, and 39"
+    ]
+  },
+  {
+    "skillId": "math.im1.skill.8.6.convert-between-recursive-and-explicit-formulas-for-arithmet",
+    "standardId": "math.standard.ccss.f-if-a-3",
+    "standardCode": "F-IF.A.3",
+    "confidence": "low",
+    "rationale": "Ask why only whole-number indices are valid for the sequence. Check the first index.",
+    "sources": [
+      "Int1_0806_practice.docx, Items 22–31 and 37"
+    ]
+  },
+  {
+    "skillId": "math.im1.skill.9.4.determine-the-five-number-summary-and-construct-a-box-plot-f",
+    "standardId": "math.standard.ccss.s-id-a-2",
+    "standardCode": "S-ID.A.2",
+    "confidence": "low",
+    "rationale": "Ask the student to compare the center and spread of two sets. One box plot cannot show a comparison.",
+    "sources": [
+      "Int1_0904_practice.docx, Items 6–10 and 23–26"
+    ]
+  },
+  {
+    "skillId": "math.im1.skill.9.5.construct-and-interpret-histograms-and-box-plots-to-visualiz",
+    "standardId": "math.standard.ccss.6-sp-b-5",
+    "standardCode": "6.SP.B.5",
+    "confidence": "low",
+    "rationale": "Ask the student to describe the data in context. Include the observations, units, center, spread and unusual values.",
+    "sources": [
+      "Int1_0905_practice.docx, Items 1–6 and 9–11"
+    ]
+  },
+  {
+    "skillId": "math.im1.skill.9.5.choose-appropriate-measures-of-center-and-spread-based-on-wh",
+    "standardId": "math.standard.ccss.s-id-a-3",
+    "standardCode": "S-ID.A.3",
+    "confidence": "low",
+    "rationale": "Ask how one extreme value changes the statistics and the interpretation of the comparison.",
+    "sources": [
+      "Int1_0905_practice.docx, Items 3–6, 14–16, 20, and 27"
+    ]
+  },
+  {
+    "skillId": "math.im1.skill.11.4.identify-rigid-motions-reflection-translation-rotation-from",
+    "standardId": "math.standard.ccss.g-co-a-2",
+    "standardCode": "G-CO.A.2",
+    "confidence": "low",
+    "rationale": "Ask for the coordinate rule and its effect on distances and angles. Compare a rigid motion with a transformation that changes distances.",
+    "sources": [
+      "Int1_1104_practice.docx, Items 1–8 and 28–31"
+    ]
+  },
+  {
+    "skillId": "math.im1.skill.11.4.apply-reflections-translations-and-rotations-to-figures-on-t",
+    "standardId": "math.standard.ccss.g-co-a-2",
+    "standardCode": "G-CO.A.2",
+    "confidence": "low",
+    "rationale": "Ask for the coordinate rule and its effect on distances and angles. Compare a rigid motion with a transformation that changes distances.",
+    "sources": [
+      "Int1_1104_practice.docx, Items 9–20 and 26–27"
+    ]
+  },
+  {
+    "skillId": "math.im1.skill.13.1.graph-the-image-of-a-figure-after-a-reflection-over-a-given",
+    "standardId": "math.standard.ccss.g-co-a-2",
+    "standardCode": "G-CO.A.2",
+    "confidence": "low",
+    "rationale": "Ask for the coordinate rule and its effect on distances and angles. Compare a rigid motion with a transformation that changes distances.",
+    "sources": [
+      "Int1_1301_practice.docx, Items 1–4, 7–8, and 10–14"
+    ]
+  },
+  {
+    "skillId": "math.im1.skill.13.2.find-the-translation-vector-that-maps-a-preimage-to-its-imag",
+    "standardId": "math.standard.ccss.g-co-a-2",
+    "standardCode": "G-CO.A.2",
+    "confidence": "low",
+    "rationale": "Ask for the coordinate rule and its effect on distances and angles. Compare a rigid motion with a transformation that changes distances.",
+    "sources": [
+      "Int1_1302_practice.docx, Items 1–2, 4, 11, 14, and 17"
+    ]
+  },
+  {
+    "skillId": "math.im1.skill.13.3.graph-the-image-of-a-polygon-after-a-rotation-of-90-180-or-2",
+    "standardId": "math.standard.ccss.g-co-a-2",
+    "standardCode": "G-CO.A.2",
+    "confidence": "low",
+    "rationale": "Ask for the coordinate rule and its effect on distances and angles. Compare a rigid motion with a transformation that changes distances.",
+    "sources": [
+      "Int1_1303_practice.docx, Items 1–5, 7, and 9"
+    ]
+  },
+  {
+    "skillId": "math.im1.skill.13.4.identify-a-single-transformation-that-is-equivalent-to-a-com",
+    "standardId": "math.standard.ccss.g-co-a-2",
+    "standardCode": "G-CO.A.2",
+    "confidence": "low",
+    "rationale": "Ask for the coordinate rule and its effect on distances and angles. Compare a rigid motion with a transformation that changes distances.",
+    "sources": [
+      "Int1_1304_practice.docx, Items 9–12, 24–25, and 30"
+    ]
   }
 ]

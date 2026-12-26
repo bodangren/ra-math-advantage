@@ -47,9 +47,7 @@
         "math.im1.example.1.6.033",
         "math.im1.example.1.6.034",
         "math.im1.skill.1.2.translate-between-algebraic-expressions-and-verbal-expressio",
-        "math.im1.skill.1.3.identify-and-apply-the-reflexive-symmetric-and-transitive-pr",
         "math.im1.skill.1.5.write-absolute-value-expressions-that-model-real-world-dista",
-        "math.im1.skill.1.6.use-ratios-and-percentages-as-metrics-to-model-real-world-si",
         "math.im1.skill.1.2.evaluate-algebraic-expressions-by-substituting-given-values",
         "math.im1.skill.1.5.evaluate-absolute-value-expressions-by-substituting-given-va",
         "math.im1.example.1.1.007"
@@ -95,11 +93,11 @@
         "math.im1.example.1.4.023",
         "math.im1.example.1.4.024",
         "math.im1.example.1.4.025",
-        "math.im1.skill.1.3.identify-and-apply-the-reflexive-symmetric-and-transitive-pr",
         "math.im1.skill.1.4.apply-the-distributive-property-to-rewrite-and-evaluate-nume",
         "math.im1.skill.1.3.use-the-commutative-associative-identity-and-inverse-propert",
         "math.im1.skill.1.4.use-the-distributive-property-to-simplify-algebraic-expressi",
-        "math.im1.skill.6.2.apply-the-distributive-property-in-linear-inequalities"
+        "math.im1.skill.6.2.apply-the-distributive-property-in-linear-inequalities",
+        "math.im1.skill.6.2.solve-multi-step-linear-inequalities-using-the-distributive"
       ],
       "workedExampleCount": 12,
       "guidedPracticeCount": 0,
@@ -115,7 +113,6 @@
         "math.im1.example.1.4.023",
         "math.im1.example.1.4.024",
         "math.im1.example.1.4.025",
-        "math.im1.skill.1.4.apply-the-distributive-property-to-rewrite-and-evaluate-nume",
         "math.im1.skill.1.4.use-the-distributive-property-to-simplify-algebraic-expressi",
         "math.im1.skill.6.2.solve-multi-step-linear-inequalities-by-simplifying-and-collecting-terms"
       ],
@@ -161,15 +158,7 @@
         "math.im1.example.8.3.008",
         "math.im1.example.8.3.009",
         "math.im1.example.8.3.010",
-        "math.im1.skill.1.6.use-ratios-and-percentages-as-metrics-to-model-real-world-si",
         "math.im1.skill.2.1.translate-verbal-sentences-and-real-world-situations-into-al",
-        "math.im1.skill.2.5.graph-the-solution-set-of-an-absolute-value-equation-on-a-nu",
-        "math.im1.skill.2.5.solve-absolute-value-equations-of-the-form",
-        "math.im1.skill.2.6.solve-proportions-algebraically-including-those-with-variabl",
-        "math.im1.skill.5.1.write-linear-equations-in-slope-intercept-form-given-a-point",
-        "math.im1.skill.5.2.write-linear-equations-in-point-slope-form-given-a-point-and",
-        "math.im1.skill.8.3.apply-the-compound-interest-formula-to-investment-and-deprec",
-        "math.im1.skill.8.3.write-an-exponential-function-given-two-points-on-its-graph",
         "math.im1.example.10.3.010",
         "math.im1.example.10.3.011",
         "math.im1.skill.10.3.apply-the-segment-addition-postulate-to-find-missing-segment",
@@ -196,7 +185,8 @@
         "math.im1.example.10.3.028",
         "math.im1.skill.10.3.use-congruent-subsegments-equal-spacing-or-a-midpoint-to-determine-segment-measures",
         "math.im1.skill.10.3.write-a-segment-addition-equation-or-statement-from-betweenness",
-        "math.im1.skill.10.3.solve-a-segment-addition-equation-with-quadratic-expressions-and-reject-a-negative-length-root"
+        "math.im1.skill.10.3.solve-a-segment-addition-equation-with-quadratic-expressions-and-reject-a-negative-length-root",
+        "math.im1.skill.11.1.apply-the-angle-addition-postulate-and-the-definition-of-an"
       ],
       "workedExampleCount": 39,
       "guidedPracticeCount": 0,
@@ -218,14 +208,9 @@
         "math.im1.example.12.1.002",
         "math.im1.example.12.1.003",
         "math.im1.example.12.1.004",
-        "math.im1.skill.10.1.differentiate-between-synthetic-geometry-and-analytic-geomet",
-        "math.im1.skill.10.1.understand-the-structure-of-an-axiomatic-system-and-distingu",
         "math.im1.skill.11.1.apply-the-angle-addition-postulate-and-the-definition-of-an",
         "math.im1.skill.11.1.identify-and-name-the-parts-of-an-angle-including-the-vertex",
-        "math.im1.skill.11.2.solve-problems-involving-complementary-supplementary-and-ver",
         "math.im1.skill.11.2.use-the-fact-that-perpendicular-lines-form-right-angles-to-w",
-        "math.im1.skill.12.1.determine-whether-a-given-conjecture-is-true-or-false",
-        "math.im1.skill.12.1.recognize-patterns-in-numerical-geometric-and-real-world-seq",
         "math.im1.example.10.2.003",
         "math.im1.example.10.2.004",
         "math.im1.example.10.2.005",
@@ -235,7 +220,10 @@
         "math.im1.skill.10.2.identify-and-name-points-lines-and-planes-from-geometric-fig",
         "math.im1.skill.12.4.apply-geometric-postulates-about-points-lines-and-planes-to",
         "math.im1.example.10.3.028",
-        "math.im1.skill.10.3.use-congruent-subsegments-equal-spacing-or-a-midpoint-to-determine-segment-measures"
+        "math.im1.skill.10.3.use-congruent-subsegments-equal-spacing-or-a-midpoint-to-determine-segment-measures",
+        "math.im1.skill.12.4.write-two-column-proofs-using-given-information-definitions",
+        "math.im1.skill.12.5.complete-two-column-proofs-by-supplying-missing-statements-a",
+        "math.im1.skill.12.6.write-two-column-proofs-to-justify-angle-relationships-inclu"
       ],
       "workedExampleCount": 18,
       "guidedPracticeCount": 0,
@@ -270,18 +258,10 @@
         "math.im1.example.13.4.016",
         "math.im1.example.13.4.017",
         "math.im1.example.13.4.018",
-        "math.im1.skill.11.4.apply-reflections-translations-and-rotations-to-figures-on-t",
-        "math.im1.skill.11.4.identify-rigid-motions-reflection-translation-rotation-from",
-        "math.im1.skill.12.3.apply-the-law-of-detachment-and-the-law-of-syllogism-to-draw",
-        "math.im1.skill.12.3.distinguish-between-inductive-and-deductive-reasoning-in-giv",
         "math.im1.skill.13.1.determine-the-coordinates-of-the-image-of-a-point-after-a-re",
-        "math.im1.skill.13.1.graph-the-image-of-a-figure-after-a-reflection-over-a-given",
         "math.im1.skill.13.2.determine-whether-a-given-transformation-between-two-figures",
-        "math.im1.skill.13.2.find-the-translation-vector-that-maps-a-preimage-to-its-imag",
         "math.im1.skill.13.3.analyze-properties-preserved-under-rotations-and-identify-co",
-        "math.im1.skill.13.3.graph-the-image-of-a-polygon-after-a-rotation-of-90-180-or-2",
-        "math.im1.skill.13.4.graph-the-image-of-a-figure-after-a-glide-reflection-or-othe",
-        "math.im1.skill.13.4.identify-a-single-transformation-that-is-equivalent-to-a-com"
+        "math.im1.skill.13.4.graph-the-image-of-a-figure-after-a-glide-reflection-or-othe"
       ],
       "workedExampleCount": 25,
       "guidedPracticeCount": 0,
@@ -310,13 +290,7 @@
         "math.im1.example.14.7.024",
         "math.im1.example.14.7.025",
         "math.im1.example.14.7.026",
-        "math.im1.skill.10.5.find-the-coordinate-of-a-point-located-at-a-fractional-dista",
-        "math.im1.skill.10.5.locate-a-point-that-divides-a-segment-on-a-number-line-in-a",
-        "math.im1.skill.10.7.find-the-coordinates-of-a-missing-endpoint-when-the-midpoint",
-        "math.im1.skill.10.7.use-the-midpoint-formula-to-find-the-coordinates-of-the-midp",
         "math.im1.skill.11.3.apply-coordinate-geometry-to-identify-figures-from-vertices",
-        "math.im1.skill.11.3.calculate-the-perimeter-circumference-and-area-of-two-dimens",
-        "math.im1.skill.12.10.find-the-distance-from-a-point-to-a-line-in-the-coordinate-p",
         "math.im1.skill.14.7.position-and-label-triangles-on-the-coordinate-plane-using-g",
         "math.im1.skill.14.7.write-coordinate-proofs-for-geometric-statements-about-trian"
       ],
@@ -339,7 +313,9 @@
         "math.im1.skill.11.6.use-nets-to-identify-solids-find-surface-area-and-construct",
         "math.im1.example.10.2.004",
         "math.im1.example.10.2.007",
-        "math.im1.example.10.3.011"
+        "math.im1.example.10.3.011",
+        "math.im1.skill.11.5.identify-and-classify-three-dimensional-figures-as-polyhedra",
+        "math.im1.skill.11.5.calculate-the-surface-area-and-volume-of-prisms-cylinders-py"
       ],
       "workedExampleCount": 9,
       "guidedPracticeCount": 0,
@@ -357,7 +333,9 @@
         "math.im1.example.10.6.021",
         "math.im1.skill.10.5.find-the-coordinate-of-a-point-located-at-a-fractional-dista",
         "math.im1.skill.10.5.locate-a-point-that-divides-a-segment-on-a-number-line-in-a",
-        "math.im1.skill.10.6.find-the-coordinates-of-a-point-that-divides-a-segment-in-a"
+        "math.im1.skill.10.6.find-the-coordinates-of-a-point-that-divides-a-segment-in-a",
+        "math.im1.skill.10.7.use-the-midpoint-formula-to-find-the-coordinates-of-the-midp",
+        "math.im1.skill.10.7.find-the-coordinates-of-a-missing-endpoint-when-the-midpoint"
       ],
       "workedExampleCount": 6,
       "guidedPracticeCount": 0,
@@ -374,12 +352,11 @@
         "math.im1.example.12.8.032",
         "math.im1.example.12.8.033",
         "math.im1.example.12.8.034",
-        "math.im1.skill.10.6.find-the-coordinates-of-a-point-that-divides-a-segment-in-a",
-        "math.im1.skill.12.8.calculate-the-slope-of-a-line-through-two-given-points-and-i",
         "math.im1.skill.12.8.write-equations-of-lines-in-slope-intercept-form-that-are-pa",
         "math.im1.skill.5.2.write-parallel-line-equations-through-a-point",
         "math.im1.skill.5.2.write-perpendicular-line-equations-through-a-point",
-        "math.im1.skill.5.2.classify-lines-as-parallel-perpendicular-or-neither"
+        "math.im1.skill.5.2.classify-lines-as-parallel-perpendicular-or-neither",
+        "math.im1.skill.12.10.find-the-distance-from-a-point-to-a-line-in-the-coordinate-p"
       ],
       "workedExampleCount": 7,
       "guidedPracticeCount": 0,
@@ -400,10 +377,15 @@
         "math.im1.example.14.5.016",
         "math.im1.example.14.5.017",
         "math.im1.example.14.5.018",
-        "math.im1.skill.10.7.find-the-coordinates-of-a-missing-endpoint-when-the-midpoint",
-        "math.im1.skill.10.7.use-the-midpoint-formula-to-find-the-coordinates-of-the-midp",
-        "math.im1.skill.14.5.apply-the-leg-leg-ll-hypotenuse-angle-ha-leg-angle-la-and-hy",
-        "math.im1.skill.14.5.write-two-column-proofs-and-paragraph-proofs-for-right-trian"
+        "math.im1.skill.11.2.solve-problems-involving-complementary-supplementary-and-ver",
+        "math.im1.skill.12.4.write-two-column-proofs-using-given-information-definitions",
+        "math.im1.skill.12.5.complete-two-column-proofs-by-supplying-missing-statements-a",
+        "math.im1.skill.12.6.write-two-column-proofs-to-justify-angle-relationships-inclu",
+        "math.im1.skill.12.7.classify-angle-pairs-formed-by-two-lines-cut-by-a-transversa",
+        "math.im1.skill.12.7.use-properties-of-parallel-lines-and-transversals-to-find-un",
+        "math.im1.skill.12.9.use-angle-relationships-formed-by-a-transversal-to-prove-tha",
+        "math.im1.skill.12.9.apply-parallel-line-theorems-to-solve-real-world-and-geometr",
+        "math.im1.skill.14.4.use-properties-of-parallel-lines-midpoints-and-angle-bisecto"
       ],
       "workedExampleCount": 11,
       "guidedPracticeCount": 0,
@@ -426,13 +408,12 @@
         "math.im1.example.14.2.005",
         "math.im1.example.14.2.006",
         "math.im1.example.14.2.007",
-        "math.im1.skill.11.1.apply-the-angle-addition-postulate-and-the-definition-of-an",
-        "math.im1.skill.11.1.identify-and-name-the-parts-of-an-angle-including-the-vertex",
-        "math.im1.skill.12.5.complete-two-column-proofs-by-supplying-missing-statements-a",
-        "math.im1.skill.13.5.determine-whether-a-regular-polygon-will-tessellate-the-plan",
-        "math.im1.skill.13.5.determine-whether-a-tessellation-can-be-created-from-a-given",
         "math.im1.skill.14.2.identify-all-congruent-corresponding-parts-of-polygons-and-w",
-        "math.im1.skill.14.2.write-two-column-proofs-and-paragraph-proofs-to-show-that-tw"
+        "math.im1.skill.11.4.identify-rigid-motions-reflection-translation-rotation-from",
+        "math.im1.skill.13.2.determine-whether-a-given-transformation-between-two-figures",
+        "math.im1.skill.13.2.find-the-translation-vector-that-maps-a-preimage-to-its-imag",
+        "math.im1.skill.13.3.analyze-properties-preserved-under-rotations-and-identify-co",
+        "math.im1.skill.13.4.identify-a-single-transformation-that-is-equivalent-to-a-com"
       ],
       "workedExampleCount": 13,
       "guidedPracticeCount": 0,
@@ -452,11 +433,8 @@
         "math.im1.example.14.3.008",
         "math.im1.example.14.3.009",
         "math.im1.example.14.3.010",
-        "math.im1.skill.11.2.solve-problems-involving-complementary-supplementary-and-ver",
-        "math.im1.skill.11.2.use-the-fact-that-perpendicular-lines-form-right-angles-to-w",
-        "math.im1.skill.12.6.write-two-column-proofs-to-justify-angle-relationships-inclu",
-        "math.im1.skill.14.3.identify-the-included-angle-and-apply-the-sas-congruence-pos",
-        "math.im1.skill.14.3.write-two-column-paragraph-and-flow-proofs-to-prove-triangle"
+        "math.im1.skill.14.2.identify-all-congruent-corresponding-parts-of-polygons-and-w",
+        "math.im1.skill.14.2.write-two-column-proofs-and-paragraph-proofs-to-show-that-tw"
       ],
       "workedExampleCount": 10,
       "guidedPracticeCount": 0,
@@ -473,7 +451,8 @@
         "math.im1.skill.11.3.calculate-the-perimeter-circumference-and-area-of-two-dimens",
         "math.im1.example.10.4.014",
         "math.im1.skill.10.4.use-the-distance-formula-to-find-the-distance-between-two-po",
-        "math.im1.skill.7.5.find-the-area-of-a-bounded-feasible-region"
+        "math.im1.skill.7.5.find-the-area-of-a-bounded-feasible-region",
+        "math.im1.skill.10.4.apply-the-distance-formula-to-solve-real-world-problems"
       ],
       "workedExampleCount": 4,
       "guidedPracticeCount": 0,
@@ -497,10 +476,10 @@
         "math.im1.example.13.6.025",
         "math.im1.skill.11.4.apply-reflections-translations-and-rotations-to-figures-on-t",
         "math.im1.skill.11.4.identify-rigid-motions-reflection-translation-rotation-from",
-        "math.im1.skill.12.7.classify-angle-pairs-formed-by-two-lines-cut-by-a-transversa",
-        "math.im1.skill.12.7.use-properties-of-parallel-lines-and-transversals-to-find-un",
-        "math.im1.skill.13.6.determine-whether-a-figure-has-rotational-symmetry-and-justi",
-        "math.im1.skill.13.6.identify-and-draw-lines-of-symmetry-for-two-dimensional-figu"
+        "math.im1.skill.13.1.graph-the-image-of-a-figure-after-a-reflection-over-a-given",
+        "math.im1.skill.13.3.graph-the-image-of-a-polygon-after-a-rotation-of-90-180-or-2",
+        "math.im1.skill.13.4.graph-the-image-of-a-figure-after-a-glide-reflection-or-othe",
+        "math.im1.skill.13.4.identify-a-single-transformation-that-is-equivalent-to-a-com"
       ],
       "workedExampleCount": 12,
       "guidedPracticeCount": 0,
@@ -515,8 +494,7 @@
         "math.im1.example.11.5.016",
         "math.im1.example.11.5.017",
         "math.im1.example.11.5.018",
-        "math.im1.skill.11.5.calculate-the-surface-area-and-volume-of-prisms-cylinders-py",
-        "math.im1.skill.11.5.identify-and-classify-three-dimensional-figures-as-polyhedra"
+        "math.im1.skill.11.5.calculate-the-surface-area-and-volume-of-prisms-cylinders-py"
       ],
       "workedExampleCount": 5,
       "guidedPracticeCount": 0,
@@ -530,9 +508,7 @@
         "math.im1.example.11.5.015",
         "math.im1.example.11.5.016",
         "math.im1.example.11.5.017",
-        "math.im1.example.11.5.018",
-        "math.im1.skill.11.5.calculate-the-surface-area-and-volume-of-prisms-cylinders-py",
-        "math.im1.skill.11.5.identify-and-classify-three-dimensional-figures-as-polyhedra"
+        "math.im1.example.11.5.018"
       ],
       "workedExampleCount": 5,
       "guidedPracticeCount": 0,
@@ -545,9 +521,7 @@
         "math.im1.example.11.7.024",
         "math.im1.example.11.7.025",
         "math.im1.example.11.8.026",
-        "math.im1.example.11.8.027",
-        "math.im1.skill.11.7.distinguish-between-accuracy-and-precision-in-measurement-co",
-        "math.im1.skill.11.8.count-the-number-of-significant-digits-in-a-given-measuremen"
+        "math.im1.example.11.8.027"
       ],
       "workedExampleCount": 4,
       "guidedPracticeCount": 0,
@@ -560,9 +534,7 @@
         "math.im1.example.11.7.024",
         "math.im1.example.11.7.025",
         "math.im1.example.11.8.026",
-        "math.im1.example.11.8.027",
-        "math.im1.skill.11.7.distinguish-between-accuracy-and-precision-in-measurement-co",
-        "math.im1.skill.11.8.count-the-number-of-significant-digits-in-a-given-measuremen"
+        "math.im1.example.11.8.027"
       ],
       "workedExampleCount": 4,
       "guidedPracticeCount": 0,
@@ -577,8 +549,8 @@
         "math.im1.example.12.2.009",
         "math.im1.example.12.2.010",
         "math.im1.example.12.2.011",
-        "math.im1.skill.12.2.determine-the-truth-value-of-compound-statements-formed-by-c",
-        "math.im1.skill.12.2.identify-the-hypothesis-and-conclusion-of-a-conditional-stat"
+        "math.im1.skill.13.6.identify-and-draw-lines-of-symmetry-for-two-dimensional-figu",
+        "math.im1.skill.13.6.determine-whether-a-figure-has-rotational-symmetry-and-justi"
       ],
       "workedExampleCount": 5,
       "guidedPracticeCount": 0,
@@ -600,11 +572,7 @@
         "math.im1.example.13.4.016",
         "math.im1.example.13.4.017",
         "math.im1.example.13.4.018",
-        "math.im1.skill.12.4.write-two-column-proofs-using-given-information-definitions",
-        "math.im1.skill.12.9.apply-parallel-line-theorems-to-solve-real-world-and-geometr",
-        "math.im1.skill.12.9.use-angle-relationships-formed-by-a-transversal-to-prove-tha",
-        "math.im1.skill.13.4.graph-the-image-of-a-figure-after-a-glide-reflection-or-othe",
-        "math.im1.skill.13.4.identify-a-single-transformation-that-is-equivalent-to-a-com"
+        "math.im1.skill.13.2.find-the-translation-vector-that-maps-a-preimage-to-its-imag"
       ],
       "workedExampleCount": 12,
       "guidedPracticeCount": 0,
@@ -627,12 +595,7 @@
         "math.im1.example.13.3.011",
         "math.im1.example.13.3.012",
         "math.im1.example.13.3.013",
-        "math.im1.skill.13.1.determine-the-coordinates-of-the-image-of-a-point-after-a-re",
-        "math.im1.skill.13.1.graph-the-image-of-a-figure-after-a-reflection-over-a-given",
-        "math.im1.skill.13.2.determine-whether-a-given-transformation-between-two-figures",
-        "math.im1.skill.13.2.find-the-translation-vector-that-maps-a-preimage-to-its-imag",
-        "math.im1.skill.13.3.analyze-properties-preserved-under-rotations-and-identify-co",
-        "math.im1.skill.13.3.graph-the-image-of-a-polygon-after-a-rotation-of-90-180-or-2"
+        "math.im1.skill.13.3.analyze-properties-preserved-under-rotations-and-identify-co"
       ],
       "workedExampleCount": 13,
       "guidedPracticeCount": 0,
@@ -645,9 +608,7 @@
         "math.im1.example.13.5.019",
         "math.im1.example.13.5.020",
         "math.im1.example.13.5.021",
-        "math.im1.example.13.5.022",
-        "math.im1.skill.13.5.determine-whether-a-regular-polygon-will-tessellate-the-plan",
-        "math.im1.skill.13.5.determine-whether-a-tessellation-can-be-created-from-a-given"
+        "math.im1.example.13.5.022"
       ],
       "workedExampleCount": 4,
       "guidedPracticeCount": 0,
@@ -659,9 +620,7 @@
       "nodeIds": [
         "math.im1.example.13.6.023",
         "math.im1.example.13.6.024",
-        "math.im1.example.13.6.025",
-        "math.im1.skill.13.6.determine-whether-a-figure-has-rotational-symmetry-and-justi",
-        "math.im1.skill.13.6.identify-and-draw-lines-of-symmetry-for-two-dimensional-figu"
+        "math.im1.example.13.6.025"
       ],
       "workedExampleCount": 3,
       "guidedPracticeCount": 0,
@@ -675,7 +634,11 @@
         "math.im1.example.14.1.002",
         "math.im1.example.14.1.003",
         "math.im1.skill.14.1.apply-the-triangle-angle-sum-theorem-to-find-unknown-interio",
-        "math.im1.skill.14.1.use-the-exterior-angle-theorem-to-relate-exterior-and-remote"
+        "math.im1.skill.14.1.use-the-exterior-angle-theorem-to-relate-exterior-and-remote",
+        "math.im1.skill.12.7.classify-angle-pairs-formed-by-two-lines-cut-by-a-transversa",
+        "math.im1.skill.12.7.use-properties-of-parallel-lines-and-transversals-to-find-un",
+        "math.im1.skill.12.9.use-angle-relationships-formed-by-a-transversal-to-prove-tha",
+        "math.im1.skill.12.9.apply-parallel-line-theorems-to-solve-real-world-and-geometr"
       ],
       "workedExampleCount": 3,
       "guidedPracticeCount": 0,
@@ -688,8 +651,9 @@
         "math.im1.example.14.4.011",
         "math.im1.example.14.4.012",
         "math.im1.example.14.4.013",
-        "math.im1.skill.14.4.use-properties-of-parallel-lines-midpoints-and-angle-bisecto",
-        "math.im1.skill.14.4.write-two-column-paragraph-and-flow-proofs-to-prove-triangle-2"
+        "math.im1.skill.14.4.write-two-column-paragraph-and-flow-proofs-to-prove-triangle-2",
+        "math.im1.skill.14.3.write-two-column-paragraph-and-flow-proofs-to-prove-triangle",
+        "math.im1.skill.14.3.identify-the-included-angle-and-apply-the-sas-congruence-pos"
       ],
       "workedExampleCount": 3,
       "guidedPracticeCount": 0,
@@ -704,7 +668,10 @@
         "math.im1.example.14.6.021",
         "math.im1.example.14.6.022",
         "math.im1.skill.14.6.solve-for-unknown-variables-using-properties-of-isosceles-an",
-        "math.im1.skill.14.6.write-two-column-proofs-using-the-isosceles-triangle-theorem"
+        "math.im1.skill.14.6.write-two-column-proofs-using-the-isosceles-triangle-theorem",
+        "math.im1.skill.14.1.apply-the-triangle-angle-sum-theorem-to-find-unknown-interio",
+        "math.im1.skill.14.1.use-the-exterior-angle-theorem-to-relate-exterior-and-remote",
+        "math.im1.skill.14.7.write-coordinate-proofs-for-geometric-statements-about-trian"
       ],
       "workedExampleCount": 4,
       "guidedPracticeCount": 0,
@@ -731,7 +698,6 @@
         "math.im1.example.5.2.012",
         "math.im1.example.5.2.013",
         "math.im1.skill.2.1.translate-verbal-sentences-and-real-world-situations-into-al",
-        "math.im1.skill.4.6.graph-piecewise-defined-functions-and-step-functions-greates",
         "math.im1.skill.5.2.write-linear-equations-in-point-slope-form-given-a-point-and",
         "math.im1.skill.4.3.write-slope-intercept-equations-from-slope-and-y-intercept",
         "math.im1.skill.4.6.model-real-world-situations-with-piecewise-linear-functions",
@@ -761,7 +727,9 @@
         "math.im1.skill.7.2.represent-a-two-digit-number-and-its-digit-reversal-with-lin",
         "math.im1.skill.7.2.generalize-a-complementary-angle-sum-and-difference-system",
         "math.im1.example.7.4.016",
-        "math.im1.skill.10.3.model-two-segment-constraints-as-a-linear-system"
+        "math.im1.skill.10.3.model-two-segment-constraints-as-a-linear-system",
+        "math.im1.skill.4.3.write-linear-equations-in-slope-intercept-form-given-the-slo",
+        "math.im1.skill.5.1.write-linear-equations-in-slope-intercept-form-given-a-point"
       ],
       "workedExampleCount": 18,
       "guidedPracticeCount": 0,
@@ -780,10 +748,9 @@
         "math.im1.example.2.6.023",
         "math.im1.example.2.6.024",
         "math.im1.example.2.6.026",
-        "math.im1.skill.2.2.solve-one-step-equations-involving-addition-subtraction-mult",
-        "math.im1.skill.2.6.solve-proportions-algebraically-including-those-with-variabl",
         "math.im1.skill.2.6.apply-proportions-to-percent-situations-scaling-problems-and",
-        "math.im1.example.1.1.008"
+        "math.im1.example.1.1.008",
+        "math.im1.skill.1.6.use-ratios-and-percentages-as-metrics-to-model-real-world-si"
       ],
       "workedExampleCount": 10,
       "guidedPracticeCount": 0,
@@ -799,7 +766,8 @@
         "math.im1.example.2.2.010",
         "math.im1.example.2.2.011",
         "math.im1.skill.2.2.solve-one-step-equations-involving-addition-subtraction-mult",
-        "math.im1.skill.2.4.determine-whether-an-equation-has-one-solution-no-solution-o"
+        "math.im1.skill.2.4.determine-whether-an-equation-has-one-solution-no-solution-o",
+        "math.im1.skill.2.4.solve-linear-equations-that-have-the-variable-on-both-sides"
       ],
       "workedExampleCount": 5,
       "guidedPracticeCount": 0,
@@ -819,12 +787,12 @@
         "math.im1.example.2.7.031",
         "math.im1.example.2.7.032",
         "math.im1.example.2.7.033",
-        "math.im1.skill.2.3.solve-multi-step-linear-equations-using-properties-of-equali",
         "math.im1.skill.2.7.solve-literal-equations-and-formulas-for-a-specified-variabl",
         "math.im1.skill.2.3.solve-literal-equations-for-a-specified-variable-and-solve-e",
         "math.im1.skill.4.3.rewrite-standard-form-equations-in-slope-intercept-form",
         "math.im1.skill.5.2.convert-point-slope-form-to-slope-intercept-form",
-        "math.im1.skill.5.2.convert-linear-equations-to-standard-form"
+        "math.im1.skill.5.2.convert-linear-equations-to-standard-form",
+        "math.im1.skill.5.2.write-linear-equations-in-point-slope-form-given-a-point-and"
       ],
       "workedExampleCount": 10,
       "guidedPracticeCount": 0,
@@ -920,7 +888,11 @@
         "math.im1.skill.6.4.solve-two-sided-bounds-on-absolute-value-expressions",
         "math.im1.skill.6.4.analyze-equivalence-and-structural-claims-about-absolute-value-inequalities",
         "math.im1.skill.6.4.construct-absolute-value-inequalities-from-numerical-constraints",
-        "math.im1.example.10.3.028"
+        "math.im1.example.10.3.028",
+        "math.im1.skill.2.2.solve-one-step-equations-involving-addition-subtraction-mult",
+        "math.im1.skill.2.5.solve-absolute-value-equations-of-the-form",
+        "math.im1.skill.2.5.graph-the-solution-set-of-an-absolute-value-equation-on-a-nu",
+        "math.im1.skill.2.6.solve-proportions-algebraically-including-those-with-variabl"
       ],
       "workedExampleCount": 43,
       "guidedPracticeCount": 0,
@@ -936,10 +908,9 @@
         "math.im1.example.2.4.019",
         "math.im1.example.2.5.020",
         "math.im1.example.2.5.021",
-        "math.im1.skill.2.4.solve-linear-equations-that-have-the-variable-on-both-sides",
-        "math.im1.skill.2.5.graph-the-solution-set-of-an-absolute-value-equation-on-a-nu",
-        "math.im1.skill.2.5.solve-absolute-value-equations-of-the-form",
-        "math.im1.example.2.5.023"
+        "math.im1.example.2.5.023",
+        "math.im1.skill.1.3.identify-and-apply-the-reflexive-symmetric-and-transitive-pr",
+        "math.im1.skill.2.3.solve-multi-step-linear-equations-using-properties-of-equali"
       ],
       "workedExampleCount": 7,
       "guidedPracticeCount": 0,
@@ -955,7 +926,9 @@
         "math.im1.example.3.1.004",
         "math.im1.example.3.1.005",
         "math.im1.skill.3.1.express-a-relation-as-a-table-a-graph-a-mapping-and-a-set-of",
-        "math.im1.skill.8.1.determine-the-domain-and-range-of-an-exponential-function"
+        "math.im1.skill.8.1.determine-the-domain-and-range-of-an-exponential-function",
+        "math.im1.skill.3.2.determine-whether-a-relation-represented-as-a-graph-table-ma",
+        "math.im1.skill.3.3.determine-whether-a-function-represented-by-a-graph-equation"
       ],
       "workedExampleCount": 5,
       "guidedPracticeCount": 0,
@@ -970,7 +943,6 @@
         "math.im1.example.3.1.003",
         "math.im1.example.3.1.004",
         "math.im1.example.3.1.005",
-        "math.im1.skill.3.1.express-a-relation-as-a-table-a-graph-a-mapping-and-a-set-of",
         "math.im1.skill.3.2.evaluate-functions-using-function-notation-for-numerical-and",
         "math.im1.skill.3.2.evaluate-functions-at-numerical-inputs",
         "math.im1.skill.3.2.evaluate-functions-at-algebraic-inputs",
@@ -980,7 +952,9 @@
         "math.im1.skill.5.6.interpret-inverse-function-inputs-and-outputs-in-context",
         "math.im1.skill.5.6.use-inverse-functions-to-solve-contextual-problems",
         "math.im1.skill.8.1.evaluate-and-interpret-an-exponential-model-at-a-given-input",
-        "math.im1.skill.8.5.evaluate-a-specified-term-of-a-geometric-sequence-with-an-explicit-formula"
+        "math.im1.skill.8.5.evaluate-a-specified-term-of-a-geometric-sequence-with-an-explicit-formula",
+        "math.im1.skill.8.3.apply-the-compound-interest-formula-to-investment-and-deprec",
+        "math.im1.skill.8.5.write-and-use-explicit-formulas-to-model-real-world-situatio"
       ],
       "workedExampleCount": 5,
       "guidedPracticeCount": 0,
@@ -997,8 +971,7 @@
         "math.im1.example.4.1.001",
         "math.im1.example.4.1.002",
         "math.im1.example.4.1.004",
-        "math.im1.skill.3.2.determine-whether-a-relation-represented-as-a-graph-table-ma",
-        "math.im1.skill.4.1.graph-linear-equations-by-making-a-table-of-values-and-by-fi"
+        "math.im1.skill.3.2.determine-whether-a-relation-represented-as-a-graph-table-ma"
       ],
       "workedExampleCount": 7,
       "guidedPracticeCount": 0,
@@ -1018,10 +991,7 @@
         "math.im1.example.4.2.008",
         "math.im1.example.4.2.009",
         "math.im1.example.4.2.010",
-        "math.im1.example.4.2.011",
-        "math.im1.skill.3.2.determine-whether-a-relation-represented-as-a-graph-table-ma",
-        "math.im1.skill.4.2.calculate-the-rate-of-change-from-tables-graphs-and-real-wor",
-        "math.im1.skill.4.2.interpret-slope-and-rate-of-change-in-real-world-contexts-in"
+        "math.im1.example.4.2.011"
       ],
       "workedExampleCount": 11,
       "guidedPracticeCount": 0,
@@ -1046,9 +1016,6 @@
         "math.im1.example.4.3.016",
         "math.im1.example.4.3.017",
         "math.im1.example.4.3.018",
-        "math.im1.skill.3.3.determine-whether-a-function-represented-by-a-graph-equation",
-        "math.im1.skill.4.1.graph-linear-equations-by-making-a-table-of-values-and-by-fi",
-        "math.im1.skill.4.3.write-linear-equations-in-slope-intercept-form-given-the-slo",
         "math.im1.example.4.2.012",
         "math.im1.skill.4.2.compute-the-slope-of-a-line-passing-through-two-given-points",
         "math.im1.skill.4.2.solve-for-an-unknown-coordinate-given-two-points-and-a-targe",
@@ -1057,7 +1024,10 @@
         "math.im1.skill.5.1.model-contexts-from-two-data-points",
         "math.im1.skill.5.1.write-linear-equations-from-tables",
         "math.im1.skill.5.1.interpret-slope-and-y-intercept-in-context",
-        "math.im1.skill.5.6.relate-slopes-of-nonconstant-linear-functions-and-their-inverses"
+        "math.im1.skill.5.6.relate-slopes-of-nonconstant-linear-functions-and-their-inverses",
+        "math.im1.skill.4.2.calculate-the-rate-of-change-from-tables-graphs-and-real-wor",
+        "math.im1.skill.5.1.write-linear-equations-in-slope-intercept-form-given-a-point",
+        "math.im1.skill.12.8.calculate-the-slope-of-a-line-through-two-given-points-and-i"
       ],
       "workedExampleCount": 16,
       "guidedPracticeCount": 0,
@@ -1082,9 +1052,6 @@
         "math.im1.example.4.6.031",
         "math.im1.example.4.6.032",
         "math.im1.example.4.6.033",
-        "math.im1.skill.3.3.determine-whether-a-function-represented-by-a-graph-equation",
-        "math.im1.skill.3.5.identify-line-symmetry-in-the-graph-of-a-function-and-determ",
-        "math.im1.skill.4.6.graph-piecewise-defined-functions-and-step-functions-greates",
         "math.im1.skill.4.5.graph-an-arithmetic-sequence-as-a-discrete-function"
       ],
       "workedExampleCount": 15,
@@ -1110,7 +1077,9 @@
         "math.im1.skill.5.6.relate-intercepts-of-linear-relations-and-their-inverses",
         "math.im1.skill.8.1.determine-the-initial-value-or-y-intercept-of-an-exponential-function",
         "math.im1.skill.8.1.graph-an-exponential-function-from-its-equation",
-        "math.im1.skill.8.1.determine-a-context-relevant-domain-and-range-for-an-exponential-model"
+        "math.im1.skill.8.1.determine-a-context-relevant-domain-and-range-for-an-exponential-model",
+        "math.im1.skill.3.5.identify-line-symmetry-in-the-graph-of-a-function-and-determ",
+        "math.im1.skill.3.6.sketch-graphs-of-real-world-functions-from-verbal-descriptio"
       ],
       "workedExampleCount": 8,
       "guidedPracticeCount": 0,
@@ -1127,13 +1096,14 @@
         "math.im1.example.3.4.019",
         "math.im1.example.3.4.020",
         "math.im1.example.3.4.021",
-        "math.im1.skill.3.4.estimate-and-interpret-the-x-and-y-intercepts-of-a-function",
         "math.im1.skill.4.6.identify-the-domain-and-range-of-piecewise-defined-functions",
         "math.im1.skill.4.6.identify-the-domain-and-range-of-step-functions",
         "math.im1.skill.4.7.identify-the-domain-and-range-of-absolute-value-functions",
         "math.im1.skill.5.5.identify-contextual-constraints-on-regression-models",
         "math.im1.skill.5.6.relate-domain-and-range-under-inversion",
-        "math.im1.skill.8.1.determine-a-context-relevant-domain-and-range-for-an-exponential-model"
+        "math.im1.skill.8.1.determine-a-context-relevant-domain-and-range-for-an-exponential-model",
+        "math.im1.skill.3.3.determine-whether-a-function-represented-by-a-graph-equation",
+        "math.im1.skill.4.6.graph-piecewise-defined-functions-and-step-functions-greates"
       ],
       "workedExampleCount": 7,
       "guidedPracticeCount": 0,
@@ -1157,8 +1127,6 @@
         "math.im1.example.4.7.038",
         "math.im1.example.4.7.039",
         "math.im1.example.4.7.040",
-        "math.im1.skill.3.5.identify-line-symmetry-in-the-graph-of-a-function-and-determ",
-        "math.im1.skill.4.7.describe-translations-dilations-and-reflections-of-absolute",
         "math.im1.skill.3.6.compare-two-functions-by-interpreting-their-key-features-fro"
       ],
       "workedExampleCount": 14,
@@ -1197,12 +1165,6 @@
         "math.im1.example.8.2.004",
         "math.im1.example.8.2.005",
         "math.im1.example.8.2.006",
-        "math.im1.skill.3.6.sketch-graphs-of-real-world-functions-from-verbal-descriptio",
-        "math.im1.skill.4.4.describe-translations-dilations-and-reflections-of-linear-fu",
-        "math.im1.skill.4.7.describe-translations-dilations-and-reflections-of-absolute",
-        "math.im1.skill.5.6.find-the-inverse-of-a-relation-given-its-graph-table-or-set",
-        "math.im1.skill.8.2.describe-transformations-of-exponential-functions-verbally-a",
-        "math.im1.skill.8.2.write-equations-for-transformed-exponential-functions-given",
         "math.im1.skill.3.6.compare-two-functions-by-interpreting-their-key-features-fro"
       ],
       "workedExampleCount": 28,
@@ -1224,14 +1186,14 @@
         "math.im1.example.4.3.016",
         "math.im1.example.4.3.017",
         "math.im1.example.4.3.018",
-        "math.im1.skill.3.6.sketch-graphs-of-real-world-functions-from-verbal-descriptio",
         "math.im1.skill.4.3.write-linear-equations-in-slope-intercept-form-given-the-slo",
         "math.im1.skill.4.1.rewrite-linear-equations-in-equivalent-forms-to-identify-int",
         "math.im1.skill.4.3.rewrite-standard-form-equations-in-slope-intercept-form",
         "math.im1.skill.4.3.graph-linear-functions-from-slope-intercept-or-standard-form",
         "math.im1.skill.5.2.convert-point-slope-form-to-slope-intercept-form",
         "math.im1.skill.8.4.determine-an-effective-percent-rate-for-a-specified-time-interval",
-        "math.im1.skill.8.4.compare-exponential-growth-or-decay-rates-across-different-time-units"
+        "math.im1.skill.8.4.compare-exponential-growth-or-decay-rates-across-different-time-units",
+        "math.im1.skill.8.4.rewrite-exponential-functions-so-rates-share-the-same-time-u"
       ],
       "workedExampleCount": 11,
       "guidedPracticeCount": 0,
@@ -1257,7 +1219,8 @@
         "math.im1.skill.4.2.compute-the-slope-of-a-line-passing-through-two-given-points",
         "math.im1.skill.4.2.solve-for-an-unknown-coordinate-given-two-points-and-a-targe",
         "math.im1.skill.4.2.calculate-the-rate-of-change-from-real-world-data",
-        "math.im1.skill.3.3.determine-whether-a-function-represented-by-an-equation-grap"
+        "math.im1.skill.3.3.determine-whether-a-function-represented-by-an-equation-grap",
+        "math.im1.skill.12.8.calculate-the-slope-of-a-line-through-two-given-points-and-i"
       ],
       "workedExampleCount": 8,
       "guidedPracticeCount": 0,
@@ -1285,7 +1248,6 @@
         "math.im1.example.8.2.005",
         "math.im1.example.8.2.006",
         "math.im1.skill.4.4.describe-translations-dilations-and-reflections-of-linear-fu",
-        "math.im1.skill.5.6.find-the-inverse-of-a-relation-given-its-graph-table-or-set",
         "math.im1.skill.8.2.describe-transformations-of-exponential-functions-verbally-a",
         "math.im1.skill.8.2.write-equations-for-transformed-exponential-functions-given",
         "math.im1.skill.4.4.describe-translations-of-linear-functions-relative-to-the-parent-function",
@@ -1305,7 +1267,9 @@
         "math.im1.skill.8.2.describe-vertical-dilations-of-exponential-functions-from-equations",
         "math.im1.skill.8.2.describe-horizontal-dilations-of-exponential-functions-from-equations",
         "math.im1.skill.8.2.write-a-transformed-exponential-equation-from-a-verbal-description",
-        "math.im1.skill.8.2.justify-equivalent-exponential-transformations-using-properties-of-exponents"
+        "math.im1.skill.8.2.justify-equivalent-exponential-transformations-using-properties-of-exponents",
+        "math.im1.skill.3.5.identify-line-symmetry-in-the-graph-of-a-function-and-determ",
+        "math.im1.skill.4.7.describe-translations-dilations-and-reflections-of-absolute"
       ],
       "workedExampleCount": 17,
       "guidedPracticeCount": 0,
@@ -1328,8 +1292,6 @@
         "math.im1.example.8.6.022",
         "math.im1.example.8.6.023",
         "math.im1.example.8.6.024",
-        "math.im1.skill.4.5.determine-whether-a-given-sequence-is-arithmetic-and-justify",
-        "math.im1.skill.8.5.determine-whether-a-given-sequence-is-geometric-by-checking",
         "math.im1.skill.8.5.write-and-use-explicit-formulas-to-model-real-world-situatio",
         "math.im1.skill.8.6.convert-between-recursive-and-explicit-formulas-for-arithmet",
         "math.im1.skill.8.6.find-the-first-several-terms-of-a-sequence-given-a-recursive",
@@ -1345,7 +1307,8 @@
         "math.im1.skill.8.6.convert-an-explicit-arithmetic-formula-to-a-recursive-formula",
         "math.im1.skill.8.6.convert-a-recursive-arithmetic-formula-to-an-explicit-formula",
         "math.im1.skill.8.6.convert-an-explicit-geometric-formula-to-a-recursive-formula",
-        "math.im1.skill.8.6.convert-a-recursive-geometric-formula-to-an-explicit-formula"
+        "math.im1.skill.8.6.convert-a-recursive-geometric-formula-to-an-explicit-formula",
+        "math.im1.skill.12.1.recognize-patterns-in-numerical-geometric-and-real-world-seq"
       ],
       "workedExampleCount": 13,
       "guidedPracticeCount": 0,
@@ -1365,7 +1328,8 @@
         "math.im1.skill.8.1.identify-exponential-behavior-from-data-using-common-ratios",
         "math.im1.skill.4.2.determine-whether-a-function-is-linear-by-checking-for-a-con",
         "math.im1.skill.4.5.find-the-common-difference-of-an-arithmetic-sequence",
-        "math.im1.skill.8.3.write-an-exponential-function-from-equally-spaced-table-data"
+        "math.im1.skill.8.3.write-an-exponential-function-from-equally-spaced-table-data",
+        "math.im1.skill.8.5.determine-whether-a-given-sequence-is-geometric-by-checking"
       ],
       "workedExampleCount": 6,
       "guidedPracticeCount": 0,
@@ -1388,8 +1352,6 @@
         "math.im1.example.7.1.005",
         "math.im1.example.7.1.006",
         "math.im1.example.7.1.007",
-        "math.im1.skill.5.1.write-linear-equations-in-slope-intercept-form-given-a-point",
-        "math.im1.skill.7.1.graph-systems-of-linear-equations-and-determine-the-number-o",
         "math.im1.skill.5.1.determine-whether-a-point-lies-on-a-line",
         "math.im1.skill.5.1.find-an-additional-point-on-a-line",
         "math.im1.skill.5.2.find-a-missing-coordinate-for-collinear-points"
@@ -1425,7 +1387,6 @@
         "math.im1.example.9.7.023",
         "math.im1.example.9.7.024",
         "math.im1.skill.5.3.analyze-scatter-plots-to-determine-whether-they-show-positiv",
-        "math.im1.skill.9.7.construct-and-complete-two-way-frequency-tables-from-verbal",
         "math.im1.skill.5.3.classify-scatter-plot-correlation",
         "math.im1.skill.5.3.interpret-scatter-plot-correlation-in-context",
         "math.im1.skill.5.3.construct-scatter-plots-from-paired-data",
@@ -1441,7 +1402,6 @@
       "nodeIds": [
         "math.im1.example.5.4.017",
         "math.im1.example.5.4.018",
-        "math.im1.skill.5.4.distinguish-between-correlation-and-causation-in-real-world",
         "math.im1.skill.5.3.draw-reasonable-lines-of-fit",
         "math.im1.skill.5.3.write-equations-from-student-selected-fit-points",
         "math.im1.skill.5.3.compare-lines-of-fit-and-justify-model-choice"
@@ -1474,7 +1434,6 @@
         "math.im1.example.5.5.019",
         "math.im1.example.5.5.020",
         "math.im1.example.5.5.021",
-        "math.im1.skill.5.5.use-technology-to-calculate-the-equation-of-a-best-fit-line",
         "math.im1.skill.5.3.interpret-line-of-fit-intercepts-in-context"
       ],
       "workedExampleCount": 3,
@@ -1508,7 +1467,6 @@
         "math.im1.example.6.1.005",
         "math.im1.example.6.1.006",
         "math.im1.example.6.1.007",
-        "math.im1.skill.6.1.graph-the-solution-set-of-a-one-step-inequality-on-a-number",
         "math.im1.skill.6.1.check-whether-values-satisfy-inequalities"
       ],
       "workedExampleCount": 7,
@@ -1528,8 +1486,6 @@
         "math.im1.example.6.4.019",
         "math.im1.example.6.4.020",
         "math.im1.example.6.4.021",
-        "math.im1.skill.6.3.solve-compound-inequalities-involving-and-and-or-and-express",
-        "math.im1.skill.6.4.solve-absolute-value-inequalities-and-rewrite-them-as-compou",
         "math.im1.skill.2.2.write-and-solve-one-step-equations-to-model-real-world-situa",
         "math.im1.skill.6.1.solve-contextual-inequalities",
         "math.im1.skill.6.1.interpret-inequality-solutions-in-context"
@@ -1549,8 +1505,6 @@
         "math.im1.example.7.5.016",
         "math.im1.example.7.5.019",
         "math.im1.skill.6.5.graph-linear-inequalities-in-two-variables-written-in-slope",
-        "math.im1.skill.6.5.write-systems-of-inequalities-that-correspond-to-a-given-gra",
-        "math.im1.skill.7.5.graph-systems-of-linear-inequalities-and-identify-the-overla",
         "math.im1.skill.6.1.interpret-inequality-solutions-in-context",
         "math.im1.skill.6.2.analyze-dependent-geometric-constraints-with-linear-inequalities",
         "math.im1.skill.6.5.model-a-contextual-constraint-with-one-two-variable-linear-i",
@@ -1618,7 +1572,8 @@
         "math.im1.skill.7.1.evaluate-a-graphical-claim-when-an-intersection-is-outside-the-viewing-window",
         "math.im1.skill.7.1.explain-the-limits-of-graphing-as-a-system-solving-method",
         "math.im1.skill.7.2.substitute-an-isolated-expression-to-solve-a-one-solution-li",
-        "math.im1.skill.7.2.recognize-no-solution-or-infinitely-many-solutions-during-su"
+        "math.im1.skill.7.2.recognize-no-solution-or-infinitely-many-solutions-during-su",
+        "math.im1.skill.7.2.solve-systems-of-linear-equations-using-the-substitution-met"
       ],
       "workedExampleCount": 7,
       "guidedPracticeCount": 0,
@@ -1660,7 +1615,9 @@
         "math.im1.skill.7.4.choose-between-substitution-and-elimination",
         "math.im1.skill.7.4.construct-a-system-for-a-specified-elimination-multiplier",
         "math.im1.skill.7.4.find-a-missing-solution-coordinate-and-equation-parameter",
-        "math.im1.skill.10.3.model-two-segment-constraints-as-a-linear-system"
+        "math.im1.skill.10.3.model-two-segment-constraints-as-a-linear-system",
+        "math.im1.skill.7.1.graph-systems-of-linear-equations-and-determine-the-number-o",
+        "math.im1.skill.7.4.solve-systems-of-linear-equations-using-elimination-when-mul"
       ],
       "workedExampleCount": 6,
       "guidedPracticeCount": 0,
@@ -1677,7 +1634,8 @@
         "math.im1.skill.7.4.select-equation-scale-factors-for-elimination",
         "math.im1.skill.7.4.solve-one-solution-systems-by-scaled-elimination",
         "math.im1.skill.7.4.diagnose-equation-combination-errors-in-elimination",
-        "math.im1.skill.7.4.construct-a-system-for-a-specified-elimination-multiplier"
+        "math.im1.skill.7.4.construct-a-system-for-a-specified-elimination-multiplier",
+        "math.im1.skill.7.3.solve-systems-of-linear-equations-using-elimination-by-addit"
       ],
       "workedExampleCount": 1,
       "guidedPracticeCount": 0,
@@ -1689,7 +1647,6 @@
       "nodeIds": [
         "math.im1.example.8.1.001",
         "math.im1.example.8.1.002",
-        "math.im1.skill.8.1.identify-exponential-behavior-from-data-using-common-ratios",
         "math.im1.skill.8.1.determine-the-initial-value-or-y-intercept-of-an-exponential-function",
         "math.im1.skill.8.1.determine-the-horizontal-asymptote-of-an-exponential-function",
         "math.im1.skill.8.1.graph-an-exponential-function-from-its-equation",
@@ -1708,7 +1665,6 @@
         "math.im1.example.8.3.008",
         "math.im1.example.8.3.009",
         "math.im1.example.8.3.010",
-        "math.im1.skill.8.3.apply-the-compound-interest-formula-to-investment-and-deprec",
         "math.im1.skill.8.3.write-an-exponential-function-given-two-points-on-its-graph",
         "math.im1.skill.4.3.write-slope-intercept-equations-from-slope-and-y-intercept",
         "math.im1.skill.4.5.extend-an-arithmetic-sequence",
@@ -1732,7 +1688,9 @@
         "math.im1.skill.8.3.write-a-compound-interest-model-from-financial-terms",
         "math.im1.skill.8.3.write-an-exponential-function-from-equally-spaced-table-data",
         "math.im1.skill.8.5.write-an-explicit-formula-for-a-geometric-sequence-from-displayed-terms",
-        "math.im1.skill.8.5.determine-an-initial-term-from-two-nonconsecutive-geometric-sequence-terms"
+        "math.im1.skill.8.5.determine-an-initial-term-from-two-nonconsecutive-geometric-sequence-terms",
+        "math.im1.skill.5.1.write-linear-equations-in-slope-intercept-form-given-a-point",
+        "math.im1.skill.8.5.write-and-use-explicit-formulas-to-model-real-world-situatio"
       ],
       "workedExampleCount": 6,
       "guidedPracticeCount": 0,
@@ -1743,7 +1701,6 @@
       "standardTitle": "F-LE.A.4",
       "nodeIds": [
         "math.im1.example.8.4.013",
-        "math.im1.skill.8.4.rewrite-exponential-functions-so-rates-share-the-same-time-u",
         "math.im1.skill.8.3.solve-an-exponential-model-for-time-with-technology"
       ],
       "workedExampleCount": 1,
@@ -1755,7 +1712,6 @@
       "standardTitle": "F-LE.B.5",
       "nodeIds": [
         "math.im1.example.8.4.013",
-        "math.im1.skill.8.4.rewrite-exponential-functions-so-rates-share-the-same-time-u",
         "math.im1.skill.4.2.calculate-the-rate-of-change-from-real-world-data",
         "math.im1.skill.4.1.interpret-intercepts-in-the-context-of-real-world-situations",
         "math.im1.skill.4.3.model-contexts-with-slope-intercept-equations-and-interpret-parameters",
@@ -1766,7 +1722,8 @@
         "math.im1.skill.8.3.write-a-compound-interest-model-from-financial-terms",
         "math.im1.skill.8.3.determine-the-percent-growth-rate-from-an-exponential-growth-factor",
         "math.im1.skill.8.4.determine-an-effective-percent-rate-for-a-specified-time-interval",
-        "math.im1.skill.8.4.compare-exponential-growth-or-decay-rates-across-different-time-units"
+        "math.im1.skill.8.4.compare-exponential-growth-or-decay-rates-across-different-time-units",
+        "math.im1.skill.4.2.interpret-slope-and-rate-of-change-in-real-world-contexts-in"
       ],
       "workedExampleCount": 1,
       "guidedPracticeCount": 0,
@@ -1785,14 +1742,12 @@
         "math.im1.example.8.6.022",
         "math.im1.example.8.6.023",
         "math.im1.example.8.6.024",
-        "math.im1.skill.8.5.determine-whether-a-given-sequence-is-geometric-by-checking",
-        "math.im1.skill.8.5.write-and-use-explicit-formulas-to-model-real-world-situatio",
-        "math.im1.skill.8.6.convert-between-recursive-and-explicit-formulas-for-arithmet",
         "math.im1.skill.8.6.find-the-first-several-terms-of-a-sequence-given-a-recursive",
         "math.im1.skill.4.5.graph-an-arithmetic-sequence-as-a-discrete-function",
         "math.im1.skill.8.5.extend-a-geometric-sequence-forward-or-backward-using-its-common-ratio",
         "math.im1.skill.8.6.write-a-recursive-formula-from-displayed-sequence-terms",
-        "math.im1.skill.8.6.write-a-recursive-formula-from-a-discrete-sequence-graph"
+        "math.im1.skill.8.6.write-a-recursive-formula-from-a-discrete-sequence-graph",
+        "math.im1.skill.12.1.recognize-patterns-in-numerical-geometric-and-real-world-seq"
       ],
       "workedExampleCount": 9,
       "guidedPracticeCount": 0,
@@ -1813,7 +1768,6 @@
         "math.im1.example.9.6.021",
         "math.im1.skill.9.1.calculate-the-mean-median-and-mode-of-a-data-set",
         "math.im1.skill.9.4.calculate-the-range-interquartile-range-and-standard-deviati",
-        "math.im1.skill.9.4.determine-the-five-number-summary-and-construct-a-box-plot-f",
         "math.im1.skill.9.6.construct-and-interpret-box-plots-and-histograms-to-compare",
         "math.im1.skill.9.6.describe-how-adding-or-multiplying-every-value-in-a-data-set",
         "math.im1.skill.9.4.calculate-the-interquartile-range-of-a-data-set",
@@ -1840,7 +1794,8 @@
         "math.im1.skill.9.6.determine-a-named-spread-statistic-after-adding-a-constant",
         "math.im1.skill.9.6.determine-a-named-center-statistic-after-multiplying-by-a-constant",
         "math.im1.skill.9.6.determine-a-named-spread-statistic-after-multiplying-by-a-constant",
-        "math.im1.skill.9.6.determine-a-named-center-statistic-after-an-ordered-affine-transformation"
+        "math.im1.skill.9.6.determine-a-named-center-statistic-after-an-ordered-affine-transformation",
+        "math.im1.skill.9.5.choose-appropriate-measures-of-center-and-spread-based-on-wh"
       ],
       "workedExampleCount": 9,
       "guidedPracticeCount": 0,
@@ -1852,11 +1807,12 @@
       "nodeIds": [
         "math.im1.example.9.2.003",
         "math.im1.example.9.2.005",
-        "math.im1.skill.9.2.analyze-data-displays-to-draw-conclusions-and-answer-questio",
         "math.im1.skill.9.2.construct-dot-plots-bar-graphs-and-histograms-to-represent-d",
         "math.im1.skill.9.2.construct-a-quantitative-dot-plot",
         "math.im1.skill.9.2.scale-a-dot-plot-number-line",
-        "math.im1.skill.9.2.explain-why-a-dot-plot-scale-may-be-needed"
+        "math.im1.skill.9.2.explain-why-a-dot-plot-scale-may-be-needed",
+        "math.im1.skill.9.4.determine-the-five-number-summary-and-construct-a-box-plot-f",
+        "math.im1.skill.9.5.construct-and-interpret-histograms-and-box-plots-to-visualiz"
       ],
       "workedExampleCount": 2,
       "guidedPracticeCount": 0,
@@ -1868,7 +1824,6 @@
       "nodeIds": [
         "math.im1.example.9.2.003",
         "math.im1.example.9.2.005",
-        "math.im1.skill.9.2.analyze-data-displays-to-draw-conclusions-and-answer-questio",
         "math.im1.skill.9.2.construct-dot-plots-bar-graphs-and-histograms-to-represent-d",
         "math.im1.skill.9.4.determine-the-five-number-summary-of-a-data-set",
         "math.im1.skill.9.4.construct-a-box-plot-from-a-five-number-summary",
@@ -1885,7 +1840,10 @@
         "math.im1.skill.9.5.describe-distribution-shape-from-a-histogram",
         "math.im1.skill.9.5.describe-bounded-shape-features-from-a-box-plot",
         "math.im1.skill.9.5.match-histograms-and-box-plots-by-distribution-features",
-        "math.im1.skill.9.6.compare-the-information-shown-by-histograms-and-box-plots"
+        "math.im1.skill.9.6.compare-the-information-shown-by-histograms-and-box-plots",
+        "math.im1.skill.9.4.determine-the-five-number-summary-and-construct-a-box-plot-f",
+        "math.im1.skill.9.5.construct-and-interpret-histograms-and-box-plots-to-visualiz",
+        "math.im1.skill.9.6.construct-and-interpret-box-plots-and-histograms-to-compare"
       ],
       "workedExampleCount": 2,
       "guidedPracticeCount": 0,
@@ -1899,7 +1857,6 @@
         "math.im1.example.9.3.009",
         "math.im1.example.9.3.010",
         "math.im1.skill.9.3.identify-sample-bias-in-survey-and-sampling-methods-and-expl",
-        "math.im1.skill.9.3.recognize-biased-survey-questions-and-identify-whose-interes",
         "math.im1.skill.9.4.evaluate-variability-of-statistics-across-random-samples",
         "math.im1.skill.5.5.evaluate-sample-support-for-population-predictions",
         "math.im1.skill.9.3.identify-the-intended-population-for-a-survey",
@@ -1923,14 +1880,13 @@
         "math.im1.example.9.4.012",
         "math.im1.example.9.4.013",
         "math.im1.example.9.4.014",
-        "math.im1.skill.9.4.calculate-the-range-interquartile-range-and-standard-deviati",
-        "math.im1.skill.9.4.determine-the-five-number-summary-and-construct-a-box-plot-f",
         "math.im1.skill.9.3.select-a-measure-of-center-and-justify-the-selection",
         "math.im1.skill.9.3.predict-how-an-outlier-affects-measure-selection",
         "math.im1.skill.9.5.select-a-measure-of-spread-and-justify-the-selection",
         "math.im1.skill.9.5.describe-center-and-spread-for-a-bimodal-distribution",
         "math.im1.skill.9.5.explain-when-mean-and-standard-deviation-suit-a-symmetrical-distribution",
-        "math.im1.skill.9.5.explain-why-median-and-quartiles-help-describe-a-skewed-distribution"
+        "math.im1.skill.9.5.explain-why-median-and-quartiles-help-describe-a-skewed-distribution",
+        "math.im1.skill.9.5.choose-appropriate-measures-of-center-and-spread-based-on-wh"
       ],
       "workedExampleCount": 4,
       "guidedPracticeCount": 0,
@@ -1944,13 +1900,12 @@
         "math.im1.example.9.5.016",
         "math.im1.example.9.5.017",
         "math.im1.example.9.5.018",
-        "math.im1.skill.9.5.choose-appropriate-measures-of-center-and-spread-based-on-wh",
-        "math.im1.skill.9.5.construct-and-interpret-histograms-and-box-plots-to-visualiz",
         "math.im1.skill.9.4.calculate-the-range-of-a-data-set",
         "math.im1.skill.9.1.identify-all-modes-of-a-data-set",
         "math.im1.skill.9.1.calculate-a-percentile-rank-under-a-stated-counting-convention",
         "math.im1.skill.9.2.identify-the-greatest-value-in-a-data-set",
-        "math.im1.skill.9.2.count-values-below-a-threshold"
+        "math.im1.skill.9.2.count-values-below-a-threshold",
+        "math.im1.skill.9.2.analyze-data-displays-to-draw-conclusions-and-answer-questio"
       ],
       "workedExampleCount": 4,
       "guidedPracticeCount": 0,
@@ -1967,7 +1922,6 @@
         "math.im1.example.9.6.019",
         "math.im1.example.9.6.020",
         "math.im1.example.9.6.021",
-        "math.im1.skill.9.5.choose-appropriate-measures-of-center-and-spread-based-on-wh",
         "math.im1.skill.9.5.construct-and-interpret-histograms-and-box-plots-to-visualiz",
         "math.im1.skill.9.6.construct-and-interpret-box-plots-and-histograms-to-compare",
         "math.im1.skill.9.6.describe-how-adding-or-multiplying-every-value-in-a-data-set",
@@ -1991,7 +1945,8 @@
         "math.im1.skill.9.5.create-a-real-world-data-example-with-a-stated-distribution-shape",
         "math.im1.skill.9.6.evaluate-which-sample-appears-more-representative-using-sample-evidence",
         "math.im1.skill.9.6.make-a-contextual-choice-from-compared-distributions",
-        "math.im1.skill.9.6.compare-the-information-shown-by-histograms-and-box-plots"
+        "math.im1.skill.9.6.compare-the-information-shown-by-histograms-and-box-plots",
+        "math.im1.skill.9.2.analyze-data-displays-to-draw-conclusions-and-answer-questio"
       ],
       "workedExampleCount": 7,
       "guidedPracticeCount": 0,
@@ -2036,7 +1991,8 @@
         "math.im1.skill.9.2.construct-a-categorical-dot-display-from-frequencies",
         "math.im1.skill.9.2.count-represented-categories",
         "math.im1.skill.9.2.identify-the-category-with-the-greatest-frequency",
-        "math.im1.skill.9.2.compare-bar-graphs-and-histograms"
+        "math.im1.skill.9.2.compare-bar-graphs-and-histograms",
+        "math.im1.skill.9.2.construct-dot-plots-bar-graphs-and-histograms-to-represent-d"
       ],
       "workedExampleCount": 0,
       "guidedPracticeCount": 0,
@@ -2048,7 +2004,8 @@
       "nodeIds": [
         "math.im1.skill.6.1.graph-symbolic-inequalities-on-number-lines",
         "math.im1.skill.6.1.write-inequalities-from-number-line-graphs",
-        "math.im1.skill.6.1.graph-solved-one-step-inequalities-on-number-lines"
+        "math.im1.skill.6.1.graph-solved-one-step-inequalities-on-number-lines",
+        "math.im1.skill.6.1.graph-the-solution-set-of-a-one-step-inequality-on-a-number"
       ],
       "workedExampleCount": 0,
       "guidedPracticeCount": 0,
@@ -2069,7 +2026,11 @@
         "math.im1.skill.9.6.determine-a-named-center-statistic-after-multiplying-by-a-constant",
         "math.im1.skill.9.6.determine-a-named-center-statistic-after-an-ordered-affine-transformation",
         "math.im1.skill.9.6.construct-a-data-table-with-a-specified-mean",
-        "math.im1.skill.9.6.update-an-overall-mean-after-equal-changes-to-a-subgroup"
+        "math.im1.skill.9.6.update-an-overall-mean-after-equal-changes-to-a-subgroup",
+        "math.im1.skill.9.1.calculate-the-mean-median-and-mode-of-a-data-set",
+        "math.im1.skill.9.4.calculate-the-range-interquartile-range-and-standard-deviati",
+        "math.im1.skill.9.4.determine-the-five-number-summary-and-construct-a-box-plot-f",
+        "math.im1.skill.9.6.describe-how-adding-or-multiplying-every-value-in-a-data-set"
       ],
       "workedExampleCount": 0,
       "guidedPracticeCount": 0,
@@ -2095,7 +2056,9 @@
         "math.im1.example.10.4.014",
         "math.im1.skill.10.4.use-the-distance-formula-to-find-the-distance-between-two-po",
         "math.im1.skill.10.4.find-possible-values-of-one-coordinate-from-a-fixed-coordinate-and-distance",
-        "math.im1.skill.10.4.explain-how-the-pythagorean-theorem-produces-the-distance-formula"
+        "math.im1.skill.10.4.explain-how-the-pythagorean-theorem-produces-the-distance-formula",
+        "math.im1.skill.10.4.apply-the-distance-formula-to-solve-real-world-problems",
+        "math.im1.skill.12.10.find-the-distance-from-a-point-to-a-line-in-the-coordinate-p"
       ],
       "workedExampleCount": 1,
       "guidedPracticeCount": 0,
@@ -2131,7 +2094,8 @@
       "nodeIds": [
         "math.im1.skill.8.2.justify-equivalent-exponential-transformations-using-properties-of-exponents",
         "math.im1.skill.8.4.determine-an-effective-percent-rate-for-a-specified-time-interval",
-        "math.im1.skill.8.4.compare-exponential-growth-or-decay-rates-across-different-time-units"
+        "math.im1.skill.8.4.compare-exponential-growth-or-decay-rates-across-different-time-units",
+        "math.im1.skill.8.4.rewrite-exponential-functions-so-rates-share-the-same-time-u"
       ],
       "workedExampleCount": 0,
       "guidedPracticeCount": 0,
@@ -2169,7 +2133,8 @@
         "math.im1.skill.5.6.relate-slopes-of-nonconstant-linear-functions-and-their-inverses",
         "math.im1.skill.5.6.relate-intercepts-of-linear-relations-and-their-inverses",
         "math.im1.skill.5.6.distinguish-inverse-function-notation-from-reciprocal-notation",
-        "math.im1.skill.5.6.evaluate-whether-point-evidence-proves-functions-are-inverses"
+        "math.im1.skill.5.6.evaluate-whether-point-evidence-proves-functions-are-inverses",
+        "math.im1.skill.5.6.find-the-inverse-of-a-relation-given-its-graph-table-or-set"
       ],
       "workedExampleCount": 0,
       "guidedPracticeCount": 0,
@@ -2183,7 +2148,8 @@
         "math.im1.skill.5.6.use-inverse-functions-to-solve-contextual-problems",
         "math.im1.skill.5.6.write-inverse-functions-from-linear-equations-in-two-variables",
         "math.im1.skill.5.6.construct-inverse-linear-equations-from-slope-and-point-conditions",
-        "math.im1.skill.5.6.solve-unknown-parameters-from-inverse-function-conditions"
+        "math.im1.skill.5.6.solve-unknown-parameters-from-inverse-function-conditions",
+        "math.im1.skill.5.6.find-the-inverse-of-a-relation-given-its-graph-table-or-set"
       ],
       "workedExampleCount": 0,
       "guidedPracticeCount": 0,
@@ -2194,7 +2160,8 @@
       "standardTitle": "F-BF.B.4c",
       "nodeIds": [
         "math.im1.skill.5.6.find-inverse-relations-from-tables",
-        "math.im1.skill.5.6.match-linear-functions-with-graphs-of-their-inverses"
+        "math.im1.skill.5.6.match-linear-functions-with-graphs-of-their-inverses",
+        "math.im1.skill.5.6.find-the-inverse-of-a-relation-given-its-graph-table-or-set"
       ],
       "workedExampleCount": 0,
       "guidedPracticeCount": 0,
@@ -2206,7 +2173,8 @@
       "nodeIds": [
         "math.im1.skill.4.3.graph-linear-functions-from-slope-intercept-or-standard-form",
         "math.im1.skill.5.2.graph-lines-from-point-slope-information",
-        "math.im1.skill.5.6.graph-inverse-relations-by-reflecting-across-y-equals-x"
+        "math.im1.skill.5.6.graph-inverse-relations-by-reflecting-across-y-equals-x",
+        "math.im1.skill.4.1.graph-linear-equations-by-making-a-table-of-values-and-by-fi"
       ],
       "workedExampleCount": 0,
       "guidedPracticeCount": 0,
@@ -2218,7 +2186,9 @@
       "nodeIds": [
         "math.im1.skill.4.6.graph-piecewise-defined-functions",
         "math.im1.skill.4.6.graph-greatest-integer-step-functions",
-        "math.im1.skill.4.7.graph-absolute-value-functions"
+        "math.im1.skill.4.7.graph-absolute-value-functions",
+        "math.im1.skill.4.6.graph-piecewise-defined-functions-and-step-functions-greates",
+        "math.im1.skill.4.7.describe-translations-dilations-and-reflections-of-absolute"
       ],
       "workedExampleCount": 0,
       "guidedPracticeCount": 0,
@@ -2265,7 +2235,8 @@
         "math.im1.skill.9.7.calculate-a-conditional-relative-frequency-in-a-stated-direction",
         "math.im1.skill.9.7.construct-a-conditional-relative-frequency-table-for-a-stated-conditioning-variable",
         "math.im1.skill.9.7.interpret-a-conditional-relative-frequency-in-context",
-        "math.im1.skill.9.7.distinguish-reversed-conditional-questions"
+        "math.im1.skill.9.7.distinguish-reversed-conditional-questions",
+        "math.im1.skill.9.7.construct-and-complete-two-way-frequency-tables-from-verbal"
       ],
       "workedExampleCount": 1,
       "guidedPracticeCount": 0,
@@ -2292,7 +2263,9 @@
         "math.im1.skill.9.3.compare-sampling-frames-for-bias",
         "math.im1.skill.9.3.explain-bias-from-selected-survey-information",
         "math.im1.skill.9.3.describe-a-method-for-assessing-sample-bias",
-        "math.im1.skill.9.3.create-a-scenario-with-sample-bias"
+        "math.im1.skill.9.3.create-a-scenario-with-sample-bias",
+        "math.im1.skill.9.3.identify-sample-bias-in-survey-and-sampling-methods-and-expl",
+        "math.im1.skill.9.3.recognize-biased-survey-questions-and-identify-whose-interes"
       ],
       "workedExampleCount": 0,
       "guidedPracticeCount": 0,
@@ -2312,7 +2285,9 @@
         "math.im1.skill.9.3.explain-bias-from-selected-survey-information",
         "math.im1.skill.9.3.evaluate-pictorial-graph-misrepresentation",
         "math.im1.skill.9.3.construct-a-biased-comparative-data-display",
-        "math.im1.skill.9.7.evaluate-categorical-data-claims-with-conditional-evidence"
+        "math.im1.skill.9.7.evaluate-categorical-data-claims-with-conditional-evidence",
+        "math.im1.skill.9.3.identify-sample-bias-in-survey-and-sampling-methods-and-expl",
+        "math.im1.skill.9.3.recognize-biased-survey-questions-and-identify-whose-interes"
       ],
       "workedExampleCount": 1,
       "guidedPracticeCount": 0,
@@ -2327,7 +2302,8 @@
         "math.im1.skill.5.3.evaluate-extrapolation-reliability-and-assumptions",
         "math.im1.skill.5.5.calculate-linear-regression-equations-with-technology",
         "math.im1.skill.5.5.identify-contextual-constraints-on-regression-models",
-        "math.im1.skill.5.5.evaluate-sample-support-for-population-predictions"
+        "math.im1.skill.5.5.evaluate-sample-support-for-population-predictions",
+        "math.im1.skill.5.5.use-technology-to-calculate-the-equation-of-a-best-fit-line"
       ],
       "workedExampleCount": 0,
       "guidedPracticeCount": 0,
@@ -2354,7 +2330,101 @@
         "math.im1.skill.5.3.write-equations-from-student-selected-fit-points",
         "math.im1.skill.5.3.compare-lines-of-fit-and-justify-model-choice",
         "math.im1.skill.5.5.calculate-linear-regression-equations-with-technology",
-        "math.im1.skill.5.5.compare-student-selected-lines-of-fit-with-regression-models"
+        "math.im1.skill.5.5.compare-student-selected-lines-of-fit-with-regression-models",
+        "math.im1.skill.5.5.use-technology-to-calculate-the-equation-of-a-best-fit-line"
+      ],
+      "workedExampleCount": 0,
+      "guidedPracticeCount": 0,
+      "independentPracticeCount": 0
+    },
+    {
+      "standardId": "math.standard.ccss.n-q-a-2",
+      "standardTitle": "N-Q.A.2",
+      "nodeIds": [
+        "math.im1.skill.1.6.use-ratios-and-percentages-as-metrics-to-model-real-world-si"
+      ],
+      "workedExampleCount": 0,
+      "guidedPracticeCount": 0,
+      "independentPracticeCount": 0
+    },
+    {
+      "standardId": "math.standard.ccss.a-rei-a-2",
+      "standardTitle": "A-REI.A.2",
+      "nodeIds": [
+        "math.im1.skill.2.6.solve-proportions-algebraically-including-those-with-variabl"
+      ],
+      "workedExampleCount": 0,
+      "guidedPracticeCount": 0,
+      "independentPracticeCount": 0
+    },
+    {
+      "standardId": "math.standard.ccss.7-g-b-5",
+      "standardTitle": "7.G.B.5",
+      "nodeIds": [
+        "math.im1.skill.11.2.solve-problems-involving-complementary-supplementary-and-ver",
+        "math.im1.skill.11.2.use-the-fact-that-perpendicular-lines-form-right-angles-to-w"
+      ],
+      "workedExampleCount": 0,
+      "guidedPracticeCount": 0,
+      "independentPracticeCount": 0
+    },
+    {
+      "standardId": "math.standard.ccss.7-g-b-4",
+      "standardTitle": "7.G.B.4",
+      "nodeIds": [
+        "math.im1.skill.11.3.calculate-the-perimeter-circumference-and-area-of-two-dimens"
+      ],
+      "workedExampleCount": 0,
+      "guidedPracticeCount": 0,
+      "independentPracticeCount": 0
+    },
+    {
+      "standardId": "math.standard.ccss.7-g-b-6",
+      "standardTitle": "7.G.B.6",
+      "nodeIds": [
+        "math.im1.skill.11.3.calculate-the-perimeter-circumference-and-area-of-two-dimens",
+        "math.im1.skill.11.5.calculate-the-surface-area-and-volume-of-prisms-cylinders-py"
+      ],
+      "workedExampleCount": 0,
+      "guidedPracticeCount": 0,
+      "independentPracticeCount": 0
+    },
+    {
+      "standardId": "math.standard.ccss.6-g-a-4",
+      "standardTitle": "6.G.A.4",
+      "nodeIds": [
+        "math.im1.skill.11.6.use-nets-to-identify-solids-find-surface-area-and-construct"
+      ],
+      "workedExampleCount": 0,
+      "guidedPracticeCount": 0,
+      "independentPracticeCount": 0
+    },
+    {
+      "standardId": "math.standard.ccss.8-g-a-3",
+      "standardTitle": "8.G.A.3",
+      "nodeIds": [
+        "math.im1.skill.13.1.graph-the-image-of-a-figure-after-a-reflection-over-a-given",
+        "math.im1.skill.13.1.determine-the-coordinates-of-the-image-of-a-point-after-a-re",
+        "math.im1.skill.13.2.find-the-translation-vector-that-maps-a-preimage-to-its-imag",
+        "math.im1.skill.13.3.graph-the-image-of-a-polygon-after-a-rotation-of-90-180-or-2"
+      ],
+      "workedExampleCount": 0,
+      "guidedPracticeCount": 0,
+      "independentPracticeCount": 0
+    },
+    {
+      "standardId": "math.standard.ccss.g-srt-b-5",
+      "standardTitle": "G-SRT.B.5",
+      "nodeIds": [
+        "math.im1.skill.14.2.write-two-column-proofs-and-paragraph-proofs-to-show-that-tw",
+        "math.im1.skill.14.3.write-two-column-paragraph-and-flow-proofs-to-prove-triangle",
+        "math.im1.skill.14.3.identify-the-included-angle-and-apply-the-sas-congruence-pos",
+        "math.im1.skill.14.4.write-two-column-paragraph-and-flow-proofs-to-prove-triangle-2",
+        "math.im1.skill.14.4.use-properties-of-parallel-lines-midpoints-and-angle-bisecto",
+        "math.im1.skill.14.5.apply-the-leg-leg-ll-hypotenuse-angle-ha-leg-angle-la-and-hy",
+        "math.im1.skill.14.5.write-two-column-proofs-and-paragraph-proofs-for-right-trian",
+        "math.im1.skill.14.6.write-two-column-proofs-using-the-isosceles-triangle-theorem",
+        "math.im1.skill.14.6.solve-for-unknown-variables-using-properties-of-isosceles-an"
       ],
       "workedExampleCount": 0,
       "guidedPracticeCount": 0,
@@ -2386,8 +2456,7 @@
       "title": "1e: Identify and apply the reflexive, symmetric, and transitive properties of equality",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.6-ee-a-2",
-        "math.standard.ccss.6-ee-a-3"
+        "math.standard.ccss.a-rei-a-1"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -2397,8 +2466,7 @@
       "title": "1g: Apply the Distributive Property to rewrite and evaluate numerical expressions, including mixed numbers and decimals",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.6-ee-a-3",
-        "math.standard.ccss.7-ee-a-1"
+        "math.standard.ccss.6-ee-a-3"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -2419,8 +2487,8 @@
       "title": "1k: Use ratios and percentages as metrics to model real-world situations and make decisions",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.6-ee-a-2",
-        "math.standard.ccss.a-ced-a-1"
+        "math.standard.ccss.n-q-a-2",
+        "math.standard.ccss.7-ee-b-3"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -2429,9 +2497,7 @@
       "nodeId": "math.im1.skill.10.1.differentiate-between-synthetic-geometry-and-analytic-geomet",
       "title": "10b: Differentiate between synthetic geometry and analytic geometry based on their defining characteristics",
       "kind": "skill",
-      "standardsCovered": [
-        "math.standard.ccss.g-co-a-1"
-      ],
+      "standardsCovered": [],
       "prerequisitesMet": true,
       "independentPracticeReady": false
     },
@@ -2439,9 +2505,7 @@
       "nodeId": "math.im1.skill.10.1.understand-the-structure-of-an-axiomatic-system-and-distingu",
       "title": "10a: Understand the structure of an axiomatic system and distinguish between axioms and conclusions",
       "kind": "skill",
-      "standardsCovered": [
-        "math.standard.ccss.g-co-a-1"
-      ],
+      "standardsCovered": [],
       "prerequisitesMet": false,
       "independentPracticeReady": false
     },
@@ -2493,7 +2557,9 @@
       "title": "10h: Apply the Distance Formula to solve real-world problems",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.g-mg-a-1"
+        "math.standard.ccss.g-mg-a-1",
+        "math.standard.ccss.8-g-b-8",
+        "math.standard.ccss.g-gpe-b-7"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false,
@@ -2559,7 +2625,6 @@
       "title": "10i: Find the coordinate of a point located at a fractional distance between two given points on a number line",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.g-gpe-b-4",
         "math.standard.ccss.g-gpe-b-6"
       ],
       "prerequisitesMet": true,
@@ -2570,7 +2635,6 @@
       "title": "10j: Locate a point that divides a segment on a number line in a given ratio",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.g-gpe-b-4",
         "math.standard.ccss.g-gpe-b-6"
       ],
       "prerequisitesMet": false,
@@ -2581,7 +2645,6 @@
       "title": "10k: Find the coordinates of a point that divides a segment in a given ratio on a coordinate plane",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.g-gpe-b-5",
         "math.standard.ccss.g-gpe-b-6"
       ],
       "prerequisitesMet": false,
@@ -2593,8 +2656,7 @@
       "title": "10m: Find the coordinates of a missing endpoint when the midpoint and one endpoint are known",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.g-co-c-9",
-        "math.standard.ccss.g-gpe-b-4"
+        "math.standard.ccss.g-gpe-b-6"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -2604,8 +2666,7 @@
       "title": "10l: Use the Midpoint Formula to find the coordinates of the midpoint of a segment in the coordinate plane",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.g-co-c-9",
-        "math.standard.ccss.g-gpe-b-4"
+        "math.standard.ccss.g-gpe-b-6"
       ],
       "prerequisitesMet": false,
       "independentPracticeReady": false
@@ -2616,7 +2677,7 @@
       "kind": "skill",
       "standardsCovered": [
         "math.standard.ccss.g-co-a-1",
-        "math.standard.ccss.g-co-b-6"
+        "math.standard.ccss.a-ced-a-1"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -2626,8 +2687,7 @@
       "title": "11a: Identify and name the parts of an angle, including the vertex and sides",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.g-co-a-1",
-        "math.standard.ccss.g-co-b-6"
+        "math.standard.ccss.g-co-a-1"
       ],
       "prerequisitesMet": false,
       "independentPracticeReady": false
@@ -2637,8 +2697,8 @@
       "title": "11c: Solve problems involving complementary, supplementary, and vertical angle relationships using algebra",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.g-co-a-1",
-        "math.standard.ccss.g-co-b-7"
+        "math.standard.ccss.7-g-b-5",
+        "math.standard.ccss.g-co-c-9"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -2649,7 +2709,7 @@
       "kind": "skill",
       "standardsCovered": [
         "math.standard.ccss.g-co-a-1",
-        "math.standard.ccss.g-co-b-7"
+        "math.standard.ccss.7-g-b-5"
       ],
       "prerequisitesMet": false,
       "independentPracticeReady": false
@@ -2670,8 +2730,9 @@
       "title": "11e: Calculate the perimeter, circumference, and area of two-dimensional figures from coordinate grids and labeled diagrams",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.g-gpe-b-4",
-        "math.standard.ccss.g-gpe-b-7"
+        "math.standard.ccss.g-gpe-b-7",
+        "math.standard.ccss.7-g-b-4",
+        "math.standard.ccss.7-g-b-6"
       ],
       "prerequisitesMet": false,
       "independentPracticeReady": false
@@ -2681,7 +2742,6 @@
       "title": "11h: Apply reflections, translations, and rotations to figures on the coordinate plane",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.g-co-a-2",
         "math.standard.ccss.g-co-a-5"
       ],
       "prerequisitesMet": true,
@@ -2692,8 +2752,8 @@
       "title": "11g: Identify rigid motions (reflection, translation, rotation) from diagrams",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.g-co-a-2",
-        "math.standard.ccss.g-co-a-5"
+        "math.standard.ccss.g-co-a-5",
+        "math.standard.ccss.g-co-b-6"
       ],
       "prerequisitesMet": false,
       "independentPracticeReady": false
@@ -2704,7 +2764,8 @@
       "kind": "skill",
       "standardsCovered": [
         "math.standard.ccss.g-gmd-a-3",
-        "math.standard.ccss.g-gmd-b-4"
+        "math.standard.ccss.7-g-b-6",
+        "math.standard.ccss.g-mg-a-1"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -2714,8 +2775,7 @@
       "title": "11i: Identify and classify three-dimensional figures as polyhedra or non-polyhedra",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.g-gmd-a-3",
-        "math.standard.ccss.g-gmd-b-4"
+        "math.standard.ccss.g-mg-a-1"
       ],
       "prerequisitesMet": false,
       "independentPracticeReady": false
@@ -2735,7 +2795,8 @@
       "title": "11l: Use nets to identify solids, find surface area, and construct models",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.g-mg-a-1"
+        "math.standard.ccss.g-mg-a-1",
+        "math.standard.ccss.6-g-a-4"
       ],
       "prerequisitesMet": false,
       "independentPracticeReady": false
@@ -2744,10 +2805,7 @@
       "nodeId": "math.im1.skill.11.7.distinguish-between-accuracy-and-precision-in-measurement-co",
       "title": "11m: Distinguish between accuracy and precision in measurement contexts",
       "kind": "skill",
-      "standardsCovered": [
-        "math.standard.ccss.g-mg-a-2",
-        "math.standard.ccss.g-mg-a-3"
-      ],
+      "standardsCovered": [],
       "prerequisitesMet": true,
       "independentPracticeReady": false
     },
@@ -2755,10 +2813,7 @@
       "nodeId": "math.im1.skill.11.8.count-the-number-of-significant-digits-in-a-given-measuremen",
       "title": "11n: Count the number of significant digits in a given measurement using the rules for significance",
       "kind": "skill",
-      "standardsCovered": [
-        "math.standard.ccss.g-mg-a-2",
-        "math.standard.ccss.g-mg-a-3"
-      ],
+      "standardsCovered": [],
       "prerequisitesMet": true,
       "independentPracticeReady": false
     },
@@ -2766,9 +2821,7 @@
       "nodeId": "math.im1.skill.12.1.determine-whether-a-given-conjecture-is-true-or-false",
       "title": "12b: Determine whether a given conjecture is true or false",
       "kind": "skill",
-      "standardsCovered": [
-        "math.standard.ccss.g-co-a-1"
-      ],
+      "standardsCovered": [],
       "prerequisitesMet": true,
       "independentPracticeReady": false
     },
@@ -2777,7 +2830,8 @@
       "title": "12a: Recognize patterns in numerical, geometric, and real-world sequences and express them as conjectures",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.g-co-a-1"
+        "math.standard.ccss.f-if-a-3",
+        "math.standard.ccss.f-bf-a-2"
       ],
       "prerequisitesMet": false,
       "independentPracticeReady": false
@@ -2787,7 +2841,8 @@
       "title": "12q: Find the distance from a point to a line in the coordinate plane",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.g-gpe-b-4"
+        "math.standard.ccss.g-gpe-b-5",
+        "math.standard.ccss.8-g-b-8"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -2796,9 +2851,7 @@
       "nodeId": "math.im1.skill.12.2.determine-the-truth-value-of-compound-statements-formed-by-c",
       "title": "12c: Determine the truth value of compound statements formed by conjunction and disjunction",
       "kind": "skill",
-      "standardsCovered": [
-        "math.standard.ccss.g-co-a-3"
-      ],
+      "standardsCovered": [],
       "prerequisitesMet": true,
       "independentPracticeReady": false
     },
@@ -2806,9 +2859,7 @@
       "nodeId": "math.im1.skill.12.2.identify-the-hypothesis-and-conclusion-of-a-conditional-stat",
       "title": "12d: Identify the hypothesis and conclusion of a conditional statement and write the converse, inverse, and contrapositive",
       "kind": "skill",
-      "standardsCovered": [
-        "math.standard.ccss.g-co-a-3"
-      ],
+      "standardsCovered": [],
       "prerequisitesMet": false,
       "independentPracticeReady": false
     },
@@ -2816,9 +2867,7 @@
       "nodeId": "math.im1.skill.12.3.apply-the-law-of-detachment-and-the-law-of-syllogism-to-draw",
       "title": "12f: Apply the Law of Detachment and the Law of Syllogism to draw valid conclusions from conditional statements",
       "kind": "skill",
-      "standardsCovered": [
-        "math.standard.ccss.g-co-a-2"
-      ],
+      "standardsCovered": [],
       "prerequisitesMet": true,
       "independentPracticeReady": false
     },
@@ -2826,9 +2875,7 @@
       "nodeId": "math.im1.skill.12.3.distinguish-between-inductive-and-deductive-reasoning-in-giv",
       "title": "12e: Distinguish between inductive and deductive reasoning in given arguments",
       "kind": "skill",
-      "standardsCovered": [
-        "math.standard.ccss.g-co-a-2"
-      ],
+      "standardsCovered": [],
       "prerequisitesMet": false,
       "independentPracticeReady": false
     },
@@ -2847,7 +2894,8 @@
       "title": "12h: Write two-column proofs using given information, definitions, and properties",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.g-co-a-4"
+        "math.standard.ccss.g-co-c-9",
+        "math.standard.ccss.g-co-a-1"
       ],
       "prerequisitesMet": false,
       "independentPracticeReady": false
@@ -2857,7 +2905,8 @@
       "title": "12i: Complete two-column proofs by supplying missing statements and reasons",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.g-co-b-6"
+        "math.standard.ccss.g-co-c-9",
+        "math.standard.ccss.g-co-a-1"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -2867,7 +2916,8 @@
       "title": "12j: Write two-column proofs to justify angle relationships including congruent supplements, congruent complements, and right angles",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.g-co-b-7"
+        "math.standard.ccss.g-co-c-9",
+        "math.standard.ccss.g-co-a-1"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -2877,7 +2927,8 @@
       "title": "12k: Classify angle pairs formed by two lines cut by a transversal as alternate interior, alternate exterior, corresponding, or consecutive interior angles",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.g-co-a-5"
+        "math.standard.ccss.8-g-a-5",
+        "math.standard.ccss.g-co-c-9"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -2887,7 +2938,8 @@
       "title": "12l: Use properties of parallel lines and transversals to find unknown angle measures",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.g-co-a-5"
+        "math.standard.ccss.8-g-a-5",
+        "math.standard.ccss.g-co-c-9"
       ],
       "prerequisitesMet": false,
       "independentPracticeReady": false
@@ -2897,7 +2949,8 @@
       "title": "12m: Calculate the slope of a line through two given points and interpret its meaning",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.g-gpe-b-5"
+        "math.standard.ccss.f-if-b-6",
+        "math.standard.ccss.8-f-b-4"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -2917,7 +2970,8 @@
       "title": "12p: Apply parallel line theorems to solve real-world and geometric problems",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.g-co-a-4"
+        "math.standard.ccss.g-co-c-9",
+        "math.standard.ccss.8-g-a-5"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -2927,7 +2981,8 @@
       "title": "12o: Use angle relationships formed by a transversal to prove that two lines are parallel",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.g-co-a-4"
+        "math.standard.ccss.g-co-c-9",
+        "math.standard.ccss.8-g-a-5"
       ],
       "prerequisitesMet": false,
       "independentPracticeReady": false
@@ -2937,8 +2992,8 @@
       "title": "13b: Determine the coordinates of the image of a point after a reflection in a horizontal or vertical line",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.8-g-a-1",
-        "math.standard.ccss.g-co-a-2"
+        "math.standard.ccss.g-co-a-2",
+        "math.standard.ccss.8-g-a-3"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -2948,8 +3003,8 @@
       "title": "13a: Graph the image of a figure after a reflection over a given line on the coordinate plane",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.8-g-a-1",
-        "math.standard.ccss.g-co-a-2"
+        "math.standard.ccss.g-co-a-5",
+        "math.standard.ccss.8-g-a-3"
       ],
       "prerequisitesMet": false,
       "independentPracticeReady": false
@@ -2959,8 +3014,8 @@
       "title": "13c: Determine whether a given transformation between two figures is a translation and justify the answer",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.8-g-a-1",
-        "math.standard.ccss.g-co-a-2"
+        "math.standard.ccss.g-co-a-2",
+        "math.standard.ccss.g-co-b-6"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -2970,8 +3025,9 @@
       "title": "13d: Find the translation vector that maps a preimage to its image and apply it",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.8-g-a-1",
-        "math.standard.ccss.g-co-a-2"
+        "math.standard.ccss.8-g-a-3",
+        "math.standard.ccss.g-co-a-4",
+        "math.standard.ccss.g-co-b-6"
       ],
       "prerequisitesMet": false,
       "independentPracticeReady": false
@@ -2982,7 +3038,8 @@
       "kind": "skill",
       "standardsCovered": [
         "math.standard.ccss.8-g-a-1",
-        "math.standard.ccss.g-co-a-2"
+        "math.standard.ccss.g-co-a-2",
+        "math.standard.ccss.g-co-b-6"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -2992,8 +3049,8 @@
       "title": "13e: Graph the image of a polygon after a rotation of 90°, 180°, or 270° about a given point on the coordinate plane",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.8-g-a-1",
-        "math.standard.ccss.g-co-a-2"
+        "math.standard.ccss.g-co-a-5",
+        "math.standard.ccss.8-g-a-3"
       ],
       "prerequisitesMet": false,
       "independentPracticeReady": false
@@ -3004,7 +3061,7 @@
       "kind": "skill",
       "standardsCovered": [
         "math.standard.ccss.g-co-a-2",
-        "math.standard.ccss.g-co-a-4"
+        "math.standard.ccss.g-co-a-5"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3014,8 +3071,8 @@
       "title": "13h: Identify a single transformation that is equivalent to a composition of two reflections",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.g-co-a-2",
-        "math.standard.ccss.g-co-a-4"
+        "math.standard.ccss.g-co-a-5",
+        "math.standard.ccss.g-co-b-6"
       ],
       "prerequisitesMet": false,
       "independentPracticeReady": false
@@ -3024,10 +3081,7 @@
       "nodeId": "math.im1.skill.13.5.determine-whether-a-regular-polygon-will-tessellate-the-plan",
       "title": "13i: Determine whether a regular polygon will tessellate the plane by examining its interior angle measure",
       "kind": "skill",
-      "standardsCovered": [
-        "math.standard.ccss.8-g-a-4",
-        "math.standard.ccss.g-co-b-6"
-      ],
+      "standardsCovered": [],
       "prerequisitesMet": true,
       "independentPracticeReady": false
     },
@@ -3035,10 +3089,7 @@
       "nodeId": "math.im1.skill.13.5.determine-whether-a-tessellation-can-be-created-from-a-given",
       "title": "13j: Determine whether a tessellation can be created from a given figure and describe the transformation(s) used",
       "kind": "skill",
-      "standardsCovered": [
-        "math.standard.ccss.8-g-a-4",
-        "math.standard.ccss.g-co-b-6"
-      ],
+      "standardsCovered": [],
       "prerequisitesMet": false,
       "independentPracticeReady": false
     },
@@ -3047,8 +3098,7 @@
       "title": "13l: Determine whether a figure has rotational symmetry and justify the answer",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.8-g-a-2",
-        "math.standard.ccss.g-co-a-5"
+        "math.standard.ccss.g-co-a-3"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3058,8 +3108,7 @@
       "title": "13k: Identify and draw lines of symmetry for two-dimensional figures",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.8-g-a-2",
-        "math.standard.ccss.g-co-a-5"
+        "math.standard.ccss.g-co-a-3"
       ],
       "prerequisitesMet": false,
       "independentPracticeReady": false
@@ -3069,7 +3118,8 @@
       "title": "14a: Apply the Triangle Angle-Sum Theorem to find unknown interior angle measures",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.8-g-a-5"
+        "math.standard.ccss.8-g-a-5",
+        "math.standard.ccss.g-co-c-10"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3079,7 +3129,8 @@
       "title": "14b: Use the Exterior Angle Theorem to relate exterior and remote interior angles",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.8-g-a-5"
+        "math.standard.ccss.8-g-a-5",
+        "math.standard.ccss.g-co-c-10"
       ],
       "prerequisitesMet": false,
       "independentPracticeReady": false
@@ -3089,7 +3140,8 @@
       "title": "14c: Identify all congruent corresponding parts of polygons and write correct congruence statements",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.g-co-b-6"
+        "math.standard.ccss.g-co-b-6",
+        "math.standard.ccss.g-co-b-7"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3099,7 +3151,8 @@
       "title": "14d: Write two-column proofs and paragraph proofs to show that two triangles are congruent",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.g-co-b-6"
+        "math.standard.ccss.g-co-b-7",
+        "math.standard.ccss.g-srt-b-5"
       ],
       "prerequisitesMet": false,
       "independentPracticeReady": false
@@ -3109,7 +3162,8 @@
       "title": "14f: Identify the included angle and apply the SAS Congruence Postulate correctly",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.g-co-b-7"
+        "math.standard.ccss.g-srt-b-5",
+        "math.standard.ccss.g-co-b-8"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3119,7 +3173,8 @@
       "title": "14e: Write two-column, paragraph, and flow proofs to prove triangle congruence using the SSS and SAS postulates",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.g-co-b-7"
+        "math.standard.ccss.g-srt-b-5",
+        "math.standard.ccss.g-co-b-8"
       ],
       "prerequisitesMet": false,
       "independentPracticeReady": false
@@ -3129,7 +3184,8 @@
       "title": "14h: Use properties of parallel lines, midpoints, and angle bisectors to find congruent parts needed for ASA or AAS proofs",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.g-co-b-8"
+        "math.standard.ccss.g-srt-b-5",
+        "math.standard.ccss.g-co-c-9"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3139,7 +3195,8 @@
       "title": "14g: Write two-column, paragraph, and flow proofs to prove triangle congruence using the ASA and AAS theorems",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.g-co-b-8"
+        "math.standard.ccss.g-co-b-8",
+        "math.standard.ccss.g-srt-b-5"
       ],
       "prerequisitesMet": false,
       "independentPracticeReady": false
@@ -3149,7 +3206,7 @@
       "title": "14i: Apply the Leg-Leg (LL), Hypotenuse-Angle (HA), Leg-Angle (LA), and Hypotenuse-Leg (HL) theorems to prove right triangles congruent",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.g-co-c-9"
+        "math.standard.ccss.g-srt-b-5"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3159,7 +3216,7 @@
       "title": "14j: Write two-column proofs and paragraph proofs for right triangle congruence in real-world contexts",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.g-co-c-9"
+        "math.standard.ccss.g-srt-b-5"
       ],
       "prerequisitesMet": false,
       "independentPracticeReady": false
@@ -3169,7 +3226,8 @@
       "title": "14l: Solve for unknown variables using properties of isosceles and equilateral triangles",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.g-co-c-10"
+        "math.standard.ccss.g-co-c-10",
+        "math.standard.ccss.g-srt-b-5"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3179,7 +3237,8 @@
       "title": "14k: Write two-column proofs using the Isosceles Triangle Theorem and its converse",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.g-co-c-10"
+        "math.standard.ccss.g-co-c-10",
+        "math.standard.ccss.g-srt-b-5"
       ],
       "prerequisitesMet": false,
       "independentPracticeReady": false
@@ -3199,7 +3258,8 @@
       "title": "14n: Write coordinate proofs for geometric statements about triangles",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.g-gpe-b-4"
+        "math.standard.ccss.g-gpe-b-4",
+        "math.standard.ccss.g-co-c-10"
       ],
       "prerequisitesMet": false,
       "independentPracticeReady": false
@@ -3220,8 +3280,8 @@
       "title": "2c: Solve one-step equations involving addition, subtraction, multiplication, and division using the Properties of Equality",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.7-ee-b-3",
-        "math.standard.ccss.8-ee-c-7"
+        "math.standard.ccss.8-ee-c-7",
+        "math.standard.ccss.a-rei-b-3"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3231,8 +3291,8 @@
       "title": "2e: Solve multi-step linear equations using properties of equality and check solutions by substitution",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.a-ced-a-4",
-        "math.standard.ccss.a-rei-b-3"
+        "math.standard.ccss.a-rei-b-3",
+        "math.standard.ccss.a-rei-a-1"
       ],
       "prerequisitesMet": false,
       "independentPracticeReady": false,
@@ -3243,8 +3303,8 @@
       "title": "2g: Solve linear equations that have the variable on both sides of the equation, including those with fractions and grouping symbols",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.a-rei-a-1",
-        "math.standard.ccss.a-rei-b-3"
+        "math.standard.ccss.a-rei-b-3",
+        "math.standard.ccss.8-ee-c-7"
       ],
       "prerequisitesMet": false,
       "independentPracticeReady": false,
@@ -3255,8 +3315,7 @@
       "title": "2j: Graph the solution set of an absolute value equation on a number line and write absolute value equations from graphs",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.a-ced-a-1",
-        "math.standard.ccss.a-rei-a-1"
+        "math.standard.ccss.a-rei-b-3"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3266,8 +3325,7 @@
       "title": "2i: Solve absolute value equations of the form",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.a-ced-a-1",
-        "math.standard.ccss.a-rei-a-1"
+        "math.standard.ccss.a-rei-b-3"
       ],
       "prerequisitesMet": false,
       "independentPracticeReady": false
@@ -3277,8 +3335,8 @@
       "title": "2k: Solve proportions algebraically, including those with variable expressions in numerators and denominators",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.7-ee-b-3",
-        "math.standard.ccss.a-ced-a-1"
+        "math.standard.ccss.a-rei-a-2",
+        "math.standard.ccss.a-rei-b-3"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3299,8 +3357,7 @@
       "title": "3a: Express a relation as a table, a graph, a mapping, and a set of ordered pairs and identify the domain and range",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.f-if-a-1",
-        "math.standard.ccss.f-if-a-2"
+        "math.standard.ccss.f-if-a-1"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3311,7 +3368,7 @@
       "kind": "skill",
       "standardsCovered": [
         "math.standard.ccss.8-f-a-1",
-        "math.standard.ccss.8-f-a-2"
+        "math.standard.ccss.f-if-a-1"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3321,8 +3378,8 @@
       "title": "3e: Determine whether a function represented by a graph, equation, table, or real-world situation is discrete, continuous, or neither",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.8-f-b-4",
-        "math.standard.ccss.f-if-c-7"
+        "math.standard.ccss.f-if-b-5",
+        "math.standard.ccss.f-if-a-1"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3332,8 +3389,7 @@
       "title": "3g: Estimate and interpret the x- and y-intercepts of a function from its graph and describe where the function is positive and negative",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.f-if-b-4",
-        "math.standard.ccss.f-if-b-5"
+        "math.standard.ccss.f-if-b-4"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3343,8 +3399,8 @@
       "title": "3i: Identify line symmetry in the graph of a function and determine the intervals where a function is increasing, decreasing, or constant",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.f-if-c-7",
-        "math.standard.ccss.f-if-c-9"
+        "math.standard.ccss.f-if-b-4",
+        "math.standard.ccss.f-bf-b-3"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3354,8 +3410,7 @@
       "title": "3k: Sketch graphs of real-world functions from verbal descriptions, identifying intercepts, intervals of increase and decrease, end behavior, extrema, and symmetry",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.f-bf-a-1",
-        "math.standard.ccss.f-if-c-8"
+        "math.standard.ccss.f-if-b-4"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3365,8 +3420,7 @@
       "title": "4a: Graph linear equations by making a table of values and by finding and plotting the x- and y-intercepts",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.8-f-a-1",
-        "math.standard.ccss.8-f-b-4"
+        "math.standard.ccss.f-if-c-7a"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3376,8 +3430,8 @@
       "title": "4c: Calculate the rate of change from tables, graphs, and real-world data and compute the slope of a line passing through two given points",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.8-f-a-2",
-        "math.standard.ccss.f-if-b-6"
+        "math.standard.ccss.f-if-b-6",
+        "math.standard.ccss.8-f-b-4"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3387,8 +3441,8 @@
       "title": "4e: Interpret slope and rate of change in real-world contexts including grade, elevation, and positioning",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.8-f-a-2",
-        "math.standard.ccss.f-if-b-6"
+        "math.standard.ccss.f-if-b-6",
+        "math.standard.ccss.f-le-b-5"
       ],
       "prerequisitesMet": false,
       "independentPracticeReady": false
@@ -3398,8 +3452,8 @@
       "title": "4f: Write linear equations in slope-intercept form given the slope and y-intercept and rewrite linear equations from standard form into slope-intercept form",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.8-f-b-4",
-        "math.standard.ccss.f-if-c-8"
+        "math.standard.ccss.f-if-c-8",
+        "math.standard.ccss.a-ced-a-2"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3409,7 +3463,6 @@
       "title": "4h: Describe translations, dilations, and reflections of linear functions in relation to the parent function f(x) = x",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.f-bf-a-1",
         "math.standard.ccss.f-bf-b-3"
       ],
       "prerequisitesMet": true,
@@ -3420,7 +3473,6 @@
       "title": "4j: Determine whether a given sequence is arithmetic and justify the reasoning using the common difference",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.f-bf-a-2",
         "math.standard.ccss.f-le-a-1"
       ],
       "prerequisitesMet": true,
@@ -3431,8 +3483,8 @@
       "title": "4l: Graph piecewise-defined functions and step functions (greatest integer functions) and identify their domain and range",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.a-ced-a-2",
-        "math.standard.ccss.f-if-c-7"
+        "math.standard.ccss.f-if-c-7b",
+        "math.standard.ccss.f-if-b-5"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3442,8 +3494,8 @@
       "title": "4n: Describe translations, dilations, and reflections of absolute value functions from their equations and graph absolute value functions",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.f-bf-a-1",
-        "math.standard.ccss.f-if-c-9"
+        "math.standard.ccss.f-bf-b-3",
+        "math.standard.ccss.f-if-c-7b"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3453,8 +3505,9 @@
       "title": "5a: Write linear equations in slope-intercept form given a point and a slope and given two points",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.a-ced-a-1",
-        "math.standard.ccss.a-rei-d-10"
+        "math.standard.ccss.f-le-a-2",
+        "math.standard.ccss.8-f-b-4",
+        "math.standard.ccss.a-ced-a-2"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3464,8 +3517,8 @@
       "title": "5c: Write linear equations in point-slope form given a point and a slope or two points and convert equations between point-slope, slope-intercept, and standard forms",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.a-ced-a-1",
-        "math.standard.ccss.a-ced-a-2"
+        "math.standard.ccss.a-ced-a-2",
+        "math.standard.ccss.a-ced-a-4"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3486,7 +3539,6 @@
       "title": "5g: Distinguish between correlation and causation in real-world contexts and explain reasoning for whether a relationship is merely correlated or causal, identifying possible lurking variables",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.8-sp-a-2",
         "math.standard.ccss.s-id-c-9"
       ],
       "prerequisitesMet": true,
@@ -3497,8 +3549,9 @@
       "title": "5h: Use technology to calculate the equation of a best-fit line and the correlation coefficient for a bivariate data set and interpret the correlation coefficient r in context",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.s-id-c-7",
-        "math.standard.ccss.s-id-c-8"
+        "math.standard.ccss.s-id-c-8",
+        "math.standard.ccss.s-id-b-6a",
+        "math.standard.ccss.s-id-b-6c"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3508,8 +3561,9 @@
       "title": "5j: Find the inverse of a relation given its graph, table, or set of ordered pairs and find the inverse of a linear function algebraically using the switch-and-solve method",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.f-bf-a-1",
-        "math.standard.ccss.f-bf-b-3"
+        "math.standard.ccss.f-bf-b-4",
+        "math.standard.ccss.f-bf-b-4a",
+        "math.standard.ccss.f-bf-b-4c"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3519,8 +3573,8 @@
       "title": "6a: Graph the solution set of a one-step inequality on a number line and write an inequality that matches a given number-line graph",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.6-ee-b-5",
-        "math.standard.ccss.a-rei-b-3"
+        "math.standard.ccss.a-rei-b-3",
+        "math.standard.ccss.6-ee-b-8"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3530,7 +3584,8 @@
       "title": "6c: Solve multi-step linear inequalities using the Distributive Property, combining like terms, and inverse operations",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.a-rei-b-3"
+        "math.standard.ccss.a-rei-b-3",
+        "math.standard.ccss.6-ee-a-3"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3540,7 +3595,6 @@
       "title": "6e: Solve compound inequalities involving \"and\" and \"or\" and express the solution algebraically",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.7-ee-b-4",
         "math.standard.ccss.a-rei-b-3"
       ],
       "prerequisitesMet": true,
@@ -3551,7 +3605,6 @@
       "title": "6g: Solve absolute value inequalities and rewrite them as compound inequalities using and or or",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.7-ee-b-4",
         "math.standard.ccss.a-rei-b-3"
       ],
       "prerequisitesMet": true,
@@ -3696,7 +3749,6 @@
       "title": "6k: Write systems of inequalities that correspond to a given graph and determine whether an ordered pair is a solution to a system without graphing",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.a-ced-a-3",
         "math.standard.ccss.a-rei-d-12"
       ],
       "prerequisitesMet": true,
@@ -3709,7 +3761,7 @@
       "kind": "skill",
       "standardsCovered": [
         "math.standard.ccss.8-ee-c-8",
-        "math.standard.ccss.a-rei-d-10"
+        "math.standard.ccss.a-rei-c-6"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false,
@@ -3720,7 +3772,8 @@
       "title": "7c: Solve systems of linear equations using the substitution method",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.a-rei-c-6"
+        "math.standard.ccss.a-rei-c-6",
+        "math.standard.ccss.8-ee-c-8"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3730,7 +3783,8 @@
       "title": "7e: Solve systems of linear equations using elimination by addition or subtraction and recognize when adding or subtracting equations will eliminate a variable",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.a-rei-c-6"
+        "math.standard.ccss.a-rei-c-6",
+        "math.standard.ccss.a-rei-c-5"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3740,7 +3794,8 @@
       "title": "7g: Solve systems of linear equations using elimination when multiplication of one or both equations is required",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.a-rei-c-5"
+        "math.standard.ccss.a-rei-c-5",
+        "math.standard.ccss.a-rei-c-6"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3750,7 +3805,6 @@
       "title": "7i: Graph systems of linear inequalities and identify the overlapping solution region (feasible region)",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.a-ced-a-3",
         "math.standard.ccss.a-rei-d-12"
       ],
       "prerequisitesMet": true,
@@ -3761,7 +3815,6 @@
       "title": "8a: Identify exponential behavior from data using common ratios",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.f-if-c-7e",
         "math.standard.ccss.f-le-a-1"
       ],
       "prerequisitesMet": true,
@@ -3772,7 +3825,6 @@
       "title": "8c: Describe transformations of exponential functions verbally and in function notation",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.f-bf-a-1",
         "math.standard.ccss.f-bf-b-3"
       ],
       "prerequisitesMet": true,
@@ -3783,7 +3835,6 @@
       "title": "8d: Write equations for transformed exponential functions given a graph",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.f-bf-a-1",
         "math.standard.ccss.f-bf-b-3"
       ],
       "prerequisitesMet": false,
@@ -3794,8 +3845,7 @@
       "title": "8f: Apply the compound-interest formula to investment and depreciation problems",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.a-ced-a-1",
-        "math.standard.ccss.f-le-a-2"
+        "math.standard.ccss.f-if-a-2"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3805,7 +3855,6 @@
       "title": "8e: Write an exponential function given two points on its graph",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.a-ced-a-1",
         "math.standard.ccss.f-le-a-2"
       ],
       "prerequisitesMet": false,
@@ -3816,8 +3865,8 @@
       "title": "8g: Rewrite exponential functions so rates share the same time unit for direct comparison",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.f-le-a-4",
-        "math.standard.ccss.f-le-b-5"
+        "math.standard.ccss.a-sse-b-3c",
+        "math.standard.ccss.f-if-c-8"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3827,8 +3876,7 @@
       "title": "8h: Determine whether a given sequence is geometric by checking for a constant common ratio",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.f-bf-a-2",
-        "math.standard.ccss.f-if-a-3"
+        "math.standard.ccss.f-le-a-1"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3839,7 +3887,8 @@
       "kind": "skill",
       "standardsCovered": [
         "math.standard.ccss.f-bf-a-2",
-        "math.standard.ccss.f-if-a-3"
+        "math.standard.ccss.f-le-a-2",
+        "math.standard.ccss.f-if-a-2"
       ],
       "prerequisitesMet": false,
       "independentPracticeReady": false
@@ -3849,8 +3898,7 @@
       "title": "8k: Convert between recursive and explicit formulas for arithmetic and geometric sequences",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.f-bf-a-2",
-        "math.standard.ccss.f-if-a-3"
+        "math.standard.ccss.f-bf-a-2"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3871,7 +3919,8 @@
       "title": "9a: Calculate the mean, median, and mode of a data set",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.s-id-a-2"
+        "math.standard.ccss.s-id-a-2",
+        "math.standard.ccss.6-sp-b-5c"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3881,8 +3930,8 @@
       "title": "9c: Analyze data displays to draw conclusions and answer questions about a data set",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.6-sp-b-4",
-        "math.standard.ccss.s-id-a-1"
+        "math.standard.ccss.s-id-a-3",
+        "math.standard.ccss.6-sp-b-5"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3893,7 +3942,8 @@
       "kind": "skill",
       "standardsCovered": [
         "math.standard.ccss.6-sp-b-4",
-        "math.standard.ccss.s-id-a-1"
+        "math.standard.ccss.s-id-a-1",
+        "math.standard.ccss.3-md-b-3"
       ],
       "prerequisitesMet": false,
       "independentPracticeReady": false
@@ -3903,7 +3953,9 @@
       "title": "9d: Identify sample bias in survey and sampling methods and explain how it affects results",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.s-ic-a-1"
+        "math.standard.ccss.s-ic-a-1",
+        "math.standard.ccss.s-ic-b-3",
+        "math.standard.ccss.s-ic-b-6"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3913,7 +3965,8 @@
       "title": "9e: Recognize biased survey questions and identify whose interests they may serve",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.s-ic-a-1"
+        "math.standard.ccss.s-ic-b-6",
+        "math.standard.ccss.s-ic-b-3"
       ],
       "prerequisitesMet": false,
       "independentPracticeReady": false
@@ -3923,8 +3976,8 @@
       "title": "9f: Calculate the range, interquartile range, and standard deviation of a data set",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.6-sp-b-5d",
-        "math.standard.ccss.s-id-a-2"
+        "math.standard.ccss.s-id-a-2",
+        "math.standard.ccss.6-sp-b-5c"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3934,8 +3987,9 @@
       "title": "9g: Determine the five-number summary and construct a box plot from a data set",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.6-sp-b-5d",
-        "math.standard.ccss.s-id-a-2"
+        "math.standard.ccss.s-id-a-1",
+        "math.standard.ccss.6-sp-b-5c",
+        "math.standard.ccss.6-sp-b-4"
       ],
       "prerequisitesMet": false,
       "independentPracticeReady": false
@@ -3945,8 +3999,8 @@
       "title": "9i: Choose appropriate measures of center and spread based on whether a distribution is symmetric or skewed",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.6-sp-b-5",
-        "math.standard.ccss.s-id-a-3"
+        "math.standard.ccss.s-id-a-2",
+        "math.standard.ccss.6-sp-b-5d"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3956,8 +4010,9 @@
       "title": "9h: Construct and interpret histograms and box plots to visualize the shape of a data distribution",
       "kind": "skill",
       "standardsCovered": [
-        "math.standard.ccss.6-sp-b-5",
-        "math.standard.ccss.s-id-a-3"
+        "math.standard.ccss.s-id-a-3",
+        "math.standard.ccss.s-id-a-1",
+        "math.standard.ccss.6-sp-b-4"
       ],
       "prerequisitesMet": false,
       "independentPracticeReady": false
@@ -3968,7 +4023,8 @@
       "kind": "skill",
       "standardsCovered": [
         "math.standard.ccss.s-id-a-2",
-        "math.standard.ccss.s-id-a-3"
+        "math.standard.ccss.s-id-a-3",
+        "math.standard.ccss.s-id-a-1"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false
@@ -3979,7 +4035,8 @@
       "kind": "skill",
       "standardsCovered": [
         "math.standard.ccss.s-id-a-2",
-        "math.standard.ccss.s-id-a-3"
+        "math.standard.ccss.s-id-a-3",
+        "math.standard.ccss.6-sp-b-5c"
       ],
       "prerequisitesMet": false,
       "independentPracticeReady": false
@@ -3990,7 +4047,7 @@
       "kind": "skill",
       "standardsCovered": [
         "math.standard.ccss.s-id-b-5",
-        "math.standard.ccss.s-id-b-6"
+        "math.standard.ccss.s-cp-a-4"
       ],
       "prerequisitesMet": true,
       "independentPracticeReady": false

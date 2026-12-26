@@ -3,9 +3,11 @@
 **Generated**: 2026-05-10
 **Updated**: 2026-12-26
 **Track**: skill-rollout-im1 (T9)
-**Current inventory**: 1125 canonical nodes. The edge artifact contains 1125 embedded nodes and 3,192 edges. Both embedded catalogs use the current draft nodes and 101 canonical standard nodes. Their node content now agrees with these sources. Review status remains separate from canonical approval. The frozen validation result appears below.
+**Current inventory**: 1133 canonical nodes. The edge artifact contains 1133 embedded nodes and 3,302 edges. Both embedded catalogs use the current draft nodes and 109 canonical standard nodes. Their node content now agrees with these sources. Review status remains separate from canonical approval. The frozen validation result appears below.
 
-The 101 standards now include definitions. The review added 537 draft links for 359 skills and 43 draft links for 29 worked examples. A component link identifies only part of a standard. A worked example cannot establish student mastery. Keep the count classification in Lesson 9.2 in review. Examples 4.2.013, 10.3.008 and 10.3.009 have no supported link to the proposed standard.
+The 109 standards include definitions. The 478 linked skills have 753 draft links. Of these, 282 are direct and 471 cover part of a standard. The course keeps 21 skill exceptions and three worked example exceptions. A worked example cannot establish student mastery. Check the 22 possible links in the review queue before using them. These include the count classification in Lesson 9.2.
+
+The [December review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#review-im1-lesson-suggestions-on-26-december) retained the original approval status of every skill. The review removed 133 lesson suggestions from the active links. The two other suggestions now cite the task. The graph adds 131 links from the shared review. Keep the two previous Lesson 1.1 rejections.
 
 Lesson 10.4 retains one link to each distance skill. The two links cite the worksheet problems. The review removed the two duplicate links from the lesson sequence.
 

@@ -280,8 +280,7 @@
         "math.im1.example.1.3.015"
       ],
       "alignmentNodeIds": [
-        "math.standard.ccss.6-ee-a-2",
-        "math.standard.ccss.6-ee-a-3"
+        "math.standard.ccss.a-rei-a-1"
       ],
       "rendererKey": "fill-in-the-blank",
       "rendererModeMap": {
@@ -381,8 +380,7 @@
         "math.im1.example.1.4.020"
       ],
       "alignmentNodeIds": [
-        "math.standard.ccss.6-ee-a-3",
-        "math.standard.ccss.7-ee-a-1"
+        "math.standard.ccss.6-ee-a-3"
       ],
       "rendererKey": "step-by-step-solver",
       "rendererModeMap": {
@@ -624,8 +622,8 @@
         "math.im1.example.1.6.032"
       ],
       "alignmentNodeIds": [
-        "math.standard.ccss.6-ee-a-2",
-        "math.standard.ccss.a-ced-a-1"
+        "math.standard.ccss.n-q-a-2",
+        "math.standard.ccss.7-ee-b-3"
       ],
       "rendererKey": "comprehension-quiz",
       "rendererModeMap": {
@@ -751,9 +749,7 @@
       "sourceNodeIds": [
         "math.im1.example.10.1.002"
       ],
-      "alignmentNodeIds": [
-        "math.standard.ccss.g-co-a-1"
-      ],
+      "alignmentNodeIds": [],
       "exceptions": [
         {
           "type": "generator",
@@ -770,9 +766,7 @@
     {
       "nodeId": "math.im1.skill.10.1.understand-the-structure-of-an-axiomatic-system-and-distingu",
       "sourceNodeIds": [],
-      "alignmentNodeIds": [
-        "math.standard.ccss.g-co-a-1"
-      ],
+      "alignmentNodeIds": [],
       "exceptions": [
         {
           "type": "generator",
@@ -903,7 +897,9 @@
         "math.im1.lesson.10.4"
       ],
       "alignmentNodeIds": [
-        "math.standard.ccss.g-mg-a-1"
+        "math.standard.ccss.g-mg-a-1",
+        "math.standard.ccss.8-g-b-8",
+        "math.standard.ccss.g-gpe-b-7"
       ],
       "rendererKey": "step-by-step-solver",
       "rendererModeMap": {
@@ -955,7 +951,6 @@
       "nodeId": "math.im1.skill.10.5.find-the-coordinate-of-a-point-located-at-a-fractional-dista",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.g-gpe-b-4",
         "math.standard.ccss.g-gpe-b-6"
       ],
       "rendererKey": "graphing-explorer",
@@ -984,7 +979,6 @@
       "nodeId": "math.im1.skill.10.5.locate-a-point-that-divides-a-segment-on-a-number-line-in-a",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.g-gpe-b-4",
         "math.standard.ccss.g-gpe-b-6"
       ],
       "rendererKey": "step-by-step-solver",
@@ -1015,7 +1009,6 @@
         "math.im1.lesson.10.4"
       ],
       "alignmentNodeIds": [
-        "math.standard.ccss.g-gpe-b-5",
         "math.standard.ccss.g-gpe-b-6"
       ],
       "rendererKey": "graphing-explorer",
@@ -1044,8 +1037,7 @@
       "nodeId": "math.im1.skill.10.7.find-the-coordinates-of-a-missing-endpoint-when-the-midpoint",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.g-co-c-9",
-        "math.standard.ccss.g-gpe-b-4"
+        "math.standard.ccss.g-gpe-b-6"
       ],
       "rendererKey": "graphing-explorer",
       "rendererModeMap": {
@@ -1073,8 +1065,7 @@
       "nodeId": "math.im1.skill.10.7.use-the-midpoint-formula-to-find-the-coordinates-of-the-midp",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.g-co-c-9",
-        "math.standard.ccss.g-gpe-b-4"
+        "math.standard.ccss.g-gpe-b-6"
       ],
       "rendererKey": "graphing-explorer",
       "rendererModeMap": {
@@ -1103,7 +1094,7 @@
       "sourceNodeIds": [],
       "alignmentNodeIds": [
         "math.standard.ccss.g-co-a-1",
-        "math.standard.ccss.g-co-b-6"
+        "math.standard.ccss.a-ced-a-1"
       ],
       "rendererKey": "fill-in-the-blank",
       "rendererModeMap": {
@@ -1131,8 +1122,7 @@
       "nodeId": "math.im1.skill.11.1.identify-and-name-the-parts-of-an-angle-including-the-vertex",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.g-co-a-1",
-        "math.standard.ccss.g-co-b-6"
+        "math.standard.ccss.g-co-a-1"
       ],
       "rendererKey": "graphing-explorer",
       "rendererModeMap": {
@@ -1160,8 +1150,8 @@
       "nodeId": "math.im1.skill.11.2.solve-problems-involving-complementary-supplementary-and-ver",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.g-co-a-1",
-        "math.standard.ccss.g-co-b-7"
+        "math.standard.ccss.7-g-b-5",
+        "math.standard.ccss.g-co-c-9"
       ],
       "rendererKey": "step-by-step-solver",
       "rendererModeMap": {
@@ -1190,7 +1180,7 @@
       "sourceNodeIds": [],
       "alignmentNodeIds": [
         "math.standard.ccss.g-co-a-1",
-        "math.standard.ccss.g-co-b-7"
+        "math.standard.ccss.7-g-b-5"
       ],
       "rendererKey": "step-by-step-solver",
       "rendererModeMap": {
@@ -1247,8 +1237,9 @@
       "nodeId": "math.im1.skill.11.3.calculate-the-perimeter-circumference-and-area-of-two-dimens",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.g-gpe-b-4",
-        "math.standard.ccss.g-gpe-b-7"
+        "math.standard.ccss.g-gpe-b-7",
+        "math.standard.ccss.7-g-b-4",
+        "math.standard.ccss.7-g-b-6"
       ],
       "rendererKey": "graphing-explorer",
       "rendererModeMap": {
@@ -1276,7 +1267,6 @@
       "nodeId": "math.im1.skill.11.4.apply-reflections-translations-and-rotations-to-figures-on-t",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.g-co-a-2",
         "math.standard.ccss.g-co-a-5"
       ],
       "rendererKey": "graphing-explorer",
@@ -1305,8 +1295,8 @@
       "nodeId": "math.im1.skill.11.4.identify-rigid-motions-reflection-translation-rotation-from",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.g-co-a-2",
-        "math.standard.ccss.g-co-a-5"
+        "math.standard.ccss.g-co-a-5",
+        "math.standard.ccss.g-co-b-6"
       ],
       "rendererKey": "graphing-explorer",
       "rendererModeMap": {
@@ -1335,7 +1325,8 @@
       "sourceNodeIds": [],
       "alignmentNodeIds": [
         "math.standard.ccss.g-gmd-a-3",
-        "math.standard.ccss.g-gmd-b-4"
+        "math.standard.ccss.7-g-b-6",
+        "math.standard.ccss.g-mg-a-1"
       ],
       "rendererKey": "step-by-step-solver",
       "rendererModeMap": {
@@ -1363,8 +1354,7 @@
       "nodeId": "math.im1.skill.11.5.identify-and-classify-three-dimensional-figures-as-polyhedra",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.g-gmd-a-3",
-        "math.standard.ccss.g-gmd-b-4"
+        "math.standard.ccss.g-mg-a-1"
       ],
       "rendererKey": "fill-in-the-blank",
       "rendererModeMap": {
@@ -1420,7 +1410,8 @@
       "nodeId": "math.im1.skill.11.6.use-nets-to-identify-solids-find-surface-area-and-construct",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.g-mg-a-1"
+        "math.standard.ccss.g-mg-a-1",
+        "math.standard.ccss.6-g-a-4"
       ],
       "rendererKey": "comprehension-quiz",
       "rendererModeMap": {
@@ -1447,10 +1438,7 @@
     {
       "nodeId": "math.im1.skill.11.7.distinguish-between-accuracy-and-precision-in-measurement-co",
       "sourceNodeIds": [],
-      "alignmentNodeIds": [
-        "math.standard.ccss.g-mg-a-2",
-        "math.standard.ccss.g-mg-a-3"
-      ],
+      "alignmentNodeIds": [],
       "rendererKey": "fill-in-the-blank",
       "rendererModeMap": {
         "worked": "fill-in-the-blank",
@@ -1476,10 +1464,7 @@
     {
       "nodeId": "math.im1.skill.11.8.count-the-number-of-significant-digits-in-a-given-measuremen",
       "sourceNodeIds": [],
-      "alignmentNodeIds": [
-        "math.standard.ccss.g-mg-a-2",
-        "math.standard.ccss.g-mg-a-3"
-      ],
+      "alignmentNodeIds": [],
       "rendererKey": "fill-in-the-blank",
       "rendererModeMap": {
         "worked": "fill-in-the-blank",
@@ -1505,9 +1490,7 @@
     {
       "nodeId": "math.im1.skill.12.1.determine-whether-a-given-conjecture-is-true-or-false",
       "sourceNodeIds": [],
-      "alignmentNodeIds": [
-        "math.standard.ccss.g-co-a-1"
-      ],
+      "alignmentNodeIds": [],
       "rendererKey": "fill-in-the-blank",
       "rendererModeMap": {
         "worked": "fill-in-the-blank",
@@ -1534,7 +1517,8 @@
       "nodeId": "math.im1.skill.12.1.recognize-patterns-in-numerical-geometric-and-real-world-seq",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.g-co-a-1"
+        "math.standard.ccss.f-if-a-3",
+        "math.standard.ccss.f-bf-a-2"
       ],
       "rendererKey": "fill-in-the-blank",
       "rendererModeMap": {
@@ -1562,7 +1546,8 @@
       "nodeId": "math.im1.skill.12.10.find-the-distance-from-a-point-to-a-line-in-the-coordinate-p",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.g-gpe-b-4"
+        "math.standard.ccss.g-gpe-b-5",
+        "math.standard.ccss.8-g-b-8"
       ],
       "rendererKey": "graphing-explorer",
       "rendererModeMap": {
@@ -1589,9 +1574,7 @@
     {
       "nodeId": "math.im1.skill.12.2.determine-the-truth-value-of-compound-statements-formed-by-c",
       "sourceNodeIds": [],
-      "alignmentNodeIds": [
-        "math.standard.ccss.g-co-a-3"
-      ],
+      "alignmentNodeIds": [],
       "rendererKey": "fill-in-the-blank",
       "rendererModeMap": {
         "worked": "fill-in-the-blank",
@@ -1617,9 +1600,7 @@
     {
       "nodeId": "math.im1.skill.12.2.identify-the-hypothesis-and-conclusion-of-a-conditional-stat",
       "sourceNodeIds": [],
-      "alignmentNodeIds": [
-        "math.standard.ccss.g-co-a-3"
-      ],
+      "alignmentNodeIds": [],
       "rendererKey": "fill-in-the-blank",
       "rendererModeMap": {
         "worked": "fill-in-the-blank",
@@ -1645,9 +1626,7 @@
     {
       "nodeId": "math.im1.skill.12.3.apply-the-law-of-detachment-and-the-law-of-syllogism-to-draw",
       "sourceNodeIds": [],
-      "alignmentNodeIds": [
-        "math.standard.ccss.g-co-a-2"
-      ],
+      "alignmentNodeIds": [],
       "rendererKey": "fill-in-the-blank",
       "rendererModeMap": {
         "worked": "fill-in-the-blank",
@@ -1673,9 +1652,7 @@
     {
       "nodeId": "math.im1.skill.12.3.distinguish-between-inductive-and-deductive-reasoning-in-giv",
       "sourceNodeIds": [],
-      "alignmentNodeIds": [
-        "math.standard.ccss.g-co-a-2"
-      ],
+      "alignmentNodeIds": [],
       "rendererKey": "fill-in-the-blank",
       "rendererModeMap": {
         "worked": "fill-in-the-blank",
@@ -1727,7 +1704,8 @@
       "nodeId": "math.im1.skill.12.4.write-two-column-proofs-using-given-information-definitions",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.g-co-a-4"
+        "math.standard.ccss.g-co-c-9",
+        "math.standard.ccss.g-co-a-1"
       ],
       "rendererKey": "fill-in-the-blank",
       "rendererModeMap": {
@@ -1755,7 +1733,8 @@
       "nodeId": "math.im1.skill.12.5.complete-two-column-proofs-by-supplying-missing-statements-a",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.g-co-b-6"
+        "math.standard.ccss.g-co-c-9",
+        "math.standard.ccss.g-co-a-1"
       ],
       "rendererKey": "fill-in-the-blank",
       "rendererModeMap": {
@@ -1783,7 +1762,8 @@
       "nodeId": "math.im1.skill.12.6.write-two-column-proofs-to-justify-angle-relationships-inclu",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.g-co-b-7"
+        "math.standard.ccss.g-co-c-9",
+        "math.standard.ccss.g-co-a-1"
       ],
       "rendererKey": "fill-in-the-blank",
       "rendererModeMap": {
@@ -1811,7 +1791,8 @@
       "nodeId": "math.im1.skill.12.7.classify-angle-pairs-formed-by-two-lines-cut-by-a-transversa",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.g-co-a-5"
+        "math.standard.ccss.8-g-a-5",
+        "math.standard.ccss.g-co-c-9"
       ],
       "rendererKey": "fill-in-the-blank",
       "rendererModeMap": {
@@ -1839,7 +1820,8 @@
       "nodeId": "math.im1.skill.12.7.use-properties-of-parallel-lines-and-transversals-to-find-un",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.g-co-a-5"
+        "math.standard.ccss.8-g-a-5",
+        "math.standard.ccss.g-co-c-9"
       ],
       "rendererKey": "fill-in-the-blank",
       "rendererModeMap": {
@@ -1867,7 +1849,8 @@
       "nodeId": "math.im1.skill.12.8.calculate-the-slope-of-a-line-through-two-given-points-and-i",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.g-gpe-b-5"
+        "math.standard.ccss.f-if-b-6",
+        "math.standard.ccss.8-f-b-4"
       ],
       "rendererKey": "comprehension-quiz",
       "rendererModeMap": {
@@ -1923,7 +1906,8 @@
       "nodeId": "math.im1.skill.12.9.apply-parallel-line-theorems-to-solve-real-world-and-geometr",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.g-co-a-4"
+        "math.standard.ccss.g-co-c-9",
+        "math.standard.ccss.8-g-a-5"
       ],
       "rendererKey": "fill-in-the-blank",
       "rendererModeMap": {
@@ -1951,7 +1935,8 @@
       "nodeId": "math.im1.skill.12.9.use-angle-relationships-formed-by-a-transversal-to-prove-tha",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.g-co-a-4"
+        "math.standard.ccss.g-co-c-9",
+        "math.standard.ccss.8-g-a-5"
       ],
       "rendererKey": "fill-in-the-blank",
       "rendererModeMap": {
@@ -1979,8 +1964,8 @@
       "nodeId": "math.im1.skill.13.1.determine-the-coordinates-of-the-image-of-a-point-after-a-re",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.8-g-a-1",
-        "math.standard.ccss.g-co-a-2"
+        "math.standard.ccss.g-co-a-2",
+        "math.standard.ccss.8-g-a-3"
       ],
       "rendererKey": "graphing-explorer",
       "rendererModeMap": {
@@ -2008,8 +1993,8 @@
       "nodeId": "math.im1.skill.13.1.graph-the-image-of-a-figure-after-a-reflection-over-a-given",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.8-g-a-1",
-        "math.standard.ccss.g-co-a-2"
+        "math.standard.ccss.g-co-a-5",
+        "math.standard.ccss.8-g-a-3"
       ],
       "rendererKey": "graphing-explorer",
       "rendererModeMap": {
@@ -2037,8 +2022,8 @@
       "nodeId": "math.im1.skill.13.2.determine-whether-a-given-transformation-between-two-figures",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.8-g-a-1",
-        "math.standard.ccss.g-co-a-2"
+        "math.standard.ccss.g-co-a-2",
+        "math.standard.ccss.g-co-b-6"
       ],
       "rendererKey": "graphing-explorer",
       "rendererModeMap": {
@@ -2066,8 +2051,9 @@
       "nodeId": "math.im1.skill.13.2.find-the-translation-vector-that-maps-a-preimage-to-its-imag",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.8-g-a-1",
-        "math.standard.ccss.g-co-a-2"
+        "math.standard.ccss.8-g-a-3",
+        "math.standard.ccss.g-co-a-4",
+        "math.standard.ccss.g-co-b-6"
       ],
       "rendererKey": "graphing-explorer",
       "rendererModeMap": {
@@ -2096,7 +2082,8 @@
       "sourceNodeIds": [],
       "alignmentNodeIds": [
         "math.standard.ccss.8-g-a-1",
-        "math.standard.ccss.g-co-a-2"
+        "math.standard.ccss.g-co-a-2",
+        "math.standard.ccss.g-co-b-6"
       ],
       "rendererKey": "graphing-explorer",
       "rendererModeMap": {
@@ -2124,8 +2111,8 @@
       "nodeId": "math.im1.skill.13.3.graph-the-image-of-a-polygon-after-a-rotation-of-90-180-or-2",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.8-g-a-1",
-        "math.standard.ccss.g-co-a-2"
+        "math.standard.ccss.g-co-a-5",
+        "math.standard.ccss.8-g-a-3"
       ],
       "rendererKey": "graphing-explorer",
       "rendererModeMap": {
@@ -2154,7 +2141,7 @@
       "sourceNodeIds": [],
       "alignmentNodeIds": [
         "math.standard.ccss.g-co-a-2",
-        "math.standard.ccss.g-co-a-4"
+        "math.standard.ccss.g-co-a-5"
       ],
       "rendererKey": "graphing-explorer",
       "rendererModeMap": {
@@ -2182,8 +2169,8 @@
       "nodeId": "math.im1.skill.13.4.identify-a-single-transformation-that-is-equivalent-to-a-com",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.g-co-a-2",
-        "math.standard.ccss.g-co-a-4"
+        "math.standard.ccss.g-co-a-5",
+        "math.standard.ccss.g-co-b-6"
       ],
       "rendererKey": "graphing-explorer",
       "rendererModeMap": {
@@ -2210,10 +2197,7 @@
     {
       "nodeId": "math.im1.skill.13.5.determine-whether-a-regular-polygon-will-tessellate-the-plan",
       "sourceNodeIds": [],
-      "alignmentNodeIds": [
-        "math.standard.ccss.8-g-a-4",
-        "math.standard.ccss.g-co-b-6"
-      ],
+      "alignmentNodeIds": [],
       "rendererKey": "step-by-step-solver",
       "rendererModeMap": {
         "worked": "step-by-step-solver",
@@ -2239,10 +2223,7 @@
     {
       "nodeId": "math.im1.skill.13.5.determine-whether-a-tessellation-can-be-created-from-a-given",
       "sourceNodeIds": [],
-      "alignmentNodeIds": [
-        "math.standard.ccss.8-g-a-4",
-        "math.standard.ccss.g-co-b-6"
-      ],
+      "alignmentNodeIds": [],
       "rendererKey": "graphing-explorer",
       "rendererModeMap": {
         "worked": "graphing-explorer",
@@ -2269,8 +2250,7 @@
       "nodeId": "math.im1.skill.13.6.determine-whether-a-figure-has-rotational-symmetry-and-justi",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.8-g-a-2",
-        "math.standard.ccss.g-co-a-5"
+        "math.standard.ccss.g-co-a-3"
       ],
       "rendererKey": "graphing-explorer",
       "rendererModeMap": {
@@ -2298,8 +2278,7 @@
       "nodeId": "math.im1.skill.13.6.identify-and-draw-lines-of-symmetry-for-two-dimensional-figu",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.8-g-a-2",
-        "math.standard.ccss.g-co-a-5"
+        "math.standard.ccss.g-co-a-3"
       ],
       "rendererKey": "graphing-explorer",
       "rendererModeMap": {
@@ -2327,7 +2306,8 @@
       "nodeId": "math.im1.skill.14.1.apply-the-triangle-angle-sum-theorem-to-find-unknown-interio",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.8-g-a-5"
+        "math.standard.ccss.8-g-a-5",
+        "math.standard.ccss.g-co-c-10"
       ],
       "rendererKey": "fill-in-the-blank",
       "rendererModeMap": {
@@ -2355,7 +2335,8 @@
       "nodeId": "math.im1.skill.14.1.use-the-exterior-angle-theorem-to-relate-exterior-and-remote",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.8-g-a-5"
+        "math.standard.ccss.8-g-a-5",
+        "math.standard.ccss.g-co-c-10"
       ],
       "rendererKey": "fill-in-the-blank",
       "rendererModeMap": {
@@ -2383,7 +2364,8 @@
       "nodeId": "math.im1.skill.14.2.identify-all-congruent-corresponding-parts-of-polygons-and-w",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.g-co-b-6"
+        "math.standard.ccss.g-co-b-6",
+        "math.standard.ccss.g-co-b-7"
       ],
       "rendererKey": "fill-in-the-blank",
       "rendererModeMap": {
@@ -2411,7 +2393,8 @@
       "nodeId": "math.im1.skill.14.2.write-two-column-proofs-and-paragraph-proofs-to-show-that-tw",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.g-co-b-6"
+        "math.standard.ccss.g-co-b-7",
+        "math.standard.ccss.g-srt-b-5"
       ],
       "rendererKey": "graphing-explorer",
       "rendererModeMap": {
@@ -2439,7 +2422,8 @@
       "nodeId": "math.im1.skill.14.3.identify-the-included-angle-and-apply-the-sas-congruence-pos",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.g-co-b-7"
+        "math.standard.ccss.g-srt-b-5",
+        "math.standard.ccss.g-co-b-8"
       ],
       "rendererKey": "fill-in-the-blank",
       "rendererModeMap": {
@@ -2467,7 +2451,8 @@
       "nodeId": "math.im1.skill.14.3.write-two-column-paragraph-and-flow-proofs-to-prove-triangle",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.g-co-b-7"
+        "math.standard.ccss.g-srt-b-5",
+        "math.standard.ccss.g-co-b-8"
       ],
       "rendererKey": "graphing-explorer",
       "rendererModeMap": {
@@ -2495,7 +2480,8 @@
       "nodeId": "math.im1.skill.14.4.use-properties-of-parallel-lines-midpoints-and-angle-bisecto",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.g-co-b-8"
+        "math.standard.ccss.g-srt-b-5",
+        "math.standard.ccss.g-co-c-9"
       ],
       "rendererKey": "fill-in-the-blank",
       "rendererModeMap": {
@@ -2523,7 +2509,8 @@
       "nodeId": "math.im1.skill.14.4.write-two-column-paragraph-and-flow-proofs-to-prove-triangle-2",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.g-co-b-8"
+        "math.standard.ccss.g-co-b-8",
+        "math.standard.ccss.g-srt-b-5"
       ],
       "rendererKey": "graphing-explorer",
       "rendererModeMap": {
@@ -2551,7 +2538,7 @@
       "nodeId": "math.im1.skill.14.5.apply-the-leg-leg-ll-hypotenuse-angle-ha-leg-angle-la-and-hy",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.g-co-c-9"
+        "math.standard.ccss.g-srt-b-5"
       ],
       "rendererKey": "fill-in-the-blank",
       "rendererModeMap": {
@@ -2579,7 +2566,7 @@
       "nodeId": "math.im1.skill.14.5.write-two-column-proofs-and-paragraph-proofs-for-right-trian",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.g-co-c-9"
+        "math.standard.ccss.g-srt-b-5"
       ],
       "rendererKey": "graphing-explorer",
       "rendererModeMap": {
@@ -2607,7 +2594,8 @@
       "nodeId": "math.im1.skill.14.6.solve-for-unknown-variables-using-properties-of-isosceles-an",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.g-co-c-10"
+        "math.standard.ccss.g-co-c-10",
+        "math.standard.ccss.g-srt-b-5"
       ],
       "rendererKey": "step-by-step-solver",
       "rendererModeMap": {
@@ -2635,7 +2623,8 @@
       "nodeId": "math.im1.skill.14.6.write-two-column-proofs-using-the-isosceles-triangle-theorem",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.g-co-c-10"
+        "math.standard.ccss.g-co-c-10",
+        "math.standard.ccss.g-srt-b-5"
       ],
       "rendererKey": "fill-in-the-blank",
       "rendererModeMap": {
@@ -2691,7 +2680,8 @@
       "nodeId": "math.im1.skill.14.7.write-coordinate-proofs-for-geometric-statements-about-trian",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.g-gpe-b-4"
+        "math.standard.ccss.g-gpe-b-4",
+        "math.standard.ccss.g-co-c-10"
       ],
       "rendererKey": "graphing-explorer",
       "rendererModeMap": {
@@ -2755,8 +2745,8 @@
         "math.im1.example.2.2.008"
       ],
       "alignmentNodeIds": [
-        "math.standard.ccss.7-ee-b-3",
-        "math.standard.ccss.8-ee-c-7"
+        "math.standard.ccss.8-ee-c-7",
+        "math.standard.ccss.a-rei-b-3"
       ],
       "rendererKey": "step-by-step-solver",
       "rendererModeMap": {
@@ -2789,8 +2779,8 @@
         "math.im1.lesson.10.3"
       ],
       "alignmentNodeIds": [
-        "math.standard.ccss.a-ced-a-4",
-        "math.standard.ccss.a-rei-b-3"
+        "math.standard.ccss.a-rei-b-3",
+        "math.standard.ccss.a-rei-a-1"
       ],
       "rendererKey": "graphing-explorer",
       "rendererModeMap": {
@@ -2822,8 +2812,8 @@
         "math.im1.lesson.10.3"
       ],
       "alignmentNodeIds": [
-        "math.standard.ccss.a-rei-a-1",
-        "math.standard.ccss.a-rei-b-3"
+        "math.standard.ccss.a-rei-b-3",
+        "math.standard.ccss.8-ee-c-7"
       ],
       "rendererKey": "graphing-explorer",
       "rendererModeMap": {
@@ -2850,8 +2840,7 @@
         "math.im1.example.2.5.022"
       ],
       "alignmentNodeIds": [
-        "math.standard.ccss.a-ced-a-1",
-        "math.standard.ccss.a-rei-a-1"
+        "math.standard.ccss.a-rei-b-3"
       ],
       "rendererKey": "graphing-explorer",
       "rendererModeMap": {
@@ -2883,8 +2872,7 @@
         "math.im1.example.2.5.020"
       ],
       "alignmentNodeIds": [
-        "math.standard.ccss.a-ced-a-1",
-        "math.standard.ccss.a-rei-a-1"
+        "math.standard.ccss.a-rei-b-3"
       ],
       "rendererKey": "step-by-step-solver",
       "rendererModeMap": {
@@ -2916,8 +2904,8 @@
         "math.im1.example.2.6.024"
       ],
       "alignmentNodeIds": [
-        "math.standard.ccss.7-ee-b-3",
-        "math.standard.ccss.a-ced-a-1"
+        "math.standard.ccss.a-rei-a-2",
+        "math.standard.ccss.a-rei-b-3"
       ],
       "rendererKey": "step-by-step-solver",
       "rendererModeMap": {
@@ -2981,8 +2969,7 @@
         "math.im1.example.3.1.001"
       ],
       "alignmentNodeIds": [
-        "math.standard.ccss.f-if-a-1",
-        "math.standard.ccss.f-if-a-2"
+        "math.standard.ccss.f-if-a-1"
       ],
       "exceptions": [
         {
@@ -3005,7 +2992,7 @@
       ],
       "alignmentNodeIds": [
         "math.standard.ccss.8-f-a-1",
-        "math.standard.ccss.8-f-a-2"
+        "math.standard.ccss.f-if-a-1"
       ],
       "exceptions": [
         {
@@ -3027,8 +3014,8 @@
         "math.im1.example.3.3.011"
       ],
       "alignmentNodeIds": [
-        "math.standard.ccss.8-f-b-4",
-        "math.standard.ccss.f-if-c-7"
+        "math.standard.ccss.f-if-b-5",
+        "math.standard.ccss.f-if-a-1"
       ],
       "exceptions": [
         {
@@ -3052,8 +3039,7 @@
         "math.im1.example.3.4.022"
       ],
       "alignmentNodeIds": [
-        "math.standard.ccss.f-if-b-4",
-        "math.standard.ccss.f-if-b-5"
+        "math.standard.ccss.f-if-b-4"
       ],
       "exceptions": [
         {
@@ -3076,8 +3062,8 @@
         "math.im1.example.3.5.024"
       ],
       "alignmentNodeIds": [
-        "math.standard.ccss.f-if-c-7",
-        "math.standard.ccss.f-if-c-9"
+        "math.standard.ccss.f-if-b-4",
+        "math.standard.ccss.f-bf-b-3"
       ],
       "exceptions": [
         {
@@ -3100,8 +3086,7 @@
         "math.im1.example.3.6.031"
       ],
       "alignmentNodeIds": [
-        "math.standard.ccss.f-bf-a-1",
-        "math.standard.ccss.f-if-c-8"
+        "math.standard.ccss.f-if-b-4"
       ],
       "exceptions": [
         {
@@ -3123,8 +3108,7 @@
         "math.im1.example.4.1.002"
       ],
       "alignmentNodeIds": [
-        "math.standard.ccss.8-f-a-1",
-        "math.standard.ccss.8-f-b-4"
+        "math.standard.ccss.f-if-c-7a"
       ],
       "rendererKey": "graphing-explorer",
       "rendererModeMap": {
@@ -3152,8 +3136,8 @@
       "nodeId": "math.im1.skill.4.2.calculate-the-rate-of-change-from-tables-graphs-and-real-wor",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.8-f-a-2",
-        "math.standard.ccss.f-if-b-6"
+        "math.standard.ccss.f-if-b-6",
+        "math.standard.ccss.8-f-b-4"
       ],
       "rendererKey": "comprehension-quiz",
       "rendererModeMap": {
@@ -3183,8 +3167,8 @@
         "math.im1.example.4.2.011"
       ],
       "alignmentNodeIds": [
-        "math.standard.ccss.8-f-a-2",
-        "math.standard.ccss.f-if-b-6"
+        "math.standard.ccss.f-if-b-6",
+        "math.standard.ccss.f-le-b-5"
       ],
       "rendererKey": "rate-of-change-calculator",
       "rendererModeMap": {
@@ -3212,8 +3196,8 @@
       "nodeId": "math.im1.skill.4.3.write-linear-equations-in-slope-intercept-form-given-the-slo",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.8-f-b-4",
-        "math.standard.ccss.f-if-c-8"
+        "math.standard.ccss.f-if-c-8",
+        "math.standard.ccss.a-ced-a-2"
       ],
       "rendererKey": "graphing-explorer",
       "rendererModeMap": {
@@ -3241,7 +3225,6 @@
       "nodeId": "math.im1.skill.4.4.describe-translations-dilations-and-reflections-of-linear-fu",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.f-bf-a-1",
         "math.standard.ccss.f-bf-b-3"
       ],
       "rendererKey": "graphing-explorer",
@@ -3270,7 +3253,6 @@
       "nodeId": "math.im1.skill.4.5.determine-whether-a-given-sequence-is-arithmetic-and-justify",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.f-bf-a-2",
         "math.standard.ccss.f-le-a-1"
       ],
       "rendererKey": "fill-in-the-blank",
@@ -3299,8 +3281,8 @@
       "nodeId": "math.im1.skill.4.6.graph-piecewise-defined-functions-and-step-functions-greates",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.a-ced-a-2",
-        "math.standard.ccss.f-if-c-7"
+        "math.standard.ccss.f-if-c-7b",
+        "math.standard.ccss.f-if-b-5"
       ],
       "rendererKey": "comprehension-quiz",
       "rendererModeMap": {
@@ -3328,8 +3310,8 @@
       "nodeId": "math.im1.skill.4.7.describe-translations-dilations-and-reflections-of-absolute",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.f-bf-a-1",
-        "math.standard.ccss.f-if-c-9"
+        "math.standard.ccss.f-bf-b-3",
+        "math.standard.ccss.f-if-c-7b"
       ],
       "rendererKey": "graphing-explorer",
       "rendererModeMap": {
@@ -3357,8 +3339,9 @@
       "nodeId": "math.im1.skill.5.1.write-linear-equations-in-slope-intercept-form-given-a-point",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.a-ced-a-1",
-        "math.standard.ccss.a-rei-d-10"
+        "math.standard.ccss.f-le-a-2",
+        "math.standard.ccss.8-f-b-4",
+        "math.standard.ccss.a-ced-a-2"
       ],
       "rendererKey": "graphing-explorer",
       "rendererModeMap": {
@@ -3386,8 +3369,8 @@
       "nodeId": "math.im1.skill.5.2.write-linear-equations-in-point-slope-form-given-a-point-and",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.a-ced-a-1",
-        "math.standard.ccss.a-ced-a-2"
+        "math.standard.ccss.a-ced-a-2",
+        "math.standard.ccss.a-ced-a-4"
       ],
       "rendererKey": "graphing-explorer",
       "rendererModeMap": {
@@ -3444,7 +3427,6 @@
       "nodeId": "math.im1.skill.5.4.distinguish-between-correlation-and-causation-in-real-world",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.8-sp-a-2",
         "math.standard.ccss.s-id-c-9"
       ],
       "rendererKey": "comprehension-quiz",
@@ -3473,8 +3455,9 @@
       "nodeId": "math.im1.skill.5.5.use-technology-to-calculate-the-equation-of-a-best-fit-line",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.s-id-c-7",
-        "math.standard.ccss.s-id-c-8"
+        "math.standard.ccss.s-id-c-8",
+        "math.standard.ccss.s-id-b-6a",
+        "math.standard.ccss.s-id-b-6c"
       ],
       "rendererKey": "comprehension-quiz",
       "rendererModeMap": {
@@ -3502,8 +3485,9 @@
       "nodeId": "math.im1.skill.5.6.find-the-inverse-of-a-relation-given-its-graph-table-or-set",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.f-bf-a-1",
-        "math.standard.ccss.f-bf-b-3"
+        "math.standard.ccss.f-bf-b-4",
+        "math.standard.ccss.f-bf-b-4a",
+        "math.standard.ccss.f-bf-b-4c"
       ],
       "rendererKey": "graphing-explorer",
       "rendererModeMap": {
@@ -3531,8 +3515,8 @@
       "nodeId": "math.im1.skill.6.1.graph-the-solution-set-of-a-one-step-inequality-on-a-number",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.6-ee-b-5",
-        "math.standard.ccss.a-rei-b-3"
+        "math.standard.ccss.a-rei-b-3",
+        "math.standard.ccss.6-ee-b-8"
       ],
       "rendererKey": "graphing-explorer",
       "rendererModeMap": {
@@ -3560,7 +3544,8 @@
       "nodeId": "math.im1.skill.6.2.solve-multi-step-linear-inequalities-using-the-distributive",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.a-rei-b-3"
+        "math.standard.ccss.a-rei-b-3",
+        "math.standard.ccss.6-ee-a-3"
       ],
       "rendererKey": "step-by-step-solver",
       "rendererModeMap": {
@@ -3588,7 +3573,6 @@
       "nodeId": "math.im1.skill.6.3.solve-compound-inequalities-involving-and-and-or-and-express",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.7-ee-b-4",
         "math.standard.ccss.a-rei-b-3"
       ],
       "rendererKey": "step-by-step-solver",
@@ -3617,7 +3601,6 @@
       "nodeId": "math.im1.skill.6.4.solve-absolute-value-inequalities-and-rewrite-them-as-compou",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.7-ee-b-4",
         "math.standard.ccss.a-rei-b-3"
       ],
       "rendererKey": "step-by-step-solver",
@@ -3660,7 +3643,6 @@
       "nodeId": "math.im1.skill.6.5.write-systems-of-inequalities-that-correspond-to-a-given-gra",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.a-ced-a-3",
         "math.standard.ccss.a-rei-d-12"
       ],
       "reviewStatus": "draft",
@@ -3675,7 +3657,7 @@
       "sourceNodeIds": [],
       "alignmentNodeIds": [
         "math.standard.ccss.8-ee-c-8",
-        "math.standard.ccss.a-rei-d-10"
+        "math.standard.ccss.a-rei-c-6"
       ],
       "exceptions": [
         {
@@ -3697,7 +3679,8 @@
         "math.im1.example.7.2.009"
       ],
       "alignmentNodeIds": [
-        "math.standard.ccss.a-rei-c-6"
+        "math.standard.ccss.a-rei-c-6",
+        "math.standard.ccss.8-ee-c-8"
       ],
       "reviewStatus": "draft",
       "metadata": {
@@ -3714,7 +3697,8 @@
         "math.im1.example.7.3.013"
       ],
       "alignmentNodeIds": [
-        "math.standard.ccss.a-rei-c-6"
+        "math.standard.ccss.a-rei-c-6",
+        "math.standard.ccss.a-rei-c-5"
       ],
       "reviewStatus": "draft",
       "metadata": {
@@ -3726,7 +3710,8 @@
     {
       "nodeId": "math.im1.skill.7.4.solve-systems-of-linear-equations-using-elimination-when-mul",
       "alignmentNodeIds": [
-        "math.standard.ccss.a-rei-c-5"
+        "math.standard.ccss.a-rei-c-5",
+        "math.standard.ccss.a-rei-c-6"
       ],
       "reviewStatus": "draft",
       "metadata": {
@@ -3745,7 +3730,6 @@
         "math.im1.example.7.5.016"
       ],
       "alignmentNodeIds": [
-        "math.standard.ccss.a-ced-a-3",
         "math.standard.ccss.a-rei-d-12"
       ],
       "reviewStatus": "draft",
@@ -3775,7 +3759,6 @@
         "math.im1.example.8.1.001"
       ],
       "alignmentNodeIds": [
-        "math.standard.ccss.f-if-c-7e",
         "math.standard.ccss.f-le-a-1"
       ],
       "reviewStatus": "draft",
@@ -3789,7 +3772,6 @@
       "nodeId": "math.im1.skill.8.2.describe-transformations-of-exponential-functions-verbally-a",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.f-bf-a-1",
         "math.standard.ccss.f-bf-b-3"
       ],
       "reviewStatus": "draft",
@@ -3806,7 +3788,6 @@
         "math.im1.example.8.3.008"
       ],
       "alignmentNodeIds": [
-        "math.standard.ccss.f-bf-a-1",
         "math.standard.ccss.f-bf-b-3"
       ],
       "reviewStatus": "draft",
@@ -3822,8 +3803,7 @@
         "math.im1.example.8.3.010"
       ],
       "alignmentNodeIds": [
-        "math.standard.ccss.a-ced-a-1",
-        "math.standard.ccss.f-le-a-2"
+        "math.standard.ccss.f-if-a-2"
       ],
       "reviewStatus": "draft",
       "metadata": {
@@ -3838,7 +3818,6 @@
         "math.im1.example.8.3.007"
       ],
       "alignmentNodeIds": [
-        "math.standard.ccss.a-ced-a-1",
         "math.standard.ccss.f-le-a-2"
       ],
       "reviewStatus": "draft",
@@ -3854,8 +3833,8 @@
         "math.im1.example.8.4.013"
       ],
       "alignmentNodeIds": [
-        "math.standard.ccss.f-le-a-4",
-        "math.standard.ccss.f-le-b-5"
+        "math.standard.ccss.a-sse-b-3c",
+        "math.standard.ccss.f-if-c-8"
       ],
       "rendererModeMap": {
         "worked": "graphing-explorer",
@@ -3881,8 +3860,7 @@
         "math.im1.example.8.5.014"
       ],
       "alignmentNodeIds": [
-        "math.standard.ccss.f-bf-a-2",
-        "math.standard.ccss.f-if-a-3"
+        "math.standard.ccss.f-le-a-1"
       ],
       "rendererModeMap": {
         "worked": "step-by-step-solver",
@@ -3907,7 +3885,8 @@
       "sourceNodeIds": [],
       "alignmentNodeIds": [
         "math.standard.ccss.f-bf-a-2",
-        "math.standard.ccss.f-if-a-3"
+        "math.standard.ccss.f-le-a-2",
+        "math.standard.ccss.f-if-a-2"
       ],
       "rendererModeMap": {
         "worked": "comprehension-quiz",
@@ -3931,8 +3910,7 @@
       "nodeId": "math.im1.skill.8.6.convert-between-recursive-and-explicit-formulas-for-arithmet",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.f-bf-a-2",
-        "math.standard.ccss.f-if-a-3"
+        "math.standard.ccss.f-bf-a-2"
       ],
       "rendererModeMap": {
         "worked": "step-by-step-solver",
@@ -3983,7 +3961,8 @@
       "nodeId": "math.im1.skill.9.1.calculate-the-mean-median-and-mode-of-a-data-set",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.s-id-a-2"
+        "math.standard.ccss.s-id-a-2",
+        "math.standard.ccss.6-sp-b-5c"
       ],
       "reviewStatus": "draft",
       "metadata": {
@@ -3996,8 +3975,8 @@
       "nodeId": "math.im1.skill.9.2.analyze-data-displays-to-draw-conclusions-and-answer-questio",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.6-sp-b-4",
-        "math.standard.ccss.s-id-a-1"
+        "math.standard.ccss.s-id-a-3",
+        "math.standard.ccss.6-sp-b-5"
       ],
       "reviewStatus": "draft",
       "metadata": {
@@ -4011,7 +3990,8 @@
       "sourceNodeIds": [],
       "alignmentNodeIds": [
         "math.standard.ccss.6-sp-b-4",
-        "math.standard.ccss.s-id-a-1"
+        "math.standard.ccss.s-id-a-1",
+        "math.standard.ccss.3-md-b-3"
       ],
       "reviewStatus": "draft",
       "metadata": {
@@ -4024,7 +4004,9 @@
       "nodeId": "math.im1.skill.9.3.identify-sample-bias-in-survey-and-sampling-methods-and-expl",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.s-ic-a-1"
+        "math.standard.ccss.s-ic-a-1",
+        "math.standard.ccss.s-ic-b-3",
+        "math.standard.ccss.s-ic-b-6"
       ],
       "reviewStatus": "draft",
       "metadata": {
@@ -4037,7 +4019,8 @@
       "nodeId": "math.im1.skill.9.3.recognize-biased-survey-questions-and-identify-whose-interes",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.s-ic-a-1"
+        "math.standard.ccss.s-ic-b-6",
+        "math.standard.ccss.s-ic-b-3"
       ],
       "reviewStatus": "draft",
       "metadata": {
@@ -4050,8 +4033,8 @@
       "nodeId": "math.im1.skill.9.4.calculate-the-range-interquartile-range-and-standard-deviati",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.6-sp-b-5d",
-        "math.standard.ccss.s-id-a-2"
+        "math.standard.ccss.s-id-a-2",
+        "math.standard.ccss.6-sp-b-5c"
       ],
       "reviewStatus": "draft",
       "metadata": {
@@ -4064,8 +4047,9 @@
       "nodeId": "math.im1.skill.9.4.determine-the-five-number-summary-and-construct-a-box-plot-f",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.6-sp-b-5d",
-        "math.standard.ccss.s-id-a-2"
+        "math.standard.ccss.s-id-a-1",
+        "math.standard.ccss.6-sp-b-5c",
+        "math.standard.ccss.6-sp-b-4"
       ],
       "reviewStatus": "draft",
       "metadata": {
@@ -4198,8 +4182,8 @@
       "nodeId": "math.im1.skill.9.5.choose-appropriate-measures-of-center-and-spread-based-on-wh",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.6-sp-b-5",
-        "math.standard.ccss.s-id-a-3"
+        "math.standard.ccss.s-id-a-2",
+        "math.standard.ccss.6-sp-b-5d"
       ],
       "reviewStatus": "draft",
       "metadata": {
@@ -4212,8 +4196,9 @@
       "nodeId": "math.im1.skill.9.5.construct-and-interpret-histograms-and-box-plots-to-visualiz",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.6-sp-b-5",
-        "math.standard.ccss.s-id-a-3"
+        "math.standard.ccss.s-id-a-3",
+        "math.standard.ccss.s-id-a-1",
+        "math.standard.ccss.6-sp-b-4"
       ],
       "reviewStatus": "draft",
       "metadata": {
@@ -4227,7 +4212,8 @@
       "sourceNodeIds": [],
       "alignmentNodeIds": [
         "math.standard.ccss.s-id-a-2",
-        "math.standard.ccss.s-id-a-3"
+        "math.standard.ccss.s-id-a-3",
+        "math.standard.ccss.s-id-a-1"
       ],
       "exceptions": [
         {
@@ -4247,7 +4233,8 @@
       "sourceNodeIds": [],
       "alignmentNodeIds": [
         "math.standard.ccss.s-id-a-2",
-        "math.standard.ccss.s-id-a-3"
+        "math.standard.ccss.s-id-a-3",
+        "math.standard.ccss.6-sp-b-5c"
       ],
       "exceptions": [
         {
@@ -4269,7 +4256,7 @@
       ],
       "alignmentNodeIds": [
         "math.standard.ccss.s-id-b-5",
-        "math.standard.ccss.s-id-b-6"
+        "math.standard.ccss.s-cp-a-4"
       ],
       "exceptions": [
         {

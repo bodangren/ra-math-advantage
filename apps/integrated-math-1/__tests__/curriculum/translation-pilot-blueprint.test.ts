@@ -107,8 +107,22 @@ describe('IM1 translation catalog and runtime agreement', () => {
 });
 
 it('limits IM1 alignment exceptions to the reviewed tasks and gives no standard credit', () => {
+  const rejected = {
+    'math.im1.skill.10.1.understand-the-structure-of-an-axiomatic-system-and-distingu': ['g-co-a-1'],
+    'math.im1.skill.10.1.differentiate-between-synthetic-geometry-and-analytic-geomet': ['g-co-a-1'],
+    'math.im1.skill.11.7.distinguish-between-accuracy-and-precision-in-measurement-co': ['g-mg-a-2', 'g-mg-a-3'],
+    'math.im1.skill.11.8.count-the-number-of-significant-digits-in-a-given-measuremen': ['g-mg-a-2', 'g-mg-a-3'],
+    'math.im1.skill.12.1.determine-whether-a-given-conjecture-is-true-or-false': ['g-co-a-1'],
+    'math.im1.skill.12.2.determine-the-truth-value-of-compound-statements-formed-by-c': ['g-co-a-3'],
+    'math.im1.skill.12.2.identify-the-hypothesis-and-conclusion-of-a-conditional-stat': ['g-co-a-3'],
+    'math.im1.skill.12.3.distinguish-between-inductive-and-deductive-reasoning-in-giv': ['g-co-a-2'],
+    'math.im1.skill.12.3.apply-the-law-of-detachment-and-the-law-of-syllogism-to-draw': ['g-co-a-2'],
+    'math.im1.skill.13.5.determine-whether-a-regular-polygon-will-tessellate-the-plan': ['8-g-a-4', 'g-co-b-6'],
+    'math.im1.skill.13.5.determine-whether-a-tessellation-can-be-created-from-a-given': ['8-g-a-4', 'g-co-b-6'],
+  };
   const ids = [
     nodeId,
+    ...Object.keys(rejected),
     'math.im1.skill.10.1.author-axioms-from-observed-categorical-data',
     'math.im1.skill.10.1.construct-a-model-that-satisfies-stated-incidence-constraints',
     'math.im1.skill.10.1.derive-a-supported-conclusion-from-stated-axioms-and-facts',
@@ -118,6 +132,32 @@ it('limits IM1 alignment exceptions to the reviewed tasks and gives no standard 
     'math.im1.skill.10.3.classify-and-justify-a-part-whole-segment-inequality-from-betweenness',
     'math.im1.skill.10.4.determine-and-justify-segment-congruence-from-rectangle-side-lengths-and-midpoints',
   ];
+  for (const [id, codes] of Object.entries(rejected)) {
+    const slug = id.replace(/^math\./, '').replaceAll('.', '-');
+    const expectedIds = codes.map(code => `math.alignment.${slug}-to-ccss-${code}`).sort();
+    for (const data of [graph, standardGraph]) {
+      const links = data.edges.filter(edge => edge.sourceId === id && edge.type === 'aligned_to_standard');
+      expect(links.map(edge => edge.id).sort()).toEqual(expectedIds);
+      for (const link of links) {
+        expect(link.reviewStatus).toBe('rejected');
+        expect(nodes.nodes.find(row => row.id === id)).toMatchObject({
+          exceptions: [{ type: 'alignment', reason: link.rationale }],
+        });
+      }
+    }
+    expect(blueprints.blueprints.find(row => row.nodeId === id)?.alignmentNodeIds).toEqual([]);
+    for (const activity of saved.activities.filter(row => row.nodeId === id)) {
+      expect(activity.alignmentNodeIds).toEqual([]);
+      expect(activity.srsEligible).toBe(false);
+    }
+    for (const records of [srs.srsInputs, saved.srsInputs]) {
+      expect(records.find(row => row.nodeId === id)?.standards).toEqual([]);
+    }
+    for (const report of [teacher, saved.teacherEvidence]) {
+      expect(report.skills.find(row => row.nodeId === id)?.standardsCovered).toEqual([]);
+      expect(report.standards.some(row => row.nodeIds.includes(id))).toBe(false);
+    }
+  }
   const documented = standardGraph.nodes.filter(row =>
     'exceptions' in row && row.exceptions?.some(item => item.type === 'alignment'),
   );
@@ -127,14 +167,16 @@ it('limits IM1 alignment exceptions to the reviewed tasks and gives no standard 
     const exceptions = catalog.nodes.filter(row => ids.includes(row.id) && 'exceptions' in row);
     expect(exceptions.map(row => row.id).sort()).toEqual([...ids].sort());
     for (const row of exceptions) {
-      expect(row).toEqual(reviewed.find(item => item.id === row.id));
+      const canonical = reviewed.find(item => item.id === row.id)!;
+      const reviewStatus = catalog === nodes && Object.hasOwn(rejected, row.id) ? 'approved' : 'draft';
+      expect(row).toEqual({ ...canonical, reviewStatus });
     }
   }
   const skills = knowledgeSpaceSchema.parse({ nodes: reviewed, edges: [] });
   expect(getNodesMissingRequiredAlignments(skills)).toEqual([]);
   const evidence = projectTeacherEvidence(skills.nodes, graph.edges as Parameters<typeof projectTeacherEvidence>[1]);
   for (const skill of skills.nodes) {
-    expect(skill.reviewStatus).toBe('draft');
+    expect(skill.reviewStatus).toBe(Object.hasOwn(rejected, skill.id) ? 'approved' : 'draft');
     expect(skill.exceptions).toEqual([{ type: 'alignment', reason: expect.stringMatching(/\S/) }]);
     expect(evidence.skills.find(row => row.nodeId === skill.id)).toMatchObject({
       standardsCovered: [],

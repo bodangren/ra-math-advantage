@@ -143,6 +143,47 @@ it.each([
   expect(link?.metadata?.semanticStatus).toBe("component_of_standard");
 });
 
+it("uses task evidence for every active IM1 skill link and keeps lesson suggestions out of practice", () => {
+  const active = graph.edges.filter((e) => e.sourceId.startsWith("math.im1.skill."));
+  expect(active.filter((e) => !e.metadata?.semanticStatus).map((e) => e.id)).toEqual([]);
+  const targets = new Map<string, string[]>();
+  for (const edge of active) {
+    const list = targets.get(edge.sourceId) ?? [];
+    list.push(edge.targetId);
+    targets.set(edge.sourceId, list);
+  }
+  const proposals = read("standards-review-queue");
+  expect(catalog.metadata.alignmentStats.reviewQueue).toBe(proposals.length);
+  for (const item of proposals) {
+    expect(targets.get(item.skillId) ?? []).not.toContain(item.standardId);
+    expect(item.sources.length).toBeGreaterThan(0);
+  }
+  for (const row of read("projection/practice-v1-activity-map").activities) {
+    if (!row.nodeId.startsWith("math.im1.skill.")) continue;
+    expect([...row.alignmentNodeIds].sort(), row.nodeId).toEqual([...(targets.get(row.nodeId) ?? [])].sort());
+  }
+  const properties = "math.im1.skill.1.3.identify-and-apply-the-reflexive-symmetric-and-transitive-pr";
+  expect(targets.get(properties)).toEqual(["math.standard.ccss.a-rei-a-1"]);
+  expect(links(properties)[0].metadata?.semanticStatus).toBe("component_of_standard");
+  expect(proposals).toContainEqual(expect.objectContaining({
+    skillId: "math.im1.skill.4.3.write-linear-equations-in-slope-intercept-form-given-the-slo",
+    standardCode: "8.F.B.4",
+  }));
+});
+
+it.each([
+  ["2.7.solve-literal-equations-and-formulas-for-a-specified-variabl", "a-rei-b-3", "direct_scope"],
+  ["6.1.graph-the-solution-set-of-a-one-step-inequality-on-a-number", "6-ee-b-8", "component_of_standard"],
+  ["9.2.construct-dot-plots-bar-graphs-and-histograms-to-represent-d", "6-sp-b-4", "direct_scope"],
+  ["9.4.determine-the-five-number-summary-and-construct-a-box-plot-f", "6-sp-b-4", "direct_scope"],
+  ["9.5.construct-and-interpret-histograms-and-box-plots-to-visualiz", "6-sp-b-4", "direct_scope"],
+  ["12.7.use-properties-of-parallel-lines-and-transversals-to-find-un", "8-g-a-5", "component_of_standard"],
+])("limits %s to its actual task on %s", (skill, code, scope) => {
+  const pairs = links("math.im1.skill." + skill).filter((e) => e.targetId === "math.standard.ccss." + code);
+  expect(pairs).toHaveLength(1);
+  expect(pairs[0].metadata?.semanticStatus).toBe(scope);
+});
+
 it("counts worked examples without treating a skill link as a guided practice activity", () => {
   const saved = read("projection/teacher-evidence-map").standards;
   const fresh = projectTeacherEvidence(course.nodes, course.edges).standards;
