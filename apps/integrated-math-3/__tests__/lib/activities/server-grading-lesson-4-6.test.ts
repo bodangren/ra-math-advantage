@@ -44,6 +44,20 @@ function grade(number: number, mode: Mode, answers: Record<string, unknown>) {
 }
 
 describe("Lesson 4.6 server grading", () => {
+  it("does not turn a mixed number into an improper fraction by deleting a space", () => {
+    const answers = responses(5, "independent");
+    const submit = (value: string) =>
+      grade(5, "independent", { ...answers, "exact-solution": value });
+    const correct = submit("-11 / 2");
+    expect(correct).toMatchObject({ score: 6, maxScore: 6 });
+    for (const value of ["-1 1/2", "－１ １／２", "-5. 5", "-5 .5"]) {
+      const result = submit(value);
+      expect(result.score).toBe(5);
+      expect(result.submissionData.answers["exact-solution"]).toBe(value);
+    }
+    expect(grade(5, "independent", { ...answers, "solved-equation": "v = -1 1/2" }).score).toBe(5);
+  });
+
   it.each(["guided", "independent"] as const)("grades each required %s response", (mode) => {
     for (const example of lesson46Examples) {
       const answers = responses(example.number, mode);

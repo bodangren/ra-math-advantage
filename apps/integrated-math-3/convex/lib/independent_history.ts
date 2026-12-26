@@ -271,8 +271,8 @@ export async function independentProgress(
           return null;
         // Verify new evidence against the source question. Never change a saved grade.
         const { practice } = exercise;
-        const agrees = (fields: typeof practice.fields) => {
-          const rubric = gradeLesson11Practice({ ...practice, fields }, data.answers, true);
+        const current = gradeLesson11Practice(practice, data.answers, true);
+        const agrees = (rubric: typeof current) => {
           if (rubric.length !== grades.size) return false;
           if (rubric.every((p) => grades.get(p.partId)?.isCorrect === p.isCorrect)) return true;
           // Only quadratic tables accepted full-width numbers before the keyboard fix.
@@ -287,14 +287,38 @@ export async function independentProgress(
           );
         };
         if (parts.some((part) => !grades.has(part))) return null;
-        if (!agrees(practice.fields)) {
-          // Earlier Lesson 1.4 grades compared fraction strings. Require one complete
-          // matching rubric, including the same zero-form verdict in both versions.
-          if (lesson !== "1.4" || (example !== 1 && example !== 6)) return null;
-          const original = practice.fields.map((field) =>
-            field.answerFormat?.startsWith("exact") ? { ...field, answerFormat: undefined } : field,
-          );
-          if (!agrees(original)) return null;
+        if (!agrees(current)) {
+          // An earlier text check could join digits. Keep unrelated steps, but do not
+          // advance on a field or prerequisite that depended on joining those digits.
+          if (
+            current.some(
+              (p) => typeof p.rawAnswer === "string" && /[\d.]\s+[\d.]/.test(p.rawAnswer),
+            ) &&
+            agrees(gradeLesson11Practice(practice, data.answers, true, true))
+          ) {
+            if (
+              current.some(
+                (p) =>
+                  (parts.includes(p.partId) || requires.includes(p.partId)) &&
+                  !p.isCorrect &&
+                  grades.get(p.partId)?.isCorrect,
+              )
+            )
+              return;
+          } else {
+            // Earlier Lesson 1.4 grades compared fraction strings. Require one complete
+            // matching rubric, including the same zero-form verdict in both versions.
+            if (lesson !== "1.4" || (example !== 1 && example !== 6)) return null;
+            const original = practice.fields.map((field) =>
+              field.answerFormat?.startsWith("exact")
+                ? { ...field, answerFormat: undefined }
+                : field,
+            );
+            if (
+              !agrees(gradeLesson11Practice({ ...practice, fields: original }, data.answers, true))
+            )
+              return null;
+          }
         }
         if (requires.some((id) => !grades.get(id)?.isCorrect)) return;
         return {

@@ -746,6 +746,7 @@ export function gradeLesson11Practice(
   practice: Lesson11Practice,
   answers: Record<string, unknown>,
   requireInputs = false,
+  allowJoinedDigits = false,
 ) {
   const grade = (partId: string, isCorrect: boolean) => ({
     partId,
@@ -822,6 +823,15 @@ export function gradeLesson11Practice(
     ) {
       raw = normalizeMathInput(raw);
     }
+    if (answerFormat === "numberList") return grade(id, matchesPopulationList(raw, answer));
+    // A space in a mixed number is significant. Only the numeric parser handles mixed numbers.
+    if (
+      !allowJoinedDigits &&
+      (typeof answer === "string" || Array.isArray(answer)) &&
+      typeof raw === "string" &&
+      /[\d.]\s+[\d.]/.test(raw)
+    )
+      return grade(id, false);
     if (practice.quadraticTable && typeof raw === "string" && raw.length <= 240) {
       if (id === "vertex") {
         // Only drop trailing decimal zeros in a complete ordered pair.
@@ -992,7 +1002,6 @@ export function gradeLesson11Practice(
     if (answerFormat === "percent" && typeof raw === "string") {
       return grade(id, raw.length <= 240 && matches(raw.trim().replace(/%$/, ""), answer));
     }
-    if (answerFormat === "numberList") return grade(id, matchesPopulationList(raw, answer));
     if (answerFormat === "numberSet" || answerFormat?.startsWith("excluded")) {
       let values = raw;
       if (answerFormat !== "numberSet" && typeof raw === "string") {

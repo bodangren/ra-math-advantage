@@ -441,6 +441,22 @@ it("does not count calculator output as independent work on a mean", async () =>
   });
 });
 
+it("does not advance on a prerequisite that previously joined separate digits", async () => {
+  const submit = await seededLesson("1.5");
+  await submit(4, ["constant"]);
+  expect(await submit(5, [], { normalized: "x^2-4x=1 2" })).toMatchObject([
+    { example: 4, correct: 0, nextExample: 7 },
+  ]);
+  expect(await submit(7)).toMatchObject([{ example: 4, correct: 1 }]);
+});
+
+it("keeps a radius error when an older score accepted a split sine numerator", async () => {
+  const submit = await seededLesson("9.2");
+  expect(await submit(3, ["radius"], { sine: "-4 0/41" })).toMatchObject([
+    { example: 3, correct: 0, nextExample: 4 },
+  ]);
+});
+
 it("keeps the distance from the origin separate from a trigonometric ratio", async () => {
   const submit = await seededLesson("9.2");
   expect(await submit(3, ["sine"])).toBeUndefined();

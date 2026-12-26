@@ -27,6 +27,13 @@ function grade(number: number, mode: Mode, answers: Record<string, unknown>) {
 }
 
 describe("Lesson 9.2 trigonometric ratios", () => {
+  it("does not join split digits in a trigonometric ratio", () => {
+    expect(grade(3, "independent", { sine: "-40 / 41" }).score).toBe(1);
+    for (const sine of ["-4 0/41", "-40/4 1", "-4 0/(40+1)"]) {
+      expect(grade(3, "independent", { sine }).score).toBe(0);
+    }
+  });
+
   it("fixes the triangle scale wherever Example 2 grades an absolute length", () => {
     const { guided, independent } = lesson92Examples[1];
     expect(publicLesson11Practice(guided).prompt).toContain("adjacent leg is $15$ units");
