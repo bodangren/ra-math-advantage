@@ -7,7 +7,10 @@ import {
   listAssignedStudents,
   type AssignedStudent,
 } from "./roster";
-import { getBm2AccountingEquationEventActivity } from "../lib/practice/drafts/accounting-equation-event";
+import {
+  BM2_ACCOUNTING_EQUATION_EVENT_ACTIVITIES,
+  getBm2AccountingEquationEventActivity,
+} from "../lib/practice/drafts/accounting-equation-event";
 import { isCapstoneWorkbook, teacherWorkbookReview } from "./workbookReview";
 import { capstoneSlug } from "../lib/curriculum/capstone-calendar";
 import { summarizeClassSkills } from "./skillProgress";
@@ -142,14 +145,43 @@ async function latestLessonVersions(ctx: QueryCtx, lessonIds: Id<"lessons">[]) {
   return buildLatestPublishedLessonVersionMap(versions.flat(), lessonIds);
 }
 
-async function studentSubmissions(ctx: QueryCtx, student: AssignedStudent) {
-  const rows = await ctx.db
+// Workbook reviews and tests use assessment mode. Spaced checks stay in the skill report.
+function assessments(ctx: QueryCtx, userId: Id<"profiles">) {
+  return ctx.db
     .query("activity_submissions")
-    .withIndex("by_user", (q) => q.eq("userId", student._id))
-    .collect();
-  return rows.filter(
-    (row) => row.submittedAt >= student.enrolledAt && row.submissionData.status !== "draft",
-  );
+    .withIndex("by_user_and_mode_and_stable_activity_id", (q) =>
+      q.eq("userId", userId).eq("submissionData.mode", "assessment"),
+    );
+}
+
+async function studentSubmissions(
+  student: AssignedStudent,
+  query: AsyncIterable<Doc<"activity_submissions">>,
+) {
+  const submissions: Doc<"activity_submissions">[] = [];
+  for await (const row of query)
+    if (row.submittedAt >= student.enrolledAt && row.submissionData.status !== "draft")
+      submissions.push(row);
+  return submissions;
+}
+
+async function courseSubmissions(ctx: QueryCtx, student: AssignedStudent) {
+  const submissions = await studentSubmissions(student, assessments(ctx, student._id));
+  // Lesson 1.1 also needs a teacher decision on the individual explanation.
+  for (const event of BM2_ACCOUNTING_EQUATION_EVENT_ACTIVITIES) {
+    if (!event.canCreateApplicationEvidence) continue;
+    const attempts = ctx.db
+      .query("activity_submissions")
+      .withIndex("by_user_and_mode_and_stable_activity_id", (q) =>
+        q
+          .eq("userId", student._id)
+          .eq("submissionData.mode", "independent_practice")
+          .eq("stableActivityId", event.stableActivityId),
+      );
+    submissions.push(...(await studentSubmissions(student, attempts)));
+  }
+  // The gradebook lists scores in creation order, even when the index groups stable IDs.
+  return submissions.sort((a, b) => a._creationTime - b._creationTime);
 }
 
 /**
@@ -313,10 +345,7 @@ export const getTeacherDashboardData = internalQuery({
       if (args.includeWorkbooks) {
         // Workbook submission and grading update the compact row in the same transaction.
         // Count each attempt, including older versions that still need a decision.
-        const submissions = ctx.db
-          .query("activity_submissions")
-          .withIndex("by_user", (q) => q.eq("userId", student._id));
-        for await (const submission of submissions) {
+        for await (const submission of assessments(ctx, student._id)) {
           if (submission.submittedAt < student.enrolledAt || !pendingWorkbook(submission)) continue;
           const id = submission.activityId;
           if (!reviewedActivities.has(id)) {
@@ -451,9 +480,7 @@ export const getTeacherCourseOverviewData = internalQuery({
         const completed = new Set<string>(
           progress.filter((p) => p.status === "completed").map((p) => p.phaseId),
         );
-        const submissions = (await studentSubmissions(ctx, student)).filter(
-          (s) => s.submissionData.mode === "assessment" || independentEvent(s),
-        );
+        const submissions = await courseSubmissions(ctx, student);
         return { completed, submissions };
       }),
     );
@@ -772,29 +799,38 @@ export const getTeacherGradebookData = internalQuery({
         masteryLevel: row.masteryLevel,
       }));
 
-    const submissions = (
-      await Promise.all(students.map((student) => studentSubmissions(ctx, student)))
-    ).flat();
-    const submittedIds = new Set(submissions.map((s) => s.activityId));
     const lessonByVersion = new Map(
       rawLessonVersions.map((version) => [version.id, version.lessonId]),
     );
-    const rawActivities = submissions.length
-      ? (
-          await Promise.all(
-            rawPhaseVersions.map(async (phase) =>
-              (await listPhaseActivityIds(ctx, phase.id))
-                .filter((id) => submittedIds.has(id))
-                .map((id) => ({
-                  id,
-                  lessonId: lessonByVersion.get(phase.lessonVersionId)!,
-                })),
+    const rawActivities = (
+      await Promise.all(
+        rawPhaseVersions.map(async (phase) =>
+          (await listPhaseActivityIds(ctx, phase.id)).map((id) => ({
+            id,
+            lessonId: lessonByVersion.get(phase.lessonVersionId)!,
+          })),
+        ),
+      )
+    ).flat();
+    // A unit can link the same activity more than once. Read each student's attempts once.
+    const published = [...new Set(rawActivities.map((activity) => activity.id))];
+    const submissions = (
+      await Promise.all(
+        students.flatMap((student) =>
+          published.map((id) =>
+            studentSubmissions(
+              student,
+              ctx.db
+                .query("activity_submissions")
+                .withIndex("by_user_and_activity", (q) =>
+                  q.eq("userId", student._id).eq("activityId", id),
+                ),
             ),
-          )
-        ).flat()
-      : [];
-
-    const activityIds = new Set(rawActivities.map((activity) => activity.id));
+          ),
+        ),
+      )
+    ).flat();
+    const activityIds = new Set(submissions.map((s) => s.activityId));
 
     const activities = new Map(
       await Promise.all([...activityIds].map(async (id) => [id, await ctx.db.get(id)] as const)),

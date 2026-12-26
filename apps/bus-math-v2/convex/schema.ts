@@ -258,6 +258,11 @@ export default defineSchema({
     .index("by_user", ["userId"])
     .index("by_activity", ["activityId"])
     .index("by_user_and_activity", ["userId", "activityId"])
+    .index("by_user_and_mode_and_stable_activity_id", [
+      "userId",
+      "submissionData.mode",
+      "stableActivityId",
+    ])
     .index("by_user_and_idempotency_key", ["userId", "idempotencyKey"])
     .index("by_user_and_activity_and_attempt_ordinal", ["userId", "activityId", "attemptOrdinal"]),
 

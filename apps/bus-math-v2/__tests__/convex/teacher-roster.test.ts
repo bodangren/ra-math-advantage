@@ -6,7 +6,7 @@ const teacher = await vi.importActual<Handlers>("@/convex/teacher");
 const srs = await vi.importActual<Handlers>("@/convex/srs");
 const accounts = await vi.importActual<Handlers>("@/convex/auth");
 
-function classroom() {
+function classroom(onRead?: (table: string, row: Row) => void) {
   const profiles = ["first", "next", "learner", "peer", "inactive", "foreign"].map(
     (_id, index) => ({
       _id,
@@ -107,7 +107,12 @@ function classroom() {
       let rows = tables[table] ?? [];
       const index = {
         eq(key: string, value: unknown) {
-          rows = rows.filter((row) => row[key] === value);
+          rows = rows.filter(
+            (row) =>
+              (key === "submissionData.mode"
+                ? (row.submissionData as { mode: string }).mode
+                : row[key]) === value,
+          );
           return index;
         },
         gte(key: string, value: number) {
@@ -122,11 +127,17 @@ function classroom() {
         },
         filter: () => result,
         order: () => result,
-        collect: async () => rows,
+        collect: async () => {
+          for (const row of rows) onRead?.(table, row);
+          return rows;
+        },
         unique: async () => rows[0] ?? null,
         first: async () => rows[0] ?? null,
         [Symbol.asyncIterator]: async function* () {
-          yield* rows;
+          for (const row of rows) {
+            onRead?.(table, row);
+            yield row;
+          }
         },
       };
       return result;
@@ -211,8 +222,54 @@ describe("Business Math teacher access", () => {
       expect(read).not.toHaveBeenCalledWith(table);
   });
 
+  it.each(["getTeacherCourseOverviewData", "getTeacherDashboardData", "getTeacherGradebookData"])(
+    "does not read spaced review submissions in %s",
+    async (query) => {
+      const seen: string[] = [];
+      const { ctx, tables } = classroom((name, row) => {
+        if (name === "activity_submissions") seen.push(row._id);
+      });
+      tables.activity_submissions.push({
+        ...tables.activity_submissions[0],
+        _id: "review",
+        activityId: "practice",
+        stableActivityId: "bm2-review-math.bm2.skill.1.3",
+        submissionData: { mode: "independent_practice", status: "graded" },
+      });
+      await teacher[query]._handler(ctx, {
+        userId: "first",
+        unitNumber: 1,
+        includeWorkbooks: true,
+      });
+      expect(seen).toEqual(["response"]);
+    },
+  );
+
+  it("reads published independent work and assessments only for the requested unit", async () => {
+    const seen: string[] = [];
+    const { ctx, tables } = classroom((name, row) => {
+      if (name === "activity_submissions") seen.push(row._id);
+    });
+    tables.activity_submissions.push({
+      ...tables.activity_submissions[0],
+      _id: "elsewhere",
+      activityId: "other-unit",
+    });
+    tables.activity_submissions[0].submissionData = {
+      mode: "independent_practice",
+      status: "graded",
+    };
+    tables.phase_sections.push({ ...tables.phase_sections[0], _id: "second-link" });
+    const result = await teacher.getTeacherGradebookData._handler(ctx, {
+      userId: "first",
+      unitNumber: 1,
+    });
+    expect(seen).toEqual(["response"]);
+    expect(result).toMatchObject({ rows: [{ cells: [{ independentPractice: { score: 1 } }] }] });
+  });
+
   it.each(["getTeacherCourseOverviewData", "getTeacherGradebookData"])(
-    "keeps progress without reading activity sections for drafts and prior enrollments in %s",
+    "keeps progress without loading activity details for drafts and prior enrollments in %s",
     async (query) => {
       const { ctx, tables } = classroom();
       const first = tables.activity_submissions[0];
@@ -223,6 +280,7 @@ describe("Business Math teacher access", () => {
         submittedAt: 3,
         submissionData: { mode: "assessment", status: "draft" },
       });
+      const get = vi.spyOn(ctx.db, "get");
       const read = vi.spyOn(ctx.db, "query");
       const result = await teacher[query]._handler(ctx, { userId: "first", unitNumber: 1 });
       expect(result).toMatchObject({
@@ -237,7 +295,10 @@ describe("Business Math teacher access", () => {
           },
         ],
       });
-      expect(read).not.toHaveBeenCalledWith("phase_sections");
+      expect(get).not.toHaveBeenCalledWith("check");
+      // The unit uses the published links to limit the attempt reads.
+      if (query === "getTeacherCourseOverviewData")
+        expect(read).not.toHaveBeenCalledWith("phase_sections");
     },
   );
 
@@ -299,6 +360,36 @@ describe("Business Math teacher access", () => {
     tables.activities[0].gradingConfig = { passingScore: "80" };
     expect(JSON.stringify(await load())).not.toContain("passingScore");
   });
+  it("keeps scores in creation order when only the first activity has a stable ID", async () => {
+    const { ctx, tables } = classroom();
+    tables.phase_sections.push({
+      ...tables.phase_sections[0],
+      _id: "second",
+      content: { activityId: "book" },
+    });
+    tables.activities.push({
+      _id: "book",
+      componentKey: "spreadsheet-evaluator",
+      props: { teacherReview: true },
+      displayName: "Journal",
+    });
+    // The index returns the workbook without a stable ID before the earlier quiz.
+    Object.assign(tables.activity_submissions[0], { _creationTime: 1, stableActivityId: "quiz" });
+    tables.activity_submissions.unshift({
+      ...tables.activity_submissions[0],
+      _id: "entry",
+      activityId: "book",
+      _creationTime: 2,
+      stableActivityId: undefined,
+      gradedBy: "first",
+    });
+    expect(
+      await teacher.getTeacherCourseOverviewData._handler(ctx, { userId: "first" }),
+    ).toMatchObject({
+      rows: [{ cells: [{ scores: [{ title: "Check" }, { title: "Journal" }] }] }],
+    });
+  });
+
   it("identifies pending independent explanations without making the automatic score a grade", async () => {
     const { ctx, tables } = classroom();
     const key = "unit-1-lesson-1-accounting-equation-event-independent";
