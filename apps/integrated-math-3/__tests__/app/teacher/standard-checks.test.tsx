@@ -510,3 +510,33 @@ it("uses the plotted root curve to elicit the rule and asks for construction sep
     unmount();
   }
 });
+
+it("requires a physical interpretation of each quadratic without disclosing the zeros", () => {
+  const item = checks()["F-IF.C.8"];
+  for (const [stage, shape, left, right, axis, height, percent] of [
+    ["entry", "arch", 1, 7, 4, "9 m above", "10%"],
+    ["return", "trough", "−5", "−1", "−3", "4 m below", "20%"],
+    ["confirmation", "channel", 3, 7, 5, "8 m below", "20%"],
+  ] as const) {
+    const { prompt, solution } = item[stage];
+    expect(prompt).toContain(shape);
+    expect(prompt).toMatch(/meters.*reference line/);
+    expect(prompt).toMatch(/explain.*zeros.*symmetry.*(maximum|minimum|extreme)/i);
+    expect(prompt).not.toContain(`x = ${left} m`);
+    expect(prompt).not.toContain(`x = ${right} m`);
+    expect(solution).toContain(`x = ${left} m and x = ${right} m`);
+    expect(solution).toContain(`equal distances from x = ${axis} m`);
+    expect(solution).toContain(height);
+    expect(solution).toContain(percent);
+  }
+  expect(item.criteria).toMatch(/meaning.*symmetry/);
+});
+
+it("checks a section and a rotation without solving the next geometry problem", () => {
+  const item = checks()["G-GMD.B.4"];
+  expect(item.check).toMatch(/cube.*parallel to a face/);
+  expect(item.help).toContain("square");
+  expect(item.help).toMatch(/cone.*height 2 cm.*radius 5 cm/);
+  expect(item.return.solution).toMatch(/Disk of radius 5 cm.*cylinder/);
+  expect(item.check + item.help).not.toMatch(/ball|sphere|rectangle|cylinder|disk of radius 5/i);
+});
