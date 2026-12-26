@@ -301,6 +301,7 @@ it("keeps the roster on review links and hides a confirmation from a different c
   render(await Page({ searchParams: Promise.resolve({ classId: "one", q: "  A " }) }));
   expect(mock).toHaveBeenCalledWith("mock", {
     userId: "p1",
+    reportStart: 0,
     classId: "one",
     q: "A",
     now: expect.any(Number),

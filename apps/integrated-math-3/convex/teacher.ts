@@ -595,8 +595,25 @@ async function lastStudentWork(
   };
 }
 
+// One full IM3 course can have 1,173 progress rows per student.
+// Read ten students at a time to leave room for lesson versions and review queries.
+function progressPage(
+  students: Doc<"profiles">[],
+  versions: Doc<"lesson_versions">[],
+  start?: number,
+) {
+  if (start === undefined || students.length <= 10) return { page: students, scope: {} };
+  return {
+    page: students.slice(start, start + 10),
+    scope: {
+      reportStudentIds: students.map((row) => row._id),
+      reportVersionIds: versions.map((row) => row._id),
+    },
+  };
+}
+
 export const getTeacherDashboardData = internalQuery({
-  args: rosterFields,
+  args: { ...rosterFields, reportStart: v.optional(v.number()) },
   handler: async (ctx, args) => {
     const teacher = await getAuthorizedTeacher(ctx, args.userId);
     if (!teacher || teacher.metadata?.isDeactivated) return null;
@@ -610,8 +627,9 @@ export const getTeacherDashboardData = internalQuery({
       { ...args, now },
       phasesByLesson,
     );
+    const { page, scope } = progressPage(students, curriculum.lessonVersions, args.reportStart);
     const studentsWithProgress = await Promise.all(
-      students.map(async (student) => {
+      page.map(async (student) => {
         const progressRows = await ctx.db
           .query("student_progress")
           .withIndex("by_user", (q) => q.eq("userId", student._id))
@@ -668,6 +686,7 @@ export const getTeacherDashboardData = internalQuery({
       },
       classes,
       students: studentsWithProgress,
+      ...scope,
     };
   },
 });
@@ -781,8 +800,14 @@ export const getTeacherCourseOverviewData = internalQuery({
  */
 export async function getTeacherGradebookDataHandler(
   ctx: QueryCtx,
-  args: RosterScope & { unitNumber: number },
-): Promise<{ rows: GradebookRow[]; lessons: GradebookLesson[]; classes: ClassChoice[] } | null> {
+  args: RosterScope & { unitNumber: number; reportStart?: number },
+): Promise<{
+  rows: GradebookRow[];
+  lessons: GradebookLesson[];
+  classes: ClassChoice[];
+  reportStudentIds?: string[];
+  reportVersionIds?: string[];
+} | null> {
   const teacher = await getAuthorizedTeacher(ctx, args.userId);
   if (!teacher || teacher.metadata?.isDeactivated) {
     return null;
@@ -815,7 +840,12 @@ export async function getTeacherGradebookDataHandler(
       phaseType: phase.phaseType,
     }));
 
-  const rawStudents = students.map((student) => ({
+  const { page, scope } = progressPage(
+    students,
+    editions.map((row) => row.version),
+    args.reportStart,
+  );
+  const rawStudents = page.map((student) => ({
     id: student._id,
     username: student.username,
     displayName: student.displayName ?? null,
@@ -824,7 +854,7 @@ export async function getTeacherGradebookDataHandler(
   const phaseTypes = new Map(rawPhaseVersions.map((phase) => [phase.id, phase.phaseType]));
   const progressRows = (
     await Promise.all(
-      students.map((student) =>
+      page.map((student) =>
         ctx.db
           .query("student_progress")
           .withIndex("by_user", (q) => q.eq("userId", student._id))
@@ -849,6 +879,7 @@ export async function getTeacherGradebookDataHandler(
   // One standard can span several lessons. Only phase records establish lesson progress.
   return {
     classes,
+    ...scope,
     ...assembleGradebookRows(
       rawStudents,
       rawLessons,
@@ -870,6 +901,7 @@ export async function getTeacherGradebookDataHandler(
 export const getTeacherGradebookData = internalQuery({
   args: {
     ...rosterFields,
+    reportStart: v.optional(v.number()),
     unitNumber: v.number(),
   },
   handler: async (ctx, args) => getTeacherGradebookDataHandler(ctx, args),

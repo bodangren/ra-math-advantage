@@ -8,7 +8,7 @@ import { formatSchoolDate, StudentPasswordReset } from "@math-platform/app-shell
 import Link from "next/link";
 import { getModuleConfig } from "@/lib/practice-tests/modules";
 import type { SubmissionEvidence } from "@math-platform/practice-core/error-analysis";
-import { teacherRosterScope } from "@/app/teacher/roster";
+import { readProgressReport, teacherRosterScope } from "@/app/teacher/roster";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import { SubmissionReviewPanel } from "@/components/teacher/SubmissionReviewPanel";
 import {
@@ -357,12 +357,16 @@ export default async function StudentsPage({ searchParams }: PageProps) {
     classes: { id: string; name: string }[];
     teacher: { username: string; organizationName: string; organizationId: string };
     students: StudentRow[];
-  } | null = await fetchInternalQuery(internal.teacher.getTeacherDashboardData, {
-    ...scope,
-    ...filter,
-  });
+  } | null = await readProgressReport("students", (reportStart) =>
+    fetchInternalQuery(internal.teacher.getTeacherDashboardData, {
+      ...scope,
+      ...filter,
+      reportStart,
+    }),
+  );
 
-  const students = dashboardData?.students ?? [];
+  if (!dashboardData) return <p role="alert">The student list is unavailable. Reload the page.</p>;
+  const { students } = dashboardData;
 
   let detail: StudentDetail | null = null;
   let exposureCandidates: Im3GraphExposureCandidate[] | null = [];

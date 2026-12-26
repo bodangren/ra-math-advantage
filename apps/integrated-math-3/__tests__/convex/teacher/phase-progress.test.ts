@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { expect, it, vi } from "vitest";
+import { readProgressReport } from "@/app/teacher/roster";
 import type { Id } from "@/convex/_generated/dataModel";
 import type { QueryCtx } from "@/convex/_generated/server";
 import { getClassExportHandler, getStudentExportHandler } from "@/convex/exports";
@@ -28,6 +29,7 @@ function context(
   required: "completed" | "skipped",
   scores = false,
   prepare?: (tables: Tables) => void,
+  read?: (table: string, count: number) => void,
 ) {
   const tables: Record<string, Record<string, unknown>[]> = {
     profiles: [
@@ -172,7 +174,10 @@ function context(
         async *[Symbol.asyncIterator]() {
           yield* rows;
         },
-        collect: async () => rows,
+        collect: async () => {
+          read?.(table, rows.length);
+          return rows;
+        },
       };
     },
   };
@@ -943,4 +948,103 @@ it("does not treat an empty object or a worked example as submitted practice", a
       { lessons: [{ hasResponses: false }, { hasResponses: false }] },
     ],
   });
+});
+
+it.each(["dashboard", "gradebook"])("limits full-year progress reads on the %s", async (view) => {
+  let scanned = 0;
+  const ids = Array.from({ length: 40 }, (_, i) => "student" + String(i).padStart(2, "0"));
+  const ctx = context(
+    "completed",
+    false,
+    (tables) => {
+      tables.profiles.splice(1);
+      tables.class_enrollments = [];
+      tables.student_progress = [];
+      tables.phase_versions = Array.from({ length: 1173 }, (_, i) => ({
+        _id: "phase" + i,
+        phaseNumber: i + 1,
+        lessonVersionId: "v2",
+        phaseType: "learn",
+      }));
+      for (const id of ids) {
+        tables.profiles.push({ _id: id, username: id, role: "student", organizationId: "org" });
+        tables.class_enrollments.push({ classId, studentId: id, status: "active", enrolledAt: 1 });
+        for (const phase of tables.phase_versions) {
+          tables.student_progress.push({
+            userId: id,
+            phaseId: phase._id,
+            updatedAt: 20,
+            status: id === ids.at(-1) && phase.phaseNumber === 1173 ? "in_progress" : "completed",
+          });
+        }
+      }
+    },
+    (table, count) => {
+      if (table === "student_progress") scanned += count;
+    },
+  );
+  const reads: number[] = [];
+  const load = async (reportStart: number) => {
+    scanned = 0;
+    const query = view === "dashboard" ? getTeacherDashboardData : getTeacherGradebookData;
+    const page = await runQuery(query, ctx, {
+      userId,
+      classId,
+      now: 100,
+      reportStart,
+      ...(view === "gradebook" ? { unitNumber: 1 } : {}),
+    });
+    expect(scanned).toBeLessThan(32000);
+    reads.push(scanned);
+    return page;
+  };
+  if (view === "dashboard") {
+    const data = await readProgressReport(
+      "students",
+      async (start) =>
+        (await load(start)) as {
+          students: { id: string; completedPhases: number }[];
+        },
+    );
+    expect(data?.students.map((row) => row.id)).toEqual(ids);
+    expect(data?.students.map((row) => row.completedPhases)).toEqual([
+      ...Array(39).fill(1173),
+      1172,
+    ]);
+  } else {
+    const data = await readProgressReport(
+      "rows",
+      async (start) =>
+        (await load(start)) as {
+          rows: { studentId: string; cells: { completionStatus: string }[] }[];
+        },
+    );
+    expect(data?.rows.map((row) => row.studentId)).toEqual(ids);
+    expect(data?.rows.map((row) => row.cells[0].completionStatus)).toEqual([
+      ...Array(39).fill("completed"),
+      "in_progress",
+    ]);
+  }
+  expect(reads.reduce((a, b) => a + b, 0)).toBe(46920);
+  expect(Math.max(...reads)).toBeLessThanOrEqual(11730);
+});
+
+it("does not combine progress across changes in access, enrollment or lesson editions", async () => {
+  const initial = {
+    students: ["first"],
+    reportStudentIds: ["first", "second"],
+    reportVersionIds: ["v1"],
+  };
+  const later = { ...initial, students: ["second"] };
+  for (const page of [
+    null,
+    { ...later, reportStudentIds: ["other", "second"] },
+    { ...later, reportVersionIds: ["v2"] },
+    { ...later, students: [] },
+  ]) {
+    expect(
+      await readProgressReport("students", async (start) => (start ? page : initial)),
+    ).toBeNull();
+  }
+  expect(initial.students).toEqual(["first"]);
 });

@@ -5,7 +5,7 @@ import {
   type RosterFilter,
 } from "@/components/teacher/TeacherRosterFilter";
 import Link from "next/link";
-import { teacherRosterScope } from "@/app/teacher/roster";
+import { readProgressReport, teacherRosterScope } from "@/app/teacher/roster";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import { formatSchoolDate, TeacherPriorities } from "@math-platform/app-shell/components";
 import {
@@ -79,15 +79,18 @@ export default async function TeacherDashboardPage({
     TeacherDashboardData | null,
     { studentId: string; classId: string }[] | null,
   ] = await Promise.all([
-    fetchInternalQuery(internal.teacher.getTeacherDashboardData, {
-      ...scope,
-      ...filter,
-    }),
+    readProgressReport("students", (reportStart) =>
+      fetchInternalQuery(internal.teacher.getTeacherDashboardData, {
+        ...scope,
+        ...filter,
+        reportStart,
+      }),
+    ),
     fetchInternalQuery(internal.learningEvidence.getIm3GraphTeacherExposureCandidates, {
       teacherId: scope.userId,
     }).catch(() => null),
   ]);
-  if (!data) return <p role="alert">Teacher dashboard is unavailable.</p>;
+  if (!data) return <p role="alert">Teacher dashboard is unavailable. Reload the page.</p>;
   const { students } = data;
   const orgName = data.teacher.organizationName;
   const graphStudents = new Set(

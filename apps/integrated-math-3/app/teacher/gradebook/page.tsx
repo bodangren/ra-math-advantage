@@ -5,7 +5,7 @@ import {
   type RosterFilter,
 } from "@/components/teacher/TeacherRosterFilter";
 import Link from "next/link";
-import { teacherRosterScope } from "@/app/teacher/roster";
+import { readProgressReport, teacherRosterScope } from "@/app/teacher/roster";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import {
   cellBgClass,
@@ -36,18 +36,22 @@ export default async function GradebookPage({ searchParams }: PageProps) {
   const filter = rosterFilter(params);
   const unitNumber = Math.max(1, Math.min(UNIT_COUNT, parseInt(unit ?? "1", 10) || 1));
 
+  const scope = await teacherRosterScope();
   const data: {
     classes: { id: string; name: string }[];
     rows: GradebookRow[];
     lessons: GradebookLesson[];
-  } | null = await fetchInternalQuery(internal.teacher.getTeacherGradebookData, {
-    ...(await teacherRosterScope()),
-    unitNumber,
-    ...filter,
-  });
+  } | null = await readProgressReport("rows", (reportStart) =>
+    fetchInternalQuery(internal.teacher.getTeacherGradebookData, {
+      ...scope,
+      unitNumber,
+      ...filter,
+      reportStart,
+    }),
+  );
 
-  const rows = data?.rows ?? [];
-  const lessons = data?.lessons ?? [];
+  if (!data) return <p role="alert">Lesson progress is unavailable. Reload the page.</p>;
+  const { rows, lessons } = data;
 
   return (
     <div className="max-w-6xl mx-auto space-y-8 py-8" data-testid="teacher-gradebook">

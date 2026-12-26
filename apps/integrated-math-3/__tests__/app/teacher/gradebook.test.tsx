@@ -369,6 +369,7 @@ it("numbers lessons by module and order and keeps the whole title visible withou
   render(await Page({ searchParams: Promise.resolve({ unit: "5", classId: "one", q: "Al" }) }));
   expect(fetchInternalQuery).toHaveBeenCalledWith("mock", {
     userId: "p1",
+    reportStart: 0,
     unitNumber: 5,
     classId: "one",
     q: "Al",
