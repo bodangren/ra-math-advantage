@@ -1,6 +1,67 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, describe, it, vi } from "vitest";
 import { GraphingExplorerActivity } from "@/components/activities/graphing/GraphingExplorerActivity";
+import { PhaseRenderer, type ActivitySection } from "@/components/lesson/PhaseRenderer";
+
+describe("Lesson 1.1 opening task", () => {
+  const section: ActivitySection = {
+    id: "explore",
+    sequenceOrder: 1,
+    sectionType: "activity",
+    content: {
+      activityId: "opening",
+      componentKey: "graphing-explorer",
+      activityProps: { variant: "plot_from_equation", equation: "y = x^2" },
+    },
+  };
+  const phase = {
+    lessonId: "module-1-lesson-1",
+    phaseType: "explore" as const,
+    phaseNumber: 1,
+    sections: [section],
+  };
+
+  it("asks students to compare the parabola before they move a, without scoring the slider", async () => {
+    const submit = vi.fn();
+    const complete = vi.fn();
+    const { container } = render(
+      <PhaseRenderer {...phase} onActivitySubmit={submit} onActivityComplete={complete} />,
+    );
+    const slider = await screen.findByRole("slider", { name: "Coefficient a" });
+    const instruction = screen.getByText(/Move slider a from 1 to 2 with b and c at 0/);
+    expect(instruction).toHaveTextContent(
+      "At y = 4, do the two sides of the parabola move closer together or farther apart?",
+    );
+    expect(
+      instruction.compareDocumentPosition(slider) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(slider).toHaveValue("1");
+    const path = () => container.querySelector(".function-curve")?.getAttribute("d");
+    const initial = path();
+    expect(initial).toBeTruthy();
+    fireEvent.change(slider, { target: { value: "2" } });
+    expect(path()).not.toEqual(initial);
+    expect(submit).not.toHaveBeenCalled();
+    expect(complete).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["module-2-lesson-5", { equation: "y = x^2" }],
+    ["module-4-lesson-2", section.content.activityProps],
+    [phase.lessonId, { equation: "y = x^2", linearEquation: "y = x + 2", variant: "graph_system" }],
+    [phase.lessonId, { equation: "y = x^3", variant: "plot_from_equation" }],
+  ] as const)("does not label a different exploration %s %j", async (lessonId, activityProps) => {
+    render(
+      <PhaseRenderer
+        {...phase}
+        lessonId={lessonId}
+        sections={[{ ...section, content: { ...section.content, activityProps } }]}
+      />,
+    );
+    expect(await screen.findByText("Parameter Controls")).toBeVisible();
+    expect(screen.queryByText(/Move slider a/)).toBeNull();
+  });
+});
 
 function explore(equation: string, linearEquation?: string) {
   const submit = vi.fn();

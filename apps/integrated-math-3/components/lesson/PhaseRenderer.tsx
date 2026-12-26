@@ -396,7 +396,7 @@ function SectionBlock({
       ) {
         return <SamplingExplore key={activityId} />;
       }
-      return (
+      const activity = (
         <ActivityRenderer
           componentKey={section.content.componentKey}
           activityId={activityId}
@@ -421,6 +421,27 @@ function SectionBlock({
           onSubmissionRestored={onActivityRestore && (() => onActivityRestore(activityId))}
         />
       );
+      if (
+        lessonId === "module-1-lesson-1" &&
+        phaseNumber === 1 &&
+        phaseType === "explore" &&
+        section.content.componentKey === "graphing-explorer" &&
+        props?.equation === "y = x^2" &&
+        props.variant === "plot_from_equation" &&
+        !props.linearEquation &&
+        !props.responseVariant
+      ) {
+        return (
+          <>
+            <p className="mb-4 text-foreground">
+              Move slider a from 1 to 2 with b and c at 0. At y = 4, do the two sides of the
+              parabola move closer together or farther apart?
+            </p>
+            {activity}
+          </>
+        );
+      }
+      return activity;
     }
 
     case "image":
