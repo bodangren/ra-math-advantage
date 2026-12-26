@@ -1,9 +1,11 @@
 # IM1 Skill Graph Rollout Audit
 
 **Generated**: 2026-05-10
-**Updated**: 2026-09-08
+**Updated**: 2026-12-26
 **Track**: skill-rollout-im1 (T9)
-**Current inventory**: 1101 canonical nodes. The edge artifact contains 1101 embedded nodes and 2,614 edges. Both embedded catalogs use the current draft nodes and 77 canonical standard nodes. Their node content now agrees with these sources. Review status remains separate from canonical approval. The frozen validation result appears below.
+**Current inventory**: 1101 canonical nodes. The edge artifact contains 1101 embedded nodes and 2,612 edges. Both embedded catalogs use the current draft nodes and 77 canonical standard nodes. Their node content now agrees with these sources. Review status remains separate from canonical approval. The frozen validation result appears below.
+
+Lesson 10.4 retains one link to each distance skill. The two links cite the worksheet problems. The review removed the two duplicate links from the lesson sequence.
 
 ## Overview
 

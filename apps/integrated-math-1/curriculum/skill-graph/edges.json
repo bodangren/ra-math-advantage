@@ -6,7 +6,7 @@
     "pilotEdgesPreserved": 0,
     "standardEdgesMerged": 941,
     "suggestedEdges": 1277,
-    "totalEdges": 2614,
+    "totalEdges": 2612,
     "totalNodes": 1101,
     "normalizedWeights": 539
   },
@@ -51094,38 +51094,6 @@
       "derived": true,
       "derivationMethod": "lesson-sequence-containment-v1",
       "rationale": "Lesson contains worked example",
-      "metadata": {
-        "module": "10",
-        "lesson": "4"
-      }
-    },
-    {
-      "id": "math.im1.edge.0615",
-      "type": "contains",
-      "sourceId": "math.im1.lesson.10.4",
-      "targetId": "math.im1.skill.10.4.apply-the-distance-formula-to-solve-real-world-problems",
-      "weight": 1,
-      "confidence": "high",
-      "reviewStatus": "draft",
-      "derived": true,
-      "derivationMethod": "lesson-sequence-containment-v1",
-      "rationale": "Lesson contains skill",
-      "metadata": {
-        "module": "10",
-        "lesson": "4"
-      }
-    },
-    {
-      "id": "math.im1.edge.0616",
-      "type": "contains",
-      "sourceId": "math.im1.lesson.10.4",
-      "targetId": "math.im1.skill.10.4.use-the-distance-formula-to-find-the-distance-between-two-po",
-      "weight": 1,
-      "confidence": "high",
-      "reviewStatus": "draft",
-      "derived": true,
-      "derivationMethod": "lesson-sequence-containment-v1",
-      "rationale": "Lesson contains skill",
       "metadata": {
         "module": "10",
         "lesson": "4"

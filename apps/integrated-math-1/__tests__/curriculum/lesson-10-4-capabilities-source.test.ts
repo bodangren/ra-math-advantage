@@ -60,6 +60,12 @@ describe("Lesson 10-4 capability graph", () => {
   it("binds only the accepted response stages", () => {
     for (const [id, range] of [[readNumberLine, "Problems 1–14"], [useDistance, "Example 3 Problems 21–26; Example 4 Problem 27 only; Mixed Exercises Problems 31–42, 52, and 54"], [applyDistance, "Problems 28–30 and 47–48"], [divideSegment, "Problem 51 only"]]) {
       expect(nodes.find((row: any) => row.id === id).sourceRefs.join(" ")).toContain(range);
+      const placements = edges.filter(
+        (edge: any) => edge.type === "contains" && edge.sourceId === lesson && edge.targetId === id,
+      );
+      expect(placements).toHaveLength(1);
+      expect(placements[0]).toMatchObject({ derived: false, derivationMethod: "source-review-g55" });
+      expect(placements[0].sourceRefs[0]).toContain("Int1_1004_practice.docx");
     }
     expect(blueprints.find((row: any) => row.nodeId === useDistance).sourceNodeIds).toEqual([example("014"), example("015"), lesson]);
     expect(blueprints.find((row: any) => row.nodeId === applyDistance).sourceNodeIds).toEqual([example("015"), lesson]);
