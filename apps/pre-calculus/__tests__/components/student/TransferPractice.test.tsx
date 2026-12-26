@@ -275,6 +275,36 @@ it("keeps the zero tick readable near a small negative endpoint", () => {
   expect(Array.from(ticks, (t) => t.textContent)).toEqual(["27", "0"]);
 });
 
+it("checks the missed inputs to the unit rate on 893 and keeps both checks available", () => {
+  const review = (missed: string[]) => {
+    const last = { attempt: 1, score: 5 - missed.length, maxScore: 5, feedback: "", missed };
+    return <TransferPractice task={{ ...task, row: 893, topic: "2.2", attempt: 2, last }} />;
+  };
+  const { rerender } = render(review(["change", "unitRate"]));
+  const panel = within(screen.getByRole("region", { name: "Earlier steps to check" }));
+  const change =
+    /Check the signed change per table step first.*incorrect change can explain the rate error/i;
+  const linear = /Check which function is linear first/i;
+  expect(panel.getByText(change)).toBeVisible();
+  expect(panel.queryByText(linear)).toBeNull();
+  const checks = recoveryChecks(893, ["change", "unitRate"]);
+  expect(checks).toHaveLength(2);
+  for (const check of checks) {
+    fireEvent.click(panel.getByText(check.title));
+    expect(panel.getByText(check.step.prompt)).toBeVisible();
+  }
+  rerender(review(["linear", "unitRate"]));
+  expect(panel.getByText(linear)).toBeVisible();
+  expect(panel.queryByText(change)).toBeNull();
+  rerender(review(["linear", "change", "unitRate"]));
+  expect(panel.getByText(linear)).toHaveTextContent(/Then check the signed change/);
+  for (const missed of [["unitRate"], ["factor", "unitRate"], ["linear", "change"]]) {
+    rerender(review(missed));
+    expect(panel.queryByText(linear)).toBeNull();
+    expect(panel.queryByText(change)).toBeNull();
+  }
+});
+
 it("offers distinct checks without marking an earlier skill incorrect or recording new grades", () => {
   const post = vi.fn();
   vi.stubGlobal("fetch", post);
@@ -758,4 +788,28 @@ it("restores the source of an extra question after a missed return", () => {
   const title = screen.getByText("Shared steps · Review");
   fireEvent.click(title);
   expect(title.closest("details")!.querySelectorAll("li")[2]).toHaveTextContent("Additional topic");
+});
+
+it("keeps the vertex height check after a different conic and asks for separate work", () => {
+  const [v] = recoveryChecks(932, ["k"], 3);
+  const [center] = recoveryChecks(932, ["k"], 4);
+  const last = {
+    ...perfect,
+    attempt: 4,
+    score: 4,
+    maxScore: 5,
+    missed: ["k"],
+    stepProgress: [
+      { missedAt: 3, correct: 0, title: v.title, earlierLesson: v.earlierLesson, partId: "k" },
+    ],
+  };
+  render(<TransferPractice task={{ ...task, row: 932, attempt: 5, last }} />);
+  const panel = screen.getByRole("region", progressRegion);
+  expect(panel).toHaveTextContent(v.title);
+  expect(panel).toHaveTextContent("Later correct vertex heights · 0");
+  expect(panel).toHaveTextContent("Ask your teacher");
+  expect(panel).not.toHaveTextContent("of 3");
+  const current = screen.getByRole("region", { name: "Earlier steps to check" });
+  expect(current).toHaveTextContent(center.title);
+  expect(current).not.toHaveTextContent(v.title);
 });

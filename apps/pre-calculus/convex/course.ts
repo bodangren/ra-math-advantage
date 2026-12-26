@@ -1465,7 +1465,7 @@ export const shareTransferSteps = internalMutation({
       return null;
     const verified = await verifiedTransfer(ctx, last);
     if (!verified || verified.row !== row) return null;
-    const check = recoveryChecks(row, verified.missed).find((c) => c.title === title);
+    const check = recoveryChecks(row, verified.missed, attempt).find((c) => c.title === title);
     if (!check) return null;
     const step: SharedStep = { title, earlierLesson: check.earlierLesson, responses: [] };
     const record = (

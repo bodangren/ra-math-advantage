@@ -656,6 +656,7 @@
         },
         "932": {
           "title": "Complete squares and identify the resulting graph",
+          "vertexHeight": "Find the vertex height after completing the square",
           "parts": {
             "family": "Compare the signs and sizes of squared terms",
             "h": "Recover a translated coordinate by completing a square",
@@ -1955,6 +1956,16 @@
             "explanation": "The y square is positive and the x square is negative."
           },
           "skill": 932
+        },
+        "Find the vertex height after completing the square": {
+          "earlierLesson": "Integrated Math 2, Lesson 12.5",
+          "step": {
+            "prompt": "Write y = x² + 6x + 14 as y = (x + 3)² + k. What is k?",
+            "choices": ["5", "14", "23"],
+            "answer": "5",
+            "explanation": "The square includes 9. Subtract 9 from 14 to keep the same expression."
+          },
+          "skill": 711
         },
         "Recover a translated coordinate by completing a square": {
           "earlierLesson": "Integrated Math 2, Lesson 12.5",
@@ -93631,6 +93642,8 @@
         }
         const earlierEnd = Date.parse(earlier) + 86400000;
         const currentEnd = Date.parse(current) + 86400000;
+        const conics = db.apPractice[932];
+        const parabolaParts = { ...conics.parts, k: conics.vertexHeight };
         const text = studentRows($("#transfer-evidence").value, message);
         if (text === null) return;
         const bySkill = new Map();
@@ -93645,7 +93658,12 @@
           // Earlier conjugate checks had four parts on every attempt.
           const n = Number(attempt);
           const listTurn = (n % 2 === 0) === (n - 1) % 24 < 12;
-          const layout = task?.listParts && max === "3" && listTurn ? task.listParts : task?.parts;
+          const layout =
+            id === "932" && n % 4 === 3
+              ? parabolaParts
+              : task?.listParts && max === "3" && listTurn
+                ? task.listParts
+                : task?.parts;
           const parts = layout ? Object.keys(layout) : [];
           const missed = errors === "-" ? [] : (errors?.split(",") ?? []);
           const positions = parts.filter((part) => missed.includes(part));
@@ -93774,6 +93792,9 @@
           if (!uncertain && last.time >= earlierEnd && last.missed.length) {
             if (last.n === work.length) misses.push({ id, last, article });
             const titles = new Set(last.missed.map((part) => last.parts[part]));
+            // Check the added constant before using it to find the vertex height.
+            if (last.parts === parabolaParts && titles.delete(conics.vertexHeight))
+              titles.add(conics.vertexHeight);
             for (const title of titles) {
               const { earlierLesson, skill, step } = db.apOperations[title];
               const check = document.createElement("section");

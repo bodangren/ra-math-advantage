@@ -68,7 +68,7 @@ it("routes all scored parts to a specific earlier step, retry and return with on
       const q = transferTask(row, seed + 1);
       const ids = q.parts.map((p) => p.id);
       const individual = ids.map((id) => {
-        const checks = recoveryChecks(row, [id]);
+        const checks = recoveryChecks(row, [id], seed + 1);
         expect(checks, row + " " + id).toHaveLength(1);
         const check = checks[0];
         expect(check).not.toHaveProperty("entry");
@@ -111,7 +111,7 @@ it("routes all scored parts to a specific earlier step, retry and return with on
         count++;
         return check;
       });
-      const checks = recoveryChecks(row, ids);
+      const checks = recoveryChecks(row, ids, seed + 1);
       expect(checks.length).toBe(new Set(individual.map((c) => c.title)).size);
       for (const check of individual) expect(checks).toContainEqual(check);
       expect(recoveryChecks(row, [])).toEqual([]);
@@ -119,7 +119,7 @@ it("routes all scored parts to a specific earlier step, retry and return with on
     }
   }
   expect(count).toBe(6528);
-  expect(returns.size).toBe(350);
+  expect(returns.size).toBe(351);
 });
 it("checks the direction of each inverse before returning to a shifted logarithm", () => {
   const [power] = recoveryChecks(904, ["inverseF"]);
@@ -198,7 +198,12 @@ it("matches the teacher report to every scored part and its actual earlier quest
   ) as {
     apPractice: Record<
       string,
-      { title: string; parts: Record<string, string>; listParts?: Record<string, string> }
+      {
+        title: string;
+        parts: Record<string, string>;
+        listParts?: Record<string, string>;
+        vertexHeight?: string;
+      }
     >;
     apOperations: Record<string, { earlierLesson: string; step: unknown; skill: number }>;
     skills: { "Skill ID": string; "All lessons and evidence status": string }[];
@@ -743,10 +748,15 @@ it("matches the teacher report to every scored part and its actual earlier quest
     expect(task.title).toBe(title);
     for (let seed = 0; seed < (row === 776 ? 24 : 12); seed++) {
       const question = transferTask(row, seed + 1);
-      const parts = question.parts[0].id === "unmatched" ? task.listParts! : task.parts;
+      const parts =
+        row === 932 && question.parts[0].answer === "Parabola"
+          ? { ...task.parts, k: task.vertexHeight! }
+          : question.parts[0].id === "unmatched"
+            ? task.listParts!
+            : task.parts;
       expect(Object.keys(parts)).toEqual(question.parts.map(({ id }) => id));
       for (const { id } of question.parts) {
-        const [check] = recoveryChecks(row, [id]);
+        const [check] = recoveryChecks(row, [id], seed + 1);
         expect(parts[id]).toBe(check.title);
         titles.add(check.title);
         const op = report.apOperations[check.title];
@@ -766,7 +776,7 @@ it("matches the teacher report to every scored part and its actual earlier quest
       }
     }
   }
-  expect(titles.size).toBe(350);
+  expect(titles.size).toBe(351);
   expect(Object.keys(report.apOperations).sort()).toEqual([...titles].sort());
 });
 
@@ -845,4 +855,25 @@ it("checks the operation behind a missed part before asking for the whole method
   expect(first(861, "right").prompt).toMatch(/negative.*rate|rate.*negative/i);
   expect(first(866, "velocity2").answer).toMatch(/^−.*m\/s/);
   expect(first(867, "coefficient").prompt).toContain("(−x)");
+});
+
+it("checks the outside constant for k only when y is linear", () => {
+  const [center] = recoveryChecks(932, ["h"], 3);
+  for (let n = 1; n <= 24; n++) {
+    const [height] = recoveryChecks(932, ["k"], n);
+    const parabola = transferTask(932, n).parts[0].answer === "Parabola";
+    if (parabola) {
+      expect(height.title).toMatch(/vertex/i);
+      expect([height.step.answer, height.retry.answer, height.returnTask.answer]).toEqual([
+        "5",
+        "−3",
+        "4",
+      ]);
+      expect(recoveryChecks(932, ["h", "k"], n)).toEqual([center, height]);
+      expect(recoveryChecks(932, ["k", "constant"], n).map((c) => c.title)).toEqual([
+        recoveryChecks(932, ["constant"], n)[0].title,
+        height.title,
+      ]);
+    } else expect(height).toEqual(center);
+  }
 });

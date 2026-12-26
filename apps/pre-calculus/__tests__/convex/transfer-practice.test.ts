@@ -1282,3 +1282,53 @@ it.each([
     expect(rows.srs_cards).toEqual([]);
   },
 );
+
+it("keeps earlier shared work and counts only new parabola heights after a missed k", async () => {
+  const { seed, submit, rows, read, history, run } = setup();
+  await seed();
+  for (let n = 1; n <= 2; n++) await submit(932, n, attemptAnswers(932, n));
+  const miss = await submit(932, 3, attemptAnswers(932, 3, "k"));
+  expect(miss.missed).toEqual(["k"]);
+  const [center] = recoveryChecks(932, ["k"], 2);
+  const [height] = recoveryChecks(932, ["k"], 3);
+  const previous = {
+    title: center.title,
+    earlierLesson: center.earlierLesson,
+    responses: (["step", "returnTask"] as const).map((stage) => ({
+      stage,
+      prompt: center[stage].prompt,
+      choice: center[stage].answer,
+      correct: true,
+    })),
+  };
+  rows.activity_submissions![2].sharedSteps = [previous];
+  const share = (check: typeof height) =>
+    run(shareTransferSteps, {
+      row: 932,
+      attempt: 3,
+      learnerId: "student",
+      submissionId: miss.submissionId,
+      title: check.title,
+      responses: [check.step, check.returnTask].map(({ prompt, answer }) => ({
+        prompt,
+        choice: answer,
+      })),
+    });
+  expect(await share(center)).toBeNull();
+  const saved = await share(height);
+  expect(saved.title).toMatch(/vertex/i);
+  expect((await read(932)).last).toMatchObject({ score: 4, sharedSteps: [previous, saved] });
+  expect((await history()).page[0].sharedSteps).toEqual([previous, saved]);
+  for (let n = 4; n <= 15; n++) {
+    const result = await submit(932, n, attemptAnswers(932, n));
+    expect(result.stepProgress).toEqual([
+      expect.objectContaining({
+        title: height.title,
+        missedAt: 3,
+        correct: n < 7 ? 0 : n < 11 ? 1 : 2,
+      }),
+    ]);
+  }
+  expect((await read(932)).last.stepProgress).toEqual((await history()).page[0].stepProgress);
+  expect(rows.learning_evidence).toEqual([]);
+});

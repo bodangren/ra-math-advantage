@@ -4408,6 +4408,20 @@ test("AP practice history separates the latest missed operations from written wo
   await run(prior);
   assert.match(await message.innerText(), /earlier date/i);
   await page.fill("#transfer-current","2026-12-15");
+  const vertex = "Find the vertex height after completing the square";
+  const center = "Recover a translated coordinate by completing a square";
+  const operationsForAttempt = () => list.locator("[data-operation]").evaluateAll(nodes => nodes.map(n => n.dataset.operation));
+  await run(row(earlier,932,2,4,5,"k"),row(current,932,3,4,5,"k"));
+  assert.deepEqual(await operationsForAttempt(),[vertex]);
+  assert.equal(await list.locator("[data-comparison]").count(),0);
+  assert.equal(await list.locator("[data-repeat]").count(),0);
+  assert.match(await list.innerText(),/x² \+ 6x \+ 14/);
+  await run(row(current,932,7,2,5,"h,k,constant"));
+  assert.deepEqual(await operationsForAttempt(),[center,"Match the middle and constant terms of a perfect square",vertex]);
+  await run(row(current,932,15,4,5,"k"));
+  assert.deepEqual(await operationsForAttempt(),[vertex]);
+  await run(row(current,932,4,4,5,"k"));
+  assert.deepEqual(await operationsForAttempt(),[center]);
   const oneZero = row(earlier,776,1,3,4,"real");
   const listZeros = row(current,776,2,1,3,"unmatched,partnerReal");
   await run(oneZero,listZeros);
@@ -4498,7 +4512,7 @@ test("AP practice history separates the latest missed operations from written wo
     assert.equal(operation.skill, skill);
     assert.match(operation.step.prompt, prompt);
   }
-  assert.equal(Object.keys(operations).length, 350);
+  assert.equal(Object.keys(operations).length, 351);
   const routes = await list.evaluate((node) => {
     let matched = 0;
     const links = node.querySelectorAll("[data-operation] [data-step-check]");
@@ -5489,6 +5503,12 @@ test("date each IM1 and IM2 follow-up at the cutoff without changing the checkpo
     assert.match(start, /No answer by the cutoff/);
     assert.doesNotMatch(start, /2026-12-0[234]|after a hint|solution/);
     assert.match(await note.innerText(), /Ask for the earlier step/);
+    const prompt = await note.locator("q[data-follow-up]").textContent();
+    const history = await run("2026-12-01", miss + "assisted\tsolution");
+    assert.match(history, /Follow-up dates unavailable.*Correct after a hint.*showed the solution/s);
+    assert.equal(await note.locator("q[data-follow-up]").textContent(), prompt);
+    assert.match(await note.innerText(), /Check the follow-up dates/);
+    assert.doesNotMatch(await note.innerText(), /Repeat the earlier step|Review the missed part|Optional practice/);
     await page.fill(prefix + "earlier", "2026-12-01");
     const hint = await run("2026-12-02", row, row);
     assert.match(hint, /Earlier .*Attempt 1.*hint given.*Current · 2026-12-02/s);

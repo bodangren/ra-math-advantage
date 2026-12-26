@@ -488,7 +488,7 @@ function PracticeResults({
                     The student can share a completed check from Review your steps. Unshared answers
                     stay private. Compare the first answer with any retry.
                   </p>
-                  {recoveryChecks(transfer.row, transfer.missed).map((check) => (
+                  {recoveryChecks(transfer.row, transfer.missed, transfer.attempt).map((check) => (
                     <PracticeReview key={check.title} check={check} />
                   ))}
                 </>

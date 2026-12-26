@@ -6,6 +6,7 @@ import { SegmentGraph } from "../course/SegmentGraph";
 import { LessonCheckPanel } from "@math-platform/lesson-renderer/components";
 import { dashboardChecks } from "@/lib/practice/dashboard-checks";
 import { needsTangentPractice } from "@/lib/practice/tangent-recovery";
+import { vertexHeight } from "@/lib/practice/conics-recovery";
 import { recoveryChecks } from "@/lib/practice/transfer-recovery";
 import { numericAnswer } from "@math-platform/practice-core";
 import { type ReactNode, useState, useEffect, useRef, type FormEvent } from "react";
@@ -152,7 +153,12 @@ export function TransferPractice({
   const target = dashboardChecks.find((route) => route[4]?.row === task.row);
   const hasExercise = dashboardChecks.some(([id]) => id === task.nodeId);
   const checks =
-    latest && latest.score < latest.maxScore ? recoveryChecks(task.row, latest.missed) : [];
+    latest && latest.score < latest.maxScore
+      ? recoveryChecks(task.row, latest.missed, latest.attempt)
+      : [];
+  const rateMisses = task.row === 893 && latest?.missed.includes("unitRate") ? latest.missed : [];
+  const checkLinear = rateMisses.includes("linear");
+  const checkChange = rateMisses.includes("change");
 
   const historyTitle = latest && stepHistoryTitle(task.row, latest.attempt);
   const progress = latest?.stepProgress?.filter(
@@ -232,6 +238,21 @@ export function TransferPractice({
           {checks.length > 0 && (
             <section aria-label="Earlier steps to check">
               <h3>Earlier steps to check</h3>
+              {(checkLinear || checkChange) && (
+                <p>
+                  {checkLinear && "Check which function is linear first. "}
+                  {checkChange ? (
+                    <>
+                      {checkLinear
+                        ? "Then check the signed change per table step."
+                        : "Check the signed change per table step first."}{" "}
+                      An incorrect change can explain the rate error.
+                    </>
+                  ) : (
+                    "Using the other table can change the rate."
+                  )}
+                </p>
+              )}
               <p>
                 Open a check for a part you missed. If you can do that step, try the new problem.
                 Only you can see these step answers unless you share them. These checks do not
@@ -307,13 +328,22 @@ export function TransferPractice({
               {progress.map((step, index) => {
                 const check =
                   step.correct < 3 &&
-                  recoveryChecks(task.row, [step.partId]).find((item) => item.title === step.title);
+                  recoveryChecks(task.row, [step.partId], step.missedAt).find(
+                    (item) => item.title === step.title,
+                  );
                 return (
                   <div key={step.missedAt + "-" + step.title} className="border-t pt-3">
                     <p>
                       {step.earlierLesson} · Missed on attempt {step.missedAt}
                     </p>
-                    <p>{step.correct} of 3 correct answers on this step</p>
+                    {step.title === vertexHeight.title ? (
+                      <p>
+                        Later correct vertex heights · {step.correct}. Only questions 3, 7 and 11
+                        check this step. Ask your teacher for a new parabola to check your work.
+                      </p>
+                    ) : (
+                      <p>{step.correct} of 3 correct answers on this step</p>
+                    )}
                     {check ? (
                       <LessonCheckPanel
                         check={check}

@@ -7,6 +7,7 @@ import { ResponseGradeForm, SharedStepReview } from "@/components/course/Teacher
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import { stepHistoryTitle } from "@/lib/practice/transfer-question";
+import { vertexHeight } from "@/lib/practice/conics-recovery";
 import { recoveryChecks } from "@/lib/practice/transfer-recovery";
 import { writtenChecks } from "@/lib/written-checks";
 import { GradeExport } from "./GradeExport";
@@ -90,7 +91,7 @@ export default async function TeacherResponses({
                           {formatSchoolTime(item.submittedAt)}
                         </p>
                         {historyTitle &&
-                          recoveryChecks(item.row, item.missed).map((check) => (
+                          recoveryChecks(item.row, item.missed, item.attempt).map((check) => (
                             <p key={check.title}>Missed on this attempt · {check.title}</p>
                           ))}
                         {!!item.stepProgress?.length && (
@@ -99,13 +100,22 @@ export default async function TeacherResponses({
                             {historyTitle && <p>Repeated questions do not change these counts.</p>}
                             <p>
                               Each full question counts once. Different questions can repeat the
-                              same step and answer. The practice goal is 3 correct answers per step.
+                              same step and answer.
+                              {!item.stepProgress.some(
+                                (step) => step.title === vertexHeight.title,
+                              ) && " The practice goal is 3 correct answers per step."}
                             </p>
                             {item.stepProgress.map((step) => (
-                              <section key={step.partId}>
+                              <section key={step.title}>
                                 <h3 className="font-medium">{step.title}</h3>
                                 <p>{step.earlierLesson}</p>
-                                {historyTitle ? (
+                                {step.title === vertexHeight.title ? (
+                                  <p>
+                                    Missed on attempt {step.missedAt}. Later correct vertex heights
+                                    · {step.correct}. Only questions 3, 7 and 11 check this step.
+                                    Use a new parabola to check it again.
+                                  </p>
+                                ) : historyTitle ? (
                                   <p>
                                     Missed on attempt {step.missedAt}. Correct answers ·{" "}
                                     {step.correct} of 3

@@ -23,16 +23,19 @@ import { inverseRecovery } from "./inverse-recovery";
 import { identitiesRecovery } from "./identities-recovery";
 import { polarRecovery } from "./polar-recovery";
 import { motionRecovery } from "./motion-recovery";
-import { conicsRecovery } from "./conics-recovery";
+import { conicsRecovery, vertexHeight } from "./conics-recovery";
 import { vectorsRecovery } from "./vectors-recovery";
 import { matricesRecovery } from "./matrices-recovery";
 import { representationsRecovery } from "./representations-recovery";
 import { polynomialsRecovery } from "./polynomials-recovery";
 
 // Several incorrect parts can point to the same operation.
-export function recoveryChecks(row: number, missed: string[]) {
+export function recoveryChecks(row: number, missed: string[], attempt = 1) {
   const checks: Omit<LessonCheck, "entry">[] = [];
+  // On parabola questions only x is squared. Check the added constant before k.
+  const parabola = row === 932 && attempt % 4 === 3;
   for (const part of missed) {
+    if (parabola && part === "k") continue;
     const check =
       changeRecovery(row, part) ??
       ratesRecovery(row, part) ??
@@ -68,5 +71,6 @@ export function recoveryChecks(row: number, missed: string[]) {
       checks.push({ title, earlierLesson, step, retry, returnTask });
     }
   }
+  if (parabola && missed.includes("k")) checks.push(vertexHeight);
   return checks;
 }

@@ -490,7 +490,7 @@ export async function transferProgress(
     seen.add(question);
     const bindings = new Map<string, string[]>();
     const parts = data.parts.map((part) => {
-      const [check] = recoveryChecks(row, [part.partId]);
+      const [check] = recoveryChecks(row, [part.partId], saved.attemptOrdinal);
       if (!check) return part;
       const { title, earlierLesson } = check;
       bindings.set(part.partId, [title]);

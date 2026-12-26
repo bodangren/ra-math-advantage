@@ -609,3 +609,34 @@ it("requests only the selected response and offers a return to the full history"
     "/teacher/dashboard",
   );
 });
+
+it("asks for a fresh parabola when fewer than three vertex checks remain", async () => {
+  mocks.query.mockResolvedValueOnce({
+    ...practiceHistory,
+    page: [
+      {
+        ...practiceHistory.page[0],
+        row: 932,
+        title: "Complete squares and identify the resulting graph",
+        attempt: 11,
+        score: 5,
+        maxScore: 5,
+        missed: [],
+        stepProgress: [
+          {
+            title: "Find the vertex height after completing the square",
+            earlierLesson: "Integrated Math 2, Lesson 12.5",
+            partId: "k",
+            missedAt: 3,
+            correct: 2,
+          },
+        ],
+      },
+    ],
+  });
+  render(await practicePage());
+  const item = screen.getByRole("listitem");
+  expect(item).toHaveTextContent("Later correct vertex heights · 2.");
+  expect(item).toHaveTextContent("Use a new parabola to check it again.");
+  expect(item).not.toHaveTextContent(/goal is 3|2 of 3/);
+});

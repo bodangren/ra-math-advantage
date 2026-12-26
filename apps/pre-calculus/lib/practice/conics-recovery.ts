@@ -162,6 +162,32 @@ const center: Recovery = {
     },
   ),
 };
+export const vertexHeight: Recovery = {
+  title: "Find the vertex height after completing the square",
+  earlierLesson: "Integrated Math 2, Lesson 12.5",
+  step: ask(
+    "Write y = x² + 6x + 14 as y = (x + 3)² + k. What is k?",
+    ["5", "14", "23"],
+    "5",
+    "The square includes 9. Subtract 9 from 14 to keep the same expression.",
+  ),
+  retry: ask(
+    "What is the vertical coordinate of the vertex of y = x² − 8x + 13?",
+    ["4", "3", "−3"],
+    "−3",
+    "Write y = (x − 4)² + 13 − 16. The vertex is (4, −3).",
+  ),
+  returnTask: ask(
+    "The parabola x² + 4x − y = −8 has vertex (h, k). What is k?",
+    ["−2", "4", "12"],
+    "4",
+    "Write y = x² + 4x + 8. Then y = (x + 2)² + 8 − 4. The vertex is (−2, 4).",
+    {
+      "−2": "Which coordinate makes the squared term zero?",
+      "12": "When the square includes an extra 4, how do you keep the expression equal?",
+    },
+  ),
+};
 const constant: Recovery = {
   title: "Match the middle and constant terms of a perfect square",
   earlierLesson: "Integrated Math 2, Lesson 11.4",
