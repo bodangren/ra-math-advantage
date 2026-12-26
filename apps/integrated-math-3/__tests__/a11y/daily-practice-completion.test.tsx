@@ -8,7 +8,7 @@ import { runAxeOnRendered } from "@/lib/a11y/harness";
 describe("DailyPracticeCard progress (Task 10 Group A)", () => {
   it("CardProgressBar exposes role=progressbar with aria-value*", () => {
     render(<CardProgressBar currentIndex={2} totalCount={5} />);
-    const bar = screen.getByRole("progressbar", { name: /Card 3 of 5/ });
+    const bar = screen.getByRole("progressbar", { name: /Question 3 of 5/ });
     expect(bar.getAttribute("aria-valuenow")).toBe("3");
     expect(bar.getAttribute("aria-valuemin")).toBe("1");
     expect(bar.getAttribute("aria-valuemax")).toBe("5");

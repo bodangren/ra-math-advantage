@@ -18,7 +18,7 @@ describe("SubmissionFeedback", () => {
     const feedback = screen.getByTestId("submission-feedback");
     expect(feedback).toBeInTheDocument();
     expect(feedback).toHaveAttribute("role", "status");
-    expect(feedback).toHaveTextContent(/Not quite/);
+    expect(feedback).toHaveTextContent(/Not correct./);
   });
 
   it("applies green styling for correct feedback", () => {

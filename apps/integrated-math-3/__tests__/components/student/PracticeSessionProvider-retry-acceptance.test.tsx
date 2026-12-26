@@ -139,7 +139,7 @@ describe("PracticeSessionProvider retry acceptance", () => {
 
     expect(screen.getByText("Saving…")).toBeInTheDocument();
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /retry submission/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /^retry$/i })).not.toBeInTheDocument();
 
     await act(async () => {
       resolveCreate(
@@ -152,9 +152,7 @@ describe("PracticeSessionProvider retry acceptance", () => {
     });
 
     await waitFor(() => {
-      expect(screen.getByTestId("submission-feedback")).toHaveTextContent(
-        "Not quite. Keep practicing!",
-      );
+      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Not correct.");
     });
   });
 
@@ -179,7 +177,7 @@ describe("PracticeSessionProvider retry acceptance", () => {
 
     const alert = await screen.findByRole("alert");
     expect(alert).toHaveTextContent(/evidence delivery failed|retry/i);
-    const retryButton = screen.getByRole("button", { name: /retry submission/i });
+    const retryButton = screen.getByRole("button", { name: /^retry$/i });
 
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(fetchMock.mock.calls[0]?.[0]).toBe("/api/activities/submissions");
@@ -231,9 +229,7 @@ describe("PracticeSessionProvider retry acceptance", () => {
 
     await waitFor(() => {
       // The retry must keep the authoritative grade returned by the first request.
-      expect(screen.getByTestId("submission-feedback")).toHaveTextContent(
-        "Not quite. Keep practicing!",
-      );
+      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Not correct.");
     });
   });
 
@@ -258,7 +254,7 @@ describe("PracticeSessionProvider retry acceptance", () => {
 
     const alert = await screen.findByRole("alert");
     expect(alert).toHaveTextContent(/connection reset|retry/i);
-    const retryButton = screen.getByRole("button", { name: /retry submission/i });
+    const retryButton = screen.getByRole("button", { name: /^retry$/i });
     expect(retryButton).toBeEnabled();
 
     const firstCreate = fetchMock.mock.calls[0];

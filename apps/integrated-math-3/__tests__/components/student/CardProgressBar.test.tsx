@@ -8,21 +8,21 @@ describe("CardProgressBar", () => {
       render(<CardProgressBar currentIndex={3} totalCount={10} />);
 
       const counter = screen.getByTestId("card-progress-counter");
-      expect(counter).toHaveTextContent("4 / 10");
+      expect(counter).toHaveTextContent("Question 4 of 10");
     });
 
     it("handles first card (index 0)", () => {
       render(<CardProgressBar currentIndex={0} totalCount={5} />);
 
       const counter = screen.getByTestId("card-progress-counter");
-      expect(counter).toHaveTextContent("1 / 5");
+      expect(counter).toHaveTextContent("Question 1 of 5");
     });
 
     it("handles last card", () => {
       render(<CardProgressBar currentIndex={9} totalCount={10} />);
 
       const counter = screen.getByTestId("card-progress-counter");
-      expect(counter).toHaveTextContent("10 / 10");
+      expect(counter).toHaveTextContent("Question 10 of 10");
     });
   });
 
@@ -59,7 +59,7 @@ describe("CardProgressBar", () => {
       render(<CardProgressBar currentIndex={2} totalCount={7} />);
 
       const progressBar = screen.getByTestId("card-progress-bar");
-      expect(progressBar).toHaveAttribute("aria-label", "Card 3 of 7");
+      expect(progressBar).toHaveAttribute("aria-label", "Question 3 of 7");
     });
   });
 

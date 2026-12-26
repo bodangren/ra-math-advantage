@@ -150,7 +150,7 @@ describe("PracticeSessionProvider selected quadratic submission", () => {
         ),
       );
       expect(mocks.submitActivity).not.toHaveBeenCalled();
-      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Not quite");
+      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Not correct.");
     },
   );
 
@@ -266,7 +266,7 @@ describe("PracticeSessionProvider selected quadratic submission", () => {
       />,
     );
     fireEvent.click(screen.getByRole("button", { name: "Submit selected" }));
-    fireEvent.click(await screen.findByRole("button", { name: "Retry submission" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Retry" }));
     await waitFor(() => expect(mocks.submitIm3PilotActivity).toHaveBeenCalledTimes(2));
     expect(mocks.submitIm3PilotActivity.mock.calls[1]?.[0]).toEqual({
       submissionId: "physical",
@@ -298,10 +298,10 @@ describe("PracticeSessionProvider selected quadratic submission", () => {
       />,
     );
     fireEvent.click(screen.getByRole("button", { name: "Submit selected" }));
-    await screen.findByRole("button", { name: "Retry submission" });
+    await screen.findByRole("button", { name: "Retry" });
     fireEvent.click(screen.getByRole("button", { name: "Submit selected" }));
     expect(mocks.submitIm3PilotActivity).toHaveBeenCalledTimes(1);
-    fireEvent.click(screen.getByRole("button", { name: "Retry submission" }));
+    fireEvent.click(screen.getByRole("button", { name: "Retry" }));
     await waitFor(() => expect(mocks.submitIm3PilotActivity).toHaveBeenCalledTimes(2));
     expect(mocks.submitIm3PilotActivity.mock.calls[1]?.[0]).toMatchObject({
       activityId: "physical-selected",
@@ -333,9 +333,9 @@ describe("PracticeSessionProvider selected quadratic submission", () => {
       />,
     );
     fireEvent.click(screen.getByRole("button", { name: "Submit selected" }));
-    fireEvent.click(await screen.findByRole("button", { name: "Retry submission" }));
-    await screen.findByText("Submission failed. Please retry submission.");
-    fireEvent.click(screen.getByRole("button", { name: "Retry submission" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Retry" }));
+    await screen.findByText("Your answer is saved. Select Retry to update your progress.");
+    fireEvent.click(screen.getByRole("button", { name: "Retry" }));
     await waitFor(() => expect(mocks.submitIm3PilotActivity).toHaveBeenCalledTimes(3));
     expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Correct");
   });

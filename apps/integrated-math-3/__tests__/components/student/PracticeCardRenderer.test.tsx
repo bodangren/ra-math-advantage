@@ -1806,7 +1806,7 @@ describe("PracticeCardRenderer", () => {
       );
 
       const counter = screen.getByTestId("card-progress-counter");
-      expect(counter).toHaveTextContent("3 / 10");
+      expect(counter).toHaveTextContent("Question 3 of 10");
     });
 
     it("renders progress bar with correct aria attributes", () => {

@@ -2,7 +2,6 @@
 
 import { useState, useCallback, useRef, useEffect } from "react";
 import type { SrsSession } from "@math-platform/srs-engine/contract";
-import { STUDENT_DAILY_PRACTICE_COPY } from "@math-platform/srs-engine/contract";
 import type { ResolvedQueueItem } from "@/convex/queue/queue";
 import type { PracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
 import {
@@ -47,7 +46,7 @@ import {
   IM3_SYMMETRY_NODE,
 } from "@/lib/practice/learning-evidence-pilot";
 import { PracticeCardRenderer } from "./PracticeCardRenderer";
-import { SubmissionFeedback } from "./SubmissionFeedback";
+import { SubmissionFeedback, type SubmissionFeedbackProps } from "./SubmissionFeedback";
 import { CompletionScreen } from "./CompletionScreen";
 import { EmptyPracticeState } from "./EmptyPracticeState";
 
@@ -56,8 +55,6 @@ interface PracticeSessionProviderProps {
   queue: ResolvedQueueItem[];
   studentId: string;
 }
-
-const FEEDBACK_DELAY_MS = 2000;
 
 interface RetrySubmission {
   submissionId?: string;
@@ -113,9 +110,10 @@ export function PracticeSessionProvider({
   studentId,
 }: PracticeSessionProviderProps) {
   const [currentCardIndex, setCurrentCardIndex] = useState(0);
-  const [feedback, setFeedback] = useState<"correct" | "incorrect" | null>(null);
+  const [feedback, setFeedback] = useState<SubmissionFeedbackProps | null>(null);
+  const [blankParts, setBlankParts] = useState<PracticeSubmissionEnvelope["parts"]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submissionError, setSubmissionError] = useState<string | null>(null);
+  const [submissionError, setSubmissionError] = useState<"save" | "grade" | null>(null);
   const [retrySubmission, setRetrySubmission] = useState<RetrySubmission | null>(null);
   const [submissionKey, setSubmissionKey] = useState<string | null>(null);
   const [completionState, setCompletionState] = useState<"idle" | "saving" | "failed" | "saved">(
@@ -123,7 +121,10 @@ export function PracticeSessionProvider({
   );
   const [completedCount, setCompletedCount] = useState(initialSession.completedCards);
   const hasSubmittedRef = useRef(false);
-  const feedbackTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const next = useRef<HTMLButtonElement>(null);
+  const retryButton = useRef<HTMLButtonElement>(null);
+  const locked = isSubmitting || feedback !== null || retrySubmission !== null;
   const currentCard = queue[currentCardIndex];
   const isSelectedPilot = isSelectedQuadraticCard(currentCard);
   const requiresGraphGrade =
@@ -131,12 +132,13 @@ export function PracticeSessionProvider({
     currentCard.props.responseVariant === undefined;
 
   useEffect(() => {
-    return () => {
-      if (feedbackTimeoutRef.current) {
-        clearTimeout(feedbackTimeoutRef.current);
-      }
-    };
-  }, []);
+    if (feedback) next.current?.focus();
+    else if (submissionError) retryButton.current?.focus();
+  }, [feedback, submissionError]);
+
+  useEffect(() => {
+    if (currentCardIndex > 0) heading.current?.focus();
+  }, [currentCardIndex]);
 
   const handleCompleteSession = useCallback(async () => {
     setCompletionState("saving");
@@ -160,6 +162,7 @@ export function PracticeSessionProvider({
     setCurrentCardIndex(nextIndex);
     if (nextIndex >= queue.length) void handleCompleteSession();
     setFeedback(null);
+    setBlankParts([]);
     setSubmissionError(null);
     setRetrySubmission(null);
     setSubmissionKey(null);
@@ -176,6 +179,8 @@ export function PracticeSessionProvider({
       hasSubmittedRef.current = true;
       const retry = attempt.retry;
       const envelope = attempt.envelope ?? retry?.envelope;
+      if (currentCard?.componentKey === "fill-in-the-blank" && attempt.envelope)
+        setBlankParts(attempt.envelope.parts);
       const idempotencyKey = retry?.idempotencyKey ?? submissionKey ?? createIdempotencyKey();
       setSubmissionKey(idempotencyKey);
       const isServerOwnedPilot =
@@ -270,7 +275,7 @@ export function PracticeSessionProvider({
 
         if (!result.success) {
           setFeedback(null);
-          setSubmissionError(result.error || "Submission failed. Please retry submission.");
+          setSubmissionError("save");
           setRetrySubmission(
             isServerOwnedPilot && result.submissionId
               ? {
@@ -292,21 +297,17 @@ export function PracticeSessionProvider({
 
         const hasServerGrade = hasAuthoritativeGrade(result);
         if (hasServerGrade) {
-          setFeedback(result.score === result.maxScore ? "correct" : "incorrect");
+          setFeedback({
+            isCorrect: result.score === result.maxScore,
+            score: result.score,
+            maxScore: result.maxScore,
+          });
         } else if (!isServerOwnedPilot && !requiresGraphGrade) {
-          // Legacy activities do not all have server rubrics yet. Preserve
-          // their existing feedback until their server-owned grader exists.
-          const clientIsCorrect =
-            envelope?.parts.length === 0 ||
-            envelope?.parts.every((part) => part.isCorrect === true) ||
-            false;
-          setFeedback(clientIsCorrect ? "correct" : "incorrect");
+          setFeedback({ isCorrect: null });
         } else {
           // Only the pilot route accepts a submission ID for a retry.
           setFeedback(null);
-          setSubmissionError(
-            "The server did not return an authoritative grade. Please retry submission.",
-          );
+          setSubmissionError("grade");
           setRetrySubmission(
             isServerOwnedPilot && result.submissionId
               ? {
@@ -330,26 +331,28 @@ export function PracticeSessionProvider({
       } catch (err) {
         console.error("Submission failed:", err);
         setFeedback(null);
-        setSubmissionError("Submission failed. Please retry submission.");
+        setSubmissionError("save");
         setRetrySubmission(retry ?? (envelope ? { envelope, idempotencyKey } : null));
         setIsSubmitting(false);
         return;
       }
 
-      feedbackTimeoutRef.current = setTimeout(() => {
-        advanceCard();
-      }, FEEDBACK_DELAY_MS);
+      setIsSubmitting(false);
       return true;
     },
-    [isSubmitting, advanceCard, currentCard, submissionKey, retrySubmission, requiresGraphGrade],
+    [isSubmitting, currentCard, submissionKey, retrySubmission, requiresGraphGrade],
   );
 
   const handleSubmit = useCallback(
     async (envelope: PracticeSubmissionEnvelope) => {
       const saved = await submitAttempt({ envelope });
       if (requiresGraphGrade && !saved) return "retry" as const;
+      // The rate calculator treats any resolved promise as a recorded answer.
+      if (!saved && currentCard?.componentKey === "rate-of-change-calculator") {
+        throw new Error("The rate submission is not confirmed.");
+      }
     },
-    [submitAttempt, requiresGraphGrade],
+    [submitAttempt, requiresGraphGrade, currentCard?.componentKey],
   );
 
   const handleRetry = useCallback(() => {
@@ -366,7 +369,7 @@ export function PracticeSessionProvider({
   if (isComplete && completionState !== "saved") {
     return completionState === "failed" ? (
       <div role="alert">
-        The session was not saved.{" "}
+        We could not confirm the session save.{" "}
         <button type="button" onClick={() => void handleCompleteSession()}>
           Retry save
         </button>
@@ -382,16 +385,27 @@ export function PracticeSessionProvider({
   return (
     <div className="max-w-3xl mx-auto py-8 px-4">
       <div className="space-y-6">
-        <div className="flex items-center justify-between">
-          <h1 className="text-2xl font-display font-bold text-foreground">Daily Practice</h1>
-          <span className="text-sm text-muted-foreground font-mono-num" data-testid="card-counter">
-            {currentCardIndex + 1} / {queue.length}
-          </span>
-        </div>
+        <h1 ref={heading} tabIndex={-1} className="text-2xl font-display font-bold text-foreground">
+          Daily Practice
+        </h1>
+        <fieldset
+          disabled={locked}
+          className="min-w-0 disabled:pointer-events-none"
+          onKeyDownCapture={locked ? (event) => event.stopPropagation() : undefined}
+        >
+          <PracticeCardRenderer
+            key={currentCardIndex}
+            queueItem={currentCard}
+            currentIndex={currentCardIndex}
+            totalCount={queue.length}
+            onSubmit={handleSubmit}
+            onComplete={() => {
+              if (!isSelectedPilot && !hasSubmittedRef.current) advanceCard();
+            }}
+          />
+        </fieldset>
 
-        <p className="text-sm text-muted-foreground">
-          {STUDENT_DAILY_PRACTICE_COPY.queueSummary(queue.length)}
-        </p>
+        {isSubmitting && <p role="status">Saving…</p>}
 
         {submissionError && (
           <div
@@ -399,43 +413,47 @@ export function PracticeSessionProvider({
             role="alert"
             aria-live="assertive"
           >
-            <p className="font-medium">{submissionError}</p>
-            <p className="mt-2 text-sm">
-              {retrySubmission?.submissionId && "Your answers are saved on the server. "}
-              Retry submission to finish this card.
+            <p className="font-medium">
+              {submissionError === "grade"
+                ? "Your grade is not available. Select Retry."
+                : retrySubmission?.submissionId
+                  ? "Your answer is saved. Select Retry to update your progress."
+                  : "We could not confirm the save. Select Retry."}
             </p>
             <button
+              ref={retryButton}
               type="button"
               className="mt-4 inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
               onClick={handleRetry}
               disabled={isSubmitting || retrySubmission === null}
             >
-              Retry submission
+              Retry
             </button>
           </div>
         )}
 
-        {feedback ? (
-          <SubmissionFeedback isCorrect={feedback === "correct"} />
-        ) : (
-          <PracticeCardRenderer
-            queueItem={currentCard}
-            currentIndex={currentCardIndex}
-            totalCount={queue.length}
-            onSubmit={handleSubmit}
-            onComplete={() => {
-              // Ignore onComplete if it follows a submission; we advance via feedback flow.
-              if (!isSelectedPilot && !hasSubmittedRef.current) {
-                advanceCard();
+        {feedback && (
+          <div className="space-y-4">
+            <SubmissionFeedback
+              {...feedback}
+              parts={blankParts}
+              blanks={
+                currentCard.componentKey === "fill-in-the-blank"
+                  ? currentCard.props.blanks
+                  : undefined
               }
-            }}
-          />
+              explanation={currentCard.props.explanation}
+            />
+            <button
+              ref={next}
+              type="button"
+              className="w-full rounded-lg bg-primary px-4 py-3 font-medium text-primary-foreground hover:bg-primary/90"
+              onClick={advanceCard}
+            >
+              {currentCardIndex + 1 < queue.length ? "Next question" : "Finish practice"}
+            </button>
+          </div>
         )}
-
-        <div className="text-sm text-muted-foreground text-center">
-          Card {currentCardIndex + 1} of {queue.length}
-          {isSubmitting && <span className="ml-2">Saving…</span>}
-        </div>
       </div>
     </div>
   );

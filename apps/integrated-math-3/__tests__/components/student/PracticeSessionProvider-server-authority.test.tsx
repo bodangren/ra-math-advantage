@@ -978,9 +978,7 @@ describe("PracticeSessionProvider server authority", () => {
     fireEvent.click(screen.getByTestId("server-authority-submit"));
 
     await waitFor(() =>
-      expect(screen.getByTestId("submission-feedback")).toHaveTextContent(
-        "Not quite. Keep practicing!",
-      ),
+      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Not correct."),
     );
     expect(mockSubmitIm3PilotActivity).toHaveBeenCalledOnce();
     expect(mockSubmitActivity).not.toHaveBeenCalled();
@@ -1138,7 +1136,7 @@ describe("PracticeSessionProvider server authority", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent(/retry|try again/i);
     const firstInput = mockSubmitIm3PilotActivity.mock.calls[0]?.[0];
 
-    fireEvent.click(screen.getByRole("button", { name: /retry submission/i }));
+    fireEvent.click(screen.getByRole("button", { name: /^retry$/i }));
     await waitFor(() => expect(mockSubmitIm3PilotActivity).toHaveBeenCalledTimes(2));
 
     const retryInput = mockSubmitIm3PilotActivity.mock.calls[1]?.[0];
@@ -1256,7 +1254,7 @@ describe("PracticeSessionProvider server authority", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent(/retry|try again/i);
     const firstInput = mockSubmitIm3PilotActivity.mock.calls[0]?.[0];
 
-    fireEvent.click(screen.getByRole("button", { name: /retry submission/i }));
+    fireEvent.click(screen.getByRole("button", { name: /^retry$/i }));
     await waitFor(() => expect(mockSubmitIm3PilotActivity).toHaveBeenCalledTimes(2));
 
     const retryInput = mockSubmitIm3PilotActivity.mock.calls[1]?.[0];
@@ -1292,7 +1290,7 @@ describe("PracticeSessionProvider server authority", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent(/retry|try again/i);
     const firstInput = mockSubmitIm3PilotActivity.mock.calls[0]?.[0];
 
-    fireEvent.click(screen.getByRole("button", { name: /retry submission/i }));
+    fireEvent.click(screen.getByRole("button", { name: /^retry$/i }));
     await waitFor(() => expect(mockSubmitIm3PilotActivity).toHaveBeenCalledTimes(2));
 
     const retryInput = mockSubmitIm3PilotActivity.mock.calls[1]?.[0];
@@ -2399,7 +2397,7 @@ describe("PracticeSessionProvider server authority", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent(/retry|try again/i);
     expect(screen.getByTestId("server-authority-card")).toHaveAttribute("data-current-index", "0");
 
-    fireEvent.click(screen.getByRole("button", { name: /retry submission/i }));
+    fireEvent.click(screen.getByRole("button", { name: /^retry$/i }));
 
     await waitFor(() => expect(mockSubmitIm3PilotActivity).toHaveBeenCalledTimes(2));
     const retryInput = mockSubmitIm3PilotActivity.mock.calls[1]?.[0];

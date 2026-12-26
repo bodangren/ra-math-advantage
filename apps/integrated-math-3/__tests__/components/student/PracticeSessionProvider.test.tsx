@@ -17,6 +17,7 @@ import {
 const mocks = vi.hoisted(() => ({
   submitActivity: vi.fn(),
   submitResult: vi.fn(),
+  submitRejected: vi.fn(),
   submitIm3PilotActivity: vi.fn(),
 }));
 
@@ -46,6 +47,10 @@ vi.mock("@/components/student/PracticeCardRenderer", () => ({
       data-current-index={currentIndex}
       data-total-count={totalCount}
     >
+      <label>
+        Question text
+        <input aria-label="Answer" defaultValue="A" />
+      </label>
       <button
         data-testid="mock-submit-btn"
         onClick={() => {
@@ -97,7 +102,7 @@ vi.mock("@/components/student/PracticeCardRenderer", () => ({
               confidence: "high",
             },
           } as PracticeSubmissionEnvelope);
-          void Promise.resolve(result).then(mocks.submitResult);
+          void Promise.resolve(result).then(mocks.submitResult, mocks.submitRejected);
           onComplete?.();
         }}
       >
@@ -228,6 +233,7 @@ describe("PracticeSessionProvider - Submission Flow", () => {
   beforeEach(() => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
     mocks.submitResult.mockClear();
+    mocks.submitRejected.mockClear();
     mockSubmitActivity.mockReset();
     mockSubmitIm3PilotActivity.mockReset();
     mockSubmitActivity.mockResolvedValue({ success: true, submissionId: "sub-123" });
@@ -353,52 +359,71 @@ describe("PracticeSessionProvider - Submission Flow", () => {
     });
   });
 
-  it("shows correct feedback after submission then advances to next card", async () => {
+  it("keeps the saved question and locked answer until the student selects Next question", async () => {
+    mockSubmitActivity.mockResolvedValueOnce({
+      success: true,
+      submissionId: "sub",
+      score: 1,
+      maxScore: 1,
+    });
     render(<PracticeSessionProvider session={mockSession} queue={mockQueue} studentId="p1" />);
-
-    expect(screen.getByTestId("practice-card-renderer")).toHaveAttribute("data-current-index", "0");
-
+    const answer = screen.getByRole("textbox", { name: "Answer" });
+    expect(answer).toBeEnabled();
+    expect(screen.queryByRole("button", { name: "Next question" })).toBeNull();
     fireEvent.click(screen.getByTestId("mock-submit-btn"));
-
-    await waitFor(() => {
-      expect(screen.getByTestId("submission-feedback")).toBeInTheDocument();
-      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Correct!");
-    });
-
+    expect(await screen.findByTestId("submission-feedback")).toHaveTextContent("Correct!");
     await act(async () => {
-      vi.advanceTimersByTime(2500);
+      vi.advanceTimersByTime(10000);
     });
-
-    await waitFor(() => {
-      expect(screen.queryByTestId("submission-feedback")).not.toBeInTheDocument();
-      expect(screen.getByTestId("practice-card-renderer")).toHaveAttribute(
-        "data-current-index",
-        "1",
-      );
-    });
+    expect(screen.getByText("Question text")).toBeVisible();
+    expect(answer).toBeVisible();
+    expect(answer).toHaveValue("A");
+    expect(answer).toBeDisabled();
+    expect(screen.getByTestId("mock-submit-btn")).toBeDisabled();
+    expect(screen.queryByText(/Saving/)).toBeNull();
+    expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Correct!");
+    fireEvent.click(screen.getByTestId("mock-submit-btn"));
+    expect(mockSubmitActivity).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole("button", { name: "Next question" }));
+    expect(screen.queryByTestId("submission-feedback")).toBeNull();
+    expect(screen.getByTestId("practice-card-renderer")).toHaveAttribute("data-current-index", "1");
+    expect(answer).not.toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: "Answer" })).toBeEnabled();
   });
 
-  it("shows incorrect feedback when any part is incorrect", async () => {
-    vi.mocked(mockSubmitActivity).mockClear();
-
+  it("reports a saved response without inferring a grade from the client", async () => {
     render(<PracticeSessionProvider session={mockSession} queue={mockQueue} studentId="p1" />);
-
     fireEvent.click(screen.getByTestId("mock-submit-btn"));
+    const banner = await screen.findByTestId("submission-feedback");
+    expect(banner).toHaveTextContent("Answer saved.");
+    expect(banner).not.toHaveTextContent(/correct|score/i);
+    expect(screen.getByRole("button", { name: "Next question" })).toBeEnabled();
+  });
 
-    await waitFor(() => {
-      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Correct!");
+  it("shows supplied answers and an explanation only after the server grades the question", async () => {
+    mockSubmitActivity.mockResolvedValueOnce({
+      success: true,
+      submissionId: "sub",
+      score: 0,
+      maxScore: 1,
     });
-
-    await act(async () => {
-      vi.advanceTimersByTime(2500);
-    });
-
-    await waitFor(() => {
-      expect(screen.getByTestId("practice-card-renderer")).toHaveAttribute(
-        "data-current-index",
-        "1",
-      );
-    });
+    const card = {
+      ...mockQueue[0],
+      componentKey: "fill-in-the-blank",
+      props: {
+        ...mockQueue[0].props,
+        blanks: [{ id: "q1", correctAnswer: "120" }],
+        explanation: "Use the starting price.",
+      },
+    };
+    render(<PracticeSessionProvider session={mockSession} queue={[card]} studentId="p1" />);
+    expect(screen.queryByText(/120|starting price/)).toBeNull();
+    fireEvent.click(screen.getByTestId("mock-submit-btn"));
+    const banner = await screen.findByTestId("submission-feedback");
+    expect(banner).toHaveTextContent("Your answer A");
+    expect(banner).toHaveTextContent("Correct answer 120");
+    expect(banner).toHaveTextContent("Use the starting price.");
+    expect(screen.getByRole("textbox")).toHaveValue("A");
   });
 
   it("waits for the server grade and displays it instead of the client part grades", async () => {
@@ -415,8 +440,10 @@ describe("PracticeSessionProvider - Submission Flow", () => {
     expect(screen.getByTestId("practice-card-renderer")).toHaveAttribute("data-current-index", "0");
     expect(screen.queryByTestId("submission-feedback")).not.toBeInTheDocument();
     expect(screen.getByText(/saving/i)).toBeInTheDocument();
+    expect(screen.getByRole("textbox")).toBeDisabled();
+    expect(screen.queryByRole("button", { name: "Next question" })).toBeNull();
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /retry submission/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /^retry$/i })).not.toBeInTheDocument();
 
     await act(async () => {
       resolveServerResult({
@@ -428,10 +455,11 @@ describe("PracticeSessionProvider - Submission Flow", () => {
     });
 
     await waitFor(() => {
-      expect(screen.getByTestId("submission-feedback")).toHaveTextContent(
-        "Not quite. Keep practicing!",
-      );
-      expect(screen.getByTestId("card-counter")).toHaveTextContent("1 / 2");
+      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("Not correct.");
+      expect(screen.queryByTestId("card-counter")).toBeNull();
+      expect(screen.getByRole("textbox")).toBeDisabled();
+      expect(screen.queryByText(/Saving/)).toBeNull();
+      expect(screen.getByTestId("submission-feedback")).toHaveTextContent("0 of 6");
     });
   });
 
@@ -454,8 +482,8 @@ describe("PracticeSessionProvider - Submission Flow", () => {
     expect(screen.queryByTestId("submission-feedback")).toBeNull();
     expect(mockSubmitIm3PilotActivity).not.toHaveBeenCalled();
     mockSubmitActivity.mockResolvedValueOnce({ success: true, score: 0, maxScore: 1 });
-    fireEvent.click(screen.getByRole("button", { name: "Retry submission" }));
-    expect(await screen.findByTestId("submission-feedback")).toHaveTextContent(/not quite/i);
+    fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+    expect(await screen.findByTestId("submission-feedback")).toHaveTextContent(/not correct/i);
     expect(mockSubmitActivity.mock.calls[1][0]).toEqual(mockSubmitActivity.mock.calls[0][0]);
   });
 
@@ -472,6 +500,20 @@ describe("PracticeSessionProvider - Submission Flow", () => {
       expect(screen.queryByTestId("submission-feedback")).toBeNull();
     },
   );
+
+  it("does not tell the rate calculator to report a recorded answer after a lost response", async () => {
+    mockSubmitActivity.mockResolvedValueOnce({ success: false, error: "Connection lost" });
+    const rateCard = { ...mockQueue[0], componentKey: "rate-of-change-calculator" };
+    render(<PracticeSessionProvider session={mockSession} queue={[rateCard]} studentId="p1" />);
+    fireEvent.click(screen.getByTestId("mock-submit-btn"));
+    expect(await screen.findByRole("alert")).toHaveTextContent("We could not confirm the save.");
+    expect(mocks.submitRejected).toHaveBeenCalledOnce();
+    expect(mocks.submitResult).not.toHaveBeenCalled();
+    expect(screen.queryByTestId("submission-feedback")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+    expect(await screen.findByTestId("submission-feedback")).toHaveTextContent("Answer saved.");
+    expect(mockSubmitActivity.mock.calls[1][0]).toEqual(mockSubmitActivity.mock.calls[0][0]);
+  });
 
   it("does not display feedback or advance after a failed progression", async () => {
     mockSubmitActivity.mockResolvedValueOnce({
@@ -493,8 +535,12 @@ describe("PracticeSessionProvider - Submission Flow", () => {
 
     expect(screen.queryByTestId("submission-feedback")).not.toBeInTheDocument();
     expect(screen.getByRole("alert")).toHaveTextContent(/retry|try again/i);
-    expect(screen.getByRole("alert")).not.toHaveTextContent(/saved on the server/);
-    expect(screen.getByRole("button", { name: /retry submission/i })).toBeInTheDocument();
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "We could not confirm the save. Select Retry.",
+    );
+    expect(screen.getByRole("textbox")).toBeDisabled();
+    expect(screen.queryByRole("button", { name: "Next question" })).toBeNull();
+    expect(screen.getByRole("button", { name: /^retry$/i })).toBeInTheDocument();
     expect(screen.getByTestId("practice-card-renderer")).toHaveAttribute("data-current-index", "0");
   });
 
@@ -535,7 +581,7 @@ describe("PracticeSessionProvider - Submission Flow", () => {
       );
     });
 
-    fireEvent.click(screen.getByRole("button", { name: /retry submission/i }));
+    fireEvent.click(screen.getByRole("button", { name: /^retry$/i }));
 
     await waitFor(() => {
       expect(mockSubmitIm3PilotActivity).toHaveBeenCalledTimes(2);
@@ -558,9 +604,7 @@ describe("PracticeSessionProvider - Submission Flow", () => {
     // Submit first card
     fireEvent.click(screen.getByTestId("mock-submit-btn"));
     await waitFor(() => expect(screen.getByTestId("submission-feedback")).toBeInTheDocument());
-    await act(async () => {
-      vi.advanceTimersByTime(2500);
-    });
+    fireEvent.click(screen.getByRole("button", { name: "Next question" }));
     await waitFor(() =>
       expect(screen.getByTestId("practice-card-renderer")).toHaveAttribute(
         "data-current-index",
@@ -572,8 +616,10 @@ describe("PracticeSessionProvider - Submission Flow", () => {
     fireEvent.click(screen.getByTestId("mock-submit-btn"));
     await waitFor(() => expect(screen.getByTestId("submission-feedback")).toBeInTheDocument());
     await act(async () => {
-      vi.advanceTimersByTime(2500);
+      vi.advanceTimersByTime(10000);
     });
+    expect(global.fetch).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Finish practice" }));
 
     await waitFor(() => {
       expect(screen.queryByTestId("practice-card-renderer")).not.toBeInTheDocument();
@@ -611,9 +657,7 @@ describe("PracticeSessionProvider - Submission Flow", () => {
       />,
     );
     fireEvent.click(screen.getByTestId("mock-submit-btn"));
-    await act(async () => {
-      await vi.advanceTimersByTimeAsync(2100);
-    });
+    fireEvent.click(await screen.findByRole("button", { name: "Finish practice" }));
     const retry = await screen.findByRole("button", { name: "Retry save" });
     expect(screen.queryByText("Session complete")).toBeNull();
     fireEvent.click(retry);
