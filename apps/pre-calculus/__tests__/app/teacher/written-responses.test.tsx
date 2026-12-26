@@ -423,7 +423,8 @@ it.each([0, 1, 2])(
     render(await practicePage());
     const [current, prior] = screen.getAllByRole("listitem");
     expect(current).toHaveTextContent("Step practice");
-    expect(current).toHaveTextContent("Only new questions count.");
+    expect(current).toHaveTextContent("Each full question counts once.");
+    expect(current).toHaveTextContent("Different questions can repeat the same step and answer.");
     expect(current).toHaveTextContent("The practice goal is 3 correct answers per step.");
     expect(current).toHaveTextContent(signStep.earlierLesson);
     const signs = screen.getByText(signStep.title).closest("section");

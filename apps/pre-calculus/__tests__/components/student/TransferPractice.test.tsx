@@ -598,7 +598,8 @@ it("keeps an earlier check private after a correct result and returns to the ski
   expect(await screen.findByText("Result · 2/2")).toBeVisible();
   const panel = screen.getByRole("region", progressRegion);
   expect(panel).toHaveTextContent("Missed on attempt 1");
-  expect(panel).toHaveTextContent("Only new questions count.");
+  expect(panel).toHaveTextContent("Each full question counts once.");
+  expect(panel).toHaveTextContent("Different questions can repeat the same step and answer.");
   expect(panel).toHaveTextContent("1 of 3");
   expect(panel).toHaveTextContent(check.earlierLesson);
   expect(panel).toHaveTextContent(/no mastery credit/i);
@@ -627,6 +628,7 @@ it.each([0, 2, 3])(
     expect(panel).not.toHaveTextContent(/mastered/i);
     if (correct === 3) {
       expect(panel).toHaveTextContent("Practice goal met");
+      expect(panel).toHaveTextContent("Explain this step in a different problem.");
       expect(panel.querySelector("details")).toBeNull();
     } else {
       expect(panel).not.toHaveTextContent("Practice goal met");

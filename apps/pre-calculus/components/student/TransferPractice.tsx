@@ -294,7 +294,10 @@ export function TransferPractice({
           {!!progress?.length && (
             <section aria-label="Progress on earlier steps" className="space-y-3">
               <h3>Progress on earlier steps</h3>
-              <p>Only new questions count. This practice gives no mastery credit.</p>
+              <p>
+                Each full question counts once. Different questions can repeat the same step and
+                answer. This practice gives no mastery credit.
+              </p>
               {progress.map((step, index) => {
                 const check =
                   step.correct < 3 &&
@@ -314,7 +317,12 @@ export function TransferPractice({
                     ) : (
                       <p>{step.title}</p>
                     )}
-                    {step.correct === 3 && <p className="font-semibold">Practice goal met</p>}
+                    {step.correct === 3 && (
+                      <p>
+                        <strong>Practice goal met</strong>. Explain this step in a different
+                        problem.
+                      </p>
+                    )}
                   </div>
                 );
               })}

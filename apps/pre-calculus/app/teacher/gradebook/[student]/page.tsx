@@ -89,8 +89,8 @@ export default async function TeacherResponses({
                         <div className="my-3 space-y-2 [overflow-wrap:anywhere]">
                           <h2 className="font-semibold">Step practice</h2>
                           <p>
-                            Only new questions count. The practice goal is 3 correct answers per
-                            step.
+                            Each full question counts once. Different questions can repeat the same
+                            step and answer. The practice goal is 3 correct answers per step.
                           </p>
                           {item.stepProgress.map((step) => (
                             <section key={step.partId}>
