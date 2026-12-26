@@ -143,6 +143,45 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Print individual strand progress on 27 December
+
+Use the [teacher report](../../../outputs/hs-curriculum-review.html) for one student. You can compare all four courses without a MAP Growth result.
+
+1. Open **Student progress**. Select **Compare decisions across courses**.
+2. Verify the course accounts against school records. Enter one temporary key and two review dates. Include the unassessed standards in the list.
+3. Copy the dated decisions into their courses. Select **Compare course decisions**. Resolve any conflicting decisions for the same date.
+4. Select **Print student progress**. Check the dates, each strand and the list of standards. The printout omits the key, input rows and teacher materials. Keep the report at school. The work history can identify a student.
+5. Select **Clear student work** before the next student.
+
+The earlier period includes the first date. The current period starts the next day. A dash means no decision in that period. U means unknown. Neither result shows failure. Count a gain only when the same standard changes from developing to mastered. If a later component check conflicts with mastery, review the work before using the decision.
+
+Use the report buttons to print. In Chrome, the browser print menu hides the open forms in **Student progress** and **Score comparison**.
+
+The local print check used five standards across four strands. All five fit on one A4 page. The printout kept the F-IF.C.8b warning and the dated decisions from all four courses. It excluded the key and work after the second date.
+
+**Winter MAP Growth results.** Use the [school test fields](#school-map-growth-results-on-22-december). Confirm the test term and year with the school. Compare one calendar year at a time. The local report separates winter tests in January through June from those in July through December. This check does not set school testing dates. For Winter 2025–26, December 2025 and January 2026 require separate runs. December 2026 belongs to a different winter. Select **Clear** before changing terms. Local checks used synthetic records. No school correlation was calculated.
+
+### Compare binomial errors across courses on 27 December
+
+In AP Precalculus Topic 1.11, the coefficient of x in (2x − 1)⁴ is −8. First check the fourth Pascal entry, 4. Then check 4 × 2 × (−1)³. If the student gives the correct coefficient with an incorrect Pascal entry, keep the point. Do not increase the practice count for that step. Check substitution for the sum of coefficients separately.
+
+1. Open **Student progress**. Review the same student's IM3 work and AP Precalculus practice. Use the same dates. Confirm the accounts.
+2. Compare the missed Pascal entry with the same term position in [IM3 Lesson 2.5](../../../apps/integrated-math-3/curriculum/lesson-2-5-revised.ts), Example 1 or 3. The AP questions alternate between the fourth and second terms. The two powers can differ.
+3. If the Pascal entries are correct, use Example 3 to check multiplication by powers. Check the sign separately. The IM3 expression uses positive coefficients. The AP expression can contain a negative constant.
+4. Give a different problem without help. A match gives no automatic credit.
+
+For AP Topic 1.10, check the excluded input before counting the height of a hole. For example, at x = −7 the reduced rule (x + 10)/(x + 9) gives 3/2. The original graph has no point at this input. A separate error in the pole does not invalidate the calculation. Use IM2 Lesson 11.3 for the cross terms and constant in a product of two binomials.
+
+Local Chrome checked the Pascal entry and the scaled coefficient on all 12 AP forms. Each of the 24 comparisons opened only the matching term position. The six distinct IM3 worksheets opened without a visible answer key or a student key at 390 pixels.
+
+In local Chrome, a student completed five attempts for each of the two calculations. A wrong input kept the step count at two. Correct work raised it to three despite an unrelated error. The teacher checked all ten scores and missed parts. The question about the remainder in an equivalent rational form had automated checks only.
+
+### Recover an IM3 graph after sign-in expires on 27 December
+
+Keep the graph tab open. Select **Sign in with the same account**. Sign in as the original student in the new tab. Return to the graph. Select **Retry submission**. If the page could not load an earlier save, select **Retry loading** instead.
+
+In local Chrome, a student plotted five points in Lesson 1.1. A sign-out simulated an expired session. A second student could not save the graph. The teacher account could not submit it. After the original student signed back in, the same request saved once. Reload kept the score of 6 of 7. The teacher saw one result. The test used disposable accounts. It did not reproduce the [unexplained server error](#recover-a-saved-im3-graph-on-26-december).
+
 ### Check the method after a correction on 27 December
 
 **Keep the paper result with its attempt.** A correct number can leave a proof incomplete. In Integrated Math 1 (IM1) and Integrated Math 2 (IM2), the teacher dashboard keeps a reminder after a student corrects the number online. It shows one paper follow-up per student in the class at a time.
