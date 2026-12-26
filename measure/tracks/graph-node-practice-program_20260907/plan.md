@@ -332,6 +332,7 @@ This is in-scope implementation. Use the existing graph repair plans as detailed
     - [x] HST-30 in `2be8144a2`. Verify the return links in Settings. Each of the seven IM3 teacher pages had 16 pixels of space at each side at 390 pixels.
     - [x] HSH-5 in `edee73b26`. Show one next action on the AP dashboard. Check due reviews first. Then check assignments and published topics. Use the latest reflection on the current lesson only for navigation. It gives no credit. Keep Topic 1.1 access checks and saved attempts. The dashboard measured 1,098 pixels high at 390 pixels wide. Chrome opened 17 examples in their own tabs and found all 34 related practice links. Tests checked both selected Topic 1.1 links. The AP suite passed 8,997 tests and skipped one.
     - [x] HSH-3 and HSH-14 in `8cb2bb364`. Answer the last question at 89.5 seconds in the timer test. Complete six questions in Chrome. The displayed and stored times were both seven seconds. Verify one save. Hide internal codes and save the scheduled review.
+    - [~] Verify daily practice across midnight in Coordinated Universal Time (UTC). Use fixed times in session tests.
     - [~] HSH-6. Keep the question and submitted answer visible. Let the student decide when to continue.
     - [~] HSP-36. Show each verdict and the score. Give one correction action. Preserve first attempts.
     - [~] HSH-7. Put the next available IM3 lesson first. Preserve teacher assignments and direct entry.
