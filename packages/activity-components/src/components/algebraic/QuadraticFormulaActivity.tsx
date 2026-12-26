@@ -8,6 +8,7 @@ import {
 } from "@math-platform/practice-core/contract";
 import type { QuadraticFormulaActivityPayload as PublicProps } from "./quadratic-formula-activity.schema";
 import { MathInputField } from "./MathInputField";
+import { practicePrimary, practiceSecondary } from "../practice-controls";
 
 const FIELDS = [
   ["discriminant", "Discriminant"],
@@ -237,6 +238,7 @@ export function QuadraticFormulaActivity(props: QuadraticFormulaActivityProps) {
               {mode === "guided" && field === "discriminant" && (
                 <div className="space-y-2">
                   <button
+                    className={practicePrimary}
                     type="button"
                     disabled={
                       locked ||
@@ -261,6 +263,7 @@ export function QuadraticFormulaActivity(props: QuadraticFormulaActivityProps) {
               )}
               {mode === "guided" && (
                 <button
+                  className={practiceSecondary}
                   type="button"
                   disabled={locked || hintsUsed[field] > 0}
                   onClick={() => showHint(field)}
@@ -277,6 +280,7 @@ export function QuadraticFormulaActivity(props: QuadraticFormulaActivityProps) {
           );
         })}
         <button
+          className={practicePrimary}
           type="submit"
           disabled={
             !onSubmit ||
@@ -300,7 +304,12 @@ export function QuadraticFormulaActivity(props: QuadraticFormulaActivityProps) {
         <div className="space-y-2">
           <p role="alert">{submitError}</p>
           {frozenEnvelopeRef.current && (
-            <button type="button" disabled={pending || !onSubmit} onClick={retry}>
+            <button
+              className={practicePrimary}
+              type="button"
+              disabled={pending || !onSubmit}
+              onClick={retry}
+            >
               Try submit again
             </button>
           )}

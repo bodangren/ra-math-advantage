@@ -764,7 +764,8 @@ export function LessonRenderer({
 
           {visibleQuadraticFormulaAttempt?.state === "retry-submission" &&
             selectedQuadraticRequest && (
-              <button
+              <Button
+                className="min-h-11"
                 type="button"
                 onClick={() =>
                   void saveQuadraticFormula(
@@ -774,23 +775,29 @@ export function LessonRenderer({
                 }
               >
                 Try submit again
-              </button>
+              </Button>
             )}
           {selectedQuadraticFormula && visibleQuadraticFormulaAttempt?.state === "no_attempt" && (
-            <button type="button" onClick={() => void startQuadraticFormula()}>
+            <Button className="min-h-11" type="button" onClick={() => void startQuadraticFormula()}>
               Start activity
-            </button>
+            </Button>
           )}
           {selectedQuadraticFormula &&
             (visibleQuadraticFormulaAttempt?.state === "final" ||
               visibleQuadraticFormulaAttempt?.state === "saved-awaiting-details") && (
-              <button type="button" onClick={() => void startQuadraticFormula()}>
+              <Button
+                className="min-h-11"
+                type="button"
+                onClick={() => void startQuadraticFormula()}
+              >
                 Start next attempt
-              </button>
+              </Button>
             )}
           {selectedQuadraticFormula &&
             visibleQuadraticFormulaAttempt?.state === "saved-awaiting-details" && (
-              <button
+              <Button
+                variant="outline"
+                className="min-h-11 border-current"
                 type="button"
                 onClick={() =>
                   void getQuadraticFormulaAttempt(
@@ -811,7 +818,7 @@ export function LessonRenderer({
                 }
               >
                 Retry result details
-              </button>
+              </Button>
             )}
           {quadraticStartMessage?.identity === selectedQfIdentity && (
             <p role="alert">{quadraticStartMessage.message}</p>

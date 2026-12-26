@@ -109,6 +109,10 @@ describe("PhaseRenderer quadratic submission", () => {
     });
     expect(await screen.findByRole("alert")).toHaveTextContent("could not be saved");
     expect(complete).not.toHaveBeenCalled();
+    expect(screen.getByRole("button", { name: "Try submit again" })).toHaveClass(
+      "min-h-11",
+      "bg-primary",
+    );
     await user.click(screen.getByRole("button", { name: "Try submit again" }));
     await waitFor(() => expect(complete).toHaveBeenCalledWith("quadratic-activity"));
     expect(save).toHaveBeenCalledTimes(2);
@@ -225,6 +229,13 @@ describe("PhaseRenderer selected quadratic-formula mode", () => {
     expect(
       await screen.findByRole("button", { name: "Show hint for Discriminant" }),
     ).toBeInTheDocument();
+    for (const field of screen.getAllByRole("textbox")) {
+      expect(field).toHaveClass("min-h-11", "border");
+    }
+    for (const button of screen.getAllByRole("button")) {
+      expect(button).toHaveClass("min-h-11");
+      expect(button.className).toMatch(/\b(border|bg-primary)\b/);
+    }
     const user = userEvent.setup();
     await user.type(screen.getByLabelText("Discriminant"), "16");
     await user.click(screen.getByRole("button", { name: "Check discriminant" }));
@@ -334,7 +345,10 @@ describe("PhaseRenderer selected quadratic-formula mode", () => {
     await user.type(screen.getByLabelText("Second root"), "-2");
     await user.click(screen.getByRole("button", { name: "Submit answer" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("could not be saved");
-    expect(screen.getByRole("button", { name: "Try submit again" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Try submit again" })).toHaveClass(
+      "min-h-11",
+      "bg-primary",
+    );
     expect(screen.getByRole("button", { name: "Mark Complete" })).toBeDisabled();
   });
 

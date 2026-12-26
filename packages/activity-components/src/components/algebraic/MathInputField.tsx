@@ -138,8 +138,8 @@ export function MathInputField({
           required={required}
           aria-required={required || undefined}
           className={`
-            w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary
-            ${error ? "border-destructive" : "border-border"}
+            min-h-11 w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary
+            ${error ? "border-destructive" : "border-muted-foreground"}
             ${disabled ? "bg-muted disabled:cursor-not-allowed" : "bg-background"}
           `}
           aria-label={ariaLabel ?? label}
