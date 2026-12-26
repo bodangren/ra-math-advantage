@@ -880,9 +880,13 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
   - [x] Commit `2e26b5d24`. Check BMT-22 in the [local class](./bm2-classroom.md#class-skill-reports-and-account-cards-on-26-december-2026). Show assigned students who need revision by skill. Verify review links and the capstone scope.
   - [x] Commit `97b9ab417`. Check BMT-13 and BMT-14. Show student work first. Verify review actions, scores, empty filters and keyboard focus in the submission dialog.
   - [x] Commit `7ce16bc04`. Check BMT-17. Explain gradebook marks. Find work that needs review. Check zero scores, pending attempts and defenses.
+  - [x] Commit `40118cf11`. Check BMT-8, BMT-9, BMT-10 and BMT-29. Show published lesson content, times and activities. Verify teacher navigation, read-only preview and phone layout.
+  - [x] Commit `5d2b3f2ac`. Check BMT-21. Label standards by name and unit. Separate standard results from the 56 individual skills. Check keyboard access and missing evidence.
   - [x] Commit `f377874f3`. Check BMT-11 and BMT-12. Count students and pending reviews correctly. Explain lesson results without internal identifiers.
+  - [x] Commit `8f8efec4b`. Verify lesson navigation, teacher previews and standards reports in [local Chrome](./bm2-classroom.md#published-teacher-plans-and-standards-on-26-december-2026).
 - [~] Task BM-G. Commit `f2d5386f5` checks 27 synthetic cases. Compare live grades with teacher decisions after secure setup and spending approval.
   - [x] Commits `4f701b2e1` and `c9f071302`. Verify the teacher score comparison, usage report, stop conditions, corrections and retry delay with simulated responses.
+  - [x] Compare the [offline teacher sheet](./bm2-classroom.md#offline-grading-comparison-on-26-december-2026) with the current 27 cases. Check the submitted work, task text, failed checks and all 234 criteria.
 - [~] Task BM-H. A local update and rollback preserved prior work. Complete the release, curriculum approval and classroom checks.
   - [x] Commit `68e39c83c`. Remove duplicate publication reads. Verify all 89 versions and 460 phases on a fresh local load and a [repeat load](./bm2-classroom.md#publication-timing-on-26-december-2026). Keep prior student records and the single transaction.
   - [ ] Check the one-second function limit under load before release. One revised local load timed out during other checks.

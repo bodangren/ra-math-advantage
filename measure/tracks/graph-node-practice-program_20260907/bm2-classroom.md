@@ -581,3 +581,38 @@ After the fix, both Chrome tests passed with the built Worker and a temporary da
   The test used manual grading and synthetic accounts. It made no paid grading requests.
 
 Repeat the workbook load under classroom traffic. Verify simultaneous sign-in and keyboard access on school devices.
+
+## Published teacher plans and standards on 26 December 2026
+
+- BMT-8, BMT-9, BMT-10 and BMT-29. Commit `40118cf11` shows one lesson heading.
+  The time comes from the published phases. The page shows objectives, formatted text and activity titles.
+  Teachers can open the assigned phase in student preview. The lesson plan has no workbook download controls.
+  The lesson query adds the title of the linked activity. It does not add the activity grading properties.
+- The seed test compared all 89 teacher plans with the student lessons.
+  It reversed the phase and section records and included a newer draft.
+  All 460 phases and 215 activity links matched. The plan excludes two unlinked activity definitions.
+  Eight callouts in Unit 1 had visible Markdown. The shared renderer now formats the text.
+  The published lessons have no video or image sections. Component tests used sample media.
+- BMT-21. Commit `5d2b3f2ac` names the 85 course standards and groups them by unit and capstone.
+  The student page lists the lowest results first. It separates zero from an absent result.
+  Both pages link to separate evidence for the 56 individual skills.
+- Commit `8f8efec4b` checks both reports in Chrome with a synthetic class.
+  The first run found a second main landmark on the lesson page.
+  Three tests confirmed that the lesson and standards pages repeated the layout landmark.
+  After the fix, both Chrome tests passed with the built Worker and a temporary database.
+  At 390 pixels, Lesson 1.3 showed its table without making the page wider.
+  Chrome checked the first and last lesson controls, both directions and the lesson selector.
+  The teacher opened Lesson 1.4 from the plan. Both workbook phases stayed read-only.
+  The preview made no progress or workbook requests. The teacher used the keyboard to open Unit 1,
+  sort the class and open an assigned student's standards. The grading and retake checks passed.
+- Seven lesson tests failed before the first changes. A separate test reproduced the callout issue.
+  The final focused run passed 778 tests in 85 suites. It covered 63 of 64 changed executable lines.
+  The app and repository checks passed for formatting, lint, types and builds. Measure Doctor passed.
+
+## Offline grading comparison on 26 December 2026
+
+The offline benchmark prepared all 27 synthetic cases.
+The teacher sheet matched 2,490 cells and 234 criteria, including the task text, cell references,
+point limits and failed checks. This comparison checked the fixtures only.
+The first three Unit 1 samples need independent teacher scores for 12 criteria.
+No paid request ran. Keep the live comparison, school network test and release checks open.
