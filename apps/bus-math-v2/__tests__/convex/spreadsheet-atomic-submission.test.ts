@@ -844,7 +844,9 @@ describe("spreadsheet attempt transaction", async () => {
     expect(await replay()).toMatchObject({ draftData: [[{ value: "=10+10" }]] });
     await submit();
     expect(tables.student_spreadsheet_responses[0].draftData).toBeUndefined();
-    await draft(1, "=10+30", 3);
+    const saved = await draft(1, "=10+30", 3);
+    await expect(draft(1, "=10+30", 3)).resolves.toEqual(saved);
+    await expect(draft(1, "=10+40", 3)).rejects.toThrow("stale_draft");
     await expect(draft(1, "=10+20", 2)).rejects.toThrow("stale_draft");
     expect(await replay()).toMatchObject({ draftRevision: 3 });
     await expect(draft(0, "=10+10")).rejects.toThrow("stale_draft");

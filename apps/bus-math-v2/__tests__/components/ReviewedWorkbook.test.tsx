@@ -57,6 +57,53 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("Student workbook", () => {
+  it("preserves the formula and repeats only the failed draft request", async () => {
+    request
+      .mockResolvedValueOnce(reply({}, 404))
+      .mockResolvedValueOnce(reply({}, 503))
+      .mockResolvedValueOnce(reply({ success: true }));
+    await open();
+    fireEvent.change(get("B1"), { target: { value: "=4*2" } });
+    const save = screen.getByRole("button", { name: "Save draft" });
+    fireEvent.click(save);
+    expect(await screen.findByRole("alert")).toHaveTextContent("Select Save draft");
+    fireEvent.focus(get("B1"));
+    expect(get("B1")).toHaveValue("=4*2");
+    fireEvent.click(save);
+    await screen.findByText("Draft saved");
+    expect(request.mock.calls[2]).toEqual(request.mock.calls[1]);
+    expect(request.mock.calls[2][0]).toMatch(/\/draft$/);
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+  it("keeps the local formula visible and stops edits after a draft conflict", async () => {
+    request.mockResolvedValueOnce(reply({}, 404)).mockResolvedValueOnce(reply({}, 409));
+    await open();
+    fireEvent.change(get("B1"), { target: { value: "=4*2" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save draft" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Reload");
+    fireEvent.focus(get("B1"));
+    expect(get("Formula for B1")).toHaveValue("=4*2");
+    expect(get("B1")).toHaveAttribute("readonly");
+    expect(screen.getByRole("button", { name: "Save draft" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Submit for review" })).toBeDisabled();
+    fireEvent(window, new Event("pagehide"));
+    expect(request).toHaveBeenCalledTimes(2);
+  });
+
+  it("stops a pending submission when the outstanding save reports a conflict", async () => {
+    const save = Promise.withResolvers<Response>();
+    request.mockResolvedValueOnce(reply({}, 404)).mockReturnValueOnce(save.promise);
+    await open();
+    fireEvent.change(get("B1"), { target: { value: "=4*2" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save draft" }));
+    submit();
+    expect(screen.getByText("Submitting…")).toBeVisible();
+    save.resolve(reply({}, 409));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Reload");
+    expect(screen.getByRole("button", { name: "Submit for review" })).toBeDisabled();
+    expect(request).toHaveBeenCalledTimes(2);
+  });
+
   it("keeps an empty workbook as a draft without sending it for grading", async () => {
     request.mockResolvedValueOnce(reply({}, 404)).mockResolvedValueOnce(reply({ success: true }));
     await open();

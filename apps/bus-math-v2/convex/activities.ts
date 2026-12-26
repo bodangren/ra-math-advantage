@@ -101,6 +101,24 @@ export const saveSpreadsheetDraft = internalMutation({
         throw new Error("stale_draft");
       const normalized = applyWorkbookStarter(args.draftData, activity.props.initialData);
       if (!normalized) throw new Error("invalid_workbook");
+      // A retry can arrive after the save succeeds but before the browser gets a receipt.
+      const saved = existingResponse?.draftData;
+      if (
+        saved &&
+        args.draftRevision !== undefined &&
+        args.draftRevision === existingResponse.draftRevision
+      ) {
+        if (
+          saved.length !== normalized.length ||
+          normalized.some(
+            (row, r) =>
+              saved[r].length !== row.length ||
+              row.some((cell, c) => saved[r][c].value !== cell.value),
+          )
+        )
+          throw new Error("stale_draft");
+        return { success: true, updatedAt: existingResponse.updatedAt };
+      }
       draftData = normalized;
     }
 

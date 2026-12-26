@@ -715,9 +715,39 @@ test("student submits a workbook and the assigned teacher sets the final grade",
     }
     await cell("F6").fill("=SUM(F2:F5)");
     await cell("H6").fill("=SUM(H2:H5)");
-    await cell("F7").fill("=F6-H6");
-    await learner.getByRole("button", { name: "Save draft" }).click();
+    const saveDraft = learner.getByRole("button", { name: "Save draft" });
+    await saveDraft.click();
     await expect(learner.getByText("Draft saved")).toBeVisible();
+    // The server saved this edit. The browser did not receive the receipt.
+    const receipts: unknown[] = [];
+    await learner.route(
+      "**/api/activities/spreadsheet/*/draft",
+      async (route) => {
+        const receipt = await route.fetch();
+        expect(receipt.ok()).toBeTruthy();
+        receipts.push(await receipt.json());
+        if (receipts.length === 1) await route.fulfill({ status: 503, json: {} });
+        else await route.fulfill({ response: receipt });
+      },
+      { times: 2 },
+    );
+    await cell("F7").fill("=F6-H6");
+    await expect(learner.getByText(/Select Save draft/)).toBeVisible();
+    await cell("F7").focus();
+    await expect(cell("F7")).toHaveValue("=F6-H6");
+    const retryDraft = learner.waitForResponse(
+      (r) => r.url().endsWith("/draft") && r.request().method() === "POST",
+    );
+    await saveDraft.click();
+    const receiptAfterRetry = await retryDraft;
+    expect(receiptAfterRetry.status()).toBe(200);
+    expect(receipts).toHaveLength(2);
+    expect(receipts[1]).toEqual(receipts[0]);
+    await expect(learner.getByText("Draft saved")).toBeVisible();
+    const conflicting = receiptAfterRetry.request().postDataJSON();
+    conflicting.draftData[6][5].value = "=F6+H6";
+    const denied = await learner.request.post(receiptAfterRetry.url(), { data: conflicting });
+    expect(denied.status()).toBe(409);
     await learner.reload();
     await expect(learner.getByText("Draft restored")).toBeVisible();
     await expect(cell("F6")).toHaveValue("3700");

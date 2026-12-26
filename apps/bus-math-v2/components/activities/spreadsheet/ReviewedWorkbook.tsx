@@ -36,6 +36,7 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
   const [view, setView] = useState("");
   const previous = history.find((item) => String(item.attemptNumber) === view);
   const [review, setReview] = useState<Review>();
+  const [conflict, setConflict] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -44,7 +45,7 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const revision = useRef(0);
   const dirty = useRef<SpreadsheetData | null>(null);
-  const saving = useRef(Promise.resolve());
+  const saving = useRef<Promise<void | "conflict">>(Promise.resolve());
 
   useEffect(() => {
     let live = true;
@@ -79,7 +80,8 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
     const draftRevision = revision.current;
     if (!draftData) return;
     setMessage("Saving draft…");
-    saving.current = saving.current.then(async () => {
+    saving.current = saving.current.then(async (previousSave) => {
+      if (previousSave === "conflict") return previousSave;
       if (draftData !== dirty.current) return;
       try {
         const result = await fetch(base + "/draft", {
@@ -88,6 +90,18 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ draftData, draftRevision, attemptNumber: attempt }),
         });
+        if (result.status === 409) {
+          clearTimeout(timer.current);
+          dirty.current = null;
+          setScenario(undefined);
+          setView("");
+          setConflict(true);
+          setMessage("");
+          setError(
+            "A different draft or submission is on file. Note your changes. Reload to see the saved workbook.",
+          );
+          return "conflict" as const;
+        }
         if (!result.ok) throw new Error();
         if (draftData === dirty.current) {
           dirty.current = null;
@@ -97,7 +111,9 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
       } catch {
         if (draftData === dirty.current) {
           setMessage("");
-          setError("Could not save the draft. Keep this page open and try again.");
+          setError(
+            "Could not save the draft. Keep this page open. Select Save draft to try again.",
+          );
         }
       }
     });
@@ -164,7 +180,7 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
     if (onCheck) {
       save();
       try {
-        await saving.current;
+        if ((await saving.current) === "conflict") return;
         await onCheck({ spreadsheetData: data });
       } finally {
         setBusy(false);
@@ -173,7 +189,10 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
     }
     key.current ??= crypto.randomUUID();
     try {
-      await saving.current;
+      if ((await saving.current) === "conflict") {
+        setBusy(false);
+        return;
+      }
       const response = await fetch(base + "/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", "Idempotency-Key": key.current },
@@ -234,7 +253,7 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
           <select
             className="rounded border bg-background p-1"
             aria-label="Saved submissions"
-            disabled={busy || !!scenario}
+            disabled={busy || conflict || !!scenario}
             value={view}
             onChange={(e) => setView(e.target.value)}
           >
@@ -257,7 +276,7 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
         <Button
           type="button"
           variant="outline"
-          disabled={busy}
+          disabled={busy || conflict}
           onClick={() =>
             setScenario(
               scenario
@@ -281,7 +300,7 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
         data={scenario ?? visible}
         sheets={sheets}
         onChange={scenario ? setScenario : change}
-        disabled={!scenario && (busy || !!review || !!previous)}
+        disabled={conflict || (!scenario && (busy || !!review || !!previous))}
       />
       {grade?.defense && (
         <div className="space-y-1 rounded-md border p-3 text-sm">
@@ -336,10 +355,10 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
             </>
           ) : (
             <>
-              <Button variant="outline" disabled={busy} onClick={save}>
+              <Button variant="outline" disabled={busy || conflict} onClick={save}>
                 Save draft
               </Button>
-              <Button disabled={busy} onClick={submit}>
+              <Button disabled={busy || conflict} onClick={submit}>
                 {busy ? "Submitting…" : onCheck ? "Check my work" : "Submit for review"}
               </Button>
             </>
