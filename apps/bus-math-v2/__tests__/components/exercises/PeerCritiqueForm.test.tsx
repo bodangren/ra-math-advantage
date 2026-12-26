@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import {
@@ -39,6 +39,14 @@ const buildActivity = (
 });
 
 describe("PeerCritiqueForm", () => {
+  function completeFeedback() {
+    fireEvent.click(screen.getByRole("button", { name: /rating 4/i }));
+    fireEvent.change(screen.getByPlaceholderText(/share specific wins/i), {
+      target: { value: "B22 matches the total." },
+    });
+    return screen.getByRole("button", { name: "Submit feedback" });
+  }
+
   it("requires ratings/comments before submission and forwards payload", async () => {
     const onSubmit = vi.fn();
     render(<PeerCritiqueForm activity={buildActivity()} onSubmit={onSubmit} />);
@@ -75,6 +83,82 @@ describe("PeerCritiqueForm", () => {
         }),
       }),
     );
+    expect(await screen.findByRole("button", { name: "Feedback saved" })).toBeDisabled();
+  });
+
+  it("waits for confirmation and prevents changes and duplicate submissions", async () => {
+    let finish!: (ok: boolean) => void;
+    const save = vi.fn(
+      () =>
+        new Promise<boolean>((resolve) => {
+          finish = resolve;
+        }),
+    );
+    render(<PeerCritiqueForm activity={buildActivity()} onSubmit={save} />);
+    const submit = completeFeedback();
+    fireEvent.click(submit);
+    expect(submit).toHaveTextContent("Saving feedback");
+    expect(submit).toBeDisabled();
+    expect(screen.getByRole("button", { name: /rating 4/i })).toBeDisabled();
+    expect(screen.getByLabelText("Final thoughts")).toHaveAttribute("readonly");
+    fireEvent.click(submit);
+    await act(async () => {
+      finish(true);
+    });
+    expect(submit).toHaveTextContent("Feedback saved");
+    expect(submit).toBeDisabled();
+    fireEvent.click(submit);
+    expect(save).toHaveBeenCalledTimes(1);
+  });
+
+  it("retains the answers and retry key after a failed save, until the student edits", async () => {
+    const save = vi
+      .fn()
+      .mockResolvedValueOnce(false)
+      .mockRejectedValueOnce(new Error("offline"))
+      .mockResolvedValue(true);
+    render(<PeerCritiqueForm activity={buildActivity()} onSubmit={save} />);
+    fireEvent.click(completeFeedback());
+    expect(await screen.findByRole("alert")).toHaveTextContent(/could not save/i);
+    const comment = screen.getByPlaceholderText(/share specific wins/i);
+    expect(comment).toHaveValue("B22 matches the total.");
+    expect(comment).not.toHaveAttribute("readonly");
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    await screen.findByRole("alert");
+    expect(save.mock.calls[1][0]).toEqual(save.mock.calls[0][0]);
+    fireEvent.change(comment, { target: { value: "Check B17." } });
+    expect(screen.queryByRole("alert")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Submit feedback" }));
+    expect(await screen.findByRole("button", { name: "Feedback saved" })).toBeDisabled();
+    expect(save.mock.calls[2][0].answers.comments.strengths).toBe("Check B17.");
+    expect(save.mock.calls[2][0].submittedAt).not.toBe(save.mock.calls[1][0].submittedAt);
+  });
+
+  it("restores saved feedback without submitting it again", () => {
+    const activity = {
+      ...buildActivity(),
+      peerReview: {
+        ratings: { strengths: 4 },
+        comments: { strengths: "B22 matches the total." },
+        overallComments: "Check B17.",
+        reviewerName: "Casey",
+      },
+    };
+    const save = vi.fn();
+    render(<PeerCritiqueForm activity={activity} onSubmit={save} />);
+    expect(screen.getByRole("button", { name: /rating 4/i, pressed: true })).toBeDisabled();
+    expect(screen.getByDisplayValue("B22 matches the total.")).toHaveAttribute("readonly");
+    expect(screen.getByDisplayValue("Check B17.")).toHaveAttribute("readonly");
+    expect(screen.getByDisplayValue("Casey")).toHaveAttribute("readonly");
+    expect(screen.getByRole("button", { name: "Feedback saved" })).toBeDisabled();
+    expect(save).not.toHaveBeenCalled();
+  });
+
+  it("does not request a second submission when old feedback has no details", () => {
+    const activity = { ...buildActivity(), peerReview: {} };
+    render(<PeerCritiqueForm activity={activity} onSubmit={vi.fn()} />);
+    expect(screen.getByRole("button", { name: "Feedback saved" })).toBeDisabled();
+    expect(screen.queryByText(/complete every rating/i)).toBeNull();
   });
 
   it("declares the supported practice modes for the family", () => {

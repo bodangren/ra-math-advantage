@@ -88,9 +88,22 @@ describe("ReflectionJournal", () => {
     await userEvent.type(screen.getByPlaceholderText("First answer"), "A result");
     await userEvent.click(screen.getByRole("button", { name: /save reflection/i }));
     expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({ status: "draft" }));
+    expect(await screen.findByRole("button", { name: "Draft saved" })).toBeDisabled();
   });
 
   it("declares the supported practice modes for the family", () => {
     expect(REFLECTION_JOURNAL_SUPPORTED_MODES).toEqual(["guided_practice", "independent_practice"]);
   });
+});
+
+it("restores submitted responses without creating another attempt", () => {
+  const onSubmit = vi.fn();
+  const activity = {
+    ...buildActivity(),
+    journalReview: { answers: { "courage-1": "I checked both sides." }, submitted: true },
+  };
+  render(<ReflectionJournal activity={activity} onSubmit={onSubmit} />);
+  expect(screen.getByPlaceholderText(/Describe the risk/i)).toHaveValue("I checked both sides.");
+  expect(screen.getByRole("button", { name: "Saved" })).toBeDisabled();
+  expect(onSubmit).not.toHaveBeenCalled();
 });

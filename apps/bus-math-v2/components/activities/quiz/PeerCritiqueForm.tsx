@@ -68,6 +68,12 @@ const textareaClasses =
 export type PeerCritiqueActivity = Omit<Activity, "componentKey" | "props"> & {
   componentKey: "peer-critique-form";
   props: PeerCritiqueActivityProps;
+  peerReview?: {
+    ratings?: Record<string, number>;
+    comments?: Record<string, string>;
+    overallComments?: string;
+    reviewerName?: string | null;
+  };
 };
 
 export const PEER_CRITIQUE_SUPPORTED_MODES = ["guided_practice", "independent_practice"] as const;
@@ -77,7 +83,9 @@ interface PeerCritiqueFormProps {
   activity: PeerCritiqueActivity;
   preview?: boolean;
   className?: string;
-  onSubmit?: (payload: PracticeSubmissionCallbackPayload) => void;
+  onSubmit?: (
+    payload: PracticeSubmissionCallbackPayload,
+  ) => boolean | void | Promise<boolean | void>;
 }
 
 /**
@@ -125,6 +133,12 @@ export function PeerCritiqueForm({
   const [overallComments, setOverallComments] = useState("");
   const [reviewerName, setReviewerName] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [retryAt, setRetryAt] = useState<Date>();
+  const saved = submitted || !!activity.peerReview;
+  const readOnly = preview || saving || saved;
+  const shownRatings = activity.peerReview?.ratings ?? ratings;
+  const shownComments = activity.peerReview?.comments ?? comments;
 
   const overallTextareaId = `${activity.id}-overall`;
   const reviewerInputId = `${activity.id}-reviewer`;
@@ -144,6 +158,7 @@ export function PeerCritiqueForm({
       }, {}),
     );
     setSubmitted(false);
+    setRetryAt(undefined);
   }
 
   const allComplete =
@@ -154,8 +169,12 @@ export function PeerCritiqueForm({
    * Submit the peer critique feedback, building the practice submission
    * envelope with per-category parts and artifact data.
    */
-  const handleSubmit = () => {
-    if (!allComplete) return;
+  const handleSubmit = async () => {
+    if (!allComplete || readOnly || !onSubmit) return;
+    // An unchanged retry must reuse the original request key.
+    const submittedAt = retryAt ?? new Date();
+    setSaving(true);
+    setRetryAt(undefined);
 
     const answers = {
       projectTitle,
@@ -168,13 +187,13 @@ export function PeerCritiqueForm({
     };
 
     try {
-      onSubmit?.(
+      const confirmed = await onSubmit(
         buildPracticeSubmissionEnvelope({
           activityId: activity.id,
           mode: PEER_CRITIQUE_DEFAULT_MODE,
           status: "submitted",
           attemptNumber: 1,
-          submittedAt: new Date(),
+          submittedAt,
           answers,
           parts: [
             ...categories.map((category) => {
@@ -215,9 +234,12 @@ export function PeerCritiqueForm({
           },
         }),
       );
-      setSubmitted(true);
-    } catch (err) {
-      console.error("PeerCritiqueForm submission failed:", err);
+      if (confirmed === false) setRetryAt(submittedAt);
+      else setSubmitted(true);
+    } catch {
+      setRetryAt(submittedAt);
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -248,7 +270,7 @@ export function PeerCritiqueForm({
             <span className="font-medium">Time:</span>
             <span>~10 minutes</span>
           </div>
-          {!preview && (
+          {!preview && !saved && (
             <div className="flex items-center gap-2">
               <span className="font-medium">Save Progress:</span>
               <span>Recorded when you submit</span>
@@ -256,10 +278,10 @@ export function PeerCritiqueForm({
           )}
         </div>
       </CardHeader>
-      <CardContent className="space-y-6">
+      <CardContent className="space-y-6" onChange={() => setRetryAt(undefined)}>
         {unitNumber && (
           <div className="rounded-lg border bg-muted/30 p-3 text-sm">
-            Unit {unitNumber} · Peer critique in progress
+            Unit {unitNumber} · Peer critique
           </div>
         )}
 
@@ -282,17 +304,20 @@ export function PeerCritiqueForm({
                   <Button
                     key={value}
                     type="button"
-                    disabled={preview}
+                    disabled={readOnly}
                     size="sm"
-                    variant={ratings[category.id] === value ? "default" : "outline"}
+                    aria-pressed={shownRatings[category.id] === value}
+                    variant={shownRatings[category.id] === value ? "default" : "outline"}
                     className="gap-1"
                     aria-label={`${category.title} rating ${value}`}
-                    onClick={() =>
+                    onClick={() => {
+                      if (ratings[category.id] === value) return;
+                      setRetryAt(undefined);
                       setRatings((prev) => ({
                         ...prev,
                         [category.id]: value,
-                      }))
-                    }
+                      }));
+                    }}
                   >
                     <Star className="h-4 w-4" /> {value}
                   </Button>
@@ -307,8 +332,8 @@ export function PeerCritiqueForm({
               </Label>
               <textarea
                 id={`${category.id}-comment`}
-                readOnly={preview}
-                value={comments[category.id]}
+                readOnly={readOnly}
+                value={shownComments[category.id] ?? ""}
                 onChange={(event) =>
                   setComments((prev) => ({
                     ...prev,
@@ -329,8 +354,8 @@ export function PeerCritiqueForm({
           </Label>
           <textarea
             id={overallTextareaId}
-            readOnly={preview}
-            value={overallComments}
+            readOnly={readOnly}
+            value={activity.peerReview?.overallComments ?? overallComments}
             onChange={(event) => setOverallComments(event.target.value)}
             placeholder="Summarize your feedback and next steps..."
             rows={4}
@@ -344,28 +369,42 @@ export function PeerCritiqueForm({
           </Label>
           <Input
             id={reviewerInputId}
-            readOnly={preview}
-            value={reviewerName}
+            readOnly={readOnly}
+            value={activity.peerReview?.reviewerName ?? reviewerName}
             onChange={(event) => setReviewerName(event.target.value)}
-            placeholder={preview ? undefined : "Add your name if you want credit for feedback"}
+            placeholder={readOnly ? undefined : "Add your name if you want credit for feedback"}
           />
         </section>
 
-        {!preview && !allComplete && (
+        {!readOnly && !allComplete && (
           <div className="flex items-center gap-2 rounded-md border border-dashed border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
             <AlertCircle className="h-4 w-4" /> Complete every rating and comment before submitting.
           </div>
         )}
 
+        {retryAt && <p role="alert">We could not save your feedback. Try again.</p>}
         {!preview && (
           <div className="flex items-center justify-between pt-4 text-sm text-muted-foreground">
             <span>
-              {Object.values(comments).filter((text) => text.trim().length > 0).length}/
+              {Object.values(shownComments).filter((text) => text.trim().length > 0).length}/
               {categories.length} comments filled
             </span>
-            <Button type="button" className="gap-2" disabled={!allComplete} onClick={handleSubmit}>
+            <Button
+              type="button"
+              className="gap-2"
+              disabled={!allComplete || readOnly || !onSubmit}
+              onClick={handleSubmit}
+            >
               <Send className="h-4 w-4" />
-              {submitted ? "Feedback sent" : "Submit feedback"}
+              <span aria-live="polite">
+                {saved
+                  ? "Feedback saved"
+                  : saving
+                    ? "Saving feedback"
+                    : retryAt
+                      ? "Try again"
+                      : "Submit feedback"}
+              </span>
             </Button>
           </div>
         )}

@@ -628,10 +628,45 @@ async function notebookMode(ctx: QueryCtx, activityId: Id<"activities">) {
   return null;
 }
 
-async function savedQuizAttempt(
+function peerFeedback(categories: { id: string }[], answers: Record<string, unknown>) {
+  const { ratings, comments, overallComments, reviewerName } = answers;
+  if (
+    !categories?.length ||
+    !ratings ||
+    typeof ratings !== "object" ||
+    Array.isArray(ratings) ||
+    !comments ||
+    typeof comments !== "object" ||
+    Array.isArray(comments) ||
+    (overallComments !== undefined && typeof overallComments !== "string") ||
+    (reviewerName != null && typeof reviewerName !== "string")
+  )
+    return;
+  const scores: Record<string, number> = {};
+  const notes: Record<string, string> = {};
+  for (const { id } of categories) {
+    const rating = (ratings as Record<string, unknown>)[id];
+    const comment = (comments as Record<string, unknown>)[id];
+    if (
+      typeof rating !== "number" ||
+      !Number.isInteger(rating) ||
+      rating < 1 ||
+      rating > 5 ||
+      typeof comment !== "string" ||
+      !comment.trim()
+    )
+      return;
+    scores[id] = rating;
+    notes[id] = comment;
+  }
+  return { ratings: scores, comments: notes, overallComments, reviewerName };
+}
+
+async function savedAttempt(
   ctx: QueryCtx,
   userId: Id<"profiles">,
   activityId: Id<"activities">,
+  includeDraft = false,
 ) {
   const rows = await ctx.db
     .query("activity_submissions")
@@ -640,7 +675,7 @@ async function savedQuizAttempt(
     )
     .collect();
   const attempts = rows.filter((row) => row.submissionData.status !== "draft");
-  const latest = attempts.at(-1);
+  const latest = (includeDraft ? rows : attempts).at(-1);
   if (!latest) return;
   return {
     answers: latest.submissionData.answers,
@@ -677,6 +712,12 @@ export const getActivityById = internalQuery({
             .order("desc")
             .first()
         : null;
+    const peer = activity.componentKey === "peer-critique-form";
+    const journal = activity.componentKey === "reflection-journal";
+    const saved =
+      userId && (peer || journal)
+        ? await savedAttempt(ctx, userId, activity._id, journal)
+        : undefined;
     const eventReview =
       latest && latest.stableActivityId === activity.stableActivityId
         ? {
@@ -695,12 +736,22 @@ export const getActivityById = internalQuery({
       id: activity._id,
       stableActivityId: activity.stableActivityId,
       eventReview,
+      peerReview: peer && saved ? peerFeedback(props.categories, saved.answers) : undefined,
+      journalReview:
+        journal && saved
+          ? {
+              submitted: saved.attempts > 0,
+              answers: Object.fromEntries(
+                Object.entries(saved.answers).filter(([, value]) => typeof value === "string"),
+              ),
+            }
+          : undefined,
       savedQuiz:
         userId &&
         activity.gradingConfig?.autoGrade &&
         (activity.componentKey === "comprehension-quiz" ||
           activity.componentKey === "tiered-assessment")
-          ? await savedQuizAttempt(ctx, userId, activity._id)
+          ? await savedAttempt(ctx, userId, activity._id)
           : undefined,
       componentKey: activity.componentKey,
       displayName: activity.displayName,
@@ -1079,6 +1130,12 @@ export const submitAssessment = internalMutation({
     if (activity?.componentKey === "spreadsheet-evaluator" && activity.props.teacherReview === true)
       throw new Error("workbook_submission_required");
     if (
+      activity?.componentKey === "peer-critique-form" &&
+      args.submissionData.status !== "draft" &&
+      !peerFeedback(activity.props.categories, args.submissionData.answers)
+    )
+      throw new Error("required_answers_missing");
+    if (
       activity?.componentKey === "reflection-journal" &&
       args.submissionData.status !== "draft" &&
       Array.isArray(activity.props.prompts) &&
@@ -1122,7 +1179,7 @@ export const submitAssessment = internalMutation({
             activity?.gradingConfig?.autoGrade &&
             (activity.componentKey === "comprehension-quiz" ||
               activity.componentKey === "tiered-assessment")
-              ? await savedQuizAttempt(ctx, args.userId, activity._id)
+              ? await savedAttempt(ctx, args.userId, activity._id)
               : undefined,
           score: existing.score,
           maxScore: existing.maxScore,

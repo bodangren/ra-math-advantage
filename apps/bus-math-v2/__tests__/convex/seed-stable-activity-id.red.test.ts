@@ -745,3 +745,73 @@ it("restores each student's saved quiz and counts only submitted attempts for al
     await expect(save("c", "third")).rejects.toThrow("attempt_limit_reached");
   }
 });
+
+it("checks peer feedback before saving and restores only the student's submitted work", async () => {
+  const seed = await loadSeedHandler();
+  const { ctx, tables } = createHarness();
+  await seed(ctx, {});
+  const api =
+    await vi.importActual<
+      Record<string, { _handler: (ctx: MutationCtx, args: unknown) => Promise<unknown> }>
+    >("@/convex/activities");
+  const peer = tables.activities.find((row) => row.componentKey === "peer-critique-form")!;
+  const journal = tables.activities.find((row) => row.componentKey === "reflection-journal")!;
+  const read = (activityId: string, userId?: string) =>
+    api.getActivityById._handler(ctx, { activityId, userId });
+  const save = (
+    activityId: string,
+    answers: Record<string, unknown>,
+    status: "submitted" | "draft" = "submitted",
+  ) =>
+    api.submitAssessment._handler(ctx, {
+      activityId,
+      userId: "learner",
+      submissionData: buildPracticeSubmissionEnvelope({
+        activityId,
+        mode: "independent_practice",
+        status,
+        answers,
+      }),
+    });
+  const ratings = { r1: 1, r2: 2, r3: 4, r4: 5 };
+  const comments = {
+    r1: "Check totals",
+    r2: "Fix a formula",
+    r3: "Label bars",
+    r4: "Show the change",
+  };
+  for (const answers of [
+    { ratings },
+    { ratings, comments: { ...comments, r1: "  " } },
+    { ratings: { ...ratings, r2: 6 }, comments },
+    { ratings: { ...ratings, r2: 1.5 }, comments },
+    { ratings, comments, overallComments: 42 },
+  ]) {
+    await expect(save(peer._id, answers)).rejects.toThrow("required_answers_missing");
+  }
+  const answers = { ratings, comments, overallComments: "Check B15", reviewerName: "Student" };
+  await save(peer._id, answers);
+  await save(peer._id, { comments: {} }, "draft");
+  expect(await read(peer._id, "learner")).toMatchObject({ peerReview: answers });
+  for (const other of ["another", undefined])
+    expect(((await read(peer._id, other)) as Row).peerReview).toBeUndefined();
+  const responses = Object.fromEntries(
+    (journal.props as { prompts: Array<{ id: string }> }).prompts.map(({ id }) => [
+      id,
+      "I compared both totals.",
+    ]),
+  );
+  await save(journal._id, responses, "draft");
+  expect(await read(journal._id, "learner")).toMatchObject({
+    journalReview: { answers: responses, submitted: false },
+  });
+  await save(journal._id, responses);
+  expect(await read(journal._id, "learner")).toMatchObject({
+    journalReview: { answers: responses, submitted: true },
+  });
+  await save(journal._id, { a: "More work" }, "draft");
+  expect(await read(journal._id, "learner")).toMatchObject({
+    journalReview: { answers: { a: "More work" }, submitted: true },
+  });
+  expect(((await read(journal._id, "another")) as Row).journalReview).toBeUndefined();
+});

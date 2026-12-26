@@ -24,6 +24,7 @@ interface ReflectionPrompt {
 type ReflectionJournalActivity = Omit<Activity, "componentKey" | "props"> & {
   componentKey: "reflection-journal";
   props: ReflectionJournalActivityProps;
+  journalReview?: { answers: Record<string, string>; submitted: boolean };
 };
 
 export const REFLECTION_JOURNAL_SUPPORTED_MODES = [
@@ -75,11 +76,15 @@ const defaultPrompts: ReflectionPrompt[] = [
 export function ReflectionJournal({ activity, className = "", onSubmit }: ReflectionJournalProps) {
   const prompts = activity.props.prompts.length ? activity.props.prompts : defaultPrompts;
   const unitTitle = activity.props.unitTitle ?? activity.displayName ?? "Learning Reflection";
-  const [responses, setResponses] = useState<Record<string, string>>({});
-  const [isSaved, setIsSaved] = useState(false);
+  const [responses, setResponses] = useState<Record<string, string>>(
+    activity.journalReview?.answers ?? {},
+  );
+  const [isSaved, setIsSaved] = useState(!!activity.journalReview);
+  const [saving, setSaving] = useState(false);
 
   const completedCount = Object.values(responses).filter((value) => value.trim()).length;
   const totalCount = prompts.length;
+  const savedLabel = completedCount === totalCount ? "Saved" : "Draft saved";
 
   /**
    * Handle a change to a reflection prompt response.
@@ -100,6 +105,8 @@ export function ReflectionJournal({ activity, className = "", onSubmit }: Reflec
    * with all prompt responses and artifact data.
    */
   const handleSave = async () => {
+    if (saving || isSaved) return;
+    setSaving(true);
     const parts = buildPracticeSubmissionParts(responses);
 
     try {
@@ -131,6 +138,8 @@ export function ReflectionJournal({ activity, className = "", onSubmit }: Reflec
       setIsSaved(saved !== false);
     } catch (err) {
       console.error("ReflectionJournal submission failed:", err);
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -165,7 +174,7 @@ export function ReflectionJournal({ activity, className = "", onSubmit }: Reflec
                 <Badge variant="outline">
                   {completedCount}/{totalCount} complete
                 </Badge>
-                {isSaved && <Badge className="bg-green-100 text-green-800">Saved</Badge>}
+                {isSaved && <Badge className="bg-green-100 text-green-800">{savedLabel}</Badge>}
               </CardTitle>
               <CardDescription>
                 {activity.props.description ??
@@ -210,6 +219,7 @@ export function ReflectionJournal({ activity, className = "", onSubmit }: Reflec
                       Response to {prompt.category} reflection
                     </Label>
                     <textarea
+                      disabled={saving}
                       id={prompt.id}
                       className="min-h-[120px] w-full resize-vertical rounded-md border border-input bg-background p-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent"
                       placeholder={prompt.placeholder}
@@ -230,8 +240,12 @@ export function ReflectionJournal({ activity, className = "", onSubmit }: Reflec
             <div className="text-sm text-muted-foreground">
               Progress: {completedCount}/{totalCount} reflections completed
             </div>
-            <Button onClick={handleSave} disabled={completedCount === 0} className="min-w-[120px]">
-              {isSaved ? "Saved" : "Save Reflection"}
+            <Button
+              onClick={handleSave}
+              disabled={completedCount === 0 || saving || isSaved}
+              className="min-w-[120px]"
+            >
+              {saving ? "Saving…" : isSaved ? savedLabel : "Save Reflection"}
             </Button>
           </div>
         </CardContent>
