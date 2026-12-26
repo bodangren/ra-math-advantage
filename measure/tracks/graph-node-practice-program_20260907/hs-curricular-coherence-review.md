@@ -382,7 +382,7 @@ The [probability outline](../../../apps/integrated-math-2/curriculum/modules/mod
 
 The [graph tests](../../../apps/integrated-math-2/__tests__/curriculum/probability-graph.test.ts) cover 15 skills and 21 worked examples in Lessons 7.1 to 7.6. Seven skills are new. Six match skills in the shared review. The local union and intersection task checks the meaning of “or” and “and” before the full addition rule task. A successful prerequisite check does not give credit for the addition rule.
 
-These tasks have 22 direct links and 19 component links in draft. Keep three examples separate. Lesson 7.1 Example 3 classifies sample spaces. Lesson 7.3 Examples 1 and 2 use length and time ratios. The [IM2 review queue](../../../apps/integrated-math-2/curriculum/skill-graph/standards-review-queue.json) now covers 619 records with 969 draft links and seven exceptions. The [generator queue](../../../apps/integrated-math-2/curriculum/skill-graph/generator-gap-queue.json) now includes six missing geometry records. Of 216 skills, only the perpendicular bisector skill has a validated generator.
+These tasks have 22 direct links and 19 component links in draft. Keep three examples separate. Lesson 7.1 Example 3 classifies sample spaces. Lesson 7.3 Examples 1 and 2 use length and time ratios. The [IM2 review queue](../../../apps/integrated-math-2/curriculum/skill-graph/standards-review-queue.json) covered 619 records after the probability review, with 969 draft links and seven exceptions. The [generator queue](../../../apps/integrated-math-2/curriculum/skill-graph/generator-gap-queue.json) now includes six missing geometry records. At that point, only the perpendicular bisector skill had a validated generator.
 
 **Lesson 7.6 teacher check.** The checkpoint gives probabilities 0.4 and 0.3 with an overlap of 0.1. Ask which outcomes qualify before inferring a weakness from a number.
 
@@ -395,6 +395,25 @@ These tasks have 22 direct links and 19 component links in draft. Keep three exa
 The next question uses different probabilities. Its answer is 0.75. Practice leaves the original score at 0/1. A new checkpoint attempt with 0.6 earns 1/1. Older saved work keeps the question that the student answered. The [report](../../../outputs/hs-curriculum-review.html) accepts the product check only for IM2 Lesson 7.6. A corrected attempt ends the recommendation. These steps do not establish independent mastery or change a test score.
 
 In a local Chrome class, three students followed the three paths. The product hint appeared again after a reload at 360 pixels. The teacher saw the original and corrected scores for each student. In all three cases, the report showed the saved question after the first export. The correction removed the recommendation. Neither import added a standards result. The separate optional practice passed both review paths and the direct path at widths of 360 and 1,366 pixels. These checks used disposable accounts. School verification remains open.
+
+### Check IM2 lesson placement on 26 December
+
+The [IM2 graph](../../../apps/integrated-math-2/curriculum/skill-graph/README.md) assigns each of 236 active skills to one of 96 lessons. Each lesson has at least one skill. The five outlines for Modules 8 through 12 now match all 39 published lessons. The review moved 18 skills and added 22 separate tasks. Use lesson links for placement. The number in an older skill identifier can refer to an earlier lesson plan.
+
+| Lesson | What to check before giving credit |
+|---|---|
+| 8.1 and 8.3 | Check domain and range in 8.1. In 8.3, distinguish local and absolute extrema. Using the leading term to describe end behavior checks only part of F-IF.B.4. |
+| 8.5 and 8.7 | Check the shaded half-plane in 8.5. Check shifts, reflections and changes of scale in 8.7. |
+| 9.4 and 9.5 | Check graphing, substitution and elimination separately. For scaled elimination, check the choice of factors and direct elimination. A correct final number does not identify the method. |
+| 9.6 and 9.7 | Check the intersection of the shaded regions in 9.6. Check the best feasible value in 9.7. |
+| 10.5 | The measurement tasks give the input. Problem 76 checks an inverse step. It does not show that the student can reject an extraneous solution. Check inverse measurement tasks in Integrated Math 3 Lesson 4.6. |
+| 11.2 and 11.5 to 11.6 | Check distribution before cancellation. Check extraction of a common factor before grouping. Factoring an expression does not show that the student can solve a polynomial equation. |
+| 12.4 and 12.5 | Check quadratic equations in 12.4. In 12.5, check formation of a square and both square roots of a positive number. Keep graphing from a given vertex form available. |
+| 13.1 and 13.2 | Check simplification in 13.1 and identity verification in 13.2. Reciprocal and quotient identities alone do not establish F-TF.C.8. |
+
+The graph has 11 local prerequisites. Checking the earlier skill opens the target for practice. It gives no target credit. The teacher list excludes skills 10j and 11j. Their old identifiers remain inactive. The [standards queue](../../../apps/integrated-math-2/curriculum/skill-graph/standards-review-queue.json) covers 639 records with 972 draft links and seven exceptions. These links give no automatic credit. Only the perpendicular bisector skill has a validated graph generator. The other 235 active skills still need one. Lesson checkpoints remain separate.
+
+**Shared graph review.** The comparison found 75 records with a difference in lesson placement or standards. The published tasks support four local placements that still differ from the shared candidate. Check skills 8c and 8d in 8.1, 9f in 8.5 and 13b in 13.2. Three standards differences remain. For 13a and 13b, check the structure of expressions. For like radicals, check the common radical factor. Do not infer mastery of the Pythagorean identity or rational exponents. Confirm these differences before transferring credit.
 
 ### Check IM1 practice availability on 26 December
 
@@ -3720,7 +3739,7 @@ I mapped each local `prerequisite_for` pair through the candidate identifier map
 
 - Both IM1 spaced review files contain 81 pairs. The local edge file has 68 when the [legacy median edge](../../../apps/integrated-math-1/curriculum/skill-graph/edges.json#L66716) is included. The 13 extra pairs include recursive sequences before measures of center. Both [consistency tests](../../../apps/integrated-math-1/__tests__/curriculum/projected-prerequisites-consistency.test.ts#L33) fail. Remove the stale pairs. The local median edge uses `prerequisite`, which readiness ignores. The unified candidate omits it. Require the median for a five-number summary computed from raw values. A supplied summary lets a student draw a box plot directly.
 - IM3 makes completing the square precede use of the quadratic formula. APPC makes solving trigonometric equations precede the analysis of reciprocal functions. Neither operation is always necessary. Keep these as possible supports. Do not import the local lists as requirements.
-- At the initial review, IM2 had 209 entries and one local prerequisite. The [probability review](#check-im2-probability-on-26-december) brings the totals to 216 skills and five local prerequisites. All 216 skills remain outside spaced review.
+- At the initial review, IM2 had 209 entries and one local prerequisite. The [probability review](#check-im2-probability-on-26-december) brought the totals to 216 skills and five local prerequisites. The [lesson review](#check-im2-lesson-placement-on-26-december) brings the totals to 236 active skills and 11 local prerequisites. All remain outside spaced review.
 
 ### High — Placement can infer a broader skill than a task demonstrates
 
