@@ -268,6 +268,7 @@ export default async function LessonPage({
               <LessonPractice
                 key={`${claims.sub}:${slug}:${assignment ?? ""}`}
                 slug={slug}
+                lessonUser={claims.sub}
                 prompt={practice.checkpoint.prompt}
                 assignment={assignment}
                 initial={saved}

@@ -740,6 +740,63 @@ it("restores the original response and permits a direct retry from a saved pract
     vi.unstubAllGlobals();
   }
 });
+it.each(["checkpoint", "step"] as const)(
+  "keeps the %s answer until the student retries after sign-in",
+  async (stage) => {
+    const { default: items } = await import("../../curriculum/lesson-practice.json");
+    const { checkpoint, review } = items[slug];
+    const current =
+      stage === "step"
+        ? practice
+        : {
+            className: practice.className,
+            stage,
+            original: "",
+            prompt: checkpoint.prompt,
+            feedback: "",
+            position: 0,
+            attemptNumber: 0,
+          };
+    const next =
+      stage === "step" ? { ...practice, position: 2, feedback: review.step.hint } : practice;
+    savedLesson(current);
+    const send = vi
+      .fn()
+      .mockResolvedValueOnce(Response.json({ error: "Unauthorized" }, { status: 401 }))
+      .mockResolvedValueOnce(Response.json({ practice: next }));
+    vi.stubGlobal("fetch", send);
+    try {
+      render(await assignedPage());
+      check("4");
+      const login = await screen.findByRole("link", { name: "Sign in again" });
+      expect(login).toHaveAttribute("href", "/auth/login");
+      expect(login).toHaveAttribute("target", "_blank");
+      expect(login).toHaveAttribute("rel", "noreferrer");
+      const status = screen.getByRole("status");
+      expect(status).toHaveTextContent("Your answer was not saved.");
+      expect(status).toHaveTextContent(/same account.*Check answer/);
+      expect(status).not.toHaveTextContent(/Unauthorized|Not correct/);
+      expect(screen.getByText(current.prompt)).toBeVisible();
+      expect(screen.getByRole("textbox")).toHaveValue("4");
+      expect(send).toHaveBeenCalledTimes(1);
+      fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
+      await screen.findByText(next.feedback);
+      expect(login).not.toBeInTheDocument();
+      expect(send).toHaveBeenCalledTimes(2);
+      expect(send.mock.calls[1]).toEqual(send.mock.calls[0]);
+      const request = send.mock.calls[1][1];
+      expect(new Headers(request.headers).get("x-lesson-user")).toBe("reader");
+      expect(JSON.parse(request.body)).toMatchObject({
+        stage,
+        assignment,
+        answer: "4",
+        position: current.position,
+      });
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  },
+);
 it("clears a previous verdict for an invalid answer without losing the active step", async () => {
   savedLesson(practice);
   vi.stubGlobal(

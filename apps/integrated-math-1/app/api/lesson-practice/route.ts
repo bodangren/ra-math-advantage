@@ -32,6 +32,9 @@ const submission = preview.omit({ usedHint: true }).extend({
 export async function POST(request: Request) {
   const claims = await requireRequestSessionClaims(request);
   if (claims instanceof Response) return claims;
+  const lessonUser = request.headers.get("x-lesson-user");
+  if (lessonUser !== null && lessonUser !== claims.sub)
+    return Response.json({ error: "Sign in with the same account." }, { status: 401 });
   const body: unknown = await request.json().catch(() => null);
   if (claims.role === "student") {
     const saved = submission.safeParse(body);

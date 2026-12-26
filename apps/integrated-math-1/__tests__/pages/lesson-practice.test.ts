@@ -11,12 +11,19 @@ vi.mock("@/lib/convex/server", () => ({
   fetchInternalMutation: mocks.save,
 }));
 type Key = keyof typeof items;
-function submit(slug: Key, stage: "checkpoint" | "step" | "retry", answer: string, extra = {}) {
+function submit(
+  slug: Key,
+  stage: "checkpoint" | "step" | "retry",
+  answer: string,
+  extra = {},
+  headers?: HeadersInit,
+) {
   const item = items[slug];
   const prompt = (stage === "checkpoint" ? item.checkpoint : item.review[stage]).prompt;
   return POST(
     new Request("http://localhost/api/lesson-practice", {
       method: "POST",
+      headers,
       body: JSON.stringify({ slug, stage, answer, prompt, ...extra }),
     }),
   );
@@ -140,6 +147,24 @@ it("keeps the original operation and supplies all the facts for each retry", () 
   expect(retry("module-14-lesson-3").prompt).toMatch(/side-angle-side/);
   expect(retry("module-14-lesson-5").prompt).toMatch(/hypotenuse-leg/);
 });
+
+it.each(["checkpoint", "step"] as const)(
+  "saves a %s only after the original student signs in again",
+  async (stage) => {
+    const data = { attemptNumber: 1, position: 1 };
+    const headers = { "x-lesson-user": "learner" };
+    mocks.session
+      .mockResolvedValueOnce({ sub: "other", role: "student" })
+      .mockResolvedValueOnce({ sub: "learner", role: "student" });
+    expect((await submit(slug, stage, "3", data, headers)).status).toBe(401);
+    expect(mocks.save).not.toHaveBeenCalled();
+    expect((await submit(slug, stage, "3", data, headers)).status).toBe(200);
+    expect(mocks.save).toHaveBeenCalledExactlyOnceWith(
+      "save",
+      expect.objectContaining({ userId: "learner", stage, answer: "3" }),
+    );
+  },
+);
 
 it("saves class and private work as the current student and takes the hint state only from the server", async () => {
   mocks.session.mockResolvedValue({ sub: "learner", role: "student" });

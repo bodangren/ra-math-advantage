@@ -23,7 +23,11 @@ function returnFeedback(explanation: string, correct?: boolean) {
     message: `${result}${explanation} Your original checkpoint answer was incorrect. Try the checkpoint again.`,
   };
 }
-function savedFeedback(saved?: SavedPractice): { message: string; correct?: boolean } {
+function savedFeedback(saved?: SavedPractice): {
+  message: string;
+  correct?: boolean;
+  signIn?: boolean;
+} {
   if (saved?.stage === "return") return returnFeedback(saved.feedback, saved.correct);
   return {
     message: saved?.feedback ?? "",
@@ -33,11 +37,13 @@ function savedFeedback(saved?: SavedPractice): { message: string; correct?: bool
 
 export function LessonPractice({
   slug,
+  lessonUser,
   prompt,
   assignment,
   initial,
 }: {
   slug: string;
+  lessonUser: string;
   prompt: string;
   assignment?: string;
   initial?: SavedPractice;
@@ -80,7 +86,7 @@ export function LessonPractice({
     try {
       const response = await fetch("/api/lesson-practice", {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        headers: { "content-type": "application/json", "x-lesson-user": lessonUser },
         body: JSON.stringify({
           slug,
           stage: question?.stage ?? "checkpoint",
@@ -91,6 +97,15 @@ export function LessonPractice({
             : { usedHint: usedHint || undefined }),
         }),
       });
+      if (response.status === 401) {
+        setFeedback({
+          signIn: true,
+          message: saved
+            ? "Your answer was not saved. Keep this page open."
+            : "Your answer was not checked. Keep this page open.",
+        });
+        return;
+      }
       const result = await response.json();
       if (!response.ok) {
         setFeedback({
@@ -158,6 +173,19 @@ export function LessonPractice({
           <p className="font-semibold">{feedback.correct ? "Correct." : "Not correct."}</p>
         )}
         {feedback.message && <p>{feedback.message}</p>}
+        {feedback.signIn && (
+          <p>
+            <a
+              className="font-semibold underline"
+              href="/auth/login"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Sign in again
+            </a>{" "}
+            in a new tab. Use the same account. Return here and select Check answer.
+          </p>
+        )}
         {question && (
           <div className="space-y-2 border-l-2 border-primary pl-4">
             <h4 className="font-semibold">
