@@ -11,7 +11,7 @@ Math for Business Operations v2 is a Convex-backed digital textbook for high sch
 
 ## Phase 1 Scope
 
-- Ship the full **8 units x 11 lessons** curriculum plus **capstone**.
+- Teach a full school year. Semester 1 has eight units of 11 periods each. Each period lasts 40 to 45 minutes. Semester 2 includes a 13-week capstone.
 - Support the student learning loop:
   - discover the curriculum
   - enter lessons

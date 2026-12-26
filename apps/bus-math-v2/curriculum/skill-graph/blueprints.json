@@ -7039,7 +7039,199 @@
         "course": "bm2",
         "lessonSlug": "capstone-investor-ready-plan",
         "activityIds": [],
-        "lessonVersion": 3
+        "lessonVersion": 4
+      }
+    },
+    {
+      "nodeId": "math.bm2.task.capstone.1",
+      "sourceNodeIds": [],
+      "alignmentNodeIds": [
+        "CAP-9.1"
+      ],
+      "rendererKey": "spreadsheet-evaluator",
+      "rendererModeMap": {},
+      "reviewStatus": "reviewed",
+      "metadata": {
+        "course": "bm2",
+        "lessonSlug": "capstone-week-1",
+        "activityIds": [],
+        "lessonVersion": 1
+      }
+    },
+    {
+      "nodeId": "math.bm2.task.capstone.2",
+      "sourceNodeIds": [],
+      "alignmentNodeIds": [
+        "CAP-9.1"
+      ],
+      "rendererKey": "spreadsheet-evaluator",
+      "rendererModeMap": {},
+      "reviewStatus": "reviewed",
+      "metadata": {
+        "course": "bm2",
+        "lessonSlug": "capstone-week-2",
+        "activityIds": [],
+        "lessonVersion": 1
+      }
+    },
+    {
+      "nodeId": "math.bm2.task.capstone.3",
+      "sourceNodeIds": [],
+      "alignmentNodeIds": [
+        "CAP-9.1"
+      ],
+      "rendererKey": "spreadsheet-evaluator",
+      "rendererModeMap": {},
+      "reviewStatus": "reviewed",
+      "metadata": {
+        "course": "bm2",
+        "lessonSlug": "capstone-week-3",
+        "activityIds": [],
+        "lessonVersion": 1
+      }
+    },
+    {
+      "nodeId": "math.bm2.task.capstone.4",
+      "sourceNodeIds": [],
+      "alignmentNodeIds": [
+        "CAP-9.1"
+      ],
+      "rendererKey": "spreadsheet-evaluator",
+      "rendererModeMap": {},
+      "reviewStatus": "reviewed",
+      "metadata": {
+        "course": "bm2",
+        "lessonSlug": "capstone-week-4",
+        "activityIds": [],
+        "lessonVersion": 1
+      }
+    },
+    {
+      "nodeId": "math.bm2.task.capstone.5",
+      "sourceNodeIds": [],
+      "alignmentNodeIds": [
+        "CAP-9.1"
+      ],
+      "rendererKey": "spreadsheet-evaluator",
+      "rendererModeMap": {},
+      "reviewStatus": "reviewed",
+      "metadata": {
+        "course": "bm2",
+        "lessonSlug": "capstone-week-5",
+        "activityIds": [],
+        "lessonVersion": 1
+      }
+    },
+    {
+      "nodeId": "math.bm2.task.capstone.6",
+      "sourceNodeIds": [],
+      "alignmentNodeIds": [
+        "CAP-9.1"
+      ],
+      "rendererKey": "spreadsheet-evaluator",
+      "rendererModeMap": {},
+      "reviewStatus": "reviewed",
+      "metadata": {
+        "course": "bm2",
+        "lessonSlug": "capstone-week-6",
+        "activityIds": [],
+        "lessonVersion": 1
+      }
+    },
+    {
+      "nodeId": "math.bm2.task.capstone.7",
+      "sourceNodeIds": [],
+      "alignmentNodeIds": [
+        "CAP-9.1"
+      ],
+      "rendererKey": "spreadsheet-evaluator",
+      "rendererModeMap": {},
+      "reviewStatus": "reviewed",
+      "metadata": {
+        "course": "bm2",
+        "lessonSlug": "capstone-week-7",
+        "activityIds": [],
+        "lessonVersion": 1
+      }
+    },
+    {
+      "nodeId": "math.bm2.task.capstone.8",
+      "sourceNodeIds": [],
+      "alignmentNodeIds": [
+        "CAP-9.1"
+      ],
+      "rendererKey": "spreadsheet-evaluator",
+      "rendererModeMap": {},
+      "reviewStatus": "reviewed",
+      "metadata": {
+        "course": "bm2",
+        "lessonSlug": "capstone-week-8",
+        "activityIds": [],
+        "lessonVersion": 1
+      }
+    },
+    {
+      "nodeId": "math.bm2.task.capstone.9",
+      "sourceNodeIds": [],
+      "alignmentNodeIds": [
+        "CAP-9.1"
+      ],
+      "rendererKey": "spreadsheet-evaluator",
+      "rendererModeMap": {},
+      "reviewStatus": "reviewed",
+      "metadata": {
+        "course": "bm2",
+        "lessonSlug": "capstone-week-9",
+        "activityIds": [],
+        "lessonVersion": 1
+      }
+    },
+    {
+      "nodeId": "math.bm2.task.capstone.10",
+      "sourceNodeIds": [],
+      "alignmentNodeIds": [
+        "CAP-9.1"
+      ],
+      "rendererKey": "spreadsheet-evaluator",
+      "rendererModeMap": {},
+      "reviewStatus": "reviewed",
+      "metadata": {
+        "course": "bm2",
+        "lessonSlug": "capstone-week-10",
+        "activityIds": [],
+        "lessonVersion": 1
+      }
+    },
+    {
+      "nodeId": "math.bm2.task.capstone.11",
+      "sourceNodeIds": [],
+      "alignmentNodeIds": [
+        "CAP-9.1"
+      ],
+      "rendererKey": "spreadsheet-evaluator",
+      "rendererModeMap": {},
+      "reviewStatus": "reviewed",
+      "metadata": {
+        "course": "bm2",
+        "lessonSlug": "capstone-week-11",
+        "activityIds": [],
+        "lessonVersion": 1
+      }
+    },
+    {
+      "nodeId": "math.bm2.task.capstone.12",
+      "sourceNodeIds": [],
+      "alignmentNodeIds": [
+        "CAP-9.1"
+      ],
+      "rendererKey": "spreadsheet-evaluator",
+      "rendererModeMap": {},
+      "reviewStatus": "reviewed",
+      "metadata": {
+        "course": "bm2",
+        "lessonSlug": "capstone-week-12",
+        "activityIds": [],
+        "lessonVersion": 1
       }
     }
   ]

@@ -15,7 +15,7 @@ describe('published curriculum manifest', () => {
         .filter((item) => item.unitNumber === lesson.unitNumber)
         .flatMap((item) => item.phases)
         .reduce((sum, phase) => sum + phase.estimatedMinutes, 0);
-      expect(lesson.metadata.durationLabel).toBe(unitMinutes + ' minutes');
+      expect(lesson.metadata.durationLabel).toBe(lesson.unitNumber===9 ? '13 weeks' : '11 days · '+unitMinutes + ' minutes');
     }
   });
 
@@ -23,8 +23,8 @@ describe('published curriculum manifest', () => {
     const manifest = buildPublishedCurriculumManifest();
 
     expect(manifest.instructionalUnitCount).toBe(8);
-    expect(manifest.capstoneLessonCount).toBe(1);
-    expect(manifest.lessons).toHaveLength(89);
+    expect(manifest.capstoneLessonCount).toBe(13);
+    expect(manifest.lessons).toHaveLength(101);
 
     const unit1Lessons = manifest.lessons.filter((lesson) => lesson.unitNumber === 1);
     expect(unit1Lessons).toHaveLength(11);
@@ -104,9 +104,9 @@ describe('published curriculum manifest', () => {
     const seedPlan = buildPublishedCurriculumSeedPlan();
     const lessonSlugs = seedPlan.lessons.map((lesson) => lesson.slug);
 
-    expect(seedPlan.lessons).toHaveLength(89);
+    expect(seedPlan.lessons).toHaveLength(101);
     expect(new Set(lessonSlugs).size).toBe(lessonSlugs.length);
-    expect(seedPlan.lessons.filter((lesson) => lesson.metadata?.tags?.includes('capstone'))).toHaveLength(1);
+    expect(seedPlan.lessons.filter((lesson) => lesson.metadata?.tags?.includes('capstone'))).toHaveLength(13);
   });
 
   it('publishes the capstone as authored runtime content with milestone and final-presentation guidance', () => {
@@ -117,7 +117,7 @@ describe('published curriculum manifest', () => {
 
     expect(capstone).toMatchObject({
       unitNumber: 9,
-      title: 'Capstone: Investor-Ready Plan',
+      title: 'Week 13 · Demo Day and Final Reflection',
       source: 'authored',
       lessonType: 'capstone',
     });
@@ -129,10 +129,10 @@ describe('published curriculum manifest', () => {
     ]);
 
     const capstoneMarkdown = readLessonMarkdown(capstone);
-    expect(capstoneMarkdown).toContain('Milestone 1');
-    expect(capstoneMarkdown).toContain('Milestone 2');
-    expect(capstoneMarkdown).toContain('investor-ready workbook');
-    expect(capstoneMarkdown).toContain('final presentation');
+    expect(capstoneMarkdown).toContain('Submit the plan');
+    expect(capstoneMarkdown).toContain('Present, defend and reflect');
+    expect(capstoneMarkdown).toContain('investment thesis');
+    expect(capstoneMarkdown).toContain('500-word final reflection');
     expect(capstoneMarkdown).toContain('pitch');
   });
 

@@ -19,19 +19,11 @@ vi.mock("@/convex/_generated/api", () => ({
   },
 }));
 
-const mockAuthContext = {
-  signIn: vi.fn(),
-  profile: null,
-  user: null,
-  loading: false,
-  signOut: vi.fn(),
-};
-
-vi.mock("@/components/auth/AuthProvider", () => ({
-  useAuth: () => mockAuthContext,
-}));
-
 const mockCapstoneData = {
+  publishedWeeks: [
+    ...Array.from({ length: 12 }, (_, i) => "capstone-week-" + (i + 1)),
+    "capstone-investor-ready-plan",
+  ],
   instructionalUnits: [
     {
       unitNumber: 1,
@@ -89,6 +81,33 @@ describe("CapstonePage", () => {
     );
   });
 
+  it("lists the second semester and all thirteen in-app milestones", async () => {
+    mockQuery.mockResolvedValueOnce(mockCapstoneData);
+    render(await CapstonePage());
+    const weeks = screen.getByRole("list", { name: "Capstone weeks" });
+    expect(weeks.querySelectorAll("li")).toHaveLength(13);
+    expect(weeks.querySelector("a")).toHaveAttribute("href", "/student/lesson/capstone-week-1");
+    expect(weeks.querySelector("li:last-child a")).toHaveAttribute(
+      "href",
+      "/student/lesson/capstone-investor-ready-plan",
+    );
+    expect(weeks).toHaveTextContent("Demo Day");
+    expect(weeks).toHaveTextContent(/peer checklist 4/i);
+    expect(screen.getByRole("link", { name: /Week 1.*Concept Proposal/i })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /download/i })).not.toBeInTheDocument();
+  });
+  it("keeps the unit summaries visible before the capstone is published", async () => {
+    mockQuery.mockResolvedValueOnce({ ...mockCapstoneData, capstone: null });
+    render(await CapstonePage());
+    expect(screen.getByText("Chart of Accounts workbook")).toBeInTheDocument();
+    expect(document.querySelector('a[href^="/student/lesson/"]')).toBeNull();
+  });
+  it("links only the available lessons during publication", async () => {
+    mockQuery.mockResolvedValueOnce({ ...mockCapstoneData, publishedWeeks: ["capstone-week-2"] });
+    render(await CapstonePage());
+    expect(document.querySelectorAll('a[href^="/student/lesson/"]')).toHaveLength(1);
+    expect(screen.getByRole("link", { name: /Week 2.*Market Research/ })).toBeVisible();
+  });
   it("lists curriculum bridges for core units", async () => {
     mockQuery.mockResolvedValueOnce(mockCapstoneData);
     const page = await CapstonePage();
@@ -97,6 +116,16 @@ describe("CapstonePage", () => {
     expect(screen.getByText("Chart of Accounts workbook")).toBeInTheDocument();
     expect(screen.getByText(/Accounting equation, account types/i)).toBeInTheDocument();
     expect(screen.getByText("Amortization schedule")).toBeInTheDocument();
+  });
+
+  it("shows the unit title and scenario when a deliverable is missing", async () => {
+    mockQuery.mockResolvedValueOnce({
+      instructionalUnits: [{ ...mockCapstoneData.instructionalUnits[1], deliverable: null }],
+      capstone: null,
+    });
+    render(await CapstonePage());
+    expect(screen.getByRole("heading", { name: "Financing the Future" })).toBeInTheDocument();
+    expect(screen.getByText("Students build a loan amortization model.")).toBeInTheDocument();
   });
 
   it("shows empty state when Convex data is unavailable", async () => {

@@ -15,7 +15,7 @@ vi.mock("@/convex/_generated/api", () => ({
 }));
 
 describe("CurriculumPage", () => {
-  it("links all 88 published lessons and the capstone once in course order", async () => {
+  it("links all 88 published lessons and 13 capstone weeks once in course order", async () => {
     const { lessons } = buildPublishedCurriculumManifest();
     const units = lessons
       .filter((lesson) => lesson.orderIndex === 1)
@@ -29,7 +29,7 @@ describe("CurriculumPage", () => {
     mockQuery.mockResolvedValueOnce(units);
     const { container } = render(await CurriculumPage());
     const links = Array.from(container.querySelectorAll('a[href^="/student/lesson/"]'));
-    expect(links).toHaveLength(89);
+    expect(links).toHaveLength(101);
     expect(links.map((link) => link.getAttribute("href"))).toEqual(
       lessons.map((lesson) => "/student/lesson/" + lesson.slug),
     );
@@ -39,7 +39,8 @@ describe("CurriculumPage", () => {
     }
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
     expect(screen.getAllByText("11 lessons")).toHaveLength(8);
-    expect(screen.getByText("1 lesson")).toBeVisible();
+    expect(screen.getByText(/40–45 minutes/)).toBeVisible();
+    expect(screen.getByText("13 weeks")).toBeVisible();
     expect(screen.queryByText(/^Unit 9$/)).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Capstone overview" })).toHaveAttribute(
       "href",

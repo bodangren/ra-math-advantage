@@ -62,7 +62,9 @@ export function AssessmentOverview({ assessment }: AssessmentOverviewProps) {
               <CardHeader className="pb-3">
                 <CardTitle className="flex items-center justify-between text-sm">
                   <span>{milestone.title}</span>
-                  <Badge variant="outline">Day {milestone.day}</Badge>
+                  <Badge variant="outline">
+                    {milestone.id.startsWith("capstone-") ? "Week" : "Day"} {milestone.day}
+                  </Badge>
                 </CardTitle>
               </CardHeader>
               <CardContent>

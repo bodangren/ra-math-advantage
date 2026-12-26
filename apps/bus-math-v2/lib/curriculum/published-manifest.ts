@@ -24,7 +24,11 @@ import {
   type Wave2AuthoredLessonBlueprint,
   type Wave2AuthoredUnitBlueprint,
 } from './generated/wave2-authored';
-import { AUTHORED_CAPSTONE_BLUEPRINT } from './generated/capstone-authored';
+import { capstoneWeeks } from './capstone-weeks';
+import { capstoneSlug } from './capstone-calendar';
+import { earlyCapstone } from './workbooks/capstone-early';
+import { lateCapstone } from './workbooks/capstone-late';
+import { presentationRecord } from './workbooks/capstone-presentation';
 
 export type PublishedLessonType =
   | 'core_instruction'
@@ -582,22 +586,13 @@ function buildUnitContent(
       },
       milestones:
         plan.unitNumber === 9
-          ? [
-              {
-                id: 'capstone-model',
-                day: 1,
-                title: 'Prepare the model',
-                description: 'Verify the opening balances and the funding options.',
-                criteria: ['Cite earlier work.', 'Check the statement links.'],
-              },
-              {
-                id: 'capstone-defense',
-                day: 1,
-                title: 'Defend the plan',
-                description: 'Demonstrate the model and answer an investor question.',
-                criteria: ['Trace one changed input.', 'Explain the risk.'],
-              },
-            ]
+          ? capstoneWeeks.map((week, i) => ({
+              id: capstoneSlug(i + 1),
+              day: i + 1,
+              title: week.title,
+              description: week.summary,
+              criteria: [week.feedback],
+            }))
           : [
               {
                 id: `unit-${plan.unitNumber}-milestone-1`,
@@ -657,7 +652,7 @@ function buildUnitContent(
         deliverable: plan.projectDeliverable,
         timeline:
           plan.unitNumber === 9
-            ? 'One capstone lesson with two milestones'
+            ? '13 weeks in Semester 2'
             : 'Seven instructional lessons, three project lessons and one individual assessment',
       },
       learningObjectives: {
@@ -1545,84 +1540,30 @@ function buildWave1AuthoredLessons(plan: UnitPlan): PublishedCurriculumLesson[] 
   return blueprints.map((blueprint) => buildWave1AuthoredLesson(plan, blueprint));
 }
 
-/**
- * Builds phase sections for capstone lessons based on phase type.
- * @param phaseKey - The capstone phase key ('brief', 'workshop', 'checkpoint', 'reflection')
- * @returns Array of published sections for the capstone phase
- */
-function buildCapstonePhaseSections(phaseKey: PublishedPhaseKey): PublishedSection[] {
-  const [milestone1, milestone2] = AUTHORED_CAPSTONE_BLUEPRINT.milestones;
-
-  switch (phaseKey) {
-    case 'brief':
-      return [
-        textSection(
-          `## Capstone brief\n\nStudents now turn the full course portfolio into one investor-ready workbook, business plan, and pitch.\n\n### ${milestone1.title}\n${milestone1.focus}\n\n### ${milestone2.title}\n${milestone2.focus}`,
-        ),
-        textSection(
-          `## Required planning assets\n\n- ${AUTHORED_CAPSTONE_BLUEPRINT.workbookTemplate}\n- ${AUTHORED_CAPSTONE_BLUEPRINT.planningGuide}\n- ${AUTHORED_CAPSTONE_BLUEPRINT.pitchRubric}\n- ${AUTHORED_CAPSTONE_BLUEPRINT.modelTourChecklist}`,
-        ),
-      ];
-    case 'workshop':
-      return [
-        textSection(
-          `## Workshop build\n\nUse ${AUTHORED_CAPSTONE_BLUEPRINT.workbookTemplate} to assemble the investor-ready workbook, then align the written plan and the model tour around the same recommendation.\n\n### Evidence to produce\n- ${milestone1.evidence.join('\n- ')}`,
-        ),
-        calloutSection(
-          `The capstone is not a fresh start. Students should reuse and refine the strongest Unit 1-8 artifacts so the final presentation feels like the coherent close of the textbook.`,
-        ),
-      ];
-    case 'checkpoint':
-      return [
-        textSection(
-          `## Checkpoint review\n\n### ${milestone1.title}\n${milestone1.focus}\n\n### ${milestone2.title}\n${milestone2.focus}`,
-        ),
-        textSection(
-          `## Final presentation evidence\n\n- ${milestone2.evidence.join('\n- ')}\n\n### Audience\n${AUTHORED_CAPSTONE_BLUEPRINT.audience}`,
-        ),
-      ];
-    case 'reflection':
-      return [
-        textSection(
-          `## Reflection and transfer\n\n${AUTHORED_CAPSTONE_BLUEPRINT.reflectionPrompt}\n\n### Final expectation\n${AUTHORED_CAPSTONE_BLUEPRINT.finalPresentationExpectation}`,
-        ),
-        calloutSection(
-          `The final presentation should sound like a real investor conversation: concise, evidence-based, and ready to defend the pitch under scrutiny.`,
-        ),
-      ];
-    default:
-      return toGeneratedSections({
-        unitTitle: CAPSTONE_PLAN.title,
-        title: CAPSTONE_PLAN.lessonTitle,
-        description: CAPSTONE_PLAN.summary,
-        learningObjectives: CAPSTONE_PLAN.unitObjectives,
-        phaseKey,
-      });
-  }
-}
-
-/**
- * Builds the capstone lesson that synthesizes all units.
- * @returns A complete capstone published curriculum lesson
- */
-function buildCapstoneLesson(): PublishedCurriculumLesson {
+function buildCapstoneLesson(week: number): PublishedCurriculumLesson {
   const unitContent = buildUnitContent(CAPSTONE_PLAN);
-  const title = CAPSTONE_PLAN.lessonTitle;
-  const description = CAPSTONE_PLAN.summary;
-
+  const content = capstoneWeeks[week - 1];
+  const title = 'Week ' + week + ' · ' + content.title;
+  const description = content.summary;
+  const titles = ['Day 1 · Brief', 'Day 2 · Workshop', 'Days 3 and 4 · Workbook', 'Day 5 · Reflection'];
+  const readings = [
+    content.brief,
+    content.workshop,
+    content.checkpoint +
+      '\n\n**Day 3** Build the workbook. Save your draft.' +
+      '\n\n**Day 4** Check a changed input. Revise and submit your work.\n\n' +
+      content.feedback,
+    content.reflection,
+  ];
   return {
     unitNumber: CAPSTONE_PLAN.unitNumber,
     unitTitle: CAPSTONE_PLAN.title,
-    orderIndex: 1,
-    lessonNumber: 1,
+    orderIndex: week,
+    lessonNumber: week,
     title,
-    slug: 'capstone-investor-ready-plan',
+    slug: capstoneSlug(week),
     description,
-    learningObjectives: [
-      'Synthesize the strongest evidence from the course into one coherent plan.',
-      'Defend the investor-ready recommendation with linked workbook proof.',
-      'Deliver a final presentation that is clear, professional, and evidence-based.',
-    ],
+    learningObjectives: content.objectives,
     lessonType: 'capstone',
     source: 'authored',
     standards: [
@@ -1632,7 +1573,7 @@ function buildCapstoneLesson(): PublishedCurriculumLesson {
       },
     ],
     version: {
-      version: 1,
+      version: week === 13 ? 4 : 1,
       title,
       description,
       status: 'published',
@@ -1642,9 +1583,9 @@ function buildCapstoneLesson(): PublishedCurriculumLesson {
     phases: GENERATED_PHASE_SEQUENCES.capstone.map((phaseKey, index) => ({
       phaseNumber: index + 1,
       phaseKey,
-      title: GENERATED_PHASE_LABELS[phaseKey],
-      estimatedMinutes: 18,
-      sections: buildCapstonePhaseSections(phaseKey),
+      title: titles[index],
+      estimatedMinutes: index === 2 ? 80 : 40,
+      sections: [{ sectionType: 'text', content: { markdown: readings[index] } }],
     })),
   };
 }
@@ -1909,6 +1850,17 @@ function projectTask(unit: number, lesson: number) {
 function addReviewedInstruction(lesson: PublishedCurriculumLesson): PublishedCurriculumLesson {
   const { unitNumber: unit, orderIndex: index, slug, lessonType } = lesson;
   const phases = lesson.phases.map((phase) => ({ ...phase, sections: [...phase.sections] }));
+  // Plan the short period. A longer period leaves five minutes for a second check.
+  if (lessonType !== 'capstone') {
+    const minutes = {
+      core_instruction: [3, 6, 7, 15, 6, 3],
+      project_sprint: [5, 23, 9, 3],
+      summative_mastery: [2, 35, 3],
+    }[lessonType];
+    phases.forEach((phase, i) => {
+      phase.estimatedMinutes = minutes[i];
+    });
+  }
   const isFirst = unit === 1;
   const activities: PublishedActivity[] = isFirst ? [...lesson.activities] : [];
   const write = (key: PublishedPhaseKey, markdown: string) => {
@@ -2079,24 +2031,11 @@ function addReviewedInstruction(lesson: PublishedCurriculumLesson): PublishedCur
       '## Review your work\n\nVerify a result with a second method. Explain how a change to the data affects your conclusion.',
     );
   } else if (lessonType === 'capstone') {
-    description = 'Build an investor-ready workbook. Defend your business plan and financing decision.';
-    write(
-      'brief',
-      '## Milestone 1\n\nPrepare an investor-ready workbook. Select evidence from earlier units. Verify the opening balances. State a thesis and compare the cost of borrowing with a share of ownership.',
-    );
-    write(
-      'workshop',
-      '## Milestone 2\n\nComplete the linked statements and written plan. Recheck interest, both margins and the cash balance. Rehearse a timed tour. Show how a change in sales affects cash and the recommendation.',
-    );
-    write(
-      'checkpoint',
-      '## Investor pitch\n\nComplete the model, evidence list, plan and tour below. Give your final presentation. Answer a question about a model assumption. Your teacher evaluates the live defense.',
-    );
-    attach('checkpoint', workbookActivity(slug + '-project-evidence', 'Investor plan', capstone));
-    write(
-      'reflection',
-      '## Review the decision\n\nIdentify one change you would make after the investor questions. Cite the result that supports it.',
-    );
+    const task = index === 13 ? capstone : [...earlyCapstone, ...lateCapstone][index - 1];
+    attach('checkpoint', workbookActivity(slug + '-project-evidence', index === 13 ? 'Investor plan' : lesson.title, task));
+    if (index === 13) {
+      attach('reflection', workbookActivity('capstone-presentation-record', 'Live pitch and final reflection', presentationRecord));
+    }
   } else {
     const task = projectTask(unit, index);
     const stage = [
@@ -2185,7 +2124,9 @@ export function buildPublishedCurriculumManifest(): PublishedCurriculumManifest 
     }
   }
 
-  lessons.push(validatePublishedCurriculumLesson(buildCapstoneLesson()));
+  capstoneWeeks.forEach((_, i) => {
+    lessons.push(validatePublishedCurriculumLesson(buildCapstoneLesson(i + 1)));
+  });
 
   const published = sortLessons(
     lessons.map((lesson) =>
@@ -2194,7 +2135,7 @@ export function buildPublishedCurriculumManifest(): PublishedCurriculumManifest 
           ...lesson,
           version: {
             ...lesson.version,
-            version: lesson.unitNumber === 1 ? unitOneVersions[lesson.orderIndex - 1] : 3,
+            version: lesson.unitNumber === 1 ? unitOneVersions[lesson.orderIndex - 1] : lesson.unitNumber === 9 ? lesson.version.version : 3,
           },
         }),
       ),
@@ -2202,12 +2143,12 @@ export function buildPublishedCurriculumManifest(): PublishedCurriculumManifest 
   );
   for (const unit of [...UNIT_PLANS, CAPSTONE_PLAN]) {
     const group = published.filter((lesson) => lesson.unitNumber === unit.unitNumber);
-    const blocks = unit.unitNumber === 9 ? [group] : [group.slice(0, 7), group.slice(7)];
+    const blocks = unit.unitNumber === 9 ? group.map((lesson) => [lesson]) : [group.slice(0, 7), group.slice(7)];
     const weeks = blocks.map((block, i) => ({
       weekNumber: i + 1,
       title:
-        unit.unitNumber === 9 ? unit.title : i === 0 ? 'Instruction and practice' : 'Project and assessment',
-      description: i === 0 ? unit.summary : unit.projectDeliverable,
+        unit.unitNumber === 9 ? block[0].title : i === 0 ? 'Instruction and practice' : 'Project and assessment',
+      description: unit.unitNumber===9 ? block[0].description : i === 0 ? unit.summary : unit.projectDeliverable,
       days: block.map((lesson) => ({
         day: lesson.orderIndex,
         focus: lesson.title,
@@ -2222,9 +2163,11 @@ export function buildPublishedCurriculumManifest(): PublishedCurriculumManifest 
       unitMinutes += lesson.metadata.duration;
     }
     // The unit headers read durationLabel from the selected lesson.
-    for (const lesson of group) lesson.metadata.durationLabel = unitMinutes + ' minutes';
+    for (const lesson of group) {
+      lesson.metadata.durationLabel = unit.unitNumber === 9 ? '13 weeks' : '11 days · ' + unitMinutes + ' minutes';
+    }
   }
-  return { instructionalUnitCount: UNIT_PLANS.length, capstoneLessonCount: 1, lessons: published };
+  return { instructionalUnitCount: UNIT_PLANS.length, capstoneLessonCount: capstoneWeeks.length, lessons: published };
 }
 
 /**

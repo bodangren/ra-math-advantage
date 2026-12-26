@@ -20,6 +20,7 @@ export default async function CurriculumPage() {
   return (
     <div className="container mx-auto max-w-5xl space-y-6 px-4 py-8">
       <h1 className="font-display text-3xl font-bold">Business Math curriculum</h1>
+      <p>Each class lasts 40–45 minutes. In Semester 1, each of the eight units has seven instruction days, three project days and one test day. In Semester 2, the capstone takes 13 weeks.</p>
       {units === null ? (
         <form action="/curriculum" method="get">
           <p role="alert">Could not load the lessons.</p>

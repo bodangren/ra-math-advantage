@@ -296,6 +296,20 @@ describe("spreadsheet attempt transaction", async () => {
     },
   );
 
+  it("refuses a proposal retry for observed delivery while allowing manual review", async () => {
+    const { submit, tables, source, ctx, grade } = await workbookFixture();
+    await submit();
+    const attempt = tables.spreadsheet_submission_attempts[0];
+    attempt.submittedAt = Date.now() - 60000;
+    Object.assign(attempt.workbook as object, { rubric: [{ ...rubric[0], id: "live-delivery" }] });
+    expect(
+      await source.retryWorkbookProposal._handler(ctx, {
+        teacherId: "teacher",
+        attemptId: attempt._id,
+      }),
+    ).toMatchObject({ error: "observation_required" });
+    expect(await grade("override", 3)).toMatchObject({ success: true });
+  });
   it("shares only confirmed marks and explicit student feedback across retries and corrections", async () => {
     const { submit, preliminary, tables, source, ctx, replay } = await workbookFixture();
     await submit();
@@ -500,7 +514,7 @@ describe("spreadsheet attempt transaction", async () => {
     const { buildPublishedCurriculumManifest } =
       await import("@/lib/curriculum/published-manifest");
     const activity = buildPublishedCurriculumManifest()
-      .lessons.find((lesson) => lesson.lessonType === "capstone")!
+      .lessons.find((lesson) => lesson.slug === "capstone-investor-ready-plan")!
       .activities.find((item) => item.componentKey === "spreadsheet-evaluator")!;
     Object.assign(tables.activities[0], {
       stableActivityId: activity.key,

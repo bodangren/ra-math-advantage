@@ -39,8 +39,10 @@ const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "U
 
 function copyDown(value: string | number) {
   if (typeof value !== "string" || !value.startsWith("=")) return value;
-  return value.replace(/"(?:[^"]|"")*"|\b([A-Z]+)([1-9]\d*)\b(?!\s*[!(])/gi, (token, column, row) =>
-    column ? column + (Number(row) + 1) : token,
+  // Skip quoted text, sheet names, function names and references with a fixed row.
+  return value.replace(
+    /"(?:[^"]|"")*"|'(?:[^']|'')*'|\b([A-Z]+)([1-9]\d*)\b(?!\s*[!(])/gi,
+    (token, column, row) => (column ? column + (Number(row) + 1) : token),
   );
 }
 
@@ -78,11 +80,37 @@ export function WorkbookGrid({ data, sheets, writing, disabled, onChange }: Grid
   const locked =
     activeWriting || disabled || !!current.readOnly || current.className === "category";
   const above = visible[selected.row - 1]?.[selected.col];
-  function change(row: number, col: number, value: string | number) {
-    if (disabled || data[offset + row][col]?.readOnly) return;
+  let fillEnd = selected.row;
+  if (!locked && String(current.value).startsWith("=")) {
+    for (let row = selected.row + 1; row < visible.length; row++) {
+      const cell = visible[row][selected.col];
+      if (
+        cell?.value !== "" ||
+        cell.readOnly ||
+        cell.className === "category" ||
+        isWriting(row, selected.col)
+      )
+        break;
+      fillEnd = row;
+    }
+  }
+  const fillRange =
+    fillEnd > selected.row
+      ? coordinatesToA1(selected.row + 1, selected.col) +
+        ":" +
+        coordinatesToA1(fillEnd, selected.col)
+      : "";
+
+  function change(row: number, col: number, value: string | number, lastRow = row) {
+    if (disabled) return;
     const next = data.slice();
-    next[offset + row] = next[offset + row].slice();
-    next[offset + row][col] = { ...next[offset + row][col], value };
+    for (let r = row; r <= lastRow; r++) {
+      const index = offset + r;
+      if (data[index][col]?.readOnly) return;
+      if (r > row) value = copyDown(value);
+      next[index] = data[index].slice();
+      next[index][col] = { ...data[index][col], value };
+    }
     onChange(next);
   }
   function move(row: number, col: number) {
@@ -207,6 +235,25 @@ export function WorkbookGrid({ data, sheets, writing, disabled, onChange }: Grid
           <ArrowDownToLine aria-hidden size={15} />
           Fill down
         </Button>
+        <Button
+          size="sm"
+          variant="outline"
+          type="button"
+          disabled={!fillRange}
+          aria-describedby={fillRange ? gridId + "-range" : gridId + "-help"}
+          onClick={() => {
+            if (!fillRange) return;
+            change(selected.row + 1, selected.col, copyDown(current.value), fillEnd);
+            move(selected.row, selected.col);
+          }}
+        >
+          Fill empty cells below
+        </Button>
+        {fillRange && (
+          <span id={gridId + "-range"} className="font-mono text-sm">
+            {fillRange}
+          </span>
+        )}
       </div>
       <div className="max-h-[60vh] overflow-auto scroll-pt-9 scroll-pl-[calc(2.5rem+clamp(5rem,27vw,13rem))]">
         <table
@@ -433,7 +480,9 @@ export function WorkbookGrid({ data, sheets, writing, disabled, onChange }: Grid
       <p id={gridId + "-help"} className="border-t px-3 py-2 text-xs text-muted-foreground">
         Shaded cells contain assigned data. Use Tab to reach editable cells. Use the arrow keys to
         inspect nearby cells. Press F2 to edit a formula or a written response. Press Enter there to
-        return to the cell. Use Fill down to copy the cell above.
+        return to the cell. Use Fill down to copy the cell above. Select a formula. Use Fill empty
+        cells below to copy it through the displayed range on this sheet. Press F2 and then Tab to
+        reach the fill buttons.
       </p>
     </div>
   );

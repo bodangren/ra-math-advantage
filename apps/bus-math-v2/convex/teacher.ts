@@ -9,6 +9,7 @@ import {
 } from "./roster";
 import { getBm2AccountingEquationEventActivity } from "../lib/practice/drafts/accounting-equation-event";
 import { isCapstoneWorkbook, teacherWorkbookReview } from "./workbookReview";
+import { capstoneSlug } from "../lib/curriculum/capstone-calendar";
 import { summarizeClassSkills } from "./skillProgress";
 import type { Doc, Id } from "./_generated/dataModel";
 import { v } from "convex/values";
@@ -346,7 +347,7 @@ function independentEvent(submission: Doc<"activity_submissions">) {
   );
 }
 
-async function capstoneDefense(ctx: QueryCtx, submission: Doc<"activity_submissions">) {
+async function capstoneAttempt(ctx: QueryCtx, submission: Doc<"activity_submissions">) {
   const ordinal = submission.attemptOrdinal;
   if (!ordinal) return;
   const attempt = await ctx.db
@@ -362,7 +363,12 @@ async function capstoneDefense(ctx: QueryCtx, submission: Doc<"activity_submissi
     attempt?.workbook?.submissionId === submission._id &&
     attempt.submittedAt === submission.submittedAt
   )
-    return attempt.workbook.defense?.outcome ?? "unrecorded";
+    return attempt.workbook;
+}
+
+async function capstoneDefense(ctx: QueryCtx, submission: Doc<"activity_submissions">) {
+  const workbook = await capstoneAttempt(ctx, submission);
+  if (workbook) return workbook.defense?.outcome ?? "unrecorded";
 }
 
 export const getTeacherCourseOverviewData = internalQuery({
@@ -776,7 +782,25 @@ export const getTeacherGradebookData = internalQuery({
         activity.componentKey === "spreadsheet-evaluator" && activity.props.teacherReview === true;
 
       const unconfirmed = isWorkbook && pendingWorkbook(submission);
+      // The review mutation writes the score and grader together. Only Week 12
+      // needs a criterion lookup because its draft feedback is outside the grade.
+      const approvedTemplate =
+        args.unitNumber === 9 &&
+        isWorkbook &&
+        submission.gradedBy &&
+        submission.submissionData.status === "graded" &&
+        activity.stableActivityId === activity.props.templateId
+          ? activity.stableActivityId
+          : undefined;
+      const draft =
+        approvedTemplate === capstoneSlug(12) + "-project-evidence"
+          ? await capstoneAttempt(ctx, submission)
+          : undefined;
       rawActivitySubmissions.push({
+        approvedTemplate,
+        reflectionPoints: draft?.decision
+          ? draft.finalCriteria?.find((mark) => mark.id === "reflection")?.points
+          : undefined,
         id: submission._id,
         userId: submission.userId,
         activityId: submission.activityId,

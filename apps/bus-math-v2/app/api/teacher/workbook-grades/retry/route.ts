@@ -29,6 +29,11 @@ export async function POST(request: Request) {
         { error: "This attempt has no saved instructions. Enter a grade manually." },
         { status: 409 },
       );
+    if (result.error === "observation_required")
+      return NextResponse.json(
+        { error: "Score the live presentation from your observations." },
+        { status: 409 },
+      );
     if (result.error === "busy")
       return NextResponse.json(
         { error: "A recent request is still within the wait period." },

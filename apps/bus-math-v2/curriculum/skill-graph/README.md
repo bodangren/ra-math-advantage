@@ -1,6 +1,8 @@
 # Business Math capability graph
 
-The graph covers the 88 unit lessons and the capstone. It has 56 candidate skills and 33 tasks. The tasks consist of 24 project stages, eight assessments and the capstone. The node IDs retain their original names for compatibility. Use the node kind to distinguish a skill from a task.
+The graph covers 88 unit lessons and 13 capstone weeks. It has 56 reviewed skills and 45 tasks. The tasks include 24 project stages, eight assessments and 13 capstone workbooks. Use the node kind to distinguish a skill from a task.
+
+Each capstone week uses standard `CAP-9.1`. The final task keeps its original ID, `math.bm2.skill.9.1`, and supplies the standard heading. Use the lesson number in the metadata to find the week. A student can use the practice links to review individual skills. A team task gives no mastery credit.
 
 The five prerequisite edges describe required operations. Lesson order, project order and use of the same dataset do not establish a prerequisite. The [review of the original 147 edges](../../../../measure/tracks/graph-node-practice-program_20260907/bm2-prerequisite-review.csv) records the decisions. The readiness tests use the shared knowledge space engine to check direct entry, missing operations and independence between units.
 

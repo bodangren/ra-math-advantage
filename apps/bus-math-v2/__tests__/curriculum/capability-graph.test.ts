@@ -3,9 +3,27 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { BM2_PILOT_NODE } from '@/lib/learning-evidence/bm2-pilot';
 import { buildPublishedCurriculumSeedPlan } from '@/lib/curriculum/published-manifest';
+import { standardHeading } from '@/lib/teacher/competency-heatmap';
+import { nodes as courseNodes } from '@/curriculum/skill-graph/nodes.json';
 
 const root = path.resolve(process.cwd(), 'curriculum/skill-graph');
 describe('Business Math capability and evidence graph', () => {
+  it('keeps the original final task and maps each weekly task to the capstone standard', () => {
+    const tasks = courseNodes.filter((node) => node.metadata.module === '9');
+    expect(new Set(tasks.map((task) => task.id)).size).toBe(13);
+    expect(tasks).toHaveLength(13);
+    expect(standardHeading('CAP-9.1', '').title).toBe('Capstone: Investor-Ready Plan');
+    const published = buildPublishedCurriculumSeedPlan().lessons.filter((lesson) => lesson.unitNumber === 9);
+    for (const lesson of published) {
+      const task = tasks.find((node) => node.metadata.lessonSlug === lesson.slug)!;
+      expect(task.metadata.lesson).toBe(String(lesson.orderIndex));
+      expect(task.metadata.standardCodes).toEqual(['CAP-9.1']);
+      expect(task.description).toBe(lesson.description);
+      if (lesson.orderIndex === 13) expect(task.id).toBe('math.bm2.skill.9.1');
+      else expect(task.title).toBe(lesson.title);
+    }
+  });
+
   it('matches the recommendation in Lesson 8.7 to the dashboard evidence', () => {
     const { nodes } = JSON.parse(fs.readFileSync(path.join(root, 'nodes.json'), 'utf8'));
     const node = nodes.find((n: { id: string }) => n.id === 'math.bm2.skill.8.7');

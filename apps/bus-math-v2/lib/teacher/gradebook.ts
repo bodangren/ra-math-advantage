@@ -1,3 +1,5 @@
+import { capstoneSlug } from "../curriculum/capstone-calendar";
+
 /**
  * Gradebook — pure logic for the Teacher Command Center Level 2 view.
  *
@@ -16,9 +18,9 @@ export type CellColor = "green" | "yellow" | "red" | "gray";
 export interface GradebookLesson {
   lessonId: string;
   lessonTitle: string;
-  /** 1-based position within the unit. orderIndex === 11 marks the unit test. */
+  /** 1-based lesson number or capstone week. */
   orderIndex: number;
-  /** True when orderIndex === 11 (unit test lesson). */
+  /** Lesson 11 is the test for Units 1–8. */
   isUnitTest: boolean;
 }
 
@@ -30,6 +32,8 @@ export interface PracticeAndAssessmentData {
 }
 
 export interface AssessmentGrade {
+  approvedTemplate?: string;
+  reflectionPoints?: number;
   hasPendingWorkbook?: boolean;
   passingScore?: number;
   activityId: string;
@@ -79,11 +83,55 @@ export interface GradebookCell {
 }
 
 export interface GradebookRow {
+  capstone?: ReturnType<typeof capstoneGrade>;
   studentId: string;
   /** Displayed name — falls back to username when displayName is null. */
   displayName: string;
   username: string;
   cells: GradebookCell[];
+}
+
+/** Use only the latest teacher-confirmed workbook for each assigned activity. */
+function capstoneGrade(cells: GradebookCell[]) {
+  function approved(
+    week: number,
+    max: number,
+    template = capstoneSlug(week) + "-project-evidence",
+  ) {
+    const mark = cells
+      .find((c) => c.lesson.orderIndex === week)
+      ?.assessments?.find((a) => a.approvedTemplate === template);
+    if (
+      !mark?.isWorkbook ||
+      mark.status !== "graded" ||
+      mark.maxScore !== max ||
+      mark.score == null ||
+      !Number.isFinite(mark.score) ||
+      mark.score < 0 ||
+      mark.score > max
+    )
+      return null;
+    return mark;
+  }
+  // Eleven benchmarks, four peer checks and twelve reflections total 142 points.
+  // Week 12 also has ten draft feedback points. Exclude them from the grade.
+  const draft = approved(12, 11);
+  const reflection = draft?.reflectionPoints;
+  let formative: number | null =
+    reflection != null && reflection >= 0 && reflection <= 1 ? reflection : null;
+  const missingReflection = !!draft && formative === null;
+  for (let week = 1; week <= 11 && formative !== null; week++) {
+    const score = approved(week, [2, 4, 6, 10].includes(week) ? 16 : 11)?.score;
+    formative = score == null ? null : formative + score;
+  }
+  const model = approved(13, 24);
+  const plan = model?.score != null ? (model.score * 25) / 24 : null;
+  const presentation = approved(13, 15, "capstone-presentation-record")?.score ?? null;
+  const final =
+    formative !== null && plan !== null && presentation !== null && model?.defenseStatus === "met"
+      ? (formative * 60) / 142 + plan + presentation
+      : null;
+  return { formative, plan, presentation, final, missingReflection };
 }
 
 // ---------------------------------------------------------------------------
@@ -292,6 +340,8 @@ export interface RawActivity {
 }
 
 export interface RawActivitySubmission {
+  approvedTemplate?: string;
+  reflectionPoints?: number;
   passingScore?: number;
   pendingReview?: boolean;
   id: string;
@@ -427,7 +477,7 @@ export function assembleGradebookRows(
     lessonId: lesson.id,
     lessonTitle: lesson.title,
     orderIndex: lesson.orderIndex,
-    isUnitTest: lesson.orderIndex === 11,
+    isUnitTest: lesson.unitNumber !== 9 && lesson.orderIndex === 11,
   }));
 
   const rows: GradebookRow[] = students.map((student) => {
@@ -464,6 +514,10 @@ export function assembleGradebookRows(
         } else if (submission.mode === "assessment") {
           assessments.push({
             activityId,
+            ...(submission.approvedTemplate && {
+              approvedTemplate: submission.approvedTemplate,
+              reflectionPoints: submission.reflectionPoints,
+            }),
             title: submission.activityTitle || (submission.isWorkbook ? "Workbook" : "Assessment"),
             isWorkbook: submission.isWorkbook === true,
             ...(pendingWorkbooks.has(key) && submission.status !== "submitted"
@@ -492,6 +546,7 @@ export function assembleGradebookRows(
 
     return {
       studentId: student.id,
+      ...(sortedLessons[0]?.unitNumber === 9 && { capstone: capstoneGrade(cells) }),
       displayName: student.displayName ?? student.username,
       username: student.username,
       cells,

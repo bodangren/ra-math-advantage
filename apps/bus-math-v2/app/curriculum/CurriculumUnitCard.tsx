@@ -20,7 +20,7 @@ export function CurriculumUnitCard({ unit }: { unit: UnitCurriculum }) {
           {!capstone && <span className="block text-xl">{unit.title}</span>}
         </h2>
         <span className="text-sm text-muted-foreground">
-          {unit.lessons.length} {unit.lessons.length === 1 ? "lesson" : "lessons"}
+          {unit.lessons.length} {capstone ? (unit.lessons.length===1 ? "week" : "weeks") : (unit.lessons.length === 1 ? "lesson" : "lessons")}
         </span>
       </div>
       <ol className="divide-y">

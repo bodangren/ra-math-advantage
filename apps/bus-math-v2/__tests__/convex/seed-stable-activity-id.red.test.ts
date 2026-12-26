@@ -365,9 +365,9 @@ it("uses inserted IDs and skips lookups for records which cannot exist on the fi
   const read = vi.spyOn(ctx.db, "get");
   const query = vi.spyOn(ctx.db, "query");
   await handler(ctx, {});
-  expect(tables.lessons).toHaveLength(89);
-  expect(tables.lesson_versions).toHaveLength(89);
-  expect(tables.phase_versions).toHaveLength(460);
+  expect(tables.lessons).toHaveLength(101);
+  expect(tables.lesson_versions).toHaveLength(101);
+  expect(tables.phase_versions).toHaveLength(508);
   expect(read.mock.calls.length).toBe(0);
   expect(
     query.mock.calls.filter(([table]) =>
@@ -482,6 +482,22 @@ it("preserves phase IDs and completed progress when the same curriculum is seede
   expect(
     tables.phase_versions.some((phase) => phase._id === tables.student_progress[0].phaseId),
   ).toBe(true);
+});
+
+it("updates only the old pacing estimates without resetting student work", async () => {
+  const handler = await loadSeedHandler();
+  const { ctx, tables } = createHarness();
+  await handler(ctx, {});
+  const phase = tables.phase_versions[0];
+  const id = phase._id;
+  tables.student_progress = [{ _id: "done", phaseId: id, status: "completed" }];
+  phase.estimatedMinutes = 10;
+  await handler(ctx, {});
+  expect(phase.estimatedMinutes).toBe(3);
+  expect(tables.student_progress[0].phaseId).toBe(id);
+  expect(tables.phase_versions[0]._id).toBe(id);
+  phase.estimatedMinutes = 999;
+  await expect(handler(ctx, {})).rejects.toThrow("new lesson version");
 });
 
 it("rejects edits to an existing published version", async () => {
@@ -627,7 +643,7 @@ describe("Business Math class provisioning", () => {
     });
     let phases = 0,
       activities = 0;
-    expect(tables.lessons).toHaveLength(89);
+    expect(tables.lessons).toHaveLength(101);
     for (const lesson of tables.lessons) {
       const student = await getLessonWithContent._handler(ctx, { slug: lesson.slug });
       const teacher = buildTeacherLessonMonitoringViewModel(
@@ -653,7 +669,7 @@ describe("Business Math class provisioning", () => {
         expect(teacher.phases[i].contentBlocks).toEqual(expected);
       }
     }
-    expect({ phases, activities }).toEqual({ phases: 460, activities: 215 });
+    expect({ phases, activities }).toEqual({ phases: 508, activities: 228 });
   });
   it("lets only an admin assign students from the same organization", async () => {
     const { assign, ctx, tables } = await rosterFixture();
@@ -899,4 +915,40 @@ it("checks peer feedback before saving and restores only the student's submitted
     journalReview: { answers: { a: "More work" }, submitted: true },
   });
   expect(((await read(journal._id, "another")) as Row).journalReview).toBeUndefined();
+});
+
+it("keeps the submitted final model when the single lesson becomes Week 13", async () => {
+  const seed = await loadSeedHandler();
+  const { ctx, tables } = createHarness();
+  const plan = buildPublishedCurriculumSeedPlan();
+  const old = structuredClone(plan.lessons.at(-1)!);
+  old.orderIndex = old.lessonNumber = 1;
+  old.version.version = 3;
+  old.activities = old.activities.slice(0, 1);
+  old.phases[3].sections = old.phases[3].sections.filter((s) => s.sectionType !== "activity");
+  const mock = vi
+    .spyOn(manifest, "buildPublishedCurriculumSeedPlan")
+    .mockReturnValueOnce({ ...plan, lessons: [old], capstoneLessonCount: 1 });
+  try {
+    await seed(ctx, {});
+    const model = tables.activities.find(
+      (a) => a.stableActivityId === "capstone-investor-ready-plan-project-evidence",
+    )!;
+    const id = tables.lessons[0]._id;
+    const before = structuredClone(model);
+    await seed(ctx, {});
+    await seed(ctx, {});
+    expect(tables.lessons.find((l) => l._id === id)).toMatchObject({ orderIndex: 13 });
+    expect(tables.lesson_versions.filter((v) => v.lessonId === id).map((v) => v.version)).toEqual([
+      3, 4,
+    ]);
+    expect(tables.activities.filter((a) => a.stableActivityId === before.stableActivityId)).toEqual(
+      [before],
+    );
+    expect(
+      tables.activities.filter((a) => a.stableActivityId === "capstone-presentation-record"),
+    ).toHaveLength(1);
+  } finally {
+    mock.mockRestore();
+  }
 });

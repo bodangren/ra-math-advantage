@@ -268,6 +268,7 @@ export const getCapstonePageData = query({
 
     return {
       instructionalUnits: sorted.filter((u) => u.unitNumber <= 8),
+      publishedWeeks: allLessons.filter((l) => l.unitNumber === 9).map((l) => l.slug),
       capstone: sorted.find((u) => u.unitNumber === 9) ?? null,
     };
   },

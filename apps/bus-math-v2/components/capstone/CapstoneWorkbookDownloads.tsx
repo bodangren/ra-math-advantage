@@ -1,34 +1,31 @@
-"use client";
-
 import Link from "next/link";
-import { FileSpreadsheet, Download } from "lucide-react";
-import { useAuth } from "@/components/auth/AuthProvider";
+import { capstoneSlug } from "@/lib/curriculum/capstone-calendar";
+import { capstoneWeeks } from "@/lib/curriculum/capstone-weeks";
 
-/**
- * Open the assigned capstone lesson. Only teachers see the archived example.
- */
-export function CapstoneWorkbookDownloads() {
-  const { profile } = useAuth();
-  const isTeacher = profile?.role === "teacher";
-
+export function CapstoneWeekList({ publishedWeeks }: { publishedWeeks: string[] }) {
   return (
-    <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-4">
-      <Link
-        href="/student/lesson/capstone-investor-ready-plan"
-        className="inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors"
-      >
-        <FileSpreadsheet className="h-4 w-4" />
-        Open the capstone lesson
-      </Link>
-      {isTeacher && (
-        <Link
-          href="/api/workbooks/capstone/teacher"
-          className="inline-flex items-center gap-2 px-4 py-2 bg-secondary text-secondary-foreground rounded-lg text-sm font-medium hover:bg-secondary/90 transition-colors"
-        >
-          <Download className="h-4 w-4" />
-          Archived teacher example
-        </Link>
-      )}
-    </div>
+    <ol aria-label="Capstone weeks" className="divide-y divide-border">
+      {capstoneWeeks.map(({ title, summary, feedback }, index) => {
+        const week = index + 1;
+        if (!publishedWeeks.includes(capstoneSlug(week))) return null;
+        return (
+          <li key={week} className="py-5 grid gap-2 md:grid-cols-[15rem_1fr] md:gap-6">
+            <Link
+              href={`/student/lesson/${capstoneSlug(week)}`}
+              className="self-start font-display text-lg font-semibold text-primary hover:underline focus-visible:ring-2"
+            >
+              <span className="block font-mono-num text-sm text-muted-foreground">Week {week}</span>
+              {title}
+            </Link>
+            <div className="space-y-2">
+              <p>{summary}</p>
+              <p className="text-sm text-muted-foreground">
+                <strong className="text-foreground">Feedback</strong> · {feedback}
+              </p>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
   );
 }

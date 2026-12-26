@@ -59,8 +59,9 @@ function EmptyState({ message }: { message: string }) {
 // GradebookGrid
 // ---------------------------------------------------------------------------
 
-function needsReview(cell: GradebookCell) {
+function needsReview(cell: GradebookCell, row: GradebookRow) {
   return (
+    (row.capstone?.missingReflection && cell.lesson.orderIndex === 12) ||
     cell.independentPractice?.pendingReview ||
     cell.assessments?.some(
       (item) =>
@@ -163,6 +164,10 @@ function CellMarks({ cell }: { cell?: GradebookCell }) {
 
 type SortDirection = "asc" | "desc";
 
+function capstonePoints(score: number | null | undefined, maximum: number) {
+  return score == null ? "—" : Number(score.toFixed(2)) + "/" + maximum;
+}
+
 /**
  * Renders a unit-level gradebook grid showing student progress per lesson.
  *
@@ -212,7 +217,9 @@ export function GradebookGrid({ rows, lessons, unitNumber }: GradebookGridProps)
   }
 
   const sorted = sortRowsByName(
-    reviewOnly ? managedRows.filter((row) => row.cells.some(needsReview)) : managedRows,
+    reviewOnly
+      ? managedRows.filter((row) => row.cells.some((cell) => needsReview(cell, row)))
+      : managedRows,
   );
   const displayRows = sortDir === "asc" ? sorted : [...sorted].reverse();
 
@@ -242,10 +249,18 @@ export function GradebookGrid({ rows, lessons, unitNumber }: GradebookGridProps)
           </span>
           <span className="print:hidden">Red = below the passing score or needs attention</span>
           {unitNumber === 9 && (
-            <span className="inline-flex items-center gap-1 print:hidden">
-              <MicOff className="size-4" aria-hidden="true" />
-              Defense not recorded · Met or Retry = defense result
-            </span>
+            <>
+              <span className="inline-flex items-center gap-1 print:hidden">
+                <MicOff className="size-4" aria-hidden="true" />
+                Defense not recorded · Met or Retry = defense result
+              </span>
+              <span>
+                Weekly work counts for 60%. It includes 11 benchmarks, four peer reviews and 12
+                reflections. In Week 12, count only the reflection. The draft gets feedback only.
+                The plan score scales from 24 to 25 points. The presentation adds up to 15 points.
+                The final grade requires teacher approval of all work and a successful defense.
+              </span>
+            </>
           )}
         </p>
         {reviewOnly && <p className="hidden print:block">Students who need review</p>}
@@ -306,7 +321,8 @@ export function GradebookGrid({ rows, lessons, unitNumber }: GradebookGridProps)
                       aria-description={lesson.lessonTitle}
                       className="hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
-                      L{lesson.orderIndex}
+                      {unitNumber === 9 ? "Week " : "L"}
+                      {lesson.orderIndex}
                     </Link>
                   </th>
                 ))}
@@ -327,6 +343,12 @@ export function GradebookGrid({ rows, lessons, unitNumber }: GradebookGridProps)
                     </Link>
                   </th>
                 )}
+                {unitNumber === 9 &&
+                  ["Weekly work", "Plan", "Presentation", "Final"].map((label) => (
+                    <th key={label} scope="col" className="px-2 py-2 text-center font-medium">
+                      {label}
+                    </th>
+                  ))}
               </tr>
             </thead>
 
@@ -369,7 +391,7 @@ export function GradebookGrid({ rows, lessons, unitNumber }: GradebookGridProps)
                       const failed = cell?.assessments?.some(
                         (item) => item.status === "graded" && belowPassingScore(item),
                       );
-                      const review = cell && needsReview(cell);
+                      const review = cell && needsReview(cell, row);
                       const color = failed ? "red" : review ? "yellow" : (cell?.color ?? "gray");
                       const label = failed
                         ? "below the passing score"
@@ -406,6 +428,26 @@ export function GradebookGrid({ rows, lessons, unitNumber }: GradebookGridProps)
                         </td>
                       );
                     })}
+                    {unitNumber === 9 && (
+                      <>
+                        <td className="px-2 py-1 text-center tabular-nums">
+                          {row.capstone?.missingReflection
+                            ? "Score the Week 12 reflection."
+                            : capstonePoints(row.capstone?.formative, 142)}
+                        </td>
+                        <td className="px-2 py-1 text-center tabular-nums">
+                          {capstonePoints(row.capstone?.plan, 25)}
+                        </td>
+                        <td className="px-2 py-1 text-center tabular-nums">
+                          {capstonePoints(row.capstone?.presentation, 15)}
+                        </td>
+                        <td className="px-2 py-1 text-center font-semibold tabular-nums">
+                          {row.capstone?.final == null
+                            ? "Pending"
+                            : row.capstone.final.toFixed(2) + "%"}
+                        </td>
+                      </>
+                    )}
                   </tr>
                 );
               })}

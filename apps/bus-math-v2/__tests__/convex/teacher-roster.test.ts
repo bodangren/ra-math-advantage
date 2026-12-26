@@ -1183,3 +1183,80 @@ describe("lesson class results", () => {
     expect(await summary()).toBeNull();
   });
 });
+
+it("reads only the confirmed Week 12 reflection for the matching attempt", async () => {
+  const { ctx, tables } = classroom();
+  const key = "capstone-week-12-project-evidence";
+  Object.assign(tables.activities[0], {
+    stableActivityId: key,
+    componentKey: "spreadsheet-evaluator",
+    props: { teacherReview: true, templateId: key },
+  });
+  Object.assign(tables.lessons[0], { unitNumber: 9, orderIndex: 12 });
+  const first = tables.activity_submissions[0];
+  Object.assign(first, { attemptOrdinal: 1, gradedBy: "first", score: 7.5, maxScore: 11 });
+  const workbook = {
+    submissionId: "response",
+    decision: "override",
+    criteria: [{ id: "reflection", points: 1 }],
+    finalCriteria: [
+      { id: "reflection", points: 0.5 },
+      { id: "draft", points: 7 },
+    ],
+    studentFeedback: "Private notes",
+  };
+  const attempt = {
+    _id: "a",
+    studentId: "learner",
+    activityId: "check",
+    attemptNumber: 1,
+    submittedAt: 3,
+    workbook,
+  };
+  tables.spreadsheet_submission_attempts = [attempt];
+  const view = () =>
+    teacher.getTeacherGradebookData._handler(ctx, { userId: "first", unitNumber: 9 });
+  expect(await view()).toMatchObject({
+    rows: [
+      {
+        cells: [{ assessments: [{ approvedTemplate: key, reflectionPoints: 0.5 }] }],
+        capstone: { missingReflection: false },
+      },
+    ],
+  });
+  expect(JSON.stringify(await view())).not.toMatch(/Private notes|finalCriteria/);
+  attempt.submittedAt = 2;
+  expect(await view()).toMatchObject({ rows: [{ capstone: { missingReflection: true } }] });
+  attempt.submittedAt = 3;
+  workbook.finalCriteria = [];
+  expect(await view()).toMatchObject({ rows: [{ capstone: { missingReflection: true } }] });
+  first.gradedBy = undefined;
+  expect(JSON.stringify(await view())).not.toMatch(/approvedTemplate|reflectionPoints/);
+  expect(await view()).toMatchObject({
+    rows: [{ cells: [{ assessments: [{ status: "submitted", score: null }] }] }],
+  });
+});
+
+it("requires both the assigned presentation ID and a confirmed teacher score", async () => {
+  const { ctx, tables } = classroom();
+  Object.assign(tables.activities[0], {
+    componentKey: "spreadsheet-evaluator",
+    displayName: "Live pitch and final reflection",
+    props: { teacherReview: true, templateId: "capstone-presentation-record" },
+  });
+  Object.assign(tables.lessons[0], { unitNumber: 9, orderIndex: 13 });
+  const first = tables.activity_submissions[0];
+  Object.assign(first, { score: 12, maxScore: 15 });
+  const view = () =>
+    teacher.getTeacherGradebookData._handler(ctx, { userId: "first", unitNumber: 9 });
+  const grade = (presentation: number | null) => ({
+    rows: [{ capstone: { presentation, final: null } }],
+  });
+  expect(await view()).toMatchObject(grade(null));
+  first.gradedBy = "first";
+  expect(await view()).toMatchObject(grade(null));
+  tables.activities[0].stableActivityId = "capstone-presentation-record";
+  expect(await view()).toMatchObject(grade(12));
+  tables.activities[0].stableActivityId = "another-workbook";
+  expect(await view()).toMatchObject(grade(null));
+});

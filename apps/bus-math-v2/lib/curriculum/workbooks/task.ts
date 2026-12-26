@@ -21,7 +21,7 @@ export function starter(rows: WorkbookTask["rows"]) {
         "Chart liabilities",
         "Dashboard cash",
         "Downside cash",
-      ].includes(String(row[0]));
+      ].includes(String(row[0])) || String(row[0]).startsWith("Chart · ");
       const className =
         column === 2 && categories && value === null
           ? "category"

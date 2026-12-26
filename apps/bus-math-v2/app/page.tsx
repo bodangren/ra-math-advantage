@@ -40,7 +40,7 @@ const outcomes = [
     number: "03",
     headline: "Finish with an investor pitch",
     detail:
-      "The capstone is a linked business plan, a 3-minute model tour, and a pitch deck. One shot to prove it all connects.",
+      "Use 13 weeks in Semester 2 to build a business plan. Present your pitch and give a 3-minute tour of the model.",
   },
 ];
 

@@ -3,13 +3,15 @@ title: Business Math curriculum overview
 type: curriculum
 status: active
 created: 2025-11-05
-updated: 2026-12-19
+updated: 2026-12-26
 tags: [curriculum, overview, accounting, spreadsheets]
 ---
 
 # Business Math curriculum overview
 
-Keep the 13-week schedule. Each unit has seven instructional lessons, three project stages and one individual assessment. Students complete the Investor-Ready Plan after Unit 8.
+Business Math takes a full school year. Semester 1 has 18 to 20 weeks for 88 lesson days. Semester 2 has about 15 weeks before graduation. The capstone takes 13 weeks. Each unit has seven instructional lessons, three project stages and one individual assessment. Students complete the Investor-Ready Plan after Unit 8.
+
+Each period lasts 40 to 45 minutes. Plan 40 minutes for required work. Use the extra time for questions or another check. Each unit takes 440 to 495 minutes.
 
 Use the assigned data in the app. Each student saves a draft and submits a workbook. A teacher reviews the work and confirms the grade. A team presentation cannot establish individual mastery.
 
@@ -52,3 +54,27 @@ Use formulas and cell references for calculated amounts. Copy a formula with **F
 The workbook supplies the layout, category lists and number formats. Students link chart values with formulas. They calculate the minimum sales volume and verify it with a second calculation. These activities replace desktop file setup, printing and automatic goal seeking.
 
 The [published lessons](../lib/curriculum/published-manifest.ts) and [assigned workbooks](../lib/curriculum/workbooks/) specify the cases and grading criteria. Earlier lesson matrices and staff templates describe the original desktop exercises.
+
+## Semester 2
+
+Use the [weekly lessons](../lib/curriculum/capstone-weeks.ts) and [in-app workbooks](../lib/curriculum/workbooks/). The working plan uses five periods of 40 minutes per week. Check the actual meeting days before you assign deadlines.
+
+| Week | Student work | Feedback |
+| --- | --- | --- |
+| 1 | Propose a local service. Assign roles and build a timeline. | Teacher check |
+| 2 | Research the market. Analyze prices and write a memo. | Peer checklist 1 |
+| 3 | Calculate contribution, break-even volume and target price. | Teacher conference |
+| 4 | Classify and budget start-up and operating costs. | Peer checklist 2 |
+| 5 | Compare loan payments and changes in ownership. | Teacher check |
+| 6 | Compare prices and sales volumes. Link the cost and revenue chart. | Peer checklist 3 |
+| 7 | Calculate pay, deductions and staffing costs. | Teacher rubric |
+| 8 | Compare inventory methods. Demonstrate the method switch. | Live peer critique |
+| 9 | Compare depreciation schedules and link the statements. | Teacher check |
+| 10 | Link and check 12 months of income, cash flow and balances. | Peer checklist 4 |
+| 11 | Test three scenarios. Rank five risks and explain the main three. | Teacher rubric |
+| 12 | Prepare ten slides and two backup charts. Rehearse the pitch. | Gallery walk |
+| 13 | Submit the plan. Present the pitch. Give a live model tour. Defend the decision. Write a 500-word reflection. | Teacher decision |
+
+Use the original [capstone plan](https://github.com/bodangren/Business-Operations/blob/8f3b2f2e0843/dev-docs/capstone_content.md) and [week pages](https://github.com/bodangren/Business-Operations/tree/main/bus-math-nextjs/src/app/capstone) for comparison. The app uses formulas, input changes and live demonstrations in place of desktop macros, files and video. In Week 5, spend 20 workshop minutes comparing funding scenarios. In Week 8, spend 20 workshop minutes tracing the method switch.
+
+Use 11 benchmarks of 10 points, four peer checks of 5 points and 12 journals of 1 point. Each journal has 150 words. Scale the 142 possible points to 60. Exclude the 10 Week 12 draft points. Score the journal by criterion. Scale the existing 24-point plan to 25. Add 10 points for the pitch, 3 for the tour and 2 for peer critique. A teacher must confirm the grades and the defense. Use individual practice for mastery.

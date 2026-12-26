@@ -16,16 +16,17 @@ describe("Student grading guide", () => {
         props.targetCells as { cell: string }[],
       ),
     );
-    expect(books).toHaveLength(89);
-    expect(writing.filter((s) => s.size > 0)).toHaveLength(84);
-    expect(writing.reduce((count, set) => count + set.size, 0)).toBe(153);
-    expect(writing.at(-1)).toContain("B48");
+    expect(books).toHaveLength(102);
+    expect(writing.filter((s) => s.size > 0)).toHaveLength(97);
+    expect(writing.reduce((count, set) => count + set.size, 0)).toBe(207);
+    expect(writing.at(-2)).toContain("B48");
+    expect(writing.at(-1)).toContain("B11");
   });
   it("shows distinct public criteria and matching point values for every graded workbook", () => {
     const books = buildPublishedCurriculumManifest()
       .lessons.flatMap((l) => l.activities)
       .filter((a) => a.props.teacherReview);
-    expect(books).toHaveLength(87);
+    expect(books).toHaveLength(100);
     let count = 0;
     for (const { props, key } of books) {
       const rules = props.rubric as { id: string; points: number }[];
@@ -46,7 +47,7 @@ describe("Student grading guide", () => {
       }
       count += guide.length;
     }
-    expect(count).toBe(503);
+    expect(count).toBe(564);
   });
   it("distinguishes project stages and the two closing tasks without revealing the answers", () => {
     const books = buildPublishedCurriculumManifest()

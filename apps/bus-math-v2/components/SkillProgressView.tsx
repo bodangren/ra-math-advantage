@@ -180,10 +180,12 @@ function UnitSkills({
   }, [url, revision, students, studentId]);
 
   useEffect(() => {
-    if (!studentId || !progress || revision || !window.location.hash) return;
-    const target = document.getElementById(window.location.hash.slice(1));
-    if (target && document.activeElement === document.body) target.focus();
-  }, [studentId, progress, revision]);
+    if (!progress || revision || document.activeElement !== document.body) return;
+    const id = window.location.hash.slice(1);
+    if (id && progress.skills.some((skill) => skill.nodeId === id)) {
+      document.getElementById(id)?.focus();
+    }
+  }, [progress, revision]);
 
   function refresh() {
     if (error) setProgress(undefined);

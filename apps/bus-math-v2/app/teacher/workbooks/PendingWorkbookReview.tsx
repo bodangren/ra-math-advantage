@@ -1,5 +1,6 @@
 "use client";
 
+import { requiresObservation } from "@/lib/activities/student-grading-guide";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -31,7 +32,10 @@ export function PendingWorkbookReview({
   const costNote = useId();
   const checkNote = useId();
   const canRequestGrade =
-    !graded && !evidence.review.preliminary && !!evidence.review.instructions?.trim();
+    !graded &&
+    !requiresObservation(evidence.review.rubric) &&
+    !evidence.review.preliminary &&
+    !!evidence.review.instructions?.trim();
   const [retryAt, setRetryAt] = useState(
     () =>
       evidence.retryAvailableAt ??
@@ -143,6 +147,9 @@ export function PendingWorkbookReview({
             </a>
           </div>
         </div>
+      )}
+      {!graded && requiresObservation(evidence.review.rubric) && (
+        <p>Score the live presentation from your observations. Enter each score below.</p>
       )}
       <WorkbookGradeReview
         attemptId={evidence.attemptId}

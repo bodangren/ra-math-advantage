@@ -52,6 +52,33 @@ describe("Business Math skill progress", () => {
   });
   afterEach(() => vi.unstubAllGlobals());
 
+  it("opens the linked unit and focuses the individual practice skill after loading", async () => {
+    const linked = { ...skill, nodeId: "math.bm2.skill.8.3", lessonSlug: "unit-8-lesson-3" };
+    mocks.fetch.mockResolvedValue(response({ enabled: true, skills: [linked] }));
+    const location = window.location.href;
+    window.history.replaceState(null, "", "/student/skills?unit=8#" + linked.nodeId);
+    try {
+      render(await StudentSkills({ searchParams: Promise.resolve({ unit: "8" }) }));
+      expect(await screen.findByText(skill.question.prompt)).toBeVisible();
+      expect(screen.getByRole("combobox", { name: "Unit" })).toHaveValue("8");
+      expect(mocks.fetch).toHaveBeenCalledWith("/api/skills?unit=8", { cache: "no-store" });
+      await waitFor(() => expect(document.getElementById(linked.nodeId)).toHaveFocus());
+      expect(mocks.fetch).toHaveBeenCalledTimes(1);
+    } finally {
+      window.history.replaceState(null, "", location);
+    }
+  });
+
+  it.each([{ unit: "9" }, { unit: "3&studentId=b" }, { unit: ["2", "3"] }])(
+    "keeps invalid skill links on the student's own first unit ($unit)",
+    async (query) => {
+      mocks.fetch.mockResolvedValue(response(progress));
+      render(await StudentSkills({ searchParams: Promise.resolve(query) }));
+      expect(await screen.findByText(skill.question.prompt)).toBeVisible();
+      expect(mocks.fetch).toHaveBeenCalledWith("/api/skills?unit=1", { cache: "no-store" });
+    },
+  );
+
   it("opens the class first and links revision, pending work, standards and instruction separately", async () => {
     const user = userEvent.setup();
     const summary = {

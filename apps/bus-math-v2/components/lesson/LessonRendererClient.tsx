@@ -28,6 +28,7 @@ interface Lesson {
 
 interface LessonRendererClientProps {
   lesson: Lesson;
+  capstoneReview?: React.ReactNode;
   phases: Phase[];
   currentPhaseNumber: number;
   lessonSlug: string;

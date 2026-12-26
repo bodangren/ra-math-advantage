@@ -17,8 +17,8 @@ describe('Phase 5: Units 7-8 and Capstone Curriculum Audit', () => {
     expect(unit8Lessons.length).toBe(11);
   });
 
-  it('Capstone has 1 lesson', () => {
-    expect(capstoneLessons.length).toBe(1);
+  it('Capstone has 13 weekly lessons', () => {
+    expect(capstoneLessons.length).toBe(13);
   });
 
   it('Unit 7 lesson titles contain expected content', () => {
@@ -69,7 +69,7 @@ describe('Phase 5: Units 7-8 and Capstone Curriculum Audit', () => {
 
   it('Capstone lesson titles contain expected content', () => {
     const expectedContent = [
-      ['Capstone', 'Investor-Ready', 'Plan'],
+      ['Proposal'],['Market'],['Revenue'],['Budget'],['Funding'],['Pricing'],['Payroll'],['Inventory'],['Depreciation'],['Integrated'],['Sensitivity'],['Pitch'],['Demo Day'],
     ];
 
     capstoneLessons.forEach((lesson, index) => {

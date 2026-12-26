@@ -238,3 +238,79 @@ describe("assembleGradebookRows", () => {
     expect(rows[0].cells.map((c) => c.lesson.orderIndex)).toEqual([1, 2]);
   });
 });
+
+describe("Capstone grade", () => {
+  const weeks = Array.from({ length: 13 }, (_, i) => ({
+    id: "week" + (i + 1),
+    orderIndex: i + 1,
+    title: "Week " + (i + 1),
+    unitNumber: 9,
+  }));
+  const assessments = [...weeks, weeks[12]].map(({ id, orderIndex }, i) => {
+    const template =
+      i === 13
+        ? "capstone-presentation-record"
+        : i === 12
+          ? "capstone-investor-ready-plan-project-evidence"
+          : "capstone-week-" + orderIndex + "-project-evidence";
+    const maxScore = i === 13 ? 15 : i === 12 ? 24 : [2, 4, 6, 10].includes(orderIndex) ? 16 : 11;
+    return { id: template, lessonId: id, maxScore };
+  });
+  const approved = assessments.map(({ id, maxScore }, i) => ({
+    id: "s" + i,
+    activityId: id,
+    approvedTemplate: id,
+    isWorkbook: true,
+    userId: alice.id,
+    mode: "assessment" as const,
+    status: "graded" as const,
+    score: maxScore,
+    maxScore,
+    gradedAt: 1,
+    attemptOrdinal: 1,
+    reflectionPoints: i === 11 ? 1 : undefined,
+    defenseStatus: i === 12 ? ("met" as const) : undefined,
+  }));
+  function grade(submissions: Parameters<typeof assembleGradebookRows>[8]) {
+    return assembleGradebookRows([alice], weeks, [], [], [], [], [], assessments, submissions);
+  }
+  it("keeps all 13 weeks in order and gives 60 points for formative work and 40 for the final", () => {
+    const { lessons, rows } = grade(approved);
+    expect(lessons.map((l) => l.orderIndex)).toEqual(weeks.map((w) => w.orderIndex));
+    expect(lessons.some((l) => l.isUnitTest)).toBe(false);
+    expect(rows[0].capstone).toMatchObject({
+      formative: 142,
+      plan: 25,
+      presentation: 15,
+      final: 100,
+    });
+    expect(
+      grade(approved.map((s) => ({ ...s, score: 0, reflectionPoints: 0 }))).rows[0].capstone?.final,
+    ).toBe(0);
+  });
+  it("counts only the approved Week 12 reflection and rounds once after weighting", () => {
+    const scores = approved.map((s) => ({ ...s }));
+    scores[0].score = 4;
+    scores[11].score = 0.5;
+    scores[11].reflectionPoints = 0.5;
+    scores[12].score = 17;
+    scores[13].score = 9;
+    const result = grade(scores).rows[0].capstone;
+    expect(result?.formative).toBe(134.5);
+    expect(result?.final).toBeCloseTo((134.5 * 60) / 142 + (17 * 25) / 24 + 9, 7);
+  });
+  it("withholds the final for missing, unconfirmed or superseded work and a defense that needs revision", () => {
+    for (const pending of [
+      approved.slice(0, -1),
+      approved.slice(1),
+      [...approved, { ...approved[0], attemptOrdinal: 2, status: "submitted" as const }],
+      [...approved, { ...approved[11], attemptOrdinal: 2, reflectionPoints: undefined }],
+      [...approved, { ...approved[12], attemptOrdinal: 2, defenseStatus: "revise" as const }],
+      [...approved, { ...approved[13], attemptOrdinal: 2, approvedTemplate: undefined }],
+      [...approved, { ...approved[1], attemptOrdinal: 2, maxScore: 11 }],
+    ])
+      expect(grade(pending).rows[0].capstone?.final).toBeNull();
+    const retry = { ...approved[0], attemptOrdinal: 2, score: 1 };
+    expect(grade([retry, ...approved]).rows[0].capstone?.formative).toBe(132);
+  });
+});

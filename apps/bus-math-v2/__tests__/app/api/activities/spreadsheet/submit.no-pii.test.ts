@@ -188,6 +188,24 @@ describe("reviewed workbook", () => {
     mockResolveStructuredProviderFromEnv.mockReturnValue(mockStructuredProvider);
     mockStructuredProvider.mockRejectedValue(new Error("offline"));
   });
+  it("keeps live delivery with the observing teacher", async () => {
+    mockFetchInternalQuery.mockResolvedValueOnce({
+      componentKey: "spreadsheet-evaluator",
+      props: {
+        templateId: "capstone-presentation-record",
+        instructions: "Record the live pitch.",
+        teacherReview: true,
+        rubric: [{ ...rubric[0], id: "live-delivery" }],
+        targetCells,
+        initialData: [[{ value: 4, readOnly: true }, { value: "" }]],
+      },
+    });
+    const saved = await POST(buildPostRequest({ attemptNumber: 0, spreadsheetData }), {
+      params: Promise.resolve({ activityId: "a" }),
+    });
+    expect(saved.status).toBe(200);
+    expect(afterResponse).not.toHaveBeenCalled();
+  });
   it("saves before provider failure, omits private checks, and skips generation on retry", async () => {
     const send = () =>
       POST(buildPostRequest({ attemptNumber: 0, spreadsheetData }), {

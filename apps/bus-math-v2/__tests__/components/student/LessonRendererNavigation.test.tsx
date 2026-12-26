@@ -72,6 +72,21 @@ const mockPhases: Phase[] = [
 ];
 
 describe("LessonRenderer", () => {
+  it("shows a capstone review and splits the workbook across two periods", () => {
+    const lesson = { ...mockLesson, unitNumber: 9, slug: "capstone-week-1" };
+    render(
+      <LessonRenderer
+        lesson={lesson}
+        phases={[{ ...mockPhases[0], estimatedMinutes: 80 }]}
+        currentPhaseNumber={1}
+        lessonSlug={lesson.slug}
+        capstoneReview={<nav aria-label="Capstone review" />}
+      />,
+    );
+    expect(screen.getByRole("navigation", { name: "Capstone review" })).toBeVisible();
+    expect(screen.getByText("2 × 40 min")).toBeVisible();
+  });
+
   describe("breadcrumb navigation", () => {
     it("shows breadcrumb with Dashboard link and lesson title", () => {
       render(

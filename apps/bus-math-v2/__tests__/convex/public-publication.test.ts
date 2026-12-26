@@ -99,6 +99,7 @@ describe("public curriculum publication boundary", () => {
   it("does not publish draft capstone metadata", async () => {
     expect(await run("getCapstonePageData")).toMatchObject({
       capstone: null,
+      publishedWeeks: [],
       instructionalUnits: [{ unitNumber: 1 }],
     });
   });

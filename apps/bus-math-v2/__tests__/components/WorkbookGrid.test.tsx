@@ -2,6 +2,9 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { WorkbookGrid } from "@/components/activities/spreadsheet/WorkbookGrid";
+import { a1ToCoordinates } from "@/lib/activities/cell-address";
+import { validateSubmission } from "@/lib/activities/spreadsheet-validation";
+import { lateCapstone } from "@/lib/curriculum/workbooks/capstone-late";
 import { starter } from "@/lib/curriculum/workbooks/task";
 
 function openGrid(disabled = false) {
@@ -126,5 +129,137 @@ describe("Workbook keyboard and screen reader access", () => {
     expect(onChange).toHaveBeenCalledTimes(1);
     await user.keyboard("{Enter}");
     expect(category).toHaveFocus();
+  });
+});
+
+const fillBelow = () => screen.getByRole("button", { name: "Fill empty cells below" });
+
+describe("Fill empty cells below", () => {
+  it("fills Week 10 statements from the first month and the two carry-forward formulas", () => {
+    const { rows, sheets, targetCells } = lateCapstone[3];
+    let data = starter(rows);
+    // Start from the first month in each statement. Cash and equity change rules in month two.
+    for (const target of targetCells) {
+      const { row, col } = a1ToCoordinates(target.cell);
+      if ([15, 28, 41].includes(row + 1) || ["B29", "F42"].includes(target.cell) || row + 1 >= 53) {
+        data[row][col].value = target.expectedFormula!;
+      }
+    }
+    const onChange = vi.fn();
+    const grid = () => (
+      <WorkbookGrid data={data} sheets={sheets} disabled={false} onChange={onChange} />
+    );
+    const { container, rerender } = render(grid());
+    for (const [sheet, columns] of [
+      ["Income", "BCDEFGHI"],
+      ["Cash", "BCDEF"],
+      ["Balance", "BCDEFGH"],
+    ]) {
+      fireEvent.click(screen.getByRole("button", { name: sheet }));
+      for (const column of columns) {
+        const carry =
+          (sheet === "Cash" && column === "B") || (sheet === "Balance" && column === "F");
+        const address = column + (carry ? 3 : 2);
+        fireEvent.focus(container.querySelector(`[data-cell="${address}"]`)!);
+        fireEvent.click(fillBelow());
+        data = onChange.mock.lastCall![0];
+        rerender(grid());
+      }
+    }
+    expect(onChange).toHaveBeenCalledTimes(20);
+    expect(validateSubmission(data, targetCells, sheets).correctCells).toBe(targetCells.length);
+  }, 30000);
+
+  it("fills a single sheet from the keyboard, adjusting only relative rows in one edit", async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    const data = starter([
+      ["Base", 8],
+      ["Next", 9],
+      ["Last", 10],
+      [1, null],
+      [2, null],
+      [3, null],
+      ["Other", null],
+    ]);
+    data[3][1].value = '=IF($A1=A$1,SUM(Q1!$B1:B1)+$A$1,"B1 ""A2""")';
+    const sheets = [
+      { name: "Q1", rows: 3 },
+      { name: "Model", rows: 3 },
+      { name: "Next", rows: 1 },
+    ];
+    render(<WorkbookGrid data={data} sheets={sheets} disabled={false} onChange={onChange} />);
+    await user.click(screen.getByRole("button", { name: "Model" }));
+    await user.click(input("B1"));
+    await user.keyboard("{F2}");
+    await user.tab();
+    expect(fillBelow()).toHaveFocus();
+    expect(fillBelow()).toHaveAccessibleDescription(/B2:B3/);
+    await user.keyboard("{Enter}");
+    expect(onChange).toHaveBeenCalledTimes(1);
+    const next = onChange.mock.calls[0][0];
+    expect(next[4][1]).toEqual({
+      ...data[4][1],
+      value: '=IF($A2=A$1,SUM(Q1!$B2:B2)+$A$1,"B1 ""A2""")',
+    });
+    expect(next[5][1].value).toBe('=IF($A3=A$1,SUM(Q1!$B3:B3)+$A$1,"B1 ""A2""")');
+    expect(next[6]).toBe(data[6]);
+    expect(next[3]).toBe(data[3]);
+    expect(data[4][1].value).toBe("");
+    expect(input("B1")).toHaveFocus();
+  });
+
+  it.each(["locked", "written response", "category", "zero", "space", "formula"])(
+    "stops at a %s even if there are more blanks below",
+    (boundary) => {
+      const data = starter([
+        [1, null],
+        [2, null],
+        [3, null],
+        [4, null],
+      ]);
+      data[0][1].value = "=A1*2";
+      const stop = data[2][1];
+      if (boundary === "locked") stop.readOnly = true;
+      if (boundary === "category") Object.assign(stop, { className: "category" });
+      if (boundary === "zero") stop.value = 0;
+      if (boundary === "space") stop.value = " ";
+      if (boundary === "formula") stop.value = '=IF(A3>1,"",A3)';
+      const onChange = vi.fn();
+      const writing = new Set(boundary === "written response" ? ["B3"] : []);
+      render(<WorkbookGrid data={data} writing={writing} disabled={false} onChange={onChange} />);
+      fireEvent.focus(input("B1"));
+      fireEvent.click(fillBelow());
+      expect(onChange).toHaveBeenCalledTimes(1);
+      const next = onChange.mock.calls[0][0];
+      expect(next[1][1].value).toBe("=A2*2");
+      expect(next.slice(2)).toEqual(data.slice(2));
+    },
+  );
+
+  it("requires an editable formula with an empty destination and a draft", () => {
+    const data = starter([
+      [1, null],
+      [2, null],
+      [3, null],
+      [4, null],
+      [5, null],
+    ]);
+    data[0][1].value = 10;
+    data[1][1].value = "=A2";
+    data[2][1].value = "=A3";
+    data[4][1].value = "=A5";
+    const onChange = vi.fn();
+    const { rerender } = render(<WorkbookGrid data={data} disabled={false} onChange={onChange} />);
+    for (const key of ["B1", "B2", "B4", "B5"]) {
+      fireEvent.focus(input(key));
+      expect(fillBelow()).toBeDisabled();
+    }
+    fireEvent.focus(input("B3"));
+    expect(fillBelow()).toBeEnabled();
+    rerender(<WorkbookGrid data={data} disabled onChange={onChange} />);
+    expect(fillBelow()).toBeDisabled();
+    fireEvent.click(fillBelow());
+    expect(onChange).not.toHaveBeenCalled();
   });
 });

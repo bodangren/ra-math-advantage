@@ -2035,9 +2035,9 @@
       "kind": "task_blueprint",
       "title": "Capstone: Investor-Ready Plan",
       "domain": "business-math",
-      "description": "Build an investor-ready workbook. Defend your business plan and financing decision.",
+      "description": "Submit the business plan and linked model. Give a live pitch and model tour. Defend your assumptions and assess your growth.",
       "sourceRefs": [
-        "apps/bus-math-v2/lib/curriculum/generated/capstone-authored.ts",
+        "apps/bus-math-v2/lib/curriculum/capstone-weeks.ts",
         "apps/bus-math-v2/lib/curriculum/published-manifest.ts",
         "apps/bus-math-v2/lib/curriculum/workbooks/units78.ts"
       ],
@@ -2045,12 +2045,288 @@
       "metadata": {
         "course": "bm2",
         "module": "9",
-        "lesson": "1",
+        "lesson": "13",
         "lessonSlug": "capstone-investor-ready-plan",
         "standardCodes": [
           "CAP-9.1"
         ],
-        "evidencePolicy": "Review individual responses and workbook criteria separately. A task score cannot establish mastery of all its skills."
+        "evidencePolicy": "Review the individual workbook and explanation. A team task or a workbook grade cannot establish individual mastery."
+      }
+    },
+    {
+      "id": "math.bm2.task.capstone.1",
+      "kind": "task_blueprint",
+      "title": "Week 1 \u00b7 Concept Proposal",
+      "domain": "business-math",
+      "description": "Choose a local problem. Propose a service that solves it. Assign the work for the first four weeks.",
+      "sourceRefs": [
+        "apps/bus-math-v2/lib/curriculum/capstone-weeks.ts",
+        "apps/bus-math-v2/lib/curriculum/published-manifest.ts",
+        "apps/bus-math-v2/lib/curriculum/workbooks/capstone-early.ts"
+      ],
+      "reviewStatus": "reviewed",
+      "metadata": {
+        "course": "bm2",
+        "module": "9",
+        "lesson": "1",
+        "lessonSlug": "capstone-week-1",
+        "standardCodes": [
+          "CAP-9.1"
+        ],
+        "evidencePolicy": "Review the individual workbook and explanation. A team task or a workbook grade cannot establish individual mastery."
+      }
+    },
+    {
+      "id": "math.bm2.task.capstone.2",
+      "kind": "task_blueprint",
+      "title": "Week 2 \u00b7 Market Research",
+      "domain": "business-math",
+      "description": "Compare offers for the same service. Use price data and customer needs to find a gap in the market.",
+      "sourceRefs": [
+        "apps/bus-math-v2/lib/curriculum/capstone-weeks.ts",
+        "apps/bus-math-v2/lib/curriculum/published-manifest.ts",
+        "apps/bus-math-v2/lib/curriculum/workbooks/capstone-early.ts"
+      ],
+      "reviewStatus": "reviewed",
+      "metadata": {
+        "course": "bm2",
+        "module": "9",
+        "lesson": "2",
+        "lessonSlug": "capstone-week-2",
+        "standardCodes": [
+          "CAP-9.1"
+        ],
+        "evidencePolicy": "Review the individual workbook and explanation. A team task or a workbook grade cannot establish individual mastery."
+      }
+    },
+    {
+      "id": "math.bm2.task.capstone.3",
+      "kind": "task_blueprint",
+      "title": "Week 3 \u00b7 Revenue Streams",
+      "domain": "business-math",
+      "description": "Calculate what each sale contributes to fixed costs. Find the price that meets a target margin.",
+      "sourceRefs": [
+        "apps/bus-math-v2/lib/curriculum/capstone-weeks.ts",
+        "apps/bus-math-v2/lib/curriculum/published-manifest.ts",
+        "apps/bus-math-v2/lib/curriculum/workbooks/capstone-early.ts"
+      ],
+      "reviewStatus": "reviewed",
+      "metadata": {
+        "course": "bm2",
+        "module": "9",
+        "lesson": "3",
+        "lessonSlug": "capstone-week-3",
+        "standardCodes": [
+          "CAP-9.1"
+        ],
+        "evidencePolicy": "Review the individual workbook and explanation. A team task or a workbook grade cannot establish individual mastery."
+      }
+    },
+    {
+      "id": "math.bm2.task.capstone.4",
+      "kind": "task_blueprint",
+      "title": "Week 4 \u00b7 Start-up Budget",
+      "domain": "business-math",
+      "description": "Classify purchases and recurring expenses. Reconcile a monthly budget with the expense log.",
+      "sourceRefs": [
+        "apps/bus-math-v2/lib/curriculum/capstone-weeks.ts",
+        "apps/bus-math-v2/lib/curriculum/published-manifest.ts",
+        "apps/bus-math-v2/lib/curriculum/workbooks/capstone-early.ts"
+      ],
+      "reviewStatus": "reviewed",
+      "metadata": {
+        "course": "bm2",
+        "module": "9",
+        "lesson": "4",
+        "lessonSlug": "capstone-week-4",
+        "standardCodes": [
+          "CAP-9.1"
+        ],
+        "evidencePolicy": "Review the individual workbook and explanation. A team task or a workbook grade cannot establish individual mastery."
+      }
+    },
+    {
+      "id": "math.bm2.task.capstone.5",
+      "kind": "task_blueprint",
+      "title": "Week 5 \u00b7 Funding Strategy",
+      "domain": "business-math",
+      "description": "Compare a loan with a share issue for the same funding need. Trace each option into the statements.",
+      "sourceRefs": [
+        "apps/bus-math-v2/lib/curriculum/capstone-weeks.ts",
+        "apps/bus-math-v2/lib/curriculum/published-manifest.ts",
+        "apps/bus-math-v2/lib/curriculum/workbooks/capstone-early.ts"
+      ],
+      "reviewStatus": "reviewed",
+      "metadata": {
+        "course": "bm2",
+        "module": "9",
+        "lesson": "5",
+        "lessonSlug": "capstone-week-5",
+        "standardCodes": [
+          "CAP-9.1"
+        ],
+        "evidencePolicy": "Review the individual workbook and explanation. A team task or a workbook grade cannot establish individual mastery."
+      }
+    },
+    {
+      "id": "math.bm2.task.capstone.6",
+      "kind": "task_blueprint",
+      "title": "Week 6 \u00b7 Pricing and Forecast",
+      "domain": "business-math",
+      "description": "Test how price and demand affect profit. Compare the forecast with the break-even point.",
+      "sourceRefs": [
+        "apps/bus-math-v2/lib/curriculum/capstone-weeks.ts",
+        "apps/bus-math-v2/lib/curriculum/published-manifest.ts",
+        "apps/bus-math-v2/lib/curriculum/workbooks/capstone-early.ts"
+      ],
+      "reviewStatus": "reviewed",
+      "metadata": {
+        "course": "bm2",
+        "module": "9",
+        "lesson": "6",
+        "lessonSlug": "capstone-week-6",
+        "standardCodes": [
+          "CAP-9.1"
+        ],
+        "evidencePolicy": "Review the individual workbook and explanation. A team task or a workbook grade cannot establish individual mastery."
+      }
+    },
+    {
+      "id": "math.bm2.task.capstone.7",
+      "kind": "task_blueprint",
+      "title": "Week 7 \u00b7 Payroll Plan",
+      "domain": "business-math",
+      "description": "Match workers to wage bands. Check deductions and show the cash needed for payroll.",
+      "sourceRefs": [
+        "apps/bus-math-v2/lib/curriculum/capstone-weeks.ts",
+        "apps/bus-math-v2/lib/curriculum/published-manifest.ts",
+        "apps/bus-math-v2/lib/curriculum/workbooks/capstone-late.ts"
+      ],
+      "reviewStatus": "reviewed",
+      "metadata": {
+        "course": "bm2",
+        "module": "9",
+        "lesson": "7",
+        "lessonSlug": "capstone-week-7",
+        "standardCodes": [
+          "CAP-9.1"
+        ],
+        "evidencePolicy": "Review the individual workbook and explanation. A team task or a workbook grade cannot establish individual mastery."
+      }
+    },
+    {
+      "id": "math.bm2.task.capstone.8",
+      "kind": "task_blueprint",
+      "title": "Week 8 \u00b7 Inventory Planning",
+      "domain": "business-math",
+      "description": "Track purchases and sales by lot. Compare cost methods and estimate how long stock will last.",
+      "sourceRefs": [
+        "apps/bus-math-v2/lib/curriculum/capstone-weeks.ts",
+        "apps/bus-math-v2/lib/curriculum/published-manifest.ts",
+        "apps/bus-math-v2/lib/curriculum/workbooks/capstone-late.ts"
+      ],
+      "reviewStatus": "reviewed",
+      "metadata": {
+        "course": "bm2",
+        "module": "9",
+        "lesson": "8",
+        "lessonSlug": "capstone-week-8",
+        "standardCodes": [
+          "CAP-9.1"
+        ],
+        "evidencePolicy": "Review the individual workbook and explanation. A team task or a workbook grade cannot establish individual mastery."
+      }
+    },
+    {
+      "id": "math.bm2.task.capstone.9",
+      "kind": "task_blueprint",
+      "title": "Week 9 \u00b7 Depreciation and Asset Management",
+      "domain": "business-math",
+      "description": "Compare two ways to allocate equipment cost. Show how the choice affects the financial statements.",
+      "sourceRefs": [
+        "apps/bus-math-v2/lib/curriculum/capstone-weeks.ts",
+        "apps/bus-math-v2/lib/curriculum/published-manifest.ts",
+        "apps/bus-math-v2/lib/curriculum/workbooks/capstone-late.ts"
+      ],
+      "reviewStatus": "reviewed",
+      "metadata": {
+        "course": "bm2",
+        "module": "9",
+        "lesson": "9",
+        "lessonSlug": "capstone-week-9",
+        "standardCodes": [
+          "CAP-9.1"
+        ],
+        "evidencePolicy": "Review the individual workbook and explanation. A team task or a workbook grade cannot establish individual mastery."
+      }
+    },
+    {
+      "id": "math.bm2.task.capstone.10",
+      "kind": "task_blueprint",
+      "title": "Week 10 \u00b7 Integrated Model",
+      "domain": "business-math",
+      "description": "Link income, cash and financial position for 12 months. Use checks to find the first month with a broken link.",
+      "sourceRefs": [
+        "apps/bus-math-v2/lib/curriculum/capstone-weeks.ts",
+        "apps/bus-math-v2/lib/curriculum/published-manifest.ts",
+        "apps/bus-math-v2/lib/curriculum/workbooks/capstone-late.ts"
+      ],
+      "reviewStatus": "reviewed",
+      "metadata": {
+        "course": "bm2",
+        "module": "9",
+        "lesson": "10",
+        "lessonSlug": "capstone-week-10",
+        "standardCodes": [
+          "CAP-9.1"
+        ],
+        "evidencePolicy": "Review the individual workbook and explanation. A team task or a workbook grade cannot establish individual mastery."
+      }
+    },
+    {
+      "id": "math.bm2.task.capstone.11",
+      "kind": "task_blueprint",
+      "title": "Week 11 \u00b7 Sensitivity and Risk",
+      "domain": "business-math",
+      "description": "Compare three forecasts. Rank five drivers by their effect on annual profit and decide when to act.",
+      "sourceRefs": [
+        "apps/bus-math-v2/lib/curriculum/capstone-weeks.ts",
+        "apps/bus-math-v2/lib/curriculum/published-manifest.ts",
+        "apps/bus-math-v2/lib/curriculum/workbooks/capstone-late.ts"
+      ],
+      "reviewStatus": "reviewed",
+      "metadata": {
+        "course": "bm2",
+        "module": "9",
+        "lesson": "11",
+        "lessonSlug": "capstone-week-11",
+        "standardCodes": [
+          "CAP-9.1"
+        ],
+        "evidencePolicy": "Review the individual workbook and explanation. A team task or a workbook grade cannot establish individual mastery."
+      }
+    },
+    {
+      "id": "math.bm2.task.capstone.12",
+      "kind": "task_blueprint",
+      "title": "Week 12 \u00b7 Pitch Deck",
+      "domain": "business-math",
+      "description": "Build a 10-slide storyboard in the workbook. Use financial evidence to explain what the venture needs.",
+      "sourceRefs": [
+        "apps/bus-math-v2/lib/curriculum/capstone-weeks.ts",
+        "apps/bus-math-v2/lib/curriculum/published-manifest.ts",
+        "apps/bus-math-v2/lib/curriculum/workbooks/capstone-late.ts"
+      ],
+      "reviewStatus": "reviewed",
+      "metadata": {
+        "course": "bm2",
+        "module": "9",
+        "lesson": "12",
+        "lessonSlug": "capstone-week-12",
+        "standardCodes": [
+          "CAP-9.1"
+        ],
+        "evidencePolicy": "Review the individual workbook and explanation. A team task or a workbook grade cannot establish individual mastery."
       }
     }
   ]

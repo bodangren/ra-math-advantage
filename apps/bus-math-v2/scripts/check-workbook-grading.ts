@@ -145,7 +145,7 @@ export function prepareGradingCase(
   const lesson = lessons.find(
     (item) =>
       item.unitNumber === unit &&
-      (unit === 9 ? item.lessonType === "capstone" : item.orderIndex === 11),
+      (unit === 9 ? item.slug === "capstone-investor-ready-plan" : item.orderIndex === 11),
   );
   const workbook = lesson?.activities.find(
     (item) => item.componentKey === "spreadsheet-evaluator" && item.props.teacherReview,

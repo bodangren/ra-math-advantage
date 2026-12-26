@@ -421,3 +421,34 @@ describe("GradebookGrid accessibility", () => {
     expect(cell).toBeInTheDocument();
   });
 });
+
+it("shows weekly headings, approved points and a pending reflection in the capstone only", async () => {
+  const weeks = Array.from({ length: 13 }, (_, i) => ({
+    ...makeLesson(i + 1),
+    isUnitTest: false,
+    lessonTitle: "Week " + (i + 1),
+  }));
+  const row = makeRow("s1", "Alice Brown", "abrown");
+  row.cells = weeks.map((week) => ({ ...makeCell(week.orderIndex), lesson: week }));
+  row.capstone = {
+    formative: 134.5,
+    plan: (17 * 25) / 24,
+    presentation: 9,
+    final: (134.5 * 60) / 142 + (17 * 25) / 24 + 9,
+    missingReflection: false,
+  };
+  const { rerender } = render(<GradebookGrid rows={[row]} lessons={weeks} unitNumber={9} />);
+  expect(screen.getByRole("link", { name: "Week 11" })).toBeVisible();
+  expect(screen.queryByText("Unit Test")).toBeNull();
+  expect(screen.getByText("134.5/142")).toBeVisible();
+  expect(screen.getByText("17.71/25")).toBeVisible();
+  expect(screen.getByText("9/15")).toBeVisible();
+  expect(screen.getByText(row.capstone.final!.toFixed(2) + "%")).toBeVisible();
+  expect(screen.getByText(/In Week 12, count only the reflection/)).toBeVisible();
+  row.capstone = { ...row.capstone, formative: null, final: null, missingReflection: true };
+  rerender(<GradebookGrid rows={[row]} lessons={weeks} unitNumber={9} />);
+  expect(screen.getByText("Score the Week 12 reflection.")).toBeVisible();
+  expect(screen.getByText("Pending")).toBeVisible();
+  await userEvent.setup().click(screen.getByRole("checkbox", { name: "Needs review" }));
+  expect(screen.getByRole("button", { name: /Alice Brown Week 12 — needs review/ })).toBeVisible();
+});

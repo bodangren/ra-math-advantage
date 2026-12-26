@@ -132,7 +132,7 @@ describe("Teacher diagnosis from the submitted formulas", () => {
   );
 
   it("keeps investor evidence separate from payroll and the live defense", () => {
-    const project = lessons.find((l) => l.lessonType === "capstone")!;
+    const project = lessons.find((l) => l.slug === "capstone-investor-ready-plan")!;
     const config = spreadsheetActivityPropsSchemas["spreadsheet-evaluator"].parse(
       project.activities[0].props,
     );

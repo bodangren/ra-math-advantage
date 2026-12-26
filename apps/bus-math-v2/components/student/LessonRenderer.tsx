@@ -52,6 +52,7 @@ interface Lesson {
 
 interface LessonRendererProps {
   lesson: Lesson;
+  capstoneReview?: React.ReactNode;
   phases: Phase[];
   currentPhaseNumber: number;
   lessonSlug: string;
@@ -86,6 +87,7 @@ function buildFallbackPhaseGuidance(phase: Phase, lesson: Lesson): PhaseGuidance
  */
 export function LessonRenderer({
   lesson,
+  capstoneReview,
   phases,
   currentPhaseNumber,
   lessonSlug,
@@ -307,6 +309,7 @@ export function LessonRenderer({
               </ul>
             </div>
           )}
+          {capstoneReview}
         </div>
 
         {/* Lesson Stepper */}
@@ -330,7 +333,9 @@ export function LessonRenderer({
               <h2 className="text-2xl font-bold">{currentPhase.title}</h2>
               {currentPhase.estimatedMinutes && (
                 <span className="text-sm text-muted-foreground ml-auto">
-                  {currentPhase.estimatedMinutes} min
+                  {lesson.unitNumber === 9 && currentPhase.estimatedMinutes === 80
+                    ? "2 × 40 min"
+                    : currentPhase.estimatedMinutes + " min"}
                 </span>
               )}
             </div>

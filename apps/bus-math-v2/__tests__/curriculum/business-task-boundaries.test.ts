@@ -11,14 +11,32 @@ const tasks = lessons.filter((lesson) => lesson.lessonType !== "core_instruction
 
 describe("Business Math assessment and prerequisite boundaries", () => {
   it.each(tasks)("keeps $slug as a task without aggregate credit", (lesson) => {
-    const node = nodes.nodes.find((n) => n.metadata.lessonSlug === lesson.slug)!;
+    const matching = nodes.nodes.filter((n) => n.metadata.lessonSlug === lesson.slug);
+    expect(matching).toHaveLength(1);
+    const [node] = matching;
     expect(node.kind).toBe("task_blueprint");
     expect(lesson.activities.length).toBeGreaterThan(0);
     expect(edges.edges.filter((e) => e.from === node.id || e.to === node.id)).toEqual([]);
     expect(projection.activities.filter((a) => a.nodeId === node.id)).toEqual([]);
     const blueprint = blueprints.blueprints.find((b) => b.nodeId === node.id)!;
+    expect(blueprint.metadata.lessonSlug).toBe(lesson.slug);
+    expect(blueprint.alignmentNodeIds).toEqual(lesson.standards.map((s) => s.code));
+    expect(blueprint.sourceNodeIds).toEqual([]);
     expect(blueprint.metadata.activityIds).toEqual([]);
     expect(blueprint.metadata.lessonVersion).toBe(lesson.version.version);
+  });
+
+  it("keeps all 13 weekly workbooks outside individual skill practice", () => {
+    const capstone = tasks.filter((lesson) => lesson.unitNumber === 9);
+    expect(capstone).toHaveLength(13);
+    expect(nodes.nodes.filter((node) => node.kind === "skill")).toHaveLength(56);
+    for (const lesson of capstone) {
+      const workbook = lesson.activities.find((a) => a.componentKey === "spreadsheet-evaluator");
+      expect(workbook, lesson.slug).toBeDefined();
+      for (const activity of lesson.activities) {
+        expect(projection.activities.some((a) => a.stableActivityId === activity.key)).toBe(false);
+      }
+    }
   });
 
   it.each([2, 3, 4, 5, 6, 7, 8])("publishes fresh independent checks for unit %i", (unit) => {

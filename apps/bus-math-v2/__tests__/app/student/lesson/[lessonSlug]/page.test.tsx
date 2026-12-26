@@ -61,7 +61,9 @@ vi.mock("@/components/student/LessonRenderer", () => ({
     isLessonComplete,
     recommendedLesson,
     preview,
+    capstoneReview,
   }: {
+    capstoneReview?: React.ReactNode;
     preview?: boolean;
     lesson: { title: string };
     phases: unknown[];
@@ -76,6 +78,7 @@ vi.mock("@/components/student/LessonRenderer", () => ({
     return (
       <div data-testid="lesson-renderer" data-preview={preview}>
         <h1>{lesson.title}</h1>
+        {capstoneReview}
         <div data-testid="phase-count">{phases.length}</div>
         <div data-testid="current-phase">{currentPhaseNumber}</div>
         <div data-testid="lesson-slug">{lessonSlug}</div>
@@ -187,7 +190,42 @@ describe("LessonPage", () => {
     expect(screen.getByTestId("lesson-renderer")).toBeInTheDocument();
     expect(screen.getByText("Test Lesson")).toBeInTheDocument();
     expect(screen.getByTestId("phase-count")).toHaveTextContent("3");
+    expect(screen.queryByRole("navigation", { name: "Capstone review" })).toBeNull();
   });
+
+  it.each([
+    [1, "capstone-week-1", "Define model inputs, calculations, and outputs", "8", "8.1"],
+    [
+      13,
+      "capstone-investor-ready-plan",
+      "Support a financial explanation with statement evidence",
+      "3",
+      "3.7",
+    ],
+  ] as const)(
+    "links week %i to individual practice and any prior workbook",
+    async (orderIndex, lessonSlug, title, unit, id) => {
+      const content = makeConvexContent(lessonSlug, 4);
+      Object.assign(content.lesson, { unitNumber: 9, orderIndex });
+      mockFetchQuery.mockResolvedValueOnce(content);
+      render(
+        await LessonPage({
+          params: Promise.resolve({ lessonSlug }),
+          searchParams: Promise.resolve({}),
+        }),
+      );
+      expect(screen.getByRole("navigation", { name: "Capstone review" })).toBeVisible();
+      expect(screen.getByText(/group work earns no mastery credit/i)).toBeInTheDocument();
+      expect(screen.getByText(/up to 5 extra minutes/i)).toBeInTheDocument();
+      expect(screen.getByText(title).closest("a")).toHaveAttribute(
+        "href",
+        "/student/skills?unit=" + unit + "#math.bm2.skill." + id,
+      );
+      const previous = screen.queryByRole("link", { name: /Week \d+ workbook/ });
+      if (orderIndex === 1) expect(previous).toBeNull();
+      else expect(previous).toHaveAttribute("href", "/student/lesson/capstone-week-12?phase=3");
+    },
+  );
 
   it("redirects unauthenticated users to login", async () => {
     mockGetServerSessionClaims.mockResolvedValue(null);
@@ -384,8 +422,10 @@ describe("LessonPage", () => {
   });
 
   it.each(["teacher", "admin"])("opens a read-only preview for %s", async (role) => {
+    const content = makeConvexContent("capstone-week-2", 4);
+    Object.assign(content.lesson, { unitNumber: 9, orderIndex: 2 });
     mockFetchQuery.mockImplementation(async (name: unknown) => {
-      if (name === "api.api.getLessonWithContent") return makeConvexContent();
+      if (name === "api.api.getLessonWithContent") return content;
       return null;
     });
     mockFetchInternalQuery.mockImplementation(async (name: unknown) => {
@@ -394,12 +434,13 @@ describe("LessonPage", () => {
     });
 
     const page = await LessonPage({
-      params: Promise.resolve({ lessonSlug: "test-lesson" }),
+      params: Promise.resolve({ lessonSlug: content.lesson.slug }),
       searchParams: Promise.resolve({ phase: "3" }),
     });
     render(page);
     expect(screen.getByTestId("current-phase")).toHaveTextContent("3");
     expect(screen.getByTestId("lesson-renderer")).toHaveAttribute("data-preview", "true");
+    expect(screen.queryByRole("navigation", { name: "Capstone review" })).toBeNull();
     // Only getLessonWithContent + getProfileById called (no access checks for teachers)
     expect(mockFetchQuery).toHaveBeenCalledTimes(1);
     expect(mockFetchInternalQuery).toHaveBeenCalledTimes(1);

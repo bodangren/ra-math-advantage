@@ -73,7 +73,9 @@ export function TeacherLessonPlan({
             {minutes != null && (
               <span className="flex items-center gap-2 text-sm">
                 <Clock className="size-4" aria-hidden="true" />
-                {minutes} minutes
+                {lesson.unitNumber === 9 && minutes === 200
+                  ? "5 periods of 40 minutes"
+                  : minutes + " minutes"}
               </span>
             )}
             {onNavigate && (
@@ -132,7 +134,12 @@ export function TeacherLessonPlan({
               Phase {phase.phaseNumber}: {phase.title}
             </h2>
             {phase.estimatedMinutes != null && (
-              <span className="text-sm font-medium">{phase.estimatedMinutes} min</span>
+              <span className="text-sm font-medium">
+                {lesson.unitNumber === 9 && phase.estimatedMinutes === 80
+                  ? "2 × 40"
+                  : phase.estimatedMinutes}{" "}
+                min
+              </span>
             )}
           </CardHeader>
           <CardContent className="min-w-0 space-y-4">

@@ -22,13 +22,13 @@ describe("Published Business Math workbooks", () => {
         expected.map((l) => l.title),
       );
       expect(unit.assessment.milestones.map((m) => m.day)).toEqual(
-        lesson.unitNumber === 9 ? [1, 1] : [8, 9, 10],
+        lesson.unitNumber === 9 ? Array.from({length:13},(_,i)=>i+1) : [8, 9, 10],
       );
       expect(unit.assessment.rubric.some((row) => row.weight.includes("%"))).toBe(false);
     }
   });
   it("keeps all teaching time and removes external file steps", () => {
-    expect(lessons).toHaveLength(89);
+    expect(lessons).toHaveLength(101);
     const instructions = lessons.flatMap((l) => [
       l.description,
       ...l.learningObjectives,

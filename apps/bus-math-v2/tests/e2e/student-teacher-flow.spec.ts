@@ -201,11 +201,11 @@ async function checkLessonSignIn(page: Page, student: { username: string; passwo
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/curriculum");
   const links = page.locator("section[id^='unit-'] a[href^='/student/lesson/']");
-  await expect(links).toHaveCount(89);
+  await expect(links).toHaveCount(101);
   const destinations = await links.evaluateAll((nodes) =>
     nodes.map((node) => node.getAttribute("href")),
   );
-  expect(new Set(destinations).size).toBe(89);
+  expect(new Set(destinations).size).toBe(101);
   expect(destinations.at(-1)).toBe("/student/lesson/capstone-investor-ready-plan");
   await expect(page.getByRole("navigation", { name: "Units" }).getByText("Capstone")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
@@ -271,7 +271,7 @@ async function checkLessonFinish(page: Page) {
     .getByRole("link", { name: "Unit 2" })
     .press("Enter");
   await expect(page.locator("#unit-2[open] summary")).toBeFocused();
-  await expect(page.getByText("1 of 89 lessons complete")).toBeVisible();
+  await expect(page.getByText("1 of 101 lessons complete")).toBeVisible();
   await page.locator("#unit-2 a").first().press("Enter");
   await expect(page.getByRole("heading", { name: "Hook", exact: true })).toBeVisible();
   await page.setViewportSize({ width: 1280, height: 800 });
@@ -1231,6 +1231,7 @@ test("student submits a workbook and the assigned teacher sets the final grade",
       "unit-6-lesson-8",
       "unit-7-lesson-8",
       "unit-8-lesson-8",
+      "capstone-week-10",
       "capstone-investor-ready-plan",
     ]) {
       const project = await client.query(
@@ -1341,6 +1342,39 @@ test("student submits a workbook and the assigned teacher sets the final grade",
     await expect(learner.getByText(revisedFeedback)).toHaveCount(0);
     await learner.getByRole("combobox", { name: "Saved submissions" }).selectOption("1");
     await expect(learner.getByText(revisedFeedback)).toBeVisible();
+    const proposal = await client.query(
+      makeFunctionReference<"query">("api:getLessonWithContent"),
+      { slug: "capstone-week-1" },
+    );
+    for (const phase of [1, 2])
+      expect((await complete(phase, proposal.lesson._id)).status()).toBe(200);
+    await learner.goto("/student/lesson/capstone-week-1?phase=3");
+    await expect(learner.getByText("2 × 40 min")).toBeVisible();
+    await cell("F2").fill("=IF(AND(F$1>=$C2,F$1<=$D2),1,0)");
+    const proposalSubmit = learner.waitForResponse(
+      (r) => r.url().endsWith("/submit") && r.request().method() === "POST",
+    );
+    await learner.getByRole("button", { name: "Submit for review" }).click();
+    const savedProposal = await proposalSubmit;
+    expect(savedProposal.status()).toBe(200);
+    const weekly = await savedProposal.json();
+    expect(weekly.review.status).toBe("pending");
+    await page.goto("/teacher/workbooks?attempt=" + weekly.attemptId);
+    await expect(page.getByLabel("Observed outcome")).toHaveCount(0);
+    await expect(page.getByText(/Concept Proposal/).first()).toBeVisible();
+    if (process.env.BM2_E2E_PROPOSAL === "1") {
+      // The submission receipt can arrive before the proposal. Check the saved result without a paid retry.
+      const approve = page.getByRole("button", { name: "Approve", exact: true });
+      await expect(async () => {
+        if (!(await approve.isVisible()))
+          await page
+            .getByRole("button", { name: "Check for preliminary grade" })
+            .click({ timeout: 2000 });
+        await expect(approve).toBeVisible({ timeout: 1500 });
+      }).toPass({ timeout: 15000 });
+      await approve.click();
+      await expect(page.getByText("Teacher approved the preliminary grade.")).toBeVisible();
+    }
   } finally {
     await studentContext.close();
   }

@@ -1,3 +1,4 @@
+import { requiresObservation } from "../lib/activities/student-grading-guide";
 import type { Doc, Id } from "./_generated/dataModel";
 import { internalMutation, internalQuery, type QueryCtx } from "./_generated/server";
 import { v } from "convex/values";
@@ -644,6 +645,7 @@ export const retryWorkbookProposal = internalMutation({
       return { error: "forbidden" as const };
     const workbook = attempt.workbook;
     if (workbook.decision || workbook.criteria) return { error: "conflict" as const };
+    if (requiresObservation(workbook.rubric)) return { error: "observation_required" as const };
     if (!workbook.instructions?.trim()) return { error: "missing_instructions" as const };
     const requestedAt = Date.now();
     // Cover the 15-second provider timeout and block concurrent retries.
@@ -676,6 +678,7 @@ export const saveWorkbookProposal = internalMutation({
     if (
       !attempt ||
       !workbook ||
+      requiresObservation(workbook.rubric) ||
       workbook.decision ||
       workbook.criteria ||
       workbook.retryRequestedAt !== args.requestedAt

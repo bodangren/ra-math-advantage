@@ -1,3 +1,4 @@
+import { requiresObservation } from "@/lib/activities/student-grading-guide";
 import { after, NextResponse } from "next/server";
 import { z } from "zod";
 import { applyWorkbookStarter } from "@/convex/workbookReview";
@@ -251,7 +252,7 @@ export async function POST(
     );
 
     if (review) {
-      if (!replayed && rubric && initialData) {
+      if (!replayed && rubric && initialData && !requiresObservation(rubric)) {
         // The saved attempt is the receipt. A slow model must not hold up the next phase.
         try {
           after(async () => {

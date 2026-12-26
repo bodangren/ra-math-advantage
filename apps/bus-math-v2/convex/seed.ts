@@ -165,7 +165,7 @@ async function ensureActivity(
     activity.componentKey === "spreadsheet-evaluator" &&
     activity.props.teacherReview === true &&
     activity.props.templateId === activity.key &&
-    activity.key.endsWith("-project-evidence");
+    (activity.key.endsWith("-project-evidence") || activity.key === "capstone-presentation-record");
   const stableActivityId =
     event?.stableActivityId ??
     (isPilot ? pilotSource.activityId : isProject ? activity.key : undefined);
@@ -447,10 +447,27 @@ async function upsertPublishedLesson(
       }));
       if (
         savedPhase.title !== phase.title ||
-        savedPhase.estimatedMinutes !== phase.estimatedMinutes ||
         canonicalContent(savedContent) !== canonicalContent(plannedContent)
       ) {
         throw new Error("Changing published phase content requires a new lesson version.");
+      }
+      if (savedPhase.estimatedMinutes !== phase.estimatedMinutes) {
+        // Keep existing phase IDs, guided completions and instruction records for the time correction only.
+        const first = lesson.unitNumber === 1;
+        const prior = {
+          core_instruction: first
+            ? [10, 15, 20, [4, 7].includes(lesson.orderIndex) ? 25 : 20, 10, 5]
+            : [8, 8, 8, 8, 8, 8],
+          project_sprint: first ? [10, 15, 15, 10] : [12, 12, 12, 12],
+          summative_mastery: first ? [10, 35, 5] : [15, 15, 15],
+          capstone: [],
+        }[lesson.lessonType];
+        if (
+          lesson.metadata.duration !== 40 ||
+          savedPhase.estimatedMinutes !== prior[phase.phaseNumber - 1]
+        )
+          throw new Error("Changing published timing requires a new lesson version.");
+        await ctx.db.patch(savedPhase._id, { estimatedMinutes: phase.estimatedMinutes });
       }
     }
     return lessonId;
