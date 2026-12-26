@@ -690,6 +690,42 @@ it("keeps help available for the latest miss on a repeated problem", () => {
   expect(screen.getAllByText(check.title)).toHaveLength(1);
 });
 
+it.each(["−3 only", "−3 and 3", "−3, −2, 2 and 3"])(
+  "checks for extra real zeros only when the return includes them (%s)",
+  (choice) => {
+    const last = { ...previous, missed: ["lower", "upper"] };
+    render(<TransferPractice task={{ ...task, topic: "1.5", row: 872, attempt: 2, last }} />);
+    const panel = within(screen.getByRole("region", { name: "Earlier steps to check" }));
+    const click = (name: string) => fireEvent.click(panel.getByRole("button", { name }));
+    const answer = (name: string) => {
+      fireEvent.click(panel.getByRole("radio", { name }));
+      click("Check answer");
+    };
+    fireEvent.click(panel.getByText("Find both zeros of a difference of squares"));
+    expect(panel.getByText("Integrated Math 2, Lesson 11.7")).toBeVisible();
+    answer("−8 and 8");
+    click("Try a new problem");
+    answer(choice);
+    if (choice !== "−3, −2, 2 and 3") {
+      expect(panel.getByText("Review your steps")).toBeVisible();
+      expect(panel.queryByRole("button", { name: "Check an earlier step" })).toBeNull();
+      return;
+    }
+    expect(panel.queryByText("Review your steps")).toBeNull();
+    click("Check an earlier step");
+    expect(panel.getByText("Integrated Math 3, Lesson 1.4")).toBeVisible();
+    answer("−7, −3, 1 and 3");
+    click("Try the step again");
+    answer("−4 and 3");
+    fireEvent.click(panel.getByText("Review your steps"));
+    expect(panel.getByRole("button", shareButton)).toBeEnabled();
+    expect(panel.getByRole("link", { name: "Return to the skill check" })).toHaveAttribute(
+      "href",
+      "#skill-check",
+    );
+  },
+);
+
 it("restores the source of an extra question after a missed return", () => {
   render(
     <TransferPractice

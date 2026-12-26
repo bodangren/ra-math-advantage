@@ -145,6 +145,7 @@ const squares: Recovery = {
     prompt: "Find all distinct real zeros of (x² − 9)³(2x + 6)²(x² + 4).",
     choices: ["−3 only", "−3, −2, 2 and 3", "−3 and 3"],
     answer: "−3 and 3",
+    choicePractice: { "−3, −2, 2 and 3": lessonChecks["1.5"][0] },
     choiceChecks: {
       "−3 only": "Which positive input also makes the factor x² − 9 zero?",
       "−3, −2, 2 and 3": "Can the square of a real number make x² + 4 equal zero?",
