@@ -1372,8 +1372,19 @@ test("student submits a workbook and the assigned teacher sets the final grade",
     await page.waitForLoadState("networkidle");
     await expect(plan).toContainText("3/");
     await expect(plan).toContainText("Live defense · Try again");
+    // A failed detail read must not replace or resubmit the saved defense.
+    await page.route(
+      "**/api/teacher/submission-detail?*",
+      (route) => route.fulfill({ status: 500, json: { error: "Internal server error" } }),
+      { times: 1 },
+    );
     await plan.click();
-    await page.getByLabel("Observed outcome").selectOption("met");
+    await expect(dialog.getByRole("alert")).toContainText("Internal server error");
+    await expect(dialog.getByLabel("Observed outcome")).toHaveCount(0);
+    await dialog.getByRole("button", { name: "Reload submissions" }).press("Enter");
+    await expect(dialog.getByLabel("Observed outcome")).toHaveValue("revise");
+    await expect(dialog.getByLabel("Defense feedback for the student")).toHaveValue(feedback);
+    await dialog.getByLabel("Observed outcome").selectOption("met");
     const revisedFeedback = "You traced the change in cash and explained the risk.";
     await page.getByLabel("Defense feedback for the student").fill(revisedFeedback);
     await page.getByRole("button", { name: "Save defense correction" }).click();

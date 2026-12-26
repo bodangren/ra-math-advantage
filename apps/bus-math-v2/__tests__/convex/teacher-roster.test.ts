@@ -332,6 +332,89 @@ describe("Business Math teacher access", () => {
     expect(scans).toEqual([]);
   });
 
+  it("reads only the selected lesson when the student has a full year of work", async () => {
+    const reads = {
+      student_progress: 0,
+      spreadsheet_submission_attempts: 0,
+      activity_submissions: 0,
+    };
+    // The fixture counts index matches before a query applies any additional filter.
+    const { tables, detail } = classroom((table) => {
+      if (Object.hasOwn(reads, table)) reads[table as keyof typeof reads]++;
+    });
+    for (let i = 1; i < 508; i++)
+      tables.student_progress.push({
+        ...tables.student_progress[0],
+        _id: "progress-" + i,
+        phaseId: "phase-" + i,
+      });
+    for (let i = 1; i < 228; i++)
+      tables.activity_submissions.push({
+        ...tables.activity_submissions[0],
+        _id: "response-" + i,
+        activityId: "work-" + i,
+      });
+    tables.spreadsheet_submission_attempts = Array.from({ length: 100 }, (_, i) => ({
+      _id: "attempt-" + i,
+      studentId: "learner",
+      activityId: "work-" + (i + 1),
+      submittedAt: 4,
+    }));
+    tables.phase_sections.push({
+      ...tables.phase_sections[0],
+      _id: "second-link",
+      content: { activityId: "work-1" },
+    });
+    expect(await detail()).toMatchObject({
+      phases: [
+        {
+          status: "completed",
+          evidence: [
+            { attemptId: "attempt-0" },
+            { submissionId: "response" },
+            { submissionId: "response-1" },
+          ],
+        },
+      ],
+    });
+    expect(reads).toEqual({
+      student_progress: 1,
+      spreadsheet_submission_attempts: 1,
+      activity_submissions: 2,
+    });
+  });
+
+  it("keeps creation order across activities and the latest grid on a retake", async () => {
+    const { tables, detail } = classroom();
+    tables.phase_sections.push({
+      ...tables.phase_sections[0],
+      _id: "second-link",
+      content: { activityId: "second" },
+    });
+    tables.activity_submissions = [];
+    tables.spreadsheet_submission_attempts = ["second", "check", "check"].map((activityId, i) => ({
+      _id: "attempt-" + i,
+      _creationTime: i + 1,
+      studentId: "learner",
+      activityId,
+      submittedAt: 4 + i,
+      attemptNumber: i === 2 ? 2 : 1,
+      spreadsheetData: [[i]],
+    }));
+    expect(await detail()).toMatchObject({
+      phases: [
+        {
+          spreadsheetData: [[2]],
+          evidence: [
+            { attemptId: "attempt-0" },
+            { attemptId: "attempt-1" },
+            { attemptId: "attempt-2" },
+          ],
+        },
+      ],
+    });
+  });
+
   it("only reads submitted activity details for the current unit", async () => {
     const { ctx, tables } = classroom();
     tables.phase_sections.push({

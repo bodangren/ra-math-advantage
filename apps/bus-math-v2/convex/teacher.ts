@@ -1069,12 +1069,20 @@ export const getSubmissionDetail = internalQuery({
 
     if (rawPhases.length === 0) return null;
 
-    const progressRows = await studentProgress(ctx, student);
-
     const spreadsheetByPhaseNumber = new Map<number, unknown>();
     const evidenceByPhaseNumber = new Map<number, SubmissionEvidence[]>();
     const phaseByActivityId = new Map<string, number>();
+    const progressByPhaseId = new Map<Id<"phase_versions">, Doc<"student_progress">>();
     for (const phase of rawPhases) {
+      const progress = ctx.db
+        .query("student_progress")
+        .withIndex("by_user_and_phase", (q) =>
+          q.eq("userId", student._id).eq("phaseId", phase._id),
+        );
+      for await (const row of progress) {
+        if ((row.completedAt ?? row.updatedAt) >= student.enrolledAt)
+          progressByPhaseId.set(phase._id, row);
+      }
       for (const id of await listPhaseActivityIds(ctx, phase._id))
         phaseByActivityId.set(id, phase.phaseNumber);
     }
@@ -1100,26 +1108,41 @@ export const getSubmissionDetail = internalQuery({
     }
     const activityIds = [...phaseByActivityId.keys()] as Id<"activities">[];
     if (activityIds.length > 0) {
-      const [spreadsheetAttempts, practiceRows, activityRows] = await Promise.all([
-        ctx.db
-          .query("spreadsheet_submission_attempts")
-          .withIndex("by_student", (q) => q.eq("studentId", args.studentId))
-          .filter((q) => q.or(...activityIds.map((id) => q.eq(q.field("activityId"), id))))
-          .order("asc")
-          .collect(),
-
-        ctx.db
-          .query("activity_submissions")
-          .withIndex("by_user", (q) => q.eq("userId", args.studentId))
-          .filter((q) => q.or(...activityIds.map((id) => q.eq(q.field("activityId"), id))))
-          .collect(),
-
+      // Keep every retake, but only for activities linked to this lesson.
+      const [sheetsByActivity, submissionsByActivity, activityRows] = await Promise.all([
+        Promise.all(
+          activityIds.map((id) =>
+            ctx.db
+              .query("spreadsheet_submission_attempts")
+              .withIndex("by_student_and_activity", (q) =>
+                q.eq("studentId", student._id).eq("activityId", id),
+              )
+              .collect(),
+          ),
+        ),
+        Promise.all(
+          activityIds.map((id) =>
+            ctx.db
+              .query("activity_submissions")
+              .withIndex("by_user_and_activity", (q) =>
+                q.eq("userId", student._id).eq("activityId", id),
+              )
+              .collect(),
+          ),
+        ),
         Promise.all(
           activityIds.map(
             async (activityId) => [activityId, await ctx.db.get(activityId)] as const,
           ),
         ),
       ]);
+      // Restore the order of the original student index across activities.
+      const spreadsheetAttempts = sheetsByActivity
+        .flat()
+        .sort((a, b) => a._creationTime - b._creationTime);
+      const practiceRows = submissionsByActivity
+        .flat()
+        .sort((a, b) => a._creationTime - b._creationTime);
 
       // Workbook attempts supply both the original grid and its review. Do not repeat
       // their assessment rows as practice evidence, including for other teachers.
@@ -1254,11 +1277,6 @@ export const getSubmissionDetail = internalQuery({
         existingEvidence.push(evidence);
         evidenceByPhaseNumber.set(phaseNum, existingEvidence);
       }
-    }
-
-    const progressByPhaseId = new Map<string, (typeof progressRows)[number]>();
-    for (const row of progressRows) {
-      progressByPhaseId.set(row.phaseId, row);
     }
 
     const phases = [...rawPhases]
