@@ -143,6 +143,41 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Follow up a missed assessment step on 27 December
+
+Open **Tests and retakes**. Choose the initial form or the retake. Open the scoring guide. Check the first incorrect step in the written work. Use the links on the screen. Print the student copy separately.
+
+| Course | Where to look | What to check |
+|---|---|---|
+| IM1 and IM2 | **Check the method in Lesson …** | Compare the original checkpoint and its earlier steps with the written error. Use the independent question only if the methods match. |
+| IM3 | **Check the method** or **Preview Lesson** | Eight of 67 test objectives have an independent question under the same code. For the other objectives, inspect the lesson before choosing a task. |
+| AP Precalculus | **Related written checks** | Choose the operation in the written question. The same topic can have different questions on different days. |
+
+For example, in AP Unit 3, Topic 3.9, Day 30 asks for the restriction and the inverse graph. Day 36 asks for a composition. Check the interval and the missing coordinate before the outer ratio. Day 47 asks for the asymptotes of arctangent. For Topic 3.13, open the shared Topic 3.3 question. Check the negative radius and the complex number separately.
+
+The links provide questions for teacher review. They do not identify the cause of an error or change a score. Keep the first test and retake scores separate.
+
+### Verify the IM2 exponent check on 27 December
+
+The local rehearsal used an administrator, a teacher and a student with test accounts. The administrator published Lesson 10.1. The teacher assigned it. The student joined the class and finished all nine phases.
+
+1. The student entered 12 for the exponent in x³ · x⁴. The app saved 0 of 1.
+2. The student found the exponent 10 in (t²)³ · t⁴ and 11 in b⁶ · b⁵. The app returned to the original question.
+3. The student entered 7. The teacher saw the original score and the new score of 1 of 1 after reload.
+4. The online correction left **Method needs more work** open. Recording **Correct without help** on the second paper check cleared the reminder. The history and export kept both observations.
+
+The paper task checks the product of powers, a power of a power and a power of a product. Check the three methods separately. The rehearsal used simulated paper observations. The [pilot](../math-pilot-fastlane_20261126/spec.md) still requires school verification.
+
+**Resume an assignment.** IM2 gives unfinished work priority over an untouched lesson. In local Chrome, **Continue** restored the error in Lesson 1.5 at 9 of 10 phases. It also restored the follow-up without another submission. After the correction, the dashboard offered Lesson 1.1. The teacher retained both scores.
+
+**Check complex numbers.** Use **Direct entry** for N-CN.A.1 and N-CN.A.2. Use **Independent confirmation** for N-CN.C.7. Require the imaginary unit, the operations or the nonreal roots for the selected standard. The [proposed lessons](./hs-im2-complex-bridge.md) still require a placement decision. A real solution in Lesson 12.5 or 12.6 cannot establish these skills.
+
+### Verify the original rule before recommending review on 27 December
+
+In IM3 Lesson 6.3, accept `log(x+2)/log(9)=1.3` and `1.3=log(x+2)/log(9)`. Reversing the equality keeps the same equation. Inverting the quotient changes it. Check the numerator and denominator before comparing the work with AP row 805.
+
+In IM3 Lesson 7.4, Worksheet 7, the zero of (18x − 12)/(6x) is 2/3. A student who copies (18x − 6)/(6x) can correctly find 1/3 for that rule. Check the copied rule and the excluded input first. The [teacher report](../../../outputs/hs-curriculum-review.html) withholds the direct link to the zero on AP row 879 when either answer is wrong or the list of errors is incomplete. An error in the whole part count alone does not affect the algebraic zero.
+
 ### Check early completion and exact angles on 27 December
 
 **Integrated Math 1.** Assign Lessons 2.2, 2.3 and 2.4 in one class. Solve 2.3 first. Then solve 2.2. Both **Next lesson** and the dashboard should lead to the assignment for 2.4. After all three solutions, neither link should offer more work in that set. If the student tries 2.3 again and misses the checkpoint, both links should offer 2.3 again. This sequence passed in local Chrome at 375 pixels.
