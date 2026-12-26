@@ -290,7 +290,8 @@ describe("teacher workbook review", () => {
     expect(screen.queryByText(/4 \/ 4 points/)).toBeNull();
   });
   it("approves the selected attempt and reads the final decision again", async () => {
-    const final = { status: "final", maxScore: 4, score: 2, decision: "approve" };
+    const studentFeedback = "Include both assets.";
+    const final = { status: "final", maxScore: 4, score: 2, decision: "approve", studentFeedback };
     const fetch = vi
       .fn()
       .mockResolvedValueOnce(response(detail(first, second)))
@@ -301,16 +302,25 @@ describe("teacher workbook review", () => {
     vi.stubGlobal("fetch", fetch);
     const refresh = vi.fn();
     render(<SubmissionDetailModal selected={selected} onClose={() => {}} onGradeSaved={refresh} />);
+    const region = await screen.findByRole("region", { name: "Workbook review for attempt 1" });
+    const feedback = within(region).getByRole("textbox", {
+      name: "Grade feedback for the student",
+    });
+    expect(feedback).toHaveAttribute("maxlength", "500");
+    expect(feedback).toHaveValue("");
+    fireEvent.change(feedback, { target: { value: "  " + studentFeedback + "  " } });
     fireEvent.click(await screen.findByRole("button", { name: "Approve" }));
     await waitFor(() => expect(fetch).toHaveBeenCalledTimes(3));
     expect(fetch.mock.calls[1][0]).toBe("/api/teacher/workbook-grades");
     expect(JSON.parse(fetch.mock.calls[1][1].body)).toEqual({
       attemptId: "attempt-1",
       decision: "approve",
+      studentFeedback,
     });
     expect(refresh).toHaveBeenCalledTimes(1);
     const reviewed = within(screen.getByRole("region", { name: "Workbook review for attempt 1" }));
     expect(reviewed.getByText("Final grade 2 / 4")).toBeVisible();
+    expect(reviewed.getByText(studentFeedback)).toBeVisible();
     expect(reviewed.queryByRole("button", { name: "Approve" })).toBeNull();
     expect(screen.getByRole("region", { name: "Workbook review for attempt 2" })).toHaveTextContent(
       "Pending teacher review",
@@ -351,6 +361,8 @@ describe("teacher workbook review", () => {
       screen.getByRole("checkbox", { name: /Mark missing evidence for Link assets/ }),
     ).not.toBeChecked();
     expect(screen.getByRole("button", { name: "Save grade" })).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: "Enter a total only" }));
+    expect(screen.getByRole("spinbutton", { name: "Teacher score" })).toHaveValue(1.5);
   });
   it("keeps a manual score after a failed save and accepts zero on retry without a proposal", async () => {
     const final = { status: "final", maxScore: 4, score: 0, decision: "override" };
@@ -459,6 +471,35 @@ describe("teacher workbook review", () => {
     });
   });
 
+  it("keeps the teacher approval when only the feedback changes", async () => {
+    const final = {
+      ...pending,
+      status: "final",
+      score: 2,
+      decision: "approve",
+      revision: 1,
+      finalCriteria: [{ id: "balance", points: 2, missingEvidence: true }],
+    };
+    const fetch = vi
+      .fn()
+      .mockResolvedValueOnce(response(detail({ ...first, review: final })))
+      .mockResolvedValueOnce(response({ error: "Reload the grade." }, 409));
+    vi.stubGlobal("fetch", fetch);
+    render(<SubmissionDetailModal selected={selected} onClose={() => {}} />);
+    fireEvent.click(await screen.findByRole("button", { name: "Correct grade" }));
+    const feedback = screen.getByLabelText("Grade feedback for the student");
+    fireEvent.change(feedback, { target: { value: "Check the dates." } });
+    fireEvent.click(screen.getByRole("button", { name: "Save grade" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Reload the grade.");
+    expect(feedback).toHaveValue("Check the dates.");
+    expect(JSON.parse(fetch.mock.calls[1][1].body)).toEqual({
+      attemptId: "attempt-1",
+      decision: "approve",
+      expectedRevision: 1,
+      studentFeedback: "Check the dates.",
+    });
+  });
+
   it("corrects the displayed decision and preserves the proposal", async () => {
     const user = userEvent.setup();
     const final = {
@@ -467,12 +508,14 @@ describe("teacher workbook review", () => {
       score: 3,
       decision: "override",
       revision: 2,
+      studentFeedback: "Check the dates.",
       finalCriteria: [{ id: "balance", points: 3, missingEvidence: true }],
     };
     const corrected = {
       ...final,
       score: 1,
       revision: 3,
+      studentFeedback: undefined,
       finalCriteria: [{ ...final.finalCriteria[0], points: 1 }],
     };
     const fetch = vi
@@ -489,11 +532,16 @@ describe("teacher workbook review", () => {
     edit.focus();
     await user.keyboard("{Enter}");
     expect(screen.getByRole("spinbutton", { name: /Points for Link assets/ })).toHaveFocus();
+    const feedback = () => screen.getByRole("textbox", { name: "Grade feedback for the student" });
+    expect(feedback()).toHaveValue(final.studentFeedback);
+    await user.clear(feedback());
     await user.click(screen.getByRole("button", { name: "Cancel correction" }));
     expect(screen.getByRole("button", { name: "Correct grade" })).toHaveFocus();
     await user.keyboard("{Enter}");
     const input = screen.getByRole("spinbutton", { name: /Points for Link assets/ });
     expect(input).toHaveValue(3);
+    expect(feedback()).toHaveValue(final.studentFeedback);
+    await user.clear(feedback());
     fireEvent.change(input, { target: { value: "1" } });
     await user.click(screen.getByRole("button", { name: "Save grade" }));
     expect(await screen.findByText("Final points 1 / 4")).toBeVisible();
@@ -503,6 +551,7 @@ describe("teacher workbook review", () => {
       attemptId: "attempt-1",
       decision: "override",
       expectedRevision: 2,
+      studentFeedback: "",
       criteria: corrected.finalCriteria,
     });
   });
@@ -579,7 +628,9 @@ it("returns a saved defense to the queue without reloading the grade", async () 
     />,
   );
   fireEvent.change(screen.getByRole("combobox"), { target: { value: "met" } });
-  fireEvent.change(screen.getByRole("textbox"), { target: { value: "  Explained the change. " } });
+  fireEvent.change(screen.getByRole("textbox", { name: "Defense feedback for the student" }), {
+    target: { value: "  Explained the change. " },
+  });
   fireEvent.click(screen.getByRole("button", { name: "Save observed defense" }));
   await waitFor(() =>
     expect(onDefenseSaved).toHaveBeenCalledWith({

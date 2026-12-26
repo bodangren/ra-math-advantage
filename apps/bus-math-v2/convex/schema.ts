@@ -413,6 +413,7 @@ export default defineSchema({
         criteria: v.optional(workbookCriteria),
         decision: v.optional(workbookDecision),
         finalCriteria: v.optional(workbookFinalCriteria),
+        studentFeedback: v.optional(v.string()),
         defense: v.optional(
           v.object({
             outcome: defenseOutcome,

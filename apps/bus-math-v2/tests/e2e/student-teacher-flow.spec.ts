@@ -700,6 +700,10 @@ test("student submits a workbook and the assigned teacher sets the final grade",
 
     await learner.goto("/student/lesson/unit-2-lesson-1?phase=4");
     const cell = (address: string) => learner.getByRole("textbox", { name: address, exact: true });
+    await expect(
+      learner.getByRole("region", { name: "Grading criteria" }).getByRole("listitem"),
+    ).toHaveCount(3);
+    await expect(learner.getByRole("region", { name: "Teacher feedback" })).toHaveCount(0);
     const journal = [
       ["Cash", "Capital"],
       ["Rent Expense", "Cash"],
@@ -882,6 +886,8 @@ test("student submits a workbook and the assigned teacher sets the final grade",
       await expect(page.getByRole("button", { name: "Approve", exact: true })).toBeVisible();
     await page.getByRole("button", { name: "Enter a total only" }).click();
     await page.getByLabel("Teacher score").fill("9");
+    const comment = page.getByLabel("Grade feedback for the student");
+    await comment.fill("Check the totals for both columns.");
     await page.getByRole("button", { name: "Save grade" }).click();
     await expect(page.getByText("Final grade 9 / 10")).toBeVisible();
     await dialog.getByRole("button", { name: "Close submission detail" }).press("Enter");
@@ -938,6 +944,10 @@ test("student submits a workbook and the assigned teacher sets the final grade",
     await learner.goto("/student/lesson/unit-2-lesson-1?phase=4");
     expect((await restoredWorkbook).status()).toBe(200);
     await expect(learner.getByText(/Teacher grade.*9.*10/)).toBeVisible();
+    const confirmed = learner.getByRole("region", { name: "Teacher feedback" });
+    await expect(confirmed).toContainText("Check the totals for both columns.");
+    await expect(confirmed).toContainText("total score only");
+    await expect(confirmed.getByRole("listitem")).toHaveCount(0);
     expect(
       (
         await learner.request.get("/api/teacher/submission-detail", {
@@ -979,6 +989,8 @@ test("student submits a workbook and the assigned teacher sets the final grade",
         await report.close();
         await correctGrade.press("Enter");
       }
+      await expect(comment).toHaveValue("Check the totals for both columns.");
+      await comment.fill("Both columns balance.");
       for (const input of await scores.all()) await input.fill((await input.getAttribute("max"))!);
       await page.getByRole("button", { name: "Save grade" }).click();
       await expect(page.getByText("Final grade 10 / 10")).toBeVisible();
@@ -1054,7 +1066,11 @@ test("student submits a workbook and the assigned teacher sets the final grade",
       await expect(learner.getByText(feedback.explanation, { exact: true })).toBeVisible();
       await expect(learner.getByRole("radio")).toHaveCount(0);
       await learner.goto("/student/lesson/unit-2-lesson-1?phase=4");
+      await expect(confirmed).toContainText("Both columns balance.");
+      await expect(confirmed.getByRole("listitem")).toHaveCount(3);
+      await expect(confirmed).not.toContainText("Check the totals");
       await learner.getByRole("button", { name: "Revise workbook" }).press("Enter");
+      await expect(confirmed).toHaveCount(0);
       await expect(cell("E2")).toBeFocused();
       await learner.keyboard.press("Enter");
       await expect(learner.getByRole("button", { name: "Submit for review" })).toBeEnabled();
@@ -1125,12 +1141,29 @@ test("student submits a workbook and the assigned teacher sets the final grade",
       await cell("B" + row).fill("=SUMIF(C2:C12,C" + row + ",B2:B12)");
     for (const [i, formula] of ["=B15+B14", "=SUM(B16:B17)", "=B18+B20", "=B19-B21"].entries())
       await cell("B" + (i + 19)).fill(formula);
-    await cell("B23").fill(
-      "Assets rise by $100. Liabilities and equity stay fixed. The difference increases to $100.",
+    await learner.setViewportSize({ width: 390, height: 844 });
+    const firstColumn = learner.locator('[data-cell="A2"]');
+    const start = await firstColumn.evaluate((el) => el.getBoundingClientRect().left);
+    await cell("C2").evaluate((el) => el.scrollIntoView({ inline: "end" }));
+    await expect
+      .poll(() => firstColumn.evaluate((el) => el.getBoundingClientRect().left))
+      .toBeCloseTo(start, 0);
+    const responseText =
+      "Assets rise by $100. Liabilities and equity stay fixed. The difference increases to $100.\nI checked the change by comparing the new total assets with the sum of liabilities and equity. I then restored the original cash amount to check the balance.";
+    await learner.getByRole("button", { name: "Write in B23" }).press("Enter");
+    await expect(cell("B23")).toBeFocused();
+    await cell("B23").fill(responseText);
+    await expect
+      .poll(() => cell("B23").evaluate((el) => el.scrollHeight - el.clientHeight))
+      .toBeLessThanOrEqual(1);
+    expect(await learner.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      390,
     );
     await learner.getByRole("button", { name: "Save draft" }).click();
     await expect(learner.getByText("Draft saved")).toBeVisible();
     await learner.reload();
+    await expect(cell("B23")).toHaveValue(responseText);
+    await learner.setViewportSize({ width: 1280, height: 800 });
     await expect(cell("B22")).toHaveValue("$0.00");
     await learner.getByRole("button", { name: "Test a change" }).click();
     await cell("B2").fill("6100");

@@ -40,6 +40,7 @@ export interface WorkbookReview {
   defense?: { outcome: "met" | "revise"; feedback: string };
   defenseRevision?: number;
   finalCriteria?: Array<{ id: string; points: number; missingEvidence: boolean }>;
+  studentFeedback?: string;
   missingCells?: string[];
   rubric: NonNullable<SpreadsheetEvaluatorActivityProps["rubric"]>;
   preliminary?: {

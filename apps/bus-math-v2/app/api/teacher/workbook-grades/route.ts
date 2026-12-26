@@ -4,24 +4,25 @@ import type { Id } from "@/convex/_generated/dataModel";
 import { requireActiveTeacherRequestClaims } from "@/lib/auth/server";
 import { fetchInternalMutation, internal } from "@/lib/convex/server";
 
-const attemptId = z.string().trim().min(1);
-const expectedRevision = z.number().int().nonnegative().optional();
+const grade = {
+  attemptId: z.string().trim().min(1),
+  expectedRevision: z.number().int().nonnegative().optional(),
+  studentFeedback: z.string().trim().max(500).optional(),
+};
 const criterion = z.strictObject({
   id: z.string().trim().min(1),
   points: z.number().nonnegative(),
   missingEvidence: z.boolean(),
 });
 const decisionSchema = z.union([
-  z.strictObject({ attemptId, expectedRevision, decision: z.literal("approve") }),
+  z.strictObject({ ...grade, decision: z.literal("approve") }),
   z.strictObject({
-    attemptId,
-    expectedRevision,
+    ...grade,
     decision: z.literal("override"),
     score: z.number().nonnegative(),
   }),
   z.strictObject({
-    attemptId,
-    expectedRevision,
+    ...grade,
     decision: z.literal("override"),
     criteria: z.array(criterion).min(1),
   }),
@@ -41,6 +42,11 @@ export async function POST(request: Request) {
     });
     if (result.error === "forbidden")
       return NextResponse.json({ error: "You cannot grade this attempt." }, { status: 403 });
+    if (result.error === "invalid_feedback")
+      return NextResponse.json(
+        { error: "Use up to 500 characters for feedback." },
+        { status: 400 },
+      );
     if (result.error === "invalid_score")
       return NextResponse.json(
         { error: "Enter a score within the rubric range." },

@@ -1,5 +1,6 @@
 import { activeProfile } from "./roster";
 import { a1ToCoordinates } from "../lib/activities/cell-address";
+import { studentGradingGuide } from "../lib/activities/student-grading-guide";
 import type { Doc, Id } from "./_generated/dataModel";
 import type { QueryCtx } from "./_generated/server";
 
@@ -61,15 +62,28 @@ export function isCapstoneWorkbook(activity: Doc<"activities"> | null) {
   );
 }
 
-export function workbookSummary(workbook: Workbook, score?: number) {
+export function workbookSummary(workbook: Workbook, score?: number, data?: WorkbookData) {
   const maxScore = workbook.rubric.reduce((sum, rule) => sum + rule.points, 0);
   const defense = workbook.defense && {
     outcome: workbook.defense.outcome,
     feedback: workbook.defense.feedback,
   };
-  return workbook.decision && score !== undefined
-    ? { status: "final" as const, decision: workbook.decision, score, maxScore, defense }
-    : { status: "pending" as const, maxScore, defense };
+  if (!workbook.decision || score === undefined)
+    return { status: "pending" as const, maxScore, defense };
+  const { rubric, decision, studentFeedback } = workbook;
+  // Use the saved evidence flags. A later draft must not change a confirmed grade.
+  const criteria =
+    data && scoreWorkbookCriteria({ rubric, missingCells: [] }, workbook.finalCriteria);
+  const marks =
+    data && criteria
+      ? studentGradingGuide(rubric, data).map(({ description, points }, i) => ({
+          description,
+          points: criteria[i].points,
+          maxPoints: points,
+          missingEvidence: criteria[i].missingEvidence,
+        }))
+      : undefined;
+  return { status: "final" as const, decision, score, maxScore, defense, studentFeedback, marks };
 }
 
 export function teacherWorkbookReview(
@@ -98,7 +112,7 @@ export function teacherWorkbookReview(
 }
 
 export function scoreWorkbookCriteria(
-  review: ReturnType<typeof teacherWorkbookReview>,
+  review: { rubric: Workbook["rubric"]; missingCells: string[] },
   criteria: Workbook["finalCriteria"],
 ) {
   if (!criteria || !criteria.length || criteria.length !== review.rubric.length) return null;

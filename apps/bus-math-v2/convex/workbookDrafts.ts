@@ -264,7 +264,7 @@ export const getSpreadsheetResponse = internalQuery({
           submittedAt,
           review: teacher
             ? teacherWorkbookReview(workbook, score, spreadsheetData, isCapstoneWorkbook(activity))
-            : workbookSummary(workbook, score),
+            : workbookSummary(workbook, score, spreadsheetData),
           ...(teacher ? { validationResult: attempt.validationResult } : {}),
         };
       }),

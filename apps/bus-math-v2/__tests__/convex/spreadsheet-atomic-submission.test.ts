@@ -239,6 +239,60 @@ describe("spreadsheet attempt transaction", async () => {
     expect(JSON.stringify(tables)).toBe(before);
   });
 
+  it("shares only confirmed marks and explicit student feedback across retries and corrections", async () => {
+    const { submit, preliminary, tables, source, ctx, replay } = await workbookFixture();
+    await submit();
+    await preliminary();
+    tables.activity_submissions[0].feedback = "Private note.";
+    const attempt = tables.spreadsheet_submission_attempts[0];
+    const decide = (fields: Record<string, unknown>) =>
+      source.finalizeWorkbook._handler(ctx, {
+        attemptId: attempt._id,
+        teacherId: "teacher",
+        decision: "approve",
+        ...fields,
+      });
+    expect(await decide({ studentFeedback: "x".repeat(501) })).toMatchObject({
+      error: "invalid_feedback",
+    });
+    expect(JSON.stringify(await replay())).not.toMatch(/studentFeedback|marks|Private note/);
+    const studentFeedback = "Check the cost.";
+    const first = { studentFeedback: "  Check the cost.  " };
+    expect(await decide(first)).toMatchObject({ review: { revision: 1, studentFeedback } });
+    expect(await decide({ studentFeedback })).toMatchObject({ review: { revision: 1 } });
+    expect(await decide({ studentFeedback: "Different." })).toEqual({ error: "conflict" });
+    const review = {
+      status: "final",
+      decision: "approve",
+      maxScore: 5,
+      score: 4,
+      studentFeedback,
+      marks: [{ description: "Criterion 1", points: 4, maxPoints: 5, missingEvidence: false }],
+    };
+    expect(await submit()).toMatchObject({ replayed: true, review });
+    expect(await replay()).toMatchObject({ review, attemptHistory: [{ review }] });
+    expect(JSON.stringify(await replay())).not.toMatch(
+      /Private note|The sum works|Link costs|finalCriteria|rubric|preliminary|"cells"|"id":"cost"/,
+    );
+    const correction = { expectedRevision: 1, studentFeedback: "Check the month." };
+    tables.activity_submissions[0].gradedAt = 123;
+    const previousGrade = JSON.stringify(tables.activity_submissions[0]);
+    expect(await decide(correction)).toMatchObject({ review: { revision: 2 } });
+    expect(await decide(correction)).toMatchObject({ review: { revision: 2 } });
+    expect(JSON.stringify(tables.activity_submissions[0])).toBe(previousGrade);
+    expect(await decide({ ...correction, studentFeedback: "" })).toEqual({ error: "conflict" });
+    const total = { decision: "override", score: 3 };
+    expect(await decide({ ...total, expectedRevision: 2 })).toMatchObject({
+      review: { revision: 3, studentFeedback: correction.studentFeedback },
+    });
+    expect(tables.activity_submissions[0].gradedAt).not.toBe(123);
+    expect(JSON.stringify(await replay())).not.toContain("marks");
+    const clear = { ...total, expectedRevision: 3, studentFeedback: " " };
+    expect(await decide(clear)).toMatchObject({ review: { revision: 4 } });
+    expect(await decide(clear)).toMatchObject({ review: { revision: 4 } });
+    expect(JSON.stringify(await replay())).not.toMatch(/studentFeedback|Private note/);
+  });
+
   it("scores the submitted rubric once and corrects one criterion without changing the next attempt", async () => {
     const { submit, preliminary, tables, source, ctx, replay } = await workbookFixture();
     await submit();
@@ -350,6 +404,22 @@ describe("spreadsheet attempt transaction", async () => {
     expect(JSON.stringify(await replay())).not.toMatch(
       /missingCells|finalCriteria|rubric|preliminary/,
     );
+    const workbook = tables.spreadsheet_submission_attempts[0].workbook as {
+      finalCriteria: typeof manual;
+    };
+    workbook.finalCriteria.reverse();
+    expect(await replay()).toMatchObject({
+      review: {
+        marks: [
+          { points: 4.5, maxPoints: 5, missingEvidence: false },
+          { points: 1, maxPoints: 2, missingEvidence: true },
+        ],
+      },
+    });
+    workbook.finalCriteria[0].id = "wrong";
+    expect(JSON.stringify(await replay())).not.toContain("marks");
+    workbook.finalCriteria.pop();
+    expect(JSON.stringify(await replay())).not.toContain("marks");
   });
 
   it.each(["student", "teacher"])(

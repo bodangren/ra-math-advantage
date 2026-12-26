@@ -31,6 +31,7 @@ export function WorkbookGradeReview({
   const [totalOnly, setTotalOnly] = useState(false);
   const [showWorkbook, setShowWorkbook] = useState(false);
   const [scoreInput, setScoreInput] = useState("");
+  const [feedback, setFeedback] = useState("");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [saved, setSaved] = useState<WorkbookReview>();
@@ -72,7 +73,7 @@ export function WorkbookGradeReview({
   const validCriteria = entries.length > 0 && entries.every((item) => item.valid);
   const approve =
     review.preliminary &&
-    !correcting &&
+    (!correcting || decision?.decision === "approve") &&
     validCriteria &&
     entries.every(
       ({ proposed, points, missingEvidence }) =>
@@ -175,6 +176,7 @@ export function WorkbookGradeReview({
     setCorrectingRevision(undefined);
     setEdits({});
     setScoreInput("");
+    setFeedback("");
     setError("");
   }
 
@@ -190,6 +192,7 @@ export function WorkbookGradeReview({
           attemptId,
           decision: action === "approve" ? "approve" : "override",
           expectedRevision: correctingRevision,
+          studentFeedback: feedback.trim() || (decision?.studentFeedback ? "" : undefined),
           score: action === "override" ? score : undefined,
           criteria:
             action === "criteria"
@@ -233,7 +236,11 @@ export function WorkbookGradeReview({
             id={`correct-${attemptId}`}
             ref={correctButton}
             variant="outline"
-            onClick={() => setCorrectingRevision(decision.revision ?? 0)}
+            onClick={() => {
+              setFeedback(decision.studentFeedback ?? "");
+              if (!decision.finalCriteria) setScoreInput(String(decision.score ?? ""));
+              setCorrectingRevision(decision.revision ?? 0);
+            }}
           >
             Correct grade
           </Button>
@@ -350,6 +357,14 @@ export function WorkbookGradeReview({
                 ? "Teacher approved the preliminary grade."
                 : "Teacher entered the final grade."}
             </p>
+            {decision.studentFeedback && !editing && (
+              <>
+                <p className="mt-2 text-sm font-medium">Grade feedback for the student</p>
+                <p className="whitespace-pre-wrap text-sm [overflow-wrap:anywhere]">
+                  {decision.studentFeedback}
+                </p>
+              </>
+            )}
           </div>
         )}
         {editing && (
@@ -393,9 +408,27 @@ export function WorkbookGradeReview({
                 />
               </div>
             )}
+            <div className="space-y-1 text-sm">
+              <label className="block font-medium" htmlFor={`${inputId}-feedback`}>
+                Grade feedback for the student
+              </label>
+              <p id={`${inputId}-feedback-help`} className="text-muted-foreground">
+                Optional. Use up to 500 characters. The student can read this with the final grade.
+              </p>
+              <textarea
+                id={`${inputId}-feedback`}
+                aria-describedby={`${inputId}-feedback-help`}
+                className="block w-full rounded-md border bg-background p-2"
+                rows={3}
+                maxLength={500}
+                disabled={saving}
+                value={feedback}
+                onChange={(event) => setFeedback(event.target.value)}
+              />
+            </div>
             <div className="flex flex-wrap items-center gap-2">
               <Button disabled={!canSave} onClick={() => void save()}>
-                {action === "approve" ? "Approve" : "Save grade"}
+                {action === "approve" && !correcting ? "Approve" : "Save grade"}
               </Button>
               {!totalOnly && (
                 <span className="text-sm" aria-live="polite">

@@ -108,7 +108,7 @@ export const submitSpreadsheet = internalMutation({
         replayed: true,
         attemptId: replay._id,
         attemptNumber: replay.attemptNumber,
-        review: replay.workbook && workbookSummary(replay.workbook, score),
+        review: replay.workbook && workbookSummary(replay.workbook, score, replay.spreadsheetData),
       };
     }
     if (args.rubric && args.attemptNumber !== existingAttempts.length)
@@ -766,6 +766,7 @@ export const finalizeWorkbook = internalMutation({
     decision: workbookDecision,
     score: v.optional(v.number()),
     criteria: v.optional(workbookFinalCriteria),
+    studentFeedback: v.optional(v.string()),
     expectedRevision: v.optional(v.number()),
   },
   handler: async (ctx, args) => {
@@ -774,6 +775,9 @@ export const finalizeWorkbook = internalMutation({
     const { attempt, workbook, submission } = record;
     const review = teacherWorkbookReview(workbook, submission.score, attempt.spreadsheetData);
     const { maxScore, revision } = review;
+    const studentFeedback = (args.studentFeedback ?? workbook.studentFeedback)?.trim() || undefined;
+    if (studentFeedback && studentFeedback.length > 500)
+      return { error: "invalid_feedback" as const };
     const approval = args.decision === "approve";
     if (approval && (args.score !== undefined || args.criteria))
       return { error: "invalid_score" as const };
@@ -787,23 +791,24 @@ export const finalizeWorkbook = internalMutation({
       return { error: "invalid_score" as const };
 
     // A correction must name the displayed grade revision. A retry can only confirm the same write.
+    const sameGrade =
+      workbook.decision === args.decision &&
+      submission.score === score &&
+      submission.gradedBy === args.teacherId &&
+      workbook.finalCriteria?.length === finalCriteria?.length &&
+      (!finalCriteria ||
+        finalCriteria.every((item, i) => {
+          const stored = workbook.finalCriteria?.[i];
+          return (
+            stored?.id === item.id &&
+            stored.points === item.points &&
+            stored.missingEvidence === item.missingEvidence
+          );
+        }));
     if (workbook.decision) {
-      const sameGrade =
-        workbook.decision === args.decision &&
-        submission.score === score &&
-        submission.gradedBy === args.teacherId &&
-        workbook.finalCriteria?.length === finalCriteria?.length &&
-        (!finalCriteria ||
-          finalCriteria.every((item, i) => {
-            const stored = workbook.finalCriteria?.[i];
-            return (
-              stored?.id === item.id &&
-              stored.points === item.points &&
-              stored.missingEvidence === item.missingEvidence
-            );
-          }));
       if (
         sameGrade &&
+        workbook.studentFeedback === studentFeedback &&
         (args.expectedRevision === revision || (args.expectedRevision ?? 0) === revision - 1)
       )
         return { success: true, review };
@@ -812,22 +817,26 @@ export const finalizeWorkbook = internalMutation({
       return { error: "conflict" as const };
     }
 
-    const now = Date.now();
     const reviewed = {
       ...workbook,
       decision: args.decision,
       revision: revision + 1,
       finalCriteria,
+      studentFeedback,
     };
     await ctx.db.patch(attempt._id, { workbook: reviewed });
-    await ctx.db.patch(submission._id, {
-      score,
-      maxScore,
-      gradedAt: now,
-      gradedBy: args.teacherId,
-      updatedAt: now,
-      submissionData: { ...submission.submissionData, status: "graded" },
-    });
+    // Skill progress counts practice after gradedAt. A comment cannot reset that date.
+    if (!sameGrade) {
+      const now = Date.now();
+      await ctx.db.patch(submission._id, {
+        score,
+        maxScore,
+        gradedAt: now,
+        gradedBy: args.teacherId,
+        updatedAt: now,
+        submissionData: { ...submission.submissionData, status: "graded" },
+      });
+    }
     return {
       success: true,
       review: teacherWorkbookReview(reviewed, score, attempt.spreadsheetData),
