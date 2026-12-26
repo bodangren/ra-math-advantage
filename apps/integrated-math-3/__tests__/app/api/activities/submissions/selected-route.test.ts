@@ -211,3 +211,77 @@ describe("selected quadratic submission route", () => {
     expect(JSON.stringify(body).includes("secret")).toBe(false);
   });
 });
+
+describe("Lesson 1.6 read-only review", () => {
+  const answers = {
+    "discriminant-purpose": "The sum of the roots",
+    "zero-discriminant-real-solution-count": "1",
+  };
+  const ids = { activityId: "activities:quiz", submissionId: "activity_submissions:saved" };
+  const receipt = { submissionId: ids.submissionId, score: 1, maxScore: 2, answers };
+  async function review(body: unknown) {
+    const { POST: check } =
+      await import("@/app/api/activities/submissions/lesson-1-6-review/route");
+    return check(
+      new Request("http://local/api/activities/submissions/lesson-1-6-review", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      }),
+    );
+  }
+  it("checks the saved answers and repeated practice without mutating the receipt", async () => {
+    mocks.query.mockResolvedValue(receipt);
+    const response = await review(ids);
+    expect(response.headers.get("Cache-Control")).toBe("private, no-store");
+    expect(await response.json()).toEqual({
+      "discriminant-purpose": { correct: false, explanation: expect.stringMatching(/sign/i) },
+      "zero-discriminant-real-solution-count": {
+        correct: true,
+        explanation: expect.stringMatching(/root/i),
+      },
+    });
+    expect(mocks.query).toHaveBeenCalledWith("quiz-reader", {
+      userId: "profiles:student",
+      activityId: ids.activityId,
+    });
+    const result = await review({
+      ...ids,
+      answers: { ...answers, "discriminant-purpose": "The number and type of solutions" },
+    });
+    expect(await result.json()).toMatchObject({
+      "discriminant-purpose": { correct: true },
+      "zero-discriminant-real-solution-count": { correct: true },
+    });
+    expect(receipt.answers["discriminant-purpose"]).toBe("The sum of the roots");
+    expect(mocks.mutate).not.toHaveBeenCalled();
+  });
+  it("requires the student's newest valid saved submission for the same quiz", async () => {
+    mocks.auth.mockResolvedValueOnce(new Response(null, { status: 401 }));
+    expect((await review(ids)).status).toBe(401);
+    expect(mocks.query).not.toHaveBeenCalled();
+    for (const saved of [null, { ...receipt, submissionId: "other" }]) {
+      mocks.query.mockResolvedValueOnce(saved);
+      const response = await review({ ...ids, answers });
+      expect(response.status).toBe(404);
+      expect(await response.text()).not.toMatch(/correct|explanation|discriminant/i);
+    }
+    mocks.query.mockRejectedValueOnce(new Error("read failed"));
+    expect((await review(ids)).status).toBe(503);
+    expect(mocks.mutate).not.toHaveBeenCalled();
+  });
+  it("rejects incomplete, invented or pregraded answers", async () => {
+    mocks.query.mockResolvedValue(receipt);
+    for (const body of [
+      { ...ids, score: 2 },
+      { ...ids, userId: "other" },
+      { ...ids, answers: {} },
+      { ...ids, answers: { ...answers, extra: "extra" } },
+      { ...ids, answers: { ...answers, "discriminant-purpose": "unknown" } },
+      { ...ids, answers: { ...answers, "zero-discriminant-real-solution-count": 1 } },
+    ]) {
+      expect((await review(body)).status).toBe(400);
+    }
+    expect(mocks.mutate).not.toHaveBeenCalled();
+  });
+});

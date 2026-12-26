@@ -11,7 +11,10 @@ import { CalloutBox } from "@/components/textbook/CalloutBox";
 import dynamic from "next/dynamic";
 import { VideoPlayer } from "./VideoPlayer";
 import { SamplingExplore } from "./SamplingExplore";
-import { Lesson16Quiz } from "@/components/activities/quiz/Lesson16Quiz";
+import {
+  Lesson16Quiz,
+  type useLesson16Submission,
+} from "@/components/activities/quiz/Lesson16Quiz";
 import { ActivityRenderer } from "./ActivityRenderer";
 import { ContentBlockErrorBoundary } from "./ContentBlockErrorBoundary";
 
@@ -140,6 +143,7 @@ export interface PhaseRendererProps {
   ) => LessonActivitySubmitResult | Promise<LessonActivitySubmitResult>;
   onActivityComplete?: (activityId: string) => void;
   onActivityRestore?: (activityId: string) => void;
+  quizSubmission?: ReturnType<typeof useLesson16Submission>;
   quadraticFormulaAttempt?: QuadraticFormulaAttemptView;
 }
 
@@ -160,6 +164,7 @@ export function PhaseRenderer({
   onActivitySubmit,
   onActivityComplete,
   onActivityRestore,
+  quizSubmission,
   quadraticFormulaAttempt,
 }: PhaseRendererProps) {
   if (sections.length === 0) {
@@ -186,6 +191,7 @@ export function PhaseRenderer({
               onActivitySubmit={onActivitySubmit}
               onActivityComplete={onActivityComplete}
               onActivityRestore={onActivityRestore}
+              quizSubmission={quizSubmission}
               quadraticFormulaAttempt={quadraticFormulaAttempt}
             />
           </ContentBlockErrorBoundary>
@@ -212,6 +218,7 @@ function SectionBlock({
   onActivitySubmit,
   onActivityComplete,
   onActivityRestore,
+  quizSubmission,
   quadraticFormulaAttempt,
 }: {
   section: PhaseSection;
@@ -225,6 +232,7 @@ function SectionBlock({
   ) => LessonActivitySubmitResult | Promise<LessonActivitySubmitResult>;
   onActivityComplete?: (activityId: string) => void;
   onActivityRestore?: (activityId: string) => void;
+  quizSubmission?: ReturnType<typeof useLesson16Submission>;
   quadraticFormulaAttempt?: QuadraticFormulaAttemptView;
 }) {
   switch (section.sectionType) {
@@ -264,6 +272,7 @@ function SectionBlock({
                 : undefined
             }
             onSaved={onActivityRestore}
+            submission={quizSubmission}
           />
         );
       }

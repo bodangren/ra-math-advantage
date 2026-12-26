@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useMemo } from "react";
 import { z } from "zod";
 import { shuffleQuizOptions } from "@/lib/activities/quiz-order";
 import {
@@ -21,23 +21,68 @@ const questionsSchema = z.tuple([
   question.extend({ id: z.literal("zero-discriminant-real-solution-count") }),
 ]);
 const gradeSchema = z.object({
-  submissionId: z.string().min(1),
+  submissionId: z.string().trim().min(1),
   score: z.number().int().min(0).max(2),
   maxScore: z.literal(2),
 });
-const receiptSchema = gradeSchema.extend({
-  answers: z.object({
-    "discriminant-purpose": z.string(),
-    "zero-discriminant-real-solution-count": z.string(),
-  }),
+const receiptSchema = gradeSchema
+  .extend({
+    answers: z.strictObject({
+      "discriminant-purpose": z.string(),
+      "zero-discriminant-real-solution-count": z.string(),
+    }),
+  })
+  .strict();
+
+const mark = z.strictObject({ correct: z.boolean(), explanation: z.string().trim().min(1) });
+const feedbackSchema = z.strictObject({
+  "discriminant-purpose": mark,
+  "zero-discriminant-real-solution-count": mark,
 });
 
+type QuizInput = SubmitActivityInput & { answers: Record<string, string> };
+
+// The lesson owns the request so a reopened phase can wait for the same response.
+export function useLesson16Submission() {
+  const pending = useRef<
+    | { input: QuizInput; request?: ReturnType<typeof createServerOwnedActivitySubmission> }
+    | undefined
+  >(undefined);
+  return useMemo(
+    () => ({
+      answers(activityId: string) {
+        return pending.current?.input.activityId === activityId
+          ? pending.current.input.answers
+          : undefined;
+      },
+      clear(activityId: string) {
+        if (pending.current?.input.activityId === activityId) pending.current = undefined;
+      },
+      async save(input: QuizInput) {
+        if (pending.current?.input.activityId !== input.activityId) pending.current = { input };
+        const entry = pending.current;
+        entry.request ??= createServerOwnedActivitySubmission(entry.input);
+        const result = await entry.request;
+        const saved = result.success && gradeSchema.safeParse(result);
+        if (!saved || !saved.success) {
+          entry.request = undefined;
+          return null;
+        }
+        return saved.data;
+      },
+    }),
+    [],
+  );
+}
+
 export function Lesson16Quiz({
+  submission,
   activityId,
   questions,
   quizSeed,
   onSaved,
 }: {
+  submission?: ReturnType<typeof useLesson16Submission>;
   activityId: string;
   questions: unknown;
   quizSeed?: number;
@@ -50,40 +95,93 @@ export function Lesson16Quiz({
     "loading",
   );
   const [readAttempt, setReadAttempt] = useState(0);
-  const pending = useRef<SubmitActivityInput | undefined>(undefined);
+  const [review, setReview] = useState<
+    "editing" | "checking" | "failed" | z.infer<typeof feedbackSchema>
+  >("checking");
+  const feedback = typeof review === "object" ? review : undefined;
+  const [practice, setPractice] = useState(false);
+  const activeRequest = useRef<AbortController | null>(null);
+  const local = useLesson16Submission();
+  const pending = submission ?? local;
   useEffect(() => {
     if (!onSaved) return;
-    let active = true;
+    const request = new AbortController();
+    activeRequest.current = request;
     async function restore() {
       try {
         const response = await fetch(
           `/api/activities/submissions?activityId=${encodeURIComponent(activityId)}&receipt=lesson-1-6-quiz`,
+          { signal: request.signal },
         );
         if (!response.ok) throw new Error();
         const receipt = receiptSchema.nullable().parse(await response.json());
-        if (!active) return;
+        if (request.signal.aborted) return;
         if (receipt) {
+          const quiz = questionsSchema.parse(questions);
+          if (!quiz.every(({ id, options }) => options.includes(receipt.answers[id])))
+            throw new Error();
+          pending.clear(activityId);
           setGrade(receipt);
           setAnswers(receipt.answers);
           onSaved?.(activityId);
+        } else {
+          const frozen = pending.answers(activityId);
+          if (frozen) {
+            setAnswers(frozen);
+            setState("save-error");
+            return;
+          }
         }
         setState("ready");
       } catch {
-        if (active) setState("read-error");
+        if (!request.signal.aborted) setState("read-error");
       }
     }
     void restore();
+    return () => request.abort();
+  }, [activityId, onSaved, pending, questions, readAttempt]);
+
+  // A failed review can only repeat this read. It never replays the graded submission.
+  useEffect(() => {
+    if (!grade || review !== "checking") return;
+    let active = true;
+    async function readFeedback(saved: z.infer<typeof gradeSchema>) {
+      try {
+        const response = await fetch("/api/activities/submissions/lesson-1-6-review", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            activityId,
+            submissionId: saved.submissionId,
+            answers: practice ? answers : undefined,
+          }),
+        });
+        if (!response.ok) throw new Error();
+        const result = feedbackSchema.parse(await response.json());
+        if (
+          !practice &&
+          Object.values(result).filter((mark) => mark.correct).length !== saved.score
+        )
+          throw new Error();
+        if (active) setReview(result);
+      } catch {
+        if (active) setReview("failed");
+      }
+    }
+    void readFeedback(grade);
     return () => {
       active = false;
     };
-  }, [activityId, onSaved, readAttempt]);
+  }, [activityId, grade, practice, answers, review]);
 
   if (!parsed.success) return <p role="alert">The quiz is unavailable.</p>;
   const publicQuestions =
     quizSeed === undefined ? parsed.data : shuffleQuizOptions(parsed.data, quizSeed);
   async function submit() {
     if (!onSaved || grade || state === "saving") return;
-    pending.current ??= {
+    setState("saving");
+    const active = activeRequest.current;
+    const saved = await pending.save({
       activityId,
       mode: "independent_practice",
       status: "submitted",
@@ -92,23 +190,31 @@ export function Lesson16Quiz({
       submittedAt: new Date().toISOString(),
       answers,
       parts: publicQuestions.map(({ id }) => ({ partId: id, rawAnswer: answers[id] })),
-    };
-    setState("saving");
-    const result = await createServerOwnedActivitySubmission(pending.current);
-    const saved = result.success && gradeSchema.safeParse(result);
-    if (!saved || !saved.success) {
+    });
+    if (active?.signal.aborted) return;
+    if (!saved) {
       setState("save-error");
       return;
     }
-    setGrade(saved.data);
+    pending.clear(activityId);
+    setGrade(saved);
     setState("ready");
     onSaved(activityId);
   }
 
   return (
     <div data-testid="comprehension-quiz" className="space-y-4">
+      {grade && (
+        <p role="status">
+          Score {grade.score} of {grade.maxScore}
+        </p>
+      )}
+      {practice && <p>Practice only. Your saved score will not change.</p>}
       {publicQuestions.map(({ id, prompt, options }) => (
-        <fieldset key={id} disabled={!onSaved || state !== "ready" || Boolean(grade)}>
+        <fieldset
+          key={id}
+          disabled={!onSaved || state !== "ready" || (!!grade && review !== "editing")}
+        >
           <legend>{prompt}</legend>
           {options.map((option) => (
             <label className="block py-1" key={option}>
@@ -122,12 +228,49 @@ export function Lesson16Quiz({
               {option}
             </label>
           ))}
+          {feedback && (
+            <div className="mt-2">
+              <p className="font-semibold">{feedback[id].correct ? "Correct" : "Not correct"}</p>
+              <p>{feedback[id].explanation}</p>
+            </div>
+          )}
         </fieldset>
       ))}
       {grade ? (
-        <p role="status">
-          Score {grade.score} of {grade.maxScore}
-        </p>
+        <div aria-live="polite">
+          {review === "checking" && <p>Checking answers…</p>}
+          {review === "failed" && (
+            <>
+              <p role="alert">We could not load your feedback. Your score is saved.</p>
+              <button className="underline" type="button" onClick={() => setReview("checking")}>
+                Load feedback again
+              </button>
+            </>
+          )}
+          {feedback && (
+            <button
+              type="button"
+              className="rounded-md bg-primary px-4 py-2 text-primary-foreground"
+              onClick={() => {
+                setAnswers({});
+                setReview("editing");
+                setPractice(true);
+              }}
+            >
+              Try again
+            </button>
+          )}
+          {review === "editing" && (
+            <button
+              type="button"
+              className="rounded-md bg-primary px-4 py-2 text-primary-foreground disabled:opacity-50"
+              disabled={publicQuestions.some(({ id }) => !answers[id])}
+              onClick={() => setReview("checking")}
+            >
+              Check answers
+            </button>
+          )}
+        </div>
       ) : (
         onSaved &&
         (state === "read-error" ? (
@@ -159,7 +302,7 @@ export function Lesson16Quiz({
         <p role="alert">
           {state === "read-error"
             ? "We could not load your saved quiz."
-            : "We could not save your quiz."}
+            : "We could not confirm the save. Try again with the same answers."}
         </p>
       )}
     </div>

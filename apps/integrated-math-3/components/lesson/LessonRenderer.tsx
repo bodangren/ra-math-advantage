@@ -14,6 +14,7 @@ import {
 import { PhaseCompleteButton } from "./PhaseCompleteButton";
 import { LessonSkeleton } from "./LessonSkeleton";
 import { LessonCompleteScreen, type NextLesson } from "./LessonCompleteScreen";
+import { useLesson16Submission } from "@/components/activities/quiz/Lesson16Quiz";
 import { LessonChatbot } from "@/components/student/LessonChatbot";
 import {
   createServerOwnedActivitySubmission,
@@ -128,6 +129,8 @@ export function LessonRenderer({
 
   const [completedActivities, setCompletedActivities] = useState<Set<string>>(new Set());
   const [showLessonComplete, setShowLessonComplete] = useState(false);
+  // A phase switch remounts the quiz. The original request still belongs to this lesson.
+  const quizSubmission = useLesson16Submission();
   const submissionKeys = useRef(new Map<string, string>());
   const autoSubmissionPayloads = useRef(new Map<string, PracticeSubmissionEnvelope>());
   const autoSubmissionInFlight = useRef(new Set<string>());
@@ -752,6 +755,7 @@ export function LessonRenderer({
               mode={mode}
               onActivitySubmit={handleActivitySubmit}
               quadraticFormulaAttempt={visibleQuadraticFormulaAttempt}
+              quizSubmission={quizSubmission}
               onActivityRestore={
                 mode !== "teaching" && !showTeacherPreviewBadge ? markActivityComplete : undefined
               }

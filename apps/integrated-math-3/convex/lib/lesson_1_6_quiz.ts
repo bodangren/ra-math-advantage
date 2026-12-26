@@ -80,16 +80,41 @@ export function isLesson16QuizRequest(value: PracticeSubmissionEnvelope): boolea
   });
 }
 
+function markQuiz(answers: Record<string, unknown>) {
+  return privateQuestions.map(({ id, correctAnswer }) => {
+    const rawAnswer = answers[id] as string;
+    const isCorrect = rawAnswer === correctAnswer;
+    return { partId: id, rawAnswer, isCorrect, score: isCorrect ? 1 : 0, maxScore: 1 };
+  });
+}
+
+export function reviewLesson16Quiz(answers: Record<string, string>) {
+  if (
+    Object.keys(answers).length !== privateQuestions.length ||
+    !privateQuestions.every(({ id, options }) => options.some((option) => option === answers[id]))
+  )
+    return null;
+  const [purpose, zero] = markQuiz(answers);
+  return {
+    [purpose.partId]: {
+      correct: purpose.isCorrect,
+      explanation:
+        "Check the sign of the discriminant. A positive value gives two distinct real roots. A negative value gives two nonreal roots.",
+    },
+    [zero.partId]: {
+      correct: zero.isCorrect,
+      explanation:
+        "When the discriminant is zero, the square root term is zero. Both signs give the same real root.",
+    },
+  };
+}
+
 export function gradeLesson16Quiz(value: PracticeSubmissionEnvelope): PracticeSubmissionEnvelope {
   if (!isLesson16QuizRequest(value)) throw new Error("Invalid Lesson 1.6 quiz response envelope");
   return {
     ...value,
     status: "graded",
-    parts: privateQuestions.map((question) => {
-      const rawAnswer = value.answers[question.id];
-      const isCorrect = rawAnswer === question.correctAnswer;
-      return { partId: question.id, rawAnswer, isCorrect, score: isCorrect ? 1 : 0, maxScore: 1 };
-    }),
+    parts: markQuiz(value.answers),
   };
 }
 
