@@ -447,6 +447,7 @@ The domain is all real numbers. The range is $y>0$. The $y$-intercept is $(0,1)$
       instruction: "The curve decreases and approaches y=0 from above to the right.",
     },
     guided: {
+      acceptRoundedPlotFromTable: true,
       prompt: String.raw`Graph Worksheet #24, $f(x)=0.8^x$. Complete the table at $x=-2,-1,0,1,2$. Type ^ for powers. Enter the rule and plot each table pair. State the domain, range, $y$-intercept, asymptote, and both end behaviors.`,
       fields: [
         field("rule", "Function rule", ["0.8^x", "(0.8)^x"], "To evaluate a negative power, take the reciprocal of the corresponding positive power."),
@@ -472,6 +473,7 @@ The domain is all real numbers. The range is $y>0$. The $y$-intercept is $(0,1)$
       },
     },
     independent: {
+      acceptRoundedPlotFromTable: true,
       prompt: String.raw`Graph Worksheet #26, $f(x)=(2/3)^x$. Complete the table at $x=-2,-1,0,1,2$. Plot each pair. State the domain, range, $y$-intercept, asymptote, and both end behaviors.`,
       fields: [
         field("rule", "Function rule", ["(2/3)^x", "(2/3)^x"]),
@@ -544,6 +546,7 @@ Plot the table points. The domain is all real numbers and the range is $y<3$.`,
       },
     },
     independent: {
+      acceptRoundedPlotFromTable: true,
       prompt: String.raw`Graph Worksheet #31, $f(x)=-(1/2)(3/8)^{x+2}+9$. Type ^ for powers. Enter the rule and complete the table at $x=-2,-1,0$, plot the points, and describe each transformation and the asymptote.`,
       fields: [
         field("rule", "Function rule", ["-0.5*(3/8)^(x+2)+9", "-(1/2)*(3/8)^(x+2)+9", "-1/2(3/8)^(x+2)+9"]),

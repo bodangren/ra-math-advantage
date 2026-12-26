@@ -24,6 +24,24 @@ function grade(
 }
 
 describe("Lesson 1.4 server grading", () => {
+  it.each([
+    ["25*y^2-30*y+9=0", true],
+    ["9 + 25·y² − 30y = 0", true],
+    ["25x^2-30x+9=0", false],
+    ["25y^2-30x+9=0", false],
+    ["25y^2-30y+14=5", false],
+    ["25y^2-30y+9", false],
+    ["0=25y^2-30y+9", false],
+    ["2 5y^2-30y+9=0", false],
+    ["25y^2-30y+8=0", false],
+  ] as const)("checks the variable and the right side in Example 6: %s", (rawAnswer, isCorrect) => {
+    const { submissionData } = grade(6, "independent", { "zero-form": rawAnswer });
+    expect(submissionData.parts.find((part) => part.partId === "zero-form")).toMatchObject({
+      rawAnswer,
+      isCorrect,
+    });
+  });
+
   it("grades the independently solved acceleration models and rejects the factored form of a different model", () => {
     const guided = {
       "speed-conversion": "22",

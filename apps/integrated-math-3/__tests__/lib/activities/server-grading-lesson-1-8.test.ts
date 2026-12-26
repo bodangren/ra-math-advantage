@@ -29,8 +29,18 @@ describe("Lesson 1.8 server grading", () => {
           }),
         );
       const result = grade(responses);
-      expect(result.maxScore).toBe(practice.fields.length + (points ? 1 : 0));
+      const expected = practice.fields.length + (points ? 1 : 0);
+      expect(result.maxScore).toBe(expected);
       expect(result.score, `Example ${example.number}`).toBe(result.maxScore);
+      if (example.number === 1) {
+        const expression = mode === "guided" ? "y² - 2 + y" : "y² + 2 - 3*y";
+        for (const equation of [`${expression}=0`, `0=${expression}`]) {
+          expect(grade({ ...responses, "zero-form": equation }).score).toBe(result.maxScore);
+        }
+        expect(
+          grade({ ...responses, "zero-form": expression.replaceAll("y", "x") + "=0" }).score,
+        ).toBe(expected - 1);
+      }
       const wrongPart = points ? "plot" : practice.fields[0].id;
       const incorrect = grade({
         ...responses,

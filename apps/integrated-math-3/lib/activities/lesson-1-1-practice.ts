@@ -161,6 +161,7 @@ export type Lesson11Practice = {
   };
   verification?: string;
   table?: PracticeTable;
+  acceptRoundedPlotFromTable?: true;
   zeroTool?: boolean;
   regression?: { points: Point[]; forecastX: number };
   familyRegression?: FamilyRegression & { expectedFamily: ModelFamily };
@@ -640,7 +641,11 @@ function sortedVariableList(raw: unknown): string | undefined {
     .join(",");
 }
 
-function samePoints(raw: unknown, expected: Point[]): boolean {
+function samePoints(
+  raw: unknown,
+  expected: Point[],
+  tableValues?: ReadonlyMap<number, number>,
+): boolean {
   return (
     Array.isArray(raw) &&
     raw.length === expected.length &&
@@ -653,8 +658,8 @@ function samePoints(raw: unknown, expected: Point[]): boolean {
           "y" in value &&
           typeof value.x === "number" &&
           typeof value.y === "number" &&
-          Math.abs(value.x - point.x) <= 1e-8 &&
-          Math.abs(value.y - point.y) <= 1e-8,
+          ((Math.abs(value.x - point.x) <= 1e-8 && Math.abs(value.y - point.y) <= 1e-8) ||
+            (value.x === point.x && value.y === tableValues?.get(point.x))),
       ),
     )
   );
@@ -789,6 +794,41 @@ export function gradeLesson11Practice(
   const parts = scoredFields.map(({ id, answer: original, answerFormat }) => {
     const answer = alternate && Object.hasOwn(alternate, id) ? alternate[id] : original;
     const raw = answers[id];
+    if (!answerFormat && id === "zero-form" && typeof answer === "string" && answer.includes("y")) {
+      if (typeof raw !== "string" || raw.length > 240) return grade(id, false);
+      // Lesson 1.4 requires zero on the right. Lesson 1.8 shows zero on the left after substitution.
+      const equation = raw
+        .trim()
+        .toLowerCase()
+        .replace(/[.;]+$/, "");
+      const afterSubstitution = scoredFields.some((field) => field.id === "linear-x");
+      return grade(
+        id,
+        matchesExpandedPolynomial(equation, answer) ||
+          (afterSubstitution && matchesExpandedPolynomial(equation, "0=" + answer.split("=")[0])),
+      );
+    }
+    if (
+      !answerFormat &&
+      typeof raw === "string" &&
+      (id === "restriction" || id === "excluded" || id.startsWith("excluded-"))
+    ) {
+      // Lesson 2.4 names the variable in the field ID or in the private quotient polynomial.
+      const quotient = scoredFields.find((field) => field.id === "quotient")?.answer;
+      const variable =
+        /^excluded-([a-z])$/.exec(id)?.[1] ??
+        (typeof quotient === "object" && "polynomial" in quotient
+          ? quotient.polynomial.match(/[a-z]/)?.[0]
+          : undefined);
+      if (variable) {
+        if (raw.length > 240) return grade(id, false);
+        const value = raw
+          .trim()
+          .toLowerCase()
+          .replace(/^([a-z])\s*(?:≠|!=|=)\s*/, (prefix, axis) => (axis === variable ? "" : prefix));
+        return grade(id, !/[a-z=$]/.test(value) && matches(value, answer));
+      }
+    }
     if (answerFormat === "closedRay" && Array.isArray(answer)) {
       return grade(id, matchesClosedRay(raw, answer));
     }
@@ -1047,6 +1087,15 @@ export function gradeLesson11Practice(
       ),
     );
   } else if (expectedPoints) {
+    // Allow only the student's accepted output for the same input. Keep exact points valid.
+    const tableValues = new Map<number, number>();
+    if (practice.acceptRoundedPlotFromTable && practice.table) {
+      for (const { input, fieldId } of practice.table.rows) {
+        const part = parts.find(({ partId }) => partId === fieldId);
+        if (part?.isCorrect)
+          tableValues.set(lesson11NumericInput(input), lesson11NumericInput(part.rawAnswer));
+      }
+    }
     const polygonSizes = practice.graph?.polygonSizes;
     const polygonValid =
       !polygonSizes ||
@@ -1059,7 +1108,7 @@ export function gradeLesson11Practice(
         polygonValid &&
           (polygonSizes
             ? samePointsInOrder(answers.plot, expectedPoints)
-            : samePoints(answers.plot, expectedPoints)),
+            : samePoints(answers.plot, expectedPoints, tableValues)),
       ),
     );
   }

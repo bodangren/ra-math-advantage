@@ -39,6 +39,52 @@ function grade(number: number, mode: Mode, answers: Record<string, unknown>) {
 }
 
 describe("Lesson 2.4 server grading", () => {
+  it.each([
+    [1, "guided", "excluded-x", "x", "0"],
+    [1, "guided", "excluded-y", "y", "0"],
+    [1, "independent", "excluded-a", "a", "0"],
+    [2, "guided", "restriction", "x", "8"],
+    [2, "independent", "restriction", "n", "-5"],
+    [3, "guided", "restriction", "x", "2"],
+    [3, "independent", "restriction", "t", "-6"],
+    [4, "guided", "excluded", "v", "4"],
+    [4, "independent", "excluded", "y", "-2"],
+    [5, "guided", "excluded", "x", "3"],
+    [5, "independent", "excluded", "p", "1/3"],
+  ] as const)(
+    "checks the excluded value in Example %i %s %s",
+    (number, mode, id, variable, value) => {
+      const other = variable === "x" ? "y" : "x";
+      const check = (rawAnswer: string, isCorrect: boolean) => {
+        const { submissionData } = grade(number, mode, { [id]: rawAnswer });
+        expect(
+          submissionData.parts.find((part) => part.partId === id),
+          rawAnswer,
+        ).toMatchObject({
+          rawAnswer,
+          isCorrect,
+        });
+      };
+      for (const text of [
+        value,
+        `${variable} ≠ ${value}`,
+        `${variable}!=${value}`,
+        `${variable}=${value}`,
+      ])
+        check(text, true);
+      for (const text of [
+        `${other} ≠ ${value}`,
+        `${other}=${value}`,
+        `${variable}==${value}`,
+        `${variable}<${value}`,
+        `${variable}≥${value}`,
+        `${variable}!=x=${value}`,
+        `${variable}≠999`,
+      ])
+        check(text, false);
+    },
+  );
+
   it.each(["guided", "independent"] as const)("grades each required %s response", (mode) => {
     for (const example of lesson24Examples) {
       const answers = responses(example.number, mode);
