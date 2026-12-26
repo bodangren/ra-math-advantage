@@ -104,7 +104,9 @@ it("offers available lessons and opens only a selected class assignment", async 
     "href",
     "/teacher/dashboard?classId=class&assignment=task#answers",
   );
-  expect(screen.getByText("Review task next")).toBeVisible();
+  const answers = screen.getByText("Review task next");
+  expect(answers).toBeVisible();
+  expect(answers.parentElement?.lastElementChild).toBe(answers);
   view.rerender(await page("other"));
   expect(screen.queryByText(/Review other/)).toBeNull();
 });

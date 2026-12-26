@@ -1,4 +1,4 @@
-import { EvidenceRows } from "@math-platform/lesson-renderer/components";
+import { PracticeExport } from "./PracticeExport";
 import Link from "next/link";
 import type { FunctionReturnType } from "convex/server";
 import type { Id } from "@/convex/_generated/dataModel";
@@ -48,6 +48,38 @@ export async function ClassAnswers({
       assignment,
       cursor: page.nextCursor,
     });
+  const attempts = page.submissions.map(
+    ({ student, username, attemptNumber, submittedAt, parts }) => {
+      const timestamp = new Date(submittedAt).toISOString();
+      const specific = parts[0]?.specific;
+      const followUps = parts.slice(1);
+      const dates =
+        followUps.length && followUps.every((part) => part.answeredAt)
+          ? ["step", "retry"].map(
+              (stage) =>
+                followUps
+                  .filter((part) => part.stage === stage)
+                  .map((part) => part.answeredAt)
+                  .join(",") || "-",
+            )
+          : [];
+      const name = student === username ? `@${username}` : `${student} (@${username})`;
+      return {
+        label: `${name} · Attempt ${attemptNumber} · ${timestamp.slice(0, 19).replace("T", " ")} UTC`,
+        dated: dates.length > 0,
+        value: [
+          "IM1",
+          timestamp,
+          page.slug,
+          attemptNumber,
+          parts[0].correct ? "correct" : specific ? "specific" : "general",
+          stageResult(parts, "step"),
+          stageResult(parts, "retry"),
+          ...dates,
+        ].join("\t"),
+      };
+    },
+  );
   return (
     <section
       id="answers"
@@ -86,31 +118,12 @@ export async function ClassAnswers({
         <h3 className="pt-2 font-semibold">General check after an error</h3>
         <p>{review.teacher}</p>
         <p>{review.source}</p>
-        {"skillId" in review && typeof review.skillId === "string" && (
-          <details>
-            <summary className="cursor-pointer font-semibold">
-              Find this skill in the high school report
-            </summary>
-            <p>Open Skills. Search for this skill ID.</p>
-            <code className="break-all select-all">{review.skillId}</code>
-          </details>
-        )}
+        <p className="font-medium">{review.title}</p>
       </div>
       {!page.submissions.length && <p>No saved answers on this page.</p>}
       {page.submissions.map(({ student, username, attemptNumber, submittedAt, parts }, i) => {
         const timestamp = new Date(submittedAt).toISOString();
         const specific = parts[0]?.specific;
-        const followUps = parts.slice(1);
-        const dates =
-          followUps.length && followUps.every((part) => part.answeredAt)
-            ? ["step", "retry"].map(
-                (stage) =>
-                  followUps
-                    .filter((part) => part.stage === stage)
-                    .map((part) => part.answeredAt)
-                    .join(",") || "-",
-              )
-            : [];
         return (
           <article key={`${submittedAt}-${i}`} className="space-y-3 rounded-panel border p-5">
             <h3 className="font-display text-xl font-semibold">
@@ -149,60 +162,12 @@ export async function ClassAnswers({
                 {part.specific && (
                   <>
                     <p>{review.specific.teacher}</p>
-                    {"skillId" in review.specific && (
-                      <details>
-                        <summary className="cursor-pointer font-semibold">
-                          Check one step from {review.specific.source}
-                        </summary>
-                        <p>
-                          Open Skills in the high school report. Search for this skill ID. Check the
-                          student&apos;s method before assigning earlier work.
-                        </p>
-                        <code className="break-all select-all">{review.specific.skillId}</code>
-                      </details>
-                    )}
+                    <p className="font-medium">{review.specific.title}</p>
+                    {"source" in review.specific && <p>{review.specific.source}</p>}
                   </>
                 )}
               </div>
             ))}
-            <details className="space-y-2">
-              <summary className="cursor-pointer font-semibold">
-                Review this attempt in the high school report
-              </summary>
-              <p>
-                Copy this row. Open Student progress. Select Review IM1 practice. Paste rows for one
-                student in one class. Keep the rows private.
-              </p>
-              <p>
-                {dates.length
-                  ? "This row gives the date and time of each answer."
-                  : "The date and time in this row apply to the first answer only."}{" "}
-                This practice earns no grade.
-              </p>
-              <EvidenceRows
-                key={JSON.stringify([
-                  assignment,
-                  page.classId,
-                  cursor,
-                  student,
-                  username,
-                  attemptNumber,
-                ])}
-                label="IM1 practice row"
-                className="block w-full select-all rounded-panel border p-2 font-mono text-sm"
-                rows={3}
-                value={[
-                  "IM1",
-                  timestamp,
-                  page.slug,
-                  attemptNumber,
-                  parts[0].correct ? "correct" : specific ? "specific" : "general",
-                  stageResult(parts, "step"),
-                  stageResult(parts, "retry"),
-                  ...dates,
-                ].join("\t")}
-              />
-            </details>
           </article>
         );
       })}
@@ -210,6 +175,12 @@ export async function ClassAnswers({
         <Link className="btn-secondary" href={`/teacher/dashboard?${earlier}#answers`}>
           Earlier attempts
         </Link>
+      )}
+      {attempts.length > 0 && (
+        <PracticeExport
+          key={JSON.stringify([page.classId, assignment, cursor, attempts])}
+          attempts={attempts}
+        />
       )}
     </section>
   );

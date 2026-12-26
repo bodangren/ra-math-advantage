@@ -205,6 +205,7 @@ export default async function LessonPage({
                   <h4 className="font-semibold">
                     Check an answer of {practice.review.specific.wrong}
                   </h4>
+                  <p className="font-medium">{practice.review.specific.title}</p>
                   <p>{practice.review.specific.teacher}</p>
                   {"source" in practice.review.specific && (
                     <p>Check one step from {practice.review.specific.source}.</p>
@@ -212,20 +213,12 @@ export default async function LessonPage({
                   <p>{practice.review.specific.prompt}</p>
                   <p>{practice.review.specific.explanation}</p>
                   <h4 className="font-semibold">General practice after an error</h4>
+                  <p className="font-medium">{practice.review.title}</p>
                   <p>{practice.review.source}</p>
                   <p>
                     Check this step separately. One answer cannot establish mastery of a whole
                     skill.
                   </p>
-                  {"skillId" in practice.review && typeof practice.review.skillId === "string" && (
-                    <details>
-                      <summary className="cursor-pointer">
-                        Find this skill in the high school report
-                      </summary>
-                      <p>Open Skills. Search for this skill ID.</p>
-                      <code className="break-all select-all">{practice.review.skillId}</code>
-                    </details>
-                  )}
                   {[practice.review.step, practice.review.retry].map((task) => (
                     <div key={task.prompt}>
                       <p>{task.prompt}</p>

@@ -225,6 +225,8 @@ export default async function TeacherDashboard({
             </div>
           )}
         </section>
+        <TranslationPracticePreview />
+        <TranslationExposureForm candidates={candidates} />
         {assignment && (
           <ClassAnswers
             assignment={assignment}
@@ -232,8 +234,6 @@ export default async function TeacherDashboard({
             cursor={typeof params?.cursor === "string" ? params.cursor : undefined}
           />
         )}
-        <TranslationPracticePreview />
-        <TranslationExposureForm candidates={candidates} />
       </div>
     </div>
   );

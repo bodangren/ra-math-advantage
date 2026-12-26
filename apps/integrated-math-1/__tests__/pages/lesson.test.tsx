@@ -125,9 +125,12 @@ it("keeps the paper key on the server unless the session and current account bot
       expect(screen.getByRole("link", { name: "Practice" })).toHaveAttribute("href", "#practice");
       if (staff && role !== "student") {
         fireEvent.click(screen.getByText("Teacher key"));
+        expect(screen.queryByText(/Find this skill in the high school report/)).toBeNull();
         for (const text of [
           item.paper.solution,
           item.paper.criteria,
+          item.review.title,
+          item.review.specific.title,
           item.review.teacher,
           item.review.specific.teacher,
           item.review.specific.prompt,
@@ -140,6 +143,8 @@ it("keeps the paper key on the server unless the session and current account bot
         for (const text of [
           item.paper.solution,
           item.paper.criteria,
+          item.review.title,
+          item.review.specific.title,
           item.review.teacher,
           item.review.specific.teacher,
           item.review.specific.prompt,

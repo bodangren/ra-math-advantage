@@ -66,8 +66,8 @@ it("shows only the requested assignment and keeps assisted work with its origina
   expect(screen.getByText(/does not establish mastery/)).toBeVisible();
   expect(screen.getByText(review.teacher)).toBeVisible();
   expect(screen.getByText(review.source)).toBeVisible();
-  fireEvent.click(screen.getByText("Find this skill in the high school report"));
-  expect(screen.getByText(review.skillId)).toBeVisible();
+  expect(screen.getByText(review.title)).toBeVisible();
+  expect(screen.queryByText(review.skillId)).toBeNull();
   const attempts = screen.getAllByRole("article");
   expect(attempts).toHaveLength(2);
   const [latest, earlier] = attempts.map((row) => within(row));
@@ -128,6 +128,7 @@ it("lets the teacher continue to earlier attempts on an empty page", async () =>
   expect(screen.getByText("No saved answers on this page.")).toBeVisible();
   expect(screen.getByRole("link", { name: "Earlier attempts" })).toBeVisible();
   expect(screen.queryByRole("article")).toBeNull();
+  expect(screen.queryByText("Export")).toBeNull();
 });
 
 it.each([
@@ -144,6 +145,7 @@ it.each([
     expect(screen.queryByText(review.teacher)).toBeNull();
     expect(screen.queryByText(checkpoint.prompt)).toBeNull();
     expect(screen.queryByRole("link")).toBeNull();
+    expect(screen.queryByText("Export")).toBeNull();
   },
 );
 
@@ -165,6 +167,8 @@ it("pairs the possible error and question with only the matching attempt", async
   render(await ClassAnswers(args));
   const [current, miss] = screen.getAllByRole("article").map((row) => within(row));
   expect(miss.getByText(specific.teacher)).toBeVisible();
+  expect(miss.getByText(specific.title)).toBeVisible();
+  expect(current.queryByText(specific.title)).toBeNull();
   expect(miss.getByText(specific.prompt)).toBeVisible();
   expect(miss.queryByText(review.step.prompt)).toBeNull();
   expect(current.queryByText(specific.teacher)).toBeNull();
@@ -189,9 +193,18 @@ it("keeps the earlier skill for a missed calculation with that attempt", async (
   const attempt = within(screen.getByRole("article"));
   expect(attempt.getByText(specific.teacher)).toBeVisible();
   expect(attempt.getByText(/Integrated Math 1, Lesson 2\.2/)).toBeVisible();
-  expect(attempt.getByText(specific.skillId)).toBeInTheDocument();
+  expect(attempt.getByText(specific.title)).toBeVisible();
+  expect(attempt.queryByText(specific.skillId)).toBeNull();
   expect(attempt.queryByText(lesson.review.skillId)).toBeNull();
 });
+
+function selectAttempt(index: number) {
+  const toggle = screen.getByText("Export");
+  if (!toggle.closest("details")!.open) fireEvent.click(toggle);
+  const picker = screen.getByRole("combobox", { name: "Student and attempt" });
+  fireEvent.change(picker, { target: { value: String(index) } });
+  return screen.getByRole("textbox", { name: "IM1 practice row" });
+}
 
 it("gives each attempt a private report row with the first answer time and latest help at each stage", async () => {
   const attempt = saved.submissions[1];
@@ -219,35 +232,44 @@ it("gives each attempt a private report row with the first answer time and lates
   ];
   const attempts = screen.getAllByRole("article");
   expect(attempts).toHaveLength(expected.length);
-  attempts.forEach((article, index) => {
-    const scope = within(article);
-    fireEvent.click(scope.getByText("Review this attempt in the high school report"));
-    expect(scope.getByText(/Student progress.*Review IM1 practice/)).toBeVisible();
-    expect(scope.getByText(/first answer only/)).toBeVisible();
-    const row = scope.getByRole("textbox", { name: "IM1 practice row" });
+  const toggle = screen.getByText("Export");
+  const control = toggle.closest("details")!;
+  expect(control.open).toBe(false);
+  expect(control).toBe(screen.getByRole("region", { name: /Saved answers/ }).lastElementChild);
+  expect(screen.queryByLabelText("IM1 practice row")).toBeNull();
+  fireEvent.click(toggle);
+  expect(screen.getByText(/Student progress.*Review IM1 practice/)).toBeVisible();
+  expect(screen.queryByRole("button", { name: /copy/i })).toBeNull();
+  for (const [index, value] of expected.entries()) {
+    const row = selectAttempt(index);
+    expect(screen.getByText(/first answer only/i)).toBeVisible();
     expect(row).toHaveAttribute("readonly");
-    expect(row).toHaveValue(expected[index]);
-  });
+    expect(row).toHaveValue(value);
+    expect(screen.getByRole("button", { name: "Copy evidence text" })).toBeVisible();
+  }
 });
 
 it("keeps a temporary review key on one IM1 attempt and clears it when the view changes", async () => {
   query.mockResolvedValueOnce(saved);
   const view = render(await ClassAnswers(args));
   const label = "Temporary review key (optional)";
-  const firstKey = () => screen.getAllByLabelText(label)[0];
-  const firstRow = () => screen.getAllByLabelText("IM1 practice row")[0];
+  const firstKey = () => screen.getByLabelText(label);
+  const firstRow = () => screen.getByLabelText("IM1 practice row");
   const original = "IM1\t1970-01-01T00:00:02.000Z\tmodule-3-lesson-3\t2\tcorrect\tnone\tnone";
   const setKey = () => {
     fireEvent.change(firstKey(), { target: { value: "A_12" } });
     expect(firstRow()).toHaveValue("@A_12\t" + original);
   };
+  selectAttempt(0);
   setKey();
-  expect(screen.getAllByLabelText(label)[1]).toHaveValue("");
-  expect(screen.getAllByLabelText("IM1 practice row")[1]).toHaveValue(
+  expect(selectAttempt(1)).toHaveValue(
     "IM1\t1970-01-01T00:00:01.000Z\tmodule-3-lesson-3\t1\tgeneral\tassisted\tsolution",
   );
+  expect(firstKey()).toHaveValue("");
+  selectAttempt(0);
   fireEvent.change(firstKey(), { target: { value: "A 12" } });
   expect(firstRow()).toHaveValue("");
+  expect(screen.getByRole("button", { name: "Copy evidence text" })).toBeDisabled();
   for (const [data, options] of [
     [
       {
@@ -273,6 +295,8 @@ it("keeps a temporary review key on one IM1 attempt and clears it when the view 
     setKey();
     query.mockResolvedValueOnce(data);
     view.rerender(await ClassAnswers(options));
+    expect(screen.queryByLabelText(label)).toBeNull();
+    selectAttempt(0);
     expect(firstKey()).toHaveValue("");
     expect(firstRow()).toHaveValue(original);
   }
@@ -287,18 +311,39 @@ it("distinguishes classmates with the same name and resets the key without copyi
   });
   const view = render(await ClassAnswers(args));
   const label = "Temporary review key (optional)";
-  const field = () => screen.getAllByLabelText(label)[0];
-  const row = () => screen.getAllByLabelText("IM1 practice row")[0];
   const original = "IM1\t1970-01-01T00:00:02.000Z\tmodule-3-lesson-3\t2\tcorrect\tnone\tnone";
-  fireEvent.change(field(), { target: { value: "A_12" } });
-  expect(row()).toHaveValue("@A_12\t" + original);
-  expect(screen.getByRole("heading", { name: "Lee (@lee_a) · Attempt 2" })).toBeVisible();
-  expect(screen.getByRole("heading", { name: "Lee (@lee_b) · Attempt 2" })).toBeVisible();
-  expect(screen.getByRole("heading", { name: "@only · Attempt 2" })).toBeVisible();
-  query.mockResolvedValueOnce({ ...saved, submissions: [second] });
-  view.rerender(await ClassAnswers(args));
-  expect(field()).toHaveValue("");
-  expect(row()).toHaveValue(original);
+  const writeText = vi
+    .fn()
+    .mockResolvedValueOnce(undefined)
+    .mockRejectedValueOnce(new Error("denied"));
+  vi.stubGlobal("navigator", { clipboard: { writeText } });
+  try {
+    expect(screen.getByRole("heading", { name: "Lee (@lee_a) · Attempt 2" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Lee (@lee_b) · Attempt 2" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "@only · Attempt 2" })).toBeVisible();
+    selectAttempt(0);
+    for (const username of ["lee_a", "lee_b"]) {
+      expect(
+        screen.getByRole("option", { name: new RegExp(username + ".*Attempt 2.*UTC") }),
+      ).toBeInTheDocument();
+    }
+    fireEvent.change(screen.getByLabelText(label), { target: { value: "A_12" } });
+    fireEvent.click(screen.getByRole("button", { name: "Copy evidence text" }));
+    expect(await screen.findByText("Evidence text copied.")).toBeVisible();
+    expect(writeText).toHaveBeenCalledWith("@A_12\t" + original);
+    expect(selectAttempt(1)).toHaveValue(original);
+    expect(screen.getByLabelText(label)).toHaveValue("");
+    expect(screen.queryByText("Evidence text copied.")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Copy evidence text" }));
+    expect(await screen.findByText("Select and copy the evidence text below.")).toBeVisible();
+    expect(writeText).toHaveBeenLastCalledWith(original);
+    query.mockResolvedValueOnce({ ...saved, submissions: [second] });
+    view.rerender(await ClassAnswers(args));
+    expect(screen.queryByLabelText(label)).toBeNull();
+    expect(selectAttempt(0)).toHaveValue(original);
+  } finally {
+    vi.unstubAllGlobals();
+  }
 });
 
 it("shows saved answer times and copies dates only for a complete sequence", async () => {
@@ -314,17 +359,17 @@ it("shows saved answer times and copies dates only for a complete sequence", asy
     ],
   });
   render(await ClassAnswers(args));
-  const [complete, first, mixed] = screen.getAllByRole("article");
+  const [complete, , mixed] = screen.getAllByRole("article");
   const prefix = "IM1\t" + times[0] + "\t" + slug + "\t1\tgeneral\t";
-  const row = (article: HTMLElement) => within(article).getByLabelText("IM1 practice row");
-  expect(row(complete)).toHaveValue(
+
+  expect(selectAttempt(0)).toHaveValue(
     prefix + "assisted\tsolution\t" + times[1] + "," + times[2] + "\t" + times[3] + "," + times[4],
   );
   expect(Array.from(complete.querySelectorAll("time"), (e) => e.dateTime)).toEqual(times);
-  expect(within(complete).queryByText(/first answer only/)).toBeNull();
-  expect(row(first)).toHaveValue(prefix + "hint\tnone\t" + times[1] + "\t-");
-  expect(row(mixed)).toHaveValue(prefix + "assisted\tnone");
-  expect(within(mixed).getByText(/first answer only/)).toBeInTheDocument();
+  expect(screen.queryByText(/first answer only/)).toBeNull();
+  expect(selectAttempt(1)).toHaveValue(prefix + "hint\tnone\t" + times[1] + "\t-");
+  expect(selectAttempt(2)).toHaveValue(prefix + "assisted\tnone");
+  expect(screen.getByText(/first answer only/)).toBeInTheDocument();
   expect(Array.from(mixed.querySelectorAll("time"), (e) => e.dateTime)).toEqual([
     times[0],
     times[2],
