@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { it, expect, vi } from "vitest";
 import { database, invoke } from "../helpers/database";
-import { getStudentEvidence } from "../../convex/teacher";
+import { getClassPriorities, getStudentEvidence } from "../../convex/teacher";
 import { getDashboardData } from "../../convex/student";
 import reviews from "../../curriculum/checkpoint-review.json";
 import questions from "../../curriculum/questions.json";
@@ -393,6 +393,134 @@ async function checkpoint(slug: keyof typeof questions) {
     ).submissions;
   return { ...t, submit, read, rows };
 }
+
+const week = 7 * 24 * 60 * 60 * 1000;
+
+it("checks an active enrollment after seven days without assignments and skips invalid dates", async () => {
+  const t = await setup();
+  await t.db.delete(t.tables.class_lessons[0]._id);
+  const read = (now: number) =>
+    invoke(getClassPriorities, t.ctx, {
+      teacherId: t.teacher,
+      classId: t.classroom,
+      now,
+    });
+  const enrollment = t.tables.class_enrollments[0];
+  enrollment.enrolledAt = 99;
+  await expect(read(week + 98)).resolves.toMatchObject({ students: [] });
+  await expect(read(week + 99)).resolves.toEqual({
+    students: [{ id: t.user, name: "learner", unfinished: 0, inactiveSince: 99, noWork: true }],
+    nextCursor: null,
+  });
+  for (const date of [NaN, -1, -Number.MAX_VALUE, 0.25, Infinity]) {
+    enrollment.enrolledAt = date;
+    await expect(read(week + 99)).resolves.toMatchObject({ students: [] });
+  }
+});
+
+it("limits check-ins to active students and current work in the teacher's class", async () => {
+  const t = await setup();
+  const args = { teacherId: t.teacher, classId: t.classroom, now: week + 50 };
+  const read = () => invoke(getClassPriorities, t.ctx, args);
+  await expect(invoke(getClassPriorities, t.ctx, { ...args, teacherId: t.user })).rejects.toThrow(
+    "not_allowed",
+  );
+  const enrollment = t.tables.class_enrollments[0];
+  const assignment = t.tables.class_lessons[0];
+  enrollment.enrolledAt = 50;
+  assignment.assignedAt = 45;
+  const submission = {
+    userId: t.user,
+    lessonId: t.lesson,
+    activityId: t.activity,
+    assignmentId: assignment._id,
+    phaseId: t.second,
+    submittedAt: 100,
+    submissionData: { answers: { response: "private answer" } },
+  };
+  for (const invalid of [
+    { submittedAt: 49 },
+    { submittedAt: args.now + 1 },
+    { assignmentId: "other" },
+    { phaseId: "earlier" },
+    { lessonId: "other" },
+    { assignmentId: undefined },
+  ])
+    await t.db.insert("activity_submissions", { ...submission, ...invalid });
+  await expect(read()).resolves.toEqual({
+    students: [{ id: t.user, name: "learner", unfinished: 1, inactiveSince: 50, noWork: true }],
+    nextCursor: null,
+  });
+  enrollment.enrolledAt = 51;
+  await expect(read()).resolves.toMatchObject({ students: [{ unfinished: 1 }] });
+  expect(JSON.stringify(await read())).not.toContain("inactiveSince");
+  const id = await t.db.insert("activity_submissions", submission);
+  await expect(read()).resolves.toEqual({
+    students: [{ id: t.user, name: "learner", unfinished: 1, review: "ungraded" }],
+    nextCursor: null,
+  });
+  expect(await t.db.get(id)).not.toHaveProperty("score");
+  await expect(
+    invoke(getStudentEvidence, t.ctx, {
+      teacherId: t.teacher,
+      classId: t.classroom,
+      studentId: t.user,
+    }),
+  ).resolves.toMatchObject({
+    submissions: expect.arrayContaining([expect.objectContaining({ id, ungraded: true })]),
+  });
+  for (const [row, key, value] of [
+    [enrollment, "status", "withdrawn"],
+    [enrollment, "enrolledAt", args.now + 1],
+    [assignment, "assignedAt", args.now + 1],
+    [t.tables.lesson_versions[0], "status", "draft"],
+    [t.tables.auth_credentials[0], "isActive", false],
+  ] as const) {
+    const original = row[key];
+    row[key] = value;
+    await expect(read()).resolves.toMatchObject({ students: [] });
+    row[key] = original;
+  }
+  t.tables.classes[0].archived = true;
+  await expect(read()).rejects.toThrow("not_allowed");
+});
+
+it("uses the most recent checkpoint and practice date and clears a corrected miss", async () => {
+  const t = await checkpoint("module-1-lesson-1");
+  const read = (now: number) =>
+    invoke(getClassPriorities, t.ctx, { teacherId: t.teacher, classId: t.classroom, now });
+  const miss = await t.submit("999");
+  const submitted = Number(t.tables.activity_submissions[0].submittedAt);
+  await expect(read(submitted + week)).resolves.toMatchObject({
+    students: [{ review: "missed", inactiveSince: submitted, unfinished: 1 }],
+  });
+  await invoke(submitReview, t.ctx, {
+    userId: t.user,
+    phaseId: t.second,
+    submissionId: miss.review!.submissionId,
+    position: 0,
+    prompt: miss.review!.prompt,
+    answer: "999",
+  });
+  const practice = t.tables.activity_submissions[0].checkpointPractice as { submittedAt: number }[];
+  practice[0].submittedAt = submitted + 1;
+  await expect(read(submitted + week)).resolves.toEqual({
+    students: [{ id: t.user, name: "learner", review: "missed", unfinished: 1 }],
+    nextCursor: null,
+  });
+  await t.submit("4", "retry");
+  await expect(read(Date.now())).resolves.toEqual({
+    students: [{ id: t.user, name: "learner", unfinished: 1 }],
+    nextCursor: null,
+  });
+  await invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.second });
+  await expect(read(Date.now())).resolves.toMatchObject({ students: [] });
+  const completedAt = Date.now() + 1000;
+  t.tables.student_progress[1].completedAt = completedAt;
+  await expect(read(completedAt + week)).resolves.toMatchObject({
+    students: [{ unfinished: 0, inactiveSince: completedAt }],
+  });
+});
 
 it("binds a scored error and a new problem to each current checkpoint in both views", async () => {
   for (const slug of Object.keys(questions) as (keyof typeof questions)[]) {

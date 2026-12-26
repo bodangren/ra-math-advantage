@@ -1,0 +1,136 @@
+import { render, screen, within } from "@testing-library/react";
+import { beforeEach, expect, it, vi } from "vitest";
+import Dashboard from "@/app/teacher/dashboard/page";
+import Gradebook from "@/app/teacher/gradebook/page";
+
+const query = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/auth/server", () => ({
+  requireTeacherSessionClaims: async () => ({ sub: "teacher", role: "teacher" }),
+}));
+vi.mock("@/lib/convex/server", () => ({
+  fetchInternalQuery: query,
+  internal: {
+    teacher: {
+      getTeacherDashboardData: "classes",
+      getClassPriorities: "priorities",
+      getGradebook: "book",
+    },
+  },
+}));
+vi.mock("@/app/teacher/actions", () => ({ createClass: vi.fn() }));
+
+beforeEach(() => {
+  query.mockReset().mockResolvedValueOnce({ classes: [{ id: "room", name: "Geometry" }] });
+});
+
+it("links both teacher lists to the matching class and student, including later pages", async () => {
+  query
+    .mockResolvedValueOnce({
+      students: [
+        { id: "first", name: "Lee (@a)", unfinished: 0, review: "ungraded" },
+        { id: "started", name: "Started", unfinished: 1 },
+      ],
+      nextCursor: "next",
+    })
+    .mockResolvedValueOnce({
+      students: [
+        {
+          id: "last",
+          name: "Lee (@b)",
+          unfinished: 1,
+          inactiveSince: Date.parse("2026-12-01"),
+          noWork: true,
+        },
+        {
+          id: "third",
+          name: "Tim",
+          unfinished: 2,
+          review: "missed",
+          inactiveSince: Date.parse("2026-12-02"),
+        },
+      ],
+      nextCursor: null,
+    });
+  render(await Dashboard());
+  const review = within(screen.getByRole("region", { name: "To review" }));
+  const checkIn = within(screen.getByRole("region", { name: "Check in" }));
+  expect(review.getByRole("link", { name: "Lee (@a)" })).toHaveAttribute(
+    "href",
+    "/teacher/students/first?classId=room",
+  );
+  expect(review.getByText(/Ungraded answer/)).toBeVisible();
+  expect(review.getByText(/missed checkpoint/i)).toBeVisible();
+  expect(checkIn.getByRole("link", { name: "Lee (@b)" })).toHaveAttribute(
+    "href",
+    "/teacher/students/last?classId=room",
+  );
+  expect(checkIn.getAllByRole("link")[0]).toHaveTextContent("Lee (@b)");
+  expect(checkIn.getByText(/no saved class work.*enrolled.*2026-12-01/i)).toBeVisible();
+  expect(checkIn.getByText(/class activity.*2026-12-02/i)).toBeVisible();
+  expect(checkIn.getByText(/2 unfinished assigned lessons/)).toBeVisible();
+  expect(checkIn.queryByText(/behind|overdue|late/i)).toBeNull();
+  expect(query).toHaveBeenLastCalledWith("priorities", {
+    teacherId: "teacher",
+    classId: "room",
+    cursor: "next",
+    now: expect.any(Number),
+  });
+  expect(screen.getByRole("link", { name: "Gradebook" })).toHaveAttribute(
+    "href",
+    "/teacher/gradebook",
+  );
+});
+it("does not infer inactivity or an empty queue from incomplete history", async () => {
+  query.mockResolvedValueOnce({
+    students: [{ id: "long", name: "Lee", unfinished: 0, limited: true }],
+    nextCursor: null,
+  });
+  render(await Dashboard());
+  expect(screen.getAllByText(/History is incomplete/)).toHaveLength(2);
+  expect(screen.queryByText(/No check-ins|No assigned answers|No activity/)).toBeNull();
+});
+it("keeps class setup and assessment links visible with no activity", async () => {
+  query.mockResolvedValueOnce({ students: [], nextCursor: null });
+  render(await Dashboard());
+  expect(screen.getByText(/No assigned answers to review/)).toBeVisible();
+  expect(screen.getByText(/No check-ins for assigned lessons/)).toBeVisible();
+  expect(screen.getByRole("link", { name: "Common Core checks" })).toBeVisible();
+  expect(screen.getByRole("button", { name: "Create class" })).toBeVisible();
+});
+it("shows text and color for each state, sticky student links and previous class pages", async () => {
+  query.mockResolvedValueOnce({
+    className: "Geometry",
+    lessons: [1, 2, 3].map((id) => ({ id, title: "Lesson " + id, total: 6 })),
+    students: [{ id: "learner", name: "Lee", completed: [0, 3, 6] }],
+    nextCursor: "next+/",
+  });
+  render(
+    await Gradebook({
+      searchParams: Promise.resolve({ classId: "room", unit: "2", cursor: ["older/", "current+"] }),
+    }),
+  );
+  expect(query).toHaveBeenLastCalledWith("book", {
+    teacherId: "teacher",
+    classId: "room",
+    unitNumber: 2,
+    cursor: "current+",
+  });
+  expect(screen.getByText("Completed")).toHaveClass("bg-green-100");
+  expect(screen.getByText("In Progress")).toHaveClass("bg-yellow-100");
+  expect(screen.getByText("Not Started")).toHaveClass("bg-muted/30");
+  expect(screen.getByText("3 / 6")).toBeVisible();
+  const link = screen.getByRole("link", { name: "Lee" });
+  expect(link).toHaveClass("underline");
+  expect(link.closest("th")).toHaveClass("sticky", "left-0");
+  expect(link).toHaveAttribute("href", "/teacher/students/learner?classId=room");
+  for (const [label, cursors] of [
+    ["Previous students", ["older/"]],
+    ["Next students", ["older/", "current+", "next+/"]],
+  ] as const) {
+    const href = screen.getByRole("link", { name: label }).getAttribute("href")!;
+    const params = new URL(href, "https://example.org").searchParams;
+    expect(params.getAll("cursor")).toEqual(cursors);
+    expect(params.get("classId")).toBe("room");
+    expect(params.get("unit")).toBe("2");
+  }
+});

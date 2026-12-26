@@ -68,7 +68,7 @@ export async function completedCounts(
   );
 }
 
-async function publishedLesson(ctx: QueryCtx, lessonId: Id<"lessons">) {
+export async function publishedLesson(ctx: QueryCtx, lessonId: Id<"lessons">) {
   const lesson = await ctx.db.get(lessonId);
   if (!lesson) return null;
   const version = await ctx.db

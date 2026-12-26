@@ -1,21 +1,96 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
+import { TeacherPriorities } from "@math-platform/app-shell/components";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import type { Id } from "@/convex/_generated/dataModel";
 import { createClass } from "../actions";
+async function priorities(
+  teacherId: Id<"profiles">,
+  classes: { id: Id<"classes">; name: string }[],
+) {
+  const now = Date.now();
+  const review: ReactNode[] = [];
+  const checkIn: ReactNode[] = [];
+  const missed: ReactNode[] = [];
+  const unfinished: ReactNode[] = [];
+  for (const classroom of classes) {
+    let cursor: string | undefined;
+    do {
+      const page = await fetchInternalQuery(internal.teacher.getClassPriorities, {
+        teacherId,
+        classId: classroom.id,
+        now,
+        cursor,
+      });
+      for (const student of page.students) {
+        const item = (reason: string) => (
+          <p key={classroom.id + "-" + student.id}>
+            <Link
+              className="font-medium underline"
+              href={`/teacher/students/${student.id}?classId=${classroom.id}`}
+            >
+              {student.name}
+            </Link>
+            {" · "}
+            {classroom.name}
+            {" · "}
+            {reason}
+          </p>
+        );
+        if (student.limited) {
+          const note = item("History is incomplete. Check saved answers and the gradebook.");
+          review.push(note);
+          checkIn.push(note);
+          continue;
+        }
+        if (student.review === "ungraded") review.push(item("Ungraded answer"));
+        if (student.review === "missed") missed.push(item("Check the missed checkpoint."));
+        const reasons = [];
+        if (student.inactiveSince !== undefined) {
+          const date = new Date(student.inactiveSince).toISOString().slice(0, 10);
+          reasons.push(
+            student.noWork
+              ? `No saved class work for at least 7 days. Enrolled on ${date}.`
+              : `No class activity for at least 7 days. Last saved work on ${date}.`,
+          );
+        }
+        if (student.unfinished)
+          reasons.push(
+            `${student.unfinished} unfinished assigned lesson${student.unfinished === 1 ? "" : "s"}`,
+          );
+        if (reasons.length) {
+          const list = student.inactiveSince !== undefined ? checkIn : unfinished;
+          list.push(item(reasons.join(" ")));
+        }
+      }
+      cursor = page.nextCursor ?? undefined;
+    } while (cursor);
+  }
+  return { review: [...review, ...missed], checkIn: [...checkIn, ...unfinished] };
+}
+
 export default async function TeacherDashboard() {
   const claims = await requireTeacherSessionClaims("/teacher/dashboard");
   const data = await fetchInternalQuery(internal.teacher.getTeacherDashboardData, {
     teacherId: claims.sub as Id<"profiles">,
   });
+  const { review, checkIn } = await priorities(claims.sub as Id<"profiles">, data.classes);
   return (
     <div className="max-w-4xl mx-auto px-6 py-12">
       <h1 className="text-3xl font-display mb-6">My classes</h1>
-      <p className="mb-6">
+      <TeacherPriorities
+        review={review.length ? review : <p>No assigned answers to review.</p>}
+        checkIn={checkIn.length ? checkIn : <p>No check-ins for assigned lessons.</p>}
+      />
+      <p className="my-6 flex flex-wrap gap-4">
+        <Link href="/teacher/gradebook" className="underline">
+          Gradebook
+        </Link>
         <Link href="/teacher/assessments" className="underline">
           Review tests and retakes
         </Link>
-        <Link href="/teacher/assessments#standards" className="ml-4 underline">
+        <Link href="/teacher/assessments#standards" className="underline">
           Common Core checks
         </Link>
       </p>

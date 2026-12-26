@@ -69,6 +69,10 @@ it("shows the task and a separate teacher key only for assigned, published lesso
   });
   expect(fetchQuery).toHaveBeenCalledWith("published", {});
   expect(screen.getByRole("option", { name: "Angle Bisectors" })).toBeVisible();
+  expect(screen.getByRole("link", { name: "Gradebook" })).toHaveAttribute(
+    "href",
+    `/teacher/gradebook?classId=${classId}`,
+  );
   const item = within(screen.getByRole("listitem"));
   const task = paper["module-1-lesson-1"];
   fireEvent.click(item.getByText(/Paper task/));
@@ -82,6 +86,33 @@ it("shows the task and a separate teacher key only for assigned, published lesso
   for (const slug of ["module-1-lesson-2", "module-1-lesson-3"] as const) {
     for (const text of Object.values(paper[slug])) expect(screen.queryByText(text)).toBeNull();
   }
+});
+
+it("keeps an ungraded answer separate from a zero score", async () => {
+  fetchInternalQuery.mockResolvedValueOnce({
+    name: "Learner",
+    submissions: [
+      {
+        id: "one",
+        activity: "Answer",
+        answer: "52",
+        score: 0,
+        maxScore: 1,
+        ungraded: true,
+        submittedAt: 99,
+      },
+    ],
+  });
+  render(
+    await StudentEvidence({
+      params: Promise.resolve({ id: "student" }),
+      searchParams: Promise.resolve({ classId: "class" }),
+    }),
+  );
+  expect(screen.getByText("Answer: 52")).toBeVisible();
+  expect(screen.getByText("Ungraded answer")).toBeVisible();
+  expect(screen.queryByText("Score: 0 / 1")).toBeNull();
+  expect(screen.queryByText("Export")).toBeNull();
 });
 
 it("keeps lesson codes, possible checks and repeated attempts with the applicable answer", async () => {

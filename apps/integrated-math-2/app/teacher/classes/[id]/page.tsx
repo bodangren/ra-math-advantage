@@ -30,6 +30,9 @@ export default async function ClassPage({
   return (
     <div className="max-w-4xl mx-auto px-6 py-12">
       <Link href="/teacher/dashboard">My classes</Link>
+      <Link href={`/teacher/gradebook?classId=${id}`} className="ml-4 underline">
+        Gradebook
+      </Link>
       <h1 className="text-3xl font-display my-6 [overflow-wrap:anywhere]">{classroom.name}</h1>
       <p>Give students this class code when they register:</p>
       <p className="font-mono my-3 select-all">

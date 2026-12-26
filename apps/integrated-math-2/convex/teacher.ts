@@ -8,8 +8,8 @@ import {
   recordedCheckpoint,
 } from "./learning";
 import { internalMutation, internalQuery, type QueryCtx } from "./_generated/server";
-import type { Id } from "./_generated/dataModel";
-import { v, ConvexError } from "convex/values";
+import type { Doc, Id } from "./_generated/dataModel";
+import { v, ConvexError, type Infer } from "convex/values";
 import { generatePerpendicularBisector, nodeId } from "../lib/practice/perpendicular-bisector";
 import {
   hasPilotReceipt,
@@ -17,7 +17,7 @@ import {
   resolveTeacherExposureSource,
   trianglePublished,
 } from "./activities";
-import { completedCounts } from "./student";
+import { completedCounts, completedForLesson, publishedLesson } from "./student";
 import { studentLabel, teacherAccount, teacherClass } from "./classes";
 import { activeAccount } from "./auth";
 export const getTeacherDashboardData = internalQuery({
@@ -41,6 +41,177 @@ export const getTeacherDashboardData = internalQuery({
           joinCode: row.joinCode ?? "",
         })),
     };
+  },
+});
+
+function ungraded(row: Doc<"activity_submissions">) {
+  return row.assignmentId !== undefined && row.score === undefined && row.gradedAt === undefined;
+}
+
+const priority = v.object({
+  id: v.id("profiles"),
+  name: v.string(),
+  review: v.optional(v.union(v.literal("ungraded"), v.literal("missed"))),
+  unfinished: v.number(),
+  inactiveSince: v.optional(v.number()),
+  noWork: v.optional(v.boolean()),
+  limited: v.optional(v.boolean()),
+});
+
+export const getClassPriorities = internalQuery({
+  args: {
+    teacherId: v.id("profiles"),
+    classId: v.id("classes"),
+    now: v.number(),
+    cursor: v.optional(v.string()),
+  },
+  returns: v.object({
+    students: v.array(priority),
+    nextCursor: v.union(v.string(), v.null()),
+  }),
+  handler: async (ctx, { teacherId, classId, now, cursor }) => {
+    await teacherClass(ctx, teacherId, classId);
+    if (!Number.isSafeInteger(now) || now < 0 || new Date(now).getUTCFullYear() > 9999)
+      throw new ConvexError("invalid_date");
+    const teacher = await ctx.db.get(teacherId);
+    const assigned = await ctx.db
+      .query("class_lessons")
+      .withIndex("by_class_and_lesson", (q) => q.eq("classId", classId))
+      .take(200);
+    const lessons = new Map<
+      Id<"class_lessons">,
+      { id: Id<"lessons">; assignedAt: number; phases: Set<Id<"phase_versions">> }
+    >();
+    for (const assignment of assigned) {
+      if (
+        !Number.isSafeInteger(assignment.assignedAt) ||
+        assignment.assignedAt < 0 ||
+        assignment.assignedAt > now
+      )
+        continue;
+      const lesson = await publishedLesson(ctx, assignment.lessonId);
+      if (lesson?.total)
+        lessons.set(assignment._id, {
+          id: lesson.id,
+          assignedAt: assignment.assignedAt,
+          phases: new Set(lesson.phaseIds),
+        });
+    }
+    // The course has 978 phases. Bound each read and flag longer histories instead of inferring inactivity.
+    const page = await ctx.db
+      .query("class_enrollments")
+      .withIndex("by_class", (q) => q.eq("classId", classId))
+      .paginate({ numItems: 8, cursor: cursor ?? null });
+    const students: Infer<typeof priority>[] = [];
+    for (const { studentId, status, enrolledAt } of page.page) {
+      if (
+        status !== "active" ||
+        !Number.isSafeInteger(enrolledAt) ||
+        enrolledAt < 0 ||
+        enrolledAt > now
+      )
+        continue;
+      const student = await activeAccount(ctx, studentId);
+      if (student?.role !== "student" || student.organizationId !== teacher?.organizationId)
+        continue;
+      const identity = { id: studentId, name: studentLabel(student) };
+      const [progress, answers] = lessons.size
+        ? await Promise.all([
+            ctx.db
+              .query("student_progress")
+              .withIndex("by_user", (q) => q.eq("userId", studentId))
+              .take(1001),
+            ctx.db
+              .query("activity_submissions")
+              .withIndex("by_user", (q) => q.eq("userId", studentId))
+              .order("desc")
+              .take(401),
+          ])
+        : [[], []];
+      if (progress.length > 1000 || answers.length > 400) {
+        students.push({ ...identity, limited: true, unfinished: 0 });
+        continue;
+      }
+      let last: number | undefined;
+      const completed = new Set<Id<"phase_versions">>();
+      for (const row of progress) {
+        const lesson = row.assignmentId && lessons.get(row.assignmentId);
+        if (
+          !lesson ||
+          !lesson.phases.has(row.phaseId) ||
+          (row.lessonId && row.lessonId !== lesson.id)
+        )
+          continue;
+        const start = Math.max(enrolledAt, lesson.assignedAt);
+        if (
+          row.completedAt !== undefined &&
+          row.completedAt <= now &&
+          completedForLesson(row, lesson.id, start)
+        ) {
+          completed.add(row.phaseId);
+          last = Math.max(last ?? start, row.completedAt);
+        } else if (
+          row.status === "in_progress" &&
+          row.startedAt !== undefined &&
+          row.startedAt >= start &&
+          row.startedAt <= now
+        ) {
+          last = Math.max(last ?? start, row.startedAt);
+        }
+      }
+      const latest = new Map<Id<"phase_versions">, Doc<"activity_submissions">>();
+      let review: "ungraded" | "missed" | undefined;
+      for (const row of answers) {
+        const lesson = row.assignmentId && lessons.get(row.assignmentId);
+        if (
+          !lesson ||
+          row.lessonId !== lesson.id ||
+          !row.phaseId ||
+          !lesson.phases.has(row.phaseId) ||
+          !Number.isFinite(row.submittedAt) ||
+          row.submittedAt < Math.max(enrolledAt, lesson.assignedAt) ||
+          row.submittedAt > now
+        )
+          continue;
+        last = Math.max(last ?? row.submittedAt, row.submittedAt);
+        for (const answer of row.checkpointPractice ?? []) {
+          if (
+            answer.submittedAt !== undefined &&
+            answer.submittedAt >= row.submittedAt &&
+            answer.submittedAt <= now
+          )
+            last = Math.max(last, answer.submittedAt);
+        }
+        if (ungraded(row)) review = "ungraded";
+        if (row.submissionData?.mode === "assessment" && !latest.has(row.phaseId))
+          latest.set(row.phaseId, row);
+      }
+      if (!review) {
+        for (const row of latest.values()) {
+          if (
+            row.score === 0 &&
+            row.lessonId &&
+            recordedCheckpoint(row, row.lessonId, await ctx.db.get(row.activityId))
+          ) {
+            review = "missed";
+            break;
+          }
+        }
+      }
+      const unfinished = [...lessons.values()].filter((lesson) =>
+        [...lesson.phases].some((id) => !completed.has(id)),
+      ).length;
+      const since = last ?? enrolledAt;
+      const inactive = now - since >= 7 * 24 * 60 * 60 * 1000;
+      if (unfinished || inactive || review)
+        students.push({
+          ...identity,
+          unfinished,
+          ...(review ? { review } : {}),
+          ...(inactive ? { inactiveSince: since, noWork: last === undefined } : {}),
+        });
+    }
+    return { students, nextCursor: page.isDone ? null : page.continueCursor };
   },
 });
 
@@ -123,6 +294,7 @@ export const getStudentEvidence = internalQuery({
         earlierWork: v.optional(v.literal(true)),
         earlierRevision: v.optional(v.number()),
         unverifiedCheckpoint: v.optional(v.literal(true)),
+        ungraded: v.optional(v.literal(true)),
         checkpoint: v.optional(
           v.object({
             lessonSlug: v.string(),
@@ -301,7 +473,10 @@ export const getStudentEvidence = internalQuery({
           ...(!inClass ? { earlierWork: true as const } : {}),
           ...(earlierRevision !== undefined ? { earlierRevision } : {}),
           ...(detail ? { checkpoint: detail } : {}),
-          ...(mode === "assessment" && !validGrade ? { unverifiedCheckpoint: true as const } : {}),
+          ...(ungraded(row) ? { ungraded: true as const } : {}),
+          ...(mode === "assessment" && !validGrade && !ungraded(row)
+            ? { unverifiedCheckpoint: true as const }
+            : {}),
           ...(independent ? { independent } : {}),
           answer: (() => {
             if (typeof row.submissionData?.rawResponse === "string")

@@ -171,9 +171,13 @@ export default async function StudentEvidence({
               )}
               {s.prompt && <p>{s.prompt}</p>}
               <p>Answer: {s.answer}</p>
-              <p>
-                Score: {s.score} / {s.maxScore}
-              </p>
+              {s.ungraded ? (
+                <p>Ungraded answer</p>
+              ) : (
+                <p>
+                  Score: {s.score} / {s.maxScore}
+                </p>
+              )}
               <p>{s.feedback}</p>
               {s.unverifiedCheckpoint && (
                 <p>
