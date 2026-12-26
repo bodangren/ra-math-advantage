@@ -31,6 +31,14 @@ function reportTime(ms: number) {
     : null;
 }
 
+function reviewCheck(lessonSlug: string, prompt: string) {
+  if (!Object.hasOwn(reviews, lessonSlug)) return;
+  const guide = reviews[lessonSlug as keyof typeof reviews];
+  const retry = guide.retry.prompt;
+  if (prompt === guide.step.prompt) return { kind: "general", step: guide, retry };
+  if (prompt === guide.specific.prompt) return { kind: "specific", step: guide.specific, retry };
+}
+
 export default async function StudentEvidence({
   params,
   searchParams,
@@ -51,6 +59,12 @@ export default async function StudentEvidence({
   });
   const submissions = evidence.submissions.map((row) => {
     const checkpoint = row.earlierRevision === undefined ? row.checkpoint : undefined;
+    const review = checkpoint?.check && reviewCheck(checkpoint.lessonSlug, checkpoint.check.prompt);
+    const checkTitle =
+      review &&
+      ("skillId" in review.step ? review.step.skillId : undefined) === checkpoint?.check?.skillId
+        ? review.step.title
+        : undefined;
     let previous = row.submittedAt;
     const practiceTimes = checkpoint?.practice?.map(({ answers, answerTimes }) =>
       answers.map((_, i) => {
@@ -61,13 +75,21 @@ export default async function StudentEvidence({
         return time;
       }),
     );
-    return { ...row, checkpoint, time: reportTime(row.submittedAt), practiceTimes };
+    return {
+      ...row,
+      checkpoint,
+      review,
+      checkTitle,
+      time: reportTime(row.submittedAt),
+      practiceTimes,
+    };
   });
   const latest = new Map<string, { id: string; time: string; attemptNumber: number }>();
   const rows = submissions.flatMap(
     ({
       id,
       checkpoint,
+      review,
       earlierWork,
       unverifiedCheckpoint,
       score,
@@ -100,24 +122,13 @@ export default async function StudentEvidence({
       )
         latest.set(lessonSlug, { id, time, attemptNumber });
       const cells = ["IM2", time, lessonSlug, attemptNumber, score];
-      if (score === 0 && checkpoint.check) {
+      if (score === 0 && checkpoint.check && review) {
         // A student can have a saved general question from before specific checks existed.
-        const guide = reviews[lessonSlug as keyof typeof reviews];
         const { prompt } = checkpoint.check;
-        const kind =
-          prompt === guide.step.prompt
-            ? "general"
-            : prompt === guide.specific.prompt
-              ? "specific"
-              : undefined;
         const [step, retry] = checkpoint.practice ?? [];
-        if (
-          kind &&
-          (!step || step.prompt === prompt) &&
-          (!retry || retry.prompt === guide.retry.prompt)
-        ) {
+        if ((!step || step.prompt === prompt) && (!retry || retry.prompt === review.retry)) {
           cells.push(
-            kind,
+            review.kind,
             step ? reportOutcome[step.outcome] : "none",
             retry ? reportOutcome[retry.outcome] : "none",
           );
@@ -139,32 +150,6 @@ export default async function StudentEvidence({
         Saved answers for {evidence.name}
       </h1>
       <StudentPasswordReset studentId={id} username={evidence.username} classId={classId} />
-      {rows.length > 0 && (
-        <section className="card-surface mb-6 space-y-2 p-5">
-          <h2 className="text-xl">Copy IM2 checkpoints</h2>
-          <p>
-            Select and copy the rows on each relevant page for one student in one class. Use Older
-            answers to find more pages. Dates use Coordinated Universal Time (UTC).
-          </p>
-          <p>
-            The first date applies only to the checkpoint. The rows include practice dates if all
-            answers have valid dates. Otherwise, practice can include later help. Optional practice
-            does not change the grade.
-          </p>
-          <p>
-            In the high school report, open Student progress by strand. Select Review IM2
-            checkpoints. Paste the rows together. Common Core references describe the lesson. A
-            checkpoint score does not show mastery of a standard.
-          </p>
-          <EvidenceRows
-            key={JSON.stringify([id, classId, query.cursor])}
-            label="IM2 checkpoint rows"
-            className="input-field block w-full select-all font-mono text-sm"
-            rows={Math.min(rows.length, 5)}
-            value={rows.join("\n")}
-          />
-        </section>
-      )}
       {submissions.length === 0 ? (
         <p>No saved answers on this page.</p>
       ) : (
@@ -207,6 +192,7 @@ export default async function StudentEvidence({
               {s.checkpoint?.guidance && (
                 <>
                   <h3 className="mt-3 font-medium">Possible skill to check</h3>
+                  {s.checkTitle && <p className="font-medium">{s.checkTitle}</p>}
                   <p>{s.checkpoint.guidance}</p>
                   {s.checkpoint.check && (
                     <>
@@ -252,14 +238,6 @@ export default async function StudentEvidence({
                           Check this step separately. One answer cannot establish mastery of a whole
                           skill.
                         </p>
-                        {s.checkpoint.check.skillId && (
-                          <>
-                            <p>Open Skills in the high school report. Search for this skill ID.</p>
-                            <code className="break-all select-all">
-                              {s.checkpoint.check.skillId}
-                            </code>
-                          </>
-                        )}
                       </details>
                     </>
                   )}
@@ -309,6 +287,25 @@ export default async function StudentEvidence({
         >
           Older answers
         </Link>
+      )}
+      {rows.length > 0 && (
+        <details
+          key={JSON.stringify([id, classId, query.cursor])}
+          className="card-surface space-y-2 p-5"
+        >
+          <summary className="cursor-pointer font-medium">Export</summary>
+          <p>
+            Under Student progress by strand, paste these rows for one student in one class into
+            Review IM2 checkpoints.
+          </p>
+          <EvidenceRows
+            label="IM2 checkpoint rows"
+            className="input-field block w-full select-all font-mono text-sm"
+            rows={Math.min(rows.length, 5)}
+            value={rows.join("\n")}
+            copy
+          />
+        </details>
       )}
     </div>
   );

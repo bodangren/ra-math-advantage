@@ -107,6 +107,8 @@ it("keeps lesson codes, possible checks and repeated attempts with the applicabl
         score: 0,
         prompt,
         checkpoint: {
+          lessonSlug: "module-9-lesson-5",
+          attemptNumber: 1,
           guidance,
           check: {
             source: "Integrated Math 1, Lesson 7.3",
@@ -143,7 +145,8 @@ it("keeps lesson codes, possible checks and repeated attempts with the applicabl
   expect(row("4").queryByText(review.step.prompt)).toBeNull();
   fireEvent.click(row("5").getByText("Worked step"));
   expect(row("5").getByText(review.step.explanation)).toBeVisible();
-  expect(row("5").getByText(review.skillId)).toBeVisible();
+  expect(row("5").getByText(review.title)).toBeVisible();
+  expect(screen.queryByText(review.skillId)).toBeNull();
   expect(row("5").queryByText(/Repeated attempt/)).toBeNull();
   expect(row("4").getByText(/Repeated attempt/)).toBeVisible();
   expect(
@@ -152,6 +155,43 @@ it("keeps lesson codes, possible checks and repeated attempts with the applicabl
   expect(screen.queryByText("Ungraded practice")).toBeNull();
   expect(row("3").getByText(/Check this saved score/)).toBeVisible();
   expect(row("3").queryByText(/Common Core|Possible skill|Repeated attempt/)).toBeNull();
+});
+
+it("names the specific check only when the saved prompt and skill match", async () => {
+  const lessonSlug = "module-9-lesson-5";
+  const guide = reviews[lessonSlug];
+  const { specific } = guide;
+  fetchInternalQuery.mockResolvedValueOnce({
+    name: "Student",
+    submissions: [
+      specific,
+      { ...specific, skillId: guide.skillId },
+      { ...specific, prompt: "Earlier question" },
+    ].map((check, index) => ({
+      id: String(index),
+      score: 0,
+      maxScore: 1,
+      submittedAt: 10,
+      checkpoint: {
+        lessonSlug,
+        attemptNumber: index + 1,
+        standards: [],
+        guidance: specific.teacher,
+        check,
+      },
+    })),
+  });
+  render(
+    await StudentEvidence({
+      params: Promise.resolve({ id: "student" }),
+      searchParams: Promise.resolve({ classId: "class" }),
+    }),
+  );
+  const items = screen.getAllByRole("listitem");
+  expect(within(items[0]).getByText(specific.title)).toBeVisible();
+  expect(screen.getAllByText(specific.title)).toHaveLength(1);
+  expect(screen.queryByText(guide.title)).toBeNull();
+  expect(screen.queryByText(/math\.us-hs\.skill|skill ID/i)).toBeNull();
 });
 
 it("labels advanced standards as an optional extension on a saved checkpoint", async () => {
@@ -339,6 +379,14 @@ it("copies only dated, verified checkpoint results for one student and class", a
   expect(link.closest("li")).toHaveTextContent(/another day.*new problem without help/i);
   link.focus();
   expect(link).toHaveFocus();
+  const summary = screen.getByText("Export");
+  const panel = summary.closest("details")!;
+  expect(panel.open).toBe(false);
+  expect(panel.previousElementSibling).toBe(screen.getByRole("link", { name: "Older answers" }));
+  expect(panel.nextElementSibling).toBeNull();
+  expect(screen.getByLabelText("IM2 checkpoint rows")).not.toBeVisible();
+  fireEvent.click(summary);
+  expect(within(panel).getByRole("button", { name: "Copy evidence text" })).toBeVisible();
   const rows = screen.getByRole("textbox", { name: "IM2 checkpoint rows" });
   expect(rows).toHaveAttribute("readonly");
   expect(rows).toHaveValue(
@@ -413,6 +461,7 @@ it("keeps pagination when the current page has no answers for this class", async
     cursor: "before",
   });
   expect(screen.queryByRole("textbox")).toBeNull();
+  expect(screen.queryByText("Export")).toBeNull();
   expect(screen.getByRole("link", { name: "Older answers" })).toHaveAttribute(
     "href",
     "/teacher/students/student?classId=class&cursor=a%2Fb",
@@ -476,13 +525,17 @@ it("prefixes every IM2 row and resets the key for another student, class or page
     (n) => "IM2\t1970-01-01T00:00:01.000Z\tmodule-1-lesson-1\t" + n + "\t1",
   );
   const view = render(await page("first", "class"));
+  fireEvent.click(screen.getByText("Export"));
   fireEvent.change(screen.getByLabelText(label), { target: { value: "A 12" } });
   expect(rows()).toHaveValue("");
+  expect(screen.getByRole("button", { name: "Copy evidence text" })).toBeDisabled();
+  fireEvent.click(screen.getByText("Export"));
   for (const [id, classId, cursor] of [
     ["second", "class"],
     ["second", "other"],
     ["second", "other", "older"],
   ]) {
+    fireEvent.click(screen.getByText("Export"));
     fireEvent.change(screen.getByLabelText(label), { target: { value: "A_12" } });
     expect(rows()).toHaveValue(original.map((row) => "@A_12\t" + row).join("\n"));
     view.rerender(await page(id, classId, cursor));
@@ -496,6 +549,7 @@ it("prefixes every IM2 row and resets the key for another student, class or page
     expect(screen.getByRole("button", { name: "Reset password for " + id })).toBeVisible();
     expect(screen.getByLabelText(label)).toHaveValue("");
     expect(rows()).toHaveValue(original.join("\n"));
+    expect(rows()).not.toBeVisible();
   }
 });
 
@@ -559,9 +613,16 @@ it("copies the verified question and both outcomes without exposing answers or c
     target: { value: "T1" },
   });
   expect(rows).toHaveValue(expected.map((line) => "@T1\t" + line).join("\n"));
-  expect(screen.getByText(/date applies only to the checkpoint/)).toHaveTextContent(
-    /does not change the grade/,
-  );
+  const writeText = vi.fn().mockResolvedValue(undefined);
+  vi.stubGlobal("navigator", { clipboard: { writeText } });
+  try {
+    fireEvent.click(screen.getByText("Export"));
+    fireEvent.click(screen.getByRole("button", { name: "Copy evidence text" }));
+    expect(await screen.findByText("Evidence text copied.")).toBeVisible();
+    expect(writeText).toHaveBeenCalledWith(expected.map((line) => "@T1\t" + line).join("\n"));
+  } finally {
+    vi.unstubAllGlobals();
+  }
 });
 
 it("dates each practice answer and copies only complete ordered dates with the two outcomes", async () => {
