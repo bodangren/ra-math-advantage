@@ -486,6 +486,21 @@ function generateAlignment(
     }
   }
 
+  // A lesson suggestion cannot override a documented task exception.
+  const held = new Set<string>();
+  const listed = new Set(result.exceptions.map((item) => item.skillId));
+  for (const node of alignableNodes) {
+    const exception = node.exceptions?.find((item) => item.type === "alignment");
+    if (!exception) continue;
+    if (node.id === translation && !translationReason) {
+      throw new Error(`Missing rejection rationale for ${translation}`);
+    }
+    held.add(node.id);
+    if (!listed.has(node.id)) {
+      result.exceptions.push({ skillId: node.id, reason: exception.reason });
+    }
+  }
+  result.edges = result.edges.filter((edge) => !held.has(edge.sourceId));
   return result;
 }
 

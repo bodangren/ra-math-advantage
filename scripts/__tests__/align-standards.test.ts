@@ -86,7 +86,7 @@ it("checks proposals separately from the saved course files and the teacher revi
           exceptions?: { type: string; reason: string }[];
         }[];
         edges: { sourceId: string; targetId: string; reviewStatus: string }[];
-        metadata: { alignmentStats: { missingStandards: number } };
+        metadata: { alignmentStats: { missingStandards: number; exceptions: number } };
       };
     for (const course of ["im1", "im2", "im3", "precalc"]) {
       const { nodes, edges, metadata } = readProposal(course);
@@ -95,6 +95,14 @@ it("checks proposals separately from the saved course files and the teacher revi
       expect(ids.size).toBe(nodes.length);
       expect(nodes.some((n) => n.reviewStatus === "rejected")).toBe(false);
       expect(edges.length).toBeGreaterThan(0);
+      const held = new Set(
+        nodes.filter((n) => n.exceptions?.some((e) => e.type === "alignment")).map((n) => n.id),
+      );
+      expect(
+        edges.filter((e) => held.has(e.sourceId)).map((e) => e.sourceId),
+        course,
+      ).toEqual([]);
+      expect(metadata.alignmentStats.exceptions, course).toBe(held.size);
       expect(
         edges.every(
           (e) => ids.has(e.sourceId) && ids.has(e.targetId) && e.reviewStatus === "draft",
@@ -114,11 +122,13 @@ it("checks proposals separately from the saved course files and the teacher revi
     const unlinked = im1.nodes.filter((node) =>
       node.exceptions?.some((item) => item.type === "alignment"),
     );
-    expect(
-      unlinked.filter((n) =>
-        n.exceptions?.some((item) => item.reason.startsWith("Lesson practice MP")),
-      ),
-    ).toHaveLength(50);
+    const practiceTasks = unlinked.filter((n) =>
+      /^math\.im1\.(skill|example)\.(10\.[12]|12\.[1-5]|13\.5)\./.test(n.id),
+    );
+    expect(practiceTasks).toHaveLength(50);
+    for (const task of practiceTasks) {
+      expect(report).toContain(task.id + " — Lesson practice MP");
+    }
     for (const node of unlinked) {
       expect(im1.edges.some((e) => e.sourceId === node.id)).toBe(false);
     }

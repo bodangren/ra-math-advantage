@@ -317,12 +317,20 @@ Run `node --import tsx scripts/generate-course-edges.ts` from the repository roo
 
 | Course | Skills without a link or exception | Worked examples without a link or exception |
 |---|---:|---:|
-| IM1 | 369 | 32 |
-| IM2 | 6 | 4 |
+| IM1 | 360 | 32 |
+| IM2 | 6 | 3 |
 | IM3 | 0 | 0 |
 | AP Precalculus | 0 | 0 |
 
-The command exits with status 1 while these 411 records remain open. These counts refer to the local files. The [shared candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `3295a75` contains links for 402 records and exceptions for nine. Use the [restored IM1 matches](./hs-im1-restored-review.md) with the candidate identifier map. Keep the two rejected translation codes off the teacher report. Do not give credit for a worked example.
+The command exits with status 1. Of the original 411 local records, 401 still need review. Compare them with the [shared candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `3295a75`. Use the [restored IM1 matches](./hs-im1-restored-review.md) with the candidate identifier map. A link to part of a standard cannot establish mastery of the full standard.
+
+IM1 now records nine alignment exceptions. The three Lesson 1.1 translation tasks use numbers. They do not test whole-number exponents or letters that represent numbers. Keep both rejected codes off the skill. Check the separate source example with letters on its own. Eight geometry skills also have specific reasons for withholding content credit.
+
+IM2 now records 124 alignment exceptions. Example 13.5.028 asks students to solve a cosecant inequality. The other 123 records still need content review. Three restored examples in Lessons 4.7 and 4.8 already have draft links. The catalog keeps those links in review and removes their obsolete exceptions.
+
+The [proposal check](../../../scripts/__tests__/align-standards.test.ts) keeps lesson codes off tasks with alignment exceptions in all four courses. The IM1 proposal includes 44 additional explanations from lessons that focus on mathematical practice. These proposals change no course file.
+
+The saved IM1 teacher report now lists 871 distinct pairs of records and standards. The old count of 910 included 25 rejected entries, six withdrawn links and eight repeats. Of the 871 pairs, 653 refer to worked examples. The review file preserves disabled records without the rejected codes. A worked example does not establish student mastery. These file checks do not verify live grades.
 
 The check found two duplicate links in IM1 Lesson 10.4. Each distance skill now has one link to the lesson. Each link cites the worksheet problems. The check keeps the reviewed IM2 prerequisite, IM3 rendering information and AP practice generators.
 
@@ -2798,7 +2806,7 @@ The second local check covered both pages of the administration list. It found 5
 
 **Grading.** Follow the [practice requirements](./spec.md). The server checks supported answers. A teacher checks explanations and proofs against a rubric when the software cannot verify them. The [preliminary artificial intelligence grading pilot](./bm2-workbook-scope.md) covers Business Math workbooks only. The [math evaluation plan](../../archive/openrouter-sdk-ai-layer_20261114/spec.md#follow-up-work) reserves a later evaluation against work that teachers have graded. The high school courses have no active artificial intelligence grader. A checkpoint score cannot establish mastery of a whole standard.
 
-**IM2 standards.** Check existing records before migration. The revised seed preserves local edits. The description of A-REI.B.4 now includes the derivation, the solution methods and complex roots. Keep four local examples open. Examples 13.4.021 and 13.4.022 apply identities. Neither proves them. Example 13.5.028 uses a cosecant inequality. Example 13.5.030 uses the tangent period. The local list lacks F-TF.A.3 and F-TF.A.4. Preserve the component links and the alignment exception in the shared graph.
+**IM2 standards.** Check existing records before migration. The revised seed preserves local edits. The description of A-REI.B.4 now includes the derivation, the solution methods and complex roots. Keep three local examples open. Examples 13.4.021 and 13.4.022 apply identities. Neither proves them. Example 13.5.030 uses the tangent period. Example 13.5.028 now has a local alignment exception for the cosecant inequality. The local list lacks F-TF.A.3 and F-TF.A.4. Preserve the component links and the alignment exception in the shared graph.
 
 ### Saved IM1 practice on 21 December
 
