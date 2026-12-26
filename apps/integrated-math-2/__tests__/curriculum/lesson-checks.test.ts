@@ -4,7 +4,7 @@ import questions from "../../curriculum/questions.json";
 import reviews from "../../curriculum/checkpoint-review.json";
 import { lessonChecks } from "../../lib/lesson-checks";
 
-it("places 28 checks and keeps the algebraic methods in Lesson 9.5", () => {
+it("places 29 checks and keeps the algebraic methods in Lesson 9.5", () => {
   expect(
     Object.fromEntries(
       Object.entries(lessonChecks).map(([slug, checks]) => [
@@ -25,7 +25,7 @@ it("places 28 checks and keeps the algebraic methods in Lesson 9.5", () => {
       "Integrated Math 2, Lesson 12.4",
       "Integrated Math 2, Lesson 12.5",
     ],
-    "module-12-lesson-9": ["Integrated Math 2, Lesson 12.9"],
+    "module-12-lesson-9": ["Integrated Math 2, Lesson 12.9", "Integrated Math 1, Lesson 3.2"],
     "module-8-lesson-1": ["Integrated Math 1, Lesson 3.1", "Integrated Math 1, Lesson 6.1"],
     "module-8-lesson-2": ["Integrated Math 2, Lesson 8.1"],
     "module-8-lesson-3": ["Integrated Math 1, Lesson 3.5"],
@@ -49,7 +49,7 @@ it("places 28 checks and keeps the algebraic methods in Lesson 9.5", () => {
 
 it("gives a fresh earlier check and a new target without repeating a checkpoint or review", () => {
   const checks = new Set(Object.values(lessonChecks).flat());
-  expect(checks.size).toBe(28);
+  expect(checks.size).toBe(29);
   const prompts = new Set([
     ...Object.values(questions).map((question) => question.prompt),
     ...Object.values(reviews).flatMap((review) => [review.step.prompt, review.retry.prompt]),
@@ -250,6 +250,22 @@ it("distinguishes conditional counts, feasible vertices and whole-number inputs"
   ]);
   expect(answers("module-12-lesson-9")).toEqual(["7n − 30", "3x + 9", "2x² − 3x + 2", "6n + 18"]);
 });
+
+it("checks the input order and separates a product from a composition in Lesson 12.9", () => {
+  const check = lessonChecks["module-12-lesson-9"][1];
+  const labels = (t: number) => 3 * t;
+  const cost = (n: number) => 2 * n + 5;
+  const height = (t: number) => 5 * t;
+  const reading = (x: number) => 2 * x + 3;
+  expect(check.entry.answer).toBe(`c(p(4)) = ${cost(labels(4))}`);
+  expect(check.returnTask.answer).toBe(`r(h(2)) = ${reading(height(2))}`);
+  expect(check.entry.choiceChecks?.[`p(c(4)) = ${labels(cost(4))}`]).toContain("minutes");
+  expect(check.returnTask.choiceChecks?.[`h(r(2)) = ${height(reading(2))}`]).toContain("height");
+  expect(check.step.answer).toBe(String(2 * 3 + 1));
+  expect(check.retry.answer).toBe(String(3 * 5 - 2));
+  expect(confirmation("12.9", 1)).toBe(`w(4) × h(4) = ${(4 + 2) * (2 * 4 + 1)}`);
+});
+
 it("checks combining like terms separately from distribution and radical simplification", () => {
   expect(answers("module-10-lesson-6", 0)).toEqual(["6√3 + 2√5", "5√7", "−3√2", "2√2 − √3"]);
   expect(answers("module-10-lesson-6", 1)).toEqual(["6 + 3√10", "6√6", "7 − 2√7", "10 − 4√15"]);
@@ -300,7 +316,7 @@ it("gives each incorrect entry and return choice its own mathematical check", ()
       }
     }
   }
-  expect(prompts.size).toBe(150);
+  expect(prompts.size).toBe(154);
 });
 
 it("distinguishes an endpoint, a reversed condition and a missing square root", () => {
@@ -383,6 +399,15 @@ it("checks the missed operation without repeating a correct part of the answer",
       "(4, −2)",
     ],
     ["module-12-lesson-5", 2, ["−1 and 7"], ["−7 and 3"], "shift", "(x − 6)²", "(y + 5)²"],
+    [
+      "module-12-lesson-9",
+      1,
+      ["p(4) × c(4) = 156"],
+      ["h(2) × r(2) = 70"],
+      "composition",
+      "7",
+      "9",
+    ],
   ] as const;
   const seen = new Set(
     Object.values(lessonChecks)

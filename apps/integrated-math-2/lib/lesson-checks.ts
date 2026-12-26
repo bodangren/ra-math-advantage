@@ -94,6 +94,24 @@ const coordinates = {
   },
 };
 
+const composition = {
+  earlierLesson: "This lesson, composition and multiplication",
+  step: {
+    prompt: "Suppose f(2) = 3, g(2) = 5 and g(3) = 7. What is g(f(2))?",
+    choices: ["15", "7", "5"],
+    answer: "7",
+    explanation:
+      "Use f(2) = 3 as the input to g. Then g(3) = 7. Multiplying the two outputs at 2 gives 15.",
+  },
+  retry: {
+    prompt: "Suppose u(4) = 6, v(4) = 3 and v(6) = 9. What is v(u(4))?",
+    choices: ["9", "3", "18"],
+    answer: "9",
+    explanation:
+      "Start with u(4) = 6. Use 6 as the input to v to get 9. The product u(4) × v(4) is 18.",
+  },
+};
+
 const squareShift = {
   earlierLesson: "This lesson, the sign of the shift in a square",
   step: {
@@ -1745,6 +1763,61 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         },
         explanation:
           "Use the same number of kits for both costs. Add 4n + 10 and 2n + 8 to get 6n + 18 for whole n from 1 to 25.",
+      },
+    },
+    {
+      title: "Choose between multiplication and composition",
+      earlierLesson: "Integrated Math 1, Lesson 3.2",
+      entry: {
+        prompt:
+          "A printer makes p(t) = 3t labels in t minutes. Packing n labels costs c(n) = 2n + 5 cents. Which expression gives the packing cost in cents after 4 minutes?",
+        choices: ["p(4) × c(4) = 156", "p(c(4)) = 39", "c(p(4)) = 29"],
+        answer: "c(p(4)) = 29",
+        choicePractice: { "p(4) × c(4) = 156": composition },
+        choiceChecks: {
+          "p(4) × c(4) = 156":
+            "The product uses 4 as both a time and a label count. Which output gives the number of labels to pack?",
+          "p(c(4)) = 39":
+            "Which function takes minutes as its input? Start with the time on the printer.",
+        },
+        explanation:
+          "The printer makes p(4) = 12 labels. Use 12 as the input to the cost function. Packing costs c(12) = 29 cents.",
+      },
+      step: {
+        prompt: "If g(x) = 2x + 1, what input does f receive in f(g(3))?",
+        choices: ["3", "7", "6"],
+        answer: "7",
+        explanation:
+          "Evaluate the inner function first. Its output g(3) = 2 × 3 + 1 = 7 goes into f.",
+      },
+      retry: {
+        prompt: "If a(x) = 3x − 2, what input does b receive in b(a(5))?",
+        choices: ["13", "5", "15"],
+        answer: "13",
+        explanation: "The inner function gives a(5) = 3 × 5 − 2 = 13. The next step is b(13).",
+      },
+      confirmation: {
+        prompt:
+          "A rectangular print of size n has width w(n) = n + 2 cm and height h(n) = 2n + 1 cm. Which expression gives the area in square centimeters for size 4?",
+        choices: ["h(w(4)) = 13", "w(4) × h(4) = 54", "w(h(4)) = 11"],
+        answer: "w(4) × h(4) = 54",
+        explanation:
+          "Both dimensions use size 4. The width is 6 cm and the height is 9 cm. Multiply the lengths to get 54 square centimeters.",
+      },
+      returnTask: {
+        prompt:
+          "A lift reaches height h(t) = 5t meters after t seconds. At height x meters, a sensor gives the reading r(x) = 2x + 3. Which expression gives the reading after 2 seconds?",
+        choices: ["r(h(2)) = 23", "h(2) × r(2) = 70", "h(r(2)) = 35"],
+        answer: "r(h(2)) = 23",
+        choicePractice: { "h(2) × r(2) = 70": composition },
+        choiceChecks: {
+          "h(2) × r(2) = 70":
+            "The factor r(2) gives the reading at 2 meters. How high is the lift after 2 seconds?",
+          "h(r(2)) = 35":
+            "The sensor takes height as its input. Which rule converts seconds to meters first?",
+        },
+        explanation:
+          "After 2 seconds the lift reaches h(2) = 10 meters. Use 10 as the sensor input to get r(10) = 23.",
       },
     },
   ],
