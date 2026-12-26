@@ -1228,3 +1228,13 @@ On 26 December 2026, two complete Chrome runs used separate synthetic students. 
 The first run stopped when the local server returned HTTP 500 for the Week 7 activity. Other checks were running at the same time. The cause is unknown. Both repeat runs passed with the same build after the other checks finished. Check activity loading during simultaneous student and teacher use on the school network before release.
 
 The regression run passed 334 tests in 53 files. The four measured files had 100 percent line coverage. Format, lint, type checks, builds and Measure Doctor passed. The browser used manual grades. The paid trial and production release remain open.
+
+## Week 7 recovery
+
+On 26 December 2026, the local Chrome test simulated two server errors for a signed-in student. The first error stopped the activity download. The second error stopped the saved workbook download. The student used Enter and Space to retry the two reads. The original teacher grade appeared. The database query returned one attempt and one history entry. The teacher checked all 14 capstone records in the gradebook. The 56 skills received no credit from group work.
+
+Activity and workbook reads now stop after 20 seconds. Select Retry activity to load only that activity. A workbook retry requests only the saved work. During Check review, the student must wait before starting a revision. A missing or earlier result cannot replace the pending attempt. The tests verified the saved formula after a timeout. They also verified a delayed review, a missing response and a later teacher grade.
+
+The activity route logs only the step that failed. The original Week 7 error remains unexplained. Check simultaneous student and teacher access on the school network. For publication, keep builds and tests separate. The local publication exceeded the execution limit during a build. The function ran for 1.71 seconds. The repeat after the build took 0.66 seconds of function time. It published all 101 entries on the same local database. Verify the limit on the release target.
+
+The local run passed 409 tests in 60 files. The measured routes and components had 94.54 percent line coverage. Format, lint, type checks, builds and Measure Doctor passed. The browser used synthetic work and manual grades.
