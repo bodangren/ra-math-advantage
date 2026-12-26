@@ -1,4 +1,4 @@
-import { Footer as FooterBase } from "@math-platform/app-shell/layout";
+import { CourseFooter } from "@math-platform/app-shell/layout";
 
 const sections = [
   {
@@ -19,14 +19,12 @@ const sections = [
 
 export function Footer() {
   return (
-    <FooterBase
+    <CourseFooter
       brandName="Integrated Math 2"
-      brandDescription="An interactive course platform for Integrated Math 2."
       brandIcon="2"
       sections={sections}
       copyright="© 2026 Daniel Bodanske"
       bgClassName="bg-[#242220]"
-      accentColor="oklch(0.55 0.19 40)"
     />
   );
 }

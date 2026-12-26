@@ -310,6 +310,11 @@ it("puts the unfinished lesson and list before the closed class form", async () 
   query.mockResolvedValueOnce([first, second]);
   render(await StudentDashboard({ searchParams: Promise.resolve({}) }));
   const resume = screen.getByRole("link", { name: /Continue Afternoon/ });
+  expect(screen.getByRole("heading", { name: "Dashboard", level: 1 })).toBeVisible();
+  expect(screen.getAllByRole("link").slice(0, 2)).toEqual([
+    resume,
+    screen.getByRole("link", { name: "Practice" }),
+  ]);
   const list = screen.getByRole("list");
   const summary = screen.getByText("Join another class");
   const code = screen.getByLabelText("Class code");

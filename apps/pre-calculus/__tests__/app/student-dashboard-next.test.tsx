@@ -45,6 +45,8 @@ async function show(data: object, status = "ready_for_practice", approved: strin
   });
   const { container } = render(await Dashboard());
   expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+  expect(screen.getByRole("heading", { level: 1, name: "Dashboard" })).toBeVisible();
+  expect(screen.getAllByRole("link")[0]).toBe(container.querySelector("a.btn-primary"));
   expect(container.querySelectorAll("a.btn-primary")).toHaveLength(1);
   expect(container.querySelector("form")).toBeNull();
   return container.querySelector("a.btn-primary");

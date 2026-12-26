@@ -15,18 +15,8 @@ export default function ForgotPasswordPage() {
         </p>
       </div>
 
-      <div className="rounded-md border border-border bg-card px-4 py-3 text-sm text-card-foreground">
-        <p>
-          This platform does not use email-based password recovery. Ask your teacher or school
-          administrator to reset your password for you.
-        </p>
-      </div>
-
       <div className="text-center">
-        <Link
-          href="/auth/login"
-          className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-        >
+        <Link href="/auth/login" className="inline-flex min-h-11 items-center text-sm underline">
           Back to Sign In
         </Link>
       </div>

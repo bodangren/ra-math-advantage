@@ -5,7 +5,7 @@ vi.mock("@math-platform/app-shell/layout", () => ({
   CourseHeader: ({ brandIcon }: { brandIcon: string }) => (
     <span data-testid="header-icon">{brandIcon}</span>
   ),
-  Footer: ({ brandIcon }: { brandIcon: string }) => (
+  CourseFooter: ({ brandIcon }: { brandIcon: string }) => (
     <span data-testid="footer-icon">{brandIcon}</span>
   ),
 }));

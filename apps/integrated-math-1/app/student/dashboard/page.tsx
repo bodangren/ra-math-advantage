@@ -1,3 +1,4 @@
+import { StudentDashboardLayout } from "@math-platform/app-shell/layout";
 import Link from "next/link";
 import type { FunctionReturnType } from "convex/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
@@ -23,39 +24,75 @@ export default async function StudentDashboard({
   const claims = await requireStudentSessionClaims("/student/dashboard");
   const join = (await searchParams)?.join;
   const classes = await loadClasses(claims.sub);
+  const assigned = classes.flatMap((cls) =>
+    cls.assignments.map((task) => ({ ...task, className: cls.name })),
+  );
+  const next =
+    assigned.find((task) => task.checkpoint === "in_progress") ??
+    assigned.find((task) => task.checkpoint === "not_started");
+  const lessonPath = (task: (typeof classes)[number]["assignments"][number]) =>
+    `/curriculum/${task.slug}?assignment=${task.id}#${task.checkpoint === "in_progress" ? "checkpoint" : "practice"}`;
+  const form = (
+    <form action={joinClass} className="flex flex-wrap items-end gap-3">
+      <label className="min-w-0 flex-1 basis-56" htmlFor="class-code">
+        Class code
+        <input
+          id="class-code"
+          className="mt-1 block w-full rounded-md border px-3 py-2"
+          name="classCode"
+          required
+          minLength={8}
+          maxLength={80}
+          autoComplete="off"
+        />
+      </label>
+      <button type="submit" className="btn-secondary">
+        Join class
+      </button>
+    </form>
+  );
   return (
-    <section className="max-w-3xl mx-auto px-6 py-16">
-      <p className="text-secondary-text mb-2">Integrated Math 1</p>
-      <h1 className="text-primary-text font-display text-3xl font-bold">Student dashboard</h1>
+    <StudentDashboardLayout
+      nextWork={
+        <>
+          {join === "joined" && <p role="status">You are enrolled in the class.</p>}
+          {join === "closed" && (
+            <p role="alert">Enrollment is closed. Ask your teacher for help.</p>
+          )}
+          {join === "limited" && <p role="alert">Too many attempts. Wait one minute.</p>}
+          {join === "invalid" && <p role="alert">Check the class code with your teacher.</p>}
+          {join === "unavailable" && <p role="alert">Could not join the class. Try again.</p>}
+
+          {next && (
+            <Link className="btn-primary inline-block max-w-full" href={lessonPath(next)}>
+              {next.checkpoint === "in_progress" ? "Continue" : "Start"} {next.className} ·{" "}
+              {lessonName(next)}
+            </Link>
+          )}
+          {!assigned.length && (
+            <section aria-labelledby="join-class-heading" className="space-y-3">
+              <h2 id="join-class-heading" className="text-xl font-semibold">
+                Join a class
+              </h2>
+              {form}
+            </section>
+          )}
+        </>
+      }
+      practice={
+        <Link href="/student/practice" className="btn-secondary inline-flex min-h-11 items-center">
+          Open daily practice
+        </Link>
+      }
+    >
       <section
-        className="my-8 space-y-4 rounded-panel border border-subtle bg-surface p-6 [overflow-wrap:anywhere]"
+        className="space-y-4 rounded-panel border border-subtle bg-surface p-5"
         aria-labelledby="classes"
       >
         <h2 id="classes" className="text-2xl font-display font-semibold">
           Class lessons
         </h2>
-        <form action={joinClass} className="flex flex-wrap items-end gap-3">
-          <label className="min-w-0 flex-1 basis-56" htmlFor="class-code">
-            Class code
-            <input
-              id="class-code"
-              className="mt-1 block w-full rounded-md border px-3 py-2"
-              name="classCode"
-              required
-              minLength={8}
-              maxLength={80}
-              autoComplete="off"
-            />
-          </label>
-          <button type="submit" className="btn-secondary">
-            Join class
-          </button>
-        </form>
-        {join === "joined" && <p role="status">You are enrolled in the class.</p>}
-        {join === "closed" && <p role="alert">Enrollment is closed. Ask your teacher for help.</p>}
-        {join === "limited" && <p role="alert">Too many attempts. Wait one minute.</p>}
-        {join === "invalid" && <p role="alert">Check the class code with your teacher.</p>}
-        {join === "unavailable" && <p role="alert">Could not join the class. Try again.</p>}
+        {!classes.length && <p>Enter your class code to see assigned lessons.</p>}
         {classes.length > 0 && (
           <p>Open a lesson here to share your answers with the class teacher.</p>
         )}
@@ -69,10 +106,9 @@ export default async function StudentDashboard({
                 {cls.assignments.map((task) => (
                   <li key={task.id} className="flex flex-wrap items-center justify-between gap-x-4">
                     <Link
-                      href={`/curriculum/${task.slug}?assignment=${task.id}#${task.checkpoint === "in_progress" ? "checkpoint" : "practice"}`}
+                      href={lessonPath(task)}
                       className="inline-block py-3 font-semibold underline"
                     >
-                      {task.checkpoint === "in_progress" && "Continue "}
                       {lessonName(task)}
                     </Link>
                     <span className="text-sm text-secondary-text">
@@ -85,19 +121,15 @@ export default async function StudentDashboard({
           </div>
         ))}
       </section>
-      <div className="my-8 rounded-panel border border-subtle bg-surface p-6">
-        <h2 className="text-2xl font-display font-semibold mb-3">Daily practice</h2>
-        <p className="text-secondary-text mb-6">
-          Open your practice session to see the activities available today. If you need help, review
-          the steps and try the question again.
-        </p>
-        <Link href="/student/practice" className="btn-primary">
-          Open daily practice
-        </Link>
-      </div>
+      {assigned.length > 0 && (
+        <details open={!!join && join !== "joined"} className="space-y-3">
+          <summary className="cursor-pointer text-xl font-semibold">Join another class</summary>
+          {form}
+        </details>
+      )}
       <Link href="/curriculum" className="btn-secondary">
         View curriculum
       </Link>
-    </section>
+    </StudentDashboardLayout>
   );
 }

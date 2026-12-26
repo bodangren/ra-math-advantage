@@ -11,7 +11,7 @@ describe("ForgotPasswordPage", () => {
   it("renders informational message about contacting teacher", async () => {
     const { default: ForgotPasswordPage } = await import("@/app/auth/forgot-password/page");
     render(React.createElement(ForgotPasswordPage));
-    expect(screen.getByText(/contact your teacher/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/teacher|administrator/i)).toHaveLength(1);
   });
 
   it("has a link back to login", async () => {

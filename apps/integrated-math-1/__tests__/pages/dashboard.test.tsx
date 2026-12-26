@@ -33,6 +33,9 @@ it("connects a signed-in student to daily practice and the course outline", asyn
   );
   expect(screen.getByRole("link", { name: /curriculum/i })).toHaveAttribute("href", "/curriculum");
   expect(screen.queryByText(/coming soon/i)).toBeNull();
+  expect(screen.getByRole("heading", { name: "Dashboard", level: 1 })).toBeVisible();
+  expect(screen.queryByText(/If you need help/)).toBeNull();
+  expect(screen.getByLabelText("Class code")).toBeVisible();
 });
 it.each(["teacher", "admin"])("routes the %s to the existing confirmation page", async (role) => {
   session(role);
@@ -66,7 +69,14 @@ it("opens a class checkpoint separately from personal practice", async () => {
     },
   ]);
   render(await Dashboard({ searchParams: Promise.resolve({ join: "joined" }) }));
-  expect(screen.getByLabelText("Class code")).toBeVisible();
+  const [next, practice] = screen.getAllByRole("link");
+  expect(next).toHaveAttribute(
+    "href",
+    "/curriculum/module-4-lesson-2?assignment=started#checkpoint",
+  );
+  expect(next).toHaveAccessibleName(/Continue.*Algebra/);
+  expect(practice).toHaveAttribute("href", "/student/practice");
+  expect(screen.getByLabelText("Class code")).not.toBeVisible();
   expect(screen.getByText("You are enrolled in the class.")).toBeVisible();
   expect(screen.getByRole("link", { name: /3\.2 Equations/ })).toHaveAttribute(
     "href",
@@ -79,7 +89,7 @@ it("opens a class checkpoint separately from personal practice", async () => {
   expect(screen.getByText("Checkpoint not started")).toBeVisible();
   expect(screen.getByText("Checkpoint in progress")).toBeVisible();
   expect(screen.getByText("Checkpoint solved")).toBeVisible();
-  expect(screen.getByRole("link", { name: /Continue.*4\.2 Rate of Change/ })).toHaveAttribute(
+  expect(screen.getByRole("link", { name: "4.2 Rate of Change" })).toHaveAttribute(
     "href",
     "/curriculum/module-4-lesson-2?assignment=started#checkpoint",
   );

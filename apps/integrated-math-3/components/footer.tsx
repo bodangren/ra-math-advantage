@@ -1,4 +1,4 @@
-import { Footer as SharedFooter } from "@math-platform/app-shell/layout";
+import { CourseFooter } from "@math-platform/app-shell/layout";
 
 const sections = [
   {
@@ -24,12 +24,10 @@ const sections = [
  */
 export function Footer() {
   return (
-    <SharedFooter
+    <CourseFooter
       brandName="Integrated Math 3"
-      brandDescription="An interactive textbook for Integrated Math 3."
       brandIcon="∫"
       copyright="© 2025 Daniel Bodanske"
-      accentColor="oklch(0.46 0.18 264)"
       bgClassName="bg-slate-dark"
       sections={sections}
     />

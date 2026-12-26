@@ -1,4 +1,4 @@
-import { Footer as FooterBase } from "@math-platform/app-shell/layout";
+import { CourseFooter } from "@math-platform/app-shell/layout";
 
 const sections = [
   {
@@ -19,13 +19,11 @@ const sections = [
 
 export function Footer() {
   return (
-    <FooterBase
+    <CourseFooter
       brandName="AP Precalculus"
-      brandDescription="An interactive course platform for AP Precalculus."
       brandIcon="∫"
       sections={sections}
       copyright="© 2026 Daniel Bodanske"
-      accentColor="oklch(0.55 0.20 275)"
     />
   );
 }

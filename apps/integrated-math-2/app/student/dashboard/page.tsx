@@ -1,3 +1,4 @@
+import { StudentDashboardLayout } from "@math-platform/app-shell/layout";
 import Link from "next/link";
 import { requireStudentSessionClaims } from "@/lib/auth/server";
 import type { Id } from "@/convex/_generated/dataModel";
@@ -44,48 +45,54 @@ export default async function StudentDashboard({
     </form>
   );
   return (
-    <div className="max-w-4xl mx-auto px-6 py-12">
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl font-display">My lessons</h1>
-        <Link className="btn-secondary min-h-11" href="/student/practice">
+    <StudentDashboardLayout
+      nextWork={
+        <>
+          {join === "joined" && (
+            <p className="mb-4" role="status">
+              You are enrolled in the class.
+            </p>
+          )}
+          {joinError && (
+            <p className="mb-4" role="alert">
+              {joinError}
+            </p>
+          )}
+          {next && (
+            <p className="mb-6">
+              <Link
+                className="btn-primary inline-block max-w-full [overflow-wrap:anywhere]"
+                href={lessonPath(next)}
+              >
+                Continue {next.className} · {next.title}
+              </Link>
+            </p>
+          )}
+          {lessons.length === 0 && (
+            <>
+              <section className="card-surface p-5 mb-6" aria-labelledby="join-class-heading">
+                <h2 id="join-class-heading" className="text-xl">
+                  Join a class
+                </h2>
+                {form}
+              </section>
+              <p>
+                No lessons are available yet. If you have joined a class, ask your teacher to assign
+                a lesson.
+              </p>
+            </>
+          )}
+        </>
+      }
+      practice={
+        <Link className="btn-secondary inline-flex items-center min-h-11" href="/student/practice">
           Practice
         </Link>
-      </div>
-      {join === "joined" && (
-        <p className="mb-4" role="status">
-          You are enrolled in the class.
-        </p>
-      )}
-      {joinError && (
-        <p className="mb-4" role="alert">
-          {joinError}
-        </p>
-      )}
-      {next && (
-        <p className="mb-6">
-          <Link
-            className="btn-primary inline-block max-w-full [overflow-wrap:anywhere]"
-            href={lessonPath(next)}
-          >
-            Continue {next.className} · {next.title}
-          </Link>
-        </p>
-      )}
-      {lessons.length === 0 ? (
+      }
+    >
+      {lessons.length > 0 && (
         <>
-          <section className="card-surface p-5 mb-6" aria-labelledby="join-class-heading">
-            <h2 id="join-class-heading" className="text-xl">
-              Join a class
-            </h2>
-            {form}
-          </section>
-          <p>
-            No lessons are available yet. If you have joined a class, ask your teacher to assign a
-            lesson.
-          </p>
-        </>
-      ) : (
-        <>
+          <h2 className="text-2xl font-display">My lessons</h2>
           <ul className="space-y-4">
             {lessons.map((lesson) => (
               <li className="card-surface p-5 [overflow-wrap:anywhere]" key={lesson.assignmentId}>
@@ -110,6 +117,6 @@ export default async function StudentDashboard({
           </details>
         </>
       )}
-    </div>
+    </StudentDashboardLayout>
   );
 }

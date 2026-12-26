@@ -11,6 +11,18 @@ describe("Practice test selection", () => {
     const { container } = render(await StudyHubPage());
     expect(requireStudent).toHaveBeenCalledWith("/student/study");
     expect(container.firstElementChild).toHaveClass("px-4");
+    const modes = screen.getAllByRole("link");
+    expect(modes.map((link) => link.getAttribute("href"))).toEqual(
+      ["practice-tests", "flashcards", "matching", "review", "speed-round"].map(
+        (item) => "/student/study/" + item,
+      ),
+    );
+    expect(new Set(modes.map((item) => item.className)).size).toBe(1);
+    for (const mode of modes) {
+      expect(mode.querySelectorAll("p")).toHaveLength(1);
+      expect(mode.querySelector("p")!.textContent!.length).toBeLessThanOrEqual(60);
+      expect(mode.textContent).not.toMatch(/\p{Extended_Pictographic}/u);
+    }
     expect(screen.getByRole("link", { name: /Practice Tests/i })).toHaveAttribute(
       "href",
       "/student/study/practice-tests",

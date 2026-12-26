@@ -1,3 +1,4 @@
+import { StudentDashboardLayout } from "@math-platform/app-shell/layout";
 import { practiceFeedback, uncountedPractice } from "@/lib/practice/submission-client";
 import { OptionalPracticeLink } from "@/components/student/OptionalPracticeLink";
 import { dashboardChecks } from "@/lib/practice/dashboard-checks";
@@ -68,9 +69,39 @@ export default async function StudentDashboard() {
     : null;
 
   return (
-    <div className="mx-auto max-w-4xl space-y-7 px-4 py-7 sm:px-6 sm:py-10">
-      <header className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl">AP Precalculus</h1>
+    <StudentDashboardLayout
+      nextWork={
+        <section
+          aria-labelledby="next"
+          className="rounded-panel border border-strong bg-panel p-5 sm:p-6"
+        >
+          <h2 id="next" className="text-sm font-semibold text-accent-light">
+            Next
+          </h2>
+          <p className="mt-2 text-xl font-semibold">
+            {review
+              ? review.title
+              : lesson
+                ? `${lesson.topic} ${lesson.title}`
+                : "Choose a lesson to review."}
+          </p>
+          {review ? (
+            <p className="mt-1 text-text-secondary">
+              Due now ·{" "}
+              {review.mode === "guided_practice" ? "Guided practice" : "Independent practice"}
+            </p>
+          ) : lesson ? (
+            <p className="mt-1 text-text-secondary">
+              {assignment ? `Assigned by ${assignment.className}. ` : ""}You have not saved a
+              reflection for this lesson.
+            </p>
+          ) : null}
+          <Link className="btn-primary mt-5 inline-block" href={href}>
+            {review ? "Start review" : lesson ? "Open lesson" : "All lessons"}
+          </Link>
+        </section>
+      }
+      practice={
         <nav className="flex flex-wrap gap-4" aria-label="Course work">
           {(review || lesson) && (
             <Link href="/student/lessons" className="underline">
@@ -81,36 +112,8 @@ export default async function StudentDashboard() {
             My written work
           </Link>
         </nav>
-      </header>
-      <section
-        aria-labelledby="next"
-        className="rounded-panel border border-strong bg-panel p-5 sm:p-6"
-      >
-        <h2 id="next" className="text-sm font-semibold text-accent-light">
-          Next
-        </h2>
-        <p className="mt-2 text-xl font-semibold">
-          {review
-            ? review.title
-            : lesson
-              ? `${lesson.topic} ${lesson.title}`
-              : "Choose a lesson to review."}
-        </p>
-        {review ? (
-          <p className="mt-1 text-text-secondary">
-            Due now ·{" "}
-            {review.mode === "guided_practice" ? "Guided practice" : "Independent practice"}
-          </p>
-        ) : lesson ? (
-          <p className="mt-1 text-text-secondary">
-            {assignment ? `Assigned by ${assignment.className}. ` : ""}You have not saved a
-            reflection for this lesson.
-          </p>
-        ) : null}
-        <Link className="btn-primary mt-5 inline-block" href={href}>
-          {review ? "Start review" : lesson ? "Open lesson" : "All lessons"}
-        </Link>
-      </section>
+      }
+    >
       <div className="grid gap-6 sm:grid-cols-2">
         <section>
           <h2 className="text-lg">Assigned lessons</h2>
@@ -233,6 +236,6 @@ export default async function StudentDashboard() {
           </div>
         </section>
       )}
-    </div>
+    </StudentDashboardLayout>
   );
 }

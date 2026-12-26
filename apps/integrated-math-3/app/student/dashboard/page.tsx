@@ -1,3 +1,4 @@
+import { StudentDashboardLayout } from "@math-platform/app-shell/layout";
 import Link from "next/link";
 import { requireStudentSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
@@ -50,55 +51,47 @@ export default async function StudentDashboardPage() {
   );
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6 px-4 sm:px-6 py-6">
-      <div className="space-y-1">
-        <p className="text-sm text-muted-foreground font-mono-num">
-          Welcome back, {claims.username}
-        </p>
-        <h1
-          className="text-3xl font-display font-bold text-foreground"
-          data-testid="student-dashboard-heading"
-        >
-          Dashboard
-        </h1>
-      </div>
+    <StudentDashboardLayout
+      nextWork={
+        <>
+          {vm.nextLesson && vm.continueUrl && (
+            <section className="rounded-xl border border-primary/30 bg-primary/5 p-4 sm:p-6 space-y-3">
+              <h2 className="font-display text-xl font-semibold text-foreground">
+                {vm.nextLesson.lessonNumber && (
+                  <span className="font-mono-num text-primary">
+                    Lesson {vm.nextLesson.lessonNumber} ·{" "}
+                  </span>
+                )}
+                {vm.nextLesson.title}
+              </h2>
+              <Link
+                href={vm.continueUrl}
+                className="inline-flex min-h-11 items-center rounded-md px-5 py-2 text-sm font-medium text-primary-foreground bg-primary hover:opacity-90 transition-opacity"
+              >
+                Continue<span className="sr-only"> to {vm.nextLesson.title}</span>
+              </Link>
+            </section>
+          )}
 
-      {vm.nextLesson && vm.continueUrl && (
-        <section className="rounded-xl border border-primary/30 bg-primary/5 p-4 sm:p-6 space-y-3">
-          <h2 className="font-display text-xl font-semibold text-foreground">
-            {vm.nextLesson.lessonNumber && (
-              <span className="font-mono-num text-primary">
-                Lesson {vm.nextLesson.lessonNumber} ·{" "}
-              </span>
-            )}
-            {vm.nextLesson.title}
-          </h2>
-          <Link
-            href={vm.continueUrl}
-            className="inline-flex min-h-11 items-center rounded-md px-5 py-2 text-sm font-medium text-primary-foreground bg-primary hover:opacity-90 transition-opacity"
-          >
-            Continue<span className="sr-only"> to {vm.nextLesson.title}</span>
-          </Link>
-        </section>
-      )}
-
-      {vm.allLessonsComplete && (
-        <section className="rounded-xl border border-primary/30 bg-primary/5 p-4 sm:p-6">
-          <h2 className="font-display text-xl font-semibold text-foreground">
-            All lessons complete
-          </h2>
-          {studyHub}
-        </section>
-      )}
-
-      {/* Daily Practice */}
-      <DailyPracticeCard
-        dueCount={practiceStats?.dueCount ?? 0}
-        streak={practiceStats?.streak ?? 0}
-        lastPracticedAt={practiceStats?.lastPracticedAt ?? null}
-        reviewLoadState={practiceStats?.reviewLoadState ?? "normal"}
-      />
-
+          {vm.allLessonsComplete && (
+            <section className="rounded-xl border border-primary/30 bg-primary/5 p-4 sm:p-6">
+              <h2 className="font-display text-xl font-semibold text-foreground">
+                All lessons complete
+              </h2>
+              {studyHub}
+            </section>
+          )}
+        </>
+      }
+      practice={
+        <DailyPracticeCard
+          dueCount={practiceStats?.dueCount ?? 0}
+          streak={practiceStats?.streak ?? 0}
+          lastPracticedAt={practiceStats?.lastPracticedAt ?? null}
+          reviewLoadState={practiceStats?.reviewLoadState ?? "normal"}
+        />
+      }
+    >
       <RecommendedNextPanel recommendedNext={recommendedNext} />
 
       <nav aria-label="Study links" className="flex gap-6 text-sm font-medium text-primary">
@@ -210,6 +203,6 @@ export default async function StudentDashboardPage() {
           </details>
         ))}
       </div>
-    </div>
+    </StudentDashboardLayout>
   );
 }

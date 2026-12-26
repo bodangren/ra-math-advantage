@@ -87,7 +87,8 @@ describe("StudentDashboardPage", () => {
     const jsx = await DashboardPage();
     const { container } = render(jsx);
     expect(container.firstElementChild).toHaveClass("px-4", "sm:px-6");
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/dashboard/i);
+    expect(screen.getByRole("heading", { level: 1, name: "Dashboard" })).toBeVisible();
+    expect(screen.queryByText(/Welcome back/)).toBeNull();
   });
 
   it("puts the next numbered lesson before practice and keeps the other links compact", async () => {

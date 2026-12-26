@@ -1,9 +1,21 @@
 import { render, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { Footer } from "@/components/footer";
 
+const auth = vi.hoisted(() => ({ role: "teacher" as string | null }));
+vi.mock("@math-platform/app-shell/auth", () => ({
+  useAuth: () => ({ profile: auth.role ? { role: auth.role } : null }),
+}));
 describe("footer accessibility", () => {
+  it.each([null, "student", "parent"])("hides teacher links for %s", (role) => {
+    auth.role = role;
+    const { container } = render(<Footer />);
+    expect(screen.queryByText("Teacher Resources")).toBeNull();
+    expect(container.querySelector('a[href^="/teacher/"]')).toBeNull();
+    expect(screen.getByRole("link", { name: "Curriculum" })).toBeVisible();
+  });
   it("uses a second-level brand heading and named navigation regions", () => {
+    auth.role = "teacher";
     render(<Footer />);
     const footer = screen.getByRole("contentinfo");
     expect(
