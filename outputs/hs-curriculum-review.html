@@ -92373,30 +92373,39 @@
       for (const miss of misses) {
         const { task, checks, max, score } = miss;
         const parts = checks.split(",");
+        const missing = parts.length !== max - score;
         for (const part of parts) {
-          if (course === "IM1") {
-            // A wrong input can produce a wrong rate or spread. Check that input first.
-            const missing = parts.length !== max - score;
-            if (part === "average-rate" && (missing || parts.some((p) => p.endsWith("-output"))))
+          // A wrong input can produce a wrong rate or spread. Check that input first.
+          if (part === "average-rate" && (missing || parts.some((p) => p.endsWith("-output"))))
+            continue;
+          if (
+            part === "polyRate" &&
+            (missing || parts.includes("polyElapsed") || parts.includes("polyChange"))
+          )
+            continue;
+          if (task === "5.3-2" && part === "independent-secant") {
+            const inputs = [
+              "independent-rule",
+              "independent-y-neg7",
+              "independent-y-neg4",
+              "independent-secant-setup",
+            ];
+            if (missing || inputs.some((input) => parts.includes(input))) continue;
+          }
+          if (
+            course === "IM1" &&
+            (part.endsWith("-variance") || part.endsWith("-standard-deviation"))
+          ) {
+            const sample = part.replace(/(variance|standard-deviation)$/, "");
+            const inputs = ["list", "mean", "squared-deviation-sum", "variance"];
+            if (missing || inputs.some((p) => sample + p !== part && parts.includes(sample + p)))
               continue;
-            if (
-              part === "polyRate" &&
-              (missing || parts.includes("polyElapsed") || parts.includes("polyChange"))
-            )
-              continue;
-            if (part.endsWith("-variance") || part.endsWith("-standard-deviation")) {
-              const sample = part.replace(/(variance|standard-deviation)$/, "");
-              const inputs = ["list", "mean", "squared-deviation-sum", "variance"];
-              if (missing || inputs.some((p) => sample + p !== part && parts.includes(sample + p)))
-                continue;
-            }
           }
           // A missed or unreported setup can change the constant when completing the square.
           if (
             part === "constant" &&
             ["1.5-4", "1.5-5", "1.5-7", "1.5-8"].includes(task) &&
-            (parts.length !== max - score ||
-              parts.some((id) => ["half", "move", "divide"].includes(id)))
+            (missing || parts.some((id) => ["half", "move", "divide"].includes(id)))
           )
             continue;
           attempts.set(task + "." + part, miss);
@@ -103885,7 +103894,7 @@
             <label hidden id="bridge-label"><input type="checkbox" autocomplete="off" id="bridge-accounts"> I checked the school records. The IM2 and IM3 accounts belong to the same student. Show earlier IM2 answers for matching IM3 steps.</label>
             <p id="bridge-message" aria-live="polite"></p>
             <div id="im3-answers" hidden>
-              <p>Review the full standard before choosing M. Decisions start at U for unknown. A period without work has no decision. A direct skill link describes the whole skill. Some lessons use only one part. M requires a first attempt with a direct link for both the skill and the lesson in that period. A correction shows practice. Check a different problem for new evidence. Check independent work for the full standard in that period before you select M. Selecting the box leaves the decision unchanged. Clearing it removes the M option and changes any M to U. Check what help the student used. Leave the box clear if a question covers only part of the standard. Use manual entry for separate evidence.</p>
+              <p>Review the full standard before choosing M. Decisions start at U for unknown. Choose D for developing only when independent work shows a gap in a required step. Keep U if you have only corrections or work with help. A period without work has no decision. A direct skill link describes the whole skill. Some lessons use only one part. M requires a first attempt with a direct link for both the skill and the lesson in that period. A correction shows practice. Check a different problem for new evidence. Check independent work for the full standard in that period before you select M. Selecting the box leaves the decision unchanged. Clearing it removes the M option and changes any M to U. Check what help the student used. Leave the box clear if a question covers only part of the standard. Use manual entry for separate evidence.</p>
               <div id="im3-review-list"></div>
               <button type="button" class="dark" id="im3-use">Summarize reviewed decisions</button>
               <p>Use a temporary anonymous key to prepare rows for Score comparison. Check the key and both cutoff dates before you prepare the rows. A period without work adds no row. Changes clear the rows. The score comparison uses decisions dated before the test.</p>

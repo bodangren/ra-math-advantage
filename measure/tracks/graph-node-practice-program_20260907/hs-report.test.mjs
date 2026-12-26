@@ -1242,6 +1242,7 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   await full("S-IC.B.6", "Earlier").check();
   await decide("S-IC.B.6", "Earlier").selectOption("M");
   assert.equal(await mastery("S-IC.B.6"), 0);
+  assert.match(await page.innerText("#im3-answers"), /Choose D for developing only when independent work shows a gap.*Keep U if you have only corrections or work with help/s);
   await decide("S-IC.B.6", "Current").selectOption("D");
   await inspect.click();
   assert.equal(await mastery("S-IC.B.6"), 0);
@@ -7835,10 +7836,14 @@ test("compare IM1 operations with current IM3 misses without an IM2 account", as
   assert.doesNotMatch(await matches.innerText(), /Correct after a hint|2026-12-04/);
   assert.equal(await page.locator("#im3-review-list option[value=M]").count(), 0);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-  await show("im3", [attempt("1.1-5", ["left-output", "average-rate"])]);
+  await show("im3", [
+    attempt("1.1-5", ["left-output", "average-rate"]),
+    attempt("1.1-4", ["average-rate"]).replace("\t2\t3\t", "\t1\t3\t"),
+    attempt("2.2-5", ["polyRate", "polyChange"]),
+  ]);
   assert.ok(!await check.isChecked());
   await check.check();
-  assert.equal(await matches.count(), 0, "A wrong endpoint could explain the rate");
+  assert.equal(await matches.count(), 0, "A missed or unreported input could explain the rate");
   await show("im3", [error, attempt("1.1-5", [], later, 2)]);
   await check.check();
   assert.equal(await matches.count(), 0);
@@ -8026,10 +8031,34 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
   const matches = page.locator("[data-im2-context]");
   const before = "IM2\t" + start + "\tmodule-12-lesson-5\t1\t0";
   const dated = before + "\tspecific\tassisted\tnone\t" + hint + "," + later + "\t-";
+  const slope = before.replace("module-12-lesson-5", "module-9-lesson-3") + "\tspecific\tcorrect\tnone\t" + hint + "\t-";
   const discriminant = "IM2\t" + hint + "\tmodule-12-lesson-6\t1\t1";
   const error = attempt("1.5-4", ["constant"]);
   const second = attempt("1.6-2", ["denominator", "discriminant"]);
   await page.fill("#review-key", "C_1");
+  await show("im2", [slope]);
+  for (const input of ["independent-rule", "independent-y-neg7", "independent-y-neg4", "independent-secant-setup"]) {
+    await show("im3", [attempt("5.3-2", [input, "independent-secant"])]);
+    await consent.check();
+    assert.equal(await matches.count(), 0, input + " could explain the rate");
+  }
+  for (const rows of [
+    [
+      attempt("1.1-4", ["average-rate", "left-output"]),
+      attempt("1.1-5", ["right-output", "average-rate"]),
+      attempt("2.2-5", ["polyElapsed", "polyRate"]),
+    ],
+    [
+      attempt("1.1-5", ["average-rate"]).replace("\t2\t3\t", "\t1\t3\t"),
+      attempt("2.2-5", ["polyRate"]).replace("\t5\t6\t", "\t4\t6\t"),
+      attempt("5.3-2", ["independent-secant"]).replace("\t15\t16\t", "\t14\t16\t"),
+    ],
+  ]) {
+    await show("im3", rows);
+    await consent.check();
+    assert.equal(await matches.count(), 0, "A missed or unreported input could explain the rate");
+  }
+  await page.locator('#im2-review button[type="reset"]').click();
   await show("im3", [error, second, second]);
   assert.ok(await consent.isHidden());
   await show("im2", [dated, discriminant], "14");
@@ -8132,6 +8161,20 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
   const actual = () => matches.evaluateAll((nodes) => nodes.map((node) =>
     [node.previousElementSibling.hash.slice("#im3-step-".length), node.textContent]));
   const seen = new Map(await actual());
+  // Keep the earlier work on the missed inputs. Compare rates only when the inputs are correct.
+  const rates = ["1.1-4.average-rate", "1.1-5.average-rate", "2.2-5.polyRate", "5.3-2.independent-secant"];
+  for (const id of rates) assert.ok(!seen.has(id), id);
+  await show("im3", [
+    attempt("1.1-4", ["average-rate"]),
+    attempt("1.1-5", ["average-rate"]),
+    attempt("2.2-5", ["polyRate"]),
+    // g(-3) is outside the rate interval [-7, -4].
+    attempt("5.3-2", ["independent-secant", "independent-y-neg3"]),
+  ]);
+  await consent.check();
+  const isolated = await actual();
+  assert.deepEqual(isolated.map(([id]) => id).sort(), rates);
+  for (const [id, text] of isolated) seen.set(id, text);
   assert.match(seen.get("1.6-2.radical"), /same square root.*different number/is);
   assert.doesNotMatch(seen.get("1.6-3.radical"), /same square root/i);
   assert.ok(seen.size >= 150);
