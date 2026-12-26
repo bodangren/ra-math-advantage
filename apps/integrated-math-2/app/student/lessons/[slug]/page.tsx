@@ -5,6 +5,7 @@ import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import type { Id } from "@/convex/_generated/dataModel";
 import { LearningSession } from "@/components/lesson/LearningSession";
 import { LessonChecks } from "@math-platform/lesson-renderer/components";
+import { worksheetPath } from "@/lib/student-directions";
 import { lessonChecks } from "@/lib/lesson-checks";
 import { assignedLessons, lessonPath } from "@/lib/assigned-lessons";
 export default async function LessonPage({
@@ -45,9 +46,7 @@ export default async function LessonPage({
     }
   }
   const match = /^module-(\d+)-lesson-(\d+)$/.exec(slug);
-  const worksheet = match
-    ? `/curriculum/worksheets/Int2_${match[1].padStart(2, "0")}${match[2].padStart(2, "0")}_practice.pdf`
-    : null;
+  const worksheet = match ? worksheetPath(Number(match[1]), Number(match[2])) : null;
   return (
     <article key={`${lesson.slug}:${lesson.assignmentId}`} className="max-w-4xl mx-auto px-6 py-12">
       <Link className="underline" href="/student/dashboard">

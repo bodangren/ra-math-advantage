@@ -3,7 +3,7 @@ import { internalMutation, internalQuery } from "./_generated/server";
 import type { QueryCtx } from "./_generated/server";
 import type { Doc, Id } from "./_generated/dataModel";
 import { activeAccount } from "./auth";
-import { independentText } from "./seed/lesson_content";
+import { independentText, originalSection } from "./seed/lesson_content";
 import lessons from "../curriculum/lessons.json";
 import paper from "../curriculum/independent-paper.json";
 
@@ -118,7 +118,8 @@ async function assignedPaper(ctx: QueryCtx, lessonId: Id<"lessons">) {
   if (
     more ||
     section?.sectionType !== "text" ||
-    section.content?.markdown !== independentText(task.prompt, source.markdown)
+    (section.content?.markdown !== independentText(task.prompt, source.markdown) &&
+      !originalSection(lesson, version, phase, [section]))
   )
     return null;
   return { lessonId, ...task };

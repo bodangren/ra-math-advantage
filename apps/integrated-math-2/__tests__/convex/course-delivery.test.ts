@@ -225,11 +225,51 @@ it.each([
     for (const phase of student.phases.slice(0, -1))
       await invoke(completePhase, ctx, { userId, phaseId: phase.id });
     const ready = (await load(slug))!;
+    const lesson = source.get(slug)!;
+    for (const phase of lesson.phases.filter((p) => p.phaseType === "explore")) {
+      const section = ready.phases[phase.phaseNumber - 1].sections[0];
+      if (section.kind !== "text") throw Error("Missing exploration");
+      expect(section.markdown, slug).not.toMatch(
+        /\bstudents?\b|\bThey (?:also|discover|explore|consider|notice)/i,
+      );
+      expect(section.markdown, slug).toContain("Answer the question");
+      expect(section.markdown, slug).toContain(phase.markdown.split("Inquiry Question:")[1].trim());
+    }
     const onPaper = ready.phases.find((p) => p.title === "Mixed Exercises")?.sections[0];
     expect(onPaper).toMatchObject({
       kind: "text",
       markdown: expect.stringContaining(paper[slug].prompt),
     });
+    if (onPaper?.kind !== "text") throw Error("Missing paper task");
+    const work = onPaper.markdown;
+    const original = lesson.phases.find((p) => p.phaseType === "independent_practice")!.markdown;
+    const code = [lesson.unitNumber, lesson.orderIndex]
+      .map((n) => String(n).padStart(2, "0"))
+      .join("");
+    expect(work, slug).toContain("](/curriculum/worksheets/Int2_" + code + "_practice.pdf)");
+    expect(work, slug).toMatch(/problems \d+ to \d+/i);
+    expect(work, slug).not.toMatch(
+      /Practice involves|Problems include|The mixed exercises provide|The mixed exercises section|Practice includes|Practice covers|provide (?:additional |extensive )?practice|Writing two-column proofs/,
+    );
+    expect(work, slug).not.toContain(paper[slug].solution);
+    expect(work, slug).not.toContain(paper[slug].criteria);
+    expect(work.match(/!\[[^\]]*\]\([^)]+\)/g)).toEqual(original.match(/!\[[^\]]*\]\([^)]+\)/g));
+    const range = original.match(/^Problems (\d+)[–-](\d+)/);
+    if (range) expect(work, slug).toContain("problems " + range[1] + " to " + range[2]);
+    if (["0104", "0707", "0902", "0903", "0904", "0905", "1209"].includes(code))
+      expect(work, slug).toContain(original);
+    if (code === "0101") expect(work).toContain("problems 11 to 24");
+    if (code === "0103") expect(work).toContain("problems 16 to 28 and 30 to 36");
+    if (code === "0702") expect(work).toContain("Create a Venn diagram for months with 31 days");
+    if (code === "0807") expect(work).toContain("Describe the translation in [y = x^2 - 4]");
+    if (code === "1101") expect(work).toContain("Find and correct errors");
+    if (code === "0704") expect(work).toContain(String.raw`\,_{n}C_{r}`);
+    if (code === "0708")
+      expect(
+        ready.phases.some((p) =>
+          p.sections.some((s) => s.kind === "text" && s.markdown.includes("Students buy 181")),
+        ),
+      ).toBe(true);
     const exercise = ready.phases.at(-1)!.sections[0];
     if (exercise.kind !== "question") throw Error("Missing checkpoint for " + slug);
     expect(exercise.prompt).toBe(prompt);
@@ -555,6 +595,60 @@ it("displays older math in all eight unedited sections without changing assignme
     expect(await load(slug), slug).toEqual(fresh);
     expect([saved, tables.student_progress, tables.activity_submissions]).toEqual(before);
   }
+});
+
+it("keeps the exact 7.4 key and directions for the earlier edition, and never replaces teacher edits", async () => {
+  const slug = "module-7-lesson-4";
+  const { ctx, tables, classroom, userId, load } = await releaseToClass(
+    course.filter((l) => l.unitNumber === 7),
+  );
+  const lesson = (await load(slug))!;
+  const paperIndex = previous[slug].phaseNumber - 1;
+  for (const phase of lesson.phases.slice(0, paperIndex))
+    await invoke(completePhase, ctx, {
+      userId,
+      assignmentId: lesson.assignmentId,
+      phaseId: phase.id,
+    });
+  const section = tables.phase_sections.find(
+    (s) => s.phaseVersionId === lesson.phases[paperIndex].id,
+  )!;
+  const key = async () => {
+    const roster: FunctionReturnType<typeof internal.classes.getClass> = await invoke(
+      getClass,
+      ctx,
+      classroom,
+    );
+    return roster.paperTasks.find((task) => task.lessonId === lesson.id);
+  };
+  const read = async () => (await load(slug))!.phases[paperIndex].sections[0];
+  const current = await read();
+  const earlier = independentText(paper[slug].prompt, previous[slug].markdown);
+  section.content = { markdown: earlier };
+  expect(await key()).toMatchObject(paper[slug]);
+  expect(await read()).toEqual(current);
+  const savedPhase = tables.phase_versions.find((p) => p._id === lesson.phases[paperIndex].id)!;
+  const version = tables.lesson_versions.find((v) => v._id === savedPhase.lessonVersionId)!;
+  version.version = 3;
+  expect(await key()).toBeUndefined();
+  expect(await read()).toEqual({ kind: "text", markdown: earlier });
+  version.version = 2;
+  for (const markdown of [
+    earlier + " Extra work.",
+    earlier.replace(paper[slug].prompt, "New task."),
+  ]) {
+    section.content = { markdown };
+    expect(await key()).toBeUndefined();
+    expect(await read()).toEqual({ kind: "text", markdown });
+  }
+  const explore = lesson.phases.find((p) => p.title.startsWith("Explore"))!;
+  const edited = tables.phase_sections.find((s) => s.phaseVersionId === explore.id)!;
+  const note = (edited.content as { markdown: string }).markdown + " Extra work.";
+  edited.content = { markdown: note };
+  expect((await load(slug))!.phases.find((p) => p.id === explore.id)!.sections[0]).toEqual({
+    kind: "text",
+    markdown: note,
+  });
 });
 
 it("preserves teacher edits and later editions of older math", async () => {

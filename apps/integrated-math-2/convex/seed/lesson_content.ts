@@ -5,7 +5,8 @@ import lessons from "../../curriculum/lessons.json";
 import paper from "../../curriculum/independent-paper.json";
 import questions from "../../curriculum/questions.json";
 import { questionSchema } from "../../lib/practice/question";
-import type { Id } from "../_generated/dataModel";
+import previousText from "./previous-lesson-text.json";
+import type { Doc, Id } from "../_generated/dataModel";
 export const seedResult = v.object({
   lessons: v.array(
     v.object({
@@ -74,6 +75,50 @@ export async function getSeedRevision(ctx: MutationCtx, lessonId: Id<"lessons">)
 
 export function independentText(prompt: string, markdown: string) {
   return `**Work on paper. Show your reasoning.**\n\n${prompt}\n\n${markdown}`;
+}
+
+// Match the complete source section before adapting its wording or using an earlier paper key.
+export function originalSection(
+  lesson: Doc<"lessons">,
+  version: Doc<"lesson_versions">,
+  phase: Doc<"phase_versions">,
+  sections: Doc<"phase_sections">[],
+) {
+  if (
+    lesson.description !== undefined ||
+    lesson.metadata !== undefined ||
+    lesson.learningObjectives !== undefined ||
+    version.version < 2 ||
+    version.description !== undefined ||
+    phase.metadata !== undefined ||
+    phase.estimatedMinutes !== undefined ||
+    sections.length !== 1 ||
+    sections[0].sectionType !== "text" ||
+    typeof sections[0].content?.markdown !== "string" ||
+    sections[0].sequenceOrder !== 1 ||
+    Object.keys(sections[0].content).length !== 1 ||
+    !Object.hasOwn(paper, lesson.slug)
+  )
+    return;
+  const slug = lesson.slug as keyof typeof paper;
+  const source = lessons.find((l) => l.slug === slug);
+  if (
+    !source ||
+    source.unitNumber !== lesson.unitNumber ||
+    source.title !== lesson.title ||
+    source.title !== version.title ||
+    source.orderIndex !== lesson.orderIndex
+  )
+    return;
+  const expected = source.phases.find((p) => p.phaseNumber === phase.phaseNumber);
+  if (!expected || expected.title !== phase.title || expected.phaseType !== phase.phaseType) return;
+  const text = (body: string) =>
+    phase.phaseType === "independent_practice" ? independentText(paper[slug].prompt, body) : body;
+  const stored = sections[0].content.markdown;
+  if (stored === text(expected.markdown)) return expected;
+  if (version.version !== 2 || !Object.hasOwn(previousText, slug)) return;
+  const prior = previousText[slug as keyof typeof previousText];
+  if (prior.phaseNumber === phase.phaseNumber && stored === text(prior.markdown)) return expected;
 }
 
 /** Seed source content into a draft revision. Preserve published evidence. */

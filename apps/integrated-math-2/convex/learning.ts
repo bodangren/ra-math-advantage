@@ -8,10 +8,9 @@ import { completedForLesson } from "./student";
 import questions from "../curriculum/questions.json";
 import reviews from "../curriculum/checkpoint-review.json";
 import inventory from "./seed/standards_inventory.json";
-import previous from "./seed/previous-lesson-text.json";
-import lessons from "../curriculum/lessons.json";
+import { exploreDirections, mixedExercises } from "../lib/student-directions";
 import paper from "../curriculum/independent-paper.json";
-import { independentText } from "./seed/lesson_content";
+import { independentText, originalSection } from "./seed/lesson_content";
 import { questionSchema, gradeQuestion, type Question } from "../lib/practice/question";
 
 type Assignment = {
@@ -641,46 +640,24 @@ export const completePhase = internalMutation({
   },
 });
 
-// Correct only the original revision 2 section. Keep the saved phase and its progress.
 function lessonText(
   lesson: Doc<"lessons">,
   version: Doc<"lesson_versions">,
   phase: Doc<"phase_versions">,
   sections: Doc<"phase_sections">[],
   markdown: string,
-): string {
-  if (
-    lesson.description !== undefined ||
-    lesson.metadata !== undefined ||
-    lesson.learningObjectives !== undefined ||
-    version.version !== 2 ||
-    version.description !== undefined ||
-    phase.metadata !== undefined ||
-    phase.estimatedMinutes !== undefined ||
-    sections.length !== 1 ||
-    sections[0].sequenceOrder !== 1 ||
-    Object.keys(sections[0].content).length !== 1 ||
-    !Object.hasOwn(previous, lesson.slug)
-  )
-    return markdown;
-  const slug = lesson.slug as keyof typeof previous;
-  const prior = previous[slug];
-  if (prior.phaseNumber !== phase.phaseNumber) return markdown;
-  const source = lessons.find((l) => l.slug === slug);
-  if (
-    !source ||
-    source.unitNumber !== lesson.unitNumber ||
-    source.title !== lesson.title ||
-    source.title !== version.title ||
-    source.orderIndex !== lesson.orderIndex
-  )
-    return markdown;
-  const expected = source.phases.find((p) => p.phaseNumber === phase.phaseNumber);
-  if (!expected || expected.title !== phase.title || expected.phaseType !== phase.phaseType)
-    return markdown;
-  const text = (body: string) =>
-    phase.phaseType === "independent_practice" ? independentText(paper[slug].prompt, body) : body;
-  return markdown === text(prior.markdown) ? text(expected.markdown) : markdown;
+) {
+  const original = originalSection(lesson, version, phase, sections);
+  if (!original) return markdown;
+  if (phase.phaseType === "explore") return exploreDirections(original.markdown);
+  if (phase.phaseType === "independent_practice") {
+    const task = paper[lesson.slug as keyof typeof paper];
+    return independentText(
+      task.prompt,
+      mixedExercises(lesson.unitNumber, lesson.orderIndex, original.markdown),
+    );
+  }
+  return original.markdown;
 }
 
 const sectionValidator = v.union(
