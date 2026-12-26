@@ -903,6 +903,8 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
   - [x] Commit `40118cf11`. Check BMT-8, BMT-9, BMT-10 and BMT-29. Show published lesson content, times and activities. Verify teacher navigation, read-only preview and phone layout.
   - [x] Commit `5d2b3f2ac`. Check BMT-21. Label standards by name and unit. Separate standard results from the 56 individual skills. Check keyboard access and missing evidence.
   - [x] Commit `f377874f3`. Check BMT-11 and BMT-12. Count students and pending reviews correctly. Explain lesson results without internal identifiers.
+  - [x] Commit `3a6381e2c`. Limit concurrent gradebook reads. Check transfers and [25 simultaneous draft saves](./bm2-classroom.md#concurrent-teaching-and-draft-saves).
+  - [ ] Resolve student timeouts during teacher use. Verify draft recovery in the browser. Repeat the class test on the release target.
   - [x] Commit `d4cba5d96`. Check all nine gradebooks with a full class after all 460 phases and 215 linked activities. Check each group against the assigned roster.
   - [x] Commit `3ffc44615`. Check BMT-25. Verify that printed lesson plans and gradebooks show all content and omit controls.
   - [x] Commit `9cb53add2`. Check read-only teacher and administrator previews of Lesson 1.8 peer feedback and workbook activities.
@@ -914,7 +916,9 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
   - [x] Compare the [offline teacher sheet](./bm2-classroom.md#offline-grading-comparison-on-26-december-2026) with the current 27 cases. Check the submitted work, task text, failed checks and all 234 criteria.
 - [~] Task BM-H. A local update and rollback preserved prior work. Complete the release, curriculum approval and classroom checks.
   - [x] Commit `68e39c83c`. Remove duplicate publication reads. Verify all 89 versions and 460 phases on a fresh local load and a [repeat load](./bm2-classroom.md#publication-timing-on-26-december-2026). Keep prior student records and the single transaction.
-  - [ ] Check the one-second function limit under load before release. One revised local load timed out during other checks.
+  - [x] Commit `b70a24e05`. Check the one-second limit during [local publication](./bm2-classroom.md#publication). Compare 13 tables before and after repeat publication and rollback.
+  - [x] Commit `b70a24e05`. Reject an older publication when a newer published lesson exists. Allow later drafts. Skip unchanged writes.
+  - [ ] Verify publication timing on the release target before classroom use. Keep publication outside class time. A repeat publication timed out during student saves.
   - [x] Commit `4f701b2e1`. Test the built Worker and matching backend on an isolated copy. Check manual grading, simulated proposals and blocked redirects.
   - [x] Repeat the seed twice on the local synthetic class. Verify a fresh restore against [five tables](./bm2-classroom.md#publication-and-recovery). The school deployment check remains open.
 

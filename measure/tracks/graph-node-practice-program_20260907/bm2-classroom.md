@@ -687,3 +687,50 @@ No paid request ran. Keep the live comparison, school network test and release c
 - The focused run passed 260 tests in 25 files. It covered 69 of 71 changed executable lines in the app.
   Formatting, lint, type checks, builds and Measure Doctor passed in the isolated checkout.
   Keep the school trial, teacher decisions, live grading and release checks open.
+
+## Publication and class traffic on 26 December 2026
+
+Use the built Business Math app and a disposable local database. Use synthetic accounts only.
+Keep publication outside class time. The local tests found timeouts under load.
+The tests do not establish the capacity of the school deployment.
+
+### Publication
+
+- Commit `b70a24e05` reads the seven course tables once in the publication transaction.
+  The repeat test counted eight reads including the administrator check. It previously counted 444.
+  An unchanged course required zero writes. It previously required 391 writes.
+  A changed lesson and standard required two updates. A later draft did not block publication.
+- During the initial publication, 25 students read the dashboard three times each.
+  The 75 results showed either the empty course or all nine sections. Publication took 435 milliseconds.
+- During three repeat publications, each student loaded the dashboard and lesson progress.
+  Each student saved and reopened a workbook draft. All 75 student cycles passed.
+  The third publication exceeded the local function limit. Earlier runs also had student timeouts.
+- After the class test, the first table read failed on activities. Stop the local web app before the comparison.
+  Three separate publications took 690, 425 and 422 milliseconds. All 13 tables matched the initial snapshot.
+  The seven course tables contained 89 lessons, 89 versions, 460 phases, 759 sections, 92 standard links,
+  85 standards and 218 activities. The six student tables contained 48 progress records, eight submissions,
+  two evidence records, zero receipts, 29 workbook responses and five attempts. Two attempts had teacher decisions.
+- In a separate rehearsal, add a link to Lesson 1.1 and a newer published capstone version.
+  The older publication failed at the capstone. The database rolled back the earlier link change.
+  All 13 tables matched the state before the rejected publication.
+
+### Concurrent teaching and draft saves
+
+- Commit `3a6381e2c` reduced the student profile reads per group from 27 to five in the roster test.
+  The course and unit gradebooks loaded up to three groups at once. Both stopped after a denied group.
+  The former teacher lost access after a transfer. Skill reports kept the full class check.
+- Two local Chrome tests passed. Checks included manual grading, a correction, skill reports,
+  a retake and a live defense record. The teacher used the built app. No paid grading request ran.
+- During the browser run, 25 synthetic students used the local database functions directly.
+  Start students five milliseconds apart. Wait 3.6 seconds between rounds. Run ten rounds without publication.
+  Each cycle reads the dashboard and lesson progress, saves a new draft and checks the revision and formula.
+  Of 250 cycles, 204 passed and 46 timed out. Both saves and reads timed out.
+  In the last round, 15 students had the latest draft. Ten had an intact earlier revision.
+  Repeating the ten saves with the original data and revision restored all ten drafts.
+  This check used the test client. It did not verify a browser retry or a school network.
+- With the web app stopped and no publication, the next 75 student cycles passed.
+  Other local processes shared the computer. The results do not isolate a single cause.
+  Repeat the combined test on the release target. Verify that the browser retains unsaved edits.
+  Confirm every saved revision and formula after reload before classroom approval.
+- The focused suite passed 847 tests in 90 files. It covered all 60 changed executable lines that it measured.
+  Formatting, lint, type checks, builds and Measure Doctor passed in the isolated checkout.
