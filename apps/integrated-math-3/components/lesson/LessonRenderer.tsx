@@ -105,20 +105,23 @@ export function LessonRenderer({
   showTeacherPreviewBadge = false,
 }: LessonRendererProps) {
   const [savedPhases, setSavedPhases] = useState(() => new Map<string, "completed" | "skipped">());
-  // A successful save opens only the following phase until the server sends fresh progress.
-  const phases = useMemo(
-    () =>
-      serverPhases.map((phase, index) => {
-        const status = savedPhases.get(phase.phaseId);
-        if (status) return { ...phase, status, completed: status === "completed" };
-        const previous = serverPhases[index - 1];
-        if (phase.status === "locked" && previous && savedPhases.has(previous.phaseId)) {
-          return { ...phase, status: "available" as const };
-        }
-        return phase;
-      }),
-    [serverPhases, savedPhases],
-  );
+  // A save can close a gap before phases the student already completed.
+  const phases = useMemo(() => {
+    if (!serverPhases.some((phase) => savedPhases.has(phase.phaseId))) return serverPhases;
+    const next = serverPhases.find(
+      (phase) =>
+        !savedPhases.has(phase.phaseId) &&
+        phase.status !== "completed" &&
+        phase.status !== "skipped",
+    );
+    return serverPhases.map((phase) => {
+      const status = savedPhases.get(phase.phaseId);
+      if (status) return { ...phase, status, completed: status === "completed" };
+      if (phase === next && phase.status === "locked")
+        return { ...phase, status: "available" as const };
+      return phase;
+    });
+  }, [serverPhases, savedPhases]);
   const initialPhase =
     phases.find((p) => p.status === "current") ??
     (mode !== "teaching" ? phases.find((p) => p.status === "available") : undefined) ??

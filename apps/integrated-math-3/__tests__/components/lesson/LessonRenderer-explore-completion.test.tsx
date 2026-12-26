@@ -85,6 +85,33 @@ describe("Explore phase progress", () => {
     expect(screen.getByRole("button", { name: "Mark Complete" })).toBeEnabled();
   });
 
+  it.each(["Mark Complete", "Skip"])(
+    "opens the next unfinished phase past a completed phase after %s",
+    async (action) => {
+      vi.mocked(completePhaseRequest).mockResolvedValue({ success: true, nextPhaseUnlocked: true });
+      vi.mocked(skipPhaseRequest).mockResolvedValue({ success: true, nextPhaseUnlocked: true });
+      render(
+        lesson([
+          explore,
+          { ...vocabulary, status: "completed", completed: true },
+          { ...vocabulary, phaseId: "learn", phaseNumber: 3, phaseType: "learn", title: "Learn" },
+          { ...vocabulary, phaseId: "later", phaseNumber: 4, title: "Later" },
+        ]),
+      );
+      const learn = screen.getByRole("button", { name: /^Phase 3:/ });
+      expect(learn).toBeDisabled();
+      fireEvent.click(screen.getByRole("button", { name: action }));
+      const next = await screen.findByRole("button", { name: "Next" });
+      expect(next).toBeEnabled();
+      expect(learn).toBeEnabled();
+      fireEvent.click(next);
+      expect(learn).toHaveAttribute("aria-current", "step");
+      expect(screen.getByRole("button", { name: /^Phase 4:/ })).toBeDisabled();
+      expect(completePhaseRequest).toHaveBeenCalledTimes(action === "Skip" ? 0 : 1);
+      expect(skipPhaseRequest).toHaveBeenCalledTimes(action === "Skip" ? 1 : 0);
+    },
+  );
+
   it("allows skip with unfinished activity and restores the next phase after reload", async () => {
     vi.mocked(skipPhaseRequest).mockResolvedValue({ success: true, nextPhaseUnlocked: true });
     const discussion: LessonPhase = {
