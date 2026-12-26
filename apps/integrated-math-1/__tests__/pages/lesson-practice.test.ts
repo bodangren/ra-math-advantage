@@ -240,3 +240,28 @@ it("previews the specific error check and its hint before returning to a fresh p
     });
   }
 });
+
+it("checks the exact endpoint before assigning a particular IM1 6.1 step", async () => {
+  const id = "module-6-lesson-1";
+  const { review } = items[id];
+  for (const answer of [
+    "7.0000000001",
+    "6.99999999999999999999",
+    "6.0000000001",
+    "60000000000000000001/10000000000000000000",
+  ]) {
+    expect(await (await submit(id, "checkpoint", answer)).json(), answer).toMatchObject({
+      correct: false,
+      next: { prompt: review.step.prompt },
+    });
+  }
+  for (const answer of ["７．０", ".7/0.1", "−14 / -2"]) {
+    expect(await (await submit(id, "checkpoint", answer)).json(), answer).toMatchObject({
+      correct: true,
+    });
+  }
+  expect(await (await submit(id, "checkpoint", ".6 / .1")).json()).toMatchObject({
+    correct: false,
+    next: { prompt: review.specific.prompt },
+  });
+});

@@ -93,7 +93,7 @@ export async function POST(request: Request) {
     return Response.json({ error: "The question changed. Reload this lesson." }, { status: 409 });
   const correct = practiceAnswerCorrect(task, parsed.data.answer, value);
   if (!correct && stage === "checkpoint") {
-    const followUp = checkpointReview(review, value);
+    const followUp = checkpointReview(review, parsed.data.answer);
     return Response.json({
       correct,
       feedback: followUp.title,

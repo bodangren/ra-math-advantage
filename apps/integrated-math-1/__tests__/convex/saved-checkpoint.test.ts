@@ -1206,3 +1206,34 @@ it("finds the earliest students' latest attempts across 93 assignments with two 
     clock.mockRestore();
   }
 });
+
+it("saves strict integer checks and only assigns a matching endpoint error", async () => {
+  const t = await setup("module-6-lesson-1");
+  const miss = await t.save(t.start, "7.0000000001");
+  expect(miss).toMatchObject({ correct: false, prompt: t.item.review.step.prompt });
+  expect((await t.read())?.practice).toEqual(miss);
+  const step = await t.save(miss, String(t.item.review.step.answer));
+  const retry = await t.save(step, String(t.item.review.retry.answer));
+  const done = await t.save(retry, "−0.7 / -.1");
+  expect(done).toMatchObject({ stage: "solved", correct: true });
+  expect((await t.read())?.practice).toEqual(done);
+  const fresh = await t.save(done, "6.0000000001");
+  expect(fresh.prompt).toBe(t.item.review.step.prompt);
+  expect((await t.read())?.practice).toEqual(fresh);
+});
+
+it("retains previously accepted numbers and a specific step already answered under the old precision", async () => {
+  const t = await setup("module-6-lesson-1");
+  const done = await t.save(t.start, "7");
+  const miss = await t.save(done, "6");
+  const next = await t.save(miss, String(t.item.review.specific.answer));
+  for (const [i, row] of t.tables.activity_submissions.entries()) {
+    const data = practiceSubmissionEnvelopeSchema.parse(row.submissionData);
+    data.parts[0].rawAnswer = data.answers.checkpoint0 = i === 0 ? "7.0000000001" : "6.0000000001";
+    row.submissionData = data;
+  }
+  expect((await t.list())?.submissions).toHaveLength(2);
+  expect((await t.read())?.practice).toMatchObject({ stage: next.stage, original: "6.0000000001" });
+  const retry = await t.save(next, String(t.item.review.retry.answer));
+  expect(retry.stage).toBe("return");
+});

@@ -366,15 +366,14 @@ function advance(
   state: State,
   answer: string,
   previous?: Part,
-  originalStep = false,
-  originalFormat = false,
+  saved?: { step: unknown; originalFormat: boolean; correct?: boolean },
 ): Part | null {
   const stage = state.stage;
   const value = numericAnswer(answer);
   if (stage === "solved" || stage === "return" || value === undefined || answer.length > 128)
     return null;
   const task = practiceQuestion(item, stage, state.prompt);
-  const correct = practiceAnswerCorrect(task, answer, value, originalFormat);
+  const correct = practiceAnswerCorrect(task, answer, value, saved?.originalFormat, saved?.correct);
   const usedHint = stage !== "checkpoint" && previous?.stage === stage;
   const worked = usedHint && !correct;
   state.position++;
@@ -384,7 +383,17 @@ function advance(
     state.stage = correct ? "solved" : "step";
     if (correct) state.feedback = task.explanation;
     else {
-      const followUp = originalStep ? item.review : checkpointReview(item.review, value);
+      // Keep a question the student has already answered.
+      const general =
+        saved?.step === item.review.step.prompt ||
+        earlierValuePrompt(saved?.step, item.review.step.prompt);
+      const followUp = general
+        ? item.review
+        : checkpointReview(
+            item.review,
+            answer,
+            saved?.step === item.review.specific.prompt ? value : undefined,
+          );
       state.feedback = followUp.title;
       state.prompt = followUp.step.prompt;
       state.source = followUp.source;
@@ -428,12 +437,7 @@ export function verifiedAttempt(item: Item, row: Doc<"activity_submissions">) {
   state.attemptNumber = data.attemptNumber;
   const parts: Part[] = [];
   let lastTime = row.submittedAt;
-  // Keep the general question if the student already answered it before the new checks.
-  const savedStep = data.artifact?.step1;
-  const originalStep =
-    data.parts.length > 1 &&
-    (savedStep === item.review.step.prompt ||
-      earlierValuePrompt(savedStep, item.review.step.prompt));
+  const savedStep = data.parts.length > 1 ? data.artifact?.step1 : undefined;
   for (const part of data.parts) {
     const prompt = data.artifact?.[part.partId];
     const originalFormat = earlierValuePrompt(prompt, state.prompt);
@@ -444,7 +448,11 @@ export function verifiedAttempt(item: Item, row: Doc<"activity_submissions">) {
       (prompt !== state.prompt && !originalFormat)
     )
       return null;
-    const result = advance(item, state, part.rawAnswer, parts.at(-1), originalStep, originalFormat);
+    const result = advance(item, state, part.rawAnswer, parts.at(-1), {
+      step: savedStep,
+      originalFormat,
+      correct: part.isCorrect,
+    });
     if (
       !result ||
       result.correct !== part.isCorrect ||

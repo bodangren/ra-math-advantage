@@ -11,11 +11,29 @@ export function lessonPractice(
   return item.title === lesson.title ? item : undefined;
 }
 
+// The IM1 keys are terminating decimals. Both callers validate the input with
+// numericAnswer first. Compare the typed digits before rounding can hide an error.
+function exactValue(text: string, expected: number) {
+  function decimal(value: string) {
+    const [whole, digits = ""] = value.trim().split(".");
+    return [BigInt(whole + digits), BigInt(10) ** BigInt(digits.length)] as const;
+  }
+  const [top, bottom = "1"] = text.split("/");
+  const [a, b] = decimal(top);
+  const [c, d] = decimal(bottom);
+  const [n, m] = decimal(String(expected));
+  return a * d * m === b * c * n;
+}
+
 // The answer selects a question. Only the follow-up can check the suspected step.
 type Review = (typeof items)[keyof typeof items]["review"];
-export function checkpointReview(review: Review, value: number) {
+export function checkpointReview(review: Review, answer: string, previousValue?: number) {
   const { specific } = review;
-  return Math.abs(value - specific.wrong) <= 1e-9
+  const match =
+    previousValue === undefined
+      ? exactValue(normalizeMathInput(answer), specific.wrong)
+      : Math.abs(previousValue - specific.wrong) <= 1e-9;
+  return match
     ? {
         title: specific.title,
         source: "source" in specific ? specific.source : "This lesson",
@@ -61,14 +79,17 @@ export function practiceAnswerCorrect(
   answer: string,
   value: number,
   originalFormat = false,
+  previouslyCorrect = false,
 ) {
   const text = normalizeMathInput(answer);
+  const matches = previouslyCorrect ? value === task.answer : exactValue(text, task.answer);
   if (!originalFormat && task.prompt.endsWith(" Enter a decimal."))
-    return value === task.answer && !text.includes("/");
+    return matches && !text.includes("/");
   if (!originalFormat && measuredArea(task.prompt)) {
     // Both products require two significant digits. Leading zeros do not count.
     const digits = text.replace(/\D/g, "").replace(/^0+/, "");
-    return value === task.answer && !text.includes("/") && digits.length === 2;
+    return matches && !text.includes("/") && digits.length === 2;
   }
-  return Math.abs(value - task.answer) <= 1e-9;
+  // Retain the old tolerance only when checking a saved success.
+  return previouslyCorrect ? Math.abs(value - task.answer) <= 1e-9 : matches;
 }
