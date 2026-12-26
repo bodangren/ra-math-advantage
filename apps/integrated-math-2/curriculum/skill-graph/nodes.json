@@ -8948,7 +8948,7 @@
       "domain": "math.im2",
       "description": "Apply properties of circumcenters and perpendicular bisectors in real-world contexts",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-1-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-1-lesson-1"
       ],
       "reviewStatus": "draft",
       "metadata": {
@@ -8956,7 +8956,8 @@
         "module": "1",
         "lesson": "1",
         "taxonomyRole": "legacy_objective_aggregator"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.1.1.find-measures-of-segments-and-angles-using-perpendicular-bis",
@@ -8965,7 +8966,7 @@
       "domain": "math.im2",
       "description": "Find measures of segments and angles using perpendicular bisector and angle bisector theorems",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-1-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-1-lesson-1"
       ],
       "reviewStatus": "draft",
       "metadata": {
@@ -8973,7 +8974,8 @@
         "module": "1",
         "lesson": "1",
         "taxonomyRole": "legacy_objective_aggregator"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.1.1.find-coordinates-of-the-circumcenter",
@@ -9047,7 +9049,7 @@
       "domain": "math.im2",
       "description": "Use the Angle Bisector Theorem to find angle and segment measures",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-1-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-1-lesson-2"
       ],
       "reviewStatus": "draft",
       "metadata": {
@@ -9055,7 +9057,8 @@
         "module": "1",
         "lesson": "2",
         "taxonomyRole": "legacy_objective_aggregator"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.1.3.find-lengths-of-medians-using-the-centroid-theorem",
@@ -9064,14 +9067,15 @@
       "domain": "math.im2",
       "description": "Find lengths of medians using the Centroid Theorem",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-1-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-1-lesson-3"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "1",
         "lesson": "3"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.1.3.find-coordinates-of-the-centroid",
@@ -9096,14 +9100,15 @@
       "domain": "math.im2",
       "description": "Find the coordinates of the orthocenter and compare medians, perpendicular bisectors, and altitudes",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-1-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-1-lesson-3"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "1",
         "lesson": "3"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.1.4.apply-triangle-inequality-relationships-in-proofs-and-real-w",
@@ -9147,14 +9152,33 @@
       "domain": "math.im2",
       "description": "Use indirect reasoning with integer properties and geometry",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-1-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-1-lesson-5",
+        {
+          "source": "apps/integrated-math-2/curriculum/modules/module-1-lesson-5",
+          "location": "Examples 3\u20134, worksheet items 9\u201314 and independent paper task"
+        },
+        {
+          "source": "apps/integrated-math-2/curriculum/independent-paper.json",
+          "location": "Lesson 1.5"
+        },
+        {
+          "source": "apps/integrated-math-2/curriculum/source-materials/practice-worksheet-student-bundle/Int2_0105_practice.docx",
+          "location": "items 9\u201314"
+        }
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "1",
         "lesson": "5"
-      }
+      },
+      "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "The paper proof rules out two even or two odd addends for an odd sum. The worksheet also uses contradiction for triangle angles. No Common Core content standard covers this general method. The irrational product in item 23 is a separate task."
+        }
+      ]
     },
     {
       "id": "math.im2.skill.1.5.write-indirect-proofs-of-algebraic-and-geometric-statements",
@@ -9163,14 +9187,29 @@
       "domain": "math.im2",
       "description": "Write indirect proofs of algebraic and geometric statements",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-1-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-1-lesson-5",
+        {
+          "source": "apps/integrated-math-2/curriculum/modules/module-1-lesson-5",
+          "location": "Examples 1 and 4 and worksheet items 1\u20136 and 13\u201316"
+        },
+        {
+          "source": "apps/integrated-math-2/curriculum/source-materials/practice-worksheet-student-bundle/Int2_0105_practice.docx",
+          "location": "items 1\u20136 and 13\u201316"
+        }
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "1",
         "lesson": "5"
-      }
+      },
+      "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Use contradiction to prove an inequality and to rule out a right base angle in an isosceles triangle. No single Common Core content standard covers this proof method across algebra and geometry."
+        }
+      ]
     },
     {
       "id": "math.im2.skill.1.6.apply-the-triangle-inequality-theorem-in-proofs-and-real-wor",
@@ -9247,14 +9286,15 @@
       "domain": "math.im2",
       "description": "Apply the product rule, quotient rule, and power rule to simplify exponential expressions",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-10-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-10-lesson-1"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "10",
         "lesson": "1"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.10.1.combine-multiple-laws-of-exponents-in-complex-expressions",
@@ -9263,14 +9303,15 @@
       "domain": "math.im2",
       "description": "Combine multiple laws of exponents in complex expressions",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-10-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-10-lesson-1"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "10",
         "lesson": "1"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.10.2.rewrite-expressions-with-negative-exponents-using-positive-e",
@@ -9432,14 +9473,15 @@
       "domain": "math.im2",
       "description": "Multiply polynomials in real-world area and geometric contexts",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-11-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-11-lesson-3"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "11",
         "lesson": "3"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.11.3.multiply-polynomials-using-the-distributive-property-and-foi",
@@ -9448,14 +9490,15 @@
       "domain": "math.im2",
       "description": "Multiply polynomials using the distributive property and FOIL",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-11-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-11-lesson-3"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "11",
         "lesson": "3"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.11.4.recognize-and-apply-special-product-patterns-ab-ab-abab",
@@ -9481,14 +9524,15 @@
       "domain": "math.im2",
       "description": "Factor polynomials using GCF, grouping, trinomials, and difference of squares",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-11-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-11-lesson-5"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "11",
         "lesson": "5"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.11.6.solve-polynomial-equations-by-factoring-using-the-zero-produ",
@@ -9548,14 +9592,15 @@
       "domain": "math.im2",
       "description": "Identify the axis of symmetry, vertex, and end behavior of a quadratic function from its graph",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-12-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-12-lesson-1"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "12",
         "lesson": "1"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.12.2.describe-how-the-graph-of-a-quadratic-relates-to-y-x-based-o",
@@ -9564,14 +9609,15 @@
       "domain": "math.im2",
       "description": "Describe how the graph of a quadratic relates to y = x\u00b2 based on translations and dilations",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-12-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-12-lesson-2"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "12",
         "lesson": "2"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.12.2.write-quadratic-equations-given-a-graph-using-transformation",
@@ -9580,14 +9626,15 @@
       "domain": "math.im2",
       "description": "Write quadratic equations given a graph using transformations",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-12-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-12-lesson-2"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "12",
         "lesson": "2"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.12.3.interpret-zeros-of-a-quadratic-function-in-real-world-contex",
@@ -9749,14 +9796,15 @@
       "domain": "math.im2",
       "description": "Apply sin\u00b2\u03b8 + cos\u00b2\u03b8 = 1 and its Pythagorean variants",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-13-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-13-lesson-2"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "13",
         "lesson": "2"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.13.2.use-pythagorean-identities-to-find-missing-trig-values-and-s",
@@ -9765,14 +9813,15 @@
       "domain": "math.im2",
       "description": "Use Pythagorean identities to find missing trig values and simplify expressions",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-13-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-13-lesson-1"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "13",
-        "lesson": "2"
-      }
+        "lesson": "1"
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.13.3.apply-sum-and-difference-identities-for-sine-cosine-and-tang",
@@ -9781,14 +9830,15 @@
       "domain": "math.im2",
       "description": "Apply sum and difference identities for sine, cosine, and tangent",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-13-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-13-lesson-3"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "13",
         "lesson": "3"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.13.4.apply-double-angle-identities-for-sine-cosine-all-three-form",
@@ -9797,14 +9847,15 @@
       "domain": "math.im2",
       "description": "Apply double-angle identities for sine, cosine (all three forms), and tangent",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-13-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-13-lesson-4"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "13",
         "lesson": "4"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.13.5.solve-trigonometric-equations-on-a-restricted-domain-using-a",
@@ -9813,14 +9864,15 @@
       "domain": "math.im2",
       "description": "Solve trigonometric equations on a restricted domain using algebraic manipulation and identities",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-13-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-13-lesson-5"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "13",
         "lesson": "5"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.13.5.use-graphical-methods-to-verify-solutions-of-trigonometric-e",
@@ -9829,14 +9881,15 @@
       "domain": "math.im2",
       "description": "Use graphical methods to verify solutions of trigonometric equations",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-13-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-13-lesson-5"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "13",
         "lesson": "5"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.2.1.find-the-sum-of-exterior-angles-and-apply-exterior-angle-rel",
@@ -9845,14 +9898,15 @@
       "domain": "math.im2",
       "description": "Find the sum of exterior angles and apply exterior angle relationships",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-2-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-2-lesson-1"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "2",
         "lesson": "1"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.2.1.find-the-sum-of-interior-angles-and-the-measure-of-each-inte",
@@ -9861,14 +9915,15 @@
       "domain": "math.im2",
       "description": "Find the sum of interior angles and the measure of each interior angle in regular polygons",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-2-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-2-lesson-1"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "2",
         "lesson": "1"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.2.2.find-the-area-and-perimeter-of-parallelograms-and-solve-for",
@@ -9877,14 +9932,15 @@
       "domain": "math.im2",
       "description": "Find the area and perimeter of parallelograms and solve for unknown values",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-2-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-2-lesson-2"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "2",
         "lesson": "2"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.2.2.use-properties-of-parallelograms-to-find-angle-measures-and",
@@ -9893,14 +9949,15 @@
       "domain": "math.im2",
       "description": "Use properties of parallelograms to find angle measures and side lengths",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-2-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-2-lesson-2"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "2",
         "lesson": "2"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.2.3.determine-whether-a-quadrilateral-is-a-parallelogram-using-s",
@@ -9926,14 +9983,15 @@
       "domain": "math.im2",
       "description": "Use coordinate geometry to verify parallelograms and write coordinate proofs",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-2-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-2-lesson-3"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "2",
         "lesson": "3"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.2.4.apply-properties-of-rectangles-to-find-angle-measures-diagon",
@@ -9942,14 +10000,15 @@
       "domain": "math.im2",
       "description": "Apply properties of rectangles to find angle measures, diagonal lengths, and prove triangles congruent",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-2-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-2-lesson-4"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "2",
         "lesson": "4"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.2.4.use-coordinate-geometry-to-determine-whether-a-quadrilateral",
@@ -9975,14 +10034,15 @@
       "domain": "math.im2",
       "description": "Apply properties of rhombi and squares to find angle measures and diagonal lengths",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-2-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-2-lesson-5"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "2",
         "lesson": "5"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.2.5.classify-quadrilaterals-and-prove-that-a-quadrilateral-is-a",
@@ -9991,14 +10051,15 @@
       "domain": "math.im2",
       "description": "Classify quadrilaterals and prove that a quadrilateral is a rhombus or square",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-2-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-2-lesson-5"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "2",
         "lesson": "5"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.2.6.apply-kite-properties-and-solve-perimeterarea-problems",
@@ -10058,14 +10119,15 @@
       "domain": "math.im2",
       "description": "Determine whether a dilation is an enlargement or reduction and find its scale factor",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-3-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-3-lesson-1"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "3",
         "lesson": "1"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.3.1.graph-dilated-images-and-find-perimeter-relationships",
@@ -10074,14 +10136,15 @@
       "domain": "math.im2",
       "description": "Graph dilated images and find perimeter relationships",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-3-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-3-lesson-1"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "3",
         "lesson": "1"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.3.2.find-unknown-side-lengths-in-similar-polygons-using-proporti",
@@ -10090,14 +10153,15 @@
       "domain": "math.im2",
       "description": "Find unknown side lengths in similar polygons using proportions; apply to real-world problems",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-3-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-3-lesson-2"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "3",
         "lesson": "2"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.3.2.identify-pairs-of-congruent-angles-and-write-proportions-for",
@@ -10106,14 +10170,15 @@
       "domain": "math.im2",
       "description": "Identify pairs of congruent angles and write proportions for corresponding sides of similar polygons",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-3-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-3-lesson-2"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "3",
         "lesson": "2"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.3.3.determine-whether-two-triangles-are-similar-using-the-aa-sim",
@@ -10122,14 +10187,15 @@
       "domain": "math.im2",
       "description": "Determine whether two triangles are similar using the AA Similarity Postulate",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-3-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-3-lesson-3"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "3",
         "lesson": "3"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.3.4.apply-sss-and-sas-similarity-to-real-world-proportional-reas",
@@ -10172,14 +10238,15 @@
       "domain": "math.im2",
       "description": "Apply the Triangle Proportionality Theorem to find unknown lengths; use the converse to identify parallel lines",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-3-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-3-lesson-5"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "3",
         "lesson": "5"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.3.5.find-lengths-using-midsegments-and-apply-triangle-proportion",
@@ -10188,14 +10255,15 @@
       "domain": "math.im2",
       "description": "Find lengths using midsegments and apply triangle proportionality to real-world problems",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-3-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-3-lesson-5"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "3",
         "lesson": "5"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.3.6.apply-the-triangle-angle-bisector-theorem-and-relate-special",
@@ -10204,14 +10272,15 @@
       "domain": "math.im2",
       "description": "Apply the Triangle Angle Bisector Theorem and relate special segments in similar triangles",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-3-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-3-lesson-6"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "3",
         "lesson": "6"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.3.6.find-unknown-side-lengths-and-altitudes-in-similar-triangles",
@@ -10220,14 +10289,15 @@
       "domain": "math.im2",
       "description": "Find unknown side lengths and altitudes in similar triangles using proportional reasoning",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-3-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-3-lesson-6"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "3",
         "lesson": "6"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.3.6.write-proofs-involving-similar-triangle-theorems-and-special",
@@ -10236,14 +10306,15 @@
       "domain": "math.im2",
       "description": "Write proofs involving similar triangle theorems and special segments",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-3-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-3-lesson-6"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "3",
         "lesson": "6"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.4.1.find-the-geometric-mean-between-two-numbers-and-write-simila",
@@ -10252,14 +10323,15 @@
       "domain": "math.im2",
       "description": "Find the geometric mean between two numbers and write similarity statements for the three similar right triangles",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-4-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-4-lesson-1"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "4",
         "lesson": "1"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.4.1.find-unknown-side-lengths-in-right-triangles-using-geometric",
@@ -10268,14 +10340,15 @@
       "domain": "math.im2",
       "description": "Find unknown side lengths in right triangles using geometric mean relationships",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-4-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-4-lesson-1"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "4",
         "lesson": "1"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.4.2.classify-triangles-as-acute-right-or-obtuse-using-the-conver",
@@ -10284,14 +10357,15 @@
       "domain": "math.im2",
       "description": "Classify triangles as acute, right, or obtuse using the converse of the Pythagorean Theorem",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-4-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-4-lesson-2"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "4",
         "lesson": "2"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.4.2.find-unknown-side-lengths-in-right-triangles-using-the-pytha",
@@ -10300,14 +10374,15 @@
       "domain": "math.im2",
       "description": "Find unknown side lengths in right triangles using the Pythagorean Theorem",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-4-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-4-lesson-2"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "4",
         "lesson": "2"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.4.3.find-the-midpoint-of-a-segment-in-three-dimensional-space-an",
@@ -10350,14 +10425,15 @@
       "domain": "math.im2",
       "description": "Apply special right triangle ratios to solve real-world problems",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-4-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-4-lesson-4"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "4",
         "lesson": "4"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.4.4.find-missing-side-lengths-in-45-45-90-and-30-60-90-triangles",
@@ -10366,14 +10442,15 @@
       "domain": "math.im2",
       "description": "Find missing side lengths in 45\u00b0-45\u00b0-90\u00b0 and 30\u00b0-60\u00b0-90\u00b0 triangles using special ratios",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-4-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-4-lesson-4"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "4",
         "lesson": "4"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.4.5.find-trigonometric-ratios-sine-cosine-tangent-for-acute-angl",
@@ -10382,14 +10459,15 @@
       "domain": "math.im2",
       "description": "Find trigonometric ratios (sine, cosine, tangent) for acute angles in right triangles",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-4-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-4-lesson-5"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "4",
         "lesson": "5"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.4.5.use-trigonometric-ratios-to-find-missing-side-lengths-and-an",
@@ -10398,14 +10476,15 @@
       "domain": "math.im2",
       "description": "Use trigonometric ratios to find missing side lengths and angle measures; solve right triangles",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-4-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-4-lesson-5"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "4",
         "lesson": "5"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.4.6.solve-problems-involving-angles-of-elevation-and-depression",
@@ -10414,14 +10493,15 @@
       "domain": "math.im2",
       "description": "Solve problems involving angles of elevation and depression",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-4-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-4-lesson-6"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "4",
         "lesson": "6"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.4.6.use-trigonometry-to-find-areas-of-triangles-and-solve-indire",
@@ -10447,14 +10527,15 @@
       "domain": "math.im2",
       "description": "Apply the Law of Sines to find missing sides and angles in oblique triangles",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-4-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-4-lesson-7"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "4",
         "lesson": "7"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.4.7.determine-whether-a-triangle-has-no-solution-one-solution-or",
@@ -10463,14 +10544,15 @@
       "domain": "math.im2",
       "description": "Determine whether a triangle has no solution, one solution, or two solutions (ambiguous case)",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-4-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-4-lesson-7"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "4",
         "lesson": "7"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.4.8.apply-the-law-of-cosines-to-find-missing-sides-and-angles-in",
@@ -10479,14 +10561,15 @@
       "domain": "math.im2",
       "description": "Apply the Law of Cosines to find missing sides and angles in oblique triangles",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-4-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-4-lesson-8"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "4",
         "lesson": "8"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.4.8.determine-whether-to-use-law-of-sines-or-law-of-cosines-and",
@@ -10495,14 +10578,15 @@
       "domain": "math.im2",
       "description": "Determine whether to use Law of Sines or Law of Cosines and apply to real-world problems",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-4-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-4-lesson-8"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "4",
         "lesson": "8"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.5.1.find-radius-diameter-and-circumference-given-any-one-of-thes",
@@ -10545,14 +10629,15 @@
       "domain": "math.im2",
       "description": "Convert between degree measure and radian measure; find arc length",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-5-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-5-lesson-2"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "5",
         "lesson": "2"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.5.2.find-central-angle-measures-and-arc-measures-in-degrees-clas",
@@ -10561,14 +10646,15 @@
       "domain": "math.im2",
       "description": "Find central angle measures and arc measures in degrees; classify arcs as major, minor, or semicircles",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-5-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-5-lesson-2"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "5",
         "lesson": "2"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.5.3.use-relationships-among-arcs-chords-and-central-angles-apply",
@@ -10577,14 +10663,15 @@
       "domain": "math.im2",
       "description": "Use relationships among arcs, chords, and central angles; apply Theorems 10.5 and 10.6",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-5-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-5-lesson-3"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "5",
         "lesson": "3"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.5.4.find-the-measure-of-inscribed-angles-and-their-intercepted-a",
@@ -10593,14 +10680,15 @@
       "domain": "math.im2",
       "description": "Find the measure of inscribed angles and their intercepted arcs",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-5-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-5-lesson-4"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "5",
         "lesson": "4"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.5.4.prove-theorems-about-inscribed-angles-and-apply-properties-o",
@@ -10609,14 +10697,15 @@
       "domain": "math.im2",
       "description": "Prove theorems about inscribed angles and apply properties of angles inscribed in semicircles",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-5-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-5-lesson-4"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "5",
         "lesson": "4"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.5.5.find-angle-measures-involving-tangents-find-perimeters-of-po",
@@ -10693,14 +10782,15 @@
       "domain": "math.im2",
       "description": "Find points of intersection between a circle and a line; apply circle equations to real-world contexts",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-5-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-5-lesson-7"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "5",
         "lesson": "7"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.5.7.write-the-equation-of-a-circle-in-standard-form-given-center",
@@ -10709,14 +10799,15 @@
       "domain": "math.im2",
       "description": "Write the equation of a circle in standard form given center and radius, center and diameter, or center and a point on the circle",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-5-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-5-lesson-7"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "5",
         "lesson": "7"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.5.8.apply-parabolic-equations-to-real-world-contexts-highways-tu",
@@ -10759,14 +10850,15 @@
       "domain": "math.im2",
       "description": "Find areas of parallelograms and rhombuses using appropriate formulas",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-6-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-6-lesson-1"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "6",
         "lesson": "1"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.6.1.find-areas-of-trapezoids-and-kites-solve-real-world-area-pro",
@@ -10775,14 +10867,15 @@
       "domain": "math.im2",
       "description": "Find areas of trapezoids and kites; solve real-world area problems",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-6-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-6-lesson-1"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "6",
         "lesson": "1"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.6.2.find-the-area-of-composite-figures-involving-regular-polygon",
@@ -10825,14 +10918,15 @@
       "domain": "math.im2",
       "description": "Find the area of a circle and relate diameter and radius",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-6-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-6-lesson-3"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "6",
         "lesson": "3"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.6.3.find-the-area-of-a-sector-of-a-circle",
@@ -10841,14 +10935,15 @@
       "domain": "math.im2",
       "description": "Find the area of a sector of a circle",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-6-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-6-lesson-3"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "6",
         "lesson": "3"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.6.4.find-lateral-areas-and-surface-areas-of-prisms-and-cylinders",
@@ -10908,14 +11003,15 @@
       "domain": "math.im2",
       "description": "Describe planes of symmetry for three-dimensional solids; identify shapes of cross sections",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-6-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-6-lesson-5"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "6",
         "lesson": "5"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.6.5.identify-solids-formed-by-rotating-two-dimensional-shapes-ab",
@@ -10924,14 +11020,15 @@
       "domain": "math.im2",
       "description": "Identify solids formed by rotating two-dimensional shapes about an axis; determine axis symmetry",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-6-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-6-lesson-5"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "6",
         "lesson": "5"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.6.6.find-volumes-of-composite-solids-and-solve-real-world-volume",
@@ -11008,14 +11105,15 @@
       "domain": "math.im2",
       "description": "Find missing areas given similar figures; find scale factors from areas of similar figures",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-6-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-6-lesson-8"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "6",
         "lesson": "8"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.6.8.find-volumes-of-similar-solids-and-apply-similarity-to-real",
@@ -11024,14 +11122,15 @@
       "domain": "math.im2",
       "description": "Find volumes of similar solids and apply similarity to real-world problems involving surface areas and volumes",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-6-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-6-lesson-8"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "6",
         "lesson": "8"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.6.9.find-population-density-and-mass-density-solve-real-world-de",
@@ -11040,14 +11139,15 @@
       "domain": "math.im2",
       "description": "Find population density and mass density; solve real-world density problems",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-6-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-6-lesson-9"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "6",
         "lesson": "9"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.7.1.understand-experimental-vs-theoretical-probability-and-sampl",
@@ -11219,14 +11319,15 @@
       "domain": "math.im2",
       "description": "Identify domain and range from various representations",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-8-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-8-lesson-1"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "8",
         "lesson": "1"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.8.2.describe-domain-and-range-restrictions-in-terms-of-real-worl",
@@ -11371,14 +11472,15 @@
       "domain": "math.im2",
       "description": "Solve multi-step linear equations with variables on one or both sides",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-9-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-9-lesson-1"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "9",
         "lesson": "1"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.9.2.graph-linear-equations-using-slope-intercept-standard-and-po",
@@ -11402,15 +11504,15 @@
       "kind": "skill",
       "title": "9f: Interpret solutions of linear inequalities in context",
       "domain": "math.im2",
-      "description": "Interpret solutions of linear inequalities in context",
+      "description": "Interpret the solutions of a linear inequality in one variable. Explain the bound and any whole-number restriction in context.",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/modules/module-8-lesson-5"
+        "apps/integrated-math-2/curriculum/modules/module-9-lesson-1"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
-        "module": "8",
-        "lesson": "5"
+        "module": "9",
+        "lesson": "1"
       },
       "independentPracticeReady": false
     },

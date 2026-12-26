@@ -27,9 +27,9 @@ const codes = (id: string) => course.edges
   .map((e) => e.targetId);
 const placements = {
   "8c": "8.1", "8d": "8.1", "8g": "8.2", "8i": "8.7", "8j": "8.7", "8k": "8.4",
-  "9c": "8.5", "9e": "9.1", "9f": "8.5", "9i": "9.6", "9j": "9.7",
+  "9c": "8.5", "9e": "9.1", "9f": "9.1", "9i": "9.6", "9j": "9.7",
   "10c": "10.3", "10e": "10.1", "10g": "10.6",
-  "11c": "11.1", "11d": "11.1", "11l": "12.4", "13b": "13.2",
+  "11c": "11.1", "11d": "11.1", "11l": "12.4", "13b": "13.2", "13d": "13.1",
 };
 
 it.each(Object.entries(placements))("places %s at the published task in %s", (code, location) => {
@@ -108,6 +108,61 @@ it("checks end behavior as one component and cites the paper tasks for the other
   }
 });
 
+it.each(["1i", "1j"])("keeps indirect proof %s separate from symmetry and irrational products", (code) => {
+  const skill = byCode(code);
+  expect(codes(skill.id)).toEqual([]);
+  expect(skill.exceptions).toContainEqual(expect.objectContaining({
+    type: "alignment", reason: expect.stringMatching(/contradiction/),
+  }));
+  expect(teacher.skills.find((s) => s.nodeId === skill.id)?.standardsCoverage)
+    .toMatchObject({ alignedStandards: [], hasStandardsGap: true });
+  expect(blueprints.blueprints.find((b) => b.nodeId === skill.id)?.alignmentNodeIds).toEqual([]);
+});
+
+it("checks the contextual bound and function domains on the student worksheets", () => {
+  for (const [code, file, items] of [
+    ["8c", "0801", "Problems 1 to 6, 29 and 33"],
+    ["8d", "0801", "Problems 14, 15, 29, 30, 33 and 34"],
+    ["9f", "0901", "Problems 31 and 39"],
+  ]) {
+    const source = "public/curriculum/worksheets/Int2_" + file + "_practice.pdf";
+    expect(existsSync(source)).toBe(true);
+    const id = byCode(code).id;
+    const link = course.edges.find((e) => e.sourceId === id && e.type === "aligned_to_standard");
+    expect(link?.sourceRefs).toContainEqual(expect.objectContaining({ source, location: items }));
+  }
+  const context = byCode("9f");
+  expect(context.description).toContain("one variable");
+  expect(codes(context.id)).toEqual([standard("a-ced-a-3")]);
+  expect(course.edges.filter((e) => e.sourceId === context.id && e.type === "appears_in_context"))
+    .toMatchObject([{ targetId: "math.im2.lesson.9.1" }]);
+});
+
+it("distinguishes applications from proofs across the course", () => {
+  const partial = {
+    "1a": "g-co-c-9", "1e": "g-co-c-10", "2c": "g-co-c-11", "3h": "g-srt-b-4",
+    "4d": "8-g-b-8", "4n": "g-srt-d-11", "5l": "g-gpe-a-1", "6j": "g-gmd-b-4",
+    "8b": "f-if-a-1", "11e": "a-apr-a-1", "13c": "f-tf-c-8",
+  };
+  for (const [tag, code] of Object.entries(partial)) {
+    expect(course.edges.filter((e) => e.sourceId === byCode(tag).id && e.type === "aligned_to_standard"), tag)
+      .toMatchObject([{ targetId: standard(code), metadata: { semanticStatus: "component_of_standard" } }]);
+  }
+  for (const [tag, code] of Object.entries({
+    "3e": "g-srt-b-5", "4c": "8-g-b-7", "6r": "g-mg-a-2", "10b": "8-ee-a-1", "13d": "f-tf-c-8",
+  })) {
+    expect(codes(byCode(tag).id), tag).toEqual([standard(code)]);
+  }
+  const contexts = (tag: string) => course.edges
+    .filter((e) => e.sourceId === byCode(tag).id && e.type === "appears_in_context")
+    .map((e) => e.targetId).sort();
+  expect(contexts("13a")).toEqual(["math.im2.lesson.13.1", "math.im2.lesson.13.2"]);
+  expect(contexts("13b")).toEqual(["math.im2.lesson.13.1", "math.im2.lesson.13.2"]);
+  expect(contexts("13d")).toEqual(["math.im2.lesson.13.1", "math.im2.lesson.13.2", "math.im2.lesson.13.4"]);
+  expect(contexts("10a")).toEqual(["math.im2.lesson.10.1", "math.im2.lesson.10.2"]);
+  expect(contexts("11h")).toEqual(["math.im2.lesson.11.5", "math.im2.lesson.11.6", "math.im2.lesson.11.7"]);
+});
+
 it("keeps all reviewed links in draft and synchronizes the teacher view and queues", () => {
   const selected = course.nodes.filter((n) => n.kind === "skill" && n.reviewStatus !== "rejected"
     && n.sourceRefs?.some((ref) => typeof ref === "string" && ref.includes("/curriculum/modules/module-")));
@@ -118,7 +173,7 @@ it("keeps all reviewed links in draft and synchronizes the teacher view and queu
   const placements = course.edges.filter((e) => e.type === "contains" && active.has(e.targetId));
   expect(new Set(placements.map((e) => e.sourceId))).toEqual(new Set(lessons.map((n) => n.id)));
   expect(placements.map((e) => e.targetId).sort()).toEqual([...active].sort());
-  expect(selected.length).toBe(166);
+  expect(new Set(selected.map((n) => n.id))).toEqual(active);
   for (const n of selected) {
     const matches = course.edges.filter((e) => e.type === "aligned_to_standard" && e.sourceId === n.id);
     const targets = codes(n.id);
@@ -132,6 +187,7 @@ it("keeps all reviewed links in draft and synchronizes the teacher view and queu
     expect(blueprints.blueprints.find((r) => r.nodeId === n.id)?.alignmentNodeIds).toEqual(targets);
     for (const e of matches) {
       expect(e.reviewStatus).toBe("draft");
+      expect(["direct_scope", "component_of_standard"], e.id).toContain(e.metadata?.semanticStatus);
       expect(catalog.edges.find((a) => a.id === e.id)).toEqual(e);
       expect(assigned.find((r) => r.edgeId === e.id)?.standardId).toBe(e.targetId);
       for (const ref of e.sourceRefs ?? []) {
@@ -141,6 +197,8 @@ it("keeps all reviewed links in draft and synchronizes the teacher view and queu
       }
     }
   }
+  expect(course.edges.find((e) => e.id === skill("1.1.perpendicular-bisector-equidistance.aligned-to-standard"))
+    ?.metadata?.semanticStatus).toBe("component_of_standard");
   const scores = Object.fromEntries(selected.map((n) => [n.id, { mastered: 1, total: 1 }]));
   const report = projectTeacherVisualization(course.nodes, course.edges, scores);
   expect(report.standardsCoverage.every((r) => r.proficiencyRate === 0)).toBe(true);

@@ -405,7 +405,7 @@
       "nodeId": "math.im2.skill.13.2.use-pythagorean-identities-to-find-missing-trig-values-and-s",
       "title": "13d: Use Pythagorean identities to find missing trig values and simplify expressions",
       "module": "13",
-      "lesson": "2",
+      "lesson": "1",
       "currentRenderer": "step-by-step-solver",
       "neededRendererTypes": [
         "interactive-diagram-solver"
@@ -1477,8 +1477,8 @@
     {
       "nodeId": "math.im2.skill.9.3.interpret-solutions-of-linear-inequalities-in-context",
       "title": "9f: Interpret solutions of linear inequalities in context",
-      "module": "8",
-      "lesson": "5",
+      "module": "9",
+      "lesson": "1",
       "currentRenderer": "graphing-explorer",
       "neededRendererTypes": [
         "interactive-diagram-solver"
