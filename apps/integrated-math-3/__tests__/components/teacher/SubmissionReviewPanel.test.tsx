@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { SubmissionReviewPanel } from "@/components/teacher/SubmissionReviewPanel";
 import { reviewChecks } from "@/lib/activities/lesson-review";
 import type {
@@ -366,7 +366,12 @@ describe("SubmissionReviewPanel", () => {
         />,
       );
 
-      expect(screen.getByRole("button", { name: /review/i })).toBeInTheDocument();
+      const review = screen.getByRole("button", { name: "Review" });
+      expect(screen.queryByText("2x + 1")).toBeNull();
+      fireEvent.click(review);
+      expect(onOpenReview).toHaveBeenCalledWith(mockPracticeEvidence);
+      expect(screen.getByText("2x + 1")).toBeVisible();
+      expect(screen.queryByRole("button", { name: "Review" })).toBeNull();
     });
 
     it("is not rendered when no evidence is available", () => {
@@ -380,7 +385,7 @@ describe("SubmissionReviewPanel", () => {
   });
 
   describe("Panel rendering when open", () => {
-    it("shows teaching-mode activity", () => {
+    it("shows the student answers first without a redundant button or a substitute solution", () => {
       const onOpenReview = vi.fn();
       render(
         <SubmissionReviewPanel
@@ -391,7 +396,13 @@ describe("SubmissionReviewPanel", () => {
         />,
       );
 
-      expect(screen.getByTestId("activity-renderer")).toHaveAttribute("data-mode", "teaching");
+      expect(screen.queryByRole("button", { name: "Review" })).toBeNull();
+      expect(screen.queryByTestId("activity-renderer")).toBeNull();
+      expect(screen.queryByText(/solution/i)).toBeNull();
+      const title = screen.getByRole("heading", { name: mockPracticeEvidence.activityTitle });
+      expect(title.nextElementSibling).toHaveTextContent("2x + 1");
+      expect(title.nextElementSibling).not.toHaveTextContent("Attempt 1");
+      expect(onOpenReview).not.toHaveBeenCalled();
     });
 
     it("shows student submission answers", () => {
@@ -423,7 +434,7 @@ describe("SubmissionReviewPanel", () => {
       expect(screen.getByText(/Attempt 1/i)).toBeInTheDocument();
     });
 
-    it("uses the same UTC date as the competency history across local midnight", () => {
+    it("uses the school date across midnight and preserves the exact submission timestamp", () => {
       render(
         <SubmissionReviewPanel
           evidence={{ ...mockPracticeEvidence, submittedAt: "2026-04-15T01:30:00+08:00" }}
@@ -431,7 +442,7 @@ describe("SubmissionReviewPanel", () => {
           isOpen
         />,
       );
-      expect(screen.getByText("2026-04-14 UTC")).toHaveAttribute(
+      expect(screen.getByText("15 Apr 2026, 01:30:00 Beijing time")).toHaveAttribute(
         "datetime",
         "2026-04-14T17:30:00.000Z",
       );
@@ -464,7 +475,8 @@ describe("SubmissionReviewPanel", () => {
         />,
       );
 
-      expect(screen.getAllByText(/sign-error/i)).toHaveLength(2);
+      expect(screen.getAllByText(/Sign error/i)).toHaveLength(2);
+      expect(screen.queryByText(/sign-error/i)).toBeNull();
     });
 
     it("shows hints used count", () => {
@@ -482,152 +494,156 @@ describe("SubmissionReviewPanel", () => {
     });
   });
 
-  describe("Timing evidence display", () => {
-    const mockSubmissionDataWithTiming = {
-      ...mockSubmissionData,
-      timing: {
-        wallClockMs: 120000,
-        activeMs: 90000,
-        idleMs: 30000,
-        confidence: "medium" as const,
-        confidenceReasons: ["focus_loss"],
+  it("uses the IM3 misconception label and separates the answer from prerequisite advice", () => {
+    const evidence = {
+      ...mockPracticeEvidence,
+      review: "balance" as const,
+      submissionData: {
+        parts: [
+          {
+            partId: "factors",
+            rawAnswer: "(x+4)(x-3)",
+            misconceptionTags: ["sign-error-in-factored-form", "missing_negative"],
+          },
+        ],
       },
     };
+    render(<SubmissionReviewPanel evidence={evidence} errorSummary={null} isOpen />);
+    expect(screen.getByText("Sign Error in Factored Form")).toBeVisible();
+    expect(screen.getByText("Missing negative")).toBeVisible();
+    const answer = screen.getByText("(x+4)(x-3)");
+    const advice = screen.getByText("Suggested prerequisite check");
+    expect(answer.compareDocumentPosition(advice) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+  it("shows graph answers as submitted coordinates, intervals and inequalities", () => {
+    render(
+      <SubmissionReviewPanel
+        evidence={{
+          ...mockPracticeEvidence,
+          componentKey: "graphing-explorer",
+          submissionData: {
+            parts: [
+              {
+                partId: "table_values",
+                rawAnswer: [
+                  { x: 0, y: -2.25 },
+                  { x: 1, y: -1.25 },
+                ],
+              },
+              { partId: "placed_points", rawAnswer: [{ x: 1.2, y: 0 }] },
+              {
+                partId: "root_intervals",
+                rawAnswer: [
+                  [-2, -1],
+                  [1, 2],
+                ],
+              },
+              { partId: "intercepts", rawAnswer: [{ type: "intercept", data: { x: -1.5, y: 0 } }] },
+              { partId: "range", rawAnswer: { relation: "lte", boundary: 0 } },
+              { partId: "domain", rawAnswer: "all_real_numbers" },
+              { partId: "greater_maximum", rawAnswer: "second" },
+            ],
+          },
+        }}
+        errorSummary={null}
+        isOpen
+      />,
+    );
+    for (const answer of [
+      "(0, -2.25), (1, -1.25)",
+      "(1.2, 0)",
+      "[-2, -1], [1, 2]",
+      "(-1.5, 0)",
+      "y ≤ 0",
+      "All real numbers",
+      "g(x)",
+    ])
+      expect(screen.getByText(answer)).toBeVisible();
+    expect(screen.queryByText(/object Object|all_real_numbers/)).toBeNull();
+  });
 
-    const mockEvidenceWithTiming: SubmissionEvidence = {
-      ...mockPracticeEvidence,
-      submissionData: mockSubmissionDataWithTiming,
+  it("preserves exact free responses and unchecked values without fabricating a score", () => {
+    render(
+      <SubmissionReviewPanel
+        evidence={{
+          ...mockPracticeEvidence,
+          componentKey: "comprehension-quiz",
+          submittedAt: "invalid",
+          score: undefined,
+          maxScore: undefined,
+          attemptNumber: undefined,
+          submissionData: {
+            parts: [
+              { partId: "domain", rawAnswer: "all_real_numbers" },
+              { partId: "selected", rawAnswer: ["0", "-1"] },
+              { partId: "blank", rawAnswer: null },
+              { partId: "unknown", rawAnswer: { answerKey: "hidden" } },
+            ],
+          },
+        }}
+        errorSummary={null}
+        isOpen
+      />,
+    );
+    expect(screen.getByText("all_real_numbers")).toBeVisible();
+    expect(screen.getByText("0, -1")).toBeVisible();
+    expect(screen.getByText("No answer recorded.")).toBeVisible();
+    expect(
+      screen.queryByText(/object Object|hidden|Score:|Invalid Date|Attempt 1|undefined/),
+    ).toBeNull();
+    expect(screen.getAllByText("Ungraded")).toHaveLength(4);
+  });
+
+  it("shows only active time without system labels, reasons or idle time", () => {
+    const timing = {
+      wallClockMs: 120000,
+      activeMs: 90000,
+      idleMs: 30000,
+      confidence: "low",
+      confidenceReasons: ["long_idle", "focus_loss"],
     };
-
-    it("shows timing evidence section when timing is present", () => {
-      const onOpenReview = vi.fn();
-      render(
-        <SubmissionReviewPanel
-          evidence={mockEvidenceWithTiming}
-          errorSummary={null}
-          onOpenReview={onOpenReview}
-          isOpen={true}
-        />,
-      );
-
-      expect(screen.getByText(/Timing Evidence/i)).toBeInTheDocument();
-    });
-
-    it("does not show timing section when timing is absent", () => {
-      const onOpenReview = vi.fn();
-      render(
-        <SubmissionReviewPanel
-          evidence={mockPracticeEvidence}
-          errorSummary={null}
-          onOpenReview={onOpenReview}
-          isOpen={true}
-        />,
-      );
-
-      expect(screen.queryByText(/Timing Evidence/i)).not.toBeInTheDocument();
-    });
-
-    it("displays wall clock, active time, and idle time", () => {
-      const onOpenReview = vi.fn();
-      render(
-        <SubmissionReviewPanel
-          evidence={mockEvidenceWithTiming}
-          errorSummary={null}
-          onOpenReview={onOpenReview}
-          isOpen={true}
-        />,
-      );
-
-      expect(screen.getByText(/Wall Clock/i)).toBeInTheDocument();
-      expect(screen.getByText(/Active Time/i)).toBeInTheDocument();
-      expect(screen.getByText(/Idle Time/i)).toBeInTheDocument();
-    });
-
-    it("shows medium confidence badge", () => {
-      const onOpenReview = vi.fn();
-      render(
-        <SubmissionReviewPanel
-          evidence={mockEvidenceWithTiming}
-          errorSummary={null}
-          onOpenReview={onOpenReview}
-          isOpen={true}
-        />,
-      );
-
-      expect(screen.getByText(/medium confidence/i)).toBeInTheDocument();
-    });
-
-    it("shows confidence reasons as tags", () => {
-      const onOpenReview = vi.fn();
-      render(
-        <SubmissionReviewPanel
-          evidence={mockEvidenceWithTiming}
-          errorSummary={null}
-          onOpenReview={onOpenReview}
-          isOpen={true}
-        />,
-      );
-
-      expect(screen.getByText(/focus loss/i)).toBeInTheDocument();
-    });
-
-    it("handles high confidence timing", () => {
-      const highConfidenceTiming = {
-        ...mockSubmissionDataWithTiming,
-        timing: {
-          ...mockSubmissionDataWithTiming.timing,
-          confidence: "high" as const,
-          confidenceReasons: [],
-        },
-      };
-      const highConfidenceEvidence: SubmissionEvidence = {
-        ...mockPracticeEvidence,
-        submissionData: { ...mockSubmissionData, timing: highConfidenceTiming.timing },
-      };
-      const onOpenReview = vi.fn();
-      render(
-        <SubmissionReviewPanel
-          evidence={highConfidenceEvidence}
-          errorSummary={null}
-          onOpenReview={onOpenReview}
-          isOpen={true}
-        />,
-      );
-
-      expect(screen.getByText(/high confidence/i)).toBeInTheDocument();
-    });
-
-    it("handles low confidence timing with multiple reasons", () => {
-      const lowConfidenceTiming = {
-        ...mockSubmissionDataWithTiming,
-        timing: {
-          wallClockMs: 120000,
-          activeMs: 50000,
-          idleMs: 70000,
-          confidence: "low" as const,
-          confidenceReasons: ["long_idle", "focus_loss", "visibility_hidden", "interrupted"],
-        },
-      };
-      const lowConfidenceEvidence: SubmissionEvidence = {
-        ...mockPracticeEvidence,
-        submissionData: { ...mockSubmissionData, timing: lowConfidenceTiming.timing },
-      };
-      const onOpenReview = vi.fn();
-      render(
-        <SubmissionReviewPanel
-          evidence={lowConfidenceEvidence}
-          errorSummary={null}
-          onOpenReview={onOpenReview}
-          isOpen={true}
-        />,
-      );
-
-      expect(screen.getByText(/low confidence/i)).toBeInTheDocument();
-      expect(screen.getByText(/long idle/i)).toBeInTheDocument();
-      expect(screen.getByText(/focus loss/i)).toBeInTheDocument();
-      expect(screen.getByText(/visibility hidden/i)).toBeInTheDocument();
-      expect(screen.getByText(/interrupted/i)).toBeInTheDocument();
-    });
+    render(
+      <SubmissionReviewPanel
+        evidence={{ ...mockPracticeEvidence, submissionData: { ...mockSubmissionData, timing } }}
+        errorSummary={null}
+        isOpen
+      />,
+    );
+    expect(screen.getByText("Time spent: 1 min 30 s")).toBeVisible();
+    expect(
+      screen.queryByText(
+        /Timing Evidence|Wall Clock|Active Time|Idle Time|confidence|focus.loss|long.idle/i,
+      ),
+    ).toBeNull();
+  });
+  it.each([
+    undefined,
+    {},
+    { activeMs: -1 },
+    { activeMs: NaN },
+    { activeMs: 2000, wallClockMs: 1000 },
+  ])("omits missing or inconsistent time %o", (timing) => {
+    render(
+      <SubmissionReviewPanel
+        evidence={{ ...mockPracticeEvidence, submissionData: { ...mockSubmissionData, timing } }}
+        errorSummary={null}
+        isOpen
+      />,
+    );
+    expect(screen.queryByText(/Time spent|NaN/)).toBeNull();
+  });
+  it("shows short durations without treating zero as a missing time", () => {
+    render(
+      <SubmissionReviewPanel
+        evidence={{
+          ...mockPracticeEvidence,
+          submissionData: { ...mockSubmissionData, timing: { activeMs: 0, wallClockMs: 1000 } },
+        }}
+        errorSummary={null}
+        isOpen
+      />,
+    );
+    expect(screen.getByText("Time spent: 0 s")).toBeVisible();
   });
 });
 
@@ -652,4 +668,71 @@ it("links to a separate exercise check only from teacher evidence, even after a 
   expect(link).toHaveAttribute("href", "/teacher/assessments?standard=8.2-1");
   expect(screen.getByText(/Score: 2\/2/)).toBeVisible();
   expect(screen.getByText(/no automatic mastery credit/i)).toBeVisible();
+});
+
+it.each([undefined, []])("shows a saved written answer without any scored parts (%o)", (parts) => {
+  const evidence = {
+    ...mockPracticeEvidence,
+    componentKey: "lesson-1-1-practice",
+    score: null,
+    maxScore: null,
+    submissionData: {
+      answers: { "independent-10-rewrite": "What do you think about this survey?" },
+      parts,
+    },
+  };
+  render(<SubmissionReviewPanel evidence={evidence} errorSummary={null} isOpen />);
+  const written = screen.getByRole("region", { name: "Written responses" });
+  expect(within(written).getByText("What do you think about this survey?")).toBeVisible();
+  expect(screen.queryByText(/Score:|Incorrect|Correct/)).toBeNull();
+});
+
+it("displays submitted responses without part grades and omits system fields", () => {
+  const evidence = {
+    ...mockPracticeEvidence,
+    componentKey: "comprehension-quiz",
+    score: null,
+    maxScore: null,
+    submissionData: {
+      answers: { q1: { answer: "B", isCorrect: true }, q2: "I added the values.", q3: 0 },
+      parts: [],
+    },
+  };
+  render(<SubmissionReviewPanel evidence={evidence} errorSummary={null} isOpen />);
+  for (const value of ["B", "I added the values.", "0"])
+    expect(screen.getByText(value)).toBeVisible();
+  expect(screen.queryByText(/Score:|Correct|q1|object Object|true/)).toBeNull();
+});
+
+it("keeps an empty response separate from a recorded no-intersections answer", () => {
+  const evidence = {
+    ...mockPracticeEvidence,
+    componentKey: "graphing-explorer",
+    submissionData: {
+      parts: [
+        { partId: "intercepts", rawAnswer: [{ type: "no_intercepts", data: null }] },
+        { partId: "intersections", rawAnswer: "none" },
+        { partId: "comparison", rawAnswer: "first" },
+        { partId: "placed_points", rawAnswer: [] },
+      ],
+    },
+  };
+  const { rerender } = render(
+    <SubmissionReviewPanel evidence={evidence} errorSummary={null} isOpen />,
+  );
+  for (const value of [
+    "No x-intercepts",
+    "No intersections",
+    "First function",
+    "No answer recorded.",
+  ])
+    expect(screen.getByText(value)).toBeVisible();
+  rerender(
+    <SubmissionReviewPanel
+      evidence={{ ...mockPracticeEvidence, submissionData: undefined }}
+      errorSummary={null}
+      isOpen
+    />,
+  );
+  expect(screen.getByText("No individual answers are available.")).toBeVisible();
 });

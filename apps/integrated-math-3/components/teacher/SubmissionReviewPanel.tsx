@@ -5,6 +5,7 @@ import type { LessonPracticeReceipt } from "@/lib/activities/submission";
 import { AttemptComparison } from "@/components/activities/lesson-1-1/AttemptComparison";
 import { WrittenReview } from "@/components/activities/lesson-1-1/WrittenReview";
 import { OtherReviewSteps } from "./OtherReviewSteps";
+import { LESSON11_COMPONENT } from "@/lib/activities/lesson-1-1-practice";
 import { teacherReview } from "@/lib/activities/lesson-review";
 import { useState } from "react";
 import { WrittenPracticeResponses } from "@/components/teacher/WrittenPracticeResponses";
@@ -12,22 +13,74 @@ import type {
   SubmissionEvidence,
   DeterministicErrorSummary,
 } from "@math-platform/practice-core/error-analysis";
-import { ActivityRenderer } from "@/components/lesson/ActivityRenderer";
+import { formatSchoolTime } from "@math-platform/app-shell/components";
+import { getIm3MisconceptionTag } from "@/lib/practice/misconception-taxonomy";
 
-function displayAnswer(partId: string, answer: unknown) {
-  if (partId !== "plot" || !Array.isArray(answer)) return String(answer);
-  return answer
-    .map((point: unknown) =>
-      point &&
-      typeof point === "object" &&
-      "x" in point &&
-      "y" in point &&
-      Number.isFinite(point.x) &&
-      Number.isFinite(point.y)
-        ? `(${point.x}, ${point.y})`
-        : "Invalid point",
-    )
-    .join(", ");
+function misconceptionLabel(tag: string) {
+  const label = getIm3MisconceptionTag(tag)?.label;
+  if (label) return label;
+  const words = tag.replace(/[-_]+/g, " ").trim();
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
+function displayAnswer(partId: string, answer: unknown, graph: boolean): string {
+  if (answer == null || answer === "") return "No answer recorded.";
+  if (Array.isArray(answer)) {
+    if (!answer.length) return "No answer recorded.";
+    return answer
+      .map((value) =>
+        graph &&
+        partId === "root_intervals" &&
+        Array.isArray(value) &&
+        value.length === 2 &&
+        value.every(Number.isFinite)
+          ? `[${value[0]}, ${value[1]}]`
+          : displayAnswer(partId, value, graph),
+      )
+      .join(", ");
+  }
+  if (graph) {
+    if (partId === "domain" && answer === "all_real_numbers") return "All real numbers";
+    if (partId === "intersections" && answer === "none") return "No intersections";
+    if (partId === "comparison" && (answer === "first" || answer === "second"))
+      return answer === "first" ? "First function" : "Second function";
+    if (partId === "greater_maximum" && (answer === "first" || answer === "second"))
+      return answer === "first" ? "f(x)" : "g(x)";
+  }
+  if (typeof answer !== "object") return String(answer);
+  if (graph && partId === "intercepts" && "type" in answer && "data" in answer) {
+    if (answer.type === "no_intercepts" && answer.data === null) return "No x-intercepts";
+    if (answer.type === "intercept") return displayAnswer(partId, answer.data, graph);
+  }
+  if (
+    graph &&
+    partId === "range" &&
+    "relation" in answer &&
+    "boundary" in answer &&
+    (answer.relation === "lte" || answer.relation === "gte") &&
+    Number.isFinite(answer.boundary)
+  )
+    return `y ${answer.relation === "lte" ? "≤" : "≥"} ${answer.boundary}`;
+  if ("x" in answer && "y" in answer && Number.isFinite(answer.x) && Number.isFinite(answer.y))
+    return `(${answer.x}, ${answer.y})`;
+  return "This answer cannot be displayed.";
+}
+
+function timeSpent(timing: unknown) {
+  if (!timing || typeof timing !== "object" || !("activeMs" in timing)) return null;
+  const { activeMs } = timing;
+  if (
+    typeof activeMs !== "number" ||
+    !Number.isFinite(activeMs) ||
+    activeMs < 0 ||
+    ("wallClockMs" in timing &&
+      (typeof timing.wallClockMs !== "number" ||
+        !Number.isFinite(timing.wallClockMs) ||
+        activeMs > timing.wallClockMs))
+  )
+    return null;
+  const seconds = Math.floor(activeMs / 1000);
+  return seconds >= 60 ? `${Math.floor(seconds / 60)} min ${seconds % 60} s` : `${seconds} s`;
 }
 
 function SharedChecks({ history }: { history: SharedCheckHistory }) {
@@ -96,7 +149,7 @@ interface SubmissionReviewPanelProps {
 }
 
 /**
- * Renders an expandable review panel showing submission evidence and error analysis.
+ * Show the saved answer before the grade and any follow-up checks.
  *
  * @param {SubmissionReviewPanelProps} props - Submission review panel configuration.
  * @returns {JSX.Element} A styled submission review panel.
@@ -107,7 +160,7 @@ export function SubmissionReviewPanel({
   onOpenReview,
   isOpen = false,
 }: SubmissionReviewPanelProps) {
-  const [expanded, setExpanded] = useState(isOpen);
+  const [opened, setOpened] = useState(false);
 
   if (!evidence) {
     return <div data-testid="teacher-submission-review" />;
@@ -119,11 +172,11 @@ export function SubmissionReviewPanel({
     if (onOpenReview) {
       onOpenReview(evidence);
     }
-    setExpanded(!expanded);
+    setOpened(true);
   };
 
   const renderScore = () => {
-    if (evidence.score !== null && evidence.maxScore !== null) {
+    if (Number.isFinite(evidence.score) && Number.isFinite(evidence.maxScore)) {
       return (
         <span className="font-mono-num text-sm">
           Score: {evidence.score}/{evidence.maxScore}
@@ -144,39 +197,33 @@ export function SubmissionReviewPanel({
           misconceptionTags?: string[];
         }>;
       };
-      if (data.parts) {
+      if (!data.parts?.length) {
+        const answers = Object.entries(evidence.submissionData.answers ?? {});
+        if (
+          evidence.componentKey === LESSON11_COMPONENT &&
+          answers.some(([, value]) => typeof value === "string" && value.trim())
+        )
+          return <WrittenPracticeResponses evidence={evidence} />;
+        if (answers.length)
+          return (
+            <div className="space-y-2">
+              <h4 className="text-sm font-medium">Student answers</h4>
+              {answers.map(([id, value]) => {
+                const raw =
+                  value && typeof value === "object" && "answer" in value ? value.answer : value;
+                return (
+                  <p key={id} className="whitespace-pre-wrap">
+                    {displayAnswer(id, raw, evidence.componentKey === "graphing-explorer")}
+                  </p>
+                );
+              })}
+            </div>
+          );
+      }
+      if (Array.isArray(data.parts) && data.parts.length) {
         return (
           <div className="space-y-2">
-            <h4 className="text-sm font-medium text-foreground">Student Answers</h4>
-            {evidence.comparison && <AttemptComparison comparison={evidence.comparison} />}
-            {evidence.sharedChecks && <SharedChecks history={evidence.sharedChecks} />}
-            {evidence.exerciseCheck && (
-              <p className="text-sm">
-                This exercise gives no automatic mastery credit. Check the student&apos;s work
-                first. If you need more evidence,{" "}
-                <a
-                  className="underline font-medium text-primary"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  href={"/teacher/assessments?standard=" + evidence.exerciseCheck}
-                >
-                  open exercise check {evidence.exerciseCheck} in a new tab
-                </a>
-                .
-              </p>
-            )}
-            {evidence.writtenReview && <WrittenReview task={evidence.writtenReview} teacher />}
-            {evidence.review && (
-              <div className="rounded-lg border p-3">
-                <h5 className="font-medium">Suggested prerequisite check</h5>
-                <p>{teacherReview(evidence.review)}</p>
-                <OtherReviewSteps steps={evidence.otherReviews} />
-                <p className="text-sm">
-                  Confirm the difficulty before assigning review. Then ask the student to try a new
-                  problem.
-                </p>
-              </div>
-            )}
+            <h4 className="text-sm font-medium text-foreground">Student answers</h4>
             {data.parts.map((part, index) => (
               <div
                 key={part.partId}
@@ -185,11 +232,11 @@ export function SubmissionReviewPanel({
                   typeof part.isCorrect !== "boolean"
                     ? "border-border"
                     : part.isCorrect
-                      ? "border-green-200 bg-green-50"
-                      : "border-red-200 bg-red-50",
+                      ? "border-green-200 bg-green-50 text-green-950"
+                      : "border-red-200 bg-red-50 text-red-950",
                 ].join(" ")}
               >
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-sm font-medium [overflow-wrap:anywhere]">
                     Part {index + 1}
                     {evidence.writtenReview?.partId === part.partId &&
@@ -197,9 +244,7 @@ export function SubmissionReviewPanel({
                   </span>
                   <div className="flex items-center gap-2">
                     {part.hintsUsed !== undefined && part.hintsUsed > 0 && (
-                      <span className="text-xs text-muted-foreground">
-                        Hints used: {part.hintsUsed}
-                      </span>
+                      <span className="text-xs">Hints used: {part.hintsUsed}</span>
                     )}
                     <span
                       className={[
@@ -219,8 +264,12 @@ export function SubmissionReviewPanel({
                     </span>
                   </div>
                 </div>
-                <p className="text-sm mt-1 font-mono-num [overflow-wrap:anywhere]">
-                  {displayAnswer(part.partId, part.rawAnswer)}
+                <p className="text-sm mt-1 font-mono-num whitespace-pre-wrap [overflow-wrap:anywhere]">
+                  {displayAnswer(
+                    part.partId,
+                    part.rawAnswer,
+                    evidence.componentKey === "graphing-explorer",
+                  )}
                 </p>
                 {part.misconceptionTags && part.misconceptionTags.length > 0 && (
                   <div className="flex flex-wrap gap-1 mt-2">
@@ -229,7 +278,7 @@ export function SubmissionReviewPanel({
                         key={tag}
                         className="px-2 py-0.5 bg-orange-100 text-orange-800 rounded text-xs"
                       >
-                        {tag}
+                        {misconceptionLabel(tag)}
                       </span>
                     ))}
                   </div>
@@ -241,72 +290,17 @@ export function SubmissionReviewPanel({
         );
       }
     }
-    return null;
-  };
-
-  const renderTimingSummary = () => {
-    if (evidence.kind !== "practice" || !evidence.submissionData) return null;
-    const data = evidence.submissionData as { timing?: PracticeTimingEvidence };
-    if (!data.timing) return null;
-
-    const { wallClockMs, activeMs, idleMs, confidence, confidenceReasons } = data.timing;
-    const formatDuration = (ms: number) => {
-      const seconds = Math.floor(ms / 1000);
-      const minutes = Math.floor(seconds / 60);
-      const remainingSeconds = seconds % 60;
-      if (minutes > 0) {
-        return `${minutes}m ${remainingSeconds}s`;
-      }
-      return `${seconds}s`;
-    };
-
-    const confidenceColor =
-      confidence === "high"
-        ? "bg-green-100 text-green-800"
-        : confidence === "medium"
-          ? "bg-yellow-100 text-yellow-800"
-          : "bg-red-100 text-red-800";
-
-    return (
-      <div className="mt-4 p-4 bg-muted/50 rounded-lg space-y-3">
-        <div className="flex items-center justify-between">
-          <h4 className="text-sm font-semibold text-foreground">Timing Evidence</h4>
-          <span className={`px-2 py-0.5 rounded text-xs font-medium ${confidenceColor}`}>
-            {confidence} confidence
-          </span>
-        </div>
-
-        <div className="grid grid-cols-3 gap-4 text-sm">
-          <div>
-            <span className="text-muted-foreground">Wall Clock</span>
-            <p className="font-mono-num font-medium">{formatDuration(wallClockMs)}</p>
-          </div>
-          <div>
-            <span className="text-muted-foreground">Active Time</span>
-            <p className="font-mono-num font-medium">{formatDuration(activeMs)}</p>
-          </div>
-          <div>
-            <span className="text-muted-foreground">Idle Time</span>
-            <p className="font-mono-num font-medium">{formatDuration(idleMs)}</p>
-          </div>
-        </div>
-
-        {confidenceReasons && confidenceReasons.length > 0 && (
-          <div className="flex flex-wrap gap-1 mt-2">
-            {confidenceReasons.map((reason) => (
-              <span
-                key={reason}
-                className="px-2 py-0.5 bg-orange-100 text-orange-800 rounded text-xs"
-              >
-                {reason.replace("_", " ")}
-              </span>
-            ))}
-          </div>
-        )}
-      </div>
+    return evidence.kind === "spreadsheet" ? (
+      <p>Spreadsheet submitted.</p>
+    ) : (
+      <p>No individual answers are available.</p>
     );
   };
 
+  const duration =
+    evidence.kind === "practice" && evidence.submissionData && "timing" in evidence.submissionData
+      ? timeSpent(evidence.submissionData.timing)
+      : null;
   const renderErrorSummary = () => {
     if (!errorSummary) return null;
 
@@ -331,7 +325,7 @@ export function SubmissionReviewPanel({
                   className="px-2 py-0.5 bg-orange-100 text-orange-800 rounded text-xs"
                   title={`Affects ${m.affectedStudents.length} students`}
                 >
-                  {m.tag} ({m.count})
+                  {misconceptionLabel(m.tag)} ({m.count})
                 </span>
               ))}
             </div>
@@ -341,55 +335,55 @@ export function SubmissionReviewPanel({
     );
   };
 
-  interface PracticeTimingEvidence {
-    wallClockMs: number;
-    activeMs: number;
-    idleMs: number;
-    confidence: "high" | "medium" | "low";
-    confidenceReasons?: string[];
-  }
-
   return (
-    <div className="space-y-2" data-testid="teacher-submission-review">
-      <button
-        onClick={handleReviewClick}
-        className="flex items-center gap-2 px-3 py-1.5 text-sm font-medium rounded-md bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
-      >
-        <span>Review</span>
-        <svg
-          className={`w-4 h-4 transition-transform ${expanded ? "rotate-180" : ""}`}
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
+    <div className="space-y-2 [overflow-wrap:anywhere]" data-testid="teacher-submission-review">
+      {!isOpen && !opened ? (
+        <button
+          type="button"
+          onClick={handleReviewClick}
+          className="min-h-11 px-3 py-2 text-sm font-medium rounded-md bg-primary/10 text-primary hover:bg-primary/20"
         >
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-        </svg>
-      </button>
-
-      {expanded && (
+          Review
+        </button>
+      ) : (
         <div className="border rounded-lg p-4 space-y-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h3 className="font-medium text-foreground">{evidence.activityTitle}</h3>
-              <div className="flex items-center gap-3 text-sm text-muted-foreground mt-1">
-                <span>Attempt {evidence.attemptNumber ?? 1}</span>
-                {renderScore()}
-                {submittedAt && <time dateTime={submittedAt}>{submittedAt.slice(0, 10)} UTC</time>}
-              </div>
-            </div>
-          </div>
-
-          <div className="border-t pt-4">
-            <h4 className="text-sm font-medium text-foreground mb-3">Correct Solution</h4>
-            <ActivityRenderer
-              componentKey={evidence.componentKey}
-              activityId={evidence.activityId}
-              mode="teaching"
-            />
-          </div>
-
+          <h3 className="font-medium text-foreground">{evidence.activityTitle}</h3>
           {renderStudentAnswers()}
-          {renderTimingSummary()}
+          <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+            {evidence.attemptNumber !== undefined && <span>Attempt {evidence.attemptNumber}</span>}
+            {renderScore()}
+            {submittedAt && <time dateTime={submittedAt}>{formatSchoolTime(submittedAt)}</time>}
+            {duration && <span>Time spent: {duration}</span>}
+          </div>
+          {evidence.comparison && <AttemptComparison comparison={evidence.comparison} />}
+          {evidence.sharedChecks && <SharedChecks history={evidence.sharedChecks} />}
+          {evidence.exerciseCheck && (
+            <p className="text-sm">
+              This exercise gives no automatic mastery credit. Check the student&apos;s work first.
+              If you need more evidence,{" "}
+              <a
+                className="underline font-medium text-primary"
+                target="_blank"
+                rel="noopener noreferrer"
+                href={"/teacher/assessments?standard=" + evidence.exerciseCheck}
+              >
+                open exercise check {evidence.exerciseCheck} in a new tab
+              </a>
+              .
+            </p>
+          )}
+          {evidence.writtenReview && <WrittenReview task={evidence.writtenReview} teacher />}
+          {evidence.review && (
+            <div className="rounded-lg border p-3">
+              <h5 className="font-medium">Suggested prerequisite check</h5>
+              <p>{teacherReview(evidence.review)}</p>
+              <OtherReviewSteps steps={evidence.otherReviews} />
+              <p className="text-sm">
+                Confirm the difficulty before assigning review. Then ask the student to try a new
+                problem.
+              </p>
+            </div>
+          )}
           {renderErrorSummary()}
         </div>
       )}
