@@ -1310,3 +1310,25 @@ The 17 priority findings in the [interface review](../../reports/ui-ux-review-bu
 - BMT-1, BMT-4, BMT-5 and BMT-18. See [Teacher access](#teacher-access-on-26-december-2026) and [Daily Practice](#daily-practice-on-26-december-2026) for student records, restoration, login cards and topic selection.
 
 These results combine earlier local checks with the current rehearsal. The school device checks and release review remain open.
+
+## Teacher submission reads
+
+Commit `f021e38c5` limits the records for one gradebook cell. The submission dialog calls `/api/teacher/submission-detail`. The route checks the teacher and school. The internal query checks the assigned student and enrollment. It reads progress for the current lesson phases. It also reads attempts for activities in earlier published versions of the lesson. It keeps the original order and the latest grid for each activity. The query does not write grades or progress.
+
+The test counted matches on each index before any additional filtering. It used one synthetic student with a full year of work. The selected lesson had one phase and two activities.
+
+| Record type | Before | After |
+| --- | ---: | ---: |
+| Phase progress | 508 | 1 |
+| Workbook attempts | 100 | 1 |
+| Activity submissions | 228 | 2 |
+
+The counts exclude roster and curriculum lookups. They do not measure production traffic or prove the cause of the earlier server error. The class and course reports still require records for multiple lessons. Verify the read time with a full class on the school network.
+
+The focused checks passed 799 tests in 63 files. Line coverage for `convex/teacher.ts` was 95.98 percent. The local database loaded 101 lesson entries. Both Chrome tests passed with simulated proposals. The browser returned one test error when the teacher opened a saved defense. The dialog hid the decision controls. The teacher pressed Enter on **Reload submissions**. The original outcome and comments returned. The teacher corrected the defense and checked the retake. No paid requests ran.
+
+### Lesson 1.7 submission
+
+Commit `45b5b3206` covers BMP-1. The student classified three accounts and entered five linked formulas. Leaving B21 blank kept Phase 4 locked. The app identified B21. After the student explained the effect of collecting cash, the app confirmed the formulas and saved Phase 3. The student opened Phase 4 and found **Submit for review**. The teacher discusses the explanation. A guided check cannot establish independent mastery.
+
+Chrome passed the three tests for Lessons 1.2, 1.7 and 1.8 on the same synthetic account. The temporary test file failed the first format check. After its removal, formatting, lint, type checks, builds and Measure Doctor passed in the isolated checkout. Keep live grading, teacher approval, school tests and release open.

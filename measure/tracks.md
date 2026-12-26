@@ -228,6 +228,7 @@
    Task BM-F verified [the current skill unit](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#current-skill-unit) in two complete Chrome runs. Check the Week 7 load error on the school network.
    Task BM-F verified [Week 7 recovery](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#week-7-recovery) after two failed reads. One saved attempt retained the teacher grade.
    Task BM-F verified [full-year teacher workload](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#teacher-time-for-the-full-year) counts for 100 workbooks and 564 criteria. The school must confirm review times and defense capacity.
+   Task BM-F verified [teacher submission reads](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#teacher-submission-reads) and Lesson 1.7 in local Chrome.
    Task BM-F verified [full-width quiz input](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#full-width-quiz-input) and saved grades on the full-year course.
    Task BM-F verified [missed independent checks](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#missed-independent-checks-on-26-december-2026) in the class report. Teachers can open the individual result. Workbook revisions stay separate.
    Task BM-F verified [saved answers and all five prerequisite links](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#individual-practice-feedback-on-26-december-2026) in local Chrome for students and teachers.
