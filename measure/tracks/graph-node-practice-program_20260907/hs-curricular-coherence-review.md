@@ -12,7 +12,7 @@ A student can complete the square correctly and still omit the imaginary unit. T
 
 The [student practice guide](#student-practice-for-every-prerequisite-on-21-december), [IM3 checks](#im3-long-division-and-distributions-on-23-december) [IM2 and AP checks](#four-cross-course-checks-on-23-december) and [IM2 union check](#check-union-and-intersection-before-the-addition-rule-on-26-december) cover 94 prerequisite links within courses and 44 that start in a prior course. The [inverse check](#im3-inverse-functions-on-21-december) uses the new IM2 composition placement. The [IM1 proof revision](#im1-proof-lessons-and-period-counts-on-20-december) supplies missing givens. Use the [teacher guide](#teacher-guide-to-the-44-cross-course-prerequisites) to distinguish checks from approved requirements. The student checks do not change graph status.
 
-The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `21a0e65` has 1,012 skills, 1,233 skill placements and 3,644 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
+The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `1288af7` has 1,012 skills, 1,234 skill placements and 3,644 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
 ### January 1 readiness on 22 December
 
@@ -143,6 +143,34 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Check velocity before speed on 26 December
+
+In [AP Topic 4.9, skill 967](../../../outputs/hs-curriculum-review.html#skills-967), the cart has two observed positions. The elapsed time is 5 − 2 = 3 seconds.
+
+1. If a velocity component is wrong, check the order of subtraction for that coordinate. Divide the signed change by 3 seconds. Compare this step with the IM1 Lesson 4.2 checkpoint and the follow-up question on slope. A question about a single change does not check a rate.
+2. If both components are wrong, check the rate once. If speed is also wrong, check both components before you check the length of the velocity vector.
+3. If only speed is wrong, compare the distance calculation in IM1 Lesson 10.4. Ask for a new example without help. Return to the cart problem. Check distance traveled separately.
+
+**Local check.** The AP student missed horizontal velocity, vertical velocity and speed on successive attempts. The teacher export kept all three scores of 6 out of 7. We compared the export with IM1 test cases at 390 and 1,280 pixels. The first two attempts showed only Lesson 4.2. The last showed only Lesson 10.4. The report showed no comparison before account confirmation. These test cases give no school credit.
+
+### Compare IM3 tangent work with AP Topic 3.2 on 26 December
+
+For a signed ratio error on AP skill 911 or 942, check [IM3 skill 942](../../../outputs/hs-curriculum-review.html#skills-942). In Lesson 9.2, Example 3, the point is (−9, −40). The tangent is 40/9. In Lesson 9.3, Example 2, check the sine and cosine first. Use the tangent error only if both coordinates are correct and the record identifies all missed parts.
+
+For a horizontal ray, check Lesson 9.2, Example 4. The student gives the tangent at (3, 0). The vertical ray at (0, −7) has guidance. Ask a separate question about a vertical ray. Do not use a horizontal error as evidence of a vertical error.
+
+**Local check.** A test account scored 7 of 8 after a sign error and 8 of 9 after a horizontal ray error. The teacher export kept both attempts after a reload. We matched these attempts to four local AP attempts. At widths of 390 and 1,280 pixels, the report showed no comparison before confirmation. After confirmation, each AP sign error pointed to Example 3. After correction, only the horizontal error pointed to Example 4. These checks used test accounts. They do not verify school accounts.
+
+**Graph check.** The report matches all 1,234 placements and 1,421 skill links to standards. IM3 Lesson 9.2, Examples 1 and 2 use acute angles for skill 577. In independent practice, Example 1 checks all three ratios. Example 2 gives the sine. Lesson 4.4, Example 1 uses an equation for skill 637. The new Lesson 9.2 placement for skill 942 covers part of the skill. All 138 prerequisites retain their weights and review status. The placement and readiness checks for all 1,012 skills gave the same results as before.
+
+### Check a nonzero phase shift on 26 December
+
+IM3 Lesson 9.6, Example 5 uses a shift of zero. Before a student skips AP Topic 3.6, use the [three graphs for skill 850](../../../outputs/hs-curriculum-review.html#shared-850). Ask for the shift in degrees. Use positive amplitude and frequency. Start at zero and stop before one full period. The shifts are 270°, 45° and 30° in order. Check graph construction separately.
+
+### Read earlier MAP decisions on 26 December
+
+The strand summary uses the latest decision for each standard before each student’s test date. It excludes decisions on the test date. Read the count without a new decision since the earlier review date. The report separates prior mastery from prior developing results in this count. A prior decision gives no evidence of new work after the earlier review. The local checks used test records. A school correlation still requires matched MAP Growth results.
+
 ### Compare tangent errors before AP graphing on 26 December
 
 Use the [student progress report](../../../outputs/hs-curriculum-review.html). A student can start AP Precalculus Topic 3.8 without an Integrated Math 3 (IM3) record. A missing record does not show a weakness.
@@ -160,7 +188,7 @@ The comparison uses only a named error on the latest complete IM3 attempt before
 
 | Check | What to ask |
 |---|---|
-| [Domain and range](../../../outputs/hs-curriculum-review.html#shared-637) | Ask for the domain and range of an equation, a table, a graph and a situation. IM3 Lesson 4.4 checks only the equation. On the first problem, the table has three inputs. The graph includes every input from −5 through 3. A program count must be a whole number. |
+| [Domain and range](../../../outputs/hs-curriculum-review.html#shared-637) | Ask for the domain and range of an equation, a table, a graph and a situation. IM3 Lesson 4.4, Example 1 checks only the equation. On the first problem, the table has three inputs. The graph includes every input from −5 through 3. A program count must be a whole number. |
 | [Acute angles](../../../outputs/hs-curriculum-review.html#shared-577) | Check the three ratios for an acute angle in a right triangle. Ask separately why similar triangles give equal ratios and why complementary angles exchange sine and cosine. |
 | [Square roots](../../../outputs/hs-curriculum-review.html#prerequisites-783-676) | Check `√(63x²)` at `x = −5`. Ask why `√(x²) = |x|`. The result is `15√7`. The seven questions across the two skills use different coefficients. |
 | [Population standard deviation](../../../outputs/hs-curriculum-review.html#prerequisites-831-356) | Give the mean of 5 for the four values. Check the sum of squared deviations, 30. On the return problem, ask why the student must divide both totals by 5. Set A has less variation this time. |
@@ -1746,7 +1774,7 @@ Open the [teacher report](../../../outputs/hs-curriculum-review.html). Select **
 1. Choose one course and result type. Use the same standards for each student. Enter anonymous keys. Check each excluded test and each unmatched key.
 2. Leave **Earlier review date** blank for the latest results before each test. A strand counts one decision per student per selected standard. Open the strand to see the student counts for each standard. These results apply only to the included group.
 3. To check progress, enter a date before all the tests. Run the comparison again. Check the last decision on or before that date. Compare it with the last new decision before each student's test. Check both decisions in the individual match.
-4. Count a gain when the student moves from developing to mastered on the same standard. Recheck a change in the other direction. A missing or unknown earlier decision cannot show a change. A student with no new decision keeps the earlier result in the score comparison only. The earlier date does not change the correlation.
+4. Count a gain when the student moves from developing to mastered on the same standard. Recheck a change in the other direction. A missing or unknown earlier decision cannot show a change. If there is no new decision, the earlier result stays in the totals. The report lists it separately and counts no change. The earlier date does not change the correlation.
 5. Select **Print group summary** to include all selected standards. This button omits keys, input rows and individual matches. Keep the printout at school. A small group can identify a student.
 
 Use verified point scores for correlations. Review ranges separately. A change in local decisions cannot establish MAP Growth score growth. No school correlation was calculated in this review.
@@ -1922,7 +1950,7 @@ The [student lessons](../../../apps/pre-calculus/curriculum/modules/unit-03-trig
 
 | Missed part | Ask the student to show | Where to look |
 |---|---|---|
-| Slope | Divide the vertical coordinate by the horizontal coordinate. Check the sign. | [IM3 Lesson 9.3](../../../outputs/hs-curriculum-review.html#skills-942) |
+| Slope | Divide the vertical coordinate by the horizontal coordinate. Check the sign. | [IM3 Lessons 9.2 and 9.3](../../../outputs/hs-curriculum-review.html#skills-942) |
 | Axis rays | Explain why a vertical ray gives no tangent value and a horizontal ray gives zero. | AP Topic 3.2 and IM3 Lesson 9.2 Examples 3 and 4 |
 | One or both asymptotes | Find the two nearest vertical rays. Use one check for both errors. | [AP Topic 3.2](../../../outputs/hs-curriculum-review.html#skills-911) |
 | Limit | Check both coordinate signs as the horizontal coordinate approaches zero. | [AP Topic 3.8](../../../outputs/hs-curriculum-review.html#skills-919) |
@@ -2631,7 +2659,7 @@ Use **Shared skills** in the [teacher report](../../../outputs/hs-curriculum-rev
 
 **Example.** In [skill 39](../../../outputs/hs-curriculum-review.html#shared-39), Integrated Math 1 Lesson 3.5 covers symmetry and intervals of change. Integrated Math 2 Lesson 8.2 uses part of this skill. Ask the student to identify the line of symmetry and justify the intervals separately. Correct intervals alone cannot confirm symmetry.
 
-**Coverage.** The 238 placements include 101 direct placements, 66 partial operations and 54 supporting steps. The other 17 cover reverse operations, another method, another topic or missing objective references. The 106 shared skills have 318 distinct questions with teacher keys.
+**Coverage.** The 239 placements include 101 direct placements, 67 partial operations and 54 supporting steps. The other 17 cover reverse operations, another method, another topic or missing objective references. The 106 shared skills have 318 distinct questions with teacher keys.
 
 **Local verification.** The tests initially found no shared worksheets and no link from Integrated Math 3 errors or AP teacher recommendations. They also detected the first course name on a shared worksheet. The corrected report passed all 60 [tests](./hs-report.test.mjs). At that stage, all 231 shared student copies printed on one A4 page each. They omitted the teacher key and diagnostic advice. The checks covered all 77 lesson histories, 378 Integrated Math 1 and 2 question choices, 201 Integrated Math 3 assignments and 57 AP recommendation paths.
 
@@ -3670,7 +3698,7 @@ Select a target to see all its checks. Select an earlier lesson in the second co
 | [APPC 2.6 · 963](../../../outputs/hs-curriculum-review.html#prerequisites-963) | [IM1 8.3 · 290](../../../outputs/hs-curriculum-review.html#prerequisites-963-290) | Draft | Use the positive growth factor for one interval. Check the starting value and both points. Inspect residuals separately. |
 | [APPC 2.7 · 899](../../../outputs/hs-curriculum-review.html#prerequisites-899) | [IM2 12.9 · 780](../../../outputs/hs-curriculum-review.html#prerequisites-899-780) | Draft | Confirm the order in IM3 Lesson 4.1. Check the allowable times separately from the square root operation. |
 | [APPC 2.10 · 902](../../../outputs/hs-curriculum-review.html#prerequisites-902) | [IM1 5.6 · 157](../../../outputs/hs-curriculum-review.html#prerequisites-902-157) | Draft | Reflect two points across y = x. Check whether the student also reflects the horizontal asymptote. |
-| [APPC 3.8 · 919](../../../outputs/hs-curriculum-review.html#prerequisites-919) | [IM3 9.3 · 942](../../../outputs/hs-curriculum-review.html#prerequisites-919-942) | Draft | Ask for the ratio y/x on a ray. Ask why the tangent is undefined on a vertical ray before drawing the graph. |
+| [APPC 3.8 · 919](../../../outputs/hs-curriculum-review.html#prerequisites-919) | [IM3 9.2 · 942](../../../outputs/hs-curriculum-review.html#prerequisites-919-942) | Draft | Check the ratio y/x in Lesson 9.2, Example 3 or Lesson 9.3, Example 2. Ask why the tangent is undefined on a vertical ray before drawing the graph. |
 | [APPC 4.3 · 929](../../../outputs/hs-curriculum-review.html#prerequisites-929) | [IM1 4.2 · 52](../../../outputs/hs-curriculum-review.html#prerequisites-929-52) | Draft | Use 52 to check the slope of the line through the two points. A zero horizontal rate can give an undefined slope and a defined vertical rate. |
 
 **Correction on 23 December.** We compared all 1,011 first lessons and 130 prerequisite links with the [current candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md). We used the earliest placement, including lessons that cover only part of a skill. The earlier guide counted the location of the practice for one link. [Row 879](../../../outputs/hs-curriculum-review.html#skills-879) starts in IM3 Lesson 7.4. [Row 880](../../../outputs/hs-curriculum-review.html#prerequisites-880) starts in IM3 Lesson 7.6. Both have partial work in IM3. Count the reviewed link within IM3. Keep the later practice in AP Topic 1.8. Check the original denominator before cancellation. Mark excluded inputs and genuine zeros before testing signs. This correction does not change the student record.
