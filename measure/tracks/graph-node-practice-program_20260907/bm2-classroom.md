@@ -544,3 +544,40 @@ It preserves unchanged links between lessons and standards.
 Run the publication rehearsal separately from builds and tests.
 Keep publication timing under load open for the deployment check.
 Verify simultaneous sign-in, accessibility, teacher workload, printing and review timing on school devices.
+
+## Submission review and class results on 26 December 2026
+
+The [interface plan](../bm2-ui-ux-remediation_20261223/plan.md) covers each of the 101 primary findings once.
+These local checks support five findings. Keep the interface track open for classroom acceptance.
+
+- BMT-13 and BMT-14. Commit `97b9ab417` shows submitted work and teacher actions first.
+  It separates earlier versions from the current summary. It labels empty filters.
+  Ten checks failed before the change. All 37 dialog checks passed after it.
+- BMT-17. Commit `7ce16bc04` adds a key and a **Needs review** filter to both gradebooks.
+  It uses the published passing score. It keeps a confirmed zero visible.
+  An earlier attempt that needs a teacher decision keeps the student in the filter.
+  The tests reproduced two missing review items and a loss of keyboard focus.
+  All 51 gradebook and roster checks then passed.
+- BMT-11 and BMT-12. Commit `f377874f3` counts each student once per lesson and per error type.
+  A later draft cannot hide a submitted answer. The report excludes unmarked answers from accuracy.
+  It shows questions by activity title and number. It links missed questions to student records.
+  The report uses the current activities. Earlier versions remain in the submission history.
+  For quizzes without stored question marks, the saved score and maximum must match the calculation.
+  A matching total alone cannot detect every change to a question key.
+
+The isolated checkout passed 699 tests in 74 suites. The tests covered 229 of 234 changed executable lines.
+Formatting, lint, type checks, builds and Measure Doctor passed.
+
+The first Chrome run failed to load a saved workbook during repository checks. The cause remains unconfirmed.
+The next run exposed a focus error when the teacher closed the dialog before the gradebook updated.
+After the fix, both Chrome tests passed with the built Worker and a temporary database.
+
+- Chrome checked the dialog at widths of 390 and 1280 pixels. Tab stayed in the dialog.
+  Escape returned focus to the original button. After the row disappeared, the filter received focus.
+- The student could not load the teacher report. The teacher saw pending work and marked question results.
+  The student reloaded the workbook and saw 9/10. The test checked corrections and a retake.
+  The capstone retake required a new defense. Earlier feedback stayed with the earlier attempt.
+- The database, dashboard and review queue each showed three pending workbooks for 53 students in 11 groups.
+  The test used manual grading and synthetic accounts. It made no paid grading requests.
+
+Repeat the workbook load under classroom traffic. Verify simultaneous sign-in and keyboard access on school devices.

@@ -872,6 +872,9 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
   - [x] Commit `4fd2dac48`. Check BMT-4. Confirm deactivation. Let the assigned teacher restore access to a deactivated student. Verify that the student retains earlier work.
   - [x] Commit `c9c56ef60`. Check BMT-7 and BMT-24 locally. Confirm password resets. Protect one-time cards. Verify print labels and keyboard use.
   - [x] Commit `2e26b5d24`. Check BMT-22 in the [local class](./bm2-classroom.md#class-skill-reports-and-account-cards-on-26-december-2026). Show assigned students who need revision by skill. Verify review links and the capstone scope.
+  - [x] Commit `97b9ab417`. Check BMT-13 and BMT-14. Show student work first. Verify review actions, scores, empty filters and keyboard focus in the submission dialog.
+  - [x] Commit `7ce16bc04`. Check BMT-17. Explain gradebook marks. Find work that needs review. Check zero scores, pending attempts and defenses.
+  - [x] Commit `f377874f3`. Check BMT-11 and BMT-12. Count students and pending reviews correctly. Explain lesson results without internal identifiers.
 - [~] Task BM-G. Commit `f2d5386f5` checks 27 synthetic cases. Compare live grades with teacher decisions after secure setup and spending approval.
   - [x] Commits `4f701b2e1` and `c9f071302`. Verify the teacher score comparison, usage report, stop conditions, corrections and retry delay with simulated responses.
 - [~] Task BM-H. A local update and rollback preserved prior work. Complete the release, curriculum approval and classroom checks.
