@@ -1200,3 +1200,21 @@ These are elapsed times for one comparison. They include the client requests. Th
 For a release with existing submission history, first stage the index on `activity_submissions` with the previous query code. Use `by_user_and_mode_and_stable_activity_id` with fields `userId`, `submissionData.mode` and `stableActivityId` in that order. Set `staged: true` for this first deployment. Wait for the index to finish building. Then deploy the checked-in schema and new queries together. The local rehearsal used both steps. The production release remains open in BM-H.
 
 The local regression run passed 887 tests in 93 files. The focused run passed 68 tests. It covered 94.1 percent of the lines in `convex/teacher.ts`. Formatting, lint, type checks, both builds and Measure Doctor passed. No model call, paid trial or production change occurred.
+
+### Source evidence in the final plan
+
+Week 13 requires at least three earlier unit models. The previous complete sample cited only Unit 8. The saved grading instructions also omitted the number of models. The lesson, student guide, public rubric and new grading requests now use the same requirement. The student must identify the cells, revisions and authors. The student must cite sources and disclose assistance. Existing attempts retain their saved instructions. The total stays at 24 points, including 2 points for evidence.
+
+Cases 25 to 27 use the same evidence. The comparison changes only the planned tour. Check the following examples against the Day 10 workbooks.
+
+| Source | Capstone change |
+| --- | --- |
+| Unit 3, CashFlow!B8 | CashFlow!B4 uses opening cash from Inputs!B11. Closing cash is $3,445. |
+| Unit 5, Statements!B4 | Balance!B2 includes opening equipment. Net equipment is $9,345. |
+| Unit 8, Income!B4 and Dashboard!B4 | Interest of $20 reduces net income from $1,575 to $1,555. The minimum sales volume rises from 190 to 191 units. |
+
+The offline comparison checked 27 assignments, 2,490 cells, 234 criteria and 12 failed checks. Chrome checked the updated teacher sheet at widths of 390 and 1,280 pixels. The score checker accepted all synthetic marks. The sheet made no network requests. Teacher scores must replace the draft marks for a live comparison. In Case 20, assess the explanation separately from the correct calculations.
+
+The two curriculum sheets matched 56 skills, five prerequisite links, 112 task mappings and 203 rubric entries. The review covered 168 skill questions and 112 practice questions with their answers and explanations. This comparison does not approve the material.
+
+A teacher and student account on the local Worker showed the same Week 13 rule. The submission test checked the initial request, saved evidence and retry for all 13 weeks. The regression run passed 1,283 tests in 97 files. The three measured modules had 92.66 percent line coverage. Format, lint, type checks, builds and Measure Doctor passed. The model tests used simulated responses. The live trial and production release remain open.

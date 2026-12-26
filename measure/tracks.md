@@ -163,6 +163,7 @@
    Task BM-G verified [297 simulated grading requests](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#full-year-grading-evidence-on-26-december-2026) and teacher warnings. Only the teacher scores the live presentation. Live model tests remain open.
    Task BM-G verified [trial pricing and six stop conditions](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#openai-trial-preparation-on-26-december-2026) with simulated responses. Teacher scores, secure setup and spending approval remain open.
    Task BM-G verified all 12 weekly prompts and the journal scoring scale with simulated responses.
+   Task BM-G verified [the three source models in the final plan](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#source-evidence-in-the-final-plan) and all 27 comparison cases. Independent teacher scores remain open.
    Task BM-F verified [41 capstone skill links for both roles](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#capstone-skill-review-on-26-december-2026) in local Chrome. Project grades gave no skill credit.
    Task BM-F verified [all 16 project transitions](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#project-work-and-feedback-on-26-december-2026) and the link to teacher feedback in local Chrome.
    Task BM-F verified the Week 12 charts and corrected journal score in Chrome.
