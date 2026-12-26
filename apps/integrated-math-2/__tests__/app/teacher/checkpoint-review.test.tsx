@@ -129,7 +129,12 @@ it("keeps lesson codes, possible checks and repeated attempts with the applicabl
         answer: "4",
         score: 1,
         prompt,
-        checkpoint: { standards: [], retry: true },
+        checkpoint: {
+          lessonSlug: "module-9-lesson-5",
+          attemptNumber: 2,
+          standards: [],
+          retry: true,
+        },
       },
       {
         ...base,
@@ -169,7 +174,8 @@ it("keeps lesson codes, possible checks and repeated attempts with the applicabl
   expect(row("5").getByText("Main standard · G-CO.C.9")).toBeVisible();
   expect(row("5").getByText("Supporting standard · G-CO.C.10")).toBeVisible();
   expect(row("5").getByText(/does not establish mastery/)).toBeVisible();
-  expect(row("5").getByText("Possible skill to check")).toBeVisible();
+  expect(row("5").getByText("Checkpoint attempt 1")).toBeVisible();
+  expect(row("5").getByText("Help for attempt 1 · Correct on attempt 2")).toBeVisible();
   expect(row("5").getByText(guidance)).toBeVisible();
   expect(row("5").getByText("Integrated Math 1, Lesson 7.3")).toBeVisible();
   expect(row("5").getByText(review.step.prompt)).toBeVisible();
@@ -178,14 +184,56 @@ it("keeps lesson codes, possible checks and repeated attempts with the applicabl
   expect(row("5").getByText(review.step.explanation)).toBeVisible();
   expect(row("5").getByText(review.title)).toBeVisible();
   expect(screen.queryByText(review.skillId)).toBeNull();
-  expect(row("5").queryByText(/Repeated attempt/)).toBeNull();
-  expect(row("4").getByText(/Repeated attempt/)).toBeVisible();
+  expect(row("4").getByText("Checkpoint attempt 2")).toBeVisible();
   expect(
-    row("4").queryByText(/Common Core|Possible skill|used help|independent credit|mastered/i),
+    row("4").queryByText(/Common Core|Help for attempt|used help|independent credit|mastered/i),
   ).toBeNull();
   expect(screen.queryByText("Ungraded practice")).toBeNull();
   expect(row("3").getByText(/Check this saved score/)).toBeVisible();
-  expect(row("3").queryByText(/Common Core|Possible skill|Repeated attempt/)).toBeNull();
+  expect(row("3").queryByText(/Common Core|Help for attempt|Checkpoint attempt/)).toBeNull();
+});
+
+it("dates help on older pages without inferring a correction from an unverified score", async () => {
+  const lessonSlug = "module-9-lesson-8";
+  const { specific } = reviews[lessonSlug];
+  const checkpoint = { lessonSlug, attemptNumber: 1, standards: [], retry: false };
+  const miss = {
+    id: "original",
+    answer: "4",
+    score: 0,
+    maxScore: 1,
+    submittedAt: 1000,
+    checkpoint: { ...checkpoint, guidance: specific.teacher, check: specific },
+  };
+  fetchInternalQuery.mockResolvedValueOnce({
+    name: "Student",
+    submissions: [
+      {
+        ...miss,
+        id: "legacy",
+        score: 1,
+        answer: "2",
+        submittedAt: 2000,
+        unverifiedCheckpoint: true,
+        checkpoint: { ...checkpoint, attemptNumber: 2, retry: true },
+      },
+      miss,
+    ],
+  });
+  render(
+    await StudentEvidence({
+      params: Promise.resolve({ id: "student" }),
+      searchParams: Promise.resolve({ classId: "class", cursor: "older" }),
+    }),
+  );
+  expect(screen.getByRole("link", { name: "Newest answers" })).toHaveAttribute(
+    "href",
+    "/teacher/students/student?classId=class",
+  );
+  expect(screen.getByText("Help for attempt 1")).toBeVisible();
+  expect(screen.getByText(specific.teacher)).toBeVisible();
+  expect(screen.getByText("1 Jan 1970, 08:00:01 Beijing time")).toBeVisible();
+  expect(screen.queryByText(/Checkpoint attempt 2|Correct on attempt|latest/i)).toBeNull();
 });
 
 it("names the specific check only when the saved prompt and skill match", async () => {
@@ -420,7 +468,7 @@ it("copies only dated, verified checkpoint results for one student and class", a
   expect(previous.queryByText("Common Core lesson codes")).toBeNull();
   const link = screen.getByRole("link", { name: "Check independent work" });
   expect(link).toHaveAttribute("href", "/teacher/assessments?checkpoint=module-1-lesson-1");
-  expect(link.closest("li")).toHaveTextContent("Repeated attempt on this checkpoint.");
+  expect(link.closest("li")).toHaveTextContent("Checkpoint attempt 2");
   expect(link.closest("li")).toHaveTextContent(/another day.*new problem without help/i);
   link.focus();
   expect(link).toHaveFocus();

@@ -90,7 +90,10 @@ export default async function StudentEvidence({
       practiceTimes,
     };
   });
-  const latest = new Map<string, { id: string; time: string; attemptNumber: number }>();
+  const latest = new Map<
+    string,
+    { id: string; time: string; attemptNumber: number; score: number }
+  >();
   const reviewable = new Set<string>();
   const rows = submissions.flatMap(
     ({
@@ -127,7 +130,7 @@ export default async function StudentEvidence({
         time > prior.time ||
         (time === prior.time && attemptNumber > prior.attemptNumber)
       )
-        latest.set(lessonSlug, { id, time, attemptNumber });
+        latest.set(lessonSlug, { id, time, attemptNumber, score });
       const cells = ["IM2", time, lessonSlug, attemptNumber, score];
       if (score === 0 && checkpoint.check && review) {
         // A student can have a saved general question from before specific checks existed.
@@ -150,6 +153,15 @@ export default async function StudentEvidence({
       return [cells.join("\t")];
     },
   );
+  function helpHeading(row: (typeof submissions)[number]) {
+    if (!row.checkpoint || !reviewable.has(row.id)) return "Saved checkpoint help";
+    const { lessonSlug, attemptNumber } = row.checkpoint;
+    const later = latest.get(lessonSlug);
+    const title = `Help for attempt ${attemptNumber}`;
+    return later?.score === 1 && later.attemptNumber > attemptNumber
+      ? title + ` · Correct on attempt ${later.attemptNumber}`
+      : title;
+  }
   return (
     <div className="max-w-4xl mx-auto px-6 py-12">
       <Link className="[overflow-wrap:anywhere]" href={`/teacher/classes/${classId}`}>
@@ -162,6 +174,14 @@ export default async function StudentEvidence({
         <p className="my-2">Sign-in unavailable. The student is still enrolled.</p>
       ) : (
         <StudentPasswordReset studentId={id} username={evidence.username} classId={classId} />
+      )}
+      {query.cursor && (
+        <Link
+          className="inline-block py-2 underline"
+          href={`/teacher/students/${id}?classId=${encodeURIComponent(classId)}`}
+        >
+          Newest answers
+        </Link>
       )}
       {submissions.length === 0 ? (
         <p>No saved answers on this page.</p>
@@ -198,7 +218,9 @@ export default async function StudentEvidence({
                   could not verify the record.
                 </p>
               )}
-              {s.checkpoint?.retry && <p>Repeated attempt on this checkpoint.</p>}
+              {s.checkpoint && reviewable.has(s.id) && (
+                <p>Checkpoint attempt {s.checkpoint.attemptNumber}</p>
+              )}
               {s.checkpoint && s.checkpoint.standards.length > 0 && (
                 <>
                   <h3 className="mt-3 font-medium">Common Core lesson codes</h3>
@@ -206,9 +228,9 @@ export default async function StudentEvidence({
                   <p>A checkpoint score does not establish mastery of a lesson standard.</p>
                 </>
               )}
-              {s.checkpoint?.guidance && (
+              {s.checkpoint?.guidance && !s.unverifiedCheckpoint && s.score === 0 && (
                 <>
-                  <h3 className="mt-3 font-medium">Possible skill to check</h3>
+                  <h3 className="mt-3 font-medium">{helpHeading(s)}</h3>
                   {s.checkTitle && <p className="font-medium">{s.checkTitle}</p>}
                   <p>{s.checkpoint.guidance}</p>
                   {s.checkpoint.check && (
