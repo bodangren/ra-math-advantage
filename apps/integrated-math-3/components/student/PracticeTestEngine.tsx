@@ -1,5 +1,6 @@
 "use client";
 
+import { PracticeTestText } from "./PracticeTestText";
 import { useState, useRef } from "react";
 import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -168,7 +169,7 @@ export default function PracticeTestEngine({ moduleConfig, onComplete }: Practic
   };
 
   return (
-    <div className="max-w-4xl mx-auto p-6 [overflow-wrap:anywhere]">
+    <div className="max-w-4xl mx-auto px-2 py-6 sm:px-6 [overflow-wrap:anywhere]">
       <Card>
         <CardHeader>
           <CardTitle>
@@ -177,7 +178,7 @@ export default function PracticeTestEngine({ moduleConfig, onComplete }: Practic
               : `Module ${moduleConfig.moduleNumber} Practice Test`}
           </CardTitle>
         </CardHeader>
-        <CardContent>
+        <CardContent className="px-3 sm:px-6">
           {currentPhase === "introduction" && (
             <div>
               <p className="mb-2">This practice test is ungraded.</p>
@@ -251,7 +252,9 @@ export default function PracticeTestEngine({ moduleConfig, onComplete }: Practic
                     .replace("{total}", String(testQuestions.length))}
                 </Badge>
               </div>
-              <h3 className="text-lg font-semibold mb-4">{current.prompt}</h3>
+              <h3 className="text-lg font-semibold mb-4">
+                <PracticeTestText text={current.prompt} />
+              </h3>
               <div className="space-y-3 mb-6">
                 {current.choices.map((option) => (
                   <AnswerChoice
@@ -282,8 +285,15 @@ export default function PracticeTestEngine({ moduleConfig, onComplete }: Practic
                           ? moduleConfig.phaseContent.assessment.correctFeedback
                           : moduleConfig.phaseContent.assessment.incorrectFeedback}
                     </p>
-                    {!feedback.correct && <p>The correct answer is {feedback.correctAnswer}.</p>}
-                    <p className="text-sm text-muted-foreground">{feedback.explanation}</p>
+                    {!feedback.correct && (
+                      <p>
+                        The correct answer is{" "}
+                        <PracticeTestText text={feedback.correctAnswer} answer />.
+                      </p>
+                    )}
+                    <p className="text-sm text-muted-foreground">
+                      <PracticeTestText text={feedback.explanation} />
+                    </p>
                   </div>
                   {!feedback.correct && feedback.review && !retry && (
                     <PracticeStep
@@ -346,15 +356,19 @@ export default function PracticeTestEngine({ moduleConfig, onComplete }: Practic
                         className="mt-3 space-y-2 rounded-lg border p-4"
                       >
                         <h4 className="font-semibold">
-                          {index + 1}. {testQuestions[index].prompt}
+                          {index + 1}. <PracticeTestText text={testQuestions[index].prompt} />
                         </h4>
                         <p>
-                          <strong>Your answer</strong> {answer.answer}
+                          <strong>Your answer</strong>{" "}
+                          <PracticeTestText text={answer.answer} answer />
                         </p>
                         <p>
-                          <strong>Correct answer</strong> {answer.correctAnswer}
+                          <strong>Correct answer</strong>{" "}
+                          <PracticeTestText text={answer.correctAnswer} answer />
                         </p>
-                        <p>{answer.explanation}</p>
+                        <p>
+                          <PracticeTestText text={answer.explanation} />
+                        </p>
                       </section>
                     ),
                   )}
@@ -392,13 +406,16 @@ function AnswerChoice({
   return (
     <Button
       variant="secondary"
-      className={`h-auto w-full flex-wrap whitespace-normal justify-start text-left disabled:opacity-100 ${
+      value={option}
+      className={`h-auto min-h-11 min-w-0 w-full flex-wrap [&_.katex_svg]:[width:revert-layer] [&_.katex_svg]:[height:revert-layer] whitespace-normal justify-start text-left disabled:opacity-100 ${
         correct ? "border-2 border-green-600" : selected ? "border-2 border-red-600" : ""
       }`}
       onClick={onClick}
       disabled={disabled}
     >
-      <span>{option}</span>
+      <span className="min-w-0 max-w-full">
+        <PracticeTestText text={option} answer />
+      </span>
       {selected && " "}
       {selected && <strong>Your answer</strong>}
       {correct && " "}
@@ -455,7 +472,9 @@ function PracticeStep({
     >
       <h4 className="font-semibold">Check one step · {review.skill}</h4>
       <p>Check this step before you continue. This check and the retry do not change your score.</p>
-      <p>{review.prompt}</p>
+      <p>
+        <PracticeTestText text={review.prompt} />
+      </p>
       {review.choices.map((choice) => (
         <AnswerChoice
           key={choice}
@@ -479,7 +498,9 @@ function PracticeStep({
             <p className="font-semibold">
               {result.correct ? "This step is correct." : "Review this step."}
             </p>
-            <p>{result.explanation}</p>
+            <p>
+              <PracticeTestText text={result.explanation} />
+            </p>
           </div>
           <Button
             className="h-auto max-w-full whitespace-normal"

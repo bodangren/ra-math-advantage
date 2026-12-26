@@ -53,7 +53,7 @@ describe("Practice test feedback", () => {
           : {
               review: {
                 skill: "Horizontal shift",
-                prompt: "Which value makes x + 5 zero?",
+                prompt: "Which value makes $x + 5$ zero?",
                 choices: expect.arrayContaining(["−5", "5"]),
               },
             }),

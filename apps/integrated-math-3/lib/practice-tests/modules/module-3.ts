@@ -15,7 +15,7 @@ const MODULE_3_QUESTIONS: PracticeTestQuestion[] = [
     lessonId: "lesson-3-1",
     lessonTitle: "Solving Polynomial Equations by Graphing",
     prompt:
-      "The graph of y = x^3 - 2x^2 - 5x + 6 crosses the x-axis at x = -2, x = 1, and x = 3. What are the solutions to x^3 - 2x^2 - 5x + 6 = 0?",
+      "The graph of $y = x^3 - 2x^2 - 5x + 6$ crosses the x-axis at $x = -2, x = 1$, and $x = 3$. What are the solutions to $x^3 - 2x^2 - 5x + 6 = 0$?",
     correctAnswer: "x = -2, x = 1, and x = 3",
     distractors: [
       "x = 2, x = -1, and x = -3",
@@ -23,7 +23,7 @@ const MODULE_3_QUESTIONS: PracticeTestQuestion[] = [
       "x = 6, x = -5, and x = -2",
     ],
     explanation:
-      "The x-intercepts of the graph correspond to the solutions of the equation when y = 0.",
+      "The x-intercepts of the graph correspond to the solutions of the equation when $y = 0$.",
     objectiveTags: ["3a"],
   },
   {
@@ -43,10 +43,11 @@ const MODULE_3_QUESTIONS: PracticeTestQuestion[] = [
     lessonId: "lesson-3-1",
     lessonTitle: "Solving Polynomial Equations by Graphing",
     prompt:
-      "Using a graphing calculator, what is the approximate real solution to x^3 + x - 4 = 0?",
+      "Using a graphing calculator, what is the approximate real solution to $x^3 + x - 4 = 0$?",
     correctAnswer: "x ≈ 1.38",
     distractors: ["x ≈ 1.00", "x ≈ 2.00", "x ≈ 0.75"],
-    explanation: "Graphing y = x^3 + x - 4 shows the x-intercept is approximately at x ≈ 1.38.",
+    explanation:
+      "Graphing $y = x^3 + x - 4$ shows the x-intercept is approximately at $x \\approx 1.38$.",
     objectiveTags: ["3a"],
   },
   {
@@ -54,10 +55,11 @@ const MODULE_3_QUESTIONS: PracticeTestQuestion[] = [
     lessonId: "lesson-3-1",
     lessonTitle: "Solving Polynomial Equations by Graphing",
     prompt:
-      "Which polynomial equation could have the graph with x-intercepts at (-3, 0), (0, 0), and (2, 0)?",
+      "Which polynomial equation could have the graph with x-intercepts at $(-3, 0), (0, 0)$, and $(2, 0)$?",
     correctAnswer: "x(x + 3)(x - 2) = 0",
     distractors: ["(x - 3)(x - 2) = 0", "x(x - 3)(x + 2) = 0", "(x + 3)(x - 2)^2 = 0"],
-    explanation: "If the x-intercepts are -3, 0, and 2, the factors are (x + 3), x, and (x - 2).",
+    explanation:
+      "If the x-intercepts are $-3, 0$, and 2, the factors are $(x + 3), x$, and $(x - 2)$.",
     objectiveTags: [],
   },
 
@@ -66,43 +68,43 @@ const MODULE_3_QUESTIONS: PracticeTestQuestion[] = [
     id: "m3-l2-q1",
     lessonId: "lesson-3-2",
     lessonTitle: "Solving Polynomial Equations Algebraically",
-    prompt: "Solve: x^3 - 4x = 0",
+    prompt: "Solve: $x^3 - 4x = 0$",
     correctAnswer: "x = 0, x = 2, and x = -2",
     distractors: ["x = 0 and x = 4", "x = 2 and x = -2 only", "x = 0 and x = ±4"],
     explanation:
-      "Factor out x: x(x^2 - 4) = x(x + 2)(x - 2) = 0. Solutions are x = 0, x = 2, and x = -2.",
+      "Factor out $x$: $x(x^2 - 4) = x(x + 2)(x - 2) = 0$. Solutions are $x = 0, x = 2$, and $x = -2$.",
     objectiveTags: ["3b"],
   },
   {
     id: "m3-l2-q2",
     lessonId: "lesson-3-2",
     lessonTitle: "Solving Polynomial Equations Algebraically",
-    prompt: "Solve: x^4 - 5x^2 + 4 = 0",
+    prompt: "Solve: $x^4 - 5x^2 + 4 = 0$",
     correctAnswer: "x = ±1 and x = ±2",
     distractors: ["x = ±1 only", "x = 1, 2, 4", "x = ±√5 and x = ±2"],
     explanation:
-      "Let u = x^2. Then u^2 - 5u + 4 = 0 factors to (u - 1)(u - 4) = 0. So x^2 = 1 or x^2 = 4, giving x = ±1 and x = ±2.",
+      "Let $u = x^2$. Then $u^2 - 5u + 4 = 0$ factors to $(u - 1)(u - 4) = 0$. So $x^2 = 1$ or $x^2 = 4$, giving $x = \\pm 1$ and $x = \\pm 2$.",
     objectiveTags: ["3c"],
   },
   {
     id: "m3-l2-q3",
     lessonId: "lesson-3-2",
     lessonTitle: "Solving Polynomial Equations Algebraically",
-    prompt: "Find all real solutions of 2x^3 - 16 = 0.",
+    prompt: "Find all real solutions of $2x^3 - 16 = 0$.",
     correctAnswer: "x = 2",
     distractors: ["x = 4", "x = ±2", "x = 8"],
-    explanation: "Add 16 and divide by 2: x^3 = 8. The only real solution is x = 2.",
+    explanation: "Add 16 and divide by 2: $x^3 = 8$. The only real solution is $x = 2$.",
     objectiveTags: [],
   },
   {
     id: "m3-l2-q4",
     lessonId: "lesson-3-2",
     lessonTitle: "Solving Polynomial Equations Algebraically",
-    prompt: "What is the first step in solving x^3 + 2x^2 - 9x - 18 = 0 algebraically?",
+    prompt: "What is the first step in solving $x^3 + 2x^2 - 9x - 18 = 0$ algebraically?",
     correctAnswer: "Factor by grouping",
     distractors: ["Use the quadratic formula", "Divide by x", "Complete the square"],
     explanation:
-      "Group terms: (x^3 + 2x^2) + (-9x - 18) = x^2(x + 2) - 9(x + 2) = (x^2 - 9)(x + 2) = 0.",
+      "Group terms: $(x^3 + 2x^2) + (-9x - 18) = x^2(x + 2) - 9(x + 2) = (x^2 - 9)(x + 2) = 0$.",
     objectiveTags: [],
   },
 
@@ -111,32 +113,32 @@ const MODULE_3_QUESTIONS: PracticeTestQuestion[] = [
     id: "m3-l3-q1",
     lessonId: "lesson-3-3",
     lessonTitle: "Proving Polynomial Identities",
-    prompt: "Which identity is equivalent to (a + b)^3?",
+    prompt: "Which identity is equivalent to $(a + b)^3$?",
     correctAnswer: "a^3 + 3a^2b + 3ab^2 + b^3",
     distractors: ["a^3 + b^3", "a^3 + 2a^2b + 2ab^2 + b^3", "a^3 + 3ab + b^3"],
     explanation:
-      "Expanding (a + b)^3 gives a^3 + 3a^2b + 3ab^2 + b^3 using the binomial theorem or repeated multiplication.",
+      "Expanding $(a + b)^3$ gives $a^3 + 3a^2b + 3ab^2 + b^3$ using the binomial theorem or repeated multiplication.",
     objectiveTags: [],
   },
   {
     id: "m3-l3-q2",
     lessonId: "lesson-3-3",
     lessonTitle: "Proving Polynomial Identities",
-    prompt: "The identity a^3 - b^3 = (a - b)(a^2 + ab + b^2) is known as what?",
+    prompt: "The identity $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$ is known as what?",
     correctAnswer: "Difference of cubes",
     distractors: ["Sum of cubes", "Perfect square trinomial", "Difference of squares"],
     explanation:
-      "The expression a^3 - b^3 factors into (a - b)(a^2 + ab + b^2), which is the difference of cubes identity.",
+      "The expression $a^3 - b^3$ factors into $(a - b)(a^2 + ab + b^2)$, which is the difference of cubes identity.",
     objectiveTags: [],
   },
   {
     id: "m3-l3-q3",
     lessonId: "lesson-3-3",
     lessonTitle: "Proving Polynomial Identities",
-    prompt: "Use the identity a^2 - b^2 = (a + b)(a - b) to simplify 49x^2 - 16.",
+    prompt: "Use the identity $a^2 - b^2 = (a + b)(a - b)$ to simplify $49x^2 - 16$.",
     correctAnswer: "(7x + 4)(7x - 4)",
     distractors: ["(7x - 4)^2", "(49x + 16)(49x - 16)", "(7x + 16)(7x - 16)"],
-    explanation: "49x^2 = (7x)^2 and 16 = 4^2, so 49x^2 - 16 = (7x + 4)(7x - 4).",
+    explanation: "$49x^2 = (7x)^2$ and $16 = 4^2$, so $49x^2 - 16 = (7x + 4)(7x - 4)$.",
     objectiveTags: [],
   },
   {
@@ -147,7 +149,7 @@ const MODULE_3_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "(x + y)^2 = x^2 + 2xy + y^2",
     distractors: ["(x + y)^2 = x^2 + y^2", "(x - y)^2 = x^2 - y^2", "(x + y)^3 = x^3 + y^3"],
     explanation:
-      "An identity is true for all values of the variables. Only (x + y)^2 = x^2 + 2xy + y^2 holds for all x and y.",
+      "An identity is true for all values of the variables. Only $(x + y)^2 = x^2 + 2xy + y^2$ holds for all $x$ and $y$.",
     objectiveTags: [],
   },
 
@@ -157,30 +159,30 @@ const MODULE_3_QUESTIONS: PracticeTestQuestion[] = [
     lessonId: "lesson-3-4",
     lessonTitle: "The Remainder and Factor Theorems",
     prompt:
-      "Use the Remainder Theorem to find the remainder when P(x) = x^3 - 2x^2 + 4x - 5 is divided by (x - 2).",
+      "Use the Remainder Theorem to find the remainder when $P(x) = x^3 - 2x^2 + 4x - 5$ is divided by $(x - 2)$.",
     correctAnswer: "3",
     distractors: ["-5", "11", "0"],
-    explanation: "By the Remainder Theorem, P(2) = 8 - 8 + 8 - 5 = 3.",
+    explanation: "By the Remainder Theorem, $P(2) = 8 - 8 + 8 - 5 = 3$.",
     objectiveTags: [],
   },
   {
     id: "m3-l4-q2",
     lessonId: "lesson-3-4",
     lessonTitle: "The Remainder and Factor Theorems",
-    prompt: "Is (x - 3) a factor of P(x) = x^3 - 6x^2 + 11x - 6?",
+    prompt: "Is $(x - 3)$ a factor of $P(x) = x^3 - 6x^2 + 11x - 6$?",
     correctAnswer: "Yes",
     distractors: ["No", "Only when x = 0", "Cannot be determined"],
-    explanation: "P(3) = 27 - 54 + 33 - 6 = 0. Since the remainder is 0, (x - 3) is a factor.",
+    explanation: "$P(3) = 27 - 54 + 33 - 6 = 0$. Since the remainder is $0, (x - 3)$ is a factor.",
     objectiveTags: ["3f"],
   },
   {
     id: "m3-l4-q3",
     lessonId: "lesson-3-4",
     lessonTitle: "The Remainder and Factor Theorems",
-    prompt: "For what value of k is (x + 1) a factor of P(x) = 2x^3 + kx^2 - 5x + 1?",
+    prompt: "For what value of k is $(x + 1)$ a factor of $P(x) = 2x^3 + kx^2 - 5x + 1$?",
     correctAnswer: "-4",
     distractors: ["6", "4", "-6"],
-    explanation: "The Factor Theorem requires P(-1) = -2 + k + 5 + 1 = k + 4 = 0. Thus k = -4.",
+    explanation: "The Factor Theorem requires $P(-1) = -2 + k + 5 + 1 = k + 4 = 0$. Thus $k = -4$.",
     objectiveTags: ["3f"],
   },
   {
@@ -188,11 +190,11 @@ const MODULE_3_QUESTIONS: PracticeTestQuestion[] = [
     lessonId: "lesson-3-4",
     lessonTitle: "The Remainder and Factor Theorems",
     prompt:
-      "Given that (x - 2) is a factor of x^3 - 3x^2 - 4x + 12, which of the following is also a factor?",
+      "Given that $(x - 2)$ is a factor of $x^3 - 3x^2 - 4x + 12$, which of the following is also a factor?",
     correctAnswer: "(x + 2)",
     distractors: ["(x - 4)", "(x + 3)", "(x - 1)"],
     explanation:
-      "Dividing x^3 - 3x^2 - 4x + 12 by (x - 2) gives x^2 - x - 6, which factors to (x - 3)(x + 2). So (x + 2) is also a factor.",
+      "Dividing $x^3 - 3x^2 - 4x + 12$ by $(x - 2)$ gives $x^2 - x - 6$, which factors to $(x - 3)(x + 2)$. So $(x + 2)$ is also a factor.",
     objectiveTags: ["3f"],
   },
 
@@ -202,17 +204,19 @@ const MODULE_3_QUESTIONS: PracticeTestQuestion[] = [
     lessonId: "lesson-3-5",
     lessonTitle: "Roots and Zeros",
     prompt:
-      "What are all the zeros of P(x) = x^3 - 4x^2 + 9x - 36, given that x = 4 is a real zero?",
+      "What are all the zeros of $P(x) = x^3 - 4x^2 + 9x - 36$, given that $x = 4$ is a real zero?",
     correctAnswer: "4, 3i, and -3i",
     distractors: ["4, 3, and -3", "4, 9, and -9", "4, i, and -i"],
-    explanation: "Dividing by (x - 4) gives x^2 + 9 = 0, so x = ±3i. The zeros are 4, 3i, and -3i.",
+    explanation:
+      "Dividing by $(x - 4)$ gives $x^2 + 9 = 0$, so $x = \\pm 3i$. The zeros are $4, 3i$, and $-3i$.",
     objectiveTags: ["3h"],
   },
   {
     id: "m3-l5-q2",
     lessonId: "lesson-3-5",
     lessonTitle: "Roots and Zeros",
-    prompt: "Which polynomial of least degree has real coefficients and zeros at 2, -1 and 1 + i?",
+    prompt:
+      "Which polynomial of least degree has real coefficients and zeros at $2, -1$ and $1 + i$?",
     correctAnswer: "(x - 2)(x + 1)(x - 1 - i)(x - 1 + i)",
     distractors: [
       "(x - 2)(x + 1)(x - 1 + i)",
@@ -220,7 +224,7 @@ const MODULE_3_QUESTIONS: PracticeTestQuestion[] = [
       "(x - 2)(x + 1)(x^2 + 2x + 2)",
     ],
     explanation:
-      "Nonreal roots of a polynomial with real coefficients occur in conjugate pairs. Include both 1 + i and 1 - i. Their factors multiply to x^2 - 2x + 2. Include x - 2 and x + 1 for the real zeros.",
+      "Nonreal roots of a polynomial with real coefficients occur in conjugate pairs. Include both $1 + i$ and $1 - i$. Their factors multiply to $x^2 - 2x + 2$. Include $x - 2$ and $x + 1$ for the real zeros.",
     objectiveTags: [],
   },
   {
@@ -239,11 +243,11 @@ const MODULE_3_QUESTIONS: PracticeTestQuestion[] = [
     id: "m3-l5-q4",
     lessonId: "lesson-3-5",
     lessonTitle: "Roots and Zeros",
-    prompt: "A polynomial with real coefficients has 2 + i as a zero. What must also be a zero?",
+    prompt: "A polynomial with real coefficients has $2 + i$ as a zero. What must also be a zero?",
     correctAnswer: "2 - i",
     distractors: ["-2 + i", "-2 - i", "2 + i only"],
     explanation:
-      "Nonreal zeros of polynomials with real coefficients occur in conjugate pairs. The conjugate of 2 + i is 2 - i.",
+      "Nonreal zeros of polynomials with real coefficients occur in conjugate pairs. The conjugate of $2 + i$ is $2 - i$.",
     objectiveTags: ["3h"],
   },
 ];

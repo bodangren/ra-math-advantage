@@ -188,13 +188,13 @@ it("uses approximate normal tails and holds other margin of error inputs fixed",
   expect(question("m8-l5-q1").prompt).toContain("percentage points");
   for (const id of ["m8-l5-q3", "m8-l5-q4"]) {
     expect(question(id).prompt).toMatch(/same confidence level/i);
-    expect(question(id).explanation).toContain("√");
+    expect(question(id).explanation).toContain("\\sqrt");
   }
 });
 
 it("uses the actual quadratic when guiding a student after a wrong answer", () => {
   expect(question("m1-l2-q2").explanation).toContain("(x - 1)(x - 3)");
-  expect(question("m1-l4-q4").prompt).toContain("±4");
+  expect(question("m1-l4-q4").prompt).toContain("\\pm 4");
   expect(question("m1-l5-q1").explanation).toContain("(x + 3)^2 - 9");
   expect(question("m1-l5-q4").prompt).toMatch(/divide.*both sides/i);
   expect(question("m1-l5-q4").explanation).not.toContain("must be 1");
@@ -221,7 +221,7 @@ it.each([
 
 it("uses a graph sign change to locate a zero and specifies real coefficients", () => {
   const graph = question("m2-l2-q2-v2");
-  expect(graph.prompt).toContain("(−1, 2), (0, −3)");
+  expect(graph.prompt).toContain("(-1, 2), (0, -3)");
   expect(graph.correctAnswer).toBe("−1 and 0");
   expect(graph.explanation).toMatch(/continuous/i);
   expect(question("m2-l2-q3").explanation).toMatch(/even degree/);
@@ -274,13 +274,13 @@ it("preserves logarithm domains, uses a change of base and applies exponential d
 });
 
 it("preserves exclusions in rational expressions and distinguishes holes from poles", () => {
-  expect(question("m7-l1-q1").prompt).toMatch(/x ≠ 0.*y ≠ 0/);
-  expect(question("m7-l1-q2").explanation).toMatch(/−2.*zero divisor|divisor.*−2/);
-  expect(question("m7-l1-q3").prompt).toMatch(/−2.*3/);
+  expect(question("m7-l1-q1").prompt).toMatch(/x \\ne 0.*y \\ne 0/);
+  expect(question("m7-l1-q2").explanation).toMatch(/-2.*zero divisor|divisor.*-2/);
+  expect(question("m7-l1-q3").prompt).toMatch(/-2.*3/);
   expect(question("m7-l1-q4").prompt).toMatch(/multiplication/);
-  expect(question("m7-l2-q3").explanation).toContain("x ≠ 4");
+  expect(question("m7-l2-q3").explanation).toContain("x \\ne 4");
   expect(question("m7-l4-q4").correctAnswer).toMatch(/reduced denominator.*nonzero/i);
-  expect(question("m7-l6-q3").explanation).toMatch(/x ≠ 0.*x ≠ −1/);
+  expect(question("m7-l6-q3").explanation).toMatch(/x \\ne 0.*x \\ne -1/);
 });
 
 it("distinguishes period from a repeat and accounts for vertical translations", () => {
@@ -299,7 +299,7 @@ it("separates same-base rewriting and model choice from similar exponential prom
   expect(question("m5-l2-q4").prompt).toMatch(/left side unchanged/i);
   expect(question("m5-l5-q1").prompt).toMatch(/equal.*20, 30, 45/);
   expect(question("m5-l5-q1").explanation).toMatch(/1\.5/);
-  expect(question("m6-l4-q2").prompt).toContain("ln(e^2 · e^3)");
+  expect(question("m6-l4-q2").prompt).toContain("\\ln(e^2 \\cdot e^3)");
   expect(Number(question("m6-l4-q2").correctAnswer)).toBe(2 + 3);
 });
 

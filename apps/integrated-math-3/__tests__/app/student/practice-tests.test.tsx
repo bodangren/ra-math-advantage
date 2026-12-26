@@ -65,20 +65,20 @@ describe("Practice test module page", () => {
     fireEvent.change(screen.getByRole("spinbutton"), { target: { value: "1" } });
     fireEvent.click(screen.getByRole("button", { name: "Start Test" }));
     const option = screen.getAllByRole("button")[0];
-    const submitted = option.textContent;
+    const submitted = (option as HTMLButtonElement).value;
     request
       .mockResolvedValueOnce(
         Response.json({
           correct: false,
           explanation: "Review this step.",
-          correctAnswer: screen.getAllByRole("button")[1].textContent,
+          correctAnswer: (screen.getAllByRole("button")[1] as HTMLButtonElement).value,
         }),
       )
       .mockResolvedValueOnce(new Response(null, { status: 503 }))
       .mockResolvedValueOnce(Response.json({ success: true, score: 0, questionCount: 1 }));
     expect(request).not.toHaveBeenCalled();
     fireEvent.click(option);
-    fireEvent.click(await screen.findByRole("button", { name: "Continue" }));
+    fireEvent.click(await screen.findByText("Continue", { selector: "button" }));
     expect(screen.queryByText("0/0")).toBeNull();
     expect(request.mock.calls[0][0]).toBe("/api/practice-tests/check");
     const check = JSON.parse(request.mock.calls[0][1].body);

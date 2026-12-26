@@ -72,7 +72,7 @@ const MODULE_8_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "0.10 higher",
     distractors: ["0.10 lower", "0.20 higher", "0.20 lower"],
     explanation:
-      "The fair spinner gives 3/10 = 0.30. The experiment gives 32/80 = 0.40. The experimental probability is higher by 0.40 − 0.30 = 0.10.",
+      "The fair spinner gives $3/10 = 0.30$. The experiment gives $32/80 = 0.40$. The experimental probability is higher by $0.40 - 0.30 = 0.10$.",
     objectiveTags: ["8c"],
   },
   {
@@ -83,7 +83,7 @@ const MODULE_8_QUESTIONS: PracticeTestQuestion[] = [
       "The probability that a bus is late is 15%. A simulation uses equally likely integers from 1 through 100. Which range, including both ends, can represent a late bus?",
     correctAnswer: "1 through 15",
     distractors: ["1 through 14", "15 through 30", "15 through 100"],
-    explanation: "Use 15 of the 100 outcomes. The integers 1 through 15 give 15/100 = 0.15.",
+    explanation: "Use 15 of the 100 outcomes. The integers 1 through 15 give $15/100 = 0.15$.",
     objectiveTags: [],
   },
   {
@@ -95,7 +95,7 @@ const MODULE_8_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "0.50",
     distractors: ["0.30", "0.40", "0.60"],
     explanation:
-      "Count 4, 1, 2, 4 and 3. The simulated fraction is 5/10 = 0.50. One run can differ from the model probability of 0.40.",
+      "Count 4, 1, 2, 4 and 3. The simulated fraction is $5/10 = 0.50$. One run can differ from the model probability of 0.40.",
     objectiveTags: [],
   },
   {
@@ -120,7 +120,8 @@ const MODULE_8_QUESTIONS: PracticeTestQuestion[] = [
       "Population A contains 2, 4, 6, 8. Population B contains 4, 7, 10. What are their means?",
     correctAnswer: "A = 5 and B = 7",
     distractors: ["A = 7 and B = 5", "A = 20 and B = 21", "A = 5 and B = 5"],
-    explanation: "Divide each total by its own population size. For A, 20/4 = 5. For B, 21/3 = 7.",
+    explanation:
+      "Divide each total by its own population size. For A, $20/4 = 5$. For B, $21/3 = 7$.",
     objectiveTags: ["8e"],
   },
   {
@@ -131,7 +132,7 @@ const MODULE_8_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "5",
     distractors: ["20", "20/3", "√5"],
     explanation:
-      "The mean is 6. The squared deviations are 9, 1, 1 and 9. Divide their sum by the population size to get 20/4 = 5.",
+      "The mean is 6. The squared deviations are 9, 1, 1 and 9. Divide their sum by the population size to get $20/4 = 5$.",
     objectiveTags: [],
   },
   {
@@ -142,7 +143,7 @@ const MODULE_8_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "3",
     distractors: ["6", "9", "√12"],
     explanation:
-      "The mean is 6. Each squared deviation is 9. The population variance is 36/4 = 9. The standard deviation is √9 = 3.",
+      "The mean is 6. Each squared deviation is 9. The population variance is $36/4 = 9$. The standard deviation is $\\sqrt{9} = 3$.",
     objectiveTags: ["8e"],
   },
   {
@@ -158,7 +159,7 @@ const MODULE_8_QUESTIONS: PracticeTestQuestion[] = [
       "B has a larger mean. Both have the same standard deviation.",
     ],
     explanation:
-      "Both means are 6. Each value in A is 2 from the mean. Each value in B is 4 from the mean. The standard deviations are √4 = 2 for A and √16 = 4 for B.",
+      "Both means are 6. Each value in A is 2 from the mean. Each value in B is 4 from the mean. The standard deviations are $\\sqrt{4} = 2$ for A and $\\sqrt{16} = 4$ for B.",
     objectiveTags: ["8e"],
   },
 
@@ -183,7 +184,7 @@ const MODULE_8_QUESTIONS: PracticeTestQuestion[] = [
       "A normally distributed data set has a mean of 50 and a standard deviation of 5. What is the z-score for a value of 60?",
     correctAnswer: "2",
     distractors: ["10", "1", "0"],
-    explanation: "z = (x - μ) / σ = (60 - 50) / 5 = 2.",
+    explanation: "$z = (x - \\mu) / \\sigma = (60 - 50) / 5 = 2$.",
     objectiveTags: ["8h"],
   },
   {
@@ -207,7 +208,7 @@ const MODULE_8_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "85",
     distractors: ["75", "95", "65"],
     explanation:
-      "The 84th percentile is approximately one standard deviation above the mean: 75 + 10 = 85.",
+      "The 84th percentile is approximately one standard deviation above the mean: $75 + 10 = 85$.",
     objectiveTags: ["8h"],
   },
 
@@ -248,7 +249,7 @@ const MODULE_8_QUESTIONS: PracticeTestQuestion[] = [
     correctAnswer: "It decreases",
     distractors: ["It increases", "It stays the same", "It becomes zero"],
     explanation:
-      "With a fixed estimate and confidence level, the margin of error is proportional to 1/√n. It decreases as the sample size n increases.",
+      "With a fixed estimate and confidence level, the margin of error is proportional to $1/\\sqrt{n}$. It decreases as the sample size n increases.",
     objectiveTags: [],
   },
   {
@@ -264,7 +265,7 @@ const MODULE_8_QUESTIONS: PracticeTestQuestion[] = [
       "It is reduced to one-fourth",
     ],
     explanation:
-      "The estimated proportion and confidence level stay fixed. Multiply the margin by √(100/400) = 1/2. It falls to about 5 percentage points.",
+      "The estimated proportion and confidence level stay fixed. Multiply the margin by $\\sqrt{100/400} = 1/2$. It falls to about 5 percentage points.",
     objectiveTags: [],
   },
 ];
