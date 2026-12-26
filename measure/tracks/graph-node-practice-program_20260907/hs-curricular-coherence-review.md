@@ -143,6 +143,29 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Check the inputs before counting a repeated error on 26 December
+
+Open **Earlier steps to check** after an AP Precalculus attempt. Read the first instruction. Keep the original score. Check the input on a new problem before assigning more practice on the result.
+
+| Skill | First check | Separate check |
+|---|---|---|
+| 893 | Identify the linear table. Find the signed change for one table step. | Divide by the input interval to get the unit rate. |
+| 911 | Check the radius before finding sine and cosine. Check the signed coordinates before using their ratio. | Divide y by x directly from point A. The radius cancels. Check the ray through B separately. |
+| 913 | Check the reference angle and the signs of sine and cosine. | Divide sine by cosine to find tangent. |
+| 929 | Check the horizontal and vertical rates on the same interval. | Divide the vertical rate by the horizontal rate to find the secant slope. |
+| 967 | Check each velocity component. Use both to find speed. A change in sign alone does not change speed. | Check speed before calculating the distance traveled. |
+
+**Teacher review.** The class view shows advice for the current error. In the gradebook, read the attempt number with each instruction. In the [teacher report](../../../outputs/hs-curriculum-review.html), look for the part numbers to check first. The report keeps the questions for all missed parts. It compares a step across attempts or skills only when both records have a miss that the listed input errors do not explain. This comparison gives no mastery credit.
+
+**Local example.** The cart moved 9 meters horizontally and −12 meters vertically in 3 seconds. A test account entered 9 and −12 as the rates. The magnitude of that pair is 15. The correct rates are 3 and −4 meters per second. The correct speed is 5 meters per second.
+
+- The first attempt scored 4 of 7. The report showed the rate check before the speed comparison.
+- The next two attempts each scored 6 of 7. Both rates were correct. Only the third attempt showed a repeated speed error. It referred to the second attempt.
+- The fourth attempt scored 7 of 7. The current advice cleared. The gradebook kept the earlier scores and instructions.
+- In a separate check for point A = (3, 4), the test account reversed sine and cosine. The tangent of 3/4 followed from those values. The report kept all three questions and identified the two inputs.
+
+The local student view kept each result after a reload. The teacher export contained all five rows. The report gave the same instructions at widths of 390 and 1,280 pixels. The school must still verify both accounts.
+
 ### Check velocity before speed on 26 December
 
 In [AP Topic 4.9, skill 967](../../../outputs/hs-curriculum-review.html#skills-967), the cart has two observed positions. The elapsed time is 5 − 2 = 3 seconds.
@@ -2074,7 +2097,7 @@ The Advanced Placement (AP) Precalculus gradebook shows the last 100 practice su
 1. Open **Gradebook**. Select the student. Under **Practice results**, select **Review all skill checks**. Verify the student and class against school records. Work can span classes.
 2. Copy the practice rows. Use **Older practice** until you have all relevant pages. Each page examines up to 50 submissions. A page can have no skill checks. If you use a [temporary key](#temporary-review-keys-on-21-december), enter the same key on each page. Keep all rows private.
 3. Open **Student progress** in the [teacher report](../../../outputs/hs-curriculum-review.html). Select **Review AP Precalculus practice**. Enter the earlier and current dates. Paste all pages for this student together. Select **Review skill checks**.
-4. Compare attempt numbers, dates and missed parts. Check for missing attempts. Only the latest attempt in the current period can suggest earlier steps. If two missed parts use the same step, the report lists both numbers above one question.
+4. Compare attempt numbers, dates and missed parts. Check for missing attempts. Only the latest attempt in the current period can suggest earlier steps. If two missed parts use the same step, the report lists both numbers above one question. [Check the inputs](#check-the-inputs-before-counting-a-repeated-error-on-26-december) before assigning practice for a repeated error.
 5. Ask the student to show the suspected step before opening **Answer and explanation**. The student may have seen this question in optional practice. Use a fresh problem for independent confirmation. Check the written task for the target skill. Select **Clear student work** before changing students.
 
 **Example.** On [skill 870](../../../outputs/hs-curriculum-review.html#skills-870), distinguish a sign error in the conjugate from an incorrect constant. Ask the student to identify the conjugate of 5 − 2i. If this step fails, check [skill 776](../../../outputs/hs-curriculum-review.html#skills-776) in Integrated Math 3 (IM3) Lesson 3.5. If only the product fails, check [complex multiplication](../../../outputs/hs-curriculum-review.html#skills-751) in IM3 Lesson 1.3. Preserve the correct conjugate. Then ask for a new factorization.
