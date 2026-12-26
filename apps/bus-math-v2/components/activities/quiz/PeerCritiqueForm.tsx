@@ -75,6 +75,7 @@ const PEER_CRITIQUE_DEFAULT_MODE = "independent_practice" as const;
 
 interface PeerCritiqueFormProps {
   activity: PeerCritiqueActivity;
+  preview?: boolean;
   className?: string;
   onSubmit?: (payload: PracticeSubmissionCallbackPayload) => void;
 }
@@ -87,7 +88,12 @@ interface PeerCritiqueFormProps {
  *   callback.
  * @returns A Card with category sections, star ratings, and comment fields.
  */
-export function PeerCritiqueForm({ activity, className = "", onSubmit }: PeerCritiqueFormProps) {
+export function PeerCritiqueForm({
+  activity,
+  preview = false,
+  className = "",
+  onSubmit,
+}: PeerCritiqueFormProps) {
   const projectTitle = activity.props.projectTitle ?? activity.displayName ?? "Project Review";
   const peerName = activity.props.peerName ?? "Peer";
   const unitNumber = activity.props.unitNumber;
@@ -229,7 +235,9 @@ export function PeerCritiqueForm({ activity, className = "", onSubmit }: PeerCri
           </Badge>
         </CardTitle>
         <CardDescription>
-          Offer structured, coachable feedback aligned with the TechStart presentation rubric.
+          {preview
+            ? "You can read the questions. You cannot send feedback in this preview."
+            : "Offer structured, coachable feedback aligned with the TechStart presentation rubric."}
         </CardDescription>
         <div className="flex flex-wrap gap-4 border-t pt-4 text-sm text-muted-foreground">
           <div className="flex items-center gap-2">
@@ -240,10 +248,12 @@ export function PeerCritiqueForm({ activity, className = "", onSubmit }: PeerCri
             <span className="font-medium">Time:</span>
             <span>~10 minutes</span>
           </div>
-          <div className="flex items-center gap-2">
-            <span className="font-medium">Save Progress:</span>
-            <span>Recorded when you submit</span>
-          </div>
+          {!preview && (
+            <div className="flex items-center gap-2">
+              <span className="font-medium">Save Progress:</span>
+              <span>Recorded when you submit</span>
+            </div>
+          )}
         </div>
       </CardHeader>
       <CardContent className="space-y-6">
@@ -272,6 +282,7 @@ export function PeerCritiqueForm({ activity, className = "", onSubmit }: PeerCri
                   <Button
                     key={value}
                     type="button"
+                    disabled={preview}
                     size="sm"
                     variant={ratings[category.id] === value ? "default" : "outline"}
                     className="gap-1"
@@ -296,6 +307,7 @@ export function PeerCritiqueForm({ activity, className = "", onSubmit }: PeerCri
               </Label>
               <textarea
                 id={`${category.id}-comment`}
+                readOnly={preview}
                 value={comments[category.id]}
                 onChange={(event) =>
                   setComments((prev) => ({
@@ -317,6 +329,7 @@ export function PeerCritiqueForm({ activity, className = "", onSubmit }: PeerCri
           </Label>
           <textarea
             id={overallTextareaId}
+            readOnly={preview}
             value={overallComments}
             onChange={(event) => setOverallComments(event.target.value)}
             placeholder="Summarize your feedback and next steps..."
@@ -331,28 +344,31 @@ export function PeerCritiqueForm({ activity, className = "", onSubmit }: PeerCri
           </Label>
           <Input
             id={reviewerInputId}
+            readOnly={preview}
             value={reviewerName}
             onChange={(event) => setReviewerName(event.target.value)}
-            placeholder="Add your name if you want credit for feedback"
+            placeholder={preview ? undefined : "Add your name if you want credit for feedback"}
           />
         </section>
 
-        {!allComplete && (
+        {!preview && !allComplete && (
           <div className="flex items-center gap-2 rounded-md border border-dashed border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
             <AlertCircle className="h-4 w-4" /> Complete every rating and comment before submitting.
           </div>
         )}
 
-        <div className="flex items-center justify-between pt-4 text-sm text-muted-foreground">
-          <span>
-            {Object.values(comments).filter((text) => text.trim().length > 0).length}/
-            {categories.length} comments filled
-          </span>
-          <Button type="button" className="gap-2" disabled={!allComplete} onClick={handleSubmit}>
-            <Send className="h-4 w-4" />
-            {submitted ? "Feedback sent" : "Submit feedback"}
-          </Button>
-        </div>
+        {!preview && (
+          <div className="flex items-center justify-between pt-4 text-sm text-muted-foreground">
+            <span>
+              {Object.values(comments).filter((text) => text.trim().length > 0).length}/
+              {categories.length} comments filled
+            </span>
+            <Button type="button" className="gap-2" disabled={!allComplete} onClick={handleSubmit}>
+              <Send className="h-4 w-4" />
+              {submitted ? "Feedback sent" : "Submit feedback"}
+            </Button>
+          </div>
+        )}
       </CardContent>
     </Card>
   );

@@ -423,6 +423,7 @@ export function ActivityRenderer({
               : {
                   key: activityId + ":" + (activity.quizReview?.attempts ?? 0),
                   activity,
+                  ...(activity.componentKey === "peer-critique-form" && { preview }),
                   onSubmit:
                     activity.componentKey === "spreadsheet-evaluator"
                       ? undefined

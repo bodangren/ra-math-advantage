@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 
 import { ComprehensionCheck } from "@/components/activities/quiz/ComprehensionCheck";
+import { PeerCritiqueForm } from "@/components/activities/quiz/PeerCritiqueForm";
 import { PhaseCompletionError } from "@/lib/phase-completion/client";
 import { ActivityRenderer } from "../../../components/lesson/ActivityRenderer";
 import type { Activity } from "@/lib/schemas/validators";
@@ -239,6 +240,37 @@ describe("ActivityRenderer", () => {
     expect(mockFetch).toHaveBeenCalledTimes(1);
     rerender(<ActivityRenderer {...props} initialStatus="completed" />);
     expect(screen.queryByText("Update progress")).toBeNull();
+  });
+
+  it("shows peer critique prompts without editable answers or a save action in preview", async () => {
+    mockFetch.mockResolvedValueOnce(
+      Response.json(
+        buildActivity({
+          componentKey: "peer-critique-form",
+          props: {
+            categories: [
+              {
+                id: "balance",
+                title: "Balance Check",
+                description: "Check the totals.",
+                prompt: "Does the workbook balance?",
+              },
+            ],
+          },
+        }),
+      ),
+    );
+    mockGetActivityComponent.mockReturnValue(PeerCritiqueForm);
+    render(<ActivityRenderer activityId="id" lessonId="lesson" phaseNumber={3} preview />);
+    expect(await screen.findByLabelText("Does the workbook balance?")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Balance Check rating 5" })).toBeDisabled();
+    for (const field of screen.getAllByRole("textbox")) {
+      expect(field).toHaveAttribute("readonly");
+    }
+    expect(screen.queryByText("Recorded when you submit")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Submit feedback" })).toBeNull();
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+    expect(mockCompletePhase).not.toHaveBeenCalled();
   });
 
   it("does not mount the student workbook or submit progress in preview", async () => {
