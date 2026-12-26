@@ -14,9 +14,30 @@ vi.mock("@/lib/auth/server", () => ({
   requireTeacherSessionClaims: vi.fn(),
 }));
 
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push: vi.fn() }),
+  notFound: () => {
+    throw new Error("NEXT_NOT_FOUND");
+  },
+}));
+
 describe("TeacherContentAuthoringPage authorization gate", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+  });
+
+  it.each([{}, { preview: "1" }])("hides the demo in production for %j", async (params) => {
+    const { default: Page } = await import("@/app/teacher/content-authoring/page");
+    const { requireTeacherSessionClaims } = await import("@/lib/auth/server");
+    vi.mocked(requireTeacherSessionClaims).mockResolvedValue(mockClaims);
+    vi.stubEnv("NODE_ENV", "production");
+    try {
+      await expect(Page({ searchParams: Promise.resolve(params) })).rejects.toThrow(
+        "NEXT_NOT_FOUND",
+      );
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 
   it("calls the teacher session guard before rendering the composer", async () => {

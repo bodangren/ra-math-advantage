@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
 import { ClientComposer } from "./ClientComposer";
 import type { TeacherFacingStatus } from "../../../convex/teacher/content_authoring";
@@ -5,8 +6,6 @@ import type { TeacherFacingStatus } from "../../../convex/teacher/content_author
 interface PageProps {
   searchParams: Promise<{ preview?: string }>;
 }
-
-const FROM_DTO_CACHE = "__phase3_preview_seed__";
 
 interface PreviewSeed {
   lessonId: string;
@@ -17,18 +16,10 @@ interface PreviewSeed {
   teacherId: string;
 }
 
-/**
- * Server entry for the teacher content-authoring composer. Requires a
- * teacher or admin session and renders the composer UI in either edit
- * (`?preview` not set) or preview (`?preview=1`) mode.
- *
- * The composer scaffold ships a minimal draft fixture so the route is
- * reachable at `/teacher/content-authoring` for UX browser review. The
- * real draft will hydrate from Phase 2 `saveTeacherDraft` once the
- * composer drive UX lands in a follow-up. This is consistent with the
- * Phase 3 strategy (recommended dev route + `?preview=1` URL).
- */
 export default async function TeacherContentAuthoringPage({ searchParams }: PageProps) {
+  // The demo cannot save or submit drafts. Keep both modes out of production.
+  if (process.env.NODE_ENV === "production") return notFound();
+
   const claims = await requireTeacherSessionClaims("/auth/login");
   const params = await searchParams;
   const preview = params.preview === "1";
@@ -41,9 +32,6 @@ export default async function TeacherContentAuthoringPage({ searchParams }: Page
     draft: createSeedDraft(),
     teacherId: claims.sub ?? "teacher_seed",
   };
-
-  // Suppress unused warning for the eventual round-trip constant.
-  void FROM_DTO_CACHE;
 
   return (
     <main className="mx-auto max-w-5xl space-y-6 p-6">
