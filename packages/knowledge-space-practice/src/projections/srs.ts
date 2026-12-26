@@ -1,3 +1,4 @@
+import { activeGraph } from "./active-graph";
 import type { KnowledgeSpaceNode, KnowledgeSpaceEdge } from "@math-platform/knowledge-space-core";
 import type { SrsProjectionEntry } from "./types";
 import type { KnowledgeBlueprint } from "../blueprints";
@@ -20,7 +21,8 @@ export function projectSrsInputs(
   edges: KnowledgeSpaceEdge[],
   blueprints: KnowledgeBlueprint[],
 ): SrsProjectionEntry[] {
-  edges = edges.filter((edge) => edge.reviewStatus !== "rejected");
+  const graph = activeGraph(nodes, edges);
+  edges = graph.edges;
   const blueprintByNodeId = new Map(blueprints.map((b) => [b.nodeId, b]));
   const acceptedSkillIds = new Set(
     nodes
@@ -50,7 +52,7 @@ export function projectSrsInputs(
     // Also include blueprint alignmentNodeIds as standards
     if (blueprint) {
       for (const aid of blueprint.alignmentNodeIds) {
-        if (!standards.includes(aid)) standards.push(aid);
+        if (graph.allowsStandard(node.id, aid) && !standards.includes(aid)) standards.push(aid);
       }
     }
 
@@ -63,7 +65,8 @@ export function projectSrsInputs(
       node.difficulty ?? (blueprint?.metadata?.difficulty as number | undefined) ?? 0.5;
 
     const generatorKey = node.generatorKey ?? blueprint?.generatorKey;
-    const generatorReady = node.independentPracticeReady === true;
+    // Retain the disabled identifier for previously recorded review history.
+    const generatorReady = graph.active(node.id) && node.independentPracticeReady === true;
 
     const blueprintId = blueprint ? `${node.id}.blueprint` : `srs.${node.id}`;
 

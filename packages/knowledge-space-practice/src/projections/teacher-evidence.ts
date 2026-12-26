@@ -1,3 +1,4 @@
+import { activeGraph } from "./active-graph";
 import type { KnowledgeSpaceNode, KnowledgeSpaceEdge } from "@math-platform/knowledge-space-core";
 import type {
   TeacherEvidence,
@@ -26,7 +27,7 @@ export function projectTeacherEvidence(
   edges: KnowledgeSpaceEdge[],
   classStats?: Record<string, { mastered: number; total: number }>,
 ): TeacherEvidence {
-  edges = edges.filter((edge) => edge.reviewStatus !== "rejected");
+  ({ nodes, edges } = activeGraph(nodes, edges));
   const nodeMap = new Map(nodes.map((n) => [n.id, n]));
   const acceptedSkillIds = new Set(
     nodes

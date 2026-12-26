@@ -1,3 +1,4 @@
+import { activeGraph } from "./active-graph";
 import type { KnowledgeSpaceNode, KnowledgeSpaceEdge } from "@math-platform/knowledge-space-core";
 import type { ProjectedActivity } from "./types";
 import type {
@@ -90,7 +91,8 @@ export function projectActivityMap(
   edges: KnowledgeSpaceEdge[],
   blueprints: KnowledgeBlueprint[],
 ): ProjectedActivity[] {
-  edges = edges.filter((edge) => edge.reviewStatus !== "rejected");
+  const graph = activeGraph(nodes, edges);
+  edges = graph.edges;
   const rows: ProjectedActivity[] = [];
 
   for (const bp of blueprints) {
@@ -114,14 +116,19 @@ export function projectActivityMap(
       .map((e) => e.sourceId);
 
     // Merge blueprint sourceNodeIds with edge-derived sourceNodeIds (deduped)
-    const allSourceIds = [...new Set([...bp.sourceNodeIds, ...edgeSourceIds])];
+    const allSourceIds = [...new Set([...bp.sourceNodeIds.filter(graph.active), ...edgeSourceIds])];
 
     // Enrich alignmentNodeIds from aligned_to_standard edges
     const edgeAlignmentIds = edges
       .filter((e) => e.type === "aligned_to_standard" && e.sourceId === bp.nodeId)
       .map((e) => e.targetId);
 
-    const allAlignmentIds = [...new Set([...bp.alignmentNodeIds, ...edgeAlignmentIds])];
+    const allAlignmentIds = [
+      ...new Set([
+        ...bp.alignmentNodeIds.filter((id) => graph.allowsStandard(bp.nodeId, id)),
+        ...edgeAlignmentIds,
+      ]),
+    ];
 
     const gradingConfig: Record<string, unknown> = bp.gradingSpec
       ? {

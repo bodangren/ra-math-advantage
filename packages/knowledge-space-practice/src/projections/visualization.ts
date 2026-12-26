@@ -1,3 +1,4 @@
+import { activeGraph } from "./active-graph";
 import { computeWeightedReadiness } from "@math-platform/knowledge-space-core";
 import type {
   KnowledgeSpaceNode,
@@ -136,6 +137,7 @@ export function projectStudentVisualization(
   > = {},
   options?: StudentVisualizationOptions,
 ): StudentVisualizationV1 {
+  ({ nodes, edges } = activeGraph(nodes, edges));
   const nodeMap = new Map(nodes.map((n) => [n.id, n]));
   const graph: KnowledgeSpace = { nodes, edges };
   const masteredIds = new Set([
@@ -337,7 +339,11 @@ export function projectParentVisualization(
 
   // Progress trend — time-delta over a 7-day window (FR3 fix)
   const trendNodeIds = new Set(
-    nodes.filter((n) => n.kind === "skill" || n.kind === "task_blueprint").map((n) => n.id),
+    nodes
+      .filter(
+        (n) => n.reviewStatus !== "rejected" && (n.kind === "skill" || n.kind === "task_blueprint"),
+      )
+      .map((n) => n.id),
   );
 
   let progressTrend: ParentVisualizationV1["progressTrend"] = "unknown";
@@ -399,6 +405,7 @@ export function projectTeacherVisualization(
   classStats: Record<string, { mastered: number; total: number }> = {},
   options?: TeacherVisualizationOptions,
 ): TeacherVisualizationV1 {
+  ({ nodes, edges } = activeGraph(nodes, edges));
   const nodeMap = new Map(nodes.map((n) => [n.id, n]));
 
   // --- Heatmap ---
@@ -466,7 +473,14 @@ export function projectTeacherVisualization(
   const standardNodes = nodes.filter((n) => n.kind === "standard");
   const standardsCoverage = standardNodes.map((std) => {
     const alignedSkillIds = edges
-      .filter((e) => e.type === "aligned_to_standard" && e.targetId === std.id)
+      .filter((e) => {
+        if (e.type !== "aligned_to_standard" || e.targetId !== std.id || e.reviewStatus === "draft")
+          return false;
+        const skill = nodeMap.get(e.sourceId);
+        return (
+          skill?.kind === "skill" && skill.reviewStatus !== "draft" && std.reviewStatus !== "draft"
+        );
+      })
       .map((e) => e.sourceId);
 
     let totalProficiency = 0;
