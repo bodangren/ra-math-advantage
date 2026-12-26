@@ -202,52 +202,87 @@ describe("SubmissionDetailModal", () => {
     expect(document.querySelector(".lucide-loader-circle")).toBeInTheDocument();
   });
 
-  it("shows correct summary chips after successful fetch", async () => {
-    mockFetchSuccess(PRACTICE_DETAIL);
-    render(<SubmissionDetailModal selected={SELECTED} onClose={onClose} />);
-
-    await waitFor(() => screen.getByTestId("phase-list"));
-
-    const completionChips = screen.getAllByText("Completion");
-    expect(completionChips.length).toBeGreaterThan(0);
-    const scoreChips = screen.getAllByText("Score");
-    expect(scoreChips.length).toBeGreaterThan(0);
-    const scaffoldChips = screen.getAllByText("Scaffold");
-    expect(scaffoldChips.length).toBeGreaterThan(0);
-    const attemptChips = screen.getAllByText("Attempt");
-    expect(attemptChips.length).toBeGreaterThan(0);
-    const modeChips = screen.getAllByText("Mode");
-    expect(modeChips.length).toBeGreaterThan(0);
-    const artifactChips = screen.getAllByText("Artifact");
-    expect(artifactChips.length).toBeGreaterThan(0);
+  it("allows keyboard dismissal while loading and restores focus", () => {
+    global.fetch = vi.fn().mockReturnValue(new Promise(() => {}));
+    const opener = document.createElement("button");
+    document.body.append(opener);
+    opener.focus();
+    const view = render(<SubmissionDetailModal selected={SELECTED} onClose={onClose} />);
+    const dialog = screen.getByRole("dialog", { name: /Alice Brown.*Accounting Equation/ });
+    expect(dialog).toHaveAttribute("open");
+    expect(screen.getByRole("status")).toHaveTextContent("Loading submissions");
+    expect(screen.getByRole("button", { name: "Close submission detail" })).toHaveFocus();
+    fireEvent(dialog, new Event("cancel", { cancelable: true }));
+    expect(onClose).toHaveBeenCalledTimes(1);
+    view.unmount();
+    expect(opener).toHaveFocus();
+    opener.remove();
   });
 
-  it("renders submission snapshot and evidence after successful fetch", async () => {
+  it("shows one summary, numbered answers and no internal fields", async () => {
     mockFetchSuccess(PRACTICE_DETAIL);
     render(<SubmissionDetailModal selected={SELECTED} onClose={onClose} />);
-
-    await waitFor(() => expect(screen.getByTestId("phase-list")).toBeInTheDocument());
-
-    expect(screen.getByText("Submission Snapshot")).toBeInTheDocument();
-    expect(screen.getByText("Journal Entry Check")).toBeInTheDocument();
-    expect(screen.getByText("Part-by-Part Answers")).toBeInTheDocument();
-    expect(screen.getAllByText("Attempt 2").length).toBeGreaterThan(0);
-  });
-
-  it("renders practice evidence with answers and raw answers toggle", async () => {
-    mockFetchSuccess(PRACTICE_DETAIL);
-    render(<SubmissionDetailModal selected={SELECTED} onClose={onClose} />);
-
     await screen.findByText("Journal Entry Check");
+    expect(screen.getByText(/Completed 2 of 6 phases/)).toHaveTextContent("6 / 8 points");
+    expect(screen.getByText("Attempt 2")).toBeVisible();
+    expect(screen.getByText("Question 1")).toBeVisible();
+    expect(screen.getByText("Cash")).toBeVisible();
+    expect(screen.getByText("Revenue")).toBeVisible();
+    expect(
+      screen.queryByText(
+        /Submission Snapshot|Normalized:|Scaffold|Artifact|raw answers|normal-balance|journal-entry-building|^q1$/i,
+      ),
+    ).toBeNull();
+    expect(screen.getByText("Normal balance")).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Assessment" }));
+    expect(screen.getByText("No assessment work yet.")).toBeVisible();
+    expect(screen.queryByText("Cash")).toBeNull();
+    expect(screen.getByRole("button", { name: "Assessment" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+  });
 
-    expect(screen.getByText("Submission Snapshot")).toBeInTheDocument();
-    expect(screen.getByText("Journal Entry Check")).toBeInTheDocument();
-    expect(screen.getByText("Part-by-Part Answers")).toBeInTheDocument();
-    expect(screen.getAllByText("Attempt 2").length).toBeGreaterThan(0);
-    expect(screen.getByRole("button", { name: /show raw answers/i })).toBeInTheDocument();
+  it("keeps worked examples out of the score and shows structured answers only once", async () => {
+    const item = PRACTICE_DETAIL.phases[0].evidence![0];
+    const example = {
+      ...item,
+      activityId: "demo",
+      activityTitle: "Bank loan",
+      submissionData: {
+        mode: "worked_example",
+        parts: [
+          { partId: "bank_loan.account_effects", rawAnswer: { bank_loan: "increase", cash: 0 } },
+        ],
+      },
+    };
+    mockFetchSuccess({
+      ...MOCK_DETAIL,
+      phases: [{ ...MOCK_DETAIL.phases[0], evidence: [example, item] }],
+    });
+    render(<SubmissionDetailModal selected={SELECTED} onClose={onClose} />);
+    expect(await screen.findByText("Bank loan", { selector: "dt" })).toBeVisible();
+    expect(screen.getByText(/Completed 1 of 1 phase/)).toHaveTextContent("6 / 8 points");
+    expect(screen.getByText("increase")).toBeVisible();
+    expect(screen.getByText("0")).toBeVisible();
+    expect(screen.queryByText(/bank_loan|account_effects|\{"bank/)).toBeNull();
+  });
 
-    fireEvent.click(screen.getByRole("button", { name: /show raw answers/i }));
-    expect(screen.getByText("Raw answers")).toBeInTheDocument();
+  it("preserves saved answers when parts are absent and hides blank panels", async () => {
+    const item = PRACTICE_DETAIL.phases[0].evidence![0];
+    const legacy = {
+      ...item,
+      submissionData: { mode: "guided_practice", answers: { opaque_id: ["Checking", "Savings"] } },
+    };
+    mockFetchSuccess({
+      ...MOCK_DETAIL,
+      phases: [{ ...MOCK_DETAIL.phases[0], evidence: [legacy] }],
+    });
+    render(<SubmissionDetailModal selected={SELECTED} onClose={onClose} />);
+    await screen.findByText("Journal Entry Check");
+    expect(screen.getByText("Checking")).toBeVisible();
+    expect(screen.getByText("Savings")).toBeVisible();
+    expect(screen.queryByText(/opaque_id|No parts|raw answers/i)).toBeNull();
   });
 
   it("shows an error message when the fetch fails", async () => {
@@ -280,7 +315,7 @@ describe("SubmissionDetailModal", () => {
     render(<SubmissionDetailModal selected={SELECTED} onClose={onClose} />);
 
     await waitFor(() => expect(screen.getByTestId("phase-list")).toBeInTheDocument());
-    fireEvent.keyDown(document, { key: "Escape" });
+    fireEvent(screen.getByRole("dialog"), new Event("cancel", { cancelable: true }));
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
@@ -294,12 +329,13 @@ describe("SubmissionDetailModal", () => {
     expect(dialog).toHaveAttribute("aria-modal", "true");
   });
 
-  it("displays the read-only callout in the footer", async () => {
+  it("explains when there is no submitted work", async () => {
     mockFetchSuccess();
     render(<SubmissionDetailModal selected={SELECTED} onClose={onClose} />);
 
     await waitFor(() => expect(screen.getByTestId("phase-list")).toBeInTheDocument());
-    expect(screen.getByText(/read-only evidence review/i)).toBeInTheDocument();
+    expect(screen.getByText("No submissions yet.")).toBeVisible();
+    expect(screen.queryByText(/read-only evidence review/i)).toBeNull();
   });
 
   // ── Mutation-guard tests ───────────────────────────────────────────────────

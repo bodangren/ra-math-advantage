@@ -261,10 +261,34 @@ describe("teacher workbook review", () => {
     fireEvent.click(await screen.findByRole("button", { name: "Assessment" }));
     expect(screen.getByText("Earlier payroll register")).toBeVisible();
     expect(screen.getByText("Earlier quiz")).toBeVisible();
-    expect(screen.getByText("3 / 4 correct")).toBeVisible();
-    expect(screen.queryByText("12 / 14 correct")).toBeNull();
+    expect(screen.getByText(/Completed 1 of 1 phase/)).toHaveTextContent("3 / 4 points");
+    expect(screen.queryByText(/12 \/ 14 points/)).toBeNull();
   });
 
+  it("presents the newest pending attempt before a final grade and previous attempts", async () => {
+    const old = {
+      ...first,
+      activityTitle: "Old book (earlier lesson version 3)",
+      earlierVersion: 3,
+      attemptId: "old",
+    };
+    const final = {
+      ...first,
+      activityTitle: "Graded work",
+      review: { ...pending, status: "final", score: 4, decision: "approve" },
+    };
+    const latest = { ...second, activityTitle: "Latest submission" };
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(response(detail(final, old, latest))));
+    render(<SubmissionDetailModal selected={selected} onClose={() => {}} />);
+    const list = await screen.findByTestId("phase-list");
+    expect(list.textContent!.indexOf("Latest submission")).toBeLessThan(
+      list.textContent!.indexOf("Graded work"),
+    );
+    expect(screen.queryByText(/earlier lesson version/)).toBeNull();
+    expect(screen.getByText("Old book")).toBeVisible();
+    expect(screen.getByText("Earlier work")).toBeVisible();
+    expect(screen.queryByText(/4 \/ 4 points/)).toBeNull();
+  });
   it("approves the selected attempt and reads the final decision again", async () => {
     const final = { status: "final", maxScore: 4, score: 2, decision: "approve" };
     const fetch = vi

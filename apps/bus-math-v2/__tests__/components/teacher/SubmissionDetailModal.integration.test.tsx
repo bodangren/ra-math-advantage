@@ -109,6 +109,7 @@ describe("SubmissionDetailModal integration", () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+    mockFetch.mockReset();
     vi.stubGlobal("fetch", mockFetch);
   });
 
@@ -153,7 +154,10 @@ describe("SubmissionDetailModal integration", () => {
       submissionData: {
         ...source.submissionData,
         mode: mode + "_practice",
-        answers: { explanation: "Both sides increase equally." },
+        answers: {
+          explanation:
+            mode === "guided" ? "The equipment replaces cash." : "Both sides increase equally.",
+        },
         parts:
           mode === "guided"
             ? [
@@ -167,10 +171,13 @@ describe("SubmissionDetailModal integration", () => {
     const detail = { ...PILOT_DETAIL, phases: [{ ...PILOT_DETAIL.phases[0], evidence: events }] };
     mockFetch
       .mockResolvedValueOnce({ ok: true, json: async () => detail })
-      .mockResolvedValueOnce({ ok: true, json: async () => ({ accepted: true }) });
-    render(<SubmissionDetailModal selected={SELECTED} onClose={onClose} />);
+      .mockResolvedValueOnce({ ok: true, json: async () => ({ accepted: true }) })
+      .mockResolvedValueOnce({ ok: true, json: async () => detail });
+    const refresh = vi.fn();
+    render(<SubmissionDetailModal selected={SELECTED} onClose={onClose} onGradeSaved={refresh} />);
     const approve = await screen.findByRole("button", { name: "Approve model and explanation" });
-    expect(screen.getByText(/3 hints, 0 reveals/)).toBeInTheDocument();
+    expect(screen.getByText("3 hints used")).toBeInTheDocument();
+    expect(screen.getByText("Both sides increase equally.")).toBeVisible();
     expect(screen.getByText(/Sarah invests/)).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Verify teacher exposure" })).toBeNull();
     await user.click(approve);
@@ -185,8 +192,37 @@ describe("SubmissionDetailModal integration", () => {
       }),
     );
     expect(await screen.findByText("Model and explanation approved.")).toBeInTheDocument();
+    expect(refresh).toHaveBeenCalledTimes(1);
   });
 
+  it("keeps a requested revision distinct from an approved explanation on reload", async () => {
+    const source = PILOT_DETAIL.phases[0].evidence[0];
+    const event = {
+      ...source,
+      componentKey: "accounting-equation-event",
+      stableActivityId: "unit-1-lesson-1-accounting-equation-event-independent",
+      teacherVerified: true,
+      submissionData: {
+        ...source.submissionData,
+        mode: "independent_practice",
+        status: "returned",
+        answers: { explanation: "Missing the credit." },
+        parts: [{ partId: "ending_assets", rawAnswer: 120 }],
+      },
+    };
+    mockFetch.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({
+        ...PILOT_DETAIL,
+        phases: [{ ...PILOT_DETAIL.phases[0], evidence: [event] }],
+      }),
+    });
+    render(<SubmissionDetailModal selected={SELECTED} onClose={onClose} />);
+    expect(await screen.findByText("Revision requested.")).toBeVisible();
+    expect(screen.getByText("Missing the credit.")).toBeVisible();
+    expect(screen.queryByText("Model and explanation approved.")).toBeNull();
+    expect(screen.queryByRole("button", { name: /Approve model/ })).toBeNull();
+  });
   it("shows the exact Guided response with its student, lesson, and grade before verification", async () => {
     mockFetch.mockResolvedValue({ ok: true, json: async () => PILOT_DETAIL });
     render(<SubmissionDetailModal selected={SELECTED} onClose={onClose} />);
@@ -195,7 +231,7 @@ describe("SubmissionDetailModal integration", () => {
     expect(screen.getByText("Alice Brown")).toBeInTheDocument();
     expect(screen.getByText("Accounting Equation")).toBeInTheDocument();
     expect(screen.getByText("The Notebook Organizer")).toBeInTheDocument();
-    expect(screen.getAllByText("6 / 6")).toHaveLength(2);
+    expect(screen.getByText(/Completed 1 of 1 phase/)).toHaveTextContent("6 / 6 points");
     expect(screen.getByText("asset")).toBeInTheDocument();
     expect(screen.getByText(/does not record mastery/i)).toBeInTheDocument();
   });

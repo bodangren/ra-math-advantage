@@ -6,6 +6,16 @@ afterEach(() => {
   cleanup();
 });
 
+// jsdom has no modal dialog methods. Chrome verifies native focus containment.
+if (typeof HTMLDialogElement !== "undefined" && !HTMLDialogElement.prototype.showModal) {
+  HTMLDialogElement.prototype.showModal = function () {
+    this.open = true;
+  };
+  HTMLDialogElement.prototype.close = function () {
+    this.open = false;
+  };
+}
+
 // Mock Next.js router
 vi.mock("next/navigation", () => ({
   useRouter: () => ({
