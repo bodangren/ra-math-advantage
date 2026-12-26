@@ -8,7 +8,14 @@ vi.mock("@/lib/convex/server", () => ({
   fetchInternalQuery: query,
   internal: { teacher: { lessonAssignment: { getTeacherClassesWithLessons: "classes" } } },
 }));
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.unstubAllGlobals();
+  history.replaceState(null, "", "/");
+});
+const classes = [
+  { classId: "a", className: "Period 1" },
+  { classId: "b", className: "Period 2" },
+];
 const fill = (label: string, value: string) =>
   fireEvent.change(screen.getByLabelText(label), { target: { value } });
 const click = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
@@ -19,7 +26,7 @@ it("starts with an empty roster, creates a class, enrolls a student and offers a
     .mockResolvedValueOnce(Response.json({ username: "river", password: "sample-only" }))
     .mockResolvedValueOnce(Response.json({ ok: true }));
   vi.stubGlobal("fetch", send);
-  render(await Classes());
+  render(await Classes({ searchParams: Promise.resolve({}) }));
   expect(query).toHaveBeenCalledWith("classes", { userId: "owner" });
   expect(screen.queryByRole("button", { name: "Create account" })).toBeNull();
   fill("Class name", "Period 1");
@@ -28,6 +35,7 @@ it("starts with an empty roster, creates a class, enrolls a student and offers a
     "href",
     "/teacher/lessons?classId=a",
   );
+  expect(location.search).toBe("?classId=a");
   fill("Student name", "River");
   fill("New username", "river");
   click("Create account");
@@ -45,19 +53,55 @@ it("starts with an empty roster, creates a class, enrolls a student and offers a
   expect(await screen.findByText(/Added brook to Period 1/)).toBeVisible();
 });
 it("shows the selected class and keeps input after a failed request", async () => {
-  query.mockResolvedValueOnce([
-    { classId: "a", className: "Period 1" },
-    { classId: "b", className: "Period 2" },
-  ]);
+  query.mockResolvedValueOnce(classes);
   vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
-  render(await Classes());
-  fill("Class", "b");
+  render(await Classes({ searchParams: Promise.resolve({}) }));
+  expect(screen.getByLabelText("Class")).toHaveValue("b");
+  fill("Class", "a");
+  expect(location.search).toBe("?classId=a");
   expect(screen.getByRole("link", { name: "Assign lessons" })).toHaveAttribute(
     "href",
-    "/teacher/lessons?classId=b",
+    "/teacher/lessons?classId=a",
   );
   fill("Existing username", "river");
   click("Add student");
   expect(await screen.findByRole("alert")).toBeVisible();
   expect(screen.getByLabelText("Existing username")).toHaveValue("river");
 });
+
+it.each(classes)(
+  "uses $className from the link for enrollment and lesson assignments",
+  async ({ classId, className }) => {
+    query.mockResolvedValueOnce(classes);
+    const send = vi.fn().mockResolvedValue(Response.json({ ok: true }));
+    vi.stubGlobal("fetch", send);
+    render(await Classes({ searchParams: Promise.resolve({ classId }) }));
+    expect(screen.getByLabelText("Class")).toHaveValue(classId);
+    expect(screen.getByRole("link", { name: "Assign lessons" })).toHaveAttribute(
+      "href",
+      "/teacher/lessons?classId=" + classId,
+    );
+    fill("Existing username", "river");
+    click("Add student");
+    expect(await screen.findByText("Added river to " + className + ".")).toBeVisible();
+    expect(JSON.parse(send.mock.calls[0][1].body)).toEqual({
+      action: "add",
+      classId,
+      username: "river",
+    });
+  },
+);
+it.each([{ classId: "unavailable" }, { classId: "" }, { classId: ["a", "b"] }])(
+  "requires an explicit class choice for an invalid link (%j)",
+  async ({ classId }) => {
+    query.mockResolvedValueOnce(classes);
+    render(await Classes({ searchParams: Promise.resolve({ classId }) }));
+    expect(screen.getByLabelText("Class")).toHaveValue("");
+    expect(screen.queryByRole("button", { name: "Create account" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Add student" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Assign lessons" })).toBeNull();
+    fill("Class", "a");
+    expect(screen.getByRole("button", { name: "Add student" })).toBeVisible();
+    expect(location.search).toBe("?classId=a");
+  },
+);

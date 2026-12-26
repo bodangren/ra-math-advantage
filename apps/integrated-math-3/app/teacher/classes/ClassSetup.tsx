@@ -1,21 +1,39 @@
 "use client";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 type Section = { classId: string; className: string };
-export function ClassSetup({ initial }: { initial: Section[] }) {
+export function ClassSetup({
+  initial,
+  initialClassId,
+}: {
+  initial: Section[];
+  initialClassId: string;
+}) {
   const [sections, setSections] = useState(initial);
-  const [classId, setClassId] = useState(initial[0]?.classId ?? "");
+  const [classId, setClassId] = useState(initialClassId);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
   const [access, setAccess] = useState<{ username: string; password: string } | null>(null);
   const selected = sections.find((s) => s.classId === classId);
+  useEffect(() => {
+    if (!classId) return;
+    const url = new URL(window.location.href);
+    if (
+      url.searchParams.getAll("classId").length === 1 &&
+      url.searchParams.get("classId") === classId
+    )
+      return;
+    url.searchParams.set("classId", classId);
+    window.history.replaceState(null, "", url);
+  }, [classId]);
+
   async function submit(event: FormEvent<HTMLFormElement>, action: "create" | "account" | "add") {
     event.preventDefault();
-    if (pending || access) return;
+    if (pending || access || (action !== "create" && !selected)) return;
     const form = event.currentTarget;
     const fields = Object.fromEntries(new FormData(form));
     setError("");
@@ -38,7 +56,7 @@ export function ClassSetup({ initial }: { initial: Section[] }) {
       }
       if (action === "create") {
         const className = String(fields.name).trim();
-        setSections((list) => [...list, { classId: data.classId, className }]);
+        setSections((list) => [{ classId: data.classId, className }, ...list]);
         setClassId(data.classId);
         setMessage("Created " + className + ".");
       } else {
@@ -73,36 +91,46 @@ export function ClassSetup({ initial }: { initial: Section[] }) {
             Create class
           </Button>
         </form>
+        {sections.length > 0 && (
+          <div className="flex flex-wrap items-end justify-between gap-4 border-t pt-6">
+            <label className="min-w-0 flex-1 basis-56 font-medium">
+              Class
+              <select
+                className="mt-1 block w-full max-w-sm rounded-md border bg-card p-2"
+                value={classId}
+                onChange={(event) => {
+                  setClassId(event.target.value);
+                  setError("");
+                  setMessage("");
+                }}
+              >
+                {!selected && (
+                  <option value="" disabled>
+                    Choose an active class
+                  </option>
+                )}
+                {sections.map((s) => (
+                  <option key={s.classId} value={s.classId}>
+                    {s.className}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {selected && !access && !pending && (
+              <Link
+                className="py-2 font-semibold underline"
+                href={"/teacher/lessons?classId=" + encodeURIComponent(classId)}
+              >
+                Assign lessons
+              </Link>
+            )}
+          </div>
+        )}
+        {sections.length > 0 && !selected && (
+          <p role="alert">This class is unavailable. Select an active class.</p>
+        )}
         {selected && (
           <>
-            <div className="flex flex-wrap items-end justify-between gap-4 border-t pt-6">
-              <label className="min-w-0 flex-1 basis-56 font-medium">
-                Class
-                <select
-                  className="mt-1 block w-full max-w-sm rounded-md border bg-card p-2"
-                  value={classId}
-                  onChange={(event) => {
-                    setClassId(event.target.value);
-                    setError("");
-                    setMessage("");
-                  }}
-                >
-                  {sections.map((s) => (
-                    <option key={s.classId} value={s.classId}>
-                      {s.className}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              {!access && !pending && (
-                <Link
-                  className="py-2 font-semibold underline"
-                  href={"/teacher/lessons?classId=" + encodeURIComponent(classId)}
-                >
-                  Assign lessons
-                </Link>
-              )}
-            </div>
             <h2 className="font-display text-2xl font-semibold">Add students</h2>
             <div className="grid gap-4 sm:grid-cols-2" key={classId}>
               <form

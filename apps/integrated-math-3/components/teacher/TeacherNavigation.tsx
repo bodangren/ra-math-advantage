@@ -25,6 +25,8 @@ const rosterPages = [
   "/teacher/competency",
 ];
 
+const classPages = ["/teacher/classes", "/teacher/lessons", "/teacher/dashboard/srs"];
+
 export function TeacherNavigation() {
   const path = usePathname();
   const section = path.startsWith("/teacher/students/")
@@ -33,19 +35,26 @@ export function TeacherNavigation() {
       ? "/teacher/units"
       : path;
   const params = useSearchParams();
-  const filter = rosterPages.includes(section)
-    ? rosterFilter({
-        classId: params.get("classId") ?? undefined,
-        q: params.get("q") ?? undefined,
-      })
-    : {};
+  const roster = rosterPages.includes(section);
+  const classIds = params.getAll("classId");
+  const filter = rosterFilter({
+    classId:
+      (roster || classPages.includes(section)) && classIds.length === 1 ? classIds[0] : undefined,
+    q: roster ? (params.get("q") ?? undefined) : undefined,
+  });
   return (
     <nav aria-label="Teacher navigation" className="border-b border-border print:hidden">
       <ul className="mx-auto flex max-w-6xl flex-wrap gap-1 py-2">
         {navItems.map(({ href, label }) => (
           <li key={href}>
             <Link
-              href={rosterPages.includes(href) ? rosterHref(href, filter) : href}
+              href={
+                rosterPages.includes(href)
+                  ? rosterHref(href, filter)
+                  : classPages.includes(href)
+                    ? rosterHref(href, { classId: filter.classId })
+                    : href
+              }
               aria-current={section === href ? "page" : undefined}
               className={cn(
                 "flex min-h-11 items-center rounded-md px-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:px-3",

@@ -63,7 +63,23 @@ it("keeps filters only between roster pages and drops a student ID and answer li
     ].includes(name);
     expect(screen.getByRole("link", { name })).toHaveAttribute(
       "href",
-      scoped ? path + "?classId=c1&q=Al+Smith" : path,
+      scoped
+        ? path + "?classId=c1&q=Al+Smith"
+        : ["Classes", "Practice review", "Lesson assignments"].includes(name)
+          ? path + "?classId=c1"
+          : path,
     );
   }
 });
+
+it.each(["/teacher/lessons", "/teacher/dashboard/srs", "/teacher/classes"])(
+  "keeps the selected class from %s without student details",
+  async (path) => {
+    mock.path.mockReturnValue(path);
+    mock.search.mockReturnValue(new URLSearchParams("classId=c2&q=Lee&id=one"));
+    render(await TeacherLayout({ children: "Class" }));
+    for (const [name, href] of links.slice(0, 7)) {
+      expect(screen.getByRole("link", { name })).toHaveAttribute("href", href + "?classId=c2");
+    }
+  },
+);
