@@ -141,6 +141,39 @@ test("Lesson 1.2 waits for Submit and marks each misplaced note", async ({ page 
   expect(writes.filter((x) => x === "response")).toHaveLength(1);
 });
 
+test("Lesson 1.7 requires the explanation before independent practice", async ({ page }) => {
+  const { checkpoint, url } = await openProject(page, "unit-1-lesson-7");
+  await page.goto(url);
+  for (const [name, code] of Object.entries({ C5: "A", C10: "L", C14: "E" })) {
+    await page.getByRole("combobox", { name, exact: true }).selectOption(code);
+  }
+  for (const [name, value] of Object.entries({
+    B16: "=SUMIF(C2:C14,C16,B2:B14)",
+    B17: "=SUMIF(C2:C14,C17,B2:B14)",
+    B18: "=B15-B16-B17",
+    B19: "=B15",
+    B20: "=B16",
+  })) {
+    await page.getByRole("textbox", { name, exact: true }).fill(value);
+  }
+  const check = page.getByRole("button", { name: "Check my work" });
+  await check.press("Enter");
+  await expect(page.getByText("Complete these cells before you continue. B21")).toBeVisible();
+  expect(await checkpoint()).not.toBe("completed");
+  const next = page.getByRole("button", { name: "Next Phase" });
+  await expect(next).toBeDisabled();
+  await page
+    .getByRole("textbox", { name: "B21", exact: true })
+    .fill("Both bars stay the same. Cash increases and receivables decrease by $100.");
+  await check.press("Enter");
+  await expect(page.getByText("The account codes and formula links are correct.")).toBeVisible();
+  await expect.poll(checkpoint).toBe("completed");
+  await expect(next).toBeEnabled();
+  await next.press("Enter");
+  await expect(page).toHaveURL(/unit-1-lesson-7\?phase=4/);
+  await expect(page.getByRole("button", { name: "Submit for review" })).toBeVisible();
+});
+
 test("Lesson 1.8 saves both activities once and retries only the progress update", async ({
   page,
 }) => {
