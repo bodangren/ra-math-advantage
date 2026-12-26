@@ -405,3 +405,38 @@ Set `BM2_E2E_DAILY=1` for the local student and teacher browser test.
   Both schedules matched the review counts. All seven Unit 1 skill results stayed unchanged.
 
 Verify assistive technology, class use across school days and the deployed experience before acceptance.
+
+## Lesson navigation on 26 December 2026
+
+Commits `d7fd3f8c3` and `8043a7728` cover BMS-1, BMS-3, BMS-9 to BMS-12 and BMS-17 locally.
+They also cover the curriculum page in BMS-42. Check other carousels separately.
+
+The curriculum lists 88 lessons and the capstone in course order.
+The dashboard opens the unit with the most recent unfinished work.
+If no lesson is in progress, it starts after the latest completed lesson.
+If no new lesson follows, it returns to the first remaining lesson.
+The lesson page reads fresh progress each time it opens.
+The previous browser cache could show the first student's progress to a second student for one minute.
+The automated test switched students on the same lesson and confirmed separate results.
+
+The final phase prepares a suggestion and waits for confirmation of all phase saves.
+The student can then resume other work or go to the dashboard.
+The next lesson in course order has a separate link when it differs from the suggestion.
+Opening a completed lesson without a phase number starts review at phase 1.
+The server still checks phase access. These navigation changes give no grade or skill credit.
+
+The isolated checkout passed 177 tests in 21 suites. Line coverage was 91.71% across the measured files.
+Tests covered 132 of 137 changed executable lines. Formatting, lint, type checks, builds and Measure Doctor passed.
+Both Chrome tests passed on the built Worker. Set `BM2_E2E_NAVIGATION=1` for the local browser test.
+
+- At 375 pixels, Chrome counted 89 distinct lesson links. The student selected Lesson 1.3 with the keyboard.
+- Sign-in kept the lesson and phase. The unit link opened the correct dashboard row and moved focus to its heading.
+- The teacher reviewed the Lesson 2.1 workbook. The dashboard selected this newer lesson ahead of Lesson 1.3.
+- The student completed the assessment. The test waited for the phase save to enable the next button.
+  The reflection showed lesson completion without a manual reload. The student could resume Lesson 1.3 or open Lesson 2.2.
+- The dashboard showed one completed lesson. Review opened at the hook.
+  The database contained one saved phase for Lesson 1.3 and six distinct completed phases for Lesson 2.1.
+
+Two local curriculum loads failed with a server error during the build. The same load passed after the build.
+The disposable database contained 89 published versions and 460 phases. The cause of the earlier errors is unconfirmed.
+Run publication separately from builds in the next rehearsal. Verify the school deployment and assistive technology before acceptance.

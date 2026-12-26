@@ -843,6 +843,8 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
   - [x] Commit `110631ef7`. Check [glossary study](./bm2-classroom.md#glossary-study-on-26-december-2026) in a local class. Verify first use, keyboard access, unit selection, saved reviews and game results. Keep ratings separate from skill evidence.
   - [x] Commit `c5ebfbcc0`. Check BMS-18, BMS-22, BMS-25, BMP-10 and BMP-25 for [Daily Practice](./bm2-classroom.md#daily-practice-on-26-december-2026). Verify counts, feedback, save recovery and scheduling. Test the unpublished pilot with simulated data only.
   - [x] Commit `c5ebfbcc0`. Check BMT-18, BMT-19, BMT-20 and BMT-28 locally. Verify initial class assignments, existing schedules, teacher reports and the keyboard action to make a topic due.
+  - [x] Commit `d7fd3f8c3`. Check BMS-3, BMS-9, BMS-10 and the curriculum part of BMS-42. Link all published lessons. Resume the most recent unfinished lesson. Check the dashboard unit links.
+  - [x] Commit `8043a7728`. Check BMS-1, BMS-11, BMS-12 and BMS-17 in the [local class](./bm2-classroom.md#lesson-navigation-on-26-december-2026). Preserve the lesson and phase across sign-in. Verify final completion, review and teacher preview.
 - [~] Task BM-G. Commit `f2d5386f5` checks 27 synthetic cases. Compare live grades with teacher decisions after secure setup and spending approval.
   - [x] Commits `4f701b2e1` and `c9f071302`. Verify the teacher score comparison, usage report, stop conditions, corrections and retry delay with simulated responses.
 - [~] Task BM-H. A local update and rollback preserved prior work. Complete the release, curriculum approval and classroom checks.
