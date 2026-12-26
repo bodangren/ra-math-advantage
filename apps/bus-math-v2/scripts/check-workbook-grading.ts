@@ -284,12 +284,22 @@ export async function runBenchmark(args: string[], teacherScores?: unknown) {
       cases: cases.map(({ summary, reference }) => ({ ...summary, reference })),
     };
   const { proposeWorkbookGrade: propose } = await import("@/lib/ai/workbook-grade");
+  const trial = process.env.BM2_OPENAI_GRADING_MODEL?.trim() === "gpt-5.4-mini-2026-03-17";
   const results = [];
   for (const { summary, input, reference } of cases) {
     const start = performance.now();
     let usage: WorkbookUsage | null = null;
-    const proposal = await propose(input, (value) => {
+    let estimatedCostUsd: number | null | undefined = trial ? null : undefined;
+    const proposal = await propose(input, (value, standardModelMatched) => {
       usage = value;
+      const { cached_tokens, cache_write_tokens } = value.input_tokens_details;
+      if (trial && standardModelMatched && !cache_write_tokens) {
+        // Standard USD rates per million tokens. Recheck before each approved trial.
+        // https://developers.openai.com/api/docs/models/gpt-5.4-mini
+        const uncached = value.input_tokens - cached_tokens;
+        estimatedCostUsd =
+          (uncached * 0.75 + cached_tokens * 0.075 + value.output_tokens * 4.5) / 1_000_000;
+      }
     }).catch(() => null);
     const durationMs = Math.round(performance.now() - start);
     const differences = [];
@@ -309,10 +319,11 @@ export async function runBenchmark(args: string[], teacherScores?: unknown) {
       ...summary,
       durationMs,
       usage,
+      estimatedCostUsd,
       proposedScore: proposal?.reduce((sum, item) => sum + item.points, 0) ?? null,
       differences,
     });
-    if (!proposal || !usage || differences.length) break;
+    if (!proposal || !usage || estimatedCostUsd === null || differences.length) break;
   }
   return { mode: "live" as const, cases: results };
 }
@@ -327,7 +338,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     if (
       report.mode === "live" &&
       report.cases.some(
-        (item) => item.proposedScore === null || !item.usage || item.differences.length > 0,
+        (item) =>
+          item.proposedScore === null ||
+          !item.usage ||
+          item.estimatedCostUsd === null ||
+          item.differences.length > 0,
       )
     )
       process.exitCode = 1;

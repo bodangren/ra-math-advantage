@@ -172,6 +172,47 @@ describe("synthetic workbook reference grades", () => {
       /Private provider text|spreadsheetData|=SUM|receivable/i,
     );
   });
+  it("prices the pinned trial using cached inputs and all output, including a billed failure", async () => {
+    vi.stubEnv("BM2_WORKBOOK_PROVIDER", "openai");
+    vi.stubEnv("BM2_OPENAI_GRADING_MODEL", "gpt-5.4-mini-2026-03-17");
+    for (const n of [1, 2, 3])
+      propose.mockImplementationOnce(async (_input, record) => {
+        record({ ...usage, output_tokens_details: { reasoning_tokens: 50 } }, true);
+        return n === 2 ? null : scores(n).criteria;
+      });
+    const report = await runBenchmark(
+      ["--live", "--limit", "3"],
+      [scores(1), scores(2), scores(3)],
+    );
+    // 550 regular input, 50 cached input, 121 output. Reasoning is part of output.
+    expect(report.cases).toMatchObject([
+      { caseNumber: 1, estimatedCostUsd: 0.00096075 },
+      { caseNumber: 2, estimatedCostUsd: 0.00096075, proposedScore: null },
+    ]);
+    expect(propose).toHaveBeenCalledTimes(2);
+  });
+
+  it("stops the pinned trial when pricing cannot be verified", async () => {
+    vi.stubEnv("BM2_WORKBOOK_PROVIDER", "openai");
+    vi.stubEnv("BM2_OPENAI_GRADING_MODEL", "gpt-5.4-mini-2026-03-17");
+    for (const [matched, writes] of [
+      [false, 0],
+      [true, 10],
+    ] as const) {
+      propose.mockImplementationOnce(async (_input, record) => {
+        record(
+          { ...usage, input_tokens_details: { cached_tokens: 50, cache_write_tokens: writes } },
+          matched,
+        );
+        return scores(1).criteria;
+      });
+      const report = await runBenchmark(["--live", "--limit", "2"], [scores(1), scores(2)]);
+      expect(report.cases).toMatchObject([
+        { caseNumber: 1, estimatedCostUsd: null, proposedScore: 14 },
+      ]);
+    }
+    expect(propose).toHaveBeenCalledTimes(2);
+  });
   it("stops on a missing proposal, error or missing usage", async () => {
     vi.stubEnv("BM2_WORKBOOK_PROVIDER", "openai");
     propose

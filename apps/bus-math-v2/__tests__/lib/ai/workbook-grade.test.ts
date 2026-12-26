@@ -131,8 +131,32 @@ describe("Business Math grading providers", () => {
         status === "completed" ? [criterion] : null,
       );
     }
-    expect(report.mock.calls).toEqual([[usage], [usage]]);
+    expect(report.mock.calls).toEqual([
+      [usage, false],
+      [usage, false],
+    ]);
   });
+  it.each([
+    ["test-model", "default", true],
+    ["private model", "default", false],
+    ["test-model", "priority", false],
+    ["test-model", undefined, false],
+  ] as const)(
+    "confirms the standard trial rate only for the requested model and tier (%s, %s)",
+    async (model, service_tier, matched) => {
+      const usage = {
+        input_tokens: 750,
+        output_tokens: 125,
+        input_tokens_details: { cached_tokens: 25 },
+      };
+      const report = vi.fn();
+      send.mockResolvedValueOnce(Response.json({ ...completed, model, service_tier, usage }));
+      expect(await proposeWorkbookGrade(input, report)).toEqual([criterion]);
+      expect(JSON.parse(send.mock.calls[0][1].body).service_tier).toBe("default");
+      expect(report.mock.calls).toEqual([[usage, matched]]);
+    },
+  );
+
   it("does not estimate missing counts or discard a valid grade for bad usage metadata", async () => {
     const report = vi.fn();
     for (const usage of [
@@ -212,6 +236,7 @@ describe("Business Math grading providers", () => {
     expect(provider).not.toHaveBeenCalled();
     expect(send).toHaveBeenCalledTimes(1);
     const [url, init] = send.mock.calls[0];
+    expect(JSON.parse(init.body)).not.toHaveProperty("service_tier");
     expect(url).toBe("https://api.openai.com/v1/responses");
     expect(init).toMatchObject({
       redirect: "manual",

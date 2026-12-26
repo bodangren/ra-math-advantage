@@ -44,6 +44,8 @@ const usageSchema = z
     );
   });
 export type WorkbookUsage = z.infer<typeof usageSchema>;
+type RecordUsage = (usage: WorkbookUsage, standardModelMatched: boolean) => void;
+
 export async function proposeWorkbookGrade(
   input: {
     instructions: string;
@@ -53,7 +55,7 @@ export async function proposeWorkbookGrade(
     spreadsheetData: SpreadsheetData;
     validationResult: ValidationResult;
   },
-  recordUsage?: (usage: WorkbookUsage) => void,
+  recordUsage?: RecordUsage,
 ) {
   const { instructions, initialData, rubric, spreadsheetData, validationResult } = input;
   if (requiresObservation(rubric)) return null;
@@ -124,7 +126,7 @@ export async function proposeWorkbookGrade(
 async function requestProposal(
   messages: Array<{ role: "system" | "user"; content: string }>,
   signal: AbortSignal,
-  recordUsage?: (usage: WorkbookUsage) => void,
+  recordUsage?: RecordUsage,
 ): Promise<unknown> {
   const selected = process.env.BM2_WORKBOOK_PROVIDER ?? "openrouter";
   const name = "workbook_grade";
@@ -155,6 +157,8 @@ async function requestProposal(
       input: messages,
       store: false,
       max_output_tokens: 4096,
+      // Keep the benchmark on standard pricing even if the project defaults to Fast.
+      ...(recordUsage && { service_tier: "default" }),
       text: {
         format: { type: "json_schema", name, strict: true, schema: z.toJSONSchema(proposalSchema) },
       },
@@ -163,8 +167,17 @@ async function requestProposal(
   if (!response.ok) return null;
   const body: unknown = await response.json();
   if (recordUsage && !signal.aborted) {
-    const usage = z.object({ usage: usageSchema }).safeParse(body);
-    if (usage.success) recordUsage(usage.data.usage);
+    const result = z
+      .object({
+        usage: usageSchema,
+        model: z.unknown().optional(),
+        service_tier: z.unknown().optional(),
+      })
+      .safeParse(body);
+    if (result.success) {
+      const data = result.data;
+      recordUsage(data.usage, data.model === model && data.service_tier === "default");
+    }
   }
   const result = z
     .object({
