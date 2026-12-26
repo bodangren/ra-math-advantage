@@ -836,6 +836,8 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
   - [x] Commit `bdeac0ea1`. Check BMS-8 and BMS-23 locally. Verify lesson selection, feedback, review links and saved study results for [unit practice tests](./bm2-classroom.md#unit-practice-tests-on-26-december-2026).
   - [ ] Obtain teacher approval for the 112 ungraded questions before publication. Keep the graded checks in BMP-19 and the skill reviews separate.
   - [x] Commit `110631ef7`. Check [glossary study](./bm2-classroom.md#glossary-study-on-26-december-2026) in a local class. Verify first use, keyboard access, unit selection, saved reviews and game results. Keep ratings separate from skill evidence.
+  - [x] Commit `c5ebfbcc0`. Check BMS-18, BMS-22, BMS-25, BMP-10 and BMP-25 for [Daily Practice](./bm2-classroom.md#daily-practice-on-26-december-2026). Verify counts, feedback, save recovery and scheduling. Test the unpublished pilot with simulated data only.
+  - [x] Commit `c5ebfbcc0`. Check BMT-18, BMT-19, BMT-20 and BMT-28 locally. Verify initial class assignments, existing schedules, teacher reports and the keyboard action to make a topic due.
 - [~] Task BM-G. Commit `f2d5386f5` checks 27 synthetic cases. Compare live grades with teacher decisions after secure setup and spending approval.
   - [x] Commits `4f701b2e1` and `c9f071302`. Verify the teacher score comparison, usage report, stop conditions, corrections and retry delay with simulated responses.
 - [~] Task BM-H. A local update and rollback preserved prior work. Complete the release, curriculum approval and classroom checks.

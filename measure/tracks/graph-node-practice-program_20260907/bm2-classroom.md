@@ -372,3 +372,36 @@ The test used one synthetic student and the local clock.
 Check the browser console for BMS-38 and test a screen reader and reviews across school days.
 The study data export link is absent from the hub. The existing study history route remains available.
 The workbook still has no file transfer controls. Daily Practice and school acceptance remain separate checks.
+
+## Daily Practice on 26 December 2026
+
+Commit `c5ebfbcc0` covers the Daily Practice screens in BMS-18, BMS-22, BMS-25, BMP-10 and BMP-25.
+The teacher checks cover BMT-18, BMT-19, BMT-20 and BMT-28.
+
+The dashboard and Study Hub show how many available problems are due.
+The teacher can assign normal balances and account classification to the selected class.
+The first assignment skips students who already have a schedule for that topic.
+The teacher can also make an existing topic due without deleting prior reviews.
+The teacher report counts missed answers and overdue reviews separately.
+The report uses midnight in Coordinated Universal Time as the start of the day.
+
+The server checks the due time, current problem and complete answer set.
+It calculates the result and records the original due time.
+A retry after a lost response uses the same submission identifier.
+Practice affects the review schedule only. It gives no grade or skill credit.
+The accounting equation pilot remains unpublished. Simulated tests checked its guided feedback.
+
+The isolated checkout passed 253 tests in 32 suites.
+Line coverage was 87.55% across the measured files. Tests covered 262 of 272 changed executable lines.
+Formatting, lint, type checks, builds and Measure Doctor passed.
+Both Chrome tests passed on the built Worker with a disposable local database.
+Set `BM2_E2E_DAILY=1` for the local student and teacher browser test.
+
+- At 390 pixels, the teacher assigned both topics. A repeated assignment added zero students.
+- The student saw two problems. The first answer set scored 11 of 12. The second was correct.
+- The teacher used the keyboard to make normal balances due again. The dialog kept the selected topic.
+- The student answered the next problem correctly. The due count returned to zero.
+- The database contained one missed review followed by two correct reviews for this student.
+  Both schedules matched the review counts. All seven Unit 1 skill results stayed unchanged.
+
+Verify assistive technology, class use across school days and the deployed experience before acceptance.
