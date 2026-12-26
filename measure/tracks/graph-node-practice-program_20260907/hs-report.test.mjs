@@ -5404,6 +5404,61 @@ test("find every IM3 exercise check by lesson without restoring credit or showin
   assert.equal(await guides.count(),0);
 });
 
+test("print individual strand progress with decisions but no student keys or teacher materials", async (t) => {
+  const page = await comparisonPage(t);
+  page.setDefaultTimeout(3000);
+  const click = (name) => page.getByRole("button", { name, exact: true }).click();
+  await click("Student progress");
+  await page.click("#series-review summary");
+  const print = page.getByRole("button", { name: "Print student progress", exact: true });
+  assert.equal(await print.count(),0);
+  await page.fill("#review-key","ReviewOnly42");
+  await page.fill("#series-scope","F-IF.B.6 F-IF.C.8 A-REI.B.3 G-CO.C.11 N-CN.C.7");
+  await page.fill("#series-first","2026-04-01");
+  await page.fill("#series-last","2026-06-01");
+  await page.selectOption("#series-target","IM3");
+  await click("Compare course decisions");
+  assert.equal(await print.count(),0);
+  await page.fill("#series-IM1","ReviewOnly42,2026-04-01,F-IF.B.6,D\nReviewOnly42,2026-02-15,A-REI.B.3,M");
+  await page.fill("#series-IM2","ReviewOnly42,2026-05-15,F-IF.C.8b,D\nReviewOnly42,2026-05-14,N-CN.C.7,U");
+  await page.fill("#series-IM3","ReviewOnly42,2026-05-01,F-IF.C.8,M\nReviewOnly42,2026-04-30,F-IF.B.6,M");
+  await page.fill("#series-APPC","ReviewOnly42,2026-06-01,F-IF.B.6,M\nReviewOnly42,2026-06-03,A-REI.B.3,D");
+  await click("Compare course decisions");
+  assert.equal(await print.count(),1);
+  const rows = await page.inputValue("#series-export");
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.emulateMedia({media:"print"});
+  await page.evaluate(() => {
+    window.print = () => {
+      window.printedStudent = document.body.innerText;
+      window.printedFields = [...document.querySelectorAll("input, textarea, a, button, select")].filter(n=>n.getClientRects().length).length;
+    };
+  });
+  assert.equal(await page.locator("#series-export").isVisible(), false, "Browser printing must hide student rows");
+  assert.doesNotMatch(await page.innerText("body"), /ReviewOnly42|Teacher key|Shared skill/);
+  await page.evaluate(() => document.querySelector("#print-student").click());
+  const printed = await page.evaluate(() => window.printedStudent);
+  assert.match(printed,/Student progress by strand.*2026-04-01.*2026-06-01/s);
+  assert.match(printed,/F-IF\.B\.6\s+D → M.*IM1 · 2026-04-01 · D.*APPC · 2026-06-01 · M/s);
+  assert.match(printed,/A-REI\.B\.3\s+M → -/);
+  assert.match(printed,/G-CO\.C\.11\s+- → -/);
+  assert.match(printed,/N-CN\.C\.7\s+- → U/);
+  assert.match(printed,/Recheck F-IF\.C\.8.*F-IF\.C\.8b.*Developing/s);
+  assert.match(printed,/1 gained/);
+  assert.doesNotMatch(printed,/ReviewOnly42|2026-06-03|Print student|Shared skill|worksheet|Teacher key|Expected student|Select a course/i);
+  assert.equal(await page.evaluate(() => window.printedFields),0);
+  assert.equal(await page.inputValue("#series-export"),rows);
+  await page.emulateMedia({media:"screen"});
+  assert.ok(await page.locator("#series-export").isVisible());
+  await page.fill("#series-IM1","ReviewOnly42,2026-04-30,F-IF.B.6,D");
+  assert.equal(await print.count(),0);
+  await click("Compare course decisions");
+  assert.match(await page.innerText("#series-message"),/Conflicting/);
+  assert.equal(await print.count(),0);
+  await click("Clear student work");
+  assert.equal(await print.count(),0);
+});
+
 test("check later parts of a mastered standard with or without a target course", async (t) => {
   const page = await comparisonPage(t);
   page.setDefaultTimeout(4000);
@@ -9217,7 +9272,9 @@ test("summarize matched Common Core decisions by strand without filling gaps", a
   await page.evaluate(() => {
     window.print = () => { window.printedGroup = document.body.innerText; };
   });
-  await page.click("#print-group");
+  assert.equal(await page.locator("#scores").isVisible(),false,"Browser printing must hide test rows");
+  assert.equal(await page.locator("#matches").isVisible(),false);
+  await page.evaluate(() => document.querySelector("#print-group").click());
   const printed = await page.evaluate(() => window.printedGroup);
   assert.match(printed,/IM1 · Overall/);
   assert.match(printed,/Pearson r/);
@@ -9226,8 +9283,8 @@ test("summarize matched Common Core decisions by strand without filling gaps", a
   assert.match(printed, /1 without a new decision \(1 mastered, 0 developing\)/);
   assert.doesNotMatch(printed,/Alpha|Other|Check individual|Core standards in scope|Print group/);
   assert.equal(await group.locator("details[open]").count(), 1);
-  assert.ok(await page.locator("#scores").isVisible());
   await page.emulateMedia({media:"screen"});
+  assert.ok(await page.locator("#scores").isVisible());
   // The later baseline carries both outcomes in Functions and all four developing decisions in Algebra.
   await page.fill("#baseline", "2026-10-01");
   await page.click("#calc");
@@ -9238,7 +9295,9 @@ test("summarize matched Common Core decisions by strand without filling gaps", a
   assert.match(await strand.locator("summary").innerText(), /7 without a new decision \(6 mastered, 1 developing\)/);
   assert.match(await group.textContent(), developing);
   await page.emulateMedia({media:"print"});
-  await page.click("#print-group");
+  assert.equal(await page.locator("#scores").isVisible(),false,"Browser printing must hide test rows");
+  assert.equal(await page.locator("#matches").isVisible(),false);
+  await page.evaluate(() => document.querySelector("#print-group").click());
   const later = await page.evaluate(() => window.printedGroup);
   assert.match(later, mixed);
   assert.match(later, developing);
@@ -9658,7 +9717,9 @@ test("flag later IM2 subpart decisions without changing IM3 MAP matches", async 
   await page.evaluate(() => {
     window.print = () => { window.printedGroup = document.body.innerText; };
   });
-  await page.click("#print-group");
+  assert.equal(await page.locator("#scores").isVisible(),false,"Browser printing must hide test rows");
+  assert.equal(await page.locator("#matches").isVisible(),false);
+  await page.evaluate(() => document.querySelector("#print-group").click());
   const printed = await page.evaluate(() => window.printedGroup);
   assert.match(printed,/Recheck F-IF.C.8 for 2 included students\./);
   assert.doesNotMatch(printed,/Case_|2026-05-10/);

@@ -331,6 +331,36 @@
       background: #f1f9f7;
     }
     @media print {
+      .private-review:not(.print-group) > header,
+      .private-review:not(.print-group) > main {
+        display: none !important;
+      }
+      .private-review:not(.print-group):not(:has(#student-copy))::before {
+        content: "Use Print student progress or Print group summary to omit student keys and input rows.";
+      }
+      #student-copy {
+        font-size: 11pt;
+        line-height: 1.3;
+      }
+      #student-copy h3 {
+        border-top: 1px solid #7a9186;
+        padding-top: 6px;
+        margin: 10px 0 4px;
+      }
+      #student-copy :is(h3, h3 + p, p:has(+ div)) {
+        break-after: avoid;
+      }
+      #student-copy p {
+        margin: 3px 0;
+      }
+      #student-copy p:has(+ div) {
+        font-weight: 700;
+        margin-top: 7px;
+      }
+      #student-copy div {
+        break-inside: avoid;
+        padding-left: 12px;
+      }
       .print-group :is(header, footer, #print-group),
       .print-group .panel > :not(output, #cohort) {
         display: none !important;
@@ -69835,6 +69865,7 @@
         : "";
     }
     function go(id, query = "", cc = "", area = "") {
+      document.body.classList.toggle("private-review", id === "student" || id === "compare");
       for (const b of document.querySelectorAll("nav button"))
         b.setAttribute("aria-pressed", b.dataset.key === id);
       if (id === "home") {
@@ -103977,7 +104008,10 @@
       const message = $("#series-message");
       const rows = $("#series-export");
       const includeParts = $("#series-include-parts");
+      const print = $("#print-student");
       function clear() {
+        print.hidden = true;
+        print.onclick = null;
         includeParts.checked = false;
         includeParts.parentElement.hidden = true;
         includeParts.onchange = null;
@@ -104174,6 +104208,33 @@
         else if (latestParts.size)
           message.textContent += " Open F-IF.C.8 to review the separate parts.";
         showStrands(summary, groups, history);
+        print.hidden = false;
+        print.onclick = () => {
+          // Print reviewed decisions only. The live page also holds keys, inputs and teacher materials.
+          const copy = document.createElement("article");
+          copy.id = "student-copy";
+          copy.innerHTML =
+            "<h2>Student progress by strand</h2>" +
+            "<p>Earlier through " +
+            first +
+            " · Current after that date through " +
+            last +
+            " (UTC)</p>" +
+            "<p>Common Core · M = mastered · D = developing · U = unknown · A dash means no decision in that period. APPC means AP Precalculus.</p>" +
+            "<p>Compare the latest decision in each period. Count a gain from D to M. Recheck a change from M to D. These totals cover the selected standards only.</p>";
+          if (concerns.length) {
+            const warning = document.createElement("p");
+            warning.textContent = concerns.join(" ");
+            copy.append(warning);
+          }
+          showStrands(copy, groups, history);
+          document.body.append(copy);
+          try {
+            window.print();
+          } finally {
+            copy.remove();
+          }
+        };
         if (partRows.length) {
           includeParts.parentElement.hidden = false;
           includeParts.onchange = () => {
@@ -104224,6 +104285,10 @@
               "Inspect the missed step before choosing a skill to check."
             : "Check independent work on the same operation before using this decision in another course.";
       block.append(guidance);
+      if (out.id === "student-copy") {
+        out.append(block);
+        return;
+      }
       const shared = new Map();
       for (const source of sources) {
         const note = document.createElement("p");
@@ -104364,6 +104429,7 @@
             <p class="small">The earlier period ends on the first date. The current period starts the next day and ends on the second date. Each period uses its latest decision. A hyphen (-) shows a gap. A gap means there was no new decision. The earlier decision keeps its original date.</p>
             <p class="small">APPC means AP Precalculus. Course labels show curriculum coverage. Skill status describes the graph review. Check each shared skill in the original work. A partial task cannot establish a whole skill. This comparison cannot grant credit or change placement.</p>
             <p role="status" id="series-message"></p>
+            <button type="button" id="print-student" hidden>Print student progress</button>
             <div id="series-summary"></div>
             <label hidden><input type="checkbox" id="series-include-parts" autocomplete="off" aria-controls="series-export">
               Include dated parts of F-IF.C.8 for Score comparison. Select this to check for a later weakness. Copy the rows once. The parts give no extra credit.
