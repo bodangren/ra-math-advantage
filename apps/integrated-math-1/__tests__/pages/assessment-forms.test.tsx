@@ -153,6 +153,18 @@ it("covers all 93 lessons once per form and separates every key from the printed
         for (const [n, id] of ids.entries()) {
           const task = items[id][form];
           const row = rows[n].textContent!;
+          const check = rows[n].querySelector("a");
+          if (view === "questions") expect(check).toBeNull();
+          else {
+            expect(check).toHaveAttribute(
+              "href",
+              "/teacher/assessments?checkpoint=" + id + "&view=key",
+            );
+            expect(check).toHaveTextContent(
+              "Check the method in Lesson " + id.split("-")[1] + "." + id.split("-")[3],
+            );
+            expect(check).toHaveClass("print:hidden");
+          }
           expect(row).toContain(task.prompt);
           expect(row).not.toContain(items[id][form === "initial" ? "retake" : "initial"].prompt);
           if (view === "questions") {

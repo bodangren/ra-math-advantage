@@ -1,3 +1,5 @@
+import Link from "next/link";
+import skills from "@/curriculum/independent-skill-checks.json";
 import { renderAssessmentForms, type AssessmentParams } from "@math-platform/app-shell/components";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
 import { StandardCheck, StandardList } from "./StandardCheck";
@@ -54,6 +56,23 @@ export default async function AssessmentForms({
           ? " You may use a calculator for arithmetic."
           : ""),
     "Teacher dashboard",
+    (slug, lesson) => {
+      const { objective } = items[slug as keyof typeof items];
+      const check = skills[objective as keyof typeof skills];
+      return (
+        <Link
+          className="inline-flex min-h-11 items-center underline"
+          prefetch={false}
+          href={
+            check
+              ? "/teacher/assessments?standard=" + objective + "&view=key"
+              : "/teacher/lesson/" + slug.split("-").slice(0, 4).join("-")
+          }
+        >
+          {check ? "Check the method · " + check.title : "Preview Lesson " + lesson}
+        </Link>
+      );
+    },
   );
   if (params.block !== undefined) return scheduled;
   return (

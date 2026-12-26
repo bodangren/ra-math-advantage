@@ -115,6 +115,12 @@ it("uses fresh, scored pairs for every scheduled topic and all 58 topics", () =>
 it.each(days.map((day, i) => [i + 1, ...day]))(
   "separates the questions, answers and grading for block %i",
   async (index, unit, day, first, last) => {
+    const catalog = render(await page());
+    const checks = Array.from(catalog.container.querySelectorAll("#standards a"), (link) => {
+      const [topic, title] = link.textContent!.split(" · ");
+      return { topic, title, key: link.getAttribute("href") + "&view=key" };
+    });
+    catalog.unmount();
     const block = String(index);
     for (const form of ["initial", "retake"] as const) {
       for (const view of ["questions", "key"]) {
@@ -123,7 +129,7 @@ it.each(days.map((day, i) => [i + 1, ...day]))(
         expect(article.querySelector("h1")).toHaveTextContent("Unit " + unit);
         expect(article.querySelector("h1")).toHaveTextContent("Day " + day);
         expect(article).toHaveTextContent(String(2 * (last - first + 1)) + " points");
-        const questions = article.querySelectorAll("li");
+        const questions = article.querySelectorAll("ol > li");
         expect(questions).toHaveLength(last - first + 1);
         questions.forEach((li, i) => {
           const pair =
@@ -136,8 +142,35 @@ it.each(days.map((day, i) => [i + 1, ...day]))(
           if (view === "key") {
             expect(li.textContent).toContain(item.solution);
             expect(li.textContent).toContain(item.criteria);
-            expect(li.textContent).toContain("Lesson " + unit + "." + (first + i));
+            const topic = "Topic " + unit + "." + (first + i);
+            expect(li.querySelector("p + p")?.textContent).toBe(topic);
+            const related = li.querySelector("details")!;
+            expect(related.open).toBe(false);
+            expect(related.closest(".print\\:hidden")).not.toBeNull();
+            expect(related.querySelector("summary")).toHaveTextContent("Related written checks");
+            expect(related).toHaveTextContent(/only if.*matches the missed step/i);
+            const links = Array.from(related.querySelectorAll("a"), (link) => ({
+              title: link.textContent,
+              key: link.getAttribute("href"),
+            }));
+            expect(links.length).toBeGreaterThan(0);
+            if (topic === "Topic 3.13") {
+              expect(links).toEqual([
+                {
+                  title: "Find circle coordinates and recover the radius and angle",
+                  key: "/teacher/assessments?standard=912&view=key",
+                },
+              ]);
+              expect(related).toHaveTextContent(/Topic 3\.3.*negative radius.*complex number/i);
+            } else {
+              expect(links).toEqual(
+                checks
+                  .filter((check) => check.topic === topic)
+                  .map(({ title, key }) => ({ title, key })),
+              );
+            }
           } else {
+            expect(li.querySelector("a,details")).toBeNull();
             expect(li.textContent).toBe(item.prompt);
           }
         });

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 export type AssessmentParams = { block?: string; form?: string; view?: string };
@@ -11,7 +12,8 @@ export function renderAssessmentForms(
   course: string,
   timing: string,
   materials: (modules: number[]) => string,
-  dashboardTitle: "My classes" | "Teacher dashboard" = "My classes",
+  dashboardTitle: "My classes" | "Teacher dashboard",
+  followUp: "checkpoint" | ((slug: string, lesson: string) => ReactNode),
 ) {
   if (block === undefined && form === undefined && view === "questions") {
     return (
@@ -116,6 +118,12 @@ export function renderAssessmentForms(
           <span className="hidden print:inline">Draft. Review this key before scoring. </span>
           Give up to two points per item. Accept equivalent work that meets the criteria. Record
           both raw scores. Limit the retake grade to 85%.
+          {followUp === "checkpoint" && (
+            <span className="block print:hidden">
+              Compare the missed step with the lesson checkpoint. Use the independent question only
+              if it checks the same method.
+            </span>
+          )}
         </p>
       ) : (
         <>
@@ -146,11 +154,22 @@ export function renderAssessmentForms(
                   {key && (
                     <>
                       <p className="font-semibold">
-                        Lesson {unit}.{lesson}
+                        {slug.startsWith("unit-") ? "Topic" : "Lesson"} {unit}.{lesson}
                         {items[slug].objective && " · Objective " + items[slug].objective}
                       </p>
                       <p>{task.solution}</p>
                       <p>{task.criteria}</p>
+                      {followUp === "checkpoint" ? (
+                        <Link
+                          prefetch={false}
+                          href={root + "?checkpoint=" + encodeURIComponent(slug) + "&view=key"}
+                          className="inline-flex min-h-11 items-center underline print:hidden"
+                        >
+                          Check the method in Lesson {unit}.{lesson}
+                        </Link>
+                      ) : (
+                        <div className="print:hidden">{followUp(slug, unit + "." + lesson)}</div>
+                      )}
                     </>
                   )}
                 </li>

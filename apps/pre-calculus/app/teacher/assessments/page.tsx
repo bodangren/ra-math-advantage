@@ -129,6 +129,39 @@ export default async function AssessmentForms({
         ? "Use column vectors for matrix transformations."
         : "Give exact values unless the question asks for an estimate.",
     "Teacher dashboard",
+    (_slug, lesson) => (
+      <details>
+        <summary className="cursor-pointer py-2.5 font-medium underline">
+          Related written checks for Topic {lesson}
+        </summary>
+        <p>
+          Use a check only if its method matches the missed step. If none matches, review the
+          written work.
+        </p>
+        {lesson === "3.13" && (
+          <p>
+            Use the Topic 3.3 check. Review the negative radius and the complex number separately.
+          </p>
+        )}
+        <ul className="divide-y divide-border">
+          {checks
+            .filter(([, item]) =>
+              lesson === "3.13" ? item.row === 912 : item.lesson === "Topic " + lesson,
+            )
+            .map(([id, item]) => (
+              <li key={id}>
+                <Link
+                  className="block py-2.5 underline"
+                  prefetch={false}
+                  href={"/teacher/assessments?standard=" + item.row + "&view=key"}
+                >
+                  {item.title}
+                </Link>
+              </li>
+            ))}
+        </ul>
+      </details>
+    ),
   );
   if (params.block !== undefined) return schedule;
   return (

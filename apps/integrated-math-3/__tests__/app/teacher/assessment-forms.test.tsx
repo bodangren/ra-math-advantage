@@ -3,6 +3,7 @@ import { render, screen } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import Page from "@/app/teacher/assessments/page";
 import { getModuleConfig } from "@/lib/practice-tests/modules";
+import checks from "@/curriculum/independent-skill-checks.json";
 import items from "@/curriculum/assessment-forms.json";
 
 const session = vi.hoisted(() => vi.fn());
@@ -136,6 +137,17 @@ it.each(days.map((d, i) => [i + 1, d]))(
           else {
             expect(li.textContent).toContain("Lesson " + n + "." + slug.split("-")[3]);
             expect(li.textContent).toContain("Objective " + pair.objective);
+            const check = checks[pair.objective as keyof typeof checks];
+            const reference = slug.split("-").slice(0, 4).join("-");
+            const link = li.querySelector("a")!;
+            expect(link).toHaveAttribute(
+              "href",
+              check
+                ? "/teacher/assessments?standard=" + pair.objective + "&view=key"
+                : "/teacher/lesson/" + reference,
+            );
+            expect(link).toHaveTextContent(check ? check.title : "Preview Lesson");
+            expect(link.closest(".print\\:hidden")).not.toBeNull();
             expect(li.textContent).toContain(problem.criteria);
             expect(li.textContent).toContain(problem.solution);
           }

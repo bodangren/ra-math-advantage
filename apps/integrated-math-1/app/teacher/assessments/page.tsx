@@ -74,6 +74,8 @@ export default async function AssessmentForms({
     "Allow time for the graphs and written proofs. For Block 3, supply a calculator that can fit a line and give the correlation coefficient.",
     (modules) =>
       modules.includes(5) ? "Use a calculator for linear regression and correlation." : "",
+    "My classes",
+    "checkpoint",
   );
   if (params.block !== undefined) return scheduled;
   return (

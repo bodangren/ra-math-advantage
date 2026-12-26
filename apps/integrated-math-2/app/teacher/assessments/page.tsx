@@ -56,6 +56,8 @@ export default async function AssessmentForms({
     "Check the time needed for Block 4 with 17 questions and Block 6 with seven graphs. Set the time limit before you print.",
     (modules) =>
       modules.includes(1) ? "Use a compass and straightedge for the construction." : "",
+    "My classes",
+    "checkpoint",
   );
   if (params.block !== undefined) return scheduled;
   return (
