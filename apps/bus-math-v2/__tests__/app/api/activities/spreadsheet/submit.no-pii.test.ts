@@ -188,6 +188,17 @@ describe("reviewed workbook", () => {
     mockResolveStructuredProviderFromEnv.mockReturnValue(mockStructuredProvider);
     mockStructuredProvider.mockRejectedValue(new Error("offline"));
   });
+  it("uses the submitted question for the first proposal without exposing grading notes", async () => {
+    const gradingInstructions = "Describe the rehearsal change and the remaining question.";
+    mockFetchInternalMutation.mockResolvedValueOnce({ ...result, gradingInstructions });
+    const saved = await POST(buildPostRequest({ attemptNumber: 0, spreadsheetData }), {
+      params: Promise.resolve({ activityId: "a" }),
+    });
+    expect(await saved.json()).not.toHaveProperty("gradingInstructions");
+    await afterResponse.mock.calls[0][0]();
+    const messages = mockStructuredProvider.mock.calls[0][0].messages;
+    expect(JSON.parse(messages[1].content).instructions).toBe(gradingInstructions);
+  });
   it("keeps live delivery with the observing teacher", async () => {
     mockFetchInternalQuery.mockResolvedValueOnce({
       componentKey: "spreadsheet-evaluator",

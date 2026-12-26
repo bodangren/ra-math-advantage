@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+import { capstoneWeeks } from "@/lib/curriculum/capstone-weeks";
 
 describe("spreadsheet attempt transaction", async () => {
   const source =
@@ -803,6 +804,31 @@ describe("spreadsheet attempt transaction", async () => {
       review: { status: "pending", preliminary: { criteria } },
     });
     expect(await grade()).toMatchObject({ review: { status: "final", score: 4 } });
+  });
+
+  it("keeps the published journal question for the initial request, teacher and retry", async () => {
+    for (const [i, week] of capstoneWeeks.slice(0, 12).entries()) {
+      const { source, ctx, tables, submit } = await workbookFixture();
+      const question = week.checkpoint.match(/(?:Write your|In your) 150-word journal.+$/)![0];
+      const templateId = "capstone-week-" + (i + 1) + "-project-evidence";
+      Object.assign(tables.activities[0].props as object, { templateId });
+      const saved = await submit();
+      const expected = expect.stringContaining(question);
+      expect(saved).toMatchObject({ gradingInstructions: expected });
+      const args = { teacherId: "teacher", attemptId: "spreadsheet_submission_attempts:0" };
+      tables.activities[0].props = { instructions: "Later revision" };
+      expect(await source.pendingWorkbooks._handler(ctx, args)).toMatchObject({
+        selected: { review: { instructions: expected } },
+      });
+      const clock = vi.spyOn(Date, "now").mockReturnValue(Date.now() + 60_000);
+      try {
+        expect(await source.retryWorkbookProposal._handler(ctx, args)).toMatchObject({
+          input: { instructions: expected },
+        });
+      } finally {
+        clock.mockRestore();
+      }
+    }
   });
 
   it("reserves one proposal retry from the saved evidence and rejects late results", async () => {

@@ -1,3 +1,4 @@
+import { workbookInstructions } from "../lib/curriculum/capstone-calendar";
 import { requiresObservation } from "../lib/activities/student-grading-guide";
 import type { Doc, Id } from "./_generated/dataModel";
 import { internalMutation, internalQuery, type QueryCtx } from "./_generated/server";
@@ -199,7 +200,10 @@ export const submitSpreadsheet = internalMutation({
           submissionId,
           rubric: args.rubric,
           sheets: activity.props.sheets,
-          instructions: activity.props.instructions,
+          instructions: workbookInstructions(
+            activity.props.templateId,
+            activity.props.instructions,
+          ),
         };
         await ctx.db.patch(attemptId, { workbook });
         return {
@@ -207,6 +211,7 @@ export const submitSpreadsheet = internalMutation({
           attemptId,
           attemptNumber,
           review: workbookSummary(workbook),
+          gradingInstructions: workbook.instructions,
           replayed: false,
         };
       }

@@ -41,6 +41,27 @@ const input = {
   },
 };
 describe("workbook proposals", () => {
+  beforeEach(() => {
+    provider.mockClear();
+  });
+  it.each([
+    ["I tested the price.", 0.75, false],
+    [" ", 0.5, false],
+    ["", 1, false],
+    ["", 0, true],
+    ["I tested the price.", 0.5, true],
+    ["I tested the price.", 1, true],
+  ] as const)("checks journal evidence %j at %s points", async (text, points, valid) => {
+    const entry = { ...criterion, id: "reflection", points };
+    provider.mockResolvedValue({ ok: true, data: { criteria: [entry] } });
+    const result = await proposeWorkbookGrade({
+      ...input,
+      rubric: [{ id: "reflection", description: "Weekly reflection", points: 1, cells: ["A1"] }],
+      spreadsheetData: [[{ value: text }]],
+    });
+    if (valid) expect(result).toEqual([{ ...entry, missingEvidence: !text.trim() }]);
+    else expect(result).toBeNull();
+  });
   it("sends only rubric evidence and verified checks as data", async () => {
     provider.mockResolvedValue({ ok: true, data: { criteria: [criterion] } });
     expect(await proposeWorkbookGrade(input)).toEqual([criterion]);

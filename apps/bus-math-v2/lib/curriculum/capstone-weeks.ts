@@ -1,3 +1,5 @@
+import { weeklyJournals } from "./capstone-calendar";
+
 // Adapted from the 13 weekly lessons in bodangren/Business-Operations,
 // bus-math-nextjs/src/app/capstone and dev-docs/capstone_content.md.
 // Skills are review links. A project submission cannot establish individual mastery.
@@ -33,7 +35,7 @@ Choose three models from Semester 1 that could support your venture. Record the 
 
 Give one real example of the problem. State the intended result. Explain how you will test it. Describe the team roles and your contribution. Include a timeline for Weeks 1 to 4. Cite the source of each outside fact. Check that everyone has a task.
 
-Write your 150-word journal before you submit. Describe a moment that required courage, adaptability or persistence. Explain which assumption you challenged. Name the evidence that could change your proposal.`,
+${weeklyJournals[0]}`,
     reflection: `## Prepare to test demand
 
 Tell a partner what a customer would pay for. Ask which part is still unclear. Choose three sources that could help you compare alternatives next week.`,
@@ -68,7 +70,7 @@ Write a 250-word research memo with your sources. Identify the provider, title, 
 
 For peer checklist 1, compare one quote with its source. Recalculate one statistic. Check whether the comparison supports the conclusion. Record a specific correction and the expected effect.
 
-In your 150-word journal, describe a claim that changed after a source check. Explain how you handled the disagreement.`,
+${weeklyJournals[1]}`,
     reflection: `## Choose a price range
 
 Explain whether the mean or median better represents the typical offer. Select a low and high price to test against your costs. Identify one limitation of the sample.`,
@@ -101,7 +103,7 @@ Suppose monthly fixed costs are $910. At $18 contribution per sale, 50 sales cov
 
 Submit the unit calculations and monthly break-even check. Identify the target, the input you changed and the calculated result. Cite a cell that proves the result.
 
-Write four to six sentences on the result of changing price or cost. Identify the most important driver. Compare the target price with the offers from Week 2. In your 150-word journal, describe a failed estimate and the check that helped you correct it.`,
+Write four to six sentences on the result of changing price or cost. Identify the most important driver. Compare the target price with the offers from Week 2. ${weeklyJournals[2]}`,
     reflection: `## Test the sales promise
 
 Tell your teacher what happens if demand falls below break-even at your chosen price. Identify one fixed cost you need to verify before making a commitment.`,
@@ -136,7 +138,7 @@ Submit the coded log and monthly totals. In three to five sentences, identify th
 
 For peer checklist 2, trace one equipment cost and one operating cost. Verify the month and code. Recalculate a subtotal. Record any fault and a specific fix.
 
-In your 150-word journal, explain how you resolved a classification question. Include a source and the effect on your budget.`,
+${weeklyJournals[3]}`,
     reflection: `## Plan the opening cash balance
 
 Decide how much cash you need before the first customer pays. Explain how a delay in receipts could change the amount you need to raise next week.`,
@@ -177,7 +179,7 @@ A loan opens the month at $2,000. At a 6% annual rate, the monthly rate is 0.5%.
 
 Show the loan payment beside the ownership percentage the investor would receive. In five to seven sentences, explain the effect on cash, control and risk. Cite a balanced ownership table and a payment you verified.
 
-In your 150-word journal, identify a financing assumption you questioned. Describe the evidence that changed or confirmed your choice.`,
+${weeklyJournals[4]}`,
     reflection: `## Set a warning level
 
 State the monthly cash amount below which you would reconsider the loan. Explain which price and sales combinations you need to test next.`,
@@ -212,7 +214,7 @@ Submit the nine profit cases and chart. Write four to six sentences explaining y
 
 For peer checklist 3, recompute one intersection. Trace a chart value to a cell. Identify a demand assumption that needs evidence. Record your suggestion and its effect.
 
-In your 150-word journal, explain why you rejected one attractive result. Use a customer observation or a cost limit to support your reasoning.`,
+${weeklyJournals[5]}`,
     reflection: `## Check capacity
 
 Identify the busiest month you can support. Estimate how many staff hours it would take. Keep the estimate for the payroll plan.`,
@@ -250,7 +252,7 @@ In this example, four equal weeks give $1,600 gross pay, $128 withheld and $1,47
 
 Submit the pay register and summaries. Recalculate one worker's pay independently. In three to five sentences, explain how a change in hours or pay band affects cash. Identify a risk in assuming four equal weeks for your venture.
 
-In your 150-word journal, describe how you checked a pay decision for fairness and accuracy. Cite one row that supports your conclusion.`,
+${weeklyJournals[6]}`,
     reflection: `## Check the operating plan
 
 Compare the planned hours with demand at your chosen price. Explain which labor costs you would count in a job estimate. Identify a way to avoid counting wages twice.`,
@@ -285,7 +287,7 @@ Annual cost of sales of $7,300 and average inventory of $1,000 give 7.3 turns, o
 
 Show a peer how a sale uses more than one lot. Ask them to trace the final units and identify an error risk. Record what you checked. In three to five sentences, recommend how to reduce the risk of excess stock or a shortage.
 
-In your 150-word journal, describe where you had to persist with a calculation. Explain which check confirmed the result.`,
+${weeklyJournals[7]}`,
     reflection: `## Plan the next purchase
 
 Compare days on hand with the time a supplier needs to deliver. Explain how a late delivery could change the cash or sales forecast.`,
@@ -323,7 +325,7 @@ Under double-declining balance, the machine ends Year 1 at $500. It ends Year 2 
 
 Submit both schedules and the statement links. Write three to five sentences on which pattern best describes how your venture uses its equipment. Compare both expenses and book values at the end of Year 1. Explain the effect on profit and cash.
 
-In your 150-word journal, describe a case where a reasonable formula gave an unreasonable result. Explain how you corrected it and how you will check the next asset.`,
+${weeklyJournals[8]}`,
     reflection: `## Prepare for the annual model
 
 Identify which costs from your opening budget belong on the asset schedule. Explain how to avoid recording the same cost as both a purchase expense and depreciation.`,
@@ -367,7 +369,7 @@ Show the three statements and visible checks. Describe an assumption, one limita
 
 For peer checklist 4, trace a sale through income, cash and equity. Compare closing cash with the next opening balance. Identify one suspect link. Explain how you would test and repair it.
 
-In your 150-word journal, describe how a peer's question changed your verification process. Cite the month and cell.`,
+${weeklyJournals[9]}`,
     reflection: `## Choose the assumptions to test
 
 Identify one price, one cost and one volume assumption that could threaten the plan. Predict the direction of the effect on annual profit before you run scenarios.`,
@@ -402,7 +404,7 @@ Trace one change into cash. Identify a payment or a noncash expense that could m
 
 Submit the three scenarios and five ranked effects. Write five to seven sentences on the three most important drivers. For each one, give a warning level and an action. State which result would change your recommendation.
 
-In your 150-word journal, identify a result that surprised you. Explain how you checked it and what you will change in the plan.`,
+${weeklyJournals[10]}`,
     reflection: `## Select evidence for investors
 
 Choose a chart that explains a risk and a second chart that supports a decision. Prepare one sentence explaining each chart without reading the cell values aloud.`,
@@ -441,7 +443,7 @@ Prepare two backup charts for questions. Use the assigned annual case for the co
 
 Present the storyboard in 9 to 11 minutes. Allow extra time for questions. During a gallery walk, ask a peer to challenge a financial claim. Give another team a specific correction with evidence. Record the feedback, your change and the reason for it.
 
-Submit the storyboard and both backup comparisons. In your 150-word journal, explain how you adapted the pitch after the rehearsal. Identify the remaining question that worries you most.`,
+Submit the storyboard and both backup comparisons. ${weeklyJournals[11]}`,
     reflection: `## Prepare the live defense
 
 Rehearse a short answer to the question you identified. Open the exact sheet and cell that support it. Choose the assumption you will change in the live tour.`,

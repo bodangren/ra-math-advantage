@@ -118,7 +118,13 @@ export async function proposeWorkbookGrade(
       result.cells.some((cell) => !rule.cells.includes(cell))
     )
       return null;
-    if (rule.cells.some((cell) => String(cells[cell]).trim() === "")) result.missingEvidence = true;
+    const blank = rule.cells.some((cell) => String(cells[cell]).trim() === "");
+    if (
+      rule.id === "reflection" &&
+      (![0, 0.5, 1].includes(result.points) || (blank && result.points !== 0))
+    )
+      return null;
+    if (blank) result.missingEvidence = true;
   }
   return parsed.data.criteria;
 }

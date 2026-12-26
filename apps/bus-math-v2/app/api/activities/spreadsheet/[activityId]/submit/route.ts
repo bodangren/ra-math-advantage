@@ -235,9 +235,8 @@ export async function POST(
       validationResult,
       mode: "assessment",
     });
-    const { attemptId, attemptNumber, review, replayed } = await fetchInternalMutation(
-      internal.activities.submitSpreadsheet,
-      {
+    const { attemptId, attemptNumber, review, replayed, gradingInstructions } =
+      await fetchInternalMutation(internal.activities.submitSpreadsheet, {
         userId: userId as never,
         activityId: activityId as never,
         spreadsheetData: payload.spreadsheetData,
@@ -248,8 +247,7 @@ export async function POST(
         validationResult,
         idempotencyKey,
         submissionData: { ...submissionData, mode: "assessment" },
-      },
-    );
+      });
 
     if (review) {
       if (!replayed && rubric && initialData && !requiresObservation(rubric)) {
@@ -258,7 +256,7 @@ export async function POST(
           after(async () => {
             try {
               const criteria = await proposeWorkbookGrade({
-                instructions: parsedEvaluatorProps.data.instructions,
+                instructions: gradingInstructions ?? parsedEvaluatorProps.data.instructions,
                 initialData,
                 rubric,
                 sheets,
