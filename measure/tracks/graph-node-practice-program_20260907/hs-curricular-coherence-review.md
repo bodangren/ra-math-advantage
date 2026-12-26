@@ -143,6 +143,31 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Concurrent local saves on 26 December
+
+**Each course saved all 40 first answers.** The four runs used the built Workers and separate local databases. Each run used 40 disposable accounts on one computer. Each student signed in and opened the lesson. The test released all 40 first submissions together. No student had to resubmit an answer. Reload restored the expected work for each account. Teachers checked the answers or scores against their class lists.
+
+| Course and submission | Requests | Time between first and last dispatch | Median | 95th percentile | Longest |
+|---|---:|---:|---:|---:|---:|
+| IM1 Lesson 1.1 | 40 | 3 ms | 2.021 s | 2.331 s | 2.332 s |
+| IM2 Lesson 1.4 | 40 | 2 ms | 0.937 s | 1.310 s | 1.373 s |
+| IM3 Lesson 1.1 | 40 | 57 ms | 0.978 s | 1.328 s | 1.400 s |
+| IM3 Lesson 1.1 corrections | 20 | 11 ms | 0.668 s | 0.730 s | 0.737 s |
+| AP Precalculus Topic 3.2 | 40 | 68 ms | 0.629 s | 0.730 s | 0.743 s |
+
+**How to read the times.** The IM1 and IM2 tests held the requests from **Check answer** until all 40 were ready. Times start at release and end when the test reads the response. The IM3 and AP tests opened the actual lessons first. They sent the answers from small pages in the same signed-in sessions. Times start at each request and end when the browser reads the response. These times exclude lesson load and reload. Use them to check each course separately.
+
+- **IM1.** Twenty students gave a fraction equal to 47. The other 20 stopped at 45. Each of these 20 students received **Include the final operation**. Each solved the earlier step (31) and the new problem (36). The checkpoint restored the original fraction. Each student corrected it to a fraction equal to 47. Reload preserved each stage. The teacher matched 60 attempts across three pages. All 20 first errors remained visible with both follow-up answers. This practice gives no grade or mastery credit.
+- **IM2.** The 40 students submitted different fractions equal to 73. Each student saw the same answer after reload and completed all six phases. The teacher verified one saved answer per student and 1 of 1 for each. Both runs passed. The table shows the second run. In the first run, the 95th percentile was 1.711 seconds. For the second run, we removed a redundant wait from the test. The warnings when Chrome closed each tab stopped.
+- **IM3.** The table shows the first full run. The 40 original graphs each earned 1 of 7. After reload, 20 students submitted corrections together. Each earned 7 of 7. The test confirmed 60 distinct submissions and all 40 latest teacher scores. Neither group reproduced the earlier server error in [HSP-33](../../reports/ui-ux-review-hs-math-2026-12-23.md#hsp-33-im3-guided-graph-submit-returned-http-500-once-seen-once-not-reproduced).
+- **AP Precalculus.** Each student saved a different reflection. The teacher opened all 40 links. Each link showed the correct student and response. All 40 responses still required teacher review.
+
+**Database checks.** In a separate IM1 run, the database retried updates after simultaneous access to the same activity. All 40 requests returned the expected result. The IM2 database retried sign-in counter updates. It reported no conflicts during either group of 40 saves. The IM3 log mentioned a request limit before sign-in. Neither group of graph submissions returned a request limit error. A second class run repeated all 60 graph saves and all 40 teacher checks. The local Worker logged writes to disconnected clients outside the save intervals. The second run had no failed student requests.
+
+**Teacher access in IM3.** A separate check stopped at the first gradebook request. The test did not retain the response status. This occurred before the students signed in. The next class run opened the gradebook before and after the submissions. In another fresh session, the gradebook showed all 45 roster rows on 13 consecutive requests. The cause of the earlier access failure remains unknown.
+
+**School check still required.** Repeat the test on the school network and the release version. Check for delays, request limits, missing answers and duplicate attempts. If a save fails, preserve the time, response status and relevant server messages before restarting. Omit credentials and student work from the log.
+
 ### Concurrent local sign-ins on 26 December
 
 **All 40 test accounts reached the first protected page in each course.** Each final run used a new local database and the built Worker. The runs used separate Chrome sessions on one computer. The four courses ran separately.
