@@ -6,6 +6,7 @@ import { getPhaseDisplayInfo, type PhaseType } from "@math-platform/activity-run
 import type { PhaseSection } from "@/components/lesson/PhaseRenderer";
 import { quizOrderSeed } from "@/lib/activities/quiz-order";
 import { lessonChecks } from "@/lib/lesson-checks";
+import exerciseChecks from "@/curriculum/exercise-checks.json";
 
 interface PhaseProgressWithSections {
   title?: string;
@@ -82,26 +83,28 @@ export default async function StudentLessonPage({ params }: PageProps) {
         };
       }
       if (
-        !checks ||
         p.phaseType !== "independent_practice" ||
-        content.componentKey !== "lesson-1-1-practice"
+        content.componentKey !== "lesson-1-1-practice" ||
+        typeof content.stableActivityId !== "string"
       ) {
         return section;
       }
-      const index = checks.findIndex((check) =>
-        check.examples?.some(
-          (number) =>
-            content.stableActivityId === `math.im3.lesson.${lesson}.example-${number}.independent`,
-        ),
+      const match = /^math\.im3\.lesson\.(\d+\.\d+)\.example-([1-9]\d*)\.independent$/.exec(
+        content.stableActivityId,
       );
-      if (index < 0) return section;
+      if (match?.[1] !== lesson) return section;
+      const example = Number(match[2]);
+      const practiceOnly = Object.hasOwn(exerciseChecks, `${lesson}-${example}`);
+      const index = checks?.findIndex((check) => check.examples?.includes(example)) ?? -1;
+      if (index < 0 && !practiceOnly) return section;
       return {
         ...section,
         content: {
           ...content,
           activityProps: {
             ...content.activityProps,
-            optionalCheck: { number: index + 1, title: checks[index].title },
+            ...(practiceOnly && { practiceOnly }),
+            ...(index >= 0 && { optionalCheck: { number: index + 1, title: checks[index].title } }),
           },
         },
       };

@@ -238,6 +238,96 @@ it.each(
 });
 
 it.each([
+  [1, 3, 5, "independent", true],
+  [4, 4, 1, "independent", true],
+  [6, 4, 7, "independent", true],
+  [7, 4, 5, "independent", true],
+  [8, 2, 1, "independent", true],
+  [1, 3, 1, "independent", false],
+  [8, 2, 1, "guided", false],
+] as const)(
+  "shows the credit limit for %i.%i-%i %s when saved, corrected and restored (%s)",
+  async (unitNumber, lessonNumber, exampleNumber, mode, practiceOnly) => {
+    const { fetchInternalQuery } = await import("@/lib/convex/server");
+    const lessonSlug = `module-${unitNumber}-lesson-${lessonNumber}`;
+    const lesson = `${unitNumber}.${lessonNumber}`;
+    const fields = [{ id: "sum", label: "Sum" }];
+    vi.mocked(fetchInternalQuery).mockResolvedValueOnce({
+      lessonTitle: "Practice",
+      unitNumber,
+      lessonNumber,
+      phases: [
+        {
+          phaseId: "p",
+          phaseNumber: 1,
+          phaseType: mode + "_practice",
+          exampleNumber,
+          status: "current",
+          sections: [
+            {
+              id: "s",
+              sequenceOrder: 1,
+              sectionType: "activity",
+              content: {
+                activityId: "activities:practice",
+                stableActivityId: `math.im3.lesson.${lesson}.example-${exampleNumber}.${mode}`,
+                componentKey: "lesson-1-1-practice",
+                activityProps: { fields },
+              },
+            },
+          ],
+        },
+      ],
+    });
+    const page = await StudentLessonPage({ params: Promise.resolve({ lessonSlug }) });
+    expect(page.props.phases[0].sections[0].content.activityProps).toEqual(
+      practiceOnly ? { fields, practiceOnly: true } : { fields },
+    );
+    const receipt = (score: number) => ({
+      score,
+      maxScore: 1,
+      answers: { sum: String(score) },
+      parts: [{ partId: "sum", isCorrect: score === 1 }],
+    });
+    const read = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(Response.json({ receipt: null }))
+      .mockResolvedValueOnce(Response.json({ receipt: receipt(1) }));
+    const save = vi
+      .mocked(submitActivity)
+      .mockReset()
+      .mockResolvedValueOnce({ success: true, submissionId: "first", receipt: receipt(0) })
+      .mockResolvedValueOnce({ success: true, submissionId: "second", receipt: receipt(1) });
+    const checkScore = async (score: number) => {
+      const panel = await screen.findByText(`Score ${score} of 1`);
+      expect(panel).toBeVisible();
+      if (practiceOnly) {
+        expect(panel).toHaveTextContent(/no automatic mastery credit/i);
+        expect(screen.getByText(/no automatic mastery credit/i)).toBeVisible();
+      } else {
+        expect(screen.queryByText(/no automatic mastery credit/i)).toBeNull();
+      }
+    };
+    try {
+      const first = render(page);
+      await screen.findByLabelText("Sum", {}, { timeout: 10000 });
+      for (const score of [0, 1]) {
+        if (score) fireEvent.click(screen.getByRole("button", { name: "Correct my answers" }));
+        fireEvent.change(screen.getByLabelText("Sum"), { target: { value: String(score) } });
+        fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+        await checkScore(score);
+      }
+      first.unmount();
+      render(page);
+      await checkScore(1);
+      expect(save).toHaveBeenCalledTimes(2);
+    } finally {
+      read.mockRestore();
+    }
+  },
+);
+
+it.each([
   ["5.4.example-9.independent", "independent_practice", false, true, false],
   ["5.4.example-9.independent", "independent_practice", false, true, true],
   ["5.4.example-9.independent", "independent_practice", true, false, false],

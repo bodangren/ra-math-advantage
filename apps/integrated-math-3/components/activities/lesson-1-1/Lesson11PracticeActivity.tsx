@@ -83,6 +83,7 @@ import { parseRationalFunction, rationalLineExpression } from "@/lib/activities/
 type Props = Lesson11PublicProps & {
   onOpenCheck?: (index: number, href: string) => void;
   optionalCheck?: { number: number; title: string };
+  practiceOnly?: boolean;
   activityId: string;
   mode: "teaching" | "guided" | "practice";
   onSubmit?: (payload: unknown) => LessonActivitySubmitResult | Promise<LessonActivitySubmitResult>;
@@ -155,6 +156,7 @@ function domainEndpoint(ray: DomainRay, expression: string): Point | null {
 
 export function Lesson11PracticeActivity({
   optionalCheck,
+  practiceOnly,
   onOpenCheck,
   activityId,
   mode,
@@ -1529,6 +1531,11 @@ export function Lesson11PracticeActivity({
         >
           {receipt ? `Score ${receipt.score} of ${receipt.maxScore}` : "Responses submitted."}
           {receipt?.superseded && " A newer answer is saved. Reload the lesson to see it."}
+          {mode === "practice" && practiceOnly && (
+            <span className="block text-base font-normal">
+              This exercise is for practice only. It gives no automatic mastery credit.
+            </span>
+          )}
         </p>
       )}
       {prompt && <LessonMarkdownRenderer content={prompt} />}
