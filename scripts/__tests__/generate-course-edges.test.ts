@@ -32,27 +32,42 @@ it("checks all four proposals before writing and never replaces a course graph",
       "integrated-math-3",
       "pre-calculus",
     ].map((app) => join(root, "apps", app, "curriculum/skill-graph"));
-    const skill = { id: "skill", kind: "skill", reviewStatus: "draft", metadata: {} };
-    const standard = { ...skill, id: "standard", kind: "standard" };
-    const retired = { ...skill, id: "retired", reviewStatus: "rejected" };
+    const skill = {
+      title: "Skill",
+      domain: "math",
+      sourceRefs: ["lesson"],
+      id: "math.skill",
+      kind: "skill",
+      reviewStatus: "draft",
+      metadata: {},
+    };
+    const standard = { ...skill, id: "math.standard", kind: "standard" };
+    const retired = { ...skill, id: "math.retired", reviewStatus: "rejected" };
     const alignment = {
-      id: "alignment",
-      sourceId: "skill",
-      targetId: "standard",
+      id: "math.alignment",
+      sourceId: "math.skill",
+      targetId: "math.standard",
       type: "aligned_to_standard",
       weight: 1,
+      confidence: "high",
+      sourceRefs: ["lesson"],
       reviewStatus: "reviewed",
     };
     const write = (dir: string, name: string, value: unknown) =>
       writeFileSync(join(dir, name + ".json"), JSON.stringify(value));
-    const domain = { ...skill, id: "domain", kind: "domain" };
-    const module = { ...skill, id: "module", kind: "content_group", metadata: { module: "2" } };
+    const domain = { ...skill, id: "math.domain", kind: "domain" };
+    const module = {
+      ...skill,
+      id: "math.module",
+      kind: "content_group",
+      metadata: { module: "2" },
+    };
     const structure = {
       ...alignment,
-      id: "prior",
+      id: "math.prior",
       type: "contains",
-      sourceId: "domain",
-      targetId: "module",
+      sourceId: "math.domain",
+      targetId: "math.module",
     };
     for (const dir of folders) {
       mkdirSync(dir, { recursive: true });
@@ -107,13 +122,13 @@ it("checks all four proposals before writing and never replaces a course graph",
     write(folders[1], "edges", {
       nodes: [
         { ...skill, metadata: { module: "2", lesson: "1" } },
-        { ...skill, id: "next", metadata: { module: "2", lesson: "2" } },
+        { ...skill, id: "math.next", metadata: { module: "2", lesson: "2" } },
         standard,
         domain,
         module,
         retired,
       ],
-      edges: [alignment, { ...alignment, id: "next-link", sourceId: "next" }],
+      edges: [alignment, { ...alignment, id: "math.next-link", sourceId: "math.next" }],
     });
     const saved = folders.map((dir) => readFileSync(join(dir, "edges.json"), "utf8"));
     const check = run();
@@ -121,6 +136,17 @@ it("checks all four proposals before writing and never replaces a course graph",
     expect(existsSync(review)).toBe(false);
     expect(run("--review-dir").status).toBe(1);
     expect(run("--invalid").status).toBe(1);
+    write(folders[1], "edges", {
+      nodes: [skill, standard],
+      edges: [{ ...alignment, id: "math.invalid_edge", sourceRefs: [] }],
+    });
+    const invalid = propose();
+    expect(invalid.status).toBe(1);
+    expect(invalid.stderr).toContain("IM2");
+    expect(invalid.stderr).toContain("edges.0.id");
+    expect(invalid.stderr).toContain("edges.0.sourceRefs");
+    expect(existsSync(review)).toBe(false);
+    writeFileSync(join(folders[1], "edges.json"), saved[1]);
     const result = propose();
     expect(result.status, result.stderr).toBe(0);
     for (const [i, name] of ["im1", "im2", "im3", "precalc"].entries()) {
@@ -129,8 +155,8 @@ it("checks all four proposals before writing and never replaces a course graph",
         i === 1
           ? [
               expect.objectContaining({
-                sourceId: "domain",
-                targetId: "module",
+                sourceId: "math.domain",
+                targetId: "math.module",
                 type: "contains",
                 reviewStatus: "draft",
               }),

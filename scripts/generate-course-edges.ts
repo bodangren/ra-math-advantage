@@ -4,7 +4,11 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import { suggestEdges, validateKnowledgeSpace } from "@math-platform/knowledge-space-core";
+import {
+  knowledgeSpaceSchema,
+  suggestEdges,
+  validateKnowledgeSpace,
+} from "@math-platform/knowledge-space-core";
 import type { KnowledgeSpace, KnowledgeSpaceEdge } from "@math-platform/knowledge-space-core";
 
 const courses = {
@@ -36,6 +40,13 @@ function checkCourse(course: string, app: string) {
   const edges = saved.edges.filter(
     (e) => e.reviewStatus !== "rejected" && !retired.has(e.sourceId) && !retired.has(e.targetId),
   );
+  const label = course === "precalc" ? "PreCalc" : course.toUpperCase();
+  const schema = knowledgeSpaceSchema.safeParse({ nodes, edges });
+  if (!schema.success) {
+    for (const issue of schema.error.issues) {
+      console.error(`${label} ${issue.path.join(".")}: ${issue.message}`);
+    }
+  }
   const known = new Set(saved.edges.map(relation));
   const prefix = "math." + course;
   const proposals = suggestEdges({
@@ -48,13 +59,13 @@ function checkCourse(course: string, app: string) {
   // link must never satisfy a missing requirement in the saved graph.
   const savedCheck = validateKnowledgeSpace({ nodes, edges });
   const { errors } =
-    savedCheck.valid && proposals.length
+    schema.success && savedCheck.valid && proposals.length
       ? validateKnowledgeSpace({ nodes, edges: [...edges, ...proposals] })
       : savedCheck;
-  const label = course === "precalc" ? "PreCalc" : course.toUpperCase();
   for (const error of errors) console.error(`${label} ${error.code}: ${error.message}`);
-  console.log(`${label}: ${errors.length} errors, ${proposals.length} proposed links.`);
-  if (errors.length) process.exitCode = 1;
+  const errorCount = errors.length + (schema.success ? 0 : schema.error.issues.length);
+  console.log(`${label}: ${errorCount} errors, ${proposals.length} proposed links.`);
+  if (errorCount) process.exitCode = 1;
   return proposals;
 }
 
