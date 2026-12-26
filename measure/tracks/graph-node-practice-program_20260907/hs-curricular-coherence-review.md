@@ -46,9 +46,26 @@ Use the [combined objective worksheets](#independent-work-for-combined-objective
 
 ### School release on 22 December
 
-The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) covers IM3 first and AP Precalculus second. IM1 and IM2 still require separate imports. The workspace has four separate apps. It lacks the unified `apps/math` release target. The [deployment runbook](../math-pilot-fastlane_20261126/deploy-runbook.md) still lists the production backend, Worker and domain as pending. Each current app requests Google Fonts. The pilot requires local or system fonts.
+The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) covers IM3 first and AP Precalculus second. IM1 and IM2 still require separate imports. The workspace has four separate apps. It lacks the unified `apps/math` release target. The [deployment runbook](../math-pilot-fastlane_20261126/deploy-runbook.md) still lists the production backend, Worker and domain as pending. The four high school apps now use local or system fonts. Verify the same behavior after deployment.
 
 Use the release tracks for deployment. Check sign-in, enrollment, assignments and the teacher gradebook on the school domain. Confirm that an IM3 Lesson 1.1 score survives a reload. Rehearse with 40 test accounts on one network. Verify export and deletion with test records. Get school data terms and Daniel's class approval before real students participate. The local checks below do not establish school readiness.
+
+### Local class rehearsal on 26 December
+
+**All four courses kept the saved work for 40 test students each.** Each course ran separately in Chrome on one computer. Each run used the built app and a separate local database. The students used separate browser sessions on the same local address. IM3 used groups of four. The other courses used groups of five. These checks do not measure 40 simultaneous sign-ins or the school network.
+
+| Course | Student check after reload | Teacher check |
+|---|---|---|
+| IM1, Lesson 1.1 | All 40 opened the assignment and saw the correct result after saving a fraction equal to 47. | All 40 original fractions matched the student and attempt. After two pages of 20, **Show latest attempts** returned to the same class and assignment. |
+| IM2, Lesson 1.4 | All 40 joined the class, saved a fraction equal to 73 and saw the original answer after reload. Each completed six phases. | The gradebook showed all 40 students had completed the lesson. Each student had one matching answer with a score of 1 out of 1. |
+| IM3, Lesson 1.1 | All 40 saved a graph answer worth 1 out of 7. Of these, 20 corrected the answer. All 60 saved scores matched after reload. | The teacher opened all 40 students from the gradebook. The latest attempt showed 1 out of 7 for 20 students and 7 out of 7 for the other 20. |
+| AP Precalculus, Topic 3.2 | All 40 students saw their own written reflection after reload. | All 40 links opened the correct response. Each response still required teacher review. |
+
+The IM3 check used the signed-in browser to send phase completions and graph answers to the app. It checked the saved record and the score on the page. It did not draw 40 graphs with the mouse. The original [graph save error](../../reports/ui-ux-review-hs-math-2026-12-23.md#hsp-33-im3-guided-graph-submit-returned-http-500-once-seen-once-not-reproduced) did not recur. Keep HSP-33 open until the original logs or a repeat failure explain it.
+
+**Slow connections.** When scripts loaded late, IM2 and IM3 erased a username entered before the form was ready. Both now wait before accepting input. At 360 pixels, all four forms kept the text after loading. None of the four classroom runs requested Google Fonts. The apps use installed fonts and package the math fonts locally.
+
+**Limits.** During overlapping runs, one IM1 student could not see the assignment in time. Nine AP students timed out after sign-in. The separate AP run also allowed longer waits. The cause remains uncertain. In IM2, the database logged 51 retry messages for concurrent sign-ins. No student had to retry. Repeat the check at school with all 40 students starting together. Check for delays, duplicate answers and missing scores before using the results.
 
 ### Prerequisite decisions on 23 December
 
