@@ -15,6 +15,12 @@ import { Lesson16Quiz } from "@/components/activities/quiz/Lesson16Quiz";
 import { ActivityRenderer } from "./ActivityRenderer";
 import { ContentBlockErrorBoundary } from "./ContentBlockErrorBoundary";
 
+const quadraticFields = [
+  ["discriminant", "Discriminant"],
+  ["x1", "First root"],
+  ["x2", "Second root"],
+] as const;
+
 const LessonMarkdownRenderer = dynamic(
   () => import("./MarkdownRenderer").then((m) => ({ default: m.LessonMarkdownRenderer })),
   {
@@ -333,18 +339,30 @@ function SectionBlock({
             {attempt.state === "retry-submission" && (
               <p role="alert">Your answer could not be saved. Try again.</p>
             )}
-            {Object.entries(attempt.answers).map(([field, answer]) => (
-              <p key={field}>
-                {field}: {String(answer)}
-              </p>
-            ))}
-            {attempt.state === "final" &&
-              attempt.parts.map((part) => (
-                <p key={part.partId}>
-                  {part.partId}: {part.isCorrect ? "Correct" : "Incorrect"} ({part.score} /{" "}
-                  {part.maxScore})
-                </p>
-              ))}
+            <dl className="space-y-3">
+              {quadraticFields.map(([field, label]) => {
+                const part =
+                  attempt.state === "final"
+                    ? attempt.parts.find((item) => item.partId === field)
+                    : undefined;
+                return (
+                  <div key={field}>
+                    <dt className="font-semibold">{label}</dt>
+                    <dd className="break-words">
+                      {String(attempt.answers[field] ?? "").trim() || "Left blank"}
+                    </dd>
+                    {part && (
+                      <dd>
+                        {part.isCorrect ? "Correct" : "Incorrect"}
+                        {field === "x2" && part.maxScore === 0
+                          ? ". A repeated root needs only one answer."
+                          : ` (${part.score} / ${part.maxScore})`}
+                      </dd>
+                    )}
+                  </div>
+                );
+              })}
+            </dl>
           </section>
         );
       }

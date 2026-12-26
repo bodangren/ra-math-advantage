@@ -202,7 +202,12 @@ describe("PhaseRenderer selected quadratic-formula mode", () => {
         }}
       />,
     );
-    expect(screen.getAllByText(/Correct/)).toHaveLength(3);
+    expect(screen.getByText("Discriminant")).toBeVisible();
+    expect(screen.getByText("First root")).toBeVisible();
+    expect(screen.getByText("Second root")).toBeVisible();
+    expect(screen.getAllByText("Correct (1 / 1)")).toHaveLength(2);
+    expect(screen.getByText("Correct. A repeated root needs only one answer.")).toBeVisible();
+    expect(screen.queryByText(/x1:|x2:|discriminant:|0 \/ 0/)).toBeNull();
   });
 
   it("renders the exact Guided section in Guided mode under a normal lesson", async () => {
@@ -389,9 +394,15 @@ describe("PhaseRenderer selected quadratic-formula mode", () => {
     await openPractice();
     expect(await screen.findByRole("button", { name: "Try submit again" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Submit answer" })).not.toBeInTheDocument();
-    expect(screen.getByText("discriminant: 16")).toBeInTheDocument();
-    expect(screen.getByText("x1: 2")).toBeInTheDocument();
-    expect(screen.getByText("x2: -2")).toBeInTheDocument();
+    for (const [label, answer] of [
+      ["Discriminant", "16"],
+      ["First root", "2"],
+      ["Second root", "-2"],
+    ]) {
+      const row = screen.getByText(label).parentElement!;
+      expect(within(row).getByText(answer)).toBeVisible();
+    }
+    expect(screen.queryByText(/x1:|x2:|discriminant:/)).toBeNull();
     expect(strictSubmit).toHaveBeenCalledTimes(1);
     await user.click(screen.getByRole("button", { name: "Try submit again" }));
     await screen.findByText("Score: 3 / 3");
