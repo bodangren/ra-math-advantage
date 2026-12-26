@@ -23,28 +23,66 @@ const request = (body: unknown) =>
     body: JSON.stringify(body),
   });
 beforeEach(() => {
-  vi.clearAllMocks();
+  backend.mutation.mockReset();
+  backend.query.mockReset();
   process.env.AUTH_JWT_SECRET = "local-test-secret-at-least-thirty-two-characters";
   backend.mutation.mockResolvedValue({ allowed: true, ok: true });
 });
 describe("authentication boundary", () => {
-  it("issues a session for a correct stored password", async () => {
-    const salt = "test-salt";
-    backend.query.mockResolvedValue({
-      profileId: "profile1",
-      username: "teacher",
-      role: "teacher",
-      organizationId: "org1",
-      passwordSalt: salt,
-      passwordHashIterations: PASSWORD_HASH_ITERATIONS,
-      passwordHash: await hashPassword("correct-password", salt, PASSWORD_HASH_ITERATIONS),
-    });
-    const response = await login(request({ username: "teacher", password: "correct-password" }));
-    expect(response.status).toBe(200);
-    expect(response.headers.get("set-cookie")).toContain("HttpOnly");
-    expect(await response.json()).toMatchObject({
-      redirectTo: "/teacher/dashboard",
-    });
+  const conflict = new Error(JSON.stringify({ code: "OptimisticConcurrencyControlFailure" }));
+  it.each([false, true])(
+    "issues one session after a successful limit check (initial conflict %s)",
+    async (retry) => {
+      if (retry) backend.mutation.mockRejectedValueOnce(conflict);
+      const salt = "test-salt";
+      backend.query.mockResolvedValue({
+        profileId: "profile1",
+        username: "teacher",
+        role: "teacher",
+        organizationId: "org1",
+        passwordSalt: salt,
+        passwordHashIterations: PASSWORD_HASH_ITERATIONS,
+        passwordHash: await hashPassword("correct-password", salt, PASSWORD_HASH_ITERATIONS),
+      });
+      const response = await login(request({ username: "teacher", password: "correct-password" }));
+      expect(backend.mutation).toHaveBeenCalledTimes(retry ? 2 : 1);
+      if (retry) expect(backend.mutation.mock.calls[1]).toEqual(backend.mutation.mock.calls[0]);
+      expect(backend.query).toHaveBeenCalledOnce();
+      expect(response.status).toBe(200);
+      expect(response.headers.get("set-cookie")).toContain("HttpOnly");
+      expect(await response.json()).toMatchObject({
+        redirectTo: "/teacher/dashboard",
+      });
+    },
+  );
+  it("respects a denied limit check after a write conflict", async () => {
+    backend.mutation.mockRejectedValueOnce(conflict).mockResolvedValueOnce({ allowed: false });
+    const response = await login(request({ username: "student", password: "validpass" }));
+    expect(response.status).toBe(429);
+    expect(response.headers.get("retry-after")).toBe("60");
+    expect(response.headers.has("set-cookie")).toBe(false);
+    expect(backend.query).not.toHaveBeenCalled();
+    expect(backend.mutation).toHaveBeenCalledTimes(2);
+  });
+  it.each([
+    [conflict, 2],
+    [new Error("Request timed out"), 1],
+    [
+      new Error(
+        JSON.stringify({ code: "ServerError", message: "OptimisticConcurrencyControlFailure" }),
+      ),
+      1,
+    ],
+    [new Error("auth_rate_limits changed while this mutation was being run"), 1],
+    [new Error("auth_rate_limits unavailable"), 1],
+    [new Error("Another table changed while this mutation was being run"), 1],
+  ] as const)("keeps a failed request limit closed for %s", async (error, calls) => {
+    backend.mutation.mockRejectedValue(error);
+    const response = await login(request({ username: "student", password: "validpass" }));
+    expect(response.status).toBe(503);
+    expect(response.headers.has("set-cookie")).toBe(false);
+    expect(backend.query).not.toHaveBeenCalled();
+    expect(backend.mutation).toHaveBeenCalledTimes(calls);
   });
   it("does not expose an internal failure for a wrong password", async () => {
     backend.query.mockResolvedValue({

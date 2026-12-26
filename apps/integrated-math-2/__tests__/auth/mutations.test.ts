@@ -88,6 +88,24 @@ describe("registration storage", () => {
     t.tables.auth_credentials[0].role = "student";
     expect(await activeAccount(t.ctx, t.teacher as Id<"profiles">)).toBeNull();
   });
+  it("keeps the same global sign-in limit across classrooms", async () => {
+    const t = await setup();
+    const now = Date.now();
+    await t.db.insert("auth_rate_limits", {
+      key: "login:global",
+      windowStart: now,
+      count: 199,
+    });
+    const consume = (username: string) =>
+      invoke(consumeAuthAttempt, t.ctx, { username, operation: "login" });
+    expect(await consume("student-a")).toEqual({ allowed: true });
+    expect(await consume("student-b")).toEqual({ allowed: false });
+    expect(t.tables.auth_rate_limits.find((row) => row.key === "login:global")).toMatchObject({
+      count: 200,
+      windowStart: now,
+    });
+    expect(t.tables.auth_rate_limits.some((row) => row.key === "login:user:student-b")).toBe(false);
+  });
   it("persists the request limit across calls", async () => {
     const t = await setup();
     for (let i = 0; i < 10; i++)

@@ -10,15 +10,34 @@ import { fetchInternalQuery, fetchInternalMutation, internal } from "@/lib/conve
 
 import { readCredentials } from "@/lib/auth/input";
 
+// ConvexHttpClient puts the response body in Error.message for HTTP 503.
+function counterConflict(error: unknown) {
+  if (!(error instanceof Error)) return false;
+  try {
+    const result: unknown = JSON.parse(error.message);
+    return (
+      typeof result === "object" &&
+      result !== null &&
+      "code" in result &&
+      result.code === "OptimisticConcurrencyControlFailure"
+    );
+  } catch {
+    return false;
+  }
+}
+
 export async function POST(request: Request) {
   const input = await readCredentials(request);
   if (!input)
     return NextResponse.json({ error: "Enter a username and password." }, { status: 400 });
   const { username, password } = input;
   try {
-    const attempt = await fetchInternalMutation(internal.auth.consumeAuthAttempt, {
-      username,
-      operation: "login",
+    const checkLimit = () =>
+      fetchInternalMutation(internal.auth.consumeAuthAttempt, { username, operation: "login" });
+    const attempt = await checkLimit().catch((error: unknown) => {
+      // Concurrent sign-ins share a counter. Only retry a confirmed transaction abort.
+      if (counterConflict(error)) return checkLimit();
+      throw error;
     });
     if (!attempt.allowed)
       return NextResponse.json(
