@@ -95,3 +95,37 @@ it("checks all fourteen current fraction-only tasks against exact lesson values"
     expect(gradeQuestion(q, `${n}/${"0".repeat(128)}${d}`).score, q.prompt).toBe(0);
   }
 });
+
+it("requires exact ratios for every checkpoint, review and specific error key", () => {
+  for (const [slug, guide] of Object.entries(reviews)) {
+    const question = questions[slug as keyof typeof questions];
+    const keys = [
+      question.answer,
+      guide.step.answer,
+      guide.retry.answer,
+      guide.specific.answer,
+      guide.specific.wrong,
+    ];
+    if ("product" in guide) keys.push(guide.product.answer, guide.product.wrong);
+    for (const answer of keys) {
+      const q = { ...numeric, answer };
+      const d = Array.from({ length: 625 }, (_, i) => i + 1).find(
+        (divisor) => Math.round(answer * divisor) / divisor === answer,
+      );
+      if (!d) throw Error(slug);
+      const n = Math.round(answer * d);
+      expect(gradeQuestion(q, `${-2 * n}/${-2 * d}`).score, slug).toBe(1);
+      expect(gradeQuestion(q, `${n * 1e10 + 1}/${d * 1e10}`).score, slug).toBe(0);
+    }
+  }
+});
+
+it("keeps explicit tolerance and decimal input for repeating values", () => {
+  for (const answer of ["0.50", "+.5", "−1.5 / −3.", ".25/.50"])
+    expect(gradeQuestion(numeric, answer).score).toBe(1);
+  for (const answer of ["0.50000000001", "0.5000000000000000000001", "1.0000000000000000001/2"])
+    expect(gradeQuestion(numeric, answer).score).toBe(0);
+  expect(gradeQuestion({ ...numeric, tolerance: 0.01 }, "501/1000").score).toBe(1);
+  expect(gradeQuestion({ ...numeric, answer: 1 / 6 }, "0.166666667").score).toBe(1);
+  expect(gradeQuestion({ ...numeric, answer: 1 / 6 }, "166666667/1000000000").score).toBe(0);
+});

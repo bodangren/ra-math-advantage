@@ -15,6 +15,7 @@ import {
   questionSchema,
   gradeQuestion,
   matchesSavedGrade,
+  matchesNumericAnswer,
   readFraction,
   requiresFraction,
   type Question,
@@ -277,10 +278,11 @@ type PracticeResult = {
 function reviewForAnswer(guide: Guide, answer: string, savedPrompt?: string) {
   // Keep a general step that the student answered before specific steps were available.
   if (savedPrompt === guide.step.prompt) return guide;
-  const value = numericAnswer(answer);
-  if (value === undefined) return guide;
   const checks = guide.product ? [guide.specific, guide.product] : [guide.specific];
-  const step = checks.find((check) => Math.abs(value - check.wrong) <= 1e-9);
+  // Keep the previous tolerance only for a specific step the student already started.
+  const step = checks.find((check) =>
+    matchesNumericAnswer(answer, check.wrong, savedPrompt === check.prompt ? 1e-9 : undefined),
+  );
   return step ? { ...step, step, retry: guide.retry } : guide;
 }
 function startReview(

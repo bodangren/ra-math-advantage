@@ -39,32 +39,51 @@ export function readFraction(answer: string) {
   return [BigInt(pair[1]), BigInt(pair[2])] as const;
 }
 
-function exactFraction(answer: string, expected: number) {
-  const pair = readFraction(answer);
-  if (!pair) return false;
-  // The numeric keys in these lessons have reduced denominators at most 625.
-  // Recover the small fraction from the key, never from the student's rounded value.
+function decimalPair(text: string) {
+  const [whole, digits = ""] = text.trim().split(".");
+  return [BigInt(whole + digits), BigInt(10) ** BigInt(digits.length)] as const;
+}
+
+export function matchesNumericAnswer(
+  answer: string,
+  expected: number,
+  tolerance?: number,
+  fractionOnly = false,
+) {
+  if (answer.length > 128 || (fractionOnly && !readFraction(answer))) return false;
+  const value = numericAnswer(answer);
+  if (value === undefined) return false;
+  if (!fractionOnly && tolerance !== undefined) return Math.abs(value - expected) <= tolerance;
+  // The reduced denominators of the lesson keys are at most 625.
   for (let d = 1; d <= 625; d++) {
     const n = Math.round(expected * d);
-    if (n / d === expected) return pair[0] * BigInt(d) === pair[1] * BigInt(n);
+    if (n / d !== expected) continue;
+    const [top, bottom] = answer.replaceAll("−", "-").split("/");
+    // A decimal cannot express a repeating value exactly.
+    if (bottom === undefined) {
+      let factor = d;
+      while (factor % 2 === 0) factor /= 2;
+      while (factor % 5 === 0) factor /= 5;
+      if (factor !== 1) return Math.abs(value - expected) <= 1e-9;
+    }
+    const [a, b] = decimalPair(top);
+    const [c, e] = decimalPair(bottom ?? "1");
+    return a * e * BigInt(d) === b * c * BigInt(n);
   }
-  return false;
+  return !fractionOnly && Math.abs(value - expected) <= 1e-9;
 }
 
-function numericMatch(question: Extract<Question, { kind: "numeric" }>, answer: string) {
-  const value = numericAnswer(answer);
-  return value !== undefined && Math.abs(value - question.answer) <= (question.tolerance ?? 1e-9);
-}
-
-// Before the fraction requirement, a decimal or rounded fraction could earn full credit.
-// Keep those scores on replay only. New work always uses gradeQuestion.
+// The earlier grader accepted nearby values and decimals on fraction tasks.
+// Retain those grades only for saved work.
 export function matchesSavedGrade(question: Question, answer: string, score: number) {
   if (
     question.kind === "numeric" &&
-    requiresFraction(question.prompt) &&
-    (score === 1 || !readFraction(answer))
-  )
-    return numericMatch(question, answer) === (score === 1);
+    (score === 1 || (requiresFraction(question.prompt) && !readFraction(answer)))
+  ) {
+    return (
+      matchesNumericAnswer(answer, question.answer, question.tolerance ?? 1e-9) === (score === 1)
+    );
+  }
   return gradeQuestion(question, answer).score === score;
 }
 
@@ -72,9 +91,12 @@ export function gradeQuestion(question: Question, answer: string) {
   const correct =
     question.kind === "choice"
       ? question.choices.some((choice) => choice.id === answer) && answer === question.answer
-      : requiresFraction(question.prompt)
-        ? exactFraction(answer, question.answer)
-        : numericMatch(question, answer);
+      : matchesNumericAnswer(
+          answer,
+          question.answer,
+          question.tolerance,
+          requiresFraction(question.prompt),
+        );
   return {
     score: correct ? 1 : 0,
     maxScore: 1,

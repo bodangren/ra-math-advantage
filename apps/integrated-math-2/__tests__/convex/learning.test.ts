@@ -1557,3 +1557,43 @@ it("keeps Lesson 9.8 elimination help with the missed checkpoint after reload an
     },
   ]);
 });
+
+it("reserves specific guidance for an exact error in both views", async () => {
+  for (const [slug, near, exact] of [
+    ["module-11-lesson-7", "25.0000000005", "50/2"],
+    ["module-12-lesson-5", "180000000001/60000000000", "6/2"],
+    ["module-13-lesson-1", "945945946/1000000000", "35/37"],
+    ["module-7-lesson-6", "1200000001/10000000000", "3/25"],
+  ] as const) {
+    const t = await checkpoint(slug);
+    const base = reviews[slug];
+    const specific = "product" in base ? base.product : base.specific;
+    expect((await t.submit(near)).review?.prompt).toBe(base.step.prompt);
+    expect((await t.rows())[0].checkpoint?.guidance).toBe(base.teacher);
+    expect((await t.submit(exact, "specific")).review?.prompt).toBe(specific.prompt);
+  }
+});
+
+it("keeps an old specific review and old grades without crediting new near misses", async () => {
+  const slug = "module-12-lesson-5";
+  const t = await checkpoint(slug);
+  const { specific, retry } = reviews[slug];
+  await t.submit("3.0000000005");
+  const saved = t.tables.activity_submissions[0];
+  saved.checkpointPractice = [{ prompt: specific.prompt, answer: "64.0000000005", correct: true }];
+  const read = async () => (await t.read()).phases[1].sections[0];
+  expect(await read()).toMatchObject({ review: { stage: "retry", prompt: retry.prompt } });
+  expect((await t.rows())[0].checkpoint?.guidance).toBe(specific.teacher);
+  const old = await t.submit("9", "old");
+  const data = t.tables.activity_submissions[1].submissionData as {
+    answers: { response: string };
+    parts: { rawAnswer: string }[];
+  };
+  const near = "540000000001/60000000000";
+  data.answers.response = near;
+  data.parts[0].rawAnswer = near;
+  expect(await t.submit(near, "old")).toEqual(old);
+  expect(await read()).toMatchObject({ saved: { response: near, correct: true } });
+  expect((await t.submit(near, "new")).score).toBe(0);
+  expect(await read()).toMatchObject({ saved: { response: near, correct: false } });
+});
