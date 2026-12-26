@@ -92311,6 +92311,8 @@
         }
         const seen = new Map();
         const byLesson = new Map();
+        const firstLater = new Map();
+        const byTime = (a, b) => a.time - b.time || a.ordinal - b.ordinal;
         let duplicates = 0,
           ignored = 0;
         const text = studentRows($(prefix + "evidence").value, message);
@@ -92364,6 +92366,10 @@
           }
           seen.set(key, line);
           if (time >= currentEnd) {
+            // Only the first later attempt can show a gap across the cutoff.
+            const next = firstLater.get(lesson);
+            if (!next || byTime({ time, ordinal }, next) < 0)
+              firstLater.set(lesson, { time, ordinal });
             ignored++;
             continue;
           }
@@ -92407,8 +92413,9 @@
           " after the current cutoff.";
         const work = [];
         for (const [lesson, attempts] of byLesson) {
-          attempts.sort((a, b) => a.time - b.time || a.ordinal - b.ordinal);
+          attempts.sort(byTime);
           const last = attempts.at(-1);
+          const uncertain = Number(firstLater.get(lesson)?.ordinal) > Number(last.ordinal) + 1;
           const direct = lesson["Direct high school codes"].split(" | ").filter(Boolean);
           const component = lesson["Component high school codes"].split(" | ").filter(Boolean);
           const links = [
@@ -92425,7 +92432,7 @@
               );
             }),
           );
-          const current = last.time >= earlierEnd || last.currentPractice;
+          const current = !uncertain && (last.time >= earlierEnd || last.currentPractice);
           const missed = current && (practice ? last.score !== "correct" : last.score === "0");
           const targets = missed
             ? skills.filter((id) => checkLinks.some(([, to]) => to === id))
@@ -92452,6 +92459,9 @@
               )
               .join("") +
             "</ul>" +
+            (uncertain
+              ? '<p class="note">Missing attempt. Check the dates and copy all attempts for this lesson before you select practice or compare courses.</p>'
+              : "") +
             (links.length
               ? '<p class="small">Common Core links for skills in this lesson. Check the actual response before you decide on mastery.</p>' +
                 links
@@ -92493,6 +92503,10 @@
                 "</ul>"
               : "");
           list.append(article);
+          if (uncertain) {
+            byLesson.delete(lesson);
+            continue;
+          }
           for (const attempt of practice ? attempts : [last]) {
             if (!attempt.kind || attempt.kind === "correct") continue;
             const name = checkName(attempt.kind);
