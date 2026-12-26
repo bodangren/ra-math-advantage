@@ -276,6 +276,7 @@ export function GradebookGrid({ rows, lessons, unitNumber }: GradebookGridProps)
                         aria-label={`${row.displayName} ${lesson.lessonTitle} — ${colorLabel}`}
                       >
                         <button
+                          id={`review-${row.studentId}-${lesson.orderIndex}`}
                           type="button"
                           onClick={() =>
                             setSelectedCell({
@@ -288,7 +289,7 @@ export function GradebookGrid({ rows, lessons, unitNumber }: GradebookGridProps)
                             })
                           }
                           tabIndex={0}
-                          className="w-full rounded px-1 py-1 hover:ring-2 hover:ring-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          className="w-full scroll-m-24 rounded px-1 py-1 target:ring-2 target:ring-ring hover:ring-2 hover:ring-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         >
                           <div className="flex flex-col items-center gap-1">
                             <span className="text-sm font-semibold">

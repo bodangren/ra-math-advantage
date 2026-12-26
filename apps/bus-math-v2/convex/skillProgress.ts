@@ -229,12 +229,49 @@ async function classwork(
     return;
   return {
     row,
+    pendingAttemptId: workbook.decision ? undefined : attempt._id,
     result: assessClasswork(skill, {
       ...grade,
       rubric: workbook.rubric,
       finalCriteria: workbook.decision ? workbook.finalCriteria : undefined,
     }),
   };
+}
+
+/** Only the current classwork decision can require revision. Later practice changes retention. */
+export function summarizeClassSkills(
+  ctx: QueryCtx,
+  unit: number,
+  students: { _id: ProfileId; enrolledAt: number }[],
+) {
+  const skills = businessSkills.filter((skill) => Number(skill.metadata.module) === unit);
+  return Promise.all(
+    skills.map(async (skill) => {
+      const lesson = await publishedSkill(ctx, skill);
+      const sources = await Promise.all(
+        students.map(
+          (student) => lesson && classwork(ctx, student._id, skill, student.enrolledAt, lesson),
+        ),
+      );
+      const revise: ProfileId[] = [];
+      const pending: { studentId: ProfileId; pendingAttemptId?: string }[] = [];
+      sources.forEach((source, index) => {
+        const studentId = students[index]._id;
+        if (source?.result.status === "revise") revise.push(studentId);
+        if (source?.result.status === "pending") {
+          pending.push({ studentId, pendingAttemptId: source.pendingAttemptId });
+        }
+      });
+      return {
+        nodeId: skill.id,
+        title: skill.title,
+        lesson: Number(skill.metadata.lesson),
+        teachingVersion: lesson?.version,
+        revise,
+        pending,
+      };
+    }),
+  );
 }
 
 async function savedCheck(
@@ -299,6 +336,8 @@ async function loadUnit(
       const progress = skillProgress(skill, result, history, now);
       if (taughtAt !== undefined) progress.taughtAt = taughtAt;
       if (teacherId && lesson) progress.teachingVersion = lesson.version;
+      if (teacherId && progress.status === "pending" && source?.pendingAttemptId)
+        progress.pendingAttemptId = source.pendingAttemptId;
       return { progress, ordinal, source, latest: current[0] };
     }),
   );
@@ -332,6 +371,7 @@ const progressValidator = v.object({
   ),
   gaps: v.array(v.string()),
   teachingVersion: v.optional(v.string()),
+  pendingAttemptId: v.optional(v.string()),
   taughtAt: v.optional(v.number()),
   criteria: v.array(
     v.object({

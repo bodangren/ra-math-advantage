@@ -34,6 +34,8 @@ const skill = {
   question: { ordinal: 3, prompt: "Which amount changes?", choices: ["Cash", "Equipment"] },
 };
 const response = (body: unknown, ok = true) => ({ ok, json: async () => body });
+const individualTeacher = (studentId = "a") =>
+  TeacherSkills({ searchParams: Promise.resolve({ studentId }) });
 const progress = { enabled: true, skills: [skill] };
 
 describe("Business Math skill progress", () => {
@@ -49,6 +51,107 @@ describe("Business Math skill progress", () => {
     });
   });
   afterEach(() => vi.unstubAllGlobals());
+
+  it("opens the class first and links revision, pending work, standards and instruction separately", async () => {
+    const user = userEvent.setup();
+    const summary = {
+      enabled: true,
+      studentIds: ["a", "b"],
+      skills: [
+        {
+          nodeId: "one",
+          title: "Business events",
+          lesson: 1,
+          revise: ["a"],
+          pending: [{ studentId: "b" }],
+          teachingVersion: "v1",
+        },
+        {
+          nodeId: "two",
+          title: "Record both effects",
+          lesson: 3,
+          revise: [],
+          pending: [{ studentId: "a", pendingAttemptId: "att1" }],
+        },
+      ],
+    };
+    mocks.fetch
+      .mockResolvedValueOnce(response(summary))
+      .mockResolvedValueOnce(response({ recorded: 1 }))
+      .mockResolvedValueOnce(response(summary))
+      .mockResolvedValueOnce(
+        response({
+          enabled: false,
+          skills: [{ ...skill, status: "pending", pendingAttemptId: "att1" }],
+        }),
+      );
+    render(await TeacherSkills());
+    expect(await screen.findByText("Business events")).toBeVisible();
+    expect(mocks.fetch).toHaveBeenCalledWith("/api/teacher/skills?unit=1", { cache: "no-store" });
+    expect(screen.getByRole("combobox", { name: "Student" })).toHaveDisplayValue("All students");
+    expect(screen.getByText("1 student needs revision")).toBeVisible();
+    expect(screen.getByText("0 students marked for revision")).toBeVisible();
+    expect(screen.getByRole("link", { name: "Ada" })).toHaveAttribute(
+      "href",
+      "/teacher/skills?studentId=a&unit=1#one",
+    );
+    expect(screen.getByRole("link", { name: "Review lee" })).toHaveAttribute(
+      "href",
+      "/teacher/units/1#review-b-1",
+    );
+    expect(screen.getByRole("link", { name: "Review Ada" })).toHaveAttribute(
+      "href",
+      "/teacher/workbooks?attempt=att1#review",
+    );
+    expect(screen.getByRole("link", { name: "Competency report" })).toHaveAttribute(
+      "href",
+      "/teacher/competency",
+    );
+    expect(screen.getByText(/capstone has no separate skills/i)).toBeVisible();
+    await user.click(screen.getByRole("button", { name: /Record instruction/ }));
+    await user.click(screen.getByRole("checkbox", { name: "Ada" }));
+    await user.click(screen.getByRole("button", { name: "Confirm instruction" }));
+    expect(await screen.findByText("Recorded instruction for 1 student.")).toBeVisible();
+    expect(mocks.fetch).toHaveBeenLastCalledWith("/api/teacher/skills?unit=1", {
+      cache: "no-store",
+    });
+    await user.selectOptions(screen.getByRole("combobox", { name: "Student" }), "a");
+    expect(await screen.findByRole("link", { name: "Review submission" })).toHaveAttribute(
+      "href",
+      "/teacher/workbooks?attempt=att1#review",
+    );
+    expect(screen.getByRole("link", { name: "Competency report" })).toHaveAttribute(
+      "href",
+      "/teacher/students/a/competency",
+    );
+    expect(screen.queryByText("Business events")).toBeNull();
+  });
+
+  it("withholds a changed roster and clears previous results on a unit change", async () => {
+    mocks.fetch
+      .mockResolvedValueOnce(
+        response({
+          enabled: false,
+          studentIds: ["a", "b"],
+          skills: [{ ...skill, revise: ["a"], pending: [] }],
+        }),
+      )
+      .mockResolvedValueOnce(
+        response({
+          enabled: false,
+          studentIds: ["b", "c"],
+          skills: [{ ...skill, revise: ["c"], pending: [] }],
+        }),
+      );
+    render(await TeacherSkills());
+    expect(await screen.findByText("1 student needs revision")).toBeVisible();
+    fireEvent.change(screen.getByRole("combobox", { name: "Unit" }), { target: { value: "8" } });
+    expect(await screen.findByRole("alert")).toHaveTextContent(/class changed/i);
+    expect(mocks.fetch).toHaveBeenLastCalledWith("/api/teacher/skills?unit=8", {
+      cache: "no-store",
+    });
+    expect(screen.queryByText("Ada", { selector: "a" })).toBeNull();
+  });
 
   it("opens the assigned student and unit from the gradebook", async () => {
     mocks.fetch.mockResolvedValue(response(progress));
@@ -153,7 +256,7 @@ describe("Business Math skill progress", () => {
       .mockResolvedValueOnce(
         response({ enabled: true, skills: [{ ...skill, teachingVersion: "v3" }] }),
       );
-    render(await TeacherSkills());
+    render(await individualTeacher());
     const open = await screen.findByRole("button", { name: "Record instruction for lesson 1.3" });
     expect(screen.queryByRole("radio")).toBeNull();
     await user.click(open);
@@ -196,7 +299,7 @@ describe("Business Math skill progress", () => {
       .mockResolvedValueOnce(response({ error: "Could not save." }, false))
       .mockResolvedValueOnce(response({ recorded: 2 }))
       .mockResolvedValueOnce(response(report));
-    render(await TeacherSkills());
+    render(await individualTeacher());
     fireEvent.click(await screen.findByRole("button", { name: /Record instruction/ }));
     fireEvent.click(screen.getByRole("checkbox", { name: "lee" }));
     fireEvent.click(screen.getByRole("button", { name: "Clear selection" }));
@@ -226,7 +329,7 @@ describe("Business Math skill progress", () => {
         }),
       )
       .mockResolvedValueOnce(response(progress));
-    render(await TeacherSkills());
+    render(await individualTeacher());
     expect(await screen.findByText(/Skill practice is off/)).toBeVisible();
     expect(screen.queryByText(/instruction/i)).toBeNull();
     fireEvent.change(screen.getByRole("combobox", { name: "Student" }), { target: { value: "b" } });
@@ -238,7 +341,7 @@ describe("Business Math skill progress", () => {
     const report = { enabled: true, skills: [{ ...skill, teachingVersion: "v3" }] };
     mocks.roster.mockResolvedValueOnce({
       students: Array.from({ length: 101 }, (_, index) => ({
-        id: String(index),
+        id: index === 0 ? "a" : String(index),
         username: "Student " + index,
       })),
     });
@@ -246,7 +349,7 @@ describe("Business Math skill progress", () => {
       .mockResolvedValueOnce(response(report))
       .mockResolvedValueOnce(response({ recorded: 0 }))
       .mockResolvedValueOnce(response(report));
-    render(await TeacherSkills());
+    render(await individualTeacher());
     fireEvent.click(await screen.findByRole("button", { name: /Record instruction/ }));
     fireEvent.click(screen.getByRole("button", { name: "Select all students" }));
     const confirm = screen.getByRole("button", { name: "Confirm instruction" });
@@ -296,7 +399,7 @@ describe("Business Math skill progress", () => {
       remediation: "Post the credit to rent payable.",
     };
     mocks.fetch.mockResolvedValue(response({ enabled: true, skills: [report] }));
-    for (const page of [StudentSkills, TeacherSkills]) {
+    for (const page of [StudentSkills, individualTeacher]) {
       const view = render(await page());
       const unit = screen.getByRole("combobox", { name: "Unit" });
       unit.focus();
@@ -318,7 +421,7 @@ describe("Business Math skill progress", () => {
       )
       .mockResolvedValueOnce(response(progress))
       .mockResolvedValueOnce(response({ error: "Access denied." }, false));
-    render(await TeacherSkills());
+    render(await individualTeacher());
     expect(mocks.teacher).toHaveBeenCalledWith("/teacher/skills");
     expect(mocks.roster).toHaveBeenCalledWith("roster", { userId: "teacher" });
     expect(mocks.fetch).toHaveBeenCalledWith("/api/skills?unit=1&studentId=a", expect.anything());

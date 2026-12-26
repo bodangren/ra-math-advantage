@@ -1,10 +1,15 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { POST } from "@/app/api/teacher/skills/route";
-const { auth, mutate } = vi.hoisted(() => ({ auth: vi.fn(), mutate: vi.fn() }));
+import { GET, POST } from "@/app/api/teacher/skills/route";
+const { auth, mutate, query } = vi.hoisted(() => ({
+  auth: vi.fn(),
+  mutate: vi.fn(),
+  query: vi.fn(),
+}));
 vi.mock("@/lib/auth/server", () => ({ requireActiveTeacherRequestClaims: auth }));
 vi.mock("@/lib/convex/server", () => ({
   fetchInternalMutation: mutate,
-  internal: { teacher: { recordSkillInstruction: "teach" } },
+  fetchInternalQuery: query,
+  internal: { teacher: { recordSkillInstruction: "teach", getTeacherSkillSummary: "summary" } },
 }));
 const body = { nodeId: "math.bm2.skill.2.1", studentIds: ["one", "two"], version: "published" };
 const post = (extra = {}) =>
@@ -20,6 +25,77 @@ beforeEach(() => {
   auth.mockResolvedValue({ sub: "assigned" });
 });
 afterEach(() => vi.unstubAllEnvs());
+const read = (unit = "2") => GET(new Request("http://localhost/api/teacher/skills?unit=" + unit));
+const roster = ["a", "b", "c", "d", "e", "f"].map((id) => ({ id, enrolledAt: 1 }));
+const skills = [
+  {
+    nodeId: body.nodeId,
+    title: "Post entries",
+    lesson: 1,
+    teachingVersion: "v",
+    revise: ["a"],
+    pending: [],
+  },
+];
+const first = { roster, groups: [["f"]], skills };
+const next = {
+  roster,
+  groups: [],
+  skills: [
+    { ...skills[0], revise: [], pending: [{ studentId: "f", pendingAttemptId: "attempt" }] },
+  ],
+};
+it("combines all groups without exposing enrollment dates, questions or disabled instruction", async () => {
+  query.mockResolvedValueOnce(structuredClone(first)).mockResolvedValueOnce(next);
+  vi.stubEnv("BM2_SKILL_REVIEWS", "off");
+  const result = await read();
+  expect(result.headers.get("Cache-Control")).toBe("private, no-store");
+  expect(await result.json()).toEqual({
+    enabled: false,
+    studentIds: roster.map((r) => r.id),
+    skills: [
+      {
+        nodeId: body.nodeId,
+        title: "Post entries",
+        lesson: 1,
+        revise: ["a"],
+        pending: next.skills[0].pending,
+      },
+    ],
+  });
+  expect(query).toHaveBeenNthCalledWith(1, "summary", { teacherId: "assigned", unit: 2 });
+  expect(query).toHaveBeenNthCalledWith(2, "summary", {
+    teacherId: "assigned",
+    unit: 2,
+    studentIds: ["f"],
+  });
+});
+it("shows current instruction and rejects invalid units and unauthorized reads", async () => {
+  auth.mockResolvedValueOnce(new Response(null, { status: 403 }));
+  expect((await read()).status).toBe(403);
+  for (const unit of ["", "1.5", "9", "2&studentId=someone"])
+    expect((await read(unit)).status).toBe(400);
+  expect(query).not.toHaveBeenCalled();
+  query.mockResolvedValueOnce(null).mockResolvedValueOnce({ ...first, groups: [] });
+  expect((await read()).status).toBe(403);
+  expect((await (await read()).json()).skills[0].teachingVersion).toBe("v");
+});
+it("withholds partial results after a transfer, curriculum change, or query failure", async () => {
+  for (const change of [
+    null,
+    { ...next, roster: roster.slice(1) },
+    { ...next, roster: roster.map((r) => ({ ...r, enrolledAt: 9 })) },
+    { ...next, skills: [{ ...skills[0], teachingVersion: "old" }] },
+    { ...next, skills: [] },
+  ]) {
+    query.mockResolvedValueOnce(structuredClone(first)).mockResolvedValueOnce(change);
+    const result = await read();
+    expect(result.status).toBe(409);
+    expect(await result.json()).not.toHaveProperty("skills");
+  }
+  query.mockResolvedValueOnce(first).mockRejectedValueOnce(new Error("failure"));
+  expect((await read()).status).toBe(503);
+});
 it("accepts only an authenticated teacher and the selected students, skill and version", async () => {
   auth.mockResolvedValueOnce(new Response(null, { status: 403 }));
   expect((await post()).status).toBe(403);

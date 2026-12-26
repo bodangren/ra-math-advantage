@@ -140,6 +140,148 @@ function fixture() {
   };
   return { ctx, tables };
 }
+describe("assigned class skill reports", () => {
+  const summary = (ctx: unknown, extra = {}) =>
+    (teacherApi as unknown as typeof subject).getTeacherSkillSummary._handler(ctx, {
+      teacherId: "teacher",
+      unit: 2,
+      ...extra,
+    });
+  it("matches revision status after a correction, a total-only grade, a draft, and a transfer", async () => {
+    const { ctx, tables } = fixture();
+    const first = async () => (await summary(ctx)).skills[0];
+    const workbook = tables.spreadsheet_submission_attempts[0].workbook;
+    expect(await first()).toMatchObject({
+      nodeId,
+      lesson: 1,
+      teachingVersion: "version",
+      revise: [],
+      pending: [],
+    });
+    workbook.finalCriteria[0].missingEvidence = true;
+    expect((await first()).revise).toEqual([studentId]);
+    expect((await get(ctx, { ...request, teacherId: "teacher" })).skills[0].status).toBe("revise");
+    workbook.finalCriteria = undefined;
+    expect((await first()).revise).toEqual([]);
+    const row = tables.activity_submissions[0];
+    row.submissionData.status = "draft";
+    expect(await first()).toMatchObject({ revise: [], pending: [] });
+    row.submissionData.status = "returned";
+    expect((await first()).revise).toEqual([studentId]);
+    tables.class_enrollments[0].enrolledAt = now - 1000;
+    expect(await first()).toMatchObject({ revise: [], pending: [] });
+    tables.class_enrollments[0].status = "withdrawn";
+    expect((await summary(ctx)).roster).toEqual([]);
+    expect(await summary(ctx, { teacherId: studentId })).toBeNull();
+  });
+  it("uses the current workbook attempt only in teacher reports and links event analysis separately", async () => {
+    const { ctx, tables } = fixture();
+    const row = tables.activity_submissions[0];
+    row.submissionData.status = "submitted";
+    const workbook = tables.spreadsheet_submission_attempts[0].workbook;
+    workbook.decision = undefined;
+    const pending = { studentId, pendingAttemptId: "attempt" };
+    expect((await summary(ctx)).skills[0]).toMatchObject({ revise: [], pending: [pending] });
+    expect((await get(ctx, { ...request, teacherId: "teacher" })).skills[0].pendingAttemptId).toBe(
+      "attempt",
+    );
+    expect((await get(ctx, request)).skills[0].pendingAttemptId).toBeUndefined();
+    workbook.submissionId = "earlier";
+    expect((await summary(ctx)).skills[0].pending).toEqual([]);
+    tables.lessons[0].slug = "unit-1-lesson-1";
+    tables.lessons[0].unitNumber = 1;
+    tables.activities[1].componentKey = "accounting-equation-event";
+    row.submissionData.mode = "independent_practice";
+    expect((await summary(ctx, { unit: 1 })).skills[0].pending).toEqual([{ studentId }]);
+  });
+  it("replaces the earlier revision with a pending retake and honors its corrected criterion", async () => {
+    const { ctx, tables } = fixture();
+    const original = tables.spreadsheet_submission_attempts[0];
+    original.workbook.finalCriteria[0].points = 0;
+    const retake = {
+      ...tables.activity_submissions[0],
+      _id: "next",
+      submittedAt: now - 1000,
+      attemptOrdinal: 2,
+      submissionData: { status: "submitted", mode: "assessment", parts: [] },
+    };
+    tables.activity_submissions.push(retake);
+    const workbook = {
+      ...original.workbook,
+      submissionId: retake._id,
+      decision: undefined,
+      finalCriteria: [{ id: "entry", points: 5, missingEvidence: false }],
+    };
+    tables.spreadsheet_submission_attempts.push({
+      ...original,
+      _id: "second",
+      attemptNumber: 2,
+      submittedAt: retake.submittedAt,
+      workbook,
+    });
+    const read = async () => (await summary(ctx)).skills[0];
+    expect(await read()).toMatchObject({
+      revise: [],
+      pending: [{ studentId, pendingAttemptId: "second" }],
+    });
+    retake.submissionData.status = "graded";
+    workbook.decision = "approve";
+    expect(await read()).toMatchObject({ revise: [], pending: [] });
+    workbook.finalCriteria[0].points = 3;
+    expect(await read()).toMatchObject({ revise: [studentId], pending: [] });
+  });
+  it("reports all 56 skills and excludes the capstone task", async () => {
+    const { ctx } = fixture();
+    const ids = new Set<string>();
+    for (let unit = 1; unit <= 8; unit++) {
+      const { skills } = await summary(ctx, { unit });
+      expect(skills).toHaveLength(7);
+      for (const skill of skills) ids.add(skill.nodeId);
+    }
+    expect(ids.size).toBe(56);
+    expect(await summary(ctx, { unit: 9 })).toBeNull();
+  });
+  it("counts each current student once across five groups and shares lesson lookups", async () => {
+    const { ctx, tables } = fixture();
+    tables.profiles[0].username = "student";
+    tables.activity_submissions[0].submissionData.status = "returned";
+    tables.class_enrollments.push({ ...tables.class_enrollments[0], enrolledAt: now - 1200 });
+    for (let i = 1; i < 25; i++) {
+      const id = "student" + i;
+      tables.profiles.push({ ...tables.profiles[0], _id: id, username: id });
+      tables.auth_credentials.push({ ...tables.auth_credentials[0], profileId: id });
+      tables.class_enrollments.push({ ...tables.class_enrollments[0], studentId: id });
+      tables.student_progress.push({ ...tables.student_progress[0], userId: id });
+      tables.activity_submissions.push({
+        ...tables.activity_submissions[0],
+        userId: id,
+        _id: "submission" + i,
+      });
+      const attempt = tables.spreadsheet_submission_attempts[0];
+      tables.spreadsheet_submission_attempts.push({
+        ...attempt,
+        studentId: id,
+        _id: "attempt" + i,
+        workbook: { ...attempt.workbook, submissionId: "submission" + i },
+      });
+    }
+    const reads = vi.spyOn(ctx.db, "query");
+    const { groups, roster, skills } = await summary(ctx);
+    expect(groups).toHaveLength(4);
+    expect(roster).toHaveLength(25);
+    expect(skills).toHaveLength(7);
+    expect(reads.mock.calls.filter(([name]) => name === "lessons")).toHaveLength(7);
+    expect(reads.mock.calls.some(([name]) => name === "learning_evidence")).toBe(false);
+    const revisions = [...skills[0].revise];
+    for (const studentIds of groups)
+      revisions.push(...(await summary(ctx, { studentIds })).skills[0].revise);
+    expect(revisions).toEqual(roster.map(({ id }: { id: string }) => id));
+    tables.auth_credentials[0].isActive = false;
+    expect(
+      (await summary(ctx, { studentIds: [studentId, "unassigned"] })).skills[0].revise,
+    ).toEqual([]);
+  });
+});
 describe("skill reports and individual retrieval", () => {
   it("does not infer teacher instruction from a grade, completed phases or student checks", async () => {
     const { ctx, tables } = fixture();

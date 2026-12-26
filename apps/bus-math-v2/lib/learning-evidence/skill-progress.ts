@@ -14,6 +14,7 @@ export interface SkillProgress {
   lesson: number;
   taughtAt?: number;
   teachingVersion?: string;
+  pendingAttemptId?: string;
   status:
     | "awaiting_instruction"
     | "unseen"

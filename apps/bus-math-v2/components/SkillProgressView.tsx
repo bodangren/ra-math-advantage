@@ -24,6 +24,16 @@ const selectClass =
   "mt-1 block min-h-11 w-full rounded-md border border-input bg-background px-3 text-base font-normal focus-visible:outline-primary";
 
 type Student = { id: string; name: string };
+type ClassSkill = Pick<SkillProgress, "nodeId" | "lesson" | "title" | "teachingVersion"> & {
+  revise: string[];
+  pending: { studentId: string; pendingAttemptId?: string }[];
+};
+
+function reviewPath(unit: string, lesson: number, studentId: string, attemptId?: string) {
+  return attemptId
+    ? "/teacher/workbooks?attempt=" + encodeURIComponent(attemptId) + "#review"
+    : "/teacher/units/" + unit + "#review-" + encodeURIComponent(studentId) + "-" + lesson;
+}
 
 export function SkillProgressView({
   students,
@@ -34,12 +44,14 @@ export function SkillProgressView({
   initialStudentId?: string;
   initialUnit?: string;
 }) {
-  const [studentId, setStudentId] = useState(initialStudentId ?? students?.[0]?.id);
+  const [studentId, setStudentId] = useState(initialStudentId ?? "");
   const [unit, setUnit] = useState(initialUnit);
   const url =
-    "/api/skills?unit=" +
-    unit +
-    (students ? "&studentId=" + encodeURIComponent(studentId ?? "") : "");
+    students && !studentId
+      ? "/api/teacher/skills?unit=" + unit
+      : "/api/skills?unit=" +
+        unit +
+        (students ? "&studentId=" + encodeURIComponent(studentId) : "");
 
   return (
     <main className="mx-auto max-w-5xl space-y-6 px-4 py-8 md:px-10">
@@ -64,6 +76,7 @@ export function SkillProgressView({
                 value={studentId}
                 onChange={(event) => setStudentId(event.target.value)}
               >
+                <option value="">All students</option>
                 {students.map((student) => (
                   <option key={student.id} value={student.id}>
                     {student.name}
@@ -88,18 +101,49 @@ export function SkillProgressView({
           </label>
         </div>
       </header>
-      {students && !studentId ? (
+      {students && (
+        <div className="space-y-2 text-sm">
+          <p>The capstone has no separate skills. Check its grade and defense in the gradebook.</p>
+          <p>
+            <Link
+              className="font-semibold underline underline-offset-4"
+              href={
+                studentId
+                  ? "/teacher/students/" + encodeURIComponent(studentId) + "/competency"
+                  : "/teacher/competency"
+              }
+            >
+              Competency report
+            </Link>{" "}
+            · Compare results by course standard.
+          </p>
+        </div>
+      )}
+      {students?.length === 0 ? (
         <p>No active students are assigned to you.</p>
       ) : (
-        <UnitSkills key={url} url={url} unit={unit} students={students} />
+        <UnitSkills key={url} url={url} unit={unit} students={students} studentId={studentId} />
       )}
     </main>
   );
 }
 
-function UnitSkills({ url, unit, students }: { url: string; unit: string; students?: Student[] }) {
+function UnitSkills({
+  url,
+  unit,
+  students,
+  studentId,
+}: {
+  url: string;
+  unit: string;
+  students?: Student[];
+  studentId: string;
+}) {
   const teacher = students !== undefined;
-  const [progress, setProgress] = useState<{ enabled: boolean; skills: SkillProgress[] }>();
+  const [progress, setProgress] = useState<{
+    enabled: boolean;
+    skills: (SkillProgress | ClassSkill)[];
+  }>();
   const [error, setError] = useState("");
   const [revision, setRevision] = useState(0);
   const [result, setResult] = useState<{ nodeId: string; correct: boolean; explanation: string }>();
@@ -117,6 +161,11 @@ function UnitSkills({ url, unit, students }: { url: string; unit: string; studen
         const data = await response.json();
         if (!response.ok || !Array.isArray(data?.skills))
           throw new Error(data?.error || "Could not load skill progress.");
+        if (students && !studentId) {
+          const ids = new Set<string>(data.studentIds);
+          if (ids.size !== students.length || students.some((s) => !ids.has(s.id)))
+            throw new Error("The class changed. Reload this page to see the current students.");
+        }
         if (active) setProgress(data);
       } catch (reason) {
         if (active)
@@ -127,7 +176,13 @@ function UnitSkills({ url, unit, students }: { url: string; unit: string; studen
     return () => {
       active = false;
     };
-  }, [url, revision]);
+  }, [url, revision, students, studentId]);
+
+  useEffect(() => {
+    if (!studentId || !progress || revision || !window.location.hash) return;
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target && document.activeElement === document.body) target.focus();
+  }, [studentId, progress, revision]);
 
   function refresh() {
     if (error) setProgress(undefined);
@@ -135,6 +190,7 @@ function UnitSkills({ url, unit, students }: { url: string; unit: string; studen
     setRevision((value) => value + 1);
   }
 
+  const names = new Map(students?.map((s) => [s.id, s.name]));
   if (error)
     return (
       <div className="space-y-3">
@@ -154,10 +210,82 @@ function UnitSkills({ url, unit, students }: { url: string; unit: string; studen
       <ol className="divide-y divide-border rounded-lg border bg-card">
         {progress.skills.map((skill) => {
           const lesson = unit + "." + skill.lesson;
+          if ("revise" in skill) {
+            const count = skill.revise.length;
+            return (
+              <li key={skill.nodeId} className="space-y-3 p-4 sm:p-6">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h2 className="font-serif text-xl font-semibold">
+                    <span className="mr-3 font-mono text-base text-primary">{lesson}</span>
+                    <span>{skill.title}</span>
+                  </h2>
+                  <Badge variant={count ? "destructive" : "secondary"}>
+                    {count === 0
+                      ? "0 students marked for revision"
+                      : count === 1
+                        ? "1 student needs revision"
+                        : count + " students need revision"}
+                  </Badge>
+                </div>
+                {count > 0 && (
+                  <ul
+                    aria-label={"Revision for lesson " + lesson}
+                    className="flex flex-wrap gap-x-5"
+                  >
+                    {skill.revise.map((id) => (
+                      <li key={id}>
+                        <Link
+                          className="inline-flex min-h-11 items-center font-medium underline underline-offset-4 [overflow-wrap:anywhere]"
+                          href={
+                            "/teacher/skills?studentId=" +
+                            encodeURIComponent(id) +
+                            "&unit=" +
+                            unit +
+                            "#" +
+                            skill.nodeId
+                          }
+                        >
+                          {names.get(id)}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {skill.pending.length > 0 && (
+                  <div className="rounded-md bg-muted px-3 pt-3">
+                    <p className="font-semibold">Teacher review pending ({skill.pending.length})</p>
+                    <ul className="flex flex-wrap gap-x-5">
+                      {skill.pending.map(({ studentId: id, pendingAttemptId }) => (
+                        <li key={id}>
+                          <Link
+                            className="inline-block min-h-11 py-2.5 underline underline-offset-4 [overflow-wrap:anywhere]"
+                            href={reviewPath(unit, skill.lesson, id, pendingAttemptId)}
+                          >
+                            Review {names.get(id)}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {students && progress.enabled && skill.teachingVersion && (
+                  <RecordInstruction
+                    lesson={lesson}
+                    nodeId={skill.nodeId}
+                    version={skill.teachingVersion}
+                    students={students}
+                    onRecorded={refresh}
+                  />
+                )}
+              </li>
+            );
+          }
           return (
             <li
               key={skill.nodeId}
-              className="grid gap-3 p-4 sm:grid-cols-[4rem_minmax(0,1fr)] sm:p-6"
+              id={skill.nodeId}
+              tabIndex={-1}
+              className="grid scroll-m-16 gap-3 p-4 sm:grid-cols-[4rem_minmax(0,1fr)] sm:p-6"
             >
               <span className="font-mono font-semibold text-primary">{lesson}</span>
               <div className="min-w-0 space-y-3">
@@ -167,6 +295,14 @@ function UnitSkills({ url, unit, students }: { url: string; unit: string; studen
                     {labels[skill.status]}
                   </Badge>
                 </div>
+                {teacher && skill.status === "pending" && (
+                  <Link
+                    className="inline-block min-h-11 py-2.5 underline underline-offset-4"
+                    href={reviewPath(unit, skill.lesson, studentId, skill.pendingAttemptId)}
+                  >
+                    Review submission
+                  </Link>
+                )}
                 {skill.taughtAt !== undefined ? (
                   <p className="text-sm">
                     Instruction recorded on{" "}

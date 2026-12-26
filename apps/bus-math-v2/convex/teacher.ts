@@ -8,6 +8,7 @@ import {
   type AssignedStudent,
 } from "./roster";
 import { isCapstoneWorkbook, teacherWorkbookReview } from "./workbookReview";
+import { summarizeClassSkills } from "./skillProgress";
 import type { Doc, Id } from "./_generated/dataModel";
 import { v } from "convex/values";
 import { buildDeterministicSummary } from "../lib/practice/error-analysis";
@@ -200,6 +201,25 @@ function rosterGroup(
       groups.push(roster.slice(i, i + size).map((s) => s._id));
   return { students, groups };
 }
+
+export const getTeacherSkillSummary = internalQuery({
+  args: {
+    teacherId: v.id("profiles"),
+    unit: v.number(),
+    studentIds: v.optional(v.array(v.id("profiles"))),
+  },
+  handler: async (ctx, { teacherId, unit, studentIds }) => {
+    const teacher = await getAuthorizedTeacher(ctx, teacherId);
+    if (!teacher || !Number.isInteger(unit) || unit < 1 || unit > 8) return null;
+    const roster = await listAssignedStudents(ctx, teacher);
+    const { students, groups } = rosterGroup(roster, studentIds);
+    return {
+      roster: roster.map(({ _id, enrolledAt }) => ({ id: _id, enrolledAt })),
+      groups,
+      skills: await summarizeClassSkills(ctx, unit, students),
+    };
+  },
+});
 
 export const getTeacherDashboardData = internalQuery({
   args: {

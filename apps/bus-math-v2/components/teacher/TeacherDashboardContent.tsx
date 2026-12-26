@@ -180,10 +180,7 @@ export function TeacherDashboardContent({
                   Gradebook
                 </Link>
                 <Link className="py-3" href="/teacher/skills">
-                  Skill progress
-                </Link>
-                <Link className="py-3" href="/teacher/competency">
-                  Competency
+                  Skills
                 </Link>
                 <Link className="py-3" href="/teacher/srs">
                   Review practice

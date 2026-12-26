@@ -702,6 +702,27 @@ test("student submits a workbook and the assigned teacher sets the final grade",
     await overviewRow.getByRole("link", { name: /Skill progress for .*Unit 2$/ }).click();
     await expect(page.getByRole("combobox", { name: "Unit" })).toHaveValue("2");
     await expect(page.getByRole("combobox", { name: "Student" })).toHaveValue(student.studentId);
+    if (checkRoster) {
+      const review = "/teacher/workbooks?attempt=" + receipt.attemptId + "#review";
+      await expect(page.getByRole("link", { name: "Review submission" }).first()).toHaveAttribute(
+        "href",
+        review,
+      );
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto("/teacher/skills?unit=2");
+      await expect(page.getByRole("combobox", { name: "Student" })).toHaveValue("");
+      await expect(
+        page.getByRole("region", { name: "Unit 2 skills" }).getByRole("heading", { level: 2 }),
+      ).toHaveCount(7, { timeout: 20000 });
+      const pending = page.getByRole("link", { name: "Review " + displayName, exact: true });
+      await expect(pending).toHaveAttribute("href", review);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+        390,
+      );
+      await pending.press("Enter");
+      await expect(page.locator("#review")).toContainText(displayName);
+      await page.setViewportSize({ width: 1280, height: 800 });
+    }
     await page.goto("/teacher/units/2");
     await page.waitForLoadState("networkidle");
     const row = page.getByRole("row").filter({ hasText: displayName });
@@ -769,6 +790,21 @@ test("student submits a workbook and the assigned teacher sets the final grade",
       await page.getByRole("button", { name: "Cancel correction" }).press("Enter");
       await expect(correctGrade).toBeFocused();
       await correctGrade.press("Enter");
+      if (checkRoster) {
+        for (const input of await scores.all()) await input.fill("0");
+        await page.getByRole("button", { name: "Save grade" }).click();
+        await expect(page.getByText("Final grade 0 / 10")).toBeVisible();
+        expect(await loadSkill()).toMatchObject({ status: "revise", history: [] });
+        const report = await page.context().newPage();
+        await report.goto("/teacher/skills?unit=2");
+        const revisions = report.getByRole("list", { name: "Revision for lesson 2.1" });
+        const name = revisions.getByRole("link", { name: displayName, exact: true });
+        await expect(name).toBeVisible({ timeout: 20000 });
+        await name.press("Enter");
+        await expect(report.getByText("Revision needed", { exact: true }).first()).toBeVisible();
+        await report.close();
+        await correctGrade.press("Enter");
+      }
       for (const input of await scores.all()) await input.fill((await input.getAttribute("max"))!);
       await page.getByRole("button", { name: "Save grade" }).click();
       await expect(page.getByText("Final grade 10 / 10")).toBeVisible();
@@ -785,8 +821,16 @@ test("student submits a workbook and the assigned teacher sets the final grade",
       expect(
         (await learner.request.post("/api/teacher/skills", { data: confirmation })).status(),
       ).toBe(403);
-      await page.goto("/teacher/skills");
+      await page.goto("/teacher/skills?unit=2");
       await page.waitForLoadState("networkidle");
+      await expect(page.getByRole("region", { name: "Unit 2 skills" })).toBeVisible({
+        timeout: 20000,
+      });
+      await expect(
+        page
+          .getByRole("list", { name: "Revision for lesson 2.1" })
+          .getByRole("link", { name: displayName, exact: true }),
+      ).toHaveCount(0);
       await page
         .getByRole("combobox", { name: "Student", exact: true })
         .selectOption(student.studentId);

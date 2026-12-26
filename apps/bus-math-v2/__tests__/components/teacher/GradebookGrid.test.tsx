@@ -55,6 +55,15 @@ const twoStudents: GradebookRow[] = [
 // ---------------------------------------------------------------------------
 
 describe("GradebookGrid rendering", () => {
+  it("links the exact submission button from a pending lesson review", () => {
+    render(<GradebookGrid rows={twoStudents} lessons={lessons} unitNumber={1} />);
+    const link = document.getElementById("review-s2-1");
+    expect(link?.tagName).toBe("BUTTON");
+    expect(link?.closest("td")).toHaveAttribute(
+      "aria-label",
+      expect.stringContaining("Zara Ahmed Lesson 1"),
+    );
+  });
   it.each([
     ["unrecorded", "Not recorded"],
     ["revise", "Try again"],

@@ -66,9 +66,8 @@ describe("TeacherDashboardContent", () => {
     fireEvent.click(screen.getByText("Reports"));
     for (const [label, path] of [
       ["Review practice", "srs"],
-      ["Skill progress", "skills"],
+      ["Skills", "skills"],
       ["Gradebook", "gradebook"],
-      ["Competency", "competency"],
     ])
       expect(screen.getByRole("link", { name: label })).toHaveAttribute("href", "/teacher/" + path);
     fireEvent.click(screen.getByText("Accounts"));

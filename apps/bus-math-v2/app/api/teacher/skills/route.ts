@@ -1,7 +1,59 @@
 import { z } from "zod";
 import type { Id } from "@/convex/_generated/dataModel";
 import { requireActiveTeacherRequestClaims } from "@/lib/auth/server";
-import { fetchInternalMutation, internal } from "@/lib/convex/server";
+import { fetchInternalMutation, fetchInternalQuery, internal } from "@/lib/convex/server";
+
+function report(body: unknown, status = 200) {
+  return Response.json(body, { status, headers: { "Cache-Control": "private, no-store" } });
+}
+
+export async function GET(request: Request) {
+  const claims = await requireActiveTeacherRequestClaims(request);
+  if (claims instanceof Response) return claims;
+  const params = new URL(request.url).searchParams;
+  const unit = params.get("unit");
+  if (params.size !== 1 || !unit || !/^[1-8]$/.test(unit))
+    return report({ error: "Select a unit from 1 to 8." }, 400);
+  const args = { teacherId: claims.sub as Id<"profiles">, unit: Number(unit) };
+  const query = internal.teacher.getTeacherSkillSummary;
+  try {
+    const data = await fetchInternalQuery(query, args);
+    if (!data) return report({ error: "The class is unavailable." }, 403);
+    const { roster, skills } = data;
+    for (const studentIds of data.groups) {
+      const group = await fetchInternalQuery(query, { ...args, studentIds });
+      // Do not combine reports from different rosters, enrollments or published versions.
+      if (
+        !group ||
+        group.roster.length !== roster.length ||
+        group.roster.some(
+          (r, i) => r.id !== roster[i].id || r.enrolledAt !== roster[i].enrolledAt,
+        ) ||
+        group.skills.length !== skills.length ||
+        group.skills.some(
+          (s, i) =>
+            s.nodeId !== skills[i].nodeId || s.teachingVersion !== skills[i].teachingVersion,
+        )
+      )
+        return report({ error: "The class or lessons changed. Reload the report." }, 409);
+      group.skills.forEach((skill, i) => {
+        skills[i].revise.push(...skill.revise);
+        skills[i].pending.push(...skill.pending);
+      });
+    }
+    const enabled = process.env.BM2_SKILL_REVIEWS === "enabled";
+    return report({
+      enabled,
+      studentIds: roster.map((r) => r.id),
+      skills: skills.map((skill) => ({
+        ...skill,
+        teachingVersion: enabled ? skill.teachingVersion : undefined,
+      })),
+    });
+  } catch {
+    return report({ error: "The app could not load class skill progress. Try again." }, 503);
+  }
+}
 
 const id = z.string().trim().min(1).max(100);
 const instruction = z.strictObject({
