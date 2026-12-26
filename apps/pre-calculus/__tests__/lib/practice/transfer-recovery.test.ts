@@ -801,6 +801,28 @@ it("matches the teacher report to every scored part and its actual earlier quest
   expect(Object.keys(report.apOperations).sort()).toEqual([...titles].sort());
 });
 
+it("checks the signed sine before the three angle identities in Topic 3.12", () => {
+  for (const part of ["double", "sum", "difference"]) {
+    for (let n = 1; n <= 12; n++) expect(stepInputs(923, part, n)).toEqual(["missing"]);
+    expect(firstStepAdvice(923, ["missing", part])).toMatch(/signed sine first/i);
+  }
+  expect(firstStepAdvice(923, ["missing", "square", "domain"])).toBe("");
+});
+
+it("separates the numerator, original divisor and angle count in Topic 3.12", () => {
+  for (let n = 1; n <= 12; n++) {
+    expect(stepInputs(924, "factor", n)).toEqual(["rewrite"]);
+    expect(stepInputs(924, "extreme", n)).toEqual(["rewrite"]);
+    expect(stepInputs(924, "allowed", n)).toEqual([]);
+    expect(stepInputs(924, "count", n)).toEqual(["rewrite", "factor", "allowed"]);
+  }
+  for (const part of ["factor", "extreme", "count"])
+    expect(firstStepAdvice(924, ["rewrite", part])).toMatch(/double.angle identity first/i);
+  expect(firstStepAdvice(924, ["factor", "count"])).toMatch(/interior root/i);
+  expect(firstStepAdvice(924, ["allowed", "count"])).toMatch(/original denominator/i);
+  expect(firstStepAdvice(924, ["extreme", "count"])).toBe("");
+});
+
 it("checks the hole input and Pascal entry before their dependent answers", () => {
   for (let attempt = 1; attempt <= 12; attempt++) {
     expect(stepInputs(818, "height", attempt)).toEqual(["hole"]);

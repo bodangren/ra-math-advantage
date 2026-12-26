@@ -77,7 +77,12 @@ const requiredInputs: Record<string, string[]> = {
   "920.principal": ["interval"],
   "920.composite": ["leg"],
   "923.double": ["missing"],
+  "923.sum": ["missing"],
   "923.difference": ["missing"],
+  "924.factor": ["rewrite"],
+  "924.extreme": ["rewrite"],
+  // Both sine extremes give the same denominator check, regardless of the angle.
+  "924.count": ["rewrite", "factor", "allowed"],
   "925.ray": ["radius"],
   "925.quadrant": ["radius", "ray"],
   "928.time": ["axis"],
@@ -223,6 +228,20 @@ export function firstStepAdvice(row: number, missed: string[], attempt = 1): str
   }
   if (row === 920 && has("interval") && has("principal"))
     return "Check the principal interval first. Choose the angle in that interval with the same trigonometric value.";
+  if (row === 923 && has("missing") && (has("double") || has("sum") || has("difference")))
+    return "Check the signed sine first. Use the position of the terminal ray to choose the sign. Then use that value in the angle identity.";
+  if (row === 924) {
+    const advice = [];
+    if (has("rewrite") && (has("factor") || has("extreme") || has("count")))
+      advice.push(
+        "Check the double-angle identity first. Keep the sign when you rewrite the numerator.",
+      );
+    if (has("factor") && has("count"))
+      advice.push("Check the interior root. Find both angles for that sine value.");
+    if (has("allowed") && has("count"))
+      advice.push("Check the original denominator before counting the angle at the extreme.");
+    return advice.join(" ");
+  }
   if (row === 925) {
     if (has("radius") && (has("ray") || has("quadrant")))
       return (
