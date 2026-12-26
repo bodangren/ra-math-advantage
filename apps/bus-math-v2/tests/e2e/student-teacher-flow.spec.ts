@@ -1514,6 +1514,29 @@ if (process.env.BM2_E2E_CAPSTONE === "1") {
         if (i === 0) first = await submit(0);
         const id = await submit(i === 0 ? 1 : 0);
         attempts.push(id);
+        if (i === 9) {
+          await page.goto("/teacher/workbooks?attempt=" + id);
+          await page.waitForLoadState("networkidle");
+          const passed = page.getByRole("button", { name: /^Show [0-9]+ passed checks/ });
+          await expect(passed).toHaveCount(3);
+          const firstGroup = page.getByRole("button", { name: "Show 97 passed checks" });
+          await firstGroup.press("Enter");
+          const expanded = page.getByRole("button", { name: "Hide 97 passed checks" });
+          await expect(expanded).toHaveAttribute("aria-expanded", "true");
+          await expect(
+            page.getByRole("table", { name: /Passed checks for/ }).getByRole("row"),
+          ).toHaveCount(97);
+          await expanded.press("Space");
+          await expect(firstGroup).toBeFocused();
+        }
+        if (i === 11) {
+          await page.goto("/teacher/workbooks?attempt=" + id);
+          await page.waitForLoadState("networkidle");
+          await page.getByRole("button", { name: "Enter a total only" }).press("Enter");
+          await expect(page.getByLabel("Teacher score")).toHaveAccessibleDescription(
+            /Week 12 journal/,
+          );
+        }
         if (i === 13) {
           const retry = await page.request.post(gradePath + "/retry", { data: { attemptId: id } });
           expect(retry.status()).toBe(409);

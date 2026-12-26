@@ -1,6 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { a1ToCoordinates, validateSubmission } from "@/lib/activities/spreadsheet-validation";
+import { lateCapstone } from "@/lib/curriculum/workbooks/capstone-late";
+import { starter } from "@/lib/curriculum/workbooks/task";
 import { WorkbookGradeReview } from "@/components/teacher/WorkbookGradeReview";
 import { SubmissionDetailModal } from "@/components/teacher/SubmissionDetailModal";
 
@@ -85,6 +88,97 @@ function response(value: unknown, status = 200) {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("teacher workbook review", () => {
+  it("keeps Week 10 errors, blanks and written responses visible when passed checks collapse", async () => {
+    const user = userEvent.setup();
+    const { rows, sheets, targetCells, rubric } = lateCapstone[3];
+    const spreadsheetData = starter(rows);
+    for (const target of targetCells) {
+      const { row, col } = a1ToCoordinates(target.cell);
+      spreadsheetData[row][col].value = target.expectedFormula!;
+    }
+    // A constant gives the right initial value but fails the input change.
+    spreadsheetData[52][1].value = "=17568";
+    spreadsheetData[56][1].value = "";
+    spreadsheetData[57][1].value = "I assumed that all of the customers pay immediately.";
+    const validationResult = validateSubmission(spreadsheetData, targetCells, sheets);
+    // A missing server result must stay visible even if the student entered a formula.
+    validationResult.feedback = validationResult.feedback.filter((item) => item.cell !== "C15");
+    const review = {
+      ...pending,
+      maxScore: 16,
+      sheets,
+      rubric,
+      missingCells: ["B57", "B59", "B60"],
+      preliminary: {
+        score: 2,
+        criteria: [{ ...preliminary.criteria[0], id: "income-model", cells: ["D15", "B53"] }],
+      },
+    };
+    render(
+      <WorkbookGradeReview
+        evidence={{ ...first, kind: "spreadsheet", spreadsheetData, validationResult }}
+        attemptId="ten"
+        review={review}
+        onGradeSaved={vi.fn()}
+        onReload={vi.fn()}
+      />,
+    );
+    const button = screen.getByRole("button", { name: /Show 95 passed checks/ });
+    expect(button).toHaveAttribute("aria-expanded", "false");
+    expect(button).toHaveTextContent(/AI cited 1/);
+    const income = within(button.closest("li")!);
+    expect(button).toHaveAccessibleDescription(rubric[0].description);
+    const headers = income.getAllByRole("rowheader");
+    expect(headers).toHaveLength(2);
+    expect(headers[0]).toHaveTextContent("Review!B1");
+    expect(headers[1]).toHaveTextContent("Income!C2");
+    expect(income.getByText("=17568")).toBeVisible();
+    expect(screen.getByText(/Blank\. Expected/)).toBeVisible();
+    expect(income.getByText(spreadsheetData[14][2].value.toString())).toBeVisible();
+    expect(screen.getByText(/I assumed that/)).toBeVisible();
+    expect(screen.getByRole("button", { name: "Show 60 passed checks" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "Show 87 passed checks" })).toBeVisible();
+    button.focus();
+    await user.keyboard("{Enter}");
+    expect(button).toHaveAttribute("aria-expanded", "true");
+    const cited = income.getByRole("rowheader", { name: /Income!D2.*Cited by AI/ });
+    expect(cited.closest("tr")).toHaveTextContent(spreadsheetData[14][3].value.toString());
+    expect(cited.closest("tr")).toHaveTextContent("Checked value");
+    expect(cited.closest("tr")).toHaveTextContent("Passed");
+    await user.keyboard(" ");
+    expect(button).toHaveAttribute("aria-expanded", "false");
+    expect(income.queryByText("Income!D2")).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Show the full workbook" }));
+    const workbook = within(
+      screen.getByRole("table", { name: "Submitted cells and server checks" }),
+    );
+    expect(workbook.getByText("Income!D2")).toBeVisible();
+  }, 15000);
+  it("explains why a Week 12 total alone cannot provide a journal score", async () => {
+    const { rows, rubric } = lateCapstone[5];
+    render(
+      <WorkbookGradeReview
+        evidence={{ ...first, kind: "spreadsheet", spreadsheetData: starter(rows) }}
+        attemptId="twelve"
+        review={{ status: "pending", maxScore: 11, rubric }}
+        onGradeSaved={vi.fn()}
+        onReload={vi.fn()}
+      />,
+    );
+    const toggle = screen.getByRole("button", { name: "Enter a total only" });
+    fireEvent.click(toggle);
+    const total = screen.getByRole("spinbutton", { name: "Teacher score" });
+    expect(total).toHaveAccessibleDescription(
+      /The final grade stays pending until you score the Week 12 journal separately\. Only the journal counts toward the final grade\./,
+    );
+    fireEvent.change(total, { target: { value: "7" } });
+    expect(screen.getByRole("button", { name: "Save grade" })).toBeEnabled();
+    fireEvent.click(toggle);
+    expect(screen.queryByText(/Week 12 journal/)).toBeNull();
+    expect(
+      screen.getByRole("spinbutton", { name: /Points for Award 1 for a specific challenge/ }),
+    ).toBeEnabled();
+  });
   it("shows each attempt's saved instructions and keeps an older proposal available", async () => {
     const latest = {
       ...second,

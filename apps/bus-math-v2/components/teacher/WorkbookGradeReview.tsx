@@ -32,6 +32,7 @@ export function WorkbookGradeReview({
   const inputId = useId();
   const [totalOnly, setTotalOnly] = useState(false);
   const [showWorkbook, setShowWorkbook] = useState(false);
+  const [showPassed, setShowPassed] = useState<Record<string, boolean>>({});
   const [scoreInput, setScoreInput] = useState("");
   const [feedback, setFeedback] = useState("");
   const [saving, setSaving] = useState(false);
@@ -72,6 +73,9 @@ export function WorkbookGradeReview({
       Number(points) <= rule.points;
     return { rule, proposed, final, blanks, points, missingEvidence, valid };
   });
+  const pitchDraft = ["slides", "backup", "reflection"].every((id) =>
+    review.rubric.some((rule) => rule.id === id),
+  );
   const validCriteria = entries.length > 0 && entries.every((item) => item.valid);
   const approve =
     review.preliminary &&
@@ -173,6 +177,42 @@ export function WorkbookGradeReview({
     );
   }
 
+  function criterionEvidence(rule: WorkbookReview["rubric"][number], cited: string[] = []) {
+    const cells = [...new Set([...rule.cells, ...cited])];
+    const label = "Cells for " + rule.description;
+    const passed = new Set(
+      cells.filter(
+        (address) =>
+          checks.get(address)?.isCorrect &&
+          submittedCells.has(address) &&
+          !review.missingCells?.includes(address),
+      ),
+    );
+    // Keep up to one year of monthly results inline. Longer tables separate the passed checks.
+    if (passed.size <= 12) return cellEvidence(cells, label, cited);
+    const visible = cells.filter((address) => !passed.has(address));
+    const citedCount = [...passed].filter((address) => cited.includes(address)).length;
+    const expanded = showPassed[rule.id] === true;
+    return (
+      <>
+        {visible.length > 0 && cellEvidence(visible, label, cited)}
+        <Button
+          type="button"
+          variant="outline"
+          className="h-auto min-h-11 max-w-full flex-wrap whitespace-normal text-left"
+          aria-describedby={`${inputId}-rule-${rule.id}`}
+          aria-expanded={expanded}
+          onClick={() => setShowPassed((current) => ({ ...current, [rule.id]: !expanded }))}
+        >
+          <ChevronDown aria-hidden className={expanded ? "rotate-180" : undefined} />
+          {expanded ? "Hide" : "Show"} {passed.size} passed checks
+          {citedCount > 0 && <span>· AI cited {citedCount}</span>}
+        </Button>
+        {expanded && cellEvidence([...passed], "Passed checks for " + rule.description, cited)}
+      </>
+    );
+  }
+
   function closeEditor() {
     setTotalOnly(false);
     setCorrectingRevision(undefined);
@@ -259,17 +299,15 @@ export function WorkbookGradeReview({
           {entries.map(({ rule, proposed: criterion, final, blanks, points, missingEvidence }) => {
             return (
               <li key={rule.id} className="space-y-1 p-3 text-sm [overflow-wrap:anywhere]">
-                <p className="font-medium">{rule.description}</p>
+                <p id={`${inputId}-rule-${rule.id}`} className="font-medium">
+                  {rule.description}
+                </p>
                 <p>
                   {criterion
                     ? `Proposed points ${criterion.points} / ${rule.points}`
                     : `Available points ${rule.points}`}
                 </p>
-                {cellEvidence(
-                  [...rule.cells, ...(criterion?.cells ?? [])],
-                  `Cells for ${rule.description}`,
-                  criterion?.cells,
-                )}
+                {criterionEvidence(rule, criterion?.cells)}
                 {criterion && (
                   <>
                     <p>{criterion.explanation}</p>
@@ -397,6 +435,12 @@ export function WorkbookGradeReview({
               <div className="space-y-2">
                 <p id={`${inputId}-warning`} className="text-sm">
                   A total alone removes all criterion scores and gives no skill credit.
+                  {pitchDraft && (
+                    <span className="block font-medium">
+                      The final grade stays pending until you score the Week 12 journal separately.
+                      Only the journal counts toward the final grade.
+                    </span>
+                  )}
                 </p>
                 <label className="block text-sm font-medium" htmlFor={inputId}>
                   Teacher score
