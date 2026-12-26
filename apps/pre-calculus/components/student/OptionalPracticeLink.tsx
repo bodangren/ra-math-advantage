@@ -1,7 +1,8 @@
-import { dashboardChecks } from "@/lib/practice/dashboard-checks";
+import { dashboardChecks, practiceReturn } from "@/lib/practice/dashboard-checks";
 import { lessonChecks } from "@/lib/lesson-checks";
 
 type Props = {
+  exerciseId?: string;
   targetNodeId?: string;
   earlierCheckRows?: readonly number[];
   topic: "1.1" | "1.2" | "1.3" | "1.4" | "1.5" | "1.6";
@@ -15,6 +16,7 @@ export function OptionalPracticeLink({
   index,
   blocked,
   savedScore,
+  exerciseId,
   targetNodeId,
   earlierCheckRows,
 }: Props) {
@@ -22,12 +24,14 @@ export function OptionalPracticeLink({
 
   const route = targetNodeId ? dashboardChecks.find(([id]) => id === targetNodeId) : undefined;
   const check = route?.[4];
+  const source =
+    practiceReturn(topic, exerciseId)?.index === index ? `?exercise=${exerciseId}` : "";
   return (
     <>
       <p className="mt-4">
         <a
           className="underline"
-          href={`/student/lessons/${topic}#optional-practice-${index + 1}`}
+          href={`/student/lessons/${topic}${source}#optional-practice-${index + 1}`}
           target="_blank"
           rel="noopener noreferrer"
         >

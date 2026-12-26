@@ -102,6 +102,7 @@ export function PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot({
   const mode = requestedMode ?? "guided_practice";
   const [attemptKey, setAttemptKey] = useState(startOnFormB ? 1 : 0);
   const alternate = mode === "independent_practice" && attemptKey % 2 === 1;
+  const exerciseId = knowledgeState ? `${knowledgeState.nodeId}-${mode}` : undefined;
   const activityId =
     mode === "guided_practice"
       ? PRECALCULUS_TOPIC_15_REAL_ZEROS_AND_MULTIPLICITIES_GUIDED_ACTIVITY_ID
@@ -196,7 +197,7 @@ export function PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot({
 
   return (
     <section
-      id={knowledgeState ? `${knowledgeState.nodeId}-${mode}` : undefined}
+      id={exerciseId}
       className="mx-auto mt-10 max-w-2xl rounded-panel border border-subtle bg-surface p-6 shadow-sm"
     >
       {alternate && <p className="mb-2 text-sm font-semibold">{formBLabel}</p>}
@@ -227,6 +228,7 @@ export function PrecalculusTopic15RealZerosAndMultiplicitiesPracticePilot({
         </p>
       )}
       <OptionalPracticeLink
+        exerciseId={exerciseId}
         topic="1.5"
         index={0}
         blocked={status === "idle" && knowledgeState?.readiness === "blocked"}

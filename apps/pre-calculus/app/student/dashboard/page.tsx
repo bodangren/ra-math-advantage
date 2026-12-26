@@ -184,6 +184,7 @@ export default async function StudentDashboard() {
                   <OptionalPracticeLink
                     earlierCheckRows={dashboard.earlierCheckRows}
                     targetNodeId={nodeId}
+                    exerciseId={`${nodeId}-independent_practice`}
                     topic={topic}
                     index={index}
                     blocked={false}

@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
+import { dashboardChecks as routes } from "@/lib/practice/dashboard-checks";
 import { lessonChecks } from "@/lib/lesson-checks";
 
 function SubmitFixture({ onSubmit }: { onSubmit: (body: { parts: never[] }) => void }) {
@@ -702,3 +703,44 @@ it.each(dashboardChecks)(
     expect(screen.getByText("Submit fixture")).not.toBe(draft);
   },
 );
+
+it.each(
+  checks.map(([, Pilot], position) => {
+    const [nodeId, , topic, index] = routes[position];
+    return { Pilot, nodeId, topic, index };
+  }),
+)("identifies the source exercise for $nodeId in both modes", ({ Pilot, nodeId, topic, index }) => {
+  for (const mode of ["guided_practice", "independent_practice"] as const) {
+    const { unmount } = render(<Pilot mode={mode} knowledgeState={{ ...blocked, nodeId }} />);
+    const anchor = nodeId + "-" + mode;
+    const link = screen.getByRole("link", { name: /Optional practice/ });
+    expect(link.closest("section")).toHaveAttribute("id", anchor);
+    expect(link).toHaveAttribute(
+      "href",
+      "/student/lessons/" + topic + "?exercise=" + anchor + "#optional-practice-" + (index + 1),
+    );
+    unmount();
+  }
+});
+
+it("sends a scored equation miss to the leading term check and keeps its independent return", async () => {
+  const nodeId = "math.precalc.skill.1.6.determine-polynomial-end-behavior-from-equations";
+  respond(11, 12);
+  render(
+    <PrecalculusTopic16EquationEndBehaviorPracticePilot
+      mode="independent_practice"
+      knowledgeState={{ ...blocked, nodeId, readiness: "ready" }}
+    />,
+  );
+  fireEvent.click(screen.getByText("Submit fixture"));
+  const link = await screen.findByRole("link", { name: /Optional practice/ });
+  expect(link).toHaveAttribute(
+    "href",
+    "/student/lessons/1.4?exercise=" + nodeId + "-independent_practice#optional-practice-2",
+  );
+});
+
+it("keeps the return to the lesson when the source belongs to another panel", () => {
+  render(<PrecalculusTopic12PracticePilot knowledgeState={{ ...blocked, nodeId: routes[7][0] }} />);
+  expectPracticeLink("1.2", 0);
+});

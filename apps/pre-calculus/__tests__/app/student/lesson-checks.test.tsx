@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
+import { dashboardChecks } from "@/lib/practice/dashboard-checks";
 import { lessonChecks } from "@/lib/lesson-checks";
 import LessonPage from "@/app/student/lessons/[topic]/page";
 
@@ -11,7 +12,10 @@ vi.mock("next/navigation", () => ({
   },
 }));
 vi.mock("@/components/student/TopicPractice", () => ({
-  loadTopicPractice: async () => ({ practice: null }),
+  loadTopicPractice: async () => ({
+    practice: null,
+    selectedState: { nodeId: dashboardChecks[5][0] },
+  }),
 }));
 vi.mock("@/lib/auth/server", () => ({
   requireStudentSessionClaims: async () => ({ sub: "student" }),
@@ -31,7 +35,9 @@ vi.mock("@/lib/convex/server", () => ({
 
 vi.mock("@/components/course/LessonResponse", () => ({ LessonResponse: () => null }));
 vi.mock("@/components/student/PrecalculusTopic11DailyCurriculumPilot", () => ({}));
-vi.mock("@/components/student/PrecalculusMasteryAdvantagePilot", () => ({}));
+vi.mock("@/components/student/PrecalculusMasteryAdvantagePilot", () => ({
+  PrecalculusMasteryAdvantagePilot: () => null,
+}));
 it.each([
   ["1.1", 2],
   ["1.2", 6],
@@ -220,4 +226,96 @@ it("opens shared coordinates at their published topic and keeps the polar work s
       "Try the problem",
     ),
   ).toHaveLength(2);
+});
+
+async function openExerciseCheck(topic: string, exercise: string | string[]) {
+  query.mockResolvedValueOnce({ title: "Practice", phases: [] });
+  if (topic === "1.1")
+    query
+      .mockResolvedValueOnce(null)
+      .mockResolvedValueOnce(null)
+      .mockResolvedValueOnce([])
+      .mockResolvedValueOnce(null);
+  render(
+    await LessonPage({
+      params: Promise.resolve({ topic }),
+      searchParams: Promise.resolve({ exercise }),
+    }),
+  );
+}
+
+it.each(
+  dashboardChecks
+    .filter(([, , topic, index]) => !(topic === "1.1" && index === 0))
+    .map(([node, , topic, index]) => ({ node, topic, index })),
+)(
+  "returns from the matching panel to the exact exercise for $node",
+  async ({ node, topic, index }) => {
+    const anchor = node + "-independent_practice";
+    await openExerciseCheck(topic, anchor);
+    const panel = document.getElementById("optional-practice-" + (index + 1))!.closest("details")!;
+    fireEvent.click(panel.querySelector("summary")!);
+    const link = within(panel).getByRole("link", { name: "Return to the exercise" });
+    expect(link).toHaveAttribute(
+      "href",
+      "/student/lessons/" + node.split(".").slice(3, 5).join(".") + "#" + anchor,
+    );
+    expect(screen.getAllByText("Return to the exercise")).toHaveLength(1);
+  },
+);
+
+it("returns to Guided practice when it opened the earlier check", async () => {
+  const anchor =
+    "math.precalc.skill.1.6.determine-polynomial-end-behavior-from-equations-guided_practice";
+  await openExerciseCheck("1.4", anchor);
+  expect(screen.getByText("Return to the exercise")).toHaveAttribute(
+    "href",
+    "/student/lessons/1.6#" + anchor,
+  );
+});
+
+it.each([
+  ["1.2", "//elsewhere.example"],
+  ["1.2", dashboardChecks[4][0] + "-guided_practice"],
+  ["1.2", dashboardChecks[0][0] + "-worked_example"],
+  ["1.2", [dashboardChecks[0][0] + "-guided_practice", dashboardChecks[1][0] + "-guided_practice"]],
+  ["1.1", dashboardChecks[5][0] + "-independent_practice"],
+] as const)(
+  "keeps the lesson link for an unavailable or invalid exercise in %s",
+  async (topic, exercise) => {
+    await openExerciseCheck(topic, typeof exercise === "string" ? exercise : [...exercise]);
+    expect(screen.queryByText("Return to the exercise")).toBeNull();
+    expect(screen.getAllByText("Return to the lesson")[0]).toHaveAttribute(
+      "href",
+      "#lesson-phases",
+    );
+  },
+);
+
+it("links only to the available Topic 1.1 interval exercise", async () => {
+  const nodeId = dashboardChecks[5][0];
+  for (const mode of ["independent_practice", "guided_practice"]) {
+    query
+      .mockResolvedValueOnce({ title: "Intervals", phases: [] })
+      .mockResolvedValueOnce(null)
+      .mockResolvedValueOnce("ready_for_practice")
+      .mockResolvedValueOnce([
+        { mode: "independent_practice", stableActivityId: nodeId + ".independent_practice" },
+      ])
+      .mockResolvedValueOnce(null);
+    const exercise = nodeId + "-" + mode;
+    const view = render(
+      await LessonPage({
+        params: Promise.resolve({ topic: "1.1" }),
+        searchParams: Promise.resolve({ exercise }),
+      }),
+    );
+    if (mode === "independent_practice")
+      expect(screen.getByText("Return to the exercise")).toHaveAttribute(
+        "href",
+        "/student/lessons/1.1#" + exercise,
+      );
+    else expect(screen.queryByText("Return to the exercise")).toBeNull();
+    view.unmount();
+  }
 });

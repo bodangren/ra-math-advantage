@@ -166,9 +166,11 @@ async function sendEvidence(submissionId: string, mode: PrecalculusPilotMode, al
 
 export function SavedPrecalculusPracticeResult({
   result,
+  exerciseId,
   offerReview = false,
 }: {
   result: SavedPrecalculusPractice;
+  exerciseId?: string;
   offerReview?: boolean;
 }) {
   const router = useRouter();
@@ -219,7 +221,13 @@ export function SavedPrecalculusPracticeResult({
         result.maxScore === 3 &&
         Number.isSafeInteger(result.score) &&
         result.score >= 0 && (
-          <OptionalPracticeLink topic="1.1" index={0} blocked={false} savedScore={result} />
+          <OptionalPracticeLink
+            exerciseId={exerciseId}
+            topic="1.1"
+            index={0}
+            blocked={false}
+            savedScore={result}
+          />
         )}
       {deliveryState === "needs_delivery" && (
         <button
@@ -252,6 +260,7 @@ export function PrecalculusMasteryAdvantagePilot({
   activityProps?: IntervalClassificationProps;
   savedResult?: SavedPrecalculusPractice | null;
 }) {
+  const exerciseId = knowledgeState ? `${knowledgeState.nodeId}-${mode}` : undefined;
   const activityId = stableActivityId ?? `${PRECALCULUS_PILOT_NODE_ID}.${mode}`;
   const [attemptKey, setAttemptKey] = useState(savedResult?.alternate ? 1 : 0);
   const alternate = mode === "independent_practice" && attemptKey % 2 === 1;
@@ -371,7 +380,7 @@ export function PrecalculusMasteryAdvantagePilot({
 
   return (
     <section
-      id={knowledgeState ? `${knowledgeState.nodeId}-${mode}` : undefined}
+      id={exerciseId}
       className="mx-auto mt-10 max-w-2xl rounded-panel border border-subtle bg-surface p-6 shadow-sm"
     >
       {alternate && showFreshAttempt && <p className="mb-2 text-sm font-semibold">{formBLabel}</p>}
@@ -385,6 +394,7 @@ export function PrecalculusMasteryAdvantagePilot({
         <SavedPrecalculusPracticeResult
           key={`${savedResult.submissionId}:${savedResult.deliveryState}`}
           result={savedResult}
+          exerciseId={exerciseId}
           offerReview={!showFreshAttempt}
         />
       )}
@@ -411,6 +421,7 @@ export function PrecalculusMasteryAdvantagePilot({
         </p>
       )}
       <OptionalPracticeLink
+        exerciseId={exerciseId}
         topic="1.1"
         index={0}
         blocked={showFreshAttempt && status === "idle" && knowledgeState?.readiness === "blocked"}

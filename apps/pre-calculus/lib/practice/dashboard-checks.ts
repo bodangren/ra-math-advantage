@@ -59,3 +59,15 @@ export const dashboardChecks = [
   [PRECALCULUS_TOPIC_14_RATE_SIGN_AND_TREND_NODE_ID, 2, "1.4", 4],
   [PRECALCULUS_TOPIC_15_POLYNOMIAL_INEQUALITY_NODE_ID, 3, "1.5", 2],
 ] as const;
+
+// Use the known exercise and its own topic. The earlier check may be in another topic.
+export function practiceReturn(topic: string, exercise?: string | string[]) {
+  if (typeof exercise !== "string") return;
+  const route = dashboardChecks.find(
+    ([node]) =>
+      exercise === node + "-guided_practice" || exercise === node + "-independent_practice",
+  );
+  if (!route || topic !== route[2]) return;
+  const sourceTopic = route[0].split(".").slice(3, 5).join(".");
+  return { index: route[3], href: `/student/lessons/${sourceTopic}#${exercise}` };
+}

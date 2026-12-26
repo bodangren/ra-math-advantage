@@ -17,6 +17,7 @@ import { LessonResponse } from "@/components/course/LessonResponse";
 import { LessonChecks } from "@math-platform/lesson-renderer/components";
 import { studentLessonText, writtenPrompt } from "@/lib/lesson-source";
 import { matchesWrittenPrompt, writtenChecks, phaseTitleFor } from "@/lib/written-checks";
+import { practiceReturn } from "@/lib/practice/dashboard-checks";
 import { lessonChecks } from "@/lib/lesson-checks";
 import type { IntervalClassificationProps } from "@math-platform/math-content/schemas";
 
@@ -71,7 +72,13 @@ function asksForWork(topic: string, phase: Phase) {
   return phase.phaseType !== "vocabulary" && phase.phaseType !== "learn";
 }
 
-export default async function LessonPage({ params }: { params: Promise<{ topic: string }> }) {
+export default async function LessonPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ topic: string }>;
+  searchParams?: Promise<{ exercise?: string | string[] }>;
+}) {
   const { topic } = await params;
   const claims = await requireStudentSessionClaims(`/student/lessons/${topic}`);
   if (!/^[1-4]\.\d{1,2}$/.test(topic)) notFound();
@@ -119,6 +126,17 @@ export default async function LessonPage({ params }: { params: Promise<{ topic: 
     claims.sub,
     Boolean(examplePhase),
   );
+  const exercise = (await searchParams)?.exercise;
+  const source = practiceReturn(id, exercise);
+  // The interval exercise in Topic 1.1 is available only after teacher confirmation.
+  const intervalUnavailable =
+    selectedTopic &&
+    source?.index === 0 &&
+    (deliveryState !== "ready_for_practice" ||
+      !selectedState ||
+      !approvedPilot.some(
+        (item: { mode: string }) => exercise === `${selectedState.nodeId}-${item.mode}`,
+      ));
   const optional = lessonChecks[id] ?? [];
   const check = writtenChecks[id];
   const candidates = check
@@ -330,6 +348,7 @@ export default async function LessonPage({ params }: { params: Promise<{ topic: 
       <LessonChecks
         checks={current ? [...optional, check] : optional}
         recommendation={recommendation}
+        exerciseReturn={intervalUnavailable ? undefined : source}
         returnId={lessonAnchor}
       />
       {!!lesson.transferChecks?.length && (

@@ -58,6 +58,7 @@ export function PrecalculusPhysicalContextPracticePilot({
   const mode = requestedMode ?? "guided_practice";
   const [attemptKey, setAttemptKey] = useState(startOnFormB ? 1 : 0);
   const alternate = mode === "independent_practice" && attemptKey % 2 === 1;
+  const exerciseId = knowledgeState ? `${knowledgeState.nodeId}-${mode}` : undefined;
   const activityId =
     mode === "guided_practice"
       ? PRECALCULUS_PHYSICAL_CONTEXT_GUIDED_ACTIVITY_ID
@@ -188,7 +189,7 @@ export function PrecalculusPhysicalContextPracticePilot({
 
   return (
     <section
-      id={knowledgeState ? `${knowledgeState.nodeId}-${mode}` : undefined}
+      id={exerciseId}
       className="mx-auto mt-10 max-w-2xl rounded-panel border border-subtle bg-surface p-6 shadow-sm"
     >
       {alternate && <p className="mb-2 text-sm font-semibold">{formBLabel}</p>}
@@ -222,6 +223,7 @@ export function PrecalculusPhysicalContextPracticePilot({
         </p>
       )}
       <OptionalPracticeLink
+        exerciseId={exerciseId}
         topic="1.1"
         index={1}
         blocked={status === "idle" && knowledgeState?.readiness === "blocked"}

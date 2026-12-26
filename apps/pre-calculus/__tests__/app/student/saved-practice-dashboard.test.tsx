@@ -114,7 +114,7 @@ describe("student saved-practice dashboard", () => {
     expect(review.getByText(/Form B/i)).toBeInTheDocument();
     expect(review.getByRole("link", { name: /Optional practice/ })).toHaveAttribute(
       "href",
-      "/student/lessons/1.2#optional-practice-1",
+      "/student/lessons/1.2?exercise=math.precalc.skill.1.2.compare-rates-of-change-across-intervals-independent_practice#optional-practice-1",
     );
     expect(review.getByRole("link", { name: /Return to independent practice/i })).toHaveAttribute(
       "href",
