@@ -7483,6 +7483,30 @@ test("compare keyed IM3 work with current AP misses only for the same curriculum
     assert.equal(await matches.locator("li").count(), 1);
     assert.equal(await matches.locator("a").count(), 0, "Check the earlier input first");
   }
+  for (const task of ["2.4-2", "2.4-3"]) {
+    for (const [prior, field, part] of [
+      ["first-term", "first-row", "subtraction"],
+      ["first-product", "first-row", "subtraction"],
+      ["first-row", "second-term", "constant"],
+      ["second-term", "remainder", "remainder"],
+      ["second-product", "remainder", "remainder"],
+    ]) {
+      await review("im3", [many(im3(task, "02", 1, field), [prior, field])]);
+      await review("transfer", [ap("767", "08", 1, part)]);
+      await confirm.check();
+      assert.match(await matches.innerText(), /6\/8/);
+      assert.equal(await matches.locator("a").count(), 0, task + " " + prior + " affects " + field);
+    }
+    const linked = many(im3(task, "02", 1, "remainder"), ["second-product", "remainder"]);
+    await review("im3", [linked.replace("second-product,", "")]);
+    await confirm.check();
+    assert.equal(await matches.locator("a").count(), 0, "One missed input is unknown");
+    const retry = many(im3(task, "04", 2, "remainder"), ["remainder", "restriction"]);
+    await review("im3", [linked, retry]);
+    await confirm.check();
+    assert.match(await matches.innerText(), /Correction 1.*6\/8/);
+    assert.equal(await matches.locator("a").getAttribute("href"), "#im3-step-" + task + ".remainder");
+  }
   await review("im3", [many(im3("6.1-5", "02", 1, "first-left"), ["first-left", "first-right", "second-left"])]);
   await review("transfer", [many(ap("801"), ["near", "far"])]);
   await confirm.check();

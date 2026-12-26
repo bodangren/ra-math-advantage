@@ -93626,6 +93626,15 @@
     function compareIm3Practice(im3, ap, status) {
       // Exact curriculum check IDs in both apps. Do not join on a standard or title.
       const shared = new Set([767, 801, 805, 850, 879, 904, 920]);
+      // Both IM3 long divisions use each result in the next step.
+      const divisionSteps = [
+        "first-term",
+        "first-product",
+        "first-row",
+        "second-term",
+        "second-product",
+        "remainder",
+      ];
       // Match individual response fields within the same skill. A total cannot show which step failed.
       const operations = {
         767: {
@@ -93698,6 +93707,14 @@
               tangent && field === "tangent" ? tangentSteps[task] : operations[id]?.[field];
             if (!pair || !last.missed.includes(pair[0]) || !canCompareApPart(id, pair[0], last))
               continue;
+            if (id === "767" && field !== "first-term") {
+              const inputs = divisionSteps.slice(0, divisionSteps.indexOf(field));
+              if (
+                fields.length !== Number(max) - Number(score) ||
+                inputs.some((input) => fields.includes(input))
+              )
+                continue;
+            }
             links.push(
               '<a target="_blank" rel="noopener noreferrer" href="#im3-step-' +
                 esc(task + "." + field) +
