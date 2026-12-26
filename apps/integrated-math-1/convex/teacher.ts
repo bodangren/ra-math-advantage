@@ -1,7 +1,15 @@
 import { internalMutation, internalQuery, type QueryCtx } from "./_generated/server";
 import type { Id } from "./_generated/dataModel";
 import { activeAccount, activeProfile } from "./auth";
-import { assignedLessons, assignmentCheckpoint, membership, publishedLesson } from "./student";
+import { translationWork } from "./activities";
+import {
+  assignedLessons,
+  assignmentCheckpoint,
+  findActivity,
+  membership,
+  publishedLesson,
+  verifiedAttempt,
+} from "./student";
 import { lessonPractice } from "../lib/lesson-practice";
 import tasks from "../curriculum/lesson-practice.json";
 import { ConvexError, v } from "convex/values";
@@ -165,16 +173,85 @@ async function classWork(
   ctx: QueryCtx,
   classId: Id<"classes">,
   lessons: Awaited<ReturnType<typeof catalog>>,
+  roster: Map<Id<"profiles">, number>,
+  now: number,
 ) {
   const byLesson = await assignedLessons(ctx, classId);
   const available = [];
   const assignments = [];
-  for (const { lessonId, slug, title } of lessons) {
-    const id = byLesson.get(lessonId)?._id;
-    if (id) assignments.push({ id, slug, title });
-    else available.push({ slug, title });
+  const latest = new Map(roster);
+  const unfinished = new Map<Id<"profiles">, Id<"class_lessons">>();
+  // Read each assignment once. When history is truncated, never infer missing work.
+  const limit = Math.min(250, Math.floor(6000 / byLesson.size));
+  const unknown = new Set<Id<"profiles">>();
+  for (const { lessonId, slug, title, versionId, item } of lessons) {
+    const target = byLesson.get(lessonId);
+    if (!target) {
+      available.push({ slug, title });
+      continue;
+    }
+    if (
+      !Number.isSafeInteger(target.assignedAt) ||
+      target.assignedAt < 0 ||
+      target.assignedAt > now
+    )
+      continue;
+    const id = target._id;
+    assignments.push({ id, slug, title });
+    if (!roster.size) continue;
+    if (slug === "module-1-lesson-1") {
+      const work = await translationWork(ctx, roster, target.assignedAt, now);
+      for (const [student, date] of work) latest.set(student, Math.max(latest.get(student)!, date));
+    }
+    const match = await findActivity(ctx, versionId, id);
+    if (!match) {
+      for (const student of roster.keys()) unknown.add(student);
+      continue;
+    }
+    const { activity } = match;
+    const rows = activity
+      ? await ctx.db
+          .query("activity_submissions")
+          .withIndex("by_activity", (q) => q.eq("activityId", activity._id))
+          .order("desc")
+          .take(limit + 1)
+      : [];
+    const truncated = rows.length > limit;
+    const seen = new Set<Id<"profiles">>();
+    for (const row of rows) {
+      const student = row.userId;
+      const enrolled = roster.get(student);
+      if (
+        enrolled === undefined ||
+        seen.has(student) ||
+        row.submittedAt < Math.max(enrolled, target.assignedAt)
+      )
+        continue;
+      seen.add(student);
+      const attempt = row.submittedAt <= now && verifiedAttempt(item, row);
+      if (!attempt) {
+        unknown.add(student);
+        continue;
+      }
+      const last = attempt.parts.at(-1)!;
+      const time =
+        last.stage === "checkpoint" ? row.submittedAt : Date.parse(last.answeredAt ?? "");
+      if (!Number.isFinite(time) || time > now) unknown.add(student);
+      else latest.set(student, Math.max(latest.get(student)!, time));
+      if (attempt.state.stage !== "solved" && !unfinished.has(student)) unfinished.set(student, id);
+    }
+    for (const student of roster.keys()) {
+      if (seen.has(student)) continue;
+      if (truncated) unknown.add(student);
+      else if (!unfinished.has(student)) unfinished.set(student, id);
+    }
   }
-  return { available, assignments };
+  const checkIns = Array.from(latest, ([studentId, date]) => ({
+    studentId,
+    inactive: !unknown.has(studentId) && now - date >= 7 * 24 * 60 * 60 * 1000,
+    unfinished: unfinished.get(studentId),
+  })).filter((row) => row.inactive || row.unfinished);
+  return { available, assignments, checkIns, limited: unknown.size > 0 };
 }
 const classFields = { id: v.id("classes"), name: v.string() };
 const lessonFields = { slug: v.string(), title: v.string() };
@@ -193,6 +270,14 @@ export const getTeacherDashboardData = internalQuery({
         ),
         available: v.array(v.object(lessonFields)),
         assignments,
+        checkIns: v.array(
+          v.object({
+            studentId: v.id("profiles"),
+            inactive: v.boolean(),
+            unfinished: v.optional(v.id("class_lessons")),
+          }),
+        ),
+        limited: v.boolean(),
       }),
     ),
   }),
@@ -206,22 +291,34 @@ export const getTeacherDashboardData = internalQuery({
       .order("desc")
       .take(100);
     const classes = owned.map((c) => ({ id: c._id, name: c.name }));
-    const selected = owned.find((c) => c._id === classId);
+    const selected = classId === undefined ? owned[0] : owned.find((c) => c._id === classId);
     if (!selected) return { classes, selected: null };
     const enrollments = await ctx.db
       .query("class_enrollments")
       .withIndex("by_class_and_status", (q) => q.eq("classId", selected._id).eq("status", "active"))
       .order("desc")
       .take(200);
-    const users = await Promise.all(enrollments.map((e) => activeProfile(ctx, e.studentId)));
+    const now = Date.now();
+    const roster = new Map<Id<"profiles">, number>();
+    const users = await Promise.all(
+      enrollments.map(async ({ studentId }) => {
+        const student = await activeProfile(ctx, studentId);
+        if (student?.role !== "student" || student.organizationId !== teacher.organizationId)
+          return null;
+        const enrolled = await membership(ctx, student, selected);
+        if (!enrolled || !Number.isSafeInteger(enrolled) || enrolled > now) return null;
+        roster.set(studentId, enrolled);
+        return {
+          id: studentId,
+          username: student.username,
+          name: student.displayName?.trim() || student.username,
+        };
+      }),
+    );
     const students = users
-      .flatMap((s) =>
-        s?.role === "student" && s.organizationId === teacher.organizationId
-          ? [{ id: s._id, username: s.username, name: s.displayName ?? s.username }]
-          : [],
-      )
+      .filter((s) => s !== null)
       .sort((a, b) => a.name.localeCompare(b.name) || a.username.localeCompare(b.username));
-    const work = await classWork(ctx, selected._id, await catalog(ctx));
+    const work = await classWork(ctx, selected._id, await catalog(ctx), roster, now);
     return {
       classes,
       selected: {

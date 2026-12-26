@@ -96,3 +96,30 @@ describe("TranslationExposureForm", () => {
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 });
+
+it("selects the linked submission and removes only that link after a confirmed save", async () => {
+  const post = vi.fn().mockResolvedValue(new Response("{}"));
+  vi.stubGlobal("fetch", post);
+  render(<TranslationExposureForm candidates={candidates} />);
+  const link = screen.getByRole("link", { name: /Bo.*Confirm guided instruction/i });
+  fireEvent.click(link);
+  expect(screen.getByRole("combobox")).toHaveValue("submission-b");
+  expect(document.querySelector("#guided-answer")).toHaveTextContent("11 - 9");
+  clickSubmit();
+  await screen.findByText("Instruction confirmed.");
+  expect(JSON.parse(post.mock.calls[0][1].body).submissionId).toBe("submission-b");
+  expect(link).not.toBeInTheDocument();
+  expect(screen.getByRole("link", { name: /Ari.*Confirm guided instruction/i })).toBeVisible();
+  vi.unstubAllGlobals();
+});
+
+it("does not substitute a different student if the linked confirmation expired", () => {
+  render(<TranslationExposureForm candidates={candidates} initialSubmissionId="expired" />);
+  expect(screen.queryByRole("button")).toBeNull();
+  expect(
+    screen.getByText("This submission is no longer available. Select another submission."),
+  ).toBeVisible();
+  fireEvent.click(screen.getByRole("link", { name: /Bo.*Confirm guided instruction/i }));
+  expect(screen.getByRole("combobox")).toHaveValue("submission-b");
+  expect(document.getElementById("guided-answer")).toHaveFocus();
+});

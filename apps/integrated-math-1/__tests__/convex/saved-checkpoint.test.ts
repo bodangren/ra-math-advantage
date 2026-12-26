@@ -3,7 +3,7 @@ import { it, expect, vi } from "vitest";
 import { practiceSubmissionEnvelopeSchema } from "@math-platform/practice-core";
 import { database, invoke } from "../helpers/database";
 import { getPublishedLesson, submitLessonPractice, getClassAnswers } from "../../convex/student";
-import { getAssignments } from "../../convex/teacher";
+import { getAssignments, getTeacherDashboardData } from "../../convex/teacher";
 import items from "../../curriculum/lesson-practice.json";
 
 type State = {
@@ -604,4 +604,121 @@ it("dates each follow-up on the server and keeps the first time on a replay", as
   } finally {
     clock.mockRestore();
   }
+});
+
+async function priorities(t: Awaited<ReturnType<typeof setup>>, classId?: string) {
+  return (
+    await invoke<unknown, { selected: { checkIns: unknown[]; limited: boolean } | null }>(
+      getTeacherDashboardData,
+      t.ctx,
+      { teacherId: t.teacherId, classId },
+    )
+  ).selected;
+}
+const week = 7 * 24 * 60 * 60 * 1000;
+it("shows the first unfinished assignment separately from seven days without class checkpoint work", async () => {
+  const t = await setup();
+  const now = Date.now();
+  const unfinished = { studentId: t.userId, inactive: false, unfinished: t.assignment };
+  vi.useFakeTimers();
+  try {
+    vi.setSystemTime(now);
+    await t.db.patch(t.enrollment, { enrolledAt: now });
+    expect((await priorities(t))?.checkIns).toEqual([unfinished]);
+    vi.setSystemTime(now + week - 1);
+    expect((await priorities(t))?.checkIns).toEqual([unfinished]);
+    vi.setSystemTime(now + week);
+    await t.save(t.start, String(t.item.checkpoint.answer), { assignment: undefined });
+    expect((await priorities(t))?.checkIns).toEqual([{ ...unfinished, inactive: true }]);
+    const missed = await t.save(t.start, "999999");
+    expect((await priorities(t))?.checkIns).toEqual([unfinished]);
+    vi.setSystemTime(now + 2 * week);
+    const step = await t.save(missed, String(t.item.review.step.answer));
+    expect((await priorities(t))?.checkIns).toEqual([unfinished]);
+    const back = await t.save(step, String(t.item.review.retry.answer));
+    expect((await priorities(t))?.checkIns).toEqual([unfinished]);
+    await t.save(back, String(t.item.checkpoint.answer));
+    expect((await priorities(t))?.checkIns).toEqual([]);
+    vi.setSystemTime(now + 3 * week);
+    expect((await priorities(t))?.checkIns).toEqual([{ studentId: t.userId, inactive: true }]);
+    await t.db.patch(t.enrollment, { enrolledAt: now + 3 * week });
+    expect((await priorities(t))?.checkIns).toEqual([unfinished]);
+  } finally {
+    vi.useRealTimers();
+  }
+});
+it("does not claim inactivity for undated follow-ups or unknown dates", async () => {
+  const t = await setup();
+  const now = Date.now();
+  vi.useFakeTimers();
+  try {
+    vi.setSystemTime(now - week);
+    const missed = await t.save(t.start, "999999");
+    vi.setSystemTime(now);
+    await t.save(missed, String(t.item.review.step.answer));
+    const data = t.tables.activity_submissions[0].submissionData as {
+      parts: { answeredAt?: string }[];
+    };
+    delete data.parts[1].answeredAt;
+    expect((await priorities(t))?.checkIns).toEqual([
+      { studentId: t.userId, inactive: false, unfinished: t.assignment },
+    ]);
+    await t.db.patch(t.enrollment, { enrolledAt: NaN });
+    expect((await priorities(t))?.checkIns).toEqual([]);
+  } finally {
+    vi.useRealTimers();
+  }
+});
+it("checks only current editions, active unique same-school enrollments and the requested owned class", async () => {
+  const t = await setup();
+  await t.db.patch(t.enrollment, { enrolledAt: Date.now() - 1000 });
+  expect(await priorities(t, "foreign")).toBeNull();
+  await t.db.patch(t.lessonVersionId, { status: "draft" });
+  expect((await priorities(t))?.checkIns).toEqual([]);
+  await t.db.patch(t.lessonVersionId, { status: "published" });
+  await t.db.patch(t.assignment, { assignedAt: Date.now() + 60000 });
+  expect((await priorities(t))?.checkIns).toEqual([]);
+  await t.db.patch(t.assignment, { assignedAt: 1 });
+  const outsider = await t.account("Elsewhere", "student", "other-school");
+  for (const studentId of [outsider, t.userId])
+    await t.db.insert("class_enrollments", {
+      classId: t.classId,
+      studentId,
+      status: "active",
+      enrolledAt: 1,
+    });
+  expect((await priorities(t))?.checkIns).toEqual([]);
+});
+
+it("keeps other students' check-ins when a date is unavailable", async () => {
+  const t = await setup();
+  const studentId = await t.account("Inactive");
+  await t.db.insert("class_enrollments", {
+    classId: t.classId,
+    status: "active",
+    studentId,
+    enrolledAt: 1,
+  });
+  await t.save(t.start, "999999");
+  await t.db.patch(t.tables.activity_submissions[0]._id, { submittedAt: NaN });
+  expect(await priorities(t)).toMatchObject({
+    limited: true,
+    checkIns: [{ studentId, inactive: true, unfinished: t.assignment }],
+  });
+});
+
+it("does not treat older work outside a bounded history as missing", async () => {
+  const t = await setup();
+  const studentId = await t.account("Frequent");
+  await t.db.insert("class_enrollments", {
+    classId: t.classId,
+    status: "active",
+    studentId,
+    enrolledAt: 1,
+  });
+  await t.save(t.start, String(t.item.checkpoint.answer));
+  const row = t.tables.activity_submissions[0];
+  for (let i = 0; i < 252; i++)
+    await t.db.insert("activity_submissions", { ...row, userId: studentId });
+  expect(await priorities(t)).toMatchObject({ limited: true, checkIns: [] });
 });

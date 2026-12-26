@@ -760,3 +760,41 @@ it("offers separate checks for the three methods in Lesson 5.2 only on the match
     view.unmount();
   }
 });
+
+it("offers a closed practice preview only in the teacher view of Lesson 1.1", async () => {
+  const slug = "module-1-lesson-1";
+  const { default: items } = await import("../../curriculum/lesson-practice.json");
+  const data = { title: items[slug].title, version: 1, phases: [], standards: [] };
+  const show = async (role: string, staff: boolean) => {
+    mocks.session.mockResolvedValueOnce({ role, sub: "reader" });
+    mocks.query.mockResolvedValueOnce({ ...data, staff });
+    return render(await Lesson({ params: Promise.resolve({ slug }) }));
+  };
+  for (const [role, staff] of [
+    ["student", false],
+    ["student", true],
+    ["teacher", false],
+  ] as const) {
+    const view = await show(role, staff);
+    expect(screen.queryByText("Preview Lesson 1.1 practice")).toBeNull();
+    view.unmount();
+  }
+  await show("teacher", true);
+  const summary = screen.getByText("Preview Lesson 1.1 practice");
+  const details = summary.closest("details")!;
+  expect(summary.tagName).toBe("SUMMARY");
+  expect(details).not.toHaveAttribute("open");
+  const preview = within(details);
+  expect(details.textContent).not.toMatch(/Skill review|Practice review|draft/i);
+  for (const [mode, phrase] of [
+    ["Worked", "the sum of 16 and 17, divided by 12"],
+    ["Guided", "the sum of 9 and 11, divided by 10"],
+    ["Independent", "the product of 17 and the difference between 25 and 7"],
+  ]) {
+    const item = preview.getByText(mode).closest("li")!;
+    expect(item).toHaveTextContent(`Write a numerical expression for “${phrase}”`);
+  }
+  expect(details).toHaveTextContent(/group/i);
+  expect(details).toHaveTextContent(/new expression/i);
+  expect(details.textContent).not.toMatch(/\{\{blank|16\s*\+\s*17|25\s*[-−]\s*7/);
+});

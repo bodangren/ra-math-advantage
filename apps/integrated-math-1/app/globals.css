@@ -10,6 +10,7 @@
 @source "../../../packages/app-shell/src/components/UserMenu.tsx";
 @source "../../../packages/app-shell/src/components/AssessmentForms.tsx";
 @source "../../../packages/app-shell/src/components/StandardCheck.tsx";
+@source "../../../packages/app-shell/src/components/TeacherPriorities.tsx";
 @tailwind components;
 @tailwind utilities;
 

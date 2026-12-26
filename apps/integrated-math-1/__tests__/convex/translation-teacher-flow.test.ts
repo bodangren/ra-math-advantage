@@ -36,14 +36,30 @@ import {
   submitTranslationPilotHandler,
 } from "@/convex/activities";
 
+import items from "@/curriculum/lesson-practice.json";
+import { getTeacherDashboardData } from "@/convex/teacher";
+import { invoke } from "../helpers/database";
+
 type Row = Record<string, unknown>;
 function store() {
   const rows: Record<string, Row[]> = {
     profiles: [
-      { _id: "teacher", role: "teacher" },
-      { _id: "student", role: "student", displayName: "Ari" },
+      { _id: "teacher", role: "teacher", username: "teacher", organizationId: "school" },
+      {
+        _id: "student",
+        role: "student",
+        displayName: "Ari",
+        username: "student",
+        organizationId: "school",
+      },
     ],
-    auth_credentials: [{ profileId: "student", isActive: true }],
+    auth_credentials: ["student", "teacher"].map((role) => ({
+      profileId: role,
+      username: role,
+      role,
+      organizationId: "school",
+      isActive: true,
+    })),
     classes: [{ _id: "class", teacherId: "teacher", name: "Algebra", archived: false }],
     lessons: [{ _id: "lesson", slug: "module-1-lesson-1", title: "Expressions" }],
     class_lessons: [{ classId: "class", lessonId: "lesson", assignedAt: 0 }],
@@ -126,10 +142,10 @@ const candidates = (ctx: MutationCtx) =>
     getTeacherTranslationExposureCandidates as unknown as {
       _handler: (
         ctx: QueryCtx,
-        args: { teacherId: Id<"profiles"> },
+        args: { teacherId: Id<"profiles">; classId: Id<"classes"> },
       ) => Promise<Array<{ submissionId: string; answer: string }>>;
     }
-  )._handler(ctx, { teacherId: "teacher" as Id<"profiles"> });
+  )._handler(ctx, { teacherId: "teacher" as Id<"profiles">, classId: "class" as Id<"classes"> });
 const attempt = (
   ctx: MutationCtx,
   mode: "guided_practice" | "independent_practice",
@@ -292,3 +308,75 @@ describe("real IM1 Guided and teacher history flow", () => {
     expect(await candidates(ctx)).toEqual([]);
   });
 });
+
+it.each([
+  ["profiles", 1, { organizationId: "other" }],
+  ["auth_credentials", 0, { isActive: false }],
+  ["auth_credentials", 1, { isActive: false }],
+  ["class_enrollments", 0, { enrolledAt: NaN }],
+  ["class_lessons", 0, { assignedAt: Date.now() + 600000 }],
+  ["activity_submissions", 0, { submittedAt: Date.now() + 600000 }],
+  ["activity_submissions", 0, { score: 77 }],
+  ["classes", 0, { teacherId: "other" }],
+  ["classes", 0, { _id: "other" }],
+] as const)("does not list ineligible confirmations for %s %i %j", async (table, index, change) => {
+  const { rows, ctx } = store();
+  await attempt(ctx, "guided_practice", "guided");
+  Object.assign(rows[table][index], change);
+  expect(await candidates(ctx)).toEqual([]);
+});
+
+it("distinguishes students with matching names in a pending confirmation", async () => {
+  const { rows, ctx } = store();
+  await attempt(ctx, "guided_practice", "guided");
+  expect(await candidates(ctx)).toMatchObject([{ studentName: "Ari (@student)" }]);
+  rows.class_enrollments.push({ ...rows.class_enrollments[0], status: "withdrawn" });
+  expect(await candidates(ctx)).toEqual([]);
+});
+
+it.each(["guided_practice", "independent_practice"] as const)(
+  "uses dated %s work for the assigned class and current enrollment only",
+  async (mode) => {
+    const { ctx, rows } = store();
+    const week = 7 * 24 * 60 * 60 * 1000;
+    vi.useFakeTimers();
+    const now = Date.now();
+    vi.setSystemTime(now);
+    rows.class_enrollments[0].enrolledAt = now - week;
+    Object.assign(rows.class_lessons[0], { _id: "task", assignedAt: now - week });
+    rows.lesson_versions = [
+      {
+        _id: "v1",
+        lessonId: "lesson",
+        version: 1,
+        title: items["module-1-lesson-1"].title,
+        status: "published",
+      },
+    ];
+    const checks = async () =>
+      (
+        await invoke<unknown, { selected: { checkIns: unknown[] } }>(getTeacherDashboardData, ctx, {
+          teacherId: "teacher",
+        })
+      ).selected.checkIns;
+    const row = { studentId: "student", inactive: true, unfinished: "task" };
+    expect(await checks()).toEqual([row]);
+    const saved = await attempt(ctx, mode, "new");
+    expect(await checks()).toEqual([{ ...row, inactive: false }]);
+    vi.setSystemTime(now + week);
+    if (mode === "guided_practice")
+      await recordTeacherTranslationExposureHandler(ctx, {
+        teacherId: "teacher" as Id<"profiles">,
+        studentId: "student" as Id<"profiles">,
+        classId: "class" as Id<"classes">,
+        submissionId: saved.submissionId,
+        idempotencyKey: "confirmed",
+      });
+    expect(await checks()).toEqual([row]);
+    vi.setSystemTime(now + week + 500);
+    rows.class_enrollments[0].enrolledAt = now + 100;
+    expect(await checks()).toEqual([row]);
+    rows.class_lessons = [];
+    expect(await checks()).toEqual([{ studentId: "student", inactive: true }]);
+  },
+);

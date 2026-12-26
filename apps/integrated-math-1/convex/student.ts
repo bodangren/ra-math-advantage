@@ -266,7 +266,11 @@ export async function membership(
 }
 
 // One activity per published edition and assignment. Personal practice never shares a class activity.
-async function findActivity(ctx: QueryCtx, versionId: Id<"lesson_versions">, assignment?: string) {
+export async function findActivity(
+  ctx: QueryCtx,
+  versionId: Id<"lesson_versions">,
+  assignment?: string,
+) {
   const stableActivityId = "im1.lesson-check." + versionId + "." + (assignment ?? "personal");
   const rows = await ctx.db
     .query("activities")
@@ -388,7 +392,7 @@ function advance(
   return { stage, answer, correct, usedHint, worked };
 }
 
-function verifiedAttempt(item: Item, row: Doc<"activity_submissions">) {
+export function verifiedAttempt(item: Item, row: Doc<"activity_submissions">) {
   const parsed = practiceSubmissionEnvelopeSchema.safeParse(row.submissionData);
   if (
     !parsed.success ||

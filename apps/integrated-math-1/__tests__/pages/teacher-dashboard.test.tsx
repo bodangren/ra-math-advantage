@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import TeacherDashboard from "@/app/teacher/dashboard/page";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
@@ -21,32 +21,77 @@ vi.mock("@/components/teacher/ClassAnswers", () => ({
   ),
 }));
 vi.mock("@/app/teacher/dashboard/actions", () => ({ createClass: vi.fn(), assignLesson: vi.fn() }));
-it("previews the three lesson prompts before any Guided submissions exist", async () => {
+it("starts with My classes and explains how to start without a class", async () => {
   vi.mocked(requireTeacherSessionClaims).mockResolvedValue({ sub: "teacher" } as never);
+  vi.mocked(fetchInternalQuery).mockResolvedValue({ classes: [], selected: null });
+  render(await TeacherDashboard());
+  expect(screen.getByRole("heading", { name: "My classes", level: 1 })).toBeVisible();
+  expect(screen.getByText("Create a class to see student work.")).toBeVisible();
+  expect(
+    screen.queryByText(/Back to Home|Preview Lesson 1.1|Skill review|Practice review|👨‍🏫/),
+  ).toBeNull();
+  expect(screen.getByRole("link", { name: "Review tests and retakes" })).toHaveAttribute(
+    "href",
+    "/teacher/assessments",
+  );
+});
+
+it("links the selected class to pending confirmations, unfinished assignments and inactive students", async () => {
+  vi.mocked(requireTeacherSessionClaims).mockResolvedValue({ sub: "teacher" } as never);
+  const cls = { id: "class", name: "Algebra" };
   vi.mocked(fetchInternalQuery).mockImplementation(async (ref) =>
-    ref === "classes" ? { classes: [], selected: null } : [],
+    ref === "classes"
+      ? {
+          classes: [cls],
+          selected: {
+            ...cls,
+            students: [
+              { id: "one", username: "anna1", name: "Anna" },
+              { id: "two", username: "anna2", name: "Anna" },
+            ],
+            checkIns: [
+              { studentId: "one", inactive: false, unfinished: "task" },
+              { studentId: "two", inactive: true },
+            ],
+            assignments: [{ id: "task", slug: "module-1-lesson-1", title: "Numbers" }],
+            available: [],
+          },
+        }
+      : [
+          {
+            classId: cls.id,
+            className: cls.name,
+            studentId: "one",
+            submissionId: "pending",
+            studentName: "Anna",
+            lessonTitle: "Numbers",
+            answer: "10",
+            submittedAt: 1,
+            score: 0,
+            maxScore: 1,
+          },
+        ],
   );
   render(await TeacherDashboard());
-
-  const summary = screen.getByText("Preview Lesson 1.1 practice");
-  const details = summary.closest("details")!;
-  expect(summary.tagName).toBe("SUMMARY");
-  expect(details).not.toHaveAttribute("open");
-  const preview = within(details);
-  expect(preview.getByText("Skill review · draft")).toBeInTheDocument();
-  expect(preview.getByText("Practice review · draft")).toBeInTheDocument();
-  for (const [mode, phrase] of [
-    ["Worked", "the sum of 16 and 17, divided by 12"],
-    ["Guided", "the sum of 9 and 11, divided by 10"],
-    ["Independent", "the product of 17 and the difference between 25 and 7"],
-  ]) {
-    const item = preview.getByText(mode).closest("li")!;
-    expect(item).toHaveTextContent(`Write a numerical expression for “${phrase}”`);
-  }
-  expect(details).toHaveTextContent(/group/i);
-  expect(details).toHaveTextContent(/new expression/i);
-  expect(details.textContent).not.toMatch(/\{\{blank|16\s*\+\s*17|25\s*[-−]\s*7/);
-  expect(screen.getByText("No Guided submissions are ready for review.")).toBeInTheDocument();
+  expect(vi.mocked(fetchInternalQuery)).toHaveBeenCalledWith("candidates", {
+    teacherId: "teacher",
+    classId: "class",
+  });
+  const titles = screen.getAllByRole("heading").map((h) => h.textContent);
+  expect(titles.slice(0, 3)).toEqual(["My classes", "To review", "Check in"]);
+  expect(screen.getByRole("link", { name: /Anna.*Confirm guided instruction/i })).toHaveAttribute(
+    "href",
+    "/teacher/dashboard?classId=class&confirmation=pending#guided-answer",
+  );
+  expect(
+    screen.getByRole("link", { name: /Anna.*anna1.*Unfinished.*1.1 Numbers/ }),
+  ).toHaveAttribute("href", "/teacher/dashboard?classId=class&assignment=task#answers");
+  expect(screen.getByRole("link", { name: /Anna.*anna2.*7 days/ })).toHaveAttribute(
+    "href",
+    "#student-two",
+  );
+  expect(screen.queryByText(/overdue|behind/i)).toBeNull();
+  expect(screen.getByText(/No saved class work in 7 days/)).toBeVisible();
 });
 
 it("checks teacher access before loading the dashboard", async () => {
@@ -68,6 +113,7 @@ it("offers available lessons and opens only a selected class assignment", async 
         { id: "one", username: "anna1", name: "Student" },
         { id: "two", username: "anna2", name: "Student" },
       ],
+      checkIns: [],
       joinCode: "test-join-code",
       assignments: [{ id: "task", slug: "module-1-lesson-1", title: "Numbers" }],
       available: [{ slug: "module-3-lesson-2", title: "Equations" }],
@@ -79,6 +125,8 @@ it("offers available lessons and opens only a selected class assignment", async 
       searchParams: Promise.resolve({ classId: "class", assignment, cursor: "next" }),
     });
   const view = render(await page("task"));
+  expect(screen.getByText("No Guided submissions are ready for review.")).toBeVisible();
+  expect(screen.getByText("No check-ins for this class.")).toBeVisible();
   expect(screen.getByLabelText("New class name")).toBeVisible();
   expect(screen.getByText("test-join-code")).toBeVisible();
   fireEvent.click(screen.getByText("Students (2)"));

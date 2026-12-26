@@ -12,6 +12,43 @@ import type { Id } from "@/convex/_generated/dataModel";
 import { requireServerSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 
+import blueprints from "@/curriculum/skill-graph/blueprints.json";
+
+function TranslationPracticePreview() {
+  const blueprint = blueprints.blueprints.find(
+    (item) => item.generatorKey === "1-1-verbal-to-numerical",
+  );
+  const worked = blueprint?.workedExampleSpec?.rendererProps?.template;
+  const guided = blueprint?.guidedPracticeSpec?.rendererProps?.template;
+  const independent = blueprint?.independentPracticeSpec?.rendererProps?.template;
+  if (!worked || !guided || !independent) return null;
+
+  return (
+    <details className="mx-auto mt-8 max-w-2xl rounded-panel border p-4 text-left">
+      <summary className="cursor-pointer font-semibold">Preview Lesson 1.1 practice</summary>
+      <div className="mt-3 space-y-2">
+        <p>
+          Ask which numbers to group before multiplying. Students need a new expression for each
+          independent check. This preview shows the first expression. It does not publish practice
+          or confirm instruction.
+        </p>
+        <ol className="space-y-2">
+          {[
+            ["Worked", worked],
+            ["Guided", guided],
+            ["Independent", independent],
+          ].map(([mode, template]) => (
+            <li key={mode}>
+              <strong>{mode}</strong>
+              <p>{template.replace(": {{blank:expression}}", ".")}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </details>
+  );
+}
+
 async function loadLesson(
   userId: Id<"profiles">,
   slug: string,
@@ -227,6 +264,7 @@ export default async function LessonPage({
                   ))}
                 </details>
               )}
+              {showKey && slug === "module-1-lesson-1" && <TranslationPracticePreview />}
               <LessonPractice
                 key={`${claims.sub}:${slug}:${assignment ?? ""}`}
                 slug={slug}

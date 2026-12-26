@@ -4,6 +4,8 @@ import {
   type MutationCtx,
   type QueryCtx,
 } from "./_generated/server";
+import { activeProfile } from "./auth";
+import { membership } from "./student";
 import { ConvexError, v } from "convex/values";
 import type { Doc, Id } from "./_generated/dataModel";
 import {
@@ -501,8 +503,54 @@ export const recordTeacherTranslationExposure = internalMutation({
   handler: recordTeacherTranslationExposureHandler,
 });
 
+async function approvedPractice(ctx: QueryCtx, mode: "guided_practice" | "independent_practice") {
+  const [activity, duplicate] = await ctx.db
+    .query("activities")
+    .withIndex("by_stable_activity_id", (q) =>
+      q.eq("stableActivityId", IM1_TRANSLATION_NODE_ID + "." + mode),
+    )
+    .take(2);
+  return !duplicate &&
+    activity?.approval?.status === "approved" &&
+    activity.masteryNodeId === IM1_TRANSLATION_NODE_ID &&
+    activity.learningEvidenceMode === mode &&
+    activity.componentKey === "fill-in-the-blank"
+    ? activity
+    : null;
+}
+
+// Pilot submissions have no class ID. Use the same membership and assignment dates as confirmations.
+export async function translationWork(
+  ctx: QueryCtx,
+  roster: Map<Id<"profiles">, number>,
+  assignedAt: number,
+  now: number,
+) {
+  const dates = new Map<Id<"profiles">, number>();
+  if (!isTranslationPilotPublished()) return dates;
+  for (const mode of ["guided_practice", "independent_practice"] as const) {
+    const activity = await approvedPractice(ctx, mode);
+    if (!activity) continue;
+    await Promise.all(
+      Array.from(roster, async ([id, enrolled]) => {
+        const row = await lastAttempt(ctx, id, activity._id);
+        if (
+          row &&
+          row.submittedAt >= Math.max(assignedAt, enrolled) &&
+          row.submittedAt <= now &&
+          verifiedPilotGrade(row, activity) &&
+          (await matchingPilotEvidence(ctx, row, activity))
+        ) {
+          dates.set(id, Math.max(dates.get(id) ?? 0, row.submittedAt));
+        }
+      }),
+    );
+  }
+  return dates;
+}
+
 export const getTeacherTranslationExposureCandidates = internalQuery({
-  args: { teacherId: v.id("profiles") },
+  args: { teacherId: v.id("profiles"), classId: v.id("classes") },
   returns: v.array(
     v.object({
       classId: v.id("classes"),
@@ -519,83 +567,79 @@ export const getTeacherTranslationExposureCandidates = internalQuery({
   ),
   handler: async (ctx, args) => {
     if (!isTranslationPilotPublished()) return [];
-    const teacher = await ctx.db.get(args.teacherId);
-    if (!teacher || teacher.role !== "teacher") return [];
-    const classes = (
-      await ctx.db
-        .query("classes")
-        .withIndex("by_teacher", (q) => q.eq("teacherId", args.teacherId))
-        .collect()
-    ).filter((row) => !row.archived);
+    const teacher = await activeProfile(ctx, args.teacherId);
+    if (teacher?.role !== "teacher") return [];
+    const classroom = await ctx.db.get(args.classId);
+    if (!classroom || classroom.teacherId !== teacher._id || classroom.archived) return [];
+    const now = Date.now();
     const lesson = await ctx.db
       .query("lessons")
       .withIndex("by_slug", (q) => q.eq("slug", "module-1-lesson-1"))
       .unique();
     if (!lesson) return [];
-    const guided = await ctx.db
-      .query("activities")
-      .withIndex("by_stable_activity_id", (q) =>
-        q.eq("stableActivityId", `${IM1_TRANSLATION_NODE_ID}.guided_practice`),
+    const guided = await approvedPractice(ctx, "guided_practice");
+    if (!guided) return [];
+    const result = [];
+
+    const assignment = await ctx.db
+      .query("class_lessons")
+      .withIndex("by_class_and_lesson", (q) =>
+        q.eq("classId", classroom._id).eq("lessonId", lesson._id),
       )
       .unique();
     if (
-      !guided ||
-      guided.approval?.status !== "approved" ||
-      guided.masteryNodeId !== IM1_TRANSLATION_NODE_ID ||
-      guided.learningEvidenceMode !== "guided_practice" ||
-      guided.componentKey !== "fill-in-the-blank"
+      !assignment ||
+      !Number.isSafeInteger(assignment.assignedAt) ||
+      assignment.assignedAt < 0 ||
+      assignment.assignedAt > now
     )
       return [];
-    const result = [];
-    for (const classroom of classes) {
-      const assignment = await ctx.db
-        .query("class_lessons")
-        .withIndex("by_class_and_lesson", (q) =>
-          q.eq("classId", classroom._id).eq("lessonId", lesson._id),
+    const enrollments = await ctx.db
+      .query("class_enrollments")
+      .withIndex("by_class_and_status", (q) =>
+        q.eq("classId", classroom._id).eq("status", "active"),
+      )
+      .order("desc")
+      .take(200);
+    for (const enrollment of enrollments) {
+      const student = await activeProfile(ctx, enrollment.studentId);
+      if (student?.role !== "student" || student.organizationId !== teacher.organizationId)
+        continue;
+      const since = await membership(ctx, student, classroom, assignment.assignedAt);
+      if (since === null || !Number.isSafeInteger(since) || since > now) continue;
+      const submissions = await ctx.db
+        .query("activity_submissions")
+        .withIndex("by_user_and_activity", (q) =>
+          q.eq("userId", enrollment.studentId).eq("activityId", guided._id),
         )
-        .unique();
-      if (!assignment) continue;
-      const enrollments = (
-        await ctx.db
-          .query("class_enrollments")
-          .withIndex("by_class", (q) => q.eq("classId", classroom._id))
-          .collect()
-      ).filter((row) => row.status === "active");
-      for (const enrollment of enrollments) {
-        const student = await ctx.db.get(enrollment.studentId);
-        if (!student) continue;
-        const submissions = await ctx.db
-          .query("activity_submissions")
-          .withIndex("by_user_and_activity", (q) =>
-            q.eq("userId", enrollment.studentId).eq("activityId", guided._id),
+        .collect();
+      for (const submission of submissions.filter(
+        (row) =>
+          row.submittedAt >= since && row.submittedAt <= now && verifiedPilotGrade(row, guided),
+      )) {
+        const evidence = await ctx.db
+          .query("learning_evidence")
+          .withIndex("by_learner_and_submission_id", (q) =>
+            q.eq("learnerId", enrollment.studentId).eq("submissionId", submission._id),
           )
           .collect();
-        for (const submission of submissions.filter(
-          (row) =>
-            row.gradedAt !== undefined &&
-            row.submittedAt >= Math.max(enrollment.enrolledAt, assignment.assignedAt),
-        )) {
-          const evidence = await ctx.db
-            .query("learning_evidence")
-            .withIndex("by_learner_and_submission_id", (q) =>
-              q.eq("learnerId", enrollment.studentId).eq("submissionId", submission._id),
-            )
-            .collect();
-          if (evidence.some((row) => row.origin === "teacher_led")) continue;
-          const data = submission.submissionData as { rawResponse?: unknown };
-          result.push({
-            classId: classroom._id,
-            studentId: enrollment.studentId,
-            submissionId: submission._id,
-            className: classroom.name,
-            studentName: student.displayName ?? student.username,
-            lessonTitle: lesson.title,
-            answer: typeof data.rawResponse === "string" ? data.rawResponse : "",
-            score: submission.score ?? 0,
-            maxScore: submission.maxScore ?? 1,
-            submittedAt: submission.submittedAt,
-          });
-        }
+        if (evidence.some((row) => row.origin === "teacher_led")) continue;
+        const data = submission.submissionData as { rawResponse?: unknown };
+        result.push({
+          classId: classroom._id,
+          studentId: enrollment.studentId,
+          submissionId: submission._id,
+          className: classroom.name,
+          studentName:
+            student.displayName?.trim() && student.displayName !== student.username
+              ? student.displayName.trim() + " (@" + student.username + ")"
+              : student.username,
+          lessonTitle: lesson.title,
+          answer: typeof data.rawResponse === "string" ? data.rawResponse : "",
+          score: submission.score ?? 0,
+          maxScore: submission.maxScore ?? 1,
+          submittedAt: submission.submittedAt,
+        });
       }
     }
     return result;
