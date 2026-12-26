@@ -305,8 +305,14 @@ describe("Lesson progress after a save", () => {
       vi.mocked(skipPhaseRequest).mockResolvedValue({ success: true, nextPhaseUnlocked: true });
       render(<LessonRenderer {...defaultProps} phases={locked} checks={lessonChecks["1.5"]} />);
       expect(phase(2)).toBeDisabled();
-      fireEvent.click(screen.getByRole("button", { name: action }));
+      const work = document.getElementById("lesson-work")!;
+      work.scrollIntoView = vi.fn();
+      const save = screen.getByRole("button", { name: action });
+      save.focus();
+      await userEvent.keyboard("{Enter}");
       await screen.findByRole("button", { name: "Phase 2: Learn (current)" });
+      expect(work).toHaveFocus();
+      expect(work.scrollIntoView).toHaveBeenCalledWith({ block: "start" });
       expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "33");
       expect(phase(1)).toHaveAccessibleName(action === "Skip" ? /skipped/ : /completed/);
       expect(phase(3)).toBeDisabled();
@@ -378,11 +384,50 @@ describe("Lesson progress after a save", () => {
     expect(phase(3)).toBeDisabled();
   });
 
+  it.each([true, false])(
+    "closes a gap before saved work with later work remaining: %s",
+    async (more) => {
+      vi.mocked(completePhaseRequest).mockResolvedValue({ success: true, nextPhaseUnlocked: true });
+      const onLessonComplete = vi.fn();
+      render(
+        <LessonRenderer
+          {...defaultProps}
+          nextLesson={{ number: "1.2", title: "Rates", slug: "module-1-lesson-2" }}
+          onLessonComplete={onLessonComplete}
+          phases={[
+            { ...locked[0], status: "skipped" },
+            { ...locked[1], status: "available" },
+            { ...locked[2], status: "completed", completed: true },
+            ...(more ? [{ ...locked[2], phaseNumber: 4, phaseId: "p4" }] : []),
+          ]}
+        />,
+      );
+      expect(phase(2)).toHaveAttribute("aria-current", "step");
+      await userEvent.click(screen.getByRole("button", { name: "Mark Complete" }));
+      expect(phase(3)).toHaveAccessibleName(/completed/);
+      if (more) {
+        expect(phase(4)).toBeEnabled();
+        expect(phase(4)).toHaveAttribute("aria-current", "step");
+        expect(document.getElementById("lesson-work")).toHaveFocus();
+        expect(onLessonComplete).not.toHaveBeenCalled();
+      } else {
+        expect(screen.getByTestId("lesson-complete-screen")).toHaveFocus();
+        expect(screen.getByText("1 optional phase skipped")).toBeVisible();
+        expect(screen.getByRole("link", { name: /Next lesson/ })).toHaveAttribute(
+          "href",
+          "/student/lesson/module-1-lesson-2",
+        );
+        expect(onLessonComplete).toHaveBeenCalledExactlyOnceWith(defaultProps.lessonId);
+      }
+    },
+  );
+
   it("keeps the next phase locked after a failed save", async () => {
     vi.mocked(completePhaseRequest).mockRejectedValueOnce(new Error("Try again"));
     render(<LessonRenderer {...defaultProps} phases={locked} />);
     fireEvent.click(screen.getByRole("button", { name: "Mark Complete" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("Try again");
+    expect(document.getElementById("lesson-work")).not.toHaveFocus();
     expect(phase(2)).toBeDisabled();
     expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "0");
   });

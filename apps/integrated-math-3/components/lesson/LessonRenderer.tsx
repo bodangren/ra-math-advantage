@@ -69,6 +69,10 @@ const exampleActions: Partial<Record<PhaseType, string>> = {
   independent_practice: "Try alone",
 };
 
+function unfinished(phase: LessonPhase) {
+  return phase.status !== "completed" && phase.status !== "skipped";
+}
+
 export interface LessonRendererProps {
   lessonId: string;
   lessonTitle: string;
@@ -108,12 +112,7 @@ export function LessonRenderer({
   // A save can close a gap before phases the student already completed.
   const phases = useMemo(() => {
     if (!serverPhases.some((phase) => savedPhases.has(phase.phaseId))) return serverPhases;
-    const next = serverPhases.find(
-      (phase) =>
-        !savedPhases.has(phase.phaseId) &&
-        phase.status !== "completed" &&
-        phase.status !== "skipped",
-    );
+    const next = serverPhases.find((phase) => !savedPhases.has(phase.phaseId) && unfinished(phase));
     return serverPhases.map((phase) => {
       const status = savedPhases.get(phase.phaseId);
       if (status) return { ...phase, status, completed: status === "completed" };
@@ -416,8 +415,18 @@ export function LessonRenderer({
     };
   }, [workedSource]);
 
+  const lessonWork = useRef<HTMLDivElement>(null);
+  const focusAfterAdvance = useRef<number | null>(null);
+  useLayoutEffect(() => {
+    if (focusAfterAdvance.current === activePhaseNumber) {
+      lessonWork.current?.focus({ preventScroll: true });
+      lessonWork.current?.scrollIntoView?.({ block: "start" });
+    }
+    focusAfterAdvance.current = null;
+  }, [activePhaseNumber]);
+
   const openPhase = useCallback(
-    (number: number) => {
+    (number: number, focusWork = false) => {
       if (number !== activePhaseNumber && hasPendingGraph) {
         if (
           !window.confirm(
@@ -427,6 +436,7 @@ export function LessonRenderer({
           return;
         setPendingGraphs([]);
       }
+      if (focusWork) focusAfterAdvance.current = number;
       setShowLessonComplete(false);
       setActivePhaseNumber(number);
     },
@@ -705,10 +715,11 @@ export function LessonRenderer({
       if ((status === "completed" || status === "skipped") && activePhase) {
         setSavedPhases((prev) => new Map(prev).set(activePhase.phaseId, status));
         if (canAdvanceFrom.current !== activePhase.phaseId) return;
-        const idx = phases.findIndex((p) => p.phaseNumber === activePhase.phaseNumber);
-        if (idx < phases.length - 1) {
+        const next = phases.find((p) => p.phaseId !== activePhase.phaseId && unfinished(p));
+        if (next) {
+          focusAfterAdvance.current = next.phaseNumber;
           setActivePhaseNumber((current) =>
-            current === activePhase.phaseNumber ? phases[idx + 1].phaseNumber : current,
+            current === activePhase.phaseNumber ? next.phaseNumber : current,
           );
         } else {
           setShowLessonComplete(true);
@@ -732,7 +743,6 @@ export function LessonRenderer({
 
   const isTeachingMode = mode === "teaching";
   const activeIndex = phases.indexOf(activePhase);
-  const lessonWork = useRef<HTMLDivElement>(null);
 
   if (isLoading) {
     return (
@@ -965,9 +975,7 @@ export function LessonRenderer({
                   disabled={!phase || phase.disabled}
                   onClick={() => {
                     if (!phase || phase.disabled) return;
-                    openPhase(phase.phaseNumber);
-                    lessonWork.current?.focus();
-                    lessonWork.current?.scrollIntoView?.({ block: "start" });
+                    openPhase(phase.phaseNumber, true);
                   }}
                 >
                   {label}

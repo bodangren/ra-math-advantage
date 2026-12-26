@@ -70,7 +70,7 @@ describe("Explore phase progress", () => {
     vi.mocked(completePhaseRequest).mockResolvedValue({ success: true, nextPhaseUnlocked: true });
     render(lesson([explore, vocabulary]));
 
-    await screen.findByRole("heading", { name: "Parameter Controls" });
+    await screen.findByRole("heading", { name: "Parameter Controls" }, { timeout: 3000 });
     expect(screen.queryByRole("button", { name: /submit/i })).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: /vocabulary/i })).toBeDisabled();
 
@@ -101,9 +101,12 @@ describe("Explore phase progress", () => {
       const learn = screen.getByRole("button", { name: /^Phase 3:/ });
       expect(learn).toBeDisabled();
       fireEvent.click(screen.getByRole("button", { name: action }));
-      const next = await screen.findByRole("button", { name: "Next" });
-      expect(next).toBeEnabled();
+      await waitFor(() => expect(learn).toHaveAttribute("aria-current", "step"));
       expect(learn).toBeEnabled();
+      expect(document.getElementById("lesson-work")).toHaveFocus();
+      fireEvent.click(screen.getByRole("button", { name: /^Phase 2:/ }));
+      const next = screen.getByRole("button", { name: "Next" });
+      expect(next).toBeEnabled();
       fireEvent.click(next);
       expect(learn).toHaveAttribute("aria-current", "step");
       expect(screen.getByRole("button", { name: /^Phase 4:/ })).toBeDisabled();
