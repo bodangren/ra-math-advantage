@@ -3,6 +3,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { LessonMarkdownRenderer } from "@math-platform/lesson-renderer/markdown";
 import { expect, it } from "vitest";
+import instructions from "../../curriculum/lesson-instructions.json";
 import { database, invoke } from "../helpers/database";
 
 it.each(Array.from({ length: 14 }, (_, i) => i + 1))(
@@ -15,6 +16,9 @@ it.each(Array.from({ length: 14 }, (_, i) => i + 1))(
       .map((s) => (s.content as { markdown?: string }).markdown)
       .filter(Boolean);
     expect(sections.length).toBeGreaterThan(0);
+    for (const [slug, notes] of Object.entries(instructions)) {
+      if (slug.startsWith("module-" + number + "-")) sections.push(...Object.values(notes));
+    }
     for (const content of sections) {
       if (!content) continue;
       expect(content).not.toMatch(/^[ \t]*[\[\]][ \t]*$/m);

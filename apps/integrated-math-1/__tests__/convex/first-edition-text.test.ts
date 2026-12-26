@@ -170,3 +170,78 @@ it("leaves customized math sections alone even when the rest of the edition matc
   const shown = await t.read(name);
   expect(shown.phases.find((p) => p.phaseNumber === Number(phase))?.sections).toEqual([markdown]);
 });
+
+it("gives direct instructions and real mixed exercises in every published IM1 lesson", async () => {
+  const t = await setup();
+  expect(t.tables.lessons).toHaveLength(93);
+  for (const { slug } of t.tables.lessons) {
+    const lesson = await t.read(slug as Slug);
+    const sections = lesson.phases.flatMap((p) => p.sections);
+    const mixed = sections.filter((text) => text.startsWith("## Mixed Exercises"));
+    expect(mixed, String(slug)).toHaveLength(1);
+    expect(mixed[0], String(slug)).toMatch(/^1\. .+\n2\. /m);
+    for (const text of sections) {
+      expect(text, String(slug)).not.toMatch(
+        /\bStudents |\bThey (consider|explore|discuss)|\b[Pp]roblems include|\b[Pp]ractice involves|\b[Tt]he mixed exercises|\bworksheet\b|ask students to/,
+      );
+    }
+  }
+});
+
+it("keeps the original mixed problems, numerical data and inquiry questions", async () => {
+  const t = await setup();
+  for (const [name, fragments] of [
+    ["module-1-lesson-1", ["2, 4", "Make 30", "Tyrell", "Sanchez"]],
+    ["module-1-lesson-3", ["multiplicative identity", "3(22-21)"]],
+    ["module-1-lesson-6", ["6.66", "gross monthly income", "12 months", "one row"]],
+    ["module-2-lesson-4", ["6.78j - 5.2", "4.33j + 2.15", "h=4"]],
+    [
+      "module-2-lesson-7",
+      ["sample exchange rate", "\\approx 0.4536", "\\approx 0.39", "\\approx 1.094"],
+    ],
+    ["module-4-lesson-1", ["bone length in centimeters"]],
+    ["module-4-lesson-5", ["a_1 = 124", "128 - 56 = 72"]],
+    ["module-5-lesson-2", ["distinct nonvertical lines", "chirps per minute"]],
+    ["module-7-lesson-2", ["17.72", "45", "7:5", "infinitely many solutions"]],
+    ["module-8-lesson-4", ["0.98", "faster decay"]],
+    ["module-9-lesson-2", ["Which Graph Best Tells the Story?", "Inquiry Question"]],
+    ["module-9-lesson-7", ["Joint percentage", "22.5"]],
+    ["module-10-lesson-4", ["M(-4, 9)", "Y(0, 6)"]],
+    ["module-12-lesson-8", ["A trail rises from 42 m to 57 m"]],
+    ["module-14-lesson-4", ["Do the 5 cm sides correspond?"]],
+    ["module-14-lesson-2", ["a different pair", "angle Z"]],
+  ] as const) {
+    const text = (await t.read(name)).phases.flatMap((p) => p.sections).join("\n");
+    for (const fragment of fragments) expect(text, name).toContain(fragment);
+  }
+});
+
+it("leaves custom instructions, descriptions and later editions alone", async () => {
+  const t = await setup();
+  const name = "module-9-lesson-2";
+  const r = t.rows(name);
+  const original = (r.section(2).content as { markdown: string }).markdown;
+  const read = async () =>
+    (await t.read(name)).phases.find((p) => p.phaseNumber === 2)!.sections[0];
+  const custom = original + " Students use my data.";
+  r.section(2).content = { markdown: custom };
+  expect(await read()).toEqual(custom);
+  r.section(2).content = { markdown: original };
+  r.version.version = 2;
+  expect(await read()).toEqual(original);
+  r.version.version = 1;
+  r.version.description = "Another edition";
+  expect(await read()).toEqual(original);
+});
+
+it("uses corresponding sides and the nonincluded side for angle-angle-side proofs", async () => {
+  const t = await setup();
+  const phases = (await t.read("module-14-lesson-4")).phases;
+  const example = (n: number) => phases.find((p) => p.phaseNumber === n)!.sections[0];
+  expect(example(4)).toContain("Choose D where the angle bisector of angle ABC meets AC.");
+  expect(example(4)).toContain(String.raw`\overline{RT} \cong \overline{UT}`);
+  expect(example(4)).toContain(String.raw`\overline{CB} \cong \overline{CD}`);
+  expect(example(6)).toContain("P lies between M and R and between S and Q.");
+  expect(example(6)).toContain(String.raw`\angle DFG \cong \angle FDE`);
+  expect(example(6)).toContain(String.raw`\overline{DF} \cong \overline{FD}`);
+});

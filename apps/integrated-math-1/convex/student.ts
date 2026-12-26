@@ -2,6 +2,7 @@ import type { Doc, Id } from "./_generated/dataModel";
 import { numericAnswer, practiceSubmissionEnvelopeSchema } from "@math-platform/practice-core";
 import { checkpointReview, lessonPractice, practiceQuestion } from "../lib/lesson-practice";
 import tasks from "../curriculum/lesson-practice.json";
+import instructions from "../curriculum/lesson-instructions.json";
 import { internalQuery, internalMutation, type QueryCtx } from "./_generated/server";
 import { v, ConvexError, type Infer } from "convex/values";
 import { activeProfile } from "./auth";
@@ -85,8 +86,8 @@ export async function publishedLesson(ctx: QueryCtx, slug: string) {
   return { lesson: lessons[0], published };
 }
 
-// Only replace unedited sections of the first edition. Both earlier texts
-// can occur in the same class. Keep stored text, assignment IDs and scores.
+// Match each unedited first-edition section to its current or earlier seed text.
+// Leave saved sections, assignment IDs and scores unchanged.
 const correctedLessons = [
   ...module1,
   ...module2,
@@ -113,9 +114,12 @@ async function lessonNotes(ctx: QueryCtx, published: Doc<"lesson_versions">, slu
   const math: Record<string, string> | undefined = slug
     ? previousMath[slug as keyof typeof previousMath]
     : undefined;
+  const directions: Record<string, string> | undefined = slug
+    ? instructions[slug as keyof typeof instructions]
+    : undefined;
   const source =
     published.version === 1 &&
-    (previous || math) &&
+    (previous || math || directions) &&
     correctedLessons.find(
       (l) =>
         l.slug === slug && l.title === published.title && l.description === published.description,
@@ -148,7 +152,6 @@ async function lessonNotes(ctx: QueryCtx, published: Doc<"lesson_versions">, slu
         rows.length === 1 &&
         row.sequenceOrder === 1 &&
         typeof markdown === "string" &&
-        (markdown === previous?.[phase.phaseNumber] || markdown === math?.[phase.phaseNumber]) &&
         Object.keys(row.content).length === 1 &&
         phase.metadata === undefined
       ) {
@@ -160,8 +163,14 @@ async function lessonNotes(ctx: QueryCtx, published: Doc<"lesson_versions">, slu
             p.estimatedMinutes === phase.estimatedMinutes,
         );
         const corrected = expected?.sections[0];
-        if (corrected?.sectionType === "text" && expected?.sections.length === 1)
-          markdown = corrected.content.markdown;
+        if (
+          corrected?.sectionType === "text" &&
+          expected?.sections.length === 1 &&
+          (markdown === corrected.content.markdown ||
+            markdown === previous?.[phase.phaseNumber] ||
+            markdown === math?.[phase.phaseNumber])
+        )
+          markdown = directions?.[phase.phaseNumber] ?? corrected.content.markdown;
       }
       if (typeof markdown !== "string") continue;
       // The source worksheets include editorial notes after the exercise text.
