@@ -887,6 +887,42 @@ describe("lesson practice receipt", () => {
     expect(complete).not.toHaveBeenCalled();
   });
 
+  it("identifies an older retry at the score and directs the student to reload", async () => {
+    const load = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(Response.json({ receipt: null }));
+    try {
+      const submit = vi
+        .fn()
+        .mockRejectedValueOnce(new Error("Lost response"))
+        .mockResolvedValueOnce({ ...receipt, readOnly: true, superseded: true });
+      render(
+        <Lesson11PracticeActivity
+          activityId="one"
+          mode="guided"
+          fields={fields}
+          onSubmissionRestored={vi.fn()}
+          onSubmit={submit}
+        />,
+      );
+      fireEvent.change(await screen.findByLabelText("First answer"), { target: { value: "7" } });
+      fireEvent.change(screen.getByLabelText("Second answer"), { target: { value: "4" } });
+      fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+      fireEvent.click(await screen.findByRole("button", { name: "Retry submission" }));
+      const score = await screen.findByRole("status");
+      expect(score).toHaveTextContent(/Score 1 of 2.*newer answer.*reload the lesson/i);
+      expect(score).toHaveFocus();
+      expect(screen.getByLabelText("Second answer")).toHaveValue("4");
+      expect(screen.getByLabelText("Second answer")).toBeDisabled();
+      expect(screen.queryByText(/answer key/i)).toBeNull();
+      expect(screen.queryByRole("button", { name: "Correct my answers" })).toBeNull();
+      expect(screen.queryByRole("button", { name: "Submit responses" })).toBeNull();
+      expect(submit.mock.calls[1]).toEqual(submit.mock.calls[0]);
+    } finally {
+      load.mockRestore();
+    }
+  });
+
   it("shows a saved grade without offering a correction when the exercise has changed", async () => {
     const load = vi
       .spyOn(globalThis, "fetch")

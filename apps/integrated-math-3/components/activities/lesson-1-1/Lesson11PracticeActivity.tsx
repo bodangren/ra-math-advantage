@@ -1528,6 +1528,7 @@ export function Lesson11PracticeActivity({
           className="scroll-mt-24 rounded-lg bg-secondary px-4 py-3 text-xl font-semibold text-secondary-foreground"
         >
           {receipt ? `Score ${receipt.score} of ${receipt.maxScore}` : "Responses submitted."}
+          {receipt?.superseded && " A newer answer is saved. Reload the lesson to see it."}
         </p>
       )}
       {prompt && <LessonMarkdownRenderer content={prompt} />}
@@ -1858,10 +1859,10 @@ export function Lesson11PracticeActivity({
             : "We could not save your responses. Try again."}
         </p>
       )}
-      {mode === "practice" && receipt?.comparison && (
+      {mode === "practice" && !receipt?.superseded && receipt?.comparison && (
         <AttemptComparison comparison={receipt.comparison} />
       )}
-      {mode === "practice" && (
+      {mode === "practice" && !receipt?.superseded && (
         <StepProgress
           steps={receipt?.stepProgress}
           student={saved && !receipt?.readOnly}
@@ -1869,6 +1870,7 @@ export function Lesson11PracticeActivity({
         />
       )}
       {mode === "practice" &&
+        !receipt?.superseded &&
         (receipt?.followUp ? (
           <details key={activityId}>
             <summary className="cursor-pointer py-2 font-medium text-primary">
@@ -1905,7 +1907,7 @@ export function Lesson11PracticeActivity({
             Practice this step · {optionalCheck.title}
           </button>
         )}
-      {receipt?.readOnly && <p role="status">{LESSON_PRACTICE_CHANGED}</p>}
+      {receipt?.readOnly && !receipt.superseded && <p role="status">{LESSON_PRACTICE_CHANGED}</p>}
     </form>
   );
 }

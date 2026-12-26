@@ -937,6 +937,55 @@ describe("isolated staged long-division evidence", () => {
     }
   });
 
+  it("replays a superseded guided graph as an earlier result without replacing the correction", async () => {
+    const setup = fixture();
+    const example = AUTHORED_LESSON_EXAMPLES["1.1"][0];
+    setup.rows("activities")[0] = {
+      ...setup.rows("activities")[0],
+      stableActivityId: "math.im3.lesson.1.1.example-1.guided",
+      props: publicLesson11Practice(example.guided),
+    };
+    const graph = (range: string, key: string) => {
+      const submissionData = buildPracticeSubmissionEnvelope({
+        activityId,
+        mode: "guided_practice",
+        answers: {
+          axis: "x=2",
+          vertex: "(2,-3)",
+          domain: "R",
+          range,
+          offsets: ["1", "2"],
+          table: ["1", "-2", "-3", "-2", "1"],
+          plot: [1, -2, -3, -2, 1].map((y, x) => ({ x, y })),
+        },
+      });
+      return new Request("http://localhost/api/activities/submit", {
+        method: "POST",
+        headers: { "Idempotency-Key": key, "content-type": "application/json" },
+        body: JSON.stringify(submissionData),
+      });
+    };
+    const original = graph("y>=3", "original");
+    const first = await (await POST(original.clone())).json();
+    expect(first.receipt).toMatchObject({ score: 6, maxScore: 7 });
+    expect(await (await POST(original.clone())).json()).toEqual(first);
+    const correction = graph("y>=-3", "correction");
+    const latest = await (await POST(correction.clone())).json();
+    expect(latest.receipt).toMatchObject({ score: 7, maxScore: 7 });
+    expect(latest.receipt).not.toHaveProperty("readOnly");
+    const saved = structuredClone(setup.rows("activity_submissions"));
+    const replay = await (await POST(original)).json();
+    expect(replay).toEqual({
+      ...first,
+      receipt: { ...first.receipt, readOnly: true, superseded: true },
+    });
+    expect((await POST(graph("y>=-3", "original"))).status).toBe(409);
+    expect(await (await POST(correction)).json()).toEqual(latest);
+    expect((await (await GET(receiptRequest())).json()).receipt).toEqual(latest.receipt);
+    expect(setup.rows("activity_submissions")).toEqual(saved);
+    expect(setup.scheduled).toHaveLength(1);
+  });
+
   it("checks table inputs and point counts before it shows the paper task", async () => {
     const setup = fixture();
     setup.rows("activities")[0].stableActivityId = "math.im3.lesson.1.1.example-1.independent";

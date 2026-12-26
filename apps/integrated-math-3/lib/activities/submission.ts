@@ -221,6 +221,7 @@ export interface LessonPracticeReceipt {
   };
   followUp?: Pick<LessonPracticeReceipt, "review" | "otherReviews" | "writtenReview" | "parts">;
   readOnly?: true;
+  superseded?: true;
   review?: keyof typeof reviewChecks;
   otherReviews?: (keyof typeof reviewChecks)[];
   writtenReview?: {

@@ -2513,8 +2513,17 @@ async function legacySubmitActivityHandler(ctx: MutationCtx, args: LegacySubmiss
       activity.componentKey === LESSON11_COMPONENT
         ? await lessonPracticeReceipt(ctx, activity, existingSubmission)
         : null;
+    // A retry keeps its original grade, even if another tab saved a correction.
+    const latest = receipt && (await latestLessonSubmission(ctx, args.userId, args.activityId));
+    const superseded = latest && latest._id !== existingSubmission._id;
     return {
-      ...(receipt ? { receipt } : {}),
+      ...(receipt
+        ? {
+            receipt: superseded
+              ? { ...receipt, readOnly: true as const, superseded: true as const }
+              : receipt,
+          }
+        : {}),
       id: existingSubmission._id,
       submissionId: existingSubmission._id,
       score: existingSubmission.score ?? 0,
@@ -2871,6 +2880,7 @@ const lessonPracticeReceiptValidator = v.object({
     }),
   ),
   readOnly: v.optional(v.literal(true)),
+  superseded: v.optional(v.literal(true)),
   comparison: v.optional(
     v.object({
       attempt: v.number(),
@@ -2894,6 +2904,18 @@ const lessonPracticeReceiptValidator = v.object({
   score: v.number(),
   maxScore: v.number(),
 });
+
+function latestLessonSubmission(
+  ctx: QueryCtx,
+  userId: Id<"profiles">,
+  activityId: Id<"activities">,
+) {
+  return ctx.db
+    .query("activity_submissions")
+    .withIndex("by_user_and_activity", (q) => q.eq("userId", userId).eq("activityId", activityId))
+    .order("desc")
+    .first();
+}
 
 async function lessonPracticeReceipt(
   ctx: QueryCtx,
@@ -2982,13 +3004,7 @@ export const shareLessonStep = internalMutation({
     }
     const activity = await ctx.db.get(row.activityId);
     if (activity?.componentKey !== LESSON11_COMPONENT) return false;
-    const latest = await ctx.db
-      .query("activity_submissions")
-      .withIndex("by_user_and_activity", (q) =>
-        q.eq("userId", userId).eq("activityId", row.activityId),
-      )
-      .order("desc")
-      .first();
+    const latest = await latestLessonSubmission(ctx, userId, row.activityId);
     if (!latest) return false;
     const receipt: LessonPracticeReceipt | null = await lessonPracticeReceipt(
       ctx,
@@ -3020,13 +3036,7 @@ export const getLessonPracticeReceipt = internalQuery({
   handler: async (ctx, args) => {
     const activity = await ctx.db.get(args.activityId);
     if (activity?.componentKey !== LESSON11_COMPONENT) return null;
-    const row = await ctx.db
-      .query("activity_submissions")
-      .withIndex("by_user_and_activity", (q) =>
-        q.eq("userId", args.userId).eq("activityId", args.activityId),
-      )
-      .order("desc")
-      .first();
+    const row = await latestLessonSubmission(ctx, args.userId, args.activityId);
     if (!row) return null;
     return lessonPracticeReceipt(ctx, activity, row);
   },
