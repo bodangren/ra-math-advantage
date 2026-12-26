@@ -9141,3 +9141,58 @@ test("flag later IM2 subpart decisions without changing IM3 MAP matches", async 
   assert.equal(await page.textContent("#cohort"),"");
   assert.equal(await cards.count(),0);
 });
+
+test("carry dated IM2 parts into IM3 MAP review without changing the full-standard score", async (t) => {
+  const page = await comparisonPage(t);
+  page.setDefaultTimeout(4000);
+  const click = (name) => page.getByRole("button", {name, exact:true}).click();
+  await click("Student progress");
+  await page.click("#series-review summary");
+  await page.selectOption("#series-target","IM3");
+  await page.fill("#series-key","A");
+  await page.fill("#series-scope","F-IF.C.8");
+  await page.fill("#series-first","2026-04-01");
+  await page.fill("#series-last","2026-06-01");
+  await page.fill("#series-IM3","A,2026-05-01,F-IF.C.8,M");
+  await page.fill("#series-IM2",[
+    "A,2026-05-20,F-IF.C.8b,M",
+    "A,2026-05-10,F-IF.C.8b,D",
+    "A,2026-05-10,HSF-IF.C.8b,D",
+    "A,2026-06-02,F-IF.C.8a,U",
+  ].join("\n"));
+  const option = page.getByRole("checkbox",{name:/Include dated parts/i});
+  const rows = page.locator("#series-export");
+  await click("Compare course decisions");
+  const full = "A\t2026-05-01\tF-IF.C.8\tM";
+  assert.equal(await rows.inputValue(),full);
+  await option.check();
+  const copied = await rows.inputValue();
+  assert.equal(copied,[full,"A\t2026-05-10\tF-IF.C.8b\tD","A\t2026-05-20\tF-IF.C.8b\tM"].join("\n"));
+  assert.match(await page.textContent("#series-summary"),/Current scope of 1 · 1 mastered/);
+  await option.uncheck();
+  assert.equal(await rows.inputValue(),full);
+  await option.check();
+  await page.fill("#series-last","2026-05-18");
+  assert.equal(await rows.inputValue(),"");
+  assert.equal(await option.count(),0);
+  await click("Compare course decisions");
+  assert.equal(await option.isChecked(),false);
+  await option.check();
+  assert.doesNotMatch(await rows.inputValue(),/2026-05-20/);
+  await click("Clear student work");
+  assert.equal(await page.locator("#series-export").inputValue(),"");
+  assert.equal(await option.count(),0);
+  await click("Score comparison");
+  await page.click("#match");
+  await page.selectOption("#score-kind","area");
+  await page.selectOption("#pick","IM3 · Functions");
+  await page.fill("#scope","F-IF.C.8");
+  await page.fill("#work",copied);
+  for (const [date, warn] of [["2026-05-15",true],["2026-05-21",false]]) {
+    await page.fill("#scores","A,"+date+",IM3,1.1,Spring,Functions,210");
+    await page.click("#calc");
+    const summary = await page.innerText("#matches details summary");
+    assert.match(summary,/100%/);
+    assert.equal(summary.includes("Recheck F-IF.C.8"),warn);
+  }
+});

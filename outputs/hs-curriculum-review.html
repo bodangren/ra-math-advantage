@@ -103657,7 +103657,7 @@
         const note = document.createElement("div");
         note.dataset.partDecisions = code;
         note.textContent =
-          "Latest decisions on each part through the second date. These give no credit for the whole standard. They do not enter the totals or combined rows.";
+          "Latest decisions on each part through the second date. These give no credit for the whole standard. They do not enter the totals. You can include them for review in Score comparison.";
         for (const [part, latest] of parts) {
           const line = document.createElement("p");
           const name = reviewedStandard(part)["Common Core"];
@@ -103757,7 +103757,11 @@
       const summary = $("#series-summary");
       const message = $("#series-message");
       const rows = $("#series-export");
+      const includeParts = $("#series-include-parts");
       function clear() {
+        includeParts.checked = false;
+        includeParts.parentElement.hidden = true;
+        includeParts.onchange = null;
         message.textContent = "";
         summary.replaceChildren();
         rows.value = "";
@@ -103857,9 +103861,16 @@
         }
 
         const latestParts = new Map();
+        const partRows = [];
         if ([...parts.values()].some((dates) => dates.size))
-          for (const [code, dates] of parts)
-            latestParts.set(code, [...dates].sort(([a], [b]) => a.localeCompare(b)).at(-1));
+          for (const [code, dates] of parts) {
+            const entries = [...dates].sort(([a], [b]) => a.localeCompare(b));
+            latestParts.set(code, entries.at(-1));
+            for (const [date, decision] of entries)
+              partRows.push(
+                [expected, date, reviewedStandard(code)["Common Core"], decision.status].join("\t"),
+              );
+          }
         const groups = new Map(),
           history = new Map(),
           exported = [];
@@ -103916,6 +103927,12 @@
           else message.textContent += " Open F-IF.C.8 to review the separate parts.";
         }
         showStrands(summary, groups, history);
+        if (partRows.length) {
+          includeParts.parentElement.hidden = false;
+          includeParts.onchange = () => {
+            rows.value = (includeParts.checked ? exported.concat(partRows) : exported).join("\n");
+          };
+        }
         rows.value = exported.join("\n");
         rows.parentElement.hidden = false;
       };
@@ -104101,6 +104118,9 @@
             <p class="small">APPC means AP Precalculus. Course labels show curriculum coverage. Skill status describes the graph review. Check each shared skill in the original work. A partial task cannot establish a whole skill. This comparison cannot grant credit or change placement.</p>
             <p role="status" id="series-message"></p>
             <div id="series-summary"></div>
+            <label hidden><input type="checkbox" id="series-include-parts" autocomplete="off" aria-controls="series-export">
+              Include dated parts of F-IF.C.8 for Score comparison. Select this to check for a later weakness. Copy the rows once. The parts give no extra credit.
+            </label>
             <label hidden>Combined decision rows for Score comparison
               <textarea id="series-export" rows="5" readonly autocomplete="off" spellcheck="false"></textarea>
               Copy these rows before changing tabs. In Score comparison, select Match dated records. Include all decisions through the day before the test. A gap adds no row. A dated U replaces an earlier decision and can exclude a test.
@@ -104838,7 +104858,7 @@
               : "Use a verified area point score in Rasch units (RIT). If the export gives an interval, select Area RIT range.");
         if (codes.includes("F-IF.C.8"))
           $("#format").textContent +=
-            " If F-IF.C.8 is in scope, paste dated F-IF.C.8a and F-IF.C.8b decisions separately in Reviewed independent evidence. Combined rows omit these parts. Use each decision once. The parts can flag a need to recheck mastery. Only the full standard enters the calculation.";
+            " If F-IF.C.8 is in scope, check F-IF.C.8a and F-IF.C.8b separately. In Student progress, select Include dated parts before you copy the combined rows. Otherwise, add the dated parts to Reviewed independent evidence. Use each decision once. The parts can flag a need to recheck mastery. Only the full standard enters the calculation.";
       }
       function changeKind() {
         const pick = $("#pick"),
