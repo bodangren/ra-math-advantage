@@ -11,6 +11,8 @@ export interface WeakObjectiveView {
   standardCode: string;
   standardDescription: string;
   proficientPercent: number;
+  evidenceCount?: number;
+  studentCount?: number;
   avgRetention: number;
   strugglingStudentCount: number;
   priority: ObjectivePriority;
@@ -161,10 +163,17 @@ export function WeakObjectivesPanel({
                 </td>
                 <td className="py-3 px-3">
                   <ProficiencyBar percent={obj.proficientPercent} />
+                  {obj.evidenceCount !== undefined && obj.studentCount !== undefined && (
+                    <span className="text-xs text-muted-foreground">
+                      {obj.evidenceCount} of {obj.studentCount} students with evidence
+                    </span>
+                  )}
                 </td>
                 <td className="py-3 px-3 hidden lg:table-cell">
                   <span className="font-mono-num text-xs">
-                    {obj.avgRetention > 0 ? `${(obj.avgRetention * 100).toFixed(0)}%` : "—"}
+                    {obj.avgRetention > 0 || obj.evidenceCount
+                      ? `${(obj.avgRetention * 100).toFixed(0)}%`
+                      : "—"}
                   </span>
                 </td>
                 <td className="py-3 px-3 hidden lg:table-cell">

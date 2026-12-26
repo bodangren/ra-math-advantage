@@ -1588,7 +1588,7 @@ describe("getTeacherClassProficiencyHandler", () => {
     expect(objAView).toBeDefined();
     expect(objAView!.standardCode).toBe("obj-a");
     expect(objAView!.classProficientCount).toBe(1);
-    expect(objAView!.classAvgRetention).toBeGreaterThan(0);
+    expect(objAView!.classAvgRetention).toBeCloseTo(objAView!.retentionStrength);
   });
 
   it("identifies struggling students correctly", async () => {

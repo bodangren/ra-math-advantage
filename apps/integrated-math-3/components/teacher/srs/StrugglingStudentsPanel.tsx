@@ -1,6 +1,7 @@
 "use client";
 
 import { PracticeLoadError, memoryStrength } from "./SrsDashboardPanel";
+import { rosterHref } from "../TeacherRosterFilter";
 import Link from "next/link";
 import { AlertCircle, TrendingDown, User } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -15,6 +16,7 @@ export interface StrugglingStudentView {
 
 export interface StrugglingStudentsPanelProps {
   students: StrugglingStudentView[] | null;
+  classId?: string;
   isLoading?: boolean;
   onStudentClick?: (studentId: string) => void;
 }
@@ -27,16 +29,20 @@ export interface StrugglingStudentsPanelProps {
  */
 function StudentCard({
   student,
+  classId,
   rank,
   onClick,
 }: {
   student: StrugglingStudentView;
+  classId?: string;
   rank: number;
   onClick?: (studentId: string) => void;
 }) {
   return (
     <Link
-      href={`/teacher/students?id=${encodeURIComponent(student.studentId)}`}
+      href={rosterHref(`/teacher/students?id=${encodeURIComponent(student.studentId)}`, {
+        classId,
+      })}
       className="block rounded-lg border bg-card p-4 transition-colors hover:bg-muted/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       onClick={
         onClick
@@ -111,6 +117,7 @@ function StudentCard({
  */
 export function StrugglingStudentsPanel({
   students,
+  classId,
   isLoading = false,
   onStudentClick,
 }: StrugglingStudentsPanelProps) {
@@ -145,6 +152,7 @@ export function StrugglingStudentsPanel({
           <StudentCard
             key={student.studentId}
             student={student}
+            classId={classId}
             rank={index}
             onClick={onStudentClick}
           />

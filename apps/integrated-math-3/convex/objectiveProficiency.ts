@@ -785,17 +785,20 @@ export const getStudentProficiencySummary = internalQuery({
  */
 export async function getTeacherClassProficiencyHandler(
   ctx: QueryCtx,
-  args: { classId: string },
+  args: { classId: string; studentIds?: Id<"profiles">[]; now?: number },
 ): Promise<TeacherProficiencyView[]> {
-  const classDocId = args.classId as Id<"classes">;
-
-  const enrollments = await ctx.db
-    .query("class_enrollments")
-    .withIndex("by_class", (q) => q.eq("classId", classDocId))
-    .collect();
-
-  const activeStudents = enrollments.filter((e) => e.status === "active");
-  const studentIds = activeStudents.map((e) => e.studentId);
+  const studentIds = args.studentIds ?? [
+    ...new Set(
+      (
+        await ctx.db
+          .query("class_enrollments")
+          .withIndex("by_class", (q) => q.eq("classId", args.classId as Id<"classes">))
+          .collect()
+      )
+        .filter((e) => e.status === "active")
+        .map((e) => e.studentId),
+    ),
+  ];
 
   if (studentIds.length === 0) {
     return [];
@@ -841,7 +844,7 @@ export async function getTeacherClassProficiencyHandler(
         ctx.db
           .query("srs_cards")
           .withIndex("by_student", (q) => q.eq("studentId", sid))
-          .take(500),
+          .collect(),
       ),
     ),
     Promise.all(
@@ -863,6 +866,7 @@ export async function getTeacherClassProficiencyHandler(
   }
   for (const reviews of allReviewsArrays) {
     for (const review of reviews) {
+      if (args.now !== undefined && review.reviewedAt > args.now) continue;
       const existing = allStudentReviews.get(review.studentId) ?? [];
       existing.push(review);
       allStudentReviews.set(review.studentId, existing);
@@ -878,7 +882,11 @@ export async function getTeacherClassProficiencyHandler(
     }
   }
 
-  const preFetched = await preFetchTeacherClassData(ctx, studentIds, allStudentCards);
+  if (!allObjectiveIds.size) return [];
+  const timedStudents = studentIds.filter((id) =>
+    allStudentReviews.get(id)?.some((review) => review.submissionId?.includes("-")),
+  );
+  const preFetched = await preFetchTeacherClassData(ctx, timedStudents, allStudentCards);
 
   const teacherViews: TeacherProficiencyView[] = [];
 
@@ -906,11 +914,12 @@ export async function getTeacherClassProficiencyHandler(
     studentProficiencies.push(...results);
 
     const proficientCount = studentProficiencies.filter((sp) => sp.result.isProficient).length;
-    const avgRetention =
-      studentProficiencies.length > 0
-        ? studentProficiencies.reduce((sum, sp) => sum + sp.result.retentionStrength, 0) /
-          studentProficiencies.length
-        : 0;
+    const measured = studentProficiencies.filter(
+      (sp) => sp.result.isProficient || sp.result.evidenceConfidence !== "none",
+    );
+    const avgRetention = measured.length
+      ? measured.reduce((sum, sp) => sum + sp.result.retentionStrength, 0) / measured.length
+      : 0;
 
     const strugglingStudents = studentProficiencies
       .filter((sp) => !sp.result.isProficient && sp.result.evidenceConfidence !== "none")

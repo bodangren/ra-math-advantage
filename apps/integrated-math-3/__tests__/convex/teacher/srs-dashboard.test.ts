@@ -255,75 +255,32 @@ function makeTeacherSrsMockCtx(
   };
 
   const reviewQueryMock = {
-    withIndex: vi
-      .fn()
-      .mockImplementation(
-        (
-          _indexName: string,
-          fn?: (q: {
-            eq: (
-              field: string,
-              value: unknown,
-            ) => { eq: (field: string, value: unknown) => unknown };
-          }) => void,
-        ) => {
-          let capturedStudentId: Id<"profiles"> | null = null;
-          if (fn) {
-            const mockQ: {
-              eq: (
-                field: string,
-                value: unknown,
-              ) => { eq: (field: string, value: unknown) => unknown };
-            } = {
-              eq: (field: string, value: unknown) => {
-                if (field === "studentId") {
-                  capturedStudentId = value as Id<"profiles">;
-                }
-                return mockQ;
-              },
-            };
-            fn(mockQ);
-          }
-          return {
-            filter: vi
-              .fn()
-              .mockImplementation(
-                (
-                  filterFn: (q: {
-                    gte: (accessor: unknown, value: unknown) => unknown;
-                    field: (name: string) => unknown;
-                  }) => unknown,
-                ) => {
-                  let capturedSinceMs: number | null = null;
-                  const filterQ = {
-                    gte: (_accessor: unknown, value: unknown) => {
-                      capturedSinceMs = value as number;
-                      return filterQ;
-                    },
-                    field: () => filterQ,
-                  };
-                  filterFn(filterQ);
-                  return {
-                    collect: vi.fn().mockResolvedValue(
-                      reviews.filter((r) => {
-                        if (capturedStudentId && r.studentId !== capturedStudentId) return false;
-                        if (capturedSinceMs !== null && r.reviewedAt < capturedSinceMs)
-                          return false;
-                        return true;
-                      }),
-                    ),
-                  };
-                },
-              ),
-            collect: vi
-              .fn()
-              .mockResolvedValue(
-                reviews.filter((r) => !capturedStudentId || r.studentId === capturedStudentId),
-              ),
-            order: vi.fn().mockReturnThis(),
-          };
+    withIndex: (_name: string, apply: (q: unknown) => void) => {
+      let id: string | undefined;
+      let since = -Infinity;
+      let until = Infinity;
+      const range = {
+        eq(_field: string, value: string) {
+          id = value;
+          return range;
         },
-      ),
+        gte(_field: string, value: number) {
+          since = value;
+          return range;
+        },
+        lte(_field: string, value: number) {
+          until = value;
+          return range;
+        },
+      };
+      apply(range);
+      return {
+        collect: async () =>
+          reviews.filter(
+            (r) => r.studentId === id && r.reviewedAt >= since && r.reviewedAt <= until,
+          ),
+      };
+    },
   };
 
   const mockQuery = vi.fn().mockImplementation((tableName: string) => {
@@ -343,7 +300,8 @@ function makeTeacherSrsMockCtx(
 
   const mockGet = vi.fn().mockImplementation((tableName: string, id?: string) => {
     if (!id) {
-      if (tableName === "teacher-1") return Promise.resolve({ _id: tableName, role: "teacher" });
+      if (tableName === "teacher-1")
+        return Promise.resolve({ _id: tableName, role: "teacher", organizationId: "org" });
       return Promise.resolve(classes.find((c) => c._id === tableName) ?? null);
     }
     if (tableName === "profiles") {
@@ -388,6 +346,73 @@ async function getClassSrsHealthHandler(
 }
 
 describe("getTeacherSrsDashboardData", () => {
+  it("scopes all panels to the same active students in each group", async () => {
+    const classId = "class-1" as Id<"classes">;
+    const ids = Array.from({ length: 43 }, (_, i) => ("s" + i) as Id<"profiles">);
+    const { db } = makeTeacherSrsMockCtx({
+      classes: [{ _id: classId, name: "Math", teacherId: "teacher-1" as Id<"profiles"> }],
+      profiles: ids.map((_id, i) => ({
+        _id,
+        username: _id,
+        role: i === 41 ? "teacher" : "student",
+        organizationId: (i === 42 ? "other" : "org") as Id<"organizations">,
+      })),
+      enrollments: [...ids, ids[0]].map((studentId, i) => ({
+        _id: ("e" + i) as Id<"class_enrollments">,
+        classId,
+        studentId,
+        status: "active",
+        createdAt: 1,
+        updatedAt: 1,
+        enrolledAt: i === 40 ? 101 : 1,
+      })),
+      cards: ids.map((studentId, i) => ({
+        _id: ("card" + i) as Id<"srs_cards">,
+        studentId,
+        objectiveId: "F.IF.1",
+        problemFamilyId: "set",
+        stability: 3,
+        difficulty: 3,
+        state: "review",
+        dueDate: "1970-01-01T00:00:00.001Z",
+        elapsedDays: 0,
+        scheduledDays: 1,
+        reps: 1,
+        lapses: 0,
+        createdAt: 1,
+        updatedAt: 1,
+      })),
+      reviews: ids.flatMap((studentId, i) =>
+        [90, 110].map((reviewedAt) => ({
+          _id: (studentId + reviewedAt) as Id<"srs_review_log">,
+          studentId,
+          cardId: ("card" + i) as Id<"srs_cards">,
+          rating: "again",
+          reviewedAt,
+          evidence: { misconceptionTags: ["sign"] },
+        })),
+      ),
+    });
+    const query = getTeacherSrsDashboardData as unknown as {
+      _handler(ctx: unknown, args: unknown): Promise<unknown>;
+    };
+    for (let reportStart = 0; reportStart < 40; reportStart += 4) {
+      const group = ids.slice(reportStart, reportStart + 4);
+      expect(
+        await query._handler({ db }, { userId: "teacher-1", classId, reportStart, now: 100 }),
+      ).toMatchObject({
+        reportStudentIds: ids.slice(0, 40),
+        nextStart: reportStart === 36 ? null : reportStart + 4,
+        classHealth: { totalCards: 4 },
+        overdueLoad: {
+          totalOverdue: 4,
+          perStudent: group.map((studentId) => ({ studentId, overdueCount: 1 })),
+        },
+        strugglingStudents: group.map((studentId) => ({ studentId })),
+        misconceptions: [{ tag: "sign", count: 4 }],
+      });
+    }
+  });
   async function load(failedTable?: string) {
     const classId = "class-1" as Id<"classes">;
     const studentId = "s1" as Id<"profiles">;
@@ -401,7 +426,7 @@ describe("getTeacherSrsDashboardData", () => {
           status: "active",
           createdAt: 0,
           updatedAt: 0,
-          enrolledAt: 0,
+          enrolledAt: 1,
         },
       ],
       profiles: [
@@ -1295,13 +1320,14 @@ describe("getWeakObjectivesHandler", () => {
       }),
       makeMockProficiencyView({
         objectiveId: "obj-2",
-        classProficientCount: 2,
+        classProficientCount: 1,
         classAvgRetention: 0.9,
         classStrugglingStudents: [],
         priority: "essential",
         standardCode: "S2",
         standardDescription: "Objective 2",
       }),
+      makeMockProficiencyView({ objectiveId: "unseen", classProficientCount: 0 }),
     ];
 
     const result = await getWeakObjectivesHandler(
@@ -1311,6 +1337,19 @@ describe("getWeakObjectivesHandler", () => {
     );
 
     expect(result).toHaveLength(1);
+    expect(result[0]).toMatchObject({ evidenceCount: 2, studentCount: 2 });
+    const group = await getWeakObjectivesHandler(
+      { db } as unknown as import("@/convex/_generated/server").QueryCtx,
+      { classId: "class-1", studentIds: [student1Id, student2Id] },
+      async () => mockProficiency,
+    );
+    expect(group).toHaveLength(2);
+    expect(group[1]).toMatchObject({
+      objectiveId: "obj-2",
+      proficientPercent: 100,
+      evidenceCount: 1,
+      studentCount: 2,
+    });
     expect(result[0].objectiveId).toBe("obj-1");
     expect(result[0].proficientPercent).toBe(0);
     expect(result[0].avgRetention).toBe(0.3);
@@ -1352,24 +1391,28 @@ describe("getWeakObjectivesHandler", () => {
       makeMockProficiencyView({
         objectiveId: "obj-supporting",
         classProficientCount: 0,
+        classStrugglingStudents: [student1Id],
         classAvgRetention: 0.3,
         priority: "supporting",
       }),
       makeMockProficiencyView({
         objectiveId: "obj-essential-low",
         classProficientCount: 0,
+        classStrugglingStudents: [student1Id],
         classAvgRetention: 0.2,
         priority: "essential",
       }),
       makeMockProficiencyView({
         objectiveId: "obj-essential-high",
         classProficientCount: 0,
+        classStrugglingStudents: [student1Id],
         classAvgRetention: 0.5,
         priority: "essential",
       }),
       makeMockProficiencyView({
         objectiveId: "obj-extension",
         classProficientCount: 0,
+        classStrugglingStudents: [student1Id],
         classAvgRetention: 0.1,
         priority: "extension",
       }),

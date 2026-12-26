@@ -1810,10 +1810,12 @@ export const getTeacherSrsDashboardData = internalQuery({
   args: {
     userId: v.id("profiles"),
     classId: v.optional(v.id("classes")),
+    now: v.optional(v.number()),
+    reportStart: v.optional(v.number()),
   },
   handler: async (ctx, args) => {
     const teacher = await getAuthorizedTeacher(ctx, args.userId);
-    if (!teacher) {
+    if (!teacher || teacher.metadata?.isDeactivated) {
       return null;
     }
 
@@ -1839,7 +1841,7 @@ export const getTeacherSrsDashboardData = internalQuery({
     }
 
     const currentClass = await ctx.db.get(currentClassId);
-    if (!currentClass || currentClass.teacherId !== teacher._id) {
+    if (!currentClass || currentClass.archived || currentClass.teacherId !== teacher._id) {
       return null;
     }
 
@@ -1848,15 +1850,36 @@ export const getTeacherSrsDashboardData = internalQuery({
       .withIndex("by_class", (q) => q.eq("classId", currentClassId))
       .collect();
 
-    const activeStudents = enrollments.filter((e) => e.status === "active");
-    const studentIds = activeStudents.map((e) => e.studentId);
-    const now = Date.now();
+    const now = args.now ?? Date.now();
+    const ids = [
+      ...new Set(
+        enrollments
+          .filter((e) => e.status === "active" && validDate(e.enrolledAt, now))
+          .map((e) => e.studentId),
+      ),
+    ];
+    const profiles = await Promise.all(ids.map((id) => ctx.db.get("profiles", id)));
+    const profilesMap = new Map(
+      profiles.filter((p) => activeStudent(p, teacher)).map((p) => [p._id, p]),
+    );
+    const reportStudentIds = [...profilesMap.keys()];
+    const start = args.reportStart ?? 0;
+    if (
+      !Number.isSafeInteger(start) ||
+      start < 0 ||
+      (start > 0 && start >= reportStudentIds.length)
+    )
+      return null;
+    // Keep year-long histories in separate read transactions.
+    const studentIds =
+      args.reportStart === undefined ? reportStudentIds : reportStudentIds.slice(start, start + 4);
+    const nextStart = start + studentIds.length;
     const todayStart = new Date(now);
     todayStart.setUTCHours(0, 0, 0, 0);
     const todayStartMs = todayStart.getTime();
     const yesterdayMs = todayStartMs - 24 * 60 * 60 * 1000;
 
-    const [cardsArrays, sessionsArrays, profilesResults] = await Promise.all([
+    const [cardsArrays, sessionsArrays] = await Promise.all([
       Promise.all(
         studentIds.map((studentId) =>
           ctx.db
@@ -1873,16 +1896,7 @@ export const getTeacherSrsDashboardData = internalQuery({
             .collect(),
         ),
       ).catch(() => null),
-      Promise.all(studentIds.map((studentId) => ctx.db.get("profiles", studentId))).catch(
-        () => null,
-      ),
     ]);
-
-    const profilesMap = new Map(
-      (profilesResults ?? [])
-        .filter((p): p is NonNullable<typeof p> => p !== null)
-        .map((p) => [p._id, p]),
-    );
 
     let totalActiveStudents = 0;
     let practicedToday = 0;
@@ -1895,11 +1909,11 @@ export const getTeacherSrsDashboardData = internalQuery({
     const studentStreaks: Array<{ studentId: string; displayName: string; streak: number }> = [];
     const nowIso = new Date(now).toISOString();
 
-    for (let i = 0; i < activeStudents.length; i++) {
-      const enrollment = activeStudents[i];
+    for (let i = 0; i < studentIds.length; i++) {
+      const studentId = studentIds[i];
       const cards = cardsArrays?.[i] ?? [];
       const sessions = sessionsArrays?.[i] ?? [];
-      const profile = profilesMap.get(enrollment.studentId);
+      const profile = profilesMap.get(studentId);
 
       if (cards.length > 0) {
         totalActiveStudents++;
@@ -1912,9 +1926,11 @@ export const getTeacherSrsDashboardData = internalQuery({
       const overdueCards = cards.filter((c) => c.dueDate < nowIso);
       const overdueCount = overdueCards.length;
       totalOverdue += overdueCount;
-      perStudentOverdue.push({ studentId: enrollment.studentId, overdueCount });
+      perStudentOverdue.push({ studentId, overdueCount });
 
-      const completedSessions = sessions.filter((s) => s.completedAt !== undefined);
+      const completedSessions = sessions.filter(
+        (s) => validDate(s.completedAt, now) && s.completedCards > 0,
+      );
       if (completedSessions.length === 0) continue;
 
       const practicedTodaySession = completedSessions.some(
@@ -1954,7 +1970,7 @@ export const getTeacherSrsDashboardData = internalQuery({
 
       if (streak > 0) {
         studentStreaks.push({
-          studentId: enrollment.studentId,
+          studentId,
           displayName: profile.displayName ?? profile.username,
           streak,
         });
@@ -1966,15 +1982,19 @@ export const getTeacherSrsDashboardData = internalQuery({
     const avgStabilityDays = cardCount > 0 ? totalStability / cardCount : 0;
 
     // A null result identifies a failed lookup. Empty lists are successful reads.
+    const scope = { classId: currentClassId, studentIds, now };
     const [weakObjectives, strugglingStudents, misconceptions] = await Promise.all([
-      getWeakObjectivesHandler(ctx, { classId: currentClassId }).catch(() => null),
-      getStrugglingStudentsHandler(ctx, { classId: currentClassId }).catch(() => null),
-      getMisconceptionSummaryHandler(ctx, { classId: currentClassId }).catch(() => null),
+      getWeakObjectivesHandler(ctx, scope).catch(() => null),
+      getStrugglingStudentsHandler(ctx, scope).catch(() => null),
+      getMisconceptionSummaryHandler(ctx, scope).catch(() => null),
     ]);
 
     return {
       classes: activeClasses.map((c) => ({ id: c._id, name: c.name })),
       currentClassId,
+      ...(args.reportStart === undefined
+        ? {}
+        : { reportStudentIds, nextStart: nextStart < reportStudentIds.length ? nextStart : null }),
       classHealth: cardsArrays
         ? {
             totalActiveStudents,
@@ -1989,8 +2009,11 @@ export const getTeacherSrsDashboardData = internalQuery({
             perStudent: perStudentOverdue,
           }
         : null,
-      streaks: sessionsArrays && profilesResults ? studentStreaks.slice(0, 5) : null,
-      weakObjectives,
+      streaks: sessionsArrays ? studentStreaks.slice(0, 5) : null,
+      weakObjectives:
+        args.reportStart === undefined && weakObjectives
+          ? weakObjectives.filter((row) => row.proficientPercent < 50)
+          : weakObjectives,
       strugglingStudents,
       misconceptions,
     };

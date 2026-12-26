@@ -285,6 +285,8 @@ export type WeakObjectiveView = {
   standardCode: string;
   standardDescription: string;
   proficientPercent: number;
+  evidenceCount: number;
+  studentCount: number;
   avgRetention: number;
   strugglingStudentCount: number;
   priority: ObjectivePriority;
@@ -297,6 +299,17 @@ const PRIORITY_ORDER: Record<ObjectivePriority, number> = {
   triaged: 3,
 };
 
+// Only the authorized dashboard supplies a group. Direct queries load the class.
+type PracticeScope = { classId: string; studentIds?: Id<"profiles">[]; now?: number };
+async function practiceStudentIds(ctx: QueryCtx, args: PracticeScope) {
+  if (args.studentIds) return args.studentIds;
+  const rows = await ctx.db
+    .query("class_enrollments")
+    .withIndex("by_class", (q) => q.eq("classId", args.classId as Id<"classes">))
+    .collect();
+  return [...new Set(rows.filter((e) => e.status === "active").map((e) => e.studentId))];
+}
+
 /**
  * Retrieves objectives with proficiency below 50% for a class.
  * @param {QueryCtx} ctx - The query context
@@ -305,21 +318,13 @@ const PRIORITY_ORDER: Record<ObjectivePriority, number> = {
  */
 export async function getWeakObjectivesHandler(
   ctx: QueryCtx,
-  args: { classId: string },
+  args: PracticeScope,
   proficiencyProvider: (
     ctx: QueryCtx,
-    args: { classId: string },
+    args: PracticeScope,
   ) => Promise<TeacherProficiencyView[]> = getTeacherClassProficiencyHandler,
 ): Promise<WeakObjectiveView[]> {
-  const classDocId = args.classId as Id<"classes">;
-
-  const enrollments = await ctx.db
-    .query("class_enrollments")
-    .withIndex("by_class", (q) => q.eq("classId", classDocId))
-    .collect();
-
-  const activeStudents = enrollments.filter((e) => e.status === "active");
-  const totalStudents = activeStudents.length;
+  const totalStudents = (await practiceStudentIds(ctx, args)).length;
 
   if (totalStudents === 0) {
     return [];
@@ -330,15 +335,18 @@ export async function getWeakObjectivesHandler(
   const weakObjectives: WeakObjectiveView[] = [];
 
   for (const obj of proficiencyData) {
-    const proficientPercent =
-      totalStudents > 0 ? (obj.classProficientCount / totalStudents) * 100 : 0;
-
-    if (proficientPercent < 50) {
+    const evidenceCount = obj.classProficientCount + obj.classStrugglingStudents.length;
+    if (!evidenceCount) continue;
+    const proficientPercent = (100 * obj.classProficientCount) / evidenceCount;
+    // Combine all groups before applying the class threshold.
+    if (args.studentIds || proficientPercent < 50) {
       weakObjectives.push({
         objectiveId: obj.objectiveId,
         standardCode: obj.standardCode,
         standardDescription: obj.standardDescription,
         proficientPercent,
+        evidenceCount,
+        studentCount: totalStudents,
         avgRetention: obj.classAvgRetention,
         strugglingStudentCount: obj.classStrugglingStudents.length,
         priority: obj.priority,
@@ -401,34 +409,27 @@ export type StrugglingStudentView = {
  */
 export async function getStrugglingStudentsHandler(
   ctx: QueryCtx,
-  args: { classId: string; limit?: number },
+  args: PracticeScope & { limit?: number },
 ): Promise<StrugglingStudentView[]> {
-  const classDocId = args.classId as Id<"classes">;
-
-  const enrollments = await ctx.db
-    .query("class_enrollments")
-    .withIndex("by_class", (q) => q.eq("classId", classDocId))
-    .collect();
-
-  const activeStudents = enrollments.filter((e) => e.status === "active");
+  const studentIds = await practiceStudentIds(ctx, args);
   const limit = args.limit ?? 10;
-  const now = new Date().toISOString();
+  const now = new Date(args.now ?? Date.now()).toISOString();
 
   const results: StrugglingStudentView[] = [];
 
   const [cardArrays, profiles] = await Promise.all([
     Promise.all(
-      activeStudents.map((enrollment) =>
+      studentIds.map((studentId) =>
         ctx.db
           .query("srs_cards")
-          .withIndex("by_student", (q) => q.eq("studentId", enrollment.studentId))
+          .withIndex("by_student", (q) => q.eq("studentId", studentId))
           .collect(),
       ),
     ),
-    Promise.all(activeStudents.map((enrollment) => ctx.db.get("profiles", enrollment.studentId))),
+    Promise.all(studentIds.map((studentId) => ctx.db.get("profiles", studentId))),
   ]);
 
-  for (let i = 0; i < activeStudents.length; i++) {
+  for (let i = 0; i < studentIds.length; i++) {
     const cards = cardArrays[i];
 
     if (cards.length === 0) {
@@ -476,7 +477,7 @@ export async function getStrugglingStudentsHandler(
     const profile = profiles[i];
 
     results.push({
-      studentId: activeStudents[i].studentId,
+      studentId: studentIds[i],
       displayName: profile?.displayName ?? profile?.username ?? "Unknown",
       overdueCount,
       avgStabilityDays,
@@ -541,37 +542,32 @@ export type MisconceptionView = {
  */
 export async function getMisconceptionSummaryHandler(
   ctx: QueryCtx,
-  args: { classId: string; sinceDays?: number },
+  args: PracticeScope & { sinceDays?: number },
 ): Promise<MisconceptionView[]> {
-  const classDocId = args.classId as Id<"classes">;
-
-  const enrollments = await ctx.db
-    .query("class_enrollments")
-    .withIndex("by_class", (q) => q.eq("classId", classDocId))
-    .collect();
-
-  const activeStudents = enrollments.filter((e) => e.status === "active");
-
-  if (activeStudents.length === 0) {
-    return [];
-  }
+  const studentIds = await practiceStudentIds(ctx, args);
+  if (!studentIds.length) return [];
 
   const sinceDays = args.sinceDays ?? 7;
-  const sinceMs = Date.now() - sinceDays * 24 * 60 * 60 * 1000;
+  const now = args.now ?? Date.now();
+  const sinceMs = now - sinceDays * 24 * 60 * 60 * 1000;
 
   const tagMap = new Map<string, { count: number; objectives: Set<string> }>();
 
   const reviewArrays = await Promise.all(
-    activeStudents.map((enrollment) =>
+    studentIds.map((studentId) =>
       ctx.db
         .query("srs_review_log")
-        .withIndex("by_student", (q) => q.eq("studentId", enrollment.studentId))
-        .filter((q) => q.gte(q.field("reviewedAt"), sinceMs))
+        .withIndex("by_student_and_reviewed_at", (q) =>
+          q.eq("studentId", studentId).gte("reviewedAt", sinceMs).lte("reviewedAt", now),
+        )
         .collect(),
     ),
   );
 
-  const allRecentReviews = reviewArrays.flat();
+  const allRecentReviews = reviewArrays.flat().filter((r) => {
+    const tags = (r.evidence as { misconceptionTags?: unknown })?.misconceptionTags;
+    return Array.isArray(tags) && tags.length > 0;
+  });
 
   const cardIds = [...new Set(allRecentReviews.map((r) => r.cardId))];
   const cards = await Promise.all(cardIds.map((cardId) => ctx.db.get("srs_cards", cardId)));
