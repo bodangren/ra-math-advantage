@@ -156,20 +156,26 @@ describe("assigned class skill reports", () => {
       lesson: 1,
       teachingVersion: "version",
       revise: [],
+      unscored: [],
       pending: [],
     });
     workbook.finalCriteria[0].missingEvidence = true;
     expect((await first()).revise).toEqual([studentId]);
     expect((await get(ctx, { ...request, teacherId: "teacher" })).skills[0].status).toBe("revise");
     workbook.finalCriteria = undefined;
-    expect((await first()).revise).toEqual([]);
+    expect(await first()).toMatchObject({ revise: [], pending: [], unscored: [studentId] });
+    const student = (await get(ctx, request)).skills[0];
+    expect(student.status).toBe("unscored");
+    expect(student).not.toHaveProperty("unscored");
+    expect(student.question).toBeUndefined();
     const row = tables.activity_submissions[0];
     row.submissionData.status = "draft";
-    expect(await first()).toMatchObject({ revise: [], pending: [] });
+    expect(await first()).toMatchObject({ revise: [], pending: [], unscored: [] });
     row.submissionData.status = "returned";
-    expect((await first()).revise).toEqual([studentId]);
+    expect(await first()).toMatchObject({ revise: [studentId], unscored: [] });
+    row.submissionData.status = "graded";
     tables.class_enrollments[0].enrolledAt = now - 1000;
-    expect(await first()).toMatchObject({ revise: [], pending: [] });
+    expect(await first()).toMatchObject({ revise: [], pending: [], unscored: [] });
     tables.class_enrollments[0].status = "withdrawn";
     expect((await summary(ctx)).roster).toEqual([]);
     expect(await summary(ctx, { teacherId: studentId })).toBeNull();
@@ -222,13 +228,22 @@ describe("assigned class skill reports", () => {
     const read = async () => (await summary(ctx)).skills[0];
     expect(await read()).toMatchObject({
       revise: [],
+      unscored: [],
+      pending: [{ studentId, pendingAttemptId: "second" }],
+    });
+    original.workbook.finalCriteria = undefined;
+    expect(await read()).toMatchObject({
+      unscored: [],
       pending: [{ studentId, pendingAttemptId: "second" }],
     });
     retake.submissionData.status = "graded";
-    workbook.decision = "approve";
-    expect(await read()).toMatchObject({ revise: [], pending: [] });
+    const marks = workbook.finalCriteria;
+    Object.assign(workbook, { decision: "override", finalCriteria: undefined });
+    expect(await read()).toMatchObject({ revise: [], pending: [], unscored: [studentId] });
+    Object.assign(workbook, { decision: "approve", finalCriteria: marks });
+    expect(await read()).toMatchObject({ revise: [], pending: [], unscored: [] });
     workbook.finalCriteria[0].points = 3;
-    expect(await read()).toMatchObject({ revise: [studentId], pending: [] });
+    expect(await read()).toMatchObject({ revise: [studentId], pending: [], unscored: [] });
   });
   it("reports all 56 skills and excludes the capstone task", async () => {
     const { ctx } = fixture();

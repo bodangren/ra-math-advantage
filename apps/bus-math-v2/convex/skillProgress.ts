@@ -264,10 +264,12 @@ export function summarizeClassSkills(
         ),
       );
       const revise: ProfileId[] = [];
+      const unscored: ProfileId[] = [];
       const pending: { studentId: ProfileId; pendingAttemptId?: string }[] = [];
       sources.forEach((source, index) => {
         const studentId = students[index]._id;
         if (source?.result.status === "revise") revise.push(studentId);
+        if (source?.result.status === "unscored") unscored.push(studentId);
         if (source?.result.status === "pending") {
           pending.push({ studentId, pendingAttemptId: source.pendingAttemptId });
         }
@@ -278,6 +280,7 @@ export function summarizeClassSkills(
         lesson: Number(skill.metadata.lesson),
         teachingVersion: lesson?.version,
         revise,
+        unscored,
         pending,
       };
     }),

@@ -63,6 +63,7 @@ describe("Business Math skill progress", () => {
           title: "Business events",
           lesson: 1,
           revise: ["a"],
+          unscored: [],
           pending: [{ studentId: "b" }],
           teachingVersion: "v1",
         },
@@ -71,6 +72,7 @@ describe("Business Math skill progress", () => {
           title: "Record both effects",
           lesson: 3,
           revise: [],
+          unscored: ["b"],
           pending: [{ studentId: "a", pendingAttemptId: "att1" }],
         },
       ],
@@ -103,6 +105,14 @@ describe("Business Math skill progress", () => {
       "href",
       "/teacher/workbooks?attempt=att1#review",
     );
+    expect(
+      screen.getByRole("list", { name: "Grades without criterion scores for lesson 1.3" }),
+    ).toBeVisible();
+    expect(screen.getByRole("link", { name: "Check grade for lee" })).toHaveAttribute(
+      "href",
+      "/teacher/units/1#review-b-3",
+    );
+    expect(screen.queryByRole("link", { name: "Check grade for Ada" })).toBeNull();
     expect(screen.getByRole("link", { name: "Competency report" })).toHaveAttribute(
       "href",
       "/teacher/competency",
@@ -127,20 +137,67 @@ describe("Business Math skill progress", () => {
     expect(screen.queryByText("Business events")).toBeNull();
   });
 
+  it("links a total-only grade to the gradebook when practice is off", async () => {
+    mocks.fetch.mockResolvedValue(
+      response({
+        enabled: false,
+        skills: [
+          {
+            ...skill,
+            status: "unscored",
+            criteria: [],
+            history: [],
+            retention: null,
+            question: undefined,
+          },
+        ],
+      }),
+    );
+    render(await individualTeacher());
+    expect(await screen.findByRole("link", { name: "Check grade in gradebook" })).toHaveAttribute(
+      "href",
+      "/teacher/units/1#review-a-3",
+    );
+    expect(screen.getByText(/Select Correct grade/)).toBeVisible();
+    expect(screen.queryByRole("link", { name: "Review submission" })).toBeNull();
+  });
+
+  it("asks the student to check with the teacher about missing criterion scores", async () => {
+    mocks.fetch.mockResolvedValue(
+      response({
+        enabled: true,
+        skills: [
+          {
+            ...skill,
+            status: "unscored",
+            criteria: [],
+            history: [],
+            retention: null,
+            question: undefined,
+          },
+        ],
+      }),
+    );
+    render(await StudentSkills());
+    expect(await screen.findByText(/Ask your teacher for criterion scores/)).toBeVisible();
+    expect(screen.queryByText(/Submit a new attempt/)).toBeNull();
+    expect(document.querySelector('a[href^="/teacher"]')).toBeNull();
+  });
+
   it("withholds a changed roster and clears previous results on a unit change", async () => {
     mocks.fetch
       .mockResolvedValueOnce(
         response({
           enabled: false,
           studentIds: ["a", "b"],
-          skills: [{ ...skill, revise: ["a"], pending: [] }],
+          skills: [{ ...skill, revise: ["a"], pending: [], unscored: [] }],
         }),
       )
       .mockResolvedValueOnce(
         response({
           enabled: false,
           studentIds: ["b", "c"],
-          skills: [{ ...skill, revise: ["c"], pending: [] }],
+          skills: [{ ...skill, revise: ["c"], pending: [], unscored: [] }],
         }),
       );
     render(await TeacherSkills());

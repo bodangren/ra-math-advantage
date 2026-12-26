@@ -26,6 +26,7 @@ const selectClass =
 type Student = { id: string; name: string };
 type ClassSkill = Pick<SkillProgress, "nodeId" | "lesson" | "title" | "teachingVersion"> & {
   revise: string[];
+  unscored: string[];
   pending: { studentId: string; pendingAttemptId?: string }[];
 };
 
@@ -268,6 +269,29 @@ function UnitSkills({
                     </ul>
                   </div>
                 )}
+                {skill.unscored.length > 0 && (
+                  <div className="rounded-md bg-muted px-3 pt-3">
+                    <p className="font-semibold">
+                      Grades without criterion scores ({skill.unscored.length})
+                    </p>
+                    <p className="text-sm">A total alone gives no skill credit.</p>
+                    <ul
+                      aria-label={"Grades without criterion scores for lesson " + lesson}
+                      className="flex flex-wrap gap-x-5"
+                    >
+                      {skill.unscored.map((id) => (
+                        <li key={id}>
+                          <Link
+                            className="inline-block min-h-11 py-2.5 underline underline-offset-4 [overflow-wrap:anywhere]"
+                            href={reviewPath(unit, skill.lesson, id)}
+                          >
+                            Check grade for {names.get(id)}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
                 {students && progress.enabled && skill.teachingVersion && (
                   <RecordInstruction
                     lesson={lesson}
@@ -303,6 +327,26 @@ function UnitSkills({
                     Review submission
                   </Link>
                 )}
+                {skill.status === "unscored" &&
+                  (teacher ? (
+                    <div className="text-sm">
+                      <p>
+                        Open the workbook in the gradebook. Select Correct grade to enter criterion
+                        scores.
+                      </p>
+                      <Link
+                        className="inline-block min-h-11 py-2.5 underline underline-offset-4"
+                        href={reviewPath(unit, skill.lesson, studentId)}
+                      >
+                        Check grade in gradebook
+                      </Link>
+                    </div>
+                  ) : (
+                    <p className="text-sm">
+                      Your workbook has a final grade. Ask your teacher for criterion scores to
+                      check this skill.
+                    </p>
+                  ))}
                 {skill.taughtAt !== undefined ? (
                   <p className="text-sm">
                     Instruction recorded on{" "}

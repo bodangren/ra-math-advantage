@@ -38,6 +38,7 @@ export async function GET(request: Request) {
         return report({ error: "The class or lessons changed. Reload the report." }, 409);
       group.skills.forEach((skill, i) => {
         skills[i].revise.push(...skill.revise);
+        skills[i].unscored.push(...skill.unscored);
         skills[i].pending.push(...skill.pending);
       });
     }

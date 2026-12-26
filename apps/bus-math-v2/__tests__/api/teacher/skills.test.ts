@@ -26,7 +26,7 @@ beforeEach(() => {
 });
 afterEach(() => vi.unstubAllEnvs());
 const read = (unit = "2") => GET(new Request("http://localhost/api/teacher/skills?unit=" + unit));
-const roster = ["a", "b", "c", "d", "e", "f"].map((id) => ({ id, enrolledAt: 1 }));
+const roster = ["a", "b", "c", "d", "e", "f", "g"].map((id) => ({ id, enrolledAt: 1 }));
 const skills = [
   {
     nodeId: body.nodeId,
@@ -34,15 +34,21 @@ const skills = [
     lesson: 1,
     teachingVersion: "v",
     revise: ["a"],
+    unscored: ["b"],
     pending: [],
   },
 ];
-const first = { roster, groups: [["f"]], skills };
+const first = { roster, groups: [["f", "g"]], skills };
 const next = {
   roster,
   groups: [],
   skills: [
-    { ...skills[0], revise: [], pending: [{ studentId: "f", pendingAttemptId: "attempt" }] },
+    {
+      ...skills[0],
+      revise: [],
+      unscored: ["g"],
+      pending: [{ studentId: "f", pendingAttemptId: "attempt" }],
+    },
   ],
 };
 it("combines all groups without exposing enrollment dates, questions or disabled instruction", async () => {
@@ -59,6 +65,7 @@ it("combines all groups without exposing enrollment dates, questions or disabled
         title: "Post entries",
         lesson: 1,
         revise: ["a"],
+        unscored: ["b", "g"],
         pending: next.skills[0].pending,
       },
     ],
@@ -67,7 +74,7 @@ it("combines all groups without exposing enrollment dates, questions or disabled
   expect(query).toHaveBeenNthCalledWith(2, "summary", {
     teacherId: "assigned",
     unit: 2,
-    studentIds: ["f"],
+    studentIds: ["f", "g"],
   });
 });
 it("shows current instruction and rejects invalid units and unauthorized reads", async () => {

@@ -925,7 +925,26 @@ test("student submits a workbook and the assigned teacher sets the final grade",
       );
       await page.emulateMedia({ media: "screen" });
     }
-    await page.goto("/teacher/units/2");
+    const totals = page.getByRole("list", {
+      name: "Grades without criterion scores for lesson 2.1",
+    });
+    if (checkRoster) {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto("/teacher/skills?unit=2");
+      const gradeLink = totals.getByRole("link", {
+        name: "Check grade for " + displayName,
+        exact: true,
+      });
+      await expect(gradeLink).toBeVisible({ timeout: 20000 });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+        390,
+      );
+      await gradeLink.press("Enter");
+      const gradeCell = page.locator("#review-" + student.studentId + "-1");
+      await expect(gradeCell).toContainText("9/10");
+      await expect(gradeCell).toBeFocused();
+      await page.setViewportSize({ width: 980, height: 735 });
+    } else await page.goto("/teacher/units/2");
     if (checkRoster) {
       await page.emulateMedia({ media: "print" });
       await expect(row.getByText("9/10", { exact: true }).first()).toBeVisible();
@@ -984,6 +1003,9 @@ test("student submits a workbook and the assigned teacher sets the final grade",
         const revisions = report.getByRole("list", { name: "Revision for lesson 2.1" });
         const name = revisions.getByRole("link", { name: displayName, exact: true });
         await expect(name).toBeVisible({ timeout: 20000 });
+        await expect(
+          report.getByRole("link", { name: "Check grade for " + displayName, exact: true }),
+        ).toHaveCount(0);
         await name.press("Enter");
         await expect(report.getByText("Revision needed", { exact: true }).first()).toBeVisible();
         await report.close();
