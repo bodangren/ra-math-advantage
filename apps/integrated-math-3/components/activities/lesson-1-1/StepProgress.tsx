@@ -1,5 +1,6 @@
 "use client";
 
+import { normalizeMathInput } from "@math-platform/practice-core";
 import { useEffect, useId, useRef, useState } from "react";
 import type { LessonPracticeReceipt } from "@/lib/activities/submission";
 
@@ -15,7 +16,10 @@ function StepItem({ step, student, onChecking }: View & { step: Step }) {
   const feedback = useRef<HTMLDivElement>(null);
   const { title, lesson, example, correct, nextExample, nextCheck, lastCheck } = updated ?? step;
   const skipsQuestions = ["1.4", "1.5", "2.4", "7.4"].includes(lesson);
-  const value = answer.trim();
+  // Send the same notation that the server will return. Keep saved responses unchanged.
+  const value = normalizeMathInput(answer.trim()).replace(/[ｘｙＸＹ＝！]/g, (character) =>
+    String.fromCharCode(character.charCodeAt(0) - 0xfee0),
+  );
   const locked = status === "saving" || status === "stale";
   const canCheck = !locked && value.length > 0 && value.length <= 100;
 

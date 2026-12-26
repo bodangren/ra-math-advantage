@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { Lesson11PracticeActivity } from "@/components/activities/lesson-1-1/Lesson11PracticeActivity";
 import { StepProgress } from "@/components/activities/lesson-1-1/StepProgress";
 import { LessonPracticeReview } from "@/components/activities/lesson-1-1/LessonPracticeReview";
+import { stepExercise } from "@/lib/activities/step-exercise";
 import { reviewChecks } from "@/lib/activities/lesson-review";
 
 import { lesson15Examples } from "@/curriculum/lesson-1-5-revised";
@@ -72,6 +73,63 @@ describe("Independent step progress", () => {
       view.rerender(<StepProgress student steps={[{ ...fresh, lesson: "1.6" }]} />);
       expect(progress.getByText("Extra practice · Question 1 of 24")).toBeVisible();
       expect(progress.queryByText(/We skip/)).toBeNull();
+    },
+  );
+
+  it.each([
+    ["1.5", 3, " ５６．２５ ", "56.25", true],
+    ["2.4", 3, "－２９／２", "-29/2", true],
+    ["8.3", 1, "３３／４", "33/4", true],
+    ["5.1", 1, "ｙ＝＋１", "y=+1", true],
+    ["5.1", 1, "ｘ＝１", "x=1", false],
+    ["1.5", 3, "５ ６．２５", "5 6.25", false],
+    ["1.5", 3, "５６²", "56²", false],
+  ] as const)(
+    "checks IM3 %s question %i from the keyboard as %s",
+    async (lesson, number, typed, answer, correct) => {
+      const exercise = stepExercise(lesson, number)!;
+      const request = vi.spyOn(globalThis, "fetch").mockImplementation(async (_, init) => {
+        const sent = JSON.parse(String(init?.body)).answer;
+        const passed = exercise.accepts(sent);
+        return Response.json({
+          step: {
+            ...step,
+            lesson,
+            correct: Number(passed),
+            lastCheck: {
+              number,
+              prompt: exercise.prompt,
+              answer: sent,
+              correct: passed,
+              explain: exercise.explain,
+            },
+          },
+        });
+      });
+      try {
+        render(
+          <StepProgress
+            student
+            steps={[
+              {
+                ...fresh,
+                lesson,
+                nextCheck: { ...nextCheck, number, prompt: exercise.prompt },
+              },
+            ]}
+          />,
+        );
+        const input = screen.getByLabelText("Answer to question " + number);
+        fireEvent.change(input, { target: { value: typed } });
+        fireEvent.keyDown(input, { key: "Enter" });
+        expect(JSON.parse(String(request.mock.calls[0][1]?.body)).answer).toBe(answer);
+        expect(await screen.findByText(exercise.explain)).toBeVisible();
+        expect(screen.getByRole("region", region)).toHaveTextContent(
+          (correct ? "1" : "0") + " of 3",
+        );
+      } finally {
+        request.mockRestore();
+      }
     },
   );
 
