@@ -92332,6 +92332,8 @@
     // A missed input can change the next answer. Review that input first.
     const apInputs = {
       "42.symmetry": ["turn", "end"],
+      "801.near": ["direction"],
+      "801.far": ["direction"],
       "860.velocity": ["displacement"],
       "868.coefficient": ["degree"],
       "767.subtraction": ["first"],
@@ -92384,6 +92386,8 @@
     function missedApInputs(id, part, { n, missed }) {
       const key = id + "." + part;
       let inputs = apInputs[key] ?? [];
+      // The canceled root is the smaller exclusion on odd attempts and the larger one on even attempts.
+      if (key === "879.zero") inputs = [n % 2 === 1 ? "lower" : "upper"];
       // At week zero the fitted value is the intercept, regardless of the slope.
       if (key === "890.residual" && n % 6 === 3) inputs = ["intercept"];
       if (key === "931.slope") inputs = [n % 3 === 0 ? "lower" : "upper"];
@@ -93746,6 +93750,11 @@
               tangent && field === "tangent" ? tangentSteps[task] : operations[id]?.[field];
             if (!pair || !last.missed.includes(pair[0]) || !canCompareApPart(id, pair[0], last))
               continue;
+            if (task === "6.1-5" && (pair[0] === "near" || pair[0] === "far")) {
+              const direction = field.split("-")[0] + "-direction";
+              if (fields.length !== Number(max) - Number(score) || fields.includes(direction))
+                continue;
+            }
             if (id === "767" && field !== "first-term") {
               const inputs = divisionSteps.slice(0, divisionSteps.indexOf(field));
               if (

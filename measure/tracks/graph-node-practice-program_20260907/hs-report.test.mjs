@@ -7594,6 +7594,38 @@ test("compare keyed IM3 work with current AP misses only for the same curriculum
     assert.equal(await matches.locator("li").count(), 1);
     assert.equal(await matches.locator("a").count(), 0, "Check the earlier input first");
   }
+  await review("im3", [im3("7.4-2", "02", 1, "rationalAlgebraicZero")]);
+  for (const [n, canceled, other, part] of [[1, "lower", "upper", 2], [2, "upper", "lower", 3]]) {
+    const before = n === 1 ? [] : [ap("879", "07", 1, "zero")];
+    const current = ap("879", "08", n);
+    await review("transfer", [...before, many(current, ["zero", canceled])]);
+    await confirm.check();
+    assert.equal(await matches.locator("a").count(), 0);
+    assert.match(await page.innerText("#transfer-list"), new RegExp("Check part " + part + " first"));
+    await review("transfer", [...before, many(current, ["zero", other])]);
+    await confirm.check();
+    assert.equal(await matches.locator("a").count(), 1);
+  }
+  for (const [graph, other] of [["first", "second"], ["second", "first"]]) {
+    const limits = [graph + "-left", graph + "-right"];
+    const log = im3("6.1-5", "02", 1, limits[0]);
+    await review("im3", [many(log, [...limits, graph + "-direction"])]);
+    await review("transfer", [many(ap("801"), ["near", "far"])]);
+    await confirm.check();
+    assert.equal(await matches.locator("a").count(), 0);
+    const partial = many(log, [...limits, graph + "-direction"]).replace("," + graph + "-direction", "");
+    await review("im3", [partial]);
+    await confirm.check();
+    assert.equal(await matches.locator("a").count(), 0, "Direction unknown");
+    await review("im3", [many(log, [...limits, other + "-direction"])]);
+    await confirm.check();
+    assert.equal(await matches.locator("a").count(), 2);
+    await review("transfer", [many(ap("801"), ["direction", "near", "far"])]);
+    await confirm.check();
+    assert.equal(await matches.locator("a").count(), 1);
+    assert.match(await matches.innerText(), /Check the direction/);
+    assert.equal((await page.innerText("#transfer-list")).match(/Check part 3 first/g)?.length, 2);
+  }
   for (const task of ["2.4-2", "2.4-3"]) {
     for (const [prior, field, part] of [
       ["first-term", "first-row", "subtraction"],
