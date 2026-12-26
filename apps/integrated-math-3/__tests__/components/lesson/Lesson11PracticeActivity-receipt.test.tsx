@@ -52,24 +52,28 @@ describe("Independent step progress", () => {
     nextCheck: { ...nextCheck, number: 2, prompt: "Find c for x² − 12x + c." },
   };
 
-  it("explains gaps in the square questions without reporting skipped work as progress", () => {
-    const question = {
-      ...fresh,
-      correct: 0,
-      nextCheck: { ...nextCheck, number: 3, prompt: "Complete the square for x² + 15x." },
-    };
-    const view = render(<StepProgress student steps={[question]} />);
-    const progress = within(screen.getByRole("region", region));
-    expect(progress.getByText("Extra practice · Question 3")).toBeVisible();
-    expect(progress.getByText("We skip questions that repeat earlier examples.")).toBeVisible();
-    expect(progress.getByLabelText("Answer to question 3")).toHaveAccessibleDescription(
-      question.nextCheck.prompt,
-    );
-    expect(progress.getByText("Correct on 0 of 3 new Independent exercises")).toBeVisible();
-    view.rerender(<StepProgress student steps={[{ ...fresh, lesson: "1.6" }]} />);
-    expect(progress.getByText("Extra practice · Question 1 of 24")).toBeVisible();
-    expect(progress.queryByText(/We skip questions/)).toBeNull();
-  });
+  it.each(["1.4", "1.5", "2.4", "7.4"])(
+    "explains gaps in Lesson %s without reporting skipped work as progress",
+    (lesson) => {
+      const question = {
+        ...fresh,
+        lesson,
+        correct: 0,
+        nextCheck: { ...nextCheck, number: 3, prompt: "Enter your answer." },
+      };
+      const view = render(<StepProgress student steps={[question]} />);
+      const progress = within(screen.getByRole("region", region));
+      expect(progress.getByText("Extra practice · Question 3")).toBeVisible();
+      expect(progress.getByText("We skip some numbers to avoid repeated questions.")).toBeVisible();
+      expect(progress.getByLabelText("Answer to question 3")).toHaveAccessibleDescription(
+        question.nextCheck.prompt,
+      );
+      expect(progress.getByText("Correct on 0 of 3 new Independent exercises")).toBeVisible();
+      view.rerender(<StepProgress student steps={[{ ...fresh, lesson: "1.6" }]} />);
+      expect(progress.getByText("Extra practice · Question 1 of 24")).toBeVisible();
+      expect(progress.queryByText(/We skip/)).toBeNull();
+    },
+  );
 
   it("checks one trimmed answer by keyboard and waits for the server before changing the count", async () => {
     const pending = Promise.withResolvers<Response>();

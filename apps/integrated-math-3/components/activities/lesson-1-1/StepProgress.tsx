@@ -14,6 +14,7 @@ function StepItem({ step, student, onChecking }: View & { step: Step }) {
   const prompt = useId();
   const feedback = useRef<HTMLDivElement>(null);
   const { title, lesson, example, correct, nextExample, nextCheck, lastCheck } = updated ?? step;
+  const skipsQuestions = ["1.4", "1.5", "2.4", "7.4"].includes(lesson);
   const value = answer.trim();
   const locked = status === "saving" || status === "stale";
   const canCheck = !locked && value.length > 0 && value.length <= 100;
@@ -95,9 +96,9 @@ function StepItem({ step, student, onChecking }: View & { step: Step }) {
         <fieldset className="min-w-0 space-y-2 border-t pt-2">
           <legend className="font-semibold">
             Extra practice · Question {nextCheck.number}
-            {lesson !== "1.5" && " of 24"}
+            {!skipsQuestions && " of 24"}
           </legend>
-          {lesson === "1.5" && <p>We skip questions that repeat earlier examples.</p>}
+          {skipsQuestions && <p>We skip some numbers to avoid repeated questions.</p>}
           <p>Your teacher can see your answer. It affects only your practice count.</p>
           <p id={prompt}>{nextCheck.prompt}</p>
           <label className="block">

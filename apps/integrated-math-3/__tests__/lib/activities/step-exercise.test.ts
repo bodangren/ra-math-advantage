@@ -1,6 +1,36 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import { stepExercise } from "@/lib/activities/step-exercise";
+import { nextStepNumber, stepExercise } from "@/lib/activities/step-exercise";
+
+it("keeps the guided IM2 quadratic available only for saved zero-form checks", () => {
+  expect(stepExercise("1.4", 8)!.accepts("x²−6x+16=0")).toBe(true);
+  for (let n = 1; n <= 25; n++) {
+    expect(nextStepNumber("1.4", n)).toBe(n === 8 ? 9 : n);
+    expect(nextStepNumber("1.6", n)).toBe(n);
+  }
+});
+
+it("uses different denominator zeros for division, vertical asymptotes and earlier help", () => {
+  const seen = new Set<number>();
+  for (const [lesson, count] of [
+    ["2.4", 14],
+    ["7.4", 13],
+  ] as const) {
+    let offered = 0;
+    for (let n = 1; n <= 24; n++) {
+      if (nextStepNumber(lesson, n) !== n) continue;
+      const { prompt } = stepExercise(lesson, n)!;
+      const [, b] = /\(2x([+-]\d+)\)/.exec(prompt.replaceAll(" ", "").replace("−", "-"))!;
+      const zero = -Number(b) / 2;
+      // 2x + 8 in 2.4, 2x + 9 and 2x − 10 in 7.4, and x − 8 in both.
+      expect([-4, -9 / 2, 5, 8]).not.toContain(zero);
+      expect(seen.has(zero), prompt).toBe(false);
+      seen.add(zero);
+      offered++;
+    }
+    expect(offered).toBe(count);
+  }
+});
 
 it("only generates questions 1 through 24 for a supported step", () => {
   for (const n of [0, -1, 1.5, 25, NaN, Infinity]) expect(stepExercise("1.5", n)).toBeUndefined();

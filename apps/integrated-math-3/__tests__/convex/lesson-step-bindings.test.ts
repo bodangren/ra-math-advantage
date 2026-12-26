@@ -3,7 +3,7 @@ import { expect, it } from "vitest";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
 import type { Id } from "@/convex/_generated/dataModel";
 import type { MutationCtx } from "@/convex/_generated/server";
-import { independentProgress } from "@/convex/lib/independent_history";
+import { gradeStepCheck, independentProgress } from "@/convex/lib/independent_history";
 import { answered, independentSteps } from "@/convex/lib/lesson_review";
 import {
   seedLesson14PracticeV2,
@@ -195,7 +195,12 @@ async function seededLesson(lesson: keyof typeof seeds) {
   const ctx = { db } as unknown as MutationCtx;
   await seeds[lesson](ctx, lessonId, 1);
 
-  return async (number: number, missed: string[] = [], savedAnswers: Answers = {}) => {
+  return async (
+    number: number,
+    missed: string[] = [],
+    savedAnswers: Answers = {},
+    extra: [number, string][] = [],
+  ) => {
     const stable = `math.im3.lesson.${lesson}.example-${number}.independent`;
     const activity = tables.activities.find((row) => row.stableActivityId === stable)!;
     const activityId = String(activity._id);
@@ -239,6 +244,9 @@ async function seededLesson(lesson: keyof typeof seeds) {
       attemptOrdinal: 1,
       submittedAt,
       gradedAt: submittedAt,
+      stepChecks: extra.map(([n, answer], index) =>
+        gradeStepCheck(lesson, n, answer, new Date(submittedAt + index + 1).toISOString()),
+      ),
     });
     const result = await independentProgress(ctx, userId, stable);
     expect(await independentProgress(ctx, userId)).toEqual(result);
@@ -246,6 +254,59 @@ async function seededLesson(lesson: keyof typeof seeds) {
     return result.stepProgress;
   };
 }
+
+it.each([
+  ["1.4", 8, "x²−6x+16=0", "x² − 6x = -16", 9],
+  ["2.4", 1, "-15/2", "2x + 15", 3],
+  ["7.4", 1, "x=-9/2", "2x + 9", 3],
+  ["7.4", 8, "x=5", "2x − 10", 9],
+] as const)(
+  "replays Lesson %s question %i with its saved grade and skips earlier help",
+  async (lesson, retired, answer, prompt, next) => {
+    const submit = await seededLesson(lesson);
+    const tasks = examples.filter(([key]) => key === lesson);
+    const [, last, fields] = tasks.pop()!;
+    for (const [, n] of tasks) await submit(n);
+    const saved = Array.from({ length: retired }, (_, i): [number, string] => [
+      i + 1,
+      i + 1 === retired ? answer : "0",
+    ]);
+    expect(await submit(last, Object.keys(fields), {}, saved)).toMatchObject([
+      {
+        correct: 1,
+        lastCheck: {
+          number: retired,
+          answer,
+          correct: true,
+          prompt: expect.stringContaining(prompt),
+        },
+        nextCheck: { number: next },
+      },
+    ]);
+  },
+);
+
+it.each([
+  ["2.4", [3, 4, 6, 7, 10, 11, 13, 14, 17, 18, 20, 21, 23, 24]],
+  ["7.4", [3, 5, 6, 9, 10, 12, 13, 15, 16, 19, 20, 22, 23]],
+] as const)(
+  "exhausts Lesson %s without offering unused review questions or accepting a jump",
+  async (lesson, numbers) => {
+    for (const skip of [false, true]) {
+      const submit = await seededLesson(lesson);
+      const tasks = examples.filter(([key]) => key === lesson);
+      const [, last, fields] = tasks.pop()!;
+      for (const [, n] of tasks) await submit(n);
+      const answers = numbers.slice(skip ? 1 : 0).map((n): [number, string] => [n, "0"]);
+      const progress = await submit(last, Object.keys(fields), {}, answers);
+      if (skip) expect(progress).toBeUndefined();
+      else {
+        expect(progress).toMatchObject([{ correct: 0, lastCheck: { number: numbers.at(-1) } }]);
+        expect(progress![0].nextCheck).toBeUndefined();
+      }
+    }
+  },
+);
 
 it("keeps verified zero-form progress when an earlier rubric rejected equivalent roots", async () => {
   const submit = await seededLesson("1.4");

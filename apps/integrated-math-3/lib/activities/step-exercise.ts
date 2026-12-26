@@ -10,12 +10,32 @@ function signed(n: number) {
   return n < 0 ? "− " + -n : "+ " + n;
 }
 
-// IM2 12.5 and IM3 1.5 already give these square terms. Changing the sign
-// of b leaves (b/2)² unchanged. Keep the original keys for saved work.
+function stepIndex(number: number) {
+  return ((number - 1) * 7) % 24;
+}
+
+function divisorMagnitude(lesson: string, index: number) {
+  return index + (lesson === "7.4" ? 9 : 15);
+}
+
+// Filter new questions only. Keep the original prompts and keys for saved work.
 export function nextStepNumber(lesson: string, from: number) {
+  // The IM2 N-CN.C.7 guided example gives both forms of this quadratic.
+  if (lesson === "1.4" && from === 8) return 9;
   let number = from;
   if (lesson === "1.5") {
+    // IM2 12.5 and IM3 1.5 give these terms. Changing the sign of b leaves (b/2)² unchanged.
     while ([1, 2, 4, 6, 12, 14].includes(number)) number++;
+  }
+  if (lesson === "2.4" || lesson === "7.4") {
+    // Split the zeros of 2x + b between the lessons. Earlier checks give
+    // the zeros of 2x + 9, 2x − 10 and x − 8 (equivalent to 2x − 16).
+    while (number >= 1 && number <= 24) {
+      const magnitude = divisorMagnitude(lesson, stepIndex(number));
+      if (lesson === "2.4" ? magnitude > 24 : magnitude > 10 && magnitude <= 24 && magnitude !== 16)
+        break;
+      number++;
+    }
   }
   return number;
 }
@@ -23,7 +43,7 @@ export function nextStepNumber(lesson: string, from: number) {
 export function stepExercise(lesson: string, number: number): StepExercise | undefined {
   if (!Number.isInteger(number) || number < 1 || number > 24) return;
   const sign = number % 2 ? 1 : -1;
-  const index = ((number - 1) * 7) % 24;
+  const index = stepIndex(number);
   let prompt: string, explain: string, key: number;
   switch (lesson) {
     case "1.4": {
@@ -62,7 +82,7 @@ export function stepExercise(lesson: string, number: number): StepExercise | und
     case "2.4":
     case "7.4": {
       const vertical = lesson === "7.4";
-      const b = sign * (index + (vertical ? 9 : 15));
+      const b = sign * divisorMagnitude(lesson, index);
       const denominator = `2x ${signed(b)}`;
       const numerator = vertical ? "x² + 5" : "x² + 7";
       const fraction = `(${numerator})/(${denominator})`;
