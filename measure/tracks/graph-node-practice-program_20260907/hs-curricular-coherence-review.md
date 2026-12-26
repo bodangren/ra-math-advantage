@@ -143,6 +143,21 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Check keyboard input and an earlier retry on 27 December
+
+Check the requested form before you assign more practice. In these activities, students can enter full-width digits and signs. The grader checks the value and the required form. The teacher can review the saved answer.
+
+| Activity | Check |
+|---|---|
+| IM1 Lesson 11.8 | Ask for two significant digits. Accept `８．９`. The answer `８．９０` has three significant digits. Keep the grade for an earlier question that checked only the value. |
+| IM2 Lesson 13.1 | Compare the magnitude before you check the sign. For a target of `－７０／７４`, the answer `７０／７４` needs a sign check. A close fraction with the wrong magnitude needs a ratio check. |
+| IM3 Lessons 1.1 and 2.1 | Check the axis, vertex, table and interval endpoints. In the first guided graph in Lesson 1.1, `（－３，＋∞）` excludes the minimum. The answer `ｙ⩾－３` includes it. |
+| AP Precalculus skills 879 and 801 | Check the excluded input and the graph direction. Review the original numbers in the teacher export. Optional practice gives no credit. |
+
+If a student sees **A newer answer is saved**, reload the lesson. In local Chrome, the first tab lost the reply after the server saved 6 of 7. A second tab saved the correction for 7 of 7. The first tab retried the original submission. It showed the earlier score for review only. Reload restored 7 of 7. The teacher saw the correction at 390 and 1,280 pixels.
+
+This check did not reproduce [HSP-33](../../reports/ui-ux-review-hs-math-2026-12-23.md#hsp-33-im3-guided-graph-submit-returned-http-500-once-seen-once-not-reproduced). Keep the server error open.
+
 ### Check a later result on part of a standard on 27 December
 
 In [Student progress](../../../outputs/hs-curriculum-review.html), select **Compare decisions across courses**. List the whole standard. Paste the decisions for the whole standard and its parts. You can leave **Course to check** blank.
