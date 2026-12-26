@@ -864,9 +864,13 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
   - [x] Commit `a8ff289f7`. Check BMT-5 and BMT-6. Keep the account sheet open until the teacher confirms closing it. Refresh the roster after account changes. Keep student login information out of logs and storage.
   - [x] Commit `a8ff289f7`. Check BMT-23. Reject empty student names. Verify the batch limit and the controls for editing or removing a name before account creation.
   - [x] Commit `4fd2dac48`. Check BMT-4. Confirm deactivation. Let the assigned teacher restore access to a deactivated student. Verify that the student retains earlier work.
+  - [x] Commit `c9c56ef60`. Check BMT-7 and BMT-24 locally. Confirm password resets. Protect one-time cards. Verify print labels and keyboard use.
+  - [x] Commit `2e26b5d24`. Check BMT-22 in the [local class](./bm2-classroom.md#class-skill-reports-and-account-cards-on-26-december-2026). Show assigned students who need revision by skill. Verify review links and the capstone scope.
 - [~] Task BM-G. Commit `f2d5386f5` checks 27 synthetic cases. Compare live grades with teacher decisions after secure setup and spending approval.
   - [x] Commits `4f701b2e1` and `c9f071302`. Verify the teacher score comparison, usage report, stop conditions, corrections and retry delay with simulated responses.
 - [~] Task BM-H. A local update and rollback preserved prior work. Complete the release, curriculum approval and classroom checks.
+  - [x] Commit `68e39c83c`. Remove duplicate publication reads. Verify all 89 versions and 460 phases on a fresh local load and a [repeat load](./bm2-classroom.md#publication-timing-on-26-december-2026). Keep prior student records and the single transaction.
+  - [ ] Check the one-second function limit under load before release. One revised local load timed out during other checks.
   - [x] Commit `4f701b2e1`. Test the built Worker and matching backend on an isolated copy. Check manual grading, simulated proposals and blocked redirects.
   - [x] Repeat the seed twice on the local synthetic class. Verify a fresh restore against [five tables](./bm2-classroom.md#publication-and-recovery). The school deployment check remains open.
 

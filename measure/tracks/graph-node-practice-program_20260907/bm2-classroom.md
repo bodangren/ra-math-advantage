@@ -485,3 +485,62 @@ These local checks cover part of the plan. They do not close a phase.
 Keep password reset confirmation (BMT-7), print labels (BMT-24) and the class skill summary (BMT-22) open.
 Verify the school network, assistive technology and simultaneous use before release.
 These checks used manual grading. They made no paid model calls.
+
+## Class skill reports and account cards on 26 December 2026
+
+- BMT-7 and BMT-24. Commit `c9c56ef60` requires confirmation before a password reset.
+  The teacher can copy a password or print the login card.
+  Each card shows the school, the assigned class and the local date.
+  The server tells the browser to discard the reset response. Do not log reset details.
+- BMT-22. Commit `2e26b5d24` opens **Skills** with all assigned students.
+  The report separates revision from pending teacher review. Select a name to see the individual skill.
+  A workbook link opens its pending attempt. Other review links lead to the lesson cell in the unit gradebook.
+  The competency report groups results by course standard. The capstone has no separate skill nodes.
+- Each query checks the active class assignment. Each group contains at most five students.
+  A change in enrollment or lesson version between groups stops the report.
+  A total without criterion scores gives no skill credit. Recording instruction gives no credit.
+
+### Local class checks
+
+The isolated test set passed 639 tests in 72 suites. Measured line coverage was 84.85%.
+Tests covered 104 of 111 changed executable lines in the measured files.
+The app build, formatting, lint, type checks, package builds and Measure Doctor passed.
+
+- Chrome tested the built Worker with external requests blocked. All accounts were synthetic.
+  The browser exercised one student and one teacher at a time.
+  Escape and Cancel left the password unchanged. Confirmation sent one request.
+  The card stayed visible until the teacher confirmed closure.
+  Automated tests used simulated printing and clipboard access.
+- The first class check counted a footer heading. The corrected check counted seven headings in the Unit 2 report.
+  At a width of 390 pixels the teacher opened the pending workbook from that report.
+  A total of 9 out of 10 gave no skill credit. The teacher recorded zero points on the criteria.
+  The student's name appeared under Lesson 2.1. The teacher opened the individual report from that name.
+  After the teacher corrected the criteria to full marks, the name left the revision list.
+- Only the temporary Worker simulated enabled skill practice. The teacher confirmed instruction.
+  The student completed an independent check. The report kept the explanation and scheduled a review.
+  A workbook retake required a new decision. The capstone test checked a defense correction and a retake.
+  No paid grading requests ran. Keep practice off in the school app until the teacher approves the content.
+
+## Publication timing on 26 December 2026
+
+Commit `68e39c83c` keeps the publication in one transaction.
+The original local function reached its one-second execution limit twice.
+After the first failure the database contained no lessons, versions or phases.
+The revised function uses the identifiers returned by inserts. It reuses the sections it reads for the activity checks.
+It preserves unchanged links between lessons and standards.
+
+- The publication tests passed 21 checks in two suites. They covered 31 of 33 changed executable lines.
+  On the first load, direct reads by identifier fell from 395 to zero in the test.
+  On the repeat load, section queries fell from 461 to one.
+- The first revised load still timed out during other checks.
+  After the checks finished, the load published all 89 lesson versions and 460 phases.
+  All eight units returned seven distinct skills each. All 56 skills had a published evidence source.
+- Repeat publication took 0.41 seconds of function execution time and 0.909 seconds overall.
+  The comparison found no changes to 27 progress records, 10 submissions, two evidence records,
+  five spreadsheet responses, six workbook attempts, 89 versions, 460 phases or 92 standard links.
+- The dashboard, database and queue each showed four pending workbooks for 53 assigned students in 11 groups.
+  The Lesson 2.1 report linked to the second attempt. The earlier revision was absent.
+
+Run the publication rehearsal separately from builds and tests.
+Keep publication timing under load open for the deployment check.
+Verify simultaneous sign-in, accessibility, teacher workload, printing and review timing on school devices.
