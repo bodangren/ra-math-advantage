@@ -31,6 +31,16 @@ import { polynomialsRecovery } from "./polynomials-recovery";
 
 export function firstStepAdvice(row: number, missed: string[], attempt = 1): string {
   const has = (part: string) => missed.includes(part);
+  if (row === 801 && has("direction") && (has("near") || has("far"))) {
+    return "Check the direction first. Use the base and the sign of the multiplier. Then check the limits at both ends of the graph.";
+  }
+  if (row === 879 && has("zero")) {
+    // The canceled root is closer to zero than the other exclusion.
+    const positive = attempt % 2 === 1;
+    if (has(positive ? "lower" : "upper")) {
+      return `Check the ${positive ? "smaller" : "larger"} excluded input first. Test each numerator root in the original denominator. Reject any root that makes the denominator zero.`;
+    }
+  }
   if (row === 890) {
     const advice = [];
     // The residual uses week zero on questions 3 and 9 of each set of 12.

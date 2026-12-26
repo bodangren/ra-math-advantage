@@ -306,6 +306,9 @@ it("checks the missed inputs to the unit rate on 893 and keeps both checks avail
 });
 
 it.each([
+  [801, "2.11", 6, ["direction", "near"], /direction first.*base.*multiplier.*limit/i],
+  [801, "2.11", 6, ["direction", "far"], /direction first.*base.*multiplier.*limit/i],
+  [879, "1.8", 3, ["zero", "lower"], /smaller excluded input first.*numerator/i],
   [890, "1.14", 5, ["slope", "prediction"], /fitted line first.*prediction week/i],
   [890, "1.14", 5, ["intercept", "residual"], /fitted line first.*observation week/i],
   [
@@ -371,6 +374,17 @@ it.each([
   },
 );
 
+it.each([2, 12, 14])("uses the canceled factor on saved attempt %i", (attempt) => {
+  const last = { attempt, score: 1, maxScore: 3, feedback: "", missed: ["zero", "upper"] };
+  render(
+    <TransferPractice task={{ ...task, row: 879, topic: "1.8", attempt: attempt + 1, last }} />,
+  );
+  expect(screen.getByRole("region", { name: "Earlier steps to check" })).toHaveTextContent(
+    /larger excluded input first.*numerator/i,
+  );
+  expect(firstStepAdvice(879, ["zero", "lower"], attempt)).toBe("");
+});
+
 it.each([3, 9, 15, 21])(
   "uses the saved residual week on attempt %i instead of the new question",
   (attempt) => {
@@ -395,6 +409,10 @@ it.each([3, 9, 15, 21])(
 );
 
 it.each([
+  [801, ["near", "far"]],
+  [801, ["direction", "range"]],
+  [879, ["zero", "upper"]],
+  [879, ["lower", "upper"]],
   [890, ["prediction", "residual"]],
   [890, ["slope", "reliability"]],
   [891, ["ratio", "initialA"]],
