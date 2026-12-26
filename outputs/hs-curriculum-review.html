@@ -90701,8 +90701,20 @@
           return "the base of g";
         if (needs(part[0] + "-rule")) return "the rule for " + part[0];
       }
-      if (task === "8.5-3" && part === "independent-8-qhat" && needs("independent-8-phat"))
-        return "the sample proportion";
+      if (task === "8.5-2") {
+        if (part === "independent-5-error" && needs("independent-5-z"))
+          return "the critical z-value";
+        if (/-(lower|upper)$/.test(part) && needs("independent-5-error"))
+          return "the margin of error";
+      }
+      if (task === "8.5-3") {
+        if (/-(qhat|nphat|error|lower|upper)$/.test(part) && needs("independent-8-phat"))
+          return "the sample proportion";
+        if (/-(nqhat|error)$/.test(part) && needs("independent-8-qhat"))
+          return "the complementary proportion";
+        if (/-(lower|upper)$/.test(part) && needs("independent-8-error"))
+          return "the margin of error";
+      }
       // A wrong calculator list can change both values. Keep the two classes separate.
       if (task !== "8.3-2" && task !== "8.3-3") return;
       if (part === "independent-8-higher-mean" || part === "independent-8-greater-spread") {
@@ -90746,8 +90758,11 @@
         }
         if (task === "8.4-4" && /-(normal-model|reason)$/.test(id)) methods.add(378);
         if (task === "8.4-8" && id.endsWith("-z")) methods.add(999);
-        if (task === "8.5-2" && /-(z|error)$/.test(id)) methods.add(1001);
-        if (task === "8.5-3" && /-(nphat|nqhat)$/.test(id)) methods.add(1002);
+        if (task === "8.5-2" || task === "8.5-3") {
+          if (im3ReviewInput(task, id, missed, incomplete)) continue;
+          if (id === "independent-5-error") methods.add(1001);
+          if (/-(nphat|nqhat)$/.test(id)) methods.add(1002);
+        }
         if (task === "9.2-1" || task === "9.2-2") {
           if (/^graph(Sine|Cosine|Tangent)/.test(id)) methods.add(577);
           if (/^graph(Cosecant|Secant|Cotangent)/.test(id)) methods.add(725);
@@ -94972,11 +94987,9 @@
                       "</li>",
                   )
                   .join("");
-                const eligible = rows.some(
-                  (row) =>
-                    row.attempt.ordinal === "1" &&
-                    direct(row) &&
-                    !uncertain[index].has(row.attempt.task),
+                const firstAttempts = rows.filter((row) => row.attempt.ordinal === "1");
+                const eligible = firstAttempts.some(
+                  (row) => direct(row) && !uncertain[index].has(row.attempt.task),
                 );
                 const check =
                   !exclude && eligible
@@ -94999,8 +95012,11 @@
                     (rows.length
                       ? '"><option value="U">U · Unknown</option>'
                       : '" disabled><option value="-">No decision</option>') +
-                    (rows.length ? '<option value="D">D · Developing</option>' : "") +
-                    "</select>";
+                    (firstAttempts.length ? '<option value="D">D · Developing</option>' : "") +
+                    "</select>" +
+                    (rows.length && !firstAttempts.length
+                      ? "<p>This period has only corrections. Check new independent work before you decide.</p>"
+                      : "");
                 return (
                   '<p class="small">' +
                   title +

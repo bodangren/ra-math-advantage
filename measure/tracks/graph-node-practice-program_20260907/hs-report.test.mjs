@@ -973,6 +973,7 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   assert.doesNotMatch(await standard("N-CN.C.7").innerText(), /Common Core checks/);
   assert.equal(await full("N-CN.C.7", "Current").count(), 0);
   assert.match(await standard("N-CN.C.7").innerText(), /Attempt 2 · 2\/7 · Correction/);
+  assert.equal(await decide("N-CN.C.7", "Current").locator('option[value="D"]').count(), 0);
   assert.equal(await full("N-CN.C.7", "Earlier").count(), 1);
   // A different exercise can supply independent work in the current period.
   const fresh = taskRows("1.4-7", "2026-12-03T00:00:00.000Z");
@@ -1063,7 +1064,7 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
 
   await pull("Earlier cutoff (UTC)").fill("2026-12-01");
   await pull("Current cutoff (UTC)").fill("2026-12-15");
-  for (const [task, max, missed, expected] of [
+  for (const [task, max, missed, expected, input] of [
     ["6.3-2", 7, "plot", [989]],
     ["6.3-2", 7, "rate", []],
     ["6.3-6", 9, "independent-28-x-coordinate", [989]],
@@ -1106,6 +1107,14 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
     ["8.4-4", 8, "independent-fresh-normal-model", [378]],
     ["8.4-8", 5, "independent-14b-z", [999]],
     ["8.4-8", 5, "independent-14b-percent", []],
+    ["8.5-2", 4, "independent-5-z", []],
+    ["8.5-2", 4, "independent-5-z,independent-5-error,independent-5-lower,independent-5-upper", [], "the critical z-value"],
+    ["8.5-2", 4, "independent-5-error,independent-5-upper", [1001], "the margin of error"],
+    ["8.5-3", 8, "independent-8-phat,independent-8-nphat,independent-8-error,independent-8-lower", [], "the sample proportion"],
+    ["8.5-3", 8, "independent-8-qhat,independent-8-nqhat,independent-8-error,independent-8-upper", [], "the complementary proportion"],
+    ["8.5-3", 8, "independent-8-qhat,independent-8-nphat", [1002]],
+    ["8.5-3", 8, "independent-8-phat,independent-8-nqhat", [1002]],
+    ["8.5-3", 8, "independent-8-error,independent-8-lower", [], "the margin of error"],
     ["8.5-2", 4, "independent-5-error", [1001]],
     ["8.5-3", 8, "independent-8-nphat", [1002]],
     ["8.5-3", 8, "independent-8-lower", []],
@@ -1144,6 +1153,10 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
     await inspect.click();
     assert.match(await message.innerText(), /1 task · 1 attempt/);
     assert.deepEqual(await methods.evaluateAll(items => items.map(a => Number(a.hash.split("-")[1]))), expected, missed);
+    if (input) {
+      assert.ok((await list.innerText()).includes("Check " + input + " first"), missed);
+      assert.equal(await list.locator("a[data-im3-step]").count(),missed.split(",").length);
+    }
     assert.equal(await list.locator('option[value="M"]').count(), 0);
   }
   const fixtureAll = Object.keys(credit.assigned).flatMap((task) =>
@@ -1301,10 +1314,49 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   await decide("S-IC.B.6", "Earlier").selectOption("M");
   assert.equal(await mastery("S-IC.B.6"), 0);
   assert.match(await page.innerText("#im3-answers"), /Choose D for developing only when independent work shows a gap.*Keep U if you have only corrections or work with help/s);
+  assert.deepEqual(await decide("S-IC.B.6", "Current").locator("option").evaluateAll(
+    options => options.map(option => option.value)), ["U"]);
+  assert.match(await standard("S-IC.B.6").innerText(), /Current.*only corrections.*independent/s);
+  await use.click();
+  assert.match(await page.innerText("#standard-summary"), /S-IC\.B\.6\s+M → U/);
+  await pull("Temporary student key (optional)").fill("case_1");
+  await page.click("#im3-prepare");
+  const scoreRows = await exportBox.inputValue();
+  assert.match(scoreRows, /2026-12-01\tS-IC\.B\.6\tM/);
+  assert.match(scoreRows, /2026-12-15\tS-IC\.B\.6\tU/);
+  const comparison = await comparisonPage(t);
+  await comparison.click("#match");
+  await comparison.selectOption("#score-kind", "overall");
+  await comparison.selectOption("#pick", "IM3 · Overall");
+  await comparison.fill("#scope", "S-IC.B.6");
+  await comparison.fill("#scores", "case_1,2026-12-16,IM3,1.1,Winter,Overall,210");
+  await comparison.fill("#work", scoreRows);
+  await comparison.click("#calc");
+  assert.match(await comparison.innerText("#matches"), /Excluded.*unknown decision/);
+  assert.equal(await comparison.textContent("#cohort"), "");
+  await comparison.close();
+  // A first attempt on a component can reveal a gap but cannot establish mastery.
+  await evidence.fill((await evidence.inputValue()) + "\n" +
+    taskRows("8.4-3", "2026-12-06T00:00:00.000Z", 1, 0).join("\n"));
+  await inspect.click();
+  assert.equal(await mastery("S-IC.B.6"), 0);
+  await full("S-IC.B.6", "Earlier").check();
+  await decide("S-IC.B.6", "Earlier").selectOption("M");
   await decide("S-IC.B.6", "Current").selectOption("D");
+  await use.click();
+  assert.match(await page.innerText("#standard-summary"), /S-IC\.B\.6\s+M → D/);
   await inspect.click();
   assert.equal(await mastery("S-IC.B.6"), 0);
   assert.equal(await decide("S-IC.B.6", "Current").inputValue(), "U");
+  const repeats = Object.keys(credit.assigned).flatMap((task) =>
+    taskRows(task, "2026-12-05T00:00:00.000Z", 2));
+  await evidence.fill([...fixtureAll, ...repeats].join("\n"));
+  await inspect.click();
+  assert.match(await message.innerText(), /201 tasks · 402 attempts/);
+  const periods = await list.locator("[data-im3-code] select").evaluateAll(selects =>
+    selects.map(select => [...select.options].map(option => option.value).join("")));
+  assert.equal(periods.length,126);
+  assert.ok(periods.every((values,i) => values === (i%2 ? "U" : "UD")));
   await evidence.fill(fixtureAll.join("\n"));
   await inspect.click();
   assert.equal(await sheets.count(), 0);
