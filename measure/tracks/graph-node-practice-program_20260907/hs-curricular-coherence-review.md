@@ -143,6 +143,22 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Review parts before using a mastery decision on 27 December
+
+The [teacher report](../../../outputs/hs-curriculum-review.html) separates two decisions in Integrated Math 2 (IM2). F-IF.C.8a covers quadratic features. F-IF.C.8b covers exponential rates. Integrated Math 3 (IM3) uses the full standard F-IF.C.8.
+
+1. Open **Student progress**. Select **Compare decisions across courses**. Verify the student and the dates. Select IM3. Put F-IF.C.8 in **Standards to compare**. Keep its parts out of this list.
+2. Paste the dated decisions for each part in the course box that supplied the work. Include any decision on the full standard in the appropriate course box. Select **Compare course decisions**. Open F-IF.C.8. Read the latest decision for each part through the second date. A missing decision or an unknown result does not establish an error.
+3. If a part is developing or unknown on or after the date of mastery, inspect that work before skipping practice. A later decision on that part replaces its earlier result. A later decision on the whole standard can resolve the warning. The parts give no credit for F-IF.C.8. They do not enter strand totals or **Combined decision rows**.
+4. For a [MAP Growth comparison](#match-student-evidence-to-map-growth-on-22-december), use the IM3 Functions or Overall result. Paste the combined rows in **Reviewed independent evidence**. To check for conflicting evidence, also paste the original dated rows for each part once. Include all dates needed for the comparison. A decision on the test date or later cannot explain that test.
+5. Open each flagged result. Review the earlier work before using the comparison. The calculated percentage still uses only decisions for the selected whole standards. The printed group summary counts included students who need a review. It omits student keys.
+
+**Polynomial division.** In IM3 Lesson 2.4, Examples 2 and 3, check the quotient terms, products and subtraction rows in order. In the [AP Precalculus comparison](#compare-im3-work-with-ap-errors-on-26-december), an earlier error can explain a later one. If the IM3 product was wrong, check multiplication before assigning remainder practice. An incomplete list of missed inputs cannot isolate a later step.
+
+In local Chrome, we divided n² + 7n + 10 by n + 5. With 2n + 9 for the second product, subtracting gave 1. The first IM3 score was 6 of 8. Correcting the product to 2n + 10 gave 7 of 8. Correcting the remainder to 0 gave 8 of 8. Each score survived a reload. On a different question in AP Topic 1.11, the only error was the remainder. The score was 3 of 4.
+
+We compared the local teacher exports at 390 and 1,280 pixels. We used one, two and then all three IM3 attempts. Only the second comparison linked to the remainder check. The first and last comparisons retained the scores. We used test accounts and simulated the account match. The score comparison tests used calculator examples. They do not establish a school correlation.
+
 ### Check the 28 standards without a listed skill on 27 December
 
 In [MAP alignment](../../../outputs/hs-curriculum-review.html), 28 core course entries have no direct or component skill. Seven are in Integrated Math 1 (IM1), 13 in Integrated Math 2 (IM2) and eight in Integrated Math 3 (IM3). Each has three independent questions in the teacher app. A missing link gives no evidence about the student. Use the [course procedure](#course-checks-from-map-growth-on-23-december). Give the student only the printed question.
@@ -2937,7 +2953,7 @@ Use this check when a student misses a step in Advanced Placement (AP) Precalcul
 3. In the [high school report](../../../outputs/hs-curriculum-review.html), open **Student progress**. Enter the key.
 4. Open **Review IM3 work** and **Review AP Precalculus practice**. Use the same two dates in both sections. Paste each set of rows in its course section. Run both reviews.
 5. In the AP section, confirm that both accounts belong to the same student. Find **Earlier IM3 work on this skill** under the AP check.
-6. Compare the methods. If both exercises show a missed remainder, open **Check the remainder**. Ask the student to show the final subtraction. Teach that step if necessary. Give a different AP problem without help.
+6. Compare the methods. Check the [earlier terms and products](#review-parts-before-using-a-mastery-decision-on-27-december). If both exercises isolate a missed remainder, open **Check the remainder**. Ask the student to show the final subtraction. Teach that step if necessary. Give a different AP problem without help.
 7. Select **Clear student work** before you change students.
 
 Ten IM3 exercises share seven exact curriculum check identifiers with AP practice. The checks cover polynomial division, logarithm properties, logarithm calculations, sinusoidal models, rational zeros, inverse rules and inverse angles. The tasks can cover different parts of one skill. A total score cannot identify the missed part.
