@@ -370,6 +370,17 @@ export function sharedLessonSteps(
     row.maxScore,
   );
   if (!review) return [];
+  // Earlier 4.6-3 attempts asked a linear question. Only a saved share
+  // can select that question. New shares must match the squaring check.
+  const task = review.writtenReview;
+  if (task && activity.stableActivityId === "math.im3.lesson.4.6.example-3.independent") {
+    const id = "independent-candidate";
+    const old = writtenStep(middleChecks["4.6-1"][id]);
+    if (row.sharedSteps.some((s) => s.step === id && s.prompt === old.prompt)) {
+      const candidate = task.partId === id ? task : task.otherChecks?.find((c) => c.partId === id);
+      if (candidate) candidate.check = old;
+    }
+  }
   const parts = row.submissionData.parts.map(({ partId, isCorrect }) => ({
     partId,
     isCorrect: isCorrect === true,

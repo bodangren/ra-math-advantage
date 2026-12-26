@@ -1,11 +1,89 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
+import type { Doc, Id } from "@/convex/_generated/dataModel";
 import type { SharedStep } from "@/lib/activities/submission";
-import { lessonReview } from "@/convex/lib/lesson_review";
-import { gradeLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
+import { lessonReview, sharedLessonSteps } from "@/convex/lib/lesson_review";
+import {
+  gradeLesson11Practice,
+  publicLesson11Practice,
+} from "@/lib/activities/lesson-1-1-practice";
 import { reviewChecks } from "@/lib/activities/lesson-review";
 import { AUTHORED_LESSON_EXAMPLES } from "@/lib/activities/server-grading";
 import { reviewSharedStep, reviewStepPrompt } from "@/lib/activities/shared-step";
+
+it.each([true, false])(
+  "checks squaring for the 4.6-3 candidate with correct isolation %s",
+  (isolated) => {
+    const practice = AUTHORED_LESSON_EXAMPLES["4.6"].find((e) => e.number === 3)!.independent;
+    const activity = {
+      _id: "example",
+      stableActivityId: "math.im3.lesson.4.6.example-3.independent",
+      props: publicLesson11Practice(practice),
+    } as Parameters<typeof sharedLessonSteps>[0];
+    const answers = {
+      "independent-after-first-square": "x-10=1-2sqrt(x)+x",
+      "independent-isolated": isolated ? "sqrt(x)=11/2" : "sqrt(x)=11",
+      "independent-candidate": "11/2",
+      "independent-original-left": "9/2",
+      "independent-original-right": "-9/2",
+      "independent-extraneous": "121/4",
+      "independent-set": "{}",
+    };
+    const parts = gradeLesson11Practice(practice, answers, true);
+    const score = parts.filter((p) => p.isCorrect).length;
+    expect(score).toBe(isolated ? 6 : 5);
+    const step = "independent-candidate";
+    const old = { step, prompt: "Solve 3x − 1 = 26.", first: ["27"], retry: ["9"] };
+    const row: Doc<"activity_submissions"> = {
+      _id: "attempt" as Id<"activity_submissions">,
+      _creationTime: 1,
+      createdAt: 1,
+      updatedAt: 1,
+      submittedAt: 1,
+      userId: "student" as Id<"profiles">,
+      activityId: activity._id,
+      attemptOrdinal: 1,
+      gradedAt: 1,
+      score,
+      maxScore: 7,
+      sharedSteps: [old],
+      submissionData: {
+        activityId: activity._id,
+        attemptNumber: 1,
+        submittedAt: new Date(1).toISOString(),
+        contractVersion: "practice.v1",
+        status: "graded",
+        mode: "independent_practice",
+        answers,
+        parts,
+      },
+    };
+    const review = lessonReview(activity.stableActivityId, row.submissionData, score, 7)!;
+    const task = review.writtenReview!;
+    const candidate = isolated ? task : task.otherChecks![0];
+    const current = { step, prompt: "Square both sides of √(x + 1) = 6.", first: ["x + 1 = 36"] };
+    expect(candidate).toMatchObject({
+      partId: step,
+      check: { source: "IM3 Lesson 4.3", prompt: current.prompt },
+    });
+    expect(reviewSharedStep({ ...review, parts }, old)).toBeUndefined();
+    expect(reviewSharedStep({ ...review, parts }, current)?.firstCorrect).toBe(true);
+
+    const before = structuredClone(row);
+    expect(sharedLessonSteps(activity, row)).toMatchObject([
+      { ...old, source: "IM1 Lesson 2.3", firstCorrect: false, retryCorrect: true },
+    ]);
+    expect(row).toEqual(before);
+    const read = (check: SharedStep) =>
+      sharedLessonSteps(activity, { ...row, sharedSteps: [check] });
+    expect(read(current)).toMatchObject([
+      { ...current, source: "IM3 Lesson 4.3", firstCorrect: true },
+    ]);
+    expect(read({ ...old, first: ["10"] })).toEqual([]);
+    expect(read({ ...old, prompt: "Different question" })).toEqual([]);
+    expect(read({ ...old, step: "independent-isolated" })).toEqual([]);
+  },
+);
 
 it("checks the first answer and retry for each missed Independent field", () => {
   let written = 0;

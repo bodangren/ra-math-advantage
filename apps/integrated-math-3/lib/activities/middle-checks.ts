@@ -3198,7 +3198,7 @@ export const middleChecks: Record<string, Record<string, StepCheck>> = {
   "4.6-3": {
     "independent-after-first-square": squareBinomial,
     "independent-isolated": isolate,
-    "independent-candidate": solve,
+    "independent-candidate": square,
     "independent-original-left": evalLeft,
     "independent-original-right": evalRight,
     "independent-extraneous": extraneous,
