@@ -794,18 +794,30 @@ export function gradeLesson11Practice(
   const parts = scoredFields.map(({ id, answer: original, answerFormat }) => {
     const answer = alternate && Object.hasOwn(alternate, id) ? alternate[id] : original;
     const raw = answers[id];
-    if (!answerFormat && id === "zero-form" && typeof answer === "string" && answer.includes("y")) {
+    if (
+      !answerFormat &&
+      id === "zero-form" &&
+      !practice.table &&
+      (typeof answer === "string" || Array.isArray(answer))
+    ) {
       if (typeof raw !== "string" || raw.length > 240) return grade(id, false);
       // Lesson 1.4 requires zero on the right. Lesson 1.8 shows zero on the left after substitution.
       const equation = raw
         .trim()
         .toLowerCase()
         .replace(/[.;]+$/, "");
-      const afterSubstitution = scoredFields.some((field) => field.id === "linear-x");
+      const system = scoredFields.some(
+        (field) => field.id === "linear-x" || field.id === "first-y",
+      );
       return grade(
         id,
-        matchesExpandedPolynomial(equation, answer) ||
-          (afterSubstitution && matchesExpandedPolynomial(equation, "0=" + answer.split("=")[0])),
+        [answer]
+          .flat()
+          .some(
+            (key) =>
+              matchesExpandedPolynomial(equation, key) ||
+              (system && matchesExpandedPolynomial(equation, "0=" + key.split("=")[0])),
+          ),
       );
     }
     if (
@@ -941,6 +953,16 @@ export function gradeLesson11Practice(
       return grade(
         id,
         [answer].flat().some((value) => matchesRationalFunction(raw, value, rationalVariable)),
+      );
+    }
+    // Lesson 5.1 asks for the equation of a horizontal line.
+    if (/^(?:[fg]-)?asymptote$/.test(id) && Array.isArray(answer) && answer[0]?.startsWith("y=")) {
+      if (typeof raw !== "string" || !/^\s*y\s*=[\s\d.+−–\/-]+$/i.test(raw))
+        return grade(id, false);
+      const actual = rationalAsymptoteInput(raw, "horizontal");
+      return grade(
+        id,
+        answer.some((key) => actual === rationalAsymptoteInput(key, "horizontal")),
       );
     }
     const asymptote = rationalAsymptotes.get(id);

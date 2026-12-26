@@ -44,6 +44,30 @@ function grade(number: number, mode: Mode, answers: Record<string, unknown>) {
 }
 
 describe("Lesson 5.1 server grading", () => {
+  it.each([
+    [1, "independent", "asymptote", "y=0.0"],
+    [2, "independent", "f-asymptote", "y = 0/2"],
+    [2, "independent", "g-asymptote", "y = −10/2"],
+    [3, "independent", "asymptote", "y = 4/2"],
+    [3, "guided", "asymptote", "y = -3.0"],
+    [6, "independent", "asymptote", "y = -0"],
+    [7, "independent", "asymptote", "y = 9.00"],
+  ] as const)("grades example %i %s %s as %s", (number, mode, id, value) => {
+    const result = grade(number, mode, { ...responses(number, mode), [id]: value });
+    expect(result.score).toBe(result.maxScore);
+    expect(result.submissionData.answers[id]).toBe(value);
+  });
+
+  it.each(["2", "x=2", "y==2", "y=x=2", "y=3", "y=4/0", "y=2 0", "y=$2", "y=2.000000001"])(
+    "rejects %s as the horizontal asymptote in Example 3",
+    (asymptote) => {
+      const result = grade(3, "independent", { ...responses(3, "independent"), asymptote });
+      expect(
+        result.submissionData.parts.filter((part) => !part.isCorrect).map((p) => p.partId),
+      ).toEqual(["asymptote"]);
+    },
+  );
+
   it.each(["guided", "independent"] as const)("grades each required %s response", (mode) => {
     for (const example of lesson51Examples) {
       const answers = responses(example.number, mode);

@@ -134,3 +134,21 @@ describe("Lesson 1.4 server grading", () => {
     },
   );
 });
+
+it.each(["guided", "independent"] as const)(
+  "requires zero on the right for all Lesson 1.4 %s factoring questions",
+  (mode) => {
+    for (const { number, [mode]: exercise } of lesson14Examples) {
+      const field = exercise.fields.find((item) => item.id === "zero-form")!;
+      const forms = Array.isArray(field.answer) ? field.answer : [String(field.answer)];
+      const correct = (answer: string) =>
+        grade(number, mode, { "zero-form": answer }).submissionData.parts.find(
+          (p) => p.partId === "zero-form",
+        )?.isCorrect;
+      for (const form of forms) {
+        expect.soft(correct(form), form).toBe(true);
+        expect.soft(correct("0=" + form.split("=")[0]), form).toBe(false);
+      }
+    }
+  },
+);
