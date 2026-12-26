@@ -143,6 +143,25 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Check polynomial roots before the sign chart on 27 December
+
+In AP Precalculus Topic 1.5, let the student start with the polynomial inequality (skill 760). Check the smaller and larger roots before the signs. Check the signs before the solution set.
+
+- After a root error, use **Practice finding real zeros (optional)**. The link also stays available while that root needs more correct answers. A sign error alone does not show a root error.
+- In the earlier check (skill 753), solve the two linear factors. The student can return to the inequality at once. To save this check, answer all four parts.
+- If the total is wrong, check each missed factor first. For example, two identical answers can hide a second root. If the factors are correct, ask the student to count each distinct real zero once. In (x − 5)³(x + 2)², the two inputs are 5 and −2.
+- Use **Return to the polynomial inequality in Topic 1.5**. Ask the student to solve a new inequality. Check the work on paper. Practice does not give mastery credit.
+
+In the [teacher report](../../../outputs/hs-curriculum-review.html), compare the same operation on different attempts. A wrong count and a wrong root are different errors. If an earlier part can explain a later error, check that part before you use the later error as evidence.
+
+For IM1 and IM2, **Review the paper result** refers to the latest attempt. Check the work date. The teacher can save the result later. Compare the method with the online work. After help, ask for a different problem without help. After an independent result, confirm the method on a new problem before advancement. A withdrawal removes the recommendation from the paper result. The online score stays the same.
+
+For IM3, use the new return problems after Guided practice. Check the point (0, 11) in Lesson 9.2, Example 4. Check the amplitude of y = 4 sin θ in Lesson 9.4, Example 3. Check the shift of y = cos(θ − 75°) in Lesson 9.6, Example 1. Ask for the graph and the method each time.
+
+**Local checks.** At 360 pixels, the AP student missed a root and scored 3 of 4. The optional question had a count error and a separate score of 3 of 4. The student shared the earlier answers and returned to the inequality. Three correct attempts followed. The teacher saw the five scores. At 360 and 1,280 pixels, the report kept the errors separate. The corrected inequality cleared in either row order. The [AP checks](../../../apps/pre-calculus/__tests__/lib/practice/transfer-recovery.test.ts) compare 352 operations across 6,528 scored parts with the report.
+
+The IM3 student saved each graph once. The radius, amplitude and shift errors gave 8 of 9, 3 of 4 and 6 of 7. Reload kept all three scores. In the first run the local teacher panel for Lesson 9.6 timed out. In a second run with a fresh local database, all three panels opened. The student and teacher could reveal each solution. These checks used local demonstration accounts. The cause of the panel timeout remains unknown. This panel request was separate from the [HSP-33 graph submission](#recover-a-saved-im3-graph-on-26-december).
+
 ### Compare transformed tangent graphs on 27 December
 
 Use **Student progress** in the [teacher report](../../../outputs/hs-curriculum-review.html). Copy the IM3 and AP exports for one student. Confirm the account match. Compare IM3 Lesson 9.5 Examples 1 and 2 with AP Topic 3.8 skill 918.
@@ -421,7 +440,7 @@ Only questions 3, 7 and 11 of the first 12 check the vertex height. A miss on qu
 
 In AP Precalculus, a missed vertex height gave 4 of 5 on question 3. The student chose 14 on the earlier check, −3 on the retry and 4 on the return problem. The teacher saw the shared answers after reload. A correct center on question 4 gave 5 of 5. Both views still showed zero later correct heights. For skill 893, both checks remained available after reload. The student saw the signed change first.
 
-The AP app and the report agree on 351 operations across 6,528 scored parts. These checks used local test accounts. Repeat the checks at school with the matching app and backend. The [IM3 graph save error](../../reports/ui-ux-review-hs-math-2026-12-23.md#hsp-33-im3-guided-graph-submit-returned-http-500-once-seen-once-not-reproduced) remains open.
+The earlier check covered 351 operations across 6,528 scored parts. The [distinct zero check](#check-polynomial-roots-before-the-sign-chart-on-27-december) brings the count to 352. These checks used local test accounts. Repeat the checks at school with the matching app and backend. The [IM3 graph save error](../../reports/ui-ux-review-hs-math-2026-12-23.md#hsp-33-im3-guided-graph-submit-returned-http-500-once-seen-once-not-reproduced) remains open.
 
 ### Check rate errors before recommending slope practice on 26 December
 
