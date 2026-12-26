@@ -830,9 +830,17 @@ export async function getTeacherGradebookDataHandler(
     version: version.version,
   }));
 
-  const lessonVersionIds = new Set(rawLessonVersions.map((version) => version.id));
-  const rawPhaseVersions = (await ctx.db.query("phase_versions").collect())
-    .filter((phase) => lessonVersionIds.has(phase.lessonVersionId))
+  const rawPhaseVersions = (
+    await Promise.all(
+      rawLessonVersions.map(({ id }) =>
+        ctx.db
+          .query("phase_versions")
+          .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", id))
+          .collect(),
+      ),
+    )
+  )
+    .flat()
     .map((phase) => ({
       id: phase._id,
       lessonVersionId: phase.lessonVersionId,

@@ -950,6 +950,34 @@ it("does not treat an empty object or a worked example as submitted practice", a
   });
 });
 
+it("reads only the selected unit's current phases on each gradebook page", async () => {
+  const phaseReads: number[] = [];
+  const ctx = context(
+    "completed",
+    true,
+    (tables) => {
+      for (let n = 0; n < 10; n++) {
+        const id = "student" + n;
+        tables.profiles.push({ _id: id, username: id, role: "student", organizationId: "org" });
+        tables.class_enrollments.push({ classId, studentId: id, status: "active", enrolledAt: 1 });
+      }
+    },
+    (table, count) => {
+      if (table === "phase_versions") phaseReads.push(count);
+    },
+  );
+  const report = await readProgressReport("rows", (reportStart) =>
+    getTeacherGradebookDataHandler(ctx, { userId, classId, unitNumber: 1, now: 100, reportStart }),
+  );
+  expect(report?.rows).toHaveLength(11);
+  expect(report?.lessons.map((lesson) => lesson.lessonId)).toEqual([lessonId]);
+  expect(report?.rows.find((row) => row.studentId === studentId)?.cells[0].completionStatus).toBe(
+    "completed",
+  );
+  // Exclude the older edition and both lessons from Unit 2 on each read.
+  expect(phaseReads).toEqual([2, 2]);
+});
+
 it.each(["dashboard", "gradebook"])("limits full-year progress reads on the %s", async (view) => {
   let scanned = 0;
   const ids = Array.from({ length: 40 }, (_, i) => "student" + String(i).padStart(2, "0"));

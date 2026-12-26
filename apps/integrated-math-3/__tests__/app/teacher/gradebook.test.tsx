@@ -204,6 +204,73 @@ describe("GradebookPage", () => {
     vi.clearAllMocks();
   });
 
+  it.each(["first read", "later read", "unavailable report", "changed roster"])(
+    "offers a filtered retry without showing partial progress (%s)",
+    async (failure) => {
+      const { fetchInternalQuery } = await import("@/lib/convex/server");
+      const { default: GradebookPage } = await import("@/app/teacher/gradebook/page");
+      const query = vi.mocked(fetchInternalQuery);
+      const data = createMockGradebookData();
+      const page = { ...data, reportStudentIds: ["s1", "s2"], reportVersionIds: ["v1"] };
+      const later = failure === "later read" || failure === "changed roster";
+      if (later) query.mockResolvedValueOnce({ ...page, rows: [data.rows[0]] });
+      if (failure === "changed roster") {
+        query.mockResolvedValueOnce({ ...page, reportStudentIds: ["s1", "s3"] });
+      } else if (failure === "unavailable report") {
+        query.mockResolvedValueOnce(null);
+      } else {
+        query.mockRejectedValueOnce(new Error("Request timed out"));
+      }
+
+      const searchParams = Promise.resolve({ unit: "4", classId: "one", q: "A & B" });
+      render(await GradebookPage({ searchParams }));
+      expect(query).toHaveBeenCalledTimes(later ? 2 : 1);
+      expect(screen.getByRole("alert")).toHaveTextContent("Lesson progress is unavailable.");
+      expect(screen.getByRole("link", { name: "Try again" })).toHaveAttribute(
+        "href",
+        "/teacher/gradebook?unit=4&classId=one&q=A+%26+B",
+      );
+      expect(screen.queryByRole("table")).not.toBeInTheDocument();
+      expect(screen.queryByText("Alice Johnson")).not.toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "Export CSV" })).not.toBeInTheDocument();
+    },
+  );
+
+  it("leaves a teacher login redirect to the session check", async () => {
+    const { requireTeacherSessionClaims } = await import("@/lib/auth/server");
+    const { fetchInternalQuery } = await import("@/lib/convex/server");
+    const { default: GradebookPage } = await import("@/app/teacher/gradebook/page");
+    const redirect = new Error("NEXT_REDIRECT");
+    vi.mocked(requireTeacherSessionClaims).mockRejectedValueOnce(redirect);
+    await expect(GradebookPage({ searchParams: Promise.resolve({}) })).rejects.toBe(redirect);
+    expect(fetchInternalQuery).not.toHaveBeenCalled();
+  });
+
+  it("distinguishes matching names across pages in the roster and each lesson link", async () => {
+    const { fetchInternalQuery } = await import("@/lib/convex/server");
+    const { default: GradebookPage } = await import("@/app/teacher/gradebook/page");
+    const data = createMockGradebookData();
+    const other = { ...data.rows[0], studentId: "s3", username: "alice2" };
+    const page = { ...data, reportStudentIds: ["s1", "s2", "s3"], reportVersionIds: ["v1"] };
+    vi.mocked(fetchInternalQuery)
+      .mockResolvedValueOnce(page)
+      .mockResolvedValueOnce({ ...page, rows: [other] });
+
+    render(await GradebookPage({ searchParams: Promise.resolve({ unit: "1" }) }));
+    for (const [name, id] of [
+      ["Alice Johnson (alice)", "s1"],
+      ["Alice Johnson (alice2)", "s3"],
+      ["Bob Smith", "s2"],
+    ]) {
+      const student = screen.getByRole("link", { name });
+      expect(student).toHaveTextContent(name);
+      expect(student).toHaveAttribute("href", `/teacher/students?id=${id}`);
+      expect(
+        screen.getByRole("link", { name: `Review Intro to Quadratics for ${name}, Completed` }),
+      ).toHaveAttribute("href", `/teacher/students?id=${id}&reviewLesson=l1#lesson-responses`);
+    }
+  });
+
   it("names the lesson progress table", async () => {
     const { fetchInternalQuery } = await import("@/lib/convex/server");
     vi.mocked(fetchInternalQuery).mockResolvedValue(createMockGradebookData());

@@ -47,11 +47,29 @@ export default async function GradebookPage({ searchParams }: PageProps) {
       unitNumber,
       ...filter,
       reportStart,
-    }),
+    }).catch(() => null),
   );
 
-  if (!data) return <p role="alert">Lesson progress is unavailable. Reload the page.</p>;
+  if (!data) {
+    return (
+      <div role="alert" className="mx-auto max-w-6xl py-8">
+        <p>Lesson progress is unavailable.</p>
+        <a
+          className="inline-flex min-h-11 items-center underline"
+          href={rosterHref(`/teacher/gradebook?unit=${unitNumber}`, filter)}
+        >
+          Try again
+        </a>
+      </div>
+    );
+  }
   const { rows, lessons } = data;
+  const nameCounts = new Map<string, number>();
+  for (const { displayName } of rows) {
+    nameCounts.set(displayName, (nameCounts.get(displayName) ?? 0) + 1);
+  }
+  const studentName = ({ displayName, username }: GradebookRow) =>
+    nameCounts.get(displayName) === 1 ? displayName : `${displayName} (${username})`;
 
   return (
     <div className="max-w-6xl mx-auto space-y-8 py-8" data-testid="teacher-gradebook">
@@ -144,7 +162,7 @@ export default async function GradebookPage({ searchParams }: PageProps) {
                       href={rosterHref(`/teacher/students?id=${row.studentId}`, filter)}
                       className="underline hover:text-primary transition-colors"
                     >
-                      {row.displayName}
+                      {studentName(row)}
                     </Link>
                   </td>
                   {row.cells.map((cell) => (
@@ -157,7 +175,7 @@ export default async function GradebookPage({ searchParams }: PageProps) {
                           `/teacher/students?${new URLSearchParams({ id: row.studentId, reviewLesson: cell.lesson.lessonId })}#lesson-responses`,
                           filter,
                         )}
-                        aria-label={`Review ${cell.lesson.lessonTitle} for ${row.displayName}, ${phaseStatus[cell.completionStatus]}`}
+                        aria-label={`Review ${cell.lesson.lessonTitle} for ${studentName(row)}, ${phaseStatus[cell.completionStatus]}`}
                         className="flex min-h-11 items-center justify-center hover:underline"
                         title={`${cell.lesson.lessonTitle} - ${phaseStatus[cell.completionStatus]}`}
                         data-testid="teacher-gradebook-cell"
