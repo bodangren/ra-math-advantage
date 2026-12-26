@@ -41,6 +41,8 @@ function reviewCheck(lessonSlug: string, prompt: string) {
   const retry = guide.retry.prompt;
   if (prompt === guide.step.prompt) return { kind: "general", step: guide, retry };
   if (prompt === guide.specific.prompt) return { kind: "specific", step: guide.specific, retry };
+  if ("product" in guide && prompt === guide.product.prompt)
+    return { kind: "product", step: guide.product, retry };
 }
 
 export default async function StudentEvidence({

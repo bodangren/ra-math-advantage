@@ -1402,6 +1402,16 @@
       "hint": "Count the books in French first. Add only the Spanish books you have not yet counted.",
       "explanation": "The two counts include 5 books twice. The total is 14 + 19 − 5 = 28 different books.",
       "source": "This lesson"
+    },
+    "product": {
+      "wrong": 0.12,
+      "title": "Choose the rule for either event",
+      "teacher": "The answer 0.12 matches 0.4 × 0.3. Ask which outcomes qualify for either event. The problem gives the overlap as 0.1.",
+      "prompt": "A bag holds 6 blue, 3 green and 11 white beads. Each bead has one color. Draw one bead at random with equal chances. What is the probability of blue or green?",
+      "answer": 0.45,
+      "hint": "Count all the beads that qualify on one draw. Can a bead have both colors?",
+      "explanation": "A blue bead or a green bead qualifies. No bead has both colors. Add the counts to get 6 + 3 = 9. The probability is 9/20 = 0.45.",
+      "source": "Integrated Math 2, Lesson 7.2"
     }
   },
   "module-7-lesson-7": {

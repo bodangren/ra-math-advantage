@@ -598,6 +598,41 @@ it("prefixes every IM2 row and resets the key for another student, class or page
   }
 });
 
+it("labels the product check and exports it only for the matching Lesson 7.6 prompt", async () => {
+  const slug = "module-7-lesson-6";
+  const product = reviews[slug].product;
+  const miss = (lessonSlug: string) => ({
+    id: lessonSlug,
+    answer: "0.12",
+    score: 0,
+    maxScore: 1,
+    submittedAt: 1000,
+    checkpoint: {
+      lessonSlug,
+      attemptNumber: 1,
+      standards: [],
+      guidance: product.teacher,
+      check: { prompt: product.prompt, source: product.source, explanation: product.explanation },
+      practice: [{ prompt: product.prompt, answers: ["0.45"], outcome: "correct" }],
+    },
+  });
+  fetchInternalQuery.mockResolvedValueOnce({
+    name: "Student",
+    submissions: [miss(slug), miss("module-7-lesson-7")],
+  });
+  render(
+    await StudentEvidence({
+      params: Promise.resolve({ id: "private" }),
+      searchParams: Promise.resolve({ classId: "private" }),
+    }),
+  );
+  expect(screen.getByText(product.title)).toBeVisible();
+  expect(screen.getByLabelText("IM2 checkpoint rows")).toHaveValue(
+    "IM2\t1970-01-01T00:00:01.000Z\tmodule-7-lesson-6\t1\t0\tproduct\tcorrect\tnone\n" +
+      "IM2\t1970-01-01T00:00:01.000Z\tmodule-7-lesson-7\t1\t0",
+  );
+});
+
 it("copies the verified question and both outcomes without exposing answers or changing the score", async () => {
   const lessonSlug = "module-12-lesson-5";
   const { step, specific, retry } = reviews[lessonSlug];

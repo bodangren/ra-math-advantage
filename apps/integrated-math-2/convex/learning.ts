@@ -265,7 +265,9 @@ const reviewState = v.object({
   feedback: v.optional(v.string()),
 });
 const reviewValidator = v.optional(reviewState);
-type Guide = NonNullable<ReturnType<typeof checkpoint>>;
+type Guide = NonNullable<ReturnType<typeof checkpoint>> & {
+  product?: (typeof reviews)["module-7-lesson-6"]["product"];
+};
 type PracticeResult = {
   prompt: string;
   answers: string[];
@@ -274,15 +276,12 @@ type PracticeResult = {
 };
 function reviewForAnswer(guide: Guide, answer: string, savedPrompt?: string) {
   // Keep a general step that the student answered before specific steps were available.
-  const { specific } = guide;
+  if (savedPrompt === guide.step.prompt) return guide;
   const value = numericAnswer(answer);
-  if (
-    savedPrompt === guide.step.prompt ||
-    value === undefined ||
-    Math.abs(value - specific.wrong) > 1e-9
-  )
-    return guide;
-  return { ...specific, step: specific, retry: guide.retry };
+  if (value === undefined) return guide;
+  const checks = guide.product ? [guide.specific, guide.product] : [guide.specific];
+  const step = checks.find((check) => Math.abs(value - check.wrong) <= 1e-9);
+  return step ? { ...step, step, retry: guide.retry } : guide;
 }
 function startReview(
   guide: ReturnType<typeof reviewForAnswer>,

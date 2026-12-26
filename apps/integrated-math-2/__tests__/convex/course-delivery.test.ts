@@ -494,6 +494,92 @@ it.each([
   expect(tables.srs_review_log ?? []).toHaveLength(0);
 });
 
+it("routes the Lesson 7.6 product to an addition check and preserves earlier recorded steps", async () => {
+  const slug = "module-7-lesson-6";
+  const { ctx, classroom, userId, load, tables } = await releaseToClass(
+    course.filter((lesson) => lesson.unitNumber === 7),
+  );
+  const lesson = (await load(slug))!;
+  for (const phase of lesson.phases.slice(0, -1))
+    await invoke(completePhase, ctx, { userId, phaseId: phase.id });
+  const phase = (await load(slug))!.phases.at(-1)!;
+  const question = phase.sections[0];
+  if (question.kind !== "question") throw Error("Missing checkpoint");
+  const phaseId = phase.id;
+  const submit = (
+    answer: string,
+  ): Promise<FunctionReturnType<typeof internal.learning.submitAnswer>> =>
+    invoke(submitAnswer, ctx, {
+      userId,
+      phaseId,
+      activityId: question.id,
+      answer,
+      submissionKey: "answer-" + answer,
+    });
+  const { step, specific, product, retry } = reviews[slug];
+  expect((await submit("0.7")).review?.prompt).toBe(specific.prompt);
+  expect((await submit("0.121")).review?.prompt).toBe(step.prompt);
+  const miss = await submit("0.12");
+  expect(miss.review?.title).toBe("Choose the rule for either event");
+  expect(product.wrong).toBeCloseTo(0.4 * 0.3, 9);
+  expect(product.answer).toBe((6 + 3) / 20);
+  expect(miss.review).toMatchObject({ prompt: product.prompt, source: product.source });
+  const earlier = tables.activity_submissions.find((row) => row._id === miss.review?.submissionId)!;
+  earlier.checkpointPractice = [
+    { prompt: step.prompt, answer: "3", correct: true },
+    { prompt: retry.prompt, answer: "0.75", correct: true },
+  ];
+  const saved = structuredClone(earlier);
+  expect((await load(slug))?.phases.at(-1)?.sections[0]).toMatchObject({
+    review: { stage: "return", position: 2, title: reviews[slug].title },
+  });
+  expect(earlier).toEqual(saved);
+  const fresh = await submit("3/25");
+  expect(fresh).toMatchObject({ score: 0, review: { stage: "step", prompt: product.prompt } });
+  const respond = (position: number, prompt: string, answer: string) =>
+    invoke(submitReview, ctx, {
+      userId,
+      phaseId,
+      submissionId: fresh.review!.submissionId,
+      position,
+      prompt,
+      answer,
+    });
+  await expect(respond(0, specific.prompt, "28")).rejects.toThrow("replay_conflict");
+  expect(await respond(0, product.prompt, "0.045")).toMatchObject({ hint: product.hint });
+  expect((await load(slug))?.phases.at(-1)?.sections[0]).toMatchObject({
+    review: { prompt: product.prompt, hint: product.hint, position: 1 },
+  });
+  expect(await respond(1, product.prompt, "9/20")).toMatchObject({
+    stage: "retry",
+    prompt: retry.prompt,
+    feedback: product.explanation,
+  });
+  expect(await respond(2, retry.prompt, "0.75")).toMatchObject({ stage: "return" });
+  const evidence: FunctionReturnType<typeof internal.teacher.getStudentEvidence> = await invoke(
+    getStudentEvidence,
+    ctx,
+    { ...classroom, studentId: userId },
+  );
+  expect(evidence.submissions[0]).toMatchObject({
+    score: 0,
+    checkpoint: {
+      guidance: product.teacher,
+      check: { prompt: product.prompt },
+      practice: [
+        { prompt: product.prompt, outcome: "correct_after_hint" },
+        { prompt: retry.prompt, outcome: "correct" },
+      ],
+    },
+  });
+  expect(evidence.submissions[1].checkpoint?.check?.prompt).toBe(step.prompt);
+  expect(earlier).toEqual(saved);
+  const correct = await submit("0.6");
+  expect(correct.score).toBe(1);
+  expect(correct.review).toBeUndefined();
+  expect(tables.learning_evidence ?? []).toEqual([]);
+});
+
 it.each(["module-7-lesson-7", "module-12-lesson-9"] as const)(
   "keeps scores for the original %s questions separate after publication into an active class",
   async (slug) => {

@@ -357,6 +357,16 @@ it("protects checkpoint questions and keys and rejects mixed page requests", asy
   ])
     await expect(page(params)).rejects.toThrow("not found");
 });
+it("keeps the Lesson 7.6 product check on the teacher key only", async () => {
+  const checkpoint = "module-7-lesson-6";
+  const product = review[checkpoint].product;
+  const copy = render(await page({ checkpoint }));
+  expect(copy.container.textContent).not.toContain(product.prompt);
+  copy.rerender(await page({ checkpoint, view: "key" }));
+  for (const line of [product.title, product.teacher, product.prompt, product.explanation])
+    expect(copy.container.textContent).toContain(line);
+});
+
 it("offers an independent checkpoint question for every lesson and keeps both earlier checks on the teacher key", async () => {
   const index = render(await page());
   const selector = screen.getByLabelText("Checkpoint lesson") as HTMLSelectElement;

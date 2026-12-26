@@ -167,7 +167,11 @@ type EarlierStep = { prompt: string; explanation: string };
 type Guidance = { title: string; teacher: string; source?: string; skillId?: string };
 type OriginalCheckpoint = {
   prompt: string;
-  review: Guidance & { step: EarlierStep; specific: Guidance & EarlierStep };
+  review: Guidance & {
+    step: EarlierStep;
+    specific: Guidance & EarlierStep;
+    product?: Guidance & EarlierStep;
+  };
 };
 
 export function renderCheckpointConfirmation(
@@ -266,10 +270,11 @@ export function renderCheckpointConfirmation(
               Compare the original answer with the student's work. Use a check only if the same step
               caused difficulty. A number can be correct in one problem and incorrect in another.
             </p>
-            {[prior.review, prior.review.specific].map((guide, i) => {
+            {[prior.review, prior.review.specific, prior.review.product].map((guide, i) => {
+              if (!guide) return null;
               const step = "step" in guide ? guide.step : guide;
               return (
-                <div key={i ? "specific" : "general"} className="space-y-1 break-inside-avoid">
+                <div key={step.prompt} className="space-y-1 break-inside-avoid">
                   <h3 className="font-semibold">
                     {i ? "Specific check" : "General check"} · {guide.title}
                   </h3>
