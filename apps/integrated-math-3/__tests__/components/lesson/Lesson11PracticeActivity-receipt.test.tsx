@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { Lesson11PracticeActivity } from "@/components/activities/lesson-1-1/Lesson11PracticeActivity";
 import { LessonPracticeReview } from "@/components/activities/lesson-1-1/LessonPracticeReview";
@@ -116,6 +116,52 @@ describe("lesson practice receipt", () => {
     expect(submit).toHaveBeenCalledOnce();
   });
 
+  it.each(["guided", "practice"] as const)(
+    "shows one action and identifies each graded %s field by word, icon and color",
+    async (mode) => {
+      const load = vi
+        .spyOn(globalThis, "fetch")
+        .mockResolvedValueOnce(Response.json({ receipt: null }));
+      try {
+        const submit = vi.fn().mockResolvedValue(receipt);
+        const { container } = render(
+          <Lesson11PracticeActivity
+            activityId="one"
+            mode={mode}
+            prompt="Find the two values."
+            fields={fields}
+            onSubmit={submit}
+            onSubmissionRestored={vi.fn()}
+          />,
+        );
+        await waitFor(() => expect(screen.getByLabelText("First answer")).toBeEnabled());
+        fireEvent.change(screen.getByLabelText("First answer"), { target: { value: "7" } });
+        fireEvent.change(screen.getByLabelText("Second answer"), { target: { value: "4" } });
+        expect(screen.getAllByRole("button")).toHaveLength(1);
+        fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+        const score = await screen.findByText("Score 1 of 2");
+        expect(container.querySelector("form")?.firstElementChild).toBe(score);
+        expect(score).toHaveAttribute("role", "status");
+        expect(score).toHaveFocus();
+        expect(screen.getByLabelText("First answer")).toHaveAccessibleDescription("Correct");
+        expect(screen.getByLabelText("Second answer")).toHaveAccessibleDescription("Incorrect");
+        const correct = screen.getByText("Correct");
+        const incorrect = screen.getByText("Incorrect");
+        expect(correct).toHaveClass("text-emerald-800");
+        expect(incorrect).toHaveClass("text-red-800");
+        const check = correct.querySelector('svg[aria-hidden="true"]');
+        const cross = incorrect.querySelector('svg[aria-hidden="true"]');
+        expect(check).toBeVisible();
+        expect(cross).toBeVisible();
+        expect(check?.innerHTML).not.toEqual(cross?.innerHTML);
+        expect(screen.getAllByRole("button")).toHaveLength(1);
+        expect(screen.getByRole("button", { name: "Correct my answers" })).toBeEnabled();
+        expect(submit).toHaveBeenCalledOnce();
+      } finally {
+        load.mockRestore();
+      }
+    },
+  );
   it("displays the grade from the submission response", async () => {
     const submit = vi.fn().mockResolvedValue(receipt);
     render(
@@ -557,7 +603,7 @@ describe("lesson practice receipt", () => {
       expect(screen.getByLabelText("Second answer")).toBeDisabled();
       expect(screen.getByText(/does not match the answer key/i)).toBeVisible();
       expect(screen.queryByRole("button", { name: "Correct my answers" })).toBeNull();
-      expect(screen.getByRole("button", { name: "Submit responses" })).toBeDisabled();
+      expect(screen.queryByRole("button", { name: "Submit responses" })).toBeNull();
     } finally {
       load.mockRestore();
     }
@@ -582,7 +628,10 @@ describe("lesson practice receipt", () => {
           onSubmit={vi.fn()}
         />,
       );
-      fireEvent.click(await screen.findByRole("button", { name: "Correct my answers" }));
+      const correct = await screen.findByRole("button", { name: "Correct my answers" });
+      expect(screen.getByLabelText("Scores")).toHaveAccessibleDescription("Correct");
+      expect(screen.getByText("Correct").querySelector('svg[aria-hidden="true"]')).toBeVisible();
+      fireEvent.click(correct);
       const submit = screen.getByRole("button", { name: "Submit responses" });
       expect(submit).toBeDisabled();
       expect(screen.getByText(/run the calculator again/i)).toBeVisible();
@@ -620,7 +669,10 @@ describe("lesson practice receipt", () => {
             onSubmit={submit}
           />,
         );
-        expect(await screen.findByText("Score 1 of 2")).toBeVisible();
+        const restoredScore = await screen.findByText("Score 1 of 2");
+        expect(restoredScore).toBeVisible();
+        expect(restoredScore).not.toHaveFocus();
+        expect(screen.queryByRole("button", { name: "Submit responses" })).toBeNull();
         fireEvent.click(screen.getByRole("button", { name: "Correct my answers" }));
         expect(screen.getByLabelText("First answer")).toHaveValue("7");
         expect(screen.getByLabelText("Second answer")).toHaveValue("4");
@@ -637,6 +689,7 @@ describe("lesson practice receipt", () => {
         expect(screen.getByLabelText("Second answer")).toBeDisabled();
         fireEvent.click(retry);
         expect(await screen.findByText("Score 2 of 2")).toBeVisible();
+        expect(screen.queryByRole("button", { name: "Submit responses" })).toBeNull();
         expect(submit.mock.calls[0][0]).toMatchObject({
           answers: fixed.answers,
           mode: mode === "guided" ? "guided_practice" : "independent_practice",
@@ -673,7 +726,7 @@ describe("lesson practice receipt", () => {
         />,
       );
       await screen.findByRole("button", { name: "Submit responses" });
-      await vi.waitFor(() => expect(screen.getByLabelText("Second answer")).toBeEnabled());
+      await waitFor(() => expect(screen.getByLabelText("Second answer")).toBeEnabled());
       for (const [k, v] of [
         ["First answer", "7"],
         ["Second answer", "4"],

@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { FieldVerdict } from "./FieldVerdict";
 
 import {
   calculatePopulationStatistics,
@@ -15,6 +16,7 @@ function StatisticsList({
   value,
   canEdit,
   restored,
+  correct,
   onChange,
   onCalculate,
 }: {
@@ -22,6 +24,7 @@ function StatisticsList({
   value: string;
   canEdit: boolean;
   restored: boolean;
+  correct?: boolean;
   onChange: (value: string) => void;
   onCalculate: (ready: boolean) => void;
 }) {
@@ -37,6 +40,7 @@ function StatisticsList({
       </label>
       <textarea
         id={id}
+        aria-describedby={correct === undefined ? undefined : id + "-grade"}
         className="w-full rounded-md border bg-background p-2 text-sm"
         rows={3}
         maxLength={800}
@@ -50,6 +54,7 @@ function StatisticsList({
           }
         }}
       />
+      <FieldVerdict id={id + "-grade"} correct={correct} />
       <button
         type="button"
         className="rounded-md border px-3 py-2 text-sm disabled:opacity-50"
@@ -109,12 +114,10 @@ export function PopulationStatisticsTool({
               value={answers[id] ?? ""}
               canEdit={canEdit}
               restored={restored}
+              correct={grades.get(id)}
               onChange={(value) => onChange(id, value)}
               onCalculate={(ready) => onCalculate(id, ready)}
             />
-            {grades.get(id) !== undefined && (
-              <p className="text-sm">{grades.get(id) ? "Correct" : "Incorrect"}</p>
-            )}
           </div>
         ))}
       </div>

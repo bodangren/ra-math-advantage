@@ -42,6 +42,7 @@ import {
   reconstructSinusoid,
 } from "@/lib/activities/trigonometric-plot";
 import { StandardPositionAngle } from "./StandardPositionAngle";
+import { FieldVerdict } from "./FieldVerdict";
 import { AttemptComparison } from "./AttemptComparison";
 import { StudentReview } from "./StudentReview";
 import { PopulationStatisticsTool } from "./PopulationStatisticsTool";
@@ -203,6 +204,7 @@ export function Lesson11PracticeActivity({
   const [calculatedNormal, setCalculatedNormal] = useState(false);
   const [calculatedLists, setCalculatedLists] = useState<Record<string, boolean>>({});
   const form = useRef<HTMLFormElement>(null);
+  const scorePanel = useRef<HTMLParagraphElement>(null);
   const [sharing, setSharing] = useState(false);
   const savingStep = useRef(false);
   const [correction, setCorrection] = useState<LessonPracticeReceipt>();
@@ -237,6 +239,11 @@ export function Lesson11PracticeActivity({
       cancelled = true;
     };
   }, [activityId, readAttempt, restoreSubmission]);
+
+  useEffect(() => {
+    // Move to the result only after this student submits. Restoring a lesson must keep focus.
+    if (saved && pending.current) scorePanel.current?.focus();
+  }, [saved]);
 
   useEffect(() => {
     if (!correction || !form.current) return;
@@ -691,11 +698,9 @@ export function Lesson11PracticeActivity({
   const intersectionLower = lesson11NumericInput(intersectionBounds[0]);
   const intersectionUpper = lesson11NumericInput(intersectionBounds[1]);
   const correctParts = new Map(receipt?.parts.map(({ partId, isCorrect }) => [partId, isCorrect]));
-  const mark = (partId: string) => {
-    const correct = correctParts.get(partId);
-    if (correct === undefined) return null;
-    return <span id={`${id}-grade-${partId}`}>{correct ? "Correct" : "Incorrect"}</span>;
-  };
+  const mark = (partId: string) => (
+    <FieldVerdict id={`${id}-grade-${partId}`} correct={correctParts.get(partId)} />
+  );
   const calculatorReady =
     (!regression || (polynomialDegrees.every((degree) => fits[degree]) && showEstimate)) &&
     (!familyRegression || Boolean(modelFit && modelMark)) &&
@@ -1489,6 +1494,16 @@ export function Lesson11PracticeActivity({
         void submit(event);
       }}
     >
+      {saved && (
+        <p
+          ref={scorePanel}
+          role="status"
+          tabIndex={-1}
+          className="scroll-mt-24 rounded-lg bg-secondary px-4 py-3 text-xl font-semibold text-secondary-foreground"
+        >
+          {receipt ? `Score ${receipt.score} of ${receipt.maxScore}` : "Responses submitted."}
+        </p>
+      )}
       {prompt && <LessonMarkdownRenderer content={prompt} />}
       {fixedStatisticsDiagram}
       {angleDrawing && (
@@ -1776,23 +1791,41 @@ export function Lesson11PracticeActivity({
         )}
         {finalInputs}
       </fieldset>
-      <button
-        className="rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground disabled:opacity-60"
-        type="submit"
-        disabled={!complete || sending || saved || failure === "changed" || readStatus !== "ready"}
-      >
-        {sending ? "Sending…" : failure === "retry" ? "Retry submission" : "Submit responses"}
-      </button>
+      {!saved && (
+        <button
+          className="rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground disabled:opacity-60"
+          type="submit"
+          disabled={!complete || sending || failure === "changed" || readStatus !== "ready"}
+        >
+          {sending ? "Sending…" : failure === "retry" ? "Retry submission" : "Submit responses"}
+        </button>
+      )}
+      {restoreSubmission &&
+        onSubmit &&
+        saved &&
+        receipt &&
+        !receipt.readOnly &&
+        receipt.score < receipt.maxScore && (
+          <div className="space-y-2">
+            <p>
+              Try the same exercise again. This correction gives practice only. Your previous score
+              stays in the record.
+            </p>
+            <button
+              type="button"
+              className="rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground"
+              disabled={sharing}
+              onClick={correctAnswers}
+            >
+              Correct my answers
+            </button>
+          </div>
+        )}
       {failure && (
         <p role="alert">
           {failure === "changed"
             ? LESSON_PRACTICE_CHANGED
             : "We could not save your responses. Try again."}
-        </p>
-      )}
-      {saved && (
-        <p role="status">
-          {receipt ? `Score ${receipt.score} of ${receipt.maxScore}` : "Responses submitted."}
         </p>
       )}
       {mode === "practice" && receipt?.comparison && (
@@ -1833,27 +1866,6 @@ export function Lesson11PracticeActivity({
           </button>
         )}
       {receipt?.readOnly && <p role="status">{LESSON_PRACTICE_CHANGED}</p>}
-      {restoreSubmission &&
-        onSubmit &&
-        saved &&
-        receipt &&
-        !receipt.readOnly &&
-        receipt.score < receipt.maxScore && (
-          <div className="space-y-2">
-            <p>
-              Try the same exercise again. This correction gives practice only. Your previous score
-              stays in the record.
-            </p>
-            <button
-              type="button"
-              className="rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground"
-              disabled={sharing}
-              onClick={correctAnswers}
-            >
-              Correct my answers
-            </button>
-          </div>
-        )}
     </form>
   );
 }
