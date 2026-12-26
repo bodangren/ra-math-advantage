@@ -3171,7 +3171,7 @@
         "phaseNumber": 5,
         "title": "Example 1 — Create Two-Way Frequency and Relative Frequency Tables",
         "phaseType": "worked_example",
-        "markdown": "### Problem\n\nA survey has 100 responses. Fifteen men and forty women drive SUVs. Thirty-five men and ten women drive trucks. Each person reports one vehicle type. Build a two-way table and find the overall relative frequency of women who drive SUVs.\n\n### Solution\n\nThe table is:\n\n| Group | SUV | Truck | Total |\n| --- | ---: | ---: | ---: |\n| Men | 15 | 35 | 50 |\n| Women | 40 | 10 | 50 |\n| Total | 55 | 45 | 100 |\n\nThe overall relative frequency is 40/100 = 0.40. The conditional frequency among women would instead be 40/50 = 0.80."
+        "markdown": "### Problem\n\nA survey has 100 responses. Fifteen men and forty women drive SUVs. Thirty-five men and ten women drive trucks. Each person reports one vehicle type. Build a two-way table and find the overall relative frequency of women who drive SUVs.\n\n### Solution\n\nThe table is:\n\n| Group | SUV | Truck | Total |\n| --- | ---: | ---: | ---: |\n| Men | 15 | 35 | 50 |\n| Women | 40 | 10 | 50 |\n| Total | 55 | 45 | 100 |\n\nThe joint frequency is 40. The joint relative frequency is 40/100 = 0.40. The conditional relative frequency among women is 40/50 = 0.80."
       },
       {
         "phaseNumber": 6,
@@ -4105,7 +4105,7 @@
         "phaseNumber": 3,
         "title": "Explore: Where Is the Best Solution?",
         "phaseType": "explore",
-        "markdown": "When a system of inequalities defines a feasible region and an objective function represents something to maximize or minimize, the best value does not occur just anywhere inside the region. Students consider why the optimal value might be found at specific points rather than in the interior.\n\nInquiry Question:\nWhy does the maximum or minimum value of a linear objective function over a feasible region always occur at a vertex?"
+        "markdown": "Suppose the feasible region is a nonempty closed bounded polygon. A linear objective reaches its maximum at a vertex and its minimum at a vertex. It can also have the same optimal value along an entire edge.\n\nInquiry Question:\nWhat happens to the objective value as you move along a straight edge? Why can you check the vertices to find both extreme values?"
       },
       {
         "phaseNumber": 4,
@@ -4161,7 +4161,7 @@
         "phaseNumber": 3,
         "title": "Explore: Where Do Three Planes Intersect?",
         "phaseType": "explore",
-        "markdown": "When three planes intersect in space, they can meet at a single point, along a line, along a common line, or have no common point of intersection. Students consider what makes a trivariate system have a unique solution versus no solution or infinitely many solutions.\n\nInquiry Question:\nWhat must be true about three planes for a unique intersection point (ordered triple) to exist?"
+        "markdown": "Three planes can share exactly one point, a line or a plane. They share a plane when all three planes coincide. They can also have no common point.\n\nInquiry Question:\nWhich case gives exactly one ordered triple? Which cases give infinitely many solutions?"
       },
       {
         "phaseNumber": 4,
@@ -4223,7 +4223,7 @@
         "phaseNumber": 4,
         "title": "Learn: Solving Absolute Value Equations and Inequalities",
         "phaseType": "learn",
-        "markdown": "The V-shaped graph rules below apply to |ax + b| with a ≠ 0. Other expressions require their own domain and shape analysis.\n\nAbsolute value equations and inequalities can be solved graphically by analyzing where the graph of the related absolute value function intersects or lies relative to a horizontal line. They can also be solved algebraically by isolating the absolute value expression and splitting into cases.\n\n### Key Concept: Solving Absolute Value Equations by Graphing\n\n* Rewrite the equation so the absolute value expression is isolated on one side.\n* Graph the related absolute value function and a horizontal line at the value on the other side.\n* The x-coordinates of the intersection points are the solutions.\n* If the horizontal line is below the vertex and the equation is of the form [|expression| = negative number], there is no solution.\n* If the horizontal line touches the vertex, there is exactly one solution.\n\n### Key Concept: Solving Absolute Value Equations Algebraically\n\n* Isolate the absolute value expression completely.\n* Write two separate equations: one where the expression inside equals the positive value, and one where it equals the negative value.\n* Solve each equation separately.\n* Check for extraneous solutions or cases where the absolute value equals a negative number, which yields no solution.\n\n### Key Concept: Solving Absolute Value Inequalities by Graphing\n\n* Isolate the absolute value expression.\n* For [|expression| < a] or $|expression| \\le a$, the solution is the interval between the two boundary points (where the graph is below the horizontal line).\n* For [|expression| > a] or $|expression| \\ge a$, the solution is the union of the two outer regions (where the graph is above the horizontal line).\n* If the horizontal line is below the vertex and the inequality is [|expression| < negative number], there is no solution.\n* If the horizontal line is below the vertex and the inequality is [|expression| > negative number], the solution is all real numbers."
+        "markdown": "The V-shaped graph rules below apply to |ax + b| with a ≠ 0. Other expressions require their own domain and shape analysis.\n\nAbsolute value equations and inequalities can be solved graphically by analyzing where the graph of the related absolute value function intersects or lies relative to a horizontal line. They can also be solved algebraically by isolating the absolute value expression and splitting into cases.\n\n### Key Concept: Solving Absolute Value Equations by Graphing\n\n* Rewrite the equation so the absolute value expression is isolated on one side.\n* Graph the related absolute value function and a horizontal line at the value on the other side.\n* The x-coordinates of the intersection points are the solutions.\n* If the horizontal line is below the vertex and the equation is of the form [|expression| = negative number], there is no solution.\n* If the horizontal line touches the vertex, there is exactly one solution.\n\n### Key Concept: Solving Absolute Value Equations Algebraically\n\n* Isolate the absolute value to get |ax + b| = k, where a ≠ 0.\n* If k < 0, there is no solution. If k = 0, solve ax + b = 0 once.\n* If k > 0, solve ax + b = k and ax + b = −k.\n* Check each result in the original equation.\n\n### Key Concept: Solving Absolute Value Inequalities by Graphing\n\nCompare f(x) = |ax + b| with the threshold k. The vertex input is x = −b/a.\n\n* For a positive threshold, the line y = k crosses the graph twice. Choose the interval between the crossings for f(x) < k. Choose the two outer rays for f(x) > k. Include the endpoints for ≤ or ≥.\n* For a zero threshold, f(x) = 0 and f(x) ≤ 0 give only the vertex input. The inequality f(x) < 0 gives no solution. The inequality f(x) > 0 gives all inputs except the vertex input. The inequality f(x) ≥ 0 gives all real numbers.\n* For a negative threshold, the graph lies entirely above the line. Both f(x) < k and f(x) ≤ k have no solution. Both f(x) > k and f(x) ≥ k hold for all real numbers."
       },
       {
         "phaseNumber": 5,
@@ -5133,7 +5133,7 @@
         "phaseNumber": 7,
         "title": "Learn: Perfect Square Trinomials",
         "phaseType": "learn",
-        "markdown": "Some trinomials are the square of a binomial. Recognizing this pattern avoids lengthy trial-and-error factoring.\n\n### Key Concept: Perfect Square Trinomial\n\n* A trinomial is a perfect square if the first and last terms are perfect squares and the middle term is twice the product of their square roots.\n* [ a^2 + 2ab + b^2 = (a+b)^2 ]\n* [ a^2 - 2ab + b^2 = (a-b)^2 ]\n* If the middle term does not equal $ \\pm 2ab $, the trinomial is not a perfect square."
+        "markdown": "Some trinomials are the square of a binomial. Recognizing this pattern avoids lengthy trial-and-error factoring.\n\n### Key Concept: Perfect Square Trinomial\n\n* Write the first and last terms as a² and b². Check whether the middle term is 2ab or −2ab.\n* If the middle term is 2ab, use a² + 2ab + b² = (a + b)².\n* If the middle term is −2ab, use a² − 2ab + b² = (a − b)²."
       },
       {
         "phaseNumber": 8,

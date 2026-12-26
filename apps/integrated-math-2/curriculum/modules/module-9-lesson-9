@@ -45,18 +45,18 @@ Absolute value equations and inequalities can be solved graphically by analyzing
 
 ### Key Concept: Solving Absolute Value Equations Algebraically
 
-* Isolate the absolute value expression completely.
-* Write two separate equations: one where the expression inside equals the positive value, and one where it equals the negative value.
-* Solve each equation separately.
-* Check for extraneous solutions or cases where the absolute value equals a negative number, which yields no solution.
+* Isolate the absolute value to get |ax + b| = k, where a ≠ 0.
+* If k < 0, there is no solution. If k = 0, solve ax + b = 0 once.
+* If k > 0, solve ax + b = k and ax + b = −k.
+* Check each result in the original equation.
 
 ### Key Concept: Solving Absolute Value Inequalities by Graphing
 
-* Isolate the absolute value expression.
-* For [|expression| < a] or $|expression| \le a$, the solution is the interval between the two boundary points (where the graph is below the horizontal line).
-* For [|expression| > a] or $|expression| \ge a$, the solution is the union of the two outer regions (where the graph is above the horizontal line).
-* If the horizontal line is below the vertex and the inequality is [|expression| < negative number], there is no solution.
-* If the horizontal line is below the vertex and the inequality is [|expression| > negative number], the solution is all real numbers.
+Compare f(x) = |ax + b| with the threshold k. The vertex input is x = −b/a.
+
+* For a positive threshold, the line y = k crosses the graph twice. Choose the interval between the crossings for f(x) < k. Choose the two outer rays for f(x) > k. Include the endpoints for ≤ or ≥.
+* For a zero threshold, f(x) = 0 and f(x) ≤ 0 give only the vertex input. The inequality f(x) < 0 gives no solution. The inequality f(x) > 0 gives all inputs except the vertex input. The inequality f(x) ≥ 0 gives all real numbers.
+* For a negative threshold, the graph lies entirely above the line. Both f(x) < k and f(x) ≤ k have no solution. Both f(x) > k and f(x) ≥ k hold for all real numbers.
 
 ## Example 1 — Solve Absolute Value Equations by Graphing
 

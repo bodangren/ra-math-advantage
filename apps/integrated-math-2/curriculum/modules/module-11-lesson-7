@@ -63,10 +63,9 @@ Some trinomials are the square of a binomial. Recognizing this pattern avoids le
 
 ### Key Concept: Perfect Square Trinomial
 
-* A trinomial is a perfect square if the first and last terms are perfect squares and the middle term is twice the product of their square roots.
-* [ a^2 + 2ab + b^2 = (a+b)^2 ]
-* [ a^2 - 2ab + b^2 = (a-b)^2 ]
-* If the middle term does not equal $ \pm 2ab $, the trinomial is not a perfect square.
+* Write the first and last terms as a² and b². Check whether the middle term is 2ab or −2ab.
+* If the middle term is 2ab, use a² + 2ab + b² = (a + b)².
+* If the middle term is −2ab, use a² − 2ab + b² = (a − b)².
 
 ## Example 4 — Identify Perfect Square Trinomials
 

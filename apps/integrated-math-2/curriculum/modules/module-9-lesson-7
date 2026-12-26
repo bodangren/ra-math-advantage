@@ -21,10 +21,10 @@ Source: (Module 9, Lesson 9-7, Int2_0907_practice.docx)
 
 ## Explore: Where Is the Best Solution?
 
-When a system of inequalities defines a feasible region and an objective function represents something to maximize or minimize, the best value does not occur just anywhere inside the region. Students consider why the optimal value might be found at specific points rather than in the interior.
+Suppose the feasible region is a nonempty closed bounded polygon. A linear objective reaches its maximum at a vertex and its minimum at a vertex. It can also have the same optimal value along an entire edge.
 
 Inquiry Question:
-Why does the maximum or minimum value of a linear objective function over a feasible region always occur at a vertex?
+What happens to the objective value as you move along a straight edge? Why can you check the vertices to find both extreme values?
 
 ## Learn: Optimization with Linear Programming
 

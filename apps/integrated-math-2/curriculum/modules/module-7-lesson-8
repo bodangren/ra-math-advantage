@@ -77,7 +77,7 @@ The table is:
 | Women | 40 | 10 | 50 |
 | Total | 55 | 45 | 100 |
 
-The overall relative frequency is 40/100 = 0.40. The conditional frequency among women would instead be 40/50 = 0.80.
+The joint frequency is 40. The joint relative frequency is 40/100 = 0.40. The conditional relative frequency among women is 40/50 = 0.80.
 
 ## Example 2 — College Student Survey with Independence Test
 

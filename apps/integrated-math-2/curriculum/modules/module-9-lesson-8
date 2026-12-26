@@ -16,10 +16,10 @@ Source: (Module 9, Lesson 9-8, Int2_0908_practice.docx)
 
 ## Explore: Where Do Three Planes Intersect?
 
-When three planes intersect in space, they can meet at a single point, along a line, along a common line, or have no common point of intersection. Students consider what makes a trivariate system have a unique solution versus no solution or infinitely many solutions.
+Three planes can share exactly one point, a line or a plane. They share a plane when all three planes coincide. They can also have no common point.
 
 Inquiry Question:
-What must be true about three planes for a unique intersection point (ordered triple) to exist?
+Which case gives exactly one ordered triple? Which cases give infinitely many solutions?
 
 ## Learn: Solving Systems of Three Equations in Three Variables
 
