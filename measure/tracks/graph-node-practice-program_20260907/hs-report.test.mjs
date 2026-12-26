@@ -3045,7 +3045,7 @@ test("review IM1 practice without backdating help or giving credit for correctio
   assert.match(await message.innerText(), /2 attempts.*1 duplicate.*1 after/);
   assert.match(
     await results.innerText(),
-    /Earlier.*Attempt 1.*Incorrect.*specific.*Earlier step.*Correct after a hint.*New problem.*solution.*Current.*Attempt 2.*Incorrect.*general.*Earlier step.*Correct before a hint.*New problem.*hint given/s,
+    /Earlier.*Attempt 1.*Incorrect.*specific.*Earlier step.*Correct after a hint.*Retry problem.*solution.*Current.*Attempt 2.*Incorrect.*general.*Earlier step.*Correct before a hint.*Retry problem.*hint given/s,
   );
   assert.doesNotMatch(await results.innerText(), /Attempt 3|\/1/);
   assert.match(await results.innerText(), /F-IF.B.6/);
@@ -3057,7 +3057,7 @@ test("review IM1 practice without backdating help or giving credit for correctio
   assert.equal(await results.innerText(), "");
   await run(late);
   assert.match(await results.innerText(), /Attempt 3.*Correct/s);
-  assert.doesNotMatch(await results.innerText(), /Earlier step|New problem/);
+  assert.doesNotMatch(await results.innerText(), /Earlier step|Retry problem/);
   for (const bad of [
     original.replace("IM1", "IM2"),
     original.replace("module-3", "module-23"),
@@ -3697,7 +3697,7 @@ test("choose the actual earlier question for every IM1 and IM2 miss without infe
         assert.ok(text.includes(check.title), check.title);
         assert.equal(notes[i].question, kind === "general" ? guide.step.prompt : check.prompt, check.title);
         assert.match(text, /Teach the earlier step/);
-        assert.match(text, /Finish the new problem/);
+        assert.match(text, /Finish the retry problem/);
         if (check.skillId) {
           const skill = skills.get(check.skillId);
           assert.equal(href, "#skills-" + skill["Review row"]);
@@ -3802,7 +3802,7 @@ test("use the step and retry separately and retire guidance after a later correc
   await run(miss + "\tspecific\tcorrect\thint");
   assert.match(await list.innerText(), /Follow-up dates unavailable.*Correct before a hint.*Incorrect, hint given/s);
   assert.match(await note.innerText(), /Check the follow-up dates/);
-  assert.doesNotMatch(await note.innerText(), /Check the target method|Finish the new problem/);
+  assert.doesNotMatch(await note.innerText(), /Check the target method|Finish the retry problem/);
   await run([miss, "general", "correct", "solution", firstTry, [secondTry, thirdTry]].join("\t"));
   assert.match(await note.innerText(), /Check the target method/);
   assert.equal(await note.locator("a").first().getAttribute("href"), "#skills-698");
@@ -5792,6 +5792,53 @@ test("separate the cross-course operation from the target and use fresh confirma
   });
 });
 
+test("identify prior help on repeated IM1 and IM2 questions without moving the dates", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: {width: 360, height: 820} });
+  page.setDefaultTimeout(4500);
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", {name:"Student progress", exact:true}).click();
+  const at = n => "2026-12-" + String(n).padStart(2, "0") + "T10:00:00.000Z";
+  for (const [course, slug] of [["IM1","module-2-lesson-1"], ["IM2","module-7-lesson-6"]]) {
+    const prefix = "#" + course.toLowerCase() + "-";
+    const panel = page.locator(prefix + "review");
+    await panel.locator("summary").click();
+    await page.fill(prefix + "earlier","2026-12-05");
+    await page.fill(prefix + "current","2026-12-15");
+    const list = page.locator(prefix + "list");
+    const row = (day, n, kind, ...rest) =>
+      [course, at(day), slug, n, ...(course === "IM1" ? [] : ["0"]), kind, ...rest].join("\t");
+    const first = row(1,1,"specific","solution","solution",[at(2),at(3)],[at(4),at(5)]);
+    const again = row(6,2,"specific","correct","correct",at(7),at(8));
+    const run = async (...lines) => {
+      await page.fill(prefix+"evidence",lines.join("\n"));
+      await panel.locator("button[type=submit]").click();
+      assert.equal(await list.locator("article").count(),1);
+      return list.locator("[data-repeat-check]").allTextContents();
+    };
+    const both = await run(again,first);
+    assert.equal(both.length,2);
+    assert.match(both[0],/Earlier step.*solution/);
+    assert.match(both[1],/Retry problem.*solution/);
+    assert.match(await list.innerText(),/Correct before a hint on this attempt/);
+    assert.doesNotMatch(await list.innerText(),/New problem|student answered the earlier step before a hint/);
+    assert.deepEqual(await run(first,again),both);
+    assert.deepEqual(await run(first,again.replace("specific",course === "IM1" ? "general" : "product")),[both[1]]);
+    const helped = row(1,1,"specific","assisted","none",[at(2),at(3)],"-");
+    assert.match((await run(helped,again)).join(" "),/Earlier step.*hint/);
+    assert.deepEqual(await run(again,row(1,1,"specific","correct","none",at(7),"-")),[]);
+    assert.deepEqual(await run(again,row(1,1,"specific","solution","none",[at(16),at(17)],"-")),[]);
+    const partial = await run(again,row(1,1,"specific","solution","none",[at(2),at(9)],"-"));
+    assert.match(partial[0],/hint/);
+    assert.doesNotMatch(partial[0],/solution/);
+    assert.deepEqual(await run(row(1,1,"specific","solution","solution"),again),[]);
+    assert.deepEqual(await run(first,again.replace(at(6),at(16)).replace(at(7),at(17)).replace(at(8),at(18))),[]);
+    assert.equal(await page.innerText("#standard-summary"),"");
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1));
+  }
+});
+
 test("date each IM1 and IM2 follow-up at the cutoff without changing the checkpoint", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
@@ -5837,8 +5884,8 @@ test("date each IM1 and IM2 follow-up at the cutoff without changing the checkpo
     assert.equal(await list.locator("li").filter({hasText: "Attempt 1"}).count(), 1);
     await page.fill(prefix + "earlier", "2026-12-02");
     const midway = await run("2026-12-03", row);
-    assert.match(midway, /Correct after a hint.*Earlier · 2026-12-02.*Current · 2026-12-03.*New problem.*hint given/s);
-    assert.match(await note.innerText(), /Finish the new problem after the hint/);
+    assert.match(midway, /Correct after a hint.*Earlier · 2026-12-02.*Current · 2026-12-03.*Retry problem.*hint given/s);
+    assert.match(await note.innerText(), /Finish the retry problem after the hint/);
     assert.doesNotMatch(midway, /2026-12-04|showed the solution/);
     const full = await run("2026-12-04", row);
     assert.match(full, im1 ? /Incorrect\./ : /0\/1/);
@@ -8034,6 +8081,68 @@ test("keep paper results on their checkpoint and withhold later recordings", asy
     await run(paperResult.replace("independent", "retry"));
     assert.match(await advice.innerText(), /Check the earlier step/);
     const next = miss.replace("12-02", "12-03").replace("\t1\t", "\t2\t");
+    const olderThird = next.replace("\t2\t", "\t3\t");
+    const restart = miss.replace("12-02", "12-08");
+    const observation = paper.slice(paper.indexOf("\tpaper.v1"));
+    const second = next.replace("12-03", "12-09");
+    const third = olderThird.replace("12-03", "12-10");
+    const corrected = row.split("\t").slice(0, 4).join("\t").replace("12-01","12-03") +
+      (course === "im1" ? "\t2\tcorrect\tnone\tnone" : "\t2\t1");
+    const pending = at("list").locator("[data-paper-pending]");
+    for (const status of ["assisted","retry"]) {
+      const marked = paperResult.replace("independent",status);
+      await run(corrected,marked);
+      assert.equal(await advice.count(),0);
+      assert.match(await pending.innerText(),/Attempt 1.*without help/s);
+      assert.match(await pending.innerText(),status==="assisted" ? /with help/ : /more work/);
+      assert.doesNotMatch(await at("list").innerText(),/latest checkpoint has an error/);
+      assert.equal(await confirmation.count(),1);
+      await run(marked,corrected+observation.replace("independent","withdrawn"));
+      assert.equal(await pending.count(),1);
+      await run(marked.replace("12-15","12-02"),corrected);
+      assert.equal(await pending.count(),1);
+      for (const rows of [
+        [marked, corrected.replace("\t2\t", "\t3\t")],
+        [marked, corrected, corrected.replace("12-03", "12-05") + observation],
+        [marked, corrected.replace("12-03", "12-02"), third + observation],
+      ]) {
+        assert.match(await run(...rows), /Missing attempt|Check the attempt order/);
+        assert.equal(await pending.count(), 0);
+        assert.equal(await advice.count(), 0);
+        assert.equal(await confirmation.count(), 0);
+      }
+      for (const rows of [
+        [marked,corrected+observation.replace("12-15","12-04")],
+        [marked,corrected.replace("\t2\t","\t1\t")],
+        [marked,corrected.replace("\t2\t","\t3\t")],
+        [marked,corrected.replace("12-03","12-02")],
+        [marked.replace("12-15","12-16"),corrected],
+        [marked.replace(status,"withdrawn"),corrected],
+        [marked,corrected,third.replace("12-10","12-16").replace("\t3\t","\t4\t")],
+      ]) {
+        await run(...rows);
+        assert.equal(await pending.count(),0,rows.join("\n"));
+      }
+    }
+    for (const fresh of [[restart + observation], [second + observation, restart]]) {
+      const restarted = await run(...fresh, olderThird, miss);
+      assert.equal(await advice.count(), 1, "A gap before a new assignment does not hide its paper result");
+      assert.doesNotMatch(restarted, /Missing attempt|Ask for the earlier step before deciding/);
+      assert.equal(await confirmation.count(), 1);
+    }
+    const incomplete = await run(miss, olderThird, restart, third + observation);
+    assert.match(incomplete, /Correct without help.*Missing attempt.*assignment.*paper result/s);
+    assert.doesNotMatch(incomplete, /Ask for the earlier step before deciding|latest checkpoint has an error/);
+    assert.equal(await advice.count(), 0);
+    assert.equal(await confirmation.count(), 0);
+    await run(miss, olderThird, restart, second, third + observation);
+    assert.match(await advice.innerText(), /Attempt 3/);
+    await run(miss, olderThird, restart, second.replace("12-09", "12-08"), third + observation);
+    assert.equal(await advice.count(), 0, "A tied timestamp cannot establish an assignment restart");
+    const afterCutoff = await run(miss, olderThird, restart + observation, third.replace("12-10", "12-16"));
+    assert.match(afterCutoff, /Missing attempt/);
+    assert.equal(await advice.count(), 0);
+    assert.equal(await confirmation.count(), 0);
     for (const rows of [
       [paperResult, next],
       [paperResult, next.replace("12-03", "12-02") + paper.slice(paper.indexOf("\tpaper.v1"))],
@@ -8148,6 +8257,10 @@ test("compare dated IM1 steps with current IM2 errors only for the reviewed oper
   await check.check();
   assert.equal(await matches.count(), 0, "The missing second attempt could precede the IM2 error");
   assert.match(await page.innerText("#im1-list"), /Attempt 1.*Correct after a hint.*Attempt 3.*Correct\./s);
+  const priorThird = third.replace("12-06", "11-30");
+  await run("im1", [priorThird, dated, priorThird.replace("11-30", "11-29").replace("\t3\t", "\t1\t")]);
+  await check.check();
+  assert.equal(await matches.count(), 0, "A new assignment does not fill an earlier gap for cross-course comparisons");
   await run("im1", [third, dated, second]);
   await check.check();
   assert.equal(await matches.count(), 1, "The second attempt completes the history");
@@ -8195,6 +8308,25 @@ test("compare dated IM1 steps with current IM2 errors only for the reviewed oper
     await check.check();
     assert.equal(await matches.count(), 0);
   }
+  // A new miss on the earlier step reopens the comparison. Keep the original checkpoint date.
+  const oldError = error.replace(end, "2026-12-01T22:00:00.000Z");
+  const delayed = oldError.replace("general\tnone\tnone", "general\thint\tnone\t" + end + "\t-");
+  const prior = dated.replace(step, "2026-12-01T11:00:00.000Z").replace(next, "2026-12-01T12:00:00.000Z");
+  await run("im1", [prior]);
+  await run("im2", [delayed]);
+  await check.check();
+  assert.equal(await matches.count(), 1, "Use earlier IM1 work for a current miss on the IM2 step");
+  for (const line of [oldError, delayed.replace("hint", "correct"),
+    delayed.replace("hint\tnone", "correct\thint").replace(end + "\t-", "2026-12-01T23:00:00.000Z\t" + end),
+    delayed.replace("hint\tnone", "assisted\tnone").replace(end, "2026-12-01T23:00:00.000Z," + end)]) {
+    await run("im2", [line]);
+    await check.check();
+    assert.equal(await matches.count(), 0, "Do not report a new error on the step");
+  }
+  await run("im1", [dated]);
+  await run("im2", [delayed]);
+  await check.check();
+  assert.equal(await matches.count(), 0, "Do not backdate later IM1 work");
   await run("im2", [error], "C_1", "13");
   assert.equal(await check.isVisible(), false);
   assert.match(await page.innerText("#checkpoint-message"), /same two cutoff/);

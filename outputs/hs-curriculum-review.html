@@ -90801,7 +90801,7 @@
 
     const followUp = new Map([
       ["none", "No answer yet."],
-      ["correct", "Correct before a hint."],
+      ["correct", "Correct before a hint on this attempt."],
       ["hint", "Incorrect, hint given. Check the next answer."],
       ["assisted", "Correct after a hint."],
       ["solution", "Incorrect after a hint. The app showed the solution."],
@@ -92757,8 +92757,39 @@
             : "") +
           "<br>Earlier step · " +
           result(step, stepDates) +
-          "<br>New problem · " +
+          "<br>Retry problem · " +
           result(retry, retryDates)
+        );
+      }
+      // The earlier question varies by error. The retry is fixed for the lesson.
+      function repeatedQuestion(attempts, field, label) {
+        const last = attempts.at(-1);
+        const at = last[field + "Dates"]?.[0];
+        if (at === undefined) return "";
+        let seen = false,
+          hint = false;
+        for (const previous of attempts) {
+          if (previous.time >= last.time || (field === "step" && previous.kind !== last.kind))
+            continue;
+          const dates = previous[field + "Dates"];
+          if (!dates?.length || dates[0] >= at) continue;
+          seen = true;
+          if (previous[field] === "solution" && dates[1] < at)
+            return (
+              "<p data-repeat-check>" +
+              label +
+              " · The student saw the solution on an earlier attempt. Check a different problem without help.</p>"
+            );
+          if (previous[field] !== "correct") hint = true;
+        }
+        if (!seen) return "";
+        return (
+          "<p data-repeat-check>" +
+          label +
+          (hint
+            ? " · The student received a hint on an earlier attempt."
+            : " · The student answered this question before.") +
+          " Check a different problem without help.</p>"
         );
       }
       function nextCheck(lesson, { kind, step, retry, stepDates }, reviewPaper) {
@@ -92773,13 +92804,13 @@
           solution:
             "Teach the earlier step with a different example. Ask the student to explain it.",
           assisted: "Repeat the earlier step without a hint. Use a different example.",
-          correct: "Check the target method. The student answered the earlier step before a hint.",
+          correct: "Check the target method. The student answered before a hint on this attempt.",
         };
         const next = {
           none: "Then give a new target problem.",
-          hint: "Finish the new problem after the hint.",
+          hint: "Finish the retry problem after the hint.",
           solution:
-            "Review the missed part of the new problem. Give a different target after instruction.",
+            "Review the missed part of the retry problem. Give a different target after instruction.",
           assisted: "Give a fresh target without a hint.",
           correct: "Confirm the target without help on a different problem.",
         };
@@ -92917,7 +92948,7 @@
                 " period · " +
                 esc(paper[1])
               : "";
-          // A later online answer can supersede a paper check. The save time is not the work date.
+          // Review the latest attempt separately. The save time is not the work date.
           const paperOutcome =
             paper &&
             paper[2] !== "withdrawn" &&
@@ -92929,6 +92960,7 @@
               : null;
           byLesson.get(lesson).push({
             paperOutcome,
+            paperStatus: observation && paper[2] !== "withdrawn" ? paper[2] : null,
             at,
             time,
             ordinal,
@@ -92976,12 +93008,31 @@
               );
             }),
           );
-          const reviewPaper =
-            last.paperOutcome &&
+          // Only paper guidance can start over with a new assignment. Keep the full comparison history.
+          const restart = attempts.findLastIndex(
+            ({ ordinal, time }, i) =>
+              ordinal === "1" && attempts[i - 1]?.time !== time && attempts[i + 1]?.time !== time,
+          );
+          const assignment = attempts.slice(Math.max(0, restart));
+          // A later checkpoint does not assess the written method on an earlier attempt.
+          const marked = assignment.findLast((attempt) => attempt.paperStatus);
+          const needsPaper = marked?.paperStatus === "retry" || marked?.paperStatus === "assisted";
+          const paperGap =
+            (last.paperOutcome || needsPaper) &&
+            assignment.some(
+              (attempt, i) =>
+                Number(attempt.ordinal) !== i + 1 ||
+                (i > 0 && attempt.time === assignment[i - 1].time),
+            );
+          const current =
+            !uncertain && !paperGap && (last.time >= earlierEnd || last.currentPractice);
+          const reviewPaper = last.paperOutcome && !uncertain && !paperGap;
+          const pendingPaper =
+            needsPaper &&
+            marked !== last &&
             !uncertain &&
-            !hasEarlierGap(attempts, currentEnd) &&
-            attempts.at(-2)?.time !== last.time;
-          const current = !uncertain && (last.time >= earlierEnd || last.currentPractice);
+            !paperGap &&
+            (current || marked.paperOutcome);
           const missed = current && (practice ? last.score !== "correct" : last.score === "0");
           const targets = missed
             ? skills.filter((id) => checkLinks.some(([, to]) => to === id))
@@ -93010,7 +93061,9 @@
             "</ul>" +
             (uncertain
               ? '<p class="note">Missing attempt. Check the dates and copy all attempts for this lesson before you select practice or compare courses.</p>'
-              : "") +
+              : paperGap
+                ? '<p class="note">Missing attempt or unclear dates. Check the attempt order. Copy all attempts for this assignment before you use the paper result to select practice.</p>'
+                : "") +
             (links.length
               ? '<p class="small">Common Core links for skills in this lesson. Check the actual response before you decide on mastery.</p>' +
                 links
@@ -93042,8 +93095,19 @@
                     : "Check the earlier step. Then give a different problem.") +
                 "</p>"
               : "") +
-            (missed ? nextCheck(lesson, last, reviewPaper) : "") +
-            (reviewPaper
+            (pendingPaper
+              ? "<p data-paper-pending><strong>Check the paper work · Attempt " +
+                marked.ordinal +
+                "</strong><br>" +
+                paperResults.get(marked.paperStatus) +
+                ". The later online score does not confirm this method. Check the work date. Ask for a different problem on paper without help.</p>"
+              : "") +
+            (missed
+              ? repeatedQuestion(attempts, "step", "Earlier step") +
+                repeatedQuestion(attempts, "retry", "Retry problem") +
+                nextCheck(lesson, last, reviewPaper)
+              : "") +
+            (reviewPaper || pendingPaper
               ? "<p>" + confirmationLink(lesson.Lesson) + "</p>"
               : current
                 ? "<p>" +
@@ -93077,7 +93141,9 @@
             const code = followUpCode(lesson, attempt.kind);
             if (practice && attempt.stepDates?.length)
               work.push({ code, lesson, name, attempt, history: attempts });
-            if (!practice && missed && last.time >= earlierEnd)
+            // A delayed miss on this step can make the original checkpoint relevant again.
+            const missedStep = last.stepDates?.[0] >= earlierEnd && last.step !== "correct";
+            if (!practice && missed && (last.time >= earlierEnd || missedStep))
               work.push({ code, time: last.time, article });
           }
         }
