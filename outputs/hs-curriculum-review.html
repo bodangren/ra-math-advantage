@@ -104588,7 +104588,15 @@
         if (tests.has(key)) throw Error("Duplicate test key on test row " + (i + 1) + ".");
         term = t;
         year = date.slice(0, 4);
-        tests.set(key, { date, score, earlier: new Map(), latest: new Map(), late: 0, outside: 0 });
+        tests.set(key, {
+          date,
+          score,
+          earlier: new Map(),
+          latest: new Map(),
+          parts: new Map(),
+          late: 0,
+          outside: 0,
+        });
       }
       if (!tests.size) throw Error("Enter at least one test row.");
       let ignored = 0;
@@ -104599,21 +104607,28 @@
         const identity = key + "|" + date + "|" + code;
         evidence.add(identity);
         const test = tests.get(key);
-        if (!test || date >= test.date || !scope.includes(code)) {
+        if (!test || date >= test.date) {
           if (!test) unmatched.set(key, (unmatched.get(key) ?? 0) + 1);
-          else if (date >= test.date) test.late++;
-          else test.outside++;
+          else test.late++;
           ignored++;
           continue;
+        }
+        const outside = !scope.includes(code);
+        if (outside) {
+          test.outside++;
+          ignored++;
+          // IM2 checks the two parts separately. Neither part replaces the IM3 decision.
+          if (!scope.includes("F-IF.C.8") || reviewedStandard(code)["Broader code"] !== "F-IF.C.8")
+            continue;
         }
         if (seen.has(identity))
           throw Error(
             "Duplicate decision on evidence row " + (i + 1) + ". Combine decisions for that day.",
           );
         seen.add(identity);
-        for (const records of baseline && date <= baseline
-          ? [test.latest, test.earlier]
-          : [test.latest]) {
+        const sets = outside ? [test.parts] : [test.latest];
+        if (!outside && baseline && date <= baseline) sets.push(test.earlier);
+        for (const records of sets) {
           const prior = records.get(code);
           if (!prior || date > prior.date) records.set(code, { date, status });
         }
@@ -104644,7 +104659,8 @@
           ".";
         matches.append(note);
       }
-      for (const [key, { date, score, latest, earlier, late, outside }] of tests) {
+      let rechecks = 0;
+      for (const [key, { date, score, latest, earlier, parts, late, outside }] of tests) {
         testDates.push(date);
         const decisions = scope.map((code) => latest.get(code)?.status);
         const reasons = [];
@@ -104689,6 +104705,22 @@
             );
             if (!entry || entry.date <= baseline) result.append(" · No new decision");
           }
+          if (code === "F-IF.C.8" && entry?.status === "M") {
+            const concerns = [...parts]
+              .filter(([, part]) => part.date >= entry.date && part.status !== "M")
+              .map(([id, part]) =>
+                [reviewedStandard(id)["Common Core"], labels[part.status], part.date].join(" · "),
+              );
+            if (concerns.length) {
+              heading.append(" · Recheck F-IF.C.8");
+              if (!reasons.length) rechecks++;
+              result.append(
+                document.createElement("br"),
+                "Review these parts before using the mastery decision. The calculation uses only the full standard.",
+              );
+              for (const concern of concerns) result.append(document.createElement("br"), concern);
+            }
+          }
           const check = document.createElement("a");
           check.href = "#standard-" + courseId + "-" + term.textContent;
           check.target = "_blank";
@@ -104720,6 +104752,16 @@
       }
       const included = cohort.length;
       if (included) showCohort(scope, cohort, baseline);
+      if (rechecks) {
+        const note = document.createElement("p");
+        note.className = "note";
+        note.textContent =
+          "Recheck F-IF.C.8 for " +
+          rechecks +
+          (rechecks === 1 ? " included student." : " included students.") +
+          " A decision on a part needs review. The totals use the full standard only.";
+        $("#cohort").append(note);
+      }
       const summary =
         term +
         " · v1.1 · Tests entered " +
@@ -104787,6 +104829,9 @@
             : ranges
               ? "If a heading repeats, use the only nonblank range. Check ambiguous rows at school. Separate the two three-digit values with a hyphen. Review ranges individually. Do not calculate a midpoint or correlation."
               : "Use a verified area point score in Rasch units (RIT). If the export gives an interval, select Area RIT range.");
+        if (codes.includes("F-IF.C.8"))
+          $("#format").textContent +=
+            " If F-IF.C.8 is in scope, paste dated F-IF.C.8a and F-IF.C.8b decisions separately in Reviewed independent evidence. Combined rows omit these parts. Use each decision once. The parts can flag a need to recheck mastery. Only the full standard enters the calculation.";
       }
       function changeKind() {
         const pick = $("#pick"),

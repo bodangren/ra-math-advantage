@@ -9051,3 +9051,74 @@ test("separate missing IM3 operations before assigning an earlier question", asy
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
 });
+
+test("flag later IM2 subpart decisions without changing IM3 MAP matches", async (t) => {
+  const page = await comparisonPage(t);
+  await page.click("#match");
+  const work = [
+    "Case_A,2026-05-10,F-IF.C.8b,D",
+    "Case_A,2026-05-01,F-IF.C.8,M",
+    "Case_A,2026-05-01,HSF-IF.C.8a,U",
+    "Case_B,2026-05-01,F-IF.C.8,M",
+    "Case_C,2026-05-01,F-IF.C.8,D",
+    "Case_C,2026-05-10,F-IF.C.8b,U",
+    "Case_D,2026-05-01,F-IF.C.8,M",
+    "Case_D,2026-05-11,F-IF.C.8a,D",
+    "Case_E,2026-05-10,F-IF.C.8b,M",
+  ];
+  const calculate = async (rows) => {
+    await page.fill("#work", rows.join("\n"));
+    await page.click("#calc");
+    return page.innerText("output");
+  };
+  const cards = page.locator("#matches details");
+  for (const kind of ["area", "range", "overall"]) {
+    await page.selectOption("#score-kind", kind);
+    const field = kind === "overall" ? "Overall" : "Functions";
+    await page.selectOption("#pick", "IM3 · " + field);
+    assert.match(await page.innerText("#format"), /F-IF\.C\.8a and F-IF\.C\.8b.*separately.*combined rows/i);
+    await page.fill("#scope", "F-IF.C.8");
+    await page.fill("#baseline", "2026-05-05");
+    await page.fill("#scores", ["Case_A","Case_B","Case_C","Case_D","Case_E"].map((key,i) =>
+      [key,"2026-05-15","IM3","1.1","Spring",field,i === 3 ? "" :
+        kind === "range" ? "200-210" : i === 2 ? 180 : 210].join(",")).join("\n"));
+    const summary = await calculate(work);
+    assert.match(summary,/Decisions used 2026-05-01 · 1 standard .*2 excluded tests/);
+    assert.match(summary,kind === "range" ? /3 ranges/ : /3 pairs · Pearson r = 1.000/);
+    assert.match(await cards.first().locator("summary").innerText(), /100%.*Recheck F-IF.C.8/);
+    const details = await cards.first().locator("dd").textContent();
+    assert.match(details,/F-IF.C.8a · Unknown · 2026-05-01/);
+    assert.match(details,/F-IF.C.8b · Developing · 2026-05-10/);
+    assert.match(details,/No new decision/);
+    assert.doesNotMatch(await cards.nth(1).textContent(),/Recheck/);
+    assert.doesNotMatch(await cards.nth(2).textContent(),/Recheck/);
+    assert.match(await cards.nth(3).textContent(),/Excluded.*missing score.*Recheck/);
+    assert.match(await cards.nth(4).textContent(),/Excluded.*missing decision/);
+    const group = await page.textContent("#cohort");
+    assert.match(group,/Recheck F-IF.C.8 for 1 included student\./);
+    assert.match(group,/2 of 3 mastered · 1 developing.*3 without a new decision/);
+    assert.doesNotMatch(group,/Case_|2026-05-10/);
+  }
+  await calculate([...work,"Case_B,2026-05-09,F-IF.C.8a,D"]);
+  await page.emulateMedia({media:"print"});
+  await page.evaluate(() => {
+    window.print = () => { window.printedGroup = document.body.innerText; };
+  });
+  await page.click("#print-group");
+  const printed = await page.evaluate(() => window.printedGroup);
+  assert.match(printed,/Recheck F-IF.C.8 for 2 included students\./);
+  assert.doesNotMatch(printed,/Case_|2026-05-10/);
+  await page.emulateMedia({media:"screen"});
+  await calculate([
+    "Case_A,2026-05-12,F-IF.C.8b,M",
+    "Case_B,2026-05-15,F-IF.C.8a,D",
+    "Case_A,2026-05-03,F-IF.C.8,M",
+    ...work,
+  ]);
+  assert.doesNotMatch(await cards.first().textContent(),/Recheck/);
+  assert.doesNotMatch(await cards.nth(1).textContent(),/Recheck/);
+  assert.doesNotMatch(await page.textContent("#cohort"),/Recheck F-IF.C.8/);
+  assert.match(await calculate([...work,"Case_A,2026-05-10,HSF-IF.C.8b,M"]),/Duplicate decision/);
+  assert.equal(await page.textContent("#cohort"),"");
+  assert.equal(await cards.count(),0);
+});
