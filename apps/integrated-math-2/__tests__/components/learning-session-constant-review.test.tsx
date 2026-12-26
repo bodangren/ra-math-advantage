@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import type { ComponentProps } from "react";
 import { LearningSession } from "@/components/lesson/LearningSession";
@@ -75,7 +75,7 @@ function showQuestion(
       },
     ],
   };
-  return render(<LearningSession lesson={lesson} />);
+  return { ...render(<LearningSession lesson={lesson} />), lesson };
 }
 function submit(answer: string) {
   fireEvent.change(screen.getByLabelText("Your answer"), { target: { value: answer } });
@@ -457,6 +457,68 @@ it("restores the saved question, hint and return message after reload", () => {
   expect(request).not.toHaveBeenCalled();
 });
 
+it("waits for a changed checkpoint answer before allowing phase completion", async () => {
+  const { promise, resolve } = Promise.withResolvers<Response>();
+  const request = vi.fn().mockReturnValueOnce(promise);
+  vi.stubGlobal("fetch", request);
+  showQuestion(undefined, slug, undefined, "", { response: "9", correct: true });
+  submit("3");
+  const complete = screen.getByRole("button", { name: "Complete this phase" });
+  expect(complete).toBeDisabled();
+  fireEvent.click(complete);
+  expect(request).toHaveBeenCalledTimes(1);
+  resolve(Response.json({ score: 0, maxScore: 1, feedback: "Try again.", review }));
+  expect(await screen.findByText("Not correct.")).toBeVisible();
+  expect(complete).toBeEnabled();
+  expect(screen.getByLabelText("Your answer")).toHaveValue("3");
+});
+
+it("blocks checkpoint and practice saves during completion and keeps both answers on failure", async () => {
+  const { promise, resolve } = Promise.withResolvers<Response>();
+  const request = vi.fn().mockReturnValueOnce(promise);
+  vi.stubGlobal("fetch", request);
+  showQuestion(review, slug, undefined, "", { response: "3", correct: false });
+  const step = screen.getByLabelText("Answer for this step");
+  fireEvent.change(step, { target: { value: "-5" } });
+  fireEvent.click(screen.getByRole("button", { name: "Complete this phase" }));
+  const check = screen.getByRole("button", { name: "Check answer" });
+  const practice = screen.getByRole("button", { name: "Check practice answer" });
+  expect(check).toBeDisabled();
+  expect(practice).toBeDisabled();
+  fireEvent.submit(check.closest("form")!);
+  fireEvent.submit(practice.closest("form")!);
+  expect(request).toHaveBeenCalledTimes(1);
+  resolve(Response.json({ error: "Check your answer first." }, { status: 400 }));
+  expect(await screen.findByText("Check your answer first.")).toBeVisible();
+  expect(check).toBeEnabled();
+  expect(practice).toBeEnabled();
+  expect(screen.getByLabelText("Your answer")).toHaveValue("3");
+  expect(step).toHaveValue("-5");
+});
+
+it("keeps a completed phase locked until the refreshed lesson shows the next phase", async () => {
+  const request = vi.fn().mockResolvedValueOnce(Response.json({ success: true }));
+  vi.stubGlobal("fetch", request);
+  const { lesson, rerender } = showQuestion(undefined, slug, undefined, "", {
+    response: "9",
+    correct: true,
+  });
+  const complete = screen.getByRole("button", { name: "Complete this phase" });
+  await act(async () => {
+    fireEvent.click(complete);
+  });
+  expect(complete).toBeDisabled();
+  expect(screen.getByRole("button", { name: "Check answer" })).toBeDisabled();
+  const phase = lesson.phases[0];
+  const next = { ...phase, id: "next" as Id<"phase_versions">, number: 2 };
+  rerender(
+    <LearningSession lesson={{ ...lesson, phases: [{ ...phase, completed: true }, next] }} />,
+  );
+  expect(screen.getByRole("button", { name: "Complete this phase" })).toBeEnabled();
+  expect(screen.getByRole("button", { name: "Check answer" })).toBeEnabled();
+  expect(request).toHaveBeenCalledTimes(1);
+});
+
 it("prevents overlapping requests and keeps an unsaved answer for a retry", async () => {
   let fail!: (response: Response) => void;
   const request = vi
@@ -477,12 +539,16 @@ it("prevents overlapping requests and keeps an unsaved answer for a retry", asyn
   fireEvent.click(save);
   expect(save).toBeDisabled();
   expect(screen.getByRole("button", { name: "Check answer" })).toBeDisabled();
+  const complete = screen.getByRole("button", { name: "Complete this phase" });
+  expect(complete).toBeDisabled();
+  fireEvent.click(complete);
   fireEvent.click(save);
   expect(request).toHaveBeenCalledTimes(1);
   fail(Response.json({ error: "Could not save your work." }, { status: 503 }));
   expect(await screen.findByText("Could not save your work.")).toBeVisible();
   expect(field).toHaveValue("-5");
   expect(screen.getByRole("button", { name: "Check answer" })).toBeEnabled();
+  expect(complete).toBeEnabled();
   fireEvent.click(save);
   expect(await screen.findByText(check.retry.prompt)).toBeVisible();
   expect(request.mock.calls[1][1].body).toEqual(request.mock.calls[0][1].body);

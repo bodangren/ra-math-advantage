@@ -94,15 +94,20 @@ function PracticeReview({
   );
 }
 
+type AnswerSave = "checkpoint" | "review" | undefined;
 function Question({
   question,
   assignmentId,
   phaseId,
+  pending,
+  setPending,
   onCorrect,
 }: {
   question: Extract<Section, { kind: "question" }>;
   assignmentId: Lesson["assignmentId"];
   phaseId: string;
+  pending: AnswerSave | "complete";
+  setPending: (save: AnswerSave) => void;
   onCorrect: () => void;
 }) {
   const { saved } = question;
@@ -113,7 +118,6 @@ function Question({
       ? { score: 1, text: "Your answer is saved. Select Complete this phase." }
       : { score: 0, text: "Your answer is saved." };
   });
-  const [pending, setPending] = useState<"checkpoint" | "review">();
   const [key, setKey] = useState(() => crypto.randomUUID());
   const hints = question.hint
     .split(/\r?\n\s*\r?\n/)
@@ -198,7 +202,7 @@ function Question({
             required
             maxLength={128}
             disabled={pending === "checkpoint"}
-            readOnly={pending === "review"}
+            readOnly={pending === "review" || pending === "complete"}
             className="input-field w-full"
             ref={answerInput}
             aria-describedby={`${question.id}-format`}
@@ -290,23 +294,25 @@ export function LearningSession({
 }) {
   const router = useRouter();
   const [message, setMessage] = useState("");
-  const [pending, setPending] = useState(false);
+  const [saving, setSaving] = useState<AnswerSave>();
+  const [completing, setCompleting] = useState<string>();
   const current = lesson.phases.find((phase) => phase.unlocked && !phase.completed);
+  // A successful completion locks this phase until refresh supplies the next one.
+  const pending = current && completing === current.id ? "complete" : saving;
   const locked = lesson.phases.filter((phase) => !phase.unlocked);
   const completed = lesson.phases.filter((phase) => phase.completed).length;
   const focusCompletion = useRef(false);
   async function complete() {
-    if (!current) return;
-    setPending(true);
+    if (!current || pending) return;
+    setCompleting(current.id);
     setMessage("");
     try {
       await save({ operation: "complete", assignmentId: lesson.assignmentId, phaseId: current.id });
       focusCompletion.current = completed + 1 === lesson.phases.length;
       router.refresh();
     } catch (error) {
+      setCompleting(undefined);
       setMessage(error instanceof Error ? error.message : "Could not save progress.");
-    } finally {
-      setPending(false);
     }
   }
   return (
@@ -369,6 +375,8 @@ export function LearningSession({
                       question={section}
                       assignmentId={lesson.assignmentId}
                       phaseId={phase.id}
+                      pending={pending}
+                      setPending={setSaving}
                       onCorrect={() => setMessage("")}
                     />
                   ),
@@ -378,8 +386,8 @@ export function LearningSession({
           </section>
         ))}
       {current && (
-        <button className="btn-primary" disabled={pending} onClick={complete}>
-          {pending ? "Saving..." : "Complete this phase"}
+        <button className="btn-primary" disabled={!!pending} onClick={complete}>
+          {pending === "complete" ? "Saving..." : "Complete this phase"}
         </button>
       )}
       <p role="alert">{message}</p>
