@@ -986,8 +986,8 @@
   "9.2-4": [
     "The terminal ray of θ passes through (8, 0). Why is cot θ undefined?",
     "Cotangent is x/y. Here y = 0, so the quotient requires division by zero.",
-    "The terminal ray of θ passes through (0, −7). Find r and all six trigonometric values. Explain any undefined values.",
-    "The distance is r = 7. Thus sin θ = −1, cos θ = 0, csc θ = −1 and cot θ = 0. Both tan θ = y/x and sec θ = r/x are undefined because x = 0."
+    "The terminal ray of θ passes through (0, 11). Plot the point. Find r and all six trigonometric values. Explain any undefined values.",
+    "The point is on the positive y-axis. The distance is r = 11. Thus sin θ = 11/11 = 1, cos θ = 0/11 = 0, csc θ = 11/11 = 1 and cot θ = 0/11 = 0. Both tan θ = y/x and sec θ = r/x are undefined because x = 0."
   ],
   "9.2-6": [
     "Find the reference angle for 4π/3. Which sign does cosine have there?",
@@ -1010,8 +1010,8 @@
   "9.4-3": [
     "For y = 5 sin(2θ) + 1, find the midline and the period in degrees. How far is the maximum above the midline?",
     "The vertical shift gives y = 1. The argument advances 360° when θ advances 180°. The amplitude is 5, so the maximum lies 5 units above the midline.",
-    "Graph y = 3 sin θ from 0° through 360°. Give the amplitude, midline and period. Mark five points one quarter of a cycle apart.",
-    "The amplitude is 3, the midline is y = 0 and the period is 360°. Check a smooth curve through (0°, 0), (90°, 3), (180°, 0), (270°, −3) and (360°, 0)."
+    "Graph y = 4 sin θ from 0° through 360°. Give the amplitude, midline and period. Mark five points one quarter of a cycle apart.",
+    "The amplitude is 4, the midline is y = 0 and the period is 360°. Multiply each sine value by 4. Draw a smooth curve through (0°, 0), (90°, 4), (180°, 0), (270°, −4) and (360°, 0)."
   ],
   "9.4-4": [
     "Find the period and quarter-period of cos(4θ) in degrees.",
@@ -1052,8 +1052,8 @@
   "9.6-1": [
     "For y = cos(θ + 35°), where does the input to cosine equal zero? Give the shift direction.",
     "Solve θ + 35° = 0°. The cycle starts at −35°, so the shift is 35° left.",
-    "Graph y = cos(θ − 45°) for one cycle from its shifted start. Give the shift, amplitude, period, midline, domain and range.",
-    "Shift right 45°. The amplitude is 1, period 360° and midline y = 0. The domain is all real angles. The range is [−1, 1]. Check outputs 1, 0, −1, 0, 1 at 45°, 135°, 225°, 315°, 405°."
+    "Graph y = cos(θ − 75°) for one cycle from its shifted start. Give the shift, amplitude, period, midline, domain and range.",
+    "Set θ − 75° = 0° to find the start. Shift right 75°. The amplitude is 1, the period is 360° and the midline is y = 0. The domain is all real angles. The range is [−1, 1]. Plot the outputs 1, 0, −1, 0, 1 at 75°, 165°, 255°, 345°, 435°."
   ],
   "9.6-2": [
     "In y = 4 sin(θ − 20°), find the starting midline crossing and the height one quarter-cycle later.",

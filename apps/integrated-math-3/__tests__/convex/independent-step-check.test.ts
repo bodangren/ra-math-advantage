@@ -240,6 +240,35 @@ function reviewErrors(key: string, errors: string[], audience: "student" | "teac
   );
 }
 
+it.each([
+  [
+    "9.2-4",
+    "radius",
+    "(0, 11)",
+    /r = 11.*sin θ = 11\/11 = 1.*cos θ = 0\/11 = 0.*csc θ = 11\/11 = 1.*cot θ = 0\/11 = 0.*tan θ.*sec θ.*undefined/,
+  ],
+  ["9.4-3", "independent-14-amplitude", "y = 4 sin θ", /amplitude is 4.*\(90°, 4\).*\(270°, −4\)/],
+  ["9.6-1", "i1-shift", "cos(θ − 75°)", /right 75°.*1, 0, −1, 0, 1 at 75°, 165°, 255°, 345°, 435°/],
+] as const)(
+  "gives both roles a fresh return after a missed step in %s",
+  (key, part, rule, solution) => {
+    const { stable, cases, rubric } = singleMisses(key);
+    const { data } = cases.find(({ missed }) => missed.partId === part)!;
+    for (const audience of ["student", "teacher"] as const) {
+      const task = lessonReview(
+        stable,
+        data,
+        rubric.length - 1,
+        rubric.length,
+        audience,
+      )?.writtenReview;
+      expect(task?.partId).toBe(part);
+      expect(task?.problem).toContain(rule);
+      expect(task?.solution).toMatch(solution);
+    }
+  },
+);
+
 it("checks the radian reference angle and the sign of cosine separately", () => {
   const angle = reviewErrors("9.2-6", ["reference-angle"])?.writtenReview;
   expect(angle?.check?.prompt).toContain("7π/6");
