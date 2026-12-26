@@ -753,3 +753,59 @@ The tests do not establish the capacity of the school deployment.
   Formatting, lint, type checks and the Business Math build passed in the isolated checkout.
   The [concurrent class test](#concurrent-teaching-and-draft-saves) remains open.
   A successful manual retry does not establish that all students can save at the same time.
+
+## Concurrent class verification on 26 December 2026
+
+This check follows the [earlier save timeouts](#concurrent-teaching-and-draft-saves).
+Use the approved local checkout, the built Worker, a disposable database and synthetic students.
+Use manual grading. Block external requests. Start Chrome with the roster checks in
+`tests/e2e/student-teacher-flow.spec.ts`. The results apply to this local setup only.
+
+### Report reads and workbook timing
+
+- Commit `898f3dddc` limited the skills page to the assigned roster and the review page to the school name.
+  Neither page reads lesson histories to get the names. Unit reports use the unit and lesson indexes.
+  Gradebooks skip activity sections for groups with no eligible submissions.
+  They still show phase progress and exclude drafts and earlier enrollments.
+- The first 250 cycles after this change had 15 save timeouts and eight reload timeouts.
+  All 250 dashboard reads and 250 lesson progress reads passed.
+  The browser also reported a failed capstone draft save. The app kept the input on screen.
+- Commit `6b69a2c2e` moved the existing draft and workbook response functions to `convex/workbookDrafts.ts`.
+  The new path does not load the full curriculum or the assessment engine.
+  The database records, access rules and grade decisions did not change.
+  Publish the database functions before updating the Worker. The previous Worker can use the old names.
+  The old and new names returned identical draft data, workbook history and save receipts in the local check.
+
+### Reproduction and results
+
+Times in the table use milliseconds (ms).
+
+Use 25 students for each round. Start them five milliseconds apart. Wait 3.6 seconds between rounds.
+Each student reads the dashboard and Lesson 1.8 progress. Each saves a workbook formula and a unique revision.
+Reopen the workbook. Check the formula, student entry and revision. Use a separate client for each student.
+Use the application database functions for these 25 students. Use Chrome for the teacher and a separate student.
+Do not count the database clients as independent browser sign-ins.
+
+| Local check after both changes | Cycles passed | Median save time | Median reload time |
+| --- | ---: | ---: | ---: |
+| Before starting the Worker | 75 of 75 | Not measured | Not measured |
+| First run with Chrome | 250 of 250 | 43 ms | 24 ms |
+| Additional rounds | 250 of 250 | 21 ms | 11 ms |
+| Second run with a larger teacher roster | 500 of 500 | 44 ms | 20 ms |
+| Three repeat publications | 75 of 75 | 65 ms | 21 ms |
+
+- All 1,150 cycles passed. Both Chrome runs overlapped the student checks.
+  The browser finished before the last rounds. Do not count all 1,150 cycles as concurrent with teaching.
+  In the first run with Chrome, 95 percent of saves took at most 118 milliseconds.
+  Before separating workbook requests, the median successful save took 727 milliseconds.
+  Local process load varied between runs.
+- Both Chrome runs passed both tests. They included a lost receipt, conflict handling, teacher grading,
+  a correction, skill checks, a retake, capstone draft recovery and defense recording.
+- The repeat publications took 303, 266 and 284 milliseconds. Each returned 89 lessons.
+  All 25 students retained revision 46 with the expected formula and their own entry.
+  Keep publication outside class time until the release target passes the timing checks.
+- The focused run passed 893 tests in 94 files. It covered 149 of 160 changed or moved executable lines.
+  The full Business Math suite passed 3,519 tests in 441 files.
+  Formatting, lint, type checks, builds and Measure Doctor passed in the isolated checkout.
+- Repeat the class test on the release target. Verify simultaneous sign-in from the school network.
+  Verify student access, teacher workload, accessibility and live grading separately.
