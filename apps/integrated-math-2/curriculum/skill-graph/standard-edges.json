@@ -2838,7 +2838,13 @@
         "exampleNumber": 4,
         "sourceLesson": "13-5",
         "phaseNumber": 8
-      }
+      },
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "No Common Core content standard covers this trigonometric inequality. The solution uses the sign of sine and excludes angles where cosecant is undefined."
+        }
+      ]
     },
     {
       "id": "math.im2.example.13.5.029",
@@ -4260,13 +4266,7 @@
         "exampleNumber": 4,
         "sourceLesson": "4-7",
         "phaseNumber": 7
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.4.7.030",
@@ -4284,13 +4284,7 @@
         "exampleNumber": 3,
         "sourceLesson": "4-7",
         "phaseNumber": 6
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.4.8.032",
@@ -4344,13 +4338,7 @@
         "exampleNumber": 4,
         "sourceLesson": "4-8",
         "phaseNumber": 7
-      },
-      "exceptions": [
-        {
-          "type": "alignment",
-          "reason": "Source heading restored. Standard alignment is pending content review. This node is not ready for mastery planning."
-        }
-      ]
+      }
     },
     {
       "id": "math.im2.example.5.1.001",
@@ -41175,7 +41163,7 @@
       "highConfidence": 781,
       "mediumConfidence": 0,
       "lowConfidence": 0,
-      "exceptions": 0,
+      "exceptions": 124,
       "missingStandards": 41,
       "reviewQueue": 0
     }

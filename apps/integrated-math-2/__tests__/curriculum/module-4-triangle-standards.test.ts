@@ -28,6 +28,11 @@ describe("IM2 Lessons 4.7 and 4.8", () => {
   ])("keeps only the supported draft links for $id", ({ id, secondary }) => {
     const targets = secondary ? [application, secondary] : [application];
     for (const catalog of [graph, standards]) {
+      const source = catalog.nodes.find((node) => node.id === id);
+      expect(source).toBeDefined();
+      if (source && "exceptions" in source) {
+        expect(source.exceptions?.some((item) => item.type === "alignment")).not.toBe(true);
+      }
       const links = catalog.edges.filter(
         (edge) => edge.sourceId === id && edge.type === "aligned_to_standard",
       );

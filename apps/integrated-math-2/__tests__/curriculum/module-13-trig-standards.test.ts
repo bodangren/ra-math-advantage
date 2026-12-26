@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 import inventory from "../../curriculum/skill-graph/nodes.json";
+import draft from "../../curriculum/skill-graph/draft-nodes.json";
 import graph from "../../curriculum/skill-graph/edges.json";
 import standards from "../../curriculum/skill-graph/standard-edges.json";
 import queue from "../../curriculum/skill-graph/standards-review-queue.json";
@@ -54,6 +55,24 @@ const examples = [
 ] as const;
 
 describe("IM2 Unit 13 standard support", () => {
+  it("records only the cosecant exception and gives no credit for the four examples", () => {
+    for (const id of ["4.021", "4.022", "5.028", "5.030"]) {
+      const nodeId = "math.im2.example.13." + id;
+      for (const catalog of [inventory, draft, graph, standards]) {
+        const node = catalog.nodes.find((item) => item.id === nodeId);
+        expect(node).toMatchObject({ kind: "worked_example", reviewStatus: "draft" });
+        expect(node?.exceptions ?? []).toEqual(
+          id === "5.028"
+            ? [{ type: "alignment", reason: expect.stringContaining("trigonometric inequality") }]
+            : [],
+        );
+        expect(node).not.toHaveProperty("independentPracticeReady", true);
+      }
+      expect(teacher.skills.some((row) => row.nodeId === nodeId)).toBe(false);
+      expect(srs.skills.some((row) => row.nodeId === nodeId)).toBe(false);
+    }
+  });
+
   it.each([
     ...skills.map(([id, code]) => ({ nodeId: "math.im2.skill.13." + id, codes: [code] })),
     ...examples.map(([id, ...codes]) => ({ nodeId: "math.im2.example.13." + id, codes })),
@@ -136,6 +155,10 @@ describe("IM2 Unit 13 standard support", () => {
   it("reconciles the graph and review counts", () => {
     const stats = standards.metadata.alignmentStats;
     const alignments = standards.edges.filter((edge) => edge.type === "aligned_to_standard");
+    const documented = standards.nodes.filter(
+      (row) => "exceptions" in row && row.exceptions?.some((item) => item.type === "alignment"),
+    );
+    expect(stats.exceptions).toBe(documented.length);
     expect(stats.totalEdges).toBe(alignments.length);
     expect(stats.highConfidence).toBe(alignments.filter((e) => e.confidence === "high").length);
     expect(graph.meta.totalEdges).toBe(graph.edges.length);
