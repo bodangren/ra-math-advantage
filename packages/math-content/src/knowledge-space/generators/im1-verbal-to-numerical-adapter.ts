@@ -133,7 +133,7 @@ export function projectIM1VerbalToNumerical(
  * Compare the response with the generated finite expression forms.
  * @param {GeneratorInput} input - Server-owned generator settings.
  * @param {{ expression: string }} answers - Validated learner response.
- * @param {{ allowImplicitMultiplication?: boolean; allowMultiplicationDots?: boolean }} options - Disable newer notation rules to verify an older grade.
+ * @param {{ allowImplicitMultiplication?: boolean; allowMultiplicationDots?: boolean; allowReordering?: boolean }} options - Disable newer notation rules to verify an older grade.
  * @returns {IM1TranslationGrade} Exact expression-part grade.
  */
 export function gradeIM1VerbalToNumerical(
@@ -142,7 +142,12 @@ export function gradeIM1VerbalToNumerical(
   {
     allowImplicitMultiplication = true,
     allowMultiplicationDots = true,
-  }: { allowImplicitMultiplication?: boolean; allowMultiplicationDots?: boolean } = {},
+    allowReordering = true,
+  }: {
+    allowImplicitMultiplication?: boolean;
+    allowMultiplicationDots?: boolean;
+    allowReordering?: boolean;
+  } = {},
 ): IM1TranslationGrade {
   const output = generateIM1VerbalToNumericalOutput(input);
   const notation = normalizeBlankExpression(
@@ -151,9 +156,13 @@ export function gradeIM1VerbalToNumerical(
   const normalizedAnswer = allowImplicitMultiplication
     ? notation.replace(/^(\d+)(\(\d+-\d+\))$/, "$1*$2")
     : notation;
-  const isCorrect = acceptedExpressions(output).some(
-    (form) => normalizeBlankExpression(form) === normalizedAnswer,
-  );
+  // Earlier grouped sums and products required the order in the prompt.
+  const original = output.data.expression;
+  const forms =
+    !allowReordering && typeof original === "string" && original.includes("(")
+      ? [original]
+      : acceptedExpressions(output);
+  const isCorrect = forms.some((form) => normalizeBlankExpression(form) === normalizedAnswer);
   const score = isCorrect ? 1 : 0;
   return {
     score,

@@ -128,6 +128,35 @@ describe("IM1 verbal-to-numerical runtime adapter", () => {
     ).toBe(0);
   });
 
+  it("accepts either factor order on every independent question without reversing subtraction", () => {
+    let checked = 0;
+    for (let seed = 1103; seed <= 1846; seed++) {
+      const question = { nodeId: NODE_ID, seed, difficulty: 1 };
+      const { expression } = generateIM1VerbalToNumericalOutput(question).data;
+      const match = /^(\d+) \* \((\d+) - (\d+)\)$/.exec(String(expression));
+      if (!match || expression === "3 * (11 - 4)") continue;
+      const [, a, b, c] = match;
+      const grade = (value: string) =>
+        gradeIM1VerbalToNumerical(question, { expression: value }).score;
+      expect(grade(`(${b} − ${c}) × ${a}`)).toBe(1);
+      expect(grade(`(${c} − ${b}) × ${a}`)).toBe(0);
+      expect(grade(`${b} − ${c} × ${a}`)).toBe(0);
+      checked++;
+    }
+    expect(checked).toBe(96);
+  });
+
+  it("accepts either addend order before division in guided practice", () => {
+    const question = input(1110);
+    const { props } = projectIM1VerbalToNumerical(question, "guided_practice", "guided");
+    expect(props.blanks[0].acceptedAnswers).toContain("(11 + 9) ÷ 10");
+    const grade = (expression: string) => gradeIM1VerbalToNumerical(question, { expression }).score;
+    expect(grade("(11 + 9) / 10")).toBe(1);
+    expect(grade("10 / (11 + 9)")).toBe(0);
+    expect(grade("11 + 9 / 10")).toBe(0);
+    expect(grade("2")).toBe(0);
+  });
+
   it.each(["17(25 - 7)", "17 (25 − 7)", String.raw`17\left(25-7\right)`])(
     "accepts implicit multiplication in the grouped product %s",
     (expression) => {

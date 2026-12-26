@@ -519,6 +519,41 @@ describe("IM1 translation pilot durable submission", () => {
     ]);
   });
 
+  it("accepts the sum in either order without changing a saved guided score", async () => {
+    const { ctx, tables } = context();
+    const expression = "(11 + 9) ÷ 10";
+    const miss = await submit(ctx, args("2"));
+    const data = tables.activity_submissions[0].submissionData as Record<string, unknown>;
+    delete data.allowReordering;
+    data.rawResponse = expression;
+    expect(await submit(ctx, args(expression))).toEqual(miss);
+    const fresh = args(expression, { idempotencyKey: "new-order" });
+    const result = await submit(ctx, fresh);
+    expect(result).toMatchObject({ score: 1, masteryBearing: false });
+    expect(await submit(ctx, fresh)).toEqual(result);
+    expect(tables.activity_submissions).toHaveLength(2);
+  });
+
+  it("keeps the original factor order rule on replay and grades new work in either order", async () => {
+    const { ctx, input, tables } = assignedPilot();
+    const attempt = { ...input, rawResponse: "(25 − 7) ⋅ 17" };
+    const result = await submit(ctx, attempt);
+    expect(result).toMatchObject({ score: 1, evidencePersisted: true });
+    expect(await submit(ctx, attempt)).toEqual(result);
+    expect(tables.learning_evidence).toHaveLength(1);
+    const earlier = assignedPilot();
+    const miss = await submit(earlier.ctx, { ...earlier.input, rawResponse: "7" });
+    const data = earlier.tables.activity_submissions[0].submissionData as Record<string, unknown>;
+    delete data.allowReordering;
+    data.rawResponse = attempt.rawResponse;
+    expect(await submit(earlier.ctx, attempt)).toEqual(miss);
+    const correction = { ...attempt, attemptNumber: 2, idempotencyKey: "correction" };
+    expect(await submit(earlier.ctx, correction)).toMatchObject({
+      score: 1,
+      masteryBearing: false,
+    });
+  });
+
   it.each(["·", "⋅"])("accepts %s on fresh work and keeps the earlier miss", async (dot) => {
     const rawResponse = `17 ${dot} (25 − 7)`;
     const { ctx, input, tables, load } = assignedPilot();

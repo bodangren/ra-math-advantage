@@ -137,6 +137,7 @@ const verbalToNumerical: IM1GeneratorEntry = {
           "Which numbers belong in the difference before you multiply?",
         ],
         expression: `${a} * (${b + c} - ${c})`,
+        acceptedExpressions: [`(${b + c} - ${c}) * ${a}`],
         value: a * b,
         steps: [
           {
@@ -160,6 +161,7 @@ const verbalToNumerical: IM1GeneratorEntry = {
           "Which numbers belong in the sum before you divide?",
         ],
         expression: `(${a} + ${b}) / ${c}`,
+        acceptedExpressions: [`(${b} + ${a}) / ${c}`],
         value: Math.round(((a + b) / c) * 100) / 100,
         steps: [
           {
