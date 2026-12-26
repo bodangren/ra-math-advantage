@@ -278,7 +278,7 @@ function database() {
       Object.assign(row, args.at(-1));
     },
     query: (table: string) => ({
-      withIndex: (index: string, configure: (query: any) => void) => {
+      withIndex: (index: string, configure?: (query: any) => void) => {
         if (!rows[table]) throw new Error(`Unexpected table ${table}`);
         const predicates: Array<(row: any) => boolean> = [];
         const q: any = {
@@ -291,7 +291,7 @@ function database() {
             return q;
           },
         };
-        configure(q);
+        configure?.(q);
         let direction = 1;
         const fields: Record<string, string> = {
           by_lesson_and_version: "version",

@@ -2,6 +2,7 @@ import { expect, it } from "vitest";
 import { generateTopic12TableAverageRateChoice } from "@math-platform/math-content/knowledge-space";
 import { seedTransferPractice } from "@/convex/seed";
 import { getDashboardData } from "@/convex/student";
+import { getLesson, getLessons } from "@/convex/course";
 import {
   createTopic12TableAverageRateSubmission,
   createTopic15RealZerosAndMultiplicitiesSubmission,
@@ -64,6 +65,55 @@ async function setup() {
   };
   return { read, rows, activity, submit, ctx };
 }
+
+it("resumes the first active assignment and reports only the latest current reflection", async () => {
+  const { ctx, rows } = await setup();
+  const list = () => Reflect.get(getLessons, "_handler")(ctx, { learnerId: "student" });
+  const assigned = rows.lessons!.find((row) => row.orderIndex === 3)!;
+  rows.class_lessons = [{ _id: "assigned", classId: "class", lessonId: assigned._id }];
+  const current = rows.lesson_versions!.find((v) => v.lessonId === assigned._id)!;
+  const phase = rows.phase_versions!.find(
+    (p) => p.lessonVersionId === current._id && p.phaseNumber === 7,
+  )!;
+  const attempt = { learnerId: "student", phaseId: phase._id, response: "My reflection" };
+  rows.lesson_responses = [
+    { ...attempt, learnerId: "other" },
+    { ...attempt, phaseId: "old" },
+  ];
+  expect((await list())[2]).toMatchObject({
+    topic: "1.3",
+    reflection: "Not started",
+    resume: true,
+  });
+  rows.classes![0]!.archived = true;
+  expect((await list())[0]).toMatchObject({ topic: "1.1", resume: true });
+  rows.classes![0]!.archived = false;
+  rows.lesson_responses.push({ ...attempt, score: 0, maxScore: 2 });
+  expect((await list())[2]).toMatchObject({ reflection: "Reviewed", resume: false });
+  rows.lesson_responses.push(attempt);
+  expect((await list())[2]).toMatchObject({ reflection: "Submitted", resume: false });
+  rows.lesson_responses.push({ ...attempt, score: 4, maxScore: 2 });
+  expect((await list())[2].reflection).toBe("Submitted");
+  rows.lesson_versions!.push({ ...current, _id: "new", version: current.version + 1 });
+  expect((await list())[2]).toMatchObject({ reflection: "Not started", resume: true });
+  expect(rows.learning_evidence).toHaveLength(0);
+});
+
+it("uses published numeric neighbors across units even without an assignment", async () => {
+  const { ctx, rows } = await setup();
+  rows.class_enrollments = [];
+  rows.lessons![0]!.orderIndex = 10;
+  rows.lessons![1]!.unitNumber = 2;
+  const draft = rows.lessons![5]!;
+  for (const version of rows.lesson_versions!)
+    if (version.lessonId === draft._id) version.status = "draft";
+  const open = (unit: number, topic: number) =>
+    Reflect.get(getLesson, "_handler")(ctx, { learnerId: "student", unit, topic });
+  expect(await open(1, 10)).toMatchObject({ previousTopic: "1.5", nextTopic: "2.2" });
+  expect(await open(1, 3)).toMatchObject({ previousTopic: null, nextTopic: "1.4" });
+  expect(await open(2, 2)).toMatchObject({ previousTopic: "1.10", nextTopic: null });
+  expect(await open(1, 6)).toBeNull();
+});
 
 it("uses only an active assignment and a current reflection from the signed-in learner", async () => {
   const { read, rows } = await setup();

@@ -109,29 +109,58 @@ export default async function LessonsPage({
       </main>
     );
   }
-  const lessons: { id: string; topic: string; title: string }[] = await fetchInternalQuery(
+  const lessons: FunctionReturnType<typeof internal.course.getLessons> = await fetchInternalQuery(
     internal.course.getLessons,
     { learnerId: claims.sub },
   );
+  const resume = lessons.find((lesson) => lesson.resume);
   return (
-    <main className="max-w-content mx-auto p-6">
-      <h1>Course lessons</h1>
+    <main className="max-w-content mx-auto px-4 py-6 sm:px-6">
+      <h1 className="mb-2 text-2xl font-semibold">Course lessons</h1>
       <Link className="underline" href={historyPath}>
         My written work
       </Link>
-      <p>Open a lesson. Read each phase. Submit your work for teacher review.</p>
-      {lessons.length === 0 && (
+      {lessons.length === 0 ? (
         <p>No lessons are published. Ask your teacher to publish the course.</p>
+      ) : resume ? (
+        <div className="my-6">
+          <Link className="btn-primary inline-block" href={`/student/lessons/${resume.topic}`}>
+            Continue with Topic {resume.topic}
+          </Link>
+          <p className="mt-2">{resume.title}</p>
+        </div>
+      ) : (
+        <p className="mt-6">You submitted all reflections. Choose a topic to review.</p>
       )}
-      <ul className="grid gap-3 mt-6">
-        {lessons.map((lesson) => (
-          <li key={lesson.id}>
-            <Link className="underline" href={`/student/lessons/${lesson.topic}`}>
-              {lesson.topic} {lesson.title}
-            </Link>
-          </li>
-        ))}
-      </ul>
+      {[1, 2, 3, 4].map((unit) => {
+        const topics = lessons.filter((lesson) => lesson.topic.startsWith(unit + "."));
+        return (
+          topics.length > 0 && (
+            <section key={unit} className="mt-8">
+              <h2 className="mb-3 text-xl font-semibold">Unit {unit}</h2>
+              <ul className="divide-y divide-subtle rounded-panel border border-subtle bg-panel px-4">
+                {topics.map((lesson) => (
+                  <li
+                    key={lesson.id}
+                    className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2"
+                  >
+                    <Link
+                      className="inline-flex min-h-11 items-center underline"
+                      href={`/student/lessons/${lesson.topic}`}
+                      prefetch={false}
+                    >
+                      {lesson.topic} {lesson.title}
+                    </Link>
+                    <span className="text-sm text-text-secondary">
+                      Reflection {lesson.reflection.toLowerCase()}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        );
+      })}
     </main>
   );
 }

@@ -358,50 +358,162 @@ async function currentWrittenWork(
     : null;
 }
 
-export const getLessons = internalQuery({
-  args: { learnerId: v.id("profiles") },
-  returns: v.any(),
-  handler: async (ctx, { learnerId }) => {
-    await requireRole(ctx, learnerId, "student");
-    const lessons = (
-      await Promise.all(
-        [1, 2, 3, 4].map((unit) =>
-          ctx.db
-            .query("lessons")
-            .withIndex("by_unit_and_order", (q) => q.eq("unitNumber", unit))
-            .take(30),
-        ),
+async function publishedTopics(ctx: QueryCtx) {
+  const [lessons, versions] = await Promise.all([
+    ctx.db.query("lessons").withIndex("by_unit_and_order").take(121),
+    ctx.db.query("lesson_versions").withIndex("by_lesson_and_version").order("desc").take(500),
+  ]);
+  const available = [];
+  for (const lesson of lessons.slice(0, 120)) {
+    const topic = `${lesson.unitNumber}.${lesson.orderIndex}`;
+    if (
+      !/^[1-4]\.[1-9]\d?$/.test(topic) ||
+      lessons.some(
+        (other) =>
+          other._id !== lesson._id &&
+          other.unitNumber === lesson.unitNumber &&
+          other.orderIndex === lesson.orderIndex,
       )
-    ).flat();
-    const result = [];
-    for (const lesson of lessons) {
-      const version = await publishedVersion(ctx, lesson._id);
-      if (version)
-        result.push({
-          id: lesson._id,
-          topic: `${lesson.unitNumber}.${lesson.orderIndex}`,
-          title: version.title ?? lesson.title,
+    )
+      continue;
+    const history = versions.filter((v) => v.lessonId === lesson._id);
+    const [current, other] = history.filter((v) => v.status === "published");
+    // Let the lesson reader resolve long or incomplete version histories.
+    const version =
+      versions.length === 500 || history.length >= 20
+        ? await publishedVersion(ctx, lesson._id)
+        : current?.version === other?.version
+          ? null
+          : current;
+    if (!version) continue;
+    available.push({
+      id: lesson._id,
+      topic,
+      title: version.title ?? lesson.title,
+      versionId: version._id,
+    });
+  }
+  return available;
+}
+
+export async function learnerLessons(ctx: QueryCtx, userId: Id<"profiles">) {
+  const [published, enrollments, responses] = await Promise.all([
+    publishedTopics(ctx),
+    ctx.db
+      .query("class_enrollments")
+      .withIndex("by_student", (q) => q.eq("studentId", userId))
+      .take(100),
+    ctx.db
+      .query("lesson_responses")
+      .withIndex("by_learner", (q) => q.eq("learnerId", userId))
+      .order("desc")
+      .take(250),
+  ]);
+  const phases = responses.length
+    ? await ctx.db.query("phase_versions").withIndex("by_lesson_version_and_phase").take(1500)
+    : [];
+  const lessons = [];
+  for (const { versionId, ...lesson } of published) {
+    const [reflection, duplicate] =
+      phases.length === 1500
+        ? await ctx.db
+            .query("phase_versions")
+            .withIndex("by_lesson_version_and_phase", (q) =>
+              q.eq("lessonVersionId", versionId).eq("phaseNumber", 7),
+            )
+            .take(2)
+        : phases.filter((p) => p.lessonVersionId === versionId && p.phaseNumber === 7);
+    let status: "Not started" | "Submitted" | "Reviewed" = "Not started";
+    if (reflection?.phaseType === "reflection" && !duplicate) {
+      // Responses are revisions. A learner with a long history can have an older reflection.
+      const response =
+        responses.find((r) => r.phaseId === reflection._id) ??
+        (responses.length === 250
+          ? await ctx.db
+              .query("lesson_responses")
+              .withIndex("by_learner_and_phase", (q) =>
+                q.eq("learnerId", userId).eq("phaseId", reflection._id),
+              )
+              .order("desc")
+              .first()
+          : null);
+      if (response && validWrittenResponse(response.response)) {
+        const { score, maxScore } = response;
+        status =
+          score !== undefined &&
+          maxScore !== undefined &&
+          Number.isFinite(score) &&
+          Number.isFinite(maxScore) &&
+          maxScore > 0 &&
+          score >= 0 &&
+          score <= maxScore
+            ? "Reviewed"
+            : "Submitted";
+      }
+    }
+    lessons.push({ ...lesson, reflection: status });
+  }
+  const assignments = [];
+  for (const enrollment of enrollments.filter((e) => e.status === "active")) {
+    const classroom = await ctx.db.get(enrollment.classId);
+    if (!classroom || classroom.archived) continue;
+    const rows = await ctx.db
+      .query("class_lessons")
+      .withIndex("by_class_and_lesson", (q) => q.eq("classId", enrollment.classId))
+      .take(100);
+    for (const row of rows) {
+      const lesson = lessons.find((l) => l.id === row.lessonId);
+      if (lesson)
+        assignments.push({
+          id: row._id,
+          className: classroom.name,
+          title: lesson.title,
+          topic: lesson.topic,
+          hasReflection: lesson.reflection !== "Not started",
         });
     }
-    return result;
+  }
+  const next = lessons.find((lesson) => lesson.reflection === "Not started");
+  return { lessons, assignments, next };
+}
+
+export const getLessons = internalQuery({
+  args: { learnerId: v.id("profiles") },
+  returns: v.array(
+    v.object({
+      id: v.id("lessons"),
+      topic: v.string(),
+      title: v.string(),
+      reflection: v.union(v.literal("Reviewed"), v.literal("Submitted"), v.literal("Not started")),
+      resume: v.boolean(),
+    }),
+  ),
+  handler: async (ctx, { learnerId }) => {
+    await requireRole(ctx, learnerId, "student");
+    const { lessons, assignments, next } = await learnerLessons(ctx, learnerId);
+    const resume = assignments.find((item) => !item.hasReflection)?.topic ?? next?.topic;
+    return lessons.map((lesson) => ({ ...lesson, resume: lesson.topic === resume }));
   },
 });
+
 export const getLesson = internalQuery({
   args: { learnerId: v.id("profiles"), unit: v.number(), topic: v.number() },
   returns: v.any(),
   handler: async (ctx, { learnerId, unit, topic }) => {
     await requireRole(ctx, learnerId, "student");
-    const lesson = await ctx.db
+    const [lesson, duplicate] = await ctx.db
       .query("lessons")
       .withIndex("by_unit_and_order", (q) => q.eq("unitNumber", unit).eq("orderIndex", topic))
-      .unique();
-    if (!lesson) return null;
+      .take(2);
+    if (!lesson || duplicate) return null;
     const version = await publishedVersion(ctx, lesson._id);
     if (!version) return null;
     const phases = await ctx.db
       .query("phase_versions")
       .withIndex("by_lesson_version_and_phase", (q) => q.eq("lessonVersionId", version._id))
       .take(20);
+    const topics = await publishedTopics(ctx);
+    const position = topics.findIndex((item) => item.id === lesson._id);
     const reviewPhase = unit === 1 && topic === 8 ? await currentRationalPhase(ctx) : null;
     // Keep the published conversion task and its attempt history in Topic 3.3.
     const coordinates =
@@ -409,6 +521,8 @@ export const getLesson = internalQuery({
     return {
       title: version.title ?? lesson.title,
       topic: `${unit}.${topic}`,
+      previousTopic: topics[position - 1]?.topic ?? null,
+      nextTopic: position < 0 ? null : (topics[position + 1]?.topic ?? null),
       version: version.version,
       transferChecks: coordinates
         ? [

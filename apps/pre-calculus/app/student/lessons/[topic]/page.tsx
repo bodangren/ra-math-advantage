@@ -42,6 +42,35 @@ type Phase = {
   }[];
   responses: ResponseRow[];
 };
+
+// These introductions explain their own examples. Other Explore phases ask for work,
+// including derivations and calculations without a question mark.
+const readingOnlyExplore = new Set([
+  "1.1",
+  "1.3",
+  "1.5",
+  "1.6",
+  "1.11",
+  "1.13",
+  "2.9",
+  "2.10",
+  "2.13",
+  "2.14",
+  "2.15",
+  "4.4",
+  "4.6",
+  "4.8",
+  "4.9",
+  "4.13",
+]);
+
+function asksForWork(topic: string, phase: Phase) {
+  if (phase.phaseType === "explore") return !readingOnlyExplore.has(topic);
+  if (phase.phaseType === "worked_example")
+    return phase.sections.some((section) => section.sectionType === "activity");
+  return phase.phaseType !== "vocabulary" && phase.phaseType !== "learn";
+}
+
 export default async function LessonPage({ params }: { params: Promise<{ topic: string }> }) {
   const { topic } = await params;
   const claims = await requireStudentSessionClaims(`/student/lessons/${topic}`);
@@ -58,6 +87,8 @@ export default async function LessonPage({ params }: { params: Promise<{ topic: 
     }) as Promise<{
       title: string;
       version: number;
+      previousTopic: string | null;
+      nextTopic: string | null;
       phases: Phase[];
       transferChecks?: { row: number; title: string; sourceTopic?: string }[];
     } | null>,
@@ -211,7 +242,8 @@ export default async function LessonPage({ params }: { params: Promise<{ topic: 
                 <LessonResponse phaseId={phase._id} />
               </div>
             ) : (
-              !selectedWorkedOnly && <LessonResponse phaseId={phase._id} />
+              !selectedWorkedOnly &&
+              asksForWork(id, phase) && <LessonResponse phaseId={phase._id} />
             )}
             {phase === examplePhase && <WorkedExampleLinks topic={id} />}
             {phase.responses.length > 0 && (
@@ -272,6 +304,26 @@ export default async function LessonPage({ params }: { params: Promise<{ topic: 
               result={item}
             />
           ))}
+      {(lesson.previousTopic || lesson.nextTopic) && (
+        <nav aria-label="Adjacent topics" className="my-6 flex flex-wrap justify-between gap-3">
+          {lesson.previousTopic && (
+            <Link
+              className="inline-flex min-h-11 items-center underline"
+              href={`/student/lessons/${lesson.previousTopic}`}
+            >
+              Previous topic {lesson.previousTopic}
+            </Link>
+          )}
+          {lesson.nextTopic && (
+            <Link
+              className="ml-auto inline-flex min-h-11 items-center underline"
+              href={`/student/lessons/${lesson.nextTopic}`}
+            >
+              Next topic {lesson.nextTopic}
+            </Link>
+          )}
+        </nav>
+      )}
       <LessonChecks
         checks={current ? [...optional, check] : optional}
         recommendation={recommendation}

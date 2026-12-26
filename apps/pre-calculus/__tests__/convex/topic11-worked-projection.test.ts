@@ -69,7 +69,7 @@ function harness() {
         .flat()
         .find((row) => row._id === args.at(-1)) ?? null,
     query: (table: string) => ({
-      withIndex: (_name: string, configure: (query: any) => unknown) => {
+      withIndex: (_name: string, configure?: (query: any) => unknown) => {
         const filters = new Map<string, unknown>();
         const query = {
           eq(field: string, value: unknown) {
@@ -77,7 +77,7 @@ function harness() {
             return query;
           },
         };
-        configure(query);
+        configure?.(query);
         const matches = () =>
           (rows[table] ?? []).filter((row) =>
             [...filters].every(([key, value]) => row[key] === value),

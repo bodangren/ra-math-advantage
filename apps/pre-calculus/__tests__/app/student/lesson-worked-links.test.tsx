@@ -10,6 +10,7 @@ import projection from "@/curriculum/skill-graph/projection/practice-v1-activity
 import graph from "@/curriculum/skill-graph/nodes.json";
 
 const lesson = vi.hoisted(() => vi.fn());
+vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
 vi.mock("@/lib/auth/server", () => ({
   requireStudentSessionClaims: async () => ({ sub: "student" }),
 }));
@@ -49,6 +50,75 @@ async function open(topic: string, phases = [worked]) {
   lesson.mockReturnValue({ title: "Lesson", version: 1, phases });
   return render(await LessonPage({ params: Promise.resolve({ topic }) }));
 }
+
+it("links adjacent published topics and keeps earlier work visible in reading phases", async () => {
+  const phases = [
+    "explore",
+    "vocabulary",
+    "learn",
+    "worked_example",
+    "guided_practice",
+    "independent_practice",
+    "reflection",
+  ].map((phaseType, i) => ({
+    _id: phaseType,
+    phaseType,
+    phaseNumber: i + 1,
+    title: phaseType,
+    sections: [{ _id: "section" + i, sectionType: "text", content: { markdown: "Text" } }],
+    responses:
+      i === 1
+        ? [
+            {
+              _id: "saved",
+              response: "My earlier work",
+              score: 1,
+              maxScore: 2,
+              feedback: "Feedback",
+            },
+          ]
+        : [],
+  }));
+  lesson.mockReturnValue({
+    title: "Lesson",
+    version: 1,
+    phases,
+    previousTopic: "1.14",
+    nextTopic: "2.3",
+  });
+  const { container, getByRole } = render(
+    await LessonPage({ params: Promise.resolve({ topic: "2.1" }) }),
+  );
+  expect(getByRole("link", { name: /Previous topic/ })).toHaveAttribute(
+    "href",
+    "/student/lessons/1.14",
+  );
+  expect(getByRole("link", { name: /Next topic/ })).toHaveAttribute("href", "/student/lessons/2.3");
+  for (const { phaseType } of phases) {
+    const target = container.querySelector("#phase-" + phaseType)!;
+    expect(Boolean(target.querySelector("textarea"))).toBe(
+      !["vocabulary", "learn", "worked_example"].includes(phaseType),
+    );
+  }
+  expect(container.querySelector("#phase-vocabulary")).toHaveTextContent("My earlier work");
+  expect(container.querySelector("#phase-vocabulary")).toHaveTextContent("Feedback");
+});
+
+it.each([
+  ["1.12", true],
+  ["2.12", true],
+  ["2.14", false],
+  ["4.6", false],
+  ["4.9", false],
+  ["4.13", false],
+  ["4.8", false],
+] as const)("uses the authored Explore task in %s", async (topic, respond) => {
+  const view = await open(topic, [
+    { ...worked, title: "Explore", phaseType: "explore", phaseNumber: 1 },
+  ]);
+  expect(Boolean(view.container.querySelector("textarea"))).toBe(respond);
+  expect(view.queryByRole("link", { name: /Previous topic|Next topic/ })).toBeNull();
+});
 
 it("links each optional example to the matching lesson activity and back to the lesson", async () => {
   const ids = PRECALCULUS_LEARNING_EVIDENCE_PILOT_NODE_IDS.filter(

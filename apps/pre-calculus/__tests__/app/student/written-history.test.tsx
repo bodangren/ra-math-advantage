@@ -14,6 +14,34 @@ beforeEach(() => {
 const page = (params: Record<string, string> = {}) =>
   LessonsPage({ searchParams: Promise.resolve(params) });
 
+it("groups the course by unit and resumes one assigned topic with reflection status", async () => {
+  const list = [
+    { id: "first", topic: "1.1", title: "First", reflection: "Reviewed" },
+    { id: "second", topic: "1.2", title: "Second", reflection: "Submitted" },
+    { id: "last", topic: "2.1", title: "Growth", reflection: "Not started", resume: true },
+  ];
+  mocks.query.mockResolvedValueOnce(list);
+  const { unmount } = render(await page({ learnerId: "other" }));
+  expect(mocks.query).toHaveBeenCalledWith("lessons", { learnerId: "signed-student" });
+  for (const unit of ["Unit 1", "Unit 2"])
+    expect(screen.getByRole("heading", { name: unit })).toBeVisible();
+  for (const name of ["Reflection reviewed", "Reflection submitted", "Reflection not started"])
+    expect(screen.getByText(name)).toBeVisible();
+  expect(screen.getByRole("link", { name: /Continue.*2\.1/ })).toHaveAttribute(
+    "href",
+    "/student/lessons/2.1",
+  );
+  expect(screen.getByRole("link", { name: "1.1 First" })).toHaveAttribute(
+    "href",
+    "/student/lessons/1.1",
+  );
+  unmount();
+  mocks.query.mockResolvedValueOnce(list.slice(0, 2));
+  render(await page());
+  expect(screen.queryByRole("link", { name: /Continue/ })).toBeNull();
+  expect(screen.getByText(/all reflections/i)).toBeVisible();
+});
+
 it("links to history even if no current lesson is available", async () => {
   mocks.query.mockResolvedValueOnce([]);
   render(await page());
