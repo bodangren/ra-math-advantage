@@ -1,6 +1,6 @@
 import React from "react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { act, render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { getGenerator } from "@math-platform/math-content/knowledge-space";
 import { LessonRenderer, type LessonRendererProps } from "@/components/lesson/LessonRenderer";
 import type { PhaseSection } from "@/components/lesson/PhaseRenderer";
@@ -42,11 +42,13 @@ vi.mock("@/components/lesson/PhaseRenderer", async (importOriginal) => ({
   PhaseRenderer: ({
     phaseType,
     sections,
+    onActivityRestore,
     onActivitySubmit,
     onActivityComplete,
   }: {
     phaseType: string;
     sections: Array<{ id: string; content: { activityId?: string } }>;
+    onActivityRestore?: (activityId: string) => void;
     onActivitySubmit?: (activityId: string, payload: unknown) => void | Promise<void>;
     onActivityComplete?: (activityId: string) => void;
   }) => (
@@ -57,6 +59,9 @@ vi.mock("@/components/lesson/PhaseRenderer", async (importOriginal) => ({
       data-has-on-submit={onActivitySubmit ? "true" : "false"}
       data-has-on-complete={onActivityComplete ? "true" : "false"}
     >
+      {onActivityRestore && (
+        <button onClick={() => onActivityRestore("act-1")}>Restore saved graph</button>
+      )}
       {sections.map((s) => (
         <button
           key={s.id}
@@ -1741,6 +1746,45 @@ describe("LessonRenderer - Activity Submission Flow", () => {
         expect(btn).toBeDisabled();
       });
     });
+
+    it.each(["lost", "late"])(
+      "starts a new correction after restoring a graph with a %s save response",
+      async (delivery) => {
+        let finish!: () => void;
+        mockSubmitActivity
+          .mockReturnValueOnce(
+            new Promise((resolve) => {
+              finish = () => resolve({ success: delivery === "late", submissionId: "original" });
+            }),
+          )
+          .mockResolvedValueOnce({ success: false, error: "Network error" });
+
+        render(
+          <LessonRenderer
+            {...defaultProps}
+            phases={[
+              {
+                ...defaultProps.phases[0],
+                phaseType: "guided_practice",
+                sections: [activitySection("graph", "act-1")],
+              },
+            ]}
+          />,
+        );
+        const submit = () => fireEvent.click(screen.getByTestId("activity-submit-act-1"));
+        submit();
+        if (delivery === "lost") await act(async () => finish());
+        fireEvent.click(screen.getByText("Restore saved graph"));
+        expect(screen.getByTestId("phase-complete-btn")).toBeEnabled();
+        submit();
+        if (delivery === "late") await act(async () => finish());
+        submit();
+        const keys = mockSubmitActivity.mock.calls.map(([input]) => input.idempotencyKey);
+        expect(keys).toHaveLength(3);
+        expect(keys[1]).not.toBe(keys[0]);
+        expect(keys[2]).toBe(keys[1]);
+      },
+    );
 
     it("reuses the same create key after a failed storage attempt", async () => {
       const phaseWithActivity: LessonRendererProps = {

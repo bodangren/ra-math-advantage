@@ -410,6 +410,15 @@ export function LessonRenderer({
     );
   }, []);
 
+  const restoreActivity = useCallback(
+    (activityId: string) => {
+      // The saved receipt confirms the previous attempt, even if its response was lost.
+      submissionKeys.current.delete(activityId);
+      markActivityComplete(activityId);
+    },
+    [markActivityComplete],
+  );
+
   const saveQuadraticFormula = useCallback(
     async (attempt: Omit<QuadraticFormulaPendingAttempt, "state">, input: SubmitActivityInput) => {
       const { activityId, mode, pendingSubmissionId } = attempt;
@@ -561,7 +570,10 @@ export function LessonRenderer({
       const result = await submitActivity(input);
       if (!result.success) throw new Error(result.error);
 
-      submissionKeys.current.delete(activityId);
+      // A late response must not clear the key for a correction.
+      if (submissionKeys.current.get(activityId) === idempotencyKey) {
+        submissionKeys.current.delete(activityId);
+      }
       markActivityComplete(activityId);
       return result.receipt;
     },
@@ -784,7 +796,7 @@ export function LessonRenderer({
               quadraticFormulaAttempt={visibleQuadraticFormulaAttempt}
               quizSubmission={quizSubmission}
               onActivityRestore={
-                mode !== "teaching" && !showTeacherPreviewBadge ? markActivityComplete : undefined
+                mode !== "teaching" && !showTeacherPreviewBadge ? restoreActivity : undefined
               }
             />
           )}
