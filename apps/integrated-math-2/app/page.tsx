@@ -193,7 +193,10 @@ export default function HomePage() {
 
         <div className="grid md:grid-cols-2 gap-6">
           {unitGroups.map((group, groupIndex) => (
-            <div key={group.title} className={`space-y-3 animate-fade-up-${groupIndex + 3}`}>
+            <div
+              key={group.title}
+              className={`min-w-0 space-y-3 animate-fade-up-${groupIndex + 3}`}
+            >
               <h3 className="text-sm font-mono-num tracking-widest uppercase text-muted-text mb-3">
                 {group.title}
               </h3>
@@ -206,7 +209,9 @@ export default function HomePage() {
                     {unit.number}
                   </span>
                   <div className="flex-1 min-w-0">
-                    <h4 className="text-primary-text text-sm font-medium truncate">{unit.title}</h4>
+                    <h4 className="text-primary-text text-sm font-medium break-words">
+                      {unit.title}
+                    </h4>
                   </div>
                   <span className="text-muted-text text-xs font-mono-num shrink-0">
                     {unit.lessons} lessons

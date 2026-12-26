@@ -17,3 +17,11 @@ it("shows the course totals and the number of lessons in each module", () => {
     "/curriculum",
   );
 });
+
+it("wraps each module title on a narrow screen", () => {
+  render(HomePage());
+  for (const title of screen.getAllByRole("heading", { level: 4 })) {
+    expect(title).not.toHaveClass("truncate");
+    expect(title.closest(".card-surface")?.parentElement).toHaveClass("min-w-0");
+  }
+});
