@@ -7370,6 +7370,52 @@ test("match abbreviated MAP school years against the test date and retained work
   }
 });
 
+test("match equivalent MAP term labels without changing the testing period", async (t) => {
+  const page = await comparisonPage(t);
+  await page.click("#match");
+  for (const kind of ["area", "range", "overall"]) {
+    await page.selectOption("#score-kind", kind);
+    const area = kind === "overall" ? "Overall" : "Functions";
+    await page.selectOption("#pick", "IM1 · " + area);
+    const start = async () => {
+      await page.click("#clear");
+      await page.fill("#scope", "F-IF.B.6");
+      await page.fill("#work", ["A", "B", "C"].map(key =>
+        [key, "2026-01-01", "F-IF.B.6", key === "B" ? "D" : "M"].join(",")).join("\n"));
+    };
+    const calculate = async (date, terms) => {
+      await page.fill("#scores", terms.map((term, i) =>
+        ["ABC"[i], date, "IM1", "1.1", term, area,
+          kind === "range" ? "200-210" : i === 1 ? 180 : 210].join(",")).join("\n"));
+      await page.click("#calc");
+      return page.innerText("output");
+    };
+    for (const [date, season, year] of [
+      ["2026-10-02", "Fall", "2026-2027"],
+      ["2026-05-02", "Spring", "2025-2026"],
+      ["2026-01-09", "Winter", "2025-2026"],
+      ["2026-12-09", "Winter", "2026-2027"],
+    ]) {
+      await start();
+      const calendar = season + " 2026";
+      const school = season + " " + year;
+      const mixed = await calculate(date, [season, calendar, school]);
+      assert.ok(mixed.includes(calendar + " · v1.1"), mixed);
+      assert.match(mixed, kind === "range" ? /3 ranges/ : /3 pairs · Pearson r = 1\.000/);
+      assert.match(await calculate(date, [school, season, calendar]), /3 (pairs|ranges)/);
+      assert.ok((await calculate(date, [school])).includes(school + " · v1.1"));
+      assert.ok((await calculate(date, [season])).includes(season + " · v1.1"));
+      assert.match(await calculate(date, ["Summer"]), /term or year/i);
+    }
+    await start();
+    const date = "2026-07-02";
+    assert.match(await calculate(date, ["Summer 2025-26", "Summer 2026-27"]), /test row 2/);
+    assert.match(await calculate(date, ["Summer 2025-26", "Summer"]), /test row 2/);
+    assert.match(await calculate(date, ["Summer 2025-26"]), /1 (pair|range)/);
+    assert.match(await calculate(date, ["Summer 2026-27"]), /term or year/i);
+  }
+});
+
 test("check January and December against the stated MAP winter school year", async (t) => {
   const page = await comparisonPage(t);
   await page.click("#match");
