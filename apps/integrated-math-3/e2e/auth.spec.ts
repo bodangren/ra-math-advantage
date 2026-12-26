@@ -40,6 +40,13 @@ test.describe("Phase 2 auth SEL contract", () => {
 });
 
 test.describe("Authentication", () => {
+  for (const path of ["/auth/confirm", "/auth/update-password"]) {
+    test(`rejects the obsolete account page ${path}`, async ({ request }) => {
+      const response = await request.get(path, { maxRedirects: 0 });
+      expect(response.status()).toBe(404);
+    });
+  }
+
   test("login page loads with title", async ({ page }) => {
     await page.goto("/auth/login");
     await expect(page.getByRole("heading", { name: "Sign In" })).toBeVisible();
