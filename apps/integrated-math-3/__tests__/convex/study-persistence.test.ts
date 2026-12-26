@@ -64,8 +64,51 @@ it("schedules each rating once using the stored vocabulary state, without phanto
   expect(tables.term_mastery).toMatchObject([
     { termSlug, seenCount: 2, incorrectCount: 1, correctCount: 1 },
   ]);
+  const saved = structuredClone(tables);
+  await expect(call(processReview, original)).resolves.toEqual({ success: true });
+  expect(tables).toEqual(saved);
+  await call(processReview, { ...original, userId: "other" });
+  await call(processReview, { ...original, termSlug: GLOSSARY[1].slug });
+  expect(tables.term_mastery.map((row) => row.seenCount)).toEqual([2, 1, 1]);
   await expect(call(processReview, { ...original, termSlug: "unknown" })).rejects.toThrow();
 });
+it("keeps the last 20 applied ratings without moving a retry to the end", async () => {
+  const { tables, call } = store();
+  const ids = Array.from({ length: 21 }, () => crypto.randomUUID());
+  const rate = (attemptId: string) =>
+    call(processReview, { termSlug: GLOSSARY[0].slug, attemptId, rating: "good" });
+  for (const id of ids.slice(0, 20)) await rate(id);
+  await rate(ids[0]);
+  expect(tables.due_reviews[0].appliedReviewIds).toEqual(ids.slice(0, 20));
+  await rate(ids[20]);
+  expect(tables.due_reviews[0].appliedReviewIds).toEqual(ids.slice(1));
+  await rate(ids[0]);
+  expect(tables.due_reviews[0].appliedReviewIds).toEqual([...ids.slice(2), ids[0]]);
+  expect(tables.term_mastery[0].seenCount).toBe(22);
+});
+it.each([true, false])(
+  "accepts an older schedule with a last rating ID present: %s",
+  async (hasId) => {
+    const { tables, call } = store();
+    const first = { termSlug: GLOSSARY[0].slug, attemptId: crypto.randomUUID(), rating: "again" };
+    await call(processReview, first);
+    const row = tables.due_reviews[0];
+    delete row.appliedReviewIds;
+    if (hasId) row.lastRatingId = first.attemptId;
+    else delete row.lastRatingId;
+    if (hasId) {
+      const original = structuredClone(tables);
+      await call(processReview, first);
+      expect(tables).toEqual(original);
+    }
+    const next = crypto.randomUUID();
+    await call(processReview, { ...first, attemptId: next, rating: "easy" });
+    expect(row.lastRatingId).toBeUndefined();
+    expect(row.appliedReviewIds).toEqual(hasId ? [first.attemptId, next] : [next]);
+    await call(processReview, first);
+    expect(tables.term_mastery[0].seenCount).toBe(hasId ? 2 : 3);
+  },
+);
 it("stores one session per learner and retry key", async () => {
   const { tables, call } = store();
   const session = {

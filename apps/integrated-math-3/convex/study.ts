@@ -100,7 +100,15 @@ export async function processReviewHandler(
     )
     .first();
 
-  if (input.attemptId && existingReview?.lastRatingId === input.attemptId) return { success: true };
+  // Earlier schedules stored only the most recent rating ID.
+  const appliedReviewIds =
+    existingReview?.appliedReviewIds ??
+    (existingReview?.lastRatingId ? [existingReview.lastRatingId] : []);
+  if (input.attemptId && appliedReviewIds.includes(input.attemptId)) return { success: true };
+  const ratingHistory = input.attemptId
+    ? { appliedReviewIds: [...appliedReviewIds, input.attemptId].slice(-20) }
+    : {};
+
   const args: ProcessReviewArgs =
     "fsrsState" in input ? input : { ...input, ...scheduleReview(existingReview, input.rating) };
 
@@ -141,7 +149,8 @@ export async function processReviewHandler(
 
   if (existingReview) {
     await ctx.db.patch(existingReview._id, {
-      ...(args.attemptId && { lastRatingId: args.attemptId }),
+      ...ratingHistory,
+      ...(input.attemptId && existingReview.lastRatingId && { lastRatingId: undefined }),
       fsrsState: args.fsrsState,
       scheduledFor: args.scheduledFor,
       isDue,
@@ -151,7 +160,7 @@ export async function processReviewHandler(
     await ctx.db.insert("due_reviews", {
       userId: args.userId,
       termSlug: args.termSlug,
-      ...(args.attemptId && { lastRatingId: args.attemptId }),
+      ...ratingHistory,
       fsrsState: args.fsrsState,
       scheduledFor: args.scheduledFor,
       isDue,

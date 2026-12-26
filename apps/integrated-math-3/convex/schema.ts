@@ -1276,6 +1276,7 @@ export default defineSchema({
 
   due_reviews: defineTable({
     lastRatingId: v.optional(v.string()),
+    appliedReviewIds: v.optional(v.array(v.string())),
     userId: v.id("profiles"),
     termSlug: v.string(),
     scheduledFor: v.number(),
