@@ -2,6 +2,9 @@
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
    The high school classroom goal includes all 116 [interface and usability findings](./reports/ui-ux-review-hs-math-2026-12-23.md). All 11 blockers and 104 other findings passed local checks. See [Task 3.6](./tracks/graph-node-practice-program_20260907/plan.md) for the checks and limits. Check live IM3 submission logs when available. One IM3 save error remains unexplained. Local checks passed for IM3 lesson access, public counts and factor order. IM2 keeps scores when sign-in stops. School verification remains open. The Business Math team owns its separate report.
+   The [equivalent answer checks](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#check-equivalent-answers-before-assigning-im2-practice-on-27-december) cover IM3 Lesson 1.5. Inspect earlier scores before assigning practice. A missing root still leads to IM2 Lesson 12.5.
+   On AP 890, check the predicted percentage before interpreting it. The residual uses a different week.
+   AP students and teachers see [advice for the saved question](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#review-the-saved-ap-model-question-on-27-december) on checks 890, 891 and 907.
    In Student progress, select **Include dated parts** to copy IM2 decisions into the IM3 MAP Growth comparison. They can flag a later concern. They give no extra credit.
    Check [AP model inputs](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#check-ap-model-inputs-on-27-december) before reporting a repeated error. At week zero, a wrong slope cannot explain a missed residual.
    The [class selection check](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#check-the-class-before-im3-enrollment-on-27-december) kept the same class for enrollment and assignments. Unavailable links require a new choice.
