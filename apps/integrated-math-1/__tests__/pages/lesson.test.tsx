@@ -253,6 +253,49 @@ it("names the new problem and the incorrect checkpoint answer separately in the 
   }
 });
 
+it.each(["module-1-lesson-6", "module-8-lesson-4"] as const)(
+  "shows only the required decimal format for the %s follow-up",
+  async (slug) => {
+    const { default: items } = await import("../../curriculum/lesson-practice.json");
+    const item = items[slug];
+    mocks.query.mockResolvedValueOnce({
+      title: item.title,
+      version: 1,
+      staff: false,
+      standards: [],
+      phases: [],
+      practice: {
+        stage: "step",
+        prompt: item.review.step.prompt,
+        feedback: "",
+        original: "1",
+        attemptNumber: 1,
+        position: 1,
+      },
+    });
+    render(await Lesson({ params: Promise.resolve({ slug }) }));
+    expect(screen.getByRole("textbox")).toHaveAccessibleDescription(item.review.step.prompt);
+    expect(screen.queryByText("Enter a number or a fraction.")).toBeNull();
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValueOnce(
+          Response.json({ error: "Enter a number or a fraction." }, { status: 400 }),
+        ),
+    );
+    try {
+      const checkpoint = within(document.getElementById("checkpoint")!);
+      fireEvent.change(checkpoint.getByRole("textbox"), { target: { value: "1/0" } });
+      fireEvent.click(checkpoint.getByRole("button", { name: "Check answer" }));
+      expect(await screen.findByText("Enter a decimal.")).toBeVisible();
+      expect(screen.queryByText("Enter a number or a fraction.")).toBeNull();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  },
+);
+
 it.each(["checkpoint", "retry"] as const)(
   "asks for a decimal or whole number on the 11.8 %s",
   async (stage) => {

@@ -214,9 +214,9 @@
       "teacher": "Ask the student to label the part and total. Check that the fraction has the total in the denominator.",
       "source": "This lesson",
       "step": {
-        "prompt": "A bin holds 8 blue beads and 12 white beads. What fraction of the beads are blue? Enter a decimal.",
+        "prompt": "A bin holds 8 blue beads and 12 white beads. What proportion of the beads are blue? Enter a decimal.",
         "answer": 0.4,
-        "hint": "Add both colors to find the total. Divide the blue count by that total.",
+        "hint": "Add both colors to find the total. Divide the blue count by that total. Write the result as a decimal.",
         "explanation": "There are 20 beads. The blue fraction is 8/20 = 0.4."
       },
       "retry": {
@@ -1841,7 +1841,7 @@
       "source": "Integrated Math 1, Lesson 8.3",
       "skillId": "math.us-hs.skill.write-an-exponential-growth-or-decay-model-from-context",
       "step": {
-        "prompt": "What decimal factor represents an increase of 8% in one period?",
+        "prompt": "What growth factor represents an increase of 8% in one period? Enter a decimal.",
         "answer": 1.08,
         "hint": "Add the decimal increase to the full starting amount of 1.",
         "explanation": "The decimal increase is 0.08. The new amount is 1 + 0.08 = 1.08 times the original."

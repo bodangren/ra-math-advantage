@@ -39,8 +39,15 @@ function measuredArea(prompt: string) {
   return prompt === lesson.checkpoint.prompt || prompt === lesson.review.retry.prompt;
 }
 
-// Only the earlier copies of these two questions used a value-only check.
-export function earlierAreaPrompt(saved: unknown, current: string) {
+// Earlier versions of these questions checked the value only.
+export function earlierValuePrompt(saved: unknown, current: string) {
+  if (current === items["module-1-lesson-6"].review.step.prompt)
+    return (
+      saved ===
+      "A bin holds 8 blue beads and 12 white beads. What fraction of the beads are blue? Enter a decimal."
+    );
+  if (current === items["module-8-lesson-4"].review.step.prompt)
+    return saved === "What decimal factor represents an increase of 8% in one period?";
   return (
     measuredArea(current) &&
     typeof saved === "string" &&
@@ -54,6 +61,8 @@ export function practiceAnswerCorrect(
   value: number,
   originalFormat = false,
 ) {
+  if (!originalFormat && task.prompt.endsWith(" Enter a decimal."))
+    return value === task.answer && !answer.includes("/");
   if (!originalFormat && measuredArea(task.prompt)) {
     // Both products require two significant digits. Leading zeros do not count.
     const digits = answer.replace(/\D/g, "").replace(/^0+/, "");

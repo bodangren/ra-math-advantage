@@ -44,7 +44,9 @@ export function LessonPractice({
 }) {
   const [saved, setSaved] = useState(initial);
   const [question, setQuestion] = useState<FollowUp | undefined>(() => followUp(initial));
-  const hasFormat = slug === "module-11-lesson-8" && question?.stage !== "step";
+  const format = (question?.prompt ?? prompt).match(
+    /Enter a (?:whole number or a )?decimal\.$/,
+  )?.[0];
   const questionId = question ? "review-question" : "checkpoint-question";
   const [original, setOriginal] = useState(initial?.original ?? "");
   const [answer, setAnswer] = useState(initial?.stage === "return" ? initial.original : "");
@@ -95,7 +97,9 @@ export function LessonPractice({
           message:
             response.status === 409
               ? "Your work changed. Reload the lesson before you continue."
-              : (result.error ?? "Could not check your answer. Try again."),
+              : response.status === 400 && format
+                ? format
+                : (result.error ?? "Could not check your answer. Try again."),
         });
         return;
       }
@@ -193,7 +197,7 @@ export function LessonPractice({
                 ? "Answer for this problem"
                 : "Your answer"}
           </label>
-          {!hasFormat && (
+          {!format && (
             <p id="answer-format" className="text-sm">
               Enter a number or a fraction.
             </p>
@@ -205,7 +209,7 @@ export function LessonPractice({
             maxLength={128}
             autoComplete="off"
             readOnly={pending}
-            aria-describedby={hasFormat ? questionId : questionId + " answer-format"}
+            aria-describedby={format ? questionId : questionId + " answer-format"}
             className="w-full max-w-sm rounded-md border border-foreground/50 bg-background px-3 py-2 text-base"
             value={answer}
             onChange={(event) => setAnswer(event.target.value)}

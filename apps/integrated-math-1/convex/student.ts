@@ -2,7 +2,7 @@ import type { Doc, Id } from "./_generated/dataModel";
 import { numericAnswer, practiceSubmissionEnvelopeSchema } from "@math-platform/practice-core";
 import {
   checkpointReview,
-  earlierAreaPrompt,
+  earlierValuePrompt,
   lessonPractice,
   practiceAnswerCorrect,
   practiceQuestion,
@@ -426,10 +426,14 @@ export function verifiedAttempt(item: Item, row: Doc<"activity_submissions">) {
   const parts: Part[] = [];
   let lastTime = row.submittedAt;
   // Keep the general question if the student already answered it before the new checks.
-  const originalStep = data.parts.length > 1 && data.artifact?.step1 === item.review.step.prompt;
+  const savedStep = data.artifact?.step1;
+  const originalStep =
+    data.parts.length > 1 &&
+    (savedStep === item.review.step.prompt ||
+      earlierValuePrompt(savedStep, item.review.step.prompt));
   for (const part of data.parts) {
     const prompt = data.artifact?.[part.partId];
-    const originalFormat = earlierAreaPrompt(prompt, state.prompt);
+    const originalFormat = earlierValuePrompt(prompt, state.prompt);
     if (
       typeof part.rawAnswer !== "string" ||
       part.partId !== state.stage + state.position ||

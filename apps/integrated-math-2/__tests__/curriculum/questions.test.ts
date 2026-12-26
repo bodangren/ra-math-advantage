@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { checkpointAnswer } from "../helpers/checkpoint-answer";
 import { it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -19,7 +20,7 @@ it("provides a valid scored checkpoint for every source lesson", () => {
     expect(result.success, slug).toBe(true);
     if (!result.success) continue;
     expect(
-      gradeQuestion(result.data, String(result.data.answer)).score,
+      gradeQuestion(result.data, result.data.kind === "numeric" ? checkpointAnswer(result.data) : result.data.answer).score,
       slug,
     ).toBe(1);
     expect(gradeQuestion(result.data, "invalid").score, slug).toBe(0);

@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { checkpointAnswer } from "../helpers/checkpoint-answer";
 import { it, expect, vi } from "vitest";
 import { database, invoke } from "../helpers/database";
 import { getClass } from "../../convex/classes";
@@ -617,7 +618,7 @@ it("binds a scored error and a new problem to each current checkpoint in both vi
     expect(initial, slug).not.toHaveProperty("review");
     expect(initial, slug).not.toHaveProperty("answer");
     expect(initial, slug).not.toHaveProperty("saved");
-    const miss = await t.submit("99999");
+    const miss = await t.submit("99999/1");
     expect(miss.score).toBe(0);
     const check = reviews[slug];
     expect(miss.review, slug).toMatchObject({ source: expect.any(String) });
@@ -632,8 +633,8 @@ it("binds a scored error and a new problem to each current checkpoint in both vi
     t.tables.activity_submissions[0]._creationTime = 1;
     const missed = (await t.read()).phases[1].sections[0];
     expect(missed.review, slug).toEqual(miss.review);
-    expect(missed.saved, slug).toEqual({ response: "99999", correct: false });
-    expect(await t.submit("99999")).toEqual(miss);
+    expect(missed.saved, slug).toEqual({ response: "99999/1", correct: false });
+    expect(await t.submit("99999/1")).toEqual(miss);
     expect(t.tables.activity_submissions).toHaveLength(1);
     expect((await t.rows())[0], slug).toMatchObject({
       prompt: source.prompt,
@@ -649,13 +650,13 @@ it("binds a scored error and a new problem to each current checkpoint in both vi
         },
       },
     });
-    const correct = await t.submit(String(source.answer), "correct");
+    const correct = await t.submit(checkpointAnswer(source), "correct");
     t.tables.activity_submissions[1]._creationTime = 2;
     expect(correct.score).toBe(1);
     expect(correct.review).toBeUndefined();
     const corrected = (await t.read()).phases[1].sections[0];
     expect(corrected.review).toBeUndefined();
-    expect(corrected.saved, slug).toEqual({ response: String(source.answer), correct: true });
+    expect(corrected.saved, slug).toEqual({ response: checkpointAnswer(source), correct: true });
     const [latest, prior] = await t.rows();
     expect(latest.checkpoint?.retry).toBe(true);
     expect(latest.checkpoint?.guidance).toBeUndefined();
@@ -1365,4 +1366,87 @@ it("keeps server times for individual answers across an exact retry and old reco
   } finally {
     clock.mockRestore();
   }
+});
+
+it("saves exact fractions for 13.1 and distinguishes incorrect fractions from format errors", async () => {
+  const slug = "module-13-lesson-1";
+  const t = await checkpoint(slug);
+  const { specific, retry } = reviews[slug];
+  for (const entry of ["-0.945945946", "-35.0/37", "-35/0", "-3 5/37"])
+    await expect(t.submit(entry)).rejects.toThrow("invalid_answer");
+  expect(t.tables.activity_submissions ?? []).toHaveLength(0);
+  const miss = await t.submit("35/37");
+  expect(miss.review?.prompt).toBe(specific.prompt);
+  const practice = (position: number, prompt: string, answer: string) =>
+    invoke(submitReview, t.ctx, {
+      userId: t.user,
+      phaseId: t.second,
+      submissionId: miss.review!.submissionId,
+      position,
+      prompt,
+      answer,
+    });
+  await expect(practice(0, specific.prompt, "-0.96")).rejects.toThrow("invalid_answer");
+  expect(t.tables.activity_submissions[0]).not.toHaveProperty("checkpointPractice");
+  await expect(practice(0, specific.prompt, "-96000000001/100000000000")).resolves.toMatchObject({
+    position: 1,
+    hint: specific.hint,
+  });
+  await expect(practice(1, specific.prompt, "48/−50")).resolves.toMatchObject({
+    stage: "retry",
+    position: 2,
+  });
+  await expect(practice(2, retry.prompt, "−30 / 34")).resolves.toMatchObject({ stage: "return" });
+  expect((await t.read()).phases[1].sections[0]).toMatchObject({
+    saved: { response: "35/37", correct: false },
+    review: { stage: "return" },
+  });
+  const close = "-945945946/1000000000";
+  await expect(t.submit(close, "near")).resolves.toMatchObject({ score: 0 });
+  expect((await t.read()).phases[1].sections[0]).toMatchObject({
+    saved: { response: close, correct: false },
+  });
+  const finish = () => invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.second });
+  await expect(finish()).rejects.toThrow("complete_practice");
+  await expect(t.submit("−70 / 74", "correct")).resolves.toMatchObject({ score: 1 });
+  expect((await t.read()).phases[1].sections[0]).toMatchObject({
+    saved: { response: "−70 / 74", correct: true },
+  });
+  await finish();
+  expect(t.tables.activity_submissions.map((r) => r.score)).toEqual([0, 0, 1]);
+});
+
+it("replays previously accepted decimal checkpoint and review answers without changing old grades", async () => {
+  const slug = "module-13-lesson-1";
+  const t = await checkpoint(slug);
+  const miss = await t.submit("35/37");
+  const { specific } = reviews[slug];
+  const oldStep = { prompt: specific.prompt, answer: "-0.96", correct: true };
+  t.tables.activity_submissions[0].checkpointPractice = [oldStep];
+  const read = async () => (await t.read()).phases[1].sections[0];
+  expect(await read()).toMatchObject({ review: { stage: "retry", position: 1 } });
+  await expect(
+    invoke(submitReview, t.ctx, {
+      userId: t.user,
+      phaseId: t.second,
+      submissionId: miss.review!.submissionId,
+      position: 0,
+      prompt: specific.prompt,
+      answer: "-0.96",
+    }),
+  ).resolves.toMatchObject({ stage: "retry", position: 1 });
+  expect(t.tables.activity_submissions[0].checkpointPractice).toEqual([oldStep]);
+  const correct = await t.submit("-35/37", "old");
+  const data = t.tables.activity_submissions[1].submissionData as {
+    answers: { response: string };
+    parts: { rawAnswer: string }[];
+  };
+  const oldAnswer = "-0.945945946";
+  data.answers.response = oldAnswer;
+  data.parts[0].rawAnswer = oldAnswer;
+  expect(await read()).toMatchObject({ saved: { response: oldAnswer, correct: true } });
+  expect(await t.submit(oldAnswer, "old")).toEqual(correct);
+  await expect(t.submit(oldAnswer, "new")).rejects.toThrow("invalid_answer");
+  await invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.second });
+  expect(t.tables.activity_submissions.map((r) => r.score)).toEqual([0, 1]);
 });

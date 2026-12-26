@@ -309,6 +309,54 @@ it("restores a miss, two hint paths, a return and a correction in each of the 93
       expect(t.tables[table] ?? []).toHaveLength(0);
   }
 });
+it.each([
+  [
+    "module-1-lesson-6",
+    "8/20",
+    ".40",
+    "A bin holds 8 blue beads and 12 white beads. What fraction of the beads are blue? Enter a decimal.",
+  ],
+  [
+    "module-8-lesson-4",
+    "27/25",
+    "1.080",
+    "What decimal factor represents an increase of 8% in one period?",
+  ],
+] as const)(
+  "requires a decimal on the %s step and preserves earlier fraction results",
+  async (slug, fraction, decimal, oldPrompt) => {
+    const t = await setup(slug);
+    const step = await t.save(t.start, "1");
+    const hint = await t.save(step, fraction);
+    expect(hint).toMatchObject({ stage: "step", correct: false });
+    expect((await t.read())?.practice).toEqual(hint);
+    const retry = await t.save(hint, decimal);
+    expect(retry).toMatchObject({ stage: "retry", correct: true });
+    expect((await t.list())?.submissions[0]).toMatchObject({
+      parts: [
+        { answer: "1" },
+        { answer: fraction, correct: false },
+        { answer: decimal, correct: true, usedHint: true },
+      ],
+    });
+
+    const old = await setup(slug);
+    const first = await old.save(old.start, "1");
+    const saved = await old.save(first, decimal);
+    const row = old.tables.activity_submissions[0];
+    const data = practiceSubmissionEnvelopeSchema.parse(row.submissionData);
+    data.artifact!.step1 = oldPrompt;
+    data.answers.step1 = data.parts[1].rawAnswer = fraction;
+    row.submissionData = data;
+    expect((await old.read())?.practice).toEqual(saved);
+    expect((await old.list())?.submissions[0]).toMatchObject({
+      parts: [{}, { answer: fraction, correct: true }],
+    });
+    data.artifact!.step1 = step.prompt;
+    expect((await old.list())?.submissions).toEqual([]);
+  },
+);
+
 it("keeps extra significant digits in the saved error and checks precision on the retry", async () => {
   const t = await setup("module-11-lesson-8");
   const miss = await t.save(t.start, "8.90");

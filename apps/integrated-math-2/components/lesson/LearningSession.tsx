@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { MarkdownRenderer } from "@math-platform/lesson-renderer";
 import type { FunctionReturnType } from "convex/server";
 import type { internal } from "@/convex/_generated/api";
+import { requiresFraction, readFraction } from "@/lib/practice/question";
 import { numericAnswer } from "@math-platform/practice-core";
 type Lesson = NonNullable<FunctionReturnType<typeof internal.learning.getLesson>>;
 type Section = Lesson["phases"][number]["sections"][number];
@@ -22,6 +23,9 @@ async function save(body: unknown) {
 }
 type Review = NonNullable<Extract<Section, { kind: "question" }>["review"]>;
 const numericFormat = "Enter a number. For example, enter 1.25 or 5/4.";
+const fractionFormat = "Enter a fraction, such as 5/4.";
+const fractionError =
+  "Use integers above and below the fraction bar. The denominator cannot be zero.";
 function PracticeReview({
   review,
   pending,
@@ -38,6 +42,10 @@ function PracticeReview({
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     if (pending) return;
+    if (requiresFraction(review.prompt) && !readFraction(answer)) {
+      setError(fractionError);
+      return;
+    }
     if (numericAnswer(answer) === undefined) {
       setError("Enter a number or a fraction with a nonzero denominator.");
       return;
@@ -75,7 +83,7 @@ function PracticeReview({
           />
         </label>
         <p className="text-sm" id={formatId}>
-          {numericFormat}
+          {requiresFraction(review.prompt) ? fractionFormat : numericFormat}
         </p>
         <button disabled={pending} className="btn-secondary">
           Check practice answer
@@ -121,6 +129,14 @@ function Question({
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     if (pending) return;
+    if (
+      question.answerType === "numeric" &&
+      requiresFraction(question.prompt) &&
+      !readFraction(answer)
+    ) {
+      setMessage({ text: fractionError });
+      return;
+    }
     setPending("checkpoint");
     try {
       const result = await save({
@@ -190,7 +206,7 @@ function Question({
         )}
         {question.answerType === "numeric" && (
           <p id={`${question.id}-format`} className="text-sm">
-            {numericFormat}
+            {requiresFraction(question.prompt) ? fractionFormat : numericFormat}
           </p>
         )}
         {hints.length > 0 && (

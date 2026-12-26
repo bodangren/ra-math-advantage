@@ -61,6 +61,23 @@ it("previews all 93 lessons as staff without returning answer keys, creating sco
     expect(mocks.query).toHaveBeenLastCalledWith("read", { userId: "staff", slug });
   }
 });
+it.each([
+  ["module-1-lesson-6", "2/5", "0.4"],
+  ["module-8-lesson-4", "27/25", "1.08"],
+] as const)(
+  "checks the requested decimal form for the %s step in preview",
+  async (slug, fraction, decimal) => {
+    expect(await (await submit(slug, "step", fraction)).json()).toMatchObject({ correct: false });
+    expect(await (await submit(slug, "step", decimal)).json()).toMatchObject({ correct: true });
+    const { specific } = items[slug].review;
+    expect(
+      await (
+        await submit(slug, "step", specific.answer + "/1", { prompt: specific.prompt })
+      ).json(),
+    ).toMatchObject({ correct: true });
+  },
+);
+
 it("checks the written precision of measured areas in the preview, but keeps equivalent counts", async () => {
   const area = "module-11-lesson-8";
   for (const [stage, answer, correct] of [

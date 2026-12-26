@@ -524,3 +524,32 @@ it("clears the phase alert only after a correct checkpoint response", async () =
   expect(screen.queryByText(review.title)).toBeNull();
   expect(request).toHaveBeenCalledTimes(3);
 });
+
+it("gives fraction entry instructions for 13.1 and keeps a format error out of the checkpoint and practice history", async () => {
+  const selected = "module-13-lesson-1";
+  const states = practiceStates(checks[selected]);
+  const request = vi
+    .fn()
+    .mockResolvedValueOnce(Response.json({ score: 0, maxScore: 1, review: states.step }))
+    .mockResolvedValueOnce(Response.json(states.retry));
+  vi.stubGlobal("fetch", request);
+  showQuestion(undefined, selected);
+  expect(screen.getByLabelText("Your answer")).toHaveAccessibleDescription(/fraction/i);
+  expect(screen.queryByText(/1.25 or 5\/4/)).toBeNull();
+  submit("-0.945945946");
+  expect(screen.getByText(/Use integers/)).toBeVisible();
+  expect(request).not.toHaveBeenCalled();
+  submit("1/3");
+  const field = await screen.findByLabelText("Answer for this step");
+  expect(field).toHaveAccessibleDescription(/fraction/i);
+  fireEvent.change(field, { target: { value: "0.8" } });
+  fireEvent.click(screen.getByRole("button", { name: "Check practice answer" }));
+  expect(request).toHaveBeenCalledTimes(1);
+  expect(screen.getByText(/Use integers/)).toBeVisible();
+  fireEvent.change(field, { target: { value: "144/169" } });
+  fireEvent.click(screen.getByRole("button", { name: "Check practice answer" }));
+  expect(await screen.findByLabelText("Answer for the new problem")).toHaveAccessibleDescription(
+    /fraction/i,
+  );
+  expect(request).toHaveBeenCalledTimes(2);
+});

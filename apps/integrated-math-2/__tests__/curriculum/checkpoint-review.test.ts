@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { checkpointAnswer } from "../helpers/checkpoint-answer";
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import reviews from "../../curriculum/checkpoint-review.json";
@@ -22,7 +23,7 @@ it("uses two different ungraded questions for each checkpoint without reusing it
       expect(t.hint.trim().length,slug).toBeGreaterThan(10);
       expect(t.explanation.trim().length,slug).toBeGreaterThan(10);
       expect(t.hint,slug).not.toBe(t.explanation);
-      expect(gradeQuestion({...t,kind:"numeric"},String(t.answer)).score,slug).toBe(1);
+      expect(gradeQuestion({...t,kind:"numeric"},checkpointAnswer(t)).score,slug).toBe(1);
       expect(gradeQuestion({...t,kind:"numeric"},String(question.answer)).score,slug).toBe(0);
     }
   }
@@ -204,7 +205,7 @@ it("checks all 96 specific wrong answers and their separate question keys", () =
     const check=questionSchema.parse({...specific,kind:"numeric"});
     for (const old of [questions[slug].answer,step.answer,retry.answer,specific.wrong])
       expect(gradeQuestion(check,String(old)).score,slug).toBe(0);
-    expect(gradeQuestion(check,String(answer)).score,slug).toBe(1);
+    expect(gradeQuestion(check,checkpointAnswer(specific)).score,slug).toBe(1);
     for(const field of [specific.title,specific.teacher,specific.hint,specific.explanation,specific.prompt]) expect(field.trim().length,slug).toBeGreaterThan(6);
     expect(specific.hint,slug).not.toBe(specific.explanation);
     expect(prompts.has(specific.prompt),slug).toBe(false);

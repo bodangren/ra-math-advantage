@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { checkpointAnswer } from "../helpers/checkpoint-answer";
 import { expect, it, vi } from "vitest";
 import type { FunctionReturnType } from "convex/server";
 import type { api, internal } from "../../convex/_generated/api";
@@ -213,7 +214,7 @@ it.each([
     await releaseToClass(lessons);
   for (const row of initial) {
     const slug = row.slug as keyof typeof questions;
-    const { prompt, answer } = questions[slug];
+    const { prompt } = questions[slug];
     const review = reviews[slug];
     const student = (await load(slug))!;
     expect(student.standards?.length).toBeGreaterThan(0);
@@ -277,7 +278,7 @@ it.each([
     expect(exercise).not.toHaveProperty("review");
     expect(exercise).not.toHaveProperty("explanation");
     const request = { userId, phaseId, activityId: exercise.id };
-    const miss = { ...request, answer: "99999999", submissionKey: slug + "-miss" };
+    const miss = { ...request, answer: "99999999/1", submissionKey: slug + "-miss" };
     const initialMiss: FunctionReturnType<typeof internal.learning.submitAnswer> = await invoke(
       submitAnswer,
       ctx,
@@ -294,7 +295,7 @@ it.each([
       ...practice,
       position: 0,
       prompt: review.step.prompt,
-      answer: String(review.step.answer),
+      answer: checkpointAnswer(review.step),
     });
     expect(next).toMatchObject({
       stage: "retry",
@@ -306,7 +307,7 @@ it.each([
       ...practice,
       position: 1,
       prompt: review.retry.prompt,
-      answer: String(review.retry.answer),
+      answer: checkpointAnswer(review.retry),
     });
     expect(done).toMatchObject({ stage: "return", feedback: review.retry.explanation });
     expect(await invoke(submitAnswer, ctx, miss)).toMatchObject({ score: 0, review: done });
@@ -317,7 +318,7 @@ it.each([
     expect(specific, slug).toBeDefined();
     const targeted = {
       ...request,
-      answer: String(specific.wrong),
+      answer: slug === "module-13-lesson-1" ? "35/37" : String(specific.wrong),
       submissionKey: slug + "-specific",
     };
     const error: FunctionReturnType<typeof internal.learning.submitAnswer> = await invoke(
@@ -346,7 +347,7 @@ it.each([
       submissionId: error.review.submissionId,
       prompt: specific.prompt,
       position: 0,
-      answer: "99999999",
+      answer: "99999999/1",
     };
     await expect(
       invoke(submitReview, ctx, { ...step, prompt: review.step.prompt }),
@@ -358,7 +359,7 @@ it.each([
     const retry = await invoke(submitReview, ctx, {
       ...step,
       position: 1,
-      answer: String(specific.answer),
+      answer: checkpointAnswer(specific),
     });
     expect(retry).toMatchObject({
       stage: "retry",
@@ -370,14 +371,18 @@ it.each([
       ...step,
       position: 2,
       prompt: review.retry.prompt,
-      answer: String(review.retry.answer),
+      answer: checkpointAnswer(review.retry),
     });
     expect(back).toMatchObject({ stage: "return", feedback: review.retry.explanation });
     expect(await invoke(submitAnswer, ctx, targeted)).toMatchObject({ score: 0, review: back });
     await expect(invoke(completePhase, ctx, { userId, phaseId })).rejects.toThrow(
       "complete_practice",
     );
-    const correct = { ...request, answer: String(answer), submissionKey: slug + "-correct" };
+    const correct = {
+      ...request,
+      answer: checkpointAnswer(questions[slug]),
+      submissionKey: slug + "-correct",
+    };
     const result = await invoke(submitAnswer, ctx, correct);
     expect(result).toMatchObject({
       score: 1,
@@ -413,11 +418,11 @@ it.each([
   expect(attempts).toHaveLength(lessons.length * 3);
   for (const [index, lesson] of lessons.toReversed().entries()) {
     const slug = lesson.slug as keyof typeof questions;
-    const { prompt, answer, explanation } = questions[slug];
+    const { prompt, explanation } = questions[slug];
     const guide = reviews[slug];
     expect(attempts[index * 3]).toMatchObject({
       prompt,
-      answer: String(answer),
+      answer: checkpointAnswer(questions[slug]),
       score: 1,
       feedback: expect.stringContaining(explanation),
       checkpoint: { lessonSlug: slug, attemptNumber: 3, retry: true },
@@ -426,7 +431,7 @@ it.each([
     const missed = attempts[index * 3 + 1];
     expect(missed).toMatchObject({
       prompt,
-      answer: String(specific.wrong),
+      answer: slug === "module-13-lesson-1" ? "35/37" : String(specific.wrong),
       score: 0,
       checkpoint: {
         lessonSlug: slug,
@@ -441,10 +446,14 @@ it.each([
         practice: [
           {
             prompt: specific.prompt,
-            answers: ["99999999", String(specific.answer)],
+            answers: ["99999999/1", checkpointAnswer(specific)],
             outcome: "correct_after_hint",
           },
-          { prompt: guide.retry.prompt, answers: [String(guide.retry.answer)], outcome: "correct" },
+          {
+            prompt: guide.retry.prompt,
+            answers: [checkpointAnswer(guide.retry)],
+            outcome: "correct",
+          },
         ],
       },
     });
@@ -453,7 +462,7 @@ it.each([
     );
     expect(attempts[index * 3 + 2]).toMatchObject({
       prompt,
-      answer: "99999999",
+      answer: "99999999/1",
       score: 0,
       checkpoint: {
         lessonSlug: slug,
@@ -461,8 +470,16 @@ it.each([
         retry: false,
         guidance: guide.teacher,
         practice: [
-          { prompt: guide.step.prompt, answers: [String(guide.step.answer)], outcome: "correct" },
-          { prompt: guide.retry.prompt, answers: [String(guide.retry.answer)], outcome: "correct" },
+          {
+            prompt: guide.step.prompt,
+            answers: [checkpointAnswer(guide.step)],
+            outcome: "correct",
+          },
+          {
+            prompt: guide.retry.prompt,
+            answers: [checkpointAnswer(guide.retry)],
+            outcome: "correct",
+          },
         ],
         check: {
           source: guide.source,

@@ -1,3 +1,5 @@
+import questions from "../../curriculum/questions.json";
+import reviews from "../../curriculum/checkpoint-review.json";
 import { describe, it, expect } from "vitest";
 import { gradeQuestion, questionSchema, type Question } from "../../lib/practice/question";
 const numeric: Question = {
@@ -38,4 +40,58 @@ describe("question validation and scoring", () => {
       }).success,
     ).toBe(false);
   });
+});
+
+it("requires exact signed fractions only when the prompt asks for that format", () => {
+  const task: Question = { ...numeric, prompt: "Find cos θ. Enter a fraction.", answer: -35 / 37 };
+  for (const answer of [
+    "-35/37",
+    "35/-37",
+    " −70 / +74 ",
+    "-35000000000000000000/37000000000000000000",
+  ])
+    expect(gradeQuestion(task, answer).score, answer).toBe(1);
+  for (const answer of [
+    "35/37",
+    "-35/-37",
+    "-35/0",
+    "-0.945945946",
+    "-35.0/37",
+    "-945945946/1000000000",
+    "-35000000000000000001/37000000000000000000",
+    "-3 5/37",
+  ])
+    expect(gradeQuestion(task, answer).score, answer).toBe(0);
+  for (const prompt of [
+    "Enter a fraction or decimal.",
+    "What fraction of the circle does it cover?",
+  ])
+    expect(gradeQuestion({ ...numeric, prompt }, "0.5").score).toBe(1);
+});
+
+it("checks all fourteen current fraction-only tasks against exact lesson values", () => {
+  const cases = [
+    [questions["module-13-lesson-1"], -35, 37],
+    [reviews["module-7-lesson-5"].specific, 6, 11],
+    [reviews["module-10-lesson-3"].specific, 1, 9],
+    [reviews["module-13-lesson-1"].step, 144, 169],
+    [reviews["module-13-lesson-1"].specific, -24, 25],
+    [reviews["module-13-lesson-1"].retry, -15, 17],
+    [reviews["module-13-lesson-2"].step, 7, 4],
+    [reviews["module-13-lesson-2"].specific, 20, 21],
+    [reviews["module-13-lesson-2"].retry, 15, 8],
+    [reviews["module-13-lesson-3"].specific, 24, 25],
+    [reviews["module-13-lesson-3"].retry, 1, 4],
+    [reviews["module-13-lesson-4"].step, 168, 625],
+    [reviews["module-13-lesson-4"].specific, 240, 289],
+    [reviews["module-13-lesson-4"].retry, 120, 169],
+  ] as const;
+  for (const [task, n, d] of cases) {
+    const q = questionSchema.parse({ ...task, kind: "numeric" });
+    expect(q.answer).toBe(n / d);
+    expect(gradeQuestion(q, String(n / d)).score, q.prompt).toBe(0);
+    expect(gradeQuestion(q, `${n * -3} / ${d * -3}`).score, q.prompt).toBe(1);
+    expect(gradeQuestion(q, `${n * 1e10 + 1}/${d * 1e10}`).score, q.prompt).toBe(0);
+    expect(gradeQuestion(q, `${n}/${"0".repeat(128)}${d}`).score, q.prompt).toBe(0);
+  }
 });

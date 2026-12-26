@@ -11,7 +11,14 @@ import inventory from "./seed/standards_inventory.json";
 import { exploreDirections, mixedExercises } from "../lib/student-directions";
 import paper from "../curriculum/independent-paper.json";
 import { independentText, originalSection } from "./seed/lesson_content";
-import { questionSchema, gradeQuestion, type Question } from "../lib/practice/question";
+import {
+  questionSchema,
+  gradeQuestion,
+  matchesSavedGrade,
+  readFraction,
+  requiresFraction,
+  type Question,
+} from "../lib/practice/question";
 
 type Assignment = {
   assignmentId: Id<"class_lessons">;
@@ -228,7 +235,7 @@ export function recordedCheckpoint(
     part.rawAnswer === data.answers?.response &&
     (data.rawResponse === undefined || data.rawResponse === part.rawAnswer) &&
     validAnswer(parsed.data, part.rawAnswer) &&
-    gradeQuestion(parsed.data, part.rawAnswer).score === row.score
+    matchesSavedGrade(parsed.data, part.rawAnswer, row.score)
   );
 }
 const reviewState = v.object({
@@ -292,7 +299,7 @@ export function checkpointPractice(base: Guide, row: Doc<"activity_submissions">
     )
       return;
     const task = guide[review.stage];
-    if ((gradeQuestion({ ...task, kind: "numeric" }, answer).score === 1) !== correct) return;
+    if (!matchesSavedGrade({ ...task, kind: "numeric" }, answer, correct ? 1 : 0)) return;
     review.position++;
     if (!correct && !review.hint) {
       results.push({
@@ -442,6 +449,12 @@ export const submitAnswer = internalMutation({
       };
     }
     if (completed) throw new ConvexError("phase_completed");
+    if (
+      question.kind === "numeric" &&
+      requiresFraction(question.prompt) &&
+      !readFraction(args.answer)
+    )
+      throw new ConvexError("invalid_answer");
     const result = gradeQuestion(question, args.answer);
     const now = Date.now();
     const prior = await ctx.db
@@ -552,6 +565,8 @@ export const submitReview = internalMutation({
     if (saved && saved.prompt === prompt && saved.answer === answer) return current;
     if (position !== current.position || current.stage === "return" || prompt !== current.prompt)
       throw new ConvexError("replay_conflict");
+    if (requiresFraction(current.prompt) && !readFraction(answer))
+      throw new ConvexError("invalid_answer");
     const correct =
       gradeQuestion({ ...replay.guide[current.stage], kind: "numeric" }, answer).score === 1;
     const checkpointPracticeAnswers = [
