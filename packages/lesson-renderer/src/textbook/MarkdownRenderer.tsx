@@ -69,7 +69,7 @@ const mdComponents: Components = {
   ),
   thead: ({ children }) => <thead className="bg-primary/10 text-primary">{children}</thead>,
   th: ({ children }) => (
-    <th className="px-4 py-2.5 text-left font-semibold text-xs uppercase tracking-wider border-b border-border">
+    <th className="px-4 py-2.5 text-left font-semibold text-xs border-b border-border">
       {children}
     </th>
   ),
