@@ -74,7 +74,7 @@ it("reviews signed equations and returns to elimination without saving a grade",
       fireEvent.click(practice.getByRole("radio", { name }));
       click("Check answer");
     };
-    answer("2 and 3. (2, 1)");
+    answer("2 and 3. (1, 2)");
     click("Check an earlier step");
     expect(practice.getByText("Integrated Math 1, Lessons 7.3 and 7.4")).toBeVisible();
     answer("8x = 28");
@@ -90,6 +90,47 @@ it("reviews signed equations and returns to elimination without saving a grade",
     send.mockRestore();
   }
 });
+
+it.each([
+  [
+    "module-9-lesson-5",
+    "Solve a system by elimination",
+    "2 and 3. (2, 1)",
+    "5 and 3",
+    "2 and 3. (−1, 2)",
+  ],
+  [
+    "module-11-lesson-6",
+    "Factor a quadratic trinomial by grouping",
+    "(3x + 1)(2x + 3)",
+    "−28",
+    "(3x − 5)(2x − 1)",
+  ],
+])(
+  "checks the operation behind a wrong choice in %s and returns to the target",
+  async (slug, name, wrong, step, target) => {
+    query.mockResolvedValueOnce({ title: "Lesson", slug, phases: [] });
+    render(await LessonPage({ params: Promise.resolve({ slug }) }));
+    const summary = screen.getByText(name);
+    fireEvent.click(summary);
+    const practice = within(summary.closest("details")!);
+    const click = (label: string) => fireEvent.click(practice.getByRole("button", { name: label }));
+    const answer = (label: string) => {
+      fireEvent.click(practice.getByRole("radio", { name: label }));
+      click("Check answer");
+    };
+    answer(wrong);
+    click("Check an earlier step");
+    answer(step);
+    click("Try a new problem");
+    answer(target);
+    expect(practice.getByText("Correct.")).toBeVisible();
+    expect(practice.getByRole("link", { name: "Return to the lesson" })).toHaveAttribute(
+      "href",
+      "#lesson-work",
+    );
+  },
+);
 
 it("keeps supplementary work behind lesson access", async () => {
   query.mockResolvedValueOnce(null);

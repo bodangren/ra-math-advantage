@@ -423,6 +423,24 @@ it("checks the missed operation without repeating a correct part of the answer",
       "(−3, 5)",
       "(4, −2)",
     ],
+    [
+      "module-9-lesson-5",
+      1,
+      ["2 and 3. (2, 1)"],
+      ["3 and 2. (−1, 2)"],
+      "multipliers",
+      "5 and 3",
+      "7 and 4",
+    ],
+    [
+      "module-11-lesson-6",
+      0,
+      ["(3x + 1)(2x + 3)"],
+      ["(3x − 5)(2x + 1)"],
+      "constant term",
+      String(-7 * 4).replace("-", "−"),
+      String(-3 * -8),
+    ],
     ["module-12-lesson-5", 2, ["−1 and 7"], ["−7 and 3"], "shift", "(x − 6)²", "(y + 5)²"],
     [
       "module-12-lesson-9",
@@ -446,6 +464,14 @@ it("checks the missed operation without repeating a correct part of the answer",
     const practice = check.entry.choicePractice?.[entry[0]];
     if (!practice) throw Error("Missing practice in " + slug);
     expect(practice.earlierLesson).toContain(operation);
+    if (operation === "multipliers") {
+      const [a, b] = practice.step.answer.split(" and ").map(Number);
+      const [c, d] = practice.retry.answer.split(" and ").map(Number);
+      expect(6 * a - 10 * b).toBe(0);
+      expect(8 * c - 14 * d).toBe(0);
+      expect(practice.step.prompt).toContain("addition");
+      expect(practice.retry.prompt).toContain("subtraction");
+    }
     if (operation === "coordinates") {
       const [x, y] = practice.step.answer.slice(1, -1).replace("−", "-").split(", ").map(Number);
       expect([4 * x, x + 2 * y]).toEqual([-12, 7]);
@@ -456,7 +482,10 @@ it("checks the missed operation without repeating a correct part of the answer",
       [check.entry, entry],
       [check.returnTask, returning],
     ] as const) {
-      expect(Object.keys(task.choicePractice ?? {})).toEqual(choices);
+      const expectedChoices = routes
+        .filter(([id, i]) => id === slug && i === index)
+        .flatMap((route) => [...route[task === check.entry ? 2 : 3]]);
+      expect(Object.keys(task.choicePractice ?? {})).toEqual(expectedChoices);
       for (const choice of choices) {
         expect(task.choices).toContain(choice);
         expect(choice).not.toBe(task.answer);

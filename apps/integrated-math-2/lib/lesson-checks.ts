@@ -96,6 +96,43 @@ const testPoint = {
   },
 };
 
+const multipliers = {
+  earlierLesson: "Integrated Math 1, Lesson 7.4, choosing multipliers",
+  step: {
+    prompt:
+      "The first equation has 6y. The second has −10y. Which least positive integer multipliers, in order, cancel y by addition?",
+    choices: ["3 and 5", "10 and 6", "5 and 3"],
+    answer: "5 and 3",
+    explanation:
+      "The least common multiple of 6 and 10 is 30. Multiply the first equation by 5 and the second by 3. Then 30y + (−30y) = 0.",
+  },
+  retry: {
+    prompt:
+      "The first equation has 8x. The second has 14x. Which least positive integer multipliers, in order, cancel x by subtraction?",
+    choices: ["7 and 4", "4 and 7", "14 and 8"],
+    answer: "7 and 4",
+    explanation:
+      "The least common multiple of 8 and 14 is 56. Divide 56 by each coefficient to get 7 and 4. Then 56x − 56x = 0.",
+  },
+};
+
+const constantTerm = {
+  earlierLesson: "Integrated Math 2, Lesson 11.3, finding the constant term",
+  step: {
+    prompt: "What is the constant term of (2x − 7)(3x + 4)?",
+    choices: ["28", "−3", "−28"],
+    answer: "−28",
+    explanation: "Set x equal to zero. The remaining factors are −7 and 4. Their product is −28.",
+  },
+  retry: {
+    prompt: "What is the constant term of (5t − 3)(t − 8)?",
+    choices: ["−11", "24", "−24"],
+    answer: "24",
+    explanation:
+      "Multiply the two constants. The product of −3 and −8 is positive, so the constant term is 24.",
+  },
+};
+
 const coordinates = {
   earlierLesson: "This lesson, finding both coordinates after elimination",
   step: {
@@ -788,7 +825,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Solve 3x + 2y = 8 and 2x − 3y = 1. Eliminate y by addition. Choose the least positive integer multipliers in equation order and the solution (x, y).",
         choices: ["2 and 3. (2, 1)", "3 and 2. (1, 2)", "3 and 2. (2, 1)", "2 and 3. (1, 2)"],
         answer: "3 and 2. (2, 1)",
-        choicePractice: { "3 and 2. (1, 2)": coordinates },
+        choicePractice: { "3 and 2. (1, 2)": coordinates, "2 and 3. (2, 1)": multipliers },
         choiceChecks: {
           "2 and 3. (2, 1)": "Multiply 2y by 2 and −3y by 3. Do their coefficients add to zero?",
           "3 and 2. (1, 2)": "Substitute x = 1 and y = 2 into 3x + 2y. Compare the result with 8.",
@@ -826,7 +863,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Solve 4x + 3y = 2 and 3x + 2y = 1. Eliminate y by subtraction. Choose the least positive integer multipliers in equation order and the solution (x, y).",
         choices: ["2 and 3. (−1, 2)", "3 and 2. (−1, 2)", "3 and 2. (1, −1)", "2 and 3. (1, −1)"],
         answer: "2 and 3. (−1, 2)",
-        choicePractice: { "2 and 3. (1, −1)": coordinates },
+        choicePractice: { "2 and 3. (1, −1)": coordinates, "3 and 2. (−1, 2)": multipliers },
         choiceChecks: {
           "3 and 2. (−1, 2)":
             "Compare 3 times the first y-coefficient with 2 times the second. Would subtraction cancel y?",
@@ -1206,6 +1243,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Split 7x into 9x − 2x. Which factors result when you group the terms of 6x² + 7x − 3?",
         choices: ["(3x + 1)(2x − 3)", "(3x − 1)(2x + 3)", "(3x + 1)(2x + 3)", "(6x − 1)(x + 3)"],
         answer: "(3x − 1)(2x + 3)",
+        choicePractice: { "(3x + 1)(2x + 3)": constantTerm },
         choiceChecks: {
           "(3x + 1)(2x − 3)":
             "Add the two cross products −9x and 2x. Does the sign match the middle term?",
@@ -1241,6 +1279,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Which product gives the factorization of 6x² − 13x + 5 by grouping?",
         choices: ["(3x + 5)(2x + 1)", "(3x − 1)(2x − 5)", "(3x − 5)(2x + 1)", "(3x − 5)(2x − 1)"],
         answer: "(3x − 5)(2x − 1)",
+        choicePractice: { "(3x − 5)(2x + 1)": constantTerm },
         choiceChecks: {
           "(3x + 5)(2x + 1)":
             "What sign do the two cross products have? Compare their sum with −13x.",
