@@ -334,13 +334,36 @@ The command exits with status 0. The first review found 411 missing alignments. 
 
 **IM1 reports.** All 101 standards have definitions. The [saved report](../../../apps/integrated-math-1/curriculum/skill-graph/projection/teacher-evidence-map.json) now lists 1,451 distinct pairs of records and standards. The previous correction removed 25 rejected entries, six withdrawn links and eight repeats. The new review added 580 pairs to the remaining 871. Of the 1,451 pairs, 696 refer to worked examples. The [comparison](../../../apps/integrated-math-1/__tests__/curriculum/scoped-standards.test.ts) removed 202 guided practice counts that the graph could not substantiate. The report counts no guided or independent activities for these standard links. These counts do not measure student mastery.
 
-**IM2.** Six skills and three examples now have 12 draft links. One skill has a direct link. The other 11 links describe components. Keep the 124 alignment exceptions separate. Example 13.5.028 asks students to solve a cosecant inequality. The other 123 records still need content review. The draft links in Lessons 4.7 and 4.8 remain in review.
+**IM2.** The earlier check added 12 draft links for six skills and three examples. One link covers a direct task. Eleven links cover components. The [restored task review](#review-the-restored-im2-tasks-on-26-december) leaves four alignment exceptions. The triangle links in Lessons 4.7 and 4.8 remain in draft.
 
 The [proposal check](../../../scripts/__tests__/align-standards.test.ts) keeps lesson codes off tasks with alignment exceptions in all four courses. The IM1 proposal includes 44 additional explanations from lessons that focus on mathematical practice. These proposals change no course file.
 
 The check found two duplicate links in IM1 Lesson 10.4. Each distance skill now has one link to the lesson. Each link cites the worksheet problems. The check keeps the reviewed IM2 prerequisite, IM3 rendering information and AP practice generators.
 
 After all four graphs pass, use `--review-dir <new-directory>` to write additional draft suggestions for review. The command leaves each course file unchanged. It does not propose prerequisites from lesson order. Never use a suggestion file as a replacement course graph.
+
+### Review the restored IM2 tasks on 26 December
+
+Compare the [lesson sources](../../../apps/integrated-math-2/curriculum/modules/) and the [shared review](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `3295a75`. All 123 records matched by identifier and lesson. Use the local task to decide what the student must show.
+
+| Restored records | Records with links | Direct links | Component links | Exceptions |
+|---|---:|---:|---:|---:|
+| 70 worked examples | 70 | 53 | 50 | 0 |
+| 53 skills | 50 | 29 | 34 | 3 |
+
+The [review queue](../../../apps/integrated-math-2/curriculum/skill-graph/standards-review-queue.json) now covers 612 skills and examples. It has 959 draft links and four exceptions. A component link covers part of a standard. No draft link gives mastery credit. The 53 skills remain outside independent practice and scheduled review.
+
+- In Lesson 7.8, reading a table alone does not show that a student can build the table and use it to test independence.
+- In Lesson 9.7, Objective 2 compares supplied values at vertices. It does not require a student to graph the feasible region.
+- In Lesson 9.9, Objectives 3 and 5 cover absolute value inequalities and solution types. Keep these tasks separate from solving linear equations. Example 13.5.028 retains its earlier exception for a cosecant inequality.
+- In Lesson 10.6, taking out a common factor gives component evidence for `A-SSE.A.2`. Do not infer that the student can use rational exponents.
+- In Lesson 12.9, use separate component links for function arithmetic and composition. Keep the club budget as a sum and difference task.
+
+The [graph tests](../../../apps/integrated-math-2/__tests__/curriculum/restored-standards.test.ts) check three prerequisites. In Lesson 7.7, restrict the sample space before applying conditional probability. In Lesson 9.6, find the feasible region before the vertex task in Lesson 9.7. In Lesson 10.6, rewrite radicals before combining like terms. In the student view, completing a prerequisite makes the target available. The student must still show the target skill. The club budget has optional support only.
+
+The [lesson checks](../../../apps/integrated-math-2/lib/lesson-checks.ts) include a second problem for Lesson 12.9. In the local Chrome test, a teacher assigned the lesson. At 360 pixels, multiplying outputs opened a composition check. At 1,366 pixels, reversing the order opened a check on inputs from IM1 Lesson 3.2. Both paths let the student retry the original problem and solve a new problem. The direct path skipped the review. All three paths returned to the lesson. This optional practice does not save a grade.
+
+The [lesson tests](../../../apps/integrated-math-2/__tests__/curriculum/lesson-conditions.test.ts) check the source and published lesson files. In Lesson 7.8, the count is 40. The joint relative frequency is 40/100. The conditional relative frequency is 40/50. The definition of `S-CP.B.6` requires interpretation in context. Lessons 9.7 to 9.9 cover bounded polygons, coincident planes and nonpositive thresholds. Lesson 11.7 checks both signs of the middle term of a perfect square. The IM1, IM2 and AP course files now preserve exponents in the quadratic and growth examples.
 
 ### Check IM1 practice availability on 26 December
 
