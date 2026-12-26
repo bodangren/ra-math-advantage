@@ -558,6 +558,40 @@ describe("skill reports and individual retrieval", () => {
     tables.class_enrollments[0].enrolledAt = now - 300;
     expect((await read()).question).toBeUndefined();
   });
+  it.each([true, false])("keeps marking notes private when reviews are %s", async (enabled) => {
+    const { ctx, tables } = fixture();
+    const attempt = tables.spreadsheet_submission_attempts[0];
+    attempt.spreadsheetData = [[{ value: "Loan amount", readOnly: true }, { value: 500 }]];
+    attempt.workbook.rubric = [
+      { id: "accounts", points: 3, description: "Credit Loan Payable." },
+      { id: "B1", points: 2, description: "The answer is 500." },
+    ];
+    attempt.workbook.finalCriteria = [
+      { id: "B1", points: 2, missingEvidence: false },
+      { id: "accounts", points: 1, missingEvidence: true },
+    ];
+    tables.activity_submissions[0].score = 3;
+    const view = await get(ctx, { ...request, enabled });
+    expect(JSON.stringify(view)).not.toMatch(/Credit Loan Payable|The answer is 500/);
+    expect(view.skills[0]).toMatchObject({
+      nodeId,
+      status: "revise",
+      criteria: [
+        {
+          description: "Identify the accounts and check each entry against its source.",
+          points: 1,
+          maxPoints: 3,
+          missing: true,
+        },
+        { description: "Loan amount", points: 2, maxPoints: 2, missing: false },
+      ],
+    });
+    const teacher = await get(ctx, { ...request, enabled, teacherId: "teacher" });
+    expect(teacher.skills[0].criteria).toMatchObject([
+      { description: "Credit Loan Payable." },
+      { description: "The answer is 500." },
+    ]);
+  });
   it("opens a single operation after class instruction without sending answers or opening other skills", async () => {
     const { ctx } = fixture();
     const progress = await get(ctx, request);

@@ -3,6 +3,7 @@ import type { Id } from "./_generated/dataModel";
 import { internalMutation, internalQuery, type QueryCtx } from "./_generated/server";
 import { activeProfile, assignedStudent, getAuthorizedTeacher } from "./roster";
 import { workbookEnrollmentStart } from "./workbookReview";
+import { studentGradingGuide } from "../lib/activities/student-grading-guide";
 import { resolveLatestPublishedLessonVersion } from "../lib/progress/published-curriculum";
 import {
   applyPrerequisites,
@@ -175,6 +176,7 @@ async function classwork(
   skill: Skill,
   enrolledAt: number,
   lesson: Lesson,
+  audience: "teacher" | "student",
 ) {
   const { guided, activity, activityId, event, notebook } = lesson;
   const progress = await ctx.db
@@ -227,12 +229,19 @@ async function classwork(
   const workbook = attempt?.workbook;
   if (!workbook || workbook.submissionId !== row._id || attempt.submittedAt !== row.submittedAt)
     return;
+  const rubric =
+    audience === "teacher"
+      ? workbook.rubric
+      : studentGradingGuide(workbook.rubric, attempt.spreadsheetData).map((rule, i) => ({
+          ...rule,
+          id: workbook.rubric[i].id,
+        }));
   return {
     row,
     pendingAttemptId: workbook.decision ? undefined : attempt._id,
     result: assessClasswork(skill, {
       ...grade,
-      rubric: workbook.rubric,
+      rubric,
       finalCriteria: workbook.decision ? workbook.finalCriteria : undefined,
     }),
   };
@@ -250,7 +259,8 @@ export function summarizeClassSkills(
       const lesson = await publishedSkill(ctx, skill);
       const sources = await Promise.all(
         students.map(
-          (student) => lesson && classwork(ctx, student._id, skill, student.enrolledAt, lesson),
+          (student) =>
+            lesson && classwork(ctx, student._id, skill, student.enrolledAt, lesson, "teacher"),
         ),
       );
       const revise: ProfileId[] = [];
@@ -299,10 +309,12 @@ async function loadUnit(
   teacherId?: ProfileId,
 ) {
   const skills = businessSkills.filter((skill) => Number(skill.metadata.module) === unit);
+  const audience = teacherId ? "teacher" : "student";
   const records = await Promise.all(
     skills.map(async (skill) => {
       const lesson = await publishedSkill(ctx, skill);
-      const source = lesson && (await classwork(ctx, studentId, skill, enrolledAt, lesson));
+      const source =
+        lesson && (await classwork(ctx, studentId, skill, enrolledAt, lesson, audience));
       // Co-teachers see the same review schedule for the period they share with the student.
       const taughtAt =
         lesson && (await instructionTime(ctx, studentId, skill.id, lesson, now, enrolledAt));

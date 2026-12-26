@@ -999,6 +999,13 @@ test("student submits a workbook and the assigned teacher sets the final grade",
       expect(waiting.status).toBe("awaiting_instruction");
       expect(waiting.question).toBeUndefined();
       const teacherReport = await loadSkill(true);
+      expect(waiting.criteria[0].description).toBe(
+        "Identify the accounts and check each entry against its source.",
+      );
+      expect(teacherReport.criteria[0].description).toBe(
+        "Select both accounts and place them on the correct sides of the entry.",
+      );
+      expect(JSON.stringify(waiting)).not.toContain(teacherReport.criteria[0].description);
       const confirmation = {
         nodeId: waiting.nodeId,
         version: teacherReport.teachingVersion,
