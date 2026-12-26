@@ -65,6 +65,7 @@ describe("Practice test module page", () => {
     fireEvent.change(screen.getByRole("spinbutton"), { target: { value: "1" } });
     fireEvent.click(screen.getByRole("button", { name: "Start Test" }));
     const option = screen.getAllByRole("button")[0];
+    const submitted = option.textContent;
     request
       .mockResolvedValueOnce(
         Response.json({
@@ -84,7 +85,7 @@ describe("Practice test module page", () => {
     expect(check).toEqual({
       moduleNumber: 4,
       questionId: expect.any(String),
-      answer: option.textContent,
+      answer: submitted,
     });
     expect(request.mock.calls[1][0]).toBe("/api/practice-tests/complete");
     const result = JSON.parse(request.mock.calls[1][1].body);
@@ -94,6 +95,8 @@ describe("Practice test module page", () => {
       durationSeconds: expect.any(Number),
       answers: [{ questionId: check.questionId, answer: check.answer }],
     });
+    fireEvent.click(screen.getByText("Review missed questions"));
+    expect(request).toHaveBeenCalledTimes(2);
     fireEvent.click(await screen.findByRole("button", { name: "Retry save" }));
     await waitFor(() => expect(screen.queryByRole("alert")).toBeNull());
     expect(request.mock.calls[2]).toEqual(request.mock.calls[1]);

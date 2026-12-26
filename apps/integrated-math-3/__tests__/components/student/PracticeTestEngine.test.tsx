@@ -162,6 +162,7 @@ describe("PracticeTestEngine", () => {
     await userEvent.click(screen.getByRole("button", { name: "4" }));
 
     expect(screen.getByText("Correct!")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "4 Your answer Correct answer" })).toBeDisabled();
     expect(screen.getByText("Two plus two equals four.")).toBeInTheDocument();
   });
 
@@ -173,6 +174,8 @@ describe("PracticeTestEngine", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent(/try again/i);
     expect(screen.queryByText("Continue")).toBeNull();
     expect(screen.queryByText("Two plus two equals four.")).toBeNull();
+    expect(screen.queryByText("Your answer")).toBeNull();
+    expect(screen.queryByText("Correct answer")).toBeNull();
     await userEvent.click(screen.getByRole("button", { name: "4" }));
     expect(await screen.findByText("Correct!")).toBeInTheDocument();
     expect(screen.queryByRole("alert")).toBeNull();
@@ -200,6 +203,16 @@ describe("PracticeTestEngine", () => {
     await userEvent.click(screen.getByRole("button", { name: "3" }));
 
     expect(screen.getByText("Incorrect.")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "3 Your answer" })).toHaveClass("border-red-600");
+    expect(screen.getByRole("button", { name: "4 Correct answer" })).toHaveClass(
+      "border-green-600",
+    );
+    for (const button of screen
+      .getAllByRole("button")
+      .filter((button) => button.hasAttribute("disabled"))) {
+      expect(button).toHaveClass("disabled:opacity-100");
+      expect(button).not.toHaveClass("disabled:opacity-50");
+    }
     expect(screen.getByText("Two plus two equals four.")).toBeInTheDocument();
   });
 
@@ -245,6 +258,11 @@ describe("PracticeTestEngine", () => {
 
     expect(screen.getByText("2/2")).toBeInTheDocument();
     expect(screen.getByText("100%")).toBeInTheDocument();
+    expect(screen.queryByText("Review missed questions")).toBeNull();
+    expect(screen.getByRole("link", { name: "Back to Study Hub" })).toHaveAttribute(
+      "href",
+      "/student/study",
+    );
 
     await waitFor(() => {
       expect(onComplete).toHaveBeenCalledTimes(1);
@@ -311,6 +329,18 @@ describe("PracticeTestEngine", () => {
 
     const result = onComplete.mock.calls[0][0];
     expect(result.score).toBe(1);
+    expect(screen.getByRole("link", { name: "Back to Study Hub" })).toHaveAttribute(
+      "href",
+      "/student/study",
+    );
+    await userEvent.click(screen.getByText("Review missed questions"));
+    expect(screen.getByRole("heading", { name: "1. What is 2+2?" })).toBeVisible();
+    expect(screen.getByText("Two plus two equals four.")).toBeVisible();
+    expect(screen.queryByText(/What is 3\+3/)).toBeNull();
+    expect(screen.getByText("Your answer").parentElement).toHaveTextContent("Your answer 3");
+    expect(screen.getByText("Correct answer").parentElement).toHaveTextContent("Correct answer 4");
+    expect(onComplete).toHaveBeenCalledTimes(1);
+    expect(fetch).toHaveBeenCalledTimes(2);
   });
 });
 
@@ -354,8 +384,16 @@ describe("A missed practice question", () => {
       const choice = correct ? "Three" : "Two";
       await click(choice);
       expect(await screen.findByRole("alert")).toHaveTextContent(/try again/i);
+      expect(screen.getByRole("button", { name: choice })).toBeEnabled();
       await click(choice);
       expect(await screen.findByText("Count one, two, three.")).toBeInTheDocument();
+      expect(
+        screen.getByRole("button", {
+          name: correct ? "Three Your answer Correct answer" : "Two Your answer",
+        }),
+      ).toBeDisabled();
+      if (!correct)
+        expect(screen.getByRole("button", { name: "Three Correct answer" })).toBeDisabled();
       expect(
         screen.getByText(correct ? "This step is correct." : "Review this step."),
       ).toBeInTheDocument();
@@ -367,10 +405,21 @@ describe("A missed practice question", () => {
       });
       await click("Try the original question again");
       expect(screen.queryByText("Two pairs give four.")).toBeNull();
+      expect(screen.queryByText("Your answer")).toBeNull();
+      expect(screen.queryByText("Correct answer")).toBeNull();
       expect(screen.getByRole("button", { name: "4" })).toBeEnabled();
-      await click("4");
-      expect(screen.getByText("Correct on retry.")).toBeInTheDocument();
+      await click(correct ? "4" : "5");
+      expect(
+        screen.getByText(correct ? "Correct on retry." : "Check the explanation again."),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("button", {
+          name: correct ? "4 Your answer Correct answer" : "5 Your answer",
+        }),
+      ).toBeDisabled();
       await click("Continue");
+      await userEvent.click(screen.getByText("Review missed questions"));
+      expect(screen.getByText("Your answer").parentElement).toHaveTextContent("Your answer 3");
       expect(onComplete).toHaveBeenCalledTimes(1);
       expect(onComplete.mock.calls[0][0]).toMatchObject({
         answers: [{ questionId: "q1", answer: "3" }],
