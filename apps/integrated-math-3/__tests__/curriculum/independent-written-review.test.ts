@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
+import credit from "@/curriculum/skill-graph/im3-independent-practice-credit.json";
 import written from "@/curriculum/independent-written-review.json";
 
 it("keeps the worked step distinct from the answer to the return problem", () => {
@@ -41,4 +42,15 @@ it("states the assumptions needed for the model and the full boundary", () => {
   expect(written["8.5-1"][2]).toMatch(/independent.*large population/);
   expect(written["8.5-4"][2]).toMatch(/sample proportion.*midpoint/);
   expect(written["9.5-5"][2]).toMatch(/any nonnegative horizontal distance/);
+});
+
+it("limits the two real completing-the-square tasks to their part of A-REI.B.4", () => {
+  const skill = "math.us-hs.skill.solve-quadratic-equations-by-completing-the-square";
+  for (const key of ["1.5-5", "1.5-7"] as const) {
+    expect(credit.assigned[key]).toBe(skill);
+  }
+  expect(credit.standards[skill]).toEqual([
+    { code: "A-REI.B.4b", scope: "component" },
+    { code: "A-REI.B.4a", scope: "component" },
+  ]);
 });

@@ -221,7 +221,7 @@
     "math.us-hs.skill.solve-quadratic-equations-by-factoring": [{"code": "A-REI.B.4b", "scope": "component"}, {"code": "A-SSE.B.3a", "scope": "direct"}],
     "math.us-hs.skill.solve-quadratic-equations-with-nonreal-roots-by-factoring": [{"code": "N-CN.C.7", "scope": "direct"}, {"code": "N-CN.C.8", "scope": "component", "plus": true}],
     "math.us-hs.skill.find-the-value-of-c-that-completes-the-square-for-a-trinomia": [{"code": "A-SSE.A.2", "scope": "direct"}],
-    "math.us-hs.skill.solve-quadratic-equations-by-completing-the-square": [{"code": "A-REI.B.4b", "scope": "direct"}, {"code": "A-REI.B.4a", "scope": "component"}],
+    "math.us-hs.skill.solve-quadratic-equations-by-completing-the-square": [{"code": "A-REI.B.4b", "scope": "component"}, {"code": "A-REI.B.4a", "scope": "component"}],
     "math.us-hs.skill.solve-quadratic-equations-with-nonreal-roots-by-completing-the-square": [{"code": "N-CN.C.7", "scope": "direct"}, {"code": "A-REI.B.4b", "scope": "component"}],
     "math.us-hs.skill.connect-completing-the-square-to-vertex-form": [{"code": "A-SSE.B.3b", "scope": "direct"}, {"code": "F-IF.C.8a", "scope": "component"}],
     "math.us-hs.skill.use-the-quadratic-formula-to-solve-equations": [{"code": "A-REI.B.4b", "scope": "component"}],

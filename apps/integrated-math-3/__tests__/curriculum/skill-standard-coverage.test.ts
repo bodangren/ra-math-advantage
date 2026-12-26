@@ -67,7 +67,7 @@ it("uses the reviewed shared standards for automatically mapped skills and retai
     components += expected.filter((v) => v.scope === "component").length;
   }
   expect(checked.size).toBe(77);
-  expect(components).toBe(70);
+  expect(components).toBe(71);
 });
 it("separates complex arithmetic, polynomial graphing, random variables and expected value", () => {
   const codes = (key: string) =>
