@@ -5416,11 +5416,35 @@ test("separate the cross-course operation from the target and use fresh confirma
     assert.match(negative.prompt, /≤ −0\.2.*> −0\.2/);
     assert.match(negative.key, /no real.*all real/i);
   });
+  await t.test("isolate the absolute value on different radicals before IM3", async () => {
+    const check = await read(783,676);
+    assert.match(check.prompt, /√\(63x²\).*x = −5/);
+    assert.match(check.key, /9 × 7.*3\|x\|√7.*15√7/);
+    const radicands = new Set();
+    const prompts = [check.prompt, ...(await page.evaluate(() => sharedTasks[676].map(([p]) => p)))];
+    for (const mode of ["entry", "return", "confirm"]) prompts.push((await read(783,mode)).prompt);
+    for (const prompt of prompts) {
+      const coefficient = prompt.match(/√\((\d+)[a-z]/)[1];
+      assert.ok(!radicands.has(coefficient),prompt);
+      radicands.add(coefficient);
+    }
+    assert.equal(radicands.size,7);
+  });
+  await t.test("vary the population and the less variable group after help", async () => {
+    const earlier = await read(831,356);
+    assert.match(earlier.prompt,/1, 4, 7 and 8.*mean is 5/);
+    assert.match(earlier.key,/16 \+ 1 \+ 4 \+ 9 = 30.*√\(30\/4\) = √7.5/);
+    const retry = await read(831,"return");
+    assert.match(retry.prompt,/3, 6, 6, 6, 9.*2, 4, 6, 8, 10/);
+    assert.match(retry.key,/18.*40.*√\(18\/5\).*√8.*A varies less.*−3/);
+    assert.match((await read(831,"entry")).key,/B varies less/);
+    assert.match((await read(831,"confirm")).key,/B has less variation/);
+  });
   await t.test("check variable signs, reciprocals, sample wording and a fresh flight and triangle in IM3", async () => {
     const flight = await read(740,"confirm");
     assert.match(flight.prompt, /125 − 5\(t − 4\)²/);
     assert.match(flight.key, /−1 and 9.*\[0, 9\].*125 m at 4 s.*\[0, 125\]/);
-    for (const [mode, value, radical] of [["entry","1/4","6|v|√2"],["return","1/9","4|w|√3"],["confirm","1/27","10|u|√2"]]) {
+    for (const [mode, value, radical] of [["entry","1/4","6|v|√2"],["return","1/9","5|w|√5"],["confirm","1/27","10|u|√2"]]) {
       const roots = await read(783,mode);
       assert.match(roots.prompt, /\^\(−\d\/\d\)/);
       assert.match(roots.prompt, /√\(\d+[uvw]²\)/);
@@ -5940,6 +5964,10 @@ test("check IM3 trigonometry by operation without granting credit for AP or held
   const page = await browser.newPage({viewport:{width:390,height:820}});
   await page.goto(new URL("../../../outputs/hs-curriculum-review.html#prerequisites-1006",import.meta.url).href);
   const data = await page.evaluate(()=>db.skills);
+  for (const field of ["Cross-course credit check","Draft lesson review"]) {
+    assert.match(data[576][field], /IM3 Lesson 9.2.*acute angle in a right triangle/);
+    assert.doesNotMatch(data[576][field], /acute right triangle/);
+  }
   for(const id of [577,578,725,911,913,915,916,917,918,922]){
     const places = data[id-1]["All lessons and evidence status"];
     assert.ok(places.includes(id<900?"IM2.":"APPC."),id);
