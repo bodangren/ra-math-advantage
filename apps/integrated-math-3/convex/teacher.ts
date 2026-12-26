@@ -8,7 +8,7 @@ import {
 import type { LessonPracticeReceipt, ReviewedStep } from "../lib/activities/submission";
 import { LESSON11_COMPONENT } from "../lib/activities/lesson-1-1-practice";
 import { internalQuery, type QueryCtx } from "./_generated/server";
-import type { Id } from "./_generated/dataModel";
+import type { Doc, Id } from "./_generated/dataModel";
 import { v } from "convex/values";
 import { getAuthorizedTeacher, teachesStudent } from "./auth";
 import { buildDeterministicSummary } from "@math-platform/practice-core/error-analysis";
@@ -122,21 +122,6 @@ function sortStudentsByName<
   return [...students].sort((a, b) =>
     (a.displayName ?? a.username).localeCompare(b.displayName ?? b.username),
   );
-}
-
-/**
- * Lists all student profiles in an organization, sorted by display name.
- * @param {QueryCtx} ctx - The query context
- * @param {Id<"organizations">} organizationId - The organization to list students for
- * @returns {Promise<Doc<"profiles">[]>} Sorted array of student profiles
- */
-async function listOrganizationStudents(ctx: QueryCtx, organizationId: Id<"organizations">) {
-  const allProfiles = await ctx.db
-    .query("profiles")
-    .withIndex("by_organization", (q) => q.eq("organizationId", organizationId))
-    .collect();
-
-  return sortStudentsByName(allProfiles.filter((profile) => profile.role === "student"));
 }
 
 /**
@@ -274,32 +259,86 @@ interface ClassWork {
   assignedSince: Map<string, number>;
 }
 
-// A student may have the same lesson in two active classes.
-async function classWorkByStudent(
+const classFields = {
+  userId: v.id("profiles"),
+  classId: v.optional(v.string()),
+  now: v.optional(v.number()),
+};
+const rosterFields = { ...classFields, q: v.optional(v.string()) };
+type ClassScope = { userId: Id<"profiles">; classId?: string; now?: number };
+type RosterScope = ClassScope & { q?: string };
+type ClassChoice = { id: Id<"classes">; name: string };
+
+function activeStudent(
+  profile: Doc<"profiles"> | null,
+  teacher: Doc<"profiles">,
+): profile is Doc<"profiles"> {
+  return (
+    profile?.role === "student" &&
+    profile.organizationId === teacher.organizationId &&
+    !profile.metadata?.isDeactivated
+  );
+}
+
+function activeOwner(
+  profile: Doc<"profiles"> | null,
+  admin: Doc<"profiles">,
+): profile is Doc<"profiles"> {
+  return (
+    profile?.role === "teacher" &&
+    profile.organizationId === admin.organizationId &&
+    !profile.metadata?.isDeactivated
+  );
+}
+
+function normalizeSearch(text: string) {
+  return text.normalize("NFKC").trim().replace(/\s+/g, " ").toLowerCase();
+}
+
+async function reportRoster(
   ctx: QueryCtx,
-  teacherId: Id<"profiles">,
-  phasesByLesson: Map<string, string[]>,
-  now: number,
+  teacher: Doc<"profiles">,
+  args: RosterScope,
+  phasesByLesson?: Map<string, string[]>,
 ) {
+  const now = args.now ?? Date.now();
+  const school =
+    teacher.role === "admin"
+      ? await ctx.db
+          .query("profiles")
+          .withIndex("by_organization", (q) => q.eq("organizationId", teacher.organizationId))
+          .collect()
+      : null;
+  const owners = school ? school.filter((profile) => activeOwner(profile, teacher)) : [teacher];
+  const classes: ClassChoice[] = [];
+  for (const owner of owners) {
+    for await (const classroom of ctx.db
+      .query("classes")
+      .withIndex("by_teacher", (q) => q.eq("teacherId", owner._id))) {
+      if (!classroom.archived) classes.push({ id: classroom._id, name: classroom.name });
+    }
+  }
+  classes.sort((a, b) => a.name.localeCompare(b.name));
   const work = new Map<Id<"profiles">, ClassWork>();
-  for await (const classroom of ctx.db
-    .query("classes")
-    .withIndex("by_teacher", (q) => q.eq("teacherId", teacherId))) {
-    if (classroom.archived) continue;
+  const schoolWide = school && !args.classId;
+  for (const { id: classId } of classes) {
+    if (schoolWide || (args.classId && classId !== args.classId)) continue;
     const lessons = new Map<string, number>();
-    for await (const assignment of ctx.db
-      .query("class_lessons")
-      .withIndex("by_class_and_lesson", (q) => q.eq("classId", classroom._id))) {
-      if (
-        validDate(assignment.assignedAt, now) &&
-        phasesByLesson.get(assignment.lessonId)?.length
-      ) {
-        lessons.set(assignment.lessonId, assignment.assignedAt);
+    if (phasesByLesson) {
+      for await (const assignment of ctx.db
+        .query("class_lessons")
+        .withIndex("by_class_and_lesson", (q) => q.eq("classId", classId))) {
+        if (
+          validDate(assignment.assignedAt, now) &&
+          phasesByLesson.get(assignment.lessonId)?.length
+        )
+          lessons.set(assignment.lessonId, assignment.assignedAt);
       }
     }
+    // A student can receive the same lesson from two classes.
     for await (const enrollment of ctx.db
       .query("class_enrollments")
-      .withIndex("by_class", (q) => q.eq("classId", classroom._id))) {
+      .withIndex("by_class", (q) => q.eq("classId", classId))) {
       const { studentId, enrolledAt } = enrollment;
       if (enrollment.status !== "active" || !validDate(enrolledAt, now)) continue;
       const student = work.get(studentId) ?? {
@@ -314,7 +353,52 @@ async function classWorkByStudent(
       work.set(studentId, student);
     }
   }
-  return work;
+  const search = normalizeSearch(args.q ?? "");
+  const profiles = schoolWide
+    ? school
+    : await Promise.all([...work.keys()].map((id) => ctx.db.get(id)));
+  const students = sortStudentsByName(
+    profiles
+      .filter((profile) => activeStudent(profile, teacher))
+      .filter(
+        (student) =>
+          !search ||
+          normalizeSearch(student.username).includes(search) ||
+          normalizeSearch(student.displayName ?? "").includes(search),
+      ),
+  );
+  return { classes, students, work };
+}
+
+// Direct links require a current enrollment, even if the list was open before a withdrawal.
+async function reportStudent(
+  ctx: QueryCtx,
+  teacher: Doc<"profiles">,
+  args: ClassScope & { studentId: Id<"profiles"> },
+) {
+  const student = await ctx.db.get(args.studentId);
+  if (!activeStudent(student, teacher)) return null;
+  if (teacher.role === "admin" && !args.classId) return student;
+  const now = args.now ?? Date.now();
+  for await (const enrollment of ctx.db
+    .query("class_enrollments")
+    .withIndex("by_student", (q) => q.eq("studentId", student._id))) {
+    if (
+      enrollment.status !== "active" ||
+      !validDate(enrollment.enrolledAt, now) ||
+      (args.classId && args.classId !== enrollment.classId)
+    )
+      continue;
+    const classroom = await ctx.db.get(enrollment.classId);
+    if (!classroom || classroom.archived) continue;
+    if (
+      teacher.role === "teacher"
+        ? classroom.teacherId === teacher._id
+        : activeOwner(await ctx.db.get(classroom.teacherId), teacher)
+    )
+      return student;
+  }
+  return null;
 }
 
 function latestSubmittedAnswer(
@@ -425,29 +509,20 @@ async function lastStudentWork(
 }
 
 export const getTeacherDashboardData = internalQuery({
-  args: { userId: v.id("profiles") },
+  args: rosterFields,
   handler: async (ctx, args) => {
     const teacher = await getAuthorizedTeacher(ctx, args.userId);
     if (!teacher || teacher.metadata?.isDeactivated) return null;
-    const now = Date.now();
+    const now = args.now ?? Date.now();
     const organizationName = await getOrganizationName(ctx, teacher.organizationId);
     const curriculum = await loadProgressPhases(ctx);
     const { phasesByLesson, lessonByPhase, titles } = curriculum;
-    const work =
-      teacher.role === "teacher"
-        ? await classWorkByStudent(ctx, teacher._id, phasesByLesson, now)
-        : null;
-    const students = work
-      ? sortStudentsByName(
-          (await Promise.all([...work.keys()].map((id) => ctx.db.get(id)))).flatMap((student) =>
-            student?.role === "student" &&
-            student.organizationId === teacher.organizationId &&
-            !student.metadata?.isDeactivated
-              ? [student]
-              : [],
-          ),
-        )
-      : await listOrganizationStudents(ctx, teacher.organizationId);
+    const { students, work, classes } = await reportRoster(
+      ctx,
+      teacher,
+      { ...args, now },
+      phasesByLesson,
+    );
     const studentsWithProgress = await Promise.all(
       students.map(async (student) => {
         const progressRows = await ctx.db
@@ -459,18 +534,28 @@ export const getTeacherDashboardData = internalQuery({
           curriculum,
           now,
         );
-        const classes = work?.get(student._id);
-        const assigned = classes ? [...classes.assignedSince.keys()] : [];
+        const enrollment = work.get(student._id);
+        const assigned = enrollment ? [...enrollment.assignedSince.keys()] : [];
         const [activity, reviewLessons] = await Promise.all([
-          classes
+          enrollment
             ? lastStudentWork(ctx, student._id, snapshot.lastActive, now)
             : { lastActive: snapshot.lastActive, invalidDate: false },
-          classes?.assignedSince.size
-            ? answersForReview(ctx, student._id, classes.assignedSince, lessonByPhase, titles, now)
+          enrollment?.assignedSince.size
+            ? answersForReview(
+                ctx,
+                student._id,
+                enrollment.assignedSince,
+                lessonByPhase,
+                titles,
+                now,
+              )
             : [],
         ]);
         const { lastActive } = activity;
-        const since = Math.max(classes?.enrolledAt ?? 0, lastActive ? Date.parse(lastActive) : 0);
+        const since = Math.max(
+          enrollment?.enrolledAt ?? 0,
+          lastActive ? Date.parse(lastActive) : 0,
+        );
         return {
           id: student._id,
           username: student.username,
@@ -478,7 +563,7 @@ export const getTeacherDashboardData = internalQuery({
           ...snapshot,
           lastActive,
           inactive:
-            !!classes && !invalidDate && !activity.invalidDate && now - since >= 7 * 86400000,
+            !!enrollment && !invalidDate && !activity.invalidDate && now - since >= 7 * 86400000,
           assignedLessons: assigned.length,
           completedAssignments: assigned.filter((id) =>
             phasesByLesson.get(id)?.every((phase) => completed.has(phase)),
@@ -494,6 +579,7 @@ export const getTeacherDashboardData = internalQuery({
         organizationName,
         organizationId: teacher.organizationId,
       },
+      classes,
       students: studentsWithProgress,
     };
   },
@@ -507,14 +593,14 @@ export const getTeacherDashboardData = internalQuery({
  */
 export async function getTeacherCourseOverviewDataHandler(
   ctx: QueryCtx,
-  args: { userId: Id<"profiles"> },
+  args: RosterScope,
 ): Promise<{ rows: CourseOverviewRow[]; units: UnitColumn[] } | null> {
   const teacher = await getAuthorizedTeacher(ctx, args.userId);
-  if (!teacher) {
+  if (!teacher || teacher.metadata?.isDeactivated) {
     return null;
   }
 
-  const students = await listOrganizationStudents(ctx, teacher.organizationId);
+  const { students } = await reportRoster(ctx, teacher, args);
   const rawLessons = (await ctx.db.query("lessons").collect())
     .sort((a, b) => a.unitNumber - b.unitNumber || a.orderIndex - b.orderIndex)
     .map((lesson) => ({
@@ -596,7 +682,7 @@ export async function getTeacherCourseOverviewDataHandler(
  * @returns {Promise<{ rows: CourseOverviewRow[]; units: UnitColumn[] } | null>} Course overview rows and unit columns, or null if unauthorized
  */
 export const getTeacherCourseOverviewData = internalQuery({
-  args: { userId: v.id("profiles") },
+  args: rosterFields,
   handler: async (ctx, args) => getTeacherCourseOverviewDataHandler(ctx, args),
 });
 
@@ -608,13 +694,14 @@ export const getTeacherCourseOverviewData = internalQuery({
  */
 export async function getTeacherGradebookDataHandler(
   ctx: QueryCtx,
-  args: { userId: Id<"profiles">; unitNumber: number },
-): Promise<{ rows: GradebookRow[]; lessons: GradebookLesson[] } | null> {
+  args: RosterScope & { unitNumber: number },
+): Promise<{ rows: GradebookRow[]; lessons: GradebookLesson[]; classes: ClassChoice[] } | null> {
   const teacher = await getAuthorizedTeacher(ctx, args.userId);
-  if (!teacher) {
+  if (!teacher || teacher.metadata?.isDeactivated) {
     return null;
   }
 
+  const { students, classes } = await reportRoster(ctx, teacher, args);
   const rawLessons = (await ctx.db.query("lessons").collect())
     .filter((lesson) => lesson.unitNumber === args.unitNumber)
     .sort((a, b) => a.orderIndex - b.orderIndex)
@@ -626,7 +713,7 @@ export async function getTeacherGradebookDataHandler(
     }));
 
   if (rawLessons.length === 0) {
-    return { rows: [], lessons: [] };
+    return { classes, rows: [], lessons: [] };
   }
 
   const rawLessonVersions = (
@@ -642,7 +729,7 @@ export async function getTeacherGradebookDataHandler(
   }));
 
   if (rawLessonVersions.length === 0) {
-    return assembleGradebookRows([], rawLessons, [], [], [], [], []);
+    return { classes, ...assembleGradebookRows([], rawLessons, [], [], [], [], []) };
   }
 
   const lessonVersionIds = new Set(rawLessonVersions.map((version) => version.id));
@@ -655,7 +742,6 @@ export async function getTeacherGradebookDataHandler(
       phaseType: phase.phaseType,
     }));
 
-  const students = await listOrganizationStudents(ctx, teacher.organizationId);
   const rawStudents = students.map((student) => ({
     id: student._id,
     username: student.username,
@@ -688,26 +774,29 @@ export async function getTeacherGradebookDataHandler(
     }));
 
   // One standard can span several lessons. Only phase records establish lesson progress.
-  return assembleGradebookRows(
-    rawStudents,
-    rawLessons,
-    rawLessonVersions,
-    rawPhaseVersions,
-    [],
-    progressRows,
-    [],
-  );
+  return {
+    classes,
+    ...assembleGradebookRows(
+      rawStudents,
+      rawLessons,
+      rawLessonVersions,
+      rawPhaseVersions,
+      [],
+      progressRows,
+      [],
+    ),
+  };
 }
 
 /**
  * Retrieves gradebook data for a teacher's students in a specific unit.
  * @param {QueryCtx} ctx - The query context
  * @param {{ userId: Id<"profiles">; unitNumber: number }} args - The teacher user ID and unit number
- * @returns {Promise<{ rows: GradebookRow[]; lessons: GradebookLesson[] } | null>} Gradebook rows and lesson metadata, or null if unauthorized
+ * @returns {Promise<{ rows: GradebookRow[]; lessons: GradebookLesson[]; classes:ClassChoice[] } | null>} Gradebook rows and lesson metadata, or null if unauthorized
  */
 export const getTeacherGradebookData = internalQuery({
   args: {
-    userId: v.id("profiles"),
+    ...rosterFields,
     unitNumber: v.number(),
   },
   handler: async (ctx, args) => getTeacherGradebookDataHandler(ctx, args),
@@ -721,10 +810,10 @@ export const getTeacherGradebookData = internalQuery({
  */
 export async function getTeacherCompetencyHeatmapDataHandler(
   ctx: QueryCtx,
-  args: { userId: Id<"profiles"> },
-): Promise<CompetencyHeatmapResponse | null> {
+  args: RosterScope,
+): Promise<(CompetencyHeatmapResponse & { classes: ClassChoice[] }) | null> {
   const teacher = await getAuthorizedTeacher(ctx, args.userId);
-  if (!teacher) {
+  if (!teacher || teacher.metadata?.isDeactivated) {
     return null;
   }
 
@@ -737,16 +826,12 @@ export async function getTeacherCompetencyHeatmapDataHandler(
     isActive: standard.isActive,
   }));
 
-  const students = await listOrganizationStudents(ctx, teacher.organizationId);
+  const { students, classes } = await reportRoster(ctx, teacher, args);
   const rawStudents = students.map((student) => ({
     id: student._id,
     username: student.username,
     displayName: student.displayName ?? null,
   }));
-
-  if (students.length === 0) {
-    return assembleCompetencyHeatmapRows([], standards, []);
-  }
 
   const competencyRows = (
     await Promise.all(
@@ -768,7 +853,7 @@ export async function getTeacherCompetencyHeatmapDataHandler(
       updatedBy: row.updatedBy ?? null,
     }));
 
-  return assembleCompetencyHeatmapRows(rawStudents, standards, competencyRows);
+  return { classes, ...assembleCompetencyHeatmapRows(rawStudents, standards, competencyRows) };
 }
 
 /**
@@ -778,7 +863,7 @@ export async function getTeacherCompetencyHeatmapDataHandler(
  * @returns {Promise<CompetencyHeatmapResponse | null>} Competency heatmap response with standards and student data, or null if unauthorized
  */
 export const getTeacherCompetencyHeatmapData = internalQuery({
-  args: { userId: v.id("profiles") },
+  args: rosterFields,
   handler: async (ctx, args) => getTeacherCompetencyHeatmapDataHandler(ctx, args),
 });
 
@@ -790,15 +875,15 @@ export const getTeacherCompetencyHeatmapData = internalQuery({
  */
 export async function getTeacherStudentCompetencyDetailHandler(
   ctx: QueryCtx,
-  args: { userId: Id<"profiles">; studentId: Id<"profiles">; cursor?: string },
+  args: ClassScope & { studentId: Id<"profiles">; cursor?: string },
 ): Promise<(StudentCompetencyDetail & Awaited<ReturnType<typeof independentHistory>>) | null> {
   const teacher = await getAuthorizedTeacher(ctx, args.userId);
-  if (!teacher) {
+  if (!teacher || teacher.metadata?.isDeactivated) {
     return null;
   }
 
-  const student = await ctx.db.get(args.studentId);
-  if (!student || student.role !== "student" || student.organizationId !== teacher.organizationId) {
+  const student = await reportStudent(ctx, teacher, args);
+  if (!student) {
     return null;
   }
 
@@ -892,7 +977,7 @@ export async function getTeacherStudentCompetencyDetailHandler(
  */
 export const getTeacherStudentCompetencyDetail = internalQuery({
   args: {
-    userId: v.id("profiles"),
+    ...classFields,
     studentId: v.id("profiles"),
     cursor: v.optional(v.string()),
   },
@@ -905,21 +990,17 @@ export const getTeacherStudentCompetencyDetail = internalQuery({
  */
 export const getTeacherStudentDetail = internalQuery({
   args: {
-    userId: v.id("profiles"),
+    ...classFields,
     studentId: v.id("profiles"),
   },
   handler: async (ctx, args) => {
     const teacher = await getAuthorizedTeacher(ctx, args.userId);
-    if (!teacher) {
+    if (!teacher || teacher.metadata?.isDeactivated) {
       return { status: "unauthorized" as const };
     }
 
-    const student = await ctx.db.get(args.studentId);
-    if (
-      !student ||
-      student.role !== "student" ||
-      student.organizationId !== teacher.organizationId
-    ) {
+    const student = await reportStudent(ctx, teacher, args);
+    if (!student) {
       return { status: "not_found" as const };
     }
 
@@ -929,7 +1010,11 @@ export const getTeacherStudentDetail = internalQuery({
       .query("student_progress")
       .withIndex("by_user", (q) => q.eq("userId", student._id))
       .collect();
-    const { snapshot } = buildStudentProgressSnapshot(progressRows, curriculum, Date.now());
+    const { snapshot } = buildStudentProgressSnapshot(
+      progressRows,
+      curriculum,
+      args.now ?? Date.now(),
+    );
     const units = await listStudentDetailUnits(ctx, student._id);
 
     return {
@@ -1049,8 +1134,7 @@ export const getTeacherLessonMonitoringData = internalQuery({
  */
 export async function getSubmissionDetailHandler(
   ctx: QueryCtx,
-  args: {
-    userId: Id<"profiles">;
+  args: ClassScope & {
     studentId: Id<"profiles">;
     lessonId: Id<"lessons">;
     studentName: string;
@@ -1070,12 +1154,12 @@ export async function getSubmissionDetailHandler(
   studentErrorSummary: unknown;
 } | null> {
   const teacher = await getAuthorizedTeacher(ctx, args.userId);
-  if (!teacher) {
+  if (!teacher || teacher.metadata?.isDeactivated) {
     return null;
   }
 
-  const student = await ctx.db.get(args.studentId);
-  if (!student || student.role !== "student" || student.organizationId !== teacher.organizationId) {
+  const student = await reportStudent(ctx, teacher, args);
+  if (!student) {
     return null;
   }
 
@@ -1318,7 +1402,7 @@ export async function getSubmissionDetailHandler(
  */
 export const getSubmissionDetail = internalQuery({
   args: {
-    userId: v.id("profiles"),
+    ...classFields,
     studentId: v.id("profiles"),
     lessonId: v.id("lessons"),
     studentName: v.string(),
@@ -1354,57 +1438,36 @@ export const getProfileWithOrg = internalQuery({
  */
 export const getLessonErrorSummary = internalQuery({
   args: {
-    userId: v.id("profiles"),
+    ...rosterFields,
     lessonId: v.id("lessons"),
   },
   handler: async (ctx, args) => {
     const teacher = await getAuthorizedTeacher(ctx, args.userId);
-    if (!teacher) {
+    if (!teacher || teacher.metadata?.isDeactivated) {
       return null;
     }
 
     const lesson = await ctx.db.get(args.lessonId);
     if (!lesson) return null;
 
-    const completions = await ctx.db
-      .query("activity_completions")
-      .withIndex("by_lesson", (q) => q.eq("lessonId", args.lessonId))
-      .collect();
-
-    if (completions.length === 0) return null;
-
-    const studentIds = [...new Set(completions.map((c) => c.studentId))];
-
-    const orgStudentIds = (
+    const { students } = await reportRoster(ctx, teacher, args);
+    const studentSubmissions = (
       await Promise.all(
-        studentIds.map(async (sid) => {
-          const profile = await ctx.db.get(sid as Id<"profiles">);
-          return profile?.organizationId === teacher.organizationId ? sid : null;
+        students.map(async (student) => {
+          const completed = await ctx.db
+            .query("activity_completions")
+            .withIndex("by_student", (q) => q.eq("studentId", student._id))
+            .filter((q) => q.eq(q.field("lessonId"), args.lessonId))
+            .collect();
+          const activityIds = new Set(completed.map((row) => row.activityId));
+          return Promise.all(
+            [...activityIds].map((id) => latestSubmittedAnswer(ctx, student._id, id)),
+          );
         }),
       )
-    ).filter((x): x is Id<"profiles"> => x !== null);
-
-    if (orgStudentIds.length === 0) return null;
-
-    const orgCompletions = completions.filter((c) => orgStudentIds.includes(c.studentId));
-    const activityIds = [...new Set(orgCompletions.map((c) => c.activityId))];
-    if (activityIds.length === 0) return null;
-
-    const allSubmissions = await Promise.all(
-      activityIds.map((activityId) =>
-        ctx.db
-          .query("activity_submissions")
-          .withIndex("by_activity", (q) => q.eq("activityId", activityId))
-          .collect(),
-      ),
-    );
-
-    const flatSubmissions = allSubmissions.flat();
-
-    const studentSubmissions = flatSubmissions.filter(
-      (row) => orgStudentIds.includes(row.userId) && row.submissionData.status !== "draft",
-    );
-
+    )
+      .flat()
+      .filter((row) => row !== null);
     if (studentSubmissions.length === 0) return null;
 
     const latestByStudentAndActivity = new Map<string, (typeof studentSubmissions)[number]>();

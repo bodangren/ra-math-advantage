@@ -17,17 +17,32 @@ import {
   getLessonErrorSummary,
 } from "@/convex/teacher";
 
-const callGetLessonErrorSummary = getLessonErrorSummary as unknown as (
-  ctx: QueryCtx,
-  args: { userId: Id<"profiles">; lessonId: Id<"lessons"> },
-) => Promise<{ averageAccuracy: number; studentCount: number } | null>;
+const callGetLessonErrorSummary = (
+  getLessonErrorSummary as unknown as {
+    _handler(
+      ctx: QueryCtx,
+      args: { userId: Id<"profiles">; lessonId: Id<"lessons">; classId?: string; q?: string },
+    ): Promise<unknown>;
+  }
+)._handler;
 
 // ---------------------------------------------------------------------------
 // Mock DB factory
 // ---------------------------------------------------------------------------
 
 function createMockDb(documents: Record<string, Record<string, unknown>[]>) {
-  const tables: Record<string, Record<string, unknown>[]> = JSON.parse(JSON.stringify(documents));
+  const tables: Record<string, Record<string, unknown>[]> = JSON.parse(
+    JSON.stringify({
+      classes: [{ _id: "period", teacherId: mockTeacherId, name: "Period 1", archived: false }],
+      class_enrollments: [mockStudentId, mockOtherStudentId].map((studentId) => ({
+        classId: "period",
+        studentId,
+        status: "active",
+        enrolledAt: 1,
+      })),
+      ...documents,
+    }),
+  );
 
   function makeQuery(table: string) {
     let data = tables[table] || [];
@@ -446,7 +461,11 @@ describe("getTeacherGradebookDataHandler", () => {
       userId: mockTeacherId,
       unitNumber: 99,
     });
-    expect(result).toEqual({ rows: [], lessons: [] });
+    expect(result).toEqual({
+      rows: [],
+      lessons: [],
+      classes: [{ id: "period", name: "Period 1" }],
+    });
   });
 
   it("keeps the same standard score out of a completed and an untouched lesson", async () => {
@@ -1110,8 +1129,8 @@ describe("getSubmissionDetailHandler", () => {
         profiles: [{ ...teacherProfile, role }, studentProfile],
         classes: [{ _id: "c", teacherId, archived }],
         class_enrollments: [
-          { classId: "c", studentId: mockOtherStudentId, status: "active" },
-          { classId: "c", studentId: mockStudentId, status },
+          { classId: "c", studentId: mockOtherStudentId, status: "active", enrolledAt: 1 },
+          { classId: "c", studentId: mockStudentId, status, enrolledAt: 1 },
         ],
         lessons: [{ _id: mockLessonId, title: "Completing the square" }],
         lesson_versions: [
@@ -1149,6 +1168,10 @@ describe("getSubmissionDetailHandler", () => {
         lessonId: mockLessonId,
         studentName: "Student One",
       });
+      if (role === "teacher" && (status !== "active" || archived || teacherId !== mockTeacherId)) {
+        expect(detail).toBeNull();
+        return;
+      }
       const evidence = detail?.phases[0].evidence[0];
       expect(evidence).toMatchObject({ score: 7, maxScore: 7, attemptNumber: shares.length + 2 });
       expect(evidence?.submissionData).not.toHaveProperty("sharedSteps");
@@ -1497,6 +1520,8 @@ describe("getLessonErrorSummary", () => {
       lessonId: mockLessonId,
     });
     expect(result).toMatchObject({ averageAccuracy: 1, studentCount: 1 });
+    const otherClass = { userId: mockTeacherId, lessonId: mockLessonId, classId: "other" };
+    expect(await callGetLessonErrorSummary(ctx, otherClass)).toBeNull();
     expect(JSON.stringify(result)).not.toContain("PRIVATE_VARIANT");
   });
 });

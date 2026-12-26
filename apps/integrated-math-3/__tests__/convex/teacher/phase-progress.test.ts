@@ -5,6 +5,13 @@ import type { QueryCtx } from "@/convex/_generated/server";
 import { getClassExportHandler, getStudentExportHandler } from "@/convex/exports";
 import {
   getTeacherDashboardData,
+  getLessonErrorSummary,
+  getTeacherCompetencyHeatmapData,
+  getTeacherGradebookData,
+  getTeacherCourseOverviewData,
+  getSubmissionDetail,
+  getTeacherStudentCompetencyDetail,
+  getTeacherCompetencyHeatmapDataHandler,
   getTeacherGradebookDataHandler,
   getTeacherStudentDetail,
   getSubmissionDetailHandler,
@@ -27,7 +34,7 @@ function context(
       { _id: userId, username: "teacher", role: "teacher", organizationId: "org" },
       { _id: studentId, username: "student", role: "student", organizationId: "org" },
     ],
-    classes: [{ _id: classId, teacherId: userId, archived: false }],
+    classes: [{ _id: classId, name: "Period 1", teacherId: userId, archived: false }],
     class_enrollments: [{ classId, studentId, status: "active", enrolledAt: 1 }],
     lessons: [{ _id: lessonId, title: "Lesson", unitNumber: 1, orderIndex: 1, slug: "lesson" }],
     lesson_versions: [
@@ -142,6 +149,7 @@ function context(
           return this;
         },
         first: async () => rows[0] ?? null,
+        paginate: async () => ({ page: rows, isDone: true, continueCursor: "" }),
         async *[Symbol.asyncIterator]() {
           yield* rows;
         },
@@ -220,18 +228,21 @@ it("excludes drafts and mismatched activity IDs from the student's overall score
   expect(result?.[0].averageScore).toBeCloseTo(8 / 12);
 });
 
-function dashboard(ctx: QueryCtx) {
-  return (
-    getTeacherDashboardData as unknown as {
-      _handler(ctx: QueryCtx, args: { userId: string }): Promise<unknown>;
-    }
-  )._handler(ctx, { userId });
+type Filter = { classId?: string; q?: string; now?: number };
+function runQuery(query: unknown, ctx: QueryCtx, input: object) {
+  return (query as { _handler(ctx: QueryCtx, args: object): Promise<unknown> })._handler(
+    ctx,
+    input,
+  );
+}
+function dashboard(ctx: QueryCtx, filter: Filter = {}) {
+  return runQuery(getTeacherDashboardData, ctx, { userId, ...filter });
 }
 
 it("combines current assignments from two active classes and excludes other rosters", async () => {
   const ctx = context("completed", true, (t) => {
     t.classes.push(
-      { _id: "two", teacherId: userId },
+      { _id: "two", name: "Period 2", teacherId: userId },
       { _id: "past", teacherId: userId, archived: true },
       { _id: "other", teacherId: "other-teacher" },
     );
@@ -441,4 +452,257 @@ it("does not invent inactivity or discard completion when work dates are invalid
   expect(await dashboard(ctx)).toMatchObject({
     students: [{ inactive: false, lastActive: null, completedPhases: 2 }],
   });
+});
+
+const choices = [
+  { id: classId, name: "Period 1" },
+  { id: "two", name: "Period 2" },
+  { id: "unused", name: "Period 3" },
+];
+function twoClasses(setup?: (tables: Tables) => void) {
+  return context("completed", false, (t) => {
+    t.profiles[1].displayName = "José  Diaz";
+    t.profiles.push(
+      { _id: "other", role: "teacher", organizationId: "org", username: "other" },
+      { _id: "foreign-owner", role: "teacher", organizationId: "other", username: "foreign-owner" },
+      {
+        _id: "disabled-owner",
+        role: "teacher",
+        organizationId: "org",
+        metadata: { isDeactivated: true },
+        username: "disabled-owner",
+      },
+    );
+    t.classes.push(
+      { _id: "unused", teacherId: userId, name: "Period 3", archived: false },
+      { _id: "two", teacherId: userId, name: "Period 2", archived: false },
+      { _id: "past", teacherId: userId, name: "Closed", archived: true },
+      { _id: "another", teacherId: "other", name: "Period 4", archived: false },
+      { _id: "foreign-class", teacherId: "foreign-owner", name: "Outside", archived: false },
+      { _id: "disabled-class", teacherId: "disabled-owner", name: "Former", archived: false },
+    );
+    for (const id of ["peer", "outsider", "foreign", "withdrawn", "disabled", "future"]) {
+      t.profiles.push({
+        _id: id,
+        role: "student",
+        organizationId: id === "foreign" ? "other" : "org",
+        username: id,
+        metadata: { isDeactivated: id === "disabled" },
+      });
+      t.class_enrollments.push({
+        classId: id === "outsider" ? "another" : id === "peer" ? "two" : classId,
+        studentId: id,
+        status: id === "withdrawn" ? "withdrawn" : "active",
+        enrolledAt: id === "future" ? 1000 : 1,
+      });
+    }
+    t.class_enrollments.push({ classId: "two", studentId, status: "active", enrolledAt: 1 });
+    t.class_lessons = [{ classId, lessonId, assignedAt: 1 }];
+    setup?.(t);
+  });
+}
+
+async function lists(ctx: QueryCtx, filter: Filter = {}) {
+  const input = { userId, now: 100, ...filter };
+  return {
+    dashboard: await dashboard(ctx, { now: 100, ...filter }),
+    gradebook: await runQuery(getTeacherGradebookData, ctx, { ...input, unitNumber: 1 }),
+    heatmap: await runQuery(getTeacherCompetencyHeatmapData, ctx, input),
+  };
+}
+
+it.each([
+  [{}, [studentId, "peer"]],
+  [{ classId }, [studentId]],
+  [{ classId: "two" }, [studentId, "peer"]],
+  [{ classId: "two", q: "  PEe  " }, ["peer"]],
+  [{ classId: "two", q: "JOSE\u0301 dIa" }, [studentId]],
+  [{ classId: "two", q: "  UDEn " }, [studentId]],
+  [{ classId, q: "peer" }, []],
+  [{ classId: "unused" }, []],
+  [{ classId: "another" }, []],
+  [{ classId: "past" }, []],
+  [{ classId: "foreign-class" }, []],
+  [{ classId: "missing" }, []],
+] as const)("scopes all rosters to %j before loading student work", async (filter, expected) => {
+  const ctx = twoClasses();
+  const reads = vi.spyOn(ctx.db, "query");
+  const result = await lists(ctx, filter);
+  const rows = expected.map((studentId) => ({ studentId }));
+  expect(result.dashboard).toMatchObject({
+    classes: choices,
+    students: expected.map((id) => ({ id })),
+  });
+  expect(result.gradebook).toMatchObject({
+    classes: choices,
+    rows,
+    lessons: [{ lessonId, orderIndex: 1 }],
+  });
+  expect(result.heatmap).toMatchObject({ classes: choices, rows });
+  expect(reads.mock.calls.filter(([table]) => table === "student_progress")).toHaveLength(
+    expected.length * 2,
+  );
+  expect(reads.mock.calls.filter(([table]) => table === "student_competency")).toHaveLength(
+    expected.length,
+  );
+});
+
+it("merges assignments only from the selected class and uses the supplied reference date", async () => {
+  const ctx = twoClasses();
+  expect(await dashboard(ctx, { classId, now: 100 })).toMatchObject({
+    students: [{ id: studentId, assignedLessons: 1, inactive: false }],
+  });
+  expect(await dashboard(ctx, { classId: "two", q: "student", now: 100 })).toMatchObject({
+    students: [{ id: studentId, assignedLessons: 0, inactive: false }],
+  });
+});
+
+it("keeps admin school scope and limits admin class choices to active teachers at the school", async () => {
+  const ctx = twoClasses((t) =>
+    t.profiles.push({ _id: "admin", role: "admin", organizationId: "org", username: "admin" }),
+  );
+  const admin = { userId: "admin" as Id<"profiles">, now: 100 };
+  const result = await getTeacherCompetencyHeatmapDataHandler(ctx, admin);
+  expect(result?.rows.map((row) => row.studentId).sort()).toEqual(
+    ["future", studentId, "outsider", "peer", "withdrawn"].sort(),
+  );
+  expect(result).toMatchObject({ classes: [...choices, { id: "another", name: "Period 4" }] });
+  const input = { ...admin, classId: "another" };
+  expect(await getTeacherCompetencyHeatmapDataHandler(ctx, input)).toMatchObject({
+    rows: [{ studentId: "outsider" }],
+  });
+  const foreign = { ...admin, classId: "foreign-class" };
+  expect(await getTeacherCompetencyHeatmapDataHandler(ctx, foreign)).toMatchObject({ rows: [] });
+});
+
+it("filters course overview rows and refuses a deactivated teacher", async () => {
+  const input = { userId, now: 100, classId: "two", q: "peer" };
+  expect(await runQuery(getTeacherCourseOverviewData, twoClasses(), input)).toMatchObject({
+    rows: [{ studentId: "peer" }],
+  });
+  const ctx = twoClasses((t) => {
+    t.profiles[0].metadata = { isDeactivated: true };
+  });
+  expect(await lists(ctx)).toEqual({ dashboard: null, gradebook: null, heatmap: null });
+  expect(await runQuery(getLessonErrorSummary, ctx, { userId, lessonId })).toBeNull();
+});
+
+async function details(ctx: QueryCtx, id: string, selected?: string, viewer: string = userId) {
+  const input = { userId: viewer, studentId: id, classId: selected, now: 100 };
+  return {
+    student: await runQuery(getTeacherStudentDetail, ctx, input),
+    competency: await runQuery(getTeacherStudentCompetencyDetail, ctx, input),
+    responses: await runQuery(getSubmissionDetail, ctx, {
+      ...input,
+      lessonId,
+      studentName: "Student",
+    }),
+  };
+}
+
+it("checks the administrator's selected teacher and school again on direct links", async () => {
+  const ctx = twoClasses((t) => {
+    t.profiles.push({ _id: "admin", role: "admin", organizationId: "org", username: "admin" });
+    for (const name of ["foreign-class", "disabled-class"]) {
+      t.class_enrollments.push({
+        classId: name,
+        studentId: "outsider",
+        status: "active",
+        enrolledAt: 2,
+      });
+    }
+  });
+  for (const selected of ["foreign-class", "disabled-class"]) {
+    expect(await details(ctx, "outsider", selected, "admin")).toEqual({
+      student: { status: "not_found" },
+      competency: null,
+      responses: null,
+    });
+  }
+  for (const selected of [undefined, "another"]) {
+    expect(await details(ctx, "outsider", selected, "admin")).toMatchObject({
+      student: { status: "success" },
+      competency: { studentId: "outsider" },
+      responses: { lessonTitle: "Lesson" },
+    });
+  }
+});
+
+it("blocks direct links when the teacher account is deactivated", async () => {
+  const ctx = twoClasses((t) => {
+    t.profiles[0].metadata = { isDeactivated: true };
+  });
+  expect(await details(ctx, studentId, classId)).toEqual({
+    student: { status: "unauthorized" },
+    competency: null,
+    responses: null,
+  });
+});
+
+it("keeps class choices for an unpublished module", async () => {
+  const ctx = twoClasses((t) => {
+    t.lesson_versions = [];
+  });
+  expect(
+    await runQuery(getTeacherGradebookData, ctx, { userId, unitNumber: 1, now: 100 }),
+  ).toMatchObject({ classes: choices, rows: [] });
+});
+
+it.each([
+  ["peer", classId],
+  ["outsider", undefined],
+  ["outsider", "another"],
+  [studentId, "missing"],
+  [studentId, "past"],
+  ["foreign", classId],
+  ["disabled", classId],
+  ["withdrawn", classId],
+  ["future", classId],
+] as const)(
+  "does not read detail or answers for %s outside the selected class %s",
+  async (id, selected) => {
+    const ctx = twoClasses();
+    const reads = vi.spyOn(ctx.db, "query");
+    expect(await details(ctx, id, selected)).toEqual({
+      student: { status: "not_found" },
+      competency: null,
+      responses: null,
+    });
+    expect(reads.mock.calls.map(([name]) => name)).not.toContain("activity_submissions");
+    expect(reads.mock.calls.map(([name]) => name)).not.toContain("student_progress");
+  },
+);
+
+it("allows current members in the selected class to open all three detail views", async () => {
+  expect(await details(twoClasses(), "peer", "two")).toMatchObject({
+    student: { status: "success", student: { id: "peer" } },
+    competency: { studentId: "peer" },
+    responses: { lessonTitle: "Lesson" },
+  });
+});
+
+it("keeps active members accessible without lesson data but returns no absent answers", async () => {
+  const ctx = twoClasses((t) => {
+    t.lessons = [];
+  });
+  expect(await details(ctx, studentId, classId)).toMatchObject({
+    student: { status: "success", units: [] },
+    responses: null,
+  });
+  expect(await runQuery(getLessonErrorSummary, ctx, { userId, classId, lessonId })).toBeNull();
+});
+
+it("does not load submissions from excluded members when reading a lesson summary", async () => {
+  const ctx = twoClasses((t) => {
+    t.activity_completions = ["peer", "outsider", "withdrawn"].map((studentId) => ({
+      studentId,
+      lessonId,
+      activityId: "activity",
+    }));
+  });
+  const reads = vi.spyOn(ctx.db, "query");
+  expect(
+    await runQuery(getLessonErrorSummary, ctx, { userId, classId, lessonId, now: 100 }),
+  ).toBeNull();
+  expect(reads.mock.calls.map(([name]) => name)).not.toContain("activity_submissions");
 });
