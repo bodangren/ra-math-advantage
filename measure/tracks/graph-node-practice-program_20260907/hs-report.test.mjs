@@ -6170,7 +6170,19 @@ test("route entry to the course checks and separate the standard from the operat
     }
     previous[course] = Object.keys(standards);
     assert.deepEqual([...covered].sort(), Object.keys(standards).sort());
-    if (course === "IM1") assert.equal(direct.size, 500);
+    if (course === "IM1") {
+      const { linked, translation } = await page.evaluate(() => ({
+        linked: db.standards.flatMap((row) =>
+          ["IM1 direct rows", "IM1 component rows"].flatMap((key) =>
+            row[key] ? row[key].split(" | ").map(Number) : [],
+          ),
+        ),
+        translation: entryWorksheet("1"),
+      }));
+      assert.deepEqual(direct, new Set(linked));
+      assert.equal(direct.size, 499);
+      assert.ok(!direct.has(1) && translation, "Keep verbal translation outside standards entry");
+    }
     if (course === "IM2") assert.equal(direct.size, 245);
     if (course === "IM3") assert.equal(direct.size, 231);
     if (course === "APPC") {
