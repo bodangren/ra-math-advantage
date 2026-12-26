@@ -616,3 +616,42 @@ The teacher sheet matched 2,490 cells and 234 criteria, including the task text,
 point limits and failed checks. This comparison checked the fixtures only.
 The first three Unit 1 samples need independent teacher scores for 12 criteria.
 No paid request ran. Keep the live comparison, school network test and release checks open.
+
+## Full class gradebooks and printing on 26 December 2026
+
+### Gradebook queries
+
+- The original unit query exceeded the limit of 32,000 documents with a full course history.
+  The assigned roster had 50 synthetic students and one demo account.
+  Each synthetic student had 460 phase records, 85 standard results and 215 activity results.
+  The first 25 students also had two retakes for each of the 87 workbooks.
+  The test used 23,000 phase records, 4,250 standard results and 15,100 compact submissions.
+  These records test reporting. They do not simulate 50 students writing workbooks at the same time.
+- Each unit gradebook now reads up to five assigned students per query.
+  The course and unit pages load the remaining groups in parallel. They keep the roster order.
+  Each query checks teacher access. The page stops if the teacher loses access.
+  A workbook still needs review until a teacher confirms the grade.
+- All nine gradebooks returned 11 groups each. The comparison matched all 10,750 current results.
+  The latest retake took precedence. The test found no duplicate results.
+
+### Printing and preview
+
+- For BMT-25, local Chrome first printed 189 pages because it expanded closed score lists.
+  The revised course printout used nine landscape pages. It included all 50 synthetic names,
+  all 450 score counts and the capstone score that the teacher opened.
+  Unit 1 used 25 landscape pages. It kept all 1,600 marks across 11 lessons.
+  Both tables fit the page. Lesson 1.3 kept its six phases on seven portrait pages.
+  The printouts omitted navigation and controls. Verify the school printer separately.
+- Before the change, a preview could report that the teacher sent feedback.
+  A teacher and an administrator opened Lesson 1.8 in the local build.
+  Each preview disabled all 20 ratings. Comments, workbook cells and the formula stayed read-only.
+  Both users moved from phase 3 to phase 4 and then to phase 1.
+  Neither preview sent feedback or wrote workbook or progress data.
+  Keep the student save and phase failure check for BMP-29 open.
+- The first automated print check used a link that the print layout hides.
+  The corrected check followed the visible Unit 2 column. It found the teacher's 9/10 grade
+  on both printed reports. Both Chrome tests passed, including corrections and retakes.
+  The focused run passed 814 tests in 87 files. It covered 21 of 23 changed executable lines.
+  The full Business Math suite passed 3,488 tests in 440 files.
+  The app and repository checks passed for formatting, lint, types and builds.
+  No live grading, school trial, publication or deployment occurred.

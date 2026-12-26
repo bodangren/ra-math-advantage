@@ -889,6 +889,9 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
   - [x] Commit `40118cf11`. Check BMT-8, BMT-9, BMT-10 and BMT-29. Show published lesson content, times and activities. Verify teacher navigation, read-only preview and phone layout.
   - [x] Commit `5d2b3f2ac`. Check BMT-21. Label standards by name and unit. Separate standard results from the 56 individual skills. Check keyboard access and missing evidence.
   - [x] Commit `f377874f3`. Check BMT-11 and BMT-12. Count students and pending reviews correctly. Explain lesson results without internal identifiers.
+  - [x] Commit `d4cba5d96`. Check all nine gradebooks with a full class after all 460 phases and 215 linked activities. Check each group against the assigned roster.
+  - [x] Commit `3ffc44615`. Check BMT-25. Verify that printed lesson plans and gradebooks show all content and omit controls.
+  - [x] Commit `9cb53add2`. Check read-only teacher and administrator previews of Lesson 1.8 peer feedback and workbook activities.
   - [x] Commit `8f8efec4b`. Verify lesson navigation, teacher previews and standards reports in [local Chrome](./bm2-classroom.md#published-teacher-plans-and-standards-on-26-december-2026).
 - [~] Task BM-G. Commit `f2d5386f5` checks 27 synthetic cases. Compare live grades with teacher decisions after secure setup and spending approval.
   - [x] Commits `4f701b2e1` and `c9f071302`. Verify the teacher score comparison, usage report, stop conditions, corrections and retry delay with simulated responses.
