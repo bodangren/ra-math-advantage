@@ -28,6 +28,7 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("@/lib/activities/submission", () => ({
   submitActivity: mocks.submitActivity,
+  LESSON_PRACTICE_CHANGED: "Exercise changed",
   submitIm3PilotActivity: mocks.submitIm3PilotActivity,
   createServerOwnedActivitySubmission: mocks.createServerOwnedActivitySubmission,
   getSelectedWorkedAcknowledgement: mocks.getSelectedWorkedAcknowledgement,
@@ -47,7 +48,7 @@ vi.mock("@/components/lesson/PhaseRenderer", async (importOriginal) => ({
     onActivityComplete,
   }: {
     phaseType: string;
-    sections: Array<{ id: string; content: { activityId?: string } }>;
+    sections: Array<{ id: string; content: { activityId?: string; componentKey?: string } }>;
     onActivityRestore?: (activityId: string) => void;
     onActivitySubmit?: (activityId: string, payload: unknown) => void | Promise<void>;
     onActivityComplete?: (activityId: string) => void;
@@ -77,12 +78,15 @@ vi.mock("@/components/lesson/PhaseRenderer", async (importOriginal) => ({
                 status: "submitted",
                 attemptNumber: 1,
                 submittedAt: "2026-01-01T00:00:00.000Z",
-                answers: { q1: "A" },
+                answers:
+                  s.content.componentKey === "lesson-1-1-practice"
+                    ? { plot: [{ x: 2, y: -3 }], range: "[-3, infinity)" }
+                    : { q1: "A" },
                 parts: [{ partId: "q1", rawAnswer: "A", isCorrect: true, score: 1, maxScore: 1 }],
                 timing: {
                   startedAt: "2026-01-01T00:00:00.000Z",
                   submittedAt: "2026-01-01T00:01:00.000Z",
-                  wallClockMs: 60000,
+                  wallClockMs: 60000 + mockSubmitActivity.mock.calls.length,
                   activeMs: 60000,
                   idleMs: 0,
                   pauseCount: 0,
@@ -1747,6 +1751,86 @@ describe("LessonRenderer - Activity Submission Flow", () => {
       });
     });
 
+    it.each(["first attempt", "correction"])(
+      "protects a failed graph %s until the student retries or leaves",
+      async (attempt) => {
+        const confirm = vi.spyOn(window, "confirm").mockReturnValue(false);
+        const leaving = () =>
+          !window.dispatchEvent(new Event("beforeunload", { cancelable: true }));
+        try {
+          render(
+            <LessonRenderer
+              {...defaultProps}
+              phases={[
+                {
+                  ...defaultProps.phases[0],
+                  phaseType: "guided_practice",
+                  sections: [
+                    {
+                      id: "graph",
+                      sectionType: "activity",
+                      sequenceOrder: 1,
+                      content: { componentKey: "lesson-1-1-practice", activityId: "act-1" },
+                    },
+                  ],
+                },
+                { ...defaultProps.phases[1], status: "available" },
+              ]}
+            />,
+          );
+          const submit = () => fireEvent.click(screen.getByTestId("activity-submit-act-1"));
+          const next = () => fireEvent.click(screen.getByRole("button", { name: /^Phase 2:/ }));
+          if (attempt === "correction") {
+            fireEvent.click(screen.getByText("Restore saved graph"));
+            expect(screen.getByTestId("phase-complete-btn")).toBeEnabled();
+          }
+          expect(leaving()).toBe(false);
+          mockSubmitActivity.mockResolvedValueOnce({
+            success: false,
+            error: "Failed to submit activity",
+          });
+          await act(async () => {
+            submit();
+          });
+          expect(leaving()).toBe(true);
+          expect(screen.getByTestId("phase-complete-btn")).toBeDisabled();
+          next();
+          expect(confirm).toHaveBeenCalledOnce();
+          expect(screen.getByRole("region", { name: "Lesson content" })).toHaveFocus();
+          expect(screen.getByTestId("activity-submit-act-1")).toBeVisible();
+
+          if (attempt === "correction") {
+            await act(async () => {
+              submit();
+            });
+            const [original, retry] = mockSubmitActivity.mock.calls;
+            expect(original[0].idempotencyKey).toBeTruthy();
+            expect(retry[0]).toEqual(original[0]);
+            expect(screen.getByTestId("phase-complete-btn")).toBeEnabled();
+          } else {
+            confirm.mockReturnValue(true);
+          }
+          next();
+          expect(confirm).toHaveBeenCalledTimes(attempt === "correction" ? 1 : 2);
+          expect(screen.getByRole("button", { current: "step" })).toHaveAccessibleName(/^Phase 2:/);
+          expect(leaving()).toBe(false);
+          fireEvent.click(screen.getByRole("button", { name: /^Phase 1:/ }));
+          fireEvent.click(screen.getByText("Restore saved graph"));
+          expect(screen.getByTestId("phase-complete-btn")).toBeEnabled();
+          if (attempt === "first attempt") {
+            await act(async () => {
+              submit();
+            });
+            expect(mockSubmitActivity.mock.calls[1][0].idempotencyKey).not.toBe(
+              mockSubmitActivity.mock.calls[0][0].idempotencyKey,
+            );
+          }
+        } finally {
+          confirm.mockRestore();
+        }
+      },
+    );
+
     it.each(["lost", "late"])(
       "starts a new correction after restoring a graph with a %s save response",
       async (delivery) => {
@@ -1778,7 +1862,9 @@ describe("LessonRenderer - Activity Submission Flow", () => {
         expect(screen.getByTestId("phase-complete-btn")).toBeEnabled();
         submit();
         if (delivery === "late") await act(async () => finish());
-        submit();
+        await act(async () => {
+          submit();
+        });
         const keys = mockSubmitActivity.mock.calls.map(([input]) => input.idempotencyKey);
         expect(keys).toHaveLength(3);
         expect(keys[1]).not.toBe(keys[0]);
