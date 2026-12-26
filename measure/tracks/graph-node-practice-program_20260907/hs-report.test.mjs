@@ -8657,6 +8657,23 @@ test("compare dated IM1 steps with current IM2 errors only for the reviewed oper
   assert.match(await page.innerText("#checkpoint-message"), /same two cutoff/);
   assert.match(await run("im2", [error], "c_1"), /review key/);
   assert.equal(await check.isVisible(), false);
+  // A local squared-distance question can share a method without a skill referral.
+  const priorLength = dated.replace("module-9-lesson-4", "module-14-lesson-7").replace("general", "specific");
+  const distance = error.replace("module-6-lesson-1", "module-4-lesson-3").replace("general", "specific");
+  await run("im1", [priorLength]);
+  await run("im2", [distance]);
+  assert.equal(await matches.count(), 0);
+  await check.check();
+  assert.match(await matches.innerText(), /positive square root.*PQ² = 225.*Correct after a hint/s);
+  assert.match(await matches.innerText(), /does not establish a prerequisite or determine placement.*no automatic credit/s);
+  assert.equal(await checkOnly.locator("[data-step-check]").count(), 0);
+  await run("im1", [priorLength.replace(step, end).replace(next, end)]);
+  await check.check();
+  assert.equal(await matches.count(), 0, "The prior step must predate the checkpoint");
+  await run("im1", [priorLength], "C_1", "13");
+  assert.equal(await check.isVisible(), false);
+  assert.match(await run("im2", [distance], "c_1"), /review key/);
+  assert.equal(await check.isVisible(), false);
   const groups = { specific: "Specific check", general: "General check" };
   const lines = { IM1: [], IM2: [] };
   // Supply every dated IM1 step, including the ones on the same row with a different operation.
@@ -8672,13 +8689,13 @@ test("compare dated IM1 steps with current IM2 errors only for the reviewed oper
   const pairs = new Set();
   const targets = new Set();
   const previous = new Set();
-  let sameRow = 0, localStep = 0;
+  let sameRow = 0, localStep = 0, localPairs = 0;
+  const localTargets = new Set();
   for (const [kind, name] of Object.entries(groups)) {
     for (const course of ["IM1", "IM2"]) {
       const rows = [];
       for (const lesson of db.lessons.filter((l) => l.Lesson.startsWith(course + "."))) {
         const id = lesson[name + " skill rows"];
-        if (!id && course === "IM2") continue;
         graph.set(lesson.Lesson + kind[0], id);
         const slug = "module-" + lesson.Lesson.slice(4).replace(".", "-lesson-");
         if (course === "IM1") {
@@ -8707,11 +8724,20 @@ test("compare dated IM1 steps with current IM2 errors only for the reviewed oper
         for (const code of ["2.6g", "8.1g"])
           assert.equal(await factor.locator(`[data-im1-step="${code}"]`).count(), 1, target + "/" + code);
       }
+      assert.match(await page.locator('[data-im1-context="1.5g"]').innerText(), /coefficient.*variable/);
+      const chord = page.locator('[data-im1-context="5.3g"]');
+      assert.equal(await chord.locator('[data-im1-step="12.10s"]').count(), 1);
+      assert.match(await chord.innerText(), /missing leg.*positive square root.*half the chord/s);
+      assert.match(await page.locator('[data-im1-context="2.5g"]').innerText(), /Halve.*bisect.*does not prove/s);
+      assert.match(await page.locator('[data-im1-context="4.2g"]').innerText(), /Add the squares.*squared length/s);
       const halves = page.locator('[data-im1-context="2.3g"]');
       assert.equal(await halves.locator('[data-im1-step="2.7s"]').count(), 1);
       assert.match(await halves.innerText(), /half of 26 cm.*different length/s);
     } else {
       assert.doesNotMatch(await page.locator('[data-im1-context="2.5s"]').innerText(), /half of 26 cm/);
+      assert.match(await page.locator('[data-im1-context="3.6s"]').innerText(), /ratios are 9.*different ratio/s);
+      assert.match(await page.locator('[data-im1-context="11.7s"]').innerText(), /constant term is negative.*square root of 144/s);
+      assert.match(await page.locator('[data-im1-context="12.9s"]').innerText(), /inner function.*order.*outer/s);
     }
     const results = await matches.evaluateAll((sections) => sections.map((section) => ({
       target: section.dataset.im1Context,
@@ -8734,9 +8760,11 @@ test("compare dated IM1 steps with current IM2 errors only for the reviewed oper
         assert.ok(text.includes("IM1 " + code.slice(0, -1) + " · Attempt"), pair);
         const a = graph.get("IM1." + code);
         const b = graph.get("IM2." + target);
-        assert.ok(b, pair);
-        if (!a) localStep++;
-        if (a === b) sameRow++;
+        if (!b) {
+          localPairs++;
+          localTargets.add(target);
+        } else if (!a) localStep++;
+        else if (a === b) sameRow++;
       }
     }
     for (const width of [360, 390, 1366]) {
@@ -8744,11 +8772,26 @@ test("compare dated IM1 steps with current IM2 errors only for the reviewed oper
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     }
   }
-  assert.equal(pairs.size, 145);
-  assert.equal(localStep, 35);
+  for (const pair of ["1.5g/3.2g", "12.9s/3.2g", "3.6s/8.3s", "11.7s/14.7s", "11.7s/8.3g", "11.7s/9.4s"])
+    assert.ok(pairs.has(pair), pair);
+  for (const pair of ["11.7s/3.2g", "1.5g/9.4s", "12.9s/14.7s"])
+    assert.ok(!pairs.has(pair), pair);
+  assert.equal(pairs.size, 191);
+  assert.equal(localStep, 43);
   assert.equal(sameRow, 66);
-  assert.equal(targets.size, 66);
-  assert.equal(previous.size, 87);
+  assert.equal(localPairs, 29);
+  assert.equal(localTargets.size, 13);
+  assert.equal(targets.size, 89);
+  assert.equal(previous.size, 94);
+  for (const target of ["2.4s", "4.1g", "4.3s", "5.7g", "5.7s", "10.5s", "11.7g", "12.3s"]) {
+    for (const code of ["14.7s", "8.3g", "9.4s"]) assert.ok(pairs.has(target + "/" + code), target);
+    assert.ok(!pairs.has(target + "/3.2g"), "Squaring is not extracting a root");
+  }
+  for (const pair of ["2.5g/11.7g", "2.6s/2.7s", "3.6s/8.3g", "4.2g/14.7g",
+    "5.2g/13.6s", "5.3s/11.1s", "6.4s/11.6s", "6.6s/11.5s", "6.7s/11.7g",
+    "6.7g/3.2g", "6.7s/3.2g", "12.5s/3.2g"]) assert.ok(pairs.has(pair), pair);
+  for (const pair of ["4.2g/14.7s", "5.3g/14.5g", "6.6g/11.5s", "6.7s/14.7s",
+    "10.4g/14.7s", "10.5g/14.7s", "12.5g/3.2g"]) assert.ok(!pairs.has(pair), pair);
   for (const pair of ["4.3g/4.2g", "8.2g/3.4g", "12.8s/7.4s", "1.1s/14.5s", "3.5s/12.5g", "6.5g/11.4g", "8.2s/3.4s",
     "8.5g/5.1g", "9.5s/7.3s", "10.6s/2.4g", "12.9g/3.2g"]) assert.ok(pairs.has(pair), pair);
   for (const pair of ["6.6g/11.6g", "1.3s/10.3s", "8.1g/3.5g", "8.2s/4.3g",
