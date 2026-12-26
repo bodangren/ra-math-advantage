@@ -9,14 +9,15 @@ export default function LoginPage() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
-  const { signIn } = useAuth();
+  const [submitting, setSubmitting] = useState(false);
+  const { signIn, loading } = useAuth();
+  const disabled = loading || submitting;
   const router = useRouter();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    setLoading(true);
+    setSubmitting(true);
 
     try {
       await signIn(username, password);
@@ -41,7 +42,7 @@ export default function LoginPage() {
     } catch (err) {
       setError(err instanceof Error ? err.message : "Login failed");
     } finally {
-      setLoading(false);
+      setSubmitting(false);
     }
   };
 
@@ -79,6 +80,7 @@ export default function LoginPage() {
             <input
               id="username"
               type="text"
+              disabled={disabled}
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               className="input-field w-full"
@@ -99,6 +101,7 @@ export default function LoginPage() {
             <input
               id="password"
               type="password"
+              disabled={disabled}
               maxLength={128}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -110,10 +113,10 @@ export default function LoginPage() {
 
           <button
             type="submit"
-            disabled={loading}
+            disabled={disabled}
             className="btn-primary w-full disabled:opacity-50"
           >
-            {loading ? "Signing in..." : "Sign In"}
+            {submitting ? "Signing in..." : "Sign In"}
           </button>
         </form>
 

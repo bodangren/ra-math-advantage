@@ -99,6 +99,7 @@ export default function LoginPage() {
             type="text"
             autoComplete="username"
             required
+            disabled={loading || submitting}
             value={username}
             onChange={(e) => setUsername(e.target.value)}
             data-testid="login-username"
@@ -116,6 +117,7 @@ export default function LoginPage() {
             type="password"
             autoComplete="current-password"
             required
+            disabled={loading || submitting}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             data-testid="login-password"

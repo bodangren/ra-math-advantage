@@ -2,19 +2,34 @@ import { it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import Login from "../../app/auth/login/page";
 const mocks = vi.hoisted(() => ({
+  loading: false,
   signIn: vi.fn(),
   push: vi.fn(),
   refresh: vi.fn(),
 }));
 vi.mock("../../components/auth/AuthProvider", () => ({
-  useAuth: () => ({ signIn: mocks.signIn }),
+  useAuth: () => ({ signIn: mocks.signIn, loading: mocks.loading }),
 }));
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: mocks.push, refresh: mocks.refresh }),
 }));
 beforeEach(() => {
   vi.clearAllMocks();
+  mocks.loading = false;
   window.history.replaceState({}, "", "/auth/login");
+});
+it("enables the sign-in fields and button only when the session check finishes", () => {
+  mocks.loading = true;
+  const { rerender } = render(<Login />);
+  const controls = [
+    screen.getByLabelText("Username"),
+    screen.getByLabelText("Password"),
+    screen.getByRole("button", { name: "Sign In" }),
+  ];
+  for (const control of controls) expect(control).toBeDisabled();
+  mocks.loading = false;
+  rerender(<Login />);
+  for (const control of controls) expect(control).toBeEnabled();
 });
 it("shows an accessible sign-in error", async () => {
   mocks.signIn.mockRejectedValueOnce(Error("Invalid credentials"));
@@ -26,7 +41,9 @@ it("shows an accessible sign-in error", async () => {
     target: { value: "wrong" },
   });
   fireEvent.click(screen.getByRole("button", { name: "Sign In" }));
+  expect(screen.getByRole("button", { name: "Signing in..." })).toBeDisabled();
   expect(await screen.findByRole("alert")).toHaveTextContent("Invalid credentials");
+  expect(screen.getByRole("button", { name: "Sign In" })).toBeEnabled();
   expect(mocks.push).not.toHaveBeenCalled();
 });
 it.each([

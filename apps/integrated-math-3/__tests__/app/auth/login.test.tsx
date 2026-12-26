@@ -56,6 +56,7 @@ describe("LoginPage", () => {
         <LoginPage />
       </AuthProvider>,
     );
+    await waitFor(() => expect(screen.getByLabelText(/username/i)).toBeEnabled());
     await user.type(screen.getByLabelText(/username/i), "alice");
     await user.type(screen.getByLabelText(/password/i), "example");
     await user.click(screen.getByRole("button", { name: /sign in/i }));
@@ -152,6 +153,20 @@ describe("LoginPage", () => {
     mockUseAuth.mockReturnValue(session);
     rerender(<LoginPage />);
     expect(replace).toHaveBeenCalledWith("/teacher/dashboard");
+  });
+
+  it("waits until the sign-in form is ready before accepting input", async () => {
+    const { default: LoginPage } = await import("@/app/auth/login/page");
+    mockUseAuth.mockReturnValueOnce({ signIn: mockSignIn, loading: true });
+    const { rerender } = render(<LoginPage />);
+    const controls = [
+      screen.getByLabelText("Username"),
+      screen.getByLabelText("Password"),
+      screen.getByRole("button", { name: "Sign In" }),
+    ];
+    for (const control of controls) expect(control).toBeDisabled();
+    rerender(<LoginPage />);
+    for (const control of controls) expect(control).toBeEnabled();
   });
 
   it("renders username and password fields", async () => {
