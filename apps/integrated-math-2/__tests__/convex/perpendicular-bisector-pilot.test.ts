@@ -145,6 +145,19 @@ async function readItems(t: ReturnType<typeof runtime>) {
 }
 
 describe("IM2 perpendicular-bisector pilot", () => {
+  it("rejects a near answer on new work and preserves a previously awarded score on replay", async () => {
+    const t = runtime();
+    const args = { ...t.args, rawResponse: "7.0000000001" };
+    const submit = () => submitPilotHandler(t.ctx as never, args as never, approved);
+    expect(await submit()).toMatchObject({ score: 0 });
+    const saved = t.tables.activity_submissions[0];
+    expect(saved.submissionData.rawResponse).toBe(args.rawResponse);
+    // Simulate a saved score from the earlier grader.
+    saved.score = 1;
+    saved.feedback = "Correct.";
+    expect(await submit()).toMatchObject({ score: 1, feedback: "Correct." });
+    expect(t.tables.activity_submissions).toHaveLength(1);
+  });
   it("projects fresh equations after a miss, protects stale tabs, and replays exact receipts", async () => {
     const t = runtime();
     const read = () => readItems(t);

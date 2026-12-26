@@ -54,7 +54,6 @@ export function generatePerpendicularBisector(input: {
     kind: "numeric",
     prompt,
     answer: x,
-    tolerance: 1e-9,
     hint: "The two distances are equal. Set their expressions equal to each other.",
     explanation: `Set ${left} = ${right}. This gives ${b - a}x = ${c - d}, so x = ${x}. Both distances are ${a * x + c} cm.`,
   };
@@ -66,8 +65,7 @@ export function generatePerpendicularBisector(input: {
     gradingMetadata: {
       partAnswers: { response: x },
       partMaxScores: { response: 1 },
-      partGradingRules: { response: "numeric_tolerance" as const },
-      partTolerances: { response: 1e-9 },
+      partGradingRules: { response: "exact_match" as const },
     },
   };
 }

@@ -34,6 +34,16 @@ it("creates deterministic, valid questions with independently verified equations
   }
   expect(prompts.size).toBe(960);
 });
+it("requires the exact solution and accepts equivalent keyboard forms", () => {
+  const input = { nodeId, seed: 303, difficulty: 1 };
+  for (const answer of ["７", "１４／２", "−２１／－３"])
+    expect(gradePerpendicularBisector(input, answer).score).toBe(1);
+  for (const answer of ["7.0000000001", "70000000001/10000000000", "7.000000000000000001"])
+    expect(gradePerpendicularBisector(input, answer).score).toBe(0);
+  expect(generatePerpendicularBisector(input).gradingMetadata.partGradingRules.response).toBe(
+    "exact_match",
+  );
+});
 it("projects three modes and keeps the independent answer private", () => {
   const input = { nodeId, seed: 7, difficulty: 1 };
   const worked = projectPerpendicularBisector(input, "worked_example", "worked");
@@ -83,6 +93,9 @@ it("has one complete source-linked blueprint and does not claim unfinished modes
   );
   expect(blueprint.sourceNodeIds).toContain("math.im2.example.1.1.001");
   expect(blueprint.generatorKey).toBe("im2-perpendicular-bisector-equidistance");
+  expect(blueprint.independentPracticeSpec?.gradingRules).toEqual([
+    { partId: "response", ruleType: "exact_match", maxScore: 1 },
+  ]);
   expect(blueprint.guidedPracticeSpec?.hints.length).toBeGreaterThan(1);
 });
 

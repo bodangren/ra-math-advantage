@@ -3670,8 +3670,7 @@
         "gradingRules": [
           {
             "partId": "response",
-            "ruleType": "numeric_tolerance",
-            "tolerance": 1e-09,
+            "ruleType": "exact_match",
             "maxScore": 1
           }
         ],
