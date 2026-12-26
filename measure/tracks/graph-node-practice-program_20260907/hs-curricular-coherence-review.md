@@ -143,6 +143,24 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Check the class before IM3 enrollment on 27 December
+
+Open **Classes**. If the link has no class, the page selects the newest active class. Check the class name before adding a student. If the class is unavailable, select an active class first. The page hides the enrollment forms and **Assign lessons** until you select one.
+
+The [class page](../../../apps/integrated-math-3/app/teacher/classes/page.tsx) previously selected the first class even when the link specified a different one. A local Chrome check used two new classes. The teacher selected the older class, reloaded the page and opened **Assign lessons**. The teacher returned to **Classes** and added an existing demo student. **Students** showed one enrollment in the older class and none in the newer class. Empty, unknown and repeated class identifiers did not open a different roster.
+
+### Check AP model inputs on 27 December
+
+A student can use the wrong slope correctly. For example, the first prediction on [check 890](../../../apps/pre-calculus/lib/practice/modeling-transfer.ts) uses week 3. The fitted line gives 76 − 3 × 3 = 67. A student who uses a slope of −2 can get 76 − 2 × 3 = 70. Check the slope first. Ask for a new prediction with the correct line before assigning substitution practice.
+
+The [report](../../../outputs/hs-curriculum-review.html) keeps the score. It checks these inputs before it reports a repeated error or compares the step with work from an earlier course.
+
+| AP check | Check first | Keep separate |
+|---|---|---|
+| 890 | Check the slope and intercept before a prediction or residual. At week zero, the residual uses only the intercept and the observation. | The prediction and residual use different weeks. |
+| 891 | Check the common difference before the arithmetic starting value. Check the common ratio before the geometric starting value. | A wrong difference does not explain a geometric error. |
+| 907 | Check the rate and initial value of the first model before predicting a score or distance. | The second sensor uses its own regression. |
+
 ### Retry an IM3 rating on 27 December
 
 **Wait for Progress saved.** If Flashcards or Review shows **Not saved**, select **Retry** on that card. The page shows **Saving...** while it waits for the server. The card count changes only after the save succeeds.
