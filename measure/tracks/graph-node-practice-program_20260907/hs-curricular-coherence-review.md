@@ -143,6 +143,23 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Check the method after a correction on 27 December
+
+**Keep the paper result with its attempt.** A correct number can leave a proof incomplete. In Integrated Math 1 (IM1) and Integrated Math 2 (IM2), the teacher dashboard keeps a reminder after a student corrects the number online. It shows one paper follow-up per student in the class at a time.
+
+1. Read the lesson and attempt number. In IM1, open the assignment history. In IM2, open the student's answers for that class. Check earlier pages if necessary.
+2. Find the paper result for that attempt. If the student needed help or the method needs more work, check the missed step. Teach that step if necessary.
+3. On another day, give a different problem on paper. Ask the student to show the method without help. Record the result on the matching attempt.
+4. Check the original score separately. A later independent paper result clears the reminder for that checkpoint. Editing an earlier attempt does not replace a later observation. Withdrawing the later observation can restore the earlier reminder.
+
+**Check repeated questions.** A student can see the same question again. A correct response before a hint on this attempt can follow a solution on a previous attempt. In the [teacher report](../../../outputs/hs-curriculum-review.html), check the dates of the earlier step and the retry separately. Missing dates cannot establish prior help.
+
+**Check the assignment.** Copy all attempts. A new assignment can restart at attempt 1. A gap before a clear restart does not hide the new paper result. A gap or unclear order in the current assignment can prevent a recommendation. If the dashboard warns about incomplete history, check the saved answers.
+
+**Compare the same operation.** An IM2 student can miss the follow-up step days after the checkpoint. The [comparison with IM1](#compare-im1-steps-with-im2-errors-on-26-december) uses only IM1 answers before the original IM2 checkpoint. For example, compare the mean in IM1 Lesson 9.4 with the mean of the parallel bases in IM2 Lesson 6.1. Check the choice of bases separately.
+
+**Local checks.** Chrome used disposable accounts and simulated paper results for Lesson 13.1 in each app. In IM1, the reminder for attempt 1 remained after the student corrected the number on attempt 3. In IM2, the seventh student appeared on the second page of class results. The correction from 35/37 to −35/37 kept the reminder for attempt 1. In both apps, a later independent result cleared the reminder. Withdrawing that result restored the earlier reminder. The scores stayed the same. These checks give no student credit.
+
 ### Separate scores from progress on 27 December
 
 **AP Precalculus.** A correct answer earns its point. To count it toward a practice goal, check the earlier answers that it uses. If a required answer is wrong, keep the existing count. A wrong answer on the step itself resets its count. A correct answer on a separate step can still count. Practice does not give mastery credit.
