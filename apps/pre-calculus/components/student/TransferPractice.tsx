@@ -3,6 +3,7 @@
 import { SemiLogGraph, WaveGraph } from "@math-platform/app-shell/components";
 import { SegmentGraph } from "../course/SegmentGraph";
 import { LessonCheckPanel } from "@math-platform/lesson-renderer/components";
+import { dashboardChecks } from "@/lib/practice/dashboard-checks";
 import { recoveryChecks } from "@/lib/practice/transfer-recovery";
 import { numericAnswer } from "@math-platform/practice-core";
 import { type ReactNode, useState, useEffect, useRef, type FormEvent } from "react";
@@ -140,6 +141,8 @@ export function TransferPractice({
     if (result) status.current?.focus();
   }, [result]);
   const latest = result ?? task.last;
+  const target = dashboardChecks.find((route) => route[4]?.row === task.row);
+  const hasExercise = dashboardChecks.some(([id]) => id === task.nodeId);
   const checks =
     latest && latest.score < latest.maxScore ? recoveryChecks(task.row, latest.missed) : [];
 
@@ -278,6 +281,25 @@ export function TransferPractice({
               ))}
             </section>
           )}
+          {target?.[4] && (
+            <nav aria-label="Independent practice links" className="flex flex-col items-start">
+              {hasExercise && (
+                <a
+                  className="inline-flex min-h-11 items-center underline"
+                  href={`/student/lessons/${task.topic}#${task.nodeId}-independent_practice`}
+                >
+                  Try another exercise · {target[4].title}
+                </a>
+              )}
+              <a
+                className="inline-flex min-h-11 items-center underline"
+                href={`/student/lessons/${target[0].split(".").slice(3, 5).join(".")}#${target[0]}-independent_practice`}
+              >
+                Return to independent practice
+              </a>
+            </nav>
+          )}
+          {task.row === 776 && <p>Some questions give a list of zeros. Others give one zero.</p>}
           {result && (
             <a
               id="skill-check"
@@ -295,7 +317,11 @@ export function TransferPractice({
             Attempt {task.attempt}
           </h2>
           {task.attempt > 12 && (
-            <p>This question repeats an earlier question. Use it for review.</p>
+            <p>
+              {task.row === 776
+                ? "You may have seen this question before. Use repeated questions for review."
+                : "This question repeats an earlier question. Use it for review."}
+            </p>
           )}
           <Question task={task}>{children}</Question>
           {task.parts.some((p) => !p.choices) && (

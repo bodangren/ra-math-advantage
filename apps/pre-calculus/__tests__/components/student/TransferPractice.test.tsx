@@ -25,6 +25,98 @@ const task: TransferTask = {
   ],
 };
 afterEach(() => vi.unstubAllGlobals());
+it.each([
+  [
+    859,
+    "1.2",
+    "compare-pointwise-rates-of-change-from-graphs",
+    "identify-least-pointwise-rate-of-change-from-graphs",
+    "Compare three signed rates",
+  ],
+  [
+    868,
+    "1.4",
+    "identify-polynomial-degree-and-leading-coefficient",
+    "determine-end-behavior-from-leading-term",
+    "Find the degree and leading coefficient",
+  ],
+  [
+    776,
+    "1.5",
+    "apply-complex-conjugate-zeros-theorem",
+    "determine-least-polynomial-degree-from-zeros-and-conjugate-pairs",
+    null,
+  ],
+] as const)(
+  "links check %i to its independent exercises after saving and on reload",
+  async (row, topic, earlier, target, title) => {
+    const nodeId = "math.precalc.skill." + topic + "." + earlier;
+    const current = { ...task, row, topic, nodeId };
+    const saved = {
+      attempt: 1,
+      score: 2,
+      maxScore: 2,
+      feedback: "All parts are correct.",
+      missed: [],
+    };
+    const name = "Independent practice links";
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json(saved)));
+    const { unmount } = render(<TransferPractice task={current} />);
+    expect(screen.queryByRole("navigation", { name })).toBeNull();
+    const verify = () => {
+      const nav = within(screen.getByRole("navigation", { name }));
+      expect(nav.getByRole("link", { name: "Return to independent practice" })).toHaveAttribute(
+        "href",
+        `/student/lessons/${topic}#math.precalc.skill.${topic}.${target}-independent_practice`,
+      );
+      expect(nav.getAllByRole("link")).toHaveLength(title ? 2 : 1);
+      if (title) {
+        expect(nav.getByRole("link", { name: "Try another exercise · " + title })).toHaveAttribute(
+          "href",
+          `/student/lessons/${topic}#${nodeId}-independent_practice`,
+        );
+      } else {
+        expect(
+          screen.getByText(/Some questions give a list of zeros. Others give one zero./),
+        ).toBeVisible();
+      }
+    };
+    fireEvent.change(screen.getByLabelText("Rise"), { target: { value: "2" } });
+    fireEvent.click(screen.getByLabelText("Up"));
+    fireEvent.click(screen.getByRole("button", { name: "Check my work" }));
+    await screen.findByText("Result · 2/2");
+    verify();
+    expect(screen.getByRole("link", { name: "Try another question" })).toHaveAttribute(
+      "href",
+      `/student/lessons/${topic}/checks/${row}`,
+    );
+    unmount();
+    render(
+      <TransferPractice
+        task={{
+          ...current,
+          attempt: 2,
+          last: {
+            ...saved,
+            score: 1,
+            feedback: "Check your work.",
+            missed: [row === 776 ? "imaginary" : row === 859 ? "order" : "degree"],
+          },
+        }}
+      />,
+    );
+    verify();
+    expect(screen.getByRole("region", { name: "Earlier steps to check" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "Check my work" })).toBeEnabled();
+  },
+);
+
+it("does not assume a conjugate question repeats after twelve older attempts", () => {
+  render(<TransferPractice task={{ ...task, row: 776, topic: "1.5", attempt: 13 }} />);
+  expect(screen.getByText(/You may have seen this question before/)).toBeVisible();
+  expect(screen.queryByText(/This question repeats/)).toBeNull();
+});
+
 it("keeps the work after an error, submits the exact answers, and offers help after a miss", async () => {
   const post = vi
     .fn()
@@ -60,6 +152,7 @@ it("keeps the work after an error, submits the exact answers, and offers help af
   ).toHaveLength(1);
   expect(screen.queryByRole("button", { name: "Check my work" })).toBeNull();
   expect(screen.getByText(/Only you can see these step answers/)).toBeTruthy();
+  expect(screen.queryByRole("navigation", { name: "Independent practice links" })).toBeNull();
   expect(post).toHaveBeenCalledTimes(2);
 });
 it("pairs the confirmed mark, answer and explanation with each part, including after reload", async () => {
