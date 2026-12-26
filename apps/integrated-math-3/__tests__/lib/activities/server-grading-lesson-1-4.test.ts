@@ -25,6 +25,35 @@ function grade(
 
 describe("Lesson 1.4 server grading", () => {
   it.each([
+    [6, "guided", "root", ["−4/6", "x = -2/3", "2/-3"], ["y=-2/3", "-0.66667", "2/3"]],
+    [
+      6,
+      "independent",
+      "root",
+      [0.6, ".6", "0.60", "6/10", "y = 3/5"],
+      ["x=.6", "0.60000000000000001", "3/0", "y=y=3/5"],
+    ],
+    [1, "independent", "second-root", ["−2/6", "x = -1/3"], ["y=-1/3", "-0.3333333333333333"]],
+    [1, "independent", "check-second", ["-10/6", "5/-3"], ["x=-5/3", "-1.66667", "-1 0/6"]],
+  ] as const)(
+    "checks exact equivalent values in Example %i %s %s",
+    (number, mode, id, valid, invalid) => {
+      for (const rawAnswer of [...valid, ...invalid]) {
+        const result = grade(number, mode, { [id]: rawAnswer });
+        const correct = valid.some((candidate) => candidate === rawAnswer);
+        expect(
+          result.submissionData.parts.find((part) => part.partId === id),
+          String(rawAnswer),
+        ).toMatchObject({
+          rawAnswer,
+          isCorrect: correct,
+          score: Number(correct),
+        });
+      }
+    },
+  );
+
+  it.each([
     ["25*y^2-30*y+9=0", true],
     ["9 + 25·y² − 30y = 0", true],
     ["25x^2-30x+9=0", false],

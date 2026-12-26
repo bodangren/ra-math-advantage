@@ -195,7 +195,7 @@ async function seededLesson(lesson: keyof typeof seeds) {
   const ctx = { db } as unknown as MutationCtx;
   await seeds[lesson](ctx, lessonId, 1);
 
-  return async (number: number, missed: string[] = []) => {
+  return async (number: number, missed: string[] = [], savedAnswers: Answers = {}) => {
     const stable = `math.im3.lesson.${lesson}.example-${number}.independent`;
     const activity = tables.activities.find((row) => row.stableActivityId === stable)!;
     const activityId = String(activity._id);
@@ -226,6 +226,12 @@ async function seededLesson(lesson: keyof typeof seeds) {
       grade.submissionData.parts.filter((p) => !p.isCorrect).map((p) => p.partId),
       stable,
     ).toEqual(missed);
+    // Model the original answer and its saved verdict before a grading rule changed.
+    for (const [id, raw] of Object.entries(savedAnswers)) {
+      grade.submissionData.answers[id] = raw;
+      grade.submissionData.parts.find((part) => part.partId === id)!.rawAnswer = raw;
+    }
+    const stored = structuredClone(grade);
     db.insert("activity_submissions", {
       ...grade,
       userId,
@@ -236,9 +242,42 @@ async function seededLesson(lesson: keyof typeof seeds) {
     });
     const result = await independentProgress(ctx, userId, stable);
     expect(await independentProgress(ctx, userId)).toEqual(result);
+    expect(grade).toEqual(stored);
     return result.stepProgress;
   };
 }
+
+it("keeps verified zero-form progress when an earlier rubric rejected equivalent roots", async () => {
+  const submit = await seededLesson("1.4");
+  await submit(2, ["zero-form"]);
+  expect(
+    await submit(1, ["second-root", "check-second"], {
+      "second-root": "x=-1/3",
+      "check-second": "-10/6",
+    }),
+  ).toMatchObject([{ example: 2, correct: 1 }]);
+  expect(await submit(6, ["root"], { root: "0.6" })).toMatchObject([{ example: 2, correct: 2 }]);
+  expect(await submit(5)).toMatchObject([{ example: 2, correct: 3 }]);
+});
+
+it("rejects an inconsistent zero-form verdict even with an earlier root grade", async () => {
+  const submit = await seededLesson("1.4");
+  await submit(2, ["zero-form"]);
+  expect(await submit(6, ["root"], { root: "0.6", "zero-form": "y=0" })).toBeUndefined();
+});
+
+it("requires one complete rubric for the saved root and substitution", async () => {
+  const submit = await seededLesson("1.4");
+  await submit(2, ["zero-form"]);
+  expect(await submit(6, [], { root: "0.6" })).toMatchObject([{ example: 2, correct: 1 }]);
+  // The original rules reject both answers. The current rules accept both.
+  expect(
+    await submit(1, ["second-root"], {
+      "second-root": "-2/6",
+      "check-second": "-10/6",
+    }),
+  ).toBeUndefined();
+});
 
 it.each(Object.keys(seeds) as (keyof typeof seeds)[])(
   "counts each new assigned problem after a miss in Lesson %s and offers extra practice if needed",

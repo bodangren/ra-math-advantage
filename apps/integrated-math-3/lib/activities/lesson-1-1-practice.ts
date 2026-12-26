@@ -56,6 +56,9 @@ type Lesson11Field = {
   options?: string[];
   reviewText?: true;
   answerFormat?:
+    | "exactX"
+    | "exactY"
+    | "exactValue"
     | "percent"
     | "midline"
     | "degrees"
@@ -794,6 +797,26 @@ export function gradeLesson11Practice(
   const parts = scoredFields.map(({ id, answer: original, answerFormat }) => {
     const answer = alternate && Object.hasOwn(alternate, id) ? alternate[id] : original;
     const raw = answers[id];
+    if (answerFormat === "exactX" || answerFormat === "exactY" || answerFormat === "exactValue") {
+      const input = typeof raw === "number" ? String(raw) : raw;
+      if (
+        typeof answer !== "string" ||
+        typeof input !== "string" ||
+        input.length > 240 ||
+        /[\d.]\s+[\d.]/.test(input)
+      )
+        return grade(id, false);
+      const text = input.replace(/\s+/g, "").replace(/[−–]/g, "-");
+      const value =
+        answerFormat === "exactValue"
+          ? text
+          : text.replace(answerFormat === "exactX" ? /^x=/i : /^y=/i, "");
+      return grade(
+        id,
+        /^[+\d./-]+$/.test(value) &&
+          matchesExpandedPolynomial(normalizeFraction(value) ?? value, answer),
+      );
+    }
     if (
       !answerFormat &&
       id === "zero-form" &&

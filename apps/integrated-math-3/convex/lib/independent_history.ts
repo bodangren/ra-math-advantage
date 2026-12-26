@@ -263,13 +263,24 @@ export async function independentProgress(
         )
           return null;
         // Verify new evidence against the source question. Never change a saved grade.
-        const rubric = gradeLesson11Practice(exercise.practice, data.answers, true);
-        if (
-          rubric.length !== grades.size ||
-          rubric.some((p) => grades.get(p.partId)?.isCorrect !== p.isCorrect) ||
-          parts.some((part) => !grades.has(part))
-        )
-          return null;
+        const { practice } = exercise;
+        const agrees = (fields: typeof practice.fields) => {
+          const rubric = gradeLesson11Practice({ ...practice, fields }, data.answers, true);
+          return (
+            rubric.length === grades.size &&
+            rubric.every((p) => grades.get(p.partId)?.isCorrect === p.isCorrect)
+          );
+        };
+        if (parts.some((part) => !grades.has(part))) return null;
+        if (!agrees(practice.fields)) {
+          // Earlier Lesson 1.4 grades compared fraction strings. Require one complete
+          // matching rubric, including the same zero-form verdict in both versions.
+          if (lesson !== "1.4" || (example !== 1 && example !== 6)) return null;
+          const original = practice.fields.map((field) =>
+            field.answerFormat?.startsWith("exact") ? { ...field, answerFormat: undefined } : field,
+          );
+          if (!agrees(original)) return null;
+        }
         if (requires.some((id) => !grades.get(id)?.isCorrect)) return;
         return {
           example,
