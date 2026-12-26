@@ -594,6 +594,8 @@ export function LessonRenderer({
       const graph =
         section?.content.componentKey === "lesson-1-1-practice" &&
         Array.isArray(input.answers.plot);
+      const lessonUser = section?.content.activityProps?.lessonUser;
+      if (graph && typeof lessonUser === "string") input.lessonUser = lessonUser;
       // ActivityRenderer measures time on every submit. Retry the original request unchanged.
       const pending =
         graph && pendingGraphs.find((request) => request.idempotencyKey === idempotencyKey);

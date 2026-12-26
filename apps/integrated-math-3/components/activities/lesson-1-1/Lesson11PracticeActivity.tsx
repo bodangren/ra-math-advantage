@@ -28,6 +28,7 @@ import {
 import {
   getLessonPracticeReceipt,
   LESSON_PRACTICE_CHANGED,
+  LESSON_SIGN_IN_REQUIRED,
   type LessonActivitySubmitResult,
   type LessonPracticeReceipt,
 } from "@/lib/activities/submission";
@@ -84,6 +85,7 @@ type Props = Lesson11PublicProps & {
   onOpenCheck?: (index: number, href: string) => void;
   optionalCheck?: { number: number; title: string };
   practiceOnly?: boolean;
+  lessonUser?: string;
   activityId: string;
   mode: "teaching" | "guided" | "practice";
   onSubmit?: (payload: unknown) => LessonActivitySubmitResult | Promise<LessonActivitySubmitResult>;
@@ -154,9 +156,22 @@ function domainEndpoint(ray: DomainRay, expression: string): Point | null {
   return { x: ray.endpoint, y, type: ray.closed ? "closedEndpoint" : "openEndpoint" };
 }
 
+function signInMessage(action: string) {
+  return (
+    <>
+      Keep this tab open.{" "}
+      <a className="underline" href="/auth/login" target="_blank" rel="noreferrer">
+        Sign in with the same account
+      </a>{" "}
+      in a new tab. Then return here and select {action}.
+    </>
+  );
+}
+
 export function Lesson11PracticeActivity({
   optionalCheck,
   practiceOnly,
+  lessonUser,
   onOpenCheck,
   activityId,
   mode,
@@ -204,7 +219,7 @@ export function Lesson11PracticeActivity({
   const [startedVerification, setShowVerification] = useState(false);
   const [sending, setSending] = useState(false);
   const [saved, setSaved] = useState(false);
-  const [failure, setFailure] = useState<"changed" | "retry">();
+  const [failure, setFailure] = useState<"changed" | "retry" | "sign-in">();
   const [draftZeroResult, setZeroResult] = useState<number | null>();
   const [draftSimulationSeed, setSimulationSeed] = useState<number>();
   const [calculatedNormal, setCalculatedNormal] = useState(false);
@@ -219,7 +234,7 @@ export function Lesson11PracticeActivity({
   const teaching = mode === "teaching";
   const [receipt, setReceipt] = useState<LessonPracticeReceipt>();
   const restoreSubmission = Boolean(onSubmissionRestored) && !teaching;
-  const [readStatus, setReadStatus] = useState<"loading" | "ready" | "error">(
+  const [readStatus, setReadStatus] = useState<"loading" | "ready" | "error" | "sign-in">(
     restoreSubmission ? "loading" : "ready",
   );
   const [readAttempt, setReadAttempt] = useState(0);
@@ -232,20 +247,25 @@ export function Lesson11PracticeActivity({
   useEffect(() => {
     if (!restoreSubmission) return;
     let cancelled = false;
-    void getLessonPracticeReceipt(activityId).then(
+    void getLessonPracticeReceipt(activityId, lessonUser).then(
       (result) => {
         if (cancelled) return;
         if (result) restore(result);
         setReadStatus("ready");
       },
-      () => {
-        if (!cancelled) setReadStatus("error");
+      (error) => {
+        if (!cancelled)
+          setReadStatus(
+            error instanceof Error && error.message === LESSON_SIGN_IN_REQUIRED
+              ? "sign-in"
+              : "error",
+          );
       },
     );
     return () => {
       cancelled = true;
     };
-  }, [activityId, readAttempt, restoreSubmission]);
+  }, [activityId, lessonUser, readAttempt, restoreSubmission]);
 
   useEffect(() => {
     // Move to the result only after this student submits. Restoring a lesson must keep focus.
@@ -933,9 +953,12 @@ export function Lesson11PracticeActivity({
       setSaved(true);
       onComplete?.();
     } catch (error) {
-      setFailure(
-        error instanceof Error && error.message === LESSON_PRACTICE_CHANGED ? "changed" : "retry",
-      );
+      if (error instanceof Error && error.message === LESSON_SIGN_IN_REQUIRED)
+        setFailure("sign-in");
+      else
+        setFailure(
+          error instanceof Error && error.message === LESSON_PRACTICE_CHANGED ? "changed" : "retry",
+        );
     } finally {
       setSending(false);
     }
@@ -1604,9 +1627,13 @@ export function Lesson11PracticeActivity({
         />
       )}
       {readStatus === "loading" && <p role="status">Loading saved responses…</p>}
-      {readStatus === "error" && (
+      {(readStatus === "error" || readStatus === "sign-in") && (
         <div role="alert">
-          <p>We could not load your saved responses.</p>
+          <p>
+            {readStatus === "sign-in"
+              ? signInMessage("Retry loading")
+              : "We could not load your saved responses."}
+          </p>
           <button
             type="button"
             className="underline"
@@ -1835,7 +1862,11 @@ export function Lesson11PracticeActivity({
           type="submit"
           disabled={!complete || sending || failure === "changed" || readStatus !== "ready"}
         >
-          {sending ? "Sending…" : failure === "retry" ? "Retry submission" : "Submit responses"}
+          {sending
+            ? "Sending…"
+            : failure === "retry" || failure === "sign-in"
+              ? "Retry submission"
+              : "Submit responses"}
         </button>
       )}
       {restoreSubmission &&
@@ -1863,7 +1894,9 @@ export function Lesson11PracticeActivity({
         <p role="alert">
           {failure === "changed"
             ? LESSON_PRACTICE_CHANGED
-            : "We could not save your responses. Try again."}
+            : failure === "sign-in"
+              ? signInMessage("Retry submission")
+              : "We could not save your responses. Try again."}
         </p>
       )}
       {mode === "practice" && !receipt?.superseded && receipt?.comparison && (

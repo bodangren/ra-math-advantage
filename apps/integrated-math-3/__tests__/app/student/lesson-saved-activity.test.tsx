@@ -237,6 +237,102 @@ it.each(
   expect(screen.queryByRole("region", { name: "Optional practice" })).toBeNull();
 });
 
+it("keeps graph work through a sign-in retry and separates access and server errors", async () => {
+  const { fetchInternalQuery } = await import("@/lib/convex/server");
+  const actual = await vi.importActual<typeof import("@/lib/activities/submission")>(
+    "@/lib/activities/submission",
+  );
+  const save = vi.mocked(submitActivity).mockReset().mockImplementation(actual.submitActivity);
+  vi.mocked(fetchInternalQuery).mockResolvedValueOnce({
+    lessonTitle: "Graph a function",
+    unitNumber: 1,
+    lessonNumber: 1,
+    phases: [
+      {
+        phaseId: "guided",
+        phaseNumber: 5,
+        phaseType: "guided_practice",
+        status: "current",
+        sections: [
+          {
+            id: "graph",
+            sequenceOrder: 1,
+            sectionType: "activity",
+            content: {
+              activityId: "activities:graph",
+              componentKey: "lesson-1-1-practice",
+              stableActivityId: "math.im3.lesson.1.1.example-1.guided",
+              activityProps: {
+                fields: [{ id: "vertex", label: "Vertex" }],
+                graph: { domain: [-2, 6], range: [-5, 15], coordinateEntry: true },
+                plot: true,
+                pointCount: 1,
+              },
+            },
+          },
+        ],
+      },
+    ],
+  });
+  const answers = { vertex: "(2,-3)", plot: [{ x: 2, y: -3 }] };
+  const calls = vi
+    .spyOn(globalThis, "fetch")
+    .mockResolvedValueOnce(new Response(null, { status: 401 }))
+    .mockResolvedValueOnce(Response.json({ receipt: null }))
+    .mockResolvedValueOnce(new Response(null, { status: 401 }))
+    .mockResolvedValueOnce(Response.json({ error: "Forbidden" }, { status: 403 }))
+    .mockResolvedValueOnce(Response.json({ error: "Server error" }, { status: 500 }))
+    .mockResolvedValueOnce(
+      Response.json({
+        submissionId: "saved",
+        receipt: { score: 2, maxScore: 2, answers, parts: [] },
+      }),
+    );
+  const login = { name: "Sign in with the same account" };
+  try {
+    render(
+      await StudentLessonPage({ params: Promise.resolve({ lessonSlug: "module-1-lesson-1" }) }),
+    );
+    const load = await screen.findByRole("button", { name: "Retry loading" }, { timeout: 10000 });
+    expect(screen.getByRole("link", login)).toHaveAttribute("href", "/auth/login");
+    fireEvent.click(load);
+    await waitFor(() => expect(screen.getByLabelText("Vertex")).toBeEnabled());
+    for (const [label, value] of [
+      ["Vertex", answers.vertex],
+      ["x-coordinate", "2"],
+      ["y-coordinate", "-3"],
+    ]) {
+      fireEvent.change(screen.getByLabelText(label), { target: { value } });
+    }
+    fireEvent.click(screen.getByRole("button", { name: "Plot point" }));
+    fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+    const link = await screen.findByRole("link", login);
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noreferrer");
+    expect(screen.getByLabelText("Vertex")).toHaveValue(answers.vertex);
+    expect(screen.getByLabelText("Vertex")).toBeDisabled();
+    expect(screen.getByText("1 of 1 points plotted")).toBeVisible();
+    for (const status of [403, 500]) {
+      fireEvent.click(screen.getByRole("button", { name: "Retry submission" }));
+      expect(await screen.findByText("We could not save your responses. Try again.")).toBeVisible();
+      expect(screen.queryByRole("link", login), String(status)).toBeNull();
+    }
+    fireEvent.click(screen.getByRole("button", { name: "Retry submission" }));
+    expect(await screen.findByText("Score 2 of 2")).toBeVisible();
+    expect(calls).toHaveBeenCalledTimes(6);
+    for (const [, options] of calls.mock.calls)
+      expect(new Headers(options?.headers).get("x-lesson-user")).toBe("profiles:learner");
+    const first = calls.mock.calls[2][1];
+    expect(JSON.parse(String(first?.body)).answers).toEqual(answers);
+    expect(first?.body).not.toContain("profiles:learner");
+    expect(new Headers(first?.headers).get("Idempotency-Key")).toBeTruthy();
+    for (const [, options] of calls.mock.calls.slice(3)) expect(options).toEqual(first);
+  } finally {
+    save.mockReset();
+    calls.mockRestore();
+  }
+});
+
 it.each([
   [1, 3, 5, "independent", true],
   [4, 4, 1, "independent", true],

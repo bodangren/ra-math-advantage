@@ -11,6 +11,7 @@ import {
 
 export const LESSON_PRACTICE_CHANGED =
   "This exercise does not match the answer key. Ask your teacher to check the lesson.";
+export const LESSON_SIGN_IN_REQUIRED = "Sign in with the same account.";
 
 export type PracticeMode = z.infer<typeof practiceModeSchema>;
 export type PracticeSubmissionStatus = z.infer<typeof practiceSubmissionStatusSchema>;
@@ -141,6 +142,7 @@ export const startQuadraticFormulaAttempt = (activityId: string, mode: Quadratic
 
 export interface SubmitActivityInput {
   activityId: string;
+  lessonUser?: string;
   mode: PracticeMode;
   answers: Record<string, unknown>;
   attemptNumber: number;
@@ -401,10 +403,13 @@ export async function getSelectedWorkedAcknowledgement(activityId: string): Prom
 
 export async function getLessonPracticeReceipt(
   activityId: string,
+  lessonUser?: string,
 ): Promise<LessonPracticeReceipt | null> {
-  const response = await fetch(
-    `/api/activities/submit?activityId=${encodeURIComponent(activityId)}`,
-  );
+  const url = `/api/activities/submit?activityId=${encodeURIComponent(activityId)}`;
+  const response = lessonUser
+    ? await fetch(url, { headers: { "x-lesson-user": lessonUser } })
+    : await fetch(url);
+  if (lessonUser && response.status === 401) throw new Error(LESSON_SIGN_IN_REQUIRED);
   if (!response.ok) throw new Error("Failed to load saved responses");
   const { receipt } = await response.json();
   return receipt ?? null;
@@ -435,11 +440,15 @@ export async function submitActivity(input: SubmitActivityInput): Promise<Submit
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        ...(input.lessonUser ? { "x-lesson-user": input.lessonUser } : {}),
         ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}),
       },
       body: JSON.stringify(envelope),
     });
 
+    if (input.lessonUser && response.status === 401) {
+      return { success: false, error: LESSON_SIGN_IN_REQUIRED, idempotencyKey };
+    }
     const data = await response.json();
     if (!response.ok) {
       return {

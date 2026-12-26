@@ -161,6 +161,17 @@ describe("POST /api/activities/submit", () => {
     ]);
   });
 
+  it("keeps a lesson retry with the learner who opened it", async () => {
+    const request = makeRequest(GENERIC_ENVELOPE);
+    request.headers.set("x-lesson-user", SERVER_LEARNER_ID);
+    mocks.requireStudentRequestClaims.mockResolvedValueOnce({ sub: "another-student" });
+    expect((await POST(request.clone())).status).toBe(401);
+    expect(mocks.fetchInternalMutation).not.toHaveBeenCalled();
+    expect((await POST(request)).status).toBe(200);
+    expect(mocks.fetchInternalMutation).toHaveBeenCalledTimes(1);
+    expect(mocks.fetchInternalMutation.mock.calls[0][1].userId).toBe(SERVER_LEARNER_ID);
+  });
+
   it("rejects a missing idempotency key before the mutation", async () => {
     const response = await POST(makeRequest(GENERIC_ENVELOPE, null));
 
@@ -301,6 +312,18 @@ describe("GET /api/activities/submit", () => {
       userId: SERVER_LEARNER_ID,
       activityId: "activity",
     });
+  });
+
+  it("does not restore a different learner's graph in an open lesson", async () => {
+    mocks.fetchInternalQuery.mockClear();
+    mocks.requireStudentRequestClaims.mockResolvedValue({ sub: "another-student" });
+    const response = await GET(
+      new Request("http://localhost/api/activities/submit?activityId=activity", {
+        headers: { "x-lesson-user": SERVER_LEARNER_ID },
+      }),
+    );
+    expect(response.status).toBe(401);
+    expect(mocks.fetchInternalQuery).not.toHaveBeenCalled();
   });
 
   it("returns the authentication response before reading a receipt", async () => {

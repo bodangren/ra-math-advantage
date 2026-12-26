@@ -13,8 +13,18 @@ const IDEMPOTENCY_CONFLICT = "idempotency_conflict";
 const WRAPPED_IDEMPOTENCY_CONFLICT =
   /^\[Request ID: [0-9a-f]+\] Server Error\r?\nUncaught Error: idempotency_conflict(?:\r?\n|$)/;
 
-export async function GET(request: Request) {
+async function lessonStudent(request: Request) {
   const claims = await requireStudentRequestClaims(request);
+  if (claims instanceof Response) return claims;
+  // A graph can stay open while another tab changes accounts.
+  const lessonUser = request.headers.get("x-lesson-user");
+  if (lessonUser !== null && lessonUser !== claims.sub)
+    return NextResponse.json({ error: "Sign in with the same account." }, { status: 401 });
+  return claims;
+}
+
+export async function GET(request: Request) {
+  const claims = await lessonStudent(request);
   if (claims instanceof Response) return claims;
 
   const activityId = new URL(request.url).searchParams.get("activityId")?.trim();
@@ -43,7 +53,7 @@ export async function GET(request: Request) {
  * @returns {JSX.Element} A JSON response with the submission result or an error.
  */
 export async function POST(request: Request) {
-  const authResult = await requireStudentRequestClaims(request);
+  const authResult = await lessonStudent(request);
 
   if (authResult instanceof Response) {
     return authResult;
