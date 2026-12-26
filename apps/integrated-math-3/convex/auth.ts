@@ -1,3 +1,4 @@
+import { matchesVerifiedCredential } from "@math-platform/core-auth/password-policy";
 import {
   internalMutation,
   internalQuery,
@@ -15,12 +16,25 @@ const roleValidator = v.union(
 );
 const PASSWORD_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
 
+const passwordCredential = v.object({
+  id: v.id("auth_credentials"),
+  profileId: v.id("profiles"),
+  username: v.string(),
+  role: roleValidator,
+  organizationId: v.id("organizations"),
+  passwordHash: v.string(),
+  passwordSalt: v.string(),
+  passwordHashIterations: v.number(),
+  isActive: v.boolean(),
+});
+
 /**
  * Internal query that looks up an active auth credential by username.
  * Returns `null` when the credential is missing or inactive.
  * @returns {Promise<{ id: Id<"auth_credentials">; profileId: Id<"profiles">; username: string; role: 'student'|'teacher'|'admin'|'parent'; organizationId: Id<"organizations">; passwordHash: string; passwordSalt: string; passwordHashIterations: number } | null>} The credential payload, or null
  */
 export const getCredentialByUsername = internalQuery({
+  returns: v.union(v.null(), passwordCredential),
   args: {
     username: v.string(),
   },
@@ -892,58 +906,36 @@ export const resetStudentPassword = internalMutation({
   },
 });
 
-/**
- * Internal mutation that lets a user change their own password. The user
- * must have an active `auth_credentials` row; otherwise the mutation
- * returns `profile_not_found` / `credential_not_found`. Stamps the change
- * in the profile metadata as `lastPasswordChangedAt`.
- * @returns {Promise<{ ok: true; profileId: Id<"profiles">; username: string; role: 'student'|'teacher'|'admin'|'parent' } | { ok: false; reason: 'profile_not_found' | 'credential_not_found' }>} Result discriminator with the updated profile identity
- */
 export const changeOwnPassword = internalMutation({
   args: {
-    profileId: v.id("profiles"),
+    expected: passwordCredential,
     passwordHash: v.string(),
     passwordSalt: v.string(),
     passwordHashIterations: v.number(),
   },
-  handler: async (ctx, args) => {
-    const profile = await ctx.db.get(args.profileId);
-    if (!profile) {
-      return { ok: false as const, reason: "profile_not_found" as const };
-    }
-
-    const credential = await ctx.db
+  returns: v.object({ ok: v.boolean() }),
+  handler: async (ctx, { expected, ...fields }) => {
+    const profile = await ctx.db.get(expected.profileId);
+    const [credential, duplicate] = await ctx.db
       .query("auth_credentials")
-      .withIndex("by_profile", (q) => q.eq("profileId", args.profileId))
-      .unique();
-
-    if (!credential || !credential.isActive) {
-      return { ok: false as const, reason: "credential_not_found" as const };
-    }
-
+      .withIndex("by_profile", (q) => q.eq("profileId", expected.profileId))
+      .take(2);
+    if (
+      !profile ||
+      !credential ||
+      duplicate ||
+      !matchesVerifiedCredential(profile, credential, expected)
+    )
+      return { ok: false };
     const now = Date.now();
-
-    await ctx.db.patch(credential._id, {
-      passwordHash: args.passwordHash,
-      passwordSalt: args.passwordSalt,
-      passwordHashIterations: args.passwordHashIterations,
-      updatedAt: now,
-    });
-
-    const existingMetadata = asMetadataRecord(profile.metadata);
+    await ctx.db.patch(credential._id, { ...fields, updatedAt: now });
     await ctx.db.patch(profile._id, {
       metadata: {
-        ...existingMetadata,
+        ...asMetadataRecord(profile.metadata),
         lastPasswordChangedAt: new Date(now).toISOString(),
       },
       updatedAt: now,
     });
-
-    return {
-      ok: true as const,
-      profileId: profile._id,
-      username: profile.username,
-      role: profile.role,
-    };
+    return { ok: true };
   },
 });

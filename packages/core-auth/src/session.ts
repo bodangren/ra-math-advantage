@@ -1,7 +1,8 @@
 import { classAlphabet } from "./class-code";
 import { PASSWORD_ALPHABET } from "./constants";
 
-export type UserRole = "student" | "teacher" | "admin" | "parent";
+import type { UserRole } from "./password-policy";
+export type { UserRole } from "./password-policy";
 
 export interface SessionClaims {
   sub: string;

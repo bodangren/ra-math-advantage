@@ -1,4 +1,4 @@
-import type { UserRole } from "./session";
+export type UserRole = "student" | "teacher" | "admin" | "parent";
 
 /**
  * Returns the password requirement text for a given user role.
@@ -41,4 +41,40 @@ export function validatePasswordForRole(role: UserRole, password: string): strin
   }
 
   return null;
+}
+
+type Owner = { username: string; role: UserRole; organizationId: string };
+type PasswordFields = {
+  passwordHash: string;
+  passwordSalt: string;
+  passwordHashIterations: number;
+};
+export type VerifiedCredential = Owner &
+  PasswordFields & {
+    id: string;
+    profileId: string;
+    isActive?: boolean;
+  };
+
+/** Compare the verified account with current records inside the password write. */
+export function matchesVerifiedCredential(
+  profile: Owner & { _id: string },
+  credential: Owner & PasswordFields & { _id: string; profileId: string; isActive: boolean },
+  expected: VerifiedCredential,
+) {
+  return (
+    credential.isActive &&
+    profile._id === expected.profileId &&
+    credential._id === expected.id &&
+    credential.profileId === expected.profileId &&
+    [profile, credential].every(
+      (row) =>
+        row.username === expected.username &&
+        row.role === expected.role &&
+        row.organizationId === expected.organizationId,
+    ) &&
+    credential.passwordHash === expected.passwordHash &&
+    credential.passwordSalt === expected.passwordSalt &&
+    credential.passwordHashIterations === expected.passwordHashIterations
+  );
 }

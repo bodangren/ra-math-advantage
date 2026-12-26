@@ -1,3 +1,4 @@
+import { matchesVerifiedCredential } from "@math-platform/core-auth/password-policy";
 import { normalizeClassCode } from "@math-platform/core-auth/class-code";
 import { internalMutation, internalQuery } from "./_generated/server";
 import { v } from "convex/values";
@@ -6,21 +7,20 @@ import type { Id } from "./_generated/dataModel";
 
 const roleValidator = v.union(v.literal("student"), v.literal("teacher"), v.literal("admin"));
 
+const passwordCredential = v.object({
+  id: v.id("auth_credentials"),
+  profileId: v.id("profiles"),
+  username: v.string(),
+  role: roleValidator,
+  organizationId: v.id("organizations"),
+  passwordHash: v.string(),
+  passwordSalt: v.string(),
+  passwordHashIterations: v.number(),
+});
+
 export const getCredentialByUsername = internalQuery({
   args: { username: v.string() },
-  returns: v.union(
-    v.null(),
-    v.object({
-      id: v.id("auth_credentials"),
-      profileId: v.id("profiles"),
-      username: v.string(),
-      role: roleValidator,
-      organizationId: v.id("organizations"),
-      passwordHash: v.string(),
-      passwordSalt: v.string(),
-      passwordHashIterations: v.number(),
-    }),
-  ),
+  returns: v.union(v.null(), passwordCredential),
   handler: async (ctx, args) => {
     const credential = await ctx.db
       .query("auth_credentials")
@@ -355,3 +355,30 @@ export async function consumeAttempt(
   }
   return { allowed: true };
 }
+
+export const changeOwnPassword = internalMutation({
+  args: {
+    expected: passwordCredential,
+    passwordHash: v.string(),
+    passwordSalt: v.string(),
+    passwordHashIterations: v.number(),
+  },
+  returns: v.object({ ok: v.boolean() }),
+  handler: async (ctx, { expected, ...fields }) => {
+    const profile = await ctx.db.get(expected.profileId);
+    const [credential, duplicate] = await ctx.db
+      .query("auth_credentials")
+      .withIndex("by_profile", (q) => q.eq("profileId", expected.profileId))
+      .take(2);
+    if (
+      !profile ||
+      !credential ||
+      duplicate ||
+      !matchesVerifiedCredential(profile, credential, expected)
+    )
+      return { ok: false };
+    const now = Date.now();
+    await ctx.db.patch(credential._id, { ...fields, updatedAt: now });
+    return { ok: true };
+  },
+});

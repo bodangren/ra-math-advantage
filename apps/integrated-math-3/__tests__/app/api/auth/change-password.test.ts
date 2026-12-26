@@ -3,10 +3,6 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 const mockRequireActiveRequestSessionClaims = vi.fn();
 const mockFetchInternalQuery = vi.fn();
 const mockFetchInternalMutation = vi.fn();
-const mockVerifyPassword = vi.fn();
-const mockHashPassword = vi.fn();
-const mockGeneratePasswordSalt = vi.fn();
-
 vi.mock("@/lib/auth/server", () => ({
   requireActiveRequestSessionClaims: mockRequireActiveRequestSessionClaims,
 }));
@@ -20,27 +16,34 @@ vi.mock("@/lib/convex/server", () => ({
     },
   },
 }));
-vi.mock("@math-platform/core-auth", () => ({
-  verifyPassword: mockVerifyPassword,
-  hashPassword: mockHashPassword,
-  generatePasswordSalt: mockGeneratePasswordSalt,
-  PASSWORD_HASH_ITERATIONS: 120000,
-  validatePasswordForRole: vi.fn(() => null),
-  getPasswordRequirementText: vi.fn(() => "At least 8 characters"),
-}));
-
+import {
+  generatePasswordSalt,
+  hashPassword,
+  PASSWORD_HASH_ITERATIONS,
+} from "@math-platform/core-auth";
+const identity = { sub: "p1", username: "alice", role: "student", organizationId: "school" };
+const passwordSalt = generatePasswordSalt();
+const credential = {
+  id: "credential",
+  profileId: "p1",
+  username: "alice",
+  role: "student",
+  organizationId: "school",
+  isActive: true,
+  passwordHash: await hashPassword("correct", passwordSalt, PASSWORD_HASH_ITERATIONS),
+  passwordSalt,
+  passwordHashIterations: PASSWORD_HASH_ITERATIONS,
+};
 const makeRequest = (body: unknown) =>
   new Request("http://localhost/api/auth/change-password", {
     method: "POST",
     body: JSON.stringify(body),
-    headers: { "Content-Type": "application/json" },
+    headers: { origin: "http://localhost", "Content-Type": "application/json" },
   });
 
 describe("POST /api/auth/change-password", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    mockGeneratePasswordSalt.mockReturnValue("new-salt");
-    mockHashPassword.mockResolvedValue("new-hash");
   });
 
   it("returns 401 when not authenticated", async () => {
@@ -55,11 +58,7 @@ describe("POST /api/auth/change-password", () => {
   });
 
   it("returns 400 when passwords do not match", async () => {
-    mockRequireActiveRequestSessionClaims.mockResolvedValue({
-      sub: "p1",
-      username: "alice",
-      role: "student",
-    });
+    mockRequireActiveRequestSessionClaims.mockResolvedValue(identity);
     const { POST } = await import("@/app/api/auth/change-password/route");
     const res = await POST(
       makeRequest({ currentPassword: "old", newPassword: "new1", confirmPassword: "new2" }),
@@ -68,18 +67,8 @@ describe("POST /api/auth/change-password", () => {
   });
 
   it("returns 403 when current password is wrong", async () => {
-    mockRequireActiveRequestSessionClaims.mockResolvedValue({
-      sub: "p1",
-      username: "alice",
-      role: "student",
-    });
-    mockFetchInternalQuery.mockResolvedValue({
-      profileId: "p1",
-      passwordHash: "hash",
-      passwordSalt: "salt",
-      passwordHashIterations: 120000,
-    });
-    mockVerifyPassword.mockResolvedValue(false);
+    mockRequireActiveRequestSessionClaims.mockResolvedValue(identity);
+    mockFetchInternalQuery.mockResolvedValue(credential);
     const { POST } = await import("@/app/api/auth/change-password/route");
     const res = await POST(
       makeRequest({
@@ -92,18 +81,8 @@ describe("POST /api/auth/change-password", () => {
   });
 
   it("returns 200 when password changed successfully", async () => {
-    mockRequireActiveRequestSessionClaims.mockResolvedValue({
-      sub: "p1",
-      username: "alice",
-      role: "student",
-    });
-    mockFetchInternalQuery.mockResolvedValue({
-      profileId: "p1",
-      passwordHash: "hash",
-      passwordSalt: "salt",
-      passwordHashIterations: 120000,
-    });
-    mockVerifyPassword.mockResolvedValue(true);
+    mockRequireActiveRequestSessionClaims.mockResolvedValue(identity);
+    mockFetchInternalQuery.mockResolvedValue(credential);
     mockFetchInternalMutation.mockResolvedValue({ ok: true, username: "alice" });
     const { POST } = await import("@/app/api/auth/change-password/route");
     const res = await POST(
@@ -116,5 +95,48 @@ describe("POST /api/auth/change-password", () => {
     expect(res.status).toBe(200);
     const body = await res.json();
     expect(body.ok).toBe(true);
+    const [ref, args] = mockFetchInternalMutation.mock.calls[0];
+    expect(ref).toBe("auth:changeOwnPassword");
+    expect(args.expected).toEqual(credential);
+    const { changeOwnPassword } = await import("@/convex/auth");
+    const patch = vi.fn();
+    const profile = {
+      _id: "p1",
+      username: "alice",
+      role: "student",
+      organizationId: "school",
+      metadata: { keep: true },
+    };
+    const row = { ...credential, _id: credential.id };
+    const query = {
+      withIndex(
+        index: string,
+        select: (q: { eq: (field: string, id: string) => void }) => unknown,
+      ) {
+        expect(index).toBe("by_profile");
+        const eq = vi.fn();
+        select({ eq });
+        expect(eq).toHaveBeenCalledWith("profileId", profile._id);
+        return { take: async () => [row] };
+      },
+    };
+    const ctx = { db: { get: async () => profile, query: () => query, patch } };
+    const invoke = () =>
+      (
+        changeOwnPassword as unknown as {
+          _handler: (ctx: unknown, args: unknown) => Promise<unknown>;
+        }
+      )._handler(ctx, args);
+    row.passwordHash = "newer";
+    expect(await invoke()).toMatchObject({ ok: false });
+    expect(patch).not.toHaveBeenCalled();
+    row.passwordHash = credential.passwordHash;
+    expect(await invoke()).toMatchObject({ ok: true });
+    expect(patch).toHaveBeenCalledWith(
+      "p1",
+      expect.objectContaining({
+        metadata: { keep: true, lastPasswordChangedAt: expect.any(String) },
+      }),
+    );
   });
 });

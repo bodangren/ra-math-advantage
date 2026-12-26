@@ -36,3 +36,4 @@ export type {
   SessionTokenVerifier,
 } from "./request-guards";
 export { resetStudentPasswordResponse } from "./student-password";
+export { changePasswordResponse } from "./change-password";
