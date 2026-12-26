@@ -143,6 +143,18 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Recover an unsaved IM1 or IM2 answer on 27 December
+
+If the lesson asks you to sign in after you enter an answer, keep the lesson tab open. Reloading can remove the unsaved answer.
+
+1. Select **Sign in again** in IM1 or **Sign in with the same account** in IM2. The link opens a new tab.
+2. Use the account that opened the lesson.
+3. Return to the lesson tab. Check your answer.
+4. Select **Check answer**. For an IM2 practice question, select **Check practice answer**. If you were saving phase progress, select **Complete this phase**.
+5. Wait for the result before you leave the lesson.
+
+Signing in does not submit an answer. If you used a different account, sign out in the second tab. Repeat the steps with the original account. Do not enter a second student's work in the open lesson.
+
 ### Check keyboard input and an earlier retry on 27 December
 
 Check the requested form before you assign more practice. In these activities, students can enter full-width digits and signs. The grader checks the value and the required form. The teacher can review the saved answer.
