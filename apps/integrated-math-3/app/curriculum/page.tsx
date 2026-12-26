@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { fetchQuery, api } from '@/lib/convex/server';
+import { getModuleConfig } from '@/lib/practice-tests/modules';
 
 // A new publication can change the public catalog without a Worker deployment.
 export const dynamic = 'force-dynamic';
@@ -26,7 +27,9 @@ interface CurriculumUnit {
  * @returns {JSX.Element} The rendered curriculum page JSX.
  */
 export default async function CurriculumPage() {
-  const units: CurriculumUnit[] = await fetchQuery(api.public.getCurriculum, {});
+  const published: CurriculumUnit[] = await fetchQuery(api.public.getCurriculum, {});
+  // Module 0 contains class assignments outside the course sequence.
+  const units = published.filter((unit) => unit.unitNumber !== 0);
 
   return (
     <div className="min-h-screen bg-background">
@@ -41,7 +44,7 @@ export default async function CurriculumPage() {
             Curriculum
           </h1>
           <p className="text-lg md:text-xl text-white/70 leading-relaxed">
-            {units.length} modules across a full-year course covering algebra, functions,
+            {units.length} module{units.length === 1 ? '' : 's'} across a full-year course covering algebra, functions,
             statistics, and trigonometry.
           </p>
         </div>
@@ -58,9 +61,6 @@ export default async function CurriculumPage() {
               aria-labelledby={`module-${unit.unitNumber}`}
               className="group relative p-8 bg-card text-card-foreground rounded-lg border border-border hover:border-primary/50 transition-all duration-300"
             >
-              <div aria-hidden="true" className="absolute top-6 right-6 font-mono-num text-6xl font-bold text-primary/10 group-hover:text-primary/20 transition-colors">
-                {String(unit.unitNumber).padStart(2, '0')}
-              </div>
               <div className="relative space-y-4">
                 <div className="flex items-center gap-3">
                   <span className="font-mono-num text-sm font-semibold text-primary">
@@ -69,7 +69,7 @@ export default async function CurriculumPage() {
                   <span className="w-8 h-[1px] bg-border" />
                 </div>
                 <h2 id={`module-${unit.unitNumber}`} className="font-display text-2xl font-semibold">
-                  {unit.title}
+                  {getModuleConfig(unit.unitNumber)?.title ?? unit.title}
                 </h2>
                 {unit.description && (
                   <p className="text-card-foreground/90 leading-relaxed">
@@ -84,8 +84,8 @@ export default async function CurriculumPage() {
                     <ul className="space-y-2">
                       {unit.lessons.slice(0, 4).map((lesson) => (
                         <li key={lesson.id} className="flex items-center gap-3 text-sm text-card-foreground/90">
-                          <span className="font-mono-num text-xs text-card-foreground/90 w-10">
-                            {unit.unitNumber}.{lesson.orderIndex}
+                          <span className="font-mono-num text-xs text-card-foreground/90 shrink-0">
+                            Lesson {unit.unitNumber}.{lesson.orderIndex}
                           </span>
                           <span className="text-card-foreground">
                             {lesson.title}
@@ -94,7 +94,7 @@ export default async function CurriculumPage() {
                       ))}
                       {unit.lessons.length > 4 && (
                         <li className="text-sm text-card-foreground/90 italic">
-                          +{unit.lessons.length - 4} more lessons
+                          {unit.lessons.length - 4} more lesson{unit.lessons.length === 5 ? '' : 's'}
                         </li>
                       )}
                     </ul>

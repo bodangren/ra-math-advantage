@@ -4,8 +4,17 @@ import { render, screen } from "@testing-library/react";
 vi.mock("@/lib/convex/server", () => ({
   fetchQuery: vi.fn().mockResolvedValue([
     {
+      unitNumber: 0,
+      title: "Unit 0",
+      description: "",
+      objectives: [],
+      lessons: [
+        { id: "custom", title: "Class activity", slug: "custom", description: null, orderIndex: 0 },
+      ],
+    },
+    {
       unitNumber: 1,
-      title: "Quadratic Functions",
+      title: "Unit 1",
       description: "Explore quadratic functions and complex numbers.",
       objectives: ["Solve quadratics", "Work with complex numbers"],
       lessons: [
@@ -50,26 +59,35 @@ describe("CurriculumPage", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/curriculum/i);
   });
 
-  it("renders unit titles from data", async () => {
+  it("uses practice test names for numbered modules and labels the lessons", async () => {
     const { default: CurriculumPage } = await import("@/app/curriculum/page");
     const jsx = await CurriculumPage();
     render(jsx);
-    expect(screen.getAllByText(/quadratic functions/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/polynomials/i).length).toBeGreaterThan(0);
+    expect(
+      screen.getByRole("heading", { name: "Quadratic Functions and Complex Numbers" }),
+    ).toBeVisible();
+    expect(
+      screen.getByRole("heading", { name: "Polynomials and Polynomial Functions" }),
+    ).toBeVisible();
+    expect(screen.getByText("Module 1")).toBeVisible();
+    expect(screen.getByText("Lesson 1.1")).toBeVisible();
+    expect(screen.queryByText(/^Unit \d+$/)).toBeNull();
   });
 
   it("uses the active theme for each module and its lessons", async () => {
     const { default: CurriculumPage } = await import("@/app/curriculum/page");
     render(await CurriculumPage());
     const modules = screen.getAllByRole("article");
+    expect(screen.queryByText("Class activity")).toBeNull();
+    expect(screen.getByText(/2 modules across/)).toBeVisible();
     expect(modules).toHaveLength(2);
     for (const card of modules) {
       expect(card).toHaveClass("bg-card", "text-card-foreground");
       expect(card).not.toHaveClass("bg-white");
     }
-    expect(screen.getByRole("article", { name: "Quadratic Functions" })).toHaveTextContent(
-      "Intro to Quadratics",
-    );
+    expect(
+      screen.getByRole("article", { name: "Quadratic Functions and Complex Numbers" }),
+    ).toHaveTextContent("Intro to Quadratics");
   });
 
   it("renders lesson titles", async () => {

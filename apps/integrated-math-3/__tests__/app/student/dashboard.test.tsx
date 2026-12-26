@@ -38,7 +38,7 @@ vi.mock("@/lib/convex/server", () => ({
     return Promise.resolve([
       {
         unitNumber: 1,
-        unitTitle: "Quadratic Functions",
+        unitTitle: "Unit 1",
         lessons: [
           {
             id: "l1",
@@ -150,11 +150,16 @@ describe("StudentDashboardPage", () => {
     expect(screen.getByRole("link", { name: "Study Hub" })).toBeVisible();
   });
 
-  it("renders unit section", async () => {
+  it("uses the practice test module name and labels lesson progress", async () => {
     const { default: DashboardPage } = await import("@/app/student/dashboard/page");
     const jsx = await DashboardPage();
     render(jsx);
-    expect(screen.getByRole("heading", { name: /quadratic functions/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", {
+        name: "Module 1 · Quadratic Functions and Complex Numbers 0 of 3 lessons",
+      }),
+    ).toBeVisible();
+    expect(screen.queryByText(/Unit 1/)).toBeNull();
   });
 
   it("shows locked lessons as unavailable without creating a navigation target", async () => {
@@ -166,15 +171,17 @@ describe("StudentDashboardPage", () => {
     const locked = list.getByRole("link", { name: /graph quadratic functions/i });
 
     expect(available).toHaveAttribute("href", "/student/lesson/module-1-lesson-1");
-    expect(available).toHaveTextContent("1.1");
+    expect(available).toHaveAccessibleName("Lesson 1.1 Intro 0 of 6 steps");
     expect(available).toHaveAttribute("data-testid", "student-dashboard-lesson-link");
     expect(locked).toHaveAttribute("data-testid", "student-dashboard-lesson-link");
     expect(locked).toHaveAttribute("aria-disabled", "true");
     expect(locked).not.toHaveAttribute("href");
     expect(locked.tabIndex).toBe(-1);
-    expect(locked).toHaveTextContent("25 min");
-    expect(locked).toHaveTextContent("0/4");
-    expect(locked).toHaveTextContent("1.2");
+    expect(locked).not.toHaveTextContent(/min/);
+    expect(locked).toHaveTextContent("0 of 4 steps");
+    expect(locked).toHaveAccessibleName(
+      "Lesson 1.2 Graph quadratic functions Finish lesson 1.1 first. 0 of 4 steps",
+    );
     expect(locked).toHaveTextContent("Finish lesson 1.1 first.");
   });
 
@@ -184,12 +191,43 @@ describe("StudentDashboardPage", () => {
     const list = within(screen.getByTestId("student-dashboard-lesson-list"));
     const assigned = list.getByRole("link", { name: /solve quadratic equations/i });
     expect(assigned).toHaveTextContent("Assigned");
-    expect(assigned).toHaveTextContent("0/5");
+    expect(assigned).toHaveTextContent("0 of 5 steps");
     expect(assigned).toHaveAttribute("href", "/student/lesson/solve-quadratics");
     expect(assigned).not.toHaveTextContent("Finish");
     expect(list.getByRole("link", { name: /graph quadratic functions/i })).not.toHaveAttribute(
       "href",
     );
+  });
+
+  it("omits assignment badges when every published lesson is assigned", async () => {
+    const { fetchInternalQuery } = await import("@/lib/convex/server");
+    const query = fetchInternalQuery as unknown as ReturnType<typeof vi.fn>;
+    const lesson = {
+      id: "intro",
+      title: "Intro",
+      unitNumber: 1,
+      slug: "module-1-lesson-1",
+      completedPhases: 0,
+      totalPhases: 1,
+      progressPercentage: 0,
+    };
+    query.mockResolvedValueOnce([
+      {
+        unitNumber: 1,
+        unitTitle: "Unit 1",
+        lessons: [
+          { ...lesson, isAssigned: true },
+          { ...lesson, id: "draft", slug: "draft", totalPhases: 0 },
+        ],
+      },
+    ]);
+    const { default: DashboardPage } = await import("@/app/student/dashboard/page");
+    render(await DashboardPage());
+    const list = within(screen.getByTestId("student-dashboard-lesson-list"));
+    expect(list.queryByText("Assigned")).toBeNull();
+    expect(list.getByText("0 of 1 lesson")).toBeVisible();
+    expect(list.getByRole("link")).toHaveTextContent("0 of 1 step");
+    expect(list.getByRole("link")).toHaveAttribute("href", "/student/lesson/module-1-lesson-1");
   });
 
   it("uses published lesson numbers across modules and keeps assigned and saved lessons open", async () => {
@@ -243,6 +281,8 @@ describe("StudentDashboardPage", () => {
       "/student/lesson/module-2-lesson-2?phase=2",
     );
     const list = within(screen.getByTestId("student-dashboard-lesson-list"));
+    expect(list.getByRole("link", { name: /Challenge/ })).toHaveTextContent("Assigned");
+    expect(list.getByRole("link", { name: /Extension/ })).not.toHaveTextContent("Assigned");
     for (const title of ["Extension", "Saved", "Challenge", "Started"]) {
       const row = list.getByRole("link", { name: new RegExp(title) });
       expect(row).toBeVisible();

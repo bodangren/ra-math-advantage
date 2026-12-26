@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { requireStudentSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
+import { getModuleConfig } from "@/lib/practice-tests/modules";
 import { buildStudentDashboardViewModel, type StudentDashboardUnit } from "@/lib/student/dashboard";
 import { DailyPracticeCard } from "@/components/student/DailyPracticeCard";
 import { RecommendedNextPanel } from "@/components/student/RecommendedNextPanel";
@@ -21,6 +22,7 @@ export default async function StudentDashboardPage() {
   const custom = vm.units.find((unit) => unit.unitNumber === 0);
   const total = vm.summary.totalLessons - (custom?.lessons.length ?? 0);
   const completed = vm.summary.completedLessons - (custom?.completedLessons ?? 0);
+  const showAssigned = vm.units.some((unit) => unit.lessons.some((lesson) => !lesson.isAssigned));
 
   const practiceStats = await fetchInternalQuery(internal.srs.dashboard.getPracticeStats, {
     studentId: claims.sub,
@@ -125,11 +127,13 @@ export default async function StudentDashboardPage() {
                 ) : (
                   <>
                     <span className="font-mono-num text-primary">Module {unit.unitNumber}</span>
-                    {unit.unitTitle !== `Unit ${unit.unitNumber}` && ` · ${unit.unitTitle}`}
+                    {" · "}
+                    {getModuleConfig(unit.unitNumber)?.title ?? unit.unitTitle}
                   </>
-                )}
-                <span className="ml-2 font-mono-num text-sm text-muted-foreground">
-                  {unit.completedLessons}/{unit.lessons.length}
+                )}{" "}
+                <span className="ml-2 inline-block font-mono-num text-sm text-muted-foreground">
+                  {unit.completedLessons} of {unit.lessons.length} lesson
+                  {unit.lessons.length === 1 ? "" : "s"}
                 </span>
               </h2>
             </summary>
@@ -154,10 +158,12 @@ export default async function StudentDashboardPage() {
                   <>
                     <span className="min-w-0 flex-1 basis-48 text-sm text-foreground">
                       {lesson.lessonNumber && (
-                        <span className="font-mono-num font-medium">{lesson.lessonNumber} </span>
-                      )}
-                      {lesson.title}
-                      {lesson.isAssigned && (
+                        <span className="font-mono-num font-medium">
+                          Lesson {lesson.lessonNumber}
+                        </span>
+                      )}{" "}
+                      {lesson.title}{" "}
+                      {showAssigned && unit.unitNumber !== 0 && lesson.isAssigned && (
                         <span className="ml-2 text-xs font-medium text-primary">Assigned</span>
                       )}
                       {lesson.lockedBy && (
@@ -165,16 +171,14 @@ export default async function StudentDashboardPage() {
                           Finish {lesson.lockedBy} first.
                         </span>
                       )}
-                    </span>
+                    </span>{" "}
                     <span className="flex items-center gap-3 font-mono-num text-xs text-muted-foreground">
-                      {lesson.estimatedMinutes != null && (
-                        <span>{lesson.estimatedMinutes} min</span>
-                      )}
                       {lesson.completedPhases >= lesson.totalPhases ? (
                         <span className="font-semibold text-foreground">Done</span>
                       ) : (
                         <span>
-                          {lesson.completedPhases}/{lesson.totalPhases}
+                          {lesson.completedPhases} of {lesson.totalPhases} step
+                          {lesson.totalPhases === 1 ? "" : "s"}
                         </span>
                       )}
                     </span>
