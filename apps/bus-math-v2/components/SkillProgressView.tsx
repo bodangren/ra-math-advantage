@@ -148,7 +148,12 @@ function UnitSkills({
   }>();
   const [error, setError] = useState("");
   const [revision, setRevision] = useState(0);
-  const [result, setResult] = useState<{ nodeId: string; correct: boolean; explanation: string }>();
+  const [result, setResult] = useState<{
+    nodeId: string;
+    ordinal: number;
+    correct: boolean;
+    explanation: string;
+  }>();
   const feedback = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -327,6 +332,16 @@ function UnitSkills({
               </li>
             );
           }
+          const question = skill.question;
+          const submitted =
+            result?.nodeId === skill.nodeId &&
+            (question
+              ? result.ordinal === question.ordinal
+              : skill.status === "practicing" || skill.status === "mastered")
+              ? result
+              : undefined;
+          const explanation = submitted?.explanation ?? (!question && skill.remediation);
+          const missed = !question && !submitted?.correct && skill.missedCheck;
           return (
             <li
               key={skill.nodeId}
@@ -400,9 +415,23 @@ function UnitSkills({
                   <div className="border-l-2 border-accent pl-3 text-sm">
                     <p className="font-semibold">Review these skills first.</p>
                     <ul className="list-disc pl-5">
-                      {skill.gaps.map((gap) => (
-                        <li key={gap}>{gap}</li>
-                      ))}
+                      {skill.gaps.map((gap) => {
+                        const matches = progress.skills.filter(
+                          (candidate) => candidate.title === gap,
+                        );
+                        if (matches.length !== 1) return <li key={gap}>{gap}</li>;
+                        return (
+                          <li key={gap}>
+                            <button
+                              type="button"
+                              className="min-h-11 cursor-pointer text-left font-medium text-primary underline underline-offset-4 focus-visible:outline-primary"
+                              onClick={() => document.getElementById(matches[0].nodeId)?.focus()}
+                            >
+                              {gap}
+                            </button>
+                          </li>
+                        );
+                      })}
                     </ul>
                   </div>
                 )}
@@ -470,34 +499,45 @@ function UnitSkills({
                     </Link>
                   )}
                 </div>
-                {result?.nodeId === skill.nodeId ? (
+                {explanation && (
                   <div
-                    ref={feedback}
-                    tabIndex={-1}
-                    role="status"
-                    className="rounded-md bg-secondary p-3"
+                    ref={submitted ? feedback : undefined}
+                    tabIndex={submitted ? -1 : undefined}
+                    role={submitted ? "status" : undefined}
+                    className="space-y-2 rounded-md bg-secondary p-3 [overflow-wrap:anywhere]"
                   >
-                    <strong>{result.correct ? "Correct." : "Check your reasoning."}</strong>
-                    <p>{result.explanation}</p>
+                    <strong>
+                      {submitted
+                        ? submitted.correct
+                          ? "Correct."
+                          : "Check your reasoning."
+                        : "Review the last incorrect answer."}
+                    </strong>
+                    {missed ? (
+                      <dl>
+                        <dt className="text-sm font-semibold">Question</dt>
+                        <dd>{missed.prompt}</dd>
+                        <dt className="mt-2 text-sm font-semibold">Selected answer</dt>
+                        <dd>{missed.selectedAnswer}</dd>
+                        <dt className="mt-2 text-sm font-semibold">Explanation</dt>
+                        <dd>{explanation}</dd>
+                      </dl>
+                    ) : (
+                      <p>{explanation}</p>
+                    )}
                   </div>
-                ) : (
-                  skill.remediation && (
-                    <div className="rounded-md bg-secondary p-3">
-                      <strong>Review the last incorrect answer.</strong>
-                      <p>{skill.remediation}</p>
-                    </div>
-                  )
                 )}
                 {!teacher &&
                   progress.enabled === true &&
                   skill.taughtAt !== undefined &&
-                  skill.question && (
+                  question &&
+                  !submitted && (
                     <SkillQuestion
-                      key={skill.question.ordinal}
+                      key={question.ordinal}
                       nodeId={skill.nodeId}
-                      question={skill.question}
+                      question={question}
                       onResult={(answer) => {
-                        setResult({ nodeId: skill.nodeId, ...answer });
+                        setResult({ nodeId: skill.nodeId, ordinal: question.ordinal, ...answer });
                         refresh();
                       }}
                     />

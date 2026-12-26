@@ -37,6 +37,8 @@ const response = (body: unknown, ok = true) => ({ ok, json: async () => body });
 const individualTeacher = (studentId = "a") =>
   TeacherSkills({ searchParams: Promise.resolve({ studentId }) });
 const progress = { enabled: true, skills: [skill] };
+const missedCheck = { prompt: skill.question.prompt, selectedAnswer: "Cash" };
+const remediation = "Equipment increases.";
 
 describe("Business Math skill progress", () => {
   beforeEach(() => {
@@ -313,6 +315,44 @@ describe("Business Math skill progress", () => {
     expect(mocks.fetch).not.toHaveBeenCalled();
   });
 
+  it("focuses a unique prerequisite in the current student or teacher report without navigating", async () => {
+    const user = userEvent.setup();
+    const prior = {
+      ...skill,
+      nodeId: "math.bm2.skill.1.2",
+      lesson: 2,
+      title: "Classify accounts",
+      question: undefined,
+    };
+    const ambiguous = { ...prior, nodeId: "first", title: "Identify transactions" };
+    const missing = "Another unit";
+    const current = {
+      ...skill,
+      question: undefined,
+      gaps: [prior.title, ambiguous.title, missing],
+    };
+    mocks.fetch.mockResolvedValue(
+      response({
+        enabled: true,
+        skills: [prior, ambiguous, { ...ambiguous, nodeId: "second" }, current],
+      }),
+    );
+    const location = window.location.href;
+    for (const page of [StudentSkills, individualTeacher]) {
+      const view = render(await page());
+      const button = await screen.findByRole("button", { name: prior.title });
+      button.focus();
+      await user.keyboard("{Enter}");
+      expect(document.getElementById(prior.nodeId)).toHaveFocus();
+      expect(window.location.href).toBe(location);
+      expect(screen.getByText(missing)).toBeVisible();
+      expect(screen.queryByRole("button", { name: missing })).toBeNull();
+      expect(screen.queryByRole("button", { name: ambiguous.title })).toBeNull();
+      view.unmount();
+    }
+    expect(mocks.fetch).toHaveBeenCalledTimes(2);
+  });
+
   it("loads the authenticated student and shows evidence even when practice is off", async () => {
     mocks.fetch.mockResolvedValueOnce(
       response({
@@ -512,9 +552,12 @@ describe("Business Math skill progress", () => {
     const user = userEvent.setup();
     mocks.fetch
       .mockResolvedValueOnce(response(progress))
-      .mockResolvedValueOnce(response({ correct: false, explanation: "Equipment increases." }))
+      .mockResolvedValueOnce(response({ correct: false, explanation: remediation }))
       .mockResolvedValueOnce(
-        response({ enabled: true, skills: [{ ...skill, retention: 0.5, question: undefined }] }),
+        response({
+          enabled: true,
+          skills: [{ ...skill, retention: 0.5, question: undefined, missedCheck, remediation }],
+        }),
       );
     render(await StudentSkills());
     expect(await screen.findByText(/78%/)).toBeInTheDocument();
@@ -532,7 +575,69 @@ describe("Business Math skill progress", () => {
     );
     expect(await screen.findByText(/50%/)).toBeInTheDocument();
     expect(screen.queryByRole("radio")).toBeNull();
-    expect(screen.getByRole("status")).toHaveFocus();
+    const feedback = screen.getByRole("status");
+    expect(feedback).toHaveFocus();
+    expect(within(feedback).getByText(missedCheck.prompt)).toBeVisible();
+    expect(within(feedback).getByText(missedCheck.selectedAnswer)).toBeVisible();
+    expect(within(feedback).getByText(remediation)).toBeVisible();
+  });
+
+  it("shows the saved question, answer and explanation to the learner and assigned teacher", async () => {
+    const report = { ...skill, question: undefined, remediation, missedCheck };
+    mocks.fetch.mockResolvedValue(response({ enabled: true, skills: [report] }));
+    for (const page of [StudentSkills, individualTeacher]) {
+      const view = render(await page());
+      const unit = screen.getByRole("combobox", { name: "Unit" });
+      unit.focus();
+      expect(await screen.findByText(remediation)).toBeVisible();
+      expect(screen.getByText("Question")).toBeVisible();
+      expect(screen.getByText(missedCheck.prompt)).toBeVisible();
+      expect(screen.getByText("Selected answer")).toBeVisible();
+      expect(screen.getByText(missedCheck.selectedAnswer)).toBeVisible();
+      expect(screen.getByText("Explanation")).toBeVisible();
+      expect(unit).toHaveFocus();
+      expect(screen.queryByRole("radio")).toBeNull();
+      view.unmount();
+    }
+  });
+
+  it("removes feedback if a retake supersedes the check during refresh", async () => {
+    mocks.fetch
+      .mockResolvedValueOnce(response(progress))
+      .mockResolvedValueOnce(response({ correct: false, explanation: remediation }))
+      .mockResolvedValueOnce(
+        response({
+          enabled: true,
+          skills: [{ ...skill, status: "pending", question: undefined, history: [] }],
+        }),
+      );
+    render(await StudentSkills());
+    fireEvent.click(await screen.findByRole("radio", { name: "Cash" }));
+    fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
+    expect(await screen.findByText("Teacher review pending")).toBeVisible();
+    expect(screen.queryByText(remediation)).toBeNull();
+  });
+
+  it("hides the previous answer and immediate feedback when a new independent check opens", async () => {
+    const question = {
+      ordinal: 4,
+      prompt: "Which account is a liability?",
+      choices: ["Loan", "Inventory"],
+    };
+    mocks.fetch
+      .mockResolvedValueOnce(response(progress))
+      .mockResolvedValueOnce(response({ correct: false, explanation: remediation }))
+      .mockResolvedValueOnce(
+        response({ enabled: true, skills: [{ ...skill, question, remediation, missedCheck }] }),
+      );
+    render(await StudentSkills());
+    fireEvent.click(await screen.findByRole("radio", { name: "Cash" }));
+    fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
+    expect(await screen.findByText(question.prompt)).toBeVisible();
+    expect(screen.queryByText(missedCheck.prompt)).toBeNull();
+    expect(screen.queryByText(missedCheck.selectedAnswer)).toBeNull();
+    expect(screen.queryByText(remediation)).toBeNull();
+    expect(screen.queryByText("Check your reasoning.")).toBeNull();
   });
 
   it("shows saved feedback without taking focus when the learner or teacher returns", async () => {
@@ -548,6 +653,7 @@ describe("Business Math skill progress", () => {
       const unit = screen.getByRole("combobox", { name: "Unit" });
       unit.focus();
       expect(await screen.findByText(report.remediation)).toBeVisible();
+      expect(screen.queryByText("Selected answer")).toBeNull();
       expect(unit).toHaveFocus();
       expect(screen.queryByRole("radio")).toBeNull();
       view.unmount();

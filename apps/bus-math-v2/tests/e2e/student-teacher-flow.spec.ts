@@ -1085,6 +1085,14 @@ test("student submits a workbook and the assigned teacher sets the final grade",
       await expect(
         learner.getByRole("status").filter({ hasText: feedback.explanation }),
       ).toBeFocused();
+      const checkMissedAnswer = async (viewer: Page) => {
+        const row = viewer.locator('[id="math.bm2.skill.2.1"]');
+        await expect(row.getByText(intro.question.prompt, { exact: true })).toBeVisible();
+        await expect(row.getByText(intro.question.choices[0], { exact: true })).toBeVisible();
+        await expect(row.getByText(feedback.explanation, { exact: true })).toBeVisible();
+        await expect(row.getByRole("radio")).toHaveCount(0);
+      };
+      await checkMissedAnswer(learner);
       const replay = await learner.request.post("/api/skills", { data });
       expect(replay.status()).toBe(200);
       expect(await replay.json()).toEqual(await response.json());
@@ -1104,12 +1112,36 @@ test("student submits a workbook and the assigned teacher sets the final grade",
       await expect(missed).toBeVisible();
       await missed.press("Enter");
       await expect(page.locator('[id="math.bm2.skill.2.1"]')).toBeFocused();
-      await expect(page.getByText(feedback.explanation, { exact: true })).toBeVisible();
+      await checkMissedAnswer(page);
       await expect(page.getByRole("radio")).toHaveCount(0);
       await learner.reload();
       await learner.getByRole("combobox", { name: "Unit", exact: true }).selectOption("2");
-      await expect(learner.getByText(feedback.explanation, { exact: true })).toBeVisible();
+      await checkMissedAnswer(learner);
       await expect(learner.getByRole("radio")).toHaveCount(0);
+      for (const viewer of [learner, page]) {
+        const unitPicker = viewer.getByRole("combobox", { name: "Unit", exact: true });
+        for (const [unit, links] of [
+          [
+            "1",
+            [
+              ["3", "1.apply-accounting-equation"],
+              ["3", "2"],
+              ["4", "2"],
+            ],
+          ],
+          ["2", [["3", "1"]]],
+          ["4", [["7", "5"]]],
+        ] as const) {
+          await unitPicker.selectOption(unit);
+          const row = (lesson: string) =>
+            viewer.locator('[id="math.bm2.skill.' + unit + "." + lesson + '"]');
+          for (const [from, target] of links) {
+            const name = await row(target).getByRole("heading").innerText();
+            await row(from).getByRole("button", { name, exact: true }).press("Enter");
+            await expect(row(target)).toBeFocused();
+          }
+        }
+      }
       await learner.goto("/student/lesson/unit-2-lesson-1?phase=4");
       await expect(confirmed).toContainText("Both columns balance.");
       await expect(confirmed.getByRole("listitem")).toHaveCount(3);
@@ -1132,6 +1164,7 @@ test("student submits a workbook and the assigned teacher sets the final grade",
         const pending = await loadSkill(teacher);
         expect(pending).toMatchObject({ status: "pending", history: [], retention: null });
         expect(pending.remediation).toBeUndefined();
+        expect(pending.missedCheck).toBeUndefined();
         expect(pending.question).toBeUndefined();
       }
       await page.goto("/teacher/skills?unit=2");

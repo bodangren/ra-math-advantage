@@ -161,6 +161,7 @@ describe("assigned class skill reports", () => {
       expect(row).toMatchObject({ missed: [studentId], revise: [], unscored: [], pending: [] });
       expect(row).not.toHaveProperty("question");
       expect(row).not.toHaveProperty("remediation");
+      expect(row).not.toHaveProperty("missedCheck");
       expect((await summary(ctx, { now: now - 1 })).skills[0].missed).toEqual([]);
       expect((await summary(ctx, { now, studentIds: ["unassigned"] })).skills[0].missed).toEqual(
         [],
@@ -495,27 +496,54 @@ describe("skill reports and individual retrieval", () => {
     const [due] = (await get(ctx, { ...request, now: row.dueAt })).skills;
     expect(due.question.ordinal).toBe(2);
   });
-  it("shows the saved explanation after a miss and withdraws it when a new check opens", async () => {
+  it("shows only the original missed question and choice until the next review", async () => {
     const { ctx, tables } = fixture();
     const first = buildSkillReview(nodeId, 1);
+    const choice = (first.correctIndex + 1) % 4;
     const clock = vi.spyOn(Date, "now").mockReturnValue(now);
     try {
       const read = async (teacherId?: string) =>
         (await get(ctx, { ...request, teacherId, now: Date.now() })).skills[0];
-      const missed = await answer(ctx, { ...submission, choice: (first.correctIndex + 1) % 4 });
+      expect((await read()).missedCheck).toBeUndefined();
+      const missed = await answer(ctx, { ...submission, choice });
       expect(missed.correct).toBe(false);
       const row = await read();
-      expect(row.remediation).toBe(missed.explanation);
-      expect((await read("teacher")).remediation).toBe(missed.explanation);
-      expect(row.question).toBeUndefined();
+      const context = { prompt: first.prompt, selectedAnswer: first.choices[choice] };
       const saved = tables.activity_submissions[1];
+      expect(saved.submissionData.artifact).toEqual(context);
+      for (const report of [row, await read("teacher")]) {
+        expect(report.remediation).toBe(missed.explanation);
+        expect(report.missedCheck).toEqual(context);
+        expect(report.question).toBeUndefined();
+      }
+      // An older attempt keeps its wording even when the generator has changed.
+      const original = { prompt: "Original question", selectedAnswer: "Original choice" };
+      saved.submissionData.artifact = { ...original, correctIndex: 3, extra: "unused" };
+      expect((await read()).missedCheck).toEqual(original);
+      expect(await answer(ctx, { ...submission, choice })).toEqual(missed);
+      expect((await read("teacher")).missedCheck).toEqual(original);
+      for (const artifact of [
+        undefined,
+        { prompt: "No answer" },
+        { ...original, selectedAnswer: 1 },
+        { ...original, prompt: ["invalid"] },
+      ]) {
+        saved.submissionData.artifact = artifact;
+        const previous = await read();
+        expect(previous.remediation).toBe(missed.explanation);
+        expect(previous.missedCheck).toBeUndefined();
+      }
+      saved.submissionData.artifact = context;
       saved.userId = "different";
       expect((await read()).remediation).toBeUndefined();
+      expect((await read("teacher")).missedCheck).toBeUndefined();
       saved.userId = studentId;
       clock.mockReturnValue(row.dueAt);
-      expect((await read()).remediation).toBeUndefined();
+      for (const report of [await read(), await read("teacher")]) {
+        expect(report.remediation).toBeUndefined();
+        expect(report.missedCheck).toBeUndefined();
+      }
       expect((await read()).question.ordinal).toBe(2);
-      expect((await read("teacher")).remediation).toBeUndefined();
     } finally {
       clock.mockRestore();
     }
@@ -540,6 +568,15 @@ describe("skill reports and individual retrieval", () => {
         expect(await answer(ctx, attempt)).toEqual(outcome);
         const row = await read();
         expect(row.history).toHaveLength(ordinal);
+        if (correct) {
+          expect(row.missedCheck).toBeUndefined();
+          expect(tables.activity_submissions[ordinal].submissionData.artifact).toBeUndefined();
+        } else {
+          expect(row.missedCheck).toEqual({
+            prompt: expected.prompt,
+            selectedAnswer: expected.choices[attempt.choice],
+          });
+        }
         expect(row.status).toBe(ordinal % 4 === 0 ? "mastered" : "practicing");
         expect(row.retention).toBe(correct ? 1 : null);
         expect(await read("teacher")).toMatchObject({

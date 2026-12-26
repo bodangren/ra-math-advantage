@@ -425,6 +425,7 @@ const progressValidator = v.object({
   dueAt: v.union(v.number(), v.null()),
   retention: v.union(v.number(), v.null()),
   remediation: v.optional(v.string()),
+  missedCheck: v.optional(v.object({ prompt: v.string(), selectedAnswer: v.string() })),
   history: v.array(v.object({ at: v.number(), correct: v.boolean() })),
   question: v.optional(
     v.object({ ordinal: v.number(), prompt: v.string(), choices: v.array(v.string()) }),
@@ -473,7 +474,12 @@ export const getSkillProgress = internalQuery({
             ordinal - 1,
             latest.submissionId,
           );
-          if (saved?.feedback) progress.remediation = saved.feedback;
+          if (saved?.feedback) {
+            progress.remediation = saved.feedback;
+            const { prompt, selectedAnswer } = saved.submissionData.artifact ?? {};
+            if (typeof prompt === "string" && typeof selectedAnswer === "string")
+              progress.missedCheck = { prompt, selectedAnswer };
+          }
         }
         if (!allow || !available) return progress;
         const { prompt, choices } = buildSkillReview(progress.nodeId, ordinal);
@@ -582,6 +588,10 @@ export const recordSkillReview = internalMutation({
         attemptNumber: ordinal,
         submittedAt: new Date(now).toISOString(),
         answers: { choice },
+        // A choice index cannot recover the original text after a question changes.
+        ...(!correct && {
+          artifact: { prompt: check.prompt, selectedAnswer: check.choices[choice] },
+        }),
         parts: [{ partId: "choice", rawAnswer: choice, isCorrect: correct, score, maxScore: 1 }],
       },
     });

@@ -30,6 +30,7 @@ export interface SkillProgress {
   dueAt: number | null;
   retention: number | null;
   remediation?: string;
+  missedCheck?: { prompt: string; selectedAnswer: string };
   history: { at: number; correct: boolean }[];
   question?: { ordinal: number; prompt: string; choices: string[] };
 }
