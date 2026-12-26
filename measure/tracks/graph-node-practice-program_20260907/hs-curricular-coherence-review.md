@@ -415,7 +415,7 @@ The graph has 11 local prerequisites. Checking the earlier skill opens the targe
 
 ### Check the remaining IM2 skills on 26 December
 
-The review checked 70 skills against the published examples, worksheets and paper tasks. All 236 active skills now refer to a published lesson. A student who uses a theorem has not necessarily proved it. The 299 draft skill links distinguish 118 direct links from 181 components. They give no automatic credit. Including worked examples, the [standards queue](../../../apps/integrated-math-2/curriculum/skill-graph/standards-review-queue.json) covers 639 records with 945 links and nine exceptions.
+The review checked 70 skills against the published examples, worksheets and paper tasks. All 236 active skills now refer to a published lesson. A student who uses a theorem has not necessarily proved it. The 301 draft skill links distinguish 119 direct links from 182 components. They give no automatic credit. Including worked examples, the [standards queue](../../../apps/integrated-math-2/curriculum/skill-graph/standards-review-queue.json) covers 639 records with 947 links and nine exceptions.
 
 - Check proof by contradiction in Lesson 1.5. Keep skills 1i and 1j separate from symmetry. The irrational product in Problem 23 is a different task.
 - Use one piece of evidence when the same task checks both 8b and 8c. A single answer cannot supply two independent checks.
@@ -435,7 +435,30 @@ The review checked 70 skills against the published examples, worksheets and pape
 
 For Lesson 9.5, use the selected multipliers to distinguish a scaling error from an incorrect solution pair. For Lesson 11.6, check the sign of the constant when the proposed factors give the wrong constant. Both optional checks passed in Chrome at a width of 360 pixels. Each student missed the earlier step, corrected a different example and returned to a new target problem. Neither practice path submitted a grade. Verify these paths with school accounts before release.
 
-**Shared graph review.** Four local placements differ from the shared candidate. Check 8c and 8d in 8.1, 13b in 13.2 and 13d in 13.1. Five skills have different sets of standards with no common code. Skill 4d uses coordinate distances. Skill 6a checks areas of named figures. Skills 13a and 13b and the task on like radicals use expression structure. These tasks alone do not show a proof of the Pythagorean theorem, geometric modeling, the Pythagorean identity or rational exponents. Check these differences before transferring credit.
+### Reconcile IM2 with the shared graph on 26 December
+
+The shared candidate in Mastery Advantage commit `a19eeee` and the [teacher report](../../../outputs/hs-curriculum-review.html) now agree on the four teaching lessons and five revised standards links. The report includes 1,229 placements for 1,011 skills. The new placement has no matching school objective. Keep all five revised links in draft.
+
+| Lesson | What to check | Limit on credit |
+|---|---|---|
+| 8.1 and 8.2 | Check domain and range in 8.1. Use the lunch card problem in 8.2 for another check. | Finding an intercept gives no evidence of range. |
+| 13.1 and 13.2 | Calculate a missing signed ratio in 13.1. Verify an identity on its common domain in 13.2. | Ask for the unit circle proof separately. |
+| 4.2 | In Example 4, calculate distances between coordinate points. This step supports 8.G.B.8. | Identifying a right triangle does not prove the converse. |
+| 6.1 | Check the parallelogram and rhombus formulas for 7.G.B.6. | Use the facade and shadow tasks for modeling. |
+| 10.6, 13.1 and 13.2 | Check expression structure in like radicals, quotient identities and identity verification. Each task supports A-SSE.A.2. | Check exponent laws and proof of the Pythagorean identity separately. |
+
+The [IM2 graph](../../../apps/integrated-math-2/curriculum/skill-graph/README.md) has 236 active skills. The comparison used the shared ID map and matched names for later additions. Of these skills, 215 match the teaching lesson and 17 match a second context. Three lack the IM2 context. One has no shared record.
+
+The standards and their scope match for 197 skills. Another 20 have the same codes with different scope. For 17 skills, only some codes match. Lesson 9.7 has a local exception. The remaining skill is local to Lesson 7.2.
+
+**Before transferring credit**, compare the operation in the student response with the operation in the standard. For 22 skills the shared graph has a direct link where the IM2 task covers one component. Check report rows 40, 576, 577, 581, 583, 590, 591, 597, 598, 600, 607, 612, 620, 710, 715, 716, 717, 720, 723, 724, 727 and 791. Keep component evidence separate from mastery in the strand and MAP reports.
+
+- In Lesson 7.2, check the union and intersection of two events. The paper asks for the overlap and the union. A complement answer alone is insufficient. Review this local skill and its link to the addition rule in 7.6.
+- In Lesson 9.5, check direct elimination and multiplier selection separately. Rows 249 and 255 refer to IM1. Check the scaled equations and the solution pair before recording the full method.
+- In Lesson 9.7, the paper supplies all vertices. A correct maximum gives no evidence of writing constraints. Use [Problem 12](../../../apps/integrated-math-2/public/curriculum/worksheets/Int2_0907_practice.pdf) to check the constraints and the feasibility of a proposed solution.
+- In Lesson 10.5, [Problem 76](../../../apps/integrated-math-2/public/curriculum/worksheets/Int2_1005_practice.pdf) checks an inverse operation. Check isolation and extraneous solutions in IM3 Lesson 4.6. Keep IM2 skills 10j and 11j out of IM2 credit. Separate IM3 tasks still support rows 790 and 771.
+
+All 80 shared curriculum tests passed. Both published releases passed validation. The 137 prerequisite links stayed unchanged. Readiness and inferred credit matched for all 1,011 skills with the 27 reviewed links. A separate simulation with all 110 draft links included gave the same result. This local check used no school records. It does not confirm live placement or MAP correlation.
 
 ### Check IM1 practice availability on 26 December
 
