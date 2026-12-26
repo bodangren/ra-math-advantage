@@ -7439,6 +7439,85 @@ test("compare keyed IM3 work with current AP misses only for the same curriculum
   assert.equal(await matches.count(), 0);
 });
 
+test("compare AP 919 only with named earlier IM3 tangent errors", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 820 } });
+  page.setDefaultTimeout(4000);
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  await page.fill("#review-key", "k_1");
+  const bank = JSON.parse(await page.textContent("#im3-checks"));
+  const im3 = (task, error = "tangent", n = 1, day = "02") => {
+    const max = bank[task][0];
+    return ["2026-12-" + day + "T12:00:00.000Z", ...task.split("-"), n,
+      max - Number(error !== ""), max, "F-TF.A.2", "component", 0, ...(error ? [error] : [])];
+  };
+  const ap = (part, n = 1, day = "08") => [
+    "APPC", "transfer.v1", "2026-12-" + day + "T12:00:00.000Z", 919, n, part ? 5 : 6, 6, part || "-",
+  ];
+  const compare = async (prior, current) => {
+    for (const [course, rows] of [["im3", prior], ["transfer", current]]) {
+      const panel = page.locator("#" + course + "-review");
+      if (!(await panel.evaluate((el) => el.open))) await panel.locator("summary").first().click();
+      await page.fill("#" + course + "-earlier", "2026-12-01");
+      await page.fill("#" + course + "-current", "2026-12-15");
+      await page.fill("#" + course + "-evidence", rows.map((row) => ["@k_1", ...row].join("\t")).join("\n"));
+      await panel.locator('button[type="submit"]').click();
+      assert.match(await page.innerText("#" + course + "-message"), /attempt/);
+    }
+    const confirm = page.locator("#compare-accounts");
+    assert.equal(await matches.count(), 0);
+    await confirm.check();
+  };
+  const matches = page.locator("[data-im3-context]");
+  const slope = im3("9.2-3");
+  const axis = im3("9.2-4");
+  const circle = im3("9.3-2");
+  await compare([slope, circle, axis], [ap("slope"), ap("slope", 2, "09")]);
+  assert.equal(await matches.count(), 1);
+  assert.deepEqual(await matches.locator("a").evaluateAll((links) =>
+    links.map((a) => a.hash).sort()), ["#im3-step-9.2-3.tangent", "#im3-step-9.3-2.tangent"]);
+  assert.match(await matches.innerText(), /signed ratio y\/x.*no automatic credit/is);
+  assert.doesNotMatch(await matches.innerText(), /on this skill/i);
+  const target = page.locator('[data-practice-row="919"]');
+  const earlier = target.locator('a[href="#prerequisites-919-942"]');
+  const [sheet] = await Promise.all([page.context().waitForEvent("page"),earlier.click()]);
+  await sheet.waitForLoadState();
+  const prompt = await sheet.locator('[data-check="942"] > p').innerText();
+  for (const ex of ["9.2-3","9.3-2"]) {
+    const point = bank[ex][1].tangent[1].match(/\(−?\d+, −?\d+\)/)[0];
+    assert.ok(!prompt.includes(point), "Do not give the IM3 tangent problem again.");
+  }
+  assert.match(prompt,/\(−5, 8\).*vertical ray/);
+  await sheet.click("#showKey");
+  assert.match(await sheet.locator('[data-check="942"] .key').innerText(), /−8\/5.*undefined/);
+  await sheet.selectOption("#component","return");
+  assert.equal(await sheet.inputValue("#target"),"919");
+  assert.equal(await sheet.locator(".key:visible").count(),0);
+  assert.match(await sheet.innerText("#return"),/tangent|tan θ/);
+  await sheet.close();
+  await compare([slope, circle, axis], [ap("axes")]);
+  assert.equal(await matches.locator("a").getAttribute("href"), "#im3-step-9.2-4.tangent");
+  assert.match(await matches.innerText(), /horizontal ray only/i);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  for (const [prior, current] of [
+    [[axis, im3("9.3-1", "cosine"), im3("9.3-2", "sine"), im3("9.2-3", null)], [ap("slope")]],
+    // In 9.3-2 the student must first find both coordinates. Missing codes leave them uncertain.
+    [[im3("9.3-2", "sine,tangent").with(4, 4)], [ap("slope")]],
+    [[im3("9.3-2", "cosine,tangent").with(4, 4)], [ap("slope")]],
+    [[circle.with(4, 4)], [ap("slope")]],
+    [[slope, circle], [ap("axes")]],
+    [[slope, circle, axis], [ap("left")]],
+    [[slope, im3("9.2-3", "", 2, "05")], [ap("slope")]],
+    [[slope], [ap("slope"), ap("", 2, "09")]],
+    [[im3("9.2-3", "tangent", 2), im3("9.3-2", "tangent", 1, "08")], [ap("slope")]],
+  ]) {
+    await compare(prior, current);
+    assert.equal(await matches.count(), 0);
+  }
+});
+
 test("keep paper results on their checkpoint and withhold later recordings", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());

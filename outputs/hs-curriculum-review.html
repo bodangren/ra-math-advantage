@@ -81065,8 +81065,8 @@
         "A. The columns of M are (2, 1) and (−1, 0). The area factor is |1| = 1. B. The rule (2x − y, x) gives (3, 2). The reverse order gives (−y, x + 2y), or (−1, 4). C. N has rows (0, 1) and (−1, 2). Applying N after M gives (x, −(2x − y) + 2x). Applying M after N gives (2y − (−x + 2y), y). Both give (x, y), so MN = NM = I. The input is (−3, −10).",
       ],
       942: [
-        "A terminal ray passes through (−3, 4). Find tan θ from its coordinates. Repeat for a vertical ray through (0, −2). Explain both results.",
-        "Use the slope y/x. The first value is −4/3. The second is undefined because division by zero is undefined. The points need not lie on the unit circle.",
+        "A terminal ray passes through (−5, 8). Find tan θ from its coordinates. Repeat for a vertical ray through (0, −2). Explain both results.",
+        "Use the slope y/x. The first value is 8/(−5) = −8/5. The second is undefined because x = 0. The points need not lie on the unit circle.",
       ],
       625: [
         "A team chooses three of eight players to attend a meeting. No player has a special role. How many groups are possible? Explain the divisor.",
@@ -93635,16 +93635,34 @@
         879: { rationalAlgebraicZero: ["zero", "the zero in the original domain"] },
         920: { "independent-14-value": ["composite", "the outer ratio after the inverse angle"] },
       };
+      // These IM3 questions test one tangent step. They do not test graph construction.
+      const tangentSteps = {
+        "9.2-3": ["slope", "the signed ratio y/x"],
+        "9.3-2": ["slope", "the signed ratio y/x"],
+        "9.2-4": ["axes", "the horizontal ray only. Check the vertical ray separately"],
+      };
       let count = 0;
       for (const { id, last, article } of ap) {
-        if (!shared.has(Number(id))) continue;
+        const tangent = Number(id) === 919;
+        if (!tangent && !shared.has(Number(id))) continue;
         const items = [];
         for (const attempt of im3) {
           const { task, ordinal, score, max, at, time, target, checks } = attempt;
-          if (target !== Number(id) || time >= last.time) continue;
+          if (time >= last.time || (!tangent && target !== Number(id))) continue;
+          const fields = checks?.split(",") ?? [];
+          // In 9.3-2 the angle is given. Check both coordinates before the ratio.
+          if (
+            tangent &&
+            task === "9.3-2" &&
+            (fields.length !== Number(max) - Number(score) ||
+              fields.includes("sine") ||
+              fields.includes("cosine"))
+          )
+            continue;
           const links = [];
-          for (const field of checks?.split(",") ?? []) {
-            const pair = operations[id]?.[field];
+          for (const field of fields) {
+            const pair =
+              tangent && field === "tangent" ? tangentSteps[task] : operations[id]?.[field];
             if (!pair || !last.missed.includes(pair[0]) || !canCompareApPart(id, pair[0], last))
               continue;
             links.push(
@@ -93655,6 +93673,7 @@
                 ".</a>",
             );
           }
+          if (tangent && !links.length) continue;
           items.push(
             "<li>IM3 " +
               task +
@@ -93680,7 +93699,9 @@
           .querySelector("[data-operation]")
           .insertAdjacentHTML(
             "beforebegin",
-            "<section data-im3-context><h5>Earlier IM3 work on this skill</h5><ul>" +
+            "<section data-im3-context><h5>Earlier IM3 work on " +
+              (tangent ? "a tangent step" : "this skill") +
+              "</h5><ul>" +
               items.join("") +
               "</ul><p>The exercises can test different steps. Check the missed AP step on a new problem. Give no automatic credit.</p></section>",
           );
