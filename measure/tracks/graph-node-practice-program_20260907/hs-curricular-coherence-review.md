@@ -143,6 +143,38 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Follow a missed step back to the target on 27 December
+
+Start with the target question. Ask the student to show the operation that failed. Choose only the earlier check for that operation. After help, return one step at a time. Give the independent question on another day. A missing record gives no evidence of an error.
+
+**Example.** In [IM3 Lesson 3.4](../../../outputs/hs-curriculum-review.html#prerequisites-774-32), a student can get a wrong remainder by synthetic substitution. Ask for direct evaluation first. If the student substitutes a negative input incorrectly, [check substitution](../../../outputs/hs-curriculum-review.html#prerequisites-32-4). If the order of operations is the problem, [check it separately](../../../outputs/hs-curriculum-review.html#prerequisites-4-2). In the report, use **Check earlier steps** to keep the return path. Use **Return to target** to go back through the same skills. If direct evaluation was correct, check the coefficients and synthetic calculation instead.
+
+**Check different work after help.** The [teacher report](../../../outputs/hs-curriculum-review.html) includes these corrections.
+
+| Course and skill | What to check |
+| --- | --- |
+| [IM3 4.5 · 786](../../../outputs/hs-curriculum-review.html#prerequisites-786-680) | Ask for both products. The earlier IM2 question now uses different products from the IM3 return question. |
+| [IM3 8.1 · 825](../../../outputs/hs-curriculum-review.html#prerequisites-825-345) | Remove words that suggest an answer. Keep the original question about support for a change. A rating of current conditions measures something else. |
+| [IM3 8.3 · 831](../../../outputs/hs-curriculum-review.html#prerequisites-831-356) | Check both means. The confirmation uses different means. Ask why the divisor is four. The last time for team B is two minutes above its mean. |
+| [AP Precalculus 2.1 · 891](../../../outputs/hs-curriculum-review.html#prerequisites-891-70) | Use a positive ratio for positive masses. In the return question, the terms change from 6 to −48 in three steps. The ratio is −2. The [original review table](./hs-prerequisite-review.csv) now explains this distinction in row 891. |
+| [AP Precalculus 2.10 · 902](../../../outputs/hs-curriculum-review.html#prerequisites-902-157) | Reflect the asymptote and the points. The independent question uses a base of 1/3. Its inverse is decreasing and concave up. It still requires positive inputs. |
+
+**Check the graph.** We compared the current report with [candidate `1288af7`](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/math-us-hs-knowledge-space.json). The report matched 1,012 skill identifiers and all 138 prerequisite pairs, weights and review decisions. Each earlier skill starts in the same lesson as the target or before it. No path returns to its own starting skill. The original review table covers the first 941 skills.
+
+In local Chrome at a width of 375 pixels, we followed 139 paths from 120 targets to their earliest steps. Fifteen paths from 14 targets needed more than one earlier step. All 19 moves to an earlier worksheet returned in order. Each target had distinct entry, return and confirmation questions. Changing the worksheet hid the teacher key.
+
+The [44 links across courses](#teacher-guide-to-the-44-cross-course-prerequisites) include 40 drafts. Sixteen links lack a direct lesson for the full earlier skill in a prior course. Use the independent question when earlier work is incomplete. The checks leave all 111 draft prerequisites open for review. They give no automatic credit.
+
+### Check polynomial multiplicity and saved corrections on 27 December
+
+**AP Precalculus Topic 1.5.** In question 870, count the copies of the conjugate before counting the least degree. In question 872, find each zero before counting its copies. Check both multiplicities before deciding where the graph crosses the axis. An error in one zero leaves evidence for the other zero intact. The crossing choice uses the parity of the two counts by position.
+
+In local Chrome, a test student missed a part in each question. The student corrected the earlier step, tried a new problem and shared the work. After two correct attempts, the student missed a required multiplicity. Each score was 4/5. The earlier step stayed at two correct answers out of three. A correct fifth attempt raised the count to three. The teacher saw all ten scores and both shared checks.
+
+**IM3 Lesson 1.1.** If a save fails, keep the lesson open. Cancel the phase change. Select **Retry submission** with the same account. Check the score before you leave the phase.
+
+We tested Guided Example 3 without a graph. The first answer gave 7/8. We simulated a server error after the student changed the maximum revenue from 15,999 to 16,000. The lesson prevented completion. Canceling the phase change kept the correction. The retry sent the same request. Reload kept 8/8. The teacher saw the corrected amount at widths of 390 and 1,280 pixels. This local check does not explain the original [HSP-33 error](../../reports/ui-ux-review-hs-math-2026-12-23.md#hsp-33-im3-guided-graph-submit-returned-http-500-once-seen-once-not-reproduced).
+
 ### Check trigonometry inputs and saved answers on 27 December
 
 **AP Precalculus Topic 3.12.** Keep the score for each answer. Check the inputs before you count independent success on an earlier step.
