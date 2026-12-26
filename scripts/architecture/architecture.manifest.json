@@ -333,6 +333,7 @@
       "publicEntryPoints": [
         ".",
         "./constants",
+        "./class-code",
         "./session",
         "./password-policy",
         "./demo-provisioning"

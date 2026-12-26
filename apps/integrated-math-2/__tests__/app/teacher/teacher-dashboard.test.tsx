@@ -3,9 +3,9 @@ import { beforeEach, expect, it, vi } from "vitest";
 import Dashboard from "@/app/teacher/dashboard/page";
 import Gradebook from "@/app/teacher/gradebook/page";
 
-const query = vi.hoisted(() => vi.fn());
+const { query, role } = vi.hoisted(() => ({ query: vi.fn(), role: vi.fn() }));
 vi.mock("@/lib/auth/server", () => ({
-  requireTeacherSessionClaims: async () => ({ sub: "teacher", role: "teacher" }),
+  requireTeacherSessionClaims: async () => ({ sub: "teacher", role: role() ?? "teacher" }),
 }));
 vi.mock("@/lib/convex/server", () => ({
   fetchInternalQuery: query,
@@ -127,10 +127,22 @@ it("shows text and color for each state, sticky student links and previous class
     ["Previous students", ["older/"]],
     ["Next students", ["older/", "current+", "next+/"]],
   ] as const) {
+    expect(screen.getByRole("link", { name: label })).toHaveClass("underline");
     const href = screen.getByRole("link", { name: label }).getAttribute("href")!;
     const params = new URL(href, "https://example.org").searchParams;
     expect(params.getAll("cursor")).toEqual(cursors);
     expect(params.get("classId")).toBe("room");
     expect(params.get("unit")).toBe("2");
   }
+});
+
+it("gives the entire class card a visible link and underlines admin navigation", async () => {
+  role.mockReturnValueOnce("admin");
+  query.mockResolvedValueOnce({ students: [], nextCursor: null });
+  render(await Dashboard());
+  const link = screen.getByRole("link", { name: /Geometry/ });
+  expect(link).toHaveAttribute("href", "/teacher/classes/room");
+  expect(link).toHaveClass("card-surface", "underline");
+  expect(link).toHaveTextContent("Open");
+  expect(screen.getByRole("link", { name: "Review curriculum drafts" })).toHaveClass("underline");
 });

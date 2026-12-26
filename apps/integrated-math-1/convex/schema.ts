@@ -32,6 +32,7 @@ export default defineSchema({
     passwordSalt: v.string(),
     passwordHashIterations: v.number(),
     isActive: v.boolean(),
+    classJoinWindow: v.optional(v.object({ start: v.number(), count: v.number() })),
     createdAt: v.number(),
     updatedAt: v.number(),
   })

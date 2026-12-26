@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ClassCode } from "@math-platform/app-shell/components";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, fetchQuery, internal, api } from "@/lib/convex/server";
 import type { Id } from "@/convex/_generated/dataModel";
@@ -29,15 +30,21 @@ export default async function ClassPage({
     .filter((lesson) => !classroom.assignedLessonIds.includes(lesson.id));
   return (
     <div className="max-w-4xl mx-auto px-6 py-12">
-      <Link href="/teacher/dashboard">My classes</Link>
+      <Link className="underline" href="/teacher/dashboard">
+        My classes
+      </Link>
       <Link href={`/teacher/gradebook?classId=${id}`} className="ml-4 underline">
         Gradebook
       </Link>
       <h1 className="text-3xl font-display my-6 [overflow-wrap:anywhere]">{classroom.name}</h1>
-      <p>Give students this class code when they register:</p>
-      <p className="font-mono my-3 select-all">
-        {classroom.joinCode || "This class has no registration code."}
-      </p>
+      {classroom.joinCode ? (
+        <div className="space-y-2">
+          <p>Students enter this class code when they register or on their dashboard.</p>
+          <ClassCode key={id} code={classroom.joinCode} />
+        </div>
+      ) : (
+        <p>This class has no registration code.</p>
+      )}
       <h2 className="text-2xl mt-8 mb-4">Assign a lesson</h2>
       {lessons.length ? (
         <form action={assignLesson} className="space-y-4">
@@ -95,13 +102,18 @@ export default async function ClassPage({
         <ul>
           {classroom.students.map((student) => (
             <li key={student.id} className="[overflow-wrap:anywhere]">
-              <Link href={`/teacher/students/${student.id}?classId=${id}`}>{student.name}</Link>
+              <Link className="underline" href={`/teacher/students/${student.id}?classId=${id}`}>
+                {student.name}
+              </Link>
             </li>
           ))}
         </ul>
       )}
       {classroom.nextCursor && (
-        <Link href={`/teacher/classes/${id}?cursor=${encodeURIComponent(classroom.nextCursor)}`}>
+        <Link
+          className="underline"
+          href={`/teacher/classes/${id}?cursor=${encodeURIComponent(classroom.nextCursor)}`}
+        >
           More students
         </Link>
       )}

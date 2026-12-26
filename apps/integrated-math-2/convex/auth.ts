@@ -1,6 +1,7 @@
+import { normalizeClassCode } from "@math-platform/core-auth/class-code";
 import { internalMutation, internalQuery } from "./_generated/server";
 import { v } from "convex/values";
-import type { QueryCtx } from "./_generated/server";
+import type { MutationCtx, QueryCtx } from "./_generated/server";
 import type { Id } from "./_generated/dataModel";
 
 const roleValidator = v.union(v.literal("student"), v.literal("teacher"), v.literal("admin"));
@@ -268,13 +269,15 @@ export const registerStudent = internalMutation({
         .unique(),
     ]);
     if (profile || credential) return { ok: false, reason: "username_taken" } as const;
-    const classroom = await ctx.db
+    // Registration also accepted older codes shorter than the dashboard minimum.
+    const code = normalizeClassCode(args.classCode) ?? args.classCode;
+    const [classroom, duplicate] = await ctx.db
       .query("classes")
-      .withIndex("by_join_code", (q) => q.eq("joinCode", args.classCode))
-      .unique();
+      .withIndex("by_join_code", (q) => q.eq("joinCode", code))
+      .take(2);
     const teacher =
       classroom && !classroom.archived ? await activeAccount(ctx, classroom.teacherId) : null;
-    if (!classroom || !teacher || teacher.role === "student")
+    if (duplicate || !classroom || !teacher || teacher.role === "student")
       return { ok: false, reason: "invalid_class" } as const;
     const now = Date.now();
     const profileId = await ctx.db.insert("profiles", {
@@ -315,35 +318,40 @@ export const consumeAuthAttempt = internalMutation({
     operation: v.union(v.literal("login"), v.literal("register")),
   },
   returns: v.object({ allowed: v.boolean() }),
-  handler: async (ctx, args) => {
-    const now = Date.now();
-    const expired = await ctx.db
-      .query("auth_rate_limits")
-      .withIndex("by_window_start", (q) => q.lt("windowStart", now - 60000))
-      .take(10);
-    for (const row of expired) await ctx.db.delete(row._id);
-    const keys = [`${args.operation}:global`, `${args.operation}:user:${args.username}`];
-    const limits = [200, 10];
-    const rows = await Promise.all(
-      keys.map((key) =>
-        ctx.db
-          .query("auth_rate_limits")
-          .withIndex("by_key", (q) => q.eq("key", key))
-          .unique(),
-      ),
-    );
-    if (rows.some((row, i) => row && now - row.windowStart < 60_000 && row.count >= limits[i]))
-      return { allowed: false };
-    for (let i = 0; i < keys.length; i++) {
-      const row = rows[i];
-      const data = {
-        key: keys[i],
-        windowStart: row && now - row.windowStart < 60_000 ? row.windowStart : now,
-        count: row && now - row.windowStart < 60_000 ? row.count + 1 : 1,
-      };
-      if (row) await ctx.db.patch(row._id, data);
-      else await ctx.db.insert("auth_rate_limits", data);
-    }
-    return { allowed: true };
-  },
+  handler: (ctx, args) => consumeAttempt(ctx, args),
 });
+
+export async function consumeAttempt(
+  ctx: MutationCtx,
+  args: { username: string; operation: "login" | "register" | "join" },
+) {
+  const now = Date.now();
+  const expired = await ctx.db
+    .query("auth_rate_limits")
+    .withIndex("by_window_start", (q) => q.lt("windowStart", now - 60000))
+    .take(10);
+  for (const row of expired) await ctx.db.delete(row._id);
+  const keys = [`${args.operation}:global`, `${args.operation}:user:${args.username}`];
+  const limits = [200, 10];
+  const rows = await Promise.all(
+    keys.map((key) =>
+      ctx.db
+        .query("auth_rate_limits")
+        .withIndex("by_key", (q) => q.eq("key", key))
+        .unique(),
+    ),
+  );
+  if (rows.some((row, i) => row && now - row.windowStart < 60_000 && row.count >= limits[i]))
+    return { allowed: false };
+  for (let i = 0; i < keys.length; i++) {
+    const row = rows[i];
+    const data = {
+      key: keys[i],
+      windowStart: row && now - row.windowStart < 60_000 ? row.windowStart : now,
+      count: row && now - row.windowStart < 60_000 ? row.count + 1 : 1,
+    };
+    if (row) await ctx.db.patch(row._id, data);
+    else await ctx.db.insert("auth_rate_limits", data);
+  }
+  return { allowed: true };
+}

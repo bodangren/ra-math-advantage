@@ -1,8 +1,9 @@
+import { normalizeClassCode } from "@math-platform/core-auth/class-code";
 import { v, ConvexError } from "convex/values";
 import { internalMutation, internalQuery } from "./_generated/server";
 import type { QueryCtx } from "./_generated/server";
 import type { Doc, Id } from "./_generated/dataModel";
-import { activeAccount } from "./auth";
+import { activeAccount, consumeAttempt } from "./auth";
 import { independentText, originalSection } from "./seed/lesson_content";
 import lessons from "../curriculum/lessons.json";
 import paper from "../curriculum/independent-paper.json";
@@ -31,15 +32,14 @@ export const createClass = internalMutation({
     if (
       !args.name.trim() ||
       args.name.length > 100 ||
-      args.joinCode.length < 12 ||
-      args.joinCode.length > 80
+      normalizeClassCode(args.joinCode) !== args.joinCode
     )
       throw new ConvexError("invalid_class");
     if (
       await ctx.db
         .query("classes")
         .withIndex("by_join_code", (q) => q.eq("joinCode", args.joinCode))
-        .unique()
+        .first()
     )
       throw new ConvexError("code_in_use");
     const now = Date.now();
@@ -191,25 +191,38 @@ export const getClass = internalQuery({
 
 export const joinClass = internalMutation({
   args: { studentId: v.id("profiles"), classCode: v.string() },
-  returns: v.null(),
+  returns: v.union(
+    v.null(),
+    v.object({
+      error: v.union(
+        v.literal("invalid_class"),
+        v.literal("enrollment_closed"),
+        v.literal("limited"),
+      ),
+    }),
+  ),
   handler: async (ctx, args) => {
     const student = await activeAccount(ctx, args.studentId);
     if (!student || student.role !== "student") throw new ConvexError("not_allowed");
-    const classCode = args.classCode.trim();
-    if (classCode.length < 12 || classCode.length > 80) throw new ConvexError("invalid_class");
-    const classroom = await ctx.db
+    // Return expected failures so the mutation commits the attempt counters.
+    const attempt = await consumeAttempt(ctx, { username: student._id, operation: "join" });
+    if (!attempt.allowed) return { error: "limited" } as const;
+    const classCode = normalizeClassCode(args.classCode);
+    if (!classCode) return { error: "invalid_class" } as const;
+    const [classroom, duplicate] = await ctx.db
       .query("classes")
       .withIndex("by_join_code", (q) => q.eq("joinCode", classCode))
-      .unique();
+      .take(2);
     const teacher =
       classroom && !classroom.archived ? await activeAccount(ctx, classroom.teacherId) : null;
     if (
+      duplicate ||
       !classroom ||
       !teacher ||
       teacher.role === "student" ||
       teacher.organizationId !== student.organizationId
     )
-      throw new ConvexError("invalid_class");
+      return { error: "invalid_class" } as const;
     const existing = await ctx.db
       .query("class_enrollments")
       .withIndex("by_class_and_student", (q) =>
@@ -217,7 +230,7 @@ export const joinClass = internalMutation({
       )
       .unique();
     if (existing) {
-      if (existing.status !== "active") throw new ConvexError("enrollment_closed");
+      if (existing.status !== "active") return { error: "enrollment_closed" } as const;
       return null;
     }
     const now = Date.now();

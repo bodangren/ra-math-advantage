@@ -38,7 +38,7 @@ it("uses the signed-in teacher and new class code, then returns to the selected 
   expect(mutate).toHaveBeenCalledWith("create", {
     teacherId: "teacher",
     name: "Period 3",
-    joinCode: expect.stringMatching(/^[a-f0-9-]{36}$/),
+    joinCode: expect.stringMatching(/^[ABCDEFGHJKMNPQRSTUVWXYZ3479]{8}$/),
   });
   f.set("classId", "class");
   f.set("slug", "module-2-lesson-1");
@@ -82,4 +82,27 @@ it("uses the student session for enrollment and keeps the join code out of redir
   await expect(joinClass(f)).rejects.toThrow("join=invalid");
   mutate.mockRejectedValueOnce(Error("offline"));
   await expect(joinClass(f)).rejects.toThrow("join=unavailable");
+});
+
+it("retries only a class code collision", async () => {
+  const f = new FormData();
+  f.set("name", "Class");
+  mutate.mockRejectedValueOnce(new ConvexError("code_in_use")).mockResolvedValueOnce("class");
+  await expect(createClass(f)).rejects.toThrow("?classId=class");
+  expect(mutate).toHaveBeenCalledTimes(2);
+  expect(mutate.mock.calls[0][1].joinCode).not.toBe(mutate.mock.calls[1][1].joinCode);
+  mutate.mockRejectedValue(new ConvexError("code_in_use"));
+  await expect(createClass(f)).rejects.toThrow("?error=create");
+  expect(mutate).toHaveBeenCalledTimes(5);
+});
+it.each([
+  ["limited", "limited"],
+  ["invalid_class", "invalid"],
+  ["enrollment_closed", "closed"],
+])("handles %s without putting the short code in the URL", async (error, reason) => {
+  const f = new FormData();
+  f.set("classCode", " abcd3479 ");
+  mutate.mockResolvedValueOnce({ error });
+  await expect(joinClass(f)).rejects.toThrow("/student/dashboard?join=" + reason);
+  expect(mutate).toHaveBeenCalledWith("join", { studentId: "student", classCode: "ABCD3479" });
 });

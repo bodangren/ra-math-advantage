@@ -129,6 +129,8 @@ it("offers available lessons and opens only a selected class assignment", async 
   expect(screen.getByText("No check-ins for this class.")).toBeVisible();
   expect(screen.getByLabelText("New class name")).toBeVisible();
   expect(screen.getByText("test-join-code")).toBeVisible();
+  expect(screen.getByRole("button", { name: "Copy" })).toBeVisible();
+  expect(screen.getByText("Students enter this code on their dashboard.")).toBeVisible();
   fireEvent.click(screen.getByText("Students (2)"));
   for (const username of ["anna1", "anna2"]) {
     const row = screen

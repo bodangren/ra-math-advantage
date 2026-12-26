@@ -27,12 +27,12 @@ export default async function DraftPreview({
   return (
     <div className="max-w-4xl mx-auto px-6 py-12 space-y-6">
       <p>
-        <Link href="/admin/curriculum">All curriculum drafts</Link>
+        <Link className="underline" href="/admin/curriculum">All curriculum drafts</Link>
       </p>
       <h1 className="text-3xl font-display">{data.title}</h1>
       {worksheet && (
         <p>
-          <a href={worksheet} target="_blank" rel="noreferrer">
+          <a className="underline" href={worksheet} target="_blank" rel="noreferrer">
             Open the original worksheet and figures (PDF)
           </a>
         </p>

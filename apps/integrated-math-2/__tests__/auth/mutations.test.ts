@@ -133,3 +133,16 @@ it("retires expired rate-limit buckets without removing current limits", async (
     }),
   ).toEqual({ allowed: false });
 });
+
+it("accepts a lowercase short code at registration and rejects duplicate classes", async () => {
+  const t = await setup();
+  await t.db.patch(t.classroom, { joinCode: "ABCD3479" });
+  expect(await invoke(registerStudent, t.ctx, { ...args, classCode: "abcd3479" })).toEqual({
+    ok: true,
+  });
+  await t.db.insert("classes", { teacherId: t.teacher, joinCode: "ABCD3479", archived: false });
+  expect(
+    await invoke(registerStudent, t.ctx, { ...args, classCode: "ABCD3479", username: "learner2" }),
+  ).toEqual({ ok: false, reason: "invalid_class" });
+  expect(t.tables.class_enrollments).toHaveLength(1);
+});

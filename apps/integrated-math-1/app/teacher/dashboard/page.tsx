@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { StudentPasswordReset } from "@math-platform/app-shell/components";
+import { StudentPasswordReset, ClassCode } from "@math-platform/app-shell/components";
 import type { FunctionReturnType } from "convex/server";
 import { ClassAnswers } from "@/components/teacher/ClassAnswers";
 import { lessonName } from "@/components/lesson-name";
@@ -135,7 +135,8 @@ export default async function TeacherDashboard({
             {selected.joinCode && (
               <div>
                 <p>Class code</p>
-                <p className="select-all font-mono-num">{selected.joinCode}</p>
+                <ClassCode key={selected.id} code={selected.joinCode} />
+                <p>Students enter this code on their dashboard.</p>
               </div>
             )}
             <details>

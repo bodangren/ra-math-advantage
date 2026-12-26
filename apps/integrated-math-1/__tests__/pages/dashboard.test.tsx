@@ -88,3 +88,10 @@ it("opens a class checkpoint separately from personal practice", async () => {
     "/curriculum/module-4-lesson-3?assignment=done#practice",
   );
 });
+
+it("accepts eight characters and reports a temporary join limit", async () => {
+  session("student");
+  render(await Dashboard({ searchParams: Promise.resolve({ join: "limited" }) }));
+  expect(screen.getByLabelText("Class code")).toHaveAttribute("minlength", "8");
+  expect(screen.getByRole("alert")).toHaveTextContent(/Wait one minute/);
+});

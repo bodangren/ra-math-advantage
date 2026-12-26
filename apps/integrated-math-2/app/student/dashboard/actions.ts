@@ -1,4 +1,5 @@
 "use server";
+import { normalizeClassCode } from "@math-platform/core-auth/class-code";
 import { ConvexError } from "convex/values";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -8,14 +9,15 @@ import type { Id } from "@/convex/_generated/dataModel";
 export async function joinClass(form: FormData) {
   const claims = await requireStudentSessionClaims("/student/dashboard");
   const code = form.get("classCode");
-  if (typeof code !== "string" || code.trim().length < 12 || code.trim().length > 80)
-    redirect("/student/dashboard?join=invalid_class");
+  const classCode = typeof code === "string" ? normalizeClassCode(code) : null;
+  if (!classCode) redirect("/student/dashboard?join=invalid_class");
   let result = "joined";
   try {
-    await fetchInternalMutation(internal.classes.joinClass, {
+    const receipt = await fetchInternalMutation(internal.classes.joinClass, {
       studentId: claims.sub as Id<"profiles">,
-      classCode: code.trim(),
+      classCode,
     });
+    if (receipt) result = receipt.error;
   } catch (cause) {
     result =
       cause instanceof ConvexError

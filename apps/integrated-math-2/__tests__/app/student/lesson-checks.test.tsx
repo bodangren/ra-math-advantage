@@ -424,3 +424,10 @@ it("directs a student with an unavailable lesson link to select a class", async 
     "/student/dashboard",
   );
 });
+
+it("keeps the short code field open when the student must wait", async () => {
+  query.mockResolvedValueOnce([second]);
+  render(await StudentDashboard({ searchParams: Promise.resolve({ join: "limited" }) }));
+  expect(screen.getByRole("textbox", { name: "Class code" })).toHaveAttribute("minlength", "8");
+  expect(screen.getByRole("alert")).toHaveTextContent(/Wait one minute/);
+});

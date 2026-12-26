@@ -125,13 +125,9 @@ it("requires the class owner and a current same-school student", async () => {
     { teacherId: t.studentId, joinCode: "another-class" },
   ])
     await expect(t.create(args)).rejects.toThrow();
-  for (const args of [
-    { studentId: t.teacherId },
-    { studentId: t.outsider },
-    { classCode: "missing-code" },
-    { classCode: "" },
-  ])
-    await expect(t.join(args)).rejects.toThrow();
+  await expect(t.join({ studentId: t.teacherId })).rejects.toThrow();
+  for (const args of [{ studentId: t.outsider }, { classCode: "missing-code" }, { classCode: "" }])
+    expect(await t.join(args)).toEqual({ error: "invalid_class" });
   expect(t.tables.class_enrollments).toBeUndefined();
   await expect(t.assign({ teacherId: t.owner })).rejects.toThrow();
   expect((await t.teacher({ teacherId: t.owner })).selected).toBeNull();
@@ -141,7 +137,7 @@ it("requires the class owner and a current same-school student", async () => {
   await t.join();
   await t.assign();
   t.tables.class_enrollments[0].status = "withdrawn";
-  await expect(t.join()).rejects.toThrow();
+  expect(await t.join()).toEqual({ error: "enrollment_closed" });
   expect(await t.student()).toEqual([]);
   expect((await t.teacher()).selected?.students).toEqual([]);
   t.tables.class_enrollments[0].status = "active";
@@ -151,14 +147,14 @@ it("requires the class owner and a current same-school student", async () => {
   t.tables.auth_credentials[1].isActive = true;
   t.tables.auth_credentials[0].isActive = false;
   expect(await t.student()).toEqual([]);
-  await expect(t.join()).rejects.toThrow();
+  expect(await t.join()).toEqual({ error: "invalid_class" });
   await expect(t.assign()).rejects.toThrow();
   t.tables.auth_credentials[0].isActive = true;
   t.tables.classes[0].archived = true;
   expect(await t.student()).toEqual([]);
   expect((await t.teacher()).selected).toBeNull();
   await expect(t.assign()).rejects.toThrow();
-  await expect(t.join()).rejects.toThrow();
+  expect(await t.join()).toEqual({ error: "invalid_class" });
 });
 it("hides mismatched editions and never merges the same lesson across classes", async () => {
   const t = await setup();
@@ -207,4 +203,26 @@ it("keeps current classes, students and assignments visible after older records 
     .soft((await t.teacher()).selected?.students)
     .toEqual([{ id: t.studentId, username: "Student", name: "Student" }]);
   expect(await t.student()).toMatchObject([{ id: t.classId, assignments: [{ id }] }]);
+});
+
+it("accepts a short class code once and rejects reused or ambiguous codes", async () => {
+  const t = await setup();
+  const id = await t.create({ joinCode: "ABCD3479" });
+  await expect(t.create({ joinCode: "ABCD3479" })).rejects.toThrow("code_in_use");
+  await expect(t.create({ joinCode: "01234567" })).rejects.toThrow("invalid_class");
+  for (const classCode of ["abcd3479", "ABCD3479"]) expect(await t.join({ classCode })).toBe(id);
+  expect(t.tables.class_enrollments).toHaveLength(1);
+  t.tables.auth_credentials[1].isActive = false;
+  await expect(t.join({ classCode: "ABCD3479" })).rejects.toThrow("not_allowed");
+});
+it("counts failed lookups by student and clears the limit after one minute", async () => {
+  const t = await setup();
+  for (let i = 0; i < 10; i++)
+    expect(await t.join({ classCode: "ABCD3479" })).toEqual({ error: "invalid_class" });
+  expect(await t.join()).toEqual({ error: "limited" });
+  expect(t.tables.class_enrollments).toBeUndefined();
+  const credential = t.tables.auth_credentials[1];
+  expect(credential.classJoinWindow).toMatchObject({ count: 10 });
+  credential.classJoinWindow = { start: Date.now() - 61000, count: 10 };
+  expect(await t.join()).toBe(t.classId);
 });

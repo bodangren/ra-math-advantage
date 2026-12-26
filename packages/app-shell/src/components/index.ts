@@ -16,3 +16,4 @@ export {
 } from "./StandardCheck";
 export { StudentPasswordReset } from "./StudentPasswordReset";
 export { TeacherPriorities } from "./TeacherPriorities";
+export { ClassCode } from "./ClassCode";

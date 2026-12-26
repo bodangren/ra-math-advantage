@@ -9,7 +9,7 @@ Generated export coverage: 20 packages.
 | `@math-platform/ai-tutoring` | `pkg.ai-tutoring` | `.`<br>`./retry`<br>`./providers`<br>`./lesson-context`<br>`./structured` |
 | `@math-platform/app-shell` | `pkg.app-shell` | `.`<br>`./providers`<br>`./auth`<br>`./components`<br>`./layout` |
 | `@math-platform/component-approval` | `pkg.component-approval` | `.`<br>`./content-hash`<br>`./review-queue` |
-| `@math-platform/core-auth` | `pkg.core-auth` | `.`<br>`./constants`<br>`./session`<br>`./password-policy`<br>`./demo-provisioning` |
+| `@math-platform/core-auth` | `pkg.core-auth` | `.`<br>`./constants`<br>`./class-code`<br>`./session`<br>`./password-policy`<br>`./demo-provisioning` |
 | `@math-platform/core-convex` | `pkg.core-convex` | `.`<br>`./admin`<br>`./config` |
 | `@math-platform/efficacy-core` | `pkg.efficacy-core` | `.`<br>`./contracts`<br>`./metrics/retention`<br>`./metrics/time-to-mastery`<br>`./metrics/accuracy`<br>`./metrics/review-success`<br>`./experiment/assign`<br>`./experiment/registry`<br>`./experiment/report` |
 | `@math-platform/graphing-core` | `pkg.graphing-core` | `.`<br>`./linear-parser`<br>`./quadratic-parser`<br>`./canvas-utils` |

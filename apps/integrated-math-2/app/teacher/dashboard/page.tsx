@@ -96,7 +96,9 @@ export default async function TeacherDashboard() {
       </p>
       {claims.role === "admin" && (
         <p className="mb-6">
-          <Link href="/admin/curriculum">Review curriculum drafts</Link>
+          <Link className="underline" href="/admin/curriculum">
+            Review curriculum drafts
+          </Link>
         </p>
       )}
       <form action={createClass} className="card-surface p-6 space-y-4 mb-8">
@@ -115,8 +117,16 @@ export default async function TeacherDashboard() {
       ) : (
         <ul className="space-y-4">
           {data.classes.map((classroom) => (
-            <li key={classroom.id} className="card-surface p-5">
-              <Link href={`/teacher/classes/${classroom.id}`}>{classroom.name}</Link>
+            <li key={classroom.id}>
+              <Link
+                href={`/teacher/classes/${classroom.id}`}
+                className="card-surface flex items-center justify-between gap-3 p-5 underline underline-offset-4"
+              >
+                <span className="min-w-0 [overflow-wrap:anywhere]">{classroom.name}</span>
+                <span aria-hidden="true" className="shrink-0">
+                  Open
+                </span>
+              </Link>
             </li>
           ))}
         </ul>

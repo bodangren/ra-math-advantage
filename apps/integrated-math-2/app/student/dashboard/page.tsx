@@ -17,9 +17,11 @@ export default async function StudentDashboard({
       ? "This code is not valid for your account. Ask your teacher for the class code."
       : join === "enrollment_closed"
         ? "Your enrollment is closed. Contact your teacher."
-        : join === "unavailable"
-          ? "Enrollment is unavailable. Try again."
-          : null;
+        : join === "limited"
+          ? "Too many attempts. Wait one minute."
+          : join === "unavailable"
+            ? "Enrollment is unavailable. Try again."
+            : null;
   const form = (
     <form action={joinClass} className="mt-3 flex flex-wrap items-end gap-3">
       <div className="min-w-0">
@@ -30,7 +32,7 @@ export default async function StudentDashboard({
           id="class-code"
           name="classCode"
           required
-          minLength={12}
+          minLength={8}
           maxLength={80}
           autoComplete="off"
           className="w-full border rounded px-3 py-2"

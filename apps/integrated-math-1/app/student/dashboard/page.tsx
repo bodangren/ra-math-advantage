@@ -42,7 +42,7 @@ export default async function StudentDashboard({
               className="mt-1 block w-full rounded-md border px-3 py-2"
               name="classCode"
               required
-              minLength={12}
+              minLength={8}
               maxLength={80}
               autoComplete="off"
             />
@@ -53,6 +53,7 @@ export default async function StudentDashboard({
         </form>
         {join === "joined" && <p role="status">You are enrolled in the class.</p>}
         {join === "closed" && <p role="alert">Enrollment is closed. Ask your teacher for help.</p>}
+        {join === "limited" && <p role="alert">Too many attempts. Wait one minute.</p>}
         {join === "invalid" && <p role="alert">Check the class code with your teacher.</p>}
         {join === "unavailable" && <p role="alert">Could not join the class. Try again.</p>}
         {classes.length > 0 && (

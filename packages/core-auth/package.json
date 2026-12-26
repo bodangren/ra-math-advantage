@@ -8,6 +8,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./constants": "./src/constants.ts",
+    "./class-code": "./src/class-code.ts",
     "./session": "./src/session.ts",
     "./password-policy": "./src/password-policy.ts",
     "./demo-provisioning": "./src/demo-provisioning.ts"

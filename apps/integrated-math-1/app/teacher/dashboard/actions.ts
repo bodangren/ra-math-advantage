@@ -1,4 +1,6 @@
 "use server";
+import { generateClassCode } from "@math-platform/core-auth/session";
+import { ConvexError } from "convex/values";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
@@ -10,14 +12,18 @@ export async function createClass(form: FormData) {
   if (typeof name !== "string" || !name.trim() || name.length > 100)
     redirect("/teacher/dashboard?error=name");
   let classId: string;
-  try {
-    classId = await fetchInternalMutation(internal.teacher.createClass, {
-      teacherId: claims.sub,
-      name: name.trim(),
-      joinCode: crypto.randomUUID(),
-    });
-  } catch {
-    redirect("/teacher/dashboard?error=create");
+  for (let attempt = 1; ; attempt++) {
+    try {
+      classId = await fetchInternalMutation(internal.teacher.createClass, {
+        teacherId: claims.sub,
+        name: name.trim(),
+        joinCode: generateClassCode(),
+      });
+      break;
+    } catch (error) {
+      if (attempt < 3 && error instanceof ConvexError && error.data === "code_in_use") continue;
+      redirect("/teacher/dashboard?error=create");
+    }
   }
   revalidatePath("/teacher/dashboard");
   redirect(`/teacher/dashboard?classId=${encodeURIComponent(classId)}#class`);

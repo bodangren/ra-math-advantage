@@ -26,7 +26,7 @@ export default async function CurriculumReview({
         <ul className="space-y-4">
           {data.drafts.map((draft) => (
             <li key={draft.id} className="card-surface p-5">
-              <Link href={`/admin/curriculum/${draft.id}`}>
+              <Link className="underline" href={`/admin/curriculum/${draft.id}`}>
                 Module {draft.unitNumber}: {draft.title}
               </Link>
               <p>Revision {draft.version}</p>
@@ -35,14 +35,14 @@ export default async function CurriculumReview({
         </ul>
       )}
       {data.nextCursor && (
-        <Link
+        <Link className="underline"
           href={`/admin/curriculum?cursor=${encodeURIComponent(data.nextCursor)}`}
         >
           Next drafts
         </Link>
       )}
       <p>
-        <Link href="/teacher/dashboard">Return to my classes</Link>
+        <Link className="underline" href="/teacher/dashboard">Return to my classes</Link>
       </p>
     </div>
   );

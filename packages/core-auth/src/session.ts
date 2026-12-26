@@ -1,3 +1,4 @@
+import { classAlphabet } from "./class-code";
 import { PASSWORD_ALPHABET } from "./constants";
 
 export type UserRole = "student" | "teacher" | "admin" | "parent";
@@ -260,13 +261,21 @@ export async function verifyPassword(
  * @returns {string} - Random password string
  */
 export function generateRandomPassword(length = 12): string {
-  const maxByte = 256 - (256 % PASSWORD_ALPHABET.length);
+  return randomString(length, PASSWORD_ALPHABET);
+}
+
+export function generateClassCode(): string {
+  return randomString(8, classAlphabet);
+}
+
+function randomString(length: number, alphabet: string): string {
+  const maxByte = 256 - (256 % alphabet.length);
   const result: string[] = [];
   while (result.length < length) {
     const bytes = crypto.getRandomValues(new Uint8Array(length));
     for (const byte of bytes) {
       if (byte < maxByte && result.length < length) {
-        result.push(PASSWORD_ALPHABET[byte % PASSWORD_ALPHABET.length]);
+        result.push(alphabet[byte % alphabet.length]);
       }
     }
   }
