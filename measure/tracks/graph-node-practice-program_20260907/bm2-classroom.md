@@ -336,3 +336,39 @@ For an isolated rehearsal, set it to `enabled` on the local Worker.
 Run the student and teacher browser test with `BM2_E2E_PRACTICE_TESTS=1`.
 This switch does not enable skill reviews. BMP-19 covers graded activity text separately.
 No school deployment or live grading ran in this check.
+
+## Glossary study on 26 December 2026
+
+Commit `110631ef7` covers BMS-2, BMP-5, BMP-6, BMP-24, BMP-33 and BMS-19 locally.
+It also covers the glossary and game screens in BMS-22, BMS-25 and BMS-26.
+
+The previous queue required a due term before a student could start.
+The scheduler also recorded a missed answer before the first rating.
+The review now uses due terms first. If none are due, it selects up to ten unseen unit terms.
+The list stays fixed during the session. A stale rating cannot advance the same schedule twice.
+The final rating and the session summary save together.
+Study progress reports game accuracy and flashcard self-ratings separately for the latest ten sessions.
+These results cannot change a course grade or provide skill evidence.
+
+The glossary contains 88 English and Chinese entries. It retains all 30 original identifiers.
+Units 1 to 8 have 11, 17, 18, 12, 10, 15, 14 and 16 terms respectively.
+Some terms occur in more than one unit. Six older entries remain in the general glossary only.
+Review the new terms and translations with the teacher before release.
+
+The isolated checkout passed 133 tests in 18 suites. Line coverage was 83.96% across the measured files.
+Formatting, lint, type checks, builds and Measure Doctor passed.
+Both Chrome tests passed on the built Worker with a disposable local database.
+Set `BM2_E2E_GLOSSARY=1` for the local student and teacher browser test.
+
+- At 390 pixels, a new student selected Unit 4. All four mode links kept the selection.
+- The student used the keyboard to rate ten new terms in Flashcards and two more in Due review.
+- After a reload, the student had no due terms. Gross Pay returned after the first review interval.
+  The second rating occurred 63.2 seconds after the first. A reload confirmed the new schedule.
+- The student matched six pairs and missed three timed questions. The report showed six correct answers in nine attempts.
+  Before the repeat review, the report showed 11 recalled terms in 12 ratings.
+- Five sessions, 12 schedules and 13 ratings matched the database. The scheduler recorded 13 repetitions.
+
+The test used one synthetic student and the local clock.
+Check the browser console for BMS-38 and test a screen reader and reviews across school days.
+The study data export link is absent from the hub. The existing study history route remains available.
+The workbook still has no file transfer controls. Daily Practice and school acceptance remain separate checks.
