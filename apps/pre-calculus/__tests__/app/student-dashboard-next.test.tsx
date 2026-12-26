@@ -64,9 +64,16 @@ describe("AP course dashboard", () => {
     expect(query.mock.calls.map(([key]) => key).sort()).toEqual(["dashboard", "saved"]);
   });
 
+  it("explains teacher enrollment without blocking a lesson or assuming membership", async () => {
+    expect(await show({})).toHaveAttribute("href", "/student/lessons/1.2");
+    expect(screen.getByText(/Ask your teacher to add you to a class/)).toHaveTextContent(
+      /username/,
+    );
+  });
   it("continues an assigned lesson before an unassigned one", async () => {
     const link = await show({ assignments: [assignment] });
     expect(link).toHaveAttribute("href", "/student/lessons/2.1");
+    expect(screen.queryByText(/Ask your teacher to add you to a class/)).toBeNull();
   });
 
   it("uses a reflection only to choose a destination", async () => {
@@ -91,6 +98,7 @@ describe("AP course dashboard", () => {
       ...modes,
     ]);
     expect(link).toHaveAttribute("href", "/student/lessons/2.1");
+    expect(screen.queryByText(/Ask your teacher to add you to a class/)).toBeNull();
     expect(document.querySelector(`a[href*="${intervals}"]`)).toBeNull();
     expect(screen.getByRole("link", { name: /Topic 1.1 status/i })).toHaveAttribute(
       "href",

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 
 export default function RegisterPage() {
@@ -11,6 +11,10 @@ export default function RegisterPage() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const router = useRouter();
+  const requested = useSearchParams().get("redirect");
+  const loginHref = requested
+    ? "/auth/login?redirect=" + encodeURIComponent(requested)
+    : "/auth/login";
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -30,12 +34,12 @@ export default function RegisterPage() {
         body: JSON.stringify({ username, password }),
       });
 
-      if (!response.ok) {
-        const payload = await response.json().catch(() => null);
-        throw new Error(payload?.error ?? "Registration failed");
+      const payload = await response.json().catch(() => null);
+      if (!response.ok || payload?.success !== true) {
+        throw new Error(payload?.error ?? "Registration failed.");
       }
 
-      router.push("/auth/login");
+      router.replace(loginHref + (requested ? "&" : "?") + "registered=1");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Registration failed");
     } finally {
@@ -55,7 +59,10 @@ export default function RegisterPage() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           {error && (
-            <div className="bg-error/10 border border-error/30 rounded-comfortable p-3 text-sm text-error">
+            <div
+              role="alert"
+              className="bg-error/10 border border-error/30 rounded-comfortable p-3 text-sm text-error"
+            >
               {error}
             </div>
           )}
@@ -75,6 +82,7 @@ export default function RegisterPage() {
               onChange={(e) => setUsername(e.target.value)}
               className="input-field w-full"
               required
+              maxLength={255}
               autoComplete="username"
             />
           </div>
@@ -89,13 +97,19 @@ export default function RegisterPage() {
             </label>
             <input
               id="password"
+              aria-describedby="password-rule"
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className="input-field w-full"
               required
+              minLength={6}
+              maxLength={255}
               autoComplete="new-password"
             />
+            <p id="password-rule" className="mt-1 text-sm text-secondary-text">
+              Use 6 to 255 characters.
+            </p>
           </div>
 
           <div>
@@ -113,6 +127,8 @@ export default function RegisterPage() {
               onChange={(e) => setConfirmPassword(e.target.value)}
               className="input-field w-full"
               required
+              minLength={6}
+              maxLength={255}
               autoComplete="new-password"
             />
           </div>
@@ -128,10 +144,7 @@ export default function RegisterPage() {
 
         <p className="text-center text-muted-text text-sm mt-6">
           Already have an account?{" "}
-          <Link
-            href="/auth/login"
-            className="text-accent hover:text-accent-light transition-colors"
-          >
+          <Link href={loginHref} className="text-accent hover:text-accent-light transition-colors">
             Sign in
           </Link>
         </p>

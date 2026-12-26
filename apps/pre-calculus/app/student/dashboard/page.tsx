@@ -115,7 +115,10 @@ export default async function StudentDashboard() {
         <section>
           <h2 className="text-lg">Assigned lessons</h2>
           {assignments.length === 0 && (
-            <p className="mt-2 text-text-secondary">No lessons are assigned.</p>
+            <p className="mt-2 text-text-secondary">
+              No lessons are assigned. If you need to join a class, give your username to your
+              teacher. Ask your teacher to add you to a class.
+            </p>
           )}
           <ul className="mt-2 max-h-56 space-y-3 overflow-auto p-1">
             {assignments.map((item) => (

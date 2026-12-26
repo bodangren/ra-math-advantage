@@ -1,38 +1,53 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
+
+function loginDestination(student: boolean, requested: string | null) {
+  const area = student ? "/student/" : "/teacher/";
+  const dashboard = area + "dashboard";
+  if (!requested || requested.includes("\\")) return dashboard;
+  const [path] = requested.split(/[?#]/);
+  if (
+    !/^\/[\w.-]+(?:\/[\w.-]+)*\/?$/.test(path) ||
+    path.split("/").some((part) => part === "." || part === "..")
+  )
+    return dashboard;
+  return path.startsWith(area) || path === "/curriculum" || path === "/settings"
+    ? requested
+    : dashboard;
+}
 
 export default function LoginPage() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
-  const { signIn } = useAuth();
+  const [status, setStatus] = useState<"idle" | "submitting" | "signedIn">("idle");
+  const { signIn, user, profile, loading } = useAuth();
   const router = useRouter();
+  const search = useSearchParams();
+  const requested = search.get("redirect");
+  const registerHref = requested
+    ? "/auth/register?redirect=" + encodeURIComponent(requested)
+    : "/auth/register";
+
+  useEffect(() => {
+    if (status !== "signedIn" || loading || !user?.id || user.id !== profile?.id) return;
+    router.replace(loginDestination(profile.role === "student", requested));
+  }, [status, loading, user, profile, requested, router]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    setLoading(true);
-
+    setStatus("submitting");
     try {
       await signIn(username, password);
-      const requested = new URLSearchParams(window.location.search).get("redirect");
-      const destination =
-        requested &&
-        /^\/(student|teacher|curriculum|settings)(\/|\?|$)/.test(requested) &&
-        !requested.includes("\\")
-          ? requested
-          : "/dashboard";
-      router.push(destination);
-      router.refresh();
+      setStatus("signedIn");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Login failed");
-    } finally {
-      setLoading(false);
+      setError(err instanceof Error ? err.message : "Sign-in failed.");
+      setStatus("idle");
     }
   };
 
@@ -47,8 +62,12 @@ export default function LoginPage() {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
+          {search.get("registered") === "1" && <p role="status">Account created. Sign in.</p>}
           {error && (
-            <div className="bg-error/10 border border-error/30 rounded-comfortable p-3 text-sm text-error">
+            <div
+              role="alert"
+              className="bg-error/10 border border-error/30 rounded-comfortable p-3 text-sm text-error"
+            >
               {error}
             </div>
           )}
@@ -95,17 +114,17 @@ export default function LoginPage() {
 
           <button
             type="submit"
-            disabled={loading}
+            disabled={loading || status !== "idle"}
             className="btn-primary w-full disabled:opacity-50"
           >
-            {loading ? "Signing in..." : "Sign In"}
+            {status !== "idle" ? "Signing in..." : "Sign In"}
           </button>
         </form>
 
         <p className="text-center text-muted-text text-sm mt-6">
           Don&apos;t have an account?{" "}
           <Link
-            href="/auth/register"
+            href={registerHref}
             className="text-accent hover:text-accent-light transition-colors"
           >
             Register
