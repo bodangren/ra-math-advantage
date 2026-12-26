@@ -264,6 +264,23 @@ describe("spreadsheet attempt transaction", async () => {
     expect(await source.finalizeWorkbook._handler(ctx, correction)).toMatchObject({
       review: { revision: 2 },
     });
+    const saved = structuredClone(tables.spreadsheet_submission_attempts);
+    expect(await source.finalizeWorkbook._handler(ctx, correction)).toMatchObject({
+      success: true,
+      review: { revision: 2, studentFeedback: correction.studentFeedback },
+    });
+    for (const change of [
+      { expectedRevision: 0 },
+      { expectedRevision: 3 },
+      { studentFeedback: "Check the amount." },
+      { studentFeedback: undefined },
+      { decision: "override", score: 3 },
+    ]) {
+      expect(await source.finalizeWorkbook._handler(ctx, { ...correction, ...change })).toEqual({
+        error: "conflict",
+      });
+    }
+    expect(tables.spreadsheet_submission_attempts).toEqual(saved);
     expect(tables.activity_submissions).toEqual(before);
     expect(await replay()).toMatchObject({
       review: { studentFeedback: correction.studentFeedback },

@@ -814,9 +814,12 @@ export const finalizeWorkbook = internalMutation({
           );
         }));
     if (workbook.decision) {
+      // A co-teacher can retry a feedback edit. The original teacher still owns the grade.
+      const feedbackEdit =
+        args.expectedRevision !== undefined && args.studentFeedback !== undefined;
       if (
         sameGrade &&
-        submission.gradedBy === args.teacherId &&
+        (submission.gradedBy === args.teacherId || feedbackEdit) &&
         workbook.studentFeedback === studentFeedback &&
         (args.expectedRevision === revision || (args.expectedRevision ?? 0) === revision - 1)
       )
