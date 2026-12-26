@@ -210,3 +210,97 @@ The phase checks cover BMS-7, BMS-16 and the retry action in BMP-29.
 The server can still receive a progress request before every required activity has a submission.
 Test the peer critique in Lesson 1.8 on a production build. Verify the preview with a teacher account.
 Keep the [interface plan](../bm2-ui-ux-remediation_20261223/plan.md) open for its acceptance checks.
+
+## Teacher review and class results on 26 December 2026
+
+### Grade decisions
+
+Commit `0691431ca` keeps each score next to its criterion and the submitted cells.
+The teacher can inspect formulas, calculation results and blank cells.
+Failed checks appear first. The teacher can expand the rest of the workbook.
+The form offers **Approve** for an unchanged preliminary grade.
+An edit or manual decision changes the action to **Save grade**.
+**Enter a total only** warns the teacher that this decision removes criterion scores.
+A total alone cannot establish mastery.
+
+The queue confirms the student, attempt number and saved score.
+**Review saved grade** returns to the correction control.
+**Live capstone defense** goes to the defense for that attempt.
+Select **Next workbook** to leave the saved decision.
+A request for another preliminary grade includes a cost warning.
+The retry test simulated a stalled request. The teacher could still grade the saved work.
+
+### Unit results
+
+Commit `2923bb693` checks the active roster on each read.
+The dashboard and gradebook load groups of five students.
+The query counts a lesson only when the student has completed every phase in the current published version.
+It lists pending workbook attempts and final assessment scores separately.
+Each score uses the latest submitted attempt. An earlier correction cannot replace a retake.
+The standard average is separate from individual skill evidence.
+**Skill progress** opens that student's report for the selected unit.
+The capstone has a defense record and no separate skill unit.
+
+### Local class check
+
+The old local database did not have the demo administrator required by the seed.
+The check used a new local Convex database, demo accounts and the current published curriculum.
+The app created 25 synthetic student accounts with the bulk roster function.
+The fixture supplied 11,500 completed phase records for the 25 students.
+The workbook validator checked 1,016 target cells in each set of 87 workbook examples.
+The test saved 2,175 workbook attempts with the submission mutation.
+It recorded a total of zero for each of the first student's 87 workbooks.
+The remaining 2,088 attempts had no teacher decision.
+
+- All 225 unit cells matched the expected lesson counts, pending attempts and scores.
+- The nine unit gradebooks matched all 2,175 workbook results.
+- The teacher dashboard showed 460 completed phases for each of the 25 students.
+- The student and teacher views agreed on all 1,400 skill results.
+  The results included 54 total-only decisions, 1,296 pending reviews and 50 skills without evidence.
+  No skill received mastery, a retention value or a due date.
+- In Lesson 2.1, full criterion credit still required teacher instruction.
+  A duplicate correction kept the same revision. A total-only correction removed criterion credit from both reports.
+
+The local class check used server functions. It did not simulate 25 simultaneous browsers.
+A sixth sign-in from the same address returned HTTP 429 again. The authentication track must verify access on the school network.
+
+### Verification
+
+The Business Math test suite passed 3,336 tests in 432 files.
+The focused suite passed 172 tests in 14 files. It covered 92.17% of lines in the measured files.
+The shared package tests, formatting, lint, type checks, package build and Business Math production build passed.
+Measure Doctor passed after documentation generation.
+The browser test ran the built Worker with external requests blocked.
+Both Chrome tests passed with manual grading. Both passed again with four simulated OpenAI responses.
+The teacher approved a proposal and replaced another with a manual grade.
+The tests verified a saved workbook, a repeated request, a student grade display and a link to the correct skill report.
+At 390 pixels the teacher used the keyboard to save the capstone grade.
+The test verified focus on the confirmation, the defense form and the correction control.
+It also verified the defense correction and the student's next attempt.
+The teacher preview opened the guided and independent workbooks in Lesson 1.4.
+The cells were read-only. The browser sent no student progress or workbook requests.
+The peer critique in Lesson 1.8 and the administrator preview still need a browser check.
+The browser test used a synthetic teacher account. No paid provider call, school deployment or curriculum release occurred.
+The teacher must still approve the skill mappings and trial the review workload.
+
+### Publication and recovery
+
+The rehearsal used a separate copy of the local synthetic database.
+The snapshot contained the full class and earlier local browser attempts.
+The current curriculum ran twice. Each run returned 89 lessons.
+After each run, the test compared the full records with the initial snapshot.
+It then started a new local Convex process from the saved snapshot and repeated the comparison.
+
+| Records | Count | Result after each update and restore |
+| --- | ---: | --- |
+| Student progress | 11,529 | Unchanged |
+| Activity submissions | 2,183 | Unchanged |
+| Workbook attempts | 2,180 | Unchanged |
+| Lesson versions | 89 | Unchanged |
+| Phase versions | 460 | Unchanged |
+
+The snapshot passed the database integrity check.
+The first full-table read failed. The comparison used smaller pages for all five tables.
+This rehearsal verified a repeat publication and a restore of the same course version.
+It did not verify an upgrade from the current school deployment.
+Repeat the update and restore with an approved copy of that deployment before release.

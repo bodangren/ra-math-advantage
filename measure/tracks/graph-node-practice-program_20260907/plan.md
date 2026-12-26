@@ -817,10 +817,13 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
   - [x] Commit `cf8b32e84`. Reject empty graded submissions before saving attempts and requesting grades. Keep valid zeros, drafts and the pending status. The partial submission policy for BMP-27 remains open.
   - [x] Commit `23bf6c3c6`. Check marks, saved answers and retries for 116 quizzes. Verify the published limits for all ten limited quizzes. See BMP-3, BMP-17 and BMP-18. Keep exhausted attempts locked pending a teacher decision.
   - [x] Commit `23bf6c3c6`. Check reading saves, phase retry and teacher preview locally. See BMS-7, BMS-16 and BMP-29. Verify the peer critique and preview on the built app before acceptance.
+  - [x] Commit `0691431ca`. Check BMT-15 and BMT-16. Verify grade actions, saved attempt confirmation, corrections and the live defense link.
+  - [x] Commit `2923bb693`. Check BMT-31. Verify 225 unit cells, 2,175 workbook attempts and 1,400 paired skill results for 25 synthetic students.
 - [~] Task BM-G. Commit `f2d5386f5` checks 27 synthetic cases. Compare live grades with teacher decisions after secure setup and spending approval.
   - [x] Commits `4f701b2e1` and `c9f071302`. Verify the teacher score comparison, usage report, stop conditions, corrections and retry delay with simulated responses.
 - [~] Task BM-H. A local update and rollback preserved prior work. Complete the release, curriculum approval and classroom checks.
   - [x] Commit `4f701b2e1`. Test the built Worker and matching backend on an isolated copy. Check manual grading, simulated proposals and blocked redirects.
+  - [x] Repeat the seed twice on the local synthetic class. Verify a fresh restore against [five tables](./bm2-classroom.md#publication-and-recovery). The school deployment check remains open.
 
 - [ ] Task 6.1: Verify every accepted row against the real app registry and server grading path.
   Execute real seed/projection consumers in suitable tests. Assert rendered behavior and stored results. Do not rely on source-text searches alone.
