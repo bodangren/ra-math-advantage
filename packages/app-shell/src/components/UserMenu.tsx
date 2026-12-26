@@ -52,7 +52,14 @@ export function UserMenu({
     dashboardHrefProp ??
     (profile?.role === "student" ? "/student/dashboard" : "/teacher/dashboard");
 
-  const displayName = profile?.display_name || user.email || "User";
+  const courseName =
+    dashboardHrefProp &&
+    profile &&
+    "displayName" in profile &&
+    typeof profile.displayName === "string"
+      ? profile.displayName
+      : undefined;
+  const displayName = profile?.display_name || courseName || user.email || "User";
   const email = user.email;
 
   const getInitials = (name: string) => {
@@ -69,7 +76,7 @@ export function UserMenu({
     <div className="relative inline-block">
       <details className="group">
         <summary
-          aria-label={dashboardHrefProp ? "Account menu" : undefined}
+          aria-label={dashboardHrefProp ? `Account menu, ${initials}` : undefined}
           className="list-none flex min-h-11 min-w-11 items-center justify-center cursor-pointer"
         >
           <div className="h-8 w-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs font-medium">

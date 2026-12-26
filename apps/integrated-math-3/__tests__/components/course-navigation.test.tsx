@@ -16,7 +16,7 @@ afterEach(() => {
 });
 async function openPage(role?: string) {
   const session = role
-    ? { authenticated: true, user: { id: "a" }, profile: { role, display_name: "Demo User" } }
+    ? { authenticated: true, user: { id: "a" }, profile: { role, displayName: "Demo User" } }
     : { authenticated: false };
   vi.stubGlobal(
     "fetch",
@@ -27,7 +27,7 @@ async function openPage(role?: string) {
       <HeaderSimple />
     </AuthProvider>,
   );
-  if (role) await screen.findByLabelText("Account menu");
+  if (role) await screen.findByLabelText(/^Account menu, /);
   else await screen.findByRole("link", { name: "Sign in" });
   return screen.getByRole("banner");
 }
@@ -66,7 +66,8 @@ it.each([
       expect(nav.getByRole("link", { name: "Study" })).toHaveAttribute("href", "/student/study");
     else expect(nav.queryByRole("link", { name: "Study" })).toBeNull();
   }
-  const account = screen.getByLabelText("Account menu");
+  const account = screen.getByLabelText(/^Account menu, /);
+  expect(account).toHaveAttribute("aria-label", "Account menu, DU");
   fireEvent.click(account);
   expect(menu.closest("details")).not.toHaveAttribute("open");
   const panel = account.closest("details")!;

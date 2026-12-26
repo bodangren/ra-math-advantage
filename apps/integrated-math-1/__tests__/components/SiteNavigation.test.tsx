@@ -24,7 +24,8 @@ it("pairs the light header labels with the course's dark surface", async () => {
       <HeaderSimple />
     </AuthProvider>,
   );
-  const menu = await screen.findByLabelText("Account menu");
+  const menu = await screen.findByLabelText(/^Account menu, /);
+  expect(menu).toHaveAttribute("aria-label", "Account menu, TE");
   fireEvent.click(menu);
   expect(menu).toHaveClass("min-h-11", "min-w-11");
   const settings = screen.getByRole("link", { name: "Settings" });
@@ -47,7 +48,7 @@ it("pairs footer text and links with the same dark course surface", async () => 
       <Footer />
     </AuthProvider>,
   );
-  await screen.findByLabelText("Account menu");
+  await screen.findByLabelText(/^Account menu, /);
   const footer = screen.getByRole("contentinfo");
   expect(within(footer).queryByText("Preface")).toBeNull();
   expect(within(footer).queryByText("Gradebook")).toBeNull();
