@@ -7568,6 +7568,8 @@ test("check each direct IM1 and IM2 comparison against the AP practice fields an
     ["907.output","rate",true], ["907.output","initial",true],
     ["907.input","rate",true], ["907.input","initial",true],
     ["907.output","fitB",false], ["907.input","fitA",false],
+    ["920.principal","interval",true], ["920.composite","interval",false],
+    ["920.principal","leg",false], ["920.valid","interval",false],
     ["920.composite","principal",false], ["920.composite","leg",true],
     ["912.radius","x",false], ["936.distance","start",true], ["936.distance","end",false],
     ["936.distance","change",false], ["926.estimate","rate",false], ["42.zero","turn",false],
@@ -7923,6 +7925,13 @@ test("compare keyed IM3 work with current AP misses only for the same curriculum
     assert.equal(await matches.locator("li").count(), 1);
     assert.equal(await matches.locator("a").count(), 0, "Check the earlier input first");
   }
+  const inverse = page.locator('[data-practice-row="920"]');
+  await review("transfer", [many(ap("920","08",3), ["interval","principal","composite"])]);
+  const angle = inverse.locator('[data-operation^="Select the matching angle"]');
+  assert.match(await angle.innerText(), /Check part 1 first/);
+  assert.doesNotMatch(await inverse.locator('[data-operation^="Feed the inner result"]').innerText(), /Check part 1 first/);
+  await review("transfer", [ap("920","09",4,"principal")]);
+  assert.doesNotMatch(await angle.innerText(), /Check part 1 first/);
   const quotient = "independent-28-common-logs";
   const model = im3("6.3-6", "02", 1, quotient);
   await review("transfer", [ap("805", "08", 1, "calculator")]);
