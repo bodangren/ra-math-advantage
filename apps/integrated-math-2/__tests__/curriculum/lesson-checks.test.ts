@@ -155,6 +155,29 @@ it("distinguishes reading a crossing from substituting an entire expression", ()
   ]);
 });
 
+it("requires a drawing and a reading of the crossing in each earlier graph check", () => {
+  const [check] = lessonChecks["module-9-lesson-4"];
+  for (const q of [check.step, check.retry]) {
+    expect(q.prompt).toContain("grid");
+    expect(q.prompt).toContain("cross");
+    expect(q.prompt).not.toContain(q.answer);
+    const points = [...q.prompt.matchAll(/\((−?\d+), (−?\d+)\)/g)].map(([, x, y]) => [
+      Number(x.replace("−", "-")),
+      Number(y.replace("−", "-")),
+    ]);
+    expect(points).toHaveLength(4);
+    const [x, y] = q.answer.slice(1, -1).replaceAll("−", "-").split(", ").map(Number);
+    const slopes = [0, 2].map((i) => {
+      const [a, b] = points[i];
+      const [c, d] = points[i + 1];
+      const slope = (d - b) / (c - a);
+      expect(b + slope * (x - a)).toBe(y);
+      return slope;
+    });
+    expect(slopes[0]).not.toBe(slopes[1]);
+  }
+});
+
 it("uses opposite signs for addition and equal signs for subtraction in elimination", () => {
   expect(answers("module-9-lesson-5", 1)).toEqual([
     "3 and 2. (2, 1)",
@@ -183,9 +206,12 @@ it("checks both outcomes for an absolute value compared with a negative bound", 
 });
 
 it("keeps signed distribution and combining like terms separate from multiplying powers", () => {
+  const [check] = lessonChecks["module-11-lesson-2"];
+  expect(check.step.prompt).toContain("−½(8t − 6) + t");
+  expect(check.retry.prompt).toContain("−⅔(15m + 12) + 3m");
   expect(answers("module-11-lesson-2")).toEqual([
     "−6x³ + 12x² − 15x",
-    "−3t + 12",
+    "−3t + 3",
     "−7m − 8",
     "−8t⁴ − 6t³ + 12t²",
   ]);
@@ -422,13 +448,22 @@ it("confirms the graph, substitution and elimination with a fresh system each", 
   expect(confirmation("9.5",1)).toBe("3 and 2. (4, −1)");
   expect(confirmation("9.6")).toBe("No. Only the first inequality holds.");
   expect(confirmation("9.7")).toBe("(4, 5)");
-  expect(confirmation("9.9")).toBe("−10 ≤ x ≤ −6");
+});
+
+it("distinguishes a bounded interval from a negative upper bound on the same distance", () => {
+  const q = lessonChecks["module-9-lesson-9"][0].confirmation!;
+  expect(q.prompt).toContain("7 − 3|x + 8| ≥ 1");
+  expect(q.prompt).toContain("7 − 3|x + 8| ≥ 13");
+  expect(q.explanation).toContain("|x + 8| ≤ −2");
+  expect(q.answer).toBe("−10 ≤ x ≤ −6, then no real numbers");
 });
 
 it("confirms powers, radicals, polynomial operations and factoring with new coefficients", () => {
   expect(confirmation("10.2")).toBe("5/r³");
   expect([0,1,2].map(i=>confirmation("10.6",i))).toEqual(["−2√5 + 7√7","21 + 6√14","8√2"]);
-  expect(confirmation("11.2")).toBe("−10a⁵ + 15a⁴ − 20a³");
+  const product = lessonChecks["module-11-lesson-2"][0].confirmation!;
+  expect(product.prompt).toContain("−5a³(2a² − 3a + 4) + 4a⁴");
+  expect(product.answer).toBe("−10a⁵ + 19a⁴ − 20a³");
   const x = Number(confirmation("11.2",1));
   expect(x*(6*x+7)-11).toBe(6*x*x+38);
   const y = Number(confirmation("11.2",2));

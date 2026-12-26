@@ -701,19 +701,19 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       },
       step: {
         prompt:
-          "Two lines cross at one point. From the origin, move 4 units left and 3 units up to reach it. Which ordered pair solves the system?",
+          "On a grid, draw the line through (−6, 1) and (−2, 5). Draw the line through (−6, 5) and (−2, 1). Read the ordered pair where the lines cross.",
         choices: ["(4, 3)", "(3, −4)", "(−4, −3)", "(−4, 3)"],
         answer: "(−4, 3)",
         explanation:
-          "Both lines contain their crossing point. Read the horizontal coordinate first. Moving left gives x = −4. Moving up gives y = 3.",
+          "The first line rises one unit for each unit to the right. The second falls one unit. At x = −4, both lines reach y = 3. Read x first to get (−4, 3).",
       },
       retry: {
         prompt:
-          "The only crossing of two lines is 2 units right and 5 units down from the origin. Which ordered pair solves the system?",
+          "Draw two lines on one grid. One passes through (0, −5) and (5, −5). The other passes through (0, −7) and (5, −2). Which ordered pair gives their crossing?",
         choices: ["(−5, 2)", "(2, −5)", "(2, 5)", "(−2, 5)"],
         answer: "(2, −5)",
         explanation:
-          "The crossing is the common solution. Moving right gives x = 2. Moving down gives y = −5. Write the coordinates as (2, −5).",
+          "The horizontal line has y = −5. The second line rises from (0, −7) by one unit per unit to the right. It reaches y = −5 at x = 2. The lines cross at (2, −5).",
       },
       confirmation: {
         prompt: "Graph y = 2x + 9 and y = 3 − x. At which point do the lines meet?",
@@ -917,11 +917,17 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation: "The distance from x to −2 cannot be negative. No distance is less than −3.",
       },
       confirmation: {
-        prompt: "Which real numbers satisfy 7 − 3|x + 8| ≥ 1?",
-        choices: ["No real numbers", "All real numbers", "−10 ≤ x ≤ −6", "x ≤ −10 or x ≥ −6"],
-        answer: "−10 ≤ x ≤ −6",
+        prompt:
+          "Solve 7 − 3|x + 8| ≥ 1 and 7 − 3|x + 8| ≥ 13 separately. Which solution sets are correct, in order?",
+        choices: [
+          "−10 ≤ x ≤ −6, then all real numbers",
+          "No real numbers, then −10 ≤ x ≤ −6",
+          "−10 ≤ x ≤ −6, then no real numbers",
+          "x ≤ −10 or x ≥ −6, then no real numbers",
+        ],
+        answer: "−10 ≤ x ≤ −6, then no real numbers",
         explanation:
-          "Subtract 7 and divide by −3. Reverse the inequality to get |x + 8| ≤ 2. Write −2 ≤ x + 8 ≤ 2. Subtract 8 from all three parts to get −10 ≤ x ≤ −6.",
+          "Subtract 7 and divide by −3. Reverse each inequality. The first gives |x + 8| ≤ 2, so −2 ≤ x + 8 ≤ 2 and −10 ≤ x ≤ −6. The second gives |x + 8| ≤ −2. No real number works because an absolute value cannot be negative.",
       },
       returnTask: {
         prompt: "Which real numbers solve 6 − 2|x − 4| < 10?",
@@ -1012,25 +1018,30 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Multiply every term by −3x. The coefficients are −6, 12 and −15. Multiplication by x increases each exponent by 1, giving −6x³ + 12x² − 15x.",
       },
       step: {
-        prompt: "Distribute and combine like terms in −4(2t − 3) + 5t. What is the result?",
-        choices: ["−3t − 12", "−13t + 12", "−3t − 3", "−3t + 12"],
-        answer: "−3t + 12",
+        prompt: "Distribute and combine like terms in −½(8t − 6) + t. What is the result?",
+        choices: ["−3t − 3", "−5t + 3", "−3t − 6", "−3t + 3"],
+        answer: "−3t + 3",
         explanation:
-          "Multiply both terms by −4. The product (−4)(−3) is positive. Combine −8t + 12 + 5t to get −3t + 12.",
+          "Multiply both terms by −½. The products are −4t and +3. Combine −4t + t to get −3t. The result is −3t + 3.",
       },
       retry: {
-        prompt: "Distribute and combine like terms in −2(5m + 4) + 3m. What is the result?",
-        choices: ["−7m + 8", "−7m − 8", "−13m − 8", "−7m + 4"],
+        prompt: "Distribute and combine like terms in −⅔(15m + 12) + 3m. What is the result?",
+        choices: ["−7m + 8", "−7m − 8", "−13m − 8", "−7m + 12"],
         answer: "−7m − 8",
         explanation:
-          "Distribute −2 to get −10m − 8 + 3m. Combine the m terms. Their coefficient is −10 + 3 = −7, so the result is −7m − 8.",
+          "Divide 15m and 12 by 3. Multiply each result by −2 to get −10m and −8. Combine −10m + 3m to get −7m. The result is −7m − 8.",
       },
       confirmation: {
-        prompt: "Find the product −5a³(2a² − 3a + 4).",
-        choices: ["−10a⁵ − 15a⁴ − 20a³", "−10a⁶ + 15a³ − 20a³", "−10a⁵ + 15a⁴ − 20a³"],
-        answer: "−10a⁵ + 15a⁴ − 20a³",
+        prompt: "Expand −5a³(2a² − 3a + 4) + 4a⁴. Combine like terms.",
+        choices: [
+          "−10a⁵ − 11a⁴ − 20a³",
+          "−10a⁶ + 19a⁴ − 20a³",
+          "−10a⁵ + 19a⁴ − 20a³",
+          "−10a⁵ + 15a⁴ − 20a³",
+        ],
+        answer: "−10a⁵ + 19a⁴ − 20a³",
         explanation:
-          "Multiply every term by −5a³. Add the exponents of a in each product. The middle term is positive because (−5)(−3) = 15.",
+          "Multiply each term in parentheses by −5a³. Add the exponents in each product to get −10a⁵ + 15a⁴ − 20a³. Combine 15a⁴ and 4a⁴ to get 19a⁴.",
       },
       returnTask: {
         prompt: "Expand −2t²(4t² + 3t − 6). Which polynomial is the product?",
