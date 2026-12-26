@@ -1,7 +1,9 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { ComprehensionQuiz } from "@math-platform/activity-components/quiz";
+import { ComprehensionQuizActivity } from "@/components/activities/quiz/ComprehensionQuizActivity";
+import { IM3_PHASE_ELEVEN_QUIZ_PROPS } from "@/convex/seed/seed_lesson_1_1";
 
 type QuestionType = "multiple_choice" | "true_false" | "short_answer" | "select_all";
 
@@ -20,6 +22,133 @@ describe("ComprehensionQuiz", () => {
     mode: "teaching" as const,
     questions,
     onSubmit: vi.fn(),
+  });
+
+  describe("IM3 quiz math", () => {
+    const powers: Question = {
+      id: "powers",
+      type: "multiple_choice",
+      prompt: "Multiply $x^2 \\cdot x^3$.",
+      options: ["$x^5$", "$x^6$"],
+      correctAnswer: "$x^5$",
+      explanation: "Add the exponents $2+3=5$.",
+    };
+
+    it("renders both seeded Think About It prompts without exposing the answer", () => {
+      const { container } = render(
+        <ComprehensionQuizActivity
+          activityId="quiz-1"
+          mode="practice"
+          {...IM3_PHASE_ELEVEN_QUIZ_PROPS}
+        />,
+      );
+      expect(container.querySelectorAll(".katex")).toHaveLength(3);
+      expect(container.textContent).not.toContain("$");
+      expect(screen.queryByText(/makes the parabola narrower/)).toBeNull();
+      expect(screen.getByRole("radio", { name: "Narrower" })).toHaveAttribute(
+        "aria-checked",
+        "false",
+      );
+    });
+
+    it("renders all question types, preserves input labels, and submits the original values", async () => {
+      const user = userEvent.setup();
+      const props = createQuizProps([
+        powers,
+        {
+          id: "tf",
+          type: "true_false",
+          prompt: "Is $3>1$?",
+          options: ["True", "False"],
+          correctAnswer: "True",
+        },
+        { id: "short", type: "short_answer", prompt: "Find $2+3$.", correctAnswer: "5" },
+        {
+          id: "all",
+          type: "select_all",
+          prompt: "Choose $x^2$.",
+          options: ["$x^2$", "$x$"],
+          correctAnswer: ["$x^2$"],
+        },
+      ]);
+      const { container } = render(<ComprehensionQuizActivity {...props} mode="practice" />);
+      expect(container.querySelectorAll(".katex")).toHaveLength(8);
+      expect(container.textContent).not.toContain("$");
+      await user.click(screen.getByRole("radio", { name: "$x^5$" }));
+      await user.click(screen.getByRole("radio", { name: "True" }));
+      await user.type(screen.getByRole("textbox", { name: "Your answer" }), "5");
+      await user.click(screen.getByRole("button", { name: "☐ $x^2$" }));
+      expect(screen.queryByText(/Add the exponents/)).toBeNull();
+      await user.click(screen.getByRole("button", { name: "Submit All Answers" }));
+      expect(
+        props.onSubmit.mock.calls[0][0].parts.map((part: { rawAnswer: unknown }) => part.rawAnswer),
+      ).toEqual(["$x^5$", "True", "5", ["$x^2$"]]);
+      expect((await screen.findByText(/Add the exponents/)).querySelector(".katex")).toBeTruthy();
+      expect(container.textContent).not.toContain("$");
+    });
+
+    it("keeps answers and explanations hidden during a save and a queue retry", async () => {
+      const user = userEvent.setup();
+      let resolve!: (value: string) => void;
+      const pending = new Promise<string>((done) => {
+        resolve = done;
+      });
+      const onComplete = vi.fn();
+      render(
+        <ComprehensionQuizActivity
+          {...createQuizProps([powers])}
+          mode="practice"
+          onSubmit={() => pending}
+          onComplete={onComplete}
+        />,
+      );
+      const correct = screen.getByRole("radio", { name: "$x^5$" });
+      await user.click(screen.getByRole("radio", { name: "$x^6$" }));
+      await user.click(screen.getByRole("button", { name: "Submit All Answers" }));
+      expect(screen.getByRole("status")).toHaveTextContent("Saving answers");
+      expect(correct).not.toHaveClass("bg-green-100");
+      expect(screen.queryByText(/Add the exponents/)).toBeNull();
+      await act(async () => resolve("retry"));
+      expect(screen.getByRole("status")).toBeEmptyDOMElement();
+      expect(screen.queryByText(/Add the exponents/)).toBeNull();
+      expect(onComplete).not.toHaveBeenCalled();
+    });
+
+    it("does not show practice explanations after a rejected lesson save", async () => {
+      const user = userEvent.setup();
+      const props = createQuizProps([powers]);
+      props.onSubmit.mockRejectedValueOnce(new Error("Connection lost"));
+      render(<ComprehensionQuizActivity {...props} mode="practice" />);
+      await user.click(screen.getByRole("radio", { name: "$x^5$" }));
+      await user.click(screen.getByRole("button", { name: "Submit All Answers" }));
+      expect(await screen.findByRole("alert")).toHaveTextContent("could not confirm");
+      expect(screen.queryByText(/Add the exponents/)).toBeNull();
+    });
+
+    it("renders the correct answer and explanation only after the guided retry", async () => {
+      const user = userEvent.setup();
+      const { container } = render(
+        <ComprehensionQuizActivity {...createQuizProps([powers])} mode="guided" />,
+      );
+      const wrong = screen.getByRole("radio", { name: "$x^6$" });
+      await user.click(wrong);
+      expect(screen.queryByText(/Add the exponents/)).toBeNull();
+      await user.click(screen.getByRole("button", { name: "Try Again" }));
+      await user.click(wrong);
+      expect(screen.getByText(/Correct answer/).querySelector(".katex")).toBeTruthy();
+      expect(screen.getByText(/Add the exponents/).querySelector(".katex")).toBeTruthy();
+      expect(container.textContent).not.toContain("$");
+    });
+
+    it("renders teaching feedback and keeps the plain shared quiz unchanged", () => {
+      const props = createQuizProps([{ ...powers, type: "short_answer" }]);
+      const { container, rerender } = render(<ComprehensionQuizActivity {...props} />);
+      expect(screen.getByText(/Correct answer/).querySelector(".katex")).toBeTruthy();
+      expect(screen.getByText(/Add the exponents/).querySelector(".katex")).toBeTruthy();
+      rerender(<ComprehensionQuiz {...props} />);
+      expect(container.textContent).toContain("$x^5$");
+      expect(screen.queryByText(/Add the exponents/)).toBeNull();
+    });
   });
 
   describe("question type rendering", () => {

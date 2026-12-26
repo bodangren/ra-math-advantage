@@ -19,6 +19,8 @@ export interface ComprehensionQuizProps {
   activityId: string;
   mode: "teaching" | "guided" | "practice";
   questions: Question[];
+  /** Format authored text for display only. Keep the original choices for grading. */
+  renderText?: (text: string) => React.ReactNode;
   onSubmit?: (payload: unknown) => unknown;
   onComplete?: () => void;
 }
@@ -40,6 +42,7 @@ export function ComprehensionQuiz({
   activityId,
   mode,
   questions,
+  renderText,
   onSubmit,
   onComplete,
 }: ComprehensionQuizProps) {
@@ -130,7 +133,9 @@ export function ComprehensionQuiz({
     setSubmitFeedback("");
     setState((prev) => ({ ...prev, saving: true }));
     try {
-      await onSubmit?.(envelope);
+      const result = await onSubmit?.(envelope);
+      // The daily practice queue owns retries for an unconfirmed save.
+      if (result === "retry") return;
     } catch {
       setSaveFailed(true);
       return;
@@ -145,6 +150,12 @@ export function ComprehensionQuiz({
     onComplete?.();
   };
 
+  const format = renderText ?? ((text: string) => text);
+  const explanation = (question: Question) =>
+    renderText && question.explanation ? (
+      <p className="mt-2 text-sm">{renderText(question.explanation)}</p>
+    ) : null;
+
   const renderQuestion = (question: Question) => {
     switch (question.type) {
       case "multiple_choice":
@@ -152,6 +163,7 @@ export function ComprehensionQuiz({
           <MultipleChoiceQuestion
             key={question.id}
             question={question}
+            renderText={renderText}
             selectedAnswer={state.answers[question.id] as string | undefined}
             onAnswer={(answer) => handleAnswer(question.id, answer)}
             disabled={mode === "teaching" || state.saving}
@@ -165,6 +177,7 @@ export function ComprehensionQuiz({
           <TrueFalseQuestion
             key={question.id}
             question={question}
+            renderText={renderText}
             selectedAnswer={state.answers[question.id] as string | undefined}
             onAnswer={(answer) => handleAnswer(question.id, answer)}
             disabled={mode === "teaching" || state.saving}
@@ -178,6 +191,7 @@ export function ComprehensionQuiz({
           <ShortAnswerQuestion
             key={question.id}
             question={question}
+            renderText={renderText}
             value={(state.answers[question.id] as string) || ""}
             onChange={(value) => handleAnswer(question.id, value)}
             disabled={mode === "teaching" || state.saving}
@@ -191,6 +205,7 @@ export function ComprehensionQuiz({
           <SelectAllQuestion
             key={question.id}
             question={question}
+            renderText={renderText}
             selectedAnswers={(state.answers[question.id] as string[]) || []}
             onAnswer={(answers) => handleAnswer(question.id, answers)}
             disabled={mode === "teaching" || state.saving}
@@ -208,7 +223,14 @@ export function ComprehensionQuiz({
     return (
       <div className="space-y-8 p-4">
         <h2 className="text-xl font-bold">Comprehension Quiz</h2>
-        <div className="space-y-6">{questions.map((q) => renderQuestion(q))}</div>
+        <div className="space-y-6">
+          {questions.map((q) => (
+            <React.Fragment key={q.id}>
+              {renderQuestion(q)}
+              {explanation(q)}
+            </React.Fragment>
+          ))}
+        </div>
       </div>
     );
   }
@@ -230,6 +252,7 @@ export function ComprehensionQuiz({
         </div>
 
         <div className="space-y-4">{renderQuestion(currentQuestion)}</div>
+        {feedbackShown && (correct || retryCount >= MAX_RETRIES) && explanation(currentQuestion)}
 
         <div className="flex gap-4">
           {feedbackShown && correct && (
@@ -257,9 +280,11 @@ export function ComprehensionQuiz({
             <div className="space-y-2">
               <span className="text-red-600 font-medium">
                 Correct answer:{" "}
-                {Array.isArray(currentQuestion.correctAnswer)
-                  ? currentQuestion.correctAnswer.join(", ")
-                  : currentQuestion.correctAnswer}
+                {format(
+                  Array.isArray(currentQuestion.correctAnswer)
+                    ? currentQuestion.correctAnswer.join(", ")
+                    : currentQuestion.correctAnswer,
+                )}
               </span>
               {state.currentQuestionIndex < questions.length - 1 ? (
                 <button
@@ -321,6 +346,7 @@ export function ComprehensionQuiz({
                 <span className="font-medium">Q{i + 1}.</span>
                 {renderQuestion(q)}
               </div>
+              {submitFeedback && onSubmit && explanation(q)}
             </div>
           ))}
         </div>
@@ -340,6 +366,7 @@ export function ComprehensionQuiz({
 }
 
 interface QuestionProps {
+  renderText?: ComprehensionQuizProps["renderText"];
   question: Question;
   selectedAnswer?: string | string[];
   onAnswer: (answer: string | string[]) => void;
@@ -355,6 +382,7 @@ interface QuestionProps {
  */
 function MultipleChoiceQuestion({
   question,
+  renderText,
   selectedAnswer,
   onAnswer,
   disabled,
@@ -362,9 +390,14 @@ function MultipleChoiceQuestion({
 }: QuestionProps) {
   const promptId = `mcq-prompt-${question.id}`;
   return (
-    <div className="space-y-3" role="radiogroup" aria-labelledby={promptId}>
+    <div
+      className="space-y-3"
+      role="radiogroup"
+      aria-label={renderText ? question.prompt : undefined}
+      aria-labelledby={renderText ? undefined : promptId}
+    >
       <p id={promptId} className="font-medium">
-        {question.prompt}
+        {renderText ? renderText(question.prompt) : question.prompt}
       </p>
       <div className="space-y-2">
         {question.options?.map((option, i) => {
@@ -372,7 +405,7 @@ function MultipleChoiceQuestion({
           const isSelected = selectedAnswer === option;
           let className = "w-full p-3 text-left rounded-md border transition-colors ";
 
-          if (disabled) {
+          if (disabled && (showCorrect || !renderText)) {
             className += isCorrect
               ? "bg-green-100 border-green-500 "
               : "bg-gray-50 border-gray-200 ";
@@ -402,7 +435,7 @@ function MultipleChoiceQuestion({
               }}
               className={className}
             >
-              <span className="mr-2">{option}</span>
+              <span className="mr-2">{renderText ? renderText(option) : option}</span>
               {showCorrect && isCorrect && (
                 <span className="text-green-600 text-sm">(Correct)</span>
               )}
@@ -421,6 +454,7 @@ function MultipleChoiceQuestion({
  */
 function TrueFalseQuestion({
   question,
+  renderText,
   selectedAnswer,
   onAnswer,
   disabled,
@@ -428,9 +462,14 @@ function TrueFalseQuestion({
 }: QuestionProps) {
   const promptId = `tf-prompt-${question.id}`;
   return (
-    <div className="space-y-3" role="radiogroup" aria-labelledby={promptId}>
+    <div
+      className="space-y-3"
+      role="radiogroup"
+      aria-label={renderText ? question.prompt : undefined}
+      aria-labelledby={renderText ? undefined : promptId}
+    >
       <p id={promptId} className="font-medium">
-        {question.prompt}
+        {renderText ? renderText(question.prompt) : question.prompt}
       </p>
       <div className="flex gap-4">
         {question.options?.map((option, i) => {
@@ -438,7 +477,7 @@ function TrueFalseQuestion({
           const isSelected = selectedAnswer === option;
           let className = "px-6 py-3 rounded-md border transition-colors ";
 
-          if (disabled) {
+          if (disabled && (showCorrect || !renderText)) {
             className += isCorrect
               ? "bg-green-100 border-green-500 "
               : "bg-gray-50 border-gray-200 ";
@@ -468,7 +507,7 @@ function TrueFalseQuestion({
               }}
               className={className}
             >
-              {option}
+              {renderText ? renderText(option) : option}
               {showCorrect && isCorrect && (
                 <span className="text-green-600 text-sm ml-2">(Correct)</span>
               )}
@@ -487,6 +526,7 @@ function TrueFalseQuestion({
  */
 function ShortAnswerQuestion({
   question,
+  renderText,
   value,
   onChange,
   disabled,
@@ -494,7 +534,7 @@ function ShortAnswerQuestion({
 }: Omit<QuestionProps, "onAnswer"> & { value: string; onChange: (value: string) => void }) {
   return (
     <div className="space-y-3">
-      <p className="font-medium">{question.prompt}</p>
+      <p className="font-medium">{renderText ? renderText(question.prompt) : question.prompt}</p>
       <MathInputField
         value={value}
         onChange={onChange}
@@ -504,7 +544,10 @@ function ShortAnswerQuestion({
         showValidation={showCorrect}
       />
       {showCorrect && (
-        <p className="text-sm text-green-600">Correct answer: {question.correctAnswer}</p>
+        <p className="text-sm text-green-600">
+          Correct answer:{" "}
+          {renderText ? renderText(String(question.correctAnswer)) : question.correctAnswer}
+        </p>
       )}
     </div>
   );
@@ -517,6 +560,7 @@ function ShortAnswerQuestion({
  */
 function SelectAllQuestion({
   question,
+  renderText,
   selectedAnswers,
   onAnswer,
   disabled,
@@ -532,7 +576,7 @@ function SelectAllQuestion({
 
   return (
     <div className="space-y-3">
-      <p className="font-medium">{question.prompt}</p>
+      <p className="font-medium">{renderText ? renderText(question.prompt) : question.prompt}</p>
       <p className="text-sm text-muted-foreground">Select all that apply</p>
       <div className="space-y-2">
         {question.options?.map((option, i) => {
@@ -542,7 +586,7 @@ function SelectAllQuestion({
 
           let className = "w-full p-3 text-left rounded-md border transition-colors ";
 
-          if (disabled) {
+          if (disabled && (showCorrect || !renderText)) {
             className += isCorrect
               ? "bg-green-100 border-green-500 "
               : "bg-gray-50 border-gray-200 ";
@@ -555,12 +599,17 @@ function SelectAllQuestion({
           return (
             <button
               key={i}
+              aria-label={
+                renderText
+                  ? `${isSelected ? "☑" : "☐"} ${option}${showCorrect && isCorrect ? " (Correct)" : ""}`
+                  : undefined
+              }
               onClick={() => toggleAnswer(option)}
               disabled={disabled}
               className={className}
             >
               <span className="mr-2">{isSelected ? "☑" : "☐"}</span>
-              {option}
+              {renderText ? renderText(option) : option}
               {showCorrect && isCorrect && (
                 <span className="text-green-600 text-sm ml-2">(Correct)</span>
               )}

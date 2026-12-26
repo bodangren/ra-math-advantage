@@ -346,7 +346,8 @@ export function PracticeSessionProvider({
   const handleSubmit = useCallback(
     async (envelope: PracticeSubmissionEnvelope) => {
       const saved = await submitAttempt({ envelope });
-      if (requiresGraphGrade && !saved) return "retry" as const;
+      if (!saved && (requiresGraphGrade || currentCard?.componentKey === "comprehension-quiz"))
+        return "retry" as const;
       // The rate calculator treats any resolved promise as a recorded answer.
       if (!saved && currentCard?.componentKey === "rate-of-change-calculator") {
         throw new Error("The rate submission is not confirmed.");

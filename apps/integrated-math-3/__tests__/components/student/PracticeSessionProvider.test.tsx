@@ -501,6 +501,19 @@ describe("PracticeSessionProvider - Submission Flow", () => {
     },
   );
 
+  it("keeps quiz feedback hidden while the queue retries an unconfirmed save", async () => {
+    mockSubmitActivity.mockResolvedValueOnce({ success: false, error: "Connection lost" });
+    const quiz = { ...mockQueue[0], componentKey: "comprehension-quiz" };
+    render(<PracticeSessionProvider session={mockSession} queue={[quiz]} studentId="p1" />);
+    fireEvent.click(screen.getByTestId("mock-submit-btn"));
+    expect(await screen.findByRole("alert")).toHaveTextContent("We could not confirm the save.");
+    expect(mocks.submitResult).toHaveBeenCalledWith("retry");
+    expect(screen.queryByTestId("submission-feedback")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+    expect(await screen.findByTestId("submission-feedback")).toHaveTextContent("Answer saved.");
+    expect(mockSubmitActivity.mock.calls[1][0]).toEqual(mockSubmitActivity.mock.calls[0][0]);
+  });
+
   it("does not tell the rate calculator to report a recorded answer after a lost response", async () => {
     mockSubmitActivity.mockResolvedValueOnce({ success: false, error: "Connection lost" });
     const rateCard = { ...mockQueue[0], componentKey: "rate-of-change-calculator" };

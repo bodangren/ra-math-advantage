@@ -1,6 +1,18 @@
 "use client";
 
 import { ComprehensionQuiz } from "@math-platform/activity-components/quiz";
+import { MathInline } from "@math-platform/lesson-renderer/textbook";
+import { parseMathSegments } from "@/lib/textbook/parse-math-segments";
+
+function renderQuizText(text: string) {
+  return parseMathSegments(text).map((segment, index) =>
+    segment.type === "markdown" ? (
+      segment.content
+    ) : (
+      <MathInline key={index} math={segment.content} />
+    ),
+  );
+}
 
 export interface ActivityComponentProps {
   activityId: string;
@@ -69,6 +81,7 @@ export function ComprehensionQuizActivity({
   return (
     <div data-testid="comprehension-quiz">
       <ComprehensionQuiz
+        renderText={renderQuizText}
         activityId={activityId}
         mode={mode}
         questions={resolvedQuestions}
