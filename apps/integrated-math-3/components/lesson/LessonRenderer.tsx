@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback, useMemo, useRef } from "react";
+import { useState, useEffect, useLayoutEffect, useCallback, useMemo, useRef } from "react";
 import { LessonPageLayout, type PhaseNavItem } from "@/components/textbook/LessonPageLayout";
 import { Button } from "@/components/ui/button";
 import { LessonChecks, type LessonCheck } from "@math-platform/lesson-renderer/components";
@@ -143,6 +143,11 @@ export function LessonRenderer({
   const submissionKeys = useRef(new Map<string, string>());
   const [pendingGraphs, setPendingGraphs] = useState<SubmitActivityInput[]>([]);
   const hasPendingGraph = pendingGraphs.length > 0;
+  // The student can start a correction or change phases while completion is in flight.
+  const canAdvanceFrom = useRef<string | undefined>(undefined);
+  useLayoutEffect(() => {
+    canAdvanceFrom.current = hasPendingGraph ? undefined : activePhase?.phaseId;
+  }, [activePhase?.phaseId, hasPendingGraph]);
   useEffect(() => {
     if (!hasPendingGraph) return;
     const warn = (event: BeforeUnloadEvent) => event.preventDefault();
@@ -699,6 +704,7 @@ export function LessonRenderer({
     (status: "not_started" | "in_progress" | "completed" | "skipped") => {
       if ((status === "completed" || status === "skipped") && activePhase) {
         setSavedPhases((prev) => new Map(prev).set(activePhase.phaseId, status));
+        if (canAdvanceFrom.current !== activePhase.phaseId) return;
         const idx = phases.findIndex((p) => p.phaseNumber === activePhase.phaseNumber);
         if (idx < phases.length - 1) {
           setActivePhaseNumber((current) =>

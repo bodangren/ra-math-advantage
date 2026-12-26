@@ -20,6 +20,7 @@ import {
   IM3_TEACHER_LED_ACTIVITY_ID,
 } from "@/lib/practice/learning-evidence-pilot";
 const mocks = vi.hoisted(() => ({
+  phaseReply: vi.fn((finish: () => void) => finish()),
   submitActivity: vi.fn(),
   submitIm3PilotActivity: vi.fn(),
   createServerOwnedActivitySubmission: vi.fn((input) => mocks.submitActivity(input)),
@@ -135,8 +136,10 @@ vi.mock("@/components/lesson/PhaseCompleteButton", () => {
           data-phase={phaseNumber}
           disabled={disabled || activityIncomplete || isCompleted}
           onClick={() => {
-            setStatus("completed");
-            onStatusChange?.("completed");
+            mocks.phaseReply(() => {
+              setStatus("completed");
+              onStatusChange?.("completed");
+            });
           }}
         >
           {isCompleted ? "Completed" : "Mark Complete"}
@@ -159,6 +162,13 @@ const activitySection = (id: string, activityId: string): PhaseSection => ({
   sectionType: "activity",
   content: { componentKey: "test-activity", activityId },
 });
+
+const graphSection: PhaseSection = {
+  id: "graph",
+  sectionType: "activity",
+  sequenceOrder: 1,
+  content: { componentKey: "lesson-1-1-practice", activityId: "act-1" },
+};
 
 const equationWorkedActivitySection: PhaseSection = {
   id: "equation-worked-activity",
@@ -1765,14 +1775,7 @@ describe("LessonRenderer - Activity Submission Flow", () => {
                 {
                   ...defaultProps.phases[0],
                   phaseType: "guided_practice",
-                  sections: [
-                    {
-                      id: "graph",
-                      sectionType: "activity",
-                      sequenceOrder: 1,
-                      content: { componentKey: "lesson-1-1-practice", activityId: "act-1" },
-                    },
-                  ],
+                  sections: [graphSection],
                 },
                 { ...defaultProps.phases[1], status: "available" },
               ]}
@@ -1906,6 +1909,75 @@ describe("LessonRenderer - Activity Submission Flow", () => {
   });
 
   describe("phase completion and auto-advance", () => {
+    it.each(["first", "last"])(
+      "keeps a failed graph correction visible after a late reply for the %s phase",
+      async (position) => {
+        let finish!: () => void;
+        mocks.phaseReply.mockImplementationOnce((reply) => {
+          finish = reply;
+        });
+        const onLessonComplete = vi.fn();
+        render(
+          <LessonRenderer
+            {...defaultProps}
+            onLessonComplete={onLessonComplete}
+            phases={[
+              {
+                ...defaultProps.phases[0],
+                phaseType: "guided_practice",
+                sections: [graphSection],
+              },
+              ...(position === "first" ? [defaultProps.phases[1]] : []),
+            ]}
+          />,
+        );
+        fireEvent.click(screen.getByText("Restore saved graph"));
+        fireEvent.click(screen.getByTestId("phase-complete-btn"));
+        const submit = () => fireEvent.click(screen.getByTestId("activity-submit-act-1"));
+        mockSubmitActivity.mockResolvedValueOnce({ success: false, error: "Network error" });
+        await act(async () => {
+          submit();
+        });
+        act(() => finish());
+
+        expect(onLessonComplete).not.toHaveBeenCalled();
+        expect(screen.getByTestId("activity-submit-act-1")).toBeVisible();
+        expect(screen.getByTestId("phase-complete-btn")).toHaveTextContent("Completed");
+        expect(window.dispatchEvent(new Event("beforeunload", { cancelable: true }))).toBe(false);
+        await act(async () => {
+          submit();
+        });
+        expect(mockSubmitActivity.mock.calls[1][0]).toEqual(mockSubmitActivity.mock.calls[0][0]);
+        expect(window.dispatchEvent(new Event("beforeunload", { cancelable: true }))).toBe(true);
+        if (position === "first") {
+          fireEvent.click(screen.getByRole("button", { name: "Next" }));
+          expect(screen.getByRole("button", { current: "step" })).toHaveAccessibleName(/^Phase 2:/);
+        }
+      },
+    );
+
+    it("keeps the selected phase open when the last phase finishes after navigation", () => {
+      let finish!: () => void;
+      mocks.phaseReply.mockImplementationOnce((reply) => {
+        finish = reply;
+      });
+      render(
+        <LessonRenderer
+          {...defaultProps}
+          phases={[
+            { ...defaultProps.phases[0], status: "completed", completed: true },
+            { ...defaultProps.phases[1], status: "current" },
+          ]}
+        />,
+      );
+      fireEvent.click(screen.getByTestId("phase-complete-btn"));
+      fireEvent.click(screen.getByRole("button", { name: /^Phase 1:/ }));
+      act(() => finish());
+      expect(screen.getByTestId("phase-complete-btn")).toHaveAttribute("data-phase", "1");
+      fireEvent.click(screen.getByRole("button", { name: /^Phase 2:/ }));
+      expect(screen.getByTestId("phase-complete-btn")).toHaveTextContent("Completed");
+    });
+
     it("opens the first available phase when a returning student has no phase in progress", () => {
       render(
         <LessonRenderer
