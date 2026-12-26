@@ -143,6 +143,34 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Check a later result on part of a standard on 27 December
+
+In [Student progress](../../../outputs/hs-curriculum-review.html), select **Compare decisions across courses**. List the whole standard. Paste the decisions for the whole standard and its parts. You can leave **Course to check** blank.
+
+For example, a student mastered A-REI.B.4 in March. In May, the student could not complete the square on A-REI.B.4a. Check that step before you skip instruction. Use a different equation. Return to the original method. Check independent work again on another day.
+
+- Read **Recheck** for a developing or unknown result dated on or after mastery. An unknown result needs new evidence. It does not show an error.
+- A later mastery decision on the part clears that concern. A new decision on the whole standard replaces the previous decision.
+- Additional (+) work does not change a core decision. If there are only decisions on parts, list the parts separately. The report gives no credit for the whole standard.
+- Only F-IF.C.8 uses the separate IM2 decisions in the IM3 MAP Growth comparison. Select **Include dated parts** to send them with the full decision. The calculation uses only the whole standard.
+
+Local Chrome checks covered all 38 listed parts of 14 standards. The report kept the original decision dates and excluded the parts from the totals.
+
+### Check inputs before comparing courses on 27 December
+
+In [Student progress](../../../outputs/hs-curriculum-review.html), compare the same operation across courses. Check the student and the dates before using the earlier answers. If a required input is wrong or missing, check that input first. A second wrong answer can follow from the first error.
+
+| New work | Earlier work | What to check |
+|---|---|---|
+| IM2 Lessons 3.2, 3.4 and 3.6 | IM1 Lessons 2.6 and 8.1 | Divide the image length by the original length. Ask the student to identify corresponding sides. Check an enlargement and a reduction. |
+| IM2 Lesson 2.3 | IM1 Lesson 2.7 | Both questions ask for half of 26 cm. Use a different length before you accept the second result as independent work. |
+| IM3 Lesson 1.6, Examples 2 and 3 | IM2 Lessons 10.5 and 12.1 | Check the discriminant before the radical. Check the sign of the numerator and the denominator before the quotient. |
+| IM3 Lesson 8.2, Example 3 | IM2 Lesson 7.5 | Check both starting counts. Then check the fractions for the second and third draws. Check all three fractions and the number of prizes before the product. |
+| AP Topic 1.8, skill 879 | IM3 Lesson 7.4, Example 2 | Test both numerator roots in the original denominator. A cancelled factor still excludes an input. Check that restriction before the zero. |
+| AP Topic 2.11, skill 801 | IM3 Lesson 6.1, Example 5 | Use the base and multiplier to check the direction of each graph. One reversal can change both limits. |
+
+The [AP advice](../../../apps/pre-calculus/lib/practice/transfer-recovery.ts) uses the saved question. Six attempts in a local class confirmed the scores, advice and export after a reload. The two corrections earned 3 of 3 and 6 of 6. Practice gave no mastery credit.
+
 ### Check the notation before assigning practice on 27 December
 
 **IM1 translation pilot.** Give credit for `17 · (25 − 7)` and `17 ⋅ (25 − 7)`. The [grader](../../../packages/math-content/src/knowledge-space/generators/im1-verbal-to-numerical-adapter.ts) accepts both multiplication dots on all 96 independent questions. A decimal point cannot replace the multiplication sign. Ask for the expression if a student writes only `306`. The value alone does not show how the student translated the words.
@@ -3010,7 +3038,7 @@ In IM3 Exercise 9.2-1, check the missing leg against IM2 Lesson 5.3. Check the s
 
 **Limits.** The report uses only dated IM1 follow-up answers before the IM2 checkpoint. An answer after a hint stays separate from a correct first answer. A later answer cannot change the result shown for that earlier date. A missing record gives no evidence of failure. The comparison changes no skill link, grade, placement or standard decision.
 
-**Local checks.** Chrome checked the two follow-up questions for each of the 93 IM1 and 96 IM2 lessons. Of 242 possible pairs on the same skill row, 66 shared a specific operation. Another 38 pairs used different rows. In 35 more pairs, the IM1 question had no referral to an earlier skill. These 139 pairs connect 85 IM1 questions to 63 of the 84 IM2 questions that refer to IM1. For the other 21, use the IM2 question directly. The report makes no comparison with earlier answers for those questions. A corrected IM2 checkpoint, a changed key or different dates removed the comparison.
+**Local checks.** Chrome checked the two follow-up questions for each of the 93 IM1 and 96 IM2 lessons. Of 242 possible pairs on the same skill row, 66 shared a specific operation. Another 44 pairs used different rows. In 35 more pairs, the IM1 question had no referral to an earlier skill. The 27 December check covered 145 pairs. They connect 87 IM1 questions to 66 of the 84 IM2 questions that refer to IM1. For the other 18, use the IM2 question directly. The report makes no comparison with earlier answers for those questions. A corrected IM2 checkpoint, a changed key or different dates removed the comparison.
 
 ### Compare IM3 work with AP errors on 26 December
 
