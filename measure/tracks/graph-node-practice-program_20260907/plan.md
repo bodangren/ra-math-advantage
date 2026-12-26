@@ -934,6 +934,8 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
   - [x] Commit `a3d786700`. Check [draft recovery in Chrome](./bm2-classroom.md#workbook-draft-recovery-on-26-december-2026). Preserve the formula on retry and reject a conflict.
   - [x] Commit `898f3dddc`. Reduce repeated reads during grading. Identify 15 save timeouts and eight reload timeouts in 250 student cycles.
   - [x] Commit `6b69a2c2e`. Separate workbook requests from curriculum imports. Verify [1,150 local student cycles](./bm2-classroom.md#concurrent-class-verification-on-26-december-2026), two Chrome runs and the previous request names.
+  - [x] BMP-13 and BMP-14. Commits `c31d002be` and `51f66cc21`. Check [written responses and teacher feedback](./bm2-classroom.md#workbook-responses-and-account-notes-on-26-december-2026). Verify 153 responses and 503 criteria.
+  - [x] BMP-11, BMP-28 and BMP-30. Commit `307140a3e`. Check keyboard access, explicit submission, note layout and dark mode contrast in Lessons 1.2 and 1.8.
   - [ ] Repeat the class test on the release target. Check sign-in from the shared school address.
   - [x] Commit `d4cba5d96`. Check all nine gradebooks with a full class after all 460 phases and 215 linked activities. Check each group against the assigned roster.
   - [x] Commit `3ffc44615`. Check BMT-25. Verify that printed lesson plans and gradebooks show all content and omit controls.

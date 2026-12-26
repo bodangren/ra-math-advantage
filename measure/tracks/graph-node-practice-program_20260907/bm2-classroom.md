@@ -809,3 +809,52 @@ Do not count the database clients as independent browser sign-ins.
   Formatting, lint, type checks, builds and Measure Doctor passed in the isolated checkout.
 - Repeat the class test on the release target. Verify simultaneous sign-in from the school network.
   Verify student access, teacher workload, accessibility and live grading separately.
+
+## Workbook responses and account notes on 26 December 2026
+
+### Student workbooks
+
+- BMP-13. Use a text area for each written response. Keep the workbook cell and its saved value.
+  Check the assigned data for all 89 workbook activities. The 87 graded workbooks and two guided
+  activities have 153 written responses in 84 activities. The last response is in B48 of the capstone.
+  Keep the row label visible when the student scrolls across the sheet.
+  Number the separate sentences in instructions with three or more sentences.
+- BMP-14. Show each criterion and its point limit before submission. The 87 graded workbooks have
+  503 criteria. The tests checked each point limit and each set of descriptions. Keep private marking
+  notes and worked answers out of the public descriptions. Distinguish the contribution, peer review
+  and defense criteria for the eight unit projects.
+- Show the teacher comment and confirmed marks for the selected submission.
+  A teacher can enter up to 500 characters. A total alone gives no criterion marks or skill credit.
+  Editing only the comment keeps the original grade date and later practice history.
+
+### Local checks
+
+Use a disposable database with synthetic accounts. Use manual grading in the built Worker.
+Do not use student records, external model requests or production services.
+
+- In Chrome, check the three public criteria for Lesson 2.1. Record a total of 9 out of 10 with a
+  comment. Check the comment and the absence of marks in the student view. Correct the grade by
+  criterion. Check the three marks and the new comment. Start a revision. Confirm that the feedback
+  stays with its submission. Verify skill history, the retake and the capstone defense.
+- In Lesson 1.4, enter a two-paragraph answer of more than 40 words at 390 pixels. Check the height
+  of the text area and the first column position. Save the draft. Reload it and compare both paragraphs.
+  A local connection closed while checking the guided activity on the first run. A full repeat passed
+  on a new local database.
+- BMP-11 and BMP-28. Place all 11 notes in Lesson 1.2 by keyboard. Move Accounts Payable to a
+  different folder. Verify that the app sends no answer before Submit. Check the six incorrect
+  notes after the single submission. Verify that each amount starts below the name at 1,366 and
+  390 pixels.
+- BMP-30. Use dark mode in Chrome. Check a sorted note and a peer question label for a contrast
+  ratio of at least 4.5 to 1. Use the keyboard for all four ratings in Lesson 1.8.
+  Retry a failed progress update without a second workbook or peer submission.
+
+### Verification limits
+
+- All 3,538 tests in 442 Business Math suites passed on the final files. Tests covered 137 of
+  139 changed executable lines. The repository checks passed for formatting, lint, types,
+  package builds and Measure Doctor. The Business Math type check and Worker build passed.
+  Four Chrome checks passed. The final wording for the project stages and closing tasks was
+  checked with the curriculum tests after the browser run.
+- The offline comparison prepared 27 cases. Obtain independent teacher scores for the first
+  three Unit 1 cases before live grading. Keep the school timetable, shared network sign-in,
+  assistive technology, curriculum approval and deployment checks open.
