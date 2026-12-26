@@ -33,6 +33,27 @@ describe("triangle ordering", () => {
       projectTriangleItem(triangleNodeIds.sides, "independent_practice", 10, 1, "a"),
     ).not.toHaveProperty("answer");
   });
+  it("varies answer positions and keeps the saved choice IDs across the eight triangle questions", () => {
+    const positions: number[] = [];
+    for (const node of Object.values(triangleNodeIds)) {
+      for (const { mode, seed } of triangleModes(node)) {
+        for (const { id, question } of triangleItem(node, mode, seed, 1).parts ?? []) {
+          if (question.kind !== "choice") continue;
+          const correct = question.choices.findIndex((option) => option.id === question.answer);
+          positions.push(correct);
+          expect(question.choices[correct].id).toBe("choice-1");
+          expect(question.explanation).toContain(question.choices[correct].text);
+          for (const option of question.choices) {
+            expect(gradeTrianglePart(node, mode, seed, 1, id, option.id).score).toBe(
+              option.id === question.answer ? 1 : 0,
+            );
+          }
+        }
+      }
+    }
+    expect(positions).toHaveLength(8);
+    expect(new Set(positions)).toEqual(new Set([0, 1, 2]));
+  });
   it("grades exact parts", () => {
     expect(
       gradeTrianglePart(triangleNodeIds.sides, "independent_practice", 10, 1, "missing_angle", "66")

@@ -20,7 +20,10 @@ export type TriangleItem = {
 const choice = (prompt: string, answer: string, texts: string[], hint?: string): Question => ({
   kind: "choice",
   prompt,
-  choices: texts.map((text, index) => ({ id: `choice-${index + 1}`, text })),
+  // Assign the saved IDs before sorting the labels for display.
+  choices: texts
+    .map((text, index) => ({ id: `choice-${index + 1}`, text }))
+    .sort((a, b) => (a.text < b.text ? -1 : a.text > b.text ? 1 : 0)),
   answer,
   hint,
   explanation: `The correct order is ${texts[Number(answer.slice(-1)) - 1]}.`,
