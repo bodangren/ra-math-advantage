@@ -140,6 +140,22 @@ describe("IM1 verbal-to-numerical runtime adapter", () => {
     },
   );
 
+  it.each(["17 ⋅ (25 − 7)", "17·(25-7)"])(
+    "accepts a multiplication dot in %s and preserves the earlier grading rule",
+    (expression) => {
+      const question = { nodeId: NODE_ID, seed: 1103, difficulty: 1 };
+      expect(gradeIM1VerbalToNumerical(question, { expression })).toMatchObject({
+        score: 1,
+        parts: [{ rawAnswer: expression, isCorrect: true }],
+      });
+      const earlierRules = { allowMultiplicationDots: false };
+      expect(gradeIM1VerbalToNumerical(question, { expression }, earlierRules).score).toBe(0);
+      expect(
+        gradeIM1VerbalToNumerical(question, { expression: "17(25-7)" }, earlierRules).score,
+      ).toBe(1);
+    },
+  );
+
   it("keeps digits together in all eight translation templates", () => {
     const templates = new Set<string>();
     for (let seed = 1100; seed < 1200; seed++) {
@@ -161,6 +177,13 @@ describe("IM1 verbal-to-numerical runtime adapter", () => {
 
   it.each([
     "306",
+    "17.(25 - 7)",
+    "17.0(25 - 7)",
+    "17 ⋅ · (25 - 7)",
+    "17 ⋅ ",
+    "⋅ (25 - 7)",
+    "17 · (7 - 25)",
+    "17 ⋅ 25 - 7",
     "17(7 - 25)",
     "17(25 + 7)",
     "17(25) - 7",

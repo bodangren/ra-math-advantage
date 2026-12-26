@@ -205,7 +205,11 @@ function verifiedPilotGrade(submission: Doc<"activity_submissions">, activity: D
     },
     { expression: data.rawResponse },
     // The original fixed questions did not store difficulty or accept implied products.
-    { allowImplicitMultiplication: data.difficulty !== undefined },
+    {
+      allowImplicitMultiplication: data.difficulty !== undefined,
+      // Earlier grades treated either multiplication dot as an incorrect answer.
+      allowMultiplicationDots: data.allowMultiplicationDots === true,
+    },
   );
   return submission.score === grade.score && submission.maxScore === grade.maxScore ? grade : null;
 }
@@ -802,7 +806,7 @@ export async function submitTranslationPilotHandler(
   const submissionId = await ctx.db.insert("activity_submissions", {
     userId: args.userId,
     activityId: args.activityId,
-    submissionData,
+    submissionData: { ...submissionData, allowMultiplicationDots: true },
     score: grade.score,
     maxScore: grade.maxScore,
     submittedAt: now,

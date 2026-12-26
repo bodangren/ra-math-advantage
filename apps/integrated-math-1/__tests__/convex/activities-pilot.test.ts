@@ -519,6 +519,36 @@ describe("IM1 translation pilot durable submission", () => {
     ]);
   });
 
+  it.each(["·", "⋅"])("accepts %s on fresh work and keeps the earlier miss", async (dot) => {
+    const rawResponse = `17 ${dot} (25 − 7)`;
+    const { ctx, input, tables, load } = assignedPilot();
+    const attempt = { ...input, rawResponse };
+    const result = await submit(ctx, attempt);
+    expect(result).toMatchObject({ score: 1, evidencePersisted: true });
+    expect(await submit(ctx, attempt)).toEqual(result);
+    expect(tables.activity_submissions).toMatchObject([
+      { score: 1, submissionData: { rawResponse } },
+    ]);
+    expect(tables.learning_evidence).toHaveLength(1);
+    expect(await load()).toEqual([]);
+
+    const earlier = assignedPilot();
+    const miss = await submit(earlier.ctx, { ...earlier.input, rawResponse: "7" });
+    const data = earlier.tables.activity_submissions[0].submissionData as Record<string, unknown>;
+    delete data.allowMultiplicationDots;
+    data.rawResponse = rawResponse;
+    expect(await submit(earlier.ctx, attempt)).toEqual(miss);
+    const correction = { ...attempt, attemptNumber: 2, idempotencyKey: "correction" };
+    expect(await submit(earlier.ctx, correction)).toMatchObject({
+      score: 1,
+      masteryBearing: false,
+    });
+    expect(earlier.tables.activity_submissions).toMatchObject([
+      { score: 0 },
+      { score: 1, submissionData: { correction: true } },
+    ]);
+  });
+
   it("preserves the original score for implicit multiplication on an earlier attempt", async () => {
     const { ctx, input, tables } = assignedPilot();
     const result = await submit(ctx, { ...input, rawResponse: "7" });
