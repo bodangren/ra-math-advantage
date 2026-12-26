@@ -105,6 +105,14 @@ describe("Lesson 9.2 trigonometric ratios", () => {
     const answers = Object.fromEntries(
       practice.fields.map(({ id, answer }) => [id, Array.isArray(answer) ? answer[0] : answer]),
     );
+    expect(grade(1, "independent", { ...answers, cosine: "4×√6/11" }).score).toBe(
+      practice.fields.length,
+    );
+    const wrongRatio = grade(1, "independent", { ...answers, cosine: "4×√6/5" });
+    expect(wrongRatio.score).toBe(practice.fields.length - 1);
+    expect(wrongRatio.submissionData.parts.filter((part) => !part.isCorrect)).toMatchObject([
+      { partId: "cosine" },
+    ]);
     expect(grade(1, "independent", { ...answers, tangent: "5/(2*sqrt(24))" }).score).toBe(
       practice.fields.length,
     );

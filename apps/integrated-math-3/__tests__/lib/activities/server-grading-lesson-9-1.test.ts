@@ -54,6 +54,8 @@ describe("Lesson 9.1 angle measure", () => {
   it("accepts equivalent exact radian forms but not a decimal approximation", () => {
     expect(grade(4, "guided", { radians: "(7/9)pi" }).score).toBe(1);
     expect(grade(4, "guided", { radians: "140π/180" }).score).toBe(1);
+    expect(grade(4, "guided", { radians: "140×π/180" }).score).toBe(1);
+    expect(grade(4, "guided", { radians: "140×π/90" }).score).toBe(0);
     expect(grade(4, "guided", { radians: "2.44346" }).score).toBe(0);
     expect(grade(4, "guided", { radians: "(7/9pi" }).score).toBe(0);
   });

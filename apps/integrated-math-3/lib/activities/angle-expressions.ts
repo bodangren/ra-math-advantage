@@ -11,7 +11,7 @@ export function readPiMultiple(input: unknown): number | undefined {
     .replace(/\s/g, "")
     .replaceAll("π", "pi")
     .replaceAll("−", "-")
-    .replaceAll("·", "*");
+    .replace(/[·×]/g, "*");
   if (expression === "0") return 0;
   if (expression.includes("(") !== expression.includes(")")) return undefined;
   const match = piInNumerator.exec(expression) ?? piAfterFraction.exec(expression);
@@ -45,7 +45,7 @@ export function readExactTrigonometricValue(input: unknown): number | undefined 
     .replace(/√(\d+)/g, "sqrt($1)")
     .replace(/√\(/g, "sqrt(")
     .replaceAll("−", "-")
-    .replaceAll("·", "*")
+    .replace(/[·×]/g, "*")
     .replace(/\s/g, "");
   if (!/^[\d+*/().-]+$/.test(expression.replaceAll("sqrt(", "("))) return undefined;
   const value = evaluateFunction(expression, 0);

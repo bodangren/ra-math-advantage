@@ -8,8 +8,21 @@ import {
 import { lesson95Examples } from "@/curriculum/lesson-9-5-revised";
 
 vi.mock("@math-platform/activity-components/graphing", () => ({
-  GraphingCanvas: ({ functions }: { functions: unknown }) => (
-    <output data-testid="functions">{JSON.stringify(functions)}</output>
+  GraphingCanvas: ({
+    functions,
+    formatXTick,
+  }: {
+    functions: unknown;
+    formatXTick?: (x: number) => string;
+  }) => (
+    <>
+      <output data-testid="functions">{JSON.stringify(functions)}</output>
+      {formatXTick && (
+        <output data-testid="ticks">
+          {[0, Math.PI / 2, Math.PI, 2 * Math.PI].map(formatXTick).join(" ")}
+        </output>
+      )}
+    </>
   ),
 }));
 
@@ -58,6 +71,23 @@ it("plots poles and x values with degree units only on the degree axis", () => {
   expect(plot).toBeDisabled();
   fireEvent.change(screen.getByLabelText("y-coordinate"), { target: { value: "2" } });
   expect(plot).toBeEnabled();
+});
+
+it("plots a typed multiple of π at the corresponding radian tick", () => {
+  render(
+    <Lesson11PracticeActivity
+      activityId="cosecant"
+      mode="practice"
+      {...publicLesson11Practice(lesson95Examples[2].independent)}
+    />,
+  );
+  expect(screen.getByTestId("ticks")).toHaveTextContent("0 π/2 π 2π");
+  fireEvent.change(screen.getByLabelText(/Right pole x-value/), {
+    target: { value: "x=2×π" },
+  });
+  expect(JSON.parse(screen.getByTestId("functions").textContent!)).toContainEqual(
+    expect.objectContaining({ expression: String(2 * Math.PI), dashed: true }),
+  );
 });
 
 it("checks the axes in a radian graph and rejects a degree value at a radian pole", () => {
