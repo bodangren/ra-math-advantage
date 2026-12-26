@@ -105,6 +105,21 @@ export function TeacherLessonPlan({
       </div>
       {!phases.length && <p>This lesson has no content to show.</p>}
       {lesson.description && <p>{lesson.description}</p>}
+      {lesson.unitNumber === 9 && lessonNumber === 13 && (
+        <section className="space-y-2 rounded-md border p-4">
+          <h2 className="text-lg font-semibold">Presentation schedule</h2>
+          <p>
+            Assign each team a time after all members submit their plans. Start as teams finish.
+            Allow up to 14 minutes for the pitch and model tour. Add time for each student to answer
+            a question. Allow time for peer critique and the next team to set up.
+          </p>
+          <p>
+            Schedule more periods if the teams need them. Reserve 40 minutes after each defense for
+            the presentation record and final reflection. Use Day 5 for writing. Assign a later
+            writing period to students who present on Day 5 or later.
+          </p>
+        </section>
+      )}
       {Boolean(lesson.learningObjectives?.length) && (
         <section>
           <h2 className="text-lg font-semibold">Learning objectives</h2>

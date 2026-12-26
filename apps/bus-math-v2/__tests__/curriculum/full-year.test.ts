@@ -64,6 +64,16 @@ describe("Business Math school year", () => {
       }
     }
   });
+  it("separates scheduled defenses from the final writing period", () => {
+    const week = lessons.at(-1)!;
+    const [brief, , plan, record] = week.phases;
+    expect(brief.sections[0].content.markdown).toMatch(/assigned presentation time/);
+    expect(plan.sections[0].content.markdown).toMatch(/submit early/i);
+    expect(plan.sections[0].content.markdown).not.toMatch(/Day 4.*submit your work/);
+    expect(record.title).toMatch(/Day 5.*reflection/i);
+    expect(record.sections[0].content.markdown).toMatch(/after your defense/i);
+    expect(record.sections[0].content.markdown).toMatch(/40 minutes.*500-word/i);
+  });
   it("publishes every week in order and keeps the legacy final workbook", () => {
     const weeks = lessons.filter((l) => l.unitNumber === 9);
     expect(weeks).toHaveLength(13);

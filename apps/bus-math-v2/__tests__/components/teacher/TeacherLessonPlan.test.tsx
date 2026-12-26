@@ -102,6 +102,18 @@ describe("TeacherLessonPlan", () => {
     ).toBeNull();
   });
 
+  it("reserves time for individual defenses and independent writing in Week 13", () => {
+    const lesson = { ...mockLesson, unitNumber: 9 };
+    const { rerender } = render(<TeacherLessonPlan lesson={lesson} lessonNumber={12} />);
+    expect(screen.queryByText("Presentation schedule")).toBeNull();
+    rerender(<TeacherLessonPlan lesson={lesson} lessonNumber={13} />);
+    expect(screen.getByText("Presentation schedule")).toBeVisible();
+    const schedule = screen.getByText("Presentation schedule").parentElement;
+    expect(schedule).toHaveTextContent(/14 minutes/);
+    expect(schedule).toHaveTextContent(/each student/);
+    expect(schedule).toHaveTextContent(/40 minutes.*reflection/);
+  });
+
   it("omits invented duration and default concepts and labels the capstone", () => {
     render(
       <TeacherLessonPlan

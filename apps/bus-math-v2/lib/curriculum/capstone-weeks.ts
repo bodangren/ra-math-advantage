@@ -466,6 +466,8 @@ Rehearse a short answer to the question you identified. Open the exact sheet and
     feedback: "Your teacher observes the live defense and confirms the final scores.",
     brief: `## Make a case for the investment
 
+Check your assigned presentation time with your teacher. Submit your plan before you present. Watch another team and take notes for your peer critique. Each person must answer a question about their own work.
+
 An investor asks whether the plan can survive lower sales. Suppose 20 fewer sales reduce contribution by $15 each. With all other costs fixed and no taxes, profit falls by $300. Cash falls by $300 only if the timing of collections and payments supports that result.
 
 Give the sales assumption, the calculation and the cash consequence. State what you would do if the result threatened a payment. Use the assigned case to demonstrate the method. Distinguish your own venture's evidence from the assigned case.`,
@@ -483,11 +485,11 @@ Complete the model and write your investment thesis. Include an executive summar
 Check the cash, margins and downside result against your plan. Submit your own workbook. Your teacher grades the plan and model out of 24 points. The app scales that score to 25 points for the final assessment.`,
     reflection: `## Present, defend and reflect
 
-Give your live pitch. Show the model tour. Answer an investor question with a cell reference and explain what the result means for your decision.
+At your assigned time, give your live pitch. Show the model tour. Answer an investor question with a cell reference and explain what the result means for your decision.
 
-Complete the presentation record after your defense. Include slide evidence, timing, your model change and the observed result. Record a peer critique that identified the cause of an error and a way to correct it.
+After your defense, use 40 minutes for the presentation record and your 500-word final reflection. If you present later, use the writing period your teacher assigns. Include slide evidence, timing, your model change and the observed result. Record a peer critique that identified the cause of an error and a way to correct it.
 
-Write a 500-word final reflection on courage, adaptability and persistence. Describe a moment when you wanted to stop. What kept you working? Which feedback led to the most important revision? Cite the values before and after the change. Which skill can you now demonstrate independently? What would you do with two more weeks? End with the most important lesson you learned.
+Reflect on courage, adaptability and persistence. Describe a moment when you wanted to stop. What kept you working? Which feedback led to the most important revision? Cite the values before and after the change. Which skill can you now demonstrate independently? What would you do with two more weeks? End with the most important lesson you learned.
 
 Your teacher evaluates the live performance. The remaining 15 points complete the 40-point final assessment.
 

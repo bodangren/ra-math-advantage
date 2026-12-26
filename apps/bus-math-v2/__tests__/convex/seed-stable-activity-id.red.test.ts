@@ -990,18 +990,27 @@ it("keeps the submitted final model when the single lesson becomes Week 13", asy
     )!;
     const id = tables.lessons[0]._id;
     const before = structuredClone(model);
+    const previous = structuredClone(plan.lessons.at(-1)!);
+    previous.version.version = 4;
+    previous.phases[3].title = "Day 5 · Reflection";
+    mock.mockReturnValueOnce({ ...plan, lessons: [previous], capstoneLessonCount: 1 });
+    await seed(ctx, {});
+    const record = structuredClone(
+      tables.activities.find((a) => a.stableActivityId === "capstone-presentation-record"),
+    );
+    expect(record).toBeDefined();
     await seed(ctx, {});
     await seed(ctx, {});
     expect(tables.lessons.find((l) => l._id === id)).toMatchObject({ orderIndex: 13 });
     expect(tables.lesson_versions.filter((v) => v.lessonId === id).map((v) => v.version)).toEqual([
-      3, 4,
+      3, 4, 5,
     ]);
     expect(tables.activities.filter((a) => a.stableActivityId === before.stableActivityId)).toEqual(
       [before],
     );
     expect(
       tables.activities.filter((a) => a.stableActivityId === "capstone-presentation-record"),
-    ).toHaveLength(1);
+    ).toEqual([record]);
   } finally {
     mock.mockRestore();
   }

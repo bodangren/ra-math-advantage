@@ -1546,13 +1546,14 @@ function buildCapstoneLesson(week: number): PublishedCurriculumLesson {
   const content = capstoneWeeks[week - 1];
   const title = 'Week ' + week + ' · ' + content.title;
   const description = content.summary;
-  const titles = ['Day 1 · Brief', 'Day 2 · Workshop', 'Days 3 and 4 · Workbook', 'Day 5 · Reflection'];
+  const titles = ['Day 1 · Brief', 'Day 2 · Workshop', 'Days 3 and 4 · Workbook', week === 13 ? 'Day 5 · Final reflection' : 'Day 5 · Reflection'];
   const readings = [
     content.brief,
     content.workshop,
     content.checkpoint +
-      '\n\n**Day 3** Build the workbook. Save your draft.' +
-      '\n\n**Day 4** Check a changed input. Revise and submit your work.\n\n' +
+      (week === 13
+        ? '\n\n**Days 3 and 4** Test a changed input. Save your draft. Check your work and submit the plan before your pitch. You can submit early for an earlier presentation.\n\n'
+        : '\n\n**Day 3** Build the workbook. Save your draft.\n\n**Day 4** Check a changed input. Revise and submit your work.\n\n') +
       content.feedback,
     content.reflection,
   ];
@@ -1574,7 +1575,7 @@ function buildCapstoneLesson(week: number): PublishedCurriculumLesson {
       },
     ],
     version: {
-      version: week === 13 ? 4 : 1,
+      version: week === 13 ? 5 : 1,
       title,
       description,
       status: 'published',

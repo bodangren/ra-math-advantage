@@ -1562,7 +1562,19 @@ if (process.env.BM2_E2E_CAPSTONE === "1") {
                 ? "/teacher/units/9/lessons/" + lesson.lesson._id
                 : "/student/lesson/" + slug + "?phase=1",
             );
-            await viewer.waitForLoadState("networkidle");
+            // Wait for this lesson to be usable. Background requests can continue.
+            const control =
+              role === "teacher"
+                ? viewer.getByRole("combobox", { name: "Go to lesson" })
+                : viewer.getByRole("button", { name: "Next Phase" });
+            await expect(control).toBeEnabled();
+            if (i === 12) {
+              await expect(viewer.getByText(/assigned presentation time/i).first()).toBeVisible();
+              if (role === "teacher")
+                await expect(
+                  viewer.getByRole("heading", { name: "Presentation schedule" }),
+                ).toBeVisible();
+            }
             const review = viewer.getByRole("navigation", { name: "Capstone review" });
             await review.locator("summary").press("Enter");
             const links = review.locator("details a");
