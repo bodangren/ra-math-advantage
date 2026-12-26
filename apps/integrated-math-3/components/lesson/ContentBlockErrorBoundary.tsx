@@ -38,14 +38,12 @@ export class ContentBlockErrorBoundary extends Component<Props, State> {
       }
 
       return (
-        <div className="my-4 rounded-lg border border-red-200 bg-red-50 p-4">
+        <div role="alert" className="my-4 rounded-lg border border-red-200 bg-red-50 p-4">
           <div className="flex items-start gap-3">
             <AlertTriangle className="h-5 w-5 text-red-600 flex-shrink-0 mt-0.5" />
             <div>
-              <h4 className="font-semibold text-red-800 mb-1">Content Block Error</h4>
-              <p className="text-sm text-red-700">
-                This content block could not be displayed. Please try refreshing the page.
-              </p>
+              <h4 className="font-semibold text-red-800 mb-1">This part did not load.</h4>
+              <p className="text-sm text-red-700">Reload the page to try again.</p>
               {process.env.NODE_ENV === "development" && this.state.error && (
                 <details className="mt-2">
                   <summary className="text-xs cursor-pointer">Error details</summary>

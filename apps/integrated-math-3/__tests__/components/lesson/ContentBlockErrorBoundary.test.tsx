@@ -35,8 +35,8 @@ describe("ContentBlockErrorBoundary", () => {
         </ContentBlockErrorBoundary>,
       );
       expect(screen.queryByText("Normal content")).not.toBeInTheDocument();
-      // Should show some error UI
-      expect(screen.getAllByText(/error|could not|failed/i).length).toBeGreaterThan(0);
+      expect(screen.getByRole("alert")).toHaveTextContent("This part did not load.");
+      expect(screen.getByText("Reload the page to try again.")).toBeInTheDocument();
     });
 
     it("does not crash the parent — boundary isolates the error", () => {

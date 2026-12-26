@@ -724,6 +724,7 @@ export function LessonRenderer({
         onPhaseSelect={openPhase}
       >
         <div ref={lessonWork} id="lesson-work" tabIndex={-1} className="space-y-6">
+          {!activePhase && <p role="status">This lesson is not ready yet.</p>}
           {activePhase && activePhase.status !== "locked" && (
             <PhaseRenderer
               phaseType={activePhase.phaseType}

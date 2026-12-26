@@ -62,6 +62,12 @@ const defaultProps: LessonRendererProps = {
 
 describe("LessonRenderer", () => {
   describe("layout", () => {
+    it.each(["practice", "teaching"] as const)("explains a missing lesson in %s mode", (mode) => {
+      render(<LessonRenderer {...defaultProps} mode={mode} phases={[]} />);
+      expect(screen.getByText("This lesson is not ready yet.")).toBeInTheDocument();
+      expect(screen.queryByTestId("phase-complete-btn")).not.toBeInTheDocument();
+    });
+
     it("renders LessonPageLayout", () => {
       render(<LessonRenderer {...defaultProps} />);
       expect(screen.getByTestId("lesson-renderer")).toBeInTheDocument();
