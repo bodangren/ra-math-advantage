@@ -40,6 +40,8 @@ Use `BM2_WORKBOOK_PROVIDER=manual` to disable workbook model requests. Leave the
 
 Run the browser tests on an isolated deployment with demo accounts. The tests create student accounts. Use the default test to verify manual grading. Use `BM2_E2E_PROPOSAL=1` only with a local simulator. For OpenRouter, set `OPENROUTER_API_BASE` to the local endpoint. For OpenAI, intercept the Responses request in the local Worker simulator. Block external requests. Return one score for each rubric item. Return full credit for the completed Lesson 1.4 and 2.1 examples. The test approves one proposal and replaces the other.
 
+For the Week 1 proposal simulation, return zero for the blank `reflection` in B13. The server rejects any positive score for a blank reflection. Return full credit for the other criteria in this test. The teacher must see the warning about missing evidence before approval. Use **Check for preliminary grade** to read the result without another model request.
+
 For the full capstone rehearsal, use a disposable local class. Enable skill reports on the local test server. Select manual grading. Set `BM2_E2E_CAPSTONE=1` for the browser test. The student submits all 14 workbooks and a retake. The teacher corrects the journal score and the defense. Check that all 56 individual skills remain unseen.
 
 Keep independent skill practice off until the teacher approves the mappings, prerequisites, questions and answer keys. Then set `BM2_SKILL_REVIEWS=enabled` on the approved server. Follow the [classroom checks](../../measure/tracks/graph-node-practice-program_20260907/bm2-classroom.md) for grading and mastery.

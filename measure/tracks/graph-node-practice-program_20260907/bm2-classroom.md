@@ -1286,3 +1286,27 @@ Before each approved comparison, confirm the [model rates and context window](ht
 The check rejects an unknown model or an amount below the full allowance before it sends any work. A run without the budget option keeps the earlier behavior. The command cannot limit charges on the account or track earlier runs. Check actual charges after any failure. Deduct them from the approved amount before a retry. Keep the classroom provider settings separate.
 
 The simulation rejected three cases at 95 cents, four at 100 cents and 27 at 859 cents. It completed three at 100 cents and 27 at 860 cents. These are test inputs. No paid requests ran. The tests also checked an offset and a provider failure after one request. The regression run passed 224 tests in 31 files. The two measured files had 94.08 percent line coverage. Formatting, lint, type checks, builds and Measure Doctor passed.
+
+## Full-width quiz input
+
+Commit `a8e121931` uses the shared keyboard conversions from `2fa0a6643`. The same checks apply to new student answers and the teacher summary. A student can enter `$1,750` or `＄１，７５０`. The app keeps the original text. It rejects incorrect grouping, other currency symbols and percent signs. This change applies to quizzes. It does not change the spreadsheet parser.
+
+Older quizzes store the answers and the total. If the current marks disagree with the original total, both reports omit the item marks. The student can see the original score and ask the teacher for help. The retry limit still applies. No saved grade changed. Equal totals alone cannot prove which items were correct if a key changed.
+
+All 155 numeric prompts accepted equivalent full-width numbers. The other 53 prompts have choices. The focused run passed 860 tests in 62 files. Line coverage for the number checker was 91.66 percent. Formatting, lint, type checks, builds and Measure Doctor passed in the isolated checkout.
+
+The first local Chrome run omitted the switch for draft practice tests. The second assumed the student would resume Lesson 1.3 after opening Lesson 5.3. The revised test checks the latest unfinished lesson. During repository checks, the teacher opened the final submission to correct a defense. The dialog reported a server error. The gradebook still showed the original grade and defense. A local workbook submission also took 909 milliseconds of the one-second limit. The cause of the read failure is unconfirmed.
+
+The next run saved the defense correction and retake. The simulator awarded a point for a blank Week 1 reflection. The app rejected the proposal. After the simulator assigned zero for the missing reflection, both Chrome tests passed on a fresh local class. Check submission reads under school load before release. Lesson 2.1 awarded one point for `＄３，５００．００`. A repeat request returned the original result. The teacher saw the original amount. Keep the draft questions off in school until the teacher approves them.
+
+### Comparison with the December review
+
+The 17 priority findings in the [interface review](../../reports/ui-ux-review-bus-math-2026-12-23.md) refer to the earlier course. Use 101 distinct lesson links for BMS-3. The local check counted 88 daily lessons and 13 capstone weeks. All eight units require 11 periods of 40 minutes each. Each capstone week reserves five such periods. Confirm the weekly timetable before scheduling.
+
+- BMP-1, BMP-2 and BMP-3. Keep the guided spreadsheet scorer in Lesson 1.7. It checks the model and requires a response in B21. The teacher discusses the response. Check the quiz choices, amount formats and feedback separately.
+- BMS-1, BMS-3 and BMS-7. See [Lesson navigation](#lesson-navigation-on-26-december-2026) and [Quiz feedback and progress recovery](#quiz-feedback-and-progress-recovery-on-26-december-2026). Check the resume link after study practice.
+- BMS-8, BMS-2, BMP-5 and BMP-6. See [Unit practice tests](#unit-practice-tests-on-26-december-2026) and [Glossary study](#glossary-study-on-26-december-2026) for the lesson mappings and keyboard checks.
+- BMS-36, BMS-37 and BMP-30. See [Navigation and button layout](#navigation-and-button-layout-on-26-december-2026) and [Workbook responses and account notes](#workbook-responses-and-account-notes-on-26-december-2026) for the contrast and layout checks.
+- BMT-1, BMT-4, BMT-5 and BMT-18. See [Teacher access](#teacher-access-on-26-december-2026) and [Daily Practice](#daily-practice-on-26-december-2026) for student records, restoration, login cards and topic selection.
+
+These results combine earlier local checks with the current rehearsal. The school device checks and release review remain open.
