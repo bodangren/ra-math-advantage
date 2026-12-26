@@ -312,6 +312,56 @@ it("skips solved assignments in lesson order and offers a new miss again", async
   expect(await next()).toEqual(middle);
 });
 
+it("skips personal solves in lesson order and reopens the checkpoint after a new miss", async () => {
+  const t = await setup("module-2-lesson-2");
+  const add = addLesson(t);
+  const middle = { slug: "module-2-lesson-3", assignment: undefined } as const;
+  const last = { slug: "module-2-lesson-4", assignment: undefined };
+  const assigned = await add(middle.slug, t.classId);
+  await add("module-2-lesson-4", t.classId);
+  const next = async (userId = t.userId) =>
+    (await t.read({ userId, assignment: undefined, asOf: Date.now() }))?.next;
+  const solved = await t.save((await t.read(middle))!.practice!, "5", middle);
+  await t.save(t.start, "-7", { assignment: undefined });
+  expect(await next()).toEqual({ slug: last.slug });
+  expect(await next(await t.account("Peer"))).toEqual({ slug: middle.slug });
+  expect((await t.read({ asOf: Date.now() }))?.next).toEqual({
+    slug: middle.slug,
+    assignment: assigned.id,
+  });
+  await t.save((await t.read(last))!.practice!, "6", last);
+  expect(await next()).toBeUndefined();
+
+  const miss = await t.save(solved, "999999", middle);
+  expect(await next()).toEqual({ slug: middle.slug });
+  const { review } = items[middle.slug];
+  const retry = await t.save(miss, String(review.step.answer), middle);
+  const back = await t.save(retry, String(review.retry.answer), middle);
+  expect(back.stage).toBe("return");
+  expect(await next()).toEqual({ slug: middle.slug });
+  await t.save(back, "5", middle);
+  expect(await next()).toBeUndefined();
+});
+
+it("keeps personal work available for future, malformed or previous edition results", async () => {
+  const t = await setup("module-2-lesson-2");
+  const middle = { slug: "module-2-lesson-3", assignment: undefined } as const;
+  const { lessonVersionId } = await addLesson(t)(middle.slug, t.classId);
+  const next = async (asOf = Date.now()) => (await t.read({ assignment: undefined, asOf }))?.next;
+  await t.save((await t.read(middle))!.practice!, "5", middle);
+  const row = t.tables.activity_submissions[0];
+  const time = Number(row.submittedAt);
+  expect(await next(time - 1)).toEqual({ slug: middle.slug });
+  expect(await next(time)).toBeUndefined();
+  const data = row.submissionData;
+  await t.db.patch(row._id, { submissionData: {} });
+  expect(await next()).toEqual({ slug: middle.slug });
+  await t.db.patch(row._id, { submissionData: data });
+  expect(await next()).toBeUndefined();
+  await t.db.patch(lessonVersionId, { version: 2 });
+  expect(await next()).toEqual({ slug: middle.slug });
+});
+
 it("skips only a verified solve by this student in the current assignment and enrollment", async () => {
   const t = await setup("module-2-lesson-2");
   const target = await addLesson(t)("module-2-lesson-3", t.classId);

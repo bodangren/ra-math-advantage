@@ -306,9 +306,7 @@ async function practiceScope(
 ) {
   let start = 0;
   let className: string | undefined;
-  let enrollment:
-    | { classId: Id<"classes">; studentId: Id<"profiles">; enrolledAt: number }
-    | undefined;
+  let enrollment: { classId: Id<"classes">; enrolledAt: number } | undefined;
   if (assignment !== undefined) {
     const id = ctx.db.normalizeId("class_lessons", assignment);
     const target = id && (await ctx.db.get(id));
@@ -323,7 +321,7 @@ async function practiceScope(
     start = Math.max(enrolledAt, target.assignedAt);
     if (start > Date.now()) return null;
     className = room.name;
-    enrollment = { classId: target.classId, studentId: student._id, enrolledAt };
+    enrollment = { classId: target.classId, enrolledAt };
   }
   const saved = await savedPractice(ctx, student._id, published._id, start, assignment);
   return saved && { ...saved, className, enrollment };
@@ -495,8 +493,11 @@ export async function assignmentCheckpoint(
   if (!Number.isFinite(start) || start > asOf) return null;
   const saved = await savedPractice(ctx, studentId, task.versionId, start, assignment._id);
   if (!saved) return null;
-  const attempt =
-    saved.row && saved.row.submittedAt <= asOf && verifiedAttempt(task.item, saved.row);
+  return checkpointStatus(task.item, saved.row, asOf);
+}
+
+function checkpointStatus(item: Item, row: Scope["row"], asOf: number) {
+  const attempt = row && row.submittedAt <= asOf && verifiedAttempt(item, row);
   if (!attempt) return "not_started" as const;
   return attempt.state.stage === "solved" ? ("solved" as const) : ("in_progress" as const);
 }
@@ -511,6 +512,7 @@ export async function assignedLessons(ctx: QueryCtx, classId: Id<"classes">) {
 
 async function nextLesson(
   ctx: QueryCtx,
+  studentId: Id<"profiles">,
   slug: string,
   asOf: number,
   enrollment?: Scope["enrollment"],
@@ -532,19 +534,21 @@ async function nextLesson(
     if (!record) continue;
     const { lesson, published } = record;
     const target = assigned?.get(lesson._id);
+    const item = lessonPractice(next, { title: published.title!, version: published.version });
     if (enrollment) {
-      if (!target || !Number.isFinite(target.assignedAt)) continue;
-      const item = lessonPractice(next, { title: published.title!, version: published.version });
-      if (!item) continue;
+      if (!target || !Number.isFinite(target.assignedAt) || !item) continue;
       const checkpoint = await assignmentCheckpoint(
         ctx,
-        enrollment.studentId,
+        studentId,
         { versionId: published._id, item },
         target,
         enrollment.enrolledAt,
         asOf,
       );
       if (!checkpoint || checkpoint === "solved") continue;
+    } else if (item) {
+      const saved = await savedPractice(ctx, studentId, published._id, 0);
+      if (saved && checkpointStatus(item, saved.row, asOf) === "solved") continue;
     }
     if (
       !(await lessonNotes(ctx, published, next)) ||
@@ -707,7 +711,7 @@ export const getPublishedLesson = internalQuery({
     const practice = item && scope ? resume(item, scope) : undefined;
     const next =
       !staff && asOf !== undefined
-        ? await nextLesson(ctx, slug, asOf, scope?.enrollment)
+        ? await nextLesson(ctx, profile._id, slug, asOf, scope?.enrollment)
         : undefined;
     return {
       title: published.title!,
