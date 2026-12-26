@@ -12,6 +12,7 @@ type State = {
   prompt: string;
   original: string;
   feedback: string;
+  correct?: boolean;
 };
 async function setup(slug: keyof typeof items = "module-1-lesson-1") {
   const { db, ctx, tables } = database();
@@ -112,6 +113,7 @@ it("restores a miss, two hint paths, a return and a correction in each of the 93
       position: 1,
       stage: "step",
       original: "9999999",
+      correct: false,
       feedback: review.title,
       source: review.source,
       prompt: review.step.prompt,
@@ -120,7 +122,12 @@ it("restores a miss, two hint paths, a return and a correction in each of the 93
     expect(miss).not.toHaveProperty("teacher");
     expect(await t.save(t.start, "9999999")).toEqual(miss);
     const first = await t.save(miss, "8888888");
-    expect(first).toMatchObject({ position: 2, stage: "step", feedback: review.step.hint });
+    expect(first).toMatchObject({
+      position: 2,
+      stage: "step",
+      correct: false,
+      feedback: review.step.hint,
+    });
     expect((await t.read())?.practice).toEqual(first);
     expect(await t.save(miss, "8888888")).toEqual(first);
     const next = await t.save(first, String(review.step.answer));
@@ -128,16 +135,23 @@ it("restores a miss, two hint paths, a return and a correction in each of the 93
       stage: "retry",
       prompt: review.retry.prompt,
       feedback: review.step.explanation,
+      correct: true,
       position: 3,
     });
     expect((await t.read())?.practice).toEqual(next);
     const second = await t.save(next, "8888888");
-    expect(second).toMatchObject({ stage: "retry", feedback: review.retry.hint, position: 4 });
+    expect(second).toMatchObject({
+      stage: "retry",
+      correct: false,
+      feedback: review.retry.hint,
+      position: 4,
+    });
     const done = await t.save(second, "7777777");
     expect(done).toMatchObject({
       stage: "return",
       prompt: checkpoint.prompt,
       feedback: "Worked step. " + review.retry.explanation,
+      correct: false,
       position: 5,
     });
     expect((await t.read())?.practice).toEqual(done);
@@ -146,6 +160,7 @@ it("restores a miss, two hint paths, a return and a correction in each of the 93
       attemptNumber: 2,
       position: 1,
       stage: "solved",
+      correct: true,
       feedback: checkpoint.explanation,
     });
     expect((await t.read())?.practice).toEqual(corrected);
@@ -186,6 +201,20 @@ it("restores a miss, two hint paths, a return and a correction in each of the 93
       expect(t.tables[table] ?? []).toHaveLength(0);
   }
 });
+it("restores the last verdict for two different paths to the same retry position", async () => {
+  for (const missedStep of [false, true]) {
+    const t = await setup();
+    const miss = await t.save(t.start, "9999999");
+    const step = missedStep ? await t.save(miss, "9999999") : miss;
+    const retry = await t.save(step, String(t.item.review.step.answer));
+    const latest = missedStep ? retry : await t.save(retry, "9999999");
+    expect(latest).toMatchObject({ stage: "retry", position: 3, correct: missedStep });
+    expect((await t.read())?.practice).toEqual(latest);
+    expect(await t.save(t.start, "9999999")).toEqual(latest);
+    expect(t.tables.activity_submissions).toHaveLength(1);
+  }
+});
+
 it("keeps personal practice separate, allows a direct retry and resists stale updates", async () => {
   const t = await setup();
   const personal = { assignment: undefined };
@@ -206,6 +235,7 @@ it("keeps personal practice separate, allows a direct retry and resists stale up
   expect(await t.save(retry, String(t.item.review.retry.answer))).toMatchObject({
     stage: "return",
     feedback: t.item.review.retry.explanation,
+    correct: true,
   });
   expect((await t.list())?.submissions).toHaveLength(3);
   expect((await t.read(personal))?.practice).toEqual(solved);
@@ -324,6 +354,7 @@ it("checks the step suggested by each of 93 numerical errors without assigning c
     expect(miss, slug).toMatchObject({
       stage: "step",
       feedback: specific.title,
+      correct: false,
       prompt: specific.prompt,
       source: "source" in specific ? specific.source : "This lesson",
     });
@@ -375,6 +406,7 @@ it("replays an equivalent fraction and preserves the original general question o
   const hint = await t.save(miss, "999999");
   const worked = await t.save(hint, "999998");
   expect(worked.feedback).toBe("Worked step. " + specific.explanation);
+  expect(worked.correct).toBe(false);
   expect((await t.read())?.practice).toEqual(worked);
   const other = await setup();
   const old = await other.save(other.start, "9999999");

@@ -14,10 +14,14 @@ function followUp(saved?: SavedPractice): FollowUp | undefined {
     return { stage: "step", prompt: saved.prompt, source: saved.source ?? "" };
   if (saved?.stage === "retry") return { stage: "retry", prompt: saved.prompt };
 }
-function savedFeedback(saved?: SavedPractice) {
-  return saved?.stage === "return"
-    ? saved.feedback + " Try the checkpoint again."
-    : (saved?.feedback ?? "");
+function savedFeedback(saved?: SavedPractice): { message: string; correct?: boolean } {
+  return {
+    message:
+      saved?.stage === "return"
+        ? saved.feedback + " Try the checkpoint again."
+        : (saved?.feedback ?? ""),
+    correct: saved?.stage === "solved" ? true : saved?.correct,
+  };
 }
 
 export function LessonPractice({
@@ -51,11 +55,11 @@ export function LessonPractice({
       input.current?.select();
     }
   }, [question, saved, solved]);
-  function returnToCheckpoint(message: string) {
+  function returnToCheckpoint(message: string, correct?: boolean) {
     setUsedHint(false);
     setQuestion(undefined);
     setAnswer(original);
-    setFeedback(message);
+    setFeedback({ message, correct });
     focusAfterChange.current = true;
   }
   async function submit(event: React.FormEvent) {
@@ -78,11 +82,12 @@ export function LessonPractice({
       });
       const result = await response.json();
       if (!response.ok) {
-        setFeedback(
-          response.status === 409
-            ? "Your work changed. Reload the lesson before you continue."
-            : (result.error ?? "Could not check your answer. Try again."),
-        );
+        setFeedback({
+          message:
+            response.status === 409
+              ? "Your work changed. Reload the lesson before you continue."
+              : (result.error ?? "Could not check your answer. Try again."),
+        });
         return;
       }
       if (saved) {
@@ -98,14 +103,15 @@ export function LessonPractice({
         else if (next.stage !== question?.stage) setAnswer("");
         return;
       }
-      const feedback =
+      if (typeof result.correct !== "boolean") throw Error("Missing practice verdict");
+      const message =
         !result.correct && usedHint ? "Worked step. " + result.feedback : result.feedback;
       setUsedHint(!!question && !result.correct && !usedHint);
       if (question?.stage === "retry" && (result.correct || usedHint)) {
-        returnToCheckpoint(feedback + " Try the checkpoint again.");
+        returnToCheckpoint(message + " Try the checkpoint again.", result.correct);
         return;
       }
-      setFeedback(feedback);
+      setFeedback({ message, correct: result.correct });
       if (result.next) {
         if (!question) setOriginal(answer);
         setQuestion(result.next);
@@ -115,7 +121,7 @@ export function LessonPractice({
         setSolved(true);
       }
     } catch {
-      setFeedback("Could not check your answer. Try again.");
+      setFeedback({ message: "Could not check your answer. Try again." });
     } finally {
       setPending(false);
     }
@@ -131,12 +137,11 @@ export function LessonPractice({
           : "This preview does not save your answers."}{" "}
         This practice does not change your grade or mastery.
       </p>
-      <p id="checkpoint-question" className="leading-7">
-        {prompt}
-      </p>
       <div role="status" className="space-y-2">
-        {solved && <p className="font-semibold">Correct.</p>}
-        {feedback && <p>{feedback}</p>}
+        {feedback.correct !== undefined && (
+          <p className="font-semibold">{feedback.correct ? "Correct." : "Not correct."}</p>
+        )}
+        {feedback.message && <p>{feedback.message}</p>}
         {question && (
           <div className="space-y-2 border-l-2 border-primary pl-4">
             <h4 className="font-semibold">
@@ -147,6 +152,11 @@ export function LessonPractice({
           </div>
         )}
       </div>
+      {!question && (
+        <p id="checkpoint-question" className="leading-7">
+          {prompt}
+        </p>
+      )}
       {solved && saved && (
         <button
           ref={restart}
@@ -154,7 +164,7 @@ export function LessonPractice({
           className="btn-secondary"
           onClick={() => {
             focusAfterChange.current = true;
-            setFeedback("");
+            setFeedback({ message: "" });
             setAnswer("");
             setSolved(false);
           }}
@@ -165,7 +175,11 @@ export function LessonPractice({
       {!solved && (
         <form onSubmit={submit} className="space-y-3" aria-busy={pending}>
           <label className="block font-medium" htmlFor="practice-answer">
-            Your answer
+            {question?.stage === "step"
+              ? "Answer for this step"
+              : question
+                ? "Answer for this problem"
+                : "Your answer"}
           </label>
           <p id="answer-format" className="text-sm">
             Enter a number or a fraction.

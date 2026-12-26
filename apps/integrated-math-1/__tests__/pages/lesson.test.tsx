@@ -179,28 +179,42 @@ it("checks the contributing step, tries a fresh question and returns to the orig
   vi.stubGlobal("fetch", send);
   try {
     render(await page());
-    const submit = (value: string) => {
-      fireEvent.change(screen.getByLabelText("Your answer"), { target: { value } });
-      fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
-    };
-    submit("4");
+    expect(screen.queryByText(/^(Not correct|Correct)\.$/)).toBeNull();
+    check("4");
     await screen.findByText(/Could not check/);
+    expect(screen.queryByText(/^(Not correct|Correct)\.$/)).toBeNull();
     expect(screen.getByLabelText("Your answer")).toHaveValue("4");
-    submit("4");
+    check("4");
     await screen.findByText(review.step.prompt);
+    expect(screen.getByRole("status")).toHaveTextContent(/^Not correct\./);
+    expect(screen.queryByText(checkpoint.prompt)).toBeNull();
+    expect(screen.getByLabelText("Answer for this step")).toHaveAccessibleDescription(
+      review.step.prompt + " Enter a number or a fraction.",
+    );
     expect(screen.getByText("This lesson")).toBeVisible();
     expect(screen.queryByText(review.retry.prompt)).toBeNull();
-    submit("222");
+    check("222");
     await screen.findByText(review.step.hint);
-    submit(String(review.step.answer));
+    expect(screen.getByText("Not correct.")).toBeVisible();
+    check(String(review.step.answer));
     await screen.findByText(review.retry.prompt);
+    expect(screen.getByRole("status")).toHaveTextContent(/^Correct\./);
+    expect(screen.queryByText(checkpoint.prompt)).toBeNull();
+    expect(screen.queryByText(review.step.prompt)).toBeNull();
+    expect(screen.getByLabelText("Answer for this problem")).toHaveAccessibleDescription(
+      review.retry.prompt + " Enter a number or a fraction.",
+    );
     expect(screen.getByText(review.step.explanation)).toBeVisible();
-    submit(String(review.retry.answer));
+    check(String(review.retry.answer));
     await screen.findByText(/Try the checkpoint again/);
+    expect(screen.getByText("Correct.")).toBeVisible();
+    expect(screen.queryByText(review.retry.prompt)).toBeNull();
+    expect(screen.getByText(checkpoint.prompt)).toBeVisible();
     expect(screen.getByLabelText("Your answer")).toHaveFocus();
     expect(screen.getByLabelText("Your answer")).toHaveValue("4");
-    submit(String(checkpoint.answer));
+    check(String(checkpoint.answer));
     expect(await screen.findByText(checkpoint.explanation)).toBeVisible();
+    expect(screen.getByText("Correct.")).toBeVisible();
     expect(send.mock.calls.map(([, options]) => JSON.parse(options.body).stage)).toEqual([
       "checkpoint",
       "checkpoint",
@@ -258,9 +272,9 @@ it("gives a hint first for each question and keeps the original answer after two
       ["11", review.retry.hint],
       ["13", /Try the checkpoint again/],
     ] as const) {
-      fireEvent.change(screen.getByLabelText("Your answer"), { target: { value: answer } });
-      fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
+      check(answer);
       await screen.findByText(message);
+      expect(screen.getByText("Not correct.")).toBeVisible();
       if (answer === "10")
         expect(screen.getByText(/Worked step/)).toHaveTextContent(review.step.explanation);
     }
@@ -376,7 +390,12 @@ function savedLesson(practice: unknown, staff = false) {
   });
 }
 function check(value: string) {
-  fireEvent.change(screen.getByLabelText("Your answer"), { target: { value } });
+  fireEvent.change(
+    screen.getByRole("textbox", {
+      name: /^(Your answer|Answer for this step|Answer for this problem)$/,
+    }),
+    { target: { value } },
+  );
   fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
 }
 const practice = {
@@ -387,6 +406,7 @@ const practice = {
   stage: "step",
   prompt: "Identify the output.",
   feedback: "Check the outputs.",
+  correct: false,
   source: "This lesson",
 };
 it("keeps the class assignment through sign-in and reload and submits the current answer once", async () => {
@@ -396,6 +416,7 @@ it("keeps the class assignment through sign-in and reload and submits the curren
   const hinted = { ...practice, position: 2, feedback: review.step.hint };
   const retry = {
     ...practice,
+    correct: true,
     stage: "retry",
     position: 3,
     prompt: review.retry.prompt,
@@ -403,6 +424,7 @@ it("keeps the class assignment through sign-in and reload and submits the curren
   };
   const done = {
     ...practice,
+    correct: true,
     stage: "return",
     position: 4,
     prompt: checkpoint.prompt,
@@ -410,6 +432,7 @@ it("keeps the class assignment through sign-in and reload and submits the curren
   };
   const solved = {
     ...practice,
+    correct: true,
     stage: "solved",
     attemptNumber: 2,
     position: 1,
@@ -429,23 +452,29 @@ it("keeps the class assignment through sign-in and reload and submits the curren
     expect(screen.getByText(/does not change your grade or mastery/)).toBeVisible();
     expect(screen.getByText(practice.prompt)).toBeVisible();
     expect(screen.getByText("This lesson")).toBeVisible();
-    expect(screen.getByLabelText("Your answer")).toHaveValue("");
+    expect(screen.getByLabelText("Answer for this step")).toHaveValue("");
+    expect(screen.getByText("Not correct.")).toBeVisible();
+    expect(screen.queryByText(checkpoint.prompt)).toBeNull();
     expect(screen.queryByText(review.retry.prompt)).toBeNull();
     check("9");
     await screen.findByText(review.step.hint);
-    expect(screen.getByLabelText("Your answer")).toHaveFocus();
+    expect(screen.getByLabelText("Answer for this step")).toHaveFocus();
+    expect(screen.getByText("Not correct.")).toBeVisible();
     check("11");
     await screen.findByText(review.retry.prompt);
     expect(screen.getByText(review.step.explanation)).toBeVisible();
-    expect(screen.getByLabelText("Your answer")).toHaveValue("");
+    expect(screen.getByLabelText("Answer for this problem")).toHaveValue("");
+    expect(screen.getByText("Correct.")).toBeVisible();
+    expect(screen.queryByText(checkpoint.prompt)).toBeNull();
     check("2");
     await screen.findByText(/Try the checkpoint again/);
     expect(screen.getByLabelText("Your answer")).toHaveFocus();
     expect(screen.getByLabelText("Your answer")).toHaveValue("4");
     expect(screen.getByLabelText("Your answer")).toHaveProperty("selectionStart", 0);
+    expect(screen.getByText("Correct.")).toBeVisible();
     check("3");
-    await screen.findByText("Correct.");
-    expect(screen.getByText(checkpoint.explanation)).toBeVisible();
+    await screen.findByText(checkpoint.explanation);
+    expect(screen.getByText("Correct.")).toBeVisible();
     view.unmount();
     savedLesson(solved);
     render(await assignedPage());
@@ -455,6 +484,7 @@ it("keeps the class assignment through sign-in and reload and submits the curren
     expect(screen.getByLabelText("Your answer")).toHaveFocus();
     expect(screen.getByLabelText("Your answer")).toHaveValue("");
     expect(screen.queryByText(checkpoint.explanation)).toBeNull();
+    expect(screen.queryByText("Correct.")).toBeNull();
     check("4");
     await screen.findByText(practice.prompt);
     expect(send.mock.calls.map(([, options]) => JSON.parse(options.body))).toEqual([
@@ -519,6 +549,7 @@ it("restores the original response and permits a direct retry from a saved pract
   });
   const view = render(await assignedPage());
   expect(screen.getByText(/Try the checkpoint again/)).toHaveTextContent("Worked step.");
+  expect(screen.getByText("Not correct.")).toBeVisible();
   expect(screen.getByLabelText("Your answer")).toHaveValue("4");
   view.unmount();
   savedLesson({
@@ -535,13 +566,18 @@ it("restores the original response and permits a direct retry from a saved pract
   try {
     render(await assignedPage());
     expect(screen.getByText(review.retry.hint)).toBeVisible();
+    expect(screen.getByText("Not correct.")).toBeVisible();
+    expect(screen.queryByText(checkpoint.prompt)).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Return to checkpoint" }));
+    expect(screen.getByText(checkpoint.prompt)).toBeVisible();
+    expect(screen.queryByText(/^(Not correct|Correct)\.$/)).toBeNull();
     expect(screen.getByLabelText("Your answer")).toHaveValue("4");
     expect(screen.getByLabelText("Your answer")).toHaveFocus();
     expect(send).not.toHaveBeenCalled();
     expect(screen.getByLabelText("Your answer")).toHaveProperty("selectionStart", 0);
     check("3");
     await screen.findByText(/Reload/);
+    expect(screen.queryByText(/^(Not correct|Correct)\.$/)).toBeNull();
     expect(screen.getByLabelText("Your answer")).toHaveValue("3");
     expect(JSON.parse(send.mock.calls[0][1].body)).toEqual({
       slug,
@@ -556,6 +592,25 @@ it("restores the original response and permits a direct retry from a saved pract
     vi.unstubAllGlobals();
   }
 });
+it("clears a previous verdict for an invalid answer without losing the active step", async () => {
+  savedLesson(practice);
+  vi.stubGlobal(
+    "fetch",
+    vi.fn().mockResolvedValueOnce(Response.json({ error: "Enter a number." }, { status: 400 })),
+  );
+  try {
+    render(await assignedPage());
+    expect(screen.getByText("Not correct.")).toBeVisible();
+    check("1/0");
+    await screen.findByText("Enter a number.");
+    expect(screen.queryByText(/^(Not correct|Correct)\.$/)).toBeNull();
+    expect(screen.getByText(practice.prompt)).toBeVisible();
+    expect(screen.getByLabelText("Answer for this step")).toHaveValue("1/0");
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
+
 it("saves private answers without attaching an assignment", async () => {
   const { default: items } = await import("../../curriculum/lesson-practice.json");
   const { checkpoint } = items[slug];
@@ -574,6 +629,7 @@ it("saves private answers without attaching an assignment", async () => {
   try {
     render(await page());
     expect(screen.getByText(/Only you can see your saved answers/)).toBeVisible();
+    expect(screen.queryByText(/^(Not correct|Correct)\.$/)).toBeNull();
     check("4");
     await screen.findByText(practice.prompt);
     expect(JSON.parse(send.mock.calls[0][1].body)).toEqual({
@@ -618,6 +674,9 @@ it("does not send saved student data in the teacher preview", async () => {
     expect(screen.queryByText(practice.prompt)).toBeNull();
     check("4");
     await screen.findByText("Step");
+    expect(screen.getByLabelText("Answer for this step")).toBeVisible();
+    expect(screen.getByText("Not correct.")).toBeVisible();
+    expect(document.getElementById("checkpoint-question")).toBeNull();
     const request = JSON.parse(send.mock.calls[0][1].body);
     expect(request).not.toHaveProperty("position");
     expect(request).not.toHaveProperty("attemptNumber");

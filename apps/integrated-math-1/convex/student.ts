@@ -214,6 +214,7 @@ const stateValidator = v.object({
   original: v.string(),
   prompt: v.string(),
   feedback: v.string(),
+  correct: v.optional(v.boolean()),
   stage: v.union(questionStage, v.literal("solved"), v.literal("return")),
   source: v.optional(v.string()),
   className: v.optional(v.string()),
@@ -340,6 +341,7 @@ function advance(
   const usedHint = stage !== "checkpoint" && previous?.stage === stage;
   const worked = usedHint && !correct;
   state.position++;
+  state.correct = correct;
   if (stage === "checkpoint") {
     state.original = answer;
     state.stage = correct ? "solved" : "step";
