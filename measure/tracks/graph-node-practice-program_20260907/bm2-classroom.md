@@ -1054,3 +1054,13 @@ Week 10 has 245 cells with checks. Teachers can inspect the passed cells in grou
 These measurements used a correct model. Neither page had horizontal overflow. The test used Enter and Space to open and close the groups. A separate signed-in student and teacher run checked the journal warning, keyboard focus, rubric scores, the defense, the retake and the 56 untouched skill histories.
 
 The teacher entered 50 manual Week 10 scores from 11 to 16. All 50 final grades matched the independent calculation for six score levels. The queue emptied. The course overview showed no pending workbook for the 50 students. The focused run passed 130 tests in six suites. Line coverage for the workbook review component was 98.51 percent. Keep the school workload trial open. Page height cannot establish teacher review time.
+
+## Full-year grading evidence on 26 December 2026
+
+The local test checked 86 unit workbooks and 13 weekly capstone workbooks. It used the published rubric and the server calculation for each workbook. The 99 workbooks had 1,521 checked cells. Each test used a reference formula, a fixed result and a blank cell. The fixed result matched the original value. It failed when an input changed. The test compared all 297 simulated requests with the assignment, rubric, sheet order, locked values, submitted evidence and server checks.
+
+The model instructions require an explanation for a failed check. The local simulator deliberately gave full credit for incomplete work. The review page warns the teacher about full credit when a check fails, a required cell is blank or the model reports missing evidence. The teacher can inspect the evidence and approve or change the score. The warning does not change points or grant skill credit.
+
+The submission and retry routes already excluded the observed presentation. A direct call to the grading function could still send it to a provider. The function now excludes that record before it calls OpenAI or OpenRouter. Both tests recorded zero provider calls for the presentation.
+
+The focused run passed 195 tests in nine suites. Line coverage for the grading function and review component was 99.01 percent. Two Chrome tests passed on the local Worker. The signed-in test checked the Week 1 warning and teacher approval. The offline benchmark ran separately. These checks do not measure live model accuracy, cost or latency. Keep the teacher comparison and spending approval open.
