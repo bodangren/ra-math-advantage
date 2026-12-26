@@ -437,7 +437,7 @@ For Lesson 9.5, use the selected multipliers to distinguish a scaling error from
 
 ### Reconcile IM2 with the shared graph on 26 December
 
-The shared candidate in Mastery Advantage commit `a19eeee` and the [teacher report](../../../outputs/hs-curriculum-review.html) now agree on the four teaching lessons and five revised standards links. The report includes 1,229 placements for 1,011 skills. The new placement has no matching school objective. Keep all five revised links in draft.
+The first comparison used Mastery Advantage commit `a19eeee`. The candidate and the [teacher report](../../../outputs/hs-curriculum-review.html) agreed on the four teaching lessons and five revised standards links. The report then included 1,229 placements for 1,011 skills. The new placement has no matching school objective. Keep all five revised links in draft.
 
 | Lesson | What to check | Limit on credit |
 |---|---|---|
@@ -447,11 +447,11 @@ The shared candidate in Mastery Advantage commit `a19eeee` and the [teacher repo
 | 6.1 | Check the parallelogram and rhombus formulas for 7.G.B.6. | Use the facade and shadow tasks for modeling. |
 | 10.6, 13.1 and 13.2 | Check expression structure in like radicals, quotient identities and identity verification. Each task supports A-SSE.A.2. | Check exponent laws and proof of the Pythagorean identity separately. |
 
-The [IM2 graph](../../../apps/integrated-math-2/curriculum/skill-graph/README.md) has 236 active skills. The comparison used the shared ID map and matched names for later additions. Of these skills, 215 match the teaching lesson and 17 match a second context. Three lack the IM2 context. One has no shared record.
+The [IM2 graph](../../../apps/integrated-math-2/curriculum/skill-graph/README.md) has 236 active skills. The comparison used the shared ID map and matched names for later additions. At that stage, 215 skills matched the teaching lesson and 17 matched a second context. Three lacked the IM2 context. One had no shared record.
 
-The standards and their scope match for 197 skills. Another 20 have the same codes with different scope. For 17 skills, only some codes match. Lesson 9.7 has a local exception. The remaining skill is local to Lesson 7.2.
+The standards and their scope matched for 197 skills. Another 20 had the same codes with different scope. For 17 skills, only some codes matched. Lesson 9.7 has a local exception. The remaining skill is local to Lesson 7.2.
 
-**Before transferring credit**, compare the operation in the student response with the operation in the standard. For 22 skills the shared graph has a direct link where the IM2 task covers one component. Check report rows 40, 576, 577, 581, 583, 590, 591, 597, 598, 600, 607, 612, 620, 710, 715, 716, 717, 720, 723, 724, 727 and 791. Keep component evidence separate from mastery in the strand and MAP reports.
+**Before transferring credit**, compare the operation in the student response with the operation in the standard. For 22 skills the shared graph had a direct link where the IM2 task covered one component. Check report rows 40, 576, 577, 581, 583, 590, 591, 597, 598, 600, 607, 612, 620, 710, 715, 716, 717, 720, 723, 724, 727 and 791. Keep component evidence separate from mastery in the strand and MAP reports.
 
 - In Lesson 7.2, check the union and intersection of two events. The paper asks for the overlap and the union. A complement answer alone is insufficient. Review this local skill and its link to the addition rule in 7.6.
 - In Lesson 9.5, check direct elimination and multiplier selection separately. Rows 249 and 255 refer to IM1. Check the scaled equations and the solution pair before recording the full method.
@@ -459,6 +459,34 @@ The standards and their scope match for 197 skills. Another 20 have the same cod
 - In Lesson 10.5, [Problem 76](../../../apps/integrated-math-2/public/curriculum/worksheets/Int2_1005_practice.pdf) checks an inverse operation. Check isolation and extraneous solutions in IM3 Lesson 4.6. Keep IM2 skills 10j and 11j out of IM2 credit. Separate IM3 tasks still support rows 790 and 771.
 
 All 80 shared curriculum tests passed. Both published releases passed validation. The 137 prerequisite links stayed unchanged. Readiness and inferred credit matched for all 1,011 skills with the 27 reviewed links. A separate simulation with all 110 draft links included gave the same result. This local check used no school records. It does not confirm live placement or MAP correlation.
+
+### Limit IM2 credit to the demonstrated operation on 26 December
+
+The [teacher report](../../../outputs/hs-curriculum-review.html) now matches the shared candidate at `0288eaa` for all 1,011 skills. The comparison checked 1,232 lesson placements and 1,416 skill links to standards. Of those links, 504 are direct and 912 cover components. Check the course and lesson before you use a skill link. The 106 skills used in two courses have 318 practice questions. Only 20 have direct placements in both courses.
+
+The [IM2 comparison](#reconcile-im2-with-the-shared-graph-on-26-december) identified 22 tasks. Shared commit `861f2bb` limits 20 links to component evidence. Rows 40 and 791 keep the broader scope in the other course. The IM2 report limits both to component evidence. No IM2 component from a matched skill appears as a direct IM2 link to that standard.
+
+| IM2 lesson | Report rows | Evidence to check |
+|---|---|---|
+| 4.4 and 4.5 | 576 and 577 | Check special ratios separately from general triangle solving. Ask why similar triangles give the same ratios. A complementary angle explanation can address G-SRT.C.7. |
+| 4.7 and 4.8 | 581 and 583 | Check the sine and cosine laws separately. Ask the student to select a law and explain the choice. |
+| 5.3 and 5.4 | 590 and 591 | Check the chord and intercepted arc tasks separately. Neither task checks tangent relationships. |
+| 5.7 and 5.8 | 597, 598 and 600 | A center and radius determine one equation. Ask for a derivation from distance. A point check cannot establish the general parabola equation. |
+| 6.3 and 6.5 | 607 and 612 | Ask for the sector area derivation. Check rotation and a cross section separately. |
+| 7.1 | 620 | Listing even die outcomes checks a subset. Ask for the union and intersection in 7.2. The shared skill for this later task is still missing. |
+| 8.3 and 10.5 | 40 and 791 | Check the two ends from the leading term. In Problem 76, check the inverse operation. Keep full graph interpretation in IM1 and radical equation solving in IM3 separate. |
+| 12.5 | 710 | Ask for the balanced square and both real roots. The task does not test all methods or nonreal roots. |
+| 12.7 | 715 to 717 | Check feasibility, algebra and the graph separately. The assessment checks algebra. The independent paper asks for both methods. |
+| 12.8 and 12.9 | 720, 723 and 724 | Ask for an explicit model. Score sums, differences and products separately from composition. |
+| 13.2 | 727 | A student can use an identity without proving it. For row 728, use the general unit circle proof and the signed ratios in the 13.1 paper. |
+
+Use the escalator, leash and sprinkler tasks for G-MG.A.1. Ask the student to select a geometric model. A correct calculation alone does not show this decision. In 9.7, keep the exception for comparing supplied vertices. Check constraints on the separate written task.
+
+The [IM3 export](../../../apps/integrated-math-3/curriculum/skill-graph/im3-independent-practice-credit.json) keeps Independent 5 and 7 in Lesson 1.5. Both retain their scores and now show A-REI.B.4b as a component. The teacher report rejects a pasted direct label for these tasks. Copy the evidence again from the updated teacher view. Neither task alone enables a mastery decision.
+
+The report now includes [direct elimination](../../../outputs/hs-curriculum-review.html#shared-249), [multiplier selection](../../../outputs/hs-curriculum-review.html#shared-255) and [radical equations](../../../outputs/hs-curriculum-review.html#shared-791) in both courses. All nine entry, return and confirmation sheets printed on one A4 page each without the key. In IM2, 215 active skills match the teaching lesson and 20 match another context. The remaining skill is the union and intersection task in 7.2.
+
+The candidate also records the [IM1 verbal translation exception](./im1-translation-catalog-review.md#resolution). The task still addresses the school objective. All 84 shared tests passed. The 137 prerequisites and 345 support links stayed unchanged. All 1,011 readiness and inferred credit comparisons matched. The full IM3 run passed 9,206 tests. It skipped two algebraic equivalence tests and three viewport tests. These local checks do not establish school mastery or a MAP correlation.
 
 ### Check IM1 practice availability on 26 December
 
@@ -2311,14 +2339,14 @@ The full IM3 run passed 8,222 tests in 669 files. Two algebraic equivalence test
 
 ### Shared skills on 22 December
 
-Use **Shared skills** in the [teacher report](../../../outputs/hs-curriculum-review.html#shared-39) to check work across courses. The candidate has 103 skills that appear in two courses. Only 20 have a direct placement in both courses. At least one course has a more limited role for each of the other 83 skills. A placement describes the curriculum. Check the actual work before you recommend acceleration.
+Use **Shared skills** in the [teacher report](../../../outputs/hs-curriculum-review.html#shared-39) to check work across courses. The [26 December comparison](#limit-im2-credit-to-the-demonstrated-operation-on-26-december) found 106 skills that appear in two courses. Only 20 have a direct placement in both courses. At least one course has a more limited role for each of the other 86 skills. A placement describes the curriculum. Check the actual work before you recommend acceleration.
 
 | Courses | Shared skills |
 |---|---:|
-| Integrated Math 1 and Integrated Math 2 | 18 |
+| Integrated Math 1 and Integrated Math 2 | 20 |
 | Integrated Math 1 and Integrated Math 3 | 28 |
 | Integrated Math 1 and AP Precalculus | 2 |
-| Integrated Math 2 and Integrated Math 3 | 26 |
+| Integrated Math 2 and Integrated Math 3 | 27 |
 | Integrated Math 2 and AP Precalculus | 1 |
 | Integrated Math 3 and AP Precalculus | 28 |
 
@@ -2329,9 +2357,9 @@ Use **Shared skills** in the [teacher report](../../../outputs/hs-curriculum-rev
 
 **Example.** In [skill 39](../../../outputs/hs-curriculum-review.html#shared-39), Integrated Math 1 Lesson 3.5 covers symmetry and intervals of change. Integrated Math 2 Lesson 8.2 uses part of this skill. Ask the student to identify the line of symmetry and justify the intervals separately. Correct intervals alone cannot confirm symmetry.
 
-**Coverage.** The 231 placements include 99 direct placements, 66 partial operations and 51 supporting steps. The other 15 cover reverse operations, another method, another topic or missing objective references. The 103 shared skills have 309 distinct questions with teacher keys.
+**Coverage.** The 238 placements include 101 direct placements, 66 partial operations and 54 supporting steps. The other 17 cover reverse operations, another method, another topic or missing objective references. The 106 shared skills have 318 distinct questions with teacher keys.
 
-**Local verification.** The tests initially found no shared worksheets and no link from Integrated Math 3 errors or AP teacher recommendations. They also detected the first course name on a shared worksheet. The corrected report passed all 60 [tests](./hs-report.test.mjs). All 231 shared student copies printed on one A4 page each. They omitted the teacher key and diagnostic advice. The checks covered all 77 lesson histories, 378 Integrated Math 1 and 2 question choices, 201 Integrated Math 3 assignments and 57 AP recommendation paths.
+**Local verification.** The tests initially found no shared worksheets and no link from Integrated Math 3 errors or AP teacher recommendations. They also detected the first course name on a shared worksheet. The corrected report passed all 60 [tests](./hs-report.test.mjs). At that stage, all 231 shared student copies printed on one A4 page each. They omitted the teacher key and diagnostic advice. The checks covered all 77 lesson histories, 378 Integrated Math 1 and 2 question choices, 201 Integrated Math 3 assignments and 57 AP recommendation paths.
 
 A signed-in local AP Precalculus Topic 1.1 check opened the three skill 39 problems from a teacher recommendation. The student tried the earlier step and returned to the assignment. A full regrade removed the recommendation. The report left the standards record unchanged. All 768 knowledge space tests passed. The sandbox blocked one local test pipe on the first run. The isolated repeat passed. Formatting, lint, type checks, the package build and Measure Doctor passed.
 
@@ -3184,7 +3212,7 @@ Open **Lessons**, **Objectives** or **Skills** in the [local report](../../../ou
 4. Select **Summarize reviewed decisions** to check the change by strand. Use a separate temporary key for each student. Select **Prepare IM3 rows**. Editing the pasted rows clears the prepared rows. Select **Clear student work** before changing students.
 5. For **Score comparison**, use the matching Integrated Math 1, 2 or 3 assessment. Confirm the test version and the local instructional area mapping. Use dated evidence from before each test. No matched school results were available. No school correlation was calculated.
 
-The 126 skills have 179 distinct skill-to-standard links. Repeated use across 201 assigned examples gives 289 task-to-standard links for 66 codes. Of those links, 114 are direct at the skill level and 175 cover a component. Only 72 of the 114 also match the lesson directly. The other 42 require more evidence. The (+) designation applies to 44 links. The browser tests checked all 289 links, repeated rows, conflicting attempts, overlapping standards, dates, incomplete decisions and key changes. The teacher view check used local test data. It included the text selection fallback when the browser could not copy the text.
+The 126 skills have 179 distinct skill-to-standard links. Repeated use across 201 assigned examples gives 289 task-to-standard links for 66 codes. After the [26 December scope check](#limit-im2-credit-to-the-demonstrated-operation-on-26-december), 112 links are direct at the skill level and 177 cover a component. Only 70 of the 112 also match the lesson directly. The other 42 require more evidence. The (+) designation applies to 44 links. The browser tests checked all 289 links, repeated rows, conflicting attempts, overlapping standards, dates, incomplete decisions and key changes. The teacher view check used local test data. It included the text selection fallback when the browser could not copy the text.
 
 **IM3 Lesson 1.1.** A student acknowledgement of a graph or domain and range example cannot confirm teacher instruction. Earlier scheduled requests for these examples cannot create credit. Version 2 uses a different graph. The app withholds confirmation when the current source is unavailable or ambiguous. The teacher sees this condition separately from an empty response list. Verify the version 2 binding before approval. Review the remaining Worked modes before using them for placement.
 
