@@ -1087,3 +1087,13 @@ The class report lists a student under **Missed checks** when the latest indepen
 The server uses the same cutoff time for all groups. It reads the latest check by student, skill, review activity and origin. For an incorrect answer, it verifies the current instruction and classwork decision. It excludes checks from an earlier enrollment or before the current grade or instruction. The list remains visible when review becomes due. A correct check clears it. A new pending workbook hides the earlier result. A missed check does not request a workbook revision or change the grade.
 
 The focused run passed 96 tests in six suites. Line coverage for the three selected files was 99.71 percent. The checks covered grouped reads, a repeated answer, recovery, changes to grades and enrollment, and access by the assigned teacher. Two Chrome tests passed on a local Worker. The teacher opened the linked result for Lesson 2.1 with the keyboard. The saved explanation appeared without the next question. A new attempt moved the student to pending review. The local service simulated all model requests. Verify access and response time again on the school deployment.
+
+## Individual practice feedback on 26 December 2026
+
+The server saves the question and selected answer with each new incorrect independent check. It uses the existing practice submission. A choice number alone cannot identify the answer if the wording or order later changes. Earlier records keep their original explanations. The app does not infer missing text.
+
+The student and assigned teacher can review the original question, choice and explanation until the next check becomes due. A new pending attempt removes the earlier feedback from the current report. The class list contains no answers. Selecting a prerequisite moves keyboard focus to its row in the same report. The student can then open the lesson or practice when eligible.
+
+The focused run passed 111 tests in seven suites. Line coverage for the three selected files was 99.72 percent. The tests checked earlier submissions, correction, retry, retention and the next review with a simulated clock. A regression test caught stale feedback when a retake arrived during a refresh. The updated report passed that test.
+
+Two Chrome tests passed on a local Worker with synthetic accounts and simulated model calls. Both roles used Enter to follow all five links in Units 1, 2 and 4. The student saw the selected answer after reload. The teacher opened the same answer from the class report. A second workbook attempt left the grade pending. Both reports withheld the earlier feedback. The test did not enable practice in production or establish long-term retention.
