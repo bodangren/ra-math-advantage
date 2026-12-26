@@ -606,7 +606,7 @@ export const getLessonProgress = internalQuery({
     }
 
     return {
-      lessonTitle: lesson.title,
+      lessonTitle: latestVersion.title ?? lesson.title,
       unitNumber: lesson.unitNumber,
       lessonNumber: lesson.orderIndex,
       phases: progressRows.map((p) => ({
@@ -1001,7 +1001,7 @@ export const getLessonForChatbot = internalQuery({
     const unitTitle = `Unit ${lesson.unitNumber}`;
 
     return {
-      lessonTitle: lesson.title,
+      lessonTitle: latestVersion.title ?? lesson.title,
       unitTitle,
       learningObjectives: (lesson.learningObjectives ?? []).map((s) => s.trim()).filter(Boolean),
       phases: phasesWithSections,

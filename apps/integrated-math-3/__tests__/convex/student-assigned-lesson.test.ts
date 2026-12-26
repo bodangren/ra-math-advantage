@@ -99,7 +99,10 @@ it("allows active students to open and record their teacher's current assignment
     { lessons: [{ id: lessonId, isAssigned: true, totalPhases: 1 }] },
   ]);
   for (const identifier of [lessonId, "my-activity"])
-    await expect(f.progress(identifier)).resolves.toMatchObject({ phases: [{ phaseId: "phase" }] });
+    await expect(f.progress(identifier)).resolves.toMatchObject({
+      lessonTitle: "Real data",
+      phases: [{ phaseId: "phase" }],
+    });
   await expect(f.authored()).resolves.toMatchObject({ lessonVersionId: "published" });
   await expect(f.access()).resolves.toBe(true);
   await expect(f.chatbot()).resolves.toMatchObject({ lessonTitle: "Real data" });
@@ -240,13 +243,15 @@ it("keeps the shared publication available without enrollment despite later draf
   await expect(f.next()).resolves.toMatchObject({ title: "Course edition" });
   f.tables.student_progress.push({ userId: student, phaseId: "sharedPhase", status: "completed" });
   await expect(f.dashboard()).resolves.toMatchObject([
-    { lessons: [{ id: lessonId, completedPhases: 1 }] },
+    { lessons: [{ id: lessonId, title: "Course edition", completedPhases: 1 }] },
   ]);
   await expect(f.progress(lessonId)).resolves.toMatchObject({
+    lessonTitle: "Course edition",
     phases: [{ phaseId: "sharedPhase" }],
   });
   await expect(f.next()).resolves.toBeNull();
   await expect(f.access()).resolves.toBe(false);
+  await expect(f.chatbot()).resolves.toBeNull();
 });
 
 it("keeps shared work open but does not treat a former school's class as an active assignment", async () => {
@@ -277,8 +282,10 @@ it("uses the assignment in the author's own active class when a student belongs 
 
 it("checks a lesson slug for Help and checks the assignment again when reading the lesson", async () => {
   const f = fixture();
+  f.tables.lesson_versions[0].title = "Class edition";
   await expect(f.access("my-activity")).resolves.toBe(true);
-  await expect(f.chatbot("my-activity")).resolves.toMatchObject({ lessonTitle: "Real data" });
+  await expect(f.chatbot("my-activity")).resolves.toMatchObject({ lessonTitle: "Class edition" });
+  await expect(f.progress("my-activity")).resolves.toMatchObject({ lessonTitle: "Class edition" });
   f.tables.class_lessons = [];
   await expect(f.chatbot("my-activity")).resolves.toBeNull();
   await expect(f.access("my-activity")).resolves.toBe(false);
