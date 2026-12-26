@@ -32,7 +32,7 @@
     --secondary-foreground: 0.26 0.04 45;
     --muted: 0.955 0.008 70;
     --muted-foreground: 0.5 0.012 60;
-    --accent: 0.6 0.14 195; /* muted teal — complementary to orange */
+    --accent: 0.47 0.11 195; /* muted teal — complementary to orange */
     --accent-foreground: 0.98 0.003 200;
     --destructive: 0.55 0.22 15;
     --destructive-foreground: 0.98 0.003 250;
@@ -59,7 +59,7 @@
     --secondary: 0.19 0.022 40;
     --secondary-foreground: 0.93 0.008 70;
     --muted: 0.17 0.018 40;
-    --muted-foreground: 0.58 0.02 60;
+    --muted-foreground: 0.7 0.02 60;
     --accent: 0.65 0.16 195;
     --accent-foreground: 0.1 0.01 195;
     --destructive: 0.65 0.25 15;
@@ -96,6 +96,14 @@
 }
 
 @layer utilities {
+  header [class~="text-white/40"] {
+    @apply text-white/70;
+  }
+
+  header .bg-popover :is(a, button):hover {
+    @apply bg-muted;
+  }
+
   /* ── Font helpers ── */
   .font-display {
     font-family: var(--font-display);

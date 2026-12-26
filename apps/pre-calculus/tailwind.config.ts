@@ -2,6 +2,10 @@ import type { Config } from "tailwindcss";
 import animatePlugin from "tailwindcss-animate";
 import typographyPlugin from "@tailwindcss/typography";
 
+const primaryText = "oklch(var(--foreground))";
+const secondaryText = "light-dark(#334155, #cbd5e1)";
+const mutedText = "light-dark(#475569, #94a3b8)";
+
 export default {
   darkMode: "class",
   content: [
@@ -13,29 +17,32 @@ export default {
   theme: {
     extend: {
       colors: {
-        canvas: "#080a0f",
-        panel: "#141820",
+        canvas: "light-dark(#f8fafc, #080a0f)",
+        panel: "light-dark(#eef2f7, #141820)",
         surface: {
-          DEFAULT: "#1e2330",
-          light: "#2a3040",
+          DEFAULT: "light-dark(#ffffff, #1e2330)",
+          light: "light-dark(#e2e8f0, #2a3040)",
         },
-        "text-primary": "#f1f5f9",
-        "text-secondary": "#cbd5e1",
-        "text-muted": "#94a3b8",
+        "text-primary": primaryText,
+        "text-secondary": secondaryText,
+        "text-muted": mutedText,
+        "primary-text": primaryText,
+        "secondary-text": secondaryText,
+        "muted-text": mutedText,
         brand: {
           DEFAULT: "#5e6ad2",
           hover: "#4f5bc0",
         },
         accent: {
-          DEFAULT: "#38bdf8",
-          light: "#7dd3fc",
+          DEFAULT: "light-dark(#03638b, #38bdf8)",
+          light: "light-dark(#075985, #7dd3fc)",
         },
-        success: "#22c55e",
-        warning: "#f59e0b",
-        error: "#ef4444",
+        success: "light-dark(#166534, #22c55e)",
+        warning: "light-dark(#854d0e, #f59e0b)",
+        error: "light-dark(#b91c1c, #fca5a5)",
         border: {
-          DEFAULT: "rgba(255,255,255,0.10)",
-          strong: "rgba(255,255,255,0.18)",
+          DEFAULT: "oklch(var(--border))",
+          strong: "light-dark(rgba(15,23,42,0.24), rgba(255,255,255,0.18))",
         },
         background: "oklch(var(--background))",
         foreground: "oklch(var(--foreground))",

@@ -28,7 +28,7 @@
     --secondary: 0.94 0.012 70;
     --secondary-foreground: 0.13 0.016 45;
     --muted: 0.94 0.008 70;
-    --muted-foreground: 0.55 0.012 45;
+    --muted-foreground: 0.5 0.012 45;
     --accent: 0.6 0.14 195;
     --accent-foreground: 0.98 0.003 195;
     --destructive: 0.55 0.22 15;
@@ -89,7 +89,7 @@
     font-feature-settings: "cv01", "ss03";
   }
   body {
-    @apply bg-canvas text-text-primary;
+    @apply bg-canvas text-foreground;
     font-family: var(--font-body);
     font-weight: 400;
     line-height: 1.6;
@@ -109,6 +109,14 @@
 }
 
 @layer utilities {
+  header [class~="text-white/40"] {
+    @apply text-white/70;
+  }
+
+  header .bg-popover :is(a, button):hover {
+    @apply bg-muted;
+  }
+
   .font-display {
     font-family: var(--font-display);
   }
@@ -165,6 +173,10 @@
   }
   .dark .text-muted-text {
     color: #9d968c;
+  }
+
+  .dark .text-error {
+    @apply text-red-300;
   }
 
   .text-brand {

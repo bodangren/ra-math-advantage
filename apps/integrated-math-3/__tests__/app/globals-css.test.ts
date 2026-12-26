@@ -57,3 +57,16 @@ it("imports KaTeX through the bundler so relative font URLs resolve", () => {
   );
   expect(readFileSync(cssPath, "utf8")).not.toContain("@import 'katex/dist/katex.min.css'");
 });
+
+it("keeps muted text light enough to read on dark settings cards", () => {
+  const css = readFileSync(cssPath, "utf8");
+  const muted = css.match(/\.dark\s*\{[^}]*--muted-foreground:\s*([\d.]+)/);
+  expect(Number(muted?.[1])).toBeGreaterThanOrEqual(0.65);
+});
+
+it("uses a darker teal for text on light surfaces than for chart marks", () => {
+  const css = readFileSync(cssPath, "utf8");
+  const accent = css.match(/--accent:\s*([\d.]+)/);
+  const chart = css.match(/--chart-2:\s*([\d.]+)/);
+  expect(Number(accent?.[1])).toBeLessThan(Number(chart?.[1]));
+});
