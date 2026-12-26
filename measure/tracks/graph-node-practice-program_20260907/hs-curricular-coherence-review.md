@@ -4,15 +4,15 @@ Audit on 15 December 2026 · Updated on 26 December 2026 · Graph Node Practice 
 
 ## Summary
 
-**Use one graph for teacher decisions across the four courses.** The [current report](../../../outputs/hs-curriculum-review.html) links missed parts to earlier questions. Each of the [1,011 graph skills](#independent-work-for-all-1011-skills-on-23-december) has three distinct questions with keys. All 112 AP Precalculus skills now have scored practice. Teachers must still check the earlier work before assigning remediation or acceleration. A missing score is not a failed attempt. Keep automatic placement and credit transfer off.
+**Use one graph for teacher decisions across the four courses.** The [current report](../../../outputs/hs-curriculum-review.html) links missed parts to earlier questions. Each of the [1,012 graph skills](#check-union-and-intersection-before-the-addition-rule-on-26-december) has three distinct questions with keys. All 112 AP Precalculus skills now have scored practice. Teachers must still check the earlier work before assigning remediation or acceleration. A missing score is not a failed attempt. Keep automatic placement and credit transfer off.
 
 A student can complete the square correctly and still omit the imaginary unit. The system should check the imaginary unit in that case. It should preserve evidence for completing the square. A final answer alone often cannot distinguish these errors.
 
 ## Implementation after the audit
 
-The [student practice guide](#student-practice-for-every-prerequisite-on-21-december), [IM3 checks](#im3-long-division-and-distributions-on-23-december) and [IM2 and AP checks](#four-cross-course-checks-on-23-december) cover 93 prerequisite links within courses and 44 that start in a prior course. The [inverse check](#im3-inverse-functions-on-21-december) uses the new IM2 composition placement. The [IM1 proof revision](#im1-proof-lessons-and-period-counts-on-20-december) supplies missing givens. Use the [teacher guide](#teacher-guide-to-the-44-cross-course-prerequisites) to distinguish checks from approved requirements. The student checks do not change graph status.
+The [student practice guide](#student-practice-for-every-prerequisite-on-21-december), [IM3 checks](#im3-long-division-and-distributions-on-23-december) [IM2 and AP checks](#four-cross-course-checks-on-23-december) and [IM2 union check](#check-union-and-intersection-before-the-addition-rule-on-26-december) cover 94 prerequisite links within courses and 44 that start in a prior course. The [inverse check](#im3-inverse-functions-on-21-december) uses the new IM2 composition placement. The [IM1 proof revision](#im1-proof-lessons-and-period-counts-on-20-december) supplies missing givens. Use the [teacher guide](#teacher-guide-to-the-44-cross-course-prerequisites) to distinguish checks from approved requirements. The student checks do not change graph status.
 
-The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `3295a75` has 1,011 skills, 1,228 skill placements and 3,636 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
+The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `14d43b8` has 1,012 skills, 1,233 skill placements and 3,640 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
 ### January 1 readiness on 22 December
 
@@ -380,7 +380,7 @@ The [probability outline](../../../apps/integrated-math-2/curriculum/modules/mod
 | 7.7 | Restrict the sample space to the given group. |
 | 7.8 | Distinguish joint counts, joint relative frequencies and conditional relative frequencies. |
 
-The [graph tests](../../../apps/integrated-math-2/__tests__/curriculum/probability-graph.test.ts) cover 15 skills and 21 worked examples in Lessons 7.1 to 7.6. Seven skills are new. Six match skills in the shared review. The local union and intersection task checks the meaning of “or” and “and” before the full addition rule task. A successful prerequisite check does not give credit for the addition rule.
+The [graph tests](../../../apps/integrated-math-2/__tests__/curriculum/probability-graph.test.ts) cover 15 skills and 21 worked examples in Lessons 7.1 to 7.6. The [union check](#check-union-and-intersection-before-the-addition-rule-on-26-december) completes the match for all seven new skills. The local union and intersection task checks the meaning of “or” and “and” before the full addition rule task. A successful prerequisite check does not give credit for the addition rule.
 
 These tasks have 22 direct links and 19 component links in draft. Keep three examples separate. Lesson 7.1 Example 3 classifies sample spaces. Lesson 7.3 Examples 1 and 2 use length and time ratios. The [IM2 review queue](../../../apps/integrated-math-2/curriculum/skill-graph/standards-review-queue.json) covered 619 records after the probability review, with 969 draft links and seven exceptions. The [generator queue](../../../apps/integrated-math-2/curriculum/skill-graph/generator-gap-queue.json) now includes six missing geometry records. At that point, only the perpendicular bisector skill had a validated generator.
 
@@ -462,7 +462,7 @@ All 80 shared curriculum tests passed. Both published releases passed validation
 
 ### Limit IM2 credit to the demonstrated operation on 26 December
 
-The [teacher report](../../../outputs/hs-curriculum-review.html) now matches the shared candidate at `0288eaa` for all 1,011 skills. The comparison checked 1,232 lesson placements and 1,416 skill links to standards. Of those links, 504 are direct and 912 cover components. Check the course and lesson before you use a skill link. The 106 skills used in two courses have 318 practice questions. Only 20 have direct placements in both courses.
+The [teacher report](../../../outputs/hs-curriculum-review.html) matched the shared candidate at `0288eaa` for all 1,011 skills. The comparison checked 1,232 lesson placements and 1,416 skill links to standards. Of those links, 504 are direct and 912 cover components. Check the course and lesson before you use a skill link. The 106 skills used in two courses have 318 practice questions. Only 20 have direct placements in both courses.
 
 The [IM2 comparison](#reconcile-im2-with-the-shared-graph-on-26-december) identified 22 tasks. Shared commit `861f2bb` limits 20 links to component evidence. Rows 40 and 791 keep the broader scope in the other course. The IM2 report limits both to component evidence. No IM2 component from a matched skill appears as a direct IM2 link to that standard.
 
@@ -473,7 +473,7 @@ The [IM2 comparison](#reconcile-im2-with-the-shared-graph-on-26-december) identi
 | 5.3 and 5.4 | 590 and 591 | Check the chord and intercepted arc tasks separately. Neither task checks tangent relationships. |
 | 5.7 and 5.8 | 597, 598 and 600 | A center and radius determine one equation. Ask for a derivation from distance. A point check cannot establish the general parabola equation. |
 | 6.3 and 6.5 | 607 and 612 | Ask for the sector area derivation. Check rotation and a cross section separately. |
-| 7.1 | 620 | Listing even die outcomes checks a subset. Ask for the union and intersection in 7.2. The shared skill for this later task is still missing. |
+| 7.1 | 620 | Listing even die outcomes checks a subset. Ask for the union and intersection in 7.2. Use [row 1012](../../../outputs/hs-curriculum-review.html#entry-1012) for this task. |
 | 8.3 and 10.5 | 40 and 791 | Check the two ends from the leading term. In Problem 76, check the inverse operation. Keep full graph interpretation in IM1 and radical equation solving in IM3 separate. |
 | 12.5 | 710 | Ask for the balanced square and both real roots. The task does not test all methods or nonreal roots. |
 | 12.7 | 715 to 717 | Check feasibility, algebra and the graph separately. The assessment checks algebra. The independent paper asks for both methods. |
@@ -484,9 +484,23 @@ Use the escalator, leash and sprinkler tasks for G-MG.A.1. Ask the student to se
 
 The [IM3 export](../../../apps/integrated-math-3/curriculum/skill-graph/im3-independent-practice-credit.json) keeps Independent 5 and 7 in Lesson 1.5. Both retain their scores and now show A-REI.B.4b as a component. The teacher report rejects a pasted direct label for these tasks. Copy the evidence again from the updated teacher view. Neither task alone enables a mastery decision.
 
-The report now includes [direct elimination](../../../outputs/hs-curriculum-review.html#shared-249), [multiplier selection](../../../outputs/hs-curriculum-review.html#shared-255) and [radical equations](../../../outputs/hs-curriculum-review.html#shared-791) in both courses. All nine entry, return and confirmation sheets printed on one A4 page each without the key. In IM2, 215 active skills match the teaching lesson and 20 match another context. The remaining skill is the union and intersection task in 7.2.
+The report now includes [direct elimination](../../../outputs/hs-curriculum-review.html#shared-249), [multiplier selection](../../../outputs/hs-curriculum-review.html#shared-255) and [radical equations](../../../outputs/hs-curriculum-review.html#shared-791) in both courses. All nine entry, return and confirmation sheets printed on one A4 page each without the key. In IM2, 215 active skills match the teaching lesson and 20 match another context. The next review covers the last unmatched task in Lesson 7.2.
 
 The candidate also records the [IM1 verbal translation exception](./im1-translation-catalog-review.md#resolution). The task still addresses the school objective. All 84 shared tests passed. The 137 prerequisites and 345 support links stayed unchanged. All 1,011 readiness and inferred credit comparisons matched. The full IM3 run passed 9,206 tests. It skipped two algebraic equivalence tests and three viewport tests. These local checks do not establish school mastery or a MAP correlation.
+
+### Check union and intersection before the addition rule on 26 December
+
+The [Lesson 7.2 check](../../../outputs/hs-curriculum-review.html#entry-1012) completes the match for all 236 active IM2 skills. Ask the student to list the outcomes in both events, in either event, in each event alone and in neither event. Use the full response for Common Core S-CP.A.1 and school objective IM2-M07-A2. Listing a sample space alone gives partial evidence.
+
+For the [Lesson 7.6 check](../../../outputs/hs-curriculum-review.html#prerequisites-630), ask the student to mark the overlap before using the addition rule. Use a new example with disjoint events and one with a shared outcome. Check S-CP.B.7 separately. A correct union alone gives no credit for the addition rule.
+
+Three local accounts completed the [checkpoint](../../../apps/integrated-math-2/curriculum/checkpoint-review.json). The answer 0.7 led to the book question. The answer 0.2 led to the general overlap question. Both checks linked to Lesson 7.2. The answer 3/25 led to the bead question. This response alone gives no evidence of an error in the intersection.
+
+Each student answered the new problem with 0.75 and corrected the original answer to 0.6. After reload, the teacher saw both scores, 0 of 1 and 1 of 1. Importing the correction removed the recommendation. All seven sheets fit a 375-pixel screen. Each printed on one A4 page without the key.
+
+The report matches all 1,233 lesson placements and 1,417 skill links to standards in shared candidate `14d43b8`. The [independent questions](#independent-work-for-all-1011-skills-on-23-december) and the three new questions cover 1,012 skills. The IM2 probability area includes the new direct task. Keep the four component tasks separate. The mapping gives no MAP score estimate.
+
+The 27 reviewed prerequisites kept all 1,011 previous placement and credit decisions. Adding the 111 draft prerequisites in a simulation changed only the addition rule. Mastery of the earlier task allowed the target check without awarding the target. Keep automatic transfer off. Verify both attempts with school accounts.
 
 ### Check IM1 practice availability on 26 December
 
