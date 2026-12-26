@@ -16,41 +16,49 @@ Run `npm run typecheck`, `npm run lint`, `CI=true npm test -- --maxWorkers=2`, a
 
 ## Curriculum and resources
 
+Business Math takes a full school year. Semester 1 has 18 to 20 weeks for 88 days of lessons. Each of the eight units has seven instruction days, three project days and one test day. Each period lasts 40 to 45 minutes. Plan 40 minutes for required work.
+
+Semester 2 has about 15 weeks before graduation. The capstone takes 13 weeks. Each weekly lesson assumes five periods. The 80-minute workbook phase spans two periods. Students save a draft in the first period. They check, revise and submit it in the second. Confirm the school timetable before assigning dates.
+
 The published curriculum is assembled in `lib/curriculum/published-manifest.ts`. Unit 1 content is in `lib/curriculum/generated/unit1-authored.ts`. Reviewed Units 2-8 instruction is in `lib/curriculum/reviewed-instruction.json`. The capability graph is in `curriculum/skill-graph`.
 
 Workbook assignments are in `lib/curriculum/workbooks`. In a starter grid, `null` makes a cell editable. The other values supply locked data. Store linked sheets in a single grid. Each sheet has a name and row count. Use local addresses in student formulas. Use positions in the full grid for rubric cells, targets and changed inputs. The teacher view converts these positions to sheet addresses.
 
 Use `../../node_modules/.bin/tsx scripts/project-business-practice.ts` after a curriculum change. Check the graph and activity tests before seeding.
 
-Archive templates in `resources/student-workbooks` and solutions in `resources/workbooks`. Keep both out of the public directory. Only staff can retrieve the archived templates and source datasets. Students use the data in the assigned grid.
+Archive templates in `resources/student-workbooks` and solutions in `resources/workbooks`. Keep both out of the public directory. Only staff can retrieve the archived templates and source datasets. Each student saves and submits their own workbook in the app. Keep file import and export disabled.
 
 ## Workbook review
 
 New accounts that a teacher creates join that teacher's Business Math class. The demo seed creates its own enrollment. For an existing roster, an administrator can run the internal mutation `seed:assignWorkbookRoster` with `teacherUsername` and `studentUsernames`. Use an authenticated administrator identity for the same organization. Check the returned inactive count. The command leaves withdrawn and completed memberships unchanged. Students can save drafts before enrollment. The app requires an active teacher before it records an attempt. A new assignment does not grant access to earlier submissions.
 
-The server checks the submitted formulas with changed inputs. With a configured provider, artificial intelligence proposes a score for each criterion. The teacher can approve the proposal or enter a score. If a proposal is unavailable, the teacher can still enter the grade. The latest submitted attempt determines the current review status. Each submission retains its own evidence and decision. A pending submission can complete the work phase. It cannot grant a grade or mastery.
+The server checks the submitted formulas with changed inputs. For eligible workbooks, the configured artificial intelligence (AI) provider proposes a score for each criterion. The teacher must approve the proposal or enter a grade for each attempt. If a proposal is unavailable, the teacher can still enter the grade. Each submission retains its own evidence and decision. A pending submission can complete the work phase. It cannot grant a grade or mastery.
+
+Score the Week 12 journal by criterion. The gradebook excludes the draft points. In Week 13, the plan and model can receive a preliminary AI grade. The teacher records the defense outcome separately. The teacher observes the pitch, model tour and peer critique and grades `capstone-presentation-record` manually. The app blocks AI requests and retries for this record. The final grade requires all teacher decisions and a successful defense.
 
 Use `BM2_WORKBOOK_PROVIDER=manual` to disable workbook model requests. Leave the variable unset to use the OpenRouter spreadsheet role. For direct OpenAI grading, set `BM2_WORKBOOK_PROVIDER=openai` and `BM2_OPENAI_GRADING_MODEL` on the server. Supply `OPENAI_API_KEY` through the runtime secret service. Keep the key out of files and browser settings. The server rejects redirects. A failed request leaves the attempt available for manual review. A teacher can request another proposal after the waiting period. A retry can incur a charge.
 
 Run the browser tests on an isolated deployment with demo accounts. The tests create student accounts. Use the default test to verify manual grading. Use `BM2_E2E_PROPOSAL=1` only with a local simulator. For OpenRouter, set `OPENROUTER_API_BASE` to the local endpoint. For OpenAI, intercept the Responses request in the local Worker simulator. Block external requests. Return one score for each rubric item. Return full credit for the completed Lesson 1.4 and 2.1 examples. The test approves one proposal and replaces the other.
 
+For the full capstone rehearsal, use a disposable local class. Enable skill reports on the local test server. Select manual grading. Set `BM2_E2E_CAPSTONE=1` for the browser test. The student submits all 14 workbooks and a retake. The teacher corrects the journal score and the defense. Check that all 56 individual skills remain unseen.
+
 Keep independent skill practice off until the teacher approves the mappings, prerequisites, questions and answer keys. Then set `BM2_SKILL_REVIEWS=enabled` on the approved server. Follow the [classroom checks](../../measure/tracks/graph-node-practice-program_20260907/bm2-classroom.md) for grading and mastery.
 
 ## Deployment
 
-Use `.github/workflows/business-math-deploy.yml` for this app. Configure the `business-math-production` GitHub environment with `BM2_CONVEX_URL`, `CLOUDFLARE_API_TOKEN`, and `CLOUDFLARE_ACCOUNT_ID`. Set the worker's private authentication and Convex secrets before release. The workflow deploys `dist/server/wrangler.json` after the app checks pass.
+Keep the Worker offline until the designated release track restores it. Do not run the legacy GitHub deployment workflow. Follow the [track order](../../measure/current_directive.md). The unified math tracks precede the Business Math migration to Convex Auth v2 (planned: bm2-convex-auth-v2_20261114).
 
-Deploy the matching Convex backend before the worker release. Use an explicitly selected Business Math deployment. Test this backend and the built worker together before release. The frontend workflow does not deploy the backend.
+The [production deployment track](../../measure/tracks/prod-deploy-pipeline_20261114/spec.md) defines the local release procedure (planned: prod-deploy-pipeline_20261114). Follow its preflight and build checks. Check both server markers in decision D13 before deployment. Deploy the matching Convex backend before the Worker. Test the sign-in page and home page. If the checks fail, follow D13 to restore an eligible Worker version or disable the Worker and previews.
 
-Curriculum seeding is a separate operation. Select the deployment explicitly. Verify published phase identity and existing progress before a seed. Never seed production as part of a frontend build.
+Keep curriculum publication separate from deployment. Never seed a course or create demo accounts during a production release. Obtain curriculum approval before publication. Select the Business Math deployment explicitly. Verify the published phases and existing progress. Use an authenticated administrator for `seed:seedPublishedCurriculum`.
 
 ## Reviewed curriculum version
 
-Units 2–8 and the capstone use version 3. Unit 1 Lessons 1, 4–7 and 11 use version 3. The other Unit 1 lessons use version 2.
+Unit 1 uses these versions in lesson order from 1 to 11 — `3, 2, 2, 4, 3, 3, 4, 2, 2, 2, 4`. Units 2 to 8 use version 3. Capstone Weeks 1 to 12 use version 1. Week 13 uses version 4. It keeps the original `capstone-investor-ready-plan` address and final workbook.
 
 The seed preserves existing phase IDs for unchanged content. It rejects a content change under an existing version number. It keeps earlier lesson versions, activity records, submissions, and progress. The current dashboard shows the latest published version. Learners must complete changed tasks in that version. Do not copy old completion records to new assessments. A teacher must review earlier evidence before deciding whether a learner needs an accommodation.
 
-Run a seed first on a database copy. Review the version transition before a release. The local review used a copied backend on ports 3212 and 3213. It did not change production data.
+Rehearse the transition from 89 to 101 lessons on an approved, isolated database copy. Save a snapshot first. Check the timing changes, drafts, submissions, teacher decisions and progress after publication. Restore the snapshot and compare the records. The publisher rejects older lesson versions. A Worker rollback cannot restore the database.
 
 ## Node development option
 
